@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700" width="900" height="700" role="img" aria-labelledby="title desc">
+  <title id="title">cARTWORD assembled from the laminar kit</title>
+  <desc id="desc">The lower (item) area and upper (list chunk) area of cARTWORD, each built from the same layer 6, layer 4 and layer 2/3 classes, joined by a bottom-up projection and a top-down pathway gated by the list chunks' total activity G.</desc>
+  <style>
+    text { font-family: -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif; fill: #1f2933; }
+    .t { font-size: 20px; font-weight: 600; }
+    .s { font-size: 13px; fill: #52606d; }
+    .lab { font-size: 13px; font-weight: 600; }
+    .var { font-size: 15px; font-weight: 600; }
+    .role { font-size: 13px; fill: #3e4c59; }
+    .mono { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 11.5px; fill: #52606d; }
+    .small { font-size: 12px; fill: #3e4c59; }
+    .exc { stroke: #1f5fa8; stroke-width: 1.8; fill: none; }
+    .mod { stroke: #7b5ea7; stroke-width: 1.8; fill: none; stroke-dasharray: 6 4; }
+    .gate { fill: #e8a33d; stroke: #9c6b1e; stroke-width: 1; }
+    .area { fill: #fafbfc; stroke: #cbd2d9; stroke-width: 1.2; }
+    .l23 { fill: #eaf1fb; stroke: #b6c6dc; }
+    .l4 { fill: #edf6ee; stroke: #b9d3bc; }
+    .l6 { fill: #fbf1e6; stroke: #dfc6a6; }
+    .node { fill: #ffffff; stroke: #1f5fa8; stroke-width: 1.6; }
+  </style>
+  <defs>
+    <marker id="ae" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+    <marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7b5ea7"/></marker>
+  </defs>
+  <rect width="900" height="700" fill="#ffffff"/>
+
+  <text class="t" x="40" y="42">cARTWORD from the kit</text>
+  <text class="s" x="40" y="64">Both areas are built from the same three layer classes; only the terms and parameters differ.</text>
+
+  <!-- upper area -->
+  <rect class="area" x="60" y="88" width="500" height="244" rx="8"/>
+  <text class="lab" x="76" y="110">Upper area · list chunks</text>
+
+  <rect class="l23" x="100" y="124" width="400" height="48" rx="5"/>
+  <text x="116" y="143"><tspan class="var">C</tspan><tspan class="var" dy="-5" font-size="10">L</tspan><tspan class="role" dy="5" dx="6">layers 2/3 · masking field over 7 list chunks</tspan></text>
+  <text class="mono" x="116" y="162">eq 17 · HillOfGated self-excitation · Masking</text>
+
+  <rect class="l4" x="100" y="204" width="400" height="40" rx="5"/>
+  <text x="116" y="221"><tspan class="var">X</tspan><tspan class="role" dx="6">layer 4</tspan></text>
+  <text class="mono" x="116" y="237">eq 15 · OffSurround</text>
+
+  <rect class="l6" x="100" y="276" width="400" height="40" rx="5"/>
+  <text x="116" y="293"><tspan class="var">Y</tspan><tspan class="role" dx="6">layer 6</tspan></text>
+  <text class="mono" x="116" y="309">eq 13 · Modulatory top-down from the chunks</text>
+
+  <!-- upper internal pathways -->
+  <path class="exc" d="M180 204 V176" marker-end="url(#ae)"/>
+  <rect class="gate" x="175.5" y="189.5" width="9" height="9"/>
+  <text class="mono" x="192" y="194">b<tspan dy="3" font-size="9">J</tspan><tspan dy="-3"> · Z</tspan><tspan dy="-4" font-size="9">XL</tspan></text>
+  <path class="exc" d="M370 244 V272" marker-end="url(#ae)"/>
+  <text class="mono" x="378" y="264">d X</text>
+  <path class="exc" d="M430 276 V248" marker-end="url(#ae)"/>
+  <text class="mono" x="438" y="266">e Y</text>
+  <path class="mod" d="M500 140 H526 V290 H504" marker-end="url(#am)"/>
+  <text class="mono" x="0" y="0" transform="translate(540 215) rotate(-90)" text-anchor="middle">WeightedSum top-down</text>
+
+  <!-- lower area -->
+  <rect class="area" x="60" y="392" width="500" height="240" rx="8"/>
+  <text class="lab" x="76" y="414">Lower area · items</text>
+
+  <rect class="l23" x="100" y="428" width="400" height="44" rx="5"/>
+  <text x="116" y="446"><tspan class="var">C</tspan><tspan class="var" dy="-5" font-size="10">I</tspan><tspan class="role" dy="5" dx="6">layers 2/3</tspan></text>
+  <text class="mono" x="116" y="463">eqs 10-11 · Hill self-excitation</text>
+
+  <rect class="l4" x="100" y="504" width="400" height="40" rx="5"/>
+  <text x="116" y="521"><tspan class="var">E</tspan><tspan class="role" dx="6">layer 4</tspan></text>
+  <text class="mono" x="116" y="537">eqs 8-9 · OffSurround of I and F</text>
+
+  <rect class="l6" x="100" y="576" width="400" height="40" rx="5"/>
+  <text x="116" y="593"><tspan class="var">F</tspan><tspan class="role" dx="6">layer 6</tspan></text>
+  <text class="mono" x="116" y="609">eqs 4-7 · OffSurround of [C<tspan dy="-4" font-size="9">I</tspan><tspan dy="4"> − γ]⁺</tspan></text>
+
+  <!-- lower internal pathways -->
+  <path class="exc" d="M370 504 V476" marker-end="url(#ae)"/>
+  <rect class="gate" x="365.5" y="489.5" width="9" height="9"/>
+  <text class="mono" x="382" y="493">Z<tspan dy="-4" font-size="9">EI</tspan></text>
+  <path class="exc" d="M400 576 V548" marker-end="url(#ae)"/>
+  <rect class="gate" x="395.5" y="561.5" width="9" height="9"/>
+  <text class="mono" x="388" y="565" text-anchor="end">Z<tspan dy="-4" font-size="9">FE</tspan></text>
+  <path class="exc" d="M450 544 V572" marker-end="url(#ae)"/>
+  <text class="mono" x="458" y="564">b E</text>
+  <path class="exc" d="M500 450 H526 V586 H504" marker-end="url(#ae)"/>
+  <text class="mono" x="0" y="0" transform="translate(540 518) rotate(-90)" text-anchor="middle">Rectified feedback</text>
+
+  <!-- input -->
+  <path class="exc" d="M36 662 V524"/>
+  <path class="exc" d="M36 524 H96" marker-end="url(#ae)"/>
+  <path class="exc" d="M36 596 H96" marker-end="url(#ae)"/>
+  <text class="lab" x="36" y="682" text-anchor="middle">Input I</text>
+
+  <!-- bottom-up projection -->
+  <path class="exc" d="M300 428 V320" marker-end="url(#ae)"/>
+  <rect class="gate" x="295.5" y="345.5" width="9" height="9"/>
+  <text class="mono" x="312" y="355">Z<tspan dy="-4" font-size="9">IY</tspan></text>
+  <path class="exc" d="M300 372 H80 V224 H96" marker-end="url(#ae)"/>
+  <rect class="gate" x="175.5" y="367.5" width="9" height="9"/>
+  <text class="mono" x="180" y="389" text-anchor="middle">Z<tspan dy="-4" font-size="9">IX</tspan></text>
+  <text class="small" x="312" y="384">Projection, bottom-up: C<tspan dy="-4" font-size="9">I</tspan><tspan dy="4"> drives Y and X</tspan></text>
+
+  <!-- G and top-down to F -->
+  <path class="exc" d="M450 124 V106 H655" marker-end="url(#ae)"/>
+  <circle class="node" cx="670" cy="106" r="14"/>
+  <text x="670" y="111" text-anchor="middle" class="lab">G</text>
+  <text class="small" x="692" y="102">G = Σ [C<tspan dy="-4" font-size="9">L</tspan><tspan dy="4"> − γ</tspan><tspan dy="3" font-size="9">L</tspan><tspan dy="-3">]⁺</tspan></text>
+  <text class="small" x="692" y="120">total list-chunk activity</text>
+  <path class="exc" d="M670 120 V362 H614" marker-end="url(#ae)"/>
+  <text class="small" x="682" y="250">G opens the</text>
+  <text class="small" x="682" y="266">top-down path</text>
+
+  <path class="exc" d="M500 304 H600 V349"/>
+  <circle class="node" cx="600" cy="362" r="13"/>
+  <text x="600" y="367" text-anchor="middle" class="lab">×</text>
+  <path class="exc" d="M600 375 V606 H504" marker-end="url(#ae)"/>
+  <rect class="gate" x="595.5" y="465.5" width="9" height="9"/>
+  <text class="mono" x="612" y="475">Z<tspan dy="-4" font-size="9">YF</tspan></text>
+  <text class="small" x="612" y="420">top-down to F</text>
+  <text class="small" x="612" y="436">GatedHill, eq 4</text>
+
+  <!-- legend -->
+  <text class="lab" x="660" y="512">Key</text>
+  <path class="exc" d="M660 536 H696" marker-end="url(#ae)"/><text class="small" x="708" y="540">excitatory term</text>
+  <path class="mod" d="M660 562 H696" marker-end="url(#am)"/><text class="small" x="708" y="566">modulatory top-down</text>
+  <path class="exc" d="M660 588 H696" marker-end="url(#ae)"/><rect class="gate" x="671.5" y="583.5" width="9" height="9"/><text class="small" x="708" y="592">habituative gate Z</text>
+  <circle class="node" cx="678" cy="614" r="9"/><text x="678" y="618" text-anchor="middle" style="font-size:11px;font-weight:600">×</text><text class="small" x="708" y="618">multiplicative gate</text>
+
+  <text class="small" x="120" y="682">Equation numbers follow Grossberg and Kazerounian (2011), JASA 130(1), 440-460.</text>
+</svg>

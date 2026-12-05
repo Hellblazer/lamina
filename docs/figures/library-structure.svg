@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" width="900" height="470" role="img" aria-labelledby="title desc">
+  <title id="title">Library structure and the integration step</title>
+  <desc id="desc">The five cortical packages, each built from the one below, and the sequence of one integration step over the state slabs.</desc>
+  <style>
+    text { font-family: -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif; fill: #1f2933; }
+    .t { font-size: 20px; font-weight: 600; }
+    .s { font-size: 13px; fill: #52606d; }
+    .lab { font-size: 13px; font-weight: 600; }
+    .pkg { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 13px; font-weight: 600; fill: #1f2933; }
+    .mono { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 11.5px; fill: #52606d; }
+    .small { font-size: 12px; fill: #3e4c59; }
+    .box { fill: #f5f7fa; stroke: #cbd2d9; stroke-width: 1.2; }
+    .asm { fill: #eaf1fb; stroke: #b6c6dc; stroke-width: 1.2; }
+    .step { fill: #ffffff; stroke: #9aa5b1; stroke-width: 1.2; }
+    .exc { stroke: #1f5fa8; stroke-width: 1.8; fill: none; }
+    .thin { stroke: #9aa5b1; stroke-width: 1.4; fill: none; }
+  </style>
+  <defs>
+    <marker id="ae" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+    <marker id="at" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9aa5b1"/></marker>
+  </defs>
+  <rect width="900" height="470" fill="#ffffff"/>
+
+  <text class="t" x="40" y="42">How the library is put together</text>
+  <text class="s" x="40" y="64">Each package is built from the one below it. A circuit from a paper lives only in the top one.</text>
+
+  <!-- package stack -->
+  <rect class="asm" x="40" y="92" width="420" height="52" rx="6"/>
+  <text class="pkg" x="56" y="113">cortical.cartword</text>
+  <text class="small" x="56" y="132">An assembly: areas, layers and projections with a paper's parameters</text>
+
+  <rect class="box" x="40" y="160" width="420" height="52" rx="6"/>
+  <text class="pkg" x="56" y="181">cortical.module</text>
+  <text class="small" x="56" y="200">CorticalModule (one area, one state slab), AreaPair, Projection</text>
+
+  <rect class="box" x="40" y="228" width="420" height="52" rx="6"/>
+  <text class="pkg" x="56" y="249">cortical.layer</text>
+  <text class="small" x="56" y="268">Layer6, Layer4, Layer23 role kernels; Shunt parameters</text>
+
+  <rect class="box" x="40" y="296" width="420" height="52" rx="6"/>
+  <text class="pkg" x="56" y="317">cortical.pathway</text>
+  <text class="small" x="56" y="336">Term kinds, OffSurround, Masking, WeightedSum, Habituated gates</text>
+
+  <rect class="box" x="40" y="364" width="420" height="52" rx="6"/>
+  <text class="pkg" x="56" y="385">cortical.kernel</text>
+  <text class="small" x="56" y="404">The shunting update, written once; Hill and threshold signals</text>
+
+  <path class="thin" d="M440 158 V146" marker-end="url(#at)"/>
+  <path class="thin" d="M440 226 V214" marker-end="url(#at)"/>
+  <path class="thin" d="M440 294 V282" marker-end="url(#at)"/>
+  <path class="thin" d="M440 362 V350" marker-end="url(#at)"/>
+  <text class="small" x="40" y="440">The <tspan class="mono">dynamics</tspan> package holds the standalone working-memory</text>
+  <text class="small" x="40" y="457">and masking-field ports.</text>
+
+  <!-- one step -->
+  <text class="lab" x="520" y="108">One integration step</text>
+
+  <rect class="step" x="520" y="122" width="340" height="40" rx="6"/>
+  <text class="lab" x="536" y="146">Write the input</text>
+
+  <rect class="step" x="520" y="180" width="340" height="52" rx="6"/>
+  <text class="lab" x="536" y="200">Phase A, both areas</text>
+  <text class="small" x="536" y="220">Reductions into scratch: Total, WeightedSum, Masking</text>
+
+  <rect class="step" x="520" y="250" width="340" height="52" rx="6"/>
+  <text class="lab" x="536" y="270">Phase B, both areas</text>
+  <text class="small" x="536" y="290">Every layer writes next = cur + dt · f(cur)</text>
+
+  <rect class="step" x="520" y="320" width="340" height="40" rx="6"/>
+  <text class="lab" x="536" y="344">Swap cur and next</text>
+
+  <path class="exc" d="M690 162 V176" marker-end="url(#ae)"/>
+  <path class="exc" d="M690 232 V246" marker-end="url(#ae)"/>
+  <path class="exc" d="M690 302 V316" marker-end="url(#ae)"/>
+  <path class="exc" d="M860 340 H880 V142 H864" marker-end="url(#ae)"/>
+
+  <!-- slab -->
+  <text class="small" x="520" y="392">State per area: one float[] slab, [variable][cell][batch]</text>
+  <g stroke="#ffffff" stroke-width="1">
+    <rect x="520" y="402" width="70" height="18" fill="#f3d9b8"/>
+    <rect x="592" y="402" width="70" height="18" fill="#c9e3cc"/>
+    <rect x="664" y="402" width="70" height="18" fill="#c8daf2"/>
+    <rect x="736" y="402" width="124" height="18" fill="#f6dca9"/>
+  </g>
+  <g stroke="#ffffff" stroke-width="1">
+    <path d="M534 402 V420 M548 402 V420 M562 402 V420 M576 402 V420"/>
+    <path d="M606 402 V420 M620 402 V420 M634 402 V420 M648 402 V420"/>
+    <path d="M678 402 V420 M692 402 V420 M706 402 V420 M720 402 V420"/>
+  </g>
+  <text class="mono" x="555" y="436" text-anchor="middle">F</text>
+  <text class="mono" x="627" y="436" text-anchor="middle">E</text>
+  <text class="mono" x="699" y="436" text-anchor="middle">C<tspan dy="-4" font-size="9">I</tspan></text>
+  <text class="mono" x="798" y="436" text-anchor="middle">gates Z</text>
+  <text class="small" x="520" y="456">Each variable is contiguous; a step allocates nothing.</text>
+</svg>

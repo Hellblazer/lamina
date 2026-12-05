@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 590" width="900" height="590" role="img" aria-labelledby="title desc">
+  <title id="title">Laminar column: the three role kernels</title>
+  <desc id="desc">Layers 6, 4 and 2/3 of one cortical area, the pathways between them, input from below, output to and top-down from the next area, and the shunting equation every layer integrates.</desc>
+  <style>
+    text { font-family: -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif; fill: #1f2933; }
+    .t { font-size: 20px; font-weight: 600; }
+    .s { font-size: 13px; fill: #52606d; }
+    .lab { font-size: 13px; font-weight: 600; }
+    .mono { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 11.5px; fill: #52606d; }
+    .small { font-size: 12px; fill: #3e4c59; }
+    .eq { font-family: "Times New Roman", Times, serif; font-style: italic; font-size: 16px; }
+    .exc { stroke: #1f5fa8; stroke-width: 1.8; fill: none; }
+    .inh { stroke: #c0392b; stroke-width: 1.8; fill: none; }
+    .mod { stroke: #7b5ea7; stroke-width: 1.8; fill: none; stroke-dasharray: 6 4; }
+    .gate { fill: #e8a33d; stroke: #9c6b1e; stroke-width: 1; }
+    .cell { fill: #ffffff; stroke: #52606d; stroke-width: 1.4; }
+    .sig { fill: #fdecea; stroke: #c0392b; stroke-width: 1.4; }
+  </style>
+  <defs>
+    <marker id="ae" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+    <marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7b5ea7"/></marker>
+    <marker id="ai" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M5,0 L5,10" stroke="#c0392b" stroke-width="2.6"/></marker>
+  </defs>
+  <rect width="900" height="590" fill="#ffffff"/>
+
+  <text class="t" x="40" y="42">One cortical area: three layer roles</text>
+  <text class="s" x="40" y="64">Each role is one class. A circuit configures it with the terms it receives; the class never branches on the circuit.</text>
+
+  <!-- output to the next area -->
+  <path class="exc" d="M300 110 V86" marker-end="url(#ae)"/>
+  <text class="small" x="310" y="96">to the next area</text>
+
+  <!-- layer 2/3 -->
+  <rect x="150" y="110" width="320" height="85" rx="6" fill="#eaf1fb" stroke="#b6c6dc"/>
+  <text x="162" y="130"><tspan class="lab">Layer 2/3</tspan><tspan class="mono" dx="8">Layer23</tspan></text>
+  <circle class="cell" cx="210" cy="165" r="10"/><circle class="cell" cx="255" cy="165" r="10"/><circle class="cell" cx="300" cy="165" r="10"/><circle class="cell" cx="345" cy="165" r="10"/><circle class="cell" cx="390" cy="165" r="10"/>
+  <path class="exc" d="M397 157 C418 120, 362 120, 383 157" marker-end="url(#ae)"/>
+  <text class="mono" x="414" y="140">Hill</text>
+
+  <!-- layer 4 -->
+  <rect x="150" y="255" width="320" height="85" rx="6" fill="#edf6ee" stroke="#b9d3bc"/>
+  <text x="162" y="275"><tspan class="lab">Layer 4</tspan><tspan class="mono" dx="8">Layer4</tspan></text>
+  <circle class="cell" cx="210" cy="310" r="10"/><circle class="cell" cx="255" cy="310" r="10"/><circle class="cell" cx="300" cy="310" r="10"/><circle class="cell" cx="345" cy="310" r="10"/><circle class="cell" cx="390" cy="310" r="10"/>
+  <circle class="sig" cx="440" cy="300" r="11"/><text x="440" y="305" text-anchor="middle" style="font-size:13px;fill:#c0392b">Σ</text>
+  <path class="inh" d="M429 304 L404 309" marker-end="url(#ai)"/>
+  <text class="mono" x="462" y="333" text-anchor="end">OffSurround</text>
+
+  <!-- layer 6 -->
+  <rect x="150" y="400" width="320" height="85" rx="6" fill="#fbf1e6" stroke="#dfc6a6"/>
+  <text x="162" y="420"><tspan class="lab">Layer 6</tspan><tspan class="mono" dx="8">Layer6</tspan></text>
+  <circle class="cell" cx="210" cy="455" r="10"/><circle class="cell" cx="255" cy="455" r="10"/><circle class="cell" cx="300" cy="455" r="10"/><circle class="cell" cx="345" cy="455" r="10"/><circle class="cell" cx="390" cy="455" r="10"/>
+  <circle class="sig" cx="440" cy="445" r="11"/><text x="440" y="450" text-anchor="middle" style="font-size:13px;fill:#c0392b">Σ</text>
+  <path class="inh" d="M429 449 L404 454" marker-end="url(#ai)"/>
+  <text class="mono" x="462" y="478" text-anchor="end">OffSurround</text>
+
+  <!-- interlaminar pathways -->
+  <path class="exc" d="M255 255 V199" marker-end="url(#ae)"/>
+  <rect class="gate" x="250.5" y="222.5" width="9" height="9"/>
+  <text class="mono" x="266" y="231">Gated</text>
+
+  <path class="exc" d="M225 400 V344" marker-end="url(#ae)"/>
+  <rect class="gate" x="220.5" y="367.5" width="9" height="9"/>
+  <text class="mono" x="214" y="376" text-anchor="end">Gated</text>
+
+  <path class="exc" d="M375 340 V396" marker-end="url(#ae)"/>
+  <text class="mono" x="386" y="374">Linear</text>
+
+  <!-- input -->
+  <path class="exc" d="M80 548 V300"/>
+  <path class="exc" d="M80 300 H146" marker-end="url(#ae)"/>
+  <path class="exc" d="M80 445 H146" marker-end="url(#ae)"/>
+  <text class="mono" x="88" y="293">Linear</text>
+  <text class="mono" x="88" y="438">Linear</text>
+  <text class="lab" x="80" y="568" text-anchor="middle">Input</text>
+
+  <!-- folded feedback, layer 2/3 to layer 6 -->
+  <path class="exc" d="M470 175 H500 V435 H474" marker-end="url(#ae)"/>
+  <text class="mono" x="0" y="0" transform="translate(514 305) rotate(-90)" text-anchor="middle">Rectified [x − γ]⁺ · folded feedback</text>
+
+  <!-- top-down from the next area -->
+  <path class="mod" d="M560 86 V465 H474" marker-end="url(#am)"/>
+  <rect class="gate" x="530.5" y="460.5" width="9" height="9"/>
+  <text class="small" x="0" y="0" transform="translate(576 280) rotate(-90)" text-anchor="middle">top-down to layer 6: GatedHill or Modulatory</text>
+
+  <!-- right panel -->
+  <text class="lab" x="620" y="118">Every layer integrates one equation</text>
+  <text class="eq" x="620" y="150">dx/dt = −Ax + (B − x) P − (x + C) Q</text>
+  <text class="small" x="620" y="178">P sums the excitatory terms and Q the</text>
+  <text class="small" x="620" y="196">inhibitory ones. A layer is this equation</text>
+  <text class="small" x="620" y="214">plus the terms its circuit hands it.</text>
+
+  <text class="lab" x="620" y="262">Pathways</text>
+  <path class="exc" d="M620 286 H656" marker-end="url(#ae)"/><text class="small" x="670" y="290">excitatory term</text>
+  <path class="inh" d="M620 312 H654" marker-end="url(#ai)"/><text class="small" x="670" y="316">inhibitory term (off-surround)</text>
+  <path class="mod" d="M620 338 H656" marker-end="url(#am)"/><text class="small" x="670" y="342">top-down, driving or modulatory</text>
+  <path class="exc" d="M620 364 H656" marker-end="url(#ae)"/><rect class="gate" x="631.5" y="359.5" width="9" height="9"/><text class="small" x="670" y="368">habituative gate (Habituated)</text>
+  <circle class="cell" cx="638" cy="390" r="8"/><text class="small" x="670" y="394">one cell per item or list chunk</text>
+
+  <text class="lab" x="620" y="440">Term kinds</text>
+  <text class="mono" x="620" y="462">Linear · Gated · Rectified</text>
+  <text class="mono" x="620" y="480">Hill · GatedHill · HillOfGated</text>
+  <text class="small" x="620" y="512">Layers 1 and 5 carry no state of</text>
+  <text class="small" x="620" y="530">their own in this kit.</text>
+  <text class="small" x="620" y="560">Drawn with the terms of cARTWORD's</text>
+  <text class="small" x="620" y="578">item area.</text>
+</svg>

@@ -13,7 +13,23 @@ its cortical areas.
 
 The API is not yet stable.
 
+## The circuit
+
+Each cortical area has three layer roles. One class implements each role, and every layer integrates the
+same shunting equation; what differs between layers, and between circuits, is the set of terms a layer
+receives.
+
+![One cortical area: layers 6, 4 and 2/3 and the pathways between them](docs/figures/laminar-column.svg)
+
+cARTWORD uses two such areas: an item area driven by the acoustic input, and a list-chunk area whose
+layers 2/3 form a masking field. The chunks' total activity G opens the top-down path from the upper
+area back to the item area's layer 6.
+
+![cARTWORD assembled from the kit](docs/figures/cartword-circuit.svg)
+
 ## Packages
+
+![Package structure and the integration step](docs/figures/library-structure.svg)
 
 | Package | Contents |
 | --- | --- |
