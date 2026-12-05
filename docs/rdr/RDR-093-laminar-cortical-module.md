@@ -882,3 +882,4 @@ projection, one stack.
 
 - 2026-12-05: draft. The Module boundaries and architecture section is written from the ART code survey;
   ART is recorded as frozen history.
+- 2026-12-05: Gate round 1 — PASSED (0 Critical, 9 Significant, 0 ship-blocker(s)); blob `33456621fba1`; critique `dyad_rdr/093-gate-critique-2026-12-05-r1`.
