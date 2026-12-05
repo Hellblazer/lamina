@@ -20,6 +20,15 @@ public final class ChunkCode {
         return MEMBERS[j].clone();
     }
 
+    /** Member items of every chunk, chunk-major (0-based). */
+    public static int[][] members() {
+        int[][] m = new int[CHUNKS][];
+        for (int j = 0; j < CHUNKS; j++) {
+            m[j] = MEMBERS[j].clone();
+        }
+        return m;
+    }
+
     /** |J| per chunk. */
     public static float[] sizes() {
         float[] s = new float[CHUNKS];
@@ -57,8 +66,9 @@ public final class ChunkCode {
     }
 
     /**
-     * Normalized masking kernel [J][K] = |K|(1 + |K∩J|) / Σ_K |K|(1 + |K∩J|), the sums over K != J (diagonal
-     * 0) unless {@code includeSelf} (OR-7).
+     * Normalized dense masking kernel [J][K] = |K|(1 + |K∩J|) / Σ_K |K|(1 + |K∩J|), the sums over K != J
+     * (diagonal 0) unless {@code includeSelf} (OR-7). Production uses the factored form from {@link #members()};
+     * this kernel is the reference it is checked against.
      */
     public static float[] maskingKernel(boolean includeSelf) {
         float[] k = new float[CHUNKS * CHUNKS];

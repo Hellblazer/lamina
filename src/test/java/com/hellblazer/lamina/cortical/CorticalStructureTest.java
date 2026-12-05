@@ -62,7 +62,7 @@ class CorticalStructureTest {
         // features are resolved at construction, so none of these may test them per cell
         List<String> stepMethods = List.of("eval", "fill", "update", "run");
         for (String k : List.of("TermSet", "GateSet", "ModulatorySet", "Surround", "TotalPass", "SumPass",
-                                "MaskPass")) {
+                                "MaskPass", "FactoredMaskPass")) {
             String src = Files.readString(MAIN.resolve("pathway/" + k + ".java"));
             String code = src.replaceAll("(?s)/\\*.*?\\*/", "").replaceAll("//[^\\n]*", "");
             int found = 0;

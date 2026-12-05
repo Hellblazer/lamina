@@ -2,10 +2,10 @@
 package com.hellblazer.lamina.cortical.pathway;
 
 /**
- * A {@link Masking} compiled for a batch: the term is evaluated once per (cell, member) into the caller's
+ * A {@link DenseMasking} compiled for a batch: the term is evaluated once per (cell, member) into the caller's
  * {@code tmp}, then each row runs over the nonzero kernel entries only.
  */
-public final class MaskPass {
+public final class MaskPass implements MaskingPass {
 
     private final TermSet set;
     private final Rows rows;
@@ -13,7 +13,7 @@ public final class MaskPass {
     private final int out;
     private final int batch;
 
-    public MaskPass(Masking m, int batch) {
+    public MaskPass(DenseMasking m, int batch) {
         this.set = new TermSet(m.term());
         this.n = m.n();
         this.out = m.out();
@@ -22,8 +22,10 @@ public final class MaskPass {
     }
 
     /** Scratch the pass needs: one value per cell per member. */
+    @Override
     public int tmpSize() { return n * batch; }
 
+    @Override
     public void run(float[][] table, float[] tmp) {
         set.fill(table, tmp, n, batch);
         float[] scratch = table[Source.SCRATCH];

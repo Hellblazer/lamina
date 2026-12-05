@@ -54,14 +54,16 @@ and never sum across the batch. The batch path is tested from the start: a batch
 must match three single runs exactly.
 
 What the generality costs is measured. Against a hand-fused scalar step of the same circuit on the same
-layout, the role-kernel step takes about 3.9x as long at batch 1 and 3.8x at batch 3 (JMH, logs in
+layout, the role-kernel step takes about 4.0x as long at batch 1 and 3.8x at batch 3 (JMH, logs in
 `docs/cartword/bench`). At cARTWORD's size that is about 20 ms for a 600 ms simulation. The hand-fused step
 stays in the test suite as the oracle every faster path is checked against.
 
-The speed work is planned in three steps, each recorded in RDR-093 with its own measured target:
+The speed work is in three steps, each recorded in RDR-093 with its own measured target:
 
-1. Factor the masking-field sums so they cost O(chunks × items per chunk) instead of O(chunks²), still
-   scalar. At 3,609 list chunks that is about 15,000 operations per step instead of 13 million.
+1. Done. The masking-field sum is factored so it costs O(chunks × items per chunk) instead of O(chunks²),
+   still scalar: at 3,609 list chunks about 38,000 operations per step instead of 13 million, measured
+   about 290x faster than the dense sum (16x at 205 chunks). RDR-093 records the targets and the two it
+   missed.
 2. SIMD through the JDK Vector API (`jdk.incubator.vector`), over chunks in large fields and over the batch
    dimension in small ones. A single cARTWORD network has no loop long enough to benefit; many networks in
    lockstep do.

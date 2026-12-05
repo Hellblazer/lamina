@@ -2,17 +2,11 @@
 package com.hellblazer.lamina.cortical.pathway;
 
 /**
- * Phase-A masking-field inhibition, dense literal form (eq 17, p. 455):
- * {@code m_J = Σ_K kernel[J*n + K] * term(K)}, with {@code kernel[J*n+K] = |K|(1 + |K∩J|) / D_J} and
- * {@code D_J} the same sum without the signal. Self-inclusion is a property of the kernel: cARTWORD
- * excludes K = J (OR-7), so its diagonal is 0. The factored O(chunks x items) form is the first
- * performance phase (P1), admitted by equivalence to this one.
+ * A phase-A masking-field inhibition m_J (eq 17, p. 455), in one of two forms that compute the same sum:
+ * {@link DenseMasking} from an explicit kernel, and {@link FactoredMasking} from chunk membership.
  */
-public record Masking(Term term, float[] kernel, int n, int out) {
+public sealed interface Masking permits DenseMasking, FactoredMasking {
 
-    public Masking {
-        if (kernel.length != n * n) {
-            throw new IllegalArgumentException("kernel " + kernel.length + " != " + n + "^2");
-        }
-    }
+    /** The pass that runs this masking for a batch of {@code batch} members. */
+    MaskingPass compile(int batch);
 }

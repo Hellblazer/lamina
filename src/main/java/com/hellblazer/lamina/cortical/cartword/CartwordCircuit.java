@@ -10,6 +10,7 @@ import com.hellblazer.lamina.cortical.layer.Shunt;
 import com.hellblazer.lamina.cortical.module.AreaPair;
 import com.hellblazer.lamina.cortical.module.CorticalModule;
 import com.hellblazer.lamina.cortical.module.Projection;
+import com.hellblazer.lamina.cortical.pathway.FactoredMasking;
 import com.hellblazer.lamina.cortical.pathway.Gated;
 import com.hellblazer.lamina.cortical.pathway.GatedHill;
 import com.hellblazer.lamina.cortical.pathway.Habituated;
@@ -146,9 +147,9 @@ public final class CartwordCircuit {
                                                         ChunkCode.topDown(up), C, N, S_TD * B), // eq 13 td
                                         new WeightedSum(new Gated(1f, cur(X * B), ZXL * B),
                                                         ChunkCode.bottomUp(up), buCoef, N, C, S_BJ * B)}, // eq 17 b_J
-                                        new Masking[] {new Masking(new Hill(1f, cur(CL * B),
+                                        new Masking[] {new FactoredMasking(new Hill(1f, cur(CL * B),
                                                                          Signal.hill(0f, up.hillExponent(), up.gHalf2(), up.rectifyChunkSignals())),
-                                                                   ChunkCode.maskingKernel(up.maskingIncludesSelf()), C, S_M * B)}, // eq 17 m_J
+                                                                   ChunkCode.members(), N, up.maskingIncludesSelf(), S_M * B)}, // eq 17 m_J
                                         new Layer[] {yLayer, xLayer, clLayer});
         this.areas = new AreaPair(lower, upper, projection);
         reset();

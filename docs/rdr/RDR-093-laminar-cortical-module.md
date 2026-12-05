@@ -558,12 +558,14 @@ now so that SIMD and GPU later change kernel bodies, not module interfaces.
   - u_i = Σ_{K∋i} g_K|K| for each item i (one pass over chunk memberships);
   - m_J = (T + Σ_{i∈J} u_i − g_J|J|(1 + |J|)) / D_J, where the subtracted term removes K = J (OR-7).
 
-  The cost is O(chunks × items per chunk), about 15,000 operations at 3,609 chunks instead of 13 million.
-  v1 implements the literal dense form, which a reviewer checks against the page (as built, the reductions
-  drop zero weights once at construction, `Rows`, keeping the dense order of the rest; the oracle stays
-  fully dense); the factored form is the
-  first performance phase, admitted by equivalence to the dense form within the reduction bound below. The
-  bottom-up b_J is stored by chunk membership the same way.
+  The cost is O(chunks × items per chunk): per member, two passes over the chunk memberships and a few
+  operations per chunk, about 38,000 operations at 3,609 chunks (13,761 memberships) instead of 13 million,
+  and about 2,000 instead of 42,000 at 205. v1 implemented the literal dense form, which a reviewer checks
+  against the page (as built, the reductions drop zero weights once at construction, `Rows`, keeping the
+  dense order of the rest; the oracle stays fully dense). P1 put the factored form in the circuit, admitted
+  by equivalence to the dense form within the reduction bound below; the dense form stays as `DenseMasking`,
+  the reference the tests check against. The bottom-up b_J needs no factoring: `SumPass` already walks only
+  each chunk's nonzero weights, which are its members.
 
 #### SIMD
 
@@ -598,7 +600,7 @@ compare mask with blend for H; no SIMD below 64 elements.
 #### GPU
 
 A GPU dispatch costs about 0.3 ms, so a single cARTWORD run would pay 3.6 s of overhead to save milliseconds,
-and a single 3,609-chunk field with the factored masking sum (about 15,000 values) is inside the SIMD range.
+and a single 3,609-chunk field with the factored masking sum (about 38,000 operations) is inside the SIMD range.
 The GPU case is the batch: a sweep of 205 to 3,609 such networks, millions of values per step.
 
 - **Framework.** gpu-support (`com.hellblazer.gpu-support`): `ComputeService` picks Metal (Apple's GPU API),
@@ -625,7 +627,7 @@ The GPU case is the batch: a sweep of 205 to 3,609 such networks, millions of va
 
 - **v1 (this RDR's Done):** scalar fused kernels over the batched layout at B = 1 (tested at B = 3),
   ping-pong slabs, per-member reductions, the dense masking form, the hand-fused oracle, and a JMH baseline.
-- **P1:** factored masking and chunk-membership bottom-up, scalar.
+- **P1:** factored masking, scalar. The bottom-up sum already ran by chunk membership; P1 measures it.
 - **P2:** SIMD over chunks and over the batch dimension; the pom gains `--add-modules jdk.incubator.vector`
   for the compiler and surefire (Maven's test runner).
 - **P3:** GPU batch through gpu-support; the pom gains gpu-support and `--enable-native-access=ALL-UNNAMED`.
@@ -635,6 +637,46 @@ against the scalar path and a JMH number showing the gain, and none may change a
 gate's tolerance. The scalar path stays as the oracle. Since the 2026-12-05 decision (Hot-loop contract) the
 speed bar belongs here: each of P1-P3 states, before it starts, a target ratio against a hand-fused scalar
 step at the follow-on's sizes and batch, not only a gain over the role-kernel path.
+
+P1 target, stated 2026-12-05 before implementation and committed with it (bead ART-tvzs.14). The bottom-up b_J already runs
+by chunk membership: `SumPass` walks only the nonzero weights of each column, O(chunks x items per chunk).
+P1 is therefore the masking sum alone. Sizes are every ordered list of 1 to 4 distinct items over 5 items
+(205 chunks) and over 9 items (3,609 chunks), at B = 1. The factored pass computes
+m_J = (T + Σ_{i∈J} u_i − s_J g_J) / D_J, with s_J = |J|(1 + |J|) when the sum excludes K = J and 0
+otherwise, and requires each chunk's items to be distinct (checked at construction).
+1. Equivalence: per chunk, |factored − dense| <= 2 n 2^-24 Σ|terms| / D_J + 2 · 2^-24 |dense|, with
+   n = chunks + |J| + 1 (the longer of the two forms' sums, plus one rounding of each result), at 7, 205 and
+   3,609 chunks, self-inclusion on and off, B = 1 and B = 3, on seeded random signals; all-zero signals give
+   exactly 0.
+2. No cARTWORD tolerance changes; the probe, oracle, batch and never-driven tests pass unchanged.
+3. JMH, masking pass alone: factored at least 20x faster than dense at 205 chunks and at least 200x at
+   3,609 (operation counts predict about 25x and 450x), and within 1.2x of a hand-fused loop computing the
+   same factored sum.
+
+P1 as built and measured (2026-12-05; JMH on chas, Linux x86-64, `lab-s`, one fork, 5 x 1 s; log
+`docs/cartword/bench/p1-factored-masking.txt`). The "step" in the targets above is the masking pass alone:
+no hand-fused step exists at 205 or 3,609 chunks, so the whole-step ratio the Hot-loop contract asks for is
+deferred to the follow-on's first circuit (ART-tvzs.15). The benchmark covers the Linear term and the Hill
+term the circuit uses, at B = 1 and B = 3.
+1. Met. The tests check the bound above at every listed size and setting, one-hot inputs with K = J excluded
+   (the factored form leaves a rounding residue where the dense form gives exactly 0, bounded and tested),
+   and a winner near 1 with losers from 1e-3 down to 1e-9 against double-precision literal sums. Because
+   the n-scaled bound is loose at 3,609 chunks, one more test uses integer signals, for which every partial
+   sum is exact in float: each m_J equals the double-precision sum within 2 x 2^-24 relative at all three
+   sizes. A 0.1% error injected into the self term fails it at every size.
+2. Met. The cARTWORD tests pass unchanged with the factored pass in the circuit.
+3. Partly met. Over dense, the factored pass is 15.6x faster at 205 chunks (Hill term 14.7x; B = 3: 15.3x
+   and 14.0x), short of 20x, and 288x faster at 3,609 (Hill 268x; B = 3: 252x and 237x), above 200x. The
+   20x target was set above what the operation count allows: about 2,000 operations against 42,000 is 21x,
+   and the hand-fused loop itself measures 21x. Against the hand-fused loop the pass is 1.28x to 1.39x across
+   the eight configurations, short of 1.2x. On an Apple M-series laptop the same comparison measured 1.03x
+   to 1.08x (Linear, B = 1, 3 x 1 s, a preliminary A/B), so the gap is specific to the x86-64 compile. Keeping
+   the u_i accumulators in `tmp` cost 1.3x on the laptop (their stores may alias the term values); the pass
+   now owns that buffer.
+
+   The bottom-up `SumPass`, measured alongside, runs at 0.84x to 0.98x of a hand-fused membership loop at
+   both sizes and batches, so it needs no P1 work. The cARTWORD step with the factored pass costs 4.0x the
+   hand-fused step at B = 1 and 3.8x at B = 3 (3.9x and 3.8x with the dense pass).
 
 ### Existing Infrastructure Audit
 
@@ -695,7 +737,8 @@ patterns, not code.
 - Negative: reuse across papers is untested until the follow-on; the layer 4 and masking code exist twice
   until then.
 - Negative: three readings are selected on the figures they are judged by (hold-out accounting).
-- Negative: the role-kernel step costs about 3.9x the hand-fused step at cARTWORD's size (Phase 2 step 3).
+- Negative: the role-kernel step costs about 4x the hand-fused step at cARTWORD's size (Phase 2 step 3;
+  4.0x at B = 1 and 3.8x at B = 3 after P1).
   At the follow-on's sizes the factor is unmeasured, and it multiplies sweep and learning time until P1-P3
   recover it.
 
@@ -1120,3 +1163,7 @@ and the batched layout, because adding the batch axis later would change every k
 - 2026-12-05: package paths updated for the rename of the repository to lamina
   (`com.hellblazer.dyad` to `com.hellblazer.lamina`); the bench logs keep the names they were measured under.
 - 2026-12-05: figures of the pathway map, the role kernels and the package structure added (`docs/figures`).
+- 2026-12-05: P1 (ART-tvzs.14): factored masking in the circuit; target stated, then results recorded
+  against it with its two misses (20x at 205 chunks, 1.2x of hand-fused on x86-64); P1's scope narrowed to
+  the masking sum, the bottom-up sum measured; operation counts corrected to about 38,000 at 3,609 chunks;
+  whole-step ratio at the follow-on's sizes deferred (ART-tvzs.15).

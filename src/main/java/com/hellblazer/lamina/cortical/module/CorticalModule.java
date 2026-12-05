@@ -2,7 +2,7 @@
 package com.hellblazer.lamina.cortical.module;
 
 import com.hellblazer.lamina.cortical.layer.Layer;
-import com.hellblazer.lamina.cortical.pathway.MaskPass;
+import com.hellblazer.lamina.cortical.pathway.MaskingPass;
 import com.hellblazer.lamina.cortical.pathway.Masking;
 import com.hellblazer.lamina.cortical.pathway.Source;
 import com.hellblazer.lamina.cortical.pathway.SumPass;
@@ -27,7 +27,7 @@ public final class CorticalModule {
     private final float[][] table = new float[Source.TABLE_SIZE][];
     private final TotalPass[] totals;
     private final SumPass[] sums;
-    private final MaskPass[] maskings;
+    private final MaskingPass[] maskings;
     private final Layer[] layers;
     private final float[] reductionTmp;
 
@@ -56,9 +56,9 @@ public final class CorticalModule {
             this.sums[w] = new SumPass(sums[w], batch);
             widest = Math.max(widest, this.sums[w].tmpSize());
         }
-        this.maskings = new MaskPass[maskings.length];
+        this.maskings = new MaskingPass[maskings.length];
         for (int m = 0; m < maskings.length; m++) {
-            this.maskings[m] = new MaskPass(maskings[m], batch);
+            this.maskings[m] = maskings[m].compile(batch);
             widest = Math.max(widest, this.maskings[m].tmpSize());
         }
         this.layers = layers.clone();
@@ -95,7 +95,7 @@ public final class CorticalModule {
         for (SumPass w : sums) {
             w.run(table, reductionTmp);
         }
-        for (MaskPass m : maskings) {
+        for (MaskingPass m : maskings) {
             m.run(table, reductionTmp);
         }
     }
