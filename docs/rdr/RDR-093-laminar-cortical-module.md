@@ -883,3 +883,4 @@ projection, one circuit. The performance design is a design; v1 builds only its 
   predictions recomputed with k·σ tolerances and characterization tests; a falsifiable Done; follow-on RDR
   for selectivity, learning and LIST PARSE; leaner seams; FP32 and event-based comparison; Phase 0 probe and
   transcription check. Added Performance design and the LIST PARSE closed-loop saddle evidence.
+- 2026-12-05: Gate round 2 — BLOCKED (1 Critical, 5 Significant, 0 ship-blocker(s)); blob `9a6669792121`; critique `dyad_rdr/093-gate-critique-2026-12-05-r2`.
