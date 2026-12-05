@@ -1,2 +1,2 @@
 indexing:
-  rdr_paths: [docs/rdr-092]
+  rdr_paths: [docs/rdr, docs/rdr-092]
