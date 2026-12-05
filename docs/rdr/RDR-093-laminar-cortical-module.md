@@ -24,87 +24,96 @@ Direction (2026-12-05): go ahead with the cARTWORD port, aiming at a generic LAM
 Grossberg's claim is that one canonical laminar circuit serves vision, speech and cognition. A laminar
 circuit is a model of a patch of neocortex built from its layers: layer 6 and layer 4 (the deep layers,
 which filter and briefly store input), layer 2/3 (the superficial layer, which groups what the deep layers
-hold into unitized categories), and sometimes layers 5 and 1. If the claim holds, a published model such as
-cARTWORD (Grossberg & Kazerounian 2011, speech) or LIST PARSE (Grossberg & Pearson 2008, working memory)
-should be the same layer kernels with different connections, signal functions, gates and constants, not a
-separate hand-written class per paper.
+hold into categories), and sometimes layers 5 and 1. An area is one such patch; areas stack, the upper one
+receiving from the lower one's layer 2/3. If the claim holds, published models such as cARTWORD (Grossberg &
+Kazerounian 2011, speech) and LIST PARSE (Grossberg & Pearson 2008, working memory) should be the same layer
+kernels with different connections, signal functions, gates and constants.
 
-This RDR is a proof point. It ports cARTWORD faithfully, term by term from the printed equations, onto
-module boundaries drawn from what the earlier ART-repo laminar code got right and wrong. The port is
-judged by cARTWORD's own figures. Reuse is kept in view through those boundaries, not through an engine or
-a configuration language: shared abstractions are extracted only when a second instantiation (LIST PARSE)
-shows what is actually shared.
+This RDR is a proof point. It ports cARTWORD term by term from the printed equations onto module boundaries
+drawn from what the earlier ART-repo laminar code got right and wrong, and judges the port against
+cARTWORD's figures. It does not test cross-paper reuse; that is the follow-on RDR's job (below).
 
 ### Enumerated gaps to close
 
-#### Gap 1: Neither standalone masking field works as a list chunker
+These four gaps are closed by this RDR's Done criteria (Validation).
 
-A masking field is a layer 2/3 network of list chunks. A list chunk is a cell that stands for one sequence
-of items held in working memory, and the field's competition lets the chunk for the longest matching
-sequence suppress chunks for its parts. dyad has two ports, and neither works.
+#### Gap 1: No dyad circuit reproduces a published figure set
+
+A list chunk is a cell that stands for one sequence of items held in working memory. A masking field is a
+layer 2/3 network of list chunks whose competition lets the chunk for the longest matching sequence
+suppress chunks for its parts. dyad has two masking-field ports, and neither reproduces its paper.
 
 - `MaskingField` (Kazerounian & Grossberg 2014) cannot reproduce that paper's Figs 6-8 from the printed
-  equations. Four gains are printed nowhere, and the one fit found under unprinted readings does not
-  survive another noise seed, N = 1, or 5 items (`docs/masking-field/kg2014-fig6-8-replication.md`).
-- `ListParseMaskingField` (LIST PARSE eqs 4-8) gets the Fig 13 winner order and timing right. Its
-  amplitude is 25-35% low (a drive imbalance of about 3.5x), and one primed chunk goes negative
-  (`docs/masking-field/listparse-2008-port.md`).
-- On selectivity, longer chunks steal every list of N <= n-2 items. There is no order selectivity, and
-  learning the weights at Fig 13 amplitudes needs at least 3.1e5 presentations
-  (`docs/masking-field/listparse-selectivity.md`).
+  equations: four gains are printed nowhere, and the one fit found does not survive another noise seed
+  (`docs/masking-field/kg2014-fig6-8-replication.md`).
+- `ListParseMaskingField` (LIST PARSE eqs 4-8) gets the Fig 13 winner order and timing right, but its
+  amplitude is 25-35% low and one primed chunk goes negative (`docs/masking-field/listparse-2008-port.md`).
 
-Both fields run open loop: nothing confirms a chunk by feeding back to the items that drove it.
+cARTWORD prints every constant (T2 `ART_seminar/cartword-2011-constants-page-check`). It is the first paper
+whose figures a faithful port can be held to.
 
 #### Gap 2: The laminar loop is missing
 
-A resonance is a state in which bottom-up input and a top-down expectation reinforce each other until
-they settle together. In Grossberg's account it is what selects a percept and what licenses learning.
-cARTWORD closes that loop with three mechanisms that dyad lacks.
+A resonance is a state in which bottom-up input and a top-down expectation reinforce each other until they
+settle together; in Grossberg's account it selects a percept and licenses learning. cARTWORD closes that
+loop with three mechanisms that dyad lacks:
 
-- A resonance gate G (eq 6) opens top-down feedback to the feature layer only once some list chunk exceeds
-  threshold.
-- Modulatory top-down feedback H(Y_i) (eq 13) can amplify a working-memory cell that already has
-  bottom-up support, but cannot fire one that has none. Modulatory means it scales existing activity;
-  driving means it can create activity on its own.
-- Habituative transmitter gates (eqs 7, 9, 11, 14, 16, 18, 19) deplete with use and recover slowly, so
-  each resonance ends and the next item can take over.
+- a resonance gate G (eq 6) that opens top-down feedback to the feature layer only once some list chunk
+  exceeds threshold;
+- modulatory top-down feedback through H(Y_i) (eq 13), where H is the Heaviside step (1 for a positive
+  argument, else 0). Modulatory means the feedback can amplify a cell that already has bottom-up activity but
+  cannot fire a silent one; driving means it can create activity on its own;
+- habituative transmitter gates (eqs 7, 9, 11, 14, 16, 18, 19): multipliers on a pathway that deplete with
+  use and recover slowly, so each resonance ends and the next item can take over.
 
-dyad's `HabituativeTransmitter` clamps its state to [0, 1] and allocates an array on every step, so it is
-not usable inside a faithful integration loop.
+dyad's `HabituativeTransmitter` clamps its state to [0, 1] and allocates an array per step, so it cannot
+sit inside a faithful integration loop.
 
-#### Gap 3: There is no reusable module; each paper has been hand-coded
+The modulatory gate is not a detail. The LIST PARSE closed-loop runs (`docs/masking-field/listparse-selectivity.md`,
+section "Closed loop", commit fdf97f9) measured what happens without it. In a working memory whose layer 4 cell
+X and layer 6 cell Y excite each other with gains b and e against decay a, the empty state of an item is a
+saddle point (an equilibrium that a small push in one direction grows away from) whenever b·e > a². LIST
+PARSE's printed constants give b·e = 0.7 × 0.05 = 0.035 against a² = 0.01. Its top-down term (eq 3) has no
+H gate, so uniform top-down weights write about 1e-5 into every item's layer 6, including an item never
+presented. Over repeated presentations that phantom item grew to Y = 0.35, as strong as the presented items,
+and the resonance that took off after about 250 presentations landed on the superset chunk containing the
+phantom; the list's own chunk was suppressed. cARTWORD's working memory has the same product (d·e = 0.7 ×
+0.05 against 0.1²), so its empty state is also a saddle. What keeps a never-driven item at zero is H(Y_i):
+no top-down input reaches a cell with no prior bottom-up activity. That makes exact zeros for never-driven
+items (OR-13) a load-bearing invariant.
 
-`MaskingField`, `ListParseMaskingField`, `GatedItemWorkingMemory` and `ListParseWorkingMemory` are
-separate classes. Each has its own convention sheet, its own signal functions and its own inhibition
-bookkeeping, and nothing is shared between them except the test-side `OdeFidelityChecker`. A third paper
-would be a fifth class.
+#### Gap 3: No kernel is shared between layers of the same role
 
-#### Gap 4: No paper shows learning from naive weights
+`MaskingField`, `ListParseMaskingField`, `GatedItemWorkingMemory` and `ListParseWorkingMemory` are separate
+classes, each with its own convention sheet, signal functions and inhibition bookkeeping. cARTWORD itself
+has two populations of each role (layer 6: F and Y; layer 4: E and X; layer 2/3: C^I and C^L). This RDR
+closes the gap within one paper: one kernel per role serves both populations of that role, shown by an
+acceptance test (Phase 1). Reuse across papers is not shown here.
 
-cARTWORD sets its bottom-up weights W by hand and sets the top-down weights M equal to them. Learning is
-"not simulated here" (p. 455). LIST PARSE prints learning laws but turns them off at its activity levels.
-The surveyed loop papers (T2 `ART_seminar/laminar-art-loop-survey`) all use fixed or hand-set weights.
-Whether a resonance-gated circuit can learn its own list chunks from naive weights is an open question.
-Answering it would go beyond every paper read.
+#### Gap 4: The ART-repo laminar code drifted from the papers
 
-#### Gap 5: The earlier ART-repo attempts drifted from the papers
+The ART repo's laminar code (`art-modules/art-cortical`, `art-laminar`) carries defaults no paper prints
+("20% modulation" and "50% strength feedback" in `Layer6`, `decayRate * 0.02`), and its acceptance gates were
+parity with its own earlier behaviour and benchmark accuracy (ART RDR-014, RDR-035), not a match to a
+published figure. The ART code survey (T2 `ART_seminar/art-laminar-code-survey`, cited below as "survey
+failure N") documents the rest: the shunting equation duplicated with sign drift, vectorized twins that
+average across lanes, resonance decided by if-statements, modulation applied as a gain multiply, allocation
+in step loops, and tests that never construct the class they validate. Each failure is the reason for one
+boundary in the Module boundaries section.
 
-The ART repo's laminar code (`art-modules/art-cortical`, `art-laminar`) carries parameter defaults that no
-single paper prints: "20% modulation" and "50% strength feedback" in `Layer6`, `decayRate * 0.02`, and
-masking-field and transmitter defaults that cite a 2016 paper not in the corpus. Its acceptance gates were
-parity with its own earlier behaviour and benchmark accuracy (ART RDR-014 success criteria, RDR-035 Step
-1), not quantitative match to a published figure. An engine designed before any one paper was reproduced
-had to fit several papers with one layer class per role, and the constants became engineering defaults.
+### Motivation this RDR does not close (the follow-on RDR)
 
-The ART code survey (T2 `ART_seminar/art-laminar-code-survey`) documents the rest:
-- the shunting equation duplicated with sign drift;
-- vectorized twins that use a block mean;
-- resonance decided by if-statements;
-- modulatory pathways applied as gain multiplies;
-- allocation in step loops;
-- tests that never construct the class they validate.
+A follow-on RDR, created when this one closes, owns three questions. They motivate the module boundaries
+but are outside Done.
 
-Each failure is the reason for one module boundary below.
+- **Cross-paper reuse.** Re-express LIST PARSE on the same kernels, with every `ListParse*` test passing
+  unchanged, and only then extract shared interfaces.
+- **List-chunk selectivity.** Both open-loop fields let longer chunks steal every list of N <= n-2 items,
+  with no order selectivity (`docs/masking-field/listparse-selectivity.md`); the LIST PARSE closed loop does
+  not fix either (section "Closed loop"). Whether cARTWORD's H gate changes that is open.
+- **Learning from naive weights.** cARTWORD sets its weights by hand and does not simulate learning
+  (p. 455); LIST PARSE prints learning laws but they barely move at its activity levels, and in FP32 they do
+  not move at all (same note). No paper read shows a resonance-gated circuit learning its own list chunks.
 
 ## Relationship to Prior RDRs
 
@@ -113,69 +122,64 @@ masking field and LIST PARSE.
 
 | Prior RDR | Relationship | What it means for this one |
 | --- | --- | --- |
-| dyad RDR-092 (closed, abandoned: the circuit added nothing beyond its learned grain) | Context | A list chunker that works is a precondition for any later circuit-tool experiment. This RDR does not reopen 092. |
+| dyad RDR-092 (abandoned: the circuit added nothing beyond its learned grain) | Context | A list chunker that works is a precondition for any later circuit-tool experiment. This RDR does not reopen 092. |
 | ART RDR-031 (ODE fidelity) | Precedent | Solver tests drive the production class; the step matches the cited ODE term by term; the gate matches a paper figure. Adopted unchanged. |
-| ART RDR-084 (accepted; LIST PARSE consolidation) | Precedent | Per-paper convention sheets in javadoc, and `OdeFidelityChecker` (finite-difference check of `step()` against an independent right-hand side). Both adopted. |
-| ART RDR-014 (closed; composable LAMINART engine) | Lesson | A pluggable `LayerDynamics` engine for vision and language at once, gated on parity with existing classes. It shows the cost of designing the general engine first. See Gap 5 and Alternatives. |
-| ART RDR-020 (closed; cortical-column DeepARTMAP) | Lesson | Open defects (an L5 amplification bug) and constants that needed calibration were carried in as prerequisites. Here a defect is a finding, never a calibration target. |
-| ART RDR-035 (closed; LAMINART realignment) | Lesson | Its OrientingSubsystem and Layer6TopDownTemplate needed calibration, and its facade risked becoming the destination (its risk 10). Here no facade, and replaced code is deleted in the same change. |
-| ART RDR-028 (closed; temporal language pipeline) | Context | Cites Grossberg (2021) naming cARTWORD the language instance of the canonical laminar circuit: the claim this proof point tests. |
-| ART RDR-009, 037, 046, 049, 053, 063, 065 (various) | History only | The survey (failure 15) lists their unfinished retirements and live defects. ART is frozen as history and nothing here changes it; dyad is the home. |
+| ART RDR-084 (accepted; LIST PARSE consolidation) | Precedent | Per-paper convention sheets in javadoc, and `OdeFidelityChecker`. Both adopted. |
+| ART RDR-014 (closed; composable LAMINART engine) | Lesson | A pluggable engine for vision and language at once, gated on parity with existing classes: the cost of designing the general engine before any paper was reproduced (Gap 4). |
+| ART RDR-020, RDR-035 (closed) | Lesson | Defects and constants needing calibration were carried in as prerequisites, and a facade risked becoming the destination. Here a defect is a finding, there is no facade, and replaced code is deleted in the same change. |
+| ART RDR-028 (closed; temporal language pipeline) | Context | Cites Grossberg (2021) naming cARTWORD the language instance of the canonical circuit: the claim this proof point tests. |
 
 ## Context
 
 ### Background
 
-On 2026-12-05 the K&G 2014 field failed its figures, the LIST PARSE port was written and gated, and the
-selectivity runs showed both fields fail as list chunkers (Gap 1). The loop survey (T2
-`ART_seminar/laminar-art-loop-survey`) ranked cARTWORD as the only paper that closes the full laminar loop
-with an explicit resonance gate. A page-image check (T2 `ART_seminar/cartword-2011-constants-page-check`)
-then found that every constant the survey had listed as missing is printed. cARTWORD is therefore the first
-paper with both a closed loop and a complete parameter set.
+On 2026-12-05 the K&G 2014 field failed its figures, the LIST PARSE port was gated, and the selectivity and
+closed-loop runs showed both fields fail as list chunkers. The loop survey (T2
+`ART_seminar/laminar-art-loop-survey`) ranked cARTWORD as the only paper read that closes the full laminar
+loop with an explicit resonance gate, and the page-image check found every constant printed.
 
 ### Technical Environment
 
-- Java 24+, Maven, FP32. Package `com.hellblazer.dyad.dynamics`, with test-side
-  `com.hellblazer.dyad.dynamics.fidelity` (`OdeFidelityChecker`, `Subjects`, per-equation references).
-- Project rules (ART `CLAUDE.md`, which dyad follows):
-  - Grossberg ODE fidelity (RDR-031).
-  - The integration loop is the hot path.
-  - Structure-of-arrays `float[]` state: one array per variable, not one object per cell.
-  - No allocation in `step`, a fused single pass per layer.
-  - No `synchronized`.
-- cARTWORD is small: 5 features, 5 items, 7 list chunks, about 60 state variables. The hot-loop
-  constraints matter for the research phases rather than for the figures. The P5 selectivity run took
-  734 s on 16 cores, and learning runs need 1e4 to 1e5 presentations.
+- Java 25 (`maven.compiler.release` 25), Maven, FP32. New package `com.hellblazer.dyad.cortical`; test-side
+  `com.hellblazer.dyad.dynamics.fidelity` (`OdeFidelityChecker`, `Subjects`). The pom today has JUnit only:
+  no JMH (the OpenJDK microbenchmark harness), no gpu-support, no Vector API module flag.
+- Project rules (ART `CLAUDE.md`, which dyad follows): Grossberg ODE fidelity (RDR-031); the integration loop
+  is the hot path; structure-of-arrays state (one `float[]` per variable, not one object per cell); no
+  allocation in a step; one fused pass per layer (one loop computing every term of a cell together); no
+  `synchronized`.
 
 ## Research Findings
 
 ### Investigation
 
-- cARTWORD page images pp. 452-455 (equations), read directly; pp. 448-451 (Figs 3-7) rendered at 250 dpi
+- cARTWORD page images pp. 452-455 (equations), read directly; pp. 447-451 (Figs 3-7) rendered at 250 dpi
   and read by eye. Full text: Sec. IV (protocol), Sec. V (equations).
-- dyad: `ListParseMaskingField`, `ListParseCircuit`, `ListParseWorkingMemory`, `MaskingField`,
-  `GatedItemWorkingMemory`, `HabituativeTransmitter`, `ShuntingCompetition`, `OdeFidelityChecker`, and the
-  three `docs/masking-field` notes.
-- ART: RDR-014, 020, 035, 084; `art-cortical/layers` (`Layer6`, `Layer23Parameters`, `CorticalCircuit`).
-- A throwaway full-model probe of eqs 4-20, written for this RDR. It is numpy, double precision,
-  explicit Euler. Script: scratchpad `mf2/py/cw_full.py`. Results: T1 scratch `e758c964`.
+- dyad: the `ListParse*`, `MaskingField`, `GatedItemWorkingMemory`, `HabituativeTransmitter`,
+  `ShuntingCompetition` and `OdeFidelityChecker` sources, and the `docs/masking-field` notes. ART: RDR-014,
+  020, 035, 084 and the T2 code survey.
+- A full-model probe of eqs 4-20 (numpy, double precision, simultaneous explicit Euler), now only in the
+  session scratchpad; Phase 0 commits it. Results: T1 scratch `e758c964`. The probe and the figure readings
+  share one reader's transcription of the page images; Phase 0 adds an independent check.
 
 #### Dependency Source Verification
 
 | Dependency | Source Searched? | Key Findings |
 | --- | --- | --- |
-| `OdeFidelityChecker` (dyad test) | Yes | Relative tolerance 1e-3, absolute 1e-6 below 1e-3; at least two active, differing, coupled slots per sample; step treated as first-order Euler. Reused unchanged. |
-| `ListParseMaskingField` | Yes | Bitmask overlaps, fixed denominators, CSR members, Jacobi Euler, self-rate check (max rate·dt < 1.5). Its masking kernel is the pattern for eq 17; its self-inclusion default is the opposite of what cARTWORD needs (OR-7). |
-| `HabituativeTransmitter` | Yes | Clamps Z to [0, 1] and allocates `new float[n]` per step. Not usable; cARTWORD gates are written fresh. |
-| `ListParseWorkingMemory` | Yes | Same shunting form as cARTWORD eq 15 (on-center feedforward plus layer-6 feedback, off-surround over k ≠ i). Evidence that a layer 4 kernel is shared across papers. |
+| `OdeFidelityChecker` (dyad test) | Yes | Relative tolerance 1e-3, absolute 1e-6 below 1e-3. Its sampling mandate: each sample needs at least two active, differing, coupled slots. Treats a step as first-order Euler. Reused unchanged. |
+| `ListParseMaskingField` | Yes | Fixed denominators, simultaneous Euler, a self-rate check (max rate·dt < 1.5). Its masking kernel is the pattern for eq 17; its self-inclusion default is the opposite of what cARTWORD needs (OR-7). |
+| `HabituativeTransmitter` | Yes | Clamps Z to [0, 1] and allocates `new float[n]` per step. Not usable. |
+| `ListParseWorkingMemory` | Yes | Same shunting form as cARTWORD eq 15. |
 
 ### cARTWORD model as printed (Documented, page images pp. 452-455)
 
-Two stacked areas. Indices: items and features i = 1..5; list chunks J = 1..7, where chunks 1-5 are the
-singletons {1}..{5}, chunk 6 is {1,2,3} and chunk 7 is {1,4,5}. `[w]+ = max(w, 0)`. H(w) = 1 if w > 0,
-else 0.
+Indices: items and features i = 1..5; list chunks J = 1..7, where chunks 1-5 are the singletons {1}..{5},
+chunk 6 is {1,2,3} and chunk 7 is {1,4,5}. |J| is the number of items in chunk J. `[w]+ = max(w, 0)`.
 
-Signal functions. Each is a Hill function, a sigmoid of the form w^n / (h^n + w^n), or threshold-linear.
+A shunting equation has the form dx/dt = −Ax + (B − x)P − (x + C)Q: excitation P drives x toward the ceiling B,
+inhibition Q drives it toward the floor −C, so x stays in [−C, B] without clamping. An on-center
+off-surround layer is one where each cell excites itself (P) and inhibits its neighbours (Q sums over k ≠ i).
+
+Signal functions are Hill functions w^n / (h^n + w^n) (sigmoids) or threshold-linear:
 
 | Name | Definition | Eq |
 | --- | --- | --- |
@@ -197,7 +201,7 @@ Upper area (cognitive working memory and list chunks):
 - Layer 4 X (eq 15): dX_i/dt = −0.1X_i + (1 − X_i)[2e C^I_i Z^IX_i + e Y_i] − 1.25 X_i Σ_{k≠i}[2e C^I_k Z^IX_k + e Y_k].
 - Layer 2/3 list chunk C^L (eq 17): 0.5 dC^L_J/dt = −0.1C^L_J + [1 − C^L_J]{(70/|J|) Σ_i X_i W_iJ Z^XL_i + |J| f2(C^L_J Z^L_J)} − [C^L_J + 1] Σ_K g(C^L_K)|K|(1 + |K∩J|) / Σ_K |K|(1 + |K∩J|).
 
-Habituative gates. Every one has the form dZ/dt = ε(1 − Z) − Z(λs + μs²), with ε = 0.01, λ = 0.1, μ = 3:
+Habituative gates. Each has the form dZ/dt = ε(1 − Z) − Z(λs + μs²), with ε = 0.01, λ = 0.1, μ = 3:
 
 | Gate | Pathway | Driving signal s | Eq |
 | --- | --- | --- | --- |
@@ -209,659 +213,650 @@ Habituative gates. Every one has the form dZ/dt = ε(1 − Z) − Z(λs + μs²)
 | Z^XL | X to C^L | X | 18 |
 | Z^L | C^L self-excitation | C^L | 19 |
 
-Weights, set by hand (p. 455):
+Weights, set by hand (p. 455): W_11 = W_22 = W_33 = W_44 = W_55 = 0.1; W_16 = 0.15, W_26 = 0.1, W_36 =
+0.05; W_17 = 0.15, W_47 = 0.1, W_57 = 0.05; every other W_iJ = 0; and M_Ji = W_iJ (p. 454).
 
-- W_11 = W_22 = W_33 = W_44 = W_55 = 0.1;
-- W_16 = 0.15, W_26 = 0.1, W_36 = 0.05;
-- W_17 = 0.15, W_47 = 0.1, W_57 = 0.05;
-- every other W_iJ = 0, and M_Ji = W_iJ (p. 454).
-
-The off-surround coefficients 4 (eq 4) and 1.25 (eq 15) belong to different layers; they do not
-conflict.
+Working-memory property (derived). At an item with C^I_i = 0, eqs 13 and 15 linearized at Y = X = 0 (H off)
+have eigenvalues −0.1 ± √(d·e) = −0.1 ± 0.187: the zero state is a saddle because d·e = 0.035 > 0.1². An exact
+zero stays zero; any positive value grows at about 0.087 per unit and opens the η-weighted top-down via H.
 
 ### The pathway map that any module boundary must carry (Documented)
 
-This corrects a sketch in the brief ("top-down from area k+1's layer 2/3 to area k's layer 6"). cARTWORD
-prints something else:
-
 1. **Inter-area bottom-up**: lower layer 2/3 (C^I) drives both upper layer 6 (Y, eq 13) and upper layer 4
-   (X, eq 15). Each path has its own habituative gate.
-2. **Inter-area top-down**: upper layer 6 (Y) to lower layer 6 (F) (eq 4). It is driving once open,
-   passed through f1, and gated three ways: by the upper area's layer 2/3 through G, by Z^YF, and by the
-   shunt (1 − F).
-3. **Within-area layer 2/3 to layer 6**:
-   - lower: C^I to F, on-center with off-surround (eq 4), driving;
-   - upper: C^L to Y through adaptive weights M, modulatory through H(Y_i) (eq 13).
+   (X, eq 15), each through its own habituative gate.
+2. **Inter-area top-down**: upper layer 6 (Y) to lower layer 6 (F) (eq 4), driving once open, through f1,
+   gated by the upper area's layer 2/3 through G, by Z^YF, and by the shunt (1 − F).
+3. **Within-area layer 2/3 to layer 6**: lower C^I to F, on-center off-surround, driving (eq 4); upper C^L to
+   Y through weights M, modulatory through H(Y_i) (eq 13).
 4. **Within-area layer 4 to layer 6**: bE (eq 4) and dX (eq 13), driving.
-5. **Within-area layer 6 to layer 4**: e F Z^FE (eq 8) and e Y (eq 15), driving, inside on-center
-   off-surround layers.
-6. **Layer 4 to layer 2/3**: 2E Z^EI (eq 10), one to one; and X to C^L through the adaptive filter
-   (70/|J|) W Z^XL (eq 17). An adaptive filter is a weighted sum whose weights can be learned.
+5. **Within-area layer 6 to layer 4**: e F Z^FE (eq 8) and e Y (eq 15), driving.
+6. **Layer 4 to layer 2/3**: 2E Z^EI one to one (eq 10); X to C^L through the weighted sum (70/|J|) W Z^XL
+   (eq 17).
 7. **Area-level reductions**: G is one scalar computed from the whole upper layer 2/3 and read by every
-   lower layer 6 cell. H(Y_i) reads the target cell's own state, so that top-down term is not a function
-   of its source alone.
+   lower layer 6 cell. H(Y_i) reads the target cell's own state.
+
+This corrects the brief's sketch ("top-down from area k+1's layer 2/3 to area k's layer 6") and the survey's
+("2/3 to 6 via H(Y)"): the H(Y) path is within the upper area, and the inter-area path is 6 to 6.
 
 ### Simulation protocol (Documented from text and figure axes; gaps flagged)
 
-- Inputs are square pulses to one feature each, 50 ms long, back to back (p. 447). Amplitude is 0.1, read
-  from the INPUT axis of Figs 3, 5, 6 and 7. The text gives no amplitude.
-- Fig 3 (normal, "1-2-3"): I_1 on [0, 50) ms, I_2 on [50, 100), I_3 on [100, 150).
-- Fig 5 (silence, "1-_-3"): I_1 on [0, 50), nothing on [50, 100), I_3 on [100, 150).
-- Fig 6 ("1-*-3", where * is noise) and Fig 7 ("1-*-5"): noise on [50, 100), then I_3 (Fig 6) or I_5
-  (Fig 7) on [100, 150).
-- Noise: at each integration step one randomly chosen feature is stimulated. The paper says this is
-  equivalent to stimulating all five features at one fifth strength (p. 449). The filled block in Figs 6
-  and 7 has height 0.1.
-- Plots run from 0 to 600 ms. The text states no model time unit, integration method, step size, random
-  seed or initial values.
+- Inputs are square pulses to one feature each, 50 ms long, back to back (p. 447). Amplitude 0.1, read from
+  the INPUT axis of Figs 3, 5, 6 and 7; the text gives none.
+- Fig 3 ("1-2-3"): I_1 on [0, 50) ms, I_2 on [50, 100), I_3 on [100, 150). Fig 5 ("1-_-3"): silence on
+  [50, 100). Figs 6 ("1-*-3") and 7 ("1-*-5"), where * is noise: noise on [50, 100), then I_3 or I_5.
+- Noise: at each integration step one random feature is stimulated, which the paper calls equivalent to
+  stimulating all five at one fifth strength (p. 449).
+- Plots run 0-600 ms. No model time unit, integration method, step size, seed or initial values is stated.
+- Fig 4 replots the Fig 3 run with its feedback signals, including G. Figs 8 and 9 are jTRACE, another model.
 
-There are four simulation figures: 3, 5, 6 and 7. Fig 4 replots the Fig 3 run with its internal feedback
-signals, including G. Figs 8 and 9 are jTRACE, a different model.
+### cARTWORD figure targets (read by eye at 250 dpi, about ±5 ms and ±0.01; re-digitized in Phase 0)
 
-### cARTWORD figure targets (read by eye at 250 dpi; about ±5 ms and ±0.01; to be re-digitized in Phase 0)
-
-The percept is [C^I_i − 0.5]+, the "Restored Percept" row of each figure.
+The percept is [C^I_i − 0.5]+, the "Restored Percept" row of each figure. A primacy gradient is a working
+memory pattern in which earlier items are stored more strongly.
 
 | Fig | Quantity | Target |
 | --- | --- | --- |
-| 3 | percept intervals (peak value at time) | item 1: 138-240 ms (0.078 at 178); item 2: 188-300 (0.088 at 238); item 3: 300-380 (0.050 at 330); items 4 and 5 never |
-| 3 | list chunks | singleton 1 peaks about 0.75 at 75 ms; chunk 6 (1-2-3) rises at about 90 ms to 0.72 at 105, stays the largest, 0.58 at 600; singletons 4 and 5 sit near −0.7; chunk 7 falls to about −0.6 |
-| 3 | working memory at 300 ms | X = 0.17 / 0.16 / 0.14 (primacy: first item largest); Y = 0.72 / 0.68 / 0.62 |
-| 3 | item chunks C^I | peaks 0.58 at 175, 0.59 at 240, 0.55 at 330 |
-| 3 | features | F crosses 0.6 at about 102 / 145 / 238 ms and saturates near 0.95; E peaks 0.115 at 145, 0.115 at 205, 0.10 at 295; F_1 = 0.18 and E_1 = 0.035 at 50 ms |
+| 3 | percept intervals (peak) | item 1: 138-240 ms (0.078); item 2: 188-300 (0.088); item 3: 300-380 (0.050); items 4 and 5 never |
+| 3 | list chunks | singleton 1 peaks about 0.75 at 75 ms; chunk 6 rises at about 90 ms, stays the largest, 0.58 at 600; singletons 4, 5 near −0.7 |
+| 3 | working memory at 300 ms | X = 0.17 / 0.16 / 0.14 (primacy); Y = 0.72 / 0.68 / 0.62 |
+| 3 | features | F crosses 0.6 at about 102 / 145 / 238 ms; F_1 = 0.18 and E_1 = 0.035 at 50 ms |
 | 4 | gate G | steps to 1 at about 45-50 ms and stays open to 600 ms |
-| 5 | percepts | item 1: 155-288 (0.10 at 205); item 3: 313-402 (0.052 at 350); item 2 never; a gap of about 25 ms between them |
+| 5 | percepts | item 1: 155-288 (0.10); item 3: 313-402 (0.052); item 2 never; a gap of about 25 ms |
 | 5 | working memory | Y_2 = X_2 = 0 throughout; X_1 about 0.20, X_3 about 0.17 at 600 |
-| 5 | list chunks | chunk 6 overtakes singleton 1 at about 140 ms and stays the largest |
-| 6 | percepts | item 1: 162-280 (0.10 at 208); item 2: 255-355 (0.075 at 295); item 3: 340-505 (0.09 at 395) |
-| 6 | list chunks | chunk 6 wins at about 150 ms, after item 3 arrives at 100 |
-| 6 | working memory at 300 ms | X_1 0.14, X_2 0.13, X_3 0.10, X_4 = X_5 about 0.075; Y_4 = Y_5 about 0.35 |
-| 7 | all | the mirror of Fig 6, with items 2 and 4, 3 and 5, and chunks 6 and 7 swapped; percepts 1, then 4, then 5 at the same times and heights |
+| 6 | percepts | item 1: 162-280 (0.10); item 2: 255-355 (0.075); item 3: 340-505 (0.09) |
+| 6 | working memory at 300 ms | X = 0.14, 0.13, 0.10, 0.075, 0.075; Y_4 = Y_5 about 0.35 |
+| 7 | all | the mirror of Fig 6 (items 2↔4, 3↔5, chunks 6↔7) |
 
-### Probe results: printed equations against the figures (Verified by spike, double precision)
+### Probe results (Verified by spike, double precision)
 
-Setup: printed constants and weights; activities 0 and gates 1 at t = 0; amplitude 0.1; dt = 0.005 model
-units, with 0.001 checked.
+Setup: printed constants and weights; activities 0 and gates 1 at t = 0; amplitude 0.1; dt 0.005 model units
+(0.001 gives the same numbers to three decimals). Quantitative numbers are in the predicted-outcome table
+(Phase 3).
 
-1. **The printed system reproduces Fig 3's structure under three readings, with one parameter fitted.**
-   The readings are: 10 ms per model unit, rectified g and f2 in eq 17, and the masking sum taken over
-   K ≠ J. Results:
-   - Percepts 114-238 (0.108), 181-308 (0.106) and 296-387 (0.057) against the targets above.
-   - G opens at 43 ms. Chunk 6 is the winner at 150, 300 and 600 ms (0.52, 0.70, 0.55).
-   - X at 300 ms is 0.171 / 0.152 / 0.132; Y is 0.76 / 0.70 / 0.59.
-   - F crosses 0.6 at 105 / 161 / 247 ms.
+1. **Three readings were selected, all on Fig 3, one also on Fig 6.**
+   - Time unit (OR-1): at 9 / 10 / 11 / 12 ms per unit the item-3 percept starts at 275 / 296 / 317 / 338
+     ms against 300. At 1 ms per unit everything is over by 128 ms; at 20 ms timing is about twice late.
+   - Self-inclusion in the masking sum (OR-7): with K = J included, only item 1 is perceived in Fig 3, and
+     nothing is restored in Fig 6. The LIST PARSE port found the opposite for LIST PARSE, so self-inclusion
+     is a property of each paper.
+   - Rectified chunk signals (OR-6): with even g and f2, negative chunks inhibit at nearly full strength
+     and G never opens in Fig 3.
+2. **Under those readings the structure of Figs 3-7 appears**: percepts in order, chunk 6 the winner, G
+   open at 43 ms, a primacy gradient, the Fig 5 silence gap with Y_2 = X_2 = 0 exactly, restoration of item
+   2 (Fig 6) and item 4 (Fig 7) after the final item arrives, and exact Fig 6/Fig 7 mirror symmetry.
+3. **Quantitatively the first and last percepts miss.** Item 1 starts early in every run (−24 ms in Fig 3,
+   −41 in Fig 5, −52 in Fig 6), and the last percept of Figs 5 and 6 is late or weak.
+4. **The early feature trace fits no single time unit.** F_1 at 50 ms is 0.33 against 0.18; a fit of F_1
+   alone wants about 20 ms per unit, and E_1 disagrees with that by about 1.5x. One suspected cause of the
+   early item-1 percept, among others (initial state, input onset, the paper's unstated method).
+5. **Three readings are immaterial** (under 5 ms or 0.005 on every quantity): f2(C Z) against f2(C)·Z in
+   eq 17; driving Z^L with C^L against [C^L]+; the eq 14 superscript typo.
+6. **With per-step random noise, the restored word depends on the draw.** Fig 7 restores "1-4-5" in 2 of 6
+   seeds and Fig 6 is correct in 3 of 4. A likely mechanism, not tested: the chunk weight on the middle item
+   (0.1) is twice that on the final item (0.05), so a lead from the noise outweighs the final item.
 
-   Items 2 and 3 are close. Item 1 begins 24 ms early and peaks 38% high. dt 0.001 gives the same
-   numbers to three decimals.
-2. **The time unit is pinned at about 10 ms by Fig 3 alone.** At 9 / 10 / 11 / 12 ms per unit, the item-3
-   percept starts at 275 / 296 / 317 / 338 ms against 300. At 1 ms per unit everything is over by 128 ms.
-   At 20 ms per unit the order is right but all timing is about twice as late.
-3. **Self-included masking fails cARTWORD.** At 10 ms per unit with the sum over all K, only item 1 is
-   ever perceived in Fig 3, and in Fig 6 nothing is restored. The LIST PARSE port found the opposite for
-   LIST PARSE (self-exclusion gave runaway winners). So self-inclusion is a property of each paper, not a
-   convention of a shared kernel.
-4. **Even (unrectified) g and f2 fail.** Negative chunks then inhibit at nearly full strength, G never
-   opens in Fig 3, and no item resonates.
-5. **Three readings are immaterial**, each changing the gate quantities by under 5 ms or 0.005:
-   - f2(C Z) as printed in eq 17 against f2(C)·Z as the text describes it;
-   - driving Z^L with C^L against driving it with [C^L]+;
-   - the eq 14 superscript typo, because Z^IY and Z^IX obey identical equations from identical starts.
-6. **Figs 5, 6 and 7 pass structurally and miss quantitatively at the Fig 3 time unit.**
-   - Fig 5: item 2 is never perceived, Y_2 = X_2 = 0 exactly, and there is a gap. But item 3's percept is
-     late and weak: 394-458 ms at 0.027, against 313-402 at 0.052.
-   - Figs 6 and 7 with the one-fifth deterministic noise: item 2 (or 4) is restored after the final item
-     arrives, and Fig 7 is the exact mirror of Fig 6. The last percept is weak: 0.030 against 0.09.
-7. **With per-step random noise, the restored word depends on the noise draw.** Fig 7 restores "1-4-5" in
-   2 of 6 seeds; the other 4 restore "1-2-3" although item 5 was presented. Fig 6 is correct in 3 of 4
-   seeds. dt 0.001, 0.005 and 0.02 give the same outcome at seed 1. A likely mechanism, not tested: the
-   chunk weight on the middle item (0.1) is twice the weight on the final item (0.05), so a lead from the
-   noise outweighs the final item. The paper's equivalence claim holds in the mean but not draw by draw.
-8. **The early feature trace fits no single time unit.** F_1 at 50 ms is 0.33 in the model (10 ms per
-   unit) against 0.18 in the figure. A two-equation fit of F_1 alone wants about 20 ms per unit, and E_1
-   disagrees with that by about 1.5x.
+**Hold-out accounting.** No figure is held out. Fig 4 is the Fig 3 run and Fig 7 is Fig 6 mirrored, so they
+are consistency checks, not independent tests. That leaves three independent runs (Figs 3, 5, 6). The
+readings were selected on Fig 3 and Fig 6, and the probe had seen Fig 5 before this RDR was written. Fig 5
+is the least contaminated run, not an unseen one.
 
 ### Open readings the text leaves to the implementer
 
-Each becomes a named construction parameter, with the default the evidence selects. Ruling out a reading
-is recorded in a test. OR-1 to OR-7 below are load-bearing.
+Readings that select behaviour are construction or run parameters, each with the default the evidence
+selects: OR-1 to OR-7. The rest are fixed interpretations written in the javadoc convention sheet.
 
-- **OR-1 Time unit.** Not stated. Default 10 ms per model unit, fitted on Fig 3 percept onsets only and
-  then held fixed for Figs 5-7 (probe finding 2).
-- **OR-2 Input amplitude.** Not in the text. 0.1, read from the figure axes.
-- **OR-3 Initial values.** Not stated. Activities 0; gates 1, their recovered level. The Fig 5 mechanism
-  needs exact zeros (OR-13).
-- **OR-4 Integration method and step.** Not stated. Explicit Euler with simultaneous update, dt 0.005
-  units (0.05 ms) (Stepping scheme below).
-- **OR-5 Noise.** Per-step random choice, with step size and generator unstated, against the stated
-  one-fifth equivalent. The figure gates use the deterministic equivalent; random noise is a robustness
-  experiment (probe finding 7).
-- **OR-6 Signals of negative chunks in eq 17.** g and f2 are even functions. Rectified (probe finding 4).
-- **OR-7 Masking sum in eq 17.** Includes K = J or not. Excludes it (probe finding 3).
-- **OR-8 Argument of f2 in eq 17.** f2(C Z), as the equation prints it, or f2(C)·Z, as the text describes
-  it. Immaterial; use the equation.
-- **OR-9 Sum in eq 17's bottom-up term.** The sum over i is not printed; read as Σ_i.
-- **OR-10 Sum in eq 13's top-down term.** The sum over J is not printed (and the text writes the term in a
-  different order); read as Σ_J f2([C^L_J − γ_L]+) M_Ji.
-- **OR-11 Negative drive in eqs 19 and 14-18.** Chunks reach −0.75, and λs + μs² is positive again below
-  s = −λ/μ. Immaterial (probe finding 5); use the printed C.
-- **OR-12 Eq 14 superscript.** The right-hand side prints Z^IX where Z^IY is meant. Immaterial; the two
-  gates are kept as separate arrays anyway.
-- **OR-13 H(Y_i) with w > 0 strict.** Correct only if a never-driven item stays exactly 0.0f. That holds
-  under the equations (every term is a product with a zero), and a test pins it.
-- **OR-14 Typos with no effect.** Eq 15's heading calls X a layer 6 cell; eq 8's text cites "(5)" for its
-  off-surround.
-- **OR-15 Hand-set weights.** W and M are set by hand, and no learning law is printed in cARTWORD.
-- **OR-16 Weights for other lexicons (research phases only).** The rule W_iJ = 0.2(|J| − r + 1)/(|J| + 1),
-  with r the item's rank in the chunk's sequence, reproduces every printed weight. Its total weight
-  0.1|J| times 70/|J| gives every chunk the same drive, as p. 455 says. Assumed for lexicons the paper
-  does not print.
-- **OR-17 Early feature trace.** No single time unit fits F_1 and E_1 at 50 ms (probe finding 8). Open.
-- **OR-18 Quantitative misses at the fitted time unit.** Item 1 percept onset and peak (Fig 3), and the
-  last percept's height and timing (Figs 5 and 6). These are what the paper's unstated simulation did
-  differently, or what the readings above get wrong. Recorded, not tuned.
+- **OR-1 Time unit.** Not stated. Fitted once in Phase 0 by the objective stated there; the probe's value is
+  10 ms per unit.
+- **OR-2 Input amplitude.** 0.1, read from the figure axes.
+- **OR-3 Initial values.** Activities 0, gates 1 (their recovered level).
+- **OR-4 Integration.** Simultaneous explicit Euler, dt 0.005 units.
+- **OR-5 Noise.** Gates use the stated one-fifth deterministic equivalent; random noise is an experiment.
+- **OR-6 Negative chunk signals in eq 17.** g and f2 are even functions; rectified (selected on Fig 3).
+- **OR-7 Masking sum in eq 17.** Excludes K = J (selected on Figs 3 and 6).
+- **OR-8 Argument of f2 in eq 17.** f2(C Z), as printed. Immaterial.
+- **OR-9, OR-10 Unprinted sums.** Eq 17's bottom-up term is Σ_i; eq 13's top-down term is Σ_J f2([C^L_J − γ_L]+) M_Ji.
+- **OR-11 Negative gate drive.** Chunks reach −0.75, where λs + μs² is positive again. Use the printed C.
+  Immaterial.
+- **OR-12 Eq 14 superscript.** Prints Z^IX where Z^IY is meant. Immaterial; separate arrays.
+- **OR-13 H(Y_i) with a strict w > 0.** Correct only if a never-driven item stays exactly 0.0f, which the
+  equations guarantee (every input term is a product with a zero). Load-bearing: the zero state is a saddle
+  (Gap 2), so a leak of any size opens top-down feedback. Pinned by the never-driven invariant (Test Plan).
+- **OR-14 Typos with no effect.** Eq 15's heading calls X a layer 6 cell; eq 8's text cites "(5)".
+- **OR-15 Weights.** Hand-set; no learning law in cARTWORD.
+- **OR-16 Early feature trace.** No single time unit fits F_1 and E_1 at 50 ms. Open.
+- **OR-17 Quantitative misses at the fitted time unit.** The first and last percepts. Recorded, not tuned.
 
 ### Key Discoveries
 
-- **Verified** (spike): the printed cARTWORD equations, under OR-1, OR-6 and OR-7, produce the
-  resonance sequence, chunk choice, primacy gradient and gate timing of Fig 3. They also produce the
-  silence gap of Fig 5, restoration of the right item from future context in Figs 6 and 7 (deterministic
-  noise), and exact Fig 6/Fig 7 mirror symmetry.
-- **Verified** (spike): self-inclusion in the masking sum is paper-specific. LIST PARSE needs it,
-  cARTWORD fails with it.
-- **Verified** (spike): restoration under per-step random noise depends on the draw.
-- **Documented**: every cARTWORD constant is printed. The gaps are protocol (time unit, initial values,
-  method, noise) and three implied sums or rectifications.
-- **Documented**: inter-area top-down in cARTWORD runs from layer 6 to layer 6, gated by the upper area's
-  layer 2/3.
-- **Assumed**: FP32 explicit Euler in Java reproduces the double-precision probe to the gate tolerances.
+- **Verified** (spike): probe findings 1-6 above, including the hold-out accounting.
+- **Verified** (measurement, LIST PARSE closed loop): without an H gate, a working memory with b·e > a² grows
+  a phantom item from uniform top-down (Gap 2).
+- **Documented**: every cARTWORD constant is printed; the gaps are protocol and three implied sums or
+  rectifications. Inter-area top-down runs layer 6 to layer 6.
 
 ### Critical Assumptions
 
 - [x] With OR-1, OR-6 and OR-7, the printed equations reach Fig 3's structural targets. — **Status**:
   Verified — **Method**: Spike (double-precision probe)
-- [ ] FP32 Java Euler at dt 0.005 units matches the probe within 1e-3 on every gate quantity. —
-  **Status**: Unverified — **Method**: Spike in Phase 2 (the probe becomes the cross-check reference)
+- [ ] The probe's transcription of constants and equations matches the page images. — **Status**:
+  Unverified (one reader) — **Method**: Independent transcription in Phase 0
+- [ ] FP32 Java matches the double probe on event times and peaks within the Phase 2 bounds. — **Status**:
+  Unverified — **Method**: Spike in Phase 2
 - [ ] Zero activities and unit gates at t = 0 are the paper's initial state. — **Status**: Unverified (text
-  silent; the probe matches with them) — **Method**: Docs Only. Not checkable further; recorded as OR-3.
-- [x] The module boundaries from the ART survey carry the pathway map above (6-to-6 gated top-down, 2/3 to
-  both 6 and 4, area-level reductions), once the survey's top-down sketch is corrected. — **Status**:
-  Verified at design level (each constraint checked in the Module boundaries section); Phase 1 checks it
-  in code — **Method**: Source Search (survey and page images)
+  silent) — **Method**: Docs Only; recorded as OR-3
+- [ ] One role kernel per layer serves both cARTWORD populations of that role with no mode flag. —
+  **Status**: Unverified — **Method**: Acceptance test in Phase 1
 
 ## Proposed Solution
 
 ### Approach
 
-1. Port cARTWORD faithfully: two areas, eqs 4-20 term by term, printed constants, with OR-1 to OR-18 as
-   named readings.
-2. Build it in a new package, `com.hellblazer.dyad.cortical`, on module boundaries drawn from what the ART
-   code got right and wrong (next section): static kernels, typed pathways, layer 6, layer 4 and layer 2/3
-   kernels, a module, a two-method projection, and a stack.
-3. Gate it on Figs 3-7 with the gates stated below, before implementation.
-4. Leave LIST PARSE for later. It must be expressible on the same kernels without rework, but it is not a
-   requirement of this proof point. Shared interfaces are extracted only when that second instantiation
-   shows what is shared.
-5. Then the two research questions: selectivity, and learning from naive weights.
+Phase 0 commits the probe, re-digitizes the figures, cross-checks the transcription and fits the time unit,
+before any production code. cARTWORD is then ported term by term, OR-1 to OR-7 as named parameters, in
+`com.hellblazer.dyad.cortical` on the boundaries below, and gated on Figs 3-7 with the predictions stated in
+Phases 3 and 4. Only the scalar path is built; SIMD and GPU are designed now and built later, each behind an
+equivalence test against it.
 
 ### Module boundaries and architecture
 
-**Source.** The boundaries come from a read-only survey of the ART repo's laminar and cortical code (T2
-`ART_seminar/art-laminar-code-survey`, 2026-12-05). It was done by five package agents and one RDR agent,
-each citing file and line. The survey's author did not re-verify the line numbers, and neither did this
-RDR, so each citation below is a pointer to the evidence, not a measurement.
-
-**ART is history; dyad is the home.** The survey recommends resolving the ART copies and the dyad copies
-before porting, so that a fix does not land twice. That does not apply. The standing direction is to port
-into dyad and leave the ART repo alone: ART stays frozen as a record, and no fix lands there. The dyad
-copies of ART classes (`ShuntingCompetition`, `HabituativeTransmitter`, `CompetitiveQueuing`,
-`GatedItemWorkingMemory`) become legacy once the new kernels exist. They are left untouched and deleted
-when their callers move (Phase 5). They are not refactored first.
-
-**Scope.** Kept minimal, per the direction not to overindex: the cARTWORD port plus clean seams. Nothing below
+The boundaries come from the ART code survey (T2 `ART_seminar/art-laminar-code-survey`, 2026-12-05), which
+cites file and line for each failure; this RDR cites its failure numbers, not its lines. ART is frozen as
+history and dyad is the home, so the survey's "resolve the ART and dyad copies first" step does not apply.
+The dyad copies of ART classes (`ShuntingCompetition`, `HabituativeTransmitter`, `CompetitiveQueuing`,
+`GatedItemWorkingMemory`) are legacy, left untouched, and deleted when their callers move. Nothing below
 exists for a paper not yet ported.
 
-#### Package `com.hellblazer.dyad.cortical`
-
-| Unit | What it owns | Why this boundary (ART failure it answers) |
+| Unit | What it owns | Why this boundary |
 | --- | --- | --- |
-| `kernel` | Pure `static` functions over `float[]`: the shunting rate −Ax + (B − x)P − (x + C)Q, the one owner of that equation in the new code; signal functions (Hill and threshold-linear, as data); the habituative gate rate; the resonance gate G (eq 6); the modulatory factor H (eq 13). No objects in the step path. | The shunting equation is hand-written at 14 sites in `art-laminar` and in at least 9 competition implementations, with the floor sign drifting between (x + C) in grossberg-dynamics and (x − C) in art-cortical (survey failure 9). One owner makes the sign a single line under one fidelity test. |
-| `pathway` | Typed, immutable wiring records, each naming its source array, weights or gain, signal and gate: **Driving** (adds to the target's excitatory input); **Modulatory** (a term inside the target's excitatory input, multiplied by H of the target, never a multiply of the target's state); **OffSurround** (Σ_{k≠i} into the target's inhibitory input, computed as total minus self); **Habituated** (owns its gate state Z and ε, λ, μ); **AdaptiveFilter** (weights W or M; fixed in v1, instar and outstar laws added in Phase 6). | Modulation applied as a gain multiply: `CorticalCircuit.java:309` applies the layer 6 gain to layer 2/3 state and `:313` the layer 1 gain to the already-modified state; `Layer23.java:231` overwrites top-down priming; laminart `applyTopDownModulation` (`CanonicalLaminarCircuit.java:2323-2344`) multiplies layer 4 state after integration; the engine's `ShuntingL4` uses layer 1 as a multiplicative gain (`:63`, `:89`) that nothing writes (failure 5). A type that can only add a term inside the shunt cannot be misused that way. |
-| `layer` | `Layer6`, `Layer4`, `Layer23`: preallocated state and derivative arrays, and one fused loop per layer that reads its pathways inline. Each takes a params record whose every constant carries its equation and page. Kernels hold no default constants. | Uncited engineering constants: `Layer4.java:97,99,196,200,246`; `Layer6.java:250` (0.2f, "20% modulation"); `CanonicalLaminarCircuit.java:1176` (minL6 0.02), `:1334` (gain 2.0), `:1935` (threshold 0.015); `CircuitConfigurations.java:76-95`; `CARTWORDReinforcementGate.java:24,57` (failure 7). A dead term: `Layer23.java:188-192` computes a leak coefficient that is 1 for every valid time constant (failure 1). With a provenance field per constant, an uncited value has nowhere to sit. |
-| `module` | `CorticalModule`: one area's layer 6, 4 and 2/3 with their pathways, the area reductions (G), and module-owned scratch. Two methods: `derivatives()` (phase A, reads only time-t state) and `commit(dt)` (phase B). | Per-step allocation: `CanonicalLaminarCircuit.java:961,1012,1065,1078,1085,1241`; `Layer4.java:153,169,215,220,386` rebuild `ShuntingDynamics` per call; `HabituativeTransmitter.java:70` in ART and `:71` in dyad (failure 8). A one-step lag: layer 4 reads previous-step layer 6 (failure 14). Scratch owned by the module, and a split between derivative and commit, remove both. |
-| `module.Projection` | The inter-area seam, two methods. `bottomUp`: lower layer 2/3 drives upper layer 6 **and** upper layer 4, each through its own habituated pathway (eqs 13, 15). `topDown`: upper layer 6 drives lower layer 6 through f1, gated by the upper area's G and a habituated pathway (eq 4). | Keeps the engine's two-method `CircuitProjection` (a good pattern in the survey). The bottom-up and top-down sequence was hand-written 4 times (`CorticalCircuit.java:303-313`, `CorticalCircuitGPU` `:213-231` and `:249-259`, `CorticalCircuitOptimized:236-261`, failure 9). |
-| `module.Stack` | Steps every module's `derivatives()`, then every module's `commit(dt)`, so the whole hierarchy is one simultaneous Euler step. It asserts the self-rate bound each step. | Simultaneity has to span the stack: F reads the upper area's Y at time t. |
-| `cartword` | Two `CorticalModule` instances and one `Projection`. Level 1 is features and items (eqs 4-12); level 2 is working memory and list chunks (eqs 13-20). Two params records cite each printed constant. The input protocol is in milliseconds, converted once (OR-1). | The proof point. No class is specific to cARTWORD below this package. |
+| `kernel` | Pure `static` functions over `float[]`: the shunting rate (the one owner of that equation in the new code); Hill and threshold-linear signals with their constants as data; the habituative gate rate; G (eq 6); H (eq 13). | Survey failure 9: the shunting equation is hand-written at many sites with the floor sign drifting between (x + C) and (x − C). One owner puts the sign under one fidelity test. |
+| `pathway` | Immutable wiring records: **Driving** (adds to the target's excitation); **Modulatory** (a term inside the target's excitation, multiplied by H of the target); **OffSurround** (Σ_{k≠i}, as total minus self); **Habituated** (owns its gate array Z and ε, λ, μ). Weights are plain `float[]` fields of the pathway that reads them; there is no weight type until learning arrives. | Survey failure 5: modulation applied as a gain multiply on the target's state. A type that can only add a term inside the shunt cannot be misused that way. |
+| `layer` | `Layer6`, `Layer4`, `Layer23`: one fused cell loop each, reading its pathways inline; a params record whose every constant cites equation and page; no default constants. | Survey failures 1 and 7: uncited engineering constants and a dead leak term. With a provenance field per constant, an uncited value has nowhere to sit. |
+| `module` | `CorticalModule`: one area's three layers, its reductions (G), its state and scratch buffers. | Survey failures 8 and 14: allocation per step, and layer 4 reading previous-step layer 6. Module-owned buffers and the two-phase step remove both. |
+| `module.Projection` | The inter-area seam, two methods: `bottomUp` (lower C^I to upper Y and upper X, each habituated; eqs 13, 15) and `topDown` (upper Y to lower F through f1, gated by the upper G and Z^YF; eq 4). | Survey failure 9: the bottom-up/top-down sequence was hand-written four times. Keeps the survey's good two-method projection pattern. |
+| `cartword` | `CartwordCircuit`: two modules, one projection, the step sequence, two params records citing each printed constant, and the input protocol in milliseconds converted once (OR-1). | The proof point. There is no general stack class; with two areas the circuit sequences them itself. A stack is extracted when a third area exists. |
 
-**Correction to the survey's stacking sketch.** The survey routes top-down as "2/3 to 6 via H(Y)". In
-cARTWORD the H(Y_i) factor belongs to a **within-area** pathway: list chunks C^L to working-memory layer 6
-Y, through the adaptive weights M (eq 13), modulatory. The **inter-area** top-down runs from the upper
-area's layer 6 (Y) to the lower area's layer 6 (F) (eq 4), gated by G. The bottom-up projection feeds both
-of the upper area's deep layers. `Projection` follows the printed equations.
+**Resonance is not a detector.** G and H(Y_i) are Heaviside terms the paper prints inside its equations.
+They are evaluated in phase A like any other term: no resonance object, no latch, no predicate with side
+effects (survey failure 6, where resonance was decided by if-statements and a detector latched).
 
-**Resonance is not a detector.** G (eq 6) and H(Y_i) (eq 13) are printed Heaviside terms inside printed
-equations. They are evaluated in phase A like any other term. There is no resonance object, no latch, and
-no predicate with side effects. This is the boundary that answers survey failure 6:
-- `EnhancedResonanceDetector.java:150`, `CorticalCircuit.java:678,683` and `Layer6.java:167-169` decide
-  resonance with if-statements;
-- `CanonicalLaminarCircuit.java:1589-1624` calls `detector.update` inside `isResonating`;
-- `ResonanceDetector.java:138-150` latches.
+**Tests drive production.** Each module gets an `OdeFidelityChecker.Subject` that loads state into the
+production buffers and calls the production step. The figure gates drive `CartwordCircuit` (survey failure
+12: tests that constructed no layer, and parity tests that never compared against the scalar base).
 
-The project rule against if-statement approximations of ODEs (ART `CLAUDE.md`, RDR-031) forbids those. A
-Heaviside the paper prints is the ODE itself.
+**Kept as patterns**: validated params records, precomputed kernels, the two-method projection, dyad's
+allocation-free step and `OdeFidelityChecker`. **Not reused**: `GatedItemWorkingMemory`, which the survey
+proposed for eq 15 but which is the K&G 2014 gated form; eq 15 has `ListParseWorkingMemory`'s shape.
 
-**No vectorized twin in v1.** `VectorizedShuntingDynamics.java:112-113` and `VectorizedWorkingMemory.java:144`
-use a block mean (`reduceLanes`) where per-lane state is needed, so results depend on the vector width, and
-no test caught it (failure 2). The CPU, Vectorized and GPU L5 paths also diverge by size
-(`CanonicalLaminarCircuit.java:1093-1102` against `:277-300` and GPU `:1534`, split at 64; failure 3). A
-later SIMD path is admitted only as another `OdeFidelityChecker` subject of the same reference, checked
-lane by lane.
-
-**Tests drive production.** Each `CorticalModule` gets an `OdeFidelityChecker.Subject` that loads state into
-the production arrays and calls the production `derivatives()` / `commit(dt)`. The figure gates drive the
-production `Stack`. This answers survey failure 12:
-- ART's `Layer4TimingValidationTest:78,110` constructs no layer;
-- `GPUKernelParityTest:84-116` compares Vectorized against GPU and never the scalar base;
-- the ART fidelity `Subjects.java:49-54` uses a stub adapter.
-
-**Kept from ART and dyad** (survey good patterns): parameter records with validated builders
-(`Layer4Parameters:84-88`); precomputed kernels (`LateralInteractions:211-241`); the two-method projection;
-dyad's immutable `Params` record, allocation-free `step`, and `OdeFidelityChecker`.
-
-**Not reused for cARTWORD v1.** The survey suggested `GatedItemWorkingMemory` as the template for eq 15.
-It is not: it is the K&G 2014 gated form (eqs 2/3). Eq 15 has the LIST PARSE shunting shape of
-`ListParseWorkingMemory` (eq 2): on-center feedforward plus layer 6 feedback, off-surround over k ≠ i.
-`MaskingField` and `ListParseMaskingField` map later (Phase 5), with their own readings.
-
-#### Constraints the boundaries meet (checked against this RDR's evidence)
-
-1. **The pathway map.** Inter-area top-down is 6 to 6 with G; lower 2/3 drives upper 6 and 4: `Projection`.
-2. **An area reduction computed before the per-cell pass and read by another area.** G is computed in
-   `derivatives()` before the layer loops, and `topDown` reads it.
-3. **A term that reads its target's state.** `Modulatory` evaluates H on the target cell inside the
-   target's loop.
-4. **Per-instantiation readings.** Masking self-inclusion, signal rectification and the time scale (eq 17's
-   0.5) are params-record fields, not kernel conventions.
-5. **The hot-loop contract below.** No per-cell virtual call, copy or allocation.
-6. **Provenance.** Every constant arrives from a params record that cites equation and page.
+Constraints the boundaries meet, each checked by a Phase 1 or 3 test: `Projection` carries the pathway map;
+G is computed before the cell loops and read by the other area; `Modulatory` evaluates H on the target cell
+inside its loop; self-inclusion, rectification and eq 17's time scale are params fields; the hot-loop
+contract holds; every constant comes from a params record citing equation and page.
 
 ### Technical Design
 
-#### Hot-loop contract (binding whatever boundaries are chosen)
+#### Hot-loop contract
 
-- **State.** One `float[]` per population and per gate: F, E, C^I, Y, X, C^L and the seven Z arrays. They
-  are exposed zero-copy, as the existing dyad classes do. Weights W and M are dense `float[]` (5 x 7 here);
-  the masking kernel |K|(1 + |K∩J|) / Σ_K is precomputed at construction as a row-normalized `float[]`.
-  For large fields it is evaluated from bitmasks, as `ListParseMaskingField` does.
-- **Two-phase simultaneous Euler.** Phase A computes area reductions (G), then every derivative, from the
-  state at time t into preallocated scratch, for all populations and gates in both areas. Phase B commits
-  x += dt·dx. No population reads another's updated state within a step. There is no clamping: the
-  shunting terms bound the state.
-- **No virtual dispatch per cell per step.** Considered:
-  - (a) A hand-written final class per population (F, E, C^I, Y, X, C^L).
-  - (b) Role kernels (`Layer6`, `Layer4`, `Layer23`) whose single fused loop runs over typed pathway
-    arrays, one inner loop per pathway kind, with no switch on kind and no call through an interface.
-  - (c) Open term lists, interpreted per cell through a switch on a term code.
-  - (d) Per-term methods that accumulate into P and Q scratch arrays: one pass per pathway.
-  - (e) Generated code.
-
-  Choice: (b). cARTWORD has two populations of each role with different term sets (F and Y; E and X; C^I
-  and C^L), so the role kernel is shown by this one paper, not assumed. The pathway kinds are a closed
-  set (driving, modulatory, off-surround, habituated, adaptive filter), and each kind is a typed array the
-  loop reads directly.
-  - (a) is the fallback if the Phase 2 benchmark fails.
-  - (c) is a configuration language.
-  - (d) breaks the project's kernel-fusion rule (one pass per term instead of one pass per layer).
-  - (e) is out of proportion.
-
-  Off-surround totals take one O(n) pre-pass per off-surround pathway, so Σ_{k≠i} is total minus self.
-- **Signal functions as data, not code.** f1, f2, g (cARTWORD) and LIST PARSE's cubic f1 and f2 are all
-  Hill functions w^n / (h^n + w^n) with n in {2, 3}, optionally applied to [w − γ]+. One `static` method
-  takes (γ, n, h, rectify) as final fields set at construction. Its branches are loop-invariant, so it adds
-  no virtual call, and a new paper's signal function is new data.
-- **Gains that depend on size are precomputed.** For example 70/|J| and |J| in eq 17, or LIST PARSE's
-  20/(10 + J) and 0.001 J. They become `float[]` per chunk at construction.
-- **Per-population time scale.** A scalar multiplier per population (eq 17's 1/0.5), plus the paper's time
-  unit (OR-1) applied only at the input-protocol boundary (milliseconds to model units). The kernels never
-  see milliseconds.
-- **Constants.** Each area takes a record of its printed constants with a `published()` factory that cites
-  each equation. Readings are explicit record fields whose defaults the evidence selects, the pattern of
-  `ListParseMaskingField.Params`.
-- **FP32 throughout.** Sums over at most 64 elements accumulate in `float`. The probe in double is the
-  reference.
+- **State** lives in buffers owned by each module (Performance design). Weights W and M are separate dense
+  `float[]` (5 × 7), because M = W^T is a printed equality, not a sharing rule.
+- **Two-phase simultaneous Euler.** Simultaneous (Jacobi) Euler means every derivative in a step is computed
+  from the state at time t, in both areas, before any state is replaced. Phase A computes the reductions
+  (G, off-surround totals, the masking and top-down sums). Phase B runs each layer's cell loop. No
+  population reads another's new state within a step. No clamping: the shunting terms bound the state.
+- **No virtual dispatch per cell.** Options considered: (a) a hand-written final class per population;
+  (b) role kernels whose single cell loop reads typed pathway arrays, one inner loop per pathway kind, with
+  no switch on kind and no interface call; (c) term lists interpreted per cell through a switch; (d) one
+  pass per term accumulating into scratch; (e) generated code. Choice: (b). (c) is a configuration
+  language; (d) breaks kernel fusion; (e) is out of proportion.
+- **What (b) must show.** The two populations of a role share the shunting skeleton and little else:
+  F has an off-surround and a gated top-down term, Y has a modulatory term and none; C^I has no inhibition,
+  C^L has the masking term with floor −1. Under (b) the differences are data: pathway arrays (empty where a
+  population has none of a kind), signal parameters, the time-scale factor and the floor C. Acceptance
+  test: one `Layer23` class instantiated twice serves C^I (eq 10) and C^L (eq 17), and one `Layer6` serves F
+  and Y, with no mode flag, no branch on population, and no `instanceof`; checked by a source scan plus the
+  fidelity checks on both instances.
+- **Fusion.** The cell loop is the outer loop. For each cell it reads that cell's state and each pathway's
+  input once, accumulates P and Q in local variables, and writes the new state once. Reductions run in a
+  pre-pass. Layers are separate loops; fusing F, E and C^I into one loop over i is what the hand-fused oracle
+  does, and the JMH comparison measures the cost of not doing it.
+- **Fallback triggers** for (a), for a role or for all: the acceptance test cannot pass without a mode flag
+  or branch on population (generality), or a role-kernel step is more than 1.2x the hand-fused step in JMH
+  (speed). Either is recorded with its evidence.
+- **Signal functions as data.** f1, f2 and g are Hill functions with n = 2; one `static` method takes (γ, n,
+  h², rectify) as final fields set at construction, so a new signal function is new data.
+- **Precomputed constants.** 70/|J| and |J| (eq 17) are `float[]` per chunk; the masking denominators are
+  precomputed; Hill h² values and the time-scale factor (1/0.5 for eq 17) are fields. Milliseconds are
+  converted to model units only at the input protocol.
+- **FP32 decision.** FP32 throughout, including every sum; no double accumulation. In cARTWORD the longest
+  sum has 7 terms, so its rounding error is below 7 ulp (an ulp, unit in the last place, is the spacing
+  between adjacent floats, 2^-24 relative). If FP32 misses the probe bounds, that is a finding: first
+  compare against the probe at the step where they part; compensated (Kahan) summation in float is the
+  remedy, which stays FP32.
 
 #### Stepping scheme and stability
 
-The self-rate of a population is |∂(dx_i/dt)/∂x_i|.
+The self-rate of a population is |∂(dx_i/dt)/∂x_i|: for a shunting cell, A + P_i + Q_i times its time
+scale. At the printed constants it reaches about 12 per unit (F) and 14 (C^L); gates reach ε + λ + μ ≈ 3.1.
+Explicit Euler is stable for rate·dt < 2, and dt 0.005 gives about 0.07. f1 is nearly a step (half-saturation
+0.01), so the Y-to-F coupling is steep (up to about 195 per unit), and a self-rate check does not see cross
+terms. Two guards, as in `ListParseMaskingField`: a self-rate check asserting max rate·dt < 1.5 (computed in
+the cell loop behind a `static final` flag, so the JVM's just-in-time compiler removes it in production), and a dt-halving test on
+every gate quantity.
 
-- For a shunting cell it is A + P_i + Q_i, plus any self-signal term, times the population's time scale.
-- At the printed constants the largest self-rates are about 12 per unit (F: off-surround 4·Σ[C^I − 0.5]+
-  at most about 8, plus excitation) and about 14 per unit (C^L, because of the factor 2).
-- Gates are at most ε + λ + μ ≈ 3.1 per unit.
+G and H switch discontinuously, and Euler places each switch to within one step (0.05 ms). A pointwise
+comparison across a switch can differ by a full jump, so every comparison between two runs (FP32 against
+the probe, dt against dt/2, Fig 7 against Fig 6, SIMD or GPU against scalar) uses three measures:
 
-Explicit Euler is stable for rate·dt < 2, so dt = 0.005 units gives rate·dt of about 0.07. f1 is nearly a
-step (half-saturation 0.01). That makes the Y-to-F coupling steep: up to about 195 per unit through 3·f1'.
-This is a cross term, which a self-rate check does not see. So the production integrator carries two
-guards, as `ListParseMaskingField` does:
+1. event times (percept onsets and offsets at γ_I, G opening, F crossing 0.6, chunk overtakes), within a
+   stated time bound;
+2. peak values, within a stated value bound;
+3. pointwise values only at samples at least 2 ms from any event in either run.
 
-1. A per-run self-rate check that asserts max rate·dt < 1.5.
-2. A dt-halving convergence test: every gate quantity at dt and dt/2 agrees within a tenth of its gate
-   tolerance. The probe already agrees to three decimals between dt 0.005 and 0.001.
+### Performance design
 
-G and H switch discontinuously. Euler places each switch to within one step (0.05 ms), far inside the
-10 ms timing tolerance.
+Sizes. cARTWORD has 69 state values (30 in area 1, 25 in area 2's items, 14 in its chunks); a 600 ms run is
+12,000 steps and costs milliseconds. This section is for the follow-on's sizes: a field over every ordered list
+of up to 4 items from a 5- to 9-item alphabet has 205 to 3,609 chunks, selectivity sweeps run one network per
+list over several seeds, and learning needs 1e4 to 1e5 presentations. v1 stays scalar; the seams are fixed
+now so that SIMD and GPU later change kernel bodies, not module interfaces.
+
+#### Buffers: reads, writes, iteration
+
+- **Layout.** Each module owns one state slab, a single `float[]` holding every variable of the area at a
+  fixed offset (F at 0, E at 5, ...), and every kernel takes (array, offset, length). Structure-of-arrays
+  holds inside the slab: each variable is a contiguous run. One slab per area gives one allocation, one
+  locality region, and one array to snapshot.
+- **Ping-pong, not derivative-then-commit.** Each module owns two slabs, `cur` and `next`. Phase B writes
+  next = cur + dt·f(cur) in the loop that computes f, so there is no derivative buffer and no commit pass;
+  against a derivative buffer plus in-place commit, that saves one buffer and one read-modify-write pass over
+  all state per step, and it is the shape a GPU wants. The circuit swaps both modules' references together
+  at the end of a step (no copy), because each area reads the other's `cur`. `OdeFidelityChecker` treats a
+  step as first-order Euler, so it checks (next − cur)/dt directly.
+- **Scratch.** Reductions write a small preallocated scratch array per module: G, three off-surround
+  totals, td_i (5), b_J (7), m_J (7). Nothing is allocated after construction (the JFR check, Test Plan).
+- **Read and write sets.** Each state value is written exactly once per step. Gate updates fuse into the
+  loop that reads the gated pathway, because the driving signal s is already in a register there:
+
+  | Pass | Reads (cur) | Writes (A: scratch; B: next) |
+  | --- | --- | --- |
+  | A: area-1 reductions | C^I, I, F | Σ[C^I − γ_I]+, Σ(I + F) |
+  | A: area-2 reductions | C^L, X, Y, C^I, Z^IX, Z^XL | G, td_i, b_J, m_J, Σ(2e C^I Z^IX + eY) |
+  | B: F (Layer6) | F, I, E, C^I, Y, Z^YF, G, totals | F, Z^YF |
+  | B: E (Layer4) | E, I, F, Z^FE, totals | E, Z^FE |
+  | B: C^I (Layer23) | C^I, E, Z^EI | C^I, Z^EI |
+  | B: Y (Layer6) | Y, C^I, Z^IY, X, td_i | Y, Z^IY |
+  | B: X (Layer4) | X, C^I, Z^IX, Y, total | X, Z^IX, Z^XL |
+  | B: C^L (Layer23) | C^L, Z^L, b_J, m_J | C^L, Z^L |
+
+  All phase B loops read only `cur` and scratch, so their order is free and they could run concurrently.
+- **Zero-copy across boundaries.** `Projection` reads the other module's `cur` slab at an offset; nothing is
+  copied between areas. A test recorder copies selected values into a preallocated buffer every 1 ms (20
+  steps), never the full state per step, and detects event times from consecutive samples.
+- **The masking sum, factored.** Eq 17's inhibition m_J = Σ_{K≠J} g_K|K|(1 + |K∩J|) / D_J, with
+  D_J = Σ_{K≠J} |K|(1 + |K∩J|) a constant, read literally, is a dense matrix-vector product: O(chunks²) per
+  step, 49 entries here and 13 million at 3,609 chunks. Because |K∩J| counts the items K and J share, it
+  factors exactly:
+  - T = Σ_K g_K|K| (one pass over chunks);
+  - u_i = Σ_{K∋i} g_K|K| for each item i (one pass over chunk memberships);
+  - m_J = (T + Σ_{i∈J} u_i − g_J|J|(1 + |J|)) / D_J, where the subtracted term removes K = J (OR-7).
+
+  The cost is O(chunks × items per chunk), about 15,000 operations at 3,609 chunks instead of 13 million.
+  v1 implements the literal dense form, which a reviewer checks against the page; the factored form is the
+  first performance phase, admitted by equivalence to the dense form within the reduction bound below. The
+  bottom-up b_J is stored by chunk membership the same way.
+
+#### SIMD
+
+SIMD (single instruction, multiple data) runs one instruction over a vector of floats, its lanes, through
+the JDK Vector API (`FloatVector`, incubator module `jdk.incubator.vector`). The ART `simd-patterns` rules
+apply: `FloatVector.SPECIES_PREFERRED` held in a `static final` field; `loopBound` with a scalar tail;
+constants broadcast outside loops; FMA (fused multiply-add, one rounding for a·b + c); `max(0)` for [w]+ and a
+compare mask with blend for H; no SIMD below 64 elements.
+
+- **What vectorizes.** No cARTWORD loop has 64 elements, so a single cARTWORD network stays scalar. In the
+  follow-on, the chunk loops (C^L, Z^L, T, the m_J gather) vectorize over chunks. For the m_J gather each
+  chunk's member items are stored in 4 padded slots, slot-major, with a sentinel index pointing at a zero,
+  so Σ_{i∈J} u_i is 4 vector gathers with no ragged tail. The per-item u_i scatter is irregular and stays
+  scalar, or is transposed to an item-major member list.
+- **The batch dimension.** The main SIMD win at cARTWORD size is running many networks in lockstep: B lists
+  or seeds, with layout [variable][cell][batch] so the innermost loop runs over batch lanes. Every layer then
+  vectorizes over B, whatever its cell count.
+- **The ART block-mean bug, avoided by rule.** ART's vectorized twins called `reduceLanes` (a horizontal sum
+  across lanes) where each lane needed its own value, so results depended on the vector width (survey
+  failure 2). The rule here: a horizontal reduction is legal only when the lanes are cells of one network.
+  When lanes are batch members, G, the off-surround totals, T and u_i are per-lane sums over cells, done with
+  vertical adds; `reduceLanes` never crosses a batch.
+- **Never-driven lanes.** Masked blends and FMA on zero inputs must return exactly 0.0f; the never-driven
+  invariant (Test Plan) runs in the SIMD suite at every width.
+- **Equivalence to scalar.** Elementwise kernels are bit-identical to a scalar reference that calls
+  `Math.fma` in the same places. Reductions reorder sums: |Δ| ≤ n·2^-24·Σ|terms| for n terms. Full runs use
+  the three measures (event times within one step, peaks and pointwise within 1e-5), at every vector width
+  the API offers (64 to 512 bits) and at sizes 1, lanes − 1, lanes, lanes + 1 and 3,609, so tails are covered.
+- **Crossover.** Scalar below 64 elements, SIMD from 64 to about 65,000, GPU above that or at batch ≥ 64.
+  These are ART measurements on an M4 Max; dyad re-measures them with JMH before relying on them.
+
+#### GPU
+
+A GPU dispatch costs about 0.3 ms, so a single cARTWORD run would pay 3.6 s of overhead to save milliseconds,
+and a single 3,609-chunk field with the factored masking sum (about 15,000 values) is inside the SIMD range.
+The GPU case is the batch: a sweep of 205 to 3,609 such networks, millions of values per step.
+
+- **Framework.** gpu-support (`com.hellblazer.gpu-support`): `ComputeService` picks Metal (Apple's GPU API),
+  then OpenCL (the portable one), then CPU; `ResourceHandle` frees each native buffer in try-with-resources
+  (RAII: a resource lives exactly as long as its owner's scope); `MemoryPool` reuses buffers;
+  `CICompatibleGPUTest` runs GPU tests where a GPU exists, with a non-vacuity assert so the suite cannot
+  skip on a machine that has one.
+- **Layout.** [variable][cell][batch], batch innermost, so adjacent work items (GPU threads) touch adjacent
+  addresses. Elementwise passes run one work item per (cell, batch); per-lane reductions (G, totals, T, u_i)
+  run one work group (threads sharing local memory) per batch member.
+- **Residency.** Both ping-pong slabs live on the device. A run encodes all its steps in one command buffer
+  (the GPU's queue of recorded work), slabs alternating, with no host synchronization per step. The host
+  reads back only results: per-lane event times and peaks detected on the device, and 1 ms recorder samples
+  when a test asks. On Apple silicon the buffers are `Arena` segments (the JDK's foreign-memory API), 4096-byte
+  aligned and wrapped as Metal shared storage, so the read-back is zero-copy.
+- **First kernel.** The fused batch cell pass for the chunk layer, C^L and Z^L, with the factored masking
+  sum. The dense masking matrix-vector product is not a GPU candidate once the factorization exists.
+- **Equivalence.** As for SIMD, per lane: one step from identical state within the reduction bound, full
+  runs by the three measures, and the never-driven invariant on every lane. Fast-math stays off (Metal
+  `fastMathEnabled` false; no OpenCL `-cl-fast-relaxed-math`): it changes rounding and can create or erase a
+  zero.
+
+#### Phasing
+
+- **v1 (this RDR's Done):** scalar fused kernels, ping-pong slabs, the dense masking form, the hand-fused
+  oracle, and a JMH baseline.
+- **P1:** factored masking and chunk-membership bottom-up, scalar.
+- **P2:** SIMD over chunks and over the batch dimension; the pom gains `--add-modules jdk.incubator.vector`
+  for the compiler and surefire (Maven's test runner).
+- **P3:** GPU batch through gpu-support; the pom gains gpu-support and `--enable-native-access=ALL-UNNAMED`.
+
+Each of P1-P3 is its own bead, triggered by the follow-on's sizes. Each lands only with an equivalence test
+against the scalar path and a JMH number showing the gain, and none may change a fidelity gate or a figure
+gate's tolerance. The scalar path stays as the oracle.
 
 ### Existing Infrastructure Audit
 
 | Proposed Component | Existing Module | Decision |
 | --- | --- | --- |
-| Shunting rate kernel | `ShuntingCompetition` (a dyad copy of the ART class) | Legacy once `cortical.kernel` exists. Not refactored; deleted when its callers move. |
-| Habituative gate kernel | `HabituativeTransmitter` (a dyad copy of the ART class) | Legacy. It clamps and allocates; the new kernel does neither. Its callers move in Phase 5, and it is deleted then. |
-| (none) | `CompetitiveQueuing`, `GatedItemWorkingMemory` (dyad copies of ART classes) | Not used by cARTWORD. Legacy, untouched. |
-| (none) | ART `art-cortical`, `art-laminar`, `art-grossberg-dynamics` | Frozen as history. Nothing is ported from them; their patterns and failures shape the boundaries. |
-| Layer 4 shunting kernel | `ListParseWorkingMemory` (eq 2) | Same shape as cARTWORD eqs 8 and 15. Left in place now; folded in when LIST PARSE is re-expressed, and deleted then. |
-| Masking-field kernel (eq 17) | `ListParseMaskingField` (eq 5) | Same shape, different gains, signals and self-inclusion. Folded in at the LIST PARSE step, not before. |
-| Fidelity checking | `OdeFidelityChecker`, `Subjects` | Reuse unchanged; one `Reference` per cARTWORD equation, written from the page images. |
-| K&G 2014 field | `MaskingField` | Out of scope; optionally a later third instantiation. |
+| Shunting rate kernel | `ShuntingCompetition` (dyad copy of ART) | Legacy; not refactored; deleted when its callers move. |
+| Habituative gate kernel | `HabituativeTransmitter` (dyad copy of ART) | Legacy: it clamps and allocates. Deleted when its callers move. |
+| (none) | `CompetitiveQueuing`, `GatedItemWorkingMemory` | Not used by cARTWORD. Legacy, untouched. |
+| (none) | ART `art-cortical`, `art-laminar`, `art-grossberg-dynamics` | Frozen as history. Patterns and failures shape the boundaries; no code is ported. |
+| Layer 4 and masking kernels | `ListParseWorkingMemory`, `ListParseMaskingField` | Same shapes as eqs 15 and 17. Left in place; the follow-on RDR folds them in. |
+| Fidelity checking | `OdeFidelityChecker`, `Subjects` | Reused unchanged; one `Reference` per cARTWORD equation. |
+| Benchmarks | none (no JMH in the pom) | JMH added in Phase 1, test scope. |
 
 ### Decision Rationale
 
-cARTWORD is the one paper read that closes the laminar loop and prints every constant, and the probe shows
-its printed equations reach its own figures under three readings. Neither masking field does that. A
-proof point on one faithful port gives the module boundaries a model that is known to work; designing the
-boundaries first, as ART RDR-014 did, gave them nothing to be checked against. The hot-loop contract makes
-reuse a matter of which kernel class and which constants record. The integration loop is the same either
-way.
+cARTWORD is the one paper read that closes the laminar loop and prints every constant, and its printed
+equations reproduce the structure of its figures under three readings selected on those figures. A proof
+point on one faithful port gives the boundaries a model known to work; ART RDR-014 designed the boundaries
+first and had nothing to check them against.
 
 ## Alternatives Considered
 
 ### Alternative 1: Per-paper hand-coded classes (the status quo)
 
-**Description**: write `CartwordCircuit` as one class, as `ListParseMaskingField` and `MaskingField` were
-written.
+**Description**: write `CartwordCircuit` as one class, as `ListParseMaskingField` and `MaskingField` were.
 
-**Pros**: the fastest path to the figures, and nothing speculative.
+**Pros**: the fastest path to the figures. **Cons**: four papers, four classes, nothing shared.
 
-**Cons**: four papers have already produced four classes and four convention sheets. Grossberg's
-one-circuit claim stays untested in code.
+**Reason for rejection**: the role kernels are the point. This alternative survives as fallback (a) and as
+the hand-fused oracle, kept as a test.
 
-**Reason for rejection**: the proof point is the module boundary. The port stays as close to the
-equations as this alternative would, but sits on kernels that LIST PARSE can reuse.
+### Alternative 2: A generic graph engine or configuration language up front
 
-### Alternative 2: A fully generic graph engine or configuration language up front
+**Description**: populations and pathways as a graph, with equations assembled from term lists at run time.
 
-**Description**: populations and pathways as a graph, with equations assembled from term lists at run
-time (ART RDR-014's direction, taken further).
+**Cons**: an indirection per term per cell, and a term language that must cover area reductions,
+self-reading gates, paper-specific self-inclusion and the masking kernel before any paper has shown which
+of these generalize. ART's engine of this kind drifted into engineering defaults (Gap 4).
 
-**Pros**: any paper is a configuration.
-
-**Cons**:
-- It costs an indirection per term per cell.
-- The term language must already cover the area reductions (G), self-reading gates (H(Y_i)), paper-specific
-  self-inclusion and the masking kernel, before any paper has shown which of these generalize.
-- ART's engine of this kind drifted into engineering defaults (Gap 5).
-
-**Reason for rejection**: the direction not to overindex, and the evidence that the general engine
-came before the papers it was meant to serve.
+**Reason for rejection**: the direction not to overindex, and that evidence.
 
 ### Alternative 3: Port art-cortical
 
-**Description**: bring `Layer4`, `Layer6`, `Layer23` and `CorticalCircuit` into dyad.
-
-**Reason for rejection**: the survey's failures 1-3 and 5-12. Constants cite no paper; modulation is a
-gain multiply; resonance is if-statements; steps allocate; tests do not construct the layers they claim to
-validate. ART stays frozen as history. Its good patterns (params records, precomputed kernels, the
-two-method projection) are kept as patterns, not as code.
+**Reason for rejection**: survey failures 1-3 and 5-12. ART stays frozen; its good patterns are kept as
+patterns, not code.
 
 ### Briefly Rejected
 
-- **Code generation from an equation spec**: out of proportion at 60 state variables, and it hides the
-  term-by-term correspondence a reviewer must check.
+- **Code generation from an equation spec**: out of proportion at 69 state values, and it hides the
+  term-by-term correspondence a reviewer checks.
 
 ## Trade-offs
 
 ### Consequences
 
-- Positive: the first dyad circuit with a closed laminar loop, judged on four published figures.
-- Positive: kernels shaped by two layer instances of each role inside cARTWORD itself (two of layer 6, two
-  of layer 4, two of layer 2/3, seven gates).
-- Negative: the masking-field and layer 4 code exist twice until the LIST PARSE step folds them together.
-- Negative: one reading (the time unit) is fitted. That is stated, and three figures are held out.
+- Positive: the first dyad circuit with a closed laminar loop, judged against four published figures.
+- Positive: role kernels shown on two populations of each role within one paper.
+- Negative: reuse across papers is untested until the follow-on; the layer 4 and masking code exist twice
+  until then.
+- Negative: three readings are selected on the figures they are judged by (hold-out accounting).
 
 ### Risks and Mitigations
 
-- **Risk**: genericity costs time in the hot loop.
-  **Mitigation**: the hot-loop contract, plus a Phase 2 benchmark. A cARTWORD step on the kernels must
-  run within 1.2x of a single hand-fused reference step (JMH, same dt, same machine).
-- **Risk**: readings the paper leaves open (OR-1 to OR-18) decide the outcome.
-  **Mitigation**: each is a named parameter, each excluded alternative is pinned by a test that records
-  its measured failure, and the one fitted reading is fitted on Fig 3 only.
-- **Risk**: stiff gates and dt. f1 is nearly a step, and G and H are discontinuous.
-  **Mitigation**: the self-rate check and the dt-halving test.
-- **Risk**: noise realizations decide restoration (probe finding 7).
-  **Mitigation**: the figure gates use the paper's stated deterministic equivalent. The random-noise
-  outcome is a recorded finding with its seed counts, not a tuning target.
-- **Risk**: the survey's boundaries cannot express a cARTWORD pathway without a special case.
-  **Mitigation**: the constraint list in the Module boundaries section is the acceptance check for the
-  boundaries.
+- **Risk**: the readings decide the outcome. **Mitigation**: each is a named parameter; each excluded
+  alternative is pinned by a test that records its measured failure; the time-unit objective is fixed before
+  the fit.
+- **Risk**: role kernels cost speed or need special cases. **Mitigation**: the two fallback triggers.
+- **Risk**: a rounding-level leak into a never-driven item. The zero state is a saddle and H(Y_i) opens full
+  top-down at any positive value (Gap 2), so one subnormal float (below 2^-126, kept at reduced precision)
+  can grow into a phantom item. Sources: an FMA or blend returning a tiny nonzero, flush-to-zero differing
+  between paths, GPU fast-math, a writer touching an unpresented item. **Mitigation**: the never-driven
+  invariant in the scalar, SIMD and GPU suites.
+- **Risk**: stiff gates and discontinuous switches. **Mitigation**: the self-rate check, dt-halving, and
+  event-based comparison.
+- **Risk**: noise draws decide restoration. **Mitigation**: gates use the stated deterministic equivalent;
+  random noise is a recorded experiment.
+- **Risk**: one transcription feeds both the probe and the Java references. **Mitigation**: the Phase 0
+  independent transcription.
 
 ### Failure Modes
 
-- **Visible**: a gate test fails with the measured value in its message. A self-rate assertion trips.
-  `OdeFidelityChecker` names the equation component that disagrees.
-- **Silent**:
-  - A never-driven item picks up a non-zero value (a noise floor, a denormal), H(Y_i) opens, and the
-    Fig 5 silence gap disappears. A test asserts Y_2 == 0.0f for the whole Fig 5 run.
-  - The milliseconds-to-units conversion is applied twice. The tests check the input protocol in
-    milliseconds at the boundary.
-- **Diagnosis**: run the probe (double precision) with the same reading flags and compare trace by trace.
+- **Visible**: a gate or characterization test fails with the measured value; a self-rate assertion trips;
+  `OdeFidelityChecker` names the disagreeing equation component. Diagnosis: run the committed probe with the
+  same reading flags and compare event by event.
+- **Silent**: a never-driven item leaves exactly zero and the Fig 5 gap disappears (the invariant test); the
+  milliseconds-to-units conversion is applied twice (protocol tests in milliseconds at the boundary).
 
 ## Implementation Plan
 
 ### Prerequisites
 
 - [x] The ART survey is in T2, and the Module boundaries section is written from it.
-- [ ] All Critical Assumptions verified or recorded as open readings (the FP32 match is checked in
-  Phase 2).
+- [ ] Phase 0 complete before any production code.
 
 ### Minimum Viable Validation
 
-The Fig 3 run, driven through the production module, yields percepts in order 1, 2, 3; chunk 6 as the
-winner at 300 ms; and G open before 50 ms, all at OR-1 = 10 ms per unit. The Fig 5 run keeps Y_2 and X_2
-exactly zero. Both are in scope for Phase 3.
+The Fig 3 run through the production circuit yields percepts 1, 2, 3 in order, chunk 6 the winner at 300 ms,
+and G open before 50 ms. The Fig 5 run keeps Y_2 and X_2 exactly 0.0f.
 
-### Phase 0: Targets (test data, no production code)
+### Phase 0: Reference, targets and time unit (no production code)
 
-Digitize Figs 3-7 from the 250 dpi renders into `docs/cartword/data/*.tsv`, with the per-trace pixel
-uncertainty. Expectation: the digitized values agree with the eyeballed table above within ±5 ms and
-±0.01. A larger disagreement means the table is corrected before any gate is coded.
+1. Commit the probe under `docs/cartword/probe/`: the script, a README with the exact command, its reading
+   flags (time unit, rectify, self-inclusion, noise mode, dt), and its output per figure as TSV: traces at
+   1 ms and every event time and peak named in the gates.
+2. Independent transcription: a reader who has not seen the probe or this RDR's equation section writes the
+   constants and equations from page images pp. 452-455 into `docs/cartword/transcription.md`. Diff it
+   against the probe and this RDR. Any disagreement is resolved against the page image and recorded.
+3. Digitize Figs 3-7 from the 250 dpi renders into `docs/cartword/data/*.tsv`, with a per-trace reading
+   uncertainty σ (time σ_t, value σ_a). A disagreement with the eyeballed table beyond ±5 ms or ±0.01
+   corrects the table.
+4. Fit the time unit with the committed probe. Objective, fixed now: the mean absolute error of the six
+   Fig 3 percept event times (onset and offset of items 1, 2, 3) against the digitized targets, over 8.0 to
+   14.0 ms per unit in 0.5 ms steps, ties to the smaller value. Freeze the result.
+5. Write `docs/cartword/probe/expected.tsv`: for every gate quantity, target, tolerance, probe value at the
+   frozen time unit, and the predicted verdict. If the frozen unit is not 10 ms or σ changes the
+   tolerances, the predictions in Phase 3 below are recomputed there before Phase 1 starts.
+
+Exit: the four artifacts committed; every disagreement resolved.
 
 ### Phase 1: Kernels, test first
 
-1. Write one `OdeFidelityChecker.Reference` per equation (4, 6-20), from the page images, with no
-   production imports. Add a `Subject` per `CorticalModule` that drives the production `derivatives()`
-   and `commit(dt)`.
-2. Write `cortical.kernel`, `cortical.pathway`, `Layer6`, `Layer4`, `Layer23`, `CorticalModule`,
-   `Projection`, `Stack` and the two `cartword` params records to make the checks pass.
-3. Add a test that the shunting rate has one owner: no other class in `cortical` writes
-   (B − x)P − (x + C)Q. A source scan is enough.
+1. One `OdeFidelityChecker.Reference` per equation (4, 6-20), written from the page images with no
+   production imports, and a `Subject` per module that drives the production step.
+2. The hand-fused oracle: one test-side class that steps all of eqs 4-20 in one method, written from the
+   transcription. It is the third independent implementation (with the probe and the role kernels), the
+   cross-check for Phase 3, and the JMH baseline.
+3. Add JMH (`org.openjdk.jmh`, test scope) and one benchmark: role-kernel step against oracle step, same dt.
+4. Write `kernel`, `pathway`, `Layer6`, `Layer4`, `Layer23`, `CorticalModule`, `Projection`, `CartwordCircuit`
+   and the two params records until the checks pass.
+5. The role-kernel acceptance test (Technical Design) and the one-owner scan for the shunting rate.
 
-Expectation: every component passes at relative error 1e-3 on samples that meet the sampling mandate. A
-deliberately wrong term (Σ including k = i in eq 15; f2 unrectified in eq 17) is caught by the checker.
-Falsifier: a correct-by-inspection kernel fails, which means the Reference or the reading is wrong. Fix
-whichever one disagrees with the page image.
+Expectation: every component passes the checker at relative error 1e-3; a deliberately wrong term (Σ
+including k = i in eq 15; unrectified f2 in eq 17) is caught. A correct-by-inspection kernel that fails
+means the Reference or the reading is wrong; fix whichever disagrees with the page image.
 
-### Phase 2: Areas in isolation
+### Phase 2: Areas in isolation; FP32 against the probe
 
-1. Run the lower area alone with G = 0 on Fig 3's input.
-2. Run the upper area alone, driven by the C^I trace recorded from step 1.
-
-Expectation: X shows a primacy gradient (X_1 > X_2 > X_3), and the FP32 traces match the probe within
-1e-3. Run the JMH benchmark here. If a role-kernel step is more than 1.2x a hand-fused step, fall back to
-per-population classes (hot-loop option (a)) and record why. Falsifier: an FP32/double gap above 1e-3 means float accumulation order
-matters; take the sums in double inside the kernel (no allocation, no copy) and record it.
+1. The lower area alone with G = 0 on Fig 3's input; the upper area alone driven by the recorded C^I trace.
+2. FP32 production against the probe: event times within ±0.5 ms (10 steps), peaks within 1e-3,
+   pointwise within 1e-3 away from events; the oracle against production within one step and 1e-5.
+3. JMH: role kernels within 1.2x of the oracle, or take fallback (a) and record why.
 
 ### Phase 3: Closed loop, Figs 3 and 4
 
-Gates, stated now:
+Tolerances are k = 2 times the Phase 0 reading uncertainty: with σ_t = 5 ms and σ_a = 0.01, ±10 ms and
+±0.02 absolute. They were set after the probe was run; they are not a pre-registration in the strict sense.
 
-- **G3.1 (structural)**: each of items 1, 2, 3 crosses γ_I in that order, exactly once; items 4 and 5
-  never do.
-- **G3.2 (structural)**: singleton 1 is the largest chunk before 90 ms; chunk 6 is the largest and
-  positive at 300 and 600 ms.
-- **G4 (structural)**: G opens before 50 ms and stays open to 600 ms.
-- **G3.3**: percept onsets and offsets within ±10 ms of the digitized targets.
-- **G3.4**: percept peaks within ±20%.
-- **G3.5**: X at 300 ms within ±0.01; Y within ±0.05.
-- **G3.6**: F crossing times (0.6) within ±10 ms.
+Structural gates: **G3.1** items 1, 2, 3 cross γ_I in that order, once each; items 4 and 5 never.
+**G3.2** singleton 1 is the largest chunk before 90 ms; chunk 6 is the largest and positive at 300 and 600
+ms. **G4** G opens before 50 ms and stays open to 600 ms. Quantitative gates: **G3.2q** chunk 6 at 600 ms;
+**G3.3** percept onsets and offsets; **G3.4** percept peaks; **G3.5** X and Y at 300 ms; **G3.6** F crossing
+times.
 
-The time unit is fitted here, once, by minimizing the G3.3 onset error over 8-14 ms in 0.5 ms steps.
+Predicted outcomes at 10 ms per unit (B = boundary, decided by the committed probe's unrounded value):
 
-Expected from the probe:
-- G3.1, G3.2, G4 and G3.5 pass.
-- G3.3 and G3.4 fail on item 1 (onset −24 ms, peak +38%) and pass on items 2 and 3.
-- G3.6 fails on item 2 by about 16 ms.
+| Gate | Item | Target | Probe | Error | Predicted |
+| --- | --- | --- | --- | --- | --- |
+| G3.3 onset / offset | 1 | 138 / 240 | 114 / 238 | −24 / −2 | fail / pass |
+| G3.3 onset / offset | 2 | 188 / 300 | 181 / 308 | −7 / +8 | pass / pass |
+| G3.3 onset / offset | 3 | 300 / 380 | 296 / 387 | −4 / +7 | pass / pass |
+| G3.4 peak | 1, 2, 3 | .078, .088, .050 | .108, .106, .057 | +.030, +.018, +.007 | fail, pass, pass |
+| G3.5 X | 1, 2, 3 | .17, .16, .14 | .171, .152, .132 | +.001, −.008, −.008 | pass ×3 |
+| G3.5 Y | 1, 2, 3 | .72, .68, .62 | .76, .70, .59 | +.04, +.02, −.03 | fail, B, fail |
+| G3.6 F crossing | 1, 2, 3 | 102, 145, 238 | 105, 161, 247 | +3, +16, +9 | pass, fail, pass |
+| G3.2q chunk 6 | 600 ms | .58 | .55 | −.03 | fail |
+| G4 G opens | — | 45-50 | 43 | — | pass |
 
-Each failing check is kept as a `@Disabled` test whose reason gives the measured value, as the LIST PARSE
-Fig 13 gate does.
+Quantities the probe has not reported (chunk 6 overtaking singleton 1; Fig 5 X at 600 ms; Fig 6 Y_4, Y_5)
+get their prediction in `expected.tsv` in Phase 0.
 
-Reading tests pin the exclusions with their measured failures:
-- self-included masking (only item 1 perceived);
-- even signals (G never opens);
-- 1 ms per unit (all percepts over by 128 ms).
+Every quantity gets two tests. The target gate passes, or is `@Disabled` with its measured value as the
+reason. A characterization test, always enabled, pins the measured FP32 value to the committed probe within
+the Phase 2 bounds, so a regression in a failing quantity is caught. Reading tests pin the excluded
+readings with their measured failures: self-included masking (only item 1 perceived), even signals (G never
+opens), 1 ms per unit (all percepts over by 128 ms).
 
-Falsifier: G3.1, G3.2 or G4 fails in FP32 where the probe passed. That is a port defect, not a finding.
+### Phase 4: Figs 5, 6 and 7, time unit frozen
 
-### Phase 4: Held-out Figs 5, 6 and 7, time unit fixed
+Deterministic one-fifth noise. Structural gates: **G5.1** item 2 never perceived, and Y_2, X_2 == 0.0f every
+step. **G5.2** a gap between the item 1 offset and the item 3 onset. **G6.1** percepts 1, 2, 3 in order, the
+item 2 percept after 100 ms, chunk 6 the winner after 100 ms. **G7.1** the same with 4, 5 and chunk 7.
+**G67** Fig 7 equals relabeled Fig 6 by the three measures: event times within one step, peaks and
+pointwise within 1e-5 (summation order changes under relabeling). Fig 7 is a consistency check of the port,
+not an independent test of the paper. Quantitative gates use the Phase 3 tolerances.
 
-Deterministic one-fifth noise.
+| Run | Item | Target (onset-offset, peak) | Probe | Predicted (onset / offset / peak) |
+| --- | --- | --- | --- | --- |
+| Fig 5 | 1 | 155-288, .10 | 114-279, .113 | fail (−41) / pass (−9) / pass (+.013) |
+| Fig 5 | 3 | 313-402, .052 | 394-458, .027 | fail (+81) / fail (+56) / fail (−.025) |
+| Fig 6 | 1 | 162-280, .10 | 110-277, .111 | fail (−52) / pass (−3) / pass (+.011) |
+| Fig 6 | 2 | 255-355, .075 | 270-367, .069 | fail (+15) / fail (+12) / pass (−.006) |
+| Fig 6 | 3 | 340-505, .09 | 387-449, .030 | fail (+47) / fail (−56) / fail (−.060) |
+| Fig 6 | X at 300 | .14, .13, .10, .075, .075 | .133, .128, .094, .076, .076 | pass ×5 |
 
-Structural gates:
-- **G5.1**: item 2 never perceived; Y_2 and X_2 exactly 0.0f throughout.
-- **G5.2**: a gap between the item 1 offset and the item 3 onset.
-- **G6.1**: percepts 1, 2, 3 in order; the item 2 percept begins after 100 ms; chunk 6 wins after 100 ms.
-- **G7.1**: the same with 4, 5 and chunk 7.
-- **G67**: every Fig 7 trace equals the relabeled Fig 6 trace within 1e-5. Bit equality is not expected,
-  because summation order changes under relabeling.
-
-Quantitative gates use the Fig 3 tolerances.
-
-Expected: all structural gates pass. The quantitative gates on the last percept fail (Fig 5 item 3: late
-by about 80 ms, peak 0.027 against 0.052; Fig 6 item 3: peak 0.030 against 0.09). They are recorded as
-OR-18 findings.
+The quantitative misses are OR-17 findings, kept as disabled gates plus characterization tests.
 
 Robustness experiment, not a gate: random per-step noise over 20 seeds, reporting the fraction that
 restores the right word. Expected: well below 1 for Fig 7 (2 of 6 in the probe).
 
-### Phase 5 (later; not a requirement of this proof point): LIST PARSE on the same kernels
-
-Express `ListParseCircuit` (eqs 2-8) on the kernels, with its own constants record and its own readings:
-self-inclusion on, cubic signals, b = 0.7.
-
-Gate: every existing `ListParse*` test, including the Fig 13 gate and its disabled measured values,
-passes with the same numbers within 1e-6 relative, or bit for bit where the summation order is unchanged.
-
-Only then extract the interfaces that the two instantiations share. In the same change, delete
-`ListParseMaskingField` and `ListParseWorkingMemory`, and the legacy copies `HabituativeTransmitter` and
-`ShuntingCompetition` once nothing calls them. Falsifier: a LIST PARSE term
-that no kernel can express without a special case. That is evidence for a boundary change, recorded before
-any extraction.
-
-### Phase 6: Research questions after fidelity (beyond the papers, labelled as such)
-
-1. **Selectivity.**
-   - Lexicon: all orderings over 4 items, with 5 items held out, reusing `ListParseSelectivityTest`'s
-     design (tree walk over shared prefixes; set-correct and order-correct counts per N).
-   - Weights: OR-16. Readings and time unit fixed from Phases 3-4.
-   - Prediction, recorded before the run: the closed loop beats the open LIST PARSE field on set
-     selectivity at N <= n-2, because top-down H(Y) feedback cannot amplify items that are absent.
-   - Falsifier: the same superset stealing as LIST PARSE.
-2. **Learning from naive weights.** No paper shows this, and any result is new.
-   - Setup: W uniform and small, M = 0; instar learning for W and outstar for M, each gated by resonance.
-     An instar is a learning law in which a category cell's incoming weights track the input pattern while
-     the cell is active; an outstar is one in which a cell's outgoing weights learn the pattern it should
-     expect. The laws are LIST PARSE eqs 6 and 8, with the gate [C^L − γ_L]+ or G; which gate is an
-     experimental arm.
-   - Prediction: after presentations of "1-2-3" and "1-4-5", W approaches the primacy profile of OR-16, and
-     Figs 6 and 7 restoration emerges.
-   - Falsifier: G never opens from naive weights (no chunk reaches 0.2), W converges to a profile that
-     fails restoration, or more than 1e4 presentations are needed.
-
 ## Test Plan
 
-- **Scenario**: each equation's kernel against its independent reference, with mandate-conforming
-  samples. — **Verify**: relative error < 1e-3 per component; injected wrong terms caught.
-- **Scenario**: the Fig 3 closed loop. — **Verify**: G3.1, G3.2, G4 and G3.5 pass; G3.3, G3.4 and G3.6 as
-  pre-registered.
-- **Scenario**: Fig 5 silence. — **Verify**: Y_2 == X_2 == 0.0f for every step; a gap is present.
-- **Scenario**: Figs 6 and 7 with deterministic noise. — **Verify**: restoration of 2 and 4 respectively;
-  mirror equality within 1e-5.
-- **Scenario**: reading exclusions (self-inclusion, even signals, 1 ms per unit). — **Verify**: each fails
-  as the probe measured.
-- **Scenario**: dt and dt/2. — **Verify**: gate quantities agree within a tenth of tolerance; max self
+- **Fidelity, role kernels, oracle and probe, figures, readings**: as specified in Phases 1-4.
+- **Never-driven invariant**: every item that receives no input in a run (items 4 and 5 in Fig 3, item 2
+  in Fig 5) has F, E, C^I, Y and X == 0.0f (compared with `==`, so −0.0f passes) at every step, and its
+  H(Y_i) is 0. Named `neverDrivenItemStaysExactlyZero`, run in the scalar suite now and in the SIMD (every
+  width) and GPU (every lane) equivalence suites when they exist.
+- **Stability**: dt against dt/2 by the three measures, within a tenth of each gate tolerance; max self
   rate·dt < 1.5.
-- **Scenario**: the step allocates nothing. — **Verify**: a JFR allocation check over 1e5 steps
-  reports 0 bytes from the step path.
+- **Allocation**: a JFR check over 1e5 steps reports 0 bytes from the step path.
 
 ## Validation
 
 ### Testing Strategy
 
-The figure gates are the acceptance criteria. "Done" for this RDR is:
-- Phases 1-4 green;
-- every failing quantitative gate disabled with its measured value;
-- the module boundaries checked against the six constraints.
+Done means all of the following. Each can fail.
 
-LIST PARSE (Phase 5) and the research questions (Phase 6) are follow-on work with their own gates.
+1. Every fidelity check passes.
+2. FP32 production matches the committed probe and the oracle within the Phase 2 bounds.
+3. Every structural gate passes: G3.1, G3.2, G4, G5.1, G5.2, G6.1, G7.1, G67.
+4. Every quantitative gate predicted to pass in `expected.tsv` passes; every one predicted to fail has its
+   characterization test.
+5. The role-kernel acceptance test passes, or the fallback is taken and recorded.
+6. The never-driven invariant, stability and allocation tests pass.
+
+A failure of items 1, 2, 5 or 6, or of a gate the probe passes, is a port defect to fix. If the committed
+probe itself fails a structural gate after the Phase 0 transcription check corrects it, the claim is false:
+the RDR closes as a negative result ("the printed equations under these readings do not reproduce
+cARTWORD's structure"), not as Done.
 
 ### Performance Expectations
 
-At cARTWORD size the cost per step is loop overhead. The 1.2x bound against a hand-fused step (Risks) is
-the only performance criterion.
+v1: role kernels within 1.2x of the hand-fused oracle in JMH. P1-P3 each carry their own JMH number and
+equivalence test (Performance design).
 
 ## Finalization Gate
 
 ### Contradiction Check
 
-The brief's stacking sketch (layer 2/3 of area k+1 to layer 6 of area k) contradicts the printed equations.
-The design follows the equations; see the pathway map.
-
-The LIST PARSE port's self-inclusion choice contradicts cARTWORD's. Each paper keeps its own, as a
-per-instantiation parameter.
-
-The ART survey's top-down sketch ("2/3 to 6 via H(Y)") and its "resolve the ART and dyad copies first"
-prerequisite are both overridden. The first follows eq 4 and eq 13; the second follows the direction
-that ART stays frozen and dyad is the home.
+- The brief's stacking sketch and the survey's top-down sketch contradict eqs 4 and 13; the design follows
+  the equations (pathway map).
+- The survey's "resolve the ART and dyad copies first" contradicts the direction that ART is frozen; the
+  direction wins.
+- The survey's `GatedItemWorkingMemory` template for eq 15 contradicts eq 15's shape; not used.
+- LIST PARSE's self-inclusion contradicts cARTWORD's; each is a per-paper parameter.
+- The paper's text describes f2(C)·Z where eq 17 prints f2(C Z); the equation is used (immaterial, OR-8).
+- The paper's noise-equivalence claim holds in the mean but not draw by draw (probe finding 6); gates use the
+  stated equivalent.
+- Within the paper, Fig 3's percept timing and its early feature trace imply different time units (OR-16);
+  recorded, not resolved.
+- The round-2 brief proposed the dense masking matrix-vector product as the first GPU kernel; the exact
+  factorization makes it O(chunks × items per chunk), so the first GPU kernel is the fused chunk pass
+  instead.
 
 ### Assumption Verification
 
-The FP32 match and the survey fit are unverified. Phase 2 and the survey check them.
+The probe's structural result is verified. The transcription is checked in Phase 0, the FP32 match in
+Phase 2, the role kernels in Phase 1. The initial state cannot be checked against the text.
 
 #### API Verification
 
 | API Call | Library | Verification |
 | --- | --- | --- |
 | `OdeFidelityChecker.check(Subject, Reference, List<Sample>, float)` | dyad test | Source Search |
+| `FloatVector.SPECIES_PREFERRED`, `loopBound`, `fma` | `jdk.incubator.vector` | ART skill `simd-patterns`; checked again in P2 |
+| `ComputeService`, `ResourceHandle`, `MemoryPool` | gpu-support | ART skill `gpu-memory`; checked again in P3 |
 
 ### Scope Verification
 
-The Minimum Viable Validation (Fig 3 structural gates, Fig 5 exact zeros) is in Phase 3 and Phase 4.
+Done closes Gaps 1, 2 and 4 by the figure gates, the fidelity checks and the provenance records, and Gap 3
+within one paper by the role-kernel acceptance test. Cross-paper reuse, selectivity and learning belong to
+the follow-on RDR. The Minimum Viable Validation is in Phases 3 and 4.
 
 ### Cross-Cutting Concerns
 
-- **Versioning**: N/A
-- **Build tool compatibility**: Maven, existing module.
-- **Licensing**: AGPL SPDX headers, as in existing dyad sources.
-- **Deployment model**: N/A
-- **IDE compatibility**: N/A
-- **Incremental adoption**: Existing classes untouched until Phase 5.
-- **Secret/credential lifecycle**: N/A
-- **Memory management**: About 60 floats of state plus scratch, allocated once.
+- **Versioning, deployment model, IDE compatibility, secret/credential lifecycle**: N/A
+- **Build tool compatibility**: Maven; JMH added in Phase 1; Vector API flag in P2; gpu-support in P3.
+- **Licensing**: AGPL SPDX headers, as in existing dyad sources. **Incremental adoption**: existing classes untouched.
+- **Memory management**: two slabs of 69 floats per run plus scratch, allocated once; native GPU buffers
+  through `ResourceHandle` in P3.
 
 ### Proportionality
 
-The research-findings section is long because the figure targets and readings are the gates. The module
-design is limited to what cARTWORD uses: five pathway kinds, three layer kernels, one module, one
-projection, one stack.
+The research section is long because the figure targets, readings and predictions are the gates. The
+module design is what cARTWORD uses: four pathway kinds, three role kernels, one module class, one
+projection, one circuit. The performance design is a design; v1 builds only its scalar part.
 
 ## References
 
@@ -870,16 +865,21 @@ projection, one stack.
   452-455; Figs 3-7, pp. 447-451.
 - Grossberg, S. & Pearson, L. (2008). LIST PARSE, Psychological Review, Appendix A.3-A.5.
 - Kazerounian, S. & Grossberg, S. (2014). Masking field, eqs 6-10, 12.
-- T2 `ART_seminar`: `cartword-2011-constants-page-check`, `laminar-art-loop-survey`,
-  `listparse-masking-field-verification`, `masking-field-formulations-survey`,
-  `masking-field-fig6-8-replication`; pending `art-laminar-code-survey`.
-- T1 scratch `e758c964` (probe results); probe script in the session scratchpad `mf2/py/cw_full.py`.
-- dyad `docs/masking-field/*.md`; `src/main/java/com/hellblazer/dyad/dynamics/*`;
-  `src/test/java/com/hellblazer/dyad/dynamics/fidelity/OdeFidelityChecker.java`.
-- ART `docs/rdr/RDR-014`, `RDR-020`, `RDR-035`, `RDR-084`; `art-modules/art-cortical/.../layers`.
+- T2 `ART_seminar`: `art-laminar-code-survey`, `cartword-2011-constants-page-check`,
+  `laminar-art-loop-survey`, `listparse-masking-field-verification`, `masking-field-formulations-survey`,
+  `masking-field-fig6-8-replication`.
+- T1 scratch `e758c964` (probe results); the probe, committed in Phase 0 under `docs/cartword/probe/`.
+- dyad `docs/masking-field/*.md` (including `listparse-selectivity.md`, section "Closed loop", fdf97f9);
+  `src/main/java/com/hellblazer/dyad/dynamics/*`; `src/test/java/.../fidelity/OdeFidelityChecker.java`.
+- ART `docs/rdr/RDR-014`, `RDR-020`, `RDR-035`, `RDR-084`; ART skills `simd-patterns`, `gpu-memory`,
+  `ode-integration`.
 
 ## Revision History
 
 - 2026-12-05: draft. The Module boundaries and architecture section is written from the ART code survey;
   ART is recorded as frozen history.
 - 2026-12-05: Gate round 1 — PASSED (0 Critical, 9 Significant, 0 ship-blocker(s)); blob `33456621fba1`; critique `dyad_rdr/093-gate-critique-2026-12-05-r1`.
+- 2026-12-05: round 2 revision for the nine round-1 findings: readings declared as selected on Figs 3 and 6;
+  predictions recomputed with k·σ tolerances and characterization tests; a falsifiable Done; follow-on RDR
+  for selectivity, learning and LIST PARSE; leaner seams; FP32 and event-based comparison; Phase 0 probe and
+  transcription check. Added Performance design and the LIST PARSE closed-loop saddle evidence.
