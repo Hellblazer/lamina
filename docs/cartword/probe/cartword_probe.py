@@ -20,7 +20,7 @@ def kern(selfinc):
             K[j,k]=J[k]*(1+len(masks[j]&masks[k]))
     return K/K.sum(1,keepdims=True)
 def hab(Z,s): return eps*(1-Z)-Z*(lam*s+mu*s*s)
-def run(protocol, ms_per_unit=20., rect=True, selfinc=True, selfarg='CZ', zlrect=False, noise='mean', dt=.005, T=600., seed=1):
+def run(protocol, ms_per_unit=20., rect=True, selfinc=True, selfarg='CZ', zlrect=False, noise='mean', dt=.005, T=600., seed=1, topdown=1.):
     rng=np.random.default_rng(seed); Kn=kern(selfinc)
     F=np.zeros(5);E=np.zeros(5);CI=np.zeros(5);Y=np.zeros(5);X=np.zeros(5);CL=np.zeros(7)
     ZYF,ZFE,ZEI,ZIY,ZIX,ZXL=[np.ones(5) for _ in range(6)];ZL=np.ones(7)
@@ -35,7 +35,7 @@ def run(protocol, ms_per_unit=20., rect=True, selfinc=True, selfarg='CZ', zlrect
                 else: I[item]+=0.1
         G=1. if pos(CL-gL).sum()>0 else 0.
         sC=pos(CI-gI)
-        dF=-.1*F+(1-F)*(I+b*E+sC+3*G*f1(pos(Y-gY))*ZYF)-4*F*(sC.sum()-sC)
+        dF=-.1*F+(1-F)*(I+b*E+sC+topdown*3*G*f1(pos(Y-gY))*ZYF)-4*F*(sC.sum()-sC)
         offE=I+F; dE=-.1*E+(1-E)*(e*I+e*F*ZFE)-e*E*(offE.sum()-offE)
         dCI=-.1*CI+(1-CI)*(2*E*ZEI+Psi*f2(sC))
         td=(f2(pos(CL-gL))[:,None]*M).sum(0)

@@ -29,6 +29,16 @@ def cross(t, d):
     return None
 
 
+def write_trace(path, rec):
+    with open(path, "w", newline="") as fh:
+        w = csv.writer(fh, delimiter="\t", lineterminator="\n")
+        cols = ["t_ms"] + ["%s%d" % (n, i + 1) for n in ("F", "E", "CI", "Y", "X") for i in range(5)] \
+            + ["CL%d" % (j + 1) for j in range(7)] + ["G"]
+        w.writerow(cols)
+        for r in rec:
+            w.writerow(["%d" % r[0]] + ["%.6f" % v for v in np.concatenate([r[1], r[2], r[3], r[4], r[5], r[6], [r[7]]])])
+
+
 def main(out):
     os.makedirs(out, exist_ok=True)
     ev = []
@@ -37,14 +47,7 @@ def main(out):
         t = np.array([r[0] for r in rec], float)
         F, E, CI, Y, X, CL = (np.array([r[k] for r in rec]) for k in range(1, 7))
         G = np.array([r[7] for r in rec])
-        with open(os.path.join(out, "fig%s_trace.tsv" % fig), "w", newline="") as fh:
-            w = csv.writer(fh, delimiter="\t", lineterminator="\n")
-            cols = ["t_ms"] + ["%s%d" % (n, i + 1) for n in ("F", "E", "CI", "Y", "X") for i in range(5)] \
-                + ["CL%d" % (j + 1) for j in range(7)] + ["G"]
-            w.writerow(cols)
-            for k in range(len(t)):
-                w.writerow(["%d" % t[k]] + ["%.6f" % v for v in np.concatenate(
-                    [F[k], E[k], CI[k], Y[k], X[k], CL[k], [G[k]]])])
+        write_trace(os.path.join(out, "fig%s_trace.tsv" % fig), rec)
 
         def add(q, item, v, note=""):
             ev.append([fig, q, str(item), "" if v is None else "%.4f" % v, note])
@@ -82,6 +85,11 @@ def main(out):
         never = [i + 1 for i in range(5) if i + 1 not in ITEMS[fig] and fig != "6" and fig != "7"]
         for i in never:
             add("never_driven_max_abs", i, float(max(abs(F[:, i - 1]).max(), abs(Y[:, i - 1]).max(), abs(X[:, i - 1]).max())))
+    # RDR-093 Phase 2 isolation: top-down Y -> F cut, so the lower area runs alone (G has no effect) and the
+    # upper area is driven by exactly the lower area's recorded C^I
+    for fig, proto in FIGS.items():
+        rec = cp.run(proto, ms_per_unit=MS_PER_UNIT, rect=True, selfinc=False, T=601., topdown=0.)
+        write_trace(os.path.join(out, "fig%s_cut_trace.tsv" % fig), rec)
     with open(os.path.join(out, "probe_events.tsv"), "w", newline="") as fh:
         w = csv.writer(fh, delimiter="\t", lineterminator="\n")
         w.writerow(["fig", "quantity", "item", "value", "note"])

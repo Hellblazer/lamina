@@ -390,7 +390,7 @@ design).
 | Unit | What it owns | Why this boundary |
 | --- | --- | --- |
 | `kernel` | Pure `static` functions over `float[]`: the shunting rate (the one owner of that equation in the new code); Hill and threshold-linear signals with their constants as data; the habituative gate rate; G (eq 6); H (eq 13). | Survey failure 9: the shunting equation is hand-written at many sites with the floor sign drifting between (x + C) and (x − C). One owner puts the sign under one fidelity test. |
-| `pathway` | Immutable wiring records: **Driving** (adds to the target's excitation); **Modulatory** (a term inside the target's excitation, multiplied by H of the target); **OffSurround** (Σ_{k≠i}, as total minus self); **Habituated** (holds ε, λ, μ and the offset of its gate array Z in the target area's state slab; Z itself lives in the slab with every other state value). Weights are plain `float[]` fields of the pathway that reads them; there is no weight type until learning arrives. Weighted sums over another population are not pathways but phase-A reductions (below). | Survey failure 5: modulation applied as a gain multiply on the target's state. A type that can only add a term inside the shunt cannot be misused that way. |
+| `pathway` | Immutable wiring records: **Driving** (adds to the target's excitation); **Modulatory** (a term inside the target's excitation, multiplied by H of the target); **OffSurround** (Σ_{k≠i}, as total minus self); **Habituated** (holds ε, λ, μ and the offset of its gate array Z in the target area's state slab; Z itself lives in the slab with every other state value). Weights are plain `float[]` fields of the phase-A reduction that reads them (W and M are read only by `WeightedSum`); there is no weight type until learning arrives. Weighted sums over another population are not pathways but phase-A reductions (below). | Survey failure 5: modulation applied as a gain multiply on the target's state. A type that can only add a term inside the shunt cannot be misused that way. |
 | `layer` | `Layer6`, `Layer4`, `Layer23`: one fused cell loop each, reading its pathways inline; a params record whose every constant cites equation and page (or, for a value the paper does not print, its OR reading or engineering reason; Phase 1 step 6); no default constants. | Survey failures 1 and 7: uncited engineering constants and a dead leak term. With a provenance field per constant, an uncited value has nowhere to sit. |
 | `module` | `CorticalModule`: one area's three layers, its phase-A reductions (G, totals, weighted sums, masking), its state and scratch buffers. One class serves both areas; the reductions are a list of typed records. | Survey failures 8 and 14: allocation per step, and layer 4 reading previous-step layer 6. Module-owned buffers and the two-phase step remove both. |
 | `module.Projection` | The inter-area seam, two methods: `bottomUp` (lower C^I to upper Y and upper X, each habituated; eqs 13, 15) and `topDown` (upper Y to lower F through f1, gated by the upper G and Z^YF; eq 4). | Survey failure 9: the bottom-up/top-down sequence was hand-written four times. Keeps the survey's good two-method projection pattern. |
@@ -423,7 +423,7 @@ engineering reason where the paper prints none (the provenance test, Phase 1).
   `float[]` (5 × 7), because M = W^T is a printed equality, not a sharing rule.
 - **Two-phase simultaneous Euler.** Simultaneous (Jacobi) Euler means every derivative in a step is computed
   from the state at time t, in both areas, before any state is replaced. Phase A computes the reductions
-  (G, off-surround totals, the masking and top-down sums). Phase B runs each layer's cell loop. No
+  (G, off-surround totals, the masking, top-down and bottom-up sums m_J, td_i and b_J). Phase B runs each layer's cell loop. No
   population reads another's new state within a step. No clamping: the shunting terms bound the state.
 - **No virtual dispatch per cell.** Options considered: (a) a hand-written final class per population;
   (b) role kernels whose single cell loop reads typed pathway arrays, one inner loop per pathway kind, with
@@ -438,7 +438,7 @@ engineering reason where the paper prints none (the provenance test, Phase 1).
   test: one `Layer23` class instantiated twice serves C^I (eq 10) and C^L (eq 17), and one `Layer6` serves F
   and Y, with no mode flag, no branch on population, and no `instanceof`; checked by a source scan plus the
   fidelity checks on both instances.
-- **Phase-A reductions.** Three sums read a whole other population and fit no pathway kind: eq 13's
+- **Phase-A reductions.** Three sums over a whole population (the other population for td_i and b_J, C^L itself for m_J) fit no pathway kind: eq 13's
   top-down Σ_J f2([C^L_J − γ_L]+) M_Ji, eq 17's bottom-up (70/|J|) Σ_i X_i W_iJ Z^XL_i, and eq 17's masking
   m_J (weighted by |K∩J|, K ≠ J; not total minus self). They are typed reduction records run by
   `CorticalModule` before the cell loops: **Total** (Σ over a population, for G and the off-surrounds),
@@ -523,7 +523,7 @@ now so that SIMD and GPU later change kernel bodies, not module interfaces.
   | B: E (Layer4) | E, I, F, Z^FE, totals | E, Z^FE |
   | B: C^I (Layer23) | C^I, E, Z^EI | C^I, Z^EI |
   | B: Y (Layer6) | Y, C^I, Z^IY, X, td_i | Y, Z^IY |
-  | B: X (Layer4) | X, C^I, Z^IX, Y, total | X, Z^IX, Z^XL |
+  | B: X (Layer4) | X, C^I, Z^IX, Z^XL, Y, total | X, Z^IX, Z^XL |
   | B: C^L (Layer23) | C^L, Z^L, b_J, m_J | C^L, Z^L |
 
   All phase B loops read only `cur` and scratch, so their order is free and they could run concurrently.
@@ -753,8 +753,55 @@ Exit: the four artifacts committed; every disagreement resolved.
    fields citing their OR number and source: the time unit (OR-1, the Phase 0 fit), the input amplitude
    (OR-2, figure axes), input onsets, durations and run length in milliseconds (Figs 3-7, pp. 447-451), and
    the reading flags (OR-6, OR-7).
+
+   As built (ART-j50p): every layer takes a `Habituated[]` of the gates it updates, each with its own source
+   and signal, so Layer4 carries Z^XL (sourced from its own X) the same way the E instance carries Z^FE;
+   no layer needs a source-side special case. Values sit in four records and one code table:
+   `LowerParams`, `UpperParams`, `GateParams` (ε, λ, μ), `CartwordProtocol` (the protocol and run
+   readings: input segments, amplitude OR-2, time unit OR-1, step OR-4, and the OR-5 noise form, which is
+   amplitude/5 to every item and has no literal of its own) and `ChunkCode` (chunk membership, W, M and the
+   OR-7 masking kernel). The scan tags each line rather than each field: a line holding a literal other
+   than 0 and 1 must carry `// eq N p. NNN`, `// OR-n`, `// Fig N p. NNN` (figure-read protocol values)
+   or `// engineering: reason` (slab layout, buffer table indices, the 1.5 rate bound).
 7. The batch test: one circuit at B = 3 with members fed the Fig 3, Fig 5 and Fig 6 inputs, compared with
    three B = 1 runs; every state value bit-identical at every step.
+
+   As built: the checker runs at dt = 0.1, not its default 0.05. The production step is one Euler map, exact
+   at any dt, and gates sit just below 1, where one FP32 ulp of stored state over dt = 0.05 is 1.19e-6,
+   above the checker's 1e-6 absolute floor. The role-kernel step tracks the oracle within 1e-6 over 600 ms
+   of Figs 3 and 5. In Figs 6 and 7 a threshold is crossed at an event step where the two summation orders
+   round differently (about 2e-4 on F_1 near 155 ms); the gap closes again, so those are held to 1e-3 at
+   every ms and 1e-5 at 600 ms. Phase 2's event-based measures replace this. The batch test compares
+   every state value at every step of 600 ms. Allocation is measured with the thread's allocated-bytes counter over 1e4
+   steps after warm-up (0 bytes), not JFR.
+   JMH baseline (chas, lab-s, 1 fork, 5 x 1 s, ns per step): oracle 429 ± 223 (B = 1) and 1,001 ± 81
+   (B = 3); role kernels 1,779 ± 492 and 4,388 ± 1,534, about 4.1x and 4.4x. Phase 2 step 3's 1.2x bar is
+   not met yet; Phase 2 closes it or takes fallback (a).
+
+   Phase-review dispositions (code-review-expert and substantive-critic, 2026-12-05):
+   - OR-6 and OR-7 are `UpperParams` fields (`rectifyChunkSignals`, `maskingIncludesSelf`) threaded into
+     the chunk signals and `ChunkCode.maskingKernel`, so Phase 3 flips each without editing code.
+   - `Projection` is data, not methods: the bottom-up and top-down `Driving` records and their gates, read
+     by the receiving layer inside its own loop. A projection with its own pass would add a scratch write
+     and read per pathway per cell. The two-area step sequence (bind, phase A both, phase B both, swap) is
+     written once, in the generic `AreaPair`, which closes survey failure 9.
+   - Population differences are (possibly empty) arrays; a source scan rejects null tests, `instanceof`
+     and `switch` in the three layers.
+   - Tests added for terms the first suite could not see: H(Y) in eq 13 (Fig 5 samples, where Y_2 = 0 under
+     nonzero td; a mutation; the never-driven-zero test for Figs 3 and 5 at every step), G in eq 6 (samples
+     with every C^L <= gamma_L and Y > gamma_Y; mutations dropping G and zeroing its threshold), one writer
+     per state value, and the OR-5 noise input. The protocol clock now runs across calls (the first oracle
+     test had replayed item 1 only) and milliseconds are exact (steps per ms must be an integer).
+   - Classification, recorded: `Driving` is one term kind with optional features (gate, gate inside,
+     per-cell coefficient, Heaviside scalar) evaluated per cell by `Terms.eval`, which is closer to
+     option (c) than (b), and the likely source of most of the 4x. The scalar kernels are per element, so
+     SIMD would rewrite `Terms` and the layer loops, not only kernel bodies; what carries over is the slab
+     layout and the module and pathway records. Phase 2 either splits `Driving` into typed kinds with
+     flattened arrays (and hoists per-source signals out of `WeightedSum`, now evaluated per (i, j)) or
+     takes fallback (a), with the JMH evidence, and drives the benchmark with a figure protocol rather
+     than constant input.
+   - The rate check guards the Euler increment |rate dt| <= 1.5 (the `ListParseMaskingField` precedent),
+     not A + P + Q; it is on in every surefire run. Its throw path has no test yet.
 
 Expectation: every component passes the checker at relative error 1e-3; a deliberately wrong term (Σ
 including k = i in eq 15; unrectified f2 in eq 17) is caught. A correct-by-inspection kernel that fails
@@ -769,6 +816,9 @@ means the Reference or the reading is wrong; fix whichever disagrees with the pa
    why.
 
 ### Phase 3: Closed loop, Figs 3 and 4
+
+Target values written in this phase and Phase 4 were read by eye before Phase 0; where they differ,
+`docs/cartword/probe/expected.tsv` (digitized targets and reading sigma) governs.
 
 Tolerances are ±10 ms and ±0.02 absolute (k = 2 times an eyeballed σ_t = 5 ms, σ_a = 0.01). They were set
 after the probe was run; they are not a pre-registration in the strict sense. Phase 0's pixel digitizing
@@ -973,3 +1023,7 @@ and the batched layout, because adding the batch axis later would change every k
 - 2026-12-05: Phase 0 done (80e7b5e): time unit frozen at 10.0 ms; tolerance rule decided (gates
   keep ±10 ms and ±0.02; 2σ-of-reading verdicts recorded as findings); targets and predictions now live in
   `docs/cartword/probe/expected.tsv`.
+- 2026-12-05: Phase 1 as built (ART-tvzs.10, ART-j50p): gate home and protocol-value provenance resolved
+  (Phase 1 step 6 note); checker dt, oracle tolerance and allocation measure recorded (step 7 note);
+  wording fixes from fix check `e709b1f91046`. The reading tests the 2026-12-05 amendment line places in
+  Phase 1 are in Phase 3.
