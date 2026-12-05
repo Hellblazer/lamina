@@ -1,53 +1,58 @@
 # dyad
 
-The circuit-tool dyad research line (ART's RDR-092): a Fuzzy ART / ARTMAP circuit paired with a
-tool that answers for it, and the experiments that ask what the pairing does. Code is ported from
-the ART repository on demand, when an experiment needs it; nothing else comes across.
+Research code for adaptive resonance theory (ART) and Stephen Grossberg's laminar cortical circuits, in
+Java. Every model here is built by numerical integration of published equations, term by term, and is
+tested against the paper's equations and figures rather than tuned to look right.
 
-The kernel (`com.hellblazer.dyad.art`, `src/main`) is Fuzzy ART, ARTMAP with the 1991 and counting
-(FAMR) map fields, the ARGMAX, SET and LIKELIHOOD primes, and match tracking (MT+) with a working
-vigilance. It reproduces ART's float arithmetic exactly, in ART's operation order, so that an
-experiment run here is byte-identical to the same run in ART. The harnesses
-(`com.hellblazer.dyad.experiment`, `src/test`) are experiments 3 (overlap), 4 (likelihood prime,
-box-growth probe) and 5 (teacher through match tracking).
+The repository holds two lines of work.
+
+The laminar cortical kit (`com.hellblazer.dyad.cortical`, design record `docs/rdr/RDR-093`) builds the
+six-layered cortical circuit once, as reusable parts: one class per layer role (layer 6, layer 4,
+layers 2/3), typed pathway terms, cortical areas and the projections between them. Its first assembly is
+cARTWORD, Grossberg and Kazerounian's model of conscious speech perception and phonemic restoration
+([JASA 130(1), 440-460, 2011](https://doi.org/10.1121/1.3589258)). The same layer classes run both of
+cARTWORD's cortical areas.
+
+Ports of published working-memory and masking-field models (`com.hellblazer.dyad.dynamics`): the
+Kazerounian and Grossberg (2014) item working memory and masking field, and the LIST PARSE circuit of
+Grossberg and Pearson (2008). Their replication reports are in `docs/masking-field`, including where a
+published figure does not follow from the printed equations.
 
 ## Build
 
-Java 25 and Maven 3.9, no other dependencies.
+Java 25 and Maven 3.9.
 
     mvn test
 
-runs the unit tests; every experiment test is skipped without `-Ddyad.experiment=true`.
+runs the unit, fidelity and figure tests.
 
-## Experiments
+## How the cARTWORD port is checked
 
-Experiments are heavy; run them on a lab host, not a laptop. Each is a test method,
-run with `-Ddyad.experiment=true` and, for 3 to 5, `-Ddyad.train=1000`. `-Ddyad.threads=N` sets the
-parallelism. Output goes to `target/dyad-experiment-3`, `-4`, `-5` and `target/dyad-box-growth`.
+`docs/cartword` holds the reference material the port is judged against. Nothing in it comes from the
+port, and the paper itself is not included.
 
-    mvn test -Dtest=OverlapExperimentTest#matrix    -Ddyad.experiment=true -Ddyad.train=1000
-    mvn test -Dtest=LikelihoodExperimentTest#matrix -Ddyad.experiment=true -Ddyad.train=1000
-    mvn test -Dtest=BoxGrowthProbeTest#probe        -Ddyad.experiment=true -Ddyad.train=1000
-    mvn test -Dtest=TeacherExperimentTest#signal    -Ddyad.experiment=true -Ddyad.train=1000
+- `transcription.md`: the equations and constants transcribed from the page images.
+- `probe/`: an independent double-precision implementation in Python, and its traces.
+- `digitize/` and `data/`: the published figures digitized, with a reading uncertainty for each value.
+- `probe/expected.tsv`: every target, with the verdict the reference predicts.
+- `bench/`: JMH logs for the performance figures quoted in the design record.
 
-Experiments 4 and 5 check that experiment 3's `matrix.csv` is newer than the kernel classes they
-watch, and (experiment 5) that its SHA-256 matches the committed hash: run experiment 3 first, on
-the code under test.
+The Java tests then check the port at four levels:
 
-## Reproduction reference
+- Each equation term against an independent right-hand side, with deliberate errors that must be caught.
+- The full circuit against the reference traces.
+- A hand-fused implementation of the same step.
+- Source scans: every number in the code cites its source, and the shunting equation has one owner.
 
-`reference/SHA256SUMS` lists the SHA-256 of every file experiments 3 and 4 write (matrices,
-per-trial files, reports), from the port's first run on 2026-12-04. Every file but one equals ART's
-output at commit 9f919b84 byte for byte; experiment 3's `overlap.md` differs in one line of prose,
-which names the renamed helper class `GrainReadouts`. A kernel change that should not move the
-experiments must leave these sums unchanged:
+## Provenance
 
-    cd target && find dyad-experiment-3 dyad-experiment-4 -type f | sort | xargs shasum -a 256 | diff - ../reference/SHA256SUMS
+This code was first written in a companion repository, ART, which is not public. Design records cite
+ART commits and issue ids for provenance; those references are kept as written but cannot be followed
+from here. Everything needed to build, test and check the models is in this repository.
 
-## Design record
+## Design records
 
-`docs/rdr-092/` is RDR-092 and its experiment specifications and results as they stood in ART when
-this repository began. New design records start here.
+`docs/rdr` holds the design records (RDRs).
 
 ## License
 

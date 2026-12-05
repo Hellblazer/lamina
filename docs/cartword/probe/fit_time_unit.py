@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Phase 0 step 4 of RDR-093: fit the time unit (OR-1).
 
 Objective (fixed in the RDR before the fit): mean absolute error of the six Fig 3 percept event times

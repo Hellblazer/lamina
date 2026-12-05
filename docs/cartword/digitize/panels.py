@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Panel frame and tick detection for the cARTWORD figure pages (600 dpi renders)."""
 import numpy as np
 from PIL import Image

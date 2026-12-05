@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: AGPL-3.0-or-later
 # Reproduce RDR-093 Phase 0 artifacts. Needs poppler (pdftoppm), python3 with numpy and Pillow, and the paper:
 #   Grossberg & Kazerounian (2011) JASA 130(1) 440-460, as PDF (pages 9-12 of the PDF = journal pp. 448-451).
 # Usage: docs/cartword/run_phase0.sh <paper.pdf> <scratch dir>

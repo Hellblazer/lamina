@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Phase 0 step 5 of RDR-093: expected.tsv, every gate quantity with target, tolerance, probe value and
 predicted verdict, under two tolerance rules:
   tol_2sigma: k = 2 times the digitized reading uncertainty (RDR-093 Phase 3 rule applied to Phase 0's sigma)

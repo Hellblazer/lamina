@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Gate quantities from the digitized traces (fig*_*.tsv), with reading uncertainties.
 
 Percept onsets and offsets: the trace is hidden under the zero baseline, so each is a straight-line

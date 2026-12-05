@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Digitize cARTWORD Figs 3, 5, 6 and 7 (Grossberg & Kazerounian 2011, pp. 448-451) from 600 dpi renders.
 
 Method: each panel's frame gives the axes (left edge 0 ms, right edge 600 ms; bottom and top edges the

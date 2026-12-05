@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 # cARTWORD (Grossberg & Kazerounian 2011) eqs 4-20 at the printed constants: the RDR-093 reference probe.
 # Double precision. Readings are run parameters (OR-1 to OR-7); see docs/cartword/README.md.
 import numpy as np, sys, itertools

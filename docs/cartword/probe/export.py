@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Run the probe at the frozen readings and write per-figure traces (1 ms) and events.
 
 Readings: 10.0 ms per unit (OR-1, frozen by fit_time_unit.py), amplitude 0.1 (OR-2), activities 0 and

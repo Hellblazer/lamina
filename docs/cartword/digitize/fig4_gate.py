@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Fig 4 (p. 449): time at which G^(L) steps to 1, read from the bottom-right panel at 600 dpi.
 
 The panel frame is the ink box whose left and right edges are 0 and 600 ms (tick labels 0..600); the
