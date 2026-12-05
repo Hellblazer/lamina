@@ -36,6 +36,8 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <junit.version>5.11.4</junit.version>
         <jmh.version>1.37</jmh.version>
+        <!-- tests tagged slow (long experiment runs) are skipped by default; run them with -Dsurefire.excludedGroups=none -->
+        <surefire.excludedGroups>slow</surefire.excludedGroups>
     </properties>
 
     <dependencies>
@@ -80,6 +82,7 @@
                 <version>3.5.2</version>
                 <configuration>
                     <useModulePath>false</useModulePath>
+                    <excludedGroups>${surefire.excludedGroups}</excludedGroups>
                     <systemPropertyVariables>
                         <lamina.cortical.rateCheck>true</lamina.cortical.rateCheck>
                     </systemPropertyVariables>

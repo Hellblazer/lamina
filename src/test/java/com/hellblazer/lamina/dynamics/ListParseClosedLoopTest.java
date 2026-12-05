@@ -2,6 +2,7 @@
 package com.hellblazer.lamina.dynamics;
 
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
 import static com.hellblazer.lamina.dynamics.ListParseSelectivityTest.*;
@@ -35,6 +36,7 @@ import java.util.List;
  *
  * @author Hal Hildebrand
  */
+@Tag("slow") // long closed-loop experiment runs: excluded from the default build (pom surefire.excludedGroups)
 class ListParseClosedLoopTest {
 
     static final ListParseMaskingField.Params P = ListParseMaskingField.Params.published();

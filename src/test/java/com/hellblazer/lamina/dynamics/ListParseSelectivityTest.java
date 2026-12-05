@@ -3,6 +3,7 @@ package com.hellblazer.lamina.dynamics;
 
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
 
@@ -42,6 +43,7 @@ import java.util.concurrent.atomic.DoubleAccumulator;
  *
  * @author Hal Hildebrand
  */
+@Tag("slow") // long closed-loop experiment runs: excluded from the default build (pom surefire.excludedGroups)
 class ListParseSelectivityTest {
 
     static final float DT = 5e-5f;
