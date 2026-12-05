@@ -1,5 +1,7 @@
 # lamina
 
+[![CI](https://github.com/Hellblazer/lamina/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/Hellblazer/lamina/actions/workflows/ci.yml)
+
 A Java library for building Stephen Grossberg's laminar cortical circuits and the adaptive resonance
 models around them. Every model is a numerical integration of published equations, term by term, and is
 tested against the paper's equations and figures rather than tuned to look right.
@@ -144,8 +146,9 @@ record of how it was built and measured.
 
 This repository was called dyad until it became a library; older records use that name. The code was
 first written in a companion repository, ART, which is not public. Design records cite ART commits and
-issue ids for provenance; those references are kept as written but cannot be followed from here.
-Everything needed to build, test and check the models is in this repository.
+issue ids (`ART-...`), research notes kept outside the repository (cited as T2 or T3 entries), and the lab
+machine benchmarks ran on (chas); those references are kept as written for provenance but cannot be
+followed from here. Everything needed to build, test and check the models is in this repository.
 
 ## License
 

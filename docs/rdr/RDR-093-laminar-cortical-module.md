@@ -121,12 +121,12 @@ but are outside Done.
 
 ## Relationship to Prior RDRs
 
-Searched dyad `docs/rdr`, `docs/rdr-092`, and ART `docs/rdr` for laminar, cortical circuit, LAMINART,
+Searched dyad `docs/rdr` (including RDR-092's directory, not carried into this repository) and ART `docs/rdr` for laminar, cortical circuit, LAMINART,
 masking field and LIST PARSE.
 
 | Prior RDR | Relationship | What it means for this one |
 | --- | --- | --- |
-| dyad RDR-092 (abandoned: the circuit added nothing beyond its learned grain) | Context | A list chunker that works is a precondition for any later circuit-tool experiment. This RDR does not reopen 092. |
+| dyad RDR-092 (abandoned: the circuit added nothing beyond its learned grain; not in this repository) | Context | A list chunker that works is a precondition for any later circuit-tool experiment. This RDR does not reopen 092. |
 | ART RDR-031 (ODE fidelity) | Precedent | Solver tests drive the production class; the step matches the cited ODE term by term; the gate matches a paper figure. Adopted unchanged. |
 | ART RDR-084 (accepted; LIST PARSE consolidation) | Precedent | Per-paper convention sheets in javadoc, and `OdeFidelityChecker`. Both adopted. |
 | ART RDR-014 (closed; composable LAMINART engine) | Lesson | A pluggable engine for vision and language at once, gated on parity with existing classes: the cost of designing the general engine before any paper was reproduced (Gap 4). |
