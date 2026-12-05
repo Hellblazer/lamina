@@ -43,6 +43,36 @@ area back to the item area's layer 6.
 State is single precision (FP32) and laid out as one slab per area, variable by cell by batch, so a
 step allocates nothing and several runs can share one step through the batch dimension.
 
+## Performance, SIMD and GPU
+
+The current kernels are scalar, and the data layout is already the one SIMD and GPU code need. Each area's
+state is one `float[]` laid out [variable][cell][batch] with batch innermost, every kernel takes (array,
+offset, cells, batch), and each area owns two slabs that it ping-pongs: a step writes
+next = cur + dt · f(cur) in the loop that computes f, with no derivative buffer and no allocation. Batch
+members are separate networks that step in lockstep; reductions such as off-surround totals are per member
+and never sum across the batch. The batch path is tested from the start: a batch of three different inputs
+must match three single runs exactly.
+
+What the generality costs is measured. Against a hand-fused scalar step of the same circuit on the same
+layout, the role-kernel step takes about 3.9x as long at batch 1 and 3.8x at batch 3 (JMH, logs in
+`docs/cartword/bench`). At cARTWORD's size that is about 20 ms for a 600 ms simulation. The hand-fused step
+stays in the test suite as the oracle every faster path is checked against.
+
+The speed work is planned in three steps, each recorded in RDR-093 with its own measured target:
+
+1. Factor the masking-field sums so they cost O(chunks × items per chunk) instead of O(chunks²), still
+   scalar. At 3,609 list chunks that is about 15,000 operations per step instead of 13 million.
+2. SIMD through the JDK Vector API (`jdk.incubator.vector`), over chunks in large fields and over the batch
+   dimension in small ones. A single cARTWORD network has no loop long enough to benefit; many networks in
+   lockstep do.
+3. GPU batches through [gpu-support](https://github.com/Hellblazer/gpu-support) (Metal, then OpenCL, then
+   CPU). Both slabs stay on the device for a whole run, and only per-run results come back. A GPU dispatch
+   costs about 0.3 ms, so this pays off for sweeps of hundreds to thousands of networks, not single runs.
+
+Each step must match the scalar path within a stated bound, at every vector width and on every batch lane,
+and may not loosen any fidelity or figure tolerance. Fast-math stays off, because it changes rounding and
+can create or erase an exact zero, and a cell that is never driven must stay exactly zero.
+
 ## Using it
 
 Java 25. Releases are published to GitHub Packages:
