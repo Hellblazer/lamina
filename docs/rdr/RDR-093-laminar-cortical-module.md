@@ -144,8 +144,8 @@ loop with an explicit resonance gate, and the page-image check found every const
 
 ### Technical Environment
 
-- Java 25 (`maven.compiler.release` 25), Maven, FP32. New package `com.hellblazer.dyad.cortical`; test-side
-  `com.hellblazer.dyad.dynamics.fidelity` (`OdeFidelityChecker`, `Subjects`). The pom today has JUnit only:
+- Java 25 (`maven.compiler.release` 25), Maven, FP32. New package `com.hellblazer.lamina.cortical`; test-side
+  `com.hellblazer.lamina.dynamics.fidelity` (`OdeFidelityChecker`, `Subjects`). The pom today has JUnit only:
   no JMH (the OpenJDK microbenchmark harness), no gpu-support, no Vector API module flag.
 - Project rules (ART `CLAUDE.md`, which dyad follows): Grossberg ODE fidelity (RDR-031); the integration loop
   is the hot path; structure-of-arrays state (one `float[]` per variable, not one object per cell); no
@@ -372,7 +372,7 @@ selects: OR-1 to OR-7. The rest are fixed interpretations written in the javadoc
 
 Phase 0 commits the probe, re-digitizes the figures, cross-checks the transcription and fits the time unit,
 before any production code. cARTWORD is then ported term by term, OR-1 to OR-7 as named parameters, in
-`com.hellblazer.dyad.cortical` on the boundaries below, and gated on Figs 3-7 with the predictions stated in
+`com.hellblazer.lamina.cortical` on the boundaries below, and gated on Figs 3-7 with the predictions stated in
 Phases 3 and 4. Only the scalar path is built; SIMD and GPU are designed now and built later, each behind an
 equivalence test against it.
 
@@ -762,7 +762,7 @@ Exit: the four artifacts committed; every disagreement resolved.
 4. Write `kernel`, `pathway`, `Layer6`, `Layer4`, `Layer23`, `CorticalModule`, `Projection`, `CartwordCircuit`
    and the two params records until the checks pass.
 5. The role-kernel acceptance test (Technical Design) and the one-owner scan for the shunting rate.
-6. The provenance test: a source scan over every main class in `com.hellblazer.dyad.cortical` that every
+6. The provenance test: a source scan over every main class in `com.hellblazer.lamina.cortical` that every
    field of the two cARTWORD params records carries an equation and page citation or one of the two
    exemptions below, and that no numeric
    literal other than 0 and 1 (shunting ceilings and floors, H's strict > 0, [w]+) and loop bounds sits in a
@@ -1069,7 +1069,7 @@ and the batched layout, because adding the batch axis later would change every k
   `masking-field-fig6-8-replication`.
 - T1 scratch `e758c964` (probe results); the probe, committed in Phase 0 under `docs/cartword/probe/`.
 - dyad `docs/masking-field/*.md` (including `listparse-selectivity.md`, section "Closed loop", fdf97f9);
-  `src/main/java/com/hellblazer/dyad/dynamics/*`; `src/test/java/.../fidelity/OdeFidelityChecker.java`.
+  `src/main/java/com/hellblazer/lamina/dynamics/*`; `src/test/java/.../fidelity/OdeFidelityChecker.java`.
 - ART `docs/rdr/RDR-014`, `RDR-020`, `RDR-035`, `RDR-084`; ART skills `simd-patterns`, `gpu-memory`,
   `ode-integration`.
 
@@ -1106,3 +1106,5 @@ and the batched layout, because adding the batch axis later would change every k
   Expectations). Phase 2 review: the replaced bar carried to Done, Risks, Consequences, Phasing and the
   Phase 1 notes; the probe comparison tightened to 1e-3 at every ms; the oracle bound stated as built;
   measurement provenance and logs added.
+- 2026-12-05: package paths updated for the rename of the repository to lamina
+  (`com.hellblazer.dyad` to `com.hellblazer.lamina`); the bench logs keep the names they were measured under.

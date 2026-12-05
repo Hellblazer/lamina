@@ -1,0 +1,64 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+package com.hellblazer.lamina.cortical.layer;
+
+import com.hellblazer.lamina.cortical.kernel.Kernels;
+import com.hellblazer.lamina.cortical.pathway.GateSet;
+import com.hellblazer.lamina.cortical.pathway.Habituated;
+import com.hellblazer.lamina.cortical.pathway.OffSurround;
+import com.hellblazer.lamina.cortical.pathway.Source;
+import com.hellblazer.lamina.cortical.pathway.Surround;
+import com.hellblazer.lamina.cortical.pathway.Term;
+import com.hellblazer.lamina.cortical.pathway.TermSet;
+
+/**
+ * The layer 4 role: a population with on-centre drives and an off-surround (cARTWORD E, eq 8, and X, eq
+ * 15). No modulatory term: layer 4 is driven, not primed.
+ */
+public final class Layer4 implements Layer {
+
+    private final int offset;
+    private final int cells;
+    private final Shunt shunt;
+    private final TermSet drives;
+    private final Surround surround;
+    private final GateSet gateSet;
+    private final Habituated[] gates;
+
+    public Layer4(int offset, int cells, Shunt shunt, Term[] drives, OffSurround surround, Habituated[] gates) {
+        this.offset = offset;
+        this.cells = cells;
+        this.shunt = shunt;
+        this.drives = new TermSet(drives);
+        this.surround = new Surround(surround, this.drives);
+        this.gates = gates.clone();
+        this.gateSet = new GateSet(gates);
+    }
+
+    @Override public int offset() { return offset; }
+
+    @Override public int cells() { return cells; }
+
+    @Override public Habituated[] gates() { return gates.clone(); }
+
+    @Override
+    public void step(float[][] table, float[] next, int batch, float dt) {
+        float[] cur = table[Source.CUR];
+        float[] driveValues = drives.values();
+        float decay = shunt.decay(), ceiling = shunt.ceiling(), floor = shunt.floor(), scale = shunt.timeScale();
+        for (int i = 0; i < cells; i++) {
+            for (int b = 0; b < batch; b++) {
+                int base = i * batch + b;
+                int k = offset + base;
+                float x = cur[k];
+                float p = drives.eval(table, base, i, b);
+                float q = surround.eval(table, driveValues, base, i, b);
+                float rate = Kernels.shuntRate(x, decay, ceiling, floor, p, q) / scale;
+                if (RateCheck.ON) {
+                    RateCheck.check(rate, dt, offset, i, b);
+                }
+                next[k] = x + dt * rate;
+                gateSet.update(table, next, base, dt);
+            }
+        }
+    }
+}

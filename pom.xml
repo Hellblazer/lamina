@@ -5,12 +5,12 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>com.hellblazer</groupId>
-    <artifactId>dyad</artifactId>
+    <artifactId>lamina</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <packaging>jar</packaging>
-    <name>dyad</name>
-    <description>Adaptive resonance and laminar cortical circuits by numerical integration of published equations</description>
-    <url>https://github.com/Hellblazer/dyad</url>
+    <name>lamina</name>
+    <description>Laminar cortical circuits and adaptive resonance models, built by numerical integration of published equations</description>
+    <url>https://github.com/Hellblazer/lamina</url>
     <licenses>
         <license>
             <name>GNU Affero General Public License v3.0 or later</name>
@@ -68,7 +68,7 @@
                 <configuration>
                     <useModulePath>false</useModulePath>
                     <systemPropertyVariables>
-                        <dyad.cortical.rateCheck>true</dyad.cortical.rateCheck>
+                        <lamina.cortical.rateCheck>true</lamina.cortical.rateCheck>
                     </systemPropertyVariables>
                 </configuration>
             </plugin>

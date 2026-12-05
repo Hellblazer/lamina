@@ -1,7 +1,7 @@
 # cARTWORD reference artifacts (RDR-093 Phase 0)
 
 Grossberg, S. & Kazerounian, S. (2011), JASA 130(1), 440-460: equations 4-20 (pp. 452-455) and
-Figs 3-7 (pp. 448-451). These files are the reference the dyad port (`com.hellblazer.dyad.cortical`) is
+Figs 3-7 (pp. 448-451). These files are the reference the port (`com.hellblazer.lamina.cortical`) is
 gated against. Reproduce everything with `run_phase0.sh <paper.pdf> <scratch dir>`.
 
 | Path | What it is |
