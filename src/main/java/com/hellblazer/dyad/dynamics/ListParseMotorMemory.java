@@ -148,10 +148,24 @@ public final class ListParseMotorMemory {
     }
 
     public void reset() {
+        resetKeepGo();
+        g = 0f;
+    }
+
+    /**
+     * Zero every motor variable except the GO signal G, which keeps decaying by Eq (18). Used after
+     * a performance: the plans are cleared, but the gate reopens only as G falls.
+     */
+    public void resetKeepGo() {
         for (float[] v : new float[][] {f, q, s, t, d, p}) Arrays.fill(v, 0f);
         Arrays.fill(above, false);
-        g = a = b = r = 0f;
+        a = b = r = 0f;
         selectedCount = 0;
+    }
+
+    /** Cognitive-to-motor gate 1 - f4(G) of Eq (9): 1 open, 0 closed. */
+    public float gate() {
+        return 1f - f4(g);
     }
 
     /** Items selected for performance so far, in order (first crossing of S_i above .5). */
