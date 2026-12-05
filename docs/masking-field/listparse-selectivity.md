@@ -128,6 +128,13 @@ in double.
 
 `ListParseSelectivityTest`, 8 tests, 6 run and 2 skipped (42 s locally).
 
+Both this class and `ListParseClosedLoopTest` are tagged `slow` and skipped by the default build: they
+integrate at dt = 5e-5 (20,000 steps per time unit) over every node of the list tree, two 5-unit windows per
+node, in parallel across cores, so their CPU time is far above their wall time on a 16-core laptop and a
+2-core CI runner did not finish them in an hour. Run them with `./mvnw test -Dsurefire.excludedGroups=none`.
+The equations they exercise keep cheap solver tests in the default build (`ListParseCircuitTest`,
+`ListParseFigure13Test`); these two record the experiments' measured outcomes.
+
 - `s4`, `p4`, `p4Learned`, `s5`: pin the per-N set-correct counts, positive winners, the miss
   category (all supersets, or all shorter), and max rate*dt < 1.5. `p4` also pins held = 10 at N=2.
 - `p4TieBreaking`: the 24-permutation time course and the reversed enumeration; asserts the winning
