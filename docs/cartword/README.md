@@ -4,6 +4,10 @@ Grossberg, S. & Kazerounian, S. (2011), JASA 130(1), 440-460: equations 4-20 (pp
 Figs 3-7 (pp. 448-451). These files are the reference the port (`com.hellblazer.lamina.cortical`) is
 gated against. Reproduce everything with `run_phase0.sh <paper.pdf> <scratch dir>`.
 
+The circuit these files check, as assembled from the library's layer classes:
+
+![cARTWORD assembled from the kit](../figures/cartword-circuit.svg)
+
 | Path | What it is |
 | --- | --- |
 | `transcription.md` | Independent transcription of eqs 1-20 and constants from the page images, by a reader who had not seen the probe or the RDR's equations; section 7 reconciles it against the probe (one disagreement, eq 10, resolved against p. 453 for the probe). |

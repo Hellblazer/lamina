@@ -245,6 +245,10 @@ about 0.2 (inferred, not read: algebra on eq 15). An exact zero stays zero; any 
 This corrects the brief's sketch ("top-down from area k+1's layer 2/3 to area k's layer 6") and the survey's
 ("2/3 to 6 via H(Y)"): the H(Y) path is within the upper area, and the inter-area path is 6 to 6.
 
+The pathway map as built, with the equation numbers of each layer:
+
+![cARTWORD assembled from the kit](../figures/cartword-circuit.svg)
+
 ### Simulation protocol (Documented from text and figure axes; gaps flagged)
 
 - Inputs are square pulses to one feature each, 50 ms long, back to back (p. 447). Amplitude 0.1, read from
@@ -414,6 +418,13 @@ the target cell inside its loop (the never-driven invariant, Phase 4); self-incl
 17's time scale are params fields (reading tests, Phase 3); the hot-loop contract holds (allocation test
 and Phase 2 JMH); every constant comes from a params record citing equation and page, or an OR reading or
 engineering reason where the paper prints none (the provenance test, Phase 1).
+
+As built, the three role kernels and the package structure look like this; the column is drawn with the
+item area's terms.
+
+![One cortical area: layers 6, 4 and 2/3](../figures/laminar-column.svg)
+
+![Package structure and the integration step](../figures/library-structure.svg)
 
 ### Technical Design
 
@@ -1108,3 +1119,4 @@ and the batched layout, because adding the batch axis later would change every k
   measurement provenance and logs added.
 - 2026-12-05: package paths updated for the rename of the repository to lamina
   (`com.hellblazer.dyad` to `com.hellblazer.lamina`); the bench logs keep the names they were measured under.
+- 2026-12-05: figures of the pathway map, the role kernels and the package structure added (`docs/figures`).
