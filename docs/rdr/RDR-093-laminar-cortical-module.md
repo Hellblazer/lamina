@@ -35,7 +35,8 @@ cARTWORD's figures. It does not test cross-paper reuse; that is the follow-on RD
 
 ### Enumerated gaps to close
 
-These four gaps are closed by this RDR's Done criteria (Validation).
+Gaps 1-3 are closed by this RDR's Done criteria (Validation), in the sense each gap states. Gap 4 is closed
+for new dyad code only; the ART code stays frozen.
 
 #### Gap 1: No dyad circuit reproduces a published figure set
 
@@ -50,7 +51,8 @@ suppress chunks for its parts. dyad has two masking-field ports, and neither rep
   amplitude is 25-35% low and one primed chunk goes negative (`docs/masking-field/listparse-2008-port.md`).
 
 cARTWORD prints every constant (T2 `ART_seminar/cartword-2011-constants-page-check`). It is the first paper
-whose figures a faithful port can be held to.
+whose figures a faithful port can be held to. Closing this gap means a structural match to Figs 3-7 (the
+structural gates); quantitative misses are recorded as findings (OR-17), not tuned away.
 
 #### Gap 2: The laminar loop is missing
 
@@ -78,9 +80,11 @@ H gate, so uniform top-down weights write about 1e-5 into every item's layer 6, 
 presented. Over repeated presentations that phantom item grew to Y = 0.35, as strong as the presented items,
 and the resonance that took off after about 250 presentations landed on the superset chunk containing the
 phantom; the list's own chunk was suppressed. cARTWORD's working memory has the same product (d·e = 0.7 ×
-0.05 against 0.1²), so its empty state is also a saddle. What keeps a never-driven item at zero is H(Y_i):
-no top-down input reaches a cell with no prior bottom-up activity. That makes exact zeros for never-driven
-items (OR-13) a load-bearing invariant.
+0.05 against 0.1²), so its isolated eq 13/15 pair is also a saddle, though eq 15's off-surround slows the
+growth while other items are active. The danger does not rest on that growth rate. What keeps a
+never-driven item at zero is H(Y_i): no top-down input reaches a cell with no prior bottom-up activity. H
+flips at any Y_i > 0, and once a chunk containing the item is active the top-down sum then drives the cell
+at full strength. That makes exact zeros for never-driven items (OR-13) a load-bearing invariant.
 
 #### Gap 3: No kernel is shared between layers of the same role
 
@@ -216,9 +220,12 @@ Habituative gates. Each has the form dZ/dt = ε(1 − Z) − Z(λs + μs²), wit
 Weights, set by hand (p. 455): W_11 = W_22 = W_33 = W_44 = W_55 = 0.1; W_16 = 0.15, W_26 = 0.1, W_36 =
 0.05; W_17 = 0.15, W_47 = 0.1, W_57 = 0.05; every other W_iJ = 0; and M_Ji = W_iJ (p. 454).
 
-Working-memory property (derived). At an item with C^I_i = 0, eqs 13 and 15 linearized at Y = X = 0 (H off)
-have eigenvalues −0.1 ± √(d·e) = −0.1 ± 0.187: the zero state is a saddle because d·e = 0.035 > 0.1². An exact
-zero stays zero; any positive value grows at about 0.087 per unit and opens the η-weighted top-down via H.
+Working-memory property (derived). At an item with C^I_i = 0 and no other item active, eqs 13 and 15
+linearized at Y = X = 0 (H off) have eigenvalues −0.1 ± √(d·e) = −0.1 ± 0.187: the isolated pair is a saddle
+because d·e = 0.035 > 0.1². Eq 15's off-surround adds −1.25·Q_i to X's self-rate, where Q_i is the
+off-surround input from the other items, so with items stored the growth is slower and stops for Q_i above
+about 0.2 (inferred, not read: algebra on eq 15). An exact zero stays zero; any positive Y_i opens the
+η-weighted top-down via H at once, whatever the growth rate.
 
 ### The pathway map that any module boundary must carry (Documented)
 
@@ -257,14 +264,16 @@ memory pattern in which earlier items are stored more strongly.
 | Fig | Quantity | Target |
 | --- | --- | --- |
 | 3 | percept intervals (peak) | item 1: 138-240 ms (0.078); item 2: 188-300 (0.088); item 3: 300-380 (0.050); items 4 and 5 never |
-| 3 | list chunks | singleton 1 peaks about 0.75 at 75 ms; chunk 6 rises at about 90 ms, stays the largest, 0.58 at 600; singletons 4, 5 near −0.7 |
+| 3 | list chunks | singleton 1 peaks about 0.75 at 75 ms; chunk 6 rises at about 90 ms to 0.72 at 105, overtaking singleton 1, stays the largest, 0.58 at 600; singletons 4, 5 near −0.7 |
 | 3 | working memory at 300 ms | X = 0.17 / 0.16 / 0.14 (primacy); Y = 0.72 / 0.68 / 0.62 |
 | 3 | features | F crosses 0.6 at about 102 / 145 / 238 ms; F_1 = 0.18 and E_1 = 0.035 at 50 ms |
 | 4 | gate G | steps to 1 at about 45-50 ms and stays open to 600 ms |
 | 5 | percepts | item 1: 155-288 (0.10); item 3: 313-402 (0.052); item 2 never; a gap of about 25 ms |
 | 5 | working memory | Y_2 = X_2 = 0 throughout; X_1 about 0.20, X_3 about 0.17 at 600 |
+| 5 | list chunks | chunk 6 overtakes singleton 1 at about 140 ms and stays the largest |
 | 6 | percepts | item 1: 162-280 (0.10); item 2: 255-355 (0.075); item 3: 340-505 (0.09) |
 | 6 | working memory at 300 ms | X = 0.14, 0.13, 0.10, 0.075, 0.075; Y_4 = Y_5 about 0.35 |
+| 6 | list chunks | chunk 6 wins at about 150 ms, after item 3 arrives at 100, and stays the largest |
 | 7 | all | the mirror of Fig 6 (items 2↔4, 3↔5, chunks 6↔7) |
 
 ### Probe results (Verified by spike, double precision)
@@ -276,12 +285,17 @@ Setup: printed constants and weights; activities 0 and gates 1 at t = 0; amplitu
 1. **Three readings were selected, all on Fig 3, one also on Fig 6.**
    - Time unit (OR-1): at 9 / 10 / 11 / 12 ms per unit the item-3 percept starts at 275 / 296 / 317 / 338
      ms against 300. At 1 ms per unit everything is over by 128 ms; at 20 ms timing is about twice late.
-   - Self-inclusion in the masking sum (OR-7): with K = J included, only item 1 is perceived in Fig 3, and
-     nothing is restored in Fig 6. The LIST PARSE port found the opposite for LIST PARSE, so self-inclusion
-     is a property of each paper.
-   - Rectified chunk signals (OR-6): with even g and f2, negative chunks inhibit at nearly full strength
-     and G never opens in Fig 3.
-2. **Under those readings the structure of Figs 3-7 appears**: percepts in order, chunk 6 the winner, G
+   - Each excluded reading below is measured by flipping it alone from the selected setting (10 ms per
+     unit, rectified, K ≠ J); `dyad_rdr/093-research-5`.
+   - Self-inclusion in the masking sum (OR-7): with K = J included, Fig 3 perceives item 1 over 118-383 ms
+     and item 2 only over 188-206 ms (peak 0.002); item 3 never, and no F crosses 0.6. The LIST PARSE port
+     found the opposite for LIST PARSE, so self-inclusion is a property of each paper.
+   - Rectified chunk signals (OR-6): with even g and f2 (K ≠ J kept), negative chunks inhibit at nearly
+     full strength. G still opens (44 ms), but Fig 3 perceives item 1 over 118-383 ms and item 2 only over
+     188-206 ms (peak 0.002); item 3 never, and no F crosses 0.6.
+2. **Under those readings the structure of Figs 3-7 appears**: percepts in order; chunk 6 (chunk 7 in
+   Fig 7) overtakes singleton 1 at 87 ms in Fig 3, 144 in Fig 5 and 141 in Figs 6 and 7, and stays the
+   largest to 600 ms (`dyad_rdr/093-research-5`); G
    open at 43 ms, a primacy gradient, the Fig 5 silence gap with Y_2 = X_2 = 0 exactly, restoration of item
    2 (Fig 6) and item 4 (Fig 7) after the final item arrives, and exact Fig 6/Fig 7 mirror symmetry.
 3. **Quantitatively the first and last percepts miss.** Item 1 starts early in every run (−24 ms in Fig 3,
@@ -319,8 +333,9 @@ selects: OR-1 to OR-7. The rest are fixed interpretations written in the javadoc
   Immaterial.
 - **OR-12 Eq 14 superscript.** Prints Z^IX where Z^IY is meant. Immaterial; separate arrays.
 - **OR-13 H(Y_i) with a strict w > 0.** Correct only if a never-driven item stays exactly 0.0f, which the
-  equations guarantee (every input term is a product with a zero). Load-bearing: the zero state is a saddle
-  (Gap 2), so a leak of any size opens top-down feedback. Pinned by the never-driven invariant (Test Plan).
+  equations guarantee (every input term is a product with a zero). Load-bearing
+  (Gap 2): H flips at any positive Y_i, so a leak of any size opens top-down feedback. Pinned by the
+  never-driven invariant (Test Plan).
 - **OR-14 Typos with no effect.** Eq 15's heading calls X a layer 6 cell; eq 8's text cites "(5)".
 - **OR-15 Weights.** Hand-set; no learning law in cARTWORD.
 - **OR-16 Early feature trace.** No single time unit fits F_1 and E_1 at 50 ms. Open.
@@ -337,7 +352,8 @@ selects: OR-1 to OR-7. The rest are fixed interpretations written in the javadoc
 ### Critical Assumptions
 
 - [x] With OR-1, OR-6 and OR-7, the printed equations reach Fig 3's structural targets. — **Status**:
-  Verified — **Method**: Spike (double-precision probe)
+  Verified on the figure the readings were selected on, so not an independent test — **Method**: Spike
+  (double-precision probe)
 - [ ] The probe's transcription of constants and equations matches the page images. — **Status**:
   Unverified (one reader) — **Method**: Independent transcription in Phase 0
 - [ ] FP32 Java matches the double probe on event times and peaks within the Phase 2 bounds. — **Status**:
@@ -369,7 +385,7 @@ exists for a paper not yet ported.
 | Unit | What it owns | Why this boundary |
 | --- | --- | --- |
 | `kernel` | Pure `static` functions over `float[]`: the shunting rate (the one owner of that equation in the new code); Hill and threshold-linear signals with their constants as data; the habituative gate rate; G (eq 6); H (eq 13). | Survey failure 9: the shunting equation is hand-written at many sites with the floor sign drifting between (x + C) and (x − C). One owner puts the sign under one fidelity test. |
-| `pathway` | Immutable wiring records: **Driving** (adds to the target's excitation); **Modulatory** (a term inside the target's excitation, multiplied by H of the target); **OffSurround** (Σ_{k≠i}, as total minus self); **Habituated** (owns its gate array Z and ε, λ, μ). Weights are plain `float[]` fields of the pathway that reads them; there is no weight type until learning arrives. | Survey failure 5: modulation applied as a gain multiply on the target's state. A type that can only add a term inside the shunt cannot be misused that way. |
+| `pathway` | Immutable wiring records: **Driving** (adds to the target's excitation); **Modulatory** (a term inside the target's excitation, multiplied by H of the target); **OffSurround** (Σ_{k≠i}, as total minus self); **Habituated** (holds ε, λ, μ and the offset of its gate array Z in the target area's state slab; Z itself lives in the slab with every other state value). Weights are plain `float[]` fields of the pathway that reads them; there is no weight type until learning arrives. | Survey failure 5: modulation applied as a gain multiply on the target's state. A type that can only add a term inside the shunt cannot be misused that way. |
 | `layer` | `Layer6`, `Layer4`, `Layer23`: one fused cell loop each, reading its pathways inline; a params record whose every constant cites equation and page; no default constants. | Survey failures 1 and 7: uncited engineering constants and a dead leak term. With a provenance field per constant, an uncited value has nowhere to sit. |
 | `module` | `CorticalModule`: one area's three layers, its reductions (G), its state and scratch buffers. | Survey failures 8 and 14: allocation per step, and layer 4 reading previous-step layer 6. Module-owned buffers and the two-phase step remove both. |
 | `module.Projection` | The inter-area seam, two methods: `bottomUp` (lower C^I to upper Y and upper X, each habituated; eqs 13, 15) and `topDown` (upper Y to lower F through f1, gated by the upper G and Z^YF; eq 4). | Survey failure 9: the bottom-up/top-down sequence was hand-written four times. Keeps the survey's good two-method projection pattern. |
@@ -387,10 +403,12 @@ production buffers and calls the production step. The figure gates drive `Cartwo
 allocation-free step and `OdeFidelityChecker`. **Not reused**: `GatedItemWorkingMemory`, which the survey
 proposed for eq 15 but which is the K&G 2014 gated form; eq 15 has `ListParseWorkingMemory`'s shape.
 
-Constraints the boundaries meet, each checked by a Phase 1 or 3 test: `Projection` carries the pathway map;
-G is computed before the cell loops and read by the other area; `Modulatory` evaluates H on the target cell
-inside its loop; self-inclusion, rectification and eq 17's time scale are params fields; the hot-loop
-contract holds; every constant comes from a params record citing equation and page.
+Constraints the boundaries meet: `Projection` carries the pathway map, and G is computed before the cell
+loops and read by the other area (Phase 1 fidelity checks and Phase 3 gates); `Modulatory` evaluates H on
+the target cell inside its loop (the never-driven invariant, Phase 4); self-inclusion, rectification and eq
+17's time scale are params fields (reading tests, Phase 3); the hot-loop contract holds (allocation test
+and Phase 2 JMH); every constant comes from a params record citing equation and page (the provenance test,
+Phase 1).
 
 ### Technical Design
 
@@ -639,9 +657,9 @@ patterns, not code.
   alternative is pinned by a test that records its measured failure; the time-unit objective is fixed before
   the fit.
 - **Risk**: role kernels cost speed or need special cases. **Mitigation**: the two fallback triggers.
-- **Risk**: a rounding-level leak into a never-driven item. The zero state is a saddle and H(Y_i) opens full
-  top-down at any positive value (Gap 2), so one subnormal float (below 2^-126, kept at reduced precision)
-  can grow into a phantom item. Sources: an FMA or blend returning a tiny nonzero, flush-to-zero differing
+- **Risk**: a rounding-level leak into a never-driven item. H(Y_i) opens full top-down at any positive
+  value (Gap 2), so one subnormal float (below 2^-126, kept at reduced precision) is enough to drive a
+  phantom item once a chunk containing it is active. Sources: an FMA or blend returning a tiny nonzero, flush-to-zero differing
   between paths, GPU fast-math, a writer touching an unpresented item. **Mitigation**: the never-driven
   invariant in the scalar, SIMD and GPU suites.
 - **Risk**: stiff gates and discontinuous switches. **Mitigation**: the self-rate check, dt-halving, and
@@ -702,6 +720,8 @@ Exit: the four artifacts committed; every disagreement resolved.
 4. Write `kernel`, `pathway`, `Layer6`, `Layer4`, `Layer23`, `CorticalModule`, `Projection`, `CartwordCircuit`
    and the two params records until the checks pass.
 5. The role-kernel acceptance test (Technical Design) and the one-owner scan for the shunting rate.
+6. The provenance test: a source scan that every field of the two cARTWORD params records carries an
+   equation and page citation, and that no constant literal sits in a `kernel` or `layer` class.
 
 Expectation: every component passes the checker at relative error 1e-3; a deliberately wrong term (Σ
 including k = i in eq 15; unrectified f2 in eq 17) is caught. A correct-by-inspection kernel that fails
@@ -720,8 +740,9 @@ Tolerances are k = 2 times the Phase 0 reading uncertainty: with σ_t = 5 ms and
 ±0.02 absolute. They were set after the probe was run; they are not a pre-registration in the strict sense.
 
 Structural gates: **G3.1** items 1, 2, 3 cross γ_I in that order, once each; items 4 and 5 never.
-**G3.2** singleton 1 is the largest chunk before 90 ms; chunk 6 is the largest and positive at 300 and 600
-ms. **G4** G opens before 50 ms and stays open to 600 ms. Quantitative gates: **G3.2q** chunk 6 at 600 ms;
+**G3.2** chunk 6 overtakes singleton 1 (first becomes the largest chunk) at 90 ± 10 ms, stays the largest
+to 600 ms, and is positive at 300 and 600 ms. **G4** G opens before 50 ms and stays open to 600 ms.
+Quantitative gates: **G3.2p** singleton 1 peak value and time; **G3.2q** chunk 6 at 600 ms;
 **G3.3** percept onsets and offsets; **G3.4** percept peaks; **G3.5** X and Y at 300 ms; **G3.6** F crossing
 times.
 
@@ -736,23 +757,28 @@ Predicted outcomes at 10 ms per unit (B = boundary, decided by the committed pro
 | G3.5 X | 1, 2, 3 | .17, .16, .14 | .171, .152, .132 | +.001, −.008, −.008 | pass ×3 |
 | G3.5 Y | 1, 2, 3 | .72, .68, .62 | .76, .70, .59 | +.04, +.02, −.03 | fail, B, fail |
 | G3.6 F crossing | 1, 2, 3 | 102, 145, 238 | 105, 161, 247 | +3, +16, +9 | pass, fail, pass |
+| G3.2 overtake | chunk 6 | 90 | 87 | −3 | pass |
+| G3.2p peak | singleton 1 | .75 at 75 | .659 at 66 | −.091 / −9 | fail / B |
 | G3.2q chunk 6 | 600 ms | .58 | .55 | −.03 | fail |
 | G4 G opens | — | 45-50 | 43 | — | pass |
 
-Quantities the probe has not reported (chunk 6 overtaking singleton 1; Fig 5 X at 600 ms; Fig 6 Y_4, Y_5)
+Quantities the probe has not reported (Fig 5 X at 600 ms; Fig 6 Y_4, Y_5)
 get their prediction in `expected.tsv` in Phase 0.
 
 Every quantity gets two tests. The target gate passes, or is `@Disabled` with its measured value as the
 reason. A characterization test, always enabled, pins the measured FP32 value to the committed probe within
 the Phase 2 bounds, so a regression in a failing quantity is caught. Reading tests pin the excluded
-readings with their measured failures: self-included masking (only item 1 perceived), even signals (G never
-opens), 1 ms per unit (all percepts over by 128 ms).
+readings with their measured failures, each flipped alone from the selected setting: self-included masking
+and even signals (each: item 2 perceived only over 188-206 ms, item 3 never), 1 ms per unit (all percepts
+over by 128 ms).
 
 ### Phase 4: Figs 5, 6 and 7, time unit frozen
 
 Deterministic one-fifth noise. Structural gates: **G5.1** item 2 never perceived, and Y_2, X_2 == 0.0f every
-step. **G5.2** a gap between the item 1 offset and the item 3 onset. **G6.1** percepts 1, 2, 3 in order, the
-item 2 percept after 100 ms, chunk 6 the winner after 100 ms. **G7.1** the same with 4, 5 and chunk 7.
+step. **G5.2** a gap between the item 1 offset and the item 3 onset. **G5.3** chunk 6 overtakes singleton 1
+at 140 ± 10 ms and stays the largest to 600 ms. **G6.1** percepts 1, 2, 3 in order, the item 2 percept after
+100 ms, chunk 6 overtakes singleton 1 at 150 ± 10 ms and stays the largest to 600 ms. **G7.1** the same with
+4, 5 and chunk 7; its 150 ms target comes from Fig 6 through the mirror (inferred, not read from Fig 7).
 **G67** Fig 7 equals relabeled Fig 6 by the three measures: event times within one step, peaks and
 pointwise within 1e-5 (summation order changes under relabeling). Fig 7 is a consistency check of the port,
 not an independent test of the paper. Quantitative gates use the Phase 3 tolerances.
@@ -765,6 +791,9 @@ not an independent test of the paper. Quantitative gates use the Phase 3 toleran
 | Fig 6 | 2 | 255-355, .075 | 270-367, .069 | fail (+15) / fail (+12) / pass (−.006) |
 | Fig 6 | 3 | 340-505, .09 | 387-449, .030 | fail (+47) / fail (−56) / fail (−.060) |
 | Fig 6 | X at 300 | .14, .13, .10, .075, .075 | .133, .128, .094, .076, .076 | pass ×5 |
+| Fig 5 | chunk 6 overtake | 140 | 144 | pass (+4) |
+| Fig 6 | chunk 6 overtake | 150 | 141 | pass, B (−9) |
+| Fig 7 | chunk 7 overtake | 150 | 141 | pass, B (−9) |
 
 The quantitative misses are OR-17 findings, kept as disabled gates plus characterization tests.
 
@@ -790,13 +819,14 @@ Done means all of the following. Each can fail.
 
 1. Every fidelity check passes.
 2. FP32 production matches the committed probe and the oracle within the Phase 2 bounds.
-3. Every structural gate passes: G3.1, G3.2, G4, G5.1, G5.2, G6.1, G7.1, G67.
+3. Every structural gate passes: G3.1, G3.2, G4, G5.1, G5.2, G5.3, G6.1, G7.1, G67.
 4. Every quantitative gate predicted to pass in `expected.tsv` passes; every one predicted to fail has its
    characterization test.
 5. The role-kernel acceptance test passes, or the fallback is taken and recorded.
 6. The never-driven invariant, stability and allocation tests pass.
+7. The provenance test and the one-owner scan for the shunting rate pass.
 
-A failure of items 1, 2, 5 or 6, or of a gate the probe passes, is a port defect to fix. If the committed
+A failure of items 1, 2, 5, 6 or 7, or of a gate the probe passes, is a port defect to fix. If the committed
 probe itself fails a structural gate after the Phase 0 transcription check corrects it, the claim is false:
 the RDR closes as a negative result ("the printed equations under these readings do not reproduce
 cARTWORD's structure"), not as Done.
@@ -840,9 +870,10 @@ Phase 2, the role kernels in Phase 1. The initial state cannot be checked agains
 
 ### Scope Verification
 
-Done closes Gaps 1, 2 and 4 by the figure gates, the fidelity checks and the provenance records, and Gap 3
-within one paper by the role-kernel acceptance test. Cross-paper reuse, selectivity and learning belong to
-the follow-on RDR. The Minimum Viable Validation is in Phases 3 and 4.
+Done closes Gap 1 structurally (the structural gates; quantitative misses become findings), Gap 2 by the
+fidelity checks and figure gates, Gap 3 within one paper by the role-kernel acceptance test, and Gap 4 for
+new dyad code only by the provenance test and the one-owner scan (Done item 7); ART stays frozen.
+Cross-paper reuse, selectivity and learning belong to the follow-on RDR. The Minimum Viable Validation is in Phases 3 and 4.
 
 ### Cross-Cutting Concerns
 
