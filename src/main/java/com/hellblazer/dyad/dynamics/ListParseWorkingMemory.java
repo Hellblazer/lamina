@@ -13,7 +13,8 @@ import java.util.Arrays;
  *   dY_i/dt = -.1 Y_i + (1 - Y_i)(I_i + b[X_i]+ + Σ_j f1(C_j) M_ji)                  (Eq 3, layer 6)
  * </pre>
  *
- * <p>The list-chunk feedback term {@code Σ_j f1(C_j) M_ji} is omitted. GP08 omits it in every
+ * <p>The list-chunk feedback term {@code Σ_j f1(C_j) M_ji} is omitted by default (the two-argument
+ * {@link #step(float[], float)}); {@link #step(float[], float[], float)} supplies it. GP08 omits it in every
  * simulated task (Figures 6–9) because the sequences are novel: "The feedback from layer 2/3
  * chunk cells is therefore assumed to be negligible in the simulations, and the term is
  * omitted" (Appendix A.3).
@@ -68,6 +69,22 @@ public final class ListParseWorkingMemory {
      * One Euler step of Eqs (2)–(3). {@code input[i]} is {@code I_i}, delivered to both layers.
      */
     public void step(float[] input, float dt) {
+        step(input, null, dt);
+    }
+
+    /**
+     * One Euler step of Eqs (2)–(3) with the layer 2/3 → layer 6 feedback term of Eq (3):
+     * {@code dY_i/dt = -.1 Y_i + (1 - Y_i)(I_i + b[X_i]+ + feedback_i)} where
+     * {@code feedback_i = Σ_j f1(C_j) M_ji} (see {@link ListParseMaskingField#feedback}). GP08
+     * omit the term in every simulation (novel sequences); {@code feedback == null} is that case and
+     * is identical to {@link #step(float[], float)}.
+     *
+     * @param feedback {@code Σ_j f1(C_j) M_ji} per item, or {@code null} to omit the term
+     */
+    public void step(float[] input, float[] feedback, float dt) {
+        if (feedback != null && feedback.length != capacity) {
+            throw new IllegalArgumentException("feedback length " + feedback.length + " != capacity " + capacity);
+        }
         if (input.length != capacity) {
             throw new IllegalArgumentException("input length " + input.length + " != capacity " + capacity);
         }
@@ -81,7 +98,8 @@ public final class ListParseWorkingMemory {
             float xi = x[i];
             float yi = y[i];
             float dx = -DECAY * xi + (1f - xi) * excite[i] - f * xi * (total - excite[i]);
-            float dy = -DECAY * yi + (1f - yi) * (input[i] + b * Math.max(xi, 0f));
+            float fb = feedback == null ? 0f : feedback[i];
+            float dy = -DECAY * yi + (1f - yi) * (input[i] + b * Math.max(xi, 0f) + fb);
             x[i] = xi + dt * dx;
             y[i] = yi + dt * dy;
         }
