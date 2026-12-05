@@ -299,7 +299,9 @@ Setup: printed constants and weights; activities 0 and gates 1 at t = 0; amplitu
    open at 43 ms, a primacy gradient, the Fig 5 silence gap with Y_2 = X_2 = 0 exactly, restoration of item
    2 (Fig 6) and item 4 (Fig 7) after the final item arrives, and exact Fig 6/Fig 7 mirror symmetry.
 3. **Quantitatively the first and last percepts miss.** Item 1 starts early in every run (−24 ms in Fig 3,
-   −41 in Fig 5, −52 in Fig 6), and the last percept of Figs 5 and 6 is late or weak.
+   −41 in Fig 5, −52 in Fig 6), and the last percept of Figs 5 and 6 is late or weak. Chunk 6 in Fig 3
+   has the wrong shape: the paper's peaks early (0.72 at 105 ms), the probe's is 0.549 at 105 and peaks at
+   0.733 at 328 ms.
 4. **The early feature trace fits no single time unit.** F_1 at 50 ms is 0.33 against 0.18; a fit of F_1
    alone wants about 20 ms per unit, and E_1 disagrees with that by about 1.5x. One suspected cause of the
    early item-1 percept, among others (initial state, input onset, the paper's unstated method).
@@ -339,7 +341,8 @@ selects: OR-1 to OR-7. The rest are fixed interpretations written in the javadoc
 - **OR-14 Typos with no effect.** Eq 15's heading calls X a layer 6 cell; eq 8's text cites "(5)".
 - **OR-15 Weights.** Hand-set; no learning law in cARTWORD.
 - **OR-16 Early feature trace.** No single time unit fits F_1 and E_1 at 50 ms. Open.
-- **OR-17 Quantitative misses at the fitted time unit.** The first and last percepts. Recorded, not tuned.
+- **OR-17 Quantitative misses at the fitted time unit.** The first and last percepts, and the Fig 3 chunk 6
+  time course (late peak). Recorded, not tuned.
 
 ### Key Discoveries
 
@@ -380,14 +383,16 @@ cites file and line for each failure; this RDR cites its failure numbers, not it
 history and dyad is the home, so the survey's "resolve the ART and dyad copies first" step does not apply.
 The dyad copies of ART classes (`ShuntingCompetition`, `HabituativeTransmitter`, `CompetitiveQueuing`,
 `GatedItemWorkingMemory`) are legacy, left untouched, and deleted when their callers move. Nothing below
-exists for a paper not yet ported.
+exists for a paper not yet ported, with one exception: the batch axis of the state layout, which v1 builds
+because the follow-on's sizes need it and adding it later would change every kernel signature (Performance
+design).
 
 | Unit | What it owns | Why this boundary |
 | --- | --- | --- |
 | `kernel` | Pure `static` functions over `float[]`: the shunting rate (the one owner of that equation in the new code); Hill and threshold-linear signals with their constants as data; the habituative gate rate; G (eq 6); H (eq 13). | Survey failure 9: the shunting equation is hand-written at many sites with the floor sign drifting between (x + C) and (x − C). One owner puts the sign under one fidelity test. |
-| `pathway` | Immutable wiring records: **Driving** (adds to the target's excitation); **Modulatory** (a term inside the target's excitation, multiplied by H of the target); **OffSurround** (Σ_{k≠i}, as total minus self); **Habituated** (holds ε, λ, μ and the offset of its gate array Z in the target area's state slab; Z itself lives in the slab with every other state value). Weights are plain `float[]` fields of the pathway that reads them; there is no weight type until learning arrives. | Survey failure 5: modulation applied as a gain multiply on the target's state. A type that can only add a term inside the shunt cannot be misused that way. |
-| `layer` | `Layer6`, `Layer4`, `Layer23`: one fused cell loop each, reading its pathways inline; a params record whose every constant cites equation and page; no default constants. | Survey failures 1 and 7: uncited engineering constants and a dead leak term. With a provenance field per constant, an uncited value has nowhere to sit. |
-| `module` | `CorticalModule`: one area's three layers, its reductions (G), its state and scratch buffers. | Survey failures 8 and 14: allocation per step, and layer 4 reading previous-step layer 6. Module-owned buffers and the two-phase step remove both. |
+| `pathway` | Immutable wiring records: **Driving** (adds to the target's excitation); **Modulatory** (a term inside the target's excitation, multiplied by H of the target); **OffSurround** (Σ_{k≠i}, as total minus self); **Habituated** (holds ε, λ, μ and the offset of its gate array Z in the target area's state slab; Z itself lives in the slab with every other state value). Weights are plain `float[]` fields of the pathway that reads them; there is no weight type until learning arrives. Weighted sums over another population are not pathways but phase-A reductions (below). | Survey failure 5: modulation applied as a gain multiply on the target's state. A type that can only add a term inside the shunt cannot be misused that way. |
+| `layer` | `Layer6`, `Layer4`, `Layer23`: one fused cell loop each, reading its pathways inline; a params record whose every constant cites equation and page (or, for a value the paper does not print, its OR reading or engineering reason; Phase 1 step 6); no default constants. | Survey failures 1 and 7: uncited engineering constants and a dead leak term. With a provenance field per constant, an uncited value has nowhere to sit. |
+| `module` | `CorticalModule`: one area's three layers, its phase-A reductions (G, totals, weighted sums, masking), its state and scratch buffers. One class serves both areas; the reductions are a list of typed records. | Survey failures 8 and 14: allocation per step, and layer 4 reading previous-step layer 6. Module-owned buffers and the two-phase step remove both. |
 | `module.Projection` | The inter-area seam, two methods: `bottomUp` (lower C^I to upper Y and upper X, each habituated; eqs 13, 15) and `topDown` (upper Y to lower F through f1, gated by the upper G and Z^YF; eq 4). | Survey failure 9: the bottom-up/top-down sequence was hand-written four times. Keeps the survey's good two-method projection pattern. |
 | `cartword` | `CartwordCircuit`: two modules, one projection, the step sequence, two params records citing each printed constant, and the input protocol in milliseconds converted once (OR-1). | The proof point. There is no general stack class; with two areas the circuit sequences them itself. A stack is extracted when a third area exists. |
 
@@ -407,8 +412,8 @@ Constraints the boundaries meet: `Projection` carries the pathway map, and G is 
 loops and read by the other area (Phase 1 fidelity checks and Phase 3 gates); `Modulatory` evaluates H on
 the target cell inside its loop (the never-driven invariant, Phase 4); self-inclusion, rectification and eq
 17's time scale are params fields (reading tests, Phase 3); the hot-loop contract holds (allocation test
-and Phase 2 JMH); every constant comes from a params record citing equation and page (the provenance test,
-Phase 1).
+and Phase 2 JMH); every constant comes from a params record citing equation and page, or an OR reading or
+engineering reason where the paper prints none (the provenance test, Phase 1).
 
 ### Technical Design
 
@@ -428,17 +433,26 @@ Phase 1).
 - **What (b) must show.** The two populations of a role share the shunting skeleton and little else:
   F has an off-surround and a gated top-down term, Y has a modulatory term and none; C^I has no inhibition,
   C^L has the masking term with floor −1. Under (b) the differences are data: pathway arrays (empty where a
-  population has none of a kind), signal parameters, the time-scale factor and the floor C. Acceptance
+  population has none of a kind), the phase-A scratch entries a layer reads, signal parameters, the
+  time-scale factor and the floor C. Acceptance
   test: one `Layer23` class instantiated twice serves C^I (eq 10) and C^L (eq 17), and one `Layer6` serves F
   and Y, with no mode flag, no branch on population, and no `instanceof`; checked by a source scan plus the
   fidelity checks on both instances.
+- **Phase-A reductions.** Three sums read a whole other population and fit no pathway kind: eq 13's
+  top-down Σ_J f2([C^L_J − γ_L]+) M_Ji, eq 17's bottom-up (70/|J|) Σ_i X_i W_iJ Z^XL_i, and eq 17's masking
+  m_J (weighted by |K∩J|, K ≠ J; not total minus self). They are typed reduction records run by
+  `CorticalModule` before the cell loops: **Total** (Σ over a population, for G and the off-surrounds),
+  **WeightedSum** (Σ_k s(x_k)·w_ki·[gate], for td_i and b_J) and **Masking** (m_J with precomputed
+  denominators). Each writes a named scratch entry; a layer reads that entry as one more input term. The
+  reductions loop over records, not cells, so there is no per-cell dispatch.
 - **Fusion.** The cell loop is the outer loop. For each cell it reads that cell's state and each pathway's
   input once, accumulates P and Q in local variables, and writes the new state once. Reductions run in a
   pre-pass. Layers are separate loops; fusing F, E and C^I into one loop over i is what the hand-fused oracle
   does, and the JMH comparison measures the cost of not doing it.
 - **Fallback triggers** for (a), for a role or for all: the acceptance test cannot pass without a mode flag
   or branch on population (generality), or a role-kernel step is more than 1.2x the hand-fused step in JMH
-  (speed). Either is recorded with its evidence.
+  (speed). The oracle steps the same batched slab layout, so the ratio measures role-kernel cost alone, not
+  layout cost, which fallback (a) could not remove. Either is recorded with its evidence.
 - **Signal functions as data.** f1, f2 and g are Hill functions with n = 2; one `static` method takes (γ, n,
   h², rectify) as final fields set at construction, so a new signal function is new data.
 - **Precomputed constants.** 70/|J| and |J| (eq 17) are `float[]` per chunk; the masking denominators are
@@ -481,8 +495,10 @@ now so that SIMD and GPU later change kernel bodies, not module interfaces.
 
 - **Layout.** Each module owns one state slab, a single `float[]` holding every variable of the area at a
   fixed offset, laid out [variable][cell][batch] with batch innermost, and every kernel takes (array,
-  offset, cells, batch). v1 runs with batch extent B = 1 in production, and the Phase 1 tests also run
-  B = 3 against three B = 1 runs, so the stride and the per-member reductions are exercised from the start.
+  offset, cells, batch). v1 runs with batch extent B = 1 in production, and the Phase 1 batch test runs
+  B = 3 with distinct members (Fig 3, 5 and 6 inputs) against three B = 1 runs, so the stride and the
+  per-member reductions are exercised from the start; identical members would hide a sum that crosses
+  members.
   Adding SIMD or GPU later then changes kernel bodies, not offsets, signatures or reductions. Structure-of-arrays
   holds inside the slab: each variable is a contiguous run. One slab per area gives one allocation, one
   locality region, and one array to snapshot.
@@ -495,7 +511,9 @@ now so that SIMD and GPU later change kernel bodies, not module interfaces.
 - **Scratch.** Reductions write a small preallocated scratch array per module, one set per batch member: G, three off-surround
   totals, td_i (5), b_J (7), m_J (7). Nothing is allocated after construction (the JFR check, Test Plan).
 - **Read and write sets.** Each state value is written exactly once per step. Gate updates fuse into the
-  loop that reads the gated pathway, because the driving signal s is already in a register there:
+  phase-B loop that holds the gate's driving signal s in a register: the loop that reads the gated pathway,
+  or, when only a phase-A reduction reads it (Z^XL, read by b_J), the loop of the source population (X),
+  since phase A writes scratch only:
 
   | Pass | Reads (cur) | Writes (A: scratch; B: next) |
   | --- | --- | --- |
@@ -707,8 +725,10 @@ and G open before 50 ms. The Fig 5 run keeps Y_2 and X_2 exactly 0.0f.
    Fig 3 percept event times (onset and offset of items 1, 2, 3) against the digitized targets, over 8.0 to
    14.0 ms per unit in 0.5 ms steps, ties to the smaller value. Freeze the result.
 5. Write `docs/cartword/probe/expected.tsv`: for every gate quantity, target, tolerance, probe value at the
-   frozen time unit, and the predicted verdict. If the frozen unit is not 10 ms or σ changes the
-   tolerances, the predictions in Phase 3 below are recomputed there before Phase 1 starts.
+   frozen time unit, and the predicted verdict. The overtake targets of G3.2, G5.3, G6.1 and G7.1 become the
+   digitized crossings (Fig 3's rise-onset stand-in and Fig 7's mirrored target included). If the frozen
+   unit is not 10 ms or σ changes the tolerances, the predictions in Phase 3 below are recomputed there
+   before Phase 1 starts.
 
 Exit: the four artifacts committed; every disagreement resolved.
 
@@ -716,18 +736,25 @@ Exit: the four artifacts committed; every disagreement resolved.
 
 1. One `OdeFidelityChecker.Reference` per equation (4, 6-20), written from the page images with no
    production imports, and a `Subject` per module that drives the production step.
-2. The hand-fused oracle: one test-side class that steps all of eqs 4-20 in one method, written from the
-   transcription. It is the third independent implementation (with the probe and the role kernels), the
-   cross-check for Phase 3, and the JMH baseline.
-3. Add JMH (`org.openjdk.jmh`, test scope) and one benchmark: role-kernel step against oracle step, same dt.
+2. The hand-fused oracle: one test-side class that steps all of eqs 4-20 in one method over the same
+   batched slab layout, written from the transcription. It is the third independent implementation (with
+   the probe and the role kernels), the cross-check for Phase 3, and the JMH baseline.
+3. Add JMH (`org.openjdk.jmh`, test scope) and one benchmark: role-kernel step against oracle step, same dt,
+   at B = 1 (69 state values) and B = 3 (207).
 4. Write `kernel`, `pathway`, `Layer6`, `Layer4`, `Layer23`, `CorticalModule`, `Projection`, `CartwordCircuit`
    and the two params records until the checks pass.
 5. The role-kernel acceptance test (Technical Design) and the one-owner scan for the shunting rate.
 6. The provenance test: a source scan over every main class in `com.hellblazer.dyad.cortical` that every
-   field of the two cARTWORD params records carries an equation and page citation, and that no numeric
+   field of the two cARTWORD params records carries an equation and page citation or one of the two
+   exemptions below, and that no numeric
    literal other than 0 and 1 (shunting ceilings and floors, H's strict > 0, [w]+) and loop bounds sits in a
    main class. Engineering values the paper does not print (dt, the self-rate bound 1.5) are params fields
-   marked as engineering, with the reason in place of a citation.
+   marked as engineering, with the reason in place of a citation. Protocol and reading values are params
+   fields citing their OR number and source: the time unit (OR-1, the Phase 0 fit), the input amplitude
+   (OR-2, figure axes), input onsets, durations and run length in milliseconds (Figs 3-7, pp. 447-451), and
+   the reading flags (OR-6, OR-7).
+7. The batch test: one circuit at B = 3 with members fed the Fig 3, Fig 5 and Fig 6 inputs, compared with
+   three B = 1 runs; every state value bit-identical at every step.
 
 Expectation: every component passes the checker at relative error 1e-3; a deliberately wrong term (Σ
 including k = i in eq 15; unrectified f2 in eq 17) is caught. A correct-by-inspection kernel that fails
@@ -738,7 +765,8 @@ means the Reference or the reading is wrong; fix whichever disagrees with the pa
 1. The lower area alone with G = 0 on Fig 3's input; the upper area alone driven by the recorded C^I trace.
 2. FP32 production against the probe: event times within ±0.5 ms (10 steps), peaks within 1e-3,
    pointwise within 1e-3 away from events; the oracle against production within one step and 1e-5.
-3. JMH: role kernels within 1.2x of the oracle, or take fallback (a) and record why.
+3. JMH at B = 1 and B = 3: role kernels within 1.2x of the oracle at both, or take fallback (a) and record
+   why.
 
 ### Phase 3: Closed loop, Figs 3 and 4
 
@@ -748,7 +776,8 @@ Tolerances are k = 2 times the Phase 0 reading uncertainty: with σ_t = 5 ms and
 Structural gates: **G3.1** items 1, 2, 3 cross γ_I in that order, once each; items 4 and 5 never.
 **G3.2** chunk 6 overtakes singleton 1 (first becomes the largest chunk) at 90 ± 10 ms, stays the largest
 to 600 ms, and is positive at 300 and 600 ms. **G4** G opens before 50 ms and stays open to 600 ms.
-Quantitative gates: **G3.2p** singleton 1 peak value and time; **G3.2q** chunk 6 at 600 ms;
+Quantitative gates: **G3.2p** singleton 1 peak value and time; **G3.2q** chunk 6 at 600 ms; **G3.2r**
+chunk 6 at 105 ms;
 **G3.3** percept onsets and offsets; **G3.4** percept peaks; **G3.5** X and Y at 300 ms; **G3.6** F crossing
 times.
 
@@ -766,6 +795,7 @@ Predicted outcomes at 10 ms per unit (B = boundary, decided by the committed pro
 | G3.2 overtake | chunk 6 | 90 | 87 | −3 | pass |
 | G3.2p peak | singleton 1 | .75 at 75 | .659 at 66 | −.091 / −9 | fail / B |
 | G3.2q chunk 6 | 600 ms | .58 | .55 | −.03 | fail |
+| G3.2r chunk 6 | 105 ms | .72 | .549 | −.171 | fail |
 | G4 G opens | — | 45-50 | 43 | — | pass |
 
 Quantities the probe has not reported (Fig 5 X at 600 ms; Fig 6 Y_4, Y_5)
@@ -817,6 +847,8 @@ restores the right word. Expected: well below 1 for Fig 7 (2 of 6 in the probe).
 - **Stability**: dt against dt/2 by the three measures, within a tenth of each gate tolerance; max self
   rate·dt < 1.5.
 - **Allocation**: a JFR check over 1e5 steps reports 0 bytes from the step path.
+- **Batch**: B = 3 with distinct members against three B = 1 runs, bit-identical (Phase 1 step 7).
+- **Readings**: each excluded reading flipped alone reproduces its recorded failure (Phase 3).
 
 ## Validation
 
@@ -830,7 +862,7 @@ Done means all of the following. Each can fail.
 4. Every quantitative gate predicted to pass in `expected.tsv` passes; every one predicted to fail has its
    characterization test.
 5. The role-kernel acceptance test passes, or the fallback is taken and recorded.
-6. The never-driven invariant, stability and allocation tests pass.
+6. The never-driven invariant, stability, allocation, batch and reading tests pass.
 7. The provenance test and the one-owner scan for the shunting rate pass.
 
 A failure of items 1, 2, 5, 6 or 7, or of a gate the probe passes, is a port defect to fix. If the committed
@@ -840,7 +872,8 @@ cARTWORD's structure"), not as Done.
 
 ### Performance Expectations
 
-v1: role kernels within 1.2x of the hand-fused oracle in JMH. P1-P3 each carry their own JMH number and
+v1: role kernels within 1.2x of the hand-fused oracle in JMH, both on the batched layout, at B = 1 and
+B = 3. P1-P3 each carry their own JMH number and
 equivalence test (Performance design).
 
 ## Finalization Gate
@@ -893,8 +926,9 @@ Cross-paper reuse, selectivity and learning belong to the follow-on RDR. The Min
 ### Proportionality
 
 The research section is long because the figure targets, readings and predictions are the gates. The
-module design is what cARTWORD uses: four pathway kinds, three role kernels, one module class, one
-projection, one circuit. The performance design is a design; v1 builds only its scalar part.
+module design is what cARTWORD uses: four pathway kinds, three reduction kinds, three role kernels, one
+module class, one projection, one circuit. The performance design is a design; v1 builds its scalar part
+and the batched layout, because adding the batch axis later would change every kernel signature.
 
 ## References
 
@@ -923,3 +957,9 @@ projection, one circuit. The performance design is a design; v1 builds only its 
   transcription check. Added Performance design and the LIST PARSE closed-loop saddle evidence.
 - 2026-12-05: Gate round 2 — BLOCKED (1 Critical, 5 Significant, 0 ship-blocker(s)); blob `9a6669792121`; critique `dyad_rdr/093-gate-critique-2026-12-05-r2`.
 - 2026-12-05: Gate round 3 — PASSED (0 Critical, 5 Significant, 0 ship-blocker(s)); blob `9c29176282b5`; critique `dyad_rdr/093-gate-critique-2026-12-05-r3`.
+- 2026-12-05: accept-time amendments, disposition of the round-3 residuals (all folded in): S1 batch
+  test (B = 3, distinct members) and reading tests in Phase 1, Test Plan and Done; S2 phase-A reduction
+  records (Total, WeightedSum, Masking) and the Z^XL update site; S3 oracle on the batched layout, JMH at
+  B = 1 and B = 3; S4 G3.2r and the chunk 6 shape miss in finding 3 and OR-17; S5 wording on what v1
+  builds; provenance exemptions for protocol and reading values (fix check `9c29176282b5`); Phase 0
+  retargets the overtake gates.
