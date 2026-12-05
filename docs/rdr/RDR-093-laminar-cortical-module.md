@@ -770,8 +770,12 @@ means the Reference or the reading is wrong; fix whichever disagrees with the pa
 
 ### Phase 3: Closed loop, Figs 3 and 4
 
-Tolerances are k = 2 times the Phase 0 reading uncertainty: with σ_t = 5 ms and σ_a = 0.01, ±10 ms and
-±0.02 absolute. They were set after the probe was run; they are not a pre-registration in the strict sense.
+Tolerances are ±10 ms and ±0.02 absolute (k = 2 times an eyeballed σ_t = 5 ms, σ_a = 0.01). They were set
+after the probe was run; they are not a pre-registration in the strict sense. Phase 0's pixel digitizing
+measured a reading σ about ten times smaller (about 0.4 ms; 0.001-0.017). Decided 2026-12-05 that the
+gates keep ±10 ms and ±0.02 as a replication tolerance, since the paper does not state its method, step
+or initial state, and that the 2σ-of-reading verdicts in `docs/cartword/probe/expected.tsv` are recorded
+alongside as findings.
 
 Structural gates: **G3.1** items 1, 2, 3 cross γ_I in that order, once each; items 4 and 5 never.
 **G3.2** chunk 6 overtakes singleton 1 (first becomes the largest chunk) at 90 ± 10 ms, stays the largest
@@ -966,3 +970,6 @@ and the batched layout, because adding the batch axis later would change every k
 - 2026-12-05: residual dispositions at accept: S1, S2, S3, S4, S5 and the provenance-exemption gap fixed by
   1f511f5 (fix check `dyad_rdr/093-fix-check-e709b1f91046`, PASS 3 of 3); the fix check's two counted
   DISCOVER-AT-IMPLEMENTATION items carried by bead ART-j50p (Phase 1).
+- 2026-12-05: Phase 0 done (80e7b5e): time unit frozen at 10.0 ms; tolerance rule decided (gates
+  keep ±10 ms and ±0.02; 2σ-of-reading verdicts recorded as findings); targets and predictions now live in
+  `docs/cartword/probe/expected.tsv`.
