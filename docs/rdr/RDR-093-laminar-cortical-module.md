@@ -264,7 +264,7 @@ memory pattern in which earlier items are stored more strongly.
 | Fig | Quantity | Target |
 | --- | --- | --- |
 | 3 | percept intervals (peak) | item 1: 138-240 ms (0.078); item 2: 188-300 (0.088); item 3: 300-380 (0.050); items 4 and 5 never |
-| 3 | list chunks | singleton 1 peaks about 0.75 at 75 ms; chunk 6 rises at about 90 ms to 0.72 at 105, overtaking singleton 1, stays the largest, 0.58 at 600; singletons 4, 5 near −0.7 |
+| 3 | list chunks | singleton 1 peaks about 0.75 at 75 ms; chunk 6 rises at about 90 ms to 0.72 at 105 (the rise onset stands in for the crossing with singleton 1 until Phase 0 digitizes it), stays the largest, 0.58 at 600; singletons 4, 5 near −0.7 |
 | 3 | working memory at 300 ms | X = 0.17 / 0.16 / 0.14 (primacy); Y = 0.72 / 0.68 / 0.62 |
 | 3 | features | F crosses 0.6 at about 102 / 145 / 238 ms; F_1 = 0.18 and E_1 = 0.035 at 50 ms |
 | 4 | gate G | steps to 1 at about 45-50 ms and stays open to 600 ms |
@@ -273,7 +273,7 @@ memory pattern in which earlier items are stored more strongly.
 | 5 | list chunks | chunk 6 overtakes singleton 1 at about 140 ms and stays the largest |
 | 6 | percepts | item 1: 162-280 (0.10); item 2: 255-355 (0.075); item 3: 340-505 (0.09) |
 | 6 | working memory at 300 ms | X = 0.14, 0.13, 0.10, 0.075, 0.075; Y_4 = Y_5 about 0.35 |
-| 6 | list chunks | chunk 6 wins at about 150 ms, after item 3 arrives at 100, and stays the largest |
+| 6 | list chunks | chunk 6 crosses singleton 1 at about 135-140 ms and peaks at about 150 (round 1 read "wins at about 150"; the gate-round-2 critic read the crossing from the page image); Phase 0 digitizes the crossing |
 | 7 | all | the mirror of Fig 6 (items 2↔4, 3↔5, chunks 6↔7) |
 
 ### Probe results (Verified by spike, double precision)
@@ -480,7 +480,10 @@ now so that SIMD and GPU later change kernel bodies, not module interfaces.
 #### Buffers: reads, writes, iteration
 
 - **Layout.** Each module owns one state slab, a single `float[]` holding every variable of the area at a
-  fixed offset (F at 0, E at 5, ...), and every kernel takes (array, offset, length). Structure-of-arrays
+  fixed offset, laid out [variable][cell][batch] with batch innermost, and every kernel takes (array,
+  offset, cells, batch). v1 runs with batch extent B = 1 in production, and the Phase 1 tests also run
+  B = 3 against three B = 1 runs, so the stride and the per-member reductions are exercised from the start.
+  Adding SIMD or GPU later then changes kernel bodies, not offsets, signatures or reductions. Structure-of-arrays
   holds inside the slab: each variable is a contiguous run. One slab per area gives one allocation, one
   locality region, and one array to snapshot.
 - **Ping-pong, not derivative-then-commit.** Each module owns two slabs, `cur` and `next`. Phase B writes
@@ -489,7 +492,7 @@ now so that SIMD and GPU later change kernel bodies, not module interfaces.
   all state per step, and it is the shape a GPU wants. The circuit swaps both modules' references together
   at the end of a step (no copy), because each area reads the other's `cur`. `OdeFidelityChecker` treats a
   step as first-order Euler, so it checks (next − cur)/dt directly.
-- **Scratch.** Reductions write a small preallocated scratch array per module: G, three off-surround
+- **Scratch.** Reductions write a small preallocated scratch array per module, one set per batch member: G, three off-surround
   totals, td_i (5), b_J (7), m_J (7). Nothing is allocated after construction (the JFR check, Test Plan).
 - **Read and write sets.** Each state value is written exactly once per step. Gate updates fuse into the
   loop that reads the gated pathway, because the driving signal s is already in a register there:
@@ -580,8 +583,8 @@ The GPU case is the batch: a sweep of 205 to 3,609 such networks, millions of va
 
 #### Phasing
 
-- **v1 (this RDR's Done):** scalar fused kernels, ping-pong slabs, the dense masking form, the hand-fused
-  oracle, and a JMH baseline.
+- **v1 (this RDR's Done):** scalar fused kernels over the batched layout at B = 1 (tested at B = 3),
+  ping-pong slabs, per-member reductions, the dense masking form, the hand-fused oracle, and a JMH baseline.
 - **P1:** factored masking and chunk-membership bottom-up, scalar.
 - **P2:** SIMD over chunks and over the batch dimension; the pom gains `--add-modules jdk.incubator.vector`
   for the compiler and surefire (Maven's test runner).
@@ -720,8 +723,11 @@ Exit: the four artifacts committed; every disagreement resolved.
 4. Write `kernel`, `pathway`, `Layer6`, `Layer4`, `Layer23`, `CorticalModule`, `Projection`, `CartwordCircuit`
    and the two params records until the checks pass.
 5. The role-kernel acceptance test (Technical Design) and the one-owner scan for the shunting rate.
-6. The provenance test: a source scan that every field of the two cARTWORD params records carries an
-   equation and page citation, and that no constant literal sits in a `kernel` or `layer` class.
+6. The provenance test: a source scan over every main class in `com.hellblazer.dyad.cortical` that every
+   field of the two cARTWORD params records carries an equation and page citation, and that no numeric
+   literal other than 0 and 1 (shunting ceilings and floors, H's strict > 0, [w]+) and loop bounds sits in a
+   main class. Engineering values the paper does not print (dt, the self-rate bound 1.5) are params fields
+   marked as engineering, with the reason in place of a citation.
 
 Expectation: every component passes the checker at relative error 1e-3; a deliberately wrong term (Σ
 including k = i in eq 15; unrectified f2 in eq 17) is caught. A correct-by-inspection kernel that fails
@@ -777,8 +783,9 @@ over by 128 ms).
 Deterministic one-fifth noise. Structural gates: **G5.1** item 2 never perceived, and Y_2, X_2 == 0.0f every
 step. **G5.2** a gap between the item 1 offset and the item 3 onset. **G5.3** chunk 6 overtakes singleton 1
 at 140 ± 10 ms and stays the largest to 600 ms. **G6.1** percepts 1, 2, 3 in order, the item 2 percept after
-100 ms, chunk 6 overtakes singleton 1 at 150 ± 10 ms and stays the largest to 600 ms. **G7.1** the same with
-4, 5 and chunk 7; its 150 ms target comes from Fig 6 through the mirror (inferred, not read from Fig 7).
+100 ms, chunk 6 overtakes singleton 1 at 140 ± 10 ms and stays the largest to 600 ms (the "stays" part is
+the probe's behaviour, checked against the digitized trace in Phase 0, not yet read). **G7.1** the same with
+4, 5 and chunk 7; its 140 ms target comes from Fig 6 through the mirror (inferred, not read from Fig 7).
 **G67** Fig 7 equals relabeled Fig 6 by the three measures: event times within one step, peaks and
 pointwise within 1e-5 (summation order changes under relabeling). Fig 7 is a consistency check of the port,
 not an independent test of the paper. Quantitative gates use the Phase 3 tolerances.
@@ -792,8 +799,8 @@ not an independent test of the paper. Quantitative gates use the Phase 3 toleran
 | Fig 6 | 3 | 340-505, .09 | 387-449, .030 | fail (+47) / fail (−56) / fail (−.060) |
 | Fig 6 | X at 300 | .14, .13, .10, .075, .075 | .133, .128, .094, .076, .076 | pass ×5 |
 | Fig 5 | chunk 6 overtake | 140 | 144 | pass (+4) |
-| Fig 6 | chunk 6 overtake | 150 | 141 | pass, B (−9) |
-| Fig 7 | chunk 7 overtake | 150 | 141 | pass, B (−9) |
+| Fig 6 | chunk 6 overtake | 140 | 141 | pass (+1) |
+| Fig 7 | chunk 7 overtake | 140 | 141 | pass (+1) |
 
 The quantitative misses are OR-17 findings, kept as disabled gates plus characterization tests.
 
