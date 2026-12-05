@@ -184,7 +184,7 @@ class MaskingFieldFig8Test {
      * 30 more units every trial settles on a 4-chunk (c about 0.98).
      */
     @Test
-    @org.junit.jupiter.api.Disabled("CA6/Fig 8 fails at E=F=L=H=1: winners are not size N; E,F,L,H are unpublished and are not tuned here")
+    @org.junit.jupiter.api.Disabled("Figs 6-8 are not reproducible from the printed K&G 2014 equations at any E,F,L,H; see docs/masking-field/kg2014-fig6-8-replication.md")
     @DisplayName("Figure 8 gate: N-chunk wins above 0.2 for N=1..4 at one parameter set")
     void figure8_gate() {
         var trials = protocol(MaskingField.Params.published(), 1L);
