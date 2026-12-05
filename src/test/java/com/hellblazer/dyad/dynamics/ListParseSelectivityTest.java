@@ -98,6 +98,52 @@ class ListParseSelectivityTest {
         return wm.x().clone();
     }
 
+    /** Layer 6 at the end of {@code seq}'s last window, working memory alone (feedback off). */
+    static float[] storedY(int n, int[] seq) {
+        var wm = new ListParseWorkingMemory(n);
+        var in = new float[n];
+        for (int s = 0; s < 5 * seq.length * PER; s++) {
+            Arrays.fill(in, 0f);
+            int k = s / (5 * PER);
+            if (k < seq.length && s % (5 * PER) < PER) in[seq[k]] = 0.1f;
+            wm.step(in, DT);
+        }
+        return wm.y().clone();
+    }
+
+    /**
+     * Eqs (6) and (8) integrated in double alongside the production trajectory, as drift from the starting
+     * weights: {@code shW}, {@code shM} (row-major [chunk*nItems+item]) hold {@code W - baseW}, {@code M - baseM}.
+     * Reads the production state at time t and does not feed back into it, so drift below the float32
+     * resolution of .001 stays visible. Same rates as {@link ListParseMaskingField#step}.
+     */
+    static void shadowStep(ListParseMaskingField f, int[][] members, float[] x, float[] y, float[] baseW,
+                           float[] baseM, double[] shW, double[] shM, double dt) {
+        var p = f.params();
+        int n = f.getItemCount();
+        var in = p.inputFromLayer6() ? y : x;
+        double sumAll = 0;
+        if (p.surroundAllItems()) for (int i = 0; i < n; i++) sumAll += in[i];
+        double h3 = Math.pow(p.f2Half(), 3);
+        for (int j = 0; j < members.length; j++) {
+            double c = f.c()[j];
+            if (c <= 0) continue;
+            double gate = c * c * c / (h3 + c * c * c);
+            double connected = 0;
+            for (int i : members[j]) connected += in[i];
+            double total = p.surroundAllItems() ? sumAll : connected;
+            int row = j * n;
+            for (int i : members[j]) {
+                double w = baseW[row + i] + shW[row + i];
+                shW[row + i] += dt * p.a1() * gate * ((1 - w) * p.d1() * in[i] - p.h1() * w * (total - in[i]));
+            }
+            for (int i = 0; i < n; i++) {
+                double m = baseM[row + i] + shM[row + i];
+                shM[row + i] += dt * p.a2() * gate * (y[i] - m);
+            }
+        }
+    }
+
     /** {@code W_ij = d1 X_i / (d1 X_i + h1 Σ_{k≠i, k∈J} X_k)} for each chunk's own items; row j, item i. */
     static float[][] instarFixedPoints(int n, List<int[]> chunks, ListParseMaskingField.Params p) {
         var w = new float[chunks.size()][n];
@@ -121,24 +167,59 @@ class ListParseSelectivityTest {
         final int nItems;
         final List<int[]> chunks;
         final float[][] initialW;                  // null: W = .001 as constructed
+        final float[][] initialM;                  // null: M = .001 as constructed
+        final boolean feedback;                    // the Eq (3) top-down term into layer 6
+        /** Per list at t = 5N: peak f2, peak C, peak feedback, max |W - W0|, max |M - M0|. */
+        final Map<List<Integer>, double[]> stats = new ConcurrentHashMap<>();
+        private float[] baseW, baseM;
+        private int[][] members;
         final ListParseMaskingField.Params params = ListParseMaskingField.Params.published();
         final Map<List<Integer>, Read[]> reads = new ConcurrentHashMap<>();
         final DoubleAccumulator maxRateDt = new DoubleAccumulator(Math::max, 0);
         long millis;
+        float dt = DT;                             // the step; steps per time unit follow
+        int per = PER;
+
+        /** The same configuration, not yet run, at step {@code step}. */
+        Experiment again(String newName, float step) {
+            return new Experiment(newName, nItems, chunks, initialW, initialM, feedback).withDt(step);
+        }
+
+        /** Run at step {@code dt} (a time unit is then {@code round(1/dt)} steps). */
+        Experiment withDt(float step) {
+            this.dt = step;
+            this.per = Math.round(1f / step);
+            return this;
+        }
 
         Experiment(String name, int nItems, List<int[]> chunks, float[][] initialW) {
+            this(name, nItems, chunks, initialW, null, false);
+        }
+
+        Experiment(String name, int nItems, List<int[]> chunks, float[][] initialW, float[][] initialM,
+                   boolean feedback) {
             this.name = name;
             this.nItems = nItems;
             this.chunks = chunks;
             this.initialW = initialW;
+            this.initialM = initialM;
+            this.feedback = feedback;
         }
 
         ListParseCircuit fresh() {
-            var circ = ListParseCircuit.of(nItems, chunks.toArray(new int[0][]), B, params);
+            var circ = new ListParseCircuit(new ListParseWorkingMemory(nItems, ListParseWorkingMemory.PUBLISHED_E,
+                                                                       ListParseWorkingMemory.PUBLISHED_F, B),
+                                            new ListParseMaskingField(nItems, chunks.toArray(new int[0][]), params),
+                                            feedback);
+            var f = circ.field();
             if (initialW != null) {
-                var f = circ.field();
                 for (int j = 0; j < chunks.size(); j++) {
                     for (int i : chunks.get(j)) f.w()[j * nItems + i] = initialW[j][i];
+                }
+            }
+            if (initialM != null) {
+                for (int j = 0; j < chunks.size(); j++) {
+                    for (int i = 0; i < nItems; i++) f.m()[j * nItems + i] = initialM[j][i];
                 }
             }
             return circ;
@@ -155,44 +236,76 @@ class ListParseSelectivityTest {
         }
 
         /** Five time units: item {@code item} for the first one (or none, when negative), then silence. */
-        void window(ListParseCircuit c, int item) {
+        void window(ListParseCircuit c, int item) { window(c, item, new double[3], null, null); }
+
+        /**
+         * As above; {@code peak} = running max of f2, C and the top-down feedback, updated in place;
+         * {@code shW}, {@code shM}, when not null, the double shadow drift of W and M ({@link #shadowStep}).
+         */
+        void window(ListParseCircuit c, int item, double[] peak, double[] shW, double[] shM) {
             var in = new float[nItems];
             var f = c.field();
+            var fb = new float[nItems];
             double rate = 0;
-            for (int s = 0; s < 5 * PER; s++) {
+            for (int s = 0; s < 5 * per; s++) {
                 Arrays.fill(in, 0f);
-                if (item >= 0 && s < PER) in[item] = 0.1f;
+                if (item >= 0 && s < per) in[item] = 0.1f;
                 if (s % 100 == 0) {
                     for (int j = 0; j < f.getChunkCount(); j++) {
-                        rate = Math.max(rate, ListParseFigure13Test.selfRateStep(f, j, f.c()[j], DT));
+                        rate = Math.max(rate, ListParseFigure13Test.selfRateStep(f, j, f.c()[j], dt));
+                        peak[0] = Math.max(peak[0], f.f2(f.c()[j]));
+                        peak[1] = Math.max(peak[1], f.c()[j]);
                     }
+                    f.feedback(fb);
+                    for (float v : fb) peak[2] = Math.max(peak[2], v);
                 }
-                c.step(in, DT);
+                if (shW != null) shadowStep(f, members, c.memory().x(), c.memory().y(), baseW, baseM, shW, shM, dt);
+                c.step(in, dt);
             }
             maxRateDt.accumulate(rate);
         }
 
+        /** A fresh circuit; records its starting weights as the baseline for drift. */
+        ListParseCircuit prepare() {
+            var root = fresh();
+            baseW = root.field().w().clone();
+            baseM = root.field().m().clone();
+            members = chunks.toArray(new int[0][]);
+            return root;
+        }
+
         void run(int maxLen) {
             long t0 = System.nanoTime();
-            expand(fresh(), new int[0], maxLen);
+            var root = prepare();
+            expand(root, new int[0], maxLen, new double[3], new double[baseW.length], new double[baseM.length]);
             millis = (System.nanoTime() - t0) / 1_000_000;
         }
 
-        private void expand(ListParseCircuit at, int[] prefix, int maxLen) {
+        private void expand(ListParseCircuit at, int[] prefix, int maxLen, double[] peakIn, double[] shWIn, double[] shMIn) {
             var tasks = new ArrayList<Runnable>();
             for (int item = 0; item < nItems; item++) {
                 if ((mask(prefix) >> item & 1) != 0) continue;
                 final int it = item;
                 tasks.add(() -> {
                     var c = copy(at);
-                    window(c, it);
+                    var pk = peakIn.clone();
+                    var shW = shWIn.clone();
+                    var shM = shMIn.clone();
+                    window(c, it, pk, shW, shM);
                     var p = Arrays.copyOf(prefix, prefix.length + 1);
                     p[prefix.length] = it;
+                    double dw = 0, dm = 0;
+                    for (int q = 0; q < baseW.length; q++) dw = Math.max(dw, Math.abs(c.field().w()[q] - baseW[q]));
+                    for (int q = 0; q < baseM.length; q++) dm = Math.max(dm, Math.abs(c.field().m()[q] - baseM[q]));
+                    double sw = 0, sm = 0;
+                    for (double v : shW) sw = Math.max(sw, Math.abs(v));
+                    for (double v : shM) sm = Math.max(sm, Math.abs(v));
+                    stats.put(key(p), new double[]{pk[0], pk[1], pk[2], dw, dm, sw, sm});
                     var first = c.field().c().clone();
                     var later = copy(c);
                     window(later, -1);
                     reads.put(key(p), new Read[]{new Read(first, later.field().c().clone())});
-                    if (p.length < maxLen) expand(c, p, maxLen);
+                    if (p.length < maxLen) expand(c, p, maxLen, pk, shW, shM);
                 });
             }
             tasks.parallelStream().forEach(Runnable::run);
@@ -225,7 +338,9 @@ class ListParseSelectivityTest {
     }
 
     /** Score one experiment; prints the per-N rates, the amplitudes and the confusions. */
-    static Score score(Experiment e, int maxLen, boolean ordered) {
+    static Score score(Experiment e, int maxLen, boolean ordered) { return score(e, maxLen, ordered, true); }
+
+    static Score score(Experiment e, int maxLen, boolean ordered, boolean showConfusions) {
         var tally = new int[maxLen + 1][6];
         var confusions = new TreeMap<String, Integer>();
         var category = new TreeMap<String, Integer>();
@@ -273,7 +388,7 @@ class ListParseSelectivityTest {
                                                                      100.0 * t[5] / t[0], 100.0 / factorial(n)) : ""));
         }
         category.forEach((k, v) -> System.out.println("   miss " + k + ": " + v));
-        confusions.forEach((k, v) -> System.out.println("   confusion " + k + (v > 1 ? " x" + v : "")));
+        if (showConfusions) confusions.forEach((k, v) -> System.out.println("   confusion " + k + (v > 1 ? " x" + v : "")));
         return new Score(tally, misses, supersets, shorter, same, ampMin, ampMax);
     }
 
