@@ -133,7 +133,12 @@ integrate at dt = 5e-5 (20,000 steps per time unit) over every node of the list 
 node, in parallel across cores, so their CPU time is far above their wall time on a 16-core laptop and a
 2-core CI runner did not finish them in an hour. Run them with `./mvnw test -Dsurefire.excludedGroups=none`.
 The equations they exercise keep cheap solver tests in the default build (`ListParseCircuitTest`,
-`ListParseFigure13Test`); these two record the experiments' measured outcomes.
+`ListParseFigure13Test`); these two record the experiments' measured outcomes. `ListParseExperimentSmokeTest`
+runs the same harness at three items in the default build (about 18 s on 16 cores) and checks the patterns
+stated for any n: superset misses for N <= n-2 with uniform W, open loop and closed; singletons only, an open
+gate and M moving to Y with W at W*; primacy with the loop open; W* counts independent of dt at two stable
+steps. Recency with the loop closed does not hold at three items ([0,1,2] goes to the first item's
+singleton), so only the slow class checks it.
 
 - `s4`, `p4`, `p4Learned`, `s5`: pin the per-N set-correct counts, positive winners, the miss
   category (all supersets, or all shorter), and max rate*dt < 1.5. `p4` also pins held = 10 at N=2.
