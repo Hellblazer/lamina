@@ -2,12 +2,12 @@
 title: "Laminar cortical module, proven on a faithful cARTWORD port"
 id: RDR-093
 type: Architecture
-status: draft
+status: accepted
 priority: High
 author: Hal Hildebrand
 reviewed-by: self
 created: 2026-12-05
-accepted_date:
+accepted_date: 2026-12-05
 related_issues: [ART-tvzs]
 ---
 
@@ -963,3 +963,6 @@ and the batched layout, because adding the batch axis later would change every k
   B = 1 and B = 3; S4 G3.2r and the chunk 6 shape miss in finding 3 and OR-17; S5 wording on what v1
   builds; provenance exemptions for protocol and reading values (fix check `9c29176282b5`); Phase 0
   retargets the overtake gates.
+- 2026-12-05: residual dispositions at accept: S1, S2, S3, S4, S5 and the provenance-exemption gap fixed by
+  1f511f5 (fix check `dyad_rdr/093-fix-check-e709b1f91046`, PASS 3 of 3); the fix check's two counted
+  DISCOVER-AT-IMPLEMENTATION items carried by bead ART-j50p (Phase 1).
