@@ -8,7 +8,7 @@ package com.hellblazer.dyad.cortical.pathway;
  * excludes K = J (OR-7), so its diagonal is 0. The factored O(chunks x items) form is the first
  * performance phase (P1), admitted by equivalence to this one.
  */
-public record Masking(Driving term, float[] kernel, int n, int out) {
+public record Masking(Term term, float[] kernel, int n, int out) {
 
     public Masking {
         if (kernel.length != n * n) {

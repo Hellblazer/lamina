@@ -23,12 +23,14 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * RDR-093 Phase 2: FP32 production against the committed double-precision probe
  * (docs/cartword/probe/out), per figure, closed loop and with top-down cut. The cut run is Phase 2's
  * isolation: with the Y -> F gain at 0 the lower area runs alone (G has no effect on it) and the upper area
- * is driven by exactly the lower area's C^I. Bounds: event times within 0.5 ms (10 steps), peaks within 1e-3,
- * every state value within 1e-3 at every ms more than {@link #EVENT_WINDOW_MS} from an event, where a value
- * also passes when it is within the event tolerance in time (the bound plus the reference's local slope
- * times the event tolerance: on a steep stretch a shift of a few microseconds is 1e-4 in value). Events are
- * extracted by the same code from both traces, on the probe's 1 ms grid: the state after step 20 t is the
- * sample at t ms, as the probe records it.
+ * is driven by exactly the lower area's C^I. Bounds against the probe: event times within 0.5 ms (10 steps),
+ * peaks within 1e-3, and every state value within 1e-3 at every ms, events included. The oracle comparison
+ * holds the two FP32 implementations to one step in time: events within 0.05 ms, and every value more than
+ * {@link #EVENT_WINDOW_MS} ms from an event within 1e-5 plus the reference's local slope times 0.05 ms (two
+ * summation orders round a threshold crossing differently and the steep f1 gain carries the difference for a
+ * while; raw differences reach about 2e-4 in Figs 6 and 7). Non-finite production values fail. Events are
+ * extracted by the same code from both traces, on the probe's 1 ms grid: the state after the step with
+ * 0-based index 20 t (that is, after 20 t + 1 steps) is the sample at t ms, as the probe records it.
  */
 class CartwordProbeTest {
 
@@ -179,21 +181,34 @@ class CartwordProbeTest {
     @ParameterizedTest(name = "Fig {0}, cut={1}")
     @CsvSource({"3,true", "5,true", "6,true", "7,true", "3,false", "5,false", "6,false", "7,false"})
     void productionMatchesTheProbe(String fig, boolean cut) throws IOException {
-        compare(fig, cut ? " (top-down cut)" : "", record(fig, cut), probe(fig, cut), EVENT_TOL_MS, PEAK_TOL, POINT_TOL);
+        compare(fig, cut ? " (top-down cut)" : "", record(fig, cut), probe(fig, cut), EVENT_TOL_MS, PEAK_TOL, POINT_TOL,
+                0, -1);
     }
 
-    /** Phase 2 step 2: the hand-fused oracle against production within one step (0.05 ms) and 1e-5. */
+    /** Phase 2 step 2: the hand-fused oracle against production within one step (0.05 ms) and 1e-5 (class doc). */
     @ParameterizedTest(name = "Fig {0}")
     @CsvSource({"3", "5", "6", "7"})
     void oracleMatchesProduction(String fig) {
         CartwordProtocol p = protocol(fig);
         compare(fig, " (oracle)", record(of(circuit(false)), p), record(of(new CartwordOracle(1)), p),
-                1.0 / p.stepsPerMs(), 1e-5, 1e-5);
+                1.0 / p.stepsPerMs(), 1e-5, 1e-5, 1.0 / p.stepsPerMs(), EVENT_WINDOW_MS);
     }
 
+    /**
+     * Events within {@code eventTol} ms, peaks within {@code peakTol}, and every value within {@code pointTol}
+     * plus |local slope of the reference| x {@code timeTol} ms, skipping samples within {@code windowMs} of an
+     * event (a negative window skips none).
+     */
     static void compare(String fig, String label, double[][] java, double[][] py, double eventTol, double peakTol,
-                        double pointTol) {
+                        double pointTol, double timeTol, int windowMs) {
         List<String> fails = new ArrayList<>();
+        for (int t = 0; t <= 600; t++) {
+            for (int k = 0; k < COLS; k++) {
+                if (!Double.isFinite(java[t][k])) {
+                    fails.add(String.format("non-finite %s at %d ms", NAMES[k], t));
+                }
+            }
+        }
         Map<String, Double> ej = events(java, fig), ep = events(py, fig);
         List<Double> eventTimes = new ArrayList<>();
         for (String k : ep.keySet()) {
@@ -205,11 +220,11 @@ class CartwordProbeTest {
             }
             eventTimes.add(a);
             eventTimes.add(b);
-            if (Math.abs(a - b) > eventTol) fails.add(String.format("%s: production %.3f probe %.3f ms", k, a, b));
+            if (!(Math.abs(a - b) <= eventTol)) fails.add(String.format("%s: production %.3f probe %.3f ms", k, a, b));
         }
         Map<String, Double> pj = peaks(java), pp = peaks(py);
         for (String k : pp.keySet()) {
-            if (Math.abs(pj.get(k) - pp.get(k)) > peakTol) {
+            if (!(Math.abs(pj.get(k) - pp.get(k)) <= peakTol)) {
                 fails.add(String.format("%s: production %.5f probe %.5f", k, pj.get(k), pp.get(k)));
             }
         }
@@ -217,19 +232,19 @@ class CartwordProbeTest {
         String where = "";
         for (int t = 0; t <= 600; t++) {
             final int tt = t;
-            if (eventTimes.stream().anyMatch(e -> Math.abs(e - tt) <= EVENT_WINDOW_MS)) continue;
+            if (eventTimes.stream().anyMatch(e -> Math.abs(e - tt) <= windowMs)) continue;
             for (int k = 0; k < COLS; k++) {
-                // within pointTol in value, or within eventTol in time: |diff| - |slope| eventTol
+                // within pointTol in value plus the reference's change over timeTol: |diff| - |slope| timeTol
                 double slope = Math.abs(py[Math.min(t + 1, 600)][k] - py[Math.max(t - 1, 0)][k])
                                / (Math.min(t + 1, 600) - Math.max(t - 1, 0));
-                double d = Math.abs(java[t][k] - py[t][k]) - slope * eventTol;
-                if (d > worst) {
+                double d = Math.abs(java[t][k] - py[t][k]) - slope * timeTol;
+                if (Double.isNaN(d) || d > worst) { // a NaN sticks: no later d compares above it
                     worst = d;
                     where = NAMES[k] + " at " + t + " ms";
                 }
             }
         }
-        if (worst > pointTol) fails.add(String.format("pointwise: %.3g at %s", worst, where));
+        if (!(worst <= pointTol)) fails.add(String.format("pointwise: %.3g at %s", worst, where));
         assertTrue(fails.isEmpty(), "Fig " + fig + label + ", worst pointwise "
                                     + String.format("%.3g at %s", worst, where) + ":\n  " + String.join("\n  ", fails));
     }

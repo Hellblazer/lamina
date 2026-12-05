@@ -2,10 +2,12 @@
 package com.hellblazer.dyad.cortical.module;
 
 import com.hellblazer.dyad.cortical.layer.Layer;
+import com.hellblazer.dyad.cortical.pathway.MaskPass;
 import com.hellblazer.dyad.cortical.pathway.Masking;
 import com.hellblazer.dyad.cortical.pathway.Source;
-import com.hellblazer.dyad.cortical.pathway.Terms;
+import com.hellblazer.dyad.cortical.pathway.SumPass;
 import com.hellblazer.dyad.cortical.pathway.Total;
+import com.hellblazer.dyad.cortical.pathway.TotalPass;
 import com.hellblazer.dyad.cortical.pathway.WeightedSum;
 
 /**
@@ -23,9 +25,9 @@ public final class CorticalModule {
     private float[] next;
     private final float[] scratch;
     private final float[][] table = new float[Source.TABLE_SIZE][];
-    private final Total[] totals;
-    private final WeightedSum[] sums;
-    private final Masking[] maskings;
+    private final TotalPass[] totals;
+    private final SumPass[] sums;
+    private final MaskPass[] maskings;
     private final Layer[] layers;
     private final float[] reductionTmp;
 
@@ -43,18 +45,24 @@ public final class CorticalModule {
         this.cur = new float[stateSize * batch];
         this.next = new float[stateSize * batch];
         this.scratch = new float[Math.max(1, scratchSize * batch)];
-        this.totals = totals.clone();
-        this.sums = sums.clone();
-        this.maskings = maskings.clone();
-        this.layers = layers.clone();
+        this.totals = new TotalPass[totals.length];
         int widest = 1;
-        for (WeightedSum w : sums) {
-            widest = Math.max(widest, w.nSrc());
+        for (int t = 0; t < totals.length; t++) {
+            this.totals[t] = new TotalPass(totals[t], batch);
+            widest = Math.max(widest, this.totals[t].tmpSize());
         }
-        for (Masking m : maskings) {
-            widest = Math.max(widest, m.n());
+        this.sums = new SumPass[sums.length];
+        for (int w = 0; w < sums.length; w++) {
+            this.sums[w] = new SumPass(sums[w], batch);
+            widest = Math.max(widest, this.sums[w].tmpSize());
         }
-        this.reductionTmp = new float[widest * batch];
+        this.maskings = new MaskPass[maskings.length];
+        for (int m = 0; m < maskings.length; m++) {
+            this.maskings[m] = new MaskPass(maskings[m], batch);
+            widest = Math.max(widest, this.maskings[m].tmpSize());
+        }
+        this.layers = layers.clone();
+        this.reductionTmp = new float[widest];
     }
 
     public int stateSize() { return stateSize; }
@@ -81,14 +89,14 @@ public final class CorticalModule {
 
     /** Phase A: every reduction, reading current state only. Call {@link #bind} first. */
     public void phaseA() {
-        for (Total t : totals) {
-            Terms.reduce(t, table, batch);
+        for (TotalPass t : totals) {
+            t.run(table, reductionTmp);
         }
-        for (WeightedSum w : sums) {
-            Terms.reduce(w, table, batch, reductionTmp);
+        for (SumPass w : sums) {
+            w.run(table, reductionTmp);
         }
-        for (Masking m : maskings) {
-            Terms.reduce(m, table, batch, reductionTmp);
+        for (MaskPass m : maskings) {
+            m.run(table, reductionTmp);
         }
     }
 

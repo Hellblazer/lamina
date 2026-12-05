@@ -14,7 +14,15 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /** RDR-093 Phase 1: role-kernel step against the hand-fused oracle, batch independence, no allocation. */
 class CartwordStepTest {
 
-    static final CartwordProtocol[] FIGS = {CartwordProtocol.fig3(), CartwordProtocol.fig5(), CartwordProtocol.fig6()};
+    /**
+     * A silent member first: its G never opens while the figures' G opens at 43 ms, so a kernel that reads
+     * a scalar such as G at the wrong member (member 0 for all) cuts the figures' top-down feedback and is
+     * caught here.
+     */
+    static final CartwordProtocol[] FIGS = {
+        new CartwordProtocol(java.util.List.of(), CartwordProtocol.AMPLITUDE, CartwordProtocol.MS_PER_UNIT,
+                             CartwordProtocol.DT),
+        CartwordProtocol.fig3(), CartwordProtocol.fig5(), CartwordProtocol.fig6()};
 
     /** OR-5: the noise segment puts amplitude/5 on every item, nothing outside it. */
     @Test

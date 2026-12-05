@@ -390,7 +390,7 @@ design).
 | Unit | What it owns | Why this boundary |
 | --- | --- | --- |
 | `kernel` | Pure `static` functions over `float[]`: the shunting rate (the one owner of that equation in the new code); Hill and threshold-linear signals with their constants as data; the habituative gate rate; G (eq 6); H (eq 13). | Survey failure 9: the shunting equation is hand-written at many sites with the floor sign drifting between (x + C) and (x − C). One owner puts the sign under one fidelity test. |
-| `pathway` | Immutable wiring records: **Driving** (adds to the target's excitation); **Modulatory** (a term inside the target's excitation, multiplied by H of the target); **OffSurround** (Σ_{k≠i}, as total minus self); **Habituated** (holds ε, λ, μ and the offset of its gate array Z in the target area's state slab; Z itself lives in the slab with every other state value). Weights are plain `float[]` fields of the phase-A reduction that reads them (W and M are read only by `WeightedSum`); there is no weight type until learning arrives. Weighted sums over another population are not pathways but phase-A reductions (below). | Survey failure 5: modulation applied as a gain multiply on the target's state. A type that can only add a term inside the shunt cannot be misused that way. |
+| `pathway` | Immutable wiring records: **Term** (adds to the target's excitation; a sealed interface of six kinds, `Linear`, `Gated`, `Rectified`, `Hill`, `GatedHill`, `HillOfGated`, flattened at construction by `TermSet`; Phase 1 had one record, `Driving`); **Modulatory** (a term inside the target's excitation, multiplied by H of the target); **OffSurround** (Σ_{k≠i}, as total minus self); **Habituated** (holds ε, λ, μ and the offset of its gate array Z in the target area's state slab; Z itself lives in the slab with every other state value). Weights are plain `float[]` fields of the phase-A reduction that reads them (W and M are read only by `WeightedSum`); there is no weight type until learning arrives. Weighted sums over another population are not pathways but phase-A reductions (below). | Survey failure 5: modulation applied as a gain multiply on the target's state. A type that can only add a term inside the shunt cannot be misused that way. |
 | `layer` | `Layer6`, `Layer4`, `Layer23`: one fused cell loop each, reading its pathways inline; a params record whose every constant cites equation and page (or, for a value the paper does not print, its OR reading or engineering reason; Phase 1 step 6); no default constants. | Survey failures 1 and 7: uncited engineering constants and a dead leak term. With a provenance field per constant, an uncited value has nowhere to sit. |
 | `module` | `CorticalModule`: one area's three layers, its phase-A reductions (G, totals, weighted sums, masking), its state and scratch buffers. One class serves both areas; the reductions are a list of typed records. | Survey failures 8 and 14: allocation per step, and layer 4 reading previous-step layer 6. Module-owned buffers and the two-phase step remove both. |
 | `module.Projection` | The inter-area seam, two methods: `bottomUp` (lower C^I to upper Y and upper X, each habituated; eqs 13, 15) and `topDown` (upper Y to lower F through f1, gated by the upper G and Z^YF; eq 4). | Survey failure 9: the bottom-up/top-down sequence was hand-written four times. Keeps the survey's good two-method projection pattern. |
@@ -453,8 +453,14 @@ engineering reason where the paper prints none (the provenance test, Phase 1).
   or branch on population (generality), or a role-kernel step is more than 1.2x the hand-fused step in JMH
   (speed). The oracle steps the same batched slab layout, so the ratio measures role-kernel cost alone, not
   layout cost, which fallback (a) could not remove. Either is recorded with its evidence.
+  Decided 2026-12-05, after the Phase 2 measurement: the speed trigger fired (3.58x for the per-cell interpreter, 3.89x for
+  the kept typed form, at B = 1) and the role
+  kernels are kept; the 1.2x bar is replaced by the measured cost, and speed moves to the SIMD/GPU work with
+  its own bar (Phase 2 step 3 note, Performance Expectations). The generality trigger stands.
 - **Signal functions as data.** f1, f2 and g are Hill functions with n = 2; one `static` method takes (γ, n,
-  h², rectify) as final fields set at construction, so a new signal function is new data.
+  h², rectify) as final fields set at construction, so a new signal function is new data. As built in Phase
+  2 that is two `static` methods, `Kernels.rectified(w, γ, lo)` (lo = 0 rectifies, −∞ does not) and
+  `Kernels.hill(u, n, h²)`, fed from the `Signal` record's fields at construction.
 - **Precomputed constants.** 70/|J| and |J| (eq 17) are `float[]` per chunk; the masking denominators are
   precomputed; Hill h² values and the time-scale factor (1/0.5 for eq 17) are fields. Milliseconds are
   converted to model units only at the input protocol.
@@ -499,7 +505,10 @@ now so that SIMD and GPU later change kernel bodies, not module interfaces.
   B = 3 with distinct members (Fig 3, 5 and 6 inputs) against three B = 1 runs, so the stride and the
   per-member reductions are exercised from the start; identical members would hide a sum that crosses
   members.
-  Adding SIMD or GPU later then changes kernel bodies, not offsets, signatures or reductions. Structure-of-arrays
+  Adding SIMD or GPU later then changes kernel bodies, not offsets, signatures or reductions. As built, term
+  evaluation in the layer loops is per cell (`TermSet.eval`); SIMD over cells or batch turns that loop over,
+  as `TermSet.fill` already is for the phase-A reductions, so it rewrites the layer loops as well as kernel
+  bodies, while offsets, the slab and the module and pathway records carry over. Structure-of-arrays
   holds inside the slab: each variable is a contiguous run. One slab per area gives one allocation, one
   locality region, and one array to snapshot.
 - **Ping-pong, not derivative-then-commit.** Each module owns two slabs, `cur` and `next`. Phase B writes
@@ -539,7 +548,9 @@ now so that SIMD and GPU later change kernel bodies, not module interfaces.
   - m_J = (T + Σ_{i∈J} u_i − g_J|J|(1 + |J|)) / D_J, where the subtracted term removes K = J (OR-7).
 
   The cost is O(chunks × items per chunk), about 15,000 operations at 3,609 chunks instead of 13 million.
-  v1 implements the literal dense form, which a reviewer checks against the page; the factored form is the
+  v1 implements the literal dense form, which a reviewer checks against the page (as built, the reductions
+  drop zero weights once at construction, `Rows`, keeping the dense order of the rest; the oracle stays
+  fully dense); the factored form is the
   first performance phase, admitted by equivalence to the dense form within the reduction bound below. The
   bottom-up b_J is stored by chunk membership the same way.
 
@@ -610,7 +621,9 @@ The GPU case is the batch: a sweep of 205 to 3,609 such networks, millions of va
 
 Each of P1-P3 is its own bead, triggered by the follow-on's sizes. Each lands only with an equivalence test
 against the scalar path and a JMH number showing the gain, and none may change a fidelity gate or a figure
-gate's tolerance. The scalar path stays as the oracle.
+gate's tolerance. The scalar path stays as the oracle. Since the 2026-12-05 decision (Hot-loop contract) the
+speed bar belongs here: each of P1-P3 states, before it starts, a target ratio against a hand-fused scalar
+step at the follow-on's sizes and batch, not only a gain over the role-kernel path.
 
 ### Existing Infrastructure Audit
 
@@ -671,13 +684,18 @@ patterns, not code.
 - Negative: reuse across papers is untested until the follow-on; the layer 4 and masking code exist twice
   until then.
 - Negative: three readings are selected on the figures they are judged by (hold-out accounting).
+- Negative: the role-kernel step costs about 3.9x the hand-fused step at cARTWORD's size (Phase 2 step 3).
+  At the follow-on's sizes the factor is unmeasured, and it multiplies sweep and learning time until P1-P3
+  recover it.
 
 ### Risks and Mitigations
 
 - **Risk**: the readings decide the outcome. **Mitigation**: each is a named parameter; each excluded
   alternative is pinned by a test that records its measured failure; the time-unit objective is fixed before
   the fit.
-- **Risk**: role kernels cost speed or need special cases. **Mitigation**: the two fallback triggers.
+- **Risk**: role kernels cost speed or need special cases. **Mitigation**: the generality trigger (the
+  acceptance test). The speed trigger fired in Phase 2 and was replaced by the measured cost; speed is
+  recovered, or not, by P1-P3 against the targets they state (Phasing).
 - **Risk**: a rounding-level leak into a never-driven item. H(Y_i) opens full top-down at any positive
   value (Gap 2), so one subnormal float (below 2^-126, kept at reduced precision) is enough to drive a
   phantom item once a chunk containing it is active. Sources: an FMA or blend returning a tiny nonzero, flush-to-zero differing
@@ -776,7 +794,8 @@ Exit: the four artifacts committed; every disagreement resolved.
    steps after warm-up (0 bytes), not JFR.
    JMH baseline (chas, lab-s, 1 fork, 5 x 1 s, ns per step): oracle 429 ± 223 (B = 1) and 1,001 ± 81
    (B = 3); role kernels 1,779 ± 492 and 4,388 ± 1,534, about 4.1x and 4.4x. Phase 2 step 3's 1.2x bar is
-   not met yet; Phase 2 closes it or takes fallback (a).
+   not met yet; Phase 2 closes it or takes fallback (a). (Superseded by the Phase 2 step 3 note: neither;
+   the bar was replaced by the measured cost.)
 
    Phase-review dispositions (code-review-expert and substantive-critic, 2026-12-05):
    - OR-6 and OR-7 are `UpperParams` fields (`rectifyChunkSignals`, `maskingIncludesSelf`) threaded into
@@ -794,7 +813,8 @@ Exit: the four artifacts committed; every disagreement resolved.
      test had replayed item 1 only) and milliseconds are exact (steps per ms must be an integer).
    - Classification, recorded: `Driving` is one term kind with optional features (gate, gate inside,
      per-cell coefficient, Heaviside scalar) evaluated per cell by `Terms.eval`, which is closer to
-     option (c) than (b), and the likely source of most of the 4x. The scalar kernels are per element, so
+     option (c) than (b), and the likely source of most of the 4x (refuted in Phase 2: the typed kinds
+     measured slower than this form, and a stubbed-term floor of 2.7x puts most of the gap elsewhere). The scalar kernels are per element, so
      SIMD would rewrite `Terms` and the layer loops, not only kernel bodies; what carries over is the slab
      layout and the module and pathway records. Phase 2 either splits `Driving` into typed kinds with
      flattened arrays (and hoists per-source signals out of `WeightedSum`, now evaluated per (i, j)) or
@@ -814,6 +834,57 @@ means the Reference or the reading is wrong; fix whichever disagrees with the pa
    pointwise within 1e-3 away from events; the oracle against production within one step and 1e-5.
 3. JMH at B = 1 and B = 3: role kernels within 1.2x of the oracle at both, or take fallback (a) and record
    why.
+
+As built (ART-tvzs.11):
+
+- Step 1. Isolation is a cut run rather than a recorded trace: the Y -> F gain (eq 4's 3 G f1 Z^YF) is set to
+  0 in both the probe (`run(..., topdown=0)`, traces `out/fig{3,5,6,7}_cut_trace.tsv`) and production. With
+  the loop cut, the lower area runs alone and G has no effect on it, and the upper area is driven by exactly
+  the lower area's C^I, the trace the plan would have recorded. `CartwordProbeTest` runs Figs 3, 5, 6 and 7
+  both cut and closed loop.
+  The probe's `topdown` parameter and `export.py`'s `write_trace` were added after the Phase 0 freeze, in
+  f04ca99; they are additive, and the closed-loop traces are unchanged since 80e7b5e.
+- Step 2. Against the probe no exclusion was needed: every state value is held to 1e-3 at every ms, events
+  included, with event times within 0.5 ms and peaks within 1e-3. All eight runs pass; the worst value
+  difference is 1.2e-4 (F2 at 211 ms, Fig 6 closed loop) and event times agree within 0.002 ms (both
+  measured in the Phase 2 review). Events are percept on and off (C^I crossing 0.5), F crossing 0.6, G
+  opening, and the list-chunk overtake after 21 ms, extracted by the same code from both traces on the
+  probe's 1 ms grid. The oracle against production is held to one step: events within 0.05 ms, and, more
+  than 5 ms from an event, every value within 1e-5 plus the reference's local slope times 0.05 ms. Raw, the
+  two FP32 implementations agree to 2.4e-7 in Figs 3 and 5; in Figs 6 and 7 they differ by up to 2e-4 (F1
+  at 155 ms) and 1e-4 beyond 5 ms of an event, from a threshold crossing near an event step that the two
+  summation orders round differently and the steep f1 gain then carries. The probe comparison does not
+  exercise G closed while Y > γ_Y (the figures never reach that state); that term is covered by the
+  fidelity mutations. A NaN in production fails the comparison, and the batch test includes a silent
+  member whose G never opens, so a scalar read at the wrong member is caught.
+- Step 3. JMH on chas, driven by the Fig 3 protocol and restarted from the OR-3 state every 600 ms, 5 x 1 s
+  measurement after 5 x 1 s warm-up. Per-cell interpretation of one general `Driving` record (the Phase 1
+  code, with each reduction term evaluated once per source cell, off-surround self terms reusing drive
+  values and a Hill n = 2 fast path): 1,508 ± 20 ns against the oracle's 421 ± 13 ns at B = 1 (3.58x),
+  3,693 ± 87 against 1,060 ± 17 at B = 3 (3.48x). Option (b) as designed, typed term kinds (`Linear`, `Gated`,
+  `Rectified`, `Hill`, `GatedHill`, `HillOfGated`) flattened into primitive arrays with one branch-free inner
+  loop per kind: 1,674 ± 10 against 431 ± 6 (3.89x), 4,039 ± 26 against 1,058 ± 14 (3.82x). A stack profile
+  of the interpreter (f04ca99, B = 1) put about 30% of the runnable samples in term evaluation, 9% in gate
+  updates and 6% in the phase-A reductions, with half the samples unattributed; with every term evaluation
+  stubbed to return 0 the step still took 2.7x the oracle (local, C2), so most of the gap lies outside term
+  evaluation, which no term representation removes. That the rest is generic reductions, gate passes and
+  unfused layer loops is inference, not measured. The typed form is about 10% slower than the interpreter it replaced, at both
+  batch sizes. The step also drops zero weights in the reductions at construction and sums terms kind by
+  kind; the oracle is dense. The speed trigger fired. Decided 2026-12-05: role kernels are kept, in the
+  typed form (b), the accepted design. That its flattened per-kind arrays ease SIMD or map onto GPU kernels
+  per kind is untested. The 1.2x bar is replaced by these measurements. A 600 ms run costs
+  about 20 ms at cARTWORD's 69 values; that says nothing about the follow-on's sizes (Consequences).
+
+  Measurement provenance. chas through `lab-remote -c lab-s`, OpenJDK 25.0.5.1 (HotSpot C2), JMH 1.37,
+  one fork, 5 x 1 s warm-up and 5 x 1 s measurement; the ± is JMH's 99.9% interval within that fork and
+  does not include fork-to-fork variance. The rate check is off (it is on only in surefire). Command:
+  `java -cp target/test-classes:target/classes:<deps> org.openjdk.jmh.Main CartwordStepBenchmark`. Logs:
+  `docs/cartword/bench/phase2-interpreted.txt` (the interpreter, commit f04ca99),
+  `phase2-typed.txt` (the typed form, the Phase 2 commit) and `phase2-profile.txt` (JMH stack
+  profiler, B = 1). The 2.7x stub floor is indicative only: a laptop (arm64) run with `-XX:-UseJVMCICompiler`
+  so HotSpot C2 compiles it, a harness not in the repository, and a stub that drives the state to zero,
+  which biases the floor down. The profile attributes about 46% of the runnable samples; the rest is
+  attributed to unfused layer loops by inference, not by a fusion experiment.
 
 ### Phase 3: Closed loop, Figs 3 and 4
 
@@ -915,7 +986,8 @@ Done means all of the following. Each can fail.
 3. Every structural gate passes: G3.1, G3.2, G4, G5.1, G5.2, G5.3, G6.1, G7.1, G67.
 4. Every quantitative gate predicted to pass in `expected.tsv` passes; every one predicted to fail has its
    characterization test.
-5. The role-kernel acceptance test passes, or the fallback is taken and recorded.
+5. The role-kernel acceptance test (generality) passes, or the fallback is taken and recorded. The speed
+   outcome is recorded in Phase 2 step 3 and is not a Done condition (decided 2026-12-05).
 6. The never-driven invariant, stability, allocation, batch and reading tests pass.
 7. The provenance test and the one-owner scan for the shunting rate pass.
 
@@ -926,8 +998,9 @@ cARTWORD's structure"), not as Done.
 
 ### Performance Expectations
 
-v1: role kernels within 1.2x of the hand-fused oracle in JMH, both on the batched layout, at B = 1 and
-B = 3. P1-P3 each carry their own JMH number and
+v1: the role-kernel step's cost against the hand-fused oracle is measured and recorded in JMH, both on the
+batched layout, at B = 1 and B = 3 (Phase 2: 3.89x and 3.82x). The original bar, within 1.2x, was replaced on
+2026-12-05 when the speed trigger fired (Phase 2 step 3 note); the SIMD and GPU work sets its own bar. P1-P3 each carry their own JMH number and
 equivalence test (Performance design).
 
 ## Finalization Gate
@@ -1027,3 +1100,9 @@ and the batched layout, because adding the batch axis later would change every k
   (Phase 1 step 6 note); checker dt, oracle tolerance and allocation measure recorded (step 7 note);
   wording fixes from fix check `e709b1f91046`. The reading tests the 2026-12-05 amendment line places in
   Phase 1 are in Phase 3.
+- 2026-12-05: Phase 2 as built (ART-tvzs.11): cut-run isolation, the definition of "away from events", and
+  the JMH measurements recorded (step notes). The speed trigger fired; decided the same day to keep the role
+  kernels in typed form (b) and replace the 1.2x bar with the measured cost (Hot-loop contract, Performance
+  Expectations). Phase 2 review: the replaced bar carried to Done, Risks, Consequences, Phasing and the
+  Phase 1 notes; the probe comparison tightened to 1e-3 at every ms; the oracle bound stated as built;
+  measurement provenance and logs added.

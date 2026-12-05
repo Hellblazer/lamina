@@ -9,4 +9,4 @@ package com.hellblazer.dyad.cortical.pathway;
  * @param total scalar per-batch scratch source holding Σ_k term_k (written by a {@link Total})
  * @param terms the terms summed; the same array the {@link Total} sums
  */
-public record OffSurround(float coef, Source total, Driving[] terms) {}
+public record OffSurround(float coef, Source total, Term[] terms) {}

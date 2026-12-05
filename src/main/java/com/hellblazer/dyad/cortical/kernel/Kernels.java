@@ -40,26 +40,25 @@ public final class Kernels {
     }
 
     /**
-     * Output signal {@code u = w - gamma}, rectified to {@code [u]+} when asked; then the identity when
-     * {@code n == 0}, otherwise the Hill function {@code u^n / (h2 + u^n)} (f1, f2, g: eqs 5, 12, 20).
+     * Thresholded argument {@code max(w - gamma, lo)}: {@code lo = 0} gives the rectified {@code [w - gamma]+},
+     * {@code lo = -infinity} leaves {@code w - gamma} unrectified ({@link Signal#lowerBound}). One branch-free
+     * form for both, so a signal's rectification is a number in an array, not a test in a loop.
      */
-    public static float signal(float w, Signal s) {
-        float u = w - s.gamma();
-        if (s.rectify() && u < 0f) {
-            u = 0f;
-        }
-        int n = s.n();
-        if (n == 0) {
-            return u;
-        }
+    public static float rectified(float w, float gamma, float lo) {
+        float u = w - gamma;
+        return u < lo ? lo : u;
+    }
+
+    /** Hill function {@code u^n / (h2 + u^n)} of the thresholded argument u (f1, f2, g: eqs 5, 12, 20). */
+    public static float hill(float u, int n, float h2) {
         if (n == 2) { // engineering: Hill exponent 2 fast path, same value as the loop
             float u2 = u * u;
-            return u2 / (s.h2() + u2);
+            return u2 / (h2 + u2);
         }
         float un = u;
         for (int k = 1; k < n; k++) {
             un *= u;
         }
-        return un / (s.h2() + un);
+        return un / (h2 + un);
     }
 }

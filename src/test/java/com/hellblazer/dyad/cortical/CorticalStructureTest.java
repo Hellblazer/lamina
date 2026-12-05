@@ -15,6 +15,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
 
@@ -56,6 +57,32 @@ class CorticalStructureTest {
             assertFalse(code.contains("null"), k + " branches on null");
             assertFalse(code.contains("instanceof"), k + " branches on type");
             assertFalse(code.contains("switch"), k + " switches");
+        }
+        // the per-step bodies of the pathway sets the layers and reductions call: kind dispatch and optional
+        // features are resolved at construction, so none of these may test them per cell
+        List<String> stepMethods = List.of("eval", "fill", "update", "run");
+        for (String k : List.of("TermSet", "GateSet", "ModulatorySet", "Surround", "TotalPass", "SumPass",
+                                "MaskPass")) {
+            String src = Files.readString(MAIN.resolve("pathway/" + k + ".java"));
+            String code = src.replaceAll("(?s)/\\*.*?\\*/", "").replaceAll("//[^\\n]*", "");
+            int found = 0;
+            for (String m : stepMethods) {
+                Matcher h = Pattern.compile("\\b" + m + "\\s*\\([^)]*\\)\\s*\\{").matcher(code);
+                while (h.find()) {
+                    int depth = 1, at = h.end();
+                    while (depth > 0) {
+                        char c = code.charAt(at++);
+                        if (c == '{') depth++;
+                        if (c == '}') depth--;
+                    }
+                    String body = code.substring(h.end(), at);
+                    found++;
+                    assertFalse(body.contains("null"), k + "." + m + " branches on null");
+                    assertFalse(body.contains("instanceof"), k + "." + m + " branches on type");
+                    assertFalse(body.contains("switch"), k + "." + m + " switches");
+                }
+            }
+            assertTrue(found > 0, k + ": no step-time method found to scan");
         }
     }
 

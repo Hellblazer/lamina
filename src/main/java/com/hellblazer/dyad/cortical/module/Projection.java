@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package com.hellblazer.dyad.cortical.module;
 
-import com.hellblazer.dyad.cortical.pathway.Driving;
+import com.hellblazer.dyad.cortical.pathway.Term;
 import com.hellblazer.dyad.cortical.pathway.Habituated;
 
 /**
- * The pathways between two areas, named by direction, as data. Each pathway is a {@link Driving} that a
+ * The pathways between two areas, named by direction, as data. Each pathway is a {@link Term} that a
  * layer of the receiving area reads inside its own cell loop (source {@code OTHER_CUR} or
  * {@code OTHER_SCRATCH}, zero-copy); its gate lives in the receiving area's slab and is updated by the layer
  * listing the {@link Habituated}. A projection carries no step method: evaluating it in a pass of its own
@@ -16,7 +16,7 @@ import com.hellblazer.dyad.cortical.pathway.Habituated;
  * @param bottomUpGates gates of the bottom-up pathways (upper slab)
  * @param topDownGates  gates of the top-down pathways (lower slab)
  */
-public record Projection(Driving[] bottomUp, Driving[] topDown, Habituated[] bottomUpGates,
+public record Projection(Term[] bottomUp, Term[] topDown, Habituated[] bottomUpGates,
                          Habituated[] topDownGates) {
 
     public Projection {

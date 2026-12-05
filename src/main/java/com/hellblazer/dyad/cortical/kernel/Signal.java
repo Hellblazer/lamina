@@ -2,7 +2,7 @@
 package com.hellblazer.dyad.cortical.kernel;
 
 /**
- * An output signal function as data (see {@link Kernels#signal}): threshold {@code gamma}, Hill exponent
+ * An output signal function as data (applied by {@link Kernels#rectified} and {@link Kernels#hill}): threshold {@code gamma}, Hill exponent
  * {@code n} (0 for threshold-linear or identity), squared half-saturation {@code h2}, and whether the
  * thresholded argument is rectified.
  */
@@ -18,6 +18,11 @@ public record Signal(float gamma, int n, float h2, boolean rectify) {
         if (n > 0 && h2 <= 0f) {
             throw new IllegalArgumentException("Hill half-saturation squared must be > 0: " + h2);
         }
+    }
+
+    /** The floor of the thresholded argument: 0 when rectified, -infinity when not (see {@link Kernels#rectified}). */
+    public float lowerBound() {
+        return rectify ? 0f : Float.NEGATIVE_INFINITY;
     }
 
     /** Threshold-linear {@code [w - gamma]+}. */

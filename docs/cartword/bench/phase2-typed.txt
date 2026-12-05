@@ -1,0 +1,151 @@
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-26.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: com.hellblazer.dyad.cortical.CartwordStepBenchmark.fusedOracle
+# Parameters: (batch = 1)
+
+# Run progress: 0.00% complete, ETA 00:00:40
+# Fork: 1 of 1
+# Warmup Iteration   1: 461.723 ns/op
+# Warmup Iteration   2: 418.705 ns/op
+# Warmup Iteration   3: 429.113 ns/op
+# Warmup Iteration   4: 427.779 ns/op
+# Warmup Iteration   5: 428.689 ns/op
+Iteration   1: 429.255 ns/op
+Iteration   2: 431.026 ns/op
+Iteration   3: 430.866 ns/op
+Iteration   4: 433.406 ns/op
+Iteration   5: 430.120 ns/op
+
+
+Result "com.hellblazer.dyad.cortical.CartwordStepBenchmark.fusedOracle":
+  430.935 ±(99.9%) 5.967 ns/op [Average]
+  (min, avg, max) = (429.255, 430.935, 433.406), stdev = 1.550
+  CI (99.9%): [424.968, 436.901] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-26.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: com.hellblazer.dyad.cortical.CartwordStepBenchmark.fusedOracle
+# Parameters: (batch = 3)
+
+# Run progress: 25.00% complete, ETA 00:00:31
+# Fork: 1 of 1
+# Warmup Iteration   1: 1471.677 ns/op
+# Warmup Iteration   2: 1030.371 ns/op
+# Warmup Iteration   3: 1060.601 ns/op
+# Warmup Iteration   4: 1061.532 ns/op
+# Warmup Iteration   5: 1084.939 ns/op
+Iteration   1: 1055.721 ns/op
+Iteration   2: 1063.803 ns/op
+Iteration   3: 1058.128 ns/op
+Iteration   4: 1057.124 ns/op
+Iteration   5: 1054.094 ns/op
+
+
+Result "com.hellblazer.dyad.cortical.CartwordStepBenchmark.fusedOracle":
+  1057.774 ±(99.9%) 14.233 ns/op [Average]
+  (min, avg, max) = (1054.094, 1057.774, 1063.803), stdev = 3.696
+  CI (99.9%): [1043.541, 1072.007] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-26.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: com.hellblazer.dyad.cortical.CartwordStepBenchmark.roleKernel
+# Parameters: (batch = 1)
+
+# Run progress: 50.00% complete, ETA 00:00:20
+# Fork: 1 of 1
+# Warmup Iteration   1: 2480.419 ns/op
+# Warmup Iteration   2: 1700.929 ns/op
+# Warmup Iteration   3: 1682.853 ns/op
+# Warmup Iteration   4: 1670.114 ns/op
+# Warmup Iteration   5: 1677.378 ns/op
+Iteration   1: 1673.122 ns/op
+Iteration   2: 1674.037 ns/op
+Iteration   3: 1670.945 ns/op
+Iteration   4: 1676.138 ns/op
+Iteration   5: 1677.240 ns/op
+
+
+Result "com.hellblazer.dyad.cortical.CartwordStepBenchmark.roleKernel":
+  1674.297 ±(99.9%) 9.576 ns/op [Average]
+  (min, avg, max) = (1670.945, 1674.297, 1677.240), stdev = 2.487
+  CI (99.9%): [1664.721, 1683.872] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-26.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: com.hellblazer.dyad.cortical.CartwordStepBenchmark.roleKernel
+# Parameters: (batch = 3)
+
+# Run progress: 75.00% complete, ETA 00:00:10
+# Fork: 1 of 1
+# Warmup Iteration   1: 6006.580 ns/op
+# Warmup Iteration   2: 4141.126 ns/op
+# Warmup Iteration   3: 4035.540 ns/op
+# Warmup Iteration   4: 4041.788 ns/op
+# Warmup Iteration   5: 4041.841 ns/op
+Iteration   1: 4041.853 ns/op
+Iteration   2: 4029.182 ns/op
+Iteration   3: 4045.758 ns/op
+Iteration   4: 4034.970 ns/op
+Iteration   5: 4043.624 ns/op
+
+
+Result "com.hellblazer.dyad.cortical.CartwordStepBenchmark.roleKernel":
+  4039.077 ±(99.9%) 26.385 ns/op [Average]
+  (min, avg, max) = (4029.182, 4039.077, 4045.758), stdev = 6.852
+  CI (99.9%): [4012.692, 4065.463] (assumes normal distribution)
+
+
+# Run complete. Total time: 00:00:41
+
+REMEMBER: The numbers below are just data. To gain reusable insights, you need to follow up on
+why the numbers are the way they are. Use profilers (see -prof, -lprof), design factorial
+experiments, perform baseline and negative tests that provide experimental control, make sure
+the benchmarking environment is safe on JVM/OS/HW level, ask for reviews from the domain experts.
+Do not assume the numbers tell you what you want them to tell.
+
+NOTE: Current JVM experimentally supports Compiler Blackholes, and they are in use. Please exercise
+extra caution when trusting the results, look into the generated code to check the benchmark still
+works, and factor in a small probability of new VM bugs. Additionally, while comparisons between
+different JVMs are already problematic, the performance difference caused by different Blackhole
+modes can be very significant. Please make sure you use the consistent Blackhole mode for comparisons.
+
+Benchmark                          (batch)  Mode  Cnt     Score    Error  Units
+CartwordStepBenchmark.fusedOracle        1  avgt    5   430.935 ±  5.967  ns/op
+CartwordStepBenchmark.fusedOracle        3  avgt    5  1057.774 ± 14.233  ns/op
+CartwordStepBenchmark.roleKernel         1  avgt    5  1674.297 ±  9.576  ns/op
+CartwordStepBenchmark.roleKernel         3  avgt    5  4039.077 ± 26.385  ns/op
