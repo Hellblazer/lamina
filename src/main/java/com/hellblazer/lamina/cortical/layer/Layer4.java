@@ -44,7 +44,7 @@ public final class Layer4 implements Layer {
     public void step(float[][] table, float[] next, int batch, float dt) {
         float[] cur = table[Source.CUR];
         float[] driveValues = drives.values();
-        float decay = shunt.decay(), ceiling = shunt.ceiling(), floor = shunt.floor(), scale = shunt.timeScale();
+        float decay = shunt.decay(), ceiling = shunt.ceiling(), floor = shunt.floor(), scale = shunt.timeScale(), e = shunt.e();
         for (int i = 0; i < cells; i++) {
             for (int b = 0; b < batch; b++) {
                 int base = i * batch + b;
@@ -52,7 +52,7 @@ public final class Layer4 implements Layer {
                 float x = cur[k];
                 float p = drives.eval(table, base, i, b);
                 float q = surround.eval(table, driveValues, base, i, b);
-                float rate = Kernels.shuntRate(x, decay, ceiling, floor, p, q) / scale;
+                float rate = Kernels.shuntRate(x, decay, ceiling, floor, e, p, q) / scale;
                 if (RateCheck.ON) {
                     RateCheck.check(rate, dt, offset, i, b);
                 }

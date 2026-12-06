@@ -23,7 +23,17 @@ public final class Kernels {
      * @param q       total inhibitory input
      */
     public static float shuntRate(float x, float decay, float ceiling, float floor, float p, float q) {
-        return -decay * x + (ceiling - x) * p - (x + floor) * q;
+        return shuntRate(x, decay, ceiling, floor, 1f, p, q);
+    }
+
+    /**
+     * Shunting rate with the drive's saturation weight {@code e} (kit record K51):
+     * {@code -A x + (B - e x) P - (x + C) Q}. {@code e = 1} is {@link #shuntRate(float, float, float, float,
+     * float, float)} bit for bit ({@code 1.0f * x == x}); {@code e = 0} with {@code B = 1} is additive in P
+     * (Raizada & Grossberg eqs 19 and 21; Kazerounian & Grossberg 2014 eqs 2 and 3).
+     */
+    public static float shuntRate(float x, float decay, float ceiling, float floor, float e, float p, float q) {
+        return -decay * x + (ceiling - e * x) * p - (x + floor) * q;
     }
 
     /**
