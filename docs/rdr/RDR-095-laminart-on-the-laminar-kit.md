@@ -402,8 +402,8 @@ printed ODE (fidelity); the oriented cells against the printed formula at a fixe
 #### Step 5: Lattice index (no kit change)
 
 Map (row, column, orientation) to the flat cell offset that every population's Rows and Source reads use, with one
-layout shared by area 1 and area 2. This is a parameter record in the LAMINART module, not a kit change: K3 (owned by
-RDR-094) is the kit's layout, and this step is the 095 use of it. Test: on a 3 by 3 lattice with two orientations, the
+layout shared by area 1 and area 2. The kit sees only flat cell offsets. This step lives in the LAMINART module, not a
+kit change: K3 revision 3 (owned by RDR-094) puts lattice geometry at circuit level, and this step is the 095 use of it. Test: on a 3 by 3 lattice with two orientations, the
 index gives the offsets of a hand-enumerated table, and a two-area pair built on it asserts that both areas share it.
 
 ### Phase 2: One area, expression test
