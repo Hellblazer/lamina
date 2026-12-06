@@ -4,7 +4,9 @@ package com.hellblazer.lamina.dynamics;
 import com.hellblazer.lamina.cortical.listparse.ListParseDescription;
 import com.hellblazer.lamina.cortical.listparse.ListParseKitCircuit;
 import com.hellblazer.lamina.cortical.listparse.ListParseParams;
+import org.junit.jupiter.api.extension.AfterAllCallback;
 import org.junit.jupiter.api.extension.AfterEachCallback;
+import org.junit.jupiter.api.extension.BeforeAllCallback;
 import org.junit.jupiter.api.extension.BeforeEachCallback;
 import org.junit.jupiter.api.extension.ExtensionContext;
 
@@ -17,11 +19,11 @@ import java.util.List;
  * {@link ListParseDescription}, reset, one step of the whole circuit, member 0 of each population copied out,
  * and the description values the tests read (chunk size, overlap, masking denominator, parameters). One
  * implementation per circuit: {@link Impl#LEGACY} wraps {@link ListParseCircuit}, {@link Impl#KIT} wraps
- * {@link ListParseKitCircuit} at batch size 1. {@link ListParseTestSplit} decides in code which tests move.
+ * {@link ListParseKitCircuit} at batch size 1. {@link ListParseSplitTest} decides in code which tests move.
  *
  * <p>The legacy circuit runs as the original tests ran it, learning on ({@code Params.published()}); a moved
  * test is valid only if that leaves W and M bit-identical. {@link WeightsUnchanged} checks every legacy
- * subject after each test, outside the test body.
+ * subject a moved test can read, after each moved test, outside the test body.
  */
 interface ListParseSubject {
 
@@ -43,8 +45,6 @@ interface ListParseSubject {
             return build(ListParseDescription.of(items, chunks, p.withB(b)));
         }
     }
-
-    ListParseDescription description();
 
     /** Every activity 0; the weights are kept. */
     void reset();
@@ -108,8 +108,6 @@ interface ListParseSubject {
             LIVE.add(this);
         }
 
-        @Override public ListParseDescription description() { return d; }
-
         @Override public void reset() { circuit.reset(); }
 
         @Override public void step(float[] input, float dt) { circuit.step(input, dt); }
@@ -144,8 +142,6 @@ interface ListParseSubject {
             this.state = new float[circuit.memberState()];
         }
 
-        @Override public ListParseDescription description() { return circuit.description(); }
-
         @Override public void reset() { circuit.reset(); }
 
         @Override
@@ -175,32 +171,68 @@ interface ListParseSubject {
     }
 
     /**
-     * After each moved test (one that takes an {@link Impl}), every legacy subject built since the previous test
-     * still holds the W and M it was built with. A moved test whose legacy run moved a weight is not a valid
-     * move, so the test fails here.
+     * W and M are unmoved in every legacy subject a moved test (one that takes an {@link Impl}) can read: those
+     * built in {@code @BeforeAll} (shared runs) and those built during the test. A moved test whose legacy run
+     * moved a weight is not a valid move, so the test fails here. A legacy-only test's own subjects are dropped
+     * unchecked; the shared ones stay. After the class, at least one subject must have been checked if any
+     * moved test ran, so a class whose tests build nothing on the legacy side cannot pass the check vacuously.
      */
-    final class WeightsUnchanged implements BeforeEachCallback, AfterEachCallback {
-        /** Legacy subjects checked so far, over the whole run: a non-vacuity count. */
-        static int checked;
+    final class WeightsUnchanged implements BeforeAllCallback, BeforeEachCallback, AfterEachCallback, AfterAllCallback {
+        private static final ExtensionContext.Namespace NS = ExtensionContext.Namespace.create(WeightsUnchanged.class);
+
+        @Override
+        public void beforeAll(ExtensionContext context) {
+            Legacy.LIVE.clear(); // nothing from an earlier class
+            context.getStore(NS).put("moved", 0);
+            context.getStore(NS).put("checked", 0);
+        }
 
         @Override
         public void beforeEach(ExtensionContext context) {
-            Legacy.LIVE.clear(); // subjects built outside this class's tests are not this test's
+            context.getStore(NS).put("mark", Legacy.LIVE.size());
         }
 
         @Override
         public void afterEach(ExtensionContext context) {
-            var built = List.copyOf(Legacy.LIVE);
-            Legacy.LIVE.clear();
-            if (!Arrays.asList(context.getRequiredTestMethod().getParameterTypes()).contains(Impl.class)) {
-                return; // a legacy-only test: nothing moved, nothing to check
-            }
-            for (Legacy s : built) {
-                if (!s.weightsUnchanged()) {
-                    throw new AssertionError(context.getRequiredTestMethod().getName() + " " + context.getDisplayName()
-                                             + ": the legacy run moved W or M (" + s.d.params() + ")");
+            int mark = context.getStore(NS).get("mark", Integer.class);
+            var own = Legacy.LIVE.subList(mark, Legacy.LIVE.size());
+            try {
+                if (!Arrays.asList(context.getRequiredTestMethod().getParameterTypes()).contains(Impl.class)) {
+                    return; // legacy-only: nothing moved, its own subjects are not checked
                 }
-                checked++;
+                var classStore = classContext(context).getStore(NS);
+                classStore.put("moved", classStore.get("moved", Integer.class) + 1);
+                int checked = 0;
+                for (Legacy s : Legacy.LIVE) {
+                    if (!s.weightsUnchanged()) {
+                        throw new AssertionError(context.getRequiredTestMethod().getName() + " "
+                                                 + context.getDisplayName() + ": the legacy run moved W or M ("
+                                                 + s.d.params() + ")");
+                    }
+                    checked++;
+                }
+                classStore.put("checked", classStore.get("checked", Integer.class) + checked);
+            } finally {
+                own.clear(); // this test's subjects go; the shared @BeforeAll ones stay
+            }
+        }
+
+        /** The class's context: a parameterized invocation sits two levels below it. */
+        private static ExtensionContext classContext(ExtensionContext c) {
+            while (c.getTestMethod().isPresent()) {
+                c = c.getParent().orElseThrow();
+            }
+            return c;
+        }
+
+        @Override
+        public void afterAll(ExtensionContext context) {
+            int moved = context.getStore(NS).get("moved", Integer.class);
+            int checked = context.getStore(NS).get("checked", Integer.class);
+            Legacy.LIVE.clear();
+            if (moved > 0 && checked == 0) {
+                throw new AssertionError(context.getDisplayName() + ": " + moved
+                                         + " moved test(s) ran and no legacy subject was checked");
             }
         }
     }

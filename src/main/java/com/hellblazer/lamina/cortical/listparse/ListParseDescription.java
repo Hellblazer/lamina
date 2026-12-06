@@ -8,7 +8,8 @@ package com.hellblazer.lamina.cortical.listparse;
  *
  * @param items  number of item cells (layers 4 and 6)
  * @param chunks member items of each chunk, distinct, each in {@code [0, items)}
- * @param w      bottom-up weights {@code W_ij}, row-major {@code [item][chunk]}; zero off a chunk's members
+ * @param w      bottom-up weights {@code W_ij}, row-major {@code [item][chunk]}; zero off a chunk's members (refused
+ *               otherwise: the kit sums every nonzero entry, the equation only the members)
  * @param m      top-down weights {@code M_ji}, row-major {@code [chunk][item]}
  * @param params constants and reading options
  */
@@ -46,6 +47,24 @@ public record ListParseDescription(int items, int[][] chunks, float[] w, float[]
         }
         w = w.clone();
         m = m.clone();
+        for (int j = 0; j < chunks.length; j++) {
+            boolean[] member = new boolean[items];
+            for (int i : chunks[j]) {
+                member[i] = true;
+            }
+            for (int i = 0; i < items; i++) {
+                float v = w[i * chunks.length + j];
+                if (!Float.isFinite(v) || (!member[i] && v != 0f)) {
+                    throw new IllegalArgumentException("W[" + i + "][" + j + "] = " + v
+                                                       + (member[i] ? "" : " off chunk " + j + "'s members"));
+                }
+            }
+        }
+        for (int q = 0; q < m.length; q++) {
+            if (!Float.isFinite(m[q])) {
+                throw new IllegalArgumentException("M[" + q + "] = " + m[q]);
+            }
+        }
     }
 
     /** Every W from a member item and every M at {@link ListParseParams#initialWeight()} (A.5). */
@@ -109,13 +128,13 @@ public record ListParseDescription(int items, int[][] chunks, float[] w, float[]
     }
 
     /** The masking denominator {@code Σ_k K(1 + K∧J)} of chunk j, over {@code k = j} only when self-inclusive. */
-    public double maskingDenominator(int j) {
-        double d = 0;
+    public long maskingDenominator(int j) {
+        long d = 0;
         for (int k = 0; k < chunks.length; k++) {
             if (k == j && !params.selfInhibition()) {
                 continue;
             }
-            d += (double) chunks[k].length * (1 + overlap(j, k));
+            d += (long) chunks[k].length * (1 + overlap(j, k));
         }
         return d;
     }

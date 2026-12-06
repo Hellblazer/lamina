@@ -4,7 +4,9 @@ package com.hellblazer.lamina.dynamics;
 import com.hellblazer.lamina.cortical.listparse.ListParseParams;
 import com.hellblazer.lamina.dynamics.ListParseSubject.Impl;
 import com.sun.source.tree.ArrayAccessTree;
+import com.sun.source.tree.AnnotationTree;
 import com.sun.source.tree.AssignmentTree;
+import com.sun.source.tree.ClassTree;
 import com.sun.source.tree.CompilationUnitTree;
 import com.sun.source.tree.CompoundAssignmentTree;
 import com.sun.source.tree.ExpressionTree;
@@ -112,37 +114,74 @@ class ListParseSplitTest {
         Map.of(CIRCUIT, Set.of("<init>", "of", "prefixes", "step", "reset", "memory", "field", "topDownFeedback"),
                MEMORY, Set.of("x", "y", "reset", "getCapacity", "getE", "getF", "getB"),
                FIELD, Set.of("c", "reset", "chunkSize", "overlap", "denominator", "params", "getChunkCount",
-                             "getItemCount"));
+                             "getItemCount"),
+               // what ListParseParams can say: no learning, all-items surround, f2 rectification or split W/M init
+               PARAMS, Set.of("published", "withSelfInhibition", "withInputFromLayer6", "decay", "excitationGain",
+                              "normalizer", "selfExcitation", "inhibitionGain", "f1Half", "wInit", "mInit",
+                              "rectifyF1", "selfInhibition", "inputFromLayer6"));
+    /** Project code a moved test may call without its source being parsed: the subject and the kit. */
+    private static final List<String> UNPARSED_ALLOWED = List.of(PKG + "ListParseSubject",
+                                                                 "com.hellblazer.lamina.cortical.listparse.");
     private static final Pattern COUNTS = Pattern.compile(
         "Tests moved to \\{@link ListParseSubject}: (\\d+); legacy-only: (\\d+)\\.");
 
     private static Map<String, Verdict> verdicts;
+    private static Set<String> extended;
 
     @BeforeAll
     static void classify() throws IOException {
         var files = new ArrayList<Path>();
         for (String c : CLASSES) files.add(DIR.resolve(c + ".java"));
-        verdicts = new Classifier().run(files);
+        var classifier = new Classifier();
+        verdicts = classifier.run(files);
+        extended = classifier.extended;
     }
 
-    /** Each rule fires on a fixture written to trip it, and nothing fires on surface-only code. */
+    /**
+     * Each rule fires on a fixture written to trip it, by each route a reader could miss (element stores, a
+     * list, arraycopy, fill, ++); a moved test's legacy reach is seen through a lambda, a method reference, a
+     * field initializer, a field or list set in {@code @BeforeEach}, a static import and an overload; a moved
+     * test that ignores its {@link Impl} or calls unparsed project code is caught; surface-only code trips nothing.
+     */
     @Test
     void eachRuleFiresOnItsFixture(@TempDir Path tmp) throws IOException {
         Path src = tmp.resolve("ListParseSplitFixture.java");
         Files.copy(Path.of("src/test/resources/com/hellblazer/lamina/dynamics/ListParseSplitFixture.java.txt"), src);
-        var v = new Classifier().run(List.of(src));
+        var classifier = new Classifier();
+        var v = classifier.run(List.of(src));
         String f = "ListParseSplitFixture#";
-        assertEquals(7, v.size(), v.keySet().toString());
-        assertEquals(EnumSet.of(Reason.READS_WEIGHTS), v.get(f + "readsWeights").reasons());
-        assertEquals(EnumSet.of(Reason.WRITES_STATE), v.get(f + "writesStateThroughALocal").reasons());
-        assertEquals(EnumSet.of(Reason.CALLS_RECALL), v.get(f + "callsRecall").reasons());
-        assertEquals(EnumSet.of(Reason.OUTSIDE_SURFACE), v.get(f + "stepsAFieldAlone").reasons());
-        assertFalse(v.get(f + "onTheSurface").moved());
-        assertEquals(EnumSet.noneOf(Reason.class), v.get(f + "onTheSurface").reasons(), "surface-only code trips a rule");
-        assertTrue(v.get(f + "movedButReachesLegacy").moved());
-        assertFalse(v.get(f + "movedButReachesLegacy").evidence().isEmpty(), "a moved test's helper reaches legacy");
-        assertTrue(v.get(f + "movedClean").moved());
-        assertEquals(Set.of(), v.get(f + "movedClean").evidence());
+        assertEquals(23, v.size(), v.keySet().toString());
+        var expected = new LinkedHashMap<String, EnumSet<Reason>>();
+        expected.put("readsWeights", EnumSet.of(Reason.READS_WEIGHTS));
+        expected.put("callsRecall", EnumSet.of(Reason.CALLS_RECALL));
+        expected.put("stepsAFieldAlone", EnumSet.of(Reason.OUTSIDE_SURFACE));
+        expected.put("usesALegacyOnlyOption", EnumSet.of(Reason.OUTSIDE_SURFACE));
+        for (String w : List.of("writesStateThroughALocal", "writesStateByArraycopy", "writesStateByFill",
+                                "writesStateByIncrement", "writesStateThroughAnElementStore",
+                                "writesStateThroughAList")) {
+            expected.put(w, EnumSet.of(Reason.WRITES_STATE));
+        }
+        expected.put("onTheSurface", EnumSet.noneOf(Reason.class));
+        for (var e : expected.entrySet()) {
+            assertFalse(v.get(f + e.getKey()).moved(), e.getKey());
+            assertEquals(e.getValue(), v.get(f + e.getKey()).reasons(), e.getKey() + " " + v.get(f + e.getKey()));
+        }
+        for (String m : List.of("movedButReachesLegacy", "movedReachesLegacyInALambda",
+                                "movedReachesLegacyByAMethodReference", "movedReadsAFieldInitializer",
+                                "movedReadsAFieldSetInBeforeEach", "movedReadsAListFilledInBeforeEach",
+                                "movedReachesLegacyByStaticImport", "movedCallsTheLegacyOverload",
+                                "movedIgnoresItsImpl", "movedCallsAnUnparsedProjectClass")) {
+            assertTrue(v.get(f + m).moved(), m);
+            assertFalse(v.get(f + m).evidence().isEmpty(), m + " reaches nothing the classifier sees");
+        }
+        assertTrue(v.get(f + "movedIgnoresItsImpl").evidence().contains("Impl parameter unread"));
+        assertTrue(v.get(f + "movedCallsAnUnparsedProjectClass").evidence().stream()
+                    .anyMatch(e -> e.startsWith("unparsed ")), v.get(f + "movedCallsAnUnparsedProjectClass").toString());
+        for (String m : List.of("movedClean", "movedCallsTheCleanOverload")) {
+            assertTrue(v.get(f + m).moved(), m);
+            assertEquals(Set.of(), v.get(f + m).evidence(), m);
+        }
+        assertFalse(classifier.extended.contains("ListParseSplitFixture"), "the fixture carries no @ExtendWith");
     }
 
     @Test
@@ -164,6 +203,11 @@ class ListParseSplitTest {
         }
         for (String k : HARNESS_KEPT) {
             if (!verdicts.containsKey(k)) bad.add(k + " is listed as harness-kept but does not exist");
+        }
+        for (Verdict v : verdicts.values()) {
+            if (v.moved() && !extended.contains(v.cls())) {
+                bad.add(v.cls() + " has moved tests but no @ExtendWith(ListParseSubject.WeightsUnchanged.class)");
+            }
         }
         assertTrue(bad.isEmpty(), String.join("\n", bad));
     }
@@ -193,16 +237,27 @@ class ListParseSplitTest {
     /** Each harness-kept test's legacy run, as the test runs it, moves W or M. */
     @Test
     void harnessKeptRunsMoveTheWeights() {
-        var s = (ListParseSubject.Legacy) Impl.LEGACY.prefixes(6, ListParseParams.B,
-                                                                ListParseParams.published().withSelfInhibition(false));
-        ListParseFigure13Test.simulate(s, 5e-5f, 20_000);
-        assertFalse(s.weightsUnchanged(), "selfExclusion_pinned: the legacy run leaves W and M unchanged");
+        Map<String, java.util.function.Supplier<ListParseSubject.Legacy>> runs = Map.of(
+            "ListParseFigure13Test#selfExclusion_pinned", () -> {
+                var s = (ListParseSubject.Legacy) Impl.LEGACY.prefixes(
+                    ListParseFigure13Test.N, ListParseParams.B, ListParseParams.published().withSelfInhibition(false));
+                ListParseFigure13Test.simulate(s, ListParseFigure13Test.DT, ListParseFigure13Test.STEPS_PER_STU);
+                return s;
+            });
+        assertEquals(HARNESS_KEPT, runs.keySet(), "every harness-kept test has its run here");
+        for (var e : runs.entrySet()) {
+            assertFalse(e.getValue().get().weightsUnchanged(), e.getKey() + ": the legacy run leaves W and M unchanged");
+        }
     }
 
     /** Parses and attributes the sources, then follows each test's code. */
     static final class Classifier {
         private final Map<ExecutableElement, TreePath> methods = new HashMap<>();
         private final Map<VariableElement, List<TreePath>> writes = new HashMap<>();
+        /** Qualified names of the top-level types parsed. */
+        private final Set<String> parsed = new HashSet<>();
+        /** Simple names of the parsed classes annotated {@code @ExtendWith(ListParseSubject.WeightsUnchanged.class)}. */
+        final Set<String> extended = new HashSet<>();
         private Trees trees;
 
         Map<String, Verdict> run(List<Path> files) throws IOException {
@@ -224,7 +279,19 @@ class ListParseSplitTest {
                     if (d.getKind() == Diagnostic.Kind.ERROR) fail("attribution: " + d);
                 }
                 trees = Trees.instance(task);
-                for (CompilationUnitTree u : units) index(u);
+                for (CompilationUnitTree u : units) {
+                    index(u);
+                    for (Tree type : u.getTypeDecls()) {
+                        if (type instanceof ClassTree c && trees.getElement(new TreePath(new TreePath(u), c))
+                                                               instanceof TypeElement te) {
+                            parsed.add(te.getQualifiedName().toString());
+                            boolean ext = c.getModifiers().getAnnotations().stream()
+                                           .anyMatch(a -> simple(a).equals("ExtendWith")
+                                                          && a.getArguments().toString().contains("WeightsUnchanged"));
+                            if (ext) extended.add(c.getSimpleName().toString());
+                        }
+                    }
+                }
                 var out = new LinkedHashMap<String, Verdict>();
                 for (CompilationUnitTree u : units) {
                     String cls = u.getSourceFile().getName().replaceAll(".*/(\\w+)\\.java$", "$1");
@@ -241,8 +308,14 @@ class ListParseSplitTest {
         }
 
         private static boolean isTest(MethodTree m) {
-            return m.getModifiers().getAnnotations().stream().map(a -> a.getAnnotationType().toString())
-                    .anyMatch(n -> Set.of("Test", "ParameterizedTest", "RepeatedTest", "TestFactory").contains(n));
+            return m.getModifiers().getAnnotations().stream().map(Classifier::simple)
+                    .anyMatch(n -> Set.of("Test", "ParameterizedTest", "RepeatedTest", "TestFactory", "TestTemplate")
+                                      .contains(n));
+        }
+
+        /** An annotation's simple name, written qualified or not. */
+        private static String simple(AnnotationTree a) {
+            return a.getAnnotationType().toString().replaceAll(".*\\.", "");
         }
 
         /** Every method body, and every write (initializer or assignment) to each variable. */
@@ -265,21 +338,47 @@ class ListParseSplitTest {
                     return super.visitVariable(v, p);
                 }
 
+                /** {@code v = e} and {@code v[i]...[k] = e} both write e into v. */
                 @Override
                 public Void visitAssignment(AssignmentTree a, Void p) {
-                    if (trees.getElement(new TreePath(getCurrentPath(), a.getVariable())) instanceof VariableElement e) {
+                    ExpressionTree target = a.getVariable();
+                    while (target instanceof ArrayAccessTree aa) target = aa.getExpression();
+                    if (trees.getElement(new TreePath(getCurrentPath(), target)) instanceof VariableElement e) {
                         writes.computeIfAbsent(e, k -> new ArrayList<>())
                               .add(new TreePath(getCurrentPath(), a.getExpression()));
                     }
                     return super.visitAssignment(a, p);
+                }
+
+                /**
+                 * {@code v.add(e)}, {@code v.put(k, e)}, any call on a variable declared in these sources: its
+                 * arguments may land in v. (A library variable such as {@code System.out} is not a container a
+                 * test reads back.)
+                 */
+                @Override
+                public Void visitMethodInvocation(MethodInvocationTree m, Void p) {
+                    if (m.getMethodSelect() instanceof MemberSelectTree s
+                        && trees.getElement(new TreePath(new TreePath(getCurrentPath(), s), s.getExpression()))
+                           instanceof VariableElement e && trees.getPath(e) != null) {
+                        for (ExpressionTree arg : m.getArguments()) {
+                            writes.computeIfAbsent(e, k -> new ArrayList<>()).add(new TreePath(getCurrentPath(), arg));
+                        }
+                    }
+                    return super.visitMethodInvocation(m, p);
                 }
             }.scan(u, null);
         }
 
         private Verdict verdict(String cls, TreePath test) {
             var method = (MethodTree) test.getLeaf();
-            boolean moved = method.getParameters().stream()
-                                  .anyMatch(v -> v.getType().toString().equals("Impl"));
+            Element impl = null;
+            for (VariableTree param : method.getParameters()) {
+                Element e = trees.getElement(new TreePath(test, param));
+                if (e != null && e.asType().toString().equals(PKG + "ListParseSubject.Impl")) impl = e;
+            }
+            final Element implParam = impl;
+            boolean moved = impl != null;
+            boolean[] readsImpl = {false};
             var reasons = EnumSet.noneOf(Reason.class);
             var evidence = new TreeSet<String>();
             var seen = new HashSet<Tree>();
@@ -314,6 +413,7 @@ class ListParseSplitTest {
                     @Override
                     public Void visitIdentifier(IdentifierTree t, Void p) {
                         variable(getCurrentPath());
+                        if (implParam != null && implParam.equals(trees.getElement(getCurrentPath()))) readsImpl[0] = true;
                         if (moved && trees.getElement(getCurrentPath()) instanceof Element e && isLegacy(e)) {
                             evidence.add(e.toString());
                         }
@@ -358,7 +458,13 @@ class ListParseSplitTest {
                         if (body != null) work.add(body);
                         String owner = owner(e), name = e.getSimpleName().toString();
                         if (moved) {
-                            if (isLegacy(e)) evidence.add(owner + "." + name);
+                            if (isLegacy(e)) {
+                                evidence.add(owner + "." + name);
+                            } else if (body == null && owner.startsWith("com.hellblazer.lamina.")
+                                       && parsed.stream().noneMatch(t -> owner.equals(t) || owner.startsWith(t + "."))
+                                       && UNPARSED_ALLOWED.stream().noneMatch(owner::startsWith)) {
+                                evidence.add("unparsed " + owner + "." + name);
+                            }
                             return;
                         }
                         if (RECALL.contains(owner)) {
@@ -367,7 +473,7 @@ class ListParseSplitTest {
                         } else if (owner.equals(FIELD) && Set.of("w", "m", "weight", "memory").contains(name)) {
                             reasons.add(Reason.READS_WEIGHTS);
                             evidence.add("ListParseMaskingField." + name);
-                        } else if (LEGACY.contains(owner) && !owner.equals(PARAMS) && !onSurface(owner, name, at)) {
+                        } else if (LEGACY.contains(owner) && !onSurface(owner, name, at)) {
                             reasons.add(Reason.OUTSIDE_SURFACE);
                             evidence.add(owner.substring(PKG.length()) + "." + name);
                         }
@@ -392,15 +498,20 @@ class ListParseSplitTest {
                     }
                 }.scan(path, null);
             }
+            if (moved && !readsImpl[0]) evidence.add("Impl parameter unread");
             return new Verdict(cls, method.getName().toString(), moved, reasons, evidence);
         }
 
         /** An {@code x()/y()/c()/w()/m()} array of a legacy class, or a local or field holding one. */
         private boolean legacyArray(TreePath at, int depth) {
-            if (depth > 4) return false;
+            if (depth > 6) return false;
             Tree t = at.getLeaf();
-            if (t instanceof MethodInvocationTree && trees.getElement(at) instanceof ExecutableElement e) {
-                return LEGACY.contains(owner(e)) && ARRAYS.contains(e.getSimpleName().toString());
+            if (t instanceof ArrayAccessTree a) return legacyArray(new TreePath(at, a.getExpression()), depth + 1);
+            if (t instanceof MethodInvocationTree m && trees.getElement(at) instanceof ExecutableElement e) {
+                if (LEGACY.contains(owner(e))) return ARRAYS.contains(e.getSimpleName().toString());
+                // list.get(0) and the like: what was put into the receiver
+                return m.getMethodSelect() instanceof MemberSelectTree s
+                       && legacyArray(new TreePath(new TreePath(at, s), s.getExpression()), depth + 1);
             }
             if ((t instanceof IdentifierTree || t instanceof MemberSelectTree)
                 && trees.getElement(at) instanceof VariableElement v) {

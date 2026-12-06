@@ -57,7 +57,7 @@ import static org.junit.jupiter.api.Assertions.*;
  * convergence against {@code dt = 2.5e-5} is asserted. The Layer 6 reading runs {@code dt = 1e-5}, where it
  * needs it.
  *
- * <p>Tests moved to {@link ListParseSubject}: 19; legacy-only: 9. The split is decided in code by
+ * <p>Tests moved to {@link ListParseSubject}: 20; legacy-only: 8. The split is decided in code by
  * {@link ListParseSplitTest} (RDR-094 Step 2).
  *
  * @author Hal Hildebrand
@@ -65,9 +65,9 @@ import static org.junit.jupiter.api.Assertions.*;
 @ExtendWith(ListParseSubject.WeightsUnchanged.class)
 class ListParseFigure13Test {
 
-    private static final int   N = 6;
-    private static final float DT = 5e-5f;
-    private static final int   STEPS_PER_STU = 20_000;
+    static final int   N = 6;
+    static final float DT = 5e-5f;
+    static final int   STEPS_PER_STU = 20_000;
     private static final float DT_Y = 1e-5f;
     private static final int   STEPS_PER_STU_Y = 100_000;
 
@@ -109,22 +109,24 @@ class ListParseFigure13Test {
     private static final Map<Impl, Runs> RUNS = new EnumMap<>(Impl.class);
     private static Run ff;
 
+    /** Every run of both implementations, before any test: no result depends on test order. */
     @BeforeAll
     static void run() {
         ff = feedforward();
+        for (Impl impl : Impl.values()) {
+            var py = P.withInputFromLayer6(true);
+            RUNS.put(impl, new Runs(simulate(impl.prefixes(N, ListParseParams.B, P), DT, STEPS_PER_STU),
+                                    simulate(impl.prefixes(N, ListParseParams.TABLE3_B, P), DT, STEPS_PER_STU),
+                                    simulate(impl.prefixes(N, ListParseParams.B, P), DT / 2, STEPS_PER_STU * 2),
+                                    simulate(impl.prefixes(N, ListParseParams.TABLE3_B, py), DT_Y, STEPS_PER_STU_Y),
+                                    simulate(impl.prefixes(N, ListParseParams.B, py), DT_Y, STEPS_PER_STU_Y),
+                                    simulate(impl.prefixes(N, ListParseParams.B, py), DT_Y / 2, STEPS_PER_STU_Y * 2)));
+        }
     }
 
-    /** The runs of one implementation, simulated on first use. */
+    /** The runs of one implementation, built in {@link #run()}. */
     static Runs runs(Impl impl) {
-        return RUNS.computeIfAbsent(impl, i -> {
-            var py = P.withInputFromLayer6(true);
-            return new Runs(simulate(i.prefixes(N, ListParseParams.B, P), DT, STEPS_PER_STU),
-                            simulate(i.prefixes(N, ListParseParams.TABLE3_B, P), DT, STEPS_PER_STU),
-                            simulate(i.prefixes(N, ListParseParams.B, P), DT / 2, STEPS_PER_STU * 2),
-                            simulate(i.prefixes(N, ListParseParams.TABLE3_B, py), DT_Y, STEPS_PER_STU_Y),
-                            simulate(i.prefixes(N, ListParseParams.B, py), DT_Y, STEPS_PER_STU_Y),
-                            simulate(i.prefixes(N, ListParseParams.B, py), DT_Y / 2, STEPS_PER_STU_Y * 2));
-        });
+        return RUNS.get(impl);
     }
 
     static float[] itemInput(int s, int stepsPerStu, float[] in) {
@@ -737,22 +739,23 @@ class ListParseFigure13Test {
 
     // ------------------------------------------------------------------ numerical evidence
 
-    @Test
+    @ParameterizedTest
+    @EnumSource(Impl.class)
     @DisplayName("dt = 5e-5 is converged (2.5e-5 agrees to 1% at the window ends and mid-window) and stable (max self-rate*dt < 1.5)")
-    void timeStepConvergedAndStable() {
-        var x07 = runs(Impl.LEGACY).x07();
-        var x02 = runs(Impl.LEGACY).x02();
-        var x07half = runs(Impl.LEGACY).x07half();
+    void timeStepConvergedAndStable(Impl impl) {
+        var x07 = runs(impl).x07();
+        var x02 = runs(impl).x02();
+        var x07half = runs(impl).x07half();
         double worst = converged(x07, x07half, false);
         double worstTime = timingDifference(x07, x07half);
-        System.out.println(String.format("Fig13 dt 5e-5: worst relative difference vs 2.5e-5 = %.2e, worst transfer-time"
+        System.out.println(String.format(impl + " Fig13 dt 5e-5: worst relative difference vs 2.5e-5 = %.2e, worst transfer-time"
                                          + " difference %.2f; max rate*dt = %.3f (b=.2: %.3f)", worst, worstTime,
                                          x07.maxRateDt(), x02.maxRateDt()));
         assertTrue(worst < 0.01, "worst relative difference " + worst);
         assertTrue(worstTime <= 0.02, "worst " + worstTime);
         assertTrue(x07.maxRateDt() < 1.5 && x02.maxRateDt() < 1.5 && x07half.maxRateDt() < 1.5);
         // the bound is not vacuous: at the figure's amplitude (1.38e-7) chunk 6's rate*dt would be 2.1 at 5e-5
-        var f = ListParseMaskingField.prefixes(N, ListParseMaskingField.Params.published());
+        var f = impl.prefixes(N, ListParseParams.B, P);
         assertEquals(1.8e4 * 5e-5, selfRateStep(f, N - 1, 0.9e-7, 5e-5), 0.1);
         assertTrue(selfRateStep(f, N - 1, 1.38e-7, 5e-5) > 2.0);
     }

@@ -49,7 +49,7 @@ public record ListParseParams(float itemDecay, float e, float surround, float b,
     public static final float SELF_EXCITATION = 0.001f; // eq 5 p. 097
     public static final float INHIBITION_GAIN = 2f; // eq 5 p. 097
     public static final float F1_HALF = 1e-6f; // eq 4 p. 096
-    public static final float INITIAL_WEIGHT = 0.001f; // eq 5 p. 098: A.5, initial W and M
+    public static final float INITIAL_WEIGHT = 0.001f; // eq 6 p. 098: W(0) = .001; M(0) = .001 under eq 8, same page
 
     /** The printed constants, b = .7, f1 on {@code [C]+}, self-inclusive masking, chunks read X, no top-down. */
     public static ListParseParams published() {

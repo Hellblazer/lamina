@@ -3,12 +3,26 @@ package com.hellblazer.lamina.dynamics;
 
 import com.hellblazer.lamina.cortical.listparse.ListParseParams;
 import com.hellblazer.lamina.dynamics.ListParseSubject.Impl;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
 
-/** Fixture for ListParseSplitTest: one test per rule, one that trips none, and two moved tests. */
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Function;
+
+import static com.hellblazer.lamina.dynamics.ListParseCircuit.prefixes;
+
+/**
+ * Fixture for ListParseSplitTest: one test per rule and per route a rule must see through, one that trips
+ * none, and moved tests that reach legacy by each route a reader could miss. No @ExtendWith on purpose.
+ */
 class ListParseSplitFixture {
+
+    static float[] shared = circuit().memory().y();
+    static ListParseCircuit setUp;
+    static final List<float[]> ROWS = new ArrayList<>();
 
     static ListParseCircuit circuit() {
         return ListParseCircuit.prefixes(2, 0.7f, ListParseMaskingField.Params.published());
@@ -58,5 +72,121 @@ class ListParseSplitFixture {
     @EnumSource(Impl.class)
     void movedClean(Impl impl) {
         impl.prefixes(2, 0.7f, ListParseParams.published()).step(new float[2], 0.1f);
+    }
+
+    @Test
+    void writesStateByArraycopy() {
+        System.arraycopy(new float[2], 0, circuit().memory().x(), 0, 2);
+    }
+
+    @Test
+    void writesStateByFill() {
+        java.util.Arrays.fill(circuit().field().c(), 0f);
+    }
+
+    @Test
+    void writesStateByIncrement() {
+        circuit().memory().y()[0]++;
+    }
+
+    @Test
+    void writesStateThroughAnElementStore() {
+        float[][] cache = new float[1][];
+        cache[0] = circuit().field().c();
+        cache[0][0] = 1f;
+    }
+
+    @Test
+    void writesStateThroughAList() {
+        var rows = new ArrayList<float[]>();
+        rows.add(circuit().memory().x());
+        rows.get(0)[0] = 1f;
+    }
+
+    @Test
+    void usesALegacyOnlyOption() {
+        var c = ListParseCircuit.prefixes(2, 0.7f, ListParseMaskingField.Params.published().withLearning(false));
+        c.step(new float[2], 0.1f);
+    }
+
+    @BeforeEach
+    void build() {
+        setUp = circuit();
+        ROWS.add(circuit().memory().x());
+    }
+
+    @ParameterizedTest
+    @EnumSource(Impl.class)
+    void movedReachesLegacyInALambda(Impl impl) {
+        Runnable r = () -> circuit().reset();
+        r.run();
+        impl.prefixes(2, 0.7f, ListParseParams.published());
+    }
+
+    @ParameterizedTest
+    @EnumSource(Impl.class)
+    void movedReachesLegacyByAMethodReference(Impl impl) {
+        Function<Integer, ListParseWorkingMemory> f = ListParseWorkingMemory::new;
+        impl.prefixes(2, 0.7f, ListParseParams.published());
+    }
+
+    @ParameterizedTest
+    @EnumSource(Impl.class)
+    void movedReadsAFieldInitializer(Impl impl) {
+        float v = shared[0] + impl.prefixes(2, 0.7f, ListParseParams.published()).x()[0];
+    }
+
+    @ParameterizedTest
+    @EnumSource(Impl.class)
+    void movedReadsAFieldSetInBeforeEach(Impl impl) {
+        setUp.reset();
+        impl.prefixes(2, 0.7f, ListParseParams.published());
+    }
+
+    @ParameterizedTest
+    @EnumSource(Impl.class)
+    void movedReadsAListFilledInBeforeEach(Impl impl) {
+        float v = ROWS.get(0)[0] + impl.prefixes(2, 0.7f, ListParseParams.published()).x()[0];
+    }
+
+    @ParameterizedTest
+    @EnumSource(Impl.class)
+    void movedReachesLegacyByStaticImport(Impl impl) {
+        prefixes(2, 0.7f, ListParseMaskingField.Params.published());
+        impl.prefixes(2, 0.7f, ListParseParams.published());
+    }
+
+    @ParameterizedTest
+    @EnumSource(Impl.class)
+    void movedCallsTheLegacyOverload(Impl impl) {
+        overload("legacy");
+        impl.prefixes(2, 0.7f, ListParseParams.published());
+    }
+
+    @ParameterizedTest
+    @EnumSource(Impl.class)
+    void movedCallsTheCleanOverload(Impl impl) {
+        overload(impl);
+    }
+
+    private static void overload(String s) {
+        circuit().reset();
+    }
+
+    private static void overload(Impl impl) {
+        impl.prefixes(2, 0.7f, ListParseParams.published()).reset();
+    }
+
+    @ParameterizedTest
+    @EnumSource(Impl.class)
+    void movedIgnoresItsImpl(Impl impl) {
+        Impl.KIT.prefixes(2, 0.7f, ListParseParams.published()).reset();
+    }
+
+    @ParameterizedTest
+    @EnumSource(Impl.class)
+    void movedCallsAnUnparsedProjectClass(Impl impl) {
+        impl.prefixes(2, 0.7f, ListParseParams.published());
+        ListParseFigure13Test.feedforward();
     }
 }

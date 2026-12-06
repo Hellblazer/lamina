@@ -25,7 +25,12 @@ import com.hellblazer.lamina.dynamics.fidelity.OdeFidelityChecker.Reference;
 final class ListParseEquations implements Reference {
 
     /** Wrong readings, each a single term, used to show the check is not vacuous. */
-    enum Mutation { NONE, X_SURROUND_INCLUDES_SELF, Y_WITHOUT_TOP_DOWN, C_SELF_WITHOUT_J, C_MASKING_FLOOR_ZERO }
+    enum Mutation {
+        NONE, X_SURROUND_INCLUDES_SELF, X_FEEDBACK_UNRECTIFIED, Y_WITHOUT_TOP_DOWN, Y_FEEDFORWARD_UNRECTIFIED,
+        C_SELF_WITHOUT_J, C_MASKING_FLOOR_ZERO, C_BOTTOM_UP_UNRECTIFIED
+    }
+
+    private double yPlus(double y) { return mutation == Mutation.X_FEEDBACK_UNRECTIFIED ? y : Math.max(y, 0.0); }
 
     private final ListParseDescription d;
     private final Mutation mutation;
@@ -56,10 +61,10 @@ final class ListParseEquations implements Reference {
         for (int j = 0; j < nc; j++) f[j] = f1(s[2 * n + j]);
         // eq 2
         double total = 0;
-        for (int k = 0; k < n; k++) total += in[k] + p.e() * Math.max(s[n + k], 0.0);
+        for (int k = 0; k < n; k++) total += in[k] + p.e() * yPlus(s[n + k]);
         for (int i = 0; i < n; i++) {
             double x = s[i];
-            double own = in[i] + p.e() * Math.max(s[n + i], 0.0);
+            double own = in[i] + p.e() * yPlus(s[n + i]);
             double others = mutation == Mutation.X_SURROUND_INCLUDES_SELF ? total : total - own;
             out[i] = -p.itemDecay() * x + (1 - x) * own - p.surround() * x * others;
         }
@@ -70,7 +75,8 @@ final class ListParseEquations implements Reference {
             if (p.topDown() && mutation != Mutation.Y_WITHOUT_TOP_DOWN) {
                 for (int j = 0; j < nc; j++) td += f[j] * m[j * n + i];
             }
-            out[n + i] = -p.itemDecay() * y + (1 - y) * (in[i] + p.b() * Math.max(s[i], 0.0) + td);
+            double x = mutation == Mutation.Y_FEEDFORWARD_UNRECTIFIED ? s[i] : Math.max(s[i], 0.0);
+            out[n + i] = -p.itemDecay() * y + (1 - y) * (in[i] + p.b() * x + td);
         }
         // eq 5
         int src = p.inputFromLayer6() ? n : 0;
@@ -78,7 +84,10 @@ final class ListParseEquations implements Reference {
             double c = s[2 * n + j];
             int J = ch[j].length;
             double bu = 0;
-            for (int i : ch[j]) bu += Math.max(s[src + i], 0.0) * w[i * nc + j];
+            for (int i : ch[j]) {
+                double a = mutation == Mutation.C_BOTTOM_UP_UNRECTIFIED ? s[src + i] : Math.max(s[src + i], 0.0);
+                bu += a * w[i * nc + j];
+            }
             double self = mutation == Mutation.C_SELF_WITHOUT_J ? p.selfExcitation() * f[j]
                                                                 : p.selfExcitation() * J * f[j];
             double exc = p.excitationGain() / (p.normalizer() + J) * bu + self;

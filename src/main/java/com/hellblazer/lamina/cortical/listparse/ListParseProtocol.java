@@ -40,7 +40,7 @@ public record ListParseProtocol(int[] list, float amplitude, int duration, int i
     /** The step size, {@code 1 / stepsPerUnit}. */
     public float dt() { return 1f / stepsPerUnit; }
 
-    /** Steps from the first onset to the last pulse's end plus one inter-onset interval. */
+    /** Steps from the first onset to one inter-onset interval after the last onset. */
     public long steps() { return (long) list.length * ioi * stepsPerUnit; }
 
     /** Write member b's input at step s into a buffer laid out {@code [item][batch]} over {@code items} items. */

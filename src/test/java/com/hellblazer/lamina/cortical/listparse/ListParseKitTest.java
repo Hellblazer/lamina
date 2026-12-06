@@ -42,8 +42,10 @@ class ListParseKitTest {
     }
 
     /**
-     * X and Y in [.05, .9]; each chunk in one regime: active [.02, .6], the f1 transition [1e-8, 1e-5], 0, or
-     * negative [-.3, -.01]; input either silent or one item at .1. The activity slots are the X cells.
+     * X and Y each in [.05, .9], or (one cell in four) negative in [-.3, -.01] so the rectifiers on e[Y]+,
+     * b[X]+ and the bottom-up [X]+ are read; each chunk in one regime: active [.02, .6], the f1 transition
+     * [1e-8, 1e-5], 0, or negative [-.3, -.01]; input either silent or one item at .1. The activity slots are
+     * the X cells (the mandate reads their magnitudes).
      */
     static List<Sample> samples(ListParseDescription d, long seed, int count) {
         Random r = new Random(seed);
@@ -53,7 +55,9 @@ class ListParseKitTest {
         List<Sample> out = new ArrayList<>();
         for (int k = 0; k < count; k++) {
             float[] s = new float[2 * n + nc];
-            for (int i = 0; i < 2 * n; i++) s[i] = 0.05f + 0.85f * r.nextFloat();
+            for (int i = 0; i < 2 * n; i++) {
+                s[i] = r.nextInt(4) == 0 ? -(0.01f + 0.29f * r.nextFloat()) : 0.05f + 0.85f * r.nextFloat();
+            }
             for (int j = 0; j < nc; j++) {
                 switch (r.nextInt(4)) {
                     case 0 -> s[2 * n + j] = 0.02f + 0.58f * r.nextFloat();
@@ -64,6 +68,10 @@ class ListParseKitTest {
             }
             float[] in = new float[n];
             if (r.nextBoolean()) in[r.nextInt(n)] = 0.1f;
+            if (!OdeFidelityChecker.coupled(s, slots)) {
+                k--; // redraw: too few items for the mandate's coupling floor (the 3-item field)
+                continue;
+            }
             out.add(new Sample("s" + k, s, in, slots));
         }
         return out;
@@ -89,6 +97,31 @@ class ListParseKitTest {
         assertEquals(variants().size() * 60 * (2 * 5 + CHUNKS.length), examined);
     }
 
+    /**
+     * One chunk over every item: the masking sum then holds only k = j, so with self-inhibition off the
+     * term is absent (the kit builds no masking record) and with it on the chunk inhibits itself.
+     */
+    @Test
+    void a0SingleChunk() {
+        int[][] one = {{0, 1, 2}};
+        ListParseParams p = ListParseParams.published();
+        int examined = 0;
+        for (ListParseParams v : List.of(p, p.withSelfInhibition(false), p.withTopDown(true),
+                                         p.withSelfInhibition(false).withTopDown(true))) {
+            ListParseDescription d = seeded(3, one, v, 31L);
+            var report = OdeFidelityChecker.check(subject(new ListParseKitCircuit(d, 1)), new ListParseEquations(d),
+                                                  samples(d, 32L, 60), DT);
+            assertTrue(report.passed(), v + "\n" + report.summary());
+            examined += report.components();
+        }
+        assertEquals(4 * 60 * (2 * 3 + 1), examined);
+        // the self term is read: dropping its floor fails when self-inhibition is on
+        ListParseDescription d = seeded(3, one, p, 31L);
+        assertFalse(OdeFidelityChecker.check(subject(new ListParseKitCircuit(d, 1)),
+                                             new ListParseEquations(d, ListParseEquations.Mutation.C_MASKING_FLOOR_ZERO),
+                                             samples(d, 32L, 60), DT).passed());
+    }
+
     /** The prefix field of Figure 13 at the A.5 initial weights, with the top-down term on. */
     @Test
     void a0PrefixFieldAtInitialWeights() {
@@ -104,10 +137,14 @@ class ListParseKitTest {
         ListParseDescription d = seeded(5, CHUNKS, ListParseParams.published().withTopDown(true), 94L);
         int n = 5;
         record Case(ListParseEquations.Mutation m, int from, int to) {}
+        int all = 2 * n + CHUNKS.length;
         for (Case c : List.of(new Case(ListParseEquations.Mutation.X_SURROUND_INCLUDES_SELF, 0, n),
+                              new Case(ListParseEquations.Mutation.X_FEEDBACK_UNRECTIFIED, 0, n),
                               new Case(ListParseEquations.Mutation.Y_WITHOUT_TOP_DOWN, n, 2 * n),
-                              new Case(ListParseEquations.Mutation.C_SELF_WITHOUT_J, 2 * n, 2 * n + CHUNKS.length),
-                              new Case(ListParseEquations.Mutation.C_MASKING_FLOOR_ZERO, 2 * n, 2 * n + CHUNKS.length))) {
+                              new Case(ListParseEquations.Mutation.Y_FEEDFORWARD_UNRECTIFIED, n, 2 * n),
+                              new Case(ListParseEquations.Mutation.C_SELF_WITHOUT_J, 2 * n, all),
+                              new Case(ListParseEquations.Mutation.C_MASKING_FLOOR_ZERO, 2 * n, all),
+                              new Case(ListParseEquations.Mutation.C_BOTTOM_UP_UNRECTIFIED, 2 * n, all))) {
             var report = OdeFidelityChecker.check(subject(new ListParseKitCircuit(d, 1)),
                                                   new ListParseEquations(d, c.m()), samples(d, 2026_12_06L, 60), DT);
             assertFalse(report.passed(), c.m() + " passed");
@@ -148,10 +185,15 @@ class ListParseKitTest {
         assertEquals(800, examined);
     }
 
-    /** Three members at different pulse phases: member m sees its list shifted by m time units. */
+    /** Three members at different pulse phases (member m sees its list shifted by m time units), per variant. */
     @Test
     void batchMembersAreBitIdenticalToSingleRunsAtEveryStep() {
-        ListParseDescription d = seeded(5, CHUNKS, ListParseParams.published().withTopDown(true), 7L);
+        for (ListParseParams p : variants()) {
+            batchBitIdentity(seeded(5, CHUNKS, p, 7L));
+        }
+    }
+
+    private static void batchBitIdentity(ListParseDescription d) {
         int M = 3, spu = 1000;
         ListParseProtocol[] protos = {new ListParseProtocol(new int[] {0, 1, 2, 3, 4}, 0.1f, 1, 5, spu),
                                       new ListParseProtocol(new int[] {3, 1, 4}, 0.1f, 2, 3, spu),
@@ -175,13 +217,15 @@ class ListParseKitTest {
             for (int m = 0; m < M; m++) {
                 batched.read(m, a);
                 singles[m].read(0, b);
-                if (!java.util.Arrays.equals(a, b)) assertArrayEquals(b, a, 0f, "member " + m + " step " + s);
+                if (!java.util.Arrays.equals(a, b)) {
+                    assertArrayEquals(b, a, 0f, d.params() + " member " + m + " step " + s);
+                }
             }
             batched.read(0, a);
             batched.read(1, b);
             differ |= !java.util.Arrays.equals(a, b);
         }
-        assertTrue(differ, "members never differed: the test would not see a cross-member read");
+        assertTrue(differ, d.params() + ": members never differed, so the test would not see a cross-member read");
         for (int m = 0; m < M; m++) {
             for (int j = 0; j < CHUNKS.length; j++) {
                 assertTrue(Float.isFinite(batched.c(j, m)), "member " + m + " chunk " + j);
@@ -190,9 +234,67 @@ class ListParseKitTest {
         }
     }
 
+    /** The kit sums every nonzero W entry, eq 5 only a chunk's members: a weight off the members is refused. */
+    @Test
+    void descriptionRefusesOffMemberWeightsAndNonFiniteValues() {
+        ListParseParams p = ListParseParams.published();
+        int[][] ch = {{0, 1}, {2}};
+        float[] w = new float[3 * 2], m = new float[2 * 3];
+        w[0] = w[2] = w[5] = 0.5f; // W[0][0], W[1][0], W[2][1]: members only
+        new ListParseDescription(3, ch, w, m, p);
+        float[] off = w.clone();
+        off[4] = 0.5f; // W[2][0]: item 2 is not a member of chunk 0
+        var e = org.junit.jupiter.api.Assertions.assertThrows(IllegalArgumentException.class,
+                                                               () -> new ListParseDescription(3, ch, off, m, p));
+        assertTrue(e.getMessage().contains("W[2][0]"), e.getMessage());
+        float[] nan = w.clone();
+        nan[0] = Float.NaN;
+        org.junit.jupiter.api.Assertions.assertThrows(IllegalArgumentException.class,
+                                                      () -> new ListParseDescription(3, ch, nan, m, p));
+        float[] mInf = m.clone();
+        mInf[3] = Float.POSITIVE_INFINITY;
+        org.junit.jupiter.api.Assertions.assertThrows(IllegalArgumentException.class,
+                                                      () -> new ListParseDescription(3, ch, w, mInf, p));
+    }
+
+    /** Pulse edges land on steps: item k is on for exactly duration * stepsPerUnit steps from k * ioi. */
+    @Test
+    void protocolPulseEdges() {
+        int spu = 10;
+        ListParseProtocol p = new ListParseProtocol(new int[] {2, 0, 1}, 0.1f, 1, 5, spu);
+        assertEquals(3L * 5 * spu, p.steps());
+        float[] in = new float[3];
+        int[] on = new int[3];
+        for (long s = 0; s < p.steps() + 2L * spu; s++) {
+            p.write(s, in, 3, 0, 1);
+            int lit = 0;
+            for (int i = 0; i < 3; i++) {
+                if (in[i] != 0f) {
+                    assertEquals(0.1f, in[i]);
+                    on[i]++;
+                    lit++;
+                }
+            }
+            long k = s / (5L * spu), r = s % (5L * spu);
+            int expected = k < 3 && r < spu ? 1 : 0;
+            assertEquals(expected, lit, "step " + s);
+            if (lit == 1) assertTrue(in[new int[] {2, 0, 1}[(int) k]] != 0f, "step " + s);
+        }
+        assertArrayEquals(new int[] {spu, spu, spu}, on);
+    }
+
+    /** Escape for the positive control's allocation, so it cannot be elided. */
+    static float[] sink;
+
     @Test
     void stepDoesNotAllocate() {
         var mx = (com.sun.management.ThreadMXBean) ManagementFactory.getThreadMXBean();
+        assertTrue(mx.isThreadAllocatedMemorySupported() && mx.isThreadAllocatedMemoryEnabled(),
+                   "per-thread allocation counter unavailable: a zero would mean nothing");
+        long t0 = mx.getThreadAllocatedBytes(Thread.currentThread().threadId());
+        sink = new float[1024];
+        long control = mx.getThreadAllocatedBytes(Thread.currentThread().threadId()) - t0;
+        assertTrue(control >= 4096, "the counter missed a 4 KB allocation: " + control);
         ListParseDescription d = seeded(5, CHUNKS, ListParseParams.published().withTopDown(true), 7L);
         ListParseProtocol p = ListParseProtocol.serial(0, 1, 2, 3, 4).withStepsPerUnit(1000);
         int M = 3, steps = 20_000;
@@ -202,20 +304,27 @@ class ListParseKitTest {
         ListParseKitCircuit c = new ListParseKitCircuit(d, M);
         long tid = Thread.currentThread().threadId();
         long before = mx.getThreadAllocatedBytes(tid);
-        drive(c, rows, steps, p.dt());
+        float top = drive(c, rows, steps, p.dt());
         long bytes = mx.getThreadAllocatedBytes(tid) - before;
         assertEquals(0L, bytes, "bytes allocated by " + steps + " steps");
         for (int b = 0; b < M; b++) {
             assertTrue(c.x(0, b) > 0f && c.y(0, b) > 0f, "items driven in member " + b);
-            assertTrue(c.c(0, b) != 0f, "chunk 0 moved in member " + b);
         }
+        // the measured steps ran the f1 sigmoid above its half point, not only the near-zero branch
+        assertTrue(top > 10 * ListParseParams.F1_HALF, "largest chunk over the run " + top);
     }
 
-    private static void drive(ListParseKitCircuit c, float[][] rows, int steps, float dt) {
+    /** Steps the circuit through the rows; returns the largest chunk activity seen (primitive reads only). */
+    private static float drive(ListParseKitCircuit c, float[][] rows, int steps, float dt) {
         float[] in = c.input();
+        float top = Float.NEGATIVE_INFINITY;
         for (int s = 0; s < steps; s++) {
             System.arraycopy(rows[s / 100], 0, in, 0, in.length);
             c.step(dt);
+            for (int b = 0; b < c.batch(); b++) {
+                for (int j = 0; j < c.chunks(); j++) top = Math.max(top, c.c(j, b));
+            }
         }
+        return top;
     }
 }
