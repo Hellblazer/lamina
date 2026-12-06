@@ -2,7 +2,8 @@
 title: "LIST PARSE on the laminar kit, and list-chunk selectivity at scale"
 id: RDR-094
 type: Architecture
-status: accepted
+status: closed
+closed_date: 2026-12-06
 priority: high
 author: Hal Hildebrand
 reviewed-by: self
@@ -45,11 +46,13 @@ population dynamics (eqs 2, 3 and 5) run on the kit, with the `ListParse*` tests
 moves passing unchanged against it, the claim that one canonical laminar circuit serves both papers is
 untested in this code. The learning laws (eqs 6 and 8) and the tests that depend on them belong to the
 learning RDR (ART-q1c2.6, kit record K4). As built, Step 2 moved 21 tests; 12 run on both circuits and test
-the kit's agreement with the legacy classes, not fidelity to the paper's figures (the other 9 are Figure 13
-cases disabled on both, discovery 17). Gap 1 is closed at the level of the equations, not for every test
-that learning does not touch. Of the 62 that stay legacy-only, 26 touch no weight; moving them is
-ART-q1c2.7. The other 36 read or move W or M and wait on the learning RDR, so the legacy classes, the kit
-circuit and a second copy of the constants (`ListParseParams`) all stay until ART-q1c2.6.
+the kit's agreement with the legacy classes; two of them also assert Figure 13's transfer times, and none
+reaches the figure's magnitudes (the other 9 are Figure 13 cases disabled on both, discovery 17). Gap 1 is
+closed at the level of the equations, not for every test that learning does not touch. Of the 62 that stay
+legacy-only, 24 touch no weight; moving them is ART-q1c2.7. The other 38 read, move or integrate W or M:
+most need the learning laws, and a few read W only to compute eq 5 by hand and need a wider kit surface.
+The legacy classes and a second copy of the constants (`ListParseParams`) stay beside the kit circuit
+until ART-q1c2.6.
 
 #### Gap 2: Longer chunks steal short lists, and nothing selects by order
 
@@ -87,7 +90,7 @@ list chunk.
 | dyad RDR-095 (LAMINART on the laminar kit, accepted) | Adjacent | The second circuit on the same kit, designed in parallel. Every kit change either needs is a T2 record (`dyad_rdr/kit-K<n>-*`) reviewed by the other; shared changes are built once, by whichever implementation reaches them first. Scope table below. |
 | ART RDR-084 (LIST PARSE consolidation) | Origin | Wrote `GatedItemWorkingMemory` and `MaskingField` (KG14 eqs 2-3, 6-10, 12) with E, F, L, H left at placeholder 1 and the feedforward sum read over a chunk's own items. Measure 5 replaces both choices for the selectivity field; the classes stay as oracles until ART-q1c2.6. |
 | ART RDR-089 (generative-loop kernel, accepted) | Adjacent | A third LIST PARSE implementation, in ART. Its chair ruling (its line 334) keeps conserved-site chunk input from X in `KERNEL`, replacing LP08's 20/(10+J) (its lines 263-264, 283, 330-331), pending its Step 3 paired run (its lines 339-340). Measure 1 (discovery 7) tests the same family of normalization at LP08's magnitudes, at uniform W; this RDR ports LP08's printed 20/(10+J) and does not adopt RDR-089's kernel. |
-| ART RDR-031 (ODE fidelity) | Precedent | Solver tests drive the production class; the step matches the cited ODE term by term; each test asserts a quantitative match to a paper figure or an analytical equilibrium. The first two clauses are adopted. The figure clause is not met by either port, because neither printed model reproduces its own figure (discoveries 12 and 17); the quantitative gates are A0 against a double-precision re-implementation of the printed equations, agreement with the legacy classes, and agreement with the probe. |
+| ART RDR-031 (ODE fidelity) | Precedent | Solver tests drive the production class; the step matches the cited ODE term by term; each test asserts a quantitative match to a paper figure or an analytical equilibrium. The first two clauses are adopted. The figure clause is met in part: two moved LIST PARSE tests assert Figure 13's transfer times, and KG14's working memory matches Fig 6A, but neither printed model reproduces its own figure's chunk magnitudes (discoveries 12 and 17), and no analytical equilibrium is asserted; the other quantitative gates are A0 against a double-precision re-implementation of the printed equations, agreement with the legacy classes, and agreement with the probe. |
 
 | Concern | RDR-094 | RDR-095 |
 | --- | --- | --- |
@@ -280,10 +283,12 @@ Sources read:
     041de99); after them every `MaskingBenchmark` row is within error, except the per-cell path at B > 1
     (about 6%), which cARTWORD does not take. Output is bit-identical at every Step 1 commit. Record:
     T2 `094-s1-kit-costs`.
-17. LIST PARSE's printed eq 5 reproduces the order of LP08's Fig 13 winners but not their magnitudes
+17. LIST PARSE's printed eq 5 reproduces the order and transfer times of LP08's Fig 13 winners but not
+    their magnitudes, shape or sign
     (Verified, Phase 1 Step 2, ART-q1c2.1.3). The `ListParseFigure13Test` cases disabled for this reason
     (nine of them moved tests, disabled on the legacy circuit and the kit alike) cover winner magnitude and
-    ramp, chunk 6's transfer and its going negative in windows 1 to 5, priming magnitude (primed chunks 5 to
+    ramp, chunk 6's transfer and its going negative in windows 1 to 5, chunk 5 in window 4, priming
+    magnitude (primed chunks 5 to
     25% low), the winner-to-primed ratio (1.47 to 2.17 against the figure's 1.61 to 2.90), and the same
     gaps under the layer 6 reading at b = .2. The kit
     therefore runs LIST PARSE's printed equations faithfully, and those equations miss the paper's figure;
@@ -539,7 +544,7 @@ follow-on sweeps.
   permutations of one r, and the A0 fidelity check of eq 6 term by term.
 - A kit change that is not bit-identical shows as a failed cARTWORD gate (`CartwordBitIdentityTest` pins
   digests). The kg14 and listparse circuits have no digest. The default suite runs their A0 checks and the
-  64-chunk gate; the 205-chunk gate, the hold-out and the oracle comparisons are tagged slow, which the
+  64-chunk gate; the 205-chunk gate, the hold-out, the time-step rule and the oracle comparisons at 205 and 3,609 chunks are tagged slow, which the
   default build and CI exclude, so a kit change can break them with CI green until someone runs the slow
   tests through `lab-remote`. ART-q1c2.2.13, the regression bead for RDR-095's kit changes, carries that
   run.
@@ -607,10 +612,12 @@ implementations, so none failed on the kit by rounding; 9 are Figure 13 gaps dis
 on the legacy circuit alone. `timeStepConvergedAndStable` is among the 12: the kit's Figure 13 runs are held
 to the same convergence and stability bars as the legacy runs. The split test checks these counts against
 the classes and fails if the total moved is zero; a change that lowers a class's moved count edits this
-table first. A test can trip several rules; counted by the first it trips in the order W or M read, recall call,
-state write, outside the surface, the 62 legacy-only tests are 35 that read W or M, 11 that call the
-recall or motor memory classes, 9 that write legacy state, 6 that reach only outside the surface, and 1
-kept by the harness. The 26 that touch no weight are ART-q1c2.7; `ListParseSplitTest` asserts the per-class
+table first. A test can trip several rules; counted by the first it trips in the order W or M read, state write,
+recall call, outside the surface (the counts are the same in either order of the middle two), the 62
+legacy-only tests are 35 that read W or M, 9 that write legacy state, 11 that call the recall or motor
+memory classes, 6 that reach only outside the surface, and 1 kept by the harness. Two of the 6,
+`ListParseMaskingFieldSolverTest#a0_odeFidelity` and `#a0_options`, integrate learning-on state with W and
+M in it, so 24 touch no weight; they are ART-q1c2.7; `ListParseSplitTest` asserts the per-class
 counts, not these totals, so that bead recomputes them first.
 
 | Class | Moved | Legacy-only |
@@ -791,3 +798,4 @@ not copied here: they live in the T2 gate records, which keeps the design sectio
 - 2026-12-06: Step 3 hold-out disposition amended (ART-q1c2.1.4): a difference that is a symmetric tie between the kit's chunk and the Euler rerun's chunk (same size, equal weights on every presented item, equal c at the crossing step) passes as explained; three trials pass this way. Decided after the S3 test review (critique `ART/critique-77a189acc9839e29a736882ccad17d8458b87f09-ART-q1c2.1.4-2026-12-06-r1`).
 - 2026-12-06: Close critique findings fixed in the text (critique `dyad_rdr/094-close-critique-2026-12-06-r1`): Gap 1 states what the moved tests cover and the 26 weight-free legacy-only tests (ART-q1c2.7); Gap 2 and discovery 13 state that 205 chunks is in sample and the hold-out missed its 80 of 80 bar; discovery 16 records the Step 1 cost; the rate-gate scenario is deferred to ART-q1c2.2.6; the hold-out gates agreement only; checklist boxes ticked.
 - 2026-12-06: Close critique round 2 findings fixed in the text (`dyad_rdr/094-close-critique-2026-12-06-r2`): Gap 1 no longer says deletion of the legacy classes stops waiting on the learning RDR; the RDR-031 row states the figure clause is not met; discovery 17 records the Fig 13 gaps; Failure Modes states the slow gates are outside CI and names ART-q1c2.2.13 for the run; the by-reason counts give their order.
+- 2026-12-06: Fix-check residuals corrected: 24 weight-free legacy-only tests, not 26 (two integrate learning-on state); the RDR-031 figure clause is met in part; discovery 17 names shape, sign and chunk 5; Failure Modes names which oracle comparisons are slow; rule order matches the split test.

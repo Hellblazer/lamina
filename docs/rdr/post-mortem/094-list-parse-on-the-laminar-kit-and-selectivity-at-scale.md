@@ -1,0 +1,116 @@
+# Post-Mortem: RDR-094 LIST PARSE on the laminar kit, and list-chunk selectivity at scale
+
+> Prose: see REGISTER.md in the parent directory. The reader is the next person
+> about to make the same mistake: what we expected, what happened, what to
+> check first next time.
+
+## RDR Summary
+
+RDR-093 built a laminar kit and proved it on one paper. RDR-094 asked three things of it: run LIST PARSE's
+population dynamics on the same kernels (Gap 1), carry a masking field whose winner is the chunk for the
+stored list, item set and order, when there are hundreds of chunks (Gap 2), and measure what a whole step
+costs at those sizes (Gap 3). Research found that no published field selects exactly over 205 to 3,609
+chunks as printed, so the design carried a KG14-shaped field with four calibrated gains.
+
+## Implementation Status
+
+Implemented, with the scope the RDR states. Gap 1 is closed at the level of the equations: LIST PARSE eqs
+2, 3 and 5 run on the kit, and 12 live tests agree with the legacy classes. Gap 2 is closed at 205 chunks
+in sample only; out-of-sample evidence is the study `lamina-8jf`. Gap 3 is measured: a kit step is 2.5 to
+3.3 times a hand-fused step, and one hold-out pass takes 20.9 s.
+
+---
+
+## Implementation vs. Plan
+
+### What Was Implemented as Planned
+
+- Kit changes K1, K5 and K51, bit-identical for cARTWORD at every commit (Step 1).
+- `cortical.listparse` with A0 fidelity of eqs 2, 3 and 5 on the production class (Step 2).
+- `cortical.kg14`: the time-step rule chose 2^-8; 320 of 320 exact at 64 chunks and 1025 of 1025 at 205,
+  each equal to the probe; the hold-out at the probe's 71 of 80 (Step 3).
+- A hand-fused oracle, JMH at 205 and 3,609 chunks, the role-kernel step at the hold-out sizes, and the
+  pass cost written on `lamina-8jf` with the P2 rule (Step 4).
+
+### What Diverged from the Plan
+
+- **Kit change cost**: the plan expected bit-identical kit changes and recorded cost. K1's per-cell
+  coefficient first cost the factored masking pass 22 to 31%, and its per-cell path 18 to 22%. Both were
+  fixed (ebbf0f1, 041de99); the cARTWORD step still pays 3.6 to 7.4% against noise of about 5%. The RDR
+  recorded the cost only at close (discovery 16).
+- **Test split**: the plan said tests "split by one rule, applied in code". The rule became a
+  javac-attributed classifier with a weight harness, and the surface it checks against was drawn by the
+  RDR. 21 tests moved, 12 run live, 62 stay legacy-only; 24 of those touch no weight (ART-q1c2.7).
+- **Hold-out disposition**: the plan said a difference is either the integration method or a defect.
+  Three trials were neither: two chunks with identical trajectories, where FP32 rounding picks the winner.
+  The rule gained a symmetric-tie case after implementation.
+- **Readout and description**: the readout's tie rule (lowest index) and the description's validation
+  (sets, orders, finite W, zero off-set weights) were added in code review, not designed.
+- **Oracle and bounds**: one oracle could not separate fusion from algebra, so it has two feedforward
+  forms. The declared free-running bound (1e-5) failed on drift accumulated over runs, and the complement
+  bound (1e-8) failed at 1 ulp. The criterion became one step from the kit's state (1e-6, or 2 ulps), with
+  the free-running runs held to equal winners and crossing step within one.
+- **Close**: two close critiques found claims stronger than the evidence: 205 chunks read as closed
+  though it is in sample, the hold-out's missed 80 of 80 bar was unstated, the RDR-031 figure clause was
+  called adopted though neither printed model reproduces its own figure, and the slow 205-chunk gate is
+  outside CI. The RDR text was corrected before close.
+
+### Existing Infrastructure Reused Instead of New Code
+
+- The kit's `FactoredMasking`, `WeightedSum`, `Hill` and `GateSet` carried both circuits with no new term
+  kind, as discovery 11 and research 1 predicted.
+
+### What Was Added Beyond the Plan
+
+- `ListParseSplitTest`'s classifier and the W and M harness.
+- `Kg14PassSteps`, which turns the benchmark's JSON into the pass cost.
+- The symmetric-tie disposition and the readout tie rule.
+
+### What Was Planned but Not Implemented
+
+- The Test Plan's rate-gate scenario for RDR-095's equilibrium solves: deferred to ART-q1c2.2.6, because
+  K55 and K57 belong to RDR-095.
+- Moving the 24 weight-free legacy-only tests: ART-q1c2.7.
+
+---
+
+## Drift Classification
+
+| Category | Count | Examples | Preventable? |
+| --- | --- | --- | --- |
+| **Unvalidated assumption** | 2 | hold-out differences assumed to be integrator or defect; free-running bound declared before the one-step difference was measured | Yes — spike |
+| **Framework API detail** | 0 | | |
+| **Missing failure mode** | 2 | K1's per-cell fill cost in the masking pass; symmetric ties decided by rounding | Yes — spike (JMH caught the first) |
+| **Missing Day 2 operation** | 1 | slow 205-chunk and hold-out gates outside CI, no digest for the new circuits | Yes — source search |
+| **Deferred critical constraint** | 1 | out-of-sample selectivity left to `lamina-8jf` | No |
+| **Over-specified code** | 0 | | |
+| **Under-specified architecture** | 1 | readout tie rule and description validation | Yes — review of the design |
+| **Scope underestimation** | 1 | the test split became a classifier | No |
+| **Internal contradiction** | 2 | Gap 2 "closed" against a missed hold-out bar; RDR-031 "adopted unchanged" against discovery 12 | Yes — reading the RDR against its own records |
+| **Missing cross-cutting concern** | 0 | | |
+
+---
+
+## RDR Quality Assessment
+
+### What the RDR Got Right
+
+- Measuring the published fields before choosing one. Discoveries 7, 10 and 12 each killed a candidate
+  with a measurement, and the chosen field came from a pre-declared calibration rule.
+- Hard gates with exact counts at 64 and 205 chunks, and a hold-out compared pick by pick against the
+  probe, with every difference explained or failing.
+- Stating the pass cost as the unit of the next study and the rule that orders P2 against it.
+
+### What the RDR Missed
+
+- Which results are in sample. The 64- and 205-chunk gates rerun the sizes and weight draws the gains were
+  fitted on; the RDR knew this (Risks) but its Gap 2 text read as closed.
+- Who runs the slow gates after the RDR closes.
+- That agreement with legacy code and A0 against printed equations do not meet a figure-fidelity rule
+  when the printed model misses its figure.
+
+### What to Check First Next Time
+
+- For every gate, say whether its data was used to choose the design.
+- For every slow gate, name the run that protects it once the work merges.
+- Measure the one-step difference before declaring a free-running equivalence bound.
