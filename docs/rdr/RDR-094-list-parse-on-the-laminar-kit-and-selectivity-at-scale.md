@@ -228,6 +228,16 @@ Sources read:
     field size (4 of 20 at 3,609 chunks). The pre-declared rule (centroid of the largest connected
     feasible region) chose E = 1, F = 10, H = 562.341 and L = 17.7828 (the log10 centroid of that region, as decimals
     the probe ran): the chosen point the design uses.
+14. The selective field on the kit picks what the probe picks (Verified, Phase 1 Step 3, ART-q1c2.1.4). In
+    FP32 explicit Euler at the chosen gains, the time-step rule chose dt = 2^-8: every pick at 64 and 205
+    chunks is unchanged at 2^-9, and the largest chunk self-derivative times dt over every run is .049. At
+    64 chunks 320 of 320 lists select their exact chunk, and at 205 chunks 1025 of 1025, each equal to the
+    probe's pick, with crossing times within .015 of the probe's. On the hold-out the kit gets the probe's
+    71 of 80 right-size picks. Nine picks differ from the probe's; six equal the Euler rerun's pick and
+    three are symmetric ties (6 items seed 0 [0, 1]; 8 items seed 0 [0, 1]; 9 items seed 4 [0]) where the
+    two chunks' c are identical in FP32. Every difference passes the Step 3 rule and none is a right-size
+    pick lost. Tests: `Kg14KitTest`, `Kg14SelectivityTest`; the run's report is
+    `target/kg14-selectivity.txt`.
 
 ### Critical Assumptions
 
@@ -560,8 +570,17 @@ prefixes, seeds 0-4, 80 trials): each pick compared to the probe's as (item set,
 that differs is rerun with the probe's equations integrated by explicit Euler in double precision at the
 kit's step and with the kit's readout, a mode added to `kg14.py` in this step. If the rerun gives the kit's
 pick, the difference is the integration method: the trial passes and is reported. If it gives the probe's
-pick or a third chunk, the difference is FP32 or a defect, and the gate fails until it is explained. The
-right-size count is reported against the probe's 71 of 80, with every passed difference named.
+pick or a third chunk, the difference is FP32 or a defect, and the gate fails until it is explained, with
+one explained case that passes: a symmetric tie. The list's items are the lowest labels and every item set
+carries all |J|! permutations of r, so relabelling the unpresented items maps the field onto itself, chunks
+onto chunks, each item's weight kept. Two chunks of one size that hold the same presented items with the same
+weight on each differ only in unpresented items, start from the same rest state, and follow the same
+trajectory; which of them the argmax takes is decided by rounding, in either integrator. A difference passes
+as a symmetric tie when the kit's chunk and the rerun's chunk are such a pair (same size, equal W on every
+presented item) and the kit's c of the two agree within 1e-6 at the crossing step. Three of the 80 trials pass this way
+(6 items seed 0 [0, 1]; 8 items seed 0 [0, 1]; 9 items seed 4 [0]), each a wrong-size pick in the probe, the
+rerun and the kit, with the two c equal in FP32. The right-size count is reported against the probe's 71 of
+80, with every passed difference named.
 
 #### Step 4: Whole-step cost (ART-tvzs.15)
 
@@ -609,7 +628,8 @@ None.
 - **Scenario**: selective field at 64 and 205 chunks, all ordered lists, seeds 0-4 — **Verify**: every
   winner exact, 320 of 320 and 1025 of 1025, and equal to the probe's.
 - **Scenario**: hold-out at 516 to 3,609 chunks — **Verify**: each pick equal to the probe's as (item set,
-  order) or passed by the Step 3 rerun rule; right-size count reported against the probe's 71 of 80;
+  order) or passed by the Step 3 rerun rule or its symmetric-tie case; right-size count reported against
+  the probe's 71 of 80;
   misses logged as the known limit.
 - **Scenario**: whole-step JMH at 205 and 3,609 chunks against the hand-fused step, and the role-kernel
   step at 516, 1,099, 2,080 and 3,609 chunks, B = 1, 3 — **Verify**: numbers and the cost of one hold-out
@@ -700,3 +720,4 @@ not copied here: they live in the T2 gate records, which keeps the design sectio
 - 2026-12-06: K1 interface line amended to the reviewed S1 code (ART-q1c2.1.2, commits d0b7150, 05d5a02): the scalar Hill constructor stores a one-entry array that TermSet reads at stride 0, and TermSet refuses an array whose length is neither 1 nor the cell count; record `dyad_rdr/kit-K1-per-cell-signal-coefficient` revision 3.
 - 2026-12-06: Step 2 amended to the S2 code (ART-q1c2.1.3): "calls" for the recall classes, as the split applies it; the parameter record is a copy, with the reason; how the split reads construction; the one test kept because its legacy run moves the weights; the per-class counts.
 - 2026-12-06: Step 2 amended to the reviewed S2 fixes (ART-q1c2.1.3): the rule reads a test's code, not its assertions; legacy-only parameter options are outside the surface and the surface's description extras are named; the classifier's added checks and the harness scope; 12 of the 21 moved tests run, 9 are disabled on both; `timeStepConvergedAndStable` moved, so Figure 13 is 20 moved, 8 legacy-only.
+- 2026-12-06: Step 3 hold-out disposition amended (ART-q1c2.1.4): a difference that is a symmetric tie between the kit's chunk and the Euler rerun's chunk (same size, equal weights on every presented item, equal c at the crossing step) passes as explained; three trials pass this way. Decided after the S3 test review (critique `ART/critique-77a189acc9839e29a736882ccad17d8458b87f09-ART-q1c2.1.4-2026-12-06-r1`).

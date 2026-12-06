@@ -1,0 +1,205 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+package com.hellblazer.lamina.cortical.kg14;
+
+import com.hellblazer.lamina.cortical.kernel.Signal;
+import com.hellblazer.lamina.cortical.layer.Layer;
+import com.hellblazer.lamina.cortical.layer.Layer23;
+import com.hellblazer.lamina.cortical.layer.Layer4;
+import com.hellblazer.lamina.cortical.layer.Layer6;
+import com.hellblazer.lamina.cortical.layer.Shunt;
+import com.hellblazer.lamina.cortical.module.AreaPair;
+import com.hellblazer.lamina.cortical.module.CorticalModule;
+import com.hellblazer.lamina.cortical.module.Projection;
+import com.hellblazer.lamina.cortical.pathway.FactoredMasking;
+import com.hellblazer.lamina.cortical.pathway.Gated;
+import com.hellblazer.lamina.cortical.pathway.Habituated;
+import com.hellblazer.lamina.cortical.pathway.Hill;
+import com.hellblazer.lamina.cortical.pathway.Linear;
+import com.hellblazer.lamina.cortical.pathway.Masking;
+import com.hellblazer.lamina.cortical.pathway.Modulatory;
+import com.hellblazer.lamina.cortical.pathway.OffSurround;
+import com.hellblazer.lamina.cortical.pathway.RateGate;
+import com.hellblazer.lamina.cortical.pathway.Source;
+import com.hellblazer.lamina.cortical.pathway.Term;
+import com.hellblazer.lamina.cortical.pathway.Total;
+import com.hellblazer.lamina.cortical.pathway.WeightedSum;
+
+import java.util.Arrays;
+
+import static com.hellblazer.lamina.cortical.pathway.Source.cur;
+import static com.hellblazer.lamina.cortical.pathway.Source.otherScratch;
+import static com.hellblazer.lamina.cortical.pathway.Source.scratch;
+
+/**
+ * The KG14 selective field (Kazerounian &amp; Grossberg 2014, eqs 2, 3, 6, 7, pp. 9-11), learning off, assembled
+ * from the laminar kit (RDR-094 Step 3). No equation is written here; every term is a pathway record.
+ *
+ * <ul>
+ *   <li>Eq 2, STORE 2 item activity x ({@link Layer4}): {@code dx_i/dt = (.01 I_i + y_i - x_i X - .7 x_i) I}
+ *       with X and I the totals of x and of the input. The additive form ({@code e = 0}, ceiling 1, floor 0,
+ *       decay .7): drives {@code .01 I} and {@code y}, off-surround {@code X} (the full total, the cell's own
+ *       x included), rate gate {@code 0 + 1 I}.</li>
+ *   <li>Eq 3, the copy y ({@link Layer6}): {@code dy_i/dt = 5 (x_i - y_i)(1 - I)}: decay 5, drive {@code 5 x},
+ *       rate gate {@code 1 - I}.</li>
+ *   <li>Eq 7, the habituative gate Z: {@code dZ_i/dt = .01 (1 - Z_i) - Z_i (.1 x_i + 3 x_i^2)}, a
+ *       {@link Habituated} the x layer updates.</li>
+ *   <li>Eq 6, the chunks c ({@link Layer23}): {@code 4 dc_J/dt = -.5 c + (1 - c) R (3 Σ_{i∈J} x_i Z_i W_iJ +
+ *       30 |J| f(c)) - E (c + F)(L Σ_{k∉J} x_k Z_k + H m_J)}. The bottom-up and feedforward sums are
+ *       {@link WeightedSum}s of the gated signal {@code x Z} run in the lower area (they read the items); m_J is
+ *       the {@link FactoredMasking} of {@code g(c)}, {@code Σ_K g(c_K)|K|(1 + |K∩J|) / Σ_K |K|(1 + |K∩J|)}, the
+ *       chunk J itself included; f and g are Hill signals of {@code [c]+} with exponent 2 and half-maxima .75
+ *       and 1.</li>
+ * </ul>
+ *
+ * <p>Readings where the print is silent, fixed here (RDR-094 discoveries 12 and 13): the feedforward
+ * off-surround {@code L Σ_{k≠i} x_k Z_k W_kJ} names no i and no weight for an item outside J, and is read as
+ * every item outside J inhibiting with weight 1 (the probe's {@code out1}); f and g take {@code [c]+}; the
+ * gains E, F, L, H, printed nowhere, are {@link Kg14Params#CHOSEN}, calibrated on the probe. The paper's
+ * Figure 6A is not reproduced.
+ *
+ * <p>Per-member state is the lower slab {@code [x][y][Z]} then the upper slab {@code [c]}, each laid out
+ * {@code [variable][cell]}; the slabs are {@code [variable][cell][batch]}.
+ */
+public final class Kg14Circuit {
+
+    private final Kg14Description description;
+    private final int items;
+    private final int chunks;
+    private final int batch;
+    private final AreaPair areas;
+    private final float[] input;
+
+    // lower slab and scratch: per-member slot of each variable's first cell
+    private final int xAt = 0;
+    private final int yAt;
+    private final int zAt;
+    private final int lowerState;
+    private static final int S_ITOT = 0; // engineering: scratch layout
+    private static final int S_XTOT = 1; // engineering: scratch layout
+    private static final int S_BU = 2; // engineering: scratch layout
+    private final int sFf;
+    // upper slab and scratch
+    private final int cAt = 0;
+    private static final int S_M = 0; // engineering: scratch layout
+
+    public Kg14Circuit(Kg14Description d, int batch) {
+        java.util.Objects.requireNonNull(d, "description");
+        if (batch < 1) {
+            throw new IllegalArgumentException("batch " + batch);
+        }
+        this.description = d;
+        this.items = d.items();
+        this.chunks = d.chunkCount();
+        this.batch = batch;
+        this.input = new float[items * batch];
+        this.yAt = items;
+        this.zAt = 2 * items; // engineering: slab layout, x then y then Z
+        this.lowerState = 3 * items; // engineering: slab layout, x then y then Z
+        this.sFf = S_BU + chunks;
+        int B = batch, n = items, nc = chunks;
+        Kg14Params p = d.params();
+
+        // ---- lower area: x (eq 2), y (eq 3), Z (eq 7), and the two sums of eq 6 over x Z ----
+        Layer4 xLayer = new Layer4(xAt * B, n, new Shunt(Kg14Params.X_DECAY, 1f, 0f, 1f, 0f),
+                                   new Term[] {new Linear(Kg14Params.X_INPUT, Source.input(0)), new Linear(1f, cur(yAt * B))},
+                                   new OffSurround(1f, scratch(S_XTOT * B), new Term[0]),
+                                   new Habituated[] {new Habituated(Kg14Params.EPS, Kg14Params.LAMBDA, Kg14Params.MU,
+                                                                    zAt * B, cur(xAt * B), Signal.IDENTITY)},
+                                   new RateGate(scratch(S_ITOT * B), 0f, 1f));
+        Layer6 yLayer = new Layer6(yAt * B, n, new Shunt(Kg14Params.Y_RATE, 1f, 0f, 1f, 0f),
+                                   new Term[] {new Linear(Kg14Params.Y_RATE, cur(xAt * B))}, new Modulatory[0],
+                                   new OffSurround[0], new Habituated[0], new RateGate(scratch(S_ITOT * B), 1f, -1f));
+        Term xz = new Gated(1f, cur(xAt * B), zAt * B);
+        CorticalModule lower = new CorticalModule(
+            lowerState, S_BU + 2 * nc, batch, // engineering: scratch layout, the two totals then two sums of nc
+            new Total[] {new Total(new Term[] {new Linear(1f, Source.input(0))}, n, S_ITOT * B),
+                         new Total(new Term[] {new Linear(1f, cur(xAt * B))}, n, S_XTOT * B)},
+            new WeightedSum[] {new WeightedSum(xz, d.w(), n, nc, S_BU * B),
+                               new WeightedSum(xz, d.complement(), n, nc, sFf * B)},
+            new Masking[0], new Layer[] {xLayer, yLayer});
+
+        // ---- upper area: c (eq 6) and its masking ----
+        Signal f = Signal.hill(0f, Kg14Params.SIGNAL_EXPONENT, Kg14Params.F0 * Kg14Params.F0, true);
+        Signal g = Signal.hill(0f, Kg14Params.SIGNAL_EXPONENT, Kg14Params.G0 * Kg14Params.G0, true);
+        float[] selfCoef = new float[nc];
+        for (int j = 0; j < nc; j++) {
+            selfCoef[j] = Kg14Params.R * Kg14Params.D * d.chunkSize(j); // R D |J|
+        }
+        Layer23 cLayer = new Layer23(cAt * B, nc, new Shunt(Kg14Params.A, 1f, p.f(), Kg14Params.TIME_SCALE, 1f),
+                                     new Term[] {new Linear(Kg14Params.R * Kg14Params.B, otherScratch(S_BU * B)),
+                                                 new Hill(selfCoef, cur(cAt * B), f)},
+                                     new Term[] {new Linear(p.e() * p.l(), otherScratch(sFf * B)),
+                                                 new Linear(p.e() * p.h(), scratch(S_M * B))},
+                                     new Habituated[0], RateGate.none(cur(cAt * B)));
+        CorticalModule upper = new CorticalModule(nc, nc, batch, new Total[0], new WeightedSum[0],
+                                                  new Masking[] {new FactoredMasking(new Hill(1f, cur(cAt * B), g),
+                                                                                     d.sets(), n, true, S_M * B)},
+                                                  new Layer[] {cLayer});
+        this.areas = new AreaPair(lower, upper,
+                                  new Projection(new Term[0], new Term[0], new Habituated[0], new Habituated[0]));
+        reset();
+    }
+
+    public Kg14Description description() { return description; }
+
+    public int batch() { return batch; }
+
+    public int items() { return items; }
+
+    public int chunks() { return chunks; }
+
+    /** Per-member state size: {@code [x][y][Z]} then {@code [c]}. */
+    public int memberState() { return lowerState + chunks; }
+
+    public CorticalModule lower() { return areas.lower(); }
+
+    public CorticalModule upper() { return areas.upper(); }
+
+    /** The input buffer {@code [item][batch]}; write it before each {@link #step}. */
+    public float[] input() { return input; }
+
+    /** Rest: every activity 0 and every gate Z at its maximum 1. The weights are frozen. */
+    public void reset() {
+        Arrays.fill(areas.lower().state(), 0f);
+        Arrays.fill(areas.upper().state(), 0f);
+        areas.lower().fill(zAt * batch, items, 1f);
+    }
+
+    /** One simultaneous explicit Euler step of both areas. */
+    public void step(float dt) {
+        areas.step(input, dt);
+    }
+
+    /** Load member b from a {@link #memberState()} vector. */
+    public void load(int b, float[] state) {
+        areas.lower().load(b, state, 0);
+        areas.upper().load(b, state, lowerState);
+    }
+
+    /** Read member b into a {@link #memberState()} vector. */
+    public void read(int b, float[] out) {
+        areas.lower().read(b, out, 0);
+        areas.upper().read(b, out, lowerState);
+    }
+
+    /** x_i of member b. */
+    public float x(int i, int b) { return areas.lower().state()[xAt * batch + i * batch + b]; }
+
+    /** y_i of member b. */
+    public float y(int i, int b) { return areas.lower().state()[yAt * batch + i * batch + b]; }
+
+    /** Z_i of member b. */
+    public float z(int i, int b) { return areas.lower().state()[zAt * batch + i * batch + b]; }
+
+    /** The bottom-up sum {@code Σ_{i∈J} x_i Z_i W_iJ} of member b, of the state the last step read. */
+    public float bottomUp(int j, int b) { return areas.lower().scratch()[S_BU * batch + j * batch + b]; }
+
+    /** The feedforward sum {@code Σ_{k∉J} x_k Z_k} of member b, of the state the last step read. */
+    public float feedforward(int j, int b) { return areas.lower().scratch()[sFf * batch + j * batch + b]; }
+
+    /** The masking m_J of member b, of the state the last step read. */
+    public float masking(int j, int b) { return areas.upper().scratch()[S_M * batch + j * batch + b]; }
+
+    /** c_J of member b. */
+    public float c(int j, int b) { return areas.upper().state()[cAt * batch + j * batch + b]; }
+}

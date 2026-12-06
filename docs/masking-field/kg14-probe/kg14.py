@@ -133,3 +133,62 @@ def simulate(field, seq, E, F, L, H, ff="out0", rect=True, t_end=30.0, threshold
         t0 = tb
     c = s[3 * n:]
     return None, t_end, c, snaps_c, snaps_x
+
+
+def drive_on(seq, t, n):
+    """Eq 1 as the kit applies it: item j (1-based) drives a step whose start t lies in [(j-1)(a+b), (j-1)(a+b)+a)."""
+    I = np.zeros(n)
+    for j, item in enumerate(seq, start=1):
+        start = (j - 1) * (ALPHA + BETA)
+        if start <= t < start + ALPHA:
+            I[item] = 1.0
+    return I
+
+
+def simulate_euler(field, seq, E, F, L, H, dt, ff="out1", rect=True, t_end=30.0, threshold=0.2):
+    """The same equations as simulate, integrated by explicit Euler in double at step dt, with the kit's readout.
+
+    Time is n * dt; the pulse of eq 1 is the half-open [start, end) on step starts (drive_on). The winner is the
+    argmax of c at the end of the first step whose end has some c > threshold; None if no step ending by t_end
+    does. Returns (winner index or None, time of that step's end, c at that step's end, max self-rate * dt).
+    The self-rate is |d(dc_J/dt)/dc_J| per chunk, eq 6's Jacobian diagonal (RDR-094 time-step rule).
+    """
+    n, m = field.n_items, len(field.sets)
+    seq = list(seq)
+
+    def sig(w, h):
+        v = np.maximum(w, 0.0) if rect else w
+        v = v * v
+        return v / (v + h * h)
+
+    def dsig(w, h):
+        """d sig / dw: 2 v h^2 / (v^2 + h^2)^2, and 0 for w <= 0 when rectified."""
+        v = np.maximum(w, 0.0) if rect else w
+        d = 2 * v * h * h / (v * v + h * h) ** 2
+        return np.where(w > 0, d, 0.0) if rect else d
+
+    x, y, Z, c = np.zeros(n), np.zeros(n), np.ones(n), np.zeros(m)
+    gs_self = field.size * (1 + field.size)            # |J|(1+|J∩J|), the masking's own term coefficient
+    max_rate = 0.0
+    steps = int(round(t_end / dt))
+    for s in range(steps):
+        I = drive_on(seq, s * dt, n)
+        tot = I.sum()
+        dx = (0.01 * I + y - x * x.sum() - 0.7 * x) * tot
+        dy = 5.0 * (x - y) * (1.0 - tot)
+        dZ = EPS * (1 - Z) - Z * (LAM * x + MU * x * x)
+        xz = x * Z
+        bu = field.W @ xz
+        ffJ = 0.0 if (ff == "out0" or L == 0.0) else (1.0 - field.member) @ xz
+        mask = field.masking(sig(c, G0))
+        inh = L * ffJ + H * mask
+        dc = (-A * c + (1 - c) * R * (B * bu + D * field.size * sig(c, F0)) - E * (c + F) * inh) / 4.0
+        # d(dc_J)/dc_J: -A - R(B bu + D|J| f) + (1-c) R D |J| f' - E inh - E (c+F) H g' |J|(1+|J|)/norm_J
+        rate = (-A - R * (B * bu + D * field.size * sig(c, F0)) + (1 - c) * R * D * field.size * dsig(c, F0)
+                - E * inh - E * (c + F) * H * dsig(c, G0) * gs_self / field.norm) / 4.0
+        max_rate = max(max_rate, float(np.abs(rate).max()) * dt)
+        x, y, Z, c = x + dt * dx, y + dt * dy, Z + dt * dZ, c + dt * dc
+        if c.max() > threshold:
+            return int(np.argmax(c)), (s + 1) * dt, c, max_rate
+    return None, steps * dt, c, max_rate
+

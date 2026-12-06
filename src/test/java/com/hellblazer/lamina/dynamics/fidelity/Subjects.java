@@ -42,6 +42,25 @@ public final class Subjects {
     }
 
     /**
+     * {@link com.hellblazer.lamina.cortical.kg14.Kg14Circuit}, batch member 0: state layout {@code [x, y, Z, c]}
+     * as in its {@code memberState()}, input {@code [I]}.
+     */
+    public static Subject kg14(com.hellblazer.lamina.cortical.kg14.Kg14Circuit c) {
+        return new Subject() {
+            @Override public int stateSize() { return c.memberState(); }
+
+            @Override public void load(float[] state) { c.load(0, state); }
+
+            @Override public void step(float[] input, float dt) {
+                System.arraycopy(input, 0, c.input(), 0, input.length);
+                c.step(dt);
+            }
+
+            @Override public void read(float[] out) { c.read(0, out); }
+        };
+    }
+
+    /**
      * {@link ListParseKitCircuit}, batch member 0: state layout {@code [X, Y, C]} as in the kit's
      * {@code memberState()}, input {@code [I]}. Member 0 is loaded and read through the circuit's own slab.
      */

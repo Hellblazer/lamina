@@ -11,6 +11,13 @@ base model (measure 4), so results here are for a KG14-shaped field, not a repro
 - `check_fig6a.py` / `check-fig6a.out`: base model against Fig 6A (measure 4).
 - `calibrate.py`: the pre-declared calibration (T2 `dyad_rdr/094-measure-5-kg14-calibration-protocol`): `fit`,
   `fit wide`, `fit-out1`, `holdout`, `all`. `choose.py` picks the point; `score_all.py` scores an `all` run.
+- `kg14.py simulate_euler(...)`: the same equations by explicit Euler in double at a dyadic step, with the kit's
+  readout (argmax at the end of the first step whose end has some c > 0.2) and eq 6's self-derivative times dt.
+  RDR-094 Step 3's rerun rule uses it.
+- `export_fixture.py`: writes the r vectors and every probe pick as the Java test fixtures under
+  `src/test/resources/com/hellblazer/lamina/cortical/kg14/`.
+- `rerun.py`: one trial in Euler mode (`rerun.py N SEED K ITEM...`), or every hold-out trial at dt = 2^-K
+  (`rerun.py holdout K`, the fixture `euler-holdout-8.txt`).
 - Runs: `run-fit.json.gz`, `run-fit_wide.json.gz` (primary reading, no L), `run-fit_out1.json.gz` (off-set items
   inhibit), `run-holdout.json.gz`, `run-all4.json.gz`, `run-all5.json.gz`; summaries in `choose-*.out`,
   `holdout-feasible.out`, `score-all.out`.
