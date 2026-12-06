@@ -33,6 +33,8 @@ import java.util.concurrent.TimeUnit;
  * hand-fused loop computing the same factored sum with no pathway machinery. Chunks are every ordered list
  * of 1 to 4 distinct items over 5 items (205) or 9 items (3,609), at B = 1 and B = 3, with the term either
  * Linear (the signal itself) or the Hill signal cARTWORD's masking uses (n = 2, unthresholded, rectified).
+ * {@code hillCell} is the same Hill term with a per-cell coefficient array of ones (kit record K1): same
+ * values as {@code hill}, so the difference between the two rows is the cost of the per-cell path.
  * Not run by surefire; run with {@code java -cp <test classpath> org.openjdk.jmh.Main MaskingBenchmark}.
  */
 @State(Scope.Thread)
@@ -51,7 +53,7 @@ public class MaskingBenchmark {
     @Param({"1", "3"})
     public int batch;
 
-    @Param({"linear", "hill"})
+    @Param({"linear", "hill", "hillCell"})
     public String term;
 
     private int n;
@@ -71,7 +73,7 @@ public class MaskingBenchmark {
         int[][] ch = FactoredMaskingTest.orderedLists(alphabet, 4);
         n = ch.length;
         items = alphabet;
-        hill = term.equals("hill");
+        hill = term.startsWith("hill");
         float[] g = new float[n * batch];
         SplittableRandom r = new SplittableRandom(42);
         for (int k = 0; k < g.length; k++) {
@@ -80,7 +82,9 @@ public class MaskingBenchmark {
         table = new float[Source.TABLE_SIZE][];
         table[Source.CUR] = g;
         table[Source.SCRATCH] = new float[n * batch];
-        Term t = hill ? new Hill(1f, Source.cur(0), HILL) : new Linear(1f, Source.cur(0));
+        Term t = !hill ? new Linear(1f, Source.cur(0))
+                : term.equals("hillCell") ? new Hill(ones(n), Source.cur(0), HILL)
+                : new Hill(1f, Source.cur(0), HILL);
         dense = new DenseMasking(t, FactoredMaskingTest.denseKernel(ch, false), n, 0).compile(batch);
         factored = new FactoredMasking(t, ch, items, false, 0).compile(batch);
         denseTmp = new float[dense.tmpSize()];
@@ -119,6 +123,12 @@ public class MaskingBenchmark {
                 throw new IllegalStateException("hand-fused and factored disagree at " + k);
             }
         }
+    }
+
+    private static float[] ones(int n) {
+        float[] c = new float[n];
+        java.util.Arrays.fill(c, 1f);
+        return c;
     }
 
     @Benchmark
