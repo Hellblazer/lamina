@@ -54,7 +54,7 @@ eqs 17, 19, 20 and 21 is a weighted sum over neighbouring cells, passed through 
 prints one (eqs 16, 17, 19). Layer 4 takes one off-surround only, so it cannot carry eq 17's inhibition; Layer 2/3
 takes a list. The own-state factors in eqs 19 to 21 need no new kind: the kit's shunt already multiplies the
 inhibition by (x + floor). Gap 1 is closed by K50 (building rows from a description) and by building the layer 4
-pyramids as a Layer23 instance, with no change to Layer4 (K54 withdrawn).
+pyramids at equilibrium (K55; K54 withdrawn).
 
 #### Gap 2: The kit has one flat cell index
 
@@ -101,7 +101,8 @@ Raizada & Grossberg (research 1). No prior RDR in dyad covers LAMINART.
 ### Background
 
 LAMINART is the laminar circuit of Grossberg's visual model. The paper used here is Raizada & Grossberg (T3 copy
-dated 2001; the journal version is Cerebral Cortex, 2003; citation from memory, to be checked before acceptance).
+is Visual Cognition, 2001, CAS/CNS TR-2000-008; the page-image check is dyad_rdr/095-check-2-page-images-094).
+Cerebral Cortex 2003 is a different paper and is not used.
 It extends Grossberg & Raizada (2000), which is not in T3. The kernels the paper uses were grown in a developmental
 model (Grossberg & Williamson 2000) and are not printed as formulas; they are shown as images in Figs 7 and 8.
 
@@ -141,14 +142,23 @@ Four research rounds are in T2 `dyad_rdr`:
 
 - Verified (source): the shunt already multiplies the inhibition sum by (x + floor), so the own-state factors of
   eqs 19 to 21 need no gated kind (kit-K50 revision 3).
-- Verified (source): eq 17 has the shape of Layer23 (decay 1, ceiling 1, floor 1, drive list, one inhibition term), so
-  the layer 4 pyramids need no new role (K54 withdrawn; option b).- Verified (source): Projection and AreaPair already carry inter-area terms on another module's buffer, so eqs 14,
+- Verified (source): Projection and AreaPair already carry inter-area terms on another module's buffer, so eqs 14,
   22 and 23 need no new record (kit-K52 withdrawn).
-- Documented (paper): eq 3 contains a typo (the T3 text prints (q - i)^2 where the Gaussian needs (q - j)^2). The
-  correct form is used; class I.
-- Documented (paper): the time constants run from delta_m = 0.01875 and delta_z = 0.0125 (fastest) to delta_s = 2.5
-  (slowest). The estimated explicit Euler bound for the fast populations is about 0.003 to 0.005 (kit-K2 view).
-  Assumed until Phase 0 measures it.
+- Verified (page image, 095-check-2-page-images-094): every ODE is printed as (1/delta) dx/dt = ..., so delta is a rate
+  multiplier. The kit's timeScale multiplies dx/dt, so timeScale = 1/delta. The integrated populations, fastest first,
+  are s (delta 2.5, timeScale 0.4) and the LGN v (delta 1.25, timeScale 0.8), then m (delta 0.01875, timeScale 53.3)
+  and z (delta 0.0125, timeScale 80). An earlier draft had this inverted.
+- Verified (page image): layer 6 (eq 14 to 15, p. 23), the layer 4 pyramids (eq 17 to 18, p. 24) and V2's x and y
+  (p. 25, "exactly the same") are "solved at equilibrium". Only v, m, z and s are integrated. This needs the kit form
+  in K55.
+- Verified (page image): the LGN is in the circuit loop. Eqs 6-7 build A and B from layer 6 x (p. 21). The front end
+  reads the circuit every step (K56 reopens K53).
+- Documented (paper): eq 3 contains a typo (the page prints (q - i)^2 where the Gaussian needs (q - j)^2). The
+  correct form is used; class I. Eq 10's sigma2 = 0.5 is printed (p. 22).
+- Documented (paper): eq 21 prints no sum over r; eq 20 does. The sum over T- rows in eq 21 is the text's reading
+  ("interneurons at the same position but of all orientations"), class T.
+- Assumed until Phase 0 measures it: the step bound. No Euler bound is claimed here; the earlier estimate of 0.003 to
+  0.005 was computed from the inverted reading and is withdrawn.
 - Documented (paper): the layer 6 to 4 path is driving in eq 17 and modulatory in the Fig 4 caption (Gap 5).
 - Documented (paper): the W and H kernels are images only. Their scale and shape are readings (R1, R2).
 
@@ -181,8 +191,8 @@ the grid size); fix the stimulus geometry (bar length, flanker spacing, dot spac
 figure; digitize Figs 1b, 3, 4c and 5c and the kernel images of Figs 7 and 8 with a stated sigma each; and measure
 rate times dt on an FP64 copy of the equations.
 
-Phase 1 adds the kit changes that the co-design record settles: K51 (the additive flag), K50 (rows built from a
-description, ungated). Each change ships with an equivalence test against
+Phase 1 adds the kit changes: K51 (the additive flag) and K50 (rows built from a description, ungated), which the
+co-design record settles, and K55 (equilibrium populations) and K56 (the front end in the loop), which are proposed. Each change ships with an equivalence test against
 cARTWORD and LIST PARSE gates, and against a dense reference.
 
 Phase 2 is the expression test, the test that closes Gap 4's first claim. It builds the LAMINART V1 area on the kit at
@@ -198,11 +208,13 @@ readings.
 
 ### Front end
 
-The stimulus front end is a module, not a layer role (K53). It has two parts. Eqs 4 to 7 (the LGN) are a shunting
-population with delta_v = 1.25, integrated in time like the other populations; they are not taken at equilibrium,
-and the fidelity test (RDR-031) checks the integrated step against the printed ODE. Eqs 8 to 12 (oriented simple
-cells, with the odd kernel D, gamma = 10 and the polarity sum) are a rectified function of the LGN output at each
-lattice position, with no time integration. Both parts are tested in Phase 2.
+The front end is inside the circuit loop (K56, which reopens K53). It has two parts. Eqs 4 to 7 (the LGN) are a shunting
+population with delta_v = 1.25 (timeScale 0.8), integrated in time. Its input has two parts: the stimulus [u]+ and
+the feedback from layer 6 through A = C1 sum x and B = C2 sum G x (C1 = 1.5, C2 = 0.075). So the LGN reads layer 6 of
+the previous step at each step, and the loop is layer 6 to LGN to simple cells to C to layers 6 and 4. Eqs 8 to 12
+(oriented simple cells, with the odd kernel D, sigma2 = 0.5, gamma = 10 and the polarity sum) are algebraic, not
+integrated: rectified weighted sums of v+ and v- at each lattice position, then S and C. The product [u]+ (1 + A) is
+a term kind the kit does not have (K56 option 1). Phase 1 Step 5 builds and tests both parts.
 
 ### Technical Design
 
@@ -212,20 +224,23 @@ one lattice of (row, column, orientation). The inter-area connections are the ex
 change).
 
 Terms, with the kit kind each one uses:
-- Layer 6 (eq 14): driving terms C (Linear), phi F(z) (Rectified, Gamma = 0.2), V21 x of V2 (Linear, on the other
-  module's buffer), and att (Linear, on the input buffer). Shunt: delta_C = 0.25, timeScale delta_C.
-- Layer 4 pyramids (eqs 17, 18): a Layer23 instance. Drive list: C (Linear) and eta+ x (Linear, same module, layer 6
-  slab). Inhibition: a Hill (mu = 2, nu = 1.1, n = 6) over an ungated WeightedSum of m over the W+ rows (K50). Shunt floor
-  1, for the (y + 1) factor; decay 1 and ceiling 1. Time scale delta_C = 0.25.
-- Layer 4 interneurons m (eq 19): additive drive eta- x (K51, e = 0), inhibition Hill(W- m rows), timeScale delta_m =
-  0.01875. The own-state factor m comes from the shunt's (x + floor) Q with floor 0.
-- Layer 2/3 pyramids z (eq 20): drive lambda [y]+ (Rectified), bipole excitation as an ungated WeightedSum of F(z)
-  over the H rows, att (Linear). Inhibition: an ungated WeightedSum of s over the T+ rows, shunt floor psi = 0.5 for
-  the (z + psi) factor. Time scale delta_z = 0.0125.
-- Layer 2/3 interneurons s (eq 21): additive drive (H-rows sum of F(z), plus a_inhib att; K51 e = 0), inhibition an
-  ungated WeightedSum of s over the T- rows, floor 0, timeScale delta_s = 2.5.
-- Area 2 (eqs 22, 23): the same, with V12^6 F(z) and V12^4 F(z) from area 1 (Projection terms, V12^6 = 1, V12^4 = 5),
-  the longer H_V2 rows, and T+ scaled by 0.625.
+- Layer 6 (eq 14, equilibrium per K55): P = alpha C (Linear, alpha = 0.5) + phi F(z) (Rectified, Gamma = 0.2)
+  + V21 x of V2 (Linear, on the other module's buffer; V21 = 1) + att (Linear, on the input buffer); Q = 0. The value is
+  x = P / (1 + P), decay 1, ceiling 1, floor 0. Eq 15's printed form is to be checked on the page image (K55 test 2).
+- Layer 4 pyramids (eq 17, equilibrium per K55): P = C (Linear) + eta+ x (Linear, same module, layer 6 slab); Q = a
+  Hill (mu = 2, nu = 1.1, n = 6) over an ungated WeightedSum of m over the W+ rows (K50). Decay 1, ceiling 1, floor 1,
+  so y = (P - Q) / (1 + P + Q), for the (y + 1) factor.
+- Layer 4 interneurons m (eq 19, integrated): additive drive eta- x (K51, e = 0), inhibition Hill(W- m rows), timeScale
+  1/delta_m = 53.3 (delta_m = 0.01875). The own-state factor m comes from the shunt's (x + floor) Q with floor 0.
+- Layer 2/3 pyramids z (eq 20, integrated): drive lambda [y]+ (Rectified, lambda = 1.5), bipole excitation as an
+  ungated WeightedSum of F(z) over the H rows, att (Linear, a_excit = 3). Inhibition: an ungated WeightedSum of s over
+  the T+ rows, shunt floor psi = 0.5 for the (z + psi) factor. timeScale 1/delta_z = 80 (delta_z = 0.0125).
+- Layer 2/3 interneurons s (eq 21, integrated): additive drive (H-rows sum of F(z), plus a_inhib att = 0.5; K51 e = 0),
+  inhibition an ungated WeightedSum of s over the T- rows, floor 0, timeScale 1/delta_s = 0.4 (delta_s = 2.5). Eq 21
+  prints no sum over r; the sum over the T- rows is the text's reading (class T).
+- Area 2 (eqs 22, 23): V2's x and y are at equilibrium (K55), with V12^6 F(z) and V12^4 F(z) from area 1 (Projection
+  terms, V12^6 = 1, V12^4 = 5) and no V21 term; the H_V2 rows are longer and T+ is scaled by 0.625. Its m, z and s are
+  integrated, as in area 1.
 
 **Code guidance**:
 
@@ -249,8 +264,9 @@ step(dt): phase A reductions (weighted sums over rows); phase B cell updates, on
 | Lattice geometry | none (one flat cell index) | None in the kit. LAMINART owns its lattice index at circuit level (K3 revision 3; Phase 1 Step 4). |
 | Additive population form (K51) | `layer.Shunt` | Extend: a data flag e; e = 1 is today's form, bit for bit. |
 | Inter-area connections | `pathway.Projection`, `module.AreaPair` | Reuse. No change (K52 withdrawn). |
-| Input front end (K53) | none | New, outside the kit. |
-| Layers 6, 4, 2/3 | `layer.Layer6`, `layer.Layer23` | Reuse. The layer 4 pyramids and the interneurons are Layer23 instances; Layer4 is not used. |
+| Input front end (K56, reopens K53) | none | New: the LGN in the loop, with a product term (K56). |
+| Equilibrium populations (K55) | `layer.Shunt`, `Kernels.shuntRate` | Extend: a flag for the closed form x = (c P - f Q)/(d + P + Q). Layer 6 and layer 4 pyramids. |
+| Layers 6, 4, 2/3 | `layer.Layer6`, `layer.Layer23` | Reuse for the integrated interneurons and z. Layer 6 and layer 4 pyramids use K55. |
 | Fidelity harness | `OdeFidelityChecker` (dyad tests) | Reuse; drive the production step. |
 
 ### Decision Rationale
@@ -299,11 +315,12 @@ else (Projection, AreaPair, Shunt's floor, Hill, Rectified, Linear, Layer23) is 
 
 - Each change is a data change with an equivalence test against existing gates.
 - The own-state factors need no new kind, because the shunt already supplies them.
-- The layer 4 pyramids use Layer23 unchanged.
+- The layer 4 pyramids are equilibrium populations (K55), not Layer23 integrations.
 
 **Cons**:
 
-- The Layer23 role is used for populations (layer 4 pyramids) that the paper's layer name would place elsewhere.
+- The layer 6 and layer 4 pyramids need the equilibrium form (K55), which the kit does not yet have. This is the cost
+  of matching the printed equations.
   The role's name describes its shape, which is what the equation needs.
 
 **Reason for choosing**: it is the smallest set that makes eqs 14 to 23 expressible term by term.
@@ -320,8 +337,8 @@ else (Projection, AreaPair, Shunt's floor, Hill, Rectified, Linear, Layer23) is 
 ### Consequences
 
 - The kit gains three small changes. Every cARTWORD and LIST PARSE gate must still pass, which is the equivalence test.
-- The step bound with one global dt is set by the fastest population. The 200-fold time-scale spread means the slow
-  populations take many more steps than they need. This costs speed, not accuracy.
+- The step bound with one global dt is set by the fastest integrated population, s (timeScale 0.4) or the LGN v (timeScale
+  0.8). The slow ones, m and z (timeScale 53 and 80), take many more steps than they need. This costs speed, not accuracy.
 - The kernels are readings until digitized. Their scale is calibrated on Figs 1b and 3, so a good fit on those is not
   a prediction.
 
@@ -389,10 +406,11 @@ Build WeightedSum's Rows from a sparse description. Test: a dense reference matr
 within the FP32 bound. Test: cARTWORD eqs 13 and 17 give bit-identical results when Rows is built from the sparse form of
 the same matrix.
 
-#### Step 3: Layer 4 pyramids as a Layer23 instance (no kit change)
+#### Step 3: Equilibrium populations (K55)
 
-Build eq 17's population as a Layer23 instance, with decay 1, ceiling 1, floor 1. Test: a fidelity test of the
-production class against eq 17 term by term, at a fixed input.
+Build layer 6 (eq 14) and the layer 4 pyramids (eq 17) as equilibrium populations, decay 1, ceiling 1, floors 0 and 1.
+Test: at a fixed input, the closed form equals the same population integrated to steady state, within tolerance (K55
+test 1); the mutation that drops the floor term fails.
 
 #### Step 4: Lattice index (no kit change)
 
@@ -403,10 +421,11 @@ this layout; the LGN has no orientation axis and does not. Test: on a 3 by 4 lat
 so a row-stride and a column-stride mix-up show), the index gives the offsets of a hand-enumerated table. Test: a
 Projection term read from area 2 at a cell of area 1 lands on the cell with the same (row, column, orientation).
 
-#### Step 5: Front end
+#### Step 5: Front end in the loop (K56)
 
-Build the LGN (eqs 1 to 7, integrated) and the oriented cells (eqs 8 to 12). Test: the integrated LGN step against the
-printed ODE (fidelity); the oriented cells against the printed formula at a fixed input.
+Build the LGN (eqs 1 to 7; A and B read layer 6 x) and the oriented cells (eqs 8 to 12). Test: the integrated LGN step
+against the printed ODE (fidelity) with A nonzero; the oriented cells against the printed formula at a fixed input; one
+closed-loop step against a hand-run of the same order.
 
 ### Phase 2: One area, expression test
 
@@ -442,7 +461,7 @@ None.
 ## Test Plan
 
 - **Scenario**: a weighted sum over a 3-cell lattice with literal rows — **Verify**: equals the dense product within the FP32 bound.
-- **Scenario**: the additive form (e = 0) on eq 21 with fixed inputs — **Verify**: the equilibrium equals the printed equilibrium form.
+- **Scenario**: the additive form (e = 0) on eq 21 with fixed inputs — **Verify**: the integrated step matches the derivative of the same terms within the FP64 bound (no printed equilibrium exists for eq 21).
 - **Scenario**: cARTWORD and LIST PARSE gates with the kit changes in place — **Verify**: unchanged results at e = 1.
 - **Scenario**: the LGN step (eq 4) against the printed ODE — **Verify**: the integrated step matches within the FP64 bound.
 - **Scenario**: mutation: flip eq 17's drive sign, drop the (1 - y) factor — **Verify**: the Phase 2 test fails each time.
@@ -485,7 +504,7 @@ lattice, and compared with the kit's cARTWORD step per cell. No speed target is 
 ## Kit changes
 
 Each change is one T2 record in `dyad_rdr`, named `kit-K<n>-<slug>`, with a view record from the other session. This RDR
-owns K50, K51 and K53 (K52 and K54 are withdrawn). RDR-094 owns K1 to K4 and K49 and below. The records are the source of
+owns K50, K51, K55 and K56 (K52 and K54 are withdrawn; K53 is reopened and superseded by K56). RDR-094 owns K1 to K4 and K49 and below. The records are the source of
 truth; this table is a pointer.
 
 | Entry | Owner | What | Status |
@@ -497,7 +516,9 @@ truth; this table is a pointer.
 | K50 weighted sum from a sparse description (revision 3, ungated) | 095 | rows built from a description; no gated kind | 094 view on revision 3 pending |
 | K51 additive population form (flag e) | 095 | eqs 19 and 21 without (1 - x) | 094 view neutral, settled |
 | K52 inter-area edge list | 095 | withdrawn for RDR-095 (Projection suffices) | withdrawn; 094 may keep it as its own |
-| K53 front end outside the kit | 095 | no kit change; input module | 094 view neutral, settled |
+| K53 front end outside the kit | 095 | reopened by the page-image check; superseded by K56 | 094 view neutral, settled (superseded) |
+| K55 equilibrium populations | 095 | proposed: layer 6 and layer 4 pyramids at equilibrium, both areas | pending 094 view |
+| K56 front end in the circuit loop | 095 | proposed: LGN reads layer 6 each step; a product term; reopens K53 | pending 094 view and lamina's check of Term.java |
 | K54 layer 4 inhibition list | 095 | withdrawn: eq 17 is a Layer23 instance | withdrawn (revision 2) |
 
 Settled means an owner record and a view from the other session, with no conflict. K50 revision 3 (094 view: serves)
@@ -551,8 +572,8 @@ may be trimmed at accept, with the detail kept in the co-design record.
 
 ## References
 
-- Raizada, R. D. S., & Grossberg, S. (2003). Context-sensitive binding by the laminar circuits of V1 and V2. Cerebral
-  Cortex. (T3 copy dated 2001, same title; verify the journal citation before acceptance.)
+- Raizada, R. D. S., & Grossberg, S. (2001). Context-sensitive binding by the laminar circuits of V1 and V2. Visual
+  Cognition (CAS/CNS TR-2000-008; DEVONthink 7D3DC63E). Volume and pages to be checked on a journal copy before acceptance.
 - Grossberg, S., & Raizada, R. D. S. (2000). Contrast-sensitive perceptual grouping and object-based attention in the
   laminar circuits of primary visual cortex. Vision Research, 40, 1413-1432. (Cited in the T3 text; not in T3.)
 - Grossberg, S., & Williamson, J. R. (2000). Developmental model whose kernels are used here. (Cited; not in T3.)
@@ -566,6 +587,11 @@ may be trimmed at accept, with the detail kept in the co-design record.
 ## Revision History
 
 - 2026-12-06: drafted (create stage).
+- 2026-12-06: page-image check by 094 (dyad_rdr/095-check-2-page-images-094, requested by Sam). Applied: time
+  constants read as rates (timeScale = 1/delta; the fastest integrated populations are s and v); layer 6 and layer 4
+  pyramids and V2's x and y at equilibrium (K55); LGN inside the loop (K56, reopens K53); Visual Cognition 2001 cited,
+  not Cerebral Cortex 2003; sigma2 = 0.5 printed; the earlier Euler bound withdrawn. Gate state reset: the fix checks
+  on 3d72cef and 6fb3cc7 do not cover this text, and the gate must run again.
 - 2026-12-06: revised after 094's views on K50 to K53 and revision 2 of K1 to K4. K50 premise corrected to an extension of
   WeightedSum; K3 masking claim corrected.
 - 2026-12-06: revised after the round 1 gate critique (ART critique record `ART/critique-4b41a04-ART-q1c2.2-2026-12-06-r1`):
