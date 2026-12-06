@@ -226,14 +226,16 @@ layer 2/3 population (the pyramids z), with two sets of interneurons (m for laye
 one lattice of (row, column, orientation). The inter-area connections are the existing Projection terms (no kit
 change).
 
-Step sequence (K57, staged). One step runs in four stages. (1) Phase-A reductions from the state at t, including R and
-L (eqs 8 and 9). (2) The integrated populations (the LGN v, m, z, s) step with explicit Euler from t values. (3) The
-simple-cell chain (S and C, eqs 10 to 12) is recomputed from v at t+dt, as circuit-level code. (4) Layer 6 x and layer
-4 y, for both areas, are evaluated at equilibrium (K55) in the fixed order x_V2, x_V1, y_V2, y_V1, each an exact
-algebraic solve at the current inputs, so eqs 15 and 18 hold at the same instant. A circuit with no equilibrium
-populations (cARTWORD, LIST PARSE, CG87) steps bit for bit as today's AreaPair.step (K57 test 1). The one-step lag of
-the earlier draft is withdrawn: it compounds along the algebraic chain and can oscillate in the layer 2/3 to layer 6
-to layer 4 loop.
+Step sequence (K57, staged). One step runs in five stages. (1) Phase-A reductions from the state at t. (2) The
+integrated populations (the LGN v, m, z, s) step with explicit Euler from t values, into the next slab. (3) A phase-A'
+pass recomputes, from the t+dt values, every reduction that the algebraic chain or an equilibrium population reads:
+R, L and the sum of W+ m, in both areas. Which reductions belong in A' is derived from the term graph at construction.
+(4) The simple-cell chain (S and C, eqs 10 to 12) is recomputed from v at t+dt, as circuit-level code, into the next
+slab. (5) Layer 6 x and layer 4 y, both areas, are evaluated at equilibrium (K55) from the A' values, in the fixed order
+x_V2, x_V1, y_V2, y_V1, into the next slab, each an exact algebraic solve. There is one swap, after stage 5. At t = 0,
+x and y are solved at equilibrium from the initial state. A circuit with no equilibrium populations (cARTWORD, LIST
+PARSE, CG87) steps bit for bit as today's AreaPair.step (K57 test 1). The one-step lag of the earlier draft is
+withdrawn: it compounds along the algebraic chain and can oscillate in the layer 2/3 to layer 6 to layer 4 loop.
 
 Terms, with the kit kind each one uses:
 - Layer 6 (eq 14, equilibrium per K55): P = alpha C (Linear, alpha = 0.5) + phi F(z) (Rectified, Gamma = 0.2)
@@ -530,7 +532,7 @@ truth; this table is a pointer.
 | K52 inter-area edge list | 095 | withdrawn for RDR-095 (Projection suffices) | withdrawn; 094 may keep it as its own |
 | K53 front end outside the kit | 095 | reopened by the page-image check; superseded by K56 | 094 view neutral, settled (superseded) |
 | K55 equilibrium populations (revision 2) | 095 | layer 6 and layer 4 pyramids at equilibrium, both areas; fixed order and cycle refusal (A1); RateCheck skips them (A2) | 094 view accepts, with A1 and A2 adopted |
-| K57 staged step order (revision 2) | 095 | integrated populations stepped, then the chain from v at t+dt, then equilibrium populations in K55's order; a circuit with no equilibrium populations steps bit for bit as AreaPair.step | proposed; kit-K57-view-094 to follow |
+| K57 staged step order (revision 3) | 095 | phase A, integrated step, phase A' (R, L, sum W+ m at t+dt), chain, equilibrium populations in K55 order, one swap; a circuit with no equilibrium populations steps bit for bit as AreaPair.step | 094 view accepts with B1 to B5, adopted |
 | K56 front end in the circuit loop (revision 2) | 095 | LGN reads layer 6 each step; Product(coef, a, b) kind; S and C as circuit-level code; reopens K53 | 094 view accepts the direction with three revisions, all adopted |
 | K54 layer 4 inhibition list | 095 | withdrawn: eq 17 is a Layer23 instance | withdrawn (revision 2) |
 
