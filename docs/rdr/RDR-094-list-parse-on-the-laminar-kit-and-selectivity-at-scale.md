@@ -57,14 +57,14 @@ KG14, which shows correct-size selection up to 3,609 chunks (1 to 4 items over 9
 unprinted. CG87's field, reproduced at its corrected constants, fails at the 205-chunk size too (discovery
 10). A KG14-shaped field with calibrated gains selects the exact list at 205 chunks but steals with
 supersets beyond that (discoveries 12, 13). No published field selects exactly from 205 to 3,609 chunks
-as printed.
+as printed. This RDR closes Gap 2 at 205 chunks; 516 to 3,609 chunks is the study `lamina-8jf`.
 
 #### Gap 3: Whole-step cost at the follow-on's sizes is unmeasured
 
 RDR-093 measured the role-kernel step against a hand-fused oracle only at cARTWORD's size (about 4x) and
 the factored masking pass alone at 205 and 3,609 chunks. The whole step at those sizes, which decides
-whether the selectivity sweeps here are affordable and whether P2 (SIMD) is needed first, is unmeasured
-(ART-tvzs.15).
+whether the sweeps of the follow-on study `lamina-8jf` are affordable and whether P2 (SIMD) is needed
+first, is unmeasured (ART-tvzs.15).
 
 ## Relationship to Prior RDRs
 
@@ -73,14 +73,15 @@ list chunk.
 
 | Prior RDR | Relationship | What it means for this one |
 | --- | --- | --- |
-| dyad RDR-093 (laminar cortical module) | Origin | Built the kit this RDR extends and named the two questions taken here ("Motivation this RDR does not close"). Its rule that replaced code is deleted in the same change is departed from once, with reason (Consequences). Its hot-loop contract (role kernels, no per-cell dispatch, two-phase Euler) is kept unchanged. |
+| dyad RDR-093 (laminar cortical module) | Origin | Built the kit this RDR extends and named the two questions taken here ("Motivation this RDR does not close"). It says both that replaced code is deleted in the same change and that legacy classes are "deleted when [their] callers move" (its Existing Infrastructure Audit); the legacy classes here keep callers until ART-q1c2.6 (Consequences). Its hot-loop contract (role kernels, no per-cell dispatch, two-phase Euler) is kept unchanged. |
 | dyad RDR-095 (LAMINART on the laminar kit, accepted) | Adjacent | The second circuit on the same kit, designed in parallel. Every kit change either needs is a T2 record (`dyad_rdr/kit-K<n>-*`) reviewed by the other; shared changes are built once, by whichever implementation reaches them first. Scope table below. |
 | ART RDR-084 (LIST PARSE consolidation) | Origin | Wrote `GatedItemWorkingMemory` and `MaskingField` (KG14 eqs 2-3, 6-10, 12) with E, F, L, H left at placeholder 1 and the feedforward sum read over a chunk's own items. Measure 5 replaces both choices for the selectivity field; the classes stay as oracles until ART-q1c2.6. |
 | ART RDR-031 (ODE fidelity) | Precedent | Solver tests drive the production class; the step matches the cited ODE term by term; each gate is quantitative. Adopted unchanged. |
 
 | Concern | RDR-094 | RDR-095 |
 | --- | --- | --- |
-| Per-cell Hill coefficient, sparse rows, frozen weight stride, rate gate (K1, K3, K4, K5) | owner | reviewed |
+| Per-cell Hill coefficient, rate gate (K1, K5) | owner; builds | reviewed |
+| Sparse-row construction, per-member weight stride (K3, K4) | owner of the records; does not build | K50 builds sparse construction; stride 1 waits for ART-q1c2.6 |
 | Additive drive form e (K51), lattice sums, equilibrium populations, staged step (K50-K57) | reviewer; uses K51 | owner |
 | Learning laws as term kinds | neither: ART-q1c2.6 | neither |
 
@@ -218,7 +219,8 @@ Sources read:
     one weight vector. On the held-out sizes the chosen point gets 71 of 80 right and no feasible point
     does better than 71; the misses are a superset with one unpresented item, winning late, and grow with
     field size (4 of 20 at 3,609 chunks). The pre-declared rule (centroid of the largest connected
-    feasible region) chose E = 1, H = 562.3, F = 10 and L = 17.78: the chosen point the design uses.
+    feasible region) chose E = 1, F = 10, H = 10^2.75 (562.341) and L = 10^1.25 (17.7828), grid values as the probe
+    ran them: the chosen point the design uses.
 
 ### Critical Assumptions
 
@@ -230,6 +232,16 @@ Sources read:
   map of eq A25 onto `Layer23`, `Term`, `WeightedSum`, `FactoredMasking`, `Kernels.shuntRate`)
 - [x] The ∩ reading of eq A25's numerator is what CG87 simulated — **Status**: Verified — **Method**:
   Source Search (CG86 eqs 9, 10, 18, 19, page images pp. 15 and 19)
+
+The three above concern the CG87 field, which the design rejects. The chosen design rests on these:
+
+- [x] The KG14-shaped field and STORE 2 map onto the kit with K1, K5 and K51 and no new term kind, with the
+  habituative gate Z on x's own layer in the lower module — **Status**: Verified — **Method**: Source Search
+  (T2 `094-research-1`: `GateSet.update`, `TermSet` gated read, cARTWORD's Z^XL wiring)
+- [ ] FP32 explicit Euler at the chosen step reproduces the probe's picks — **Status**: Unverified —
+  **Method**: Spike; it is the Minimum Viable Validation, Phase 1 Step 3
+- [ ] The LIST PARSE tests that learning does not touch pass on the kit with their existing tolerances —
+  **Status**: Unverified — **Method**: Spike; Phase 1 Step 2
 
 ## Proposed Solution
 
@@ -249,9 +261,11 @@ Two circuits go onto the kit, on one set of kit changes.
 3. **Whole-step cost** (Gap 3) is measured on the selective field at 205 and 3,609 chunks, because it is
    the first circuit on the kit at those sizes (ART-tvzs.15).
 
-The kit changes are K1 (per-cell Hill coefficient), K3 (sparse rows built from a sparse description), K4
-(frozen weights shared by all batch members), K5 (rate gate) and K51 (additive drive form, owned by
-RDR-095). Each has a T2 record and a view from the other RDR. A batch member is one independent run held
+The kit changes are K1 (per-cell Hill coefficient), K5 (rate gate) and K51 (additive drive form, owned by
+RDR-095). Every weighted sum in both circuits is today's dense `WeightedSum`, whose one weight array is
+shared by all batch members and whose rows skip zeros at construction (`Rows`), so K3 (sparse construction)
+and K4 (per-member weights) are not built here. K1, K5 and K51 each have a T2 record and a view from the
+other RDR. A batch member is one independent run held
 in the batch dimension of the state slab, so B members run B lists at once.
 
 ### Technical Design
@@ -259,9 +273,15 @@ in the batch dimension of the state slab, so B members run B lists at once.
 #### Module layout
 
 Both circuits use RDR-093's `AreaPair`: a lower `CorticalModule` holds the item working memory and an upper
-one holds the list chunks. The upper area reads the lower area's state as `Source.otherCur`. Phase A of
+one holds the list chunks. A sum runs in the module whose slab holds its gates, because a `Gated` term reads its gate from the
+slab of the module running it and a `Habituated` gate is updated by its host layer's cell loop (T2
+`094-research-1`). So the KG14 gate Z is a `Habituated` gate of x's own layer in the lower module, as
+cARTWORD's Z^XL belongs to X's layer, and both KG14 sums that read Z run in the lower module; the chunk
+layer reads their results as `Source.otherScratch`. LIST PARSE's bottom-up sum (eq 5) runs in the lower
+module too, and its top-down sum (eq 3), which reads the chunks, runs in the upper module and reaches
+layer 6 as `Source.otherScratch`. Phase A of
 both modules runs before phase B of either, so every derivative in a step reads one time point (RDR-093's
-two-phase simultaneous Euler). Each circuit is built from one description record (K3): the number of
+two-phase simultaneous Euler). Each circuit is built from one description record, circuit-level code: the number of
 items, each chunk's ordered member list, the weights, and the constants. Chunk enumeration and weight
 construction are circuit code. The kit sees flat offsets only.
 
@@ -270,8 +290,8 @@ construction are circuit code. The kit sees flat offsets only.
 | Equation (LP08 Appendix A) | Kit form | Kit change |
 | --- | --- | --- |
 | Eq 2, layer 4 X: −.1X + (1−X)(I + e[Y]+) − F X Σ_{k≠i}(I_k + e[Y_k]+) | `Layer4`; drives `Linear(INPUT)`, `Rectified(e, Y, 0)`; `OffSurround(F, Total of the drives, same drives)`; `Shunt` decay .1, ceiling 1, floor 0 | none |
-| Eq 3, layer 6 Y: −.1Y + (1−Y)(I + b[X]+ + Σ_j f1(C_j) M_ji) | `Layer6`; drives `Linear(INPUT)`, `Rectified(b, X, 0)`; top-down term `Linear` over the scratch entry of a `WeightedSum` of `Hill(f1, C)` through M (frozen) | K3, K4 |
-| Eq 5, chunks C: −.1C + (1−C)[20/(10+J) Σ_i [X_i]+ W_ij + .001 J f1(C)] − 2[1+C] Σ_k f1(C_k) K(1+K∧J)/Σ_k K(1+K∧J) | `Layer23`; bottom-up `WeightedSum` of `Rectified(X)` through W (frozen) with per-chunk `outCoef` 20/(10+J); self term `Hill` with per-cell coefficient .001·J; inhibition `FactoredMasking` of `Hill(f1, CUR)` (`includeSelf` per the legacy option), read with coefficient 2; `Shunt` decay .1, ceiling 1, floor 1 | K1, K3, K4 |
+| Eq 3, layer 6 Y: −.1Y + (1−Y)(I + b[X]+ + Σ_j f1(C_j) M_ji) | `Layer6`; drives `Linear(INPUT)`, `Rectified(b, X, 0)`; top-down term `Linear` over the scratch entry of a `WeightedSum` of `Hill(f1, C)` through M (frozen), run in the upper module and read as `otherScratch` | none |
+| Eq 5, chunks C: −.1C + (1−C)[20/(10+J) Σ_i [X_i]+ W_ij + .001 J f1(C)] − 2[1+C] Σ_k f1(C_k) K(1+K∧J)/Σ_k K(1+K∧J) | `Layer23`; bottom-up `WeightedSum` of `Rectified(X)` through W (frozen) with per-chunk `outCoef` 20/(10+J), run in the lower module and read as `otherScratch`; self term `Hill` with per-cell coefficient .001·J; inhibition `FactoredMasking` of `Hill(f1, CUR)` (`includeSelf` per the legacy option), read with coefficient 2; `Shunt` decay .1, ceiling 1, floor 1 | K1 |
 | f1 = [C]+³/(1e-6³ + [C]+³) | `Signal.hill(0, 3, 1e-18, true)` | none |
 
 The legacy reading options (`selfInhibition`, `inputFromLayer6`, the top-down term on or off) map to
@@ -289,16 +309,16 @@ option a).
 | Eq 1, input pulses, α = β = .75 | protocol class writes the INPUT buffer per batch member | none |
 | Eq 2, x: (0.01 I_i + y_i − x_i X − 0.7 x_i) · I | `Layer4`, e = 0, ceiling 1, floor 0, decay .7; drives `Linear(.01, INPUT)`, `Linear(1, y)`; `OffSurround(1, Total of x, no terms)`; rate gate (bias 0, slope 1) on a `Total` of the input | K5, K51 |
 | Eq 3, y: 5(x_i − y_i)(1 − I) | `Layer6`, e = 0, ceiling 1, decay 5; drive `Linear(5, x)`; rate gate (bias 1, slope −1) on the same `Total` | K5, K51 |
-| Eq 7, Z: ε(1−Z) − Z(λx + μx²) | `Habituated(.01, .1, 3, …)` on the bottom-up projection, as cARTWORD's Z^XL is wired | none |
-| Eq 6 bottom-up B Σ_{i∈J} x_i Z_i W_iJ | `WeightedSum` of `Gated(x, Z)` through W (frozen, eq 8), read as `Linear(B·R)` | K3, K4 |
+| Eq 7, Z: ε(1−Z) − Z(λx + μx²) | `Habituated(.01, .1, 3, …)` gate of x's `Layer4` in the lower module, source x (not rate-gated: K5 gates the population's rate only) | none |
+| Eq 6 bottom-up B Σ_{i∈J} x_i Z_i W_iJ | `WeightedSum` of `Gated(x, Z)` through W (frozen, eq 8), run in the lower module, read as `Linear(B·R)` over `otherScratch` | none |
 | Eq 6 self-excitation D·\|J\|·f(c) | `Hill` with per-cell coefficient D·\|J\|, f = `Signal.hill(0, 2, .75², true)` | K1 |
-| Eq 6 feedforward L Σ_{k∉J} x_k Z_k | `WeightedSum` of `Gated(x, Z)` through the 0/1 complement of membership, read as `Linear(E·L)` in the inhibition | K3 |
+| Eq 6 feedforward L Σ_{k∉J} x_k Z_k | `WeightedSum` of `Gated(x, Z)` through the 0/1 complement of membership, run in the lower module, read as `Linear(E·L)` over `otherScratch` in the inhibition | none |
 | Eq 6 masking H Σ_K g(c_K)\|K\|(1+\|K∩J\|)/Σ_K \|K\|(1+\|K∩J\|) | `FactoredMasking` of `Hill(1, CUR, g)`, `includeSelf = true`, g = `Signal.hill(0, 2, 1, true)`, read as `Linear(E·H)` in the inhibition | none |
 | Eq 6 shunt, 4 dc/dt | `Layer23`, e = 1, decay A = .5, ceiling 1, floor F, time scale 4 | none |
 
 The signals are rectified (f([c]+), g([c]+)), as in the calibration. The constants are KG14's printed ones
 (A = .5, B = 3, D = 30, R = 1, ε = .01, λ = .1, μ = 3, f0 = .75, g0 = 1) and the chosen point of discovery
-13 for E, F, L and H. The class javadoc carries a convention sheet that says which readings are not KG14's
+13 for E, F, L and H, at the grid values the probe ran. The class javadoc carries a convention sheet that says which readings are not KG14's
 print: the feedforward reading, the calibrated gains, and the measured fact that the printed model does
 not reproduce Fig 6A (discovery 12).
 
@@ -308,20 +328,27 @@ seeded generator. For the agreement gates below, the probe writes its r vectors 
 fixture, so the Java run and the probe use identical weights.
 
 Readout (KG14 section 7.3): a protocol class presents a list per batch member and, after each step, records
-the first step at which any chunk exceeds 0.2 and the argmax chunk at that step; no crossing by t = 30 is
+the first step at which any chunk exceeds 0.2 and the argmax chunk at that step (the probe takes the argmax
+at the exact crossing time, so the two can differ only when two chunks are within one step of each other); no crossing by t = 30 is
 "no winner". Exact means the winner's item set equals the list's set and the order of its weights (largest
 first) equals the list's order, the same test as `calibrate.py`'s `trial`.
 
 Time: the step is a power of two, so the pulse edges at multiples of .75 fall on step boundaries, and time
-is computed as n·dt in double. The step is chosen in Phase 2 by one rule: start at 2^-8 and halve until
-every 64-chunk pick is unchanged at the next halving and `RateCheck` reports rate·dt below 1.5 throughout.
+is computed as n·dt in double. An item's pulse is the half-open interval [start, end): it drives every step
+whose start time lies in it, which integrates the probe's open interval exactly. The step is chosen in
+Phase 1 Step 3 by one rule: start at 2^-8 and halve until (a) every pick at 64 and 205 chunks is unchanged
+at the next halving and (b) a test-side bound on the chunk layer's self-derivative (the diagonal of the
+Jacobian of eq 6, computed per cell as `ListParseFigure13Test.selfRateStep` does for eq 5) times dt stays
+below 1.5 over every run. `RateCheck` is not the stability bound: it bounds how far one step moves an
+activity (|rate·dt|, on the gated rate under K5), and it is enabled in the slow tests' JVM through the
+surefire system property `lamina.cortical.rateCheck`. LIST PARSE keeps the legacy step and the legacy
+self-derivative bound, applied to the kit subject too.
 
 #### Kit changes (interfaces)
 
 ```text
 // Illustrative — verify signatures during implementation
 record Hill(float[] cellCoef, Source source, Signal signal)   // K1; scalar constructor fills cellCoef
-Rows.fromSparse(int[] rowStart, int[] srcIndex, float[] value, int valueStride)   // K3, K4 (stride 0 = frozen, shared)
 record RateGate(Source total, float bias, float slope)        // K5; RateGate.none(Source anyOwnCell)
 record Shunt(float decay, float ceiling, float floor, float timeScale, float e)   // K51
 ```
@@ -336,7 +363,7 @@ e = 1.0f). The equivalence test is every cARTWORD gate unchanged.
 | LIST PARSE circuit on the kit | `dynamics.ListParseWorkingMemory`, `ListParseMaskingField`, `ListParseCircuit` | Replace for learning-off use; legacy kept as the oracle and for learning-on tests until ART-q1c2.6 |
 | STORE 2 working memory | `dynamics.GatedItemWorkingMemory` | Replace on the kit; legacy kept as the step-for-step oracle until ART-q1c2.6 (it feeds the legacy learning runs) |
 | KG14-shaped chunk layer | `dynamics.MaskingField` | Replace; legacy kept until ART-q1c2.6 (eq 12 learning). Its feedforward reading (own items) and placeholder gains are not the design's |
-| Role kernels, reductions, masking pass | `cortical.layer`, `cortical.pathway`, `cortical.module` | Extend (K1, K3, K4, K5, K51) |
+| Role kernels, reductions, masking pass | `cortical.layer`, `cortical.pathway`, `cortical.module` | Extend (K1, K5, K51) |
 | Circuit assembly and protocol | `cortical.cartword.CartwordCircuit`, `CartwordProtocol` | Reuse the pattern; new packages `cortical.listparse` and `cortical.kg14` |
 | Fidelity checking | `dynamics.fidelity.OdeFidelityChecker` | Reuse |
 | References for selection | `docs/masking-field/kg14-probe` | Reuse; add the r-vector fixture export |
@@ -344,8 +371,8 @@ e = 1.0f). The equivalence test is every cARTWORD gate unchanged.
 ### Decision Rationale
 
 The selective field is the only one of the four measured that selects the exact list at 205 chunks
-(discoveries 7, 10, 12, 13), and it maps onto the kit with one new kit feature (K5) beyond what LIST PARSE
-already needs. Freezing learning keeps this RDR to population dynamics, which is what the kit's role
+(discoveries 7, 10, 12, 13), and it maps onto the kit with two kit features beyond what LIST PARSE
+already needs: K5, owned here, and K51, owned and settled by RDR-095. Freezing learning keeps this RDR to population dynamics, which is what the kit's role
 kernels hold; learning laws are a different kind of state (K4) and their theory round is ART-q1c2.6.
 Measuring cost on the selective field puts Gap 3's number on the circuit that will actually run the
 follow-on sweeps.
@@ -394,7 +421,7 @@ follow-on sweeps.
 
 - **Printed KG14 with the feedforward term dropped**: no feasible point in two grids (discovery 13).
 - **STORE 2 as a hand-written population outside the role kernels**: the code would exist twice again,
-  which is Gap 1's complaint; K5 costs one multiply.
+  which is Gap 1's complaint; K5 and K51 cost one multiply each per cell.
 - **Wait for the Kazerounian 2012 dissertation**: under indefinite embargo (discovery 12).
 
 ## Trade-offs
@@ -404,9 +431,9 @@ follow-on sweeps.
 - Positive: the claim that one kit serves two papers is tested on LIST PARSE, and a field that selects the
   exact list at 205 chunks exists on the kit, batched.
 - Positive: kit changes are bit-identical for existing circuits, so cARTWORD and LAMINART lose nothing.
-- Negative: the legacy `dynamics` classes stay until ART-q1c2.6, against RDR-093's rule that replaced code
-  is deleted in the same change. They are the oracle for the equivalence tests and carry the learning-on
-  tests. Their deletion is a stated part of ART-q1c2.6.
+- Negative: the legacy `dynamics` classes stay until ART-q1c2.6, under RDR-093's rule that legacy classes
+  are deleted when their callers move. They are the oracle for the equivalence tests and carry the
+  learning-on tests. Their deletion is recorded on bead ART-q1c2.6.
 - Negative: the selective field rests on four calibrated gains and one reading of an undefined term, not
   on KG14's print. It is a KG14-shaped field, and its documentation says so.
 - Negative: the design does not select reliably beyond 205 chunks (discovery 13). Larger fields wait on
@@ -416,8 +443,8 @@ follow-on sweeps.
 
 - **Risk**: FP32 explicit Euler picks a different winner than the double-precision probe, most likely on
   the late hold-out steals where the margins are small.
-  **Mitigation**: the step-halving rule, and every disagreement is examined by halving dt again and by the
-  probe at the same weights. A disagreement is reported, never tuned away.
+  **Mitigation**: the step-halving rule, and the disposition rule of Phase 1 Step 3. A disagreement is
+  reported, never tuned away.
 - **Risk**: the 205-chunk agreement over all ordered lists is a symmetry check (every list is a relabelled
   prefix, measure 5), so it tests code, not new selectivity.
   **Mitigation**: stated in the gate; independent evidence of selectivity at scale is `lamina-8jf`'s job.
@@ -427,7 +454,8 @@ follow-on sweeps.
 
 ### Failure Modes
 
-- Instability is visible: `RateCheck` fails the step with the cell and member.
+- Instability is visible in the tests: the self-derivative bound fails the time-step rule, and `RateCheck`
+  (when enabled) throws with the cell and member once a step moves an activity by more than 1.5.
 - A wrong feedforward reading or weight layout is silent in a single run. It is pinned by tests: the
   feedforward sum against a direct sum over off-set items, every item set's chunks holding distinct
   permutations of one r, and the A0 fidelity check of eq 6 term by term.
@@ -437,43 +465,59 @@ follow-on sweeps.
 
 ### Prerequisites
 
-- [ ] All Critical Assumptions verified
+- [x] Critical Assumptions verified or assigned to a named gate (the two unverified ones are Phase 1
+  Steps 2 and 3)
 - [x] K5 settled (kit-K5-view-095: neutral, with one condition carried into the Test Plan)
 - [ ] The r-vector fixture exported from `kg14-probe` for seeds 0-4 and fields over 4 to 9 items
 
 ### Minimum Viable Validation
 
 The kit selective field, FP32, at 205 chunks, five weight draws, every ordered list of 1 to 4 items:
-every winner identical to the probe's (1025 of 1025 exact). In scope, Phase 2.
+every winner identical to the probe's (1025 of 1025 exact). In scope, Phase 1 Step 3.
 
 ### Phase 1: Code Implementation
 
 #### Step 1: Kit changes
 
-K1, K3, K4, K5 and K51 (unless RDR-095 has built it), each test first. Gate: every cARTWORD test and gate
+K1, K5 and K51 (unless RDR-095 has built it), each test first. Gate: every cARTWORD test and gate
 unchanged; JMH cost of K1 and K5 on `CartwordStepBenchmark` recorded.
 
 #### Step 2: LIST PARSE on the kit
 
 `cortical.listparse`: description record, circuit, protocol. Gates: the A0 fidelity check of eqs 2, 3
 and 5 on the production class against a double-precision reference; the `ListParse*` tests split by one
-rule, applied in code: a test moves to a subject interface run on both the legacy and the kit circuit when
-learning is off or the legacy run leaves W and M bit-identical (checked by the test itself); the rest stay
-legacy-only. Moved tests keep their assertions unchanged.
+rule, applied in code: a test moves when learning is off or the legacy run leaves W and M bit-identical
+(checked by the test itself); the rest stay legacy-only. A moved test runs against a subject interface
+with one implementation per circuit, at batch size 1: `step(input, dt)` and the state accessors the tests
+read today (`x()`, `y()`, `c()`, `argmax()`) plus the structure accessors (`denominator(j)`,
+`overlap(j, k)`, `chunkSize(j)`); the kit implementation copies member 0 of each variable out of the slab
+into the arrays it returns, test code only. Tests that read `w()` or `m()`, and the `ListParseSerialRecall`
+and `ListParseMotorMemory` tests, which read the legacy working memory object, stay legacy-only. Moved
+tests keep their assertions. The kit's masking pass sums in a different order from the legacy loop, so a
+moved test can fail on the kit by rounding alone (legacy passes and the two runs agree within the A0
+tolerance at every step); such a failure is reported, and its tolerance changes only by an RDR revision
+that records the measured difference.
 
 #### Step 3: The selective field on the kit
 
 `cortical.kg14`: description record (chunk enumeration, eq 8 weights from given r), circuit, protocol and
 readout. Gates: A0 fidelity of eqs 2, 3, 6 and 7; STORE 2 against `GatedItemWorkingMemory` step for step;
-the time-step rule; the Minimum Viable Validation; 64 chunks 320 of 320 exact; the hold-out (fields over
-6 to 9 items, prefixes, seeds 0-4, 80 trials) with every pick, right or wrong, identical to the probe's.
+the time-step rule; the Minimum Viable Validation; 64 chunks 320 of 320 exact (hard); the hold-out
+(fields over 6 to 9 items, prefixes, seeds 0-4, 80 trials): 71 of 80 right size, as the probe, and each
+pick compared to the probe's as (item set, order). Disposition of a pick that differs from the probe's, at
+any size: rerun that trial with the probe's equations integrated by explicit Euler in double precision at
+the kit's step and with the kit's readout (a mode added to `kg14.py`). If that run gives the kit's pick, the
+difference is the integration method, and the trial passes and is reported; if it gives the probe's pick,
+the difference is FP32 or a defect, and the gate fails until it is explained.
 
 #### Step 4: Whole-step cost (ART-tvzs.15)
 
 A hand-fused scalar step of the selective field (both areas, same slab layout) and a JMH comparison with
 the role-kernel step at 205 and 3,609 chunks, B = 1 and B = 3. Recorded as ns per step and the ratio. Rule
-for what comes next: if `lamina-8jf`'s pre-declared sweep, projected at the measured step cost, exceeds 8
-hours on one `lab-m` grant, P2 (ART-q1c2.3) precedes it.
+for what comes next: Step 4 also records the cost of one pass of the 80-trial hold-out at the measured
+step cost, which is the unit of `lamina-8jf`'s sweeps. `lamina-8jf`'s protocol declares how many passes
+its sweep takes; if passes times that cost exceeds 8 hours on one `lab-m` grant, P2 (ART-q1c2.3) precedes
+it. The rule and the unit are recorded on the bead.
 
 ### Day 2 Operations
 
@@ -494,17 +538,22 @@ None.
 - **Scenario**: LP08 eqs 2, 3, 5 on the kit — **Verify**: A0 fidelity against a double reference, term by
   term, production class.
 - **Scenario**: moved `ListParse*` tests on the kit subject — **Verify**: same assertions pass; the
-  learning precondition holds for each moved test.
+  learning precondition holds for each moved test; a rounding-only failure is handled as Phase 1 Step 2
+  says.
 - **Scenario**: STORE 2 on the kit against `GatedItemWorkingMemory` over the published pulse protocol —
   **Verify**: x and y agree within the A0 checker's tolerance at every step; retention while I = 0.
 - **Scenario**: feedforward sum and weight layout — **Verify**: direct-sum equality; distinct permutations
   per item set.
+- **Scenario**: gate placement — **Verify**: Z occupies one slot per item in the lower slab, is updated
+  only by x's layer, and the A0 check of eq 7 passes on the production class.
+- **Scenario**: time-step rule — **Verify**: picks at 64 and 205 chunks unchanged at the next halving; the
+  self-derivative bound times dt below 1.5 over every run.
 - **Scenario**: selective field at 64 and 205 chunks, all ordered lists, seeds 0-4 — **Verify**: every
-  winner equals the probe's and is exact.
-- **Scenario**: hold-out at 516 to 3,609 chunks — **Verify**: every pick equals the probe's (71 of 80 right
-  size expected); misses logged as the known limit.
-- **Scenario**: whole-step JMH at 205 and 3,609 chunks, B = 1, 3 — **Verify**: numbers recorded; the P2
-  rule applied.
+  winner exact, 320 of 320 and 1025 of 1025, and equal to the probe's or passed by the disposition rule.
+- **Scenario**: hold-out at 516 to 3,609 chunks — **Verify**: 71 of 80 right size; each pick equal to the
+  probe's as (item set, order) or passed by the disposition rule; misses logged as the known limit.
+- **Scenario**: whole-step JMH at 205 and 3,609 chunks, B = 1, 3 — **Verify**: numbers and the cost of one
+  hold-out pass recorded, and the P2 rule and its unit written on `lamina-8jf`.
 
 ## Validation
 
@@ -516,7 +565,8 @@ JMH results are recorded in T2 and in Research Findings.
 
 ### Performance Expectations
 
-None asserted. Gap 3 is a measurement; its result decides the order of P2 and `lamina-8jf`.
+None asserted. Gap 3 is a measurement; with `lamina-8jf`'s declared pass count it decides the order of P2
+and `lamina-8jf` (Phase 1 Step 4).
 
 ## Finalization Gate
 
@@ -529,9 +579,10 @@ research findings, design principles, and proposed solution.
 
 ### Assumption Verification
 
-Both Critical Assumptions are resolved (one falsified, which redirected the design; one verified). The
-selective field's mapping onto the kit is verified by source search against the kit records named in the
-table above. Agreement of FP32 Euler with the probe is not assumed: it is the Minimum Viable Validation.
+Six Critical Assumptions are listed. The three about the CG87 field are resolved (one falsified, which
+redirected the design; two verified). Of the three the chosen design rests on, the mapping onto the kit is
+verified by source search (T2 `094-research-1`); FP32 agreement with the probe and the moved LIST PARSE
+tests are not assumed: they are the gates of Phase 1 Steps 3 and 2, run before Step 4.
 
 #### API Verification
 
@@ -540,7 +591,7 @@ table above. Agreement of FP32 Euler with the probe is not assumed: it is the Mi
 | `Kernels.shuntRate`, `Shunt`, `Layer4`, `Layer6`, `Layer23` | lamina kit | Source Search |
 | `WeightedSum` (per-target `outCoef`), `Total`, `OffSurround`, `Surround` | lamina kit | Source Search |
 | `FactoredMasking` (`includeSelf`), `Hill`, `Gated`, `Rectified`, `Signal.hill` | lamina kit | Source Search |
-| `Habituated` on `Projection.bottomUpGates`, `AreaPair` | lamina kit | Source Search |
+| `Habituated` as a layer's gate (`GateSet.update`), `Source.otherScratch`, `AreaPair` | lamina kit | Source Search |
 | `OdeFidelityChecker` | lamina tests | Source Search |
 
 ### Scope Verification
