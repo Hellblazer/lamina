@@ -627,3 +627,4 @@ may be trimmed at accept, with the detail kept in the co-design record.
   out of selection; held-out set, Phase 0 tolerance and front-end phase stated. Gate round 2 pending the author's
   acknowledgement that research 3 is assumed.
 - 2026-12-06: Gate round 1 — BLOCKED (1 Critical, 5 Significant, 1 ship-blocker(s)); blob `7bffbd376239`; critique `dyad_rdr/095-gate-critique-2026-12-06-r1`.
+- 2026-12-06: Gate round 2 — PASSED (0 Critical, 0 Significant, 0 ship-blocker(s)); blob `c8f96ec1bf76`; critique `dyad_rdr/095-gate-critique-2026-12-06-r2`.
