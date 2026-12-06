@@ -44,7 +44,11 @@ ART's RDR-089 generative-loop kernel is a third LIST PARSE implementation, outsi
 population dynamics (eqs 2, 3 and 5) run on the kit, with the `ListParse*` tests that Phase 1 Step 2
 moves passing unchanged against it, the claim that one canonical laminar circuit serves both papers is
 untested in this code. The learning laws (eqs 6 and 8) and the tests that depend on them belong to the
-learning RDR (ART-q1c2.6, kit record K4).
+learning RDR (ART-q1c2.6, kit record K4). As built, Step 2 moved 21 tests; 12 run on both circuits and test
+the kit's agreement with the legacy classes, not fidelity to the paper's figures (the other 9 are Figure 13
+cases disabled on both because printed eq 5 does not reach the figure's amplitude). Of the 62 that stay
+legacy-only, 26 touch no weight; moving them is ART-q1c2.7, so deleting the legacy classes does not wait on
+the learning RDR. The legacy code and a second copy of the constants (`ListParseParams`) stay until then.
 
 #### Gap 2: Longer chunks steal short lists, and nothing selects by order
 
@@ -58,7 +62,11 @@ KG14, which shows correct-size selection up to 3,609 chunks (1 to 4 items over 9
 unprinted. CG87's field, reproduced at its corrected constants, fails at the 205-chunk size too (discovery
 10). A KG14-shaped field with calibrated gains selects the exact list at 205 chunks but steals with
 supersets beyond that (discoveries 12, 13). No published field selects exactly from 205 to 3,609 chunks
-as printed. This RDR closes Gap 2 at 205 chunks; 516 to 3,609 chunks is the study `lamina-8jf`.
+as printed. This RDR closes Gap 2 at 205 chunks in sample only: the gains were fitted at 64 and 205
+chunks on the same five weight draws the gates rerun, and the held-out sizes missed their pre-declared bar
+(discovery 13). The answer found is that no published field works and the kit carries a calibrated one.
+Out-of-sample evidence, fresh weight draws at 205 chunks and the sizes from 516 to 3,609 chunks, is the
+study `lamina-8jf`.
 
 #### Gap 3: Whole-step cost at the follow-on's sizes is unmeasured
 
@@ -224,7 +232,8 @@ Sources read:
     gives a ridge E·H·F ≈ 5,600 with any E·L ≥ .3. There every list of 1 to 4 items selects its exact chunk,
     item set and order, at 64 and 205 chunks; order comes from each set's chunks holding the permutations of
     one weight vector. On the held-out sizes the chosen point gets 71 of 80 right and no feasible point
-    does better than 71; the misses are a superset with one unpresented item, winning late, and grow with
+    does better than 71, so the pre-declared hold-out bar of 80 of 80 fails at every feasible point (68 to
+    71); the misses are a superset with one unpresented item, winning late, and grow with
     field size (4 of 20 at 3,609 chunks). The pre-declared rule (centroid of the largest connected
     feasible region) chose E = 1, F = 10, H = 562.341 and L = 17.7828 (the log10 centroid of that region, as decimals
     the probe ran): the chosen point the design uses.
@@ -262,6 +271,14 @@ Sources read:
     readout's per-step argmax is outside this unit. `lamina-8jf` carries the unit and the rule. Code:
     `Kg14Oracle`, `Kg14OracleTest`, `Kg14StepBenchmark`, `Kg14PassSteps` (which computes the pass cost from
     the benchmark's JSON).
+16. The kit changes cost the cARTWORD step 3.6 to 7.4% (Verified, Phase 1 Step 1, ART-q1c2.1.2). JMH on
+    `CartwordStepBenchmark.roleKernel`, base 099a1ca against all of Step 1 (K51, K1, K5), one lab-m grant:
+    +7.0, +3.6, +4.6 and +7.4% at B = 1 reading A, B = 1 printed, B = 3 reading A and B = 3 printed. The
+    fused oracle, which runs no kit code, moved -3.3 to +5.6% between the same runs, so noise is about 5%.
+    Step 1 found and fixed two regressions in the masking pass from K1's per-cell coefficient (ebbf0f1,
+    041de99); after them every `MaskingBenchmark` row is within error, except the per-cell path at B > 1
+    (about 6%), which cARTWORD does not take. Output is bit-identical at every Step 1 commit. Record:
+    T2 `094-s1-kit-costs`.
 
 ### Critical Assumptions
 
@@ -280,10 +297,11 @@ The three above concern the CG87 field, which the design rejects. The chosen des
 - [x] The KG14-shaped field and STORE 2 map onto the kit with K1, K5 and K51 and no new term kind, with the
   habituative gate Z on x's own layer in the lower module — **Status**: Verified — **Method**: Source Search
   (T2 `094-research-1`: `GateSet.update`, `TermSet` gated read, cARTWORD's Z^XL wiring)
-- [ ] FP32 explicit Euler at the chosen step reproduces the probe's picks — **Status**: Unverified —
+- [x] FP32 explicit Euler at the chosen step reproduces the probe's picks — **Status**: Verified
+  (discovery 14) —
   **Method**: Spike; it is the Minimum Viable Validation, Phase 1 Step 3
-- [ ] The LIST PARSE tests Phase 1 Step 2 moves pass on the kit with their existing tolerances —
-  **Status**: Unverified — **Method**: Spike; Phase 1 Step 2
+- [x] The LIST PARSE tests Phase 1 Step 2 moves pass on the kit with their existing tolerances —
+  **Status**: Verified (Step 2: 12 of 12 live moved tests pass on both; 9 disabled on both) — **Method**: Spike; Phase 1 Step 2
 
 ## Proposed Solution
 
@@ -476,7 +494,9 @@ follow-on sweeps.
 
 - Positive: the claim that one kit serves two papers is tested on LIST PARSE, and a field that selects the
   exact list at 205 chunks exists on the kit, batched.
-- Positive: kit changes are bit-identical for existing circuits, so cARTWORD and LAMINART lose nothing.
+- Positive: kit changes are bit-identical for existing circuits, so cARTWORD and LAMINART lose no
+  correctness. They cost time: the cARTWORD role-kernel step is 3.6 to 7.4% slower after K1, K5 and K51,
+  against run-to-run noise of about 5% (discovery 16).
 - Negative: the legacy `dynamics` classes stay until ART-q1c2.6, a departure from RDR-093's rule that
   replaced code is deleted in the same change. They are the oracle for the equivalence tests and carry
   the learning-on tests and the tests that stay legacy-only (Phase 1 Step 2). Their deletion is recorded
@@ -494,7 +514,8 @@ follow-on sweeps.
   reported, never tuned away.
 - **Risk**: the 205-chunk agreement over all ordered lists is a symmetry check (every list is a relabelled
   prefix, measure 5), so it tests code, not new selectivity.
-  **Mitigation**: stated in the gate; independent evidence of selectivity at scale is `lamina-8jf`'s job.
+  **Mitigation**: stated in the gate and in Gap 2; independent evidence is `lamina-8jf`'s job, which
+  carries fresh weight draws at 205 chunks as well as the sizes from 516 to 3,609 chunks.
 - **Risk**: K51 is built by RDR-095 at the same time.
   **Mitigation**: the codesign protocol; the first implementation builds it once with both RDRs'
   equivalence tests.
@@ -512,10 +533,11 @@ follow-on sweeps.
 
 ### Prerequisites
 
-- [ ] All Critical Assumptions resolved: four of six are (one falsified, three verified); the remaining two are the gates of Phase 1
-  Steps 2 and 3, which run before Step 4
+- [x] All Critical Assumptions resolved: one falsified, five verified; the last two by the gates of Phase 1
+  Steps 2 and 3
 - [x] K5 settled (kit-K5-view-095: neutral, with one condition carried into the Test Plan)
-- [ ] The r-vector fixture exported from `kg14-probe` for seeds 0-4 and fields over 4 to 9 items
+- [x] The r-vector fixture exported from `kg14-probe` for seeds 0-4 and fields over 4 to 9 items
+  (`src/test/resources/com/hellblazer/lamina/cortical/kg14/r-vectors.txt`)
 
 ### Minimum Viable Validation
 
@@ -570,7 +592,9 @@ implementations, so none failed on the kit by rounding; 9 are Figure 13 gaps dis
 on the legacy circuit alone. `timeStepConvergedAndStable` is among the 12: the kit's Figure 13 runs are held
 to the same convergence and stability bars as the legacy runs. The split test checks these counts against
 the classes and fails if the total moved is zero; a change that lowers a class's moved count edits this
-table first.
+table first. By rule, the 62 legacy-only tests are: 35 that read W or M, 11 that call the recall or motor
+memory classes, 9 that write legacy state, 6 that reach only outside the surface, and 1 kept by the harness.
+The 26 that touch no weight are ART-q1c2.7.
 
 | Class | Moved | Legacy-only |
 |---|---|---|
@@ -634,6 +658,7 @@ None.
 - **Scenario**: a role kernel built with a rate gate other than `RateGate.none` where RDR-095's
   equilibrium solves (K55, K57) would run — **Verify**: refused at construction, or the solve applies the
   same factor; a test pins that no LAMINART population carries a gate (condition of kit-K5-view-095).
+  Deferred to ART-q1c2.2.6: the solves are RDR-095's K55 and K57, which this RDR does not build.
 - **Scenario**: LP08 eqs 2, 3, 5 on the kit — **Verify**: A0 fidelity against a double reference, term by
   term, production class.
 - **Scenario**: moved `ListParse*` tests on the kit subject — **Verify**: same assertions pass; the
@@ -654,7 +679,8 @@ None.
 - **Scenario**: hold-out at 516 to 3,609 chunks — **Verify**: each pick equal to the probe's as (item set,
   order) or passed by the Step 3 rerun rule or its symmetric-tie case; right-size count reported against
   the probe's 71 of 80;
-  misses logged as the known limit.
+  misses logged as the known limit. This gates agreement with the probe; the kit's own right-size count is
+  reported, not gated.
 - **Scenario**: whole-step JMH at 205 and 3,609 chunks against the hand-fused step, and the role-kernel
   step at 516, 1,099, 2,080 and 3,609 chunks, B = 1, 3 — **Verify**: numbers and the cost of one hold-out
   pass recorded, and the P2 rule and its unit written on `lamina-8jf`.
@@ -664,8 +690,9 @@ None.
 ### Testing Strategy
 
 The gates above, run through the Maven test suite; the 205-chunk, hold-out and JMH runs are tagged slow
-and run through `lab-remote`. Done means every Test Plan scenario passes, and the hold-out agreement and
-JMH results are recorded in T2 and in Research Findings.
+and run through `lab-remote`. Done means every Test Plan scenario passes except the rate-gate scenario deferred to
+ART-q1c2.2.6, and the hold-out agreement and JMH results are recorded in T2 and in Research Findings
+(discoveries 14 to 16).
 
 ### Performance Expectations
 
@@ -745,3 +772,4 @@ not copied here: they live in the T2 gate records, which keeps the design sectio
 - 2026-12-06: Step 2 amended to the S2 code (ART-q1c2.1.3): "calls" for the recall classes, as the split applies it; the parameter record is a copy, with the reason; how the split reads construction; the one test kept because its legacy run moves the weights; the per-class counts.
 - 2026-12-06: Step 2 amended to the reviewed S2 fixes (ART-q1c2.1.3): the rule reads a test's code, not its assertions; legacy-only parameter options are outside the surface and the surface's description extras are named; the classifier's added checks and the harness scope; 12 of the 21 moved tests run, 9 are disabled on both; `timeStepConvergedAndStable` moved, so Figure 13 is 20 moved, 8 legacy-only.
 - 2026-12-06: Step 3 hold-out disposition amended (ART-q1c2.1.4): a difference that is a symmetric tie between the kit's chunk and the Euler rerun's chunk (same size, equal weights on every presented item, equal c at the crossing step) passes as explained; three trials pass this way. Decided after the S3 test review (critique `ART/critique-77a189acc9839e29a736882ccad17d8458b87f09-ART-q1c2.1.4-2026-12-06-r1`).
+- 2026-12-06: Close critique findings fixed in the text (critique `dyad_rdr/094-close-critique-2026-12-06-r1`): Gap 1 states what the moved tests cover and the 26 weight-free legacy-only tests (ART-q1c2.7); Gap 2 and discovery 13 state that 205 chunks is in sample and the hold-out missed its 80 of 80 bar; discovery 16 records the Step 1 cost; the rate-gate scenario is deferred to ART-q1c2.2.6; the hold-out gates agreement only; checklist boxes ticked.
