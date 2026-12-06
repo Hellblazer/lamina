@@ -240,7 +240,7 @@ The three above concern the CG87 field, which the design rejects. The chosen des
   (T2 `094-research-1`: `GateSet.update`, `TermSet` gated read, cARTWORD's Z^XL wiring)
 - [ ] FP32 explicit Euler at the chosen step reproduces the probe's picks — **Status**: Unverified —
   **Method**: Spike; it is the Minimum Viable Validation, Phase 1 Step 3
-- [ ] The LIST PARSE tests that learning does not touch pass on the kit with their existing tolerances —
+- [ ] The LIST PARSE tests Phase 1 Step 2 moves pass on the kit with their existing tolerances —
   **Status**: Unverified — **Method**: Spike; Phase 1 Step 2
 
 ## Proposed Solution
@@ -341,7 +341,8 @@ Phase 1 Step 3 by one rule: start at 2^-8 and halve until (a) every pick at 64 a
 at the next halving and (b) a test-side bound on the magnitude of the chunk layer's self-derivative (the
 diagonal of the Jacobian of eq 6, computed per cell as `ListParseFigure13Test.selfRateStep` does for
 eq 5) times dt stays below 1.5 over every run at every size, the hold-out included. `RateCheck` is not the stability bound: it bounds how far one step moves an
-activity (|rate·dt|, on the gated rate under K5), and it is enabled in the slow tests' JVM through the
+activity (|rate·dt|, where under K5 the rate is the one the step applies, g_b times the shunting rate over
+the time scale, as kit record K5 revision 3 states), and it is enabled in the slow tests' JVM through the
 surefire system property `lamina.cortical.rateCheck`. LIST PARSE keeps the legacy step and the legacy
 self-derivative bound, applied to the kit subject too.
 
@@ -490,13 +491,13 @@ unchanged; JMH cost of K1, K5 and K51 on `CartwordStepBenchmark` recorded.
 and 5 on the production class against a double-precision reference; the `ListParse*` tests split by one
 rule, applied in code. A test stays legacy-only if its assertions read W or M (through any accessor), if
 it writes state into the legacy arrays, if it constructs or reads `ListParseSerialRecall` or
-`ListParseMotorMemory` (they hold the legacy working memory object), or if it calls a method the kit
-subject does not provide. Every other test moves, provided a harness run of the same test on the legacy
+`ListParseMotorMemory` (they take the legacy working memory, or its y array, as input), or if it calls
+anything outside the kit subject's surface. Every other test moves, provided a harness run of the same test on the legacy
 classes leaves W and M bit-identical; the harness checks that outside the test body. A moved test runs
-against a subject interface with one implementation per circuit, at batch size 1, whose methods are the
-legacy methods the moved tests call (the set is derived from the test sources in code and pinned by a
-test, not listed here); the kit implementation returns member 0 of each variable copied out of the slab,
-test code only. The classification is recorded in the test classes. Moved tests keep their assertions. The kit's masking pass sums in a different order from the legacy loop, so a
+against a subject interface with one implementation per circuit, at batch size 1. Its surface is fixed
+here: reset, step, member 0 of each population variable (copied out of the slab in the kit
+implementation), and the description values chunk size, overlap, masking denominator and parameters (the
+values `ListParseFigure13Test.selfRateStep` reads). Test code only. The classification is recorded in the test classes. Moved tests keep their assertions. The kit's masking pass sums in a different order from the legacy loop, so a
 moved test can fail on the kit by rounding alone (legacy passes and the two runs agree within the A0
 tolerance at every step); such a failure is reported, and its tolerance changes only by an RDR revision
 that records the measured difference.
@@ -521,9 +522,10 @@ the role-kernel step at 205 and 3,609 chunks, B = 1 and B = 3. Recorded as ns pe
 for what comes next: Step 4 also measures the role-kernel step at the hold-out sizes (516, 1,099, 2,080
 and 3,609 chunks), B = 1 and B = 3, and records the cost of one pass of the 80-trial hold-out: each
 trial's steps from Step 3's chosen step and its crossing time (t = 30 for a trial with no winner) times
-that size's step cost. That pass cost is the unit of `lamina-8jf`'s sweeps. `lamina-8jf`'s protocol declares how many passes
+that size's step cost at B = 1 (each hold-out trial is a separate single-list run; the B = 3 cost is
+recorded beside it). That pass cost is the unit of `lamina-8jf`'s sweeps. `lamina-8jf`'s protocol declares how many passes
 its sweep takes; if passes times that cost exceeds 8 hours on one `lab-m` grant, P2 (ART-q1c2.3) precedes
-it. The rule and the unit are recorded on the bead.
+it. The rule and the unit are recorded on `lamina-8jf`.
 
 ### Day 2 Operations
 
@@ -552,6 +554,8 @@ None.
   per item set.
 - **Scenario**: gate placement — **Verify**: Z occupies one slot per item in the lower slab, is updated
   only by x's layer, and the A0 check of eq 7 passes on the production class.
+- **Scenario**: `RateCheck` under K5 — **Verify**: on a gated population the checked value is g_b times
+  the shunting rate over the time scale times dt (a gate of 0 never throws).
 - **Scenario**: time-step rule — **Verify**: picks at 64 and 205 chunks unchanged at the next halving; the
   self-derivative bound times dt below 1.5 over every run.
 - **Scenario**: selective field at 64 and 205 chunks, all ordered lists, seeds 0-4 — **Verify**: every
@@ -581,8 +585,8 @@ and `lamina-8jf` (Phase 1 Step 4).
 ### Contradiction Check
 
 Gap 1 asked for every `ListParse*` test passing on the kit; this design moves only the tests Phase 1 Step 2
-classifies as movable (learning untouched, no state writes, no serial-recall or motor-memory objects), by
-K4. Gap 1's text is narrowed to say so. Gap 2 asked for selectivity from 205 to 3,609
+classifies as movable (no W or M read, no state writes, no serial-recall or motor-memory use, nothing
+outside the subject surface); K4 decides only the first of these. Gap 1's text is narrowed to say so. Gap 2 asked for selectivity from 205 to 3,609
 chunks; the design commits to 205, and discovery 13 records why. No other contradictions found between
 research findings, design principles, and proposed solution.
 
