@@ -217,7 +217,9 @@ integrated. Eq 8 rectifies the kernel D, not the sum R. S = gamma [R + L - |R - 
 polarity sum C = S_k + S_(k+K) has no kit form, since WeightedSum assigns to its output rather than accumulating, so
 S and C are circuit-level code, run after the A' pass (K57 stage 4, K56). The product [u]+ (1 + A) needs a new kind,
 Product(coef, a, b), which the kit does not have; Gated is left untouched (K56). The retina (eqs 1 to 3) depends
-only on I and stays outside the loop. Phase 1 Step 5 builds and tests the front end.
+only on I, so it is computed once per stimulus, outside the loop. Its Gaussian G (eq 3) is the same kernel that the
+LGN feedback B uses (eq 7), so one G is built and shared. Phase 1 Step 5 builds and tests the retina and the rest of
+the front end.
 
 ### Technical Design
 
@@ -438,9 +440,10 @@ Projection term read from area 2 at a cell of area 1 lands on the cell with the 
 
 #### Step 5: Front end in the loop (K56)
 
-Build the LGN (eqs 4 to 7; A and B read layer 6 x) and the oriented cells (eqs 8 to 12). Test: the integrated LGN step
-against the printed ODE (fidelity) with A nonzero; the oriented cells against the printed formula at a fixed input; one
-closed-loop step against a hand-run of the same order.
+Build the retina (eqs 1 to 3, with the Gaussian G of eq 3 built once and shared with the LGN feedback B), the LGN (eqs 4
+to 7; A and B read layer 6 x) and the oriented cells (eqs 8 to 12). Test: the retina against eqs 1 to 3 at a fixed I
+(sigma1 = 1); the integrated LGN step against the printed ODE (fidelity) with A nonzero; the oriented cells against the
+printed formula at a fixed input; one closed-loop step against a hand-run of the same order.
 
 #### Step 6: Staged step order (K57)
 
@@ -454,8 +457,8 @@ fixed points. (4) Construction refuses an equilibrium cycle. (5) RateCheck does 
 
 ### Phase 2: One area, expression test
 
-Build V1 (layers 6, 4, 2/3 with the interneurons) on the kit at the reduced lattice. Test: production step against
-the FP64 copy within the Phase 0 bound. Mutation tests: flip eq 17's drive sign, drop the (1 - y) factor, and check
+Build V1 (the front end of Step 5, then layers 6, 4, 2/3 with the interneurons) on the kit at the reduced lattice.
+Test: production step against the FP64 copy of eqs 1 to 21 within the Phase 0 bound. Mutation tests: flip eq 17's drive sign, drop the (1 - y) factor, and check
 that each test fails. This test closes the Gap 4 first-claim tests for area 1, over eqs 1 to 21 as listed in Closure of Gap 4 (eq 14's V21 term
 set to zero because no area 2 exists yet). A failure is recorded as a kit defect.
 
@@ -517,7 +520,7 @@ scope for this RDR and are listed as open. The layer 6 to 4 reading (Gap 5) is n
 Gap 4's first claim (the kit expresses the equations of LAMINART's two areas, term by term) is closed by the Phase 2
 expression test for area 1 (eqs 1 to 21: eqs 1 to 3 by its FP64 copy, eqs 4 to 12 as built in Phase 1 Step 5, eq 13 the rectifier F, eq 14 without V21, eqs 15 and 18 as the equilibria of eqs 14 and 17, eqs 16, 17, 19 to 21), by the
 Phase 3 coupled test for eq 14's V21 term, and by the Phase 3 area 2 test for eqs 22 and 23 with the V12 terms. The
-front end is split: eqs 4 to 12 (the LGN and oriented cells, inside the circuit loop, with the Product kind of K56) are built by Phase 1 Step 5, and eqs 1 to 3 (the retina, outside the loop) are checked by the Phase 2 FP64 copy. Its second claim (the production circuit reproduces the figures) is reported as evidence: the held-out
+front end is split: eqs 4 to 12 (the LGN and oriented cells, inside the circuit loop, with the Product kind of K56) are built by Phase 1 Step 5, and eqs 1 to 3 (the retina, computed outside the loop) are built by Phase 1 Step 5 and checked by the Phase 2 FP64 copy. Its second claim (the production circuit reproduces the figures) is reported as evidence: the held-out
 results, with the readings in force. A held-out miss is a finding, and it does not by itself reopen the kit claim.
 A miss traced to a kit defect (a failed mutation or equivalence test) does reopen it.
 
