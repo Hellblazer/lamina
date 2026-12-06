@@ -40,8 +40,9 @@ public final class TermSet {
     private final float[] recCoef, recGamma;
     private final int[] recBuf, recOff;
 
-    private final float[] hilCoef, hilGamma, hilLo, hilH2;
-    private final int[] hilBuf, hilOff, hilN;
+    private final float[][] hilCell;
+    private final float[] hilGamma, hilLo, hilH2;
+    private final int[] hilBuf, hilOff, hilN, hilStride;
 
     private final float[] ghCoef, ghGamma, ghLo, ghH2;
     private final int[] ghBuf, ghOff, ghN, ghGate, ghEnBuf, ghEnOff;
@@ -116,13 +117,14 @@ public final class TermSet {
             recOff[t] = d.source().offset();
         }
         n = hil.size();
-        hilCoef = new float[n]; hilGamma = new float[n]; hilLo = new float[n]; hilH2 = new float[n];
-        hilBuf = new int[n]; hilOff = new int[n]; hilN = new int[n];
+        hilCell = new float[n][]; hilGamma = new float[n]; hilLo = new float[n]; hilH2 = new float[n];
+        hilBuf = new int[n]; hilOff = new int[n]; hilN = new int[n]; hilStride = new int[n];
         for (int t = 0; t < n; t++) {
             Hill d = hil.get(t);
             Signal s = d.signal();
-            hilCoef[t] = d.coef(); hilGamma[t] = s.gamma(); hilLo[t] = s.lowerBound(); hilH2[t] = s.h2();
+            hilCell[t] = d.cellCoef(); hilGamma[t] = s.gamma(); hilLo[t] = s.lowerBound(); hilH2[t] = s.h2();
             hilN[t] = s.n(); hilBuf[t] = d.source().buffer(); hilOff[t] = d.source().offset();
+            hilStride[t] = hilCell[t].length == 1 ? 0 : 1; // one shared coefficient reads entry 0 for every cell
         }
         n = gh.size();
         ghCoef = new float[n]; ghGamma = new float[n]; ghLo = new float[n]; ghH2 = new float[n];
@@ -190,7 +192,7 @@ public final class TermSet {
         float p = linear(table, base, 0f);
         p = gated(table, cur, base, p);
         p = rectified(table, base, p);
-        p = hill(table, base, p);
+        p = hill(table, base, i, p);
         p = gatedHill(table, cur, base, b, p);
         p = hillOfGated(table, cur, base, i, p);
         return hillTimesGate(table, cur, base, i, p);
@@ -223,10 +225,10 @@ public final class TermSet {
         return p;
     }
 
-    private float hill(float[][] table, int base, float p) {
-        for (int t = 0; t < hilCoef.length; t++) {
+    private float hill(float[][] table, int base, int i, float p) {
+        for (int t = 0; t < hilGamma.length; t++) {
             float u = Kernels.rectified(table[hilBuf[t]][hilOff[t] + base], hilGamma[t], hilLo[t]);
-            float v = Kernels.hill(u, hilN[t], hilH2[t]) * hilCoef[t];
+            float v = Kernels.hill(u, hilN[t], hilH2[t]) * hilCell[t][i * hilStride[t]];
             values[hilAt + t] = v;
             p += v;
         }
@@ -297,12 +299,17 @@ public final class TermSet {
                 out[k] += Kernels.rectified(src[o + k], gamma, 0f) * c;
             }
         }
-        for (int t = 0; t < hilCoef.length; t++) {
+        for (int t = 0; t < hilGamma.length; t++) {
             float[] src = table[hilBuf[t]];
-            int o = hilOff[t], e = hilN[t];
-            float c = hilCoef[t], gamma = hilGamma[t], lo = hilLo[t], h2 = hilH2[t];
-            for (int k = 0; k < n; k++) {
-                out[k] += Kernels.hill(Kernels.rectified(src[o + k], gamma, lo), e, h2) * c;
+            float[] cell = hilCell[t];
+            int o = hilOff[t], e = hilN[t], stride = hilStride[t];
+            float gamma = hilGamma[t], lo = hilLo[t], h2 = hilH2[t];
+            for (int i = 0; i < cells; i++) {
+                float c = cell[i * stride];
+                for (int b = 0; b < batch; b++) {
+                    int k = i * batch + b;
+                    out[k] += Kernels.hill(Kernels.rectified(src[o + k], gamma, lo), e, h2) * c;
+                }
             }
         }
         for (int t = 0; t < ghCoef.length; t++) {

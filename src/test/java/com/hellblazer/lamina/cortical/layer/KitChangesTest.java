@@ -4,16 +4,19 @@ package com.hellblazer.lamina.cortical.layer;
 import com.hellblazer.lamina.cortical.kernel.Kernels;
 import com.hellblazer.lamina.cortical.kernel.Signal;
 import com.hellblazer.lamina.cortical.pathway.Habituated;
+import com.hellblazer.lamina.cortical.pathway.Hill;
 import com.hellblazer.lamina.cortical.pathway.Linear;
 import com.hellblazer.lamina.cortical.pathway.Modulatory;
 import com.hellblazer.lamina.cortical.pathway.OffSurround;
 import com.hellblazer.lamina.cortical.pathway.Source;
 import com.hellblazer.lamina.cortical.pathway.Term;
+import com.hellblazer.lamina.cortical.pathway.TermSet;
 import org.junit.jupiter.api.Test;
 
 import java.util.Random;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 /**
@@ -119,5 +122,80 @@ class KitChangesTest {
                 }
             }
         }
+    }
+
+    // ---------------------------------------------------------------- K1
+
+    @Test
+    void k1ScalarHillIsAUniformCoefficientBitForBit() {
+        Term scalar = new Hill(0.37f, Source.cur(0), SIG);
+        Term perCell = new Hill(new float[] {0.37f, 0.37f, 0.37f}, Source.cur(0), SIG);
+        Shunt s = new Shunt(0.1f, 1f, 1f, 1f);
+        float[][] t = table(11, 0f, 0f);
+        float[] a = step(new Layer23(0, CELLS, s, new Term[] {scalar}, new Term[0], new Habituated[0]), t);
+        float[] b = step(new Layer23(0, CELLS, s, new Term[] {perCell}, new Term[0], new Habituated[0]), t);
+        for (int k = 0; k < N; k++) {
+            assertBits(a[k], b[k], "eval, slot " + k);
+        }
+        float[] fa = new float[N], fb = new float[N];
+        new TermSet(scalar).fill(t, fa, CELLS, BATCH);
+        new TermSet(perCell).fill(t, fb, CELLS, BATCH);
+        for (int k = 0; k < N; k++) {
+            assertBits(fa[k], fb[k], "fill, slot " + k);
+        }
+    }
+
+    @Test
+    void k1ScalarHillValueIsTheSignalTimesTheCoefficient() {
+        float[][] t = table(12, 0f, 0f);
+        float[] out = new float[N];
+        new TermSet(new Hill(0.37f, Source.cur(0), SIG)).fill(t, out, CELLS, BATCH);
+        for (int k = 0; k < N; k++) {
+            float u = Kernels.rectified(t[Source.CUR][k], SIG.gamma(), SIG.lowerBound());
+            assertBits(Kernels.hill(u, SIG.n(), SIG.h2()) * 0.37f, out[k], "slot " + k);
+        }
+    }
+
+    @Test
+    void k1APerCellCoefficientScalesOnlyItsOwnCell() {
+        float[] coef = {0.2f, 5f, 0.7f};
+        TermSet set = new TermSet(new Hill(coef, Source.cur(0), SIG));
+        float[][] t = table(13, 0f, 0f);
+        float[] filled = new float[N];
+        set.fill(t, filled, CELLS, BATCH);
+        for (int i = 0; i < CELLS; i++) {
+            for (int b = 0; b < BATCH; b++) {
+                int k = i * BATCH + b;
+                float u = Kernels.rectified(t[Source.CUR][k], SIG.gamma(), SIG.lowerBound());
+                float expected = Kernels.hill(u, SIG.n(), SIG.h2()) * coef[i];
+                assertBits(expected, set.eval(t, k, i, b), "eval cell " + i + " member " + b);
+                assertBits(expected, filled[k], "fill cell " + i + " member " + b);
+            }
+        }
+        // changing cell 1's coefficient changes cell 1's step and no other
+        Shunt s = new Shunt(0.1f, 1f, 1f, 1f);
+        float[] base = step(new Layer23(0, CELLS, s, new Term[] {new Hill(new float[] {1f, 1f, 1f}, Source.cur(0), SIG)},
+                                        new Term[0], new Habituated[0]), t);
+        float[] one = step(new Layer23(0, CELLS, s, new Term[] {new Hill(new float[] {1f, 3f, 1f}, Source.cur(0), SIG)},
+                                       new Term[0], new Habituated[0]), t);
+        for (int i = 0; i < CELLS; i++) {
+            for (int b = 0; b < BATCH; b++) {
+                int k = i * BATCH + b;
+                if (i == 1) {
+                    assertNotEquals(base[k], one[k], "cell 1 member " + b);
+                } else {
+                    assertBits(base[k], one[k], "cell " + i + " member " + b);
+                }
+            }
+        }
+    }
+
+    @Test
+    void k1HillCopiesItsCoefficientsAndRefusesAnEmptyArray() {
+        float[] coef = {1f, 2f};
+        Hill h = new Hill(coef, Source.cur(0), SIG);
+        coef[0] = 9f;
+        assertEquals(1f, h.cellCoef()[0], 0f);
+        assertThrows(IllegalArgumentException.class, () -> new Hill(new float[0], Source.cur(0), SIG));
     }
 }
