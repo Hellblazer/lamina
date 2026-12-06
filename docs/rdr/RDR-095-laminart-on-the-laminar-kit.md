@@ -60,7 +60,7 @@ pyramids as a Layer23 instance, with no change to Layer4 (K54 withdrawn).
 
 The kit indexes cells by one number. LAMINART's cells are indexed by (row, column, orientation), and the bipole
 kernel depends on relative position and orientation. The two areas and their connections are already expressible
-(Projection and AreaPair, which CartwordCircuit uses). So Gap 2 is the lattice index only, closed by Phase 1 Step 5.
+(Projection and AreaPair, which CartwordCircuit uses). So Gap 2 is the lattice index only, closed by Phase 1 Step 4.
 
 #### Gap 3: The kit's shunt has one form, and two printed equations need another
 
@@ -246,7 +246,7 @@ step(dt): phase A reductions (weighted sums over rows); phase B cell updates, on
 | Proposed Component | Existing Module | Decision |
 | --- | --- | --- |
 | Weighted sum over rows (K50) | `pathway.WeightedSum`, `pathway.Rows` | Extend: build Rows from a sparse description. No gated kind (the shunt's floor supplies the own-state factor). |
-| Lattice geometry | none (one flat cell index) | Extend: a parameter record; a 1D population is the degenerate lattice. |
+| Lattice geometry | none (one flat cell index) | None in the kit. LAMINART owns its lattice index at circuit level (K3 revision 3; Phase 1 Step 4). |
 | Additive population form (K51) | `layer.Shunt` | Extend: a data flag e; e = 1 is today's form, bit for bit. |
 | Inter-area connections | `pathway.Projection`, `module.AreaPair` | Reuse. No change (K52 withdrawn). |
 | Input front end (K53) | none | New, outside the kit. |
@@ -394,29 +394,33 @@ the same matrix.
 Build eq 17's population as a Layer23 instance, with decay 1, ceiling 1, floor 1. Test: a fidelity test of the
 production class against eq 17 term by term, at a fixed input.
 
-#### Step 4: Front end
+#### Step 4: Lattice index (no kit change)
 
-Build the LGN (eqs 4 to 7, integrated) and the oriented cells (eqs 8 to 12). Test: the integrated LGN step against the
+Map (row, column, orientation) to the flat cell index that the Rows of each lattice population use, with one layout
+shared by area 1 and area 2. The kit sees only flat indices. The index belongs to the LAMINART circuit, not to the kit:
+K3 revision 3 (owned by RDR-094) puts lattice geometry at circuit level. Layers 6, 4 and 2/3 and the input buffer use
+this layout; the LGN has no orientation axis and does not. Test: on a 3 by 4 lattice with two orientations (non-square,
+so a row-stride and a column-stride mix-up show), the index gives the offsets of a hand-enumerated table. Test: a
+Projection term read from area 2 at a cell of area 1 lands on the cell with the same (row, column, orientation).
+
+#### Step 5: Front end
+
+Build the LGN (eqs 1 to 7, integrated) and the oriented cells (eqs 8 to 12). Test: the integrated LGN step against the
 printed ODE (fidelity); the oriented cells against the printed formula at a fixed input.
-
-#### Step 5: Lattice index (no kit change)
-
-Map (row, column, orientation) to the flat cell offset that every population's Rows and Source reads use, with one
-layout shared by area 1 and area 2. The kit sees only flat cell offsets. This step lives in the LAMINART module, not a
-kit change: K3 revision 3 (owned by RDR-094) puts lattice geometry at circuit level, and this step is the 095 use of it. Test: on a 3 by 3 lattice with two orientations, the
-index gives the offsets of a hand-enumerated table, and a two-area pair built on it asserts that both areas share it.
 
 ### Phase 2: One area, expression test
 
 Build V1 (layers 6, 4, 2/3 with the interneurons) on the kit at the reduced lattice. Test: production step against
 the FP64 copy within the Phase 0 bound. Mutation tests: flip eq 17's drive sign, drop the (1 - y) factor, and check
-that each test fails. Gap 4's first claim is closed here for area 1 (eqs 1 to 17 and 19 to 21), or the failure is
-recorded as a kit defect.
+that each test fails. Gap 4's first claim is closed here for area 1 (eqs 1 to 17 and 19 to 21, with eq 14's V21 term
+set to zero because no area 2 exists yet), or the failure is recorded as a kit defect.
 
 ### Phase 3: Two areas, figure gates
 
-Add V2 with the existing Projection terms. Test: production area 2 (eqs 22 and 23, with the V21 and V12 terms)
-against an FP64 copy within the Phase 0 bound, and a mutation test that drops eq 23's V12 term and must fail. Then run
+Add V2 with the existing Projection terms. Test: production area 2 (eqs 22 and 23, with the V12 terms only) against an
+FP64 copy within the Phase 0 bound, and a mutation test that drops eq 23's V12 term and must fail. Test: area 1 coupled
+to area 2, with eq 14's V21 term live, against an FP64 copy within the Phase 0 bound, and a mutation test that drops
+V21 and must fail. The area 1 value fed to V12 uses the same input as the area 2 copy. Then run
 gate G1 and G3 on the calibration figures (1b, 3), where the kernel
 scale R1 is set. Then run G4 and G5 on the held-out figures (4c, 5c) with the readings frozen. The stiffness check is
 repeated at the calibrated readings.
@@ -465,8 +469,10 @@ scope for this RDR and are listed as open. The layer 6 to 4 reading (Gap 5) is n
 
 ### Closure of Gap 4
 
-Gap 4's first claim (the kit expresses every printed equation of LAMINART, term by term) is closed by the Phase 2
-expression test for area 1 and by the Phase 3 area 2 test for eqs 22 and 23 and the inter-area terms. Its second claim (the production circuit reproduces the figures) is reported as evidence: the held-out
+Gap 4's first claim (the kit expresses the equations of LAMINART's two areas, term by term) is closed by the Phase 2
+expression test for area 1 (eqs 14 without V21, 15 and 18 as the equilibria of eqs 14 and 17, 16, 17, 19 to 21), by the
+Phase 3 coupled test for eq 14's V21 term, and by the Phase 3 area 2 test for eqs 22 and 23 with the V12 terms. The
+front end (eqs 1 to 12, outside the kit) is closed by Phase 1 Step 5. Its second claim (the production circuit reproduces the figures) is reported as evidence: the held-out
 results, with the readings in force. A held-out miss is a finding, and it does not by itself reopen the kit claim.
 A miss traced to a kit defect (a failed mutation or equivalence test) does reopen it.
 
@@ -486,7 +492,7 @@ truth; this table is a pointer.
 | --- | --- | --- | --- |
 | K1 per-cell signal coefficient (revision 2, Hill only) | 094 | per-cell coefficient on plain Hill | 095 view revision 2 neutral; 094 owner revision 2 |
 | K2 per-population time step (revision 2, option a) | 094 | one global dt | settled, no kit change; 095 view revision 2 neutral |
-| K3 parametric assembly (revision 2, sparse rows) | 094 | sparse rows; lattice geometry; masking stays factored | serves; 095 view revision 2 |
+| K3 parametric assembly (revision 3, sparse rows) | 094 | sparse rows; masking stays factored; no geometry in the kit (circuit level) | serves on revision 2; 095 relies on revision 3, view to be refreshed |
 | K4 synapse state (revision 2, value stride) | 094 | frozen-weight layout with a value stride | neutral; 095 view revision 2 |
 | K50 weighted sum from a sparse description (revision 3, ungated) | 095 | rows built from a description; no gated kind | 094 view on revision 3 pending |
 | K51 additive population form (flag e) | 095 | eqs 19 and 21 without (1 - x) | 094 view neutral, settled |
