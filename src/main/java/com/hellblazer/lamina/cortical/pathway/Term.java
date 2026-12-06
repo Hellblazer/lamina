@@ -9,7 +9,7 @@ package com.hellblazer.lamina.cortical.pathway;
  * <p>Every kind reads {@link #source()} at the target cell's index. A gate is the offset of the habituative
  * transmitter Z in the reading module's own slab, indexed like the source.
  */
-public sealed interface Term permits Linear, Gated, Rectified, Hill, GatedHill, HillOfGated {
+public sealed interface Term permits Linear, Gated, Rectified, Hill, GatedHill, HillOfGated, HillTimesGate {
 
     /** The term's input, read at the target cell's index. */
     Source source();

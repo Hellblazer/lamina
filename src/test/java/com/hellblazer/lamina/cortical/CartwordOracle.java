@@ -5,7 +5,8 @@ package com.hellblazer.lamina.cortical;
  * Hand-fused FP32 cARTWORD step over the production's batched slab layout: two slabs
  * {@code [variable][cell][batch]} (lower 30, upper 39 per member), simultaneous explicit Euler, every
  * equation written inline. The reference point for the role-kernel step: equivalence in tests, speed in the
- * JMH benchmark. No production import.
+ * JMH benchmark. No production import. Reading A by default (OR-8 self term {@code |J| f2([C]+) Z^L}, OR-18 Z^L
+ * depleted by {@code [C - gamma_L]+}); {@code printed} selects {@code |J| f2([C Z]+)} and the raw C^L drive.
  */
 public final class CartwordOracle {
 
@@ -38,7 +39,14 @@ public final class CartwordOracle {
     final float[] input;
     private final float[] fsur, esur, xsur, G, td, bj, m;
 
+    final boolean printed;
+
     public CartwordOracle(int batch) {
+        this(batch, false);
+    }
+
+    public CartwordOracle(int batch, boolean printed) {
+        this.printed = printed;
         B = batch;
         lo = new float[30 * B]; up = new float[39 * B]; loN = new float[30 * B]; upN = new float[39 * B];
         input = new float[N * B];
@@ -123,9 +131,10 @@ public final class CartwordOracle {
         for (int j = 0; j < C; j++) {
             for (int bb = 0; bb < B; bb++) {
                 float c = up[U(25 + j, bb)], zl = up[U(32 + j, bb)];
-                float dC = (-.1f * c + (1 - c) * (bj[j * B + bb] + SIZE[j] * hill(pos(c * zl), 1f)) - (c + 1) * m[j * B + bb]) / .5f;
+                float self = printed ? SIZE[j] * hill(pos(c * zl), 1f) : SIZE[j] * hill(pos(c), 1f) * zl;
+                float dC = (-.1f * c + (1 - c) * (bj[j * B + bb] + self) - (c + 1) * m[j * B + bb]) / .5f;
                 upN[U(25 + j, bb)] = c + dt * dC;
-                upN[U(32 + j, bb)] = zl + dt * hab(zl, c);
+                upN[U(32 + j, bb)] = zl + dt * hab(zl, printed ? c : pos(c - gL));
             }
         }
         float[] t = lo; lo = loN; loN = t;

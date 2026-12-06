@@ -1,0 +1,6 @@
+# cells: eye-pass of 60, G5.3, then final-item percept error in ms: Fig 6 onset, Fig 6 offset, Fig 7 onset, Fig 7 offset
+candidate	base	amp 0.0475	amp 0.0525	rate x0.95	rate x1.05	gamma_L 0.18	gamma_L 0.22	ms/unit 9.5	ms/unit 10.5
+A [C-gL]+, prose self, printed	60/60 G5.3 fin +1 +4 +1 +3	56/60 G5.3 fin -12 -33 -12 -34	56/60 G5.3 fin +11 +28 +11 +28	58/60 G5.3 fin -6 -12 -6 -13	58/60 G5.3 fin +7 +16 +7 +15	55/60 G5.3 fin +15 +33 +15 +32	56/60 G5.3 fin -16 -39 -16 -39	48/60 G5.3-FAIL fin -3 +3 -3 +2	47/60 G5.3 fin -0 -17 -0 -18
+E f2([C]+), prose self, mu_L 7.14	60/60 G5.3 fin +4 -0 +4 -1	58/60 G5.3 fin -9 -36 -9 -37	56/60 G5.3 fin +13 +26 +13 +25	58/60 G5.3 fin -2 -15 -2 -16	58/60 G5.3 fin +9 +12 +9 +11	n/a	n/a	49/60 G5.3-FAIL fin -2 +0 -2 -1	44/60 G5.3 fin +2 -21 +2 -21
+B f2([C]+), f2(CZ) self, eps_L .0261, lam/mu x1.2	59/60 G5.3 fin +2 +6 +2 +5	55/60 G5.3-FAIL fin -12 -33 -12 -33	55/60 G5.3 fin +13 +31 +13 +30	57/60 G5.3 fin -7 -15 -7 -16	57/60 G5.3 fin +9 +21 +9 +20	n/a	n/a	46/60 G5.3-FAIL fin -3 +2 -3 +1	46/60 G5.3 fin +1 -11 +1 -12
+D [C-gL]+, f2(CZ) self, eps_L .0694, rate x.7	60/60 G5.3 fin +8 +4 +8 +3	58/60 G5.3 fin -2 -31 -2 -31	56/60 G5.3 fin +15 +27 +15 +27	60/60 G5.3 fin +4 -8 +4 -8	56/60 G5.3 fin +11 +13 +11 +12	55/60 G5.3 fin +21 +39 +21 +39	58/60 G5.3 fin -7 -45 -7 -45	50/60 G5.3 fin +1 +4 +1 +3	42/60 G5.3 fin +8 -17 +8 -18

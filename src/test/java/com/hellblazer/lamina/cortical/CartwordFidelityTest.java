@@ -3,6 +3,9 @@ package com.hellblazer.lamina.cortical;
 
 import com.hellblazer.lamina.cortical.cartword.CartwordCircuit;
 import com.hellblazer.lamina.cortical.cartword.CartwordProtocol;
+import com.hellblazer.lamina.cortical.cartword.GateParams;
+import com.hellblazer.lamina.cortical.cartword.LowerParams;
+import com.hellblazer.lamina.cortical.cartword.UpperParams;
 import com.hellblazer.lamina.dynamics.fidelity.OdeFidelityChecker;
 import com.hellblazer.lamina.dynamics.fidelity.OdeFidelityChecker.Sample;
 import com.hellblazer.lamina.dynamics.fidelity.OdeFidelityChecker.Subject;
@@ -19,7 +22,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /**
  * RDR-093 Phase 1: the production circuit's step against the analytic RHS of eqs 4-20 at 1e-3, over seeded
  * random states (thresholds on both sides, negative chunk activity, partly depleted gates) and states the
- * circuit reaches under Figs 3 and 6; and two deliberately wrong terms the check must catch.
+ * circuit reaches under Figs 3 and 6, at the default reading A (OR-8 self term {@code |J| f2([C]+) Z^L}, OR-18
+ * Z^L depleted by {@code [C - gamma_L]+}) and, against its own equations, at the printed alternatives; and
+ * deliberately wrong terms the check must catch.
  */
 class CartwordFidelityTest {
 
@@ -170,5 +175,44 @@ class CartwordFidelityTest {
         assertTrue(report.violations().stream().allMatch(v -> v.component() >= CartwordEquations.CL
                                                               && v.component() < CartwordEquations.CL + 7),
                    report.summary());
+    }
+
+    /** The printed alternatives of OR-8 and OR-18 are still selectable, and match their own equations. */
+    @Test
+    void printedReadingsMatchTheirEquations() {
+        CartwordCircuit printed = new CartwordCircuit(1, LowerParams.published(), UpperParams.printed(),
+                                                      GateParams.published());
+        var report = OdeFidelityChecker.check(subject(printed), CartwordEquations.printed(), samples(), DT);
+        assertTrue(report.passed(), report.summary());
+        // and they differ from reading A: the printed circuit against A's equations is caught, in C^L and Z^L only
+        var wrong = OdeFidelityChecker.check(subject(new CartwordCircuit(1, LowerParams.published(), UpperParams.printed(),
+                                                                         GateParams.published())),
+                                             new CartwordEquations(), samples(), DT);
+        assertFalse(wrong.passed());
+        assertTrue(wrong.violations().stream().allMatch(v -> v.component() >= CartwordEquations.CL), wrong.summary());
+    }
+
+    /** OR-8: the printed self term f2([C Z]+) in place of A's |J| f2([C]+) Z is caught, in C^L only. */
+    @Test
+    void transmitterInsideTheSelfSignalIsCaught() {
+        var report = OdeFidelityChecker.check(subject(new CartwordCircuit(1)),
+                                              new CartwordEquations(CartwordEquations.Mutation.SELF_GATE_INSIDE),
+                                              samples(), DT);
+        assertFalse(report.passed());
+        assertTrue(report.violations().stream().allMatch(v -> v.component() >= CartwordEquations.CL
+                                                              && v.component() < CartwordEquations.CL + 7),
+                   report.summary());
+    }
+
+    /** OR-18: Z^L depleted by the raw C^L, or by [C]+ with no threshold, is caught, in Z^L only. */
+    @Test
+    void unthresholdedChunkGateDriveIsCaught() {
+        for (var m : new CartwordEquations.Mutation[] {CartwordEquations.Mutation.ZL_DRIVED_BY_RAW_C,
+                                                        CartwordEquations.Mutation.ZL_THRESHOLD_ZERO}) {
+            var report = OdeFidelityChecker.check(subject(new CartwordCircuit(1)), new CartwordEquations(m), samples(), DT);
+            assertFalse(report.passed(), m.toString());
+            assertTrue(report.violations().stream().allMatch(v -> v.component() >= CartwordEquations.ZL),
+                       m + ": " + report.summary());
+        }
     }
 }

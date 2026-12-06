@@ -94,6 +94,12 @@ def at(t, v, ms, reach=3):
     return v[ok[np.argmin(abs(t[ok] - ms))]]
 
 
+# The coincident noise-only items' X and Y curves (digitize.NOISE_COLOURS), read every 50 ms from 100 ms: their
+# whole time course, not only 300 and 600 ms
+NOISE_ITEMS = {"6": "45", "7": "23"}
+NOISE_TIMES = range(100, 601, 50)
+
+
 def main(d):
     out = []
 
@@ -125,7 +131,7 @@ def main(d):
         for panel in ("X", "Y"):
             t2, tr2, m2 = load(os.path.join(d, "fig%s_%s.tsv" % (fig, panel)))
             for it in tr2:
-                for ms in (300, 600):
+                for ms in (NOISE_TIMES if it == NOISE_ITEMS.get(fig) else (300, 600)):
                     add(fig, "%s_at_%d" % (panel, ms), it, at(t2, tr2[it], ms), m2["sigma_a"])
         t2, tr2, m2 = load(os.path.join(d, "fig%s_F.tsv" % fig))
         for it in tr2:

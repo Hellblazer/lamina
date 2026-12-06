@@ -1,6 +1,10 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # cARTWORD (Grossberg & Kazerounian 2011) eqs 4-20 at the printed constants: the RDR-093 reference probe.
-# Double precision. Readings are run parameters (OR-1 to OR-7); see docs/cartword/README.md.
+# Double precision. Readings are run parameters (OR-1 to OR-8, OR-18); see docs/cartword/README.md.
+# The defaults are reading A (RDR-093 research 8): amp=.05 (OR-2), selfarg='C' (OR-8: eq 17's self term as the
+# p. 455 prose writes it, |J| f2([C]+) Z^L, Z^L outside f2), zldrive='gL' (OR-18: Z^L depleted by [C - gamma_L]+,
+# the thresholded pattern eqs 7 and 9 use). The printed readings are amp=.1, selfarg='CZ' (|J| f2([C Z]+)),
+# zldrive='C' (eq 19's raw C^L).
 import numpy as np, sys, itertools
 b,e,gI,gY,gL,gF,Psi,d,eta = .2,.05,.5,.5,.2,.65,.125,.7,8.
 eps,lam,mu = .01,.1,3.
@@ -21,7 +25,7 @@ def kern(selfinc):
             K[j,k]=J[k]*(1+len(masks[j]&masks[k]))
     return K/K.sum(1,keepdims=True)
 def hab(Z,s): return eps*(1-Z)-Z*(lam*s+mu*s*s)
-def run(protocol, ms_per_unit=20., rect=True, selfinc=True, selfarg='CZ', zlrect=False, noise='mean', dt=.005, T=600., seed=1, topdown=1.):
+def run(protocol, ms_per_unit=20., rect=True, selfinc=True, selfarg='C', zlrect=False, noise='mean', dt=.0025, T=600., seed=1, topdown=1., amp=.05, zldrive='gL'):
     rng=np.random.default_rng(seed); Kn=kern(selfinc)
     F=np.zeros(5);E=np.zeros(5);CI=np.zeros(5);Y=np.zeros(5);X=np.zeros(5);CL=np.zeros(7)
     ZYF,ZFE,ZEI,ZIY,ZIX,ZXL=[np.ones(5) for _ in range(6)];ZL=np.ones(7)
@@ -31,9 +35,9 @@ def run(protocol, ms_per_unit=20., rect=True, selfinc=True, selfarg='CZ', zlrect
         for (lo,hi,item) in protocol:
             if lo<=tms<hi:
                 if item=='*':
-                    if noise=='mean': I+=0.1/5
-                    else: I[rng.integers(5)]+=0.1
-                else: I[item]+=0.1
+                    if noise=='mean': I+=amp/5
+                    else: I[rng.integers(5)]+=amp
+                else: I[item]+=amp
         G=1. if pos(CL-gL).sum()>0 else 0.
         sC=pos(CI-gI)
         dF=-.1*F+(1-F)*(I+b*E+sC+topdown*3*G*f1(pos(Y-gY))*ZYF)-4*F*(sC.sum()-sC)
@@ -49,7 +53,7 @@ def run(protocol, ms_per_unit=20., rect=True, selfinc=True, selfarg='CZ', zlrect
         dCL=(-.1*CL+(1-CL)*(bu+self_)-(CL+1)*(Kn@sig(CL)))/0.5
         sCL=pos(CL) if zlrect else CL
         ZYF+=dt*hab(ZYF,pos(Y-gY)); ZFE+=dt*hab(ZFE,pos(F-gF)); ZEI+=dt*hab(ZEI,E)
-        ZIY+=dt*hab(ZIY,CI); ZIX+=dt*hab(ZIX,CI); ZXL+=dt*hab(ZXL,X); ZL+=dt*hab(ZL,sCL)
+        ZIY+=dt*hab(ZIY,CI); ZIX+=dt*hab(ZIX,CI); ZXL+=dt*hab(ZXL,X); ZL+=dt*hab(ZL,pos(CL-gL) if zldrive=='gL' else sCL)
         F+=dt*dF;E+=dt*dE;CI+=dt*dCI;Y+=dt*dY;X+=dt*dX;CL+=dt*dCL
         if s%int(1/ms_per_unit/dt*1)==0 or True:
             if abs(tms-round(tms))<dt*ms_per_unit/2: rec.append((round(tms),F.copy(),E.copy(),CI.copy(),Y.copy(),X.copy(),CL.copy(),G))

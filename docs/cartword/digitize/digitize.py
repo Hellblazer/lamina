@@ -49,6 +49,12 @@ COLOURS = {
     "6": {"1": "blue", "2": "green", "3": "red"},
     "7": {"1": "blue", "4": "cyan", "5": "magenta"},
 }
+# The noise-only items' traces, on the X and Y panels only: Fig 6's items 4 and 5 coincide (one magenta curve,
+# named "45"); Fig 7's items 2 and 3 coincide (one red curve, named "23"; there is no green trace).
+NOISE_COLOURS = {
+    "6": {"45": "magenta"},
+    "7": {"23": "red"},
+}
 CHUNK_COLOURS = {
     "3": {"s1": "blue", "c6": "yellow", "c7": "grey"},
     "5": {"s1": "blue", "c6": "yellow", "c7": "grey"},
@@ -143,6 +149,8 @@ def digitize_figure(fig, pagedir):
     for f, (name, ymin, ymax, step) in zip(frs, LAYOUT[fig]):
         ppu_y, ppms, tick_res, ticks = calibrate(a, f, ymin, ymax, step)
         cmap = CHUNK_COLOURS[fig] if name == "chunks" else COLOURS[fig]
+        if name in ("X", "Y"):
+            cmap = {**cmap, **NOISE_COLOURS.get(fig, {})}
         start_v = 0.0
         y_start = f["bottom"] - (start_v - ymin) * ppu_y
         traces = {}

@@ -23,21 +23,38 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * RDR-093 Phase 2: FP32 production against the committed double-precision probe
  * (docs/cartword/probe/out), per figure, closed loop and with top-down cut. The cut run is Phase 2's
  * isolation: with the Y -> F gain at 0 the lower area runs alone (G has no effect on it) and the upper area
- * is driven by exactly the lower area's C^I. Bounds against the probe: event times within 0.5 ms (10 steps),
+ * is driven by exactly the lower area's C^I. Bounds against the probe: event times within 0.5 ms (20 steps at dt 0.0025),
  * peaks within 1e-3, and every state value within 1e-3 at every ms, events included. The oracle comparison
- * holds the two FP32 implementations to one step in time: events within 0.05 ms, and every value more than
- * {@link #EVENT_WINDOW_MS} ms from an event within 1e-5 plus the reference's local slope times 0.05 ms (two
- * summation orders round a threshold crossing differently and the steep f1 gain carries the difference for a
- * while; raw differences reach about 2e-4 in Figs 6 and 7). Non-finite production values fail. Events are
+ * holds the two FP32 implementations together: events within {@link #SUMMATION_ORDER_EVENT_MS}, and every value more than
+ * {@link #EVENT_WINDOW_MS} ms from an event within {@link #SUMMATION_ORDER_TOL} plus the reference's local slope times
+ * 0.025 ms (two summation orders round a threshold crossing differently and the steep f1 gain carries the
+ * difference for a while; the chunk field's winner rise amplifies a rounding difference from 1e-10 at 100 ms to
+ * 2e-4 at 145 ms, and raw differences reach 3.6e-4 near events). At reading A the worst value outside the event
+ * windows is 4.4e-5 (Fig 7, F_5 at 334 ms, carried from the chunk 7 rise); the printed readings stayed under 1e-5.
+ * Non-finite production values fail. Events are
  * extracted by the same code from both traces, on the probe's 1 ms grid: the state after the step with
- * 0-based index 20 t (that is, after 20 t + 1 steps) is the sample at t ms, as the probe records it.
+ * 0-based index 40 t (that is, after 40 t + 1 steps) is the sample at t ms, as the probe records it.
+ *
+ * <p>The traces in {@code out/} are the probe at the default reading A (input amplitude 0.05, OR-8 self term
+ * {@code |J| f2([C]+) Z^L}, OR-18 Z^L depleted by {@code [C - gamma_L]+}); {@code out/printed/} holds the
+ * printed readings (amplitude 0.1, {@code |J| f2([C Z]+)}, Z^L depleted by C^L), which production still selects
+ * with {@link UpperParams#printed()} and {@link CartwordProtocol#PRINTED_AMPLITUDE}.
  */
 class CartwordProbeTest {
 
     static final Path OUT = Path.of("docs/cartword/probe/out");
+    static final Path PRINTED_OUT = OUT.resolve("printed");
     static final int COLS = 32; // F, E, C^I, Y, X (5 each), C^L (7)
     static final double EVENT_TOL_MS = 0.5, PEAK_TOL = 1e-3, POINT_TOL = 1e-3;
     static final int EVENT_WINDOW_MS = 5;
+    /** Two FP32 runs that differ only in summation order (production against the oracle, relabeled Fig 7 against Fig 6), outside event windows. */
+    static final double SUMMATION_ORDER_TOL = 1e-4;
+    /**
+     * Event times between two FP32 runs that differ in summation order: 0.05 ms, the step the bound was set at (0.005
+     * units), not scaled down with the step. A rounding difference moves the slow last-percept offset (C^I - 0.5 near
+     * 507 ms) by 0.027 ms at step 0.0025, more than one step (0.025 ms).
+     */
+    static final double SUMMATION_ORDER_EVENT_MS = 0.05;
 
     static CartwordProtocol protocol(String fig) {
         return switch (fig) {
@@ -55,6 +72,15 @@ class CartwordProbeTest {
                                 p.surroundF(), p.driveCI(), p.psi(), p.f1Half2(), p.f2Half2(), p.hillExponent());
         }
         return new CartwordCircuit(1, p, UpperParams.published(), GateParams.published());
+    }
+
+    /** The printed readings of OR-8 and OR-18 on the printed amplitude of OR-2. */
+    static CartwordCircuit printedCircuit() {
+        return new CartwordCircuit(1, LowerParams.published(), UpperParams.printed(), GateParams.published());
+    }
+
+    static CartwordProtocol printedProtocol(String fig) {
+        return protocol(fig).withAmplitude(CartwordProtocol.PRINTED_AMPLITUDE);
     }
 
     interface Stepper {
@@ -102,7 +128,11 @@ class CartwordProbeTest {
     }
 
     static double[][] probe(String fig, boolean cut) throws IOException {
-        List<String> lines = Files.readAllLines(OUT.resolve("fig" + fig + (cut ? "_cut" : "") + "_trace.tsv"));
+        return probe(OUT, fig, cut);
+    }
+
+    static double[][] probe(Path dir, String fig, boolean cut) throws IOException {
+        List<String> lines = Files.readAllLines(dir.resolve("fig" + fig + (cut ? "_cut" : "") + "_trace.tsv"));
         double[][] tr = new double[601][COLS];
         for (int r = 1; r < lines.size(); r++) {
             String[] f = lines.get(r).split("\t");
@@ -185,13 +215,31 @@ class CartwordProbeTest {
                 0, -1);
     }
 
-    /** Phase 2 step 2: the hand-fused oracle against production within one step (0.05 ms) and 1e-5 (class doc). */
+    /** The printed readings, still selectable, reproduce the printed probe (the traces this port first matched). */
+    @ParameterizedTest(name = "Fig {0}, printed readings")
+    @CsvSource({"3", "5", "6", "7"})
+    void printedReadingsReproduceThePrintedProbe(String fig) throws IOException {
+        compare(fig, " (printed readings)", record(of(printedCircuit()), printedProtocol(fig)), probe(PRINTED_OUT, fig, false),
+                EVENT_TOL_MS, PEAK_TOL, POINT_TOL, 0, -1);
+    }
+
+    /** The oracle's printed form against production's, as the default form is checked below. */
+    @ParameterizedTest(name = "Fig {0}, printed readings")
+    @CsvSource({"3", "6"})
+    void oracleMatchesProductionAtThePrintedReadings(String fig) {
+        CartwordProtocol p = printedProtocol(fig);
+        compare(fig, " (printed readings, oracle)", record(of(printedCircuit()), p),
+                record(of(new CartwordOracle(1, true)), p), SUMMATION_ORDER_EVENT_MS, 1e-5, 1e-5, 1.0 / p.stepsPerMs(),
+                EVENT_WINDOW_MS);
+    }
+
+    /** Phase 2 step 2: the hand-fused oracle against production within {@link #SUMMATION_ORDER_EVENT_MS}, 1e-5 on peaks and {@link #SUMMATION_ORDER_TOL} on values (class doc). */
     @ParameterizedTest(name = "Fig {0}")
     @CsvSource({"3", "5", "6", "7"})
     void oracleMatchesProduction(String fig) {
         CartwordProtocol p = protocol(fig);
         compare(fig, " (oracle)", record(of(circuit(false)), p), record(of(new CartwordOracle(1)), p),
-                1.0 / p.stepsPerMs(), 1e-5, 1e-5, 1.0 / p.stepsPerMs(), EVENT_WINDOW_MS);
+                SUMMATION_ORDER_EVENT_MS, 1e-5, SUMMATION_ORDER_TOL, 1.0 / p.stepsPerMs(), EVENT_WINDOW_MS);
     }
 
     /**

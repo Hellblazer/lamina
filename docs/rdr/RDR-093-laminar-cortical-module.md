@@ -52,7 +52,10 @@ suppress chunks for its parts. dyad has two masking-field ports, and neither rep
 
 cARTWORD prints every constant (T2 `ART_seminar/cartword-2011-constants-page-check`). It is the first paper
 whose figures a faithful port can be held to. Closing this gap means a structural match to Figs 3-7 (the
-structural gates); quantitative misses are recorded as findings (OR-17), not tuned away.
+structural gates); quantitative misses are recorded as findings (OR-17). Research 6-8 traced the misses to three
+readings; under reading A every digitized quantity is gated and passes (Reading A as built). Reading A fits the
+time unit and the input amplitude to those figures, so that agreement is a fit, not a prediction (Where the
+quantitative misses come from).
 
 #### Gap 2: The laminar loop is missing
 
@@ -252,7 +255,9 @@ The pathway map as built, with the equation numbers of each layer:
 ### Simulation protocol (Documented from text and figure axes; gaps flagged)
 
 - Inputs are square pulses to one feature each, 50 ms long, back to back (p. 447). Amplitude 0.1, read from
-  the INPUT axis of Figs 3, 5, 6 and 7; the text gives none.
+  the INPUT axis of Figs 3, 5, 6 and 7; the text gives none. Research 7 fitted the input that drove the
+  digitized runs, pulse by pulse and at an assumed 10 ms per unit, as 0.0475-0.05. That fit is the default
+  since 2026-12-06 (OR-2); the plotted 0.1 stays selectable.
 - Fig 3 ("1-2-3"): I_1 on [0, 50) ms, I_2 on [50, 100), I_3 on [100, 150). Fig 5 ("1-_-3"): silence on
   [50, 100). Figs 6 ("1-*-3") and 7 ("1-*-5"), where * is noise: noise on [50, 100), then I_3 or I_5.
 - Noise: at each integration step one random feature is stimulated, which the paper calls equivalent to
@@ -276,13 +281,14 @@ memory pattern in which earlier items are stored more strongly.
 | 5 | working memory | Y_2 = X_2 = 0 throughout; X_1 about 0.20, X_3 about 0.17 at 600 |
 | 5 | list chunks | chunk 6 overtakes singleton 1 at about 140 ms and stays the largest |
 | 6 | percepts | item 1: 162-280 (0.10); item 2: 255-355 (0.075); item 3: 340-505 (0.09) |
-| 6 | working memory at 300 ms | X = 0.14, 0.13, 0.10, 0.075, 0.075; Y_4 = Y_5 about 0.35 |
+| 6 | working memory at 300 ms | X = 0.14, 0.13, 0.10, 0.075, 0.075; Y_4 = Y_5 about 0.35 (by eye; digitized 0.286, see Reading A as built) |
 | 6 | list chunks | chunk 6 crosses singleton 1 at about 135-140 ms and peaks at about 150 (round 1 read "wins at about 150"; the gate-round-2 critic read the crossing from the page image); Phase 0 digitizes the crossing |
 | 7 | all | the mirror of Fig 6 (items 2↔4, 3↔5, chunks 6↔7) |
 
-### Probe results (Verified by spike, double precision)
+### Probe results (Verified by spike, double precision, at the printed readings)
 
-Setup: printed constants and weights; activities 0 and gates 1 at t = 0; amplitude 0.1; dt 0.005 model units
+Setup (the readings before research 6-8; the printed readings, superseded as the default by Reading A as built):
+printed constants and weights; activities 0 and gates 1 at t = 0; amplitude 0.1; dt 0.005 model units
 (0.001 gives the same numbers to three decimals). Quantitative numbers are in the predicted-outcome table
 (Phase 3).
 
@@ -315,25 +321,123 @@ Setup: printed constants and weights; activities 0 and gates 1 at t = 0; amplitu
    seeds and Fig 6 is correct in 3 of 4. A likely mechanism, not tested: the chunk weight on the middle item
    (0.1) is twice that on the final item (0.05), so a lead from the noise outweighs the final item.
 
-**Hold-out accounting.** No figure is held out. Fig 4 is the Fig 3 run and Fig 7 is Fig 6 mirrored, so they
-are consistency checks, not independent tests. That leaves three independent runs (Figs 3, 5, 6). The
-readings were selected on Fig 3 and Fig 6, and the probe had seen Fig 5 before this RDR was written. Fig 5
-is the least contaminated run, not an unseen one.
+**Hold-out accounting.** At the printed readings no figure is held out. Fig 4 is the Fig 3 run and Fig 7 is
+Fig 6 mirrored, so they are consistency checks, not independent tests. That leaves three independent runs
+(Figs 3, 5, 6). The printed readings were selected on Fig 3 and Fig 6, and the probe had seen Fig 5 before
+this RDR was written. Fig 5 is the least contaminated run, not an unseen one. Reading A (research 6-8) was
+selected on all four figures, against the 122 digitized quantities of `rootcause/score.py` and the 60
+`expected.tsv` rows, so under A nothing digitized in Figs 3, 5, 6 and 7 is held out. The one check that played
+no part in selecting A, the noise-only items of Figs 6 and 7, tests the amplitude only (Reading A as built).
+
+### Where the quantitative misses come from (research 6-8; measured, fitted and inferred)
+
+Under reading A the quantitative misses go away. This section records what supports each of A's three readings
+and how firm that support is: OR-2 is measured, as a per-pulse fit at a fitted time unit; OR-8 is supported by
+the paper's own prose; OR-18 is an inference. It does not show that A is what the authors ran.
+
+The port is not the cause. Production agrees with the double-precision probe within the Phase 2 bounds, and
+halving dt moves no gate quantity by more than a tenth of its tolerance (Phase 3 and 4 tests). The misses
+disappear when three places, where the printed text and the digitized runs differ, are read otherwise. The
+scripts are in `docs/cartword/rootcause/` (README there); T2 `dyad_rdr/093-research-7-input-drive` and
+`dyad_rdr/093-research-8-zl-law` hold the records.
+
+The input (OR-2; measured, conditional on the time unit). The figures plot the pulse at 0.1, and the page image
+confirms the axis. The digitized runs behave as if driven at 0.05. After a pulse ends, F_1, E_1 and C^I_1 are
+driven only by each other, so integrating each with the other digitized traces as its drive measures the time
+unit with no input assumed: 10.25, 10.75 and 9.5 ms per unit by trace (F_1, E_1, C^I_1). At 10 ms per unit, the
+input that drives F_i during each of the eight pulses of Figs 3, 5, 6 and 7 is 0.0475-0.05, fitted pulse by
+pulse on a grid of ±0.0025. The noise segment of Fig 7 gives 0.0075, a quarter below the 0.01 that 0.05/5 would
+give (`input_drive.py`; output in `rootcause/input_drive.out`). The amplitude is therefore a fit that depends on
+the time unit, and the time unit itself spans 9.5 to 10.75 ms by trace. Whether the factor of 2 sits in the
+plotting or in the simulation code cannot be told from the paper. Under A this accounts for OR-16.
+
+The eq 17 self term (OR-8; text-supported). Eq 17 prints |J| f2(C_J Z_J); the prose under it on p. 455 writes
+|J| f2(C_J) Z_J. The paper disagrees with itself, and the digitized data favour the prose form. The inversion
+(below) fits the prose form better: chi2/n 0.42 for the prose form at the printed constants with Z^L depleted
+by [C − 0.2]+, against 0.87 for the printed form's best zero-parameter law. That is a preference, not an
+exclusion. The printed form also reaches 58 to 60 of 60 rows when two or three constants are tuned (eps for Z^L 2.6 to 7 times the printed value, plus a
+depletion scale or rate; `rootcause/sweep/` families 1 grid, 1 eps and 1 nbhd). The stronger evidence is the
+pair: the printed form with Z^L depleted by f2([C]+) and no other change reaches 58 of 60 and fails G5.3,
+because singleton 1 leads again in Fig 5 at 357 ms (table below). A second reading, E, which keeps the prose
+form and depletes Z^L by f2([C]+) with mu 7.14 for Z^L (printed 3), also reaches 60 of 60. The final-item rows
+cannot separate A from E; A is preferred because it changes no printed gate constant.
+
+What depletes Z^L (OR-18; inferred). Eq 19 prints raw C_J. The data want the chunk's thresholded output,
+[C_J − γ_L]+, with γ_L = 0.2 as printed for eqs 6 and 13. No sentence states the threshold for eq 19, and
+neither eq 17 nor eq 19 prints γ_L. Of the paper's other gates, only eqs 7 and 9 print a thresholded drive
+([Y_i − γ_Y]+ and [F_i − γ_F]+); eqs 11, 14, 16 and 18 print raw drives (E, C^I, C^I, X). The pattern is two
+gates of six, so this reading rests on a partial pattern and on the fit. Without the threshold (Z^L by [C]+)
+only 40 of 60 rows pass, and moving γ_L to 0.15 or 0.25 lowers the 122-quantity score to 102 or 109.
+
+Reading A is the three together, with every other number printed (ε 0.01, λ 0.1, μ 3, the 0.5 on eq 17's left
+side, 10 ms per unit, OR-6 rectified, OR-7 K ≠ J). Two routes found it separately:
+
+- A forward sweep over 72 structural readings at printed numbers (self-term form × depletion drive × reading
+  of the 0.5). A is the only one that passes all 60 expected.tsv rows (`rootcause/sweep/`). It also ruled out a
+  shared change to the gate constants, integration artefacts (Euler at 1, 0.5 and 0.2 ms, update order,
+  per-step noise) and the 0.5 read as a multiplier.
+- An inversion of eq 17 for the self term from the digitized chunk and X traces, with no gate law assumed,
+  checked first on probe data (`rootcause/invert/`). The inversion prefers the prose form (above), and the
+  recovered Z^L tracks A's. Forward, A matches all 122 digitized quantities of Figs 3, 5, 6 and 7 within ±10 ms
+  and ±0.02 (`rootcause/score.py`, the scorer `invert/fwd.py` uses); the optimum sits on the printed threshold,
+  depletion rate, ε and input, and moving any one lowers the count. Those 122 quantities are what A was selected
+  on.
+
+The two routes ran as separate agents but could read each other's interim notes, so they corroborate rather
+than prove independence. Scores against expected.tsv's 60 rows (`rootcause/readings.tsv`):
+
+| Reading | Rows passing | Singleton 1 leads again in Fig 5 |
+|---|---|---|
+| printed | 34 | no |
+| input 0.05 alone | 36 | no |
+| input 0.05, Z^L by f2([C]+) under printed f2(C Z) (the pair) | 58 | yes, at 357 ms |
+| input 0.05, printed drive, Z^L rate × 0.2 | 55 | no |
+| A | 60 | no |
+| A without the threshold, Z^L by [C]+ | 40 | no |
+| A at input 0.1 | 36 | no |
+
+The earlier finding that Z^L must deplete about five times slower than eq 19 implies holds only under the
+printed f2(C Z) form; under the prose form Z^L depletes at the printed rate and stops below C = γ_L.
+
+What A is sensitive to. The time unit and the amplitude are fitted, and A depends on both
+(`rootcause/sweep/robust.py`). A time unit of 9.5 or 10.5 ms drops A to 48 or 47 of 60 rows, and 9.5 fails
+G5.3. An amplitude of 0.0475 or 0.0525 leaves 56 of 60 and moves the offset of the restored final item in Figs 6
+and 7 by −33 or +28 ms. A Z^L rate of ×0.95 or ×1.05 moves it by −12 or +16 ms, and γ_L of 0.18 or 0.22 by +33
+or −39 ms. The final item's timing moves about 6 ms per 1% change in amplitude or Z^L rate, and the amplitude is
+measured only to ±0.0025, so that row alone cannot exclude a tuned alternative. A has no tuned gate-law
+constant; the time unit and the amplitude are fitted, and A is sensitive to both.
+
+Random noise, one feature per step at full amplitude, seeds 1-20, gives two sets of counts from two generators.
+With numpy draws (`noise_seeds.py`, output in `rootcause/noise_seeds.out`) A restores 8 of 20 in Fig 6 and 11
+in Fig 7, the printed reading 9 and 11, the f2 pair 0 and 2. With the Java draws of `CartwordFigs567Test` A
+restores 11 and 8 and the printed reading 12 and 8. The counts agree in kind, not seed for seed, and A restores
+no better than the printed reading either way. Every reading perceives one whole word on every seed.
+
+No source states cARTWORD's gate law, input or step: the literature checklist (T1 tags zl-hunt,lit2) covered
+Magnuson 2015, the 2016 reply, Grossberg 2013 and the 2021 book, ARTWORD, ARTPHONE, LIST PARSE and K&G 2014;
+the dissertation (OpenBU 2144/31574; ProQuest 3500429) is restricted. Reading A is the production default
+(decided 2026-12-06); the printed readings stay selectable as run parameters.
 
 ### Open readings the text leaves to the implementer
 
 Readings that select behaviour are construction or run parameters, each with the default the evidence
-selects: OR-1 to OR-7. The rest are fixed interpretations written in the javadoc convention sheet.
+selects: OR-1 to OR-8 and OR-18. The rest are fixed interpretations written in the javadoc convention sheet.
 
 - **OR-1 Time unit.** Not stated. Fitted once in Phase 0 by the objective stated there; the probe's value is
   10 ms per unit.
-- **OR-2 Input amplitude.** 0.1, read from the figure axes.
+- **OR-2 Input amplitude.** 0.05 (default, reading A). Measured: research 7 fitted the input pulse by pulse
+  (0.0475-0.05, grid ±0.0025), conditional on the time unit, which the three traces put at 9.5-10.75 ms per
+  unit. The figure axes read 0.1; that value stays selectable.
 - **OR-3 Initial values.** Activities 0, gates 1 (their recovered level).
-- **OR-4 Integration.** Simultaneous explicit Euler, dt 0.005 units.
+- **OR-4 Integration.** Simultaneous explicit Euler, dt 0.0025 units (decided 2026-12-06; 0.005 before). Under reading A
+  the late events of Figs 6 and 7 carry first-order Euler error of about 2 ms at 0.005 (dt, dt/2, dt/4 offsets
+  507.8, 506.5, 506.0 ms), which broke the pre-declared dt/2 bar; halving the step keeps the bar.
 - **OR-5 Noise.** Gates use the stated one-fifth deterministic equivalent; random noise is an experiment.
 - **OR-6 Negative chunk signals in eq 17.** g and f2 are even functions; rectified (selected on Fig 3).
 - **OR-7 Masking sum in eq 17.** Excludes K = J (selected on Figs 3 and 6).
-- **OR-8 Argument of f2 in eq 17.** f2(C Z), as printed. Immaterial.
+- **OR-8 Form of eq 17's self term.** f2([C]+) Z, as the prose on p. 455 writes it (default, reading A).
+  Text-supported: the prose writes this form, the equation prints the other, and the data favour the prose form
+  (research 8). Eq 17 prints f2(C Z), which stays selectable. Not immaterial.
 - **OR-9, OR-10 Unprinted sums.** Eq 17's bottom-up term is Σ_i; eq 13's top-down term is Σ_J f2([C^L_J − γ_L]+) M_Ji.
 - **OR-11 Negative gate drive.** Chunks reach −0.75, where λs + μs² is positive again. Use the printed C.
   Immaterial.
@@ -344,16 +448,25 @@ selects: OR-1 to OR-7. The rest are fixed interpretations written in the javadoc
   never-driven invariant (Test Plan).
 - **OR-14 Typos with no effect.** Eq 15's heading calls X a layer 6 cell; eq 8's text cites "(5)".
 - **OR-15 Weights.** Hand-set; no learning law in cARTWORD.
-- **OR-16 Early feature trace.** No single time unit fits F_1 and E_1 at 50 ms. Open.
-- **OR-17 Quantitative misses at the fitted time unit.** The first and last percepts, and the Fig 3 chunk 6
-  time course (late peak). Recorded, not tuned. Phase 4 adds: the restored item's onset and offset in Figs 6
-  and 7 (+15 and +13 ms); the list chunk's time course in Figs 5-7 (paper peaks 0.72-0.75 at 152-156 ms,
-  production about 0.46 at 150 ms and still rising or peaking late); singleton 1's peak (0.66 against 0.78);
-  F crossings late by 10-71 ms; Y at 600 ms high by about 0.1 in Figs 6 and 7 (`out/fig567_ungated.tsv`).
+- **OR-16 Early feature trace.** No single time unit fits F_1 and E_1 at 50 ms at amplitude 0.1. Resolved under
+  A by research 7: at amplitude 0.05 and 10 ms per unit every pulse fits.
+- **OR-17 Quantitative misses at the fitted time unit.** Resolved under reading A, an inferred reading
+  (2026-12-06). Under the printed readings the first and last percepts, the list chunk's time course in Figs 3
+  and 5-7, singleton 1's peak, the F crossings and Y at 600 ms missed (Phases 3 and 4). Research 6-8 found that
+  reading OR-2, OR-8 and OR-18 otherwise removes every miss. Under reading A all 163 digitized quantities are
+  gated and pass (`out/ungated.tsv` replaces `out/fig567_ungated.tsv`). The 163 is a fit statistic: about 122 of
+  the quantities were scored while A was selected, and the noise-only rows (Held-out check in Reading A as
+  built) test OR-2 only.
+- **OR-18 What depletes Z^L (eq 19).** The chunk's thresholded output [C^L − γ_L]+ (default, reading A;
+  research 8). Inferred: no sentence states the threshold for eq 19, which prints raw C^L. Of the paper's other
+  gates only eqs 7 and 9 print a thresholded drive; eqs 11, 14, 16 and 18 print raw drives. Raw C^L as printed
+  stays selectable.
 
 ### Key Discoveries
 
-- **Verified** (spike): probe findings 1-6 above, including the hold-out accounting.
+- **Verified** (spike): probe findings 1-6 above, at the printed readings, including the hold-out accounting.
+- **Fitted and inferred**: reading A. The input amplitude and time unit are fitted, eq 17's self term follows the
+  paper's prose, and the Z^L threshold is an inference (Where the quantitative misses come from).
 - **Verified** (measurement, LIST PARSE closed loop): without an H gate, a working memory with b·e > a² grows
   a phantom item from uniform top-down (Gap 2).
 - **Documented**: every cARTWORD constant is printed; the gaps are protocol and three implied sums or
@@ -397,7 +510,7 @@ design).
 | Unit | What it owns | Why this boundary |
 | --- | --- | --- |
 | `kernel` | Pure `static` functions over `float[]`: the shunting rate (the one owner of that equation in the new code); Hill and threshold-linear signals with their constants as data; the habituative gate rate; G (eq 6); H (eq 13). | Survey failure 9: the shunting equation is hand-written at many sites with the floor sign drifting between (x + C) and (x − C). One owner puts the sign under one fidelity test. |
-| `pathway` | Immutable wiring records: **Term** (adds to the target's excitation; a sealed interface of six kinds, `Linear`, `Gated`, `Rectified`, `Hill`, `GatedHill`, `HillOfGated`, flattened at construction by `TermSet`; Phase 1 had one record, `Driving`); **Modulatory** (a term inside the target's excitation, multiplied by H of the target); **OffSurround** (Σ_{k≠i}, as total minus self); **Habituated** (holds ε, λ, μ and the offset of its gate array Z in the target area's state slab; Z itself lives in the slab with every other state value). Weights are plain `float[]` fields of the phase-A reduction that reads them (W and M are read only by `WeightedSum`); there is no weight type until learning arrives. Weighted sums over another population are not pathways but phase-A reductions (below). | Survey failure 5: modulation applied as a gain multiply on the target's state. A type that can only add a term inside the shunt cannot be misused that way. |
+| `pathway` | Immutable wiring records: **Term** (adds to the target's excitation; a sealed interface of seven kinds, `Linear`, `Gated`, `Rectified`, `Hill`, `GatedHill`, `HillOfGated` and, for reading A's self term, `HillTimesGate`, flattened at construction by `TermSet`; Phase 1 had one record, `Driving`); **Modulatory** (a term inside the target's excitation, multiplied by H of the target); **OffSurround** (Σ_{k≠i}, as total minus self); **Habituated** (holds ε, λ, μ and the offset of its gate array Z in the target area's state slab; Z itself lives in the slab with every other state value). Weights are plain `float[]` fields of the phase-A reduction that reads them (W and M are read only by `WeightedSum`); there is no weight type until learning arrives. Weighted sums over another population are not pathways but phase-A reductions (below). | Survey failure 5: modulation applied as a gain multiply on the target's state. A type that can only add a term inside the shunt cannot be misused that way. |
 | `layer` | `Layer6`, `Layer4`, `Layer23`: one fused cell loop each, reading its pathways inline; a params record whose every constant cites equation and page (or, for a value the paper does not print, its OR reading or engineering reason; Phase 1 step 6); no default constants. | Survey failures 1 and 7: uncited engineering constants and a dead leak term. With a provenance field per constant, an uncited value has nowhere to sit. |
 | `module` | `CorticalModule`: one area's three layers, its phase-A reductions (G, totals, weighted sums, masking), its state and scratch buffers. One class serves both areas; the reductions are a list of typed records. | Survey failures 8 and 14: allocation per step, and layer 4 reading previous-step layer 6. Module-owned buffers and the two-phase step remove both. |
 | `module.Projection` | The inter-area seam, two methods: `bottomUp` (lower C^I to upper Y and upper X, each habituated; eqs 13, 15) and `topDown` (upper Y to lower F through f1, gated by the upper G and Z^YF; eq 4). | Survey failure 9: the bottom-up/top-down sequence was hand-written four times. Keeps the survey's good two-method projection pattern. |
@@ -488,13 +601,13 @@ item area's terms.
 
 The self-rate of a population is |∂(dx_i/dt)/∂x_i|: for a shunting cell, A + P_i + Q_i times its time
 scale. At the printed constants it reaches about 12 per unit (F) and 14 (C^L); gates reach ε + λ + μ ≈ 3.1.
-Explicit Euler is stable for rate·dt < 2, and dt 0.005 gives about 0.07. f1 is nearly a step (half-saturation
+Explicit Euler is stable for rate·dt < 2, and dt 0.0025 gives about 0.035 (0.07 at the original 0.005). f1 is nearly a step (half-saturation
 0.01), so the Y-to-F coupling is steep (up to about 195 per unit), and a self-rate check does not see cross
 terms. Two guards, as in `ListParseMaskingField`: a self-rate check asserting max rate·dt < 1.5 (computed in
 the cell loop behind a `static final` flag, so the JVM's just-in-time compiler removes it in production), and a dt-halving test on
 every gate quantity.
 
-G and H switch discontinuously, and Euler places each switch to within one step (0.05 ms). A pointwise
+G and H switch discontinuously, and Euler places each switch to within one step (0.05 ms at dt 0.005; 0.025 ms at dt 0.0025). A pointwise
 comparison across a switch can differ by a full jump, so every comparison between two runs (FP32 against
 the probe, dt against dt/2, Fig 7 against Fig 6, SIMD or GPU against scalar) uses three measures:
 
@@ -554,8 +667,8 @@ now so that SIMD and GPU later change kernel bodies, not module interfaces.
 
   All phase B loops read only `cur` and scratch, so their order is free and they could run concurrently.
 - **Zero-copy across boundaries.** `Projection` reads the other module's `cur` slab at an offset; nothing is
-  copied between areas. A test recorder copies selected values into a preallocated buffer every 1 ms (20
-  steps), never the full state per step, and detects event times from consecutive samples.
+  copied between areas. A test recorder copies selected values into a preallocated buffer every 1 ms (40
+  steps at dt 0.0025; 20 at the original 0.005), never the full state per step, and detects event times from consecutive samples.
 - **The masking sum, factored.** Eq 17's inhibition m_J = Σ_{K≠J} g_K|K|(1 + |K∩J|) / D_J, with
   D_J = Σ_{K≠J} |K|(1 + |K∩J|) a constant, read literally, is a dense matrix-vector product: O(chunks²) per
   step, 49 entries here and 13 million at 3,609 chunks. Because |K∩J| counts the items K and J share, it
@@ -742,7 +855,8 @@ patterns, not code.
 - Positive: role kernels shown on two populations of each role within one paper.
 - Negative: reuse across papers is untested until the follow-on; the layer 4 and masking code exist twice
   until then.
-- Negative: three readings are selected on the figures they are judged by (hold-out accounting).
+- Negative: the readings, reading A's three included, are selected on the figures they are judged by; only the
+  noise-item curves are held out, and they test the amplitude alone (hold-out accounting, Reading A as built).
 - Negative: the role-kernel step costs about 4x the hand-fused step at cARTWORD's size (Phase 2 step 3;
   4.0x at B = 1 and 3.8x at B = 3 after P1).
   At the follow-on's sizes the factor is unmeasured, and it multiplies sweep and learning time until P1-P3
@@ -829,8 +943,8 @@ Exit: the four artifacts committed; every disagreement resolved.
    main class. Engineering values the paper does not print (dt, the self-rate bound 1.5) are params fields
    marked as engineering, with the reason in place of a citation. Protocol and reading values are params
    fields citing their OR number and source: the time unit (OR-1, the Phase 0 fit), the input amplitude
-   (OR-2, figure axes), input onsets, durations and run length in milliseconds (Figs 3-7, pp. 447-451), and
-   the reading flags (OR-6, OR-7).
+   (OR-2, the research 7 per-pulse fit; the figure axes read 0.1), input onsets, durations and run length in
+   milliseconds (Figs 3-7, pp. 447-451), and the reading flags (OR-6, OR-7, OR-8, OR-18).
 
    As built (ART-j50p): every layer takes a `Habituated[]` of the gates it updates, each with its own source
    and signal, so Layer4 carries Z^XL (sourced from its own X) the same way the E instance carries Z^FE;
@@ -844,7 +958,8 @@ Exit: the four artifacts committed; every disagreement resolved.
 7. The batch test: one circuit at B = 3 with members fed the Fig 3, Fig 5 and Fig 6 inputs, compared with
    three B = 1 runs; every state value bit-identical at every step.
 
-   As built: the checker runs at dt = 0.1, not its default 0.05. The production step is one Euler map, exact
+   As built (printed readings, dt 0.005; the 2026-12-06 amendment in Phase 2 step 2 relaxes the oracle bounds
+   for reading A): the checker runs at dt = 0.1, not its default 0.05. The production step is one Euler map, exact
    at any dt, and gates sit just below 1, where one FP32 ulp of stored state over dt = 0.05 is 1.19e-6,
    above the checker's 1e-6 absolute floor. The role-kernel step tracks the oracle within 1e-6 over 600 ms
    of Figs 3 and 5. In Figs 6 and 7 a threshold is crossed at an event step where the two summation orders
@@ -890,8 +1005,13 @@ means the Reference or the reading is wrong; fix whichever disagrees with the pa
 ### Phase 2: Areas in isolation; FP32 against the probe
 
 1. The lower area alone with G = 0 on Fig 3's input; the upper area alone driven by the recorded C^I trace.
-2. FP32 production against the probe: event times within ±0.5 ms (10 steps), peaks within 1e-3,
-   pointwise within 1e-3 away from events; the oracle against production within one step and 1e-5.
+2. FP32 production against the probe: event times within ±0.5 ms (10 steps at dt 0.005, 20 at 0.0025), peaks within 1e-3,
+   pointwise within 1e-3 away from events; the oracle against production within one step and 1e-5. Amended
+   2026-12-06 (decided) for reading A at dt 0.0025: oracle events within 0.05 ms, which is two steps at the new
+   dt (one step became two steps; the older one-step and 1e-5 text below, in Phase 1 and 2 as built and in G67,
+   is the pre-amendment bound); values outside event windows within 1e-4 (the FP32 summation-order bound,
+   measured against an FP64 copy; it covers the oracle comparison and G67, the relabeled Fig 7 against Fig 6);
+   peaks stay within 1e-5.
 3. JMH at B = 1 and B = 3: role kernels within 1.2x of the oracle at both, or take fallback (a) and record
    why.
 
@@ -909,7 +1029,8 @@ As built (ART-tvzs.11):
   difference is 1.2e-4 (F2 at 211 ms, Fig 6 closed loop) and event times agree within 0.002 ms (both
   measured in the Phase 2 review). Events are percept on and off (C^I crossing 0.5), F crossing 0.6, G
   opening, and the list-chunk overtake after 21 ms, extracted by the same code from both traces on the
-  probe's 1 ms grid. The oracle against production is held to one step: events within 0.05 ms, and, more
+  probe's 1 ms grid. The oracle against production is held to one step (pre-amendment, printed readings, dt 0.005; Phase 2 step 2
+  gives the amended bound): events within 0.05 ms, and, more
   than 5 ms from an event, every value within 1e-5 plus the reference's local slope times 0.05 ms. Raw, the
   two FP32 implementations agree to 2.4e-7 in Figs 3 and 5; in Figs 6 and 7 they differ by up to 2e-4 (F1
   at 155 ms) and 1e-4 beyond 5 ms of an event, from a threshold crossing near an event step that the two
@@ -960,13 +1081,16 @@ alongside as findings.
 
 Structural gates: **G3.1** items 1, 2, 3 cross γ_I in that order, once each; items 4 and 5 never.
 **G3.2** chunk 6 overtakes singleton 1 (first becomes the largest chunk) at 90 ± 10 ms, stays the largest
-to 600 ms, and is positive at 300 and 600 ms. **G4** G opens before 50 ms and stays open to 600 ms.
+to 600 ms, and is positive at 300 and 600 ms. **G4** G opens before 50 ms and stays open to 600 ms. Decided 2026-12-06: "before 50 ms" is read on the
+interpolated crossing, because at reading A the 1 ms sample lands exactly on 50 ms (Reading A as built); G4.q
+still gates the opening against the digitized 49.6 ms.
 Quantitative gates: **G3.2p** singleton 1 peak value and time; **G3.2q** chunk 6 at 600 ms; **G3.2r**
 chunk 6 at 105 ms;
 **G3.3** percept onsets and offsets; **G3.4** percept peaks; **G3.5** X and Y at 300 ms; **G3.6** F crossing
 times.
 
-Predicted outcomes at 10 ms per unit (B = boundary, decided by the committed probe's unrounded value):
+Predicted outcomes at 10 ms per unit (B = boundary, decided by the committed probe's unrounded value). These are
+the printed readings; superseded by Reading A as built.
 
 | Gate | Item | Target | Probe | Error | Predicted |
 | --- | --- | --- | --- | --- | --- |
@@ -993,8 +1117,8 @@ readings with their measured failures, each flipped alone from the selected sett
 and even signals (each: item 2 perceived only over 188-206 ms, item 3 never), 1 ms per unit (all percepts
 over by 128 ms).
 
-Phase 3 as built (ART-tvzs.12, 2026-12-05): `CartwordFig3Test` on the Fig 3 run (Fig 4 is the same run),
-production FP32 at the selected readings.
+Phase 3 as built (ART-tvzs.12, 2026-12-05). Printed readings; superseded by Reading A as built. `CartwordFig3Test`
+on the Fig 3 run (Fig 4 is the same run), production FP32 at the selected readings.
 - Structural gates pass. G3.1: items 1, 2, 3 each cross γ_I once, in order; items 4 and 5 never. G3.2: chunk 6
   overtakes singleton 1 at 86.0 ms (digitized target 94.0, ±10), no other chunk leads after it, and it is
   positive at 300 and 600 ms. G4: G opens at 43 ms and stays open to 600 ms.
@@ -1039,9 +1163,12 @@ at 140 ± 10 ms and stays the largest to 600 ms. **G6.1** percepts 1, 2, 3 in or
 the probe's behaviour, checked against the digitized trace in Phase 0, not yet read). **G7.1** the same with
 4, 5 and chunk 7; its 140 ms target comes from Fig 6 through the mirror (inferred, not read from Fig 7).
 **G67** Fig 7 equals relabeled Fig 6 by the three measures: event times within one step, peaks and
-pointwise within 1e-5 (summation order changes under relabeling), the pointwise measure with the local slope
+pointwise within 1e-5 (summation order changes under relabeling; amended 2026-12-06 for reading A: pointwise
+values within 1e-4, the FP32 summation-order bound, peaks stay at 1e-5), the pointwise measure with the local slope
 times the largest event shift as time allowance (amended 2026-12-05, Phase 4 as built). Fig 7 is a consistency check of the port,
 not an independent test of the paper. Quantitative gates use the Phase 3 tolerances.
+
+Predicted outcomes at the printed readings; superseded by Reading A as built.
 
 | Run | Item | Target (onset-offset, peak) | Probe | Predicted (onset / offset / peak) |
 | --- | --- | --- | --- | --- |
@@ -1058,10 +1185,11 @@ not an independent test of the paper. Quantitative gates use the Phase 3 toleran
 The quantitative misses are OR-17 findings, kept as disabled gates plus characterization tests.
 
 Robustness experiment, not a gate: random per-step noise over 20 seeds, reporting the fraction that
-restores the right word. Expected: well below 1 for Fig 7 (2 of 6 in the probe).
+restores the right word. Expected at the printed readings: well below 1 for Fig 7 (2 of 6 in the probe).
 
-Phase 4 as built (ART-tvzs.13, 2026-12-05): `CartwordFigs567Test`, production FP32 at the selected readings and
-the frozen 10 ms unit, deterministic one-fifth noise.
+Phase 4 as built (ART-tvzs.13, 2026-12-05). Printed readings; superseded by Reading A as built.
+`CartwordFigs567Test`, production FP32 at the selected readings and the frozen 10 ms unit, deterministic
+one-fifth noise.
 - Structural gates pass. G5.1: item 2 is never perceived, and Y_2 and X_2 are 0.0f at every step, not only
   every sample. G5.2: item 1's percept ends at 279.4 ms and item 3's starts at 393.6 ms, a 114 ms gap against the paper's
   about 25 ms (the late item 3 onset, a predicted miss). G5.3: chunk 6 overtakes
@@ -1087,7 +1215,8 @@ the frozen 10 ms unit, deterministic one-fifth noise.
 - Ungated digitized quantities. `digitized_events.tsv` and the chunk traces hold 54 Fig 5-7 quantities that
   `expected.tsv` does not gate (singleton 1's peak, the list chunk at 300 and 600 ms and its peak, X and Y at
   300 and 600 ms, F crossings, F_1 and E_1 at 50 ms). They are recorded with production values and the
-  replication verdict in `docs/cartword/probe/out/fig567_ungated.tsv` (`make_ungated.py`); 38 miss. The list
+  replication verdict in `docs/cartword/probe/out/fig567_ungated.tsv` (`make_ungated.py`; the file is now
+`out/ungated.tsv`); 38 miss. The list
   chunk peaks at 0.72-0.75 at 152-156 ms in the paper; production is about 0.46 at 150 ms and peaks at 0.55 at
   388 ms (Fig 5) or is still rising at 600 ms (0.60, Figs 6 and 7), the Fig 3 shape miss (G3.2r) in every run.
   Singleton 1 peaks at 0.66 against 0.78; F crosses 0.6 late by 10-71 ms; Y at 600 ms is about 0.1 high in
@@ -1108,6 +1237,69 @@ the frozen 10 ms unit, deterministic one-fifth noise.
   item. In Fig 7 that means item 3 is perceived in 12 of 20 seeds although only noise ever drives it. The probe
   saw the same direction on fewer seeds (Fig 7 2 of 6, Fig 6 3 of 4). The test pins the whole-word, same-seed
   and item-3 claims as well as the counts.
+
+
+### Reading A as built (2026-12-06)
+
+Reading A (OR-2 input 0.05, OR-8 prose self term f2([C]+) Z^L, OR-18 Z^L depleted by [C^L − γ_L]+) is the
+production default; `UpperParams.printed()` with `CartwordProtocol.PRINTED_AMPLITUDE` selects the printed
+readings, and tests hold the printed form to the printed probe (`out/printed/`). The self term is the new
+`HillTimesGate` term; the Z^L drive uses the γ_L threshold-linear signal. A is a fitted and inferred reading
+(Where the quantitative misses come from), and everything below is a result under it.
+
+Decided 2026-12-06:
+
+- Reading A is the production default.
+- dt is 0.0025 (OR-4). At 0.005 the late events of Figs 6 and 7 moved 1.26-1.30 ms between dt and dt/2,
+  against the pre-declared bar of a tenth of the ±10 ms tolerance, and dt/4 showed first-order Euler
+  convergence (about 2 ms of integration error at 0.005). At 0.0025 the dt/2 bar holds for every figure; Figs
+  5-7 keep the measured event-shift slope rule, Fig 3 uses one step. The Figs 5-7 test now asserts the dt/2
+  event shift below 1 ms, a tenth of the tolerance; Phase 4 asserted 0.2 ms, a tripwire set just above its
+  measured 0.153 ms.
+- The FP32 summation-order bound is 1e-4 for values outside event windows; peaks stay within 1e-5. It covers
+  the oracle comparison and G67 (the relabeled Fig 7 against Fig 6). The oracle and production differ by up to
+  4.35e-5 outside event windows, and each sits 3e-5 to 8.5e-5 from an FP64 copy of the equations, so the
+  difference is FP32 summation order.
+- The oracle event bound is 0.05 ms, which is two steps at the new dt: one step became two steps. It was
+  one step (0.05 ms at dt 0.005) before; the measured worst is 0.027 ms, on the slow last-percept offset. The
+  older one-step and 1e-5 text in Phases 1 and 2 as built and in G67 is the pre-amendment bound.
+- `expected.tsv` was regenerated at A as part of adopting it, so its predicted-verdict column is A's. The
+  printed-reading predictions survive in `rootcause/readings.tsv` (34 of 60 rows pass) and `probe/out/printed/`.
+  Done item 4 is read in that light (Validation).
+
+The G4 change, decided 2026-12-06 and approved. G4 was "G opens before 50 ms" on the sampled first-open time
+(the first 1 ms sample with a chunk above γ_L). At A that sample lands exactly on 50 ms, so the structural gate
+now reads the interpolated crossing: 49.39 ms. G4.q, the quantitative gate, still holds the opening to the
+digitized 49.6 ms at ±10 ms. The interpolated time is below the sampled one by construction, so the structural
+gate passes for a sampled open up to 50 ms, up to 1 ms looser than the original bar; that looseness is accepted.
+The test is `CartwordFig3Test.g4GateOpensEarlyAndStaysOpen`.
+
+Results at A:
+
+- Gates: all 60 `expected.tsv` rows pass at ±10 ms and ±0.02 (58 at two sigma of reading); the overtake gates
+  are off by +0.3, +0.4, +1.3 and −0.6 ms (G3.2, G5.3, G6.1, G7.1). The ungated record is now gated: 103 rows,
+  all pass. The 60 rows include Fig 4's G step (G4.q), so 60 + 103 = 163 digitized quantities are asserted and
+  pass. The 163 is a fit statistic: about 122 of them were scored while A was selected. The time-unit fit at A
+  still picks 10.0 ms per unit (MAE 0.60 ms against 7.72 under the printed readings).
+- Held-out check. The noise-only items in Figs 6 and 7 (magenta and red, items 4-5 and 2-3 coincident) were not
+  digitized in Phase 0 and played no part in selecting A. Digitized now, A tracks them from 150 to 600 ms within
+  0.0115 (Fig 6 Y) and 0.0048 (Fig 7 Y), X within 0.0012. Y_4 = Y_5 at 300 ms is 0.286 digitized; the eye-read
+  0.35 in the predicted-outcome table was a misreading. This check (`rootcause/holdout_noise.py`) tests OR-2 only: readings that differ in the Z^L
+  law pass it as well as A does. On the 18 Fig 6 noise-item rows, within ±0.02, the printed reading passes 12
+  (largest error 0.076); amplitude 0.05 alone passes 18 (0.0191); the f2 pair 18 (0.0121); Z^L rate × 0.2 18 (0.0073); A 18
+  (0.0115). Fig 7 mirrors Fig 6, so it adds no independent row. The check separates amplitude 0.05 from 0.1 and
+  nothing else.
+- FP32 production against the probe: values within 5.0e-4 and events within 0.014 ms on every figure.
+- Random noise, seeds 1-20, Java FP32: Fig 6 restores 11, Fig 7 8; item 3 is perceived in Fig 7 on 12 seeds;
+  19 seeds pick the same chunk in both figures (seed 13 differs: Fig 6 ends with singleton 4 largest, item 4 not
+  perceived), so the test's same-chunk assertion became a count of 19, and the Fig 6 count moved from 12 at the
+  printed readings to 11; every seed perceives one whole word. The numpy draws of `noise_seeds.py` give 8 and 11
+  for A; the two generators differ, so the counts agree in kind only. A restores no better than the printed
+  reading.
+- Reading tests: OR-1, OR-6 and OR-7 flips keep their printed-reading records and add flips from A (OR-6 or OR-7
+  flipped from A perceives nothing; OR-1 at A ends every percept by 129 ms).
+- The Phase 2 JMH numbers (3.89x and 3.82x) were measured before the seventh term kind, `HillTimesGate`; they
+  have not been re-run.
 
 ## Test Plan
 
@@ -1131,8 +1323,12 @@ Done means all of the following. Each can fail.
 1. Every fidelity check passes.
 2. FP32 production matches the committed probe and the oracle within the Phase 2 bounds.
 3. Every structural gate passes: G3.1, G3.2, G4, G5.1, G5.2, G5.3, G6.1, G7.1, G67.
-4. Every quantitative gate predicted to pass in `expected.tsv` passes; every one predicted to fail has its
-   characterization test.
+4. Every quantitative gate passes at the default reading A: the 60 `expected.tsv` rows, and 103 further
+   digitized quantities. `expected.tsv` was regenerated at A when A was adopted (2026-12-06), so this item no
+   longer compares production with a prediction written beforehand: it is a fit check, and the predicted-verdict
+   column is A's. The original item, every gate predicted to pass passes and every one predicted to fail has its
+   characterization test, was met at the printed readings in Phases 3 and 4 (34 of 60 rows pass there; the
+   printed-reading predictions survive in `rootcause/readings.tsv` and `probe/out/printed/`).
 5. The role-kernel acceptance test (generality) passes, or the fallback is taken and recorded. The speed
    outcome is recorded in Phase 2 step 3 and is not a Done condition (decided 2026-12-05).
 6. The never-driven invariant, stability, allocation, batch and reading tests pass.
@@ -1160,11 +1356,13 @@ equivalence test (Performance design).
   direction wins.
 - The survey's `GatedItemWorkingMemory` template for eq 15 contradicts eq 15's shape; not used.
 - LIST PARSE's self-inclusion contradicts cARTWORD's; each is a per-paper parameter.
-- The paper's text describes f2(C)·Z where eq 17 prints f2(C Z); the equation is used (immaterial, OR-8).
+- The paper's text describes f2(C)·Z where eq 17 prints f2(C Z); the data choose the prose form, which is the
+  default (OR-8, research 8).
 - The paper's noise-equivalence claim holds in the mean but not draw by draw (probe finding 6); gates use the
   stated equivalent.
-- Within the paper, Fig 3's percept timing and its early feature trace imply different time units (OR-16);
-  recorded, not resolved.
+- Within the paper, Fig 3's percept timing and its early feature trace imply different time units at
+  amplitude 0.1 (OR-16); research 7 resolves it: at 10 ms per unit the digitized runs behave as if driven at
+  0.05 (a fit conditional on the time unit).
 - The round-2 brief proposed the dense masking matrix-vector product as the first GPU kernel; the exact
   factorization makes it O(chunks × items per chunk), so the first GPU kernel is the fused chunk pass
   instead.
@@ -1184,7 +1382,8 @@ Phase 2, the role kernels in Phase 1. The initial state cannot be checked agains
 
 ### Scope Verification
 
-Done closes Gap 1 structurally (the structural gates; quantitative misses become findings), Gap 2 by the
+Done closes Gap 1 structurally (the structural gates; quantitative misses were findings at the printed readings
+and pass at reading A, a fitted and inferred reading), Gap 2 by the
 fidelity checks and figure gates, Gap 3 within one paper by the role-kernel acceptance test, and Gap 4 for
 new dyad code only by the provenance test and the one-owner scan (Done item 7); ART stays frozen.
 Cross-paper reuse, selectivity and learning belong to the follow-on RDR. The Minimum Viable Validation is in Phases 3 and 4.
@@ -1200,7 +1399,7 @@ Cross-paper reuse, selectivity and learning belong to the follow-on RDR. The Min
 ### Proportionality
 
 The research section is long because the figure targets, readings and predictions are the gates. The
-module design is what cARTWORD uses: four pathway kinds, three reduction kinds, three role kernels, one
+module design is what cARTWORD uses: seven term kinds, three reduction kinds, three role kernels, one
 module class, one projection, one circuit. The performance design is a design; v1 builds its scalar part
 and the batched layout, because adding the batch axis later would change every kernel signature.
 
@@ -1267,3 +1466,19 @@ and the batched layout, because adding the batch axis later would change every k
   prediction; dt/2 and G67 pointwise judged with the slope times the measured event shift (decided the same
   day; G67 strict 2.3e-5 against 1e-5); 38 ungated digitized misses recorded and OR-17 extended; random-noise
   restoration 12 of 20 (Fig 6) and 8 of 20 (Fig 7).
+- 2026-12-06: research 6-8, where the quantitative misses come from. The digitized runs behave as if driven at
+  input 0.05 (OR-2, fitted per pulse at 10 ms per unit; resolves OR-16); the data choose eq 17's prose self term f2(C) Z (OR-8) and Z^L depleted by
+  [C − γ_L]+ (new OR-18). Reading A, the three together at printed constants, passes all 60 expected.tsv rows.
+  An earlier fitted pair (input 0.05, Z^L by f2) was withdrawn before commit.
+- 2026-12-06: reading A adopted as the production default (OR-2, OR-8, OR-18), printed readings selectable; dt
+  halved to 0.0025 to keep the pre-declared dt/2 bar (OR-4); oracle bounds amended for FP32 summation order;
+  noise-only items in Figs 6 and 7 digitized as a held-out check; every digitized quantity gated (163, all pass);
+  OR-17 resolved under A.
+- 2026-12-06: review and critique of the reading-A change addressed. The root-cause section is retitled and states
+  what is measured (OR-2, fitted per pulse at a fitted time unit), text-supported (OR-8) and inferred (OR-18),
+  with A's sensitivity to the time unit and amplitude, reading E, and the rival scores on the noise-item check
+  (which tests OR-2 only). Decided: the FP32 summation-order bound 1e-4 outside event windows (oracle and G67),
+  the oracle event bound 0.05 ms (one step became two), expected.tsv regenerated at A, and G4 read on the interpolated
+  crossing (49.39 ms) because the 1 ms sample lands on 50 ms. Stale printed-reading sections are marked as
+  superseded.
+

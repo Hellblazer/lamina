@@ -1,0 +1,196 @@
+fig	quantity	item	value	note
+3	percept_onset_ms	1	113.1127	
+3	percept_offset_ms	1	238.8237	
+3	percept_peak	1	0.1077	at 163 ms
+3	percept_onset_ms	2	180.1062	
+3	percept_offset_ms	2	308.7788	
+3	percept_peak	2	0.1064	at 236 ms
+3	percept_onset_ms	3	295.6620	
+3	percept_offset_ms	3	387.7815	
+3	percept_peak	3	0.0569	at 333 ms
+3	chunk_overtake_ms	c6>s1	85.9871	
+3	s1_reovertakes_ms	s1>c6		empty = stays above s1 to 600 ms
+3	chunk_not_largest_after_overtake	c6	0.0000	ms samples where another chunk leads
+3	s1_peak	s1	0.6593	at 66 ms
+3	chunk_at_105	c6	0.5493	
+3	chunk_at_300	c6	0.6969	
+3	chunk_at_600	c6	0.5482	
+3	X_at_300	1	0.1708	
+3	X_at_600	1	0.1708	
+3	X_at_300	2	0.1517	
+3	X_at_600	2	0.1594	
+3	X_at_300	3	0.1325	
+3	X_at_600	3	0.1395	
+3	Y_at_300	1	0.7615	
+3	Y_at_600	1	0.7205	
+3	Y_at_300	2	0.6967	
+3	Y_at_600	2	0.6724	
+3	Y_at_300	3	0.5922	
+3	Y_at_600	3	0.5933	
+3	F_cross_0.6_ms	1	104.3066	
+3	F_at_50	1	0.3299	
+3	E_at_50	1	0.0575	
+3	F_cross_0.6_ms	2	160.5484	
+3	F_at_50	2	0.0003	
+3	E_at_50	2	0.0000	
+3	F_cross_0.6_ms	3	246.4187	
+3	F_at_50	3	0.0000	
+3	E_at_50	3	0.0000	
+3	G_open_ms	G	43.0000	
+3	G_closes_after_open	G	0.0000	ms samples closed
+3	never_driven_max_abs	4	0.0000	
+3	never_driven_max_abs	5	0.0000	
+5	percept_onset_ms	1	113.1010	
+5	percept_offset_ms	1	279.3675	
+5	percept_peak	1	0.1128	at 192 ms
+5	percept_onset_ms	3	393.5485	
+5	percept_offset_ms	3	458.0511	
+5	percept_peak	3	0.0265	at 421 ms
+5	chunk_overtake_ms	c6>s1	142.9776	
+5	s1_reovertakes_ms	s1>c6		empty = stays above s1 to 600 ms
+5	chunk_not_largest_after_overtake	c6	0.0000	ms samples where another chunk leads
+5	s1_peak	s1	0.6598	at 66 ms
+5	chunk_at_105	c6	0.1661	
+5	chunk_at_300	c6	0.3900	
+5	chunk_at_600	c6	0.4139	
+5	X_at_300	1	0.1977	
+5	X_at_600	1	0.2049	
+5	X_at_300	3	0.1341	
+5	X_at_600	3	0.1728	
+5	Y_at_300	1	0.6473	
+5	Y_at_600	1	0.6722	
+5	Y_at_300	3	0.4833	
+5	Y_at_600	3	0.5861	
+5	F_cross_0.6_ms	1	140.0526	
+5	F_at_50	1	0.3299	
+5	E_at_50	1	0.0575	
+5	F_cross_0.6_ms	3	336.4329	
+5	F_at_50	3	0.0000	
+5	E_at_50	3	0.0000	
+5	G_open_ms	G	43.0000	
+5	G_closes_after_open	G	0.0000	ms samples closed
+5	never_driven_max_abs	2	0.0000	
+5	never_driven_max_abs	4	0.0000	
+5	never_driven_max_abs	5	0.0000	
+6	percept_onset_ms	1	109.1716	
+6	percept_offset_ms	1	277.7064	
+6	percept_peak	1	0.1110	at 202 ms
+6	percept_onset_ms	2	269.4478	
+6	percept_offset_ms	2	367.1868	
+6	percept_peak	2	0.0688	at 310 ms
+6	percept_onset_ms	3	386.5734	
+6	percept_offset_ms	3	449.6718	
+6	percept_peak	3	0.0297	at 414 ms
+6	chunk_overtake_ms	c6>s1	140.3942	
+6	s1_reovertakes_ms	s1>c6		empty = stays above s1 to 600 ms
+6	chunk_not_largest_after_overtake	c6	0.0000	ms samples where another chunk leads
+6	s1_peak	s1	0.6595	at 66 ms
+6	chunk_at_105	c6	0.1742	
+6	chunk_at_300	c6	0.5465	
+6	chunk_at_600	c6	0.6007	
+6	X_at_300	1	0.1334	
+6	X_at_600	1	0.1417	
+6	X_at_300	2	0.1285	
+6	X_at_600	2	0.1288	
+6	X_at_300	3	0.0940	
+6	X_at_600	3	0.1081	
+6	Y_at_300	1	0.6810	
+6	Y_at_600	1	0.7164	
+6	Y_at_300	2	0.6239	
+6	Y_at_600	2	0.6557	
+6	Y_at_300	3	0.4952	
+6	Y_at_600	3	0.5538	
+6	X_at_100	45	0.0062	first item of the pair
+6	Y_at_100	45	0.0108	first item of the pair
+6	X_at_150	45	0.0393	first item of the pair
+6	Y_at_150	45	0.0974	first item of the pair
+6	X_at_200	45	0.0663	first item of the pair
+6	Y_at_200	45	0.2212	first item of the pair
+6	X_at_250	45	0.0739	first item of the pair
+6	Y_at_250	45	0.2988	first item of the pair
+6	X_at_300	45	0.0760	first item of the pair
+6	Y_at_300	45	0.3331	first item of the pair
+6	X_at_350	45	0.0756	first item of the pair
+6	Y_at_350	45	0.3464	first item of the pair
+6	X_at_400	45	0.0744	first item of the pair
+6	Y_at_400	45	0.3492	first item of the pair
+6	X_at_450	45	0.0730	first item of the pair
+6	Y_at_450	45	0.3473	first item of the pair
+6	X_at_500	45	0.0713	first item of the pair
+6	Y_at_500	45	0.3430	first item of the pair
+6	X_at_550	45	0.0690	first item of the pair
+6	Y_at_550	45	0.3371	first item of the pair
+6	X_at_600	45	0.0664	first item of the pair
+6	Y_at_600	45	0.3299	first item of the pair
+6	F_cross_0.6_ms	1	156.1417	
+6	F_at_50	1	0.3299	
+6	E_at_50	1	0.0575	
+6	F_cross_0.6_ms	2	214.0645	
+6	F_at_50	2	0.0001	
+6	E_at_50	2	0.0000	
+6	F_cross_0.6_ms	3	330.7588	
+6	F_at_50	3	0.0001	
+6	E_at_50	3	0.0000	
+6	G_open_ms	G	43.0000	
+6	G_closes_after_open	G	0.0000	ms samples closed
+7	percept_onset_ms	1	109.1716	
+7	percept_offset_ms	1	277.7064	
+7	percept_peak	1	0.1110	at 202 ms
+7	percept_onset_ms	4	269.4478	
+7	percept_offset_ms	4	367.1868	
+7	percept_peak	4	0.0688	at 310 ms
+7	percept_onset_ms	5	386.5734	
+7	percept_offset_ms	5	449.6718	
+7	percept_peak	5	0.0297	at 414 ms
+7	chunk_overtake_ms	c7>s1	140.3942	
+7	s1_reovertakes_ms	s1>c7		empty = stays above s1 to 600 ms
+7	chunk_not_largest_after_overtake	c7	0.0000	ms samples where another chunk leads
+7	s1_peak	s1	0.6595	at 66 ms
+7	chunk_at_105	c7	0.1742	
+7	chunk_at_300	c7	0.5465	
+7	chunk_at_600	c7	0.6007	
+7	X_at_300	1	0.1334	
+7	X_at_600	1	0.1417	
+7	X_at_300	4	0.1285	
+7	X_at_600	4	0.1288	
+7	X_at_300	5	0.0940	
+7	X_at_600	5	0.1081	
+7	Y_at_300	1	0.6810	
+7	Y_at_600	1	0.7164	
+7	Y_at_300	4	0.6239	
+7	Y_at_600	4	0.6557	
+7	Y_at_300	5	0.4952	
+7	Y_at_600	5	0.5538	
+7	X_at_100	23	0.0062	first item of the pair
+7	Y_at_100	23	0.0108	first item of the pair
+7	X_at_150	23	0.0393	first item of the pair
+7	Y_at_150	23	0.0974	first item of the pair
+7	X_at_200	23	0.0663	first item of the pair
+7	Y_at_200	23	0.2212	first item of the pair
+7	X_at_250	23	0.0739	first item of the pair
+7	Y_at_250	23	0.2988	first item of the pair
+7	X_at_300	23	0.0760	first item of the pair
+7	Y_at_300	23	0.3331	first item of the pair
+7	X_at_350	23	0.0756	first item of the pair
+7	Y_at_350	23	0.3464	first item of the pair
+7	X_at_400	23	0.0744	first item of the pair
+7	Y_at_400	23	0.3492	first item of the pair
+7	X_at_450	23	0.0730	first item of the pair
+7	Y_at_450	23	0.3473	first item of the pair
+7	X_at_500	23	0.0713	first item of the pair
+7	Y_at_500	23	0.3430	first item of the pair
+7	X_at_550	23	0.0690	first item of the pair
+7	Y_at_550	23	0.3371	first item of the pair
+7	X_at_600	23	0.0664	first item of the pair
+7	Y_at_600	23	0.3299	first item of the pair
+7	F_cross_0.6_ms	1	156.1417	
+7	F_at_50	1	0.3299	
+7	E_at_50	1	0.0575	
+7	F_cross_0.6_ms	4	214.0645	
+7	F_at_50	4	0.0001	
+7	E_at_50	4	0.0000	
+7	F_cross_0.6_ms	5	330.7588	
+7	F_at_50	5	0.0001	
+7	E_at_50	5	0.0000	
+7	G_open_ms	G	43.0000	
+7	G_closes_after_open	G	0.0000	ms samples closed

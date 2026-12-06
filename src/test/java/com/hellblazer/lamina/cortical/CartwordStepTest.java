@@ -30,13 +30,13 @@ class CartwordStepTest {
         CartwordProtocol p = CartwordProtocol.fig6();
         float[] in = new float[5];
         p.write(75f, in, 0, 1);
-        for (float v : in) assertEquals(0.02f, v, 0f);
+        for (float v : in) assertEquals(0.01f, v, 0f);
         p.write(49.95f, in, 0, 1);
-        assertArrayEquals(new float[] {0.1f, 0, 0, 0, 0}, in, 0f);
+        assertArrayEquals(new float[] {0.05f, 0, 0, 0, 0}, in, 0f);
         p.write(50f, in, 0, 1);
-        for (float v : in) assertEquals(0.02f, v, 0f);
-        assertEquals(1000, CartwordRuns.steps(p, 50f));
-        assertEquals(50f, p.ms(1000), 0f);
+        for (float v : in) assertEquals(0.01f, v, 0f);
+        assertEquals(2000, CartwordRuns.steps(p, 50f));
+        assertEquals(50f, p.ms(2000), 0f);
     }
 
     @Test
@@ -68,10 +68,10 @@ class CartwordStepTest {
     void stepDoesNotAllocate() {
         var mx = (com.sun.management.ThreadMXBean) ManagementFactory.getThreadMXBean();
         CartwordCircuit c = new CartwordCircuit(3);
-        for (int s = 0; s < 20_000; s++) c.step(0.005f); // warm up past JIT tiering
+        for (int s = 0; s < 20_000; s++) c.step(CartwordProtocol.DT); // warm up past JIT tiering
         long tid = Thread.currentThread().threadId();
         long before = mx.getThreadAllocatedBytes(tid);
-        for (int s = 0; s < 10_000; s++) c.step(0.005f);
+        for (int s = 0; s < 10_000; s++) c.step(CartwordProtocol.DT);
         long bytes = mx.getThreadAllocatedBytes(tid) - before;
         assertEquals(0L, bytes, "bytes allocated by 10,000 steps");
     }

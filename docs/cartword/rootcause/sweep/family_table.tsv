@@ -1,0 +1,11 @@
+family	candidates	G5.3 pass	best eye-pass	best eye-pass with G5.3	complete (60/60, G5.3, final item within 10 ms)	best: eye-pass	best: G5.3	best: final item err F6 on3/off3 F7 on5/off5 (ms)	best: parameters
+1 grid	3888	2588	58	55	0	55/60	pass	-43.4 -91.5 -43.4 -92.2	sig=f2u lamL=0.2 muL=3.0
+1 eps	1584	907	60	60	1	60/60	pass	+8.2 +3.9 +8.2 +3.2	sig=Cth epsL=0.0694 zlrate=0.7
+1 nbhd	1350	760	59	59	0	59/60	pass	+0.7 -0.6 +0.7 -1.3	sig=Cth th=0.3 epsL=0.0261 lamL=0.09 muL=2.7
+2 C	441	110	39	32	0	32/60	pass	none none none none	eps=0.015 lam=0.0 mu=4.5
+2 rect	882	294	58	55	0	55/60	pass	-30.2 -66.2 -30.2 -66.9	sig=f2 eps=0.015
+3 steps	740	393	58	56	0	56/60	pass	-40.4 -77.1 -40.4 -77.8	dt=0.1 order=sim sig=f2 epsL=0.0328
+3 noise	224	128	43	43	0	43/60	pass	-48.8 -109.3 none none	dt=0.02 noise=rand seed=7 sig=f2 epsL=0.0261 lamL=0.12 muL=3.6
+4 grid	2160	417	60	60	1	60/60	pass	+1.3 +3.9 +1.2 +3.2	selfarg=C sig=Cth epsL=0.01
+4 scale	200	162	60	60	3	60/60	pass	+3.8 -0.6 +3.8 -1.3	selfarg=C sig=f2 muL=7.134
+S	216	45	60	60	1	60/60	pass	+1.3 +3.9 +1.2 +3.2	selfarg=C sig=Cth

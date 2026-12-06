@@ -16,6 +16,7 @@ import com.hellblazer.lamina.cortical.pathway.GatedHill;
 import com.hellblazer.lamina.cortical.pathway.Habituated;
 import com.hellblazer.lamina.cortical.pathway.Hill;
 import com.hellblazer.lamina.cortical.pathway.HillOfGated;
+import com.hellblazer.lamina.cortical.pathway.HillTimesGate;
 import com.hellblazer.lamina.cortical.pathway.Linear;
 import com.hellblazer.lamina.cortical.pathway.Masking;
 import com.hellblazer.lamina.cortical.pathway.Modulatory;
@@ -35,6 +36,12 @@ import static com.hellblazer.lamina.cortical.pathway.Source.scratch;
  * cARTWORD (Grossberg & Kazerounian 2011, eqs 4-20, pp. 452-455) assembled from the generic laminar parts:
  * a lower area (F, E, C^I: layers 6, 4, 2/3) and an upper area (Y, X, C^L: layers 6, 4, 2/3) joined by a
  * {@link Projection}. Every term of every equation is a pathway record; no equation is written here.
+ *
+ * <p>The production readings are A ({@link UpperParams#published()}, {@link CartwordProtocol#AMPLITUDE}): input
+ * amplitude 0.05 (OR-2), eq 17's self term {@code |J| f2([C^L]+) Z^L} with the transmitter outside f2 (OR-8),
+ * and Z^L (eq 19) depleted by {@code [C^L - gamma_L]+} (OR-18). {@link UpperParams#printed()} and
+ * {@link CartwordProtocol#PRINTED_AMPLITUDE} select the printed alternatives: {@code |J| f2([C^L Z^L]+)}, Z^L
+ * depleted by raw {@code C^L}, amplitude 0.1.
  *
  * <p>Per-member state ({@link #MEMBER_STATE} values) is the lower slab then the upper slab, each laid out
  * {@code [variable][cell]}; the slabs themselves are {@code [variable][cell][batch]}.
@@ -128,12 +135,12 @@ public final class CartwordCircuit {
         float[] sizes = ChunkCode.sizes();
         Layer23 clLayer = new Layer23(CL * B, C, new Shunt(up.decay(), up.ceiling(), up.chunkFloor(), up.chunkTimeScale()),
                                       new Term[] {new Linear(1f, scratch(S_BJ * B)), // eq 17: b_J
-                                                  new HillOfGated(sizes, cur(CL * B),
-                                                                  Signal.hill(0f, up.hillExponent(), up.f2Half2(), up.rectifyChunkSignals()),
-                                                                  ZL * B)}, // |J| f2([C Z]+)
+                                                  chunkSelf(up, sizes, B)}, // |J| f2 self-excitation (OR-8)
                                       new Term[] {new Linear(1f, scratch(S_M * B))}, // m_J
                                       new Habituated[] {new Habituated(gp.eps(), gp.lambda(), gp.mu(), ZL * B, cur(CL * B),
-                                                                       Signal.IDENTITY)}); // eq 19
+                                                                       up.chunkGateThresholded()
+                                                                       ? Signal.thresholdLinear(up.gammaL()) // OR-18: [C^L - gamma_L]+
+                                                                       : Signal.IDENTITY)}); // eq 19 as printed: C^L
         float[] buCoef = new float[C];
         for (int j = 0; j < C; j++) {
             buCoef[j] = up.buGain() / sizes[j];
@@ -153,6 +160,17 @@ public final class CartwordCircuit {
                                         new Layer[] {yLayer, xLayer, clLayer});
         this.areas = new AreaPair(lower, upper, projection);
         reset();
+    }
+
+    /**
+     * Eq 17's self-excitation (OR-8). Reading A, as the prose writes it (p. 455): {@code |J| f2([C^L_J]+) Z^L_J},
+     * the transmitter outside f2. The printed alternative: {@code |J| f2([C^L_J Z^L_J]+)}, inside. The signal's
+     * rectification is OR-6.
+     */
+    private static Term chunkSelf(UpperParams up, float[] sizes, int B) {
+        Signal f2 = Signal.hill(0f, up.hillExponent(), up.f2Half2(), up.rectifyChunkSignals());
+        return up.chunkSelfGateOutside() ? new HillTimesGate(sizes, cur(CL * B), f2, ZL * B)
+                                         : new HillOfGated(sizes, cur(CL * B), f2, ZL * B);
     }
 
     public int batch() { return batch; }

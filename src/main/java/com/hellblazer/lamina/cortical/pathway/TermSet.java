@@ -19,17 +19,17 @@ import java.util.List;
  * {@code [batch]} and are read at {@code offset + b}. A term's buffer is looked up in the module's buffer
  * table at use. No allocation after construction.
  *
- * <p>Terms are evaluated kind by kind (linear, gated, rectified, Hill, gated Hill, Hill of gated), so a
+ * <p>Terms are evaluated kind by kind (linear, gated, rectified, Hill, gated Hill, Hill of gated, Hill times gate), so a
  * sum may add its terms in a different order than they were listed: the same value to float rounding.
  */
 public final class TermSet {
 
-    private static final int LIN = 0, GAT = 1, REC = 2, HIL = 3, GH = 4, HG = 5, KINDS = 6; // engineering: kind ids, in slot order
+    private static final int LIN = 0, GAT = 1, REC = 2, HIL = 3, GH = 4, HG = 5, HT = 6, KINDS = 7; // engineering: kind ids, in slot order
 
     private final Term[] original;
     private final int[] slotOf;
     private final float[] values;
-    private final int gatAt, recAt, hilAt, ghAt, hgAt;
+    private final int gatAt, recAt, hilAt, ghAt, hgAt, htAt;
 
     private final float[] linCoef;
     private final int[] linBuf, linOff;
@@ -50,6 +50,10 @@ public final class TermSet {
     private final float[] hgGamma, hgLo, hgH2;
     private final int[] hgBuf, hgOff, hgN, hgGate;
 
+    private final float[][] htCell;
+    private final float[] htGamma, htLo, htH2;
+    private final int[] htBuf, htOff, htN, htGate;
+
     public TermSet(Term... terms) {
         original = terms.clone();
         List<Linear> lin = new ArrayList<>();
@@ -58,6 +62,7 @@ public final class TermSet {
         List<Hill> hil = new ArrayList<>();
         List<GatedHill> gh = new ArrayList<>();
         List<HillOfGated> hg = new ArrayList<>();
+        List<HillTimesGate> ht = new ArrayList<>();
         int[] within = new int[terms.length];
         int[] kind = new int[terms.length];
         for (int k = 0; k < terms.length; k++) {
@@ -68,6 +73,7 @@ public final class TermSet {
                 case Hill t -> { kind[k] = HIL; within[k] = hil.size(); hil.add(t); }
                 case GatedHill t -> { kind[k] = GH; within[k] = gh.size(); gh.add(t); }
                 case HillOfGated t -> { kind[k] = HG; within[k] = hg.size(); hg.add(t); }
+                case HillTimesGate t -> { kind[k] = HT; within[k] = ht.size(); ht.add(t); }
             }
         }
         int[] start = new int[KINDS];
@@ -76,6 +82,7 @@ public final class TermSet {
         start[HIL] = start[REC] + rec.size();
         start[GH] = start[HIL] + hil.size();
         start[HG] = start[GH] + gh.size();
+        start[HT] = start[HG] + hg.size();
         slotOf = new int[terms.length];
         for (int k = 0; k < terms.length; k++) {
             slotOf[k] = start[kind[k]] + within[k];
@@ -86,6 +93,7 @@ public final class TermSet {
         hilAt = start[HIL];
         ghAt = start[GH];
         hgAt = start[HG];
+        htAt = start[HT];
 
         int n = lin.size();
         linCoef = new float[n]; linBuf = new int[n]; linOff = new int[n];
@@ -136,6 +144,15 @@ public final class TermSet {
             hgCell[t] = d.cellCoef(); hgGamma[t] = s.gamma(); hgLo[t] = s.lowerBound(); hgH2[t] = s.h2();
             hgN[t] = s.n(); hgBuf[t] = d.source().buffer(); hgOff[t] = d.source().offset(); hgGate[t] = d.gate();
         }
+        n = ht.size();
+        htCell = new float[n][]; htGamma = new float[n]; htLo = new float[n]; htH2 = new float[n];
+        htBuf = new int[n]; htOff = new int[n]; htN = new int[n]; htGate = new int[n];
+        for (int t = 0; t < n; t++) {
+            HillTimesGate d = ht.get(t);
+            Signal s = d.signal();
+            htCell[t] = d.cellCoef(); htGamma[t] = s.gamma(); htLo[t] = s.lowerBound(); htH2[t] = s.h2();
+            htN[t] = s.n(); htBuf[t] = d.source().buffer(); htOff[t] = d.source().offset(); htGate[t] = d.gate();
+        }
     }
 
     /**
@@ -175,7 +192,8 @@ public final class TermSet {
         p = rectified(table, base, p);
         p = hill(table, base, p);
         p = gatedHill(table, cur, base, b, p);
-        return hillOfGated(table, cur, base, i, p);
+        p = hillOfGated(table, cur, base, i, p);
+        return hillTimesGate(table, cur, base, i, p);
     }
 
     private float linear(float[][] table, int base, float p) {
@@ -231,6 +249,16 @@ public final class TermSet {
             float u = Kernels.rectified(table[hgBuf[t]][hgOff[t] + base] * cur[hgGate[t] + base], hgGamma[t], hgLo[t]);
             float v = Kernels.hill(u, hgN[t], hgH2[t]) * hgCell[t][i];
             values[hgAt + t] = v;
+            p += v;
+        }
+        return p;
+    }
+
+    private float hillTimesGate(float[][] table, float[] cur, int base, int i, float p) {
+        for (int t = 0; t < htGamma.length; t++) {
+            float u = Kernels.rectified(table[htBuf[t]][htOff[t] + base], htGamma[t], htLo[t]);
+            float v = Kernels.hill(u, htN[t], htH2[t]) * cur[htGate[t] + base] * htCell[t][i];
+            values[htAt + t] = v;
             p += v;
         }
         return p;
@@ -298,6 +326,18 @@ public final class TermSet {
                 for (int b = 0; b < batch; b++) {
                     int k = i * batch + b;
                     out[k] += Kernels.hill(Kernels.rectified(src[o + k] * cur[g + k], gamma, lo), e, h2) * cell[i];
+                }
+            }
+        }
+        for (int t = 0; t < htGamma.length; t++) {
+            float[] src = table[htBuf[t]];
+            float[] cell = htCell[t];
+            int o = htOff[t], g = htGate[t], e = htN[t];
+            float gamma = htGamma[t], lo = htLo[t], h2 = htH2[t];
+            for (int i = 0; i < cells; i++) {
+                for (int b = 0; b < batch; b++) {
+                    int k = i * batch + b;
+                    out[k] += Kernels.hill(Kernels.rectified(src[o + k], gamma, lo), e, h2) * cur[g + k] * cell[i];
                 }
             }
         }

@@ -1,0 +1,6 @@
+reading	rows	pass	max_err
+printed	18	12	0.0759
+amplitude 0.05 alone	18	18	0.0191
+pair: amplitude 0.05 + Z^L by f2	18	18	0.0121
+amplitude 0.05 + Z^L rate x0.2	18	18	0.0073
+A	18	18	0.0115

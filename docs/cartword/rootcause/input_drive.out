@@ -1,0 +1,15 @@
+# python3 input_drive.py (recorded 2026-12-06, 1.7 s)
+time unit (ms per unit), input-free:
+  F_1 50-100 ms, drive b E_1: 10.25, rms 0.0019, n 45
+  E_1 50-100 ms, drive e F_1: 10.75, rms 0.0003, n 50
+  C^I_1 30-100 ms, drive 2 E_1 Z: 9.50, rms 0.0011, n 70
+effective input at 10 ms per unit (figure axes show 0.1):
+  Fig 3 pulse 0-50 ms item 1: 0.0500, rms 0.0014, n 47
+  Fig 3 pulse 50-100 ms item 2: 0.0500, rms 0.0017, n 47
+  Fig 3 pulse 100-140 ms item 3: 0.0500, rms 0.0016, n 37
+  Fig 5 pulse 0-50 ms item 1: 0.0475, rms 0.0029, n 46
+  Fig 5 pulse 100-140 ms item 3: 0.0475, rms 0.0023, n 36
+  Fig 6 pulse 0-50 ms item 1: 0.0500, rms 0.0028, n 46
+  Fig 7 pulse 0-50 ms item 1: 0.0475, rms 0.0025, n 46
+  Fig 7 noise (mean, one of five features) 50-100 ms item 5: 0.0075, rms 0.0016, n 20
+  Fig 7 pulse 100-140 ms item 5: 0.0500, rms 0.0012, n 40

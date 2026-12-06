@@ -14,3 +14,8 @@ python3 -I "$here/probe/fit_time_unit.py" "$here/data/digitized_events.tsv" | te
 python3 -I "$here/probe/export.py" "$here/probe/out" > /dev/null
 python3 -I "$here/probe/make_expected.py" "$here/data/digitized_events.tsv" "$here/probe/out/probe_events.tsv" \
   "$here/probe/expected.tsv" > /dev/null
+# Digitized quantities expected.tsv does not list (make_ungated.py reads its paths relative to probe/)
+(cd "$here/probe" && python3 -I make_ungated.py)
+# The printed readings (amplitude 0.1, f2([C Z]+), Z^L depleted by C^L), closed-loop traces only: what the
+# printed-reading test pins production to
+python3 -I "$here/probe/export.py" "$here/probe/out/printed" printed > /dev/null

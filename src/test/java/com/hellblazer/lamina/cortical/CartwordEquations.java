@@ -11,12 +11,17 @@ import com.hellblazer.lamina.dynamics.fidelity.OdeFidelityChecker;
  *
  * <p>State layout (per member, 69 values): lower F, E, C^I, Z^YF, Z^FE, Z^EI (5 each); upper Y, X, Z^IY,
  * Z^IX, Z^XL (5 each), C^L, Z^L (7 each). Input: I_1..I_5. Readings: OR-6 rectified chunk signals, OR-7
- * masking sum over K != J.
+ * masking sum over K != J, and by default reading A: OR-8 eq 17's self term {@code |J| f2([C]+) Z} (the prose,
+ * p. 455) and OR-18 eq 19's Z^L depleted by {@code [C - gamma_L]+}. {@link #printed()} writes the printed
+ * alternatives: {@code |J| f2([C Z]+)} and Z^L depleted by C^L.
  */
 public final class CartwordEquations implements OdeFidelityChecker.Reference {
 
     /** A deliberately wrong term, to show the check catches it. */
-    public enum Mutation { NONE, X_SURROUND_INCLUDES_SELF, CL_SELF_UNRECTIFIED, Y_PRIMING_WITHOUT_H, G_ALWAYS_OPEN, G_THRESHOLD_ZERO }
+    public enum Mutation { NONE, X_SURROUND_INCLUDES_SELF, CL_SELF_UNRECTIFIED, Y_PRIMING_WITHOUT_H, G_ALWAYS_OPEN, G_THRESHOLD_ZERO,
+        /** Reading A with eq 17's printed self term f2([C Z]+) (OR-8). */ SELF_GATE_INSIDE,
+        /** Reading A with eq 19's printed raw C^L drive (OR-18). */ ZL_DRIVED_BY_RAW_C,
+        /** Reading A with the Z^L drive at threshold 0, [C]+ (OR-18). */ ZL_THRESHOLD_ZERO }
 
     static final int N = 5, C = 7;
     static final int F = 0, E = 5, CI = 10, ZYF = 15, ZFE = 20, ZEI = 25;
@@ -35,10 +40,20 @@ public final class CartwordEquations implements OdeFidelityChecker.Reference {
     }
 
     private final Mutation mutation;
+    private final boolean printed;
 
+    /** Reading A. */
     public CartwordEquations() { this(Mutation.NONE); }
 
-    public CartwordEquations(Mutation mutation) { this.mutation = mutation; }
+    public CartwordEquations(Mutation mutation) { this(mutation, false); }
+
+    private CartwordEquations(Mutation mutation, boolean printed) {
+        this.mutation = mutation;
+        this.printed = printed;
+    }
+
+    /** The printed alternatives of OR-8 and OR-18 (no mutation). */
+    public static CartwordEquations printed() { return new CartwordEquations(Mutation.NONE, true); }
 
     static double pos(double w) { return w > 0 ? w : 0; }
 
@@ -108,7 +123,7 @@ public final class CartwordEquations implements OdeFidelityChecker.Reference {
         return -.1 * x + (1 - x) * (2 * e * s[CI + i] * s[ZIX + i] + e * s[Y + i]) - 1.25 * x * sur;
     }
 
-    /** eq 17: C^L (time constant 0.5; masking over K != J, OR-7). */
+    /** eq 17: C^L (time constant 0.5; masking over K != J, OR-7; self term per OR-8). */
     double eq17(float[] s, int j) {
         int J = CHUNK[j].length;
         double bu = 0;
@@ -122,8 +137,10 @@ public final class CartwordEquations implements OdeFidelityChecker.Reference {
             den += coef;
         }
         double c = s[CL + j];
-        double arg = c * s[ZL + j];
-        double self = J * (mutation == Mutation.CL_SELF_UNRECTIFIED ? f2(arg) : f2(pos(arg)));
+        double z = s[ZL + j];
+        boolean inside = printed || mutation == Mutation.SELF_GATE_INSIDE;
+        double self = inside ? J * f2(pos(c * z))
+                             : J * (mutation == Mutation.CL_SELF_UNRECTIFIED ? f2(c) : f2(pos(c))) * z;
         return (-.1 * c + (1 - c) * (bu + self) - (c + 1) * num / den) / .5;
     }
 
@@ -131,6 +148,12 @@ public final class CartwordEquations implements OdeFidelityChecker.Reference {
         int n = 0;
         for (int x : a) for (int y : b2) if (x == y) n++;
         return n;
+    }
+
+    /** What depletes Z^L in eq 19: [C - gamma_L]+ (OR-18, reading A) or the raw C as printed. */
+    double zlDrive(double c) {
+        if (printed || mutation == Mutation.ZL_DRIVED_BY_RAW_C) return c;
+        return pos(c - (mutation == Mutation.ZL_THRESHOLD_ZERO ? 0 : gL));
     }
 
     @Override
@@ -151,7 +174,7 @@ public final class CartwordEquations implements OdeFidelityChecker.Reference {
         }
         for (int j = 0; j < C; j++) {
             out[CL + j] = eq17(s, j);
-            out[ZL + j] = hab(s[ZL + j], s[CL + j]); // eq 19 (C^L unrectified, as printed)
+            out[ZL + j] = hab(s[ZL + j], zlDrive(s[CL + j])); // eq 19
         }
     }
 }
