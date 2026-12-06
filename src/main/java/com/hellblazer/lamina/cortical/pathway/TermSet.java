@@ -55,7 +55,11 @@ public final class TermSet {
     private final float[] htGamma, htLo, htH2;
     private final int[] htBuf, htOff, htN, htGate;
 
-    public TermSet(Term... terms) {
+    /**
+     * @param cells the number of cells the set is evaluated at; a per-cell {@link Hill} coefficient array must
+     *              have that many entries, or one (shared by every cell)
+     */
+    public TermSet(int cells, Term... terms) {
         original = terms.clone();
         List<Linear> lin = new ArrayList<>();
         List<Gated> gat = new ArrayList<>();
@@ -124,6 +128,10 @@ public final class TermSet {
             Signal s = d.signal();
             hilCell[t] = d.cellCoef(); hilGamma[t] = s.gamma(); hilLo[t] = s.lowerBound(); hilH2[t] = s.h2();
             hilN[t] = s.n(); hilBuf[t] = d.source().buffer(); hilOff[t] = d.source().offset();
+            if (hilCell[t].length != 1 && hilCell[t].length != cells) {
+                throw new IllegalArgumentException("Hill term " + t + ": " + hilCell[t].length
+                                                   + " coefficients for " + cells + " cells");
+            }
             hilStride[t] = hilCell[t].length == 1 ? 0 : 1; // one shared coefficient reads entry 0 for every cell
         }
         n = gh.size();
@@ -161,8 +169,8 @@ public final class TermSet {
      * The set as an array of length 0 (no terms) or 1: a consumer loops over it, so a population with none of
      * a kind of input costs a zero-trip loop, not a call.
      */
-    public static TermSet[] ofAny(Term... terms) {
-        return terms.length == 0 ? new TermSet[0] : new TermSet[] {new TermSet(terms)};
+    public static TermSet[] ofAny(int cells, Term... terms) {
+        return terms.length == 0 ? new TermSet[0] : new TermSet[] {new TermSet(cells, terms)};
     }
 
     /**

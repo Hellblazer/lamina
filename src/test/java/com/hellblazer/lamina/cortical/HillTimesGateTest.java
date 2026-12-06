@@ -30,8 +30,8 @@ class HillTimesGateTest {
         float[][] table = new float[Source.TABLE_SIZE][];
         table[Source.CUR] = state;
         Signal f2 = Signal.hill(0f, 2, 1f, true);
-        TermSet outside = new TermSet(new HillTimesGate(coef, Source.cur(0), f2, CELLS * BATCH));
-        TermSet inside = new TermSet(new HillOfGated(coef, Source.cur(0), f2, CELLS * BATCH));
+        TermSet outside = new TermSet(CELLS, new HillTimesGate(coef, Source.cur(0), f2, CELLS * BATCH));
+        TermSet inside = new TermSet(CELLS, new HillOfGated(coef, Source.cur(0), f2, CELLS * BATCH));
         float[] outFill = new float[CELLS * BATCH], inFill = new float[CELLS * BATCH];
         outside.fill(table, outFill, CELLS, BATCH);
         inside.fill(table, inFill, CELLS, BATCH);

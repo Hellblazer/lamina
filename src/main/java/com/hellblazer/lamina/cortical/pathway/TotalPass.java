@@ -10,7 +10,7 @@ public final class TotalPass {
     private final int batch;
 
     public TotalPass(Total t, int batch) {
-        this.set = new TermSet(t.terms());
+        this.set = new TermSet(t.cells(), t.terms());
         this.cells = t.cells();
         this.out = t.out();
         this.batch = batch;

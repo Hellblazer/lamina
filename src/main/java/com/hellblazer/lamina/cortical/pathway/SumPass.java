@@ -16,7 +16,7 @@ public final class SumPass {
     private final int batch;
 
     public SumPass(WeightedSum w, int batch) {
-        this.set = new TermSet(w.term());
+        this.set = new TermSet(w.nSrc(), w.term());
         this.nSrc = w.nSrc();
         this.nDst = w.nDst();
         this.out = w.out();

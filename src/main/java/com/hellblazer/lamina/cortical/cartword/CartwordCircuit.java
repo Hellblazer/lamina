@@ -21,6 +21,7 @@ import com.hellblazer.lamina.cortical.pathway.Linear;
 import com.hellblazer.lamina.cortical.pathway.Masking;
 import com.hellblazer.lamina.cortical.pathway.Modulatory;
 import com.hellblazer.lamina.cortical.pathway.OffSurround;
+import com.hellblazer.lamina.cortical.pathway.RateGate;
 import com.hellblazer.lamina.cortical.pathway.Rectified;
 import com.hellblazer.lamina.cortical.pathway.Source;
 import com.hellblazer.lamina.cortical.pathway.Term;
@@ -99,21 +100,23 @@ public final class CartwordCircuit {
                                                ciOut, td[0]},
                                    new Modulatory[0],
                                    new OffSurround[] {new OffSurround(lp.surroundF(), scratch(S_FSUR * B), new Term[] {ciOut})},
-                                   new Habituated[] {tdGates[0]});
+                                   new Habituated[] {tdGates[0]}, RateGate.none(cur(F * B)));
         Term[] eSurTerms = {new Linear(1f, Source.input(0)), new Linear(1f, cur(F * B))};
         Layer4 eLayer = new Layer4(E * B, N, lowerShunt,
                                    new Term[] {new Linear(lp.e(), Source.input(0)), // eq 8: e I
                                                new Gated(lp.e(), cur(F * B), ZFE * B)}, // e F Z^FE
                                    new OffSurround(lp.e(), scratch(S_ESUR * B), eSurTerms),
                                    new Habituated[] {new Habituated(gp.eps(), gp.lambda(), gp.mu(), ZFE * B, cur(F * B),
-                                                                    Signal.thresholdLinear(lp.gammaF()))}); // eq 9
+                                                                    Signal.thresholdLinear(lp.gammaF()))},
+                                   RateGate.none(cur(E * B))); // eq 9
         Layer23 ciLayer = new Layer23(CI * B, N, lowerShunt,
                                       new Term[] {new Gated(lp.driveCI(), cur(E * B), ZEI * B), // eq 10
                                                   new Hill(lp.psi(), cur(CI * B),
                                                            Signal.hill(lp.gammaI(), lp.hillExponent(), lp.f2Half2(), true))},
                                       new Term[0],
                                       new Habituated[] {new Habituated(gp.eps(), gp.lambda(), gp.mu(), ZEI * B, cur(E * B),
-                                                                       Signal.IDENTITY)}); // eq 11
+                                                                       Signal.IDENTITY)},
+                                      RateGate.none(cur(CI * B))); // eq 11
         CorticalModule lower = new CorticalModule(LOWER_STATE, LOWER_SCRATCH, batch,
                                         new Total[] {new Total(new Term[] {ciOut}, N, S_FSUR * B),
                                                      new Total(eSurTerms, N, S_ESUR * B)},
@@ -125,13 +128,14 @@ public final class CartwordCircuit {
         Layer6 yLayer = new Layer6(Y * B, N, upperShunt,
                                    new Term[] {bu[0], new Linear(up.d(), cur(X * B))}, // eq 13
                                    new Modulatory[] {new Modulatory(up.eta(), scratch(S_TD * B))}, new OffSurround[0],
-                                   new Habituated[] {buGates[0]});
+                                   new Habituated[] {buGates[0]}, RateGate.none(cur(Y * B)));
         Term[] xDrives = {bu[1], new Linear(up.e(), cur(Y * B))}; // eq 15
         Layer4 xLayer = new Layer4(X * B, N, upperShunt, xDrives,
                                    new OffSurround(up.surroundX(), scratch(S_XSUR * B), xDrives),
                                    new Habituated[] {buGates[1],
                                                      new Habituated(gp.eps(), gp.lambda(), gp.mu(), ZXL * B, cur(X * B),
-                                                                    Signal.IDENTITY)}); // eq 18
+                                                                    Signal.IDENTITY)},
+                                   RateGate.none(cur(X * B))); // eq 18
         float[] sizes = ChunkCode.sizes();
         Layer23 clLayer = new Layer23(CL * B, C, new Shunt(up.decay(), up.ceiling(), up.chunkFloor(), up.chunkTimeScale()),
                                       new Term[] {new Linear(1f, scratch(S_BJ * B)), // eq 17: b_J
@@ -140,7 +144,8 @@ public final class CartwordCircuit {
                                       new Habituated[] {new Habituated(gp.eps(), gp.lambda(), gp.mu(), ZL * B, cur(CL * B),
                                                                        up.chunkGateThresholded()
                                                                        ? Signal.thresholdLinear(up.gammaL()) // OR-18: [C^L - gamma_L]+
-                                                                       : Signal.IDENTITY)}); // eq 19 as printed: C^L
+                                                                       : Signal.IDENTITY)},
+                                      RateGate.none(cur(CL * B))); // eq 19 as printed: C^L
         float[] buCoef = new float[C];
         for (int j = 0; j < C; j++) {
             buCoef[j] = up.buGain() / sizes[j];

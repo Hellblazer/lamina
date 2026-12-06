@@ -16,7 +16,7 @@ public final class Surround {
     private final int[] reuse;
     private final TermSet[] rest;
 
-    public Surround(OffSurround o, TermSet drives) {
+    public Surround(OffSurround o, TermSet drives, int cells) {
         coef = o.coef();
         totalBuf = o.total().buffer();
         totalOff = o.total().offset();
@@ -31,7 +31,7 @@ public final class Surround {
             }
         }
         reuse = slots.stream().mapToInt(Integer::intValue).toArray();
-        rest = TermSet.ofAny(others.toArray(new Term[0]));
+        rest = TermSet.ofAny(cells, others.toArray(new Term[0]));
     }
 
     /** Inhibition at cell i, member b; {@code driveValues} is the drive set's {@link TermSet#values()}. */

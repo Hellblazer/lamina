@@ -32,7 +32,7 @@ public final class FactoredMaskPass implements MaskingPass {
     private final float[] u; // u_i per member, [item][batch]; separate from tmp so its stores cannot alias the signals
 
     public FactoredMaskPass(FactoredMasking m, int batch) {
-        this.set = new TermSet(m.term());
+        this.set = new TermSet(m.n(), m.term());
         this.n = m.n();
         this.items = m.items();
         this.out = m.out();

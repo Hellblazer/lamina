@@ -24,19 +24,18 @@ public final class Layer23 implements Layer {
     private final GateSet gateSet;
     private final Habituated[] gates;
 
-    /** An ungated population ({@link RateGate#none}). */
-    public Layer23(int offset, int cells, Shunt shunt, Term[] drives, Term[] inhibition, Habituated[] gates) {
-        this(offset, cells, shunt, drives, inhibition, gates, RateGate.none(Source.cur(offset)));
-    }
-
+    /**
+     * @param rateGate kit record K5: the rate of member b is multiplied by {@code bias + slope * total[offset +
+     *                 b]}, after the time scale; {@link RateGate#none} for an ungated population
+     */
     public Layer23(int offset, int cells, Shunt shunt, Term[] drives, Term[] inhibition, Habituated[] gates,
                    RateGate rateGate) {
         this.offset = offset;
         this.cells = cells;
         this.shunt = shunt;
         this.rateGate = rateGate;
-        this.drives = new TermSet(drives);
-        this.inhibition = TermSet.ofAny(inhibition);
+        this.drives = new TermSet(cells, drives);
+        this.inhibition = TermSet.ofAny(cells, inhibition);
         this.gates = gates.clone();
         this.gateSet = new GateSet(gates);
     }

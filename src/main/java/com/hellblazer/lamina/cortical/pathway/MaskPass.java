@@ -14,7 +14,7 @@ public final class MaskPass implements MaskingPass {
     private final int batch;
 
     public MaskPass(DenseMasking m, int batch) {
-        this.set = new TermSet(m.term());
+        this.set = new TermSet(m.n(), m.term());
         this.n = m.n();
         this.out = m.out();
         this.batch = batch;

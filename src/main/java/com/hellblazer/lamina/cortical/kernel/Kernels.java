@@ -13,24 +13,18 @@ public final class Kernels {
     private Kernels() {}
 
     /**
-     * Shunting rate {@code -A x + (B - x) P - (x + C) Q} (Grossberg & Kazerounian 2011, eq 3, p. 452).
+     * Shunting rate {@code -A x + (B - e x) P - (x + C) Q} (Grossberg & Kazerounian 2011, eq 3, p. 452, at
+     * {@code e = 1}). {@code e} is the drive's saturation weight (kit record K51): {@code e = 1} is the
+     * shunting form, bit for bit as before K51 ({@code 1.0f * x == x}); {@code e = 0} with {@code B = 1} is
+     * additive in P (Raizada & Grossberg eqs 19 and 21; Kazerounian & Grossberg 2014 eqs 2 and 3).
      *
      * @param x       activity
      * @param decay   passive decay A
      * @param ceiling excitatory saturation B
      * @param floor   inhibitory saturation C (the activity is bounded below by -C)
+     * @param e       1 (shunting) or 0 (additive drive)
      * @param p       total excitatory input
      * @param q       total inhibitory input
-     */
-    public static float shuntRate(float x, float decay, float ceiling, float floor, float p, float q) {
-        return shuntRate(x, decay, ceiling, floor, 1f, p, q);
-    }
-
-    /**
-     * Shunting rate with the drive's saturation weight {@code e} (kit record K51):
-     * {@code -A x + (B - e x) P - (x + C) Q}. {@code e = 1} is {@link #shuntRate(float, float, float, float,
-     * float, float)} bit for bit ({@code 1.0f * x == x}); {@code e = 0} with {@code B = 1} is additive in P
-     * (Raizada & Grossberg eqs 19 and 21; Kazerounian & Grossberg 2014 eqs 2 and 3).
      */
     public static float shuntRate(float x, float decay, float ceiling, float floor, float e, float p, float q) {
         return -decay * x + (ceiling - e * x) * p - (x + floor) * q;

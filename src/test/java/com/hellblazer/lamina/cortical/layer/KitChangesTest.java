@@ -80,7 +80,6 @@ class KitChangesTest {
             float c = 2f * r.nextFloat(), p = 50f * r.nextFloat(), q = 50f * r.nextFloat();
             float today = -a * x + (bc - x) * p - (x + c) * q;
             assertBits(today, Kernels.shuntRate(x, a, bc, c, 1f, p, q), "e = 1");
-            assertBits(today, Kernels.shuntRate(x, a, bc, c, p, q), "six-argument form");
         }
     }
 
@@ -109,9 +108,9 @@ class KitChangesTest {
         Shunt additive = new Shunt(a, bc, c, scale, 0f);
         Term[] drive = {new Linear(0.5f, Source.input(0))};
         Layer[] layers = {
-            new Layer4(0, CELLS, additive, drive, new OffSurround(1f, Source.scratch(0), new Term[0]), new Habituated[0]),
-            new Layer6(0, CELLS, additive, drive, new Modulatory[0], new OffSurround[0], new Habituated[0]),
-            new Layer23(0, CELLS, additive, drive, new Term[0], new Habituated[0])};
+            new Layer4(0, CELLS, additive, drive, new OffSurround(1f, Source.scratch(0), new Term[0]), new Habituated[0], RateGate.none(Source.cur(0))),
+            new Layer6(0, CELLS, additive, drive, new Modulatory[0], new OffSurround[0], new Habituated[0], RateGate.none(Source.cur(0))),
+            new Layer23(0, CELLS, additive, drive, new Term[0], new Habituated[0], RateGate.none(Source.cur(0)))};
         float[] qOf = {Float.NaN, 0f, 0f}; // Layer4's q is the scratch total, per member
         for (int l = 0; l < layers.length; l++) {
             float[][] t = table(7, 0.3f, 0.6f);
@@ -136,14 +135,14 @@ class KitChangesTest {
         Term perCell = new Hill(new float[] {0.37f, 0.37f, 0.37f}, Source.cur(0), SIG);
         Shunt s = new Shunt(0.1f, 1f, 1f, 1f);
         float[][] t = table(11, 0f, 0f);
-        float[] a = step(new Layer23(0, CELLS, s, new Term[] {scalar}, new Term[0], new Habituated[0]), t);
-        float[] b = step(new Layer23(0, CELLS, s, new Term[] {perCell}, new Term[0], new Habituated[0]), t);
+        float[] a = step(new Layer23(0, CELLS, s, new Term[] {scalar}, new Term[0], new Habituated[0], RateGate.none(Source.cur(0))), t);
+        float[] b = step(new Layer23(0, CELLS, s, new Term[] {perCell}, new Term[0], new Habituated[0], RateGate.none(Source.cur(0))), t);
         for (int k = 0; k < N; k++) {
             assertBits(a[k], b[k], "eval, slot " + k);
         }
         float[] fa = new float[N], fb = new float[N];
-        new TermSet(scalar).fill(t, fa, CELLS, BATCH);
-        new TermSet(perCell).fill(t, fb, CELLS, BATCH);
+        new TermSet(CELLS, scalar).fill(t, fa, CELLS, BATCH);
+        new TermSet(CELLS, perCell).fill(t, fb, CELLS, BATCH);
         for (int k = 0; k < N; k++) {
             assertBits(fa[k], fb[k], "fill, slot " + k);
         }
@@ -153,7 +152,7 @@ class KitChangesTest {
     void k1ScalarHillValueIsTheSignalTimesTheCoefficient() {
         float[][] t = table(12, 0f, 0f);
         float[] out = new float[N];
-        new TermSet(new Hill(0.37f, Source.cur(0), SIG)).fill(t, out, CELLS, BATCH);
+        new TermSet(CELLS, new Hill(0.37f, Source.cur(0), SIG)).fill(t, out, CELLS, BATCH);
         for (int k = 0; k < N; k++) {
             float u = Kernels.rectified(t[Source.CUR][k], SIG.gamma(), SIG.lowerBound());
             assertBits(Kernels.hill(u, SIG.n(), SIG.h2()) * 0.37f, out[k], "slot " + k);
@@ -163,7 +162,7 @@ class KitChangesTest {
     @Test
     void k1APerCellCoefficientScalesOnlyItsOwnCell() {
         float[] coef = {0.2f, 5f, 0.7f};
-        TermSet set = new TermSet(new Hill(coef, Source.cur(0), SIG));
+        TermSet set = new TermSet(CELLS, new Hill(coef, Source.cur(0), SIG));
         float[][] t = table(13, 0f, 0f);
         float[] filled = new float[N];
         set.fill(t, filled, CELLS, BATCH);
@@ -179,9 +178,9 @@ class KitChangesTest {
         // changing cell 1's coefficient changes cell 1's step and no other
         Shunt s = new Shunt(0.1f, 1f, 1f, 1f);
         float[] base = step(new Layer23(0, CELLS, s, new Term[] {new Hill(new float[] {1f, 1f, 1f}, Source.cur(0), SIG)},
-                                        new Term[0], new Habituated[0]), t);
+                                        new Term[0], new Habituated[0], RateGate.none(Source.cur(0))), t);
         float[] one = step(new Layer23(0, CELLS, s, new Term[] {new Hill(new float[] {1f, 3f, 1f}, Source.cur(0), SIG)},
-                                       new Term[0], new Habituated[0]), t);
+                                       new Term[0], new Habituated[0], RateGate.none(Source.cur(0))), t);
         for (int i = 0; i < CELLS; i++) {
             for (int b = 0; b < BATCH; b++) {
                 int k = i * BATCH + b;
@@ -203,10 +202,23 @@ class KitChangesTest {
         assertThrows(IllegalArgumentException.class, () -> new Hill(new float[0], Source.cur(0), SIG));
     }
 
+    @Test
+    void k1APerCellArrayMustMatchTheCellCountOrBeOneEntry() {
+        Hill two = new Hill(new float[] {1f, 2f}, Source.cur(0), SIG);
+        assertThrows(IllegalArgumentException.class, () -> new TermSet(CELLS, two));
+        Hill four = new Hill(new float[] {1f, 2f, 3f, 4f}, Source.cur(0), SIG);
+        assertThrows(IllegalArgumentException.class, () -> new TermSet(CELLS, four));
+        assertThrows(IllegalArgumentException.class,
+                     () -> new Layer23(0, CELLS, new Shunt(0.1f, 1f, 1f, 1f), new Term[] {two}, new Term[0],
+                                       new Habituated[0], RateGate.none(Source.cur(0))));
+        assertDoesNotThrow(() -> new TermSet(CELLS, new Hill(new float[] {1f, 2f, 3f}, Source.cur(0), SIG)));
+        assertDoesNotThrow(() -> new TermSet(CELLS, new Hill(2f, Source.cur(0), SIG)));
+    }
+
     // ---------------------------------------------------------------- K5
 
     private static Layer layer23(RateGate g) {
-        return new Layer23(0, CELLS, new Shunt(0.3f, 1f, 0.5f, 2f), new Term[] {new Linear(2f, Source.input(0))},
+        return new Layer23(0, CELLS, new Shunt(0.3f, 1f, 0.5f, 3f), new Term[] {new Linear(2f, Source.input(0))},
                            new Term[] {new Linear(0.8f, Source.cur(0))},
                            new Habituated[] {new Habituated(0.01f, 0.1f, 3f, GATE, Source.cur(0), Signal.thresholdLinear(0f))},
                            g);
@@ -214,7 +226,7 @@ class KitChangesTest {
 
     private static float ungatedRate(float[][] t, int k) {
         float x = t[Source.CUR][k];
-        return Kernels.shuntRate(x, 0.3f, 1f, 0.5f, t[Source.INPUT][k] * 2f, x * 0.8f) / 2f;
+        return Kernels.shuntRate(x, 0.3f, 1f, 0.5f, 1f, t[Source.INPUT][k] * 2f, x * 0.8f) / 3f;
     }
 
     @Test
@@ -230,14 +242,23 @@ class KitChangesTest {
 
     @Test
     void k5AGatedPopulationStepsByTheFactorOfItsMember() {
+        // many seeded draws and factors that are not powers of two, so the order g * (rate / timeScale) is
+        // visible: (g * rate) / timeScale differs in the last place for some of them
         float bias = 0.25f, slope = 1.5f;
-        float[][] t = table(22, 0.3f, 0.6f);
-        float[] next = step(layer23(new RateGate(Source.scratch(0), bias, slope)), t);
-        for (int i = 0; i < CELLS; i++) {
-            for (int b = 0; b < BATCH; b++) {
-                int k = i * BATCH + b;
-                float g = bias + slope * t[Source.SCRATCH][b];
-                assertBits(t[Source.CUR][k] + DT * (g * ungatedRate(t, k)), next[k], "cell " + i + " member " + b);
+        Random r = new Random(22);
+        for (int n = 0; n < 200; n++) {
+            float[][] t = table(1000 + n, r.nextFloat(), r.nextFloat());
+            if (n % 2 == 1) { // x = 0: next carries the rate's own bits
+                java.util.Arrays.fill(t[Source.CUR], 0, N, 0f);
+            }
+            float[] next = step(layer23(new RateGate(Source.scratch(0), bias, slope)), t);
+            for (int i = 0; i < CELLS; i++) {
+                for (int b = 0; b < BATCH; b++) {
+                    int k = i * BATCH + b;
+                    float g = bias + slope * t[Source.SCRATCH][b];
+                    assertBits(t[Source.CUR][k] + DT * (g * ungatedRate(t, k)), next[k],
+                               "draw " + n + " cell " + i + " member " + b);
+                }
             }
         }
     }
@@ -259,21 +280,28 @@ class KitChangesTest {
 
     @Test
     void k5Layer4AndLayer6CarryTheGate() {
-        float[][] t = table(24, 1f, 0.5f);
-        Shunt s = new Shunt(0.7f, 1f, 0f, 1f, 0f);
+        Shunt s = new Shunt(0.7f, 1f, 0f, 3f, 0f);
         Term[] drive = {new Linear(0.01f, Source.input(0))};
         RateGate g = new RateGate(Source.scratch(0), 0f, 1f); // STORE 2's x gate: factor = the total
-        float[] x4 = step(new Layer4(0, CELLS, s, drive, new OffSurround(1f, Source.scratch(0), new Term[0]),
-                                     new Habituated[0], g), t);
-        float[] x6 = step(new Layer6(0, CELLS, s, drive, new Modulatory[0], new OffSurround[0], new Habituated[0], g), t);
-        for (int i = 0; i < CELLS; i++) {
-            for (int b = 0; b < BATCH; b++) {
-                int k = i * BATCH + b;
-                float x = t[Source.CUR][k], p = t[Source.INPUT][k] * 0.01f, factor = t[Source.SCRATCH][b];
-                float r4 = Kernels.shuntRate(x, 0.7f, 1f, 0f, 0f, p, t[Source.SCRATCH][b]) / 1f;
-                float r6 = Kernels.shuntRate(x, 0.7f, 1f, 0f, 0f, p, 0f) / 1f;
-                assertBits(x + DT * (factor * r4), x4[k], "Layer4 cell " + i + " member " + b);
-                assertBits(x + DT * (factor * r6), x6[k], "Layer6 cell " + i + " member " + b);
+        Layer l4 = new Layer4(0, CELLS, s, drive, new OffSurround(1f, Source.scratch(0), new Term[0]), new Habituated[0], g);
+        Layer l6 = new Layer6(0, CELLS, s, drive, new Modulatory[0], new OffSurround[0], new Habituated[0], g);
+        Random r = new Random(24);
+        for (int n = 0; n < 200; n++) {
+            float[][] t = table(2000 + n, r.nextFloat(), r.nextFloat());
+            if (n % 2 == 1) { // x = 0: next carries the rate's own bits, which x + dt * rate rounds away at x near .5
+                java.util.Arrays.fill(t[Source.CUR], 0, N, 0f);
+            }
+            float[] x4 = step(l4, t);
+            float[] x6 = step(l6, t);
+            for (int i = 0; i < CELLS; i++) {
+                for (int b = 0; b < BATCH; b++) {
+                    int k = i * BATCH + b;
+                    float x = t[Source.CUR][k], p = t[Source.INPUT][k] * 0.01f, factor = t[Source.SCRATCH][b];
+                    float r4 = Kernels.shuntRate(x, 0.7f, 1f, 0f, 0f, p, t[Source.SCRATCH][b]) / 3f;
+                    float r6 = Kernels.shuntRate(x, 0.7f, 1f, 0f, 0f, p, 0f) / 3f;
+                    assertBits(x + DT * (factor * r4), x4[k], "Layer4 draw " + n + " cell " + i + " member " + b);
+                    assertBits(x + DT * (factor * r6), x6[k], "Layer6 draw " + n + " cell " + i + " member " + b);
+                }
             }
         }
     }
@@ -281,22 +309,34 @@ class KitChangesTest {
     // ---------------------------------------------------------------- RateCheck under K5
 
     @Test
+    void rateCheckRefusesANonFiniteStep() {
+        assertTrue(RateCheck.ON, "-Dlamina.cortical.rateCheck=true (pom surefire)");
+        assertThrows(IllegalStateException.class, () -> RateCheck.check(Float.NaN, DT, 0, 0, 0));
+        assertThrows(IllegalStateException.class, () -> RateCheck.check(Float.POSITIVE_INFINITY, DT, 0, 0, 0));
+        // a NaN in the cell RateGate.none reads makes the factor NaN: the step refuses it rather than spread it
+        float[][] t = table(32, 0f, 0f);
+        t[Source.CUR][1] = Float.NaN; // cell 0, member 1
+        assertThrows(IllegalStateException.class, () -> step(layer23(RateGate.none(Source.cur(0))), t));
+    }
+
+    @Test
     void rateCheckBoundsTheRateTheStepApplies() {
         assertTrue(RateCheck.ON, "-Dlamina.cortical.rateCheck=true (pom surefire)");
-        // a drive of 300 on x = 0 with ceiling 1: rate 300, |rate * dt| = 3 > 1.5 at every cell ungated
+        // a drive of 600 on x = 0, ceiling 1, time scale 2: rate 300, |rate * dt| = 3 > 1.5 at every cell ungated
+        // (time scale 2, so a check of the rate before the division by it would be seen)
         float[][] t = table(31, 0f, 1f);
         java.util.Arrays.fill(t[Source.INPUT], 1f);
         java.util.Arrays.fill(t[Source.CUR], 0, N, 0f);
-        Layer hot = new Layer23(0, CELLS, new Shunt(0f, 1f, 0f, 1f), new Term[] {new Linear(300f, Source.input(0))},
+        Layer hot = new Layer23(0, CELLS, new Shunt(0f, 1f, 0f, 2f), new Term[] {new Linear(600f, Source.input(0))},
                                 new Term[0], new Habituated[0], new RateGate(Source.scratch(0), 0f, 0f));
         assertDoesNotThrow(() -> step(hot, t), "a gate of 0 never throws");
-        Layer open = new Layer23(0, CELLS, new Shunt(0f, 1f, 0f, 1f), new Term[] {new Linear(300f, Source.input(0))},
+        Layer open = new Layer23(0, CELLS, new Shunt(0f, 1f, 0f, 2f), new Term[] {new Linear(600f, Source.input(0))},
                                  new Term[0], new Habituated[0], RateGate.none(Source.cur(0)));
         assertThrows(IllegalStateException.class, () -> step(open, t), "the same step ungated throws");
-        // a rate that passes ungated (100 * .01 = 1) throws once the factor (member 1: total 1, slope 2) lifts it to 2
-        Layer lifted = new Layer23(0, CELLS, new Shunt(0f, 1f, 0f, 1f), new Term[] {new Linear(100f, Source.input(0))},
+        // a rate that passes ungated (200 / 2 * .01 = 1) throws once the factor (member 1: total 1, slope 2) lifts it to 2
+        Layer lifted = new Layer23(0, CELLS, new Shunt(0f, 1f, 0f, 2f), new Term[] {new Linear(200f, Source.input(0))},
                                    new Term[0], new Habituated[0], new RateGate(Source.scratch(0), 0f, 2f));
-        Layer plain = new Layer23(0, CELLS, new Shunt(0f, 1f, 0f, 1f), new Term[] {new Linear(100f, Source.input(0))},
+        Layer plain = new Layer23(0, CELLS, new Shunt(0f, 1f, 0f, 2f), new Term[] {new Linear(200f, Source.input(0))},
                                   new Term[0], new Habituated[0], RateGate.none(Source.cur(0)));
         assertDoesNotThrow(() -> step(plain, t));
         var e = assertThrows(IllegalStateException.class, () -> step(lifted, t));

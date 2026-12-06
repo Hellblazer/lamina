@@ -29,23 +29,21 @@ public final class Layer6 implements Layer {
     private final GateSet gateSet;
     private final Habituated[] gates;
 
-    /** An ungated population ({@link RateGate#none}). */
-    public Layer6(int offset, int cells, Shunt shunt, Term[] drives, Modulatory[] modulatory, OffSurround[] surround,
-                  Habituated[] gates) {
-        this(offset, cells, shunt, drives, modulatory, surround, gates, RateGate.none(Source.cur(offset)));
-    }
-
+    /**
+     * @param rateGate kit record K5: the rate of member b is multiplied by {@code bias + slope * total[offset +
+     *                 b]}, after the time scale; {@link RateGate#none} for an ungated population
+     */
     public Layer6(int offset, int cells, Shunt shunt, Term[] drives, Modulatory[] modulatory, OffSurround[] surround,
                   Habituated[] gates, RateGate rateGate) {
         this.offset = offset;
         this.cells = cells;
         this.shunt = shunt;
         this.rateGate = rateGate;
-        this.drives = new TermSet(drives);
+        this.drives = new TermSet(cells, drives);
         this.modulatory = new ModulatorySet(modulatory);
         this.surround = new Surround[surround.length];
         for (int s = 0; s < surround.length; s++) {
-            this.surround[s] = new Surround(surround[s], this.drives);
+            this.surround[s] = new Surround(surround[s], this.drives, cells);
         }
         this.gates = gates.clone();
         this.gateSet = new GateSet(gates);
