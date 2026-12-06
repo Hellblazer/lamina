@@ -52,7 +52,8 @@ not fix either, and at the 205-chunk size (every ordered list of 1 to 4 items ov
 fails the same way (Research Findings, discovery 7). LP08 never claims exact selection over a full field.
 The papers that do are CG87, which prints every constant but shows only 1- to 3-item sets over 5 items, and
 KG14, which shows correct-size selection up to 3,609 chunks (1 to 4 items over 9) but leaves four constants
-unprinted. Which published field the kit should carry at these sizes is the open question.
+unprinted. CG87's field, reproduced at its corrected constants, fails at the 205-chunk size too (discovery
+10). Which published field the kit should carry at these sizes is the open question.
 
 #### Gap 3: Whole-step cost at the follow-on's sizes is unmeasured
 
@@ -163,14 +164,37 @@ Sources read:
 9. Order selectivity for 3-item lists depends on the random draw (Verified, measure 2). With 4 copies per
    set, the three orderings in Fig 5 pick three different {0,1,2} nodes in 19 of 50 draws, and a pair node
    wins outright in about 8 of 50. Two-item order selectivity (Figs 4c, 4d) holds in 50 of 50.
+10. CG87's field does not select exactly at 205 chunks (Verified, measure 3). With s! copies of every 1- to
+    4-item set over 5 items, one node per ordered list, at f0 = .16, g0 = 1 and the total-choice constants,
+    over 20 draws of the random weights: 1-item lists pick their own set 0 of 100 times (a pair containing
+    the item wins), 2-item lists 115 of 400 (a triple wins), 3-item lists 1200 of 1200, and 4-item lists 764
+    of 2400 (the 3-item prefix wins). The pre-declared bar was 95% at every length. Two causes, each
+    isolated by a diagnostic. First, bottom-up conservation gives each node the mean of its items' inputs,
+    so on a steep gradient a list's prefix out-earns the list: a 4-item set wins only when each item's input
+    is at least .8 of the one before (three draws, a sweep of the ratio); CG87 prints no 4-item gradient,
+    and the 1/√2 ratio of its 3-item gradient is below that line. Second, the field's operating point at
+    CF = 1088 depends on how many copies each set size has: adding 4-item sets at CG87's 4 copies keeps 1-
+    to 3-item selection, while giving each set s! copies, with or without 4-item sets, loses the 1-item
+    lists. No single rescaling of F by the A21 normalizer explains the four fields
+    (`composition_205.py`), so F was not refit. Order selectivity at 3 items is at chance (3.68 distinct
+    copies of 6 against 3.99 for a random assignment).
+11. Eq A25 maps onto the kit's existing term kinds (Verified, source search). The shunting form is
+    `Kernels.shuntRate(x, A, B, C, p, q)`; the bottom-up Σ_j I_j p_ji is a `WeightedSum` of `Linear(INPUT)`
+    over the p matrix; f and g are `Signal.hill(0, 2, f0 or g0, true)`; the inhibition is a
+    `FactoredMasking` of `Hill(1, CUR, g)` with `includeSelf = true`, whose normalizer is A21's, read as
+    `Linear(F, scratch)`. The self-excitation D|J| f(x) has a per-cell coefficient and `Hill` has a scalar
+    one, so the field is either one `Layer23` per chunk size (coefficient D·s each, chunks laid out by
+    size) or a per-cell coefficient on `Hill`, which is a kit change. `HillTimesGate` fits only with a
+    constant gate, which CG87 does not have (z = 1, no transmitter).
 
 ### Critical Assumptions
 
-- [ ] CG87's exact selection holds at 205 chunks over 5 items and at lists of 4 items, beyond the 1-3 item
-  sets its figures show — **Status**: Unverified — **Method**: Spike (a CG87 field at the published
-  constants, before any design commits to it)
-- [ ] The CG87 field runs on the kit's Layer23 kernel with the K1-K4 changes and no new term kind —
-  **Status**: Unverified — **Method**: Source Search (term-by-term map of eq A25 onto the kit)
+- [x] CG87's exact selection holds at 205 chunks over 5 items and at lists of 4 items, beyond the 1-3 item
+  sets its figures show — **Status**: Falsified (discovery 10) — **Method**: Spike (measure 3,
+  `docs/masking-field/cg87-probe/cg87_205.py`)
+- [x] The CG87 field runs on the kit's Layer23 kernel with the K1-K4 changes and no new term kind —
+  **Status**: Verified, with one layout condition (discovery 11) — **Method**: Source Search (term-by-term
+  map of eq A25 onto `Layer23`, `Term`, `WeightedSum`, `FactoredMasking`, `Kernels.shuntRate`)
 - [x] The ∩ reading of eq A25's numerator is what CG87 simulated — **Status**: Verified — **Method**:
   Source Search (CG86 eqs 9, 10, 18, 19, page images pp. 15 and 19)
 

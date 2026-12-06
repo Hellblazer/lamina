@@ -1,0 +1,12 @@
+C=1.0 F=1088.0 f0=0.16 g0=1.0
+max residual 3.09e-11
+s  n     set-exact  set-argmax  single   misses
+1  100      0.000      0.000    0.000   {'miss_other': 100}
+2  400      0.287      0.287    0.000   {'miss_other': 285}
+3  1200     1.000      1.000    0.021   {}
+4  2400     0.318      0.318    0.303   {'miss_subset_3': 1636}
+
+order: distinct argmax nodes per (seed, set) over orderings that pick the set
+s=2: sets with all 2 orderings on-set 16/99; mean distinct 2.00 of 2 (random assignment: mean 1.50, all distinct p=0.5); all distinct 16/16
+s=3: sets with all 6 orderings on-set 200/200; mean distinct 3.68 of 6 (random assignment: mean 3.99, all distinct p=0.0154); all distinct 1/200
+s=4: sets with all 24 orderings on-set 0/97; mean distinct 0.00 of 24 (random assignment: mean 15.36, all distinct p=4.65e-10); all distinct 0/0
