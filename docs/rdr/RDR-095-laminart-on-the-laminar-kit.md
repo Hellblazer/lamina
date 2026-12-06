@@ -192,7 +192,7 @@ figure; digitize Figs 1b, 3, 4c and 5c and the kernel images of Figs 7 and 8 wit
 rate times dt on an FP64 copy of the equations.
 
 Phase 1 adds the kit changes: K51 (the additive flag) and K50 (rows built from a description, ungated), which the
-co-design record settles, and K55 (equilibrium populations) and K56 (the front end in the loop), which are proposed. Each change ships with an equivalence test against
+co-design record settles, and K55 (equilibrium populations) and K56 (the front end in the loop), which are proposed, and K57 (the staged step order), which needs K55 and K56 in place. Each change ships with an equivalence test against
 cARTWORD and LIST PARSE gates, and against a dense reference.
 
 Phase 2 is the expression test, the test that closes Gap 4's first claim. It builds the LAMINART V1 area on the kit at
@@ -215,7 +215,7 @@ the previous step at each step, and the loop is layer 6 to LGN to simple cells t
 (oriented simple cells, with the odd kernel D, sigma2 = 0.5, gamma = 10 and the polarity sum) are algebraic, not
 integrated. Eq 8 rectifies the kernel D, not the sum R. S = gamma [R + L - |R - L|]+ equals 2 gamma [min(R, L)]+. The
 polarity sum C = S_k + S_(k+K) has no kit form, since WeightedSum assigns to its output rather than accumulating, so
-S and C are circuit-level code between phase A and phase B (K56). The product [u]+ (1 + A) needs a new kind,
+S and C are circuit-level code, run after the A' pass (K57 stage 4, K56). The product [u]+ (1 + A) needs a new kind,
 Product(coef, a, b), which the kit does not have; Gated is left untouched (K56). The retina (eqs 1 to 3) depends
 only on I and stays outside the loop. Phase 1 Step 5 builds and tests the front end.
 
@@ -277,7 +277,8 @@ step(dt): phase A reductions (weighted sums over rows); phase B cell updates, on
 | Weighted sum over rows (K50) | `pathway.WeightedSum`, `pathway.Rows` | Extend: build Rows from a sparse description. No gated kind (the shunt's floor supplies the own-state factor). |
 | Lattice geometry | none (one flat cell index) | None in the kit. LAMINART owns its lattice index at circuit level (K3 revision 3; Phase 1 Step 4). |
 | Additive population form (K51) | `layer.Shunt` | Extend: a data flag e; e = 1 is today's form, bit for bit. |
-| Inter-area connections | `pathway.Projection`, `module.AreaPair` | Reuse. No change (K52 withdrawn). |
+| Inter-area connections | `pathway.Projection` | Reuse. No change (K52 withdrawn). |
+| Staged step order (K57) | `module.AreaPair`, `module.CorticalModule` stepping | Extend: a staged variant with phase A', one swap and the algebraic stage. Circuits without equilibrium populations keep the current order. |
 | Input front end (K56, reopens K53) | none | New: the LGN in the loop, with a product term (K56). |
 | Equilibrium populations (K55) | `layer.Shunt`, `Kernels.shuntRate` | Extend: a flag for the closed form x = (c P - f Q)/(d + P + Q). Layer 6 and layer 4 pyramids. |
 | Layers 6, 4, 2/3 | `layer.Layer6`, `layer.Layer23` | Reuse for the integrated interneurons and z. Layer 6 and layer 4 pyramids use K55. |
@@ -441,6 +442,16 @@ Build the LGN (eqs 1 to 7; A and B read layer 6 x) and the oriented cells (eqs 8
 against the printed ODE (fidelity) with A nonzero; the oriented cells against the printed formula at a fixed input; one
 closed-loop step against a hand-run of the same order.
 
+#### Step 6: Staged step order (K57)
+
+Add the five-stage step (Technical Design, Step sequence) as a staged variant of AreaPair and CorticalModule stepping.
+Circuits without equilibrium populations keep the current order. Tests: (1) a circuit with no equilibrium populations
+(cARTWORD, LIST PARSE, CG87) steps bit for bit as AreaPair.step. (2) At t+dt, y equals eq 18 evaluated with the W+ m
+sum at t+dt, and x equals eq 15 at the t+dt values; the mutation that reuses the phase-A W+ m sum in place of the A'
+sum must fail. (3) Iterating the step to a fixed point reproduces the eq 15 and eq 18 closed forms and the integrated
+fixed points. (4) Construction refuses an equilibrium cycle. (5) RateCheck does not flag an equilibrium population.
+(6) At t = 0 the equilibrium populations hold their solved values, not zero.
+
 ### Phase 2: One area, expression test
 
 Build V1 (layers 6, 4, 2/3 with the interneurons) on the kit at the reduced lattice. Test: production step against
@@ -479,6 +490,7 @@ None.
 - **Scenario**: cARTWORD and LIST PARSE gates with the kit changes in place — **Verify**: unchanged results at e = 1.
 - **Scenario**: the LGN step (eq 4) against the printed ODE — **Verify**: the integrated step matches within the FP64 bound.
 - **Scenario**: mutation: flip eq 17's drive sign, drop the (1 - y) factor — **Verify**: the Phase 2 test fails each time.
+- **Scenario**: the staged step (Phase 1 Step 6, K57 tests 1 to 6) — **Verify**: bit for bit with no equilibrium populations; y and x at t+dt match eqs 18 and 15; the phase-A W+ m mutation fails; an equilibrium cycle is refused; the t = 0 values are the solved ones.
 - **Scenario**: figure G1 and G3 at the calibrated readings — **Verify**: values within the stated digitizing sigma.
 - **Scenario**: figure G4 and G5 with the calibrated readings, no retuning — **Verify**: reported as pass or fail, with the readings printed.
 
