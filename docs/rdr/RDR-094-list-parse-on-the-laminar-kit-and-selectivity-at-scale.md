@@ -517,8 +517,9 @@ The description record's parameters are `ListParseParams`, a copy of the constan
 depends on nothing that ART-q1c2.6 deletes; the cost is two copies of the constants until then, and the
 legacy subject converts one into the other. A legacy option `ListParseParams` cannot express (learning
 off, the all-items surround, f2 rectification, separate W and M initial values, the record constructor) is
-outside the surface. The surface also carries the working memory's capacity and its e, F and b, and the
-field's item and chunk counts: description values a test may read.
+outside the surface. The split does not count the legacy accessors for the working memory's capacity, e, F
+and b or the field's item and chunk counts against a legacy-only test; a moved test reads e, F and b from
+`params()` and the counts from the population arrays' lengths, and the subject exposes nothing else.
 
 The split is `ListParseSplitTest`. It parses and attributes the nine classes with javac and follows each
 test's code into the helpers it calls and the variables it reads. Construction is on the surface only for

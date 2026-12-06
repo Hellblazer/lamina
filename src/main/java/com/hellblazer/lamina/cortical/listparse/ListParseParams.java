@@ -2,7 +2,7 @@
 package com.hellblazer.lamina.cortical.listparse;
 
 /**
- * The constants of LIST PARSE eqs 2, 3 and 5 (Grossberg &amp; Pearson 2008, Appendix A.3-A.5, pp. 96-97 of the
+ * The constants of LIST PARSE eqs 2, 3 and 5 (Grossberg &amp; Pearson 2008, Appendix A.3-A.5, pp. 96-98 of the
  * manuscript), and the reading options the printed text leaves open, as data.
  *
  * <p>The fields are copied from the legacy {@code dynamics.ListParseMaskingField.Params} and
