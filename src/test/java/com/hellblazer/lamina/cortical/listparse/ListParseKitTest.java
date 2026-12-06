@@ -4,6 +4,7 @@ package com.hellblazer.lamina.cortical.listparse;
 import com.hellblazer.lamina.dynamics.fidelity.OdeFidelityChecker;
 import com.hellblazer.lamina.dynamics.fidelity.OdeFidelityChecker.Sample;
 import com.hellblazer.lamina.dynamics.fidelity.OdeFidelityChecker.Subject;
+import com.hellblazer.lamina.dynamics.fidelity.Subjects;
 import org.junit.jupiter.api.Test;
 
 import java.lang.management.ManagementFactory;
@@ -37,15 +38,7 @@ class ListParseKitTest {
     }
 
     static Subject subject(ListParseKitCircuit c) {
-        return new Subject() {
-            @Override public int stateSize() { return c.memberState(); }
-            @Override public void load(float[] state) { c.load(0, state); }
-            @Override public void step(float[] input, float dt) {
-                System.arraycopy(input, 0, c.input(), 0, input.length);
-                c.step(dt);
-            }
-            @Override public void read(float[] out) { c.read(0, out); }
-        };
+        return Subjects.listParseKit(c);
     }
 
     /**
