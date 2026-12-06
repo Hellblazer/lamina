@@ -1,0 +1,7 @@
+{
+  "database": "dolt",
+  "backend": "dolt",
+  "dolt_mode": "embedded",
+  "dolt_database": "lamina",
+  "project_id": "b40109d1-c034-42df-9d80-173bd117e7df"
+}
