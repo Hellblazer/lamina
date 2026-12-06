@@ -95,10 +95,18 @@ class CartwordFig3Test {
         return b - 25;
     }
 
-    /** The quantity named in expected.tsv / probe_events.tsv, computed on a trace; null when it does not occur. */
+    /** The quantity named in expected.tsv / probe_events.tsv, computed on a Fig 3 trace; null when it does not occur. */
     static Double quantity(double[][] t, String q, String item) {
-        Map<String, Double> ev = CartwordProbeTest.events(t, "3");
-        int win = 5;
+        return quantity(t, "3", q, item);
+    }
+
+    /**
+     * The quantity on a trace of figure {@code fig}. The list chunk that should win is chunk 6 (index 5), and
+     * chunk 7 (index 6) in Fig 7.
+     */
+    static Double quantity(double[][] t, String fig, String q, String item) {
+        Map<String, Double> ev = CartwordProbeTest.events(t, fig);
+        int win = "7".equals(fig) ? 6 : 5;
         double[] d = new double[t.length];
         for (int i = 0; i < t.length; i++) d[i] = i >= 20 ? t[i][25 + win] - t[i][25] : -1;
         Double oc = cross(d, 1);
@@ -127,6 +135,16 @@ class CartwordFig3Test {
                 for (int i = 0; i < 150; i++) m = Math.max(m, t[i][25]);
                 return m;
             }
+            case "chunk_peak": {
+                double m = -9;
+                for (double[] row : t) m = Math.max(m, row[25 + win]);
+                return m;
+            }
+            case "chunk_peak_ms": {
+                int k = 0;
+                for (int i = 1; i < t.length; i++) if (t[i][25 + win] > t[k][25 + win]) k = i;
+                return (double) k;
+            }
             case "chunk_at_105": return t[105][25 + win];
             case "chunk_at_300": return t[300][25 + win];
             case "chunk_at_600": return t[600][25 + win];
@@ -141,7 +159,7 @@ class CartwordFig3Test {
                 return null;
             }
             case "G_closes_after_open": {
-                Double open = quantity(t, "G_open_ms", "G");
+                Double open = quantity(t, fig, "G_open_ms", "G");
                 if (open == null) return -1.0;
                 int n = 0;
                 for (int i = open.intValue(); i < t.length; i++) if (g(t[i]) == 0) n++;
