@@ -213,8 +213,11 @@ population with delta_v = 1.25 (timeScale 0.8), integrated in time. Its input ha
 the feedback from layer 6 through A = C1 sum x and B = C2 sum G x (C1 = 1.5, C2 = 0.075). So the LGN reads layer 6 of
 the previous step at each step, and the loop is layer 6 to LGN to simple cells to C to layers 6 and 4. Eqs 8 to 12
 (oriented simple cells, with the odd kernel D, sigma2 = 0.5, gamma = 10 and the polarity sum) are algebraic, not
-integrated: rectified weighted sums of v+ and v- at each lattice position, then S and C. The product [u]+ (1 + A) is
-a term kind the kit does not have (K56 option 1). Phase 1 Step 5 builds and tests both parts.
+integrated. Eq 8 rectifies the kernel D, not the sum R. S = gamma [R + L - |R - L|]+ equals 2 gamma [min(R, L)]+. The
+polarity sum C = S_k + S_(k+K) has no kit form, since WeightedSum assigns to its output rather than accumulating, so
+S and C are circuit-level code between phase A and phase B (K56). The product [u]+ (1 + A) needs a new kind,
+Product(coef, a, b), which the kit does not have; Gated is left untouched (K56). The retina (eqs 1 to 3) depends
+only on I and stays outside the loop. Phase 1 Step 5 builds and tests the front end.
 
 ### Technical Design
 
@@ -517,8 +520,8 @@ truth; this table is a pointer.
 | K51 additive population form (flag e) | 095 | eqs 19 and 21 without (1 - x) | 094 view neutral, settled |
 | K52 inter-area edge list | 095 | withdrawn for RDR-095 (Projection suffices) | withdrawn; 094 may keep it as its own |
 | K53 front end outside the kit | 095 | reopened by the page-image check; superseded by K56 | 094 view neutral, settled (superseded) |
-| K55 equilibrium populations | 095 | proposed: layer 6 and layer 4 pyramids at equilibrium, both areas | pending 094 view |
-| K56 front end in the circuit loop | 095 | proposed: LGN reads layer 6 each step; a product term; reopens K53 | pending 094 view and lamina's check of Term.java |
+| K55 equilibrium populations (revision 2) | 095 | layer 6 and layer 4 pyramids at equilibrium, both areas; fixed order and cycle refusal (A1); RateCheck skips them (A2) | 094 view accepts, with A1 and A2 adopted |
+| K56 front end in the circuit loop (revision 2) | 095 | LGN reads layer 6 each step; Product(coef, a, b) kind; S and C as circuit-level code; reopens K53 | 094 view accepts the direction with three revisions, all adopted |
 | K54 layer 4 inhibition list | 095 | withdrawn: eq 17 is a Layer23 instance | withdrawn (revision 2) |
 
 Settled means an owner record and a view from the other session, with no conflict. K50 revision 3 (094 view: serves)
