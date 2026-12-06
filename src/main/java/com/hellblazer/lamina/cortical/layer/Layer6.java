@@ -7,6 +7,7 @@ import com.hellblazer.lamina.cortical.pathway.Habituated;
 import com.hellblazer.lamina.cortical.pathway.Modulatory;
 import com.hellblazer.lamina.cortical.pathway.ModulatorySet;
 import com.hellblazer.lamina.cortical.pathway.OffSurround;
+import com.hellblazer.lamina.cortical.pathway.RateGate;
 import com.hellblazer.lamina.cortical.pathway.Source;
 import com.hellblazer.lamina.cortical.pathway.Surround;
 import com.hellblazer.lamina.cortical.pathway.Term;
@@ -21,17 +22,25 @@ public final class Layer6 implements Layer {
     private final int offset;
     private final int cells;
     private final Shunt shunt;
+    private final RateGate rateGate;
     private final TermSet drives;
     private final ModulatorySet modulatory;
     private final Surround[] surround;
     private final GateSet gateSet;
     private final Habituated[] gates;
 
+    /** An ungated population ({@link RateGate#none}). */
     public Layer6(int offset, int cells, Shunt shunt, Term[] drives, Modulatory[] modulatory, OffSurround[] surround,
                   Habituated[] gates) {
+        this(offset, cells, shunt, drives, modulatory, surround, gates, RateGate.none(Source.cur(offset)));
+    }
+
+    public Layer6(int offset, int cells, Shunt shunt, Term[] drives, Modulatory[] modulatory, OffSurround[] surround,
+                  Habituated[] gates, RateGate rateGate) {
         this.offset = offset;
         this.cells = cells;
         this.shunt = shunt;
+        this.rateGate = rateGate;
         this.drives = new TermSet(drives);
         this.modulatory = new ModulatorySet(modulatory);
         this.surround = new Surround[surround.length];
@@ -53,6 +62,9 @@ public final class Layer6 implements Layer {
         float[] cur = table[Source.CUR];
         float[] driveValues = drives.values();
         float decay = shunt.decay(), ceiling = shunt.ceiling(), floor = shunt.floor(), scale = shunt.timeScale(), e = shunt.e();
+        float[] gateTotal = table[rateGate.total().buffer()];
+        int gateOff = rateGate.total().offset();
+        float gateBias = rateGate.bias(), gateSlope = rateGate.slope();
         for (int i = 0; i < cells; i++) {
             for (int b = 0; b < batch; b++) {
                 int base = i * batch + b;
@@ -64,7 +76,8 @@ public final class Layer6 implements Layer {
                 for (int s = 0; s < surround.length; s++) {
                     q += surround[s].eval(table, driveValues, base, i, b);
                 }
-                float rate = Kernels.shuntRate(x, decay, ceiling, floor, e, p, q) / scale;
+                float g = gateBias + gateSlope * gateTotal[gateOff + b]; // K5: exactly 1 under RateGate.none
+                float rate = g * (Kernels.shuntRate(x, decay, ceiling, floor, e, p, q) / scale);
                 if (RateCheck.ON) {
                     RateCheck.check(rate, dt, offset, i, b);
                 }

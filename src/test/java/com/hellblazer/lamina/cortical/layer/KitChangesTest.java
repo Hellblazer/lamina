@@ -8,6 +8,7 @@ import com.hellblazer.lamina.cortical.pathway.Hill;
 import com.hellblazer.lamina.cortical.pathway.Linear;
 import com.hellblazer.lamina.cortical.pathway.Modulatory;
 import com.hellblazer.lamina.cortical.pathway.OffSurround;
+import com.hellblazer.lamina.cortical.pathway.RateGate;
 import com.hellblazer.lamina.cortical.pathway.Source;
 import com.hellblazer.lamina.cortical.pathway.Term;
 import com.hellblazer.lamina.cortical.pathway.TermSet;
@@ -15,9 +16,12 @@ import org.junit.jupiter.api.Test;
 
 import java.util.Random;
 
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * RDR-094 Phase 1 Step 1: kit changes K1 (per-cell Hill coefficient), K5 (population rate gate) and K51
@@ -197,5 +201,105 @@ class KitChangesTest {
         coef[0] = 9f;
         assertEquals(1f, h.cellCoef()[0], 0f);
         assertThrows(IllegalArgumentException.class, () -> new Hill(new float[0], Source.cur(0), SIG));
+    }
+
+    // ---------------------------------------------------------------- K5
+
+    private static Layer layer23(RateGate g) {
+        return new Layer23(0, CELLS, new Shunt(0.3f, 1f, 0.5f, 2f), new Term[] {new Linear(2f, Source.input(0))},
+                           new Term[] {new Linear(0.8f, Source.cur(0))},
+                           new Habituated[] {new Habituated(0.01f, 0.1f, 3f, GATE, Source.cur(0), Signal.thresholdLinear(0f))},
+                           g);
+    }
+
+    private static float ungatedRate(float[][] t, int k) {
+        float x = t[Source.CUR][k];
+        return Kernels.shuntRate(x, 0.3f, 1f, 0.5f, t[Source.INPUT][k] * 2f, x * 0.8f) / 2f;
+    }
+
+    @Test
+    void k5NoneIsTodaysStepBitForBit() {
+        float[][] t = table(21, 0.3f, 0.6f);
+        float[] next = step(layer23(RateGate.none(Source.cur(0))), t);
+        for (int k = 0; k < N; k++) {
+            assertBits(t[Source.CUR][k] + DT * ungatedRate(t, k), next[k], "slot " + k);
+        }
+        assertEquals(1f, RateGate.none(Source.cur(0)).bias(), 0f);
+        assertEquals(0f, RateGate.none(Source.cur(0)).slope(), 0f);
+    }
+
+    @Test
+    void k5AGatedPopulationStepsByTheFactorOfItsMember() {
+        float bias = 0.25f, slope = 1.5f;
+        float[][] t = table(22, 0.3f, 0.6f);
+        float[] next = step(layer23(new RateGate(Source.scratch(0), bias, slope)), t);
+        for (int i = 0; i < CELLS; i++) {
+            for (int b = 0; b < BATCH; b++) {
+                int k = i * BATCH + b;
+                float g = bias + slope * t[Source.SCRATCH][b];
+                assertBits(t[Source.CUR][k] + DT * (g * ungatedRate(t, k)), next[k], "cell " + i + " member " + b);
+            }
+        }
+    }
+
+    @Test
+    void k5AGateOfZeroFreezesThePopulationButNotItsTransmitter() {
+        // bias 1, slope -1 on a total of 1 for member 0 (frozen) and 0 for member 1 (ungated): STORE 2's y gate
+        float[][] t = table(23, 1f, 0f);
+        float[] gated = step(layer23(new RateGate(Source.scratch(0), 1f, -1f)), t);
+        float[] none = step(layer23(RateGate.none(Source.cur(0))), t);
+        for (int i = 0; i < CELLS; i++) {
+            int frozen = i * BATCH, open = i * BATCH + 1;
+            assertBits(t[Source.CUR][frozen], gated[frozen], "member 0 frozen, cell " + i);
+            assertBits(none[open], gated[open], "member 1 ungated, cell " + i);
+            assertBits(none[GATE + frozen], gated[GATE + frozen], "transmitter not gated, cell " + i);
+            assertNotEquals(t[Source.CUR][GATE + frozen], gated[GATE + frozen], "transmitter moves, cell " + i);
+        }
+    }
+
+    @Test
+    void k5Layer4AndLayer6CarryTheGate() {
+        float[][] t = table(24, 1f, 0.5f);
+        Shunt s = new Shunt(0.7f, 1f, 0f, 1f, 0f);
+        Term[] drive = {new Linear(0.01f, Source.input(0))};
+        RateGate g = new RateGate(Source.scratch(0), 0f, 1f); // STORE 2's x gate: factor = the total
+        float[] x4 = step(new Layer4(0, CELLS, s, drive, new OffSurround(1f, Source.scratch(0), new Term[0]),
+                                     new Habituated[0], g), t);
+        float[] x6 = step(new Layer6(0, CELLS, s, drive, new Modulatory[0], new OffSurround[0], new Habituated[0], g), t);
+        for (int i = 0; i < CELLS; i++) {
+            for (int b = 0; b < BATCH; b++) {
+                int k = i * BATCH + b;
+                float x = t[Source.CUR][k], p = t[Source.INPUT][k] * 0.01f, factor = t[Source.SCRATCH][b];
+                float r4 = Kernels.shuntRate(x, 0.7f, 1f, 0f, 0f, p, t[Source.SCRATCH][b]) / 1f;
+                float r6 = Kernels.shuntRate(x, 0.7f, 1f, 0f, 0f, p, 0f) / 1f;
+                assertBits(x + DT * (factor * r4), x4[k], "Layer4 cell " + i + " member " + b);
+                assertBits(x + DT * (factor * r6), x6[k], "Layer6 cell " + i + " member " + b);
+            }
+        }
+    }
+
+    // ---------------------------------------------------------------- RateCheck under K5
+
+    @Test
+    void rateCheckBoundsTheRateTheStepApplies() {
+        assertTrue(RateCheck.ON, "-Dlamina.cortical.rateCheck=true (pom surefire)");
+        // a drive of 300 on x = 0 with ceiling 1: rate 300, |rate * dt| = 3 > 1.5 at every cell ungated
+        float[][] t = table(31, 0f, 1f);
+        java.util.Arrays.fill(t[Source.INPUT], 1f);
+        java.util.Arrays.fill(t[Source.CUR], 0, N, 0f);
+        Layer hot = new Layer23(0, CELLS, new Shunt(0f, 1f, 0f, 1f), new Term[] {new Linear(300f, Source.input(0))},
+                                new Term[0], new Habituated[0], new RateGate(Source.scratch(0), 0f, 0f));
+        assertDoesNotThrow(() -> step(hot, t), "a gate of 0 never throws");
+        Layer open = new Layer23(0, CELLS, new Shunt(0f, 1f, 0f, 1f), new Term[] {new Linear(300f, Source.input(0))},
+                                 new Term[0], new Habituated[0], RateGate.none(Source.cur(0)));
+        assertThrows(IllegalStateException.class, () -> step(open, t), "the same step ungated throws");
+        // a rate that passes ungated (100 * .01 = 1) throws once the factor (member 1: total 1, slope 2) lifts it to 2
+        Layer lifted = new Layer23(0, CELLS, new Shunt(0f, 1f, 0f, 1f), new Term[] {new Linear(100f, Source.input(0))},
+                                   new Term[0], new Habituated[0], new RateGate(Source.scratch(0), 0f, 2f));
+        Layer plain = new Layer23(0, CELLS, new Shunt(0f, 1f, 0f, 1f), new Term[] {new Linear(100f, Source.input(0))},
+                                  new Term[0], new Habituated[0], RateGate.none(Source.cur(0)));
+        assertDoesNotThrow(() -> step(plain, t));
+        var e = assertThrows(IllegalStateException.class, () -> step(lifted, t));
+        assertTrue(e.getMessage().contains("member 1"), e.getMessage());
     }
 }
