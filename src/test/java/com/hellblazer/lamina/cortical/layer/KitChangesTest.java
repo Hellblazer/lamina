@@ -175,6 +175,13 @@ class KitChangesTest {
                 assertBits(expected, filled[k], "fill cell " + i + " member " + b);
             }
         }
+        // batch 1: the fill takes its flat per-cell loop; the first CELLS entries are [cell][1]
+        float[] filled1 = new float[CELLS];
+        set.fill(t, filled1, CELLS, 1);
+        for (int i = 0; i < CELLS; i++) {
+            float u = Kernels.rectified(t[Source.CUR][i], SIG.gamma(), SIG.lowerBound());
+            assertBits(Kernels.hill(u, SIG.n(), SIG.h2()) * coef[i], filled1[i], "batch-1 fill cell " + i);
+        }
         // changing cell 1's coefficient changes cell 1's step and no other
         Shunt s = new Shunt(0.1f, 1f, 1f, 1f);
         float[] base = step(new Layer23(0, CELLS, s, new Term[] {new Hill(new float[] {1f, 1f, 1f}, Source.cur(0), SIG)},

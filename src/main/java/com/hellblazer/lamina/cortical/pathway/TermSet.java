@@ -317,6 +317,10 @@ public final class TermSet {
                 for (int k = 0; k < n; k++) {
                     out[k] += Kernels.hill(Kernels.rectified(src[o + k], gamma, lo), e, h2) * c;
                 }
+            } else if (batch == 1) { // per-cell at batch 1: member k is cell k, one flat loop
+                for (int k = 0; k < n; k++) {
+                    out[k] += Kernels.hill(Kernels.rectified(src[o + k], gamma, lo), e, h2) * cell[k];
+                }
             } else {
                 for (int i = 0; i < cells; i++) {
                     float c = cell[i];
