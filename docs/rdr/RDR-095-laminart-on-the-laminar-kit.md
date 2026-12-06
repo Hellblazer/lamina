@@ -70,9 +70,9 @@ would change the equation, which the fidelity rule forbids (RDR-031, adopted by 
 
 #### Gap 4: Nothing beyond cARTWORD has been shown to run on the kit
 
-RDR-093's claim is one paper. The claim for this RDR is narrower and testable: the kit expresses every equation of
-LAMINART term by term, and the production circuit reproduces the paper's figures to the extent its printed
-parameters and digitized kernels allow. The first claim is decided by a test (Phase 2). The second is reported as
+RDR-093's claim is one paper. The claim for this RDR is narrower and testable: the kit expresses the equations of
+LAMINART term by term, within the closure in Closure of Gap 4, and the production circuit reproduces the paper's figures to the extent its printed
+parameters and digitized kernels allow. The first claim is decided by the tests of Phases 1 to 3 that Closure of Gap 4 lists. The second is reported as
 evidence, with its readings. Neither is decided by the figure outcome alone (see the Validation section).
 
 #### Gap 5: The layer 6 to layer 4 path is called modulatory in the text and driving in the equation
@@ -160,7 +160,7 @@ Four research rounds are in T2 `dyad_rdr`:
 - Assumed until Phase 0 measures it: the step bound. No Euler bound is claimed here; the earlier estimate of 0.003 to
   0.005 was computed from the inverted reading and is withdrawn.
 - Documented (paper): the layer 6 to 4 path is driving in eq 17 and modulatory in the Fig 4 caption (Gap 5).
-- Documented (paper): the W and H kernels are images only. Their scale and shape are readings (R1, R2).
+- Documented (paper): the W and H kernels are images only. Their scale and shape are readings: R1 is the scale of W+ and W- relative to the printed T values (class I, not printed, calibrated on Figs 1b and 3 only); R2 is the shape of H and H_V2 (class I, from the Fig 8 graphics).
 
 ### Critical Assumptions
 
@@ -195,7 +195,7 @@ Phase 1 adds the kit changes: K51 (the additive flag) and K50 (rows built from a
 co-design record settles, and K55 (equilibrium populations) and K56 (the front end in the loop), which are proposed, and K57 (the staged step order), which needs K55 and K56 in place. Each change ships with an equivalence test against
 cARTWORD and LIST PARSE gates, and against a dense reference.
 
-Phase 2 is the expression test, the test that closes Gap 4's first claim. It builds the LAMINART V1 area on the kit at
+Phase 2 is the expression test, one of the tests that close Gap 4's first claim for area 1 (Closure of Gap 4). It builds the LAMINART V1 area on the kit at
 a reduced lattice and compares the production step with an FP64 copy of the same equations, within the FP32 bound
 measured in Phase 0 (the method of RDR-093). It includes the front end (eqs 1 to 12, see the front end paragraph
 below) and mutation tests (flip the sign of eq 17's drive, drop the (1 - y) factor, and check that each fails).
@@ -386,9 +386,9 @@ parameter set. Diagnosis: the gate report lists readings, sigmas and the measure
 
 ### Minimum Viable Validation
 
-The expression test of Phase 2: the production LAMINART V1 area reproduces the FP64 copy of eqs 1 to 17 and 19 to 21
+The expression test of Phase 2: the production LAMINART V1 area reproduces the FP64 copy of eqs 1 to 21 (eqs 15 and 18 as the closed forms of eqs 14 and 17)
 within the Phase 0 bound, at the printed readings, on a reduced lattice, and every mutation test fails. This test is
-pass or fail and closes the first claim of Gap 4. The figure gates are reported separately (Validation).
+pass or fail and closes the first claim of Gap 4 for area 1 only; Phases 1 and 3 close the rest (Closure of Gap 4). The figure gates are reported separately (Validation).
 
 ### Phase 0: Measurement (no production code)
 
@@ -401,7 +401,7 @@ lattice size) from the captions and the page, and record the values.
 #### Step 2: Digitize
 
 Digitize Figs 1b, 3, 4c and 5c and the kernel images of Figs 7 and 8, each with a stated sigma. Set the sigma threshold
-for the kernel decision rule (a number) before digitizing. Gate values are digitized, never read by eye.
+for the kernel decision rule (a number) before digitizing. Gate values are digitized, never read by eye. Record the colour bars of Fig 7 (0 to 0.6 for W+, 0 to 4 for W-, read from the page) in the same step, and decide before calibration whether they fix R1; if they do, R1 is not calibrated.
 
 #### Step 3: Stiffness and tolerance
 
@@ -456,7 +456,7 @@ fixed points. (4) Construction refuses an equilibrium cycle. (5) RateCheck does 
 
 Build V1 (layers 6, 4, 2/3 with the interneurons) on the kit at the reduced lattice. Test: production step against
 the FP64 copy within the Phase 0 bound. Mutation tests: flip eq 17's drive sign, drop the (1 - y) factor, and check
-that each test fails. Gap 4's first claim is closed here for area 1 (eqs 1 to 17 and 19 to 21, with eq 14's V21 term
+that each test fails. This test is one of the Gap 4 first-claim tests for area 1, with the equations listed in Closure of Gap 4 (eq 14's V21 term
 set to zero because no area 2 exists yet), or the failure is recorded as a kit defect.
 
 ### Phase 3: Two areas, figure gates
@@ -466,7 +466,7 @@ FP64 copy within the Phase 0 bound, and a mutation test that drops eq 23's V12 t
 to area 2, with eq 14's V21 term live, against an FP64 copy within the Phase 0 bound, and a mutation test that drops
 V21 and must fail. The area 1 value fed to V12 uses the same input as the area 2 copy. Then run
 gate G1 and G3 on the calibration figures (1b, 3), where the kernel
-scale R1 is set. Then run G4 and G5 on the held-out figures (4c, 5c) with the readings frozen. The stiffness check is
+scale R1 is set. The calibration fits R1 only, with R2 at its digitized shape. Its rule is ordered: the sign and ordering of G1 and G3 must match before any amount is compared, and each amount must lie within its Phase 0 sigma. Before the calibration run, the digitized G4 and G5 values are written to T2 with their hash, and the calibration run reads only G1 and G3. Then run G4 and G5 on the held-out figures (4c, 5c) with the readings frozen. The stiffness check is
 repeated at the calibrated readings.
 
 ### Phase 4: Report
@@ -517,7 +517,7 @@ scope for this RDR and are listed as open. The layer 6 to 4 reading (Gap 5) is n
 Gap 4's first claim (the kit expresses the equations of LAMINART's two areas, term by term) is closed by the Phase 2
 expression test for area 1 (eqs 14 without V21, 15 and 18 as the equilibria of eqs 14 and 17, 16, 17, 19 to 21), by the
 Phase 3 coupled test for eq 14's V21 term, and by the Phase 3 area 2 test for eqs 22 and 23 with the V12 terms. The
-front end (eqs 1 to 12, outside the kit) is closed by Phase 1 Step 5. Its second claim (the production circuit reproduces the figures) is reported as evidence: the held-out
+front end (eqs 1 to 12, inside the circuit loop, with the Product kind of K56) is closed by Phase 1 Step 5. Its second claim (the production circuit reproduces the figures) is reported as evidence: the held-out
 results, with the readings in force. A held-out miss is a finding, and it does not by itself reopen the kit claim.
 A miss traced to a kit defect (a failed mutation or equivalence test) does reopen it.
 
