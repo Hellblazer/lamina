@@ -628,3 +628,4 @@ may be trimmed at accept, with the detail kept in the co-design record.
   acknowledgement that research 3 is assumed.
 - 2026-12-06: Gate round 1 — BLOCKED (1 Critical, 5 Significant, 1 ship-blocker(s)); blob `7bffbd376239`; critique `dyad_rdr/095-gate-critique-2026-12-06-r1`.
 - 2026-12-06: Gate round 2 — PASSED (0 Critical, 0 Significant, 0 ship-blocker(s)); blob `c8f96ec1bf76`; critique `dyad_rdr/095-gate-critique-2026-12-06-r2`.
+- 2026-12-06: Gate round 3 — PASSED (0 Critical, 0 ship-blocker(s); 5 Significant carried as residuals); blob `3bc989aa72db`; critique `dyad_rdr/095-gate-critique-2026-12-06-r3`.
