@@ -226,6 +226,14 @@ layer 2/3 population (the pyramids z), with two sets of interneurons (m for laye
 one lattice of (row, column, orientation). The inter-area connections are the existing Projection terms (no kit
 change).
 
+Step sequence (K57, single time point). Every population reads the step's values at time t and writes the next
+buffer, as AreaPair.step already does. Phase A computes the reductions from t, including R and L (eqs 8 and 9). The
+algebraic chain (S and C, eqs 10 to 12) is computed from phase A values in the same step. Phase B updates the
+integrated populations (the LGN v, m, z, s) and evaluates layer 6 x and layer 4 y, for both areas, at equilibrium
+from their t values (K55). No population reads another population's new value within the step, so no order is needed.
+The loop is therefore one step behind the printed simultaneous equations, which changes the transient and not the
+steady state; Phase 0 and Phase 3 check the stiffness with this sequence.
+
 Terms, with the kit kind each one uses:
 - Layer 6 (eq 14, equilibrium per K55): P = alpha C (Linear, alpha = 0.5) + phi F(z) (Rectified, Gamma = 0.2)
   + V21 x of V2 (Linear, on the other module's buffer; V21 = 1) + att (Linear, on the input buffer); Q = 0. The value is
@@ -507,7 +515,7 @@ lattice, and compared with the kit's cARTWORD step per cell. No speed target is 
 ## Kit changes
 
 Each change is one T2 record in `dyad_rdr`, named `kit-K<n>-<slug>`, with a view record from the other session. This RDR
-owns K50, K51, K55 and K56 (K52 and K54 are withdrawn; K53 is reopened and superseded by K56). RDR-094 owns K1 to K4 and K49 and below. The records are the source of
+owns K50, K51, K55, K56 and K57 (K52 and K54 are withdrawn; K53 is reopened and superseded by K56). RDR-094 owns K1 to K4 and K49 and below. The records are the source of
 truth; this table is a pointer.
 
 | Entry | Owner | What | Status |
@@ -520,7 +528,8 @@ truth; this table is a pointer.
 | K51 additive population form (flag e) | 095 | eqs 19 and 21 without (1 - x) | 094 view neutral, settled |
 | K52 inter-area edge list | 095 | withdrawn for RDR-095 (Projection suffices) | withdrawn; 094 may keep it as its own |
 | K53 front end outside the kit | 095 | reopened by the page-image check; superseded by K56 | 094 view neutral, settled (superseded) |
-| K55 equilibrium populations (revision 2) | 095 | layer 6 and layer 4 pyramids at equilibrium, both areas; fixed order and cycle refusal (A1); RateCheck skips them (A2) | 094 view accepts, with A1 and A2 adopted |
+| K55 equilibrium populations (revision 2) | 095 | layer 6 and layer 4 pyramids at equilibrium, both areas; RateCheck skips them (A2); the fixed order and cycle refusal (A1) are withdrawn by K57 | 094 view accepts, with A1 and A2 adopted; A1 withdrawn by K57, pending lamina |
+| K57 single time point (revision 1) | 095 | every population reads time t; no new order; AreaPair unchanged | proposed; pending lamina (amends K55 A1, K56 (c)) |
 | K56 front end in the circuit loop (revision 2) | 095 | LGN reads layer 6 each step; Product(coef, a, b) kind; S and C as circuit-level code; reopens K53 | 094 view accepts the direction with three revisions, all adopted |
 | K54 layer 4 inhibition list | 095 | withdrawn: eq 17 is a Layer23 instance | withdrawn (revision 2) |
 
