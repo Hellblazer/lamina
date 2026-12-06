@@ -2,12 +2,12 @@
 title: "LIST PARSE on the laminar kit, and list-chunk selectivity at scale"
 id: RDR-094
 type: Architecture
-status: draft
+status: accepted
 priority: high
 author: Hal Hildebrand
 reviewed-by: self
 created: 2026-12-06
-accepted_date:
+accepted_date: 2026-12-06
 related_issues: [ART-q1c2, ART-q1c2.1, ART-tvzs.15]
 ---
 
