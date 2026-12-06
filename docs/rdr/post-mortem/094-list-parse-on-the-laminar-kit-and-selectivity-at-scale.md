@@ -34,25 +34,26 @@ in sample only; out-of-sample evidence is the study `lamina-8jf`. Gap 3 is measu
 
 ### What Diverged from the Plan
 
-- **Kit change cost**: the plan expected bit-identical kit changes and recorded cost. K1's per-cell
+- Kit change cost: The plan expected bit-identical kit changes and recorded cost. K1's per-cell
   coefficient first cost the factored masking pass 22 to 31%, and its per-cell path 18 to 22%. Both were
   fixed (ebbf0f1, 041de99); the cARTWORD step still pays 3.6 to 7.4% against noise of about 5%. The RDR
   recorded the cost only at close (discovery 16).
-- **Test split**: the plan said tests "split by one rule, applied in code". The rule became a
+- Test split: The plan said tests "split by one rule, applied in code". The rule became a
   javac-attributed classifier with a weight harness, and the surface it checks against was drawn by the
   RDR. 21 tests moved, 12 run live, 62 stay legacy-only; 24 of those touch no weight (ART-q1c2.7).
-- **Hold-out disposition**: the plan said a difference is either the integration method or a defect.
+- Hold-out disposition: The plan said a difference is either the integration method or a defect.
   Three trials were neither: two chunks with identical trajectories, where FP32 rounding picks the winner.
   The rule gained a symmetric-tie case after implementation.
-- **Readout and description**: the readout's tie rule (lowest index) and the description's validation
+- Readout and description: The readout's tie rule (lowest index) and the description's validation
   (sets, orders, finite W, zero off-set weights) were added in code review, not designed.
-- **Oracle and bounds**: one oracle could not separate fusion from algebra, so it has two feedforward
+- Oracle and bounds: One oracle could not separate fusion from algebra, so it has two feedforward
   forms. The declared free-running bound (1e-5) failed on drift accumulated over runs, and the complement
   bound (1e-8) failed at 1 ulp. The criterion became one step from the kit's state (1e-6, or 2 ulps), with
   the free-running runs held to equal winners and crossing step within one.
-- **Close**: two close critiques found claims stronger than the evidence: 205 chunks read as closed
+- Close: Two close critiques found claims stronger than the evidence: 205 chunks read as closed
   though it is in sample, the hold-out's missed 80 of 80 bar was unstated, the RDR-031 figure clause was
-  called adopted though neither printed model reproduces its own figure, and the slow 205-chunk gate is
+  called adopted unchanged though it is met only in part (neither printed model reproduces its own figure's
+  magnitudes), and the slow 205-chunk gate is
   outside CI. The RDR text was corrected before close.
 
 ### Existing Infrastructure Reused Instead of New Code
@@ -78,16 +79,16 @@ in sample only; out-of-sample evidence is the study `lamina-8jf`. Gap 3 is measu
 
 | Category | Count | Examples | Preventable? |
 | --- | --- | --- | --- |
-| **Unvalidated assumption** | 2 | hold-out differences assumed to be integrator or defect; free-running bound declared before the one-step difference was measured | Yes — spike |
-| **Framework API detail** | 0 | | |
-| **Missing failure mode** | 2 | K1's per-cell fill cost in the masking pass; symmetric ties decided by rounding | Yes — spike (JMH caught the first) |
-| **Missing Day 2 operation** | 1 | slow 205-chunk and hold-out gates outside CI, no digest for the new circuits | Yes — source search |
-| **Deferred critical constraint** | 1 | out-of-sample selectivity left to `lamina-8jf` | No |
-| **Over-specified code** | 0 | | |
-| **Under-specified architecture** | 1 | readout tie rule and description validation | Yes — review of the design |
-| **Scope underestimation** | 1 | the test split became a classifier | No |
-| **Internal contradiction** | 2 | Gap 2 "closed" against a missed hold-out bar; RDR-031 "adopted unchanged" against discovery 12 | Yes — reading the RDR against its own records |
-| **Missing cross-cutting concern** | 0 | | |
+| Unvalidated assumption | 2 | hold-out differences assumed to be integrator or defect; free-running bound declared before the one-step difference was measured | Yes — spike |
+| Framework API detail | 0 | | |
+| Missing failure mode | 2 | K1's per-cell fill cost in the masking pass; symmetric ties decided by rounding | Yes — spike (JMH caught the first) |
+| Missing Day 2 operation | 1 | slow 205-chunk and hold-out gates outside CI, no digest for the new circuits | Yes — source search |
+| Deferred critical constraint | 1 | out-of-sample selectivity left to `lamina-8jf` | No |
+| Over-specified code | 0 | | |
+| Under-specified architecture | 1 | readout tie rule and description validation | Yes — review of the design |
+| Scope underestimation | 1 | the test split became a classifier | No |
+| Internal contradiction | 2 | Gap 2 "closed" against a missed hold-out bar; RDR-031 "adopted unchanged" against discovery 12 | Yes — reading the RDR against its own records |
+| Missing cross-cutting concern | 0 | | |
 
 ---
 
