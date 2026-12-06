@@ -579,3 +579,5 @@ Right-sized for two circuit ports and a measurement; the equation tables carry t
 
 [One dated line per gate round, as the gate prints it. The findings themselves are
 not copied here: they live in the T2 gate records, which keeps the design sections clean.]
+
+- 2026-12-06: Gate round 1 — PASSED (0 Critical, 8 Significant, 0 ship-blocker(s)); blob `ffce996a7273`; critique `dyad_rdr/094-gate-critique-2026-12-06-r1`.
