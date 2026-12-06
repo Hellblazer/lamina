@@ -238,6 +238,30 @@ Sources read:
     two chunks' c are identical in FP32. Every difference passes the Step 3 rule and none is a right-size
     pick lost. Tests: `Kg14KitTest`, `Kg14SelectivityTest`; the run's report is
     `target/kg14-selectivity.txt`.
+15. The role-kernel step of the selective field costs about three times a hand-fused scalar step (Verified,
+    Phase 1 Step 4, ART-tvzs.15). The hand-fused step (`Kg14Oracle`, test tree) inlines eqs 2, 3, 6 and 7
+    over the same slabs with the kit's factored masking and sparse bottom-up sum; it has two forms for the
+    feedforward sum, the kit's walk over the items outside each chunk and a shortcut the kit does not take
+    (the total less the chunk's own items). From the kit's state, one step of the first form lands within
+    1 ulp of the kit's, the shortcut within 4.8e-7, and both pass the A0 check against the double reference.
+    JMH on one lab-m grant (Threadripper PRO 3975WX, JDK 25), seed 0's field, the list 0, 1, 2, 3 run to
+    t = 30 and restarted, ns per step:
+
+    | chunks | B | role kernel | fused | fused, shortcut | kit / fused |
+    |---|---|---|---|---|---|
+    | 205 | 1 | 13,995 | 4,796 | 4,145 | 2.92 |
+    | 205 | 3 | 35,046 | 10,682 | 9,255 | 3.28 |
+    | 3,609 | 1 | 242,352 | 95,637 | 72,669 | 2.53 |
+    | 3,609 | 3 | 621,353 | 222,321 | 169,935 | 2.79 |
+
+    The shortcut saves a further 1.15 to 1.32. Role-kernel step at the hold-out sizes, timed over the steps
+    up to the list's crossing: 34,665, 72,092, 139,994 and 241,791 ns at B = 1 (516, 1,099, 2,080, 3,609
+    chunks), and 88,863, 187,377, 355,224 and 617,566 ns at B = 3; over the whole run to t = 30 the costs
+    are within 4% of these. One pass of the 80-trial hold-out takes 176,711 steps to the crossings (no trial
+    without a winner), 20.9 s at B = 1 and 53.5 s at B = 3, so 1,377 passes fit in 8 hours at B = 1. The
+    readout's per-step argmax is outside this unit. `lamina-8jf` carries the unit and the rule. Code:
+    `Kg14Oracle`, `Kg14OracleTest`, `Kg14StepBenchmark`, `Kg14PassSteps` (which computes the pass cost from
+    the benchmark's JSON).
 
 ### Critical Assumptions
 
