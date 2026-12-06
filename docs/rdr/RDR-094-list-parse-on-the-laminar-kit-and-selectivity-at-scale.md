@@ -53,7 +53,9 @@ fails the same way (Research Findings, discovery 7). LP08 never claims exact sel
 The papers that do are CG87, which prints every constant but shows only 1- to 3-item sets over 5 items, and
 KG14, which shows correct-size selection up to 3,609 chunks (1 to 4 items over 9) but leaves four constants
 unprinted. CG87's field, reproduced at its corrected constants, fails at the 205-chunk size too (discovery
-10). Which published field the kit should carry at these sizes is the open question.
+10). A KG14-shaped field with calibrated gains selects the exact list at 205 chunks but steals with
+supersets beyond that (discoveries 12, 13). No published field selects exactly from 205 to 3,609 chunks
+as printed.
 
 #### Gap 3: Whole-step cost at the follow-on's sizes is unmeasured
 
@@ -186,6 +188,26 @@ Sources read:
     one, so the field is either one `Layer23` per chunk size (coefficient D·s each, chunks laid out by
     size) or a per-cell coefficient on `Hill`, which is a kit change. `HillTimesGate` fits only with a
     constant gate, which CG87 does not have (z = 1, no transmitter).
+12. KG14's printed equations do not reproduce its own Fig 6A (Verified, measure 4). At t = 1.49 in the
+    64-chunk field, with only the first item stored, the working memory matches the figure (x = .0058, which
+    also shows eq 2's 0.01 is right and the text's 0.1 a misprint), but the chunks do not: the item's
+    singleton is 47.5e-4 against 14.2e-4, size ratios are 1 : .50 : .33 : .25 against 1 : .77 : .54 : .42,
+    and the spread within a size is twice the figure's. None of the four unprinted gains can explain this:
+    early masking inhibition steepens the ratios instead of flattening them. KG14's account of its own
+    selectivity (section 5.2, p. 8) also rests on habituative gates that are inert at the printed scale
+    (Z falls only to .993 over ten time units). The printed model is not the simulated one; the dissertation
+    behind it (Boston University, 2012) is under indefinite embargo.
+13. A KG14-shaped field selects the exact list at 205 chunks but not KG14's claimed range (Verified,
+    measure 5). The four gains were calibrated on the printed base model against KG14's own criterion (a
+    prefix of length n selects a chunk of size n) at 64 and 205 chunks, five weight draws, with 516 to
+    3,609 chunks held out, all pre-declared. Reading the feedforward off-surround as dropping out gives no
+    feasible point (best 27 of 40). Reading it as inhibition from the items outside a chunk's set, which is
+    the "contrast-normalizing feedforward on-center off-surround" KG14 says solves lists of variable length,
+    gives a ridge E·H·F ≈ 5,600 with any E·L ≥ .3. There every list of 1 to 4 items selects its exact chunk,
+    item set and order, at 64 and 205 chunks; order comes from each set's chunks holding the permutations of
+    one weight vector. On the held-out sizes the chosen point gets 71 of 80 right and no feasible point
+    does better than 71; the misses are a superset with one unpresented item, winning late, and grow with
+    field size (4 of 20 at 3,609 chunks).
 
 ### Critical Assumptions
 

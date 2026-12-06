@@ -1,0 +1,10 @@
+n_items=4 EH=562.341 F=10.0 EL=17.7828 ff=out1
+len 1: n=   20 size 1.000 set 1.000 exact 1.000  misses {}
+len 2: n=   60 size 1.000 set 1.000 exact 1.000  misses {}
+len 3: n=  120 size 1.000 set 1.000 exact 1.000  misses {}
+len 4: n=  120 size 1.000 set 1.000 exact 1.000  misses {}
+n_items=5 EH=562.341 F=10.0 EL=17.7828 ff=out1
+len 1: n=   25 size 1.000 set 1.000 exact 1.000  misses {}
+len 2: n=  100 size 1.000 set 1.000 exact 1.000  misses {}
+len 3: n=  300 size 1.000 set 1.000 exact 1.000  misses {}
+len 4: n=  600 size 1.000 set 1.000 exact 1.000  misses {}

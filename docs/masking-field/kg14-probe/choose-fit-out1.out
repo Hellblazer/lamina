@@ -1,0 +1,12 @@
+axes ['EL', 'EH', 'F']; points 918; best ok 40/40; feasible 21
+  EL=      0.1: best 38, feasible 0
+  EL=    0.316: best 40, feasible 1
+  EL=        1: best 40, feasible 2
+  EL=     3.16: best 40, feasible 3
+  EL=       10: best 40, feasible 3
+  EL=     31.6: best 40, feasible 3
+  EL=      100: best 40, feasible 3
+  EL=      316: best 40, feasible 3
+  EL=    1e+03: best 40, feasible 3
+regions [6, 7, 8]
+chosen EL=17.7828 EH=562.341 F=10 (region of 8)

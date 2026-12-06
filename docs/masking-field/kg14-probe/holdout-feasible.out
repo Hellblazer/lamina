@@ -1,0 +1,21 @@
+EL=   0.316 EH=   562.3 F=10.00 holdout 71/80 exact 71
+EL=       1 EH=   562.3 F=10.00 holdout 71/80 exact 71
+EL=       1 EH=  1778.3 F= 3.00 holdout 68/80 exact 68
+EL=    3.16 EH=   562.3 F=10.00 holdout 71/80 exact 71
+EL=    3.16 EH=  1778.3 F= 3.00 holdout 69/80 exact 69
+EL=    3.16 EH=  5623.4 F= 1.00 holdout 70/80 exact 70
+EL=      10 EH=   562.3 F=10.00 holdout 71/80 exact 71
+EL=      10 EH=  1778.3 F= 3.00 holdout 69/80 exact 69
+EL=      10 EH=  5623.4 F= 1.00 holdout 70/80 exact 70
+EL=    31.6 EH=   562.3 F=10.00 holdout 71/80 exact 71
+EL=    31.6 EH=  1778.3 F= 3.00 holdout 69/80 exact 69
+EL=    31.6 EH=  5623.4 F= 1.00 holdout 70/80 exact 70
+EL=     100 EH=   562.3 F=10.00 holdout 71/80 exact 71
+EL=     100 EH=  1778.3 F= 3.00 holdout 69/80 exact 69
+EL=     100 EH=  5623.4 F= 1.00 holdout 70/80 exact 70
+EL=     316 EH=   562.3 F=10.00 holdout 71/80 exact 71
+EL=     316 EH=  1778.3 F= 3.00 holdout 69/80 exact 69
+EL=     316 EH=  5623.4 F= 1.00 holdout 70/80 exact 70
+EL=   1e+03 EH=   562.3 F=10.00 holdout 71/80 exact 71
+EL=   1e+03 EH=  1778.3 F= 3.00 holdout 69/80 exact 69
+EL=   1e+03 EH=  5623.4 F= 1.00 holdout 70/80 exact 70
