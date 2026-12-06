@@ -51,10 +51,10 @@ in "Kit changes" below.
 The kit has one weighted sum over sparse rows, WeightedSum, used by cARTWORD (eqs 13 and 17). It builds its rows
 from a dense matrix only, and nothing ties them to a lattice of positions and orientations. The inhibition in
 eqs 17, 19, 20 and 21 is a weighted sum over neighbouring cells, passed through a Hill function where the paper
-prints one (eqs 16, 17, 19). Layer 4 cannot take an inhibition list, because its constructor takes one
-off-surround only. Layer 2/3 can take one. The own-state factors in eqs 19 to 21 need no new kind: the kit's
-shunt already multiplies the inhibition by (x + floor). Gap 1 is closed by K50 (building rows from a description)
-and K54 (a layer 4 inhibition list).
+prints one (eqs 16, 17, 19). Layer 4 takes one off-surround only, so it cannot carry eq 17's inhibition; Layer 2/3
+takes a list. The own-state factors in eqs 19 to 21 need no new kind: the kit's shunt already multiplies the
+inhibition by (x + floor). Gap 1 is closed by K50 (building rows from a description) and by building the layer 4
+pyramids as a Layer23 instance, with no change to Layer4 (K54 withdrawn).
 
 #### Gap 2: The kit has one flat cell index
 
@@ -141,9 +141,8 @@ Four research rounds are in T2 `dyad_rdr`:
 
 - Verified (source): the shunt already multiplies the inhibition sum by (x + floor), so the own-state factors of
   eqs 19 to 21 need no gated kind (kit-K50 revision 3).
-- Verified (source): Layer4's constructor takes one off-surround and no inhibition list, while Layer23 takes a list
-  (kit-K54).
-- Verified (source): Projection and AreaPair already carry inter-area terms on another module's buffer, so eqs 14,
+- Verified (source): eq 17 has the shape of Layer23 (decay 1, ceiling 1, floor 1, drive list, one inhibition term), so
+  the layer 4 pyramids need no new role (K54 withdrawn; option b).- Verified (source): Projection and AreaPair already carry inter-area terms on another module's buffer, so eqs 14,
   22 and 23 need no new record (kit-K52 withdrawn).
 - Documented (paper): eq 3 contains a typo (the T3 text prints (q - i)^2 where the Gaussian needs (q - j)^2). The
   correct form is used; class I.
@@ -183,7 +182,7 @@ figure; digitize Figs 1b, 3, 4c and 5c and the kernel images of Figs 7 and 8 wit
 rate times dt on an FP64 copy of the equations.
 
 Phase 1 adds the kit changes that the co-design record settles: K51 (the additive flag), K50 (rows built from a
-description, ungated), K54 (a layer 4 inhibition list). Each change ships with an equivalence test against
+description, ungated). Each change ships with an equivalence test against
 cARTWORD and LIST PARSE gates, and against a dense reference.
 
 Phase 2 is the expression test, the test that closes Gap 4's first claim. It builds the LAMINART V1 area on the kit at
@@ -215,9 +214,9 @@ change).
 Terms, with the kit kind each one uses:
 - Layer 6 (eq 14): driving terms C (Linear), phi F(z) (Rectified, Gamma = 0.2), V21 x of V2 (Linear, on the other
   module's buffer), and att (Linear, on the input buffer). Shunt: delta_C = 0.25, timeScale delta_C.
-- Layer 4 pyramids (eqs 17, 18): drive C (Linear) and eta+ x (Linear, same module, layer 6 slab). Inhibition: a
-  Hill (mu = 2, nu = 1.1, n = 6) over an ungated WeightedSum of the W+ rows applied to m (K50 and K54). Shunt floor 1,
-  for the (y + 1) factor. Time scale delta_C = 0.25.
+- Layer 4 pyramids (eqs 17, 18): a Layer23 instance. Drive list: C (Linear) and eta+ x (Linear, same module, layer 6
+  slab). Inhibition: a Hill (mu = 2, nu = 1.1, n = 6) over an ungated WeightedSum of m over the W+ rows (K50). Shunt floor
+  1, for the (y + 1) factor; decay 1 and ceiling 1. Time scale delta_C = 0.25.
 - Layer 4 interneurons m (eq 19): additive drive eta- x (K51, e = 0), inhibition Hill(W- m rows), timeScale delta_m =
   0.01875. The own-state factor m comes from the shunt's (x + floor) Q with floor 0.
 - Layer 2/3 pyramids z (eq 20): drive lambda [y]+ (Rectified), bipole excitation as an ungated WeightedSum of F(z)
@@ -249,15 +248,14 @@ step(dt): phase A reductions (weighted sums over rows); phase B cell updates, on
 | Weighted sum over rows (K50) | `pathway.WeightedSum`, `pathway.Rows` | Extend: build Rows from a sparse description. No gated kind (the shunt's floor supplies the own-state factor). |
 | Lattice geometry | none (one flat cell index) | Extend: a parameter record; a 1D population is the degenerate lattice. |
 | Additive population form (K51) | `layer.Shunt` | Extend: a data flag e; e = 1 is today's form, bit for bit. |
-| Layer 4 inhibition list (K54) | `layer.Layer4`, as `layer.Layer23` | Extend: take a list of inhibition term sets, with the existing off-surround as one entry. |
 | Inter-area connections | `pathway.Projection`, `module.AreaPair` | Reuse. No change (K52 withdrawn). |
 | Input front end (K53) | none | New, outside the kit. |
-| Layers 6, 4, 2/3 | `layer.Layer6`, `Layer4`, `Layer23` | Reuse, with K54 on Layer4. |
+| Layers 6, 4, 2/3 | `layer.Layer6`, `layer.Layer23` | Reuse. The layer 4 pyramids and the interneurons are Layer23 instances; Layer4 is not used. |
 | Fidelity harness | `OdeFidelityChecker` (dyad tests) | Reuse; drive the production step. |
 
 ### Decision Rationale
 
-The kit grows in three small places (rows from a description, an additive flag, and a layer 4 inhibition list),
+The kit grows in two small places (rows from a description, and an additive flag),
 and LIST PARSE and LAMINART extend the same mechanisms. The own-state factors come from the shunt that already
 exists. Inter-area connections are already a kit feature, so nothing new is built there.
 
@@ -294,22 +292,21 @@ exists. Inter-area connections are already a kit feature, so nothing new is buil
 
 ### Alternative 3: The minimal kit change (chosen)
 
-**Description**: three small changes: rows from a description (K50, ungated), an additive flag (K51), and a layer
-4 inhibition list (K54). Everything else (Projection, AreaPair, Shunt's floor, Hill, Rectified, Linear) is used as
-it is.
+**Description**: two small changes: rows from a description (K50, ungated) and an additive flag (K51). Everything
+else (Projection, AreaPair, Shunt's floor, Hill, Rectified, Linear, Layer23) is used as it is.
 
 **Pros**:
 
-- Each change is a data change or one list, and each has an equivalence test against existing gates.
+- Each change is a data change with an equivalence test against existing gates.
 - The own-state factors need no new kind, because the shunt already supplies them.
+- The layer 4 pyramids use Layer23 unchanged.
 
 **Cons**:
 
-- Layer 4 gains a list that only LAMINART uses beyond the off-surround entry. It is additive, so the current form
-  stays valid.
+- The Layer23 role is used for populations (layer 4 pyramids) that the paper's layer name would place elsewhere.
+  The role's name describes its shape, which is what the equation needs.
 
-**Reason for choosing**: it is the smallest set that makes eqs 14 to 23 expressible term by term. If the 094 view
-on K54 is "conflicts", this alternative is revisited.
+**Reason for choosing**: it is the smallest set that makes eqs 14 to 23 expressible term by term.
 
 ### Briefly Rejected
 
@@ -333,7 +330,7 @@ on K54 is "conflicts", this alternative is revisited.
 - **Risk**: the kernels cannot be digitized to a useful sigma from the page images.
   **Mitigation**: the decision rule in Critical Assumptions. The figure results are withdrawn, and the RDR returns to
   research. No formula kernel is substituted.
-- **Risk**: LIST PARSE objects to K54 or K50 revision 3.
+- **Risk**: LIST PARSE objects to K50 revision 3 or K51.
   **Mitigation**: the kit change is revisited (Alternative 3). Neither RDR implements a shared change until both views
   are in.
 - **Risk**: the modulatory reading of layer 6 to 4 is the paper's real mechanism.
@@ -350,8 +347,8 @@ parameter set. Diagnosis: the gate report lists readings, sigmas and the measure
 
 ### Prerequisites
 
-- [ ] Kit changes K50 (revision 3), K51 and K54 settled in `dyad_rdr/kit-codesign-094-095`: an owner record and a
-  non-conflicting 094 view on each.
+- [ ] Kit changes K50 (revision 3) and K51 settled in `dyad_rdr/kit-codesign-094-095`: an owner record and a
+  non-conflicting 094 view on each. (Both are settled as of 2026-12-06.)
 - [ ] Phase 0 measurements done and recorded in T2 `dyad_rdr/095-phase0`.
 - [ ] Research 3's assumed status acknowledged by the author before accept (see Gate).
 
@@ -392,10 +389,10 @@ Build WeightedSum's Rows from a sparse description. Test: a dense reference matr
 within the FP32 bound. Test: cARTWORD eqs 13 and 17 give bit-identical results when Rows is built from the sparse form of
 the same matrix.
 
-#### Step 3: K54 layer 4 inhibition list
+#### Step 3: Layer 4 pyramids as a Layer23 instance (no kit change)
 
-Let Layer4 take a list of inhibition term sets. Test: with the off-surround as the only entry, Layer4 gives the same values
-as today, bit for bit.
+Build eq 17's population as a Layer23 instance, with decay 1, ceiling 1, floor 1. Test: a fidelity test of the
+production class against eq 17 term by term, at a fixed input.
 
 #### Step 4: Front end
 
@@ -432,7 +429,7 @@ None.
 
 - **Scenario**: a weighted sum over a 3-cell lattice with literal rows — **Verify**: equals the dense product within the FP32 bound.
 - **Scenario**: the additive form (e = 0) on eq 21 with fixed inputs — **Verify**: the equilibrium equals the printed equilibrium form.
-- **Scenario**: cARTWORD and LIST PARSE gates with the kit changes in place — **Verify**: unchanged results at e = 1, and at the empty and off-surround-only Layer4 list.
+- **Scenario**: cARTWORD and LIST PARSE gates with the kit changes in place — **Verify**: unchanged results at e = 1.
 - **Scenario**: the LGN step (eq 4) against the printed ODE — **Verify**: the integrated step matches within the FP64 bound.
 - **Scenario**: mutation: flip eq 17's drive sign, drop the (1 - y) factor — **Verify**: the Phase 2 test fails each time.
 - **Scenario**: figure G1 and G3 at the calibrated readings — **Verify**: values within the stated digitizing sigma.
@@ -472,7 +469,7 @@ lattice, and compared with the kit's cARTWORD step per cell. No speed target is 
 ## Kit changes
 
 Each change is one T2 record in `dyad_rdr`, named `kit-K<n>-<slug>`, with a view record from the other session. This RDR
-owns K50, K51, K53 and K54 (K52 is withdrawn). RDR-094 owns K1 to K4 and K49 and below. The records are the source of
+owns K50, K51 and K53 (K52 and K54 are withdrawn). RDR-094 owns K1 to K4 and K49 and below. The records are the source of
 truth; this table is a pointer.
 
 | Entry | Owner | What | Status |
@@ -485,10 +482,11 @@ truth; this table is a pointer.
 | K51 additive population form (flag e) | 095 | eqs 19 and 21 without (1 - x) | 094 view neutral, settled |
 | K52 inter-area edge list | 095 | withdrawn for RDR-095 (Projection suffices) | withdrawn; 094 may keep it as its own |
 | K53 front end outside the kit | 095 | no kit change; input module | 094 view neutral, settled |
-| K54 layer 4 inhibition list | 095 | Layer4 takes a list of inhibition sets, as Layer23 does | 094 view pending |
+| K54 layer 4 inhibition list | 095 | withdrawn: eq 17 is a Layer23 instance | withdrawn (revision 2) |
 
-Settled means an owner record and a view from the other session, with no conflict. K50 revision 3 and K54 are not yet
-settled. This RDR's gate cannot pass until both have a 094 view.
+Settled means an owner record and a view from the other session, with no conflict. K50 revision 3 (094 view: serves)
+and K51 (094 view: neutral) are settled. K52 and K54 are withdrawn. The gate can now run its round 2 on the premises,
+with one outstanding precondition: the author's acknowledgement that research 3 is assumed.
 
 ## Finalization Gate
 
@@ -546,7 +544,7 @@ may be trimmed at accept, with the detail kept in the co-design record.
 - Grossberg, S. (2021). A canonical laminar neocortical circuit whose bottom-up, horizontal and top-down pathways control
   attention, learning and prediction (T3 aaf64acf). Source of the "modulatory" wording in Gap 5, not of the equations.
 - T2 `dyad_rdr/095-research-1` to `095-research-4`; T2 `dyad_rdr/kit-codesign-094-095` and the kit records K1 to K4,
-  K50 to K54 with their views.
+  K50, K51, K53 (and withdrawn K52, K54) with their views.
 - RDR-093 and its post-mortem; RDR-094.
 
 ## Revision History
@@ -556,5 +554,6 @@ may be trimmed at accept, with the detail kept in the co-design record.
   WeightedSum; K3 masking claim corrected.
 - 2026-12-06: revised after the round 1 gate critique (ART critique record `ART/critique-4b41a04-ART-q1c2.2-2026-12-06-r1`):
   K50 gated kind withdrawn (the shunt supplies the own-state factor); K52 withdrawn (Projection suffices); K54 added
-  (Layer4 inhibition list); layer 6 to 4 reading decided by equation and held out of selection; held-out set, Phase 0
-  tolerance and front-end phase stated. Gate round 2 pending 094 views on K50 revision 3 and K54.
+  then withdrawn (eq 17 is a Layer23 instance, option b, no kit change); layer 6 to 4 reading decided by equation and held
+  out of selection; held-out set, Phase 0 tolerance and front-end phase stated. Gate round 2 pending the author's
+  acknowledgement that research 3 is assumed.
