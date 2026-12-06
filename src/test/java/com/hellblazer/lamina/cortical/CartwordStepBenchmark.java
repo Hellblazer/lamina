@@ -3,6 +3,9 @@ package com.hellblazer.lamina.cortical;
 
 import com.hellblazer.lamina.cortical.cartword.CartwordCircuit;
 import com.hellblazer.lamina.cortical.cartword.CartwordProtocol;
+import com.hellblazer.lamina.cortical.cartword.GateParams;
+import com.hellblazer.lamina.cortical.cartword.LowerParams;
+import com.hellblazer.lamina.cortical.cartword.UpperParams;
 import org.openjdk.jmh.annotations.Benchmark;
 import org.openjdk.jmh.annotations.BenchmarkMode;
 import org.openjdk.jmh.annotations.Fork;
@@ -24,7 +27,8 @@ import java.util.concurrent.TimeUnit;
  * RDR-093 Phase 2: one step of the role-kernel circuit against the hand-fused oracle, at B = 1 (69 values)
  * and B = 3 (207), driven by the Fig 3 protocol and restarted from the OR-3 state after 600 ms, so the
  * measured steps cover onsets, the overtake and the quiet tail. Each benchmark writes its own input, the
- * same work on both sides. Not run by surefire; run with {@code java -cp <test classpath> ...CartwordStepBenchmark}.
+ * same work on both sides. {@code reading} selects reading A (the default, with the {@code HillTimesGate} self
+ * term) or the printed readings, on both sides. Not run by surefire; run with {@code java -cp <test classpath> ...CartwordStepBenchmark}.
  */
 @State(Scope.Thread)
 @BenchmarkMode(Mode.AverageTime)
@@ -37,6 +41,9 @@ public class CartwordStepBenchmark {
     @Param({"1", "3"})
     int batch;
 
+    @Param({"A", "printed"})
+    String reading;
+
     CartwordCircuit circuit;
     CartwordOracle oracle;
     CartwordProtocol protocol;
@@ -46,9 +53,13 @@ public class CartwordStepBenchmark {
 
     @Setup
     public void setup() {
-        circuit = new CartwordCircuit(batch);
-        oracle = new CartwordOracle(batch);
-        protocol = CartwordProtocol.fig3();
+        boolean printed = "printed".equals(reading);
+        circuit = printed
+                  ? new CartwordCircuit(batch, LowerParams.published(), UpperParams.printed(), GateParams.published())
+                  : new CartwordCircuit(batch);
+        oracle = new CartwordOracle(batch, printed);
+        protocol = printed ? CartwordProtocol.fig3().withAmplitude(CartwordProtocol.PRINTED_AMPLITUDE)
+                           : CartwordProtocol.fig3();
         runSteps = 600L * protocol.stepsPerMs(); // Fig 3 p. 448: 600 ms trace
     }
 

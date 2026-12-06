@@ -1298,8 +1298,12 @@ Results at A:
   reading.
 - Reading tests: OR-1, OR-6 and OR-7 flips keep their printed-reading records and add flips from A (OR-6 or OR-7
   flipped from A perceives nothing; OR-1 at A ends every percept by 129 ms).
-- The Phase 2 JMH numbers (3.89x and 3.82x) were measured before the seventh term kind, `HillTimesGate`; they
-  have not been re-run.
+- JMH re-run with the seventh term kind, `HillTimesGate` (2026-12-06; chas, `lab-s`, the Phase 2 settings, a
+  `reading` parameter added to `CartwordStepBenchmark`; log `docs/cartword/bench/readingA-step.txt`), in ns per
+  step. Reading A: role kernels 1,703 ± 36 against the oracle's 418 ± 20 at B = 1 (4.08x), 4,623 ± 795 against
+  1,098 ± 47 at B = 3 (4.21x). Printed readings, same build: 1,787 ± 394 against 471 ± 62 (3.79x), 4,808 ± 1,742
+  against 1,082 ± 107 (4.44x). A costs no more than the printed readings; the ratios are near Phase 2's 3.89x and
+  3.82x, but the B = 3 and printed intervals are wide (a shared host), so the size of any shift is not resolved.
 
 ## Test Plan
 
