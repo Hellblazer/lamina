@@ -33,8 +33,8 @@ class HillTimesGateTest {
         TermSet outside = new TermSet(CELLS, new HillTimesGate(coef, Source.cur(0), f2, CELLS * BATCH));
         TermSet inside = new TermSet(CELLS, new HillOfGated(coef, Source.cur(0), f2, CELLS * BATCH));
         float[] outFill = new float[CELLS * BATCH], inFill = new float[CELLS * BATCH];
-        outside.fill(table, outFill, CELLS, BATCH);
-        inside.fill(table, inFill, CELLS, BATCH);
+        outside.fill(table, outFill, BATCH);
+        inside.fill(table, inFill, BATCH);
         for (int i = 0; i < CELLS; i++) {
             for (int b = 0; b < BATCH; b++) {
                 int k = i * BATCH + b;

@@ -35,7 +35,7 @@ public final class SumPass {
     public int tmpSize() { return nSrc * batch; }
 
     public void run(float[][] table, float[] tmp) {
-        set.fill(table, tmp, nSrc, batch);
+        set.fill(table, tmp, batch);
         float[] scratch = table[Source.SCRATCH];
         for (int j = 0; j < nDst; j++) {
             for (int b = 0; b < batch; b++) {

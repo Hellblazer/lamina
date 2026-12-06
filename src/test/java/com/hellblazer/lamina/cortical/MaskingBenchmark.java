@@ -34,7 +34,8 @@ import java.util.concurrent.TimeUnit;
  * of 1 to 4 distinct items over 5 items (205) or 9 items (3,609), at B = 1 and B = 3, with the term either
  * Linear (the signal itself) or the Hill signal cARTWORD's masking uses (n = 2, unthresholded, rectified).
  * {@code hillCell} is the same Hill term with a per-cell coefficient array of ones (kit record K1): same
- * values as {@code hill}, so the difference between the two rows is the cost of the per-cell path.
+ * values as {@code hill}, so the difference between the two rows is the cost of the per-cell path: at B = 1
+ * the flat loop reading one coefficient per member, at B = 3 the cell-by-member loop.
  * Not run by surefire; run with {@code java -cp <test classpath> org.openjdk.jmh.Main MaskingBenchmark}.
  */
 @State(Scope.Thread)

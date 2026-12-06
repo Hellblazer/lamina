@@ -141,8 +141,8 @@ class KitChangesTest {
             assertBits(a[k], b[k], "eval, slot " + k);
         }
         float[] fa = new float[N], fb = new float[N];
-        new TermSet(CELLS, scalar).fill(t, fa, CELLS, BATCH);
-        new TermSet(CELLS, perCell).fill(t, fb, CELLS, BATCH);
+        new TermSet(CELLS, scalar).fill(t, fa, BATCH);
+        new TermSet(CELLS, perCell).fill(t, fb, BATCH);
         for (int k = 0; k < N; k++) {
             assertBits(fa[k], fb[k], "fill, slot " + k);
         }
@@ -152,7 +152,7 @@ class KitChangesTest {
     void k1ScalarHillValueIsTheSignalTimesTheCoefficient() {
         float[][] t = table(12, 0f, 0f);
         float[] out = new float[N];
-        new TermSet(CELLS, new Hill(0.37f, Source.cur(0), SIG)).fill(t, out, CELLS, BATCH);
+        new TermSet(CELLS, new Hill(0.37f, Source.cur(0), SIG)).fill(t, out, BATCH);
         for (int k = 0; k < N; k++) {
             float u = Kernels.rectified(t[Source.CUR][k], SIG.gamma(), SIG.lowerBound());
             assertBits(Kernels.hill(u, SIG.n(), SIG.h2()) * 0.37f, out[k], "slot " + k);
@@ -165,7 +165,7 @@ class KitChangesTest {
         TermSet set = new TermSet(CELLS, new Hill(coef, Source.cur(0), SIG));
         float[][] t = table(13, 0f, 0f);
         float[] filled = new float[N];
-        set.fill(t, filled, CELLS, BATCH);
+        set.fill(t, filled, BATCH);
         for (int i = 0; i < CELLS; i++) {
             for (int b = 0; b < BATCH; b++) {
                 int k = i * BATCH + b;
@@ -177,7 +177,7 @@ class KitChangesTest {
         }
         // batch 1: the fill takes its flat per-cell loop; the first CELLS entries are [cell][1]
         float[] filled1 = new float[CELLS];
-        set.fill(t, filled1, CELLS, 1);
+        set.fill(t, filled1, 1);
         for (int i = 0; i < CELLS; i++) {
             float u = Kernels.rectified(t[Source.CUR][i], SIG.gamma(), SIG.lowerBound());
             assertBits(Kernels.hill(u, SIG.n(), SIG.h2()) * coef[i], filled1[i], "batch-1 fill cell " + i);

@@ -20,7 +20,7 @@ public final class TotalPass {
     public int tmpSize() { return cells * batch; }
 
     public void run(float[][] table, float[] tmp) {
-        set.fill(table, tmp, cells, batch);
+        set.fill(table, tmp, batch);
         float[] scratch = table[Source.SCRATCH];
         for (int b = 0; b < batch; b++) {
             float acc = 0f;

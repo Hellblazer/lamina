@@ -27,6 +27,7 @@ public final class TermSet {
     private static final int LIN = 0, GAT = 1, REC = 2, HIL = 3, GH = 4, HG = 5, HT = 6, KINDS = 7; // engineering: kind ids, in slot order
 
     private final Term[] original;
+    private final int cells;
     private final int[] slotOf;
     private final float[] values;
     private final int gatAt, recAt, hilAt, ghAt, hgAt, htAt;
@@ -61,6 +62,7 @@ public final class TermSet {
      */
     public TermSet(int cells, Term... terms) {
         original = terms.clone();
+        this.cells = cells;
         List<Linear> lin = new ArrayList<>();
         List<Gated> gat = new ArrayList<>();
         List<Rectified> rec = new ArrayList<>();
@@ -277,9 +279,10 @@ public final class TermSet {
     /**
      * Every term's sum at every cell of every member into {@code out[i * batch + b]}, term by term: for the
      * phase-A reductions, which run once per step over whole populations and so loop over terms outside and
-     * cells inside (long trip counts, per-term parameters read once). {@code out} is overwritten.
+     * cells inside (long trip counts, per-term parameters read once). {@code out} is overwritten. The cell count
+     * is the one the set was built with, so a per-cell coefficient array always matches it.
      */
-    public void fill(float[][] table, float[] out, int cells, int batch) {
+    public void fill(float[][] table, float[] out, int batch) {
         int n = cells * batch;
         java.util.Arrays.fill(out, 0, n, 0f);
         float[] cur = table[Source.CUR];

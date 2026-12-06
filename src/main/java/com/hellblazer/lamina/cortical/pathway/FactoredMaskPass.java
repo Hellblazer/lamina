@@ -87,7 +87,7 @@ public final class FactoredMaskPass implements MaskingPass {
      */
     @Override
     public void run(float[][] table, float[] tmp) {
-        set.fill(table, tmp, n, batch);
+        set.fill(table, tmp, batch);
         float[] u = this.u;
         Arrays.fill(u, 0f);
         float[] scratch = table[Source.SCRATCH];
