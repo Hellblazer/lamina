@@ -543,7 +543,7 @@ truth; this table is a pointer.
 | K3 parametric assembly (revision 3, sparse rows) | 094 | sparse rows; masking stays factored; no geometry in the kit (circuit level) | serves on revision 2; 095 relies on revision 3, view to be refreshed |
 | K4 synapse state (revision 2, value stride) | 094 | frozen-weight layout with a value stride | neutral; 095 view revision 2 |
 | K50 weighted sum from a sparse description (revision 3, ungated) | 095 | rows built from a description; no gated kind | 094 view on revision 3 pending |
-| K51 additive population form (flag e) | 095 | eqs 19 and 21 without (1 - x) | 094 view neutral, settled |
+| K51 additive population form (flag e) | 095 | eqs 19 and 21 without (1 - x) | 094 view serves (revision 2; 094 runs e = 0 on two STORE 2 populations), settled |
 | K52 inter-area edge list | 095 | withdrawn for RDR-095 (Projection suffices) | withdrawn; 094 may keep it as its own |
 | K53 front end outside the kit | 095 | reopened by the page-image check; superseded by K56 | 094 view neutral, settled (superseded) |
 | K55 equilibrium populations (revision 2) | 095 | layer 6 and layer 4 pyramids at equilibrium, both areas; fixed order and cycle refusal (A1); RateCheck skips them (A2) | 094 view accepts, with A1 and A2 adopted |
