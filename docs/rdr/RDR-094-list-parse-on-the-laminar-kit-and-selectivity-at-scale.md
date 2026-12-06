@@ -40,8 +40,8 @@ for the stored list: right item set (set selectivity) and right order (order sel
 `ListParseWorkingMemory`, `ListParseMaskingField` and `ListParseCircuit` (LIST PARSE, Grossberg & Pearson
 2008, eqs 1-8) are separate classes with their own integration loops. They compute the same shapes as the
 kit's layer 4 and layer 2/3 kernels, so the code exists twice (RDR-093, Consequences). Until LIST PARSE's
-population dynamics (eqs 2, 3 and 5) run on the kit, with the `ListParse*` tests that learning does not
-touch passing unchanged against it, the claim that one canonical laminar circuit serves both papers is
+population dynamics (eqs 2, 3 and 5) run on the kit, with the `ListParse*` tests that Phase 1 Step 2
+moves passing unchanged against it, the claim that one canonical laminar circuit serves both papers is
 untested in this code. The learning laws (eqs 6 and 8) and the tests that depend on them belong to the
 learning RDR (ART-q1c2.6, kit record K4).
 
@@ -73,7 +73,7 @@ list chunk.
 
 | Prior RDR | Relationship | What it means for this one |
 | --- | --- | --- |
-| dyad RDR-093 (laminar cortical module) | Origin | Built the kit this RDR extends and named the two questions taken here ("Motivation this RDR does not close"). It says both that replaced code is deleted in the same change and that legacy classes are "deleted when [their] callers move" (its Existing Infrastructure Audit); the legacy classes here keep callers until ART-q1c2.6 (Consequences). Its hot-loop contract (role kernels, no per-cell dispatch, two-phase Euler) is kept unchanged. |
+| dyad RDR-093 (laminar cortical module) | Origin | Built the kit this RDR extends and named the two questions taken here ("Motivation this RDR does not close"). It says replaced code is deleted in the same change (its line 155), and its audit leaves `ListParseWorkingMemory` and `ListParseMaskingField` "in place; the follow-on RDR folds them in". This RDR folds in their learning-free part and keeps the legacy classes until ART-q1c2.6, a departure from the same-change rule, with reason (Consequences). Its hot-loop contract (role kernels, no per-cell dispatch, two-phase Euler) is kept unchanged. |
 | dyad RDR-095 (LAMINART on the laminar kit, accepted) | Adjacent | The second circuit on the same kit, designed in parallel. Every kit change either needs is a T2 record (`dyad_rdr/kit-K<n>-*`) reviewed by the other; shared changes are built once, by whichever implementation reaches them first. Scope table below. |
 | ART RDR-084 (LIST PARSE consolidation) | Origin | Wrote `GatedItemWorkingMemory` and `MaskingField` (KG14 eqs 2-3, 6-10, 12) with E, F, L, H left at placeholder 1 and the feedforward sum read over a chunk's own items. Measure 5 replaces both choices for the selectivity field; the classes stay as oracles until ART-q1c2.6. |
 | ART RDR-031 (ODE fidelity) | Precedent | Solver tests drive the production class; the step matches the cited ODE term by term; each gate is quantitative. Adopted unchanged. |
@@ -219,8 +219,8 @@ Sources read:
     one weight vector. On the held-out sizes the chosen point gets 71 of 80 right and no feasible point
     does better than 71; the misses are a superset with one unpresented item, winning late, and grow with
     field size (4 of 20 at 3,609 chunks). The pre-declared rule (centroid of the largest connected
-    feasible region) chose E = 1, F = 10, H = 10^2.75 (562.341) and L = 10^1.25 (17.7828), grid values as the probe
-    ran them: the chosen point the design uses.
+    feasible region) chose E = 1, F = 10, H = 562.341 and L = 17.7828 (the log10 centroid of that region, as decimals
+    the probe ran): the chosen point the design uses.
 
 ### Critical Assumptions
 
@@ -318,7 +318,7 @@ option a).
 
 The signals are rectified (f([c]+), g([c]+)), as in the calibration. The constants are KG14's printed ones
 (A = .5, B = 3, D = 30, R = 1, ε = .01, λ = .1, μ = 3, f0 = .75, g0 = 1) and the chosen point of discovery
-13 for E, F, L and H, at the grid values the probe ran. The class javadoc carries a convention sheet that says which readings are not KG14's
+13 for E, F, L and H, as the decimals the probe ran (562.341 and 17.7828). The class javadoc carries a convention sheet that says which readings are not KG14's
 print: the feedforward reading, the calibrated gains, and the measured fact that the printed model does
 not reproduce Fig 6A (discovery 12).
 
@@ -329,7 +329,8 @@ fixture, so the Java run and the probe use identical weights.
 
 Readout (KG14 section 7.3): a protocol class presents a list per batch member and, after each step, records
 the first step at which any chunk exceeds 0.2 and the argmax chunk at that step (the probe takes the argmax
-at the exact crossing time, so the two can differ only when two chunks are within one step of each other); no crossing by t = 30 is
+at the exact crossing time, so the two can differ only when the leading chunk changes within the crossing
+step); no crossing by t = 30 is
 "no winner". Exact means the winner's item set equals the list's set and the order of its weights (largest
 first) equals the list's order, the same test as `calibrate.py`'s `trial`.
 
@@ -337,9 +338,9 @@ Time: the step is a power of two, so the pulse edges at multiples of .75 fall on
 is computed as n·dt in double. An item's pulse is the half-open interval [start, end): it drives every step
 whose start time lies in it, which integrates the probe's open interval exactly. The step is chosen in
 Phase 1 Step 3 by one rule: start at 2^-8 and halve until (a) every pick at 64 and 205 chunks is unchanged
-at the next halving and (b) a test-side bound on the chunk layer's self-derivative (the diagonal of the
-Jacobian of eq 6, computed per cell as `ListParseFigure13Test.selfRateStep` does for eq 5) times dt stays
-below 1.5 over every run. `RateCheck` is not the stability bound: it bounds how far one step moves an
+at the next halving and (b) a test-side bound on the magnitude of the chunk layer's self-derivative (the
+diagonal of the Jacobian of eq 6, computed per cell as `ListParseFigure13Test.selfRateStep` does for
+eq 5) times dt stays below 1.5 over every run at every size, the hold-out included. `RateCheck` is not the stability bound: it bounds how far one step moves an
 activity (|rate·dt|, on the gated rate under K5), and it is enabled in the slow tests' JVM through the
 surefire system property `lamina.cortical.rateCheck`. LIST PARSE keeps the legacy step and the legacy
 self-derivative bound, applied to the kit subject too.
@@ -366,7 +367,7 @@ e = 1.0f). The equivalence test is every cARTWORD gate unchanged.
 | Role kernels, reductions, masking pass | `cortical.layer`, `cortical.pathway`, `cortical.module` | Extend (K1, K5, K51) |
 | Circuit assembly and protocol | `cortical.cartword.CartwordCircuit`, `CartwordProtocol` | Reuse the pattern; new packages `cortical.listparse` and `cortical.kg14` |
 | Fidelity checking | `dynamics.fidelity.OdeFidelityChecker` | Reuse |
-| References for selection | `docs/masking-field/kg14-probe` | Reuse; add the r-vector fixture export |
+| References for selection | `docs/masking-field/kg14-probe` | Reuse; add the r-vector fixture export and the double-precision Euler mode (Phase 1 Step 3) |
 
 ### Decision Rationale
 
@@ -421,7 +422,7 @@ follow-on sweeps.
 
 - **Printed KG14 with the feedforward term dropped**: no feasible point in two grids (discovery 13).
 - **STORE 2 as a hand-written population outside the role kernels**: the code would exist twice again,
-  which is Gap 1's complaint; K5 and K51 cost one multiply each per cell.
+  which is Gap 1's complaint; K5 costs one load and one FMA per cell, K51 one multiply.
 - **Wait for the Kazerounian 2012 dissertation**: under indefinite embargo (discovery 12).
 
 ## Trade-offs
@@ -431,9 +432,10 @@ follow-on sweeps.
 - Positive: the claim that one kit serves two papers is tested on LIST PARSE, and a field that selects the
   exact list at 205 chunks exists on the kit, batched.
 - Positive: kit changes are bit-identical for existing circuits, so cARTWORD and LAMINART lose nothing.
-- Negative: the legacy `dynamics` classes stay until ART-q1c2.6, under RDR-093's rule that legacy classes
-  are deleted when their callers move. They are the oracle for the equivalence tests and carry the
-  learning-on tests. Their deletion is recorded on bead ART-q1c2.6.
+- Negative: the legacy `dynamics` classes stay until ART-q1c2.6, a departure from RDR-093's rule that
+  replaced code is deleted in the same change. They are the oracle for the equivalence tests and carry
+  the learning-on tests and the tests that stay legacy-only (Phase 1 Step 2). Their deletion is recorded
+  on bead ART-q1c2.6.
 - Negative: the selective field rests on four calibrated gains and one reading of an undefined term, not
   on KG14's print. It is a KG14-shaped field, and its documentation says so.
 - Negative: the design does not select reliably beyond 205 chunks (discovery 13). Larger fields wait on
@@ -465,8 +467,8 @@ follow-on sweeps.
 
 ### Prerequisites
 
-- [x] Critical Assumptions verified or assigned to a named gate (the two unverified ones are Phase 1
-  Steps 2 and 3)
+- [ ] All Critical Assumptions resolved: four of six are (one falsified, three verified); the remaining two are the gates of Phase 1
+  Steps 2 and 3, which run before Step 4
 - [x] K5 settled (kit-K5-view-095: neutral, with one condition carried into the Test Plan)
 - [ ] The r-vector fixture exported from `kg14-probe` for seeds 0-4 and fields over 4 to 9 items
 
@@ -480,20 +482,21 @@ every winner identical to the probe's (1025 of 1025 exact). In scope, Phase 1 St
 #### Step 1: Kit changes
 
 K1, K5 and K51 (unless RDR-095 has built it), each test first. Gate: every cARTWORD test and gate
-unchanged; JMH cost of K1 and K5 on `CartwordStepBenchmark` recorded.
+unchanged; JMH cost of K1, K5 and K51 on `CartwordStepBenchmark` recorded.
 
 #### Step 2: LIST PARSE on the kit
 
 `cortical.listparse`: description record, circuit, protocol. Gates: the A0 fidelity check of eqs 2, 3
 and 5 on the production class against a double-precision reference; the `ListParse*` tests split by one
-rule, applied in code: a test moves when learning is off or the legacy run leaves W and M bit-identical
-(checked by the test itself); the rest stay legacy-only. A moved test runs against a subject interface
-with one implementation per circuit, at batch size 1: `step(input, dt)` and the state accessors the tests
-read today (`x()`, `y()`, `c()`, `argmax()`) plus the structure accessors (`denominator(j)`,
-`overlap(j, k)`, `chunkSize(j)`); the kit implementation copies member 0 of each variable out of the slab
-into the arrays it returns, test code only. Tests that read `w()` or `m()`, and the `ListParseSerialRecall`
-and `ListParseMotorMemory` tests, which read the legacy working memory object, stay legacy-only. Moved
-tests keep their assertions. The kit's masking pass sums in a different order from the legacy loop, so a
+rule, applied in code. A test stays legacy-only if its assertions read W or M (through any accessor), if
+it writes state into the legacy arrays, if it constructs or reads `ListParseSerialRecall` or
+`ListParseMotorMemory` (they hold the legacy working memory object), or if it calls a method the kit
+subject does not provide. Every other test moves, provided a harness run of the same test on the legacy
+classes leaves W and M bit-identical; the harness checks that outside the test body. A moved test runs
+against a subject interface with one implementation per circuit, at batch size 1, whose methods are the
+legacy methods the moved tests call (the set is derived from the test sources in code and pinned by a
+test, not listed here); the kit implementation returns member 0 of each variable copied out of the slab,
+test code only. The classification is recorded in the test classes. Moved tests keep their assertions. The kit's masking pass sums in a different order from the legacy loop, so a
 moved test can fail on the kit by rounding alone (legacy passes and the two runs agree within the A0
 tolerance at every step); such a failure is reported, and its tolerance changes only by an RDR revision
 that records the measured difference.
@@ -502,20 +505,23 @@ that records the measured difference.
 
 `cortical.kg14`: description record (chunk enumeration, eq 8 weights from given r), circuit, protocol and
 readout. Gates: A0 fidelity of eqs 2, 3, 6 and 7; STORE 2 against `GatedItemWorkingMemory` step for step;
-the time-step rule; the Minimum Viable Validation; 64 chunks 320 of 320 exact (hard); the hold-out
-(fields over 6 to 9 items, prefixes, seeds 0-4, 80 trials): 71 of 80 right size, as the probe, and each
-pick compared to the probe's as (item set, order). Disposition of a pick that differs from the probe's, at
-any size: rerun that trial with the probe's equations integrated by explicit Euler in double precision at
-the kit's step and with the kit's readout (a mode added to `kg14.py`). If that run gives the kit's pick, the
-difference is the integration method, and the trial passes and is reported; if it gives the probe's pick,
-the difference is FP32 or a defect, and the gate fails until it is explained.
+the time-step rule; the Minimum Viable Validation and 64 chunks 320 of 320 exact, both hard: a pick that
+differs from the probe's there fails the gate until explained. The hold-out (fields over 6 to 9 items,
+prefixes, seeds 0-4, 80 trials): each pick compared to the probe's as (item set, order). A hold-out pick
+that differs is rerun with the probe's equations integrated by explicit Euler in double precision at the
+kit's step and with the kit's readout, a mode added to `kg14.py` in this step. If the rerun gives the kit's
+pick, the difference is the integration method: the trial passes and is reported. If it gives the probe's
+pick or a third chunk, the difference is FP32 or a defect, and the gate fails until it is explained. The
+right-size count is reported against the probe's 71 of 80, with every passed difference named.
 
 #### Step 4: Whole-step cost (ART-tvzs.15)
 
 A hand-fused scalar step of the selective field (both areas, same slab layout) and a JMH comparison with
 the role-kernel step at 205 and 3,609 chunks, B = 1 and B = 3. Recorded as ns per step and the ratio. Rule
-for what comes next: Step 4 also records the cost of one pass of the 80-trial hold-out at the measured
-step cost, which is the unit of `lamina-8jf`'s sweeps. `lamina-8jf`'s protocol declares how many passes
+for what comes next: Step 4 also measures the role-kernel step at the hold-out sizes (516, 1,099, 2,080
+and 3,609 chunks), B = 1 and B = 3, and records the cost of one pass of the 80-trial hold-out: each
+trial's steps from Step 3's chosen step and its crossing time (t = 30 for a trial with no winner) times
+that size's step cost. That pass cost is the unit of `lamina-8jf`'s sweeps. `lamina-8jf`'s protocol declares how many passes
 its sweep takes; if passes times that cost exceeds 8 hours on one `lab-m` grant, P2 (ART-q1c2.3) precedes
 it. The rule and the unit are recorded on the bead.
 
@@ -549,11 +555,13 @@ None.
 - **Scenario**: time-step rule — **Verify**: picks at 64 and 205 chunks unchanged at the next halving; the
   self-derivative bound times dt below 1.5 over every run.
 - **Scenario**: selective field at 64 and 205 chunks, all ordered lists, seeds 0-4 — **Verify**: every
-  winner exact, 320 of 320 and 1025 of 1025, and equal to the probe's or passed by the disposition rule.
-- **Scenario**: hold-out at 516 to 3,609 chunks — **Verify**: 71 of 80 right size; each pick equal to the
-  probe's as (item set, order) or passed by the disposition rule; misses logged as the known limit.
-- **Scenario**: whole-step JMH at 205 and 3,609 chunks, B = 1, 3 — **Verify**: numbers and the cost of one
-  hold-out pass recorded, and the P2 rule and its unit written on `lamina-8jf`.
+  winner exact, 320 of 320 and 1025 of 1025, and equal to the probe's.
+- **Scenario**: hold-out at 516 to 3,609 chunks — **Verify**: each pick equal to the probe's as (item set,
+  order) or passed by the Step 3 rerun rule; right-size count reported against the probe's 71 of 80;
+  misses logged as the known limit.
+- **Scenario**: whole-step JMH at 205 and 3,609 chunks against the hand-fused step, and the role-kernel
+  step at 516, 1,099, 2,080 and 3,609 chunks, B = 1, 3 — **Verify**: numbers and the cost of one hold-out
+  pass recorded, and the P2 rule and its unit written on `lamina-8jf`.
 
 ## Validation
 
@@ -572,8 +580,9 @@ and `lamina-8jf` (Phase 1 Step 4).
 
 ### Contradiction Check
 
-Gap 1 asked for every `ListParse*` test passing on the kit; this design moves only the tests learning does
-not touch, by K4. Gap 1's text is narrowed to say so. Gap 2 asked for selectivity from 205 to 3,609
+Gap 1 asked for every `ListParse*` test passing on the kit; this design moves only the tests Phase 1 Step 2
+classifies as movable (learning untouched, no state writes, no serial-recall or motor-memory objects), by
+K4. Gap 1's text is narrowed to say so. Gap 2 asked for selectivity from 205 to 3,609
 chunks; the design commits to 205, and discovery 13 records why. No other contradictions found between
 research findings, design principles, and proposed solution.
 
