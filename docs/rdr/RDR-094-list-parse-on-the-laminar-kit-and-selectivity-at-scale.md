@@ -361,6 +361,8 @@ construction are circuit code. The kit sees flat offsets only.
 
 #### LIST PARSE on the kit
 
+![LIST PARSE assembled from the laminar kit](../figures/listparse-circuit.svg)
+
 | Equation (LP08 Appendix A) | Kit form | Kit change |
 | --- | --- | --- |
 | Eq 2, layer 4 X: −.1X + (1−X)(I + e[Y]+) − F X Σ_{k≠i}(I_k + e[Y_k]+) | `Layer4`; drives `Linear(INPUT)`, `Rectified(e, Y, 0)`; `OffSurround(F, Total of the drives, same drives)`; `Shunt` decay .1, ceiling 1, floor 0 | none |
@@ -378,6 +380,8 @@ runs at the dt it sets today (the tests set values from 1 down to 5e-5/34; which
 Step 2 classification), which RDR-093's single module dt allows (K2, option a).
 
 #### The selective field on the kit
+
+![The KG14 selective field assembled from the laminar kit](../figures/kg14-selective-field.svg)
 
 | Equation (KG14) | Kit form | Kit change |
 | --- | --- | --- |
