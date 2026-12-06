@@ -360,7 +360,7 @@ the kit subject too.
 
 ```text
 // Illustrative — verify signatures during implementation
-record Hill(float[] cellCoef, Source source, Signal signal)   // K1; scalar constructor fills cellCoef
+record Hill(float[] cellCoef, Source source, Signal signal)   // K1; scalar constructor stores one entry, read at stride 0
 record RateGate(Source total, float bias, float slope)        // K5; RateGate.none(Source anyOwnCell)
 record Shunt(float decay, float ceiling, float floor, float timeScale, float e)   // K51
 ```
@@ -659,3 +659,4 @@ not copied here: they live in the T2 gate records, which keeps the design sectio
 - 2026-12-06: Gate round 1 — PASSED (0 Critical, 8 Significant, 0 ship-blocker(s)); blob `ffce996a7273`; critique `dyad_rdr/094-gate-critique-2026-12-06-r1`.
 - 2026-12-06: Gate round 2 — PASSED (0 Critical, 5 Significant, 0 ship-blocker(s)); blob `c68bd9211578`; critique `dyad_rdr/094-gate-critique-2026-12-06-r2`.
 - 2026-12-06: Text corrections from gate round 2 Significants 4 and 5 (ART-q1c2.1.1); no gate, constant or step changed: RDR-089 row and Gap 1 scope; discovery 7 tied to RDR-089's ruling; Investigation list and References name every research and measure record; CG87 assumption names K1, not K1-K4; time step per moved test; critique `dyad_rdr/094-gate-critique-2026-12-06-r2`, evidence `dyad_rdr/094-research-4`; reviewed by one substantive-critic pass, its one Significant (incomplete dt list) fixed.
+- 2026-12-06: K1 interface line amended to the reviewed S1 code (ART-q1c2.1.2, commits d0b7150, 05d5a02): the scalar Hill constructor stores a one-entry array that TermSet reads at stride 0, and TermSet refuses an array whose length is neither 1 nor the cell count; record `dyad_rdr/kit-K1-per-cell-signal-coefficient` revision 3.
