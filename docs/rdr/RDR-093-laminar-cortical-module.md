@@ -1,8 +1,9 @@
 ---
-title: "Laminar cortical module, proven on a faithful cARTWORD port"
+title: "Laminar cortical module, proven on a cARTWORD port (faithful at the printed readings, fitted at reading A)"
 id: RDR-093
 type: Architecture
-status: accepted
+status: closed
+closed_date: 2026-12-06
 priority: High
 author: Hal Hildebrand
 reviewed-by: self
@@ -11,7 +12,7 @@ accepted_date: 2026-12-05
 related_issues: [ART-tvzs]
 ---
 
-# RDR-093: Laminar cortical module, proven on a faithful cARTWORD port
+# RDR-093: Laminar cortical module, proven on a cARTWORD port (faithful at the printed readings, fitted at reading A)
 
 > Revise during planning; lock at implementation.
 > If wrong, abandon code and iterate RDR.
@@ -31,7 +32,10 @@ kernels with different connections, signal functions, gates and constants.
 
 This RDR is a proof point. It ports cARTWORD term by term from the printed equations onto module boundaries
 drawn from what the earlier ART-repo laminar code got right and wrong, and judges the port against
-cARTWORD's figures. It does not test cross-paper reuse; that is the follow-on RDR's job (below).
+cARTWORD's figures. "Faithful" applies to the port at the printed readings only: there it reproduces the
+figures' structure and misses quantities. The production default, reading A, departs from print at three
+places and is a fit to the figures (Gap 1). It does not test cross-paper reuse; that is the follow-on RDR's job
+(below).
 
 ### Enumerated gaps to close
 
@@ -51,11 +55,26 @@ suppress chunks for its parts. dyad has two masking-field ports, and neither rep
   amplitude is 25-35% low and one primed chunk goes negative (`docs/masking-field/listparse-2008-port.md`).
 
 cARTWORD prints every constant (T2 `ART_seminar/cartword-2011-constants-page-check`). It is the first paper
-whose figures a faithful port can be held to. Closing this gap means a structural match to Figs 3-7 (the
-structural gates); quantitative misses are recorded as findings (OR-17). Research 6-8 traced the misses to three
-readings; under reading A every digitized quantity is gated and passes (Reading A as built). Reading A fits the
-time unit and the input amplitude to those figures, so that agreement is a fit, not a prediction (Where the
-quantitative misses come from).
+whose figures a port from the printed equations can be held to. Closing this gap means a structural match to
+Figs 3-7 (the structural gates) under the deterministic one-fifth-per-feature equivalent of the paper's noise
+(OR-5); quantitative misses are recorded as findings (OR-17).
+
+What was shown, in three parts. At the printed readings the port is term by term from the page and reproduces
+the structure of the figures, and 34 of the 60 `expected.tsv` rows pass. Research 6-8 traced the misses to
+three places where the digitized runs and the printed text differ: the input amplitude (OR-2: 0.05 fitted, where
+the axes plot 0.1), the self term of eq 17 (OR-8: the prose form, where the equation prints another) and what
+depletes Z^L (OR-18: a thresholded drive the paper does not state). The production default, reading A, takes
+all three and matches all 163 digitized quantities (Reading A as built). Those readings were selected on the
+same figures, so the agreement is a fit, not a prediction; only OR-2 has a held-out check (the noise-only items
+of Figs 6 and 7), and that check does not separate the other two readings (Where the quantitative misses come
+from).
+
+One miss stays open. The paper's headline claim is restoration of a masked item from subsequent context, in
+noise drawn at random each step. Under that protocol, at reading A, Fig 6 restores the word on 11 of 20 seeds and
+Fig 7 on 8 of 20; 19 seeds pick the same word in both figures, so the noise draw decides and the final item does
+not; item 3 is perceived in Fig 7 on 12 of 20 seeds although only noise drives it (Phase 4 as built, Reading A as
+built). The gates for Figs 6 and 7 close only under the deterministic equivalent, which the paper calls
+equivalent in the mean; the random-noise result is not reproduced.
 
 #### Gap 2: The laminar loop is missing
 
@@ -173,7 +192,7 @@ loop with an explicit resonance gate, and the page-image check found every const
 | Dependency | Source Searched? | Key Findings |
 | --- | --- | --- |
 | `OdeFidelityChecker` (dyad test) | Yes | Relative tolerance 1e-3, absolute 1e-6 below 1e-3. Its sampling mandate: each sample needs at least two active, differing, coupled slots. Treats a step as first-order Euler. Reused unchanged. |
-| `ListParseMaskingField` | Yes | Fixed denominators, simultaneous Euler, a self-rate check (max rate·dt < 1.5). Its masking kernel is the pattern for eq 17; its self-inclusion default is the opposite of what cARTWORD needs (OR-7). |
+| `ListParseMaskingField` | Yes | Fixed denominators, simultaneous Euler, a rate check (max |rate·dt| < 1.5). Its masking kernel is the pattern for eq 17; its self-inclusion default is the opposite of what cARTWORD needs (OR-7). |
 | `HabituativeTransmitter` | Yes | Clamps Z to [0, 1] and allocates `new float[n]` per step. Not usable. |
 | `ListParseWorkingMemory` | Yes | Same shunting form as cARTWORD eq 15. |
 
@@ -307,7 +326,8 @@ printed constants and weights; activities 0 and gates 1 at t = 0; amplitude 0.1;
    Fig 7) overtakes singleton 1 at 87 ms in Fig 3, 144 in Fig 5 and 141 in Figs 6 and 7, and stays the
    largest to 600 ms (`dyad_rdr/093-research-5`); G
    open at 43 ms, a primacy gradient, the Fig 5 silence gap with Y_2 = X_2 = 0 exactly, restoration of item
-   2 (Fig 6) and item 4 (Fig 7) after the final item arrives, and exact Fig 6/Fig 7 mirror symmetry.
+   2 (Fig 6) and item 4 (Fig 7) after the final item arrives, and exact Fig 6/Fig 7 mirror symmetry, all under the
+   deterministic one-fifth noise (finding 6 gives the random-noise result).
 3. **Quantitatively the first and last percepts miss.** Item 1 starts early in every run (−24 ms in Fig 3,
    −41 in Fig 5, −52 in Fig 6), and the last percept of Figs 5 and 6 is late or weak. Chunk 6 in Fig 3
    has the wrong shape: the paper's peaks early (0.72 at 105 ms), the probe's is 0.549 at 105 and peaks at
@@ -317,7 +337,8 @@ printed constants and weights; activities 0 and gates 1 at t = 0; amplitude 0.1;
    early item-1 percept, among others (initial state, input onset, the paper's unstated method).
 5. **Three readings are immaterial** (under 5 ms or 0.005 on every quantity): f2(C Z) against f2(C)·Z in
    eq 17; driving Z^L with C^L against [C^L]+; the eq 14 superscript typo.
-6. **With per-step random noise, the restored word depends on the draw.** Fig 7 restores "1-4-5" in 2 of 6
+6. **With per-step random noise, the restored word depends on the draw** (an open miss against the paper's
+   restoration claim, Gap 1). Fig 7 restores "1-4-5" in 2 of 6
    seeds and Fig 6 is correct in 3 of 4. A likely mechanism, not tested: the chunk weight on the middle item
    (0.1) is twice that on the final item (0.05), so a lead from the noise outweighs the final item.
 
@@ -351,8 +372,12 @@ give (`input_drive.py`; output in `rootcause/input_drive.out`). The amplitude is
 the time unit, and the time unit itself spans 9.5 to 10.75 ms by trace. Whether the factor of 2 sits in the
 plotting or in the simulation code cannot be told from the paper. Under A this accounts for OR-16.
 
-The eq 17 self term (OR-8; text-supported). Eq 17 prints |J| f2(C_J Z_J); the prose under it on p. 455 writes
-|J| f2(C_J) Z_J. The paper disagrees with itself, and the digitized data favour the prose form. The inversion
+The eq 17 self term (OR-8; text-supported). Checked against the page images of the published PDF on 2026-12-06:
+eq 17 on p. 454 prints the self term as |J| f2(C_J^(L) Z_j^(L)), and the prose on p. 455 writes
+|J| f2(C_J^(L)) Z_j^(L) twice, in the description after eq 17 and in the paragraph that introduces eq 19. The paper
+disagrees with itself, and the digitized data favour the prose form. (The 2026-12-05 page check in T2
+`ART_seminar/cartword-2011-constants-page-check` wrote f2(C_J) Z_J for the equation; that misread the
+equation's self term, and `docs/cartword/transcription.md` section 1 was right.) The inversion
 (below) fits the prose form better: chi2/n 0.42 for the prose form at the printed constants with Z^L depleted
 by [C − 0.2]+, against 0.87 for the printed form's best zero-parameter law. That is a preference, not an
 exclusion. The printed form also reaches 58 to 60 of 60 rows when two or three constants are tuned (eps for Z^L 2.6 to 7 times the printed value, plus a
@@ -411,12 +436,15 @@ Random noise, one feature per step at full amplitude, seeds 1-20, gives two sets
 With numpy draws (`noise_seeds.py`, output in `rootcause/noise_seeds.out`) A restores 8 of 20 in Fig 6 and 11
 in Fig 7, the printed reading 9 and 11, the f2 pair 0 and 2. With the Java draws of `CartwordFigs567Test` A
 restores 11 and 8 and the printed reading 12 and 8. The counts agree in kind, not seed for seed, and A restores
-no better than the printed reading either way. Every reading perceives one whole word on every seed.
+no better than the printed reading either way. Every reading perceives one whole word on every seed. This is an
+open miss against the paper's restoration claim, not a gate (Gap 1).
 
 No source states cARTWORD's gate law, input or step: the literature checklist (T1 tags zl-hunt,lit2) covered
 Magnuson 2015, the 2016 reply, Grossberg 2013 and the 2021 book, ARTWORD, ARTPHONE, LIST PARSE and K&G 2014;
-the dissertation (OpenBU 2144/31574; ProQuest 3500429) is restricted. Reading A is the production default
-(decided 2026-12-06); the printed readings stay selectable as run parameters.
+the dissertation (OpenBU 2144/31574; ProQuest 3500429) is restricted and will not be pursued. OR-18 is
+recorded as inferred, with reading E (Z^L depleted by f2([C]+) at mu 7.14) as the documented alternative that the
+published figures cannot separate from A. Reading A is the production default (decided 2026-12-06); the printed
+readings stay selectable as run parameters.
 
 ### Open readings the text leaves to the implementer
 
@@ -436,8 +464,9 @@ selects: OR-1 to OR-8 and OR-18. The rest are fixed interpretations written in t
 - **OR-6 Negative chunk signals in eq 17.** g and f2 are even functions; rectified (selected on Fig 3).
 - **OR-7 Masking sum in eq 17.** Excludes K = J (selected on Figs 3 and 6).
 - **OR-8 Form of eq 17's self term.** f2([C]+) Z, as the prose on p. 455 writes it (default, reading A).
-  Text-supported: the prose writes this form, the equation prints the other, and the data favour the prose form
-  (research 8). Eq 17 prints f2(C Z), which stays selectable. Not immaterial.
+  Text-supported: the prose writes this form twice (after eq 17 and in the paragraph introducing eq 19), the
+  equation on p. 454 prints the other, as the page images show (checked 2026-12-06), and the data favour the
+  prose form (research 8). Eq 17 prints f2(C Z), which stays selectable. Not immaterial.
 - **OR-9, OR-10 Unprinted sums.** Eq 17's bottom-up term is Σ_i; eq 13's top-down term is Σ_J f2([C^L_J − γ_L]+) M_Ji.
 - **OR-11 Negative gate drive.** Chunks reach −0.75, where λs + μs² is positive again. Use the printed C.
   Immaterial.
@@ -474,17 +503,21 @@ selects: OR-1 to OR-8 and OR-18. The rest are fixed interpretations written in t
 
 ### Critical Assumptions
 
-- [x] With OR-1, OR-6 and OR-7, the printed equations reach Fig 3's structural targets. — **Status**:
+- [x] With OR-1, OR-6 and OR-7, the printed equations reach Fig 3's structural targets (at the printed readings;
+  reading A is a fit). — **Status**:
   Verified on the figure the readings were selected on, so not an independent test — **Method**: Spike
   (double-precision probe)
-- [ ] The probe's transcription of constants and equations matches the page images. — **Status**:
-  Unverified (one reader) — **Method**: Independent transcription in Phase 0
-- [ ] FP32 Java matches the double probe on event times and peaks within the Phase 2 bounds. — **Status**:
-  Unverified — **Method**: Spike in Phase 2
-- [ ] Zero activities and unit gates at t = 0 are the paper's initial state. — **Status**: Unverified (text
-  silent) — **Method**: Docs Only; recorded as OR-3
-- [ ] One role kernel per layer serves both cARTWORD populations of that role with no mode flag. —
-  **Status**: Unverified — **Method**: Acceptance test in Phase 1
+- [x] The probe's transcription of constants and equations matches the page images. — **Status**:
+  Verified (independent transcription in Phase 0, eq 10 reconciled; eqs 14, 17 and 19 re-checked against the
+  page images 2026-12-06, including eq 17's self term on p. 454 against the prose on p. 455) — **Method**: Independent transcription in Phase 0 (`docs/cartword/transcription.md`)
+- [x] FP32 Java matches the double probe on event times and peaks within the Phase 2 bounds. — **Status**:
+  Verified (Phases 2-4; at reading A, values within 5.0e-4 and events within 0.014 ms) — **Method**: Spike in
+  Phase 2, `CartwordProbeTest`
+- [waived: the text is silent; kept as reading OR-3, consistent with every reproduced figure] Zero activities
+  and unit gates at t = 0 are the paper's initial state. — **Method**: Docs Only; recorded as OR-3
+- [x] One role kernel per layer serves both cARTWORD populations of that role with no mode flag. —
+  **Status**: Verified — **Method**: Acceptance test in Phase 1
+  (`CorticalStructureTest.oneRoleKernelPerLayerServesBothAreas`, `roleKernelsBranchOnNothing`)
 
 ## Proposed Solution
 
@@ -503,9 +536,11 @@ cites file and line for each failure; this RDR cites its failure numbers, not it
 history and dyad is the home, so the survey's "resolve the ART and dyad copies first" step does not apply.
 The dyad copies of ART classes (`ShuntingCompetition`, `HabituativeTransmitter`, `CompetitiveQueuing`,
 `GatedItemWorkingMemory`) are legacy, left untouched, and deleted when their callers move. Nothing below
-exists for a paper not yet ported, with one exception: the batch axis of the state layout, which v1 builds
+exists for a paper not yet ported, with two exceptions. The batch axis of the state layout, which v1 builds
 because the follow-on's sizes need it and adding it later would change every kernel signature (Performance
-design).
+design). And P1's factored masking sum, which is in the circuit although cARTWORD's seven chunks do not need it,
+for the follow-on's 205 to 3,609 chunks (Performance design, "The masking sum, factored"); the dense form stays as
+`DenseMasking`, the reference.
 
 | Unit | What it owns | Why this boundary |
 | --- | --- | --- |
@@ -602,9 +637,13 @@ item area's terms.
 The self-rate of a population is |∂(dx_i/dt)/∂x_i|: for a shunting cell, A + P_i + Q_i times its time
 scale. At the printed constants it reaches about 12 per unit (F) and 14 (C^L); gates reach ε + λ + μ ≈ 3.1.
 Explicit Euler is stable for rate·dt < 2, and dt 0.0025 gives about 0.035 (0.07 at the original 0.005). f1 is nearly a step (half-saturation
-0.01), so the Y-to-F coupling is steep (up to about 195 per unit), and a self-rate check does not see cross
-terms. Two guards, as in `ListParseMaskingField`: a self-rate check asserting max rate·dt < 1.5 (computed in
-the cell loop behind a `static final` flag, so the JVM's just-in-time compiler removes it in production), and a dt-halving test on
+0.01), so the Y-to-F coupling is steep (up to about 195 per unit), and a check on the self-rate alone does not
+see cross terms. Two guards, in the manner of `ListParseMaskingField`. The first, as built, is `RateCheck`: it
+checks the Euler increment of each cell's whole derivative, |rate·dt| <= 1.5, not A + P + Q, and throws past
+that (an increment above 1.5 has moved an activity out of [−1, 1]). It runs in the cell loops of Layer6, Layer4
+and Layer23 behind a `static final` flag read from `lamina.cortical.rateCheck`, which the pom sets for surefire
+and which is off in production, so the JVM's just-in-time compiler removes it; `RateCheckTest` and
+`CartwordStepTest.anUnstableStepTripsTheRateGuard` cover the throw path. The second is a dt-halving test on
 every gate quantity.
 
 G and H switch discontinuously, and Euler places each switch to within one step (0.05 ms at dt 0.005; 0.025 ms at dt 0.0025). A pointwise
@@ -648,7 +687,7 @@ now so that SIMD and GPU later change kernel bodies, not module interfaces.
   at the end of a step (no copy), because each area reads the other's `cur`. `OdeFidelityChecker` treats a
   step as first-order Euler, so it checks (next − cur)/dt directly.
 - **Scratch.** Reductions write a small preallocated scratch array per module, one set per batch member: G, three off-surround
-  totals, td_i (5), b_J (7), m_J (7). Nothing is allocated after construction (the JFR check, Test Plan).
+  totals, td_i (5), b_J (7), m_J (7). Nothing is allocated after construction (the allocation check, Test Plan).
 - **Read and write sets.** Each state value is written exactly once per step. Gate updates fuse into the
   phase-B loop that holds the gate's driving signal s in a register: the loop that reads the gated pathway,
   or, when only a phase-A reduction reads it (Z^XL, read by b_J), the loop of the source population (X),
@@ -751,9 +790,10 @@ The GPU case is the batch: a sweep of 205 to 3,609 such networks, millions of va
   for the compiler and surefire (Maven's test runner).
 - **P3:** GPU batch through gpu-support; the pom gains gpu-support and `--enable-native-access=ALL-UNNAMED`.
 
-Each of P1-P3 is its own bead, triggered by the follow-on's sizes. Each lands only with an equivalence test
+Each of P1-P3 is its own bead. P2 and P3 are triggered by the follow-on's sizes; P1 was built in v1 (the second exception in Module boundaries). Each lands only with an equivalence test
 against the scalar path and a JMH number showing the gain, and none may change a fidelity gate or a figure
-gate's tolerance. The scalar path stays as the oracle. Since the 2026-12-05 decision (Hot-loop contract) the
+gate's tolerance. P1 landed with two of its three pre-declared targets missed (below). Decided 2026-12-06: the
+misses are accepted as recorded; P2 owns further speed (ART-q1c2.3). The scalar path stays as the oracle. Since the 2026-12-05 decision (Hot-loop contract) the
 speed bar belongs here: each of P1-P3 states, before it starts, a target ratio against a hand-fused scalar
 step at the follow-on's sizes and batch, not only a gain over the role-kernel path.
 
@@ -784,14 +824,19 @@ term the circuit uses, at B = 1 and B = 3.
    sum is exact in float: each m_J equals the double-precision sum within 2 x 2^-24 relative at all three
    sizes. A 0.1% error injected into the self term fails it at every size.
 2. Met. The cARTWORD tests pass unchanged with the factored pass in the circuit.
-3. Partly met. Over dense, the factored pass is 15.6x faster at 205 chunks (Hill term 14.7x; B = 3: 15.3x
+3. Partly met: two of the three pre-declared targets were missed (20x at 205 chunks, measured about 14x to 16x;
+   1.2x of hand-fused, measured 1.28x to 1.39x), and the 200x target at 3,609 chunks was met. Over dense, the
+   factored pass is 15.6x faster at 205 chunks (Hill term 14.7x; B = 3: 15.3x
    and 14.0x), short of 20x, and 288x faster at 3,609 (Hill 268x; B = 3: 252x and 237x), above 200x. The
-   20x target was set above what the operation count allows: about 2,000 operations against 42,000 is 21x,
-   and the hand-fused loop itself measures 21x. Against the hand-fused loop the pass is 1.28x to 1.39x across
-   the eight configurations, short of 1.2x. On an Apple M-series laptop the same comparison measured 1.03x
+   20x target was set above what the operation count allows, which is an explanation of the miss and not a new
+   bar: about 2,000 operations against 42,000 is 21x, and the hand-fused loop itself measures 21x. Against the
+   hand-fused loop the pass is 1.28x to 1.39x across the eight configurations, short of 1.2x. On an Apple M-series laptop the same comparison measured 1.03x
    to 1.08x (Linear, B = 1, 3 x 1 s, a preliminary A/B), so the gap is specific to the x86-64 compile. Keeping
    the u_i accumulators in `tmp` cost 1.3x on the laptop (their stores may alias the term values); the pass
    now owns that buffer.
+
+   Decided 2026-12-06: the misses are accepted as recorded; P2 owns further speed (ART-q1c2.3). The targets above
+   stay as stated before implementation, and the factored pass stays in the circuit.
 
    The bottom-up `SumPass`, measured alongside, runs at 0.84x to 0.98x of a hand-fused membership loop at
    both sizes and batches, so it needs no P1 work. The cARTWORD step with the factored pass costs 4.0x the
@@ -812,9 +857,11 @@ term the circuit uses, at B = 1 and B = 3.
 ### Decision Rationale
 
 cARTWORD is the one paper read that closes the laminar loop and prints every constant, and its printed
-equations reproduce the structure of its figures under three readings selected on those figures. A proof
-point on one faithful port gives the boundaries a model known to work; ART RDR-014 designed the boundaries
-first and had nothing to check them against.
+equations reproduce the structure of its figures under three readings (OR-1, OR-6, OR-7) selected on those
+figures. Reading A, the production default, then matches every digitized quantity as a fit. A proof point on
+one port from the printed equations gives the boundaries a model that works on the figures' structure; ART
+RDR-014 designed the boundaries first and had nothing to check them against. The port does not reproduce the
+paper's random-noise restoration (Gap 1).
 
 ## Alternatives Considered
 
@@ -857,6 +904,9 @@ patterns, not code.
   until then.
 - Negative: the readings, reading A's three included, are selected on the figures they are judged by; only the
   noise-item curves are held out, and they test the amplitude alone (hold-out accounting, Reading A as built).
+- Negative: restoration under the paper's random noise is not reproduced. At reading A Fig 6 restores the word on
+  11 of 20 seeds and Fig 7 on 8 of 20, and the noise draw decides which word wins. The Figs 6 and 7 gates close
+  under the deterministic one-fifth equivalent only (OR-5).
 - Negative: the role-kernel step costs about 4x the hand-fused step at cARTWORD's size (Phase 2 step 3;
   4.0x at B = 1 and 3.8x at B = 3 after P1).
   At the follow-on's sizes the factor is unmeasured, and it multiplies sweep and learning time until P1-P3
@@ -875,16 +925,17 @@ patterns, not code.
   phantom item once a chunk containing it is active. Sources: an FMA or blend returning a tiny nonzero, flush-to-zero differing
   between paths, GPU fast-math, a writer touching an unpresented item. **Mitigation**: the never-driven
   invariant in the scalar, SIMD and GPU suites.
-- **Risk**: stiff gates and discontinuous switches. **Mitigation**: the self-rate check, dt-halving, and
+- **Risk**: stiff gates and discontinuous switches. **Mitigation**: the rate check, dt-halving, and
   event-based comparison.
-- **Risk**: noise draws decide restoration. **Mitigation**: gates use the stated deterministic equivalent;
-  random noise is a recorded experiment.
+- **Risk**: noise draws decide restoration. **Outcome**: they do (11 of 20 and 8 of 20 at reading A). The gates
+  use the stated deterministic equivalent, so they pass; random noise is a recorded experiment, and its result
+  is an open miss against the paper's claim.
 - **Risk**: one transcription feeds both the probe and the Java references. **Mitigation**: the Phase 0
   independent transcription.
 
 ### Failure Modes
 
-- **Visible**: a gate or characterization test fails with the measured value; a self-rate assertion trips;
+- **Visible**: a gate or characterization test fails with the measured value; the rate check throws;
   `OdeFidelityChecker` names the disagreeing equation component. Diagnosis: run the committed probe with the
   same reading flags and compare event by event.
 - **Silent**: a never-driven item leaves exactly zero and the Fig 5 gap disappears (the invariant test); the
@@ -895,7 +946,7 @@ patterns, not code.
 ### Prerequisites
 
 - [x] The ART survey is in T2, and the Module boundaries section is written from it.
-- [ ] Phase 0 complete before any production code.
+- [x] Phase 0 complete before any production code (80e7b5e precedes the first production commit, f04ca99).
 
 ### Minimum Viable Validation
 
@@ -940,7 +991,7 @@ Exit: the four artifacts committed; every disagreement resolved.
    field of the two cARTWORD params records carries an equation and page citation or one of the two
    exemptions below, and that no numeric
    literal other than 0 and 1 (shunting ceilings and floors, H's strict > 0, [w]+) and loop bounds sits in a
-   main class. Engineering values the paper does not print (dt, the self-rate bound 1.5) are params fields
+   main class. Engineering values the paper does not print (dt, the rate-check bound 1.5) are params fields
    marked as engineering, with the reason in place of a citation. Protocol and reading values are params
    fields citing their OR number and source: the time unit (OR-1, the Phase 0 fit), the input amplitude
    (OR-2, the research 7 per-pulse fit; the figure axes read 0.1), input onsets, durations and run length in
@@ -966,7 +1017,8 @@ Exit: the four artifacts committed; every disagreement resolved.
    round differently (about 2e-4 on F_1 near 155 ms); the gap closes again, so those are held to 1e-3 at
    every ms and 1e-5 at 600 ms. Phase 2's event-based measures replace this. The batch test compares
    every state value at every step of 600 ms. Allocation is measured with the thread's allocated-bytes counter over 1e4
-   steps after warm-up (0 bytes), not JFR.
+   steps after warm-up (0 bytes), not JFR; the measured steps now run the Fig 3, 5 and 6 inputs at B = 3 (see
+   the Test Plan).
    JMH baseline (chas, lab-s, 1 fork, 5 x 1 s, ns per step): oracle 429 ± 223 (B = 1) and 1,001 ± 81
    (B = 3); role kernels 1,779 ± 492 and 4,388 ± 1,534, about 4.1x and 4.4x. Phase 2 step 3's 1.2x bar is
    not met yet; Phase 2 closes it or takes fallback (a). (Superseded by the Phase 2 step 3 note: neither;
@@ -996,7 +1048,8 @@ Exit: the four artifacts committed; every disagreement resolved.
      takes fallback (a), with the JMH evidence, and drives the benchmark with a figure protocol rather
      than constant input.
    - The rate check guards the Euler increment |rate dt| <= 1.5 (the `ListParseMaskingField` precedent),
-     not A + P + Q; it is on in every surefire run. Its throw path has no test yet.
+     not A + P + Q; it is on in every surefire run. Its throw path was untested at Phase 1; `RateCheckTest` and
+     `CartwordStepTest.anUnstableStepTripsTheRateGuard` now cover it (2026-12-06).
 
 Expectation: every component passes the checker at relative error 1e-3; a deliberately wrong term (Σ
 including k = i in eq 15; unrectified f2 in eq 17) is caught. A correct-by-inspection kernel that fails
@@ -1024,7 +1077,8 @@ As built (ART-tvzs.11):
   both cut and closed loop.
   The probe's `topdown` parameter and `export.py`'s `write_trace` were added after the Phase 0 freeze, in
   f04ca99; they are additive, and the closed-loop traces are unchanged since 80e7b5e.
-- Step 2. Against the probe no exclusion was needed: every state value is held to 1e-3 at every ms, events
+- Step 2. At the printed readings and dt 0.005 (reading A's bounds are in the 2026-12-06 amendment above).
+  Against the probe no exclusion was needed: every state value is held to 1e-3 at every ms, events
   included, with event times within 0.5 ms and peaks within 1e-3. All eight runs pass; the worst value
   difference is 1.2e-4 (F2 at 211 ms, Fig 6 closed loop) and event times agree within 0.002 ms (both
   measured in the Phase 2 review). Events are percept on and off (C^I crossing 0.5), F crossing 0.6, G
@@ -1236,7 +1290,9 @@ one-fifth noise.
   the same seed picks the same word in both figures: the draw during the noise segment decides, not the final
   item. In Fig 7 that means item 3 is perceived in 12 of 20 seeds although only noise ever drives it. The probe
   saw the same direction on fewer seeds (Fig 7 2 of 6, Fig 6 3 of 4). The test pins the whole-word, same-seed
-  and item-3 claims as well as the counts.
+  and item-3 claims as well as the counts. The paper's own noise protocol is random, so this is an open miss
+  against its restoration claim, outside the deterministic-equivalent gates (Gap 1; Reading A as built has the
+  counts at reading A).
 
 
 ### Reading A as built (2026-12-06)
@@ -1276,7 +1332,8 @@ The test is `CartwordFig3Test.g4GateOpensEarlyAndStaysOpen`.
 
 Results at A:
 
-- Gates: all 60 `expected.tsv` rows pass at ±10 ms and ±0.02 (58 at two sigma of reading); the overtake gates
+- Gates: all 60 `expected.tsv` rows pass at ±10 ms and ±0.02 (58 at two sigma of reading; the two that fail there are G6.q and G7.q, the final item's offset in Figs 6 and 7,
+  +2.7 and +2.0 ms against two-sigma tolerances of 1.5 and 1.7 ms); the overtake gates
   are off by +0.3, +0.4, +1.3 and −0.6 ms (G3.2, G5.3, G6.1, G7.1). The ungated record is now gated: 103 rows,
   all pass. The 60 rows include Fig 4's G step (G4.q), so 60 + 103 = 163 digitized quantities are asserted and
   pass. The 163 is a fit statistic: about 122 of them were scored while A was selected. The time-unit fit at A
@@ -1295,7 +1352,10 @@ Results at A:
   perceived), so the test's same-chunk assertion became a count of 19, and the Fig 6 count moved from 12 at the
   printed readings to 11; every seed perceives one whole word. The numpy draws of `noise_seeds.py` give 8 and 11
   for A; the two generators differ, so the counts agree in kind only. A restores no better than the printed
-  reading.
+  reading. The paper's protocol is random noise, so this is an open miss against its restoration claim: the
+  word is restored on roughly 40-55% of seeds, the same seed picks the same word in both figures (19 of 20), and
+  the draw, not the final item, decides. The Figs 6 and 7 gates pass under the deterministic one-fifth
+  equivalent only.
 - Reading tests: OR-1, OR-6 and OR-7 flips keep their printed-reading records and add flips from A (OR-6 or OR-7
   flipped from A perceives nothing; OR-1 at A ends every percept by 129 ms).
 - JMH re-run with the seventh term kind, `HillTimesGate` (2026-12-06; chas, `lab-s`, the Phase 2 settings, a
@@ -1309,12 +1369,17 @@ Results at A:
 
 - **Fidelity, role kernels, oracle and probe, figures, readings**: as specified in Phases 1-4.
 - **Never-driven invariant**: every item that receives no input in a run (items 4 and 5 in Fig 3, item 2
-  in Fig 5) has F, E, C^I, Y and X == 0.0f (compared with `==`, so −0.0f passes) at every step, and its
-  H(Y_i) is 0. Named `neverDrivenItemStaysExactlyZero`, run in the scalar suite now and in the SIMD (every
+  in Fig 5) has F, E, C^I, Y and X == 0.0f (compared with `==`, so −0.0f passes) at every step. Y_i == 0.0f is
+  H(Y_i) = 0 under the strict test; the test asserts the state values and does not read H separately. It is
+  `CartwordFidelityTest.neverDrivenItemsStayExactlyZero`, run in the scalar suite now and in the SIMD (every
   width) and GPU (every lane) equivalence suites when they exist.
-- **Stability**: dt against dt/2 by the three measures, within a tenth of each gate tolerance; max self
-  rate·dt < 1.5.
-- **Allocation**: a JFR check over 1e5 steps reports 0 bytes from the step path.
+- **Stability**: dt against dt/2 by the three measures, within a tenth of each gate tolerance; no cell's
+  |rate·dt| above 1.5 (`RateCheck`, with its throw path tested).
+- **Allocation**: the thread's allocated-bytes counter over 1e4 steps (250 ms of the Fig 3, 5 and 6 protocols at
+  B = 3, input copied from a prebuilt table) reports 0 bytes from the step path
+  (`CartwordStepTest.stepDoesNotAllocate`). Warm-up runs fresh circuits through the same input first, and the
+  test asserts that the gate is open and chunk 6 live at the end, so the measure is not taken at the all-zero
+  state where the gates stay closed. Built as a counter in place of JFR.
 - **Batch**: B = 3 with distinct members against three B = 1 runs, bit-identical (Phase 1 step 7).
 - **Readings**: each excluded reading flipped alone reproduces its recorded failure (Phase 3).
 
@@ -1322,11 +1387,14 @@ Results at A:
 
 ### Testing Strategy
 
-Done means all of the following. Each can fail.
+Done means all of the following. Items 1-3 and 5-7 can fail against a fixed bar. Item 4 at reading A is a fit
+check and cannot fail against a prediction. Items 3 and 4 hold under the deterministic one-fifth noise
+equivalent (OR-5); restoration under random noise is an open miss (Scope Verification).
 
 1. Every fidelity check passes.
 2. FP32 production matches the committed probe and the oracle within the Phase 2 bounds.
-3. Every structural gate passes: G3.1, G3.2, G4, G5.1, G5.2, G5.3, G6.1, G7.1, G67.
+3. Every structural gate passes: G3.1, G3.2, G4, G5.1, G5.2, G5.3, G6.1, G7.1, G67 (Figs 6 and 7 under the
+   deterministic noise equivalent).
 4. Every quantitative gate passes at the default reading A: the 60 `expected.tsv` rows, and 103 further
    digitized quantities. `expected.tsv` was regenerated at A when A was adopted (2026-12-06), so this item no
    longer compares production with a prediction written beforehand: it is a fit check, and the predicted-verdict
@@ -1360,8 +1428,8 @@ equivalence test (Performance design).
   direction wins.
 - The survey's `GatedItemWorkingMemory` template for eq 15 contradicts eq 15's shape; not used.
 - LIST PARSE's self-inclusion contradicts cARTWORD's; each is a per-paper parameter.
-- The paper's text describes f2(C)·Z where eq 17 prints f2(C Z); the data choose the prose form, which is the
-  default (OR-8, research 8).
+- The paper's prose (p. 455, twice) describes f2(C)·Z where eq 17 on p. 454 prints f2(C Z), as the page images
+  confirm (2026-12-06); the data choose the prose form, which is the default (OR-8, research 8).
 - The paper's noise-equivalence claim holds in the mean but not draw by draw (probe finding 6); gates use the
   stated equivalent.
 - Within the paper, Fig 3's percept timing and its early feature trace imply different time units at
@@ -1387,7 +1455,10 @@ Phase 2, the role kernels in Phase 1. The initial state cannot be checked agains
 ### Scope Verification
 
 Done closes Gap 1 structurally (the structural gates; quantitative misses were findings at the printed readings
-and pass at reading A, a fitted and inferred reading), Gap 2 by the
+and pass at reading A, a fitted and inferred reading), with the Figs 6 and 7 closure scoped to the
+deterministic one-fifth noise equivalent. It does not close the paper's random-noise restoration, which stays
+an open miss: at reading A Fig 6 restores the word on 11 of 20 seeds and Fig 7 on 8 of 20, and the noise draw
+decides (Reading A as built). Gap 2 is closed by the
 fidelity checks and figure gates, Gap 3 within one paper by the role-kernel acceptance test, and Gap 4 for
 new dyad code only by the provenance test and the one-owner scan (Done item 7); ART stays frozen.
 Cross-paper reuse, selectivity and learning belong to the follow-on RDR. The Minimum Viable Validation is in Phases 3 and 4.
@@ -1485,4 +1556,13 @@ and the batched layout, because adding the batch axis later would change every k
   the oracle event bound 0.05 ms (one step became two), expected.tsv regenerated at A, and G4 read on the interpolated
   crossing (49.39 ms) because the 1 ms sample lands on 50 ms. Stale printed-reading sections are marked as
   superseded.
+- 2026-12-06: framing and evidence corrected after critique. The title and the faithful-port language now say
+  faithful at the printed readings and fitted at reading A (the OR-2 amplitude, OR-8 self term and OR-18 Z^L
+  drive depart from print, and were selected on the figures they are scored by). The random-noise result is
+  stated as an open miss (Fig 6 restores on 11 of 20 seeds, Fig 7 on 8 of 20; the draw decides), and the Figs
+  6 and 7 closure is scoped to the deterministic one-fifth equivalent. Eq 17's self term was checked against the
+  page images of the published PDF: p. 454 prints f2(C Z); the prose on p. 455 writes f2(C) Z twice. P1's two
+  missed targets are recorded and, decided the same day, accepted as recorded (P2 owns further speed). The rate check was aligned with what was built and its
+  throw path tested (`RateCheckTest`); the allocation test now runs the Fig 3, 5 and 6 inputs; the never-driven
+  claim about H(Y_i) was dropped; the two rows failing at two sigma are named.
 

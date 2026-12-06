@@ -154,11 +154,15 @@ unrectified as printed (probe follows the print); initial state, method, step, a
 stated (OR-1 to OR-4). Chunk identity (6 = "1-2-3", 7 = "1-4-5") is read from the captions in both.
 
 Later check (2026-12-06, RDR-093 research 8): section 2's table listed γ_L under eqs 6, 13 and 17, but neither
-eq 17 nor eq 19 prints γ_L; it appears in eqs 6 and 13 only. The table row is corrected to eqs 6 and 13 (its
-note, section 1's transcription of eq 17 and the 2026-12-05 page check in T2 agree; the page images are not in
-this repository, so the correction rests on those three). The prose under eq 17 (p. 455) writes the self
-term as |J| f2(C_J) Z_j, against the equation's f2(C_J Z_j); OR-8 records both. Ambiguity 2 above names eqs 14 and
-19 among the equations that use [.]^+; section 1 transcribes their drives as raw C^I and C^L (brackets only around
-the squared term), and RDR-093 follows section 1. Checked against the page images of the BU copy (pp. 454-455,
-rendered from the published PDF): eq 14 prints λC^I + μ[C^I]² and eq 19 prints λC^L + μ[C^L]², with square
-brackets as grouping and no + superscript. Section 1 is right; ambiguity 2 is wrong for eqs 14 and 19.
+eq 17 nor eq 19 prints γ_L; it appears in eqs 6 and 13 only. The table row is corrected to eqs 6 and 13, which
+agrees with section 1's transcription of eq 17 and the 2026-12-05 page check in T2. Eq 17's self term was then
+checked against the page images of the published PDF (pp. 454-455). The equation on p. 454 prints the self term
+as |J| f2(C_J^(L) Z_j^(L)), as section 1 transcribes it. The prose on p. 455 writes |J| f2(C_J^(L)) Z_j^(L) twice,
+in the description after eq 17 and in the paragraph that introduces eq 19. So the paper disagrees with itself;
+OR-8 records both forms. The 2026-12-05 T2 page check
+(`ART_seminar/cartword-2011-constants-page-check`) wrote f2(C_J) Z_J for the equation, and that misread the
+equation's self term; section 1 was right. Ambiguity 2 above names eqs 14 and 19 among the equations that use
+[.]^+; section 1 transcribes their drives as raw C^I and C^L (brackets only around the squared term), and RDR-093
+follows section 1. Checked against the same page images (pp. 454-455, rendered from the published PDF): eq 14
+prints λC^I + μ[C^I]² and eq 19 prints λC^L + μ[C^L]², with square brackets as grouping and no + superscript.
+Section 1 is right; ambiguity 2 is wrong for eqs 14 and 19. The page images are not in this repository.

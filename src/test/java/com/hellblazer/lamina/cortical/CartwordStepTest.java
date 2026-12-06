@@ -9,6 +9,7 @@ import java.lang.management.ManagementFactory;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /** RDR-093 Phase 1: role-kernel step against the hand-fused oracle, batch independence, no allocation. */
@@ -64,15 +65,54 @@ class CartwordStepTest {
         }
     }
 
+    /** Production steps with the rate guard on: a step far past the stable dt trips it (RateCheck, all three layers). */
+    @Test
+    void anUnstableStepTripsTheRateGuard() {
+        CartwordCircuit c = new CartwordCircuit(1);
+        CartwordProtocol p = CartwordProtocol.fig3();
+        float bigDt = 1f; // 400x the production step; F's self-rate of about 12 per unit gives an increment near 12
+        assertThrows(IllegalStateException.class, () -> {
+            for (long s = 0; s < 2_000; s++) {
+                p.write(s * bigDt * p.msPerUnit(), c.input(), 0, 1);
+                c.step(bigDt);
+            }
+        });
+    }
+
+    /**
+     * The measured steps run the Fig 3, 5 and 6 protocols (B = 3), so the gate G opens, chunks, gates and
+     * masking are all live and the step is measured where it does work, not at the all-zero state. Warm-up
+     * runs fresh circuits through the same inputs first, so JIT compilation is outside the measure; input is
+     * copied from a table built beforehand, so the protocol's own list iteration is not counted either.
+     */
     @Test
     void stepDoesNotAllocate() {
         var mx = (com.sun.management.ThreadMXBean) ManagementFactory.getThreadMXBean();
-        CartwordCircuit c = new CartwordCircuit(3);
-        for (int s = 0; s < 20_000; s++) c.step(CartwordProtocol.DT); // warm up past JIT tiering
+        CartwordProtocol[] protos = {CartwordProtocol.fig3(), CartwordProtocol.fig5(), CartwordProtocol.fig6()};
+        int spm = protos[0].stepsPerMs(), ms = 250, steps = ms * spm; // 10,000 steps at dt 0.0025 and 10 ms per unit
+        float[][] rows = new float[ms][5 * protos.length];
+        for (int t = 0; t < ms; t++) {
+            for (int b = 0; b < protos.length; b++) protos[b].write(t, rows[t], b, protos.length);
+        }
+        for (int pass = 0; pass < 4; pass++) drive(new CartwordCircuit(protos.length), rows, spm, steps);
+        CartwordCircuit c = new CartwordCircuit(protos.length);
         long tid = Thread.currentThread().threadId();
         long before = mx.getThreadAllocatedBytes(tid);
-        for (int s = 0; s < 10_000; s++) c.step(CartwordProtocol.DT);
+        drive(c, rows, spm, steps);
         long bytes = mx.getThreadAllocatedBytes(tid) - before;
-        assertEquals(0L, bytes, "bytes allocated by 10,000 steps");
+        assertEquals(0L, bytes, "bytes allocated by " + steps + " steps of Fig 3, 5 and 6 input");
+        // not vacuous: at 250 ms the gate is open in the driven runs, with chunk 6 (index 5) above gamma_L = 0.2
+        for (int b = 0; b < 3; b++) {
+            assertTrue(c.upperAt(CartwordCircuit.CL + 5, b) > 0.2f, "chunk 6 live in member " + b);
+            assertTrue(c.upperAt(CartwordCircuit.Y, b) > 0f, "Y_1 driven in member " + b);
+        }
+    }
+
+    private static void drive(CartwordCircuit c, float[][] rows, int spm, int steps) {
+        float[] in = c.input();
+        for (int s = 0; s < steps; s++) {
+            System.arraycopy(rows[s / spm], 0, in, 0, in.length);
+            c.step(CartwordProtocol.DT);
+        }
     }
 }
