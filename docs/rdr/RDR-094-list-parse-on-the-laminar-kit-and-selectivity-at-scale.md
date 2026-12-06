@@ -438,7 +438,7 @@ follow-on sweeps.
 ### Prerequisites
 
 - [ ] All Critical Assumptions verified
-- [ ] K5 settled (095's view recorded)
+- [x] K5 settled (kit-K5-view-095: neutral, with one condition carried into the Test Plan)
 - [ ] The r-vector fixture exported from `kg14-probe` for seeds 0-4 and fields over 4 to 9 items
 
 ### Minimum Viable Validation
@@ -488,6 +488,9 @@ None.
 - **Scenario**: cARTWORD run after each kit change — **Verify**: every existing gate passes unchanged.
 - **Scenario**: K1 scalar constructor, K5 `RateGate.none`, K51 e = 1 — **Verify**: step output
   bit-identical to the pre-change kernel on a recorded cARTWORD trajectory.
+- **Scenario**: a role kernel built with a rate gate other than `RateGate.none` where RDR-095's
+  equilibrium solves (K55, K57) would run — **Verify**: refused at construction, or the solve applies the
+  same factor; a test pins that no LAMINART population carries a gate (condition of kit-K5-view-095).
 - **Scenario**: LP08 eqs 2, 3, 5 on the kit — **Verify**: A0 fidelity against a double reference, term by
   term, production class.
 - **Scenario**: moved `ListParse*` tests on the kit subject — **Verify**: same assertions pass; the
