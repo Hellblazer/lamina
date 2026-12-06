@@ -310,13 +310,20 @@ public final class TermSet {
         for (int t = 0; t < hilGamma.length; t++) {
             float[] src = table[hilBuf[t]];
             float[] cell = hilCell[t];
-            int o = hilOff[t], e = hilN[t], stride = hilStride[t];
+            int o = hilOff[t], e = hilN[t];
             float gamma = hilGamma[t], lo = hilLo[t], h2 = hilH2[t];
-            for (int i = 0; i < cells; i++) {
-                float c = cell[i * stride];
-                for (int b = 0; b < batch; b++) {
-                    int k = i * batch + b;
+            if (hilStride[t] == 0) { // one shared coefficient: one flat loop over cells x batch, as before K1
+                float c = cell[0];
+                for (int k = 0; k < n; k++) {
                     out[k] += Kernels.hill(Kernels.rectified(src[o + k], gamma, lo), e, h2) * c;
+                }
+            } else {
+                for (int i = 0; i < cells; i++) {
+                    float c = cell[i];
+                    for (int b = 0; b < batch; b++) {
+                        int k = i * batch + b;
+                        out[k] += Kernels.hill(Kernels.rectified(src[o + k], gamma, lo), e, h2) * c;
+                    }
                 }
             }
         }
