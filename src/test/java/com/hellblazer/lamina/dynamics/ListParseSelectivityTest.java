@@ -175,7 +175,7 @@ class ListParseSelectivityTest {
         final Map<List<Integer>, double[]> stats = new ConcurrentHashMap<>();
         private float[] baseW, baseM;
         private int[][] members;
-        final ListParseMaskingField.Params params = ListParseMaskingField.Params.published();
+        ListParseMaskingField.Params params = ListParseMaskingField.Params.published();
         final Map<List<Integer>, Read[]> reads = new ConcurrentHashMap<>();
         final DoubleAccumulator maxRateDt = new DoubleAccumulator(Math::max, 0);
         long millis;
@@ -184,7 +184,13 @@ class ListParseSelectivityTest {
 
         /** The same configuration, not yet run, at step {@code step}. */
         Experiment again(String newName, float step) {
-            return new Experiment(newName, nItems, chunks, initialW, initialM, feedback).withDt(step);
+            return new Experiment(newName, nItems, chunks, initialW, initialM, feedback).withParams(params).withDt(step);
+        }
+
+        /** Masking-field constants other than the published ones (set before {@link #run}). */
+        Experiment withParams(ListParseMaskingField.Params p) {
+            this.params = p;
+            return this;
         }
 
         /** Run at step {@code dt} (a time unit is then {@code round(1/dt)} steps). */

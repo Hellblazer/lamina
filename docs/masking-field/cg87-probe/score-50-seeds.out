@@ -1,0 +1,39 @@
+== cg86-printed f0=1 g0=.16  max residual 1.8e-11
+  3: winner set right 50/50, choice (only the winner active) 50/50, winner x 0.087-0.087
+  4a: winner set right 50/50, choice (only the winner active) 50/50, winner x 0.087-0.087
+  4b: winner set right 50/50, choice (only the winner active) 50/50, winner x 0.087-0.087
+  4c: winner set right 0/50, choice (only the winner active) 0/50, winner x 0.062-0.064
+  4d: winner set right 0/50, choice (only the winner active) 0/50, winner x 0.062-0.065
+  5a: winner set right 0/50, choice (only the winner active) 0/50, winner x 0.043-0.045
+  5b: winner set right 0/50, choice (only the winner active) 0/50, winner x 0.044-0.046
+  5c: winner set right 0/50, choice (only the winner active) 0/50, winner x 0.043-0.046
+  order: 4c/4d different {0,1} nodes 0/50; 5a/5b/5c three different {0,1,2} nodes 0/50
+  6a (printed .130 / .067 / .017): mean row max/min 1: 0.066/-0.099  2: 0.019/-0.094  3: 0.000/-0.089
+  6d (printed -): mean row max/min 1: 0.049/-0.091  2: 0.028/-0.085  3: 0.009/-0.079
+  7d (printed row III .184): mean row max/min 1: 0.033/-0.085  2: 0.020/-0.077  3: 0.014/-0.038
+== cg87-printed f0=1 g0=16  max residual 1.4e-11
+  3: winner set right 47/50, choice (only the winner active) 0/50, winner x 0.339-0.535
+  4a: winner set right 44/50, choice (only the winner active) 0/50, winner x 0.341-0.533
+  4b: winner set right 46/50, choice (only the winner active) 0/50, winner x 0.339-0.534
+  4c: winner set right 5/50, choice (only the winner active) 0/50, winner x 0.350-0.573
+  4d: winner set right 5/50, choice (only the winner active) 0/50, winner x 0.338-0.574
+  5a: winner set right 50/50, choice (only the winner active) 0/50, winner x 0.465-0.600
+  5b: winner set right 50/50, choice (only the winner active) 0/50, winner x 0.465-0.600
+  5c: winner set right 50/50, choice (only the winner active) 0/50, winner x 0.465-0.600
+  order: 4c/4d different {0,1} nodes 1/50; 5a/5b/5c three different {0,1,2} nodes 32/50
+  6a (printed .130 / .067 / .017): mean row max/min 1: 0.225/-0.083  2: 0.136/-0.081  3: 0.086/-0.079
+  6d (printed -): mean row max/min 1: 0.174/-0.077  2: 0.142/-0.073  3: 0.099/-0.071
+  7d (printed row III .184): mean row max/min 1: 0.127/-0.071  2: 0.113/-0.067  3: 0.107/-0.021
+== figure f0=.16 g0=1  max residual 7.3e-12
+  3: winner set right 50/50, choice (only the winner active) 50/50, winner x 0.234-0.234
+  4a: winner set right 50/50, choice (only the winner active) 50/50, winner x 0.234-0.234
+  4b: winner set right 50/50, choice (only the winner active) 50/50, winner x 0.234-0.234
+  4c: winner set right 50/50, choice (only the winner active) 50/50, winner x 0.366-0.368
+  4d: winner set right 50/50, choice (only the winner active) 50/50, winner x 0.366-0.368
+  5a: winner set right 43/50, choice (only the winner active) 50/50, winner x 0.339-0.358
+  5b: winner set right 41/50, choice (only the winner active) 50/50, winner x 0.339-0.358
+  5c: winner set right 42/50, choice (only the winner active) 50/50, winner x 0.339-0.358
+  order: 4c/4d different {0,1} nodes 50/50; 5a/5b/5c three different {0,1,2} nodes 19/50
+  6a (printed .130 / .067 / .017): mean row max/min 1: 0.129/-0.096  2: 0.059/-0.092  3: 0.014/-0.088
+  6d (printed -): mean row max/min 1: 0.071/-0.089  2: 0.190/-0.082  3: 0.001/-0.076
+  7d (printed row III .184): mean row max/min 1: 0.004/-0.090  2: -0.020/-0.083  3: 0.184/-0.067
