@@ -2,12 +2,12 @@
 title: "LAMINART on the laminar kit: a second paper, two areas, and the kit changes it forces"
 id: RDR-095
 type: Architecture
-status: draft
+status: accepted
 priority: high
 author: Hal Hildebrand
 reviewed-by: self
 created: 2026-12-06
-accepted_date:
+accepted_date: 2026-12-06
 related_issues: [ART-q1c2.2, ART-q1c2, ART-q1c2.1]
 ---
 
