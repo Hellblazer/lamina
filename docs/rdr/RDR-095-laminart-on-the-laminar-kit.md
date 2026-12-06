@@ -60,7 +60,7 @@ pyramids as a Layer23 instance, with no change to Layer4 (K54 withdrawn).
 
 The kit indexes cells by one number. LAMINART's cells are indexed by (row, column, orientation), and the bipole
 kernel depends on relative position and orientation. The two areas and their connections are already expressible
-(Projection and AreaPair, which CartwordCircuit uses). So Gap 2 is the lattice index only.
+(Projection and AreaPair, which CartwordCircuit uses). So Gap 2 is the lattice index only, closed by Phase 1 Step 5.
 
 #### Gap 3: The kit's shunt has one form, and two printed equations need another
 
@@ -399,15 +399,25 @@ production class against eq 17 term by term, at a fixed input.
 Build the LGN (eqs 4 to 7, integrated) and the oriented cells (eqs 8 to 12). Test: the integrated LGN step against the
 printed ODE (fidelity); the oriented cells against the printed formula at a fixed input.
 
+#### Step 5: Lattice index (no kit change)
+
+Map (row, column, orientation) to the flat cell offset that every population's Rows and Source reads use, with one
+layout shared by area 1 and area 2. This is a parameter record in the LAMINART module, not a kit change: K3 (owned by
+RDR-094) is the kit's layout, and this step is the 095 use of it. Test: on a 3 by 3 lattice with two orientations, the
+index gives the offsets of a hand-enumerated table, and a two-area pair built on it asserts that both areas share it.
+
 ### Phase 2: One area, expression test
 
 Build V1 (layers 6, 4, 2/3 with the interneurons) on the kit at the reduced lattice. Test: production step against
 the FP64 copy within the Phase 0 bound. Mutation tests: flip eq 17's drive sign, drop the (1 - y) factor, and check
-that each test fails. Gap 4's first claim is closed here, or the failure is recorded as a kit defect.
+that each test fails. Gap 4's first claim is closed here for area 1 (eqs 1 to 17 and 19 to 21), or the failure is
+recorded as a kit defect.
 
 ### Phase 3: Two areas, figure gates
 
-Add V2 with the existing Projection terms. Run gate G1 and G3 on the calibration figures (1b, 3), where the kernel
+Add V2 with the existing Projection terms. Test: production area 2 (eqs 22 and 23, with the V21 and V12 terms)
+against an FP64 copy within the Phase 0 bound, and a mutation test that drops eq 23's V12 term and must fail. Then run
+gate G1 and G3 on the calibration figures (1b, 3), where the kernel
 scale R1 is set. Then run G4 and G5 on the held-out figures (4c, 5c) with the readings frozen. The stiffness check is
 repeated at the calibrated readings.
 
@@ -456,7 +466,7 @@ scope for this RDR and are listed as open. The layer 6 to 4 reading (Gap 5) is n
 ### Closure of Gap 4
 
 Gap 4's first claim (the kit expresses every printed equation of LAMINART, term by term) is closed by the Phase 2
-expression test. Its second claim (the production circuit reproduces the figures) is reported as evidence: the held-out
+expression test for area 1 and by the Phase 3 area 2 test for eqs 22 and 23 and the inter-area terms. Its second claim (the production circuit reproduces the figures) is reported as evidence: the held-out
 results, with the readings in force. A held-out miss is a finding, and it does not by itself reopen the kit claim.
 A miss traced to a kit defect (a failed mutation or equivalence test) does reopen it.
 
