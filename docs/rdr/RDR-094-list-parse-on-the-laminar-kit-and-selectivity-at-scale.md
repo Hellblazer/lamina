@@ -39,7 +39,8 @@ for the stored list: right item set (set selectivity) and right order (order sel
 
 `ListParseWorkingMemory`, `ListParseMaskingField` and `ListParseCircuit` (LIST PARSE, Grossberg & Pearson
 2008, eqs 1-8) are separate classes with their own integration loops. They compute the same shapes as the
-kit's layer 4 and layer 2/3 kernels, so the code exists twice (RDR-093, Consequences). Until LIST PARSE's
+kit's layer 4 and layer 2/3 kernels, so the code exists twice in this repository (RDR-093, Consequences).
+ART's RDR-089 generative-loop kernel is a third LIST PARSE implementation, outside this tree. Until LIST PARSE's
 population dynamics (eqs 2, 3 and 5) run on the kit, with the `ListParse*` tests that Phase 1 Step 2
 moves passing unchanged against it, the claim that one canonical laminar circuit serves both papers is
 untested in this code. The learning laws (eqs 6 and 8) and the tests that depend on them belong to the
@@ -76,6 +77,7 @@ list chunk.
 | dyad RDR-093 (laminar cortical module) | Origin | Built the kit this RDR extends and named the two questions taken here ("Motivation this RDR does not close"). It says replaced code is deleted in the same change (its line 155), and its audit leaves `ListParseWorkingMemory` and `ListParseMaskingField` "in place; the follow-on RDR folds them in". This RDR folds in their learning-free part and keeps the legacy classes until ART-q1c2.6, a departure from the same-change rule, with reason (Consequences). Its hot-loop contract (role kernels, no per-cell dispatch, two-phase Euler) is kept unchanged. |
 | dyad RDR-095 (LAMINART on the laminar kit, accepted) | Adjacent | The second circuit on the same kit, designed in parallel. Every kit change either needs is a T2 record (`dyad_rdr/kit-K<n>-*`) reviewed by the other; shared changes are built once, by whichever implementation reaches them first. Scope table below. |
 | ART RDR-084 (LIST PARSE consolidation) | Origin | Wrote `GatedItemWorkingMemory` and `MaskingField` (KG14 eqs 2-3, 6-10, 12) with E, F, L, H left at placeholder 1 and the feedforward sum read over a chunk's own items. Measure 5 replaces both choices for the selectivity field; the classes stay as oracles until ART-q1c2.6. |
+| ART RDR-089 (generative-loop kernel, accepted) | Adjacent | A third LIST PARSE implementation, in ART. Its chair ruling (its line 334) keeps conserved-site chunk input from X in `KERNEL`, replacing LP08's 20/(10+J) (its lines 263-264, 283, 330-331), pending its Step 3 paired run (its lines 339-340). Measure 1 (discovery 7) tests the same family of normalization at LP08's magnitudes, at uniform W; this RDR ports LP08's printed 20/(10+J) and does not adopt RDR-089's kernel. |
 | ART RDR-031 (ODE fidelity) | Precedent | Solver tests drive the production class; the step matches the cited ODE term by term; each gate is quantitative. Adopted unchanged. |
 
 | Concern | RDR-094 | RDR-095 |
@@ -116,8 +118,11 @@ study (bead `lamina-8jf`), was made on 2026-12-06.
 Three research rounds read the masking-field literature from its origin to its latest descendant, and the
 claims that bear on the design were checked against page images of the published PDFs. T2 records, project
 `dyad_rdr`: `094-research-3a-masking-field-origins`, `094-research-3b-masking-field-descendants`,
-`094-research-3c-page-verification`, `094-research-3-synthesis`. One measurement ran beside them:
-`094-measure-1-normalization-probe` (`ListParseNormalizationProbeTest`).
+`094-research-3c-page-verification`, `094-research-3d-cg87-sigmoid-constants`, `094-research-3-synthesis`.
+Measurements ran beside them: `094-measure-1-normalization-probe` (`ListParseNormalizationProbeTest`),
+`094-measure-2-cg87-full-field-probe`, `094-measure-3-cg87-205-spike`, `094-measure-4-kg14-base-check`,
+`094-measure-5-kg14-calibration-protocol`, `094-measure-5-kg14-calibration-primary` and
+`094-measure-5-kg14-calibration-result`.
 
 Sources read:
 
@@ -164,7 +169,9 @@ Sources read:
    20/(10+J) by g/|J| at two gains turns superset stealing into subset stealing: set-correct is 100% at one
    item and 0 at two to four in every field. The published coefficient on the 205-chunk field P5 gives 0, 0,
    20/60 and 120/120 set-correct at one to four items, with superset misses and order at or below chance.
-   The probe's prediction (set-correct rises above 0) was falsified.
+   The probe's prediction (set-correct rises above 0) was falsified. Measure 1 tests the same family of
+   normalization that ART RDR-089's chair ruling keeps for its kernel pending its Step 3 paired run
+   (conserved-site input from X in place of 20/(10+J), its lines 330-340); the two coincide at uniform W.
 
 8. CG87's printed sigmoid constants are misprints (Verified, research 3d and measure 2). CG87 prints f0 = 1,
    g0 = 16 and CG86, reporting the same simulations, prints f0 = 1, g0 = 0.16; neither reproduces either
@@ -227,7 +234,8 @@ Sources read:
 - [x] CG87's exact selection holds at 205 chunks over 5 items and at lists of 4 items, beyond the 1-3 item
   sets its figures show — **Status**: Falsified (discovery 10) — **Method**: Spike (measure 3,
   `docs/masking-field/cg87-probe/cg87_205.py`)
-- [x] The CG87 field runs on the kit's Layer23 kernel with the K1-K4 changes and no new term kind —
+- [x] The CG87 field runs on the kit's Layer23 kernel with K1 (or one Layer23 per chunk size) and no new
+  term kind; K3 and K4 are not built —
   **Status**: Verified, with one layout condition (discovery 11) — **Method**: Source Search (term-by-term
   map of eq A25 onto `Layer23`, `Term`, `WeightedSum`, `FactoredMasking`, `Kernels.shuntRate`)
 - [x] The ∩ reading of eq A25's numerator is what CG87 simulated — **Status**: Verified — **Method**:
@@ -299,8 +307,9 @@ description fields, so each is data and no role kernel branches on it. `ListPars
 `ListParseSerialRecall` and `CompetitiveQueuing` are outside the port: they read the working memory's
 state and can read the kit module's slab the same way when the legacy classes go.
 
-The time step is the legacy class's documented value (5e-5), which RDR-093's single module dt allows (K2,
-option a).
+The default time step is the legacy masking field's documented value (5e-5). Each moved `ListParse*` test
+runs at the dt it sets today (the tests set values from 1 down to 5e-5/34; which tests move is fixed by the
+Step 2 classification), which RDR-093's single module dt allows (K2, option a).
 
 #### The selective field on the kit
 
@@ -343,8 +352,9 @@ diagonal of the Jacobian of eq 6, computed per cell as `ListParseFigure13Test.se
 eq 5) times dt stays below 1.5 over every run at every size, the hold-out included. `RateCheck` is not the stability bound: it bounds how far one step moves an
 activity (|rate·dt|, where under K5 the rate is the one the step applies, g_b times the shunting rate over
 the time scale, as kit record K5 revision 3 states), and it is enabled in the slow tests' JVM through the
-surefire system property `lamina.cortical.rateCheck`. LIST PARSE keeps the legacy step and the legacy
-self-derivative bound, applied to the kit subject too.
+surefire system property `lamina.cortical.rateCheck`. Each moved `ListParse*` test keeps its own dt,
+and the legacy self-derivative bound (max rate·dt < 1.5, `ListParseFigure13Test.selfRateStep`) applies to
+the kit subject too.
 
 #### Kit changes (interfaces)
 
@@ -633,7 +643,9 @@ Right-sized for two circuit ports and a measurement; the equation tables carry t
 - Grossberg & Pearson 2008, Psychological Review 115:677-732, Appendix A (eqs 1-8).
 - Kazerounian & Grossberg 2014, Frontiers in Psychology 5:1053, eqs 1-10, section 7.1.
 - Kazerounian 2012, PhD dissertation, Boston University (embargoed; not read).
-- T2 `dyad_rdr`: `094-research-*`, `094-measure-1` to `094-measure-5-*`, `kit-K1` to `kit-K5`, `kit-K51`,
+- T2 `dyad_rdr`: `094-research-*` (among them 1, 2, 3, 3a, 3b, 3c, 3d, 3-synthesis and 4), `094-measure-1-normalization-probe`,
+  `094-measure-2-cg87-full-field-probe`, `094-measure-3-cg87-205-spike`, `094-measure-4-kg14-base-check`,
+  `094-measure-5-kg14-calibration-protocol`, `-primary` and `-result`, `kit-K1` to `kit-K5`, `kit-K51`,
   `kit-codesign-094-095`.
 - Probes: `docs/masking-field/cg87-probe/`, `docs/masking-field/kg14-probe/`.
 - Source reviewed: `src/main/java/com/hellblazer/lamina/cortical/**`, `src/main/java/com/hellblazer/lamina/dynamics/**`.
@@ -646,3 +658,4 @@ not copied here: they live in the T2 gate records, which keeps the design sectio
 
 - 2026-12-06: Gate round 1 — PASSED (0 Critical, 8 Significant, 0 ship-blocker(s)); blob `ffce996a7273`; critique `dyad_rdr/094-gate-critique-2026-12-06-r1`.
 - 2026-12-06: Gate round 2 — PASSED (0 Critical, 5 Significant, 0 ship-blocker(s)); blob `c68bd9211578`; critique `dyad_rdr/094-gate-critique-2026-12-06-r2`.
+- 2026-12-06: Text corrections from gate round 2 Significants 4 and 5 (ART-q1c2.1.1); no gate, constant or step changed: RDR-089 row and Gap 1 scope; discovery 7 tied to RDR-089's ruling; Investigation list and References name every research and measure record; CG87 assumption names K1, not K1-K4; time step per moved test; critique `dyad_rdr/094-gate-critique-2026-12-06-r2`, evidence `dyad_rdr/094-research-4`; reviewed by one substantive-critic pass, its one Significant (incomplete dt list) fixed.
