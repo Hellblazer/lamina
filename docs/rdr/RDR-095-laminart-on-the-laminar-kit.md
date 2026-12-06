@@ -386,7 +386,7 @@ parameter set. Diagnosis: the gate report lists readings, sigmas and the measure
 
 ### Minimum Viable Validation
 
-The expression test of Phase 2: the production LAMINART V1 area reproduces the FP64 copy of eqs 1 to 21 (eqs 15 and 18 as the closed forms of eqs 14 and 17)
+The expression test of Phase 2: the production LAMINART V1 area reproduces the FP64 copy of eqs 1 to 21 (eq 13 is the rectifier F; eqs 15 and 18 are the closed forms of eqs 14 and 17)
 within the Phase 0 bound, at the printed readings, on a reduced lattice, and every mutation test fails. This test is
 pass or fail and closes the first claim of Gap 4 for area 1 only; Phases 1 and 3 close the rest (Closure of Gap 4). The figure gates are reported separately (Validation).
 
@@ -438,7 +438,7 @@ Projection term read from area 2 at a cell of area 1 lands on the cell with the 
 
 #### Step 5: Front end in the loop (K56)
 
-Build the LGN (eqs 1 to 7; A and B read layer 6 x) and the oriented cells (eqs 8 to 12). Test: the integrated LGN step
+Build the LGN (eqs 4 to 7; A and B read layer 6 x) and the oriented cells (eqs 8 to 12). Test: the integrated LGN step
 against the printed ODE (fidelity) with A nonzero; the oriented cells against the printed formula at a fixed input; one
 closed-loop step against a hand-run of the same order.
 
@@ -456,8 +456,8 @@ fixed points. (4) Construction refuses an equilibrium cycle. (5) RateCheck does 
 
 Build V1 (layers 6, 4, 2/3 with the interneurons) on the kit at the reduced lattice. Test: production step against
 the FP64 copy within the Phase 0 bound. Mutation tests: flip eq 17's drive sign, drop the (1 - y) factor, and check
-that each test fails. This test is one of the Gap 4 first-claim tests for area 1, with the equations listed in Closure of Gap 4 (eq 14's V21 term
-set to zero because no area 2 exists yet), or the failure is recorded as a kit defect.
+that each test fails. This test closes the Gap 4 first-claim tests for area 1, over eqs 1 to 21 as listed in Closure of Gap 4 (eq 14's V21 term
+set to zero because no area 2 exists yet). A failure is recorded as a kit defect.
 
 ### Phase 3: Two areas, figure gates
 
@@ -515,9 +515,9 @@ scope for this RDR and are listed as open. The layer 6 to 4 reading (Gap 5) is n
 ### Closure of Gap 4
 
 Gap 4's first claim (the kit expresses the equations of LAMINART's two areas, term by term) is closed by the Phase 2
-expression test for area 1 (eqs 14 without V21, 15 and 18 as the equilibria of eqs 14 and 17, 16, 17, 19 to 21), by the
+expression test for area 1 (eqs 1 to 21: eqs 1 to 3 by its FP64 copy, eqs 4 to 12 as built in Phase 1 Step 5, eq 13 the rectifier F, eq 14 without V21, eqs 15 and 18 as the equilibria of eqs 14 and 17, eqs 16, 17, 19 to 21), by the
 Phase 3 coupled test for eq 14's V21 term, and by the Phase 3 area 2 test for eqs 22 and 23 with the V12 terms. The
-front end (eqs 1 to 12, inside the circuit loop, with the Product kind of K56) is closed by Phase 1 Step 5. Its second claim (the production circuit reproduces the figures) is reported as evidence: the held-out
+front end is split: eqs 4 to 12 (the LGN and oriented cells, inside the circuit loop, with the Product kind of K56) are built by Phase 1 Step 5, and eqs 1 to 3 (the retina, outside the loop) are checked by the Phase 2 FP64 copy. Its second claim (the production circuit reproduces the figures) is reported as evidence: the held-out
 results, with the readings in force. A held-out miss is a finding, and it does not by itself reopen the kit claim.
 A miss traced to a kit defect (a failed mutation or equivalence test) does reopen it.
 
