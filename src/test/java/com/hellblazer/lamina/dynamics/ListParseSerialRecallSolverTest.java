@@ -17,6 +17,9 @@ import static org.junit.jupiter.api.Assertions.*;
  * <p>Figure targets were read from the simulation curves of the 2008 technical-report PDF
  * (page 24) rendered at 300 dpi; read-off uncertainty is about ±2 percentage points. Nothing is
  * fitted: the parameters are the paper's Appendix values.
+ *
+ * <p>Tests moved to {@link ListParseSubject}: 0; legacy-only: 7. The split is decided in code by
+ * {@link ListParseSplitTest} (RDR-094 Step 2).
  */
 class ListParseSerialRecallSolverTest {
 

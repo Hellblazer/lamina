@@ -34,6 +34,9 @@ import java.util.List;
  * and (8) alongside the production trajectory ({@link ListParseSelectivityTest#shadowStep}); the double
  * shadow reads the production state and does not feed back.
  *
+ * <p>Tests moved to {@link ListParseSubject}: 0; legacy-only: 8. The split is decided in code by
+ * {@link ListParseSplitTest} (RDR-094 Step 2).
+ *
  * @author Hal Hildebrand
  */
 @Tag("slow") // long closed-loop experiment runs: excluded from the default build (pom surefire.excludedGroups)

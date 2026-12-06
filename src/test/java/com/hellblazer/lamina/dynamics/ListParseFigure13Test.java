@@ -5,9 +5,17 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.EnumSource;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.EnumMap;
+import java.util.Map;
+
+import com.hellblazer.lamina.cortical.listparse.ListParseParams;
+import com.hellblazer.lamina.dynamics.ListParseSubject.Impl;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -49,8 +57,12 @@ import static org.junit.jupiter.api.Assertions.*;
  * convergence against {@code dt = 2.5e-5} is asserted. The Layer 6 reading runs {@code dt = 1e-5}, where it
  * needs it.
  *
+ * <p>Tests moved to {@link ListParseSubject}: 19; legacy-only: 9. The split is decided in code by
+ * {@link ListParseSplitTest} (RDR-094 Step 2).
+ *
  * @author Hal Hildebrand
  */
+@ExtendWith(ListParseSubject.WeightsUnchanged.class)
 class ListParseFigure13Test {
 
     private static final int   N = 6;
@@ -90,21 +102,29 @@ class ListParseFigure13Test {
     /** A simulated run: chunk activities and layer 4 at every 0.01 time unit, and the stability measure. */
     record Run(float[][] c, float[][] x, double maxRateDt) {}
 
-    private static Run x07, x02, x07half, y02, y07, y07half, ff;
+    /** The six masking-field runs of one implementation: b = .7, .2, .7 at dt/2, and the Layer 6 reading. */
+    record Runs(Run x07, Run x02, Run x07half, Run y02, Run y07, Run y07half) {}
+
+    private static final ListParseParams P = ListParseParams.published();
+    private static final Map<Impl, Runs> RUNS = new EnumMap<>(Impl.class);
+    private static Run ff;
 
     @BeforeAll
     static void run() {
-        var p = ListParseMaskingField.Params.published();
-        x07 = simulate(ListParseCircuit.prefixes(N, ListParseWorkingMemory.PUBLISHED_B, p), DT, STEPS_PER_STU);
-        x02 = simulate(ListParseCircuit.prefixes(N, ListParseCircuit.TABLE3_B, p), DT, STEPS_PER_STU);
-        x07half = simulate(ListParseCircuit.prefixes(N, ListParseWorkingMemory.PUBLISHED_B, p), DT / 2,
-                           STEPS_PER_STU * 2);
-        var py = p.withInputFromLayer6(true);
-        y02 = simulate(ListParseCircuit.prefixes(N, ListParseCircuit.TABLE3_B, py), DT_Y, STEPS_PER_STU_Y);
-        y07 = simulate(ListParseCircuit.prefixes(N, ListParseWorkingMemory.PUBLISHED_B, py), DT_Y, STEPS_PER_STU_Y);
-        y07half = simulate(ListParseCircuit.prefixes(N, ListParseWorkingMemory.PUBLISHED_B, py), DT_Y / 2,
-                           STEPS_PER_STU_Y * 2);
         ff = feedforward();
+    }
+
+    /** The runs of one implementation, simulated on first use. */
+    static Runs runs(Impl impl) {
+        return RUNS.computeIfAbsent(impl, i -> {
+            var py = P.withInputFromLayer6(true);
+            return new Runs(simulate(i.prefixes(N, ListParseParams.B, P), DT, STEPS_PER_STU),
+                            simulate(i.prefixes(N, ListParseParams.TABLE3_B, P), DT, STEPS_PER_STU),
+                            simulate(i.prefixes(N, ListParseParams.B, P), DT / 2, STEPS_PER_STU * 2),
+                            simulate(i.prefixes(N, ListParseParams.TABLE3_B, py), DT_Y, STEPS_PER_STU_Y),
+                            simulate(i.prefixes(N, ListParseParams.B, py), DT_Y, STEPS_PER_STU_Y),
+                            simulate(i.prefixes(N, ListParseParams.B, py), DT_Y / 2, STEPS_PER_STU_Y * 2));
+        });
     }
 
     static float[] itemInput(int s, int stepsPerStu, float[] in) {
@@ -114,22 +134,22 @@ class ListParseFigure13Test {
         return in;
     }
 
-    static Run simulate(ListParseCircuit circ, float dt, int stepsPerStu) {
+    static Run simulate(ListParseSubject circ, float dt, int stepsPerStu) {
         var c = new float[3001][];
         var x = new float[3001][];
         var in = new float[N];
         int sample = stepsPerStu / 100;
         int rateEvery = stepsPerStu / 200;
         double maxRate = 0;
-        var f = circ.field();
         for (int s = 0; s < 30 * stepsPerStu; s++) {
             if (s % rateEvery == 0) {
-                for (int j = 0; j < N; j++) maxRate = Math.max(maxRate, selfRateStep(f, j, f.c()[j], dt));
+                var now = circ.c();
+                for (int j = 0; j < N; j++) maxRate = Math.max(maxRate, selfRateStep(circ, j, now[j], dt));
             }
             circ.step(itemInput(s, stepsPerStu, in), dt);
             if ((s + 1) % sample == 0) {
-                c[(s + 1) / sample] = f.c().clone();
-                x[(s + 1) / sample] = circ.memory().x().clone();
+                c[(s + 1) / sample] = circ.c();
+                x[(s + 1) / sample] = circ.x();
             }
         }
         c[0] = new float[N];
@@ -144,15 +164,25 @@ class ListParseFigure13Test {
      * inhibitory coefficient is 2*42/112 = .75. Returns {@code rate·dt}, 0 for a non-positive {@code C}
      * (f1 is flat).
      */
+    static double selfRateStep(ListParseSubject f, int j, double c, double dt) {
+        return selfRateStep(f.params().f1Half(), f.chunkSize(j), f.overlap(j, j), f.denominator(j),
+                            f.params().selfExcitation(), c, dt);
+    }
+
+    /** {@link #selfRateStep(ListParseSubject, int, double, double)} on a legacy field alone. */
     static double selfRateStep(ListParseMaskingField f, int j, double c, double dt) {
+        return selfRateStep(f.params().f1Half(), f.chunkSize(j), f.overlap(j, j), f.denominator(j),
+                            f.params().selfExcitation(), c, dt);
+    }
+
+    private static double selfRateStep(double h, int size, int selfOverlap, double denominator, float selfExcitation,
+                                       double c, double dt) {
         if (c <= 0) return 0;
-        double h = f.params().f1Half();
         double u = Math.pow(c / h, 3);
         double f1 = u / (1 + u);
         double d = 3 * f1 * (1 - f1) / c;
-        double coef = (double) f.chunkSize(j) * (1 + f.overlap(j, j));
-        double rate = d * (2 * (1 + c) * coef / f.denominator(j)
-                           - (1 - c) * f.params().selfExcitation() * f.chunkSize(j));
+        double coef = (double) size * (1 + selfOverlap);
+        double rate = d * (2 * (1 + c) * coef / denominator - (1 - c) * selfExcitation * size);
         return rate * dt;
     }
 
@@ -281,9 +311,11 @@ class ListParseFigure13Test {
 
     // ------------------------------------------------------------------ the gate: what holds
 
-    @Test
+    @ParameterizedTest
+    @EnumSource(Impl.class)
     @DisplayName("Fig 13: chunk k is the most active chunk at the end and middle of window k, k = 1..6 (b = .7)")
-    void winnerSequence() {
+    void winnerSequence(Impl impl) {
+        var x07 = runs(impl).x07();
         System.out.println("Fig13 winner sequence (b=.7), C x1e-7 at t = 5k-0.1:");
         for (int k = 1; k <= N; k++) {
             System.out.println(String.format("  k=%d argmax=chunk %d |%s", k, argmax(endOfWindow(x07, k)) + 1,
@@ -293,9 +325,11 @@ class ListParseFigure13Test {
         }
     }
 
-    @Test
+    @ParameterizedTest
+    @EnumSource(Impl.class)
     @DisplayName("Fig 13: the winner sequence holds at b = .2 (Table 3) as well")
-    void winnerSequence_table3B() {
+    void winnerSequence_table3B(Impl impl) {
+        var x02 = runs(impl).x02();
         for (int k = 1; k <= N; k++) {
             System.out.println(String.format("Fig13 b=.2 k=%d argmax=chunk %d |%s", k, argmax(endOfWindow(x02, k)) + 1,
                                              e7(endOfWindow(x02, k))));
@@ -303,9 +337,11 @@ class ListParseFigure13Test {
         }
     }
 
-    @Test
+    @ParameterizedTest
+    @EnumSource(Impl.class)
     @DisplayName("Fig 13 priming: where the figure is nonzero (9 pairs, chunks 2..5) the chunk is positive and below the winner")
-    void primingSignAndOrder() {
+    void primingSignAndOrder(Impl impl) {
+        var x07 = runs(impl).x07();
         for (var p : primedPairs()) {
             var c = endOfWindow(x07, p[0]);
             System.out.println(String.format("Fig13 priming m=%d j=%d: %.3f (winner %.3f) x1e-7", p[0], p[1],
@@ -315,9 +351,11 @@ class ListParseFigure13Test {
         }
     }
 
-    @Test
+    @ParameterizedTest
+    @EnumSource(Impl.class)
     @DisplayName("Fig 13 transfer: chunk m passes chunk m-1 within 0.25 of the onset 5(m-1), m = 2..5")
-    void transferCrossing_2to5() {
+    void transferCrossing_2to5(Impl impl) {
+        var x07 = runs(impl).x07();
         for (int m = 2; m <= 5; m++) {
             double t = cross(x07, m);
             System.out.println(String.format("Fig13 transfer m=%d: chunk %d passes chunk %d at +%.2f (figure +%.2f)",
@@ -326,9 +364,11 @@ class ListParseFigure13Test {
         }
     }
 
-    @Test
+    @ParameterizedTest
+    @EnumSource(Impl.class)
     @DisplayName("Fig 13 transfer: chunk m-1 reaches the 0 line within 0.15 of the figure's time, m = 2..5")
-    void transferCollapse_2to5() {
+    void transferCollapse_2to5(Impl impl) {
+        var x07 = runs(impl).x07();
         for (int m = 2; m <= 5; m++) {
             double t = collapse(x07, m);
             System.out.println(String.format("Fig13 transfer m=%d: chunk %d at the 0 line from +%.2f (figure +%.2f)",
@@ -337,9 +377,11 @@ class ListParseFigure13Test {
         }
     }
 
-    @Test
+    @ParameterizedTest
+    @EnumSource(Impl.class)
     @DisplayName("Fig 13 competition present: every winner/primed ratio over the nine pairs is at least 1.4")
-    void competitionRatio() {
+    void competitionRatio(Impl impl) {
+        var x07 = runs(impl).x07();
         double lo = Double.MAX_VALUE, hi = 0;
         for (var p : primedPairs()) {
             double q = ratio(x07, p[0], p[1]);
@@ -350,9 +392,11 @@ class ListParseFigure13Test {
         assertTrue(ratiosAtLeast(x07, 1.4), "lowest ratio " + lo);
     }
 
-    @Test
+    @ParameterizedTest
+    @EnumSource(Impl.class)
     @DisplayName("Fig 13: chunks shorter than the stored prefix are at or below the 0 line after the transfer (sign only)")
-    void suppressedChunks_signOnly() {
+    void suppressedChunks_signOnly(Impl impl) {
+        var x07 = runs(impl).x07();
         // SIGN ONLY. The figure is flat at 0 for these chunks; the model's sit at -4.5e-4 .. -2.2e-3 at the
         // window ends (4 orders of magnitude under the figure's 1e-7 axis; chunk 1 reaches -2.2e-3). Whether the
         // figure clips at 0 or plots exactly 0 cannot be told from the image, so this asserts that the model
@@ -383,9 +427,12 @@ class ListParseFigure13Test {
               + "the ramp then falls and chunk 6 stays negative; the caption names six chunks; whether the field held others is not stated), top-down "
               + "feedback (2.7e-5 relative), the self-exclusion reading (breaks the sequence), and the Layer 6 "
               + "input reading (see yReading_*). Unresolved.")
-    @Test
+    @ParameterizedTest
+    @EnumSource(Impl.class)
     @DisplayName("Fig 13: winner magnitude at the end of window k equals the figure's plateau within 3e-9")
-    void winnerMagnitude() {
+    void winnerMagnitude(Impl impl) {
+        var x07 = runs(impl).x07();
+        var x02 = runs(impl).x02();
         System.out.println("Fig13 winner magnitude x1e-7: measured b=.7 |" + fmt(winners(x07)));
         System.out.println("Fig13 winner magnitude x1e-7: measured b=.2 |" + fmt(winners(x02)));
         System.out.println("Fig13 winner magnitude x1e-7: figure       |" + fmt(FIG_WINNER));
@@ -398,9 +445,11 @@ class ListParseFigure13Test {
               + "0.853, 0.837, 0.766 (window 6 is 7.1e-9 under window 5). The chunk-size dependence of the "
               + "printed excitation (20/(10+J) falls with J, .001 J f1 self-excitation rises) does not "
               + "reproduce the figure's rise. Not tuned; unresolved.")
-    @Test
+    @ParameterizedTest
+    @EnumSource(Impl.class)
     @DisplayName("Fig 13: the winner does not fall from one window to the next by more than the read-off tolerance")
-    void winnerRamp() {
+    void winnerRamp(Impl impl) {
+        var x07 = runs(impl).x07();
         var w = winners(x07);
         System.out.println("Fig13 winner ramp x1e-7, model b=.7 |" + fmt(w));
         for (int k = 1; k < N; k++) assertTrue(w[k] >= w[k - 1] - FIG_TOL, "window " + (k + 1) + " falls from " + k);
@@ -410,9 +459,11 @@ class ListParseFigure13Test {
               + "line from +0.42. The model has chunk 6 negative while primed (see primingChunk6), so it leads "
               + "only when it climbs through 0: crossing at +1.02 and chunk 5 collapse at +1.02 (b=.7; "
               + "crossing +0.82 and collapse +0.83 at b=.2). Not tuned; unresolved.")
-    @Test
+    @ParameterizedTest
+    @EnumSource(Impl.class)
     @DisplayName("Fig 13 transfer: chunk 6 passes chunk 5 within 0.25 of the onset 25 and chunk 5 collapses on time")
-    void transfer_chunk6() {
+    void transfer_chunk6(Impl impl) {
+        var x07 = runs(impl).x07();
         System.out.println(String.format("Fig13 transfer m=6: cross +%.2f (figure +%.2f), chunk 5 collapse +%.2f (figure +%.2f)",
                                          cross(x07, 6), FIG_CROSS[6], collapse(x07, 6), FIG_COLLAPSE[6]));
         assertTrue(cross(x07, 6) <= CROSS_MAX);
@@ -423,9 +474,11 @@ class ListParseFigure13Test {
               + "figure at the end of the window (24%, 23%, 25%, 7%, 15%, 24%, 5%, 10%, 8% low): m1 j2 .547/.72, j3 .477/.62, j4 .433/.58, j5 .371/.40; "
               + "m2 j3 .593/.70, j4 .546/.72, j5 .467/.49; m3 j4 .604/.67, j5 .531/.58 (tolerance 3e-9). "
               + "The shortfall tracks the winner's (same drive imbalance). Not tuned; unresolved.")
-    @Test
+    @ParameterizedTest
+    @EnumSource(Impl.class)
     @DisplayName("Fig 13 priming magnitude: each primed chunk equals the figure within 3e-9 (nine pairs)")
-    void primingMagnitude() {
+    void primingMagnitude(Impl impl) {
+        var x07 = runs(impl).x07();
         for (var p : primedPairs()) {
             double model = endOfWindow(x07, p[0])[p[1] - 1];
             System.out.println(String.format("Fig13 priming magnitude m=%d j=%d: model %.3f figure %.3f x1e-7",
@@ -441,9 +494,11 @@ class ListParseFigure13Test {
               + "so 1.47 (m1 j2), 1.49 (m2 j3) and 1.56 (m3 j4) are below the figure's band [1.6, 3.0] "
               + "(b=.7). The weaker competitionRatio assertion (>= 1.4) holds; a feedforward model fails both "
               + "(feedforwardModelRejected_byRatio). Not tuned; unresolved.")
-    @Test
+    @ParameterizedTest
+    @EnumSource(Impl.class)
     @DisplayName("Fig 13: every winner/primed ratio over the nine pairs lies in the figure's band 1.6 to 3.0")
-    void ratioBand() {
+    void ratioBand(Impl impl) {
+        var x07 = runs(impl).x07();
         for (var p : primedPairs()) {
             System.out.println(String.format("Fig13 ratio m=%d j=%d: model %.2f figure %.2f", p[0], p[1],
                                              ratio(x07, p[0], p[1]), FIG_WINNER[p[0] - 1] / FIG_PRIMING[p[0]][p[1]]));
@@ -454,9 +509,11 @@ class ListParseFigure13Test {
     @Disabled("Chunk 5 in window 4: the figure has chunk 5 at the 0 line from 15.33 to 20 (the (e) curve "
               + "disappears while chunk 4 holds); the model keeps it primed at +0.546e-7 at the end of window 4 "
               + "(b=.7). Not tuned; unresolved.")
-    @Test
+    @ParameterizedTest
+    @EnumSource(Impl.class)
     @DisplayName("Fig 13: chunk 5 is at the 0 line at the end of window 4")
-    void primingChunk5Window4() {
+    void primingChunk5Window4(Impl impl) {
+        var x07 = runs(impl).x07();
         double v = endOfWindow(x07, 4)[4];
         System.out.println(String.format("Fig13 chunk 5 at the end of window 4: %.3f x1e-7 (figure 0)", v * 1e7));
         assertTrue(v <= ZERO_LINE);
@@ -474,12 +531,13 @@ class ListParseFigure13Test {
     @Test
     @DisplayName("Fig 13: chunk 6 (all six items) is positive and below the winner during windows 1..5")
     void primingChunk6() {
+        var x07 = runs(Impl.LEGACY).x07();
         for (int m = 1; m <= N - 1; m++) {
             var c = endOfWindow(x07, m);
             System.out.println(String.format("Fig13 chunk 6, window %d: %.3e (figure %.2f e-7)", m, c[N - 1],
                                              FIG_PRIMING[m][6] * 1e7));
         }
-        chunk6Balance();
+        chunk6Balance(x07);
         for (int m = 1; m <= N - 1; m++) {
             var c = endOfWindow(x07, m);
             assertTrue(c[N - 1] > 0f, "window " + m + " chunk 6 = " + c[N - 1]);
@@ -488,7 +546,7 @@ class ListParseFigure13Test {
     }
 
     /** Excitation and inhibition of chunk 6 from the model state at t = 4.9 (the knife-edge numbers). */
-    private static void chunk6Balance() {
+    private static void chunk6Balance(Run x07) {
         var f = ListParseMaskingField.prefixes(N, ListParseMaskingField.Params.published());
         var c = endOfWindow(x07, 1);
         var x = x07.x()[490];
@@ -520,6 +578,7 @@ class ListParseFigure13Test {
     @Test
     @DisplayName("Foil: the feedforward drive is rejected by the collapse timing (it never reaches the 0 line)")
     void feedforwardModelRejected_byTransferCollapse() {
+        var x07 = runs(Impl.LEGACY).x07();
         for (int m = 2; m <= 5; m++) assertTrue(Double.isNaN(collapse(ff, m)), "ff m=" + m + " collapse " + collapse(ff, m));
         assertFalse(collapsesOnTime(ff));
         assertTrue(collapsesOnTime(x07), "the masking field passes the same assertion");
@@ -528,6 +587,7 @@ class ListParseFigure13Test {
     @Test
     @DisplayName("Foil: the feedforward drive is rejected by the winner/primed ratio (competition absent)")
     void feedforwardModelRejected_byRatio() {
+        var x07 = runs(Impl.LEGACY).x07();
         double hi = 0;
         for (var p : primedPairs()) hi = Math.max(hi, ratio(ff, p[0], p[1]));
         System.out.println(String.format("Fig13 feedforward winner/primed ratios: max %.2f (figure 1.61..2.90; floor 1.4)", hi));
@@ -538,9 +598,12 @@ class ListParseFigure13Test {
 
     // ------------------------------------------------------------------ the Layer 6 input reading (A.5 heading)
 
-    @Test
+    @ParameterizedTest
+    @EnumSource(Impl.class)
     @DisplayName("Layer 6 reading (chunk input and Eq 6 from Y): the winner sequence holds at b=.2 and b=.7 (dt 1e-5)")
-    void yReading_winnerSequence() {
+    void yReading_winnerSequence(Impl impl) {
+        var y02 = runs(impl).y02();
+        var y07 = runs(impl).y07();
         for (var e : new Run[]{y02, y07}) {
             System.out.println("Fig13 Y reading " + (e == y02 ? "b=.2" : "b=.7") + " winners x1e-7 |" + fmt(winners(e))
                                + String.format("  max rate*dt %.2f", e.maxRateDt()));
@@ -548,9 +611,13 @@ class ListParseFigure13Test {
         }
     }
 
-    @Test
+    @ParameterizedTest
+    @EnumSource(Impl.class)
     @DisplayName("Layer 6 reading: stable at dt 1e-5 (rate*dt < 1.5), converged against 5e-6 to 3% on the positive chunks at the window ends and mid-window")
-    void yReading_stableAndConverged() {
+    void yReading_stableAndConverged(Impl impl) {
+        var y02 = runs(impl).y02();
+        var y07 = runs(impl).y07();
+        var y07half = runs(impl).y07half();
         double worst = converged(y07, y07half, true);
         double worstTime = timingDifference(y07, y07half);
         System.out.println(String.format("Fig13 Y reading rate*dt: b=.7 %.3f b=.2 %.3f; dt 1e-5 vs 5e-6: worst relative %.2e,"
@@ -568,9 +635,12 @@ class ListParseFigure13Test {
               + "figure; none within 3e-9). dt 1e-5 (rate*dt 0.41 and 0.22), values good to 3% (first order in dt). The "
               + "critic's dt 1e-4 script is unstable here (rate*dt about 3): its b=.7 sequence break and its "
               + "b=.2 window 6 value 1.146 are integration artifacts. Not tuned; unresolved.")
-    @Test
+    @ParameterizedTest
+    @EnumSource(Impl.class)
     @DisplayName("Layer 6 reading: winner magnitude equals the figure within 3e-9 (b = .7)")
-    void yReading_winnerMagnitude() {
+    void yReading_winnerMagnitude(Impl impl) {
+        var y02 = runs(impl).y02();
+        var y07 = runs(impl).y07();
         System.out.println("Fig13 Y reading b=.2 |" + fmt(winners(y02)));
         System.out.println("Fig13 Y reading b=.7 |" + fmt(winners(y07)));
         System.out.println("Fig13 figure         |" + fmt(FIG_WINNER));
@@ -581,9 +651,12 @@ class ListParseFigure13Test {
               + "and then fall (window 6 is 7.8e-9 under window 5); b=.7: 1.118, 1.287, 1.420, 1.524, 1.552, "
               + "1.344 rise to window 5 and fall by 2.08e-8 at window 6. The figure rises 1.16..1.38 with no fall "
               + "beyond 3e-9. Not tuned; unresolved.")
-    @Test
+    @ParameterizedTest
+    @EnumSource(Impl.class)
     @DisplayName("Layer 6 reading: the winner does not fall from one window to the next by more than 3e-9")
-    void yReading_winnerRamp() {
+    void yReading_winnerRamp(Impl impl) {
+        var y02 = runs(impl).y02();
+        var y07 = runs(impl).y07();
         for (var e : new Run[]{y02, y07}) {
             var w = winners(e);
             System.out.println("Fig13 Y reading ramp |" + fmt(w));
@@ -594,9 +667,12 @@ class ListParseFigure13Test {
     @Disabled("Layer 6 reading, chunk 6: still negative during windows 1..5 (b=.2: -5.57e-6, -1.56e-5, -2.79e-5, "
               + "-4.03e-5, -6.91e-5; b=.7: -9.57e-6, -3.18e-5, -6.45e-5, -1.02e-4, -1.85e-4) against +0.62 .. "
               + "+0.94 x1e-7 in the figure. Not tuned; unresolved.")
-    @Test
+    @ParameterizedTest
+    @EnumSource(Impl.class)
     @DisplayName("Layer 6 reading: chunk 6 is positive during windows 1..5")
-    void yReading_chunk6() {
+    void yReading_chunk6(Impl impl) {
+        var y02 = runs(impl).y02();
+        var y07 = runs(impl).y07();
         for (var e : new Run[]{y02, y07}) {
             for (int m = 1; m <= N - 1; m++) {
                 System.out.println(String.format("Fig13 Y reading chunk 6, window %d: %.3e", m, endOfWindow(e, m)[N - 1]));
@@ -664,6 +740,9 @@ class ListParseFigure13Test {
     @Test
     @DisplayName("dt = 5e-5 is converged (2.5e-5 agrees to 1% at the window ends and mid-window) and stable (max self-rate*dt < 1.5)")
     void timeStepConvergedAndStable() {
+        var x07 = runs(Impl.LEGACY).x07();
+        var x02 = runs(Impl.LEGACY).x02();
+        var x07half = runs(Impl.LEGACY).x07half();
         double worst = converged(x07, x07half, false);
         double worstTime = timingDifference(x07, x07half);
         System.out.println(String.format("Fig13 dt 5e-5: worst relative difference vs 2.5e-5 = %.2e, worst transfer-time"
@@ -725,12 +804,12 @@ class ListParseFigure13Test {
         assertEquals(0f, worstFloat, 0f, "FP32 absorbs the increments");
     }
 
-    @Test
+    @ParameterizedTest
+    @EnumSource(Impl.class)
     @DisplayName("Top-down feedback (option) leaves the Figure 13 winner sequence and magnitudes within 1%")
-    void feedbackNegligible() {
-        var p = ListParseMaskingField.Params.published();
-        var base = ListParseCircuit.prefixes(N, ListParseWorkingMemory.PUBLISHED_B, p);
-        var withFb = simulate(new ListParseCircuit(base.memory(), base.field(), true), DT, STEPS_PER_STU);
+    void feedbackNegligible(Impl impl) {
+        var x07 = runs(impl).x07();
+        var withFb = simulate(impl.prefixes(N, ListParseParams.B, P.withTopDown(true)), DT, STEPS_PER_STU);
         double worst = 0;
         for (int k = 1; k <= N; k++) {
             worst = Math.max(worst, Math.abs(winner(withFb, k) - winner(x07, k)) / Math.abs(winner(x07, k)));
@@ -743,8 +822,7 @@ class ListParseFigure13Test {
     @Test
     @DisplayName("Self-excluded inhibition (option): runaway 1e-2..1e-1 winner, five chunks at about -0.5..-0.8, sequence broken")
     void selfExclusion_pinned() {
-        var circ = ListParseCircuit.prefixes(N, ListParseWorkingMemory.PUBLISHED_B,
-                                             ListParseMaskingField.Params.published().withSelfInhibition(false));
+        var circ = Impl.LEGACY.prefixes(N, ListParseParams.B, P.withSelfInhibition(false));
         var run = simulate(circ, DT, STEPS_PER_STU);
         int sequenceHits = 0;
         for (int k = 1; k <= N; k++) {

@@ -3,13 +3,23 @@ package com.hellblazer.lamina.dynamics;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.EnumSource;
+
+import com.hellblazer.lamina.cortical.listparse.ListParseParams;
+import com.hellblazer.lamina.dynamics.ListParseSubject.Impl;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * Solver tests for {@link ListParseCircuit} and the feedback overload of
  * {@link ListParseWorkingMemory#step(float[], float[], float)}, Grossberg &amp; Pearson (2008) Eq (3).
+ *
+ * <p>Tests moved to {@link ListParseSubject}: 1; legacy-only: 3. The split is decided in code by
+ * {@link ListParseSplitTest} (RDR-094 Step 2).
  */
+@ExtendWith(ListParseSubject.WeightsUnchanged.class)
 class ListParseCircuitTest {
 
     private static final ListParseMaskingField.Params P = ListParseMaskingField.Params.published();
@@ -44,15 +54,16 @@ class ListParseCircuitTest {
         assertEquals(0f, a.y()[1], 0f);
     }
 
-    @Test
+    @ParameterizedTest
+    @EnumSource(Impl.class)
     @DisplayName("Circuit step is simultaneous: from rest the chunks read X(t) = 0, not the updated X")
-    void simultaneousUpdate() {
-        var circ = ListParseCircuit.prefixes(3, ListParseWorkingMemory.PUBLISHED_B, P);
+    void simultaneousUpdate(Impl impl) {
+        var circ = impl.prefixes(3, ListParseParams.B, ListParseParams.published());
         circ.step(new float[]{0.1f, 0f, 0f}, 0.1f);
-        assertEquals(0.01f, circ.memory().x()[0], 1e-7f);        // X moved: dX = I = .1, dt .1
-        for (float v : circ.field().c()) assertEquals(0f, v, 0f);   // C read X = 0 at t
+        assertEquals(0.01f, circ.x()[0], 1e-7f);        // X moved: dX = I = .1, dt .1
+        for (float v : circ.c()) assertEquals(0f, v, 0f);   // C read X = 0 at t
         circ.step(new float[3], 0.1f);
-        assertTrue(circ.field().c()[0] > 0f, "C reads X one step later");
+        assertTrue(circ.c()[0] > 0f, "C reads X one step later");
     }
 
     @Test

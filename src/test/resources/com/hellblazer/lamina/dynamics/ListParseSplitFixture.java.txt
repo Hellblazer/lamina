@@ -1,0 +1,62 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+package com.hellblazer.lamina.dynamics;
+
+import com.hellblazer.lamina.cortical.listparse.ListParseParams;
+import com.hellblazer.lamina.dynamics.ListParseSubject.Impl;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.EnumSource;
+
+/** Fixture for ListParseSplitTest: one test per rule, one that trips none, and two moved tests. */
+class ListParseSplitFixture {
+
+    static ListParseCircuit circuit() {
+        return ListParseCircuit.prefixes(2, 0.7f, ListParseMaskingField.Params.published());
+    }
+
+    @Test
+    void readsWeights() {
+        float v = circuit().field().weight(0, 0);
+    }
+
+    @Test
+    void writesStateThroughALocal() {
+        float[] c = circuit().field().c();
+        c[0] = 1f;
+    }
+
+    @Test
+    void callsRecall() {
+        ListParseSerialRecall.wholeListCorrect(new int[] {0}, 1, 1);
+    }
+
+    @Test
+    void stepsAFieldAlone() {
+        var f = new ListParseMaskingField(2, new int[][] {{0}}, ListParseMaskingField.Params.published());
+        f.step(new float[2], new float[2], 0.1f);
+    }
+
+    @Test
+    void onTheSurface() {
+        var c = new ListParseCircuit(new ListParseWorkingMemory(2), ListParseMaskingField.prefixes(2,
+                                     ListParseMaskingField.Params.published()), false);
+        c.step(new float[2], 0.1f);
+        float x = c.memory().x()[0] + c.field().c()[0] + c.field().denominator(0);
+    }
+
+    @ParameterizedTest
+    @EnumSource(Impl.class)
+    void movedButReachesLegacy(Impl impl) {
+        helper();
+    }
+
+    private static void helper() {
+        circuit().reset();
+    }
+
+    @ParameterizedTest
+    @EnumSource(Impl.class)
+    void movedClean(Impl impl) {
+        impl.prefixes(2, 0.7f, ListParseParams.published()).step(new float[2], 0.1f);
+    }
+}

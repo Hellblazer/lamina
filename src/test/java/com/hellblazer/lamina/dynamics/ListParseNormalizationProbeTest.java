@@ -24,6 +24,9 @@ import static com.hellblazer.lamina.dynamics.ListParseSelectivityTest.*;
  * Characterization only: it prints and asserts nothing about the outcome. Run with
  * {@code -Dselectivity.norm=true}.
  *
+ * <p>Tests moved to {@link ListParseSubject}: 0; legacy-only: 1. The split is decided in code by
+ * {@link ListParseSplitTest} (RDR-094 Step 2).
+ *
  * @author Hal Hildebrand
  */
 @Tag("slow")

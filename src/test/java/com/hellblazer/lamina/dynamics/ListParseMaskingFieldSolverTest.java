@@ -26,6 +26,9 @@ import static org.junit.jupiter.api.Assertions.*;
  * Weights: chunk 0 (item 0: .5); chunk 1 (.4, .25); chunk 2 (items 1, 2: .3, .5). Layer 4
  * {@code X = (.2, .1, .3)}, layer 6 {@code Y = (.3, .05, .2)}, {@code C = (2e-6, 1e-6, .5)}, so
  * {@code f1(C) = (8/9, 1/2, 1)}. Overlaps K∧J: (0,1)=1, (0,2)=0, (1,2)=1, diagonal = sizes.
+ *
+ * <p>Tests moved to {@link ListParseSubject}: 0; legacy-only: 19. The split is decided in code by
+ * {@link ListParseSplitTest} (RDR-094 Step 2).
  */
 class ListParseMaskingFieldSolverTest {
 

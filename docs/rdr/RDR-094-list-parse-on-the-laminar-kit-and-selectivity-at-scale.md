@@ -500,7 +500,7 @@ unchanged; JMH cost of K1, K5 and K51 on `CartwordStepBenchmark` recorded.
 `cortical.listparse`: description record, circuit, protocol. Gates: the A0 fidelity check of eqs 2, 3
 and 5 on the production class against a double-precision reference; the `ListParse*` tests split by one
 rule, applied in code. A test stays legacy-only if its assertions read W or M (through any accessor), if
-it writes state into the legacy arrays, if it constructs or reads `ListParseSerialRecall` or
+it writes state into the legacy arrays, if it calls `ListParseSerialRecall` or
 `ListParseMotorMemory` (they take the legacy working memory, or its y array, as input), or if it calls
 anything outside the kit subject's surface. Every other test moves, provided a harness run of the same test on the legacy
 classes leaves W and M bit-identical; the harness checks that outside the test body. A moved test runs
@@ -511,6 +511,33 @@ values `ListParseFigure13Test.selfRateStep` reads). Test code only. The classifi
 moved test can fail on the kit by rounding alone (legacy passes and the two runs agree within the A0
 tolerance at every step); such a failure is reported, and its tolerance changes only by an RDR revision
 that records the measured difference.
+
+The description record's parameters are `ListParseParams`, a copy of the constants and options of
+`ListParseMaskingField.Params` and the working memory, not a reuse of that class. `cortical.listparse` then
+depends on nothing that ART-q1c2.6 deletes; the cost is two copies of the constants until then, and the
+legacy subject converts one into the other.
+
+The split is `ListParseSplitTest`. It parses and attributes the nine classes with javac and follows each
+test's code into the helpers it calls and the variables it reads. Construction is on the surface only for
+the circuit: `ListParseCircuit.of`, `ListParseCircuit.prefixes`, and its constructor with the field and
+working memory built as its arguments. A field or a working memory built or stepped on its own is outside
+the surface. One test, `ListParseFigure13Test.selfExclusion_pinned`, trips no rule but stays legacy-only,
+because its legacy run moves W and M (the self-excluded runaway opens the learning gate, LP08 eq 7); the
+split test reruns it and checks that the weights move. Every moved test passes on both implementations, so
+none failed on the kit by rounding. The split test checks these counts against the classes and fails if
+the total moved is zero; a change that lowers a class's moved count edits this table first.
+
+| Class | Moved | Legacy-only |
+|---|---|---|
+| ListParseCircuitTest | 1 | 3 |
+| ListParseClosedLoopTest | 0 | 8 |
+| ListParseExperimentSmokeTest | 0 | 3 |
+| ListParseFigure13Test | 19 | 9 |
+| ListParseMaskingFieldSolverTest | 0 | 19 |
+| ListParseMotorMemorySolverTest | 0 | 5 |
+| ListParseNormalizationProbeTest | 0 | 1 |
+| ListParseSelectivityTest | 0 | 8 |
+| ListParseSerialRecallSolverTest | 0 | 7 |
 
 #### Step 3: The selective field on the kit
 
@@ -660,3 +687,4 @@ not copied here: they live in the T2 gate records, which keeps the design sectio
 - 2026-12-06: Gate round 2 — PASSED (0 Critical, 5 Significant, 0 ship-blocker(s)); blob `c68bd9211578`; critique `dyad_rdr/094-gate-critique-2026-12-06-r2`.
 - 2026-12-06: Text corrections from gate round 2 Significants 4 and 5 (ART-q1c2.1.1); no gate, constant or step changed: RDR-089 row and Gap 1 scope; discovery 7 tied to RDR-089's ruling; Investigation list and References name every research and measure record; CG87 assumption names K1, not K1-K4; time step per moved test; critique `dyad_rdr/094-gate-critique-2026-12-06-r2`, evidence `dyad_rdr/094-research-4`; reviewed by one substantive-critic pass, its one Significant (incomplete dt list) fixed.
 - 2026-12-06: K1 interface line amended to the reviewed S1 code (ART-q1c2.1.2, commits d0b7150, 05d5a02): the scalar Hill constructor stores a one-entry array that TermSet reads at stride 0, and TermSet refuses an array whose length is neither 1 nor the cell count; record `dyad_rdr/kit-K1-per-cell-signal-coefficient` revision 3.
+- 2026-12-06: Step 2 amended to the S2 code (ART-q1c2.1.3): "calls" for the recall classes, as the split applies it; the parameter record is a copy, with the reason; how the split reads construction; the one test kept because its legacy run moves the weights; the per-class counts.

@@ -20,6 +20,9 @@ import static org.junit.jupiter.api.Assertions.*;
  *
  * <p>Figure 15 selection times after the cue, read at 600 dpi (±0.2 units): +3.05, 7.16, 11.25,
  * 15.52, 19.94, 24.07 (T2 {@code ART_seminar/gp08-motor-wm-fig15-check}).
+ *
+ * <p>Tests moved to {@link ListParseSubject}: 0; legacy-only: 5. The split is decided in code by
+ * {@link ListParseSplitTest} (RDR-094 Step 2).
  */
 class ListParseMotorMemorySolverTest {
 

@@ -30,6 +30,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * </ul>
  * The slow class's recency result (closed loop W*: the last item's singleton wins for lists of three or more)
  * does not hold at n = 3, where [0,1,2] goes to the first item's singleton, so it is not checked here.
+ *
+ * <p>Tests moved to {@link ListParseSubject}: 0; legacy-only: 3. The split is decided in code by
+ * {@link ListParseSplitTest} (RDR-094 Step 2).
  */
 class ListParseExperimentSmokeTest {
 

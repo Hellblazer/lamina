@@ -41,6 +41,9 @@ import java.util.concurrent.atomic.DoubleAccumulator;
  * {@code X} the layer 4 pattern at the end of the sequence's last window (surround over the chunk's own
  * items, the default reading): the weights Eq (6) would converge to, not a fitted value.
  *
+ * <p>Tests moved to {@link ListParseSubject}: 0; legacy-only: 8. The split is decided in code by
+ * {@link ListParseSplitTest} (RDR-094 Step 2).
+ *
  * @author Hal Hildebrand
  */
 @Tag("slow") // long closed-loop experiment runs: excluded from the default build (pom surefire.excludedGroups)
