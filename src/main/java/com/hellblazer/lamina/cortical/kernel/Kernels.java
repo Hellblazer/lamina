@@ -4,7 +4,7 @@ package com.hellblazer.lamina.cortical.kernel;
 /**
  * The shared rate equations of the laminar circuit, as pure static functions over floats.
  *
- * <p>{@link #shuntRate} is the one owner of the shunting equation in this package (RDR-093 survey failure
+ * <p>{@link #shuntRate} (with its zero, {@link #shuntEquilibrium}) is the one owner of the shunting equation in this package (RDR-093 survey failure
  * 9: the equation hand-written at many sites with the floor sign drifting). Every layer calls it; a source
  * scan in the tests checks that no other main class writes the shunting form.
  */
@@ -28,6 +28,15 @@ public final class Kernels {
      */
     public static float shuntRate(float x, float decay, float ceiling, float floor, float e, float p, float q) {
         return -decay * x + (ceiling - e * x) * p - (x + floor) * q;
+    }
+
+    /**
+     * The shunting rate's zero in x: {@code (ceiling P - floor Q) / (decay + e P + Q)} (kit record K55), the
+     * equilibrium of {@link #shuntRate} at fixed P and Q. Kept beside it so the two cannot drift apart (RDR-093
+     * survey failure 9). Raizada & Grossberg eqs 15 and 18, pp. 23-24, and eqs 22-23, p. 25.
+     */
+    public static float shuntEquilibrium(float decay, float ceiling, float floor, float e, float p, float q) {
+        return (ceiling * p - floor * q) / (decay + e * p + q);
     }
 
     /**

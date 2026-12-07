@@ -26,12 +26,13 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * floor 0, Q = 0) and the layer 4 pyramids (eqs 17-18, p. 24: decay 1, ceiling 1, floor 1, Q = f(sum W+ m)).
  *
  * <p>K55 test 1: at a fixed input the closed form equals the same population ({@link Layer23}, same shunt and terms)
- * integrated to steady state, within the Phase 0 tolerance {@value #TOLERANCE} relative (T2 dyad_rdr/095-phase0);
+ * integrated to steady state, within {@value #TOLERANCE} relative (both FP32, so not the Phase 0 FP32-vs-FP64 7.52e-4);
  * the mutation that drops the floor term fails it. K55 test 2: the closed forms are the printed eqs 15 and 18.
  */
 class EquilibriumPopulationTest {
 
-    static final double TOLERANCE = 7.52e-4;
+    /** Same-precision identity, so far tighter than Phase 0's FP32-vs-FP64 7.52e-4; achieved agreement is ~1e-6. */
+    static final double TOLERANCE = 1e-5;
     static final int CELLS = 6;
     static final int BATCH = 2;
     static final int N = CELLS * BATCH;
@@ -189,8 +190,50 @@ class EquilibriumPopulationTest {
         assertThrows(IllegalStateException.class, () -> layer.step(t, new float[N], BATCH, .1f));
     }
 
+    /** Two inhibitory terms are summed (the second, 0.5 x, is not dropped), and a nonzero offset only shifts the write. */
     @Test
-    void anEquilibriumPopulationHasNoGatesAndNeedsADecay() {
+    void twoInhibitoryTermsAndAnOffset() {
+        var t = table();
+        wPlusM(t);
+        var shunt = new Shunt(.7f, 1.8f, .4f, 3f);
+        Term[] inh = {layer4Inhibition()[0], new Linear(.5f, input(4 * N))};
+        double err = worst(closed(shunt, layer4Drives(), inh, t), integrated(shunt, layer4Drives(), inh, t));
+        assertTrue(err <= TOLERANCE, "two-term relative error " + err);
+        float[] ref = closed(shunt, layer4Drives(), inh, t);
+        int off = 5;
+        float[] next = new float[off * BATCH + N];
+        java.util.Arrays.fill(next, -7f);
+        new EquilibriumLayer(off * BATCH, CELLS, shunt, layer4Drives(), inh).step(t, next, BATCH, .1f);
+        for (int k = 0; k < off * BATCH; k++) assertEquals(-7f, next[k], "below the offset untouched");
+        for (int k = 0; k < N; k++) assertEquals(ref[k], next[off * BATCH + k], "offset write " + k);
+    }
+
+    /** The closed form is the zero of the one shunting rate, so the two cannot drift. */
+    @Test
+    void shuntEquilibriumIsTheZeroOfShuntRate() {
+        var rnd = new java.util.Random(57);
+        for (int k = 0; k < 1000; k++) {
+            float d = .1f + 2f * rnd.nextFloat(), c = .1f + 2f * rnd.nextFloat(), f = 2f * rnd.nextFloat();
+            float e = rnd.nextBoolean() ? 1f : 0f, p = 3f * rnd.nextFloat(), q = 3f * rnd.nextFloat();
+            float x = com.hellblazer.lamina.cortical.kernel.Kernels.shuntEquilibrium(d, c, f, e, p, q);
+            float r = com.hellblazer.lamina.cortical.kernel.Kernels.shuntRate(x, d, c, f, e, p, q);
+            assertTrue(Math.abs(r) <= 1e-5f * (d + c * p + f * q + 1f), "rate " + r + " at the equilibrium");
+        }
+    }
+
+    /** K5 (view 095): no RateGate can reach an equilibrium population, by field or by constructor parameter. */
+    @Test
+    void noRateGateCanReachAnEquilibriumPopulation() {
+        for (var f : EquilibriumLayer.class.getDeclaredFields()) {
+            assertTrue(f.getType() != RateGate.class, "field " + f.getName() + " is a RateGate");
+        }
+        for (var c : EquilibriumLayer.class.getConstructors()) {
+            for (var t : c.getParameterTypes()) assertTrue(t != RateGate.class, "constructor takes a RateGate");
+        }
+    }
+
+    @Test
+    void anEquilibriumPopulationHasNoHabituativeGatesAndNeedsADecay() {
         var layer = new EquilibriumLayer(0, CELLS, new Shunt(1f, 1f, 0f, 1f), layer6Drives(), new Term[0]);
         assertEquals(0, layer.gates().length);
         assertThrows(IllegalArgumentException.class,

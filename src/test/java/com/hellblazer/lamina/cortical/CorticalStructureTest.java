@@ -3,6 +3,7 @@ package com.hellblazer.lamina.cortical;
 
 import com.hellblazer.lamina.cortical.cartword.CartwordCircuit;
 import com.hellblazer.lamina.cortical.layer.Layer;
+import com.hellblazer.lamina.cortical.layer.EquilibriumLayer;
 import com.hellblazer.lamina.cortical.layer.Layer23;
 import com.hellblazer.lamina.cortical.layer.Layer4;
 import com.hellblazer.lamina.cortical.layer.Layer6;
@@ -38,7 +39,7 @@ class CorticalStructureTest {
         assertTrue(lo[0] instanceof Layer6 && up[0] instanceof Layer6, "F and Y are Layer6");
         assertTrue(lo[1] instanceof Layer4 && up[1] instanceof Layer4, "E and X are Layer4");
         assertTrue(lo[2] instanceof Layer23 && up[2] instanceof Layer23, "C^I and C^L are Layer23");
-        for (Class<?> k : List.of(Layer6.class, Layer4.class, Layer23.class)) {
+        for (Class<?> k : List.of(Layer6.class, Layer4.class, Layer23.class, EquilibriumLayer.class)) {
             for (Field f : k.getDeclaredFields()) {
                 if (Modifier.isStatic(f.getModifiers())) continue;
                 Class<?> t = f.getType();
@@ -51,7 +52,7 @@ class CorticalStructureTest {
     /** Population differences are carried as (possibly empty) pathway arrays: no null branch, no type test. */
     @Test
     void roleKernelsBranchOnNothing() throws IOException {
-        for (String k : List.of("Layer6", "Layer4", "Layer23")) {
+        for (String k : List.of("Layer6", "Layer4", "Layer23", "EquilibriumLayer")) {
             String src = Files.readString(MAIN.resolve("layer/" + k + ".java"));
             String code = src.replaceAll("(?s)/\\*.*?\\*/", "").replaceAll("//[^\\n]*", "");
             assertFalse(code.contains("null"), k + " branches on null");

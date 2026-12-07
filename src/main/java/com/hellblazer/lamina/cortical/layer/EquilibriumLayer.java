@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package com.hellblazer.lamina.cortical.layer;
 
+import com.hellblazer.lamina.cortical.kernel.Kernels;
 import com.hellblazer.lamina.cortical.pathway.Habituated;
 import com.hellblazer.lamina.cortical.pathway.Term;
 import com.hellblazer.lamina.cortical.pathway.TermSet;
@@ -13,10 +14,13 @@ import com.hellblazer.lamina.cortical.pathway.TermSet;
  *
  * <p>A separate class rather than a flag on the integrated layers: the integrated step is untouched, bit for bit,
  * and no branch enters its cell loop. It carries no habituative gate and takes no {@code RateGate} (kit-K5): an
- * equilibrium has no rate to gate, so a gate cannot be passed. The time scale and dt do not enter. The denominator
- * is at least {@code decay > 0} when P and Q are nonnegative, as every LAMINART term is (rectified signals, a Hill,
- * activities and attention at or above 0); with {@code -Dlamina.cortical.rateCheck=true} a denominator at or below 0
- * or a non-finite result throws. Evaluation order among equilibrium populations (x before y, V2 before V1) is the
+ * equilibrium has no rate to gate, so a gate cannot be passed. The time scale and dt do not enter. The closed form
+ * is {@link Kernels#shuntEquilibrium}. The denominator is at least {@code decay > 0} when P and Q are nonnegative.
+ * In LAMINART's eqs 15, 18, 22 and 23 they are: every term is a rectified signal, the attention Gaussian, the
+ * complex-cell C (a sum of rectified terms), x (itself an equilibrium of nonnegative P), or the Hill of eq 18 and
+ * 23, nonnegative for any argument only because its exponent 6 is even. y and z can go negative (floors 1 and psi)
+ * and no equilibrium population reads them linearly. With {@code -Dlamina.cortical.rateCheck=true} a denominator at
+ * or below 0 or a non-finite result throws. Evaluation order among equilibrium populations (x before y, V2 before V1) is the
  * module's step order, RDR-095 Phase 1 Step 6 (K57).
  */
 public final class EquilibriumLayer implements Layer {
@@ -55,10 +59,9 @@ public final class EquilibriumLayer implements Layer {
                 for (int t = 0; t < inhibition.length; t++) {
                     q += inhibition[t].eval(table, base, i, b);
                 }
-                float den = decay + e * p + q;
-                float x = (ceiling * p - floor * q) / den;
-                if (RateCheck.ON && !(den > 0f && Float.isFinite(x))) {
-                    throw new IllegalStateException("equilibrium denominator " + den + " at offset " + offset + " cell " + i
+                float x = Kernels.shuntEquilibrium(decay, ceiling, floor, e, p, q);
+                if (RateCheck.ON && !(decay + e * p + q > 0f && Float.isFinite(x))) {
+                    throw new IllegalStateException("equilibrium denominator " + (decay + e * p + q) + " at offset " + offset + " cell " + i
                                                     + " member " + b);
                 }
                 next[offset + base] = x;
