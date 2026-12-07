@@ -64,7 +64,7 @@ stimuli or scored by a rule.
 #### Gap 2: The amount and shape misses on Figs 3, 4 and 5 are unexplained
 
 Fig 3e: all three bars are low at every kernel reading, by 0.077 to 0.124. Fig 4c: inside the line the model is flat at
-about 0.15 to 0.16 over cells 14 to 36, where the paper decays from 0.27 to 0.17 (0.12 near cell 38), and it is high over cells 37 to 44,
+about 0.15 to 0.16 over cells 14 to 36, where the paper decays from 0.27 to 0.17 (0.131 at cell 38, 0.114 at cell 39), and it is high over cells 37 to 44,
 where the paper falls to 0.03. Fig 5c: the model keeps the segment and gap period, at about 60% of the paper's
 amplitude, with segments 0.28 to 0.32 against 0.42 to 0.57 and gaps low as well. A raised background (Gap 1's runaway)
 explains none of this. Any explanation must account for the shapes as well as the floors.
@@ -118,8 +118,8 @@ layer 4 interneuron, layer 2/3 interneuron); T+ weights the inhibition of layer 
 20), and T- the inhibition among interneurons (eq 21); ψ is the shunt offset in eq 20's (z + ψ) factor; Γ is the
 threshold of the signal function F in eq 13, printed 0.2; W+ and W- are the layer 4 interneuron kernels acting on m;
 H and H_V2 are the bipole kernels of layer 2/3 in V1 and V2. G1 to G5 name RDR-095's figure criteria for Figs 1b,
-1c, 3e, 4c and 5c; G2 (Fig 1c) was an observation there, not a gate. A class I reading is a choice the paper's text leaves open, made by this project; a class T reading is a reading of
-the paper's text where the text and an equation disagree. The printed model is the FP64 copy at RDR-095's readings
+1c, 3e, 4c and 5c; G2 (Fig 1c) was an observation there, not a gate. A class I reading is a choice the paper's text leaves open, made by this project; a class T reading is RDR-095's term for a
+reading taken from the paper's text (`095-research-3`). The printed model is the FP64 copy at RDR-095's readings
 with no candidate applied. The tries ledger lists every variant and pair run, with its result, so the number of
 tries behind any result is visible. FP32 and FP64 are single and double precision.
 The calibration set is the figures already read; held-out figures are read once, after predictions are recorded.
@@ -179,12 +179,12 @@ Test cheap things first and decide the pass rule before any candidate is scored.
 were looked at before this rule existed; they open the tries ledger, and the rule does not claim to predate them.
 
 Candidates, in the order they are run. Each names its free parameters ("none" means a discrete reading) and its
-predicted direction, as the sign of the change in model values (raise or lower) against the printed model. A7V's and
-B1's Fig 1 directions come from the post-hoc runs in Gap 1; the others are written before they are run. The column "V1-only" says whether a V1-only figure can test the candidate (see Held out).
+predicted direction, as the sign of the change in model values (raise or lower) against the printed model. A7V's, B1's
+and B2's Fig 1 directions come from the post-hoc runs in Gap 1; the others are written before they are run. The column "V1-only" says whether a V1-only figure can test the candidate (see Held out).
 
 | Id | Candidate | Free parameters | Predicted: Fig 1 floors (Gap 1) | Predicted: Figs 3-5 amounts and shapes (Gap 2) | V1-only |
 | --- | --- | --- | --- | --- | --- |
-| A1a | Layer 6 to 4 balance as printed (linear m, eq 19): layer 4 y against layer 6 x, interior against lattice edge, read from the printed model's runs (a measurement, not a variant) | none | diagnostic: shows whether the balance fails only at the edge; if it does, A2 is run first in Phase 1b's pairs | diagnostic, no prediction | at V1 |
+| A1a | Layer 6 to 4 balance as printed (linear m, eq 19): layer 4 y against layer 6 x, interior against lattice edge, read from the printed model's runs (a measurement, not a variant) | none | diagnostic: reports the ratio of y at the lattice ends to y in the interior; no decision depends on it | diagnostic, no prediction | at V1 |
 | A1b | Grossberg & Williamson's quadratic m drive (eq 25) | none | raises them (excitation dominates at low x) | raises amounts | at V1 |
 | A2 | Reflecting lattice boundary: kernel sums mirror at the edge, so no off-surround is truncated (plain padding was tried and kept the runaway) | none | lowers them | lowers past-end values | at V1 |
 | A3 | W+ and W- symmetrized under reflection; kernels read as correlation instead of convolution | none | removes the Fig 1 mirror asymmetry | no direction stated; scored on amount | yes |
@@ -202,16 +202,19 @@ B1's Fig 1 directions come from the post-hoc runs in Gap 1; the others are writt
 Gap measures, each read against the printed model at the CENTRE reading from rest: the Fig 1 floor measure is the
 model's mean [z]+ over Fig 1b's floor-class samples (eight, both curves, in `gates/fig1b.txt`); the Gap 2 measure is,
 per figure (3e, 4c, 5c), the mean signed error, model minus paper, on its value samples. The printed model's Gap 2
-measures are negative on Figs 3e and 5c (model low). A move counts when the measure changes by more than 0.01 with
+measures are negative on all three figures (model low: about -0.096, -0.056 and -0.105 at
+CENTRE). A move counts when the measure changes by more than 0.01 with
 the sign the candidate predicts. Predicted to raise model values on Gap 2: A1b, A4 (Fig 3e), A7W; to lower them: A2
-(past-end cells of Figs 4c and 5c), A5, B2, C. Lowering is predicted to help the floors and the Fig 4c tail and to
-worsen Figs 3e and 5c; such a candidate enters only in a pair. Pairs are in scope when each member alone moves at
+(past-end cells of Figs 4c and 5c), A5, B2, C. Lowering is predicted to help the floors and the Fig 4c tail sample by sample
+and to worsen the three Gap 2 means; such a candidate is still run and scored alone, and is expected to help only in a
+pair. Pairs are in scope when each member alone moves at
 least one measure with its predicted sign on the calibration set; a candidate with no stated direction (A3, A6, A7H)
 enters a pair only if it alone moves a measure by more than 0.01, either sign. A1a is a measurement and never enters a
 pair. C enters only in a pair whose other member leaves calibration amounts high, that is, a Gap 2 measure above
 +0.01 on some calibration figure. A pair is fitted on a joint grid of its members' grids (Phase 1b) and counts its free
-parameters together, at most two. At most ten pairs are run; if more are admitted, the ten whose members moved their
-measures most are run and the rest are listed in the ledger, and running more needs the owner's go. Larger
+parameters together, at most two. At most ten pairs are run; if more are admitted, the ten with the largest
+score are run, where a pair's score is the sum over its two members of the member's largest move on any measure,
+divided by the printed model's absolute value of that measure, and the rest are listed in the ledger, and running more needs the owner's go. Larger
 combinations are out of scope; if only a larger combination could work, the result is reported as inconclusive, not
 negative.
 
@@ -224,7 +227,7 @@ in it passes.
 Shape criteria, restated from RDR-095's pre-declared gate criteria (`dyad_rdr/095-research-3`: sign and ordering
 before any amount) and made operational. Regions of Figs 4 and 5 are taken from the stimulus rasters, not from any
 curve: the line is the span of columns from the first to the last column with input in rows 5 and 6 (cells 6 to 43 of Fig 4
-and 6 to 41 of Fig 5, 1-based); the first and last thirds are the first and last thirds of that span; segment cells are the columns with
+and 6 to 41 of Fig 5, 1-based); the first and last thirds are the first and last 13 cells of the 38-cell Fig 4 span; segment cells are the columns with
 input and gap cells the columns without input inside the span; past-end cells are the columns beyond the span (cells
 42 to 51 of Fig 5, 1-based; the digitized files are 1-based and the rasters 0-based).
 - G1 (Fig 1b): with flankers above without, at cells 17 and 18.
@@ -252,9 +255,8 @@ Amount criterion:
   uninformative fraction is reported per figure: at RDR-095's readings it is 8 of 30 on Fig 1b and 14 of 49 on Fig 5c
   (`096-research-7`), so a cap there would fail the printed model's own figures before any candidate runs. On a
   held-out figure, uninformative samples are not compared, and a figure with more than 20% of its samples
-  uninformative is capped: it can count only toward "consistent" on the outcome ladder, never toward "found". Each
-  held-out figure's uninformative fraction under the printed model's envelope is reported in Phase 3, before
-  digitizing.
+  uninformative is capped. Whether a held-out figure is capped is decided once, in Phase 4 after digitizing, from its
+  digitized samples under the printed model's four-reading envelope, and holds for every candidate.
 - A figure passes on amount when at least 80% of its compared samples pass. 80% is a choice made here and is not
   changed after scoring; the fraction is reported for every candidate and figure.
 - Null control: the scorer measures RDR-095's printed model at Step 0 and records each figure's pass fraction; the test
@@ -262,15 +264,18 @@ Amount criterion:
   and are not the asserted number.
 - Positive control (plumbing): the scorer, given a known variant's own output as the "paper" (V2 T+ 1.0, with its
   four-reading envelope), passes it on amount; given the printed model's output against that variant, it reports a
-  miss (below 80%).
+  miss (below 80%) on Fig 1b, whose amounts T+ 1.0 moves by about 0.13.
 - Power control: each of the four kernel readings in turn is taken as the "paper", and the printed model's envelope
-  over the other three readings is scored against it. This is a circuit that differs from the printed model only in
-  kernel digitizing. The pass fraction is recorded per figure at Step 0. A calibration figure whose power fraction is
-  below 80% at any held-out reading cannot pass even for such a circuit; a candidate's failure on it is reported as
-  "envelope too narrow", not as a miss, and a negative result that rests on such figures says so.
+  over the other three readings is scored against it, every sample compared as a value sample, with the figure's
+  digitizing sigma. This is a circuit that differs from the printed model only in kernel digitizing. The pass fraction
+  is recorded per figure at Step 0. A calibration figure whose power fraction is below 80% for any left-out reading is
+  underpowered: it is reported, its candidate results are labelled "envelope too narrow", and it is excluded from the
+  calibration conjunction (the set passes when every other figure passes). If Fig 1b is underpowered, the RDR says
+  so, because the floors are the problem this RDR is about.
 
 Fitting: a free parameter is fitted on the calibration set only, at the CENTRE kernel reading, by grid search over the
-grid named for it in Phase 1b, minimizing the mean over calibration figures of each figure's mean squared error on
+grid named for it in Phase 1b, over the grid points that converged (non-converged and diverged points are reported and excluded),
+minimizing the mean over calibration figures of each figure's mean squared error on
 its value samples. It is fitted once; the other three readings are then run with it fixed, to give the envelope. The
 count of fitted parameters is reported with every result.
 
@@ -287,24 +292,28 @@ Held out:
 - A qualifying figure is a model simulation figure whose source states its parameters, or states that they are those of
   Raizada & Grossberg (2001), and whose model's equations are those of the FP64 copy up to those parameters. A model
   with different equations (for example Grossberg & Raizada 2000, if its equations differ) qualifies only if Phase 2
-  lists every difference and builds it as a named variant of the FP64 copy, test first; otherwise it does not qualify.
+  lists every difference and builds the figure's model as a named variant of the FP64 copy, test first; otherwise it does not qualify.
   The FP64 copy is run at the figure's stated parameters with the candidate's change and fitted value applied
   unchanged. A figure whose parameters are not stated does not qualify and is not scored.
-- Baseline: the printed model is run on every held-out stimulus in Phase 3. A held-out figure the printed model
-  already passes cannot separate a candidate from the printed model; it is reported and does not count on the ladder.
+- Baseline: the printed model is run on every held-out stimulus in Phase 3, with the figure's stated parameters and
+  no paper data. In Phase 4, after the figure is digitized and sealed and before any candidate is scored, the printed
+  model is scored on it. A held-out figure the printed model passes cannot separate a candidate from the printed
+  model; it is reported and does not count on the ladder. This is not a scoring of any candidate.
 - Shape criteria for each held-out figure are written in Phase 2, from the figure's caption and text, before any run
-  on its stimulus, and are fixed at Phase 3.
+  on its stimulus, and are fixed at Phase 3. In Phase 4, before any scoring, each is checked against the digitized
+  paper curve; a criterion the paper's own curve fails is dropped and recorded in the ledger, as at Step 0.
 - A figure can test a candidate only if its model has the part the candidate changes. The candidate table's last column
-  says which candidates a V1-only figure can test: A1a, A1b and A2 at V1 only, A3, A4, A5, A6, A7W, A7H, B2 and C. It
+  says which candidates a V1-only figure can test: A1b and A2 at V1 only, A3, A4, A5, A6, A7W, A7H, B2 and C. It
   never tests B1, A7V, or A1 and A2 at V2.
 - Independent figures have different stimulus geometry and come from different experiments. Reprints of one simulation
   count once; the Polat contrast crossover counts as one with Fig 1.
 - Time-course figures: one model time unit is the figure's printed time unit (inferred, not read; no mapping was found in
   the 2001 paper). If the figure prints no time unit, only the orderings of onset and peak are scored, with no amounts,
   and the figure can count only toward "consistent".
-- Outcome ladder, over qualifying held-out figures that can test the candidate and that the printed model fails: two
-  or more independent figures, all passed, none capped or ordering-only: found. Otherwise at least one passed and none
-  failed: consistent. None available: calibration fit only. Any such figure failed: miss. For A1 and A2, a V1-only
+- Outcome ladder. A counting figure is a qualifying held-out figure that can test the candidate and that the printed
+  model fails; a clean figure is a counting figure that is neither capped nor ordering-only. Two or more independent
+  clean figures passed and no counting figure failed: found. Otherwise at least one counting figure passed and none
+  failed: consistent. No counting figure: calibration fit only. Any counting figure failed: miss. For A1 and A2, a V1-only
   figure tests only their V1 half, and a result on it says nothing about the V2 floors.
 - If more than one candidate is found, all are reported as found and not distinguished; no kit change is made until a
   further figure separates them, or they are the same change in kit terms.
@@ -352,8 +361,9 @@ LAMINART stays at RDR-095's reading in the kit until a candidate is found by the
   "consistent", none gives "calibration fit only", and the RDR closes without a "found" claim for that candidate. If
   only V1-only figures exist, no V2 candidate (B1, A7V, A1 and A2 at V2) can be found.
 - Every qualifying held-out figure is capped (more than 20% uninformative samples), or ordering-only, or passed by the
-  printed model. Then no candidate can be found, the best outcome is "consistent", and Phase 3 reports this before
-  any figure is digitized.
+  printed model. Then no candidate can be found: capped and ordering-only figures give "consistent" at best, and
+  figures the printed model passes give "calibration fit only". Ordering-only status is known in Phase 2; capped and
+  printed-passed status in Phase 4, before any candidate is scored.
 - The power control shows the envelope too narrow on a calibration figure. Then a negative result on that figure is
   reported as "envelope too narrow", not as evidence against the candidate.
 - No source or diagnostic settles it. Then the result is negative for the candidates tried, recorded as RDR-092's was.
@@ -383,8 +393,9 @@ paper fails; open the tries ledger (`docs/laminart/rdr-096/ledger.md`) with RDR-
 to reproduce them); build the scorer for the pass rule test first, with its null, positive and power controls, and record the
 printed model's per-figure fractions. Add V2's T+ scale to `LaminartEquations` as a parameter (today the constant
 `T_PLUS_V2_SCALE`, 0.625), test first, with a test that 0.625 reproduces the printed model exactly; the positive
-control runs it at 1.0 (4 readings x 11 stimuli x 2 starts, 88 runs). The printed model's own runs (88) give the
-second starts and the power control.
+control runs it at 1.0 (4 readings x 11 stimuli x 2 starts, 88 runs). The printed model's own runs from rest (44,
+plus 16 for the FIG1_PAD reading's Fig 1 stimuli) give the second starts and the power control, and write layer 6 x
+and layer 4 y per cell for A1a (the gate runs today write the readout, t and the stiffness values only).
 
 Then measure A1a on the printed model's runs, and run A1b to A6 as named variants of `LaminartEquations`, test first,
 each with a test that it changes only what it names. A4's three discrete readings and A6's six readings are separate
@@ -396,21 +407,21 @@ Runs are batched per variant in one JVM and go through `lab-remote -c lab-m`. Ou
 ### Phase 1b: Fitted candidates and pairs
 
 Fit on the calibration set, whatever Phase 1 showed: A4's readout time (t from 100 to 10000 in steps of 100, read
-from one trajectory per stimulus, under the discrete A4 reading that scored best in Phase 1, or the printed readout if
+from one trajectory per stimulus, under the discrete A4 reading with the lowest mean of the calibration figures' mean squared errors in Phase 1, or the printed readout if
 none improved), A7W, A7H and A7V (each scale from 0.5 to 1.5 in steps of 0.05), B1 (T+ from 0.5 to 1.5 in steps of
-0.025, which contains the printed 0.625) and B2 (ψ from 0 to 1 in steps of 0.05). B1's computed T+ is added only if
-Phase 2 reads a formula from Grossberg & Williamson; it then enters Phase 1b as a discrete variant. Each fit is 11
+0.025, which contains the printed 0.625) and B2 (ψ from 0 to 1 in steps of 0.05). B1's computed T+ is not run here; see
+Phase 2. Each fit is 11
 runs per grid point at CENTRE from rest (126 grid points, about 1,400 runs; A4 needs 11), then 77 runs at its fitted
 value for the other three readings and the second start (about 460 for six fitted candidates).
 
 Then the pairs the Approach admits (at most ten), and C in its pairs. A pair's joint grid is searched coarse to fine:
 coarse steps of 0.1 for a scale, T+ or ψ, and 1000 for A4's time; then each member's own step within one coarse step of
-the best coarse point. A pair of two fitted members is up to about 1,600 runs; a pair with a discrete member is the
+the best coarse point. A pair of two fitted members is about 1,600 runs, about 1,800 with B1; a pair with a discrete member is the
 other member's grid. The admitted pairs, their run count and the estimated lab time are reported before they are
 queued; if the estimate exceeds 24 hours of lab-m time, the pairs run only on the owner's go.
 
 Decision after Phase 1b: if no candidate or pair passes the calibration set, the candidate search stops and Phases 3
-to 5 do not run. Phase 2's source steps (D) still run, with the owner's approval for the download and the message, to
+to 5 do not run. Phase 2's source steps (D) and its reading of Grossberg & Williamson still run, with the owner's approval for the download and the message, to
 look for candidates not on this list; a new candidate enters Phase 1 first. With no new candidate, the RDR closes
 negative for the candidates tried.
 
@@ -422,13 +433,15 @@ team. For each candidate figure, record whether it qualifies (stated parameters)
 which figures it is independent of; check geometry on the page image. For each candidate figure, record whether its
 model's equations are the FP64 copy's, and list any differences (Held out). For each qualifying figure, build its
 stimulus from the page geometry, test first, take its regions from that stimulus raster, and write its shape criteria
-from the caption and text. Nothing is digitized in this phase.
+from the caption and text. A figure whose model has different equations is built here as a named variant of the FP64
+copy, test first, or it does not qualify. Read Grossberg & Williamson's T+ derivation (T3 catalog 1.12.304); if it
+gives a formula for T+ from H_V2, run the computed T+ as a discrete variant under the Phase 1 protocol on the
+calibration set, and redo the decision after Phase 1b with it included. Nothing is digitized in this phase.
 
 ### Phase 3: Pre-registration
 
-Run the printed model on every held-out stimulus (four readings, from rest), and record which figures it already
-passes and each figure's uninformative fraction under its envelope; those figures are marked as not counting on the
-ladder. Then run each candidate or pair that passed calibration on the held-out stimuli (FP64 copy, its fitted
+Run the printed model on every held-out stimulus (four readings, from rest, at the figure's stated parameters) and
+store the runs; nothing is scored, because no paper values exist yet. Then run each candidate or pair that passed calibration on the held-out stimuli (FP64 copy, its fitted
 parameters, the figure's stated parameters, the four kernel readings, two starts). Write T2 `dyad_rdr/096-preregistration` before any held-out figure is digitized: each
 candidate, its fitted parameters, the qualifying figures that can test it, and its predicted shape and ordering on
 each, read from those runs, and the held-out shape criteria written in Phase 2, now fixed. A substantive-critic
@@ -436,7 +449,9 @@ review of the record, and the record's T2 timestamp before the seal commit of ev
 
 ### Phase 4: Held-out test
 
-Digitize each qualifying figure with a provenance record and seal it by hash. Score each pre-registered candidate
+Digitize each qualifying figure with a provenance record and seal it by hash. Then, before any candidate: check each
+held-out shape criterion against the digitized curve (Held out), decide each figure's capped status, and score the
+printed model from its Phase 3 runs to mark the figures it passes. Then score each pre-registered candidate
 once, on the FP64 copy, from the Phase 3 runs; that scoring is the verdict. If a found candidate needs no kit change
 (a parameter value only), the kit is run on it here as a fidelity check against the FP64 copy, not as a second
 scoring.
@@ -474,8 +489,8 @@ Diagnostics on the FP64 copy, calibration scored by the pass rule, held out scor
 
 ### Performance Expectations
 
-About 180 FP64 runs at Step 0, 1,144 in Phase 1 and about 1,900 for the single-parameter fits of Phase 1b, about
-3,200 in all; the admitted pairs (at most ten, up to about 1,600 runs each) are counted and estimated before they run.
+About 150 FP64 runs at Step 0, 1,144 in Phase 1 and about 1,900 for the single-parameter fits of Phase 1b, about
+3,200 in all; the admitted pairs (at most ten, about 1,600 to 1,800 runs each) are counted and estimated before they run.
 The per-run time is measured on the first variant before the rest are queued, and the runs go through lab-remote.
 
 ## Finalization Gate
@@ -485,15 +500,17 @@ The per-run time is measured on the first variant before the rest are queued, an
 RDR-095's text and this RDR agree on the measurements: both cite `dyad_rdr/095-gate-results`, the attention probe and
 the runaway test, and the numbers here are copied from those files. The one tension is the calibration set: Figs 4c
 and 5c were RDR-095's held-out figures and are calibration here, because they have been read. The pass rule says so,
-and nothing here treats them as held out. One number differs: RDR-095 gives the Fig 5c past-end values as 0.16 to
-0.21 (cells 46 to 51); this RDR reads cells 42 to 51, 0.09 to 0.21, from the same file.
+and nothing here treats them as held out. Numbers differ in one place: RDR-095 gives the Fig 5c past-end
+values as 0.16 to 0.21, with no cell range (cells 46 to 51 read 0.161 to 0.206); this RDR reads all past-end cells,
+42 to 51, 0.09 to 0.21, from the same file.
 
 ### Assumption Verification
 
 Eight research records (`dyad_rdr/096-research-1` to `-8`); records 6 to 8 are pre-edit captures from files and
 code. Two are verified by spike (the runaway mechanism; RDR-095's measured misses, spreads, mirror asymmetry and
 attention result). One is documented from the papers (the layer 6 to 4 balance). Two are assumed: that the Grossberg &
-Williamson m drive and T+ derivation matter here (research 3; Phase 1 candidate A1b and Phase 1b's B1 test them), and
+Williamson m drive and T+ derivation matter here (research 3; Phase 1 candidate A1b tests the m drive, and Phase 2's computed T+, if a formula exists, the T+
+derivation), and
 that qualifying held-out figures exist (research 5; Phase 2 decides it, with the Risks branch if not). Both were
 acknowledged by the owner. Research 5 states the narrower form (figures made with the 2001 parameters); this RDR's
 qualifying rule also admits figures whose source states other parameters with the same equations, which accept
@@ -571,3 +588,10 @@ LAMINART on the kit, which needs the figures reproduced; no RDR yet names that d
   paper against the printed model, A4 raises, A2 lowers, A1a a measurement; pair ceiling of ten with per-member coarse
   steps and an owner go above 24 lab hours; convergence outcomes separate from bistable; B1's computed T+ conditional
   on a formula; run counts restated; Terms, regions and Problem Statement numbers corrected.
+- 2026-12-07: Fix check on `aa68e7fbf107` failed (`dyad_rdr/096-fix-check-aa68e7fbf107`: the printed-model baseline
+  needed digitized values in Phase 3). Revised (pre-edit capture `dyad_rdr/096-research-9`): printed model run in Phase
+  3, scored in Phase 4 after sealing and before any candidate; capped status and held-out shape-criterion checks in
+  Phase 4; ladder over counting and clean figures; power control compares every sample as a value and excludes an
+  underpowered figure from the calibration conjunction; positive-control miss on Fig 1b; pair ranking defined, A2-first
+  removed; computed T+ read and run in Phase 2; Phase 2 builds different-equation models; fits exclude non-converged
+  points; A1a writes x and y; counts and wording corrected.
