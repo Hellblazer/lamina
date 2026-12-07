@@ -63,6 +63,13 @@ where the paper falls to 0.03. Fig 5c: the model keeps the segment and gap perio
 amplitude, with segments 0.28 to 0.32 against 0.42 to 0.57 and gaps low as well. A raised background (Gap 1's runaway)
 explains none of this. Any explanation must account for the shapes as well as the floors.
 
+Attention is part of this gap. In RDR-095's close (`LaminartAttentionEffectTest`, FP64 copy, the printed peak 0.02
+against 0), attention produces no net or decaying enhancement: on Fig 5 its whole effect is a suppression of at most
+0.047 near the attended end, and on Fig 4 it reorganizes the converged state along the whole line, from -0.133 to
++0.096. The paper's text calls attention's enhancement "purely subthreshold", which needs the layer 6 to 4 balance of
+candidate A1. Under research 3's G5 criterion the model's gaps (0.055 to 0.077) sit below its own background past the
+line end (0.16 to 0.21), so the gaps are not filled.
+
 #### Gap 3: No held-out figures are identified, and none are digitized or sealed
 
 All of RDR-095's figures are read: 1b, 3e, 4c, 5c, and 1c (digitized and printed as an observation). Raizada &
@@ -124,7 +131,10 @@ Grossberg (2021) on balanced excitation and inhibition; the 2003 paper's figure 
   V2's T+ from H_V2 instead of treating 0.625 as a free scale (critique observation; not checked).
 - RDR-095's Fig 1 readouts are mirror-asymmetric on a mirror-symmetric stimulus (with flankers, cell 11 is 0.345 and
   its mirror cell 24 is 0.190), and the asymmetry changes between kernel readings. 22 of 169 W+ kernel cells differ
-  under reflection (T2 `dyad_rdr/095-gate-results`).
+  under reflection (T2 `dyad_rdr/095-gate-results`). Under FLOOR and ZERO_AT_HALF the centre cells read symmetric
+  (0.287 and 0.287; 0.297 and 0.297), so the asymmetry follows the kernel reading. RDR-095's FP64 copy shares the
+  kernel assembly (rot90, the r to k assignment) with the kit, so a convention error there is invisible to its
+  equivalence tests; one found here reopens RDR-095's kit claim.
 - Grossberg & Williamson (2001) is in T3 as catalog 1.12.304 under wrong metadata (title, author, DOI of a Carpenter
   TiCS paper); Raizada & Grossberg (2003) is 1.12.344. Grossberg & Raizada (2000) is not in T3.
 
