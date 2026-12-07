@@ -70,12 +70,73 @@ class LaminartReadoutTest {
         }
     }
 
+    /** Encodes the cell and the plane: z = k * 1000 + r * 10 + c, negated where (r + c + k) % 3 == 0. */
+    static double code(int r, int c, int k) {
+        double z = k * 1000 + r * 10 + c;
+        return (r + c + k) % 3 == 0 ? -z : z;
+    }
+
+    static double plus(double z) { return Math.max(z, 0); }
+
     @Test
-    void theReadoutRectifiesAndAverages() {
+    void fig1ReadoutIsPerRowMeanOfTheTwoBarColumnsInPlane0() {
+        for (var st : new LaminartStimuli[] {LaminartStimuli.FIG1_LOW_FLANKERS, LaminartStimuli.FIG1_LOW_ALONE,
+                                             LaminartStimuli.FIG1_HIGH_FLANKERS, LaminartStimuli.FIG1_HIGH_ALONE}) {
+            var in = st.input();
+            double[] v = LaminartReadout.read(st, in.rows(), in.cols(), LaminartReadoutTest::code);
+            assertEquals(34, v.length, st.toString());
+            int negated = 0;
+            for (int r = 0; r < 34; r++) {
+                int c = LaminartReadout.FIG1_BAR_COL;
+                assertEquals((plus(code(r, c, 0)) + plus(code(r, c + 1, 0))) / 2, v[r], 1e-12, st + " row " + r);
+                if (code(r, c, 0) < 0) negated++;
+                if (code(r, c + 1, 0) < 0) negated++;
+            }
+            assertTrue(negated > 10, "rectification exercised on both columns: " + negated);
+            // by hand: z(1,7,0) = 17, z(1,8,0) = -18 (rectified to 0); z(2,7,0) = -27 (to 0), z(2,8,0) = 28
+            assertEquals(8.5, v[1], 1e-12);
+            assertEquals(14, v[2], 1e-12);
+        }
+    }
+
+    @Test
+    void fig3ReadoutIsTheMeanOverFourteenTargetCellsInPlane1() {
+        for (var st : new LaminartStimuli[] {LaminartStimuli.FIG3A, LaminartStimuli.FIG3B, LaminartStimuli.FIG3C}) {
+            var in = st.input();
+            double[] v = LaminartReadout.read(st, in.rows(), in.cols(), LaminartReadoutTest::code);
+            assertEquals(1, v.length, st.toString());
+            double sum = 0;
+            for (int r = 19; r <= 20; r++) for (int c = 16; c <= 22; c++) sum += plus(code(r, c, 1));
+            assertEquals(sum / 14, v[0], 1e-12, st.toString());
+        }
+        // vary with the row alone: z depends on r only, so the mean names the rows read
         var in = LaminartStimuli.FIG3A.input();
-        double[] v = LaminartReadout.read(LaminartStimuli.FIG3A, in.rows(), in.cols(),
-                                          (r, c, k) -> k == 1 ? (c % 2 == 0 ? .5 : -.3) : 9);
-        assertEquals(1, v.length);
+        double[] v = LaminartReadout.read(LaminartStimuli.FIG3A, in.rows(), in.cols(), (r, c, k) -> k == 1 ? r : 99);
+        assertEquals(19.5, v[0], 1e-12, "rows 19 and 20");
+        // and with the column alone: cols 16-22
+        v = LaminartReadout.read(LaminartStimuli.FIG3A, in.rows(), in.cols(), (r, c, k) -> k == 1 ? c : 99);
+        assertEquals(19, v[0], 1e-12, "cols 16 to 22");
+        // rectified: the negative half is dropped, not averaged in
+        v = LaminartReadout.read(LaminartStimuli.FIG3A, in.rows(), in.cols(), (r, c, k) -> k == 1 ? (c % 2 == 0 ? .5 : -.3) : 9);
         assertEquals(.5 * 4 / 7, v[0], 1e-12, "cols 16-22: four even at 0.5, three odd rectified to 0");
+    }
+
+    @Test
+    void figs4And5ReadoutIsPerColumnMeanOfTheTwoLineRowsInPlane1() {
+        for (var st : new LaminartStimuli[] {LaminartStimuli.FIG4, LaminartStimuli.FIG5}) {
+            var in = st.input();
+            double[] v = LaminartReadout.read(st, in.rows(), in.cols(), LaminartReadoutTest::code);
+            assertEquals(51, v.length, st.toString());
+            int negated = 0;
+            for (int c = 0; c < 51; c++) {
+                int r = LaminartReadout.FIG45_ROW;
+                assertEquals((plus(code(r, c, 1)) + plus(code(r + 1, c, 1))) / 2, v[c], 1e-12, st + " col " + c);
+                if (code(r, c, 1) < 0) negated++;
+                if (code(r + 1, c, 1) < 0) negated++;
+            }
+            assertTrue(negated > 20, "rectification exercised on both rows: " + negated);
+            // by hand: z(5,0,1) = 1050 + 0 with (5+0+1)%3 == 0 -> -1050 (0); z(6,0,1) = 1060 -> 530
+            assertEquals(530, v[0], 1e-12);
+        }
     }
 }
