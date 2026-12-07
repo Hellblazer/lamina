@@ -81,10 +81,12 @@ gaps are not filled (RDR-095's Phase 3 Result).
 
 All of RDR-095's figures are read: 1b, 3e, 4c, 5c, and 1c (digitized and printed as an observation). Raizada &
 Grossberg (2003), in T3 (catalog 1.12.344, dated 2002 there; version to check against DOI 10.1093/cercor/13.1.100),
-reprints its simulation figures from Grossberg & Raizada (2000), a V1-only model; those are time-courses, not
-equilibrium cross-sections, and one (the Polat contrast crossover) is the same experiment as Fig 1. Raizada &
-Grossberg (2001) Fig 2 (De Weerd) has a model curve RDR-095 judged not separable in the caption. Whether any figure
-exists whose source states its parameters (the qualifying rule, Pass rule) is unknown.
+reprints simulation figures from Grossberg & Raizada (2000) as time-courses, not equilibrium cross-sections. The 2000
+paper itself is not V1-only: its Polat simulation ran the full V1 and V2 network, and its Fig 7 prints equilibrium
+cross-sections of V1 and V2, layers 4 and 2/3, for the same experiment as Fig 1, from a model whose equations and three
+parameter values differ (Key Discoveries; `096-research-13`, `-14`). Fig 7 is the one held-out candidate found so far;
+it qualifies only as a named variant (Held out). Raizada & Grossberg (2001) Fig 2 (De Weerd) has a model curve RDR-095
+judged not separable in the caption.
 
 #### Gap 4: A tolerance of 1e-4 cannot be met by any reading of the digitized kernels
 
@@ -115,7 +117,7 @@ a double-precision transcription of the equations, written apart from the kit, u
 assembly with the kit (Critical Assumptions). V1 and V2 are the two visual
 areas; V21 is the V2 to V1 feedback weight. x, y, z, m, s are the paper's cell activities (layer 6, layer 4, layer 2/3,
 layer 4 interneuron, layer 2/3 interneuron); T+ weights the inhibition of layer 2/3 cells z by the interneurons s (eq
-20), and T- the inhibition among interneurons (eq 21); ψ is the shunt offset in eq 20's (z + ψ) factor; Γ is the
+20), and T- the inhibition among interneurons (eq 21); ψ is the shunt offset in eq 20's (z + ψ) factor; λ is eq 20's gain on layer 4 input, λ[y]+; Γ is the
 threshold of the signal function F in eq 13, printed 0.2; W+ and W- are the layer 4 interneuron kernels acting on m;
 H and H_V2 are the bipole kernels of layer 2/3 in V1 and V2. G1 to G5 name RDR-095's figure criteria for Figs 1b,
 1c, 3e, 4c and 5c; G2 (Fig 1c) was an observation there, not a gate. A class I reading is a choice the paper's text leaves open, made by this project; a class T reading is RDR-095's term for a
@@ -163,8 +165,8 @@ Grossberg (2021) on balanced excitation and inhibition; the 2003 paper's figure 
   TiCS paper); Raizada & Grossberg (2003) is 1.12.344. Grossberg & Raizada (2000) is in T3 as 1.12.422 since
   2026-12-07.
 - Grossberg & Raizada (2000) prints three values that differ from the 2001 paper without the 2001 paper naming the
-  change: V21 1.5 against 1, V12^4 2 against 5, λ 2.5 against 1.5 (and δz 0.125 against 0.0125, a rate that does not
-  move a converged readout). The 2001 paper names its other changes from the 2000 model: the sigmoid f on layer 4
+  change: V21 1.5 against 1, V12^4 2 against 5, λ 2.5 against 1.5 (and δz 0.125 against 0.0125, a rate, not run as a candidate: a rate does not move a fixed point, but near the
+  bifurcation it could change which state a run from rest reaches; inferred, not run). The 2001 paper names its other changes from the 2000 model: the sigmoid f on layer 4
   inhibition (eqs 16 to 19 and 23) and direct attention into layer 2/3. These three values are candidates D1 to D4. Both
   papers print eq 21's T- term without a sum over r. Page images read; T2 `dyad_rdr/096-research-13`.
 
@@ -184,7 +186,8 @@ Grossberg (2021) on balanced excitation and inhibition; the 2003 paper's figure 
 Test cheap things first and decide the pass rule before any candidate is scored. RDR-095's post-hoc variants (Gap 1)
 were looked at before this rule existed; they open the tries ledger, and the rule does not claim to predate them.
 
-Candidates, in the order they are run. Each names its free parameters ("none" means a discrete reading) and its
+Candidates. Phase 1 runs the discrete ones (A1b to A6, D1 to D4); Phase 1b fits A4's time, A7 and B, and runs C in
+pairs. Each names its free parameters ("none" means a discrete reading) and its
 predicted direction, as the sign of the change in model values (raise or lower) against the printed model. A7V's, B1's
 and B2's Fig 1 directions come from the post-hoc runs in Gap 1; the others are written before they are run. The column "V1-only" says whether a V1-only figure can test the candidate (see Held out).
 
@@ -204,10 +207,10 @@ and B2's Fig 1 directions come from the post-hoc runs in Gap 1; the others are w
 | B2 | ψ in eq 20 (the shunt offset; the tail beside each bar) | one | ψ up lowers them | ψ up lowers the tail beside each bar | yes |
 | C | Readout [z - Γ]+ in place of [z]+, at the printed Γ = 0.2 | none | lowers them | lowers all values; run only in pairs | yes |
 | D1 | V21 = 1.5, Grossberg & Raizada (2000)'s value, in place of 1 (`096-research-13`) | none | raises them (V21 carries V2's completion into V1; inferred, not run) | raises amounts | no |
-| D2 | V12^4 = 2, Grossberg & Raizada (2000)'s value, in place of 5 | none | lowers them (a weaker drive into V2 layer 4 leaves less completion to feed back; inferred, not run) | lowers amounts | no |
+| D2 | V12^4 = 2, Grossberg & Raizada (2000)'s value, in place of 5 | none | lowers them (a weaker drive into V2 layer 4 leaves less completion to feed back; inferred, not run; the post-hoc V12^4 2.5 kept the runaway, Gap 1) | lowers amounts | no |
 | D3 | λ = 2.5 in eq 20, Grossberg & Raizada (2000)'s value, in place of 1.5 | none | raises them (inferred, not run) | raises amounts | yes |
 | D4 | D1, D2 and D3 together, Grossberg & Raizada (2000)'s three values | none | no direction stated; scored on amount | no direction stated; scored on amount | no |
-| D | Sources: the authors' code, if it exists; Grossberg & Raizada (2000) for printed differences (read: D1 to D4) | n/a | n/a | n/a | n/a |
+| S | Sources: the authors' code, if it exists; Grossberg & Raizada (2000) for printed differences (read; they are D1 to D4) | n/a | n/a | n/a | n/a |
 
 Gap measures, each read against the printed model at the CENTRE reading from rest: the Fig 1 floor measure is the
 model's mean [z]+ over Fig 1b's floor-class samples (eight, both curves, in `gates/fig1b.txt`); the Gap 2 measure is,
@@ -220,7 +223,8 @@ and to worsen the three Gap 2 means; such a candidate is still run and scored al
 pair. Pairs are in scope when each member alone moves at
 least one measure with its predicted sign on the calibration set; a candidate with no stated direction (A3, A6, A7H)
 enters a pair only if it alone moves a measure by more than 0.01, either sign. A1a is a measurement and never enters a
-pair; D4 already combines three readings and never enters a pair. C enters only in a pair whose other member leaves calibration amounts high, that is, a Gap 2 measure above
+pair; D4 already combines three readings and never enters a pair; it is one printed reading, not a search over
+combinations, so the limit on larger combinations below does not apply to it. C enters only in a pair whose other member leaves calibration amounts high, that is, a Gap 2 measure above
 +0.01 on some calibration figure. A pair is fitted on a joint grid of its members' grids (Phase 1b) and counts its free
 parameters together, at most two. At most ten pairs are run; if more are admitted, the ten with the largest
 score are run, where a pair's score is the sum over its two members of the member's largest move on any measure,
@@ -308,15 +312,21 @@ Convergence: a run converges when max |dx/dt| is at most 1e-7, with a cap of t =
 converged at the cap is rerun once to t = 40000; if still not converged it is reported "not converged", a separate
 outcome from bistable, and cannot pass. A run that produces NaN or grows without bound is reported "diverged".
 A4's fitted readout time reads both starts at the same t and is exempt from the converged comparison. Every variant also
-repeats the stiffness check (λ dt at most 0.5 at dt 0.1; dt is halved if it fails).
+repeats the stiffness check (the largest decay rate times dt at most 0.5 at dt 0.1; dt is halved if it fails).
 
 Held out:
 - A qualifying figure is a model simulation figure whose source states its parameters, or states that they are those of
   Raizada & Grossberg (2001), and whose model's equations are those of the FP64 copy up to those parameters. A model
-  with different equations (for example Grossberg & Raizada 2000, if its equations differ) qualifies only if Phase 2
+  with different equations (Grossberg & Raizada 2000's does: Key Discoveries) qualifies only if Phase 2
   lists every difference and builds the figure's model as a named variant of the FP64 copy, test first; otherwise it does not qualify.
   The FP64 copy is run at the figure's stated parameters with the candidate's change and fitted value applied
   unchanged. A figure whose parameters are not stated does not qualify and is not scored.
+- Grossberg & Raizada (2000) Fig 7 is built in Phase 2 as the named variant G2000: the FP64 copy with f replaced by the
+  identity in eqs 17 to 19 and 23, V21 1.5, V12^4 2, λ 2.5, δz 0.125, and no attention terms. Its kernels are the 2001
+  kernels RDR-095 digitized, and Fig 7 qualifies only if Phase 2 finds the 2000 kernel images (its Figs 10 and 11) the
+  same as the 2001 ones. G2000 with no candidate is Fig 7's printed model (Baseline); a candidate's change and fitted
+  value are applied to G2000 unchanged. A figure whose source is Grossberg & Raizada (2000) cannot count for D1 to D4:
+  its model already holds their values, so D is a no-op on it.
 - Baseline: the printed model is run on every held-out stimulus in Phase 3, with the figure's stated parameters and
   no paper data. In Phase 4, after the figure is digitized and sealed and before any candidate is scored, the printed
   model is scored on it. A held-out figure the printed model passes cannot separate a candidate from the printed
@@ -329,10 +339,12 @@ Held out:
   on its stimulus, and are fixed at Phase 3. In Phase 4, before any scoring, each is checked against the digitized
   paper curve; a criterion the paper's own curve fails is dropped and recorded in the ledger, as at Step 0.
 - A figure can test a candidate only if its model has the part the candidate changes. The candidate table's last column
-  says which candidates a V1-only figure can test: A1b and A2 at V1 only, A3, A4, A5, A6, A7W, A7H, B2 and C. It
-  never tests B1, A7V, or A1 and A2 at V2.
+  says which candidates a V1-only figure can test: A1b and A2 at V1 only, A3, A4, A5, A6, A7W, A7H, B2, C and D3. It
+  never tests B1, A7V, D1, D2, D4, or A1 and A2 at V2.
 - Independent figures have different stimulus geometry and come from different experiments. Reprints of one simulation
-  count once; the Polat contrast crossover counts as one with Fig 1.
+  count once (a 2003 reprint of a 2000 figure counts with that figure). Fig 7 is the same experiment as calibration
+  Fig 1, so it is never one of the two independent clean figures "found" needs: a pass on it counts toward
+  "consistent", and a failure on it is a miss.
 - Time-course figures: one model time unit is the figure's printed time unit (inferred, not read; no mapping was found in
   the 2001 paper). If the figure prints no time unit, only the orderings of onset and peak are scored, with no amounts,
   and the figure can count only toward "consistent".
@@ -385,7 +397,8 @@ LAMINART stays at RDR-095's reading in the kit until a candidate is found by the
 
 - Fewer than two qualifying held-out figures exist for a candidate. Then the outcome ladder applies: one figure gives
   "consistent", none gives "calibration fit only", and the RDR closes without a "found" claim for that candidate. If
-  only V1-only figures exist, no V2 candidate (B1, A7V, A1 and A2 at V2) can be found.
+  only V1-only figures exist, no V2 candidate (B1, A7V, D1, D2, D4, A1 and A2 at V2) can be found. Fig 7 is the one V2
+  figure found so far, and alone it gives at most "consistent".
 - Every qualifying held-out figure is capped (more than 20% uninformative samples), or ordering-only, or passed by the
   printed model. Then no candidate can be found: capped and ordering-only figures give "consistent" at best, and
   figures the printed model passes give "calibration fit only". Ordering-only status is known in Phase 2; capped and
@@ -452,15 +465,15 @@ other member's grid. The admitted pairs, their run count and the estimated lab t
 queued; if the estimate exceeds 24 hours of lab-m time, the pairs run only on the owner's go.
 
 Decision after Phase 1b: if no candidate or pair passes the calibration set, the candidate search stops and Phases 3
-to 5 do not run. Phase 2's source steps (D) and its reading of Grossberg & Williamson still run, with the owner's approval for the download and the message, to
+to 5 do not run. Phase 2's source steps (S) and its reading of Grossberg & Williamson still run, with the owner's approval for the message, to
 look for candidates not on this list; a new candidate enters Phase 1 first. With no new candidate, the RDR closes
 negative for the candidates tried. After the Step 0 power-control stop no candidate can be scored on this calibration
 set, so a new one is not run and the RDR closes "inconclusive: envelope too narrow".
 
 ### Phase 2: Sources and held-out stimuli
 
-Fix catalog 1.12.304's metadata; check 1.12.344's version against its DOI. Acquire Grossberg & Raizada (2000), a
-download that needs the owner's approval. Ask the owner whether to contact the authors for code, a message outside the
+Fix catalog 1.12.304's metadata; check 1.12.344's version against its DOI. Grossberg & Raizada (2000) was
+acquired on the owner's request (T3 1.12.422) and read for D1 to D4; build G2000 for its Fig 7 (Held out). Ask the owner whether to contact the authors for code, a message outside the
 team. For each candidate figure, record whether it qualifies (stated parameters), which candidates it can test, and
 which figures it is independent of; check geometry on the page image. For each candidate figure, record whether its
 model's equations are the FP64 copy's, and list any differences (Held out). For each qualifying figure, build its
@@ -542,8 +555,8 @@ values as 0.16 to 0.21, with no cell range (cells 46 to 51 read 0.161 to 0.206);
 
 ### Assumption Verification
 
-Twelve research records (`dyad_rdr/096-research-1` to `-12`); records 6 to 12 are pre-edit captures from files and
-code. Two are verified by spike (the runaway mechanism; RDR-095's measured misses, spreads, mirror asymmetry and
+Fourteen research records (`dyad_rdr/096-research-1` to `-14`); records 6 to 14 are pre-edit captures from files,
+code and the papers. Two are verified by spike (the runaway mechanism; RDR-095's measured misses, spreads, mirror asymmetry and
 attention result). One is documented from the papers (the layer 6 to 4 balance). Two are assumed: that the Grossberg &
 Williamson m drive and T+ derivation matter here (research 3; Phase 1 candidate A1b tests the m drive, and Phase 2's computed T+, if a formula exists, the T+
 derivation), and
@@ -555,7 +568,7 @@ accepting this RDR is that approval.
 
 ### Scope Verification
 
-In scope: the FP64 diagnostics A1 to A6, the fitted candidates (A4's time, A7W, A7H, A7V, B1, B2), pairs, and C in
+In scope: the FP64 diagnostics A1 to A6 and D1 to D4, the fitted candidates (A4's time, A7W, A7H, A7V, B1, B2), pairs, and C in
 pairs; the sources and held-out figures; one
 pre-registered held-out test; a kit change only for a found candidate. Out of scope: larger combinations (reported as
 inconclusive) and G2 as a held-out gate (Fig 1c is calibration). RDR-095's recorded result is not rewritten: a
@@ -566,8 +579,7 @@ kit claim, and any edit to RDR-095's text needs the owner's approval.
 
 A found candidate that needs a kit change goes through the K-record process with RDR-094's view and reruns the
 cARTWORD, LIST PARSE and KG14 bit-identity tests (Phase 5). Phase 1 outputs are committed under
-`docs/laminart/rdr-096/` so every number is reproducible. A download and a message to the authors each need the RDR
-owner's approval.
+`docs/laminart/rdr-096/` so every number is reproducible. A message to the authors needs the RDR owner's approval.
 
 ### Proportionality
 
@@ -648,3 +660,7 @@ LAMINART on the kit, which needs the figures reproduced; no RDR yet names that d
 - 2026-12-07: Accept dispositions for the round-4 residuals (`dyad_rdr/096-gate-latest`): all three by sha 7b964d8, fix check `dyad_rdr/096-fix-check-0345c745a85b`.
 - 2026-12-07: Candidates D1 to D4 added on the owner's go (pre-edit capture `dyad_rdr/096-research-13`): Grossberg &
   Raizada (2000)'s V21, V12^4 and λ, each alone and together, as discrete Phase 1 variants; Phase 1 runs 1,496.
+- 2026-12-07: Fix check `dyad_rdr/096-fix-check-82dca58c4fbf` items fixed on the owner's choice of option 1 (pre-edit
+  capture `dyad_rdr/096-research-14`): Gap 3 corrected; Grossberg & Raizada (2000) Fig 7 qualifies as named variant
+  G2000, not independent of Fig 1; a 2000-paper figure cannot count for D1 to D4; V1-only lists, Risks, Scope, the
+  acquire steps, δz, λ and the sources row id swept.
