@@ -178,8 +178,12 @@ Four research rounds are in T2 `dyad_rdr`:
   scratch sum covers eqs 17 and 19 (kit-K50 revision 3).
   - **Status**: Unverified (the 094 view on revision 3 is pending)
   - **Method**: Source Search (research 2) and Spike (Phase 1 dense-reference test)
-- [ ] The additive form (K51) at e = 1 reproduces every cARTWORD and LIST PARSE gate bit for bit.
-  - **Status**: Unverified
+- [x] The additive form (K51) at e = 1 reproduces every cARTWORD and LIST PARSE gate bit for bit.
+  - **Status**: Verified for cARTWORD (CartwordBitIdentityTest digest, pinned before K51) and for the kernel
+    (KitChangesTest, 100,000 samples bit for bit at e = 1). The LIST PARSE and KG14 kit circuits were built after K51
+    (lamina 3519696, 618db31), so no pre-K51 trajectory exists to compare bits against; their kit fidelity gates pass at
+    e = 1 (ListParseKitTest, Kg14KitTest, the fast Kg14OracleTest). The slow LIST PARSE and KG14 gates run under
+    ART-q1c2.2.13.
   - **Method**: Spike (equivalence test, Phase 1)
 
 ## Proposed Solution
@@ -415,7 +419,9 @@ the FP32 bound against the FP64 copy (the RDR-093 method). Both numbers are reco
 #### Step 1: K51 flag on Shunt
 
 Add the flag e. Test: at e = 1 every cARTWORD and LIST PARSE gate unchanged, bit for bit. Test: at e = 0 eqs 19 and
-21 match term by term (production class, fidelity test).
+21 match term by term (production class, fidelity test). Both run on Layer23, which carries a term list; Layer4 takes
+a single off-surround. The fidelity test holds the one-step quotient to the A0 tolerance (relative 1e-3, absolute 1e-6
+for states below 1), not to the Phase 0 trajectory bound, which measures a different quantity.
 
 #### Step 2: K50 rows from a description
 
@@ -489,7 +495,7 @@ None.
 ## Test Plan
 
 - **Scenario**: a weighted sum over a 3-cell lattice with literal rows — **Verify**: equals the dense product within the FP32 bound.
-- **Scenario**: the additive form (e = 0) on eq 21 with fixed inputs — **Verify**: the integrated step matches the derivative of the same terms within the FP64 bound (no printed equilibrium exists for eq 21).
+- **Scenario**: the additive form (e = 0) on eq 21 with fixed inputs — **Verify**: the integrated step matches the derivative of the same terms within the A0 fidelity tolerance, relative 1e-3 and absolute 1e-6 (no printed equilibrium exists for eq 21).
 - **Scenario**: cARTWORD and LIST PARSE gates with the kit changes in place — **Verify**: unchanged results at e = 1.
 - **Scenario**: the LGN step (eq 4) against the printed ODE — **Verify**: the integrated step matches within the FP64 bound.
 - **Scenario**: mutation: flip eq 17's drive sign, drop the (1 - y) factor — **Verify**: the Phase 2 test fails each time.
