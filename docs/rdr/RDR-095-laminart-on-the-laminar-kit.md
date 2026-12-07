@@ -482,7 +482,10 @@ gate G1 and G3 on the calibration figures (1b, 3), where the kernel
 scale R1 is set. The calibration fits R1 only, with R2 at its digitized shape. Its rule is ordered: the sign and ordering of G1 and G3 must match before any amount is compared, and each amount must lie within its Phase 0 sigma. Before the calibration run, the digitized G4 and G5 values are written to T2 with their hash, and the calibration run reads only G1 and G3. Then run G4 and G5 on the held-out figures (4c, 5c) with the readings frozen. The stiffness check is
 repeated at the calibrated readings.
 
-Readout (decided 2026-12-07, before any gate value was read; T2 `dyad_rdr/095-gate-readout`). Every gate reads [z]+, V1
+Readout (decided 2026-12-07, before any gate was scored; T2 `dyad_rdr/095-gate-readout`). One exposure came first: while
+the gate file headers were surveyed, the first three data lines of each held-out file were printed to the session (the
+first two fig4c samples were below the axis). The file hashes held, and every held-out sample misses by more than any
+readout choice could move it, so the exposure does not change a verdict. Every gate reads [z]+, V1
 layer 2/3 z rectified at 0, in the orientation plane of the stimulus bars (Fig 1 vertical; Figs 3, 4, 5 horizontal). A
 curve cell is the mean over the two cells across a 2-wide bar, along its axis; Fig 3e's value is the mean over the target
 bar's 14 cells. G1 compares the centre cells 17 and 18 (facilitation, with flankers above without, first); G3 compares
@@ -491,16 +494,28 @@ sample counts as a floor, since a rectified readout cannot be negative. Runs fol
 to t = 10000 and is read there. The FP32 error at the readout values is measured, and its treatment stated, before any
 gate is scored.
 
-Result (2026-12-07; T2 `dyad_rdr/095-gate-results`, files in `docs/laminart/gates-results/CENTRE`). The FP32 kit agrees
-with its FP64 copy to 2.4e-5 at every readout value, so the kit claim holds. The figure claim does not reproduce at
-the printed parameters. G1 and G3 match on ordering (facilitation margins +0.076 and +0.124; iso 0.0995 < cross 0.1550
-< alone 0.1587), and every amount misses its sigma of 1e-4, by 0.03 to 0.10. G4 and G5 miss at all 95 compared samples;
-the seal on the held-out values held. The stiffness check at these readings repeats Phase 0's. The cause, found after
-scoring and pinned by `LaminartV2RunawayTest`: V1 alone holds the background at 0, but V2's layer 2/3 completes outward
-over the lattice and drives V1 through V21 and layer 4, lifting V1's background to about 0.2; the printed V2 T+ scale
-(0.625) sits past a bifurcation between 0.7 and 0.8. Separately, eq 20 with ψ = 0.5 leaves a tail of about 0.13 beside
-each bar. Variants tried after scoring (V2 T+ 1.0, ψ = 1, Γ = 0.3 and others) stop the runaway but reproduce no
-figure; they are post hoc and are not results. Finding what the printed model leaves out is RDR-096.
+Result (2026-12-07; T2 `dyad_rdr/095-gate-results`, files in `docs/laminart/gates-results/CENTRE`). The kit claim rests
+on the Phase 1 to 3 expression and mutation tests (Closure of Gap 4); the gate runs add that the FP32 kit agrees with its
+FP64 copy to 2.4e-5 at every readout value. Both check the kit against this RDR's reading of the equations, not the
+reading itself. The figure claim does not reproduce at the printed parameters, under that reading. G1 and G3 match on
+ordering (facilitation margins +0.076 and +0.124; iso 0.0995 < cross 0.1550 < alone 0.1587), and every amount misses
+its sigma of 1e-4, by 0.03 to 0.10; the three G3 bars are each about 0.095 low. G4 and G5 miss at all 93 compared
+samples (G4 44, G5 49; two clipped-end samples are not compared); the model is low inside the line and on the
+segments and high past the line ends. The Fig 1c observation goes the paper's way (with flankers 0.085 and 0.079
+against 0.291 and 0.290 without) but not by the paper's amounts. The stiffness check at these readings repeats Phase
+0's. The kernel sensitivity readings (FLOOR, CEILING, ZERO_AT_HALF) are pending; these verdicts are at the CENTRE
+reading.
+
+Diagnosis after scoring, on Fig 1 low contrast only (`LaminartV2RunawayTest`; T3
+`debug-finding-laminart-v2-runaway-background-z`). V1 alone holds the background at 0. With V2, V2's layer 2/3
+completes outward along the bar axis and drives V1 through V21 and layer 4, lifting V1's background to about 0.2. This
+is the layer 6 to layer 4 path of Gap 5, used as a driving term. Of four V2 T+ scales sampled, the converged state
+changes kind between 0.7 and 0.8; the printed 0.625 is on the runaway side. Separately, eq 20 with ψ = 0.5 leaves a tail
+of about 0.13 beside each bar. This explains the floors of Fig 1b. It does not explain the amounts, which are low on
+Figs 3, 4 and 5 where a raised background would push them up. The amount misses are unexplained. Variants tried after
+scoring (V2 T+ 1.0, ψ = 1, Γ = 0.3 and others) stop the runaway but reproduce no figure: at V2 T+ 1.0 the Fig 1 amounts
+are about 0.13 high. They are post hoc and are not results. The readout-time check was run on Fig 1 low only. The
+search for the difference, printed or unprinted, is RDR-096.
 
 ### Phase 4: Report
 
@@ -542,7 +557,7 @@ None.
 
 Named before any reading is selected. Calibration: Figs 1b and 3 (G1 and G3), which set R1. Held out: Figs 4c and 5c
 (G4 and G5), which choose no reading. Not gated: G2 (the high-contrast crossover; the caption shows only the low-contrast
-curve, so no digitized value exists to gate) and Fig 2 (the model's curve is not separable in the caption). Both are out of
+curve, so it is not gated; Phase 0 digitized Fig 1c, which is read as an observation only) and Fig 2 (the model's curve is not separable in the caption). Both are out of
 scope for this RDR and are listed as open. The layer 6 to 4 reading (Gap 5) is not chosen on Figs 4c and 5c.
 
 ### Closure of Gap 4
