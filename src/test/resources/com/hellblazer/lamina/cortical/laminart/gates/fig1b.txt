@@ -1,0 +1,37 @@
+# Fig 1b, V1 layer 2/3 output cross-section, low contrast (I = 0.1)
+# Source: Raizada & Grossberg, Visual Cognition 2001 (CAS/CNS TR-2000-008, revised Nov 3 2000), DEVONthink 7D3DC63E-AA56-437F-AAC3-19760E87FD76, vector path in the PDF content stream, read exactly.
+# Axis maps fitted from the tick marks and their labels; max y-map residual 9.1e-07 (value units), x samples sit on integer cells within 0.005.
+# status: value = sample on an integer cell inside the axes; floor = sample at exactly 0 (Fig 1 plots rectified output, so 0 is a value);
+# below-axis = sample under the axes floor, drawn under MATLAB's clip path, the value is the path geometry (class I reading, not seen on the page);
+# clipped-end = a point MATLAB cut at its clip margin, off the integer cells; not a sample, never compared.
+# curve x(cell, 1-indexed) y status
+with_flankers 1.0032 0.000001 floor
+with_flankers 8.0011 0.000001 floor
+with_flankers 9.0036 0.226894 value
+with_flankers 9.9995 0.250284 value
+with_flankers 11.0020 0.250569 value
+with_flankers 11.9982 0.242044 value
+with_flankers 13.0004 0.055586 value
+with_flankers 14.0029 0.053218 value
+with_flankers 14.9990 0.076041 value
+with_flankers 16.0015 0.248673 value
+with_flankers 17.0038 0.256343 value
+with_flankers 17.9999 0.256343 value
+with_flankers 19.0024 0.248673 value
+with_flankers 19.9983 0.075946 value
+with_flankers 21.0008 0.053218 value
+with_flankers 22.0033 0.055586 value
+with_flankers 22.9994 0.242044 value
+with_flankers 24.0017 0.250569 value
+with_flankers 24.9978 0.250284 value
+with_flankers 26.0003 0.226799 value
+with_flankers 27.0026 0.000001 floor
+with_flankers 34.0005 0.000001 floor
+without_flankers 1.0032 0.000001 floor
+without_flankers 14.9990 0.000001 floor
+without_flankers 16.0015 0.197728 value
+without_flankers 17.0038 0.241098 value
+without_flankers 17.9999 0.241098 value
+without_flankers 19.0024 0.197633 value
+without_flankers 19.9983 0.000001 floor
+without_flankers 34.0005 0.000001 floor

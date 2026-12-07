@@ -1,0 +1,10 @@
+# Fig 3e, V1 layer 2/3 output at the target bar
+# Source: Raizada & Grossberg, Visual Cognition 2001 (CAS/CNS TR-2000-008, revised Nov 3 2000), DEVONthink 7D3DC63E-AA56-437F-AAC3-19760E87FD76, vector path in the PDF content stream, read exactly.
+# Axis maps fitted from the tick marks and their labels; max y-map residual 3e-05 (value units), x samples sit on integer cells within 0.005.
+# status: value = sample on an integer cell inside the axes; floor = sample at exactly 0 (Fig 1 plots rectified output, so 0 is a value);
+# below-axis = sample under the axes floor, drawn under MATLAB's clip path, the value is the path geometry (class I reading, not seen on the page);
+# clipped-end = a point MATLAB cut at its clip margin, off the integer cells; not a sample, never compared.
+# curve x(cell, 1-indexed) y status
+bar_alone bar 0.257342 value
+iso_orientation bar 0.194231 value
+cross_orientation bar 0.250050 value

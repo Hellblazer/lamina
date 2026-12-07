@@ -1,0 +1,56 @@
+# Fig 5c, V1 layer 2/3 cross-section, attention at the left end of a dotted line (I = 0.3)
+# Source: Raizada & Grossberg, Visual Cognition 2001 (CAS/CNS TR-2000-008, revised Nov 3 2000), DEVONthink 7D3DC63E-AA56-437F-AAC3-19760E87FD76, vector path in the PDF content stream, read exactly.
+# Axis maps fitted from the tick marks and their labels; max y-map residual 0.0001 (value units), x samples sit on integer cells within 0.005.
+# status: value = sample on an integer cell inside the axes; floor = sample at exactly 0 (Fig 1 plots rectified output, so 0 is a value);
+# below-axis = sample under the axes floor, drawn under MATLAB's clip path, the value is the path geometry (class I reading, not seen on the page);
+# clipped-end = a point MATLAB cut at its clip margin, off the integer cells; not a sample, never compared.
+# curve x(cell, 1-indexed) y status
+layer23_cross_section 1.0002 0.173260 value
+layer23_cross_section 1.9985 0.219168 value
+layer23_cross_section 2.9968 0.321400 value
+layer23_cross_section 4.0045 0.401385 value
+layer23_cross_section 5.0028 0.507168 value
+layer23_cross_section 6.0011 0.569405 value
+layer23_cross_section 6.9994 0.567749 value
+layer23_cross_section 7.9979 0.499356 value
+layer23_cross_section 8.9962 0.407775 value
+layer23_cross_section 10.0037 0.342459 value
+layer23_cross_section 11.0020 0.306964 value
+layer23_cross_section 12.0005 0.287795 value
+layer23_cross_section 12.9988 0.362101 value
+layer23_cross_section 13.9971 0.436884 value
+layer23_cross_section 15.0046 0.453921 value
+layer23_cross_section 16.0029 0.455815 value
+layer23_cross_section 17.0014 0.440430 value
+layer23_cross_section 17.9997 0.196214 value
+layer23_cross_section 18.9980 0.175389 value
+layer23_cross_section 19.9963 0.162137 value
+layer23_cross_section 21.0040 0.150306 value
+layer23_cross_section 22.0023 0.329918 value
+layer23_cross_section 23.0006 0.429311 value
+layer23_cross_section 23.9989 0.426472 value
+layer23_cross_section 24.9972 0.229580 value
+layer23_cross_section 26.0049 0.103211 value
+layer23_cross_section 27.0032 0.097771 value
+layer23_cross_section 28.0015 0.096821 value
+layer23_cross_section 28.9999 0.098716 value
+layer23_cross_section 29.9982 0.213489 value
+layer23_cross_section 30.9965 0.421265 value
+layer23_cross_section 32.0042 0.421265 value
+layer23_cross_section 33.0025 0.210650 value
+layer23_cross_section 34.0008 0.094220 value
+layer23_cross_section 34.9991 0.090431 value
+layer23_cross_section 35.9974 0.090197 value
+layer23_cross_section 36.9957 0.093982 value
+layer23_cross_section 38.0034 0.209228 value
+layer23_cross_section 39.0017 0.421265 value
+layer23_cross_section 40.0000 0.419371 value
+layer23_cross_section 40.9983 0.191480 value
+layer23_cross_section 41.9966 0.060854 value
+layer23_cross_section 43.0043 0.050203 value
+layer23_cross_section 44.0026 0.040501 value
+layer23_cross_section 45.0009 0.033873 value
+layer23_cross_section 45.9992 0.025593 value
+layer23_cross_section 46.9975 0.009735 value
+layer23_cross_section 47.9958 0.000034 value
+layer23_cross_section 51.0001 0.000034 value

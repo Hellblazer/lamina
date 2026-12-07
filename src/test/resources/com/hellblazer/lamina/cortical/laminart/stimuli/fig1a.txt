@@ -1,0 +1,30 @@
+# Fig 1a, three collinear vertical bars (crop of the run grid; the run grid is 34 cells along the bar axis)
+# Source: Raizada & Grossberg, Visual Cognition 2001 (CAS/CNS TR-2000-008, revised Nov 3 2000), DEVONthink 7D3DC63E-AA56-437F-AAC3-19760E87FD76, pdfimages object 003-001, 8x26 raster, one pixel per model cell, row 0 at the top.
+# Entries: 1 = stimulus, 0 = background
+size 26 8
+0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0
+0 0 0 1 1 0 0 0
+0 0 0 1 1 0 0 0
+0 0 0 1 1 0 0 0
+0 0 0 1 1 0 0 0
+0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0
+0 0 0 1 1 0 0 0
+0 0 0 1 1 0 0 0
+0 0 0 1 1 0 0 0
+0 0 0 1 1 0 0 0
+0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0
+0 0 0 1 1 0 0 0
+0 0 0 1 1 0 0 0
+0 0 0 1 1 0 0 0
+0 0 0 1 1 0 0 0
+0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0

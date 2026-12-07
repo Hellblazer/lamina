@@ -1,0 +1,22 @@
+# Fig 7b right, W- from orientation r=2 to k=1
+# Source: Raizada & Grossberg, Visual Cognition 2001 (CAS/CNS TR-2000-008, revised Nov 3 2000), DEVONthink 7D3DC63E-AA56-437F-AAC3-19760E87FD76, pdfimages object 028-042, a 13x13 indexed raster read losslessly.
+# Colormap: MATLAB gray(64), linear. Entry i (0..63) covers values [cmin + i*d, cmin + (i+1)*d), d = (cmax - cmin)/64.
+# cmin 0.0 cmax 4.0 (pinned: tick labels 0 and 4 sit on the bar ends).
+# Value used: cmin + (i + 0.5)*d. Error bound d/2; sd d/sqrt(12). No entry reaches 63, so nothing is clipped at cmax.
+# Layout: row r, column c is the MATLAB matrix element (r+1, c+1), drawn with row 1 at the top (axis ij). Centre cell is (h/2, w/2).
+cmin 0.0
+cmax 4.0
+size 13 13
+ 0  0  0  3  7  7  6  7  7  3  0  0  0
+ 0  2  5  6  7  7  6  7  7  6  4  2  0
+ 0  5  8  8  7  6  6  6  7  8  7  5  0
+ 3  7  8  9  8  6  5  6  7  8  8  6  3
+ 7  8  8  8  7  6  4  5  7  7  7  7  7
+ 8  7  7  6  6  4  3  4  5  6  7  7  7
+ 7  7  6  5  4  3  2  3  4  5  6  7  7
+ 7  7  7  6  5  4  3  4  6  7  7  8  8
+ 7  7  7  7  7  5  4  6  8  8  8  8  7
+ 3  6  8  8  7  6  5  6  8  9  9  7  4
+ 0  4  7  8  7  6  5  6  8  8  8  5  0
+ 0  2  4  6  7  6  6  6  7  6  4  2  0
+ 0  0  0  3  6  6  6  6  6  3  0  0  0
