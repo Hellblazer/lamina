@@ -2,7 +2,8 @@
 # Source: Raizada & Grossberg, Visual Cognition 2001 (CAS/CNS TR-2000-008, revised Nov 3 2000), DEVONthink 7D3DC63E-AA56-437F-AAC3-19760E87FD76, pdfimages object 029-044, a 17x17 indexed raster read losslessly.
 # Colormap: MATLAB gray(64), linear. Entry i (0..63) covers values [cmin + i*d, cmin + (i+1)*d), d = (cmax - cmin)/64.
 # cmin 0.0 cmax 0.9005 (fitted: tick-label positions, label-centre bias 0.88 pt removed (measured on Fig 7); bound +-0.002).
-# Value used: cmin + (i + 0.5)*d. Error bound d/2; sd d/sqrt(12). No entry reaches 63, so nothing is clipped at cmax.
+# Value used: 0 for entry 0 (outside the kernel support; class I reading), cmin + (i + 0.5)*d otherwise.
+# Error bound d/2 on a nonzero entry (sd d/sqrt(12)); an entry-0 cell lies in [0, d). No entry reaches 63, so nothing is clipped at cmax.
 # Layout: row r, column c is the MATLAB matrix element (r+1, c+1), drawn with row 1 at the top (axis ij). Centre cell is (h/2, w/2).
 cmin 0.0
 cmax 0.9005
