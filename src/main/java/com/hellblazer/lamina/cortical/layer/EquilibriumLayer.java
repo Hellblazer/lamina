@@ -20,8 +20,8 @@ import com.hellblazer.lamina.cortical.pathway.TermSet;
  * complex-cell C (a sum of rectified terms), x (itself an equilibrium of nonnegative P), or the Hill of eq 18 and
  * 23, nonnegative for any argument only because its exponent 6 is even. y and z can go negative (floors 1 and psi)
  * and no equilibrium population reads them linearly. With {@code -Dlamina.cortical.rateCheck=true} a denominator at
- * or below 0 or a non-finite result throws. Evaluation order among equilibrium populations (x before y, V2 before V1) is the
- * module's step order, RDR-095 Phase 1 Step 6 (K57).
+ * or below 0 or a non-finite result throws. Evaluation order among equilibrium populations is derived from the term graph by
+ * the staged step ({@code AreaPair}, K57, RDR-095 Phase 1 Step 6): x_V2, x_V1, y_V2, y_V1 for LAMINART.
  */
 public final class EquilibriumLayer implements Layer {
 

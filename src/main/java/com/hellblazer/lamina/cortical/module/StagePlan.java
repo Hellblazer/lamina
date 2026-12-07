@@ -29,8 +29,10 @@ import java.util.List;
  * population depends on another whose write interval one of its terms reads; the order is a topological sort of
  * those dependencies, ties broken by the population's index among its area's equilibria, the upper area first (so
  * x_V2, x_V1, y_V2, y_V1 for LAMINART); a cycle is refused. Phase A' is every reduction whose output an
- * equilibrium population reads, closed over reductions that read other reductions; it runs before the
- * equilibrium stage, so an A' reduction that reads an equilibrium population is refused.
+ * equilibrium population reads. It runs before the equilibrium stage and in no order among its reductions, so an A'
+ * reduction that reads an equilibrium population or another reduction's output is refused. The algebraic chain's
+ * writes are not declared, so an A' reduction that reads a chain output is not detected here (it would read the
+ * chain's value at t).
  */
 final class StagePlan {
 
@@ -110,25 +112,26 @@ final class StagePlan {
             }
         }
 
-        // phase A': reductions an equilibrium reads, closed over reductions that A' reductions read
+        // phase A': the reductions an equilibrium reads. A' runs its reductions in kind order with no ordering among
+        // them, so one that reads another reduction's output (A' or a phase-A value at t) is refused, as is one that
+        // reads an equilibrium population, which is evaluated after A'.
         boolean[] inPrime = new boolean[reductions.size()];
-        List<List<Access>> frontier = new ArrayList<>();
-        for (Node n : nodes) frontier.add(n.reads());
-        while (!frontier.isEmpty()) {
-            List<Access> reads = frontier.remove(frontier.size() - 1);
-            for (int r = 0; r < reductions.size(); r++) {
-                if (!inPrime[r] && any(reads, reductions.get(r).write())) {
-                    inPrime[r] = true;
-                    frontier.add(reductions.get(r).reads());
-                }
-            }
+        for (int r = 0; r < reductions.size(); r++) {
+            for (Node n : nodes) if (any(n.reads(), reductions.get(r).write())) inPrime[r] = true;
         }
         for (int r = 0; r < reductions.size(); r++) {
             if (!inPrime[r]) continue;
+            Reduction red = reductions.get(r);
             for (Node n : nodes) {
-                if (any(reductions.get(r).reads(), n.write())) {
-                    throw new IllegalArgumentException("phase A' " + reductions.get(r).name() + " reads " + n.name()
+                if (any(red.reads(), n.write())) {
+                    throw new IllegalArgumentException("phase A' " + red.name() + " reads " + n.name()
                                                        + ", which is evaluated after phase A'");
+                }
+            }
+            for (Reduction other : reductions) {
+                if (any(red.reads(), other.write())) {
+                    throw new IllegalArgumentException("phase A' " + red.name() + " reads " + other.name()
+                                                       + "; phase A' reductions have no order among them");
                 }
             }
         }

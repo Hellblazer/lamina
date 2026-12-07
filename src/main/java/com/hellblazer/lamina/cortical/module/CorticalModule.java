@@ -99,7 +99,10 @@ public final class CorticalModule {
     /** The current slab. Zero-copy: callers read it in place and must not hold it across {@link #swap}. */
     public float[] state() { return cur; }
 
-    /** The layers, in step order (a copy). */
+    /**
+     * The layers, in construction order (a copy). Integrated layers step in this order; equilibrium populations are
+     * evaluated in the staged step's derived order ({@link AreaPair#equilibriumOrder}).
+     */
     public Layer[] layers() { return layers.clone(); }
 
     /** Scratch of the last phase A. */
@@ -129,9 +132,10 @@ public final class CorticalModule {
 
     /**
      * Phase B: every integrated layer writes the next slab. Equilibrium populations are not stepped here; the
-     * staged step evaluates them ({@link AreaPair}, K57). With none, this is every layer, as before.
+     * staged step evaluates them ({@link AreaPair}, K57). With none, this is every layer, as before. Package-private
+     * so that a module is stepped only through {@link AreaPair}, which evaluates its equilibria.
      */
-    public void phaseB(float dt) {
+    void phaseB(float dt) {
         for (Layer l : integrated) {
             l.step(table, next, batch, dt);
         }

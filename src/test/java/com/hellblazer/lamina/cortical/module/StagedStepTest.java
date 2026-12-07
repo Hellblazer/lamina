@@ -322,6 +322,64 @@ class StagedStepTest {
     }
 
     /**
+     * The dependency, not the tie-break, decides: y is listed first (index 0) and reads x (index 1), so x is solved
+     * first. Solved in index order, y would read x before x is solved and a second pass would move it.
+     */
+    @Test
+    void dependencyOrderOverridesTheTieBreak() {
+        var y = new EquilibriumLayer(0, CELLS, PLAIN, new Term[] {new Linear(2f, cur(W))}, none());
+        var x = new EquilibriumLayer(W, CELLS, PLAIN, new Term[] {new Linear(3f, input(0))}, none());
+        var lower = new CorticalModule(2 * CELLS, 0, BATCH, new Total[0], new WeightedSum[0], new Masking[0],
+                                       new Layer[] {y, x});
+        var upper = new CorticalModule(CELLS, 0, BATCH, new Total[0], new WeightedSum[0], new Masking[0],
+                                       new Layer[0]);
+        var pair = new AreaPair(lower, upper, new Projection(none(), none(), new Habituated[0], new Habituated[0]));
+        assertEquals(List.of(x, y), pair.equilibriumOrder());
+        float[] in = drive();
+        pair.solveEquilibria(in);
+        float[] once = lower.state().clone();
+        for (int k = 0; k < W; k++) assertTrue(once[k] > 0f, "y read the solved x: " + k);
+        pair.solveEquilibria(in);
+        assertArrayEquals(once, lower.state(), "one pass in the derived order is already the fixed point");
+    }
+
+    /** Phase A' reductions run with no order among them, so one that reads another reduction's output is refused. */
+    @Test
+    void aPhaseAPrimeReductionThatReadsAnotherReductionIsRefused() {
+        var first = new WeightedSum(new Linear(1f, input(0)), ring(), 0);
+        var second = new WeightedSum(new Linear(1f, scratch(0)), ring(), W);
+        var x = new EquilibriumLayer(0, CELLS, PLAIN, new Term[] {new Linear(1f, scratch(W))}, none());
+        var lower = new CorticalModule(CELLS, 2 * CELLS, BATCH, new Total[0], new WeightedSum[] {first, second},
+                                       new Masking[0], new Layer[] {x});
+        var upper = new CorticalModule(CELLS, 0, BATCH, new Total[0], new WeightedSum[0], new Masking[0],
+                                       new Layer[0]);
+        var projection = new Projection(none(), none(), new Habituated[0], new Habituated[0]);
+        var e = assertThrows(IllegalArgumentException.class, () -> new AreaPair(lower, upper, projection));
+        assertTrue(e.getMessage().contains("weighted sum 0"), e.getMessage());
+    }
+
+    /** After {@link AreaPair#invalidate}, the next step solves the equilibria again from the current state first. */
+    @Test
+    void invalidateMakesTheNextStepSolveFirst() {
+        float[] in = drive(), changed = drive();
+        for (int k = 0; k < changed.length; k++) changed[k] *= .5f;
+        var a = fixture(true);
+        var b = fixture(true);
+        a.pair().step(in, .1f);
+        b.pair().step(in, .1f);
+        a.pair().invalidate();
+        a.pair().step(changed, .1f);
+        b.pair().solveEquilibria(changed);
+        b.pair().step(changed, .1f);
+        assertArrayEquals(b.lower().state(), a.lower().state());
+        assertArrayEquals(b.upper().state(), a.upper().state());
+        var c = fixture(true);
+        c.pair().step(in, .1f);
+        c.pair().step(changed, .1f);
+        assertFalse(java.util.Arrays.equals(c.lower().state(), a.lower().state()), "without it the step differs");
+    }
+
+    /**
      * K57 test 5: the rate check does not flag an equilibrium population. A drive that moves an integrated twin by
      * far more than the Euler bound in one step leaves the equilibrium population's step quiet.
      */

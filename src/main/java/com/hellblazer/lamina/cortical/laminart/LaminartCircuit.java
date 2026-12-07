@@ -168,9 +168,10 @@ public final class LaminartCircuit {
     /**
      * Load member b's stimulus: the retina's [u+]+ and [u-]+ from {@code image} (rows x cols, already scaled by the
      * figure's input strength), and attention {@code peak exp(-d^2 / (2 sd^2))} centred at (row, col), replicated over
-     * orientation (0 peak for none).
+     * orientation (0 peak for none). The equilibria are solved again from the current state before the next step.
      */
     public void stimulus(float[] image, int b, float peak, float row, float col) {
+        pair.invalidate();
         float[] um = new float[n * batch];
         float[] up = new float[n * batch];
         frontEnd.retina(image, b, up, um, 0);

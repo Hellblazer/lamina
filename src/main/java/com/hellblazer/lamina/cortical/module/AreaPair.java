@@ -19,8 +19,8 @@ import java.util.List;
  * (LAMINART's S and C, eqs 10-12) into the next slabs; (5) the equilibrium populations of both areas in their
  * derived order (x_V2, x_V1, y_V2, y_V1 for LAMINART), each an exact solve from the t+dt values, into the next
  * slabs. The order and the A' set come from the term graph at construction ({@link StagePlan}), which refuses an
- * equilibrium cycle. Before the first staged step, the equilibria are solved from the initial state
- * ({@link #solveEquilibria}), unless the caller has done so.
+ * equilibrium cycle. Before the first staged step, and the first after {@link #invalidate}, the
+ * equilibria are solved from the current state ({@link #solveEquilibria}), unless the caller has done so.
  */
 public final class AreaPair {
 
@@ -116,9 +116,16 @@ public final class AreaPair {
 
     /**
      * Solve the equilibria (and run the chain) in the current slabs from the current state: phase A of both, the
-     * chain, then each equilibrium population in order. The staged step calls this before its first step; call it
-     * again after loading a new initial state.
+     * chain, then each equilibrium population in order. The staged step calls this before its first step and after
+     * {@link #invalidate}; call it directly to read the t = 0 values before stepping.
      */
+    /**
+     * Mark the equilibria stale: the next staged step solves them from the current state first. Call after writing a
+     * new initial state or changing the input, since an equilibrium population is an algebraic function of both and
+     * phase A reads its value at t.
+     */
+    public void invalidate() { solved = false; }
+
     public void solveEquilibria(float[] input) {
         if (plan == null) {
             return;
