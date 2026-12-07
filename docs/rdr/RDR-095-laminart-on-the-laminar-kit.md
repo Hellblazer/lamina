@@ -246,7 +246,7 @@ withdrawn: it compounds along the algebraic chain and can oscillate in the layer
 Terms, with the kit kind each one uses:
 - Layer 6 (eq 14, equilibrium per K55): P = alpha C (Linear, alpha = 0.5) + phi F(z) (Rectified, Gamma = 0.2)
   + V21 x of V2 (Linear, on the other module's buffer; V21 = 1) + att (Linear, on the input buffer); Q = 0. The value is
-  x = P / (1 + P), decay 1, ceiling 1, floor 0. Eq 15's printed form is to be checked on the page image (K55 test 2).
+  x = P / (1 + P), decay 1, ceiling 1, floor 0. Eq 15's printed form was checked on the page image in Phase 0 (K55 test 2).
 - Layer 4 pyramids (eq 17, equilibrium per K55): P = C (Linear) + eta+ x (Linear, same module, layer 6 slab); Q = a
   Hill (mu = 2, nu = 1.1, n = 6) over an ungated WeightedSum of m over the W+ rows (K50). Decay 1, ceiling 1, floor 1,
   so y = (P - Q) / (1 + P + Q), for the (y + 1) factor.
@@ -286,7 +286,7 @@ step(dt): phase A reductions (weighted sums over rows); phase B cell updates, on
 | Inter-area connections | `pathway.Projection` | Reuse. No change (K52 withdrawn). |
 | Staged step order (K57) | `module.AreaPair`, `module.CorticalModule` stepping | Extend: a staged variant with phase A', one swap and the algebraic stage. Circuits without equilibrium populations keep the current order. |
 | Input front end (K56, reopens K53) | none | New: the LGN in the loop, with a product term (K56). |
-| Equilibrium populations (K55) | `layer.Shunt`, `Kernels.shuntRate` | Extend: a flag for the closed form x = (c P - f Q)/(d + P + Q). Layer 6 and layer 4 pyramids. |
+| Equilibrium populations (K55) | `layer.Shunt`, `Kernels.shuntRate` | New: `layer.EquilibriumLayer`, a separate layer class rather than a flag, so the integrated step is untouched; the closed form x = (c P - f Q)/(d + e P + Q) is `Kernels.shuntEquilibrium`, beside `shuntRate`. Layer 6 and layer 4 pyramids. |
 | Layers 6, 4, 2/3 | `layer.Layer6`, `layer.Layer23` | Reuse for the integrated interneurons and z. Layer 6 and layer 4 pyramids use K55. |
 | Fidelity harness | `OdeFidelityChecker` (dyad tests) | Reuse; drive the production step. |
 
@@ -433,7 +433,8 @@ the same matrix.
 
 Build layer 6 (eq 14) and the layer 4 pyramids (eq 17) as equilibrium populations, decay 1, ceiling 1, floors 0 and 1.
 Test: at a fixed input, the closed form equals the same population integrated to steady state, within tolerance (K55
-test 1); the mutation that drops the floor term fails.
+test 1); the mutation that drops the floor term fails. As built: `layer.EquilibriumLayer` with `Kernels.shuntEquilibrium`;
+K55 tests 4 and 5 (cycle refusal, RateCheck skip) are carried by Step 6.
 
 #### Step 4: Lattice index (no kit change)
 
