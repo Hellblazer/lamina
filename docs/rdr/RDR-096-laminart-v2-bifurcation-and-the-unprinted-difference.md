@@ -222,8 +222,8 @@ negative.
 
 Figures are scored one at a time and never pooled. A figure passes when every shape criterion for it passes and its
 amount criterion passes. The calibration set (every figure RDR-095 read: 1b, 1c, 3e, 4c, 5c) passes when every figure
-in it that the power control leaves in passes, and cannot pass when fewer than two figures are left (power control,
-below).
+in it passes, an underpowered figure being scored without its value samples, and cannot pass when fewer than two
+figures keep their value samples (power control, below).
 
 Shape criteria, restated from RDR-095's pre-declared gate criteria (`dyad_rdr/095-research-3`: sign and ordering
 before any amount) and made operational. Regions of Figs 4 and 5 are taken from the stimulus rasters, not from any
@@ -276,11 +276,14 @@ Amount criterion:
   value). A figure's power is the number of draws that pass at 80%. Leaving one of the four readings out is not used:
   each sample has exactly two readings outside the other three's range, so the four fractions sum to about 2 and one is
   always at or below 50%, whatever the circuit does (`096-research-10`). A calibration figure with fewer than 6 of 8
-  draws passing is underpowered: it is reported, its candidate results are labelled "envelope too narrow", and it is
-  excluded from the calibration conjunction. If fewer than two calibration figures are left, the calibration set
+  draws passing is underpowered: it is reported, and its value samples are not compared (their results are labelled
+  "envelope too narrow"). Its shape criteria stay in the calibration conjunction, because they are sign and ordering
+  tests that the envelope's width does not decide; its amount criterion is scored on its floor and below-axis samples
+  alone, at the same 80%, because the floor rule does not read the paper's value; a figure with neither has no amount
+  criterion (`096-research-12`). If fewer than two calibration figures keep their value samples, the calibration set
   cannot gate: no candidate can pass calibration, the candidate search stops at Step 0 (Phases 1 and 1b and the pairs
   do not run), and the RDR closes "inconclusive: envelope too narrow", not negative for the candidates. If Fig 1b is underpowered, the RDR says
-  so, because the floors are the problem this RDR is about.
+  so; its floor samples still gate, because the floors are the problem this RDR is about.
 
 Fitting: a free parameter is fitted on the calibration set only, at the CENTRE kernel reading, by grid search over the
 grid named for it in Phase 1b, over the grid points that converged (non-converged and diverged points are reported and excluded),
@@ -308,6 +311,10 @@ Held out:
   no paper data. In Phase 4, after the figure is digitized and sealed and before any candidate is scored, the printed
   model is scored on it. A held-out figure the printed model passes cannot separate a candidate from the printed
   model; it is reported and does not count on the ladder. This is not a scoring of any candidate.
+- Power: the power control's eight kernel draws (the same seeds and rules) are run on every held-out stimulus in Phase
+  3, with no paper data. In Phase 4, after sealing and before any candidate is scored, each held-out figure's power is
+  computed as for a calibration figure. An underpowered held-out figure's value samples are not compared; its shape
+  criteria and floor and below-axis samples still are, so a failure there is still a failure.
 - Shape criteria for each held-out figure are written in Phase 2, from the figure's caption and text, before any run
   on its stimulus, and are fixed at Phase 3. In Phase 4, before any scoring, each is checked against the digitized
   paper curve; a criterion the paper's own curve fails is dropped and recorded in the ledger, as at Step 0.
@@ -320,7 +327,7 @@ Held out:
   the 2001 paper). If the figure prints no time unit, only the orderings of onset and peak are scored, with no amounts,
   and the figure can count only toward "consistent".
 - Outcome ladder. A counting figure is a qualifying held-out figure that can test the candidate and that the printed
-  model fails; a clean figure is a counting figure that is neither capped nor ordering-only. Two or more independent
+  model fails; a clean figure is a counting figure that is not capped, ordering-only or underpowered. Two or more independent
   clean figures passed and no counting figure failed: found. Otherwise at least one counting figure passed and none
   failed: consistent. No counting figure: calibration fit only. Any counting figure failed: miss. For A1 and A2, a V1-only
   figure tests only their V1 half, and a result on it says nothing about the V2 floors.
@@ -373,8 +380,9 @@ LAMINART stays at RDR-095's reading in the kit until a candidate is found by the
   printed model. Then no candidate can be found: capped and ordering-only figures give "consistent" at best, and
   figures the printed model passes give "calibration fit only". Ordering-only status is known in Phase 2; capped and
   printed-passed status in Phase 4, before any candidate is scored.
-- The power control shows the envelope too narrow on a calibration figure. Then a negative result on that figure is
-  reported as "envelope too narrow", not as evidence against the candidate.
+- The power control shows the envelope too narrow on a figure. Then a negative result on that figure's value samples is
+  reported as "envelope too narrow", not as evidence against the candidate; its shape criteria and floor samples still
+  count.
 - No source or diagnostic settles it. Then the result is negative for the candidates tried, recorded as RDR-092's was,
   unless the power control stopped the search at Step 0, when it is inconclusive.
 
@@ -407,8 +415,8 @@ between its FLOOR and CEILING readings, zero entries 0. Add V2's T+ scale to `La
 control runs it at 1.0 (4 readings x 11 stimuli x 2 starts, 88 runs). The printed model's own runs from rest (44,
 plus 16 for the FIG1_PAD reading's Fig 1 stimuli) give the second starts, and write layer 6 x
 and layer 4 y per cell for A1a (the gate runs today write the readout, t and the stiffness values only). The power
-control's eight kernel draws run on the 11 stimuli (88 runs). If the power control leaves fewer than two calibration
-figures, the candidate search stops here (pass rule, power control); Phase 2's source steps still run.
+control's eight kernel draws run on the 11 stimuli (88 runs). If fewer than two calibration figures keep their value samples after the power
+control, the candidate search stops here (pass rule, power control); Phase 2's source steps still run.
 
 Then measure A1a on the printed model's runs, and run A1b to A6 as named variants of `LaminartEquations`, test first,
 each with a test that it changes only what it names. A4's three discrete readings and A6's six readings are separate
@@ -454,8 +462,8 @@ calibration set, and redo the decision after Phase 1b with it included. Nothing 
 
 ### Phase 3: Pre-registration
 
-Run the printed model on every held-out stimulus (four readings, from rest, at the figure's stated parameters) and
-store the runs; nothing is scored, because no paper values exist yet. Then run each candidate or pair that passed calibration on the held-out stimuli (FP64 copy, its fitted
+Run the printed model on every held-out stimulus (four readings, from rest, at the figure's stated parameters), and the
+power control's eight kernel draws on the same stimuli (8 runs per stimulus), and store the runs; nothing is scored, because no paper values exist yet. Then run each candidate or pair that passed calibration on the held-out stimuli (FP64 copy, its fitted
 parameters, the figure's stated parameters, the four kernel readings, two starts). Write T2 `dyad_rdr/096-preregistration` before any held-out figure is digitized: each
 candidate, its fitted parameters, the qualifying figures that can test it, and its predicted shape and ordering on
 each, read from those runs, and the held-out shape criteria written in Phase 2, now fixed. A substantive-critic
@@ -464,8 +472,8 @@ review of the record, and the record's T2 timestamp before the seal commit of ev
 ### Phase 4: Held-out test
 
 Digitize each qualifying figure with a provenance record and seal it by hash. Then, before any candidate: check each
-held-out shape criterion against the digitized curve (Held out), decide each figure's capped status, and score the
-printed model from its Phase 3 runs to mark the figures it passes. Then score each pre-registered candidate
+held-out shape criterion against the digitized curve (Held out), decide each figure's capped status, compute each figure's power
+from the Phase 3 draw runs, and score the printed model from its Phase 3 runs to mark the figures it passes. Then score each pre-registered candidate
 once, on the FP64 copy, from the Phase 3 runs; that scoring is the verdict. If a found candidate needs no kit change
 (a parameter value only), the kit is run on it here as a fidelity check against the FP64 copy, not as a second
 scoring.
@@ -491,7 +499,9 @@ for any equation change that drives the production class against the FP64 copy. 
 and per shape criterion, the null control (each of the printed model's per-figure fractions below 80%), the positive control (a known
 variant scored against its own output passes; the printed model against it misses) and the power control (eight kernel
 draws, each scored against the printed model's envelope; the passing-draw count per figure recorded; a non-converged
-or diverged draw counts as not passing; a set with fewer than two figures left cannot pass), and the kernel-draw
+or diverged draw counts as not passing; an underpowered figure keeps its shape criteria and floor samples and drops
+its value samples, on calibration and held-out figures; a set with fewer than two figures keeping their value samples
+cannot pass), and the kernel-draw
 reading (deterministic per seed, entries between FLOOR and CEILING, zero entries 0). The T+ scale parameter at 0.625 reproduces the
 printed model exactly. Each variant: the two-start bistability check, the convergence outcomes (converged, not
 converged at the cap, diverged) and the stiffness check. Held-out files: seal hashes asserted
@@ -522,7 +532,7 @@ values as 0.16 to 0.21, with no cell range (cells 46 to 51 read 0.161 to 0.206);
 
 ### Assumption Verification
 
-Eleven research records (`dyad_rdr/096-research-1` to `-11`); records 6 to 11 are pre-edit captures from files and
+Twelve research records (`dyad_rdr/096-research-1` to `-12`); records 6 to 12 are pre-edit captures from files and
 code. Two are verified by spike (the runaway mechanism; RDR-095's measured misses, spreads, mirror asymmetry and
 attention result). One is documented from the papers (the layer 6 to 4 balance). Two are assumed: that the Grossberg &
 Williamson m drive and T+ derivation matter here (research 3; Phase 1 candidate A1b tests the m drive, and Phase 2's computed T+, if a formula exists, the T+
@@ -553,7 +563,7 @@ owner's approval.
 
 Phase 1 and 1b are about 3,300 FP64 runs plus at most ten admitted pairs, on lab-remote, and end in a stated decision: with
 no candidate passing calibration the candidate search stops there, and only Phase 2's source steps run, to look for
-new candidates; if the power control leaves fewer than two calibration figures, the search stops at Step 0, after
+new candidates; if fewer than two calibration figures keep their value samples after the power control, the search stops at Step 0, after
 about 240 runs. Phases 3 to 5 run only for candidates that pass. Later vision work is planned on
 LAMINART on the kit, which needs the figures reproduced; no RDR yet names that dependent.
 
@@ -621,3 +631,7 @@ LAMINART on the kit, which needs the figures reproduced; no RDR yet names that d
   a non-converged or diverged draw counts as not passing; the power-control stop is taken at Step 0 and closes
   inconclusive, not negative.
 - 2026-12-07: Gate round 4 — PASSED (0 Critical, 2 Significant, 0 ship-blocker(s)); blob `a2bbd14e24fc`; critique `dyad_rdr/096-gate-critique-2026-12-07-r4`.
+- 2026-12-07: Round 4 residuals fixed before accept (pre-edit capture `dyad_rdr/096-research-12`): an underpowered figure
+  loses only its value samples, keeping its shape criteria and floor samples; the kernel draws also run on held-out
+  stimuli in Phase 3, and held-out power is computed in Phase 4 before any candidate; an underpowered held-out figure
+  is not clean.
