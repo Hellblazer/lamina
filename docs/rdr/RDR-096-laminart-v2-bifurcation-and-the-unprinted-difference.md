@@ -160,7 +160,13 @@ Grossberg (2021) on balanced excitation and inhibition; the 2003 paper's figure 
   kernel assembly (rot90, the r to k assignment) with the kit, so a convention error there is invisible to its
   equivalence tests; one found here reopens RDR-095's kit claim.
 - Grossberg & Williamson (2001) is in T3 as catalog 1.12.304 under wrong metadata (title, author, DOI of a Carpenter
-  TiCS paper); Raizada & Grossberg (2003) is 1.12.344. Grossberg & Raizada (2000) is not in T3.
+  TiCS paper); Raizada & Grossberg (2003) is 1.12.344. Grossberg & Raizada (2000) is in T3 as 1.12.422 since
+  2026-12-07.
+- Grossberg & Raizada (2000) prints three values that differ from the 2001 paper without the 2001 paper naming the
+  change: V21 1.5 against 1, V12^4 2 against 5, λ 2.5 against 1.5 (and δz 0.125 against 0.0125, a rate that does not
+  move a converged readout). The 2001 paper names its other changes from the 2000 model: the sigmoid f on layer 4
+  inhibition (eqs 16 to 19 and 23) and direct attention into layer 2/3. These three values are candidates D1 to D4. Both
+  papers print eq 21's T- term without a sum over r. Page images read; T2 `dyad_rdr/096-research-13`.
 
 ### Critical Assumptions
 
@@ -197,20 +203,24 @@ and B2's Fig 1 directions come from the post-hoc runs in Gap 1; the others are w
 | B1 | V2's T+ scale; T+ computed from H_V2 by Grossberg & Williamson's outstar account only if Phase 2 reads a formula from that paper | one | T+ up lowers them (0.8 and above stopped the runaway; at 1.0 Fig 1 amounts are about 0.13 high) | none stated | no |
 | B2 | ψ in eq 20 (the shunt offset; the tail beside each bar) | one | ψ up lowers them | ψ up lowers the tail beside each bar | yes |
 | C | Readout [z - Γ]+ in place of [z]+, at the printed Γ = 0.2 | none | lowers them | lowers all values; run only in pairs | yes |
-| D | Sources: the authors' code, if it exists; Grossberg & Raizada (2000) for printed differences | n/a | n/a | n/a | n/a |
+| D1 | V21 = 1.5, Grossberg & Raizada (2000)'s value, in place of 1 (`096-research-13`) | none | raises them (V21 carries V2's completion into V1; inferred, not run) | raises amounts | no |
+| D2 | V12^4 = 2, Grossberg & Raizada (2000)'s value, in place of 5 | none | lowers them (a weaker drive into V2 layer 4 leaves less completion to feed back; inferred, not run) | lowers amounts | no |
+| D3 | λ = 2.5 in eq 20, Grossberg & Raizada (2000)'s value, in place of 1.5 | none | raises them (inferred, not run) | raises amounts | yes |
+| D4 | D1, D2 and D3 together, Grossberg & Raizada (2000)'s three values | none | no direction stated; scored on amount | no direction stated; scored on amount | no |
+| D | Sources: the authors' code, if it exists; Grossberg & Raizada (2000) for printed differences (read: D1 to D4) | n/a | n/a | n/a | n/a |
 
 Gap measures, each read against the printed model at the CENTRE reading from rest: the Fig 1 floor measure is the
 model's mean [z]+ over Fig 1b's floor-class samples (eight, both curves, in `gates/fig1b.txt`); the Gap 2 measure is,
 per figure (3e, 4c, 5c), the mean signed error, model minus paper, on its value samples. The printed model's Gap 2
 measures are negative on all three figures (model low: about -0.096, -0.056 and -0.105 at
 CENTRE). A move counts when the measure changes by more than 0.01 with
-the sign the candidate predicts. Predicted to raise model values on Gap 2: A1b, A4 (Fig 3e), A7W; to lower them: A2
-(past-end cells of Figs 4c and 5c), A5, B2, C. Lowering is predicted to help the floors and the Fig 4c tail sample by sample
+the sign the candidate predicts. Predicted to raise model values on Gap 2: A1b, A4 (Fig 3e), A7W, D1, D3; to lower them: A2
+(past-end cells of Figs 4c and 5c), A5, B2, C, D2. Lowering is predicted to help the floors and the Fig 4c tail sample by sample
 and to worsen the three Gap 2 means; such a candidate is still run and scored alone, and is expected to help only in a
 pair. Pairs are in scope when each member alone moves at
 least one measure with its predicted sign on the calibration set; a candidate with no stated direction (A3, A6, A7H)
 enters a pair only if it alone moves a measure by more than 0.01, either sign. A1a is a measurement and never enters a
-pair. C enters only in a pair whose other member leaves calibration amounts high, that is, a Gap 2 measure above
+pair; D4 already combines three readings and never enters a pair. C enters only in a pair whose other member leaves calibration amounts high, that is, a Gap 2 measure above
 +0.01 on some calibration figure. A pair is fitted on a joint grid of its members' grids (Phase 1b) and counts its free
 parameters together, at most two. At most ten pairs are run; if more are admitted, the ten with the largest
 score are run, where a pair's score is the sum over its two members of the member's largest move on any measure,
@@ -401,7 +411,7 @@ RDR-095's Phase 3 result recorded (done, lamina 0ff24c0 and b076ba5); RDR-095 cl
 
 ### Minimum Viable Validation
 
-Candidates A1b to A6 run on the FP64 copy, each scored on the calibration set by the pass rule, with A1a measured.
+Candidates A1b to A6 and D1 to D4 run on the FP64 copy, each scored on the calibration set by the pass rule, with A1a measured.
 
 ### Phase 1: Diagnostics (FP64 copy)
 
@@ -418,10 +428,10 @@ and layer 4 y per cell for A1a (the gate runs today write the readout, t and the
 control's eight kernel draws run on the 11 stimuli (88 runs). If fewer than two calibration figures keep their value samples after the power
 control, the candidate search stops here (pass rule, power control); Phase 2's source steps still run.
 
-Then measure A1a on the printed model's runs, and run A1b to A6 as named variants of `LaminartEquations`, test first,
+Then measure A1a on the printed model's runs, and run A1b to A6 and D1 to D4 as named variants of `LaminartEquations`, test first,
 each with a test that it changes only what it names. A4's three discrete readings and A6's six readings are separate
 variants. Each variant runs at the four kernel readings, on all nine stimuli plus Figs 4 and 5 with attention off,
-from two starts: 13 variants x 4 readings x 11 stimuli x 2 starts, 1,144 FP64 runs. The first variant measures the per-run time before the rest are queued.
+from two starts: 17 variants x 4 readings x 11 stimuli x 2 starts, 1,496 FP64 runs. The first variant measures the per-run time before the rest are queued.
 Runs are batched per variant in one JVM and go through `lab-remote -c lab-m`. Outputs are committed under
 `docs/laminart/rdr-096/`, so every number is reproducible; the same holds for Phases 1b and 3.
 
@@ -515,8 +525,8 @@ Diagnostics on the FP64 copy, calibration scored by the pass rule, held out scor
 
 ### Performance Expectations
 
-About 240 FP64 runs at Step 0, 1,144 in Phase 1 and about 1,900 for the single-parameter fits of Phase 1b, about
-3,300 in all; the admitted pairs (at most ten, about 1,600 to 1,800 runs each) are counted and estimated before they run.
+About 240 FP64 runs at Step 0, 1,496 in Phase 1 and about 1,900 for the single-parameter fits of Phase 1b, about
+3,600 in all; the admitted pairs (at most ten, about 1,600 to 1,800 runs each) are counted and estimated before they run.
 The per-run time is measured on the first variant before the rest are queued, and the runs go through lab-remote.
 
 ## Finalization Gate
@@ -561,7 +571,7 @@ owner's approval.
 
 ### Proportionality
 
-Phase 1 and 1b are about 3,300 FP64 runs plus at most ten admitted pairs, on lab-remote, and end in a stated decision: with
+Phase 1 and 1b are about 3,600 FP64 runs plus at most ten admitted pairs, on lab-remote, and end in a stated decision: with
 no candidate passing calibration the candidate search stops there, and only Phase 2's source steps run, to look for
 new candidates; if fewer than two calibration figures keep their value samples after the power control, the search stops at Step 0, after
 about 240 runs. Phases 3 to 5 run only for candidates that pass. Later vision work is planned on
@@ -572,7 +582,7 @@ LAMINART on the kit, which needs the figures reproduced; no RDR yet names that d
 - Raizada, R. D. S., & Grossberg, S. (2001). Context-sensitive binding by the laminar circuits of V1 and V2.
   Visual Cognition, 8, 431-466.
 - Grossberg, S., & Raizada, R. D. S. (2000). Contrast-sensitive perceptual grouping and object-based attention in
-  the laminar circuits of primary visual cortex. Vision Research, 40, 1413-1432. (Not in T3.)
+  the laminar circuits of primary visual cortex. Vision Research, 40, 1413-1432. (T3 catalog 1.12.422.)
 - Raizada, R. D. S., & Grossberg, S. (2003). Towards a theory of the laminar architecture of cerebral cortex:
   computational clues from the visual system. Cerebral Cortex, 13, 100-113. (T3 catalog 1.12.344.)
 - Grossberg, S., & Williamson, J. R. (2001). A neural model of how horizontal and interlaminar connections of
@@ -636,3 +646,5 @@ LAMINART on the kit, which needs the figures reproduced; no RDR yet names that d
   stimuli in Phase 3, and held-out power is computed in Phase 4 before any candidate; an underpowered held-out figure
   is not clean.
 - 2026-12-07: Accept dispositions for the round-4 residuals (`dyad_rdr/096-gate-latest`): all three by sha 7b964d8, fix check `dyad_rdr/096-fix-check-0345c745a85b`.
+- 2026-12-07: Candidates D1 to D4 added on the owner's go (pre-edit capture `dyad_rdr/096-research-13`): Grossberg &
+  Raizada (2000)'s V21, V12^4 and λ, each alone and together, as discrete Phase 1 variants; Phase 1 runs 1,496.
