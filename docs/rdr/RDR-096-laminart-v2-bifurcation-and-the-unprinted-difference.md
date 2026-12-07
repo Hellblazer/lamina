@@ -2,12 +2,12 @@
 title: "LAMINART's figures at the printed parameters: finding the printed or unprinted difference"
 id: RDR-096
 type: Architecture
-status: draft
+status: accepted
 priority: medium
 author: Hal Hildebrand
-reviewed-by:
+reviewed-by: self
 created: 2026-12-07
-accepted_date:
+accepted_date: 2026-12-07
 related_issues: [ART-7l1h, ART-q1c2.2.11]
 ---
 
@@ -635,3 +635,4 @@ LAMINART on the kit, which needs the figures reproduced; no RDR yet names that d
   loses only its value samples, keeping its shape criteria and floor samples; the kernel draws also run on held-out
   stimuli in Phase 3, and held-out power is computed in Phase 4 before any candidate; an underpowered held-out figure
   is not clean.
+- 2026-12-07: Accept dispositions for the round-4 residuals (`dyad_rdr/096-gate-latest`): all three by sha 7b964d8, fix check `dyad_rdr/096-fix-check-0345c745a85b`.
