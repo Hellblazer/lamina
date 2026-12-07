@@ -182,8 +182,10 @@ Four research rounds are in T2 `dyad_rdr`:
   - **Status**: Verified for cARTWORD (CartwordBitIdentityTest digest, pinned before K51) and for the kernel
     (KitChangesTest, 100,000 samples bit for bit at e = 1). The LIST PARSE and KG14 kit circuits were built after K51
     (lamina 3519696, 618db31), so no pre-K51 trajectory exists to compare bits against; their kit fidelity gates pass at
-    e = 1 (ListParseKitTest, Kg14KitTest, the fast Kg14OracleTest). The slow LIST PARSE and KG14 gates run under
-    ART-q1c2.2.13.
+    e = 1 (ListParseKitTest, Kg14KitTest, the fast Kg14OracleTest). From K50 on, both are pinned bit for bit: whole-state
+    digests of three-member runs taken before K50 (12222d5) are unchanged at HEAD (ListParseBitIdentityTest,
+    Kg14BitIdentityTest, ART-q1c2.2.13), so K50, K55, K56 and K57 (test 1) leave them bit for bit. CG87 has no kit circuit
+    (RDR-094 rejects that field), so it has no check.
   - **Method**: Spike (equivalence test, Phase 1)
 
 ## Proposed Solution
@@ -537,6 +539,27 @@ A miss traced to a kit defect (a failed mutation or equivalence test) does reope
 Not measured yet. The step bound from Phase 0 sets the number of steps. Speed is reported after Phase 3, at the paper's
 lattice, and compared with the kit's cARTWORD step per cell. No speed target is set in this RDR (RDR-093 lesson: the
 1.2x bar was set before measurement and was replaced).
+
+The kit changes' cost on the existing circuits is measured (ART-q1c2.2.13, lamina CLAUDE.md "Kit changes"). JMH on one
+lab-m grant (AMD Ryzen AI MAX+ 395, JDK 25), each change against the commit before it, `CartwordStepBenchmark` (all
+four rows) and `Kg14StepBenchmark` (205 and 3,609 chunks, B = 1 and 3, run to t = 30), two forks each. The script is
+`docs/laminart/bench/run-kit-costs.sh`; the JSON results are beside it. The fused oracles run no kit code and are the
+noise control. Role-kernel step, change in ns per step:
+
+| change | commits | cARTWORD | KG14 |
+|---|---|---|---|
+| K50 | 12222d5 to 54f0c29 | -1.5 to +1.2% | -0.4 to +0.9% (one row +7.9%, error 12%) |
+| K55 and K56 | 54f0c29 to 4d2db0a | 0.0 to +1.3% | -4.3 to +2.1% |
+| K57 | 4d2db0a to 26f4261 | -2.6 to +0.8% | -2.2 to -0.4% |
+| all of RDR-095's kit | 12222d5 to f261045 | -3.5 to +4.8% | +0.3 to +2.8% |
+
+The pair taken for K56 alone (9b0dd4b to a8b6779) ran while the host was loaded: the oracles moved -8.6 to +24% and the
+errors reached 15%, so that pair is not read, and K55 and K56 are read together from the quiet runs on either side. Every
+other movement is within the oracle's and within the run-to-run noise RDR-094 measured (about 5%). K57's own cost on one
+circuit (`StagedStepBenchmark`: cARTWORD's modules through the plain AreaPair path and through the staged path with an
+empty chain) is +1.0% at B = 1 (938 to 947 ns) and +1.0% at B = 3 (2,239 to 2,261 ns). A circuit with equilibrium
+populations has no plain form, so the cost of its A' and equilibrium passes is part of the LAMINART step, reported after
+Phase 3.
 
 ## Kit changes
 
