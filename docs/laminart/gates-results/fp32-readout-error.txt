@@ -1,0 +1,10 @@
+# FP32 error at the readout values, reading in force: max |kit - FP64| per stimulus
+FIG1_LOW_FLANKERS 1.922e-05 kit-rate 0.000e+00 fp64-t 3189.8 converged 1
+FIG1_LOW_ALONE 1.237e-05 kit-rate 0.000e+00 fp64-t 5118.4 converged 1
+FIG1_HIGH_FLANKERS 1.004e-05 kit-rate 0.000e+00 fp64-t 2337.3 converged 1
+FIG1_HIGH_ALONE 1.271e-05 kit-rate 0.000e+00 fp64-t 2901.7 converged 1
+FIG3A 2.396e-06 kit-rate 0.000e+00 fp64-t 3295.0 converged 1
+FIG3B 4.137e-06 kit-rate 0.000e+00 fp64-t 3578.7 converged 1
+FIG3C 3.027e-06 kit-rate 1.304e-33 fp64-t 5849.1 converged 1
+FIG4 2.388e-05 kit-rate 0.000e+00 fp64-t 3942.7 converged 1
+FIG5 1.630e-05 kit-rate 0.000e+00 fp64-t 2643.1 converged 1

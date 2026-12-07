@@ -1,0 +1,51 @@
+G1 Fig 1b, low contrast (I = 0.1), [z]+ plane 0, mean of cols 7-8; FP32 error 1.92e-05
+G1 order cell 17 with > without    margin +0.075704 PASS
+G1 order cell 18 with > without    margin +0.124378 PASS
+G1 with_flankers cell 17           expected 0.256343 kit 0.224168 fp64 0.224162 |d| 3.218e-02 MISS
+G1 with_flankers cell 18           expected 0.256343 kit 0.305696 fp64 0.305689 |d| 4.935e-02 MISS
+G1 without_flankers cell 17        expected 0.241098 kit 0.148464 fp64 0.148463 |d| 9.263e-02 MISS
+G1 without_flankers cell 18        expected 0.241098 kit 0.181318 fp64 0.181330 |d| 5.978e-02 MISS
+G1 verdict: ordering PASS, amounts MISS
+G1 reported, not gated: every sample
+  with_flankers      cell  1 floor      expected 0.000000 kit 0.231220 fp64 0.231221
+  with_flankers      cell  8 floor      expected 0.000000 kit 0.125524 fp64 0.125523
+  with_flankers      cell  9 value      expected 0.226894 kit 0.176437 fp64 0.176447
+  with_flankers      cell 10 value      expected 0.250284 kit 0.226180 fp64 0.226172
+  with_flankers      cell 11 value      expected 0.250569 kit 0.345342 fp64 0.345334
+  with_flankers      cell 12 value      expected 0.242044 kit 0.141458 fp64 0.141453
+  with_flankers      cell 13 value      expected 0.055586 kit 0.120758 fp64 0.120754
+  with_flankers      cell 14 value      expected 0.053218 kit 0.120227 fp64 0.120224
+  with_flankers      cell 15 value      expected 0.076041 kit 0.116009 fp64 0.116006
+  with_flankers      cell 16 value      expected 0.248673 kit 0.175496 fp64 0.175508
+  with_flankers      cell 17 value      expected 0.256343 kit 0.224168 fp64 0.224162
+  with_flankers      cell 18 value      expected 0.256343 kit 0.305696 fp64 0.305689
+  with_flankers      cell 19 value      expected 0.248673 kit 0.142095 fp64 0.142093
+  with_flankers      cell 20 value      expected 0.075946 kit 0.113960 fp64 0.113959
+  with_flankers      cell 21 value      expected 0.053218 kit 0.116280 fp64 0.116279
+  with_flankers      cell 22 value      expected 0.055586 kit 0.115996 fp64 0.115994
+  with_flankers      cell 23 value      expected 0.242044 kit 0.300844 fp64 0.300863
+  with_flankers      cell 24 value      expected 0.250569 kit 0.190102 fp64 0.190098
+  with_flankers      cell 25 value      expected 0.250284 kit 0.203321 fp64 0.203314
+  with_flankers      cell 26 value      expected 0.226799 kit 0.172832 fp64 0.172824
+  with_flankers      cell 27 floor      expected 0.000000 kit 0.118740 fp64 0.118739
+  with_flankers      cell 34 floor      expected 0.000000 kit 0.224358 fp64 0.224360
+  without_flankers   cell  1 floor      expected 0.000000 kit 0.200274 fp64 0.200277
+  without_flankers   cell 15 floor      expected 0.000000 kit 0.160871 fp64 0.160859
+  without_flankers   cell 16 value      expected 0.197728 kit 0.183393 fp64 0.183395
+  without_flankers   cell 17 value      expected 0.241098 kit 0.148464 fp64 0.148463
+  without_flankers   cell 18 value      expected 0.241098 kit 0.181318 fp64 0.181330
+  without_flankers   cell 19 value      expected 0.197633 kit 0.186747 fp64 0.186735
+  without_flankers   cell 20 floor      expected 0.000000 kit 0.167225 fp64 0.167235
+  without_flankers   cell 34 floor      expected 0.000000 kit 0.200239 fp64 0.200238
+Fig 1c observation (high contrast, not gated): centre cells 17, 18 with 0.085352 0.079095, without 0.291499 0.290249
+  fig1c with_flankers      cell 17 digitized 0.260227
+  fig1c with_flankers      cell 18 digitized 0.260512
+  fig1c without_flankers   cell 17 digitized 0.280872
+  fig1c without_flankers   cell 18 digitized 0.280967
+G3 Fig 3e, [z]+ plane 1, mean over the target bar's 14 cells; FP32 error 4.14e-06
+G3 order iso < cross               margin +0.055468 PASS
+G3 order cross < alone             margin +0.003670 PASS
+G3 bar_alone                       expected 0.257342 kit 0.158653 fp64 0.158656 |d| 9.869e-02 MISS
+G3 iso_orientation                 expected 0.194231 kit 0.099516 fp64 0.099511 |d| 9.472e-02 MISS
+G3 cross_orientation               expected 0.250050 kit 0.154984 fp64 0.154987 |d| 9.507e-02 MISS
+G3 verdict: ordering PASS, amounts MISS
