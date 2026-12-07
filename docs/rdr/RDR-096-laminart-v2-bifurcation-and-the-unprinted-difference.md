@@ -620,3 +620,4 @@ LAMINART on the kit, which needs the figures reproduced; no RDR yet names that d
   kernel draws between each entry's FLOOR and CEILING readings, zero entries 0, seeds 1 to 8, generator built at Step 0;
   a non-converged or diverged draw counts as not passing; the power-control stop is taken at Step 0 and closes
   inconclusive, not negative.
+- 2026-12-07: Gate round 4 — PASSED (0 Critical, 2 Significant, 0 ship-blocker(s)); blob `a2bbd14e24fc`; critique `dyad_rdr/096-gate-critique-2026-12-07-r4`.
