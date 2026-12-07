@@ -141,9 +141,11 @@ Grossberg (2021) on balanced excitation and inhibition; the 2003 paper's figure 
 ### Critical Assumptions
 
 - The kit is not the problem: it expresses RDR-095's reading (Phase 1 to 3 tests, FP64 agreement). Status: verified
-  for the kit against the reading. The reading itself is not verified; that is candidate family A, not an assumption.
+  for the kit against the reading (T2 `dyad_rdr/096-research-1`, `-4`). The reading itself is not verified; that is
+  candidate family A, not an assumption. The FP64 copy shares the kernel assembly with the kit, so a convention error
+  found by A3 or A6 reopens this assumption and RDR-095's kit claim.
 - A held-out figure made with the 2001 parameters exists. Status: unverified; Phase 2 decides it, and the plan has a
-  branch for its absence.
+  branch for its absence (`dyad_rdr/096-research-5`).
 
 ## Proposed Solution
 
@@ -300,17 +302,39 @@ Each FP64 run takes minutes; not a concern.
 
 ## Finalization Gate
 
-Not yet written; this RDR is a draft.
-
 ### Contradiction Check
+
+RDR-095's text and this RDR agree on the measurements: both cite `dyad_rdr/095-gate-results`, the attention probe and
+the runaway test, and the numbers here are copied from those files. The one tension is the calibration set: Figs 4c
+and 5c were RDR-095's held-out figures and are calibration here, because they have been read. The pass rule says so,
+and nothing here treats them as held out.
 
 ### Assumption Verification
 
+Five research records (`dyad_rdr/096-research-1` to `-5`). Two are verified by spike (the runaway mechanism; RDR-095's
+measured misses, spreads, mirror asymmetry and attention result). One is documented from the papers (the layer 6 to 4
+balance). Two are assumed: that the Grossberg & Williamson m drive and T+ derivation matter here (research 3; Phase 1
+candidates A1 and B1 test them), and that held-out figures made with the 2001 parameters exist (research 5; Phase 2
+decides it, with the Risks branch if not). The assumed records need the author's acknowledgement before accept.
+
 ### Scope Verification
+
+In scope: the FP64 diagnostics A1 to A6, B1, B2 and C, singly and in pairs; the sources and held-out figures; one
+pre-registered held-out test; a kit change only for a found candidate. Out of scope: larger combinations (reported as
+inconclusive), G2 as a gate (Fig 1c is calibration), and any change to RDR-095's recorded result.
 
 ### Cross-Cutting Concerns
 
+A found candidate that needs a kit change goes through the K-record process with RDR-094's view and reruns the
+cARTWORD, LIST PARSE and KG14 bit-identity tests (Phase 5). Phase 1 outputs are committed under
+`docs/laminart/rdr-096/` so every number is reproducible. A download and a message to the authors each need the RDR
+owner's approval.
+
 ### Proportionality
+
+Phase 1 is hours of FP64 runs and decides whether Phases 2 to 5 are needed at their full size: a mundane cause (the
+lattice edge, the kernel orientation) found there may need only a confirming held-out figure. LAMINART is a dependency
+for later vision work on the kit, so reproducing the figures is required, not optional.
 
 ## References
 
