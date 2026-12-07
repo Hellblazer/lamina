@@ -535,6 +535,32 @@ search for the difference, printed or unprinted, is RDR-096.
 Record every miss as a finding, with the readings in force. Report the layer 6 to 4 question (Gap 5) as open, with what
 the held-out figures showed under the equation form. No tuning after the held-out gates are read.
 
+Report (2026-12-07, ART-q1c2.2.12; T2 `dyad_rdr/095-report`). Nothing was tuned after the held-out gates were read; the
+variants in the diagnosis are post hoc and are not results.
+
+Readings in force: R1, the W+ and W- scale, read from the Fig 7 colour bars; R2, the H and H_V2 shapes, read from the Fig
+8 rasters (both `dyad_rdr/095-phase0` Step 2); the kernel cells read at the CENTRE of each raster square, with FLOOR,
+CEILING and ZERO_AT_HALF as the sensitivity readings; the readout of `dyad_rdr/095-gate-readout`. Sigma is 1e-4 for
+every amount; the FP32 error at the readout values is at most 2.4e-5 and marks no verdict. The step bound is dt = 0.1,
+set by s (Phase 0 Step 3), and holds at the readings in force. Speed is in Performance Expectations.
+
+Every miss is in the Phase 3 Result: each G1 and G3 amount, by 0.03 to 0.10, and all 93 compared held-out samples of G4
+and G5. G1 and G3 orderings pass at every kernel reading.
+
+Gap 4. The first claim is closed by the Phase 1 to 3 expression, mutation and equivalence tests (Closure of Gap 4): the
+kit holds LAMINART's equations, with the retina, the R and L sums and the S and C cells as circuit-level code outside
+the kit claim. No miss was traced to a failed mutation or equivalence test, so no miss reopens it. The second claim is
+reported as evidence: the figures do not reproduce at the printed parameters under this RDR's reading.
+
+Gap 5 stays open. Under the equation form, the held-out figures show the model low inside the line and on the segments
+and high past the line ends. On Fig 1 the floors come from V2 driving V1 through V21 into layer 4 by the layer 6 to 4
+term as a driving term (Diagnosis). That implicates the path but does not choose between the readings: the paper's
+balance inside eq 17 is untested, and the amount misses on Figs 3 to 5 are not explained by it. RDR-096 takes it up as
+candidate A1.
+
+Critical Assumptions 1 to 4 are verified (see that section). G2 (the high-contrast crossover; Fig 1c is an
+observation only, above) and Fig 2 stay open and out of scope, as planned.
+
 ### Day 2 Operations
 
 Not applicable: no persistent resource is created. Kernels are data files, versioned with the code. Their file format
