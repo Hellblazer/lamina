@@ -13,6 +13,16 @@ final class Rows {
     final int[] index;
     final float[] value;
 
+    /** A sparse description's taps, the column index multiplied by {@code scale}. */
+    Rows(SparseRows s, int scale) {
+        start = s.start().clone();
+        index = new int[s.column().length];
+        value = s.value().clone();
+        for (int p = 0; p < index.length; p++) {
+            index[p] = s.column()[p] * scale;
+        }
+    }
+
     Rows(float[] dense, int rows, int cols, int scale) {
         start = new int[rows + 1];
         int n = 0;

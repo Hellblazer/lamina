@@ -22,13 +22,7 @@ public final class SumPass {
         this.out = w.out();
         this.batch = batch;
         this.outCoef = w.outCoef();
-        float[] transposed = new float[nDst * nSrc];
-        for (int i = 0; i < nSrc; i++) {
-            for (int j = 0; j < nDst; j++) {
-                transposed[j * nSrc + i] = w.weights()[i * nDst + j];
-            }
-        }
-        this.byTarget = new Rows(transposed, nDst, nSrc, batch);
+        this.byTarget = new Rows(w.byTarget(), batch);
     }
 
     /** Scratch the pass needs: one value per source cell per member. */
