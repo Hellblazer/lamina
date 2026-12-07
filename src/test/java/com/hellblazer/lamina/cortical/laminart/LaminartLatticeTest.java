@@ -50,7 +50,7 @@ class LaminartLatticeTest {
             assertEquals(t[0], lattice.row(t[3]), "row of " + t[3]);
             assertEquals(t[1], lattice.column(t[3]), "column of " + t[3]);
             assertEquals(t[2], lattice.orientation(t[3]), "orientation of " + t[3]);
-            assertEquals(t[3] % 12, lattice.planeIndex(t[0], t[1]), "plane index of (" + t[0] + ", " + t[1] + ")");
+            assertEquals(t[3] % lattice.planeCells(), lattice.planeIndex(t[0], t[1]), "plane index of (" + t[0] + ", " + t[1] + ")");
         }
     }
 
@@ -63,13 +63,23 @@ class LaminartLatticeTest {
         assertThrows(IndexOutOfBoundsException.class, () -> lattice.index(-1, 0, 0));
         assertThrows(IndexOutOfBoundsException.class, () -> lattice.planeIndex(0, 4));
         assertThrows(IndexOutOfBoundsException.class, () -> lattice.row(24));
+        assertThrows(IndexOutOfBoundsException.class, () -> lattice.index(0, -1, 0)); // would alias the row before
+        assertThrows(IndexOutOfBoundsException.class, () -> lattice.index(0, 0, -1));
+        assertThrows(IndexOutOfBoundsException.class, () -> lattice.planeIndex(-1, 0));
+        assertThrows(IndexOutOfBoundsException.class, () -> lattice.row(-1));
+        assertThrows(IndexOutOfBoundsException.class, () -> lattice.column(-1));
+        assertThrows(IndexOutOfBoundsException.class, () -> lattice.orientation(-1));
         assertThrows(IllegalArgumentException.class, () -> new LaminartLattice(0, 4, 2));
+        assertThrows(IllegalArgumentException.class, () -> new LaminartLattice(3, 0, 2));
+        assertThrows(IllegalArgumentException.class, () -> new LaminartLattice(3, 4, 0));
     }
 
     /**
      * Area 2 holds a value per (cell, member) that names its cell; area 1's layer reads it through a top-down
      * projection term (OTHER_CUR) at area 2's second variable. One step of x' = -x + (1 - x) p from x = 0 with
      * dt 1 gives x = p exactly, so area 1's cell must hold the value of area 2's cell at the same coordinates.
+     * Both sides index through the one lattice, so this pins the cross-area read (no permutation, the batch stride,
+     * the variable offset), not the layout; the hand table above pins the layout.
      */
     @Test
     void projectionFromArea2LandsOnTheSameCoordinates() {
