@@ -157,6 +157,9 @@ public final class CorticalModule {
 
     WeightedSum[] sumDefs() { return sumDefs; }
 
+    /** The weighted sums, in construction order (a copy of the array; the sums are shared). */
+    public WeightedSum[] sums() { return sumDefs.clone(); }
+
     Masking[] maskingDefs() { return maskingDefs; }
 
     float[] next() { return next; }

@@ -87,6 +87,16 @@ class LaminartArea2ExpressionTest {
         eq.step(.1);
         circ.step(.1f);
         assertSameState2(eq, circ, REL, ABS, "one step");
+        assertSameScratch(eq, circ, "one step");
+        var a = eq.v2;
+        double[][] want = {a.wMinusM, a.wPlusM, a.hF, a.tpS, a.tmS};
+        float[] scratch = circ.v2().scratch();
+        for (int v = 0; v < want.length; v++) {
+            int from = circ.v2ScratchOffsets()[v];
+            for (int i = 0; i < want[v].length; i++) {
+                close(want[v][i], scratch[(from + i) * B + MEMBER], REL, ABS, "one step V2 " + SCRATCH_NAMES[v] + " " + i);
+            }
+        }
     }
 
     /**

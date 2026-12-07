@@ -40,7 +40,7 @@ public final class LaminartCircuit {
     // eqs 13-15
     static final float ALPHA = .5f; // eq 14 p. 23
     static final float PHI = 2f; // eq 14 p. 23
-    static final float THETA_F = .2f; // eq 13 p. 22
+    static final float THETA_F = .2f; // eq 14 p. 23: Gamma of eq 13, printed with eq 14's parameters
     static final float V21 = 1f; // eq 14 p. 23
     // eqs 16-19
     static final float MU = 2f; // eq 16 p. 23
@@ -60,7 +60,7 @@ public final class LaminartCircuit {
     static final float V12_6 = 1f; // eq 22 p. 25
     static final float V12_4 = 5f; // eq 23 p. 25
     static final float T_PLUS_V2_SCALE = .625f; // eq 20 p. 26: V2's T+ is V1's times 0.625
-    static final float ATT_SD = 1.5f; // Fig 4 p. 26
+    static final float ATT_SD = 1.5f; // Fig 4 p. 26: sd 1.5 for every attentional simulation (Figs 4, 5)
     static final float ATT_TWO_VAR = 2f * ATT_SD * ATT_SD; // Fig 4 p. 26: the Gaussian exp(-d^2 / (2 sd^2))
     // T[r][k], r the source orientation, k the target
     static final float[][] T_PLUS = {{.9032f, .1282f}, // eq 20 p. 26
@@ -231,12 +231,21 @@ public final class LaminartCircuit {
             input[uPlus * batch + j * batch + b] = up[j * batch + b];
             input[uMinus * batch + j * batch + b] = um[j * batch + b];
         }
+        attention(lattice, input, att * batch, batch, b, peak, row, col);
+    }
+
+    /**
+     * Write member b's attention, {@code peak exp(-d^2 / (2 sd^2))} at distance d from (row, col), into
+     * {@code input} from {@code from}, [cell][batch], the same value in every orientation's plane (0 for peak 0).
+     */
+    static void attention(LaminartLattice lattice, float[] input, int from, int batch, int b, float peak, float row,
+                          float col) {
         for (int k = 0; k < lattice.orientations(); k++) {
             for (int r = 0; r < lattice.rows(); r++) {
                 for (int q = 0; q < lattice.cols(); q++) {
                     float dr = r - row, dc = q - col, d2 = dr * dr + dc * dc;
                     float v = peak == 0f ? 0f : (float) (peak * Math.exp(-d2 / ATT_TWO_VAR));
-                    input[(att + lattice.index(r, q, k)) * batch + b] = v;
+                    input[from + lattice.index(r, q, k) * batch + b] = v;
                 }
             }
         }
@@ -263,6 +272,11 @@ public final class LaminartCircuit {
 
     /** Per-member offsets of V2's state variables, in cells: m, z, s, x, y. */
     public int[] v2StateOffsets() { return new int[] {two.m(), two.z(), two.s(), two.x(), two.y()}; }
+
+    /** Per-member offsets of V2's scratch reductions, in cells: sum W- m, sum W+ m, sum H F(z), T+ s, T- s. */
+    public int[] v2ScratchOffsets() {
+        return new int[] {two.wMinusM(), two.wPlusM(), two.hF(), two.tPlusS(), two.tMinusS()};
+    }
 
     /** Per-member offsets of V1's scratch reductions, in cells: A, B, sum W- m, sum W+ m, sum H F(z), T+ s, T- s. */
     public int[] scratchOffsets() {

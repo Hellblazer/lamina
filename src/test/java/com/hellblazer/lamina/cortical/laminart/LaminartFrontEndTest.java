@@ -96,6 +96,11 @@ class LaminartFrontEndTest {
         }
     }
 
+    /**
+     * Eqs 6 and 7 against the copy. Eq 7 prints B_ij = C2 sum_pqk G_pq(i, j, sigma1) x_ijk, with x indexed by the
+     * output cell; it is read as x_pqk, the Gaussian spread of layer 6 off-surround onto nearby LGN cells the text
+     * describes (class I, lamina-jc5, T2 dyad_rdr/095-phase0 Step 1). The copy and the kit both read x_pqk.
+     */
     @Test
     void feedbackSumsAreEqs6And7() {
         var eq = seeded();

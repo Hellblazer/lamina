@@ -54,6 +54,51 @@ class LaminartLatticeTest {
         }
     }
 
+    /**
+     * Plane rows on the 3 x 4 lattice, radius 1, weight 100 + 10 dr + dc (source minus target), written out by hand for
+     * a corner (clipped to 4 sources), an edge (6) and an interior cell (9), in source order row then column.
+     */
+    @Test
+    void planeRowsMatchTheHandEnumeratedRows() {
+        var rows = new LaminartLattice(ROWS, COLS, ORIENTATIONS).planeRows(1, (dr, dc) -> 100 + 10 * dr + dc);
+        int[][] cols = {{0, 1, 4, 5}, // target 0 at (0, 0)
+                        {0, 1, 2, 4, 5, 6}, // target 1 at (0, 1)
+                        {0, 1, 2, 4, 5, 6, 8, 9, 10}}; // target 5 at (1, 1)
+        float[][] vals = {{100, 101, 110, 111},
+                          {99, 100, 101, 109, 110, 111},
+                          {89, 90, 91, 99, 100, 101, 109, 110, 111}};
+        int[] targets = {0, 1, 5};
+        for (int t = 0; t < targets.length; t++) {
+            int j = targets[t], from = rows.start()[j];
+            assertEquals(cols[t].length, rows.start()[j + 1] - from, "row length of " + j);
+            for (int e = 0; e < cols[t].length; e++) {
+                assertEquals(cols[t][e], rows.column()[from + e], "source " + e + " of " + j);
+                assertEquals(vals[t][e], rows.value()[from + e], 0f, "weight " + e + " of " + j);
+            }
+        }
+    }
+
+    /** Attention: the same Gaussian value in every orientation's plane, for one member only, [cell][batch]. */
+    @Test
+    void attentionIsReplicatedOverOrientationForOneMember() {
+        var lattice = new LaminartLattice(ROWS, COLS, ORIENTATIONS);
+        int batch = 2, from = 6;
+        float[] input = new float[from + lattice.cells() * batch];
+        LaminartCircuit.attention(lattice, input, from, batch, 1, .8f, 1f, 2f);
+        for (int r = 0; r < ROWS; r++) {
+            for (int q = 0; q < COLS; q++) {
+                double d2 = (r - 1) * (r - 1) + (q - 2) * (q - 2);
+                float want = (float) (.8 * Math.exp(-d2 / (2 * 1.5 * 1.5)));
+                for (int k = 0; k < ORIENTATIONS; k++) {
+                    int at = from + lattice.index(r, q, k) * batch;
+                    assertEquals(want, input[at + 1], 1e-7f, "member 1 at (" + r + ", " + q + ", " + k + ")");
+                    assertEquals(0f, input[at], 0f, "member 0 untouched");
+                }
+            }
+        }
+        for (int i = 0; i < from; i++) assertEquals(0f, input[i], 0f, "before the offset");
+    }
+
     @Test
     void coordinatesOutsideTheLatticeAreRefused() {
         var lattice = new LaminartLattice(ROWS, COLS, ORIENTATIONS);
