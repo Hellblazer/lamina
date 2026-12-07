@@ -2,7 +2,8 @@
 title: "LAMINART on the laminar kit: a second paper, two areas, and the kit changes it forces"
 id: RDR-095
 type: Architecture
-status: accepted
+status: closed
+closed_date: 2026-12-07
 priority: high
 author: Hal Hildebrand
 reviewed-by: self
@@ -167,7 +168,7 @@ Four research rounds are in T2 `dyad_rdr`. Records `095-research-5` to `095-rese
 
 ### Critical Assumptions
 
-- [x] The kernel values in Figs 7 and 8 can be recovered by digitizing to a stated sigma that is small enough for
+- [~] The kernel values in Figs 7 and 8 can be recovered by digitizing to a stated sigma that is small enough for
   figures 1b and 3 to be meaningful. Decision rule: if the digitized kernels cannot be recovered to
   within the sigma set in Phase 0 (a number, stated there before digitizing), the figure results are withdrawn and
   the RDR returns to research. No formula kernel is substituted.
@@ -538,14 +539,17 @@ readout record (`dyad_rdr/095-gate-readout`) dropped these criteria and gated am
 criteria that was not put to the RDR's owner; they are restored here and scored on the same files. G4, "attention
 enhancement decays along the line": fails. The paper falls from about 0.27 near the attended end to 0.08 at cell 42;
 the model reads about 0.11 at cells 4 to 13 and is flat at about 0.16 from cell 14 to 42. G5, "above-threshold activity
-fills the gaps": passes on sign (the model's gaps read 0.055 to 0.077, above 0) and misses on shape (the paper's first
-segment is enhanced, 0.57 against 0.42 later; the model's segments are flat at 0.28 to 0.30).
+fills the gaps": the criterion states no threshold, and "above 0" cannot fail on a rectified readout. Against the
+model's own empty background it is not met: the gaps read 0.055 to 0.077, below the 0.16 to 0.21 the model reads past
+the line end, where the paper reads 0 to 0.03. It also misses on shape: the paper's first segment is enhanced (0.57
+against 0.42 later), and the model's segments read 0.28 to 0.30 (0.32 at cell 40) with no first-segment enhancement.
 
 What attention does in the model (post hoc, after the held-out gates were read; `LaminartAttentionEffectTest`, FP64
-copy, CENTRE kernels, attention peak 0.02 against 0; `docs/laminart/gates-results/attention/`). It does not enhance.
+copy, CENTRE kernels, the printed attention peak 0.02 against 0, one amplitude only; Fig 2, attention against
+contrast, was not run; `docs/laminart/gates-results/attention/`). It produces no net or decaying enhancement.
 On Fig 5 its whole effect lies in cells 1 to 15 and is a suppression, at most 0.047 (cell 3); beyond cell 15 it moves
-nothing by more than 0.003. On Fig 4 it reorganizes the converged state along the whole line, by up to 0.13 in either
-sign (cell 11 -0.133, cell 47 -0.129, cell 45 +0.096), and lowers the mean over cells 4 to 13 from 0.138 to 0.128. So
+nothing by more than 0.003. On Fig 4 it reorganizes the converged state along the whole line,
+from -0.133 (cell 11) to +0.096 (cell 45), with local rises of 0.02 to 0.04 at cells 5 to 8, 14 to 16 and 33 to 37, and lowers the mean over cells 4 to 13 from 0.138 to 0.128. So
 the attention effect of the Problem Statement is not shown at the printed parameters under this reading; with
 grouping (G1, ordering) and orientation contrast (G3, ordering), it is the third effect, and the one that fails.
 
@@ -582,7 +586,7 @@ mutation and equivalence tests (Closure of Gap 4) show the kit holds the equatio
 there as circuit-level code outside the kit claim. Those tests compare the kit with an FP64 copy built from the same
 transcription and conventions, so a shared convention error (kernel orientation, the lattice index) is invisible to
 them. No miss was traced to a failed mutation or equivalence test, but the amount misses are unexplained, so the
-reopen rule has not been tested yet. The second claim is not met: the figures do not reproduce at the printed
+reopen rule has not been tested yet. A convention error found by RDR-096 (candidates A3 and A6) reopens the first claim. The second claim is not met: the figures do not reproduce at the printed
 parameters under this reading. The draft that went to gate round 1 closed Gap 4 only by the figure gates; the round 1
 revision (3fa8c1b) split it into these two claims, and its Revision History entry did not say so.
 
@@ -592,7 +596,7 @@ term as a driving term (Diagnosis). That implicates the path but does not choose
 balance inside eq 17 is untested, and the amount misses on Figs 3 to 5 are not explained by it. RDR-096 takes it up as
 candidate A1.
 
-Critical Assumptions 1 to 4 are verified (see that section). G2 (the high-contrast crossover; Fig 1c is an
+Critical Assumptions 2 to 4 are verified; 1 is verified for the kernel bins only (see that section). G2 (the high-contrast crossover; Fig 1c is an
 observation only, above) and Fig 2 stay open and out of scope, as planned.
 
 ### Day 2 Operations
@@ -737,8 +741,8 @@ changes are the five named in the table; the own-state factors come from the shu
 
 ### Assumption Verification
 
-Four Critical Assumptions (listed above). Three are verified on 2026-12-07 (kernel digitization, one global dt, sparse
-rows and K50), and the fourth, the additive form (K51), was verified in Phase 1. Each has a method and a decision rule.
+Four Critical Assumptions (listed above). Two are verified on 2026-12-07 (one global dt, sparse rows and K50); kernel
+digitization is verified for the bins only, and its purpose clause is not met (the output envelope); the fourth, the additive form (K51), was verified in Phase 1. Each has a method and a decision rule.
 Research 3 was classified assumed when it was written, because no figure value was digitized; Phase 0 has since
 digitized them (`dyad_rdr/095-phase0`). Its acknowledgement is recorded (2026-12-06).
 
@@ -811,7 +815,10 @@ may be trimmed at accept, with the detail kept in the co-design record.
   Assumption 1 verified for the bins only, with the output envelope; G4 and G5 scored under research 3's restored
   criteria; attention measured on and off (it does not enhance); Fig 1c amounts side by side; the Fig 1 mirror
   asymmetry recorded; lattice index and kernel assembly named as outside the kit. Residual wording for lamina-dd6,
-  lamina-9jj and lamina-jc5 (eq 7 reading, step order, mutations, Test Plan ordering).
+  lamina-9jj and lamina-jc5 (eq 7 reading, step order, mutations, Test Plan ordering). The round 1 revision also
+  retitled Gap 4 from "has been reproduced" to "has been shown to run". Confirmation critique
+  (`ART/confirm-255cc00-none-2026-12-07-r2`, partial, 3 wording Significants) fixed: Assumption 1 summary sites, G5
+  threshold, attention wording. A convention error found by RDR-096 (candidates A3 and A6) reopens Gap 4's first claim.
 - 2026-12-07: Kit changes built, with their commits: K50 54f0c29, K51 7150eb0, K55 d534050, K56 a8b6779, K57 26f4261
   (review fixes in Kit changes). Bookkeeping corrected (beads lamina-7gj and lamina-sxx): K50 view status; kit counts;
   research 3 acknowledgement; line 28 citation (Raizada & Grossberg 2001); Grossberg & Williamson year (2001, Cerebral
