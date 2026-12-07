@@ -155,6 +155,8 @@ Four research rounds are in T2 `dyad_rdr`. Records `095-research-5` to `095-rese
   reads the circuit every step (K56 reopens K53).
 - Documented (paper): eq 3 contains a typo (the page prints (q - i)^2 where the Gaussian needs (q - j)^2). The
   correct form is used; class I. Eq 10's sigma2 = 0.5 is printed (p. 22).
+- Documented (paper): eq 7 prints x indexed by the output cell (i, j), which gives B no spatial spread. It is read as
+  x_pqk under the same Gaussian G as eq 3, with sigma1 = 1; class I.
 - Documented (paper): eq 21 prints no sum over r; eq 20 does. The sum over T- rows in eq 21 is the text's reading
   ("interneurons at the same position but of all orientations"), class T.
 - Measured in Phase 0 Step 3 (T2 `dyad_rdr/095-phase0`): one global dt = 0.1, set by the fastest integrated population,
@@ -170,9 +172,12 @@ Four research rounds are in T2 `dyad_rdr`. Records `095-research-5` to `095-rese
   within the sigma set in Phase 0 (a number, stated there before digitizing), the figure results are withdrawn and
   the RDR returns to research. No formula kernel is substituted.
   - **Status**: Verified (`dyad_rdr/095-phase0`, Step 2): the sigma threshold was set at 1% of each bar's range before
-    digitizing; all eight kernels pass (the largest bin error, d/2, is 0.78% of its range). The kernel-sensitivity runs
-    (FLOOR, CEILING, ZERO_AT_HALF) change no gate verdict (`dyad_rdr/095-gate-results`). The W+ and W- asymmetry under
-    reflection (W+ r1-k1, 22 of 169 cells differ) is carried to RDR-096 as a candidate, not resolved here.
+    digitizing; all eight kernels pass (the largest bin error, d/2, is 0.78% of its range). Verified for the bins only.
+    The purpose clause is not met: the bin-level readings (FLOOR, CEILING, ZERO_AT_HALF) move gate outputs by up to 0.07
+    (G1 with flankers, cell 17: 0.224 to 0.297, around the paper's 0.256), so an amount gated at sigma 1e-4 does not
+    discriminate inside that envelope (`dyad_rdr/095-gate-results`). Class I readings (kernel orientation, the r to k
+    assignment, entry 0 as outside support) were not varied. The W+ and W- asymmetry under reflection (W+ r1-k1, 22 of
+    169 cells differ) is carried to RDR-096 as a candidate, not resolved here.
   - **Method**: Spike (Phase 0, digitizing and a kernel-sensitivity run)
 - [x] One global dt, set from the fastest population's measured bound, stays stable for every population at the
   printed parameters and at the readings in force (kit-K2).
@@ -215,7 +220,7 @@ cARTWORD and LIST PARSE gates, and against a dense reference.
 Phase 2 is the expression test, one of the tests that close Gap 4's first claim for area 1 (Closure of Gap 4). It builds the LAMINART V1 area on the kit at
 a reduced lattice and compares the production step with an FP64 copy of the same equations, within the FP32 bound
 measured in Phase 0 (the method of RDR-093). It includes the front end (eqs 1 to 12, see the front end paragraph
-below) and mutation tests (flip the sign of eq 17's drive, drop the (1 - y) factor, and check that each fails).
+below) and mutation tests (flip the sign of eq 17's drive, drop eq 17's (1 - y) factor (eq 18 becomes y = (P - Q)/(1 + Q)), and check that each fails).
 
 Phase 3 builds V2 and the inter-area connections, and runs the figure gates: checks on G1 and G3 (no fitted parameter), held out
 on G4 and G5 (see Held-out set).
@@ -227,7 +232,7 @@ readings.
 
 The front end is inside the circuit loop (K56, which reopens K53). It has two parts. Eqs 4 to 7 (the LGN) are a shunting
 population with delta_v = 1.25 (timeScale 0.8), integrated in time. Its input has two parts: the stimulus [u]+ and
-the feedback from layer 6 through A = C1 sum x and B = C2 sum G x (C1 = 1.5, C2 = 0.075). So the LGN reads layer 6 of
+the feedback from layer 6 through A = C1 sum x and B = C2 sum_pqk G x_pqk (C1 = 1.5, C2 = 0.075). So the LGN reads layer 6 of
 the previous step at each step, and the loop is layer 6 to LGN to simple cells to C to layers 6 and 4. Eqs 8 to 12
 (oriented simple cells, with the odd kernel D, sigma2 = 0.5, gamma = 10 and the polarity sum) are algebraic, not
 integrated. Eq 8 rectifies the kernel D, not the sum R. S = gamma [R + L - |R - L|]+ equals 2 gamma [min(R, L)]+. The
@@ -287,7 +292,8 @@ Illustrative only, verify during implementation:
 
 ```text
 Module(area, lattice, populations, readings)
-step(dt): phase A reductions (weighted sums over rows); phase B cell updates, one per population
+step(dt): (1) phase-A reductions; (2) Euler for v, m, z, s; (3) phase-A' reductions; (4) S and C;
+          (5) x and y at equilibrium; one swap
 ```
 
 ### Existing Infrastructure Audit
@@ -465,7 +471,8 @@ Projection term read from area 2 at a cell of area 1 lands on the cell with the 
 Build the retina (eqs 1 to 3, with the Gaussian G of eq 3 built once and shared with the LGN feedback B), the LGN (eqs 4
 to 7; A and B read layer 6 x) and the oriented cells (eqs 8 to 12). Test: the retina against eqs 1 to 3 at a fixed I
 (sigma1 = 1); the integrated LGN step against the printed ODE (fidelity) with A nonzero; the oriented cells against the
-printed formula at a fixed input; one closed-loop step against a hand-run of the same order.
+printed formula at a fixed input; one closed-loop step in the K56(c) order (v from x at t, the chain from v(t+dt),
+x at equilibrium) against the FP64 copy's step.
 
 #### Step 6: Staged step order (K57)
 
@@ -480,14 +487,14 @@ fixed points. (4) Construction refuses an equilibrium cycle. (5) RateCheck does 
 ### Phase 2: One area, expression test
 
 Build V1 (the front end of Step 5, then layers 6, 4, 2/3 with the interneurons) on the kit at the reduced lattice.
-Test: production step against the FP64 copy of eqs 1 to 21 within the Phase 0 bound. Mutation tests: flip eq 17's drive sign, drop the (1 - y) factor, and check
+Test: production step against the FP64 copy of eqs 1 to 21 within the Phase 0 bound. Mutation tests: flip eq 17's drive sign, drop eq 17's (1 - y) factor (eq 18 becomes y = (P - Q)/(1 + Q)), and check
 that each test fails. This test closes the Gap 4 first-claim tests for area 1, over eqs 1 to 21 as listed in Closure of Gap 4 (eq 14's V21 term
 set to zero because no area 2 exists yet). A failure is traced to the kit or to circuit-level code (the retina, R and L, S and C; see Closure of Gap 4) and recorded as that.
 
 ### Phase 3: Two areas, figure gates
 
 Add V2 with the existing Projection terms. Test: production area 2 (eqs 22 and 23, with the V12 terms only) against an
-FP64 copy within the Phase 0 bound, and a mutation test that drops eq 23's V12 term and must fail. Test: area 1 coupled
+FP64 copy within the Phase 0 bound, and mutation tests that drop eq 22's V12^6 term and eq 23's V12^4 term, each of which must fail. Test: area 1 coupled
 to area 2, with eq 14's V21 term live, against an FP64 copy within the Phase 0 bound, and a mutation test that drops
 V21 and must fail. The area 1 value fed to V12 uses the same input as the area 2 copy. Then run
 gate G1 and G3 on figures 1b and 3, where the kernel
@@ -513,11 +520,34 @@ reading itself. The figure claim does not reproduce at the printed parameters, u
 ordering (facilitation margins +0.076 and +0.124; iso 0.0995 < cross 0.1550 < alone 0.1587), and every amount misses
 its sigma of 1e-4, by 0.03 to 0.10; the three G3 bars are each about 0.095 low. G4 and G5 miss at all 93 compared
 samples (G4 44, G5 49; two clipped-end samples are not compared); the model is low inside the line and on the
-segments and high past the line ends. The Fig 1c observation goes the paper's way (with flankers 0.085 and 0.079
-against 0.291 and 0.290 without) but not by the paper's amounts. The stiffness check at these readings repeats Phase
+segments and high past the line ends. Fig 1c (G2, not gated; an observation) goes the paper's way in sign only: the
+paper's suppression at high contrast is 0.021 (0.2605 with flankers, 0.2810 without), the model's about 0.21 (0.085
+and 0.079 against 0.291 and 0.290), ten times larger. The stiffness check at these readings repeats Phase
 0's. The kernel sensitivity readings (FLOOR, CEILING, ZERO_AT_HALF; files beside CENTRE's) change no verdict: G1
 and G3 orderings pass at every reading (smallest margin +0.009, iso < cross at FLOOR), every amount misses, and all 93
-held-out samples miss (smallest |d| 6.9e-4). The verdicts are determined by the circuit, not by the digitized kernels.
+held-out samples miss (smallest |d| 6.9e-4). Within the bin-level readings the verdicts do not depend on the kernel
+reading; the class I readings were not varied. The kernel envelope is as wide as several amount misses (Critical
+Assumption 1), so only the larger misses (Fig 3, the G1 cells without flankers, most of G4 and G5) stand clear of it.
+The Fig 1 stimulus is mirror-symmetric, and the CENTRE readout is not: with flankers, cell 12 reads 0.141 against
+0.301 at its mirror cell 23, and the gated centre cells 17 and 18 read 0.224 and 0.306; under FLOOR they read 0.287
+and 0.287. The likely cause is the digitized W+ and W- asymmetry under reflection; it is untested, and a lattice-index
+or kernel-assembly error would look the same. RDR-096 checks it (candidate A3).
+
+G4 and G5 under research 3's pre-declared criteria (sign and shape before any amount; `dyad_rdr/095-research-3`). The
+readout record (`dyad_rdr/095-gate-readout`) dropped these criteria and gated amounts only, a change to pre-declared
+criteria that was not put to the RDR's owner; they are restored here and scored on the same files. G4, "attention
+enhancement decays along the line": fails. The paper falls from about 0.27 near the attended end to 0.08 at cell 42;
+the model reads about 0.11 at cells 4 to 13 and is flat at about 0.16 from cell 14 to 42. G5, "above-threshold activity
+fills the gaps": passes on sign (the model's gaps read 0.055 to 0.077, above 0) and misses on shape (the paper's first
+segment is enhanced, 0.57 against 0.42 later; the model's segments are flat at 0.28 to 0.30).
+
+What attention does in the model (post hoc, after the held-out gates were read; `LaminartAttentionEffectTest`, FP64
+copy, CENTRE kernels, attention peak 0.02 against 0; `docs/laminart/gates-results/attention/`). It does not enhance.
+On Fig 5 its whole effect lies in cells 1 to 15 and is a suppression, at most 0.047 (cell 3); beyond cell 15 it moves
+nothing by more than 0.003. On Fig 4 it reorganizes the converged state along the whole line, by up to 0.13 in either
+sign (cell 11 -0.133, cell 47 -0.129, cell 45 +0.096), and lowers the mean over cells 4 to 13 from 0.138 to 0.128. So
+the attention effect of the Problem Statement is not shown at the printed parameters under this reading; with
+grouping (G1, ordering) and orientation contrast (G3, ordering), it is the third effect, and the one that fails.
 
 Diagnosis after scoring, on Fig 1 low contrast only (`LaminartV2RunawayTest`; T3
 `debug-finding-laminart-v2-runaway-background-z`). V1 alone holds the background at 0. With V2, V2's layer 2/3
@@ -547,10 +577,14 @@ set by s (Phase 0 Step 3), and holds at the readings in force. Speed is in Perfo
 Every miss is in the Phase 3 Result: each G1 and G3 amount, by 0.03 to 0.10, and all 93 compared held-out samples of G4
 and G5. G1 and G3 orderings pass at every kernel reading.
 
-Gap 4. The first claim is closed by the Phase 1 to 3 expression, mutation and equivalence tests (Closure of Gap 4): the
-kit holds LAMINART's equations, with the retina, the R and L sums and the S and C cells as circuit-level code outside
-the kit claim. No miss was traced to a failed mutation or equivalence test, so no miss reopens it. The second claim is
-reported as evidence: the figures do not reproduce at the printed parameters under this RDR's reading.
+Gap 4 closes split. The first claim is met under this RDR's reading of the equations: the Phase 1 to 3 expression,
+mutation and equivalence tests (Closure of Gap 4) show the kit holds the equations as transcribed, with the parts named
+there as circuit-level code outside the kit claim. Those tests compare the kit with an FP64 copy built from the same
+transcription and conventions, so a shared convention error (kernel orientation, the lattice index) is invisible to
+them. No miss was traced to a failed mutation or equivalence test, but the amount misses are unexplained, so the
+reopen rule has not been tested yet. The second claim is not met: the figures do not reproduce at the printed
+parameters under this reading. The draft that went to gate round 1 closed Gap 4 only by the figure gates; the round 1
+revision (3fa8c1b) split it into these two claims, and its Revision History entry did not say so.
 
 Gap 5 stays open. Under the equation form, the held-out figures show the model low inside the line and on the segments
 and high past the line ends. On Fig 1 the floors come from V2 driving V1 through V21 into layer 4 by the layer 6 to 4
@@ -576,9 +610,9 @@ None.
 - **Scenario**: the additive form (e = 0) on eq 21 with fixed inputs — **Verify**: the integrated step matches the derivative of the same terms within the A0 fidelity tolerance, relative 1e-3 and absolute 1e-6 (no printed equilibrium exists for eq 21).
 - **Scenario**: cARTWORD and LIST PARSE gates with the kit changes in place — **Verify**: unchanged results at e = 1.
 - **Scenario**: the LGN step (eq 4) against the printed ODE — **Verify**: the integrated step matches within the FP64 bound.
-- **Scenario**: mutation: flip eq 17's drive sign, drop the (1 - y) factor — **Verify**: the Phase 2 test fails each time.
+- **Scenario**: mutation: flip eq 17's drive sign, drop eq 17's (1 - y) factor (eq 18 becomes y = (P - Q)/(1 + Q)) — **Verify**: the Phase 2 test fails each time.
 - **Scenario**: the staged step (Phase 1 Step 6, K57 tests 1 to 6) — **Verify**: bit for bit with no equilibrium populations; y and x at t+dt match eqs 18 and 15; the phase-A W+ m mutation fails; an equilibrium cycle is refused; the t = 0 values are the solved ones.
-- **Scenario**: figure G1 and G3 at the readings in force — **Verify**: values within the stated digitizing sigma.
+- **Scenario**: figure G1 and G3 at the readings in force — **Verify**: the sign and ordering match first; then each amount within one Phase 0 sigma (1e-4).
 - **Scenario**: figure G4 and G5 with the readings in force, no retuning — **Verify**: reported as pass or fail, with the readings printed.
 
 ## Validation
@@ -604,7 +638,10 @@ scope for this RDR and are listed as open. The layer 6 to 4 reading (Gap 5) is n
 Gap 4's first claim (the kit expresses the equations of LAMINART's two areas, term by term) is closed by the Phase 2
 expression test for area 1 (eqs 4 to 21 with eq 14 without V21: the LGN of eqs 4 to 7 as a Layer23 shunt with a Linear and a Product term and WeightedSum feedback for A and B; eq 13, the rectifier F; eqs 15 and 18 as the equilibria of eqs 14 and 17 on EquilibriumLayer (K55); eqs 14, 16, 17 and 19 to 21 as the term and shunt forms of the layers), by the
 Phase 3 coupled test for eq 14's V21 term, and by the Phase 3 area 2 test for eqs 22 and 23 with the V12 terms.
-Not all of the front end is kit. Three parts are circuit-level code outside the kit claim: the retina (eqs 1 to 3; `LaminartFrontEnd.retina`, computed once per stimulus outside the loop); the oriented cells' sums R and L (eqs 8 and 9; a loop the circuit runs over the kit's SparseRows, with the kernel rectified when its rows are built); and S and C (eqs 10 to 12; S = gamma [R + L - |R - L|]+ and the polarity sum C have no WeightedSum form, so they are circuit code run after the A' pass, K57 stage 4). The LGN (eqs 4 to 7) and its Product term are kit terms (K56). Phase 1 Step 5 builds and tests the whole front end, and the Phase 2 FP64 copy checks it in the loop. Its second claim (the production circuit reproduces the figures) is reported as evidence: the held-out
+Not all of the front end is kit. Three parts are circuit-level code outside the kit claim: the retina (eqs 1 to 3; `LaminartFrontEnd.retina`, computed once per stimulus outside the loop); the oriented cells' sums R and L (eqs 8 and 9; a loop the circuit runs over the kit's SparseRows, with the kernel rectified when its rows are built); and S and C (eqs 10 to 12; S = gamma [R + L - |R - L|]+ and the polarity sum C have no WeightedSum form, so they are circuit code run after the A' pass, K57 stage 4). The LGN (eqs 4 to 7) and its Product term are kit terms (K56). The lattice index (Phase 1 Step 4, no kit change)
+and the kernel assembly from the digitized rasters (rot90 for the second orientation and the r to k assignment, in
+the test harness, `LaminartGateRuns.wSet`) are outside the kit too. The kit carries the sparse-row sums and the shunt and equilibrium layers; the spatial and
+orientation structure lives in the circuit. Phase 1 Step 5 builds and tests the whole front end, and the Phase 2 FP64 copy checks it in the loop. Its second claim (the production circuit reproduces the figures) is reported as evidence: the held-out
 results, with the readings in force. A held-out miss is a finding, and it does not by itself reopen the kit claim.
 A miss traced to a kit defect (a failed mutation or equivalence test) does reopen it.
 
@@ -769,6 +806,12 @@ may be trimmed at accept, with the detail kept in the co-design record.
 - 2026-12-06: Accepted. Residuals dispositioned by bead: ART-i441 (Phase 2 equation coverage), ART-rx7r (colour-bar branch and calibration rule), ART-7ouq (calibration scope and G2 / Fig 2 narrowing: RDR wording kept, approved by Sam; difference carried into planning), ART-svjm (round-2 test and step items), ART-07bb (bookkeeping), ART-9lth (eq 7 index reading), ART-7w5c (Gap 4 claim scope).
 - 2026-12-07: Phase 3 result recorded: kit faithful, figures not reproduced at the printed parameters (V2 bifurcation).
   The search for the difference moves to RDR-096.
+- 2026-12-07: Close critique (`ART/critique-2044ad9-none-2026-12-07-r1`, partial, 0 Critical, 6 Significant)
+  addressed: Gap 4 closes split, and the round 1 revision's narrowing of Gap 4 (3fa8c1b) is named; Critical
+  Assumption 1 verified for the bins only, with the output envelope; G4 and G5 scored under research 3's restored
+  criteria; attention measured on and off (it does not enhance); Fig 1c amounts side by side; the Fig 1 mirror
+  asymmetry recorded; lattice index and kernel assembly named as outside the kit. Residual wording for lamina-dd6,
+  lamina-9jj and lamina-jc5 (eq 7 reading, step order, mutations, Test Plan ordering).
 - 2026-12-07: Kit changes built, with their commits: K50 54f0c29, K51 7150eb0, K55 d534050, K56 a8b6779, K57 26f4261
   (review fixes in Kit changes). Bookkeeping corrected (beads lamina-7gj and lamina-sxx): K50 view status; kit counts;
   research 3 acknowledgement; line 28 citation (Raizada & Grossberg 2001); Grossberg & Williamson year (2001, Cerebral
