@@ -21,7 +21,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  */
 class LaminartEquationsStepTest {
 
-    static final int ROWS = 5, COLS = 5, N = ROWS * COLS, NK = N * K;
+    static final int ROWS = 5, COLS = 7, // not square, so a rows/cols mix-up shows
+                     N = ROWS * COLS, NK = N * K;
     static final double DT = .1, TOL = 1e-12;
 
     LaminartEquations eq;

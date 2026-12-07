@@ -32,9 +32,14 @@ class LaminartEquationsTest {
     void rot90TurnsAVerticalKernelHorizontal() {
         var h = LaminartData.kernel("h-v1-r1-k1", Bin.CENTRE);
         var r = h.rot90();
-        int c = h.n() / 2;
-        assertEquals(h.at(0, c), r.at(c, 0), 0); // the top of the vertical bipole is the left of the rotated one
-        assertTrue(h.at(c - 5, c) > 0 && h.at(c, c - 5) == 0);
+        int n = h.n(), c = n / 2;
+        // the vertical bipole's lobes lie along column c; the rotated one's along row c
+        assertTrue(h.at(c - 5, c) > 0 && h.at(c, c - 5) == 0, "h is vertical");
+        assertTrue(r.at(c, c - 5) > 0 && r.at(c - 5, c) == 0, "rot90 is horizontal");
+        // counter-clockwise quarter turn, by index: r(i, j) = h(j, n-1-i), every tap
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) assertEquals(h.at(j, n - 1 - i), r.at(i, j), 0, "tap " + i + "," + j);
+        }
     }
 
     @Test
