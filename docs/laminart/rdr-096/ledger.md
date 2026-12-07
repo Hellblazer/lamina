@@ -1,0 +1,225 @@
+# RDR-096 tries ledger
+
+Opened 2026-12-07 at Phase 1 Step 0 (bead ART-7l1h.2), before any candidate was scored. Every variant, pair and control
+run is listed here with its result, so the number of tries behind any result is visible. The pass rule is in
+`docs/rdr/RDR-096-laminart-v2-bifurcation-and-the-unprinted-difference.md`; the scorer is
+`src/test/java/com/hellblazer/lamina/cortical/laminart/Rdr096PassRule.java`.
+
+## Output layout
+
+Decided before ART-7l1h.3 queues its runs. Everything under `docs/laminart/rdr-096/`:
+
+    <phase>/<case>/[<READING>/]<STIM>.<start>.fp64.txt     one run's readout (the format of LaminartGateRuns)
+    <phase>/<case>/score.txt                               the scorer's output for that case
+    <phase>/summary.md                                     what the phase decided
+    ledger.md                                              this file
+
+- phase is one of `step0`, `phase1`, `phase1b`, `phase2`, `heldout`, `phase3`, `phase4`.
+- case is `printed` (the printed model), a variant id from the RDR table (`A1b`, `D2`, ...), a pair `A2+B2`, a control
+  (`positive-tplus-1.0`), a kernel draw (`draw-1` to `draw-8`), or a held-out figure's stimulus set (`heldout/fig7/...`).
+- READING is `CENTRE`, `FLOOR`, `CEILING` or `ZERO_AT_HALF`. A kernel draw is one circuit and has no reading directory:
+  `step0/draw-3/FIG4.rest.fp64.txt`.
+- STIM is the `LaminartStimuli` name, so the attention-off Fig 4 and Fig 5 stimuli carry the names ART-7l1h.1 gives them.
+- start is `rest` (from rest) or `printed` (from the printed model's converged state on the same stimulus).
+- A fitted case writes its grid under `<case>/grid/<parameter value>/...` and its fit report to `<case>/fit.txt`.
+- RDR-095's own outputs stay where they are, `docs/laminart/gates-results/<BIN>/`. They have no start suffix and
+  no layer 6 x or layer 4 y, so they are not Step 0's printed-model runs.
+
+## RDR-095's post-hoc variants
+
+These were run after RDR-095 scored its gates and before this pass rule existed. They are listed as recorded in T2
+`dyad_rdr/095-gate-results`, T3 `art-architecture/debug-finding-laminart-v2-runaway-background-z` and RDR-096 Gap 1.
+Their exact settings were not all recorded. This ledger lists them and does not claim to reproduce them. None was
+run on all nine stimuli or scored by a rule; all are Fig 1 low contrast unless a line says Fig 4 or 5. They are not
+results.
+
+| Variant | Recorded outcome | Source |
+| --- | --- | --- |
+| Lattice padded by 8 rows | runaway stays; whether the padded cells carried surround activity was not recorded | Gap 1, T3 |
+| Readout time (pre-registered), Fig 1 low only | no time fits better than convergence; best centre-4 error 0.0072 at t 216, before any grouping | T2 |
+| V2 T+ scale 1.0 | no runaway, ends 0; c17 0.390 and 0.357, facilitation +0.034; amounts about 0.13 high under [z]+; centre-4 error 0.085 under [z - Gamma]+ | T2 |
+| V2 T+ scale 0.9 | no runaway | T3 |
+| V2 T+ scale 0.8 | no runaway, no facilitation | T2, T3 |
+| V2 T+ scale 0.7 | runaway in the flankers case only | T2, T3 |
+| psi = 1 | no runaway, no facilitation | T2 |
+| Gamma = 0.3 | V2 never ignites | T2 |
+| H x0.5 | does not restore the figure | T2 |
+| H_V2 x0.9 | runaway | T3 |
+| H_V2 x0.8 | no runaway; stopped the runaway | T3 |
+| V12^4 = 2.5 | still runaway. Whether it ran alone is not recorded: T3 lists it in one phrase with V21 0.5 and the 8-row padding | T3, Gap 1 |
+| V21 = 0.5 | still runaway. Whether it ran alone is not recorded (same T3 phrase) | T3, Gap 1, T2 |
+| V21 = 0 | V1's background goes; V2 still runs away | T3 |
+| T+ and T- swapped | V1 alone also runs away | T3 |
+| Grossberg & Williamson's eq 26 form | does not restore the figure | T2 |
+| Fig 4 and Fig 5 with V2 T+ unscaled | z beyond the line ends 0.37 (Fig 4) and 0.35 (Fig 5) at base; a 0.12 monotone tail with T+ unscaled | T3 |
+| "and others" | not recorded | T2 |
+
+RDR-095 also ran the three sensitivity readings (FLOOR, CEILING, ZERO_AT_HALF) on all nine stimuli. That was
+pre-registered, and its readouts are in `docs/laminart/gates-results/`; it is the source of the kernel envelope, not a
+variant.
+
+## Step 0 results
+
+### Shape criteria against the digitized paper curves (2026-12-07)
+
+Test: `Rdr096PassRulePaperTest`. Regions come from the stimulus rasters (`Rdr096PassRuleTest`), not from any curve.
+Every criterion that reads only the paper's curve holds on the digitized curve, so none is dropped.
+
+| Criterion | Reads | Paper's margin | Result |
+| --- | --- | --- | --- |
+| G1 Fig 1b, cells 17 and 18 | paper only | +0.01525 (cell 17 0.256343 against 0.241098; cell 18 equal) | holds |
+| G2 Fig 1c, cells 17 and 18 | paper only | +0.02046 (cell 18 0.280967 against 0.260512) | holds |
+| G3 Fig 3e | paper only | +0.00729 (cross 0.250050 below alone 0.257342); iso below cross by 0.0558 | holds |
+| G4(a) Fig 4c | paper only | +0.11469 (first third against last third, cells 6 to 18 and 31 to 43) | holds |
+| G4(b) Fig 4c | needs attention off | not in the paper | scored on the model only |
+| G5(a) Fig 5c | paper only | +0.14419 (gap cells against cells 42 to 51) | holds |
+| G5(b) Fig 5c | paper only | +0.15417 (first segment against the other four) | holds |
+| G5(c) Fig 5c | needs attention off | not in the paper | scored on the model only |
+
+Two facts about the digitized files that the scorer handles and that anyone reading the files will meet. Fig 4c has no
+sample at cell 18 (cell 17 is followed by cell 19), so the first-third mean reads 12 cells; the mean skips cells that
+were not digitized. Fig 5c has none at cells 49 and 50, so the past-end mean reads cells 42 to 48 and 51.
+
+### Cross-check of the scorer on RDR-095's committed FP64 readouts
+
+Test: `Rdr096PassRuleResultsTest`. This is not the Step 0 record of the printed model's fractions, which ART-7l1h.3
+makes from the Step 0 runs. It checks that this scorer reads the same sample classes and envelopes as the numbers the
+RDR cites. Envelope: the four readings' FP64 readouts. Every digitized sample that is not clipped-end is considered.
+
+| Figure | Uninformative (RDR cites) | Printed model passes, calibration rule, every sample compared |
+| --- | --- | --- |
+| 1b | 8 of 30 (8 of 30) | 4 of 30 |
+| 1c | 4 of 32 | 0 of 32 |
+| 3e | 0 of 3 (0 of 3) | 0 of 3 |
+| 4c | 5 of 44 (5 of 44) | 1 of 44 |
+| 5c | 14 of 49 (14 of 49) | 1 of 49 |
+
+The null control holds on these readouts: every fraction is below 80% (6 of 158 samples in all). Gap 2 measures at
+CENTRE: Fig 3e -0.0962, Fig 4c -0.0558, Fig 5c -0.1046 (the RDR states about -0.096, -0.056, -0.105). Fig 1 floor
+measure at CENTRE: 0.1786. Shape criteria on the printed model at CENTRE: G1 holds (+0.0757), G2 holds (+0.2061), G3
+holds (+0.00367), G4(a) misses (-0.0150), G5(a) misses (-0.0863), G5(b) holds by +0.00015.
+
+The printed model's shape margins at each kernel reading, from the committed FP64 readouts (`Rdr096PassRuleResultsTest.thePrintedModelsShapeMarginsAtEachReadingAreTheOnesTheLedgerQuotes`):
+
+| Criterion | CENTRE | FLOOR | CEILING | ZERO_AT_HALF |
+| --- | --- | --- | --- | --- |
+| G1 | +0.0757 | +0.1390 | +0.0751 | +0.1154 |
+| G2 | +0.2061 | +0.1699 | +0.2368 | +0.2070 |
+| G3 (smaller of iso below cross, cross below alone) | +0.00367 | +0.00906 | +0.02638 | +0.03810 |
+| G4(a) | -0.0150 | -0.0121 | -0.0207 | -0.0207 |
+| G5(a) | -0.0863 | -0.0725 | -0.0959 | -0.0968 |
+| G5(b) | +0.00015 | -0.0204 | +0.0060 | -0.0238 |
+
+G5(b) flips with the kernel reading: it holds at CENTRE and CEILING and misses at FLOOR and ZERO_AT_HALF. G3 holds at
+every reading, by +0.0037 at the smallest (cross below alone at CENTRE; the fix check's +0.043 for cross below alone at
+FLOOR is a different margin from the criterion's smaller one, +0.0091 there). G1, G2 hold at every reading, G4(a) and G5(a)
+miss at every reading. The eight kernel draws are not scored here; `Rdr096PassRule.stability(readings, draws)` takes
+each criterion's result per reading and per draw, and ART-7l1h.3 supplies the draw results from its Step 0 runs.
+
+## Rules this ledger fixes where the RDR is silent (2026-12-07, before any candidate is scored)
+
+None of these changes a criterion, a threshold or a sample class the RDR states. Each fills a detail the open items
+(`dyad_rdr/096-fix-check-0345c745a85b`, `-1211fa9b4c27`) name. The reading and the minimum count are each one constant
+in `Rdr096PassRule` (`VERDICT_READING`, `MIN_COMPARED_HELD_OUT`).
+
+Item 1, the reading the shape criteria are scored at. The verdict on G1 to G5 is taken at the CENTRE reading, the
+reading in force, which is also where the fit and the Gap measures are read. The other three readings and the eight
+kernel draws are scored for the printed model and for each candidate and reported: a criterion that holds at CENTRE
+and fails at another reading or in some draws is marked reading-sensitive, and the verdict stays at CENTRE.
+Reading-sensitivity never decides a verdict. If ART-7l1h.3's draw runs show a criterion that the printed model fails in
+more draws than it passes, treating that criterion differently would change a pre-declared criterion; that goes to Sam
+before any candidate is scored, and nothing here pre-empts it.
+
+Item 1 also fixes how a shape criterion reads a curve. A model curve with a NaN in a region fails the criterion
+(margin NaN); only a digitized curve skips cells that were not digitized (Fig 4c cell 18, Fig 5c cells 49 and 50).
+
+Item 2, the controls, the fit objective and the Gap 2 means with underpowered figures.
+- Null control: each figure is scored under the amount criterion in force after the power control (value samples
+  dropped on an underpowered figure). A figure with no amount criterion has no fraction; it is listed as undefined and is
+  not a violation. The assertion covers the figures that have a fraction, and the control is not ok when no figure has
+  one (nothing was measured).
+- Positive control: it reads Fig 1b's value samples whatever Fig 1b's power. It tests the value comparison; the floor
+  rule never reads the paper, so a floor-only control could not show a miss. The variant's reading in force (CENTRE) is
+  the "paper"; its own four-reading envelope must pass it, and the printed model's must miss it.
+- Fit objective: the mean over the figures that keep their value samples of each figure's mean squared error on its
+  value samples. A figure whose value samples are dropped does not enter. No such figure: no fit.
+- Gap 2 means: computed and reported for every figure. A move on a figure that has lost its value samples is reported
+  and does not count toward a pair or toward "moves a measure". The Fig 1 floor measure reads floor samples, which an
+  underpowered figure keeps, so it always counts.
+
+Draw convergence (RDR lines 286 to 287), stated here because the RDR does not. A draw that does not converge or
+diverges on any stimulus of a scope fails every figure of that scope, whichever figure the stimulus belongs to. The two
+scopes are separate. Calibration scope: the 11 calibration stimuli and the five calibration figures. Held-out scope: the
+held-out stimuli and held-out figures. A held-out stimulus failing fails every held-out figure for that draw and never
+changes a calibration figure's power, and the reverse. Pinned by `aDrawThatFailsOnAStimulusOfAnotherFigure...` and
+`aHeldOutStimulusFailingNeverChangesCalibrationPower...`.
+
+Held-out power sample set (RDR line 336, "as for a calibration figure"). The literal reading is taken: a draw is
+scored on all of the figure's value samples, for held-out figures as for calibration ones
+(`Rdr096PassRule.POWER_SAMPLES = ALL_VALUE`). The effect: a value sample whose printed-model envelope is wider than
+0.05 is uninformative for candidate scoring and skipped there, but it counts toward a draw's 80% in the power control,
+where a wide envelope is passed easily; a figure with many such samples is therefore easier to power than to score. The
+other reading (`INFORMATIVE_ONLY`) is in the code so ART-7l1h.3 can report both counts. Changing the constant is a
+change of this rule and goes to Sam.
+
+Item 3, candidate scoring.
+- The printed model's four-reading envelope decides whether a sample is uninformative, for every candidate. It is a
+  property of the sample, fixed once, so a candidate cannot widen its own envelope to leave a sample out. The candidate's
+  own widths are reported and decide nothing. This matches the RDR's rule that a held-out figure's capped status is
+  decided once, under the printed model's envelope, and holds for every candidate.
+- Minimum compared samples: a held-out figure needs at least 3 compared samples (after uninformative samples are left
+  out) to have an amount criterion. Fewer, and it has none: it is scored on shape alone, and fewer than 3 compared
+  is treated as ordering-only for the ladder. That is a recorded fill: the RDR's ladder text is not changed here, and
+  whether it should say so goes to Sam. The number is a choice made here, before any held-out figure exists. Three is
+  the size of Fig 3e, the smallest figure, and the smallest set the rule is applied to. It does not apply to the
+  calibration set or to an underpowered figure's floor and below-axis samples, where the RDR's own rule ("a figure with
+  neither has no amount criterion") stands. `Rdr096PassRule.heldOutFigure` carries it, with the cap (more than 20%
+  uninformative, a property of the figure whatever its basis) and the clean-figure test (not capped, not ordering-only,
+  not underpowered).
+- A held-out file is loaded through `Rdr096PassRule.loadHeldOut`, which fails when the file has no seal entry and
+  asserts the seal before the parser runs. The seal assert is `LaminartGateScore.assertSealed`, shared with the
+  held-out gate test.
+
+Item 4, the RDR's wording (line 273's broken sentence; "Phases 1 and 1b do not run", which is wrong because Step 0 is
+inside Phase 1). Not done here. It follows the review of the scorer, under standing grant 3.
+
+## Rule-to-test map
+
+| RDR rule | Test |
+| --- | --- |
+| Regions from the rasters: Fig 4 line 6 to 43, thirds 6 to 18 and 31 to 43; Fig 5 span 6 to 41, segments, gaps, past-end 42 to 51 | `Rdr096PassRuleTest.fig4RegionsComeFromTheRaster`, `fig5RegionsComeFromTheRaster`, `regionsReadRows5And6OnlyAndAnyOfTheTwo` |
+| G1, G2, G3 | `g1WithFlankersAboveWithoutAtCells17And18`, `g2WithFlankersBelowWithoutAtCells17And18`, `g3IsoBelowCrossBelowAlone` |
+| G4(a), G4(b) | `g4aFirstThirdAboveLastThird`, `g4bAttentionEnhancementIsPositiveAtTheStartAndDecays` |
+| G5(a), G5(b), G5(c) | `g5aGapCellsAbovePastEndCells`, `g5bFirstSegmentAboveTheOtherSegments`, `g5cAttentionEnhancementOverTheFirstSegmentIsAboveZero` |
+| Missing digitized cells | `aCriterionWithMissingDataFailsAndIsNotNaNPassing`, `aPaperCurveMeanSkipsCellsThatWereNotDigitized` |
+| Shape criteria against the paper's curves (Step 0, first clause) | `Rdr096PassRulePaperTest` |
+| Item 1, the reading | `shapeVerdictIsTakenAtCentreAndTheOtherReadingsAreReportedOnly` |
+| Envelope, tolerance widened by sigma | `envelopeIsMinAndMaxOverTheReadingsAndWidthIsTheirDifference`, `valueSampleIsInsideTheEnvelopeWidenedBySigma` |
+| Sigma from the provenance header | `sigmaIsParsedFromTheProvenanceHeaderNotFixed`, `Rdr096PassRulePaperTest.sigmasAreTheProvenanceRecordsAxisMapResiduals` |
+| Sample classes: value, floor, below-axis, clipped-end | `valueSampleIsInsideTheEnvelopeWidenedBySigma`, `floorAndBelowAxisSamplesPassWhenTheEnvelopeReachesWithinSigmaOfZero`, `clippedEndSamplesAreNotCompared`, `basisSelectsWhichSampleClassesAreCompared` |
+| Uninformative above 0.05; reported on calibration; skipped and capped held out | `uninformativeIsAnEnvelopeWiderThan005AndItIsReportedOnCalibration`, `onHeldOutUninformativeSamplesAreSkippedByTheProtocolsEnvelopeNotTheCandidates`, `aHeldOutFigureWithMoreThan20PercentUninformativeIsCapped` |
+| 80% of compared samples | `aFigurePassesOnAmountAtEightyPercentOfComparedSamples` |
+| Item 3, minimum compared | `aHeldOutFigureNeedsAtLeastThreeComparedSamplesForAnAmountCriterion` |
+| Seal asserted before parsing (Step 8) | `aSealedFileIsCheckedBeforeItIsParsed` |
+| Null control (and item 2) | `nullControlEveryPrintedFractionIsBelowEightyPercent`, `nullControlIsUndefinedForAFigureWithNoAmountCriterion`, `Rdr096PassRuleResultsTest.theNullControlHoldsOnTheCommittedPrintedModelResults` |
+| Positive control (and item 2) | `positiveControlPassesTheVariantAgainstItselfAndMissesThePrintedModelOnValueSamples`, `positiveControlFailsWhenThePlumbingCannotTellTheModelsApart` |
+| Power control: value samples only, non-converged draw fails, fewer than 6 of 8 | `aDrawPassesOnValueSamplesOnlyAgainstThePrintedEnvelope`, `aFigureIsUnderpoweredWhenFewerThanSixOfEightDrawsPass` |
+| Underpowered figure: shape kept, floor and below-axis kept, no amount criterion if neither | `anUnderpoweredFigureKeepsItsShapeCriteriaAndScoresOnFloorAndBelowAxisAlone`, `aFigureWithNeitherValueNorFloorSamplesHasNoAmountCriterion`, `aFigureWithAnAmountCriterionThatFailsFails` |
+| Fewer than two figures keep value samples: the set cannot gate | `theCalibrationSetCannotGateWhenFewerThanTwoFiguresKeepValueSamples` |
+| Draw convergence scope, calibration and held-out | `aDrawThatFailsOnAStimulusOfAnotherFigureFailsEveryCalibrationFigureOfThatDraw`, `aHeldOutStimulusFailingNeverChangesCalibrationPowerAndFailsEveryHeldOutFigure`, `powerNeedsExactlyEightDraws` |
+| Held-out power sample set | `heldOutPowerReadsAllValueSamplesAsCalibrationDoes` |
+| Held-out verdict: minimum compared, cap, underpowered basis, clean | `aHeldOutFigureWithTwoComparedSamplesIsOrderingOnly...`, `theHeldOutMinimumDoesNotApplyToAnUnderpoweredFigures...`, `aCappedHeldOutFigureIsNotCleanWhateverItsBasis` |
+| Held-out seal fails closed | `aHeldOutLoadFailsClosedWhenTheFileHasNoSealEntry`, `aSealedFileIsCheckedBeforeItIsParsed` |
+| Null control with no defined figure; unknown statuses; duplicate cells; the empty calibration set | `aNullControlWithNoDefinedFigureIsNotOk`, `anUnknownSampleStatusIsRejected`, `aPaperCurveRejectsTwoSamplesAtOneCell`, `theCalibrationSetCannotGate...` |
+| Model curves fail closed on NaN; paper curves skip undigitized cells; G5(b) is the mean of the others | `aModelCurveWithNaNInARegionFailsClosed`, `aPaperCurveMeanSkipsCellsThatWereNotDigitized`, `g5bComparesTheFirstSegmentWithTheMeanOfTheOthersNotTheirMaxLastOrMinimum` |
+| Stability over readings and draws | `shapeVerdictIsTakenAtCentreAndTheOtherReadingsAreReportedOnly`, `stabilityTakesTheEightDrawsToo` |
+| Gap measures, a move above 0.01 with the predicted sign | `fig1FloorMeasureIsTheMeanModelValueOverTheFloorClassSamples`, `gap2MeasureIsTheMeanSignedErrorModelMinusPaperOnValueSamples`, `aMoveIsAChangeAbove001WithThePredictedSign`, `Rdr096PassRuleResultsTest.thePrintedModelsGap2MeasuresAtCentreAreNegativeAsTheRdrStates` |
+| Item 2, Gap 2 moves and the fit objective with underpowered figures | `aGap2MoveOnAFigureWhoseValueSamplesAreDroppedIsReportedAndDoesNotCount`, `theFitObjectiveIsTheMeanOfTheKeptFiguresMeanSquaredErrors` |
+
+## Tries
+
+Nothing has been scored. Each row below is added when a run's result is recorded: the case, the readings and starts
+run, the output directory, the result per figure, and the number of fitted parameters.
+
+| Date | Phase | Case | Runs | Result | Output |
+| --- | --- | --- | --- | --- | --- |

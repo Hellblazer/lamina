@@ -104,6 +104,21 @@ class LaminartGateScore {
         }
     }
 
+    /**
+     * The held-out seal: fails unless {@code file} has a seal entry and the SHA-256 of {@code data} equals it. Called
+     * before a held-out file is parsed (also by Rdr096PassRule); a file with no entry is an error, not a pass.
+     */
+    static void assertSealed(String file, byte[] data) {
+        String want = SEAL.get(file);
+        assertNotNull(want, file + " has no seal entry");
+        try {
+            String h = HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(data));
+            assertEquals(want, h, file + " differs from its seal");
+        } catch (NoSuchAlgorithmException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+
     static List<Sample> samples(byte[] data) {
         List<Sample> out = new ArrayList<>();
         for (String l : new String(data, StandardCharsets.UTF_8).split("\n")) {
@@ -266,8 +281,7 @@ class LaminartGateScore {
         Map<String, byte[]> data = new LinkedHashMap<>();
         for (String f : files.keySet()) { // the seal, before either file is parsed
             byte[] d = bytes(f);
-            String h = HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(d));
-            assertEquals(SEAL.get(f), h, f + " differs from its seal");
+            assertSealed(f, d);
             data.put(f, d);
         }
         for (var e : files.entrySet()) {
