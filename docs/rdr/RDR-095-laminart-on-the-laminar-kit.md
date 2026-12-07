@@ -491,6 +491,17 @@ sample counts as a floor, since a rectified readout cannot be negative. Runs fol
 to t = 10000 and is read there. The FP32 error at the readout values is measured, and its treatment stated, before any
 gate is scored.
 
+Result (2026-12-07; T2 `dyad_rdr/095-gate-results`, files in `docs/laminart/gates-results/CENTRE`). The FP32 kit agrees
+with its FP64 copy to 2.4e-5 at every readout value, so the kit claim holds. The figure claim does not reproduce at
+the printed parameters. G1 and G3 match on ordering (facilitation margins +0.076 and +0.124; iso 0.0995 < cross 0.1550
+< alone 0.1587), and every amount misses its sigma of 1e-4, by 0.03 to 0.10. G4 and G5 miss at all 95 compared samples;
+the seal on the held-out values held. The stiffness check at these readings repeats Phase 0's. The cause, found after
+scoring and pinned by `LaminartV2RunawayTest`: V1 alone holds the background at 0, but V2's layer 2/3 completes outward
+over the lattice and drives V1 through V21 and layer 4, lifting V1's background to about 0.2; the printed V2 T+ scale
+(0.625) sits past a bifurcation between 0.7 and 0.8. Separately, eq 20 with ψ = 0.5 leaves a tail of about 0.13 beside
+each bar. Variants tried after scoring (V2 T+ 1.0, ψ = 1, Γ = 0.3 and others) stop the runaway but reproduce no
+figure; they are post hoc and are not results. Finding what the printed model leaves out is RDR-096.
+
 ### Phase 4: Report
 
 Record every miss as a finding, with the readings in force. Report the layer 6 to 4 question (Gap 5) as open, with what
@@ -674,3 +685,5 @@ may be trimmed at accept, with the detail kept in the co-design record.
 - 2026-12-06: Gate round 3 — PASSED (0 Critical, 0 ship-blocker(s); 5 Significant carried as residuals); blob `3bc989aa72db`; critique `dyad_rdr/095-gate-critique-2026-12-06-r3`.
 - 2026-12-06: Gate round 4 — PASSED (0 Critical, 0 ship-blocker(s); 2 Significant carried as residuals); blob `21fd1a072604`; critique `dyad_rdr/095-gate-critique-2026-12-06-r4`.
 - 2026-12-06: Accepted. Residuals dispositioned by bead: ART-i441 (Phase 2 equation coverage), ART-rx7r (colour-bar branch and calibration rule), ART-7ouq (calibration scope and G2 / Fig 2 narrowing: RDR wording kept, approved by Sam; difference carried into planning), ART-svjm (round-2 test and step items), ART-07bb (bookkeeping), ART-9lth (eq 7 index reading), ART-7w5c (Gap 4 claim scope).
+- 2026-12-07: Phase 3 result recorded: kit faithful, figures not reproduced at the printed parameters (V2 bifurcation).
+  The search for the difference moves to RDR-096.
