@@ -25,7 +25,7 @@ RDR-093 built a laminar cortical library (the kit: one role kernel per cortical 
 records, modules) and proved it on one paper, cARTWORD (Grossberg & Kazerounian 2011). One paper does not show
 that the kit is general. cARTWORD has one area, one dimension of cell index, no orientation and no spatial
 kernel. RDR-094 tests the kit on LIST PARSE and list-chunk selectivity. This RDR is the second, independent test:
-it ports a LAMINART circuit (Grossberg & Raizada 2000; Raizada & Grossberg 2003), the laminar model of visual
+it ports a LAMINART circuit (Raizada & Grossberg 2001), the laminar model of visual
 cortex, onto the same kit.
 
 LAMINART models two visual areas, V1 and V2. Each area has layers 6, 4 and 2/3. A layer is a sheet of cells at
@@ -104,7 +104,7 @@ LAMINART is the laminar circuit of Grossberg's visual model. The paper used here
 is Visual Cognition, 2001, CAS/CNS TR-2000-008; the page-image check is dyad_rdr/095-check-2-page-images-094).
 Cerebral Cortex 2003 is a different paper and is not used.
 It extends Grossberg & Raizada (2000), which is not in T3. The kernels the paper uses were grown in a developmental
-model (Grossberg & Williamson 2000) and are not printed as formulas; they are shown as images in Figs 7 and 8.
+model (Grossberg & Williamson 2001; T3 text, chunk dde32d02) and are not printed as formulas; they are shown as images in Figs 7 and 8.
 
 The paper's simulations do not learn. Its kernels are fixed values and its layer 2/3 inhibitory weights are printed
 as equilibrium values (research 1).
@@ -121,7 +121,7 @@ page images are rendered only into the session scratchpad, for transcription che
 
 ### Investigation
 
-Four research rounds are in T2 `dyad_rdr`:
+Four research rounds are in T2 `dyad_rdr`. Records `095-research-5` to `095-research-8` are pre-edit captures for the gate fix rounds, not findings:
 - `095-research-1`: transcription of eqs 1 to 23 and the parameters, and the text-versus-equation finding on
   layer 6 to 4. Classified documented.
 - `095-research-2`: inventory of what the kit already expresses against each equation, and its gaps. Classified
@@ -157,26 +157,37 @@ Four research rounds are in T2 `dyad_rdr`:
   correct form is used; class I. Eq 10's sigma2 = 0.5 is printed (p. 22).
 - Documented (paper): eq 21 prints no sum over r; eq 20 does. The sum over T- rows in eq 21 is the text's reading
   ("interneurons at the same position but of all orientations"), class T.
-- Assumed until Phase 0 measures it: the step bound. No Euler bound is claimed here; the earlier estimate of 0.003 to
-  0.005 was computed from the inverted reading and is withdrawn.
+- Measured in Phase 0 Step 3 (T2 `dyad_rdr/095-phase0`): one global dt = 0.1, set by the fastest integrated population,
+  s (lambda dt 0.332 at dt 0.1; dt 0.2 fails the 0.5 bar). The earlier estimate of 0.003 to 0.005 was computed from the
+  inverted reading and is withdrawn.
 - Documented (paper): the layer 6 to 4 path is driving in eq 17 and modulatory in the Fig 4 caption (Gap 5).
-- Documented (paper): the W and H kernels are images only. Their scale and shape are readings: R1 is the scale of W+ and W- relative to the printed T values (class I, not printed, calibrated on Figs 1b and 3 only); R2 is the shape of H and H_V2 (class I, from the Fig 8 graphics).
+- Documented (paper): the W and H kernels are images only. Their scale and shape are readings: R1 is the scale of W+ and W- relative to the printed T values (class I, not printed; fixed by the colour bars of Fig 7, not calibrated, per `dyad_rdr/095-phase0` Step 2); R2 is the shape of H and H_V2 (class I, from the Fig 8 graphics).
 
 ### Critical Assumptions
 
-- [ ] The kernel values in Figs 7 and 8 can be recovered by digitizing to a stated sigma that is small enough for
-  the calibration figures (1b, 3) to be meaningful. Decision rule: if the digitized kernels cannot be recovered to
+- [x] The kernel values in Figs 7 and 8 can be recovered by digitizing to a stated sigma that is small enough for
+  figures 1b and 3 to be meaningful. Decision rule: if the digitized kernels cannot be recovered to
   within the sigma set in Phase 0 (a number, stated there before digitizing), the figure results are withdrawn and
   the RDR returns to research. No formula kernel is substituted.
-  - **Status**: Unverified
+  - **Status**: Verified (`dyad_rdr/095-phase0`, Step 2): the sigma threshold was set at 1% of each bar's range before
+    digitizing; all eight kernels pass (the largest bin error, d/2, is 0.78% of its range). The kernel-sensitivity runs
+    (FLOOR, CEILING, ZERO_AT_HALF) change no gate verdict (`dyad_rdr/095-gate-results`). The W+ and W- asymmetry under
+    reflection (W+ r1-k1, 22 of 169 cells differ) is carried to RDR-096 as a candidate, not resolved here.
   - **Method**: Spike (Phase 0, digitizing and a kernel-sensitivity run)
-- [ ] One global dt, set from the fastest population's measured bound, stays stable for every population at the
-  printed parameters and after calibration (kit-K2).
-  - **Status**: Unverified
-  - **Method**: Spike (rate times dt on an FP64 copy of the equations, measured before and after calibration)
-- [ ] The sparse-row shape (K50, K3) serves LAMINART's kernels, and the ungated weighted sum with a Hill over the
+- [x] One global dt, set from the fastest population's measured bound, stays stable for every population at the
+  printed parameters and at the readings in force (kit-K2).
+  - **Status**: Verified (`dyad_rdr/095-phase0` Step 3; `dyad_rdr/095-gate-results`): dt = 0.1 by the lambda dt <= 0.5
+    rule, set by s. At dt 0.1 the maxima over the nine stimuli are v 0.233, m 0.0056, z 0.0048, s 0.332, and max
+    |rate dt| is 0.041. All nine FP64 runs converge (t 2337 to 5849) at the readings in force. A review estimate of the
+    full s diagonal, about 0.4, is not a run; it is still under 0.5.
+  - **Method**: Spike (rate times dt on an FP64 copy of the equations, measured at the readings in force)
+- [x] The sparse-row shape (K50, K3) serves LAMINART's kernels, and the ungated weighted sum with a Hill over the
   scratch sum covers eqs 17 and 19 (kit-K50 revision 3).
-  - **Status**: Unverified (the 094 view on revision 3 is pending)
+  - **Status**: Verified: `RowsFromDescriptionTest` (literal description and lattice kernel against the dense product;
+    the digitized kernel bit for bit against a dense loop) and `LaminartV1ExpressionTest.kernelRowsAreTheDenseLoopBitForBit`
+    (commits 54f0c29, 73dd330); the Hill over the scratch sum for eqs 17 and 19 is in the Phase 2 expression test
+    (73dd330). The 094 view on K50 revision 3 is recorded as serves, settled (`kit-K50-view-094`). These tests were not
+    rerun for this edit.
   - **Method**: Source Search (research 2) and Spike (Phase 1 dense-reference test)
 - [x] The additive form (K51) at e = 1 reproduces every cARTWORD and LIST PARSE gate bit for bit.
   - **Status**: Verified for cARTWORD (CartwordBitIdentityTest digest, pinned before K51) and for the kernel
@@ -192,13 +203,13 @@ Four research rounds are in T2 `dyad_rdr`:
 
 ### Approach
 
-Phase 0 is measurement, with no production code: check the page images (eq 3, eq 8's sigma2, the T matrix layout,
+Phase 0 is measurement, with no production code: check the page images (eq 3, eq 10's sigma2, the T matrix layout,
 the grid size); fix the stimulus geometry (bar length, flanker spacing, dot spacing, lattice size) used by each
 figure; digitize Figs 1b, 3, 4c and 5c and the kernel images of Figs 7 and 8 with a stated sigma each; and measure
 rate times dt on an FP64 copy of the equations.
 
 Phase 1 adds the kit changes: K51 (the additive flag) and K50 (rows built from a description, ungated), which the
-co-design record settles, and K55 (equilibrium populations) and K56 (the front end in the loop), which are proposed, and K57 (the staged step order), which needs K55 and K56 in place. Each change ships with an equivalence test against
+co-design record settles, and K55 (equilibrium populations) and K56 (the front end in the loop), both now built, and K57 (the staged step order), built after K55 and K56 (commits in Kit changes). Each change ships with an equivalence test against
 cARTWORD and LIST PARSE gates, and against a dense reference.
 
 Phase 2 is the expression test, one of the tests that close Gap 4's first claim for area 1 (Closure of Gap 4). It builds the LAMINART V1 area on the kit at
@@ -206,7 +217,7 @@ a reduced lattice and compares the production step with an FP64 copy of the same
 measured in Phase 0 (the method of RDR-093). It includes the front end (eqs 1 to 12, see the front end paragraph
 below) and mutation tests (flip the sign of eq 17's drive, drop the (1 - y) factor, and check that each fails).
 
-Phase 3 builds V2 and the inter-area connections, and runs the figure gates: calibration on G1 and G3, held out
+Phase 3 builds V2 and the inter-area connections, and runs the figure gates: checks on G1 and G3 (no fitted parameter), held out
 on G4 and G5 (see Held-out set).
 
 Phase 4 reports every miss as a finding, with the readings in force and the stiffness check repeated at the final
@@ -295,7 +306,7 @@ step(dt): phase A reductions (weighted sums over rows); phase B cell updates, on
 
 ### Decision Rationale
 
-The kit grows in two small places (rows from a description, and an additive flag),
+The kit grows in five small places (rows from a description, an additive flag, the equilibrium form, a product term and a staged step order; see Kit changes),
 and LIST PARSE and LAMINART extend the same mechanisms. The own-state factors come from the shunt that already
 exists. Inter-area connections are already a kit feature, so nothing new is built there.
 
@@ -332,7 +343,7 @@ exists. Inter-area connections are already a kit feature, so nothing new is buil
 
 ### Alternative 3: The minimal kit change (chosen)
 
-**Description**: two small changes: rows from a description (K50, ungated) and an additive flag (K51). Everything
+**Description**: the smallest kit change set that makes eqs 14 to 23 expressible: rows from a description (K50, ungated), an additive flag (K51), the equilibrium form (K55), a product term (K56) and a staged step order (K57). Everything
 else (Projection, AreaPair, Shunt's floor, Hill, Rectified, Linear, Layer23) is used as it is.
 
 **Pros**:
@@ -343,7 +354,7 @@ else (Projection, AreaPair, Shunt's floor, Hill, Rectified, Linear, Layer23) is 
 
 **Cons**:
 
-- The layer 6 and layer 4 pyramids need the equilibrium form (K55), which the kit does not yet have. This is the cost
+- The layer 6 and layer 4 pyramids need the equilibrium form (K55), which the kit did not have when this was written (built in d534050). This is the cost
   of matching the printed equations.
   The role's name describes its shape, which is what the equation needs.
 
@@ -360,11 +371,11 @@ else (Projection, AreaPair, Shunt's floor, Hill, Rectified, Linear, Layer23) is 
 
 ### Consequences
 
-- The kit gains three small changes. Every cARTWORD and LIST PARSE gate must still pass, which is the equivalence test.
+- The kit gains five changes (K50, K51, K55, K56, K57; all built). Every cARTWORD and LIST PARSE gate must still pass, which is the equivalence test.
 - The step bound with one global dt is set by the fastest integrated population, s (timeScale 0.4) or the LGN v (timeScale
   0.8). The slow ones, m and z (timeScale 53 and 80), take many more steps than they need. This costs speed, not accuracy.
-- The kernels are readings until digitized. Their scale is calibrated on Figs 1b and 3, so a good fit on those is not
-  a prediction.
+- The kernels are digitized readings (Phase 0 Step 2). Their scale (R1) is fixed by the Fig 7 colour bars and not fitted,
+  so the G1 and G3 results are checks, not predictions.
 
 ### Risks and Mitigations
 
@@ -388,10 +399,11 @@ parameter set. Diagnosis: the gate report lists readings, sigmas and the measure
 
 ### Prerequisites
 
-- [ ] Kit changes K50 (revision 3) and K51 settled in `dyad_rdr/kit-codesign-094-095`: an owner record and a
-  non-conflicting 094 view on each. (Both are settled as of 2026-12-06.)
-- [ ] Phase 0 measurements done and recorded in T2 `dyad_rdr/095-phase0`.
-- [ ] Research 3's assumed status acknowledged by the author before accept (see Gate).
+- [x] Kit changes K50 (revision 3) and K51 settled in `dyad_rdr/kit-codesign-094-095`: an owner record and a
+  non-conflicting 094 view on each. (Both were settled as of 2026-12-06; K55 to K57 have owner records and 094 views,
+  and all five are built as of 2026-12-07, see Kit changes.)
+- [x] Phase 0 measurements done and recorded in T2 `dyad_rdr/095-phase0` (2026-12-07).
+- [x] Research 3's assumed status acknowledged by the author before accept (recorded in `dyad_rdr/095-research-3`, 2026-12-06).
 
 ### Minimum Viable Validation
 
@@ -403,14 +415,14 @@ pass or fail and closes the first claim of Gap 4 for area 1 only; Phases 1 and 3
 
 #### Step 1: Page-image and geometry check
 
-Render Figs 1 to 8 and the equation pages into the session scratchpad. Check eq 3's index, eq 8's sigma2, the T matrix
+Render Figs 1 to 8 and the equation pages into the session scratchpad. Check eq 3's index, eq 10's sigma2, the T matrix
 layout and the grid size. Fix the stimulus geometry for each figure (bar length, flanker spacing, dot spacing,
 lattice size) from the captions and the page, and record the values.
 
 #### Step 2: Digitize
 
 Digitize Figs 1b, 3, 4c and 5c and the kernel images of Figs 7 and 8, each with a stated sigma. Set the sigma threshold
-for the kernel decision rule (a number) before digitizing. Gate values are digitized, never read by eye. Record the colour bars of Fig 7 (0 to 0.6 for W+, 0 to 4 for W-, read from the page) in the same step, and decide before calibration whether they fix R1; if they do, R1 is not calibrated.
+for the kernel decision rule (a number) before digitizing. Gate values are digitized, never read by eye. Record the colour bars of Fig 7 (0 to 0.6 for W+, 0 to 4 for W-, read from the page) in the same step, and decide before calibration whether they fix R1. Decided 2026-12-07 (`dyad_rdr/095-phase0`): the bars fix R1, so R1 is not calibrated.
 
 #### Step 3: Stiffness and tolerance
 
@@ -470,7 +482,7 @@ fixed points. (4) Construction refuses an equilibrium cycle. (5) RateCheck does 
 Build V1 (the front end of Step 5, then layers 6, 4, 2/3 with the interneurons) on the kit at the reduced lattice.
 Test: production step against the FP64 copy of eqs 1 to 21 within the Phase 0 bound. Mutation tests: flip eq 17's drive sign, drop the (1 - y) factor, and check
 that each test fails. This test closes the Gap 4 first-claim tests for area 1, over eqs 1 to 21 as listed in Closure of Gap 4 (eq 14's V21 term
-set to zero because no area 2 exists yet). A failure is recorded as a kit defect.
+set to zero because no area 2 exists yet). A failure is traced to the kit or to circuit-level code (the retina, R and L, S and C; see Closure of Gap 4) and recorded as that.
 
 ### Phase 3: Two areas, figure gates
 
@@ -478,9 +490,9 @@ Add V2 with the existing Projection terms. Test: production area 2 (eqs 22 and 2
 FP64 copy within the Phase 0 bound, and a mutation test that drops eq 23's V12 term and must fail. Test: area 1 coupled
 to area 2, with eq 14's V21 term live, against an FP64 copy within the Phase 0 bound, and a mutation test that drops
 V21 and must fail. The area 1 value fed to V12 uses the same input as the area 2 copy. Then run
-gate G1 and G3 on the calibration figures (1b, 3), where the kernel
-scale R1 is set. The calibration fits R1 only, with R2 at its digitized shape. Its rule is ordered: the sign and ordering of G1 and G3 must match before any amount is compared, and each amount must lie within its Phase 0 sigma. Before the calibration run, the digitized G4 and G5 values are written to T2 with their hash, and the calibration run reads only G1 and G3. Then run G4 and G5 on the held-out figures (4c, 5c) with the readings frozen. The stiffness check is
-repeated at the calibrated readings.
+gate G1 and G3 on figures 1b and 3, where the kernel
+scale R1 is read from the colour bars. Nothing is fitted: R2 is read from the Fig 8 rasters (`dyad_rdr/095-phase0`, Step 2). Its rule is ordered: the sign and ordering of G1 and G3 must match before any amount is compared, and each amount must lie within its Phase 0 sigma. The digitized G4 and G5 files were hashed before any gate was scored (`dyad_rdr/095-phase0`, held-out seal), and the G1 and G3 run reads only Figs 1b and 3. Then run G4 and G5 on the held-out figures (4c, 5c) with the readings frozen. The stiffness check is
+repeated at the readings in force.
 
 Readout (decided 2026-12-07, before any gate was scored; T2 `dyad_rdr/095-gate-readout`). One exposure came first: while
 the gate file headers were surveyed, the first three data lines of each held-out file were printed to the session (the
@@ -540,8 +552,8 @@ None.
 - **Scenario**: the LGN step (eq 4) against the printed ODE — **Verify**: the integrated step matches within the FP64 bound.
 - **Scenario**: mutation: flip eq 17's drive sign, drop the (1 - y) factor — **Verify**: the Phase 2 test fails each time.
 - **Scenario**: the staged step (Phase 1 Step 6, K57 tests 1 to 6) — **Verify**: bit for bit with no equilibrium populations; y and x at t+dt match eqs 18 and 15; the phase-A W+ m mutation fails; an equilibrium cycle is refused; the t = 0 values are the solved ones.
-- **Scenario**: figure G1 and G3 at the calibrated readings — **Verify**: values within the stated digitizing sigma.
-- **Scenario**: figure G4 and G5 with the calibrated readings, no retuning — **Verify**: reported as pass or fail, with the readings printed.
+- **Scenario**: figure G1 and G3 at the readings in force — **Verify**: values within the stated digitizing sigma.
+- **Scenario**: figure G4 and G5 with the readings in force, no retuning — **Verify**: reported as pass or fail, with the readings printed.
 
 ## Validation
 
@@ -551,12 +563,12 @@ None.
    **Expected**: all pass; cARTWORD and LIST PARSE unchanged.
 2. **Scenario**: Phase 2 expression test and mutation tests.
    **Expected**: within the Phase 0 bound; each mutation fails.
-3. **Scenario**: Phase 3 figure gates. G1 and G3 are calibration (kernel scale R1 is set on them). G4 and G5 are held out.
+3. **Scenario**: Phase 3 figure gates. G1 and G3 are checks against readings fixed in Phase 0 (R1 from the colour bars). G4 and G5 are held out.
    **Expected**: each gate has a digitized value and a stated sigma. Misses are reported as findings with the readings.
 
 ### Held-out set
 
-Named before any reading is selected. Calibration: Figs 1b and 3 (G1 and G3), which set R1. Held out: Figs 4c and 5c
+Named before any reading is selected. Checks: Figs 1b and 3 (G1 and G3), against readings fixed in Phase 0 (R1 from the colour bars). Held out: Figs 4c and 5c
 (G4 and G5), which choose no reading. Not gated: G2 (the high-contrast crossover; the caption shows only the low-contrast
 curve, so it is not gated; Phase 0 digitized Fig 1c, which is read as an observation only) and Fig 2 (the model's curve is not separable in the caption). Both are out of
 scope for this RDR and are listed as open. The layer 6 to 4 reading (Gap 5) is not chosen on Figs 4c and 5c.
@@ -564,17 +576,23 @@ scope for this RDR and are listed as open. The layer 6 to 4 reading (Gap 5) is n
 ### Closure of Gap 4
 
 Gap 4's first claim (the kit expresses the equations of LAMINART's two areas, term by term) is closed by the Phase 2
-expression test for area 1 (eqs 1 to 21: eqs 1 to 3 by its FP64 copy, eqs 4 to 12 as built in Phase 1 Step 5, eq 13 the rectifier F, eq 14 without V21, eqs 15 and 18 as the equilibria of eqs 14 and 17, eqs 16, 17, 19 to 21), by the
-Phase 3 coupled test for eq 14's V21 term, and by the Phase 3 area 2 test for eqs 22 and 23 with the V12 terms. The
-front end is split: eqs 4 to 12 (the LGN and oriented cells, inside the circuit loop, with the Product kind of K56) are built by Phase 1 Step 5, and eqs 1 to 3 (the retina, computed outside the loop) are built by Phase 1 Step 5 and checked by the Phase 2 FP64 copy. Its second claim (the production circuit reproduces the figures) is reported as evidence: the held-out
+expression test for area 1 (eqs 4 to 21 with eq 14 without V21: the LGN of eqs 4 to 7 as a Layer23 shunt with a Linear and a Product term and WeightedSum feedback for A and B; eq 13, the rectifier F; eqs 15 and 18 as the equilibria of eqs 14 and 17 on EquilibriumLayer (K55); eqs 14, 16, 17 and 19 to 21 as the term and shunt forms of the layers), by the
+Phase 3 coupled test for eq 14's V21 term, and by the Phase 3 area 2 test for eqs 22 and 23 with the V12 terms.
+Not all of the front end is kit. Three parts are circuit-level code outside the kit claim: the retina (eqs 1 to 3; `LaminartFrontEnd.retina`, computed once per stimulus outside the loop); the oriented cells' sums R and L (eqs 8 and 9; a loop the circuit runs over the kit's SparseRows, with the kernel rectified when its rows are built); and S and C (eqs 10 to 12; S = gamma [R + L - |R - L|]+ and the polarity sum C have no WeightedSum form, so they are circuit code run after the A' pass, K57 stage 4). The LGN (eqs 4 to 7) and its Product term are kit terms (K56). Phase 1 Step 5 builds and tests the whole front end, and the Phase 2 FP64 copy checks it in the loop. Its second claim (the production circuit reproduces the figures) is reported as evidence: the held-out
 results, with the readings in force. A held-out miss is a finding, and it does not by itself reopen the kit claim.
 A miss traced to a kit defect (a failed mutation or equivalence test) does reopen it.
 
 ### Performance Expectations
 
-Not measured yet. The step bound from Phase 0 sets the number of steps. Speed is reported after Phase 3, at the paper's
-lattice, and compared with the kit's cARTWORD step per cell. No speed target is set in this RDR (RDR-093 lesson: the
-1.2x bar was set before measurement and was replaced).
+LAMINART's step speed is measured after Phase 3 (ART-q1c2.2.12): JMH, two forks, on one lab-m grant (qwent, AMD Ryzen
+AI MAX+ 395, JDK 25), `LaminartStepBenchmark` warmed 1,000 steps at dt = 0.1 before timing, beside
+`CartwordStepBenchmark.roleKernel` in the same run (`docs/laminart/bench/laminart-step/`, at a2f968e). One full step
+costs 0.86 ms on Fig 1 low with flankers (13,056 state values, 66 ns each), 2.68 ms on Fig 3a (36,504 values, 73 ns)
+and 1.08 ms on Fig 4 (14,688 values, 73 ns). A cARTWORD step costs 0.93 us at B = 1 (69 values, 13.5 ns each) and
+2.27 us at B = 3 (207 values, 11 ns). Per state value LAMINART costs five to seven times what cARTWORD does; its
+populations are lattices whose sums run over kernel neighbourhoods (K50), where cARTWORD's run over short lists. No speed
+target is set in this RDR (RDR-093 lesson:
+the 1.2x bar was set before measurement and was replaced).
 
 The kit changes' cost on the existing circuits is measured (ART-q1c2.2.13, lamina CLAUDE.md "Kit changes"). First
 pass: JMH on one lab-m grant (qwent, AMD Ryzen AI MAX+ 395, JDK 25), each change against the commit before it,
@@ -625,18 +643,21 @@ truth; this table is a pointer.
 | K2 per-population time step (revision 2, option a) | 094 | one global dt | settled, no kit change; 095 view revision 2 neutral |
 | K3 parametric assembly (revision 3, sparse rows) | 094 | sparse rows; masking stays factored; no geometry in the kit (circuit level) | serves on revision 2; 095 relies on revision 3, view to be refreshed |
 | K4 synapse state (revision 2, value stride) | 094 | frozen-weight layout with a value stride | neutral; 095 view revision 2 |
-| K50 weighted sum from a sparse description (revision 3, ungated) | 095 | rows built from a description; no gated kind | 094 view on revision 3 pending |
-| K51 additive population form (flag e) | 095 | eqs 19 and 21 without (1 - x) | 094 view serves (revision 2; 094 runs e = 0 on two STORE 2 populations), settled |
+| K50 weighted sum from a sparse description (revision 3, ungated) | 095 | rows built from a description; no gated kind | built (54f0c29; review fixes 92b3009); 094 view on revision 3 serves, settled (`kit-K50-view-094`) |
+| K51 additive population form (flag e) | 095 | eqs 19 and 21 without (1 - x) | built (7150eb0); 094 view serves (revision 2; 094 runs e = 0 on two STORE 2 populations), settled |
 | K52 inter-area edge list | 095 | withdrawn for RDR-095 (Projection suffices) | withdrawn; 094 may keep it as its own |
 | K53 front end outside the kit | 095 | reopened by the page-image check; superseded by K56 | 094 view neutral, settled (superseded) |
-| K55 equilibrium populations (revision 2) | 095 | layer 6 and layer 4 pyramids at equilibrium, both areas; fixed order and cycle refusal (A1); RateCheck skips them (A2) | 094 view accepts, with A1 and A2 adopted |
-| K57 staged step order (revision 3) | 095 | phase A, integrated step, phase A' (sum W+ m at t+dt; R and L are in the chain), chain, equilibrium populations in K55 order, one swap; a circuit with no equilibrium populations steps bit for bit as AreaPair.step | 094 view accepts with B1 to B5, adopted |
-| K56 front end in the circuit loop (revision 2) | 095 | LGN reads layer 6 each step; Product(coef, a, b) kind; S and C as circuit-level code; reopens K53 | 094 view accepts the direction with three revisions, all adopted |
+| K55 equilibrium populations (revision 3) | 095 | layer 6 and layer 4 pyramids at equilibrium, both areas; fixed order and cycle refusal (A1); RateCheck skips them (A2) | built (d534050; review fixes d0ad4cc, 3ee4f1b); 094 view accepts, with A1 and A2 adopted |
+| K57 staged step order (revision 3) | 095 | phase A, integrated step, phase A' (sum W+ m at t+dt; R and L are in the chain), chain, equilibrium populations in K55 order, one swap; a circuit with no equilibrium populations steps bit for bit as AreaPair.step | built (26f4261; review fixes 8b27978, 249c786); 094 view accepts with B1 to B5, adopted |
+| K56 front end in the circuit loop (revision 2) | 095 | LGN reads layer 6 each step; Product(coef, a, b) kind; S and C as circuit-level code; reopens K53 | built (a8b6779; review fixes b4d7573, 3b9a796); 094 view accepts the direction with three revisions, all adopted |
 | K54 layer 4 inhibition list | 095 | withdrawn: eq 17 is a Layer23 instance | withdrawn (revision 2) |
 
-Settled means an owner record and a view from the other session, with no conflict. K50 revision 3 (094 view: serves)
-and K51 (094 view: neutral) are settled. K52 and K54 are withdrawn. The gate can now run its round 2 on the premises,
-with one outstanding precondition: the author's acknowledgement that research 3 is assumed.
+Settled means an owner record and a view from the other session, with no conflict. All five owned changes are settled:
+K50 revision 3 (094 view: serves), K51 (094 view: serves), K55 (accepted, with A1 and A2 adopted), K56 (the direction
+accepted, with three revisions adopted) and K57 (accepted, with B1 to B5 adopted). K52 and K54 are withdrawn, and K53
+is superseded by K56. Final status (2026-12-07): all five owned changes are built (commits in the table). The RDR was
+gated in four rounds, passed round 4 on 2026-12-06, and was accepted the same day. Research 3's acknowledgement is
+recorded (`dyad_rdr/095-research-3`).
 
 ## Finalization Gate
 
@@ -646,14 +667,17 @@ with one outstanding precondition: the author's acknowledgement that research 3 
 
 ### Contradiction Check
 
-No contradictions found between the research findings and the design. The equation form governs the layer 6 to 4 path
-(Gap 5), and the held-out figures choose nothing. The kit changes are the three named in the table; the own-state factors
-come from the shunt, as the research 2 inventory shows.
+The round 3 and round 4 critiques listed bookkeeping contradictions (kit status, counts, the research 3 acknowledgement,
+the year in line 28, the sigma2 equation, and the scope of the Gap 4 claim). They are corrected on 2026-12-07 (Revision
+History). The equation form governs the layer 6 to 4 path (Gap 5), and the held-out figures choose nothing. The kit
+changes are the five named in the table; the own-state factors come from the shunt, as the research 2 inventory shows.
 
 ### Assumption Verification
 
-Four Critical Assumptions, all Unverified (listed above). Each has a method and a decision rule. Research 3 is classified
-assumed (no figure value is digitized). That acknowledgement is required before accept.
+Four Critical Assumptions (listed above). Three are verified on 2026-12-07 (kernel digitization, one global dt, sparse
+rows and K50), and the fourth, the additive form (K51), was verified in Phase 1. Each has a method and a decision rule.
+Research 3 was classified assumed when it was written, because no figure value was digitized; Phase 0 has since
+digitized them (`dyad_rdr/095-phase0`). Its acknowledgement is recorded (2026-12-06).
 
 #### API Verification
 
@@ -689,12 +713,12 @@ may be trimmed at accept, with the detail kept in the co-design record.
   Cognition (CAS/CNS TR-2000-008; DEVONthink 7D3DC63E). Volume and pages to be checked on a journal copy before acceptance.
 - Grossberg, S., & Raizada, R. D. S. (2000). Contrast-sensitive perceptual grouping and object-based attention in the
   laminar circuits of primary visual cortex. Vision Research, 40, 1413-1432. (Cited in the T3 text; not in T3.)
-- Grossberg, S., & Williamson, J. R. (2000). Developmental model whose kernels are used here. (Cited; not in T3.)
+- Grossberg, S., & Williamson, J. R. (2001). A neural model of how horizontal and interlaminar connections of visual cortex develop into adult circuits that carry out perceptual grouping and learning. Cerebral Cortex, 11, 37-58. (Developmental model whose kernels are used here. In T3 as chunk dde32d02, filed under another document's title; the year follows the volume.)
 - Grossberg, S., & Kazerounian, S. (2011). cARTWORD. (RDR-093.)
 - Grossberg, S. (2021). A canonical laminar neocortical circuit whose bottom-up, horizontal and top-down pathways control
   attention, learning and prediction (T3 aaf64acf). Source of the "modulatory" wording in Gap 5, not of the equations.
 - T2 `dyad_rdr/095-research-1` to `095-research-4`; T2 `dyad_rdr/kit-codesign-094-095` and the kit records K1 to K4,
-  K50, K51, K53 (and withdrawn K52, K54) with their views.
+  K50, K51, K53, K55, K56 and K57 (and withdrawn K52, K54) with their views, and the commits named in Kit changes.
 - RDR-093 and its post-mortem; RDR-094.
 
 ## Revision History
@@ -713,9 +737,14 @@ may be trimmed at accept, with the detail kept in the co-design record.
   out of selection; held-out set, Phase 0 tolerance and front-end phase stated. Gate round 2 pending the author's
   acknowledgement that research 3 is assumed.
 - 2026-12-06: Gate round 1 — BLOCKED (1 Critical, 5 Significant, 1 ship-blocker(s)); blob `7bffbd376239`; critique `dyad_rdr/095-gate-critique-2026-12-06-r1`.
-- 2026-12-06: Gate round 2 — PASSED (0 Critical, 0 Significant, 0 ship-blocker(s)); blob `c8f96ec1bf76`; critique `dyad_rdr/095-gate-critique-2026-12-06-r2`.
+- 2026-12-06: Gate round 2 — PASSED (0 Critical, 0 ship-blocker(s); 7 Significant carried as residuals); blob `c8f96ec1bf76`; critique `dyad_rdr/095-gate-critique-2026-12-06-r2`.
 - 2026-12-06: Gate round 3 — PASSED (0 Critical, 0 ship-blocker(s); 5 Significant carried as residuals); blob `3bc989aa72db`; critique `dyad_rdr/095-gate-critique-2026-12-06-r3`.
 - 2026-12-06: Gate round 4 — PASSED (0 Critical, 0 ship-blocker(s); 2 Significant carried as residuals); blob `21fd1a072604`; critique `dyad_rdr/095-gate-critique-2026-12-06-r4`.
 - 2026-12-06: Accepted. Residuals dispositioned by bead: ART-i441 (Phase 2 equation coverage), ART-rx7r (colour-bar branch and calibration rule), ART-7ouq (calibration scope and G2 / Fig 2 narrowing: RDR wording kept, approved by Sam; difference carried into planning), ART-svjm (round-2 test and step items), ART-07bb (bookkeeping), ART-9lth (eq 7 index reading), ART-7w5c (Gap 4 claim scope).
 - 2026-12-07: Phase 3 result recorded: kit faithful, figures not reproduced at the printed parameters (V2 bifurcation).
   The search for the difference moves to RDR-096.
+- 2026-12-07: Kit changes built, with their commits: K50 54f0c29, K51 7150eb0, K55 d534050, K56 a8b6779, K57 26f4261
+  (review fixes in Kit changes). Bookkeeping corrected (beads lamina-7gj and lamina-sxx): K50 view status; kit counts;
+  research 3 acknowledgement; line 28 citation (Raizada & Grossberg 2001); Grossberg & Williamson year (2001, Cerebral
+  Cortex 11, 37-58); sigma2 belongs to eq 10; the front end split between kit terms and circuit-level code in Closure
+  of Gap 4; R1 read from the Fig 7 colour bars, not fitted; Phase 0 step bound measured (dt = 0.1).
