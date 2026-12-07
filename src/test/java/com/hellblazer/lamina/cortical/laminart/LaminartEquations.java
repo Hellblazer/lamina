@@ -45,6 +45,17 @@ public final class LaminartEquations {
     static final double[][] T_MINUS = {{.2719, .0388}, {.0428, .2506}};
     static final double T_PLUS_V2_SCALE = .625; // p. 26
 
+    /**
+     * Named mutations of the copy, for mutation tests that run through the real comparison: a mutated copy against
+     * unmutated production must fail. EQ17_SIGN flips eq 17's drive in eq 18; Y_NO_FACTOR drops eq 17's (1 - y)
+     * factor (y = (P - Q) / (1 + Q), lamina-9jj's reading); DROP_V12X, DROP_V12Y and DROP_V21 drop eq 22's V12^6,
+     * eq 23's V12^4 and eq 14's V21 terms.
+     */
+    public enum Mutation { EQ17_SIGN, Y_NO_FACTOR, DROP_V12X, DROP_V12Y, DROP_V21 }
+
+    /** The mutations in force; empty for the faithful copy. */
+    final java.util.EnumSet<Mutation> mutations = java.util.EnumSet.noneOf(Mutation.class);
+
     /** Populations whose rates are measured. */
     public enum Pop { V, M, Z, S }
 
@@ -331,23 +342,27 @@ public final class LaminartEquations {
         }
         for (int c = 0; c < n * K && withV2; c++) { // eq 22 at equilibrium
             int i = c % n;
-            double p = r(r(r(V12_6 * bigF(v1.z[c])) + r(PHI * bigF(v2.z[c]))) + att[i]);
+            double v12 = mutations.contains(Mutation.DROP_V12X) ? 0 : V12_6;
+            double p = r(r(r(v12 * bigF(v1.z[c])) + r(PHI * bigF(v2.z[c]))) + att[i]);
             v2.x[c] = r(p / r(1 + p));
         }
         for (int c = 0; c < n * K; c++) { // eq 15
             int i = c % n;
-            double p = r(r(r(r(ALPHA * v1.c[c]) + r(PHI * bigF(v1.z[c]))) + r(V21 * v2.x[c])) + att[i]);
+            double v21 = mutations.contains(Mutation.DROP_V21) ? 0 : V21;
+            double p = r(r(r(r(ALPHA * v1.c[c]) + r(PHI * bigF(v1.z[c]))) + r(v21 * v2.x[c])) + att[i]);
             v1.x[c] = r(p / r(1 + p));
         }
         for (int c = 0; c < n * K && withV2; c++) { // eq 23 at equilibrium
-            double p = r(r(V12_4 * bigF(v1.z[c])) + r(ETA_PLUS * v2.x[c]));
+            double v12 = mutations.contains(Mutation.DROP_V12Y) ? 0 : V12_4;
+            double p = r(r(v12 * bigF(v1.z[c])) + r(ETA_PLUS * v2.x[c]));
             double q = f(v2.wPlusM[c]);
             v2.y[c] = r(r(p - q) / r(r(1 + p) + q));
         }
         for (int c = 0; c < n * K; c++) { // eq 18
             double p = r(v1.c[c] + r(ETA_PLUS * v1.x[c]));
+            if (mutations.contains(Mutation.EQ17_SIGN)) p = -p;
             double q = f(v1.wPlusM[c]);
-            v1.y[c] = r(r(p - q) / r(r(1 + p) + q));
+            v1.y[c] = mutations.contains(Mutation.Y_NO_FACTOR) ? r(r(p - q) / r(1 + q)) : r(r(p - q) / r(r(1 + p) + q));
         }
     }
 

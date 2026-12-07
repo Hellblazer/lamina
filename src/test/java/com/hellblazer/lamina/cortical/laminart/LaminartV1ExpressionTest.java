@@ -26,7 +26,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  *
  * <p>Tolerances. One step from a seeded state: 1e-5 relative plus 1e-6 absolute, the house bound for one-step
  * FP32-against-FP64 comparisons (the front end measured its worst at 6.9e-6 relative); a dropped term moves a value by
- * far more (the eq 18 sensitivity check below; production mutants of every term were run by hand and each fails
+ * far more (the eq 18 mutation tests below run a mutated copy through the comparison; production mutants of every term were run by hand and each fails
  * the one-step or the trajectory test, recorded in T2 ART/critique-73dd330-ART-q1c2.2.10-2026-12-07). The lattice,
  * 19 x 20, is wider than every kernel (W 13 x 13, H 17 x 17), so some cells see an unclipped window. Trajectories: the Phase 0 FP32 bound 7.52e-4 (T2 dyad_rdr/095-phase0),
  * absolute, the pre-registered tolerance for kit-against-FP64 runs. Kernel rows are checked bit for bit against an
@@ -231,24 +231,23 @@ class LaminartV1ExpressionTest {
     }
 
     /**
-     * Sensitivity of eq 18, from the copy's own values after a step: eq 17's drive with its sign flipped, and the
-     * (1 - y) factor dropped (y = (P - Q) / (1 + Q), the shunt with e = 0; lamina-9jj's reading), each move y by more
-     * than 1000 times the one-step tolerance, so the one-step test sees either. It checks the tolerance's resolution,
-     * not production; production mutants are recorded in the class doc.
+     * Mutation tests through the real comparison: the copy with eq 17's drive sign flipped, or with eq 17's (1 - y)
+     * factor dropped (lamina-9jj's reading), against unmutated production, fails the one-step test. This also shows
+     * the comparison is not vacuous.
      */
     @Test
-    void theMutationsOfEq18AreVisible() {
-        var eq = copy();
-        var circ = circuit();
-        seed(eq, circ);
-        eq.step(.1);
-        double flipped = 0, noFactor = 0;
-        for (int i = 0; i < NK; i++) {
-            double p = eq.v1.c[i] + 2.1 * eq.v1.x[i], q = eq.f(eq.v1.wPlusM[i]);
-            flipped = Math.max(flipped, Math.abs((-p - q) / (1 - p + q) - eq.v1.y[i]));
-            noFactor = Math.max(noFactor, Math.abs((p - q) / (1 + q) - eq.v1.y[i]));
+    void eachEq18MutationFailsTheOneStepTest() {
+        for (var m : new LaminartEquations.Mutation[] {LaminartEquations.Mutation.EQ17_SIGN,
+                                                       LaminartEquations.Mutation.Y_NO_FACTOR}) {
+            var eq = copy();
+            eq.mutations.add(m);
+            var circ = circuit();
+            seed(eq, circ);
+            eq.step(.1);
+            circ.step(.1f);
+            org.junit.jupiter.api.Assertions.assertThrows(org.opentest4j.AssertionFailedError.class,
+                                                          () -> assertSameState(eq, circ, REL, ABS, m.name()), m.name());
         }
-        assertTrue(flipped > 1e3 * REL && noFactor > 1e3 * REL, flipped + " " + noFactor);
     }
 
     /** The staged step allocates nothing, front end (simple and complex cells) included. */

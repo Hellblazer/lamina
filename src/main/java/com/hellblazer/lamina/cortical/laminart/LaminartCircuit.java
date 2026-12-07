@@ -59,7 +59,7 @@ public final class LaminartCircuit {
     // eqs 22-23
     static final float V12_6 = 1f; // eq 22 p. 25
     static final float V12_4 = 5f; // eq 23 p. 25
-    static final float T_PLUS_V2_SCALE = .625f; // eq 20 p. 26: V2's T+ is V1's times 0.625
+    static final float T_PLUS_V2_SCALE = .625f; // eq 20 p. 26: V2's T+ is V1's times 0.625, stated in the text under the T table
     static final float ATT_SD = 1.5f; // Fig 4 p. 26: sd 1.5 for every attentional simulation (Figs 4, 5)
     static final float ATT_TWO_VAR = 2f * ATT_SD * ATT_SD; // Fig 4 p. 26: the Gaussian exp(-d^2 / (2 sd^2))
     // T[r][k], r the source orientation, k the target

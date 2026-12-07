@@ -3,7 +3,6 @@ package com.hellblazer.lamina.cortical.laminart;
 
 import com.hellblazer.lamina.cortical.laminart.LaminartData.Bin;
 import com.hellblazer.lamina.cortical.laminart.LaminartData.Kernel;
-import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
 import java.util.Random;
@@ -100,30 +99,42 @@ class LaminartArea2ExpressionTest {
     }
 
     /**
-     * The three cross-area terms, each dropped from the copy's values after the step, move their population by more
-     * than 1000 times the one-step tolerance: eq 22's V12^6 F(z_V1) in x_V2, eq 23's V12^4 F(z_V1) in y_V2, eq 14's
-     * V21 x_V2 in x_V1. So the one-step test above fails on any of them dropped.
+     * Mutation tests through the real comparison: the copy with eq 22's V12^6 term, eq 23's V12^4 term or eq 14's
+     * V21 term dropped, against unmutated production, fails the one-step test.
      */
     @Test
-    void eachCrossAreaTermIsVisibleAtOneStep() {
-        var eq = copy2();
-        var circ = circuit2();
-        seed2(eq, circ);
-        eq.step(.1);
-        double noV12x = 0, noV12y = 0, noV21 = 0;
-        for (int c = 0; c < NK; c++) {
-            int i = c % N;
-            double att = eq.att[i];
-            double p2 = LaminartEquations.PHI * LaminartEquations.bigF(eq.v2.z[c]) + att;
-            noV12x = Math.max(noV12x, Math.abs(p2 / (1 + p2) - eq.v2.x[c]));
-            double py = LaminartEquations.ETA_PLUS * eq.v2.x[c], q = eq.f(eq.v2.wPlusM[c]);
-            noV12y = Math.max(noV12y, Math.abs((py - q) / (1 + py + q) - eq.v2.y[c]));
-            double p1 = LaminartEquations.ALPHA * eq.v1.c[c] + LaminartEquations.PHI * LaminartEquations.bigF(eq.v1.z[c])
-                        + att;
-            noV21 = Math.max(noV21, Math.abs(p1 / (1 + p1) - eq.v1.x[c]));
+    void eachCrossAreaMutationFailsTheOneStepTest() {
+        for (var m : new LaminartEquations.Mutation[] {LaminartEquations.Mutation.DROP_V12X,
+                                                       LaminartEquations.Mutation.DROP_V12Y,
+                                                       LaminartEquations.Mutation.DROP_V21}) {
+            var eq = copy2();
+            eq.mutations.add(m);
+            var circ = circuit2();
+            seed2(eq, circ);
+            eq.step(.1);
+            circ.step(.1f);
+            org.junit.jupiter.api.Assertions.assertThrows(org.opentest4j.AssertionFailedError.class,
+                                                          () -> assertSameState2(eq, circ, REL, ABS, m.name()),
+                                                          m.name());
         }
-        double bound = 1e3 * (REL + ABS);
-        assertTrue(noV12x > bound && noV12y > bound && noV21 > bound, noV12x + " " + noV12y + " " + noV21);
+    }
+
+    /** The pair's Projection lists exactly the cross-area terms the layers read: V12 bottom-up, V21 top-down. */
+    @Test
+    void theProjectionIsTheCrossAreaTermsTheLayersRead() {
+        var circ = circuit2();
+        var proj = circ.pair().projection();
+        java.util.List<Object> x2 = java.util.List.of(((com.hellblazer.lamina.cortical.layer.EquilibriumLayer)
+                                                         circ.pair().equilibriumOrder().get(0)).terms());
+        java.util.List<Object> x1 = java.util.List.of(((com.hellblazer.lamina.cortical.layer.EquilibriumLayer)
+                                                         circ.pair().equilibriumOrder().get(1)).terms());
+        java.util.List<Object> y2 = java.util.List.of(((com.hellblazer.lamina.cortical.layer.EquilibriumLayer)
+                                                         circ.pair().equilibriumOrder().get(2)).terms());
+        org.junit.jupiter.api.Assertions.assertEquals(2, proj.bottomUp().length);
+        org.junit.jupiter.api.Assertions.assertEquals(1, proj.topDown().length);
+        assertTrue(x2.stream().anyMatch(t -> t == proj.bottomUp()[0]), "x_V2 reads V12^6");
+        assertTrue(y2.stream().anyMatch(t -> t == proj.bottomUp()[1]), "y_V2 reads V12^4");
+        assertTrue(x1.stream().anyMatch(t -> t == proj.topDown()[0]), "x_V1 reads V21");
     }
 
     /** From rest, through t = 0's solve and 2000 steps, both areas within the Phase 0 bound at every 100th step. */
@@ -143,19 +154,30 @@ class LaminartArea2ExpressionTest {
         assertTrue(x2Max > .05, "V2 carries signal: " + x2Max);
     }
 
-    /** Rule 3 of Phase 0: to convergence (1e-7 in the copy) or the t = 10000 cap, within the Phase 0 bound. */
+    /**
+     * Run until the FP64 copy converges, both areas within the Phase 0 bound there; on 6 x 7 (a few seconds), with a
+     * real-run assert. The trajectory comparison is of the coupled system: past the first step, production V2 reads
+     * production V1 and the copy's V2 reads the copy's V1, which is how the 7.52e-4 bound was measured (Phase 0 ran V1
+     * and V2 coupled). "The same input" for V12 holds exactly at the seeded one-step test, where both start from one
+     * state.
+     */
     @Test
-    @Tag("slow")
-    void aRunToTheCapStaysWithinThePhase0Bound() {
-        var eq = copy2();
-        var circ = circuit2();
+    void aRunToTheCopysConvergenceStaysWithinThePhase0Bound() {
+        var eq = new LaminartEquations(SMALL_ROWS, SMALL_COLS, image(7, SMALL_ROWS * SMALL_COLS), ATT_PEAK, ATT_ROW,
+                                       ATT_COL, Bin.CENTRE, false, true);
+        var circ = new LaminartCircuit(new LaminartLattice(SMALL_ROWS, SMALL_COLS, K), B, kernels(), kernelsV2());
+        circ.stimulus(f(image(7, SMALL_ROWS * SMALL_COLS)), MEMBER, ATT_PEAK, ATT_ROW, ATT_COL);
+        circ.stimulus(f(image(8, SMALL_ROWS * SMALL_COLS)), 0, 0f, 0f, 0f);
         circ.solve();
-        for (int s = 1; s <= 100_000; s++) {
+        int s = 0;
+        while (s < 100_000) {
+            s++;
             eq.step(.1);
             circ.step(.1f);
             if (eq.maxDxDt <= 1e-7) break;
         }
-        assertSameState2(eq, circ, 0, PHASE0, "converged or capped");
+        assertTrue(s > 1000 && eq.maxDxDt <= 1e-7, "converged after a real run: step " + s);
+        assertSameState2(eq, circ, 0, PHASE0, "converged at step " + s);
     }
 
     /**
