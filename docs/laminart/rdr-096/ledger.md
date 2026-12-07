@@ -286,6 +286,29 @@ each is pinned by the test named.
     `aSamplingRunKeepsSteppingToTheLastSampleTimeWhetherOrNotItConverged`; the override is read from `LaminartRun.attempt`,
     not tested.
 
+## D1 to D4: Grossberg & Raizada (2000)'s three values (ART-7l1h.15, 2026-12-07, before any run)
+
+The variants are `Rdr096Variants` (`src/test/java/com/hellblazer/lamina/cortical/laminart/Rdr096Variants.java`), each a
+`Params` of the FP64 copy, with the case id used in the output layout above (`phase1/D1/...`). The test is
+`Rdr096VariantsTest`: each equals the printed `Params` but for the field it names; D4 is the three together; one step from
+`LaminartParamsTest`'s seeded state each changes only what it names; at V1 alone D1 and D2 are the printed model and D3 is
+the only one that acts.
+
+| Id | Reading | Changes (one step, seeded state) |
+| --- | --- | --- |
+| D1 | V21 = 1.5 (printed 1) | x1, y1 |
+| D2 | V12^4 = 2 (printed 5) | y2 |
+| D3 | lambda = 2.5 in eq 20 (printed 1.5) | z1, z2, then x1, y1, x2, y2 |
+| D4 | D1, D2 and D3 together | z1, z2, then x1, y1, x2, y2 |
+
+No fitted parameter; V2's T+ scale stays 0.625 and the kernel reading and start are the runner's. D4 never enters a pair
+(`Rdr096Variants.PAIRABLE` is D1 to D3). At V1 alone only D3 can be tested, as the RDR's V1-only column says; D4 at V1 alone
+is D3. delta_z (0.125 against 0.0125) is not a candidate.
+`Variant.testableAtV1Only` (D3 only) and `Variant.countsOnSource2000` (false for all four) carry the V1-only column and the
+rule that a figure whose source is the 2000 paper cannot count for D1 to D4; a scorer reads them, test
+`theV1OnlyAndSource2000FlagsAreTheRdrTables`. PAIRABLE is an upper bound: a pair is still admitted only when each member
+alone moves a measure with its predicted sign.
+
 ## Tries
 
 Nothing has been scored. Each row below is added when a run's result is recorded: the case, the readings and starts
