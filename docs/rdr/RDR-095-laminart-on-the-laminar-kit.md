@@ -243,7 +243,7 @@ construction; an A' reduction that reads an equilibrium population or another re
 slab. (5) Layer 6 x and layer 4 y, both areas, are evaluated at equilibrium (K55) from the A' values, in the fixed order
 x_V2, x_V1, y_V2, y_V1, into the next slab, each an exact algebraic solve. There is one swap, after stage 5. At t = 0,
 x and y are solved at equilibrium from the initial state. A circuit with no equilibrium populations (cARTWORD, LIST
-PARSE, CG87) steps bit for bit as today's AreaPair.step (K57 test 1). The one-step lag of the earlier draft is
+PARSE) steps bit for bit as today's AreaPair.step (K57 test 1); CG87 has no kit circuit, so the claim does not reach it. The one-step lag of the earlier draft is
 withdrawn: it compounds along the algebraic chain and can oscillate in the layer 2/3 to layer 6 to layer 4 loop.
 
 Terms, with the kit kind each one uses:
@@ -459,7 +459,7 @@ printed formula at a fixed input; one closed-loop step against a hand-run of the
 
 Add the five-stage step (Technical Design, Step sequence) as a staged variant of AreaPair and CorticalModule stepping.
 Circuits without equilibrium populations keep the current order. Tests: (1) a circuit with no equilibrium populations
-(cARTWORD, LIST PARSE, CG87) steps bit for bit as AreaPair.step. (2) At t+dt, y equals eq 18 evaluated with the W+ m
+(cARTWORD, LIST PARSE) steps bit for bit as AreaPair.step; CG87 has no kit circuit to test. (2) At t+dt, y equals eq 18 evaluated with the W+ m
 sum at t+dt, and x equals eq 15 at the t+dt values; the mutation that reuses the phase-A W+ m sum in place of the A'
 sum must fail. (3) Iterating the step to a fixed point reproduces the eq 15 and eq 18 closed forms and the integrated
 fixed points. (4) Construction refuses an equilibrium cycle. (5) RateCheck does not flag an equilibrium population.
@@ -560,10 +560,10 @@ Not measured yet. The step bound from Phase 0 sets the number of steps. Speed is
 lattice, and compared with the kit's cARTWORD step per cell. No speed target is set in this RDR (RDR-093 lesson: the
 1.2x bar was set before measurement and was replaced).
 
-The kit changes' cost on the existing circuits is measured (ART-q1c2.2.13, lamina CLAUDE.md "Kit changes"). JMH on one
-lab-m grant (AMD Ryzen AI MAX+ 395, JDK 25), each change against the commit before it, `CartwordStepBenchmark` (all
-four rows) and `Kg14StepBenchmark` (205 and 3,609 chunks, B = 1 and 3, run to t = 30), two forks each. The script is
-`docs/laminart/bench/run-kit-costs.sh`; the JSON results are beside it. The fused oracles run no kit code and are the
+The kit changes' cost on the existing circuits is measured (ART-q1c2.2.13, lamina CLAUDE.md "Kit changes"). First
+pass: JMH on one lab-m grant (qwent, AMD Ryzen AI MAX+ 395, JDK 25), each change against the commit before it,
+`CartwordStepBenchmark` (all four rows) and `Kg14StepBenchmark` (205 and 3,609 chunks, B = 1 and 3, run to t = 30), two
+forks each; script `docs/laminart/bench/run-kit-costs.sh`, JSON beside it. The fused oracles run no kit code and are the
 noise control. Role-kernel step, change in ns per step:
 
 | change | commits | cARTWORD | KG14 |
@@ -571,15 +571,31 @@ noise control. Role-kernel step, change in ns per step:
 | K50 | 12222d5 to 54f0c29 | -1.5 to +1.2% | -0.4 to +0.9% (one row +7.9%, error 12%) |
 | K55 and K56 | 54f0c29 to 4d2db0a | 0.0 to +1.3% | -4.3 to +2.1% |
 | K57 | 4d2db0a to 26f4261 | -2.6 to +0.8% | -2.2 to -0.4% |
-| all of RDR-095's kit | 12222d5 to f261045 | -3.5 to +4.8% | +0.3 to +2.8% |
+| K50, K55, K56, K57 | 12222d5 to f261045 | -3.5 to +4.8% | +0.3 to +2.8% |
 
-The pair taken for K56 alone (9b0dd4b to a8b6779) ran while the host was loaded: the oracles moved -8.6 to +24% and the
-errors reached 15%, so that pair is not read, and K55 and K56 are read together from the quiet runs on either side. Every
-other movement is within the oracle's and within the run-to-run noise RDR-094 measured (about 5%). K57's own cost on one
-circuit (`StagedStepBenchmark`: cARTWORD's modules through the plain AreaPair path and through the staged path with an
-empty chain) is +1.0% at B = 1 (938 to 947 ns) and +1.0% at B = 3 (2,239 to 2,261 ns). A circuit with equilibrium
-populations has no plain form, so the cost of its A' and equilibrium passes is part of the LAMINART step, reported after
-Phase 3.
+That pass is not clean. 54f0c29's KG14 205-chunk B = 1 row (7,816 ns, error 11.6%) is the base of both the +7.9% and the
+-4.3% KG14 entries, 4d2db0a's B = 1 cARTWORD oracle was disturbed, and the pair for K56 alone (9b0dd4b to a8b6779) ran
+while the host was loaded (oracles -8.6 to +24%), so it was not read. K51 was not in it.
+
+Second pass, for K51 and K56 alone: `docs/laminart/bench/run-kit-pairs.sh` (JSON in `docs/laminart/bench/kit-pairs/`) on one lab-m grant (chas, AMD Threadripper
+PRO 3975WX, JDK 25), each pair run A B A B, three forks a run, so each commit has six forks and time drift falls on both
+sides. Role-kernel step, mean over six forks, with twice the standard error of the difference:
+
+| change | commits | cARTWORD | KG14 |
+|---|---|---|---|
+| K51 | 099a1ca to 7150eb0 | -0.1 to +0.8% (each within 1.6%) | (no KG14 before K51) |
+| K56 | 9b0dd4b to a8b6779 | +1.6 to +2.3% at B = 1 (2se 0.8 and 1.0%); +0.3 to +0.5% at B = 3 (within 0.6%) | +1.2 and +2.6% at 205 chunks (2se 1.0 and 0.8%); -2.0 and +1.2% at 3,609 (within 2.2%) |
+
+K51's earlier figure of +3.9 to +5.0% (T2 `dyad_rdr/094-s1-kit-costs`, 7150eb0 against 099a1ca on chas, one fork per commit, not paired) does
+not reproduce: on the paired run its cost is at most 2.2% (mean plus 2se, largest row). K56 has a small measured cost
+on the small cases, at most 3.4% (mean plus 2se, KG14 205 chunks B = 3), and none measurable on the large ones. The
+oracles moved -3.6 to +3.5% in the same run, so a difference below about 2% is not read as a cost. K57's own cost on
+one circuit (`StagedStepBenchmark`: cARTWORD's modules through the plain AreaPair path and through the staged path with
+an empty chain) is +0.9% at B = 1 (938 to 947 ns) and within its error at B = 3. A circuit with equilibrium populations
+has no plain form, so the cost of its A' and equilibrium passes is part of the LAMINART step, reported after Phase 3.
+
+The slow gates (`-Dsurefire.excludedGroups=none`, lab-remote) pass at 76a06f3: 139 run, 0 failures, 14 skipped (11
+@Disabled, 3 opt-in property probes).
 
 ## Kit changes
 
