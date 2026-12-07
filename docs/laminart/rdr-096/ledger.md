@@ -257,8 +257,10 @@ each is pinned by the test named.
    readout derives the pad from the lattice width (the raster is 8 wide), reads the bar columns at 3 + pad, and returns a curve
    of 26 + 2 pad cells; `LaminartReadout.fig1Index(cell, pad)` maps a gate curve cell (1-indexed, defined at pad 4) to the same
    raster row at another pad. A scorer reading a pad-p curve at the digitized cells must use it. The RDR does not declare A6's
-   pad value or the compared cells for the FIG1_PAD reading; they must be declared before the 16 FIG1_PAD runs, and this bead
-   chooses neither. Tests: `theFig1ReadoutAtAnyPadIsTheDefaultPadsAtMatchingBarCells`, `theFig1BarColumnIsThePadPlusThreeAndTheDefaultIsTheConstant`,
+   pad value or the compared cells for the FIG1_PAD reading; this bead chose neither. Declared 2026-12-07, before any run:
+   the FIG1_PAD reading is pad 8 (a 42-cell lattice), compared on the 34 plotted cells (pad-4 cells 1 to 34) through
+   `fig1Index`. A pad below 4 would put the plotted curve off the lattice, so the only other reading the figure allows is a
+   lattice wider than the plot; 8 doubles the margin and matches the size of RDR-095's unscored padding probe. Tests: `theFig1ReadoutAtAnyPadIsTheDefaultPadsAtMatchingBarCells`, `theFig1BarColumnIsThePadPlusThreeAndTheDefaultIsTheConstant`,
    `aNonFig1WidthAndANegativePadAreRefused`.
 8. Kernel reading. `kernelSeed` 0 reads the `Bin`; 1 or more draws each file uniformly between its FLOOR and CEILING readings
    (the draw has no bin). A seed with a `Bin` other than CENTRE is refused by the constructor, a negative seed by `Params`,

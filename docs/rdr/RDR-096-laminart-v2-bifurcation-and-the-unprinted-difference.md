@@ -199,7 +199,7 @@ and B2's Fig 1 directions come from the post-hoc runs in Gap 1; the others are w
 | A3 | W+ and W- symmetrized under reflection; kernels read as correlation instead of convolution | none | removes the Fig 1 mirror asymmetry | no direction stated; scored on amount | yes |
 | A4 | Readout: time on all nine stimuli (fitted); orientation plane, cell set and pooling (max against mean), each a discrete reading | one (time) | none | raises the Fig 3e bars, closing the near-constant deficit (the model is about 0.095 low on all three) | yes |
 | A5 | Eq 21's interneuron sum over r dropped (RDR-095 summed over orientations on the text's reading, class T) | none | lowers them | lowers layer 2/3 amounts: dropping the cross-orientation T- terms raises s, and s inhibits z through eq 20 (inferred, not run) | yes |
-| A6 | The other class I readings, each alone: eq 3's index correction, eq 7's indexing, a kernel entry of 0 as outside the support, the kernel r to k assignment, the Gaussian normalisation, and FIG1_PAD (the 4-cell crop pad of the Fig 1 stimulus) | none | no direction stated; scored on amount | no direction stated; scored on amount | yes |
+| A6 | The other class I readings, each alone: eq 3's index correction, eq 7's indexing, a kernel entry of 0 as outside the support, the kernel r to k assignment, the Gaussian normalisation, and FIG1_PAD (the 4-cell crop pad of the Fig 1 stimulus; the alternative reading is pad 8, a 42-cell lattice, compared on the same 34 plotted cells) | none | no direction stated; scored on amount | no direction stated; scored on amount | yes |
 | A7W | W+ and W- scale (R1, read from the colour bars) | one | none stated | W+ scale up raises amounts | yes |
 | A7H | H scale (scale of the R2 kernels) | one | none stated | none stated | yes |
 | A7V | H_V2 scale (scale of the R2 kernels) | one | down lowers them (x0.8 stopped the runaway) | none stated | no |
@@ -664,3 +664,6 @@ LAMINART on the kit, which needs the figures reproduced; no RDR yet names that d
   capture `dyad_rdr/096-research-14`): Gap 3 corrected; Grossberg & Raizada (2000) Fig 7 qualifies as named variant
   G2000, not independent of Fig 1; a 2000-paper figure cannot count for D1 to D4; V1-only lists, Risks, Scope, the
   acquire steps, δz, λ and the sources row id swept.
+- 2026-12-07: A6's FIG1_PAD reading declared before any run, on the owner's go: pad 8 (a 42-cell lattice, the only
+  alternative the plotted 34 cells allow is a lattice wider than the plot), compared on the 34 plotted cells through
+  `LaminartReadout.fig1Index`. Ledger entry 7.
