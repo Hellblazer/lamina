@@ -1,25 +1,63 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package com.hellblazer.lamina.cortical.module;
 
+import com.hellblazer.lamina.cortical.layer.Layer;
+
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * Two cortical areas joined by a {@link Projection}, and the one place the two-area step sequence is
- * written (RDR-093 survey failure 9: the bottom-up/top-down sequence hand-written at four sites). A step
- * binds each area to the other, runs phase A of both, phase B of both, then swaps both, so every derivative
- * reads one time point (simultaneous explicit Euler).
+ * written (RDR-093 survey failure 9: the bottom-up/top-down sequence hand-written at four sites).
+ *
+ * <p>Without equilibrium populations or an algebraic chain, a step binds each area to the other, runs phase A of
+ * both, phase B of both, then swaps both, so every derivative reads one time point (simultaneous explicit Euler).
+ *
+ * <p>With them, the step is staged (kit record K57, RDR-095 Phase 1 Step 6), five stages and one swap: (1) phase A
+ * of both areas from t; (2) the integrated populations of both, explicit Euler into the next slabs; (3) phase A' of
+ * both, the reductions an equilibrium population reads, recomputed from the t+dt values; (4) the algebraic chain
+ * (LAMINART's S and C, eqs 10-12) into the next slabs; (5) the equilibrium populations of both areas in their
+ * derived order (x_V2, x_V1, y_V2, y_V1 for LAMINART), each an exact solve from the t+dt values, into the next
+ * slabs. The order and the A' set come from the term graph at construction ({@link StagePlan}), which refuses an
+ * equilibrium cycle. Before the first staged step, the equilibria are solved from the initial state
+ * ({@link #solveEquilibria}), unless the caller has done so.
  */
 public final class AreaPair {
 
     private final CorticalModule lower;
     private final CorticalModule upper;
     private final Projection projection;
+    private final AlgebraicChain chain;
+    private final StagePlan plan;
+    private final CorticalModule[] stepArea;
+    private final int[] stepIndex;
+    private boolean solved;
 
     public AreaPair(CorticalModule lower, CorticalModule upper, Projection projection) {
+        this(lower, upper, projection, null);
+    }
+
+    /** @param chain circuit-level algebraic code for stage 4, or null for none */
+    public AreaPair(CorticalModule lower, CorticalModule upper, Projection projection, AlgebraicChain chain) {
         if (lower.batch() != upper.batch()) {
             throw new IllegalArgumentException("batch " + lower.batch() + " != " + upper.batch());
         }
         this.lower = lower;
         this.upper = upper;
         this.projection = projection;
+        this.chain = chain;
+        boolean staged = chain != null || lower.equilibria().length > 0 || upper.equilibria().length > 0;
+        this.plan = staged ? StagePlan.of(lower, upper) : null;
+        int n = staged ? plan.order.size() : 0;
+        this.stepArea = new CorticalModule[n];
+        this.stepIndex = new int[n];
+        for (int s = 0; s < n; s++) {
+            stepArea[s] = plan.order.get(s).area() == 0 ? lower : upper;
+            stepIndex[s] = plan.order.get(s).index();
+        }
+        if (staged) {
+            plan.prime(lower, upper);
+        }
     }
 
     public CorticalModule lower() { return lower; }
@@ -28,15 +66,73 @@ public final class AreaPair {
 
     public Projection projection() { return projection; }
 
+    /** Whether this pair steps in stages (K57). */
+    public boolean staged() { return plan != null; }
+
+    /** The equilibrium populations in evaluation order; empty unless staged. */
+    public List<Layer> equilibriumOrder() {
+        List<Layer> out = new ArrayList<>();
+        if (plan != null) {
+            for (StagePlan.Step s : plan.order) out.add(s.layer());
+        }
+        return out;
+    }
+
     /** One step; {@code input} is the lower area's external input [cell][batch]. */
     public void step(float[] input, float dt) {
+        if (plan == null) {
+            lower.bind(upper, input);
+            upper.bind(lower, input);
+            lower.phaseA();
+            upper.phaseA();
+            lower.phaseB(dt);
+            upper.phaseB(dt);
+            lower.swap();
+            upper.swap();
+            return;
+        }
+        if (!solved) {
+            solveEquilibria(input);
+        }
         lower.bind(upper, input);
         upper.bind(lower, input);
         lower.phaseA();
         upper.phaseA();
         lower.phaseB(dt);
         upper.phaseB(dt);
+        lower.bindNext(upper, input);
+        upper.bindNext(lower, input);
+        lower.phaseAPrime();
+        upper.phaseAPrime();
+        if (chain != null) {
+            chain.run(lower.next(), upper.next());
+        }
+        for (int s = 0; s < stepArea.length; s++) {
+            stepArea[s].equilibrium(stepIndex[s], dt);
+        }
         lower.swap();
         upper.swap();
+    }
+
+    /**
+     * Solve the equilibria (and run the chain) in the current slabs from the current state: phase A of both, the
+     * chain, then each equilibrium population in order. The staged step calls this before its first step; call it
+     * again after loading a new initial state.
+     */
+    public void solveEquilibria(float[] input) {
+        if (plan == null) {
+            return;
+        }
+        lower.bind(upper, input);
+        upper.bind(lower, input);
+        lower.phaseA();
+        upper.phaseA();
+        if (chain != null) {
+            chain.run(lower.state(), upper.state());
+        }
+        for (int s = 0; s < stepArea.length; s++) {
+            stepArea[s].equilibrium(stepIndex[s], 0f);
+        }
+        solved = true;
     }
 }

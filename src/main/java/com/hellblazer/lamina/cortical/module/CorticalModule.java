@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package com.hellblazer.lamina.cortical.module;
 
+import com.hellblazer.lamina.cortical.layer.EquilibriumLayer;
 import com.hellblazer.lamina.cortical.layer.Layer;
 import com.hellblazer.lamina.cortical.pathway.MaskingPass;
 import com.hellblazer.lamina.cortical.pathway.Masking;
@@ -9,6 +10,9 @@ import com.hellblazer.lamina.cortical.pathway.SumPass;
 import com.hellblazer.lamina.cortical.pathway.Total;
 import com.hellblazer.lamina.cortical.pathway.TotalPass;
 import com.hellblazer.lamina.cortical.pathway.WeightedSum;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * One cortical area: a state slab {@code [variable][cell][batch]} with a ping-pong partner, a scratch slab
@@ -30,6 +34,15 @@ public final class CorticalModule {
     private final MaskingPass[] maskings;
     private final Layer[] layers;
     private final float[] reductionTmp;
+    // K57: the descriptions (for the staged step's term graph), the layers split by form, and the phase-A' subset
+    private final Total[] totalDefs;
+    private final WeightedSum[] sumDefs;
+    private final Masking[] maskingDefs;
+    private final Layer[] integrated;
+    private final EquilibriumLayer[] equilibria;
+    private int[] primeTotals = new int[0];
+    private int[] primeSums = new int[0];
+    private int[] primeMaskings = new int[0];
 
     /**
      * @param stateSize per-member state size (variables x cells); the slab holds stateSize * batch
@@ -63,6 +76,20 @@ public final class CorticalModule {
         }
         this.layers = layers.clone();
         this.reductionTmp = new float[widest];
+        this.totalDefs = totals.clone();
+        this.sumDefs = sums.clone();
+        this.maskingDefs = maskings.clone();
+        List<Layer> in = new ArrayList<>();
+        List<EquilibriumLayer> eq = new ArrayList<>();
+        for (Layer l : layers) {
+            if (l instanceof EquilibriumLayer e) {
+                eq.add(e);
+            } else {
+                in.add(l);
+            }
+        }
+        this.integrated = in.toArray(new Layer[0]);
+        this.equilibria = eq.toArray(new EquilibriumLayer[0]);
     }
 
     public int stateSize() { return stateSize; }
@@ -100,11 +127,67 @@ public final class CorticalModule {
         }
     }
 
-    /** Phase B: every layer writes the next slab. */
+    /**
+     * Phase B: every integrated layer writes the next slab. Equilibrium populations are not stepped here; the
+     * staged step evaluates them ({@link AreaPair}, K57). With none, this is every layer, as before.
+     */
     public void phaseB(float dt) {
-        for (Layer l : layers) {
+        for (Layer l : integrated) {
             l.step(table, next, batch, dt);
         }
+    }
+
+    /** The equilibrium populations, in layer order (a copy). */
+    public EquilibriumLayer[] equilibria() { return equilibria.clone(); }
+
+    /** The reductions phase A' recomputes (K57), as their descriptions, in phase-A order; empty unless staged. */
+    public List<Object> primeReductions() {
+        List<Object> out = new ArrayList<>();
+        for (int t : primeTotals) out.add(totalDefs[t]);
+        for (int w : primeSums) out.add(sumDefs[w]);
+        for (int m : primeMaskings) out.add(maskingDefs[m]);
+        return out;
+    }
+
+    Total[] totalDefs() { return totalDefs; }
+
+    WeightedSum[] sumDefs() { return sumDefs; }
+
+    Masking[] maskingDefs() { return maskingDefs; }
+
+    float[] next() { return next; }
+
+    void prime(int[] totals, int[] sums, int[] maskings) {
+        this.primeTotals = totals.clone();
+        this.primeSums = sums.clone();
+        this.primeMaskings = maskings.clone();
+    }
+
+    /** Wire the table to the next slabs (this area's and the other's): phase A' and the equilibrium stage read t+dt. */
+    void bindNext(CorticalModule other, float[] input) {
+        table[Source.CUR] = next;
+        table[Source.SCRATCH] = scratch;
+        table[Source.OTHER_CUR] = other.next;
+        table[Source.OTHER_SCRATCH] = other.scratch;
+        table[Source.INPUT] = input;
+    }
+
+    /** Phase A': the reductions an equilibrium population reads, recomputed from the bound slabs (K57 stage 3). */
+    void phaseAPrime() {
+        for (int t : primeTotals) {
+            totals[t].run(table, reductionTmp);
+        }
+        for (int w : primeSums) {
+            sums[w].run(table, reductionTmp);
+        }
+        for (int m : primeMaskings) {
+            maskings[m].run(table, reductionTmp);
+        }
+    }
+
+    /** Equilibrium population k, evaluated from the bound slabs into the bound own slab (K57 stage 5, and t = 0). */
+    void equilibrium(int k, float dt) {
+        equilibria[k].step(table, table[Source.CUR], batch, dt);
     }
 
     /** Publish the next slab. */

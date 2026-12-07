@@ -30,6 +30,7 @@ public final class EquilibriumLayer implements Layer {
     private final Shunt shunt;
     private final TermSet drives;
     private final TermSet[] inhibition;
+    private final Term[] reads;
 
     public EquilibriumLayer(int offset, int cells, Shunt shunt, Term[] drives, Term[] inhibition) {
         if (!(shunt.decay() > 0f)) {
@@ -40,7 +41,13 @@ public final class EquilibriumLayer implements Layer {
         this.shunt = shunt;
         this.drives = new TermSet(cells, drives);
         this.inhibition = TermSet.ofAny(cells, inhibition);
+        this.reads = new Term[drives.length + inhibition.length];
+        System.arraycopy(drives, 0, reads, 0, drives.length);
+        System.arraycopy(inhibition, 0, reads, drives.length, inhibition.length);
     }
+
+    /** Every term the population reads, drives then inhibition (a copy): the staged step derives its order from them. */
+    public Term[] terms() { return reads.clone(); }
 
     @Override public int offset() { return offset; }
 
