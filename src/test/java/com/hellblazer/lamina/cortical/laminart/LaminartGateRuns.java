@@ -102,28 +102,77 @@ class LaminartGateRuns {
         return out;
     }
 
+    /** The FP64 copy from rest to 1e-7 or the cap (RDR-095's rule: a cap in steps, no rerun, no stiffness restart). */
+    static LaminartRun.Result copyRun(LaminartStimuli st, Bin bin, int cap) {
+        return LaminartRun.run(() -> st.build(bin, false), LaminartRun.Spec.rdr095(cap));
+    }
+
     /** The FP64 copy's readout from rest to 1e-7 or the cap; appended: t, converged (1 or 0), max lambda dt v, m, z, s. */
-    static double[] copy(LaminartStimuli st, Bin bin, int cap) {
-        var eq = st.build(bin, false);
-        var in = st.input();
-        int steps = 0;
-        boolean converged = false;
-        while (steps < cap) {
-            eq.step(DT);
-            steps++;
-            if (!Double.isFinite(eq.maxDxDt)) break;
-            if (eq.maxDxDt <= CONVERGED) {
-                converged = true;
-                break;
-            }
-        }
-        int n = in.rows() * in.cols();
-        double[] read = LaminartReadout.read(st, in.rows(), in.cols(), (r, c, k) -> eq.v1.z[k * n + r * in.cols() + c]);
-        double[] tail = {steps * (double) DT, converged ? 1 : 0, eq.maxLambdaDt[0], eq.maxLambdaDt[1],
-                         eq.maxLambdaDt[2], eq.maxLambdaDt[3]};
+    static double[] copy(LaminartStimuli st, Bin bin, int cap) { return copyLine(st, copyRun(st, bin, cap)); }
+
+    /** The fp64 file's values for a finished run: readout..., t, converged (1 or 0), max lambda dt v, m, z, s. */
+    static double[] copyLine(LaminartStimuli st, LaminartRun.Result run) {
+        var eq = run.eq();
+        double[] read = LaminartRun.readout(st, eq);
+        double[] tail = {run.t(), run.converged() ? 1 : 0, eq.maxLambdaDt[0], eq.maxLambdaDt[1], eq.maxLambdaDt[2],
+                         eq.maxLambdaDt[3]};
         double[] out = new double[read.length + tail.length];
         System.arraycopy(read, 0, out, 0, read.length);
         System.arraycopy(tail, 0, out, read.length, tail.length);
+        return out;
+    }
+
+    /**
+     * The run record (STIM.fp64-run.txt), written beside the fp64 file whose line format it leaves unchanged: the
+     * parameters and kernel reading the run used (so a seed-3 run is not mistaken for CENTRE), the outcome, t, dt, the end
+     * t, whether the run went on to the 40000 rerun, the stiffness restarts, the max lambda dt per population, the readout,
+     * the sampled trajectory if there was one, and layer 6 x and layer 4 y per cell for V1 and V2 (RDR-096 A1a reads
+     * these) from the state at the end of stepping. Cell order is the copy's: index k * rows * cols + row * cols + col, k
+     * the orientation plane. One tag then the values per line.
+     */
+    static String runRecord(double[] readout, LaminartRun.Result run) {
+        var eq = run.eq();
+        var sb = new StringBuilder("# run record: parameters, kernel reading, outcome, t, dt, end-t, rerun-to-40000 (1/0), stiffness"
+                                   + " halvings, max lambda dt v m z s, readout, samples (t then readout), then x (layer 6) and y"
+                                   + " (layer 4) per cell, V1 then V2, at end-t; cell index k*rows*cols + row*cols + col;"
+                                   + " lattice " + eq.rows + " x " + eq.cols + "\n");
+        var p = eq.params;
+        sb.append(line("params", new double[] {p.tPlusV2Scale(), p.v21(), p.v12Y(), p.lambda(), p.kernelSeed()}));
+        sb.append("bin ").append(eq.bin).append('\n');
+        sb.append("outcome ").append(run.outcome()).append('\n');
+        sb.append(line("t", new double[] {run.t()})).append(line("dt", new double[] {run.dt()}));
+        sb.append(line("end-t", new double[] {run.endT()}));
+        sb.append(line("rerun", new double[] {run.rerun() ? 1 : 0})).append(line("halvings", new double[] {run.halvings()}));
+        sb.append(line("lambda-dt", eq.maxLambdaDt)).append(line("readout", readout));
+        for (int i = 0; i < run.samples().size(); i++) {
+            double[] v = run.samples().get(i);
+            double[] row = new double[v.length + 1];
+            row[0] = run.sampleT().get(i);
+            System.arraycopy(v, 0, row, 1, v.length);
+            sb.append(line("sample-" + (i + 1), row));
+        }
+        sb.append(line("x1", eq.v1.x)).append(line("y1", eq.v1.y)).append(line("x2", eq.v2.x)).append(line("y2", eq.v2.y));
+        return sb.toString();
+    }
+
+    /** A run record's lines by tag; the outcome and bin lines are under "outcome" and "bin" as their ordinals. */
+    static java.util.Map<String, double[]> parseRunRecord(String text) {
+        var out = new java.util.HashMap<String, double[]>();
+        for (String l : text.split("\n")) {
+            if (l.startsWith("#") || l.isBlank()) continue;
+            String[] t = l.trim().split(" ");
+            if (t[0].equals("outcome")) {
+                out.put("outcome", new double[] {LaminartRun.Outcome.valueOf(t[1]).ordinal()});
+                continue;
+            }
+            if (t[0].equals("bin")) {
+                out.put("bin", new double[] {Bin.valueOf(t[1]).ordinal()});
+                continue;
+            }
+            double[] v = new double[t.length - 1];
+            for (int i = 1; i < t.length; i++) v[i - 1] = Double.parseDouble(t[i]);
+            out.put(t[0], v);
+        }
         return out;
     }
 
@@ -156,6 +205,7 @@ class LaminartGateRuns {
         for (String s : binsProp.split(",")) bins.add(Bin.valueOf(s.trim()));
         ExecutorService pool = Executors.newFixedThreadPool(Runtime.getRuntime().availableProcessors());
         List<Future<?>> jobs = new ArrayList<>();
+        List<LaminartRun.Result> runs = java.util.Collections.synchronizedList(new ArrayList<>());
         for (Bin bin : bins) {
             for (LaminartStimuli[] group : GROUPS) {
                 jobs.add(pool.submit(() -> {
@@ -168,14 +218,18 @@ class LaminartGateRuns {
                 }));
                 for (LaminartStimuli st : group) {
                     jobs.add(pool.submit(() -> {
+                        var run = copyRun(st, bin, steps);
+                        runs.add(run);
                         write(OUT.resolve(bin.name()).resolve(st.name() + ".fp64.txt"),
-                              "# readout..., t, converged, max lambda dt v m z s\n" + line("fp64", copy(st, bin, steps)));
+                              "# readout..., t, converged, max lambda dt v m z s\n" + line("fp64", copyLine(st, run)));
+                        write(OUT.resolve(bin.name()).resolve(st.name() + ".fp64-run.txt"), runRecord(LaminartRun.readout(st, run.eq()), run));
                     }));
                 }
             }
         }
         for (Future<?> f : jobs) f.get();
         pool.shutdown();
+        System.out.println("FP64 copy runs: " + LaminartRun.Tally.of(runs));
         if (bins.contains(Bin.CENTRE)) {
             var sb = new StringBuilder("# FP32 error at the readout values, reading in force: max |kit - FP64| per stimulus\n");
             for (LaminartStimuli[] group : GROUPS) {

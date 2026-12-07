@@ -216,6 +216,74 @@ inside Phase 1). Not done here. It follows the review of the scorer, under stand
 | Gap measures, a move above 0.01 with the predicted sign | `fig1FloorMeasureIsTheMeanModelValueOverTheFloorClassSamples`, `gap2MeasureIsTheMeanSignedErrorModelMinusPaperOnValueSamples`, `aMoveIsAChangeAbove001WithThePredictedSign`, `Rdr096PassRuleResultsTest.thePrintedModelsGap2MeasuresAtCentreAreNegativeAsTheRdrStates` |
 | Item 2, Gap 2 moves and the fit objective with underpowered figures | `aGap2MoveOnAFigureWhoseValueSamplesAreDroppedIsReportedAndDoesNotCount`, `theFitObjectiveIsTheMeanOfTheKeptFiguresMeanSquaredErrors` |
 
+## ART-7l1h.1: harness rules where the RDR is silent (2026-12-07, before ART-7l1h.3 runs)
+
+The run harness is `LaminartRun`; the parameters are `LaminartEquations.Params`; the kernel draw is
+`LaminartData.kernelDraw`. None of these changes a threshold the RDR states. Each fills a detail the RDR leaves open;
+each is pinned by the test named.
+
+1. Rerun to 40000. The copy is deterministic, so a run not converged at t = 10000 is continued to 40000, which is the run
+   started again, bit for bit. `Result.rerun()` says the run went past the cap (converged after it, or not converged at
+   40000, or diverged after the cap), and `Tally` counts those. Tests: `aRunNotConvergedAtTheCapIsRerunAndTheRerunIsTheRunContinued`,
+   `theTallyCountsOutcomesRerunsAndRestarts`.
+2. Diverged is a non-finite max |dx/dt| or any integrated value (v, m, z, s) with |value| above 1e6. The shunting
+   populations stay below 1 or below the kernels' mass, a few; 1e6 is growth without limit, and the bound sits well inside
+   the largest finite double so that it, and not overflow, decides. Tests: `theDivergenceBoundIsOneMillion` (2e6 diverged, 5e5
+   not), `aNaNRateIsDivergedAndWorstReportsIt`, `aRunThatBlowsUpIsDivergedAndWorstNamesTheBlowUp`.
+3. Stiffness. The check is the largest lambda dt over the four populations, at most 0.5 (0.5 passes, the next double fails).
+   A step that fails it ends the attempt, and the run restarts from the start at half the dt, at most 8 times (dt 0.1 down to
+   0.1/256). If the 8th halving still fails, the result is its own outcome `STIFFNESS_UNMET` with the last attempt's copy; it
+   is not counted diverged and not bistable, it cannot pass, and it is reported. The RDR names no outcome for it. Tests:
+   `theStiffnessBoundIsHalfAndHalfPasses`, `theStiffnessCheckHalvesDtUntilLambdaDtIsAtMostHalf`,
+   `aStiffnessCheckThatCannotBeMetIsItsOwnOutcomeAndKeepsTheLastAttemptsRun`.
+4. Order within a step: the divergence test, then the stiffness check. The RDR gives no order. Divergence first means a
+   genuine blow-up at a dt that passes the check is reported diverged and not halved away; a blow-up that a too large dt
+   causes trips the check at its first stiff step first, because lambda dt is measured at the state the step starts from and
+   the stiff populations are stiff at rest. Tests: `aNaNRateIsDivergedAndWorstReportsIt` (halvings 0) and the dt 0.4 case.
+5. Bistability: strictly "more than 0.01" (RDR: "differ by more than 0.01"), so a difference of exactly 0.01 is not
+   bistable. It needs both runs converged, so a run that did not converge is "not converged" or "diverged" by its own outcome.
+   The compared samples are the readout samples the caller passes as a mask, all of them by default. The printed model's run
+   must have converged, or the second start is refused. Tests: `theBistableDecisionIsStrictlyAboveOneHundredth` (.0099, .01,
+   .0101), `aMaskThatExcludesTheDifferingSamplesLeavesTheVariantNotBistable`, `aRunThatDidNotConvergeIsNeverBistableWhateverTheReadoutsSay`.
+6. A4. Both starts are stepped to exactly the same t (`LaminartRun.runAtT`, `twoStartAtT`), with no convergence test, outcome
+   `READ_AT_T`; nothing is called bistable and the difference at that t is reported (RDR: A4's fitted readout time "is exempt
+   from the converged comparison"). The trajectory for the time fit is a sampling run: the probe is read every 100 from t = 100
+   to the last sample time, and the run keeps stepping to that time whether or not it converged, so every grid point is a real
+   sample. Its outcome and time are those of the convergence; `probeAtConvergence` is the probe at that step; `endT` is where
+   stepping stopped and `eq` is the state there. The run record carries the samples as `sample-<i>` lines and the end t. A run
+   that diverges stops sampling. Tests: `aSamplingRunKeepsSteppingToTheLastSampleTimeWhetherOrNotItConverged`,
+   `twoStartAtTReadsBothStartsAtOneTAndCallsNothingBistable`, `aSamplingRunWritesItsSamplesAndTheEndTime`.
+7. Fig 1 pad (A6). `LaminartStimuli.input(pad)` and `build(..., pad, attPeak)` take the pad; a negative pad is refused. The
+   readout derives the pad from the lattice width (the raster is 8 wide), reads the bar columns at 3 + pad, and returns a curve
+   of 26 + 2 pad cells; `LaminartReadout.fig1Index(cell, pad)` maps a gate curve cell (1-indexed, defined at pad 4) to the same
+   raster row at another pad. A scorer reading a pad-p curve at the digitized cells must use it. The RDR does not declare A6's
+   pad value or the compared cells for the FIG1_PAD reading; they must be declared before the 16 FIG1_PAD runs, and this bead
+   chooses neither. Tests: `theFig1ReadoutAtAnyPadIsTheDefaultPadsAtMatchingBarCells`, `theFig1BarColumnIsThePadPlusThreeAndTheDefaultIsTheConstant`,
+   `aNonFig1WidthAndANegativePadAreRefused`.
+8. Kernel reading. `kernelSeed` 0 reads the `Bin`; 1 or more draws each file uniformly between its FLOOR and CEILING readings
+   (the draw has no bin). A seed with a `Bin` other than CENTRE is refused by the constructor, a negative seed by `Params`,
+   so a seed-3 run cannot be mistaken for another reading. The run record carries `params` (T+ scale, V21, V12^4, lambda,
+   seed) and the `bin`. Tests: `aNegativeSeedIsRefusedAndASeedNeedsTheCentreBin`,
+   `theRecordCarriesTheParametersAndTheKernelReadingSoASeedRunIsNotMistakenForCentre`.
+9. The constant-path check. "At 0.625 the parameter path is the constant path" is pinned two ways. One JVM, bit for bit:
+   the default constructor and `Params.PRINTED` are one run. And against the values the code produced before `Params`
+   existed (lamina 9f30fe0, macOS aarch64), `src/test/resources/.../pins/constant-path.txt` (state(), the three measurement
+   arrays, maxDxDt, t; Fig 1 low flankers 300 steps, and the 5 by 7 attention lattice 200 steps), compared at relative
+   1e-9 with an absolute floor of 1e-12. Bit patterns are not pinned: a SHA-256 of them failed on chas (Linux x86) because
+   `Math.exp` and `Math.pow`, which build the retina and the DoG kernels, round differently there. The tolerance: each such call
+   differs by at most one ulp between platforms (1.1e-16 relative), and 200 to 300 explicit Euler steps of contractive dynamics
+   at lambda dt up to 0.5 amplify that measurably little: moving every Math.exp and Math.pow result by one ulp (random sign) in the pre-Params code changed the state by at most 3.2e-13 relative, so 1e-9 is at least 3 orders above platform jitter; and a 1e-6
+   relative change of any one parameter moves the state by more than 1e-9, which `theToleranceSeesTheSmallestChangeThatMatters`
+   asserts. The kernel loader's hash (pure parsing and IEEE arithmetic) and the seed 1 and 8 draw pins (`SplittableRandom`
+   and IEEE arithmetic) stay as SHA-256 pins; they use no `Math` function.
+10. The Step 0 runner (ART-7l1h.3) must use `LaminartRun.Spec.RDR096` and `LaminartRun`. `LaminartGateRuns`'s slow test still
+    runs RDR-095's rule (`Spec.rdr095`: a cap in steps, no rerun, no stiffness restart) and writes its `fp64-run.txt` records
+    in RDR-095's layout; its `Tally` line prints zero reruns by construction.
+11. Sampling mode. A run in sampling mode keeps stepping to the last sample time after it converges; a divergence or a
+    stiffness failure after convergence replaces CONVERGED as the outcome. Test of the converged branch:
+    `aSamplingRunKeepsSteppingToTheLastSampleTimeWhetherOrNotItConverged`; the override is read from `LaminartRun.attempt`,
+    not tested.
+
 ## Tries
 
 Nothing has been scored. Each row below is added when a run's result is recorded: the case, the readings and starts

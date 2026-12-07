@@ -59,9 +59,34 @@ public final class LaminartEquations {
     /** Populations whose rates are measured. */
     public enum Pop { V, M, Z, S }
 
-    private record Tap(int da, int db, double w) {}
+    /**
+     * The parameters RDR-096 varies, as values of the copy and not as constants: V2's T+ scale (p. 26), eq 14's V21,
+     * eq 23's V12^4, eq 20's lambda, and the kernel draw (0 for the kernel reading given by the {@link Bin}, 1 to 8
+     * for {@link LaminartData#kernelDraw}; a draw has no bin, so a circuit with a seed must be built with
+     * {@link Bin#CENTRE}, which the constructor enforces so that a seed-3 run cannot be mistaken for another reading).
+     * {@link #PRINTED} holds the constants' own values, so the copy built with it
+     * is the printed model bit for bit. Each wither changes the one value it names.
+     */
+    public record Params(double tPlusV2Scale, double v21, double v12Y, double lambda, int kernelSeed) {
+        public static final Params PRINTED = new Params(T_PLUS_V2_SCALE, V21, V12_4, LAMBDA, 0);
+
+        public Params {
+            if (kernelSeed < 0) throw new IllegalArgumentException("kernel seed must be 0 (the Bin reading) or positive: " + kernelSeed);
+        }
+
+        public Params withTPlusV2Scale(double v) { return new Params(v, v21, v12Y, lambda, kernelSeed); }
+        public Params withV21(double v) { return new Params(tPlusV2Scale, v, v12Y, lambda, kernelSeed); }
+        public Params withV12Y(double v) { return new Params(tPlusV2Scale, v21, v, lambda, kernelSeed); }
+        public Params withLambda(double v) { return new Params(tPlusV2Scale, v21, v12Y, v, kernelSeed); }
+        public Params withKernelSeed(int v) { return new Params(tPlusV2Scale, v21, v12Y, lambda, v); }
+    }
+
+    record Tap(int da, int db, double w) {}
 
     final boolean fp32;
+    final Params params;
+    /** The kernel reading when {@code params.kernelSeed()} is 0; CENTRE with a seed. */
+    final Bin bin;
     /** False for V1 alone (Phase 2): V2 is never stepped, so x_V2 stays 0 and eq 14's V21 term vanishes. */
     final boolean withV2;
     final int rows, cols, n;
@@ -93,15 +118,15 @@ public final class LaminartEquations {
             wMinusM = new double[nk]; wPlusM = new double[nk]; hF = new double[nk]; tpS = new double[nk]; tmS = new double[nk];
             wPlus = wSet("w-plus", bin);
             wMinus = wSet("w-minus", bin);
-            h = new Tap[][] {taps(LaminartData.kernel(isV1 ? "h-v1-r1-k1" : "h-v2-r1-k1", bin)),
-                             taps(LaminartData.kernel(isV1 ? "h-v1-r2-k2" : "h-v2-r2-k2", bin))};
-            double sc = isV1 ? 1 : T_PLUS_V2_SCALE;
+            h = new Tap[][] {taps(kernel(isV1 ? "h-v1-r1-k1" : "h-v2-r1-k1", bin)),
+                             taps(kernel(isV1 ? "h-v1-r2-k2" : "h-v2-r2-k2", bin))};
+            double sc = isV1 ? 1 : params.tPlusV2Scale();
             tPlus = new double[K][K];
             for (int r = 0; r < K; r++) for (int k = 0; k < K; k++) tPlus[r][k] = sc * T_PLUS[r][k];
         }
 
         private Tap[][][] wSet(String base, Bin bin) {
-            Kernel r1k1 = LaminartData.kernel(base + "-r1-k1", bin), r2k1 = LaminartData.kernel(base + "-r2-k1", bin);
+            Kernel r1k1 = kernel(base + "-r1-k1", bin), r2k1 = kernel(base + "-r2-k1", bin);
             var out = new Tap[K][K][];
             out[0][0] = taps(r1k1);
             out[1][0] = taps(r2k1);
@@ -109,6 +134,11 @@ public final class LaminartEquations {
             out[0][1] = taps(r2k1.rot90());
             return out;
         }
+    }
+
+    /** One kernel file at the reading in force: the draw when the parameters name one, else the {@link Bin}. */
+    private Kernel kernel(String name, Bin bin) {
+        return params.kernelSeed() > 0 ? LaminartData.kernelDraw(name, params.kernelSeed()) : LaminartData.kernel(name, bin);
     }
 
     /**
@@ -122,6 +152,17 @@ public final class LaminartEquations {
     /** @param withV2 false for V1 alone: V2's state stays 0 */
     public LaminartEquations(int rows, int cols, double[] input, double attPeak, double attRow, double attCol, Bin bin,
                              boolean fp32, boolean withV2) {
+        this(rows, cols, input, attPeak, attRow, attCol, bin, fp32, withV2, Params.PRINTED);
+    }
+
+    /** @param params the varied parameters; {@link Params#PRINTED} is the printed model */
+    public LaminartEquations(int rows, int cols, double[] input, double attPeak, double attRow, double attCol, Bin bin,
+                             boolean fp32, boolean withV2, Params params) {
+        if (params.kernelSeed() > 0 && bin != Bin.CENTRE) {
+            throw new IllegalArgumentException("a kernel draw (seed " + params.kernelSeed() + ") has no bin: build it with Bin.CENTRE, not " + bin);
+        }
+        this.params = params;
+        this.bin = bin;
         this.fp32 = fp32;
         this.withV2 = withV2;
         this.rows = rows;
@@ -286,7 +327,7 @@ public final class LaminartEquations {
             record(Pop.M, DELTA_M * (1 + fm), rm * DELTA_M, dt);
             a.mN[c] = r(a.m[c] + r(dt * r(DELTA_M * rm)));
             // eq 20: -z + (1 - z)(lambda [y]+ + sum H F(z) + a_excit att) - (z + psi) sum_r T+ s
-            double p = r(r(r(LAMBDA * pos(a.y[c])) + a.hF[c]) + r(A_EXCIT * att[i]));
+            double p = r(r(r(params.lambda() * pos(a.y[c])) + a.hF[c]) + r(A_EXCIT * att[i]));
             double rz = r(r(-a.z[c] + r((1 - a.z[c]) * p)) - r((a.z[c] + PSI) * a.tpS[c]));
             record(Pop.Z, DELTA_Z * (1 + p + a.tpS[c]), rz * DELTA_Z, dt);
             a.zN[c] = r(a.z[c] + r(dt * r(DELTA_Z * rz)));
@@ -305,7 +346,8 @@ public final class LaminartEquations {
 
     private void record(Pop p, double lambda, double dxdt, double dt) {
         int o = p.ordinal();
-        if (Math.abs(dxdt) >= maxDxDt) { worstPop = p; worstVal = dxdt; }
+        // the first NaN rate of a step is the worst (where it began); a NaN anywhere makes maxDxDt NaN
+        if (Double.isNaN(dxdt) ? !Double.isNaN(maxDxDt) : Math.abs(dxdt) >= maxDxDt) { worstPop = p; worstVal = dxdt; }
         maxLambdaDt[o] = Math.max(maxLambdaDt[o], lambda * dt);
         maxRateDt[o] = Math.max(maxRateDt[o], Math.abs(dxdt * dt));
         if (Double.isNaN(dxdt) || Double.isNaN(maxDxDt)) maxDxDt = Double.NaN;
@@ -348,12 +390,12 @@ public final class LaminartEquations {
         }
         for (int c = 0; c < n * K; c++) { // eq 15
             int i = c % n;
-            double v21 = mutations.contains(Mutation.DROP_V21) ? 0 : V21;
+            double v21 = mutations.contains(Mutation.DROP_V21) ? 0 : params.v21();
             double p = r(r(r(r(ALPHA * v1.c[c]) + r(PHI * bigF(v1.z[c]))) + r(v21 * v2.x[c])) + att[i]);
             v1.x[c] = r(p / r(1 + p));
         }
         for (int c = 0; c < n * K && withV2; c++) { // eq 23 at equilibrium
-            double v12 = mutations.contains(Mutation.DROP_V12Y) ? 0 : V12_4;
+            double v12 = mutations.contains(Mutation.DROP_V12Y) ? 0 : params.v12Y();
             double p = r(r(v12 * bigF(v1.z[c])) + r(ETA_PLUS * v2.x[c]));
             double q = f(v2.wPlusM[c]);
             v2.y[c] = r(r(p - q) / r(r(1 + p) + q));
@@ -364,6 +406,50 @@ public final class LaminartEquations {
             double q = f(v1.wPlusM[c]);
             v1.y[c] = mutations.contains(Mutation.Y_NO_FACTOR) ? r(r(p - q) / r(1 + q)) : r(r(p - q) / r(r(1 + p) + q));
         }
+    }
+
+    /**
+     * The largest |value| over the integrated state (the LGN v, and m, z and s of the areas stepped): the divergence
+     * test. The shunting populations are bounded by 1 or by the kernels' mass, so a value past the run's bound is growth
+     * without limit. NaN if any value is NaN.
+     */
+    double maxAbsState() {
+        double mx = 0;
+        for (var arr : new double[][] {vPlus, vMinus, v1.m, v1.z, v1.s}) mx = absMax(mx, arr);
+        if (withV2) for (var arr : new double[][] {v2.m, v2.z, v2.s}) mx = absMax(mx, arr);
+        return mx;
+    }
+
+    private static double absMax(double mx, double[] a) {
+        for (double v : a) {
+            if (Double.isNaN(v)) return Double.NaN;
+            mx = Math.max(mx, Math.abs(v));
+        }
+        return mx;
+    }
+
+    /**
+     * The second start of RDR-096's bistability rule: loads another copy's state (the LGN v, and m, z, s of both areas,
+     * and its hF), then rebuilds C and the equilibria x and y from it, as the end of {@link #step} does. This copy keeps
+     * its own parameters, kernels, input and attention; its time and its measurements are not touched. The two must have
+     * the same lattice. After the load, {@link #state()} equals {@code src.state()} and the next step is the one
+     * {@code src} would take, when both have the same parameters.
+     */
+    public void loadState(LaminartEquations src) {
+        if (src.rows != rows || src.cols != cols || src.withV2 != withV2) throw new IllegalArgumentException("lattice or area mismatch");
+        System.arraycopy(src.vPlus, 0, vPlus, 0, n);
+        System.arraycopy(src.vMinus, 0, vMinus, 0, n);
+        copyArea(src.v1, v1);
+        if (withV2) copyArea(src.v2, v2);
+        simpleCells();
+        equilibria();
+    }
+
+    private static void copyArea(Area from, Area to) {
+        System.arraycopy(from.m, 0, to.m, 0, from.m.length);
+        System.arraycopy(from.z, 0, to.z, 0, from.z.length);
+        System.arraycopy(from.s, 0, to.s, 0, from.s.length);
+        System.arraycopy(from.hF, 0, to.hF, 0, from.hF.length);
     }
 
     /** Every state value of both areas and the LGN, for comparisons. */

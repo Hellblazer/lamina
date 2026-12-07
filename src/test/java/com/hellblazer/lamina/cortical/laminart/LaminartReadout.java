@@ -19,6 +19,23 @@ final class LaminartReadout {
     }
 
     static final int FIG1_BAR_COL = 7; // 095-phase0 Step 1: raster cols 3-4 plus the 4-cell pad
+    static final int FIG1_RASTER_COLS = 8, FIG1_RASTER_BAR_COL = 3, FIG1_DEFAULT_PAD = 4;
+
+    /**
+     * The Fig 1 pad of a lattice, from its width: the raster is 8 wide and the pad is added at both ends. RDR-096's A6
+     * runs the Fig 1 stimuli at another pad; the bar columns and the curve follow the pad.
+     */
+    static int fig1Pad(int cols) {
+        int extra = cols - FIG1_RASTER_COLS;
+        if (extra < 0 || extra % 2 != 0) throw new IllegalArgumentException("not a Fig 1 lattice width: " + cols);
+        return extra / 2;
+    }
+
+    /**
+     * The index into a Fig 1 curve read at {@code pad} of the gate curve's cell {@code cell} (1-indexed, as the gate
+     * files and the digitized curves count at the default pad of 4): the same raster row, so cell - 1 + (pad - 4).
+     */
+    static int fig1Index(int cell, int pad) { return cell - 1 + (pad - FIG1_DEFAULT_PAD); }
     static final int FIG3_ROW0 = 19, FIG3_ROW1 = 20, FIG3_COL0 = 16, FIG3_COL1 = 22; // 095-phase0 Step 1: target 7 x 2
     static final int FIG45_ROW = 5; // 095-phase0 Step 1: the line at rows 5-6
 
@@ -27,9 +44,10 @@ final class LaminartReadout {
     static double[] read(LaminartStimuli st, int rows, int cols, ZAt z) {
         return switch (st) {
             case FIG1_LOW_FLANKERS, FIG1_LOW_ALONE, FIG1_HIGH_FLANKERS, FIG1_HIGH_ALONE -> {
+                int barCol = FIG1_RASTER_BAR_COL + fig1Pad(cols); // 7 at the default pad
                 double[] v = new double[rows];
                 for (int r = 0; r < rows; r++) {
-                    v[r] = (plus(z.at(r, FIG1_BAR_COL, 0)) + plus(z.at(r, FIG1_BAR_COL + 1, 0))) / 2;
+                    v[r] = (plus(z.at(r, barCol, 0)) + plus(z.at(r, barCol + 1, 0))) / 2;
                 }
                 yield v;
             }

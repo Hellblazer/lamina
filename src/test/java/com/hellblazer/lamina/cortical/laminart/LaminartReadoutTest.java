@@ -139,4 +139,66 @@ class LaminartReadoutTest {
             assertEquals(530, v[0], 1e-12);
         }
     }
+
+    // --- Fig 1 at another pad (RDR-096 A6): the readout follows the pad ---
+
+    /** z = a function of the raster coordinates, so a pad-p lattice and the pad-4 lattice hold the same field on the raster. */
+    static LaminartReadout.ZAt rasterField(int pad, java.util.function.BiFunction<Integer, Integer, Double> f) {
+        return (r, c, k) -> {
+            int ri = r - pad, ci = c - pad;
+            return ri >= 0 && ri < 26 && ci >= 0 && ci < 8 ? f.apply(ri, ci) + k : -5;
+        };
+    }
+
+    @Test
+    void theFig1ReadoutAtAnyPadIsTheDefaultPadsAtMatchingBarCells() {
+        var st = LaminartStimuli.FIG1_LOW_FLANKERS;
+        java.util.function.BiFunction<Integer, Integer, Double> f = (r, c) -> 1. + r * 10 + (c == 3 ? 100 : c == 4 ? 200 : 0);
+        var in4 = st.input(4);
+        double[] ref = LaminartReadout.read(st, in4.rows(), in4.cols(), rasterField(4, f));
+        assertEquals(34, ref.length);
+        for (int pad : new int[] {0, 1, 2, 3, 4, 5, 6, 9}) {
+            var in = st.input(pad);
+            double[] v = LaminartReadout.read(st, in.rows(), in.cols(), rasterField(pad, f));
+            assertEquals(26 + 2 * pad, v.length, "pad " + pad);
+            for (int row = 0; row < 26; row++) {
+                // gate cell (1-indexed, default pad) of raster row `row` is row + 4 + 1
+                int cell = row + 4 + 1;
+                assertEquals(ref[cell - 1], v[LaminartReadout.fig1Index(cell, pad)], 0, "pad " + pad + " raster row " + row);
+                assertEquals((f.apply(row, 3) + f.apply(row, 4)) / 2, v[row + pad], 1e-12, "the two bar columns, pad " + pad);
+            }
+            // the pad cells read the field's outside value, rectified
+            if (pad > 0) assertEquals(0, v[0], 0, "pad cell");
+        }
+    }
+
+    @Test
+    void theFig1BarColumnIsThePadPlusThreeAndTheDefaultIsTheConstant() {
+        assertEquals(LaminartReadout.FIG1_BAR_COL, LaminartReadout.FIG1_RASTER_BAR_COL + LaminartReadout.fig1Pad(16));
+        for (int pad : new int[] {0, 2, 4, 7}) {
+            var in = LaminartStimuli.FIG1_LOW_FLANKERS.input(pad);
+            assertEquals(pad, LaminartReadout.fig1Pad(in.cols()));
+            int c = LaminartReadout.FIG1_RASTER_BAR_COL + pad;
+            int barRows = 0;
+            for (int r = 0; r < in.rows(); r++) {
+                assertEquals(at(in, r, c), at(in, r, c + 1), "pad " + pad + " row " + r);
+                assertEquals(0, at(in, r, c - 1), "pad " + pad + " row " + r + " left of the bar");
+                assertEquals(0, at(in, r, c + 2), "pad " + pad + " row " + r + " right of the bar");
+                if (at(in, r, c) > 0) barRows++;
+            }
+            assertEquals(12, barRows, "pad " + pad);
+        }
+        assertEquals(3, LaminartReadout.fig1Index(4, 4), "the default pad is the gate curve's own index");
+        assertEquals(1, LaminartReadout.fig1Index(4, 2));
+        assertEquals(5, LaminartReadout.fig1Index(4, 6));
+    }
+
+    @Test
+    void aNonFig1WidthAndANegativePadAreRefused() {
+        org.junit.jupiter.api.Assertions.assertThrows(IllegalArgumentException.class, () -> LaminartReadout.fig1Pad(7));
+        org.junit.jupiter.api.Assertions.assertThrows(IllegalArgumentException.class, () -> LaminartReadout.fig1Pad(9));
+        org.junit.jupiter.api.Assertions.assertThrows(IllegalArgumentException.class, () -> LaminartStimuli.FIG1_LOW_FLANKERS.input(-1));
+        org.junit.jupiter.api.Assertions.assertThrows(IllegalArgumentException.class,
+                () -> LaminartStimuli.FIG1_LOW_FLANKERS.build(LaminartData.Bin.CENTRE, false, LaminartEquations.Params.PRINTED, -2, 0));
+    }
 }
