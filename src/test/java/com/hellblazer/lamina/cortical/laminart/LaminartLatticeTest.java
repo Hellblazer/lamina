@@ -1,0 +1,116 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+package com.hellblazer.lamina.cortical.laminart;
+
+import com.hellblazer.lamina.cortical.layer.Layer;
+import com.hellblazer.lamina.cortical.layer.Layer23;
+import com.hellblazer.lamina.cortical.layer.Shunt;
+import com.hellblazer.lamina.cortical.module.AreaPair;
+import com.hellblazer.lamina.cortical.module.CorticalModule;
+import com.hellblazer.lamina.cortical.module.Projection;
+import com.hellblazer.lamina.cortical.pathway.Habituated;
+import com.hellblazer.lamina.cortical.pathway.Linear;
+import com.hellblazer.lamina.cortical.pathway.Masking;
+import com.hellblazer.lamina.cortical.pathway.RateGate;
+import com.hellblazer.lamina.cortical.pathway.Source;
+import com.hellblazer.lamina.cortical.pathway.Term;
+import com.hellblazer.lamina.cortical.pathway.Total;
+import com.hellblazer.lamina.cortical.pathway.WeightedSum;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
+/**
+ * RDR-095 Phase 1 Step 4: the LAMINART lattice index. A 3 by 4 lattice with two orientations, non-square so a
+ * row-stride and column-stride mix-up shows, against a hand-enumerated table; and a projection read from
+ * area 2 at a cell of area 1 lands on the cell with the same (row, column, orientation).
+ */
+class LaminartLatticeTest {
+
+    static final int ROWS = 3;
+    static final int COLS = 4;
+    static final int ORIENTATIONS = 2;
+
+    /** {row, column, orientation, flat index}, written out by hand: orientation planes, each row-major. */
+    static final int[][] TABLE = {
+    {0, 0, 0, 0}, {0, 1, 0, 1}, {0, 2, 0, 2}, {0, 3, 0, 3},
+    {1, 0, 0, 4}, {1, 1, 0, 5}, {1, 2, 0, 6}, {1, 3, 0, 7},
+    {2, 0, 0, 8}, {2, 1, 0, 9}, {2, 2, 0, 10}, {2, 3, 0, 11},
+    {0, 0, 1, 12}, {0, 1, 1, 13}, {0, 2, 1, 14}, {0, 3, 1, 15},
+    {1, 0, 1, 16}, {1, 1, 1, 17}, {1, 2, 1, 18}, {1, 3, 1, 19},
+    {2, 0, 1, 20}, {2, 1, 1, 21}, {2, 2, 1, 22}, {2, 3, 1, 23}};
+
+    @Test
+    void indexMatchesTheHandEnumeratedTable() {
+        var lattice = new LaminartLattice(ROWS, COLS, ORIENTATIONS);
+        assertEquals(24, lattice.cells());
+        assertEquals(12, lattice.planeCells());
+        for (int[] t : TABLE) {
+            assertEquals(t[3], lattice.index(t[0], t[1], t[2]), "(" + t[0] + ", " + t[1] + ", " + t[2] + ")");
+            assertEquals(t[0], lattice.row(t[3]), "row of " + t[3]);
+            assertEquals(t[1], lattice.column(t[3]), "column of " + t[3]);
+            assertEquals(t[2], lattice.orientation(t[3]), "orientation of " + t[3]);
+            assertEquals(t[3] % 12, lattice.planeIndex(t[0], t[1]), "plane index of (" + t[0] + ", " + t[1] + ")");
+        }
+    }
+
+    @Test
+    void coordinatesOutsideTheLatticeAreRefused() {
+        var lattice = new LaminartLattice(ROWS, COLS, ORIENTATIONS);
+        assertThrows(IndexOutOfBoundsException.class, () -> lattice.index(3, 0, 0));
+        assertThrows(IndexOutOfBoundsException.class, () -> lattice.index(0, 4, 0));
+        assertThrows(IndexOutOfBoundsException.class, () -> lattice.index(0, 0, 2));
+        assertThrows(IndexOutOfBoundsException.class, () -> lattice.index(-1, 0, 0));
+        assertThrows(IndexOutOfBoundsException.class, () -> lattice.planeIndex(0, 4));
+        assertThrows(IndexOutOfBoundsException.class, () -> lattice.row(24));
+        assertThrows(IllegalArgumentException.class, () -> new LaminartLattice(0, 4, 2));
+    }
+
+    /**
+     * Area 2 holds a value per (cell, member) that names its cell; area 1's layer reads it through a top-down
+     * projection term (OTHER_CUR) at area 2's second variable. One step of x' = -x + (1 - x) p from x = 0 with
+     * dt 1 gives x = p exactly, so area 1's cell must hold the value of area 2's cell at the same coordinates.
+     */
+    @Test
+    void projectionFromArea2LandsOnTheSameCoordinates() {
+        var lattice = new LaminartLattice(ROWS, COLS, ORIENTATIONS);
+        int n = lattice.cells();
+        int batch = 2;
+        int area2Var = 1; // read area 2's second variable, so a variable offset that ignores the batch shows
+        Term topDown = new Linear(1f, Source.otherCur(area2Var * n * batch));
+        var projection = new Projection(new Term[0], new Term[] {topDown}, new Habituated[0], new Habituated[0]);
+        var layer = new Layer23(0, n, new Shunt(1f, 1f, 0f, 1f), projection.topDown(), new Term[0],
+                                new Habituated[0], RateGate.none(Source.cur(0)));
+        var area1 = new CorticalModule(n, 0, batch, new Total[0], new WeightedSum[0], new Masking[0],
+                                       new Layer[] {layer});
+        var area2 = new CorticalModule(2 * n, 0, batch, new Total[0], new WeightedSum[0], new Masking[0],
+                                       new Layer[0]);
+        float[] s2 = area2.state();
+        for (int r = 0; r < ROWS; r++) {
+            for (int c = 0; c < COLS; c++) {
+                for (int k = 0; k < ORIENTATIONS; k++) {
+                    for (int b = 0; b < batch; b++) {
+                        s2[(area2Var * n + lattice.index(r, c, k)) * batch + b] = code(r, c, k, b);
+                    }
+                }
+            }
+        }
+        new AreaPair(area1, area2, projection).step(new float[n * batch], 1f);
+        float[] s1 = area1.state();
+        for (int r = 0; r < ROWS; r++) {
+            for (int c = 0; c < COLS; c++) {
+                for (int k = 0; k < ORIENTATIONS; k++) {
+                    for (int b = 0; b < batch; b++) {
+                        assertEquals(code(r, c, k, b), s1[lattice.index(r, c, k) * batch + b],
+                                     "(" + r + ", " + c + ", " + k + ") member " + b);
+                    }
+                }
+            }
+        }
+    }
+
+    /** A value in (0, 1) naming the coordinates, exact in FP32. */
+    static float code(int r, int c, int k, int b) {
+        return (1 + ((r * COLS + c) * ORIENTATIONS + k) * 2 + b) / 64f;
+    }
+}
