@@ -24,13 +24,13 @@ import java.util.List;
  */
 public final class TermSet {
 
-    private static final int LIN = 0, GAT = 1, REC = 2, HIL = 3, GH = 4, HG = 5, HT = 6, KINDS = 7; // engineering: kind ids, in slot order
+    private static final int LIN = 0, GAT = 1, REC = 2, HIL = 3, GH = 4, HG = 5, HT = 6, PR = 7, KINDS = 8; // engineering: kind ids, in slot order
 
     private final Term[] original;
     private final int cells;
     private final int[] slotOf;
     private final float[] values;
-    private final int gatAt, recAt, hilAt, ghAt, hgAt, htAt;
+    private final int gatAt, recAt, hilAt, ghAt, hgAt, htAt, prAt;
 
     private final float[] linCoef;
     private final int[] linBuf, linOff;
@@ -56,6 +56,9 @@ public final class TermSet {
     private final float[] htGamma, htLo, htH2;
     private final int[] htBuf, htOff, htN, htGate;
 
+    private final float[] prCoef;
+    private final int[] prBuf, prOff, prFBuf, prFOff;
+
     /**
      * @param cells the number of cells the set is evaluated at; a per-cell {@link Hill} coefficient array must
      *              have that many entries, or one (shared by every cell)
@@ -70,6 +73,7 @@ public final class TermSet {
         List<GatedHill> gh = new ArrayList<>();
         List<HillOfGated> hg = new ArrayList<>();
         List<HillTimesGate> ht = new ArrayList<>();
+        List<Product> pr = new ArrayList<>();
         int[] within = new int[terms.length];
         int[] kind = new int[terms.length];
         for (int k = 0; k < terms.length; k++) {
@@ -81,6 +85,7 @@ public final class TermSet {
                 case GatedHill t -> { kind[k] = GH; within[k] = gh.size(); gh.add(t); }
                 case HillOfGated t -> { kind[k] = HG; within[k] = hg.size(); hg.add(t); }
                 case HillTimesGate t -> { kind[k] = HT; within[k] = ht.size(); ht.add(t); }
+                case Product t -> { kind[k] = PR; within[k] = pr.size(); pr.add(t); }
             }
         }
         int[] start = new int[KINDS];
@@ -90,6 +95,7 @@ public final class TermSet {
         start[GH] = start[HIL] + hil.size();
         start[HG] = start[GH] + gh.size();
         start[HT] = start[HG] + hg.size();
+        start[PR] = start[HT] + ht.size();
         slotOf = new int[terms.length];
         for (int k = 0; k < terms.length; k++) {
             slotOf[k] = start[kind[k]] + within[k];
@@ -101,6 +107,7 @@ public final class TermSet {
         ghAt = start[GH];
         hgAt = start[HG];
         htAt = start[HT];
+        prAt = start[PR];
 
         int n = lin.size();
         linCoef = new float[n]; linBuf = new int[n]; linOff = new int[n];
@@ -165,6 +172,13 @@ public final class TermSet {
             htCell[t] = d.cellCoef(); htGamma[t] = s.gamma(); htLo[t] = s.lowerBound(); htH2[t] = s.h2();
             htN[t] = s.n(); htBuf[t] = d.source().buffer(); htOff[t] = d.source().offset(); htGate[t] = d.gate();
         }
+        n = pr.size();
+        prCoef = new float[n]; prBuf = new int[n]; prOff = new int[n]; prFBuf = new int[n]; prFOff = new int[n];
+        for (int t = 0; t < n; t++) {
+            Product d = pr.get(t);
+            prCoef[t] = d.coef(); prBuf[t] = d.source().buffer(); prOff[t] = d.source().offset();
+            prFBuf[t] = d.factor().buffer(); prFOff[t] = d.factor().offset();
+        }
     }
 
     /**
@@ -205,7 +219,8 @@ public final class TermSet {
         p = hill(table, base, i, p);
         p = gatedHill(table, cur, base, b, p);
         p = hillOfGated(table, cur, base, i, p);
-        return hillTimesGate(table, cur, base, i, p);
+        p = hillTimesGate(table, cur, base, i, p);
+        return product(table, base, p);
     }
 
     private float linear(float[][] table, int base, float p) {
@@ -271,6 +286,15 @@ public final class TermSet {
             float u = Kernels.rectified(table[htBuf[t]][htOff[t] + base], htGamma[t], htLo[t]);
             float v = Kernels.hill(u, htN[t], htH2[t]) * cur[htGate[t] + base] * htCell[t][i];
             values[htAt + t] = v;
+            p += v;
+        }
+        return p;
+    }
+
+    private float product(float[][] table, int base, float p) {
+        for (int t = 0; t < prCoef.length; t++) {
+            float v = table[prBuf[t]][prOff[t] + base] * table[prFBuf[t]][prFOff[t] + base] * prCoef[t];
+            values[prAt + t] = v;
             p += v;
         }
         return p;
@@ -368,6 +392,14 @@ public final class TermSet {
                     int k = i * batch + b;
                     out[k] += Kernels.hill(Kernels.rectified(src[o + k], gamma, lo), e, h2) * cur[g + k] * cell[i];
                 }
+            }
+        }
+        for (int t = 0; t < prCoef.length; t++) {
+            float[] src = table[prBuf[t]], fac = table[prFBuf[t]];
+            int o = prOff[t], fo = prFOff[t];
+            float c = prCoef[t];
+            for (int k = 0; k < n; k++) {
+                out[k] += src[o + k] * fac[fo + k] * c;
             }
         }
     }

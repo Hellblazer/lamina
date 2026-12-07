@@ -1,0 +1,164 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+package com.hellblazer.lamina.cortical.laminart;
+
+import com.hellblazer.lamina.cortical.layer.Layer23;
+import com.hellblazer.lamina.cortical.layer.Shunt;
+import com.hellblazer.lamina.cortical.pathway.Habituated;
+import com.hellblazer.lamina.cortical.pathway.Linear;
+import com.hellblazer.lamina.cortical.pathway.Product;
+import com.hellblazer.lamina.cortical.pathway.RateGate;
+import com.hellblazer.lamina.cortical.pathway.Source;
+import com.hellblazer.lamina.cortical.pathway.SparseRows;
+import com.hellblazer.lamina.cortical.pathway.Term;
+import com.hellblazer.lamina.cortical.pathway.WeightedSum;
+
+/**
+ * The LAMINART front end in the circuit loop (kit record K56; Raizada & Grossberg 2001 eqs 1-12, pp. 20-22).
+ *
+ * <p>Retina (eqs 1-3): u+ = I - G*I and u- = G*I - I, at equilibrium, from the image only, so computed once per
+ * stimulus outside the loop; stored rectified, [u]+, because eq 4 reads only [u]+. G is eq 3's Gaussian, sigma1 = 1,
+ * read with (q - j)^2 (class I), cut at radius 4, the same rows the LGN feedback B reads (eq 7).
+ *
+ * <p>LGN (eqs 4-7): an integrated shunting population, {@code (1/delta_v) dv/dt = -v + (1 - v)[u]+(1 + A) - (1 + v) B},
+ * decay 1, ceiling 1, floor 1, time scale 1/delta_v = 0.8. P = [u]+ + [u]+ A ({@link Linear} and {@link Product}),
+ * Q = B. A = C1 sum_k x (eq 6) and B = C2 sum_pqk G x_pqk (eq 7, x read as x_pqk, class I; lamina-jc5) are
+ * {@link WeightedSum}s over layer 6 x.
+ *
+ * <p>Oriented simple and complex cells (eqs 8-12): algebraic, from v. Eq 8 rectifies the kernel, [D]+, and sums
+ * over positions; eq 9 the same with [-D]+ over the off signal; eq 11 S = gamma [R + L - |R - L|]+; eq 12
+ * C_k = S_k + S_(k+K). D is eq 10's difference of offset Gaussians, sigma2 = 0.5, offset sigma2 / 2, angle
+ * pi k / K, with (i, j) read as (column, row), cut at radius 3. S and C have no kit form (a WeightedSum assigns, it
+ * does not take a min), so they are circuit code here, over preallocated buffers.
+ */
+public final class LaminartFrontEnd {
+
+    // eqs 1-3, p. 20
+    static final double SIGMA1 = 1;
+    static final int G_RADIUS = 4; // engineering: Gaussian cut at 4 sigma1
+    // eqs 4-7, p. 21
+    static final double DELTA_V = 1.25, C1 = 1.5, C2 = .075;
+    // eqs 8-12, p. 22
+    static final double SIGMA2 = .5, GAMMA = 10;
+    static final int D_RADIUS = 3; // engineering: the FP64 copy's cut (LaminartEquations.doog)
+
+    private final LaminartLattice lattice;
+    private final int batch;
+    private final SparseRows g;
+    private final SparseRows[] dPos, dNeg; // [D^(k)]+ and [-D^(k)]+, k = 0 .. 2K-1
+    private final float[] on, r, l, s;
+
+    public LaminartFrontEnd(LaminartLattice lattice, int batch) {
+        this.lattice = lattice;
+        this.batch = batch;
+        this.g = lattice.planeRows(G_RADIUS, LaminartFrontEnd::gauss);
+        int kk = 2 * lattice.orientations();
+        dPos = new SparseRows[kk];
+        dNeg = new SparseRows[kk];
+        for (int k = 0; k < kk; k++) {
+            double th = Math.PI * k / lattice.orientations();
+            dPos[k] = lattice.planeRows(D_RADIUS, (dr, dc) -> Math.max(doog(th, dr, dc), 0));
+            dNeg[k] = lattice.planeRows(D_RADIUS, (dr, dc) -> Math.max(-doog(th, dr, dc), 0));
+        }
+        int n = lattice.planeCells() * batch;
+        on = new float[n];
+        r = new float[n];
+        l = new float[n];
+        s = new float[kk * n];
+    }
+
+    public LaminartLattice lattice() { return lattice; }
+
+    /** Eq 3: G at source minus target offset. */
+    static double gauss(int dr, int dc) {
+        return Math.exp(-(dr * dr + dc * dc) / (2 * SIGMA1 * SIGMA1)) / (2 * Math.PI * SIGMA1 * SIGMA1);
+    }
+
+    /** Eq 10: D at source minus target offset; x is the column offset, y the row offset. */
+    static double doog(double th, int dr, int dc) {
+        double dl = SIGMA2 / 2, s2 = SIGMA2 * SIGMA2, norm = 1 / (2 * Math.PI * s2);
+        double ax = dc + dl * Math.cos(th), ay = dr + dl * Math.sin(th);
+        double bx = dc - dl * Math.cos(th), by = dr - dl * Math.sin(th);
+        return norm * (Math.exp(-(ax * ax + ay * ay) / (2 * s2)) - Math.exp(-(bx * bx + by * by) / (2 * s2)));
+    }
+
+    /**
+     * Eqs 1-3 for one member: the image (plane layout, row-major) to [u+]+ and [u-]+, written at
+     * {@code [cell][batch]} positions {@code off + cell * batch + b}.
+     */
+    public void retina(float[] image, int b, float[] uPlus, float[] uMinus, int off) {
+        for (int j = 0; j < g.rows(); j++) {
+            float blur = 0f;
+            for (int p = g.start()[j]; p < g.start()[j + 1]; p++) {
+                blur += image[g.column()[p]] * g.value()[p];
+            }
+            float d = image[j] - blur;
+            uPlus[off + j * batch + b] = Math.max(d, 0f);
+            uMinus[off + j * batch + b] = Math.max(-d, 0f);
+        }
+    }
+
+    /** The LGN's shunt (eq 4): decay 1, ceiling 1, floor 1, time scale 1/delta_v. */
+    public static Shunt lgnShunt() {
+        return new Shunt(1f, 1f, 1f, (float) (1 / DELTA_V));
+    }
+
+    /**
+     * One LGN population (v+ or v-) of eq 4, hosted by {@link Layer23} for its term lists.
+     *
+     * @param offset its slab offset
+     * @param u      its [u]+, plane layout
+     * @param a      A of eq 6, plane layout
+     * @param bTerm  B of eq 7, plane layout
+     */
+    public Layer23 lgn(int offset, Source u, Source a, Source bTerm) {
+        Term[] p = {new Linear(1f, u), new Product(1f, u, a)};
+        Term[] q = {new Linear(1f, bTerm)};
+        return new Layer23(offset, lattice.planeCells(), lgnShunt(), p, q, new Habituated[0], RateGate.none(Source.cur(0)));
+    }
+
+    /** Eqs 6 and 7: A = C1 sum_k x into scratch {@code aOut}, B = C2 sum_pqk G x_pqk into {@code bOut}. */
+    public WeightedSum[] feedback(Source x, int aOut, int bOut) {
+        Term xt = new Linear(1f, x);
+        return new WeightedSum[] {new WeightedSum(xt, lattice.planeFromOriented(0, (dr, dc) -> C1), aOut),
+                                  new WeightedSum(xt, lattice.planeFromOriented(G_RADIUS, (dr, dc) -> C2 * gauss(dr, dc)),
+                                                  bOut)};
+    }
+
+    /**
+     * Eqs 8-12: C, oriented layout, at {@code c[cOff + cell * batch + b]}, from v+ and v- (plane layout, offsets
+     * {@code vPlus} and {@code vMinus} in {@code v}).
+     */
+    public void simpleCells(float[] v, int vPlus, int vMinus, float[] c, int cOff) {
+        int n = lattice.planeCells();
+        int kk = 2 * lattice.orientations();
+        for (int k = 0; k < n * batch; k++) {
+            on[k] = Math.max(v[vPlus + k], 0f) - Math.max(v[vMinus + k], 0f); // [v+]+ - [v-]+, eq 8
+        }
+        float gamma = (float) GAMMA;
+        for (int t = 0; t < kk; t++) {
+            sum(dPos[t], on, 1f, r); // eq 8
+            sum(dNeg[t], on, -1f, l); // eq 9, over [v-]+ - [v+]+
+            for (int k = 0; k < n * batch; k++) {
+                s[t * n * batch + k] = gamma * Math.max(r[k] + l[k] - Math.abs(r[k] - l[k]), 0f); // eq 11
+            }
+        }
+        int half = lattice.orientations();
+        for (int t = 0; t < half; t++) {
+            for (int k = 0; k < n * batch; k++) {
+                c[cOff + t * n * batch + k] = s[t * n * batch + k] + s[(t + half) * n * batch + k]; // eq 12
+            }
+        }
+    }
+
+    private void sum(SparseRows rows, float[] src, float sign, float[] out) {
+        for (int j = 0; j < rows.rows(); j++) {
+            for (int b = 0; b < batch; b++) {
+                float acc = 0f;
+                for (int p = rows.start()[j]; p < rows.start()[j + 1]; p++) {
+                    acc += sign * src[rows.column()[p] * batch + b] * rows.value()[p];
+                }
+                out[j * batch + b] = acc;
+            }
+        }
+    }
+}
