@@ -11,7 +11,8 @@ package com.hellblazer.lamina.cortical.pathway;
  * @param cols   sources
  * @param start  {@code rows + 1} offsets into {@code column} and {@code value}, from 0, nondecreasing
  * @param column source index of each tap, in {@code [0, cols)}
- * @param value  weight of each tap
+ * @param value  weight of each tap, nonzero (a dense loop skips a zero weight; a tap of 0 would add 0 x, which is
+ *               NaN for an infinite x)
  */
 public record SparseRows(int rows, int cols, int[] start, int[] column, float[] value) {
 
@@ -33,6 +34,9 @@ public record SparseRows(int rows, int cols, int[] start, int[] column, float[] 
             for (int p = start[j]; p < start[j + 1]; p++) {
                 if (column[p] < 0 || column[p] >= cols) {
                     throw new IllegalArgumentException("row " + j + " column " + column[p] + " outside " + cols);
+                }
+                if (value[p] == 0f) {
+                    throw new IllegalArgumentException("row " + j + " tap " + p + " has weight 0");
                 }
                 if (p > start[j] && column[p] <= column[p - 1]) {
                     throw new IllegalArgumentException("row " + j + " columns not strictly increasing at " + p);

@@ -7,6 +7,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -17,7 +18,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * <p>The tolerance is the Phase 0 Step 3 FP32 tolerance, {@value #TOLERANCE} (T2 dyad_rdr/095-phase0), applied
  * here as a relative error to a one-step product. It sees a wrong tap only when the tap's share of its target's
  * sum exceeds it. The two small fixtures are built so every tap's share is at least {@value #MIN_SHARE}, and their
- * mutation tests drop or double the smallest tap and require the comparison to fail. The digitized LAMINART
+ * mutation tests drop or double each tap in turn and require the comparison to fail. The tolerance catches only
+ * such gross faults; exact weights and summation order are held by the bit-for-bit tests below. The digitized LAMINART
  * kernels are not like that: their smallest taps carry 2.4e-4 to 6.9e-4 of a row (critique of 54f0c29), below the
  * tolerance. So the real kernels are checked bit for bit instead, against an FP32 dense loop in source order
  * ({@link #digitizedKernelIsBitIdenticalToTheDenseLoop}), where a 1% change in the smallest tap shows.
@@ -27,6 +29,7 @@ class RowsFromDescriptionTest {
     static final double TOLERANCE = 7.52e-4;
     static final double MIN_SHARE = 2e-3; // above the tolerance, so one tap off moves its target past it
     static final int BATCH = 2;
+    static final float X_MIN = .25f, X_MAX = 1f; // source range the share bound assumes
 
     // a 3-cell lattice, literal rows: target j reads sources column[start[j] .. start[j+1])
     static final int[] START = {0, 2, 5, 6};
@@ -40,7 +43,8 @@ class RowsFromDescriptionTest {
         long s = seed;
         for (int k = 0; k < x.length; k++) {
             s = s * 6364136223846793005L + 1442695040888963407L;
-            x[k] = 0.25f + 0.75f * ((s >>> 40) / (float) (1L << 24)); // in [0.25, 1): every tap counts
+            x[k] = X_MIN + (X_MAX - X_MIN) * ((s >>> 40) / (float) (1L << 24)); // every tap counts
+            assertTrue(x[k] >= X_MIN && x[k] < X_MAX);
         }
         return x;
     }
@@ -125,15 +129,16 @@ class RowsFromDescriptionTest {
     }
 
     @Test
-    void literalDescriptionWithItsSmallestTapDroppedOrDoubledFails() {
+    void literalDescriptionWithAnyTapDroppedOrDoubledFails() {
         var rows = new SparseRows(3, 3, START, COLUMN, VALUE);
         float[] x = sources(3, 11);
         double[] ref = dense(DENSE, 3, 3, x);
-        int p = smallest(rows);
-        double dropped = worst(run(sum(dropTap(rows, p)), x), ref);
-        double doubled = worst(run(sum(scaleTap(rows, p, 2f)), x), ref);
-        assertTrue(dropped > TOLERANCE, "dropping tap " + p + " gives " + dropped);
-        assertTrue(doubled > TOLERANCE, "doubling tap " + p + " gives " + doubled);
+        for (int p = 0; p < rows.value().length; p++) {
+            double dropped = worst(run(sum(dropTap(rows, p)), x), ref);
+            double doubled = worst(run(sum(scaleTap(rows, p, 2f)), x), ref);
+            assertTrue(dropped > TOLERANCE, "dropping tap " + p + " gives " + dropped);
+            assertTrue(doubled > TOLERANCE, "doubling tap " + p + " gives " + doubled);
+        }
     }
 
     // A 3 by 4 lattice with two orientations: a 3 by 3 neighbourhood kernel, same and cross orientation, cut at
@@ -196,13 +201,14 @@ class RowsFromDescriptionTest {
     }
 
     @Test
-    void latticeKernelWithItsSmallestTapDroppedOrDoubledFails() {
+    void latticeKernelWithAnyTapDroppedOrDoubledFails() {
         var rows = lattice();
         float[] x = sources(N, 23);
         double[] ref = dense(denseOf(rows), N, N, x);
-        int p = smallest(rows);
-        assertTrue(worst(run(sum(dropTap(rows, p)), x), ref) > TOLERANCE, "dropping tap " + p);
-        assertTrue(worst(run(sum(scaleTap(rows, p, 2f)), x), ref) > TOLERANCE, "doubling tap " + p);
+        for (int p = 0; p < rows.value().length; p++) {
+            assertTrue(worst(run(sum(dropTap(rows, p)), x), ref) > TOLERANCE, "dropping tap " + p);
+            assertTrue(worst(run(sum(scaleTap(rows, p, 2f)), x), ref) > TOLERANCE, "doubling tap " + p);
+        }
     }
 
     /** The share claim the tolerance argument rests on: each tap's smallest share of its target's sum. */
@@ -212,10 +218,10 @@ class RowsFromDescriptionTest {
             for (int j = 0; j < rows.rows(); j++) {
                 double rowMax = 0;
                 for (int p = rows.start()[j]; p < rows.start()[j + 1]; p++) {
-                    rowMax += rows.value()[p]; // sources at most 1
+                    rowMax += rows.value()[p] * X_MAX;
                 }
                 for (int p = rows.start()[j]; p < rows.start()[j + 1]; p++) {
-                    double share = rows.value()[p] * 0.25 / rowMax; // sources at least 0.25
+                    double share = rows.value()[p] * X_MIN / rowMax;
                     assertTrue(share >= MIN_SHARE, "target " + j + " tap " + p + " share " + share);
                 }
             }
@@ -341,8 +347,60 @@ class RowsFromDescriptionTest {
         assertTrue(bitDifferences(run(sum(dropTap(rows, p)), x), ref) > 0, "dropping tap " + p + " unseen");
     }
 
+    /**
+     * Every existing caller's rows, bit for bit: the rows the dense path compiled before K50 (the transposed matrix
+     * through {@code Rows(float[], ...)}, which MaskPass still uses) against {@code Rows(fromDense)}, over random
+     * non-square matrices with zeros and -0. The guard for LIST PARSE and KG14, which pin no digest.
+     */
+    @Test
+    void fromDenseCompilesToThePreK50Rows() {
+        var rnd = new java.util.Random(50);
+        for (int trial = 0; trial < 200; trial++) {
+            int nSrc = 1 + rnd.nextInt(9), nDst = 1 + rnd.nextInt(9), batch = 1 + rnd.nextInt(4);
+            float[] w = new float[nSrc * nDst];
+            for (int k = 0; k < w.length; k++) {
+                int pick = rnd.nextInt(4);
+                w[k] = pick == 0 ? 0f : pick == 1 ? -0f : rnd.nextFloat() - .3f;
+            }
+            float[] transposed = new float[nDst * nSrc];
+            for (int i = 0; i < nSrc; i++) {
+                for (int j = 0; j < nDst; j++) {
+                    transposed[j * nSrc + i] = w[i * nDst + j];
+                }
+            }
+            var old = new Rows(transposed, nDst, nSrc, batch);
+            var now = new Rows(SparseRows.fromDense(w, nSrc, nDst), batch);
+            assertArrayEquals(old.start, now.start, "start, trial " + trial);
+            assertArrayEquals(old.index, now.index, "index, trial " + trial);
+            assertEquals(old.value.length, now.value.length);
+            for (int p = 0; p < old.value.length; p++) {
+                assertEquals(Float.floatToRawIntBits(old.value[p]), Float.floatToRawIntBits(now.value[p]), "trial " + trial);
+            }
+        }
+    }
+
+    @Test
+    void perTargetCoefficientScalesEachTarget() {
+        var rows = new SparseRows(3, 3, START, COLUMN, VALUE);
+        float[] coef = {2f, .5f, 3f};
+        float[] x = sources(3, 13);
+        float[] plain = run(sum(rows), x);
+        float[] scaled = run(new WeightedSum(new Linear(1f, Source.cur(0)), rows, coef, 0), x);
+        for (int j = 0; j < 3; j++) {
+            for (int b = 0; b < BATCH; b++) {
+                assertEquals(coef[j] * plain[j * BATCH + b], scaled[j * BATCH + b], 0f, "target " + j);
+            }
+        }
+    }
+
     @Test
     void malformedDescriptionsAreRefused() {
+        // start decreasing, with each row's columns otherwise valid: only the start check sees it
+        assertThrows(IllegalArgumentException.class,
+                     () -> new SparseRows(3, 3, new int[] {0, 2, 1, 3}, new int[] {0, 1, 2}, new float[] {1f, 1f, 1f}));
+        // an explicit zero weight
+        assertThrows(IllegalArgumentException.class,
+                     () -> new SparseRows(3, 3, START, COLUMN, new float[] {.5f, 0f, .125f, 1f, .375f, .75f}));
         // start not from 0
         assertThrows(IllegalArgumentException.class,
                      () -> new SparseRows(3, 3, new int[] {1, 2, 5, 6}, COLUMN, VALUE));
