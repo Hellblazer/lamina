@@ -38,7 +38,10 @@ public enum LaminartStimuli {
         this.fig1 = false;
     }
 
-    public LaminartEquations build(Bin bin, boolean fp32) {
+    /** The lattice and input raster I (rows x cols), scaled by the figure's input strength. */
+    public record Input(int rows, int cols, double[] image) {}
+
+    public Input input() {
         var r = LaminartData.stimulus(raster);
         int rows = r.rows(), cols = r.cols();
         double[] in;
@@ -49,12 +52,15 @@ public enum LaminartStimuli {
                 boolean target = i >= 11 && i <= 14; // the centre bar, raster rows 11-14
                 if (r.v()[i * cols + j] > 0 && (flankers || target)) in[(i + FIG1_PAD) * pc + j + FIG1_PAD] = strength;
             }
-            rows = pr;
-            cols = pc;
-        } else {
-            in = new double[rows * cols];
-            for (int i = 0; i < in.length; i++) in[i] = r.v()[i] > 0 ? strength : 0;
+            return new Input(pr, pc, in);
         }
-        return new LaminartEquations(rows, cols, in, attPeak, ATT_ROW, ATT_COL, bin, fp32);
+        in = new double[rows * cols];
+        for (int i = 0; i < in.length; i++) in[i] = r.v()[i] > 0 ? strength : 0;
+        return new Input(rows, cols, in);
+    }
+
+    public LaminartEquations build(Bin bin, boolean fp32) {
+        var in = input();
+        return new LaminartEquations(in.rows(), in.cols(), in.image(), attPeak, ATT_ROW, ATT_COL, bin, fp32);
     }
 }
