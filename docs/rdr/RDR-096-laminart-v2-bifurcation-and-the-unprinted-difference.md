@@ -222,7 +222,8 @@ negative.
 
 Figures are scored one at a time and never pooled. A figure passes when every shape criterion for it passes and its
 amount criterion passes. The calibration set (every figure RDR-095 read: 1b, 1c, 3e, 4c, 5c) passes when every figure
-in it passes.
+in it that the power control leaves in passes, and cannot pass when fewer than two figures are left (power control,
+below).
 
 Shape criteria, restated from RDR-095's pre-declared gate criteria (`dyad_rdr/095-research-3`: sign and ordering
 before any amount) and made operational. Regions of Figs 4 and 5 are taken from the stimulus rasters, not from any
@@ -265,12 +266,18 @@ Amount criterion:
 - Positive control (plumbing): the scorer, given a known variant's own output as the "paper" (V2 T+ 1.0, with its
   four-reading envelope), passes it on amount; given the printed model's output against that variant, it reports a
   miss (below 80%) on Fig 1b, whose amounts T+ 1.0 moves by about 0.13.
-- Power control: each of the four kernel readings in turn is taken as the "paper", and the printed model's envelope
-  over the other three readings is scored against it, every sample compared as a value sample, with the figure's
-  digitizing sigma. This is a circuit that differs from the printed model only in kernel digitizing. The pass fraction
-  is recorded per figure at Step 0. A calibration figure whose power fraction is below 80% for any left-out reading is
-  underpowered: it is reported, its candidate results are labelled "envelope too narrow", and it is excluded from the
-  calibration conjunction (the set passes when every other figure passes). If Fig 1b is underpowered, the RDR says
+- Power control: eight seeded kernel draws, each digitized kernel entry drawn uniformly inside its 6-bit bin (the
+  bin's edges are the FLOOR and CEILING readings), give circuits that differ from the printed model only in kernel
+  digitizing. Each draw is run on the 11 stimuli at Step 0, and its output at the digitized figure's sample positions
+  is taken as the "paper". It is scored against the printed model's four-reading envelope, widened by the figure's
+  digitizing sigma, on the figure's value samples (floor samples are not used: the floor rule does not read the paper's
+  value). A figure's power is the number of draws that pass at 80%. Leaving one of the four readings out is not used:
+  each sample has exactly two readings outside the other three's range, so the four fractions sum to about 2 and one is
+  always at or below 50%, whatever the circuit does (`096-research-10`). A calibration figure with fewer than 6 of 8
+  draws passing is underpowered: it is reported, its candidate results are labelled "envelope too narrow", and it is
+  excluded from the calibration conjunction. If fewer than two calibration figures are left, the calibration set
+  cannot gate: no candidate passes calibration, the Phase 1b stop is taken, and the result is reported as "envelope
+  too narrow", not as a negative result for the candidates. If Fig 1b is underpowered, the RDR says
   so, because the floors are the problem this RDR is about.
 
 Fitting: a free parameter is fitted on the calibration set only, at the CENTRE kernel reading, by grid search over the
@@ -394,8 +401,9 @@ to reproduce them); build the scorer for the pass rule test first, with its null
 printed model's per-figure fractions. Add V2's T+ scale to `LaminartEquations` as a parameter (today the constant
 `T_PLUS_V2_SCALE`, 0.625), test first, with a test that 0.625 reproduces the printed model exactly; the positive
 control runs it at 1.0 (4 readings x 11 stimuli x 2 starts, 88 runs). The printed model's own runs from rest (44,
-plus 16 for the FIG1_PAD reading's Fig 1 stimuli) give the second starts and the power control, and write layer 6 x
-and layer 4 y per cell for A1a (the gate runs today write the readout, t and the stiffness values only).
+plus 16 for the FIG1_PAD reading's Fig 1 stimuli) give the second starts, and write layer 6 x
+and layer 4 y per cell for A1a (the gate runs today write the readout, t and the stiffness values only). The power
+control's eight seeded within-bin kernel draws run on the 11 stimuli (88 runs).
 
 Then measure A1a on the printed model's runs, and run A1b to A6 as named variants of `LaminartEquations`, test first,
 each with a test that it changes only what it names. A4's three discrete readings and A6's six readings are separate
@@ -420,7 +428,8 @@ the best coarse point. A pair of two fitted members is about 1,600 runs, about 1
 other member's grid. The admitted pairs, their run count and the estimated lab time are reported before they are
 queued; if the estimate exceeds 24 hours of lab-m time, the pairs run only on the owner's go.
 
-Decision after Phase 1b: if no candidate or pair passes the calibration set, the candidate search stops and Phases 3
+Decision after Phase 1b: if no candidate or pair passes the calibration set, or the power control leaves fewer than
+two calibration figures, the candidate search stops and Phases 3
 to 5 do not run. Phase 2's source steps (D) and its reading of Grossberg & Williamson still run, with the owner's approval for the download and the message, to
 look for candidates not on this list; a new candidate enters Phase 1 first. With no new candidate, the RDR closes
 negative for the candidates tried.
@@ -475,8 +484,9 @@ None.
 Each variant: a test that it changes only what it names (the other mutations' outputs unchanged), and a solver test
 for any equation change that drives the production class against the FP64 copy. The scorer: a test per sample class
 and per shape criterion, the null control (each of the printed model's per-figure fractions below 80%), the positive control (a known
-variant scored against its own output passes; the printed model against it misses) and the power control (each
-reading scored against the other three's envelope, fraction recorded). The T+ scale parameter at 0.625 reproduces the
+variant scored against its own output passes; the printed model against it misses) and the power control (eight seeded
+within-bin kernel draws, each scored against the printed model's envelope; the draw count per figure recorded; a
+set with fewer than two figures left cannot pass). The T+ scale parameter at 0.625 reproduces the
 printed model exactly. Each variant: the two-start bistability check, the convergence outcomes (converged, not
 converged at the cap, diverged) and the stiffness check. Held-out files: seal hashes asserted
 before parsing, as in `LaminartGateScore`.
@@ -489,8 +499,8 @@ Diagnostics on the FP64 copy, calibration scored by the pass rule, held out scor
 
 ### Performance Expectations
 
-About 150 FP64 runs at Step 0, 1,144 in Phase 1 and about 1,900 for the single-parameter fits of Phase 1b, about
-3,200 in all; the admitted pairs (at most ten, about 1,600 to 1,800 runs each) are counted and estimated before they run.
+About 240 FP64 runs at Step 0, 1,144 in Phase 1 and about 1,900 for the single-parameter fits of Phase 1b, about
+3,300 in all; the admitted pairs (at most ten, about 1,600 to 1,800 runs each) are counted and estimated before they run.
 The per-run time is measured on the first variant before the rest are queued, and the runs go through lab-remote.
 
 ## Finalization Gate
@@ -506,7 +516,7 @@ values as 0.16 to 0.21, with no cell range (cells 46 to 51 read 0.161 to 0.206);
 
 ### Assumption Verification
 
-Eight research records (`dyad_rdr/096-research-1` to `-8`); records 6 to 8 are pre-edit captures from files and
+Ten research records (`dyad_rdr/096-research-1` to `-10`); records 6 to 10 are pre-edit captures from files and
 code. Two are verified by spike (the runaway mechanism; RDR-095's measured misses, spreads, mirror asymmetry and
 attention result). One is documented from the papers (the layer 6 to 4 balance). Two are assumed: that the Grossberg &
 Williamson m drive and T+ derivation matter here (research 3; Phase 1 candidate A1b tests the m drive, and Phase 2's computed T+, if a formula exists, the T+
@@ -535,7 +545,7 @@ owner's approval.
 
 ### Proportionality
 
-Phase 1 and 1b are about 3,200 FP64 runs plus at most ten admitted pairs, on lab-remote, and end in a stated decision: with
+Phase 1 and 1b are about 3,300 FP64 runs plus at most ten admitted pairs, on lab-remote, and end in a stated decision: with
 no candidate passing calibration the candidate search stops there, and only Phase 2's source steps run, to look for
 new candidates. Phases 3 to 5 run only for candidates that pass. Later vision work is planned on
 LAMINART on the kit, which needs the figures reproduced; no RDR yet names that dependent.
@@ -595,3 +605,7 @@ LAMINART on the kit, which needs the figures reproduced; no RDR yet names that d
   underpowered figure from the calibration conjunction; positive-control miss on Fig 1b; pair ranking defined, A2-first
   removed; computed T+ read and run in Phase 2; Phase 2 builds different-equation models; fits exclude non-converged
   points; A1a writes x and y; counts and wording corrected.
+- 2026-12-07: Gate round 3 — BLOCKED (1 Critical, 1 Significant, 1 ship-blocker(s)); blob `1211fa9b4c27`; critique `dyad_rdr/096-gate-critique-2026-12-07-r3`.
+- 2026-12-07: Round 3 ship-blocker fixed (pre-edit capture `dyad_rdr/096-research-10`): the power control uses eight
+  seeded within-bin kernel draws scored on value samples in place of leaving one reading out, which fails every figure
+  by arithmetic; a calibration set with fewer than two figures left cannot pass, and the Phase 1b stop is then taken.
