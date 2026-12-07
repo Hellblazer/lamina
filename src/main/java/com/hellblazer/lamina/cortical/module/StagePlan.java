@@ -81,33 +81,33 @@ final class StagePlan {
             for (int k = 0; k < eq.length; k++) {
                 int w = eq[k].cells() * batch;
                 List<Access> reads = new ArrayList<>();
-                for (Term t : eq[k].terms()) reads(t, a, w, reads);
+                for (Term t : eq[k].terms()) reads(t, a, w, batch, reads);
                 nodes.add(new Node(a, k, eq[k], reads, new Access(a, STATE, eq[k].offset(), eq[k].offset() + w)));
             }
             Total[] totals = areas[a].totalDefs();
             for (int i = 0; i < totals.length; i++) {
                 List<Access> reads = new ArrayList<>();
-                for (Term t : totals[i].terms()) reads(t, a, totals[i].cells() * batch, reads);
+                for (Term t : totals[i].terms()) reads(t, a, totals[i].cells() * batch, batch, reads);
                 reductions.add(new Reduction(a, TOTAL, i, reads,
                                              new Access(a, SCRATCH, totals[i].out(), totals[i].out() + batch)));
             }
             WeightedSum[] sums = areas[a].sumDefs();
             for (int i = 0; i < sums.length; i++) {
                 List<Access> reads = new ArrayList<>();
-                reads(sums[i].term(), a, sums[i].nSrc() * batch, reads);
+                reads(sums[i].term(), a, sums[i].nSrc() * batch, batch, reads);
                 reductions.add(new Reduction(a, SUM, i, reads,
                                              new Access(a, SCRATCH, sums[i].out(), sums[i].out() + sums[i].nDst() * batch)));
             }
             Masking[] maskings = areas[a].maskingDefs();
             for (int i = 0; i < maskings.length; i++) {
                 List<Access> reads = new ArrayList<>();
-                int n, items, out;
+                int n, out;
                 Term term;
                 switch (maskings[i]) {
-                    case DenseMasking d -> { term = d.term(); n = d.n(); items = d.n(); out = d.out(); }
-                    case FactoredMasking f -> { term = f.term(); n = f.n(); items = f.items(); out = f.out(); }
+                    case DenseMasking d -> { term = d.term(); n = d.n(); out = d.out(); }
+                    case FactoredMasking f -> { term = f.term(); n = f.n(); out = f.out(); }
                 }
-                reads(term, a, Math.max(n, items) * batch, reads);
+                reads(term, a, n * batch, batch, reads); // both passes read n cells of the source
                 reductions.add(new Reduction(a, MASKING, i, reads, new Access(a, SCRATCH, out, out + n * batch)));
             }
         }
@@ -193,8 +193,11 @@ final class StagePlan {
         return false;
     }
 
-    /** The intervals a term reads, for a consumer of {@code width} slab values; the external input is not a slab. */
-    private static void reads(Term t, int area, int width, List<Access> out) {
+    /**
+     * The intervals a term reads, for a consumer of {@code width} slab values; GatedHill's enable is one value per
+     * member ({@code batch} wide); the external input is not a slab.
+     */
+    private static void reads(Term t, int area, int width, int batch, List<Access> out) {
         switch (t) {
             case Linear l -> add(l.source(), area, width, out);
             case Rectified r -> add(r.source(), area, width, out);
@@ -204,7 +207,7 @@ final class StagePlan {
             case GatedHill g -> {
                 add(g.source(), area, width, out);
                 add(Source.cur(g.gate()), area, width, out);
-                add(g.enable(), area, width, out);
+                add(g.enable(), area, batch, out);
             }
             case HillOfGated g -> { add(g.source(), area, width, out); add(Source.cur(g.gate()), area, width, out); }
             case HillTimesGate g -> { add(g.source(), area, width, out); add(Source.cur(g.gate()), area, width, out); }
