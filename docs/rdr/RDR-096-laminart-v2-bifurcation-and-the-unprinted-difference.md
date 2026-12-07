@@ -502,3 +502,4 @@ LAMINART on the kit, which needs the figures reproduced; no RDR yet names that d
   null control measured, positive control added; gap measures and pair rule defined; A4 time grid, T+ grid step 0.025;
   A5 direction corrected; A6 adds FIG1_PAD; A7 split into A7W, A7H, A7V and moved to Phase 1b; a V1-only column; Terms
   corrected against the code.
+- 2026-12-07: Gate round 2 — PASSED (0 Critical, 8 Significant, 0 ship-blocker(s)); blob `ed9f88fd4101`; critique `dyad_rdr/096-gate-critique-2026-12-07-r2`.
