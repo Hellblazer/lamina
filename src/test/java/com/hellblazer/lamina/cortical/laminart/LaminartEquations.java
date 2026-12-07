@@ -1,0 +1,358 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+package com.hellblazer.lamina.cortical.laminart;
+
+import com.hellblazer.lamina.cortical.laminart.LaminartData.Bin;
+import com.hellblazer.lamina.cortical.laminart.LaminartData.Kernel;
+
+/**
+ * Double-precision copy of LAMINART, Raizada & Grossberg (Visual Cognition 2001, CAS/CNS TR-2000-008), eqs 1-23
+ * (printed pp. 20-25), V1 and V2, written from the page images. Test-side only, no production import: the RDR-095
+ * Phase 0 Step 3 instrument for the stiffness measure and the FP32 bound (T2 dyad_rdr/095-phase0).
+ *
+ * <p>Every ODE is printed as (1/delta) dx/dt = rate, so dx/dt = delta * rate. Integrated: the LGN v (eqs 4-5), the
+ * layer 4 interneurons m (eq 19), the layer 2/3 pyramids z (eq 20) and interneurons s (eq 21). Solved at equilibrium:
+ * layer 6 x (eq 15) and the layer 4 pyramids y (eq 18), in V2 by eqs 22-23 ("solved at equilibrium" as V1, p. 25).
+ * Step order K57: reductions from t, explicit Euler for v, m, z, s, then S and C from v(t+dt), then x_V2, x_V1, y_V2,
+ * y_V1 at equilibrium from the new values.
+ *
+ * <p>Readings (class I unless marked): eq 3 with (q - j)^2; eq 7 with x_pqk; eq 10's (i, j) is (column, row), so
+ * k = 1 (theta 0) is vertical; eq 21 sums over r (class T); bin 0 of every kernel is 0; the unshown horizontal W
+ * kernels are the vertical ones rotated; cross-orientation bipole kernels are 0; Gaussians are summed over the
+ * lattice only. Orientation index 0 is the paper's k = 1 (vertical), 1 is k = 2 (horizontal).
+ *
+ * <p>{@code fp32} rounds every assignment and every accumulation step to float: the FP32 twin of the same code.
+ */
+public final class LaminartEquations {
+
+    static final int K = 2;
+
+    // eqs 1-3, p. 20
+    static final double SIGMA1 = 1;
+    // eqs 4-7, p. 21
+    static final double DELTA_V = 1.25, C1 = 1.5, C2 = .075;
+    // eqs 8-12, p. 22
+    static final double SIGMA2 = .5, GAMMA = 10;
+    // eqs 13-15, pp. 22-23
+    static final double ALPHA = .5, PHI = 2, THETA_F = .2, V21 = 1;
+    // eqs 16-19, pp. 23-24
+    static final double MU = 2, NU = 1.1, NEXP = 6, ETA_PLUS = 2.1, ETA_MINUS = 1.5, DELTA_M = .01875;
+    // eqs 20-21, p. 25
+    static final double DELTA_Z = .0125, DELTA_S = 2.5, LAMBDA = 1.5, PSI = .5, A_EXCIT = 3, A_INHIB = .5;
+    // eqs 22-23, p. 25
+    static final double V12_6 = 1, V12_4 = 5;
+    // T, p. 26: T[r][k], r the source orientation, k the target
+    static final double[][] T_PLUS = {{.9032, .1282}, {.1384, .8443}};
+    static final double[][] T_MINUS = {{.2719, .0388}, {.0428, .2506}};
+    static final double T_PLUS_V2_SCALE = .625; // p. 26
+
+    /** Populations whose rates are measured. */
+    public enum Pop { V, M, Z, S }
+
+    private record Tap(int da, int db, double w) {}
+
+    final boolean fp32;
+    final int rows, cols, n;
+    final Area v1, v2;
+    // retina and LGN (V1 only)
+    final double[] uPlus, uMinus, vPlus, vMinus, vPlusN, vMinusN, cellA, cellB;
+    final double[] att;
+    private final Tap[] g1;
+    private final Tap[][] doogPos, doogNeg;
+
+    // measurements
+    public final double[] maxLambdaDt = new double[4], maxRateDt = new double[4];
+    public double maxDxDt;
+    public double t;
+
+    final class Area {
+        final boolean isV1;
+        final double[] m, z, s, x, y, c, mN, zN, sN;
+        final double[] wMinusM, wPlusM, hF, tpS, tmS;
+        final Tap[][][] wPlus, wMinus; // [r][k]
+        final Tap[][] h; // [k], same-orientation only
+        final double[][] tPlus;
+
+        Area(boolean isV1, Bin bin) {
+            this.isV1 = isV1;
+            int nk = n * K;
+            m = new double[nk]; z = new double[nk]; s = new double[nk]; x = new double[nk]; y = new double[nk];
+            c = new double[nk]; mN = new double[nk]; zN = new double[nk]; sN = new double[nk];
+            wMinusM = new double[nk]; wPlusM = new double[nk]; hF = new double[nk]; tpS = new double[nk]; tmS = new double[nk];
+            wPlus = wSet("w-plus", bin);
+            wMinus = wSet("w-minus", bin);
+            h = new Tap[][] {taps(LaminartData.kernel(isV1 ? "h-v1-r1-k1" : "h-v2-r1-k1", bin)),
+                             taps(LaminartData.kernel(isV1 ? "h-v1-r2-k2" : "h-v2-r2-k2", bin))};
+            double sc = isV1 ? 1 : T_PLUS_V2_SCALE;
+            tPlus = new double[K][K];
+            for (int r = 0; r < K; r++) for (int k = 0; k < K; k++) tPlus[r][k] = sc * T_PLUS[r][k];
+        }
+
+        private Tap[][][] wSet(String base, Bin bin) {
+            Kernel r1k1 = LaminartData.kernel(base + "-r1-k1", bin), r2k1 = LaminartData.kernel(base + "-r2-k1", bin);
+            var out = new Tap[K][K][];
+            out[0][0] = taps(r1k1);
+            out[1][0] = taps(r2k1);
+            out[1][1] = taps(r1k1.rot90());
+            out[0][1] = taps(r2k1.rot90());
+            return out;
+        }
+    }
+
+    /**
+     * @param input  the raster I (rows x cols), already scaled by the figure's input strength
+     * @param attPeak attention peak (0 for none); centred at (attRow, attCol), sd 1.5 (pp. 25-26)
+     */
+    public LaminartEquations(int rows, int cols, double[] input, double attPeak, double attRow, double attCol, Bin bin, boolean fp32) {
+        this.fp32 = fp32;
+        this.rows = rows;
+        this.cols = cols;
+        n = rows * cols;
+        g1 = gaussian(SIGMA1, 4);
+        // eq 10: D^(k) for k = 1..2K, theta = pi (k - 1) / K, delta = sigma2 / 2; (i, j) = (col, row)
+        doogPos = new Tap[2 * K][];
+        doogNeg = new Tap[2 * K][];
+        for (int k = 0; k < 2 * K; k++) {
+            double th = Math.PI * k / K;
+            doogPos[k] = doog(th, +1);
+            doogNeg[k] = doog(th, -1);
+        }
+        // eqs 1-2: retina at equilibrium, computed once per stimulus
+        uPlus = new double[n];
+        uMinus = new double[n];
+        var blur = new double[n];
+        conv(input, 0, g1, blur, 0, false);
+        for (int i = 0; i < n; i++) {
+            uPlus[i] = r(input[i] - blur[i]);
+            uMinus[i] = r(-input[i] + blur[i]);
+        }
+        vPlus = new double[n]; vMinus = new double[n]; vPlusN = new double[n]; vMinusN = new double[n];
+        cellA = new double[n]; cellB = new double[n];
+        att = new double[n];
+        if (attPeak != 0) {
+            for (int i = 0; i < rows; i++) for (int j = 0; j < cols; j++) {
+                double d2 = (i - attRow) * (i - attRow) + (j - attCol) * (j - attCol);
+                att[i * cols + j] = r(attPeak * Math.exp(-d2 / (2 * 1.5 * 1.5)));
+            }
+        }
+        v1 = new Area(true, bin);
+        v2 = new Area(false, bin);
+        simpleCells(); // C from v(0) = 0
+        equilibria();
+    }
+
+    double r(double v) { return fp32 ? (double) (float) v : v; }
+
+    static double pos(double v) { return v > 0 ? v : 0; }
+
+    /** eq 13: F(z, Gamma) = max(z - Gamma, 0). */
+    static double bigF(double z) { return pos(z - THETA_F); }
+
+    /** eq 16: f(w) = mu w^n / (nu^n + w^n). */
+    double f(double w) {
+        double wn = r(Math.pow(w, NEXP));
+        return r(MU * wn / r(Math.pow(NU, NEXP) + wn));
+    }
+
+    private Tap[] gaussian(double sigma, int radius) {
+        var out = new java.util.ArrayList<Tap>();
+        for (int a = -radius; a <= radius; a++) for (int b = -radius; b <= radius; b++) {
+            out.add(new Tap(a, b, r(Math.exp(-(a * a + b * b) / (2 * sigma * sigma)) / (2 * Math.PI * sigma * sigma))));
+        }
+        return out.toArray(Tap[]::new);
+    }
+
+    /** [sign * D^(k)]+ taps; da is the row offset (y), db the column offset (x). */
+    private Tap[] doog(double th, int sign) {
+        double dl = SIGMA2 / 2, s2 = SIGMA2 * SIGMA2, norm = 1 / (2 * Math.PI * s2);
+        var out = new java.util.ArrayList<Tap>();
+        int rad = 3;
+        for (int a = -rad; a <= rad; a++) for (int b = -rad; b <= rad; b++) {
+            double dx = b, dy = a; // source minus target, x = column, y = row
+            double g1v = norm * Math.exp(-((dx + dl * Math.cos(th)) * (dx + dl * Math.cos(th)) + (dy + dl * Math.sin(th)) * (dy + dl * Math.sin(th))) / (2 * s2));
+            double g2v = norm * Math.exp(-((dx - dl * Math.cos(th)) * (dx - dl * Math.cos(th)) + (dy - dl * Math.sin(th)) * (dy - dl * Math.sin(th))) / (2 * s2));
+            double d = sign * (g1v - g2v);
+            if (d > 0) out.add(new Tap(a, b, r(d)));
+        }
+        return out.toArray(Tap[]::new);
+    }
+
+    private Tap[] taps(Kernel k) {
+        int c = k.n() / 2;
+        var out = new java.util.ArrayList<Tap>();
+        for (int a = 0; a < k.n(); a++) for (int b = 0; b < k.n(); b++) {
+            double w = k.at(a, b);
+            if (w != 0) out.add(new Tap(a - c, b - c, r(w)));
+        }
+        return out.toArray(Tap[]::new);
+    }
+
+    /** dst[off..] (+)= sum over taps of w * src[source cell], zero outside the lattice. */
+    private void conv(double[] src, int srcOff, Tap[] taps, double[] dst, int dstOff, boolean accumulate) {
+        for (int i = 0; i < rows; i++) for (int j = 0; j < cols; j++) {
+            double acc = accumulate ? dst[dstOff + i * cols + j] : 0;
+            for (var t : taps) {
+                int p = i + t.da, q = j + t.db;
+                if (p < 0 || p >= rows || q < 0 || q >= cols) continue;
+                acc = r(acc + r(t.w * src[srcOff + p * cols + q]));
+            }
+            dst[dstOff + i * cols + j] = acc;
+        }
+    }
+
+    /** One K57 step. */
+    public void step(double dt) {
+        maxDxDt = 0;
+        // stage 1: reductions from the state at t
+        var xSum = new double[n];
+        for (int i = 0; i < n; i++) xSum[i] = r(v1.x[i] + v1.x[n + i]);
+        for (int i = 0; i < n; i++) cellA[i] = r(C1 * xSum[i]); // eq 6
+        conv(xSum, 0, g1, cellB, 0, false); // eq 7, x_pqk
+        for (int i = 0; i < n; i++) cellB[i] = r(C2 * cellB[i]);
+        reductions(v1);
+        reductions(v2);
+        // stage 2: Euler from t
+        for (int i = 0; i < n; i++) { // eqs 4-5
+            vPlusN[i] = lgn(vPlus[i], uPlus[i], cellA[i], cellB[i], dt);
+            vMinusN[i] = lgn(vMinus[i], uMinus[i], cellA[i], cellB[i], dt);
+        }
+        integrate(v1, dt);
+        integrate(v2, dt);
+        System.arraycopy(vPlusN, 0, vPlus, 0, n);
+        System.arraycopy(vMinusN, 0, vMinus, 0, n);
+        for (var a : new Area[] {v1, v2}) {
+            System.arraycopy(a.mN, 0, a.m, 0, a.m.length);
+            System.arraycopy(a.zN, 0, a.z, 0, a.z.length);
+            System.arraycopy(a.sN, 0, a.s, 0, a.s.length);
+        }
+        // stages 3-5: S and C from v(t+dt), then the equilibria from the new values
+        simpleCells();
+        equilibria();
+        t += dt;
+    }
+
+    private double lgn(double v, double u, double a, double b, double dt) {
+        double p = r(pos(u) * r(1 + a));
+        double rate = r(r(-v + r((1 - v) * p)) - r((1 + v) * b));
+        record(Pop.V, DELTA_V * (1 + p + b), rate * DELTA_V, dt);
+        return r(v + r(dt * r(DELTA_V * rate)));
+    }
+
+    private void reductions(Area a) {
+        var fz = new double[n * K];
+        for (int i = 0; i < n * K; i++) fz[i] = r(bigF(a.z[i]));
+        for (int k = 0; k < K; k++) {
+            int o = k * n;
+            java.util.Arrays.fill(a.wMinusM, o, o + n, 0);
+            for (int rr = 0; rr < K; rr++) conv(a.m, rr * n, a.wMinus[rr][k], a.wMinusM, o, true);
+            conv(fz, o, a.h[k], a.hF, o, false);
+            for (int i = 0; i < n; i++) {
+                double tp = 0, tm = 0;
+                for (int rr = 0; rr < K; rr++) {
+                    tp = r(tp + r(a.tPlus[rr][k] * a.s[rr * n + i]));
+                    tm = r(tm + r(T_MINUS[rr][k] * a.s[rr * n + i]));
+                }
+                a.tpS[o + i] = tp;
+                a.tmS[o + i] = tm;
+            }
+        }
+    }
+
+    private void integrate(Area a, double dt) {
+        for (int k = 0; k < K; k++) for (int i = 0; i < n; i++) {
+            int c = k * n + i;
+            // eq 19 (additive): -m + eta- x - m f(sum W- m)
+            double fm = f(a.wMinusM[c]);
+            double rm = r(r(-a.m[c] + r(ETA_MINUS * a.x[c])) - r(a.m[c] * fm));
+            record(Pop.M, DELTA_M * (1 + fm), rm * DELTA_M, dt);
+            a.mN[c] = r(a.m[c] + r(dt * r(DELTA_M * rm)));
+            // eq 20: -z + (1 - z)(lambda [y]+ + sum H F(z) + a_excit att) - (z + psi) sum_r T+ s
+            double p = r(r(r(LAMBDA * pos(a.y[c])) + a.hF[c]) + r(A_EXCIT * att[i]));
+            double rz = r(r(-a.z[c] + r((1 - a.z[c]) * p)) - r((a.z[c] + PSI) * a.tpS[c]));
+            record(Pop.Z, DELTA_Z * (1 + p + a.tpS[c]), rz * DELTA_Z, dt);
+            a.zN[c] = r(a.z[c] + r(dt * r(DELTA_Z * rz)));
+            // eq 21 (additive, sum over r class T): -s + sum H F(z) + a_inhib att - s sum_r T- s
+            double rs = r(r(r(-a.s[c] + a.hF[c]) + r(A_INHIB * att[i])) - r(a.s[c] * a.tmS[c]));
+            record(Pop.S, DELTA_S * (1 + a.tmS[c]), rs * DELTA_S, dt);
+            a.sN[c] = r(a.s[c] + r(dt * r(DELTA_S * rs)));
+        }
+    }
+
+    private Pop worstPop;
+    private double worstVal;
+
+    /** The population and |dx/dt| of the largest rate in the last step. */
+    public String worst() { return worstPop + " " + worstVal; }
+
+    private void record(Pop p, double lambda, double dxdt, double dt) {
+        int o = p.ordinal();
+        if (Math.abs(dxdt) >= maxDxDt) { worstPop = p; worstVal = dxdt; }
+        maxLambdaDt[o] = Math.max(maxLambdaDt[o], lambda * dt);
+        maxRateDt[o] = Math.max(maxRateDt[o], Math.abs(dxdt * dt));
+        if (Double.isNaN(dxdt) || Double.isNaN(maxDxDt)) maxDxDt = Double.NaN;
+        else maxDxDt = Math.max(maxDxDt, Math.abs(dxdt));
+    }
+
+    /** Eqs 8-12 from the current v, into V1's C. */
+    private void simpleCells() {
+        var on = new double[n];
+        var off = new double[n];
+        for (int i = 0; i < n; i++) {
+            on[i] = r(pos(vPlus[i]) - pos(vMinus[i])); // ([v+]+ - [v-]+), eq 8
+            off[i] = r(-on[i]); // ([v-]+ - [v+]+), eq 9
+        }
+        var rr = new double[n];
+        var ll = new double[n];
+        var sk = new double[2 * K][n];
+        for (int k = 0; k < 2 * K; k++) {
+            conv(on, 0, doogPos[k], rr, 0, false); // eq 8, [D]+
+            conv(off, 0, doogNeg[k], ll, 0, false); // eq 9, [-D]+
+            for (int i = 0; i < n; i++) sk[k][i] = r(GAMMA * pos(r(r(rr[i] + ll[i]) - Math.abs(r(rr[i] - ll[i]))))); // eq 11
+        }
+        for (int k = 0; k < K; k++) for (int i = 0; i < n; i++) v1.c[k * n + i] = r(sk[k][i] + sk[k + K][i]); // eq 12
+    }
+
+    /** K55 stage: x_V2, x_V1, y_V2, y_V1 at equilibrium, from the current m, z and C. */
+    private void equilibria() {
+        for (var a : new Area[] {v1, v2}) {
+            for (int k = 0; k < K; k++) {
+                int o = k * n;
+                java.util.Arrays.fill(a.wPlusM, o, o + n, 0);
+                for (int rr = 0; rr < K; rr++) conv(a.m, rr * n, a.wPlus[rr][k], a.wPlusM, o, true);
+            }
+        }
+        for (int c = 0; c < n * K; c++) { // eq 22 at equilibrium
+            int i = c % n;
+            double p = r(r(r(V12_6 * bigF(v1.z[c])) + r(PHI * bigF(v2.z[c]))) + att[i]);
+            v2.x[c] = r(p / r(1 + p));
+        }
+        for (int c = 0; c < n * K; c++) { // eq 15
+            int i = c % n;
+            double p = r(r(r(r(ALPHA * v1.c[c]) + r(PHI * bigF(v1.z[c]))) + r(V21 * v2.x[c])) + att[i]);
+            v1.x[c] = r(p / r(1 + p));
+        }
+        for (int c = 0; c < n * K; c++) { // eq 23 at equilibrium
+            double p = r(r(V12_4 * bigF(v1.z[c])) + r(ETA_PLUS * v2.x[c]));
+            double q = f(v2.wPlusM[c]);
+            v2.y[c] = r(r(p - q) / r(r(1 + p) + q));
+        }
+        for (int c = 0; c < n * K; c++) { // eq 18
+            double p = r(v1.c[c] + r(ETA_PLUS * v1.x[c]));
+            double q = f(v1.wPlusM[c]);
+            v1.y[c] = r(r(p - q) / r(r(1 + p) + q));
+        }
+    }
+
+    /** Every state value of both areas and the LGN, for comparisons. */
+    public double[] state() {
+        int nk = n * K;
+        var out = new double[2 * n + 2 * 7 * nk];
+        System.arraycopy(vPlus, 0, out, 0, n);
+        System.arraycopy(vMinus, 0, out, n, n);
+        int o = 2 * n;
+        for (var a : new Area[] {v1, v2}) for (var arr : new double[][] {a.m, a.z, a.s, a.x, a.y, a.c, a.hF}) {
+            System.arraycopy(arr, 0, out, o, nk);
+            o += nk;
+        }
+        return out;
+    }
+}
