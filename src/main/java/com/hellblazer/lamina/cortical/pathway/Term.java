@@ -7,7 +7,9 @@ package com.hellblazer.lamina.cortical.pathway;
  * terms of each kind into primitive arrays, one inner loop per kind; nothing is dispatched per cell.
  *
  * <p>Every kind reads {@link #source()} at the target cell's index. A gate is the offset of the habituative
- * transmitter Z in the reading module's own slab, indexed like the source.
+ * transmitter Z in the reading module's own slab, indexed like the source. Some kinds read more than the source:
+ * the gated kinds read their gate, {@link GatedHill} its enable, {@link Product} its factor. A walker of the term
+ * graph must read those too, as the staged step's plan does ({@code module.StagePlan}).
  */
 public sealed interface Term permits Linear, Gated, Rectified, Hill, GatedHill, HillOfGated, HillTimesGate,
                                 Product {

@@ -17,7 +17,8 @@ import com.hellblazer.lamina.cortical.pathway.WeightedSum;
  *
  * <p>Retina (eqs 1-3): u+ = I - G*I and u- = G*I - I, at equilibrium, from the image only, so computed once per
  * stimulus outside the loop; stored rectified, [u]+, because eq 4 reads only [u]+. G is eq 3's Gaussian, sigma1 = 1,
- * read with (q - j)^2 (class I), cut at radius 4, the same rows the LGN feedback B reads (eq 7).
+ * read with (q - j)^2 (class I), cut at radius 4: the same kernel function and radius the LGN feedback B (eq 7)
+ * reads, built as separate rows (plane to plane here, oriented to plane there, scaled by C2).
  *
  * <p>LGN (eqs 4-7): an integrated shunting population, {@code (1/delta_v) dv/dt = -v + (1 - v)[u]+(1 + A) - (1 + v) B},
  * decay 1, ceiling 1, floor 1, time scale 1/delta_v = 0.8. P = [u]+ + [u]+ A ({@link Linear} and {@link Product}),
@@ -36,9 +37,12 @@ public final class LaminartFrontEnd {
     static final double SIGMA1 = 1;
     static final int G_RADIUS = 4; // engineering: Gaussian cut at 4 sigma1, the FP64 copy's cut
     // eqs 4-7, p. 21
-    static final double DELTA_V = 1.25, C1 = 1.5, C2 = .075; // eq 4 p. 21
+    static final double DELTA_V = 1.25; // eq 4 p. 21
+    static final double C1 = 1.5; // eq 6 p. 21 (page inferred: eq 4's page; not read on the image)
+    static final double C2 = .075; // eq 7 p. 21 (page inferred: eq 4's page; not read on the image)
     // eqs 8-12, p. 22
-    static final double SIGMA2 = .5, GAMMA = 10; // eq 10 p. 22
+    static final double SIGMA2 = .5; // eq 10 p. 22
+    static final double GAMMA = 10; // eq 11 p. 22 (page inferred: eq 10's page; not read on the image)
     static final int D_RADIUS = 3; // engineering: the FP64 copy's cut (LaminartEquations.doog)
 
     private final LaminartLattice lattice;

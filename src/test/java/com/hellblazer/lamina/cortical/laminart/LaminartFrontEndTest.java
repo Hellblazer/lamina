@@ -62,8 +62,8 @@ class LaminartFrontEndTest {
         var eq = new LaminartEquations(ROWS, COLS, image(), .8, 2, 3, Bin.CENTRE, false);
         var r = new Random(56);
         for (int i = 0; i < N; i++) {
-            eq.vPlus[i] = .5 * r.nextDouble();
-            eq.vMinus[i] = .5 * r.nextDouble();
+            eq.vPlus[i] = .7 * r.nextDouble() - .2; // across 0, so eq 8's rectifiers act
+            eq.vMinus[i] = .7 * r.nextDouble() - .2;
         }
         for (int c = 0; c < NK; c++) eq.v1.x[c] = .8 * r.nextDouble();
         return eq;
@@ -316,14 +316,33 @@ class LaminartFrontEndTest {
     @Test
     void productTermIsTheCellwiseProduct() {
         float[][] t = new float[Source.TABLE_SIZE][];
-        t[Source.INPUT] = new float[] {.5f, 2f, 3f, .25f};
-        t[Source.CUR] = new float[2];
-        var set = new com.hellblazer.lamina.cortical.pathway.TermSet(2, new Product(3f, input(0), input(2)));
+        t[Source.INPUT] = new float[] {.5f, 2f};
+        t[Source.CUR] = new float[] {3f, .25f, .7f, .9f};
+        // source and factor in different buffers, so a fill or eval that reads the factor from the source's buffer fails
+        var product = new Product(3f, input(0), Source.cur(0));
+        var set = new com.hellblazer.lamina.cortical.pathway.TermSet(2, product);
         assertEquals(.5f * 3f * 3f, set.eval(t, 0, 0, 0), 0f);
         assertEquals(2f * .25f * 3f, set.eval(t, 1, 1, 0), 0f);
         float[] out = new float[2];
         set.fill(t, out, 1);
         assertEquals(.5f * 3f * 3f, out[0], 0f);
         assertEquals(2f * .25f * 3f, out[1], 0f);
+
+        // mixed with other kinds: distinct value slots, each holding its own term's value after eval
+        var linear = new Linear(2f, input(0));
+        var gated = new com.hellblazer.lamina.cortical.pathway.Gated(1.5f, input(0), 2);
+        var mixed = new com.hellblazer.lamina.cortical.pathway.TermSet(2, linear, product, gated);
+        int sl = mixed.slotOf(linear), sp = mixed.slotOf(product), sg = mixed.slotOf(gated);
+        assertTrue(sl >= 0 && sp >= 0 && sg >= 0 && sl != sp && sp != sg && sl != sg, sl + " " + sp + " " + sg);
+        float sum = mixed.eval(t, 1, 1, 0);
+        float[] v = mixed.values();
+        assertEquals(2f * 2f, v[sl], 0f);
+        assertEquals(2f * .25f * 3f, v[sp], 0f);
+        assertEquals(1.5f * 2f * .9f, v[sg], 1e-7f);
+        assertEquals(v[sl] + v[sp] + v[sg], sum, 1e-6f);
+        float[] mixedOut = new float[2];
+        mixed.fill(t, mixedOut, 1);
+        assertEquals(2f * .5f + .5f * 3f * 3f + 1.5f * .5f * .7f, mixedOut[0], 1e-6f);
+        assertEquals(sum, mixedOut[1], 1e-6f);
     }
 }
