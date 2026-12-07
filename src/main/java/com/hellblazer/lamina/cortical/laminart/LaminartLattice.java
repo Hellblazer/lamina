@@ -17,6 +17,12 @@ public record LaminartLattice(int rows, int cols, int orientations) {
         double at(int dr, int dc);
     }
 
+    /** A kernel weight from source orientation r to target orientation k at source minus target offset (dr, dc). */
+    @FunctionalInterface
+    public interface OrientedWeight {
+        double at(int r, int k, int dr, int dc);
+    }
+
     public LaminartLattice {
         if (rows < 1 || cols < 1 || orientations < 1) {
             throw new IllegalArgumentException("lattice " + rows + " x " + cols + " x " + orientations);
@@ -65,6 +71,40 @@ public record LaminartLattice(int rows, int cols, int orientations) {
      */
     public com.hellblazer.lamina.cortical.pathway.SparseRows planeFromOriented(int radius, Weight w) {
         return rows(radius, w, orientations);
+    }
+
+    /**
+     * Oriented to oriented rows: target cell (k, row, column) reads every orientation r's cells within {@code radius},
+     * clipped at the border, in source-index order (orientation, row, column), weight {@code w(r, k, dr, dc)} rounded
+     * to float; zero weights are skipped. W+, W- (eqs 17-19), H (eq 20) and T (eqs 20-21, radius 0).
+     */
+    public com.hellblazer.lamina.cortical.pathway.SparseRows orientedRows(int radius, OrientedWeight w) {
+        int n = planeCells(), all = cells();
+        int[] start = new int[all + 1];
+        var col = new java.util.ArrayList<Integer>();
+        var val = new java.util.ArrayList<Float>();
+        for (int j = 0; j < all; j++) {
+            int k = j / n, r = (j % n) / cols, c = j % cols;
+            for (int src = 0; src < orientations; src++) {
+                for (int p = Math.max(0, r - radius); p <= Math.min(rows - 1, r + radius); p++) {
+                    for (int q = Math.max(0, c - radius); q <= Math.min(cols - 1, c + radius); q++) {
+                        float v = (float) w.at(src, k, p - r, q - c);
+                        if (v != 0f) {
+                            col.add(src * n + p * cols + q);
+                            val.add(v);
+                        }
+                    }
+                }
+            }
+            start[j + 1] = col.size();
+        }
+        float[] value = new float[val.size()];
+        for (int t = 0; t < value.length; t++) {
+            value[t] = val.get(t);
+        }
+        return new com.hellblazer.lamina.cortical.pathway.SparseRows(all, all, start,
+                                                                     col.stream().mapToInt(Integer::intValue).toArray(),
+                                                                     value);
     }
 
     private com.hellblazer.lamina.cortical.pathway.SparseRows rows(int radius, Weight w, int planes) {

@@ -51,6 +51,8 @@ public final class LaminartEquations {
     private record Tap(int da, int db, double w) {}
 
     final boolean fp32;
+    /** False for V1 alone (Phase 2): V2 is never stepped, so x_V2 stays 0 and eq 14's V21 term vanishes. */
+    final boolean withV2;
     final int rows, cols, n;
     final Area v1, v2;
     // retina and LGN (V1 only)
@@ -103,7 +105,14 @@ public final class LaminartEquations {
      * @param attPeak attention peak (0 for none); centred at (attRow, attCol), sd 1.5 (pp. 25-26)
      */
     public LaminartEquations(int rows, int cols, double[] input, double attPeak, double attRow, double attCol, Bin bin, boolean fp32) {
+        this(rows, cols, input, attPeak, attRow, attCol, bin, fp32, true);
+    }
+
+    /** @param withV2 false for V1 alone: V2's state stays 0 */
+    public LaminartEquations(int rows, int cols, double[] input, double attPeak, double attRow, double attCol, Bin bin,
+                             boolean fp32, boolean withV2) {
         this.fp32 = fp32;
+        this.withV2 = withV2;
         this.rows = rows;
         this.cols = cols;
         n = rows * cols;
@@ -209,17 +218,17 @@ public final class LaminartEquations {
         conv(xSum, 0, g1, cellB, 0, false); // eq 7, x_pqk
         for (int i = 0; i < n; i++) cellB[i] = r(C2 * cellB[i]);
         reductions(v1);
-        reductions(v2);
+        if (withV2) reductions(v2);
         // stage 2: Euler from t
         for (int i = 0; i < n; i++) { // eqs 4-5
             vPlusN[i] = lgn(vPlus[i], uPlus[i], cellA[i], cellB[i], dt);
             vMinusN[i] = lgn(vMinus[i], uMinus[i], cellA[i], cellB[i], dt);
         }
         integrate(v1, dt);
-        integrate(v2, dt);
+        if (withV2) integrate(v2, dt);
         System.arraycopy(vPlusN, 0, vPlus, 0, n);
         System.arraycopy(vMinusN, 0, vMinus, 0, n);
-        for (var a : new Area[] {v1, v2}) {
+        for (var a : withV2 ? new Area[] {v1, v2} : new Area[] {v1}) {
             System.arraycopy(a.mN, 0, a.m, 0, a.m.length);
             System.arraycopy(a.zN, 0, a.z, 0, a.z.length);
             System.arraycopy(a.sN, 0, a.s, 0, a.s.length);
@@ -313,14 +322,14 @@ public final class LaminartEquations {
 
     /** K55 stage: x_V2, x_V1, y_V2, y_V1 at equilibrium, from the current m, z and C. */
     private void equilibria() {
-        for (var a : new Area[] {v1, v2}) {
+        for (var a : withV2 ? new Area[] {v1, v2} : new Area[] {v1}) {
             for (int k = 0; k < K; k++) {
                 int o = k * n;
                 java.util.Arrays.fill(a.wPlusM, o, o + n, 0);
                 for (int rr = 0; rr < K; rr++) conv(a.m, rr * n, a.wPlus[rr][k], a.wPlusM, o, true);
             }
         }
-        for (int c = 0; c < n * K; c++) { // eq 22 at equilibrium
+        for (int c = 0; c < n * K && withV2; c++) { // eq 22 at equilibrium
             int i = c % n;
             double p = r(r(r(V12_6 * bigF(v1.z[c])) + r(PHI * bigF(v2.z[c]))) + att[i]);
             v2.x[c] = r(p / r(1 + p));
@@ -330,7 +339,7 @@ public final class LaminartEquations {
             double p = r(r(r(r(ALPHA * v1.c[c]) + r(PHI * bigF(v1.z[c]))) + r(V21 * v2.x[c])) + att[i]);
             v1.x[c] = r(p / r(1 + p));
         }
-        for (int c = 0; c < n * K; c++) { // eq 23 at equilibrium
+        for (int c = 0; c < n * K && withV2; c++) { // eq 23 at equilibrium
             double p = r(r(V12_4 * bigF(v1.z[c])) + r(ETA_PLUS * v2.x[c]));
             double q = f(v2.wPlusM[c]);
             v2.y[c] = r(r(p - q) / r(r(1 + p) + q));
