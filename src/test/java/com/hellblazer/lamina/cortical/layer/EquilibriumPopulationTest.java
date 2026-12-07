@@ -166,6 +166,29 @@ class EquilibriumPopulationTest {
         assertTrue(e <= TOLERANCE, "additive relative error " + e);
     }
 
+    /** Constants other than 1: decay != ceiling, floor between, time scale != 1 (which the closed form must ignore). */
+    @org.junit.jupiter.params.ParameterizedTest
+    @org.junit.jupiter.params.provider.CsvSource({"0.7, 1.8, 0.4, 3, 1", "2.5, 0.5, 2, 1, 1", "0.7, 1.8, 0.4, 3, 0",
+                                                  "2.5, 0.5, 1, 0.5, 0"})
+    void anyShuntConstantsGiveTheIntegratedSteadyState(float decay, float ceiling, float floor, float timeScale, float e) {
+        var t = table();
+        wPlusM(t);
+        var shunt = new Shunt(decay, ceiling, floor, timeScale, e);
+        double err = worst(closed(shunt, layer4Drives(), layer4Inhibition(), t),
+                           integrated(shunt, layer4Drives(), layer4Inhibition(), t));
+        assertTrue(err <= 1e-5, "relative error " + err);
+    }
+
+    /** With the rate check on (surefire sets it), a denominator at or below 0 throws instead of giving a wrong x. */
+    @Test
+    void aNonPositiveDenominatorIsRefusedUnderTheRateCheck() {
+        org.junit.jupiter.api.Assumptions.assumeTrue(RateCheck.ON, "-Dlamina.cortical.rateCheck=true");
+        var t = table();
+        var layer = new EquilibriumLayer(0, CELLS, new Shunt(1f, 1f, 0f, 1f), new Term[] {new Linear(-3f, input(0))},
+                                         new Term[0]);
+        assertThrows(IllegalStateException.class, () -> layer.step(t, new float[N], BATCH, .1f));
+    }
+
     @Test
     void anEquilibriumPopulationHasNoGatesAndNeedsADecay() {
         var layer = new EquilibriumLayer(0, CELLS, new Shunt(1f, 1f, 0f, 1f), layer6Drives(), new Term[0]);
