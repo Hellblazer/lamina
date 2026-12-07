@@ -21,15 +21,18 @@ import com.hellblazer.lamina.cortical.pathway.Total;
 import com.hellblazer.lamina.cortical.pathway.WeightedSum;
 
 /**
- * LAMINART's V1 on the laminar kit (RDR-095 Phase 2): Raizada & Grossberg 2001, eqs 1-21. The front end
+ * LAMINART on the laminar kit (RDR-095): Raizada & Grossberg 2001. V1 (eqs 1-21): the front end
  * ({@link LaminartFrontEnd}: retina, LGN, simple and complex cells), layer 6 x and the layer 4 pyramids y at
  * equilibrium (eqs 15 and 18, K55), the layer 4 interneurons m (eq 19, additive), the layer 2/3 pyramids z (eq 20)
- * and interneurons s (eq 21, additive), stepped in stages (K57). Kernels enter as data ({@link LaminartKernels}).
- * One area: no V2 exists, so eq 14's V21 x_V2 term is absent, and the pair's upper area is empty.
+ * and interneurons s (eq 21, additive). V2 (eqs 22-23, Phase 3): the same m, z, s, x and y with its own H kernel and
+ * T+ scaled by 0.625, x and y fed by V1's F(z) (V12), and V1's x fed by V2's x (eq 14's V21 term). Stepped in stages
+ * (K57). Kernels enter as data ({@link LaminartKernels}, one set per area). Built with no V2 kernels, the circuit is
+ * V1 alone (Phase 2): the pair's upper area is empty and eq 14's V21 term is absent.
  *
  * <p>Slab layout per member, each variable {@code [cell][batch]} from its offset (offsets below are per member and
- * are multiplied by the batch): state v+ (n plane cells), v- (n), m, z, s, x, y, C (each nk = n K cells); scratch A
- * (n), B (n), sum W- m, sum W+ m, sum H F(z), sum T+ s, sum T- s (each nk); input [u+]+ (n), [u-]+ (n), att
+ * are multiplied by the batch). V1 state: v+ (n plane cells), v- (n), m, z, s, x, y, C (each nk = n K cells); V1
+ * scratch: A (n), B (n), sum W- m, sum W+ m, sum H F(z), sum T+ s, sum T- s (each nk). V2 state: m, z, s, x, y; V2
+ * scratch: sum W- m, sum W+ m, sum H F(z), sum T+ s, sum T- s. Input, shared by both areas: [u+]+ (n), [u-]+ (n), att
  * replicated over orientation (nk).
  */
 public final class LaminartCircuit {
@@ -38,6 +41,7 @@ public final class LaminartCircuit {
     static final float ALPHA = .5f; // eq 14 p. 23
     static final float PHI = 2f; // eq 14 p. 23
     static final float THETA_F = .2f; // eq 13 p. 22
+    static final float V21 = 1f; // eq 14 p. 23
     // eqs 16-19
     static final float MU = 2f; // eq 16 p. 23
     static final float NU = 1.1f; // eq 16 p. 23
@@ -52,6 +56,10 @@ public final class LaminartCircuit {
     static final float PSI = .5f; // eq 20 p. 25
     static final float A_EXCIT = 3f; // eq 20 p. 25
     static final float A_INHIB = .5f; // eq 21 p. 25
+    // eqs 22-23
+    static final float V12_6 = 1f; // eq 22 p. 25
+    static final float V12_4 = 5f; // eq 23 p. 25
+    static final float T_PLUS_V2_SCALE = .625f; // eq 20 p. 26: V2's T+ is V1's times 0.625
     static final float ATT_SD = 1.5f; // Fig 4 p. 26
     static final float ATT_TWO_VAR = 2f * ATT_SD * ATT_SD; // Fig 4 p. 26: the Gaussian exp(-d^2 / (2 sd^2))
     // T[r][k], r the source orientation, k the target
@@ -60,20 +68,38 @@ public final class LaminartCircuit {
     static final float[][] T_MINUS = {{.2719f, .0388f}, // eq 21 p. 26
                                       {.0428f, .2506f}}; // eq 21 p. 26
 
+    /** One area's m, z, s, x, y state offsets and its five scratch reductions, in cells per member. */
+    private record Area(int m, int z, int s, int x, int y, int wMinusM, int wPlusM, int hF, int tPlusS, int tMinusS) {
+        /** Five state variables from {@code state} and five reductions from {@code scratch}, each nk cells. */
+        static Area at(int state, int scratch, int nk) {
+            int z = state + nk, s = z + nk, x = s + nk, y = x + nk;
+            int wPlus = scratch + nk, h = wPlus + nk, tPlus = h + nk, tMinus = tPlus + nk;
+            return new Area(state, z, s, x, y, scratch, wPlus, h, tPlus, tMinus);
+        }
+    }
+
     private final LaminartLattice lattice;
     private final int batch;
     private final int n;
     private final int nk;
     private final LaminartFrontEnd frontEnd;
     private final CorticalModule v1;
+    private final CorticalModule v2;
     private final AreaPair pair;
     private final float[] input;
     // per-member offsets
-    private final int vPlus, vMinus, m, z, s, x, y, c;
-    private final int a, bSum, wMinusM, wPlusM, hF, tPlusS, tMinusS;
+    private final int vPlus, vMinus, c, a, bSum;
+    private final Area one, two;
     private final int uPlus, uMinus, att;
+    private final Signal hill;
 
+    /** V1 alone (Phase 2). */
     public LaminartCircuit(LaminartLattice lattice, int batch, LaminartKernels kernels) {
+        this(lattice, batch, kernels, null);
+    }
+
+    /** V1 and V2 (Phase 3); {@code v2Kernels} null for V1 alone. */
+    public LaminartCircuit(LaminartLattice lattice, int batch, LaminartKernels v1Kernels, LaminartKernels v2Kernels) {
         if (lattice.orientations() != T_PLUS.length) {
             throw new IllegalArgumentException("T is " + T_PLUS.length + " x " + T_PLUS.length + ", lattice has "
                                                + lattice.orientations() + " orientations");
@@ -83,75 +109,101 @@ public final class LaminartCircuit {
         this.n = lattice.planeCells();
         this.nk = lattice.cells();
         this.frontEnd = new LaminartFrontEnd(lattice, batch);
+        this.hill = Signal.hill(0f, NEXP, (float) Math.pow(NU, NEXP), false); // eq 16: mu w^n / (nu^n + w^n)
 
         vPlus = 0;
         vMinus = n;
-        m = vMinus + n;
-        z = m + nk;
-        s = z + nk;
-        x = s + nk;
-        y = x + nk;
-        c = y + nk;
-        int stateSize = c + nk;
+        int m1 = vMinus + n;
+        one = Area.at(m1, n + n, nk);
+        c = one.y() + nk;
         a = 0;
         bSum = n;
-        wMinusM = bSum + n;
-        wPlusM = wMinusM + nk;
-        hF = wPlusM + nk;
-        tPlusS = hF + nk;
-        tMinusS = tPlusS + nk;
-        int scratchSize = tMinusS + nk;
+        two = Area.at(0, 0, nk);
         uPlus = 0;
         uMinus = n;
         att = uMinus + n;
         this.input = new float[att * batch + nk * batch];
+        boolean withV2 = v2Kernels != null;
 
-        Signal hill = Signal.hill(0f, NEXP, (float) Math.pow(NU, NEXP), false); // eq 16: mu w^n / (nu^n + w^n)
         Layer lgnPlus = frontEnd.lgn(vPlus * batch, in(uPlus), sc(a), sc(bSum));
         Layer lgnMinus = frontEnd.lgn(vMinus * batch, in(uMinus), sc(a), sc(bSum));
-        // eq 19, additive: -m + eta- x - m f(sum W- m)
-        Layer layer4m = integrated(m, new Shunt(1f, 1f, 0f, 1f / DELTA_M, 0f), new Term[] {new Linear(ETA_MINUS, cur(x))},
-                                   new Term[] {new Hill(MU, sc(wMinusM), hill)});
-        // eq 20: -z + (1 - z)(lambda [y]+ + sum H F(z) + a_excit att) - (z + psi) sum_r T+ s
-        Layer layer23z = integrated(z, new Shunt(1f, 1f, PSI, 1f / DELTA_Z),
-                                    new Term[] {new Rectified(LAMBDA, cur(y), 0f), new Linear(1f, sc(hF)),
-                                                new Linear(A_EXCIT, in(att))},
-                                    new Term[] {new Linear(1f, sc(tPlusS))});
-        // eq 21, additive: -s + sum H F(z) + a_inhib att - s sum_r T- s
-        Layer layer23s = integrated(s, new Shunt(1f, 1f, 0f, 1f / DELTA_S, 0f),
-                                    new Term[] {new Linear(1f, sc(hF)), new Linear(A_INHIB, in(att))},
-                                    new Term[] {new Linear(1f, sc(tMinusS))});
-        // eq 15: x = P / (1 + P), P = alpha C + phi F(z) + att (eq 14; no V21 x_V2 in one area)
-        Layer layer6 = new EquilibriumLayer(x * batch, nk, new Shunt(1f, 1f, 0f, 1f),
-                                            new Term[] {new Linear(ALPHA, cur(c)), new Rectified(PHI, cur(z), THETA_F),
-                                                        new Linear(1f, in(att))},
-                                            new Term[0]);
+        // eq 14 with V21 x_V2 (absent with no V2); eq 15: x = P / (1 + P)
+        Term v21 = new Linear(V21, Source.otherCur(two.x() * batch));
+        Term[] x1Drives = withV2
+                          ? new Term[] {new Linear(ALPHA, cur(c)), new Rectified(PHI, cur(one.z()), THETA_F),
+                                        new Linear(1f, in(att)), v21}
+                          : new Term[] {new Linear(ALPHA, cur(c)), new Rectified(PHI, cur(one.z()), THETA_F),
+                                        new Linear(1f, in(att))};
         // eq 18: y = (P - Q) / (1 + P + Q), P = C + eta+ x, Q = f(sum W+ m)
-        Layer layer4y = new EquilibriumLayer(y * batch, nk, new Shunt(1f, 1f, 1f, 1f),
-                                             new Term[] {new Linear(1f, cur(c)), new Linear(ETA_PLUS, cur(x))},
-                                             new Term[] {new Hill(MU, sc(wPlusM), hill)});
+        Term[] y1Drives = {new Linear(1f, cur(c)), new Linear(ETA_PLUS, cur(one.x()))};
+        Layer[] v1Layers = layers(one, x1Drives, y1Drives);
+        WeightedSum[] fb = frontEnd.feedback(cur(one.x()), a * batch, bSum * batch);
+        WeightedSum[] v1Sums = sums(one, v1Kernels, 1f);
+        WeightedSum[] all1 = concat(fb, v1Sums);
+        this.v1 = new CorticalModule(c + nk, one.tMinusS() + nk, batch, new Total[0], all1, new Masking[0],
+                                     concat(new Layer[] {lgnPlus, lgnMinus}, v1Layers));
 
-        WeightedSum[] fb = frontEnd.feedback(cur(x), a * batch, bSum * batch);
-        int wr = kernels.wRadius(), hr = kernels.hRadius();
-        WeightedSum[] sums = {fb[0], fb[1],
-                              new WeightedSum(new Linear(1f, cur(m)), lattice.orientedRows(wr, kernels.wMinus()),
-                                              wMinusM * batch),
-                              new WeightedSum(new Linear(1f, cur(m)), lattice.orientedRows(wr, kernels.wPlus()),
-                                              wPlusM * batch),
-                              new WeightedSum(new Rectified(1f, cur(z), THETA_F), // F(z), eq 13
-                                              lattice.orientedRows(hr, (r, k, dr, dc) -> r == k ? kernels.h().at(r, k, dr, dc) : 0),
-                                              hF * batch),
-                              new WeightedSum(new Linear(1f, cur(s)),
-                                              lattice.orientedRows(0, (r, k, dr, dc) -> T_PLUS[r][k]), tPlusS * batch),
-                              new WeightedSum(new Linear(1f, cur(s)),
-                                              lattice.orientedRows(0, (r, k, dr, dc) -> T_MINUS[r][k]), tMinusS * batch)};
-        this.v1 = new CorticalModule(stateSize, scratchSize, batch, new Total[0], sums, new Masking[0],
-                                     new Layer[] {lgnPlus, lgnMinus, layer4m, layer23z, layer23s, layer6, layer4y});
-        CorticalModule none = new CorticalModule(0, 0, batch, new Total[0], new WeightedSum[0], new Masking[0],
-                                                 new Layer[0]);
+        Projection projection;
+        if (withV2) {
+            // eq 22: x_V2 = P / (1 + P), P = V12^6 F(z_V1) + phi F(z_V2) + att
+            Term v12x = new Rectified(V12_6, Source.otherCur(one.z() * batch), THETA_F);
+            // eq 23: y_V2 = (P - Q) / (1 + P + Q), P = V12^4 F(z_V1) + eta+ x_V2, Q = f(sum W+ m_V2)
+            Term v12y = new Rectified(V12_4, Source.otherCur(one.z() * batch), THETA_F);
+            Term[] x2Drives = {v12x, new Rectified(PHI, cur(two.z()), THETA_F), new Linear(1f, in(att))};
+            Term[] y2Drives = {v12y, new Linear(ETA_PLUS, cur(two.x()))};
+            this.v2 = new CorticalModule(two.y() + nk, two.tMinusS() + nk, batch, new Total[0],
+                                         sums(two, v2Kernels, T_PLUS_V2_SCALE), new Masking[0],
+                                         layers(two, x2Drives, y2Drives));
+            projection = new Projection(new Term[] {v12x, v12y}, new Term[] {v21}, new Habituated[0],
+                                        new Habituated[0]);
+        } else {
+            this.v2 = new CorticalModule(0, 0, batch, new Total[0], new WeightedSum[0], new Masking[0], new Layer[0]);
+            projection = new Projection(new Term[0], new Term[0], new Habituated[0], new Habituated[0]);
+        }
         int cOff = c * batch, vp = vPlus * batch, vm = vMinus * batch;
-        this.pair = new AreaPair(v1, none, new Projection(new Term[0], new Term[0], new Habituated[0], new Habituated[0]),
-                                 (lo, up) -> frontEnd.simpleCells(lo, vp, vm, lo, cOff));
+        this.pair = new AreaPair(v1, v2, projection, (lo, up) -> frontEnd.simpleCells(lo, vp, vm, lo, cOff));
+    }
+
+    /** One area's m, z, s (integrated) and x, y (equilibrium), in that order. */
+    private Layer[] layers(Area ar, Term[] xDrives, Term[] yDrives) {
+        // eq 19, additive: -m + eta- x - m f(sum W- m)
+        Layer layer4m = integrated(ar.m(), new Shunt(1f, 1f, 0f, 1f / DELTA_M, 0f),
+                                   new Term[] {new Linear(ETA_MINUS, cur(ar.x()))},
+                                   new Term[] {new Hill(MU, sc(ar.wMinusM()), hill)});
+        // eq 20: -z + (1 - z)(lambda [y]+ + sum H F(z) + a_excit att) - (z + psi) sum_r T+ s
+        Layer layer23z = integrated(ar.z(), new Shunt(1f, 1f, PSI, 1f / DELTA_Z),
+                                    new Term[] {new Rectified(LAMBDA, cur(ar.y()), 0f), new Linear(1f, sc(ar.hF())),
+                                                new Linear(A_EXCIT, in(att))},
+                                    new Term[] {new Linear(1f, sc(ar.tPlusS()))});
+        // eq 21, additive: -s + sum H F(z) + a_inhib att - s sum_r T- s
+        Layer layer23s = integrated(ar.s(), new Shunt(1f, 1f, 0f, 1f / DELTA_S, 0f),
+                                    new Term[] {new Linear(1f, sc(ar.hF())), new Linear(A_INHIB, in(att))},
+                                    new Term[] {new Linear(1f, sc(ar.tMinusS()))});
+        Layer layer6 = new EquilibriumLayer(ar.x() * batch, nk, new Shunt(1f, 1f, 0f, 1f), xDrives, new Term[0]);
+        Layer layer4y = new EquilibriumLayer(ar.y() * batch, nk, new Shunt(1f, 1f, 1f, 1f), yDrives,
+                                             new Term[] {new Hill(MU, sc(ar.wPlusM()), hill)});
+        return new Layer[] {layer4m, layer23z, layer23s, layer6, layer4y};
+    }
+
+    /** One area's reductions: sum W- m, sum W+ m, sum H F(z) (same orientation), sum T+ s (scaled), sum T- s. */
+    private WeightedSum[] sums(Area ar, LaminartKernels kernels, float tPlusScale) {
+        int wr = kernels.wRadius(), hr = kernels.hRadius();
+        return new WeightedSum[] {
+        new WeightedSum(new Linear(1f, cur(ar.m())), lattice.orientedRows(wr, kernels.wMinus()), ar.wMinusM() * batch),
+        new WeightedSum(new Linear(1f, cur(ar.m())), lattice.orientedRows(wr, kernels.wPlus()), ar.wPlusM() * batch),
+        new WeightedSum(new Rectified(1f, cur(ar.z()), THETA_F), // F(z), eq 13
+                        lattice.orientedRows(hr, (r, k, dr, dc) -> r == k ? kernels.h().at(r, k, dr, dc) : 0),
+                        ar.hF() * batch),
+        new WeightedSum(new Linear(1f, cur(ar.s())),
+                        lattice.orientedRows(0, (r, k, dr, dc) -> tPlusScale * T_PLUS[r][k]), ar.tPlusS() * batch),
+        new WeightedSum(new Linear(1f, cur(ar.s())), lattice.orientedRows(0, (r, k, dr, dc) -> T_MINUS[r][k]),
+                        ar.tMinusS() * batch)};
+    }
+
+    private static <T> T[] concat(T[] p, T[] q) {
+        T[] out = java.util.Arrays.copyOf(p, p.length + q.length);
+        System.arraycopy(q, 0, out, p.length, q.length);
+        return out;
     }
 
     private Layer23 integrated(int offset, Shunt shunt, Term[] drives, Term[] inhibition) {
@@ -197,15 +249,23 @@ public final class LaminartCircuit {
 
     public CorticalModule v1() { return v1; }
 
+    /** V2's module; empty (no state) for V1 alone. */
+    public CorticalModule v2() { return v2; }
+
     public AreaPair pair() { return pair; }
 
     public float[] input() { return input; }
 
     public int batch() { return batch; }
 
-    /** Per-member offsets of the state variables, in cells: v+, v-, m, z, s, x, y, C. */
-    public int[] stateOffsets() { return new int[] {vPlus, vMinus, m, z, s, x, y, c}; }
+    /** Per-member offsets of V1's state variables, in cells: v+, v-, m, z, s, x, y, C. */
+    public int[] stateOffsets() { return new int[] {vPlus, vMinus, one.m(), one.z(), one.s(), one.x(), one.y(), c}; }
 
-    /** Per-member offsets of the scratch reductions, in cells: A, B, sum W- m, sum W+ m, sum H F(z), T+ s, T- s. */
-    public int[] scratchOffsets() { return new int[] {a, bSum, wMinusM, wPlusM, hF, tPlusS, tMinusS}; }
+    /** Per-member offsets of V2's state variables, in cells: m, z, s, x, y. */
+    public int[] v2StateOffsets() { return new int[] {two.m(), two.z(), two.s(), two.x(), two.y()}; }
+
+    /** Per-member offsets of V1's scratch reductions, in cells: A, B, sum W- m, sum W+ m, sum H F(z), T+ s, T- s. */
+    public int[] scratchOffsets() {
+        return new int[] {a, bSum, one.wMinusM(), one.wPlusM(), one.hF(), one.tPlusS(), one.tMinusS()};
+    }
 }

@@ -21,6 +21,12 @@ import java.util.List;
  * slabs. The order and the A' set come from the term graph at construction ({@link StagePlan}), which refuses an
  * equilibrium cycle. Before the first staged step, and the first after {@link #invalidate}, the
  * equilibria are solved from the current state ({@link #solveEquilibria}), unless the caller has done so.
+ *
+ * <p>The tie-break among independent equilibrium populations only fixes a reproducible order: each is an exact solve
+ * from values already final in the next slabs, so any topological order gives the same values. After a staged step,
+ * {@link CorticalModule#scratch} holds the phase-A' reductions at t+dt and every other reduction at t; after
+ * {@link #solveEquilibria}, a reduction that reads an equilibrium population still holds its value from before the
+ * solve.
  */
 public final class AreaPair {
 
