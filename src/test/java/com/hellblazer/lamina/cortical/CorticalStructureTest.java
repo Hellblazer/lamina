@@ -121,7 +121,7 @@ class CorticalStructureTest {
     }
 
     static final Pattern LITERAL = Pattern.compile("(?<![\\w.])(\\d+\\.\\d*|\\.\\d+|\\d+)([eE]-?\\d+)?[fFdDL]?(?![\\w.])");
-    static final Pattern TAG = Pattern.compile("// (eq \\d+ p\\. \\d{3}|OR-\\d+|Fig \\d+ p\\. \\d{3}|engineering: \\S)");
+    static final Pattern TAG = Pattern.compile("// (eq \\d+ p\\. \\d{2,3}|OR-\\d+|Fig \\d+ p\\. \\d{2,3}|engineering: \\S)");
 
     @Test
     void everyLiteralCarriesItsProvenance() throws IOException {

@@ -34,11 +34,11 @@ public final class LaminartFrontEnd {
 
     // eqs 1-3, p. 20
     static final double SIGMA1 = 1;
-    static final int G_RADIUS = 4; // engineering: Gaussian cut at 4 sigma1
+    static final int G_RADIUS = 4; // engineering: Gaussian cut at 4 sigma1, the FP64 copy's cut
     // eqs 4-7, p. 21
-    static final double DELTA_V = 1.25, C1 = 1.5, C2 = .075;
+    static final double DELTA_V = 1.25, C1 = 1.5, C2 = .075; // eq 4 p. 21
     // eqs 8-12, p. 22
-    static final double SIGMA2 = .5, GAMMA = 10;
+    static final double SIGMA2 = .5, GAMMA = 10; // eq 10 p. 22
     static final int D_RADIUS = 3; // engineering: the FP64 copy's cut (LaminartEquations.doog)
 
     private final LaminartLattice lattice;
@@ -51,7 +51,7 @@ public final class LaminartFrontEnd {
         this.lattice = lattice;
         this.batch = batch;
         this.g = lattice.planeRows(G_RADIUS, LaminartFrontEnd::gauss);
-        int kk = 2 * lattice.orientations();
+        int kk = 2 * lattice.orientations(); // eq 10 p. 22: k = 1 .. 2K
         dPos = new SparseRows[kk];
         dNeg = new SparseRows[kk];
         for (int k = 0; k < kk; k++) {
@@ -70,15 +70,15 @@ public final class LaminartFrontEnd {
 
     /** Eq 3: G at source minus target offset. */
     static double gauss(int dr, int dc) {
-        return Math.exp(-(dr * dr + dc * dc) / (2 * SIGMA1 * SIGMA1)) / (2 * Math.PI * SIGMA1 * SIGMA1);
+        return Math.exp(-(dr * dr + dc * dc) / (2 * SIGMA1 * SIGMA1)) / (2 * Math.PI * SIGMA1 * SIGMA1); // eq 3 p. 20
     }
 
     /** Eq 10: D at source minus target offset; x is the column offset, y the row offset. */
     static double doog(double th, int dr, int dc) {
-        double dl = SIGMA2 / 2, s2 = SIGMA2 * SIGMA2, norm = 1 / (2 * Math.PI * s2);
+        double dl = SIGMA2 / 2, s2 = SIGMA2 * SIGMA2, norm = 1 / (2 * Math.PI * s2); // eq 10 p. 22
         double ax = dc + dl * Math.cos(th), ay = dr + dl * Math.sin(th);
         double bx = dc - dl * Math.cos(th), by = dr - dl * Math.sin(th);
-        return norm * (Math.exp(-(ax * ax + ay * ay) / (2 * s2)) - Math.exp(-(bx * bx + by * by) / (2 * s2)));
+        return norm * (Math.exp(-(ax * ax + ay * ay) / (2 * s2)) - Math.exp(-(bx * bx + by * by) / (2 * s2))); // eq 10 p. 22
     }
 
     /**
@@ -130,7 +130,7 @@ public final class LaminartFrontEnd {
      */
     public void simpleCells(float[] v, int vPlus, int vMinus, float[] c, int cOff) {
         int n = lattice.planeCells();
-        int kk = 2 * lattice.orientations();
+        int kk = 2 * lattice.orientations(); // eq 10 p. 22: k = 1 .. 2K
         for (int k = 0; k < n * batch; k++) {
             on[k] = Math.max(v[vPlus + k], 0f) - Math.max(v[vMinus + k], 0f); // [v+]+ - [v-]+, eq 8
         }
@@ -143,9 +143,11 @@ public final class LaminartFrontEnd {
             }
         }
         int half = lattice.orientations();
+        int plane = n * batch;
         for (int t = 0; t < half; t++) {
-            for (int k = 0; k < n * batch; k++) {
-                c[cOff + t * n * batch + k] = s[t * n * batch + k] + s[(t + half) * n * batch + k]; // eq 12
+            int lo = t * plane, hi = lo + half * plane;
+            for (int k = 0; k < plane; k++) {
+                c[cOff + lo + k] = s[lo + k] + s[hi + k]; // eq 12
             }
         }
     }
