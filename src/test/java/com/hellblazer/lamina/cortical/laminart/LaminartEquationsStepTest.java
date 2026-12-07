@@ -14,7 +14,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * Guards on the FP64 LAMINART copy (ART-q1c2.2.14): one step from a seeded state, every population checked against
  * a reference written here from the printed equations (Raizada & Grossberg 2001, eqs 1-23). The reference reads the
  * kernels by {@link Kernel#at} and the lattice by coordinates; it shares no tap list, convolution or rate code with
- * {@link LaminartEquations}. A 5 by 5 lattice with the attention peak off-centre, both orientations carrying
+ * {@link LaminartEquations}. It does share the printed constants, the kernel loader and {@code rot90}, so it guards
+ * code slips, not a misreading of the page; {@link #printedConstantsAreThePagesValues} pins the constants to
+ * literals of the page-checked values. A 5 by 5 lattice with the attention peak off-centre, both orientations carrying
  * different state, so a transposed T or a dropped attention term shows.
  */
 class LaminartEquationsStepTest {
@@ -39,9 +41,11 @@ class LaminartEquationsStepTest {
         var rnd = new java.util.Random(95);
         for (double[] a : new double[][] {eq.vPlus, eq.vMinus}) for (int i = 0; i < N; i++) a[i] = .6 * rnd.nextDouble() - .1;
         for (var a : new LaminartEquations.Area[] {eq.v1, eq.v2}) {
-            for (double[] arr : new double[][] {a.m, a.z, a.s, a.x, a.y}) {
+            for (double[] arr : new double[][] {a.m, a.z, a.s, a.x}) {
                 for (int c = 0; c < NK; c++) arr[c] = .8 * rnd.nextDouble();
             }
+            // y straddles 0, as in real runs (mostly negative), so eq 20's [y]+ clips some cells and not others
+            for (int c = 0; c < NK; c++) a.y[c] = -.4 + rnd.nextDouble();
         }
         vP = eq.vPlus.clone(); vM = eq.vMinus.clone();
         x1 = eq.v1.x.clone(); m1 = eq.v1.m.clone(); z1 = eq.v1.z.clone(); s1 = eq.v1.s.clone(); y1 = eq.v1.y.clone();
@@ -99,6 +103,32 @@ class LaminartEquationsStepTest {
     }
 
     // --- one-step checks, per population ---
+
+    @Test
+    void yStraddlesZero() {
+        int neg = 0;
+        for (double v : y1) if (v < 0) neg++;
+        assertTrue(neg > NK / 5 && neg < NK * 4 / 5, "negative y cells " + neg);
+    }
+
+    /**
+     * The printed values (Raizada & Grossberg 2001 pp. 20-26) as checked against the page images in Phase 0 (review of
+     * 5e5604a), held here as literals, so an edit to a constant in the copy fails here.
+     */
+    @Test
+    void printedConstantsAreThePagesValues() {
+        double[] got = {SIGMA1, DELTA_V, C1, C2, SIGMA2, GAMMA, ALPHA, PHI, THETA_F, V21, MU, NU, NEXP, ETA_PLUS,
+                        ETA_MINUS, DELTA_M, DELTA_Z, DELTA_S, LAMBDA, PSI, A_EXCIT, A_INHIB, V12_6, V12_4,
+                        T_PLUS_V2_SCALE};
+        double[] page = {1, 1.25, 1.5, .075, .5, 10, .5, 2, .2, 1, 2, 1.1, 6, 2.1, 1.5, .01875, .0125, 2.5, 1.5, .5, 3, .5,
+                         1, 5, .625};
+        for (int k = 0; k < page.length; k++) assertEquals(page[k], got[k], 0, "constant " + k);
+        double[][] tPlus = {{.9032, .1282}, {.1384, .8443}}, tMinus = {{.2719, .0388}, {.0428, .2506}};
+        for (int r = 0; r < K; r++) for (int k = 0; k < K; k++) {
+            assertEquals(tPlus[r][k], T_PLUS[r][k], 0, "T+ " + r + k);
+            assertEquals(tMinus[r][k], T_MINUS[r][k], 0, "T- " + r + k);
+        }
+    }
 
     @Test
     void attentionIsOnAndOffCentre() {
