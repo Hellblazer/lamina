@@ -27,8 +27,9 @@ expression and mutation tests pass, and at every readout the FP32 kit agrees wit
 2.4e-5. The figures do not reproduce. For Figs 1b and 3e the ordering holds: flankers raise the target, and
 iso < cross < alone. Every amount misses, by 0.03 to 0.10 against a tolerance of 1e-4; the three Fig 3e bars are each
 about 0.095 low. The held-out Figs 4c and 5c miss at all 93 compared samples: the model is low inside the line and on
-the segments, and high past the line ends (T2 `dyad_rdr/095-gate-results`). The kernel sensitivity readings are
-pending; these verdicts are at the CENTRE kernel reading.
+the segments, and high past the line ends (T2 `dyad_rdr/095-gate-results`). The verdicts hold at all four kernel
+readings RDR-095 ran (CENTRE, FLOOR, CEILING, ZERO_AT_HALF), so kernel digitization error within one bin does not
+explain them.
 
 A diagnosis after scoring, on Fig 1 low contrast only, explains part of this. V1 on its own holds the background at
 exactly 0. With V2, V2's layer 2/3 completes outward along the bar axis, and drives V1 through the V2-to-V1 feedback
@@ -182,7 +183,7 @@ A candidate fits calibration and misses held out: recorded as a miss, not retune
 
 ### Prerequisites
 
-RDR-095 closed with its Phase 3 result recorded, including the kernel sensitivity readings.
+RDR-095 closed with its Phase 3 result recorded.
 
 ### Minimum Viable Validation
 

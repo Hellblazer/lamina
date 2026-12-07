@@ -1,0 +1,59 @@
+G1 Fig 1b, low contrast (I = 0.1), [z]+ plane 0, mean of cols 7-8; FP32 error 1.17e-05
+G1 order cell 17 with > without    margin +0.075045 PASS
+G1 order cell 18 with > without    margin +0.151694 PASS
+G1 with_flankers cell 17           expected 0.256343 kit 0.229460 fp64 0.229464 |d| 2.688e-02 MISS
+G1 with_flankers cell 18           expected 0.256343 kit 0.306143 fp64 0.306148 |d| 4.980e-02 MISS
+G1 without_flankers cell 17        expected 0.241098 kit 0.154415 fp64 0.154410 |d| 8.668e-02 MISS
+G1 without_flankers cell 18        expected 0.241098 kit 0.154450 fp64 0.154445 |d| 8.665e-02 MISS
+G1 verdict: ordering PASS, amounts MISS
+G1 reported, not gated: every sample
+  with_flankers      cell  1 floor      expected 0.000000 kit 0.231569 fp64 0.231570
+  with_flankers      cell  8 floor      expected 0.000000 kit 0.122383 fp64 0.122381
+  with_flankers      cell  9 value      expected 0.226894 kit 0.167042 fp64 0.167053
+  with_flankers      cell 10 value      expected 0.250284 kit 0.232871 fp64 0.232861
+  with_flankers      cell 11 value      expected 0.250569 kit 0.346290 fp64 0.346283
+  with_flankers      cell 12 value      expected 0.242044 kit 0.141247 fp64 0.141246
+  with_flankers      cell 13 value      expected 0.055586 kit 0.119033 fp64 0.119032
+  with_flankers      cell 14 value      expected 0.053218 kit 0.118178 fp64 0.118180
+  with_flankers      cell 15 value      expected 0.076041 kit 0.114509 fp64 0.114511
+  with_flankers      cell 16 value      expected 0.248673 kit 0.143924 fp64 0.143928
+  with_flankers      cell 17 value      expected 0.256343 kit 0.229460 fp64 0.229464
+  with_flankers      cell 18 value      expected 0.256343 kit 0.306143 fp64 0.306148
+  with_flankers      cell 19 value      expected 0.248673 kit 0.133109 fp64 0.133103
+  with_flankers      cell 20 value      expected 0.075946 kit 0.106634 fp64 0.106633
+  with_flankers      cell 21 value      expected 0.053218 kit 0.108180 fp64 0.108179
+  with_flankers      cell 22 value      expected 0.055586 kit 0.105814 fp64 0.105813
+  with_flankers      cell 23 value      expected 0.242044 kit 0.250777 fp64 0.250777
+  with_flankers      cell 24 value      expected 0.250569 kit 0.215054 fp64 0.215055
+  with_flankers      cell 25 value      expected 0.250284 kit 0.236389 fp64 0.236389
+  with_flankers      cell 26 value      expected 0.226799 kit 0.133674 fp64 0.133670
+  with_flankers      cell 27 floor      expected 0.000000 kit 0.094015 fp64 0.094012
+  with_flankers      cell 34 floor      expected 0.000000 kit 0.230443 fp64 0.230445
+  without_flankers   cell  1 floor      expected 0.000000 kit 0.201353 fp64 0.201351
+  without_flankers   cell 15 floor      expected 0.000000 kit 0.167926 fp64 0.167936
+  without_flankers   cell 16 value      expected 0.197728 kit 0.189217 fp64 0.189211
+  without_flankers   cell 17 value      expected 0.241098 kit 0.154415 fp64 0.154410
+  without_flankers   cell 18 value      expected 0.241098 kit 0.154450 fp64 0.154445
+  without_flankers   cell 19 value      expected 0.197633 kit 0.189108 fp64 0.189101
+  without_flankers   cell 20 floor      expected 0.000000 kit 0.167903 fp64 0.167915
+  without_flankers   cell 34 floor      expected 0.000000 kit 0.201353 fp64 0.201351
+Fig 1c observation (high contrast, not gated): centre cells 17, 18 with 0.051778 0.049187, without 0.288560 0.286569
+  fig1c with_flankers      cell 17 digitized 0.260227
+  fig1c with_flankers      cell 18 digitized 0.260512
+  fig1c without_flankers   cell 17 digitized 0.280872
+  fig1c without_flankers   cell 18 digitized 0.280967
+G3 Fig 3e, [z]+ plane 1, mean over the target bar's 14 cells; FP32 error 4.48e-06
+G3 order iso < cross               margin +0.058053 PASS
+G3 order cross < alone             margin +0.026375 PASS
+G3 bar_alone                       expected 0.257342 kit 0.176392 fp64 0.176393 |d| 8.095e-02 MISS
+G3 iso_orientation                 expected 0.194231 kit 0.091964 fp64 0.091960 |d| 1.023e-01 MISS
+G3 cross_orientation               expected 0.250050 kit 0.150017 fp64 0.150016 |d| 1.000e-01 MISS
+G3 verdict: ordering PASS, amounts MISS
+Run stationarity (FP64 copy to 1e-07 or cap; kit after 100000 steps, rate at most 1e-06):
+  FIG1_LOW_FLANKERS  fp64 t 3059.5 converged 1, kit steps 100000 final rate 0.000e+00
+  FIG1_LOW_ALONE     fp64 t 3140.6 converged 1, kit steps 100000 final rate 0.000e+00
+  FIG1_HIGH_FLANKERS fp64 t 2202.1 converged 1, kit steps 100000 final rate 0.000e+00
+  FIG1_HIGH_ALONE    fp64 t 1918.4 converged 1, kit steps 100000 final rate 0.000e+00
+  FIG3A              fp64 t 4095.7 converged 1, kit steps 100000 final rate 0.000e+00
+  FIG3B              fp64 t 3100.8 converged 1, kit steps 100000 final rate 0.000e+00
+  FIG3C              fp64 t 5225.1 converged 1, kit steps 100000 final rate 0.000e+00

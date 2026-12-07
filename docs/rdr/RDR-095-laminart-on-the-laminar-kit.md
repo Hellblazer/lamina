@@ -503,8 +503,9 @@ its sigma of 1e-4, by 0.03 to 0.10; the three G3 bars are each about 0.095 low. 
 samples (G4 44, G5 49; two clipped-end samples are not compared); the model is low inside the line and on the
 segments and high past the line ends. The Fig 1c observation goes the paper's way (with flankers 0.085 and 0.079
 against 0.291 and 0.290 without) but not by the paper's amounts. The stiffness check at these readings repeats Phase
-0's. The kernel sensitivity readings (FLOOR, CEILING, ZERO_AT_HALF) are pending; these verdicts are at the CENTRE
-reading.
+0's. The kernel sensitivity readings (FLOOR, CEILING, ZERO_AT_HALF; files beside CENTRE's) change no verdict: G1
+and G3 orderings pass at every reading (smallest margin +0.009, iso < cross at FLOOR), every amount misses, and all 93
+held-out samples miss (smallest |d| 6.9e-4). The verdicts are determined by the circuit, not by the digitized kernels.
 
 Diagnosis after scoring, on Fig 1 low contrast only (`LaminartV2RunawayTest`; T3
 `debug-finding-laminart-v2-runaway-background-z`). V1 alone holds the background at 0. With V2, V2's layer 2/3
