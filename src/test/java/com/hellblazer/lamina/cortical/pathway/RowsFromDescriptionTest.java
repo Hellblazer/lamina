@@ -14,11 +14,13 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * K50 (RDR-095 Phase 1 Step 2): a {@link WeightedSum} built from a sparse description, compiled by
  * {@link SumPass}, against an FP64 dense matrix product of the same weights.
  *
- * <p>The tolerance is the Phase 0 Step 3 FP32 tolerance, {@value #TOLERANCE} relative (T2 dyad_rdr/095-phase0).
- * It is a trajectory tolerance applied here to a one-step product, so the test has to show it can see a wrong
- * description: every tap in these fixtures contributes at least {@value #MIN_SHARE} of its target's sum, and
- * the mutation tests drop the smallest tap, or double it, and require the comparison to fail. A tolerance that
- * passed those mutations would pass nothing worth passing.
+ * <p>The tolerance is the Phase 0 Step 3 FP32 tolerance, {@value #TOLERANCE} (T2 dyad_rdr/095-phase0), applied
+ * here as a relative error to a one-step product. It sees a wrong tap only when the tap's share of its target's
+ * sum exceeds it. The two small fixtures are built so every tap's share is at least {@value #MIN_SHARE}, and their
+ * mutation tests drop or double the smallest tap and require the comparison to fail. The digitized LAMINART
+ * kernels are not like that: their smallest taps carry 2.4e-4 to 6.9e-4 of a row (critique of 54f0c29), below the
+ * tolerance. So the real kernels are checked bit for bit instead, against an FP32 dense loop in source order
+ * ({@link #digitizedKernelIsBitIdenticalToTheDenseLoop}), where a 1% change in the smallest tap shows.
  */
 class RowsFromDescriptionTest {
 
@@ -220,9 +222,9 @@ class RowsFromDescriptionTest {
         }
     }
 
-    /** A dense matrix and its sparse form compile to the same rows, so the summation order is unchanged. */
+    /** A dense matrix's sparse form lists each target's nonzero taps in source order, as the literal rows do. */
     @Test
-    void denseAndSparseFormsCompileToTheSameRows() {
+    void fromDenseListsTapsInSourceOrder() {
         float[] w = new float[3 * 3];
         for (int i = 0; i < 3; i++) {
             for (int j = 0; j < 3; j++) {
@@ -230,16 +232,113 @@ class RowsFromDescriptionTest {
             }
         }
         var fromDense = SparseRows.fromDense(w, 3, 3);
-        var literal = new SparseRows(3, 3, START, COLUMN, VALUE);
-        assertArrayEquals(literal.start(), fromDense.start());
-        assertArrayEquals(literal.column(), fromDense.column());
-        assertArrayEquals(literal.value(), fromDense.value());
-        float[] x = sources(3, 5);
-        float[] a = run(new WeightedSum(new Linear(1f, Source.cur(0)), w, 3, 3, 0), x);
-        float[] b = run(sum(literal), x);
-        for (int k = 0; k < a.length; k++) {
-            assertTrue(Float.floatToRawIntBits(a[k]) == Float.floatToRawIntBits(b[k]), "bit " + k);
+        assertArrayEquals(START, fromDense.start());
+        assertArrayEquals(COLUMN, fromDense.column());
+        assertArrayEquals(VALUE, fromDense.value());
+    }
+
+    // The digitized W- kernels (Raizada & Grossberg Fig 7) from both source orientations into orientation 1,
+    // on an 8 by 8 lattice, built as a description by coordinates: the shape LAMINART's eq 19 sum takes.
+    static final int LR = 8, LC = 8, LN = LR * LC;
+
+    static SparseRows wMinusIntoK1() {
+        var kernels = new com.hellblazer.lamina.cortical.laminart.LaminartData.Kernel[] {
+        com.hellblazer.lamina.cortical.laminart.LaminartData.kernel("w-minus-r1-k1",
+                                                                     com.hellblazer.lamina.cortical.laminart.LaminartData.Bin.CENTRE),
+        com.hellblazer.lamina.cortical.laminart.LaminartData.kernel("w-minus-r2-k1",
+                                                                     com.hellblazer.lamina.cortical.laminart.LaminartData.Bin.CENTRE)};
+        int[] start = new int[LN + 1];
+        List<Integer> col = new ArrayList<>();
+        List<Float> val = new ArrayList<>();
+        for (int j = 0; j < LN; j++) {
+            int ti = j / LC, tj = j % LC;
+            for (int r = 0; r < 2; r++) {
+                var ker = kernels[r];
+                int c = ker.n() / 2;
+                for (int p = 0; p < LR; p++) {
+                    for (int q = 0; q < LC; q++) {
+                        int a = p - ti + c, b = q - tj + c;
+                        if (a < 0 || a >= ker.n() || b < 0 || b >= ker.n()) {
+                            continue;
+                        }
+                        float v = (float) ker.w()[a * ker.n() + b];
+                        if (v != 0f) {
+                            col.add(r * LN + p * LC + q);
+                            val.add(v);
+                        }
+                    }
+                }
+            }
+            start[j + 1] = col.size();
         }
+        float[] value = new float[val.size()];
+        for (int p = 0; p < value.length; p++) {
+            value[p] = val.get(p);
+        }
+        return new SparseRows(LN, 2 * LN, start, col.stream().mapToInt(Integer::intValue).toArray(), value);
+    }
+
+    /** The FP32 loop a dense matrix product runs: each target, sources in order, zeros skipped. */
+    static float[] denseLoop(SparseRows s, float[] x) {
+        float[][] w = new float[s.cols()][s.rows()];
+        for (int j = 0; j < s.rows(); j++) {
+            for (int p = s.start()[j]; p < s.start()[j + 1]; p++) {
+                w[s.column()[p]][j] = s.value()[p];
+            }
+        }
+        float[] y = new float[s.rows() * BATCH];
+        for (int j = 0; j < s.rows(); j++) {
+            for (int b = 0; b < BATCH; b++) {
+                float acc = 0f;
+                for (int i = 0; i < s.cols(); i++) {
+                    if (w[i][j] != 0f) {
+                        acc += x[i * BATCH + b] * w[i][j];
+                    }
+                }
+                y[j * BATCH + b] = acc;
+            }
+        }
+        return y;
+    }
+
+    static int bitDifferences(float[] a, float[] b) {
+        int d = 0;
+        for (int k = 0; k < a.length; k++) {
+            if (Float.floatToRawIntBits(a[k]) != Float.floatToRawIntBits(b[k])) {
+                d++;
+            }
+        }
+        return d;
+    }
+
+    @Test
+    void digitizedKernelIsBitIdenticalToTheDenseLoop() {
+        var rows = wMinusIntoK1();
+        float[] x = sources(2 * LN, 31);
+        float[] ref = denseLoop(rows, x);
+        assertTrue(bitDifferences(run(sum(rows), x), ref) == 0, "sparse sum differs from the dense loop");
+        // within the FP64 tolerance too
+        double[] ref64 = new double[ref.length];
+        for (int j = 0; j < rows.rows(); j++) {
+            for (int b = 0; b < BATCH; b++) {
+                double acc = 0;
+                for (int p = rows.start()[j]; p < rows.start()[j + 1]; p++) {
+                    acc += (double) rows.value()[p] * x[rows.column()[p] * BATCH + b];
+                }
+                ref64[j * BATCH + b] = acc;
+            }
+        }
+        assertTrue(worst(run(sum(rows), x), ref64) <= TOLERANCE);
+    }
+
+    @Test
+    void digitizedKernelWithItsSmallestTapOffByOnePercentIsNotBitIdentical() {
+        var rows = wMinusIntoK1();
+        float[] x = sources(2 * LN, 31);
+        float[] ref = denseLoop(rows, x);
+        int p = smallest(rows);
+        assertTrue(bitDifferences(run(sum(scaleTap(rows, p, 1.01f)), x), ref) > 0, "1% on tap " + p + " unseen");
+        assertTrue(bitDifferences(run(sum(dropTap(rows, p)), x), ref) > 0, "dropping tap " + p + " unseen");
     }
 
     @Test
