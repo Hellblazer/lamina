@@ -482,6 +482,15 @@ gate G1 and G3 on the calibration figures (1b, 3), where the kernel
 scale R1 is set. The calibration fits R1 only, with R2 at its digitized shape. Its rule is ordered: the sign and ordering of G1 and G3 must match before any amount is compared, and each amount must lie within its Phase 0 sigma. Before the calibration run, the digitized G4 and G5 values are written to T2 with their hash, and the calibration run reads only G1 and G3. Then run G4 and G5 on the held-out figures (4c, 5c) with the readings frozen. The stiffness check is
 repeated at the calibrated readings.
 
+Readout (decided 2026-12-07, before any gate value was read; T2 `dyad_rdr/095-gate-readout`). Every gate reads [z]+, V1
+layer 2/3 z rectified at 0, in the orientation plane of the stimulus bars (Fig 1 vertical; Figs 3, 4, 5 horizontal). A
+curve cell is the mean over the two cells across a 2-wide bar, along its axis; Fig 3e's value is the mean over the target
+bar's 14 cells. G1 compares the centre cells 17 and 18 (facilitation, with flankers above without, first); G3 compares
+the three bars (iso below cross below alone, first); G4 and G5 compare every value and floor sample, and a below-axis
+sample counts as a floor, since a rectified readout cannot be negative. Runs follow readout rule 3, so the FP32 kit runs
+to t = 10000 and is read there. The FP32 error at the readout values is measured, and its treatment stated, before any
+gate is scored.
+
 ### Phase 4: Report
 
 Record every miss as a finding, with the readings in force. Report the layer 6 to 4 question (Gap 5) as open, with what
