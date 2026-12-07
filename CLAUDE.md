@@ -130,8 +130,8 @@ and the RDR say so. Calibrated constants are marked as calibrated, with the rule
 
 `CorticalStructureTest` scans `src/main/.../cortical` and fails the default build on:
 
-- a numeric literal other than 0 and 1 without a provenance comment on its line: `// eq N p. NNN`,
-  `// Fig N p. NNN`, `// OR-n` (an open reading recorded in the RDR) or `// engineering: <reason>`;
+- a numeric literal other than 0 and 1 without a provenance comment on its line: `// eq N p. NN` or `// eq N p. NNN` (a two- or three-digit page),
+  `// Fig N p. NN`/`p. NNN`, `// OR-n` (an open reading recorded in the RDR) or `// engineering: <reason>`;
 - the shunting form's products, `(a - b) *` or `(a + b) *`, anywhere but `Kernels.shuntRate`;
 - a state value written by more than one layer per step, or a role kernel that branches on a circuit.
 
