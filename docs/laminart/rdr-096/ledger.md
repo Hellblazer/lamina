@@ -309,6 +309,94 @@ rule that a figure whose source is the 2000 paper cannot count for D1 to D4; a s
 `theV1OnlyAndSource2000FlagsAreTheRdrTables`. PAIRABLE is an upper bound: a pair is still admitted only when each member
 alone moves a measure with its predicted sign.
 
+## ART-7l1h.3: Step 0 runner and scorer rules where the RDR is silent (2026-12-07, before any Step 0 result is read)
+
+Recorded before any Step 0 result is read. None of these changes a criterion, a threshold or a sample class the RDR
+states. The runner is `Rdr096Step0` and `Rdr096Step0Runs`, the scorer `Rdr096Step0Scorer` and `Rdr096Step0Score`
+(`src/test/java/com/hellblazer/lamina/cortical/laminart/`).
+
+1. The 11 calibration stimuli are the nine of RDR-095 and two more: Fig 4 and Fig 5 with attention off, named
+   `FIG4_ATT_OFF` and `FIG5_ATT_OFF`. They are the `FIG4` and `FIG5` stimuli with the attention peak set to 0 (an all-zero
+   attention field); nothing else differs. G4(b) and G5(c) read them. Test: `theElevenStimuliAreTheNinePlusFigs4And5WithAttentionOff`.
+
+2. The printed model also runs at the FIG1_PAD reading (case `printed-pad8`): pad 8, a 42-cell lattice, the four Fig 1
+   stimuli at the four readings, 16 runs, from rest. They have two roles. They give A6's second start its pad 8 printed
+   state. And the scorer prints, for each, the largest difference between the pad 8 readout and the pad 4 readout on the
+   34 plotted cells, read through `LaminartReadout.fig1Index(cell, 8)`. That difference is a diagnostic. Nothing is
+   scored against the paper at pad 8 at Step 0. The 16 runs are counted in the 236 and are not among the 44 printed runs
+   the four-reading envelopes are built from. Test: `thePad8DiagnosticReadsThePlottedCellsThroughFig1IndexAndSaysSo`.
+
+3. Output files, in the layout above. A run writes `<STIM>.<start>.fp64.txt` (the RDR-095 line) and
+   `<STIM>.<start>.fp64-run.txt` (the run record, written last: its presence says the run is complete). A printed run that
+   converged also writes `<STIM>.rest.fp64-state.gz`, the full state a second start loads, in binary and exact, tagged with
+   the run's identity so another reading's state is refused. A second start whose printed run did not converge writes
+   `<STIM>.<start>.fp64-refused.txt` instead of a record (the RDR refuses a second start from a state that is not
+   converged). A run writes one of the record and the refusal, and writing either deletes the other, so a stale file of an
+   earlier attempt cannot contradict the new one; a printed run that does not converge also deletes its old state file.
+   The scorer writes one report for the phase, `step0/score.txt`, not one per case. Tests:
+   `aRunWritesARecordOrARefusalAndDeletesTheOtherSoNoStaleFileContradictsIt`, `aSecondStartIsRefusedWhenThePrintedRunDidNotConverge`.
+
+4. Positive control: it is ok only when the scorer says so (the variant passes against its own four-reading envelope, the
+   printed model's envelope misses it) and every Fig 1b run it read converged, rest starts at the four readings, both
+   curves. A control read from runs that did not converge says nothing. Its bistability (rest start against printed start)
+   is reported and is not part of ok. Tests: `aPositiveControlReadFromARunThatDidNotConvergeIsNotOk`,
+   `theSecondStartsOfThePositiveControlAreComparedAndABistableOneIsReportedButDoesNotMakeTheControlNotOk`.
+
+5. Shape criteria on a draw (scope rule, the "Draw convergence" rule above applied to G1 to G5). A draw that did not
+   converge or diverged on any of the 11 calibration stimuli fails every shape criterion on that draw, as it fails every
+   figure's power, whichever stimuli the criterion reads. A criterion holds on a draw when the draw converged on every
+   calibration stimulus and its margin is above 0. `drawsPassing` counts accordingly. Test:
+   `aDrawThatDidNotConvergeOnOneStimulusFailsEveryCriterionOfTheScopeOnThatDraw` (draws 1 to 4 fail on `FIG5_ATT_OFF`
+   alone, which only G5c reads, and G1 holds on 4 draws).
+
+6. Why a figure is underpowered. A draw fails a figure either by not converging on every calibration stimulus (n of the
+   eight draws; each fails every figure) or by converging and failing on amount (e); p draws pass, and p + n + e is 8.
+   A figure is underpowered when p is below 6. Three failing draws alone leave fewer than 6 passing (8 - 6 + 1 = 3). The
+   label of an underpowered figure:
+   - ENVELOPE: e is at least 3 and n is below 3. The envelope failures alone underpower it.
+   - NON_CONVERGENCE: n is at least 3 and e is below 3. The non-converged draws alone underpower it.
+   - BOTH: e and n are each at least 3.
+   - JOINT: e and n are each below 3. Neither alone underpowers the figure and together they do.
+   For each non-converged draw the scorer also reads the figure's amount from that draw's readout, ignoring convergence,
+   and prints how many of those draws would pass on amount. That is evidence and is not used in the label. The report prints
+   n, e and the label per figure. The label changes the wording of the close and never the stop, which is the RDR's: fewer
+   than two figures keep their value samples. The close is "inconclusive: envelope too narrow" when the envelope alone
+   underpowers every underpowered figure. Otherwise the close names the causes per figure ("envelope too narrow" only for
+   the ENVELOPE figures; for JOINT it says neither alone underpowers the figure). A PROCEED never says "envelope too
+   narrow" without the cause: with n below 3 (the only way to proceed, since n of 3 or more leaves every figure at 5 or
+   fewer) a figure's failures are ENVELOPE or JOINT. Tests: `theCauseLabelIs...` (four), `aMixOfCausesNames...`,
+   `aProceedNamesTheCause...`, `theCauseLabelOfARunComesFrom...`.
+
+7. A printed run at the default pad that did not converge stays in the printed model's four-reading envelope, the baselines and the shape
+   criteria, and its readout is used as it stands. The RDR is silent on it. Its second starts are refused. Until it
+   converges, or Sam rules otherwise, the report marks the null control, the power result and the stop decision
+   PROVISIONAL. A NaN in a readout at a compared sample stops the scorer (no envelope is built from it); a NaN at a
+   clipped-end sample, which is never compared, is read as 0. Tests:
+   `aPrintedRunThatDidNotConvergeStaysInTheEnvelopeAndMakesTheNullControlThePowerAndTheStopProvisional`,
+   `aNaNAtAComparedSampleOfAPrintedRunIsRefusedAndAtASampleNeverComparedIsNot`. A pad 8 run (`printed-pad8`) that did not
+   converge is reported apart: only the pad 8 diagnostic reads it, its second starts are refused, and it makes nothing
+   PROVISIONAL. Test: `aPad8RunThatDidNotConvergeIsReportedApartAndMakesNothingProvisional`.
+
+8. Bistability reads the compared samples only. The compared samples of a stimulus are the readout cells at which the
+   digitized figure it is read for has a sample that is not clipped-end (a cell between samples, such as Fig 4c cell 18 or
+   Fig 1b without flankers cell 4, is not compared). An attention-off stimulus uses its attention-on stimulus' cells. The
+   difference is strictly above 0.01 ("ART-7l1h.1: harness rules", item 5). Tests: `bistabilityCountsTheComparedSamplesOnly`,
+   `theComparedCellsOfAStimulusAreItsFiguresDigitizedSamples`.
+
+9. The check "held in fewer than half the draws" ("Rules this ledger fixes", item 1) counts a non-converged draw as not holding, for every criterion
+   (item 5 of this section, the scope rule). It stays report-only and goes to Sam; the trigger of that item 1 (a criterion the printed model
+   fails in more draws than it passes) is unchanged, and the report prints how many draws did not converge beside each
+   flagged criterion so the two causes are told apart. Test:
+   `aCriterionHeldInFewerThanHalfTheDrawsIsFlaggedForSamAndNothingIsChanged`.
+
+10. The records of the positive and power groups omit the per-cell layer 6 x and layer 4 y by default, and say so in a
+    header line; `-Dlaminart.step0.cells=true` keeps them. The printed group always keeps them, because A1a reads them.
+    Test: `aControlsRecordOmitsTheCellsByDefaultAndThePrintedRecordNeverDoes`.
+
+11. Final scoring (`Rdr096Step0Score`, the default) requires all three groups on disk and a decision, and fails otherwise.
+    `-Dlaminart.step0.partial=true` scores the printed group alone before the other groups exist; such a report is
+    provisional and is not a result.
+
 ## Tries
 
 Nothing has been scored. Each row below is added when a run's result is recorded: the case, the readings and starts
