@@ -15,3 +15,6 @@ __pycache__/
 *.db
 .beads-credential-key
 .beads/proxieddb/
+
+# lab-remote output
+lab-out/

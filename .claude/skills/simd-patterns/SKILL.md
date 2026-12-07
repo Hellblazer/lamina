@@ -1,40 +1,48 @@
 ---
 name: simd-patterns
-description: Use when adding Vector API (FloatVector) code to lamina, vectorizing a kernel or pathway term, writing a hand-fused oracle step, or changing the state slab layout.
+description: Use when adding Vector API (FloatVector) code to lamina, vectorizing a kernel or a layer loop, writing a hand-fused oracle step, or changing the state slab layout.
 ---
 
 # SIMD in lamina
 
-lamina's kernels are scalar today. The layout was chosen so SIMD can be added without changing it. Before
-vectorizing, read the bit-identity rules below: most of lamina's tests compare exactly.
+The design of record is RDR-093, "Performance design" (Buffers, Reductions, Equivalence, Phasing). SIMD is
+phase P2: its own bead (ART-q1c2.3), triggered by the follow-on's sizes (RDR-094 Gap 3, `lamina-8jf`). Read
+that section before starting; this skill is a checklist over it.
 
-## Layout (already in place)
+## The layout, and what SIMD changes
 
-- Each area's state is one `float[]` laid out [variable][cell][batch], batch innermost.
-- Every kernel takes (array, offset, cells, batch). One variable's cells times batch is one contiguous
-  run, so elementwise terms vectorize over that run.
-- Reductions are per batch member. With batch > 1 a vector holds several members; never reduce across
-  lanes that hold different members.
+- Each area's state is one `float[]` laid out [variable][cell][batch], batch innermost, with a fixed
+  offset per variable. Kernels take (array, offset, cells, batch). Offsets, the slab, and the module and
+  pathway records carry over to SIMD.
+- As built, the layer loops evaluate terms per cell and per batch member (`TermSet.eval` inside
+  `for cell { for member { ... } }`), and only `TermSet.fill` runs over a whole run. SIMD over cells or the
+  batch turns those loops over, so it rewrites layer loops as well as kernel bodies.
 
-## Vector API rules
+## Rules from RDR-093
 
-- `FloatVector.SPECIES_PREFERRED` in a `static final` field only, never an instance field.
-- `SPECIES.loopBound(n)` for the vector part and a scalar tail, or pad the slab so there is no tail.
-- Broadcast constants (dt, decay, ceiling) once, outside the loop.
-- Keep values in registers across all terms of the rate; no store and reload between terms.
-- Branchless conditionals with masked `blend`.
-- Below about 64 elements scalar usually wins; measure with JMH before keeping a vector path.
+- A horizontal reduction (`reduceLanes`) is legal only when the lanes are cells of one network. When lanes
+  are batch members, per-member sums (G, off-surround totals) are vertical adds; `reduceLanes` never crosses
+  a batch.
+- Never-driven lanes: masked blends and FMA on zero inputs must return exactly 0.0f. The never-driven
+  invariant runs in the SIMD suite at every vector width.
+- Equivalence: elementwise kernels are bit-identical to a test-side scalar reference that calls `Math.fma`
+  in the same places as the vector code. The production scalar path is unchanged and stays the oracle; kit
+  changes must leave it bit-identical (`CartwordBitIdentityTest` pins digests). Reductions reorder sums and
+  are held to |delta| <= n * 2^-24 * sum|terms|. Full runs use the three measures (event times within one
+  step, peaks and pointwise within 1e-5) at every width from 64 to 512 bits and at sizes 1, lanes - 1,
+  lanes, lanes + 1 and 3,609.
+- P2 lands only with that equivalence test and a JMH number against a hand-fused scalar step, with its
+  target ratio stated before it starts. It may not change a fidelity or figure gate's tolerance.
 
-## Bit identity
+## Vector API habits
 
-- `fma` rounds once; `mul` then `add` rounds twice. A vector path that uses `fma` where the scalar path
-  does not will not be bit-identical, and the kit's tests (cARTWORD across kit changes, batch equals
-  single runs) compare exactly. Either match the scalar operation order exactly or change the scalar path
-  too, in the same commit, and say so.
-- Lane-wise reductions sum in a different order from a scalar loop. Any reduction that feeds a compared
-  value needs the same order, or the test's bound must be stated in ulps.
+- `FloatVector.SPECIES_PREFERRED` in a `static final` field only.
+- `SPECIES.loopBound(n)` plus a scalar tail, or pad so there is none; the size list above covers tails.
+- Broadcast constants once, outside the loop; keep values in registers across all terms of the rate.
+- Crossover figures (scalar below about 64 elements, SIMD to about 65,000) are ART measurements;
+  re-measure with JMH.
 
 ## Build
 
-The pom does not enable the incubator module yet. A vector path needs `--add-modules
-jdk.incubator.vector` in the compiler arguments and the surefire `argLine`, and in the JMH run.
+P2 adds `--add-modules jdk.incubator.vector` to the compiler arguments and the surefire `argLine`
+(RDR-093 Phasing). The pom does not have it yet.

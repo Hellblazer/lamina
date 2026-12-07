@@ -40,7 +40,8 @@ ARTMAP; Distributed Prediction and Hierarchical Knowledge Discovery by
 ARTMAP). Carpenter's primaries (default ARTMAP 2003, ARTMAP-IC 1998,
 dARTMAP 1997, Carpenter & Milenova 2000) are not indexed; where a point
 needs them, say so and mark it. The RDR-086 and RDR-087 files in the
-ART repository (docs/rdr) record this project's own calibration lessons (per-state TV,
+ART repository (Hellblazer/ART, local checkout
+/Users/hal.hildebrand/git/ART/docs/rdr) record the ART project's calibration lessons (per-state TV,
 resolution versus calibration, the Step 0b ceiling); read them.
 
 ## Output contract

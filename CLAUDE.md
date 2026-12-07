@@ -68,16 +68,19 @@ Java 25, Maven through the wrapper.
 ./mvnw test -Dsurefire.excludedGroups=none             # include the tests tagged slow
 ```
 
-Long experiment runs are tagged `@Tag("slow")` and skipped by default through the
-`surefire.excludedGroups` property. Override it with `-Dsurefire.excludedGroups=...`; never `-Dgroups`,
-which replaces the pom's exclusions. The slow gates are outside CI, so every RDR that adds one names the
-run that protects it.
+Long experiment runs are tagged `@Tag("slow")` and skipped by default through the pom property
+`surefire.excludedGroups` (default `slow`). Run them with `-Dsurefire.excludedGroups=none` and check that the
+"Tests run" count includes the slow tests you meant to run. `-DexcludedGroups` is ignored here, and `-Dgroups=slow` or `-Dtest` without the override skips the slow
+tests silently: an all-slow class such as `Kg14SelectivityTest` runs zero tests, a mixed class such as
+`Kg14OracleTest` runs only its default methods, and both report BUILD SUCCESS. The slow gates are outside CI, so
+every RDR that adds one names the run that protects it.
 
 A full build or a slow run on the laptop goes through `lab-remote`, started in the background with its
 output redirected to a file. A single test class runs locally.
 
-JMH benchmarks are test-classpath classes with a `main` (`CartwordStepBenchmark`,
-`MaskingBenchmark`, `BottomUpBenchmark`, `Kg14StepBenchmark`). cARTWORD's logs are in `docs/cartword/bench/`;
+JMH benchmarks are test-classpath classes; `CartwordStepBenchmark`, `MaskingBenchmark` and
+`Kg14StepBenchmark` have a `main`, and `BottomUpBenchmark` has none: run it
+through `org.openjdk.jmh.Main BottomUpBenchmark` on the test classpath. cARTWORD's logs are in `docs/cartword/bench/`;
 the KG14 results are recorded in RDR-094 (discovery 15).
 
 ## Architecture Overview
@@ -92,7 +95,7 @@ models from them. The README has the full picture and figures.
 | `cortical.layer` | `Layer6`, `Layer4` and `Layer23` role kernels, the `Shunt` constants and `RateCheck`. |
 | `cortical.module` | `CorticalModule` (one state slab per area, ping-pong buffers) and the `Projection`s that join areas. |
 | `cortical.cartword`, `cortical.listparse`, `cortical.kg14` | Assemblies of published circuits on the kit, with their parameters and protocols. |
-| `dynamics` | Earlier hand-written ports (LIST PARSE, the Kazerounian and Grossberg 2014 working memory and masking field). They are the legacy subjects the kit ports are tested against, until the learning RDR moves them. |
+| `dynamics` | Earlier hand-written ports (LIST PARSE, the Kazerounian and Grossberg 2014 working memory and masking field). They are the legacy oracles the kit ports are tested against step for step, and they stay until the learning RDR (ART-q1c2.6) moves their learning laws; do not delete them as replaced code. |
 
 A circuit is an assembly: role kernels given sets of terms, inside modules, joined by projections. Role
 kernels never branch on a circuit; a paper's reading options are description data.
@@ -123,6 +126,17 @@ and asserts a quantitative match to a paper figure or an analytical equilibrium.
 code is not a figure match. Where the printed model does not reproduce its own figure, the class javadoc
 and the RDR say so. Calibrated constants are marked as calibrated, with the rule that chose them.
 
+### Source rules enforced by tests
+
+`CorticalStructureTest` scans `src/main/.../cortical` and fails the default build on:
+
+- a numeric literal other than 0 and 1 without a provenance comment on its line: `// eq N p. NNN`,
+  `// Fig N p. NNN`, `// OR-n` (an open reading recorded in the RDR) or `// engineering: <reason>`;
+- the shunting form's products, `(a - b) *` or `(a + b) *`, anywhere but `Kernels.shuntRate`;
+- a state value written by more than one layer per step, or a role kernel that branches on a circuit.
+
+Every source file starts with `// SPDX-License-Identifier: AGPL-3.0-or-later`.
+
 ### Kit changes
 
 A change to a kernel, term or layer gets a K-numbered record in its RDR and must leave existing circuits
@@ -133,7 +147,8 @@ change, and the RDR records the number.
 
 - `ode-integration`: layers, terms, porting a paper, time steps, fidelity tests.
 - `simd-patterns` and `gpu-memory`: before adding Vector API, native memory or GPU code. Neither exists
-  in lamina yet, and adding GPU code is an RDR decision.
+  in lamina yet. Both are designed in RDR-093 "Performance design" as phases P2 (SIMD) and P3 (GPU), each
+  its own bead, triggered by the follow-on's sizes (RDR-094 Gap 3); they need no new RDR.
 - `grossberg`, `bullock`, `interp`, `carpenter-review`: the research actors of ART's RDR-088 seminar,
   for questions the theory itself must answer, cited to T3.
 
@@ -142,8 +157,8 @@ change, and the RDR records the number.
 Write an RDR when a future developer would ask why something was done: a new circuit on the kit, a kit
 change, an algorithm or calibration choice. Bug fixes and small refactors do not need one. Check
 `docs/rdr/` before significant work. Use the `/conexus:rdr-*` skills for every lifecycle step; never edit
-an RDR's status by hand. Documents are plain prose: no bold lead-in bullets, no slogans, and no
-attribution of decisions to people.
+an RDR's status by hand. RDR prose follows `docs/rdr/REGISTER.md`. Documents are plain prose: no bold
+lead-in bullets, no slogans, and no attribution of decisions to people.
 
 ### Git
 

@@ -24,15 +24,22 @@ approximations of an ODE.
 timeScale * dx/dt = -decay x + (ceiling - e x) P - (x + floor) Q
 ```
 
-P is the excitatory drive and Q the inhibitory one. `e` is 1 (shunting) or 0 with ceiling 1 (additive in
+P is the excitatory drive and Q the inhibitory one. `floor` is a positive magnitude: the activity is
+bounded below by -floor (floor 0 keeps it non-negative). `e` is 1 (shunting) or 0 with ceiling 1 (additive in
 its drive, kit record K51). It is a multiplier, never a branch. The rate itself is
 `Kernels.shuntRate`; signal functions (rectified, Hill, Heaviside) are in `Kernels` and `Signal`.
 
 ## Porting a paper onto the kit
 
-- A circuit is an assembly: `Layer6`, `Layer4` and `Layer23` role kernels, each given a `TermSet` of
-  pathway terms (`Linear`, `Rectified`, `Gated`, `Hill`, `WeightedSum`, `OffSurround`, `Masking`,
-  `FactoredMasking`, `Habituated`, `RateGate`, ...), inside a `CorticalModule`, joined by `Projection`s.
+- A circuit is an assembly of role kernels inside `CorticalModule`s joined by `Projection`s. Where each
+  piece goes:
+  - Drive and inhibition terms are `Term`s, a sealed set: `Linear`, `Gated`, `Rectified`, `Hill`,
+    `GatedHill`, `HillOfGated`, `HillTimesGate`. The layer builds its own `TermSet` from them.
+  - Each layer constructor takes its other parts as separate arguments: `Layer6(offset, cells, shunt,
+    drives, modulatory, surround, gates, rateGate)`, `Layer4(offset, cells, shunt, drives, surround, gates,
+    rateGate)`, `Layer23(offset, cells, shunt, drives, inhibition, gates, rateGate)`.
+  - Reductions shared across a module (`Total`, `WeightedSum`, `Masking` and `FactoredMasking`) go to the
+    `CorticalModule` constructor and are read by terms through the scratch buffer.
 - Write the equation-to-kit table first: one row per term, its kit form, and whether it needs a kit
   change. A kit change gets a K-number record and must leave existing circuits bit-identical.
 - Role kernels never branch on a circuit. A paper's reading options are description data.
@@ -60,14 +67,18 @@ its drive, kit record K51). It is a multiplier, never a branch. The rate itself 
 - `RateCheck` (on in tests through `-Dlamina.cortical.rateCheck=true`, bound 1.5) bounds how far one step
   moves an activity. It is not a stability bound; check the self-derivative times dt separately.
 
-## Higher order and convergence
+## Integration order
 
-- When Euler is not accurate enough, RK4 with pre-allocated k1..k4 slabs reused across steps.
-- Convergence: a max-norm of the per-step change, one reduction per batch member, compared to a stated
-  threshold.
+The kit integrates by simultaneous explicit Euler (RDR-093 OR-4), and the fidelity checks treat a step as
+first order. When Euler error matters, halve dt by the rule above. A higher-order method (RK4 with
+pre-allocated stage slabs) or a convergence test would be a kit change with its own K record; neither
+exists.
 
 ## Tests
 
-Long experiment runs are tagged `@Tag("slow")` and skipped by default
-(`surefire.excludedGroups=slow`). Run them with `-Dsurefire.excludedGroups=none`; never `-Dgroups`.
-Slow gates are outside CI, so say in the RDR which run protects each one.
+Long experiment runs are tagged `@Tag("slow")` and skipped by default through the pom property
+`surefire.excludedGroups` (default `slow`). To run one: `-Dsurefire.excludedGroups=none`, and check that the
+"Tests run" count includes the slow tests you meant to run. `-DexcludedGroups` is ignored here, and `-Dgroups=slow` or `-Dtest` without the override skips the slow
+tests silently: an all-slow class such as `Kg14SelectivityTest` runs zero tests, a mixed class such as
+`Kg14OracleTest` runs only its default methods, and both report BUILD SUCCESS. Slow gates are outside CI, so say
+in the RDR which run protects each one.
