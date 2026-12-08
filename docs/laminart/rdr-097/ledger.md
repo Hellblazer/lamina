@@ -59,7 +59,7 @@ already admitted at 0.02 re-runs only Figs 4 and 5; its directory holds those an
 
 ## The switches (ART-paqy.1)
 
-Every switch is off by default. `LaminartEquations.Options` carries the three that change the equations; the others are
+Every switch is off by default. `LaminartEquations.Options` carries the five that change the equations; the others are
 on the stimulus and the readout. With every one off the copy is the printed model.
 
 | Switch | Where it is set |
@@ -67,6 +67,8 @@ on the stimulus and the readout. With every one off the copy is the printed mode
 | H_V2 scale | `Options.hV2Scale`, default 1; scales every tap of V2's layer 2/3 H kernels, V1's are not touched |
 | Reflecting boundary | `Options.reflect`; a tap outside the grid reads the mirrored cell, the edge cell not repeated. At the layer 2/3 H, layer 4 W and eqs 8-9 simple-cell convolutions, not at the retina (eqs 1-2) or the LGN (eq 7) |
 | Symmetrised W | `Options.symmetrisedW`; each W kernel becomes the mean of itself and its three mirror images, equal to each of them exactly |
+| V1 T+ scale (ART-paqy.24) | `Options.tPlusV1Scale`, default 1; one factor on the four entries of V1's T+ matrix. V2's T+ stays `Params.tPlusV2Scale` times the printed matrix, not times the scaled V1 one. Commit: to be filled in when committed |
+| H_V1 scale (ART-paqy.24) | `Options.hV1Scale`, default 1; one factor on every tap of V1's layer 2/3 H kernels, which also drive V1's interneurons (eq 21), as the H_V2 scale's do for V2; V2's are not touched. Commit: to be filled in when committed |
 | Padded Fig 4 grid | `LaminartStimuli.FIG4.build(..., colPad, options)` with `colPad` = 12 (`FIG4_COL_PAD`); the attention centre moves to column 5.5 + 12 |
 | Blank stimulus | `LaminartStimuli.buildBlank(..., attPeak, colPad, options)`; zero input on the Fig 4 grid |
 | Per-cell rate trace | `LaminartEquations.cellDxDt()`; per grid cell, the largest rate of change of the last step over every population of both areas; its largest value is `maxDxDt` |
@@ -77,6 +79,9 @@ removes the column-edge effect and not the row-edge one. Phase 0 step 2 reports 
 
 The readout of a padded lattice is the same 51 cells: `LaminartReadout.fig45Pad(cols)` gives the pad and cell `n` is at
 column `n - 1 + pad`.
+
+`Options.toString()` names the V1 T+ scale and the H_V1 scale only when one is not 1, so with both at 1 it is the
+three-switch text and the circuit fingerprint of the committed run records under `runs/` still matches.
 
 Inertness. `LaminartRdr097InertnessTest` runs Figs 4 and 5, attention on and off, from rest under `Spec.RDR096` through the
 new construction path with every switch off and compares them with `docs/laminart/rdr-096/step0/printed/CENTRE`: the

@@ -226,7 +226,7 @@ class LaminartParamsTest {
         var eq = new LaminartEquations(5, 7, LaminartEquationsStepTest.raster(), 0, 0, 0, Bin.CENTRE, false, true, p);
         for (int r = 0; r < K; r++) for (int k = 0; k < K; k++) {
             assertEquals(T_PLUS[r][k], eq.v2.tPlus[r][k], 0, "V2 scale 1 is T+ itself");
-            assertEquals(T_PLUS[r][k], eq.v1.tPlus[r][k], 0, "V1 is never scaled");
+            assertEquals(T_PLUS[r][k], eq.v1.tPlus[r][k], 0, "tPlusV2Scale never scales V1");
         }
         var printed = new LaminartEquations(5, 7, LaminartEquationsStepTest.raster(), 0, 0, 0, Bin.CENTRE, false);
         for (int r = 0; r < K; r++) for (int k = 0; k < K; k++) {

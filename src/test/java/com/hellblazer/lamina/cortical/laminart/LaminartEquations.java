@@ -96,18 +96,40 @@ public final class LaminartEquations {
      * of eqs 8-9. It does not apply to the retina (eqs 1-2) or the LGN (eq 7), which stay zero outside the grid.
      * <li>{@code symmetrisedW}: each W kernel is replaced by the mean of itself and its left-right, up-down and
      * both-axes mirror images, so that it equals each of them exactly.
+     * <li>{@code tPlusV1Scale}: one factor on the four entries of V1's T+ matrix; 1 leaves them as printed. V2's T+ is
+     * not affected: it is {@code Params.tPlusV2Scale} times the printed T+, never times the scaled V1 matrix.
+     * <li>{@code hV1Scale}: one factor on every tap of V1's layer 2/3 H kernels; 1 leaves the taps as printed. The same
+     * taps drive V1's interneurons (eq 21), as {@code hV2Scale}'s do for V2, so the factor scales that drive too. V2's H
+     * kernels are not affected.
      * </ul>
+     *
+     * {@link #toString()} names {@code tPlusV1Scale} and {@code hV1Scale} only when one of them is not 1, so that with
+     * both at 1 the text is the three-switch text of the committed RDR-097 run records, which {@code Rdr097Runner} compares
+     * as the run's circuit fingerprint.
      */
-    public record Options(double hV2Scale, boolean reflect, boolean symmetrisedW) {
-        public static final Options OFF = new Options(1, false, false);
+    public record Options(double hV2Scale, boolean reflect, boolean symmetrisedW, double tPlusV1Scale, double hV1Scale) {
+        public static final Options OFF = new Options(1, false, false, 1, 1);
 
         public Options {
             if (!Double.isFinite(hV2Scale) || hV2Scale < 0) throw new IllegalArgumentException("H_V2 scale must be finite and not negative: " + hV2Scale);
+            if (!Double.isFinite(tPlusV1Scale) || tPlusV1Scale < 0) throw new IllegalArgumentException("V1 T+ scale must be finite and not negative: " + tPlusV1Scale);
+            if (!Double.isFinite(hV1Scale) || hV1Scale < 0) throw new IllegalArgumentException("H_V1 scale must be finite and not negative: " + hV1Scale);
         }
 
-        public Options withHV2Scale(double v) { return new Options(v, reflect, symmetrisedW); }
-        public Options withReflect(boolean v) { return new Options(hV2Scale, v, symmetrisedW); }
-        public Options withSymmetrisedW(boolean v) { return new Options(hV2Scale, reflect, v); }
+        /** The three older switches, the V1 T+ scale and the H_V1 scale at 1. */
+        public Options(double hV2Scale, boolean reflect, boolean symmetrisedW) { this(hV2Scale, reflect, symmetrisedW, 1, 1); }
+
+        public Options withHV2Scale(double v) { return new Options(v, reflect, symmetrisedW, tPlusV1Scale, hV1Scale); }
+        public Options withReflect(boolean v) { return new Options(hV2Scale, v, symmetrisedW, tPlusV1Scale, hV1Scale); }
+        public Options withSymmetrisedW(boolean v) { return new Options(hV2Scale, reflect, v, tPlusV1Scale, hV1Scale); }
+        public Options withTPlusV1Scale(double v) { return new Options(hV2Scale, reflect, symmetrisedW, v, hV1Scale); }
+        public Options withHV1Scale(double v) { return new Options(hV2Scale, reflect, symmetrisedW, tPlusV1Scale, v); }
+
+        @Override
+        public String toString() {
+            String base = "Options[hV2Scale=" + hV2Scale + ", reflect=" + reflect + ", symmetrisedW=" + symmetrisedW;
+            return tPlusV1Scale == 1 && hV1Scale == 1 ? base + "]" : base + ", tPlusV1Scale=" + tPlusV1Scale + ", hV1Scale=" + hV1Scale + "]";
+        }
     }
 
     record Tap(int da, int db, double w) {}
@@ -155,10 +177,10 @@ public final class LaminartEquations {
             wMinusM = new double[nk]; wPlusM = new double[nk]; hF = new double[nk]; tpS = new double[nk]; tmS = new double[nk];
             wPlus = wSet("w-plus", bin);
             wMinus = wSet("w-minus", bin);
-            double hScale = isV1 ? 1 : options.hV2Scale();
+            double hScale = isV1 ? options.hV1Scale() : options.hV2Scale();
             h = new Tap[][] {taps(kernel(isV1 ? "h-v1-r1-k1" : "h-v2-r1-k1", bin), hScale),
                              taps(kernel(isV1 ? "h-v1-r2-k2" : "h-v2-r2-k2", bin), hScale)};
-            double sc = isV1 ? 1 : params.tPlusV2Scale();
+            double sc = isV1 ? options.tPlusV1Scale() : params.tPlusV2Scale();
             tPlus = new double[K][K];
             for (int r = 0; r < K; r++) for (int k = 0; k < K; k++) tPlus[r][k] = sc * T_PLUS[r][k];
         }

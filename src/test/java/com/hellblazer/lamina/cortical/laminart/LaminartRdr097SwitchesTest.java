@@ -20,7 +20,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * RDR-097 Prerequisites: the switches of the reference copy (H_V2 scale, reflecting boundary, symmetrised W), the Fig 4
+ * RDR-097 Prerequisites: the switches of the reference copy (H_V2 scale, reflecting boundary, symmetrised W, V1 T+ scale,
+ * H_V1 scale), the Fig 4
  * grid padded by 12 columns, the blank stimulus, the per-cell rate trace and the row-5 perturbation. Each has a test of
  * its effect on a small hand-built case, against an expectation computed in the test and not from the code under test.
  * That each is inert when off, against the committed RDR-096 records, is {@link LaminartRdr097InertnessTest}.
@@ -77,6 +78,176 @@ class LaminartRdr097SwitchesTest {
         assertEquals(Options.OFF, seven.options, "the constructors that name no options build with every switch off");
         assertThrows(IllegalArgumentException.class, () -> new Options(-.1, false, false));
         assertThrows(IllegalArgumentException.class, () -> new Options(Double.NaN, false, false));
+    }
+
+    // ---------------------------------------------------------------- V1 T+ scale and H_V1 scale
+
+    @Test
+    void theV1TPlusAndHV1ScalesAreOffInTheDefaultOptionsAndRoundTrip() {
+        var off = Options.OFF;
+        assertEquals(1.0, off.tPlusV1Scale());
+        assertEquals(1.0, off.hV1Scale());
+        assertEquals(off, new Options(1, false, false, 1, 1));
+        assertEquals(new Options(1, false, false), off, "the three-switch constructor leaves both at 1");
+        assertEquals(new Options(.8, true, true, .7, .6),
+                     off.withHV2Scale(.8).withReflect(true).withSymmetrisedW(true).withTPlusV1Scale(.7).withHV1Scale(.6));
+        assertEquals(.7, off.withTPlusV1Scale(.7).tPlusV1Scale());
+        assertEquals(1.0, off.withTPlusV1Scale(.7).hV1Scale(), "each copy changes one switch");
+        assertEquals(.6, off.withHV1Scale(.6).hV1Scale());
+        assertEquals(1.0, off.withHV1Scale(.6).tPlusV1Scale(), "each copy changes one switch");
+        assertEquals(off, off.withTPlusV1Scale(.7).withTPlusV1Scale(1).withHV1Scale(.6).withHV1Scale(1));
+    }
+
+    @Test
+    void aV1TPlusOrHV1ScaleThatIsNotFiniteOrIsNegativeIsRejected() {
+        for (double bad : new double[] {-.1, Double.NaN, Double.POSITIVE_INFINITY, Double.NEGATIVE_INFINITY}) {
+            assertThrows(IllegalArgumentException.class, () -> new Options(1, false, false, bad, 1), "T+ V1 " + bad);
+            assertThrows(IllegalArgumentException.class, () -> new Options(1, false, false, 1, bad), "H_V1 " + bad);
+            assertThrows(IllegalArgumentException.class, () -> Options.OFF.withTPlusV1Scale(bad), "withTPlusV1Scale " + bad);
+            assertThrows(IllegalArgumentException.class, () -> Options.OFF.withHV1Scale(bad), "withHV1Scale " + bad);
+        }
+        assertEquals(0.0, Options.OFF.withTPlusV1Scale(0).tPlusV1Scale(), "zero is allowed");
+        assertEquals(0.0, Options.OFF.withHV1Scale(0).hV1Scale(), "zero is allowed");
+    }
+
+    @Test
+    void optionsTextIsTheThreeSwitchTextWhileBothV1ScalesAreOneSoRunFingerprintsStillMatch() {
+        assertEquals("Options[hV2Scale=1.0, reflect=false, symmetrisedW=false]", Options.OFF.toString());
+        assertEquals("Options[hV2Scale=0.5, reflect=true, symmetrisedW=true]",
+                     new Options(.5, true, true).withTPlusV1Scale(1).withHV1Scale(1).toString());
+        assertEquals("Options[hV2Scale=1.0, reflect=true, symmetrisedW=false]", new Options(1, true, false).toString(),
+                     "the literal of the committed run records");
+        var t = Options.OFF.withTPlusV1Scale(.8).toString();
+        var h = Options.OFF.withHV1Scale(.8).toString();
+        assertEquals("Options[hV2Scale=1.0, reflect=false, symmetrisedW=false, tPlusV1Scale=0.8, hV1Scale=1.0]", t);
+        assertEquals("Options[hV2Scale=1.0, reflect=false, symmetrisedW=false, tPlusV1Scale=1.0, hV1Scale=0.8]", h);
+        assertFalse(t.equals(Options.OFF.toString()) || h.equals(Options.OFF.toString()) || t.equals(h),
+                    "a switch that is on changes the fingerprint");
+    }
+
+    @Test
+    void tPlusV1ScaleMultipliesV1sFourEntriesAndLeavesV2sTPlusAndEveryHBitForBit() {
+        var printed = lattice(Options.OFF);
+        var scaled = lattice(Options.OFF.withTPlusV1Scale(.8));
+        double[][] t = {{.9032, .1282}, {.1384, .8443}};
+        for (int r = 0; r < 2; r++) for (int k = 0; k < 2; k++) {
+            assertEquals(t[r][k], printed.v1.tPlus[r][k], 0, "printed V1 T+ [" + r + "][" + k + "]");
+            assertEquals(.8 * t[r][k], scaled.v1.tPlus[r][k], 0, "V1 T+ [" + r + "][" + k + "] is 0.8 times the printed entry");
+            assertEquals(.625 * t[r][k], scaled.v2.tPlus[r][k], 0, "V2 T+ is tPlusV2Scale times the printed entry, not times V1's");
+            assertEquals(printed.v2.tPlus[r][k], scaled.v2.tPlus[r][k], 0, "V2's T+ is bit for bit as it was");
+        }
+        for (int k = 0; k < 2; k++) {
+            assertArrayEquals(printed.v1.h[k], scaled.v1.h[k], "H_V1 is unchanged");
+            assertArrayEquals(printed.v2.h[k], scaled.v2.h[k], "H_V2 is unchanged");
+            assertArrayEquals(printed.v1.wPlus[0][k], scaled.v1.wPlus[0][k], "W is unchanged");
+            assertArrayEquals(printed.v1.wMinus[1][k], scaled.v1.wMinus[1][k], "W is unchanged");
+        }
+    }
+
+    @Test
+    void tPlusV1ScaleLeavesV2sTPlusAsTheV2ScaleTimesThePrintedMatrixWhateverTheV1Scale() {
+        var params = Params.PRINTED.withTPlusV2Scale(.4);
+        for (double sc : new double[] {0, .3, 1, 2}) {
+            var eq = new LaminartEquations(R, C, new double[N], 0, 0, 0, Bin.CENTRE, false, true, params, Options.OFF.withTPlusV1Scale(sc));
+            double[][] t = {{.9032, .1282}, {.1384, .8443}};
+            for (int r = 0; r < 2; r++) for (int k = 0; k < 2; k++) {
+                assertEquals(.4 * t[r][k], eq.v2.tPlus[r][k], 0, "V2 [" + r + "][" + k + "] at V1 scale " + sc);
+                assertEquals(sc * t[r][k], eq.v1.tPlus[r][k], 0, "V1 [" + r + "][" + k + "] at V1 scale " + sc);
+            }
+        }
+    }
+
+    @Test
+    void hV1ScaleMultipliesEveryV1TapAndLeavesV2sHAndTPlusAndWBitForBit() {
+        var printed = lattice(Options.OFF);
+        var scaled = lattice(Options.OFF.withHV1Scale(.8));
+        for (int k = 0; k < 2; k++) {
+            var a = printed.v1.h[k];
+            var b = scaled.v1.h[k];
+            assertEquals(a.length, b.length, "no tap is added or dropped");
+            assertTrue(a.length > 20, "taps " + a.length);
+            for (int t = 0; t < a.length; t++) {
+                assertEquals(a[t].da(), b[t].da());
+                assertEquals(a[t].db(), b[t].db());
+                assertEquals(.8 * a[t].w(), b[t].w(), 0, "tap " + t + " of plane " + k);
+            }
+            assertArrayEquals(printed.v2.h[k], scaled.v2.h[k], "H_V2 is unchanged");
+            assertArrayEquals(printed.v1.wPlus[0][k], scaled.v1.wPlus[0][k], "W is unchanged");
+            assertArrayEquals(printed.v2.wMinus[1][k], scaled.v2.wMinus[1][k], "W is unchanged");
+        }
+        for (int r = 0; r < 2; r++) {
+            assertArrayEquals(printed.v1.tPlus[r], scaled.v1.tPlus[r], "V1 T+ is unchanged");
+            assertArrayEquals(printed.v2.tPlus[r], scaled.v2.tPlus[r], "V2 T+ is unchanged");
+        }
+    }
+
+    @Test
+    void hV1ScaleMovesV1sLateralDriveAndNotV2s() {
+        double[] drive2 = new double[2];
+        double[] drive1 = new double[2];
+        int i = 0;
+        for (double sc : new double[] {1, .8}) {
+            var eq = lattice(Options.OFF.withHV1Scale(sc));
+            eq.v1.z[N + 10 * C + 10] = .5;
+            eq.v2.z[N + 10 * C + 10] = .5;
+            eq.step(.1);
+            for (int c = N; c < 2 * N; c++) {
+                drive2[i] += Math.abs(eq.v2.hF[c]);
+                drive1[i] += Math.abs(eq.v1.hF[c]);
+            }
+            i++;
+        }
+        assertTrue(drive1[0] > 0);
+        assertEquals(.8 * drive1[0], drive1[1], 1e-14, "V1's H drive, the drive of its interneurons too, is 0.8 times the printed one");
+        assertEquals(drive2[0], drive2[1], 0, "V2's is not");
+    }
+
+    @Test
+    void hV1ScaleMovesTheDriveOfV1sInterneuronsByTheSameFactor() {
+        // eq 21 from rest: s' = dt DELTA_S (sum H F(z) + a_inhib att), linear in the H term, so the change the H term
+        // makes (scale minus scale 0, which drops every tap) is 0.8 times as large at 0.8
+        double[][] s1 = new double[3][], s2 = new double[3][];
+        double[] scales = {0, 1, .8};
+        for (int j = 0; j < 3; j++) {
+            var eq = lattice(Options.OFF.withHV1Scale(scales[j]));
+            eq.v1.z[N + 10 * C + 10] = .5;
+            eq.v2.z[N + 10 * C + 10] = .5;
+            eq.step(.1);
+            s1[j] = eq.v1.s.clone();
+            s2[j] = eq.v2.s.clone();
+        }
+        double moved = 0;
+        for (int c = 0; c < s1[0].length; c++) {
+            double d1 = s1[1][c] - s1[0][c];
+            moved += Math.abs(d1);
+            assertEquals(.8 * d1, s1[2][c] - s1[0][c], 1e-15, "V1 s at " + c);
+            assertEquals(s2[1][c], s2[2][c], 0, "V2 s at " + c);
+        }
+        assertTrue(moved > 0, "the H term reaches V1's interneurons");
+    }
+
+    @Test
+    void tPlusV1ScaleMovesTheTPlusInputV1sEq20Reads() {
+        double[][] tp = new double[2][];
+        double[][] tp2 = new double[2][];
+        double[] scales = {1, .8};
+        for (int j = 0; j < 2; j++) {
+            var eq = lattice(Options.OFF.withTPlusV1Scale(scales[j]));
+            for (int k = 0; k < 2; k++) {
+                eq.v1.s[k * N + 10 * C + 10] = .5;
+                eq.v2.s[k * N + 10 * C + 10] = .5;
+            }
+            eq.step(.1);
+            tp[j] = eq.v1.tpS.clone();
+            tp2[j] = eq.v2.tpS.clone();
+        }
+        double sum = 0;
+        for (int c = 0; c < tp[0].length; c++) {
+            sum += tp[0][c];
+            assertEquals(.8 * tp[0][c], tp[1][c], 1e-15, "V1 sum_r T+ s at " + c);
+            assertEquals(tp2[0][c], tp2[1][c], 0, "V2's at " + c);
+        }
+        assertTrue(sum > 0, "the T+ term is driven");
     }
 
     // ---------------------------------------------------------------- H_V2 scale
