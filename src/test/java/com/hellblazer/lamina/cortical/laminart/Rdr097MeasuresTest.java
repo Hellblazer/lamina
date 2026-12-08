@@ -445,4 +445,30 @@ class Rdr097MeasuresTest {
         assertEquals(.1, e.value(), 1e-12);
         assertTrue(e.met());
     }
+
+    // ---------------------------------------------------------------- RDR-097 Phase 0 step 6's diagnostic cells
+
+    @Test
+    void theReadoutAtACellIsTheOneBasedEntryAndTheTailCellsAre44To46() {
+        double[] r = new double[Rdr097Measures.CELLS];
+        for (int i = 0; i < r.length; i++) r[i] = i + 1; // value = cell number
+        assertEquals(1, Rdr097Measures.at(r, 1), 0);
+        assertEquals(51, Rdr097Measures.at(r, 51), 0);
+        assertArrayEquals(new int[] {44, 45, 46}, Rdr097Measures.TAIL_CELLS);
+        assertArrayEquals(new double[] {44, 45, 46}, Arrays.stream(Rdr097Measures.TAIL_CELLS).mapToDouble(c -> Rdr097Measures.at(r, c)).toArray(), 0);
+        assertThrows(IllegalArgumentException.class, () -> Rdr097Measures.at(r, 0));
+        assertThrows(IllegalArgumentException.class, () -> Rdr097Measures.at(r, 52));
+    }
+
+    @Test
+    void theLineEndLevelIsTheMeanOverCells38To43AndNothingElse() {
+        double[] r = flat(9);
+        for (int cell = 38; cell <= 43; cell++) r[cell - 1] = cell - 37; // 1 2 3 4 5 6: mean 3.5
+        assertEquals(3.5, Rdr097Measures.lineEnd(r), 1e-15);
+        r[36] = 100;  // cell 37
+        r[43] = 100;  // cell 44
+        assertEquals(3.5, Rdr097Measures.lineEnd(r), 1e-15, "cells 37 and 44 are outside the window");
+        r[37] = Double.NaN;
+        assertTrue(Double.isNaN(Rdr097Measures.lineEnd(r)), "NaN in the window is NaN, not a smaller mean");
+    }
 }

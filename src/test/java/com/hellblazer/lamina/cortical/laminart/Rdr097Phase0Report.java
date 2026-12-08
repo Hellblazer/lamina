@@ -7,6 +7,8 @@ import com.hellblazer.lamina.cortical.laminart.Rdr097Phase0Verdicts.P0;
 import com.hellblazer.lamina.cortical.laminart.Rdr097Phase0Verdicts.P3;
 import com.hellblazer.lamina.cortical.laminart.Rdr097Phase0Verdicts.P4;
 import com.hellblazer.lamina.cortical.laminart.Rdr097Phase0Verdicts.P5;
+import com.hellblazer.lamina.cortical.laminart.Rdr097Phase0Verdicts.Step5;
+import com.hellblazer.lamina.cortical.laminart.Rdr097Phase0Verdicts.Step6Result;
 import com.hellblazer.lamina.cortical.laminart.Rdr097Starts.Start;
 
 import java.io.IOException;
@@ -322,9 +324,147 @@ final class Rdr097Phase0Report {
         return String.join("; ", parts);
     }
 
+    // ---------------------------------------------------------------- step 5
+
+    private static double eval(Rdr097Measures.Measure m, String group, Rdr097Record r) {
+        return Rdr097Measures.evaluate(Rdr097Measures.criterion(m, group), name -> r.cells()).value();
+    }
+
+    static String step5(Path root) {
+        var sb = new StringBuilder("RDR-097 Phase 0 step 5: Fig 4, V21 = 0 (V2 still coupled), the reflecting boundary, the grid unpadded, attention on (peak "
+                                   + Rdr097Phase0.PEAK + "), from rest\n"
+                                   + "A confirmation: by the kernel support and the decoded state no edge reaches the tail, so S1 is expected to equal step 1's 0.0382 to within 0.001."
+                                   + " A larger change is reported, and the rule decides as written. Rule: S1 < 0.02: V1's tail on Fig 4 is seeded by the grid's edges. S1 >= 0.02,"
+                                   + " or a run that does not converge: the tail is V1's own. This step does not decide P3 and adds no protocol finding for O3.\n");
+        var r = rest(root, Rdr097Phase0.STEP5, "FIG4");
+        if (r == null) return sb.append(notRun(root, Rdr097Phase0.STEP5, "FIG4", Start.REST)).toString();
+        double s1 = s1(r);
+        var v = Rdr097Phase0Verdicts.step5(r.outcome(), s1);
+        sb.append("FIG4: ").append(ended(r)).append('\n');
+        if (v == Step5.NOT_CONVERGED) {
+            sb.append("S1 = not read (the bar does not apply to a run that did not converge)\n");
+        } else {
+            sb.append(f("S1 = %s -> %s%n", v(s1), v == Step5.EDGE_SEEDED ? "SEEDED BY THE GRID'S EDGES (S1 < 0.02)" : "V1'S OWN (S1 >= 0.02)"));
+            double change = Rdr097Phase0Verdicts.step5Change(s1);
+            sb.append(Double.isNaN(change) ? "S1 minus 0.0382 = -: no value\n" : f("S1 minus 0.0382 = %+.6f", change)).append(Rdr097Phase0Verdicts.step5ChangeReported(s1)
+                      ? Double.isNaN(change) ? "" : ": more than 0.001 from step 1's S1: reported; the edge argument (no edge reaches the tail) does not hold as stated, and the rule decides as written\n"
+                      : ": within 0.001 of step 1's S1, as the edge argument expects\n");
+        }
+        var one = rest(root, Rdr097Phase0.STEP1, "FIG4");
+        if (one != null) sb.append(f("  step 1's record on disk (V21 = 0, printed boundary): %s; S1 = %s%n", ended(one), v(s1(one))));
+        sb.append(switch (v) {
+            case EDGE_SEEDED -> "VERDICT: S1 < 0.02: V1's tail on Fig 4 is seeded by the grid's edges and not by V1's own balance: step 6 and Phase 2 steps 7 and 8 do not run,"
+                                + " and Phase 2 runs steps 1 to 6 as accepted.\n";
+            case V1_OWN -> "VERDICT: S1 >= 0.02: the tail is V1's own; step 6 runs.\n";
+            case NOT_CONVERGED -> "VERDICT: the run did not converge (outcome " + r.outcome() + "), so the tail is V1's own; step 6 runs.\n";
+        });
+        return sb.toString();
+    }
+
+    // ---------------------------------------------------------------- step 6
+
+    /** One run's reported quantities: S1, S2, R1, R2 and, on Fig 4, G4(a), V1's readout at cells 44 to 46 and the line-end level. */
+    private static String quantities(Rdr097Record r, String group) {
+        var sb = new StringBuilder(f("S1 = %s, S2 = %s, R1 = %s, R2 = %s", v(s1(r)), v(s2(r)), v(eval(Rdr097Measures.Measure.R1, group, r)),
+                                     v(eval(Rdr097Measures.Measure.R2, group, r))));
+        if (group.equals("FIG4")) {
+            var v1 = r.cells().v1();
+            sb.append(f("; G4(a) = %s; cells 44, 45, 46 = %s, %s, %s; line-end level = %s", v(eval(Rdr097Measures.Measure.G4A, group, r)),
+                        v(Rdr097Measures.at(v1, 44)), v(Rdr097Measures.at(v1, 45)), v(Rdr097Measures.at(v1, 46)), v(Rdr097Measures.lineEnd(v1))));
+        }
+        return sb.toString();
+    }
+
+    static String step6(Path root) {
+        var sb = new StringBuilder("RDR-097 Phase 0 step 6: V1 settings with V2's feedback removed (V21 = 0, V2 still coupled), Figs 4 and 5 (sixteen runs), attention on (peak "
+                                   + Rdr097Phase0.PEAK + "), from rest, each lever alone; and three Fig 4 peak runs\n"
+                                   + "Rule: a setting stops V1's own spread when S1 < 0.02 on both figures; a run that does not converge counts as not meeting. From each lever the first"
+                                   + " setting in the order listed that stops it, the one nearest the printed value, is sent on to Phase 2 step 7, so at most two go on. Reported for diagnosis"
+                                   + " with every run, deciding nothing: S2, R1 and R2, and on Fig 4 runs G4(a), V1's readout at cells 44, 45 and 46 (the paper's Fig 4c reads 0.026,"
+                                   + " -0.002 and -0.039 there; the printed copy under V21 = 0 reads 0.142, 0.123 and 0.102) and the line-end level, V1's mean readout over cells 38 to 43"
+                                   + " (0.28 to 0.35 per cell under V21 = 0, printed V1).\n");
+        var five = rest(root, Rdr097Phase0.STEP5, "FIG4");
+        boolean edgeSeeded = false;
+        if (five != null && Rdr097Phase0Verdicts.step5(five.outcome(), s1(five)) == Step5.EDGE_SEEDED) {
+            edgeSeeded = true;
+        }
+        var missing = new java.util.ArrayList<String>();
+        var results = new java.util.ArrayList<Step6Result>();
+        var all = Rdr097Phase0.step6Settings();
+        for (var st : all) {
+            sb.append('\n');
+            var runs = new LinkedHashMap<String, Rdr097Record>();
+            for (Stim stim : Rdr097Phase0.fig45()) {
+                var r = rest(root, st.label(), stim.name());
+                if (r == null) {
+                    sb.append(st.label()).append(' ').append(stim.name()).append(": ").append(notRun(root, st.label(), stim.name(), Start.REST));
+                    missing.add(st.label() + " " + stim.name());
+                    continue;
+                }
+                runs.put(stim.name(), r);
+                sb.append(st.label()).append(' ').append(stim.name()).append(": ").append(ended(r)).append("; ").append(quantities(r, stim.name())).append('\n');
+            }
+            if (runs.size() < 2) continue;
+            var r4 = runs.get("FIG4");
+            var r5 = runs.get("FIG5");
+            boolean stops = Rdr097Phase0Verdicts.stopsSpread(r4.outcome(), s1(r4), r5.outcome(), s1(r5));
+            results.add(new Step6Result(st, stops));
+            sb.append(st.label()).append(stops ? ": STOPS V1'S SPREAD (S1 < 0.02 on both figures)\n" : ": does not stop V1's spread" + whyNot(r4, r5) + "\n");
+        }
+        sb.append("\nPeak runs (Fig 4, V21 = 0, printed V1, from rest): exempt from the modulation check, so no blank-stimulus run is made for them; they decide nothing.\n");
+        var ref = rest(root, Rdr097Phase0.STEP1, "FIG4");
+        sb.append(ref == null ? "  reference: step 1's Fig 4 run (same circuit, peak " + Rdr097Phase0.PEAK + ") is not on disk, so no comparison of the line-end level\n"
+                              : f("  reference: step 1's Fig 4 run (same circuit, peak %s): S1 = %s, line-end level = %s%n", Rdr097Phase0.PEAK, v(s1(ref)),
+                                  v(Rdr097Measures.lineEnd(ref.cells().v1()))));
+        for (double peak : Rdr097Phase0.STEP6_PEAKS) {
+            var r = Rdr097Record.find(root, Rdr097Phase0.STEP6_PEAK, "FIG4", peak, Start.REST);
+            if (r == null) {
+                sb.append("peak ").append(peak).append(": not run yet: no record at ").append(Rdr097Record.record(root, Rdr097Phase0.STEP6_PEAK, "FIG4", peak, Start.REST)).append('\n');
+                continue;
+            }
+            sb.append("peak ").append(peak).append(": ").append(ended(r)).append("; ").append(quantities(r, "FIG4")).append('\n');
+            if (ref != null && Rdr097Phase0Verdicts.tailFollowsLineLevel(r.outcome(), s1(r), Rdr097Measures.lineEnd(r.cells().v1()),
+                                                                         Rdr097Measures.lineEnd(ref.cells().v1()))) {
+                sb.append(f("  at peak %s: S1 below 0.02 and line-end level lower than step 1's at peak %s (%s against %s); observation only, decides nothing%n", peak,
+                            Rdr097Phase0.PEAK, v(Rdr097Measures.lineEnd(r.cells().v1())), v(Rdr097Measures.lineEnd(ref.cells().v1()))));
+            }
+        }
+        sb.append('\n');
+        if (edgeSeeded) {
+            return sb.append("VERDICT: step 5 found the tail seeded by the grid's edges: step 6 and Phase 2 steps 7 and 8 do not run.\n").toString();
+        }
+        if (!missing.isEmpty()) {
+            sb.append("VERDICT: not decided until all sixteen lever runs are on disk (missing: ").append(String.join(", ", missing)).append(")\n");
+            return sb.toString();
+        }
+        var selected = Rdr097Phase0Verdicts.toPhase2Step7(results);
+        if (selected.isEmpty()) {
+            sb.append("VERDICT: no setting stops V1's spread: Phase 2 steps 7 and 8 do not run.\n");
+        } else {
+            sb.append("VERDICT: goes to Phase 2 step 7: ").append(selected.stream().map(Rdr097Phase0.Step6Setting::text).collect(java.util.stream.Collectors.joining(", ")))
+              .append(" (").append(selected.size()).append(selected.size() == 1 ? " setting" : " settings").append(").\n");
+        }
+        if (Rdr097Phase0Verdicts.uninformativeAboutHV1(results)) {
+            sb.append("No H_V1 setting stops V1's spread: this step is uninformative about H_V1 (Decision Rationale).\n");
+        }
+        sb.append("No outcome is recorded from this step alone.\n");
+        return sb.toString();
+    }
+
+    /** Why a setting does not stop the spread: the figure whose run did not converge or whose S1 is not below the bar. */
+    private static String whyNot(Rdr097Record r4, Rdr097Record r5) {
+        var why = new java.util.ArrayList<String>();
+        for (var e : java.util.List.of(java.util.Map.entry("FIG4", r4), java.util.Map.entry("FIG5", r5))) {
+            var r = e.getValue();
+            if (r.outcome() != Outcome.CONVERGED) why.add(e.getKey() + " run did not converge (outcome " + r.outcome() + ")");
+            else if (!(s1(r) < Rdr097Measures.SPREAD_BAR)) why.add(e.getKey() + " S1 = " + v(s1(r)) + " is not below 0.02");
+        }
+        return " (" + String.join("; ", why) + ")";
+    }
+
     // ---------------------------------------------------------------- the files
 
-    /** Every step's score text by the directory it is for. Step 4's two directories carry the same verdict, each with its own run first. */
+    /** Every step's score text by the directory it is for. Step 4's two directories carry the same verdict, each with its own run first; so do step 6's nine, which read all nineteen runs. */
     static Map<String, String> all(Path root) {
         var m = new LinkedHashMap<String, String>();
         m.put(Rdr097Phase0.STEP0, step0(root));
@@ -334,6 +474,10 @@ final class Rdr097Phase0Report {
         String s4 = step4(root);
         m.put(Rdr097Phase0.STEP4_CONTROL, s4);
         m.put(Rdr097Phase0.STEP4_PERTURBED, s4);
+        m.put(Rdr097Phase0.STEP5, step5(root));
+        String s6 = step6(root);
+        for (var st : Rdr097Phase0.step6Settings()) m.put(st.label(), s6);
+        m.put(Rdr097Phase0.STEP6_PEAK, s6);
         return m;
     }
 

@@ -2,9 +2,14 @@
 package com.hellblazer.lamina.cortical.laminart;
 
 import com.hellblazer.lamina.cortical.laminart.LaminartRun.Outcome;
+import com.hellblazer.lamina.cortical.laminart.Rdr097Phase0.Lever;
+import com.hellblazer.lamina.cortical.laminart.Rdr097Phase0.Step6Setting;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
- * The verdict rules of RDR-097 Phase 0 steps 1 to 4 (docs/rdr/RDR-097, Implementation Plan, Phase 0; Failure Modes), as
+ * The verdict rules of RDR-097 Phase 0 steps 1 to 6 (docs/rdr/RDR-097, Implementation Plan, Phase 0; Failure Modes), as
  * pure functions over what the runs read. Every bar is the RDR's and is read from {@link Rdr097Measures}
  * ({@link Rdr097Measures#SPREAD_BAR}, {@link Rdr097Measures#ASYMMETRY_BAR}) or {@link LaminartGateRuns#CONVERGED} (1e-7, the
  * rate a settled run is at or below); none is set here.
@@ -128,5 +133,100 @@ final class Rdr097Phase0Verdicts {
         if (perturbedR2 >= Rdr097Measures.ASYMMETRY_BAR) return P5.HOLDS;
         if (Double.isNaN(perturbedMaxRate)) return P5.NOT_EVALUABLE;
         return perturbedMaxRate <= SETTLED ? P5.STABLE : P5.UNDECIDED_MOVING;
+    }
+
+    // ---------------------------------------------------------------- step 5: edge-seeded or V1's own
+
+    /** Step 1's Fig 4 S1, the value step 5 is expected to repeat; a change of more than {@link #STEP5_CHANGE} from it is reported. */
+    static final double STEP1_FIG4_S1 = .0382, STEP5_CHANGE = .001;
+
+    enum Step5 {
+        /** S1 < 0.02: V1's tail on Fig 4 is seeded by the grid's edges. Step 6 and Phase 2 steps 7 and 8 do not run; Phase 2 runs steps 1 to 6 as accepted. */
+        EDGE_SEEDED,
+        /** S1 >= 0.02: the tail is V1's own, and step 6 runs. */
+        V1_OWN,
+        /** The run did not converge: by the Failure Modes rule it is V1's own and step 6 runs. Reported apart, so that its S1 (which the bar does not apply to) is not read as a result. */
+        NOT_CONVERGED
+    }
+
+    /** Step 5's verdict on its one run: strictly below the bar and converged is edge-seeded; everything else (at or above, NaN, not converged) is V1's own. */
+    static Step5 step5(Outcome outcome, double s1) {
+        if (outcome != Outcome.CONVERGED) return Step5.NOT_CONVERGED;
+        return s1 < Rdr097Measures.SPREAD_BAR ? Step5.EDGE_SEEDED : Step5.V1_OWN;
+    }
+
+    /** Whether step 6 (and so Phase 2 steps 7 and 8) runs on a step 5 verdict. */
+    static boolean step6Runs(Step5 v) { return v != Step5.EDGE_SEEDED; }
+
+    /** S1 minus step 1's 0.0382: informational, in the record. It never changes {@link #step5}'s verdict. */
+    static double step5Change(double s1) { return s1 - STEP1_FIG4_S1; }
+
+    /** Whether the change is more than 0.001 either way (the RDR says it is then reported); a change that cannot be read is reported too. */
+    static boolean step5ChangeReported(double s1) {
+        double c = step5Change(s1);
+        return Double.isNaN(c) || Math.abs(c) > STEP5_CHANGE;
+    }
+
+    // ---------------------------------------------------------------- step 6: which settings stop V1's spread
+
+    /**
+     * A setting stops V1's own spread when S1 < 0.02 on both figures; a run that does not converge counts as not meeting, whatever
+     * its S1.
+     */
+    static boolean stopsSpread(Outcome outcomeFig4, double s1Fig4, Outcome outcomeFig5, double s1Fig5) {
+        return outcomeFig4 == Outcome.CONVERGED && s1Fig4 < Rdr097Measures.SPREAD_BAR
+               && outcomeFig5 == Outcome.CONVERGED && s1Fig5 < Rdr097Measures.SPREAD_BAR;
+    }
+
+    /** One setting and whether it stops V1's spread ({@link #stopsSpread}). */
+    record Step6Result(Step6Setting setting, boolean stops) {}
+
+    private static void checkListedOrder(List<Step6Result> results) {
+        var listed = Rdr097Phase0.step6Settings();
+        if (results.size() != listed.size()) {
+            throw new IllegalArgumentException("step 6 has " + listed.size() + " settings; got " + results.size());
+        }
+        for (int i = 0; i < listed.size(); i++) {
+            if (!listed.get(i).equals(results.get(i).setting())) {
+                throw new IllegalArgumentException("result " + i + " is " + results.get(i).setting() + ", the listed order has " + listed.get(i));
+            }
+        }
+    }
+
+    /**
+     * From each lever the first setting in the listed order that stops V1's spread (the one nearest the printed value) goes to Phase 2
+     * step 7, so at most two go on, V1 T+ before H_V1. {@code results} is all eight settings in {@link Rdr097Phase0#step6Settings}' order.
+     * The three peak runs are not here: they decide nothing.
+     */
+    static List<Step6Setting> toPhase2Step7(List<Step6Result> results) {
+        checkListedOrder(results);
+        var out = new ArrayList<Step6Setting>();
+        for (Lever lever : Lever.values()) {
+            for (var r : results) {
+                if (r.setting().lever() == lever && r.stops()) {
+                    out.add(r.setting());
+                    break;
+                }
+            }
+        }
+        return List.copyOf(out);
+    }
+
+    /** Phase 2 steps 7 and 8 run only if some setting goes on from step 6. */
+    static boolean phase2Steps78Run(List<Step6Setting> selected) { return !selected.isEmpty(); }
+
+    /** If no H_V1 setting stops the spread, step 6 is uninformative about H_V1 (reported with the outcome). */
+    static boolean uninformativeAboutHV1(List<Step6Result> results) {
+        checkListedOrder(results);
+        return results.stream().noneMatch(r -> r.setting().lever() == Lever.H_V1 && r.stops());
+    }
+
+    /**
+     * For a step 6 peak run: an observation, not a finding. True when the run converged, its S1 is below the bar and its line-end level is
+     * below a reference level. The RDR names no comparison level; the report uses step 1's Fig 4 run (V21 = 0, printed V1, peak 0.02)
+     * and prints both levels. It decides nothing, and no conclusion is drawn from it here.
+     */
+    static boolean tailFollowsLineLevel(Outcome outcome, double s1, double lineEnd, double referenceLineEnd) {
+        return outcome == Outcome.CONVERGED && s1 < Rdr097Measures.SPREAD_BAR && lineEnd < referenceLineEnd;
     }
 }

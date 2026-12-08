@@ -126,6 +126,26 @@ final class Rdr097Measures {
 
     static boolean spreadMet(double value) { return value < SPREAD_BAR; }
 
+    // ---------------------------------------------------------------- Phase 0 step 6's diagnostic cells (reported, never a bar)
+
+    /** The cells just past Fig 4's line that Phase 0 step 6 reports V1's readout at (the line ends at cell 43). */
+    static final int[] TAIL_CELLS = {44, 45, 46};
+    /** The line-end level: V1's mean readout over these cells of Fig 4. */
+    static final int LINE_END_FIRST = 38, LINE_END_LAST = 43;
+
+    /** A readout at one cell (1-based, 1 to 51). */
+    static double at(double[] readout, int cell) {
+        if (cell < 1 || cell > readout.length) throw new IllegalArgumentException("cell " + cell + " is outside a readout of " + readout.length + " cells");
+        return readout[cell - 1];
+    }
+
+    /** The line-end level of a Fig 4 readout: the mean over cells 38 to 43. NaN if any is NaN. */
+    static double lineEnd(double[] readout) {
+        double sum = 0;
+        for (int cell = LINE_END_FIRST; cell <= LINE_END_LAST; cell++) sum += at(readout, cell);
+        return sum / (LINE_END_LAST - LINE_END_FIRST + 1);
+    }
+
     /** R1 on V1's rows, R2 on V2's: the largest |row 5 - row 6| over {@code cells} (1-based). NaN if any is NaN. */
     static double asymmetry(double[] row5, double[] row6, int[] cells) {
         double mx = 0;

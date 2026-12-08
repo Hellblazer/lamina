@@ -23,7 +23,7 @@ Decided before any run is queued. Everything under `docs/laminart/rdr-097/`:
 - `<start>` is `rest`, or `start1`, `start2`, `start3`, the probe starts regenerated from their seeds
   (`Rdr097Starts`). Start 0 is not used.
 
-Phase 0, one directory per step (step 4 is two runs that differ only by the perturbation, so two directories):
+Phase 0, one directory per step (step 4 is two runs that differ only by the perturbation, so two directories; step 6 has one directory per setting and one for its three peak runs):
 
 | Step | Directory | Runs |
 | --- | --- | --- |
@@ -33,6 +33,16 @@ Phase 0, one directory per step (step 4 is two runs that differ only by the pert
 | 3, time course, readout every 10 time units to t = 10000 | `p0-step3-timecourse` | 1: Fig 4, rest |
 | 4, symmetrised W, to t = 40000, unperturbed | `p0-step4-unperturbed` | 1: Fig 4, rest |
 | 4, symmetrised W, to t = 40000, row 5 perturbed | `p0-step4-perturbed` | 1: Fig 4, rest |
+| 5, V21 = 0 with the reflecting boundary, grid unpadded | `p0-step5-v21-0-reflect` | 1: Fig 4, rest |
+| 6, V21 = 0, V1 T+ scale 1.25 alone | `p0-step6-v1tplus-1.25` | 2: Figs 4 and 5, rest |
+| 6, V21 = 0, V1 T+ scale 1.5 alone | `p0-step6-v1tplus-1.5` | 2: Figs 4 and 5, rest |
+| 6, V21 = 0, V1 T+ scale 2.0 alone | `p0-step6-v1tplus-2.0` | 2: Figs 4 and 5, rest |
+| 6, V21 = 0, H_V1 scale 0.9 alone | `p0-step6-hv1-0.9` | 2: Figs 4 and 5, rest |
+| 6, V21 = 0, H_V1 scale 0.8 alone | `p0-step6-hv1-0.8` | 2: Figs 4 and 5, rest |
+| 6, V21 = 0, H_V1 scale 0.7 alone | `p0-step6-hv1-0.7` | 2: Figs 4 and 5, rest |
+| 6, V21 = 0, H_V1 scale 0.6 alone | `p0-step6-hv1-0.6` | 2: Figs 4 and 5, rest |
+| 6, V21 = 0, H_V1 scale 0.5 alone | `p0-step6-hv1-0.5` | 2: Figs 4 and 5, rest |
+| 6, V21 = 0, printed V1, attention peak 0.05, 0.1 and 0.2 (exempt from the modulation check) | `p0-step6-peak` | 3: Fig 4, rest |
 
 Step 3's sampled readouts and per-cell rate trace go beside its record in the same directory. Steps 0 to 3 read
 S1, S2, R1, R2 and the G measures from these records; step 0's other scores come from the RDR-096 records, which are

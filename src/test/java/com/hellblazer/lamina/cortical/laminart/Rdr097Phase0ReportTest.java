@@ -380,15 +380,263 @@ class Rdr097Phase0ReportTest {
     void oneScoreFilePerLedgerDirectory(@TempDir Path root, @TempDir Path scores) throws java.io.IOException {
         put(root, "p0-step1-v21-0", "FIG4", Outcome.CONVERGED, 0, .3);
         var files = Rdr097Phase0Report.write(root, scores.resolve("scores"));
-        assertEquals(List.of("p0-step0-printed.txt", "p0-step1-v21-0.txt", "p0-step2-pad12.txt", "p0-step3-timecourse.txt", "p0-step4-unperturbed.txt",
-                             "p0-step4-perturbed.txt"), files.stream().map(p -> p.getFileName().toString()).toList());
+        var want = new java.util.ArrayList<>(List.of("p0-step0-printed.txt", "p0-step1-v21-0.txt", "p0-step2-pad12.txt", "p0-step3-timecourse.txt",
+                                                     "p0-step4-unperturbed.txt", "p0-step4-perturbed.txt", "p0-step5-v21-0-reflect.txt"));
+        for (var st : Rdr097Phase0.step6Settings()) want.add(st.label() + ".txt");
+        want.add("p0-step6-peak.txt");
+        assertEquals(want, files.stream().map(p -> p.getFileName().toString()).toList());
+        assertEquals(16, files.size());
         for (Path f : files) assertTrue(Files.size(f) > 0, f.toString());
         assertEquals(Files.readString(files.get(4)), Files.readString(files.get(5)), "step 4's verdict reads both runs, so both files carry it");
+        for (int i = 8; i < files.size(); i++) assertEquals(Files.readString(files.get(7)), Files.readString(files.get(i)), "step 6's verdict reads all nineteen runs, so every file carries it");
         assertTrue(Files.readString(files.get(1)).contains("FIG4: CONVERGED"));
     }
 
     @Test
     void theDefaultScoresDirectoryIsTheLedgers() {
         assertEquals(Path.of("docs", "laminart", "rdr-097", "scores"), Rdr097Phase0Report.SCORES);
+    }
+
+    // ---------------------------------------------------------------- step 5
+
+    /** The verdict lines of a score text: the ones that start "VERDICT" (the rule is restated above them, so the rest says nothing of what was decided). */
+    static String verdict(String text) { return text.lines().filter(l -> l.startsWith("VERDICT")).collect(java.util.stream.Collectors.joining("\n")); }
+
+    @Test
+    void step5WithNothingOnDiskSaysSoAndDecidesNothing(@TempDir Path root) {
+        var s = Rdr097Phase0Report.step5(root);
+        assertTrue(s.contains("not run yet: no record at"), s);
+        assertEquals("", verdict(s), s);
+    }
+
+    @Test
+    void step5AtStep1sValueReportsNoChangeAndStep6Runs(@TempDir Path root) {
+        put(root, "p0-step5-v21-0-reflect", "FIG4", Outcome.CONVERGED, .0382, .3);
+        var s = Rdr097Phase0Report.step5(root);
+        assertTrue(s.contains("FIG4: CONVERGED"), s);
+        assertTrue(s.contains("S1 = 0.038200"), s);
+        assertTrue(s.contains("S1 minus 0.0382 = +0.000000"), s);
+        assertTrue(s.contains("within 0.001"), s);
+        assertTrue(s.contains("-> V1'S OWN"), s);
+        assertTrue(verdict(s).contains("step 6 runs"), s);
+        assertFalse(verdict(s).contains("do not run"), s);
+    }
+
+    @Test
+    void step5BelowTheBarSaysTheEdgesSeedTheTailAndStopsStep6AndPhase2Steps7And8(@TempDir Path root) {
+        put(root, "p0-step5-v21-0-reflect", "FIG4", Outcome.CONVERGED, .0199999, .3);
+        var s = Rdr097Phase0Report.step5(root);
+        assertTrue(s.contains("-> SEEDED BY THE GRID'S EDGES"), s);
+        assertTrue(verdict(s).contains("step 6 and Phase 2 steps 7 and 8 do not run"), s);
+        assertTrue(verdict(s).contains("Phase 2 runs steps 1 to 6 as accepted"), s);
+        assertTrue(s.contains("S1 minus 0.0382 = -0.018200"), s);
+        assertTrue(s.contains("more than 0.001") && s.contains("reported"), "the change is reported: " + s);
+        assertFalse(s.contains("BOARD ASK"), "no hold, no board ask: " + s);
+    }
+
+    @Test
+    void step5AtTheBarIsV1sOwnAndStep6Runs(@TempDir Path root) {
+        put(root, "p0-step5-v21-0-reflect", "FIG4", Outcome.CONVERGED, .02, .3);
+        var s = Rdr097Phase0Report.step5(root);
+        assertTrue(s.contains("-> V1'S OWN") && verdict(s).contains("step 6 runs"), s);
+    }
+
+    @Test
+    void step5ALargeChangeIsReportedAndTheRuleStillDecidesAsWritten(@TempDir Path root) {
+        put(root, "p0-step5-v21-0-reflect", "FIG4", Outcome.CONVERGED, .1, .3);
+        var s = Rdr097Phase0Report.step5(root);
+        assertTrue(s.contains("S1 minus 0.0382 = +0.061800") && s.contains("more than 0.001"), s);
+        assertTrue(verdict(s).contains("step 6 runs"), s);
+        assertFalse(s.contains("BOARD ASK") || s.toLowerCase(java.util.Locale.ROOT).contains("paus"), s);
+    }
+
+    @Test
+    void step5ARunThatDidNotConvergeIsV1sOwnAndStep6RunsWithNoBoardAsk(@TempDir Path root) {
+        put(root, "p0-step5-v21-0-reflect", "FIG4", Outcome.NOT_CONVERGED, .0, .3);
+        var s = Rdr097Phase0Report.step5(root);
+        assertTrue(s.contains("NOT_CONVERGED") && s.contains("did not converge"), s);
+        assertTrue(verdict(s).contains("the tail is V1's own") && verdict(s).contains("step 6 runs"), s);
+        assertFalse(s.contains("BOARD ASK"), s);
+        assertFalse(s.contains("SEEDED BY THE GRID'S EDGES"), "an S1 of 0 on a run that did not converge is not a reading: " + s);
+        assertTrue(s.contains("S1 = not read (the bar does not apply to a run that did not converge)"), s);
+        assertFalse(s.contains("S1 = 0.000000"), "no S1 value is printed for a run that did not converge: " + s);
+        assertFalse(s.contains("S1 minus 0.0382"), "no change against step 1: " + s);
+        assertFalse(s.contains("as the edge argument expects") || s.contains("does not hold as stated"), "no sentence on the edge argument: " + s);
+    }
+
+    // ---------------------------------------------------------------- step 6
+
+    static final String PEAK_DIR = "p0-step6-peak";
+
+    /** A run record at {@code peak} with V1's readout {@code v1}, V2's flat {@code s2}, and V1 rows 5 and 6 as given. */
+    static Rdr097Record at(String setting, String stim, double peak, Outcome o, double[] v1, double s2, double[] v1r5, double[] v1r6) {
+        var c = new Cells(v1, flat(s2), v1r5, v1r6, flat(.3), flat(.3));
+        return new Rdr097Record(setting, stim, Start.REST, peak, o, 3900, .1, 3900, false, 0, new double[4], 1e-8, c, .1, .1, 0, null, "test");
+    }
+
+    /** One setting's two runs with flat V1 readouts {@code s1f4} and {@code s1f5}. */
+    static void put6(Path root, Rdr097Phase0.Step6Setting st, Outcome o4, double s1f4, Outcome o5, double s1f5) {
+        put(root, st.label(), "FIG4", o4, s1f4, .3);
+        put(root, st.label(), "FIG5", o5, s1f5, .3);
+    }
+
+    static void putPeaks(Path root, double s1, double lineEnd) {
+        double[] v1 = flat(s1);
+        for (int cell = 38; cell <= 43; cell++) v1[cell - 1] = lineEnd;
+        for (double peak : Rdr097Phase0.STEP6_PEAKS) at(PEAK_DIR, "FIG4", peak, Outcome.CONVERGED, v1, .3, flat(.3), flat(.3)).write(root);
+    }
+
+    /** All sixteen lever runs: {@code stops[i]} says whether setting i has S1 under the bar on both figures. */
+    static void putAll16(Path root, boolean... stops) {
+        var all = Rdr097Phase0.step6Settings();
+        for (int i = 0; i < 8; i++) put6(root, all.get(i), Outcome.CONVERGED, stops[i] ? .0 : .0382, Outcome.CONVERGED, stops[i] ? .0 : .0128);
+    }
+
+    @Test
+    void step6WithNothingOnDiskSaysSoAndDecidesNothing(@TempDir Path root) {
+        var s = Rdr097Phase0Report.step6(root);
+        assertTrue(s.contains("not run yet: no record at"), s);
+        assertTrue(s.contains("not decided until all sixteen lever runs are on disk"), s);
+        assertEquals("", verdict(s).replaceAll("VERDICT: not decided until all sixteen lever runs are on disk.*", ""), s);
+        assertFalse(s.contains("goes to Phase 2 step 7"), s);
+    }
+
+    @Test
+    void step6ReportsS1S2R1R2ForEveryRunAndTheFig4OnlyQuantitiesOnFig4(@TempDir Path root) {
+        var st = Rdr097Phase0.step6Settings().get(0);
+        double[] v1 = flat(.05);
+        v1[43] = .141; v1[44] = .122; v1[45] = .103;           // cells 44, 45, 46
+        for (int cell = 38; cell <= 43; cell++) v1[cell - 1] = .30 + (cell - 38) * .01; // mean .325
+        // row 5 and row 6 differ by .05 at cell 12: on Fig 4's line, not in Fig 5's dashes
+        double[] r5 = flat(.3), r6 = flat(.3);
+        r5[11] = .35;
+        at(st.label(), "FIG4", .02, Outcome.CONVERGED, v1, .31, r5, r6).write(root);
+        at(st.label(), "FIG5", .02, Outcome.CONVERGED, v1, .29, r5, r6).write(root);
+        var s = Rdr097Phase0Report.step6(root);
+        var fig4 = s.lines().filter(l -> l.contains(st.label()) && l.contains("FIG4")).findFirst().orElseThrow();
+        var fig5 = s.lines().filter(l -> l.contains(st.label()) && l.contains("FIG5")).findFirst().orElseThrow();
+        assertTrue(s.contains(st.label()), s);
+        assertTrue(fig4.contains("S1 = 0.050000") && fig4.contains("S2 = 0.310000"), fig4);
+        assertTrue(fig4.contains("R1 = 0.050000") && fig4.contains("R2 = 0.000000"), "Fig 4 reads R1 on the line, cells 6 to 43: " + fig4);
+        assertTrue(fig5.contains("S1 = 0.050000") && fig5.contains("S2 = 0.290000"), fig5);
+        assertTrue(fig5.contains("R1 = 0.000000"), "cell 12 is not in Fig 5's dashes: " + fig5);
+        String g4a = String.format(java.util.Locale.ROOT, "%.6f", Rdr097Measures.g4a(v1));
+        assertTrue(fig4.contains("G4(a) = " + g4a), fig4);
+        assertTrue(fig4.contains("cells 44, 45, 46 = 0.141000, 0.122000, 0.103000"), fig4);
+        assertTrue(fig4.contains("line-end level = 0.325000"), fig4);
+        assertFalse(fig5.contains("G4(a)") || fig5.contains("cells 44") || fig5.contains("line-end"), "Fig 4 only: " + fig5);
+    }
+
+    @Test
+    void step6IsNotDecidedWhileAnyLeverRunIsMissingAndNamesIt(@TempDir Path root) {
+        var all = Rdr097Phase0.step6Settings();
+        for (int i = 0; i < 8; i++) {
+            if (i == 3) {
+                put(root, all.get(i).label(), "FIG4", Outcome.CONVERGED, 0, .3);   // Fig 5 missing
+            } else {
+                put6(root, all.get(i), Outcome.CONVERGED, 0, Outcome.CONVERGED, 0);
+            }
+        }
+        var s = Rdr097Phase0Report.step6(root);
+        assertTrue(s.contains("not decided until all sixteen lever runs are on disk"), s);
+        assertTrue(s.contains("missing: " + all.get(3).label() + " FIG5"), s);
+        assertFalse(s.contains("goes to Phase 2 step 7"), "a first passing setting cannot be named while an earlier one is unread: " + s);
+    }
+
+    @Test
+    void step6SendsTheFirstStoppingSettingOfEachLeverToPhase2Step7(@TempDir Path root) {
+        // T+ 1.25 no, 1.5 yes, 2.0 yes; H_V1 .9 .8 no, .7 .6 .5 yes
+        putAll16(root, false, true, true, false, false, true, true, true);
+        var all = Rdr097Phase0.step6Settings();
+        var s = Rdr097Phase0Report.step6(root);
+        assertTrue(s.contains(all.get(1).label() + ": STOPS V1'S SPREAD"), s);
+        assertTrue(s.contains(all.get(0).label() + ": does not stop"), s);
+        assertTrue(s.contains("goes to Phase 2 step 7: V1 T+ scale 1.5, H_V1 scale 0.7"), s);
+        assertTrue(s.contains("2 settings"), s);
+        assertFalse(verdict(s).contains("do not run"), s);
+        assertFalse(s.contains("uninformative about H_V1"), s);
+    }
+
+    @Test
+    void step6WhenNoSettingStopsTheSpreadPhase2Steps7And8DoNotRunAndHV1IsUninformative(@TempDir Path root) {
+        putAll16(root, false, false, false, false, false, false, false, false);
+        var s = Rdr097Phase0Report.step6(root);
+        assertTrue(s.contains("no setting stops V1's spread: Phase 2 steps 7 and 8 do not run"), s);
+        assertTrue(s.contains("uninformative about H_V1"), s);
+        assertFalse(s.contains("goes to Phase 2 step 7"), s);
+        assertTrue(s.contains("No outcome is recorded from this step alone"), s);
+    }
+
+    @Test
+    void step6NoHV1SettingPassingSaysUninformativeEvenWhenATPlusSettingGoesOn(@TempDir Path root) {
+        putAll16(root, true, false, false, false, false, false, false, false);
+        var s = Rdr097Phase0Report.step6(root);
+        assertTrue(s.contains("goes to Phase 2 step 7: V1 T+ scale 1.25"), s);
+        assertTrue(s.contains("1 setting"), s);
+        assertTrue(s.contains("uninformative about H_V1"), s);
+    }
+
+    @Test
+    void step6ARunThatDidNotConvergeCountsAsNotMeetingAndIsNamed(@TempDir Path root) {
+        putAll16(root, true, true, true, true, true, true, true, true);
+        var all = Rdr097Phase0.step6Settings();
+        put6(root, all.get(0), Outcome.CONVERGED, 0, Outcome.NOT_CONVERGED, 0);   // overwrites: Fig 5 did not converge
+        var s = Rdr097Phase0Report.step6(root);
+        assertTrue(s.contains(all.get(0).label() + ": does not stop") && s.contains("did not converge"), s);
+        assertTrue(s.contains("goes to Phase 2 step 7: V1 T+ scale 1.5, H_V1 scale 0.9"), "1.25 does not count, so 1.5 is the first: " + s);
+    }
+
+    @Test
+    void step6ThePeakRunsReportTheSameQuantitiesAreExemptFromTheModulationCheckAndDecideNothing(@TempDir Path root) {
+        putAll16(root, false, false, false, false, false, false, false, false);
+        // step 1's Fig 4 record at peak 0.02 (the reference line-end level) and three peak runs that bring S1 under the bar by a lower line-end level
+        double[] ref = flat(.2);
+        for (int cell = 38; cell <= 43; cell++) ref[cell - 1] = .30;
+        at("p0-step1-v21-0", "FIG4", .02, Outcome.CONVERGED, ref, .3, flat(.3), flat(.3)).write(root);
+        putPeaks(root, .01, .25);
+        var s = Rdr097Phase0Report.step6(root);
+        for (double peak : Rdr097Phase0.STEP6_PEAKS) assertTrue(s.contains("peak " + peak + ": CONVERGED"), "peak " + peak + "\n" + s);
+        assertTrue(s.contains("exempt from the modulation check"), s);
+        assertTrue(s.contains("decide nothing"), s);
+        assertTrue(s.contains("S1 below 0.02 and line-end level lower than step 1's at peak 0.02 (0.250000 against 0.300000); observation only, decides nothing"), s);
+        assertFalse(s.contains("the tail follows the line's level") || s.contains("V1's balance"), "the RDR's conclusion is not generated: " + s);
+        assertTrue(s.contains("line-end level = 0.250000") && s.contains("cells 44, 45, 46 ="), s);
+        // they decide nothing: S1 under the bar on all three peak runs leaves the lever verdict as it was
+        assertTrue(s.contains("no setting stops V1's spread: Phase 2 steps 7 and 8 do not run"), s);
+        assertFalse(s.contains("goes to Phase 2 step 7"), s);
+    }
+
+    @Test
+    void step6ThePeakRunsDoNotSayTheTailFollowsTheLevelWhenS1StaysAboveTheBar(@TempDir Path root) {
+        double[] ref = flat(.2);
+        for (int cell = 38; cell <= 43; cell++) ref[cell - 1] = .30;
+        at("p0-step1-v21-0", "FIG4", .02, Outcome.CONVERGED, ref, .3, flat(.3), flat(.3)).write(root);
+        putPeaks(root, .0382, .25);
+        var s = Rdr097Phase0Report.step6(root);
+        assertFalse(s.contains("line-end level lower than step 1's"), s);
+        assertTrue(s.contains("peak 0.05: CONVERGED"), s);
+    }
+
+    @Test
+    void step6SaysStep6DoesNotRunWhenStep5FoundTheEdgesSeedTheTail(@TempDir Path root) {
+        put(root, "p0-step5-v21-0-reflect", "FIG4", Outcome.CONVERGED, .01, .3);
+        var s = Rdr097Phase0Report.step6(root);
+        assertTrue(verdict(s).contains("step 5 found the tail seeded by the grid's edges: step 6 and Phase 2 steps 7 and 8 do not run"), s);
+        put(root, "p0-step5-v21-0-reflect", "FIG4", Outcome.CONVERGED, .0382, .3);
+        assertFalse(Rdr097Phase0Report.step6(root).contains("step 5 found the tail seeded"), "step 5 at 0.0382: step 6 runs");
+    }
+
+    @Test
+    void step6AfterAnEdgeSeededStep5HasOnlyTheOneSentenceVerdictEvenWithAll16LeverRecordsOnDisk(@TempDir Path root) {
+        putAll16(root, true, true, true, true, true, true, true, true);
+        put(root, "p0-step5-v21-0-reflect", "FIG4", Outcome.CONVERGED, .01, .3);
+        var s = Rdr097Phase0Report.step6(root);
+        assertEquals("VERDICT: step 5 found the tail seeded by the grid's edges: step 6 and Phase 2 steps 7 and 8 do not run.", verdict(s), s);
+        assertFalse(s.contains("goes to Phase 2 step 7"), s);
+        assertFalse(s.contains("uninformative about H_V1") || s.contains("no setting stops") || s.contains("not decided until"), s);
+        assertFalse(s.contains("No outcome is recorded from this step alone"), s);
+        // step 5 at the bar (V1's own): the verdict block is back
+        put(root, "p0-step5-v21-0-reflect", "FIG4", Outcome.CONVERGED, .02, .3);
+        assertTrue(Rdr097Phase0Report.step6(root).contains("goes to Phase 2 step 7: V1 T+ scale 1.25, H_V1 scale 0.9"));
     }
 }

@@ -20,12 +20,12 @@ import java.util.Locale;
 import java.util.concurrent.Callable;
 
 /**
- * The run configuration of RDR-097 Phase 0 (ART-paqy.3 to .7): five steps, each a list of {@link Rdr097Runner} runs, with
+ * The run configuration of RDR-097 Phase 0 (ART-paqy.3 to .7, .25): seven steps, each a list of {@link Rdr097Runner} runs, with
  * the run counts, settings, starts, specs and output directories fixed here and nowhere else. A step makes no run when
  * it is only configured: {@link Rdr097Phase0Runs} (tagged slow) calls the {@code stepN} methods, and a run whose record
  * is on disk under its directory is not made again. Every run is on Fig 4 or Fig 5 with attention on at the printed peak 0.02, under
  * {@link Spec#RDR096} (reading CENTRE, FP64, T+ 0.625), in the circuit its step fixes: the printed model (steps 0, 2, 3), the printed model
- * with V21 = 0 (step 1), or the printed model with W symmetrised (step 4, perturbed or not).
+ * with V21 = 0 (step 1, and steps 5 and 6 with their lever), or the printed model with W symmetrised (step 4, perturbed or not).
  *
  * <pre>
  *   step 0  printed model from probe starts 1 to 3 on Figs 4 and 5     6 runs   p0-step0-printed
@@ -33,8 +33,14 @@ import java.util.concurrent.Callable;
  *   step 2  Fig 4 padded by 12 columns, from rest                      1 run    p0-step2-pad12
  *   step 3  Fig 4 from rest, readout and rate trace every 10 to 10000  1 run    p0-step3-timecourse
  *   step 4  Fig 4, symmetrised W, to t = 40000, unperturbed, perturbed 2 runs   p0-step4-unperturbed, p0-step4-perturbed
+ *   step 5  Fig 4, V21 = 0, reflecting boundary, from rest             1 run    p0-step5-v21-0-reflect
+ *   step 6  V21 = 0, V1 T+ scale 1.25, 1.5, 2.0 and H_V1 scale          16 runs  p0-step6-v1tplus-1.25, -1.5, -2.0;
+ *           0.9, 0.8, 0.7, 0.6, 0.5 each alone, Figs 4 and 5, rest              p0-step6-hv1-0.9, -0.8, -0.7, -0.6, -0.5
+ *           Fig 4, V21 = 0, printed V1, peak 0.05, 0.1, 0.2, rest      3 runs   p0-step6-peak
  * </pre>
- * The directories are those of docs/laminart/rdr-097/ledger.md, under {@link Rdr097Runner#ROOT}.
+ * The directories are those of docs/laminart/rdr-097/ledger.md, under {@link Rdr097Runner#ROOT}. Step 6's three peak runs share
+ * one directory: the peak is in each record's file name. They are exempt from the modulation check (RDR-097, Technical Design):
+ * no blank-stimulus run is made for them, they admit no circuit and decide nothing.
  *
  * <p>Step 3 writes its time series beside its record ({@link #timecourse}); step 4's runs are fixed-time
  * ({@link LaminartRun#runAtT}, outcome READ_AT_T) and the perturbation is applied inside the supplier that builds the
@@ -47,6 +53,8 @@ final class Rdr097Phase0 {
     static final String STEP0 = "p0-step0-printed", STEP1 = "p0-step1-v21-0", STEP2 = "p0-step2-pad12", STEP3 = "p0-step3-timecourse",
         STEP4_CONTROL = "p0-step4-unperturbed", STEP4_PERTURBED = "p0-step4-perturbed";
 
+    static final String STEP5 = "p0-step5-v21-0-reflect", STEP6_PEAK = "p0-step6-peak";
+
     static final Stim FIG4 = Rdr096Step0.stim("FIG4"), FIG5 = Rdr096Step0.stim("FIG5");
 
     /** The printed attention peak of Figs 4 and 5. */
@@ -54,6 +62,48 @@ final class Rdr097Phase0 {
 
     /** Step 3's spec: {@link Spec#RDR096} with the readout and the rate trace sampled every 10 time units up to t = 10000. */
     static final Spec STEP3_SPEC = Spec.RDR096.withSampling(10, 10_000);
+
+    /** Step 6's three diagnostic peaks, on Fig 4 with V21 = 0 and printed V1. */
+    static final List<Double> STEP6_PEAKS = List.of(.05, .1, .2);
+
+    /** The V1 lever a step 6 setting turns (each alone): V1's T+ ({@link Options#withTPlusV1Scale}) or V1's H kernels ({@link Options#withHV1Scale}). */
+    enum Lever {
+        V1_TPLUS("v1tplus", "V1 T+ scale"), H_V1("hv1", "H_V1 scale");
+
+        final String tag, text;
+
+        Lever(String tag, String text) {
+            this.tag = tag;
+            this.text = text;
+        }
+    }
+
+    /** One lever at one scale, with V21 = 0. */
+    record Step6Setting(Lever lever, double scale) {
+        /** The directory: {@code p0-step6-<lever>-<scale>}, the scale as {@link Double#toString} writes it. */
+        String label() { return "p0-step6-" + lever.tag + "-" + scale; }
+
+        Options options() {
+            return switch (lever) {
+                case V1_TPLUS -> Options.OFF.withTPlusV1Scale(scale);
+                case H_V1 -> Options.OFF.withHV1Scale(scale);
+            };
+        }
+
+        /** "V1 T+ scale 1.5" or "H_V1 scale 0.7". */
+        String text() { return lever.text + " " + scale; }
+    }
+
+    /**
+     * The sixteen lever runs' eight settings in the order the RDR lists them (RDR-097, Phase 0 step 6): V1 T+ scale 1.25, 1.5, 2.0, then
+     * H_V1 scale 0.9, 0.8, 0.7, 0.6, 0.5. "The first setting in the order listed" is read from this order.
+     */
+    static List<Step6Setting> step6Settings() {
+        var l = new ArrayList<Step6Setting>();
+        for (double v : new double[] {1.25, 1.5, 2.0}) l.add(new Step6Setting(Lever.V1_TPLUS, v));
+        for (double v : new double[] {.9, .8, .7, .6, .5}) l.add(new Step6Setting(Lever.H_V1, v));
+        return List.copyOf(l);
+    }
 
     /** Step 4's read time. */
     static final double STEP4_READ_T = 40_000;
@@ -121,6 +171,15 @@ final class Rdr097Phase0 {
         if (touched != want) throw new IllegalStateException("the perturbation touched " + touched + " entries, not " + want);
     }
 
+    /** Step 5: V21 = 0 and the reflecting boundary, the grid unpadded, printed V1 and V2. */
+    static Setting step5Setting() { return Setting.of(STEP5, Params.PRINTED.withV21(0), Options.OFF.withReflect(true), 0); }
+
+    /** Step 6's lever run: V21 = 0 (V2 stays coupled, as in step 1) and the one lever. */
+    static Setting step6Setting(Step6Setting s) { return Setting.of(s.label(), Params.PRINTED.withV21(0), s.options(), 0); }
+
+    /** Step 6's three peak runs: V21 = 0 and printed V1 (every switch off). */
+    static Setting step6PeakSetting() { return Setting.of(STEP6_PEAK, Params.PRINTED.withV21(0), Options.OFF, 0); }
+
     // ---------------------------------------------------------------- step 0
 
     /**
@@ -170,6 +229,37 @@ final class Rdr097Phase0 {
     /** One run: Fig 4 padded by 12 columns beyond each edge, attention on, from rest. */
     static List<Done> step2(Path root, Spec spec, int threads) {
         return Rdr097Runner.run(step2Setting(), List.of(FIG4), List.of(Start.REST), PEAK, root, spec, threads);
+    }
+
+    // ---------------------------------------------------------------- steps 5 and 6
+
+    /** One run: Fig 4 with V21 = 0 and the reflecting boundary, on the unpadded grid, attention on, from rest. */
+    static List<Done> step5(Path root, Spec spec, int threads) {
+        return Rdr097Runner.run(step5Setting(), List.of(FIG4), List.of(Start.REST), PEAK, root, spec, threads);
+    }
+
+    /**
+     * Nineteen runs from rest, independent, on up to {@code threads} threads: the eight {@link #step6Settings} on Figs 4 and 5 at the
+     * printed peak (the settings' order, Fig 4 before Fig 5), then Fig 4 at peaks 0.05, 0.1 and 0.2 with printed V1. A run whose record
+     * is on disk is skipped. Step 6 runs only if step 5's verdict says it does ({@link Rdr097Phase0Verdicts#step6Runs}); that is the
+     * caller's check, made before this is called.
+     */
+    static List<Done> step6(Path root, Spec spec, int threads) {
+        var tasks = new ArrayList<Callable<Done>>();
+        for (Step6Setting s : step6Settings()) {
+            var setting = step6Setting(s);
+            for (Stim stim : fig45()) tasks.add(() -> logged(Rdr097Runner.runOne(setting, stim, Start.REST, PEAK, root, spec, Rdr097Runner.STANDARD, null)));
+        }
+        var peakSetting = step6PeakSetting();
+        for (double peak : STEP6_PEAKS) tasks.add(() -> logged(Rdr097Runner.runOne(peakSetting, FIG4, Start.REST, peak, root, spec, Rdr097Runner.STANDARD, null)));
+        return Rdr096BistabilityProbe.parallel(tasks, threads);
+    }
+
+    private static Done logged(Done d) {
+        var r = d.record();
+        System.out.println(r.setting() + "/" + r.stim() + "/p" + r.peak() + " " + r.outcome() + String.format(Locale.ROOT, " t %.1f halvings %d", r.t(), r.halvings())
+                           + (d.skipped() ? " (on disk)" : ""));
+        return d;
     }
 
     // ---------------------------------------------------------------- step 3

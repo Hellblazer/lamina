@@ -28,7 +28,7 @@ class Rdr097Phase0Score {
         Path scores = Path.of(System.getProperty("rdr097.scores", Rdr097Phase0Report.SCORES.toString()));
         var files = Rdr097Phase0Report.write(Rdr097Phase0.out(), scores);
         for (Path f : files) System.out.println("wrote " + f);
-        assertEquals(6, files.size());
+        assertEquals(16, files.size());
         // with all six step-0 re-runs on disk the printed baseline is decided at both tiers: an UNKNOWN left is a defect, not a partial run
         var gaps = Rdr097Phase0Report.baselineGaps(Rdr097Phase0.out());
         assertTrue(gaps.isEmpty(), "the printed baseline has gaps with all six step-0 re-runs on disk:\n" + String.join("\n", gaps));
