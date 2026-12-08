@@ -286,7 +286,7 @@ As in RDR-096: solver tests drive `LaminartEquations` directly; results are comp
 
 ### Performance Expectations
 
-Phase 0 is two runs. Phase 1 is about 15 probes on 11 stimuli from 4 starts, about 660 runs, on the lab pool.
+Phase 0 is two runs. Phase 1 is about 19 probes (8 H settings, 2 or so eq 21 readings, 1 normalisation, 8 attention settings) on 11 stimuli from 4 starts, about 840 runs, on the lab pool.
 
 ## Finalization Gate
 
@@ -318,7 +318,7 @@ reported, not read. No production code, kit API or FP32 path changes.
 
 ### Proportionality
 
-Phase 0 is two runs and can retire P4 and P5 alone. Phase 1 is about 660 runs, which is a few hours on the lab
+Phase 0 is two runs and can retire P4 and P5 alone. Phase 1 is about 840 runs, which is a few hours on the lab
 pool, against RDR-096's 1,496-run Phase 1. No phase runs before the one ahead of it reports.
 
 ## References
