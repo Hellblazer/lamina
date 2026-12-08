@@ -10,7 +10,7 @@
   <rect width="900" height="620" fill="#fff"/>
   <text x="20" y="26" font-size="15" font-weight="bold">Gap 1: where the runaway runs, and what each hypothesis changes</text>
   <text x="20" y="44" fill="#555">Printed LAMINART circuit (R&amp;G 2001), one orientation plane. Red: the path by which V2's completion lifts V1's background.</text>
-  <text x="20" y="60" fill="#555">P0 to P7 are the RDR's hypotheses; each names the term it changes.</text>
+  <text x="20" y="60" fill="#555">P0 to P8 are the RDR's hypotheses; each names the term it changes.</text>
 
   <!-- area headings -->
   <text x="185" y="82" text-anchor="middle" font-weight="bold" font-size="15">V1</text>
@@ -21,10 +21,15 @@
   <text x="530" y="115" fill="#333">H_V2 excitation (P2: scale 0.9, 0.8, 0.7) against</text>
   <text x="530" y="130" fill="#333">T⁺ inhibition (P1: V2's scale 0.625 → 0.7 to 1.0)</text>
 
+  <!-- V1 horizontal tail note (P8) -->
+  <text x="20" y="100" fill="#1f5fa8" font-weight="bold">with V21 = 0, a tail 7 cells past Fig 4's end</text>
+  <text x="20" y="115" fill="#333">H_V1 excitation (P8: scale 0.9 to 0.5) against</text>
+  <text x="20" y="130" fill="#333">T⁺ inhibition (P8: V1's scale × 1.25, 1.5, 2.0)</text>
+
   <!-- V1 boxes -->
   <rect x="80" y="140" width="210" height="56" rx="6" fill="#e8f0fb" stroke="#1f5fa8" stroke-width="2.5"/>
   <text x="185" y="164" text-anchor="middle" font-weight="bold">layer 2/3 (z, s) eq 20</text>
-  <text x="185" y="182" text-anchor="middle" fill="#555">readout 0.22 at cell 51 (paper ~0)</text>
+  <text x="185" y="182" text-anchor="middle" fill="#555">readout 0.22 at cell 51; 0 with V21 = 0</text>
   <rect x="80" y="270" width="210" height="56" rx="6" fill="#f4f4f4" stroke="#c62828" stroke-width="2"/>
   <text x="185" y="294" text-anchor="middle" font-weight="bold">layer 4 (y) eq 18</text>
   <text x="185" y="312" text-anchor="middle" fill="#555">W kernels (P5: symmetrise)</text>
@@ -80,7 +85,7 @@
   <!-- side notes -->
   <g font-size="11.5" fill="#333">
     <text x="330" y="526">P3, grid boundary: kernels read 0 outside the grid. Phase 0 pads Fig 4</text>
-    <text x="330" y="542">by 12 columns (H_V2 reaches 10); Phase 2 tries a reflecting boundary.</text>
+    <text x="330" y="542">by 12 columns; Phase 0 step 5 and Phase 2 try a reflecting boundary.</text>
     <text x="330" y="566">P6, attention: a Gaussian bump (peak 0.02, sd 1.5 cells) added at layers</text>
     <text x="330" y="582">6 and 2/3 of both areas; Phase 2 tries peaks 0.05, 0.1 and 0.2.</text>
     <text x="330" y="606">P4 (readout time) changes no term: Phase 0 step 3 times the spread.</text>
