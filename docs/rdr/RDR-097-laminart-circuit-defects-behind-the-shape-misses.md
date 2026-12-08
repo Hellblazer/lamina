@@ -2,10 +2,11 @@
 title: "LAMINART's shape misses are in the circuit: V2 runaway, weak attention, and broken symmetry"
 id: RDR-097
 type: Architecture
-status: draft
+status: accepted
+accepted_date: 2026-12-08
 priority: medium
 author: Hal Hildebrand
-reviewed-by:
+reviewed-by: self
 created: 2026-12-07
 related_issues: [ART-7l1h.16, ART-7l1h.9]
 ---
