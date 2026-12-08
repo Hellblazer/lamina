@@ -1,0 +1,74 @@
+# RDR-096 bistability probe of the PRINTED model (T+ 0.625): 4 starts per stimulus (start 0 the T+ 1.0 variant's
+# end state, the rest random mixtures), compared to the committed printed-from-rest readout at the compared cells; bistable = both converged
+# and the readouts differ strictly above 0.01. start-distance is the start's own readout against printed-rest.
+
+## CENTRE
+CENTRE FIG1_LOW_FLANKERS: printed-rest converged; variant CONVERGED t 1078.6, its end readout 0.2312 from printed-rest
+  start 0 deliberate seed -538412132231551 [variant:FIG1_LOW_FLANKERS@1] start-distance 0.2312 -> CONVERGED t 2238.1, diff from printed-rest 0.1599, BISTABLE, end state #1
+  start 1 random seed -538412132231550 [printed:FIG1_HIGH_ALONE@0.1329,variant:FIG1_LOW_FLANKERS@0.8671] start-distance 0.2079 -> CONVERGED t 2848.8, diff from printed-rest 0.1869, BISTABLE, end state #2
+  start 2 random seed -538412132231549 [variant:FIG1_LOW_FLANKERS@0.0209,printed:FIG1_HIGH_ALONE@0.9791] start-distance 0.2208 -> CONVERGED t 1047.5, diff from printed-rest 0.1654, BISTABLE, end state #3
+  start 3 random seed -538412132231548 [printed:FIG1_LOW_ALONE@0.1112,printed:FIG1_HIGH_FLANKERS@0.8888] start-distance 0.2410 -> CONVERGED t 1173.3, diff from printed-rest 0.1922, BISTABLE, end state #4
+  CENTRE FIG1_LOW_FLANKERS: 5 distinct end state(s) among printed-rest and the converged starts; starts that reached a non-rest end state: [0, 1, 2, 3]
+CENTRE FIG1_LOW_ALONE: printed-rest converged; variant CONVERGED t 1071.3, its end readout 0.2081 from printed-rest
+  start 0 deliberate seed -1037170601502470 [variant:FIG1_LOW_ALONE@1] start-distance 0.2081 -> CONVERGED t 2888.3, diff from printed-rest 0.0000, not bistable, end state #0
+  start 1 random seed -1037170601502469 [printed:FIG1_HIGH_ALONE@0.5645,printed:FIG1_HIGH_FLANKERS@0.4355] start-distance 0.1339 -> CONVERGED t 1297.2, diff from printed-rest 0.1469, BISTABLE, end state #1
+  start 2 random seed -1037170601502468 [printed:FIG1_LOW_FLANKERS@0.8666,variant:FIG1_LOW_ALONE@0.1334] start-distance 0.1234 -> CONVERGED t 3080.9, diff from printed-rest 0.1303, BISTABLE, end state #2
+  start 3 random seed -1037170601502467 [printed:FIG1_HIGH_FLANKERS@0.2043,variant:FIG1_LOW_ALONE@0.7957] start-distance 0.1649 -> CONVERGED t 2426.8, diff from printed-rest 0.1394, BISTABLE, end state #3
+  CENTRE FIG1_LOW_ALONE: 4 distinct end state(s) among printed-rest and the converged starts; starts that reached a non-rest end state: [1, 2, 3]
+CENTRE FIG1_HIGH_FLANKERS: printed-rest converged; variant CONVERGED t 903.4, its end readout 0.2019 from printed-rest
+  start 0 deliberate seed 794270311803787 [variant:FIG1_HIGH_FLANKERS@1] start-distance 0.2019 -> CONVERGED t 2148.8, diff from printed-rest 0.0209, BISTABLE, end state #1
+  start 1 random seed 794270311803788 [variant:FIG1_HIGH_FLANKERS@0.3256,printed:FIG1_LOW_FLANKERS@0.2789,printed:FIG1_HIGH_ALONE@0.3955] start-distance 0.2554 -> CONVERGED t 1144.7, diff from printed-rest 0.0245, BISTABLE, end state #2
+  start 2 random seed 794270311803789 [printed:FIG1_LOW_FLANKERS@0.6487,printed:FIG1_HIGH_ALONE@0.0269,variant:FIG1_HIGH_FLANKERS@0.3244] start-distance 0.2311 -> CONVERGED t 1167.3, diff from printed-rest 0.0853, BISTABLE, end state #3
+  start 3 random seed 794270311803790 [printed:FIG1_LOW_ALONE@0.0960,variant:FIG1_HIGH_FLANKERS@0.4964,printed:FIG1_LOW_FLANKERS@0.4076] start-distance 0.1928 -> CONVERGED t 1352.2, diff from printed-rest 0.0572, BISTABLE, end state #4
+  CENTRE FIG1_HIGH_FLANKERS: 5 distinct end state(s) among printed-rest and the converged starts; starts that reached a non-rest end state: [0, 1, 2, 3]
+CENTRE FIG1_HIGH_ALONE: printed-rest converged; variant CONVERGED t 730.0, its end readout 0.1994 from printed-rest
+  start 0 deliberate seed 749145303429168 [variant:FIG1_HIGH_ALONE@1] start-distance 0.1994 -> CONVERGED t 2763.3, diff from printed-rest 0.0000, not bistable, end state #0
+  start 1 random seed 749145303429169 [printed:FIG1_LOW_ALONE@0.1517,printed:FIG1_HIGH_FLANKERS@0.3555,printed:FIG1_LOW_FLANKERS@0.4929] start-distance 0.1302 -> CONVERGED t 1420.2, diff from printed-rest 0.0498, BISTABLE, end state #1
+  start 2 random seed 749145303429170 [printed:FIG1_HIGH_FLANKERS@0.4366,variant:FIG1_HIGH_ALONE@0.1643,printed:FIG1_LOW_ALONE@0.3991] start-distance 0.1196 -> CONVERGED t 1884.2, diff from printed-rest 0.0000, not bistable, end state #0
+  start 3 random seed 749145303429171 [variant:FIG1_HIGH_ALONE@0.4959,printed:FIG1_HIGH_FLANKERS@0.3116,printed:FIG1_LOW_ALONE@0.1925] start-distance 0.0971 -> CONVERGED t 1149.8, diff from printed-rest 0.0224, BISTABLE, end state #2
+  CENTRE FIG1_HIGH_ALONE: 3 distinct end state(s) among printed-rest and the converged starts; starts that reached a non-rest end state: [1, 3]
+CENTRE FIG3A: printed-rest converged; variant CONVERGED t 1150.4, its end readout 0.1024 from printed-rest
+  start 0 deliberate seed 66891290673270 [variant:FIG3A@1] start-distance 0.1024 -> CONVERGED t 1929.6, diff from printed-rest 0.0186, BISTABLE, end state #1
+  start 1 random seed 66891290673271 [printed:FIG3C@0.6247,variant:FIG3A@0.1635,printed:FIG3B@0.2118] start-distance 0.0050 -> CONVERGED t 8802.2, diff from printed-rest 0.0439, BISTABLE, end state #2
+  start 2 random seed 66891290673272 [printed:FIG3C@0.5068,variant:FIG3A@0.2355,printed:FIG3B@0.2577] start-distance 0.0219 -> CONVERGED t 4095.6, diff from printed-rest 0.0344, BISTABLE, end state #2
+  start 3 random seed 66891290673273 [printed:FIG3B@0.1171,printed:FIG3C@0.0967,variant:FIG3A@0.7862] start-distance 0.0686 -> CONVERGED t 2723.0, diff from printed-rest 0.0080, not bistable, end state #0
+  CENTRE FIG3A: 3 distinct end state(s) among printed-rest and the converged starts; starts that reached a non-rest end state: [0, 1, 2]
+CENTRE FIG3B: printed-rest converged; variant CONVERGED t 2020.5, its end readout 0.1133 from printed-rest
+  start 0 deliberate seed 66891291673273 [variant:FIG3B@1] start-distance 0.1133 -> CONVERGED t 3648.7, diff from printed-rest 0.0017, not bistable, end state #0
+  start 1 random seed 66891291673274 [printed:FIG3A@0.1272,printed:FIG3C@0.4677,variant:FIG3B@0.4051] start-distance 0.0872 -> CONVERGED t 5735.5, diff from printed-rest 0.0131, BISTABLE, end state #1
+  start 2 random seed 66891291673275 [variant:FIG3B@0.0571,printed:FIG3C@0.7514,printed:FIG3A@0.1915] start-distance 0.0608 -> CONVERGED t 5626.7, diff from printed-rest 0.0198, BISTABLE, end state #2
+  start 3 random seed 66891291673276 [printed:FIG3C@0.7185,printed:FIG3A@0.2479,variant:FIG3B@0.0336] start-distance 0.0592 -> CONVERGED t 8462.3, diff from printed-rest 0.0202, BISTABLE, end state #2
+  CENTRE FIG3B: 3 distinct end state(s) among printed-rest and the converged starts; starts that reached a non-rest end state: [1, 2, 3]
+CENTRE FIG3C: printed-rest converged; variant CONVERGED t 3992.9, its end readout 0.0701 from printed-rest
+  start 0 deliberate seed 66891292673276 [variant:FIG3C@1] start-distance 0.0701 -> CONVERGED t 5894.8, diff from printed-rest 0.0528, BISTABLE, end state #1
+  start 1 random seed 66891292673277 [printed:FIG3B@0.5995,variant:FIG3C@0.2634,printed:FIG3A@0.1371] start-distance 0.0117 -> CONVERGED t 4036.7, diff from printed-rest 0.0442, BISTABLE, end state #2
+  start 2 random seed 66891292673278 [printed:FIG3A@0.3739,printed:FIG3B@0.6139,variant:FIG3C@0.0122] start-distance 0.0309 -> CONVERGED t 4244.8, diff from printed-rest 0.0375, BISTABLE, end state #2
+  start 3 random seed 66891292673279 [printed:FIG3A@0.2213,printed:FIG3B@0.5478,variant:FIG3C@0.2309] start-distance 0.0089 -> CONVERGED t 4957.6, diff from printed-rest 0.0412, BISTABLE, end state #2
+  CENTRE FIG3C: 3 distinct end state(s) among printed-rest and the converged starts; starts that reached a non-rest end state: [0, 1, 2, 3]
+CENTRE FIG4: printed-rest converged; variant CONVERGED t 1520.9, its end readout 0.2724 from printed-rest
+  start 0 deliberate seed 2157782473328 [variant:FIG4@1] start-distance 0.2724 -> CONVERGED t 3186.9, diff from printed-rest 0.2156, BISTABLE, end state #1
+  start 1 random seed 2157782473329 [printed:FIG5_ATT_OFF@0.2815,printed:FIG5@0.2549,printed:FIG4_ATT_OFF@0.4636] start-distance 0.1220 -> CONVERGED t 2258.0, diff from printed-rest 0.1430, BISTABLE, end state #2
+  start 2 random seed 2157782473330 [printed:FIG5_ATT_OFF@0.1139,printed:FIG5@0.8278,variant:FIG4@0.0584] start-distance 0.1929 -> CONVERGED t 1710.0, diff from printed-rest 0.1594, BISTABLE, end state #3
+  start 3 random seed 2157782473331 [variant:FIG4@0.0787,printed:FIG4_ATT_OFF@0.4491,printed:FIG5_ATT_OFF@0.4722] start-distance 0.1338 -> CONVERGED t 2270.0, diff from printed-rest 0.1656, BISTABLE, end state #4
+  CENTRE FIG4: 5 distinct end state(s) among printed-rest and the converged starts; starts that reached a non-rest end state: [0, 1, 2, 3]
+CENTRE FIG5: printed-rest converged; variant CONVERGED t 1434.9, its end readout 0.2686 from printed-rest
+  start 0 deliberate seed 2157783473331 [variant:FIG5@1] start-distance 0.2686 -> CONVERGED t 2343.8, diff from printed-rest 0.0463, BISTABLE, end state #1
+  start 1 random seed 2157783473332 [printed:FIG5_ATT_OFF@0.5297,printed:FIG4@0.2128,printed:FIG4_ATT_OFF@0.2575] start-distance 0.1194 -> NOT_CONVERGED t 40000.0, diff from printed-rest 0.1425, not converged (never bistable), end state -
+  start 2 random seed 2157783473333 [variant:FIG5@0.5281,printed:FIG4@0.4182,printed:FIG5_ATT_OFF@0.0536] start-distance 0.1631 -> CONVERGED t 5349.7, diff from printed-rest 0.1430, BISTABLE, end state #2
+  start 3 random seed 2157783473334 [printed:FIG4@0.3199,printed:FIG5_ATT_OFF@0.0134,variant:FIG5@0.6667] start-distance 0.2060 -> CONVERGED t 1894.2, diff from printed-rest 0.1488, BISTABLE, end state #3
+  CENTRE FIG5: 4 distinct end state(s) among printed-rest and the converged starts; starts that reached a non-rest end state: [0, 2, 3]
+CENTRE FIG4_ATT_OFF: printed-rest converged; variant CONVERGED t 2396.6, its end readout 0.2857 from printed-rest
+  start 0 deliberate seed -46728810186010 [variant:FIG4_ATT_OFF@1] start-distance 0.2857 -> CONVERGED t 2740.6, diff from printed-rest 0.1276, BISTABLE, end state #1
+  start 1 random seed -46728810186009 [printed:FIG5_ATT_OFF@0.6126,printed:FIG4@0.3874] start-distance 0.1690 -> CONVERGED t 1746.7, diff from printed-rest 0.1496, BISTABLE, end state #2
+  start 2 random seed -46728810186008 [variant:FIG4_ATT_OFF@0.1626,printed:FIG5_ATT_OFF@0.8374] start-distance 0.2398 -> CONVERGED t 1765.2, diff from printed-rest 0.1642, BISTABLE, end state #3
+  start 3 random seed -46728810186007 [printed:FIG5@0.1027,printed:FIG4@0.8973] start-distance 0.1336 -> CONVERGED t 1622.3, diff from printed-rest 0.1228, BISTABLE, end state #4
+  CENTRE FIG4_ATT_OFF: 5 distinct end state(s) among printed-rest and the converged starts; starts that reached a non-rest end state: [0, 1, 2, 3]
+CENTRE FIG5_ATT_OFF: printed-rest converged; variant CONVERGED t 1396.1, its end readout 0.2758 from printed-rest
+  start 0 deliberate seed -1854188695549399 [variant:FIG5_ATT_OFF@1] start-distance 0.2758 -> CONVERGED t 2918.0, diff from printed-rest 0.1509, BISTABLE, end state #1
+  start 1 random seed -1854188695549398 [printed:FIG4_ATT_OFF@0.5407,printed:FIG5@0.4593] start-distance 0.1133 -> CONVERGED t 3856.0, diff from printed-rest 0.1597, BISTABLE, end state #2
+  start 2 random seed -1854188695549397 [variant:FIG5_ATT_OFF@0.0057,printed:FIG4_ATT_OFF@0.9943] start-distance 0.2289 -> NOT_CONVERGED t 40000.0, diff from printed-rest 0.1597, not converged (never bistable), end state -
+  start 3 random seed -1854188695549396 [printed:FIG5@0.0240,printed:FIG4@0.9760] start-distance 0.1858 -> NOT_CONVERGED t 40000.0, diff from printed-rest 0.1440, not converged (never bistable), end state -
+  CENTRE FIG5_ATT_OFF: 3 distinct end state(s) among printed-rest and the converged starts; starts that reached a non-rest end state: [0, 1]
+TOTAL CENTRE: stimuli 11, starts 44 (refused 0, not converged 3, missing 0), starts whose own readout was above 0.01 from printed-rest 42, BISTABLE starts 36, stimuli with more than one distinct end state 11
+
+TOTAL all readings: stimuli 11, starts 44 (refused 0, not converged 3, missing 0), starts whose own readout was above 0.01 from printed-rest 42, BISTABLE starts 36, stimuli with more than one distinct end state 11

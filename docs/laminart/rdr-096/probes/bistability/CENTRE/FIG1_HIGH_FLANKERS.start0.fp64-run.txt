@@ -1,0 +1,18 @@
+# probe kind=deliberate seed=794270311803787 sources=variant:FIG1_HIGH_FLANKERS@1
+# printed model (PRINTED params, CENTRE, FIG1_HIGH_FLANKERS) from start 0; probe-start-distance is the start's own readout against printed-rest, probe-diff the end readout against printed-rest, both at the compared cells
+probe-weights 1.00000000
+probe-start-distance 0.201929039
+probe-diff 0.0209405971
+probe-rest-converged 1.00000000
+probe-bistable 1.00000000
+# run record: parameters, kernel reading, outcome, t, dt, end-t, rerun-to-40000 (1/0), stiffness halvings, max lambda dt v m z s, readout, samples (t then readout), then x (layer 6) and y (layer 4) per cell, V1 then V2, at end-t; cell index k*rows*cols + row*cols + col; lattice 34 x 16
+params 0.625000000 1.00000000 5.00000000 1.50000000 0.00000000
+bin CENTRE
+outcome CONVERGED
+t 2148.80003
+dt 0.100000001
+end-t 2148.80003
+rerun 0.00000000
+halvings 0.00000000
+lambda-dt 0.233173836 0.00562499310 0.00433349859 0.322604337
+readout 0.201786337 0.202493705 0.194495275 0.173702575 0.111212736 0.0724920521 0.0675373057 0.0615646091 0.216244114 0.216810881 0.147620491 0.0145261968 0.00792418576 0.0119339183 0.00454995742 0.00180483100 0.0898011971 0.0867462895 0.00106861111 0.00347727410 0.0108466813 0.00670648691 0.0163820038 0.148416075 0.211682234 0.214826211 0.0600730406 0.0662965291 0.0714547285 0.110794061 0.173271218 0.193920497 0.202408468 0.201779788

@@ -1,0 +1,18 @@
+# probe kind=deliberate seed=-1037170601502470 sources=variant:FIG1_LOW_ALONE@1
+# printed model (PRINTED params, CENTRE, FIG1_LOW_ALONE) from start 0; probe-start-distance is the start's own readout against printed-rest, probe-diff the end readout against printed-rest, both at the compared cells
+probe-weights 1.00000000
+probe-start-distance 0.208119019
+probe-diff 6.81012018e-07
+probe-rest-converged 1.00000000
+probe-bistable 0.00000000
+# run record: parameters, kernel reading, outcome, t, dt, end-t, rerun-to-40000 (1/0), stiffness halvings, max lambda dt v m z s, readout, samples (t then readout), then x (layer 6) and y (layer 4) per cell, V1 then V2, at end-t; cell index k*rows*cols + row*cols + col; lattice 34 x 16
+params 0.625000000 1.00000000 5.00000000 1.50000000 0.00000000
+bin CENTRE
+outcome CONVERGED
+t 2888.30004
+dt 0.100000001
+end-t 2888.30004
+rerun 0.00000000
+halvings 0.00000000
+lambda-dt 0.138711221 0.00562498426 0.00462626350 0.329512311
+readout 0.200276577 0.196658232 0.190943706 0.183901535 0.181564023 0.171094861 0.116752799 0.158077419 0.165131867 0.159899339 0.166085567 0.260413926 0.255217783 0.125658832 0.160859092 0.183395267 0.148463126 0.181328869 0.186735580 0.167235106 0.128156168 0.258187468 0.264991518 0.137455882 0.167500141 0.168153717 0.161971383 0.118795096 0.173210946 0.182909521 0.182932746 0.190677450 0.196532769 0.200238236

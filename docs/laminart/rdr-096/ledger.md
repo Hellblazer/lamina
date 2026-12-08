@@ -116,6 +116,66 @@ FLOOR is a different margin from the criterion's smaller one, +0.0091 there). G1
 miss at every reading. The eight kernel draws are not scored here; `Rdr096PassRule.stability(readings, draws)` takes
 each criterion's result per reading and per draw, and ART-7l1h.3 supplies the draw results from its Step 0 runs.
 
+### Step 0 runs, controls and decision (2026-12-07, ART-7l1h.3)
+
+Runs: `Rdr096Step0Runs` on chas under `LaminartRun.Spec.RDR096`; scored by `Rdr096Step0Score` into
+`step0/score.txt`. Printed group 60 of 60 converged (44 at the default pad, 16 at pad 8), no reruns. Positive group
+(V2 T+ 1.0) 88 of 88 converged. Power group (kernel draws, seeds 1 to 8, from rest) 85 of 88 converged, 8 reruns to
+t 40000; draw 2 did not converge on FIG5_ATT_OFF and draw 6 on FIG5 and FIG5_ATT_OFF, so draws 2 and 6 fail every
+calibration figure (n = 2 for every figure).
+
+Cross-check: the 36 printed runs at the four readings match RDR-095's committed FP64 readouts exactly (readout
+difference 0, same t at every run).
+
+Null control: OK. Printed pass fraction with every sample compared: 1b 13.3%, 1c 0%, 3e 0%, 4c 2.3%, 5c 2.0%; under
+the criterion in force (every figure underpowered, so floor and below-axis samples only) 0% where any sample is compared.
+
+Positive control: OK. The variant passes its own four-reading envelope on 22 of 22 Fig 1b value samples; the printed
+envelope passes 2 of 22. Mean amount shift at CENTRE +0.0917 (the RDR says about 0.13). Second starts: 43 of 44
+stimulus and reading pairs are bistable (readouts 0.01 to 0.31 apart). The debugger ran CENTRE FIG4 from both starts
+to t 40000 with the production step: each end state is stable (readout drift after the stop below 1e-5; noise sd 0.01
+returns to it), and starts between them reach at least two further stable states. The stopping rule and the state
+load were ruled out (T3 `debug-finding-laminart-rdr096-step0-positive-control-bistability`). At T+ 1.0 the circuit is
+multistable; the RDR's Bistability paragraph catches this case, as its Risks text expects. Reported, not part of the
+control's ok (ART-7l1h.3 item 4).
+
+Power control: no calibration figure keeps its value samples.
+
+| Figure | Draws passing | n | e | Cause | Non-converged draws that would pass on amount |
+| --- | --- | --- | --- | --- | --- |
+| 1b | 0 of 8 | 2 | 6 | ENVELOPE | 0 of 2 |
+| 1c | 0 of 8 | 2 | 6 | ENVELOPE | 2 of 2 |
+| 3e | 2 of 8 | 2 | 4 | ENVELOPE | 1 of 2 |
+| 4c | 1 of 8 | 2 | 5 | ENVELOPE | 1 of 2 |
+| 5c | 5 of 8 | 2 | 1 | JOINT | 2 of 2 |
+
+Draws pinned at zero entries may overstate power (fix check a2bbd14e24fc), which would only lower these counts.
+
+Decision: STOP. 0 of 5 calibration figures keep their value samples; at least 2 are needed. The calibration set
+cannot gate: a kernel draw within the readings' uncertainty moves the printed model's Fig 1b, 1c, 3e and 4c curves
+further than the four readings span, so the envelope is too narrow to tell a candidate's effect from the kernel's
+uncertainty. Close wording, per figure: "inconclusive: envelope too narrow" for 1b, 1c, 3e and 4c; for 5c the envelope
+failure and the two non-converged draws together, neither alone.
+
+Shape criteria on the eight draws (reported, ledger item 1): G1 holds on 4, G2 on 6, G3 on 5, G5b on 4; G4a, G4b and
+G5a on 0; G5c on 1. Held in fewer than half the draws: G4a, G4b, G5a, G5c, each of which the printed model also misses
+at CENTRE, so item 1's trigger changes nothing.
+
+FIG1_PAD diagnostic: pad 8 against pad 4 on the 34 plotted cells differs by up to 0.12 (CENTRE) and 0.22 (CEILING,
+ZERO_AT_HALF) on Fig 1b with low-contrast flankers, about 0.05 without flankers.
+
+Printed-model multistability probe (2026-12-07, after the Step 0 decision; exploratory, decides nothing in Step 0).
+`Rdr096BistabilityProbe` on chas, CENTRE, the 11 calibration stimuli, 4 starts each: start 0 the T+ 1.0 variant's
+from-rest end state, starts 1 to 3 seeded random convex mixtures (2 or 3 sources, flat Dirichlet weights, value noise
+of 20%, clipped to each variable's range) of the other printed CENTRE end states on the same lattice and the variant's.
+The printed model (T+ .625) ran from each start under `LaminartRun.Spec.RDR096`; its end readout was compared with the
+committed printed-from-rest readout at the compared cells, bistable when both converged and they differ by more than
+0.01. Output `probes/bistability/` and `probes/bistability/summary.txt`. Result: 42 of 44 starts began more than 0.01
+from the rest branch; 41 converged (3 on FIG5 and FIG5_ATT_OFF did not by t 40000); 36 of those ended on a state other
+than the from-rest one, 0.013 to 0.216 away; every one of the 11 stimuli has more than one end state, most 3 to 5.
+The printed model is multistable on every calibration stimulus. Its from-rest readout, which every figure is compared
+with, is one attractor among several, and the RDR's bistability rule as written would fail the printed model itself.
+
 ## Rules this ledger fixes where the RDR is silent (2026-12-07, before any candidate is scored)
 
 None of these changes a criterion, a threshold or a sample class the RDR states. Each fills a detail the open items
@@ -399,8 +459,12 @@ states. The runner is `Rdr096Step0` and `Rdr096Step0Runs`, the scorer `Rdr096Ste
 
 ## Tries
 
-Nothing has been scored. Each row below is added when a run's result is recorded: the case, the readings and starts
-run, the output directory, the result per figure, and the number of fitted parameters.
+Each row is added when a run's result is recorded: the case, the readings and starts run, the output directory, the
+result per figure, and the number of fitted parameters.
 
 | Date | Phase | Case | Runs | Result | Output |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-07 | Step 0 | printed (printed model, 0 fitted) | 4 readings x 11 stimuli + pad 8 x 4 Fig 1 stimuli, rest; 60 | 60 converged; cross-check exact; null control OK | step0/printed, step0/printed-pad8 |
+| 2026-12-07 | Step 0 | positive control T+ 1.0 (0 fitted) | 4 readings x 11 stimuli x 2 starts; 88 | 88 converged; control OK; 43 of 44 bistable | step0/positive-tplus-1.0 |
+| 2026-12-07 | Step 0 | power control, kernel draws 1 to 8 (0 fitted) | 8 draws x 11 stimuli, rest; 88 | 85 converged; 0 of 5 figures powered; STOP | step0/draw-1 to draw-8 |
+| 2026-12-07 | probe | printed-model multistability (0 fitted) | CENTRE x 11 stimuli: 11 variant + 44 printed starts; 55 | 36 of 41 converged starts off the rest branch; 11 of 11 stimuli multistable | probes/bistability |
