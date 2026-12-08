@@ -38,6 +38,20 @@ line's cells in V1 and V2 (the asymmetry); each met below 0.02. G4(a), G5(a) and
 the profile, met at half the paper's value or more. G1 to G3, on Figs 1 and 3, are the guard: a setting must not lose a
 criterion the printed model meets.
 
+Terms used below:
+
+- The kit is this repository's laminar cortical module; the copy is the double-precision transcription of the papers'
+  equations used for diagnosis. A run integrates the copy from a starting state until it stops changing; its end state
+  is the saved state, and its readout is layer 2/3 activity (z) along the line, averaged over the line's two grid rows.
+- A run starts from rest (all zero) or from one of three probe starts (seeded mixtures of known end states). A rest-tier
+  result uses the run from rest; a robust-tier result also needs most probe starts. The start rule is RDR-097's.
+- A saddle is a state the circuit can reach and pause at but not hold: a small push grows, by a factor e every e-fold
+  time. A stable state pulls a small push back.
+- W+ and W- are the excitatory and inhibitory kernels into layer 4 (eqs 17 to 19); T+ and H are the kernels of layer 2/3
+  (eqs 20 to 23); V21 is the strength of V2's feedback into V1. A scale on one of them multiplies its printed values.
+- The modulation check runs a blank stimulus with attention on and requires layer 2/3 z at or below 0.2 everywhere, so
+  attention stays a modulator, as the paper describes it.
+
 ### Enumerated gaps to close
 
 #### Gap 1: No single lever closes the spread, and the combinations have not run
