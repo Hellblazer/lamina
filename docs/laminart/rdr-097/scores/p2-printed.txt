@@ -1,0 +1,31 @@
+RDR-097 Phase 2 step 6: attention peak 0.05 on the printed circuit
+setting p2-printed: params=Params[tPlusV2Scale=0.625, v21=1.0, v12Y=5.0, lambda=1.5, kernelSeed=0] options=Options[hV2Scale=1.0, reflect=false, symmetrisedW=false] colPad=0
+Modulation check (blank stimulus, attention on at peak 0.05, from rest; the run must converge and layer 2/3 z in V1 and in V2 must be at or below 0.2 at every row, column and orientation plane):
+  blank run: CONVERGED t 2314.2 restarts 0
+  V1 max z 0.308640 at plane 0 row 4 col 6
+  V2 max z 0.448603 at plane 0 row 4 col 6
+modulation check: FAIL
+This peak is not run on the printed circuit and supports no outcome there (RDR-097, Technical Design).
+
+RDR-097 Phase 2 step 6: attention peak 0.1 on the printed circuit
+setting p2-printed: params=Params[tPlusV2Scale=0.625, v21=1.0, v12Y=5.0, lambda=1.5, kernelSeed=0] options=Options[hV2Scale=1.0, reflect=false, symmetrisedW=false] colPad=0
+Modulation check (blank stimulus, attention on at peak 0.1, from rest; the run must converge and layer 2/3 z in V1 and in V2 must be at or below 0.2 at every row, column and orientation plane):
+  blank run: CONVERGED t 4540.4 restarts 0
+  V1 max z 0.353714 at plane 1 row 7 col 6
+  V2 max z 0.482077 at plane 1 row 7 col 6
+modulation check: FAIL
+This peak is not run on the printed circuit and supports no outcome there (RDR-097, Technical Design).
+
+RDR-097 Phase 2 step 6: attention peak 0.2 on the printed circuit
+setting p2-printed: params=Params[tPlusV2Scale=0.625, v21=1.0, v12Y=5.0, lambda=1.5, kernelSeed=0] options=Options[hV2Scale=1.0, reflect=false, symmetrisedW=false] colPad=0
+Modulation check (blank stimulus, attention on at peak 0.2, from rest; the run must converge and layer 2/3 z in V1 and in V2 must be at or below 0.2 at every row, column and orientation plane):
+  blank run: CONVERGED t 892.7 restarts 0
+  V1 max z 0.305465 at plane 1 row 5 col 5
+  V2 max z 0.424037 at plane 1 row 5 col 5
+modulation check: FAIL
+This peak is not run on the printed circuit and supports no outcome there (RDR-097, Technical Design).
+
+Step 6, printed circuit, rest tier, attention on (Phase 3 admission input; observations, they decide nothing):
+  meet S1, S2, R1 and R2 at the rest tier: none
+  failed the modulation check (not run, support no outcome): 0.05, 0.1, 0.2
+  S1 at each peak, Fig 4 / Fig 5, rest: 0.05 not run (failed the modulation check); 0.1 not run (failed the modulation check); 0.2 not run (failed the modulation check)
