@@ -225,11 +225,16 @@ the line's last cell. The H_V1 kernel that feeds the horizontal plane, `kernels/
 whose nonzero taps lie on its middle three rows and columns 1 to 15, so it reaches 7 columns along the line and 1 row
 across it (read from the kernel file; W+ is 13 by 13, the 169 cells of RDR-096's Key Discoveries). The grid is 12 rows
 by 51 columns (`stimuli/fig4b.txt`, "size 12 51") with the line on rows 5 and 6, so its H_V1 taps stay on rows 4 to 7,
-four rows from either row edge. Every cell such a tap could read beyond an edge, or mirrored back from one, has F(z) = 0
-in the step 1 state: horizontal-plane z is below Γ off rows 5 and 6 and on cells 1 to 5 left of the line, and V1's
-readout at cell 51 is 8.6e-193. The layer 4 W taps (radius 6) do cross the row edges from rows 5 and 6, but they read
-layer 6 cells whose activity there is small (inferred, not decoded). Under V21 = 0, then, no grid edge reaches the
-tail through H_V1, and neither padding nor a reflecting boundary should change S1 by more than a little. Phase 0 step 5 confirms this with one run under the reflecting boundary.
+four rows from either row edge. At the right edge, the taps of the tail cells that cross it would read, mirrored,
+cells 44 to 49, where z is at most 0.142, below Γ, so F(z) = 0 there as it is outside the grid (V1's readout at cell 51
+is 8.6e-193 in the step 1 state). At the left edge the reflecting boundary does change something: the taps of cells 1
+to 3 mirror onto the line's first cells, where F(z) > 0, and a static re-solve of eqs 20 and 21 puts z at cells 1 to 3
+at about 0.11 to 0.12 under reflection, against 0.06 to 0.11 now (fix-check round 2 critiques, inferred, not run). That
+is still below Γ, so nothing feeds along the line to its far end. The layer 4 W taps (radius 6) cross the row edges
+from rows 5 and 6; with reflection they read the layer 4 interneurons m on rows 1 and 10, which are at most 3.0e-4 in
+the step 1 state against 0.136 on the line (decoded). Under V21 = 0, then, neither edge reaches the tail at the
+unattended end, and a reflecting boundary should not change S1 by more than a little. Phase 0 step 5 checks this with
+one run under the reflecting boundary; no step runs a padded grid with V21 = 0.
 
 ### Critical Assumptions
 
@@ -292,8 +297,8 @@ start rule from existing records and six regenerated starts, then runs a handful
 to P5. Phase 1 is reading. Phase 2 screens levers on Figs 4 and 5 only. Phase 3 confirms any setting that passes on
 all calibration stimuli. Every threshold, start rule and outcome is declared below, before any run.
 
-Phase 0 step 1 took its branch (Gap 1), and this revision adds V1 levers without changing any measure, threshold, tier,
-start rule or outcome. It tightens one criterion, the guard (listed with the measures), after the round 3 gate review:
+Phase 0 step 1 took its branch (Gap 1), and this revision adds V1 levers without changing any of the spread,
+asymmetry or attention measures, thresholds, tiers, start rule or outcomes. It tightens one criterion, the guard (listed with the measures), after the round 3 gate review:
 O1, O1r and O2 now require the guard at the rest tier (Technical Design). Two cheap Phase 0 steps come first: one run
 that confirms the grid edges do not reach V1's own tail, and
 a screen of V1 settings with V2's feedback removed, from rest, which says which V1 settings stop V1's tail by
@@ -360,8 +365,8 @@ describes attention ("purely subthreshold" enhancement, RDR-096 Key Discoveries)
 rest, with the blank stimulus and attention on; at the converged end state, layer 2/3 z in V1 and in V2 must be at or
 below 0.2 (F's threshold) at every cell. A run that does not converge fails the check. A peak that fails on a circuit
 is reported and not run on that circuit in Phase 2 step 6, so it supports no outcome there. Phase 0 step 6's three
-diagnostic runs at the larger peaks are exempt: they admit no circuit, decide nothing, and are read only for how S1
-follows the line's level.
+diagnostic runs at the larger peaks are exempt: they admit no circuit and decide nothing, and what they report is
+diagnosis only.
 
 ### Decision Rationale
 
@@ -383,9 +388,11 @@ A static estimate from the decoded Fig 4 state, holding each tail cell's inputs 
 only the lever's term (for H_V1 the horizontal input and the interneuron drive it feeds through eq 21, for T+ the
 interneuron term), predicts S1 under V21 = 0 of 0.035, 0.032 and 0.028 for H_V1 scale 0.9, 0.8 and 0.7, and
 0.031, 0.024 and 0.011 for V1 T+ scale 1.25, 1.5 and 2.0 (the round 3 gate critique's estimate, inferred, not run). By
-it, H_V1 reaches S1 < 0.02 only near 0.45, and 0.5 gives 0.021. The screen stops at 0.5, half the fitted kernel,
-because the estimate holds the line's last cells fixed: a larger T+ lowers F(z) there, which feeds every tail cell, so
-for T+ the estimate overstates S1; for H_V1 the line's level may move either way (inferred), so the sign is not known.
+it, H_V1 reaches S1 < 0.02 only near 0.45, and 0.5 gives 0.021. The screen stops at 0.5, half the fitted kernel;
+that limit is this revision's choice, not derived from the estimate. The
+estimate holds the line's last cells fixed; a larger T+ lowers F(z) there, which feeds every tail cell, and a static
+re-solve shows a smaller H_V1 lowers it slightly too (cell 43 from 0.346 to 0.341 at 0.5, fix-check round 2 critique,
+inferred, not run), so for both levers the estimate overstates S1, H_V1's only a little.
 A negative result on H_V1 is declared uninformative in advance and is reported so with the outcome: it does not show
 that H_V1 does not carry the tail, only that the screened range does not stop it. How far the estimate is off is what
 step 6 measures. The T+ magnitudes have no
@@ -545,7 +552,8 @@ P5 is undecided. Steps 5 and 6 were added by the revision; both run from rest wi
 
 5. Fig 4 with V21 = 0 and the reflecting boundary, on the unpadded grid (one run). A confirmation: by the kernel
    support and the decoded state no edge reaches the tail (Research Findings), so S1 is expected to equal step 1's
-   0.0382 to within 0.001; a larger change means the edge argument is wrong and is reported. If S1 < 0.02, V1's tail on
+   0.0382 to within 0.001. A larger change means the edge argument is wrong: it is reported, and step 6 waits for a
+   decision on the record before it runs; this adds no branch to the rule below. If S1 < 0.02, V1's tail on
    Fig 4 is seeded by the grid's edges and not by V1's own balance: step 6 and Phase 2 steps 7 and 8 do not run,
    and Phase 2 runs steps 1 to 6 as accepted. If S1 ≥ 0.02, or the run does not converge (Failure Modes), the tail is
    V1's own and step 6 runs. This step does not decide P3, which is step 2's verdict, and adds no protocol finding for
@@ -561,7 +569,8 @@ P5 is undecided. Steps 5 and 6 were added by the revision; both run from rest wi
    the outcome. These three runs decide nothing and are exempt from the modulation check (Technical Design).
    From each lever, the first setting in the order listed that stops V1's spread, the one nearest the printed value,
    goes to Phase 2 step 7, so at most two settings go on. If none does, Phase 2 steps 7 and 8 do not run, and this is
-   reported with the outcome. No outcome is recorded from this step alone.
+   reported with the outcome; if no H_V1 setting passes, the report says the result is uninformative about H_V1
+   (Decision Rationale). No outcome is recorded from this step alone.
 
 ### Phase 1: Reading
 
@@ -630,7 +639,8 @@ closes with the first of these outcomes that applies, in this order:
   the guard, and the criterion it breaks; P7's reading decides whether a port of the 2000 circuit is the next RDR.
 
 Every outcome record lists the setting, its tier, the attention peak used, whether the setting lies inside the printed
-values or is supported by the Phase 1 reading, any Phase 0 protocol finding, and Fig 1c's values. Nothing is adopted
+values or is supported by the Phase 1 reading, any Phase 0 protocol finding, Fig 1c's values, and, when Phase 0 step 6
+passed no H_V1 setting, that this is uninformative about H_V1. Nothing is adopted
 into the kit here.
 
 ### Day 2 Operations
@@ -675,7 +685,7 @@ The measures, thresholds, tiers and start rule are defined in Technical Design; 
 only where a step reads them. Fig 1c is out of scope in the Problem Statement and Scope Verification alike and
 reported under every outcome. Phase 0 step 1's branch to V1 levers and Alternative 3 cover the same case on either
 figure; the branch was taken on Fig 4, and Alternative 3, P8, Phase 0 steps 5 and 6 and Phase 2 steps 7 and 8 name the
-same two V1 settings' families (V1 T+ scale, H_V1 scale). The revision changes no measure, threshold, tier, start rule,
+same two V1 settings' families (V1 T+ scale, H_V1 scale). The revision changes no spread, asymmetry or attention measure, no threshold, tier, start rule,
 counting start, failure rule or outcome; it tightens the guard once, to require the rest-tier guard for O1, O1r and O2,
 and exempts Phase 0 step 6's three diagnostic peak runs from the modulation check; both rules are stated in Technical
 Design, and the ledger's Interpretations restate the guard; Phase 0 steps 5 and 6 run from rest, as Phase 0 runs do,
@@ -774,3 +784,7 @@ peaks.
   leave S1 at 0.0382; the estimate's method and the H_V1 screen's limit restated; the modulation-check exemption moved
   to the rule; stale counts corrected.
 - 2026-12-08: Re-accepted after gate round 3 (option 1 of the re-accept ask). Residual dispositions: (1) step 5 abea498 and 699f047, remainder ART-paqy.23; (2) H_V1 range abea498, 699f047; (3) step 6 reporting abea498; (4) decode test ART-paqy.21; (5) robust-tier guard abea498, scorer composition ART-paqy.22; (6) S2 abea498. Fix checks `dyad_rdr/097-fix-check-733b628bce1f` and `dyad_rdr/097-fix-check-34061de9b21e` (both 3/3 PASS); their counted items go to ART-paqy.23.
+- 2026-12-08: Items of fix check `dyad_rdr/097-fix-check-34061de9b21e` settled (ART-paqy.23): step 5's 0.001 comparison
+  pauses step 6 for a decision instead of adding a branch; the H_V1-uninformative report carried into step 6 and the
+  outcome record; the edge argument restated with the left edge and the m population; the reason for stopping at 0.5;
+  the modulation-check exemption's wording; the measures the revision leaves unchanged named.

@@ -107,6 +107,6 @@
   <text x="44" y="952"><tspan font-weight="bold">O1</tspan> cause found: S1, S2, R1, R2, G4(a), G5(a), G5(b) at the robust tier, guard preserved.   <tspan font-weight="bold">O1r</tspan> the same at the rest tier only.</text>
   <text x="44" y="972"><tspan font-weight="bold">O2</tspan> runaway found, attention not: S1, S2, R1, R2 and the guard, not all of G4(a), G5(a), G5(b). Gaps 1 and 3 close.</text>
   <text x="44" y="992"><tspan font-weight="bold">O3</tspan> a protocol cause: Phase 0 found P3, P4 or P5.   <tspan font-weight="bold">O4</tspan> not found: every measure recorded; P7's reading names the next RDR.</text>
-  <text x="44" y="1012" fill="#333">Guard: G1 to G3 still met from rest for every outcome; a robust-tier outcome also keeps G2 at its counting starts.</text>
+  <text x="44" y="1012" fill="#333">Guard: G1 to G3 still met from rest for O1, O1r and O2; a robust-tier outcome also keeps G2 at its counting starts.</text>
   <text x="44" y="1032" fill="#555">Each record lists the setting, tier, attention peak, whether the printed values or the Phase 1 reading support it, and Fig 1c's values.</text>
 </svg>
