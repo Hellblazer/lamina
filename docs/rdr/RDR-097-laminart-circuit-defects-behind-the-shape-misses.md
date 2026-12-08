@@ -57,7 +57,7 @@ RDR-096 ledger, and RDR-096's positive control).
 Phase 0 step 1 then ran V21 = 0 on both figures (`docs/laminart/rdr-097/ledger.md:120`,
 `docs/laminart/rdr-097/scores/p0-step1-v21-0.txt`). Removing the feedback takes most of V1's spread away: S1 (V1's mean readout over cells
 47 to 51, defined in Technical Design) falls from 0.2062 to 0.0382 on Fig 4 and from 0.1982 to 0.0128 on Fig 5, while
-V2 still spreads (S2 0.2900 and 0.2633). On Fig 5 that confirms the premise. On Fig 4, 0.0382 is above the 0.02 bar, so
+V2 still spreads (S2 0.3000 and 0.2633). On Fig 5 that confirms the premise. On Fig 4, 0.0382 is above the 0.02 bar, so
 by Phase 0 step 1's rule V1 has a spread of its own there, and this revision adds V1 levers (Research Findings, Phase 0
 results). What remains on Fig 4 is a tail: the activity V1 carries past the line's end, 0.142 at cell 44 falling to 0
 at cell 51 (run record `docs/laminart/rdr-097/runs/p0-step1-v21-0/FIG4.p0.02.rest.fp64-run.txt`).
@@ -222,7 +222,11 @@ The step 2 pad ran with V21 = 1, so it does not separate the grid edge from V1's
 points away from the edge: the tail falls toward the edge rather than rising, it ends inside the grid, and the H_V1
 taps of the line's cells (radius 8) and the W taps (radius 6) stay inside the grid's right edge, which is 8 columns past
 the line's last cell (inferred from the kernel sizes: H_V1 17 by 17, `dyad_rdr/097-research-5` (e); W+ 13 by 13, the 169
-cells of RDR-096's Key Discoveries). Phase 0 step 5 tests it with one run.
+cells of RDR-096's Key Discoveries). The column edges are therefore out of the tail's reach under V21 = 0, and padding
+them changes nothing (V1's readout at cell 51 is 8.6e-193 in the step 1 record). The row edges are not: the grid is 12
+rows (`stimuli/fig4b.txt`, 51 by 12), the line sits on rows 5 and 6, and the H_V1 taps of the line's cells reach 8
+rows up and down, past row 0 and row 11, where the copy reads 0 outside the grid. Phase 0 step 5 tests both edges with
+one run under the reflecting boundary.
 
 ### Critical Assumptions
 
@@ -231,7 +235,8 @@ cells of RDR-096's Key Discoveries). Phase 0 step 5 tests it with one run.
 - On Figs 4 and 5, as on Fig 1, the runaway starts in V2. Phase 0 step 1 tested it: it holds on Fig 5 and holds only in
   part on Fig 4, where V2's feedback carries most of S1 (0.2062 printed, 0.0382 without it) and V1 keeps a subthreshold
   tail of its own. The plan took the step's branch to V1 levers.
-- V1's tail on Fig 4 is V1's own and not the grid edge's. Supported by the decode (inferred); Phase 0 step 5 tests it.
+- V1's tail on Fig 4 is V1's own and not the grid edges'. Supported by the decode (inferred); Phase 0 step 5 tests it
+  under the reflecting boundary.
 
 ## Why the paper's simulations would not show these behaviours
 
@@ -285,7 +290,8 @@ to P5. Phase 1 is reading. Phase 2 screens levers on Figs 4 and 5 only. Phase 3 
 all calibration stimuli. Every threshold, start rule and outcome is declared below, before any run.
 
 Phase 0 step 1 took its branch (Gap 1), and this revision adds V1 levers without changing any measure, threshold, tier,
-start rule or outcome. Two cheap Phase 0 steps come first: one run that separates the grid edge from V1's own tail, and
+start rule or outcome. It changes one criterion, the guard, after the round 3 gate review: every outcome now requires
+the guard at the rest tier (Technical Design). Two cheap Phase 0 steps come first: one run that separates the grid edge from V1's own tail, and
 a screen of V1 settings with V2's feedback removed, from rest, which says which V1 settings stop V1's tail by
 themselves. Only those go on to Phase 2, where they run alone in the coupled circuit (V1 and V2 with the printed
 feedback, V21 = 1) and paired with the first V2
@@ -322,7 +328,10 @@ Measures. "Readout" is the port's layer 2/3 readout for Figs 4 and 5 (horizontal
 - Attention gain A, for diagnosis only, never a threshold: G4(a) with attention on minus G4(a) with attention off, both
   from rest.
 - G1 to G3 (Figs 1b, 1c and 3e, RDR-096 ledger): the guard. A setting preserves the guard when every one that the printed
-  model meets at the same tier (below) is still met.
+  model meets at the rest tier is still met at the rest tier, and, for an outcome claimed at the robust tier, every one
+  that the printed model meets at the robust tier is still met there (tiers below). The printed model meets G1, G2 and
+  G3 at the rest tier and only G2 at the robust tier (Phase 0 step 0, ledger), so every outcome is guarded by all three
+  from rest, and a robust-tier outcome by G2 from the counting starts as well.
 
 ![Where each measure is read on the Fig 4 and Fig 5 grids](figures/rdr-097-measures.svg)
 
@@ -364,6 +373,15 @@ Screening them first with V2's feedback removed asks the question
 Phase 0 step 1 raised, whether V1 can stop its own tail, at two runs per setting, before any V1 setting enters the
 coupled screen at sixteen.
 
+A static estimate from the decoded Fig 4 state, holding each tail cell's horizontal input at its decoded value and
+moving only the scaled term, predicts S1 under V21 = 0 of 0.035, 0.032 and 0.028 for H_V1 scale 0.9, 0.8 and 0.7, and
+0.031, 0.024 and 0.011 for V1 T+ scale 1.25, 1.5 and 2.0 (the round 3 gate critique's estimate, inferred, not run). By
+it, H_V1 reaches S1 < 0.02 only near 0.45, so the H_V1 screen runs down to 0.5, and a negative result on H_V1 is
+declared uninformative in advance: it does not show that H_V1 does not carry the tail, only that the screened range
+does not stop it. The estimate ignores that a smaller H_V1 or a larger T+ also lowers F(z) at the line's last cells,
+which feeds every tail cell, so it overstates S1; how much is what step 6 measures. The T+ magnitudes have no
+text support either way (Phase 1 reading).
+
 ## Alternatives Considered
 
 ### Alternative 1: Fit how runs are started (ART-7l1h.16 as filed)
@@ -395,7 +413,7 @@ with V2's feedback is not found (Risks).
 
 ### Alternative 5: Replace the V2 screen with V1 levers
 
-Cons: with the feedback removed V2 still spreads (S2 0.2900 and 0.2633) and keeps a row split (R2 0.058 and 0.049),
+Cons: with the feedback removed V2 still spreads (S2 0.3000 and 0.2633) and keeps a row split (R2 0.058 and 0.049),
 and its feedback carries most of S1 on both figures. A V1 lever alone does not reach S2 except through V1's drive into
 V2 (inferred). Rejected.
 
@@ -450,8 +468,8 @@ level, which is already below the paper's (reported under every outcome).
 - Multistability: the two-tier start rule, with the printed model as baseline.
 - A lever that fixes Fig 4 and breaks Fig 1b or 3e: the guard, checked in Phase 3.
 - Edge effects confound the spread measure (cells 47 to 51 are within the kernels' reach of the grid edge): the padded
-  Fig 4 control in Phase 0 and the reflecting boundary in Phase 2 separate them, and for V1's own tail the padded
-  V21 = 0 run of Phase 0 step 5.
+  Fig 4 control in Phase 0 and the reflecting boundary in Phase 2 separate them, and for V1's own tail the V21 = 0
+  run of Phase 0 step 5 under the reflecting boundary, which reaches the row edges the padding does not.
 - A restart at half the time step under the stiffness check may change which end state a run reaches; the restart
   count is recorded and reported with each run.
 - The V21 = 0 filter (Phase 0 step 6) passes only V1 settings that stop V1's tail by themselves. A V1 setting that
@@ -462,8 +480,8 @@ level, which is already below the paper's (reported under every outcome).
 - Fig 4 binds the V1 measures more than Fig 5, because of where S1's window falls against each figure's tail (Research
   Findings). The measure is unchanged; the asymmetry is reported with every V1 setting.
 - A larger attention peak (Phase 2 step 6) could give the line the paper's gradient and so pull its unattended end
-  below Γ, which would also remove V1's tail (inferred). Step 6 reads S1 at each peak, so the effect is recorded if it
-  occurs.
+  below Γ, which would also remove V1's tail (inferred). Phase 0 step 6's three V21 = 0 runs at the larger peaks read
+  this before any coupled run, and Phase 2 step 6 reads S1 at each peak, so the effect is recorded if it occurs.
 
 ### Failure Modes
 
@@ -516,14 +534,22 @@ setting stops it.
 Steps 0 to 4 ran on 2026-12-08 (ledger lines 115-125): step 1 took its V1 branch on Fig 4, P3 and P4 do not hold, and
 P5 is undecided. Steps 5 and 6 were added by the revision; both run from rest with attention on.
 
-5. Fig 4 padded by 12 columns beyond each grid edge, as in step 2, with V21 = 0 (one run). If S1 < 0.02, V1's tail on
-   Fig 4 is seeded by the grid's column edges and not by V1's own balance: step 6 and Phase 2 steps 7 and 8 do not run,
+5. Fig 4 with V21 = 0 and the reflecting boundary, on the unpadded grid (one run). Under V21 = 0 the column edges are
+   out of the tail's reach and the row edges are not (Research Findings), so the reflecting boundary, which applies at
+   all four edges, is the one change that can move S1. If S1 < 0.02, V1's tail on
+   Fig 4 is seeded by the grid's edges and not by V1's own balance: step 6 and Phase 2 steps 7 and 8 do not run,
    and Phase 2 runs steps 1 to 6 as accepted. If S1 ≥ 0.02, or the run does not converge (Failure Modes), the tail is
    V1's own and step 6 runs. This step does not decide P3, which is step 2's verdict, and adds no protocol finding for
    O3.
-6. V1 settings with V2's feedback removed (V21 = 0), Figs 4 and 5 (twelve runs): V1 T+ scale 1.25, 1.5 and 2.0, and
-   H_V1 scale 0.9, 0.8 and 0.7, each alone (P8). A setting stops V1's own spread when S1 < 0.02 on both figures; a run
-   that does not converge counts as not meeting. S2, R1, R2 and G4(a) are reported for diagnosis and decide nothing.
+6. V1 settings with V2's feedback removed (V21 = 0), Figs 4 and 5 (sixteen runs): V1 T+ scale 1.25, 1.5 and 2.0, and
+   H_V1 scale 0.9, 0.8, 0.7, 0.6 and 0.5, each alone (P8). A setting stops V1's own spread when S1 < 0.02 on both
+   figures; a run that does not converge counts as not meeting. Reported for diagnosis with every run, deciding
+   nothing: S2, R1, R2, G4(a), V1's readout at cells 44, 45 and 46 (the paper's Fig 4c reads 0.026, -0.002 and -0.039
+   there; the printed copy under V21 = 0 reads 0.142, 0.123 and 0.102), and the line-end level, V1's mean readout over
+   cells 38 to 43 (0.28 to 0.35 per cell under V21 = 0, printed V1). Three more runs, Fig 4 with V21 = 0 and printed
+   V1, attention peak 0.05, 0.1 and 0.2, report the same quantities: if a larger peak alone brings S1 below 0.02 by
+   lowering the line-end level, the tail follows the line's level rather than V1's balance, and this is reported with
+   the outcome. These three runs decide nothing and need no modulation check, since they admit no circuit.
    From each lever, the first setting in the order listed that stops V1's spread, the one nearest the printed value,
    goes to Phase 2 step 7, so at most two settings go on. If none does, Phase 2 steps 7 and 8 do not run, and this is
    reported with the outcome. No outcome is recorded from this step alone.
@@ -617,7 +643,7 @@ readouts with known values.
 For the revision, the V1 T+ scale and the H_V1 scale get the same two kinds of test: at 1 the readouts equal the
 committed RDR-096 records (the inertness test of the other switches); and on a small case, the scale multiplies V1's
 four T+ entries, or every tap of V1's two H kernels, and leaves V2's T+ and H_V2 bit for bit as they were. Phase 0 step
-5 reuses the padded grid and `Params.withV21`, which are already tested, and needs no new test. A test of the step 5
+5 reuses the reflecting boundary and `Params.withV21`, which are already tested, and needs no new test. A test of the step 5
 and step 6 verdict rules on hand-built S1 values, at and either side of 0.02 and with a non-converged run, goes with
 the scorer.
 
@@ -630,7 +656,7 @@ As in RDR-096: tests drive `LaminartEquations` directly, and results are compare
 ### Performance Expectations
 
 The printed Fig 4 run settles at about t = 3900 (39,000 steps); some starts run to t = 40000. Phase 0 was 12 new runs
-and the revision adds 13 (steps 5 and 6, from rest); Phase 2 up to 278; Phase 3 44 per admitted circuit and peak.
+and the revision adds 20 (steps 5 and 6, from rest); Phase 2 up to 278; Phase 3 44 per admitted circuit and peak.
 
 ## Finalization Gate
 
@@ -641,7 +667,8 @@ only where a step reads them. Fig 1c is out of scope in the Problem Statement an
 reported under every outcome. Phase 0 step 1's branch to V1 levers and Alternative 3 cover the same case on either
 figure; the branch was taken on Fig 4, and Alternative 3, P8, Phase 0 steps 5 and 6 and Phase 2 steps 7 and 8 name the
 same two V1 settings' families (V1 T+ scale, H_V1 scale). The revision changes no measure, threshold, tier, start rule,
-counting start, modulation check, failure rule or outcome; Phase 0 steps 5 and 6 run from rest, as Phase 0 runs do,
+counting start, modulation check, failure rule or outcome; it changes the guard rule once, to require the rest-tier guard
+for every outcome, and the guard is defined only in Technical Design; Phase 0 steps 5 and 6 run from rest, as Phase 0 runs do,
 and Phase 2 steps 7 and 8 follow the start rule. Phase 0 step 5 adds no protocol finding, so O3 still reads P3, P4 and
 P5 only. The outcomes are ordered, so exactly one applies. Nothing is adopted into the kit by any outcome.
 
@@ -668,12 +695,12 @@ W+ and W-, attention gain into V1, Γ), fitting, a held-out test, and any kit or
 ### Cross-Cutting Concerns
 
 Multistability (two tiers, printed baseline), non-convergence (counted as not meeting), grid edges (padded control,
-the padded V21 = 0 run, and reflecting boundary), V1 levers reaching the guard stimuli (Phase 3's guard), attention that drives rather than modulates (the modulation check), and the switches' inertness when off
+the V21 = 0 run under the reflecting boundary, and the reflecting boundary in Phase 2), V1 levers reaching the guard stimuli (Phase 3's guard), attention that drives rather than modulates (the modulation check), and the switches' inertness when off
 (tests).
 
 ### Proportionality
 
-Phase 0 was 12 new runs and redirected the RDR before any screen ran; the revision's Phase 0 steps 5 and 6 add 13 runs
+Phase 0 was 12 new runs and redirected the RDR before any screen ran; the revision's Phase 0 steps 5 and 6 add 20 runs
 from rest and decide whether any V1 setting enters the coupled screen. Phase 2 is up to 278 runs on two figures, against
 1,496 for RDR-096's Phase 1 alone; the V1 part of it is at most 64 of them. Phase 3 runs only for admitted circuits and
 peaks.
@@ -727,3 +754,8 @@ peaks.
   screened. Unchanged: measures, thresholds, tiers, start rule, counting starts, modulation check, failure rule and
   outcomes.
 - 2026-12-08: Gate round 3 — PASSED (0 Critical, 6 Significant, 0 ship-blocker(s)); blob `77f11d942f03`; critique `dyad_rdr/097-gate-critique-2026-12-08-r3`.
+- 2026-12-08: Residuals of gate round 3 fixed for accept: Phase 0 step 5 runs V21 = 0 under the reflecting
+  boundary (the row edges are within the tail's reach, the column edges are not); the H_V1 screen runs to 0.5 with the
+  static estimate stated and a negative H_V1 result declared uninformative; step 6 reports cells 44 to 46 and the
+  line-end level and adds three V21 = 0 attention-peak runs (Phase 0 now 20 new runs); the guard requires the rest-tier
+  guard for every outcome; S2 under V21 = 0 on Fig 4 corrected to 0.3000.
