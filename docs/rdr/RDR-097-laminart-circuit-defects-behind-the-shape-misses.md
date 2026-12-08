@@ -459,3 +459,4 @@ Phase 0 is 12 new runs and can redirect the RDR before any screen runs. Phase 2 
   existing `runAtT` and attention arguments named; step 0 re-runs six starts for S2, R1, R2; variant weight and its
   robust-tier rule; step 4 rate check and Failure Modes exemption; modulation check on a blank stimulus, both areas,
   failing peaks not run; reflecting boundary covers eqs 8-9; quoted numbers and citations corrected.
+- 2026-12-08: Fix check on `7d50f1f0999e..24eb2dda78a5` — PASS (3 of 3, 0 BLOCKS-PLANNING; 4 counted DISCOVER-AT-IMPLEMENTATION); `dyad_rdr/097-fix-check-24eb2dda78a5`.
