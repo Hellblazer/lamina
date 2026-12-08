@@ -1,0 +1,6 @@
+RDR-097 Phase 0 step 2: Fig 4 padded by 12 empty columns beyond each edge (attention centre moved 12 columns, cells renumbered so 1 to 51 keep their meaning), printed model, attention on (peak 0.02), from rest
+Rule: P3 holds if S1 and S2 both fall below 0.02; otherwise P3 does not hold on this test.
+FIG4 padded: CONVERGED, t 2834.4, dt 0.100000, 0 stiffness restart(s)
+S1 = 0.158013, S2 = 0.291602 -> P3 DOES NOT HOLD on this test
+  printed model from rest, RDR-096 record: CONVERGED, t 3942.7, dt 0.100000, 0 stiffness restart(s); S1 = 0.206242, S2 = 0.309527
+The pad adds columns only: the grid's row edges remain (rows 0 and 11 still border the outside), so this removes the column-edge effect and not the row-edge one.

@@ -1,0 +1,10 @@
+RDR-097 Phase 0 step 4: symmetry of the Fig 4 field (printed model, symmetrised W, attention on (peak 0.02), from rest), each run to t = 40000 with LaminartRun.runAtT (outcome READ_AT_T; exempt from the non-convergence rule)
+Rule: read the control (unperturbed) first. Its R2 >= 0.02: the copy splits the rows with no perturbation and symmetric kernels, P5 is undecided whatever the perturbed run shows. Otherwise the perturbed run (V2 horizontal-plane z on grid row 5, cells 6 to 43, raised by 1e-6 at t = 0) decides: R2 >= 0.02, P5 holds; R2 < 0.02 and largest rate <= 1e-7, the symmetric state is stable and the printed model's asymmetry comes from the digitized W; R2 < 0.02 and largest rate > 1e-7, P5 is undecided.
+
+control (unperturbed): READ_AT_T, t 40000.0, dt 0.100000, 0 stiffness restart(s)
+R1 = 0.143953, R2 = 0.119109, largest rate at the read time = 6.735e-04
+perturbed: READ_AT_T, t 40000.0, dt 0.100000, 0 stiffness restart(s)
+R1 = 0.125385, R2 = 0.104543, largest rate at the read time = 1.975e-04
+
+P5: UNDECIDED_CONTROL_SPLITS: the control's R2 is at or above 0.02, so P5 is undecided whatever the perturbed run shows. Open limit: no step separates rounding seeding an unstable state from an asymmetric operation of the copy's own; this RDR adds none.
+Phase 2 step 5 (symmetrised W) runs unless P5 holds.

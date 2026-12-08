@@ -112,6 +112,16 @@ Where the RDR text is silent, the code takes these readings. The outcome record 
 - The guard baseline is scores/p0-step0-printed.txt, recomputed from the committed RDR-096 records and the six re-run records. No separate baseline record file is kept.
 - The Phase 0 job was launched before its stacked review finished. Neither review found anything that changes what the runs compute.
 
+## Phase 0 results (2026-12-08, lamina 2d5ffd4 configuration, 12 runs on the lab host)
+
+Records under runs/p0-*, scores under scores/p0-*.txt. Every run converged (or, for step 4, was read at t = 40000) with 0 stiffness restarts, except Fig 5 start 1 in step 0, which did not converge by t = 40000, as its RDR-096 record shows.
+
+- Step 0, baseline (6 runs). All six re-runs of probe starts 1 to 3 on Figs 4 and 5 repeat their committed records (same outcome, t and restart count; V1 readout within 5e-10). The printed model meets none of S1, S2, R1, R2, G4(a), G5(a), G5(b) at either tier. G1: rest yes, robust no. G2: yes at both. G3: rest yes, robust no. A (diagnosis) is -0.0005. Table: scores/p0-step0-printed.txt; it is the guard baseline.
+- Step 1, V21 = 0 (2 runs). Fig 4: S1 0.0382, S2 0.2900 (printed 0.2062, 0.3095). Fig 5: S1 0.0128, S2 0.2633 (printed 0.1982, 0.2862). Fig 5: P0 holds. Fig 4: S1 >= 0.02, so V1 has its own spread, though removing V2's feedback cuts it by a factor of five. By the RDR's rule this takes Alternative 3: the RDR is revised for V1 levers and re-gated before Phase 2; no outcome is recorded. Held for a board ask to Sam before the revision starts.
+- Step 2, Fig 4 padded by 12 columns (1 run). S1 0.1580, S2 0.2916. P3 does not hold on this test. The pad adds columns only; the row edges remain.
+- Step 3, Fig 4 time course (1 run). t_L 3950 on both row readings, t_S 700. P4 does not hold.
+- Step 4, symmetrised W (2 runs). Control R2 0.1191 (largest rate 6.7e-4 at t = 40000); perturbed R2 0.1045 (1.98e-4). The control splits the rows, so P5 is undecided. Open limit: no step separates rounding seeding an unstable state from an asymmetric operation of the copy's own.
+
 ## Phase 1: reading
 
 The reading is in [phase1-reading.md](phase1-reading.md) (ART-paqy.9): the 2000 against 2001 parameter comparison, the G&W T+ result, the boundary, V2 T+ and H_V2 text, the per-setting support table that Phase 3 reads, and the P7 paragraph that O4 reads. Reviewed by substantive-critic in two rounds (T2 ART critique-...-ART-paqy.9-2026-12-08-r1 and confirm-...-r2); the round 2 findings were fixed at the cell level as the critic specified.

@@ -1,0 +1,12 @@
+RDR-097 Phase 0 step 1: V21 = 0 (V2 still coupled), attention on (peak 0.02), from rest
+Rule: S1 < 0.02 and S2 >= 0.02 on a figure: P0 holds there. S1 >= 0.02 on either figure: V1 has its own spread (the RDR is revised for V1 levers, Alternative 3, and re-gated before Phase 2; no outcome is recorded). S1 < 0.02 and S2 < 0.02: neither area spreads without the coupling; record it and proceed.
+
+FIG4: CONVERGED, t 3298.8, dt 0.100000, 0 stiffness restart(s)
+S1 = 0.038245, S2 = 0.299970 -> V1 SPREADS (S1 >= 0.02): V1 has its own spread
+  printed model from rest, RDR-096 record: CONVERGED, t 3942.7, dt 0.100000, 0 stiffness restart(s); S1 = 0.206242, S2 = 0.309527
+
+FIG5: CONVERGED, t 2015.2, dt 0.100000, 0 stiffness restart(s)
+S1 = 0.012771, S2 = 0.263266 -> P0 HOLDS (V1 does not spread by itself and V2 still does)
+  printed model from rest, RDR-096 record: CONVERGED, t 2643.1, dt 0.100000, 0 stiffness restart(s); S1 = 0.198212, S2 = 0.286240
+
+BRANCH: S1 >= 0.02 on at least one figure: the RDR takes Alternative 3 (revised for V1 levers, re-gated before Phase 2); no outcome is recorded; ART-paqy.8 stays open so Phase 2 stays blocked.

@@ -1,0 +1,86 @@
+RDR-097 Phase 0 step 0: the printed model's baseline (T+ 0.625, PRINTED, reading CENTRE), attention peak 0.02
+Sources: from rest and for the other stimuli's starts, the committed RDR-096 records (docs/laminart/rdr-096/step0/printed/CENTRE, probes/bistability/CENTRE; V2 and the rows of the rest runs from the saved end states); for Fig 4 and Fig 5 starts 1 to 3, the re-runs under runs/p0-step0-printed where on disk. No printed run from rest is made.
+Re-runs on disk: 6 of 6.
+Determinism check (a re-run start against the committed start record it repeats; same means the same outcome and restart count and V1's readout within 1.0E-6):
+  FIG4 start1: outcome CONVERGED (run) against CONVERGED (record), restarts 0 against 0, t 2258.0 against 2258.0, largest V1 readout difference 4.428e-10 -> SAME
+  FIG4 start2: outcome CONVERGED (run) against CONVERGED (record), restarts 0 against 0, t 1710.0 against 1710.0, largest V1 readout difference 4.907e-10 -> SAME
+  FIG4 start3: outcome CONVERGED (run) against CONVERGED (record), restarts 0 against 0, t 2270.0 against 2270.0, largest V1 readout difference 4.928e-10 -> SAME
+  FIG5 start1: outcome NOT_CONVERGED (run) against NOT_CONVERGED (record), restarts 0 against 0, t 40000.0 against 40000.0, largest V1 readout difference 4.566e-10 -> SAME
+  FIG5 start2: outcome CONVERGED (run) against CONVERGED (record), restarts 0 against 0, t 5349.7 against 5349.7, largest V1 readout difference 4.627e-10 -> SAME
+  FIG5 start3: outcome CONVERGED (run) against CONVERGED (record), restarts 0 against 0, t 1894.2 against 1894.2, largest V1 readout difference 4.943e-10 -> SAME
+
+setting printed baseline, attention peak 0.02
+      rest    robust 
+S1    NO      NO     
+  S1@FIG4: rest 0.2062 NO; start1 0.1959 NO; start2 0.1968 NO; start3 0.2416 NO; rest tier NO, robust tier NO
+  S1@FIG5: rest 0.1982 NO; start1 - NO; start2* 0.1995 NO; start3* 0.1995 NO; rest tier NO, robust tier NO
+S2    NO      NO     
+  S2@FIG4: rest 0.3095 NO; start1 0.2861 NO; start2 0.2858 NO; start3 0.3440 NO; rest tier NO, robust tier NO
+  S2@FIG5: rest 0.2862 NO; start1 - NO; start2* 0.2927 NO; start3* 0.2927 NO; rest tier NO, robust tier NO
+R1    NO      NO     
+  R1@FIG4: rest 0.1799 NO; start1 0.1907 NO; start2 0.1891 NO; start3 0.1853 NO; rest tier NO, robust tier NO
+  R1@FIG5: rest 0.0988 NO; start1 - NO; start2* 0.1100 NO; start3* 0.1034 NO; rest tier NO, robust tier NO
+R2    NO      NO     
+  R2@FIG4: rest 0.4139 NO; start1 0.2961 NO; start2 0.2864 NO; start3 0.3271 NO; rest tier NO, robust tier NO
+  R2@FIG5: rest 0.2384 NO; start1 - NO; start2* 0.1454 NO; start3* 0.0990 NO; rest tier NO, robust tier NO
+G4A   NO      NO     
+  G4A@FIG4: rest -0.0150 NO; start1 -0.0117 NO; start2 -0.0095 NO; start3 -0.0172 NO; rest tier NO, robust tier NO
+G5A   NO      NO     
+  G5A@FIG5: rest -0.0863 NO; start1 - NO; start2* -0.0942 NO; start3* -0.0959 NO; rest tier NO, robust tier NO
+G5B   NO      NO     
+  G5B@FIG5: rest 0.0002 NO; start1 - NO; start2* -0.0113 NO; start3* -0.0243 NO; rest tier NO, robust tier NO
+G1    YES     NO     
+  G1: rest 0.0757 YES; start1* -0.0235 NO; start2 -0.0101 NO; start3* -0.0944 NO; rest tier YES, robust tier NO
+G2    YES     YES    
+  G2: rest 0.2061 YES; start1 0.1381 YES; start2 0.2041 YES; start3 0.1837 YES; rest tier YES, robust tier YES
+G3    YES     NO     
+  G3: rest 0.0037 YES; start1 0.0040 YES; start2 -0.0018 NO; start3* -0.0059 NO; rest tier YES, robust tier NO
+A (diagnosis only, from rest) -0.0005
+modulation check UNKNOWN
+
+Every start's outcome (source: record = committed RDR-096 record, run = step 0 re-run)
+stimulus             start   outcome                 t  restarts  rerun  source
+FIG1_LOW_FLANKERS    rest    CONVERGED          3189.8         0     no  record
+FIG1_LOW_FLANKERS    start1  CONVERGED          2848.8         0     no  record
+FIG1_LOW_FLANKERS    start2  CONVERGED          1047.5         0     no  record
+FIG1_LOW_FLANKERS    start3  CONVERGED          1173.3         0     no  record
+FIG1_LOW_ALONE       rest    CONVERGED          5118.4         0     no  record
+FIG1_LOW_ALONE       start1  CONVERGED          1297.2         0     no  record
+FIG1_LOW_ALONE       start2  CONVERGED          3080.9         0     no  record
+FIG1_LOW_ALONE       start3  CONVERGED          2426.8         0     no  record
+FIG1_HIGH_FLANKERS   rest    CONVERGED          2337.3         0     no  record
+FIG1_HIGH_FLANKERS   start1  CONVERGED          1144.7         0     no  record
+FIG1_HIGH_FLANKERS   start2  CONVERGED          1167.3         0     no  record
+FIG1_HIGH_FLANKERS   start3  CONVERGED          1352.2         0     no  record
+FIG1_HIGH_ALONE      rest    CONVERGED          2901.7         0     no  record
+FIG1_HIGH_ALONE      start1  CONVERGED          1420.2         0     no  record
+FIG1_HIGH_ALONE      start2  CONVERGED          1884.2         0     no  record
+FIG1_HIGH_ALONE      start3  CONVERGED          1149.8         0     no  record
+FIG3A                rest    CONVERGED          3295.0         0     no  record
+FIG3A                start1  CONVERGED          8802.2         0     no  record
+FIG3A                start2  CONVERGED          4095.6         0     no  record
+FIG3A                start3  CONVERGED          2723.0         0     no  record
+FIG3B                rest    CONVERGED          3578.7         0     no  record
+FIG3B                start1  CONVERGED          5735.5         0     no  record
+FIG3B                start2  CONVERGED          5626.7         0     no  record
+FIG3B                start3  CONVERGED          8462.3         0     no  record
+FIG3C                rest    CONVERGED          5849.1         0     no  record
+FIG3C                start1  CONVERGED          4036.7         0     no  record
+FIG3C                start2  CONVERGED          4244.8         0     no  record
+FIG3C                start3  CONVERGED          4957.6         0     no  record
+FIG4                 rest    CONVERGED          3942.7         0     no  record
+FIG4                 start1  CONVERGED          2258.0         0     no  run
+FIG4                 start2  CONVERGED          1710.0         0     no  run
+FIG4                 start3  CONVERGED          2270.0         0     no  run
+FIG5                 rest    CONVERGED          2643.1         0     no  record
+FIG5                 start1  NOT_CONVERGED     40000.0         0    yes  run
+FIG5                 start2  CONVERGED          5349.7         0     no  run
+FIG5                 start3  CONVERGED          1894.2         0     no  run
+FIG4_ATT_OFF         rest    CONVERGED          2891.4         0     no  record
+FIG4_ATT_OFF         start1  CONVERGED          1746.7         0     no  record
+FIG4_ATT_OFF         start2  CONVERGED          1765.2         0     no  record
+FIG4_ATT_OFF         start3  CONVERGED          1622.3         0     no  record
+FIG5_ATT_OFF         rest    CONVERGED          2856.3         0     no  record
+FIG5_ATT_OFF         start1  CONVERGED          3856.0         0     no  record
+FIG5_ATT_OFF         start2  NOT_CONVERGED     40000.0         0    yes  record
+FIG5_ATT_OFF         start3  NOT_CONVERGED     40000.0         0    yes  record

@@ -1,0 +1,10 @@
+RDR-097 Phase 0 step 3: time course of the printed Fig 4 run from rest, attention on (peak 0.02), readout and per-cell rate sampled every 10 time units up to t = 10000
+t_L: first sample at which every rate on cells 6 to 43 is at most 1e-7, read two ways: (a) grid rows 5 and 6 only (the cells the line occupies), (b) every row of those columns. t_S: first sample at which S1 exceeds 0.02. P4 holds if t_S > t_L.
+FIG4: CONVERGED, t 3942.7, dt 0.100000, 0 stiffness restart(s)
+1000 samples, t 10.0 to 10000.0
+t_L (a) rows 5 and 6: 3950.0
+t_L (b) every row:    3950.0
+t_S:                  700.0
+P4 on reading (a): DOES_NOT_HOLD
+P4 on reading (b): DOES_NOT_HOLD
+P4: DOES_NOT_HOLD
