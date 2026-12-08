@@ -318,9 +318,9 @@ existing `attCol` argument and cells renumbered so 1 to 51 keep their meaning; a
 a per-cell rate trace. With every switch off, readouts must equal the committed RDR-096 records exactly. Attention
 strength uses the existing attention-peak argument, and fixed-time runs use `LaminartRun.runAtT`. These switches are in
 lamina a202e35 (ledger, "The switches"). The revision adds two, each off by default: a V1 T+ scale, one factor on the
-four entries of V1's T+ matrix (V2's T+ stays its own scale times the printed V1 matrix, `LaminartEquations.java:161-163`,
+four entries of V1's T+ matrix (V2's T+ stays its own scale times the printed V1 matrix, `LaminartEquations.java:183-185`,
 not times the scaled one); and an H_V1 scale, one factor on every tap of V1's layer 2/3 H kernels, which also drive V1's
-interneurons in eq 21, as `Options.hV2Scale` does for V2 (`LaminartEquations.java:158`). V21 = 0 uses the existing
+interneurons in eq 21, as `Options.hV2Scale` does for V2 (`LaminartEquations.java:180-182`). V21 = 0 uses the existing
 `Params.withV21`.
 
 Measures. "Readout" is the port's layer 2/3 readout for Figs 4 and 5 (horizontal orientation plane, mean of grid rows
