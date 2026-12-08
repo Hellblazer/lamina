@@ -726,3 +726,4 @@ peaks.
   (each paired with the first V2 setting that meets S2), up to 278 Phase 2 runs; Alternatives 4 and 5; the V1 terms not
   screened. Unchanged: measures, thresholds, tiers, start rule, counting starts, modulation check, failure rule and
   outcomes.
+- 2026-12-08: Gate round 3 — PASSED (0 Critical, 6 Significant, 0 ship-blocker(s)); blob `77f11d942f03`; critique `dyad_rdr/097-gate-critique-2026-12-08-r3`.
