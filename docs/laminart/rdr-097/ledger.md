@@ -98,7 +98,7 @@ Where the RDR text is silent, the code takes these readings. The outcome record 
 - The H_V2 scale multiplies V2's layer 2/3 H kernel wherever it is used, so it scales both the excitatory bipole input and the interneuron drive, which share it.
 - Phase 0 steps 1 and 2 run with attention on, as Figs 4 and 5 are printed.
 - The reflecting boundary folds again for a reach past the opposite edge (period 2(n-1)). On the 12-row Fig 4 and 5 grids no tap reaches that far, so no run depends on it.
-- The guard compares each of G1 to G3 with the printed model's result at the same tier, and reads UNKNOWN until both are decided.
+- The guard compares each of G1 to G3 with the printed model's result at the rest tier for every outcome that names a setting (O1, O1r, O2), and, for an outcome claimed at the robust tier, also at the robust tier (RDR-097 Technical Design, tightened after gate round 3); it reads UNKNOWN until both are decided.
 - Probe starts 1 to 3 for any circuit are the printed model's regenerated states (RDR-096 pool, fixed seeds). A padded lattice cannot take them, so padded runs are from rest only.
 - Inertness scope: the test covers Figs 4 and 5 with attention on and off. Figs 1 and 3 use the same convolution and kernel code, which is unchanged when the switches are off, and are not separately compared.
 

@@ -220,13 +220,16 @@ Three consequences follow. Each is read from the decode and the records; the inf
 
 The step 2 pad ran with V21 = 1, so it does not separate the grid edge from V1's own tail (ledger line 120). The decode
 points away from the edge: the tail falls toward the edge rather than rising, it ends inside the grid, and the H_V1
-taps of the line's cells (radius 8) and the W taps (radius 6) stay inside the grid's right edge, which is 8 columns past
-the line's last cell (inferred from the kernel sizes: H_V1 17 by 17, `dyad_rdr/097-research-5` (e); W+ 13 by 13, the 169
-cells of RDR-096's Key Discoveries). The column edges are therefore out of the tail's reach under V21 = 0, and padding
-them changes nothing (V1's readout at cell 51 is 8.6e-193 in the step 1 record). The row edges are not: the grid is 12
-rows (`stimuli/fig4b.txt`, 51 by 12), the line sits on rows 5 and 6, and the H_V1 taps of the line's cells reach 8
-rows up and down, past row 0 and row 11, where the copy reads 0 outside the grid. Phase 0 step 5 tests both edges with
-one run under the reflecting boundary.
+taps of the line's cells and the W taps (radius 6) stay inside the grid's right edge, which is 8 columns past
+the line's last cell. The H_V1 kernel that feeds the horizontal plane, `kernels/h-v1-r2-k2.txt`, is a 17 by 17 array
+whose nonzero taps lie on its middle three rows and columns 1 to 15, so it reaches 7 columns along the line and 1 row
+across it (read from the kernel file; W+ is 13 by 13, the 169 cells of RDR-096's Key Discoveries). The grid is 12 rows
+by 51 columns (`stimuli/fig4b.txt`, "size 12 51") with the line on rows 5 and 6, so its H_V1 taps stay on rows 4 to 7,
+four rows from either row edge. Every cell such a tap could read beyond an edge, or mirrored back from one, has F(z) = 0
+in the step 1 state: horizontal-plane z is below Γ off rows 5 and 6 and on cells 1 to 5 left of the line, and V1's
+readout at cell 51 is 8.6e-193. The layer 4 W taps (radius 6) do cross the row edges from rows 5 and 6, but they read
+layer 6 cells whose activity there is small (inferred, not decoded). Under V21 = 0, then, no grid edge reaches the
+tail through H_V1, and neither padding nor a reflecting boundary should change S1 by more than a little. Phase 0 step 5 confirms this with one run under the reflecting boundary.
 
 ### Critical Assumptions
 
@@ -235,8 +238,8 @@ one run under the reflecting boundary.
 - On Figs 4 and 5, as on Fig 1, the runaway starts in V2. Phase 0 step 1 tested it: it holds on Fig 5 and holds only in
   part on Fig 4, where V2's feedback carries most of S1 (0.2062 printed, 0.0382 without it) and V1 keeps a subthreshold
   tail of its own. The plan took the step's branch to V1 levers.
-- V1's tail on Fig 4 is V1's own and not the grid edges'. Supported by the decode (inferred); Phase 0 step 5 tests it
-  under the reflecting boundary.
+- V1's tail on Fig 4 is V1's own and not the grid edges'. Read from the decoded state and the kernel support; Phase 0
+  step 5 confirms it under the reflecting boundary.
 
 ## Why the paper's simulations would not show these behaviours
 
@@ -290,8 +293,9 @@ to P5. Phase 1 is reading. Phase 2 screens levers on Figs 4 and 5 only. Phase 3 
 all calibration stimuli. Every threshold, start rule and outcome is declared below, before any run.
 
 Phase 0 step 1 took its branch (Gap 1), and this revision adds V1 levers without changing any measure, threshold, tier,
-start rule or outcome. It changes one criterion, the guard, after the round 3 gate review: every outcome now requires
-the guard at the rest tier (Technical Design). Two cheap Phase 0 steps come first: one run that separates the grid edge from V1's own tail, and
+start rule or outcome. It tightens one criterion, the guard (listed with the measures), after the round 3 gate review:
+O1, O1r and O2 now require the guard at the rest tier (Technical Design). Two cheap Phase 0 steps come first: one run
+that confirms the grid edges do not reach V1's own tail, and
 a screen of V1 settings with V2's feedback removed, from rest, which says which V1 settings stop V1's tail by
 themselves. Only those go on to Phase 2, where they run alone in the coupled circuit (V1 and V2 with the printed
 feedback, V21 = 1) and paired with the first V2
@@ -330,8 +334,8 @@ Measures. "Readout" is the port's layer 2/3 readout for Figs 4 and 5 (horizontal
 - G1 to G3 (Figs 1b, 1c and 3e, RDR-096 ledger): the guard. A setting preserves the guard when every one that the printed
   model meets at the rest tier is still met at the rest tier, and, for an outcome claimed at the robust tier, every one
   that the printed model meets at the robust tier is still met there (tiers below). The printed model meets G1, G2 and
-  G3 at the rest tier and only G2 at the robust tier (Phase 0 step 0, ledger), so every outcome is guarded by all three
-  from rest, and a robust-tier outcome by G2 from the counting starts as well.
+  G3 at the rest tier and only G2 at the robust tier (Phase 0 step 0, ledger), so every outcome that names a setting
+  (O1, O1r, O2) is guarded by all three from rest, and a robust-tier outcome by G2 from the counting starts as well.
 
 ![Where each measure is read on the Fig 4 and Fig 5 grids](figures/rdr-097-measures.svg)
 
@@ -355,7 +359,9 @@ Modulation check. A larger attention peak is used on a circuit only if it stays 
 describes attention ("purely subthreshold" enhancement, RDR-096 Key Discoveries): one run per peak and circuit, from
 rest, with the blank stimulus and attention on; at the converged end state, layer 2/3 z in V1 and in V2 must be at or
 below 0.2 (F's threshold) at every cell. A run that does not converge fails the check. A peak that fails on a circuit
-is reported and not run on that circuit in Phase 2 step 6, so it supports no outcome there.
+is reported and not run on that circuit in Phase 2 step 6, so it supports no outcome there. Phase 0 step 6's three
+diagnostic runs at the larger peaks are exempt: they admit no circuit, decide nothing, and are read only for how S1
+follows the line's level.
 
 ### Decision Rationale
 
@@ -373,13 +379,16 @@ Screening them first with V2's feedback removed asks the question
 Phase 0 step 1 raised, whether V1 can stop its own tail, at two runs per setting, before any V1 setting enters the
 coupled screen at sixteen.
 
-A static estimate from the decoded Fig 4 state, holding each tail cell's horizontal input at its decoded value and
-moving only the scaled term, predicts S1 under V21 = 0 of 0.035, 0.032 and 0.028 for H_V1 scale 0.9, 0.8 and 0.7, and
+A static estimate from the decoded Fig 4 state, holding each tail cell's inputs at their decoded values and scaling
+only the lever's term (for H_V1 the horizontal input and the interneuron drive it feeds through eq 21, for T+ the
+interneuron term), predicts S1 under V21 = 0 of 0.035, 0.032 and 0.028 for H_V1 scale 0.9, 0.8 and 0.7, and
 0.031, 0.024 and 0.011 for V1 T+ scale 1.25, 1.5 and 2.0 (the round 3 gate critique's estimate, inferred, not run). By
-it, H_V1 reaches S1 < 0.02 only near 0.45, so the H_V1 screen runs down to 0.5, and a negative result on H_V1 is
-declared uninformative in advance: it does not show that H_V1 does not carry the tail, only that the screened range
-does not stop it. The estimate ignores that a smaller H_V1 or a larger T+ also lowers F(z) at the line's last cells,
-which feeds every tail cell, so it overstates S1; how much is what step 6 measures. The T+ magnitudes have no
+it, H_V1 reaches S1 < 0.02 only near 0.45, and 0.5 gives 0.021. The screen stops at 0.5, half the fitted kernel,
+because the estimate holds the line's last cells fixed: a larger T+ lowers F(z) there, which feeds every tail cell, so
+for T+ the estimate overstates S1; for H_V1 the line's level may move either way (inferred), so the sign is not known.
+A negative result on H_V1 is declared uninformative in advance and is reported so with the outcome: it does not show
+that H_V1 does not carry the tail, only that the screened range does not stop it. How far the estimate is off is what
+step 6 measures. The T+ magnitudes have no
 text support either way (Phase 1 reading).
 
 ## Alternatives Considered
@@ -408,7 +417,7 @@ Rejected with the reason.
 Pros: a V1 setting that meets S1 only with V2's feedback in place is not lost. The feedback can lower V1's tail: under
 T+ 1.0, with the feedback, Fig 4's S1 is 0.024, against 0.038 with the feedback removed (RDR-096 record, Phase 0 step 1). Cons: each V1 setting costs 16 coupled runs, against 2
 from rest, and in the coupled circuit V2's runaway dominates S1 (0.2062 printed), so a V1 setting run alone there
-mostly measures V2. Rejected for the six-setting screen; the cost of the filter is that a V1 setting that works only
+mostly measures V2. Rejected for the eight-setting screen; the cost of the filter is that a V1 setting that works only
 with V2's feedback is not found (Risks).
 
 ### Alternative 5: Replace the V2 screen with V1 levers
@@ -469,7 +478,7 @@ level, which is already below the paper's (reported under every outcome).
 - A lever that fixes Fig 4 and breaks Fig 1b or 3e: the guard, checked in Phase 3.
 - Edge effects confound the spread measure (cells 47 to 51 are within the kernels' reach of the grid edge): the padded
   Fig 4 control in Phase 0 and the reflecting boundary in Phase 2 separate them, and for V1's own tail the V21 = 0
-  run of Phase 0 step 5 under the reflecting boundary, which reaches the row edges the padding does not.
+  run of Phase 0 step 5 under the reflecting boundary, a confirmation of the decode and the kernel support.
 - A restart at half the time step under the stiffness check may change which end state a run reaches; the restart
   count is recorded and reported with each run.
 - The V21 = 0 filter (Phase 0 step 6) passes only V1 settings that stop V1's tail by themselves. A V1 setting that
@@ -501,7 +510,7 @@ and the H_V1 scale, with the same tests, before Phase 0 step 6.
 ### Minimum Viable Validation
 
 Phase 0 steps 0 and 1: eight runs, saying what the printed model meets and whether Fig 4's runaway is V2's (done). For
-the revision, Phase 0 steps 5 and 6: thirteen runs from rest, saying whether V1's tail is V1's own and whether a V1
+the revision, Phase 0 steps 5 and 6: twenty runs from rest, saying whether V1's tail is V1's own and whether a V1
 setting stops it.
 
 ### Phase 0: Baseline, where the runaway starts, and the protocol questions
@@ -534,9 +543,9 @@ setting stops it.
 Steps 0 to 4 ran on 2026-12-08 (ledger lines 115-125): step 1 took its V1 branch on Fig 4, P3 and P4 do not hold, and
 P5 is undecided. Steps 5 and 6 were added by the revision; both run from rest with attention on.
 
-5. Fig 4 with V21 = 0 and the reflecting boundary, on the unpadded grid (one run). Under V21 = 0 the column edges are
-   out of the tail's reach and the row edges are not (Research Findings), so the reflecting boundary, which applies at
-   all four edges, is the one change that can move S1. If S1 < 0.02, V1's tail on
+5. Fig 4 with V21 = 0 and the reflecting boundary, on the unpadded grid (one run). A confirmation: by the kernel
+   support and the decoded state no edge reaches the tail (Research Findings), so S1 is expected to equal step 1's
+   0.0382 to within 0.001; a larger change means the edge argument is wrong and is reported. If S1 < 0.02, V1's tail on
    Fig 4 is seeded by the grid's edges and not by V1's own balance: step 6 and Phase 2 steps 7 and 8 do not run,
    and Phase 2 runs steps 1 to 6 as accepted. If S1 ≥ 0.02, or the run does not converge (Failure Modes), the tail is
    V1's own and step 6 runs. This step does not decide P3, which is step 2's verdict, and adds no protocol finding for
@@ -544,12 +553,12 @@ P5 is undecided. Steps 5 and 6 were added by the revision; both run from rest wi
 6. V1 settings with V2's feedback removed (V21 = 0), Figs 4 and 5 (sixteen runs): V1 T+ scale 1.25, 1.5 and 2.0, and
    H_V1 scale 0.9, 0.8, 0.7, 0.6 and 0.5, each alone (P8). A setting stops V1's own spread when S1 < 0.02 on both
    figures; a run that does not converge counts as not meeting. Reported for diagnosis with every run, deciding
-   nothing: S2, R1, R2, G4(a), V1's readout at cells 44, 45 and 46 (the paper's Fig 4c reads 0.026, -0.002 and -0.039
+   nothing: S2, R1 and R2, and on Fig 4 runs G4(a), V1's readout at cells 44, 45 and 46 (the paper's Fig 4c reads 0.026, -0.002 and -0.039
    there; the printed copy under V21 = 0 reads 0.142, 0.123 and 0.102), and the line-end level, V1's mean readout over
    cells 38 to 43 (0.28 to 0.35 per cell under V21 = 0, printed V1). Three more runs, Fig 4 with V21 = 0 and printed
    V1, attention peak 0.05, 0.1 and 0.2, report the same quantities: if a larger peak alone brings S1 below 0.02 by
    lowering the line-end level, the tail follows the line's level rather than V1's balance, and this is reported with
-   the outcome. These three runs decide nothing and need no modulation check, since they admit no circuit.
+   the outcome. These three runs decide nothing and are exempt from the modulation check (Technical Design).
    From each lever, the first setting in the order listed that stops V1's spread, the one nearest the printed value,
    goes to Phase 2 step 7, so at most two settings go on. If none does, Phase 2 steps 7 and 8 do not run, and this is
    reported with the outcome. No outcome is recorded from this step alone.
@@ -667,8 +676,9 @@ only where a step reads them. Fig 1c is out of scope in the Problem Statement an
 reported under every outcome. Phase 0 step 1's branch to V1 levers and Alternative 3 cover the same case on either
 figure; the branch was taken on Fig 4, and Alternative 3, P8, Phase 0 steps 5 and 6 and Phase 2 steps 7 and 8 name the
 same two V1 settings' families (V1 T+ scale, H_V1 scale). The revision changes no measure, threshold, tier, start rule,
-counting start, modulation check, failure rule or outcome; it changes the guard rule once, to require the rest-tier guard
-for every outcome, and the guard is defined only in Technical Design; Phase 0 steps 5 and 6 run from rest, as Phase 0 runs do,
+counting start, failure rule or outcome; it tightens the guard once, to require the rest-tier guard for O1, O1r and O2,
+and exempts Phase 0 step 6's three diagnostic peak runs from the modulation check; both rules are stated in Technical
+Design, and the ledger's Interpretations restate the guard; Phase 0 steps 5 and 6 run from rest, as Phase 0 runs do,
 and Phase 2 steps 7 and 8 follow the start rule. Phase 0 step 5 adds no protocol finding, so O3 still reads P3, P4 and
 P5 only. The outcomes are ordered, so exactly one applies. Nothing is adopted into the kit by any outcome.
 
@@ -677,8 +687,8 @@ P5 only. The outcomes are ordered, so exactly one applies. Nothing is adopted in
 That the paper's circuit has no runaway is read from Figs 4c and 5c at the unattended end; the attended end is excluded
 because the paper's own curves are active there (research-4, -5). That the runaway is V2's on Figs 4 and 5 was tested by
 Phase 0 step 1 before anything depended on it: it holds on Fig 5, and on Fig 4 V1 adds a tail of its own, which is why
-the revision exists. That the tail is V1's own and not the grid edge's rests on the decode (inferred) and is tested by
-Phase 0 step 5 before any V1 setting runs. That the tail is carried by H_V1 F(z) against ψ T+ s alone is read from three
+the revision exists. That the tail is V1's own and not the grid edges' is read from the decode and the H_V1 kernel's
+support, and Phase 0 step 5 confirms it before any V1 setting runs. That the tail is carried by H_V1 F(z) against ψ T+ s alone is read from three
 saved end states, within 1e-7, not assumed. The V2 levers' effect on Fig 1 is RDR-095's post-hoc record, re-run under the start rule in
 Phase 3 for settings that pass Phase 2. The V1 levers have no record on Fig 1 or Fig 3; Phase 3's guard is the first
 place their effect there is seen. That a correct circuit meets every criterion from every start is not assumed: the printed model
@@ -757,5 +767,9 @@ peaks.
 - 2026-12-08: Residuals of gate round 3 fixed for accept: Phase 0 step 5 runs V21 = 0 under the reflecting
   boundary (the row edges are within the tail's reach, the column edges are not); the H_V1 screen runs to 0.5 with the
   static estimate stated and a negative H_V1 result declared uninformative; step 6 reports cells 44 to 46 and the
-  line-end level and adds three V21 = 0 attention-peak runs (Phase 0 now 20 new runs); the guard requires the rest-tier
-  guard for every outcome; S2 under V21 = 0 on Fig 4 corrected to 0.3000.
+  line-end level and adds three V21 = 0 attention-peak runs (the revision adds 20 runs, Phase 0 32 in all); the guard
+  requires the rest-tier guard for O1, O1r and O2; S2 under V21 = 0 on Fig 4 corrected to 0.3000.
+- 2026-12-08: After the fix check (`dyad_rdr/097-fix-check-733b628bce1f`): the row-edge reach claim was wrong (the
+  horizontal-plane H_V1 kernel spans one row either side), so Phase 0 step 5 is restated as a confirmation expected to
+  leave S1 at 0.0382; the estimate's method and the H_V1 screen's limit restated; the modulation-check exemption moved
+  to the rule; stale counts corrected.
