@@ -1,0 +1,394 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+package com.hellblazer.lamina.cortical.laminart;
+
+import com.hellblazer.lamina.cortical.laminart.LaminartEquations.Options;
+import com.hellblazer.lamina.cortical.laminart.LaminartEquations.Params;
+import com.hellblazer.lamina.cortical.laminart.Rdr097Measures.Criterion;
+import com.hellblazer.lamina.cortical.laminart.Rdr097Measures.Measure;
+import com.hellblazer.lamina.cortical.laminart.Rdr097Measures.Tri;
+import com.hellblazer.lamina.cortical.laminart.Rdr097Scorer.CriterionScore;
+import com.hellblazer.lamina.cortical.laminart.Rdr097Scorer.MeasureScore;
+import com.hellblazer.lamina.cortical.laminart.Rdr097Scorer.Records;
+import com.hellblazer.lamina.cortical.laminart.Rdr097Scorer.StartScore;
+import com.hellblazer.lamina.cortical.laminart.Rdr097Scorer.Tier;
+import com.hellblazer.lamina.cortical.laminart.Rdr097Starts.Start;
+import com.hellblazer.lamina.cortical.laminart.Rdr098Stability.Verdict;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.EnumMap;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * RDR-098's scorer (Technical Design, "Scorer"; Phase 1 staging and admission; Phase 2 outcomes). It wraps
+ * {@link Rdr097Scorer}, which it reads and does not change, and adds the stability verdicts, the support class, the staged
+ * admission and the outcomes Q1 to Q5. Every new criterion can only withhold a measure that RDR-097's reading finds met;
+ * none grants one (RDR-098, Contradiction Check).
+ *
+ * <p>Layers of one {@link Score}, each built from the one before:
+ * <ol>
+ *   <li>{@code rdr097}: {@link Rdr097Scorer#score} on the records, as it is.
+ *   <li>{@code stable}: a start counts as met only when RDR-097 reads it met and every end state it reads has verdict
+ *       stable; an unstable, undecided or missing verdict is not met. The tiers are rebuilt from the starts as RDR-097
+ *       builds them. G4(a), G5(a) and G5(b) are also not met when the setting's own blank run at the peak fails the
+ *       modulation check. This is the reading of the 3000-unit admission record.
+ *   <li>{@code confirmed}: for an admitted setting with a 10000-unit lookup, the rest end states of Fig 4 and Fig 5 get
+ *       the 10000-unit verdict, and a verdict other than stable makes every measure read from that end state not met
+ *       (both tiers: the robust tier needs the rest start). Outcomes Q1 to Q3 read this layer.
+ * </ol>
+ *
+ * <p>A verdict that is missing counts as not met where RDR-097's reading is met, as an undecided one does. Where RDR-097's
+ * reading is undecided (a record not on disk) a verdict that is not stable makes the start not met, and a missing verdict
+ * leaves it undecided.
+ *
+ * <p>The guard baseline ({@link #guardBaseline}) is RDR-097's printed-model result, never adjusted by a verdict: a
+ * criterion the printed model meets from rest stays in the guard set whatever the stability check says of the printed
+ * model's own end state. A setting's own guard end states must be stable for it to preserve the guard.
+ *
+ * <p>Admission. Under the RDR's text the rest tier of S1, S2, R1 and R2 reads exactly the rest end states of Fig 4 and
+ * Fig 5, so the Stage B gate ("both Stage A end states stable") and admission ("every read end state stable") are the
+ * same function of the same two end states; they are separate methods because they are decided at different times, on the
+ * Stage A records and on the records after Stage B. The Stage B end states (attention off, starts 1 to 3) are read by no
+ * rest-tier measure and so do not enter admission.
+ */
+final class Rdr098Scorer {
+
+    private Rdr098Scorer() {}
+
+    /**
+     * Whether a setting that is admitted, meets S1 and S2 on stable end states at 3000 units, and then loses a measure in
+     * the 10000-unit check still counts as Q4. The RDR's Q4 text says it "includes an admitted setting that ... loses a
+     * measure in the 10000-unit check", while the 10000-unit rule makes S1 and S2 read from that end state not met, so
+     * such a setting no longer "meets S1 and S2 at the rest tier on both figures with stable end states".
+     *
+     * <p>true: Q4's stability condition uses the 3000-unit verdicts of the admission record, and the 10000-unit rule
+     * withholds measures for Q1 to Q3 only; the outcome record names the setting and why it did not reach Q1 to Q3.
+     * false: the setting is not a Q4 case (it reads Q5 unless another outcome applies).
+     *
+     * <p>This reads a pre-declared outcome. Board ask {@code rdr098-q4-10000} (reversible: yes; recommendation: true,
+     * because Q4 names the case explicitly) settles it; until Sam answers, no outcome that depends on it is used.
+     */
+    static final boolean Q4_COUNTS_10000_UNIT_LOSS = true;
+
+    // ---------------------------------------------------------------- support class
+
+    enum Support { PRINTED, TEXT, OUTSIDE }
+
+    /** W- scale readings of the text: "W- times 0.2 or 0.25". */
+    static final double[] TEXT_W_MINUS = {.2, .25};
+    /** V2 T+ at its two printed readings: 0.625 (the printed default) and 1.0 (the text's "exactly the same"). */
+    static final double[] PRINTED_V2_T_PLUS = {LaminartEquations.T_PLUS_V2_SCALE, 1.0};
+
+    private static boolean same(double a, double b) { return Math.abs(a - b) <= 1e-12; }
+
+    private static boolean oneOf(double v, double... of) {
+        for (double o : of) if (same(v, o)) return true;
+        return false;
+    }
+
+    /**
+     * printed: every factor printed, V2 T+ at 0.625 or at 1.0; text: W- times 0.2 or 0.25 with every other factor printed;
+     * outside: everything else, including W- times 0.15 and 0.5, every combination of Phase 1 step 2, every setting with
+     * symmetrised W and any kernel draw or reflection (neither is a value the papers print).
+     */
+    static Support support(Params p, Options o) {
+        var pp = Params.PRINTED;
+        var oo = Options.OFF;
+        boolean printedParams = oneOf(p.tPlusV2Scale(), PRINTED_V2_T_PLUS) && same(p.v21(), pp.v21()) && same(p.v12Y(), pp.v12Y())
+                                && same(p.lambda(), pp.lambda()) && p.kernelSeed() == pp.kernelSeed();
+        boolean printedOptions = same(o.hV2Scale(), oo.hV2Scale()) && o.reflect() == oo.reflect() && o.symmetrisedW() == oo.symmetrisedW()
+                                 && same(o.tPlusV1Scale(), oo.tPlusV1Scale()) && same(o.hV1Scale(), oo.hV1Scale());
+        if (!printedParams || !printedOptions) return Support.OUTSIDE;
+        if (same(o.wMinusScale(), oo.wMinusScale())) return Support.PRINTED;
+        return oneOf(o.wMinusScale(), TEXT_W_MINUS) ? Support.TEXT : Support.OUTSIDE;
+    }
+
+    // ---------------------------------------------------------------- the scores
+
+    /** A stability verdict per end state: stim, start and the peak the run was made at (0 where attention is off). Null: none made. */
+    @FunctionalInterface
+    interface Verdicts {
+        Verdict get(String stim, Start start, double peak);
+    }
+
+    /**
+     * One setting's reading: RDR-097's, the stable layer (3000-unit verdicts and modulation) and the confirmed layer
+     * (also the 10000-unit rule). {@code longChecked} says a 10000-unit lookup was given; {@code fig4Long} and
+     * {@code fig5Long} are its verdicts on the two rest end states, null when the rule was not applied (the setting is not
+     * admitted).
+     */
+    record Score(String setting, double peak, Rdr097Scorer.Score rdr097, Rdr097Scorer.Score stable, Rdr097Scorer.Score confirmed,
+                 boolean longChecked, Verdict fig4Long, Verdict fig5Long) {
+        Tri tier(Measure m, Tier t) { return confirmed.tier(m, t); }
+    }
+
+    /** A setting at Phase 1: stability at 3000 units and modulation; no 10000-unit check. */
+    static Score score(Records records, Verdicts verdicts, String setting, double peak) {
+        return score(records, verdicts, null, setting, peak);
+    }
+
+    /**
+     * A setting at Phase 2: as above, and when it is admitted, the 10000-unit verdicts of its Fig 4 and Fig 5 rest end
+     * states. The lookup is not asked about a setting that is not admitted. A missing verdict on an admitted setting
+     * counts as not stable.
+     */
+    static Score score(Records records, Verdicts verdicts, Verdicts longVerdicts, String setting, double peak) {
+        var base = Rdr097Scorer.score(records, setting, peak);
+        var stable = rebuild(base, (c, s, met) -> restrict(met, c, s, verdicts, peak));
+        Verdict fig4 = null, fig5 = null;
+        var confirmed = stable;
+        if (longVerdicts != null && rest4(stable) == Tri.YES) {
+            fig4 = longVerdicts.get("FIG4", Start.REST, peak);
+            fig5 = longVerdicts.get("FIG5", Start.REST, peak);
+            confirmed = confirm(stable, fig4, fig5);
+        }
+        return new Score(setting, peak, base, stable, confirmed, longVerdicts != null, fig4, fig5);
+    }
+
+    /** The 10000-unit rule: a verdict other than stable on a rest end state of Fig 4 or Fig 5 makes every criterion read from it not met at its rest start. */
+    private static Rdr097Scorer.Score confirm(Rdr097Scorer.Score stable, Verdict fig4, Verdict fig5) {
+        return rebuild(stable, (c, s, met) -> {
+            if (s != Start.REST) return met;
+            if (c.stims().contains("FIG4")) return restrictTo(met, Collections.singletonList(fig4));
+            if (c.stims().contains("FIG5")) return restrictTo(met, Collections.singletonList(fig5));
+            return met;
+        });
+    }
+
+    private static Tri restrict(Tri met, Criterion c, Start s, Verdicts verdicts, double peak) {
+        if (met == Tri.NO) return Tri.NO;
+        var seen = new ArrayList<Verdict>();
+        for (String stim : c.stims()) seen.add(verdicts.get(stim, s, Rdr097Scorer.attentionOn(stim) ? peak : 0));
+        return restrictTo(met, seen);
+    }
+
+    /** NO where RDR-097 reads met and a verdict is not stable; where it is undecided, NO if a verdict that was made is not stable. */
+    private static Tri restrictTo(Tri met, List<Verdict> seen) {
+        if (met == Tri.NO) return Tri.NO;
+        boolean allStable = true, anyBad = false;
+        for (Verdict v : seen) {
+            if (v != Verdict.STABLE) allStable = false;
+            if (v != null && v != Verdict.STABLE) anyBad = true;
+        }
+        if (met == Tri.YES) return allStable ? Tri.YES : Tri.NO;
+        return anyBad ? Tri.NO : met;
+    }
+
+    private interface StartFilter {
+        Tri apply(Criterion c, Start s, Tri met);
+    }
+
+    private static final List<Measure> MODULATED = List.of(Measure.G4A, Measure.G5A, Measure.G5B);
+
+    /**
+     * The score with each start's verdict passed through {@code f}, the tiers and measures rebuilt as
+     * {@link Rdr097Scorer#score} builds them, and the modulation check applied to G4(a), G5(a) and G5(b).
+     */
+    private static Rdr097Scorer.Score rebuild(Rdr097Scorer.Score in, StartFilter f) {
+        var measures = new EnumMap<Measure, MeasureScore>(Measure.class);
+        for (var e : in.measures().entrySet()) {
+            var parts = new ArrayList<CriterionScore>();
+            Tri rest = Tri.YES, robust = Tri.YES;
+            for (var p : e.getValue().parts()) {
+                var starts = new EnumMap<Start, StartScore>(Start.class);
+                for (var s : p.starts().entrySet()) starts.put(s.getKey(), new StartScore(f.apply(p.criterion(), s.getKey(), s.getValue().met()), s.getValue().value()));
+                var counting = new LinkedHashMap<Integer, Tri>();
+                for (int k : p.counting()) counting.put(k, starts.get(Start.ofIndex(k)).met());
+                Tri r = Rdr097Measures.restTier(starts.get(Start.REST).met());
+                var cs = new CriterionScore(p.criterion(), starts, p.counting(), r, Rdr097Measures.robustTier(r, counting));
+                parts.add(cs);
+                rest = rest.and(cs.rest());
+                robust = robust.and(cs.robust());
+            }
+            if (MODULATED.contains(e.getKey())) {
+                rest = rest.and(in.modulation());
+                robust = robust.and(in.modulation());
+            }
+            measures.put(e.getKey(), new MeasureScore(e.getKey(), List.copyOf(parts), rest, robust));
+        }
+        return new Rdr097Scorer.Score(in.setting(), in.peak(), measures, in.attentionGain(), in.modulation());
+    }
+
+    // ---------------------------------------------------------------- the guard
+
+    /**
+     * The guard baseline: the printed model's result as RDR-097 recorded it, from the printed model's records. It takes no
+     * verdict, so the stability check never shrinks the guard set.
+     */
+    static Rdr097Scorer.Score guardBaseline(Records printedRecords, double peak) { return Rdr097Scorer.score(printedRecords, "printed", peak); }
+
+    /** The committed printed baseline of RDR-097 Phase 0 step 0 (the RDR-096 records with the step 0 re-runs), at the printed peak 0.02. */
+    static Rdr097Scorer.Score printedBaseline() {
+        return guardBaseline(Rdr097Baseline.combined(Rdr097Baseline.imported(), Rdr097Runner.ROOT, Rdr097Phase0.STEP0), .02);
+    }
+
+    /** {@link Rdr097Scorer#guard} on the setting's reading with its own guard end states checked: the rest tier always, the robust tier too for a robust claim. */
+    static Tri guard(Score setting, Rdr097Scorer.Score baseline, Tier claimed) { return Rdr097Scorer.guard(setting.confirmed(), baseline, claimed); }
+
+    // ---------------------------------------------------------------- Phase 1: Stage B gate, admission
+
+    private static Tri all(Rdr097Scorer.Score s, Tier t, List<Measure> ms) {
+        Tri out = Tri.YES;
+        for (Measure m : ms) out = out.and(s.tier(m, t));
+        return out;
+    }
+
+    private static final List<Measure> FOUR = List.of(Measure.S1, Measure.S2, Measure.R1, Measure.R2);
+    private static final List<Measure> THREE = MODULATED;
+    private static final List<Measure> SEVEN = List.of(Measure.S1, Measure.S2, Measure.R1, Measure.R2, Measure.G4A, Measure.G5A, Measure.G5B);
+
+    private static Tri rest4(Rdr097Scorer.Score stable) { return all(stable, Tier.REST, FOUR); }
+
+    /** The setting meets S1, S2, R1 and R2 at the rest tier on both figures with both Stage A end states stable. */
+    static Tri stageB(Score s) { return rest4(s.stable()); }
+
+    /** The setting meets S1, S2, R1 and R2 at the rest tier on both figures with every read end state stable (3000 units). */
+    static Tri admitted(Score s) { return rest4(s.stable()); }
+
+    /** The setting meets S1 and S2 at the rest tier on both figures with stable end states and is not admitted: a Q4 candidate. */
+    static Tri q4Candidate(Score s) { return all(s.stable(), Tier.REST, List.of(Measure.S1, Measure.S2)).and(not(admitted(s))); }
+
+    // ---------------------------------------------------------------- outcomes
+
+    enum Q { Q1, Q1R, Q2, Q3, Q4, Q5 }
+
+    private static Tri not(Tri t) { return t == Tri.YES ? Tri.NO : t == Tri.NO ? Tri.YES : Tri.UNKNOWN; }
+
+    private static Tri or(Tri a, Tri b) {
+        if (a == Tri.YES || b == Tri.YES) return Tri.YES;
+        return a == Tri.UNKNOWN || b == Tri.UNKNOWN ? Tri.UNKNOWN : Tri.NO;
+    }
+
+    /** The conditions of one setting, once: the four and the seven at each tier with the guard, and Q4's. */
+    private record Claims(Tri seven, Tri sevenRobust, Tri four, Tri fourRobust, Tri q4) {}
+
+    private static Claims claims(Score s, Rdr097Scorer.Score baseline, boolean q4Counts10000Loss) {
+        if (admitted(s) == Tri.YES && !s.longChecked()) {
+            throw new IllegalStateException("setting " + s.setting() + " is admitted: its 10000-unit check must be given before an outcome is read");
+        }
+        var c = s.confirmed();
+        Tri guardRest = guard(s, baseline, Tier.REST), guardRobust = guard(s, baseline, Tier.ROBUST);
+        Tri seven = all(c, Tier.REST, SEVEN).and(guardRest), sevenRobust = all(c, Tier.ROBUST, SEVEN).and(guardRobust);
+        Tri four = all(c, Tier.REST, FOUR).and(guardRest).and(not(all(c, Tier.REST, THREE)));
+        Tri fourRobust = all(c, Tier.ROBUST, FOUR).and(guardRobust).and(not(all(c, Tier.ROBUST, THREE)));
+        var q4Layer = q4Counts10000Loss ? s.stable() : c;
+        Tri q4 = all(q4Layer, Tier.REST, List.of(Measure.S1, Measure.S2));
+        return new Claims(seven, sevenRobust, four, fourRobust, q4);
+    }
+
+    /**
+     * Whether a setting satisfies the condition of Q1, Q1R, Q2, Q3 and Q4 (as stated, not first-that-applies; Q5 is the
+     * remainder and is not listed). Q1 and Q1r need support class printed or text, Q2 class outside. {@code q4Counts10000Loss}
+     * is {@link #Q4_COUNTS_10000_UNIT_LOSS}'s reading.
+     */
+    static Map<Q, Tri> reaches(Score s, Support support, Rdr097Scorer.Score baseline, boolean q4Counts10000Loss) {
+        var k = claims(s, baseline, q4Counts10000Loss);
+        boolean inPapers = support != Support.OUTSIDE;
+        var out = new EnumMap<Q, Tri>(Q.class);
+        out.put(Q.Q1, Tri.of(inPapers).and(k.sevenRobust()));
+        out.put(Q.Q1R, Tri.of(inPapers).and(k.seven()));
+        out.put(Q.Q2, Tri.of(!inPapers).and(or(k.sevenRobust(), k.seven())));
+        out.put(Q.Q3, or(k.fourRobust(), k.four()));
+        out.put(Q.Q4, k.q4());
+        return out;
+    }
+
+    /**
+     * A setting's outcome: the first of Q1, Q1R, Q2, Q3, Q4 whose condition holds, else Q5. {@code tier} is the tier the
+     * claim is made at (Q1: robust; Q1R: rest; Q2 and Q3: robust when its robust condition holds, else rest; null for Q4
+     * and Q5). {@code decided} is false when a condition that comes earlier is still undecided (a record not on disk).
+     */
+    record Level(Q q, Tier tier, boolean decided) {}
+
+    static Level level(Score s, Support support, Rdr097Scorer.Score baseline) { return level(s, support, baseline, Q4_COUNTS_10000_UNIT_LOSS); }
+
+    static Level level(Score s, Support support, Rdr097Scorer.Score baseline, boolean q4Counts10000Loss) {
+        var r = reaches(s, support, baseline, q4Counts10000Loss);
+        var k = claims(s, baseline, q4Counts10000Loss);
+        boolean pending = false;
+        for (Q q : new Q[] {Q.Q1, Q.Q1R, Q.Q2, Q.Q3, Q.Q4}) {
+            Tri t = r.get(q);
+            if (t == Tri.YES) {
+                Tier tier = switch (q) {
+                    case Q1 -> Tier.ROBUST;
+                    case Q1R -> Tier.REST;
+                    case Q2 -> k.sevenRobust() == Tri.YES ? Tier.ROBUST : Tier.REST;
+                    case Q3 -> k.fourRobust() == Tri.YES ? Tier.ROBUST : Tier.REST;
+                    default -> null;
+                };
+                return new Level(q, tier, !pending);
+            }
+            if (t == Tri.UNKNOWN) pending = true;
+        }
+        return new Level(Q.Q5, null, !pending);
+    }
+
+    /** One setting at the close: its label, support class and score. */
+    record Setting(String label, Support support, Score score) {}
+
+    /** A setting that reads Q4 and why it did not reach Q1 to Q3. */
+    record Q4Case(String setting, List<String> reasons) {}
+
+    /**
+     * The RDR's outcome: the first of Q1 to Q4 that some setting reaches, else Q5. {@code decided} is false when an
+     * undecided condition that comes earlier could still overtake it. {@code levels} is each setting's own outcome by label;
+     * {@code q4} names each setting whose own outcome is Q4, with the reasons.
+     */
+    record Closing(Q outcome, boolean decided, Map<String, Level> levels, List<Q4Case> q4) {}
+
+    static Closing close(List<Setting> settings, Rdr097Scorer.Score baseline) { return close(settings, baseline, Q4_COUNTS_10000_UNIT_LOSS); }
+
+    static Closing close(List<Setting> settings, Rdr097Scorer.Score baseline, boolean q4Counts10000Loss) {
+        var levels = new LinkedHashMap<String, Level>();
+        var q4 = new ArrayList<Q4Case>();
+        var reaches = new ArrayList<Map<Q, Tri>>();
+        for (var st : settings) {
+            reaches.add(reaches(st.score(), st.support(), baseline, q4Counts10000Loss));
+            var l = level(st.score(), st.support(), baseline, q4Counts10000Loss);
+            levels.put(st.label(), l);
+            if (l.q() == Q.Q4) q4.add(new Q4Case(st.label(), why(st.score(), baseline)));
+        }
+        boolean pending = false;
+        Q outcome = Q.Q5;
+        boolean decided = true;
+        search:
+        for (Q q : new Q[] {Q.Q1, Q.Q1R, Q.Q2, Q.Q3, Q.Q4}) {
+            for (var r : reaches) {
+                if (r.get(q) == Tri.YES) {
+                    outcome = q;
+                    decided = !pending;
+                    break search;
+                }
+            }
+            for (var r : reaches) if (r.get(q) == Tri.UNKNOWN) pending = true;
+        }
+        if (outcome == Q.Q5) decided = !pending;
+        return new Closing(outcome, decided, levels, List.copyOf(q4));
+    }
+
+    /** Why a setting did not reach Q1 to Q3: what is not met at each tier, the guard, the 10000-unit verdicts and the modulation check. */
+    static List<String> why(Score s, Rdr097Scorer.Score baseline) {
+        var out = new ArrayList<String>();
+        var c = s.confirmed();
+        for (Tier t : Tier.values()) {
+            for (Measure m : SEVEN) {
+                Tri v = c.tier(m, t);
+                if (v != Tri.YES) out.add(m + (v == Tri.NO ? " not met" : " undecided") + " at the " + t.name().toLowerCase(java.util.Locale.ROOT) + " tier");
+            }
+            Tri g = guard(s, baseline, t);
+            if (g != Tri.YES) out.add("guard " + (g == Tri.NO ? "broken" : "undecided") + " at the " + t.name().toLowerCase(java.util.Locale.ROOT) + " tier");
+        }
+        if (s.longChecked() && admitted(s) == Tri.YES) {
+            for (var e : List.of(Map.entry("FIG4", String.valueOf(s.fig4Long())), Map.entry("FIG5", String.valueOf(s.fig5Long())))) {
+                var verdict = (e.getKey().equals("FIG4") ? s.fig4Long() : s.fig5Long());
+                if (verdict != Verdict.STABLE) {
+                    out.add(e.getKey() + " rest end state " + (verdict == null ? "has no verdict" : verdict) + " at 10000 units: every measure read from it counts as not met");
+                }
+            }
+        }
+        if (c.modulation() != Tri.YES) out.add("modulation check at " + s.peak() + " " + c.modulation());
+        return List.copyOf(out);
+    }
+}
