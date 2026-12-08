@@ -1,0 +1,43 @@
+RDR-097 Phase 0 step 6: V1 settings with V2's feedback removed (V21 = 0, V2 still coupled), Figs 4 and 5 (sixteen runs), attention on (peak 0.02), from rest, each lever alone; and three Fig 4 peak runs
+Rule: a setting stops V1's own spread when S1 < 0.02 on both figures; a run that does not converge counts as not meeting. From each lever the first setting in the order listed that stops it, the one nearest the printed value, is sent on to Phase 2 step 7, so at most two go on. Reported for diagnosis with every run, deciding nothing: S2, R1 and R2, and on Fig 4 runs G4(a), V1's readout at cells 44, 45 and 46 (the paper's Fig 4c reads 0.026, -0.002 and -0.039 there; the printed copy under V21 = 0 reads 0.142, 0.123 and 0.102) and the line-end level, V1's mean readout over cells 38 to 43 (0.28 to 0.35 per cell under V21 = 0, printed V1).
+
+p0-step6-v1tplus-1.25 FIG4: CONVERGED, t 6523.8, dt 0.100000, 0 stiffness restart(s); S1 = 0.013830, S2 = 0.301824, R1 = 0.062082, R2 = 0.120716; G4(a) = 0.007656; cells 44, 45, 46 = 0.078807, 0.064524, 0.050414; line-end level = 0.275348
+p0-step6-v1tplus-1.25 FIG5: CONVERGED, t 2459.7, dt 0.100000, 0 stiffness restart(s); S1 = 0.008721, S2 = 0.262925, R1 = 0.000584, R2 = 0.053412
+p0-step6-v1tplus-1.25: STOPS V1'S SPREAD (S1 < 0.02 on both figures)
+
+p0-step6-v1tplus-1.5 FIG4: CONVERGED, t 5558.1, dt 0.100000, 0 stiffness restart(s); S1 = 0.001194, S2 = 0.306410, R1 = 0.000532, R2 = 0.157309; G4(a) = 0.004037; cells 44, 45, 46 = 0.026649, 0.021326, 0.013859; line-end level = 0.226289
+p0-step6-v1tplus-1.5 FIG5: CONVERGED, t 2957.1, dt 0.100000, 0 stiffness restart(s); S1 = 0.005722, S2 = 0.262609, R1 = 0.000442, R2 = 0.061382
+p0-step6-v1tplus-1.5: STOPS V1'S SPREAD (S1 < 0.02 on both figures)
+
+p0-step6-v1tplus-2.0 FIG4: CONVERGED, t 2792.0, dt 0.100000, 0 stiffness restart(s); S1 = 0.000573, S2 = 0.255937, R1 = 0.000033, R2 = 0.336778; G4(a) = 0.007273; cells 44, 45, 46 = 0.006389, 0.005103, 0.004501; line-end level = 0.191656
+p0-step6-v1tplus-2.0 FIG5: CONVERGED, t 2553.8, dt 0.100000, 0 stiffness restart(s); S1 = 0.001823, S2 = 0.261973, R1 = 0.000291, R2 = 0.114317
+p0-step6-v1tplus-2.0: STOPS V1'S SPREAD (S1 < 0.02 on both figures)
+
+p0-step6-hv1-0.9 FIG4: CONVERGED, t 7869.3, dt 0.100000, 0 stiffness restart(s); S1 = 0.034586, S2 = 0.300222, R1 = 0.082514, R2 = 0.055639; G4(a) = -0.000265; cells 44, 45, 46 = 0.131007, 0.113056, 0.093182; line-end level = 0.320968
+p0-step6-hv1-0.9 FIG5: CONVERGED, t 2015.6, dt 0.100000, 0 stiffness restart(s); S1 = 0.011638, S2 = 0.263267, R1 = 0.000853, R2 = 0.049480
+p0-step6-hv1-0.9: does not stop V1's spread (FIG4 S1 = 0.034586 is not below 0.02)
+
+p0-step6-hv1-0.8 FIG4: CONVERGED, t 4497.4, dt 0.100000, 0 stiffness restart(s); S1 = 0.031106, S2 = 0.277508, R1 = 0.004204, R2 = 0.054113; G4(a) = -0.000514; cells 44, 45, 46 = 0.121118, 0.104025, 0.085105; line-end level = 0.321953
+p0-step6-hv1-0.8 FIG5: CONVERGED, t 2006.7, dt 0.100000, 0 stiffness restart(s); S1 = 0.010493, S2 = 0.263273, R1 = 0.000891, R2 = 0.050251
+p0-step6-hv1-0.8: does not stop V1's spread (FIG4 S1 = 0.031106 is not below 0.02)
+
+p0-step6-hv1-0.7 FIG4: CONVERGED, t 7403.8, dt 0.100000, 0 stiffness restart(s); S1 = 0.016375, S2 = 0.303098, R1 = 0.095793, R2 = 0.103139; G4(a) = 0.008174; cells 44, 45, 46 = 0.093126, 0.077409, 0.060261; line-end level = 0.307425
+p0-step6-hv1-0.7 FIG5: CONVERGED, t 1837.5, dt 0.100000, 0 stiffness restart(s); S1 = 0.009333, S2 = 0.263283, R1 = 0.000934, R2 = 0.051086
+p0-step6-hv1-0.7: STOPS V1'S SPREAD (S1 < 0.02 on both figures)
+
+p0-step6-hv1-0.6 FIG4: CONVERGED, t 4640.6, dt 0.100000, 0 stiffness restart(s); S1 = 0.014191, S2 = 0.303140, R1 = 0.093115, R2 = 0.103416; G4(a) = 0.007865; cells 44, 45, 46 = 0.081917, 0.067923, 0.052647; line-end level = 0.305043
+p0-step6-hv1-0.6 FIG5: CONVERGED, t 2016.9, dt 0.100000, 0 stiffness restart(s); S1 = 0.008152, S2 = 0.263298, R1 = 0.000984, R2 = 0.052002
+p0-step6-hv1-0.6: STOPS V1'S SPREAD (S1 < 0.02 on both figures)
+
+p0-step6-hv1-0.5 FIG4: CONVERGED, t 3140.4, dt 0.100000, 0 stiffness restart(s); S1 = 0.012054, S2 = 0.303163, R1 = 0.002313, R2 = 0.103762; G4(a) = 0.009088; cells 44, 45, 46 = 0.070254, 0.058871, 0.045206; line-end level = 0.305266
+p0-step6-hv1-0.5 FIG5: CONVERGED, t 2006.9, dt 0.100000, 0 stiffness restart(s); S1 = 0.006943, S2 = 0.263320, R1 = 0.001054, R2 = 0.053019
+p0-step6-hv1-0.5: STOPS V1'S SPREAD (S1 < 0.02 on both figures)
+
+Peak runs (Fig 4, V21 = 0, printed V1, from rest): exempt from the modulation check, so no blank-stimulus run is made for them; they decide nothing.
+  reference: step 1's Fig 4 run (same circuit, peak 0.02): S1 = 0.038245, line-end level = 0.323578
+peak 0.05: CONVERGED, t 3623.6, dt 0.100000, 0 stiffness restart(s); S1 = 0.038248, S2 = 0.299922, R1 = 0.074075, R2 = 0.060812; G4(a) = -0.010044; cells 44, 45, 46 = 0.142205, 0.123256, 0.101967; line-end level = 0.323630
+peak 0.1: CONVERGED, t 3765.0, dt 0.100000, 0 stiffness restart(s); S1 = 0.038249, S2 = 0.277113, R1 = 0.009081, R2 = 0.064730; G4(a) = -0.021855; cells 44, 45, 46 = 0.142187, 0.123240, 0.101958; line-end level = 0.323590
+peak 0.2: CONVERGED, t 3063.8, dt 0.100000, 0 stiffness restart(s); S1 = 0.038255, S2 = 0.277202, R1 = 0.004535, R2 = 0.060676; G4(a) = -0.042042; cells 44, 45, 46 = 0.142168, 0.123227, 0.101970; line-end level = 0.323528
+
+VERDICT: goes to Phase 2 step 7: V1 T+ scale 1.25, H_V1 scale 0.7 (2 settings).
+No outcome is recorded from this step alone.
