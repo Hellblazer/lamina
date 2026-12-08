@@ -21,7 +21,7 @@ import java.util.Map;
 import java.util.function.Function;
 
 /**
- * Scores what is on disk of RDR-097 Phase 2, steps 1 to 5 and 7, and writes {@code scores/<label>.txt} for each setting that has
+ * Scores what is on disk of RDR-097 Phase 2, steps 1 to 5 and 7 and step 6a (the attention peaks on the printed circuit, below), and writes {@code scores/<label>.txt} for each setting that has
  * records (docs/laminart/rdr-097/ledger.md, Output layout). It reads the records under {@code runs/} through
  * {@link Rdr097Scorer} and runs nothing; the rules are the scorer's and {@link Rdr097Measures}', none is set here.
  *
@@ -32,7 +32,9 @@ import java.util.function.Function;
  *
  * <p>Per step, as plain observations that decide nothing: which of its settings meet S1, S2, R1 and R2 at the rest tier
  * (the input of Phase 2 step 6) and which meet S2 at the rest tier (the input of step 8; not for step 7, whose settings step 8 does not take). The settings are listed in the order
- * the RDR lists them, which is the order "the first setting in order" reads from.
+ * the RDR lists them, which is the order "the first setting in order" reads from. Step 8 does not run (no setting of steps 1 to 5
+ * meets S2 at the rest tier) and step 6 runs on the printed circuit only (no setting of steps 1 to 5 and 7 meets all four), so the
+ * step 6 section reads one circuit, {@code p2-printed}, at each peak.
  */
 final class Rdr097Phase2Report {
 
@@ -49,16 +51,11 @@ final class Rdr097Phase2Report {
 
     // ---------------------------------------------------------------- one setting
 
-    /** One setting's section, from {@code records} (stimulus, start, peak -> record or null). */
-    static String setting(Records records, P2Setting s) {
-        var sb = new StringBuilder();
-        sb.append(f("RDR-097 Phase 2 step %d: %s%n", s.step(), s.text()));
-        sb.append("setting ").append(s.label()).append(": ").append(s.setting().fingerprint()).append('\n');
-        var score = Rdr097Scorer.score(records, s.label(), Rdr097Phase2.PEAK);
-        sb.append(f("Runs (Figs 4 and 5, attention on at peak %s and attention off at peak 0, from rest and probe starts 1 to 3; 16 declared):%n", Rdr097Phase2.PEAK));
+    /** The table of runs (stimulus, start, outcome, t, restarts), one row per run, "not run yet" for a record not on disk; returns how many are. */
+    private static int runRows(StringBuilder sb, Records records, List<Rdr097Phase2.Run> runs) {
         sb.append(f("  %-14s %-7s %-14s %10s %9s%n", "stimulus", "start", "outcome", "t", "restarts"));
         int on = 0;
-        for (var run : Rdr097Phase2.runs()) {
+        for (var run : runs) {
             var r = records.get(run.stim().name(), run.start(), run.peak());
             if (r == null) {
                 sb.append(f("  %-14s %-7s not run yet%n", run.stim().name(), run.start().id()));
@@ -67,9 +64,11 @@ final class Rdr097Phase2Report {
             on++;
             sb.append(f("  %-14s %-7s %-14s %10.1f %9d%s%n", r.stim(), r.start().id(), r.outcome(), r.t(), r.halvings(), r.rerun() ? "  (rerun to 40000)" : ""));
         }
-        sb.append(f("%d of 16 runs on disk.%n%n", on));
-        sb.append("Measures, attention on (peak ").append(Rdr097Phase2.PEAK).append("); an * marks a start that does not count toward the robust tier (RDR-097, Start rule); "
-                                                                          + "a start that did not converge counts as not meeting; guard (G1 to G3): Phase 3\n");
+        return on;
+    }
+
+    /** Every measure of {@link #MEASURES} at both tiers, with the per-start value of each of its criteria. */
+    private static void measureRows(StringBuilder sb, Score score) {
         sb.append(f("%-5s %-7s %-7s%n", "", "rest", "robust"));
         for (Measure m : MEASURES) {
             var ms = score.measures().get(m);
@@ -87,6 +86,20 @@ final class Rdr097Phase2Report {
                 sb.append("rest tier ").append(p.rest()).append(", robust tier ").append(p.robust()).append('\n');
             }
         }
+    }
+
+    /** One setting's section, from {@code records} (stimulus, start, peak -> record or null). */
+    static String setting(Records records, P2Setting s) {
+        var sb = new StringBuilder();
+        sb.append(f("RDR-097 Phase 2 step %d: %s%n", s.step(), s.text()));
+        sb.append("setting ").append(s.label()).append(": ").append(s.setting().fingerprint()).append('\n');
+        var score = Rdr097Scorer.score(records, s.label(), Rdr097Phase2.PEAK);
+        sb.append(f("Runs (Figs 4 and 5, attention on at peak %s and attention off at peak 0, from rest and probe starts 1 to 3; 16 declared):%n", Rdr097Phase2.PEAK));
+        int on = runRows(sb, records, Rdr097Phase2.runs());
+        sb.append(f("%d of 16 runs on disk.%n%n", on));
+        sb.append("Measures, attention on (peak ").append(Rdr097Phase2.PEAK).append("); an * marks a start that does not count toward the robust tier (RDR-097, Start rule); "
+                                                                          + "a start that did not converge counts as not meeting; guard (G1 to G3): Phase 3\n");
+        measureRows(sb, score);
         sb.append("A (G4(a) attention on minus attention off, both from rest; diagnosis only) ").append(num(score.attentionGain())).append('\n');
         return sb.toString();
     }
@@ -161,11 +174,104 @@ final class Rdr097Phase2Report {
 
     static String step7(Path root) { return step(root, 7); }
 
+
+    // ---------------------------------------------------------------- step 6a: attention peaks on the printed circuit
+
+    private static String z(Rdr097Phase2.ZMax m) { return f("max z %.6f at plane %d row %d col %d", m.z(), m.plane(), m.row(), m.col()); }
+
+    /**
+     * One peak of step 6: its modulation check (the blank run's outcome, t and restarts, the largest layer 2/3 z of V1 and of V2
+     * with its cell, read from the saved end state), and, for a peak that passed, its eight runs and every measure at both tiers.
+     * A peak that failed is reported and not scored; a peak with no blank run on disk is "not run yet". The attention gain A is not
+     * defined here: step 6 has no attention-off run.
+     */
+    static String step6Peak(Path root, double peak) {
+        var label = Rdr097Phase2.PRINTED_LABEL;
+        var sb = new StringBuilder(f("RDR-097 Phase 2 step 6: attention peak %s on the printed circuit%n", peak));
+        sb.append("setting ").append(label).append(": ").append(Rdr097Phase2.printedSetting().setting().fingerprint()).append('\n');
+        sb.append(f("Modulation check (blank stimulus, attention on at peak %s, from rest; the run must converge and layer 2/3 z in V1 and in V2 must be at or below %s at every row, column and orientation plane):%n",
+                    peak, Rdr097Measures.MODULATION_BAR));
+        var m = Rdr097Phase2.modulation(root, peak);
+        if (m == null) {
+            sb.append("modulation check: not run yet\n");
+            return sb.append(f("%nRuns (attention on at peak %s; 8 declared): none, the modulation check is not run yet%n", peak)).toString();
+        }
+        var rec = Rdr097Record.find(root, label, Rdr097Runner.BLANK.name(), peak, Start.REST);
+        sb.append(f("  blank run: %s t %.1f restarts %d%s%n", rec.outcome(), rec.t(), rec.halvings(), rec.rerun() ? " (rerun to 40000)" : ""));
+        sb.append("  V1 ").append(z(m.v1())).append('\n').append("  V2 ").append(z(m.v2())).append('\n');
+        if (!m.passes()) {
+            sb.append("modulation check: FAIL");
+            sb.append(m.outcome() == LaminartRun.Outcome.CONVERGED ? "" : " (the run did not converge)").append('\n');
+            return sb.append("This peak is not run on the printed circuit and supports no outcome there (RDR-097, Technical Design).\n").toString();
+        }
+        sb.append("modulation check: PASS\n\n");
+        var records = Records.disk(root, label);
+        sb.append(f("Runs (Figs 4 and 5, attention on at peak %s, from rest and probe starts 1 to 3; no attention-off run; 8 declared):%n", peak));
+        int on = runRows(sb, records, Rdr097Phase2.step6Runs(peak));
+        sb.append(f("%d of 8 runs on disk.%n%n", on));
+        sb.append("Measures, attention on (peak ").append(peak).append("); an * marks a start that does not count toward the robust tier (RDR-097, Start rule); "
+                                                                      + "a start that did not converge counts as not meeting; guard (G1 to G3): Phase 3\n");
+        measureRows(sb, Rdr097Scorer.score(records, label, peak));
+        return sb.append("A is not defined here: there is no attention-off run at this peak.\n").toString();
+    }
+
+    /**
+     * Step 6's observations, as plain statements that decide nothing: which peaks meet S1, S2, R1 and R2 at the rest tier (the
+     * Phase 3 admission input, together with the modulation check each of them passed), which failed the check, which are not
+     * decided yet, and S1 at each peak (P6: whether a larger peak removes V1's tail).
+     */
+    static String step6Observations(Path root) {
+        var label = Rdr097Phase2.PRINTED_LABEL;
+        var records = Records.disk(root, label);
+        var meet = new ArrayList<String>();
+        var failed = new ArrayList<String>();
+        var notChecked = new ArrayList<String>();
+        var missing = new ArrayList<String>();
+        var s1 = new ArrayList<String>();
+        for (double peak : Rdr097Phase2.STEP6_PEAKS) {
+            var m = Rdr097Phase2.modulation(root, peak);
+            String p = Double.toString(peak);
+            if (m == null) {
+                notChecked.add(p);
+                s1.add(p + " not run yet");
+                continue;
+            }
+            if (!m.passes()) {
+                failed.add(p);
+                s1.add(p + " not run (failed the modulation check)");
+                continue;
+            }
+            var score = Rdr097Scorer.score(records, label, peak);
+            switch (meetsAllFourAtRest(score)) {
+                case YES -> meet.add(p);
+                case UNKNOWN -> missing.add(p);
+                case NO -> {}
+            }
+            var parts = score.measures().get(Measure.S1).parts();
+            s1.add(p + " " + num(parts.get(0).starts().get(Start.REST).value()) + " / " + num(parts.get(1).starts().get(Start.REST).value()));
+        }
+        var sb = new StringBuilder(f("Step 6, printed circuit, rest tier, attention on (Phase 3 admission input; observations, they decide nothing):%n"));
+        sb.append("  meet S1, S2, R1 and R2 at the rest tier: ").append(names(meet)).append('\n');
+        if (!failed.isEmpty()) sb.append("  failed the modulation check (not run, support no outcome): ").append(String.join(", ", failed)).append('\n');
+        if (!notChecked.isEmpty()) sb.append("  not yet decided (modulation check not run): ").append(String.join(", ", notChecked)).append('\n');
+        if (!missing.isEmpty()) sb.append("  not yet decided (records missing): ").append(String.join(", ", missing)).append('\n');
+        sb.append("  S1 at each peak, Fig 4 / Fig 5, rest: ").append(String.join("; ", s1)).append('\n');
+        return sb.toString();
+    }
+
+    /** Step 6's report: each peak's section, then the observations. */
+    static String step6(Path root) {
+        var sb = new StringBuilder();
+        for (double peak : Rdr097Phase2.STEP6_PEAKS) sb.append(step6Peak(root, peak)).append('\n');
+        return sb.append(step6Observations(root)).toString();
+    }
+
     // ---------------------------------------------------------------- the files
 
     /**
      * The score text by label of every setting that has at least one record under {@code root}: its section, then its step's
      * observations (so each file carries the step-level facts). A setting with no record is skipped, not written as "not run yet".
+     * Step 6's {@code p2-printed} holds every peak in one file, when any of its records is on disk.
      */
     static Map<String, String> all(Path root) {
         var m = new LinkedHashMap<String, String>();
@@ -178,6 +284,7 @@ final class Rdr097Phase2Report {
                 m.put(s.label(), setting(root, s) + "\n" + obs);
             }
         }
+        if (Rdr097Phase2.step6OnDisk(root) > 0) m.put(Rdr097Phase2.PRINTED_LABEL, step6(root));
         return m;
     }
 

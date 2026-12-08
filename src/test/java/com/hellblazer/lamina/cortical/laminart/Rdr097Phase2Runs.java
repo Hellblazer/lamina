@@ -25,8 +25,17 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * 1 to 3 ({@link Rdr097Phase2}); the sixteen of a setting run side by side on up to {@code rdr097.threads} threads (default: the
  * processors the host grants), the settings of a step one after the other. Each run writes its record and state under
  * docs/laminart/rdr-097/runs/&lt;label&gt;/ as it finishes, and a run whose record is there is skipped, so a step run again
- * continues where it stopped; {@code rdr097.out} moves the runs directory. Steps 6 and 8 are not here: they read these results.
- * Check the "Tests run" count in the output: a skipped slow test shows as 0 run. {@code Rdr097Phase0Score} (with
+ * continues where it stopped; {@code rdr097.out} moves the runs directory. Step 8 is not here, since it does not run (no setting of steps 1 to 5 meets S2 at
+ * the rest tier).
+ *
+ * <p>Step 6a, the attention peaks on the printed circuit (the only circuit step 6 runs on), is its own test:
+ * <pre>
+ *   ./mvnw -q test -Dtest='Rdr097Phase2Runs#step6' -Dsurefire.excludedGroups=none      3 modulation checks + 8 runs per passing peak (up to 27)
+ * </pre>
+ * It runs the three checks (the blank stimulus, attention on at peak 0.05, 0.1 and 0.2, from rest), then Figs 4 and 5 from rest and
+ * probe starts 1 to 3 at each peak that passed, records in docs/laminart/rdr-097/runs/p2-printed/. A failing peak is reported and not run.
+ *
+ * <p>Check the "Tests run" count in the output: a skipped slow test shows as 0 run. {@code Rdr097Phase0Score} (with
  * {@code -Drdr097.score=true}) writes scores/p2-*.txt for every setting with records on disk.
  */
 @Tag("slow")
@@ -76,6 +85,20 @@ class Rdr097Phase2Runs {
         var done = Rdr097Phase2.step5(Rdr097Phase0.out(), Spec.RDR096, threads());
         report("step 5", done, Rdr097Phase2Report.step5(Rdr097Phase0.out()));
         assertEquals(16, done.size());
+    }
+
+    /** Step 6a: the three modulation checks, then eight runs for each peak that passed; the printed circuit only (steps 1 to 5 and 7 left no other). */
+    @Test
+    void step6() {
+        var r = Rdr097Phase2.step6(Rdr097Phase0.out(), Spec.RDR096, threads());
+        int passing = Rdr097Phase2.passingPeaks(r.modulation()).size();
+        long made = r.checks().stream().filter(d -> !d.skipped()).count()
+                    + r.runs().values().stream().flatMap(List::stream).filter(d -> !d.skipped()).count();
+        System.out.println("step 6: " + r.runCount() + " runs, " + made + " made, " + (r.runCount() - made) + " already on disk; " + passing + " of 3 peaks passed the modulation check");
+        System.out.println(Rdr097Phase2Report.step6(Rdr097Phase0.out()));
+        assertEquals(3, r.checks().size());
+        assertEquals(3 + 8 * passing, r.runCount());
+        assertEquals(passing, r.runs().size());
     }
 
     /** Step 7 runs the settings Phase 0 step 6 sent on; this test stops if the records on disk send other ones. */

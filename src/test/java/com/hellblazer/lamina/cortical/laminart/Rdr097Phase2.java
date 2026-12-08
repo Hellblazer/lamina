@@ -3,6 +3,7 @@ package com.hellblazer.lamina.cortical.laminart;
 
 import com.hellblazer.lamina.cortical.laminart.LaminartEquations.Options;
 import com.hellblazer.lamina.cortical.laminart.LaminartEquations.Params;
+import com.hellblazer.lamina.cortical.laminart.LaminartRun.Outcome;
 import com.hellblazer.lamina.cortical.laminart.LaminartRun.Spec;
 import com.hellblazer.lamina.cortical.laminart.Rdr096Step0.Stim;
 import com.hellblazer.lamina.cortical.laminart.Rdr097Phase0.Lever;
@@ -13,14 +14,19 @@ import com.hellblazer.lamina.cortical.laminart.Rdr097Runner.Done;
 import com.hellblazer.lamina.cortical.laminart.Rdr097Runner.Setting;
 import com.hellblazer.lamina.cortical.laminart.Rdr097Starts.Start;
 
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.concurrent.Callable;
 
 /**
  * The run configuration of RDR-097 Phase 2, steps 1 to 5 and 7 (the lever screen; ART-paqy.8 and its run beads). Steps 6 and 8
- * depend on these results and come later; a step is a list of {@link P2Setting} ({@link #settings(int)}), so they are further
- * settings and run methods and change nothing here.
+ * read these results. Step 8 does not run (no setting of steps 1 to 5 meets S2 at the rest tier, ledger), and step 6 runs on the
+ * printed circuit only (no setting of steps 1 to 5 and 7 meets S1, S2, R1 and R2 at the rest tier): it is the last section of this
+ * class, not a list of {@link P2Setting}s. Steps 1 to 5 and 7 are lists of {@link P2Setting} ({@link #settings(int)}).
  *
  * <p>Every setting runs on the four stimuli of the start rule, Fig 4 and Fig 5 with attention on at the printed peak 0.02 and
  * with attention off (peak 0, {@link Rdr097Runner#effectivePeak}), each from rest and from probe starts 1, 2 and 3: sixteen runs,
@@ -41,6 +47,10 @@ import java.util.List;
  * <p>Step 5 runs unless Phase 0 step 4 found P5 ({@link #step5Runs}), and step 7's two settings are the ones Phase 0 step 6 sent
  * on ({@link Rdr097Phase0Verdicts#toPhase2Step7}). The two are written here as constants, and {@link #step7FromDisk} derives
  * them from the on-disk step 6 records so that a test (and the run) can check the constants against the evidence.
+ *
+ * <p>Step 6a (the end of this class) is the attention peaks 0.05, 0.1 and 0.2 on the printed circuit, attention on only, in
+ * {@code p2-printed}: the modulation check first (one blank-stimulus run per peak, from rest), then Figs 4 and 5 from rest and probe
+ * starts 1 to 3 at each peak that passed it. It is not in {@link #STEPS} or {@link #settings}, whose runs are sixteen per setting.
  */
 final class Rdr097Phase2 {
 
@@ -129,7 +139,7 @@ final class Rdr097Phase2 {
             case 4 -> step4Settings();
             case 5 -> step5Settings();
             case 7 -> step7Settings();
-            default -> throw new IllegalArgumentException("no Phase 2 step " + step + " here: steps 1 to 5 and 7 (6 and 8 come later)");
+            default -> throw new IllegalArgumentException("no Phase 2 step " + step + " here: steps 1 to 5 and 7 (step 6 is the printed circuit's: printedSetting(), step6(); step 8 does not run)");
         };
     }
 
@@ -238,5 +248,159 @@ final class Rdr097Phase2 {
                                                                              r5.outcome(), Rdr097Measures.spread(r5.cells().v1()))));
         }
         return Rdr097Phase0Verdicts.toPhase2Step7(results);
+    }
+
+    // ---------------------------------------------------------------- step 6a: attention peaks on the printed circuit
+
+    /** Step 6's larger peaks (x2.5, x5, x10 of the printed 0.02). */
+    static final double[] STEP6_PEAKS = {.05, .1, .2};
+
+    /** The directory of the printed circuit's step 6 runs, the modulation checks' (BLANK.p&lt;peak&gt;.rest) included. */
+    static final String PRINTED_LABEL = "p2-printed";
+
+    /** Step 6 runs attention on only: Figs 4 and 5, each from rest and probe starts 1 to 3 (RDR-097, Phase 2 step 6). */
+    static final List<Stim> STEP6_STIMS = List.of(FIG4, FIG5);
+
+    /** The printed circuit ({@link Params#PRINTED}, {@link Options#OFF}, column pad 0) as step 6's setting. */
+    static P2Setting printedSetting() { return of(6, PRINTED_LABEL, Params.PRINTED, Options.OFF, "the printed circuit"); }
+
+    /** The eight runs of a passing peak: Figs 4 and 5 with attention on at {@code peak}, stimulus-major then start. No attention-off run. */
+    static List<Run> step6Runs(double peak) {
+        var l = new ArrayList<Run>();
+        for (Stim stim : STEP6_STIMS) for (Start start : STARTS) l.add(new Run(stim, start, Rdr097Runner.effectivePeak(stim, peak)));
+        return List.copyOf(l);
+    }
+
+    /** A run of the plan with the peak it belongs to. */
+    record Planned(double peak, Run run) {}
+
+    /** The peaks that passed, in the order given; a null (a check not made yet) has not passed. */
+    static List<Double> passingPeaks(List<Modulation> checks) {
+        var l = new ArrayList<Double>();
+        for (Modulation m : checks) if (m != null && m.passes()) l.add(m.peak()); // null: the peak's blank run is not on disk, so it has not passed
+        return List.copyOf(l);
+    }
+
+    /** The runs step 6 makes after its checks ({@link #step6} runs the peaks this plan names): {@link #step6Runs} for each passing peak and nothing for a failing one. */
+    static List<Planned> step6Plan(List<Modulation> checks) {
+        var l = new ArrayList<Planned>();
+        for (double peak : passingPeaks(checks)) for (Run r : step6Runs(peak)) l.add(new Planned(peak, r));
+        return List.copyOf(l);
+    }
+
+    // ---- the modulation check
+
+    /** The largest layer 2/3 z of one area and where it is: orientation plane, grid row and column. */
+    record ZMax(double z, int plane, int row, int col) {}
+
+    /**
+     * The largest z of {@code z} (a plane-major {@code rows x cols} lattice of orientation planes: index plane * rows * cols +
+     * row * cols + col, as the equations lay it out) and its cell; the first NaN, with its cell, if any is NaN.
+     */
+    static ZMax zMax(double[] z, int rows, int cols) {
+        int n = rows * cols;
+        if (n <= 0 || z.length != LaminartEquations.K * n) {
+            throw new IllegalArgumentException("a z of " + z.length + " values is not " + LaminartEquations.K + " orientation planes of a " + rows + " x " + cols + " lattice");
+        }
+        int at = 0;
+        for (int i = 0; i < z.length; i++) {
+            if (Double.isNaN(z[i])) { at = i; break; }
+            if (z[i] > z[at]) at = i;
+        }
+        return new ZMax(z[at], at / n, (at % n) / cols, at % cols);
+    }
+
+    /**
+     * One peak's modulation check (RDR-097, Technical Design): the run's outcome and the largest layer 2/3 z of V1 and of V2 over
+     * every row, column and orientation plane of the lattice at the end state. It passes when the run converged and both are at
+     * or below 0.2, F's threshold ({@link Rdr097Measures#modulationMet}); the z is the raw layer 2/3 z, not its positive part.
+     */
+    record Modulation(double peak, Outcome outcome, ZMax v1, ZMax v2, boolean passes) {}
+
+    /** The check from an end state's z arrays (V1's and V2's, on a {@code rows x cols} lattice). */
+    static Modulation modulation(double peak, Outcome outcome, double[] v1z, double[] v2z, int rows, int cols) {
+        var a = zMax(v1z, rows, cols);
+        var b = zMax(v2z, rows, cols);
+        return new Modulation(peak, outcome, a, b, Rdr097Measures.modulationMet(outcome == Outcome.CONVERGED, a.z(), b.z()));
+    }
+
+    /** Equal as numbers: -0.0 equals 0.0 (the record's largest z is {@code Math.max}'s, the state's is the first of its ties), NaN equals NaN. */
+    private static boolean same(double a, double b) { return a == b || (Double.isNaN(a) && Double.isNaN(b)); }
+
+    /**
+     * The check at {@code peak} from the blank run on disk: the outcome from its record, the z from the end state saved beside
+     * it (so the cell of the largest z is known). Null if the run is not on disk. The record's own largest z must agree with the
+     * state's, else the files are not one run's and this throws.
+     */
+    static Modulation modulation(Path root, double peak) {
+        var s = printedSetting().setting();
+        var rec = Rdr097Record.find(root, s.label(), Rdr097Runner.BLANK.name(), peak, Start.REST);
+        if (rec == null) return null;
+        var eq = s.circuit().build(Rdr097Runner.BLANK, peak);
+        Rdr097Record.readState(Rdr097Record.state(root, s.label(), Rdr097Runner.BLANK.name(), peak, Start.REST),
+                               Rdr097Record.key(s.label(), Rdr097Runner.BLANK.name(), peak, Start.REST), eq);
+        var m = modulation(peak, rec.outcome(), eq.v1.z, eq.v2.z, eq.rows, eq.cols);
+        if (!same(m.v1().z(), rec.zMaxV1()) || !same(m.v2().z(), rec.zMaxV2())) {
+            throw new IllegalStateException("the end state of the blank run at peak " + peak + " holds largest z " + m.v1().z() + " (V1) and " + m.v2().z()
+                                            + " (V2), its record " + rec.zMaxV1() + " and " + rec.zMaxV2() + ": they are not one run's");
+        }
+        return m;
+    }
+
+    /** The modulation checks on disk, in {@link #STEP6_PEAKS} order; null for a peak whose blank run is not there. */
+    static List<Modulation> modulations(Path root) {
+        var l = new ArrayList<Modulation>();
+        for (double peak : STEP6_PEAKS) l.add(modulation(root, peak));
+        return l;
+    }
+
+    // ---- the runs
+
+    /** How many of step 6's records are on disk: the blank runs and the eight runs of each peak. */
+    static int step6OnDisk(Path root) {
+        int n = 0;
+        for (double peak : STEP6_PEAKS) {
+            if (Files.exists(Rdr097Record.record(root, PRINTED_LABEL, Rdr097Runner.BLANK.name(), peak, Start.REST))) n++;
+            for (Run r : step6Runs(peak)) if (Files.exists(record(root, printedSetting(), r))) n++;
+        }
+        return n;
+    }
+
+    /** The three modulation-check runs (blank stimulus, attention on at each peak, from rest), side by side on up to {@code threads}. */
+    static List<Done> modulationRuns(Path root, Spec spec, int threads) {
+        var s = printedSetting().setting();
+        var tasks = new ArrayList<Callable<Done>>();
+        for (double peak : STEP6_PEAKS) {
+            tasks.add(() -> {
+                var d = Rdr097Runner.runOne(s, Rdr097Runner.BLANK, Start.REST, peak, root, spec);
+                System.out.println(PRINTED_LABEL + "/BLANK/p" + peak + " " + d.record().outcome()
+                                   + String.format(java.util.Locale.ROOT, " t %.1f halvings %d", d.record().t(), d.record().halvings()) + (d.skipped() ? " (on disk)" : ""));
+                return d;
+            });
+        }
+        return Rdr096BistabilityProbe.parallel(tasks, threads);
+    }
+
+    /** One passing peak's eight runs, on up to {@code threads} threads; a run whose record is on disk is skipped. */
+    static List<Done> peakRuns(double peak, Path root, Spec spec, int threads) {
+        return Rdr097Runner.run(printedSetting().setting(), STEP6_STIMS, STARTS, peak, root, spec, threads);
+    }
+
+    /** Step 6's result: the check runs, the checks read from their end states, and the eight runs of each passing peak. */
+    record Step6(List<Done> checks, List<Modulation> modulation, Map<Double, List<Done>> runs) {
+        int runCount() {
+            int n = checks.size();
+            for (var l : runs.values()) n += l.size();
+            return n;
+        }
+    }
+
+    /** Step 6a: the three checks, then the eight runs of each peak that passed. A peak that failed is not run. */
+    static Step6 step6(Path root, Spec spec, int threads) {
+        var checkRuns = modulationRuns(root, spec, threads);
+        var checks = modulations(root);
+        var runs = new LinkedHashMap<Double, List<Done>>();
+        for (double peak : step6Plan(checks).stream().map(Planned::peak).distinct().toList()) runs.put(peak, peakRuns(peak, root, spec, threads));
+        return new Step6(checkRuns, checks, runs);
     }
 }

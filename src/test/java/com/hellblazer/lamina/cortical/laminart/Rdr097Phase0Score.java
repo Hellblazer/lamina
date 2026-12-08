@@ -12,7 +12,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /**
  * Scores what is on disk of RDR-097 Phase 0 and writes docs/laminart/rdr-097/scores/&lt;dir&gt;.txt for each step's
  * directory ({@link Rdr097Phase0Report}), and of Phase 2 and writes scores/&lt;label&gt;.txt (p2-*) for each setting that has
- * records on disk, skipping the ones with none ({@link Rdr097Phase2Report}). It runs nothing and is not slow; it writes into docs/, so it does nothing
+ * records on disk, skipping the ones with none ({@link Rdr097Phase2Report}); step 6a's p2-printed.txt holds all its peaks. It runs nothing and is not slow; it writes into docs/, so it does nothing
  * unless asked:
  * <pre>
  *   ./mvnw -q test -Dtest=Rdr097Phase0Score -Drdr097.score=true
@@ -45,6 +45,10 @@ class Rdr097Phase0Score {
         long withRecords = Rdr097Phase2.all().stream().filter(s -> Rdr097Phase2.onDisk(Rdr097Phase0.out(), s) > 0).count();
         System.out.println("Phase 2: " + withRecords + " of " + Rdr097Phase2.all().size() + " settings have records on disk; the other "
                            + (Rdr097Phase2.all().size() - withRecords) + " are skipped");
+        // step 6a's printed circuit is one more file (all its peaks), when any of its records is on disk
+        boolean printed = Rdr097Phase2.step6OnDisk(Rdr097Phase0.out()) > 0;
+        System.out.println("Phase 2 step 6: p2-printed " + (printed ? "has records on disk" : "has no record, skipped"));
+        if (printed) withRecords++;
         assertEquals(withRecords, files.size());
     }
 }
