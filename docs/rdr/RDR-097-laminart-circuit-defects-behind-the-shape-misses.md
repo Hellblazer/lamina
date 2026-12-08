@@ -374,3 +374,4 @@ against RDR-096's 1,496-run plan. Phase 3 runs only for settings that pass.
   RDR-096; V2 levers, boundary, time course and symmetry tests in place of V1 balance probes; Fig 1c recorded as a
   level miss and taken out of scope; measures on 1-indexed cells with thresholds, a start rule and four exhaustive
   outcomes; reading moved ahead of the screen.
+- 2026-12-08: Gate round 2 — PASSED (0 Critical, 1 Significant, 0 ship-blocker(s)); blob `17990bab5e48`; critique `dyad_rdr/097-gate-critique-2026-12-08-r2`.
