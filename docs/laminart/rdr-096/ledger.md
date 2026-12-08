@@ -176,6 +176,15 @@ than the from-rest one, 0.013 to 0.216 away; every one of the 11 stimuli has mor
 The printed model is multistable on every calibration stimulus. Its from-rest readout, which every figure is compared
 with, is one attractor among several, and the RDR's bistability rule as written would fail the printed model itself.
 
+Reading the power-control causes after the probe (2026-12-07, at close; changes no computed label). The cause labels
+above are as the scorer computed them. For 1b, 1c, 4c and 5c the narrow envelope is attractor selection, not
+parameter sensitivity: the kernel draws split into two groups against the printed CENTRE readout. FIG1_LOW_ALONE has
+one draw 0.002 away and seven 0.141 to 0.164 away; FIG4 two at 0.002 and six 0.097 to 0.169; FIG5 draws sit 0.006 to
+0.019 or 0.14 to 0.16 away. The draws that land near the printed readout land on its attractor; the rest land on
+another. Fig 3e alone is a plain narrow envelope: its draws are 0.000 to 0.042 from the printed readout, with no gap.
+The question this leaves, which attractor the papers' curves sit on and whether the start protocol is the
+difference, is ART-7l1h.16.
+
 ## Rules this ledger fixes where the RDR is silent (2026-12-07, before any candidate is scored)
 
 None of these changes a criterion, a threshold or a sample class the RDR states. Each fills a detail the open items

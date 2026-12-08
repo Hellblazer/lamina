@@ -2,7 +2,8 @@
 title: "LAMINART's figures at the printed parameters: finding the printed or unprinted difference"
 id: RDR-096
 type: Architecture
-status: accepted
+status: closed
+closed_date: 2026-12-07
 priority: medium
 author: Hal Hildebrand
 reviewed-by: self
@@ -667,3 +668,9 @@ LAMINART on the kit, which needs the figures reproduced; no RDR yet names that d
 - 2026-12-07: A6's FIG1_PAD reading declared before any run, on the owner's go: pad 8 (a 42-cell lattice, the only
   alternative the plotted 34 cells allow is a lattice wider than the plot), compared on the 34 plotted cells through
   `LaminartReadout.fig1Index`. Ledger entry 7.
+- 2026-12-07: Closed after Step 0 (ART-7l1h.3): the power control stopped the search (fewer than two figures keep
+  value samples), so Phases 1 to 5 did not run. The printed model is multistable on all 11 calibration stimuli
+  (ledger, Step 0 section), and the bimodal power draws show attractor selection behind the narrow envelopes of 1b,
+  1c, 4c and 5c. Erratum: the mechanism statements in Context and Research Findings were drawn from single from-rest
+  runs and describe one attractor among several. Successor question: ART-7l1h.16. Post-mortem
+  `post-mortem/096-laminart-v2-bifurcation-and-the-unprinted-difference.md`.
