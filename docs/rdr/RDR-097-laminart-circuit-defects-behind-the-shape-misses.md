@@ -331,7 +331,7 @@ Phase 0 steps 0 and 1: eight runs, saying what the printed model meets and wheth
    line has settled would show no spread yet).
 4. Symmetry, Fig 4, with symmetrised W, each run with `LaminartRun.runAtT` to t = 40000 (two runs): unperturbed, and
    with V2 horizontal-plane z on grid row 5, cells 6 to 43, raised by 1e-6 at t = 0. Read R1 and R2 and each run's
-   largest rate at t = 40000. The perturbed run decides P5: if its R2 ≥ 0.02, the symmetric state is unstable (P5
+   largest rate at t = 40000. The perturbed run decides P5 unless the control below splits: if its R2 ≥ 0.02, the symmetric state is unstable (P5
    holds). If its R2 < 0.02 and its largest rate is at most 1e-7, the symmetric state is stable and the printed
    model's asymmetry comes from the digitized W. If its R2 < 0.02 and it is still moving, P5 is undecided. The
    unperturbed run is a control: R2 ≥ 0.02 there means the copy splits the rows with no perturbation and symmetric
@@ -363,9 +363,13 @@ Up to 10 settings × 2 figures × 2 attention states × 4 starts = 160 runs, plu
 
 ### Phase 3: Confirmation and decision
 
-Every Phase 2 setting that meets S1, S2, R1 and R2 at the rest tier runs on all 11 calibration stimuli from rest and
-starts 1 to 3 (44 runs each), with the printed attention peak 0.02; a setting that Phase 2 step 6 ran with a larger
-peak also runs Phase 3 with that peak where it passed the modulation check on that circuit. The RDR then closes with the first of these outcomes that applies, in this order:
+Admission to Phase 3 is per circuit and attention peak. A Phase 2 setting is admitted at the printed peak 0.02 when it
+meets S1, S2, R1 and R2 at the rest tier at that peak. A circuit that Phase 2 step 6 ran with a larger peak (the
+printed circuit included) is also admitted at that peak when it passed the modulation check on that circuit and meets
+S1, S2, R1 and R2 at the rest tier at that peak. Each admitted pair runs on all 11 calibration stimuli from rest and
+starts 1 to 3 (44 runs; a pair whose circuit is already admitted at 0.02 re-runs only Figs 4 and 5, 8 runs).
+Only Figs 4 and 5 with attention on take the pair's peak; the other nine stimuli run as
+defined (the Fig 1 and Fig 3 stimuli and the attention-off stimuli have peak 0) (`dyad_rdr/097-research-8`). The RDR then closes with the first of these outcomes that applies, in this order:
 
 - O1, cause found: a setting meets S1, S2, R1, R2, G4(a), G5(a) and G5(b) at the robust tier and preserves the guard.
 - O1r, cause found from rest: as O1 at the rest tier only.
@@ -404,7 +408,7 @@ As in RDR-096: tests drive `LaminartEquations` directly, and results are compare
 ### Performance Expectations
 
 The printed Fig 4 run settles at about t = 3900 (39,000 steps); some starts run to t = 40000. Phase 0 is 12 new runs;
-Phase 2 about 214; Phase 3 44 per passing setting.
+Phase 2 about 214; Phase 3 44 per admitted circuit and peak.
 
 ## Finalization Gate
 
@@ -438,7 +442,7 @@ reflecting boundary), attention that drives rather than modulates (the modulatio
 ### Proportionality
 
 Phase 0 is 12 new runs and can redirect the RDR before any screen runs. Phase 2 is about 214 runs on two figures, against
-1,496 for RDR-096's Phase 1 alone. Phase 3 runs only for settings that pass.
+1,496 for RDR-096's Phase 1 alone. Phase 3 runs only for admitted circuits and peaks.
 
 ## References
 
@@ -475,3 +479,7 @@ Phase 0 is 12 new runs and can redirect the RDR before any screen runs. Phase 2 
   starts listed and Fig 5's non-converged start 1 noted; Phase 2 step 5 runs unless step 4 found P5; step 3 sampled to
   t = 10000; step 4's control run separated from the P5 verdict; wording and citations corrected.
 - 2026-12-08: Fix check on `c2a0cc67c735..4a6a40caeec7` — PASS (3 of 3, 0 BLOCKS-PLANNING; 1 counted DISCOVER-AT-IMPLEMENTATION); `dyad_rdr/097-fix-check-4a6a40caeec7`. Fixed: a split in step 4's control run leaves P5 undecided; Phase 3 names its attention peak; wording.
+- 2026-12-08: Fix check on `4a6a40caeec7..9ddc7fdf71aa` — PASS (3 of 3, 0 BLOCKS-PLANNING; 2 counted DISCOVER-AT-IMPLEMENTATION); `dyad_rdr/097-fix-check-9ddc7fdf71aa`.
+- 2026-12-08: Fixed the counted defects of fix check `9ddc7fdf71aa` (pre-edit capture `dyad_rdr/097-research-8`):
+  Phase 3 admission per circuit and peak, the peak applied to Figs 4 and 5 with attention on only; step 4 wording;
+  Phase 3 run counts.
