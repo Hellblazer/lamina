@@ -3,7 +3,6 @@ package com.hellblazer.lamina.cortical.laminart;
 
 import com.hellblazer.lamina.cortical.laminart.LaminartEquations.Options;
 import com.hellblazer.lamina.cortical.laminart.LaminartEquations.Params;
-import com.hellblazer.lamina.cortical.laminart.LaminartRun.Outcome;
 import com.hellblazer.lamina.cortical.laminart.LaminartRun.Spec;
 import com.hellblazer.lamina.cortical.laminart.Rdr096Step0.Stim;
 import com.hellblazer.lamina.cortical.laminart.Rdr097Runner.Done;
@@ -24,8 +23,9 @@ import java.util.concurrent.Callable;
  * The run configuration of RDR-097 Phase 0 (ART-paqy.3 to .7): five steps, each a list of {@link Rdr097Runner} runs, with
  * the run counts, settings, starts, specs and output directories fixed here and nowhere else. A step makes no run when
  * it is only configured: {@link Rdr097Phase0Runs} (tagged slow) calls the {@code stepN} methods, and a run whose record
- * is on disk under its directory is not made again. Every run is the printed circuit (T+ 0.625, reading CENTRE,
- * FP64) from {@link Spec#RDR096}, attention on at the printed peak 0.02, on Fig 4 or Fig 5.
+ * is on disk under its directory is not made again. Every run is on Fig 4 or Fig 5 with attention on at the printed peak 0.02, under
+ * {@link Spec#RDR096} (reading CENTRE, FP64, T+ 0.625), in the circuit its step fixes: the printed model (steps 0, 2, 3), the printed model
+ * with V21 = 0 (step 1), or the printed model with W symmetrised (step 4, perturbed or not).
  *
  * <pre>
  *   step 0  printed model from probe starts 1 to 3 on Figs 4 and 5     6 runs   p0-step0-printed
@@ -237,6 +237,26 @@ final class Rdr097Phase0 {
 
     private static double[] arr(List<Double> l) { return l.stream().mapToDouble(Double::doubleValue).toArray(); }
 
+    /**
+     * Why a series is not step 3's declared window, or null if it is: the first sample at t = {@code sampleEveryT} (10), the samples
+     * {@code sampleEveryT} apart, the last at {@code sampleMaxT} (10000), each to within {@code tol} (a step: t is steps times dt).
+     */
+    static String windowDefect(double[] t, double tol) {
+        double every = STEP3_SPEC.sampleEveryT(), max = STEP3_SPEC.sampleMaxT();
+        if (t.length == 0) return "no samples";
+        if (Double.isNaN(tol) || tol <= 0) tol = Spec.RDR096.dt();
+        if (Math.abs(t[0] - every) > tol) return String.format(Locale.ROOT, "it starts at t = %.1f, not %s", t[0], fmt(every));
+        for (int i = 1; i < t.length; i++) {
+            if (Math.abs(t[i] - t[i - 1] - every) > tol) {
+                return String.format(Locale.ROOT, "the spacing between samples %d and %d is %.1f, not %s", i, i + 1, t[i] - t[i - 1], fmt(every));
+            }
+        }
+        if (Math.abs(t[t.length - 1] - max) > tol) return String.format(Locale.ROOT, "it ends at t = %.1f, not %s", t[t.length - 1], fmt(max));
+        return null;
+    }
+
+    private static String fmt(double x) { return String.format(Locale.ROOT, "%.0f", x); }
+
     static Trace readTimecourse(Path root) {
         try {
             return parseTimecourse(Files.readString(timecourse(root)));
@@ -273,6 +293,10 @@ final class Rdr097Phase0 {
         return Rdr096BistabilityProbe.parallel(tasks, threads);
     }
 
-    /** True if a step-4 record ended where it should: at the fixed time. */
-    static boolean endedAtReadTime(Done d) { return d.record().outcome() == Outcome.READ_AT_T; }
+    /** True if a step-4 record ended where it should: outcome READ_AT_T and t within one step of {@code readT} ({@link Rdr097Phase0Verdicts#readAtFixedTime}). */
+    static boolean endedAtReadTime(Rdr097Record r, double readT) {
+        return Rdr097Phase0Verdicts.readAtFixedTime(r.outcome(), r.t(), r.dt(), readT);
+    }
+
+    static boolean endedAtReadTime(Done d, double readT) { return endedAtReadTime(d.record(), readT); }
 }

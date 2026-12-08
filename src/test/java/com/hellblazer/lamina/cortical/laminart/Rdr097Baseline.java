@@ -69,7 +69,7 @@ final class Rdr097Baseline {
 
     // ---------------------------------------------------------------- from rest
 
-    /** The printed model's rest record of {@code stim} under {@code step0}, or null if there is none. */
+    /** The printed model's rest record of {@code stim} under {@code step0}, or null if there is none; its saved state missing is an error. */
     static Rdr097Record rest(Path step0, Stim stim) {
         var run = Rdr096Step0.printedRun(Bin.CENTRE, stim, Rdr096Step0.DEFAULT_PAD);
         Path file = run.record(step0);
@@ -87,7 +87,8 @@ final class Rdr097Baseline {
             zMax1 = Rdr097Measures.zMax(eq.v1.z);
             zMax2 = Rdr097Measures.zMax(eq.v2.z);
         } else {
-            cells = lineless(stim, v1);
+            throw new IllegalStateException("no saved state " + run.state(step0) + " for the committed rest record of " + stim.name()
+                                            + ": V2 and the rows cannot be read, and the baseline would score UNKNOWN there");
         }
         return new Rdr097Record(SETTING, stim.name(), Start.REST, stim.attPeak(), outcome(m), m.get("t")[0], m.get("dt")[0], m.get("end-t")[0],
                                 m.get("rerun")[0] == 1, (int) m.get("halvings")[0], m.get("lambda-dt"), Double.NaN, cells, zMax1, zMax2, 0, null,

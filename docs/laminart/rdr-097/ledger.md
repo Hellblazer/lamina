@@ -102,6 +102,16 @@ Where the RDR text is silent, the code takes these readings. The outcome record 
 - Probe starts 1 to 3 for any circuit are the printed model's regenerated states (RDR-096 pool, fixed seeds). A padded lattice cannot take them, so padded runs are from rest only.
 - Inertness scope: the test covers Figs 4 and 5 with attention on and off. Figs 1 and 3 use the same convolution and kernel code, which is unchanged when the switches are off, and are not separately compared.
 
+### Phase 0 interpretations (ART-paqy.3 to .7)
+
+- Step 1: a V21 = 0 run that does not converge (or diverges, or fails the stiffness check) counts as not meeting S1, by the Failure Modes rule. It is reported as "not converged", not as a measured S1 at or above 0.02, and the verdict waits on a board ask to Sam before it is used.
+- Step 0: each re-run of probe starts 1 to 3 must match its committed RDR-096 start record in outcome, restart count and V1 readout to within 1e-6 (the RDR gives no tolerance). Once on disk, the re-run record replaces the committed start record for every field, not only S2, R1 and R2.
+- The scorer reads a converged run whose reading is NaN as UNKNOWN, not NO. This covers the imported start records, which carry no V2 or per-row readout until the re-runs are in. Non-converged runs score NO before this rule applies.
+- Step 3: t_L uses the per-cell rate trace, the largest rate over every population of both areas at each grid position. It is read over rows 5 and 6 and over every row, cells 6 to 43. P4 is NOT_EVALUABLE if t_L or t_S never occurs in the window, or the series is not the declared one (10 to 10000, step 10). It is PENDING if the two row readings disagree; then a board ask goes to Sam.
+- Step 4: a run counts as read at the fixed time only if it ended at t = 40000. P5 reads the control first: a control R2 at or above 0.02 leaves P5 undecided whatever the perturbed run shows.
+- The guard baseline is scores/p0-step0-printed.txt, recomputed from the committed RDR-096 records and the six re-run records. No separate baseline record file is kept.
+- The Phase 0 job was launched before its stacked review finished. Neither review found anything that changes what the runs compute.
+
 ## Phase 1: reading
 
 The reading is in [phase1-reading.md](phase1-reading.md) (ART-paqy.9): the 2000 against 2001 parameter comparison, the G&W T+ result, the boundary, V2 T+ and H_V2 text, the per-setting support table that Phase 3 reads, and the P7 paragraph that O4 reads. Reviewed by substantive-critic in two rounds (T2 ART critique-...-ART-paqy.9-2026-12-08-r1 and confirm-...-r2); the round 2 findings were fixed at the cell level as the critic specified.

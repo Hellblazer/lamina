@@ -163,21 +163,20 @@ class Rdr097Phase0Test {
         double[] s = Rdr097Phase0.sample(eq);
         assertEquals(Rdr097Measures.spread(Rdr097Measures.readout(eq.v1.z, eq.rows, eq.cols, LaminartStimuli.FIG4)), s[0], 0);
         double[] rate = eq.cellDxDt();
-        double r56 = 0, all = 0, outside = 0;
+        double r56 = 0, all = 0;
         for (int r = 0; r < eq.rows; r++) {
             for (int c = 0; c < eq.cols; c++) {
                 double v = rate[r * eq.cols + c];
                 if (c >= 5 && c <= 42) {
                     all = Math.max(all, v);
                     if (r == 5 || r == 6) r56 = Math.max(r56, v);
-                } else outside = Math.max(outside, v);
+                }
             }
         }
         assertEquals(r56, s[1], 0);
         assertEquals(all, s[2], 0);
         assertTrue(s[1] <= s[2]);
         assertTrue(s[2] > 0, "the copy is moving 3 time units after rest");
-        assertTrue(outside >= 0);
     }
 
     @Test
@@ -268,7 +267,8 @@ class Rdr097Phase0Test {
         assertEquals("p0-step4-unperturbed", d.get(0).record().setting(), "the control first");
         assertEquals("p0-step4-perturbed", d.get(1).record().setting());
         for (Done x : d) {
-            assertTrue(Rdr097Phase0.endedAtReadTime(x));
+            assertTrue(Rdr097Phase0.endedAtReadTime(x, 2));
+            assertFalse(Rdr097Phase0.endedAtReadTime(x, Rdr097Phase0.STEP4_READ_T), "a record that ended at t = 2 is not a read at t = 40000");
             assertEquals(Outcome.READ_AT_T, x.record().outcome());
             assertEquals(2, x.record().t(), 1e-6);
             assertEquals("FIG4", x.record().stim());

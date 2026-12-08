@@ -113,32 +113,53 @@ class Rdr097Phase0VerdictsTest {
 
     // ---------------------------------------------------------------- P5 (step 4)
 
+    static final double READ_T = 40_000;
+
+    @Test
+    void aRecordIsReadAtTheFixedTimeOnlyIfItsOutcomeIsReadAtTAndItsTIsWithinOneStepOfIt() {
+        assertTrue(Rdr097Phase0Verdicts.readAtFixedTime(READ_AT_T, 40_000, .1, READ_T));
+        assertTrue(Rdr097Phase0Verdicts.readAtFixedTime(READ_AT_T, 40_000.0001, .1, READ_T));
+        assertTrue(Rdr097Phase0Verdicts.readAtFixedTime(READ_AT_T, 39_999.95, .1, READ_T));
+        assertFalse(Rdr097Phase0Verdicts.readAtFixedTime(READ_AT_T, 40_000.15, .1, READ_T), "more than a step away");
+        assertFalse(Rdr097Phase0Verdicts.readAtFixedTime(READ_AT_T, 2, .1, READ_T), "a short or stale record is not the declared run");
+        assertFalse(Rdr097Phase0Verdicts.readAtFixedTime(READ_AT_T, Double.NaN, .1, READ_T));
+        assertFalse(Rdr097Phase0Verdicts.readAtFixedTime(READ_AT_T, 40_000, Double.NaN, READ_T));
+        for (Outcome o : new Outcome[] {CONVERGED, NOT_CONVERGED, DIVERGED, Outcome.STIFFNESS_UNMET}) {
+            assertFalse(Rdr097Phase0Verdicts.readAtFixedTime(o, 40_000, .1, READ_T), o.name());
+        }
+    }
+
     @Test
     void p5HoldsWhenTheControlIsSymmetricAndThePerturbedRunSplits() {
-        assertEquals(P5.HOLDS, Rdr097Phase0Verdicts.p5(READ_AT_T, 1e-9, READ_AT_T, .02, 1e-9));
-        assertEquals(P5.HOLDS, Rdr097Phase0Verdicts.p5(READ_AT_T, 0, READ_AT_T, .5, 1), "whatever its rate");
+        assertEquals(P5.HOLDS, Rdr097Phase0Verdicts.p5(true, 1e-9, true, .02, 1e-9));
+        assertEquals(P5.HOLDS, Rdr097Phase0Verdicts.p5(true, 0, true, .5, 1), "whatever its rate");
     }
 
     @Test
     void p5IsUndecidedWheneverTheControlSplitsWhateverThePerturbedRunShows() {
-        assertEquals(P5.UNDECIDED_CONTROL_SPLITS, Rdr097Phase0Verdicts.p5(READ_AT_T, .02, READ_AT_T, .5, 0));
-        assertEquals(P5.UNDECIDED_CONTROL_SPLITS, Rdr097Phase0Verdicts.p5(READ_AT_T, .02, READ_AT_T, 0, 0));
-        assertEquals(P5.UNDECIDED_CONTROL_SPLITS, Rdr097Phase0Verdicts.p5(READ_AT_T, 3, READ_AT_T, 3, 1e-12));
+        assertEquals(P5.UNDECIDED_CONTROL_SPLITS, Rdr097Phase0Verdicts.p5(true, .02, true, .5, 0));
+        assertEquals(P5.UNDECIDED_CONTROL_SPLITS, Rdr097Phase0Verdicts.p5(true, .02, true, 0, 0));
+        assertEquals(P5.UNDECIDED_CONTROL_SPLITS, Rdr097Phase0Verdicts.p5(true, 3, true, 3, 1e-12));
+        // the control is read first: the perturbed run's state does not matter once the control splits
+        assertEquals(P5.UNDECIDED_CONTROL_SPLITS, Rdr097Phase0Verdicts.p5(true, .02, false, Double.NaN, Double.NaN), "perturbed run diverged");
+        assertEquals(P5.UNDECIDED_CONTROL_SPLITS, Rdr097Phase0Verdicts.p5(true, .5, false, 0, 0), "perturbed run ended short");
     }
 
     @Test
     void theSymmetricStateIsStableOnlyIfThePerturbedRunIsSymmetricAndSettled() {
-        assertEquals(P5.STABLE, Rdr097Phase0Verdicts.p5(READ_AT_T, 0, READ_AT_T, .019, 1e-7), "a rate of 1e-7 is at most 1e-7");
-        assertEquals(P5.STABLE, Rdr097Phase0Verdicts.p5(READ_AT_T, 0, READ_AT_T, 0, 0));
-        assertEquals(P5.UNDECIDED_MOVING, Rdr097Phase0Verdicts.p5(READ_AT_T, 0, READ_AT_T, .019, 1.0001e-7));
-        assertEquals(P5.UNDECIDED_MOVING, Rdr097Phase0Verdicts.p5(READ_AT_T, 0, READ_AT_T, 0, .1));
+        assertEquals(P5.STABLE, Rdr097Phase0Verdicts.p5(true, 0, true, .019, 1e-7), "a rate of 1e-7 is at most 1e-7");
+        assertEquals(P5.STABLE, Rdr097Phase0Verdicts.p5(true, 0, true, 0, 0));
+        assertEquals(P5.UNDECIDED_MOVING, Rdr097Phase0Verdicts.p5(true, 0, true, .019, 1.0001e-7));
+        assertEquals(P5.UNDECIDED_MOVING, Rdr097Phase0Verdicts.p5(true, 0, true, 0, .1));
     }
 
     @Test
-    void aRunThatDidNotEndAtTheFixedTimeLeavesP5WithoutAReading() {
-        assertEquals(P5.NOT_EVALUABLE, Rdr097Phase0Verdicts.p5(DIVERGED, Double.NaN, READ_AT_T, 0, 0));
-        assertEquals(P5.NOT_EVALUABLE, Rdr097Phase0Verdicts.p5(READ_AT_T, 0, Outcome.STIFFNESS_UNMET, 0, 0));
-        assertEquals(P5.NOT_EVALUABLE, Rdr097Phase0Verdicts.p5(READ_AT_T, 0, READ_AT_T, Double.NaN, 0));
-        assertEquals(P5.NOT_EVALUABLE, Rdr097Phase0Verdicts.p5(READ_AT_T, Double.NaN, READ_AT_T, 1, 0));
+    void aRunThatDidNotEndAtTheFixedTimeLeavesP5WithoutAReadingUnlessTheControlAlreadySplits() {
+        assertEquals(P5.NOT_EVALUABLE, Rdr097Phase0Verdicts.p5(false, Double.NaN, true, 0, 0), "control diverged");
+        assertEquals(P5.NOT_EVALUABLE, Rdr097Phase0Verdicts.p5(false, .5, true, 0, 0), "a control that ended short has no reading to split on");
+        assertEquals(P5.NOT_EVALUABLE, Rdr097Phase0Verdicts.p5(true, 0, false, 0, 0), "perturbed run ended short or stiffness-unmet");
+        assertEquals(P5.NOT_EVALUABLE, Rdr097Phase0Verdicts.p5(true, 0, true, Double.NaN, 0));
+        assertEquals(P5.NOT_EVALUABLE, Rdr097Phase0Verdicts.p5(true, Double.NaN, true, 1, 0));
+        assertEquals(P5.NOT_EVALUABLE, Rdr097Phase0Verdicts.p5(true, 0, true, 0, Double.NaN), "a symmetric perturbed run with no rate is not stable");
     }
 }

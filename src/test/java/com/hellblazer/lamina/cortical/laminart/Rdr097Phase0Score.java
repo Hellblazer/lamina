@@ -7,6 +7,7 @@ import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
 import java.nio.file.Path;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * Scores what is on disk of RDR-097 Phase 0 and writes docs/laminart/rdr-097/scores/&lt;dir&gt;.txt for each step's
@@ -16,7 +17,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
  *   ./mvnw -q test -Dtest=Rdr097Phase0Score -Drdr097.score=true
  * </pre>
  * System properties: {@code rdr097.out} (the runs directory to read, default the ledger's) and {@code rdr097.scores} (where
- * to write, default docs/laminart/rdr-097/scores). A step with no records yet is written as "not run yet".
+ * to write, default docs/laminart/rdr-097/scores). A step with no records yet is written as "not run yet". With all six step-0 re-runs on disk it fails, after writing the files,
+ * if any baseline measure at either tier still reads UNKNOWN ({@link Rdr097Phase0Report#baselineGaps}).
  */
 class Rdr097Phase0Score {
 
@@ -27,5 +29,8 @@ class Rdr097Phase0Score {
         var files = Rdr097Phase0Report.write(Rdr097Phase0.out(), scores);
         for (Path f : files) System.out.println("wrote " + f);
         assertEquals(6, files.size());
+        // with all six step-0 re-runs on disk the printed baseline is decided at both tiers: an UNKNOWN left is a defect, not a partial run
+        var gaps = Rdr097Phase0Report.baselineGaps(Rdr097Phase0.out());
+        assertTrue(gaps.isEmpty(), "the printed baseline has gaps with all six step-0 re-runs on disk:\n" + String.join("\n", gaps));
     }
 }

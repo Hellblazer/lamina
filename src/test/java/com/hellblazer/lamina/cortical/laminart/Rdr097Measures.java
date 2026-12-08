@@ -20,7 +20,8 @@ import java.util.function.Function;
  * row 5 and of row 6 on their own, unrectified, in both areas. {@code z} arrays use the lattice layout
  * {@code z[k*n + r*cols + c]}, n = rows * cols, plane k = 1 horizontal.
  *
- * <p>NaN fails closed: a measure whose value is NaN is not met.
+ * <p>NaN: each bar here reads a NaN value as not met ({@link #evaluate}). {@link Rdr097Scorer} then reads a converged run whose reading is
+ * NaN (a field the record does not hold) as UNKNOWN, not as a failure, and a run that did not converge as NO before it looks at the value.
  */
 final class Rdr097Measures {
 

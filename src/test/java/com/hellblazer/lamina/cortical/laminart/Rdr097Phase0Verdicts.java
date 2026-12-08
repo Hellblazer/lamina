@@ -94,6 +94,14 @@ final class Rdr097Phase0Verdicts {
 
     // ---------------------------------------------------------------- step 4: P5
 
+    /**
+     * Whether a step-4 record was read at the fixed time: outcome READ_AT_T and its t within one step of {@code readT}. A
+     * record that ended short, or at another time, is not the declared run and has no reading of R2 at {@code readT}.
+     */
+    static boolean readAtFixedTime(Outcome outcome, double t, double dt, double readT) {
+        return outcome == Outcome.READ_AT_T && Math.abs(t - readT) < dt;
+    }
+
     enum P5 {
         /** The perturbed run's R2 >= 0.02: the symmetric state is unstable. */
         HOLDS,
@@ -103,16 +111,22 @@ final class Rdr097Phase0Verdicts {
         UNDECIDED_CONTROL_SPLITS,
         /** The perturbed run's R2 < 0.02 and it is still moving (largest rate above 1e-7). */
         UNDECIDED_MOVING,
-        /** A run ended other than at t = 40000 (diverged, stiffness unmet): no reading of R2 at t = 40000. The RDR gives no rule. */
+        /** A run that P5 needs ended other than at t = 40000 (diverged, stiffness unmet, short or stale): no reading of R2 there. The RDR gives no rule. */
         NOT_EVALUABLE
     }
 
-    /** P5 from the control and the perturbed run (both Fig 4, symmetrised W, to t = 40000): outcome, R2, and for the perturbed run its largest rate. */
-    static P5 p5(Outcome controlOutcome, double controlR2, Outcome perturbedOutcome, double perturbedR2, double perturbedMaxRate) {
-        if (controlOutcome != Outcome.READ_AT_T || perturbedOutcome != Outcome.READ_AT_T) return P5.NOT_EVALUABLE;
-        if (Double.isNaN(controlR2) || Double.isNaN(perturbedR2) || Double.isNaN(perturbedMaxRate)) return P5.NOT_EVALUABLE;
+    /**
+     * P5 from the control and the perturbed run (both Fig 4, symmetrised W, read at t = 40000, see {@link #readAtFixedTime}):
+     * whether each was read there, R2, and for the perturbed run its largest rate. The control is read first: if it was read and
+     * its R2 is at or above the bar, P5 is undecided whatever the perturbed run shows (a perturbed run that diverged or ended short
+     * included); a control that was not read has no R2 to split on.
+     */
+    static P5 p5(boolean controlRead, double controlR2, boolean perturbedRead, double perturbedR2, double perturbedMaxRate) {
+        if (!controlRead || Double.isNaN(controlR2)) return P5.NOT_EVALUABLE;
         if (controlR2 >= Rdr097Measures.ASYMMETRY_BAR) return P5.UNDECIDED_CONTROL_SPLITS;
+        if (!perturbedRead || Double.isNaN(perturbedR2)) return P5.NOT_EVALUABLE;
         if (perturbedR2 >= Rdr097Measures.ASYMMETRY_BAR) return P5.HOLDS;
+        if (Double.isNaN(perturbedMaxRate)) return P5.NOT_EVALUABLE;
         return perturbedMaxRate <= SETTLED ? P5.STABLE : P5.UNDECIDED_MOVING;
     }
 }

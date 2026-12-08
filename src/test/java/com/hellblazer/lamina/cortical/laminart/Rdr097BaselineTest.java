@@ -18,6 +18,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /** The importer on the committed RDR-096 records (docs/laminart/rdr-096): what it reads, and what the scorer then says. */
@@ -41,6 +42,18 @@ class Rdr097BaselineTest {
             for (double v : a) assertTrue(Double.isFinite(v));
         }
         assertTrue(Double.isFinite(r.zMaxV1()) && Double.isFinite(r.zMaxV2()));
+    }
+
+    @Test
+    void aRestRecordWithoutItsSavedStateIsAnErrorNotAnUnknownBaseline(@TempDir Path step0) throws java.io.IOException {
+        var stim = Rdr096Step0.stim("FIG4");
+        var run = Rdr096Step0.printedRun(Bin.CENTRE, stim, Rdr096Step0.DEFAULT_PAD);
+        Path record = run.record(step0);
+        java.nio.file.Files.createDirectories(record.getParent());
+        java.nio.file.Files.copy(run.record(Rdr096Step0.ROOT), record);
+        var e = assertThrows(IllegalStateException.class, () -> Rdr097Baseline.rest(step0, stim));
+        assertTrue(e.getMessage().contains("FIG4") && e.getMessage().contains("saved state"), e.getMessage());
+        assertNull(Rdr097Baseline.rest(step0.resolve("nowhere"), stim), "no record at all is still null: the importer reports what is not on disk");
     }
 
     @Test
