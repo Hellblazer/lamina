@@ -24,7 +24,8 @@ import java.util.Map;
  * stalled on the stiffness check, does not meet. S1, S2, R1 and R2 are scored per figure, Fig 4 with Fig 4's counting
  * starts (1 to 3) and Fig 5 with Fig 5's (1), and a setting meets the measure at a tier when it meets it on both
  * figures. A record that is not on disk leaves a verdict {@link Tri#UNKNOWN} unless the starts on disk already decide
- * it, so a partial run set is never read as a failure. A is the Fig 4 gain at the peak, both from rest; attention-off
+ * it, so a partial run set is never read as a failure; the same holds for a converged run whose reading is NaN (a field the
+ * record does not hold). A is the Fig 4 gain at the peak, both from rest; attention-off
  * records are read at peak 0, Fig 1 and Fig 3 records at 0.
  *
  * <p>Not here: t_L and t_S (the rate trace of ART-paqy.1).
@@ -108,6 +109,9 @@ final class Rdr097Scorer {
         for (var r : got.values()) if (!r.converged()) return new StartScore(Tri.NO, Double.NaN);
         if (missing) return new StartScore(Tri.UNKNOWN, Double.NaN);
         Eval e = Rdr097Measures.evaluate(c, stim -> got.get(stim).cells());
+        // a converged run whose reading is NaN has a field the record does not hold (an imported RDR-096 start record has V1's readout
+        // only): the start is not decided, and is not read as a failure
+        if (Double.isNaN(e.value())) return new StartScore(Tri.UNKNOWN, Double.NaN);
         return new StartScore(Tri.of(e.met()), e.value());
     }
 

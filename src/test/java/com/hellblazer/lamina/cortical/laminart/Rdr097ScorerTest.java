@@ -125,6 +125,25 @@ class Rdr097ScorerTest {
         assertEquals(1, s.measures().get(Measure.G4A).parts().size());
     }
 
+    @Test
+    void aConvergedRunWhoseReadingIsNaNIsUndecidedAndNotAFailure() {
+        // an imported RDR-096 start record holds V1's readout only: V2's is NaN
+        double[] nan = new double[51];
+        java.util.Arrays.fill(nan, Double.NaN);
+        var c = good4();
+        var noV2 = new Cells(c.v1(), nan, nan, nan, nan, nan);
+        var s = score(records(r -> r.stim().equals("FIG4") && r.start() == Start.START1 ? withCells(r, noV2) : r));
+        var part = s.measures().get(Measure.S2).parts().get(0);
+        assertEquals(U, part.starts().get(Start.START1).met());
+        assertEquals(Y, part.starts().get(Start.START2).met());
+        assertEquals(Y, part.robust(), "starts 2 and 3 are two counting starts that meet");
+        var s1 = s.measures().get(Measure.S1).parts().get(0);
+        assertEquals(Y, s1.starts().get(Start.START1).met(), "V1's reading is there");
+        // a run that did not converge is decided, NaN or not
+        var nc = score(records(r -> r.stim().equals("FIG4") && r.start() == Start.START1 ? withOutcome(withCells(r, noV2), Outcome.NOT_CONVERGED) : r));
+        assertEquals(N, nc.measures().get(Measure.S2).parts().get(0).starts().get(Start.START1).met());
+    }
+
     // ---------------------------------------------------------------- the tiers
 
     @Test

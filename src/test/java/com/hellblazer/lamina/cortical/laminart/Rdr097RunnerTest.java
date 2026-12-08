@@ -269,6 +269,30 @@ class Rdr097RunnerTest {
     }
 
     @Test
+    void aRunCanBeDrivenAtAFixedTimeAndWriteAnExtraFileBeforeItsRecord(@TempDir Path root) {
+        var setting = Setting.params("fixed", Params.PRINTED);
+        var seen = new java.util.ArrayList<String>();
+        Rdr097Runner.Extra extra = (result, dir, base) -> {
+            seen.add(dir.getFileName() + "/" + base + " " + result.outcome() + " recordOnDisk=" + Files.exists(Rdr097Record.record(root, "fixed", "FIG4", .02, Start.REST)));
+            try {
+                Files.writeString(dir.resolve(base + ".extra.txt"), "x");
+            } catch (java.io.IOException e) {
+                throw new java.io.UncheckedIOException(e);
+            }
+        };
+        var d = Rdr097Runner.runOne(setting, FIG4, Start.REST, Double.NaN, root, Spec.RDR096, (from, spec) -> LaminartRun.runAtT(from, spec, 2), extra);
+        assertEquals(Outcome.READ_AT_T, d.record().outcome());
+        assertEquals(2.0, d.record().t(), 1e-6);
+        assertEquals(List.of("fixed/FIG4.p0.02.rest READ_AT_T recordOnDisk=false"), seen, "the extra file comes before the record, which marks the run complete");
+        assertTrue(Files.exists(root.resolve("fixed").resolve("FIG4.p0.02.rest.extra.txt")));
+        assertTrue(Files.exists(Rdr097Record.record(root, "fixed", "FIG4", .02, Start.REST)));
+        assertEquals(Outcome.READ_AT_T, Rdr097Record.read(Rdr097Record.record(root, "fixed", "FIG4", .02, Start.REST)).outcome(), "the outcome reads back");
+        var again = Rdr097Runner.runOne(setting, FIG4, Start.REST, Double.NaN, root, Spec.RDR096, (from, spec) -> { throw new AssertionError("run again"); }, extra);
+        assertTrue(again.skipped());
+        assertEquals(1, seen.size(), "a skipped run writes nothing");
+    }
+
+    @Test
     void aSettingNeedsALabelThatIsAFileName() {
         assertThrows(IllegalArgumentException.class, () -> new Setting("a/b", (s, p) -> null));
         assertThrows(IllegalArgumentException.class, () -> new Setting("", (s, p) -> null));

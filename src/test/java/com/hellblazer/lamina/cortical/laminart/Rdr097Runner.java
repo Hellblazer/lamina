@@ -113,6 +113,32 @@ final class Rdr097Runner {
      * {@code root}, and a run whose record is there is read back and not run.
      */
     static Done runOne(Setting setting, Stim stim, Start start, double peak, Path root, Spec spec) {
+        return runOne(setting, stim, start, peak, root, spec, STANDARD, null);
+    }
+
+    /**
+     * How a run is driven: {@link LaminartRun#run(Supplier, Spec)} to convergence ({@link #STANDARD}), or a fixed-time
+     * {@link LaminartRun#runAtT}, or a run with a probe sampled along the way. The supplier builds the copy at its start
+     * and is called again at every stiffness restart.
+     */
+    @FunctionalInterface
+    interface Driver {
+        LaminartRun.Result run(Supplier<LaminartEquations> from, Spec spec);
+    }
+
+    static final Driver STANDARD = LaminartRun::run;
+
+    /**
+     * What a run writes beside its record, before the record (so the record still marks the run complete): called with
+     * the run's result, the directory the record goes in and the base name {@link Rdr097Record#base} of its files.
+     */
+    @FunctionalInterface
+    interface Extra {
+        void write(LaminartRun.Result result, Path dir, String base);
+    }
+
+    /** {@link #runOne(Setting, Stim, Start, double, Path, Spec)} with its own driver and an optional extra file. */
+    static Done runOne(Setting setting, Stim stim, Start start, double peak, Path root, Spec spec, Driver driver, Extra extra) {
         double p = effectivePeak(stim, peak);
         Path file = Rdr097Record.record(root, setting.label(), stim.name(), p, start);
         if (Files.exists(file)) {
@@ -139,11 +165,12 @@ final class Rdr097Runner {
                                                    + stim.name() + " (its lattice is " + eq.rows + " x " + eq.cols + "): " + e.getMessage(), e);
             }
         };
-        var r = LaminartRun.run(from, spec);
+        var r = driver.run(from, spec);
         var eq = r.eq();
         var cells = Rdr097Measures.cells(eq, stim.st());
         Rdr097Record.writeState(Rdr097Record.state(root, setting.label(), stim.name(), p, start),
                                 Rdr097Record.key(setting.label(), stim.name(), p, start), eq);
+        if (extra != null) extra.write(r, Rdr097Record.dir(root, setting.label()), Rdr097Record.base(stim.name(), p, start));
         var rec = new Rdr097Record(setting.label(), stim.name(), start, p, r.outcome(), r.t(), r.dt(), r.endT(), r.rerun(), r.halvings(),
                                    eq.maxLambdaDt.clone(), eq.maxDxDt, cells, Rdr097Measures.zMax(eq.v1.z),
                                    Rdr097Measures.zMax(eq.v2.z), mix == null ? 0 : mix.seed(), mix == null ? null : Rdr097Starts.sourcesText(mix),
@@ -157,13 +184,19 @@ final class Rdr097Runner {
      * whose record is on disk is skipped. The first failure stops the rest and is rethrown.
      */
     static List<Done> run(Setting setting, List<Stim> stims, List<Start> starts, double peak, Path root, Spec spec, int threads) {
+        return run(setting, stims, starts, peak, root, spec, threads, STANDARD, null);
+    }
+
+    /** As above with the runs driven by {@code driver} and each writing {@code extra} beside its record. */
+    static List<Done> run(Setting setting, List<Stim> stims, List<Start> starts, double peak, Path root, Spec spec, int threads,
+                          Driver driver, Extra extra) {
         var tasks = new ArrayList<Callable<Done>>();
         int total = stims.size() * starts.size();
         var count = new java.util.concurrent.atomic.AtomicInteger();
         for (Stim stim : stims) {
             for (Start start : starts) {
                 tasks.add(() -> {
-                    var d = runOne(setting, stim, start, peak, root, spec);
+                    var d = runOne(setting, stim, start, peak, root, spec, driver, extra);
                     System.out.println("[" + count.incrementAndGet() + "/" + total + "] " + setting.label() + "/" + stim.name() + "/" + start.id()
                                        + " " + d.record().outcome() + String.format(Locale.ROOT, " t %.1f halvings %d", d.record().t(), d.record().halvings())
                                        + (d.skipped() ? " (on disk)" : ""));
