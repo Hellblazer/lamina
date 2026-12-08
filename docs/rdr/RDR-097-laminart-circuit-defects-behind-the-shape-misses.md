@@ -333,3 +333,4 @@ pool, against RDR-096's 1,496-run Phase 1. No phase runs before the one ahead of
 ## Revision History
 
 - 2026-12-07: Draft, from RDR-096's close and the mapping audit (ART-7l1h.16).
+- 2026-12-08: Gate round 1 — BLOCKED (1 Critical, 7 Significant, 1 ship-blocker(s)); blob `1cd8e9367051`; critique `dyad_rdr/097-gate-critique-2026-12-08-r1`.
