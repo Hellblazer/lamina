@@ -153,7 +153,7 @@ The reading is in [phase1-reading.md](phase1-reading.md) (ART-paqy.9): the 2000 
 Each setting's runs (stimulus, start, outcome, t, stiffness restarts) and its measures at both tiers, with every start's value, are in `scores/<setting>.txt`; the records are in `runs/<setting>/`. Values below are from rest, attention on at peak 0.02, Fig 4 / Fig 5.
 
 - Step 1, V2 T+ scale 0.7, 0.8, 0.9, 1.0 (64 runs, 2026-12-08, lamina 503a2c9 on the lab host). All 64 converged, no stiffness restarts. No setting meets S1, S2, R1 or R2 at the rest tier on both figures, so none is an input of step 6 or step 8, and none meets any measure at the robust tier.
-  - T+ 0.7: S1 0.206 / 0.202, S2 0.299 / 0.282, R1 0.164 / 0.110, R2 0.271 / 0.152; G4(a) -0.018, G5(a) -0.068, G5(b) -0.030; A -0.001. Below the printed 0.625 runaway threshold's neighbourhood the line still runs away from rest.
+  - T+ 0.7: S1 0.206 / 0.202, S2 0.299 / 0.282, R1 0.164 / 0.110, R2 0.271 / 0.152; G4(a) -0.018, G5(a) -0.068, G5(b) -0.030; A -0.001. At 0.7 the circuit still runs away from rest on both figures.
   - T+ 0.8: S1 0.0235 / 0.0125, S2 0.070 / 0.046, R1 0.091 / 0.099, R2 0.098 / 0.171; G4(a) -0.024, G5(a) 0.073 (met at the rest tier), G5(b) 0.014; A -0.025.
   - T+ 0.9: S1 0.0238 / 0.0125, S2 0.064 / 0.042, R1 0.103 / 0.114, R2 0.118 / 0.173; G4(a) -0.005, G5(a) 0.084 (met at the rest tier), G5(b) 0.007; A -0.003.
   - T+ 1.0: S1 0.0242 / 0.0126, S2 0.057 / 0.037, R1 0.121 / 0.119, R2 0.193 / 0.192; G4(a) -0.003, G5(a) 0.088 (met at the rest tier), G5(b) 0.002; A -0.003. Fig 4 S1 0.0242 and Fig 5 S1 0.0126 reproduce the RDR-096 record (0.024, 0.013), the configuration check for this step.
