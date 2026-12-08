@@ -101,34 +101,47 @@ public final class LaminartEquations {
      * <li>{@code hV1Scale}: one factor on every tap of V1's layer 2/3 H kernels; 1 leaves the taps as printed. The same
      * taps drive V1's interneurons (eq 21), as {@code hV2Scale}'s do for V2, so the factor scales that drive too. V2's H
      * kernels are not affected.
+     * <li>{@code wMinusScale} (RDR-098): one factor on every tap of the W- kernels (eq 19), all four r-k pairs, in V1 and
+     * V2; 1 leaves the taps as printed. It multiplies the kernel after the {@code symmetrisedW} mean is built. The W+
+     * kernels (eq 18), H, T+ and the kernel draw are not affected.
      * </ul>
      *
-     * {@link #toString()} names {@code tPlusV1Scale} and {@code hV1Scale} only when one of them is not 1, so that with
-     * both at 1 the text is the three-switch text of the committed RDR-097 run records, which {@code Rdr097Runner} compares
-     * as the run's circuit fingerprint.
+     * {@link #toString()} names {@code tPlusV1Scale} and {@code hV1Scale} only when one of them is not 1, and
+     * {@code wMinusScale} only when it is not 1, so that with all three at 1 the text is the three-switch text of the
+     * committed RDR-097 run records, which {@code Rdr097Runner} compares as the run's circuit fingerprint.
      */
-    public record Options(double hV2Scale, boolean reflect, boolean symmetrisedW, double tPlusV1Scale, double hV1Scale) {
-        public static final Options OFF = new Options(1, false, false, 1, 1);
+    public record Options(double hV2Scale, boolean reflect, boolean symmetrisedW, double tPlusV1Scale, double hV1Scale,
+                          double wMinusScale) {
+        public static final Options OFF = new Options(1, false, false, 1, 1, 1);
 
         public Options {
             if (!Double.isFinite(hV2Scale) || hV2Scale < 0) throw new IllegalArgumentException("H_V2 scale must be finite and not negative: " + hV2Scale);
             if (!Double.isFinite(tPlusV1Scale) || tPlusV1Scale < 0) throw new IllegalArgumentException("V1 T+ scale must be finite and not negative: " + tPlusV1Scale);
             if (!Double.isFinite(hV1Scale) || hV1Scale < 0) throw new IllegalArgumentException("H_V1 scale must be finite and not negative: " + hV1Scale);
+            if (!Double.isFinite(wMinusScale) || wMinusScale < 0) throw new IllegalArgumentException("W- scale must be finite and not negative: " + wMinusScale);
         }
 
-        /** The three older switches, the V1 T+ scale and the H_V1 scale at 1. */
-        public Options(double hV2Scale, boolean reflect, boolean symmetrisedW) { this(hV2Scale, reflect, symmetrisedW, 1, 1); }
+        /** The three older switches, the V1 T+ scale, the H_V1 scale and the W- scale at 1. */
+        public Options(double hV2Scale, boolean reflect, boolean symmetrisedW) { this(hV2Scale, reflect, symmetrisedW, 1, 1, 1); }
 
-        public Options withHV2Scale(double v) { return new Options(v, reflect, symmetrisedW, tPlusV1Scale, hV1Scale); }
-        public Options withReflect(boolean v) { return new Options(hV2Scale, v, symmetrisedW, tPlusV1Scale, hV1Scale); }
-        public Options withSymmetrisedW(boolean v) { return new Options(hV2Scale, reflect, v, tPlusV1Scale, hV1Scale); }
-        public Options withTPlusV1Scale(double v) { return new Options(hV2Scale, reflect, symmetrisedW, v, hV1Scale); }
-        public Options withHV1Scale(double v) { return new Options(hV2Scale, reflect, symmetrisedW, tPlusV1Scale, v); }
+        /** The five RDR-097 switches, the W- scale at 1. */
+        public Options(double hV2Scale, boolean reflect, boolean symmetrisedW, double tPlusV1Scale, double hV1Scale) {
+            this(hV2Scale, reflect, symmetrisedW, tPlusV1Scale, hV1Scale, 1);
+        }
+
+        public Options withHV2Scale(double v) { return new Options(v, reflect, symmetrisedW, tPlusV1Scale, hV1Scale, wMinusScale); }
+        public Options withReflect(boolean v) { return new Options(hV2Scale, v, symmetrisedW, tPlusV1Scale, hV1Scale, wMinusScale); }
+        public Options withSymmetrisedW(boolean v) { return new Options(hV2Scale, reflect, v, tPlusV1Scale, hV1Scale, wMinusScale); }
+        public Options withTPlusV1Scale(double v) { return new Options(hV2Scale, reflect, symmetrisedW, v, hV1Scale, wMinusScale); }
+        public Options withHV1Scale(double v) { return new Options(hV2Scale, reflect, symmetrisedW, tPlusV1Scale, v, wMinusScale); }
+        public Options withWMinusScale(double v) { return new Options(hV2Scale, reflect, symmetrisedW, tPlusV1Scale, hV1Scale, v); }
 
         @Override
         public String toString() {
             String base = "Options[hV2Scale=" + hV2Scale + ", reflect=" + reflect + ", symmetrisedW=" + symmetrisedW;
-            return tPlusV1Scale == 1 && hV1Scale == 1 ? base + "]" : base + ", tPlusV1Scale=" + tPlusV1Scale + ", hV1Scale=" + hV1Scale + "]";
+            if (tPlusV1Scale != 1 || hV1Scale != 1) base += ", tPlusV1Scale=" + tPlusV1Scale + ", hV1Scale=" + hV1Scale;
+            if (wMinusScale != 1) base += ", wMinusScale=" + wMinusScale;
+            return base + "]";
         }
     }
 
@@ -175,8 +188,8 @@ public final class LaminartEquations {
             m = new double[nk]; z = new double[nk]; s = new double[nk]; x = new double[nk]; y = new double[nk];
             c = new double[nk]; mN = new double[nk]; zN = new double[nk]; sN = new double[nk];
             wMinusM = new double[nk]; wPlusM = new double[nk]; hF = new double[nk]; tpS = new double[nk]; tmS = new double[nk];
-            wPlus = wSet("w-plus", bin);
-            wMinus = wSet("w-minus", bin);
+            wPlus = wSet("w-plus", bin, 1);
+            wMinus = wSet("w-minus", bin, options.wMinusScale());
             double hScale = isV1 ? options.hV1Scale() : options.hV2Scale();
             h = new Tap[][] {taps(kernel(isV1 ? "h-v1-r1-k1" : "h-v2-r1-k1", bin), hScale),
                              taps(kernel(isV1 ? "h-v1-r2-k2" : "h-v2-r2-k2", bin), hScale)};
@@ -185,15 +198,16 @@ public final class LaminartEquations {
             for (int r = 0; r < K; r++) for (int k = 0; k < K; k++) tPlus[r][k] = sc * T_PLUS[r][k];
         }
 
-        private Tap[][][] wSet(String base, Bin bin) {
+        /** @param scale one factor on every tap, applied after the symmetrised mean is built; 1 leaves the taps as they are */
+        private Tap[][][] wSet(String base, Bin bin, double scale) {
             // the symmetrised mean commutes with the quarter turn that makes the other plane's kernel, so the two
             // printed kernels are symmetrised and the rest follow
             Kernel r1k1 = wKernel(base + "-r1-k1", bin), r2k1 = wKernel(base + "-r2-k1", bin);
             var out = new Tap[K][K][];
-            out[0][0] = taps(r1k1);
-            out[1][0] = taps(r2k1);
-            out[1][1] = taps(r1k1.rot90());
-            out[0][1] = taps(r2k1.rot90());
+            out[0][0] = taps(r1k1, scale);
+            out[1][0] = taps(r2k1, scale);
+            out[1][1] = taps(r1k1.rot90(), scale);
+            out[0][1] = taps(r2k1.rot90(), scale);
             return out;
         }
     }
@@ -331,8 +345,6 @@ public final class LaminartEquations {
         }
         return out.toArray(Tap[]::new);
     }
-
-    private Tap[] taps(Kernel k) { return taps(k, 1); }
 
     /** The taps of a kernel with every weight times {@code scale}; scale 1 is the weights as they are. */
     private Tap[] taps(Kernel k, double scale) {

@@ -214,17 +214,8 @@ class LaminartAuditEquationsTest {
 
     // ---------------------------------------------------------------- slow: single runs with one reading changed
 
-    /** Every tap of W- times {@code scale}, both areas (eq 19's kernel; the colour bar reads 0 to 4). */
-    static Consumer<LaminartEquations> wMinusScale(double scale) {
-        return eq -> {
-            for (var a : new Area[] {eq.v1, eq.v2}) for (int r = 0; r < K; r++) for (int k = 0; k < K; k++) {
-                var t = a.wMinus[r][k];
-                var nt = new Tap[t.length];
-                for (int i = 0; i < t.length; i++) nt[i] = new Tap(t[i].da(), t[i].db(), t[i].w() * scale);
-                a.wMinus[r][k] = nt;
-            }
-        };
-    }
+    /** Every tap of W- times {@code scale}, both areas (eq 19's kernel; the colour bar reads 0 to 4): RDR-098's switch. */
+    static Options wMinusScale(double scale) { return Options.OFF.withWMinusScale(scale); }
 
     /** The centre tap of every H kernel removed, both areas (eq 20 and 21 then sum over other pyramids only). */
     static Consumer<LaminartEquations> noHCentre() {
@@ -237,11 +228,11 @@ class LaminartAuditEquationsTest {
         };
     }
 
-    record Case(String name, Params params, double peak, Consumer<LaminartEquations> change) {}
+    record Case(String name, Params params, double peak, Options options, Consumer<LaminartEquations> change) {}
 
     static String runCase(Case c) {
         java.util.function.Supplier<LaminartEquations> build = () -> {
-            var eq = LaminartStimuli.FIG4.build(Bin.CENTRE, false, c.params(), LaminartStimuli.FIG1_PAD, c.peak(), 0, Options.OFF);
+            var eq = LaminartStimuli.FIG4.build(Bin.CENTRE, false, c.params(), LaminartStimuli.FIG1_PAD, c.peak(), 0, c.options());
             c.change().accept(eq);
             return eq;
         };
@@ -281,9 +272,9 @@ class LaminartAuditEquationsTest {
             String v = p.v21() == 0 ? "V21=0" : "V21=1";
             for (double pk : new double[] {peak, 0}) {
                 String at = pk == 0 ? "att off" : "att on";
-                cases.add(new Case(v + " printed " + at, p, pk, none));
-                cases.add(new Case(v + " W-x0.2 " + at, p, pk, wMinusScale(.2)));
-                cases.add(new Case(v + " no H centre " + at, p, pk, noHCentre()));
+                cases.add(new Case(v + " printed " + at, p, pk, Options.OFF, none));
+                cases.add(new Case(v + " W-x0.2 " + at, p, pk, wMinusScale(.2), none));
+                cases.add(new Case(v + " no H centre " + at, p, pk, Options.OFF, noHCentre()));
             }
         }
         int threads = Integer.getInteger("audit.threads", Math.min(cases.size(), Runtime.getRuntime().availableProcessors()));

@@ -67,6 +67,31 @@ final class LaminartReadout {
         eq.addToV2Z(PERTURB_PLANE, PERTURB_ROW, fig45Col(PERTURB_CELL0, pad), fig45Col(PERTURB_CELL1, pad), PERTURB_DELTA);
     }
 
+    /** RDR-098's N: readout cells 44 to 46, 1-indexed, just past the right end of the Fig 4 line (cells 6 to 43). */
+    static final int N_CELL0 = 44, N_CELL1 = 46, N_CELLS = N_CELL1 - N_CELL0 + 1;
+    static final int N_HORIZONTAL_PLANE = 1, N_VERTICAL_PLANE = 0; // the plane indices read() uses: 1 for the horizontal line
+
+    /** N: the signed row-mean z at cells 44 to 46; {@code horizontal[i]} and {@code vertical[i]} are cell {@code 44 + i}. */
+    record N(double[] horizontal, double[] vertical) {}
+
+    /**
+     * RDR-098's N, a diagnostic readout: V1 layer 2/3 z at cells 44, 45 and 46, each the mean of grid rows 5 and 6, on
+     * the horizontal plane (plane 1) and the vertical plane (plane 0). Unlike {@link #read} it is NOT rectified: negative z
+     * stays negative, so it can be set beside the paper's negative values in Fig 4c. Valid on a Fig 4 or Fig 5 lattice at
+     * any pad ({@link #fig45Pad} throws for another width); cells are numbered as {@link #read} numbers them.
+     */
+    static N signedN(int rows, int cols, ZAt z) {
+        int pad = fig45Pad(cols);
+        if (rows <= FIG45_ROW + 1) throw new IllegalArgumentException("not a Fig 4 or 5 lattice height: " + rows);
+        double[] h = new double[N_CELLS], v = new double[N_CELLS];
+        for (int i = 0; i < N_CELLS; i++) {
+            int c = fig45Col(N_CELL0 + i, pad);
+            h[i] = (z.at(FIG45_ROW, c, N_HORIZONTAL_PLANE) + z.at(FIG45_ROW + 1, c, N_HORIZONTAL_PLANE)) / 2;
+            v[i] = (z.at(FIG45_ROW, c, N_VERTICAL_PLANE) + z.at(FIG45_ROW + 1, c, N_VERTICAL_PLANE)) / 2;
+        }
+        return new N(h, v);
+    }
+
     static double plus(double z) { return Math.max(z, 0); }
 
     static double[] read(LaminartStimuli st, int rows, int cols, ZAt z) {

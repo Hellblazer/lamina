@@ -140,6 +140,96 @@ class LaminartReadoutTest {
         }
     }
 
+    // --- RDR-098 N: signed z at cells 44-46, both planes, mean of rows 5 and 6 ---
+
+    @Test
+    void nIsTheSignedRowMeanAtCells44To46InPlane1ForHorizontalAndPlane0ForVertical() {
+        var n = LaminartReadout.signedN(12, 51, LaminartReadoutTest::code);
+        assertEquals(3, n.horizontal().length);
+        assertEquals(3, n.vertical().length);
+        int negated = 0;
+        for (int i = 0; i < 3; i++) {
+            int c = 43 + i; // cells 44-46 on the unpadded lattice
+            assertEquals((code(5, c, 1) + code(6, c, 1)) / 2, n.horizontal()[i], 1e-12, "horizontal cell " + (44 + i));
+            assertEquals((code(5, c, 0) + code(6, c, 0)) / 2, n.vertical()[i], 1e-12, "vertical cell " + (44 + i));
+            for (int r = 5; r <= 6; r++) for (int k = 0; k <= 1; k++) if (code(r, c, k) < 0) negated++;
+        }
+        assertTrue(negated >= 4, "negative inputs exercised on both planes and rows: " + negated);
+        // by hand: z(5,43,1) = 1093 (+), z(6,43,1) = 1103 (+) -> 1098
+        assertEquals(1098, n.horizontal()[0], 1e-12);
+        // by hand: z(5,44,1) = 1094 (+), z(6,44,1) = 1104 with (6+44+1)%3 == 0 -> -1104; mean -5, kept negative
+        assertEquals(-5, n.horizontal()[1], 1e-12);
+        // by hand, plane 0: z(5,43,0) = 93 with (5+43)%3 == 0 -> -93; z(6,43,0) = 103 (+); mean 5
+        assertEquals(5, n.vertical()[0], 1e-12);
+        // by hand, plane 0: z(5,44,0) = 94 (+), z(6,44,0) = 104 (+) -> 99; z(5,45,0) = 95, z(6,45,0) = 105 with
+        // (6+45)%3 == 0 -> -105; cell 46 vertical = (95 - 105) / 2 = -5
+        assertEquals(99, n.vertical()[1], 1e-12);
+        assertEquals(-5, n.vertical()[2], 1e-12);
+        assertTrue(n.horizontal()[1] < 0 && n.vertical()[2] < 0, "negative values are not rectified");
+    }
+
+    @Test
+    void nSelectsThePlanesByTheirOwnValues() {
+        var n = LaminartReadout.signedN(12, 51, (r, c, k) -> k == 1 ? 7 : -3);
+        for (int i = 0; i < 3; i++) {
+            assertEquals(7, n.horizontal()[i], 1e-12);
+            assertEquals(-3, n.vertical()[i], 1e-12);
+        }
+    }
+
+    @Test
+    void nAveragesExactlyRows5And6() {
+        var n = LaminartReadout.signedN(12, 51, (r, c, k) -> r == 5 ? 2 : r == 6 ? -8 : 1000);
+        for (int i = 0; i < 3; i++) {
+            assertEquals(-3, n.horizontal()[i], 1e-12);
+            assertEquals(-3, n.vertical()[i], 1e-12);
+        }
+    }
+
+    @Test
+    void nOnAPaddedLatticeReadsCells44To46AtShiftedColumns() {
+        int pad = 12, cols = 51 + 2 * pad;
+        var padded = LaminartReadout.signedN(12, cols, (r, c, k) -> code(r, c - pad, k));
+        var plain = LaminartReadout.signedN(12, 51, LaminartReadoutTest::code);
+        assertEquals(75, cols);
+        for (int i = 0; i < 3; i++) {
+            assertEquals(plain.horizontal()[i], padded.horizontal()[i], 1e-12);
+            assertEquals(plain.vertical()[i], padded.vertical()[i], 1e-12);
+        }
+        // cell 44 sits at column 55 on the padded lattice
+        var raw = LaminartReadout.signedN(12, cols, (r, c, k) -> c == 55 && r == 5 && k == 1 ? 10 : 0);
+        assertEquals(5, raw.horizontal()[0], 1e-12);
+        assertEquals(0, raw.horizontal()[1], 1e-12);
+        assertEquals(0, raw.horizontal()[2], 1e-12);
+    }
+
+    @Test
+    void nOnTheRealFig4AndFig5LatticesAndNotOnOthers() {
+        for (var st : new LaminartStimuli[] {LaminartStimuli.FIG4, LaminartStimuli.FIG5}) {
+            var in = st.input();
+            var n = LaminartReadout.signedN(in.rows(), in.cols(), LaminartReadoutTest::code);
+            assertEquals(3, n.horizontal().length, st.toString());
+        }
+        var fig1 = LaminartStimuli.FIG1_LOW_FLANKERS.input();
+        org.junit.jupiter.api.Assertions.assertThrows(IllegalArgumentException.class,
+                () -> LaminartReadout.signedN(fig1.rows(), fig1.cols(), LaminartReadoutTest::code));
+        org.junit.jupiter.api.Assertions.assertThrows(IllegalArgumentException.class,
+                () -> LaminartReadout.signedN(12, 50, LaminartReadoutTest::code));
+        org.junit.jupiter.api.Assertions.assertThrows(IllegalArgumentException.class,
+                () -> LaminartReadout.signedN(12, 52, LaminartReadoutTest::code));
+        org.junit.jupiter.api.Assertions.assertThrows(IllegalArgumentException.class,
+                () -> LaminartReadout.signedN(6, 51, LaminartReadoutTest::code));
+    }
+
+    @Test
+    void readIsUnchangedByNOnTheSameField() {
+        var in = LaminartStimuli.FIG4.input();
+        double[] v = LaminartReadout.read(LaminartStimuli.FIG4, in.rows(), in.cols(), LaminartReadoutTest::code);
+        // cell 45 = col 44: plane 1 rows 5, 6 are 1094 and -1104 -> rectified mean 547, while N keeps -5
+        assertEquals(547, v[44], 1e-12);
+        assertEquals(-5, LaminartReadout.signedN(in.rows(), in.cols(), LaminartReadoutTest::code).horizontal()[1], 1e-12);
+    }
+
     // --- Fig 1 at another pad (RDR-096 A6): the readout follows the pad ---
 
     /** z = a function of the raster coordinates, so a pad-p lattice and the pad-4 lattice hold the same field on the raster. */
