@@ -72,6 +72,12 @@ explanations compete: the symmetric state is unstable and either row can win; th
 they differ from their mirror images by one grey level in 64 on some cells while the H kernels are exactly symmetric
 (`dyad_rdr/097-research-4`); or the copy has an asymmetric operation of its own (rounding order in its convolutions).
 
+![The three gaps in the printed model's from-rest end states, against the paper's curves](figures/rdr-097-profiles.svg)
+
+The figure plots the three gaps from committed records (`docs/laminart/rdr-097/render_rdr097_figures.py`): Fig 4's
+port profile stays high past the line's end where the paper's falls below 0, Fig 5's repeats the same bump at every
+dash where the paper's falls in steps, and on Fig 4 row 6 carries most of the activity in both areas.
+
 ## Relationship to Prior RDRs
 
 RDR-095 built the port and its double-precision reference copy, and diagnosed the V2 runaway behind Gap 1 after its
@@ -101,6 +107,11 @@ not beyond one: horizontal excitation and interneuron inhibition cancel for one-
 V1's scaled by 0.625 (p. 26). On Fig 1, RDR-095's post-hoc variants (whose exact settings the ledger says were not
 all recorded) stopped the runaway at a T+ scale of 0.8 and above, and at H_V2 scaled by 0.8 (not at 0.9): in V2 the
 balance tips to excitation and completion runs to the grid's edge.
+
+![The printed circuit, the runaway path, and the term each hypothesis changes](figures/rdr-097-circuit.svg)
+
+In the reference copy the feedback reaches V1 at layer 6: eq 15 adds V21 times V2's layer 6 output, which eq 18
+carries into V1's layer 4 and from there into layer 2/3.
 
 The model has several stable end states per stimulus (3 to 5 among the RDR-096 probe's starts). A "start" is the
 state a run begins from: rest (all zero), or one of four probe starts per stimulus, regenerated from recorded seeds
@@ -223,6 +234,8 @@ Measures. "Readout" is the port's layer 2/3 readout for Figs 4 and 5 (horizontal
 - G1 to G3 (Figs 1b, 1c and 3e, RDR-096 ledger): the guard. A setting preserves the guard when every one that the printed
   model meets at the same tier (below) is still met.
 
+![Where each measure is read on the Fig 4 and Fig 5 grids](figures/rdr-097-measures.svg)
+
 Start rule, two tiers. Every Phase 2 and Phase 3 run, except the modulation check's, is made from rest and from probe
 starts 1, 2 and 3 of the same stimulus (start 0, the T+ 1.0 end state, is not used: it starts the run at the end state of one of the screened levers). Attention on and attention off are separate stimuli with
 their own starts. A start whose variant weight is 0.5 or more is mostly that state too, so it is run and reported but
@@ -303,6 +316,8 @@ A run that does not converge by t = 40000 is reported with its outcome and count
 step 4's fixed-time runs are exempt; their own rule is in that step.
 
 ## Implementation Plan
+
+![The phases, their run counts, branches and the ordered outcomes](figures/rdr-097-plan.svg)
 
 ### Prerequisites
 

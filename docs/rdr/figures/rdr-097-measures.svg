@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="900" height="600" font-family="Helvetica, Arial, sans-serif" font-size="12">
+  <defs>
+    <pattern id="grid" width="14" height="14" patternUnits="userSpaceOnUse">
+      <path d="M14,0 L0,0 0,14" fill="none" stroke="#d8d8d8" stroke-width="0.8"/>
+    </pattern>
+    <radialGradient id="att">
+      <stop offset="0" stop-color="#f9a825" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#f9a825" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="900" height="600" fill="#fff"/>
+  <text x="20" y="26" font-size="15" font-weight="bold">Where each measure is read (Fig 4 grid: 12 rows × 51 cells)</text>
+  <text x="20" y="44" fill="#555">Rows are numbered from 0; cells from 1. Readout = horizontal orientation plane, mean of rows 5 and 6, cells 1 to 51.</text>
+
+  <!-- grid origin x0=86, y0=80, cell 14px; cell i occupies x0+(i-1)*14 -->
+  <rect x="86" y="80" width="714" height="168" fill="url(#grid)" stroke="#999"/>
+  <!-- row labels -->
+  <g font-size="10" fill="#777" text-anchor="end">
+    <text x="80" y="91">0</text><text x="80" y="161">5</text><text x="80" y="175">6</text><text x="80" y="245">11</text>
+  </g>
+  <text x="40" y="170" font-size="11" fill="#555" text-anchor="middle">row</text>
+  <!-- Fig 4 line: cells 6-43 on rows 5 and 6 -->
+  <rect x="156" y="150" width="532" height="28" fill="#424242"/>
+  <!-- attention bump centred at (5.5, 5.5), i.e. column 5.5 -> x = 86 + 6*14 = 170, y = 80 + 6*14 = 164 -->
+  <circle cx="170" cy="164" r="44" fill="url(#att)"/>
+  <circle cx="170" cy="164" r="21" fill="none" stroke="#f57f17" stroke-dasharray="3 2"/>
+  <text x="120" y="70" fill="#e65100">attention: peak 0.02, sd 1.5 cells, at the line's left end (P6)</text>
+  <!-- S window cells 47-51 -->
+  <rect x="730" y="80" width="70" height="168" fill="#d32f2f" fill-opacity="0.13" stroke="#d32f2f"/>
+
+  <!-- cell axis -->
+  <g font-size="10" fill="#555" text-anchor="middle">
+    <text x="93" y="262">1</text><text x="163" y="262">6</text><text x="331" y="262">18</text>
+    <text x="513" y="262">31</text><text x="681" y="262">43</text><text x="737" y="262">47</text><text x="793" y="262">51</text>
+  </g>
+  <text x="443" y="276" font-size="11" fill="#555" text-anchor="middle">cell</text>
+
+  <!-- R: row split arrow -->
+  <line x1="600" y1="140" x2="600" y2="188" stroke="#2e7d32" stroke-width="2"/>
+  <text x="606" y="134" fill="#2e7d32" font-weight="bold">R</text>
+
+  <!-- legend / definitions -->
+  <g>
+    <rect x="86" y="296" width="12" height="12" fill="#d32f2f" fill-opacity="0.3" stroke="#d32f2f"/>
+    <text x="106" y="306"><tspan font-weight="bold">S1, S2 (spread):</tspan> mean readout over cells 47-51, attention on; S1 on V1, S2 on V2. Met when &lt; 0.02.</text>
+    <text x="106" y="322" fill="#555">Read past the unattended (right) end: the paper itself is active left of the line (Fig 5c cells 1-5 read 0.17 to 0.51).</text>
+
+    <rect x="86" y="338" width="12" height="12" fill="#2e7d32" fill-opacity="0.4"/>
+    <text x="106" y="348"><tspan font-weight="bold">R1, R2 (asymmetry):</tspan> largest |row 5 − row 6| of horizontal z over the line's cells. Met when &lt; 0.02.</text>
+    <text x="106" y="364" fill="#555">The printed port: V2 row 6 is 0.41 to 0.48 on cells 11-43 against row 5 at 0.05 to 0.19.</text>
+
+    <rect x="86" y="380" width="12" height="12" fill="#1565c0" fill-opacity="0.4"/>
+    <text x="106" y="390"><tspan font-weight="bold">G4(a), G5(a), G5(b) (attention):</tspan> the paper's own criteria; G4(a) = mean over cells 6-18 minus mean over 31-43.</text>
+    <text x="106" y="406" fill="#555">Met at half the paper's value: G4(a) ≥ 0.057 (paper +0.115, port −0.015), G5(a) ≥ 0.072, G5(b) ≥ 0.077.</text>
+    <text x="106" y="422" fill="#555">A (diagnosis only) = G4(a) with attention on minus off. G1 to G3 (Figs 1b, 1c, 3e) are the guard.</text>
+  </g>
+  <!-- G4(a) brackets under the axis -->
+  <path d="M156,284 L156,290 L338,290 L338,284" fill="none" stroke="#1565c0" stroke-width="1.5"/>
+  <path d="M520,284 L520,290 L688,290 L688,284" fill="none" stroke="#1565c0" stroke-width="1.5"/>
+  <text x="247" y="286" fill="#1565c0" font-size="10" text-anchor="middle">6-18</text>
+  <text x="604" y="286" fill="#1565c0" font-size="10" text-anchor="middle">31-43</text>
+
+  <!-- Fig 5 strip -->
+  <text x="20" y="462" font-weight="bold">Fig 5 (dashed line), rows 5 and 6:</text>
+  <rect x="86" y="472" width="714" height="28" fill="url(#grid)" stroke="#999"/>
+  <g fill="#424242">
+    <rect x="156" y="472" width="56" height="28"/><rect x="268" y="472" width="56" height="28"/>
+    <rect x="380" y="472" width="56" height="28"/><rect x="492" y="472" width="56" height="28"/>
+    <rect x="604" y="472" width="56" height="28"/>
+  </g>
+  <rect x="730" y="472" width="70" height="28" fill="#d32f2f" fill-opacity="0.13" stroke="#d32f2f"/>
+  <g font-size="10" fill="#555" text-anchor="middle">
+    <text x="184" y="514">6-9</text><text x="296" y="514">14-17</text><text x="408" y="514">22-25</text>
+    <text x="520" y="514">30-33</text><text x="632" y="514">38-41</text><text x="765" y="514">47-51</text>
+  </g>
+  <text x="20" y="540" fill="#555">R1, R2 on Fig 5 read the dash cells only. Fig 5c in the paper falls in steps from about 0.57 to about 0 by cell 48;</text>
+  <text x="20" y="556" fill="#555">the port repeats the same bump at every dash. Every threshold here was fixed in the RDR before any Phase 0 run.</text>
+  <text x="20" y="584" fill="#777" font-size="11">Sources: stimuli/fig4b.txt and fig5b.txt; RDR-097 Measures; dyad_rdr/097-research-4, -5.</text>
+</svg>

@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" width="900" height="620" font-family="Helvetica, Arial, sans-serif" font-size="12">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#444"/>
+    </marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c62828"/>
+    </marker>
+  </defs>
+  <rect width="900" height="620" fill="#fff"/>
+  <text x="20" y="26" font-size="15" font-weight="bold">Gap 1: where the runaway runs, and what each hypothesis changes</text>
+  <text x="20" y="44" fill="#555">Printed LAMINART circuit (R&amp;G 2001), one orientation plane. Red: the path by which V2's completion lifts V1's background.</text>
+  <text x="20" y="60" fill="#555">P0 to P7 are the RDR's hypotheses; each names the term it changes.</text>
+
+  <!-- area headings -->
+  <text x="185" y="82" text-anchor="middle" font-weight="bold" font-size="15">V1</text>
+  <text x="635" y="82" text-anchor="middle" font-weight="bold" font-size="15">V2</text>
+
+  <!-- V2 horizontal completion note -->
+  <text x="530" y="100" fill="#c62828" font-weight="bold">completion runs along the row to the grid edge</text>
+  <text x="530" y="115" fill="#333">H_V2 excitation (P2: scale 0.9, 0.8, 0.7) against</text>
+  <text x="530" y="130" fill="#333">T⁺ inhibition (P1: V2's scale 0.625 → 0.7 to 1.0)</text>
+
+  <!-- V1 boxes -->
+  <rect x="80" y="140" width="210" height="56" rx="6" fill="#e8f0fb" stroke="#1f5fa8" stroke-width="2.5"/>
+  <text x="185" y="164" text-anchor="middle" font-weight="bold">layer 2/3 (z, s) eq 20</text>
+  <text x="185" y="182" text-anchor="middle" fill="#555">readout 0.22 at cell 51 (paper ~0)</text>
+  <rect x="80" y="270" width="210" height="56" rx="6" fill="#f4f4f4" stroke="#c62828" stroke-width="2"/>
+  <text x="185" y="294" text-anchor="middle" font-weight="bold">layer 4 (y) eq 18</text>
+  <text x="185" y="312" text-anchor="middle" fill="#555">W kernels (P5: symmetrise)</text>
+  <rect x="80" y="400" width="210" height="56" rx="6" fill="#f4f4f4" stroke="#c62828" stroke-width="2"/>
+  <text x="185" y="424" text-anchor="middle" font-weight="bold">layer 6 (x) eq 15</text>
+  <text x="185" y="442" text-anchor="middle" fill="#555">αc + φF(z) + V21·x_V2 + att</text>
+
+  <!-- V2 boxes -->
+  <rect x="530" y="140" width="210" height="56" rx="6" fill="#fdecea" stroke="#c62828" stroke-width="2.5"/>
+  <text x="635" y="164" text-anchor="middle" font-weight="bold">layer 2/3 (z, s) eq 20</text>
+  <text x="635" y="182" text-anchor="middle" fill="#555">row 6: 0.34 to 0.51 along the row</text>
+  <rect x="530" y="270" width="210" height="56" rx="6" fill="#f4f4f4" stroke="#444" stroke-width="1.5"/>
+  <text x="635" y="294" text-anchor="middle" font-weight="bold">layer 4 (y) eq 23</text>
+  <text x="635" y="312" text-anchor="middle" fill="#555">V12⁴F(z_V1) + η⁺x − W</text>
+  <rect x="530" y="400" width="210" height="56" rx="6" fill="#f4f4f4" stroke="#c62828" stroke-width="2"/>
+  <text x="635" y="424" text-anchor="middle" font-weight="bold">layer 6 (x) eq 22</text>
+  <text x="635" y="442" text-anchor="middle" fill="#555">V12⁶F(z_V1) + φF(z_V2) + att</text>
+
+  <!-- input -->
+  <rect x="80" y="530" width="210" height="44" rx="6" fill="#fff" stroke="#888" stroke-dasharray="4 3"/>
+  <text x="185" y="549" text-anchor="middle">retina, LGN, simple cells</text>
+  <text x="185" y="565" text-anchor="middle" fill="#555">eqs 1-9, output c</text>
+  <line x1="185" y1="530" x2="185" y2="458" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="192" y="500" fill="#555">αc to layer 6, c to layer 4</text>
+
+  <!-- V1 internal: L6 -> L4 -> L2/3 carries the lift; L2/3 -> L6 folded feedback -->
+  <line x1="215" y1="400" x2="215" y2="328" stroke="#c62828" stroke-width="2.5" marker-end="url(#r)"/>
+  <text x="222" y="368" fill="#c62828">η⁺x</text>
+  <line x1="215" y1="270" x2="215" y2="198" stroke="#c62828" stroke-width="2.5" marker-end="url(#r)"/>
+  <text x="222" y="238" fill="#c62828">λ[y]⁺</text>
+  <path d="M80,168 C30,168 30,428 78,428" fill="none" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="2" y="300" fill="#555">φF(z)</text>
+
+  <!-- V2 internal -->
+  <line x1="605" y1="270" x2="605" y2="198" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="560" y="238" fill="#555">λ[y]⁺</text>
+  <path d="M740,168 C800,168 800,428 742,428" fill="none" stroke="#c62828" stroke-width="2.5" marker-end="url(#r)"/>
+  <text x="802" y="300" fill="#c62828">φF(z)</text>
+  <line x1="665" y1="400" x2="665" y2="328" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="672" y="368" fill="#555">η⁺x</text>
+
+  <!-- feedforward V1 -> V2 -->
+  <line x1="290" y1="178" x2="528" y2="286" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="340" y="222" fill="#333" transform="rotate(24 340 222)">V12⁴F(z_V1): P7 tests 5 → 2</text>
+  <line x1="290" y1="190" x2="528" y2="412" stroke="#888" stroke-width="1.2" marker-end="url(#a)"/>
+  <text x="318" y="268" fill="#777" transform="rotate(43 318 268)">V12⁶F(z_V1)</text>
+
+  <!-- feedback V2 L6 -> V1 L6 -->
+  <line x1="530" y1="440" x2="292" y2="440" stroke="#c62828" stroke-width="3" marker-end="url(#r)"/>
+  <text x="411" y="462" text-anchor="middle" fill="#c62828" font-weight="bold">V21·x_V2 (eq 15)</text>
+  <text x="411" y="478" text-anchor="middle" fill="#c62828">P0: Phase 0 step 1 sets V21 = 0</text>
+
+  <!-- side notes -->
+  <g font-size="11.5" fill="#333">
+    <text x="330" y="526">P3, grid boundary: kernels read 0 outside the grid. Phase 0 pads Fig 4</text>
+    <text x="330" y="542">by 12 columns (H_V2 reaches 10); Phase 2 tries a reflecting boundary.</text>
+    <text x="330" y="566">P6, attention: a Gaussian bump (peak 0.02, sd 1.5 cells) added at layers</text>
+    <text x="330" y="582">6 and 2/3 of both areas; Phase 2 tries peaks 0.05, 0.1 and 0.2.</text>
+    <text x="330" y="606">P4 (readout time) changes no term: Phase 0 step 3 times the spread.</text>
+  </g>
+</svg>
