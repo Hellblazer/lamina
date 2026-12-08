@@ -795,3 +795,4 @@ peaks.
   removed, back to the re-accepted wording (the change is reported; the S1 rules decide as written); the right-edge
   mirror set corrected to cells 44 to 50; the re-solve attributions name the fix-check record; the outcome record's
   H_V1 item applies only when step 6 ran.
+- 2026-12-08: Results. Phase 2 ran 195 runs; no setting met S1, S2, R1 and R2 at the rest tier, Phase 3 admitted nothing, and the outcome is O4, not found (ledger, Outcome; lamina f5450be). P5 stayed undecided under the step 4 rule; the implementation audit's evidence on it, the combined levers and the audit's leads go to the successor RDR (ART-uqjn). Post-mortem: post-mortem/097-laminart-circuit-defects-behind-the-shape-misses.md.
