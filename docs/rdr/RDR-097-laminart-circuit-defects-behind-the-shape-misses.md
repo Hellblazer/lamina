@@ -15,7 +15,7 @@ related_issues: [ART-7l1h.16, ART-7l1h.9]
 ## Problem Statement
 
 LAMINART is a model of the laminar circuits of visual areas V1 and V2 (Raizada & Grossberg 2001, "R&G 2001" below):
-each area has cortical layers 6, 4 and 2/3, and the figures this RDR targets (Figs 1c, 4c and 5c) plot V1 layer 2/3
+each area has cortical layers 6, 4 and 2/3, and the figures this RDR discusses (Figs 1c, 4c and 5c) plot V1 layer 2/3
 activity along a line of cells in a small grid. RDR-095 ported it onto this repository's laminar kit and found that the port's figures do not
 reproduce at the printed parameters. RDR-096 scored shapes as well as amounts but looked for the difference by fitting
 candidate changes, and closed inconclusive before fitting anything. For two of the five calibration figures (the
@@ -50,8 +50,8 @@ RDR-095's diagnosis, recorded in RDR-096 (lines 39-44), on Fig 1 from rest: V1 a
 at 0 (`LaminartV2RunawayTest`). RDR-096's post-mortem adds that these statements come from single from-rest runs of a
 model with several stable states. On Fig 4 the saved from-rest end state looks the same (decoded in the gate round 1
 critique and the fix check, `dyad_rdr/097-research-5`): V2 layer 2/3 on row 6 is 0.34 to 0.51 along the whole row,
-and V1's readout is 0.37 at cell 1 and 0.22 at cell 51. On Figs 4 and 5 only T+ 1.0 has been run against it (Key Discoveries); V21 = 0, which would show whether V2 is the
-cause there, has not.
+and V1's readout is 0.37 at cell 1 and 0.22 at cell 51. Of the levers Phase 2 screens, only T+ 1.0 has been run on Figs 4 and 5 (RDR-096's positive control, Key
+Discoveries); V21 = 0, which would show whether V2 is the cause there, has not.
 
 #### Gap 2: Attention does not shape the profile
 
@@ -75,7 +75,8 @@ they differ from their mirror images by one grey level in 64 on some cells while
 
 RDR-095 built the port and its double-precision reference copy, and diagnosed the V2 runaway behind Gap 1 after its
 gates. RDR-096 recorded that diagnosis (lines 39-44) and listed candidates that act on it, none scored as a candidate: a
-reflecting grid boundary (A2; only plain padding was tried, by RDR-095), symmetrised W kernels (A3, never run), the
+reflecting grid boundary (A2; the only recorded runs are plain padding, by RDR-095 and in RDR-096 Step 0), symmetrised W kernels (A3, no
+recorded run), the
 H_V2 scale (A7V, run post hoc by RDR-095 on Fig 1), V2's T+ scale (B1, run post hoc by RDR-095 and on all 11 stimuli
 as RDR-096's positive control), and Grossberg & Raizada (2000)'s V21, V12^4 and λ (D1 to D3, inferred, not run). This RDR runs a subset of them as diagnostics against
 measures tied to the gaps, not as fits to the curves. Its bead ART-7l1h.16 was filed as a question about how runs are
@@ -117,7 +118,7 @@ an attention-peak argument (`LaminartStimuli.build(..., attPeak)`), an attention
 `attRow` and `attCol` (the stimuli pass the constants 5.5), a run read at a fixed t with no convergence test
 (`LaminartRun.runAtT`, outcome `READ_AT_T`), and readout sampling over time (`Spec.withSampling`). It has no H_V2
 scale, reflecting boundary, symmetrised W, padded Fig 4 grid, blank stimulus or per-cell rate trace
-(`dyad_rdr/097-research-4`, `-6`). Runs use
+(`dyad_rdr/097-research-4`, `-6`, `-7`). Runs use
 `LaminartRun.Spec.RDR096`: time step 0.1, converged when every rate is at most 1e-7, first cap t = 10000 with a rerun to
 40000, and a restart at half the step when the stiffness check fails. Heavy runs go to the shared lab pool through
 `lab-remote`.
@@ -143,7 +144,7 @@ convolution sites, and corrected numbers).
 - The H kernels are exactly mirror-symmetric; the W kernels are not, by one grey level (research-4).
 - The printed model does not meet every criterion from every start: G3 holds from rest and from probe start 1 only
   (gate round 2 critique). Any start rule needs the printed model as its baseline.
-- T+ 1.0, the only lever run on Figs 4 and 5 so far, meets a 0.02 spread bar on Fig 5 from rest (0.013) but not on Fig 4 (0.024),
+- T+ 1.0, the only Phase 2 lever run on Figs 4 and 5 so far (research-7), meets a 0.02 spread bar on Fig 5 from rest (0.013) but not on Fig 4 (0.024),
   and runs away from the printed start (0.22, 0.21) (research-5).
 
 ### Critical Assumptions
@@ -222,10 +223,14 @@ Measures. "Readout" is the port's layer 2/3 readout for Figs 4 and 5 (horizontal
   model meets at the same tier (below) is still met.
 
 Start rule, two tiers. Every Phase 2 and Phase 3 run, except the modulation check's, is made from rest and from probe
-starts 1, 2 and 3 of the same stimulus (start 0, the T+ 1.0 end state, is not used: it is the cured state and would
-pass for free). Attention on and attention off are separate stimuli with their own starts. A start whose variant
-weight is 0.5 or more is mostly the cured state too, so it is run and reported but does not count toward the robust
-tier; of the starts above, that excludes Fig 5's starts 2 and 3.
+starts 1, 2 and 3 of the same stimulus (start 0, the T+ 1.0 end state, is not used: it starts the run inside the basin T+ 1.0 reached, which favours any
+setting near T+ 1.0 for reasons unrelated to the setting). Attention on and attention off are separate stimuli with
+their own starts. A start whose variant weight is 0.5 or more is mostly that state too, so it is run and reported but
+does not count toward the robust tier. For a criterion that reads several stimuli, start k counts only if it counts on
+every stimulus the criterion reads. With the weights in `dyad_rdr/097-research-7`, the counting starts are: Fig 4
+measures, starts 1 to 3; Fig 5 measures, start 1; G1, start 2; G2, starts 1 to 3; G3, starts 1 and 2. The printed
+model did not converge from Fig 5's start 1, so it meets no Fig 5 measure at the robust tier, and a setting reaches
+the robust tier on Fig 5 only by converging from that start.
 
 - Rest tier: a setting meets a measure at the rest tier when it meets it from rest.
 - Robust tier: a setting meets a measure at the robust tier when it meets it from rest and from at least two of the
@@ -234,10 +239,11 @@ tier; of the starts above, that excludes Fig 5's starts 2 and 3.
 
 Phase 0 runs are from rest, except step 0's regenerated starts.
 
-Modulation check. A larger attention peak is used only if it stays modulatory, as R&G 2001 describes attention
-("purely subthreshold" enhancement, RDR-096 Key Discoveries): one run per peak, from rest, on the printed circuit,
-with the blank stimulus and attention on, in which layer 2/3 z in V1 and in V2 must stay at or below 0.2 (F's
-threshold) everywhere. A peak that fails is reported and not run in Phase 2 step 6, so it supports no outcome.
+Modulation check. A larger attention peak is used on a circuit only if it stays modulatory there, as R&G 2001
+describes attention ("purely subthreshold" enhancement, RDR-096 Key Discoveries): one run per peak and circuit, from
+rest, with the blank stimulus and attention on; at the converged end state, layer 2/3 z in V1 and in V2 must be at or
+below 0.2 (F's threshold) at every cell. A run that does not converge fails the check. A peak that fails on a circuit
+is reported and not run on that circuit in Phase 2 step 6, so it supports no outcome there.
 
 ### Decision Rationale
 
@@ -269,7 +275,8 @@ Eq 21 readings (whether interneurons sum inhibition over orientations): they cha
 which are about 0.009 on Fig 4; on Fig 5 the vertical-plane interneurons reach about 0.32 at the dash ends, but the
 cross-orientation weights are 0.04, so the effect is expected to be small. Not screened; noted as a limit. V2's T- is
 not screened either: it bounds the interneurons s, and through s it moves the same pyramid-inhibition balance as T+
-(research-6), so P1's T+ scale already moves that balance in both directions. Kernel
+(research-6). P1's T+ scale moves it toward more inhibition, the direction that could stop the runaway; T- is left
+for a later RDR if P1 fails. Kernel
 normalisation to unit sum: H scaled by about 0.13, far from the printed circuit, and RDR-095 recorded that H scaled by
 0.5 does not restore Fig 1.
 
@@ -320,16 +327,17 @@ Phase 0 steps 0 and 1: eight runs, saying what the printed model meets and wheth
 2. Fig 4 padded by 12 columns beyond each grid edge (one run). If S1 and S2 both fall below 0.02, the runaway is
    seeded by the grid edge (P3 holds).
 3. Time course of the printed Fig 4 run with the per-cell rate trace and the readout sampled every 10 time units
-   (`Spec.withSampling`; one run): t_L, the first sample at which every rate on cells 6 to 43 is at most 1e-7, and t_S,
+   up to t = 10000 (`Spec.withSampling`; one run): t_L, the first sample at which every rate on cells 6 to 43 is at most 1e-7, and t_S,
    the first sample at which S1 exceeds 0.02. P4 holds if t_S > t_L (a readout when the
    line has settled would show no spread yet).
 4. Symmetry, Fig 4, with symmetrised W, each run with `LaminartRun.runAtT` to t = 40000 (two runs): unperturbed, and
-   with V2 horizontal-plane z on grid row 5, cells 6 to 43, raised by 1e-6 at t = 0. Read R1 and R2 and the largest rate
-   at t = 40000. If R2 ≥ 0.02 in the perturbed run, the symmetric state is unstable (P5 holds). If R2 < 0.02 and the
-   largest rate is at most 1e-7, the symmetric state is stable and the printed model's asymmetry comes from the
-   digitized W, so symmetrised W joins Phase 2 (step 5). If R2 < 0.02 and the state is still moving, P5 is undecided;
-   symmetrised W joins Phase 2 and the result is reported. If the unperturbed run has R2 ≥ 0.02, the copy splits the
-   rows with no perturbation and symmetric kernels (the third explanation in Gap 3); this is reported with the outcome.
+   with V2 horizontal-plane z on grid row 5, cells 6 to 43, raised by 1e-6 at t = 0. Read R1 and R2 and each run's
+   largest rate at t = 40000. The perturbed run decides P5: if its R2 ≥ 0.02, the symmetric state is unstable (P5
+   holds). If its R2 < 0.02 and its largest rate is at most 1e-7, the symmetric state is stable and the printed
+   model's asymmetry comes from the digitized W. If its R2 < 0.02 and it is still moving, P5 is undecided. The
+   unperturbed run is a control: R2 ≥ 0.02 there means the copy splits the rows with no perturbation and symmetric
+   kernels, either from rounding seeding an unstable state or from an asymmetric operation of its own (Gap 3's first
+   or third explanation); it is reported with the outcome and does not change the P5 verdict.
 
 ### Phase 1: Reading
 
@@ -344,13 +352,15 @@ can support.
 2. H_V2 scale 0.9, 0.8, 0.7 (P2).
 3. Reflecting boundary (P3).
 4. V12^4 = 2 (P7).
-5. Symmetrised W, if Phase 0 step 4 found the asymmetry comes from the digitized W.
+5. Symmetrised W, unless Phase 0 step 4 found P5 (an unstable symmetric state, which symmetric kernels would not
+   fix); that is, when step 4 found the state stable or left P5 undecided.
 6. Attention peak 0.05, 0.1, 0.2 (×2.5, ×5, ×10), attention on only, at the printed circuit and at the first setting of
    steps 1 to 5, in that order, that meets S1, S2, R1 and R2 at the rest tier (P6). If none does, at the printed
-   circuit only. Each peak first passes the modulation check (three runs).
+   circuit only. Each peak first passes the modulation check on each circuit it is used on (up to six runs; on the second circuit
+   after steps 1 to 5 are done).
 
-About 10 settings × 2 figures × 2 attention states × 4 starts = 160 runs, plus attention: 3 peaks × up to 2 circuits ×
-2 figures × 4 starts = up to 48, plus 3 modulation-check runs. About 211 runs.
+Up to 10 settings × 2 figures × 2 attention states × 4 starts = 160 runs, plus attention: 3 peaks × up to 2 circuits ×
+2 figures × 4 starts = up to 48, plus up to 6 modulation-check runs. About 214 runs.
 
 ### Phase 3: Confirmation and decision
 
@@ -394,7 +404,7 @@ As in RDR-096: tests drive `LaminartEquations` directly, and results are compare
 ### Performance Expectations
 
 The printed Fig 4 run settles at about t = 3900 (39,000 steps); some starts run to t = 40000. Phase 0 is 12 new runs;
-Phase 2 about 211; Phase 3 44 per passing setting.
+Phase 2 about 214; Phase 3 44 per passing setting.
 
 ## Finalization Gate
 
@@ -427,7 +437,7 @@ reflecting boundary), attention that drives rather than modulates (the modulatio
 
 ### Proportionality
 
-Phase 0 is 12 new runs and can redirect the RDR before any screen runs. Phase 2 is about 211 runs on two figures, against
+Phase 0 is 12 new runs and can redirect the RDR before any screen runs. Phase 2 is about 214 runs on two figures, against
 1,496 for RDR-096's Phase 1 alone. Phase 3 runs only for settings that pass.
 
 ## References
@@ -460,3 +470,7 @@ Phase 0 is 12 new runs and can redirect the RDR before any screen runs. Phase 2 
   robust-tier rule; step 4 rate check and Failure Modes exemption; modulation check on a blank stimulus, both areas,
   failing peaks not run; reflecting boundary covers eqs 8-9; quoted numbers and citations corrected.
 - 2026-12-08: Fix check on `7d50f1f0999e..24eb2dda78a5` — PASS (3 of 3, 0 BLOCKS-PLANNING; 4 counted DISCOVER-AT-IMPLEMENTATION); `dyad_rdr/097-fix-check-24eb2dda78a5`.
+- 2026-12-08: Fixed the counted defects of fix check `24eb2dda78a5` (pre-edit capture `dyad_rdr/097-research-7`):
+  modulation check per circuit, read at the end state; start counting for multi-stimulus criteria, with the counting
+  starts listed and Fig 5's non-converged start 1 noted; Phase 2 step 5 runs unless step 4 found P5; step 3 sampled to
+  t = 10000; step 4's control run separated from the P5 verdict; wording and citations corrected.
