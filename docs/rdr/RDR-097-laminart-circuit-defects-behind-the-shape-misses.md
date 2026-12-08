@@ -484,3 +484,4 @@ Phase 0 is 12 new runs and can redirect the RDR before any screen runs. Phase 2 
 - 2026-12-08: Fixed the counted defects of fix check `9ddc7fdf71aa` (pre-edit capture `dyad_rdr/097-research-8`):
   Phase 3 admission per circuit and peak, the peak applied to Figs 4 and 5 with attention on only; step 4 wording;
   Phase 3 run counts.
+- 2026-12-08: Fix check on `9ddc7fdf71aa..f3135cf70217` — PASS (3 of 3, 0 BLOCKS-PLANNING, 0 DISCOVER-AT-IMPLEMENTATION; wording observations only); `dyad_rdr/097-fix-check-f3135cf70217`.
