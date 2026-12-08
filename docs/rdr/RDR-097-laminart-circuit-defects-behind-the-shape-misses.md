@@ -226,10 +226,11 @@ whose nonzero taps lie on its middle three rows and columns 1 to 15, so it reach
 across it (read from the kernel file; W+ is 13 by 13, the 169 cells of RDR-096's Key Discoveries). The grid is 12 rows
 by 51 columns (`stimuli/fig4b.txt`, "size 12 51") with the line on rows 5 and 6, so its H_V1 taps stay on rows 4 to 7,
 four rows from either row edge. At the right edge, the taps of the tail cells that cross it would read, mirrored,
-cells 44 to 49, where z is at most 0.142, below Γ, so F(z) = 0 there as it is outside the grid (V1's readout at cell 51
+cells 44 to 50, where z is at most 0.142, below Γ, so F(z) = 0 there as it is outside the grid (V1's readout at cell 51
 is 8.6e-193 in the step 1 state). At the left edge the reflecting boundary does change something: the taps of cells 1
 to 3 mirror onto the line's first cells, where F(z) > 0, and a static re-solve of eqs 20 and 21 puts z at cells 1 to 3
-at about 0.11 to 0.12 under reflection, against 0.06 to 0.11 now (fix-check round 2 critiques, inferred, not run). That
+at about 0.11 to 0.12 under reflection, against 0.06 to 0.11 now (static re-solves of the decoded step 1 state in fix check
+`dyad_rdr/097-fix-check-5f83dcf606fb` and ART-paqy.23; inferred, not run). That
 is still below Γ, so nothing feeds along the line to its far end. The layer 4 W taps (radius 6) cross the row edges
 from rows 5 and 6; with reflection they read the layer 4 interneurons m on rows 1 and 10, which are at most 3.0e-4 in
 the step 1 state against 0.136 on the line (decoded). Under V21 = 0, then, neither edge reaches the tail at the
@@ -391,8 +392,8 @@ interneuron term), predicts S1 under V21 = 0 of 0.035, 0.032 and 0.028 for H_V1 
 it, H_V1 reaches S1 < 0.02 only near 0.45, and 0.5 gives 0.021. The screen stops at 0.5, half the fitted kernel;
 that limit is this revision's choice, not derived from the estimate. The
 estimate holds the line's last cells fixed; a larger T+ lowers F(z) there, which feeds every tail cell, and a static
-re-solve shows a smaller H_V1 lowers it slightly too (cell 43 from 0.346 to 0.341 at 0.5, fix-check round 2 critique,
-inferred, not run), so for both levers the estimate overstates S1, H_V1's only a little.
+re-solve shows a smaller H_V1 lowers it slightly too (cell 43 from 0.346 to about 0.340 at 0.5, fix check
+`dyad_rdr/097-fix-check-5f83dcf606fb`; inferred, not run), so for both levers the estimate overstates S1, H_V1's only a little.
 A negative result on H_V1 is declared uninformative in advance and is reported so with the outcome: it does not show
 that H_V1 does not carry the tail, only that the screened range does not stop it. How far the estimate is off is what
 step 6 measures. The T+ magnitudes have no
@@ -552,8 +553,8 @@ P5 is undecided. Steps 5 and 6 were added by the revision; both run from rest wi
 
 5. Fig 4 with V21 = 0 and the reflecting boundary, on the unpadded grid (one run). A confirmation: by the kernel
    support and the decoded state no edge reaches the tail (Research Findings), so S1 is expected to equal step 1's
-   0.0382 to within 0.001. A larger change means the edge argument is wrong: it is reported, and step 6 waits for a
-   decision on the record before it runs; this adds no branch to the rule below. If S1 < 0.02, V1's tail on
+   0.0382 to within 0.001. A larger change means the edge argument is wrong: it is reported, and the rule below
+   decides as written. If S1 < 0.02, V1's tail on
    Fig 4 is seeded by the grid's edges and not by V1's own balance: step 6 and Phase 2 steps 7 and 8 do not run,
    and Phase 2 runs steps 1 to 6 as accepted. If S1 ≥ 0.02, or the run does not converge (Failure Modes), the tail is
    V1's own and step 6 runs. This step does not decide P3, which is step 2's verdict, and adds no protocol finding for
@@ -640,7 +641,7 @@ closes with the first of these outcomes that applies, in this order:
 
 Every outcome record lists the setting, its tier, the attention peak used, whether the setting lies inside the printed
 values or is supported by the Phase 1 reading, any Phase 0 protocol finding, Fig 1c's values, and, when Phase 0 step 6
-passed no H_V1 setting, that this is uninformative about H_V1. Nothing is adopted
+ran and passed no H_V1 setting, that this is uninformative about H_V1. Nothing is adopted
 into the kit here.
 
 ### Day 2 Operations
@@ -788,3 +789,7 @@ peaks.
   pauses step 6 for a decision instead of adding a branch; the H_V1-uninformative report carried into step 6 and the
   outcome record; the edge argument restated with the left edge and the m population; the reason for stopping at 0.5;
   the modulation-check exemption's wording; the measures the revision leaves unchanged named.
+- 2026-12-08: Fix check `dyad_rdr/097-fix-check-5f83dcf606fb` (3/3 PASS) items: step 5's hold on a change above 0.001
+  removed, back to the re-accepted wording (the change is reported; the S1 rules decide as written); the right-edge
+  mirror set corrected to cells 44 to 50; the re-solve attributions name the fix-check record; the outcome record's
+  H_V1 item applies only when step 6 ran.
