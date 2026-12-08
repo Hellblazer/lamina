@@ -44,11 +44,13 @@ Terms used below:
   equations used for diagnosis. A run integrates the copy from a starting state until it stops changing; its end state
   is the saved state, and its readout is layer 2/3 activity (z) along the line, averaged over the line's two grid rows.
 - A run starts from rest (all zero) or from one of three probe starts (seeded mixtures of known end states). A rest-tier
-  result uses the run from rest; a robust-tier result also needs most probe starts. The start rule is RDR-097's.
+  result uses the run from rest; a robust-tier result also needs at least two of the counting
+  probe starts (every counting start where fewer than two count). The start rule is RDR-097's.
 - A saddle is a state the circuit can reach and pause at but not hold: a small push grows, by a factor e every e-fold
   time. A stable state pulls a small push back.
-- W+ and W- are the excitatory and inhibitory kernels into layer 4 (eqs 17 to 19); T+ and H are the kernels of layer 2/3
-  (eqs 20 to 23); V21 is the strength of V2's feedback into V1. A scale on one of them multiplies its printed values.
+- W+ and W- are layer 4's off-surround kernels: W+ spreads the inhibition of layer 4's inhibitory interneurons
+  (m) onto layer 4's cells (y, eqs 17 and 18), and W- carries the interneurons' inhibition of one another (eq 19). T+ and H are the kernels of layer
+  2/3 (eqs 20 and 21 in V1, with V2's H and T+ in the same form); V21 is the strength of V2's feedback into V1. A scale on one of them multiplies its printed values.
 - The modulation check runs a blank stimulus with attention on and requires layer 2/3 z at or below 0.2 everywhere, so
   attention stays a modulator, as the paper describes it.
 
@@ -72,23 +74,25 @@ The audit showed this stops on slow saddles: RDR-097's symmetrised-W Fig 4 run s
 the RDR-097 ledger. None of RDR-097's other 194 runs was rechecked, including the runs nearest a bar (Fig 4 S1 0.023 to
 0.024). A rest-tier result is therefore a statement about where a run stopped, not about a state the circuit holds.
 
-#### Gap 3: The row-symmetric state is unstable, and no lever has been tested for whether it stabilises it
+#### Gap 3: The line's rows split, and no lever has been tested for whether it makes the symmetric state stable
 
 Figs 4 and 5 are exactly row-symmetric about row 5.5 (audit, "Stimuli"). Under symmetrised W every state array stays
 row-symmetric to 1.4e-17, and the row gap still grows from the rounding floor (ledger, "Outcome", P5). So on Fig 4 the
 split is not caused by an asymmetric operation: under symmetrised W the symmetric state exists and is unstable, and
 rounding picks a side. Under the printed W there is no exactly symmetric state: the digitised W's one-bin asymmetry
-forces a small gap and sets the split's size and sign. Fig 5's symmetric state has not been tested; under symmetrised W
+forces a gap and picks which row wins, and the coupled V2 loop amplifies it to the recorded split (inferred from
+the audit, `notes-kernels.md` and `laminart-implementation-audit.md` ranked finding 6). Fig 5's symmetric state has not been tested; under symmetrised W
 Fig 5 kept R1 0.065 and R2 0.125. A lever closes Gap 3 only if the symmetric state becomes stable under it; symmetrising
 W cannot do that by itself.
 
-#### Gap 4: The printed W- magnitude contradicts the text, and the text's reading has one run
+#### Gap 4: The printed W- magnitude contradicts the text, and the text's reading has been run on Fig 4 only
 
 Both papers' colour bars print W+ from 0 to 0.6 and W- from 0 to 4, so W- is up to 6.7 times W+ (audit, "Colour-bar
 check"). Both texts say the W- kernels "are a little stronger" than W+. Read as printed, f(Σ W- m) in eq 19 sits at its
-saturation value on every active cell. The audit's one run of W- times 0.2 (Fig 4 only, stopped by the 1e-7 rule)
+saturation value on every active cell. The audit's runs of W- times 0.2 (Fig 4 only, stopped by the 1e-7 rule)
 brought S1, S2, R1 and R2 below 0.02 (`notes-equations.md:118`), while V2 still spread past the attended line start and
-G4(a) was not met. The V1 line settled at 0.183 on every line cell, under the 0.2 threshold: a subthreshold line, which
+G4(a) was not met. With attention off the V1 line settled at 0.183 on every line cell, under the 0.2 threshold; with
+attention on only the attended cells rose above it (cell 7 0.395, cells 8 to 13 0.13 to 0.15): a subthreshold line, which
 may cost the completion criteria of Figs 1 and 3 (the guard). Fig 5 was not run, and the result was not checked for
 stability.
 
@@ -107,7 +111,7 @@ direct term is at most 0.054.
 RDR-095 built the port and the copy. RDR-096 scored shapes and closed inconclusive. RDR-097 screened single levers and
 closed O4; its successor bead ART-uqjn is this RDR. Its switches, stimuli, probe starts, records and measures are reused
 unchanged (`Rdr097*` classes; ledger "Output layout" and "The switches"). Its scorer is not: `Rdr097Scorer` holds
-RDR-097's guard and outcome logic, and this RDR adds a scorer of its own (Technical Design). This RDR's outcomes are
+RDR-097's measure, tier and guard scoring but no outcome selection, and this RDR adds a scorer of its own (Technical Design). This RDR's outcomes are
 labelled Q1 to Q5 so they are not confused with RDR-097's O1 to O4. Its outcome stands: this RDR does
 not reopen it, and Phase 0 step 2's recheck of RDR-097 end states is recorded here as a finding about those runs. The
 port of the 2000 paper's values (RDR-097 P7) is not in scope: of its four values only V12^4 = 2 was run, it did not stop
@@ -158,7 +162,8 @@ in lamina, except where marked inferred.
 ### Critical Assumptions
 
 - A1: the stability check's reach (the slowest unstable mode it detects in 3000 units) covers the saddles that matter
-  here. The known saddle's e-fold time is about 230; the estimated reach is below 650. Phase 0 step 1 measures the
+  here. The known saddle's e-fold time is about 230; the reach is about 1300 for a mode that takes
+  the whole perturbation and shorter for a mode that takes part of it (Technical Design, Reach). Phase 0 step 1 measures the
   reach on synthetic systems with known modes. A slower unstable mode would pass as stable.
 - A2: the text's W- ("a little stronger" than W+, whose bar tops at 0.6) corresponds to a peak W- above 0.6 and up to
   about 1.0, that is W- times 0.2 or 0.25 (peaks 0.8 and 1.0; the audit reads 0 to 0.8 the same way,
@@ -191,24 +196,29 @@ dt 0.1):
 - P1 and P2, the end state plus a perturbation.
 
 A perturbation touches only the cortical populations m, z and s of V1 and V2. The LGN arrays, hF, and the algebraic x
-and y are left as saved (`Rdr096Step0.stateArrays`). It is drawn uniformly per variable from a seeded generator (seed
+and y are not perturbed: the LGN arrays and hF are saved state (`Rdr096Step0.stateArrays`), hF is recomputed from z
+at each step, and x and y are not saved but rebuilt from the state when it is loaded. It is drawn uniformly per variable from a seeded generator (seed
 98000 for P1, 98001 for P2) and scaled so its largest entry is 1e-6. On Figs 4 and 5, whose 12-row grids are exactly
 row-symmetric about row 5.5, P1 is mirrored row-symmetric and P2 row-antisymmetric (row r and row 11 - r equal or
 opposite). On every other stimulus P1 and P2 are two unmirrored draws. An entry that would take a variable below its
-lower bound is not applied; the share of entries dropped is recorded with the result.
+lower bound, or above its upper bound where the equations have one, is not applied; on Figs 4 and 5 an entry and its
+mirror partner are applied or dropped together, so P1 and P2 keep their symmetry exactly. The share of entries dropped
+is recorded with the result.
 
 Let d1(t) and d2(t) be the largest absolute difference between P1 or P2 and C0 at the same t, over the perturbed
 populations, so the drift both share cancels. Let r(t) be C0's largest rate. The verdict is:
 
-- unstable: d1(3000) or d2(3000) is at least 10 times its value at t = 0, or r(3000) is at least 10 times r(0) (C0
+- unstable: d1(3000) or d2(3000) is at least 10 times its value at t = 0, or r(3000) is above 1e-12 and at least 10 times r(0) (C0
   leaving the state by itself, as a run that stopped near a saddle does);
 - stable: d1(3000) and d2(3000) are each at most 0.1 times their value at t = 0, and r(3000) is at most r(0);
 - undecided: neither.
 
 A measure counts as met at a tier only when every end state it reads is stable. Undecided counts as not met.
 
-Reach. Only part of a perturbation lies on any one unstable mode, so the slowest unstable mode the check can detect has
-an e-fold time below 3000 / ln(100), about 650, and shorter for a partial projection (estimated, not measured). Phase 0
+Reach. The unstable bar is growth of 10 times in 3000 units. A mode that takes a fraction p of the perturbation's
+largest entry is detected up to an e-fold time of 3000 / ln(10 / p): about 1300 when p is 1 and about 650 when p is
+0.1 (arithmetic, not measured). On the copy a random draw over many variables puts only a small share on any one mode,
+so the copy's reach is the measured one, not these bounds. Phase 0
 step 1 measures the reach, and the measured value is the one stated with every result.
 
 Measures, thresholds, start rule, tiers and the modulation check are RDR-097's (Technical Design there), with one
@@ -224,18 +234,19 @@ Support classes for a setting, recorded with every result:
 
 Scorer (`Rdr098Scorer`). It reads RDR-097's measures from the records as `Rdr097Scorer` does, and adds the stability
 verdicts, the support class, the staged admission of Phase 1 and the outcomes Q1 to Q5. The guard baseline is the
-printed model's rest-tier result as RDR-097 recorded it: a criterion the printed model meets from rest stays in the
+printed model's result as RDR-097 recorded it, at both tiers as `Rdr097Scorer.guard` applies it (the rest tier for
+every outcome, and the robust tier as well for a robust-tier outcome): a criterion the printed model meets from rest stays in the
 guard set whatever the stability check says about the printed model's own end state, so the check never shrinks the
 guard. A setting's own guard end states must be stable for it to preserve the guard.
 
 ### Decision Rationale
 
 Gap 2 comes first because it can change what every other result means. The text's W- is screened on its own before
-the combinations because it is the one lever with support in the papers' own words, and the audit's single run brought all
+the combinations because it is the one lever with support in the papers' own words, and the audit's runs at W- times 0.2 brought all
 four spread and asymmetry measures below 0.02 on Fig 4. The combinations are aimed at Gap 1: a V1 lever that stops
 V1's own tail, on a V2 setting that stops V2's runaway. V2 T+ 1.0 is used because it is printed (by one of two
 conflicting sentences) and has the lowest S2 of RDR-097's V2 settings (0.057 and 0.037, against 0.070 and 0.046 at
-0.8). No combination is expected to close Gap 3, since none of its parts touched R1 or R2; the symmetrised-W variants
+0.8). No combination is expected to close Gap 3, since none of its parts brought R1 or R2 below 0.02 in RDR-097; the symmetrised-W variants
 run only if a combination meets S1 and S2, and a combination that closes the spread alone is recorded as Q4. A full
 factorial over RDR-097's twelve settings would be hundreds of runs with no stated question behind most of them.
 
@@ -297,10 +308,13 @@ Phase 0 step 1: every control below gives its stated verdict.
 1. Add `wMinusScale` and `Rdr098Stability`. The check is written over a step function, so it runs on the copy and on
    small synthetic linear systems. Tests:
    - `wMinusScale` 1 reproduces RDR-097 records exactly.
-   - Synthetic, drift case: a linear system with a stable slowest mode of time constant 400, started where its
-     largest rate first falls to 1e-7, reads stable.
-   - Synthetic, saddle: the same system with one unstable mode of e-fold time 230 reads unstable. The e-fold times
-     400, 650 and 1000 are run as well, and the slowest one read unstable is the check's measured reach.
+   - Synthetic systems: linear, 2000 variables, modes along random orthonormal directions (seed 98100), perturbed by
+     the same rule as the copy. Each starts at its fixed point plus the slowest stable mode at the amplitude that makes
+     its largest rate 1e-7, the drift case, plus, for a saddle, its unstable mode at 1e-12.
+   - Synthetic, drift case: with every mode stable and the slowest of time constant 400, the check reads stable.
+   - Synthetic, saddles: with one unstable mode of e-fold time 230 it reads unstable. E-fold times 400, 650, 1000,
+     1300 and 2000 are run as well, and the slowest one read unstable is the check's measured reach for a mode that
+     takes a random share of the perturbation, as on the copy.
    - Copy: RDR-097's `p2-symw` Fig 4 rest end state reads unstable; the blank, no-attention zero state reads stable.
    - Copy, tightened state: RDR-097's `p0-step1-v21-0` Fig 4 rest end state gets the same verdict as the same state
      continued first until its largest rate is below 1e-12.
@@ -320,13 +334,13 @@ Phase 0 step 1: every control below gives its stated verdict.
 
 ### Phase 1: Screen on Figs 4 and 5
 
-Every run uses the printed attention peak 0.02. Screening is staged:
+Runs with attention on use the printed attention peak 0.02. Screening is staged:
 
 - Stage A: each setting runs FIG4 and FIG5 with attention on, from rest (2 runs), and both end states get the
   stability check.
-- Stage B, only for a setting that meets S1 and S2 at the rest tier on both figures with both end states stable: the
-  other 14 runs (FIG4_ATT_OFF and FIG5_ATT_OFF from rest, and all four stimuli from starts 1 to 3), with the stability
-  check on the two attention-off rest end states.
+- Stage B, only for a setting that meets S1, S2, R1 and R2 at the rest tier on both figures with both end states
+  stable: the other 14 runs (FIG4_ATT_OFF and FIG5_ATT_OFF from rest, and all four stimuli from starts 1 to 3), with
+  the stability check on all 14 end states.
 
 A setting is admitted to Phase 2 when it meets S1, S2, R1 and R2 at the rest tier on both figures with every read end
 state stable.
@@ -355,8 +369,9 @@ the first outcome that applies:
 - Q2, reproduced outside the papers: as Q1 or Q1r, with a setting of support class outside.
 - Q3, spread and symmetry closed, attention not: a setting meets S1, S2, R1 and R2 (tier named) and preserves the
   guard, but not all of G4(a), G5(a) and G5(b).
-- Q4, spread closed, symmetry not: no admitted setting, and some Phase 1 setting meets S1 and S2 at the rest tier on
-  both figures with stable end states. The guard is not read.
+- Q4, spread closed: no setting reaches Q1 to Q3, and some setting meets S1 and S2 at the rest tier on both figures
+  with stable end states. This includes an admitted setting that breaks the guard or loses a measure in the
+  10000-unit check; the record names each such setting and why it did not reach Q1 to Q3.
 - Q5, not found: none of the above.
 
 Every outcome record lists the setting, support class, tier, stability verdicts, N, Fig 1c's values, Phase 0 steps 2
@@ -394,8 +409,8 @@ Unit tests for the switch and the check run in the default suite; figure runs ar
 ### Performance Expectations
 
 Phase 0 makes 3 runs and 24 stability checks on the copy (4 for the step 1 controls, 19 in step 2, 1 in step 3). Phase 1 Stage A makes 12 to 24 runs with one check each;
-Stage B adds 14 runs and 2 checks per setting that reaches it (at most 12 settings, so at most 192 Phase 1 runs). Each
-check is three 3000-unit continuations. Phase 2 adds 28 runs, 29 checks (the 28 new end states and the blank run) and two 10000-unit checks per admitted setting; the number admitted is not bounded in
+Stage B adds 14 runs and 14 checks per setting that reaches it (at most 12 settings, so at most 192 Phase 1 runs). Each
+check is three 3000-unit continuations. Phase 2 adds 29 runs (28 new stimuli runs and the blank run), 29 checks and two 10000-unit checks per admitted setting; the number admitted is not bounded in
 advance. RDR-097's 195 runs took a few hours on `lab-m`.
 
 ## Finalization Gate
@@ -404,7 +419,7 @@ advance. RDR-097's 195 runs took a few hours on `lab-m`.
 
 The measures, thresholds and start rule are RDR-097's. The new criteria are the stability verdict and, for the
 attention measures, the setting's own modulation check at 0.02; both can only withhold a met measure, never grant one.
-The guard baseline is RDR-097's printed-model result unchanged, so the check cannot loosen the guard (Technical Design,
+The guard baseline is RDR-097's printed-model result at both tiers, unchanged, so the check cannot loosen the guard (Technical Design,
 Scorer). The outcome labels are new (Q1 to Q5).
 
 ### Assumption Verification
