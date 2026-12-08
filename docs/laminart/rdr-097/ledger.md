@@ -1,0 +1,107 @@
+# RDR-097 tries ledger
+
+Opened 2026-12-08 at the switches bead (ART-paqy.1), before any run. Every run of RDR-097 is listed here with its
+result, so the number of tries behind any result is visible. The pass rules, thresholds and start rule are in
+`docs/rdr/RDR-097-laminart-circuit-defects-behind-the-shape-misses.md`; the measures are
+`src/test/java/com/hellblazer/lamina/cortical/laminart/Rdr097Measures.java`, the runs `Rdr097Runner.java`, the scorer
+`Rdr097Scorer.java`. RDR-096's records stay where they are, in `docs/laminart/rdr-096/`; Phase 0 step 0 reads them.
+
+## Output layout
+
+Decided before any run is queued. Everything under `docs/laminart/rdr-097/`:
+
+    runs/<dir>/<STIM>.p<peak>.<start>.fp64-run.txt      one run's record (Rdr097Record)
+    runs/<dir>/<STIM>.p<peak>.<start>.fp64-state.gz     its end state, exact doubles; the record is written last
+    scores/<dir>.txt                                    the scorer's output for that directory
+    phase1-reading.md                                   Phase 1, the reading
+    ledger.md                                           this file
+
+- `<dir>` is one directory per Phase 0 step, per Phase 2 setting and per Phase 3 pair, named below.
+- STIM is the Rdr096Step0 calibration name (`FIG4`, `FIG4_ATT_OFF`, `FIG5`, `FIG5_ATT_OFF`, `FIG1_LOW_FLANKERS`, ...) or
+  `BLANK`, the blank stimulus of the modulation check.
+- `<peak>` is the attention peak the run used (`p0.02` for the printed peak, `p0.0` with attention off).
+- `<start>` is `rest`, or `start1`, `start2`, `start3`, the probe starts regenerated from their seeds
+  (`Rdr097Starts`). Start 0 is not used.
+
+Phase 0, one directory per step (step 4 is two runs that differ only by the perturbation, so two directories):
+
+| Step | Directory | Runs |
+| --- | --- | --- |
+| 0, printed model from probe starts 1 to 3, attention on | `p0-step0-printed` | 6: Figs 4 and 5, starts 1 to 3 |
+| 1, V21 = 0 | `p0-step1-v21-0` | 2: Figs 4 and 5, rest |
+| 2, Fig 4 padded by 12 columns | `p0-step2-pad12` | 1: Fig 4, rest |
+| 3, time course, readout every 10 time units to t = 10000 | `p0-step3-timecourse` | 1: Fig 4, rest |
+| 4, symmetrised W, to t = 40000, unperturbed | `p0-step4-unperturbed` | 1: Fig 4, rest |
+| 4, symmetrised W, to t = 40000, row 5 perturbed | `p0-step4-perturbed` | 1: Fig 4, rest |
+
+Step 3's sampled readouts and per-cell rate trace go beside its record in the same directory. Steps 0 to 3 read
+S1, S2, R1, R2 and the G measures from these records; step 0's other scores come from the RDR-096 records, which are
+not copied.
+
+Phase 2, one directory per setting, `p2-<setting>`. A setting that Phase 2 step 6 runs at a larger peak keeps those runs in
+its own directory: the peak is in the file name, so `FIG4.p0.02.rest` and `FIG4.p0.1.rest` sit side by side. The
+modulation check's runs (`BLANK.p<peak>.rest`) go in the directory of the circuit they check.
+
+| Phase 2 step | Directories |
+| --- | --- |
+| 1, V2 T+ scale | `p2-tplus-0.7`, `p2-tplus-0.8`, `p2-tplus-0.9`, `p2-tplus-1.0` |
+| 2, H_V2 scale | `p2-hv2-0.9`, `p2-hv2-0.8`, `p2-hv2-0.7` |
+| 3, reflecting boundary | `p2-reflect` |
+| 4, V12^4 = 2 | `p2-v12y-2` |
+| 5, symmetrised W (only if Phase 0 step 4 leaves it open) | `p2-symw` |
+| 6, attention peak 0.05, 0.1, 0.2 | the directory of the circuit it runs on; `p2-printed` for the printed circuit |
+
+Each setting runs Figs 4 and 5, attention on and attention off, from rest and starts 1 to 3.
+
+Phase 3, one directory per admitted pair of circuit and peak, `p3-<circuit>-peak<peak>`, for example
+`p3-tplus-0.8-peak0.02`. A pair runs all 11 calibration stimuli from rest and starts 1 to 3. A pair whose circuit is
+already admitted at 0.02 re-runs only Figs 4 and 5; its directory holds those and nothing else.
+
+## The switches (ART-paqy.1)
+
+Every switch is off by default. `LaminartEquations.Options` carries the three that change the equations; the others are
+on the stimulus and the readout. With every one off the copy is the printed model.
+
+| Switch | Where it is set |
+| --- | --- |
+| H_V2 scale | `Options.hV2Scale`, default 1; scales every tap of V2's layer 2/3 H kernels, V1's are not touched |
+| Reflecting boundary | `Options.reflect`; a tap outside the grid reads the mirrored cell, the edge cell not repeated. At the layer 2/3 H, layer 4 W and eqs 8-9 simple-cell convolutions, not at the retina (eqs 1-2) or the LGN (eq 7) |
+| Symmetrised W | `Options.symmetrisedW`; each W kernel becomes the mean of itself and its three mirror images, equal to each of them exactly |
+| Padded Fig 4 grid | `LaminartStimuli.FIG4.build(..., colPad, options)` with `colPad` = 12 (`FIG4_COL_PAD`); the attention centre moves to column 5.5 + 12 |
+| Blank stimulus | `LaminartStimuli.buildBlank(..., attPeak, colPad, options)`; zero input on the Fig 4 grid |
+| Per-cell rate trace | `LaminartEquations.cellDxDt()`; per grid cell, the largest rate of change of the last step over every population of both areas; its largest value is `maxDxDt` |
+| Row-5 perturbation | `LaminartReadout.perturbV2Row5(eq, pad)`; +1e-6 on V2's horizontal-plane z, row 5, cells 6 to 43, applied to the copy a `LaminartRun.runAtT` supplier builds |
+
+The pad adds columns only. The grid's row edges remain: rows 0 and 11 still border the outside, so a padded Fig 4 run
+removes the column-edge effect and not the row-edge one. Phase 0 step 2 reports this with its result.
+
+The readout of a padded lattice is the same 51 cells: `LaminartReadout.fig45Pad(cols)` gives the pad and cell `n` is at
+column `n - 1 + pad`.
+
+Inertness. `LaminartRdr097InertnessTest` runs Figs 4 and 5, attention on and off, from rest under `Spec.RDR096` through the
+new construction path with every switch off and compares them with `docs/laminart/rdr-096/step0/printed/CENTRE`: the
+readout file and the run record equal as text (nine significant digits, every line), and the saved end state equal to a
+relative 1e-9. The saved states were written on the lab host. On a laptop the copy as it was before the switches also
+differs from them in the last bits of some values (`Math.exp` and `Math.pow` are not bit-exact across platforms), so the
+state is not compared bit for bit against the file. What was compared bit for bit, on one laptop: the copy at the commit
+before the switches (`fe88c6b`) and the copy with the switches off, the four runs, the hash of the full state at the
+end equal for all four.
+
+## Interpretations
+
+Where the RDR text is silent, the code takes these readings. The outcome record reads them here.
+
+- S1, S2, R1 and R2 are scored per figure, each with that figure's counting starts (Fig 4: starts 1 to 3; Fig 5: start 1), and a setting meets the measure only when it meets it on both figures. The RDR lists counting starts as "Fig 4 measures" and "Fig 5 measures"; a single-criterion reading would leave these measures with no counting-start entry.
+- The modulation check reads layer 2/3 z at every cell of every orientation plane, in V1 and V2 ("at every cell", no plane named).
+- R1 and R2 use z as it stands, not rectified; the V1 and V2 readouts use [z]+, as RDR-096's readout does.
+- "Row 5" and "row 6" are 0-indexed grid rows 5 and 6, the two rows the line occupies.
+- The H_V2 scale multiplies V2's layer 2/3 H kernel wherever it is used, so it scales both the excitatory bipole input and the interneuron drive, which share it.
+- Phase 0 steps 1 and 2 run with attention on, as Figs 4 and 5 are printed.
+- The reflecting boundary folds again for a reach past the opposite edge (period 2(n-1)). On the 12-row Fig 4 and 5 grids no tap reaches that far, so no run depends on it.
+- The guard compares each of G1 to G3 with the printed model's result at the same tier, and reads UNKNOWN until both are decided.
+- Probe starts 1 to 3 for any circuit are the printed model's regenerated states (RDR-096 pool, fixed seeds). A padded lattice cannot take them, so padded runs are from rest only.
+- Inertness scope: the test covers Figs 4 and 5 with attention on and off. Figs 1 and 3 use the same convolution and kernel code, which is unchanged when the switches are off, and are not separately compared.
+
+## Phase 1: reading
+
+The reading is in [phase1-reading.md](phase1-reading.md) (ART-paqy.9): the 2000 against 2001 parameter comparison, the G&W T+ result, the boundary, V2 T+ and H_V2 text, the per-setting support table that Phase 3 reads, and the P7 paragraph that O4 reads. Reviewed by substantive-critic in two rounds (T2 ART critique-...-ART-paqy.9-2026-12-08-r1 and confirm-...-r2); the round 2 findings were fixed at the cell level as the critic specified.

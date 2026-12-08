@@ -14,6 +14,9 @@ public enum LaminartStimuli {
 
     static final int FIG1_PAD = 4; // class I: the Fig 1 raster is a crop with 4 cells cut at each end (095-phase0)
     static final double ATT_ROW = 5.5, ATT_COL = 5.5; // Fig 4a attention centre, on the line's left end
+    /** RDR-097 Phase 0 step 2: the Fig 4 grid padded by this many empty columns beyond each edge (rows are not padded). */
+    static final int FIG4_COL_PAD = 12;
+    static final int FIG4_ROWS = 12, FIG4_COLS = 51;
 
     final String raster;
     final double strength, attPeak;
@@ -44,8 +47,19 @@ public enum LaminartStimuli {
     public Input input() { return input(FIG1_PAD); }
 
     /** As {@link #input()} with the Fig 1 crop pad a parameter (RDR-096 A6's FIG1_PAD reading); Figs 3 to 5 ignore it. */
-    public Input input(int pad) {
+    public Input input(int pad) { return input(pad, 0); }
+
+    /**
+     * As {@link #input(int)} with {@code colPad} empty columns added beyond each edge of the Fig 4 grid (RDR-097: 12, so
+     * 51 columns become 75 and the line's cells 6 to 43 sit at columns 17 to 54). Rows are not padded, so the grid's row
+     * edges remain. Only Fig 4 takes a column pad. {@link LaminartReadout} renumbers the cells so that 1 to 51 keep their
+     * meaning, and {@link #build(Bin, boolean, LaminartEquations.Params, int, double, int, LaminartEquations.Options)}
+     * moves the attention centre by the same {@code colPad} columns.
+     */
+    public Input input(int pad, int colPad) {
         if (pad < 0) throw new IllegalArgumentException("pad must not be negative: " + pad);
+        if (colPad < 0) throw new IllegalArgumentException("column pad must not be negative: " + colPad);
+        if (colPad > 0 && this != FIG4) throw new IllegalArgumentException("only Fig 4 takes a column pad: " + this);
         var r = LaminartData.stimulus(raster);
         int rows = r.rows(), cols = r.cols();
         double[] in;
@@ -58,9 +72,20 @@ public enum LaminartStimuli {
             }
             return new Input(pr, pc, in);
         }
-        in = new double[rows * cols];
-        for (int i = 0; i < in.length; i++) in[i] = r.v()[i] > 0 ? strength : 0;
-        return new Input(rows, cols, in);
+        int pc = cols + 2 * colPad;
+        in = new double[rows * pc];
+        for (int i = 0; i < rows; i++) for (int j = 0; j < cols; j++) in[i * pc + j + colPad] = r.v()[i * cols + j] > 0 ? strength : 0;
+        return new Input(rows, pc, in);
+    }
+
+    /**
+     * RDR-097's blank stimulus: zero input at every cell of the Fig 4 grid (12 rows, 51 columns and {@code colPad} more
+     * beyond each edge). With an attention peak it is the modulation check's stimulus: attention alone, from rest.
+     */
+    public static Input blankInput(int colPad) {
+        if (colPad < 0) throw new IllegalArgumentException("column pad must not be negative: " + colPad);
+        int cols = FIG4_COLS + 2 * colPad;
+        return new Input(FIG4_ROWS, cols, new double[FIG4_ROWS * cols]);
     }
 
     public LaminartEquations build(Bin bin, boolean fp32) {
@@ -76,5 +101,28 @@ public enum LaminartStimuli {
     public LaminartEquations build(Bin bin, boolean fp32, LaminartEquations.Params params, int pad, double attPeak) {
         var in = input(pad);
         return new LaminartEquations(in.rows(), in.cols(), in.image(), attPeak, ATT_ROW, ATT_COL, bin, fp32, true, params);
+    }
+
+    /**
+     * The copy for this stimulus with RDR-097's switches: {@code options} on the equations and {@code colPad} empty
+     * columns added beyond each edge of the Fig 4 grid, the attention centre moved by the same columns (attCol 5.5 + colPad). With colPad 0 and
+     * {@link LaminartEquations.Options#OFF} it is {@link #build(Bin, boolean, LaminartEquations.Params, int, double)}.
+     */
+    public LaminartEquations build(Bin bin, boolean fp32, LaminartEquations.Params params, int pad, double attPeak,
+                                   int colPad, LaminartEquations.Options options) {
+        var in = input(pad, colPad);
+        return new LaminartEquations(in.rows(), in.cols(), in.image(), attPeak, ATT_ROW, ATT_COL + colPad, bin, fp32, true,
+                                     params, options);
+    }
+
+    /**
+     * The blank stimulus on the Fig 4 grid with attention peak {@code attPeak} (0 for none), centred as Fig 4's is, and
+     * the switches of {@code options}; {@code colPad} as in {@link #input(int, int)}.
+     */
+    public static LaminartEquations buildBlank(Bin bin, boolean fp32, LaminartEquations.Params params, double attPeak,
+                                               int colPad, LaminartEquations.Options options) {
+        var in = blankInput(colPad);
+        return new LaminartEquations(in.rows(), in.cols(), in.image(), attPeak, ATT_ROW, ATT_COL + colPad, bin, fp32, true,
+                                     params, options);
     }
 }

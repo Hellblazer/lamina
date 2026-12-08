@@ -65,7 +65,7 @@ public final class LaminartEquations {
      * for {@link LaminartData#kernelDraw}; a draw has no bin, so a circuit with a seed must be built with
      * {@link Bin#CENTRE}, which the constructor enforces so that a seed-3 run cannot be mistaken for another reading).
      * {@link #PRINTED} holds the constants' own values, so the copy built with it
-     * is the printed model bit for bit. Each wither changes the one value it names.
+     * is the printed model. Each wither changes the one value it names.
      */
     public record Params(double tPlusV2Scale, double v21, double v12Y, double lambda, int kernelSeed) {
         public static final Params PRINTED = new Params(T_PLUS_V2_SCALE, V21, V12_4, LAMBDA, 0);
@@ -81,10 +81,41 @@ public final class LaminartEquations {
         public Params withKernelSeed(int v) { return new Params(tPlusV2Scale, v21, v12Y, lambda, v); }
     }
 
+    /**
+     * RDR-097's switches of the copy, each off by default; {@link #OFF} is the printed model and builds the copy that
+     * the constructors naming no options build. {@code LaminartRdr097InertnessTest} enforces that Figs 4 and 5 give readout
+     * and run-record text equal at nine digits to the committed RDR-096 records and saved states equal to a relative 1e-9;
+     * identity of the full state to the copy at fe88c6b was a manual hash check, recorded in
+     * docs/laminart/rdr-097/ledger.md, and no test enforces it.
+     *
+     * <ul>
+     * <li>{@code hV2Scale}: one factor on every tap of V2's layer 2/3 H kernels; 1 leaves the taps as printed.
+     * <li>{@code reflect}: a kernel tap that falls outside the grid reads the cell mirrored across the grid's edge, the
+     * edge cell itself not repeated (index -1 reads 1, index n reads n - 2; a reach past the opposite edge folds again).
+     * It applies to the layer 2/3 H kernels (eq 20), the layer 4 W kernels (eqs 19 and 18) and the simple-cell kernels
+     * of eqs 8-9. It does not apply to the retina (eqs 1-2) or the LGN (eq 7), which stay zero outside the grid.
+     * <li>{@code symmetrisedW}: each W kernel is replaced by the mean of itself and its left-right, up-down and
+     * both-axes mirror images, so that it equals each of them exactly.
+     * </ul>
+     */
+    public record Options(double hV2Scale, boolean reflect, boolean symmetrisedW) {
+        public static final Options OFF = new Options(1, false, false);
+
+        public Options {
+            if (!Double.isFinite(hV2Scale) || hV2Scale < 0) throw new IllegalArgumentException("H_V2 scale must be finite and not negative: " + hV2Scale);
+        }
+
+        public Options withHV2Scale(double v) { return new Options(v, reflect, symmetrisedW); }
+        public Options withReflect(boolean v) { return new Options(hV2Scale, v, symmetrisedW); }
+        public Options withSymmetrisedW(boolean v) { return new Options(hV2Scale, reflect, v); }
+    }
+
     record Tap(int da, int db, double w) {}
 
     final boolean fp32;
     final Params params;
+    /** The RDR-097 switches; {@link Options#OFF} for the printed model. */
+    final Options options;
     /** The kernel reading when {@code params.kernelSeed()} is 0; CENTRE with a seed. */
     final Bin bin;
     /** False for V1 alone (Phase 2): V2 is never stepped, so x_V2 stays 0 and eq 14's V21 term vanishes. */
@@ -95,12 +126,18 @@ public final class LaminartEquations {
     final double[] uPlus, uMinus, vPlus, vMinus, vPlusN, vMinusN, cellA, cellB;
     final double[] att;
     private final Tap[] g1;
-    private final Tap[][] doogPos, doogNeg;
+    final Tap[][] doogPos, doogNeg;
 
     // measurements
     public final double[] maxLambdaDt = new double[4], maxRateDt = new double[4];
     public double maxDxDt;
     public double t;
+    /**
+     * The per-cell rate trace: for each grid cell (index row * cols + col), the largest |dx/dt| of the last step over
+     * every population of both areas at that cell (the LGN's v+ and v-, and m, z and s of each orientation plane of V1
+     * and, when stepped, V2). Its largest value is {@link #maxDxDt}; read it with {@link #cellDxDt()}.
+     */
+    private final double[] cellRate;
 
     final class Area {
         final boolean isV1;
@@ -118,15 +155,18 @@ public final class LaminartEquations {
             wMinusM = new double[nk]; wPlusM = new double[nk]; hF = new double[nk]; tpS = new double[nk]; tmS = new double[nk];
             wPlus = wSet("w-plus", bin);
             wMinus = wSet("w-minus", bin);
-            h = new Tap[][] {taps(kernel(isV1 ? "h-v1-r1-k1" : "h-v2-r1-k1", bin)),
-                             taps(kernel(isV1 ? "h-v1-r2-k2" : "h-v2-r2-k2", bin))};
+            double hScale = isV1 ? 1 : options.hV2Scale();
+            h = new Tap[][] {taps(kernel(isV1 ? "h-v1-r1-k1" : "h-v2-r1-k1", bin), hScale),
+                             taps(kernel(isV1 ? "h-v1-r2-k2" : "h-v2-r2-k2", bin), hScale)};
             double sc = isV1 ? 1 : params.tPlusV2Scale();
             tPlus = new double[K][K];
             for (int r = 0; r < K; r++) for (int k = 0; k < K; k++) tPlus[r][k] = sc * T_PLUS[r][k];
         }
 
         private Tap[][][] wSet(String base, Bin bin) {
-            Kernel r1k1 = kernel(base + "-r1-k1", bin), r2k1 = kernel(base + "-r2-k1", bin);
+            // the symmetrised mean commutes with the quarter turn that makes the other plane's kernel, so the two
+            // printed kernels are symmetrised and the rest follow
+            Kernel r1k1 = wKernel(base + "-r1-k1", bin), r2k1 = wKernel(base + "-r2-k1", bin);
             var out = new Tap[K][K][];
             out[0][0] = taps(r1k1);
             out[1][0] = taps(r2k1);
@@ -134,6 +174,31 @@ public final class LaminartEquations {
             out[0][1] = taps(r2k1.rot90());
             return out;
         }
+    }
+
+    /** A W kernel: as read, or symmetrised when the switch is on. */
+    private Kernel wKernel(String name, Bin bin) {
+        var k = kernel(name, bin);
+        return options.symmetrisedW() ? symmetrised(k) : k;
+    }
+
+    /**
+     * The mean of a kernel and its left-right, up-down and both-axes mirror images, as a kernel. The mean of each
+     * group of four is computed once, from the group's top-left member, and written to all four places, so that the
+     * result equals each of its mirror images to the last bit and not only to rounding.
+     */
+    static Kernel symmetrised(Kernel k) {
+        int n = k.n();
+        var out = new double[n * n];
+        for (int a = 0; a <= (n - 1) / 2; a++) for (int b = 0; b <= (n - 1) / 2; b++) {
+            int a2 = n - 1 - a, b2 = n - 1 - b;
+            double m = (k.at(a, b) + k.at(a, b2) + k.at(a2, b) + k.at(a2, b2)) / 4;
+            out[a * n + b] = m;
+            out[a * n + b2] = m;
+            out[a2 * n + b] = m;
+            out[a2 * n + b2] = m;
+        }
+        return new Kernel(n, out);
     }
 
     /** One kernel file at the reading in force: the draw when the parameters name one, else the {@link Bin}. */
@@ -158,16 +223,24 @@ public final class LaminartEquations {
     /** @param params the varied parameters; {@link Params#PRINTED} is the printed model */
     public LaminartEquations(int rows, int cols, double[] input, double attPeak, double attRow, double attCol, Bin bin,
                              boolean fp32, boolean withV2, Params params) {
+        this(rows, cols, input, attPeak, attRow, attCol, bin, fp32, withV2, params, Options.OFF);
+    }
+
+    /** @param options RDR-097's switches; {@link Options#OFF} is the printed model */
+    public LaminartEquations(int rows, int cols, double[] input, double attPeak, double attRow, double attCol, Bin bin,
+                             boolean fp32, boolean withV2, Params params, Options options) {
         if (params.kernelSeed() > 0 && bin != Bin.CENTRE) {
             throw new IllegalArgumentException("a kernel draw (seed " + params.kernelSeed() + ") has no bin: build it with Bin.CENTRE, not " + bin);
         }
         this.params = params;
+        this.options = options;
         this.bin = bin;
         this.fp32 = fp32;
         this.withV2 = withV2;
         this.rows = rows;
         this.cols = cols;
         n = rows * cols;
+        cellRate = new double[n];
         g1 = gaussian(SIGMA1, 4);
         // eq 10: D^(k) for k = 1..2K, theta = pi (k - 1) / K, delta = sigma2 / 2; (i, j) = (col, row)
         doogPos = new Tap[2 * K][];
@@ -237,11 +310,14 @@ public final class LaminartEquations {
         return out.toArray(Tap[]::new);
     }
 
-    private Tap[] taps(Kernel k) {
+    private Tap[] taps(Kernel k) { return taps(k, 1); }
+
+    /** The taps of a kernel with every weight times {@code scale}; scale 1 is the weights as they are. */
+    private Tap[] taps(Kernel k, double scale) {
         int c = k.n() / 2;
         var out = new java.util.ArrayList<Tap>();
         for (int a = 0; a < k.n(); a++) for (int b = 0; b < k.n(); b++) {
-            double w = k.at(a, b);
+            double w = scale == 1 ? k.at(a, b) : k.at(a, b) * scale;
             if (w != 0) out.add(new Tap(a - c, b - c, r(w)));
         }
         return out.toArray(Tap[]::new);
@@ -260,9 +336,43 @@ public final class LaminartEquations {
         }
     }
 
+    /**
+     * The convolution at the sites that the reflecting boundary covers (layer 2/3 H, layer 4 W, simple cells of eqs
+     * 8-9): {@link #conv} unless the switch is on. The retina and LGN call {@link #conv} directly.
+     */
+    void convSite(double[] src, int srcOff, Tap[] taps, double[] dst, int dstOff, boolean accumulate) {
+        if (options.reflect()) convReflect(src, srcOff, taps, dst, dstOff, accumulate);
+        else conv(src, srcOff, taps, dst, dstOff, accumulate);
+    }
+
+    /** As {@link #conv} with a tap outside the lattice reading the mirrored cell: every tap contributes. */
+    private void convReflect(double[] src, int srcOff, Tap[] taps, double[] dst, int dstOff, boolean accumulate) {
+        for (int i = 0; i < rows; i++) for (int j = 0; j < cols; j++) {
+            double acc = accumulate ? dst[dstOff + i * cols + j] : 0;
+            for (var t : taps) {
+                int p = mirror(i + t.da, rows), q = mirror(j + t.db, cols);
+                acc = r(acc + r(t.w * src[srcOff + p * cols + q]));
+            }
+            dst[dstOff + i * cols + j] = acc;
+        }
+    }
+
+    /**
+     * An index mirrored across the edges of 0..n-1, the edge cell not repeated: -1 is 1, n is n - 2. A reach past the
+     * opposite edge folds again (period 2 (n - 1)); a single cell has nothing to mirror.
+     */
+    static int mirror(int p, int n) {
+        if (p >= 0 && p < n) return p;
+        if (n == 1) return 0;
+        int period = 2 * (n - 1);
+        int m = Math.floorMod(p, period);
+        return m < n ? m : period - m;
+    }
+
     /** One K57 step. */
     public void step(double dt) {
         maxDxDt = 0;
+        java.util.Arrays.fill(cellRate, 0);
         // stage 1: reductions from the state at t
         var xSum = new double[n];
         for (int i = 0; i < n; i++) xSum[i] = r(v1.x[i] + v1.x[n + i]);
@@ -273,8 +383,8 @@ public final class LaminartEquations {
         if (withV2) reductions(v2);
         // stage 2: Euler from t
         for (int i = 0; i < n; i++) { // eqs 4-5
-            vPlusN[i] = lgn(vPlus[i], uPlus[i], cellA[i], cellB[i], dt);
-            vMinusN[i] = lgn(vMinus[i], uMinus[i], cellA[i], cellB[i], dt);
+            vPlusN[i] = lgn(vPlus[i], uPlus[i], cellA[i], cellB[i], dt, i);
+            vMinusN[i] = lgn(vMinus[i], uMinus[i], cellA[i], cellB[i], dt, i);
         }
         integrate(v1, dt);
         if (withV2) integrate(v2, dt);
@@ -291,10 +401,10 @@ public final class LaminartEquations {
         t += dt;
     }
 
-    private double lgn(double v, double u, double a, double b, double dt) {
+    private double lgn(double v, double u, double a, double b, double dt, int cell) {
         double p = r(pos(u) * r(1 + a));
         double rate = r(r(-v + r((1 - v) * p)) - r((1 + v) * b));
-        record(Pop.V, DELTA_V * (1 + p + b), rate * DELTA_V, dt);
+        record(Pop.V, DELTA_V * (1 + p + b), rate * DELTA_V, dt, cell);
         return r(v + r(dt * r(DELTA_V * rate)));
     }
 
@@ -304,8 +414,8 @@ public final class LaminartEquations {
         for (int k = 0; k < K; k++) {
             int o = k * n;
             java.util.Arrays.fill(a.wMinusM, o, o + n, 0);
-            for (int rr = 0; rr < K; rr++) conv(a.m, rr * n, a.wMinus[rr][k], a.wMinusM, o, true);
-            conv(fz, o, a.h[k], a.hF, o, false);
+            for (int rr = 0; rr < K; rr++) convSite(a.m, rr * n, a.wMinus[rr][k], a.wMinusM, o, true);
+            convSite(fz, o, a.h[k], a.hF, o, false);
             for (int i = 0; i < n; i++) {
                 double tp = 0, tm = 0;
                 for (int rr = 0; rr < K; rr++) {
@@ -324,16 +434,16 @@ public final class LaminartEquations {
             // eq 19 (additive): -m + eta- x - m f(sum W- m)
             double fm = f(a.wMinusM[c]);
             double rm = r(r(-a.m[c] + r(ETA_MINUS * a.x[c])) - r(a.m[c] * fm));
-            record(Pop.M, DELTA_M * (1 + fm), rm * DELTA_M, dt);
+            record(Pop.M, DELTA_M * (1 + fm), rm * DELTA_M, dt, i);
             a.mN[c] = r(a.m[c] + r(dt * r(DELTA_M * rm)));
             // eq 20: -z + (1 - z)(lambda [y]+ + sum H F(z) + a_excit att) - (z + psi) sum_r T+ s
             double p = r(r(r(params.lambda() * pos(a.y[c])) + a.hF[c]) + r(A_EXCIT * att[i]));
             double rz = r(r(-a.z[c] + r((1 - a.z[c]) * p)) - r((a.z[c] + PSI) * a.tpS[c]));
-            record(Pop.Z, DELTA_Z * (1 + p + a.tpS[c]), rz * DELTA_Z, dt);
+            record(Pop.Z, DELTA_Z * (1 + p + a.tpS[c]), rz * DELTA_Z, dt, i);
             a.zN[c] = r(a.z[c] + r(dt * r(DELTA_Z * rz)));
             // eq 21 (additive, sum over r class T): -s + sum H F(z) + a_inhib att - s sum_r T- s
             double rs = r(r(r(-a.s[c] + a.hF[c]) + r(A_INHIB * att[i])) - r(a.s[c] * a.tmS[c]));
-            record(Pop.S, DELTA_S * (1 + a.tmS[c]), rs * DELTA_S, dt);
+            record(Pop.S, DELTA_S * (1 + a.tmS[c]), rs * DELTA_S, dt, i);
             a.sN[c] = r(a.s[c] + r(dt * r(DELTA_S * rs)));
         }
     }
@@ -344,7 +454,7 @@ public final class LaminartEquations {
     /** The population and |dx/dt| of the largest rate in the last step. */
     public String worst() { return worstPop + " " + worstVal; }
 
-    private void record(Pop p, double lambda, double dxdt, double dt) {
+    private void record(Pop p, double lambda, double dxdt, double dt, int cell) {
         int o = p.ordinal();
         // the first NaN rate of a step is the worst (where it began); a NaN anywhere makes maxDxDt NaN
         if (Double.isNaN(dxdt) ? !Double.isNaN(maxDxDt) : Math.abs(dxdt) >= maxDxDt) { worstPop = p; worstVal = dxdt; }
@@ -352,6 +462,42 @@ public final class LaminartEquations {
         maxRateDt[o] = Math.max(maxRateDt[o], Math.abs(dxdt * dt));
         if (Double.isNaN(dxdt) || Double.isNaN(maxDxDt)) maxDxDt = Double.NaN;
         else maxDxDt = Math.max(maxDxDt, Math.abs(dxdt));
+        // the same rule per cell: a NaN rate makes the cell's NaN, and it stays NaN
+        if (Double.isNaN(dxdt)) cellRate[cell] = Double.NaN;
+        else if (!Double.isNaN(cellRate[cell])) cellRate[cell] = Math.max(cellRate[cell], Math.abs(dxdt));
+    }
+
+    /** The per-cell rate trace of the last step, a copy: index row * cols + col; see {@link #cellRate}. */
+    public double[] cellDxDt() { return cellRate.clone(); }
+
+    /** The per-cell rate trace of the last step at one cell (0-indexed). */
+    public double cellDxDt(int row, int col) { return cellRate[row * cols + col]; }
+
+    /** The largest value of the per-cell trace, NaN if any cell is NaN: equal to {@link #maxDxDt} at every step. */
+    public double cellDxDtMax() {
+        double mx = 0;
+        for (double v : cellRate) {
+            if (Double.isNaN(v)) return Double.NaN;
+            mx = Math.max(mx, v);
+        }
+        return mx;
+    }
+
+    /**
+     * Adds {@code delta} to V2's layer 2/3 z in orientation plane {@code k} (0 vertical, 1 horizontal) on grid row
+     * {@code row}, columns {@code col0} to {@code col1} inclusive (all 0-indexed), then rebuilds the equilibria from
+     * the changed state as {@link #loadState} does. The RDR-097 Phase 0 step 4 perturbation is
+     * {@link LaminartReadout#perturbV2Row5}.
+     */
+    public void addToV2Z(int k, int row, int col0, int col1, double delta) {
+        if (k < 0 || k >= K || row < 0 || row >= rows || col0 < 0 || col1 >= cols || col0 > col1) {
+            throw new IllegalArgumentException("not a cell range of a " + rows + " x " + cols + " lattice: plane " + k + " row " + row + " cols " + col0 + ".." + col1);
+        }
+        for (int c = col0; c <= col1; c++) {
+            int i = k * n + row * cols + c;
+            v2.z[i] = r(v2.z[i] + delta);
+        }
+        equilibria();
     }
 
     /** Eqs 8-12 from the current v, into V1's C. */
@@ -366,8 +512,8 @@ public final class LaminartEquations {
         var ll = new double[n];
         var sk = new double[2 * K][n];
         for (int k = 0; k < 2 * K; k++) {
-            conv(on, 0, doogPos[k], rr, 0, false); // eq 8, [D]+
-            conv(off, 0, doogNeg[k], ll, 0, false); // eq 9, [-D]+
+            convSite(on, 0, doogPos[k], rr, 0, false); // eq 8, [D]+
+            convSite(off, 0, doogNeg[k], ll, 0, false); // eq 9, [-D]+
             for (int i = 0; i < n; i++) sk[k][i] = r(GAMMA * pos(r(r(rr[i] + ll[i]) - Math.abs(r(rr[i] - ll[i]))))); // eq 11
         }
         for (int k = 0; k < K; k++) for (int i = 0; i < n; i++) v1.c[k * n + i] = r(sk[k][i] + sk[k + K][i]); // eq 12
@@ -379,7 +525,7 @@ public final class LaminartEquations {
             for (int k = 0; k < K; k++) {
                 int o = k * n;
                 java.util.Arrays.fill(a.wPlusM, o, o + n, 0);
-                for (int rr = 0; rr < K; rr++) conv(a.m, rr * n, a.wPlus[rr][k], a.wPlusM, o, true);
+                for (int rr = 0; rr < K; rr++) convSite(a.m, rr * n, a.wPlus[rr][k], a.wPlusM, o, true);
             }
         }
         for (int c = 0; c < n * K && withV2; c++) { // eq 22 at equilibrium
