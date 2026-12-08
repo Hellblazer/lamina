@@ -135,8 +135,21 @@ final class Rdr097Scorer {
     static final List<Measure> GUARD = List.of(Measure.G1, Measure.G2, Measure.G3);
 
     /**
-     * The guard at a tier: every one of G1 to G3 that the printed model meets at that tier is still met by the setting.
-     * NO when a criterion the printed model meets is not met; UNKNOWN when that is not yet decided.
+     * The guard for an outcome claimed at a tier (RDR-097 Technical Design). The rest-tier guard always applies, since
+     * every outcome that names a setting is guarded by the criteria the printed model meets from rest; a robust-tier
+     * claim adds the robust-tier guard. A setting that breaks G1 or G3 at rest therefore fails the guard for a robust
+     * claim even when it meets G2 at the robust tier. NO when any required criterion is not met at either tier;
+     * otherwise UNKNOWN while either tier is not yet decided. Scoring an outcome calls this, not {@link #guardPreserved}.
+     */
+    static Tri guard(Score setting, Score printed, Tier claimed) {
+        Tri rest = guardPreserved(setting, printed, Tier.REST);
+        return claimed == Tier.REST ? rest : rest.and(guardPreserved(setting, printed, Tier.ROBUST));
+    }
+
+    /**
+     * The guard at one tier, the building block of {@link #guard}: every one of G1 to G3 that the printed model meets at
+     * that tier is still met by the setting at that tier. NO when a criterion the printed model meets is not met;
+     * UNKNOWN when that is not yet decided. Alone it does not guard a robust-tier claim at rest.
      */
     static Tri guardPreserved(Score setting, Score printed, Tier tier) {
         Tri out = Tri.YES;

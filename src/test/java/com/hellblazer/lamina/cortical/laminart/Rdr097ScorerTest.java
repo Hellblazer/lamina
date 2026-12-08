@@ -311,6 +311,87 @@ class Rdr097ScorerTest {
         assertEquals(U, Rdr097Scorer.guardPreserved(partial, printed, Tier.REST));
     }
 
+    /** The printed model as measured: G1 to G3 met at rest, only G2 at the robust tier (G1 and G3 fail at their counting start 2). */
+    static Rdr097Scorer.Score printedAsMeasured() {
+        var printed = score(records(r -> r.start() == Start.START2 && r.stim().equals("FIG1_LOW_ALONE") ? withCells(r, fig1(.9, .9))
+                                         : r.start() == Start.START2 && r.stim().equals("FIG3B") ? withCells(r, fig3(.9)) : r));
+        assertEquals(Y, printed.tier(Measure.G1, Tier.REST));
+        assertEquals(Y, printed.tier(Measure.G2, Tier.REST));
+        assertEquals(Y, printed.tier(Measure.G3, Tier.REST));
+        assertEquals(N, printed.tier(Measure.G1, Tier.ROBUST));
+        assertEquals(Y, printed.tier(Measure.G2, Tier.ROBUST));
+        assertEquals(N, printed.tier(Measure.G3, Tier.ROBUST));
+        return printed;
+    }
+
+    @Test
+    void aRobustClaimFailsTheGuardWhenG3BreaksAtRestThoughG2HoldsRobustly() {
+        var printed = printedAsMeasured();
+        var breaks3 = score(records(r -> r.stim().equals("FIG3B") && r.start() == Start.REST ? withCells(r, fig3(.9)) : r));
+        assertEquals(Y, breaks3.tier(Measure.G2, Tier.ROBUST));
+        assertEquals(Y, Rdr097Scorer.guardPreserved(breaks3, printed, Tier.ROBUST), "the robust tier alone misses it: G3 is not required there");
+        assertEquals(N, Rdr097Scorer.guardPreserved(breaks3, printed, Tier.REST));
+        assertEquals(N, Rdr097Scorer.guard(breaks3, printed, Tier.ROBUST));
+        assertEquals(N, Rdr097Scorer.guard(breaks3, printed, Tier.REST));
+    }
+
+    @Test
+    void aRobustClaimFailsTheGuardWhenG1BreaksAtRestThoughG2HoldsRobustly() {
+        var printed = printedAsMeasured();
+        var breaks1 = score(records(r -> r.stim().equals("FIG1_LOW_FLANKERS") && r.start() == Start.REST ? withCells(r, fig1(.1, .1)) : r));
+        assertEquals(N, breaks1.tier(Measure.G1, Tier.REST));
+        assertEquals(Y, breaks1.tier(Measure.G2, Tier.ROBUST));
+        assertEquals(Y, Rdr097Scorer.guardPreserved(breaks1, printed, Tier.ROBUST));
+        assertEquals(N, Rdr097Scorer.guard(breaks1, printed, Tier.ROBUST));
+        assertEquals(N, Rdr097Scorer.guard(breaks1, printed, Tier.REST));
+    }
+
+    @Test
+    void aSettingThatMeetsAllThreeAtRestButLosesG2RobustlyPassesForRestAndFailsForRobust() {
+        var printed = printedAsMeasured();
+        var losesG2 = score(records(r -> r.stim().equals("FIG1_HIGH_FLANKERS") && r.start() != Start.REST ? withCells(r, fig1(.9, .9)) : r));
+        assertEquals(Y, losesG2.tier(Measure.G2, Tier.REST));
+        assertEquals(N, losesG2.tier(Measure.G2, Tier.ROBUST));
+        assertEquals(Y, Rdr097Scorer.guard(losesG2, printed, Tier.REST));
+        assertEquals(N, Rdr097Scorer.guard(losesG2, printed, Tier.ROBUST));
+    }
+
+    @Test
+    void aSettingThatKeepsEverythingPassesForBothClaims() {
+        var printed = printedAsMeasured();
+        var good = score(records(r -> r));
+        assertEquals(Y, Rdr097Scorer.guard(good, printed, Tier.REST));
+        assertEquals(Y, Rdr097Scorer.guard(good, printed, Tier.ROBUST));
+    }
+
+    @Test
+    void theComposedGuardIsUnknownWhenARestRecordIsMissingEvenThoughTheRobustTierAloneIsMet() {
+        var printed = printedAsMeasured();
+        var partial = score(records(r -> r.stim().equals("FIG3A") && r.start() == Start.REST ? null : r));
+        assertEquals(Y, Rdr097Scorer.guardPreserved(partial, printed, Tier.ROBUST), "G3 is not required at the robust tier");
+        assertEquals(U, Rdr097Scorer.guardPreserved(partial, printed, Tier.REST));
+        assertEquals(U, Rdr097Scorer.guard(partial, printed, Tier.ROBUST));
+        assertEquals(U, Rdr097Scorer.guard(partial, printed, Tier.REST));
+    }
+
+    @Test
+    void aBrokenCriterionOutranksAMissingOneInTheComposedGuard() {
+        var printed = printedAsMeasured();
+        var mixed = score(records(r -> r.stim().equals("FIG3A") && r.start() == Start.REST ? null
+                                       : r.stim().equals("FIG1_LOW_FLANKERS") && r.start() == Start.REST ? withCells(r, fig1(.1, .1)) : r));
+        assertEquals(N, Rdr097Scorer.guard(mixed, printed, Tier.ROBUST));
+    }
+
+    @Test
+    void aRobustTierBreakOutranksAnUndecidedRestTier() {
+        var printed = printedAsMeasured();
+        var mixed = score(records(r -> r.stim().equals("FIG3A") && r.start() == Start.REST ? null
+                                       : r.stim().equals("FIG1_HIGH_FLANKERS") && r.start() != Start.REST ? withCells(r, fig1(.9, .9)) : r));
+        assertEquals(U, Rdr097Scorer.guardPreserved(mixed, printed, Tier.REST));
+        assertEquals(N, Rdr097Scorer.guardPreserved(mixed, printed, Tier.ROBUST));
+        assertEquals(N, Rdr097Scorer.guard(mixed, printed, Tier.ROBUST), "the tiers compose with NO over UNKNOWN");
+    }
+
     // ---------------------------------------------------------------- missing records
 
     @Test
