@@ -29,11 +29,14 @@ The run results (lamina f6e45cb; ledger `docs/laminart/rdr-096/ledger.md`, "Step
   for 5c one envelope failure and two draws that did not converge on the Fig 5 stimuli fail it together.
 
 The scorer's cause label is "envelope" for 1b, 1c, 3e and 4c, as the pre-declared rule computes it. Underneath, for
-every figure except 3e the cause is attractor selection, not smooth kernel sensitivity. The draws' end states are
-bimodal against the printed CENTRE state: on Fig 1 low-contrast alone one draw is 0.002 away and seven are 0.14 to
-0.16; on Fig 4 two draws are 0.002 away and the rest 0.10 to 0.17; Fig 5 splits 0.006 to 0.019 against 0.14 to 0.16.
-The four readings themselves span 0.11 to 0.16 on these stimuli. Only the Fig 3 stimuli (draws 0.000 to 0.042 from
-CENTRE) look like a plain narrow envelope.
+1b, 4c and 5c the cause is attractor selection, not smooth kernel sensitivity: most draws end about 0.14 from the
+printed CENTRE state, with at most a few near it. On Fig 1 low-contrast alone one draw is 0.002 away and seven are
+0.14 to 0.16; with flankers all eight are 0.15 to 0.21; on Fig 4 two draws are 0.002 away and the rest 0.10 to 0.17;
+Fig 5 splits 0.006 to 0.019 against 0.14 to 0.16. The four readings themselves span 0.11 to 0.16 on these stimuli.
+Figs 1c and 3e (draws 0.002 to 0.038 and 0.000 to 0.042 from CENTRE) are plain narrow envelopes.
+
+The work and result on one page: `docs/laminart/rdr-096/summary.png` (regenerate with
+`python3 docs/laminart/rdr-096/render_summary.py`).
 
 | Gap | State at close |
 | --- | --- |
@@ -134,8 +137,8 @@ No category reaches two instances.
   were started. Any future fit to these figures needs a stated start protocol, and the protocol is itself a candidate
   difference.
 - That the printed model is multistable, so its from-rest state is one of several. The power control's "envelope"
-  failures on Figs 1b, 1c, 4c and 5c are mostly draws landing on other attractors; better-digitized kernels would
-  narrow Fig 3e's envelope but would not by themselves remove attractor selection.
+  failures on Figs 1b, 4c and 5c are mostly draws landing on other attractors; better-digitized kernels would
+  bear on Figs 1c and 3e but would not by themselves remove attractor selection.
 - The mechanism claims in the Problem Statement (the V2 runaway, the change between T+ 0.7 and 0.8, no runaway at
   T+ 1.0) came from single from-rest runs. They describe one attractor and need re-reading in that light.
 
