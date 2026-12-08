@@ -454,3 +454,5 @@ or Q2.
 ## Revision History
 
 - 2026-12-08: Draft, from RDR-097's close (ART-uqjn).
+- 2026-12-08: Gate round 1 — BLOCKED (1 Critical, 7 Significant); blob `1252580ee11c`; critique `dyad_rdr/098-gate-critique-2026-12-08-r1`.
+- 2026-12-08: Gate round 2 — PASSED (0 Critical, 3 Significant, 0 ship-blocker(s)); blob `8463c444c17d`; critique `dyad_rdr/098-gate-critique-2026-12-08-r2`.
