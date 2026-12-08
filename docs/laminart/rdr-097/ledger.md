@@ -60,6 +60,9 @@ modulation check's runs (`BLANK.p<peak>.rest`) go in the directory of the circui
 | 4, V12^4 = 2 | `p2-v12y-2` |
 | 5, symmetrised W (only if Phase 0 step 4 leaves it open) | `p2-symw` |
 | 6, attention peak 0.05, 0.1, 0.2 | the directory of the circuit it runs on; `p2-printed` for the printed circuit |
+| 7, V1 T+ scale 1.25; H_V1 scale 0.7, each alone (the two Phase 0 step 6 sent on) | `p2-v1tplus-1.25`, `p2-hv1-0.7` |
+
+Step 7's two rows were added after Phase 0 step 6, before any Phase 2 run: the layout above predates the V1 levers.
 
 Each setting runs Figs 4 and 5, attention on and attention off, from rest and starts 1 to 3.
 
