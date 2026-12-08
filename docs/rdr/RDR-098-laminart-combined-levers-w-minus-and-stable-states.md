@@ -130,7 +130,7 @@ in lamina, except where marked inferred.
   H), so a combination is not redundant with its parts. Whether they interact is unknown (inferred, not run).
 - The 1e-7 rule stopped one known run on a saddle (Gap 2). A saddle's unstable mode grows from rounding with an e-fold
   time near 230 time units in the known case, so continuing an end state for 3000 units multiplies an unstable mode of
-  that rate by about e^13, far above rounding.
+  that rate by about e^13, which takes a 1e-6 perturbation on that mode to order 1.
 - The symmetric state is unstable on Fig 4 under the printed and symmetrised kernels (Gap 3).
 - W- as printed saturates eq 19; W- times 0.2 changes the regime on Fig 4 (Gap 4).
 - Attention's printed direct term into layer 2/3 is at most 0.054, and the line sits just below threshold without it
@@ -138,8 +138,9 @@ in lamina, except where marked inferred.
 
 ### Critical Assumptions
 
-- A1: a perturbation test over 3000 time units separates stable states from saddles with e-fold times up to about 1000.
-  A slower unstable mode would pass as stable. Checked in Phase 0 step 1 against the one known saddle.
+- A1: the stability check's reach (the slowest unstable mode it detects in 3000 units) covers the saddles that matter
+  here. The known saddle's e-fold time is about 230; the estimated reach is below 650. Phase 0 step 1 measures the
+  reach on synthetic systems with known modes. A slower unstable mode would pass as stable.
 - A2: the text's W- ("a little stronger" than W+, whose bar tops at 0.6) corresponds to a peak W- of about 0.6 to 1.0,
   that is W- times 0.15 to 0.25. This is a reading, not a printed value.
 - A3: the RDR-097 measures, thresholds and start rule remain the right test. They are reused so the two RDRs' results
@@ -159,23 +160,35 @@ here, before any run.
 New switch in the copy, off by default: `wMinusScale`, one factor on every tap of V1's and V2's W- kernels (eq 19); 1
 leaves them as printed. With it at 1, every readout must equal the committed RDR-097 records exactly.
 
-Stability check (`Rdr098Stability`). Input: a saved end state, its stimulus, setting and attention peak. It makes three
-continuations of 3000 time units from that state, each with the same integrator and step as the run:
+Stability check (`Rdr098Stability`). Input: a saved end state, its stimulus, setting and attention peak. A run stops at
+the first step whose largest rate is at or below 1e-7 (`LaminartRun.java:163`), so its end state is still moving, by
+about the rate times the time constant of its slowest mode. The check is built so that this drift cancels. It makes
+three continuations of 3000 time units from the end state, each with the run's integrator and step (explicit Euler,
+dt 0.1):
 
 - C0, unperturbed;
-- C+, the end state plus a row-symmetric perturbation;
-- C-, the end state plus a row-antisymmetric perturbation (row r and row 11 - r get opposite signs).
+- P1 and P2, the end state plus a perturbation.
 
-Each perturbation is seeded (seed 98000 for C+, 98001 for C-), drawn uniformly per state variable, mirrored as stated,
-and scaled so its largest entry is 1e-6; a variable bounded below by 0 is not pushed below 0. Let d(t) be the largest
-absolute difference between the continuation's state and the end state. The verdict is:
+A perturbation touches only the cortical populations m, z and s of V1 and V2. The LGN arrays, hF, and the algebraic x
+and y are left as saved (`Rdr096Step0.stateArrays`). It is drawn uniformly per variable from a seeded generator (seed
+98000 for P1, 98001 for P2) and scaled so its largest entry is 1e-6. On Figs 4 and 5, whose 12-row grids are exactly
+row-symmetric about row 5.5, P1 is mirrored row-symmetric and P2 row-antisymmetric (row r and row 11 - r equal or
+opposite). On every other stimulus P1 and P2 are two unmirrored draws. An entry that would take a variable below its
+lower bound is not applied; the share of entries dropped is recorded with the result.
 
-- stable: in C0 the largest rate at the end is at or below 1e-7 and every readout moved by less than 1e-4, and in C+
-  and C- d(3000) is at most 0.1 times d(0);
-- unstable: in C0 any readout moved by 1e-4 or more, or in C+ or C- d(3000) is at least 10 times d(0);
+Let d1(t) and d2(t) be the largest absolute difference between P1 or P2 and C0 at the same t, over the perturbed
+populations, so the drift both share cancels. Let r(t) be C0's largest rate. The verdict is:
+
+- unstable: d1(3000) or d2(3000) is at least 10 times its value at t = 0, or r(3000) is at least 10 times r(0) (C0
+  leaving the state by itself, as a run that stopped near a saddle does);
+- stable: d1(3000) and d2(3000) are each at most 0.1 times their value at t = 0, and r(3000) is at most r(0);
 - undecided: neither.
 
 A measure counts as met at a tier only when every end state it reads is stable. Undecided counts as not met.
+
+Reach. Only part of a perturbation lies on any one unstable mode, so the slowest unstable mode the check can detect has
+an e-fold time below 3000 / ln(100), about 650, and shorter for a partial projection (estimated, not measured). Phase 0
+step 1 measures the reach, and the measured value is the one stated with every result.
 
 Measures, thresholds, start rule, tiers and the modulation check are RDR-097's (Technical Design there), with one
 addition for diagnosis only: N, the signed horizontal-plane z and the signed vertical-plane z at cells 44 to 46, row
@@ -226,14 +239,15 @@ held states.
 
 ### Risks and Mitigations
 
-- The check's thresholds are wrong: validated in Phase 0 step 1 against a known saddle and a known stable state before
-  anything is scored.
-- A slow unstable mode passes as stable (A1): reported as a limit; any admitted setting is continued a further 10000
-  units in Phase 2.
+- The check's thresholds are wrong: validated in Phase 0 step 1, before anything is scored, on synthetic systems with
+  known modes (including a stable state stopped by the rate rule, the case where the end state still drifts) and on the
+  copy's known saddle, its zero state and a tightened copy state.
+- A slow unstable mode passes as stable (A1): the measured reach is stated with every result, and each admitted
+  setting's Fig 4 and Fig 5 rest end states get a 10000-unit check in Phase 2.
 
 ### Failure Modes
 
-- Phase 0 step 1 fails either control: stop, fix the check, re-run step 1. No Phase 1 run is scored until it passes.
+- Phase 0 step 1 fails any control: stop, fix the check, re-run step 1. No Phase 1 run is scored until it passes.
 - The recheck in Phase 0 step 2 finds RDR-097 rest states unstable: recorded as a finding about RDR-097's runs; RDR-097
   is not reopened.
 
@@ -245,13 +259,22 @@ RDR-097 closed (done). The copy and `Rdr097*` harness at lamina develop.
 
 ### Minimum Viable Validation
 
-Phase 0 step 1: the check calls the known saddle unstable and the zero state stable.
+Phase 0 step 1: every control below gives its stated verdict.
 
 ### Phase 0: The stability check, the recheck and the attention control
 
-1. Add `wMinusScale` and `Rdr098Stability`, with tests: `wMinusScale` 1 reproduces RDR-097 records exactly; the check
-   calls RDR-097's `p2-symw` Fig 4 rest end state unstable and the blank, no-attention zero state stable. If either
-   control fails, stop here.
+1. Add `wMinusScale` and `Rdr098Stability`. The check is written over a step function, so it runs on the copy and on
+   small synthetic linear systems. Tests:
+   - `wMinusScale` 1 reproduces RDR-097 records exactly.
+   - Synthetic, drift case: a linear system with a stable slowest mode of time constant 400, started where its
+     largest rate first falls to 1e-7, reads stable.
+   - Synthetic, saddle: the same system with one unstable mode of e-fold time 230 reads unstable. The e-fold times
+     400, 650 and 1000 are run as well, and the slowest one read unstable is the check's measured reach.
+   - Copy: RDR-097's `p2-symw` Fig 4 rest end state reads unstable; the blank, no-attention zero state reads stable.
+   - Copy, tightened state: RDR-097's `p0-step1-v21-0` Fig 4 rest end state gets the same verdict as the same state
+     continued first until its largest rate is below 1e-12.
+
+   If any control fails, stop here.
 2. Recheck the rest end states of the printed model and of RDR-097's V2 T+ 0.8, 0.9 and 1.0 and H_V2 0.7 and 0.8 on
    FIG4 and FIG5 with attention on (12 checks, no new runs). Report each verdict next to its RDR-097 measures.
 3. Attention control, printed circuit: the blank stimulus at peak 0.02, from rest, with the modulation check and the
@@ -299,9 +322,13 @@ None.
 ## Test Plan
 
 - `wMinusScale` at 1 equals RDR-097 records exactly (inertness test, as RDR-097's).
-- `Rdr098Stability` on the known saddle and the zero state (Phase 0 step 1).
-- `Rdr098Stability` is deterministic: two calls on one end state give identical verdicts and d(t).
-- The perturbations are exactly row-symmetric and row-antisymmetric, largest entry 1e-6.
+- `Rdr098Stability` controls of Phase 0 step 1: the synthetic drift case and saddles, the copy's saddle, zero state and
+  tightened state.
+- `Rdr098Stability` verdict boundaries: on synthetic cases built to land just inside and just outside 0.1, 10 and the
+  rate rule, the verdict is the stated one.
+- `Rdr098Stability` is deterministic: two calls on one end state give identical verdicts, d1, d2 and r.
+- On Figs 4 and 5, P1 and P2 are exactly row-symmetric and row-antisymmetric on the entries applied, largest entry 1e-6,
+  and touch only m, z and s.
 
 ## Validation
 
