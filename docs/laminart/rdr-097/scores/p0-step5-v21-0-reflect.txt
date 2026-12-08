@@ -1,0 +1,7 @@
+RDR-097 Phase 0 step 5: Fig 4, V21 = 0 (V2 still coupled), the reflecting boundary, the grid unpadded, attention on (peak 0.02), from rest
+A confirmation: by the kernel support and the decoded state no edge reaches the tail, so S1 is expected to equal step 1's 0.0382 to within 0.001. A larger change is reported, and the rule decides as written. Rule: S1 < 0.02: V1's tail on Fig 4 is seeded by the grid's edges. S1 >= 0.02, or a run that does not converge: the tail is V1's own. This step does not decide P3 and adds no protocol finding for O3.
+FIG4: CONVERGED, t 3110.6, dt 0.100000, 0 stiffness restart(s)
+S1 = 0.038245 -> V1'S OWN (S1 >= 0.02)
+S1 minus 0.0382 = +0.000045: within 0.001 of step 1's S1, as the edge argument expects
+  step 1's record on disk (V21 = 0, printed boundary): CONVERGED, t 3298.8, dt 0.100000, 0 stiffness restart(s); S1 = 0.038245
+VERDICT: S1 >= 0.02: the tail is V1's own; step 6 runs.

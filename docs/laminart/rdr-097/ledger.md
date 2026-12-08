@@ -136,6 +136,7 @@ Records under runs/p0-*, scores under scores/p0-*.txt. Every run converged (or, 
 - Step 2, Fig 4 padded by 12 columns (1 run). S1 0.1580, S2 0.2916. P3 does not hold on this test. The pad adds columns only; the row edges remain.
 - Step 3, Fig 4 time course (1 run). t_L 3950 on both row readings, t_S 700. P4 does not hold.
 - Step 4, symmetrised W (2 runs). Control R2 0.1191 (largest rate 6.7e-4 at t = 40000); perturbed R2 0.1045 (1.98e-4). The control splits the rows, so P5 is undecided. Open limit: no step separates rounding seeding an unstable state from an asymmetric operation of the copy's own. Because P5 does not hold, Phase 2 step 5 (symmetrised W) runs when Phase 2 resumes.
+- Step 5, Fig 4 with V21 = 0 and the reflecting boundary, unpadded (1 run, 2026-12-08, lamina 771e412 on the lab host). Converged at t = 3110.6. S1 0.038245, equal to step 1's 0.038245 (change +0.000045 against 0.0382, within 0.001), as the edge argument expects. The tail is V1's own; step 6 runs.
 
 Phase 0 protocol findings for O3: none. P3 does not hold, P4 does not hold, and P5 is undecided, which is not a finding.
 
