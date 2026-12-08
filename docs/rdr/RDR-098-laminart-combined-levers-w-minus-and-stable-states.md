@@ -199,8 +199,8 @@ over its twelve settings would be hundreds of runs with no stated question behin
 
 ### Alternative 1: Port the 2000 paper's values
 
-Pros: a single named circuit from the literature. Cons: of its four changed values only V12^4 was untested in effect,
-and it did nothing; δz cannot move a unique fixed point. Rejected for this RDR (RDR-097 P7).
+Pros: a single named circuit from the literature. Cons: of its four changed values only V12^4 has been run, and it
+did not stop the runaway; δz cannot move a unique fixed point. Rejected for this RDR (RDR-097 P7).
 
 ### Alternative 2: Fit the free factors to the curves
 
