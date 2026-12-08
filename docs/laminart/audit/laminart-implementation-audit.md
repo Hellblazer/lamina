@@ -7,7 +7,7 @@ Scope: the FP64 reference copy `LaminartEquations.java` and its stimuli, readout
 The RDR-097 results are statements about the copy's balance of printed terms, not about broken code. No transcription defect was found in the copy or the kit. Three things need the RDR's attention before its results are read as statements about the paper:
 
 1. The 1e-7 convergence rule stops runs on a row-symmetric saddle. Converged near-zero R1 or R2 values do not show a stable symmetric state. The ledger's Phase 2 step 5 conclusion that Fig 4's row asymmetry comes from W is wrong (ledger lines 141 and 169). Confirmed by the kernels and stimuli agents, and by the kit agent in FP32.
-2. The printed W- magnitude is doubtful. Read as 0 to 4, it makes eq 19 saturate; the text calls W- "a little stronger" than W+, and the bars make it about 6.7 times stronger. Scaling W- by 0.2 removes the spread and symptoms 2 and 3 in the slow runs. The bar reading is not yet checked against the page images (see below).
+2. The printed W- magnitude is doubtful. Read as 0 to 4, it makes eq 19 saturate; the text calls W- "a little stronger" than W+, and the bars make it about 6.7 times stronger. Scaling W- by 0.2 removes the spread and symptoms 2 and 3 in the slow runs. The page images confirm the bar reading: both papers print W- 0 to 4 (see below), so the contradiction with the text is in the papers.
 3. Eqs 20 and 21 cannot cancel one-sided horizontal input, so the paper's negative values in Fig 4c are not reachable with the printed balance. Symptom 4 (weak attention) follows from the line sitting on its self-sustained branch, not from a mis-built attention input.
 
 So: the RDR-097 sweeps can tell us how the printed balance responds to a lever, but not that a lever reproduces the paper, until the W magnitude is settled and the convergence rule is replaced by a stability check.
@@ -35,7 +35,7 @@ Confirmed
 2. The convergence rule (largest rate at most 1e-7; `LaminartRun.java:163`, `LaminartGateRuns.java:41`) cannot tell a stable equilibrium from a slow saddle. Every CONVERGED outcome in RDR-096 and RDR-097 means "small rate", not "stable". Test: continue any converged end state 2000 to 10000 units and check that rate and readout stay small.
 
 Suspected
-3. Printed W- magnitude. Read as 0 to 4 it saturates eq 19; scaling by 0.2 changes symptoms 2 and 3. Test: re-read the Fig 7b colour bar from the page image (not yet done, see below), then sweep W- ×0.1, 0.15, 0.2, 0.5 on Figs 4 and 5 from rest.
+3. Printed W- magnitude. Read as 0 to 4 it saturates eq 19; scaling by 0.2 changes symptoms 2 and 3. The colour bar is confirmed as printed (see below). Test: sweep W- ×0.1, 0.15, 0.2, 0.5 on Figs 4 and 5 from rest.
 4. Eqs 20 and 21 balance: one-sided horizontal input cannot be cancelled (ψΣT+ is 0.42 in V1, 0.26 in V2), so z stays positive on horizontal-only cells. Test: check whether Fig 5c goes negative in the gaps; read vertical-plane z at the line ends under W- ×0.2.
 5. Symptom 4 (weak attention) sits on the line's self-sustained branch: bottom-up input alone leaves mid-line z at 0.19 to 0.20, against threshold 0.2; a_excit·att is at most 0.054. Test: V1 alone on Fig 4 with H_V1 = 0, attention 0.02 against 0.
 6. W kernel asymmetry (one bin) sets which row wins, not the split itself. Its origin (digitisation or learned asymmetry) is not stated in the papers.
