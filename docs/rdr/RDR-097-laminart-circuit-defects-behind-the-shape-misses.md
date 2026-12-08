@@ -773,3 +773,4 @@ peaks.
   horizontal-plane H_V1 kernel spans one row either side), so Phase 0 step 5 is restated as a confirmation expected to
   leave S1 at 0.0382; the estimate's method and the H_V1 screen's limit restated; the modulation-check exemption moved
   to the rule; stale counts corrected.
+- 2026-12-08: Re-accepted after gate round 3 (option 1 of the re-accept ask). Residual dispositions: (1) step 5 abea498 and 699f047, remainder ART-paqy.23; (2) H_V1 range abea498, 699f047; (3) step 6 reporting abea498; (4) decode test ART-paqy.21; (5) robust-tier guard abea498, scorer composition ART-paqy.22; (6) S2 abea498. Fix checks `dyad_rdr/097-fix-check-733b628bce1f` and `dyad_rdr/097-fix-check-34061de9b21e` (both 3/3 PASS); their counted items go to ART-paqy.23.
