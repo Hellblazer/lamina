@@ -1,0 +1,47 @@
+RDR-097 Phase 2 step 4: V12^4 = 2 (printed 5)
+setting p2-v12y-2: params=Params[tPlusV2Scale=0.625, v21=1.0, v12Y=2.0, lambda=1.5, kernelSeed=0] options=Options[hV2Scale=1.0, reflect=false, symmetrisedW=false] colPad=0
+Runs (Figs 4 and 5, attention on at peak 0.02 and attention off at peak 0, from rest and probe starts 1 to 3; 16 declared):
+  stimulus       start   outcome                 t  restarts
+  FIG4           rest    CONVERGED          2327.5         0
+  FIG4           start1  CONVERGED          1755.5         0
+  FIG4           start2  CONVERGED          1425.1         0
+  FIG4           start3  CONVERGED          1782.8         0
+  FIG5           rest    CONVERGED          3240.5         0
+  FIG5           start1  CONVERGED          1441.4         0
+  FIG5           start2  CONVERGED          1449.8         0
+  FIG5           start3  CONVERGED          1648.3         0
+  FIG4_ATT_OFF   rest    CONVERGED          6106.0         0
+  FIG4_ATT_OFF   start1  CONVERGED          4915.1         0
+  FIG4_ATT_OFF   start2  CONVERGED          1122.3         0
+  FIG4_ATT_OFF   start3  CONVERGED          1896.3         0
+  FIG5_ATT_OFF   rest    CONVERGED          2797.4         0
+  FIG5_ATT_OFF   start1  CONVERGED          1399.1         0
+  FIG5_ATT_OFF   start2  CONVERGED          2372.3         0
+  FIG5_ATT_OFF   start3  CONVERGED          2374.3         0
+16 of 16 runs on disk.
+
+Measures, attention on (peak 0.02); an * marks a start that does not count toward the robust tier (RDR-097, Start rule); a start that did not converge counts as not meeting; guard (G1 to G3): Phase 3
+      rest    robust 
+S1    NO      NO     
+  S1@FIG4: rest 0.201689 NO; start1 0.196238 NO; start2 0.196834 NO; start3 0.241601 NO; rest tier NO, robust tier NO
+  S1@FIG5: rest 0.198222 NO; start1 0.198222 NO; start2* 0.200020 NO; start3* 0.200020 NO; rest tier NO, robust tier NO
+S2    NO      NO     
+  S2@FIG4: rest 0.284626 NO; start1 0.272730 NO; start2 0.272060 NO; start3 0.324897 NO; rest tier NO, robust tier NO
+  S2@FIG5: rest 0.272528 NO; start1 0.272528 NO; start2* 0.277921 NO; start3* 0.277921 NO; rest tier NO, robust tier NO
+R1    NO      NO     
+  R1@FIG4: rest 0.177192 NO; start1 0.180744 NO; start2 0.181915 NO; start3 0.180903 NO; rest tier NO, robust tier NO
+  R1@FIG5: rest 0.113393 NO; start1 0.108739 NO; start2* 0.108735 NO; start3* 0.108979 NO; rest tier NO, robust tier NO
+R2    NO      NO     
+  R2@FIG4: rest 0.401429 NO; start1 0.299876 NO; start2 0.294494 NO; start3 0.325533 NO; rest tier NO, robust tier NO
+  R2@FIG5: rest 0.265407 NO; start1 0.265408 NO; start2* 0.188173 NO; start3* 0.213351 NO; rest tier NO, robust tier NO
+G4A   NO      NO     
+  G4A@FIG4: rest -0.021471 NO; start1 -0.027505 NO; start2 -0.019306 NO; start3 -0.017000 NO; rest tier NO, robust tier NO
+G5A   NO      NO     
+  G5A@FIG5: rest -0.072505 NO; start1 -0.075125 NO; start2* -0.076361 NO; start3* -0.076467 NO; rest tier NO, robust tier NO
+G5B   NO      NO     
+  G5B@FIG5: rest -0.019291 NO; start1 -0.042385 NO; start2* -0.042790 NO; start3* -0.036289 NO; rest tier NO, robust tier NO
+A (G4(a) attention on minus attention off, both from rest; diagnosis only) -0.009061
+
+Step 4, rest tier, attention on at peak 0.02 (observations; they decide nothing):
+  meet S1, S2, R1 and R2 (input of step 6): none
+  meet S2 (input of step 8): none
