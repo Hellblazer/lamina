@@ -369,7 +369,8 @@ printed circuit included) is also admitted at that peak when it passed the modul
 S1, S2, R1 and R2 at the rest tier at that peak. Each admitted pair runs on all 11 calibration stimuli from rest and
 starts 1 to 3 (44 runs; a pair whose circuit is already admitted at 0.02 re-runs only Figs 4 and 5, 8 runs).
 Only Figs 4 and 5 with attention on take the pair's peak; the other nine stimuli run as
-defined (the Fig 1 and Fig 3 stimuli and the attention-off stimuli have peak 0) (`dyad_rdr/097-research-8`). The RDR then closes with the first of these outcomes that applies, in this order:
+defined (the Fig 1 and Fig 3 stimuli and the attention-off stimuli have peak 0) (`dyad_rdr/097-research-8`). In the outcomes below, "a setting" is an admitted circuit and peak. The RDR then
+closes with the first of these outcomes that applies, in this order:
 
 - O1, cause found: a setting meets S1, S2, R1, R2, G4(a), G5(a) and G5(b) at the robust tier and preserves the guard.
 - O1r, cause found from rest: as O1 at the rest tier only.
