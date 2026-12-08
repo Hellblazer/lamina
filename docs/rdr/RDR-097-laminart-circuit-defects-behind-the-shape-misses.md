@@ -188,16 +188,18 @@ The saved end states hold V1's layer 2/3 pyramids z, interneurons s and horizont
 `Rdr096Step0.java:212-215`). Decoding them for this revision gives, on every cell past the line's end and in each of the
 three states read (Phase 0 step 1's Fig 4 and Fig 5, and RDR-096's T+ 1.0 Fig 4 run from rest,
 `docs/laminart/rdr-096/probes/bistability/CENTRE/FIG4.variant.fp64-state.gz`; rows 5 and 6), a horizontal-plane z
-equal, within 1e-7, to eq 20's equilibrium with no layer 4 term and no attention term:
+equal, within 1e-7, to eq 20's equilibrium with its layer 4 and attention terms at most 1e-12
+(`Rdr097TailDecodeTest`; the tail starts at cell 44 on Fig 4 and cell 42 on Fig 5):
 
     z = (Σ H F(z) - ψ Σ_r T+ s) / (1 + Σ H F(z) + Σ_r T+ s)
 
 So past the end, V1's tail is driven only by horizontal input H_V1 F(z) from the line's last cells, held down only by
 the interneuron term ψ T+ s; the vertical-plane interneurons there are 0, or at most 0.016 on the first cell past a Fig 5
-dash. Layer 4's [y]+ is 0 on those cells, and the attention Gaussian (sd 1.5 cells, centred on the line's left end) is
+dash. Layer 4's [y]+ is at most 1e-12 on those cells (about 1e-193 to 1e-176), and the attention Gaussian (sd 1.5 cells, centred on the line's left end) is
 negligible 35 or more columns from its centre. With V21 = 0 each tail ends 7 cells past the last line cell, within
 H_V1's reach: at cell 50 on Fig 4 (line end 43) and cell 48 on Fig 5 (last dash end 41); under T+ 1.0 Fig 4's ends at
-cell 49. Every tail value is below 0.2, the threshold Γ of the signal function F (eq 13, F(z) = max(z - Γ, 0)),
+cell 49 (the tail ends and the vertical-plane values are read from the states; the test asserts the equality, the
+two bounds and the next sentence). Every tail value is below 0.2, the threshold Γ of the signal function F (eq 13, F(z) = max(z - Γ, 0)),
 so the tail is subthreshold and passes nothing on. The cancellation of one-sided input that the Background describes is
 therefore incomplete in the copy, but only below threshold: no tail cell is driven above Γ by input from one side.
 
@@ -454,11 +456,11 @@ decode (Research Findings) or on the reading (`docs/laminart/rdr-097/phase1-read
 - V1's T-, the interneurons' mutual inhibition (eq 21). On the tail cells T- s is at most about 0.1 (s at most 0.38
   times 0.2506), so even removing T- would raise s, and the inhibition of z, by about a tenth at most there. Printed the same in both
   papers.
-- λ, eq 20's gain on layer 4. Layer 4's [y]+ is 0 on the tail cells, so λ acts only through the line's level, as T+
+- λ, eq 20's gain on layer 4. Layer 4's [y]+ is at most 1e-12 on the tail cells, so λ acts only through the line's level, as T+
   does. Its only printed alternative, 2.5 in Grossberg & Raizada (2000), raises the line and so would lengthen the tail
   (inferred, not run); a value below 1.5 has no printed support. In the copy λ is shared by both areas.
 - η+ in eq 18 (layer 6's on-centre into layer 4) and the W+ and W- kernels (layer 4's off-surround). They reach z only
-  through [y]+, which is 0 on the tail cells. η+ is printed 2.1 in both papers; the W scales are figures. Their balance
+  through [y]+, which is at most 1e-12 on the tail cells. η+ is printed 2.1 in both papers; the W scales are figures. Their balance
   is RDR-096's candidate A1 and is not this RDR's question.
 - Attention gain into V1 (a_excit and a_inhib in eqs 20 and 21, the att term in eq 15). The attention Gaussian is
   negligible on the tail cells. Attention's strength stays with Phase 2 step 6 (P6), which reads S1 at each peak.
@@ -700,7 +702,7 @@ because the paper's own curves are active there (research-4, -5). That the runaw
 Phase 0 step 1 before anything depended on it: it holds on Fig 5, and on Fig 4 V1 adds a tail of its own, which is why
 the revision exists. That the tail is V1's own and not the grid edges' is read from the decode and the H_V1 kernel's
 support, and Phase 0 step 5 confirms it before any V1 setting runs. That the tail is carried by H_V1 F(z) against ψ T+ s alone is read from three
-saved end states, within 1e-7, not assumed. The V2 levers' effect on Fig 1 is RDR-095's post-hoc record, re-run under the start rule in
+saved end states, within 1e-7, by `Rdr097TailDecodeTest`, not assumed. The V2 levers' effect on Fig 1 is RDR-095's post-hoc record, re-run under the start rule in
 Phase 3 for settings that pass Phase 2. The V1 levers have no record on Fig 1 or Fig 3; Phase 3's guard is the first
 place their effect there is seen. That a correct circuit meets every criterion from every start is not assumed: the printed model
 is the baseline, and the rest tier is reported separately.
