@@ -50,8 +50,8 @@ RDR-095's diagnosis, recorded in RDR-096 (lines 39-44), on Fig 1 from rest: V1 a
 at 0 (`LaminartV2RunawayTest`). RDR-096's post-mortem adds that these statements come from single from-rest runs of a
 model with several stable states. On Fig 4 the saved from-rest end state looks the same (decoded in the gate round 1
 critique and the fix check, `dyad_rdr/097-research-5`): V2 layer 2/3 on row 6 is 0.34 to 0.51 along the whole row,
-and V1's readout is 0.37 at cell 1 and 0.22 at cell 51. Of the levers Phase 2 screens, only T+ 1.0 has been run on Figs 4 and 5 (RDR-096's positive control, Key
-Discoveries); V21 = 0, which would show whether V2 is the cause there, has not.
+and V1's readout is 0.37 at cell 1 and 0.22 at cell 51. Of the levers Phase 2 screens, only T+ 1.0 has a recorded run on Figs 4 and 5 (RDR-095's post-hoc table in the
+RDR-096 ledger, and RDR-096's positive control); V21 = 0, which would show whether V2 is the cause there, has not.
 
 #### Gap 2: Attention does not shape the profile
 
@@ -144,7 +144,7 @@ convolution sites, and corrected numbers).
 - The H kernels are exactly mirror-symmetric; the W kernels are not, by one grey level (research-4).
 - The printed model does not meet every criterion from every start: G3 holds from rest and from probe start 1 only
   (gate round 2 critique). Any start rule needs the printed model as its baseline.
-- T+ 1.0, the only Phase 2 lever run on Figs 4 and 5 so far (research-7), meets a 0.02 spread bar on Fig 5 from rest (0.013) but not on Fig 4 (0.024),
+- T+ 1.0, the only Phase 2 lever with a recorded run on Figs 4 and 5 (RDR-096 ledger), meets a 0.02 spread bar on Fig 5 from rest (0.013) but not on Fig 4 (0.024),
   and runs away from the printed start (0.22, 0.21) (research-5).
 
 ### Critical Assumptions
@@ -223,8 +223,7 @@ Measures. "Readout" is the port's layer 2/3 readout for Figs 4 and 5 (horizontal
   model meets at the same tier (below) is still met.
 
 Start rule, two tiers. Every Phase 2 and Phase 3 run, except the modulation check's, is made from rest and from probe
-starts 1, 2 and 3 of the same stimulus (start 0, the T+ 1.0 end state, is not used: it starts the run inside the basin T+ 1.0 reached, which favours any
-setting near T+ 1.0 for reasons unrelated to the setting). Attention on and attention off are separate stimuli with
+starts 1, 2 and 3 of the same stimulus (start 0, the T+ 1.0 end state, is not used: it starts the run at the end state of one of the screened levers). Attention on and attention off are separate stimuli with
 their own starts. A start whose variant weight is 0.5 or more is mostly that state too, so it is run and reported but
 does not count toward the robust tier. For a criterion that reads several stimuli, start k counts only if it counts on
 every stimulus the criterion reads. With the weights in `dyad_rdr/097-research-7`, the counting starts are: Fig 4
@@ -234,7 +233,7 @@ the robust tier on Fig 5 only by converging from that start.
 
 - Rest tier: a setting meets a measure at the rest tier when it meets it from rest.
 - Robust tier: a setting meets a measure at the robust tier when it meets it from rest and from at least two of the
-  counting starts among 1 to 3, or from every counting start when fewer than two count (Fig 5: start 1). A start that
+  counting starts among 1 to 3, or from every counting start when fewer than two count (Fig 5 measures: start 1; G1: start 2). A start that
   does not converge counts as not meeting.
 
 Phase 0 runs are from rest, except step 0's regenerated starts.
@@ -275,8 +274,8 @@ Eq 21 readings (whether interneurons sum inhibition over orientations): they cha
 which are about 0.009 on Fig 4; on Fig 5 the vertical-plane interneurons reach about 0.32 at the dash ends, but the
 cross-orientation weights are 0.04, so the effect is expected to be small. Not screened; noted as a limit. V2's T- is
 not screened either: it bounds the interneurons s, and through s it moves the same pyramid-inhibition balance as T+
-(research-6). P1's T+ scale moves it toward more inhibition, the direction that could stop the runaway; T- is left
-for a later RDR if P1 fails. Kernel
+(research-6). P1's T+ scale moves it toward more inhibition, the direction that could stop the runaway; T- is out of
+scope here. Kernel
 normalisation to unit sum: H scaled by about 0.13, far from the printed circuit, and RDR-095 recorded that H scaled by
 0.5 does not restore Fig 1.
 
@@ -337,7 +336,8 @@ Phase 0 steps 0 and 1: eight runs, saying what the printed model meets and wheth
    model's asymmetry comes from the digitized W. If its R2 < 0.02 and it is still moving, P5 is undecided. The
    unperturbed run is a control: R2 ≥ 0.02 there means the copy splits the rows with no perturbation and symmetric
    kernels, either from rounding seeding an unstable state or from an asymmetric operation of its own (Gap 3's first
-   or third explanation); it is reported with the outcome and does not change the P5 verdict.
+   or third explanation). In that case the perturbed run cannot separate the two, so P5 is recorded as undecided
+   whatever the perturbed run shows, and this is reported with the outcome.
 
 ### Phase 1: Reading
 
@@ -352,8 +352,7 @@ can support.
 2. H_V2 scale 0.9, 0.8, 0.7 (P2).
 3. Reflecting boundary (P3).
 4. V12^4 = 2 (P7).
-5. Symmetrised W, unless Phase 0 step 4 found P5 (an unstable symmetric state, which symmetric kernels would not
-   fix); that is, when step 4 found the state stable or left P5 undecided.
+5. Symmetrised W, unless Phase 0 step 4 found P5; that is, when step 4 found the state stable or left P5 undecided.
 6. Attention peak 0.05, 0.1, 0.2 (×2.5, ×5, ×10), attention on only, at the printed circuit and at the first setting of
    steps 1 to 5, in that order, that meets S1, S2, R1 and R2 at the rest tier (P6). If none does, at the printed
    circuit only. Each peak first passes the modulation check on each circuit it is used on (up to six runs; on the second circuit
@@ -365,7 +364,8 @@ Up to 10 settings × 2 figures × 2 attention states × 4 starts = 160 runs, plu
 ### Phase 3: Confirmation and decision
 
 Every Phase 2 setting that meets S1, S2, R1 and R2 at the rest tier runs on all 11 calibration stimuli from rest and
-starts 1 to 3 (44 runs each). The RDR then closes with the first of these outcomes that applies, in this order:
+starts 1 to 3 (44 runs each), with the printed attention peak 0.02; a setting that Phase 2 step 6 ran with a larger
+peak also runs Phase 3 with that peak where it passed the modulation check on that circuit. The RDR then closes with the first of these outcomes that applies, in this order:
 
 - O1, cause found: a setting meets S1, S2, R1, R2, G4(a), G5(a) and G5(b) at the robust tier and preserves the guard.
 - O1r, cause found from rest: as O1 at the rest tier only.
@@ -474,3 +474,4 @@ Phase 0 is 12 new runs and can redirect the RDR before any screen runs. Phase 2 
   modulation check per circuit, read at the end state; start counting for multi-stimulus criteria, with the counting
   starts listed and Fig 5's non-converged start 1 noted; Phase 2 step 5 runs unless step 4 found P5; step 3 sampled to
   t = 10000; step 4's control run separated from the P5 verdict; wording and citations corrected.
+- 2026-12-08: Fix check on `c2a0cc67c735..4a6a40caeec7` — PASS (3 of 3, 0 BLOCKS-PLANNING; 1 counted DISCOVER-AT-IMPLEMENTATION); `dyad_rdr/097-fix-check-4a6a40caeec7`. Fixed: a split in step 4's control run leaves P5 undecided; Phase 3 names its attention peak; wording.
