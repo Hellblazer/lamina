@@ -433,3 +433,4 @@ Phase 0 is 6 new runs and can redirect the RDR before any screen runs. Phase 2 i
   with O1r; Phase 0 step 1 reads S2 under V21 = 0; pad 12 with the attention centre moved; fixed-time symmetry runs
   with a named perturbation; Fig 5 line cells; attention guard; V21 = 1.5 dropped from the screen; quoted numbers
   corrected.
+- 2026-12-08: Fix check on `17990bab5e48..ee8732de80be` — PASS (3 of 3, 0 BLOCKS-PLANNING; 6 counted DISCOVER-AT-IMPLEMENTATION); `dyad_rdr/097-fix-check-ee8732de80be`.
