@@ -13,13 +13,18 @@ import com.hellblazer.lamina.cortical.module.Projection;
 import com.hellblazer.lamina.cortical.pathway.FactoredMasking;
 import com.hellblazer.lamina.cortical.pathway.Habituated;
 import com.hellblazer.lamina.cortical.pathway.Hill;
+import com.hellblazer.lamina.cortical.pathway.InstarLaw;
+import com.hellblazer.lamina.cortical.pathway.LearningLaw;
 import com.hellblazer.lamina.cortical.pathway.Linear;
 import com.hellblazer.lamina.cortical.pathway.Masking;
 import com.hellblazer.lamina.cortical.pathway.Modulatory;
 import com.hellblazer.lamina.cortical.pathway.OffSurround;
+import com.hellblazer.lamina.cortical.pathway.OutstarLaw;
+import com.hellblazer.lamina.cortical.pathway.Precision;
 import com.hellblazer.lamina.cortical.pathway.RateGate;
 import com.hellblazer.lamina.cortical.pathway.Rectified;
 import com.hellblazer.lamina.cortical.pathway.Source;
+import com.hellblazer.lamina.cortical.pathway.SparseRows;
 import com.hellblazer.lamina.cortical.pathway.Term;
 import com.hellblazer.lamina.cortical.pathway.Total;
 import com.hellblazer.lamina.cortical.pathway.WeightedSum;
@@ -53,6 +58,14 @@ import static com.hellblazer.lamina.cortical.pathway.Source.scratch;
  * gives inhibition 0, and {@link FactoredMasking} refuses a zero normalizer), so the chunk layer then carries
  * no inhibition term.
  *
+ * <p>Learning (kit record K60, RDR-099): the constructor with a {@link Precision} attaches G08's instar, eq 6
+ * ({@link InstarLaw}, a1 = d1 = 1, h1 = 2, the sum over every item k != i as printed), and outstar, eq 8
+ * ({@link OutstarLaw}, a2 = 1, OR-5), both gated by f2 of eq 7 on {@code [C]+}. The instar's weights are the
+ * {@link SparseRows} the bottom-up sum reads; the outstar's M is held {@code [item][chunk]}, the {@link SparseRows} by
+ * target item the top-down sum reads when {@link ListParseParams#topDown()}, and it is written in either reading
+ * (with the term off, nothing reads it). {@link #reset} clears the activities and keeps the weights and their
+ * compensation. A law refuses batch above 1, and M must be nonzero throughout (a {@link SparseRows} tap is nonzero).
+ *
  * <p>Per-member state is the lower slab {@code [X][Y]} then the upper slab {@code [C]}, each laid out
  * {@code [variable][cell]}; the slabs are {@code [variable][cell][batch]}.
  */
@@ -63,6 +76,8 @@ public final class ListParseKitCircuit {
     private final int chunks;
     private final int batch;
     private final AreaPair areas;
+    private final InstarLaw instar;
+    private final OutstarLaw outstar;
     private final float[] input;
 
     // lower slab and scratch, per-member slot of each variable's first cell
@@ -76,7 +91,16 @@ public final class ListParseKitCircuit {
     private static final int S_M = 0; // engineering: scratch layout
     private final int sTd;
 
+    /** The frozen field: learning off, as before K60. */
     public ListParseKitCircuit(ListParseDescription d, int batch) {
+        this(d, batch, null);
+    }
+
+    /**
+     * @param learning the precision of eqs 6 and 8's weight updates (kit record K60), or null for frozen weights; a law
+     *                 attached refuses batch above 1
+     */
+    public ListParseKitCircuit(ListParseDescription d, int batch, Precision learning) {
         this.description = d;
         this.items = d.items();
         this.chunks = d.chunkCount();
@@ -107,9 +131,10 @@ public final class ListParseKitCircuit {
             buCoef[j] = p.excitationGain() / (p.normalizer() + d.chunkSize(j)); // 20/(10+J)
         }
         Term buSource = new Rectified(1f, cur((p.inputFromLayer6() ? yAt : xAt) * B), 0f);
+        SparseRows weights = SparseRows.fromDense(d.w(), n, nc);
         CorticalModule lower = new CorticalModule(lowerState, 1 + nc, batch,
                                                   new Total[] {new Total(xDrives, n, S_XSUR * B)},
-                                                  new WeightedSum[] {new WeightedSum(buSource, d.w(), buCoef, n, nc,
+                                                  new WeightedSum[] {new WeightedSum(buSource, weights, buCoef,
                                                                                      S_BU * B)},
                                                   new Masking[0], new Layer[] {xLayer, yLayer});
 
@@ -127,15 +152,52 @@ public final class ListParseKitCircuit {
                             ? new Masking[] {new FactoredMasking(new Hill(1f, cur(cAt * B), f1), members, n,
                                                                  p.selfInhibition(), S_M * B)}
                             : new Masking[0];
-        WeightedSum[] topDown = p.topDown()
-                                ? new WeightedSum[] {new WeightedSum(new Hill(1f, cur(cAt * B), f1), d.m(), nc, n,
-                                                                     sTd * B)}
-                                : new WeightedSum[0];
+        SparseRows topDownRows = learning == null ? null : itemMajor(d.m(), n, nc);
+        WeightedSum[] topDown = !p.topDown() ? new WeightedSum[0]
+                                : topDownRows == null
+                                  ? new WeightedSum[] {new WeightedSum(new Hill(1f, cur(cAt * B), f1), d.m(), nc, n,
+                                                                       sTd * B)}
+                                  : new WeightedSum[] {new WeightedSum(new Hill(1f, cur(cAt * B), f1), topDownRows,
+                                                                       sTd * B)};
         CorticalModule upper = new CorticalModule(nc, nc + n, batch, new Total[0], topDown, masking,
                                                   new Layer[] {cLayer});
-        this.areas = new AreaPair(lower, upper,
-                                  new Projection(new Term[0], new Term[0], new Habituated[0], new Habituated[0]));
+        Projection projection = new Projection(new Term[0], new Term[0], new Habituated[0], new Habituated[0]);
+        if (learning == null) {
+            this.instar = null;
+            this.outstar = null;
+            this.areas = new AreaPair(lower, upper, projection);
+        } else {
+            // f2 acts on [C]+ as the legacy field does: eq 7 as printed is singular below 0
+            Signal f2 = Signal.hill(0f, 3, ListParseParams.f2Cube(), true); // eq 7 p. 098: C^3 / (1e-5^3 + C^3)
+            this.instar = new InstarLaw(ListParseParams.INSTAR_RATE, ListParseParams.INSTAR_GAIN,
+                                        ListParseParams.INSTAR_COMPETITION, f2, cAt, xAt, weights,
+                                        new float[weights.value().length], learning);
+            this.outstar = new OutstarLaw(ListParseParams.OUTSTAR_RATE, f2, cAt, yAt, nc, n, topDownRows.value(),
+                                          new float[topDownRows.value().length], learning, true);
+            this.areas = new AreaPair(lower, upper, projection, null, new LearningLaw[] {instar, outstar});
+        }
     }
+
+    /** M as a {@link SparseRows} by target item with a tap on every chunk: entry {@code i * chunks + j} is M_ji. */
+    private static SparseRows itemMajor(float[] m, int items, int chunks) {
+        int[] start = new int[items + 1];
+        int[] column = new int[items * chunks];
+        float[] value = new float[items * chunks];
+        for (int i = 0; i < items; i++) {
+            start[i + 1] = start[i] + chunks;
+            for (int j = 0; j < chunks; j++) {
+                column[i * chunks + j] = j;
+                value[i * chunks + j] = m[j * items + i];
+            }
+        }
+        return new SparseRows(items, chunks, start, column, value);
+    }
+
+    /** Eq 6 on this field, or null when the weights are frozen. */
+    public InstarLaw instar() { return instar; }
+
+    /** Eq 8 on this field, or null when the weights are frozen; its M is {@code [item][chunk]}. */
+    public OutstarLaw outstar() { return outstar; }
 
     public ListParseDescription description() { return description; }
 
@@ -158,7 +220,7 @@ public final class ListParseKitCircuit {
     /** The input buffer {@code [item][batch]}; write it before each {@link #step}. */
     public float[] input() { return input; }
 
-    /** Every activity 0. The weights are frozen, so nothing else resets. */
+    /** Every activity 0. Nothing else resets: the weights are frozen, or learned and kept with their compensation. */
     public void reset() {
         java.util.Arrays.fill(areas.lower().state(), 0f);
         java.util.Arrays.fill(areas.upper().state(), 0f);

@@ -195,11 +195,13 @@ def simulate_euler(field, seq, E, F, L, H, dt, ff="out1", rect=True, t_end=30.0,
 
 # ---------------------------------------------------------------------------------------------------------------
 # RDR-099 Phase 0 Step 1: KG14 eq 12 (learning law) and the learning trial, explicit Euler in double.
-#   (12) dW_ij/dt = alpha f(c_j) [(1 - W_ij) x_i - W_ij sum_{k in J, k != i} x_k]
-#                 = alpha f(c_j) [x_i - W_ij sum_{k in J} x_k],  alpha = .001, f of eq 9 (rectified), i in J.
+#   (12) dW_ij/dt = alpha f(c_j) [(1 - W_ij) x_i - W_ij sum_{k != i} x_k]
+#                 = alpha f(c_j) [x_i - W_ij sum_k x_k],  alpha = .001, f of eq 9 (rectified), i in J.
 # Readings (RDR-099 "Readings where the papers are silent"): OR-1 every trial starts from rest (x = y = c = 0, Z = 1);
 # OR-2 the crossing is the first step end with some c > .2 and the trial runs 5 more time units after it, or ends at
-# T_END = 30 with no winner; OR-3 the sum runs over the chunk's own items; OR-4 input amplitude .01.
+# T_END = 30 with no winner; OR-3 the sum runs over ... (owner decision 2026-12-09) every item k != i, as printed
+# (eq 13: W_ij -> x_i / sum_k x_k): sum_over="all", the default. sum_over="own" is the RDR's earlier OR-3 reading, the
+# sum over the chunk's own items J only; it reproduces the outputs written before the decision. OR-4 input amplitude .01.
 # ---------------------------------------------------------------------------------------------------------------
 ALPHA_L = 0.001                                   # eq 12 alpha (KG14 p. 11)
 CHOSEN = (1.0, 10.0, 17.7828, 562.341)           # E, F, L, H: Kg14Params.CHOSEN
@@ -224,16 +226,18 @@ def own_lists(field):
 
 
 def learning_trial(field, W, seq, gains=CHOSEN, dt=DT, amp=INPUT_AMP, learn=False, t_end=T_END, post=POST_CROSS,
-                   threshold=0.2):
+                   threshold=0.2, sum_over="all"):
     """One trial of eq 12 on the field's chunks with weights W [chunk, item] (double; updated in place when learn).
 
-    Same equations and arithmetic order as simulate_euler (ff = out1, rectified), plus eq 12 with the own-items sum.
+    Same equations and arithmetic order as simulate_euler (ff = out1, rectified), plus eq 12 with the sum over every
+    item (sum_over="all", as printed) or over the chunk's own items (sum_over="own", the earlier OR-3 reading).
     Returns a dict:
       win, t_cross   winner (argmax c at the crossing step end) and the crossing time; None, None if no crossing by t_end
       x, c           x and c at the end of the trial
-      gamma[m]       integral of alpha f(c_j) sum_{k in J} x_k dt over the trial (own-items sum, OR-3)
-      gamma_all[m]   the same with the all-items sum
-      acc[m, n]      accumulated eq 12 increment per weight over the trial (own-items sum), first order at the
+      gamma[m]       integral of alpha f(c_j) S dt over the trial, S the sum of the selected reading
+      gamma_all[m]   the same with the all-items sum, whatever the reading
+      gamma_own[m]   the same with the own-items sum, whatever the reading
+      acc[m, n]      accumulated eq 12 increment per weight over the trial (selected reading), first order at the
                      weights the trial started from when learn is off
       ratio[m]       largest per-step |dW_ij| / half-ulp32(W_ij) over the chunk's items
       step_max[m]    largest per-step |dW_ij|
@@ -242,11 +246,13 @@ def learning_trial(field, W, seq, gains=CHOSEN, dt=DT, amp=INPUT_AMP, learn=Fals
       last_inc[m]    gamma's increment on the trial's last step (the price of the crossing landing one step later)
       steps          number of steps taken
     """
+    if sum_over not in ("all", "own"):
+        raise ValueError(sum_over)
     E, F, L, H = gains
     n, m = field.n_items, len(field.sets)
     member, size, notmember = field.member, field.size, 1.0 - field.member
     x, y, Z, c = np.zeros(n), np.zeros(n), np.ones(n), np.zeros(m)
-    gamma, gamma_all, acc = np.zeros(m), np.zeros(m), np.zeros((m, n))
+    gamma, gamma_all, gamma_own, acc = np.zeros(m), np.zeros(m), np.zeros(m), np.zeros((m, n))
     ratio, step_max, ndiff = np.zeros(m), np.zeros(m), np.zeros(m, dtype=np.int64)
     ndiff_any = 0
     hu = half_ulp32(W)
@@ -264,14 +270,16 @@ def learning_trial(field, W, seq, gains=CHOSEN, dt=DT, amp=INPUT_AMP, learn=Fals
         fc = fc / (fc + F0 * F0)
         inh = L * ffJ + H * field.masking(np.maximum(c, 0.0) ** 2 / (np.maximum(c, 0.0) ** 2 + G0 * G0))
         dc = (-A * c + (1 - c) * R * (B * bu + D * size * fc) - E * (c + F) * inh) / 4.0
-        # eq 12, own-items sum (OR-3)
+        # eq 12: x_i - W_ij S with S the sum over every item (printed) or over the chunk's own items (earlier OR-3)
         xs = x.sum()
         XJ = member @ x
         gate = ALPHA_L * fc * dt
-        dW = gate[:, None] * (x[None, :] - W * XJ[:, None]) * member
-        last_inc = gate * XJ
+        S = xs if sum_over == "all" else XJ[:, None]
+        dW = gate[:, None] * (x[None, :] - W * S) * member
+        last_inc = gate * (xs if sum_over == "all" else XJ)
         gamma += last_inc
         gamma_all += gate * xs
+        gamma_own += gate * XJ
         acc += dW
         a = np.abs(dW)
         step_max = np.maximum(step_max, a.max(axis=1))
@@ -287,5 +295,6 @@ def learning_trial(field, W, seq, gains=CHOSEN, dt=DT, amp=INPUT_AMP, learn=Fals
         if win is None and c.max() > threshold:
             win, t_cross = int(np.argmax(c)), s * dt
             s_stop = s + int(round(post / dt))
-    return dict(win=win, t_cross=t_cross, x=x, c=c, gamma=gamma, gamma_all=gamma_all, acc=acc, ratio=ratio,
+    return dict(win=win, t_cross=t_cross, x=x, c=c, gamma=gamma, gamma_all=gamma_all, gamma_own=gamma_own, acc=acc,
+                ratio=ratio,
                 step_max=step_max, ndiff=ndiff, ndiff_any=ndiff_any, last_inc=last_inc, steps=s)

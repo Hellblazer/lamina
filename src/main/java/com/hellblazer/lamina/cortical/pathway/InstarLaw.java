@@ -11,20 +11,23 @@ import java.util.Objects;
  * Pearson 2008, p. 98) have one form,
  *
  * <pre>
- *   dW_ij/dt = a g(C_j) [(1 - W_ij) d x_i - h W_ij sum_{k in row j, k != i} x_k]
+ *   dW_ij/dt = a g(C_j) [(1 - W_ij) d x_i - h W_ij sum_{k != i} x_k]
  * </pre>
  *
  * with {@code g} a Hill signal of the chunk's activity (KG14's f, eq 9; G08's f2, eq 7), {@code x} the item
- * activities of the lower slab, and the sum over the taps of row j (the chunk's own items, RDR-099 OR-3). Eq 12 is
- * {@code a = .001, d = h = 1}; eq 6 is {@code a = d = 1, h = 2}. The constants are description data: nothing here
- * names a circuit.
+ * activities of the lower slab, and the sum over every item {@code k != i} of the slab, as printed (KG14 eq 12, whose
+ * equilibrium eq 13 is {@code x_i / sum_k x_k}; G08 eq 6). It is not restricted to the chunk's own taps: an active
+ * item outside the chunk still lowers W_ij (owner decision 2026-12-09, replacing RDR-099 OR-3's own-items sum).
+ * Eq 12 is {@code a = .001, d = h = 1}; eq 6 is {@code a = d = 1, h = 2}. The constants are description data:
+ * nothing here names a circuit. The items are the first {@code w.cols()} cells at {@code itemAt} of the lower slab.
  *
  * <p>The weights are the {@link SparseRows} the circuit's weighted sum reads. {@code SparseRows.value} is hi, the float
  * the kernel reads; {@code lo} is a second float array of the same layout. In {@link Precision#COMPENSATED} mode each
  * increment is Kahan's add, {@code y = inc - lo; t = hi + y; lo = (t - hi) - y; hi = t}, so the exact value is
  * {@code hi - lo}. In {@link Precision#PLAIN_FP32} mode it is {@code hi += inc} and lo stays 0. Readers outside the
  * step (controls, d_j, records) read {@link #exact}; the increment itself reads hi, since lo is at most half an ulp
- * of hi and the increment's own rounding is of that order. The step allocates nothing.
+ * of hi and the increment's own rounding is of that order. The step allocates nothing: the all-items sum is one total
+ * per step, and {@code sum_{k != i} x_k} is that total minus {@code x_i}.
  *
  * <p>The compensated add is correct only if the compiler keeps {@code (t - hi) - y}: Java evaluates float
  * arithmetic strictly and does not reassociate. A back end that does (fast-math) must compile this add without
@@ -42,6 +45,7 @@ public final class InstarLaw implements LearningLaw {
     private final float lowerBound;
     private final float h2;
     private final int n;
+    private final int items;
     private final int gateAt;
     private final int itemAt;
     private final SparseRows w;
@@ -88,6 +92,7 @@ public final class InstarLaw implements LearningLaw {
         this.lowerBound = gate.lowerBound();
         this.h2 = gate.h2();
         this.n = gate.n();
+        this.items = w.cols();
         this.gateAt = gateAt;
         this.itemAt = itemAt;
         this.w = w;
@@ -105,6 +110,10 @@ public final class InstarLaw implements LearningLaw {
 
     @Override
     public void update(float[] lowerCur, float[] upperCur, float dt) {
+        float total = 0f; // sum over every item of the slab, once per step; sum_{k != i} x_k is total - x_i
+        for (int i = 0; i < items; i++) {
+            total += lowerCur[itemAt + i];
+        }
         for (int j = 0; j < w.rows(); j++) {
             float g = Kernels.hill(Kernels.rectified(upperCur[gateAt + j], gamma, lowerBound), n, h2);
             if (g == 0f) {
@@ -112,14 +121,10 @@ public final class InstarLaw implements LearningLaw {
             }
             float scale = dt * a * g;
             int from = start[j], to = start[j + 1];
-            float sum = 0f;
-            for (int p = from; p < to; p++) {
-                sum += lowerCur[itemAt + column[p]];
-            }
             for (int p = from; p < to; p++) {
                 float x = lowerCur[itemAt + column[p]];
                 float wp = hi[p];
-                float inc = scale * (d * x * (1f - wp) - h * wp * (sum - x));
+                float inc = scale * (d * x * (1f - wp) - h * wp * (total - x));
                 if (compensated) {
                     float y = inc - lo[p];
                     float t = hi[p] + y;
@@ -135,6 +140,11 @@ public final class InstarLaw implements LearningLaw {
     /** The exact value of tap p, {@code hi - lo}, as a double: a readout, not state. */
     public double exact(int p) {
         return (double) hi[p] - (double) lo[p];
+    }
+
+    /** The compensation of tap p, the second float of the pair: a readout, not state. */
+    public float lo(int p) {
+        return lo[p];
     }
 
     /**

@@ -50,6 +50,11 @@ public record ListParseParams(float itemDecay, float e, float surround, float b,
     public static final float INHIBITION_GAIN = 2f; // eq 5 p. 097
     public static final float F1_HALF = 1e-6f; // eq 4 p. 096
     public static final float INITIAL_WEIGHT = 0.001f; // eq 6 p. 098: W(0) = .001; M(0) = .001 under eq 8, same page
+    public static final float F2_HALF = 1e-5f; // eq 7 p. 098: half-activation point of f2
+    public static final float INSTAR_RATE = 1f; // eq 6 p. 098: a1 = 1
+    public static final float INSTAR_GAIN = 1f; // eq 6 p. 098: d1 = 1
+    public static final float INSTAR_COMPETITION = 2f; // eq 6 p. 098: h1 = 2
+    public static final float OUTSTAR_RATE = 1f; // OR-5: a2 = 1 (eq 8 p. 098)
 
     /** The printed constants, b = .7, f1 on {@code [C]+}, self-inclusive masking, chunks read X, no top-down. */
     public static ListParseParams published() {
@@ -87,5 +92,10 @@ public record ListParseParams(float itemDecay, float e, float surround, float b,
     /** {@code h2} of the kit's Hill signal: {@code f1Half^3}, the same float product the legacy field uses. */
     public float f1Cube() {
         return f1Half * f1Half * f1Half;
+    }
+
+    /** {@code h2} of f2's Hill signal (eq 7): {@code F2_HALF^3}. */
+    public static float f2Cube() {
+        return F2_HALF * F2_HALF * F2_HALF;
     }
 }

@@ -150,7 +150,7 @@ public final class Kg14Circuit {
                                                   new Masking[] {new FactoredMasking(new Hill(1f, cur(cAt * B), g),
                                                                                      d.sets(), n, true, S_M * B)},
                                                   new Layer[] {cLayer});
-        // eq 12, p. 011: dW_ij/dt = alpha f(c_j) [(1 - W_ij) x_i - W_ij sum_{k in J, k != i} x_k], f of eq 9 (the c signal)
+        // eq 12, p. 011: dW_ij/dt = alpha f(c_j) [(1 - W_ij) x_i - W_ij sum_{k != i} x_k], the sum over every item (eq 13: x_i / sum x), f of eq 9 (the c signal)
         this.law = learning == null ? null
                                     : new InstarLaw(Kg14Params.LEARNING_RATE, 1f, 1f, f, cAt, xAt, weights,
                                                     new float[weights.value().length], learning);

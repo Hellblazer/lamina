@@ -98,14 +98,14 @@ class AreaPairLawStageTest {
         return new float[] {.5f, .5f, .5f, .5f};
     }
 
-    /** Eq 12 from the given slabs, one chunk at a time, term by term, in double. */
+    /** Eq 12 from the given slabs, one chunk at a time, term by term, in double; the sum is over all items k != i. */
     static double[] hand(float[] w0, float[] x, float[] c) {
         double[] out = new double[w0.length];
         int p = 0;
         for (int j = 0; j < CHUNKS; j++) {
             double f = (double) c[j] * c[j] / ((double) c[j] * c[j] + .75 * .75);
             double sum = 0;
-            for (int i : ITEM_OF[j]) sum += x[i];
+            for (int i = 0; i < ITEMS; i++) sum += x[i];
             for (int i : ITEM_OF[j]) {
                 double excite = (1 - w0[p]) * x[i];
                 double inhibit = w0[p] * (sum - x[i]);

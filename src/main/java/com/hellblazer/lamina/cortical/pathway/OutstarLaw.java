@@ -14,8 +14,10 @@ import java.util.Objects;
  * </pre>
  *
  * with {@code g} the chunk's Hill signal (f2, eq 7), {@code Y} the copy activities of the lower slab, and {@code M} a
- * dense row-major [chunk j][item i] array. Precision modes and the exact readout are as for {@link InstarLaw}: hi is
- * {@code m}, the array the circuit reads; {@code mLo} the compensation; the exact value is {@code hi - lo}.
+ * dense array, row-major [chunk j][item i] or, when {@code itemMajor}, [item i][chunk j] (the layout of a
+ * {@link SparseRows} by target item, which is how a circuit's top-down sum reads M). Precision modes and the exact
+ * readout are as for {@link InstarLaw}: hi is {@code m}, the array the circuit reads; {@code mLo} the compensation; the
+ * exact value is {@code hi - lo}.
  */
 public final class OutstarLaw implements LearningLaw {
 
@@ -28,6 +30,8 @@ public final class OutstarLaw implements LearningLaw {
     private final int yAt;
     private final int rows;
     private final int cols;
+    private final int rowStride;
+    private final int colStride;
     private final float[] hi;
     private final float[] lo;
     private final Precision mode;
@@ -46,6 +50,14 @@ public final class OutstarLaw implements LearningLaw {
      */
     public OutstarLaw(float a2, Signal gate, int gateAt, int yAt, int rows, int cols, float[] m, float[] mLo,
                       Precision mode) {
+        this(a2, gate, gateAt, yAt, rows, cols, m, mLo, mode, false);
+    }
+
+    /**
+     * @param itemMajor M is laid out {@code [item][chunk]}, entry {@code i * rows + j}, instead of {@code [chunk][item]}
+     */
+    public OutstarLaw(float a2, Signal gate, int gateAt, int yAt, int rows, int cols, float[] m, float[] mLo,
+                      Precision mode, boolean itemMajor) {
         Objects.requireNonNull(gate, "gate");
         Objects.requireNonNull(m, "m");
         Objects.requireNonNull(mLo, "mLo");
@@ -71,6 +83,8 @@ public final class OutstarLaw implements LearningLaw {
         this.yAt = yAt;
         this.rows = rows;
         this.cols = cols;
+        this.rowStride = itemMajor ? 1 : cols;
+        this.colStride = itemMajor ? rows : 1;
         this.hi = m;
         this.lo = mLo;
         this.mode = mode;
@@ -87,9 +101,9 @@ public final class OutstarLaw implements LearningLaw {
                 continue; // a shut gate adds exactly 0: leave hi and lo as they are
             }
             float scale = dt * a2 * g;
-            int row = j * cols;
+            int row = j * rowStride;
             for (int i = 0; i < cols; i++) {
-                int p = row + i;
+                int p = row + i * colStride;
                 float inc = scale * (lowerCur[yAt + i] - hi[p]);
                 if (compensated) {
                     float y = inc - lo[p];
@@ -103,9 +117,14 @@ public final class OutstarLaw implements LearningLaw {
         }
     }
 
-    /** The exact value of entry {@code j * cols + i}, {@code hi - lo}, as a double: a readout, not state. */
+    /** The exact value of entry p (in the layout of {@code m}), {@code hi - lo}, as a double: a readout, not state. */
     public double exact(int p) {
         return (double) hi[p] - (double) lo[p];
+    }
+
+    /** The compensation of entry p: a readout of the second float of the pair. */
+    public float lo(int p) {
+        return lo[p];
     }
 
     /** The frozen copy of M for a checkpoint: {@code out[p] = float(hi - lo)}, the float nearest the exact value. */

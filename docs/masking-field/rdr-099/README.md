@@ -100,3 +100,95 @@ monotone in k (it peaks at k = 5 and falls at k = 6), so the worst count is k = 
 ## Step 1: KG14 eq 12 probe
 
 See `step1_kg14_eq12.md` (criteria record, restated prediction, U0 tolerance derivation, outcome precedence) and `probe_eq12.out`.
+
+## Printed-sum reading (owner decision 2026-12-09)
+
+Both learning sums are over every item k != i, as printed: KG14 eq 12 (equilibrium eq 13, x_i / sum_k x_k) and G08
+eq 6. The records above and `probe_eq12.out`, `g08_gate.out` were taken with the sum over the chunk's own items (OR-3)
+and are kept. The printed-sum records sit beside them: `g08_gate_printed.out` (regenerate with
+`-Drdr099.g08.out=docs/masking-field/rdr-099/g08_gate_printed.out`) and `probe_eq12_printed.out` with the
+`probe_printed_*.json.gz` traces (`run-probe-readings.sh` reruns both readings on one numpy and writes both
+summaries). `InstarLaw` computes the total of the lower slab once per update call and subtracts x_i per tap.
+
+G08, printed sum against own-items sum: the peak gate (9.585e-7) and the checkpoint-0 winners (chunk m in window m, both
+reading points) are unchanged. W* moves by up to 1.7% (k = 5: .0769 to .1589, was .0782 to .1618) and presentations
+to 99% by about 1.7% (k = 5: 9.3156e5 to 1.0025e6, was 9.4738e5 to 1.0209e6). The smallest count is still above 1e5
+by a factor of 9, so the RDR's discovery-2 prediction holds. The change in W after 100 presentations moves by under
+.1%. The legacy-field cross-check agrees with the kit to 3.3e-6 (W) and 4.4e-6 (M).
+
+KG14 eq 12, printed sum against own-items sum (`probe_eq12_printed.out` against `probe_eq12.out`; five seeds, 5 to 9,
+one numpy for both readings, `run-probe-readings.sh`; the own-items rerun reproduces `probe_eq12.out` apart from labels).
+The winner chunk's list is the set of active items, so the two sums agree there (gamma_j differs by 3e-12 relative, zero
+differing steps); only the non-winner chunks change.
+
+| seed 5 | own items | all items |
+|---|---|---|
+| gamma_j, 1 to 4 items | 1.312e-5, 2.955e-5, 4.833e-5, 6.979e-5 | same to the digits shown |
+| nu_j min / median | 3.013e-8 / 1.801e-7 | 3.018e-8 / 1.801e-7 |
+| nu_j / gamma_j, 2-, 3-, 4-item | .001019, .001549, .00258 | .001021, .00155, .00258 |
+| other-lists increment norm ratio, max | .003168 | .003169 |
+| N3 (largest non-winner / winner gate integral), max | .0007747 | .0007747 |
+| median predicted 1 - d_j (440 passes) | .0302421 | .0302421 |
+| seed tolerance, max rule / sum rule | .489% / .545% | .489% / .545% |
+| first own trial, 1 - d_j against 1 - exp(-gamma_j), max | 5e-5 | 5e-5 |
+| 2 passes, 1 - d_j against 1 - exp(-n gamma_j), max | .00119 | .00119 |
+
+Median predicted 1 - d_j on seeds 6 to 9: .0302534, .0302577, .030248, .0302543 under both sums. Seed tolerances
+(max rule / sum rule) on seeds 6 to 9 move in the sixth decimal only: .452% / .470%, .424% / .428%, .464% / .500%,
+.467% / .482%. Every gate integral, the largest per-step |dW| over half an ulp (.0985 to .1964) and the own-wins count (205 of
+205 on every seed, both passes) are unchanged. The 0.6% tolerance of the U0 derivation holds under the printed sum.
+
+## Step 3 (lamina-fs7.7): learning runners and their records
+
+Classes: `Kg14LearningProtocol` (cortical/kg14), `ListParseLearningProtocol` (cortical/listparse),
+`LearningRecords` (cortical/learning). Tests: `Kg14LearningProtocolTest`, `ListParseLearningProtocolTest`.
+
+Every weight in a record is the exact value hi - lo, in double. The frozen copy a checkpoint reads is float(hi - lo),
+the float nearest the exact value (`InstarLaw.frozen`, `OutstarLaw.frozen`); the record carries the exact weights
+beside the picks, so the scorer can recompute any control from the record alone. A checkpoint never touches hi or lo of
+the learning circuit.
+
+### Manifest and files
+
+A run writes `manifest.txt` first, listing every record file it will write, then the files. `LearningRecords.verify(dir)`
+throws `IncompleteRecords`, naming each problem, when a declared file is missing, truncated, not gzip, of the wrong kind
+or has a trailer that does not match its payload; the scorer calls it before scoring (control (e)). Text format:
+the line `rdr099-records 1`, `header <key> <value>` lines, then `entry <kind> <index> <file>` lines in write order.
+Header keys common to both runs: `target` (kg14 or g08), `items`, `chunks`, `precision`, `checkpointEvery`, plus
+whatever the caller passes (seed, host, git revision). Each record file is gzip of big-endian data:
+`int 0x52444F39, int kind`, the payload, `int 0x454E4421, int payloadBytes`.
+
+### KG14 (`Kg14LearningProtocol.run`)
+
+Header adds `taps` (nonzero W entries, in the law's order: chunk by chunk, each chunk's items ascending), `dt`, `passes`,
+`postCrossing`, `learningRate`, `gains`. Trial k presents chunk (k - 1) mod chunks's own list from rest (OR-1); the
+crossing is the first step end with some c > .2, lowest index on a tie; the trial then runs 5 more time units, whatever
+the time, so a crossing near T_END runs past it (no cap: OR-2 and the probe agree); with no crossing by T_END = 30 it
+ends there with no winner (winner -1, cross -1).
+
+- `checkpoint-NNNN.rec` (kind 2), NNNN passes completed: `int passes, int chunks, int taps`, `int[chunks] winner`,
+  `int[chunks] step` (steps at the crossing, the horizon when none), `double[taps]` exact weights. Checkpoint 0 is W(0).
+  Batched: the frozen weights go to one circuit with a batch of every chunk and no law, every list from rest, picks by
+  `Kg14Readout.select`.
+- `pass-NNNN.rec` (kind 1): `int firstTrial, int trials, int chunks, int taps`; per trial `int number, int chunk,
+  int winner, int cross, int end`, `double[chunks] gamma`, `double[taps] dW`; then `double[taps]` exact weights at the end
+  of the pass. gamma_j is the chunk's gate integral, the sum over the trial's steps of alpha f(c_j) (sum over all items
+  x_k) dt read from the slabs before the step (the left point the law uses) in double: the quantity RDR-099 line 219
+  calls gamma_j. dW is the change in the exact weight over the trial (carry item 1).
+- Checkpoints at 0 and after every 20 passes: 23 over 440 passes (`run(d, meta, precision, dt, 440, 20, dir)`).
+
+### G08 (`ListParseLearningProtocol.run`)
+
+One directory per OR-6 reading (header `topDown`); eq 8 runs in both, M is recorded either way. Header adds `wTaps`, `mEntries`,
+`windows`, the protocol (`stepsPerUnit`, `amplitude`, `duration`, `ioi`). Every presentation starts from rest. Window winners
+are the argmax of C at the window's end (5m - .1) and middle (5(m-1) + 2.5), read before the step at that time, as
+`ListParseFigure13Test.winnerSequence` reads them. W is stored per tap in the law's order (chunk by chunk, items
+ascending); M item-major, entry i * chunks + j is M_ji.
+
+- `checkpoint-NNN.rec` (kind 4), NNN presentations done: `int presentations, int windows, int chunks, int wTaps,
+  int mEntries`, `int[windows] end`, `int[windows] mid`, `double[windows * chunks]` C at each window's end,
+  `double[wTaps] w`, `double[mEntries] m`. Frozen weights, one presentation, no law. Checkpoint 0 is before learning.
+- `block-NNN.rec` (kind 3): `int first, int count, int windows, int chunks, int wTaps, int mEntries`; per learning
+  presentation `int number`, the same window block as a checkpoint, `double[wTaps]`, `double[mEntries]` (exact, after
+  that presentation).
+- Checkpoints at 0 and after every 10 presentations: 11 over 100; a block file per 10 presentations.

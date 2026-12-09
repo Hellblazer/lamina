@@ -15,6 +15,13 @@
                                                    (default: this script's directory): the check line, then every seed
 
 The probe stays in double and imports no kit code. Run it from any directory; DIR defaults to the script's own.
+
+Reading of eq 12's sum (owner decision 2026-12-09): the environment variable PROBE_SUM is "printed" (default; the sum
+over every item k != i, KG14 eq 12 and its equilibrium eq 13, x_i / sum_k x_k) or "own" (RDR-099's earlier OR-3, the
+sum over the chunk's own items; reproduces the records written before the decision). The printed reading writes
+probe_printed_trial0_seed<S>.json.gz, probe_printed_<N>pass_seed<S>.json.gz and is summarised into probe_eq12_printed.out;
+the own reading keeps the original file names. PROBE_OUT is the directory the json.gz files are written to (default: this
+script's directory); `summary` and `check` read the files of the selected reading from DIR.
 """
 import os
 for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "VECLIB_MAXIMUM_THREADS", "MKL_NUM_THREADS"):
@@ -32,6 +39,10 @@ import kg14 as k  # noqa: E402
 
 N_ITEMS = 5
 FIELD = LISTS = W0 = None
+SUM_OVER = {"printed": "all", "own": "own"}[os.environ.get("PROBE_SUM", "printed")]
+TAG = "printed_" if SUM_OVER == "all" else ""
+OUT_DIR = os.environ.get("PROBE_OUT", HERE)
+ALT_OVER = "own" if SUM_OVER == "all" else "all"  # the other reading, kept as the sensitivity
 
 
 def init(seed):
@@ -44,7 +55,7 @@ def init(seed):
 def run_trial(args):
     j, Wmat, learn = args
     W = Wmat.copy()
-    r = k.learning_trial(FIELD, W, LISTS[j], learn=learn)
+    r = k.learning_trial(FIELD, W, LISTS[j], learn=learn, sum_over=SUM_OVER)
     r["W"] = W
     return r
 
@@ -95,11 +106,12 @@ def trial0(seed, workers):
                    gamma=rnd(G), x_end=rnd(x_end), ratio=rnd(np.array([r["ratio"] for r in res]).T, 6),
                    step_max=rnd(np.array([r["step_max"] for r in res]).T, 6),
                    ndiff_any=[r["ndiff_any"] for r in res],
-                   n3_all=[float(np.delete(r["gamma_all"], r["win"]).max() / r["gamma_all"][r["win"]]) if r["win"] is not None else None
-                           for r in res],
+                   sum_over=SUM_OVER,
+                   n3_alt=[float(np.delete(r["gamma_" + ALT_OVER], r["win"]).max() / r["gamma_" + ALT_OVER][r["win"]])
+                           if r["win"] is not None else None for r in res],
                    last_inc_win=[float(r["last_inc"][r["win"]]) if r["win"] is not None else None for r in res],
                    ndiff_win=[int(r["ndiff"][r["win"]]) if r["win"] is not None else None for r in res],
-                   gamma_all_win=[float(r["gamma_all"][r["win"]]) if r["win"] is not None else None for r in res],
+                   gamma_alt_win=[float(r["gamma_" + ALT_OVER][r["win"]]) if r["win"] is not None else None for r in res],
                    acc_own=rnd(acc_own), D_other=rnd(D_other), W0=rnd(W0, 17), T=rnd(T, 17))
         # converged field (every chunk at its own target) and, on seed 5, 10% of the way: gamma_j on its own list
         conv = {}
@@ -114,21 +126,22 @@ def trial0(seed, workers):
             out["first_own_trial"] = dict(win=[r["win"] for r in rr],
                                           dist_after=[dist(r["W"], T, j) for j, r in enumerate(rr)],
                                           dist_before=[dist(W0, T, j) for j in range(m)])
-    with gzip.open(os.path.join(HERE, f"probe_trial0_seed{seed}.json.gz"), "wt") as fh:
+    os.makedirs(OUT_DIR, exist_ok=True)
+    with gzip.open(os.path.join(OUT_DIR, f"probe_{TAG}trial0_seed{seed}.json.gz"), "wt") as fh:
         json.dump(out, fh, separators=(",", ":"))
-    print(f"seed {seed}: wrote probe_trial0_seed{seed}.json.gz, {sum(1 for j in range(m) if win[j] == j)} of {m} own wins")
+    print(f"seed {seed}: wrote probe_{TAG}trial0_seed{seed}.json.gz, {sum(1 for j in range(m) if win[j] == j)} of {m} own wins")
 
 
 def passes(seed, npass):
     init(seed)
     m = len(LISTS)
     W = W0.copy()
-    rec = dict(seed=seed, passes=npass, dt=k.DT, amp=k.INPUT_AMP, alpha=k.ALPHA_L, gains=list(k.CHOSEN),
+    rec = dict(seed=seed, passes=npass, sum_over=SUM_OVER, dt=k.DT, amp=k.INPUT_AMP, alpha=k.ALPHA_L, gains=list(k.CHOSEN),
                lists=[list(l) for l in LISTS], W0=rnd(W0, 17), win=[], t_cross=[], gamma_win=[], n3=[], ratio_win=[],
                ratio_max=[], W_after_pass=[])
     for p in range(npass):
         for kk in range(m):
-            r = k.learning_trial(FIELD, W, LISTS[kk], learn=True)
+            r = k.learning_trial(FIELD, W, LISTS[kk], learn=True, sum_over=SUM_OVER)
             w = r["win"]
             rec["win"].append(w)
             rec["t_cross"].append(r["t_cross"])
@@ -142,7 +155,8 @@ def passes(seed, npass):
             rec["ratio_max"].append(float(r["ratio"].max()))
         rec["W_after_pass"].append(rnd(W, 17))
         print(f"seed {seed} pass {p + 1}: {sum(1 for kk in range(m) if rec['win'][p * m + kk] == kk)} of {m} own wins", flush=True)
-    with gzip.open(os.path.join(HERE, f"probe_{npass}pass_seed{seed}.json.gz"), "wt") as fh:
+    os.makedirs(OUT_DIR, exist_ok=True)
+    with gzip.open(os.path.join(OUT_DIR, f"probe_{TAG}{npass}pass_seed{seed}.json.gz"), "wt") as fh:
         json.dump(rec, fh, separators=(",", ":"))
 
 
@@ -244,7 +258,7 @@ def euler_check(workers=8):
 def check_line(d):
     ref, bad = euler_check()
     init(5)
-    D = load(d, "probe_trial0_seed5.json.gz")
+    D = load(d, f"probe_{TAG}trial0_seed5.json.gz")
     dt_ = max(abs(t - D["t_cross"][j]) for j, (w, t) in enumerate(ref))
     same = sum(1 for j, (w, t) in enumerate(ref) if w == D["win"][j] and t == D["t_cross"][j])
     return (f"learning off, seed 5, kg14.simulate_euler (ff out1, dt 2^-8, chosen gains) on all {len(ref)} lists: own chunk wins "
@@ -258,8 +272,8 @@ def _euler_one(j):
 
 
 def passes_summary(d, npass, seed):
-    R = load(d, f"probe_{npass}pass_seed{seed}.json.gz")
-    T0 = load(d, f"probe_trial0_seed{seed}.json.gz")
+    R = load(d, f"probe_{TAG}{npass}pass_seed{seed}.json.gz")
+    T0 = load(d, f"probe_{TAG}trial0_seed{seed}.json.gz")
     m = len(R["lists"])
     win = R["win"]
     P = []
@@ -283,10 +297,11 @@ def passes_summary(d, npass, seed):
 
 
 def summary(d):
-    out = [check_line(d), ""]
+    out = [f"eq 12 sum reading: {'every item k != i (printed, owner decision 2026-12-09)' if SUM_OVER == 'all' else 'the chunk own items only (RDR-099 OR-3, before the decision)'}",
+           check_line(d), ""]
     P = out.append
     for seed in range(5, 10):
-        D = load(d, f"probe_trial0_seed{seed}.json.gz")
+        D = load(d, f"probe_{TAG}trial0_seed{seed}.json.gz")
         v = derive(D)
         m, win, mu = v["m"], v["win"], v["multi"]
         own = int(sum(1 for j in range(m) if win[j] == j))
@@ -314,14 +329,17 @@ def summary(d):
         P(f"   largest non-winner gate integral / winner's (per trial, N3 bound .01): max {max(n3):.4g}  {q(n3)}")
         R = np.array(D["ratio"]); Rw = np.array([R[win[kk], kk] for kk in range(m) if win[kk] >= 0])
         P(f"   largest per-step |dW| / half-ulp32(W): winner chunk per trial {q(Rw)}; any chunk max {R.max():.4g}")
-        P(f"   N3 quantity with the all-items sum in place of OR-3's own-items sum (sensitivity): max {max(D['n3_all']):.4g}")
+        n3_alt = D.get("n3_alt", D.get("n3_all"))
+        alt_name = "own-items sum (OR-3)" if SUM_OVER == "all" else "all-items sum"
+        sel_name = "all-items sum" if SUM_OVER == "all" else "own-items sum (OR-3)"
+        P(f"   N3 quantity with the {alt_name} in place of the {sel_name} (sensitivity): max {max(n3_alt):.4g}")
         sm = np.array(D["step_max"]); P(f"   largest per-step |dW| any chunk any trial {sm.max():.4g}")
         nd = np.array(D["ndiff_any"]); ndw = np.array([x for x in D["ndiff_win"] if x is not None])
-        P(f"   OR-3: steps where own-items and all-items sums differ with some gate open: trials affected {int((nd > 0).sum())} of {m}, "
+        P(f"   steps where own-items and all-items sums differ with some gate open: trials affected {int((nd > 0).sum())} of {m}, "
           f"steps per trial {q(nd)}, total {int(nd.sum())}")
         P(f"         ... for the trial's winner chunk: trials affected {int((ndw > 0).sum())}, total steps {int(ndw.sum())}; "
-          f"winner gamma own vs all-items sum, largest relative difference "
-          f"{max(abs(a / b - 1) for a, b in zip([v['G'][win[kk], kk] for kk in range(m)], D['gamma_all_win'])):.3g}")
+          f"winner gamma, the {sel_name} against the {alt_name}, largest relative difference "
+          f"{max(abs(a / b - 1) for a, b in zip([v['G'][win[kk], kk] for kk in range(m)], D.get('gamma_alt_win', D.get('gamma_all_win')))):.3g}")
         pred = 1 - np.exp(-440 * g[mu])
         P(f"   predicted 1 - d_j(end) = 1 - exp(-440 gamma_j), 200 multi-item: median {np.median(pred):.5g}  {q(pred)}")
         for s in (2, 3, 4):
@@ -350,7 +368,7 @@ def summary(d):
             P(f"   first own trial with learning on, 1 - d_j vs 1 - exp(-gamma_j): relative difference max {rel.max():.3g} median {np.median(rel):.3g}; "
               f"own wins {sum(1 for j in range(m) if F['win'][j] == j)} of {m}")
         P("")
-    if os.path.exists(os.path.join(d, "probe_2pass_seed5.json.gz")):
+    if os.path.exists(os.path.join(d, f"probe_{TAG}2pass_seed5.json.gz")):
         out.extend(passes_summary(d, 2, 5))
     return out
 
@@ -362,6 +380,6 @@ if __name__ == "__main__":
     elif cmd == "passes":
         passes(int(sys.argv[2]), int(sys.argv[3]))
     elif cmd == "check":
-        print(check_line(sys.argv[2] if len(sys.argv) > 2 else HERE))
+        print(check_line(sys.argv[2] if len(sys.argv) > 2 else OUT_DIR))
     elif cmd == "summary":
-        print("\n".join(summary(sys.argv[2] if len(sys.argv) > 2 else HERE)))
+        print("\n".join(summary(sys.argv[2] if len(sys.argv) > 2 else OUT_DIR)))

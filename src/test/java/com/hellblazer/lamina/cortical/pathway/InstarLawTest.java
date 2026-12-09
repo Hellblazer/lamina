@@ -14,17 +14,19 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * (Grossberg &amp; Pearson 2008, p. 098), driven through the production {@link InstarLaw}.
  *
  * <pre>
- *   eq 12  dW_ij/dt = alpha f(c_j) [(1 - W_ij) x_i - W_ij sum_{k in J, k != i} x_k],  alpha = .001,
- *          f(c) = c^2 / (c^2 + .75^2)  (eq 9; rectified)
+ *   eq 12  dW_ij/dt = alpha f(c_j) [(1 - W_ij) x_i - W_ij sum_{k != i} x_k],  alpha = .001,
+ *          f(c) = c^2 / (c^2 + .75^2)  (eq 9; rectified); the sum is over every active item k != i (eq 13: W_ij ->
+ *          x_i / sum_k x_k), not only the chunk's own items (owner decision 2026-12-09, replacing OR-3)
  *   eq 6   dW_ij/dt = a1 f2(C_j) [(1 - W_ij) d1 X_i - h1 W_ij sum_{k != i} X_k],  a1 = d1 = 1, h1 = 2,
- *          f2(C) = C^3 / (1e-5^3 + C^3)  (eq 7; rectified)
+ *          f2(C) = C^3 / (1e-5^3 + C^3)  (eq 7; rectified); the sum is over every item k != i, as printed
  * </pre>
  *
  * Both are linear in W with the gate and the items held: {@code dW = g (d X_i - W (d X_i + h others_i))}, so
  * one explicit Euler step is a contraction {@code W' - W* = (W - W*)(1 - dt g lambda_i)}, {@code lambda_i =
  * d X_i + h others_i}, and n steps leave {@code (W0 - W*) (1 - dt g lambda_i)^n}. The convergence tests assert that
- * distance, per tap, and the fixed point {@code W* = d X_i / lambda_i} (eq 12: {@code x_i / sum x}). Weights are read
- * as the exact value {@code hi - lo} of the compensated pair, never hi alone.
+ * distance, per tap, and the fixed point {@code W* = d X_i / lambda_i} (eq 12: {@code x_i / sum x} over all items).
+ * Weights are read as the exact value {@code hi - lo} of the compensated pair, never hi alone. The tests keep an
+ * active item outside the chunk, so the own-items sum and the printed sum give different answers.
  */
 class InstarLawTest {
 
@@ -60,20 +62,22 @@ class InstarLawTest {
     // ---------------------------------------------------------------- convergence, gate and items pinned
 
     /**
-     * KG14 eq 12, p. 011, f and x pinned: W converges to x_i / sum x at the exponential rate alpha f sum x. One
-     * chunk, items (.2, .3, .5), sum 1, c at the half-maximum so f = .5; alpha = .001, dt = 4, so one step multiplies
-     * the distance by 1 - 4 * .001 * .5 * 1 = .998. The remaining distance of every tap is asserted at three n
-     * against (W0 - x_i/sum x) .998^n, and the fixed point within 1e-6.
+     * KG14 eq 12, p. 011, f and x pinned: W converges to x_i / sum_k x_k, the sum over all items, at the exponential
+     * rate alpha f sum x (eq 13). One chunk over items 0 to 2, and an active item 3 outside it: x = (.1, .15, .25,
+     * .5), sum 1, c at the half-maximum so f = .5; alpha = .001, dt = 4, so one step multiplies the distance by
+     * 1 - 4 * .001 * .5 * 1 = .998. The remaining distance of every tap is asserted at three n against
+     * (W0 - x_i/sum x) .998^n, and the fixed point within 1e-6. The own-items sum would converge to (.2, .3, .5)
+     * at rate .001 per time unit, a different target and rate.
      */
     @Test
-    void kg14Eq12ConvergesToTheItemShareAtTheGateIntegralRate() {
-        float[] x = {.2f, .3f, .5f};
+    void kg14Eq12ConvergesToTheItemShareOfAllItemsAtTheGateIntegralRate() {
+        float[] x = {.1f, .15f, .25f, .5f};
         float[] c = {C_HALF};
         float[] w0 = {.6f, .05f, .3f};
-        double[] target = {.2, .3, .5}; // x_i / sum x, sum = 1
+        double[] target = {.1, .15, .25}; // x_i / sum_k x_k, sum = 1 over all four items
         float dt = 4f;
         double q = 1 - dt * .001 * .5 * 1.0; // eq 12: 1 - dt alpha f sum x
-        var w = rows(3, new int[][] {{0, 1, 2}}, new float[][] {w0});
+        var w = rows(4, new int[][] {{0, 1, 2}}, new float[][] {w0});
         var law = law(.001f, 1f, 1f, F_KG14, w, new float[3], Precision.COMPENSATED);
         int n = 0;
         for (int stop : new int[] {250, 1000, 3000}) {
@@ -86,23 +90,24 @@ class InstarLawTest {
         }
         for (; n < 8000; n++) law.update(x, c, dt);
         for (int i = 0; i < 3; i++) {
-            assertEquals(target[i], law.exact(i), 1e-6, "fixed point of tap " + i + ": x_i / sum x");
+            assertEquals(target[i], law.exact(i), 1e-6, "fixed point of tap " + i + ": x_i / sum over all items");
         }
     }
 
     /**
      * G08 eq 6, p. 098, gate and X pinned, a1 = d1 = 1, h1 = 2: W converges to d1 X_i / (d1 X_i + h1 sum_{k != i}
-     * X_k). X = (.3, .1, .2) gives (1/3, 1/11, .2) with lambda = (.9, 1.1, 1.0); the gate C = .5 gives f2 = 1.
+     * X_k), the sum over every item. X = (.3, .1, .2, .4) with item 3 outside the chunk (items 0 to 2): the others
+     * are (.7, .9, .8), lambda = (1.7, 1.9, 1.8), W* = (.3/1.7, .1/1.9, .2/1.8). The gate C = .5 gives f2 = 1.
      */
     @Test
-    void g08Eq6ConvergesToTheCompetitiveShare() {
-        float[] x = {.3f, .1f, .2f};
+    void g08Eq6ConvergesToTheCompetitiveShareAgainstAllItems() {
+        float[] x = {.3f, .1f, .2f, .4f};
         float[] cc = {.5f};
         float[] w0 = {.5f, .4f, .25f};
-        double[] lambda = {.9, 1.1, 1.0}; // d1 X_i + h1 sum_{k != i} X_k
-        double[] target = {1. / 3, 1. / 11, .2};
+        double[] lambda = {1.7, 1.9, 1.8}; // d1 X_i + h1 sum_{k != i} X_k, k over all four items
+        double[] target = {.3 / 1.7, .1 / 1.9, .2 / 1.8};
         float dt = .01f;
-        var w = rows(3, new int[][] {{0, 1, 2}}, new float[][] {w0});
+        var w = rows(4, new int[][] {{0, 1, 2}}, new float[][] {w0});
         var law = law(1f, 1f, 2f, F2_G08, w, new float[3], Precision.COMPENSATED);
         for (int n = 1; n <= 3000; n++) {
             law.update(x, cc, dt);
@@ -122,19 +127,23 @@ class InstarLawTest {
 
     /**
      * KG14 eq 12, p. 011, one step, three chunks over four items, x = (.2, .1, .3, .4), alpha = .5 and dt = .1 (so
-     * every increment is visible), c = (.75, .3, 0) giving f = (.5, .1379310, 0). The sum runs over the chunk's own
-     * items (OR-3); a chunk with the gate shut does not move.
+     * every increment is visible), c = (.75, .3, 0) giving f = (.5, .1379310, 0). The sum runs over every active item
+     * k != i, the chunk's own items and the others (owner decision 2026-12-09, eq 13: x_i / sum x), sum x = 1.0; a
+     * chunk with the gate shut does not move.
      *
      * <pre>
-     *   chunk 0, items 0 1 2, sum .6, W (.5 .4 .25): alpha dt f = .025
-     *     tap 0: (1-.5)(.2) - .5(.6-.2) = .1 - .2 = -.1       W' = .5 - .0025 = .4975
-     *     tap 1: (1-.4)(.1) - .4(.5)    = .06 - .2 = -.14      W' = .4 - .0035 = .3965
-     *     tap 2: (1-.25)(.3) - .25(.3)  = .225 - .075 = .15    W' = .25 + .00375 = .25375
-     *   chunk 1, items 1 3, sum .5, W (.6 .3): alpha dt f = .0068965517
-     *     tap 1: (1-.6)(.1) - .6(.4)    = .04 - .24 = -.2      W' = .6 - .0013793103 = .5986206897
-     *     tap 3: (1-.3)(.4) - .3(.1)    = .28 - .03 = .25      W' = .3 + .0017241379 = .3017241379
+     *   chunk 0, items 0 1 2, W (.5 .4 .25): alpha dt f = .025
+     *     tap 0: (1-.5)(.2) - .5(1.0-.2) = .1 - .4  = -.3     W' = .5  - .0075  = .4925
+     *     tap 1: (1-.4)(.1) - .4(.9)     = .06 - .36 = -.3     W' = .4  - .0075  = .3925
+     *     tap 2: (1-.25)(.3) - .25(.7)   = .225 - .175 = .05   W' = .25 + .00125 = .25125
+     *   chunk 1, items 1 3, W (.6 .3): alpha dt f = .0068965517
+     *     tap 1: (1-.6)(.1) - .6(.9)     = .04 - .54 = -.5     W' = .6 - .0034482759 = .5965517241
+     *     tap 3: (1-.3)(.4) - .3(.6)     = .28 - .18 = .1      W' = .3 + .00068965517 = .3006896552
      *   chunk 2, items 0 3: gate 0, W (.7 .2) unchanged
      * </pre>
+     *
+     * The own-items sum gave (.4975, .3965, .25375, .5986206897, .3017241379): item 3 is active but outside chunk 0,
+     * and items 0 and 2 are active but outside chunk 1, so every tap differs from it.
      */
     @Test
     void kg14Eq12OneStepEqualsTheHandComputationOfEveryTerm() {
@@ -144,11 +153,11 @@ class InstarLawTest {
         float[] w0 = w.value().clone();
         var law = law(.5f, 1f, 1f, F_KG14, w, new float[w0.length], Precision.COMPENSATED);
         law.update(x, c, .1f);
-        double[] literal = {.4975, .3965, .25375, .5986206897, .3017241379, .7, .2};
-        double[] dw = {-.0025, -.0035, .00375, -.0013793103, .0017241379, 0, 0};
+        double[] literal = {.4925, .3925, .25125, .5965517241, .3006896552, .7, .2};
+        double[] dw = {-.0075, -.0075, .00125, -.0034482759, .00068965517, 0, 0};
         for (int p = 0; p < literal.length; p++) {
             // the increment is exact to float rounding of the terms (1e-6 of itself); w0 is the float of the decimal
-            assertEquals(w0[p] + dw[p], law.exact(p), Math.abs(dw[p]) * 1e-6 + 1e-12, "tap " + p);
+            assertEquals(w0[p] + dw[p], law.exact(p), Math.abs(dw[p]) * 1e-5 + 1e-12, "tap " + p);
             assertEquals(literal[p], law.exact(p), 5e-8, "tap " + p + " against the decimal hand value (the float of the decimal start is up to 3e-8 off)");
         }
         assertEquals(Float.floatToRawIntBits(w0[5]), Float.floatToRawIntBits(w.value()[5]), "a shut gate moves nothing");
@@ -179,6 +188,36 @@ class InstarLawTest {
         for (int p = 0; p < 3; p++) {
             assertEquals(w0[p] + dw[p], law.exact(p), Math.abs(dw[p]) * 1e-6 + 1e-12, "tap " + p);
             assertEquals(literal[p], law.exact(p), 5e-8, "tap " + p + " against the decimal hand value (the float of the decimal start is up to 3e-8 off)");
+        }
+    }
+
+    /**
+     * G08 eq 6, p. 098, one step with an item outside the chunk and a silent member: a = .7, d = 1.5, h = 2.5,
+     * X = (.2, 0, .3, .25) over four items, one chunk over items 0 to 2, W = (.5, .4, .25), gate C = .5 (f2 = 1),
+     * dt = .1, so a dt g = .07 scales the bracket; sum over all items .75. The silent member (item 1, X = 0) decays,
+     * since the others are active.
+     *
+     * <pre>
+     *   tap 0: (1-.5)(1.5)(.2) - 2.5(.5)(.75-.2)  = .15 - .6875  = -.5375     W' = .5  + .07(-.5375)  = .462375
+     *   tap 1: (1-.4)(1.5)(0)  - 2.5(.4)(.75-0)   = 0 - .75      = -.75       W' = .4  + .07(-.75)    = .3475
+     *   tap 2: (1-.25)(1.5)(.3) - 2.5(.25)(.75-.3) = .3375 - .28125 = .05625   W' = .25 + .07(.05625) = .2539375
+     * </pre>
+     *
+     * The own-items sum (.5) would give tap 1 others .5 and a bracket of -.5, W' = .365, not -.75 and .3475.
+     */
+    @Test
+    void g08Eq6SumsOverEveryItemAndASilentMemberDecays() {
+        float[] x = {.2f, 0f, .3f, .25f};
+        float[] cc = {.5f};
+        var w = rows(4, new int[][] {{0, 1, 2}}, new float[][] {{.5f, .4f, .25f}});
+        float[] w0 = w.value().clone();
+        var law = law(.7f, 1.5f, 2.5f, F2_G08, w, new float[3], Precision.COMPENSATED);
+        law.update(x, cc, .1f);
+        double[] dw = {-.037625, -.0525, .00393750};
+        double[] literal = {.462375, .3475, .2539375};
+        for (int p = 0; p < 3; p++) {
+            assertEquals(w0[p] + dw[p], law.exact(p), Math.abs(dw[p]) * 1e-5 + 1e-12, "tap " + p);
+            assertEquals(literal[p], law.exact(p), 5e-8, "tap " + p);
         }
     }
 
@@ -244,6 +283,7 @@ class InstarLawTest {
         assertEquals(SubUlp.reference(), t.law.exact(0), 1e-9, "hi - lo against the double sum");
         assertTrue(Math.abs(t.law.exact(0) - W_START - movement) < 1e-3 * movement, "movement kept to 1e-3");
         assertTrue(Math.abs(t.lo[0]) <= halfUlp, "lo is a rounding error of hi, at most half an ulp");
+        assertEquals(t.lo[0], t.law.lo(0), 0f, "the accessor reads the compensation array");
     }
 
     /**

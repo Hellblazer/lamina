@@ -106,6 +106,34 @@ class OutstarLawTest {
         assertEquals((double) m0, plain.exact(0), 0.0);
     }
 
+    /**
+     * The item-major layout a circuit's top-down sum reads (a {@code SparseRows} by target item, taps over chunks): entry
+     * {@code i * rows + j} is M_ji. The same step as the chunk-major test above gives the same values, laid out
+     * transposed; the lo accessor reads the compensation of the same entry.
+     */
+    @Test
+    void anItemMajorArrayHoldsTheSameEntriesTransposed() {
+        float[] y = {.3f, .05f, .2f};
+        float[] c = {.5f, 2e-6f};
+        float[] chunkMajor = {.1f, .05f, .4f, .6f, .2f, .9f}; // [chunk][item]
+        float[] itemMajor = {.1f, .6f, .05f, .2f, .4f, .9f}; // [item][chunk]
+        var a = law(.8f, 2, 3, chunkMajor, new float[6], Precision.COMPENSATED);
+        var b = new OutstarLaw(.8f, F2_G08, 0, 0, 2, 3, itemMajor, new float[6], Precision.COMPENSATED, true);
+        for (int n = 0; n < 50; n++) {
+            a.update(y, c, .5f);
+            b.update(y, c, .5f);
+        }
+        for (int j = 0; j < 2; j++) {
+            for (int i = 0; i < 3; i++) {
+                assertEquals(Float.floatToRawIntBits(chunkMajor[j * 3 + i]), Float.floatToRawIntBits(itemMajor[i * 2 + j]),
+                             "M_" + j + i + " hi");
+                assertEquals(a.exact(j * 3 + i), b.exact(i * 2 + j), 0.0, "M_" + j + i + " exact");
+                assertEquals(a.lo(j * 3 + i), b.lo(i * 2 + j), 0f, "M_" + j + i + " lo");
+            }
+        }
+        assertTrue(a.lo(3) != 0f || a.lo(4) != 0f || a.lo(5) != 0f, "the compensation is live in the run");
+    }
+
     @Test
     void aLoArrayOfTheWrongLengthIsRefused() {
         assertThrows(IllegalArgumentException.class,

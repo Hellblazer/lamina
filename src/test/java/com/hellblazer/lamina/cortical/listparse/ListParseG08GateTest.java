@@ -27,9 +27,10 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * integrands are computed here, each term named by equation and page.
  *
  * <ul>
- *   <li>eq 6 p. 098: {@code dW_ki/dt = a1 f2(C_k) [(1 - W_ki) d1 X_i - W_ki h1 sum_{l in k, l != i} X_l]},
- *       a1 = d1 = 1, h1 = 2 (OR-5). With the gate and X read from the trajectory the integrated rate over the
- *       presentation is A_ki - W B_ki, with A_ki = int f2(C_k) d1 X_i dt and
+ *   <li>eq 6 p. 098: {@code dW_ki/dt = a1 f2(C_k) [(1 - W_ki) d1 X_i - W_ki h1 sum_{l != i} X_l]},
+ *       a1 = d1 = 1, h1 = 2 (OR-5), the sum over every item l != i as printed (owner decision 2026-12-09; the
+ *       earlier run summed over the chunk's own items, g08_gate.out). With the gate and X read from the trajectory the
+ *       integrated rate over the presentation is A_ki - W B_ki, with A_ki = int f2(C_k) d1 X_i dt and
  *       B_ki = int f2(C_k) (d1 X_i + h1 sum_{l != i} X_l) dt. The presentation-averaged fixed point is
  *       W* = A / B and one presentation closes the fraction 1 - exp(-B) of the distance to it.</li>
  *   <li>eq 7: {@code f2(C) = C^3 / ((1e-5)^3 + C^3)}, applied to the rectified C. C goes negative for the
@@ -56,7 +57,10 @@ class ListParseG08GateTest {
     static final double F2_HALF = 1e-5; // eq 7 p. 098: half-point of f2
     static final double W0 = ListParseParams.INITIAL_WEIGHT; // eq 6 p. 098: W = M = .001
     static final int PRESENTATIONS = 100; // control (g): the reference change after 100 presentations
-    /** target/ by default so a build leaves the tracked record alone; -Drdr099.g08.out=docs/masking-field/rdr-099/g08_gate.out regenerates it. */
+    /**
+     * target/ by default so a build leaves the tracked record alone; -Drdr099.g08.out=docs/masking-field/rdr-099/g08_gate_printed.out
+     * regenerates the printed-sum record. g08_gate.out is the own-items record written before the 2026-12-09 decision.
+     */
     static final Path OUT = Path.of(System.getProperty("rdr099.g08.out", "target/g08_gate.out"));
 
     /** One run of the protocol: checkpoint-0 winners and the eq 6 / eq 8 integrals. */
@@ -110,12 +114,13 @@ class ListParseG08GateTest {
     }
 
     /**
-     * One step of the eq 6 integrals for one chunk: with gate g and item activities x, adds g d1 x_i dt to A_i and
-     * g (d1 x_i + h1 sum_{l in members, l != i} x_l) dt to B_i, so that dW_i/dt integrates to A_i - W B_i.
+     * One step of the eq 6 integrals for one chunk: with gate g and item activities x (every item), adds g d1 x_i dt
+     * to A_i and g (d1 x_i + h1 sum_{l != i} x_l) dt to B_i for the chunk's members i, the sum over every item l != i
+     * as printed, so that dW_i/dt integrates to A_i - W B_i.
      */
     static void accumulate(double g, double[] x, int[] members, double[] a, double[] b, double dtD) {
         double sum = 0;
-        for (int l : members) sum += x[l];
+        for (double xl : x) sum += xl;
         for (int i : members) {
             a[i] += g * D1 * x[i] * dtD; // eq 6: gated increase, (1 - W) d1 X_i
             b[i] += g * (D1 * x[i] + H1 * (sum - x[i])) * dtD; // eq 6: coefficient of W
@@ -246,9 +251,10 @@ class ListParseG08GateTest {
         Run onHalf = drive(true, 2 * ListParseProtocol.STEPS_PER_UNIT);
 
         StringBuilder sb = new StringBuilder();
-        sb.append("RDR-099 Phase 0 Step 2 (lamina-fs7.2): G08 eq 6 / eq 8 learning gate on G08's own start, weights frozen\n");
+        sb.append("RDR-099 Phase 0 Step 2 (lamina-fs7.2, rerun lamina-fs7.7): G08 eq 6 / eq 8 learning gate on G08's own start, weights frozen\n");
         sb.append("Production class ListParseKitCircuit, Fig 13 field (prefix chunks), W = M = .001 frozen, batch 1,\n");
         sb.append("A.2 protocol (items 1 time unit at .1, 5 apart), left-point rule, integrals in double.\n");
+        sb.append("Eq 6 sum: over every item l != i, as printed (owner decision 2026-12-09); g08_gate.out is the own-items sum.\n");
         sb.append("f2 = [C]+^3 / ((1e-5)^3 + [C]+^3) (eq 7, rectified C). The RDR prediction that every n99 exceeds 1e5\n");
         sb.append("(discovery 2) is recorded here, not asserted. Outcome final only after Phase 3.\n\n");
         sb.append(report(off, offHalf)).append('\n').append(report(on, onHalf));
@@ -294,18 +300,19 @@ class ListParseG08GateTest {
 
     /**
      * Eq 6's integrand on a pinned input: constant X and constant gate, so the integrals are exact and the
-     * presentation-averaged fixed point is eq 6's own fixed point d1 X_i / (d1 X_i + h1 sum_{l != i} X_l). A wrong
-     * coefficient (h1, the sum's range, d1, the gate) moves it by tens of percent.
+     * presentation-averaged fixed point is eq 6's own fixed point d1 X_i / (d1 X_i + h1 sum_{l != i} X_l), the sum over
+     * every item including one outside the chunk (item 3, X = .15). A wrong coefficient (h1, the sum's range, d1, the
+     * gate) moves it by tens of percent.
      */
     @Test
     void eq6IntegrandAgainstItsFixedPoint() {
-        double[] x = {.3, .2, .1, 0, 0, 0};
+        double[] x = {.3, .2, .1, .15, 0, 0};
         int[] members = {0, 1, 2};
         double g = .7, dtD = 1e-3;
         int steps = 2000; // T = 2
         double[] a = new double[N], b = new double[N];
         for (int s = 0; s < steps; s++) accumulate(g, x, members, a, b, dtD);
-        double sum = .6;
+        double sum = .75; // every item, the one outside the chunk included
         for (int i : members) {
             double fixedPoint = D1 * x[i] / (D1 * x[i] + H1 * (sum - x[i]));
             assertEquals(fixedPoint, a[i] / b[i], 1e-12, "W* item " + (i + 1));
@@ -316,6 +323,8 @@ class ListParseG08GateTest {
         // chunk members only: an item outside the chunk gets nothing
         assertEquals(0, a[3], 0);
         assertEquals(0, b[5], 0);
+        // the own-items sum (.6) would give a different fixed point at item 0: .3 / (.3 + 2 (.3)) = 1/3, against .3 / (.3 + 2 (.45)) = .25
+        assertEquals(.25, a[0] / b[0], 1e-12);
     }
 
     /**
@@ -346,7 +355,7 @@ class ListParseG08GateTest {
                 double cj = Math.max(f.c()[j], 0);
                 double g = Math.pow(cj, 3) / (1e-15 + Math.pow(cj, 3));
                 double sum = 0;
-                for (int i = 0; i <= j; i++) sum += x[i];
+                for (int i = 0; i < N; i++) sum += x[i]; // eq 6's sum over every item l != i
                 for (int i = 0; i <= j; i++) wd[j][i] += dt * g * ((1 - wd[j][i]) * x[i] - 2 * wd[j][i] * (sum - x[i]));
                 for (int i = 0; i < N; i++) md[j][i] += dt * g * (y[i] - md[j][i]);
             }
