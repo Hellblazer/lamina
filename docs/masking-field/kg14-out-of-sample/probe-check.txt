@@ -1,0 +1,10 @@
+probe cross-check of the kit's out-of-sample picks: 20 lists per seed, LSODA, chosen gains, reading out1
+(sample: default_rng(1000 + seed) without replacement; a time gap under 0.02 is agreement)
+
+seed 5: 20 lists checked, 0 winner differs from the probe's, probe exact 20 of 20, largest crossing-time gap where they agree 0.0110
+seed 6: 20 lists checked, 0 winner differs from the probe's, probe exact 20 of 20, largest crossing-time gap where they agree 0.0129
+seed 7: 20 lists checked, 0 winner differs from the probe's, probe exact 20 of 20, largest crossing-time gap where they agree 0.0139
+seed 8: 20 lists checked, 0 winner differs from the probe's, probe exact 20 of 20, largest crossing-time gap where they agree 0.0121
+seed 9: 20 lists checked, 0 winner differs from the probe's, probe exact 20 of 20, largest crossing-time gap where they agree 0.0129
+
+total: 100 lists checked, 0 differ

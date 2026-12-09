@@ -23,7 +23,11 @@ import kg14 as k  # noqa: E402
 
 SEEDS = range(5)
 N_ITEMS = range(4, 10)
-WEIGHT_FIELDS = ((4, 0), (5, 2), (6, 1))
+# lamina-8jf out-of-sample draws: fresh seeds at the 205-chunk design size only (5 items), drawn by the same
+# rng.dirichlet(ones(s)) for s = 2, 3, 4 as seeds 0-4
+OOS_SEEDS = range(5, 10)
+OOS_N_ITEMS = (5,)
+WEIGHT_FIELDS = ((4, 0), (5, 2), (6, 1), (5, 5))
 
 
 def r_vectors(seed):
@@ -35,9 +39,9 @@ def main():
     out = sys.argv[1]
     with open(f"{out}/r-vectors.txt", "w") as fh:
         fh.write("# seed n_items size r_0 .. r_{size-1}  (kg14.py Field: rng.dirichlet(ones(size)), seed-only)\n")
-        for seed in SEEDS:
+        for seed, ns in [(sd, N_ITEMS) for sd in SEEDS] + [(sd, OOS_N_ITEMS) for sd in OOS_SEEDS]:
             ref = r_vectors(seed)
-            for n in N_ITEMS:
+            for n in ns:
                 field = k.Field(n, seed=seed)
                 for s in (2, 3, 4):
                     r = ref[s]

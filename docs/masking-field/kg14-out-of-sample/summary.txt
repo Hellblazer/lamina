@@ -1,0 +1,13 @@
+lamina-8jf out-of-sample check, 205 chunks (5 items), chosen gains E=1 F=10 L=17.7828 H=562.341,
+off-surround reading, step 2^-8, pick = first step end with some c > 0.2, largest c then.
+Bar (declared 2026-12-09 before any run): 1025 of 1025 exact picks over the fresh draw sets,
+seeds 5-9, every ordered list of 1 to 4 items: 205 lists per draw set, so 1025 = 5 x 205; per draw set the bar is 205 of 205.
+
+seed 5: exact 205 of 205 lists (bar 205 of 205); misses 0; 6.7 s
+seed 6: exact 205 of 205 lists (bar 205 of 205); misses 0; 6.5 s
+seed 7: exact 205 of 205 lists (bar 205 of 205); misses 0; 6.3 s
+seed 8: exact 205 of 205 lists (bar 205 of 205); misses 0; 6.4 s
+seed 9: exact 205 of 205 lists (bar 205 of 205); misses 0; 6.5 s
+total: exact 1025 of 1025 lists over 5 draw sets (bar 1025 of 1025): MET
+
+misses: none
