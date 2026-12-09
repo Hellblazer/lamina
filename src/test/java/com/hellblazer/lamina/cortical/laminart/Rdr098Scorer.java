@@ -104,7 +104,7 @@ final class Rdr098Scorer {
     /**
      * printed: every factor printed, V2 T+ at 0.625 or at 1.0; text: W- times 0.2 or 0.25 with every other factor printed;
      * outside: everything else, including W- times 0.15 and 0.5, every combination of Phase 1 step 2, every setting with
-     * symmetrised W and any kernel draw or reflection (neither is a value the papers print).
+     * symmetrised W, the layer-4 bottom-up switch and any kernel draw or reflection (none is a value the papers print).
      */
     static Support support(Params p, Options o) {
         var pp = Params.PRINTED;
@@ -112,7 +112,8 @@ final class Rdr098Scorer {
         boolean printedParams = oneOf(p.tPlusV2Scale(), PRINTED_V2_T_PLUS) && same(p.v21(), pp.v21()) && same(p.v12Y(), pp.v12Y())
                                 && same(p.lambda(), pp.lambda()) && p.kernelSeed() == pp.kernelSeed();
         boolean printedOptions = same(o.hV2Scale(), oo.hV2Scale()) && o.reflect() == oo.reflect() && o.symmetrisedW() == oo.symmetrisedW()
-                                 && same(o.tPlusV1Scale(), oo.tPlusV1Scale()) && same(o.hV1Scale(), oo.hV1Scale());
+                                 && same(o.tPlusV1Scale(), oo.tPlusV1Scale()) && same(o.hV1Scale(), oo.hV1Scale())
+                                 && o.layer4NoBottomUp() == oo.layer4NoBottomUp();
         if (!printedParams || !printedOptions) return Support.OUTSIDE;
         if (same(o.wMinusScale(), oo.wMinusScale())) return Support.PRINTED;
         return oneOf(o.wMinusScale(), TEXT_W_MINUS) ? Support.TEXT : Support.OUTSIDE;

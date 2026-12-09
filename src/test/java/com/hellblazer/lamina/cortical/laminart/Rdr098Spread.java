@@ -91,7 +91,11 @@ final class Rdr098Spread {
         }).orElse(null);
     }
 
-    /** {@link Rdr098Saved#loadRdr097} for any start, not rest only, and without {@link LaminartEquations#loadState} (z is saved). */
+    /**
+     * {@link Rdr098Saved#loadRdr097} for any start, not rest only, and without {@link LaminartEquations#loadState}: the saved
+     * arrays are vPlus, vMinus, m, z, s and hF, so z is read as saved but y, x and C are not rebuilt and hold their blank
+     * values. A caller that reads y, x or C, or steps the copy, calls {@code eq.loadState(eq)} after this.
+     */
     static LaminartEquations loadRdr097(Setting setting, String stim, double peak, Start start, Path root) {
         var eq = setting.circuit().build(Rdr096Step0.stim(stim), peak);
         String want = Rdr097Runner.fingerprint(setting, eq), got = Rdr097Record.read(Rdr097Record.record(root, setting.label(), stim, peak, start)).circuit();

@@ -104,15 +104,19 @@ public final class LaminartEquations {
      * <li>{@code wMinusScale} (RDR-098): one factor on every tap of the W- kernels (eq 19), all four r-k pairs, in V1 and
      * V2; 1 leaves the taps as printed. It multiplies the kernel after the {@code symmetrisedW} mean is built. The W+
      * kernels (eq 18), H, T+ and the kernel draw are not affected.
+     * <li>{@code layer4NoBottomUp} (RDR-098 Phase 1 step 4): V1's bottom-up term c is removed from eq 18 (the layer 4 pyramids'
+     * drive, {@code p = c + eta+ x}) and kept in eq 15 (layer 6), so layer 4 is driven only through layer 6 (G&amp;R 2000, Fig
+     * 4b). V2's eq 23 has no c term and is not affected. false leaves eq 18 as printed, bit for bit.
      * </ul>
      *
      * {@link #toString()} names {@code tPlusV1Scale} and {@code hV1Scale} only when one of them is not 1, and
-     * {@code wMinusScale} only when it is not 1, so that with all three at 1 the text is the three-switch text of the
-     * committed RDR-097 run records, which {@code Rdr097Runner} compares as the run's circuit fingerprint.
+     * {@code wMinusScale} only when it is not 1, and {@code layer4NoBottomUp} only when it is on, so that with all of them
+     * off the text is the three-switch text of the committed RDR-097 run records, which {@code Rdr097Runner} compares as
+     * the run's circuit fingerprint.
      */
     public record Options(double hV2Scale, boolean reflect, boolean symmetrisedW, double tPlusV1Scale, double hV1Scale,
-                          double wMinusScale) {
-        public static final Options OFF = new Options(1, false, false, 1, 1, 1);
+                          double wMinusScale, boolean layer4NoBottomUp) {
+        public static final Options OFF = new Options(1, false, false, 1, 1, 1, false);
 
         public Options {
             if (!Double.isFinite(hV2Scale) || hV2Scale < 0) throw new IllegalArgumentException("H_V2 scale must be finite and not negative: " + hV2Scale);
@@ -121,26 +125,33 @@ public final class LaminartEquations {
             if (!Double.isFinite(wMinusScale) || wMinusScale < 0) throw new IllegalArgumentException("W- scale must be finite and not negative: " + wMinusScale);
         }
 
-        /** The three older switches, the V1 T+ scale, the H_V1 scale and the W- scale at 1. */
-        public Options(double hV2Scale, boolean reflect, boolean symmetrisedW) { this(hV2Scale, reflect, symmetrisedW, 1, 1, 1); }
+        /** The three older switches, the V1 T+ scale, the H_V1 scale and the W- scale at 1, eq 18 as printed. */
+        public Options(double hV2Scale, boolean reflect, boolean symmetrisedW) { this(hV2Scale, reflect, symmetrisedW, 1, 1, 1, false); }
 
-        /** The five RDR-097 switches, the W- scale at 1. */
+        /** The five RDR-097 switches, the W- scale at 1, eq 18 as printed. */
         public Options(double hV2Scale, boolean reflect, boolean symmetrisedW, double tPlusV1Scale, double hV1Scale) {
-            this(hV2Scale, reflect, symmetrisedW, tPlusV1Scale, hV1Scale, 1);
+            this(hV2Scale, reflect, symmetrisedW, tPlusV1Scale, hV1Scale, 1, false);
         }
 
-        public Options withHV2Scale(double v) { return new Options(v, reflect, symmetrisedW, tPlusV1Scale, hV1Scale, wMinusScale); }
-        public Options withReflect(boolean v) { return new Options(hV2Scale, v, symmetrisedW, tPlusV1Scale, hV1Scale, wMinusScale); }
-        public Options withSymmetrisedW(boolean v) { return new Options(hV2Scale, reflect, v, tPlusV1Scale, hV1Scale, wMinusScale); }
-        public Options withTPlusV1Scale(double v) { return new Options(hV2Scale, reflect, symmetrisedW, v, hV1Scale, wMinusScale); }
-        public Options withHV1Scale(double v) { return new Options(hV2Scale, reflect, symmetrisedW, tPlusV1Scale, v, wMinusScale); }
-        public Options withWMinusScale(double v) { return new Options(hV2Scale, reflect, symmetrisedW, tPlusV1Scale, hV1Scale, v); }
+        /** The six RDR-098 Phase 0 switches, eq 18 as printed. */
+        public Options(double hV2Scale, boolean reflect, boolean symmetrisedW, double tPlusV1Scale, double hV1Scale, double wMinusScale) {
+            this(hV2Scale, reflect, symmetrisedW, tPlusV1Scale, hV1Scale, wMinusScale, false);
+        }
+
+        public Options withHV2Scale(double v) { return new Options(v, reflect, symmetrisedW, tPlusV1Scale, hV1Scale, wMinusScale, layer4NoBottomUp); }
+        public Options withReflect(boolean v) { return new Options(hV2Scale, v, symmetrisedW, tPlusV1Scale, hV1Scale, wMinusScale, layer4NoBottomUp); }
+        public Options withSymmetrisedW(boolean v) { return new Options(hV2Scale, reflect, v, tPlusV1Scale, hV1Scale, wMinusScale, layer4NoBottomUp); }
+        public Options withTPlusV1Scale(double v) { return new Options(hV2Scale, reflect, symmetrisedW, v, hV1Scale, wMinusScale, layer4NoBottomUp); }
+        public Options withHV1Scale(double v) { return new Options(hV2Scale, reflect, symmetrisedW, tPlusV1Scale, v, wMinusScale, layer4NoBottomUp); }
+        public Options withWMinusScale(double v) { return new Options(hV2Scale, reflect, symmetrisedW, tPlusV1Scale, hV1Scale, v, layer4NoBottomUp); }
+        public Options withLayer4NoBottomUp(boolean v) { return new Options(hV2Scale, reflect, symmetrisedW, tPlusV1Scale, hV1Scale, wMinusScale, v); }
 
         @Override
         public String toString() {
             String base = "Options[hV2Scale=" + hV2Scale + ", reflect=" + reflect + ", symmetrisedW=" + symmetrisedW;
             if (tPlusV1Scale != 1 || hV1Scale != 1) base += ", tPlusV1Scale=" + tPlusV1Scale + ", hV1Scale=" + hV1Scale;
             if (wMinusScale != 1) base += ", wMinusScale=" + wMinusScale;
+            if (layer4NoBottomUp) base += ", layer4NoBottomUp=true";
             return base + "]";
         }
     }
@@ -581,7 +592,8 @@ public final class LaminartEquations {
             v2.y[c] = r(r(p - q) / r(r(1 + p) + q));
         }
         for (int c = 0; c < n * K; c++) { // eq 18
-            double p = r(v1.c[c] + r(ETA_PLUS * v1.x[c]));
+            double bottomUp = options.layer4NoBottomUp() ? 0 : v1.c[c]; // the switch removes c from eq 18 only; eq 15 above keeps it
+            double p = r(bottomUp + r(ETA_PLUS * v1.x[c]));
             if (mutations.contains(Mutation.EQ17_SIGN)) p = -p;
             double q = f(v1.wPlusM[c]);
             v1.y[c] = mutations.contains(Mutation.Y_NO_FACTOR) ? r(r(p - q) / r(1 + q)) : r(r(p - q) / r(r(1 + p) + q));
