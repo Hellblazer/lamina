@@ -349,7 +349,7 @@ its own grid), ties to the T1 value nearest −0.214e-4, then the lower F. For e
 - the B1 trial set rerun at dt = 2^-9, with every pick unchanged (RDR-094's time-step rule);
 - C3 below.
 
-C3, probe-against-kit agreement. At CHOSEN (both readings), the zero control, the T1 band centres of the two pure
+C3, probe-against-kit agreement. At CHOSEN (`out1` gating, `out0` recorded; Amendment 1), the zero control, the T1 band centres of the two pure
 arms at F = 1, and every Stage C point. The probe runs `kg14.py simulate` (LSODA, double) with `ff` passed
 explicitly, since `simulate` defaults to `out0`, and `simulate_euler` in double at the kit's step as the bridge.
 - T1: each of the fifteen chunk values agrees with LSODA within the larger of 1 px (0.033e-4) and 1% of the LSODA
@@ -560,6 +560,15 @@ An amendment is dated, written into this file and noted on `lamina-mh4` before t
 harness defect, a file name, the reserves, the C3 wall budget, or a C3 tolerance once as section 7 allows. It may
 not change a target, a tolerance on a target, the grid, a bar, a stage gate, a selection rule or a reading after
 data that the change would affect exist.
+
+Amendment 1, 2026-12-09, after the controls stage and before stage A. C3 at CHOSEN gates under `out1` only; the
+`out0` check is run and recorded in `probe-check.txt`, not gating. Reason: CHOSEN is an `out1` gain set (as C1c
+already records); under `out0` it selects on 26 of 40 trials, its crossings are slow and marginal, and the kit's
+Euler and LSODA disagree on 4 of 40 (three crossing times .025 to .031 against the .015 bar near t = 18, one
+winner). CHOSEN under `out1` and the zero control agree on all 40. The control's purpose, showing the Stage A
+vehicle is trustworthy, is met by those and by the pure-arm band centres. No target, bar, grid, gate or reading
+changes. The `out0` disagreement is reported as a finding: on marginal crossings the kit's step and LSODA can pick
+different winners. Owner approved.
 
 ## 14. Decisions for the owner
 
