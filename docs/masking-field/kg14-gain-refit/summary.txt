@@ -1,0 +1,19 @@
+A A points 1276 (seeds 0-4, n = 4, list 0 1, t = 1.4859): 231 passers {L_ONLY=44, H_ONLY=33, MIXED=154}, 0 FAIL-unstable
+A A K1 spread of v across F at fixed (a, b), largest: 6.457% (K1 expects under 1%)
+A BAND band-L id=938 F=1.0 EL=0.013335214 EH=0.0 (seed-mean T1 value -2.0640e-05)
+A BAND band-H id=955 F=1.0 EL=0.0 EH=133.35214 (seed-mean T1 value -2.0856e-05)
+A TIME steps=3038800 seconds=19.3 unit=0.93
+A GATE PASS
+B1 B1 points run 231 of 231 Stage A passers: 0 meet selection (S, A and X at 64 and 205 chunks), 0 also pass T2b-d, 0 FAIL-unstable
+B1 B1 family H-only: run 33, meet selection 0, pass 0
+B1 B1 family L-only: run 44, meet selection 0, pass 0
+B1 B1 family mixed H-heavy: run 77, meet selection 0, pass 0
+B1 B1 family mixed L-heavy: run 77, meet selection 0, pass 0
+B1 TIME steps=70963200 seconds=154.1 unit=7.37
+B1 GATE PASS
+OUTCOME O4A (nothing meets selection)
+LABEL stages: A passers 231, meet selection 0, B1 passers 0, B2 ran -1, B2 passers -1, C3 at the controls PASS, Stage C not run
+LABEL stage A passers by family: 231 {H-only=33, L-only=44, mixed H-heavy=77, mixed L-heavy=77}, 42 with F < 0.0063
+LABEL B1 points run: 231, meet selection by family: 0 {}, 0 with F < 0.0063
+LABEL B1 passers by family: 0 {}, 0 with F < 0.0063
+LABEL FAIL-unstable: none

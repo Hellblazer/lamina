@@ -1,0 +1,7 @@
+D0 grid: 1276 distinct points (11 zero, 187 L-only, 187 H-only, 891 mixed), each out0 twin on the grid, 0 defects
+D0 r vectors: seeds 0-9 at n = 4-9, 180 rows (seed, n, size) compared with the 4-item rows, 0 differ
+D0 T1 chunks: 15 non-item-1 chunks at n = 4 (64 chunks), equal to the digitizer's fifteen: true
+D0 figure 6A: 64 values, 49 of 49 item-1 chunks digitized
+D0 scale study summary: 9 recorded misses
+D0 TIME steps=0 seconds=0.1 unit=0.00
+D0 GATE PASS

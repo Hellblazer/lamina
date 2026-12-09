@@ -1,0 +1,25 @@
+R0 C2 zero control at 11 values of F, seeds 0-4: every one of the fifteen chunks exactly 0 and T1 false: true
+R0 RESULT C2 PASS
+R0 C3 kit rows: zero control at F = 1, 40 B1 trials written to trials.tsv run C3z (largest self-rate x dt 0.07480326796185294)
+R0 C1 CHOSEN out1, seed 0, t = 1.4859: mean of the fifteen chunks -2.7182e-01 (ledger -2.7190e-01), range -2.7185e-01 to -2.7181e-01; fails T1: true; agrees within max(1 px, 1%): true; R-T3 slope of figure on model 0.2205 (ledger 0.417)
+R0 C1 CHOSEN out0, seed 0, t = 1.4859: mean of the fifteen chunks -5.1016e-04 (ledger -5.1000e-04), range -5.3371e-04 to -4.9817e-04; fails T1: true; agrees within max(1 px, 1%): true; R-T3 slope of figure on model 0.2205 (ledger 0.417)
+R0 RESULT C1 PASS
+R0 VALUES chosen-out1 -0.271846874332428 -0.271846874332428 -0.271846874332428 -0.27182415475845334 -0.27182415475845334 -0.27182415475845334 -0.27182415475845334 -0.27182415475845334 -0.27182415475845334 -0.27181239590644835 -0.27181239590644835 -0.27181239590644835 -0.27181239590644835 -0.27181239590644835 -0.27181239590644835
+R0 VALUES chosen-out0 -5.337108021602035E-4 -5.337108021602035E-4 -5.337108021602035E-4 -5.103896809741854E-4 -5.103896809741854E-4 -5.103896809741854E-4 -5.103896809741854E-4 -5.103896809741854E-4 -5.103896809741854E-4 -4.981672765687107E-4 -4.981672765687107E-4 -4.981672765687107E-4 -4.981672765687107E-4 -4.981672765687107E-4 -4.981672765687107E-4
+R0 VALUES zero 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0
+R0 C1c CHOSEN out1 through the B1 scorers (40 trials, n = 4 and 5, seeds 0-4): S 40/40 A 40/40 P 40/40 X 5/5 T2b 5/5 T2c 5/5 T2d 0/5 T1 0/5 T2a 5/5 maxRate*dt 0.0642
+R0 C1c CHOSEN out0 (recorded, not gating; the calibration found no out0 point selecting, best 27 of 40): S 26/40 A 40/40 P 26/40 X 5/5 T2b 0/5 T2c 4/5 T2d 4/5 T1 0/5 T2a 5/5 maxRate*dt 0.0482
+R0 RESULT C1c PASS
+R0 C1b CHOSEN at 2^-8: P 40/40 at 64 and 205 chunks; hold-out (n = 6-9, seeds 0-4) 80 trials: P 71, A 66, P and A 66 (recorded 71, 66, 66); 9 misses; largest self-rate x dt 0.0710
+R0 C1b miss 6/0/0 1/40
+R0 C1b miss 7/0/0 1/53
+R0 C1b miss 7/4/0/7
+R0 C1b miss 8/0/0 1/68
+R0 C1b miss 8/4/0/8
+R0 C1b miss 9/0/0 1/85
+R0 C1b miss 9/1/0 1/81
+R0 C1b miss 9/2/0 1 2/589
+R0 C1b miss 9/4/0/9
+R0 RESULT C1b PASS
+R0 TIME steps=1556900 seconds=27.4 unit=1.31
+R0 GATE PASS

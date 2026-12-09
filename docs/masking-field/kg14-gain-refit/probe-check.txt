@@ -1,0 +1,26 @@
+## section controls
+LEDGER chosen-out1: probe mean of the fifteen chunks (seed 0) -2.7189e-01, ledger -2.7190e-01, kit -2.7182e-01; probe within the C3 tolerance of the ledger: True; kit within the tolerance of the probe: True
+LEDGER chosen-out0: probe mean of the fifteen chunks (seed 0) -5.1162e-04, ledger -5.1000e-04, kit -5.1016e-04; probe within the C3 tolerance of the ledger: True; kit within the tolerance of the probe: True
+IDENTITY simulate(ff=out0, L=17.7828) and simulate(ff=out1, L=0) agree bit for bit on one 64-chunk run: True
+C3 chosen-out1 PASS (8.3 s)
+C3DETAIL chosen-out1 T1: 1 seeds, largest |kit - probe| / tolerance 0.024, 0 disagreements
+C3DETAIL chosen-out1 picks: 40 trials checked, 0 not reached by the budget, largest crossing-time gap to LSODA 0.0143, largest crossing-step gap to Euler 1, 0 disagreements
+C3 chosen-out0 FAIL (8.0 s)
+C3DETAIL chosen-out0 T1: 1 seeds, largest |kit - probe| / tolerance 0.296, 0 disagreements
+C3DETAIL chosen-out0 picks: 40 trials checked, 0 not reached by the budget, largest crossing-time gap to LSODA 0.0313, largest crossing-step gap to Euler 0, 4 disagreements
+C3DETAIL chosen-out0   n 4 seed 2 list [0 1 2] crossing time kit 19.4062 LSODA 19.4376
+C3DETAIL chosen-out0   n 4 seed 2 list [0 1 2 3] kit 5 probe 44 (LSODA)
+C3DETAIL chosen-out0   n 4 seed 3 list [0 1 2] crossing time kit 17.8867 LSODA 17.9118
+C3DETAIL chosen-out0   n 4 seed 3 list [0 1 2 3] crossing time kit 18.2109 LSODA 18.2320
+C3 zero PASS (3.6 s)
+C3DETAIL zero T1: 1 seeds, largest |kit - probe| / tolerance 0.000, 0 disagreements
+C3DETAIL zero picks: 40 trials checked, 0 not reached by the budget, largest crossing-time gap to LSODA 0.0140, largest crossing-step gap to Euler 0, 0 disagreements
+## end
+## section bands
+C3 band-L PASS (4.0 s)
+C3DETAIL band-L T1: 5 seeds, largest |kit - probe| / tolerance 0.002, 0 disagreements
+C3DETAIL band-L picks: 40 trials checked, 0 not reached by the budget, largest crossing-time gap to LSODA 0.0140, largest crossing-step gap to Euler 0, 0 disagreements
+C3 band-H PASS (4.2 s)
+C3DETAIL band-H T1: 5 seeds, largest |kit - probe| / tolerance 0.047, 0 disagreements
+C3DETAIL band-H picks: 40 trials checked, 0 not reached by the budget, largest crossing-time gap to LSODA 0.0147, largest crossing-step gap to Euler 0, 0 disagreements
+## end
