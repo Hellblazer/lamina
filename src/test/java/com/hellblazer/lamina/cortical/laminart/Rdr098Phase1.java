@@ -426,7 +426,14 @@ final class Rdr098Phase1 {
      * (and must be of the same length: a longer or shorter one is another check, not a skip). The run must be on disk.
      */
     static Check check(Setting setting, Job job, Path root, double time) {
-        Path file = checkFile(root, setting.label(), job);
+        return check(setting, job, root, checkFile(root, setting.label(), job), time);
+    }
+
+    /**
+     * {@link #check(Setting, Job, Path, double)} with the run read from {@code runs} and the check record at {@code file}, which
+     * need not be beside it (Phase 2 reads a Phase 1 end state and keeps its 10000-unit check in its own records).
+     */
+    static Check check(Setting setting, Job job, Path runs, Path file, double time) {
         if (Files.exists(file)) {
             var on = readCheck(file);
             boolean ran = on.reading() != Reading.NOT_CONVERGED;
@@ -435,14 +442,14 @@ final class Rdr098Phase1 {
             }
             return on;
         }
-        var rec = Rdr097Record.find(root, setting.label(), job.stim().name(), job.peak(), job.start());
-        if (rec == null) throw new IllegalStateException("no run record for " + setting.label() + "/" + job.id() + " under " + root);
+        var rec = Rdr097Record.find(runs, setting.label(), job.stim().name(), job.peak(), job.start());
+        if (rec == null) throw new IllegalStateException("no run record for " + setting.label() + "/" + job.id() + " under " + runs);
         Check c;
         if (!rec.converged()) {
             c = Check.none(setting.label(), job, Reading.NOT_CONVERGED, "the run ended " + rec.outcome() + ": it has no end state at the stop rate, so it is not stable and meets no measure", time);
         } else {
             double dt = checkDt(rec.dt(), rec.halvings());
-            var eq = Rdr098Spread.loadRdr097(setting, job.stim().name(), job.peak(), job.start(), root);
+            var eq = Rdr098Spread.loadRdr097(setting, job.stim(), job.peak(), job.start(), runs);
             eq.loadState(eq); // C, x and y from the saved m, z and s
             Supplier<LaminartEquations> blank = () -> setting.circuit().build(job.stim(), job.peak());
             var r = Rdr098Stability.check(new Copy(eq, blank, Rdr098Stability.mirrored(job.stim().name())), time, dt);

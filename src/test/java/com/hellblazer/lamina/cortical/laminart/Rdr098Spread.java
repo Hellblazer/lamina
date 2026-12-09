@@ -97,7 +97,13 @@ final class Rdr098Spread {
      * values. A caller that reads y, x or C, or steps the copy, calls {@code eq.loadState(eq)} after this.
      */
     static LaminartEquations loadRdr097(Setting setting, String stim, double peak, Start start, Path root) {
-        var eq = setting.circuit().build(Rdr096Step0.stim(stim), peak);
+        return loadRdr097(setting, Rdr096Step0.stim(stim), peak, start, root);
+    }
+
+    /** As above for a stimulus given as one, so that the blank stimulus (not one of the 11 calibration stimuli) can be loaded. */
+    static LaminartEquations loadRdr097(Setting setting, Rdr096Step0.Stim stimulus, double peak, Start start, Path root) {
+        String stim = stimulus.name();
+        var eq = setting.circuit().build(stimulus, peak);
         String want = Rdr097Runner.fingerprint(setting, eq), got = Rdr097Record.read(Rdr097Record.record(root, setting.label(), stim, peak, start)).circuit();
         if (!want.equals(got)) throw new IllegalStateException(setting.label() + "/" + stim + ": the record was run on " + got + ", the setting now builds " + want);
         Rdr097Record.readState(Rdr097Record.state(root, setting.label(), stim, peak, start), Rdr097Record.key(setting.label(), stim, peak, start), eq);
