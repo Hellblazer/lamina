@@ -2,7 +2,8 @@
 title: "LAMINART's shape misses under combined levers, the text's W- and a stability check"
 id: RDR-098
 type: Architecture
-status: accepted
+status: closed
+closed_date: 2026-12-09
 accepted_date: 2026-12-08
 priority: medium
 author: Hal Hildebrand
