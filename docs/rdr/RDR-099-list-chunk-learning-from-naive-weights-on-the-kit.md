@@ -735,3 +735,5 @@ if the owner prefers (Q3).
 - RDR-093, RDR-094 and RDR-098 post-mortems.
 
 ## Revision History
+
+- 2026-12-09: Gate round 1 — PASSED (0 Critical, 7 Significant, 0 ship-blocker(s)); blob `10256dc9d5c7`; critique `dyad_rdr/099-gate-critique-2026-12-09-r1`.
