@@ -1,0 +1,17 @@
+# rdr098 check v1
+setting=p1-wminus-0.2
+stim=FIG4
+start=start3
+peak=0.02
+reading=STABLE
+reason=
+time=3000.0
+dt=0.10000000149011612
+d1Start=1.0E-6
+d1End=1.62695940053581E-10
+d2Start=1.0E-6
+d2End=2.0902091169006098E-10
+rStart=9.995880001856597E-8
+rEnd=2.7582706084439135E-11
+dropped1=0.22766884531590414
+dropped2=0.44880174291938996

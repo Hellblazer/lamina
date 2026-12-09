@@ -1,0 +1,17 @@
+# rdr098 check v1
+setting=p1-wminus-0.2
+stim=FIG5
+start=start3
+peak=0.02
+reading=NOT_CONVERGED
+reason=the run ended NOT_CONVERGED: it has no end state at the stop rate, so it is not stable and meets no measure
+time=3000.0
+dt=NaN
+d1Start=NaN
+d1End=NaN
+d2Start=NaN
+d2End=NaN
+rStart=NaN
+rEnd=NaN
+dropped1=NaN
+dropped2=NaN
