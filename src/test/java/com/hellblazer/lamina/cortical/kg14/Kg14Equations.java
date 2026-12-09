@@ -35,14 +35,32 @@ final class Kg14Equations implements Reference {
     private final int[][] sets;
     private final float[] w;
 
-    Kg14Equations(Kg14Description d) { this(d, Mutation.NONE); }
+    Kg14Equations(Kg14Description d) { this(d, Mutation.NONE, null); }
 
-    Kg14Equations(Kg14Description d, Mutation mutation) {
+    Kg14Equations(Kg14Description d, Mutation mutation) { this(d, mutation, null); }
+
+    /**
+     * The normalizer taken per chunk size instead of from the field: {@code normBySize[s]} replaces
+     * {@code Σ_K |K|(1 + |K∩J|)} for every chunk J of s items (index 0 unused). lamina-8jf's CF-N lesion
+     * (a diagnostic, never a design): the 205-chunk values applied to a larger field. Nothing else changes.
+     */
+    Kg14Equations(Kg14Description d, double[] normBySize) { this(d, Mutation.NONE, normBySize); }
+
+    private Kg14Equations(Kg14Description d, Mutation mutation, double[] normBySize) {
         this.d = d;
         this.mutation = mutation;
         this.sets = d.sets();
         this.w = d.w();
         norm = new double[sets.length];
+        if (normBySize != null) {
+            if (normBySize.length <= Kg14Params.MAX_LIST) {
+                throw new IllegalArgumentException("normBySize needs entries 1.." + Kg14Params.MAX_LIST);
+            }
+            for (int j = 0; j < sets.length; j++) {
+                norm[j] = normBySize[sets[j].length];
+            }
+            return;
+        }
         for (int j = 0; j < sets.length; j++) {
             for (int k = 0; k < sets.length; k++) {
                 if (k != j || mutation != Mutation.C_MASKING_EXCLUDES_SELF) {

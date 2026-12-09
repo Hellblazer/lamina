@@ -40,12 +40,22 @@ final class Kg14Oracle {
     private final float[] invD;   // 1 / D_J
     private final float[] itot, xtot, stot, ttot, s, u; // per member / per item scratch
     private final float E, F, L, H;
+    private float[] recBu, recFf, recM; // the last step's per-chunk sums, kept only after record()
 
     Kg14Oracle(Kg14Description d, int batch) {
         this(d, batch, false);
     }
 
     Kg14Oracle(Kg14Description d, int batch, boolean complementSum) {
+        this(d, batch, complementSum, null);
+    }
+
+    /**
+     * With {@code normBySize} non-null, the masking normalizer D_J of every chunk of s items is
+     * {@code normBySize[s]} instead of the field's own (lamina-8jf's CF-N lesion, a diagnostic and never a
+     * design). Null leaves every value as the other constructors compute it.
+     */
+    Kg14Oracle(Kg14Description d, int batch, boolean complementSum, double[] normBySize) {
         this.complementSum = complementSum;
         n = d.items();
         nc = d.chunkCount();
@@ -87,7 +97,7 @@ final class Kg14Oracle {
                 wSet[j * Kg14Params.MAX_LIST + q] = w[sets[j][q] * nc + j];
                 dj += perItem[sets[j][q]];
             }
-            invD[j] = (float) (1.0 / dj);
+            invD[j] = normBySize == null ? (float) (1.0 / dj) : (float) (1.0 / normBySize[sets[j].length]);
         }
         Kg14Params p = d.params();
         E = p.e();
@@ -184,6 +194,11 @@ final class Kg14Oracle {
                     ff = stot[b] - own;
                 }
                 float m = (ttot[b] + us) * inv;
+                if (recBu != null) {
+                    recBu[j * B + b] = bu;
+                    recFf[j * B + b] = ff;
+                    recM[j * B + b] = m;
+                }
                 float c = up[j * B + b];
                 float v = c > 0f ? c * c : 0f;
                 float f = v / (.5625f + v);
@@ -220,4 +235,23 @@ final class Kg14Oracle {
     }
 
     float c(int j, int b) { return up[j * B + b]; }
+
+    /** From now on keep each step's bottom-up, feedforward and masking sums per chunk (of the state it read). */
+    void record() {
+        recBu = new float[nc * B];
+        recFf = new float[nc * B];
+        recM = new float[nc * B];
+    }
+
+    /** The bottom-up sum of chunk j, member b, of the state the last step read; needs {@link #record()}. */
+    float bottomUp(int j, int b) { return recBu[j * B + b]; }
+
+    /** The feedforward sum of chunk j, member b, of the state the last step read; needs {@link #record()}. */
+    float feedforward(int j, int b) { return recFf[j * B + b]; }
+
+    /** The masking m_J of chunk j, member b, of the state the last step read; needs {@link #record()}. */
+    float masking(int j, int b) { return recM[j * B + b]; }
+
+    /** 1 / D_J of chunk j as the step uses it. */
+    float invNorm(int j) { return invD[j]; }
 }

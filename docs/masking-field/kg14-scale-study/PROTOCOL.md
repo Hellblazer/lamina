@@ -383,6 +383,22 @@ harness defect, the reserve, or a file name. It may not change a bar, a reading 
 reading, the readout or the step after data that the change would affect exist. The one exception is the
 pre-declared 2^-9 rerun of R3.
 
+Amendment 1, 2026-12-09, before any study run (harness tolerances, section 5; no bar changes). Harness
+validation on a handful of trials at n = 8 and 9 measured the recomputed-against-circuit m at 3.4e-5 relative
+(n = 9, seed 0, list 0; traced to the circuit's FP32 sum over 3,609 terms at m about 1.3e-6, unchanged with a
+double sum of float g) and closure at t = 30 at 1.08e-4 (n = 9, seed 1, list 0 1). Both are under the 1e-3
+term-error line. The two bounds are widened once, to the FP32 rounding bounds that cover the measured values:
+the recomputation bound to 2.2e-4 relative (3,609 x 2^-24, the worst-case relative error of a 3,609-term FP32
+sum), and the closure bound at t = 30 to 4.6e-4 (7,680 steps x 2^-24). The pick-step closure bound (1e-5) is
+unchanged. The harness printed open-loop output for two trials during validation (n = 6 seed 0 list 0 1; n = 9
+seed 2 list 0 1 2); nothing was changed in response.
+
+Amendment 2, 2026-12-09, before any study run (owner's decision on an ambiguous reading rule). H2's second
+condition, "the largest share against J in the classes TWINS and SUPER", is scored under both readings: (a) the
+single largest class is TWINS or SUPER; (b) TWINS and SUPER together exceed every other class. Open-loop H2 holds
+only when both readings hold in at least 5 of 9 misses. When they disagree, open-loop H2 does not hold, and if no
+other rule holds the outcome is O3. The summary reports both counts.
+
 ## 11. Decisions for the owner
 
 1. CF-N. This protocol includes it as a diagnostic lesion that cannot be adopted. Striking it before R0 leaves
