@@ -1,0 +1,434 @@
+RDR-098 outcome (ART-3kvd.3.5)
+Written by Rdr098OutcomeTest from the committed records; no run is made. Settings read: 10 (p1-wminus-0.15, p1-wminus-0.2, p1-a-v1tplus-1.25, p1-b-hv1-0.7, p1-d-hv1-0.7-symw, p2-tplus-0.8, p2-tplus-0.9, p2-tplus-1.0, p2-hv2-0.7, p2-hv2-0.8).
+
+Outcome: Q4, spread closed; decided true.
+
+Rule. The RDR closes with the first outcome that applies (Implementation Plan, Phase 2: Confirmation and outcome). Whether each setting reaches each outcome, from the scorer:
+  setting                support   Q1    Q1r   Q2    Q3    Q4   
+  p1-wminus-0.15         OUTSIDE   NO    NO    NO    NO    YES  
+  p1-wminus-0.2          TEXT      NO    NO    NO    NO    YES  
+  p1-a-v1tplus-1.25      OUTSIDE   NO    NO    NO    NO    YES  
+  p1-b-hv1-0.7           OUTSIDE   NO    NO    NO    NO    YES  
+  p1-d-hv1-0.7-symw      OUTSIDE   NO    NO    NO    NO    YES  
+  p2-tplus-0.8           OUTSIDE   NO    NO    NO    NO    YES  
+  p2-tplus-0.9           OUTSIDE   NO    NO    NO    NO    YES  
+  p2-tplus-1.0           PRINTED   NO    NO    NO    NO    YES  
+  p2-hv2-0.7             OUTSIDE   NO    NO    NO    NO    YES  
+  p2-hv2-0.8             OUTSIDE   NO    NO    NO    NO    YES  
+Q1, Q1r and Q2 need S1, S2, R1, R2, G4(a), G5(a) and G5(b) and the guard (Q1 at the robust tier, Q1r and Q2 at the rest tier, Q2 for a setting outside the papers). Q3 needs S1, S2, R1, R2 and the guard, with not all of G4(a),
+G5(a) and G5(b). Q4 needs some setting with S1 and S2 met at the rest tier on both figures with stable end states, and no Q1 to Q3. The guard is G1, G2 and G3 as the printed model meets them from rest (RDR-097
+scores/p0-step0-printed.txt): G1, G2 and G3 at the rest tier.
+
+Reading of the admitted setting p1-wminus-0.2 (support class TEXT) against each outcome:
+  S1, S2, R1 and R2 at the rest tier: met on both figures with every read end state stable at 3000 units, and the Fig 4 and Fig 5 rest end states stable at 10000 units (S1 rest YES, robust NO; S2 rest YES, robust NO; R1 rest YES, robust NO; R2 rest YES, robust NO).
+  Q1 (robust tier): no. S1, S2, R1 and R2 are not met at the robust tier, because the probe starts spread (FIG4 starts 1 to 3 V1 0.373827, 0.372811, 0.373752 against 0.2).
+  Q1r and Q2 (rest tier, all seven measures): no. G4(a), G5(a) and G5(b) at rest are -0.001543, 0.064643 and 0.014725, against 0.057, 0.072 and 0.077; the modulation check at 0.02 is met, so they are read, and they miss. Q2 also needs support class outside, and this setting is TEXT.
+  Q3 (S1, S2, R1, R2 and the guard, not all three attention measures): no, on the guard. G1 (Fig 1b, low contrast, with flankers above without at cells 17 and 18) is -0.031793 from rest, where the printed model's is 0.075699 (RDR-097 scores/p0-step0-printed.txt); G2 and G3 hold. The rest-tier guard is broken, and the RDR names this case under Q4.
+  No other setting meets R1 and R2 at the rest tier, so none reaches Q3, and no setting outside the papers meets the seven measures, so none reaches Q2.
+  Q4: every setting listed below meets S1 and S2 at the rest tier on both figures with stable end states, and none reaches Q1 to Q3.
+
+The 10000-unit rule. Q4_COUNTS_10000_UNIT_LOSS is true (ask rdr098-q4-10000, answered 2026-12-09, option 1, recorded on bead ART-uqjn). The reading was not needed: both 10000-unit checks of the admitted setting's rest end states read STABLE, the confirmed layer equals the stable layer on every measure at both tiers, and the outcome is the same under either reading (Q4 with it, Q4 without).
+
+Q4 record: each setting, why it did not reach Q1 to Q3.
+
+Setting p1-wminus-0.15 (Q4 candidate)
+  support class: OUTSIDE; params=Params[tPlusV2Scale=0.625, v21=1.0, v12Y=5.0, lambda=1.5, kernelSeed=0] options=Options[hV2Scale=1.0, reflect=false, symmetrisedW=false, wMinusScale=0.15] colPad=0
+  records: Phase 1 records
+  tier read for Q4: rest (S1 and S2 on both figures, stable end states); outcome of its own: Q4
+  S1 / S2 at rest, largest layer 2/3 z at cells 47 to 51 (V1 / V2, bar 0.2): FIG4 0.000000 / 0.000000, FIG5 0.019883 / 0.060993
+  tiers: S1 rest YES, robust NO; S2 rest YES, robust NO; FIG4 starts 1 to 3 V1 0.349524, 0.349278, 0.349161; FIG5 start 1 V1 0.335302
+  R1 / R2 at rest (bar below 0.02): FIG4 0.000172 / 0.000063, FIG5 0.140297 / 0.278986; R1 rest NO, robust NO; R2 rest NO, robust NO
+  stability: Stage A (Phase 1, 3000 units, reach 475.0) on the rest end states: FIG4 STABLE; FIG5 STABLE
+  N, V1 layer 2/3 z at cells 44 to 46, signed, mean of rows 5 and 6, rest end states:
+    FIG4: horizontal plane 0.000000, 0.000000, 0.000000; vertical plane 0.033991, 0.000000, 0.000000 (cells 44, 45, 46)
+    FIG5: horizontal plane 0.036551, 0.030227, 0.025689; vertical plane -0.004753, -0.003874, -0.003258 (cells 44, 45, 46)
+  G4(a), G5(a), G5(b), the guard and the modulation check: not run in Phase 2 (the setting was not admitted)
+  why it did not reach Q1 to Q3 (the scorer's reasons):
+    R1 not met at the rest tier
+    R2 not met at the rest tier
+    G4A not met at the rest tier
+    G5A not met at the rest tier
+    G5B not met at the rest tier
+    S1 not met at the robust tier
+    S2 not met at the robust tier
+    R1 not met at the robust tier
+    R2 not met at the robust tier
+    G4A not met at the robust tier
+    G5A not met at the robust tier
+    G5B not met at the robust tier
+    not run in Phase 2: G4(a), G5(a), G5(b), the guard and the modulation check were not read
+
+Setting p1-wminus-0.2 (admitted to Phase 2)
+  support class: TEXT; params=Params[tPlusV2Scale=0.625, v21=1.0, v12Y=5.0, lambda=1.5, kernelSeed=0] options=Options[hV2Scale=1.0, reflect=false, symmetrisedW=false, wMinusScale=0.2] colPad=0
+  records: Phase 1 and Phase 2 records
+  tier read for Q4: rest (S1 and S2 on both figures, stable end states); outcome of its own: Q4
+  S1 / S2 at rest, largest layer 2/3 z at cells 47 to 51 (V1 / V2, bar 0.2): FIG4 0.000000 / 0.000000, FIG5 0.032378 / 0.093895
+  tiers: S1 rest YES, robust NO; S2 rest YES, robust NO; FIG4 starts 1 to 3 V1 0.373827, 0.372811, 0.373752; FIG5 start 1 V1 0.372069
+  R1 / R2 at rest (bar below 0.02): FIG4 0.002515 / 0.000071, FIG5 0.007734 / 0.015676; R1 rest YES, robust NO; R2 rest YES, robust NO
+  stability: Stage A (Phase 1, 3000 units, reach 475.0) on the rest end states: FIG4 STABLE; FIG5 STABLE
+  N, V1 layer 2/3 z at cells 44 to 46, signed, mean of rows 5 and 6, rest end states:
+    FIG4: horizontal plane 0.000000, 0.000000, 0.000000; vertical plane 0.033991, 0.000000, 0.000000 (cells 44, 45, 46)
+    FIG5: horizontal plane 0.066724, 0.056919, 0.046682; vertical plane -0.009308, -0.007759, -0.006213 (cells 44, 45, 46)
+  G4(a), G5(a), G5(b) at rest (bars 0.057, 0.072, 0.077): -0.001543 NO; 0.064643 NO; 0.014725 NO
+  guard at rest, printed baseline / setting: G1 YES / -0.031793 NO; G2 YES / 0.025677 YES; G3 YES / 0.020367 YES; guard NO
+  modulation check at 0.02: blank run CONVERGED at t 681.0, largest z V1 0.128347, V2 0.093811, STABLE, check YES
+  10000-unit checks of the rest end states: FIG4 STABLE, FIG5 STABLE (reach about 1583 time units to e-fold, arithmetic from the measured 475.0 at 3000)
+  why it did not reach Q1 to Q3 (the scorer's reasons):
+    G4A not met at the rest tier
+    G5A not met at the rest tier
+    G5B not met at the rest tier
+    guard broken at the rest tier
+    S1 not met at the robust tier
+    S2 not met at the robust tier
+    R1 not met at the robust tier
+    R2 not met at the robust tier
+    G4A not met at the robust tier
+    G5A not met at the robust tier
+    G5B not met at the robust tier
+    guard broken at the robust tier
+
+Setting p1-a-v1tplus-1.25 (Q4 candidate)
+  support class: OUTSIDE; params=Params[tPlusV2Scale=1.0, v21=1.0, v12Y=5.0, lambda=1.5, kernelSeed=0] options=Options[hV2Scale=1.0, reflect=false, symmetrisedW=false, tPlusV1Scale=1.25, hV1Scale=1.0] colPad=0
+  records: Phase 1 records
+  tier read for Q4: rest (S1 and S2 on both figures, stable end states); outcome of its own: Q4
+  S1 / S2 at rest, largest layer 2/3 z at cells 47 to 51 (V1 / V2, bar 0.2): FIG4 0.029749 / 0.077366, FIG5 0.032484 / 0.075905
+  tiers: S1 rest YES, robust NO; S2 rest YES, robust NO; FIG4 starts 1 to 3 V1 0.356342, 0.356809, 0.356708; FIG5 start 1 V1 0.355830
+  R1 / R2 at rest (bar below 0.02): FIG4 0.174567 / 0.212032, FIG5 0.109845 / 0.191056; R1 rest NO, robust NO; R2 rest NO, robust NO
+  stability: Stage A (Phase 1, 3000 units, reach 475.0) on the rest end states: FIG4 STABLE; FIG5 STABLE
+  N, V1 layer 2/3 z at cells 44 to 46, signed, mean of rows 5 and 6, rest end states:
+    FIG4: horizontal plane 0.067336, 0.057142, 0.044019; vertical plane 0.018488, -0.012375, -0.009168 (cells 44, 45, 46)
+    FIG5: horizontal plane 0.071226, 0.061246, 0.049260; vertical plane -0.016088, -0.013427, -0.010421 (cells 44, 45, 46)
+  G4(a), G5(a), G5(b), the guard and the modulation check: not run in Phase 2 (the setting was not admitted)
+  why it did not reach Q1 to Q3 (the scorer's reasons):
+    R1 not met at the rest tier
+    R2 not met at the rest tier
+    G4A not met at the rest tier
+    G5A not met at the rest tier
+    G5B not met at the rest tier
+    S1 not met at the robust tier
+    S2 not met at the robust tier
+    R1 not met at the robust tier
+    R2 not met at the robust tier
+    G4A not met at the robust tier
+    G5A not met at the robust tier
+    G5B not met at the robust tier
+    not run in Phase 2: G4(a), G5(a), G5(b), the guard and the modulation check were not read
+
+Setting p1-b-hv1-0.7 (Q4 candidate)
+  support class: OUTSIDE; params=Params[tPlusV2Scale=1.0, v21=1.0, v12Y=5.0, lambda=1.5, kernelSeed=0] options=Options[hV2Scale=1.0, reflect=false, symmetrisedW=false, tPlusV1Scale=1.0, hV1Scale=0.7] colPad=0
+  records: Phase 1 records
+  tier read for Q4: rest (S1 and S2 on both figures, stable end states); outcome of its own: Q4
+  S1 / S2 at rest, largest layer 2/3 z at cells 47 to 51 (V1 / V2, bar 0.2): FIG4 0.045947 / 0.094866, FIG5 0.033425 / 0.077203
+  tiers: S1 rest YES, robust NO; S2 rest YES, robust NO; FIG4 starts 1 to 3 V1 0.392316, 0.392232, 0.392375; FIG5 start 1 V1 0.392096
+  R1 / R2 at rest (bar below 0.02): FIG4 0.186076 / 0.215891, FIG5 0.134699 / 0.193303; R1 rest NO, robust NO; R2 rest NO, robust NO
+  stability: Stage A (Phase 1, 3000 units, reach 475.0) on the rest end states: FIG4 STABLE; FIG5 STABLE
+  N, V1 layer 2/3 z at cells 44 to 46, signed, mean of rows 5 and 6, rest end states:
+    FIG4: horizontal plane 0.087252, 0.075152, 0.062887; vertical plane 0.020063, -0.010695, -0.008693 (cells 44, 45, 46)
+    FIG5: horizontal plane 0.075018, 0.064033, 0.051021; vertical plane -0.010673, -0.008876, -0.006860 (cells 44, 45, 46)
+  G4(a), G5(a), G5(b), the guard and the modulation check: not run in Phase 2 (the setting was not admitted)
+  why it did not reach Q1 to Q3 (the scorer's reasons):
+    R1 not met at the rest tier
+    R2 not met at the rest tier
+    G4A not met at the rest tier
+    G5A not met at the rest tier
+    G5B not met at the rest tier
+    S1 not met at the robust tier
+    S2 not met at the robust tier
+    R1 not met at the robust tier
+    R2 not met at the robust tier
+    G4A not met at the robust tier
+    G5A not met at the robust tier
+    G5B not met at the robust tier
+    not run in Phase 2: G4(a), G5(a), G5(b), the guard and the modulation check were not read
+
+Setting p1-d-hv1-0.7-symw (Q4 candidate)
+  support class: OUTSIDE; params=Params[tPlusV2Scale=1.0, v21=1.0, v12Y=5.0, lambda=1.5, kernelSeed=0] options=Options[hV2Scale=1.0, reflect=false, symmetrisedW=true, tPlusV1Scale=1.0, hV1Scale=0.7] colPad=0
+  records: Phase 1 records
+  tier read for Q4: rest (S1 and S2 on both figures, stable end states); outcome of its own: Q4
+  S1 / S2 at rest, largest layer 2/3 z at cells 47 to 51 (V1 / V2, bar 0.2): FIG4 0.045895 / 0.094794, FIG5 0.034441 / 0.073045
+  tiers: S1 rest YES, robust NO; S2 rest YES, robust NO; FIG4 starts 1 to 3 V1 0.392316, 0.392235, 0.392374; FIG5 start 1 V1 0.392102
+  R1 / R2 at rest (bar below 0.02): FIG4 0.000000 / 0.000000, FIG5 0.134604 / 0.197136; R1 rest NO, robust NO; R2 rest NO, robust NO
+  stability: Stage A (Phase 1, 3000 units, reach 475.0) on the rest end states: FIG4 STABLE; FIG5 STABLE
+  N, V1 layer 2/3 z at cells 44 to 46, signed, mean of rows 5 and 6, rest end states:
+    FIG4: horizontal plane 0.087211, 0.075109, 0.062872; vertical plane 0.020070, -0.010688, -0.008691 (cells 44, 45, 46)
+    FIG5: horizontal plane 0.076238, 0.065546, 0.053250; vertical plane -0.010878, -0.009118, -0.007196 (cells 44, 45, 46)
+  G4(a), G5(a), G5(b), the guard and the modulation check: not run in Phase 2 (the setting was not admitted)
+  why it did not reach Q1 to Q3 (the scorer's reasons):
+    R1 not met at the rest tier
+    R2 not met at the rest tier
+    G4A not met at the rest tier
+    G5A not met at the rest tier
+    G5B not met at the rest tier
+    S1 not met at the robust tier
+    S2 not met at the robust tier
+    R1 not met at the robust tier
+    R2 not met at the robust tier
+    G4A not met at the robust tier
+    G5A not met at the robust tier
+    G5B not met at the robust tier
+    not run in Phase 2: G4(a), G5(a), G5(b), the guard and the modulation check were not read
+
+Setting p2-tplus-0.8 (Q4 candidate)
+  support class: OUTSIDE; factors Params[tPlusV2Scale=0.8, v21=1.0, v12Y=5.0, lambda=1.5, kernelSeed=0] Options[hV2Scale=1.0, reflect=false, symmetrisedW=false]
+  records: RDR-097 records, Phase 0 steps 2 and 5
+  tier read for Q4: rest (S1 and S2 on both figures, stable end states); outcome of its own: Q4
+  S1 / S2 at rest, largest layer 2/3 z at cells 47 to 51 (V1 / V2, bar 0.2): FIG4 0.060156 / 0.118209, FIG5 0.044214 / 0.091791
+  tiers: S1 rest YES, robust NO; S2 rest YES, robust NO; FIG4 starts 1 to 3 V1 0.391761, 0.391969, 0.391943; FIG5 start 1 V1 0.391933
+  R1 / R2 at rest (bar below 0.02): FIG4 0.091310 / 0.098197, FIG5 0.099042 / 0.170908; R1 rest NO, robust NO; R2 rest NO, robust NO
+  stability: step 2 (Phase 0, 3000 units) on the RDR-097 rest end states: FIG4 STABLE, FIG5 STABLE (reach 475.0)
+  N, V1 layer 2/3 z at cells 44 to 46, signed, mean of rows 5 and 6, rest end states:
+    FIG4: horizontal plane 0.101764, 0.087854, 0.075279; vertical plane 0.017306, -0.012892, -0.010717 (cells 44, 45, 46)
+    FIG5: horizontal plane 0.094001, 0.081415, 0.066817; vertical plane -0.013997, -0.011761, -0.009323 (cells 44, 45, 46)
+  G4(a) and G5(a), G5(b) at rest: -0.024371 NO; 0.072609 YES; 0.014047 NO (RDR-097's records, before a modulation check, which was not run); guard and modulation check: not run
+  why it did not reach Q1 to Q3 (the scorer's reasons):
+    R1 not met at the rest tier
+    R2 not met at the rest tier
+    G4A not met at the rest tier
+    G5B not met at the rest tier
+    S1 not met at the robust tier
+    S2 not met at the robust tier
+    R1 not met at the robust tier
+    R2 not met at the robust tier
+    G4A not met at the robust tier
+    G5A not met at the robust tier
+    G5B not met at the robust tier
+    not run in Phase 2: G4(a), G5(a), G5(b), the guard and the modulation check were not read
+
+Setting p2-tplus-0.9 (Q4 candidate)
+  support class: OUTSIDE; factors Params[tPlusV2Scale=0.9, v21=1.0, v12Y=5.0, lambda=1.5, kernelSeed=0] Options[hV2Scale=1.0, reflect=false, symmetrisedW=false]
+  records: RDR-097 records, Phase 0 steps 2 and 5
+  tier read for Q4: rest (S1 and S2 on both figures, stable end states); outcome of its own: Q4
+  S1 / S2 at rest, largest layer 2/3 z at cells 47 to 51 (V1 / V2, bar 0.2): FIG4 0.060854 / 0.105841, FIG5 0.044737 / 0.087245
+  tiers: S1 rest YES, robust NO; S2 rest YES, robust NO; FIG4 starts 1 to 3 V1 0.391659, 0.391864, 0.391739; FIG5 start 1 V1 0.391856
+  R1 / R2 at rest (bar below 0.02): FIG4 0.102929 / 0.117881, FIG5 0.113876 / 0.172798; R1 rest NO, robust NO; R2 rest NO, robust NO
+  stability: step 2 (Phase 0, 3000 units) on the RDR-097 rest end states: FIG4 STABLE, FIG5 STABLE (reach 475.0)
+  N, V1 layer 2/3 z at cells 44 to 46, signed, mean of rows 5 and 6, rest end states:
+    FIG4: horizontal plane 0.109414, 0.095072, 0.080616; vertical plane 0.015793, -0.014193, -0.011624 (cells 44, 45, 46)
+    FIG5: horizontal plane 0.097005, 0.083542, 0.067156; vertical plane -0.014551, -0.012130, -0.009378 (cells 44, 45, 46)
+  G4(a) and G5(a), G5(b) at rest: -0.005345 NO; 0.084126 YES; 0.007202 NO (RDR-097's records, before a modulation check, which was not run); guard and modulation check: not run
+  why it did not reach Q1 to Q3 (the scorer's reasons):
+    R1 not met at the rest tier
+    R2 not met at the rest tier
+    G4A not met at the rest tier
+    G5B not met at the rest tier
+    S1 not met at the robust tier
+    S2 not met at the robust tier
+    R1 not met at the robust tier
+    R2 not met at the robust tier
+    G4A not met at the robust tier
+    G5A not met at the robust tier
+    G5B not met at the robust tier
+    not run in Phase 2: G4(a), G5(a), G5(b), the guard and the modulation check were not read
+
+Setting p2-tplus-1.0 (Q4 candidate)
+  support class: PRINTED; factors Params[tPlusV2Scale=1.0, v21=1.0, v12Y=5.0, lambda=1.5, kernelSeed=0] Options[hV2Scale=1.0, reflect=false, symmetrisedW=false]
+  records: RDR-097 records, Phase 0 steps 2 and 5
+  tier read for Q4: rest (S1 and S2 on both figures, stable end states); outcome of its own: Q4
+  S1 / S2 at rest, largest layer 2/3 z at cells 47 to 51 (V1 / V2, bar 0.2): FIG4 0.062560 / 0.095006, FIG5 0.045050 / 0.077723
+  tiers: S1 rest YES, robust NO; S2 rest YES, robust NO; FIG4 starts 1 to 3 V1 0.391513, 0.391684, 0.391503; FIG5 start 1 V1 0.391554
+  R1 / R2 at rest (bar below 0.02): FIG4 0.120900 / 0.193456, FIG5 0.119316 / 0.192092; R1 rest NO, robust NO; R2 rest NO, robust NO
+  stability: step 2 (Phase 0, 3000 units) on the RDR-097 rest end states: FIG4 STABLE, FIG5 STABLE (reach 475.0)
+  N, V1 layer 2/3 z at cells 44 to 46, signed, mean of rows 5 and 6, rest end states:
+    FIG4: horizontal plane 0.114683, 0.099948, 0.084564; vertical plane 0.014718, -0.015098, -0.012308 (cells 44, 45, 46)
+    FIG5: horizontal plane 0.098690, 0.084930, 0.067906; vertical plane -0.014865, -0.012374, -0.009499 (cells 44, 45, 46)
+  G4(a) and G5(a), G5(b) at rest: -0.003137 NO; 0.088248 YES; 0.001839 NO (RDR-097's records, before a modulation check, which was not run); guard and modulation check: not run
+  why it did not reach Q1 to Q3 (the scorer's reasons):
+    R1 not met at the rest tier
+    R2 not met at the rest tier
+    G4A not met at the rest tier
+    G5B not met at the rest tier
+    S1 not met at the robust tier
+    S2 not met at the robust tier
+    R1 not met at the robust tier
+    R2 not met at the robust tier
+    G4A not met at the robust tier
+    G5A not met at the robust tier
+    G5B not met at the robust tier
+    not run in Phase 2: G4(a), G5(a), G5(b), the guard and the modulation check were not read
+
+Setting p2-hv2-0.7 (Q4 candidate)
+  support class: OUTSIDE; factors Params[tPlusV2Scale=0.625, v21=1.0, v12Y=5.0, lambda=1.5, kernelSeed=0] Options[hV2Scale=0.7, reflect=false, symmetrisedW=false]
+  records: RDR-097 records, Phase 0 steps 2 and 5
+  tier read for Q4: rest (S1 and S2 on both figures, stable end states); outcome of its own: Q4
+  S1 / S2 at rest, largest layer 2/3 z at cells 47 to 51 (V1 / V2, bar 0.2): FIG4 0.058577 / 0.106320, FIG5 0.045190 / 0.082948
+  tiers: S1 rest YES, robust NO; S2 rest YES, robust NO; FIG4 starts 1 to 3 V1 0.392563, 0.392641, 0.392670; FIG5 start 1 V1 0.392569
+  R1 / R2 at rest (bar below 0.02): FIG4 0.038243 / 0.082950, FIG5 0.101666 / 0.189871; R1 rest NO, robust NO; R2 rest NO, robust NO
+  stability: step 2 (Phase 0, 3000 units) on the RDR-097 rest end states: FIG4 STABLE, FIG5 STABLE (reach 475.0)
+  N, V1 layer 2/3 z at cells 44 to 46, signed, mean of rows 5 and 6, rest end states:
+    FIG4: horizontal plane 0.102260, 0.088427, 0.075377; vertical plane 0.017206, -0.012991, -0.010733 (cells 44, 45, 46)
+    FIG5: horizontal plane 0.096036, 0.083255, 0.068364; vertical plane -0.014371, -0.012080, -0.009574 (cells 44, 45, 46)
+  G4(a) and G5(a), G5(b) at rest: -0.004039 NO; 0.078591 YES; 0.011467 NO (RDR-097's records, before a modulation check, which was not run); guard and modulation check: not run
+  why it did not reach Q1 to Q3 (the scorer's reasons):
+    R1 not met at the rest tier
+    R2 not met at the rest tier
+    G4A not met at the rest tier
+    G5B not met at the rest tier
+    S1 not met at the robust tier
+    S2 not met at the robust tier
+    R1 not met at the robust tier
+    R2 not met at the robust tier
+    G4A not met at the robust tier
+    G5A not met at the robust tier
+    G5B not met at the robust tier
+    not run in Phase 2: G4(a), G5(a), G5(b), the guard and the modulation check were not read
+
+Setting p2-hv2-0.8 (Q4 candidate)
+  support class: OUTSIDE; factors Params[tPlusV2Scale=0.625, v21=1.0, v12Y=5.0, lambda=1.5, kernelSeed=0] Options[hV2Scale=0.8, reflect=false, symmetrisedW=false]
+  records: RDR-097 records, Phase 0 steps 2 and 5
+  tier read for Q4: rest (S1 and S2 on both figures, stable end states); outcome of its own: Q4
+  S1 / S2 at rest, largest layer 2/3 z at cells 47 to 51 (V1 / V2, bar 0.2): FIG4 0.059835 / 0.115181, FIG5 0.042915 / 0.092091
+  tiers: S1 rest YES, robust NO; S2 rest YES, robust NO; FIG4 starts 1 to 3 V1 0.392384, 0.392554, 0.392545; FIG5 start 1 V1 0.392530
+  R1 / R2 at rest (bar below 0.02): FIG4 0.134503 / 0.101451, FIG5 0.055323 / 0.086444; R1 rest NO, robust NO; R2 rest NO, robust NO
+  stability: step 2 (Phase 0, 3000 units) on the RDR-097 rest end states: FIG4 STABLE, FIG5 STABLE (reach 475.0)
+  N, V1 layer 2/3 z at cells 44 to 46, signed, mean of rows 5 and 6, rest end states:
+    FIG4: horizontal plane 0.098533, 0.084730, 0.073212; vertical plane 0.017861, -0.012338, -0.010371 (cells 44, 45, 46)
+    FIG5: horizontal plane 0.090986, 0.078701, 0.064521; vertical plane -0.013450, -0.011295, -0.008954 (cells 44, 45, 46)
+  G4(a) and G5(a), G5(b) at rest: -0.052147 NO; 0.058207 NO; -0.026060 NO (RDR-097's records, before a modulation check, which was not run); guard and modulation check: not run
+  why it did not reach Q1 to Q3 (the scorer's reasons):
+    R1 not met at the rest tier
+    R2 not met at the rest tier
+    G4A not met at the rest tier
+    G5A not met at the rest tier
+    G5B not met at the rest tier
+    S1 not met at the robust tier
+    S2 not met at the robust tier
+    R1 not met at the robust tier
+    R2 not met at the robust tier
+    G4A not met at the robust tier
+    G5A not met at the robust tier
+    G5B not met at the robust tier
+    not run in Phase 2: G4(a), G5(a), G5(b), the guard and the modulation check were not read
+
+Attention peak: the printed 0.02 for every run. Kernel reading CENTRE.
+
+Fig 1c is a level miss, reported and not targeted. Its values:
+Fig 1c, high contrast (I = 0.6), V1 layer 2/3 readout from rest, p1-wminus-0.2 beside the digitised paper values (gates/fig1c.txt):
+  cell  with flankers  paper         
+  13    0.076694       0.166950      
+  14    0.073694       0.156251      
+  15    0.071359       0.146685      
+  16    0.121342       0.235796      
+  17    0.270770       0.260227      
+  18    0.267814       0.260512      
+  19    0.117126       0.236172      
+  20    0.070934       0.146023      
+  21    0.073245       0.155491      
+  22    0.076166       0.166570      
+  cell  without        paper         
+  15    0.089823       0.000000      
+  16    0.295303       0.268276      
+  17    0.296616       0.280872      
+  18    0.293490       0.280967      
+  19    0.291250       0.268561      
+  20    0.089280       0.000000      
+Fig 1c, high contrast (I = 0.6), V1 layer 2/3 readout from rest, the printed model beside the digitised paper values (gates/fig1c.txt):
+  cell  with flankers  paper         
+  13    0.007920       0.166950      
+  14    0.011930       0.156251      
+  15    0.004568       0.146685      
+  16    0.000000       0.235796      
+  17    0.085360       0.260227      
+  18    0.079102       0.260512      
+  19    0.016274       0.236172      
+  20    0.000745       0.146023      
+  21    0.007663       0.155491      
+  22    0.003006       0.166570      
+  cell  without        paper         
+  15    0.068289       0.000000      
+  16    0.204128       0.268276      
+  17    0.291507       0.280872      
+  18    0.290258       0.280967      
+  19    0.196695       0.268561      
+  20    0.067502       0.000000      
+No other setting has a Fig 1 record, so Fig 1c's values for them are not known.
+
+Phase 0 steps 2 to 5 (the committed files):
+  step 2 (docs/laminart/rdr-098/phase0/recheck/recheck.tsv): 19 verdicts at 3000 units, 19 STABLE, 0 UNSTABLE, 0 UNDECIDED.
+  step 3 (phase0/attention/step3-blank.txt): run: CONVERGED at t 681.1, dt 0.10000000149011612, halvings 0
+  step 3 (phase0/attention/step3-blank.txt): largest layer 2/3 z: V1 0.12897925392357, V2 0.09382087022642177 (bar 0.2, every cell and plane)
+  step 3 (phase0/attention/step3-blank.txt): modulation check (RDR-097's, Rdr097Measures.modulationMet): MET
+  step 3 (phase0/attention/step3-blank.txt): stability check (3000.0 units, dt 0.10000000149011612, unmirrored): STABLE, d1 and d2 at most 0.1 of start, r at most r(0)
+  step 4 (phase0/attention/step4-summary.txt): attention 0.02: CONVERGED at t 3684.8
+  step 4 (phase0/attention/step4-summary.txt): attention 0: CONVERGED at t 5681.4
+  step 4 (phase0/attention/step4-summary.txt): mid-line (mean of cells 24 and 25): on 0.3321985619406063, off 0.129279155846931, difference 0.20291940609367531
+  step 4 (phase0/attention/step4-summary.txt): line mean (cells 6 to 43): on 0.24076516302965387, off 0.23981785041836826, difference 9.473126112856112E-4
+  step 5 (phase0/rescore/summary.txt), S1 and S2 under the new bar from saved end states:
+    setting        S1 rest  S2 rest  S1 rob.  S2 rob.  step 2 FIG4/FIG5   S1 stable S2 stable
+    printed        no       no       no       no       stable/stable      no        no
+    p2-tplus-0.8   yes      yes      no       no       stable/stable      yes       yes
+    p2-tplus-0.9   yes      yes      no       no       stable/stable      yes       yes
+    p2-tplus-1.0   yes      yes      no       no       stable/stable      yes       yes
+    p2-hv2-0.7     yes      yes      no       no       stable/stable      yes       yes
+    p2-hv2-0.8     yes      yes      no       no       stable/stable      yes       yes
+
+Stage R's robust-tier S1 and S2 (report only; phase1/runs/<setting>/stage-r.txt):
+  p1-wminus-0.15:
+    S1: rest tier YES, robust tier NO
+      FIG4 start1: NO, z 0.34952429284470776
+      FIG4 start2: NO, z 0.3492780162807455
+      FIG4 start3: NO, z 0.3491612387468379
+      FIG5 start1: NO, z 0.33530192477968573
+    S2: rest tier YES, robust tier NO
+      FIG4 start1: NO, z 0.46755546915064083
+      FIG4 start2: NO, z 0.4661111780397725
+      FIG4 start3: NO, z 0.466149272025202
+      FIG5 start1: NO, z 0.45529228164063684
+  p1-a-v1tplus-1.25:
+    S1: rest tier YES, robust tier NO
+      FIG4 start1: NO, z 0.3563423524804924
+      FIG4 start2: NO, z 0.3568091284647768
+      FIG4 start3: NO, z 0.3567084034204303
+      FIG5 start1: NO, z 0.3558295209029718
+    S2: rest tier YES, robust tier NO
+      FIG4 start1: NO, z 0.43408232599704905
+      FIG4 start2: NO, z 0.43433446240758256
+      FIG4 start3: NO, z 0.4340653305610764
+      FIG5 start1: NO, z 0.43469548197584557
+  p1-b-hv1-0.7:
+    S1: rest tier YES, robust tier NO
+      FIG4 start1: NO, z 0.3923159779951951
+      FIG4 start2: NO, z 0.3922318109401651
+      FIG4 start3: NO, z 0.39237463232366426
+      FIG5 start1: NO, z 0.3920963274704389
+    S2: rest tier YES, robust tier NO
+      FIG4 start1: NO, z 0.44156010870088697
+      FIG4 start2: NO, z 0.4418566929954425
+      FIG4 start3: NO, z 0.4415252414973025
+      FIG5 start1: NO, z 0.44234938788007416
+  p1-d-hv1-0.7-symw:
+    S1: rest tier YES, robust tier NO
+      FIG4 start1: NO, z 0.39231607174386934
+      FIG4 start2: NO, z 0.3922353290796416
+      FIG4 start3: NO, z 0.39237427481040044
+      FIG5 start1: NO, z 0.3921023858372
+    S2: rest tier YES, robust tier NO
+      FIG4 start1: NO, z 0.4415600019212214
+      FIG4 start2: NO, z 0.4418612260212495
+      FIG4 start3: NO, z 0.4415249844395547
+      FIG5 start1: NO, z 0.44235495083167203
+  p1-wminus-0.2 reached Stage B, which has no Stage R; its probe starts are in phase2/scores/p1-wminus-0.2.txt.
+
+Layer-6-only diagnostic (Phase 1 step 4, report only, support class outside; phase1/runs/p1-l6only-*/FIG4_ATT_OFF.l6only.report.txt):
+  p1-l6only-wminus-1.0-v21-0.0:
+    setting p1-l6only-wminus-1.0-v21-0.0: W- scale 1.0, V21 0.0 (V2 feedback into V1 off)
+    run: CONVERGED at t 686.9, dt 0.10000000149011612, halvings 0
+    V1 layer 4 y at cells 47 to 51: largest 0.0 (row 0, plane vertical, cell 49), largest |y| 2.1838436230122255E-8
+    V1 layer 4 y over the line cells 6 to 43: largest |y| 0.09127954102193152
+    V1 layer 2/3 z at cells 47 to 51: largest 0.0 (row 0, plane vertical, cell 47)
+    V1 layer 2/3 z over the line cells 6 to 43: largest 0.12042315055132584
+  p1-l6only-wminus-0.25-v21-0.0:
+    setting p1-l6only-wminus-0.25-v21-0.0: W- scale 0.25, V21 0.0 (V2 feedback into V1 off)
+    run: CONVERGED at t 684.7, dt 0.10000000149011612, halvings 0
+    V1 layer 4 y at cells 47 to 51: largest 0.0 (row 0, plane vertical, cell 49), largest |y| 1.237963332342471E-6
+    V1 layer 4 y over the line cells 6 to 43: largest |y| 0.08775211667741671
+    V1 layer 2/3 z at cells 47 to 51: largest 0.0 (row 0, plane vertical, cell 47)
+    V1 layer 2/3 z over the line cells 6 to 43: largest 0.11631092529876419
+  p1-l6only-wminus-0.2-v21-0.0:
+    setting p1-l6only-wminus-0.2-v21-0.0: W- scale 0.2, V21 0.0 (V2 feedback into V1 off)
+    run: CONVERGED at t 684.6, dt 0.10000000149011612, halvings 0
+    V1 layer 4 y at cells 47 to 51: largest 0.0 (row 0, plane vertical, cell 49), largest |y| 1.5860905296791303E-6
+    V1 layer 4 y over the line cells 6 to 43: largest |y| 0.08561556034415962
+    V1 layer 2/3 z at cells 47 to 51: largest 0.0 (row 0, plane vertical, cell 47)
+    V1 layer 2/3 z over the line cells 6 to 43: largest 0.11380210470339541
+
+Nothing is adopted into the kit.

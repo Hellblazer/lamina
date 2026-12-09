@@ -91,9 +91,12 @@ final class Rdr098Phase1Report {
     // ---------------------------------------------------------------- the measures of one layer
 
     /** Every measure of {@link #MEASURES} at both tiers with each criterion's per-start value; an * marks a start that does not count toward the robust tier. */
-    private static void measureRows(StringBuilder sb, Rdr097Scorer.Score score) {
+    private static void measureRows(StringBuilder sb, Rdr097Scorer.Score score) { measureRows(sb, score, MEASURES); }
+
+    /** {@link #measureRows(StringBuilder, Rdr097Scorer.Score)} for the measures given (Phase 2 adds the guard G1 to G3). */
+    static void measureRows(StringBuilder sb, Rdr097Scorer.Score score, List<Measure> measures) {
         sb.append(f("%-5s %-7s %-7s%n", "", "rest", "robust"));
-        for (Measure m : MEASURES) {
+        for (Measure m : measures) {
             var ms = score.measures().get(m);
             sb.append(f("%-5s %-7s %-7s%n", m, ms.rest(), ms.robust()));
             for (var p : ms.parts()) {
@@ -112,9 +115,11 @@ final class Rdr098Phase1Report {
         sb.append("modulation condition on G4(a), G5(a), G5(b): ").append(score.modulation()).append('\n');
     }
 
-    private static void layer(StringBuilder sb, String name, String what, Rdr097Scorer.Score score) {
+    private static void layer(StringBuilder sb, String name, String what, Rdr097Scorer.Score score) { layer(sb, name, what, score, MEASURES); }
+
+    static void layer(StringBuilder sb, String name, String what, Rdr097Scorer.Score score, List<Measure> measures) {
         sb.append("Layer ").append(name).append(": ").append(what).append('\n');
-        measureRows(sb, score);
+        measureRows(sb, score, measures);
         sb.append('\n');
     }
 
@@ -122,7 +127,7 @@ final class Rdr098Phase1Report {
 
     private static String where(Rdr098Spread.Peak p) { return f("%s at row %d, %s plane, cell %d", num(p.z()), p.row(), p.planeName(), p.cell()); }
 
-    private static void peaks(StringBuilder sb, Inputs in) {
+    static void peaks(StringBuilder sb, Inputs in) {
         sb.append("S1 and S2 peaks: the largest layer 2/3 z at cells 47 to 51 over every row and both planes of each converged end state (met at or below ")
           .append(Rdr098Spread.BAR).append(")\n");
         for (String stim : List.of("FIG4", "FIG5")) {
@@ -167,7 +172,7 @@ final class Rdr098Phase1Report {
 
     // ---------------------------------------------------------------- N
 
-    private static void n(StringBuilder sb, Inputs in) {
+    static void n(StringBuilder sb, Inputs in) {
         sb.append("N: V1 layer 2/3 z at readout cells 44 to 46, signed, mean of grid rows 5 and 6, on the rest end state at peak ").append(Rdr098Phase1.PEAK).append('\n');
         for (String stim : List.of("FIG4", "FIG5")) {
             var r = in.records().get(stim, Start.REST, Rdr098Phase1.PEAK);

@@ -251,3 +251,105 @@ candidates. The Q4 list the outcome record starts from is those five plus these 
 - The three Q-outcome measures G4(a), G5(a) and G5(b) are not scored in Phase 1: the modulation check needs the blank run.
 - The stability verdicts are bounded by the reach stated under Phase 0 step 1; they say nothing of a mode slower than about
   475 time units to e-fold.
+
+## Phase 2 and outcome (ART-3kvd.3.2 to 3.5)
+
+Code: `Rdr098Phase2` (configuration, records, `closeFromDisk`), `Rdr098Scorer`, and `Rdr098Outcome` with `Rdr098OutcomeTest`, which reads the
+committed records, passes RDR-097's five V2 settings as extra Q4 candidates, and writes `phase2/scores/p1-wminus-0.2.txt` and `outcome.txt`.
+Records: `phase2/runs/p1-wminus-0.2/` (the 28 Fig 1 and Fig 3 runs, the blank run at 0.02, the 29 stability checks of 3000 units, the two
+checks of 10000 units); the 16 Fig 4 and Fig 5 runs stay in `phase1/runs/p1-wminus-0.2/`. Every run uses the CENTRE kernel reading and the printed
+attention peak 0.02.
+
+### Outcome
+
+Q4, spread closed. The label is decided. The admitted setting, W- x0.2 (support class text reading), meets S1, S2, R1 and R2 at the rest tier with
+stable end states, and breaks the guard at the rest tier, on G1. No setting reaches Q1, Q1r, Q2 or Q3. Ten settings meet S1 and S2 at the rest tier
+on both figures with stable end states: the admitted one, four Phase 1 candidates (W- x0.15, (a), (b), (d)) and RDR-097's five
+V2 settings. `outcome.txt` names each with the reasons the scorer gives.
+
+How each rule reads, for the one admitted setting (`phase2/scores/p1-wminus-0.2.txt`, confirmed layer):
+
+| Rule | Needs | W- x0.2 | Result |
+|---|---|---|---|
+| Q1 | S1, S2, R1, R2, G4(a), G5(a), G5(b) at the robust tier, guard | S1 at Fig 4 starts 1 to 3: 0.3738, 0.3728, 0.3738 (bar 0.2); R1 0.184 to 0.242, R2 0.296 to 0.377 (bar 0.02); Fig 5 start 3 did not converge by t 40000 | no |
+| Q1r | the seven at the rest tier, guard | G4(a) -0.0015 (bar 0.057), G5(a) 0.0646 (0.072), G5(b) 0.0147 (0.077); the blank run meets the modulation check, so these are read and they miss | no |
+| Q2 | as Q1 or Q1r, support class outside | the setting is text reading; no setting outside the papers meets the seven | no |
+| Q3 | S1, S2, R1, R2 at a named tier, guard, not all three attention measures | S1, S2, R1, R2 met at rest; G1 -0.0318 against the printed model's +0.0757, so the rest-tier guard is broken | no |
+| Q4 | a setting with S1 and S2 at the rest tier on both figures, stable end states, no Q1 to Q3 | all ten settings read | yes |
+
+The RDR's Q4 text names the case of an admitted setting that breaks the guard. The label turns on G1 alone: with G1 met, the same records would read Q3.
+
+Measures of W- x0.2, rest end states (peak z at cells 47 to 51 for S1 and S2, bar 0.2; R1 and R2 bar 0.02):
+
+| Measure | FIG4 rest | FIG5 rest | Robust tier |
+|---|---|---|---|
+| S1 (V1) | 0.000000 | 0.032378 | not met: Fig 4 starts 0.373827, 0.372811, 0.373752; Fig 5 start 1 0.372069, start 2 0.372073, start 3 not converged |
+| S2 (V2) | 0.000000 | 0.093895 | not met: Fig 4 starts 0.496261, 0.493058, 0.496166; Fig 5 start 1 0.493210, start 2 0.493217 |
+| R1 | 0.002515 | 0.007734 | not met: Fig 4 starts 0.184447, 0.241874, 0.195854 |
+| R2 | 0.000071 | 0.015676 | not met: Fig 4 starts 0.376933, 0.296064, 0.374068 |
+
+Guard, rest tier and starts (margin above 0 is met; printed model from RDR-097 `scores/p0-step0-printed.txt`):
+
+| Criterion | Printed rest / robust | W- x0.2 rest | W- x0.2 starts 1, 2, 3 | W- x0.2 tiers |
+|---|---|---|---|---|
+| G1, Fig 1b | +0.0757 yes / no | -0.031793 | +0.158292, -0.095170, -0.105683 | no / no |
+| G2, Fig 1c | +0.2061 yes / yes | +0.025677 | +0.039548, +0.042456, +0.005208 | yes / yes |
+| G3, Fig 3e | +0.0037 yes / no | +0.020367 | -0.035365, -0.045031, +0.022345 | yes / no |
+
+G1 reads the target cells 17 and 18 of Fig 1b. With flankers the readout is 0.331078 and 0.329855, without 0.362488 and 0.361648, so flankers
+lower the target by 0.0314 and 0.0318. The printed model's with-flanker values are 0.224162 and 0.305689 against 0.148463 and 0.181330 without. The RDR's Gap 4
+raised the possibility that the subthreshold line costs the guard on Figs 1 and 3; the cost shows on G1, and G2 and G3 hold at rest.
+
+Runs and stability. 45 runs (44 calibration runs and the blank), 44 converged and 1 did not (Fig 5 start 3, as in Phase 1). All 44 3000-unit checks
+read STABLE; the slowest convergence is t 6118.9 (Fig 3b start 2). The two 10000-unit checks read STABLE: Fig 4 rest d1 1.0e-6 to 3.6e-14, d2 1.0e-6 to 4.3e-14, r
+9.97e-8 to 5.5e-16; Fig 5 rest d1 1.0e-6 to 1.6e-15, d2 1.0e-6 to 2.1e-15, r 9.99e-8 to 3.1e-16 (`phase2/runs/p1-wminus-0.2/FIG4.p0.02.rest.fp64-check-10000.txt`,
+`FIG5...`). The reach of the 3000-unit check is 475 time units to e-fold, measured (Phase 0 step 1). The bar is growth of 10 times in the check's length, so for
+10000 units the reach scales to about 1583 (475 x 10000 / 3000; arithmetic, not measured). A slower unstable mode reads stable or undecided.
+
+Modulation check at 0.02. The blank run converged at t 681.0 with largest z 0.128347 in V1 and 0.093811 in V2 (bar 0.2); RDR-097's condition is met and the blank end state
+reads STABLE, so the check counts and G4(a), G5(a), G5(b) are read, not withheld.
+
+The 10000-unit rule. `Rdr098Scorer.Q4_COUNTS_10000_UNIT_LOSS` is true (ask rdr098-q4-10000, answered 2026-12-09, option 1, recorded on bead ART-uqjn). The reading was not
+needed. Both long checks are STABLE, no measure of any tier differs between the stable and the confirmed layer, and the outcome is Q4 under either reading
+(`Rdr098OutcomeTest.theTenThousandUnitReadingWasNotNeeded`).
+
+N, V1 layer 2/3 z at cells 44 to 46, signed, mean of rows 5 and 6, rest end states. Fig 4: horizontal plane 0.000000 at all three cells, vertical plane 0.033991, 0.000000, 0.000000.
+Fig 5: horizontal plane 0.066724, 0.056919, 0.046682, vertical plane -0.009308, -0.007759, -0.006213. The printed model's are 0.115, 0.211, 0.256 (Fig 4) and 0.101,
+0.106, 0.161 (Fig 5) in the horizontal plane (Phase 0 step 2 above). No cell of the horizontal plane is below 0 for this setting.
+
+Fig 1c, high contrast, V1 readout with flankers at cells 13 to 22: 0.070934 to 0.270770 (cells 17 and 18: 0.270770, 0.267814), against the paper's 0.146023 to 0.260512 and
+the printed model's 0.000000 to 0.085360. Without flankers at cells 16 to 19 the setting reads 0.291250 to 0.296616 (paper 0.268276 to 0.280967). Fig 1c is not targeted; its level is
+nearer the paper at cells 17 and 18 and under it at the shoulders (cells 13 to 16, 19 to 22: 0.070934 to 0.121342 against 0.146023 to 0.236172).
+
+### The Q4 settings
+
+Every setting below meets S1 and S2 at the rest tier on both figures with stable end states, and none reaches Q1 to Q3. Peaks are V1 for S1, V2 for S2, FIG4 then FIG5.
+
+| Setting | Support | S1 rest | S2 rest | R1 rest | R2 rest | Why not Q1 to Q3 |
+|---|---|---|---|---|---|---|
+| W- x0.2 (admitted) | text | 0.000, 0.032 | 0.000, 0.094 | 0.0025, 0.0077 | 0.0001, 0.0157 | G4(a), G5(a), G5(b) missed; guard broken on G1; robust tier not met |
+| W- x0.15 | outside | 0.000, 0.020 | 0.000, 0.061 | 0.0002, 0.1403 | 0.0001, 0.2790 | R1, R2 missed on Fig 5; robust tier not met; not run in Phase 2 |
+| (a) V2 T+ 1.0, V1 T+ 1.25 | outside | 0.030, 0.032 | 0.077, 0.076 | 0.1746, 0.1098 | 0.2120, 0.1911 | R1, R2 missed on both figures; robust tier not met; not run in Phase 2 |
+| (b) V2 T+ 1.0, H_V1 0.7 | outside | 0.046, 0.033 | 0.095, 0.077 | 0.1861, 0.1347 | 0.2159, 0.1933 | R1, R2 missed on both figures; robust tier not met; not run in Phase 2 |
+| (d) (b) with symmetrised W | outside | 0.046, 0.034 | 0.095, 0.073 | 0.0000, 0.1346 | 0.0000, 0.1971 | R1, R2 missed on Fig 5; robust tier not met; not run in Phase 2 |
+| V2 T+ 0.8 | outside | 0.060, 0.044 | 0.118, 0.092 | 0.0913, 0.0990 | 0.0982, 0.1709 | R1, R2 missed; robust tier not met; no Fig 1, Fig 3 or blank record |
+| V2 T+ 0.9 | outside | 0.061, 0.045 | 0.106, 0.087 | 0.1029, 0.1139 | 0.1179, 0.1728 | as above |
+| V2 T+ 1.0 | printed | 0.063, 0.045 | 0.095, 0.078 | 0.1209, 0.1193 | 0.1935, 0.1921 | as above |
+| H_V2 0.7 | outside | 0.059, 0.045 | 0.106, 0.083 | 0.0382, 0.1017 | 0.0830, 0.1899 | as above |
+| H_V2 0.8 | outside | 0.060, 0.043 | 0.115, 0.092 | 0.1345, 0.0553 | 0.1015, 0.0864 | as above |
+
+The Phase 1 values are in `phase1/scores/`, the Phase 0 step 5 values and the step 2 verdicts for the five V2 settings in `phase0/rescore/summary.txt` and
+`phase0/recheck/recheck.tsv` (all STABLE). Of the five, G5(a) is met at rest for four (RDR-097 records, 0.0726 to 0.0882; H_V2 0.8 0.0582) before any modulation check, which was not run for them.
+Robust-tier S1 and S2 for the four Phase 1 candidates (Stage R, report only): V1 0.335 to 0.392 and V2 0.434 to 0.468 at every probe start, so none is met (`phase1/runs/<setting>/stage-r.txt`).
+
+Phase 0 steps 2 to 4, for the record. Step 2: 19 of 19 rest end states STABLE. Step 3: the printed circuit's blank run at 0.02 meets the modulation check (V1 0.128979, V2 0.093821) and is STABLE. Step 4: with V21 = 0 and
+H_V1 scale 0, attention 0.02 raises mid-line (cells 24 and 25) from 0.129279 to 0.332199 and leaves the line mean (cells 6 to 43) at 0.240765 against 0.239818. Layer-6-only diagnostic (Phase 1 step 4):
+see the Phase 1 summary above.
+
+### Limits
+
+- The outcome is a statement about the CENTRE reading, the printed peak 0.02 and the settings screened. W- x0.25 and x0.5 missed S1 and S2 at rest in Phase 1 and were not run in Phase 2.
+- The stability verdicts hold to the reach stated above: 475 time units to e-fold at 3000 units, about 1583 at 10000 (arithmetic).
+- The five V2 settings have no Fig 1, Fig 3 or blank record, so their guard and modulation check are not read; they cannot reach Q3 because they miss R1 and R2 at rest.
+- Fig 5 start 3 of the admitted setting did not converge by t 40000. No tier reads it (Fig 5's counting start is start 1), and it is recorded not stable.
+- Nothing is adopted into the kit.
