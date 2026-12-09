@@ -12,6 +12,8 @@ It screened settings in stages on the double-precision copy of the equations: St
 
 ## Implementation Status
 
+Correction after the cycle critique (T2 `ART/critique-c7ff883-none-2026-12-09-r1`): the outcome label below is the scorer's, but no setting reproduces the papers. The S1/S2 bar adopted after acceptance kept the captions' "below threshold past the line's end" and dropped their "line cells above threshold" and "above-threshold activity between Fig 5's segments" (R&G 2001, T3 chunk 569150f5). W- x0.2 fails both (Fig 4 line about 0.18; Fig 5 gap cells about 0.10 against the paper's 0.29 to 0.41). Read the result as not found, as RDR-097's was. Across RDR-096 to 098 the reproduction question is answered: the printed equations do not produce Figs 4c and 5c, the audit found no transcription defect, and RDR-097 and RDR-098 searched parameters rather than testing fidelity. The kit claim (RDR-095) does not depend on it.
+
 Implemented, with outcome Q4, spread closed. The close critique read partial, and the close as implemented carries an override recorded in T2 `dyad_rdr/098-close-override-2026-12-09`. The record is `docs/laminart/rdr-098/ledger.md` (sections Phase 0, Phase 1, Phase 2 and outcome) and `docs/laminart/rdr-098/outcome.txt`, at lamina 1d7b12b.
 
 W- at 0.2 of printed was the only admitted setting. From rest it meets S1, S2, R1 and R2 on Figs 4 and 5, and every end state it reaches is stable at 3000 units (Fig 5 from probe start 3 did not converge by t 40000 and counts as not met), with the Fig 4 and Fig 5 rest states also stable at 10000. It breaks the guard on G1: Fig 1b's flanker facilitation reads -0.032, where the printed model reads +0.076. It misses G4(a), G5(a) and G5(b), and the blank run shows attention only modulates. Ten settings meet S1 and S2 at rest with stable end states, and none reaches Q1 to Q3.
@@ -89,6 +91,7 @@ See the template.
 
 ## Key Takeaways for RDR Process Improvement
 
+0. When a replication criterion is taken from a caption, take the whole caption: what must be absent and what must be present, together. A one-sided adoption after the data are in hand turns a negative result into an apparent pass.
 1. When a criterion changes after the data that motivated the change is in hand, the outcome record must state the outcome under both criteria.
 2. Measures of what must be absent (spread, asymmetry) need a partner measure of what must be present (the line), or a silent circuit passes.
 3. When the papers' text bounds a parameter to a band, screen the band densely enough to see a cliff before reading any one value as the text's.

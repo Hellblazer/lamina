@@ -267,6 +267,14 @@ stable end states, and breaks the guard at the rest tier, on G1. No setting reac
 on both figures with stable end states: the admitted one, four Phase 1 candidates (W- x0.15, (a), (b), (d)) and RDR-097's five
 V2 settings. `outcome.txt` names each with the reasons the scorer gives.
 
+Correction after the cycle critique (T2 `ART/critique-c7ff883-none-2026-12-09-r1`, 2026-12-09). The label Q4 is the scorer's, and it
+stands as a computation, but no setting reproduces the papers. The S1/S2 bar adopted after acceptance takes the captions' requirement
+that activity past the line's end stays below the output threshold. It does not take the same captions' requirements that the line's
+cells fire above threshold and that above-threshold activity forms between Fig 5's segments (R&G 2001, T3 chunk 569150f5). W- x0.2
+fails both: its Fig 4 line cells 14 to 42 read 0.178 to 0.195, and its Fig 5 gap cells 9 to 13 read 0.098 to 0.101 where the paper
+reads 0.29 to 0.41 (`outcome.txt`, the Fig 4 and Fig 5 tables). Under RDR-097's bar no setting is admitted and the outcome is Q5. The
+result is read as not found, and nothing is built on W- x0.2.
+
 How each rule reads, for the one admitted setting (`phase2/scores/p1-wminus-0.2.txt`, confirmed layer):
 
 | Rule | Needs | W- x0.2 | Result |
