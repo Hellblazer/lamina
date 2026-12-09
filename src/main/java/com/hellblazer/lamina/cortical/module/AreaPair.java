@@ -2,6 +2,7 @@
 package com.hellblazer.lamina.cortical.module;
 
 import com.hellblazer.lamina.cortical.layer.Layer;
+import com.hellblazer.lamina.cortical.pathway.LearningLaw;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -12,6 +13,11 @@ import java.util.List;
  *
  * <p>Without equilibrium populations or an algebraic chain, a step binds each area to the other, runs phase A of
  * both, phase B of both, then swaps both, so every derivative reads one time point (simultaneous explicit Euler).
+ *
+ * <p>An optional law stage (kit record K60, RDR-099) sits between phase A and phase B of the unstaged step: each
+ * {@link LearningLaw} reads the current slabs, as phase B does, and writes its weights in place, so the system with its
+ * weights takes one simultaneous explicit Euler step. Phase A has already summed with the weights before the update.
+ * With no law the step is as it was. A staged pair and a batch above 1 refuse a law at construction.
  *
  * <p>With them, the step is staged (kit record K57, RDR-095 Phase 1 Step 6), five stages and one swap: (1) phase A
  * of both areas from t; (2) the integrated populations of both, explicit Euler into the next slabs; (3) phase A' of
@@ -37,6 +43,7 @@ public final class AreaPair {
     private final StagePlan plan;
     private final CorticalModule[] stepArea;
     private final int[] stepIndex;
+    private final LearningLaw[] laws;
     private boolean solved;
 
     public AreaPair(CorticalModule lower, CorticalModule upper, Projection projection) {
@@ -45,6 +52,15 @@ public final class AreaPair {
 
     /** @param chain circuit-level algebraic code for stage 4, or null for none */
     public AreaPair(CorticalModule lower, CorticalModule upper, Projection projection, AlgebraicChain chain) {
+        this(lower, upper, projection, chain, new LearningLaw[0]);
+    }
+
+    /**
+     * @param chain circuit-level algebraic code for stage 4, or null for none
+     * @param laws  slow-weight laws (K60), none for a frozen pair; refused on a staged pair and above batch 1
+     */
+    public AreaPair(CorticalModule lower, CorticalModule upper, Projection projection, AlgebraicChain chain,
+                    LearningLaw[] laws) {
         if (lower.batch() != upper.batch()) {
             throw new IllegalArgumentException("batch " + lower.batch() + " != " + upper.batch());
         }
@@ -53,6 +69,15 @@ public final class AreaPair {
         this.projection = projection;
         this.chain = chain;
         boolean staged = chain != null || lower.equilibria().length > 0 || upper.equilibria().length > 0;
+        if (laws.length > 0 && staged) {
+            throw new IllegalArgumentException("a learning law on a staged pair: phase A' would need a ruling on "
+                                               + "whether it reads the weights before or after the update (K60)");
+        }
+        if (laws.length > 0 && lower.batch() > 1) {
+            throw new IllegalArgumentException("a learning law at batch " + lower.batch()
+                                               + ": members cannot share weights that change (K4 is not built)");
+        }
+        this.laws = laws.clone();
         this.plan = staged ? StagePlan.of(lower, upper) : null;
         int n = staged ? plan.order.size() : 0;
         this.stepArea = new CorticalModule[n];
@@ -91,6 +116,9 @@ public final class AreaPair {
             upper.bind(lower, input);
             lower.phaseA();
             upper.phaseA();
+            for (int k = 0; k < laws.length; k++) {
+                laws[k].update(lower.state(), upper.state(), dt);
+            }
             lower.phaseB(dt);
             upper.phaseB(dt);
             lower.swap();

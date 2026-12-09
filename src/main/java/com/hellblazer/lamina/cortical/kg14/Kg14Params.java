@@ -28,6 +28,7 @@ public record Kg14Params(float e, float f, float l, float h) {
     public static final float EPS = 0.01f; // eq 7 p. 010
     public static final float LAMBDA = 0.1f; // eq 7 p. 010
     public static final float MU = 3f; // eq 7 p. 010
+    public static final float LEARNING_RATE = 0.001f; // eq 12 p. 011: alpha, the instar rate
     public static final double P = 3 / (10 * Math.sqrt(3)); // eq 8 p. 011: fluctuation coefficient p
     public static final float F0 = 0.75f; // eq 9 p. 011: half-maximum of f
     public static final float G0 = 1f; // eq 10 p. 011: half-maximum of g

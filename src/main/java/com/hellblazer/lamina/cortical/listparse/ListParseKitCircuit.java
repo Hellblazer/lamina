@@ -139,6 +139,9 @@ public final class ListParseKitCircuit {
 
     public ListParseDescription description() { return description; }
 
+    /** Whether the step is staged (K57); the LIST PARSE field has no chain and no equilibrium population. */
+    public boolean staged() { return areas.staged(); }
+
     public int batch() { return batch; }
 
     public int items() { return items; }

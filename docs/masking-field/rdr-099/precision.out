@@ -1,0 +1,18 @@
+K60 precision figures: InstarLaw, eq 12 (alpha .001, d = h = 1, f = .5), dt 2^-8, 1600000 steps, 7 weights
+per-step |increment|: first step 7.227e-10 to 1.465e-09, last step 7.117e-10 to 1.443e-09
+half an FP32 ulp at the start weights: 7.451e-09 (.20) to 2.980e-08 (.57)
+tap  W(0)      float     double move |(hi-lo)-d| |hi-d|      |lo|        plain move  |plain-d|    float-W0    
+0    0.20      0.2000000 1.1475e-03  1.464e-10   3.124e-09   2.978e-09   0.000e+00   1.147e-03    2.980e-09   
+1    0.57      0.5700000 2.3260e-03  2.056e-10   4.100e-09   4.306e-09   0.000e+00   2.326e-03    -7.153e-09  
+2    0.30      0.3000000 1.5518e-03  3.252e-12   2.020e-10   1.987e-10   0.000e+00   1.552e-03    1.192e-08   
+3    0.45      0.4500000 1.8622e-03  1.627e-10   3.434e-10   5.061e-10   0.000e+00   1.862e-03    -1.192e-08  
+4    0.25      0.2500000 1.2255e-03  3.582e-10   4.067e-09   3.709e-09   0.000e+00   1.226e-03    0.000e+00   
+5    0.35      0.3500000 1.6851e-03  2.500e-10   2.282e-09   2.532e-09   0.000e+00   1.685e-03    -5.960e-09  
+6    0.27      0.2700000 2.1447e-03  1.931e-10   8.470e-09   8.663e-09   0.000e+00   2.145e-03    1.073e-08   
+max |(hi - lo) - double|        3.582e-10
+max |hi - double| (hi alone)     8.470e-09
+|lo| (the error of reading hi)   1.987e-10 to 8.663e-09
+plain FP32 movement net of the float32 start offset: max |hi - start| 0.000e+00
+plain FP32 against double: max |hi - double| 2.326e-03 (the movement it lost)
+frozen copy float(hi - lo) differs from hi at 0 of 7 taps
+one-tap scenario of InstarLawTest (10000 steps, increment 9.6e-10 on W .3, no cancellation): |(hi - lo) - closed form| 2.522e-13, |hi - closed form| 3.701e-09, |lo| 3.702e-09, movement 9.570e-06

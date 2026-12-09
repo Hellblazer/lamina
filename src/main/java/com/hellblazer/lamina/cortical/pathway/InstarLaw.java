@@ -1,0 +1,153 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+package com.hellblazer.lamina.cortical.pathway;
+
+import com.hellblazer.lamina.cortical.kernel.Kernels;
+import com.hellblazer.lamina.cortical.kernel.Signal;
+
+import java.util.Objects;
+
+/**
+ * The instar law (kit record K60): KG14 eq 12 (Kazerounian &amp; Grossberg 2014, p. 11) and G08 eq 6 (Grossberg &amp;
+ * Pearson 2008, p. 98) have one form,
+ *
+ * <pre>
+ *   dW_ij/dt = a g(C_j) [(1 - W_ij) d x_i - h W_ij sum_{k in row j, k != i} x_k]
+ * </pre>
+ *
+ * with {@code g} a Hill signal of the chunk's activity (KG14's f, eq 9; G08's f2, eq 7), {@code x} the item
+ * activities of the lower slab, and the sum over the taps of row j (the chunk's own items, RDR-099 OR-3). Eq 12 is
+ * {@code a = .001, d = h = 1}; eq 6 is {@code a = d = 1, h = 2}. The constants are description data: nothing here
+ * names a circuit.
+ *
+ * <p>The weights are the {@link SparseRows} the circuit's weighted sum reads. {@code SparseRows.value} is hi, the float
+ * the kernel reads; {@code lo} is a second float array of the same layout. In {@link Precision#COMPENSATED} mode each
+ * increment is Kahan's add, {@code y = inc - lo; t = hi + y; lo = (t - hi) - y; hi = t}, so the exact value is
+ * {@code hi - lo}. In {@link Precision#PLAIN_FP32} mode it is {@code hi += inc} and lo stays 0. Readers outside the
+ * step (controls, d_j, records) read {@link #exact}; the increment itself reads hi, since lo is at most half an ulp
+ * of hi and the increment's own rounding is of that order. The step allocates nothing.
+ *
+ * <p>The compensated add is correct only if the compiler keeps {@code (t - hi) - y}: Java evaluates float
+ * arithmetic strictly and does not reassociate. A back end that does (fast-math) must compile this add without
+ * reassociation, and the sub-half-ulp test in {@code InstarLawTest} must keep passing (K60).
+ *
+ * <p>Offsets are cell offsets into the lower and upper slab; with batch 1 (the only batch a law is allowed) a cell is
+ * one float.
+ */
+public final class InstarLaw implements LearningLaw {
+
+    private final float a;
+    private final float d;
+    private final float h;
+    private final float gamma;
+    private final float lowerBound;
+    private final float h2;
+    private final int n;
+    private final int gateAt;
+    private final int itemAt;
+    private final SparseRows w;
+    private final int[] start;
+    private final int[] column;
+    private final float[] hi;
+    private final float[] lo;
+    private final Precision mode;
+    private final boolean compensated;
+
+    /**
+     * @param a      rate (eq 12: .001; eq 6: 1)
+     * @param d      item gain (1; 1)
+     * @param h      competition gain (1; 2)
+     * @param gate   the Hill signal of the chunk activity, exponent 1 or more
+     * @param gateAt cell offset of the chunk activities in the upper slab (C or c)
+     * @param itemAt cell offset of the item activities in the lower slab (X or x)
+     * @param w      the weights, target chunk j's taps over item columns; the law writes {@code w.value()} in place
+     * @param wLo    the compensation array, one float per tap
+     * @param mode   COMPENSATED or PLAIN_FP32
+     */
+    public InstarLaw(float a, float d, float h, Signal gate, int gateAt, int itemAt, SparseRows w, float[] wLo,
+                     Precision mode) {
+        Objects.requireNonNull(gate, "gate");
+        Objects.requireNonNull(w, "w");
+        Objects.requireNonNull(wLo, "wLo");
+        Objects.requireNonNull(mode, "mode");
+        if (!Float.isFinite(a) || !Float.isFinite(d) || !Float.isFinite(h)) {
+            throw new IllegalArgumentException("a " + a + ", d " + d + ", h " + h);
+        }
+        if (gate.n() < 1) {
+            throw new IllegalArgumentException("the gate needs a Hill exponent of 1 or more: " + gate.n());
+        }
+        if (wLo.length != w.value().length) {
+            throw new IllegalArgumentException("wLo " + wLo.length + " != taps " + w.value().length);
+        }
+        if (gateAt < 0 || itemAt < 0) {
+            throw new IllegalArgumentException("offsets " + gateAt + ", " + itemAt);
+        }
+        this.a = a;
+        this.d = d;
+        this.h = h;
+        this.gamma = gate.gamma();
+        this.lowerBound = gate.lowerBound();
+        this.h2 = gate.h2();
+        this.n = gate.n();
+        this.gateAt = gateAt;
+        this.itemAt = itemAt;
+        this.w = w;
+        this.start = w.start();
+        this.column = w.column();
+        this.hi = w.value();
+        this.lo = wLo;
+        this.mode = mode;
+        this.compensated = mode == Precision.COMPENSATED;
+    }
+
+    public SparseRows weights() { return w; }
+
+    public Precision mode() { return mode; }
+
+    @Override
+    public void update(float[] lowerCur, float[] upperCur, float dt) {
+        for (int j = 0; j < w.rows(); j++) {
+            float g = Kernels.hill(Kernels.rectified(upperCur[gateAt + j], gamma, lowerBound), n, h2);
+            if (g == 0f) {
+                continue; // a shut gate adds exactly 0: leave hi and lo as they are
+            }
+            float scale = dt * a * g;
+            int from = start[j], to = start[j + 1];
+            float sum = 0f;
+            for (int p = from; p < to; p++) {
+                sum += lowerCur[itemAt + column[p]];
+            }
+            for (int p = from; p < to; p++) {
+                float x = lowerCur[itemAt + column[p]];
+                float wp = hi[p];
+                float inc = scale * (d * x * (1f - wp) - h * wp * (sum - x));
+                if (compensated) {
+                    float y = inc - lo[p];
+                    float t = hi[p] + y;
+                    lo[p] = (t - hi[p]) - y;
+                    hi[p] = t;
+                } else {
+                    hi[p] = wp + inc;
+                }
+            }
+        }
+    }
+
+    /** The exact value of tap p, {@code hi - lo}, as a double: a readout, not state. */
+    public double exact(int p) {
+        return (double) hi[p] - (double) lo[p];
+    }
+
+    /**
+     * The frozen copy of the weights for a checkpoint: {@code out[p] = float(hi - lo)}, the float nearest the exact
+     * value. It is hi itself except where the exact value sits across a binade edge from hi (hi a power of two with lo
+     * pushing below it) or exactly half an ulp from it.
+     */
+    public void frozen(float[] out) {
+        if (out.length != hi.length) {
+            throw new IllegalArgumentException("out " + out.length + " != taps " + hi.length);
+        }
+        for (int p = 0; p < hi.length; p++) {
+            out[p] = hi[p] - lo[p];
+        }
+    }
+}

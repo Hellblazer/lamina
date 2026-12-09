@@ -16,6 +16,8 @@ import org.openjdk.jmh.runner.Runner;
 import org.openjdk.jmh.runner.RunnerException;
 import org.openjdk.jmh.runner.options.OptionsBuilder;
 
+import com.hellblazer.lamina.cortical.pathway.Precision;
+
 import java.util.Arrays;
 import java.util.concurrent.TimeUnit;
 
@@ -51,11 +53,13 @@ public class Kg14StepBenchmark {
     String window;
 
     Kg14Circuit circuit;
+    Kg14Circuit learning; // batch 1 only: a law refuses batch above 1 (K60)
     Kg14Oracle oracle;
     Kg14Oracle complement;
     double dt;
     int runSteps;
     long circuitStep;
+    long learningStep;
     long oracleStep;
     long complementStep;
 
@@ -63,6 +67,7 @@ public class Kg14StepBenchmark {
     public void setup() {
         Kg14Description d = Kg14Fixture.field(0, items);
         circuit = new Kg14Circuit(d, batch);
+        learning = batch == 1 ? new Kg14Circuit(d, 1, Precision.COMPENSATED) : null;
         oracle = new Kg14Oracle(d, batch);
         complement = new Kg14Oracle(d, batch, true);
         dt = Kg14KitTest.STEP;
@@ -91,6 +96,25 @@ public class Kg14StepBenchmark {
         circuitStep++;
         circuit.step((float) dt);
         return circuit.c(0, 0);
+    }
+
+    /**
+     * K60: the same step with eq 12 attached (COMPENSATED), batch 1 only; run with
+     * {@code Kg14StepBenchmark.roleKernelEq12 -p batch=1}. The weights keep what they learned across restarts of the
+     * window (reset restores the state, not the weights); the movement per window is small against the weights.
+     */
+    @Benchmark
+    public float roleKernelEq12() {
+        if (learningStep == runSteps) {
+            learning.reset();
+            learningStep = 0;
+        }
+        float[] in = learning.input();
+        Arrays.fill(in, 0f);
+        Kg14Protocol.write(LIST, learningStep, dt, in, items, 0, 1);
+        learningStep++;
+        learning.step((float) dt);
+        return learning.c(0, 0);
     }
 
     @Benchmark

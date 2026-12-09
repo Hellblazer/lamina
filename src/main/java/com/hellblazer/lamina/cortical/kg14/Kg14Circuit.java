@@ -14,12 +14,16 @@ import com.hellblazer.lamina.cortical.pathway.FactoredMasking;
 import com.hellblazer.lamina.cortical.pathway.Gated;
 import com.hellblazer.lamina.cortical.pathway.Habituated;
 import com.hellblazer.lamina.cortical.pathway.Hill;
+import com.hellblazer.lamina.cortical.pathway.InstarLaw;
+import com.hellblazer.lamina.cortical.pathway.LearningLaw;
 import com.hellblazer.lamina.cortical.pathway.Linear;
 import com.hellblazer.lamina.cortical.pathway.Masking;
 import com.hellblazer.lamina.cortical.pathway.Modulatory;
 import com.hellblazer.lamina.cortical.pathway.OffSurround;
+import com.hellblazer.lamina.cortical.pathway.Precision;
 import com.hellblazer.lamina.cortical.pathway.RateGate;
 import com.hellblazer.lamina.cortical.pathway.Source;
+import com.hellblazer.lamina.cortical.pathway.SparseRows;
 import com.hellblazer.lamina.cortical.pathway.Term;
 import com.hellblazer.lamina.cortical.pathway.Total;
 import com.hellblazer.lamina.cortical.pathway.WeightedSum;
@@ -67,6 +71,7 @@ public final class Kg14Circuit {
     private final int chunks;
     private final int batch;
     private final AreaPair areas;
+    private final InstarLaw law;
     private final float[] input;
 
     // lower slab and scratch: per-member slot of each variable's first cell
@@ -82,7 +87,16 @@ public final class Kg14Circuit {
     private final int cAt = 0;
     private static final int S_M = 0; // engineering: scratch layout
 
+    /** The frozen field: learning off, as before K60. */
     public Kg14Circuit(Kg14Description d, int batch) {
+        this(d, batch, null);
+    }
+
+    /**
+     * @param learning the precision of eq 12's weight update (kit record K60), or null for frozen weights; a law
+     *                 attached refuses batch above 1
+     */
+    public Kg14Circuit(Kg14Description d, int batch, Precision learning) {
         java.util.Objects.requireNonNull(d, "description");
         if (batch < 1) {
             throw new IllegalArgumentException("batch " + batch);
@@ -110,11 +124,12 @@ public final class Kg14Circuit {
                                    new Term[] {new Linear(Kg14Params.Y_RATE, cur(xAt * B))}, new Modulatory[0],
                                    new OffSurround[0], new Habituated[0], new RateGate(scratch(S_ITOT * B), 1f, -1f));
         Term xz = new Gated(1f, cur(xAt * B), zAt * B);
+        SparseRows weights = SparseRows.fromDense(d.w(), n, nc);
         CorticalModule lower = new CorticalModule(
             lowerState, S_BU + 2 * nc, batch, // engineering: scratch layout, the two totals then two sums of nc
             new Total[] {new Total(new Term[] {new Linear(1f, Source.input(0))}, n, S_ITOT * B),
                          new Total(new Term[] {new Linear(1f, cur(xAt * B))}, n, S_XTOT * B)},
-            new WeightedSum[] {new WeightedSum(xz, d.w(), n, nc, S_BU * B),
+            new WeightedSum[] {new WeightedSum(xz, weights, S_BU * B),
                                new WeightedSum(xz, d.complement(), n, nc, sFf * B)},
             new Masking[0], new Layer[] {xLayer, yLayer});
 
@@ -135,12 +150,23 @@ public final class Kg14Circuit {
                                                   new Masking[] {new FactoredMasking(new Hill(1f, cur(cAt * B), g),
                                                                                      d.sets(), n, true, S_M * B)},
                                                   new Layer[] {cLayer});
+        // eq 12, p. 011: dW_ij/dt = alpha f(c_j) [(1 - W_ij) x_i - W_ij sum_{k in J, k != i} x_k], f of eq 9 (the c signal)
+        this.law = learning == null ? null
+                                    : new InstarLaw(Kg14Params.LEARNING_RATE, 1f, 1f, f, cAt, xAt, weights,
+                                                    new float[weights.value().length], learning);
         this.areas = new AreaPair(lower, upper,
-                                  new Projection(new Term[0], new Term[0], new Habituated[0], new Habituated[0]));
+                                  new Projection(new Term[0], new Term[0], new Habituated[0], new Habituated[0]), null,
+                                  law == null ? new LearningLaw[0] : new LearningLaw[] {law});
         reset();
     }
 
     public Kg14Description description() { return description; }
+
+    /** Eq 12 on this field, or null when the weights are frozen. */
+    public InstarLaw law() { return law; }
+
+    /** Whether the step is staged (K57); the KG14 field has no chain and no equilibrium population. */
+    public boolean staged() { return areas.staged(); }
 
     public int batch() { return batch; }
 

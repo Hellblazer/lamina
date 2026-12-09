@@ -1,0 +1,33 @@
+# RDR-099 K60 JMH (lamina-fs7.6). Run: lab-remote -c lab-m --fetch target/k60 -- bash docs/masking-field/rdr-099/run-k60.sh
+# Host (chas, grant lab-m):
+#   Linux chas 7.0.0-43-generic #43-Ubuntu SMP PREEMPT_DYNAMIC Fri Oct 23 13:25:25 UTC 2026 x86_64 GNU/Linux
+#   Model name:                              AMD Ryzen Threadripper PRO 3975WX 32-Cores
+#   openjdk version "25.0.5.1" 2026-11-17
+#   OpenJDK Runtime Environment (build 25.0.5.1+2-1-26.04.1-Ubuntu)
+#   OpenJDK 64-Bit Server VM (build 25.0.5.1+2-1-26.04.1-Ubuntu, mixed mode, sharing)
+# B is the working tree on top of 4ec61b2 (K60 not yet committed when measured). Raw JSON: k60-bench/. Summary: python3 -I k60_summary.py k60-bench
+
+K60 JMH: ns/op, mean of fork means (min..max over forks), 2 rounds x 3 forks a side
+A = 4ec61b2 (the step before the law stage), B = the working tree with the stage, no law attached
+
+benchmark                                                                                     A                      B     B/A
+CartwordStepBenchmark.fusedOracle [batch=1,reading=A]                        410.7 (376..445)        403.5 (376..442)     0.982
+CartwordStepBenchmark.fusedOracle [batch=1,reading=printed]                  398.1 (376..425)        412.0 (374..452)     1.035
+CartwordStepBenchmark.fusedOracle [batch=3,reading=A]                        989.8 (945..1018)       985.3 (966..1018)    0.996
+CartwordStepBenchmark.fusedOracle [batch=3,reading=printed]                  984.8 (946..1051)       980.3 (949..1001)    0.995
+CartwordStepBenchmark.roleKernel [batch=1,reading=A]                        1935.1 (1901..1980)     1948.9 (1913..2091)   1.007
+CartwordStepBenchmark.roleKernel [batch=1,reading=printed]                  1940.9 (1882..1985)     1964.9 (1923..2128)   1.012
+CartwordStepBenchmark.roleKernel [batch=3,reading=A]                        4772.0 (4673..4911)     4706.3 (4645..4780)   0.986
+CartwordStepBenchmark.roleKernel [batch=3,reading=printed]                  4693.9 (4655..4761)     4719.0 (4632..4878)   1.005
+Kg14StepBenchmark.roleKernel [batch=1,items=5,window=full]                 13655.6 (13379..13896)   13545.3 (13387..13792)   0.992
+Kg14StepBenchmark.roleKernel [batch=1,items=9,window=full]                233514.0 (232241..235154)  231157.2 (229831..232518)   0.990
+Kg14StepBenchmark.roleKernel [batch=3,items=5,window=full]                 34490.7 (34396..34697)   34651.7 (34255..35556)   1.005
+Kg14StepBenchmark.roleKernel [batch=3,items=9,window=full]                610430.7 (606663..618867)  610051.9 (606310..616970)   0.999
+StagedStepBenchmark.plain [batch=1]                                         1924.7 (1918..1931)     1931.2 (1918..1940)   1.003
+StagedStepBenchmark.plain [batch=3]                                         4696.2 (4679..4720)     4670.4 (4606..4711)   0.995
+StagedStepBenchmark.staged [batch=1]                                        1914.5 (1876..1948)     1968.2 (1937..1998)   1.028
+StagedStepBenchmark.staged [batch=3]                                        4734.9 (4712..4760)     4730.0 (4639..4885)   0.999
+
+The law's cost (B only, 205 chunks, batch 1, window full, same forks):
+  frozen step       13413.3 ns/op (13338..13513)
+  eq 12 attached    14056.7 ns/op (13996..14184)  = frozen + 643.3 ns, ratio 1.048

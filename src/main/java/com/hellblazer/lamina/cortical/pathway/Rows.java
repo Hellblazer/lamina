@@ -13,11 +13,14 @@ final class Rows {
     final int[] index;
     final float[] value;
 
-    /** A sparse description's taps, the column index multiplied by {@code scale}. */
+    /**
+     * A sparse description's taps, the column index multiplied by {@code scale}. The weights are the description's own
+     * array, so a write to {@link SparseRows#value()} reaches the next sum (kit record K60).
+     */
     Rows(SparseRows s, int scale) {
         start = s.start().clone();
         index = new int[s.column().length];
-        value = s.value().clone();
+        value = s.value(); // shared, not copied: a learning law writes SparseRows.value in place and the kernel reads it (K60)
         for (int p = 0; p < index.length; p++) {
             index[p] = s.column()[p] * scale;
         }
