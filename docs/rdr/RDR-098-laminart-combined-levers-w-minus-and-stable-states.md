@@ -57,7 +57,10 @@ Terms used below:
   time. A stable state pulls a small push back.
 - W+ and W- are layer 4's off-surround kernels: W+ spreads the inhibition of layer 4's inhibitory interneurons
   (m) onto layer 4's cells (y, eqs 17 and 18), and W- carries the interneurons' inhibition of one another (eq 19). T+ and H are the kernels of layer
-  2/3 (eqs 20 and 21 in V1, with V2's H and T+ in the same form); V21 is the strength of V2's feedback into V1. A scale on one of them multiplies its printed values.
+  2/3 (eqs 20 and 21 in V1, with V2's H and T+ in the same form); V21 is the strength of V2's feedback into V1. A scale on one of them multiplies its printed values, except V2's T+.
+  V2's T+ is stated as a ratio to V1's T+ (`tPlusV2Scale`): the printed ratio is 0.625, and 1.0 is the text's reading,
+  "exactly the same" as V1's. RDR-097's V2 settings (0.7 to 1.0) are values of this ratio, not multiples of a printed V2
+  value, and "V2 T+ 0.8" below means the ratio 0.8.
 - The modulation check runs a blank stimulus with attention on and requires layer 2/3 z at or below 0.2 everywhere, so
   attention stays a modulator, as the paper describes it.
 
@@ -65,7 +68,7 @@ Terms used below:
 
 #### Gap 1: Five V2 settings close the spread from rest but not from the probe starts, and the combinations have not run
 
-RDR-097 Phase 2 (ledger, "Phase 2 results"): raising V2's T+ to 0.8 to 1.0 times printed, or lowering V2's layer 2/3 H
+RDR-097 Phase 2 (ledger, "Phase 2 results"): raising V2's T+ to 0.8 to 1.0 times V1's T+ (printed 0.625), or lowering V2's layer 2/3 H
 kernels (H_V2) to 0.7 or 0.8, stops V2's runaway from rest, but V2's spread past the line end stays (S2 0.037 to 0.070)
 and so does V1's own Fig 4 tail (S1 0.023 to 0.024). With V2's feedback removed (V21 = 0), V1's T+ at 1.25 times
 printed or V1's H at 0.7 stops V1's tail (Phase 0 step 6). In the coupled circuit with V2 as printed, neither V1 lever
@@ -75,16 +78,17 @@ lever has been run. Those figures are means read against RDR-097's 0.02 bar. Und
 settings' rest end states on Figs 4 and 5 meet S1 and S2 (largest z at cells 47 to 51 about 0.063 in V1 and 0.118 in
 V2, from RDR-097's records; Phase 0 step 5 re-scores them), and Phase 0 step 2 found them stable. From the probe starts
 Fig 4 stays above the bar (largest V1 z about 0.39, in one row of a split pair), so the spread is open at the robust
-tier. Those settings still miss R1, R2, G4(a) and G5(b); G5(a) is met at the rest tier by four of the five (T2
-`dyad_rdr/098-research-9`).
+tier. Those settings still miss R1, R2, G4(a) and G5(b); G5(a)'s value clears its bar at the rest tier for four of the five, as RDR-097 scored it, before each setting's own
+modulation check (T2 `dyad_rdr/098-research-9`).
 
 #### Gap 2: The convergence rule cannot tell a stable state from a saddle
 
 Every run so far stops when the largest rate is at or below 1e-7 (cap 10,000, rerun to 40,000; `LaminartRun.java:163`).
 The audit showed this stops on slow saddles: RDR-097's symmetrised-W Fig 4 run stopped at t = 3347 with rows equal to
 1.7e-9, and continuing it shows the row gap growing with an e-fold time of about 230. That reading was withdrawn from
-the RDR-097 ledger. None of RDR-097's other 194 runs was rechecked, including RDR-097's five V2 settings (Fig 4 mean S1 0.023
-to 0.024). A rest-tier result is therefore a statement about where a run stopped, not about a state the circuit holds.
+the RDR-097 ledger. At RDR-097's close none of its other 194 runs had been rechecked, including its five V2 settings (Fig 4 mean S1 0.023
+to 0.024); Phase 0 step 2 rechecks the rest end states of those five and of the printed model. A rest-tier result under
+that rule is therefore a statement about where a run stopped, not about a state the circuit holds.
 
 #### Gap 3: The line's rows split, and no lever has been tested for whether it makes the symmetric state stable
 
@@ -188,8 +192,11 @@ in lamina, except where marked inferred.
 
 ### Approach
 
-Fix the method first, then screen. Phase 0 adds a stability check and validates it, rechecks the printed model's and
-RDR-097's V2 end states, runs the attention control and re-scores those end states under the new S1 and S2 bar. Phase 1 screens the text's W- and the combined levers on Figs 4 and 5. Phase 2
+Fix the method first, then screen. Phase 0 adds a stability check and validates it, rechecks the rest end states of the printed model and of RDR-097's five V2
+settings (and the printed model's Fig 1 and Fig 3 end states), runs the attention control and the attention diagnosis, and
+re-scores the printed model's and the five V2 settings' end states on Figs 4 and 5 under the new S1 and S2 bar. Phase 1
+screens the text's W- and the combined levers on Figs 4 and 5 in stages (Stage A from rest for every setting, then Stage B
+or, report only, Stage R), and runs a report-only layer-6-only diagnostic of the W- reading (step 4). Phase 2
 confirms any admitted setting on all calibration stimuli and reads the guard. Every threshold and outcome is declared
 here, before any run.
 
@@ -198,11 +205,18 @@ here, before any run.
 New switch in the copy, off by default: `wMinusScale`, one factor on every tap of V1's and V2's W- kernels (eq 19); 1
 leaves them as printed. With it at 1, every readout must equal the committed RDR-097 records exactly.
 
+Second switch, for Phase 1 step 4 only: `layer4NoBottomUp` (`LaminartEquations.Options`), off by default. On, V1's eq 18
+(layer 4's drive) loses the bottom-up term c and eq 15 (layer 6) keeps it, so layer 4 is driven only through layer 6;
+V2 has no such term and is not affected. Off, it is inert: the copy is the printed one bit for bit and a run's circuit
+fingerprint is unchanged. It is used only in Phase 1 step 4, which is report only, and a setting with it on is support
+class outside.
+
 Stability check (`Rdr098Stability`). Input: a saved end state, its stimulus, setting and attention peak. A run stops at
 the first step whose largest rate is at or below 1e-7 (`LaminartRun.java:163`), so its end state is still moving, by
 about the rate times the time constant of its slowest mode. The check is built so that this drift cancels. It makes
-three continuations of 3000 time units from the end state, each with the run's integrator and step (explicit Euler,
-dt 0.1):
+three continuations of 3000 time units from the end state, each with the run's integrator and step (explicit Euler, dt
+0.1; a converged run that halved its step for stiffness is continued at the run's own final step, the one its record
+ends with):
 
 - C0, unperturbed;
 - P1 and P2, the end state plus a perturbation.
@@ -225,7 +239,9 @@ populations, so the drift both share cancels. Let r(t) be C0's largest rate. The
 - stable: d1(3000) and d2(3000) are each at most 0.1 times their value at t = 0, and r(3000) is at most r(0);
 - undecided: neither.
 
-A measure counts as met at a tier only when every end state it reads is stable. Undecided counts as not met.
+A measure counts as met at a tier only when every end state it reads is stable. Undecided counts as not met. A run that
+does not converge has no end state at the stop rate: its check is recorded as not stable, and S1 and S2 are not met from
+it (decision on ART-3kvd.2.10).
 
 Reach. The unstable bar is growth of 10 times in 3000 units. A mode that takes a fraction p of the perturbation's
 largest entry is detected up to an e-fold time of 3000 / ln(10 / p): about 1300 when p is 1 and about 650 when p is
@@ -234,15 +250,17 @@ so the copy's reach is the measured one, not these bounds. Phase 0
 step 1 measures the reach, and the measured value is the one stated with every result.
 
 Measures, thresholds, start rule, tiers and the modulation check are RDR-097's (Technical Design there), except the
-S1 and S2 bar (Background), with one addition for diagnosis only: N, the signed horizontal-plane z and the signed vertical-plane z at cells 44 to 46, row
-mean, so the paper's negative values in Fig 4c can be compared with the copy's.
+S1 and S2 bar (Background), with two additions for diagnosis only: N, the signed horizontal-plane z and the signed vertical-plane z at cells 44 to 46, row
+mean, so the paper's negative values in Fig 4c can be compared with the copy's; and the layer-6-only diagnostic of Phase 1
+step 4 (second switch above).
 
 Support classes for a setting, recorded with every result:
 
-- printed: every factor is 1, or a value one of the papers prints (V2 T+ 1.0, as RDR-097's Phase 1 reading records);
+- printed: every factor is 1, or a value one of the papers prints (V2 T+ at 0.625 or at 1.0 times V1's T+, both printed
+  values of `tPlusV2Scale`, as RDR-097's Phase 1 reading records);
 - text reading: W- times 0.2 or 0.25, with every other factor printed;
-- outside: anything else, including W- times 0.15 and 0.5, every combination in Phase 1 step 2, and every setting with
-  symmetrised W.
+- outside: anything else, including W- times 0.15 and 0.5, every combination in Phase 1 step 2, every setting with
+  symmetrised W, and every setting with the layer-4 bottom-up switch on (step 4's, whatever the W- scale).
 
 Scorer (`Rdr098Scorer`). It reads RDR-097's measures from the records as `Rdr097Scorer` does, except S1 and S2, which
 it computes from each saved end state (the largest layer 2/3 z at cells 47 to 51 over every row and both planes, met at
@@ -260,7 +278,7 @@ the combinations because it is the one lever with support in the papers' own wor
 four spread and asymmetry measures below 0.02 on Fig 4. The combinations are aimed at what Gap 1 leaves open: a
 V2 lever alone closes the spread from rest but not from the probe starts, and a V1 lever stopped V1's own tail with V2's
 feedback removed, so the pair is tested for its effect on R1 and R2, and each setting that closes the spread from rest
-is run from the probe starts (Stage R). V2 T+ 1.0 is used because it is printed (by one of two
+is run from the probe starts (Stage R). V2 T+ 1.0 (the ratio to V1's T+, against the printed 0.625) is used because it is printed (by one of two
 conflicting sentences) and has the lowest S2 of RDR-097's V2 settings (0.057 and 0.037, against 0.070 and 0.046 at
 0.8). No combination is expected to close Gap 3, since none of its parts brought R1 or R2 below 0.02 in RDR-097; the symmetrised-W variants
 run only if a combination meets S1 and S2, and a combination that closes the spread alone is recorded as Q4. A full
@@ -364,8 +382,9 @@ Runs with attention on use the printed attention peak 0.02. Screening is staged:
 
 - Stage R, robust spread, for a setting that meets S1 and S2 at the rest tier on both figures with both end states
   stable and does not reach Stage B: FIG4 from starts 1 to 3 and FIG5 from start 1 (RDR-097's counting starts for these
-  figures; 4 runs), with the stability check on each end state. Its robust-tier S1 and S2 are recorded. Stage B runs the
-  same starts for a setting that reaches it. Report only: no outcome rule reads Stage R.
+  figures; 4 runs), with the stability check on each end state. Its robust-tier S1 and S2 are recorded. A setting that reaches
+  Stage B gets no Stage R: Stage B's runs are a superset of these (all four stimuli from starts 1 to 3, so FIG5 from starts
+  2 and 3 as well). Report only: no outcome rule reads Stage R.
 
 A setting is admitted to Phase 2 when it meets S1, S2, R1 and R2 at the rest tier on both figures with every read end
 state stable.
@@ -377,10 +396,13 @@ state stable.
    symmetrised W (Stage A: up to 8 runs).
 
 4. Layer-6-only diagnostic (G&R 2000 Fig 4b): FIG4_ATT_OFF from rest with V1's bottom-up term kept in layer 6 (eq 15)
-   and removed from layer 4 (eq 18), so layer 4 is driven only through layer 6, at `wMinusScale` 1, 0.25 and 0.2 (3
-   runs). Report V1 layer 4 y and layer 2/3 z at the line's cells: the papers require layer 4 near zero and no layer
-   2/3 cell above 0.2 (G&R 2000; Grossberg and Williamson 2001). Report only: it reads the W- reading against a
-   stated requirement, next to the shape fits of step 1.
+   and removed from layer 4 (eq 18, the second switch), so layer 4 is driven only through layer 6, with V21 = 0 (V2's
+   feedback into V1 off: G&R 2000's layer-6-only figure is a V1-only model; decision on ART-3kvd.2.11), at `wMinusScale` 1,
+   0.25 and 0.2 (3 runs). Report V1 layer 4 y and the largest layer 2/3 z at the line's cells (6 to 43) and at cells 47 to
+   51, with the support class (outside). The two halves have different sources. G&R 2000 reports layer 4 "only slightly
+   above zero" for layer-6-only drive, a simulation with no numeric bar, and states that layer 6 should modulate, not
+   drive, layers 4 and 2/3. The 0.2 for layer 2/3 is R&G 2001's output threshold. Report only: it reads the W- reading
+   against those statements.
 
 Stage B adds 14 runs per setting that reaches it, and Stage R 4 runs per setting that reaches it instead. A setting
 that meets S1 and S2 but is not admitted is carried to the outcome record as a Q4 candidate, with its Stage R result.
@@ -419,6 +441,14 @@ None.
 ## Test Plan
 
 - `wMinusScale` at 1 equals RDR-097 records exactly (inertness test, as RDR-097's).
+- `layer4NoBottomUp` off equals RDR-097 records exactly (its inertness test, run on Figs 4 and 5 from rest), and its
+  options text and the default options are unchanged; with it on, V1's layer 4 drive has no c term and layer 6 still has
+  it, checked against eqs 18 and 15 written from the state, not from the code under test.
+- Phase 1 routing: a setting that reaches Stage B gets no Stage R and a Stage R setting gets no Stage B; Stage R records
+  change neither admission nor any outcome Q1 to Q5 (no outcome rule reads them). A probe-start run that does not
+  converge is recorded not stable, S1 and S2 are not met from it, and nothing is thrown. A converged run that halved its
+  step is checked at its record's own final step, and a record whose step is neither the run's nor a halving of it is
+  refused.
 - `Rdr098Stability` controls of Phase 0 step 1: the synthetic drift case and saddles, the copy's saddle, zero state and
   tightened state.
 - `Rdr098Stability` verdict boundaries: on synthetic cases built to land just inside and just outside 0.1, 10 and the
@@ -474,7 +504,8 @@ rate rule.
 
 ### Proportionality
 
-Five gaps, three phases. Phase 1 starts with 12 to 24 runs and spends more only on settings that meet S1 and S2;
+Five gaps, three phases. Phase 1 starts with 12 to 24 Stage A runs, makes the 3 diagnostic runs of step 4 whatever they show, and spends more
+only on settings that meet S1 and S2;
 Phase 2 runs only for admitted settings. Gap 5 is diagnosed by Phase 0 steps 3 and 4 and closes only through Q1, Q1r
 or Q2.
 
@@ -496,3 +527,4 @@ or Q2.
 - 2026-12-09: S1 and S2 bar changed from a mean below 0.02 to every cell at or below Gamma = 0.2 (decision recorded on ART-uqjn and T2 `dyad_rdr/098-research-7`); RDR-097's outcome stands as recorded.
 - 2026-12-09: Fix round on the S1/S2 amendment (fix check `dyad_rdr/098-fix-check-fda3711aa0a6`): bar read per row and plane from the end state; Gap 1 restated as open at the robust tier; Phase 0 step 5 re-scores RDR-097's V2 settings, which count toward Q4 (decision on ART-uqjn, T2 `dyad_rdr/098-research-8`).
 - 2026-12-09: Phase 1 Stage R (robust spread) and step 4 (layer-6-only diagnostic, report only) added; corrections from fix check `dyad_rdr/098-fix-check-67592de48025` (decisions on ART-uqjn, T2 `dyad_rdr/098-research-9`).
+- 2026-12-09: wording amended to match reviewed code (lamina 4590198), under the standing grant for wording that matches reviewed code; no criterion, threshold, start, run count, gate or outcome changed. V2 T+ stated as a ratio to V1's T+ (printed 0.625, 1.0 the text's reading); the second switch `layer4NoBottomUp`, Stage R routing and the unconverged-run rule added to Technical Design and Test Plan; step 4 runs with V21 = 0 and its attribution split by source; the stability check runs at a halved run's own final step; fix-check observations folded (`dyad_rdr/098-fix-check-2985a461f972`). Decisions on ART-uqjn and ART-3kvd.2.11.
