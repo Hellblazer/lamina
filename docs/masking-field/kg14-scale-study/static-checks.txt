@@ -1,0 +1,11 @@
+D0 F1 r vectors: 75 rows (seed, n, size) compared with the 5-item rows, 0 differ
+D0 F1 weights: J compared on 100 trials, 800 J+ ordering groups, each of n - |P| bit-equal twins
+D0 F5 n=5 (205 chunks): S=705 T=509 norm(|K|=1..4)=1214 1723 2232 2741
+D0 F5 n=6 (516 chunks): S=1866 T=1161 norm(|K|=1..4)=3027 4188 5349 6510
+D0 F5 n=7 (1099 chunks): S=4081 T=2215 norm(|K|=1..4)=6296 8511 10726 12941
+D0 F5 n=8 (2080 chunks): S=7848 T=3767 norm(|K|=1..4)=11615 15382 19149 22916
+D0 F5 n=9 (3609 chunks): S=13761 T=5913 norm(|K|=1..4)=19674 25587 31500 37413
+D0 F5 chunks checked: 7509 (oracle 1/norm to 1 ulp, reference norm exactly)
+D0 class partition: 8170 classifications over 100 trials, every chunk in exactly one class
+D0 TIME steps=0 seconds=0.8 unit=0.04
+D0 GATE PASS

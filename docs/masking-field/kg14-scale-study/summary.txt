@@ -1,0 +1,50 @@
+lamina-8jf scale study summary (protocol docs/masking-field/kg14-scale-study/PROTOCOL.md)
+
+D0: GATE PASS
+R0: GATE PASS
+R1: GATE PASS
+R2: GATE PASS
+R3: GATE PASS
+
+baseline hold-out (R1, kit, t = 30): 80 trials, P 71, A 66 (at the pick 71), P and A 66, no pick 0; P misses 9
+  miss: n 6 seed 0 list 0 1 pick 40
+  miss: n 7 seed 0 list 0 1 pick 53
+  miss: n 8 seed 0 list 0 1 pick 68
+  miss: n 9 seed 0 list 0 1 pick 85
+  miss: n 9 seed 1 list 0 1 pick 81
+  miss: n 9 seed 2 list 0 1 2 pick 589
+  miss: n 7 seed 4 list 0 pick 7
+  miss: n 8 seed 4 list 0 pick 8
+  miss: n 9 seed 4 list 0 pick 9
+
+Label rules over the 9 misses (the protocol's thresholds are for 9):
+  open-loop H1 (norm moves more than num, for J and J*, at t_cmp): 0 of 9 (does not hold)
+  open-loop H2 (num_J(n)/num_J(5) > num_J*(n)/num_J*(5), and the Γ_MASK class split against J):
+    numerator condition alone: 7 of 9
+    reading (a), largest single class is TWINS or SUPER: 4 of 9 (does not hold)
+    reading (b), TWINS and SUPER together exceed each other class: 5 of 9 (holds)
+    both readings, per miss (Amendment 2, the rule that counts): 4 of 9
+    m_J*/m_J falls from n = 5 to n at t_cmp: 0 of 9
+  H5, argmax at t = 30 is J: 0 of 9
+  H6, decided within rounding (|G(t_pick)| < 1.0E-5): 0 of 9; the LSODA sign check is in probe-check.txt (R4)
+  H7, minimum Z over the presented items at the pick < 0.99: 0 of 9
+  CF-N (R3, diagnostic only, never adopted): H1 sufficient (CF-N gives P and A on all 80); P and A on 80 of 80 hold-out trials; cf-n.tsv
+
+  n 6 seed 0 list 0 1: t_cmp 8.5625; norm(n)/norm(5) J 2.4306 J* 2.3965, num(n)/num(5) J 4.5644 J* 4.5534; H1 J false J* false; H2 numerators true; against J by class (largest PAIR): SELF=-1.089e-03 PAIR=7.452e-04 TWINS=3.970e-04 SUPER=5.476e-04 PERM=-2.447e-04 SUB=-2.064e-06 OVER=3.453e-06 DISJ=-0.000e+00; (a) false (b) true; m_J*/m_J 0.83985 at n, 0.83005 at 5: does not fall
+  n 7 seed 0 list 0 1: t_cmp 7.5625; norm(n)/norm(5) J 4.9396 J* 4.8056, num(n)/num(5) J 7.5891 J* 7.4596; H1 J false J* false; H2 numerators true; against J by class (largest SUPER): SELF=-6.361e-04 PAIR=2.697e-04 TWINS=-3.206e-05 SUPER=4.760e-04 PERM=-2.822e-04 SUB=-2.789e-06 OVER=7.377e-06 DISJ=-0.000e+00; (a) true (b) true; m_J*/m_J 0.84104 at n, 0.83242 at 5: does not fall
+  n 8 seed 0 list 0 1: t_cmp 7.0625; norm(n)/norm(5) J 8.9275 J* 8.5793, num(n)/num(5) J 10.8430 J* 10.6031; H1 J false J* false; H2 numerators true; against J by class (largest SUPER): SELF=-4.479e-04 PAIR=1.025e-04 TWINS=-2.182e-04 SUPER=4.382e-04 PERM=-2.805e-04 SUB=-3.096e-06 OVER=1.064e-05 DISJ=-0.000e+00; (a) true (b) true; m_J*/m_J 0.84837 at n, 0.83374 at 5: does not fall
+  n 9 seed 0 list 0 1: t_cmp 6.6875; norm(n)/norm(5) J 14.8503 J* 14.1129, num(n)/num(5) J 15.3602 J* 15.0053; H1 J false J* false; H2 numerators true; against J by class (largest SUPER): SELF=-3.312e-04 PAIR=2.127e-05 TWINS=-3.017e-04 SUPER=3.953e-04 PERM=-2.611e-04 SUB=-3.244e-06 OVER=1.308e-05 DISJ=-0.000e+00; (a) true (b) true; m_J*/m_J 0.85871 at n, 0.83538 at 5: does not fall
+  n 9 seed 1 list 0 1: t_cmp 8.0625; norm(n)/norm(5) J 14.8503 J* 14.1129, num(n)/num(5) J 74.2600 J* 73.1619; H1 J false J* false; H2 numerators true; against J by class (largest PAIR): SELF=-2.194e-03 PAIR=1.450e-03 TWINS=4.481e-04 SUPER=1.001e-03 PERM=-3.407e-04 SUB=-3.236e-06 OVER=1.325e-05 DISJ=-0.000e+00; (a) false (b) false; m_J*/m_J 0.84821 at n, 0.81819 at 5: does not fall
+  n 9 seed 2 list 0 1 2: t_cmp 7.3125; norm(n)/norm(5) J 14.1129 J* 13.6494, num(n)/num(5) J 56.9842 J* 56.1099; H1 J false J* false; H2 numerators true; against J by class (largest SUPER): SELF=-9.005e-04 PAIR=6.778e-04 TWINS=4.278e-04 SUPER=1.396e-03 PERM=-7.323e-04 SUB=-3.631e-05 OVER=1.220e-04 DISJ=-0.000e+00; (a) true (b) true; m_J*/m_J 0.87378 at n, 0.85825 at 5: does not fall
+  n 7 seed 4 list 0: t_cmp 10.9375; norm(n)/norm(5) J 5.1862 J* 4.9396, num(n)/num(5) J 98.0552 J* 101.5355; H1 J false J* false; H2 numerators false; against J by class (largest TWINS): SELF=-7.434e-03 PAIR=5.914e-03 TWINS=8.012e-03 SUPER=5.178e-04 PERM=-0.000e+00 SUB=-0.000e+00 OVER=-0.000e+00 DISJ=-0.000e+00; (a) true (b) true; m_J*/m_J 0.79632 at n, 0.73247 at 5: does not fall
+  n 8 seed 4 list 0: t_cmp 10.1250; norm(n)/norm(5) J 9.5675 J* 8.9275, num(n)/num(5) J 62.6951 J* 63.1980; H1 J false J* false; H2 numerators false; against J by class (largest PAIR): SELF=-4.602e-03 PAIR=2.910e-03 TWINS=1.167e-03 SUPER=6.172e-04 PERM=-0.000e+00 SUB=-0.000e+00 OVER=-0.000e+00 DISJ=-0.000e+00; (a) false (b) false; m_J*/m_J 0.80521 at n, 0.74536 at 5: does not fall
+  n 9 seed 4 list 0: t_cmp 9.7500; norm(n)/norm(5) J 16.2059 J* 14.8503, num(n)/num(5) J 66.9037 J* 66.6311; H1 J false J* false; H2 numerators true; against J by class (largest PAIR): SELF=-3.726e-03 PAIR=2.148e-03 TWINS=-1.952e-04 SUPER=6.413e-04 PERM=-0.000e+00 SUB=-0.000e+00 OVER=-0.000e+00 DISJ=-0.000e+00; (a) false (b) false; m_J*/m_J 0.81611 at n, 0.75090 at 5: does not fall
+
+outcome: O2 (fixed gain does not hold; documented; terminal)
+
+passes used (steps run, wall seconds on this grant, in units of the 20.9 s pass; the protocol's cap is 50):
+  R0: TIME steps=230983 seconds=26.0 unit=1.24
+  R1: TIME steps=768000 seconds=91.7 unit=4.39
+  R2: TIME steps=768000 seconds=30.1 unit=1.44
+  R3: TIME steps=768000 seconds=49.7 unit=2.38
+  total 9.5 units, 198 s

@@ -1,0 +1,20 @@
+R0 trials 100: 97 equal to the recorded pick, 3 symmetric ties, 0 differ, 0 no pick
+R0 TIME steps=230983 seconds=26.0 unit=1.24
+R0 GATE PASS
+R1 trials 100: 100 observed runs equal R0 (pick, step, c hash at the pick, c_J, c_J*)
+R1 largest relative disagreement, recomputed against circuit: bu 1.43e-07 ff 0.00e+00 m 3.44e-05 (bar 2e-04; above 1e-03 is a term error)
+R1 largest of them: 9/4/[0] m of J at step 1472: circuit 1.2241687272762647E-6, recomputed 1.2241266160577976E-6; trials over 2.2E-4: 0
+R1 closure |G - sum of gap integrals|: largest at the pick 1.15e-07 (bar 1e-05), at t = 30 2.37e-04 (bar 5e-04, at 9/4/[0, 1]); trials over a bar: 0; J alone (c_J - sum of terms): 1.60e-04
+R1 F2: 38556 recorded rows of x and Z of the presented items compared with n = 5, largest difference 0 ulp
+R1 F3: ff of J and J* nonzero at 0 steps
+R1 largest self-rate x dt over the runs: 0.0710
+R1 TIME steps=768000 seconds=91.7 unit=4.39
+R1 GATE PASS
+R2 trials 100: 100 with the kit's winner and a crossing step within one (0 one step apart), 0 differ only by a symmetric twin
+R2 TIME steps=768000 seconds=30.1 unit=1.44
+R2 GATE PASS
+R3 CF-N norms by size [1214.0, 1723.0, 2232.0, 2741.0], dt 0.00390625
+R3 identity at n = 5: 20 of 20 partners equal R2 bit for bit (pick, step, c hash at the pick and at t = 30)
+R3 largest self-rate x dt 0.0642 (limit 1.5); largest recomputed-against-oracle disagreement 3.27e-05 (recorded, not a gate)
+R3 TIME steps=768000 seconds=49.7 unit=2.38
+R3 GATE PASS

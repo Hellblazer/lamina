@@ -1,0 +1,113 @@
+lamina-8jf R4: LSODA cross-check of the kit's gap integrals (the misses and their n = 5 partners)
+terms and signs as the protocol; trapezoid on the kit's recorded rows, and (supplement) on every kit step
+
+n 6 seed 0 list [0 1] kit pick 40 at t 10.132812, J 7, J* 40: recorded rows: signs agree
+    LSODA G=-2.6481e-01 LEAK=+6.6786e-03 BU=+9.7022e-03 SE=-2.6430e-01 FF=+0.0000e+00 MASK=-1.9435e-02
+    kit   G=-2.5416e-01 LEAK=+6.3587e-03 BU=+9.7013e-03 SE=-2.5142e-01 FF=+0.0000e+00 MASK=-1.8804e-02
+n 6 seed 0 list [0 1] kit pick 40 at t 10.132812, J 7, J* 40: every step (supplement): signs agree
+    LSODA G=-2.6481e-01 LEAK=+6.6284e-03 BU=+9.7008e-03 SE=-2.6184e-01 FF=+0.0000e+00 MASK=-1.9305e-02
+    kit   G=-2.5416e-01 LEAK=+6.3587e-03 BU=+9.7013e-03 SE=-2.5142e-01 FF=+0.0000e+00 MASK=-1.8804e-02
+n 5 seed 0 list [0 1] kit pick 6 at t 11.996094, J 6, J* 29: recorded rows: signs agree
+    LSODA G=+2.2604e-01 LEAK=-1.7038e-02 BU=+1.0991e-02 SE=+2.5302e-01 FF=+0.0000e+00 MASK=-1.9803e-02
+    kit   G=+2.1791e-01 LEAK=-1.6719e-02 BU=+1.1013e-02 SE=+2.4281e-01 FF=+0.0000e+00 MASK=-1.9196e-02
+n 5 seed 0 list [0 1] kit pick 6 at t 11.996094, J 6, J* 29: every step (supplement): signs agree
+    LSODA G=+2.2604e-01 LEAK=-1.7008e-02 BU=+1.0993e-02 SE=+2.5177e-01 FF=+0.0000e+00 MASK=-1.9710e-02
+    kit   G=+2.1791e-01 LEAK=-1.6719e-02 BU=+1.1013e-02 SE=+2.4281e-01 FF=+0.0000e+00 MASK=-1.9196e-02
+n 7 seed 0 list [0 1] kit pick 53 at t 8.929688, J 8, J* 53: recorded rows: signs agree
+    LSODA G=-2.2697e-01 LEAK=+5.0528e-03 BU=+8.3125e-03 SE=-2.3088e-01 FF=+0.0000e+00 MASK=-1.2387e-02
+    kit   G=-2.1557e-01 LEAK=+4.7541e-03 BU=+8.3110e-03 SE=-2.1668e-01 FF=+0.0000e+00 MASK=-1.1956e-02
+n 7 seed 0 list [0 1] kit pick 53 at t 8.929688, J 8, J* 53: every step (supplement): signs agree
+    LSODA G=-2.2697e-01 LEAK=+5.0040e-03 BU=+8.3113e-03 SE=-2.2800e-01 FF=+0.0000e+00 MASK=-1.2289e-02
+    kit   G=-2.1557e-01 LEAK=+4.7541e-03 BU=+8.3110e-03 SE=-2.1668e-01 FF=+0.0000e+00 MASK=-1.1956e-02
+n 5 seed 0 list [0 1] kit pick 6 at t 11.996094, J 6, J* 29: recorded rows: signs agree
+    LSODA G=+2.2604e-01 LEAK=-1.7038e-02 BU=+1.0991e-02 SE=+2.5302e-01 FF=+0.0000e+00 MASK=-1.9803e-02
+    kit   G=+2.1791e-01 LEAK=-1.6719e-02 BU=+1.1013e-02 SE=+2.4281e-01 FF=+0.0000e+00 MASK=-1.9196e-02
+n 5 seed 0 list [0 1] kit pick 6 at t 11.996094, J 6, J* 29: every step (supplement): signs agree
+    LSODA G=+2.2604e-01 LEAK=-1.7008e-02 BU=+1.0993e-02 SE=+2.5177e-01 FF=+0.0000e+00 MASK=-1.9710e-02
+    kit   G=+2.1791e-01 LEAK=-1.6719e-02 BU=+1.1013e-02 SE=+2.4281e-01 FF=+0.0000e+00 MASK=-1.9196e-02
+n 8 seed 0 list [0 1] kit pick 68 at t 8.351562, J 9, J* 68: recorded rows: signs agree
+    LSODA G=-2.0809e-01 LEAK=+4.2315e-03 BU=+7.6422e-03 SE=-2.1389e-01 FF=+0.0000e+00 MASK=-8.9297e-03
+    kit   G=-1.9625e-01 LEAK=+3.9476e-03 BU=+7.6406e-03 SE=-1.9923e-01 FF=+0.0000e+00 MASK=-8.6170e-03
+n 8 seed 0 list [0 1] kit pick 68 at t 8.351562, J 9, J* 68: every step (supplement): signs agree
+    LSODA G=-2.0809e-01 LEAK=+4.1870e-03 BU=+7.6411e-03 SE=-2.1107e-01 FF=+0.0000e+00 MASK=-8.8652e-03
+    kit   G=-1.9625e-01 LEAK=+3.9476e-03 BU=+7.6406e-03 SE=-1.9923e-01 FF=+0.0000e+00 MASK=-8.6170e-03
+n 5 seed 0 list [0 1] kit pick 6 at t 11.996094, J 6, J* 29: recorded rows: signs agree
+    LSODA G=+2.2604e-01 LEAK=-1.7038e-02 BU=+1.0991e-02 SE=+2.5302e-01 FF=+0.0000e+00 MASK=-1.9803e-02
+    kit   G=+2.1791e-01 LEAK=-1.6719e-02 BU=+1.1013e-02 SE=+2.4281e-01 FF=+0.0000e+00 MASK=-1.9196e-02
+n 5 seed 0 list [0 1] kit pick 6 at t 11.996094, J 6, J* 29: every step (supplement): signs agree
+    LSODA G=+2.2604e-01 LEAK=-1.7008e-02 BU=+1.0993e-02 SE=+2.5177e-01 FF=+0.0000e+00 MASK=-1.9710e-02
+    kit   G=+2.1791e-01 LEAK=-1.6719e-02 BU=+1.1013e-02 SE=+2.4281e-01 FF=+0.0000e+00 MASK=-1.9196e-02
+n 9 seed 0 list [0 1] kit pick 85 at t 7.988281, J 10, J* 85: recorded rows: signs agree
+    LSODA G=-1.9285e-01 LEAK=+3.7636e-03 BU=+7.2226e-03 SE=-2.0029e-01 FF=+0.0000e+00 MASK=-6.6788e-03
+    kit   G=-1.8103e-01 LEAK=+3.4905e-03 BU=+7.2210e-03 SE=-1.8531e-01 FF=+0.0000e+00 MASK=-6.4320e-03
+n 9 seed 0 list [0 1] kit pick 85 at t 7.988281, J 10, J* 85: every step (supplement): signs agree
+    LSODA G=-1.9285e-01 LEAK=+3.7176e-03 BU=+7.2215e-03 SE=-1.9717e-01 FF=+0.0000e+00 MASK=-6.6246e-03
+    kit   G=-1.8103e-01 LEAK=+3.4905e-03 BU=+7.2210e-03 SE=-1.8531e-01 FF=+0.0000e+00 MASK=-6.4320e-03
+n 5 seed 0 list [0 1] kit pick 6 at t 11.996094, J 6, J* 29: recorded rows: signs agree
+    LSODA G=+2.2604e-01 LEAK=-1.7038e-02 BU=+1.0991e-02 SE=+2.5302e-01 FF=+0.0000e+00 MASK=-1.9803e-02
+    kit   G=+2.1791e-01 LEAK=-1.6719e-02 BU=+1.1013e-02 SE=+2.4281e-01 FF=+0.0000e+00 MASK=-1.9196e-02
+n 5 seed 0 list [0 1] kit pick 6 at t 11.996094, J 6, J* 29: every step (supplement): signs agree
+    LSODA G=+2.2604e-01 LEAK=-1.7008e-02 BU=+1.0993e-02 SE=+2.5177e-01 FF=+0.0000e+00 MASK=-1.9710e-02
+    kit   G=+2.1791e-01 LEAK=-1.6719e-02 BU=+1.1013e-02 SE=+2.4281e-01 FF=+0.0000e+00 MASK=-1.9196e-02
+n 9 seed 1 list [0 1] kit pick 81 at t 8.335938, J 9, J* 81: recorded rows: signs agree
+    LSODA G=-8.6853e-02 LEAK=-2.5281e-03 BU=+8.1735e-03 SE=-8.8298e-02 FF=+0.0000e+00 MASK=-6.9180e-03
+    kit   G=-7.6799e-02 LEAK=-2.6990e-03 BU=+8.1778e-03 SE=-7.5612e-02 FF=+0.0000e+00 MASK=-6.6658e-03
+n 9 seed 1 list [0 1] kit pick 81 at t 8.335938, J 9, J* 81: every step (supplement): signs agree
+    LSODA G=-8.6853e-02 LEAK=-2.5597e-03 BU=+8.1729e-03 SE=-8.5616e-02 FF=+0.0000e+00 MASK=-6.8635e-03
+    kit   G=-7.6799e-02 LEAK=-2.6990e-03 BU=+8.1778e-03 SE=-7.5612e-02 FF=+0.0000e+00 MASK=-6.6658e-03
+n 5 seed 1 list [0 1] kit pick 5 at t 10.351562, J 5, J* 25: recorded rows: signs agree
+    LSODA G=+2.2945e-01 LEAK=-1.7909e-02 BU=+1.0066e-02 SE=+2.5518e-01 FF=+0.0000e+00 MASK=-1.6863e-02
+    kit   G=+2.2426e-01 LEAK=-1.7702e-02 BU=+1.0084e-02 SE=+2.4832e-01 FF=+0.0000e+00 MASK=-1.6441e-02
+n 5 seed 1 list [0 1] kit pick 5 at t 10.351562, J 5, J* 25: every step (supplement): signs agree
+    LSODA G=+2.2945e-01 LEAK=-1.7882e-02 BU=+1.0067e-02 SE=+2.5405e-01 FF=+0.0000e+00 MASK=-1.6781e-02
+    kit   G=+2.2426e-01 LEAK=-1.7702e-02 BU=+1.0084e-02 SE=+2.4832e-01 FF=+0.0000e+00 MASK=-1.6441e-02
+n 9 seed 2 list [0 1 2] kit pick 589 at t 7.765625, J 86, J* 589: recorded rows: signs agree
+    LSODA G=-1.4404e-01 LEAK=+3.8676e-04 BU=+5.7079e-03 SE=-1.4879e-01 FF=+0.0000e+00 MASK=-7.0593e-03
+    kit   G=-1.2453e-01 LEAK=+9.7257e-05 BU=+5.7051e-03 SE=-1.2360e-01 FF=+0.0000e+00 MASK=-6.7274e-03
+n 9 seed 2 list [0 1 2] kit pick 589 at t 7.765625, J 86, J* 589: every step (supplement): signs agree
+    LSODA G=-1.4404e-01 LEAK=+3.3185e-04 BU=+5.7063e-03 SE=-1.4312e-01 FF=+0.0000e+00 MASK=-6.9830e-03
+    kit   G=-1.2453e-01 LEAK=+9.7257e-05 BU=+5.7051e-03 SE=-1.2360e-01 FF=+0.0000e+00 MASK=-6.7274e-03
+n 5 seed 2 list [0 1 2] kit pick 30 at t 10.648438, J 30, J* 89: recorded rows: signs agree
+    LSODA G=+2.4573e-01 LEAK=-1.5168e-02 BU=+8.1446e-03 SE=+2.7122e-01 FF=+0.0000e+00 MASK=-1.6140e-02
+    kit   G=+2.3603e-01 LEAK=-1.4904e-02 BU=+8.1648e-03 SE=+2.5822e-01 FF=+0.0000e+00 MASK=-1.5450e-02
+n 5 seed 2 list [0 1 2] kit pick 30 at t 10.648438, J 30, J* 89: every step (supplement): signs agree
+    LSODA G=+2.4573e-01 LEAK=-1.5127e-02 BU=+8.1464e-03 SE=+2.6871e-01 FF=+0.0000e+00 MASK=-1.5985e-02
+    kit   G=+2.3603e-01 LEAK=-1.4904e-02 BU=+8.1648e-03 SE=+2.5822e-01 FF=+0.0000e+00 MASK=-1.5450e-02
+n 7 seed 4 list [0] kit pick 7 at t 10.996094, J 0, J* 7: recorded rows: signs agree
+    LSODA G=-2.2440e-02 LEAK=-1.5272e-02 BU=+1.6798e-02 SE=-8.6820e-03 FF=+0.0000e+00 MASK=-1.6508e-02
+    kit   G=-1.6585e-02 LEAK=-1.5417e-02 BU=+1.6811e-02 SE=-1.8794e-03 FF=+0.0000e+00 MASK=-1.6099e-02
+n 7 seed 4 list [0] kit pick 7 at t 10.996094, J 0, J* 7: every step (supplement): signs agree
+    LSODA G=-2.2440e-02 LEAK=-1.5293e-02 BU=+1.6798e-02 SE=-7.5192e-03 FF=+0.0000e+00 MASK=-1.6431e-02
+    kit   G=-1.6585e-02 LEAK=-1.5417e-02 BU=+1.6811e-02 SE=-1.8794e-03 FF=+0.0000e+00 MASK=-1.6099e-02
+n 5 seed 4 list [0] kit pick 0 at t 12.699219, J 0, J* 5: recorded rows: signs agree
+    LSODA G=+2.1389e-01 LEAK=-3.2854e-02 BU=+1.9179e-02 SE=+2.4814e-01 FF=+0.0000e+00 MASK=-2.0326e-02
+    kit   G=+2.1269e-01 LEAK=-3.2760e-02 BU=+1.9199e-02 SE=+2.4646e-01 FF=+0.0000e+00 MASK=-2.0208e-02
+n 5 seed 4 list [0] kit pick 0 at t 12.699219, J 0, J* 5: every step (supplement): signs agree
+    LSODA G=+2.1389e-01 LEAK=-3.2840e-02 BU=+1.9180e-02 SE=+2.4785e-01 FF=+0.0000e+00 MASK=-2.0301e-02
+    kit   G=+2.1269e-01 LEAK=-3.2760e-02 BU=+1.9199e-02 SE=+2.4646e-01 FF=+0.0000e+00 MASK=-2.0208e-02
+n 8 seed 4 list [0] kit pick 8 at t 10.371094, J 0, J* 8: recorded rows: signs agree
+    LSODA G=-7.9181e-02 LEAK=-9.9564e-03 BU=+1.5977e-02 SE=-7.7503e-02 FF=+0.0000e+00 MASK=-9.1203e-03
+    kit   G=-7.2713e-02 LEAK=-1.0137e-02 BU=+1.5987e-02 SE=-6.9695e-02 FF=+0.0000e+00 MASK=-8.8681e-03
+n 8 seed 4 list [0] kit pick 8 at t 10.371094, J 0, J* 8: every step (supplement): signs agree
+    LSODA G=-7.9181e-02 LEAK=-9.9826e-03 BU=+1.5976e-02 SE=-7.6111e-02 FF=+0.0000e+00 MASK=-9.0702e-03
+    kit   G=-7.2713e-02 LEAK=-1.0137e-02 BU=+1.5987e-02 SE=-6.9695e-02 FF=+0.0000e+00 MASK=-8.8681e-03
+n 5 seed 4 list [0] kit pick 0 at t 12.699219, J 0, J* 5: recorded rows: signs agree
+    LSODA G=+2.1389e-01 LEAK=-3.2854e-02 BU=+1.9179e-02 SE=+2.4814e-01 FF=+0.0000e+00 MASK=-2.0326e-02
+    kit   G=+2.1269e-01 LEAK=-3.2760e-02 BU=+1.9199e-02 SE=+2.4646e-01 FF=+0.0000e+00 MASK=-2.0208e-02
+n 5 seed 4 list [0] kit pick 0 at t 12.699219, J 0, J* 5: every step (supplement): signs agree
+    LSODA G=+2.1389e-01 LEAK=-3.2840e-02 BU=+1.9180e-02 SE=+2.4785e-01 FF=+0.0000e+00 MASK=-2.0301e-02
+    kit   G=+2.1269e-01 LEAK=-3.2760e-02 BU=+1.9199e-02 SE=+2.4646e-01 FF=+0.0000e+00 MASK=-2.0208e-02
+n 9 seed 4 list [0] kit pick 9 at t 10.039062, J 0, J* 9: recorded rows: signs agree
+    LSODA G=-8.8980e-02 LEAK=-8.2973e-03 BU=+1.5498e-02 SE=-9.1390e-02 FF=+0.0000e+00 MASK=-6.1004e-03
+    kit   G=-8.2496e-02 LEAK=-8.4756e-03 BU=+1.5507e-02 SE=-8.3588e-02 FF=+0.0000e+00 MASK=-5.9392e-03
+n 9 seed 4 list [0] kit pick 9 at t 10.039062, J 0, J* 9: every step (supplement): signs agree
+    LSODA G=-8.8980e-02 LEAK=-8.3212e-03 BU=+1.5498e-02 SE=-9.0092e-02 FF=+0.0000e+00 MASK=-6.0704e-03
+    kit   G=-8.2496e-02 LEAK=-8.4756e-03 BU=+1.5507e-02 SE=-8.3588e-02 FF=+0.0000e+00 MASK=-5.9392e-03
+n 5 seed 4 list [0] kit pick 0 at t 12.699219, J 0, J* 5: recorded rows: signs agree
+    LSODA G=+2.1389e-01 LEAK=-3.2854e-02 BU=+1.9179e-02 SE=+2.4814e-01 FF=+0.0000e+00 MASK=-2.0326e-02
+    kit   G=+2.1269e-01 LEAK=-3.2760e-02 BU=+1.9199e-02 SE=+2.4646e-01 FF=+0.0000e+00 MASK=-2.0208e-02
+n 5 seed 4 list [0] kit pick 0 at t 12.699219, J 0, J* 5: every step (supplement): signs agree
+    LSODA G=+2.1389e-01 LEAK=-3.2840e-02 BU=+1.9180e-02 SE=+2.4785e-01 FF=+0.0000e+00 MASK=-2.0301e-02
+    kit   G=+2.1269e-01 LEAK=-3.2760e-02 BU=+1.9199e-02 SE=+2.4646e-01 FF=+0.0000e+00 MASK=-2.0208e-02
+
+total: 18 trials checked on the recorded rows, 0 with a sign disagreement
