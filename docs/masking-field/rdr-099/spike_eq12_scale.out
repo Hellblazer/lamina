@@ -1,0 +1,52 @@
+== input 0.01
+seq (0,): winner 0 set (0,) exact-set True t_cross 11.891 c_win 0.738 f(c) 0.492
+   x at end [0.00583 0.      0.      0.      0.     ] sum 0.00583
+   winner W [1.]  max per-step |dW| 0.000e+00  half-ulp32(min W) 5.960e-08  ratio 0.000
+   top gate integrals: [(0, (0,), '1.31e-05'), (5, (0, 1), '3.48e-09'), (7, (0, 2), '3.48e-09')]
+   trial total |dW| max 0.000e+00  fraction of way to fixed point per trial 1.312e-05  -> trials to 99% (own trials only) 3.510e+05
+seq (0, 1): winner 5 set (0, 1) exact-set True t_cross 9.941 c_win 0.737 f(c) 0.491
+   x at end [0.00674 0.00582 0.      0.      0.     ] sum 0.01256
+   winner W [0.5678 0.4322]  max per-step |dW| 7.493e-10  half-ulp32(min W) 1.490e-08  ratio 0.050
+   top gate integrals: [(5, (0, 1), '2.96e-05'), (6, (0, 1), '1.59e-08'), (25, (0, 1, 2), '6.47e-09')]
+   trial total |dW| max 9.191e-07  fraction of way to fixed point per trial 2.955e-05  -> trials to 99% (own trials only) 1.558e+05
+seq (2, 0, 1): winner 28 set (0, 1, 2) exact-set True t_cross 9.215 c_win 0.734 f(c) 0.489
+   x at end [0.0067  0.0058  0.00783 0.      0.     ] sum 0.02034
+   winner W [0.3214 0.2557 0.423 ]  max per-step |dW| 1.468e-09  half-ulp32(min W) 1.490e-08  ratio 0.099
+   top gate integrals: [(28, (0, 1, 2), '4.83e-05'), (30, (0, 1, 2), '2.12e-08'), (26, (0, 1, 2), '1.14e-08')]
+   trial total |dW| max 1.826e-06  fraction of way to fixed point per trial 4.833e-05  -> trials to 99% (own trials only) 9.529e+04
+seq (0, 1, 2, 3): winner 91 set (0, 1, 2, 3) exact-set True t_cross 9.875 c_win 0.731 f(c) 0.488
+   x at end [0.00906 0.00775 0.00665 0.00579 0.     ] sum 0.02925
+   winner W [0.3091 0.2718 0.2147 0.2044]  max per-step |dW| 7.040e-10  half-ulp32(min W) 7.451e-09  ratio 0.094
+   top gate integrals: [(91, (0, 1, 2, 3), '6.98e-05'), (92, (0, 1, 2, 3), '5.41e-08'), (85, (0, 1, 2, 3), '1.44e-08')]
+   trial total |dW| max 8.820e-07  fraction of way to fixed point per trial 6.979e-05  -> trials to 99% (own trials only) 6.598e+04
+seq (3, 1, 4, 2): winner 185 set (1, 2, 3, 4) exact-set True t_cross 9.875 c_win 0.731 f(c) 0.488
+   x at end [0.      0.00775 0.00579 0.00906 0.00665] sum 0.02925
+   winner W [0.2718 0.2044 0.3091 0.2147]  max per-step |dW| 7.040e-10  half-ulp32(min W) 7.451e-09  ratio 0.094
+   top gate integrals: [(185, (1, 2, 3, 4), '6.98e-05'), (183, (1, 2, 3, 4), '5.41e-08'), (191, (1, 2, 3, 4), '1.44e-08')]
+   trial total |dW| max 8.820e-07  fraction of way to fixed point per trial 6.979e-05  -> trials to 99% (own trials only) 6.598e+04
+== input 0.1
+seq (0,): winner 0 set (0,) exact-set True t_cross 3.230 c_win 0.740 f(c) 0.493
+   x at end [0.05758 0.      0.      0.      0.     ] sum 0.05758
+   winner W [1.]  max per-step |dW| 0.000e+00  half-ulp32(min W) 5.960e-08  ratio 0.000
+   top gate integrals: [(0, (0,), '1.30e-04'), (5, (0, 1), '1.22e-07'), (7, (0, 2), '1.22e-07')]
+   trial total |dW| max 0.000e+00  fraction of way to fixed point per trial 1.299e-04  -> trials to 99% (own trials only) 3.544e+04
+seq (0, 1): winner 5 set (0, 1) exact-set True t_cross 3.355 c_win 0.738 f(c) 0.492
+   x at end [0.0635 0.0564 0.     0.     0.    ] sum 0.11990
+   winner W [0.5678 0.4322]  max per-step |dW| 8.785e-09  half-ulp32(min W) 1.490e-08  ratio 0.590
+   top gate integrals: [(5, (0, 1), '2.83e-04'), (31, (0, 1, 3), '2.09e-07'), (25, (0, 1, 2), '2.09e-07')]
+   trial total |dW| max 1.076e-05  fraction of way to fixed point per trial 2.826e-04  -> trials to 99% (own trials only) 1.630e+04
+seq (2, 0, 1): winner 28 set (0, 1, 2) exact-set True t_cross 3.848 c_win 0.735 f(c) 0.490
+   x at end [0.06008 0.0552  0.06836 0.      0.     ] sum 0.18365
+   winner W [0.3214 0.2557 0.423 ]  max per-step |dW| 1.782e-08  half-ulp32(min W) 1.490e-08  ratio 1.196
+   top gate integrals: [(28, (0, 1, 2), '4.37e-04'), (8, (0, 2), '9.61e-07'), (30, (0, 1, 2), '3.39e-07')]
+   trial total |dW| max 2.211e-05  fraction of way to fixed point per trial 4.368e-04  -> trials to 99% (own trials only) 1.054e+04
+seq (0, 1, 2, 3): winner 25 set (0, 1, 2) exact-set False t_cross 3.848 c_win -4.090 f(c) 0.000
+   x at end [0.07119 0.06257 0.05686 0.05407 0.     ] sum 0.24469
+   winner W [0.423  0.3214 0.2557]  max per-step |dW| 3.858e-08  half-ulp32(min W) 1.490e-08  ratio 2.589
+   top gate integrals: [(25, (0, 1, 2), '1.26e-04'), (5, (0, 1), '9.61e-07'), (26, (0, 1, 2), '3.39e-07')]
+   trial total |dW| max 1.069e-05  fraction of way to fixed point per trial 1.264e-04  -> trials to 99% (own trials only) 3.644e+04
+seq (3, 1, 4, 2): winner 75 set (1, 3, 4) exact-set False t_cross 3.848 c_win -4.090 f(c) 0.000
+   x at end [0.      0.06257 0.05407 0.07119 0.05686] sum 0.24469
+   winner W [0.3214 0.423  0.2557]  max per-step |dW| 3.858e-08  half-ulp32(min W) 1.490e-08  ratio 2.589
+   top gate integrals: [(75, (1, 3, 4), '1.26e-04'), (16, (1, 3), '9.61e-07'), (77, (1, 3, 4), '3.39e-07')]
+   trial total |dW| max 1.069e-05  fraction of way to fixed point per trial 1.264e-04  -> trials to 99% (own trials only) 3.644e+04
