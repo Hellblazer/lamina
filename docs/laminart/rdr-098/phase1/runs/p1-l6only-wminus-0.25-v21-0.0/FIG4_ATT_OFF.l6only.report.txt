@@ -1,0 +1,10 @@
+RDR-098 Phase 1 step 4: layer-6-only diagnostic (G&R 2000 Fig 4b), FIG4_ATT_OFF from rest, V1 bottom-up term c removed from eq 18 and kept in eq 15
+setting p1-l6only-wminus-0.25-v21-0.0: W- scale 0.25, V21 0.0 (V2 feedback into V1 off)
+support class: OUTSIDE
+run: CONVERGED at t 684.7, dt 0.10000000149011612, halvings 0
+V1 layer 4 y at cells 47 to 51: largest 0.0 (row 0, plane vertical, cell 49), largest |y| 1.237963332342471E-6
+V1 layer 4 y over the line cells 6 to 43: largest |y| 0.08775211667741671
+V1 layer 2/3 z at cells 47 to 51: largest 0.0 (row 0, plane vertical, cell 47)
+V1 layer 2/3 z over the line cells 6 to 43: largest 0.11631092529876419
+reference: G&R 2000 reports layer 4 'only slightly above zero' (a simulation, no numeric bar); the layer 2/3 bar 0.2 is R&G 2001's output threshold
+report only; the per-cell table is FIG4_ATT_OFF.l6only.table.tsv

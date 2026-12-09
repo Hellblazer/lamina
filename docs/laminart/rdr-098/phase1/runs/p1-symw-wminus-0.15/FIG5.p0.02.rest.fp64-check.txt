@@ -1,0 +1,17 @@
+# rdr098 check v1
+setting=p1-symw-wminus-0.15
+stim=FIG5
+start=rest
+peak=0.02
+reading=UNSTABLE
+reason=d2 grew 10 times
+time=3000.0
+dt=0.10000000149011612
+d1Start=1.0E-6
+d1End=9.170442183403793E-14
+d2Start=1.0E-6
+d2End=1.5161151911469162E-5
+rStart=9.990512931908405E-8
+rEnd=7.88639986648576E-15
+dropped1=0.19362745098039216
+dropped2=0.3867102396514161

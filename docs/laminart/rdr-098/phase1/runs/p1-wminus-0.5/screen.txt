@@ -1,0 +1,13 @@
+RDR-098 Phase 1 screen: p1-wminus-0.5 (W- scale 0.5)
+support class: OUTSIDE
+params Params[tPlusV2Scale=0.625, v21=1.0, v12Y=5.0, lambda=1.5, kernelSeed=0] options Options[hV2Scale=1.0, reflect=false, symmetrisedW=false, wMinusScale=0.5]
+stages made: A; routed to NONE
+Stage A check FIG4/rest: STABLE, verdict STABLE, dt 0.10000000149011612, time 3000.0
+Stage A check FIG5/rest: STABLE, verdict STABLE, dt 0.10000000149011612, time 3000.0
+S1 at the rest tier (stable end states): NO
+S2 at the rest tier (stable end states): NO
+R1 at the rest tier (stable end states): NO
+R2 at the rest tier (stable end states): NO
+Stage B gate: NO
+admitted (3000 units): NO
+Q4 candidate (S1 and S2 met at rest, not admitted): NO

@@ -1,0 +1,124 @@
+RDR-098 Phase 1 step 2: (c) (a) with symmetrised W
+setting p1-c-v1tplus-1.25-symw: params=Params[tPlusV2Scale=1.0, v21=1.0, v12Y=5.0, lambda=1.5, kernelSeed=0] options=Options[hV2Scale=1.0, reflect=false, symmetrisedW=true, tPlusV1Scale=1.25, hV1Scale=1.0] colPad=0
+support class: OUTSIDE
+Runs (Figs 4 and 5, attention on at peak 0.02 and attention off at peak 0, from rest and probe starts 1 to 3; 16 declared):
+  stimulus       start   outcome                 t  restarts  stability check (3000 units)
+  FIG4           rest    CONVERGED          4609.5         0  STABLE
+  FIG4           start1  not run yet
+  FIG4           start2  not run yet
+  FIG4           start3  not run yet
+  FIG5           rest    CONVERGED          3175.3         0  UNSTABLE
+  FIG5           start1  not run yet
+  FIG5           start2  not run yet
+  FIG5           start3  not run yet
+  FIG4_ATT_OFF   rest    not run yet
+  FIG4_ATT_OFF   start1  not run yet
+  FIG4_ATT_OFF   start2  not run yet
+  FIG4_ATT_OFF   start3  not run yet
+  FIG5_ATT_OFF   rest    not run yet
+  FIG5_ATT_OFF   start1  not run yet
+  FIG5_ATT_OFF   start2  not run yet
+  FIG5_ATT_OFF   start3  not run yet
+2 of 16 runs on disk.
+
+Measures, attention on (peak 0.02); an * marks a start that does not count toward the robust tier (RDR-097, Start rule); a start that did not converge counts as not meeting; guard (G1 to G3): not run here
+
+Layer rdr097: RDR-097's reading as it is: S1 and S2 are the mean of the rectified two-row readout over cells 47 to 51, met below 0.02
+      rest    robust 
+S1    YES     UNKNOWN
+  S1@FIG4: rest 0.008693 YES; start1 - UNKNOWN; start2 - UNKNOWN; start3 - UNKNOWN; rest tier YES, robust tier UNKNOWN
+  S1@FIG5: rest 0.009357 YES; start1 - UNKNOWN; start2* - UNKNOWN; start3* - UNKNOWN; rest tier YES, robust tier UNKNOWN
+S2    NO      NO     
+  S2@FIG4: rest 0.037158 NO; start1 - UNKNOWN; start2 - UNKNOWN; start3 - UNKNOWN; rest tier NO, robust tier NO
+  S2@FIG5: rest 0.036410 NO; start1 - UNKNOWN; start2* - UNKNOWN; start3* - UNKNOWN; rest tier NO, robust tier NO
+R1    YES     UNKNOWN
+  R1@FIG4: rest 0.000000 YES; start1 - UNKNOWN; start2 - UNKNOWN; start3 - UNKNOWN; rest tier YES, robust tier UNKNOWN
+  R1@FIG5: rest 0.000000 YES; start1 - UNKNOWN; start2* - UNKNOWN; start3* - UNKNOWN; rest tier YES, robust tier UNKNOWN
+R2    YES     UNKNOWN
+  R2@FIG4: rest 0.000000 YES; start1 - UNKNOWN; start2 - UNKNOWN; start3 - UNKNOWN; rest tier YES, robust tier UNKNOWN
+  R2@FIG5: rest 0.000000 YES; start1 - UNKNOWN; start2* - UNKNOWN; start3* - UNKNOWN; rest tier YES, robust tier UNKNOWN
+G4A   NO      NO     
+  G4A@FIG4: rest -0.003023 NO; start1 - UNKNOWN; start2 - UNKNOWN; start3 - UNKNOWN; rest tier NO, robust tier NO
+G5A   NO      NO     
+  G5A@FIG5: rest 0.064221 NO; start1 - UNKNOWN; start2* - UNKNOWN; start3* - UNKNOWN; rest tier NO, robust tier NO
+G5B   NO      NO     
+  G5B@FIG5: rest -0.003727 NO; start1 - UNKNOWN; start2* - UNKNOWN; start3* - UNKNOWN; rest tier NO, robust tier NO
+modulation condition on G4(a), G5(a), G5(b): UNKNOWN
+
+Layer spread: S1 and S2 read as the peak z (largest layer 2/3 z at cells 47 to 51 over every row and both planes), met at or below 0.2; the value shown for S1 and S2 is that z, every other measure as in rdr097
+      rest    robust 
+S1    YES     UNKNOWN
+  S1@FIG4: rest 0.030303 YES; start1 - UNKNOWN; start2 - UNKNOWN; start3 - UNKNOWN; rest tier YES, robust tier UNKNOWN
+  S1@FIG5: rest 0.033302 YES; start1 - UNKNOWN; start2* - UNKNOWN; start3* - UNKNOWN; rest tier YES, robust tier UNKNOWN
+S2    YES     UNKNOWN
+  S2@FIG4: rest 0.076488 YES; start1 - UNKNOWN; start2 - UNKNOWN; start3 - UNKNOWN; rest tier YES, robust tier UNKNOWN
+  S2@FIG5: rest 0.071739 YES; start1 - UNKNOWN; start2* - UNKNOWN; start3* - UNKNOWN; rest tier YES, robust tier UNKNOWN
+R1    YES     UNKNOWN
+  R1@FIG4: rest 0.000000 YES; start1 - UNKNOWN; start2 - UNKNOWN; start3 - UNKNOWN; rest tier YES, robust tier UNKNOWN
+  R1@FIG5: rest 0.000000 YES; start1 - UNKNOWN; start2* - UNKNOWN; start3* - UNKNOWN; rest tier YES, robust tier UNKNOWN
+R2    YES     UNKNOWN
+  R2@FIG4: rest 0.000000 YES; start1 - UNKNOWN; start2 - UNKNOWN; start3 - UNKNOWN; rest tier YES, robust tier UNKNOWN
+  R2@FIG5: rest 0.000000 YES; start1 - UNKNOWN; start2* - UNKNOWN; start3* - UNKNOWN; rest tier YES, robust tier UNKNOWN
+G4A   NO      NO     
+  G4A@FIG4: rest -0.003023 NO; start1 - UNKNOWN; start2 - UNKNOWN; start3 - UNKNOWN; rest tier NO, robust tier NO
+G5A   NO      NO     
+  G5A@FIG5: rest 0.064221 NO; start1 - UNKNOWN; start2* - UNKNOWN; start3* - UNKNOWN; rest tier NO, robust tier NO
+G5B   NO      NO     
+  G5B@FIG5: rest -0.003727 NO; start1 - UNKNOWN; start2* - UNKNOWN; start3* - UNKNOWN; rest tier NO, robust tier NO
+modulation condition on G4(a), G5(a), G5(b): UNKNOWN
+
+Layer stable: a start counts as met only when spread reads it met and every end state it reads has verdict stable (3000 units); G4(a), G5(a) and G5(b) also need the blank run's modulation check
+      rest    robust 
+S1    NO      NO     
+  S1@FIG4: rest 0.030303 YES; start1 - UNKNOWN; start2 - UNKNOWN; start3 - UNKNOWN; rest tier YES, robust tier UNKNOWN
+  S1@FIG5: rest 0.033302 NO; start1 - UNKNOWN; start2* - UNKNOWN; start3* - UNKNOWN; rest tier NO, robust tier NO
+S2    NO      NO     
+  S2@FIG4: rest 0.076488 YES; start1 - UNKNOWN; start2 - UNKNOWN; start3 - UNKNOWN; rest tier YES, robust tier UNKNOWN
+  S2@FIG5: rest 0.071739 NO; start1 - UNKNOWN; start2* - UNKNOWN; start3* - UNKNOWN; rest tier NO, robust tier NO
+R1    NO      NO     
+  R1@FIG4: rest 0.000000 YES; start1 - UNKNOWN; start2 - UNKNOWN; start3 - UNKNOWN; rest tier YES, robust tier UNKNOWN
+  R1@FIG5: rest 0.000000 NO; start1 - UNKNOWN; start2* - UNKNOWN; start3* - UNKNOWN; rest tier NO, robust tier NO
+R2    NO      NO     
+  R2@FIG4: rest 0.000000 YES; start1 - UNKNOWN; start2 - UNKNOWN; start3 - UNKNOWN; rest tier YES, robust tier UNKNOWN
+  R2@FIG5: rest 0.000000 NO; start1 - UNKNOWN; start2* - UNKNOWN; start3* - UNKNOWN; rest tier NO, robust tier NO
+G4A   NO      NO     
+  G4A@FIG4: rest -0.003023 NO; start1 - UNKNOWN; start2 - UNKNOWN; start3 - UNKNOWN; rest tier NO, robust tier NO
+G5A   NO      NO     
+  G5A@FIG5: rest 0.064221 NO; start1 - UNKNOWN; start2* - UNKNOWN; start3* - UNKNOWN; rest tier NO, robust tier NO
+G5B   NO      NO     
+  G5B@FIG5: rest -0.003727 NO; start1 - UNKNOWN; start2* - UNKNOWN; start3* - UNKNOWN; rest tier NO, robust tier NO
+modulation condition on G4(a), G5(a), G5(b): UNKNOWN
+
+Layer confirmed: not applied at Phase 1 (no 10000-unit lookup); it is the stable layer.
+
+Note: the modulation check reads the blank stimulus from rest at the peak, which Phase 1 does not run, so a tier of G4(a), G5(a) or G5(b) whose starts all meet reads UNKNOWN, not YES, in every layer; their per-start values above are the reading.
+
+S1 and S2 peaks: the largest layer 2/3 z at cells 47 to 51 over every row and both planes of each converged end state (met at or below 0.2)
+  FIG4  rest    V1 0.030303 at row 6, horizontal plane, cell 47; V2 0.076488 at row 5, horizontal plane, cell 47
+  FIG4  start1  not run yet
+  FIG4  start2  not run yet
+  FIG4  start3  not run yet
+  FIG5  rest    V1 0.033302 at row 5, horizontal plane, cell 47; V2 0.071739 at row 6, horizontal plane, cell 47
+  FIG5  start1  not run yet
+  FIG5  start2  not run yet
+  FIG5  start3  not run yet
+
+Stage A check readings:
+  Stage A check FIG4/rest: STABLE, verdict STABLE, dt 0.10000000149011612, time 3000.0; d1 1.000e-06 to 2.141e-13, d2 1.000e-06 to 3.465e-08, r 9.994e-08 to 1.110e-13, dropped 0.2282 / 0.4578
+  Stage A check FIG5/rest: UNSTABLE, verdict UNSTABLE, dt 0.10000000149011612, time 3000.0; d1 1.000e-06 to 6.274e-09, d2 1.000e-06 to 1.423e-01, r 9.997e-08 to 6.364e-09, dropped 0.1944 / 0.3875
+Stage B gate (S1, S2, R1 and R2 met at the rest tier on both figures, both Stage A end states stable): NO
+admitted (3000 units): NO
+Q4 candidate (S1 and S2 met at the rest tier, not admitted): NO
+routed to: NONE
+
+N: V1 layer 2/3 z at readout cells 44 to 46, signed, mean of grid rows 5 and 6, on the rest end state at peak 0.02
+  FIG4 rest (CONVERGED at t 4609.5)
+    cell  horizontal-plane z   vertical-plane z
+      44  0.06641284682733574 0.018743942130706872
+      45  0.05659064384849244 -0.0122356407246174
+      46  0.0445151589214563  -0.00928505008661069
+  FIG5 rest (CONVERGED at t 3175.3)
+    cell  horizontal-plane z   vertical-plane z
+      44  0.07221955189853997 -0.016360610755048327
+      45  0.06251112441323312 -0.013756598328838847
+      46  0.05116679398673356 -0.010885576773595237

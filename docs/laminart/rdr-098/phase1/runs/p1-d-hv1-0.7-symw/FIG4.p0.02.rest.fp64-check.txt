@@ -1,0 +1,17 @@
+# rdr098 check v1
+setting=p1-d-hv1-0.7-symw
+stim=FIG4
+start=rest
+peak=0.02
+reading=STABLE
+reason=
+time=3000.0
+dt=0.10000000149011612
+d1Start=1.0E-6
+d1End=1.426636586643326E-14
+d2Start=1.0E-6
+d2End=2.862043935181191E-12
+rStart=9.992881934463294E-8
+rEnd=1.78537740147533E-15
+dropped1=0.22766884531590414
+dropped2=0.45697167755991286

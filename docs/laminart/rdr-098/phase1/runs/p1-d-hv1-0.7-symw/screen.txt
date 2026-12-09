@@ -1,0 +1,13 @@
+RDR-098 Phase 1 screen: p1-d-hv1-0.7-symw ((d) (b) with symmetrised W)
+support class: OUTSIDE
+params Params[tPlusV2Scale=1.0, v21=1.0, v12Y=5.0, lambda=1.5, kernelSeed=0] options Options[hV2Scale=1.0, reflect=false, symmetrisedW=true, tPlusV1Scale=1.0, hV1Scale=0.7]
+stages made: A, R; routed to STAGE_R
+Stage A check FIG4/rest: STABLE, verdict STABLE, dt 0.10000000149011612, time 3000.0
+Stage A check FIG5/rest: STABLE, verdict STABLE, dt 0.10000000149011612, time 3000.0
+S1 at the rest tier (stable end states): YES
+S2 at the rest tier (stable end states): YES
+R1 at the rest tier (stable end states): NO
+R2 at the rest tier (stable end states): NO
+Stage B gate: NO
+admitted (3000 units): NO
+Q4 candidate (S1 and S2 met at rest, not admitted): YES

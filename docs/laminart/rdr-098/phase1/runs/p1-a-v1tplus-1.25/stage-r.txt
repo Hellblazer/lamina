@@ -1,0 +1,22 @@
+RDR-098 Phase 1 Stage R: p1-a-v1tplus-1.25 ((a) V2 T+ 1.0, V1 T+ 1.25)
+support class: OUTSIDE
+FIG4 starts 1 to 3 and FIG5 start 1, each end state checked for stability (3000 units); a run that did not converge or a verdict other than stable reads as not met.
+S1: rest tier YES, robust tier NO
+  FIG4 rest: YES, largest layer 2/3 z at cells 47 to 51 0.029748609710215052
+  FIG4 start1: NO, largest layer 2/3 z at cells 47 to 51 0.3563423524804924
+  FIG4 start2: NO, largest layer 2/3 z at cells 47 to 51 0.3568091284647768
+  FIG4 start3: NO, largest layer 2/3 z at cells 47 to 51 0.3567084034204303
+  FIG5 rest: YES, largest layer 2/3 z at cells 47 to 51 0.03248352346571974
+  FIG5 start1: NO, largest layer 2/3 z at cells 47 to 51 0.3558295209029718
+  FIG5 start2: UNKNOWN, largest layer 2/3 z at cells 47 to 51 NaN
+  FIG5 start3: UNKNOWN, largest layer 2/3 z at cells 47 to 51 NaN
+S2: rest tier YES, robust tier NO
+  FIG4 rest: YES, largest layer 2/3 z at cells 47 to 51 0.07736594918412991
+  FIG4 start1: NO, largest layer 2/3 z at cells 47 to 51 0.43408232599704905
+  FIG4 start2: NO, largest layer 2/3 z at cells 47 to 51 0.43433446240758256
+  FIG4 start3: NO, largest layer 2/3 z at cells 47 to 51 0.4340653305610764
+  FIG5 rest: YES, largest layer 2/3 z at cells 47 to 51 0.0759045770304119
+  FIG5 start1: NO, largest layer 2/3 z at cells 47 to 51 0.43469548197584557
+  FIG5 start2: UNKNOWN, largest layer 2/3 z at cells 47 to 51 NaN
+  FIG5 start3: UNKNOWN, largest layer 2/3 z at cells 47 to 51 NaN
+Report only: no outcome rule reads Stage R (Q1 to Q5 and admission are read from the rest tier and the robust tier of the scorer, which this record does not enter).
