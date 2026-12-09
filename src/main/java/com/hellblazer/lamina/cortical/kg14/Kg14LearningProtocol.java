@@ -102,6 +102,7 @@ public final class Kg14LearningProtocol {
 
         private final Kg14Description description;
         private final double dt;
+        private final float alpha;
         private final Kg14Circuit circuit;
         private final InstarLaw law;
         private final int items;
@@ -119,17 +120,30 @@ public final class Kg14LearningProtocol {
          * @param dt        2^-k, k at least 2 (KG14's step is 2^-8)
          */
         public Learner(Kg14Description d, Precision precision, double dt) {
-            this(d, precision, dt, Kg14Protocol.steps(dt)); // refuses a non-dyadic dt
+            this(d, precision, dt, Kg14Params.LEARNING_RATE);
+        }
+
+        /**
+         * @param alpha eq 12's rate: the printed {@link Kg14Params#LEARNING_RATE} unless a study departs from it (an
+         *              engineering departure, RDR-100, lamina-fs7.22)
+         */
+        public Learner(Kg14Description d, Precision precision, double dt, float alpha) {
+            this(d, precision, dt, Kg14Protocol.steps(dt), alpha); // refuses a non-dyadic dt
         }
 
         /** Test seam: a horizon shorter than T_END, to put a crossing near it. */
         Learner(Kg14Description d, Precision precision, double dt, int horizon) {
+            this(d, precision, dt, horizon, Kg14Params.LEARNING_RATE);
+        }
+
+        private Learner(Kg14Description d, Precision precision, double dt, int horizon, float alpha) {
             java.util.Objects.requireNonNull(precision, "precision");
+            this.alpha = alpha;
             this.horizon = horizon;
             this.post = Math.toIntExact(Math.round(POST_CROSSING / dt)); // OR-2: 5 / dt is exact for dyadic dt
             this.description = d;
             this.dt = dt;
-            this.circuit = new Kg14Circuit(d, 1, precision);
+            this.circuit = new Kg14Circuit(d, 1, precision, alpha);
             this.law = circuit.law();
             this.items = d.items();
             this.chunks = d.chunkCount();
@@ -144,6 +158,8 @@ public final class Kg14LearningProtocol {
         public Kg14Description description() { return description; }
 
         public double dt() { return dt; }
+
+        public float alpha() { return alpha; }
 
         public int taps() { return taps; }
 
@@ -219,7 +235,7 @@ public final class Kg14LearningProtocol {
             for (int i = 0; i < items; i++) {
                 sum += x[i];
             }
-            double k = (double) Kg14Params.LEARNING_RATE * sum * dt;
+            double k = (double) alpha * sum * dt;
             double half = (double) Kg14Params.F0 * Kg14Params.F0; // eq 9 p. 011: f(c) = c^2 / (c^2 + .75^2)
             for (int j = 0; j < chunks; j++) {
                 double cj = c[j];
@@ -286,10 +302,16 @@ public final class Kg14LearningProtocol {
      */
     public static void run(Kg14Description d, Map<String, String> meta, Precision precision, double dt, int passes,
                            int checkpointEvery, Path dir) throws IOException {
+        run(d, meta, precision, dt, passes, checkpointEvery, dir, Kg14Params.LEARNING_RATE);
+    }
+
+    /** {@link #run} at the rate {@code alpha} (an engineering departure from the printed rate when it differs; the manifest records it). */
+    public static void run(Kg14Description d, Map<String, String> meta, Precision precision, double dt, int passes,
+                           int checkpointEvery, Path dir, float alpha) throws IOException {
         if (passes < 1 || checkpointEvery < 1) {
             throw new IllegalArgumentException("passes " + passes + ", checkpoint every " + checkpointEvery);
         }
-        Learner learner = new Learner(d, precision, dt);
+        Learner learner = new Learner(d, precision, dt, alpha);
         int chunks = d.chunkCount();
         List<LearningRecords.Entry> entries = new ArrayList<>();
         entries.add(new LearningRecords.Entry(LearningRecords.KIND_KG14_CHECKPOINT, 0, checkpointFile(0)));
@@ -309,7 +331,7 @@ public final class Kg14LearningProtocol {
         header.put("passes", Integer.toString(passes));
         header.put("checkpointEvery", Integer.toString(checkpointEvery));
         header.put("postCrossing", Double.toString(POST_CROSSING));
-        header.put("learningRate", Float.toString(Kg14Params.LEARNING_RATE));
+        header.put("learningRate", Float.toString(alpha));
         header.put("gains", d.params().toString());
         LearningRecords.declare(dir, header, entries);
 

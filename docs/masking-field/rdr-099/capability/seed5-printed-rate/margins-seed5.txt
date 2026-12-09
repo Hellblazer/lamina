@@ -1,0 +1,4 @@
+seed 5 before (W(0)): exact 205 of 205; margin at trial end (amendment 1): median 7.069001, min 1.883767 (own chunk: median 7.069001, min 1.883767); at the crossing (old rule): median 0.207125, min 0.207118
+seed 5 after 220 passes: exact 205 of 205; margin at trial end (amendment 1): median 7.070034, min 1.883825 (own chunk: median 7.070034, min 1.883825); at the crossing (old rule): median 0.213181, min 0.213168
+seed 5 after 440 passes: exact 205 of 205; margin at trial end (amendment 1): median 7.069806, min 1.883871 (own chunk: median 7.069806, min 1.883871); at the crossing (old rule): median 0.212942, min 0.212931
+seed 5 margin better under amendment 1 (median up, min not down): true; under the old rule: true

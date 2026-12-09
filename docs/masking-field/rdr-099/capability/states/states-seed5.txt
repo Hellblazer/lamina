@@ -1,0 +1,18 @@
+seed 5, analytic learned states W_j = T_j + (W_j(0) - T_j) d, intervals 95%; sampling plan in Kg14CapabilityStates
+W(0)                       exact 205/205 | margin(end) median 7.0690 [7.0690, 7.0690] min 1.8838 | margin(crossing) median 0.207125 min 0.207118 | order 1.0000 [0.9924, 1.0000] (500/500; all pairs 3080/3080) | noise 10% 1.0000 [0.9936, 1.0000] (600/600) | noise 20% 0.9717 [0.9551, 0.9822] (583/600) | noise 30% 0.8300 [0.7979, 0.8579] (498/600)
+d = 0.50                   exact 205/205 | margin(end) median 7.0679 [7.0679, 7.0679] min 1.8837 | margin(crossing) median 0.222118 min 0.217664 | order 1.0000 [0.9924, 1.0000] (500/500; all pairs 3080/3080) | noise 10% 1.0000 [0.9936, 1.0000] (600/600) | noise 20% 0.9717 [0.9551, 0.9822] (583/600) | noise 30% 0.8300 [0.7979, 0.8579] (498/600)
+d = 0.20                   exact 205/205 | margin(end) median 7.0671 [7.0671, 7.0671] min 1.8830 | margin(crossing) median 0.224943 min 0.216378 | order 1.0000 [0.9924, 1.0000] (500/500; all pairs 3080/3080) | noise 10% 1.0000 [0.9936, 1.0000] (600/600) | noise 20% 0.9683 [0.9511, 0.9796] (581/600) | noise 30% 0.8283 [0.7961, 0.8564] (497/600)
+d = 0.10                   exact 205/205 | margin(end) median 7.0676 [7.0676, 7.0676] min 1.8831 | margin(crossing) median 0.229099 min 0.215179 | order 1.0000 [0.9924, 1.0000] (500/500; all pairs 3080/3080) | noise 10% 1.0000 [0.9936, 1.0000] (600/600) | noise 20% 0.9683 [0.9511, 0.9796] (581/600) | noise 30% 0.8283 [0.7961, 0.8564] (497/600)
+d = 0.03                   exact 205/205 | margin(end) median 7.0673 [7.0673, 7.0673] min 1.8829 | margin(crossing) median 0.228850 min 0.215358 | order 1.0000 [0.9924, 1.0000] (500/500; all pairs 3080/3080) | noise 10% 1.0000 [0.9936, 1.0000] (600/600) | noise 20% 0.9683 [0.9511, 0.9796] (581/600) | noise 30% 0.8267 [0.7943, 0.8549] (496/600)
+d = 0.01                   exact 205/205 | margin(end) median 7.0675 [7.0675, 7.0675] min 1.8831 | margin(crossing) median 0.230331 min 0.215642 | order 1.0000 [0.9924, 1.0000] (500/500; all pairs 3080/3080) | noise 10% 1.0000 [0.9936, 1.0000] (600/600) | noise 20% 0.9683 [0.9511, 0.9796] (581/600) | noise 30% 0.8267 [0.7943, 0.8549] (496/600)
+
+d = 0.50                   vs W(0): exact same, margin(end) median worse (min down), order indistinguishable, noise 10% indistinguishable, noise 20% indistinguishable, noise 30% indistinguishable
+d = 0.50                   bar (interval rule): not met
+d = 0.20                   vs W(0): exact same, margin(end) median worse (min down), order indistinguishable, noise 10% indistinguishable, noise 20% indistinguishable, noise 30% indistinguishable
+d = 0.20                   bar (interval rule): not met
+d = 0.10                   vs W(0): exact same, margin(end) median worse (min down), order indistinguishable, noise 10% indistinguishable, noise 20% indistinguishable, noise 30% indistinguishable
+d = 0.10                   bar (interval rule): not met
+d = 0.03                   vs W(0): exact same, margin(end) median worse (min down), order indistinguishable, noise 10% indistinguishable, noise 20% indistinguishable, noise 30% indistinguishable
+d = 0.03                   bar (interval rule): not met
+d = 0.01                   vs W(0): exact same, margin(end) median worse (min down), order indistinguishable, noise 10% indistinguishable, noise 20% indistinguishable, noise 30% indistinguishable
+d = 0.01                   bar (interval rule): not met

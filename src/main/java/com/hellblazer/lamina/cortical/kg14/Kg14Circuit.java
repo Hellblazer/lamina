@@ -61,6 +61,10 @@ import static com.hellblazer.lamina.cortical.pathway.Source.scratch;
  * gains E, F, L, H, printed nowhere, are {@link Kg14Params#CHOSEN}, calibrated on the probe. The paper's
  * Figure 6A is not reproduced.
  *
+ * <p>The pool of the masking term is the printed one unless a {@link Kg14Selection} says otherwise (lamina-377): the
+ * printed field is the default of every constructor without one, and its trajectory is bit-identical to what it was
+ * before the option existed ({@code Kg14BitIdentityTest}).
+ *
  * <p>Per-member state is the lower slab {@code [x][y][Z]} then the upper slab {@code [c]}, each laid out
  * {@code [variable][cell]}; the slabs are {@code [variable][cell][batch]}.
  */
@@ -89,7 +93,12 @@ public final class Kg14Circuit {
 
     /** The frozen field: learning off, as before K60. */
     public Kg14Circuit(Kg14Description d, int batch) {
-        this(d, batch, null);
+        this(d, batch, null, Kg14Selection.PRINTED);
+    }
+
+    /** The frozen field with a masking pool other than the printed one (lamina-377). */
+    public Kg14Circuit(Kg14Description d, int batch, Kg14Selection selection) {
+        this(d, batch, null, selection);
     }
 
     /**
@@ -97,7 +106,35 @@ public final class Kg14Circuit {
      *                 attached refuses batch above 1
      */
     public Kg14Circuit(Kg14Description d, int batch, Precision learning) {
+        this(d, batch, learning, Kg14Selection.PRINTED);
+    }
+
+    /**
+     * @param learning  the precision of eq 12's weight update (kit record K60), or null for frozen weights; a law
+     *                  attached refuses batch above 1
+     * @param selection the pool of eq 6's masking term; {@link Kg14Selection#PRINTED} is the print
+     */
+    public Kg14Circuit(Kg14Description d, int batch, Precision learning, Kg14Selection selection) {
+        this(d, batch, learning, selection, Kg14Params.LEARNING_RATE);
+    }
+
+    /**
+     * Eq 12's rate other than the printed one: an engineering departure (RDR-100, lamina-fs7.22). The printed alpha is
+     * {@link Kg14Params#LEARNING_RATE}, the default of every constructor without a rate.
+     *
+     * @param alpha the instar rate of eq 12, positive; used only when {@code learning} is not null
+     */
+    public Kg14Circuit(Kg14Description d, int batch, Precision learning, float alpha) {
+        this(d, batch, learning, Kg14Selection.PRINTED, alpha);
+    }
+
+    /** {@link #Kg14Circuit(Kg14Description, int, Precision, float)} with a masking pool other than the printed one. */
+    public Kg14Circuit(Kg14Description d, int batch, Precision learning, Kg14Selection selection, float alpha) {
+        if (!(alpha > 0f) || Float.isInfinite(alpha)) {
+            throw new IllegalArgumentException("alpha " + alpha);
+        }
         java.util.Objects.requireNonNull(d, "description");
+        java.util.Objects.requireNonNull(selection, "selection");
         if (batch < 1) {
             throw new IllegalArgumentException("batch " + batch);
         }
@@ -147,12 +184,12 @@ public final class Kg14Circuit {
                                                  new Linear(p.e() * p.h(), scratch(S_M * B))},
                                      new Habituated[0], RateGate.none(cur(cAt * B)));
         CorticalModule upper = new CorticalModule(nc, nc, batch, new Total[0], new WeightedSum[0],
-                                                  new Masking[] {new FactoredMasking(new Hill(1f, cur(cAt * B), g),
-                                                                                     d.sets(), n, true, S_M * B)},
+                                                  new Masking[] {selection.masking(new Hill(1f, cur(cAt * B), g), d,
+                                                                                   S_M * B)},
                                                   new Layer[] {cLayer});
         // eq 12, p. 011: dW_ij/dt = alpha f(c_j) [(1 - W_ij) x_i - W_ij sum_{k != i} x_k], the sum over every item (eq 13: x_i / sum x), f of eq 9 (the c signal)
         this.law = learning == null ? null
-                                    : new InstarLaw(Kg14Params.LEARNING_RATE, 1f, 1f, f, cAt, xAt, weights,
+                                    : new InstarLaw(alpha, 1f, 1f, f, cAt, xAt, weights,
                                                     new float[weights.value().length], learning);
         this.areas = new AreaPair(lower, upper,
                                   new Projection(new Term[0], new Term[0], new Habituated[0], new Habituated[0]), null,

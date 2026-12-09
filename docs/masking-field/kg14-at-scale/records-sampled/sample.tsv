@@ -1,0 +1,5 @@
+candidate	items	chunks	seed	lists	exact	wilsonLo	wilsonHi	failureUpper95	none	superset	subset	permutation	other	medianStep	longestStep	seconds
+chosen	9	3609	6	460	381	0.791112	0.859972	0.203305	0	79	0	0	0	1705	2567	116.0
+chosen	9	3609	5	460	460	0.991718	1.000000	0.006491	0	0	0	0	0	1699	2599	116.1
+A	9	3609	5	460	460	0.991718	1.000000	0.006491	0	0	0	0	0	2633	3503	155.7
+A	9	3609	6	460	460	0.991718	1.000000	0.006491	0	0	0	0	0	2674	3848	175.6

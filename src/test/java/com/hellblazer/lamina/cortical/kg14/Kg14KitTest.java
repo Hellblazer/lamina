@@ -472,13 +472,15 @@ class Kg14KitTest {
         Kg14Description d = Kg14Fixture.field(0, 4);
         int[] list = {0, 1, 2, 3};
         int M = 3, steps = 4096; // engineering: 16 time units at 2^-8, every pulse
-        for (int pass = 0; pass < 4; pass++) drive(new Kg14Circuit(d, M), list, steps);
-        Kg14Circuit c = new Kg14Circuit(d, M);
-        long before = mx.getThreadAllocatedBytes(tid);
-        drive(c, list, steps);
-        long bytes = mx.getThreadAllocatedBytes(tid) - before;
-        assertEquals(0L, bytes, "bytes allocated by " + steps + " steps");
-        assertTrue(c.x(0, 0) > 0f && c.y(3, 2) > 0f, "items driven");
+        for (Kg14Selection sel : new Kg14Selection[] {Kg14Selection.PRINTED, Kg14Selection.sizeNormalized(), Kg14Selection.softmaxPool()}) {
+            for (int pass = 0; pass < 4; pass++) drive(new Kg14Circuit(d, M, sel), list, steps);
+            Kg14Circuit c = new Kg14Circuit(d, M, sel);
+            long before = mx.getThreadAllocatedBytes(tid);
+            drive(c, list, steps);
+            long bytes = mx.getThreadAllocatedBytes(tid) - before;
+            assertEquals(0L, bytes, "bytes allocated by " + steps + " steps, " + sel);
+            assertTrue(c.x(0, 0) > 0f && c.y(3, 2) > 0f, "items driven");
+        }
     }
 
     private static void drive(Kg14Circuit c, int[] list, int steps) {

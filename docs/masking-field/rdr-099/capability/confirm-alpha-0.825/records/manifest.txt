@@ -1,0 +1,56 @@
+rdr099-records 1
+header seed 5
+header departure learning rate alpha, RDR-100, lamina-fs7.22
+header target kg14
+header items 5
+header chunks 205
+header taps 705
+header dt 0.00390625
+header precision COMPENSATED
+header passes 40
+header checkpointEvery 40
+header postCrossing 5.0
+header learningRate 0.825
+header gains Kg14Params[e=1.0, f=10.0, l=17.7828, h=562.341]
+entry 2 0 checkpoint-0000.rec
+entry 1 1 pass-0001.rec
+entry 1 2 pass-0002.rec
+entry 1 3 pass-0003.rec
+entry 1 4 pass-0004.rec
+entry 1 5 pass-0005.rec
+entry 1 6 pass-0006.rec
+entry 1 7 pass-0007.rec
+entry 1 8 pass-0008.rec
+entry 1 9 pass-0009.rec
+entry 1 10 pass-0010.rec
+entry 1 11 pass-0011.rec
+entry 1 12 pass-0012.rec
+entry 1 13 pass-0013.rec
+entry 1 14 pass-0014.rec
+entry 1 15 pass-0015.rec
+entry 1 16 pass-0016.rec
+entry 1 17 pass-0017.rec
+entry 1 18 pass-0018.rec
+entry 1 19 pass-0019.rec
+entry 1 20 pass-0020.rec
+entry 1 21 pass-0021.rec
+entry 1 22 pass-0022.rec
+entry 1 23 pass-0023.rec
+entry 1 24 pass-0024.rec
+entry 1 25 pass-0025.rec
+entry 1 26 pass-0026.rec
+entry 1 27 pass-0027.rec
+entry 1 28 pass-0028.rec
+entry 1 29 pass-0029.rec
+entry 1 30 pass-0030.rec
+entry 1 31 pass-0031.rec
+entry 1 32 pass-0032.rec
+entry 1 33 pass-0033.rec
+entry 1 34 pass-0034.rec
+entry 1 35 pass-0035.rec
+entry 1 36 pass-0036.rec
+entry 1 37 pass-0037.rec
+entry 1 38 pass-0038.rec
+entry 1 39 pass-0039.rec
+entry 1 40 pass-0040.rec
+entry 2 40 checkpoint-0040.rec

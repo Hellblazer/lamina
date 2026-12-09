@@ -42,6 +42,7 @@ public final class FactoredMaskPass implements MaskingPass {
         this.self = new float[n];
         this.invD = new float[n];
         this.memStart = new int[n + 1];
+        double[] fixed = m.normalizer();
         long total = 0; // Σ_K |K|
         long[] cover = new long[items]; // Σ_{K∋i} |K|
         for (int k = 0; k < n; k++) {
@@ -67,10 +68,10 @@ public final class FactoredMaskPass implements MaskingPass {
                 d -= s * (1 + s);
                 self[j] = s * (1 + s);
             }
-            if (d <= 0) {
+            if (fixed == null && d <= 0) {
                 throw new IllegalArgumentException("chunk " + j + ": masking normalizer D_J = " + d);
             }
-            invD[j] = (float) (1.0 / d);
+            invD[j] = fixed == null ? (float) (1.0 / d) : (float) (1.0 / fixed[j]);
         }
     }
 

@@ -1,0 +1,8 @@
+seed 9 before learning, W(0), 205 chunks
+  1 exact pick      205 of 205 lists (no winner on 0)
+  2 margin          winner minus best rival: median 0.207544, min 0.207531; own chunk minus best other: median 0.207544, min 0.207531
+  3 order           own-order chunk beats permuted-order chunk on 3080 of 3080 pairs = 1.000000
+  4 noise 10%      4100 of 4100 presentations correct = 1.000000
+  4 noise 20%      3970 of 4100 presentations correct = 0.968293
+  4 noise 30%      3347 of 4100 presentations correct = 0.816341
+  readout step      median 2705.0 (time 10.5664)

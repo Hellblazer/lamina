@@ -1,0 +1,9 @@
+seed 5 after 440 passes, frozen float(hi - lo), 205 chunks
+  1 exact pick      205 of 205 lists (no winner on 0)
+  2 margin          winner minus best rival: median 0.212942, min 0.212931; own chunk minus best other: median 0.212942, min 0.212931
+  3 order           own-order chunk beats permuted-order chunk on 3080 of 3080 pairs = 1.000000
+  4 noise 10%      4100 of 4100 presentations correct = 1.000000
+  4 noise 20%      4012 of 4100 presentations correct = 0.978537
+  4 noise 30%      3464 of 4100 presentations correct = 0.844878
+  readout step      median 2527.0, min 2363, max 3042 (time 9.8711)
+  supplement        winner c at readout: median 0.203692, min 0.200204, max 0.203700; best rival c: median -9.244e-03, max -9.241e-03

@@ -2,7 +2,7 @@
 package com.hellblazer.lamina.cortical.pathway;
 
 /** A {@link Masking} compiled for a batch; run once per step in phase A. */
-public sealed interface MaskingPass permits MaskPass, FactoredMaskPass {
+public sealed interface MaskingPass permits MaskPass, FactoredMaskPass, SoftmaxMaskPass {
 
     /** Scratch the pass needs, in floats. */
     int tmpSize();

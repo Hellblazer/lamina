@@ -13,6 +13,7 @@ import com.hellblazer.lamina.cortical.pathway.Linear;
 import com.hellblazer.lamina.cortical.pathway.Masking;
 import com.hellblazer.lamina.cortical.pathway.Product;
 import com.hellblazer.lamina.cortical.pathway.Rectified;
+import com.hellblazer.lamina.cortical.pathway.SoftmaxMasking;
 import com.hellblazer.lamina.cortical.pathway.Source;
 import com.hellblazer.lamina.cortical.pathway.Term;
 import com.hellblazer.lamina.cortical.pathway.Total;
@@ -106,8 +107,9 @@ final class StagePlan {
                 switch (maskings[i]) {
                     case DenseMasking d -> { term = d.term(); n = d.n(); out = d.out(); }
                     case FactoredMasking f -> { term = f.term(); n = f.n(); out = f.out(); }
+                    case SoftmaxMasking f -> { term = f.term(); n = f.n(); out = f.out(); }
                 }
-                reads(term, a, n * batch, batch, reads); // both passes read n cells of the source
+                reads(term, a, n * batch, batch, reads); // every masking pass reads n cells of the source
                 reductions.add(new Reduction(a, MASKING, i, reads, new Access(a, SCRATCH, out, out + n * batch)));
             }
         }

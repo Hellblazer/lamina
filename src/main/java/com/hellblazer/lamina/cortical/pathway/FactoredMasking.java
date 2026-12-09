@@ -15,9 +15,17 @@ package com.hellblazer.lamina.cortical.pathway;
  * @param items       number of items; every member is in [0, items)
  * @param includeSelf whether the sum over K includes K = J
  * @param out         per-member scratch offset of chunk 0's m (times batch, as for the other reductions)
+ * @param normalizer  D_J of each chunk in place of the field's own sum, or null for the field's own (the printed
+ *                    rule); each entry positive and finite. A fixed vector is a divisive normalization whose pool
+ *                    does not grow with the field (lamina-377's size-normalized masking)
  */
-public record FactoredMasking(Term term, int[][] members, int items, boolean includeSelf, int out)
+public record FactoredMasking(Term term, int[][] members, int items, boolean includeSelf, int out, double[] normalizer)
     implements Masking {
+
+    /** The printed rule: D_J is the field's own sum. */
+    public FactoredMasking(Term term, int[][] members, int items, boolean includeSelf, int out) {
+        this(term, members, items, includeSelf, out, null);
+    }
 
     public FactoredMasking {
         members = members.clone();
@@ -38,6 +46,23 @@ public record FactoredMasking(Term term, int[][] members, int items, boolean inc
             }
             members[j] = m;
         }
+        if (normalizer != null) {
+            if (normalizer.length != members.length) {
+                throw new IllegalArgumentException(normalizer.length + " normalizers for " + members.length + " chunks");
+            }
+            normalizer = normalizer.clone();
+            for (int j = 0; j < normalizer.length; j++) {
+                if (!(normalizer[j] > 0) || !Double.isFinite(normalizer[j])) {
+                    throw new IllegalArgumentException("chunk " + j + ": masking normalizer D_J = " + normalizer[j]);
+                }
+            }
+        }
+    }
+
+    /** A copy of the normalizers, or null for the field's own. */
+    @Override
+    public double[] normalizer() {
+        return normalizer == null ? null : normalizer.clone();
     }
 
     /** A copy of the member lists. */
