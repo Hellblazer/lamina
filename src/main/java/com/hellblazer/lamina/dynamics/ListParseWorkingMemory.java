@@ -30,7 +30,7 @@ import java.util.Arrays;
  *
  * @author Hal Hildebrand
  */
-public final class ListParseWorkingMemory {
+public final class ListParseWorkingMemory implements ListParseSerialRecall.Memory {
 
     /** Passive decay, Eqs (2) and (3): .1. */
     public static final float DECAY = 0.1f;
@@ -68,6 +68,7 @@ public final class ListParseWorkingMemory {
     /**
      * One Euler step of Eqs (2)–(3). {@code input[i]} is {@code I_i}, delivered to both layers.
      */
+    @Override
     public void step(float[] input, float dt) {
         step(input, null, dt);
     }
@@ -105,6 +106,7 @@ public final class ListParseWorkingMemory {
         }
     }
 
+    @Override
     public void reset() {
         Arrays.fill(x, 0f);
         Arrays.fill(y, 0f);
@@ -116,10 +118,12 @@ public final class ListParseWorkingMemory {
     }
 
     /** Layer 6 activities Y (live array); the stored gradient read at recall. */
+    @Override
     public float[] y() {
         return y;
     }
 
+    @Override
     public int getCapacity() {
         return capacity;
     }

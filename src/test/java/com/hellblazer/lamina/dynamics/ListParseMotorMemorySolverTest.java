@@ -1,8 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package com.hellblazer.lamina.dynamics;
 
+import com.hellblazer.lamina.cortical.listparse.ListParseParams;
+import com.hellblazer.lamina.dynamics.ListParseSubject.Impl;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.EnumSource;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -15,15 +20,16 @@ import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * Solver tests for {@link ListParseMotorMemory}, Grossberg &amp; Pearson (2008) Eqs (9)–(21), driven
- * by {@link ListParseWorkingMemory}, against Figure 15 (6 items, 5-unit IOIs, recall cue at the
+ * by the working memory of either circuit ({@link ListParseSubject.Impl#workingMemory}), against Figure 15 (6 items, 5-unit IOIs, recall cue at the
  * 35th time unit, line 2491 of the technical report).
  *
  * <p>Figure 15 selection times after the cue, read at 600 dpi (±0.2 units): +3.05, 7.16, 11.25,
  * 15.52, 19.94, 24.07 (T2 {@code ART_seminar/gp08-motor-wm-fig15-check}).
  *
- * <p>Tests moved to {@link ListParseSubject}: 0; legacy-only: 5. The split is decided in code by
- * {@link ListParseSplitTest} (RDR-094 Step 2).
+ * <p>Tests moved to {@link ListParseSubject}: 3; legacy-free: 2; legacy-only: 0. The split is decided in
+ * code by {@link ListParseSplitTest} (RDR-094 Step 2).
  */
+@ExtendWith(ListParseSubject.WeightsUnchanged.class)
 class ListParseMotorMemorySolverTest {
 
     private static final int   STEPS_PER_STU = 500;
@@ -32,8 +38,8 @@ class ListParseMotorMemorySolverTest {
     record Performance(int[] order, float[] times) {}
 
     /** Present {@code length} items (onsets 0, 5, ...), cue at {@code cue}, perform for {@code tail}. */
-    static Performance perform(int length, float cue, float tail, float rateDecay) {
-        var cog = new ListParseWorkingMemory(length);
+    static Performance perform(Impl impl, int length, float cue, float tail, float rateDecay) {
+        var cog = impl.workingMemory(length, ListParseParams.B);
         var motor = new ListParseMotorMemory(length, rateDecay);
         float dt = 1f / STEPS_PER_STU;
         int ioi = Math.round(SERIAL_IOI * STEPS_PER_STU);
@@ -129,10 +135,11 @@ class ListParseMotorMemorySolverTest {
         return Math.max(z - .165, 0);
     }
 
-    @Test
+    @ParameterizedTest
+    @EnumSource(Impl.class)
     @DisplayName("Figure 15: six items performed in order, intervals within 0.5 units of the figure")
-    void figure15() {
-        var perf = perform(6, 35f, 35f, CORRECTED_RATE_DECAY);
+    void figure15(Impl impl) {
+        var perf = perform(impl, 6, 35f, 35f, CORRECTED_RATE_DECAY);
         assertArrayEquals(new int[] {0, 1, 2, 3, 4, 5}, perf.order(), Arrays.toString(perf.times()));
         for (int i = 1; i < 6; i++) {
             float model = perf.times()[i] - perf.times()[i - 1];
@@ -141,18 +148,20 @@ class ListParseMotorMemorySolverTest {
         }
     }
 
-    @Test
+    @ParameterizedTest
+    @EnumSource(Impl.class)
     @DisplayName("Known discrepancy: first selection is ~1.5 units later than Figure 15's +3.05")
-    void firstSelectionLatency() {
-        var perf = perform(6, 35f, 35f, CORRECTED_RATE_DECAY);
+    void firstSelectionLatency(Impl impl) {
+        var perf = perform(impl, 6, 35f, 35f, CORRECTED_RATE_DECAY);
         // The figure's own F and S panels disagree under Eq 14; no stated variation closes this.
         assertEquals(4.54f, perf.times()[0], 0.15f);
     }
 
-    @Test
+    @ParameterizedTest
+    @EnumSource(Impl.class)
     @DisplayName("Printed rate decay .1 selects items 6+ units apart, not the stated ~5 (typo evidence)")
-    void printedDecayIsTooSlow() {
-        var perf = perform(6, 35f, 60f, PRINTED_RATE_DECAY);
+    void printedDecayIsTooSlow(Impl impl) {
+        var perf = perform(impl, 6, 35f, 60f, PRINTED_RATE_DECAY);
         for (int i = 1; i < perf.times().length; i++) {
             assertTrue(perf.times()[i] - perf.times()[i - 1] > 6f, Arrays.toString(perf.times()));
         }

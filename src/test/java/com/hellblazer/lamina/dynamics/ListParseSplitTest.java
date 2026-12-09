@@ -28,6 +28,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 import javax.lang.model.element.Element;
+import javax.lang.model.element.ElementKind;
 import javax.lang.model.element.ExecutableElement;
 import javax.lang.model.element.TypeElement;
 import javax.lang.model.element.VariableElement;
@@ -67,21 +68,25 @@ import static org.junit.jupiter.api.Assertions.fail;
  *   <li>writes state into the legacy arrays (an element store, {@code System.arraycopy} destination or
  *       {@code Arrays.fill} target that is an {@code x()}, {@code y()}, {@code c()}, {@code w()} or {@code m()}
  *       array of a legacy class, directly or through a local that holds one),</li>
- *   <li>calls {@link ListParseSerialRecall} or {@link ListParseMotorMemory} (any member), or</li>
  *   <li>calls anything outside the subject surface ({@link ListParseSubject}): a legacy member other than
  *       circuit construction (a field or working memory is construction only as an argument of
  *       {@code new ListParseCircuit}), circuit {@code step}/{@code reset}, the population reads, the
  *       description values and the parameters.</li>
  * </ol>
+ * {@link ListParseSerialRecall} and {@link ListParseMotorMemory} are not a rule: they take a
+ * {@link ListParseSerialRecall.Memory} (the subject's working memory, {@link ListParseSubject.Impl#workingMemory})
+ * or a Y array, so a test that calls them reaches a legacy class only by what it passes them.
  * "Its code" is the test method and, transitively, every method or constructor it calls that is declared in
  * these sources, and the initializers of and assignments to every variable it reads. Every other test moves,
  * provided the legacy run leaves W and M bit-identical ({@link ListParseSubject.WeightsUnchanged}, checked
  * after each moved test). A test whose legacy run moves a weight stays legacy-only; {@link #HARNESS_KEPT} lists
  * them and {@link #harnessKeptRunsMoveTheWeights} shows the weights move.
  *
- * <p>A moved test is one that takes an {@link Impl}; its code must reach no legacy or recall member. A
- * legacy-only test must trip a rule or be harness-kept. The per-class counts must equal those in each class's
- * javadoc and in the RDR's Step 2 table, and the total moved must be positive.
+ * <p>A moved test is one that takes an {@link Impl}; its code must reach no legacy member and must not name
+ * {@code Impl.LEGACY}. A legacy-free test takes none and trips no rule, and its code reaches no legacy member
+ * either (a recall or motor-memory unit test on a Y array, say): there is nothing to move. A legacy-only test
+ * must trip a rule, be harness-kept or be {@link #KEPT_BY_NATURE}. The per-class counts must equal those in
+ * each class's javadoc and in the RDR's Step 2 table, and the total moved must be positive.
  */
 class ListParseSplitTest {
 
@@ -96,9 +101,32 @@ class ListParseSplitTest {
     /** Legacy-only because the legacy run moves W or M; each is run in {@link #harnessKeptRunsMoveTheWeights}. */
     static final Set<String> HARNESS_KEPT = Set.of("ListParseFigure13Test#selfExclusion_pinned");
 
-    enum Reason { READS_WEIGHTS, WRITES_STATE, CALLS_RECALL, OUTSIDE_SURFACE }
+    /**
+     * Legacy-only though no rule trips: the test is about a legacy structure the kit does not have. The circuit
+     * joins a working memory and a field built apart and refuses a size mismatch; the kit has one description,
+     * whose sizes cannot disagree.
+     */
+    static final Map<String, String> KEPT_BY_NATURE = Map.of(
+        "ListParseCircuitTest#circuitRefusesMismatchedCapacity",
+        "the legacy circuit joins a working memory and a field built apart; the kit has one description");
 
-    record Verdict(String cls, String method, boolean moved, EnumSet<Reason> reasons, Set<String> evidence) {
+    /**
+     * The tests that may build a {@link Impl#frozen} subject (the legacy circuit with learning off): each sets
+     * an active chunk from outside, whose legacy learning-on run would move W or M, or originally ran with
+     * learning off. Any other caller is evidence against it; each of these must call it.
+     */
+    static final Set<String> FROZEN_ALLOWED = Set.of("ListParseCircuitTest#layer6FeedbackByHand",
+                                                     "ListParseCircuitTest#feedbackOption",
+                                                     "ListParseMaskingFieldSolverTest#singleChunkEquilibrium");
+
+    enum Reason { READS_WEIGHTS, WRITES_STATE, OUTSIDE_SURFACE }
+
+    /**
+     * {@code evidence}: for a moved test, the legacy members it reaches (there must be none); for a test that
+     * trips no rule and is neither moved nor legacy-free, the legacy members it reaches; else the rule hits.
+     */
+    record Verdict(String cls, String method, boolean moved, boolean free, boolean frozen,
+                   EnumSet<Reason> reasons, Set<String> evidence) {
         String key() { return cls + "#" + method; }
     }
 
@@ -108,7 +136,7 @@ class ListParseSplitTest {
     private static final String FIELD = PKG + "ListParseMaskingField";
     private static final String PARAMS = FIELD + ".Params";
     private static final Set<String> LEGACY = Set.of(CIRCUIT, MEMORY, FIELD, PARAMS);
-    private static final Set<String> RECALL = Set.of(PKG + "ListParseSerialRecall", PKG + "ListParseMotorMemory");
+    private static final String IMPL = PKG + "ListParseSubject.Impl";
     private static final Set<String> ARRAYS = Set.of("x", "y", "c", "w", "m");
     private static final Map<String, Set<String>> SURFACE =
         Map.of(CIRCUIT, Set.of("<init>", "of", "prefixes", "step", "reset", "memory", "field", "topDownFeedback"),
@@ -119,11 +147,16 @@ class ListParseSplitTest {
                PARAMS, Set.of("published", "withSelfInhibition", "withInputFromLayer6", "decay", "excitationGain",
                               "normalizer", "selfExcitation", "inhibitionGain", "f1Half", "wInit", "mInit",
                               "rectifyF1", "selfInhibition", "inputFromLayer6"));
-    /** Project code a moved test may call without its source being parsed: the subject and the kit. */
+    /**
+     * Project code a moved test may call without its source being parsed: the subject, the kit, and the recall
+     * and motor-memory classes (they take a {@link ListParseSerialRecall.Memory} or a Y array).
+     */
     private static final List<String> UNPARSED_ALLOWED = List.of(PKG + "ListParseSubject",
+                                                                 PKG + "ListParseSerialRecall",
+                                                                 PKG + "ListParseMotorMemory",
                                                                  "com.hellblazer.lamina.cortical.listparse.");
     private static final Pattern COUNTS = Pattern.compile(
-        "Tests moved to \\{@link ListParseSubject}: (\\d+); legacy-only: (\\d+)\\.");
+        "Tests moved to \\{@link ListParseSubject}: (\\d+);(?: legacy-free: (\\d+);)? legacy-only: (\\d+)\\.");
 
     private static Map<String, Verdict> verdicts;
     private static Set<String> extended;
@@ -150,10 +183,10 @@ class ListParseSplitTest {
         var classifier = new Classifier();
         var v = classifier.run(List.of(src));
         String f = "ListParseSplitFixture#";
-        assertEquals(23, v.size(), v.keySet().toString());
+        assertEquals(30, v.size(), v.keySet().toString());
         var expected = new LinkedHashMap<String, EnumSet<Reason>>();
         expected.put("readsWeights", EnumSet.of(Reason.READS_WEIGHTS));
-        expected.put("callsRecall", EnumSet.of(Reason.CALLS_RECALL));
+        expected.put("callsRecallOnTheLegacyMemory", EnumSet.of(Reason.OUTSIDE_SURFACE));
         expected.put("stepsAFieldAlone", EnumSet.of(Reason.OUTSIDE_SURFACE));
         expected.put("usesALegacyOnlyOption", EnumSet.of(Reason.OUTSIDE_SURFACE));
         for (String w : List.of("writesStateThroughALocal", "writesStateByArraycopy", "writesStateByFill",
@@ -162,22 +195,40 @@ class ListParseSplitTest {
             expected.put(w, EnumSet.of(Reason.WRITES_STATE));
         }
         expected.put("onTheSurface", EnumSet.noneOf(Reason.class));
+        expected.put("pinnedToLegacyBySubject", EnumSet.noneOf(Reason.class));
+        expected.put("kitOnlyFrozen", EnumSet.noneOf(Reason.class));
         for (var e : expected.entrySet()) {
             assertFalse(v.get(f + e.getKey()).moved(), e.getKey());
+            assertFalse(v.get(f + e.getKey()).free(), e.getKey() + " reaches legacy: not legacy-free");
             assertEquals(e.getValue(), v.get(f + e.getKey()).reasons(), e.getKey() + " " + v.get(f + e.getKey()));
+        }
+        assertTrue(v.get(f + "kitOnlyFrozen").evidence().contains("Impl.frozen outside the allowlist"),
+                   v.get(f + "kitOnlyFrozen").toString());
+        // trips no rule, takes no Impl, reaches no legacy member: legacy-free (recall on arrays is that)
+        assertTrue(v.get(f + "pinnedToLegacyBySubject").evidence().contains(IMPL + ".LEGACY"),
+                   v.get(f + "pinnedToLegacyBySubject").toString());
+        for (String m : List.of("callsRecall", "callsRecallOnTheKit")) {
+            assertFalse(v.get(f + m).moved(), m);
+            assertTrue(v.get(f + m).free(), m + " " + v.get(f + m));
+            assertEquals(EnumSet.noneOf(Reason.class), v.get(f + m).reasons(), m);
         }
         for (String m : List.of("movedButReachesLegacy", "movedReachesLegacyInALambda",
                                 "movedReachesLegacyByAMethodReference", "movedReadsAFieldInitializer",
                                 "movedReadsAFieldSetInBeforeEach", "movedReadsAListFilledInBeforeEach",
                                 "movedReachesLegacyByStaticImport", "movedCallsTheLegacyOverload",
-                                "movedIgnoresItsImpl", "movedCallsAnUnparsedProjectClass")) {
+                                "movedIgnoresItsImpl", "movedCallsAnUnparsedProjectClass",
+                                "movedNamesLegacyDirectly", "movedBuildsFrozen")) {
             assertTrue(v.get(f + m).moved(), m);
             assertFalse(v.get(f + m).evidence().isEmpty(), m + " reaches nothing the classifier sees");
         }
         assertTrue(v.get(f + "movedIgnoresItsImpl").evidence().contains("Impl parameter unread"));
+        assertTrue(v.get(f + "movedBuildsFrozen").evidence().contains("Impl.frozen outside the allowlist"),
+                   v.get(f + "movedBuildsFrozen").toString());
+        assertTrue(v.get(f + "movedNamesLegacyDirectly").evidence().contains(IMPL + ".LEGACY"),
+                   v.get(f + "movedNamesLegacyDirectly").toString());
         assertTrue(v.get(f + "movedCallsAnUnparsedProjectClass").evidence().stream()
                     .anyMatch(e -> e.startsWith("unparsed ")), v.get(f + "movedCallsAnUnparsedProjectClass").toString());
-        for (String m : List.of("movedClean", "movedCallsTheCleanOverload")) {
+        for (String m : List.of("movedClean", "movedCallsTheCleanOverload", "movedPassesTheSubjectToRecall")) {
             assertTrue(v.get(f + m).moved(), m);
             assertEquals(Set.of(), v.get(f + m).evidence(), m);
         }
@@ -186,23 +237,34 @@ class ListParseSplitTest {
 
     @Test
     void everyTestIsClassified() {
-        assertEquals(83, verdicts.size(), "ListParse* test methods");
+        assertEquals(84, verdicts.size(), "ListParse* test methods");
         var bad = new ArrayList<String>();
         for (Verdict v : verdicts.values()) {
-            System.out.println(String.format("%-60s %-12s %s %s", v.key(), v.moved() ? "moved" : "legacy-only",
+            System.out.println(String.format("%-60s %-12s %s %s", v.key(),
+                                             v.moved() ? "moved" : v.free() ? "legacy-free" : "legacy-only",
                                              v.reasons(), v.evidence()));
             if (v.moved() && !v.evidence().isEmpty()) {
                 bad.add(v.key() + " moved but reaches " + v.evidence());
             }
-            if (!v.moved() && v.reasons().isEmpty() && !HARNESS_KEPT.contains(v.key())) {
-                bad.add(v.key() + " trips no rule: it moves");
+            boolean listed = HARNESS_KEPT.contains(v.key()) || KEPT_BY_NATURE.containsKey(v.key());
+            if (!v.moved() && !v.free() && v.reasons().isEmpty() && !listed) {
+                bad.add(v.key() + " trips no rule but reaches " + v.evidence() + ": it moves");
             }
-            if (HARNESS_KEPT.contains(v.key()) && (v.moved() || !v.reasons().isEmpty())) {
-                bad.add(v.key() + " is listed as harness-kept but is " + (v.moved() ? "moved" : v.reasons()));
+            if (listed && (v.moved() || v.free() || !v.reasons().isEmpty())) {
+                bad.add(v.key() + " is listed as kept without a rule but is "
+                        + (v.moved() ? "moved" : v.free() ? "legacy-free" : v.reasons()));
             }
         }
         for (String k : HARNESS_KEPT) {
             if (!verdicts.containsKey(k)) bad.add(k + " is listed as harness-kept but does not exist");
+        }
+        for (String k : FROZEN_ALLOWED) {
+            if (!verdicts.containsKey(k) || !verdicts.get(k).frozen()) {
+                bad.add(k + " is on the frozen allowlist but does not call Impl.frozen");
+            }
+        }
+        for (String k : KEPT_BY_NATURE.keySet()) {
+            if (!verdicts.containsKey(k)) bad.add(k + " is listed as kept by nature but does not exist");
         }
         for (Verdict v : verdicts.values()) {
             if (v.moved() && !extended.contains(v.cls())) {
@@ -219,15 +281,20 @@ class ListParseSplitTest {
         var bad = new ArrayList<String>();
         for (String cls : CLASSES) {
             long moved = verdicts.values().stream().filter(v -> v.cls().equals(cls) && v.moved()).count();
-            long kept = verdicts.values().stream().filter(v -> v.cls().equals(cls) && !v.moved()).count();
+            long free = verdicts.values().stream().filter(v -> v.cls().equals(cls) && v.free()).count();
+            long kept = verdicts.values().stream().filter(v -> v.cls().equals(cls) && !v.moved() && !v.free()).count();
             total += (int) moved;
             var m = COUNTS.matcher(Files.readString(DIR.resolve(cls + ".java")));
-            if (!m.find() || Long.parseLong(m.group(1)) != moved || Long.parseLong(m.group(2)) != kept) {
+            boolean found = m.find();
+            // a class without legacy-free tests may omit that clause
+            if (!found || Long.parseLong(m.group(1)) != moved
+                || (m.group(2) == null ? 0 : Long.parseLong(m.group(2))) != free
+                || Long.parseLong(m.group(3)) != kept) {
                 bad.add(cls + " javadoc: expected \"Tests moved to {@link ListParseSubject}: " + moved
-                        + "; legacy-only: " + kept + ".\"");
+                        + (free > 0 ? "; legacy-free: " + free : "") + "; legacy-only: " + kept + ".\"");
             }
-            if (!rdr.contains("| " + cls + " | " + moved + " | " + kept + " |")) {
-                bad.add("RDR Step 2 table: expected row | " + cls + " | " + moved + " | " + kept + " |");
+            if (!rdr.contains("| " + cls + " | " + moved + " | " + free + " | " + kept + " |")) {
+                bad.add("RDR Step 2 table: expected row | " + cls + " | " + moved + " | " + free + " | " + kept + " |");
             }
         }
         assertTrue(bad.isEmpty(), String.join("\n", bad));
@@ -374,11 +441,43 @@ class ListParseSplitTest {
             Element impl = null;
             for (VariableTree param : method.getParameters()) {
                 Element e = trees.getElement(new TreePath(test, param));
-                if (e != null && e.asType().toString().equals(PKG + "ListParseSubject.Impl")) impl = e;
+                if (e != null && e.asType().toString().equals(IMPL)) impl = e;
             }
+            String name = method.getName().toString();
+            String key = cls + "#" + name;
+            if (impl != null) {
+                var scan = scan(test, true, impl);
+                return new Verdict(cls, name, true, false, scan.frozen, scan.reasons, withFrozen(key, scan));
+            }
+            var scan = scan(test, false, null);
+            if (!scan.reasons.isEmpty()) {
+                return new Verdict(cls, name, false, false, scan.frozen, scan.reasons, withFrozen(key, scan));
+            }
+            // no rule tripped: what would a moved test reach? Nothing legacy: there is nothing to move.
+            var asMoved = scan(test, true, null);
+            return new Verdict(cls, name, false, asMoved.evidence.isEmpty() && !(scan.frozen && !FROZEN_ALLOWED.contains(key)),
+                               scan.frozen, scan.reasons, withFrozen(key, asMoved));
+        }
+
+        /** The scan's evidence, plus a call to {@code Impl.frozen} from a test not on {@link #FROZEN_ALLOWED}. */
+        private static Set<String> withFrozen(String key, Scan scan) {
+            if (!scan.frozen || FROZEN_ALLOWED.contains(key)) return scan.evidence;
+            var e = new TreeSet<>(scan.evidence);
+            e.add("Impl.frozen outside the allowlist");
+            return e;
+        }
+
+        private record Scan(EnumSet<Reason> reasons, Set<String> evidence, boolean frozen) {}
+
+        /**
+         * Follows the test's code. {@code moved}: apply the moved test's reading (every legacy member reached,
+         * and {@code Impl.LEGACY} named, is evidence); else apply the three rules. {@code impl}: the
+         * test's Impl parameter, which a moved test must read.
+         */
+        private Scan scan(TreePath test, boolean moved, Element impl) {
             final Element implParam = impl;
-            boolean moved = impl != null;
             boolean[] readsImpl = {false};
+            boolean[] callsFrozen = {false};
             var reasons = EnumSet.noneOf(Reason.class);
             var evidence = new TreeSet<String>();
             var seen = new HashSet<Tree>();
@@ -457,6 +556,7 @@ class ListParseSplitTest {
                         TreePath body = methods.get(e);
                         if (body != null) work.add(body);
                         String owner = owner(e), name = e.getSimpleName().toString();
+                        if (owner.equals(IMPL) && name.equals("frozen")) callsFrozen[0] = true;
                         if (moved) {
                             if (isLegacy(e)) {
                                 evidence.add(owner + "." + name);
@@ -467,10 +567,7 @@ class ListParseSplitTest {
                             }
                             return;
                         }
-                        if (RECALL.contains(owner)) {
-                            reasons.add(Reason.CALLS_RECALL);
-                            evidence.add(owner + "." + name);
-                        } else if (owner.equals(FIELD) && Set.of("w", "m", "weight", "memory").contains(name)) {
+                        if (owner.equals(FIELD) && Set.of("w", "m", "weight", "memory").contains(name)) {
                             reasons.add(Reason.READS_WEIGHTS);
                             evidence.add("ListParseMaskingField." + name);
                         } else if (LEGACY.contains(owner) && !onSurface(owner, name, at)) {
@@ -498,8 +595,8 @@ class ListParseSplitTest {
                     }
                 }.scan(path, null);
             }
-            if (moved && !readsImpl[0]) evidence.add("Impl parameter unread");
-            return new Verdict(cls, method.getName().toString(), moved, reasons, evidence);
+            if (implParam != null && !readsImpl[0]) evidence.add("Impl parameter unread");
+            return new Scan(reasons, evidence, callsFrozen[0]);
         }
 
         /** An {@code x()/y()/c()/w()/m()} array of a legacy class, or a local or field holding one. */
@@ -536,8 +633,10 @@ class ListParseSplitTest {
 
         private static boolean isLegacy(Element e) {
             String o = e instanceof TypeElement t ? t.getQualifiedName().toString() : owner(e);
-            return LEGACY.contains(o) || RECALL.contains(o)
-                   || RECALL.stream().anyMatch(r -> o.startsWith(r + "."));
+            // the legacy classes, and the subject's legacy implementation named directly
+            return LEGACY.contains(o)
+                   || (e.getKind() == ElementKind.ENUM_CONSTANT && e.getSimpleName().contentEquals("LEGACY")
+                       && o.equals(IMPL));
         }
 
         private static String owner(Element e) {

@@ -115,3 +115,11 @@ in sample only; out-of-sample evidence is the study `lamina-8jf`. Gap 3 is measu
 - For every gate, say whether its data was used to choose the design.
 - For every slow gate, name the run that protects it once the work merges.
 - Measure the one-step difference before declaring a free-running equivalence bound.
+
+## Addendum, 2026-12-09
+
+The text above is the record at close and is left as written. Two of its items have since changed.
+
+The 24 weight-free legacy-only tests (lamina-s3h, formerly ART-q1c2.7) have been dealt with. 19 moved onto the kit, 3 turned out to reach no legacy class and are counted as legacy-free, and 2 stay legacy-only for stated reasons. The capacity check in `feedbackOption` was split into its own kept test, so the total rose from 83 to 84. The split now reads 40 moved, 3 legacy-free and 41 legacy-only. Of the 40 moved, 30 run live and pass on both circuits, one of them the slow-tagged probe, which now asserts kit and legacy agreement; the other 10 are disabled on both. The planned-but-not-implemented item for this move is done. The other 38 legacy-only tests still wait on the learning laws (lamina-fs7). RDR-094 Step 2 carries the current table.
+
+The 205-chunk exact-selection result, in sample at close, has been checked on fresh weight draws (lamina-8jf, lamina e210759). Seeds 5 to 9 gave 1025 of 1025 exact picks over every ordered list of 1 to 4 items, against a bar declared before the run, and the LSODA probe agreed on 100 sampled lists.

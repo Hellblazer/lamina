@@ -4,7 +4,8 @@ package com.hellblazer.lamina.dynamics;
 import java.util.Random;
 
 /**
- * Grossberg &amp; Pearson (2008) immediate serial recall protocol on {@link ListParseWorkingMemory}:
+ * Grossberg &amp; Pearson (2008) immediate serial recall protocol on a {@link Memory} (the legacy
+ * {@link ListParseWorkingMemory}, or the working memory of the kit circuit behind the same interface):
  * list presentation, the recall cue, and the noise / threshold / sort readout (Sections 5.2–5.6,
  * Appendix A.2, Table 3).
  *
@@ -46,13 +47,30 @@ public final class ListParseSerialRecall {
     }
 
     /**
+     * What a recall run needs of a working memory: clear it, step it with the item input, read layer 6.
+     * {@link ListParseWorkingMemory} implements it; so does the kit subject of the LIST PARSE tests.
+     */
+    public interface Memory {
+        int getCapacity();
+
+        /** Every activity 0. */
+        void reset();
+
+        /** One step; {@code input[i]} is {@code I_i}. */
+        void step(float[] input, float dt);
+
+        /** Layer 6 activities Y; read, not kept, by the recall protocol. */
+        float[] y();
+    }
+
+    /**
      * Present {@code length} items to a fresh memory and return the noise-free layer 6 gradient at
      * the read time, {@code READ_DELAY} after the recall cue.
      *
      * @param retentionStu unrehearsed delay inserted before the recall cue, in s.t.u.
      * @param stepsPerStu  Euler steps per s.t.u. (dt = 1 / stepsPerStu)
      */
-    public static float[] storedGradient(ListParseWorkingMemory memory, int length, float retentionStu,
+    public static float[] storedGradient(Memory memory, int length, float retentionStu,
                                          int stepsPerStu) {
         if (length < 1 || length > memory.getCapacity()) {
             throw new IllegalArgumentException("length " + length + " outside 1.." + memory.getCapacity());

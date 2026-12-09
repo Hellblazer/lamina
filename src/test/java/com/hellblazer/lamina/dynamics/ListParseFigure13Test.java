@@ -57,7 +57,7 @@ import static org.junit.jupiter.api.Assertions.*;
  * convergence against {@code dt = 2.5e-5} is asserted. The Layer 6 reading runs {@code dt = 1e-5}, where it
  * needs it.
  *
- * <p>Tests moved to {@link ListParseSubject}: 20; legacy-only: 8. The split is decided in code by
+ * <p>Tests moved to {@link ListParseSubject}: 26; legacy-only: 2. The split is decided in code by
  * {@link ListParseSplitTest} (RDR-094 Step 2).
  *
  * @author Hal Hildebrand
@@ -107,13 +107,13 @@ class ListParseFigure13Test {
 
     private static final ListParseParams P = ListParseParams.published();
     private static final Map<Impl, Runs> RUNS = new EnumMap<>(Impl.class);
-    private static Run ff;
+    private static final Map<Impl, Run> FF = new EnumMap<>(Impl.class);
 
     /** Every run of both implementations, before any test: no result depends on test order. */
     @BeforeAll
     static void run() {
-        ff = feedforward();
         for (Impl impl : Impl.values()) {
+            FF.put(impl, feedforward(impl));
             var py = P.withInputFromLayer6(true);
             RUNS.put(impl, new Runs(simulate(impl.prefixes(N, ListParseParams.B, P), DT, STEPS_PER_STU),
                                     simulate(impl.prefixes(N, ListParseParams.TABLE3_B, P), DT, STEPS_PER_STU),
@@ -127,6 +127,11 @@ class ListParseFigure13Test {
     /** The runs of one implementation, built in {@link #run()}. */
     static Runs runs(Impl impl) {
         return RUNS.get(impl);
+    }
+
+    /** The feedforward foil of one implementation, built in {@link #run()}. */
+    static Run ff(Impl impl) {
+        return FF.get(impl);
     }
 
     static float[] itemInput(int s, int stepsPerStu, float[] in) {
@@ -188,9 +193,12 @@ class ListParseFigure13Test {
         return rate * dt;
     }
 
-    /** Bare feedforward drive {@code 20/(10+J) Σ_{i≤j}[X_i]+ .001}, scaled so chunk 1 reads 1.16e-7 at t=4.9. */
-    static Run feedforward() {
-        var wm = new ListParseWorkingMemory(N);
+    /**
+     * Bare feedforward drive {@code 20/(10+J) Σ_{i≤j}[X_i]+ .001}, scaled so chunk 1 reads 1.16e-7 at t=4.9,
+     * from the layer 4 activities of the working memory alone (an inert field: layer 4 reads no chunk).
+     */
+    static Run feedforward(Impl impl) {
+        var wm = impl.workingMemory(N, ListParseParams.B);
         var c = new float[3001][N];
         var x = new float[3001][];
         var in = new float[N];
@@ -198,10 +206,11 @@ class ListParseFigure13Test {
             wm.step(itemInput(s, 10_000, in), 1e-4f);
             if ((s + 1) % 100 == 0) {
                 int i = (s + 1) / 100;
-                x[i] = wm.x().clone();
+                var xs = wm.x();
+                x[i] = xs;
                 for (int j = 0; j < N; j++) {
                     double sum = 0;
-                    for (int q = 0; q <= j; q++) sum += Math.max(wm.x()[q], 0);
+                    for (int q = 0; q <= j; q++) sum += Math.max(xs[q], 0);
                     c[i][j] = (float) (20.0 / (10 + j + 1) * sum * 0.001);
                 }
             }
@@ -530,16 +539,17 @@ class ListParseFigure13Test {
               + "also the paper's own 'priming' property read the other way: the long chunk is primed only "
               + "when its drive beats the competition. No Params option closes it (self-exclusion makes every "
               + "chunk but one go to about -0.7; Layer 6 input leaves chunk 6 negative). Not tuned; unresolved.")
-    @Test
+    @ParameterizedTest
+    @EnumSource(Impl.class)
     @DisplayName("Fig 13: chunk 6 (all six items) is positive and below the winner during windows 1..5")
-    void primingChunk6() {
-        var x07 = runs(Impl.LEGACY).x07();
+    void primingChunk6(Impl impl) {
+        var x07 = runs(impl).x07();
         for (int m = 1; m <= N - 1; m++) {
             var c = endOfWindow(x07, m);
             System.out.println(String.format("Fig13 chunk 6, window %d: %.3e (figure %.2f e-7)", m, c[N - 1],
                                              FIG_PRIMING[m][6] * 1e7));
         }
-        chunk6Balance(x07);
+        chunk6Balance(impl, x07);
         for (int m = 1; m <= N - 1; m++) {
             var c = endOfWindow(x07, m);
             assertTrue(c[N - 1] > 0f, "window " + m + " chunk 6 = " + c[N - 1]);
@@ -548,8 +558,8 @@ class ListParseFigure13Test {
     }
 
     /** Excitation and inhibition of chunk 6 from the model state at t = 4.9 (the knife-edge numbers). */
-    private static void chunk6Balance(Run x07) {
-        var f = ListParseMaskingField.prefixes(N, ListParseMaskingField.Params.published());
+    private static void chunk6Balance(Impl impl, Run x07) {
+        var f = impl.prefixes(N, ListParseParams.B, P);
         var c = endOfWindow(x07, 1);
         var x = x07.x()[490];
         double bu = 0;
@@ -567,9 +577,11 @@ class ListParseFigure13Test {
 
     // ------------------------------------------------------------------ the feedforward foil
 
-    @Test
+    @ParameterizedTest
+    @EnumSource(Impl.class)
     @DisplayName("Foil: a bare feedforward drive (no masking field) passes winnerSequence and the priming sign/order")
-    void feedforwardModelPassesSequenceAndSignOnly() {
+    void feedforwardModelPassesSequenceAndSignOnly(Impl impl) {
+        var ff = ff(impl);
         for (int k = 1; k <= N; k++) assertEquals(k - 1, argmax(endOfWindow(ff, k)), "ff end of window " + k);
         for (var p : primedPairs()) {
             var c = endOfWindow(ff, p[0]);
@@ -577,19 +589,23 @@ class ListParseFigure13Test {
         }
     }
 
-    @Test
+    @ParameterizedTest
+    @EnumSource(Impl.class)
     @DisplayName("Foil: the feedforward drive is rejected by the collapse timing (it never reaches the 0 line)")
-    void feedforwardModelRejected_byTransferCollapse() {
-        var x07 = runs(Impl.LEGACY).x07();
+    void feedforwardModelRejected_byTransferCollapse(Impl impl) {
+        var ff = ff(impl);
+        var x07 = runs(impl).x07();
         for (int m = 2; m <= 5; m++) assertTrue(Double.isNaN(collapse(ff, m)), "ff m=" + m + " collapse " + collapse(ff, m));
         assertFalse(collapsesOnTime(ff));
         assertTrue(collapsesOnTime(x07), "the masking field passes the same assertion");
     }
 
-    @Test
+    @ParameterizedTest
+    @EnumSource(Impl.class)
     @DisplayName("Foil: the feedforward drive is rejected by the winner/primed ratio (competition absent)")
-    void feedforwardModelRejected_byRatio() {
-        var x07 = runs(Impl.LEGACY).x07();
+    void feedforwardModelRejected_byRatio(Impl impl) {
+        var ff = ff(impl);
+        var x07 = runs(impl).x07();
         double hi = 0;
         for (var p : primedPairs()) hi = Math.max(hi, ratio(ff, p[0], p[1]));
         System.out.println(String.format("Fig13 feedforward winner/primed ratios: max %.2f (figure 1.61..2.90; floor 1.4)", hi));
@@ -692,21 +708,24 @@ class ListParseFigure13Test {
     /** Fitted time (best fit over t in [26, 70], b=.7; one free parameter), reported, not asserted as a match. */
     private static final double FIG12_T_FIT = 39.4;
 
-    private static double[] workingMemoryAt(float b, double t, double[] xOut) {
-        var wm = new ListParseWorkingMemory(N, ListParseWorkingMemory.PUBLISHED_E, ListParseWorkingMemory.PUBLISHED_F, b);
+    private static double[] workingMemoryAt(Impl impl, float b, double t, double[] xOut) {
+        var wm = impl.workingMemory(N, b);
         var in = new float[N];
         int steps = (int) Math.round(t * 10_000);
         for (int s = 0; s < steps; s++) wm.step(itemInput(s, 10_000, in), 1e-4f);
         var y = new double[N];
-        for (int i = 0; i < N; i++) { y[i] = wm.y()[i]; if (xOut != null) xOut[i] = wm.x()[i]; }
+        var ys = wm.y();
+        var xs = wm.x();
+        for (int i = 0; i < N; i++) { y[i] = ys[i]; if (xOut != null) xOut[i] = xs[i]; }
         return y;
     }
 
-    @Test
+    @ParameterizedTest
+    @EnumSource(Impl.class)
     @DisplayName("Fig 12 (same 6-item IOI-5 protocol): at the protocol t = 35, b = .7 matches the final Y bars within .03; b = .2 misses by > .1 at t = 30, 35, 40")
-    void figure12_workingMemoryAmplitude_selectsB() {
-        var y7 = workingMemoryAt(0.7f, FIG12_T, null);
-        var y7fit = workingMemoryAt(0.7f, FIG12_T_FIT, null);
+    void figure12_workingMemoryAmplitude_selectsB(Impl impl) {
+        var y7 = workingMemoryAt(impl, 0.7f, FIG12_T, null);
+        var y7fit = workingMemoryAt(impl, 0.7f, FIG12_T_FIT, null);
         double worst7 = 0, worst7fit = 0;
         for (int i = 0; i < N; i++) {
             worst7 = Math.max(worst7, Math.abs(y7[i] - FIG12_Y[i]));
@@ -717,22 +736,23 @@ class ListParseFigure13Test {
         System.out.println(String.format("Fig12 worst |model - bar| b=.7: %.4f at t=35 (protocol), %.4f at t=39.4 (fitted, not a match claim)", worst7, worst7fit));
         assertTrue(worst7 <= 0.03, "b=.7 worst at t=35: " + worst7);
         for (double t : new double[] {30, 35, 40}) {
-            var y2 = workingMemoryAt(0.2f, t, null);
+            var y2 = workingMemoryAt(impl, 0.2f, t, null);
             double worst2 = 0;
             for (int i = 0; i < N; i++) worst2 = Math.max(worst2, Math.abs(y2[i] - FIG12_Y[i]));
             System.out.println(String.format("Fig12 worst |model - bar| b=.2 at t=%.0f: %.4f", t, worst2));
             assertTrue(worst2 > 0.1, "b=.2 worst at t=" + t + ": " + worst2);
         }
         // Y1 at t = 30 is the Figure 12a curve's plateau, about .40
-        assertEquals(0.397, workingMemoryAt(0.7f, 30, null)[0], 0.005);
-        assertTrue(workingMemoryAt(0.2f, 30, null)[0] < 0.12);
+        assertEquals(0.397, workingMemoryAt(impl, 0.7f, 30, null)[0], 0.005);
+        assertTrue(workingMemoryAt(impl, 0.2f, 30, null)[0] < 0.12);
     }
 
-    @Test
+    @ParameterizedTest
+    @EnumSource(Impl.class)
     @DisplayName("Fig 12a: layer 4 holds near .09 while the list is presented (X1 at t = 4.9 in [.085, .10], b = .7)")
-    void figure12_layer4Amplitude() {
+    void figure12_layer4Amplitude(Impl impl) {
         var x = new double[N];
-        workingMemoryAt(0.7f, 4.9, x);
+        workingMemoryAt(impl, 0.7f, 4.9, x);
         System.out.println(String.format("Fig12a X1(4.9) = %.4f (figure about .09)", x[0]));
         assertTrue(x[0] >= 0.085 && x[0] <= 0.10, "X1 = " + x[0]);
     }

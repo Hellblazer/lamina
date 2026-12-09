@@ -1,8 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package com.hellblazer.lamina.dynamics;
 
+import com.hellblazer.lamina.cortical.listparse.ListParseParams;
+import com.hellblazer.lamina.dynamics.ListParseSubject.Impl;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.EnumSource;
 
 import java.util.Random;
 
@@ -10,17 +15,20 @@ import static com.hellblazer.lamina.dynamics.ListParseSerialRecall.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * Solver tests for {@link ListParseWorkingMemory} and {@link ListParseSerialRecall}, Grossberg &amp;
+ * Solver tests for the working memory and {@link ListParseSerialRecall}, Grossberg &amp;
  * Pearson (2008) LIST PARSE, against the paper's Figure 8a (whole-list recall by list length) and
- * Figure 8c (whole-list recall of 3-item lists by unrehearsed retention interval).
+ * Figure 8c (whole-list recall of 3-item lists by unrehearsed retention interval). The working memory is
+ * {@link ListParseSubject.Impl#workingMemory}: layers 4 and 6 of either circuit, behind
+ * {@link ListParseSerialRecall.Memory}.
  *
  * <p>Figure targets were read from the simulation curves of the 2008 technical-report PDF
  * (page 24) rendered at 300 dpi; read-off uncertainty is about ±2 percentage points. Nothing is
  * fitted: the parameters are the paper's Appendix values.
  *
- * <p>Tests moved to {@link ListParseSubject}: 0; legacy-only: 7. The split is decided in code by
- * {@link ListParseSplitTest} (RDR-094 Step 2).
+ * <p>Tests moved to {@link ListParseSubject}: 6; legacy-free: 1; legacy-only: 0. The split is decided in
+ * code by {@link ListParseSplitTest} (RDR-094 Step 2).
  */
+@ExtendWith(ListParseSubject.WeightsUnchanged.class)
 class ListParseSerialRecallSolverTest {
 
     private static final int   STEPS_PER_STU = 1000;
@@ -34,15 +42,16 @@ class ListParseSerialRecallSolverTest {
         {0f, 98f}, {1f, 93f}, {2f, 78f}, {3f, 62f}, {4f, 41f}, {5f, 32f}, {6f, 25f},
         {8f, 19f}, {10f, 18f}, {15f, 17f}, {18f, 17.5f}};
 
-    @Test
+    @ParameterizedTest
+    @EnumSource(Impl.class)
     @DisplayName("A0: step() is Eqs (2)-(3) term by term, chunk term omitted")
-    void stepMatchesEquations() {
+    void stepMatchesEquations(Impl impl) {
         var rng = new Random(SEED);
         int n = 7;
-        var mem = new ListParseWorkingMemory(n);
+        var mem = impl.workingMemory(n, ListParseParams.B);
         for (int trial = 0; trial < 50; trial++) {
-            var x = mem.x();
-            var y = mem.y();
+            var x = new float[n];
+            var y = new float[n];
             var in = new float[n];
             for (int i = 0; i < n; i++) {
                 x[i] = rng.nextFloat() * 1.2f - 0.1f;
@@ -60,6 +69,7 @@ class ListParseSerialRecallSolverTest {
                 ex[i] = x[i] + dt * dX;
                 ey[i] = y[i] + dt * dY;
             }
+            mem.load(x, y, new float[1]);
             mem.step(in, (float) dt);
             for (int i = 0; i < n; i++) {
                 assertEquals(ex[i], mem.x()[i], 1e-6, "X_" + i);
@@ -68,21 +78,22 @@ class ListParseSerialRecallSolverTest {
         }
     }
 
-    @Test
+    @ParameterizedTest
+    @EnumSource(Impl.class)
     @DisplayName("Span-length list stores a primacy gradient above the output threshold")
-    void primacyGradientAtSpan() {
-        var y = storedGradient(new ListParseWorkingMemory(10), 6, 0f, STEPS_PER_STU);
+    void primacyGradientAtSpan(Impl impl) {
+        var y = storedGradient(impl.workingMemory(10, ListParseParams.B), 6, 0f, STEPS_PER_STU);
         for (int i = 0; i < y.length; i++) {
             assertTrue(y[i] > OUTPUT_THRESHOLD, "Y_" + i + " = " + y[i]);
             if (i > 0) assertTrue(y[i] < y[i - 1], "primacy broken at " + i);
         }
     }
 
-    @Test
+    @ParameterizedTest
+    @EnumSource(Impl.class)
     @DisplayName("Table 3's b = .2 stores recency below threshold, so it cannot produce Figure 8a")
-    void table3ValueOfBCannotRecall() {
-        var mem = new ListParseWorkingMemory(10, ListParseWorkingMemory.PUBLISHED_E,
-                                             ListParseWorkingMemory.PUBLISHED_F, 0.2f);
+    void table3ValueOfBCannotRecall(Impl impl) {
+        var mem = impl.workingMemory(10, ListParseParams.TABLE3_B);
         var y = storedGradient(mem, 6, 0f, STEPS_PER_STU);
         for (int i = 0; i < y.length; i++) {
             assertTrue(y[i] < OUTPUT_THRESHOLD, "Y_" + i + " = " + y[i]);
@@ -101,11 +112,12 @@ class ListParseSerialRecallSolverTest {
         assertFalse(wholeListCorrect(recalled, count, 4));
     }
 
-    @Test
+    @ParameterizedTest
+    @EnumSource(Impl.class)
     @DisplayName("Figure 8a: whole-list recall by list length, 2..10, within 5 points of the paper")
-    void figure8a() {
+    void figure8a(Impl impl) {
         var rng = new Random(SEED);
-        var mem = new ListParseWorkingMemory(10);
+        var mem = impl.workingMemory(10, ListParseParams.B);
         var report = new StringBuilder();
         for (int length = 2; length <= 10; length++) {
             var y = storedGradient(mem, length, 0f, STEPS_PER_STU);
@@ -115,11 +127,12 @@ class ListParseSerialRecallSolverTest {
         }
     }
 
-    @Test
+    @ParameterizedTest
+    @EnumSource(Impl.class)
     @DisplayName("Figure 8c: 3-item lists by retention interval, within 6 points; plateau at chance 1/6")
-    void figure8c() {
+    void figure8c(Impl impl) {
         var rng = new Random(SEED);
-        var mem = new ListParseWorkingMemory(3);
+        var mem = impl.workingMemory(3, ListParseParams.B);
         for (var point : FIG_8C) {
             var y = storedGradient(mem, 3, point[0] * STU_PER_SECOND, STEPS_PER_STU);
             float pct = 100f * wholeListAccuracy(y, NOISE_SD, OUTPUT_THRESHOLD, TRIALS, rng);
@@ -130,10 +143,11 @@ class ListParseSerialRecallSolverTest {
         assertEquals(1f / 6f, plateau, 0.01f, "the gradient flattens: order is lost, items are kept");
     }
 
-    @Test
+    @ParameterizedTest
+    @EnumSource(Impl.class)
     @DisplayName("Order errors at span are mostly adjacent transpositions (Section 5.4, Figure 7)")
-    void transpositionsAreLocal() {
-        var y = storedGradient(new ListParseWorkingMemory(6), 6, 0f, STEPS_PER_STU);
+    void transpositionsAreLocal(Impl impl) {
+        var y = storedGradient(impl.workingMemory(6, ListParseParams.B), 6, 0f, STEPS_PER_STU);
         var rng = new Random(SEED);
         var scratch = new float[6];
         var recalled = new int[6];

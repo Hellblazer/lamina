@@ -1,9 +1,15 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package com.hellblazer.lamina.dynamics;
 
+import com.hellblazer.lamina.cortical.listparse.ListParseParams;
+import com.hellblazer.lamina.dynamics.ListParseSubject.Impl;
+import com.hellblazer.lamina.dynamics.fidelity.OdeFidelityChecker;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.EnumSource;
 
 import static com.hellblazer.lamina.dynamics.ListParseSelectivityTest.*;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -34,12 +40,13 @@ import java.util.List;
  * and (8) alongside the production trajectory ({@link ListParseSelectivityTest#shadowStep}); the double
  * shadow reads the production state and does not feed back.
  *
- * <p>Tests moved to {@link ListParseSubject}: 0; legacy-only: 8. The split is decided in code by
+ * <p>Tests moved to {@link ListParseSubject}: 1; legacy-only: 7. The split is decided in code by
  * {@link ListParseSplitTest} (RDR-094 Step 2).
  *
  * @author Hal Hildebrand
  */
 @Tag("slow") // long closed-loop experiment runs: excluded from the default build (pom surefire.excludedGroups)
+@ExtendWith(ListParseSubject.WeightsUnchanged.class)
 class ListParseClosedLoopTest {
 
     static final ListParseMaskingField.Params P = ListParseMaskingField.Params.published();
@@ -316,26 +323,61 @@ class ListParseClosedLoopTest {
         }
     }
 
-    @Test
-    @DisplayName("Probe: does a small seed in an unpresented item grow in the working memory alone?")
-    void probeWorkingMemorySeed() {
-        for (double seed : new double[]{1e-5, 1e-3}) {
-            var wm = new ListParseWorkingMemory(4);
-            var in = new float[4];
-            for (int s = 0; s < 15 * PER; s++) {
-                Arrays.fill(in, 0f);
-                int k = s / (5 * PER);
-                if (s % (5 * PER) < PER) in[k] = 0.1f;
-                wm.step(in, DT);
-            }
-            wm.y()[3] = (float) seed;
-            var sb = new StringBuilder(String.format("== WM alone, items 0-2 stored, Y3 seeded %.0e: Y3 after", seed));
+    /**
+     * Y3 and X3 at t+5, t+10 .. t+40 after items 0-2 are stored and Y3 is seeded, in the working memory alone:
+     * {@code {y, x}}, eight samples each.
+     */
+    private static float[][] seedTrajectory(Impl impl, double seed) {
+        var wm = impl.workingMemory(4, ListParseParams.B);
+        var in = new float[4];
+        for (int s = 0; s < 15 * PER; s++) {
             Arrays.fill(in, 0f);
-            for (int t = 1; t <= 40; t++) {
-                for (int s = 0; s < PER; s++) wm.step(in, DT);
-                if (t % 5 == 0) sb.append(String.format(" t+%d: Y3 %.2e X3 %.2e;", t, wm.y()[3], wm.x()[3]));
+            int k = s / (5 * PER);
+            if (s % (5 * PER) < PER) in[k] = 0.1f;
+            wm.step(in, DT);
+        }
+        var y = wm.y();
+        y[3] = (float) seed;
+        wm.load(wm.x(), y, wm.c());
+        var out = new float[2][8];
+        Arrays.fill(in, 0f);
+        for (int t = 1; t <= 40; t++) {
+            for (int s = 0; s < PER; s++) wm.step(in, DT);
+            if (t % 5 == 0) {
+                out[0][t / 5 - 1] = wm.y()[3];
+                out[1][t / 5 - 1] = wm.x()[3];
+            }
+        }
+        return out;
+    }
+
+    /**
+     * The probe prints; it also holds each implementation to the other: Y3 and X3 at every sample agree within
+     * the A0 relative tolerance of the kit tests ({@link OdeFidelityChecker#REL_TOL}), so a kit that drifted from
+     * the legacy working memory over 55 time units fails here. Slow-tagged with the class.
+     */
+    @ParameterizedTest
+    @EnumSource(Impl.class)
+    @DisplayName("Probe: does a small seed in an unpresented item grow in the working memory alone?")
+    void probeWorkingMemorySeed(Impl impl) {
+        for (double seed : new double[]{1e-5, 1e-3}) {
+            var mine = seedTrajectory(impl, seed);
+            var sb = new StringBuilder(String.format("== %s WM alone, items 0-2 stored, Y3 seeded %.0e: Y3 after", impl, seed));
+            for (int q = 0; q < 8; q++) {
+                sb.append(String.format(" t+%d: Y3 %.2e X3 %.2e;", 5 * (q + 1), mine[0][q], mine[1][q]));
             }
             System.out.println(sb);
+            for (Impl other : Impl.values()) {
+                if (other == impl) continue;
+                var theirs = seedTrajectory(other, seed);
+                for (int v = 0; v < 2; v++) {
+                    for (int q = 0; q < 8; q++) {
+                        assertEquals(theirs[v][q], mine[v][q], Math.abs(theirs[v][q]) * OdeFidelityChecker.REL_TOL,
+                                     (v == 0 ? "Y3" : "X3") + " at t+" + 5 * (q + 1) + ", seed " + seed + ": " + impl
+                                     + " vs " + other);
+                    }
+                }
+            }
         }
     }
 

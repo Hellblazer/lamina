@@ -45,12 +45,19 @@ ART's RDR-089 generative-loop kernel is a third LIST PARSE implementation, outsi
 population dynamics (eqs 2, 3 and 5) run on the kit, with the `ListParse*` tests that Phase 1 Step 2
 moves passing unchanged against it, the claim that one canonical laminar circuit serves both papers is
 untested in this code. The learning laws (eqs 6 and 8) and the tests that depend on them belong to the
-learning RDR (ART-q1c2.6, kit record K4). As built, Step 2 moved 21 tests; 12 run on both circuits and test
-the kit's agreement with the legacy classes; two of them also assert Figure 13's transfer times, and none
-reaches the figure's magnitudes (the other 9 are Figure 13 cases disabled on both, discovery 17). Gap 1 is
-closed at the level of the equations, not for every test that learning does not touch. Of the 62 that stay
-legacy-only, 24 touch no weight; moving them is ART-q1c2.7. The other 38 read, move or integrate W or M:
-most need the learning laws, and a few read W only to compute eq 5 by hand and need a wider kit surface.
+learning RDR (ART-q1c2.6, kit record K4). As built, Step 2 moved 21 tests and ART-q1c2.7 (lamina-s3h) moved 19 more, 40 in all; 30 run on both circuits and
+test the kit's agreement with the legacy classes. They assert: the circuit's simultaneous update, eq 3's feedback
+term by hand and the feedback option (3); 16 live Figure 13 and Figure 12 cases, two of them asserting Figure
+13's transfer times, none reaching the figure's magnitudes; the root of a lone chunk's eq 5 (1); serial recall
+at Figures 8a and 8c, the A0 of eqs 2 and 3, primacy, Table 3's b and local transpositions (6); the motor memory
+at Figure 15's intervals, its first-selection latency and the printed decay (3); and, in the slow-tagged probe
+(outside the default build), that the working memory's Y3 and X3 over 55 time units agree between the circuits
+within the A0 tolerance (1). The other 10 moved tests are Figure 13 cases disabled on both, discovery 17. Three more
+tests, on the recall and motor-memory classes, reach no legacy class and need no move. Gap 1 is closed at the
+level of the equations, not for every test that learning does not touch. Of the 41 that stay legacy-only, 3
+touch no weight and have no kit counterpart (the working memory's feedback argument, the field's constructor
+checks, the circuit's size check). The other 38 read, move or integrate W or M: most need the learning laws,
+and a few read W only to compute eq 5 by hand and need a wider kit surface.
 The legacy classes and a second copy of the constants (`ListParseParams`) stay beside the kit circuit
 until ART-q1c2.6.
 
@@ -286,7 +293,7 @@ Sources read:
 17. LIST PARSE's printed eq 5 reproduces the order and transfer times of LP08's Fig 13 winners but not
     their magnitudes, shape or sign
     (Verified, Phase 1 Step 2, ART-q1c2.1.3). The `ListParseFigure13Test` cases disabled for this reason
-    (nine of them moved tests, disabled on the legacy circuit and the kit alike) cover winner magnitude and
+    (all ten are moved tests, disabled on the legacy circuit and the kit alike) cover winner magnitude and
     ramp, chunk 6's transfer and its going negative in windows 1 to 5, chunk 5 in window 4, priming
     magnitude (primed chunks 5 to
     25% low), the winner-to-primed ratio (1.47 to 2.17 against the figure's 1.61 to 2.90), and the same
@@ -315,7 +322,8 @@ The three above concern the CG87 field, which the design rejects. The chosen des
   (discovery 14) —
   **Method**: Spike; it is the Minimum Viable Validation, Phase 1 Step 3
 - [x] The LIST PARSE tests Phase 1 Step 2 moves pass on the kit with their existing tolerances —
-  **Status**: Verified (Step 2: 12 of 12 live moved tests pass on both; 9 disabled on both) — **Method**: Spike; Phase 1 Step 2
+  **Status**: Verified (Step 2 and ART-q1c2.7: 30 of 30 live moved tests pass on both, one of them the slow-tagged probe, run with
+  `-Dsurefire.excludedGroups=none`; 10 disabled on both) — **Method**: Spike; Phase 1 Step 2
 
 ## Proposed Solution
 
@@ -371,9 +379,12 @@ construction are circuit code. The kit sees flat offsets only.
 | f1 = [C]+³/(1e-6³ + [C]+³) | `Signal.hill(0, 3, 1e-18, true)` | none |
 
 The legacy reading options (`selfInhibition`, `inputFromLayer6`, the top-down term on or off) map to
-description fields, so each is data and no role kernel branches on it. `ListParseMotorMemory`,
-`ListParseSerialRecall` and `CompetitiveQueuing` are outside the port: they read the working memory's
-state and can read the kit module's slab the same way when the legacy classes go.
+description fields, so each is data and no role kernel branches on it. `ListParseSerialRecall` and
+`ListParseMotorMemory` are outside the port but already read the kit: the first through
+`ListParseSerialRecall.Memory`, which the legacy working memory and the test subject both implement, the
+second through a Y array, so the moved recall and motor-memory tests run on the kit (ART-q1c2.7).
+`CompetitiveQueuing` is outside the port: it reads the working memory's state and can read the kit module's
+slab the same way when the legacy classes go.
 
 The default time step is the legacy masking field's documented value (5e-5). Each moved `ListParse*` test
 runs at the dt it sets today (the tests set values from 1 down to 5e-5/34; which tests move is fixed by the
@@ -580,14 +591,31 @@ unchanged; JMH cost of K1, K5 and K51 on `CartwordStepBenchmark` recorded.
 `cortical.listparse`: description record, circuit, protocol. Gates: the A0 fidelity check of eqs 2, 3
 and 5 on the production class against a double-precision reference; the `ListParse*` tests split by one
 rule, applied in code. A test stays legacy-only if its code (the test and every helper and variable it
-reaches) reads W or M (through any accessor), if it writes state into the legacy arrays, if it calls `ListParseSerialRecall` or
-`ListParseMotorMemory` (they take the legacy working memory, or its y array, as input), or if it calls
-anything outside the kit subject's surface. Every other test moves, provided a harness run of the same test on the legacy
-classes leaves W and M bit-identical; the harness checks that outside the test body. A moved test runs
+reaches) reads W or M (through any accessor), if it writes state into the legacy arrays, or if it calls
+anything outside the kit subject's surface. `ListParseSerialRecall` and `ListParseMotorMemory` are not a rule
+(ART-q1c2.7): the first takes a `ListParseSerialRecall.Memory`, which the legacy working memory and the subject
+both implement, and the second takes a Y array, so a test that calls them reaches a legacy class only through
+what it passes them. Every other test moves, provided a harness run of the same test on the legacy
+classes leaves W and M bit-identical; the harness checks that outside the test body. A test that takes no
+subject and reaches no legacy class (a recall or motor-memory unit test on arrays) is legacy-free: there is
+nothing to move. A moved test runs
 against a subject interface with one implementation per circuit, at batch size 1. Its surface is fixed
 here: reset, step, member 0 of each population variable (copied out of the slab in the kit
 implementation), and the description values chunk size, overlap, masking denominator and parameters (the
-values `ListParseFigure13Test.selfRateStep` reads). Test code only. The classification is recorded in the test classes. Moved tests keep their assertions. The kit's masking pass sums in a different order from the legacy loop, so a
+values `ListParseFigure13Test.selfRateStep` reads), widened by ART-q1c2.7 with `load` (set X, Y and C from
+outside, as a test that wrote the legacy arrays did), `workingMemory` (layers 4 and 6 alone: a circuit whose
+one chunk has W = M = 0, so C stays 0 and no weight moves) and `frozen` (the legacy circuit with learning off,
+for a test that sets an active chunk, whose learning-on legacy run would move W or M, or whose original ran with
+learning off; the kit has no learning). Test code only, apart from the `ListParseSerialRecall.Memory` interface. The classification is recorded in the test classes. Moved tests keep their assertions, with these changes to what they build or read, none to what they
+assert. `layer6FeedbackByHand` and `feedbackOption` rebuild the circuit as one self-excluded chunk over both
+items (chunk 1 of the Figure 13 field) with C = .5, because the kit's Euler bound refuses the original step of 1
+once chunks inhibit each other; `feedbackOption`'s inactive-chunk check keeps the two-chunk field at dt = .5 and
+asserts dt times .001, and the size-mismatch assertion it lost lives in `circuitRefusesMismatchedCapacity`.
+`singleChunkEquilibrium` sets X before every step instead of passing a constant. The working-memory tests run
+on a circuit with an inert chunk instead of the standalone class. `probeWorkingMemorySeed` printed only; it now
+also asserts the two circuits' Y3 and X3 agree within the A0 relative tolerance. Main code changed as well:
+`ListParseWorkingMemory` implements `ListParseSerialRecall.Memory` (`@Override` on `reset`, `step`, `y` and
+`getCapacity`) and `storedGradient` takes a `Memory`. The kit's masking pass sums in a different order from the legacy loop, so a
 moved test can fail on the kit by rounding alone (legacy passes and the two runs agree within the A0
 tolerance at every step); such a failure is reported, and its tolerance changes only by an RDR revision
 that records the measured difference.
@@ -597,7 +625,11 @@ The description record's parameters are `ListParseParams`, a copy of the constan
 depends on nothing that ART-q1c2.6 deletes; the cost is two copies of the constants until then, and the
 legacy subject converts one into the other. A legacy option `ListParseParams` cannot express (learning
 off, the all-items surround, f2 rectification, separate W and M initial values, the record constructor) is
-outside the surface. The split does not count the legacy accessors for the working memory's capacity, e, F
+outside the surface; `frozen` is the one place the subject turns learning off, and a test reads it from the
+builder, not from an option; the split test lists the three tests that may call it
+(`layer6FeedbackByHand`, `feedbackOption`, `singleChunkEquilibrium`), fails any other caller, and fails
+if one of the three stops calling it. The harness also checks, after each moved test, that the chunk of every
+`workingMemory` subject, on the kit as on the legacy circuit, is exactly 0. The split does not count the legacy accessors for the working memory's capacity, e, F
 and b or the field's item and chunk counts against a legacy-only test; a moved test reads e, F and b from
 `params()` and the counts from the population arrays' lengths, and the subject exposes nothing else.
 
@@ -605,36 +637,49 @@ The split is `ListParseSplitTest`. It parses and attributes the nine classes wit
 test's code into the helpers it calls and the variables it reads. Construction is on the surface only for
 the circuit: `ListParseCircuit.of`, `ListParseCircuit.prefixes`, and its constructor with the field and
 working memory built as its arguments. A field or a working memory built or stepped on its own is outside
-the surface. One test, `ListParseFigure13Test.selfExclusion_pinned`, trips no rule but stays legacy-only,
+the surface. Two tests trip no rule and stay legacy-only. `ListParseFigure13Test.selfExclusion_pinned`
 because its legacy run moves W and M (the self-excluded runaway opens the learning gate, LP08 eq 7); the
-split test reruns it and checks that the weights move. The split test also requires that a moved test read
-its implementation parameter, that it call no project code outside the parsed classes other than the subject
-and `cortical.listparse`, and that its class carry the W and M harness. The harness checks, after each moved
+split test reruns it and checks that the weights move. `ListParseCircuitTest.circuitRefusesMismatchedCapacity`
+because the legacy circuit joins a working memory and a field built apart and refuses a size mismatch, which the
+kit's one description cannot have; it is listed in the split test with that reason, and the split test fails if
+it stops being a test or starts tripping a rule. The split test also requires that a moved test read
+its implementation parameter and never name `Impl.LEGACY`, that it call no project code outside the parsed
+classes other than the subject, `cortical.listparse` and the recall and motor-memory classes, and that its
+class carry the W and M harness. A test that takes no subject, trips no rule and reaches no legacy member,
+`Impl.LEGACY` included, is counted legacy-free; one that trips no rule and reaches a legacy member is an error
+unless listed above. The harness checks, after each moved
 test, every legacy subject that test can read, the shared runs built before the class's tests included, and
-fails the class if moved tests ran and nothing was checked. Of the 21 moved tests, 12 run and pass on both
-implementations, so none failed on the kit by rounding; 9 are Figure 13 gaps disabled on both, as they were
-on the legacy circuit alone. `timeStepConvergedAndStable` is among the 12: the kit's Figure 13 runs are held
+fails the class if moved tests ran and nothing was checked. Of the 40 moved tests, 30 run and pass on both
+implementations, so none failed on the kit by rounding; 10 are Figure 13 gaps disabled on both, as they were
+on the legacy circuit alone. `timeStepConvergedAndStable` is among the 30: the kit's Figure 13 runs are held
 to the same convergence and stability bars as the legacy runs. The split test checks these counts against
 the classes and fails if the total moved is zero; a change that lowers a class's moved count edits this
-table first. A test can trip several rules; counted by the first it trips in the order W or M read, state write,
-recall call, outside the surface (the counts are the same in either order of the middle two), the 62
-legacy-only tests are 35 that read W or M, 9 that write legacy state, 11 that call the recall or motor
-memory classes, 6 that reach only outside the surface, and 1 kept by the harness. Two of the 6,
-`ListParseMaskingFieldSolverTest#a0_odeFidelity` and `#a0_options`, integrate learning-on state with W and
-M in it, so 24 touch no weight; they are ART-q1c2.7; `ListParseSplitTest` asserts the per-class
-counts, not these totals, so that bead recomputes them first.
+table first. A test can trip several rules; counted by the first it trips in the order W or M read, state write, outside the
+surface, the 41 legacy-only tests are 35 that read W or M, none that only write legacy state (the 9 that did
+have moved), 2 that reach only outside the surface and integrate
+learning-on state with W and M in it (`ListParseMaskingFieldSolverTest#a0_odeFidelity` and `#a0_options`, which
+wait on ART-q1c2.6), 2 that reach only outside the surface and touch no weight
+(`ListParseCircuitTest#feedbackArgumentChecks`, the working memory's feedback-argument contract, which the kit
+has no argument for, and `ListParseMaskingFieldSolverTest#validation`, the field constructor's checks, one of
+which is the legacy 64-item limit), 1 kept by the harness and 1 kept by nature. Before ART-q1c2.7 the 24
+weight-free ones were 11 that called the recall or motor-memory classes, 9 that wrote legacy state and 4 that
+reached only outside the surface; that bead moved 19 (`feedbackOption` split in two, its size-mismatch assertion
+now the kept `circuitRefusesMismatchedCapacity`), found 3 legacy-free, and kept the 2 above. `ListParseSplitTest`
+asserts the per-class counts, not these totals. The three legacy-free tests are
+`ListParseSerialRecallSolverTest#readoutOmitsAndSorts` and `ListParseMotorMemorySolverTest#stepMatchesEquations`
+and `#gateClosesFast`; they reach no legacy class, so there is no second circuit to run them on.
 
-| Class | Moved | Legacy-only |
-|---|---|---|
-| ListParseCircuitTest | 1 | 3 |
-| ListParseClosedLoopTest | 0 | 8 |
-| ListParseExperimentSmokeTest | 0 | 3 |
-| ListParseFigure13Test | 20 | 8 |
-| ListParseMaskingFieldSolverTest | 0 | 19 |
-| ListParseMotorMemorySolverTest | 0 | 5 |
-| ListParseNormalizationProbeTest | 0 | 1 |
-| ListParseSelectivityTest | 0 | 8 |
-| ListParseSerialRecallSolverTest | 0 | 7 |
+| Class | Moved | Legacy-free | Legacy-only |
+|---|---|---|---|
+| ListParseCircuitTest | 3 | 0 | 2 |
+| ListParseClosedLoopTest | 1 | 0 | 7 |
+| ListParseExperimentSmokeTest | 0 | 0 | 3 |
+| ListParseFigure13Test | 26 | 0 | 2 |
+| ListParseMaskingFieldSolverTest | 1 | 0 | 18 |
+| ListParseMotorMemorySolverTest | 3 | 2 | 0 |
+| ListParseNormalizationProbeTest | 0 | 0 | 1 |
+| ListParseSelectivityTest | 0 | 0 | 8 |
+| ListParseSerialRecallSolverTest | 6 | 1 | 0 |
 
 #### Step 3: The selective field on the kit
 
@@ -732,7 +777,7 @@ and `lamina-8jf` (Phase 1 Step 4).
 ### Contradiction Check
 
 Gap 1 asked for every `ListParse*` test passing on the kit; this design moves only the tests Phase 1 Step 2
-classifies as movable (no W or M read, no state writes, no serial-recall or motor-memory use, nothing
+classifies as movable (no W or M read, no state writes, nothing
 outside the subject surface); K4 decides only the first of these. Gap 1's text is narrowed to say so. Gap 2 asked for selectivity from 205 to 3,609
 chunks; the design commits to 205, and discovery 13 records why. No other contradictions found between
 research findings, design principles, and proposed solution.
@@ -803,3 +848,4 @@ not copied here: they live in the T2 gate records, which keeps the design sectio
 - 2026-12-06: Close critique findings fixed in the text (critique `dyad_rdr/094-close-critique-2026-12-06-r1`): Gap 1 states what the moved tests cover and the 26 weight-free legacy-only tests (ART-q1c2.7); Gap 2 and discovery 13 state that 205 chunks is in sample and the hold-out missed its 80 of 80 bar; discovery 16 records the Step 1 cost; the rate-gate scenario is deferred to ART-q1c2.2.6; the hold-out gates agreement only; checklist boxes ticked.
 - 2026-12-06: Close critique round 2 findings fixed in the text (`dyad_rdr/094-close-critique-2026-12-06-r2`): Gap 1 no longer says deletion of the legacy classes stops waiting on the learning RDR; the RDR-031 row states the figure clause is not met; discovery 17 records the Fig 13 gaps; Failure Modes states the slow gates are outside CI and names ART-q1c2.2.13 for the run; the by-reason counts give their order.
 - 2026-12-06: Fix-check residuals corrected: 24 weight-free legacy-only tests, not 26 (two integrate learning-on state); the RDR-031 figure clause is met in part; discovery 17 names shape, sign and chunk 5; Failure Modes names which oracle comparisons are slow; rule order matches the split test.
+- 2026-12-09: Step 2 table and rule amended to the moved tests (lamina-s3h, ART-q1c2.7): 19 of the 24 weight-free legacy-only tests moved, 3 are legacy-free and 2 stay (their reasons in Step 2), and `feedbackOption`'s size-mismatch assertion is the new kept test `circuitRefusesMismatchedCapacity`; the probe asserts trajectory agreement and stays slow-tagged; `frozen` has an allowlist of three tests and the working-memory chunk is checked at 0 on both circuits; the recall and motor-memory classes are not a rule since `ListParseSerialRecall` takes a `Memory`; the subject gains `load`, `workingMemory` and `frozen`; 40 moved, 30 run on both, 10 disabled on both; 41 legacy-only.

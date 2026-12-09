@@ -1,10 +1,16 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package com.hellblazer.lamina.dynamics;
 
+import com.hellblazer.lamina.cortical.listparse.ListParseDescription;
+import com.hellblazer.lamina.cortical.listparse.ListParseParams;
+import com.hellblazer.lamina.dynamics.ListParseSubject.Impl;
 import com.hellblazer.lamina.dynamics.fidelity.ListParseMaskingFieldEq5;
 import com.hellblazer.lamina.dynamics.fidelity.OdeFidelityChecker;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.EnumSource;
 
 import java.util.Random;
 
@@ -27,9 +33,10 @@ import static org.junit.jupiter.api.Assertions.*;
  * {@code X = (.2, .1, .3)}, layer 6 {@code Y = (.3, .05, .2)}, {@code C = (2e-6, 1e-6, .5)}, so
  * {@code f1(C) = (8/9, 1/2, 1)}. Overlaps K∧J: (0,1)=1, (0,2)=0, (1,2)=1, diagonal = sizes.
  *
- * <p>Tests moved to {@link ListParseSubject}: 0; legacy-only: 19. The split is decided in code by
+ * <p>Tests moved to {@link ListParseSubject}: 1; legacy-only: 18. The split is decided in code by
  * {@link ListParseSplitTest} (RDR-094 Step 2).
  */
+@ExtendWith(ListParseSubject.WeightsUnchanged.class)
 class ListParseMaskingFieldSolverTest {
 
     private static final ListParseMaskingField.Params P = ListParseMaskingField.Params.published();
@@ -293,13 +300,20 @@ class ListParseMaskingFieldSolverTest {
 
     // ------------------------------------------------------------------ equilibrium of Eq (5)
 
-    @Test
+    @ParameterizedTest
+    @EnumSource(Impl.class)
     @DisplayName("Eq(5) equilibrium: a lone chunk settles at the root of -.1C + (1-C)(20/11 X W + .001 f1) - 2(1+C) f1 = 0")
-    void singleChunkEquilibrium() {
+    void singleChunkEquilibrium(Impl impl) {
         float x0 = 0.1f;
-        var f = new ListParseMaskingField(1, new int[][]{{0}}, P.withLearning(false));
+        // the field ran alone with learning off and X held at x0; here X is set to x0 before every step, so
+        // the chunk reads x0 (the circuit's own layer 4 and 6 move off it and are not read)
+        var f = impl.frozen(ListParseDescription.of(1, new int[][]{{0}}, ListParseParams.published()));
         var x = new float[]{x0};
-        for (int s = 0; s < 400_000; s++) f.step(x, x, 5e-5f);   // 20 time units
+        var none = new float[1];
+        for (int s = 0; s < 400_000; s++) {                       // 20 time units
+            f.load(x, f.y(), f.c());
+            f.step(none, 5e-5f);
+        }
         // root by bisection in double. J = 1: Σ_k f1 K(1+K∧J)/Σ K(1+K∧J) = f1 exactly (self-inclusive)
         double lo = 0, hi = 1e-3;
         for (int it = 0; it < 200; it++) {
