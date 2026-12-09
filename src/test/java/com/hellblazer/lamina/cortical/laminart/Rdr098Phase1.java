@@ -592,7 +592,7 @@ final class Rdr098Phase1 {
                                       + "V1 layer 4 y over the line cells 6 to 43: largest |y| %s%n"
                                       + "V1 layer 2/3 z at cells 47 to 51: largest %s (row %d, plane %s, cell %d)%n"
                                       + "V1 layer 2/3 z over the line cells 6 to 43: largest %s%n"
-                                      + "reference: G&R 2000 reports layer 4 'only slightly above zero' (a simulation, no numeric bar); G&W 2001 and R&G 2001 put the layer 2/3 bar at %s%n"
+                                      + "reference: G&R 2000 reports layer 4 'only slightly above zero' (a simulation, no numeric bar); the layer 2/3 bar %s is R&G 2001's output threshold%n"
                                       + "report only; the per-cell table is %s.table.tsv%n",
                                       setting.label(), wMinusScale, v21, v21 == 0 ? "off" : "on",
                                       diagnosticSupport(wMinusScale, v21),

@@ -55,7 +55,13 @@ class Rdr098Phase1Runs {
     @BeforeAll
     static void ownDirectoryForOffDecisionRuns() { Rdr098Phase1.requireOwnDirectory(CAP, V21, DIR); }
 
-    static Stream<Arguments> settings() { return Rdr098Phase1.all().stream().map(s -> Arguments.of(s.label(), s)); }
+    /** Optional selection: comma-separated setting labels, and {@code diag} for the step 4 diagnostic; unset runs everything. */
+    static final java.util.Set<String> ONLY = System.getProperty("rdr098.phase1.only") == null ? null
+            : java.util.Set.of(System.getProperty("rdr098.phase1.only").split(","));
+
+    static Stream<Arguments> settings() {
+        return Rdr098Phase1.all().stream().filter(s -> ONLY == null || ONLY.contains(s.label())).map(s -> Arguments.of(s.label(), s));
+    }
 
     @ParameterizedTest(name = "{0}")
     @MethodSource("settings")
@@ -71,6 +77,7 @@ class Rdr098Phase1Runs {
     @ParameterizedTest(name = "W- {0}")
     @MethodSource("diagnosticScales")
     void layer6OnlyDiagnostic(double wMinusScale) {
+        org.junit.jupiter.api.Assumptions.assumeTrue(ONLY == null || ONLY.contains("diag"), "diagnostic not selected");
         var d = Rdr098Phase1.diagnose(wMinusScale, V21, ROOT, SPEC);
         assertNotNull(d.report());
     }
