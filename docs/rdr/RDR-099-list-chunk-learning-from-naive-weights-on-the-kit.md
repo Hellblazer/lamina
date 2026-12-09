@@ -2,12 +2,12 @@
 title: "List-chunk learning from naive weights on the laminar kit"
 id: RDR-099
 type: Architecture
-status: draft
+status: accepted
 priority: medium
 author: Hal Hildebrand
 reviewed-by: self
 created: 2026-12-09
-accepted_date:
+accepted_date: 2026-12-09
 related_issues: [lamina-fs7]
 ---
 
