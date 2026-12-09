@@ -50,7 +50,7 @@ precision; the unrounded values are in `g08_gate.out`. The test asserts that the
 analytic fixed point on a pinned input and against the legacy `ListParseFigure13Test.weightsUnmoved` double drift. Every count
 exceeds 1e5; the smallest is 9.47e5 (k = 5, item 5). That is the RDR's prediction (discovery 2), recorded and not
 asserted. Phase 3 control (g) compares its 100-presentation change against the per-item change figures in
-`g08_gate.out` (exact and first order columns).
+`g08_gate_printed.out` (exact and first order columns).
 
 A dt/2 run (2.5e-5) changes B by at most 5.5e-4 and the 100-presentation change by at most 1.4e-3 relative, and
 keeps the window winners. Control (h) belongs to Phase 3; this is not that control.
@@ -239,8 +239,8 @@ mutation of the production class, run with the test class and then reversed (the
 2^-8, compensated, batch 1, 205 chunks, 410 trials, one cold JVM, revision eb432fe with this bead's files uncommitted. It ran twice, the host set by
 `lab-remote`'s own placement, and the two records are `span_cost_qwent.out` (qwent, AMD Ryzen AI Max+ 395, 8 processors in the grant, Java 25.0.5.1) and
 `span_cost_hellmini.out` (hellmini, Apple M5 Pro, `lab-m` run as `lab-mac-m`, Java 25.0.3). The qwent record is from the program before one descriptive
-line was reworded (its "horizon ... at most" line is imprecise: a trial runs to its crossing plus 1,280 steps, which can pass the horizon); the numbers do not
-depend on it. A third run pinned to qwent was cancelled while queued behind CI.
+line was reworded (its "horizon ... at most" line is imprecise: the program now says a trial ends 5 time units, 1,280 steps, after its crossing, or at the
+horizon of 7,680 steps when nothing crosses); the numbers do not depend on it. A third run pinned to qwent was cancelled while queued behind CI.
 
 | | qwent | hellmini |
 |---|---|---|
@@ -250,10 +250,10 @@ depend on it. A third run pinned to qwent was cancelled while queued behind CI.
 | 440 passes and 23 checkpoints | 2,800 s, **.78 h** | 1,837 s, **.51 h** |
 | bound above: the 2-pass runner time x 220 (a checkpoint charged to every pass) | 4,356 s, 1.21 h | 2,884 s, .80 h |
 
-A trial runs to its crossing (3,639 to 4,324 steps at W(0), mean 3,773, probe record) plus 1,280 steps, about 5,050 steps, so a step costs about 6.0
-microseconds on qwent. The RDR's "about 3,900 steps" is the crossing alone. The estimate assumes a trial costs what it does at W(0); the crossing step
-sets a trial's length. A trial with no crossing runs to T_END = 30, 7,680 steps, 1.5 times the average, so even if every trial ran that long the slower
-host's estimate would be about 1.2 h, under the threshold.
+A trial is 3,639 to 4,324 steps in all (probe record), mean 3,773, so a step costs about 8.0
+microseconds on qwent (.0301 s over 3,773 steps). The RDR's "about 3,900 steps" is the whole trial, not the crossing alone. The estimate assumes a trial costs what
+it does at W(0); the crossing step sets a trial's length. A trial with no crossing runs to T_END = 30, 7,680 steps, 2.04 times the mean, so even if every trial ran
+that long the slower host's estimate would be about 1.6 h, under the threshold.
 
 Decision, by the RDR's declared rule: the slower host's .78 h is under 4 h, so **seeds 6 to 9 run the full 440 passes**, and E1 and E1c apply on every seed.
 The 40-pass alternative is not used.

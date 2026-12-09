@@ -221,7 +221,7 @@ class InstarLawTest {
         }
     }
 
-    /** A negative chunk activity opens no gate: f and f2 are rectified (RDR-099 OR-4 reading, eq 9 and eq 7). */
+    /** A negative chunk activity opens no gate: f and f2 are rectified (RDR-099 OR-7 reading, eq 9 and eq 7). */
     @Test
     void aNegativeActivityLeavesTheWeightsBitEqual() {
         var w = rows(2, new int[][] {{0, 1}}, new float[][] {{.4f, .3f}});

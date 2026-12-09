@@ -172,16 +172,16 @@ repository's own records and two spikes, and finds that H2 has already been answ
 - Code: `ListParseKitCircuit`, `ListParseDescription` (`of`, `prefixes`), `ListParseParams`, `Kg14Circuit`,
   `Kg14Description`, `Kg14Params`, `WeightedSum`, `SparseRows`, `AreaPair`, the legacy `ListParseMaskingField`
   and `MaskingField`, and a census of the tests that use the legacy classes (099-research-8).
-- Spike 1, 2026-12-09: `docs/masking-field/rdr-099/spike_eq12_scale.py` and `spike_eq12_scale.out`. KG14
-  probe equations in double, explicit Euler at dt 2^-8, CHOSEN gains, the off-set feedforward reading, weight
-  draw seed 5, the five lists [0], [0,1], [2,0,1], [0,1,2,3] and [3,1,4,2]. Each trial runs to the first c > .2
-  and then 5 more time units, per KG14's protocol. Learning stays off; the spike measures what eq 12 would do
-  along that trajectory. Its eq 12 sum runs over all items, where OR-3 below fixes the chunk's own items;
-  the two agree for the winner, and the all-items sum overstates non-winner learning, so N3's evidence from it
-  is conservative.
+- Spike 1, 2026-12-09: `docs/masking-field/rdr-099/spike_eq12_scale.py` and `spike_eq12_scale.out`. KG14 probe
+  equations in double, explicit Euler at dt 2^-8, CHOSEN gains, the off-set feedforward reading, weight draw
+  seed 5, the five lists [0], [0,1], [2,0,1], [0,1,2,3] and [3,1,4,2]. Each trial runs to the first c > .2 and
+  then 5 more time units, per KG14's protocol. Learning stays off; the spike measures what eq 12 would do
+  along that trajectory. Its eq 12 sum runs over all items, as OR-3 below now reads it; the winner's learning
+  is the same under either sum, and a non-winner's is the printed law's.
 - Spike 2, 2026-12-09: `docs/masking-field/rdr-099/spike_rate_dt_kahan.py` and `.out` (099-research-6). The
-  same equations with eq 12 applied (OR-3 sum), lists [0,1], [2,0,1], [0,1,2,3]: the measured rate against the
-  gate integral, step halving, and a compensated FP32 pair against plain FP32 and double.
+  same equations with eq 12 applied (sum over the chunk's own items, the earlier OR-3 reading, equal to the
+  printed sum for the winner), lists [0,1], [2,0,1], [0,1,2,3]: the measured rate against the gate integral,
+  step halving, and a compensated FP32 pair against plain FP32 and double.
 
 #### Dependency Source Verification
 
@@ -190,8 +190,8 @@ repository's own records and two spikes, and finds that H2 has already been answ
 | KG14 eq 12 and 13 | Yes (T3 e4124405) | dW_ij/dt = α f(c_j)[(1 − W_ij) x_i − W_ij Σ_{k≠i} x_k], α = .001, gate f(c) = c²/(c² + .75²). Fixed point: the time average of x_i/Σ_k x_k while f(c_j) > 0. "Learning occurred only when an item sequence was presented, and a list chunk was selected" (522fe8d5). |
 | KG14 protocol | Yes (T3 522fe8d5, 2955ac44, 80a8f30b) | Trial k presents sequence ((k−1) mod 205) + 1. Pulses and gaps are .75 units. "Each learning trial was ended five simulation time units after a list chunk wins the competition." Unsupervised runs use balanced weights, slow learning, 5 items and 205 chunks of lengths 1 to 4. Counts: by trial 90,000 each sequence had been presented 442 times. The listed counts are not consistent with one another (54,000 trials cannot give 298 presentations of each of 205 sequences). No convergence trial is stated. |
 | G08 eqs 3, 6, 7, 8 | Yes (T3 9841c6e5, 4d683652, dbdeedd2) | Eq 6: a1 f2(C_j)[(1 − W_ij) d1 X_i − h1 W_ij Σ_{k≠i} X_k], with a1 = d1 = 1 and h1 = 2. Eq 7: f2 has half-point 1e-5. Eq 8: dM_ji/dt = a2 f2(C_j)[Y_i − M_ji]. a2 was not retrieved; the legacy class assumes 1. Initial W = .001 over restricted wiring. Eq 3's top-down term is omitted for Figs 6 to 9; nothing retrieved states it for Figs 12 and 13. No learning result and no presentation count are in T3. |
-| `SparseRows` | Yes | `value` is a plain float[] that `WeightedSum` reads in phase A, so a learning law can write it in place with no copy. |
-| `AreaPair.step` | Yes | Unstaged path: bind, phase A of both modules, phase B of both, swap. Staged path (K57): adds phase A', the algebraic chain and the equilibrium stages. `Kg14Circuit` and `ListParseKitCircuit` use the three-argument constructor (no chain); whether either module has equilibria, which would also stage the pair, was not checked (Phase 1 Step 2 asserts it). |
+| `SparseRows` | Yes | `value` is a plain float[] that `WeightedSum` reads in phase A. `Rows` cloned it at construction, so a write never reached the kernel (found in Phase 1 Step 2). `Rows` now shares the array (`SumPassSharesWeightsTest`), and a law writes it in place with no copy. |
+| `AreaPair.step` | Yes | Unstaged path: bind, phase A of both modules, phase B of both, swap. Staged path (K57): adds phase A', the algebraic chain and the equilibrium stages. `Kg14Circuit` and `ListParseKitCircuit` use the three-argument constructor (no chain); neither circuit is staged: `Kg14Circuit.staged()` and `ListParseKitCircuit.staged()` are false (`Kg14LawCircuitTest`, `ListParseUnstagedTest`). |
 
 ### Key Discoveries
 
@@ -222,19 +222,28 @@ repository's own records and two spikes, and finds that H2 has already been answ
    to 1 − exp(−γ_j) within 5e-5 relative. Over the 439 presentations of each list in 90,000 trials (the paper
    says 442), a chunk of 2, 3 or 4 items closes 1.3%, 2.1% or 3.0% of its distance (1 − exp(−439 γ_j)).
    Reaching 99% takes 6.6e4 to 1.6e5 presentations of the chunk's own list. The largest non-winner gate
-   integral on any of the five trials is at most .08% of the winner's (5 of 205 lists; Phase 0 Step 1 covers
-   all). Under the printed α and the Fig 6A-matched x scale, eq 12 learns in the right chunk and in the right
-   direction, but moves the weights only a few percent in the span Fig 11 reports.
+   integral on any of the five trials is at most .08% of the winner's. Over all 205 lists it is at most .077%
+   on seed 5 and .12% over seeds 5 to 9 (seed 7; `probe_eq12_printed.out`). Under the printed α and the Fig
+   6A-matched x scale, eq 12 learns in the right chunk and in the right direction, but moves the weights only
+   a few percent in the span Fig 11 reports.
 4. Plain FP32 cannot hold KG14's increments either (Verified, spikes 1 and 2). The winner's largest per-step
-   |ΔW| at dt 2^-8 is 7.0e-10 to 1.5e-9. Half an FP32 ulp at its weights (.20 to .57; an ulp is the gap between
-   adjacent floats) is 7.5e-9 to 1.5e-8, so each of the measured increments is 5% to 10% of half an ulp, and
-   round-to-nearest drops it. Over 400 trials' worth of increments (about 1.6e6 steps) plain FP32 moves a
-   weight by at most 2e-8 where double moves it 2.2e-5 to 3.6e-4. G08's increments on .001 are below 6e-11,
-   half an ulp there, until learning takes off (Gap 3). The papers' own scale therefore does not remove the
-   precision problem.
+   |ΔW| at dt 2^-8 is 7.0e-10 to 1.5e-9. Half an FP32 ulp at its weights (.20 to .57; an ulp is the gap
+   between adjacent floats) is 7.5e-9 to 3.0e-8. The largest per-step increment on any chunk is 1.5e-9 on seed
+   5 and 2.7e-9 over seeds 5 to 9, which is at most 9.9% of half an ulp on seed 5 and 19.6% over seeds (seed
+   8), and round-to-nearest drops it. Over 400 trials' worth of increments (about 1.6e6 steps) plain FP32 does
+   not move a weight: the "2e-8" the spike printed is the offset of the float32 start from the double start
+   (spike 2's plain "changes" equal float32(W0) − W0 for all three weights), `precision.out` shows net
+   movement 0 on every tap, and control (d) shows 0 of 705 taps moved in a pass. Double moves the spike's
+   weights by 2.2e-5 to 3.6e-4. G08's increments on .001 are below 6e-11, half an ulp there, until learning
+   takes off (Gap 3). The papers' own scale therefore does not remove the precision problem.
 5. A compensated FP32 pair holds the increments (Verified, spike 2). Kahan summation keeps a second float per
-   weight that carries the rounding error the first drops. Over the same 1.6e6 steps it tracks double within
-   1.1e-8 absolute, and its first float alone, the value a kernel would read, within 1.3e-9 of the pair's sum.
+   weight that carries the rounding error the first drops. With the update written in the Technical Design the
+   exact value is hi − lo (spike 2 added lo, so its figures of 1.1e-8 and 1.3e-9 are void). In the production
+   `InstarLaw` at the spike's scale (`precision.out`: 7 weights, gate pinned at f = .5, increments 7.2e-10 to
+   1.5e-9 on every one of 1.6e6 steps, an upper bound on 400 trials) hi − lo tracks double within 3.6e-10
+   absolute. That error is set by FP32 rounding of the increment's cancellation: the one-tap case without
+   cancellation gives 2.5e-13. hi alone, the value the kernel reads, is within 8.5e-9 of double, up to half an
+   ulp, and |lo| is 2.0e-10 to 8.7e-9. In this pinned run double moves a weight by 1.1e-3 to 2.3e-3.
 6. KG14's other printed input amplitude cannot be used without refitting (Verified, spike 1). Eq 2 on p. 9
    gives the input as .01; p. 10 gives .1, which RDR-094 measure 4 called a misprint. With input .1 and the
    CHOSEN gains, 4-item lists pick a 3-item chunk at t = 3.85, before the fourth item arrives. Restoring
@@ -265,11 +274,14 @@ repository's own records and two spikes, and finds that H2 has already been answ
   **Status**: Unverified as a reproduction, accepted as the field of record. RDR-094 chose them for exact
   selection with frozen weights, lamina-8jf confirmed them out of sample, and RDR-094 discovery 12 records
   that KG14's printed model is not the one it simulated. No learning data was used to choose them, so a
-  learning result is not in-sample for them, and every KG14 outcome here is about the kit's KG14-shaped
-  field. — **Method**: Source Search (RDR-094 records)
-- [ ] KG14's unstated trial details (rest between trials, the crossing rule, eq 12's sum over the chunk's own
-  items) do not decide the outcome — **Status**: Unverified — **Method**: Spike. Phase 0 Step 1 counts, along
-  every trial, the steps where the own-items and all-items sums differ while a gate is open.
+  learning result is not in-sample for them, and every KG14 outcome here is about the kit's KG14-shaped field.
+  RDR-094's re-fit (e7d897e, outcome O4a) found 231 of 1,276 gain points that meet Fig 6A and none that also
+  selects at 64 and 205 chunks; CHOSEN stays the field of record and is labelled as failing Fig 6A (RDR-100).
+  — **Method**: Source Search (RDR-094 records)
+- [ ] KG14's unstated trial details (rest between trials, the crossing rule, whether eq 12's sum runs over the
+  chunk's own items or every item; OR-3 takes every item, as printed) do not decide the outcome — **Status**:
+  Unverified — **Method**: Spike. Phase 0 Step 1 counts, along every trial, the steps where the own-items and
+  all-items sums differ while a gate is open.
 
 ## Proposed Solution
 
@@ -311,10 +323,9 @@ the field was already validated under, not because it helps learning.
   KG14's selection threshold (eq 11). A trial with no crossing by `Kg14Params.T_END` = 30 (the probe's
   horizon, an engineering cap) ends there with no winner. After a crossing the trial runs 5 more units,
   whatever the time, as KG14 states.
-- OR-3: eq 12's Σ_k x_k runs over the chunk's own items, the items it is connected to (G08's prose: learned
-  weights are "competitively distributed among all the items that succeed in activating C_j", T3 dbdeedd2).
-  The all-items reading differs only while f(c_j) is open and an item outside J is active, which cannot
-  happen when the exact chunk wins. Phase 0 Step 1 counts such steps.
+- OR-3: eq 12's and eq 6's Σ_{k≠i} runs over every item, as printed (eq 13's equilibrium is x_i / Σ_k x_k),
+  including active items outside the chunk (owner decision 2026-12-09). For the winning chunk of its own list
+  the two agree; only non-winner chunks differ.
 - OR-4: KG14's input amplitude is .01 (discovery 6).
 - OR-5: G08 eq 8's a2 = 1, as in the legacy class (not retrieved from the paper). With top-down off, M does
   not feed back, and a2 affects no G08 outcome. Under OR-6's second reading it does, and the record says so.
@@ -327,6 +338,11 @@ the field was already validated under, not because it helps learning.
   closed-loop "reset" runs kept peak C and f2 constant over 50 presentations (discovery 7), so the reading is
   not expected to decide the outcome (inferred from those runs, which used the P4 field, not the Fig 13
   field).
+- OR-7: the learning gates are f of eq 9 and f2 of eq 7 applied to [c]+ (`Signal` rectified), as in the c
+  dynamics (RDR-094) and the legacy `rectifyF2` default. KG14 does not print the rectification; the kit takes
+  it from Carpenter & Grossberg 1987 A22-A23, as in RDR-094 (ledger T2 dyad_rdr/ledger-kg14-2026-12-09, K19).
+  The printed f is even in c, so an unrectified gate would open on the deeply negative c of masked chunks. N3
+  tests the equation under this reading. The record reports f at the negative c of non-winners.
 
 ### What the papers do not state, and how the design handles it
 
@@ -351,16 +367,18 @@ the field was already validated under, not because it helps learning.
 Notation. T_j is the target of multi-item chunk j: x_i/Σ_{k∈J} x_k over its items, from x at the start of the
 gate-open part of its own list's trial at trial 0. x is frozen then (STORE 2 changes x only while an input is
 on), so T_j is a fixed vector under OR-1. d_j(k) = ‖W_j(k) − T_j‖ / ‖W_j(0) − T_j‖ is the fraction of the
-starting distance still left after trial k. Singletons start at W = 1, their fixed point, so they have no d_j
-and are scored only for selection. γ_j is chunk j's gate integral on its own trial (discovery 3). A
-checkpoint freezes the weights, presents all 205 lists from rest (batched; the weights are shared, so
-batching is exact) and records each pick. Checkpoints come at trial 0 and after every 20 passes, 23 in all.
+starting distance still left after trial k. W is the exact value hi − lo of the compensated pair, in double;
+controls (b), (c), (f), d_j and the records read it, and the frozen copy for a checkpoint is float(hi − lo).
+Singletons start at W = 1, their fixed point, so they have no d_j and are scored only for selection. γ_j is
+chunk j's gate integral on its own trial (discovery 3). A checkpoint freezes the weights, presents all 205
+lists from rest (batched; the weights are shared, so batching is exact) and records each pick. Checkpoints
+come at trial 0 and after every 20 passes, 23 in all.
 
 Each criterion is stated in pairs, what must emerge and what must not:
 
 - E1 must emerge: each multi-item chunk moves toward its own list's normalised pattern. At the end of the
-  span, d_j < 1 for all 200 multi-item chunks. E1 alone is weak (any movement passes it); the rate is held
-  by controls (b), (c) and (f) and by the restated prediction below.
+  span, d_j < 1 for all 200 multi-item chunks. E1 alone is weak (any movement passes it); the rate is held by
+  controls (b) and (f) and by the restated prediction below; (c) holds the step-size error.
 - E1c measures convergence, KG14's "parallel to ground truth": d_j ≤ .1 at the end of the span for all 200.
 - E2 must emerge: each list's own chunk wins its list. The pick is exact (same items, same order) for 205 of
   205 lists at every checkpoint, and the winner of every learning trial is that trial's list's own chunk.
@@ -386,14 +404,19 @@ Controls, which must all hold before any outcome is read:
   start) and 1 − d_j within 1e-3 relative. A crossing one step apart shifts a trial's end by one step, worth
   about 1/1300 of its gate integral (inferred, not measured); the bound allows it.
 - (c) Halving the step to dt 2^-9 over 2 passes gives the same winners, and ΔW and 1 − d_j within 1e-2
-  relative. Spike 2 measured the step error itself at 3.0e-4 to 9.9e-4 on 1 − d_j and 1.3e-3 to 5.1e-3 on
-  ΔW, so a 1e-3 bound would fail on Euler error alone; 1e-2 still catches any rate error of 1% or more
-  (099-research-6).
-- (d) A plain FP32 weight run over 1 pass moves no weight (discovery 4).
+  relative. Spike 2 measured the step error itself at 3.0e-4 to 9.9e-4 on 1 − d_j and 1.3e-3 to 5.1e-3 on ΔW,
+  so a 1e-3 bound would fail on Euler error alone; 1e-2 still catches a step-dependent error of 1% or more. A
+  constant-factor rate error is the same at both steps and passes (c); (b) and (f) catch it (source mutation
+  `Kg14Params.LEARNING_RATE` = .00101: (b) dW 1.0e-2, (f) 1.0e-2, (c) passes) (099-research-6).
+- (d) A `Precision.PLAIN_FP32` weight run over 1 pass moves no weight: every hi is bit-equal to its start
+  (control (d) reads hi), and the compensated run over the same pass moves every multi-item chunk.
 - (e) The scorer refuses to score while any declared record is missing.
-- (f) For every multi-item chunk, 1 − d_j after its first own trial equals 1 − exp(−γ_j), with γ_j from Phase 0
-  Step 1's probe run, within 1e-3 relative (spike 2: within 5e-5). This ties the kit's rate to an independent
-  computation: a law 7 times too fast or 1000 times too slow fails it.
+- (f) For every multi-item chunk, 1 − d_j after one own trial from W(0) equals 1 − exp(−γ_j), with γ_j from
+  Phase 0 Step 1's probe run, within 1e-3 relative (spike 2: within 5e-5). It is checked twice: with one trial
+  per chunk from W(0), and on the chunk's own increment in the sequential run (the weights just before and
+  just after that chunk's own trial in pass 1), so the .26% to .68% that earlier sibling trials move a chunk
+  does not enter. This ties the kit's rate to an independent computation: a law 7 times too fast or 1000 times
+  too slow fails it.
 
 The spike's prediction is restated from Phase 0 Step 1's full-field γ_j before Phase 2 runs: predicted
 1 − d_j(end) = 1 − exp(−440 γ_j) for each chunk. Spike 1 puts the median between .005 and .05. A measured
@@ -401,10 +424,9 @@ median 1 − d_j that differs from the restated prediction by more than 10% rela
 passing, is a harness fault (U0 below), because the two measure the same quantity. Small departures are
 expected from N3-sized learning on other lists' trials and from γ_j changing as W moves; 10% bounds both.
 
-Seed 5 runs the full span. Seeds 6 to 9 also run the full span if Phase 1 Step 5 measures one seed's full
-span at 4 hours or less on `lab-m`. Otherwise they run 40 passes each, which tests E2, N1, N2 and N3; E1 and
-E1c are not applicable on those seeds, and they rest on seed 5. This contingency is declared here so that the
-choice cannot be made after seeing results.
+Seed 5 runs the full span. Phase 1 Step 5 measured one seed's full span at .78 h on qwent (`lab-m`; bound 1.21
+h; hellmini .51 h; `span_cost_qwent.out`), below the 4 hours the rule names, so seeds 6 to 9 also run the full
+span, and E1 and E1c apply on every seed. Recorded 2026-12-09 in the README, before any Phase 2 run.
 
 ### Outcomes (KG14 target), ordered; the first that applies is the outcome
 
@@ -460,6 +482,10 @@ presentation) after every 10.
   every multi-item chunk (the estimate is first order in a change that small); (h) halving the step to 2.5e-5
   over one presentation keeps the winners and the accumulated rate within 1e-2 relative; (e) as above.
 
+Under RDR-100 (decision 3, `docs/rdr/RDR-100-printed-equations-as-the-spec.md`) the Fig 13 winner order of GE2
+and control (i), and Critical Assumption 1's figure-scale match (discovery 1), are reported, not scored. GE2
+and GN1 keep their scored form, restated against checkpoint 0 by lamina-fs7.14.
+
 Outcomes, ordered, under each reading of OR-6:
 
 - GL0, no outcome: a control fails. Fix the harness and rerun.
@@ -479,16 +505,16 @@ Any outcome closes the G08 learning question in this RDR on the same terms as th
 
 One component integrates both instars, since G08 eq 6 and KG14 eq 12 have the same form. A second integrates
 G08's outstar, eq 8. Constants are description data, so the component never branches on a circuit.
+`PLAIN_FP32` exists for control (d) and the Phase 4 absorption assertions, where an increment below half an
+ulp must be dropped (carry item 3).
 
 ```text
-// Illustrative — verify signatures against the kit during implementation
-InstarLaw(rate a, d, h, Signal gate, gateSource (upper slab, C or c), itemSource (lower slab, X or x),
-          SparseRows w, float[] wLo)   // eq 6: a=1, d=1, h=2, gate f2;  eq 12: a=.001, d=h=1, gate f
-  update(lowerCur, upperCur, dt):
-     for each chunk j, each tap i of row j:
-        inc = dt * a * gate(C_j) * ((1 - W_ij) d x_i - h W_ij * Σ_{k in row j, k≠i} x_k)
-        compensated add of inc into (w.value[ij], wLo[ij])
-OutstarLaw(rate a2, Signal gate, gateSource, ySource, float[] m, float[] mLo)   // eq 8
+InstarLaw(float a, float d, float h, Signal gate, int gateAt, int itemAt, SparseRows w, float[] wLo, Precision mode)
+OutstarLaw(float a2, Signal gate, int gateAt, int yAt, int rows, int cols, float[] m, float[] mLo, Precision mode[, boolean itemMajor])
+enum Precision { COMPENSATED, PLAIN_FP32 }   // COMPENSATED: Kahan add; PLAIN_FP32: hi += inc, lo stays 0
+LearningLaw.update(lowerCur, upperCur, dt)
+  gate on [c]+ (OR-7); sum over every item: total − x_i
+  inc = dt*a*gate(C_j) * ((1 - W_ij) d x_i - h W_ij (Σ_k x_k - x_i))
 ```
 
 Placement in the step: on the unstaged path, `AreaPair.step` runs phase A in both modules, then the laws,
@@ -510,10 +536,11 @@ anyway: trial k+1 starts from trial k's weights. Checkpoints use batched, frozen
 At both papers' printed scales the per-step increment is below FP32 resolution (discovery 4). Each slow
 weight is therefore a compensated FP32 pair: the float the kernel reads (`SparseRows.value`, the "hi" float)
 and a second float array of the same layout ("lo") that carries the rounding error. Each update is Kahan's
-compensated add: y = inc − lo; t = hi + y; lo = (t − hi) − y; hi = t. The kernel reads hi only, which spike 2
-measured within 1.3e-9 of hi + lo. The pair keeps the project rule "State is FP32": it is two floats and float
-arithmetic. Its cost is one extra float per nonzero weight (705 in the 205-chunk field, 2.8 KB) and four float
-operations per weight per step.
+compensated add: y = inc − lo; t = hi + y; lo = (t − hi) − y; hi = t. The exact value is hi − lo. The kernel
+reads hi only, which differs from it by |lo|, at most half an ulp of hi (2.0e-10 to 8.7e-9 in
+`precision.out`). The checkpoint copy is float(hi − lo) (`InstarLaw.frozen`). The pair keeps the project rule
+"State is FP32": it is two floats and float arithmetic. Its cost is one extra float per nonzero weight (705 in
+the 205-chunk field, 2.8 KB) and a compensated add per weight per step (measured in K60).
 
 Portability. The pair needs no 64-bit type, so it runs on back ends without one; the gate critique states
 Metal has none (the Metal Shading Language specification was not read in this round). Compensation is lost
@@ -530,17 +557,20 @@ the integration scheme, so the step is no longer one simultaneous Euler step of 
 
 #### Kit record K60: the learning-law stage
 
-- What: an optional stage on `AreaPair`'s unstaged step, between phase A of both modules and phase B, running
-  `InstarLaw` and `OutstarLaw` instances that read the current slabs and write their weight pairs in place.
-  The staged path refuses a law. A circuit with a law refuses batch above 1 until K4 is built.
+- What: an optional stage: `AreaPair(lower, upper, projection, chain, LearningLaw[] laws)`, between phase A of
+  both modules and phase B, running `InstarLaw` and `OutstarLaw` instances that read the current slabs and
+  write their weight pairs in place. The staged path refuses a law. A circuit with a law refuses batch above 1
+  until K4 is built.
+- `Kg14Circuit(d, batch, Precision)` and `ListParseKitCircuit(d, batch, Precision)` attach eq 12 and eqs 6 and
+  8; both have a `staged()` accessor (false); `Rows` shares `SparseRows.value`.
 - Conditions for later back ends: the compensated add is compiled without reassociation, and the sub-half-ulp
   test stays.
 - Bit-identity: with no law attached, cARTWORD, LAMINART and the frozen LIST PARSE and KG14 outputs are
   bit-identical to the step before the change (the cARTWORD tests check this, per the project rule).
-- Cost: measured with JMH against the step before the change, and recorded in this RDR at Phase 1 Step 2:
-  `CartwordStepBenchmark`, `StagedStepBenchmark` and `Kg14StepBenchmark` with no law (the no-law path), and
-  `Kg14StepBenchmark` at 205 chunks, batch 1, with eq 12 attached (the law's cost). No bar is set; the
-  numbers are recorded as measured.
+- Cost: measured with JMH against the step before the change. No law attached, B/A: Cartword .982 to 1.035,
+  Kg14 roleKernel .990 to 1.005, StagedStep .995 to 1.028, inside the unchanged oracle arm's .982 to 1.035
+  (noise). Law, 205 chunks, batch 1: frozen 13,413 ns/step, eq 12 attached 14,057 ns, +643 ns, ratio 1.048
+  (chas, `lab-m`, `k60.out`). No bar is set; the numbers are recorded as measured.
 - T2 record `dyad_rdr/kit-K60-learning-law-stage` is written at Phase 1 Step 2, as RDR-094 and RDR-095 wrote
   theirs.
 
@@ -552,6 +582,7 @@ the integration scheme, so the step is no longer one simultaneous Euler step of 
 | Weight storage | `pathway.SparseRows.value` | Extend: written in place by the law; the compensation array sits beside it |
 | Step | `module.AreaPair.step` | Extend: an optional law stage on the unstaged path (K60); the staged path refuses it |
 | KG14 field and protocol | `cortical.kg14.Kg14Circuit`, `Kg14Description.seeded`, `Kg14Protocol`, `Kg14Readout` | Reuse; add a learning trial runner (OR-1, OR-2) and a checkpoint runner |
+| Learning records and control (e) | new `cortical.learning.LearningRecords` (manifest, `verify`) | Add; the scorer calls `verify` before scoring |
 | G08 Fig 13 field | `ListParseDescription.prefixes`, `ListParseKitCircuit`, `ListParseProtocol` | Reuse |
 | Double reference | `docs/masking-field/kg14-probe/kg14.py` | Extend with eq 12 and the learning trial loop |
 
@@ -659,7 +690,7 @@ unsupervised fidelity test.
 - **Risk**: The scorer reads an incomplete run and returns an outcome (RDR-098 post-mortem).
   **Mitigation**: control (e). The scorer lists the declared records and refuses while any is missing.
 - **Risk**: A wrong learning rate passes as the predicted U2.
-  **Mitigation**: controls (b), (c) and (f), and the restated prediction mapped to U0.
+  **Mitigation**: controls (b) and (f), and the restated prediction mapped to U0.
 - **Risk**: The full span costs more than estimated.
   **Mitigation**: the seed contingency is declared before any run, and Phase 1 Step 5 measures the cost
   before Phase 2.
@@ -693,10 +724,10 @@ Phase 2's seed-5 run of KG14 unsupervised learning on the production `Kg14Circui
 
 #### Step 1: Extend the KG14 probe
 
-Add eq 12 (in double, OR-3 sum) and the learning trial loop to `kg14.py`. Record, for all 205 lists at trial
-0: γ_j per chunk, the largest per-step |ΔW| against half an FP32 ulp, the largest non-winner gate integral,
-and the count of steps where the OR-3 readings differ. Restate the U2 prediction from these γ_j. Write to
-`docs/masking-field/rdr-099/`.
+Add eq 12 (in double, the printed all-items sum, OR-3) and the learning trial loop to `kg14.py`. Record, for
+all 205 lists at trial 0: γ_j per chunk, the largest per-step |ΔW| against half an FP32 ulp, the largest
+non-winner gate integral, and the count of steps where the printed all-items sum differs from the sum over the
+chunk's own items. Restate the U2 prediction from these γ_j. Write to `docs/masking-field/rdr-099/`.
 
 #### Step 2: G08 gate on its own start
 
@@ -742,6 +773,9 @@ seed contingency, and it is recorded before Phase 2 starts.
 
 ### Phase 2: The KG14 learning run
 
+Deferred 2026-12-09 by owner direction (RDR-100): Phases 2 and 3 are replaced by the KG14 learning capability
+test in bead lamina-fs7.22. The text below is kept as the design of record for what was deferred.
+
 #### Step 1: The scorer
 
 Build the scorer with tests on synthetic records that reach each of U0 to U4 (and U3s, U3e, U3l) and refuse
@@ -776,6 +810,10 @@ Inventory (099-research-8; method counts per file, not parameterised cases):
 - Main code outside the five classes that names them, in javadoc: `ListParseSerialRecall` (its `Memory`
   interface, which `ListParseWorkingMemory` and the kit subject implement), `ListParseMotorMemory`,
   `cortical.listparse.ListParseParams`.
+- Kit-versus-legacy one-step tests: `Kg14LearningEquivalenceTest`, `ListParseLearningEquivalenceTest` and
+  `OneStepEquivalence`. They are deleted with the legacy classes, since their analytic anchors are
+  `InstarLawTest` and `OutstarLawTest`. The legacy cross-check in `ListParseG08GateTest` is re-pointed at the
+  analytical integrals or deleted.
 
 Rules, one per kind of test:
 
@@ -794,10 +832,11 @@ Rules, one per kind of test:
 
 Assertions whose meaning changes under the compensated pair. They assert FP32 absorption, which the pair
 removes from production state: `ListParseClosedLoopTest` line 176 (S4 loop, `sl.dW() == 0f`), line 186 (P4
-loop, `pl.dW() == 0f`) and line 465 (run3, "S4 float W unchanged" after 50 presentations). They move to the
-plain FP32 control path, where they still assert what they asserted. New assertions beside them state that
-the production weights match the double shadow within 1e-3 relative. Line 466 (double shadow drift above
-1e-4) then describes the production state as well and is kept.
+loop, `pl.dW() == 0f`), line 465 (run3, "S4 float W unchanged" after 50 presentations), and
+`ListParseFigure13Test.weightsUnmoved`, line 827 (`assertEquals(0f, worstFloat, 0f, "FP32 absorbs the
+increments")`). They move to `Precision.PLAIN_FP32` on the kit circuit, where they still assert what they
+asserted. New assertions beside them state that the production weights match the double shadow within 1e-3
+relative. Line 466 (double shadow drift above 1e-4) then describes the production state as well and is kept.
 
 Then delete `ListParseWorkingMemory`, `ListParseMaskingField`, `ListParseCircuit`, `GatedItemWorkingMemory`
 and `MaskingField` in the same change. The project CLAUDE.md's `dynamics` row then describes deleted code;
@@ -805,12 +844,11 @@ editing CLAUDE.md is for the owner.
 
 ### Cost estimate
 
-From spike 1, a KG14 learning trial is about 15 time units, or about 3,900 steps at dt 2^-8. RDR-094's
-batched pass suggests about 10 microseconds per list-step at 205 chunks. At batch 1 the cost per step is
-unmeasured. If it is 10 to 30 microseconds, a trial costs .04 to .12 s and a 440-pass seed 1 to 3 hours
-(estimate). Phase 1 Step 5 measures it. The double probe runs about .4 s per trial, so control (b) takes a
-few minutes. Phase 0 and Phase 3 take seconds to minutes. Phase 4 is code movement; its cost is the
-slow-tagged tests it touches.
+Measured in Phase 1 Step 5 (`span_cost_*.out`): a trial runs to its crossing (9.2 to 11.9 time units) plus
+1,280 steps, 3,639 to 4,324 steps in all (mean 3,773). On qwent a trial is .0301 s (about 8.0 µs a step, law
+included), a pass 6.17 s, a checkpoint 3.67 s. 440 passes and 23 checkpoints take 2,800 s, .78 h (hellmini .51
+h; bound 1.21 h). Even if every trial ran to T_END (7,680 steps) it would be about 1.6 h. The double probe
+runs about .4 s per trial. Phase 4 is code movement; its cost is the slow-tagged tests it touches.
 
 ### Day 2 Operations
 
@@ -857,9 +895,8 @@ None.
 
 ### Performance Expectations
 
-The law stage adds four float operations and one compensated add per weight per step, 705 weights at 205
-chunks. Phase 1 Step 2 measures it with JMH and records the number in K60; the bit-identical gate covers
-circuits with no law.
+The law stage adds 643 ns to a 13.4 µs step at 205 chunks, batch 1 (+4.8%, K60 JMH; 705 weights). Phase 1 Step
+2 measured it with JMH and recorded the number in K60; the bit-identical gate covers circuits with no law.
 
 ## Finalization Gate
 
@@ -940,3 +977,5 @@ from the spikes; the span costs hours on the lab hosts, which is proportionate.
 
 - 2026-12-09: Gate round 1 — PASSED (0 Critical, 7 Significant, 0 ship-blocker(s)); blob `10256dc9d5c7`; critique `dyad_rdr/099-gate-critique-2026-12-09-r1`.
 - 2026-12-09: Fixes for gate round 1 S1 to S7 and the observations, with the decisions on Q1 to Q3; research `099-research-5` to `099-research-9`.
+- 2026-12-09: Phase 1 review (lamina-fs7.11). Wording matched to reviewed code: K60 API and JMH numbers; exact value hi − lo and the corrected precision figures (discoveries 4 and 5, Precision); plain-FP32 mode; Phase 4 inventory and weightsUnmoved; controls (c), (d), (f); measured cost and the seed contingency (full span on seeds 6 to 9); OR-3 to the printed all-items sum; OR-7; CHOSEN limit (O4a). No criterion or outcome changed.
+- 2026-12-09: owner redirected the work to capabilities (RDR-100). Phases 2 and 3 (the outcome ledger and the G08 check) are deferred; the KG14 learning capability test in bead lamina-fs7.22 replaces them. Phase 4 stands.

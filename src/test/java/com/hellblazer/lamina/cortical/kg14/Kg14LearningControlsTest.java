@@ -453,7 +453,7 @@ class Kg14LearningControlsTest {
         int[] w = h.winner().clone();
         w[0] = 1;
         assertTrue(!compareC(h.withWinner(w), a).within(TOL_C));
-        // a 2% rate error is also caught, as the RDR says 1% or more is
+        // a 2% error in the dt 2^-9 run is also caught: (c) catches step-dependent error, while (b) and (f) hold the rate
         double[] pct = h.end().clone();
         for (int p = 0; p < pct.length; p++) {
             pct[p] = h.start()[p] + 1.02 * (h.end()[p] - h.start()[p]);
