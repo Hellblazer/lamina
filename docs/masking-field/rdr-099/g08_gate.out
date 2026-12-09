@@ -1,0 +1,157 @@
+RDR-099 Phase 0 Step 2 (lamina-fs7.2): G08 eq 6 / eq 8 learning gate on G08's own start, weights frozen
+Production class ListParseKitCircuit, Fig 13 field (prefix chunks), W = M = .001 frozen, batch 1,
+A.2 protocol (items 1 time unit at .1, 5 apart), left-point rule, integrals in double.
+f2 = [C]+^3 / ((1e-5)^3 + [C]+^3) (eq 7, rectified C). The RDR prediction that every n99 exceeds 1e5
+(discovery 2) is recorded here, not asserted. Outcome final only after Phase 3.
+
+== reading: top-down OFF (OR-6 primary reading)
+   dt 5.000e-05 (20000 steps per time unit), one presentation of the Fig 13 list, A.2 protocol, from rest
+   peak gate f2([C]+) over the presentation: 9.585e-07 (half-point of f2 is 1e-05)
+-- checkpoint 0: window winners (chunk number, 1-based)
+   window m = 1..6, argmax C at 5m-0.1:         1 2 3 4 5 6
+   window m = 1..6, argmax C at 5(m-1)+2.5:     1 2 3 4 5 6
+   C x1e-7 at 5m-0.1, m=1 |      0.804      0.547      0.477      0.433      0.371    -46.643
+   C x1e-7 at 5m-0.1, m=2 |  -4535.233      0.882      0.593      0.546      0.467   -124.715
+   C x1e-7 at 5m-0.1, m=3 | -10585.809  -3320.173      0.942      0.604      0.531   -220.231
+   C x1e-7 at 5m-0.1, m=4 | -16170.620  -7187.053  -2257.656      0.986      0.546   -315.878
+   C x1e-7 at 5m-0.1, m=5 | -20186.992 -10130.990  -4315.715  -1318.236      0.979   -536.893
+   C x1e-7 at 5m-0.1, m=6 | -22115.121 -11527.885  -5169.217  -1818.354   -400.475      0.901
+-- eq 6 p. 098, chunk k = 2..6 (a1 = d1 = 1, h1 = 2, gate f2 eq 7): per chunk, items i in the chunk
+   reduction over i: min and max of each figure; 'presentations to 99%' is ln(100)/B, worst = max over i
+   100-presentation change DW = (W* - W0)(1 - exp(-100 B)), W0 = 0.001; first-order 100(A - W0 B) alongside
+   k=2  W*: 0.271478..0.401515   rate B (1 - exp(-B) closed per presentation ~ B): 8.8454e-07..9.7500e-07
+        presentations to 99%: 4.7232e+06 (best, item with largest B) .. 5.2063e+06 (worst)
+        DW after 100 presentations: 2.6370e-05..3.5426e-05 (exact closure)  2.6372e-05..3.5427e-05 (first order)
+   k=3  W*: 0.145544..0.264096   rate B (1 - exp(-B) closed per presentation ~ B): 1.9707e-06..2.1746e-06
+        presentations to 99%: 2.1177e+06 (best, item with largest B) .. 2.3369e+06 (worst)
+        DW after 100 presentations: 3.1429e-05..5.1842e-05 (exact closure)  3.1433e-05..5.1847e-05 (first order)
+   k=4  W*: 0.097686..0.202625   rate B (1 - exp(-B) closed per presentation ~ B): 3.3274e-06..3.6455e-06
+        presentations to 99%: 1.2632e+06 (best, item with largest B) .. 1.3840e+06 (worst)
+        DW after 100 presentations: 3.5241e-05..6.7078e-05 (exact closure)  3.5247e-05..6.7089e-05 (first order)
+   k=5  W*: 0.078192..0.161845   rate B (1 - exp(-B) closed per presentation ~ B): 4.5110e-06..4.8610e-06
+        presentations to 99%: 9.4738e+05 (best, item with largest B) .. 1.0209e+06 (worst)
+        DW after 100 presentations: 3.7514e-05..7.2540e-05 (exact closure)  3.7523e-05..7.2557e-05 (first order)
+   k=6  W*: 0.071903..0.117539   rate B (1 - exp(-B) closed per presentation ~ B): 2.2943e-06..2.3920e-06
+        presentations to 99%: 1.9253e+06 (best, item with largest B) .. 2.0072e+06 (worst)
+        DW after 100 presentations: 1.6958e-05..2.6734e-05 (exact closure)  1.6960e-05..2.6737e-05 (first order)
+   per item (k, i, A, B, W*, presentations to 99%, DW100 exact, DW100 first order):
+     k=2 i=1  A 3.551560e-07  B 8.845404e-07  W* 0.401515  n99 5.206286e+06  DW100 3.542558e-05  DW100(1st) 3.542714e-05
+     k=2 i=2  A 2.646922e-07  B 9.750042e-07  W* 0.271478  n99 4.723231e+06  DW100 2.637044e-05  DW100(1st) 2.637172e-05
+     k=3 i=1  A 5.204447e-07  B 1.970663e-06  W* 0.264096  n99 2.336863e+06  DW100 5.184229e-05  DW100(1st) 5.184740e-05
+     k=3 i=2  A 4.086088e-07  B 2.082499e-06  W* 0.196211  n99 2.211367e+06  DW100 4.064839e-05  DW100(1st) 4.065263e-05
+     k=3 i=3  A 3.165005e-07  B 2.174607e-06  W* 0.145544  n99 2.117702e+06  DW100 3.142918e-05  DW100(1st) 3.143259e-05
+     k=4 i=1  A 6.742187e-07  B 3.327418e-06  W* 0.202625  n99 1.384007e+06  DW100 6.707796e-05  DW100(1st) 6.708912e-05
+     k=4 i=2  A 5.427013e-07  B 3.458935e-06  W* 0.156898  n99 1.331384e+06  DW100 5.391491e-05  DW100(1st) 5.392424e-05
+     k=4 i=3  A 4.277806e-07  B 3.573856e-06  W* 0.119697  n99 1.288572e+06  DW100 4.241310e-05  DW100(1st) 4.242068e-05
+     k=4 i=4  A 3.561175e-07  B 3.645519e-06  W* 0.097686  n99 1.263241e+06  DW100 3.524077e-05  DW100(1st) 3.524720e-05
+     k=5 i=1  A 7.300792e-07  B 4.510966e-06  W* 0.161845  n99 1.020883e+06  DW100 7.254046e-05  DW100(1st) 7.255682e-05
+     k=5 i=2  A 6.081724e-07  B 4.632873e-06  W* 0.131273  n99 9.940203e+05  DW100 6.033997e-05  DW100(1st) 6.035395e-05
+     k=5 i=3  A 4.958946e-07  B 4.745151e-06  W* 0.104506  n99 9.705002e+05  DW100 4.910329e-05  DW100(1st) 4.911494e-05
+     k=5 i=4  A 4.062879e-07  B 4.834758e-06  W* 0.084035  n99 9.525131e+05  DW100 4.013561e-05  DW100(1st) 4.014531e-05
+     k=5 i=5  A 3.800888e-07  B 4.860957e-06  W* 0.078192  n99 9.473794e+05  DW100 3.751367e-05  DW100(1st) 3.752279e-05
+     k=6 i=1  A 2.696690e-07  B 2.294294e-06  W* 0.117539  n99 2.007228e+06  DW100 2.673441e-05  DW100(1st) 2.673747e-05
+     k=6 i=2  A 2.369963e-07  B 2.326966e-06  W* 0.101848  n99 1.979045e+06  DW100 2.346420e-05  DW100(1st) 2.346693e-05
+     k=6 i=3  A 2.068652e-07  B 2.357097e-06  W* 0.087763  n99 1.953746e+06  DW100 2.044840e-05  DW100(1st) 2.045081e-05
+     k=6 i=4  A 1.826771e-07  B 2.381286e-06  W* 0.076714  n99 1.933901e+06  DW100 1.802743e-05  DW100(1st) 1.802958e-05
+     k=6 i=5  A 1.719900e-07  B 2.391973e-06  W* 0.071903  n99 1.925260e+06  DW100 1.695777e-05  DW100(1st) 1.695980e-05
+     k=6 i=6  A 2.137837e-07  B 2.350179e-06  W* 0.090965  n99 1.959498e+06  DW100 2.114087e-05  DW100(1st) 2.114335e-05
+-- dt/2 check (control (h) belongs to Phase 3; recorded, not asserted): max relative difference of B 5.500e-04, of DW100 1.368e-03 (dt 5.000e-05 vs 2.500e-05)
+   dt/2 window winners (5m-0.1): 1 2 3 4 5 6
+
+== reading: top-down ON (eq 3 top-down term live with frozen uniform M; OR-6 second reading)
+   dt 5.000e-05 (20000 steps per time unit), one presentation of the Fig 13 list, A.2 protocol, from rest
+   peak gate f2([C]+) over the presentation: 9.584e-07 (half-point of f2 is 1e-05)
+-- checkpoint 0: window winners (chunk number, 1-based)
+   window m = 1..6, argmax C at 5m-0.1:         1 2 3 4 5 6
+   window m = 1..6, argmax C at 5(m-1)+2.5:     1 2 3 4 5 6
+   C x1e-7 at 5m-0.1, m=1 |      0.804      0.547      0.477      0.433      0.371    -46.637
+   C x1e-7 at 5m-0.1, m=2 |  -4535.259      0.882      0.593      0.546      0.467   -124.677
+   C x1e-7 at 5m-0.1, m=3 | -10585.916  -3320.242      0.942      0.604      0.531   -220.121
+   C x1e-7 at 5m-0.1, m=4 | -16170.874  -7187.274  -2257.771      0.986      0.546   -315.666
+   C x1e-7 at 5m-0.1, m=5 | -20187.462 -10131.454  -4316.064  -1318.400      0.979   -536.537
+   C x1e-7 at 5m-0.1, m=6 | -22115.852 -11528.683  -5169.928  -1818.852   -400.733      0.901
+-- eq 6 p. 098, chunk k = 2..6 (a1 = d1 = 1, h1 = 2, gate f2 eq 7): per chunk, items i in the chunk
+   reduction over i: min and max of each figure; 'presentations to 99%' is ln(100)/B, worst = max over i
+   100-presentation change DW = (W* - W0)(1 - exp(-100 B)), W0 = 0.001; first-order 100(A - W0 B) alongside
+   k=2  W*: 0.271478..0.401515   rate B (1 - exp(-B) closed per presentation ~ B): 8.8451e-07..9.7497e-07
+        presentations to 99%: 4.7234e+06 (best, item with largest B) .. 5.2065e+06 (worst)
+        DW after 100 presentations: 2.6370e-05..3.5424e-05 (exact closure)  2.6371e-05..3.5426e-05 (first order)
+   k=3  W*: 0.145545..0.264095   rate B (1 - exp(-B) closed per presentation ~ B): 1.9706e-06..2.1745e-06
+        presentations to 99%: 2.1178e+06 (best, item with largest B) .. 2.3370e+06 (worst)
+        DW after 100 presentations: 3.1428e-05..5.1840e-05 (exact closure)  3.1431e-05..5.1845e-05 (first order)
+   k=4  W*: 0.097688..0.202623   rate B (1 - exp(-B) closed per presentation ~ B): 3.3273e-06..3.6454e-06
+        presentations to 99%: 1.2633e+06 (best, item with largest B) .. 1.3841e+06 (worst)
+        DW after 100 presentations: 3.5240e-05..6.7074e-05 (exact closure)  3.5246e-05..6.7085e-05 (first order)
+   k=5  W*: 0.078192..0.161844   rate B (1 - exp(-B) closed per presentation ~ B): 4.5111e-06..4.8611e-06
+        presentations to 99%: 9.4734e+05 (best, item with largest B) .. 1.0208e+06 (worst)
+        DW after 100 presentations: 3.7515e-05..7.2542e-05 (exact closure)  3.7524e-05..7.2559e-05 (first order)
+   k=6  W*: 0.071906..0.117534   rate B (1 - exp(-B) closed per presentation ~ B): 2.2946e-06..2.3923e-06
+        presentations to 99%: 1.9250e+06 (best, item with largest B) .. 2.0069e+06 (worst)
+        DW after 100 presentations: 1.6961e-05..2.6737e-05 (exact closure)  1.6963e-05..2.6740e-05 (first order)
+   per item (k, i, A, B, W*, presentations to 99%, DW100 exact, DW100 first order):
+     k=2 i=1  A 3.551444e-07  B 8.845115e-07  W* 0.401515  n99 5.206456e+06  DW100 3.542442e-05  DW100(1st) 3.542598e-05
+     k=2 i=2  A 2.646835e-07  B 9.749723e-07  W* 0.271478  n99 4.723386e+06  DW100 2.636957e-05  DW100(1st) 2.637086e-05
+     k=3 i=1  A 5.204208e-07  B 1.970584e-06  W* 0.264095  n99 2.336958e+06  DW100 5.183992e-05  DW100(1st) 5.184502e-05
+     k=3 i=2  A 4.085919e-07  B 2.082412e-06  W* 0.196211  n99 2.211459e+06  DW100 4.064672e-05  DW100(1st) 4.065095e-05
+     k=3 i=3  A 3.164895e-07  B 2.174515e-06  W* 0.145545  n99 2.117792e+06  DW100 3.142808e-05  DW100(1st) 3.143150e-05
+     k=4 i=1  A 6.741817e-07  B 3.327279e-06  W* 0.202623  n99 1.384065e+06  DW100 6.707428e-05  DW100(1st) 6.708544e-05
+     k=4 i=2  A 5.426753e-07  B 3.458785e-06  W* 0.156898  n99 1.331442e+06  DW100 5.391233e-05  DW100(1st) 5.392165e-05
+     k=4 i=3  A 4.277645e-07  B 3.573696e-06  W* 0.119698  n99 1.288630e+06  DW100 4.241150e-05  DW100(1st) 4.241908e-05
+     k=4 i=4  A 3.561087e-07  B 3.645352e-06  W* 0.097688  n99 1.263299e+06  DW100 3.523991e-05  DW100(1st) 3.524633e-05
+     k=5 i=1  A 7.300996e-07  B 4.511144e-06  W* 0.161844  n99 1.020843e+06  DW100 7.254249e-05  DW100(1st) 7.255885e-05
+     k=5 i=2  A 6.081936e-07  B 4.633050e-06  W* 0.131273  n99 9.939824e+05  DW100 6.034207e-05  DW100(1st) 6.035605e-05
+     k=5 i=3  A 4.959177e-07  B 4.745326e-06  W* 0.104507  n99 9.704644e+05  DW100 4.910558e-05  DW100(1st) 4.911723e-05
+     k=5 i=4  A 4.063104e-07  B 4.834933e-06  W* 0.084036  n99 9.524785e+05  DW100 4.013784e-05  DW100(1st) 4.014754e-05
+     k=5 i=5  A 3.801006e-07  B 4.861143e-06  W* 0.078192  n99 9.473431e+05  DW100 3.751483e-05  DW100(1st) 3.752395e-05
+     k=6 i=1  A 2.696950e-07  B 2.294618e-06  W* 0.117534  n99 2.006944e+06  DW100 2.673697e-05  DW100(1st) 2.674004e-05
+     k=6 i=2  A 2.370202e-07  B 2.327293e-06  W* 0.101844  n99 1.978767e+06  DW100 2.346656e-05  DW100(1st) 2.346929e-05
+     k=6 i=3  A 2.068895e-07  B 2.357424e-06  W* 0.087761  n99 1.953476e+06  DW100 2.045080e-05  DW100(1st) 2.045321e-05
+     k=6 i=4  A 1.827034e-07  B 2.381610e-06  W* 0.076714  n99 1.933638e+06  DW100 1.803003e-05  DW100(1st) 1.803218e-05
+     k=6 i=5  A 1.720200e-07  B 2.392293e-06  W* 0.071906  n99 1.925002e+06  DW100 1.696074e-05  DW100(1st) 1.696277e-05
+     k=6 i=6  A 2.138284e-07  B 2.350485e-06  W* 0.090972  n99 1.959243e+06  DW100 2.114531e-05  DW100(1st) 2.114779e-05
+-- eq 8 p. 098, chunk j = 1..6, items i = 1..6 (M is a full block; a2 = 1, OR-5)
+   Bm_j = int f2(C_j) dt; M*_ji = Am_ji / Bm_j; n99 = ln(100)/Bm_j; DM100 = (M* - M0)(1 - exp(-100 Bm))
+   j=1  Bm 2.349955e-06  n99 1.959685e+06
+     i=1  Am 4.189466e-07  M* 0.178279  DM100 4.165477e-05
+     i=2  Am 9.721197e-11  M* 0.000041  DM100 -2.252478e-07   (item i not a prefix member before window i)
+     i=3  Am 4.469706e-12  M* 0.000002  DM100 -2.345210e-07   (item i not a prefix member before window i)
+     i=4  Am 4.469706e-12  M* 0.000002  DM100 -2.345210e-07   (item i not a prefix member before window i)
+     i=5  Am 4.469706e-12  M* 0.000002  DM100 -2.345210e-07   (item i not a prefix member before window i)
+     i=6  Am 4.469706e-12  M* 0.000002  DM100 -2.345210e-07   (item i not a prefix member before window i)
+   j=2  Bm 3.970597e-06  n99 1.159818e+06
+     i=1  Am 1.077562e-06  M* 0.271385  DM100 1.073378e-04
+     i=2  Am 5.531403e-07  M* 0.139309  DM100 5.490607e-05
+     i=3  Am 5.403796e-10  M* 0.000136  DM100 -3.429536e-07   (item i not a prefix member before window i)
+     i=4  Am 2.148143e-11  M* 0.000005  DM100 -3.948332e-07   (item i not a prefix member before window i)
+     i=5  Am 2.148143e-11  M* 0.000005  DM100 -3.948332e-07   (item i not a prefix member before window i)
+     i=6  Am 2.148143e-11  M* 0.000005  DM100 -3.948332e-07   (item i not a prefix member before window i)
+   j=3  Bm 5.511381e-06  n99 8.355747e+05
+     i=1  Am 1.790773e-06  M* 0.324923  DM100 1.784769e-04
+     i=2  Am 1.301334e-06  M* 0.236118  DM100 1.295466e-04
+     i=3  Am 6.813248e-07  M* 0.123621  DM100 6.756272e-05
+     i=4  Am 1.687001e-09  M* 0.000306  DM100 -3.823327e-07   (item i not a prefix member before window i)
+     i=5  Am 5.562004e-11  M* 0.000010  DM100 -5.454258e-07   (item i not a prefix member before window i)
+     i=6  Am 5.562004e-11  M* 0.000010  DM100 -5.454258e-07   (item i not a prefix member before window i)
+   j=4  Bm 6.929777e-06  n99 6.645481e+05
+     i=1  Am 2.476778e-06  M* 0.357411  DM100 2.468992e-04
+     i=2  Am 1.977146e-06  M* 0.285312  DM100 1.969533e-04
+     i=3  Am 1.447208e-06  M* 0.208839  DM100 1.439780e-04
+     i=4  Am 7.913921e-07  M* 0.114202  DM100 7.841906e-05
+     i=5  Am 3.990682e-09  M* 0.000576  DM100 -2.938077e-07   (item i not a prefix member before window i)
+     i=6  Am 1.089911e-10  M* 0.000016  DM100 -6.818423e-07   (item i not a prefix member before window i)
+   j=5  Bm 7.566612e-06  n99 6.086172e+05
+     i=1  Am 2.866138e-06  M* 0.378787  DM100 2.857490e-04
+     i=2  Am 2.419284e-06  M* 0.319731  DM100 2.410805e-04
+     i=3  Am 1.962700e-06  M* 0.259390  DM100 1.954394e-04
+     i=4  Am 1.510132e-06  M* 0.199578  DM100 1.501997e-04
+     i=5  Am 9.255953e-07  M* 0.122326  DM100 9.176815e-05
+     i=6  Am 5.084275e-08  M* 0.006719  DM100 4.325977e-06   (item i not a prefix member before window i)
+   j=6  Bm 2.931675e-06  n99 1.570833e+06
+     i=1  Am 1.166862e-06  M* 0.398019  DM100 1.163760e-04
+     i=2  Am 1.050646e-06  M* 0.358377  DM100 1.047561e-04
+     i=3  Am 9.358650e-07  M* 0.319225  DM100 9.327966e-05
+     i=4  Am 8.289707e-07  M* 0.282764  DM100 8.259179e-05
+     i=5  Am 7.231453e-07  M* 0.246666  DM100 7.201081e-05
+     i=6  Am 5.193388e-07  M* 0.177148  DM100 5.163315e-05
+-- dt/2 check (control (h) belongs to Phase 3; recorded, not asserted): max relative difference of B 5.495e-04, of DW100 1.362e-03 (dt 5.000e-05 vs 2.500e-05)
+   dt/2 window winners (5m-0.1): 1 2 3 4 5 6

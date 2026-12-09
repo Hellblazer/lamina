@@ -1,0 +1,164 @@
+learning off, seed 5, kg14.simulate_euler (ff out1, dt 2^-8, chosen gains) on all 205 lists: own chunk wins 205 of 205; winner and crossing time identical to learning_trial on 205 of 205 (largest crossing-time difference 0)
+
+== seed 5: trial 0, learning off, 205 lists, own chunk wins 205 of 205, no-winner trials 0
+   t_cross 0%=9.215 5%=9.215 25%=9.215 50%=9.875 75%=9.875 95%=9.941 100%=11.89
+   gamma_j (all 205)        0%=1.312e-05 5%=2.955e-05 25%=4.833e-05 50%=6.979e-05 75%=6.979e-05 95%=6.979e-05 100%=6.979e-05
+   gamma_j, 1-item (  5)  min 1.312e-05 median 1.312e-05 max 1.312e-05
+   gamma_j, 2-item ( 20)  min 2.955e-05 median 2.955e-05 max 2.955e-05
+   gamma_j, 3-item ( 60)  min 4.833e-05 median 4.833e-05 max 4.833e-05
+   gamma_j, 4-item (120)  min 6.979e-05 median 6.979e-05 max 6.979e-05
+   nu_j (multi-item, 200)      0%=3.013e-08 5%=3.013e-08 25%=7.487e-08 50%=1.801e-07 75%=1.801e-07 95%=1.801e-07 100%=1.801e-07
+   nu_j/gamma_j             0%=0.001019 5%=0.001019 25%=0.001549 50%=0.00258 75%=0.00258 95%=0.00258 100%=0.00258
+      2-item nu/gamma  min 0.001019 median 0.001019 max 0.001019
+      3-item nu/gamma  min 0.001549 median 0.001549 max 0.001549
+      4-item nu/gamma  min 0.00258 median 0.00258 max 0.00258
+   first-order other-lists increment / own increment: along own direction (signed) 0%=-0.0006304 5%=-0.0006304 25%=-0.0006304 50%=-0.0006304 75%=0.001234 95%=0.001234 100%=0.001234
+                                                        norm 0%=0.0007517 5%=0.0007517 25%=0.001235 50%=0.003168 75%=0.003168 95%=0.003168 100%=0.003168
+   largest non-winner gate integral / winner's (per trial, N3 bound .01): max 0.0007747  0%=0.0002654 5%=0.0004378 25%=0.0004378 50%=0.0007747 75%=0.0007747 95%=0.0007747 100%=0.0007747
+   largest per-step |dW| / half-ulp32(W): winner chunk per trial 0%=0 5%=0.05028 25%=0.09449 50%=0.09449 75%=0.09851 95%=0.09851 100%=0.09851; any chunk max 0.09851
+   N3 quantity with the all-items sum in place of OR-3's own-items sum (sensitivity): max 0.0007747
+   largest per-step |dW| any chunk any trial 1.468e-09
+   OR-3: steps where own-items and all-items sums differ with some gate open: trials affected 200 of 205, steps per trial 0%=0 5%=38 25%=82 50%=130 75%=130 95%=130 100%=130, total 21280
+         ... for the trial's winner chunk: trials affected 0, total steps 0; winner gamma own vs all-items sum, largest relative difference 3.04e-12
+   predicted 1 - d_j(end) = 1 - exp(-440 gamma_j), 200 multi-item: median 0.030242  0%=0.01292 5%=0.01292 25%=0.02104 50%=0.03024 75%=0.03024 95%=0.03024 100%=0.03024
+      2-item: median 0.01292  min 0.01292 max 0.01292
+      3-item: median 0.02104  min 0.02104 max 0.02104
+      4-item: median 0.03024  min 0.03024 max 0.03024
+   gamma on the field at tau 1.0 of the way to every target: own wins 205 of 205; gamma_tau/gamma_0 - 1 (multi) 0%=-0.0003417 5%=-0.0003417 25%=0.0002818 50%=0.0005642 75%=0.0005642 95%=0.0005642 100%=0.0005642
+   gamma on the field at tau 0.1 of the way to every target: own wins 205 of 205; gamma_tau/gamma_0 - 1 (multi) 0%=-0.0001022 5%=-0.0001022 25%=0.0002576 50%=0.0004923 75%=0.0004923 95%=0.0004923 100%=0.0004923
+   spike cross-check (spike_eq12_scale.out, input .01, seed 5): PASS
+      [0]: chunk 0 wins True, gamma 1.312165e-05 vs spike 1.31e-05 match; largest non-winner / winner 2.654e-04
+      [0, 1]: chunk 5 wins True, gamma 2.955184e-05 vs spike 2.96e-05 match; largest non-winner / winner 5.385e-04
+      [2, 0, 1]: chunk 28 wins True, gamma 4.832640e-05 vs spike 4.83e-05 match; largest non-winner / winner 4.378e-04
+      [0, 1, 2, 3]: chunk 91 wins True, gamma 6.979273e-05 vs spike 6.98e-05 match; largest non-winner / winner 7.747e-04
+      [3, 1, 4, 2]: chunk 185 wins True, gamma 6.979273e-05 vs spike 6.98e-05 match; largest non-winner / winner 7.747e-04
+   tolerance terms, term 2 as max(drift, last-step) (200 multi-item chunks): other = max(nu/gamma, increment norm ratio) max 0.003168; drift (conv max 0.0005642, last-step/gamma max 0.0008152) max 0.0008152; ctrl 0.001; a_j max 0.004966
+   median of predicted 1 - d_j 0.0302421; interval for the median under the uncertainties [0.0300942, 0.03039] -> seed tolerance, max rule, 0.004891 relative
+   tolerance terms, term 2 as sum(drift, last-step) (200 multi-item chunks): other = max(nu/gamma, increment norm ratio) max 0.003168; drift (conv max 0.0005642, last-step/gamma max 0.0008152) max 0.001362; ctrl 0.001; a_j max 0.005531
+   median of predicted 1 - d_j 0.0302421; interval for the median under the uncertainties [0.0300774, 0.0304068] -> seed tolerance, sum rule, 0.005446 relative
+   first own trial with learning on, 1 - d_j vs 1 - exp(-gamma_j): relative difference max 5e-05 median 4.98e-05; own wins 205 of 205
+
+== seed 6: trial 0, learning off, 205 lists, own chunk wins 205 of 205, no-winner trials 0
+   t_cross 0%=9.395 5%=9.395 25%=10.04 50%=10.04 75%=11.75 95%=11.75 100%=11.81
+   gamma_j (all 205)        0%=1.312e-05 5%=2.955e-05 25%=4.837e-05 50%=6.982e-05 75%=6.982e-05 95%=6.982e-05 100%=6.982e-05
+   gamma_j, 1-item (  5)  min 1.312e-05 median 1.312e-05 max 1.312e-05
+   gamma_j, 2-item ( 20)  min 2.955e-05 median 2.955e-05 max 2.955e-05
+   gamma_j, 3-item ( 60)  min 4.837e-05 median 4.837e-05 max 4.837e-05
+   gamma_j, 4-item (120)  min 6.982e-05 median 6.982e-05 max 6.982e-05
+   nu_j (multi-item, 200)      0%=3.193e-08 5%=3.193e-08 25%=1.39e-07 50%=1.951e-07 75%=1.951e-07 95%=1.951e-07 100%=1.951e-07
+   nu_j/gamma_j             0%=0.001081 5%=0.001081 25%=0.002794 50%=0.002794 75%=0.002873 95%=0.002873 100%=0.002873
+      2-item nu/gamma  min 0.001081 median 0.001081 max 0.001081
+      3-item nu/gamma  min 0.002873 median 0.002873 max 0.002873
+      4-item nu/gamma  min 0.002794 median 0.002794 max 0.002794
+   first-order other-lists increment / own increment: along own direction (signed) 0%=-0.0005053 5%=-0.0005053 25%=-0.0005053 50%=-0.0005053 75%=-0.0005021 95%=-3.995e-05 100%=-3.995e-05
+                                                        norm 0%=3.995e-05 5%=3.995e-05 25%=0.0005992 50%=0.00172 75%=0.00172 95%=0.00172 100%=0.00172
+   largest non-winner gate integral / winner's (per trial, N3 bound .01): max 0.0009336  0%=0.0004668 5%=0.0005039 25%=0.0007783 50%=0.0007783 75%=0.0009336 95%=0.0009336 100%=0.0009336
+   largest per-step |dW| / half-ulp32(W): winner chunk per trial 0%=0 5%=0.08151 25%=0.09763 50%=0.1024 75%=0.1024 95%=0.1024 100%=0.1024; any chunk max 0.1024
+   N3 quantity with the all-items sum in place of OR-3's own-items sum (sensitivity): max 0.0009336
+   largest per-step |dW| any chunk any trial 1.455e-09
+   OR-3: steps where own-items and all-items sums differ with some gate open: trials affected 200 of 205, steps per trial 0%=0 5%=38 25%=82 50%=124 75%=124 95%=124 100%=124, total 20560
+         ... for the trial's winner chunk: trials affected 0, total steps 0; winner gamma own vs all-items sum, largest relative difference 8.48e-13
+   predicted 1 - d_j(end) = 1 - exp(-440 gamma_j), 200 multi-item: median 0.030253  0%=0.01292 5%=0.01292 25%=0.02106 50%=0.03025 75%=0.03025 95%=0.03025 100%=0.03025
+      2-item: median 0.01292  min 0.01292 max 0.01292
+      3-item: median 0.02106  min 0.02106 max 0.02106
+      4-item: median 0.03025  min 0.03025 max 0.03025
+   gamma on the field at tau 1.0 of the way to every target: own wins 205 of 205; gamma_tau/gamma_0 - 1 (multi) 0%=-0.000648 5%=-0.000648 25%=-0.000648 50%=0.0001826 75%=0.0001826 95%=0.0001826 100%=0.0001826
+   tolerance terms, term 2 as max(drift, last-step) (200 multi-item chunks): other = max(nu/gamma, increment norm ratio) max 0.002873; drift (conv max 0.000648, last-step/gamma max 0.0008153) max 0.0008153; ctrl 0.001; a_j max 0.004677
+   median of predicted 1 - d_j 0.0302534; interval for the median under the uncertainties [0.0301166, 0.0303902] -> seed tolerance, max rule, 0.004521 relative
+   tolerance terms, term 2 as sum(drift, last-step) (200 multi-item chunks): other = max(nu/gamma, increment norm ratio) max 0.002873; drift (conv max 0.000648, last-step/gamma max 0.0008153) max 0.001451; ctrl 0.001; a_j max 0.005325
+   median of predicted 1 - d_j 0.0302534; interval for the median under the uncertainties [0.0301112, 0.0303957] -> seed tolerance, sum rule, 0.004701 relative
+
+== seed 7: trial 0, learning off, 205 lists, own chunk wins 205 of 205, no-winner trials 0
+   t_cross 0%=9.75 5%=9.75 25%=9.75 50%=9.75 75%=10.15 95%=10.15 100%=11.49
+   gamma_j (all 205)        0%=1.312e-05 5%=2.954e-05 25%=4.834e-05 50%=6.983e-05 75%=6.983e-05 95%=6.983e-05 100%=6.983e-05
+   gamma_j, 1-item (  5)  min 1.312e-05 median 1.312e-05 max 1.312e-05
+   gamma_j, 2-item ( 20)  min 2.954e-05 median 2.954e-05 max 2.954e-05
+   gamma_j, 3-item ( 60)  min 4.834e-05 median 4.834e-05 max 4.834e-05
+   gamma_j, 4-item (120)  min 6.983e-05 median 6.983e-05 max 6.983e-05
+   nu_j (multi-item, 200)      0%=4.894e-08 5%=4.894e-08 25%=8.152e-08 50%=1.752e-07 75%=1.752e-07 95%=1.752e-07 100%=1.752e-07
+   nu_j/gamma_j             0%=0.001656 5%=0.001656 25%=0.001686 50%=0.00251 75%=0.00251 95%=0.00251 100%=0.00251
+      2-item nu/gamma  min 0.001656 median 0.001656 max 0.001656
+      3-item nu/gamma  min 0.001686 median 0.001686 max 0.001686
+      4-item nu/gamma  min 0.00251 median 0.00251 max 0.00251
+   first-order other-lists increment / own increment: along own direction (signed) 0%=-0.006843 5%=-0.006843 25%=0.0003794 50%=0.0004618 75%=0.0004618 95%=0.0004618 100%=0.0004618
+                                                        norm 0%=0.001898 5%=0.001898 25%=0.001898 50%=0.001898 75%=0.006809 95%=0.006843 100%=0.006843
+   largest non-winner gate integral / winner's (per trial, N3 bound .01): max 0.001205  0%=0.0001672 5%=0.000402 25%=0.000402 50%=0.0005269 75%=0.0005269 95%=0.001205 100%=0.001205
+   largest per-step |dW| / half-ulp32(W): winner chunk per trial 0%=0 5%=0.01482 25%=0.01483 50%=0.1068 75%=0.1068 95%=0.1068 100%=0.1068; any chunk max 0.1068
+   N3 quantity with the all-items sum in place of OR-3's own-items sum (sensitivity): max 0.001205
+   largest per-step |dW| any chunk any trial 1.217e-09
+   OR-3: steps where own-items and all-items sums differ with some gate open: trials affected 200 of 205, steps per trial 0%=0 5%=38 25%=80 50%=125 75%=125 95%=125 100%=125, total 20560
+         ... for the trial's winner chunk: trials affected 0, total steps 0; winner gamma own vs all-items sum, largest relative difference 1.44e-12
+   predicted 1 - d_j(end) = 1 - exp(-440 gamma_j), 200 multi-item: median 0.030258  0%=0.01292 5%=0.01292 25%=0.02105 50%=0.03026 75%=0.03026 95%=0.03026 100%=0.03026
+      2-item: median 0.01292  min 0.01292 max 0.01292
+      3-item: median 0.02105  min 0.02105 max 0.02105
+      4-item: median 0.03026  min 0.03026 max 0.03026
+   gamma on the field at tau 1.0 of the way to every target: own wins 205 of 205; gamma_tau/gamma_0 - 1 (multi) 0%=-9.239e-05 5%=-9.239e-05 25%=-9.239e-05 50%=3.817e-05 75%=3.817e-05 95%=3.817e-05 100%=3.817e-05
+   tolerance terms, term 2 as max(drift, last-step) (200 multi-item chunks): other = max(nu/gamma, increment norm ratio) max 0.006843; drift (conv max 9.239e-05, last-step/gamma max 0.0008154) max 0.0008154; ctrl 0.001; a_j max 0.008658
+   median of predicted 1 - d_j 0.0302577; interval for the median under the uncertainties [0.0301294, 0.0303861] -> seed tolerance, max rule, 0.004241 relative
+   tolerance terms, term 2 as sum(drift, last-step) (200 multi-item chunks): other = max(nu/gamma, increment norm ratio) max 0.006843; drift (conv max 9.239e-05, last-step/gamma max 0.0008154) max 0.000896; ctrl 0.001; a_j max 0.008723
+   median of predicted 1 - d_j 0.0302577; interval for the median under the uncertainties [0.0301283, 0.0303872] -> seed tolerance, sum rule, 0.004279 relative
+
+== seed 8: trial 0, learning off, 205 lists, own chunk wins 205 of 205, no-winner trials 0
+   t_cross 0%=9.406 5%=9.406 25%=9.406 50%=9.406 75%=10.1 95%=10.1 100%=11.94
+   gamma_j (all 205)        0%=1.311e-05 5%=2.955e-05 25%=4.833e-05 50%=6.981e-05 75%=6.981e-05 95%=6.981e-05 100%=6.981e-05
+   gamma_j, 1-item (  5)  min 1.311e-05 median 1.311e-05 max 1.311e-05
+   gamma_j, 2-item ( 20)  min 2.955e-05 median 2.955e-05 max 2.955e-05
+   gamma_j, 3-item ( 60)  min 4.833e-05 median 4.833e-05 max 4.833e-05
+   gamma_j, 4-item (120)  min 6.981e-05 median 6.981e-05 max 6.981e-05
+   nu_j (multi-item, 200)      0%=2.957e-08 5%=2.957e-08 25%=9.242e-08 50%=2.034e-07 75%=2.034e-07 95%=2.034e-07 100%=2.034e-07
+   nu_j/gamma_j             0%=0.001001 5%=0.001001 25%=0.001912 50%=0.002914 75%=0.002914 95%=0.002914 100%=0.002914
+      2-item nu/gamma  min 0.001001 median 0.001001 max 0.001001
+      3-item nu/gamma  min 0.001912 median 0.001912 max 0.001912
+      4-item nu/gamma  min 0.002914 median 0.002914 max 0.002914
+   first-order other-lists increment / own increment: along own direction (signed) 0%=0.0009199 5%=0.0009199 25%=0.001071 50%=0.001706 75%=0.001706 95%=0.001706 100%=0.001706
+                                                        norm 0%=0.0009199 5%=0.0009199 25%=0.001678 50%=0.002073 75%=0.002073 95%=0.002073 100%=0.002073
+   largest non-winner gate integral / winner's (per trial, N3 bound .01): max 0.001089  0%=0.0002319 5%=0.0005443 25%=0.001004 50%=0.001089 75%=0.001089 95%=0.001089 100%=0.001089
+   largest per-step |dW| / half-ulp32(W): winner chunk per trial 0%=0 5%=0.05177 25%=0.1027 50%=0.1964 75%=0.1964 95%=0.1964 100%=0.1964; any chunk max 0.1964
+   N3 quantity with the all-items sum in place of OR-3's own-items sum (sensitivity): max 0.001089
+   largest per-step |dW| any chunk any trial 2.703e-09
+   OR-3: steps where own-items and all-items sums differ with some gate open: trials affected 200 of 205, steps per trial 0%=0 5%=38 25%=81 50%=127 75%=127 95%=127 100%=127, total 20860
+         ... for the trial's winner chunk: trials affected 0, total steps 0; winner gamma own vs all-items sum, largest relative difference 1.76e-12
+   predicted 1 - d_j(end) = 1 - exp(-440 gamma_j), 200 multi-item: median 0.030248  0%=0.01292 5%=0.01292 25%=0.02104 50%=0.03025 75%=0.03025 95%=0.03025 100%=0.03025
+      2-item: median 0.01292  min 0.01292 max 0.01292
+      3-item: median 0.02104  min 0.02104 max 0.02104
+      4-item: median 0.03025  min 0.03025 max 0.03025
+   gamma on the field at tau 1.0 of the way to every target: own wins 205 of 205; gamma_tau/gamma_0 - 1 (multi) 0%=-0.0001686 5%=-0.0001686 25%=0.000174 50%=0.0003668 75%=0.0003668 95%=0.0003668 100%=0.0003668
+   tolerance terms, term 2 as max(drift, last-step) (200 multi-item chunks): other = max(nu/gamma, increment norm ratio) max 0.002914; drift (conv max 0.0003668, last-step/gamma max 0.0008154) max 0.0008154; ctrl 0.001; a_j max 0.004712
+   median of predicted 1 - d_j 0.030248; interval for the median under the uncertainties [0.0301076, 0.0303883] -> seed tolerance, max rule, 0.00464 relative
+   tolerance terms, term 2 as sum(drift, last-step) (200 multi-item chunks): other = max(nu/gamma, increment norm ratio) max 0.002914; drift (conv max 0.0003668, last-step/gamma max 0.0008154) max 0.001165; ctrl 0.001; a_j max 0.005079
+   median of predicted 1 - d_j 0.030248; interval for the median under the uncertainties [0.0300967, 0.0303992] -> seed tolerance, sum rule, 0.005001 relative
+
+== seed 9: trial 0, learning off, 205 lists, own chunk wins 205 of 205, no-winner trials 0
+   t_cross 0%=9.164 5%=9.164 25%=10.57 50%=10.57 75%=11.93 95%=11.93 100%=12.29
+   gamma_j (all 205)        0%=1.313e-05 5%=2.954e-05 25%=4.836e-05 50%=6.982e-05 75%=6.982e-05 95%=6.982e-05 100%=6.982e-05
+   gamma_j, 1-item (  5)  min 1.313e-05 median 1.313e-05 max 1.313e-05
+   gamma_j, 2-item ( 20)  min 2.954e-05 median 2.954e-05 max 2.954e-05
+   gamma_j, 3-item ( 60)  min 4.836e-05 median 4.836e-05 max 4.836e-05
+   gamma_j, 4-item (120)  min 6.982e-05 median 6.982e-05 max 6.982e-05
+   nu_j (multi-item, 200)      0%=3.291e-08 5%=3.291e-08 25%=1.636e-07 50%=2.056e-07 75%=2.056e-07 95%=2.056e-07 100%=2.056e-07
+   nu_j/gamma_j             0%=0.001114 5%=0.001114 25%=0.002944 50%=0.002944 75%=0.003384 95%=0.003384 100%=0.003384
+      2-item nu/gamma  min 0.001114 median 0.001114 max 0.001114
+      3-item nu/gamma  min 0.003384 median 0.003384 max 0.003384
+      4-item nu/gamma  min 0.002944 median 0.002944 max 0.002944
+   first-order other-lists increment / own increment: along own direction (signed) 0%=-0.0006477 5%=-0.0006477 25%=-0.0004848 50%=-0.0004104 75%=-0.0004104 95%=-0.0004104 100%=-0.0004104
+                                                        norm 0%=0.0006013 5%=0.0006013 25%=0.0006013 50%=0.001042 75%=0.001042 95%=0.001042 100%=0.001042
+   largest non-winner gate integral / winner's (per trial, N3 bound .01): max 0.001042  0%=0.0004016 5%=0.0004016 25%=0.0008407 50%=0.0008407 75%=0.001042 95%=0.001042 100%=0.001042
+   largest per-step |dW| / half-ulp32(W): winner chunk per trial 0%=0 5%=0.1014 25%=0.1014 50%=0.1014 75%=0.1155 95%=0.1199 100%=0.1199; any chunk max 0.1199
+   N3 quantity with the all-items sum in place of OR-3's own-items sum (sensitivity): max 0.001042
+   largest per-step |dW| any chunk any trial 1.787e-09
+   OR-3: steps where own-items and all-items sums differ with some gate open: trials affected 200 of 205, steps per trial 0%=0 5%=38 25%=83 50%=125 75%=125 95%=125 100%=125, total 20740
+         ... for the trial's winner chunk: trials affected 0, total steps 0; winner gamma own vs all-items sum, largest relative difference 2.99e-12
+   predicted 1 - d_j(end) = 1 - exp(-440 gamma_j), 200 multi-item: median 0.030254  0%=0.01291 5%=0.01291 25%=0.02105 50%=0.03025 75%=0.03025 95%=0.03025 100%=0.03025
+      2-item: median 0.01291  min 0.01291 max 0.01291
+      3-item: median 0.02105  min 0.02105 max 0.02105
+      4-item: median 0.03025  min 0.03025 max 0.03025
+   gamma on the field at tau 1.0 of the way to every target: own wins 205 of 205; gamma_tau/gamma_0 - 1 (multi) 0%=-0.0004389 5%=-0.0004389 25%=-0.0004389 50%=0.0001545 75%=0.0001545 95%=0.0001545 100%=0.0001545
+   tolerance terms, term 2 as max(drift, last-step) (200 multi-item chunks): other = max(nu/gamma, increment norm ratio) max 0.003384; drift (conv max 0.0004389, last-step/gamma max 0.0008156) max 0.0008156; ctrl 0.001; a_j max 0.005187
+   median of predicted 1 - d_j 0.0302543; interval for the median under the uncertainties [0.030113, 0.0303956] -> seed tolerance, max rule, 0.00467 relative
+   tolerance terms, term 2 as sum(drift, last-step) (200 multi-item chunks): other = max(nu/gamma, increment norm ratio) max 0.003384; drift (conv max 0.0004389, last-step/gamma max 0.0008156) max 0.001242; ctrl 0.001; a_j max 0.005626
+   median of predicted 1 - d_j 0.0302543; interval for the median under the uncertainties [0.0301084, 0.0304002] -> seed tolerance, sum rule, 0.004822 relative
+
+== 2 passes on seed 5 (eq 12 applied, W shared and updated every step, double): own wins per pass [205, 205] of 205; no-winner trials 0
+   N3 quantity per trial (largest non-winner / winner gate integral), max over 410 trials 0.0007747; largest per-step |dW| / half-ulp32 any chunk any trial 0.0985
+   after pass 1: 1 - d_j (multi-item) median 6.97498e-05, min 2.957e-05, max 6.975e-05; against 1 - exp(-1 gamma_j) relative difference max 0.00119 median 0.000581
+   after pass 2: 1 - d_j (multi-item) median 0.000139495, min 5.914e-05, max 0.0001395; against 1 - exp(-2 gamma_j) relative difference max 0.00118 median 0.000579
