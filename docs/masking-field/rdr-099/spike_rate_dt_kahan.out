@@ -1,0 +1,9 @@
+seq (0, 1): winner 5 (dt/2 winner 5); 1-d 2.9551e-05, predicted 1-exp(-gamma) 2.9551e-05, rel diff 2.53e-05
+   dt 2^-8 vs 2^-9: rel diff of 1-d 9.87e-04; max rel diff of DeltaW 1.29e-03; gamma 2.9552e-05 vs 2.9523e-05
+   400 trials of increments on W[0]: double change -3.6459e-04, Kahan FP32 change -3.6464e-04 (hi alone -3.6462e-04), plain FP32 change -2.0303e-08
+seq (2, 0, 1): winner 28 (dt/2 winner 28); 1-d 4.8323e-05, predicted 1-exp(-gamma) 4.8325e-05, rel diff 5.00e-05
+   dt 2^-8 vs 2^-9: rel diff of 1-d 4.94e-04; max rel diff of DeltaW 1.44e-03; gamma 4.8326e-05 vs 4.8303e-05
+   400 trials of increments on W[0]: double change 1.5395e-04, Kahan FP32 change 1.5397e-04 (hi alone 1.5397e-04), plain FP32 change 6.4254e-09
+seq (0, 1, 2, 3): winner 91 (dt/2 winner 91); 1-d 6.9794e-05, predicted 1-exp(-gamma) 6.9790e-05, rel diff 4.98e-05
+   dt 2^-8 vs 2^-9: rel diff of 1-d 2.97e-04; max rel diff of DeltaW 5.06e-03; gamma 6.9793e-05 vs 6.9772e-05
+   400 trials of increments on W[0]: double change 2.2160e-05, Kahan FP32 change 2.2171e-05 (hi alone 2.2158e-05), plain FP32 change -1.4676e-08
