@@ -1,0 +1,23 @@
+# rdr097 run record v1: outcome, t, dt, end-t, rerun-to-40000 (1/0), stiffness halvings, max lambda dt v m z s, the largest rate of the last step (max dx/dt), V1 and V2 readouts (cells 1 to 51 on Figs 4 and 5), horizontal-plane z of rows 5 and 6 in V1 and V2, the largest layer 2/3 z of V1 and V2 (every cell and plane); the end state is in the .fp64-state.gz beside it
+# rdr097 setting=p1-wminus-0.2 stim=FIG3C start=start2 peak=0.0
+# rdr097 circuit params=Params[tPlusV2Scale=0.625, v21=1.0, v12Y=5.0, lambda=1.5, kernelSeed=0] options=Options[hV2Scale=1.0, reflect=false, symmetrisedW=false, wMinusScale=0.2] colPad=0 lattice=39x39
+# probe seed=66891292673278 sources=printed:FIG3A@0.3739,printed:FIG3B@0.6139,variant:FIG3C@0.0122
+outcome CONVERGED
+peak 0.0
+start-index 2.0
+t 3665.5000546202064
+dt 0.10000000149011612
+end-t 3665.5000546202064
+rerun 0.0
+halvings 0.0
+lambda-dt 0.158453530359427 0.005221379730990592 0.0038974109219751924 0.30988108195780145
+max-dxdt 9.997477030346952E-8
+variant-weight 0.0122
+zmax-v1 0.39314202939580273
+zmax-v2 0.49038588267338384
+readout-v1 0.1339717529965701
+readout-v2 0.22322018405726296
+row5-v1
+row6-v1
+row5-v2
+row6-v2
