@@ -1,0 +1,19 @@
+RDR-099 Phase 1 Step 5 (lamina-fs7.9): span cost, seed 5 (the probe's field), 5 items, 205 chunks, dt 2^-8, compensated, batch 1
+host Mac OS X aarch64, 15 processors visible, java 25.0.3, max heap 6144 MiB
+rev eb432fe+12-changed-paths
+A  Kg14LearningProtocol.run, 2 passes (410 trials), checkpoint 0 and after pass 2, manifest and records: 13.11 s
+B  Learner, pass 1: trials 4.04 s, record 0.024 s; pass 2: trials 4.03 s, record 0.018 s
+C  checkpoint (205 lists batched from rest to the frozen copy): 2.27 s, 2.27 s, 2.27 s
+per trial 0.0198 s (mean of B over 410 trials, record included); per pass 4.06 s; per checkpoint 2.27 s
+a trial ends 5 time units (1280 steps) after its crossing, or at the horizon of 7680 steps (T_END 30) when nothing crosses
+estimate for 440 passes and 23 checkpoints: 440 x 4.06 + 23 x 2.27 = 1837 s = 0.51 h
+bound above, A / 2 x 440 (every pass charged a checkpoint): 2884 s = 0.80 h
+rule (RDR-099 pre-declared): at 4 h or less per seed, seeds 6 to 9 run the full 440 passes; otherwise 40 passes each. headline 0.51 h (bound above 0.80 h): seeds 6 to 9 run the full span
+
+host (lab-remote, auto placement of lab-m, run as lab-mac-m):
+  Darwin hellmini 27.0.0 Darwin Kernel Version 27.0.0: Tue Aug 11 21:06:40 PDT 2026; root:xnu-13432.1.9~1/RELEASE_ARM64_T6050 arm64
+  Apple M5 Pro
+  15
+  java version "25.0.3" 2026-04-21 LTS
+  Java(TM) SE Runtime Environment Oracle GraalVM 25.0.3+9.1 (build 25.0.3+9-LTS-jvmci-b01)
+  Java HotSpot(TM) 64-Bit Server VM Oracle GraalVM 25.0.3+9.1 (build 25.0.3+9-LTS-jvmci-b01, mixed mode, sharing)

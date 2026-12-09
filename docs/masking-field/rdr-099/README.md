@@ -192,3 +192,68 @@ ascending); M item-major, entry i * chunks + j is M_ji.
   presentation `int number`, the same window block as a checkpoint, `double[wTaps]`, `double[mEntries]` (exact, after
   that presentation).
 - Checkpoints at 0 and after every 10 presentations: 11 over 100; a block file per 10 presentations.
+
+## Step 5 (lamina-fs7.9): controls (b), (c), (d), (f) and the span cost
+
+Test: `src/test/java/com/hellblazer/lamina/cortical/kg14/Kg14LearningControlsTest.java`, in the default build (about 40 s on a
+laptop). It drives the production `Kg14Circuit` with `InstarLaw` through `Kg14LearningProtocol.Learner`, reads every weight as the
+exact value hi - lo (control (d) reads hi, which is its point), and writes `controls_seed5.out` (regenerate with
+`-Drdr099.controls.out=docs/masking-field/rdr-099/controls_seed5.out`). References are the committed probe records,
+`probe_printed_2pass_seed5.json.gz` and `probe_printed_trial0_seed5.json.gz`; nothing was regenerated.
+
+Seed 5 is the probe's field: `Kg14Fixture.field(5, 5)`, built from the r vectors the probe's numpy generator drew
+(`r-vectors.txt`). `Kg14Description.seeded(5, 5L, ...)` draws from `java.util.Random` and is a different field (W(0) differs from the
+probe's by up to .09), so it cannot be compared with the probe's records. A test asserts that the production W(0) is the
+probe's to float rounding (2.0e-8, the float start offset).
+
+Relative error is measured per chunk: dW as `||a - b|| / ||b||` over the chunk's taps with b the reference, 1 - d_j as
+`|a - b| / |b|`, d_j = `||W - T_j|| / ||W(start) - T_j||`, T_j the item activities of the chunk's own trial normalised over its items (the
+probe's T in (b), (d) and (f); the run's own x at the end of its own trial in (c)).
+
+| control | declared criterion | result on seed 5 |
+|---|---|---|
+| (b) 2 passes, dt 2^-8, against the double probe | equal winners on 410 trials; dW and 1 - d_j within 1e-3 on 200 multi-item chunks | 0 winner mismatches; worst dW 1.06e-5, worst 1 - d_j 7.4e-6. Holds |
+| (c) dt 2^-9 against dt 2^-8, 2 passes | same winners; dW and 1 - d_j within 1e-2 | 0 mismatches; worst dW 5.4e-3, worst 1 - d_j 9.9e-4 (spike 2 measured 3.0e-4 to 9.9e-4 and 1.3e-3 to 5.1e-3). Holds |
+| (d) plain FP32, 1 pass | no weight moves; the compensated run moves in the same pass | 0 of 705 hi differ from the start (raw bits); compensated moved 705 of 705 taps and all 200 multi-item chunks. Holds |
+| (f) one trial per chunk from W(0), against 1 - exp(-gamma_j) with gamma_j from the probe | within 1e-3 on 200 multi-item chunks | worst 5.4e-5; 1 - exp(-gamma_j) is 2.96e-5 to 6.98e-5. Holds |
+| (f) on the chunk's own increment in the sequential run (pass 1), gamma_j from the probe's 2-pass record | same | worst 5.4e-5. Holds |
+
+(f) is defined as the Phase 0 critique amended it: one trial per chunk from W(0), and the same check on the trial's own increment, so the .26% to
+.68% cross-learning from earlier sibling trials does not enter. The kit's own gate integral gamma_j against the probe's agrees to 3.4e-6 relative.
+All 205 own lists win their own chunk in the one-trial-per-chunk run. The thresholds are the RDR's, unchanged.
+
+Each control also rejects a wrong input, inside the suite (a law 1% fast, a changed winner, a law twice too fast at dt 2^-9, a 2% rate error, a
+law 7 times too fast or 1000 times too slow, one hi moved by one ulp, a compensated run that did not move). And each fails under a source
+mutation of the production class, run with the test class and then reversed (the working tree was clean after each):
+
+| mutation | controls that failed |
+|---|---|
+| `Kg14Params.LEARNING_RATE` .00101 in place of .001 | (b) dW 1.0e-2; (f) 1.0e-2 on both forms; (c) passes, as it should, since both steps carry the same rate |
+| `InstarLaw` scale uses 2^-8 in place of dt | (c) dW 1.0 at dt 2^-9; (b), (d), (f) pass |
+| `InstarLaw` compensated for both modes | (d), 700 hi moved |
+| `InstarLaw.exact` returns hi in place of hi - lo | (b) dW 6.8e-3; (c) 1.4e-2; (f) 1.1e-2 |
+
+### Span cost
+
+`run-span-cost.sh` runs `Kg14SpanCost` (test classpath, no JUnit) under `lab-remote -c lab-m`. Two passes of `Kg14LearningProtocol` on seed 5 at dt
+2^-8, compensated, batch 1, 205 chunks, 410 trials, one cold JVM, revision eb432fe with this bead's files uncommitted. It ran twice, the host set by
+`lab-remote`'s own placement, and the two records are `span_cost_qwent.out` (qwent, AMD Ryzen AI Max+ 395, 8 processors in the grant, Java 25.0.5.1) and
+`span_cost_hellmini.out` (hellmini, Apple M5 Pro, `lab-m` run as `lab-mac-m`, Java 25.0.3). The qwent record is from the program before one descriptive
+line was reworded (its "horizon ... at most" line is imprecise: a trial runs to its crossing plus 1,280 steps, which can pass the horizon); the numbers do not
+depend on it. A third run pinned to qwent was cancelled while queued behind CI.
+
+| | qwent | hellmini |
+|---|---|---|
+| 2 passes of the runner, checkpoint 0 and one checkpoint, manifest and records | 19.80 s | 13.11 s |
+| a pass, trials plus the pass record | 6.17 s (.0301 s a trial) | 4.06 s (.0198 s a trial) |
+| a checkpoint | 3.67 s | 2.27 s |
+| 440 passes and 23 checkpoints | 2,800 s, **.78 h** | 1,837 s, **.51 h** |
+| bound above: the 2-pass runner time x 220 (a checkpoint charged to every pass) | 4,356 s, 1.21 h | 2,884 s, .80 h |
+
+A trial runs to its crossing (3,639 to 4,324 steps at W(0), mean 3,773, probe record) plus 1,280 steps, about 5,050 steps, so a step costs about 6.0
+microseconds on qwent. The RDR's "about 3,900 steps" is the crossing alone. The estimate assumes a trial costs what it does at W(0); the crossing step
+sets a trial's length. A trial with no crossing runs to T_END = 30, 7,680 steps, 1.5 times the average, so even if every trial ran that long the slower
+host's estimate would be about 1.2 h, under the threshold.
+
+Decision, by the RDR's declared rule: the slower host's .78 h is under 4 h, so **seeds 6 to 9 run the full 440 passes**, and E1 and E1c apply on every seed.
+The 40-pass alternative is not used.

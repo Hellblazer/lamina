@@ -1,0 +1,19 @@
+RDR-099 Phase 1 Step 5 (lamina-fs7.9): span cost, seed 5 (the probe's field), 5 items, 205 chunks, dt 2^-8, compensated, batch 1
+host Linux amd64, 8 processors visible, java 25.0.5.1, max heap 4096 MiB
+rev eb432fe+9-changed-paths
+A  Kg14LearningProtocol.run, 2 passes (410 trials), checkpoint 0 and after pass 2, manifest and records: 19.80 s
+B  Learner, pass 1: trials 6.15 s, record 0.025 s; pass 2: trials 6.15 s, record 0.019 s
+C  checkpoint (205 lists batched from rest to the frozen copy): 3.62 s, 3.66 s, 3.75 s
+per trial 0.0301 s (mean of B over 410 trials, record included); per pass 6.17 s; per checkpoint 3.67 s
+horizon 7680 steps a trial at most (T_END 30); a trial runs to its crossing plus 5 time units, so well under that
+estimate for 440 passes and 23 checkpoints: 440 x 6.17 + 23 x 3.67 = 2800 s = 0.78 h
+bound above, A / 2 x 440 (every pass charged a checkpoint): 4356 s = 1.21 h
+rule (RDR-099 pre-declared): at 4 h or less per seed, seeds 6 to 9 run the full 440 passes; otherwise 40 passes each. headline 0.78 h (bound above 1.21 h): seeds 6 to 9 run the full span
+
+host (lab-remote, grant lab-m on qwent):
+  Linux Qwentescence 6.18.33.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun 18 21:54:43 UTC 2026 x86_64 GNU/Linux
+  Model name:                              AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
+  8
+  openjdk version "25.0.5.1" 2026-11-17
+  OpenJDK Runtime Environment (build 25.0.5.1+2-1-26.04.1-Ubuntu)
+  OpenJDK 64-Bit Server VM (build 25.0.5.1+2-1-26.04.1-Ubuntu, mixed mode, sharing)

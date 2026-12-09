@@ -1,0 +1,11 @@
+RDR-099 Phase 1 Step 5 (lamina-fs7.9): controls (b), (c), (d), (f) on seed 5, 5 items, 205 chunks, the printed all-items sum, exact weights hi - lo
+start: production W(0) equals the probe's to 2.03e-08 absolute (float nearest the double; bound 3.1e-8)
+control (b), 2 passes at dt 2^-8 against the double probe, criterion: equal winners on 410 trials, dW and 1 - d_j within 1e-3 relative on 200 multi-item chunks. winner mismatches 0; worst dW 1.057e-05 at chunk 131; worst 1 - d_j 7.446e-06 at chunk 131. HOLDS
+control (b) rejects a 1% fast law (dW 9.998e-03 at chunk 77, 1 - d_j 9.998e-03 at chunk 77) and one changed winner (1 mismatch)
+control (c), dt 2^-9 against dt 2^-8 over 2 passes, criterion: the same winners, dW and 1 - d_j within 1e-2 relative on 200 multi-item chunks. winner mismatches 0; worst dW 5.355e-03 at chunk 142; worst 1 - d_j 9.901e-04 at chunk 22. HOLDS
+control (c) rejects a law twice too fast at dt 2^-9 (dW 1.003e+00 at chunk 23) and a 2% rate error (dW 2.131e-02 at chunk 23)
+control (d), plain FP32 over 1 pass at dt 2^-8, criterion: no hi moves; compensated moves in the same pass. plain: 0 of 705 hi differ from the start (raw bits); compensated, pass 1: 705 taps moved, 0 of 200 multi-item chunks did not move. HOLDS
+control (d) rejects one hi moved by one ulp (1 of 705 moved) and a compensated run that did not move (200 of 200 still)
+control (f), one trial per chunk from W(0), criterion: 1 - d_j equals 1 - exp(-gamma_j) within 1e-3 relative on 200 multi-item chunks, gamma_j from the probe (W(0), double). own wins 205 of 205; worst 5.396e-05 at chunk 58; 1 - exp(-gamma_j) ranges 2.955e-05 to 6.979e-05; the kit's own gate integral against the probe's, worst 3.39e-06 relative. HOLDS
+control (f), the chunk's own increment in the sequential run (pass 1), same criterion, gamma_j of that trial from the probe's 2-pass record: worst 5.390e-05 at chunk 51 on 200 chunks. HOLDS
+control (f) rejects a law 7 times too fast (worst 6.000e+00 at chunk 150), 1000 times too slow (9.990e-01 at chunk 23) and 1% off (9.954e-03 at chunk 51)
