@@ -36,3 +36,25 @@ Choices recorded from the Phase 0 code review and critique:
 - Perturbation entries that would cross a bound are dropped with their mirror partners; on copy states 22% to 46% are
   dropped (m and s at 0), so directions out of the quiescent region are sampled less. The shares are stated with every
   verdict.
+
+## Phase 0 steps 2-4 (ART-3kvd.1.9, .1.10, .1.11)
+
+Code: lamina 6b6bf13. Run on lab-remote (lab-m, 6 threads) 2026-12-09. Outputs: `phase0/recheck/`, `phase0/attention/`.
+
+Step 2, recheck of saved rest end states (3000 units): all 19 read STABLE (12 Fig 4/5: printed and the five RDR-097 V2
+settings; 7 printed Fig 1/3). The stop rule does not fire (0 of 19 undecided). So none of RDR-097's rest-tier results
+on these states rests on a saddle the check can see (reach 475). Mean S1/S2 as recorded in `recheck.tsv`: V2 settings
+S1 0.023-0.024 (Fig 4) and 0.012-0.013 (Fig 5), S2 0.037-0.070; printed S1 0.21/0.20, S2 0.31/0.29. These are means;
+the per-cell reading against the below-threshold bar (amended 2026-12-09) is added when the scorer change lands.
+
+N on the printed states (signed z at cells 44-46, mean of rows 5 and 6): horizontal plane 0.115, 0.211, 0.256 (Fig 4)
+and 0.101, 0.106, 0.161 (Fig 5); vertical plane -0.016 to -0.019 on both.
+
+Step 3, blank attention control (printed circuit, attention peak 0.02, from rest): converged at t 681.1; largest layer
+2/3 z V1 0.129, V2 0.094; RDR-097's modulation check is MET; the stability check reads STABLE, so the modulation check
+counts toward scoring.
+
+Step 4, attention diagnosis (Fig 4, V21 = 0, H_V1 scale 0, from rest): both runs converged (t 3684.8 with attention
+0.02, t 5681.4 at 0). At mid-line (cells 24-25) attention raises the V1 readout from 0.129 to 0.332 (difference 0.203);
+over the whole line (cells 6-43) the means are 0.241 and 0.240 (difference 0.001). With V2's feedback and V1's H removed,
+attention redistributes activity along the line rather than adding to it. Per-cell values: `step4-line-table.tsv`.

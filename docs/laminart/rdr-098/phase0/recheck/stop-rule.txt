@@ -1,0 +1,4 @@
+stop rule (ART-3kvd.1.9): more than half of the verdicts undecided
+verdicts counted 19 of 19 expected: STABLE 19, UNSTABLE 0, UNDECIDED 0 (lines at another continuation length ignored: 0)
+measured reach of the check: 475
+more than half undecided: NO

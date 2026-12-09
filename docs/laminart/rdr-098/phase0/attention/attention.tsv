@@ -1,0 +1,2 @@
+case	group	stim	setting	peak	verdict	deciding prong	d1(0)	d1(T)	d2(0)	d2(T)	r(0)	r(T)	dropped1	dropped2	time	dt	seconds	run outcome	run t	S1(V1 spread)	S2(V2 spread)	reach	note
+attention-blank-0.02	attention	BLANK	p0-att-printed	0.02	STABLE	d1 and d2 at most 0.1 of start, r at most r(0)	1.000000e-06	7.910339e-16	9.998247e-07	1.068590e-15	9.978616e-08	1.387237e-16	0.2584	0.2574	3000	0.10000000149011612	350.0	CONVERGED	681.1	-	-	475	unmirrored; modulation met

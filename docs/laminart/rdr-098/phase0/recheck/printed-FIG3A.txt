@@ -1,0 +1,3 @@
+case	group	stim	setting	peak	verdict	deciding prong	d1(0)	d1(T)	d2(0)	d2(T)	r(0)	r(T)	dropped1	dropped2	time	dt	seconds	run outcome	run t	S1(V1 spread)	S2(V2 spread)	reach	note
+printed-FIG3A	printed-fig13	FIG3A	printed	0	STABLE	d1 and d2 at most 0.1 of start, r at most r(0)	1.000000e-06	4.209993e-12	1.000000e-06	1.033965e-11	9.995611e-08	1.633162e-12	0.3219	0.3148	3000	0.10000000149011612	605.6	CONVERGED	3295.0	-	-	475	RDR-096 Step 0 printed rest end state; record dt 0.100000001, halvings 0
+d1 growth 4.210e-06, d2 growth 1.034e-05, r(T)/r(0) 1.634e-05

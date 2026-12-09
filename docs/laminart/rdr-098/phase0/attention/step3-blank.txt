@@ -1,0 +1,8 @@
+RDR-098 Phase 0 step 3: attention control, printed circuit, blank stimulus, attention peak 0.02, from rest
+run: CONVERGED at t 681.1, dt 0.10000000149011612, halvings 0
+largest layer 2/3 z: V1 0.12897925392357, V2 0.09382087022642177 (bar 0.2, every cell and plane)
+modulation check (RDR-097's, Rdr097Measures.modulationMet): MET
+stability check (3000.0 units, dt 0.10000000149011612, unmirrored): STABLE, d1 and d2 at most 0.1 of start, r at most r(0)
+d1 1.000000e-06 to 7.910339e-16, d2 9.998247e-07 to 1.068590e-15, r 9.978616e-08 to 1.387237e-16, dropped 0.2584 0.2574; measured reach 475.0
+the modulation check counts toward scoring only when this verdict is STABLE: yes
+report only. 

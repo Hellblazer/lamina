@@ -1,0 +1,6 @@
+RDR-098 Phase 0 step 4: Fig 4 with V21 = 0 and H_V1 scale 0, from rest. V1 readout (rectified plane-1 z, mean of rows 5 and 6).
+attention 0.02: CONVERGED at t 3684.8
+attention 0: CONVERGED at t 5681.4
+mid-line (mean of cells 24 and 25): on 0.3321985619406063, off 0.129279155846931, difference 0.20291940609367531
+line mean (cells 6 to 43): on 0.24076516302965387, off 0.23981785041836826, difference 9.473126112856112E-4
+every line cell is in step4-line-table.tsv; report only, no stability check
