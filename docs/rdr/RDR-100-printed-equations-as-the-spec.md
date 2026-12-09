@@ -2,12 +2,12 @@
 title: "Printed equations as the spec: from figure reproduction to fidelity plus qualitative claims"
 id: RDR-100
 type: Architecture
-status: draft
+status: accepted
 priority: high
 author: lamina
-reviewed-by:
+reviewed-by: self
 created: 2026-12-09
-accepted_date:
+accepted_date: 2026-12-09
 related_issues: [lamina-iyv]
 ---
 
@@ -69,3 +69,4 @@ exists to carry.
 ## Revision History
 
 - 2026-12-09: created, short form by decision; the longer four-phase draft was cut before it was written.
+- 2026-12-09: accepted as written, without a formal gate, by owner decision (the nx accept command refuses without a gate record; status set by hand).
