@@ -113,3 +113,5 @@ Both links on sites.bu.edu/steveg/software are dead. TELOS came from the Wayback
 - VisionModel (`VisionModel.zip`, no licence stated): an MFC Windows application with the Hong and Grossberg 2004 lightness model (paper included), feature contour and filling-in code (`FCS.cpp`, `FillingIns.cpp`, `DiffusionNn.cpp`) and a BCS modulation switch. It is a surface and lightness model, not LAMINART grouping or attention. With no licence it cannot be reused in AGPL code; it can be read for method.
 
 Neither changes the ranked findings above.
+
+Where they are kept: the original archives are in DEVONthink (Inbox database, group "ART Corpus — Grossberg Papers/Lab Code", tag grossberg-lab-code). Sources only (no binaries) are mirrored in a local, never-pushed repo, ~/git/grossberg-lab-code, indexed into T3 code (catalog owner 1.123). The Hong and Grossberg 2004 paper from the zip is in DEVONthink and indexed into knowledge__art-papers (catalog 1.12.462). Catalog links: telos/map.cpp implements Brown, Bullock and Grossberg (1.12.388); FillingIns.cpp implements Hong and Grossberg (1.12.462).
