@@ -1,4 +1,4 @@
-# lamina-eka stored-gradient rev <SHA>
+# lamina-eka stored-gradient rev c3134cc
 # stored Y at the recall cue, no noise, items in presentation order; f5 = [Y - .165]+ is what loads the plan field
 L=2 Y: 0.3857 0.3232  f5: 0.2207 0.1582  strictly decreasing (primacy)
 L=3 Y: 0.4084 0.3549 0.3032  f5: 0.2434 0.1899 0.1382  strictly decreasing (primacy)

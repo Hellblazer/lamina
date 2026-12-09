@@ -1,4 +1,4 @@
-# lamina-eka Figure 15 intervals, six noise-free items, cue at 35, dt 1/500 rev <SHA>
+# lamina-eka Figure 15 intervals, six noise-free items, cue at 35, dt 1/500 rev c3134cc
 printed                order [1, 7, 8, 0, 4, 9, 1, 7, 8, 0, 4, 9, 1, 7, 8] times 4.54 14.12 22.51 29.92 36.57 45.80 55.22 57.78 60.89 64.97 79.30 85.31 88.61 92.25 96.51 | intervals 9.58(+5.47) 8.39(+4.30) 7.41(+3.14) 6.65(+2.23) 9.23(+5.10) | figure 4.11 4.09 4.27 4.42 4.13 | NOT all within .5
 engineered             order [1, 7, 8, 0, 4, 9] times 4.54 14.15 22.50 29.99 36.84 45.16 | intervals 9.61(+5.50) 8.35(+4.26) 7.50(+3.23) 6.84(+2.42) 8.32(+4.19) | figure 4.11 4.09 4.27 4.42 4.13 | NOT all within .5
 lambda-0.25            order [1, 7, 8, 0, 4, 9] times 4.54 10.95 16.69 22.03 27.15 32.38 | intervals 6.41(+2.30) 5.74(+1.65) 5.34(+1.07) 5.12(+0.70) 5.23(+1.10) | figure 4.11 4.09 4.27 4.42 4.13 | NOT all within .5

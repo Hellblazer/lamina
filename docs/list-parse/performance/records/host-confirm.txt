@@ -1,4 +1,4 @@
-rev <SHA>
+rev c3134cc
 Linux chas 7.0.0-43-generic #43-Ubuntu SMP PREEMPT_DYNAMIC Fri Oct 23 13:25:25 UTC 2026 x86_64 GNU/Linux
 Model name:                              AMD Ryzen Threadripper PRO 3975WX 32-Cores
 8

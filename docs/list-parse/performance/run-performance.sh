@@ -7,7 +7,7 @@
 # Modes: confirm (README: held-out confirmation, stored gradient, Figure 15) | rest (last-item trace, lambda sweep, ablations at lambda 1, noise
 # sweep, P4, step size) | one <variant> <lists> [noise,noise...] | all. Every record's name carries its variant and its lists per
 # cell (and its step size where it is not 1/500), so no run overwrites another. Records land in target/eka-performance.
-# The seed is the held-out seed declared in README.md. The revision in each record is the placeholder <SHA>.
+# The seed is the held-out seed declared in README.md. The revision in each record is the placeholder c3134cc.
 set -euo pipefail
 ROOT=$(pwd)
 OUT="$ROOT/target/eka-performance"
@@ -43,5 +43,5 @@ case "${1:-all}" in
   all) confirm; rest ;;
   *) echo "usage: confirm | rest | one <variant> <lists> [noises] | all" >&2; exit 2 ;;
 esac
-{ echo "rev <SHA>"; uname -a; lscpu 2>/dev/null | grep 'Model name' || true; nproc 2>/dev/null || true; java -version 2>&1; } > "$OUT/host-${1:-all}.txt"
+{ echo "rev c3134cc"; uname -a; lscpu 2>/dev/null | grep 'Model name' || true; nproc 2>/dev/null || true; java -version 2>&1; } > "$OUT/host-${1:-all}.txt"
 echo done

@@ -1,4 +1,4 @@
-# lamina-eka study working-no-gate seed 20261212 lists/cell 300 dt 1/500 rev <SHA> motor MotorParams[rateDecay=1.0, gateExponent=2, iorGain=100.0, iorTraceGain=20.0, competitionFloor=0.4]
+# lamina-eka study working-no-gate seed 20261212 lists/cell 300 dt 1/500 rev c3134cc motor MotorParams[rateDecay=1.0, gateExponent=2, iorGain=100.0, iorTraceGain=20.0, competitionFloor=0.4]
 working-no-gate-L2-n0          L=2 noise=0.0000 lists=300 | exact 0.000 [0.000, 0.013] | first pass in order 1.000 [0.987, 1.000] | perseverated 300 | did-not-stop 300 | intrusions 0 | over-length 300
   stall: list [9, 8] performed [9, 8, 9, 8, 9] at [2.124, 6.054, 29.482, 36.34, 56.308] omitted 0 repeated 2
   stall: list [1, 2] performed [1, 2, 1, 2, 1] at [2.124, 6.054, 29.482, 36.34, 56.308] omitted 0 repeated 2

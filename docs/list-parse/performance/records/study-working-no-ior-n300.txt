@@ -1,4 +1,4 @@
-# lamina-eka study working-no-ior seed 20261212 lists/cell 300 dt 1/500 rev <SHA> motor MotorParams[rateDecay=1.0, gateExponent=8, iorGain=0.0, iorTraceGain=0.0, competitionFloor=0.4]
+# lamina-eka study working-no-ior seed 20261212 lists/cell 300 dt 1/500 rev c3134cc motor MotorParams[rateDecay=1.0, gateExponent=8, iorGain=0.0, iorTraceGain=0.0, competitionFloor=0.4]
 working-no-ior-L2-n0           L=2 noise=0.0000 lists=300 | exact 0.000 [0.000, 0.013] | first pass in order 0.000 [0.000, 0.013] | perseverated 0 (95% upper bound 0.0100) | did-not-stop 0 | intrusions 0 | over-length 0
 working-no-ior-L3-n0           L=3 noise=0.0000 lists=300 | exact 0.000 [0.000, 0.013] | first pass in order 0.000 [0.000, 0.013] | perseverated 0 (95% upper bound 0.0100) | did-not-stop 0 | intrusions 0 | over-length 0
 working-no-ior-L4-n0           L=4 noise=0.0000 lists=300 | exact 0.000 [0.000, 0.013] | first pass in order 0.000 [0.000, 0.013] | perseverated 0 (95% upper bound 0.0100) | did-not-stop 0 | intrusions 0 | over-length 0

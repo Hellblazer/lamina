@@ -287,7 +287,7 @@ item-order-rank representation (Silver et al. 2011) is not built here.
 - E_i is not implemented, so its effect is unknown.
 - The exploratory runs that set the three departures (16 to 200 lists, seeds 5, 7 and 11 to 17) were not recorded.
 - Each departure was checked by removal, not by a grid; other values of the gate exponent, trace gain and floor may work as well.
-- The records carry the revision `<SHA>`, to be filled at commit. The first-study records were made from uncommitted code on top
+- The records carry the revision `c3134cc`, to be filled at commit. The first-study records were made from uncommitted code on top
   of d870be9, so their revision line does not identify the code that made them. In `study-printed.txt` of the first study, `NaN`
   in the displacement shares means there were no displacements to take a share of.
 - `ListParsePerformanceHarnessTest` is the guard that each measure can fail; the studies are run through `run-performance.sh`

@@ -1,4 +1,4 @@
-# lamina-eka last-item rev <SHA>
+# lamina-eka last-item rev c3134cc
 # F of the 7th item (noise-free list of seven) at t = 10, 20, ... 60 after the cue, and the performance
 lambda 0.10: F7 at 10:0.0354 20:0.0069 30:0.0002 40:0.0000 50:0.0000 60:0.0000 | selections 6, last at t = 44.4, seventh item omitted
 lambda 0.25: F7 at 10:0.0354 20:0.0123 30:0.0027 40:0.0173 50:0.0000 60:0.0000 | selections 7, last at t = 43.7, seventh item performed

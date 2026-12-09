@@ -1,4 +1,4 @@
-# lamina-eka study lambda-0.5 seed 20261212 lists/cell 300 dt 1/500 rev <SHA> motor MotorParams[rateDecay=0.5, gateExponent=8, iorGain=100.0, iorTraceGain=20.0, competitionFloor=0.4]
+# lamina-eka study lambda-0.5 seed 20261212 lists/cell 300 dt 1/500 rev c3134cc motor MotorParams[rateDecay=0.5, gateExponent=8, iorGain=100.0, iorTraceGain=20.0, competitionFloor=0.4]
 lambda-0.5-L2-n0               L=2 noise=0.0000 lists=300 | exact 1.000 [0.987, 1.000] | first pass in order 1.000 [0.987, 1.000] | perseverated 0 (95% upper bound 0.0100) | did-not-stop 0 | intrusions 0 | over-length 0
 lambda-0.5-L3-n0               L=3 noise=0.0000 lists=300 | exact 1.000 [0.987, 1.000] | first pass in order 1.000 [0.987, 1.000] | perseverated 0 (95% upper bound 0.0100) | did-not-stop 0 | intrusions 0 | over-length 0
 lambda-0.5-L4-n0               L=4 noise=0.0000 lists=300 | exact 1.000 [0.987, 1.000] | first pass in order 1.000 [0.987, 1.000] | perseverated 0 (95% upper bound 0.0100) | did-not-stop 0 | intrusions 0 | over-length 0
