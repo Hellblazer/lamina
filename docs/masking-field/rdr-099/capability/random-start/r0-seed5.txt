@@ -1,0 +1,13 @@
+seed 5 structured W(0) (the printed field)
+  recognized 205 of 205 = 1.0000 [0.9816, 1.0000]; injective 205, stable 205, distinct winners 205, no winner 0
+  order 1.0000 [0.9924, 1.0000] (500 of 500 sampled pairs)
+  noise 10% 1.0000 [0.9936, 1.0000] (600 of 600)
+  noise 20% 0.9717 [0.9551, 0.9822] (583 of 600)
+  noise 30% 0.8300 [0.7979, 0.8579] (498 of 600)
+seed 5 R0: random W(0), uniform on [0, 2 m_j]
+  recognized 5 of 205 = 0.0244 [0.0105, 0.0558]; injective 6, stable 175, distinct winners 45, no winner 0
+  order 0.6720 [0.6297, 0.7117] (336 of 500 sampled pairs)
+  noise 10% 0.9567 [0.9373, 0.9703] (574 of 600)
+  noise 20% 0.9117 [0.8863, 0.9318] (547 of 600)
+  noise 30% 0.8767 [0.8479, 0.9006] (526 of 600)
+R0 informative (interval wholly below the bar's lower bound): recognized 0.0244 [0.0105, 0.0558] against the line of 0.95

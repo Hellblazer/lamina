@@ -1,0 +1,12 @@
+seed 5 pilot, alpha 0.03 (30.0 x the printed), 30 passes (331 s)
+passes	unique	distinct	no winner	churn	credit(this pass vs this assignment)	no-winner trials
+0	6	45	0	0	-	0
+5	10	52	0	22	0.995	0
+10	10	60	0	26	0.985	0
+15	9	62	0	15	0.985	0
+20	11	65	0	12	0.980	0
+25	9	67	0	15	0.990	0
+30	11	71	0	12	0.976	0
+credit: 0.8215 of all 6150 learning trials were won by the chunk finally assigned to the list (final assignment: 205 lists, 71 distinct chunks, 60 chunks hold more than one list, at most 6 on one chunk); last pass: 61 chunks won more than one list, no winner on 0 trials
+credit by pass (pass:fraction): 1:0.615 10:0.776 20:0.878 30:0.976 
+

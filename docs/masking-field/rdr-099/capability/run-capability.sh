@@ -22,7 +22,10 @@ case "$MODE" in
         java -cp "$CP" com.hellblazer.lamina.cortical.kg14.Kg14CapabilityStates states "$OUT" "$SEED" "$@" ;;
   confirm) SEED=$1; PASSES=$2; ALPHA=$3   # a real run of PASSES passes at rate ALPHA, against the analytic states
         java -cp "$CP" com.hellblazer.lamina.cortical.kg14.Kg14CapabilityStates confirm "$OUT" "$WORK" "$SEED" "$PASSES" "$ALPHA" ;;
-  *) echo "usage: before <seed>... | span <passes> <seed> | states <seed> [d...] | confirm <seed> <passes> <alpha>" >&2; exit 2 ;;
+  r0) java -cp "$CP" com.hellblazer.lamina.cortical.kg14.Kg14CapabilityLearned r0 "$OUT" "$@" ;;   # random-start W(0) against the structured field, seeds given
+  pilot) java -cp "$CP" com.hellblazer.lamina.cortical.kg14.Kg14CapabilityLearned pilot "$OUT" "$@" ;;   # <seed> <passes> <every> <alpha>...
+  learned) java -cp "$CP" com.hellblazer.lamina.cortical.kg14.Kg14CapabilityLearned learned "$OUT" "$@" ;;   # <seed> <alpha> <maxPasses> <every> <quiet>
+  *) echo "usage: before <seed>... | span <passes> <seed> | states <seed> [d...] | confirm <seed> <passes> <alpha> | r0 <seed>... | pilot <seed> <passes> <every> <alpha>... | learned <seed> <alpha> <maxPasses> <every> <quiet>" >&2; exit 2 ;;
 esac
 REV=$(git -C "$ROOT" rev-parse --short HEAD 2>/dev/null || echo unknown)
 { echo "rev $REV"; uname -a; lscpu 2>/dev/null | grep 'Model name' || true; nproc 2>/dev/null || true; java -version 2>&1; } > "$OUT/host-$MODE.txt"

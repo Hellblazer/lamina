@@ -1,0 +1,36 @@
+seed 5 pilot, alpha 0.1 (100 x the printed), 30 passes (349 s)
+passes	unique	distinct	no winner	churn	credit(this pass vs this assignment)	no-winner trials
+0	6	45	0	0	-	0
+5	10	64	0	62	0.951	0
+10	11	72	0	33	0.956	0
+15	15	81	0	21	0.971	0
+20	15	85	0	21	0.951	0
+25	23	91	0	17	0.932	0
+30	23	95	0	13	0.937	0
+credit: 0.7650 of all 6150 learning trials were won by the chunk finally assigned to the list (final assignment: 205 lists, 95 distinct chunks, 72 chunks hold more than one list, at most 4 on one chunk); last pass: 75 chunks won more than one list, no winner on 0 trials
+credit by pass (pass:fraction): 1:0.449 10:0.707 20:0.868 30:0.937 
+
+seed 5 pilot, alpha 0.3 (300 x the printed), 30 passes (339 s)
+passes	unique	distinct	no winner	churn	credit(this pass vs this assignment)	no-winner trials
+0	6	45	0	0	-	0
+5	16	81	0	90	0.907	0
+10	23	95	0	41	0.888	0
+15	28	102	0	25	0.878	0
+20	40	114	0	30	0.902	0
+25	45	120	0	18	0.912	0
+30	46	119	0	14	0.898	0
+credit: 0.7480 of all 6150 learning trials were won by the chunk finally assigned to the list (final assignment: 205 lists, 119 distinct chunks, 73 chunks hold more than one list, at most 4 on one chunk); last pass: 75 chunks won more than one list, no winner on 0 trials
+credit by pass (pass:fraction): 1:0.361 10:0.693 20:0.854 30:0.898 
+
+seed 5 pilot, alpha 1.0 (1.00e+03 x the printed), 30 passes (356 s)
+passes	unique	distinct	no winner	churn	credit(this pass vs this assignment)	no-winner trials
+0	6	45	0	0	-	0
+5	35	106	0	125	0.800	0
+10	38	116	0	43	0.868	0
+15	56	128	0	31	0.893	0
+20	63	131	0	20	0.873	0
+25	81	139	0	19	0.961	0
+30	83	140	0	9	0.985	0
+credit: 0.7902 of all 6150 learning trials were won by the chunk finally assigned to the list (final assignment: 205 lists, 140 distinct chunks, 57 chunks hold more than one list, at most 5 on one chunk); last pass: 57 chunks won more than one list, no winner on 0 trials
+credit by pass (pass:fraction): 1:0.327 10:0.737 20:0.898 30:0.985 
+
