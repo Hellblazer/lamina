@@ -104,3 +104,12 @@ None executed yet. Any use of the Hopfield retrieval rule replaces the masking-f
 - https://lead.ube.fr/wp-content/uploads/2023/09/000029-parser-a-model-for-word-segmentation.pdf (PARSER reimplementation pointer: osf.io/fhrxg)
 - https://www.cnbc.cmu.edu/~plaut/papers/pdf/BotvinickPlaut06PR.serialOrder.pdf
 - https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6436939/
+
+## Addendum 2026-12-09: the two Grossberg lab archives, downloaded and read
+
+Both links on sites.bu.edu/steveg/software are dead. TELOS came from the Wayback Machine (snapshot 2024-04-15, 1.7 MB); VisionModel.zip came from the Wayback Machine (3.5 MB). Neither was built or run, and neither is copied into this repo.
+
+- TELOS (`telos_gpl.tar.gz`, GPL-3, Joshua W. Brown 2004): the C++ driver (`map.cpp`, 2,669 lines, `map.params`) for the basal ganglia multiple-mapping saccade model, Brown, Bullock and Grossberg 2004, on an RK4 simulation library with an XForms GUI and an ARTMAP instance. It is a complete lab simulation with every parameter in a file, so it shows how the lab wrote these models, but it covers none of our four capabilities. Pre-standard C++ (`iostream.h`); it will not compile without rework, as the page warns.
+- VisionModel (`VisionModel.zip`, no licence stated): an MFC Windows application with the Hong and Grossberg 2004 lightness model (paper included), feature contour and filling-in code (`FCS.cpp`, `FillingIns.cpp`, `DiffusionNn.cpp`) and a BCS modulation switch. It is a surface and lightness model, not LAMINART grouping or attention. With no licence it cannot be reused in AGPL code; it can be read for method.
+
+Neither changes the ranked findings above.
