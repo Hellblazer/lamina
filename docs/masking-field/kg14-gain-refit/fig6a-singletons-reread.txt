@@ -1,0 +1,17 @@
+zero row (ink centroid, column 57): 528.13; digitize.py uses 528; 1 px = 0.0329e-4
+band -0.312e-4 .. -0.115e-4 (protocol T1)
+chunk  group      edge-row  edge value(e-4)  in band  ring bottom  radius  centre  below zero(px)  ring value(e-4)  in band
+    2  singleton gray    542       -0.2137     True      540.99    6.28  534.71          6.58         -0.2164  True
+    3  singleton gray    542       -0.2137     True      540.83    6.27  534.56          6.43         -0.2115  True
+    4  singleton gray    542       -0.2137     True      540.95    6.98  533.97          5.85         -0.1923  True
+   11  2-chunk blue      542       -0.2137     True      540.93    6.42  534.51          6.38         -0.2097  True
+   12  2-chunk blue      542       -0.2137     True      540.89    6.87  534.02          5.89         -0.1936  True
+   13  2-chunk blue      542       -0.2137     True      541.02    6.59  534.42          6.30         -0.2071  True
+   14  2-chunk blue      542       -0.2137     True      540.90    6.45  534.45          6.32         -0.2079  True
+   15  2-chunk blue      542       -0.2137     True      541.00    6.65  534.36          6.23         -0.2049  True
+   16  2-chunk blue      542       -0.2137     True      540.96    6.78  534.18          6.05         -0.1991  True
+   40  3-chunk red       542       -0.2137     True      540.97    6.74  534.23          6.11         -0.2008  True
+
+singleton gray: edge mean -0.2137e-4 (n=3); ring mean -0.2067e-4; centre below zero 6.29 px (range 5.85 to 6.58); stroke radius 6.51 px
+2-chunk blue: edge mean -0.2137e-4 (n=6); ring mean -0.2037e-4; centre below zero 6.20 px (range 5.89 to 6.38); stroke radius 6.63 px
+3-chunk red: edge mean -0.2137e-4 (n=1); ring mean -0.2008e-4; centre below zero 6.11 px (range 6.11 to 6.11); stroke radius 6.74 px

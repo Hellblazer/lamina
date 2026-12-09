@@ -11,6 +11,7 @@ r depends on the seed only (sizes 2, 3, 4 are drawn before any item set is enume
 seed repeat across n_items; they are written per n_items anyway, and this script checks they agree.
 
 Usage: python3 -I -W ignore export_fixture.py <output dir>   (numpy 1.26 on macOS Accelerate warns spuriously in matmul)
+Run from any directory: the run-*.json.gz inputs are read from this script's directory.
 """
 import gzip
 import json
@@ -21,12 +22,12 @@ import numpy as np
 sys.path.insert(0, __file__.rsplit("/", 1)[0])
 import kg14 as k  # noqa: E402
 
-SEEDS = range(5)
+# Seeds 0-4 are the calibration and scale-study draws. Seeds 5-9 were the lamina-8jf out-of-sample draws at the
+# 205-chunk size only (5 items); lamina-mh4 (gain refit) confirmation runs them at every printed size, so r-vectors
+# now holds every seed at n = 4 to 9. Every seed is drawn by the same rng.dirichlet(ones(s)) for s = 2, 3, 4.
+SEEDS = range(10)
 N_ITEMS = range(4, 10)
-# lamina-8jf out-of-sample draws: fresh seeds at the 205-chunk design size only (5 items), drawn by the same
-# rng.dirichlet(ones(s)) for s = 2, 3, 4 as seeds 0-4
-OOS_SEEDS = range(5, 10)
-OOS_N_ITEMS = (5,)
+HERE = __file__.rsplit("/", 1)[0] if "/" in __file__ else "."
 WEIGHT_FIELDS = ((4, 0), (5, 2), (6, 1), (5, 5))
 
 
@@ -39,9 +40,9 @@ def main():
     out = sys.argv[1]
     with open(f"{out}/r-vectors.txt", "w") as fh:
         fh.write("# seed n_items size r_0 .. r_{size-1}  (kg14.py Field: rng.dirichlet(ones(size)), seed-only)\n")
-        for seed, ns in [(sd, N_ITEMS) for sd in SEEDS] + [(sd, OOS_N_ITEMS) for sd in OOS_SEEDS]:
+        for seed in SEEDS:
             ref = r_vectors(seed)
-            for n in ns:
+            for n in N_ITEMS:
                 field = k.Field(n, seed=seed)
                 for s in (2, 3, 4):
                     r = ref[s]
@@ -58,7 +59,7 @@ def main():
                 fh.write(f"{j} {i} {field.W[j, i]:.17g}\n")
     picks = {}
     for name in ("run-all4.json.gz", "run-all5.json.gz", "run-holdout.json.gz"):
-        for run in json.load(gzip.open(name))["runs"]:
+        for run in json.load(gzip.open(f"{HERE}/{name}"))["runs"]:
             picks.setdefault(run["n_items"], []).append(run)
     for n, runs in sorted(picks.items()):
         with open(f"{out}/picks-{n}.txt", "w") as fh:
