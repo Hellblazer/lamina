@@ -12,6 +12,8 @@ import com.hellblazer.lamina.cortical.laminart.Rdr097Scorer.Records;
 import com.hellblazer.lamina.cortical.laminart.Rdr097Scorer.StartScore;
 import com.hellblazer.lamina.cortical.laminart.Rdr097Scorer.Tier;
 import com.hellblazer.lamina.cortical.laminart.Rdr097Starts.Start;
+import com.hellblazer.lamina.cortical.laminart.Rdr098Spread.Peak;
+import com.hellblazer.lamina.cortical.laminart.Rdr098Spread.Tails;
 import com.hellblazer.lamina.cortical.laminart.Rdr098Stability.Verdict;
 
 import java.util.ArrayList;
@@ -24,13 +26,21 @@ import java.util.Map;
 /**
  * RDR-098's scorer (Technical Design, "Scorer"; Phase 1 staging and admission; Phase 2 outcomes). It wraps
  * {@link Rdr097Scorer}, which it reads and does not change, and adds the stability verdicts, the support class, the staged
- * admission and the outcomes Q1 to Q5. Every new criterion can only withhold a measure that RDR-097's reading finds met;
- * none grants one (RDR-098, Contradiction Check).
+ * admission and the outcomes Q1 to Q5. Every criterion added here can only withhold a measure its base reading finds met;
+ * the one that can grant is the S1 and S2 bar below, which is a different reading from RDR-097's and so can grant or
+ * withhold (a mean of 0 with a peak of .25 is met under RDR-097 and not met here; RDR-098, Problem Statement).
+ *
+ * <p>S1 and S2 are the exception to "wraps": they are not RDR-097's. RDR-098 reads them from each converged end state as the
+ * largest layer 2/3 z at cells 47 to 51 over every row and both orientation planes, met at or below 0.2
+ * ({@link Rdr098Spread}); the {@link Tails} lookup gives the end states, and a run that did not converge does not meet, as in
+ * RDR-097. RDR-097's mean is not read for the bar: it stays in {@code rdr097}, reported beside.
  *
  * <p>Layers of one {@link Score}, each built from the one before:
  * <ol>
- *   <li>{@code rdr097}: {@link Rdr097Scorer#score} on the records, as it is.
- *   <li>{@code stable}: a start counts as met only when RDR-097 reads it met and every end state it reads has verdict
+ *   <li>{@code rdr097}: {@link Rdr097Scorer#score} on the records, as it is (S1 and S2 at RDR-097's mean bar, reported).
+ *   <li>{@code spread}: {@code rdr097} with S1 and S2 read as above and no other measure changed (RDR-097's own modulation
+ *       condition applies to G4(a), G5(a) and G5(b) here as in every layer below).
+ *   <li>{@code stable}: a start counts as met only when {@code spread} reads it met and every end state it reads has verdict
  *       stable; an unstable, undecided or missing verdict is not met. The tiers are rebuilt from the starts as RDR-097
  *       builds them. G4(a), G5(a) and G5(b) read the blank end state (the modulation check's run, from rest at the
  *       peak), so a measure is met only when every end state it reads is stable: they are also not met when the setting's
@@ -42,7 +52,7 @@ import java.util.Map;
  *       (both tiers: the robust tier needs the rest start). Outcomes Q1 to Q3 read this layer.
  * </ol>
  *
- * <p>A verdict that is missing counts as not met where RDR-097's reading is met, as an undecided one does. Where RDR-097's
+ * <p>A verdict that is missing counts as not met where the spread layer's reading is met, as an undecided one does. Where that
  * reading is undecided (a record not on disk) a verdict that is not stable makes the start not met, and a missing verdict
  * leaves it undecided.
  *
@@ -70,10 +80,8 @@ final class Rdr098Scorer {
      * withholds measures for Q1 to Q3 only; the outcome record names the setting and why it did not reach Q1 to Q3.
      * false: the setting is not a Q4 case (it reads Q5 unless another outcome applies).
      *
-     * <p>This is the proposed reading, not a settled one. Board ask {@code rdr098-q4-10000} (reversible: yes;
-     * recommendation: true, because Q4 names the case explicitly) settles it; until the ask is answered, no outcome that
-     * depends on it is used. Every caller that reads an outcome passes the reading, and {@link Closing} records which one
-     * it applied.
+     * <p>Decided 2026-12-09, recorded on bead ART-uqjn; RDR-098's Q4 text names this case: true. Every caller that reads
+     * an outcome still passes the reading, and {@link Closing} records which one it applied.
      */
     static final boolean Q4_COUNTS_10000_UNIT_LOSS = true;
 
@@ -119,32 +127,35 @@ final class Rdr098Scorer {
     }
 
     /**
-     * One setting's reading: RDR-097's, the stable layer (3000-unit verdicts and modulation) and the confirmed layer
+     * One setting's reading: RDR-097's, the {@code spread} layer (RDR-097's with S1 and S2 read from the end states; for
+     * those two measures a start's {@code value} is the peak z, not RDR-097's mean), the stable layer (3000-unit verdicts and modulation) and the confirmed layer
      * (also the 10000-unit rule). {@code longChecked} says a 10000-unit lookup was given; {@code fig4Long} and
      * {@code fig5Long} are its verdicts on the two rest end states, null when the rule was not applied (the setting is not
      * admitted). {@code blank} is the verdict of the blank rest end state at the peak, null when none was made.
      */
-    record Score(String setting, double peak, Rdr097Scorer.Score rdr097, Rdr097Scorer.Score stable, Rdr097Scorer.Score confirmed,
+    record Score(String setting, double peak, Rdr097Scorer.Score rdr097, Rdr097Scorer.Score spread, Rdr097Scorer.Score stable, Rdr097Scorer.Score confirmed,
                  boolean longChecked, Verdict fig4Long, Verdict fig5Long, Verdict blank) {
         Tri tier(Measure m, Tier t) { return confirmed.tier(m, t); }
     }
 
     /** A setting at Phase 1: stability at 3000 units and modulation; no 10000-unit check. */
-    static Score score(Records records, Verdicts verdicts, String setting, double peak) {
-        return score(records, verdicts, null, setting, peak);
+    static Score score(Records records, Tails tails, Verdicts verdicts, String setting, double peak) {
+        return score(records, tails, verdicts, null, setting, peak);
     }
 
     /**
      * A setting at Phase 2: as above, and when it is admitted, the 10000-unit verdicts of its Fig 4 and Fig 5 rest end
      * states. The lookup is not asked about a setting that is not admitted. A missing verdict on an admitted setting
-     * counts as not stable.
+     * counts as not stable. {@code tails} gives the end states S1 and S2 are read from.
      */
-    static Score score(Records records, Verdicts verdicts, Verdicts longVerdicts, String setting, double peak) {
+    static Score score(Records records, Tails tails, Verdicts verdicts, Verdicts longVerdicts, String setting, double peak) {
         var base = Rdr097Scorer.score(records, setting, peak);
+        // S1 and S2 are read from the end states, not from RDR-097's mean; every other measure is RDR-097's
+        var spread = rebuild(base, (c, s, in) -> isSpread(c) ? spreadStart(records, tails, c, s, peak) : in, base.modulation());
         // the modulation check reads the blank rest end state: it is met only when that end state is stable too
         Verdict blank = verdicts.get(Rdr097Runner.BLANK.name(), Start.REST, peak);
         var modulation = restrictTo(base.modulation(), Collections.singletonList(blank));
-        var stable = rebuild(base, (c, s, met) -> restrict(met, c, s, verdicts, peak), modulation);
+        var stable = rebuild(spread, (c, s, in) -> new StartScore(restrict(in.met(), c, s, verdicts, peak), in.value()), modulation);
         Verdict fig4 = null, fig5 = null;
         var confirmed = stable;
         if (longVerdicts != null && rest4(stable) == Tri.YES) {
@@ -152,16 +163,37 @@ final class Rdr098Scorer {
             fig5 = longVerdicts.get("FIG5", Start.REST, peak);
             confirmed = confirm(stable, fig4, fig5);
         }
-        return new Score(setting, peak, base, stable, confirmed, longVerdicts != null, fig4, fig5, blank);
+        return new Score(setting, peak, base, spread, stable, confirmed, longVerdicts != null, fig4, fig5, blank);
+    }
+
+    private static boolean isSpread(Criterion c) { return c.measure() == Measure.S1 || c.measure() == Measure.S2; }
+
+    /**
+     * S1 or S2 of one figure at one start, from the end state: met when the largest layer 2/3 z at cells 47 to 51 over every row
+     * and both planes, in V1 (S1) or V2 (S2), is at or below 0.2; the value is that z. A run that is not on disk is undecided; a
+     * run that did not converge is not met and its state is not asked for; a converged run with no end state on disk is
+     * undecided; a NaN peak is not met.
+     */
+    static StartScore spreadStart(Records records, Tails tails, Criterion c, Start start, double peak) {
+        if (!isSpread(c)) throw new IllegalArgumentException(c.id() + " is not S1 or S2");
+        String stim = c.stims().get(0);
+        double p = Rdr097Scorer.attentionOn(stim) ? peak : 0;
+        var r = records.get(stim, start, p);
+        if (r == null) return new StartScore(Tri.UNKNOWN, Double.NaN);
+        if (!r.converged()) return new StartScore(Tri.NO, Double.NaN);
+        var tail = tails.get(stim, start, p);
+        if (tail == null) return new StartScore(Tri.UNKNOWN, Double.NaN);
+        Peak pk = c.measure() == Measure.S1 ? tail.v1() : tail.v2();
+        return new StartScore(Tri.of(pk.met()), pk.z());
     }
 
     /** The 10000-unit rule: a verdict other than stable on a rest end state of Fig 4 or Fig 5 makes every criterion read from it not met at its rest start. */
     private static Rdr097Scorer.Score confirm(Rdr097Scorer.Score stable, Verdict fig4, Verdict fig5) {
-        return rebuild(stable, (c, s, met) -> {
-            if (s != Start.REST) return met;
-            if (c.stims().contains("FIG4")) return restrictTo(met, Collections.singletonList(fig4));
-            if (c.stims().contains("FIG5")) return restrictTo(met, Collections.singletonList(fig5));
-            return met;
+        return rebuild(stable, (c, s, in) -> {
+            if (s != Start.REST) return in;
+            if (c.stims().contains("FIG4")) return new StartScore(restrictTo(in.met(), Collections.singletonList(fig4)), in.value());
+            if (c.stims().contains("FIG5")) return new StartScore(restrictTo(in.met(), Collections.singletonList(fig5)), in.value());
+            return in;
         }, stable.modulation());
     }
 
@@ -172,7 +204,7 @@ final class Rdr098Scorer {
         return restrictTo(met, seen);
     }
 
-    /** NO where RDR-097 reads met and a verdict is not stable; where it is undecided, NO if a verdict that was made is not stable. */
+    /** NO where the reading passed in ({@code met}; the spread layer's, for S1 and S2) is met and a verdict is not stable; where it is undecided, NO if a verdict that was made is not stable. */
     private static Tri restrictTo(Tri met, List<Verdict> seen) {
         if (met == Tri.NO) return Tri.NO;
         boolean allStable = true, anyBad = false;
@@ -185,7 +217,7 @@ final class Rdr098Scorer {
     }
 
     private interface StartFilter {
-        Tri apply(Criterion c, Start s, Tri met);
+        StartScore apply(Criterion c, Start s, StartScore in);
     }
 
     private static final List<Measure> MODULATED = List.of(Measure.G4A, Measure.G5A, Measure.G5B);
@@ -202,7 +234,7 @@ final class Rdr098Scorer {
             Tri rest = Tri.YES, robust = Tri.YES;
             for (var p : e.getValue().parts()) {
                 var starts = new EnumMap<Start, StartScore>(Start.class);
-                for (var s : p.starts().entrySet()) starts.put(s.getKey(), new StartScore(f.apply(p.criterion(), s.getKey(), s.getValue().met()), s.getValue().value()));
+                for (var s : p.starts().entrySet()) starts.put(s.getKey(), f.apply(p.criterion(), s.getKey(), s.getValue()));
                 var counting = new LinkedHashMap<Integer, Tri>();
                 for (int k : p.counting()) counting.put(k, starts.get(Start.ofIndex(k)).met());
                 Tri r = Rdr097Measures.restTier(starts.get(Start.REST).met());
@@ -357,8 +389,8 @@ final class Rdr098Scorer {
      * The RDR's outcome: the first of Q1 to Q4 that some setting reaches, else Q5. {@code decided} is false when an
      * undecided condition that comes earlier could still overtake it. {@code levels} is each setting's own outcome by label;
      * {@code q4} names each setting whose own outcome is Q4, with the reasons. {@code q4Counts10000Loss} is the reading of
-     * the 10000-unit rule that was applied ({@link #Q4_COUNTS_10000_UNIT_LOSS} is the proposed one), so the record says
-     * which it is.
+     * the 10000-unit rule that was applied ({@link #Q4_COUNTS_10000_UNIT_LOSS} is the reading decided 2026-12-09, recorded
+     * on bead ART-uqjn; RDR-098's Q4 text names this case), so the record says which it is.
      */
     record Closing(Q outcome, boolean decided, Map<String, Level> levels, List<Q4Case> q4, boolean q4Counts10000Loss) {}
 

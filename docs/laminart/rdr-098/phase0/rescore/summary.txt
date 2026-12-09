@@ -1,0 +1,45 @@
+RDR-098 Phase 0 step 5 (ART-3kvd.1.14): S1 and S2 under the new bar, from saved end states, no runs.
+Bar: the largest layer 2/3 z at readout cells 47 to 51, over every grid row and both orientation planes of a converged end state, at or
+below 0.2 (LaminartEquations.THETA_F). V1 for S1, V2 for S2. A run that did not converge does not meet. RDR-097's mean is in rescore.tsv beside it.
+Rest tier: the rest end state on both Fig 4 and Fig 5, attention on at 0.02. Robust tier: also two of Fig 4's starts 1 to 3 and Fig 5's start 1.
+Step 2 verdicts (docs/laminart/rdr-098/phase0/recheck/recheck.tsv) are on the rest end states: 'S1 stable' and 'S2 stable' are met only with both rest end states stable.
+
+setting        S1 rest  S2 rest  S1 rob.  S2 rob.  step 2 FIG4/FIG5   S1 stable S2 stable
+printed        no       no       no       no       stable/stable      no        no       
+p2-tplus-0.8   yes      yes      no       no       stable/stable      yes       yes      
+p2-tplus-0.9   yes      yes      no       no       stable/stable      yes       yes      
+p2-tplus-1.0   yes      yes      no       no       stable/stable      yes       yes      
+p2-hv2-0.7     yes      yes      no       no       stable/stable      yes       yes      
+p2-hv2-0.8     yes      yes      no       no       stable/stable      yes       yes      
+
+Largest z at the rest end states (V1 for S1, V2 for S2), and at the probe starts:
+printed
+  rest   V1 FIG4 0.388496, FIG5 0.392523; V2 FIG4 0.508086, FIG5 0.511875
+  start1 V1 FIG4 0.392413, FIG5 not converged; V2 FIG4 0.512599, FIG5 not converged
+  start2 V1 FIG4 0.392489, FIG5 0.392826; V2 FIG4 0.512082, FIG5 0.511496
+  start3 V1 FIG4 0.389266, FIG5 0.392825; V2 FIG4 0.509170, FIG5 0.511493
+p2-tplus-0.8
+  rest   V1 FIG4 0.060156, FIG5 0.044214; V2 FIG4 0.118209, FIG5 0.091791
+  start1 V1 FIG4 0.391761, FIG5 0.391933; V2 FIG4 0.474932, FIG5 0.474753
+  start2 V1 FIG4 0.391969, FIG5 0.392168; V2 FIG4 0.474851, FIG5 0.474707
+  start3 V1 FIG4 0.391943, FIG5 0.392155; V2 FIG4 0.475078, FIG5 0.474689
+p2-tplus-0.9
+  rest   V1 FIG4 0.060854, FIG5 0.044737; V2 FIG4 0.105841, FIG5 0.087245
+  start1 V1 FIG4 0.391659, FIG5 0.391856; V2 FIG4 0.457037, FIG5 0.457238
+  start2 V1 FIG4 0.391864, FIG5 0.396123; V2 FIG4 0.457163, FIG5 0.459827
+  start3 V1 FIG4 0.391739, FIG5 0.085468; V2 FIG4 0.457070, FIG5 0.146424
+p2-tplus-1.0
+  rest   V1 FIG4 0.062560, FIG5 0.045050; V2 FIG4 0.095006, FIG5 0.077723
+  start1 V1 FIG4 0.391513, FIG5 0.391554; V2 FIG4 0.441286, FIG5 0.442136
+  start2 V1 FIG4 0.391684, FIG5 0.399030; V2 FIG4 0.441452, FIG5 0.450914
+  start3 V1 FIG4 0.391503, FIG5 0.069184; V2 FIG4 0.441233, FIG5 0.103361
+p2-hv2-0.7
+  rest   V1 FIG4 0.058577, FIG5 0.045190; V2 FIG4 0.106320, FIG5 0.082948
+  start1 V1 FIG4 0.392563, FIG5 0.392569; V2 FIG4 0.501611, FIG5 0.501092
+  start2 V1 FIG4 0.392641, FIG5 0.392824; V2 FIG4 0.501300, FIG5 0.500883
+  start3 V1 FIG4 0.392670, FIG5 0.081697; V2 FIG4 0.501826, FIG5 0.154638
+p2-hv2-0.8
+  rest   V1 FIG4 0.059835, FIG5 0.042915; V2 FIG4 0.115181, FIG5 0.092091
+  start1 V1 FIG4 0.392384, FIG5 0.392530; V2 FIG4 0.504880, FIG5 0.504352
+  start2 V1 FIG4 0.392554, FIG5 0.392820; V2 FIG4 0.504569, FIG5 0.504135
+  start3 V1 FIG4 0.392545, FIG5 0.392819; V2 FIG4 0.505120, FIG5 0.504134

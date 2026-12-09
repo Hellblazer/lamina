@@ -12,6 +12,9 @@ import com.hellblazer.lamina.cortical.laminart.Rdr097Starts.Start;
 import com.hellblazer.lamina.cortical.laminart.Rdr098Scorer.Q;
 import com.hellblazer.lamina.cortical.laminart.Rdr098Scorer.Support;
 import com.hellblazer.lamina.cortical.laminart.Rdr098Scorer.Verdicts;
+import com.hellblazer.lamina.cortical.laminart.Rdr098Spread.Peak;
+import com.hellblazer.lamina.cortical.laminart.Rdr098Spread.Tail;
+import com.hellblazer.lamina.cortical.laminart.Rdr098Spread.Tails;
 import com.hellblazer.lamina.cortical.laminart.Rdr098Stability.Verdict;
 import org.junit.jupiter.api.Test;
 
@@ -26,7 +29,6 @@ import static com.hellblazer.lamina.cortical.laminart.Rdr097ScorerTest.fig3;
 import static com.hellblazer.lamina.cortical.laminart.Rdr097ScorerTest.flat;
 import static com.hellblazer.lamina.cortical.laminart.Rdr097ScorerTest.good4;
 import static com.hellblazer.lamina.cortical.laminart.Rdr097ScorerTest.records;
-import static com.hellblazer.lamina.cortical.laminart.Rdr097ScorerTest.spread4;
 import static com.hellblazer.lamina.cortical.laminart.Rdr097ScorerTest.withCells;
 import static com.hellblazer.lamina.cortical.laminart.Rdr097ScorerTest.withOutcome;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -102,9 +104,49 @@ class Rdr098ScorerTest {
 
     static Rdr098Scorer.GuardBaseline baseline() { return Rdr098Scorer.guardBaseline(records(r -> r), PEAK); }
 
-    static Rdr098Scorer.Score score(Records r, Verdicts v) { return Rdr098Scorer.score(r, v, "test", PEAK); }
+    static Rdr098Scorer.Score score(Records r, Verdicts v) { return Rdr098Scorer.score(r, tailsOf(r), v, "test", PEAK); }
 
-    static Rdr098Scorer.Score score(Records r, Verdicts v, Verdicts longV) { return Rdr098Scorer.score(r, v, longV, "test", PEAK); }
+    static Rdr098Scorer.Score score(Records r, Verdicts v, Verdicts longV) { return Rdr098Scorer.score(r, tailsOf(r), v, longV, "test", PEAK); }
+
+    /**
+     * End states for hand-built records, which hold no state: each record's tail is the largest value of its own readout over
+     * cells 47 to 51, in the horizontal plane at row 5. Tests that need a peak the readout cannot show (the vertical plane,
+     * another row) build their {@link Tails} by hand.
+     */
+    static Tails tailsOf(Records r) {
+        return (stim, start, peak) -> {
+            var rec = r.get(stim, start, peak);
+            return rec == null ? null : new Tail(synth(rec.cells().v1()), synth(rec.cells().v2()));
+        };
+    }
+
+    static Peak synth(double[] readout) {
+        double mx = Double.NEGATIVE_INFINITY;
+        int at = 0;
+        for (int cell = Rdr098Spread.FIRST; cell <= Rdr098Spread.LAST; cell++) {
+            double v = readout[cell - 1];
+            if (Double.isNaN(v)) return new Peak(Double.NaN, LaminartReadout.FIG45_ROW, LaminartReadout.N_HORIZONTAL_PLANE, cell);
+            if (v > mx) {
+                mx = v;
+                at = cell;
+            }
+        }
+        return new Peak(mx, LaminartReadout.FIG45_ROW, LaminartReadout.N_HORIZONTAL_PLANE, at);
+    }
+
+    /**
+     * Fig 4 and Fig 5 cell sets whose layer 2/3 z at cells 47 to 51 is .25, above the bar of 0.2 (and so above RDR-097's .02 too).
+     * They stand where these tests used RDR-097's {@code spread4} and {@code spread5} (.1 there: over the old bar, under the new).
+     */
+    static Cells over4() { return overBar(Rdr097ScorerTest.good4()); }
+
+    static Cells over5() { return overBar(Rdr097ScorerTest.good5()); }
+
+    private static Cells overBar(Cells c) {
+        double[] v1 = c.v1().clone();
+        for (int i = 46; i < 51; i++) v1[i] = .25;
+        return new Cells(v1, c.v2(), c.v1Row5(), c.v1Row6(), c.v2Row5(), c.v2Row6());
+    }
 
     static Rdr098Scorer.Level level(Rdr098Scorer.Score s, Support support) { return Rdr098Scorer.level(s, support, baseline(), true); }
 
@@ -112,7 +154,7 @@ class Rdr098ScorerTest {
 
     @Test
     void withEveryEndStateStableTheReadingIsRdr097sAtEveryMeasureAndTier() {
-        var records = records(r -> r.stim().equals("FIG4") && r.start() == Start.START1 ? withCells(r, spread4()) : r);
+        var records = records(r -> r.stim().equals("FIG4") && r.start() == Start.START1 ? withCells(r, over4()) : r);
         var s = score(records, ALL_STABLE);
         var base = Rdr097Scorer.score(records, "test", PEAK);
         for (Measure m : Measure.values()) {
@@ -192,7 +234,7 @@ class Rdr098ScorerTest {
 
     @Test
     void aVerdictNeverTurnsANotMetReadingIntoMetNorAnUnknownOneIntoMet() {
-        var failing = records(r -> r.stim().equals("FIG4") ? withCells(r, spread4()) : r);
+        var failing = records(r -> r.stim().equals("FIG4") ? withCells(r, over4()) : r);
         var s = score(failing, ALL_STABLE);
         assertEquals(N, s.confirmed().tier(Measure.S1, Tier.REST));
         assertEquals(N, s.confirmed().tier(Measure.S1, Tier.ROBUST));
@@ -209,6 +251,207 @@ class Rdr098ScorerTest {
         assertEquals(U, noVerdict.stable().measures().get(Measure.G5A).parts().get(0).starts().get(Start.START1).met());
         assertEquals(U, noVerdict.confirmed().tier(Measure.G5A, Tier.ROBUST));
         assertEquals(Y, withX.stable().measures().get(Measure.G5A).parts().get(0).starts().get(Start.REST).met());
+    }
+
+    // ---------------------------------------------------------------- the S1 and S2 bar: largest layer 2/3 z at cells 47 to 51
+
+    static final double BAR = LaminartEquations.THETA_F;
+
+    static Tail tail(double v1, double v2) { return new Tail(new Peak(v1, LaminartReadout.FIG45_ROW, LaminartReadout.N_HORIZONTAL_PLANE, 49), new Peak(v2, LaminartReadout.FIG45_ROW, LaminartReadout.N_HORIZONTAL_PLANE, 49)); }
+
+    /** End states that all read {@code t}. */
+    static Tails fixed(Tail t) { return (stim, start, peak) -> t; }
+
+    static Tails fixedExcept(Tail t, String stim, Predicate<Start> on, Tail other) {
+        return (s, start, peak) -> s.equals(stim) && on.test(start) ? other : t;
+    }
+
+    static Rdr098Scorer.Score scoreWith(Records r, Tails tails) { return Rdr098Scorer.score(r, tails, ALL_STABLE, "test", PEAK); }
+
+    static Rdr097Scorer.StartScore startOf(Rdr097Scorer.Score s, Measure m, int part, Start start) { return s.measures().get(m).parts().get(part).starts().get(start); }
+
+    @Test
+    void theBarIsTheOutputThresholdAndAPeakExactlyAtItMeetsBothAndOneUlpAboveMeetsNeither() {
+        assertEquals(.2, BAR, 0);
+        var at = scoreWith(records(r -> r), fixed(tail(BAR, BAR)));
+        for (Measure m : new Measure[] {Measure.S1, Measure.S2}) {
+            for (Tier t : Tier.values()) assertEquals(Y, at.confirmed().tier(m, t), m + " at exactly 0.2, " + t);
+        }
+        assertEquals(BAR, startOf(at.confirmed(), Measure.S1, 0, Start.REST).value(), 0, "the value read is the peak");
+        var above = scoreWith(records(r -> r), fixed(tail(Math.nextUp(BAR), Math.nextUp(BAR))));
+        for (Measure m : new Measure[] {Measure.S1, Measure.S2}) {
+            for (Tier t : Tier.values()) assertEquals(N, above.confirmed().tier(m, t), m + " one ulp above 0.2, " + t);
+        }
+    }
+
+    @Test
+    void aVerticalPlaneOrOffLineRowCellJustAboveTheBarFailsWhateverTheReadoutMeanIs() {
+        var records = records(r -> r);
+        // the records' readouts are 0 at cells 47 to 51: RDR-097's mean is 0, far under its .02
+        assertEquals(Y, Rdr097Scorer.score(records, "test", PEAK).tier(Measure.S1, Tier.REST));
+        double just = BAR + 1e-6;
+        var vertical = new Peak(just, LaminartReadout.FIG45_ROW, LaminartReadout.N_VERTICAL_PLANE, 48);
+        var offRow = new Peak(just, 2, LaminartReadout.N_HORIZONTAL_PLANE, 51);
+        var clear = new Peak(.1, LaminartReadout.FIG45_ROW, LaminartReadout.N_HORIZONTAL_PLANE, 47);
+        var v1Vertical = scoreWith(records, fixed(new Tail(vertical, clear)));
+        assertEquals(N, v1Vertical.confirmed().tier(Measure.S1, Tier.REST));
+        assertEquals(Y, v1Vertical.confirmed().tier(Measure.S2, Tier.REST), "V2's peak is under the bar");
+        assertEquals(Y, v1Vertical.rdr097().tier(Measure.S1, Tier.REST), "RDR-097's mean does not see it");
+        var v2OffRow = scoreWith(records, fixed(new Tail(clear, offRow)));
+        assertEquals(Y, v2OffRow.confirmed().tier(Measure.S1, Tier.REST));
+        assertEquals(N, v2OffRow.confirmed().tier(Measure.S2, Tier.REST));
+        assertEquals(Y, v2OffRow.rdr097().tier(Measure.S2, Tier.REST));
+    }
+
+    @Test
+    void anUnconvergedEndStateDoesNotMeetAndItsStateIsNeverRead() {
+        var asked = new java.util.ArrayList<String>();
+        Tails spy = (stim, start, peak) -> {
+            asked.add(stim + "/" + start);
+            return tail(0, 0);
+        };
+        for (var outcome : new LaminartRun.Outcome[] {LaminartRun.Outcome.NOT_CONVERGED, LaminartRun.Outcome.DIVERGED}) {
+            asked.clear();
+            var r = records(rr -> rr.stim().equals("FIG4") && rr.start() == Start.REST ? withOutcome(rr, outcome) : rr);
+            var s = scoreWith(r, spy);
+            assertEquals(N, s.confirmed().tier(Measure.S1, Tier.REST), outcome + ": the peak of 0 would meet, the run did not converge");
+            assertEquals(N, s.confirmed().tier(Measure.S2, Tier.REST), "" + outcome);
+            assertEquals(N, s.confirmed().tier(Measure.S1, Tier.ROBUST), "" + outcome);
+            assertFalse(asked.contains("FIG4/REST"), "the end state of a run that did not converge is not asked for: " + asked);
+            assertTrue(asked.contains("FIG5/REST"));
+            assertTrue(Double.isNaN(startOf(s.confirmed(), Measure.S1, 0, Start.REST).value()));
+        }
+    }
+
+    @Test
+    void aMissingRecordOrEndStateLeavesTheStartUndecidedAndANaNPeakIsNotMet() {
+        var noState = scoreWith(records(r -> r), (stim, start, peak) -> stim.equals("FIG4") && start == Start.REST ? null : tail(0, 0));
+        assertEquals(U, noState.confirmed().tier(Measure.S1, Tier.REST));
+        assertEquals(U, noState.confirmed().tier(Measure.S2, Tier.REST));
+        assertEquals(Y, noState.confirmed().tier(Measure.R1, Tier.REST), "the other measures do not read the state");
+        var noRecord = scoreWith(records(r -> r.stim().equals("FIG5") && r.start() == Start.REST ? null : r), fixed(tail(0, 0)));
+        assertEquals(U, noRecord.confirmed().tier(Measure.S1, Tier.REST));
+        // an undecided start does not turn a start that is not met into one that is undecided
+        var mixed = scoreWith(records(r -> r.stim().equals("FIG5") && r.start() == Start.REST ? null : r), fixed(tail(.5, .5)));
+        assertEquals(N, mixed.confirmed().tier(Measure.S1, Tier.REST), "Fig 4 is not met whatever Fig 5 is");
+        var nan = scoreWith(records(r -> r), fixed(tail(Double.NaN, 0)));
+        assertEquals(N, nan.confirmed().tier(Measure.S1, Tier.REST));
+        assertEquals(Y, nan.confirmed().tier(Measure.S2, Tier.REST));
+    }
+
+    @Test
+    void s1ReadsV1sPeakAndS2V2sAndEachIsReadOnEachFigureOnItsOwn() {
+        var records = records(r -> r);
+        var v2Only = scoreWith(records, fixed(tail(0, .3)));
+        assertEquals(Y, v2Only.confirmed().tier(Measure.S1, Tier.REST));
+        assertEquals(N, v2Only.confirmed().tier(Measure.S2, Tier.REST));
+        var fig5Only = scoreWith(records, fixedExcept(tail(0, 0), "FIG5", ANY, tail(.3, 0)));
+        var s1 = fig5Only.confirmed().measures().get(Measure.S1);
+        assertEquals(Y, s1.parts().get(0).rest(), "Fig 4");
+        assertEquals(N, s1.parts().get(1).rest(), "Fig 5");
+        assertEquals(N, s1.rest());
+        assertEquals(Y, fig5Only.confirmed().tier(Measure.S2, Tier.REST));
+    }
+
+    @Test
+    void theRobustTierReadsTheCountingStartsPeaksAndTheRestTierTheRestPeakAlone() {
+        var records = records(r -> r);
+        var over = tail(.3, .3);
+        // Fig 4 counts starts 1 to 3, and needs two of them; Fig 5 counts start 1
+        var oneStart = scoreWith(records, fixedExcept(tail(0, 0), "FIG4", s -> s == Start.START1, over));
+        assertEquals(Y, oneStart.confirmed().tier(Measure.S1, Tier.ROBUST), "two of three counting starts hold");
+        var twoStarts = scoreWith(records, fixedExcept(tail(0, 0), "FIG4", s -> s == Start.START1 || s == Start.START2, over));
+        assertEquals(Y, twoStarts.confirmed().tier(Measure.S1, Tier.REST));
+        assertEquals(N, twoStarts.confirmed().tier(Measure.S1, Tier.ROBUST));
+        var rest = scoreWith(records, fixedExcept(tail(0, 0), "FIG4", REST, over));
+        assertEquals(N, rest.confirmed().tier(Measure.S1, Tier.REST));
+        assertEquals(N, rest.confirmed().tier(Measure.S1, Tier.ROBUST));
+        var fig5Start2 = scoreWith(records, fixedExcept(tail(0, 0), "FIG5", s -> s == Start.START2, over));
+        assertEquals(Y, fig5Start2.confirmed().tier(Measure.S1, Tier.ROBUST), "Fig 5 counts start 1 only");
+    }
+
+    @Test
+    void s1AndS2NeverComeFromTheMeanItIsReportedBesideTheNewReading() {
+        // old bar not met (mean .1 over .02), new bar met (peak .1 under .2)
+        var mean1 = records(setCells("FIG4", ANY, overBarOf(.1)));
+        var a = scoreWith(mean1, tailsOf(mean1));
+        assertEquals(N, a.rdr097().tier(Measure.S1, Tier.REST), "RDR-097's reading is unchanged: the mean .1 misses .02");
+        assertEquals(Y, a.confirmed().tier(Measure.S1, Tier.REST), "the new bar is met at .1");
+        assertEquals(Y, a.stable().tier(Measure.S2, Tier.REST));
+        assertEquals(.1, startOf(a.rdr097(), Measure.S1, 0, Start.REST).value(), 1e-12, "the mean is reported");
+        assertEquals(.1, startOf(a.confirmed(), Measure.S1, 0, Start.REST).value(), 1e-12, "the peak is reported");
+        // old bar met (mean 0), new bar not met (a peak of .25 the readout does not show): the mean cannot grant it
+        var b = scoreWith(records(r -> r), fixed(tail(.25, .25)));
+        assertEquals(Y, b.rdr097().tier(Measure.S1, Tier.REST));
+        assertEquals(N, b.confirmed().tier(Measure.S1, Tier.REST));
+        assertEquals(N, b.confirmed().tier(Measure.S2, Tier.REST));
+        assertEquals(0, startOf(b.rdr097(), Measure.S1, 0, Start.REST).value(), 1e-12);
+        assertEquals(.25, startOf(b.confirmed(), Measure.S1, 0, Start.REST).value(), 0);
+        // every measure but S1 and S2 reads as RDR-097 reads it
+        for (Measure m : Measure.values()) {
+            if (m == Measure.S1 || m == Measure.S2) continue;
+            for (Tier t : Tier.values()) assertEquals(b.rdr097().tier(m, t), b.confirmed().tier(m, t), m + " " + t);
+        }
+    }
+
+    static Cells overBarOf(double v) { return overBarOf(Rdr097ScorerTest.good4(), v); }
+
+    static Cells overBarOf(Cells c, double v) {
+        double[] v1 = c.v1().clone(), v2 = c.v2().clone();
+        for (int i = 46; i < 51; i++) {
+            v1[i] = v;
+            v2[i] = v;
+        }
+        return new Cells(v1, v2, c.v1Row5(), c.v1Row6(), c.v2Row5(), c.v2Row6());
+    }
+
+    /** Both figures with S1 and S2 at a peak of .1: over RDR-097's mean bar of .02, under this RDR's peak bar of .2. */
+    private static UnaryOperator<Rdr097Record> peakOnlyBothFigures() {
+        return all(setCells("FIG4", ANY, overBarOf(Rdr097ScorerTest.good4(), .1)), setCells("FIG5", ANY, overBarOf(Rdr097ScorerTest.good5(), .1)));
+    }
+
+    @Test
+    void s1AndS2MetOnThePeakBarAndMissedOnRdr097sMeanAreAQ4CandidateAndQ4WhenR1Misses() {
+        var records = records(all(peakOnlyBothFigures(), setCells("FIG4", REST, skewOf(overBarOf(Rdr097ScorerTest.good4(), .1)))));
+        var s = score(records, ALL_STABLE);
+        assertEquals(N, s.rdr097().tier(Measure.S1, Tier.REST), "RDR-097's mean bar is missed");
+        assertEquals(N, s.rdr097().tier(Measure.S2, Tier.REST), "RDR-097's mean bar is missed");
+        assertEquals(Y, s.stable().tier(Measure.S1, Tier.REST));
+        assertEquals(Y, s.stable().tier(Measure.S2, Tier.REST));
+        assertEquals(N, s.stable().tier(Measure.R1, Tier.REST), "R1 misses");
+        assertEquals(Y, Rdr098Scorer.q4Candidate(s));
+        assertEquals(Q.Q4, level(s, Support.PRINTED).q());
+        assertEquals(Q.Q4, level(s, Support.OUTSIDE).q());
+    }
+
+    @Test
+    void sameS1AndS2WithR1AndR2MetAreAdmittedAndNotAQ4Candidate() {
+        var s = score(records(peakOnlyBothFigures()), ALL_STABLE);
+        assertEquals(N, s.rdr097().tier(Measure.S1, Tier.REST), "RDR-097's mean bar is missed");
+        assertEquals(N, s.rdr097().tier(Measure.S2, Tier.REST), "RDR-097's mean bar is missed");
+        assertEquals(Y, Rdr098Scorer.admitted(s));
+        assertEquals(Y, Rdr098Scorer.stageB(s));
+        assertEquals(N, Rdr098Scorer.q4Candidate(s), "an admitted setting is not a Q4 candidate");
+    }
+
+    /** The cell set with V1's row 6 off by .03 on a line cell, as {@link #skew4()} does for Fig 4's. */
+    static Cells skewOf(Cells c) {
+        var row6 = flat(.2);
+        row6[7] = .23;
+        return new Cells(c.v1(), c.v2(), c.v1Row5(), row6, c.v2Row5(), c.v2Row6());
+    }
+
+    @Test
+    void aStabilityVerdictStillWithholdsAMetS1AndS2AndNeverGrantsAnUnmetOne() {
+        var records = records(r -> r);
+        var x = Rdr098Scorer.score(records, fixed(tail(0, 0)), verdicts(ov("FIG4", Start.REST, X)), "test", PEAK);
+        assertEquals(N, x.stable().tier(Measure.S1, Tier.REST));
+        assertEquals(Y, x.rdr097().tier(Measure.S1, Tier.REST));
+        var unmet = Rdr098Scorer.score(records, fixed(tail(.3, .3)), ALL_STABLE, "test", PEAK);
+        assertEquals(N, unmet.stable().tier(Measure.S1, Tier.REST));
+        assertEquals(N, Rdr098Scorer.q4Candidate(unmet), "S1 and S2 are not met under the new bar");
+        var q4 = Rdr098Scorer.score(records(setCells("FIG4", REST, skew4())), fixed(tail(0, 0)), ALL_STABLE, "test", PEAK);
+        assertEquals(Y, Rdr098Scorer.q4Candidate(q4), "S1 and S2 met under the new bar, R1 missed, stable");
     }
 
     // ---------------------------------------------------------------- the modulation check
@@ -451,7 +694,7 @@ class Rdr098ScorerTest {
     @Test
     void aStableMissOfAnyOfTheFourOnEitherFigureStopsBothAndOnlyS1AndS2MakeAQ4Candidate() {
         Map<String, Cells> miss = new HashMap<>();
-        miss.put("S1 on Fig 4", spread4());
+        miss.put("S1 on Fig 4", over4());
         miss.put("R1 on Fig 4", skew4());
         for (var e : miss.entrySet()) {
             var s = score(records(setCells("FIG4", REST, e.getValue())), ALL_STABLE);
@@ -460,9 +703,9 @@ class Rdr098ScorerTest {
         }
         var r1 = score(records(setCells("FIG4", REST, skew4())), ALL_STABLE);
         assertEquals(Y, Rdr098Scorer.q4Candidate(r1), "S1 and S2 met, R1 missed, end states stable: a Q4 candidate");
-        var s1 = score(records(setCells("FIG4", REST, spread4())), ALL_STABLE);
+        var s1 = score(records(setCells("FIG4", REST, over4())), ALL_STABLE);
         assertEquals(N, Rdr098Scorer.q4Candidate(s1), "S1 missed");
-        var fig5 = score(records(setCells("FIG5", REST, Rdr097ScorerTest.spread5())), ALL_STABLE);
+        var fig5 = score(records(setCells("FIG5", REST, over5())), ALL_STABLE);
         assertEquals(N, Rdr098Scorer.stageB(fig5), "Fig 5 counts too");
         assertEquals(N, Rdr098Scorer.q4Candidate(fig5));
     }
@@ -484,7 +727,7 @@ class Rdr098ScorerTest {
         var unstableStart = score(records(r -> r), verdicts(ov("FIG4", Start.START1, X), ov("FIG4", Start.START2, X), ov("FIG4", Start.START3, X)));
         assertEquals(Y, Rdr098Scorer.stageB(unstableStart));
         assertEquals(Y, Rdr098Scorer.admitted(unstableStart));
-        var robustMiss = score(records(setCells("FIG4", STARTS, spread4())), ALL_STABLE);
+        var robustMiss = score(records(setCells("FIG4", STARTS, over4())), ALL_STABLE);
         assertEquals(Y, Rdr098Scorer.admitted(robustMiss));
         assertEquals(N, robustMiss.confirmed().tier(Measure.S1, Tier.ROBUST));
     }
@@ -609,7 +852,7 @@ class Rdr098ScorerTest {
             assertEquals(Tier.ROBUST, l.tier());
         }
         // the four hold at the rest tier only: Fig 4's probe starts miss S1 and G4(a) misses at rest too
-        var restOnly = score(records(r -> r.stim().equals("FIG4") ? withCells(r, r.start() == Start.REST ? weak4() : spread4()) : r), ALL_STABLE, verdicts());
+        var restOnly = score(records(r -> r.stim().equals("FIG4") ? withCells(r, r.start() == Start.REST ? weak4() : over4()) : r), ALL_STABLE, verdicts());
         var l = level(restOnly, Support.PRINTED);
         assertEquals(Q.Q3, l.q());
         assertEquals(Tier.REST, l.tier());
@@ -656,7 +899,7 @@ class Rdr098ScorerTest {
 
     @Test
     void q5NothingFoundS1MissedOrAnUndecidedEndState() {
-        var s1 = score(records(setCells("FIG4", REST, spread4())), ALL_STABLE);
+        var s1 = score(records(setCells("FIG4", REST, over4())), ALL_STABLE);
         assertEquals(Q.Q5, level(s1, Support.PRINTED).q());
         // S1 and S2 met by the readings but Fig 4's rest end state undecided: no stable end state, so not Q4 either
         var undecided = score(records(r -> r), verdicts(ov("FIG4", Start.REST, D)));
@@ -681,12 +924,12 @@ class Rdr098ScorerTest {
 
     @Test
     void theQ4ReadingIsAlwaysPassedAndTheClosingRecordsWhichOneWasApplied() {
-        // board ask rdr098-q4-10000: the constant is the proposed reading, which counts such a setting as Q4
+        // decided 2026-12-09 (bead ART-uqjn): the constant is the decided reading, which counts such a setting as Q4
         assertTrue(Rdr098Scorer.Q4_COUNTS_10000_UNIT_LOSS);
         var settings = List.of(setting("lost-10000", Support.OUTSIDE, admittedWithLostFig4()));
-        var proposed = Rdr098Scorer.close(settings, baseline(), Rdr098Scorer.Q4_COUNTS_10000_UNIT_LOSS);
-        assertTrue(proposed.q4Counts10000Loss());
-        assertEquals(Q.Q4, proposed.outcome());
+        var decided = Rdr098Scorer.close(settings, baseline(), Rdr098Scorer.Q4_COUNTS_10000_UNIT_LOSS);
+        assertTrue(decided.q4Counts10000Loss());
+        assertEquals(Q.Q4, decided.outcome());
         var other = Rdr098Scorer.close(settings, baseline(), !Rdr098Scorer.Q4_COUNTS_10000_UNIT_LOSS);
         assertFalse(other.q4Counts10000Loss());
         assertEquals(Q.Q5, other.outcome());
@@ -702,7 +945,7 @@ class Rdr098ScorerTest {
     }
 
     @Test
-    void anAdmittedSettingThatLosesAMeasureAt10000UnitsIsQ4UnderTheProposedReading() {
+    void anAdmittedSettingThatLosesAMeasureAt10000UnitsIsQ4UnderTheDecidedReading() {
         var s = admittedWithLostFig4();
         assertEquals(Y, Rdr098Scorer.admitted(s));
         var reaches = Rdr098Scorer.reaches(s, Support.PRINTED, baseline(), true);
@@ -739,7 +982,7 @@ class Rdr098ScorerTest {
 
     static Rdr098Scorer.Score q4Score() { return score(records(setCells("FIG4", REST, skew4())), ALL_STABLE); }
 
-    static Rdr098Scorer.Score q5Score() { return score(records(setCells("FIG4", REST, spread4())), ALL_STABLE); }
+    static Rdr098Scorer.Score q5Score() { return score(records(setCells("FIG4", REST, over4())), ALL_STABLE); }
 
     @Test
     void theClosingOutcomeIsTheFirstOneAnySettingReaches() {
