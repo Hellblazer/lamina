@@ -33,9 +33,12 @@ moved one defect and left the others. An implementation audit made during RDR-09
 transcription defect in the copy or the kit, and raised three leads that RDR-097 could not act on. This RDR takes the
 combinations RDR-097 could not run and the audit's leads.
 
-The measures are RDR-097's, unchanged (RDR-097 Technical Design): S1 and S2, the mean V1 and V2 readout over cells 47
-to 51 with attention on (the spread past the line's end); R1 and R2, the largest row 5 minus row 6 difference over the
-line's cells in V1 and V2 (the asymmetry); each met below 0.02. G4(a), G5(a) and G5(b) measure attention's effect on
+The measures are RDR-097's (RDR-097 Technical Design) with one change. S1 and S2 read the V1 and V2 readout over
+cells 47 to 51 with attention on (the spread past the line's end), and are met when every one of those cells is at or
+below Gamma = 0.2: no layer 2/3 activity above threshold without bottom-up input, the requirement R&G 2001, Grossberg
+and Williamson 2001 and G&R 2000 (Fig 4b) state. This replaces RDR-097's bar, the mean over those cells below 0.02,
+which was read from R&G's Fig 4 curve; the mean is still reported (T2 `dyad_rdr/098-research-7`). R1 and R2, the
+largest row 5 minus row 6 difference over the line's cells in V1 and V2 (the asymmetry), are met below 0.02. G4(a), G5(a) and G5(b) measure attention's effect on
 the profile, met at half the paper's value or more. G1 to G3, on Figs 1 and 3, are the guard: a setting must not lose a
 criterion the printed model meets.
 
@@ -65,7 +68,8 @@ and so does V1's own Fig 4 tail (S1 0.023 to 0.024). With V2's feedback removed 
 printed or V1's H at 0.7 stops V1's tail (Phase 0 step 6). In the coupled circuit with V2 as printed, neither V1 lever
 stops anything, because V2's runaway dominates (Phase 2 step 7). RDR-097's step 8, which would have paired a V1 setting
 with a V2 setting, was gated on a V2 setting meeting S2 and never ran. So no circuit with both a V2 lever and a V1
-lever has been run.
+lever has been run. These residuals are means read against RDR-097's 0.02 bar; Phase 0 step 2 reads the same end
+states against the below-threshold bar.
 
 #### Gap 2: The convergence rule cannot tell a stable state from a saddle
 
@@ -125,7 +129,7 @@ through its own RDR.
 
 The circuit has several stable end states for some stimuli, so runs are made from rest and from three probe starts
 (RDR-097 "Start rule"). A rest-tier result uses the run from rest; a robust-tier result also needs at least two of the
-counting probe starts. Every probe start so far has stayed in the spread state on Fig 4 (S1 near 0.2), whatever the
+counting probe starts. Every probe start so far has stayed in the spread state on Fig 4 (mean S1 near 0.2), whatever the
 setting.
 
 The Grossberg ODE fidelity rule (project CLAUDE.md) applies: equations are integrated as printed, term by term, with no
@@ -457,3 +461,4 @@ or Q2.
 - 2026-12-08: Draft, from RDR-097's close (ART-uqjn).
 - 2026-12-08: Gate round 1 — BLOCKED (1 Critical, 7 Significant); blob `1252580ee11c`; critique `dyad_rdr/098-gate-critique-2026-12-08-r1`.
 - 2026-12-08: Gate round 2 — PASSED (0 Critical, 3 Significant, 0 ship-blocker(s)); blob `8463c444c17d`; critique `dyad_rdr/098-gate-critique-2026-12-08-r2`.
+- 2026-12-09: S1 and S2 bar changed from a mean below 0.02 to every cell at or below Gamma = 0.2 (decision recorded on ART-uqjn and T2 `dyad_rdr/098-research-7`); RDR-097's outcome stands as recorded.
