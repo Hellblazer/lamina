@@ -1,0 +1,9 @@
+# lamina-eka stalls rev <SHA>
+# last selection of a noise-free list of seven when the last item's loading drive f5 is set by noise on that item alone
+f5 of the 7th item 0.0807: selections 7, last at t = 32.0, item 6
+f5 of the 7th item 0.0400: selections 7, last at t = 84.8, item 6
+f5 of the 7th item 0.0200: selections 6, last at t = 26.5, item 5
+f5 of the 7th item 0.0100: selections 6, last at t = 26.5, item 5
+f5 of the 7th item 0.0050: selections 6, last at t = 26.5, item 5
+f5 of the 7th item 0.0020: selections 6, last at t = 26.5, item 5
+f5 of the 7th item 0.0005: selections 6, last at t = 26.5, item 5

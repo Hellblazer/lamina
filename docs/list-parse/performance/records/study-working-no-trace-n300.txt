@@ -1,0 +1,58 @@
+# lamina-eka study working-no-trace seed 20261212 lists/cell 300 dt 1/500 rev <SHA> motor MotorParams[rateDecay=1.0, gateExponent=8, iorGain=100.0, iorTraceGain=0.0, competitionFloor=0.4]
+working-no-trace-L2-n0         L=2 noise=0.0000 lists=300 | exact 0.000 [0.000, 0.013] | first pass in order 1.000 [0.987, 1.000] | perseverated 300 | did-not-stop 300 | intrusions 0 | over-length 300
+  stall: list [9, 8] performed [9, 8, 9, 9] at [2.124, 6.756, 31.812, 51.48] omitted 0 repeated 1
+  stall: list [1, 2] performed [1, 2, 1, 1] at [2.124, 6.756, 31.812, 51.48] omitted 0 repeated 1
+  stall: list [6, 9] performed [6, 9, 6, 6] at [2.124, 6.756, 31.812, 51.48] omitted 0 repeated 1
+working-no-trace-L3-n0         L=3 noise=0.0000 lists=300 | exact 0.000 [0.000, 0.013] | first pass in order 1.000 [0.987, 1.000] | perseverated 300 | did-not-stop 300 | intrusions 0 | over-length 300
+  stall: list [7, 6, 4] performed [7, 6, 4, 7, 7, 7] at [2.706, 7.382, 12.634, 30.402, 50.116, 66.524] omitted 0 repeated 1
+  stall: list [2, 7, 0] performed [2, 7, 0, 2, 2, 2] at [2.706, 7.382, 12.634, 30.402, 50.116, 66.524] omitted 0 repeated 1
+  stall: list [2, 4, 7] performed [2, 4, 7, 2, 2, 2] at [2.706, 7.382, 12.634, 30.402, 50.116, 66.524] omitted 0 repeated 1
+working-no-trace-L4-n0         L=4 noise=0.0000 lists=300 | exact 0.000 [0.000, 0.013] | first pass in order 1.000 [0.987, 1.000] | perseverated 300 | did-not-stop 300 | intrusions 0 | over-length 300
+  stall: list [0, 6, 2, 5] performed [0, 6, 2, 5, 0, 0, 0, 0] at [3.358, 8.21, 13.374, 18.558, 35.008, 54.756, 71.174, 86.346] omitted 0 repeated 1
+  stall: list [8, 4, 0, 6] performed [8, 4, 0, 6, 8, 8, 8, 8] at [3.358, 8.21, 13.374, 18.558, 35.008, 54.754, 71.172, 86.346] omitted 0 repeated 1
+  stall: list [3, 8, 6, 5] performed [3, 8, 6, 5, 3, 3, 3, 3] at [3.358, 8.21, 13.374, 18.558, 35.008, 54.756, 71.172, 86.346] omitted 0 repeated 1
+working-no-trace-L5-n0         L=5 noise=0.0000 lists=300 | exact 0.000 [0.000, 0.013] | first pass in order 1.000 [0.987, 1.000] | perseverated 300 | did-not-stop 300 | intrusions 0 | over-length 300
+  stall: list [8, 6, 5, 3, 7] performed [8, 6, 5, 3, 7, 8, 8, 8, 8] at [3.972, 9.09, 14.17, 19.368, 24.706, 42.952, 62.656, 79.06, 94.228] omitted 0 repeated 1
+  stall: list [3, 5, 6, 4, 8] performed [3, 5, 6, 4, 8, 3, 3, 3, 3] at [3.972, 9.09, 14.17, 19.368, 24.706, 42.952, 62.656, 79.062, 94.228] omitted 0 repeated 1
+  stall: list [2, 9, 6, 3, 8] performed [2, 9, 6, 3, 8, 2, 2, 2, 2] at [3.972, 9.09, 14.17, 19.368, 24.706, 42.952, 62.656, 79.06, 94.23] omitted 0 repeated 1
+working-no-trace-L6-n0         L=6 noise=0.0000 lists=300 | exact 0.000 [0.000, 0.013] | first pass in order 1.000 [0.987, 1.000] | perseverated 300 | did-not-stop 300 | intrusions 0 | over-length 300
+  stall: list [2, 0, 1, 7, 9, 4] performed [2, 0, 1, 7, 9, 4, 2, 2, 2, 2] at [4.54, 9.994, 15.05, 20.192, 25.396, 31.614, 51.468, 71.148, 87.544, 102.708] omitted 0 repeated 1
+  stall: list [2, 3, 8, 9, 1, 0] performed [2, 3, 8, 9, 1, 0, 2, 2, 2, 2] at [4.54, 9.994, 15.05, 20.192, 25.396, 31.614, 51.468, 71.148, 87.544, 102.708] omitted 0 repeated 1
+  stall: list [5, 2, 1, 3, 7, 9] performed [5, 2, 1, 3, 7, 9, 5, 5, 5, 5] at [4.54, 9.994, 15.05, 20.192, 25.396, 31.614, 51.468, 71.148, 87.542, 102.706] omitted 0 repeated 1
+working-no-trace-L7-n0         L=7 noise=0.0000 lists=300 | exact 0.000 [0.000, 0.013] | first pass in order 1.000 [0.987, 1.000] | perseverated 300 | did-not-stop 300 | intrusions 0 | over-length 300
+  stall: list [6, 8, 0, 4, 7, 5, 1] performed [6, 8, 0, 4, 7, 5, 1, 6, 1, 6, 1, 6, 1, 6] at [5.08, 10.956, 16.022, 21.15, 26.376, 31.736, 41.424, 50.404, 62.764, 71.202, 85.854, 95.052, 108.676, 118.232] omitted 0 repeated 2
+  stall: list [0, 2, 3, 9, 4, 6, 8] performed [0, 2, 3, 9, 4, 6, 8, 0, 8, 0, 8, 0, 8, 0] at [5.08, 10.956, 16.022, 21.15, 26.376, 31.736, 41.424, 50.404, 62.764, 71.202, 85.854, 95.052, 108.678, 118.234] omitted 0 repeated 2
+  stall: list [1, 7, 4, 6, 8, 5, 3] performed [1, 7, 4, 6, 8, 5, 3, 1, 3, 1, 3, 1, 3, 1] at [5.08, 10.956, 16.022, 21.15, 26.376, 31.736, 41.424, 50.404, 62.764, 71.202, 85.854, 95.052, 108.678, 118.234] omitted 0 repeated 2
+working-no-trace-L2-n0.0150    L=2 noise=0.0150 lists=300 | exact 0.000 [0.000, 0.013] | first pass in order 1.000 [0.987, 1.000] | perseverated 300 | did-not-stop 300 | intrusions 0 | over-length 300
+  stall: list [1, 4] performed [1, 4, 1, 1, 1] at [2.378, 6.824, 25.196, 44.9, 61.304] omitted 0 repeated 1
+  stall: list [7, 9] performed [7, 9, 7, 7] at [2.014, 6.784, 37.192, 56.856] omitted 0 repeated 1
+  stall: list [5, 6] performed [5, 6, 5, 5] at [2.14, 6.754, 31.168, 50.836] omitted 0 repeated 1
+working-no-trace-L3-n0.0150    L=3 noise=0.0150 lists=300 | exact 0.000 [0.000, 0.013] | first pass in order 0.997 [0.981, 0.999] | perseverated 300 | did-not-stop 300 | intrusions 0 | over-length 300
+  stall: list [1, 7, 8] performed [1, 7, 8, 1, 1, 1] at [2.848, 7.384, 12.992, 27.938, 47.716, 64.144] omitted 0 repeated 1
+  stall: list [1, 3, 2] performed [1, 3, 2, 1, 1, 1] at [2.94, 7.622, 12.65, 27.068, 46.948, 63.408] omitted 0 repeated 1
+  stall: list [6, 4, 1] performed [6, 4, 1, 6, 6, 6] at [2.714, 7.476, 12.488, 30.426, 50.142, 66.55] omitted 0 repeated 1
+working-no-trace-L4-n0.0150    L=4 noise=0.0150 lists=300 | exact 0.000 [0.000, 0.013] | first pass in order 0.983 [0.962, 0.993] | perseverated 300 | did-not-stop 300 | intrusions 0 | over-length 300
+  stall: list [6, 2, 0, 8] performed [6, 2, 0, 8, 6, 6, 6, 6] at [3.218, 7.978, 13.306, 18.584, 36.356, 56.07, 72.476, 87.644] omitted 0 repeated 1
+  stall: list [6, 3, 0, 4] performed [6, 3, 0, 4, 6, 6, 6] at [3.078, 7.796, 13.25, 18.596, 38.326, 58.014, 74.414] omitted 0 repeated 1
+  stall: list [4, 5, 0, 3] performed [4, 5, 0, 3, 4, 4, 4, 4] at [3.322, 8.196, 13.304, 18.56, 35.538, 55.268, 71.68, 86.852] omitted 0 repeated 1
+working-no-trace-L5-n0.0150    L=5 noise=0.0150 lists=300 | exact 0.000 [0.000, 0.013] | first pass in order 0.907 [0.868, 0.935] | perseverated 300 | did-not-stop 300 | intrusions 0 | over-length 300
+  stall: list [1, 8, 0, 3, 7] performed [1, 8, 0, 3, 7, 1, 1, 1, 1] at [3.724, 8.84, 13.876, 18.82, 25.66, 43.752, 63.436, 79.834, 94.998] omitted 0 repeated 1
+  stall: list [7, 8, 5, 2, 1] performed [7, 8, 5, 2, 1, 7, 7, 7, 7] at [3.518, 8.568, 13.778, 18.582, 25.842, 46.96, 66.63, 83.024, 98.188] omitted 0 repeated 1
+  stall: list [3, 6, 5, 7, 9] performed [3, 6, 5, 7, 9, 3, 3, 3, 3] at [4.272, 9.494, 14.568, 19.694, 24.918, 40.108, 59.908, 76.342, 91.522] omitted 0 repeated 1
+  position accuracy: 0.983 [0.962, 0.993] 0.967 [0.940, 0.982] 0.953 [0.923, 0.972] 0.937 [0.903, 0.959] 0.967 [0.940, 0.982]  bowed=false
+  displaced share of item errors 0.131 [0.088, 0.170] ; share of displacements within one place 1.000 [0.924, 1.000], within two 1.000 [0.924, 1.000] (random-permutation null for two: 0.701)
+  item errors: omitted 0, displaced 47, repeated 313
+working-no-trace-L6-n0.0150    L=6 noise=0.0150 lists=300 | exact 0.000 [0.000, 0.013] | first pass in order 0.647 [0.591, 0.699] | perseverated 300 | did-not-stop 300 | intrusions 0 | over-length 300
+  stall: list [5, 0, 1, 4, 7, 6] performed [5, 0, 1, 4, 7, 6, 5, 5, 5, 5] at [4.244, 9.594, 14.544, 20.05, 24.838, 32.324, 52.824, 72.496, 88.89, 104.052] omitted 0 repeated 1
+  stall: list [0, 8, 1, 5, 6, 7] performed [0, 8, 1, 5, 6, 7, 0, 0, 8, 0, 8] at [4.602, 10.358, 15.28, 20.23, 25.722, 33.144, 44.65, 64.156, 77.706, 83.586, 102.588] omitted 0 repeated 2
+  stall: list [2, 3, 4, 9, 5, 1] performed [2, 3, 4, 9, 5, 1, 2, 2, 2, 2] at [4.302, 9.832, 14.892, 19.956, 24.892, 32.778, 51.926, 71.596, 87.99, 103.154] omitted 0 repeated 1
+  position accuracy: 0.927 [0.891, 0.951] 0.873 [0.831, 0.906] 0.873 [0.831, 0.906] 0.840 [0.794, 0.877] 0.830 [0.783, 0.868] 0.863 [0.820, 0.898]  bowed=false
+  displaced share of item errors 0.327 [0.287, 0.366] ; share of displacements within one place 0.979 [0.951, 1.000], within two 1.000 [0.980, 1.000] (random-permutation null for two: 0.600)
+  item errors: omitted 0, displaced 192, repeated 395
+working-no-trace-L7-n0.0150    L=7 noise=0.0150 lists=300 | exact 0.000 [0.000, 0.013] | first pass in order 0.233 [0.189, 0.284] | perseverated 300 | did-not-stop 298 | intrusions 0 | over-length 300
+  stall: list [1, 6, 9, 4, 8, 5, 3] performed [1, 6, 9, 4, 8, 3, 1, 5, 1, 1] at [5.2, 10.91, 15.942, 21.158, 26.014, 33.81, 40.464, 45.784, 95.766, 115.43] omitted 0 repeated 1
+  stall: list [5, 6, 9, 4, 3, 2, 1] performed [5, 9, 6, 4, 3, 2, 5, 5, 9, 1, 5, 5] at [5.092, 11.176, 16.25, 21.278, 26.104, 33.848, 44.518, 64.192, 69.568, 75.41, 95.098, 114.766] omitted 0 repeated 2
+  stall: list [5, 8, 1, 3, 0, 6, 4] performed [5, 8, 1, 3, 0, 6, 4, 4, 5, 4, 4, 4] at [4.846, 10.75, 16.1, 21.174, 26.35, 31.144, 40.632, 63.808, 69.492, 85.88, 105.58, 121.986] omitted 0 repeated 2
+  position accuracy: 0.887 [0.846, 0.918] 0.800 [0.751, 0.841] 0.820 [0.773, 0.859] 0.757 [0.705, 0.802] 0.680 [0.625, 0.730] 0.670 [0.615, 0.721] 0.470 [0.414, 0.526]  bowed=false
+  displaced share of item errors 0.403 [0.371, 0.430] ; share of displacements within one place 0.914 [0.886, 0.940], within two 0.980 [0.966, 0.993] (random-permutation null for two: 0.523)
+  item errors: omitted 23, displaced 407, repeated 581

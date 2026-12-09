@@ -1,0 +1,22 @@
+# lamina-eka study working-no-ior seed 20261212 lists/cell 300 dt 1/500 rev <SHA> motor MotorParams[rateDecay=1.0, gateExponent=8, iorGain=0.0, iorTraceGain=0.0, competitionFloor=0.4]
+working-no-ior-L2-n0           L=2 noise=0.0000 lists=300 | exact 0.000 [0.000, 0.013] | first pass in order 0.000 [0.000, 0.013] | perseverated 0 (95% upper bound 0.0100) | did-not-stop 0 | intrusions 0 | over-length 0
+working-no-ior-L3-n0           L=3 noise=0.0000 lists=300 | exact 0.000 [0.000, 0.013] | first pass in order 0.000 [0.000, 0.013] | perseverated 0 (95% upper bound 0.0100) | did-not-stop 0 | intrusions 0 | over-length 0
+working-no-ior-L4-n0           L=4 noise=0.0000 lists=300 | exact 0.000 [0.000, 0.013] | first pass in order 0.000 [0.000, 0.013] | perseverated 0 (95% upper bound 0.0100) | did-not-stop 0 | intrusions 0 | over-length 0
+working-no-ior-L5-n0           L=5 noise=0.0000 lists=300 | exact 0.000 [0.000, 0.013] | first pass in order 0.000 [0.000, 0.013] | perseverated 0 (95% upper bound 0.0100) | did-not-stop 0 | intrusions 0 | over-length 0
+working-no-ior-L6-n0           L=6 noise=0.0000 lists=300 | exact 0.000 [0.000, 0.013] | first pass in order 0.000 [0.000, 0.013] | perseverated 0 (95% upper bound 0.0100) | did-not-stop 0 | intrusions 0 | over-length 0
+working-no-ior-L7-n0           L=7 noise=0.0000 lists=300 | exact 0.000 [0.000, 0.013] | first pass in order 0.000 [0.000, 0.013] | perseverated 0 (95% upper bound 0.0100) | did-not-stop 0 | intrusions 0 | over-length 0
+working-no-ior-L2-n0.0150      L=2 noise=0.0150 lists=300 | exact 0.000 [0.000, 0.013] | first pass in order 0.000 [0.000, 0.013] | perseverated 0 (95% upper bound 0.0100) | did-not-stop 0 | intrusions 0 | over-length 0
+working-no-ior-L3-n0.0150      L=3 noise=0.0150 lists=300 | exact 0.000 [0.000, 0.013] | first pass in order 0.000 [0.000, 0.013] | perseverated 0 (95% upper bound 0.0100) | did-not-stop 0 | intrusions 0 | over-length 0
+working-no-ior-L4-n0.0150      L=4 noise=0.0150 lists=300 | exact 0.000 [0.000, 0.013] | first pass in order 0.000 [0.000, 0.013] | perseverated 0 (95% upper bound 0.0100) | did-not-stop 0 | intrusions 0 | over-length 0
+working-no-ior-L5-n0.0150      L=5 noise=0.0150 lists=300 | exact 0.000 [0.000, 0.013] | first pass in order 0.000 [0.000, 0.013] | perseverated 0 (95% upper bound 0.0100) | did-not-stop 0 | intrusions 0 | over-length 0
+  position accuracy: 0.983 [0.962, 0.993] 0.000 [0.000, 0.013] 0.000 [0.000, 0.013] 0.000 [0.000, 0.013] 0.000 [0.000, 0.013]  bowed=false
+  displaced share of item errors 0.004 [0.001, 0.008] ; share of displacements within one place 1.000 [0.566, 1.000], within two 1.000 [0.566, 1.000] (random-permutation null for two: 0.701)
+  item errors: omitted 1200, displaced 5, repeated 0
+working-no-ior-L6-n0.0150      L=6 noise=0.0150 lists=300 | exact 0.000 [0.000, 0.013] | first pass in order 0.000 [0.000, 0.013] | perseverated 0 (95% upper bound 0.0100) | did-not-stop 0 | intrusions 0 | over-length 0
+  position accuracy: 0.927 [0.891, 0.951] 0.000 [0.000, 0.013] 0.000 [0.000, 0.013] 0.000 [0.000, 0.013] 0.000 [0.000, 0.013] 0.000 [0.000, 0.013]  bowed=false
+  displaced share of item errors 0.014 [0.009, 0.020] ; share of displacements within one place 1.000 [0.851, 1.000], within two 1.000 [0.851, 1.000] (random-permutation null for two: 0.600)
+  item errors: omitted 1500, displaced 22, repeated 0
+working-no-ior-L7-n0.0150      L=7 noise=0.0150 lists=300 | exact 0.000 [0.000, 0.013] | first pass in order 0.000 [0.000, 0.013] | perseverated 0 (95% upper bound 0.0100) | did-not-stop 0 | intrusions 0 | over-length 0
+  position accuracy: 0.887 [0.846, 0.918] 0.000 [0.000, 0.013] 0.000 [0.000, 0.013] 0.000 [0.000, 0.013] 0.000 [0.000, 0.013] 0.000 [0.000, 0.013] 0.000 [0.000, 0.013]  bowed=false
+  displaced share of item errors 0.019 [0.013, 0.024] ; share of displacements within one place 1.000 [0.898, 1.000], within two 1.000 [0.898, 1.000] (random-permutation null for two: 0.523)
+  item errors: omitted 1800, displaced 34, repeated 0

@@ -1,0 +1,22 @@
+# lamina-eka performance study engineered-no-ior seed 20261209 lists/cell 300 motor MotorParams[rateDecay=0.1, gateExponent=8, iorGain=0.0, iorTraceGain=0.0, competitionFloor=0.4]
+engineered-no-ior-L2-n0      L=2 noise=0.000 lists=300 | exact 0.000 [0.000, 0.013] | perseverated 0 (<= 0.0100) | did-not-stop 0 | intrusions 0 | over-length 0
+engineered-no-ior-L3-n0      L=3 noise=0.000 lists=300 | exact 0.000 [0.000, 0.013] | perseverated 300 (<= 0.0100) | did-not-stop 0 | intrusions 0 | over-length 0
+engineered-no-ior-L4-n0      L=4 noise=0.000 lists=300 | exact 0.000 [0.000, 0.013] | perseverated 300 (<= 0.0100) | did-not-stop 0 | intrusions 0 | over-length 0
+engineered-no-ior-L5-n0      L=5 noise=0.000 lists=300 | exact 0.000 [0.000, 0.013] | perseverated 300 (<= 0.0100) | did-not-stop 0 | intrusions 0 | over-length 0
+engineered-no-ior-L6-n0      L=6 noise=0.000 lists=300 | exact 0.000 [0.000, 0.013] | perseverated 300 (<= 0.0100) | did-not-stop 0 | intrusions 0 | over-length 0
+engineered-no-ior-L7-n0      L=7 noise=0.000 lists=300 | exact 0.000 [0.000, 0.013] | perseverated 300 (<= 0.0100) | did-not-stop 0 | intrusions 0 | over-length 0
+engineered-no-ior-L2-n15     L=2 noise=0.015 lists=300 | exact 0.000 [0.000, 0.013] | perseverated 11 (<= 0.0100) | did-not-stop 0 | intrusions 0 | over-length 0
+engineered-no-ior-L3-n15     L=3 noise=0.015 lists=300 | exact 0.000 [0.000, 0.013] | perseverated 300 (<= 0.0100) | did-not-stop 0 | intrusions 0 | over-length 0
+engineered-no-ior-L4-n15     L=4 noise=0.015 lists=300 | exact 0.000 [0.000, 0.013] | perseverated 300 (<= 0.0100) | did-not-stop 0 | intrusions 0 | over-length 0
+engineered-no-ior-L5-n15     L=5 noise=0.015 lists=300 | exact 0.000 [0.000, 0.013] | perseverated 300 (<= 0.0100) | did-not-stop 0 | intrusions 0 | over-length 0
+  position accuracy: 0.990 [0.971, 0.997] 0.010 [0.003, 0.029] 0.000 [0.000, 0.013] 0.000 [0.000, 0.013] 0.000 [0.000, 0.013]  bowed=false
+  transposition share of item errors 0.000 [0.000, 0.000] ; near (<=2) share of transpositions NaN [NaN, NaN] (random-permutation null 0.699)
+  item errors: omitted 1200, displaced 0, repeated 300
+engineered-no-ior-L6-n15     L=6 noise=0.015 lists=300 | exact 0.000 [0.000, 0.013] | perseverated 300 (<= 0.0100) | did-not-stop 0 | intrusions 0 | over-length 0
+  position accuracy: 0.943 [0.911, 0.964] 0.057 [0.036, 0.089] 0.000 [0.000, 0.013] 0.000 [0.000, 0.013] 0.000 [0.000, 0.013] 0.000 [0.000, 0.013]  bowed=false
+  transposition share of item errors 0.000 [0.000, 0.000] ; near (<=2) share of transpositions NaN [NaN, NaN] (random-permutation null 0.600)
+  item errors: omitted 1500, displaced 0, repeated 300
+engineered-no-ior-L7-n15     L=7 noise=0.015 lists=300 | exact 0.000 [0.000, 0.013] | perseverated 300 (<= 0.0100) | did-not-stop 0 | intrusions 0 | over-length 0
+  position accuracy: 0.900 [0.861, 0.929] 0.097 [0.068, 0.135] 0.000 [0.000, 0.013] 0.000 [0.000, 0.013] 0.000 [0.000, 0.013] 0.000 [0.000, 0.013] 0.000 [0.000, 0.013]  bowed=false
+  transposition share of item errors 0.000 [0.000, 0.000] ; near (<=2) share of transpositions NaN [NaN, NaN] (random-permutation null 0.524)
+  item errors: omitted 1800, displaced 0, repeated 300

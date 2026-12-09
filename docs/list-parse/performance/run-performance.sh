@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# lamina-eka: every table of README.md, from ListParsePerformanceHarness. Run from the repository root under lab-remote, in
+# the background, one at a time:
+#   lab-remote -c lab-m --fetch target/eka-performance -- bash docs/list-parse/performance/run-performance.sh confirm
+#   lab-remote -c lab-m --fetch target/eka-performance -- bash docs/list-parse/performance/run-performance.sh rest
+# Modes: confirm (README: held-out confirmation, stored gradient, Figure 15) | rest (last-item trace, lambda sweep, ablations at lambda 1, noise
+# sweep, P4, step size) | one <variant> <lists> [noise,noise...] | all. Every record's name carries its variant and its lists per
+# cell (and its step size where it is not 1/500), so no run overwrites another. Records land in target/eka-performance.
+# The seed is the held-out seed declared in README.md. The revision in each record is the placeholder <SHA>.
+set -euo pipefail
+ROOT=$(pwd)
+OUT="$ROOT/target/eka-performance"
+mkdir -p "$OUT"
+"$ROOT/mvnw" -q -DskipTests test-compile dependency:build-classpath -Dmdep.outputFile=cp.txt -Dmdep.includeScope=test
+CP="$ROOT/target/test-classes:$ROOT/target/classes:$(cat "$ROOT/cp.txt")"
+H=com.hellblazer.lamina.cortical.listparse.ListParsePerformanceHarness
+SEED=20261212
+NT=$(nproc 2>/dev/null || sysctl -n hw.ncpu)
+# study <variant> <lists> [noises] [name suffix] [extra java flags]
+study() { java ${5:-} -cp "$CP" $H study "$2" "$SEED" "$OUT/study-$1-n$2${4:-}.txt" "$1" "$NT" ${3:-0,0.015} > /dev/null; }
+p4() { java -cp "$CP" $H p4 "$2" "$SEED" "$OUT/p4-$1-n$2.txt" "$1" "$NT" > /dev/null; }
+confirm() {
+  java -cp "$CP" $H gradient "$OUT/stored-gradient.txt" > /dev/null
+  java -cp "$CP" $H fig15 "$OUT/fig15.txt" printed engineered lambda-0.25 lambda-0.5 lambda-1 lambda-2 working printed-lambda-1 working-no-trace working-no-floor > /dev/null
+  study working 2000
+}
+rest() {
+  java -cp "$CP" $H lastitem "$OUT/last-item.txt" > /dev/null
+  java -cp "$CP" $H stalls "$OUT/stalls.txt" working > /dev/null
+  for v in lambda-0.1 lambda-0.25 lambda-0.5 lambda-1 lambda-2; do study $v 300; done
+  study printed 300
+  for v in working-no-gate working-no-trace working-no-floor working-no-ior; do study $v 300; done
+  study working 500 0.01,0.015,0.03,0.1225 -noisesweep
+  p4 working 500
+  study working 200 0,0.015 -dt500
+  study working 200 0,0.015 -dt1000 -Deka.stepsPerUnit=1000
+}
+case "${1:-all}" in
+  confirm) confirm ;;
+  rest) rest ;;
+  one) study "$2" "$3" "${4:-0,0.015}" ;;
+  all) confirm; rest ;;
+  *) echo "usage: confirm | rest | one <variant> <lists> [noises] | all" >&2; exit 2 ;;
+esac
+{ echo "rev <SHA>"; uname -a; lscpu 2>/dev/null | grep 'Model name' || true; nproc 2>/dev/null || true; java -version 2>&1; } > "$OUT/host-${1:-all}.txt"
+echo done

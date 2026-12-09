@@ -1,0 +1,22 @@
+# lamina-eka performance study engineered-lambda1 seed 20261209 lists/cell 1000 motor MotorParams[rateDecay=1.0, gateExponent=8, iorGain=100.0, iorTraceGain=20.0, competitionFloor=0.4]
+engineered-lambda1-L2-n0     L=2 noise=0.000 lists=1000 | exact 1.000 [0.996, 1.000] | perseverated 0 (<= 0.0030) | did-not-stop 0 | intrusions 0 | over-length 0
+engineered-lambda1-L3-n0     L=3 noise=0.000 lists=1000 | exact 1.000 [0.996, 1.000] | perseverated 0 (<= 0.0030) | did-not-stop 0 | intrusions 0 | over-length 0
+engineered-lambda1-L4-n0     L=4 noise=0.000 lists=1000 | exact 1.000 [0.996, 1.000] | perseverated 0 (<= 0.0030) | did-not-stop 0 | intrusions 0 | over-length 0
+engineered-lambda1-L5-n0     L=5 noise=0.000 lists=1000 | exact 1.000 [0.996, 1.000] | perseverated 0 (<= 0.0030) | did-not-stop 0 | intrusions 0 | over-length 0
+engineered-lambda1-L6-n0     L=6 noise=0.000 lists=1000 | exact 1.000 [0.996, 1.000] | perseverated 0 (<= 0.0030) | did-not-stop 0 | intrusions 0 | over-length 0
+engineered-lambda1-L7-n0     L=7 noise=0.000 lists=1000 | exact 1.000 [0.996, 1.000] | perseverated 0 (<= 0.0030) | did-not-stop 0 | intrusions 0 | over-length 0
+engineered-lambda1-L2-n15    L=2 noise=0.015 lists=1000 | exact 1.000 [0.996, 1.000] | perseverated 0 (<= 0.0030) | did-not-stop 0 | intrusions 0 | over-length 0
+engineered-lambda1-L3-n15    L=3 noise=0.015 lists=1000 | exact 1.000 [0.996, 1.000] | perseverated 0 (<= 0.0030) | did-not-stop 0 | intrusions 0 | over-length 0
+engineered-lambda1-L4-n15    L=4 noise=0.015 lists=1000 | exact 0.994 [0.987, 0.997] | perseverated 0 (<= 0.0030) | did-not-stop 0 | intrusions 0 | over-length 0
+engineered-lambda1-L5-n15    L=5 noise=0.015 lists=1000 | exact 0.891 [0.870, 0.909] | perseverated 0 (<= 0.0030) | did-not-stop 0 | intrusions 0 | over-length 0
+  position accuracy: 0.975 [0.963, 0.983] 0.946 [0.930, 0.958] 0.943 [0.927, 0.956] 0.940 [0.924, 0.953] 0.968 [0.955, 0.977]  bowed=true
+  transposition share of item errors 1.000 [1.000, 1.000] ; near (<=2) share of transpositions 1.000 [1.000, 1.000] (random-permutation null 0.699)
+  item errors: omitted 0, displaced 228, repeated 0
+engineered-lambda1-L6-n15    L=6 noise=0.015 lists=1000 | exact 0.663 [0.633, 0.692] | perseverated 0 (<= 0.0030) | did-not-stop 0 | intrusions 0 | over-length 0
+  position accuracy: 0.957 [0.943, 0.968] 0.897 [0.877, 0.914] 0.869 [0.847, 0.889] 0.837 [0.813, 0.859] 0.811 [0.786, 0.834] 0.901 [0.881, 0.918]  bowed=true
+  transposition share of item errors 1.000 [1.000, 1.000] ; near (<=2) share of transpositions 1.000 [1.000, 1.000] (random-permutation null 0.600)
+  item errors: omitted 0, displaced 728, repeated 0
+engineered-lambda1-L7-n15    L=7 noise=0.015 lists=1000 | exact 0.422 [0.392, 0.453] | perseverated 0 (<= 0.0030) | did-not-stop 6 | intrusions 0 | over-length 0
+  position accuracy: 0.908 [0.888, 0.924] 0.819 [0.794, 0.842] 0.807 [0.781, 0.830] 0.773 [0.746, 0.798] 0.712 [0.683, 0.739] 0.693 [0.664, 0.721] 0.842 [0.818, 0.863]  bowed=true
+  transposition share of item errors 1.000 [1.000, 1.000] ; near (<=2) share of transpositions 1.000 [1.000, 1.000] (random-permutation null 0.524)
+  item errors: omitted 0, displaced 1446, repeated 0

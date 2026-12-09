@@ -1,0 +1,125 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+package com.hellblazer.lamina.cortical.listparse;
+
+/**
+ * The constants of LIST PARSE's motor working memory, trajectory generator and motor volition (Grossberg &amp; Pearson
+ * 2008, Appendix A.6-A.9, eqs 9-21; equation numbers are the TR-08-002 manuscript's), and the five values a study may
+ * vary, as data (RDR-100: a reading is recorded, never fitted to a figure).
+ *
+ * <p>Constants that every study holds at the printed value are fields of this class, named for their equation. Four
+ * of the five record fields are engineered departures from print, each with the printed value it replaces and the
+ * reason (docs/list-parse/performance/README.md has the measurements); the fifth, {@code iorGain}, is printed and
+ * varies only to knock it out. {@link #printed()} is the printed circuit, {@link #engineered()} the three departures
+ * that stop perseveration, and {@link #working()} adds the engineered rate-estimator decay.
+ *
+ * @param rateDecay     eqs 19 and 20 decay of the rate estimators A and B. Printed .1 ({@link #PRINTED_RATE_DECAY}).
+ *                      Engineered 1 ({@link #ENGINEERED_RATE_DECAY}): the legacy fig-15 check found items selected 6 to 9
+ *                      units apart at .1 against the stated "approximately 500ms each", and 4.15 to 4.55 apart at 1.
+ * @param gateExponent  Hill exponent of f4 (eq 11). Printed 2. At 2 the gate 1 - f4(G) is still 4e-4 at G = 1, and that
+ *                      leak, through eq 9's self-excitation f3 (which regenerates any plan cell above about 8e-8),
+ *                      reloads the plan field from the cognitive working memory after the list has been performed.
+ *                      A higher exponent keeps f4's half point (.02) and closes the gate: engineered (8). At most
+ *                      {@link #MAX_GATE_EXPONENT}: beyond it the half point's power underflows a float.
+ * @param iorGain       eq 9's inhibition-of-return gain on {@code [S_i - .5]+}. Printed 100. 0 removes the printed
+ *                      inhibition of return (a knockout for the no-perseveration measure).
+ * @param iorTraceGain  engineered, printed 0: extra inhibition {@code iorTraceGain [T_i]+} on the plan cell F_i. T_i
+ *                      (eq 15) is the target trace the selection leaves, decaying at rate .5, so this carries
+ *                      inhibition of return past the moment S_i falls under .5, which the printed form does not
+ *                      (a briefly selected item keeps a residual plan activity that regrows).
+ * @param competitionFloor the activity above which a selection cell inhibits the others in eq 14: the off-surround
+ *                      is {@code 20 sum_k [S_k - competitionFloor]+}. Printed .5, the selection threshold. A lower floor
+ *                      is engineered (.4; at 0 nothing is selected): the printed inhibition starts only after a cell is
+ *                      already selected, so two cells whose plan activities are nearly equal cross .5 together and
+ *                      are both performed.
+ */
+public record MotorParams(float rateDecay, int gateExponent, float iorGain, float iorTraceGain, float competitionFloor) {
+
+    public static final float PRINTED_RATE_DECAY = 0.1f; // engineering: printed value, eqs 19, 20 (A.9; page not in the indexed text)
+    public static final float ENGINEERED_RATE_DECAY = 1f; // engineering: legacy fig-15 check, intervals of 4.15 to 4.55
+    public static final int PRINTED_GATE_EXPONENT = 2; // engineering: printed value, eq 11 (A.6; page not in the indexed text)
+    public static final float PRINTED_IOR_GAIN = 100f; // engineering: printed value, eq 9 (A.6; page not in the indexed text)
+    /** Engineered departure: the exponent of f4 that closes the gate. */
+    /** Largest gate exponent: {@code F4_HALF^n} underflows a float shortly after. */
+    public static final int MAX_GATE_EXPONENT = 16; // engineering: float range of F4_HALF^n
+    public static final int ENGINEERED_GATE_EXPONENT = 8; // engineering: closes the gate at G = 1
+    /** Engineered departure: the trace gain of the extended inhibition of return. */
+    public static final float ENGINEERED_IOR_TRACE = 20f; // engineering: trace inhibition of return
+    /** Engineered departure: lateral inhibition in eq 14 from the whole selection activity, not only above .5. */
+    public static final float ENGINEERED_COMPETITION_FLOOR = 0.4f; // engineering: separates near ties in eq 14
+
+    // eq 9 (A.6): 2 dF/dt = -.1F + (1-F)[...] - F[...]
+    public static final float F_DECAY = 0.1f; // engineering: printed value, eq 9 (A.6; page not in the indexed text)
+    public static final float F_TIME_SCALE = 2f; // engineering: printed value, eq 9 (A.6; page not in the indexed text)
+    // eq 10: f3(Z) = Z^1.2 / (.8^1.2 + Z^1.2)
+    public static final float F3_EXPONENT = 1.2f; // engineering: printed value, eq 10 (A.6; page not in the indexed text)
+    public static final float F3_HALF = 0.8f; // engineering: printed value, eq 10 (A.6; page not in the indexed text)
+    // eq 11: f4(Z) = Z^2 / (.02^2 + Z^2)
+    public static final float F4_HALF = 0.02f; // engineering: printed value, eq 11 (A.6; page not in the indexed text)
+    // eq 12: f5(Z) = [Z - .165]+
+    public static final float F5_THRESHOLD = 0.165f; // engineering: printed value, eq 12 (A.6; page not in the indexed text)
+    // eq 13: dQ/dt = F - Q
+    // eq 14: dS/dt = -.1S + (1-S)([R]+ F + [S-.5]+) - 20 S sum_{k != i}[S_k-.5]+
+    public static final float S_DECAY = 0.1f; // engineering: printed value, eq 14 (A.6; page not in the indexed text)
+    public static final float S_THRESHOLD = 0.5f; // engineering: printed value, the selection threshold of eq 14 (A.6; page not in the indexed text)
+    public static final float S_INHIBITION = 20f; // engineering: printed value, eq 14 (A.6; page not in the indexed text)
+    // eq 15: dT/dt = -.5T + (1-T) 100 [S-.5]+
+    public static final float T_DECAY = 0.5f; // engineering: printed value, eq 15 (A.6; page not in the indexed text)
+    public static final float T_DRIVE = 100f; // engineering: printed value, eq 15 (A.6; page not in the indexed text)
+    // eqs 16, 17: dD/dt = -D + [T]+ - P ; dP/dt = [D]+ G
+    // eq 18: dG/dt = -G + V_m
+    // eqs 19, 20: dA/dt = phi[-lambda A + G sum[D]+], dB/dt = theta[-lambda B + G sum[D]+]; phi = 3, theta = 1
+    public static final float PHI = 3f; // engineering: printed value, eq 19 (A.9; page not in the indexed text)
+    public static final float THETA = 1f;
+    // eq 21: dR/dt = -R + V_m + 10 (B - A)
+    public static final float REHEARSAL_GAIN = 10f; // engineering: printed value, eq 21 (A.9; page not in the indexed text)
+
+    public MotorParams {
+        if (rateDecay <= 0f || gateExponent < 1 || gateExponent > MAX_GATE_EXPONENT || iorGain < 0f || iorTraceGain < 0f || competitionFloor < 0f
+            || competitionFloor > S_THRESHOLD) {
+            throw new IllegalArgumentException("rateDecay " + rateDecay + ", gateExponent " + gateExponent + ", iorGain "
+                                               + iorGain + ", iorTraceGain " + iorTraceGain + ", competitionFloor " + competitionFloor);
+        }
+    }
+
+    /** Every printed value. */
+    public static MotorParams printed() {
+        return new MotorParams(PRINTED_RATE_DECAY, PRINTED_GATE_EXPONENT, PRINTED_IOR_GAIN, 0f, S_THRESHOLD);
+    }
+
+    /** The printed values with the three departures that stop the perseveration the printed form shows. */
+    public static MotorParams engineered() {
+        return new MotorParams(PRINTED_RATE_DECAY, ENGINEERED_GATE_EXPONENT, PRINTED_IOR_GAIN, ENGINEERED_IOR_TRACE, ENGINEERED_COMPETITION_FLOOR);
+    }
+
+    /** {@link #engineered()} with the engineered rate-estimator decay {@link #ENGINEERED_RATE_DECAY}. */
+    public static MotorParams working() {
+        return engineered().withRateDecay(ENGINEERED_RATE_DECAY);
+    }
+
+    public MotorParams withRateDecay(float v) { return new MotorParams(v, gateExponent, iorGain, iorTraceGain, competitionFloor); }
+
+    public MotorParams withGateExponent(int v) { return new MotorParams(rateDecay, v, iorGain, iorTraceGain, competitionFloor); }
+
+    public MotorParams withIorGain(float v) { return new MotorParams(rateDecay, gateExponent, v, iorTraceGain, competitionFloor); }
+
+    public MotorParams withIorTraceGain(float v) { return new MotorParams(rateDecay, gateExponent, iorGain, v, competitionFloor); }
+
+    public MotorParams withCompetitionFloor(float v) { return new MotorParams(rateDecay, gateExponent, iorGain, iorTraceGain, v); }
+
+    /** {@code h2} of f4's Hill signal: {@code .02^gateExponent}, the same float product the legacy gate uses at 2. */
+    public float f4H2() {
+        float h = 1f;
+        for (int k = 0; k < gateExponent; k++) {
+            h *= F4_HALF;
+        }
+        return h;
+    }
+
+    /**
+     * The cognitive-to-motor gate {@code 1 - f4(g)} of eq 9 for a GO signal g: 1 open, 0 closed. The one place the
+     * gate is computed; {@code f4H2} is {@link #f4H2()} of the same exponent.
+     */
+    public static float gate(float g, int exponent, float f4H2) {
+        return 1f - com.hellblazer.lamina.cortical.kernel.Kernels.hill(Math.max(g, 0f), exponent, f4H2);
+    }
+}
