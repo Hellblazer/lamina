@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 package com.hellblazer.lamina.cortical.laminart;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -19,14 +20,16 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
 import java.util.function.Supplier;
+import java.util.stream.DoubleStream;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.ValueSource;
+import org.junit.jupiter.params.provider.MethodSource;
 
 /**
  * RDR-098 Phase 0 step 1: the controls of the stability check ({@link Rdr098Stability}). Every control must give its
@@ -66,14 +69,16 @@ import org.junit.jupiter.params.provider.ValueSource;
  * <p>Local runs for compilation only: {@code -Drdr098.controls.n=} (system size), {@code -Drdr098.controls.time=}
  * (continuation length), {@code -Drdr098.controls.dir=} (where the files go) and {@code -Drdr098.controls.tightenCap=}
  * (steps allowed to tighten a state). The defaults are the RDR's. Every result line carries n, time and dt, so a short run
- * cannot pass for a control.
+ * cannot pass for a control, and the share of entries dropped from each perturbation ({@code dropped1}, {@code dropped2}).
+ * A state loaded from an RDR-097 record is continued at the dt its record vouches for ({@link Rdr098Stability#continuationDt}).
  */
 @Tag("slow")
 class Rdr098StabilityControlsTest {
 
     static final int N = Integer.getInteger("rdr098.controls.n", 2000);
     static final double TIME = Double.parseDouble(System.getProperty("rdr098.controls.time", Double.toString(Rdr098Stability.DEFAULT_TIME)));
-    static final double DT = Rdr098Stability.DEFAULT_DT;
+    /** The run's step; every check here passes it (or the dt a loaded record vouches for) explicitly. */
+    static final double DT = Rdr098Stability.RUN_DT;
     static final Path DIR = Path.of(System.getProperty("rdr098.controls.dir", "docs/laminart/rdr-098/phase0/controls"));
     static final long TIGHTEN_CAP = Long.getLong("rdr098.controls.tightenCap", 400_000L);
     static final long BASIS_SEED = 98100;
@@ -148,9 +153,14 @@ class Rdr098StabilityControlsTest {
         assertEquals(Verdict.UNSTABLE, r.verdict(), r.toString());
     }
 
-    /** The reach grid: only that each verdict is recorded; the measured reach is the slowest e-fold read unstable. */
+    /** The e-fold times of the reach grid; 475, 500 and 550 refine the bracket between 400 and 650. */
+    static final double[] GRID_E_FOLDS = {400, 475, 500, 550, 650, 1000, 1300, 2000};
+
+    static DoubleStream gridEFolds() { return Arrays.stream(GRID_E_FOLDS); }
+
+    /** The reach grid: only that each verdict is recorded; no assertion on a verdict. The measured reach is the slowest e-fold read unstable. */
     @ParameterizedTest(name = "e-fold {0}")
-    @ValueSource(doubles = {400, 650, 1000, 1300, 2000})
+    @MethodSource("gridEFolds")
     void syntheticReachGridRecordsTheVerdict(double eFold) {
         var r = syntheticCheck("synthetic-reach-efold" + trim(eFold), eFold, "reach grid: recorded, no verdict expected");
         synchronized (GRID) {
@@ -168,15 +178,21 @@ class Rdr098StabilityControlsTest {
         }
         if (rows.isEmpty()) return;
         rows.sort((a, b) -> Double.compare(Double.parseDouble(a.split("\t")[0]), Double.parseDouble(b.split("\t")[0])));
-        double reach = Double.NaN;
+        double reach = Double.NaN, smallestOther = Double.NaN;
         var sb = new StringBuilder("e-fold\tverdict (n=" + N + ", time=" + trim(TIME) + ", dt=" + DT + ")\n");
         for (String row : rows) {
             sb.append(row).append('\n');
-            if (row.endsWith("UNSTABLE")) reach = Math.max(Double.isNaN(reach) ? 0 : reach, Double.parseDouble(row.split("\t")[0]));
+            double eFold = Double.parseDouble(row.split("\t")[0]);
+            if (row.endsWith("UNSTABLE")) reach = Math.max(Double.isNaN(reach) ? 0 : reach, eFold);
+            else smallestOther = Double.isNaN(smallestOther) ? eFold : Math.min(smallestOther, eFold);
         }
         sb.append(Double.isNaN(reach) ? "measured reach: none of the grid read unstable\n"
                                       : "measured reach (slowest e-fold read unstable): " + trim(reach) + "\n");
-        sb.append("grid cases run in this JVM: ").append(rows.size()).append(" of 5\n");
+        sb.append("bracket: largest unstable ").append(Double.isNaN(reach) ? "none" : trim(reach))
+          .append(", smallest non-unstable ").append(Double.isNaN(smallestOther) ? "none" : trim(smallestOther));
+        if (!Double.isNaN(reach) && !Double.isNaN(smallestOther) && smallestOther < reach) sb.append(" (not monotone: a non-unstable e-fold is below an unstable one)");
+        sb.append('\n');
+        sb.append("grid cases run in this JVM: ").append(rows.size()).append(" of ").append(GRID_E_FOLDS.length).append('\n');
         write("reach.txt", sb.toString());
         System.out.print(sb);
     }
@@ -198,9 +214,15 @@ class Rdr098StabilityControlsTest {
         return eq;
     }
 
-    private static Result copyCheck(String id, Stepper end, String note) {
+    /** The dt a loaded RDR-097 FIG4 rest state is continued at: its record's, which must be the run's with no halving. */
+    private static double loadedDt(String setting) {
+        var rec = Rdr097Record.read(Rdr097Record.record(Rdr097Runner.ROOT, setting, "FIG4", .02, Start.REST));
+        return Rdr098Stability.continuationDt(rec.dt(), rec.halvings());
+    }
+
+    private static Result copyCheck(String id, Stepper end, double dt, String note) {
         long t0 = System.nanoTime();
-        var r = Rdr098Stability.check(end, TIME, DT);
+        var r = Rdr098Stability.check(end, TIME, dt);
         record(id, r, System.nanoTime() - t0, note);
         return r;
     }
@@ -208,8 +230,8 @@ class Rdr098StabilityControlsTest {
     @Test
     void copySaddleRdr097P2SymwFig4RestStateReadsUnstable() {
         var blank = fig4(Params.PRINTED, SYMW);
-        var end = new Copy(loadedFig4("p2-symw", blank), blank, Rdr098Stability.mirrored(LaminartStimuli.FIG4));
-        var r = copyCheck("copy-saddle-p2-symw-fig4", end, "RDR-097 p2-symw FIG4 p0.02 rest end state, symmetrisedW on");
+        var end = new Copy(loadedFig4("p2-symw", blank), blank, Rdr098Stability.mirrored("FIG4"));
+        var r = copyCheck("copy-saddle-p2-symw-fig4", end, loadedDt("p2-symw"), "RDR-097 p2-symw FIG4 p0.02 rest end state, symmetrisedW on");
         assertEquals(Verdict.UNSTABLE, r.verdict(), r.toString());
     }
 
@@ -217,9 +239,10 @@ class Rdr098StabilityControlsTest {
     void copyZeroStateBlankStimulusNoAttentionReadsStable() {
         Supplier<LaminartEquations> blank = () -> LaminartStimuli.buildBlank(Bin.CENTRE, false, Params.PRINTED, 0, 0, Options.OFF);
         var eq = blank.get();
-        double[] zero = new Copy(eq, blank, false).get();
+        double[] zero = new Copy(eq, blank, Rdr098Stability.mirrored(Rdr097Runner.BLANK.name())).get();
         for (double v : zero) assertEquals(0, v, 0, "the fresh copy is the all-zero state");
-        var r = copyCheck("copy-zero-state-blank-att0", new Copy(eq, blank, false), "blank stimulus, attention peak 0, all-zero state, unmirrored");
+        var r = copyCheck("copy-zero-state-blank-att0", new Copy(eq, blank, Rdr098Stability.mirrored(Rdr097Runner.BLANK.name())), DT,
+                          "blank stimulus, attention peak 0, all-zero state, unmirrored");
         assertEquals(Verdict.STABLE, r.verdict(), r.toString());
     }
 
@@ -227,25 +250,42 @@ class Rdr098StabilityControlsTest {
     void copyTightenedStateReadsTheSameBeforeAndAfterContinuingToARateBelow1em12() {
         var params = Params.PRINTED.withV21(0);
         var blank = fig4(params, Options.OFF);
-        boolean mirrored = Rdr098Stability.mirrored(LaminartStimuli.FIG4);
+        boolean mirrored = Rdr098Stability.mirrored("FIG4");
+        double dt = loadedDt("p0-step1-v21-0");
         // directly, as saved (its largest rate is at or below 1e-7)
         var direct = copyCheck("copy-tightened-direct-p0-step1-v21-0-fig4",
-                               new Copy(loadedFig4("p0-step1-v21-0", blank), blank, mirrored), "RDR-097 p0-step1-v21-0 FIG4 p0.02 rest end state as saved, V21 = 0");
+                               new Copy(loadedFig4("p0-step1-v21-0", blank), blank, mirrored), dt,
+                               "RDR-097 p0-step1-v21-0 FIG4 p0.02 rest end state as saved, V21 = 0");
         // the same state continued until its largest rate is below 1e-12
         var eq = loadedFig4("p0-step1-v21-0", blank);
         long steps = 0;
         double rate = Double.NaN;
         while (steps < TIGHTEN_CAP) {
-            eq.step(DT);
+            eq.step(dt);
             steps++;
             rate = eq.maxDxDt;
             if (!Double.isFinite(rate) || rate < TIGHT) break;
         }
         boolean tight = Double.isFinite(rate) && rate < TIGHT;
-        String note = String.format(Locale.ROOT, "same state continued %d steps (t %.1f) to a largest rate of %.3e%s", steps, steps * DT, rate,
+        String note = String.format(Locale.ROOT, "same state continued %d steps (t %.1f) to a largest rate of %.3e%s", steps, steps * dt, rate,
                                     tight ? "" : "; NOT BELOW 1e-12 WITHIN THE CAP");
-        var after = copyCheck("copy-tightened-after-p0-step1-v21-0-fig4", new Copy(eq, blank, mirrored), note);
+        long t0 = System.nanoTime();
+        var after = Rdr098Stability.check(new Copy(eq, blank, mirrored), TIME, dt);
+        // the report line carries both verdicts and both sets of values, so that two UNDECIDED verdicts cannot pass for a decided agreement
+        String both = note + "; direct " + describe(direct) + "; after " + describe(after) + "; " + agreement(direct, after);
+        record("copy-tightened-after-p0-step1-v21-0-fig4", after, System.nanoTime() - t0, both);
         assertTrue(tight, note);
         assertEquals(direct.verdict(), after.verdict(), "direct " + direct + "\nafter " + after);
+    }
+
+    private static String describe(Result r) {
+        return String.format(Locale.ROOT, "%s (d1 %.3e to %.3e, d2 %.3e to %.3e, r %.3e to %.3e, dropped %.4f %.4f)", r.verdict(), r.d1Start(), r.d1End(),
+                             r.d2Start(), r.d2End(), r.rStart(), r.rEnd(), r.dropped1(), r.dropped2());
+    }
+
+    private static String agreement(Result direct, Result after) {
+        if (direct.verdict() != after.verdict()) return "the verdicts DISAGREE";
+        return direct.verdict() == Verdict.UNDECIDED ? "the verdicts agree, both UNDECIDED (an agreement that decides nothing)"
+                                                      : "the verdicts agree, both " + direct.verdict();
     }
 }

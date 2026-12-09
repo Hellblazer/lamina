@@ -1,7 +1,9 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 package com.hellblazer.lamina.cortical.laminart;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -187,8 +189,28 @@ class Rdr098StabilityTest {
         assertEquals(Verdict.STABLE, longer.verdict(), "0.5^3.33 = 0.099");
         assertThrows(IllegalArgumentException.class, () -> Rdr098Stability.check(s, 0, DT));
         assertThrows(IllegalArgumentException.class, () -> Rdr098Stability.check(s, 10, 0));
-        assertEquals(Rdr098Stability.DEFAULT_DT, (double) LaminartGateRuns.DT, 0);
+        assertEquals(Rdr098Stability.RUN_DT, (double) LaminartGateRuns.DT, 0);
         assertEquals(3000, Rdr098Stability.DEFAULT_TIME, 0);
+    }
+
+    @Test
+    void aSavedStateIsContinuedAtTheRunsDtOnlyWhenItsRecordSaysItWasMadeAtThatDtWithNoHalving() {
+        double dt = LaminartGateRuns.DT;
+        assertEquals(dt, Rdr098Stability.continuationDt(dt, 0), 0);
+        assertThrows(IllegalStateException.class, () -> Rdr098Stability.continuationDt(dt, 1), "a stiffness halving shortened the run's step");
+        assertThrows(IllegalStateException.class, () -> Rdr098Stability.continuationDt(dt / 2, 0), "another dt");
+        assertEquals(dt, Rdr098Stability.continuationDt(.100000001, 0), 0, "Step 0 writes the float step to nine digits");
+        assertThrows(IllegalStateException.class, () -> Rdr098Stability.continuationDt(.1001, 0), "another dt");
+        // the committed records the loading paths read: RDR-097's FIG4 rest runs of the controls, and Step 0's Figs 4 and 5
+        for (String setting : new String[] {"p2-symw", "p0-step1-v21-0"}) {
+            var rec = Rdr097Record.read(Rdr097Record.record(Rdr097Runner.ROOT, setting, "FIG4", .02, Rdr097Starts.Start.REST));
+            assertEquals(dt, Rdr098Stability.continuationDt(rec.dt(), rec.halvings()), 0, setting);
+        }
+        for (String name : new String[] {"FIG4", "FIG5"}) {
+            var run = Rdr096Step0.printedRun(Bin.CENTRE, Rdr096Step0.stim(name), Rdr096Step0.DEFAULT_PAD);
+            var sum = Rdr096Step0.readSummary(run.record(Path.of("docs/laminart/rdr-096/step0")));
+            assertEquals(dt, Rdr098Stability.continuationDt(sum.dt(), sum.halvings()), 0, name);
+        }
     }
 
     @Test
@@ -492,8 +514,21 @@ class Rdr098StabilityTest {
         var p2 = Rdr098Stability.draw(end, Rdr098Stability.SEED_P2, Mirror.NONE);
         assertTrue(!java.util.Arrays.equals(p1.delta(), p2.delta()));
         assertThrows(IllegalArgumentException.class, () -> Rdr098Stability.draw(end, 1, Mirror.SYMMETRIC));
-        assertTrue(Rdr098Stability.mirrored(LaminartStimuli.FIG4) && Rdr098Stability.mirrored(LaminartStimuli.FIG5));
-        assertTrue(!Rdr098Stability.mirrored(LaminartStimuli.FIG3A));
+    }
+
+    @Test
+    void mirroredIsKeyedOnTheStimulusNameFigs4And5OnlyAndTheBlankStimulusIsNot() {
+        for (String name : new String[] {"FIG4", "FIG5", "FIG4_ATT_OFF", "FIG5_ATT_OFF"}) assertTrue(Rdr098Stability.mirrored(name), name);
+        assertFalse(Rdr098Stability.mirrored(Rdr097Runner.BLANK.name()), "BLANK is built on Fig 4's stimulus and is still unmirrored");
+        assertEquals("BLANK", Rdr097Runner.BLANK.name());
+        // every other stimulus of the calibration set and of the enum
+        for (var st : Rdr096Step0.CALIBRATION) {
+            boolean fig45 = st.name().startsWith("FIG4") || st.name().startsWith("FIG5");
+            assertEquals(fig45, Rdr098Stability.mirrored(st.name()), st.name());
+        }
+        for (var st : LaminartStimuli.values()) assertEquals(st == LaminartStimuli.FIG4 || st == LaminartStimuli.FIG5, Rdr098Stability.mirrored(st.name()), st.name());
+        assertFalse(Rdr098Stability.mirrored("FIG3A"));
+        assertFalse(Rdr098Stability.mirrored("fig4"), "the name is exact");
     }
 
     // ---------------------------------------------------------------- the printed rest states of Figs 4 and 5
@@ -505,7 +540,7 @@ class Rdr098StabilityTest {
             var eq = Model.REAL.build(run);
             Rdr096Step0.readState(run.state(Path.of("docs/laminart/rdr-096/step0")), run, eq);
             eq.loadState(eq);
-            var end = new Copy(eq, () -> Model.REAL.build(run), Rdr098Stability.mirrored(run.stim().st()));
+            var end = new Copy(eq, () -> Model.REAL.build(run), Rdr098Stability.mirrored(run.stim().name()));
             assertTrue(end.mirrored(), name);
             assertEquals(12, eq.rows, name);
             var p1 = Rdr098Stability.draw(end, Rdr098Stability.SEED_P1, Mirror.SYMMETRIC);

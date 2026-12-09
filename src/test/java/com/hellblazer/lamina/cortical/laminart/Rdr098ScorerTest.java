@@ -37,7 +37,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * {@link Rdr098Scorer} on hand-built records and verdicts: the stability withholding at both tiers, the modulation
- * withholding, the 10000-unit rule, the guard baseline, the support classes, the Stage B gate and admission, and each
+ * withholding (the blank run's result and the blank end state's verdict), the 10000-unit rule, the guard baseline, the support classes, the Stage B gate and admission, and each
  * outcome Q1 to Q5 reached by the case built for it (the Q4 case under both readings of the 10000-unit rule). A "good"
  * record set meets every measure from every start with every end state stable; each test breaks one thing.
  */
@@ -46,8 +46,6 @@ class Rdr098ScorerTest {
     static final double PEAK = Rdr097ScorerTest.PEAK;
     static final Tri Y = Tri.YES, N = Tri.NO, U = Tri.UNKNOWN;
     static final Verdict S = Verdict.STABLE, X = Verdict.UNSTABLE, D = Verdict.UNDECIDED;
-    static final List<Measure> SEVEN = List.of(Measure.S1, Measure.S2, Measure.R1, Measure.R2, Measure.G4A, Measure.G5A, Measure.G5B);
-    static final List<Measure> FOUR = List.of(Measure.S1, Measure.S2, Measure.R1, Measure.R2);
     static final List<Measure> GUARD = List.of(Measure.G1, Measure.G2, Measure.G3);
 
     // ---------------------------------------------------------------- verdict lookups
@@ -71,10 +69,6 @@ class Rdr098ScorerTest {
     }
 
     static final Verdicts ALL_STABLE = verdicts();
-
-    static Verdicts everyStartOf(String stim, Verdict v) {
-        return (s, start, peak) -> s.equals(stim) ? v : S;
-    }
 
     // ---------------------------------------------------------------- record cases
 
@@ -106,7 +100,7 @@ class Rdr098ScorerTest {
         return new Cells(c.v1(), c.v2(), c.v1Row5(), row6, c.v2Row5(), c.v2Row6());
     }
 
-    static Rdr097Scorer.Score baseline() { return Rdr097Scorer.score(records(r -> r), "printed", PEAK); }
+    static Rdr098Scorer.GuardBaseline baseline() { return Rdr098Scorer.guardBaseline(records(r -> r), PEAK); }
 
     static Rdr098Scorer.Score score(Records r, Verdicts v) { return Rdr098Scorer.score(r, v, "test", PEAK); }
 
@@ -262,18 +256,107 @@ class Rdr098ScorerTest {
         assertEquals(N, score(weak, ALL_STABLE).confirmed().tier(Measure.G4A, Tier.REST));
     }
 
-    // ---------------------------------------------------------------- the guard baseline
+    // ---------------------------------------------------------------- the blank end state's verdict
 
     @Test
-    void theGuardBaselineIsRdr097sPrintedResultOnTheCommittedPrintedRecordsAtBothTiers() {
-        var committed = Rdr097Baseline.combined(Rdr097Baseline.imported(), Rdr097Runner.ROOT, Rdr097Phase0.STEP0);
-        var rdr097 = Rdr097Scorer.score(committed, "printed", .02);
-        var baseline = Rdr098Scorer.printedBaseline();
-        for (Measure m : Measure.values()) {
-            for (Tier t : Tier.values()) assertEquals(rdr097.tier(m, t), baseline.tier(m, t), m + " " + t);
+    void anUnstableUndecidedOrMissingBlankEndStateWithholdsG4aG5aAndG5bAndNothingElse() {
+        var records = records(r -> r);
+        for (Verdict v : new Verdict[] {X, D, null}) {
+            var s = score(records, verdicts(ov("BLANK", Start.REST, v)));
+            assertEquals(N, s.stable().modulation(), "" + v);
+            assertEquals(Y, s.rdr097().modulation(), "RDR-097's own reading is unchanged: " + v);
+            for (Measure m : new Measure[] {Measure.G4A, Measure.G5A, Measure.G5B}) {
+                assertEquals(N, s.stable().tier(m, Tier.REST), v + " " + m + " rest");
+                assertEquals(N, s.stable().tier(m, Tier.ROBUST), v + " " + m + " robust");
+                assertEquals(N, s.confirmed().tier(m, Tier.REST), v + " " + m + " confirmed rest");
+                assertEquals(Y, s.rdr097().tier(m, Tier.REST), m + ": RDR-097 alone reads them met");
+            }
+            for (Measure m : List.of(Measure.S1, Measure.S2, Measure.R1, Measure.R2, Measure.G1, Measure.G2, Measure.G3)) {
+                assertEquals(Y, s.confirmed().tier(m, Tier.REST), v + " " + m);
+                assertEquals(Y, s.confirmed().tier(m, Tier.ROBUST), v + " " + m);
+            }
+            assertEquals(v, s.blank());
         }
-        assertEquals(rdr097.modulation(), baseline.modulation());
-        for (Measure g : GUARD) assertEquals(Y, baseline.tier(g, Tier.REST), "the printed model meets " + g + " from rest");
+    }
+
+    @Test
+    void aStableBlankEndStateLeavesTheThreeAsTheModulationCheckOfRdr097ReadsThemAtEveryTier() {
+        // modulation met, not met and undecided under RDR-097: a stable blank verdict changes none of them
+        var met = records(r -> r);
+        var failed = withBlank(met, Rdr097ScorerTest.rec("BLANK", Start.REST, PEAK, LaminartRun.Outcome.CONVERGED, good4(), .5));
+        Records none = (stim, start, peak) -> stim.equals("BLANK") ? null : met.get(stim, start, peak);
+        for (var r : List.of(met, failed, none)) {
+            var s = score(r, verdicts(ov("BLANK", Start.REST, S)));
+            var base = Rdr097Scorer.score(r, "test", PEAK);
+            assertEquals(base.modulation(), s.stable().modulation());
+            for (Measure m : new Measure[] {Measure.G4A, Measure.G5A, Measure.G5B}) {
+                for (Tier t : Tier.values()) assertEquals(base.tier(m, t).and(base.modulation()), s.stable().tier(m, t), m + " " + t + ": RDR-097's tier with its own modulation check");
+            }
+        }
+    }
+
+    @Test
+    void theBlankVerdictOnlyWithholdsItNeverTurnsAnUnmetOrUndecidedReadingIntoMet() {
+        var failed = withBlank(records(r -> r), Rdr097ScorerTest.rec("BLANK", Start.REST, PEAK, LaminartRun.Outcome.CONVERGED, good4(), .5));
+        for (Verdict v : new Verdict[] {S, X, D, null}) assertEquals(N, score(failed, verdicts(ov("BLANK", Start.REST, v))).stable().tier(Measure.G4A, Tier.REST), "" + v);
+        // a missing blank record: stable leaves it undecided, a verdict that is not stable settles it as not met
+        Records none = (stim, start, peak) -> stim.equals("BLANK") ? null : records(r -> r).get(stim, start, peak);
+        assertEquals(U, score(none, verdicts(ov("BLANK", Start.REST, S))).stable().modulation());
+        assertEquals(N, score(none, verdicts(ov("BLANK", Start.REST, X))).stable().modulation());
+        // the 10000-unit rule keeps the withholding
+        var s = score(records(r -> r), verdicts(ov("BLANK", Start.REST, X)), verdicts());
+        assertEquals(N, s.confirmed().tier(Measure.G5A, Tier.REST));
+        assertEquals(N, s.confirmed().modulation());
+    }
+
+    @Test
+    void theBlankVerdictIsAskedAtTheAttentionPeakFromRest() {
+        var asked = new java.util.ArrayList<String>();
+        Verdicts spy = (stim, start, peak) -> {
+            if (stim.equals("BLANK")) asked.add(start + "@" + peak);
+            return S;
+        };
+        score(records(r -> r), spy);
+        assertEquals(List.of("REST@" + PEAK), asked);
+    }
+
+    // ---------------------------------------------------------------- the guard baseline
+
+    /**
+     * The tiers RDR-097 Phase 0 step 0 recorded for the printed model (docs/laminart/rdr-097/scores/p0-step0-printed.txt):
+     * the guard met from rest, G2 at the robust tier too, G1 and G3 not; no other measure met. Written out here, so the
+     * test fails if the baseline's records or reading change, and does not compare the scorer with itself.
+     */
+    @Test
+    void theGuardBaselineIsTheTiersRdr097RecordedForThePrintedModel() {
+        var baseline = Rdr098Scorer.printedBaseline();
+        assertEquals(Y, baseline.tier(Measure.G1, Tier.REST));
+        assertEquals(N, baseline.tier(Measure.G1, Tier.ROBUST));
+        assertEquals(Y, baseline.tier(Measure.G2, Tier.REST));
+        assertEquals(Y, baseline.tier(Measure.G2, Tier.ROBUST));
+        assertEquals(Y, baseline.tier(Measure.G3, Tier.REST));
+        assertEquals(N, baseline.tier(Measure.G3, Tier.ROBUST));
+        for (Measure m : new Measure[] {Measure.S1, Measure.S2, Measure.R1, Measure.R2, Measure.G4A, Measure.G5A, Measure.G5B}) {
+            for (Tier t : Tier.values()) assertEquals(N, baseline.tier(m, t), "the printed model meets " + m + " at no tier: " + t);
+        }
+        assertEquals(U, baseline.score().modulation(), "the printed baseline has no blank run");
+    }
+
+    /** The table of the committed score file is read back and compared with the baseline's tiers, measure by measure. */
+    @Test
+    void theGuardBaselineMatchesTheCommittedScoreTextOfStep0() throws java.io.IOException {
+        var text = java.nio.file.Files.readString(java.nio.file.Path.of("docs/laminart/rdr-097/scores/p0-step0-printed.txt"));
+        var baseline = Rdr098Scorer.printedBaseline();
+        int seen = 0;
+        for (String line : text.split("\n")) {
+            var f = line.trim().split("\\s+");
+            if (f.length != 3 || !(f[1].equals("YES") || f[1].equals("NO")) || !(f[2].equals("YES") || f[2].equals("NO"))) continue;
+            var m = Measure.valueOf(f[0]);
+            assertEquals(Tri.valueOf(f[1]), baseline.tier(m, Tier.REST), m + " rest");
+            assertEquals(Tri.valueOf(f[2]), baseline.tier(m, Tier.ROBUST), m + " robust");
+            seen++;
+        }
+        assertEquals(Measure.values().length, seen, "every measure's row was found and compared");
     }
 
     @Test
@@ -300,7 +383,7 @@ class Rdr098ScorerTest {
     void theGuardComposesAsRdr097sDoesARobustClaimAlsoNeedsTheRestGuard() {
         var baseline = baseline();
         var breaksG3AtRest = score(records(r -> r.stim().equals("FIG3B") && r.start() == Start.REST ? withCells(r, fig3(.9)) : r), ALL_STABLE);
-        assertEquals(Rdr097Scorer.guard(breaksG3AtRest.rdr097(), baseline, Tier.ROBUST), Rdr098Scorer.guard(breaksG3AtRest, baseline, Tier.ROBUST));
+        assertEquals(Rdr097Scorer.guard(breaksG3AtRest.rdr097(), baseline.score(), Tier.ROBUST), Rdr098Scorer.guard(breaksG3AtRest, baseline, Tier.ROBUST));
         assertEquals(N, Rdr098Scorer.guard(breaksG3AtRest, baseline, Tier.ROBUST));
     }
 
@@ -597,12 +680,21 @@ class Rdr098ScorerTest {
     // ---------------------------------------------------------------- Q4 and the 10000-unit rule: both readings
 
     @Test
-    void theQ4ReadingOfTheTenThousandUnitRuleIsOneNamedConstantWhoseDefaultIsTheProposedReading() {
-        // board ask rdr098-q4-10000: the proposed reading counts such a setting as Q4
+    void theQ4ReadingIsAlwaysPassedAndTheClosingRecordsWhichOneWasApplied() {
+        // board ask rdr098-q4-10000: the constant is the proposed reading, which counts such a setting as Q4
         assertTrue(Rdr098Scorer.Q4_COUNTS_10000_UNIT_LOSS);
-        var s = admittedWithLostFig4();
-        assertEquals(Rdr098Scorer.level(s, Support.PRINTED, baseline(), Rdr098Scorer.Q4_COUNTS_10000_UNIT_LOSS).q(),
-                     Rdr098Scorer.level(s, Support.PRINTED, baseline()).q());
+        var settings = List.of(setting("lost-10000", Support.OUTSIDE, admittedWithLostFig4()));
+        var proposed = Rdr098Scorer.close(settings, baseline(), Rdr098Scorer.Q4_COUNTS_10000_UNIT_LOSS);
+        assertTrue(proposed.q4Counts10000Loss());
+        assertEquals(Q.Q4, proposed.outcome());
+        var other = Rdr098Scorer.close(settings, baseline(), !Rdr098Scorer.Q4_COUNTS_10000_UNIT_LOSS);
+        assertFalse(other.q4Counts10000Loss());
+        assertEquals(Q.Q5, other.outcome());
+        // no overload reads the constant on the caller's behalf
+        for (var m : Rdr098Scorer.class.getDeclaredMethods()) {
+            if (m.getName().equals("level")) assertEquals(4, m.getParameterCount(), "level takes the reading");
+            if (m.getName().equals("close")) assertEquals(3, m.getParameterCount(), "close takes the reading");
+        }
     }
 
     static Rdr098Scorer.Score admittedWithLostFig4() {

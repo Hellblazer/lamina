@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 package com.hellblazer.lamina.cortical.laminart;
 
 import java.util.Random;
@@ -37,10 +38,23 @@ final class Rdr098Stability {
     /** The largest entry of a perturbation before any entry is dropped. */
     static final double AMPLITUDE = 1e-6;
     static final double GROWTH = 10, DECAY = 0.1, RATE_FLOOR = 1e-12;
-    /** Continuation length in time units; Phase 2 passes 10000. */
+    /** Continuation length of the Phase 1 check, in time units; Phase 2 passes 10000. */
     static final double DEFAULT_TIME = 3000;
-    /** The run's step (LaminartGateRuns.DT, a float). */
-    static final double DEFAULT_DT = LaminartGateRuns.DT;
+    /** The run's step (LaminartGateRuns.DT, a float). There is no default dt in {@link #check}: the caller passes one. */
+    static final double RUN_DT = LaminartGateRuns.DT;
+
+    /**
+     * The dt a saved end state may be continued at: the run's own. A state saved by a run with another dt, or after a
+     * stiffness halving (which shortened its step), is not continued at {@link #RUN_DT}; this throws for it. Every path that
+     * loads a saved state reads the record's dt and halvings through here and passes the result to {@link #check}. The
+     * dt is compared as the float the runs used, since Step 0's records give it to nine digits and RDR-097's in full.
+     */
+    static double continuationDt(double recordDt, int halvings) {
+        if (halvings != 0 || (float) recordDt != LaminartGateRuns.DT) { // a float: Step 0 writes it to nine digits
+            throw new IllegalStateException("the record's dt " + recordDt + " with " + halvings + " halvings is not the run's dt " + RUN_DT + " with none");
+        }
+        return RUN_DT;
+    }
 
     enum Verdict { STABLE, UNSTABLE, UNDECIDED }
 
@@ -136,9 +150,7 @@ final class Rdr098Stability {
     record Result(Verdict verdict, String reason, double d1Start, double d1End, double d2Start, double d2End,
                   double rStart, double rEnd, double time, double dt, double dropped1, double dropped2) {}
 
-    /** The check at its defaults: 3000 time units at the run's dt. */
-    static Result check(Stepper end) { return check(end, DEFAULT_TIME, DEFAULT_DT); }
-
+    /** The check over {@code time} units at {@code dt}, both given: the run's dt is {@link #RUN_DT} ({@link #continuationDt} for a loaded state). */
     static Result check(Stepper end, double time, double dt) {
         if (!(dt > 0) || !(time > 0)) throw new IllegalArgumentException("time and dt must be positive: " + time + ", " + dt);
         long steps = Math.round(time / dt);
@@ -192,8 +204,19 @@ final class Rdr098Stability {
 
     // ---------------------------------------------------------------- the LAMINART copy
 
-    /** True for the stimuli whose grids are row-symmetric about row 5.5: Figs 4 and 5. */
-    static boolean mirrored(LaminartStimuli st) { return st == LaminartStimuli.FIG4 || st == LaminartStimuli.FIG5; }
+    /**
+     * Whether a stimulus is mirrored, by its name: true for the stimuli whose 12-row grids are row-symmetric about row 5.5
+     * and that the RDR names, Figs 4 and 5 with attention on or off ({@code FIG4}, {@code FIG5}, {@code FIG4_ATT_OFF},
+     * {@code FIG5_ATT_OFF}); false for every other, the blank stimulus ({@code BLANK}) included. The blank stimulus is
+     * built on Fig 4's {@link LaminartStimuli} and so takes that stimulus's grid, which is why the check is keyed on the
+     * name and not on the {@link LaminartStimuli} a stimulus is built from.
+     */
+    static boolean mirrored(String stimulus) {
+        return switch (stimulus) {
+            case "FIG4", "FIG5", "FIG4_ATT_OFF", "FIG5_ATT_OFF" -> true;
+            default -> false;
+        };
+    }
 
     /**
      * The copy as a {@link Stepper}. The perturbable variables are m, z and s of V1, then of V2 (when it is stepped), each

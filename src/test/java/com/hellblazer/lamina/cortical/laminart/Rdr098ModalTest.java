@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 package com.hellblazer.lamina.cortical.laminart;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 package com.hellblazer.lamina.cortical.laminart;
 
 import com.hellblazer.lamina.cortical.laminart.Rdr098Stability.Stepper;

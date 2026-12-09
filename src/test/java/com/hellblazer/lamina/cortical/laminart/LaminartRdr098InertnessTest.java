@@ -117,6 +117,46 @@ class LaminartRdr098InertnessTest {
         assertEquals(8, kernels, "four r-k pairs in each of two areas");
     }
 
+    /** The nonzero entries of a raw kernel as taps, row-major, the way the data gives them (centre of the square at tap 0, 0). */
+    static Tap[] rawTaps(double[] w, int n) {
+        var out = new java.util.ArrayList<Tap>();
+        int c = n / 2;
+        for (int a = 0; a < n; a++) for (int b = 0; b < n; b++) if (w[a * n + b] != 0) out.add(new Tap(a - c, b - c, w[a * n + b]));
+        return out.toArray(Tap[]::new);
+    }
+
+    /** A quarter turn written here, not taken from the build path: element (a, b) goes to (n - 1 - b, a). */
+    static double[] quarterTurn(double[] w, int n) {
+        var out = new double[n * n];
+        for (int a = 0; a < n; a++) for (int b = 0; b < n; b++) out[(n - 1 - b) * n + a] = w[a * n + b];
+        return out;
+    }
+
+    /**
+     * Independent of the scaled build path: at a scale of 1 every W- tap of V1 and V2 is the raw value of the data file
+     * ({@link LaminartData#kernel}, the reading in force), bit for bit, for all four r-k pairs (the k = 2 kernels are the
+     * k = 1 files turned a quarter).
+     */
+    @Test
+    void atAScaleOfOneEveryWMinusTapOfV1AndV2IsTheRawKernelValueFromTheData() {
+        var r1 = LaminartData.kernel("w-minus-r1-k1", Bin.CENTRE);
+        var r2 = LaminartData.kernel("w-minus-r2-k1", Bin.CENTRE);
+        var expect = new Tap[2][2][];
+        expect[0][0] = rawTaps(r1.w(), r1.n());
+        expect[1][0] = rawTaps(r2.w(), r2.n());
+        expect[1][1] = rawTaps(quarterTurn(r1.w(), r1.n()), r1.n());
+        expect[0][1] = rawTaps(quarterTurn(r2.w(), r2.n()), r2.n());
+        assertTrue(expect[0][0].length > 20 && expect[1][0].length > 20, "the raw kernels have taps");
+        for (var opts : new Options[] {Options.OFF, Options.OFF.withWMinusScale(1)}) {
+            var eq = lattice(opts);
+            for (var area : new LaminartEquations.Area[] {eq.v1, eq.v2}) {
+                for (int r = 0; r < 2; r++) for (int k = 0; k < 2; k++) {
+                    assertArrayEquals(expect[r][k], area.wMinus[r][k], "W-[" + r + "][" + k + "] at scale 1 is the raw kernel");
+                }
+            }
+        }
+    }
+
     @Test
     void wMinusScaleMultipliesEveryTapOfEveryWMinusKernelInV1AndV2AndLeavesWPlusHAndTPlusBitForBit() {
         assertWMinusIsScaledAndEverythingElseIsNot(Options.OFF, .2);
