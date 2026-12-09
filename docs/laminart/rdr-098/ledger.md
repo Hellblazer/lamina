@@ -346,10 +346,47 @@ Phase 0 steps 2 to 4, for the record. Step 2: 19 of 19 rest end states STABLE. S
 H_V1 scale 0, attention 0.02 raises mid-line (cells 24 and 25) from 0.129279 to 0.332199 and leaves the line mean (cells 6 to 43) at 0.240765 against 0.239818. Layer-6-only diagnostic (Phase 1 step 4):
 see the Phase 1 summary above.
 
+### Record gaps found at the close critique
+
+The close critique (T2 ART/critique-9c0f736-none-2026-12-09-r1) found five gaps in what the record states. None changes the label or any criterion or score. `Rdr098OutcomeGaps` generates the same sections in `outcome.txt` ("Record gaps found at the close critique"), with the full cell tables.
+
+The bar RDR-097 used. The Q4 rests on the S1 and S2 bar this RDR adopted: the largest layer 2/3 z at cells 47 to 51 at or below 0.2. RDR-097's bar was the mean of the rectified two-row readout over those cells, met below 0.02. The values at rest (rdr097 layer of `phase1/scores/*.txt` for the five Phase 1 settings, `phase0/rescore/rescore.tsv` for RDR-097's five V2 settings; * misses 0.02):
+
+| Setting | S1 FIG4 | S1 FIG5 | S2 FIG4 | S2 FIG5 |
+|---|---|---|---|---|
+| W- x0.15 | 0.0000 | 0.0051 | 0.0000 | 0.0328* |
+| W- x0.2 | 0.0000 | 0.0091 | 0.0000 | 0.0477* |
+| (a) | 0.0085 | 0.0091 | 0.0372* | 0.0364* |
+| (b) | 0.0176 | 0.0093 | 0.0571* | 0.0371* |
+| (d) | 0.0177 | 0.0097 | 0.0571* | 0.0372* |
+| V2 T+ 0.8 | 0.0235* | 0.0125 | 0.0701* | 0.0464* |
+| V2 T+ 0.9 | 0.0238* | 0.0125 | 0.0638* | 0.0417* |
+| V2 T+ 1.0 | 0.0242* | 0.0126 | 0.0571* | 0.0370* |
+| H_V2 0.7 | 0.0231* | 0.0127 | 0.0631* | 0.0415* |
+| H_V2 0.8 | 0.0236* | 0.0121 | 0.0699* | 0.0462* |
+
+Under RDR-097's 0.02 mean bar no setting would be admitted and the outcome would be Q5, as RDR-097's was (its O4, not found); the Q4 rests on the below-threshold bar RDR-098 adopted. All ten miss S2 under it (none of Phase 1's 12 settings meets S2 at the rest tier under it) and five miss S1.
+
+The shape. No criterion scores the shape of Figs 4c and 5c. W- x0.2's V1 line readout from rest (`phase1/runs/p1-wminus-0.2/FIG4.p0.02.rest.fp64-run.txt` and FIG5), against the digitised paper (`src/test/resources/com/hellblazer/lamina/cortical/laminart/gates/fig4c.txt`, `fig5c.txt`), cells 1 to 51 in `outcome.txt`. Mean absolute deviation from the paper over cells 6 to 43 (37 cells with a paper sample on Fig 4, which has none at cell 18; 38 on Fig 5):
+
+| | Fig 4 | Fig 5 |
+|---|---|---|
+| W- x0.2 | 0.0738 | 0.1214 |
+| printed model | 0.0869 | 0.1434 |
+| RDR-097 V21 = 0 run (`rdr-097/runs/p0-step1-v21-0`) | 0.0770 | 0.0872 |
+
+On Fig 4 the line is flat: cells 14 to 42 read 0.1784 to 0.1952 (mean 0.1845), 37 of the 38 line cells read at or below 0.2, and cell 7 is the one peak, 0.3946. The paper's line cells run from 0.2701 at cell 7 down to 0.0684 at cell 43. The shape misses remain, on both figures.
+
+The quiet-line hole. S1 and S2 read only the output past the line's end and R1 and R2 only the difference between the two rows, so a line held entirely under the 0.2 output threshold meets all four. W- x0.2's Fig 4 line sits at about 0.18, under the threshold except at cell 7. Only the guard stood against a Q3 here, and it did so on G1 alone (-0.0318 against the printed model's +0.0757).
+
+The cliff. W- x0.2 and x0.25 are both the text's reading (RDR Critical Assumptions A2: a peak above 0.6 and up to about 1.0; a reading, not a printed value). At rest x0.2's Fig 4 S1 and S2 peaks are 0.000 and 0.000 and x0.25's are 0.3853 and 0.5061 (Fig 5: 0.0324 / 0.0939 and 0.3848 / 0.5046). Phase 1 screened x0.15, x0.2, x0.25 and x0.5; nothing between x0.2 and x0.25 was screened. The papers bound the scale to a band, not to 0.2, and the outcome is a statement about x0.2.
+
+The reach and the probe starts. The 10000-unit reach, about 1583, is arithmetic from the measured 475 (475 x 10000 / 3000), not measured. From the probe starts (Fig 4 starts 1 to 3) every setting holds a state with output past the line's end: V1 peak z 0.3492 to 0.3927 and V2 0.4341 to 0.5051 over the ten settings. The 20 probe-start end states of the five Phase 1 settings (Fig 4 starts 1 to 3 and Fig 5 start 1 each) all read STABLE at 3000 units; RDR-097's five V2 settings have no check on their probe-start end states (step 2 rechecked rest end states only). The system is multistable, and S1 and S2 are met at the robust tier by none of the ten, so the closure Q4 names holds from rest only.
+
 ### Limits
 
 - The outcome is a statement about the CENTRE reading, the printed peak 0.02 and the settings screened. W- x0.25 and x0.5 missed S1 and S2 at rest in Phase 1 and were not run in Phase 2.
-- The stability verdicts hold to the reach stated above: 475 time units to e-fold at 3000 units, about 1583 at 10000 (arithmetic).
+- The stability verdicts hold to the reach stated above: 475 time units to e-fold at 3000 units (measured), about 1583 at 10000 (arithmetic from the 475, not measured).
 - The five V2 settings have no Fig 1, Fig 3 or blank record, so their guard and modulation check are not read; they cannot reach Q3 because they miss R1 and R2 at rest.
 - Fig 5 start 3 of the admitted setting did not converge by t 40000. No tier reads it (Fig 5's counting start is start 1), and it is recorded not stable.
 - Nothing is adopted into the kit.

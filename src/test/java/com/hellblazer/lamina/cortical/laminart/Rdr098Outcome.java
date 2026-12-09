@@ -292,6 +292,12 @@ final class Rdr098Outcome {
         throw new IllegalStateException("no G1 criterion");
     }
 
+    /** G1's margin of a case from rest (Fig 1b, low contrast, with flankers above without at cells 17 and 18). */
+    static double g1(Case c) { return part(c.score(), Measure.G1, "FIG1_LOW_FLANKERS", Start.REST).value(); }
+
+    /** The printed model's G1 margin from rest. */
+    static double baselineG1(Rdr098Scorer.GuardBaseline baseline) { return baselineValue(baseline); }
+
     private static String peakLine(Score s, Measure m, String stim, Start start) {
         var x = part(s, m, stim, start);
         return Double.isNaN(x.value()) ? x.met().toString() : num(x.value());
@@ -354,7 +360,7 @@ final class Rdr098Outcome {
             sb.append("  modulation check at 0.02: blank run ").append(blank.outcome()).append(" at t ").append(f("%.1f", blank.t())).append(", largest z V1 ").append(num(blank.zMaxV1())).append(", V2 ").append(num(blank.zMaxV2()))
               .append(", ").append(s.blank()).append(", check ").append(s.confirmed().modulation()).append('\n');
             sb.append("  10000-unit checks of the rest end states: FIG4 ").append(s.fig4Long()).append(", FIG5 ").append(s.fig5Long()).append(" (reach about ")
-              .append(f("%.0f", Rdr098Saved.MEASURED_REACH * Rdr098Phase2.LONG_TIME / Rdr098Stability.DEFAULT_TIME)).append(" time units to e-fold, arithmetic from the measured ").append(Rdr098Saved.MEASURED_REACH).append(" at 3000)\n");
+              .append(f("%.0f", Rdr098Saved.MEASURED_REACH * Rdr098Phase2.LONG_TIME / Rdr098Stability.DEFAULT_TIME)).append(" time units to e-fold, arithmetic from the measured ").append(Rdr098Saved.MEASURED_REACH).append(" at 3000, not measured at 10000)\n");
         } else if (c.p1() != null) {
             sb.append("  G4(a), G5(a), G5(b), the guard and the modulation check: not run in Phase 2 (the setting was not admitted)\n");
         } else {
@@ -374,7 +380,8 @@ final class Rdr098Outcome {
         sb.append("RDR-098 outcome (ART-3kvd.3.5)\n");
         sb.append("Written by Rdr098OutcomeTest from the committed records; no run is made. Settings read: ").append(cases.size()).append(" (")
           .append(String.join(", ", cases.stream().map(Case::label).toList())).append(").\n\n");
-        sb.append("Outcome: ").append(closing.outcome()).append(closing.outcome() == Rdr098Scorer.Q.Q4 ? ", spread closed" : "").append("; decided ").append(closing.decided()).append(".\n\n");
+        sb.append("Outcome: ").append(closing.outcome()).append(closing.outcome() == Rdr098Scorer.Q.Q4 ? ", spread closed" : "").append("; decided ").append(closing.decided()).append(".\n");
+        sb.append("The close critique found record gaps (the bar RDR-097 used, the line's shape, the quiet-line hole, the W- scale cliff, the 10000-unit reach, the probe starts); they are stated under \"Record gaps\" below. None changes the label.\n\n");
 
         sb.append("Rule. The RDR closes with the first outcome that applies (Implementation Plan, Phase 2: Confirmation and outcome). Whether each setting reaches each outcome, from the scorer:\n");
         sb.append(f("  %-22s %-9s %-5s %-5s %-5s %-5s %-5s%n", "setting", "support", "Q1", "Q1r", "Q2", "Q3", "Q4"));
@@ -453,6 +460,7 @@ final class Rdr098Outcome {
             for (String l : lines(Rdr098Phase2.PHASE1_ROOT.resolve(label, "FIG4_ATT_OFF.l6only.report.txt"), x -> x.startsWith("setting ") || x.startsWith("run:") || x.startsWith("V1 layer"))) sb.append("    ").append(l).append('\n');
         }
         sb.append('\n');
+        sb.append(Rdr098OutcomeGaps.text(cases, baseline, admittedLabels.get(0)));
         sb.append("Nothing is adopted into the kit.\n");
         return sb.toString();
     }

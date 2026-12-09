@@ -219,4 +219,117 @@ class Rdr098OutcomeTest {
         assertFalse(text.contains("no check on disk"));
         assertNotNull(closing);
     }
+
+    // ---------------------------------------------------------------- the record gaps found at the close critique
+
+    private static double oldValue(Rdr098Phase1.P1Setting p1, Measure m, String stim) {
+        var layer = Rdr098Phase1.score(p1, Rdr098Phase2.PHASE1_ROOT).rdr097();
+        for (var p : layer.measures().get(m).parts()) if (p.criterion().stims().contains(stim)) return p.starts().get(Start.REST).value();
+        throw new AssertionError(m + " on " + stim);
+    }
+
+    @Test
+    void theOldBarTableIsRdr097sMeanAtRestForAllTenSettingsAndNoneWouldBeAdmitted() throws IOException {
+        var rows = Rdr098OutcomeGaps.oldBars(cases);
+        assertEquals(10, rows.size());
+        // the Phase 1 settings equal the rdr097 layer of the scorer; the five V2 settings equal RDR-097's mean in phase0/rescore/rescore.tsv
+        for (var c : cases) {
+            var r = rows.stream().filter(x -> x.label().equals(c.label())).findFirst().orElseThrow();
+            if (c.p1() != null) {
+                assertEquals(oldValue(c.p1(), Measure.S1, "FIG4"), r.s1Fig4(), 1e-12, c.label());
+                assertEquals(oldValue(c.p1(), Measure.S1, "FIG5"), r.s1Fig5(), 1e-12, c.label());
+                assertEquals(oldValue(c.p1(), Measure.S2, "FIG4"), r.s2Fig4(), 1e-12, c.label());
+                assertEquals(oldValue(c.p1(), Measure.S2, "FIG5"), r.s2Fig5(), 1e-12, c.label());
+            } else {
+                for (String l : Files.readAllLines(OUT.resolve("phase0/rescore/rescore.tsv"))) {
+                    var f = l.split("\t", -1);
+                    if (f[0].equals(c.label() + "-FIG4-rest")) {
+                        assertEquals(Double.parseDouble(f[14]), r.s1Fig4(), 5e-7, c.label());
+                        assertEquals(Double.parseDouble(f[15]), r.s2Fig4(), 5e-7, c.label());
+                    }
+                    if (f[0].equals(c.label() + "-FIG5-rest")) {
+                        assertEquals(Double.parseDouble(f[14]), r.s1Fig5(), 5e-7, c.label());
+                        assertEquals(Double.parseDouble(f[15]), r.s2Fig5(), 5e-7, c.label());
+                    }
+                }
+            }
+        }
+        var x = rows.stream().filter(r -> r.label().equals(X02)).findFirst().orElseThrow();
+        assertEquals(0.0477, x.s2Fig5(), 5e-5, "the figure the critique named");
+        assertEquals(0.0328, rows.stream().filter(r -> r.label().equals("p1-wminus-0.15")).findFirst().orElseThrow().s2Fig5(), 5e-5);
+        // S2 is missed under RDR-097's bar by every one of the ten; none would be admitted or be a Q4 candidate
+        assertEquals(0, rows.stream().filter(Rdr098OutcomeGaps.OldBar::s2Met).count());
+        assertEquals(5, rows.stream().filter(Rdr098OutcomeGaps.OldBar::s1Met).count());
+        assertEquals(0, Rdr098OutcomeGaps.phase1S2MetAtOldBar(), "no Phase 1 setting meets S2 at the rest tier under the old bar");
+    }
+
+    @Test
+    void theShapeOfFig4AndFig5IsRecomputedFromTheRecordsAndTheDigitisedPaper() {
+        var p4 = Rdr098OutcomeGaps.paper("fig4c.txt");
+        var p5 = Rdr098OutcomeGaps.paper("fig5c.txt");
+        assertEquals(37, Rdr098OutcomeGaps.paperCells(p4), "Fig 4c has no sample at cell 18");
+        assertEquals(38, Rdr098OutcomeGaps.paperCells(p5));
+        var w4 = Rdr098OutcomeGaps.readout(Rdr098OutcomeGaps.x02Records(), "FIG4");
+        var w5 = Rdr098OutcomeGaps.readout(Rdr098OutcomeGaps.x02Records(), "FIG5");
+        assertEquals(0.0738, Rdr098OutcomeGaps.mad(w4, p4), 5e-5);
+        assertEquals(0.0770, Rdr098OutcomeGaps.mad(Rdr098OutcomeGaps.readout(Rdr098OutcomeGaps.v21ZeroRecords(), "FIG4"), p4), 5e-5, "RDR-097's V21 = 0 run");
+        assertEquals(0.0869, Rdr098OutcomeGaps.mad(Rdr098OutcomeGaps.readout(Rdr098OutcomeGaps.printedRecords(), "FIG4"), p4), 5e-5, "the printed model");
+        assertEquals(0.1214, Rdr098OutcomeGaps.mad(w5, p5), 5e-5);
+        assertEquals(0.0872, Rdr098OutcomeGaps.mad(Rdr098OutcomeGaps.readout(Rdr098OutcomeGaps.v21ZeroRecords(), "FIG5"), p5), 5e-5);
+        assertEquals(0.1434, Rdr098OutcomeGaps.mad(Rdr098OutcomeGaps.readout(Rdr098OutcomeGaps.printedRecords(), "FIG5"), p5), 5e-5);
+        // the paper's Fig 4c values the critique read
+        assertEquals(0.270104, p4[6], 1e-6);
+        assertEquals(0.068360, p4[42], 1e-6);
+        assertTrue(Double.isNaN(p4[17]));
+    }
+
+    @Test
+    void theQuietLineHoleIsStatedWithTheLinesLevelAndTheOnlyGuardThatStoodAgainstQ3() {
+        var w4 = Rdr098OutcomeGaps.readout(Rdr098OutcomeGaps.x02Records(), "FIG4");
+        assertEquals(0.1845, Rdr098OutcomeGaps.meanOver(w4, 14, 42), 5e-5, "the line sits at about 0.18");
+        int atOrBelow = 0;
+        for (int c = 6; c <= 43; c++) if (w4[c - 1] <= Rdr098Spread.BAR) atOrBelow++;
+        assertEquals(37, atOrBelow, "37 of the 38 line cells are at or below 0.2");
+        assertEquals(-0.0318, Rdr098Outcome.g1(of(X02)), 5e-5);
+        // the three guard measures other than G1 are met, so G1 alone breaks the guard
+        assertEquals(Tri.YES, of(X02).score().confirmed().tier(Measure.G2, Tier.REST));
+        assertEquals(Tri.YES, of(X02).score().confirmed().tier(Measure.G3, Tier.REST));
+    }
+
+    @Test
+    void theCliffBetweenX02AndX025IsReadFromPhase1() {
+        var a = Rdr098OutcomeGaps.p1(X02).spread();
+        var b = Rdr098OutcomeGaps.p1(Rdr098OutcomeGaps.X025).spread();
+        for (Measure m : List.of(Measure.S1, Measure.S2)) assertEquals(0.0, valueOf(a, m, "FIG4"), 1e-12);
+        assertEquals(0.385, valueOf(b, Measure.S1, "FIG4"), 5e-4);
+        assertEquals(0.506, valueOf(b, Measure.S2, "FIG4"), 5e-4);
+        assertEquals(Support.TEXT, Rdr098Phase1.byLabel(Rdr098OutcomeGaps.X025).support());
+        assertEquals(Support.TEXT, Rdr098Phase1.byLabel(X02).support());
+    }
+
+    private static double valueOf(Rdr097Scorer.Score layer, Measure m, String stim) {
+        for (var p : layer.measures().get(m).parts()) if (p.criterion().stims().contains(stim)) return p.starts().get(Start.REST).value();
+        throw new AssertionError(m + " on " + stim);
+    }
+
+    @Test
+    void theProbeStartsOfEveryPhase1SettingThatHasACheckReadStableAndSpread() {
+        assertTrue(Rdr098OutcomeGaps.probeStartsStable(cases));
+        for (var c : cases) assertEquals(Tri.NO, c.score().confirmed().tier(Measure.S1, Tier.ROBUST), c.label() + " robust tier");
+    }
+
+    @Test
+    void theOutcomeFileStatesTheRecordGapsAndThatTheReachAt10000IsNotMeasured() throws IOException {
+        var text = Files.readString(OUT.resolve("outcome.txt"));
+        assertTrue(text.contains("Record gaps found at the close critique"));
+        assertTrue(text.contains("1. The bar RDR-097 used.") && text.contains("2. The shape.") && text.contains("3. The quiet-line hole.") && text.contains("4. The cliff in the W- scale.") && text.contains("5. The 10000-unit reach and the probe starts."));
+        assertTrue(text.contains("no setting would be admitted and the outcome would be Q5, as RDR-097's was"));
+        assertTrue(text.contains("nothing between x0.2 and x0.25 was screened"));
+        assertTrue(text.contains("is arithmetic from that measured value") && text.contains("not a measurement"));
+        assertTrue(text.contains("arithmetic from the measured 475.0 at 3000, not measured at 10000"));
+        assertTrue(text.contains("the system is multistable"));
+        assertTrue(text.contains("The shape misses remain."));
+        assertTrue(text.contains("Outcome: Q4, spread closed; decided true."), "the label does not change");
+        assertFalse(text.contains("no check on disk"));
+    }
 }
