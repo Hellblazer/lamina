@@ -1,0 +1,3 @@
+case	verdict	reason	d1(0)	d1(T)	d2(0)	d2(T)	r(0)	r(T)	dropped1	dropped2	n	time	dt	seconds	note
+synthetic-reach-efold400	UNSTABLE	d1 grew 10 times	1.000000e-06	4.274392e-05	1.000000e-06	2.149668e-05	1.000000e-07	5.413721e-11	0.0000	0.0000	2000	3000	0.10000000149011612	0.0	reach grid: recorded, no verdict expected
+d1 growth 42.74, d2 growth 21.50, r(T)/r(0) 0.0005414

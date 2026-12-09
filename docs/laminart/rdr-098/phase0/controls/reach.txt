@@ -1,0 +1,12 @@
+e-fold	verdict (n=2000, time=3000, dt=0.10000000149011612)
+400	UNSTABLE
+475	UNSTABLE
+500	UNDECIDED
+550	UNDECIDED
+650	UNDECIDED
+1000	UNDECIDED
+1300	UNDECIDED
+2000	UNDECIDED
+measured reach (slowest e-fold read unstable): 475
+bracket: largest unstable 475, smallest non-unstable 500
+grid cases run in this JVM: 8 of 8

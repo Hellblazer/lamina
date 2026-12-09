@@ -313,8 +313,8 @@ Phase 0 step 1: every control below gives its stated verdict.
      the same rule as the copy. Each starts at its fixed point plus the slowest stable mode at the amplitude that makes
      its largest rate 1e-7, the drift case, plus, for a saddle, its unstable mode at 1e-12.
    - Synthetic, drift case: with every mode stable and the slowest of time constant 400, the check reads stable.
-   - Synthetic, saddles: with one unstable mode of e-fold time 230 it reads unstable. E-fold times 400, 650, 1000,
-     1300 and 2000 are run as well, and the slowest one read unstable is the check's measured reach for a mode that
+   - Synthetic, saddles: with one unstable mode of e-fold time 230 it reads unstable. E-fold times 400, 475, 500, 550, 650,
+     1000, 1300 and 2000 are run as well, and the slowest one read unstable is the check's measured reach for a mode that
      takes a random share of the perturbation, as on the copy.
    - Copy: RDR-097's `p2-symw` Fig 4 rest end state reads unstable; the blank, no-attention zero state reads stable.
    - Copy, tightened state: RDR-097's `p0-step1-v21-0` Fig 4 rest end state gets the same verdict as the same state

@@ -1,0 +1,3 @@
+case	verdict	reason	d1(0)	d1(T)	d2(0)	d2(T)	r(0)	r(T)	dropped1	dropped2	n	time	dt	seconds	note
+copy-tightened-after-p0-step1-v21-0-fig4	STABLE	-	1.000000e-06	6.217604e-11	1.000000e-06	6.637357e-11	9.999293e-13	5.204170e-16	0.2241	0.4518	copy	3000	0.10000000149011612	184.0	same state continued 34319 steps (t 3431.9) to a largest rate of 9.999e-13; direct STABLE (d1 1.000e-06 to 6.053e-11, d2 1.000e-06 to 6.478e-11, r 9.994e-08 to 4.050e-12, dropped 0.2241 0.4518); after STABLE (d1 1.000e-06 to 6.218e-11, d2 1.000e-06 to 6.637e-11, r 9.999e-13 to 5.204e-16, dropped 0.2241 0.4518); the verdicts agree, both STABLE
+d1 growth 6.218e-05, d2 growth 6.637e-05, r(T)/r(0) 0.0005205
