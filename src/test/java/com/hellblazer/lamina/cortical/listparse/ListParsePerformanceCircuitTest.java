@@ -142,6 +142,67 @@ class ListParsePerformanceCircuitTest {
     static float[] sink;
 
     @Test
+    void aLearnedRankRecallsARepeatWithNoCodeSuppliedFromOutside() {
+        // the plain input of the test above, through the item-order-rank front end: the repeat gets its own cell by count
+        var plain = new ListParsePerformanceHarness.Condition("rep-learned", MotorParams.working(), 4, 0f, 8).withRepeats(1);
+        var learned = plain.learned(ListParsePerformanceHarness.LEARNED_RANKS);
+        for (var t : ListParsePerformanceHarness.runBatch(learned, 8, 6L)) {
+            assertArrayEquals(t.list(), t.performed(), "the learned rank recalls the list with its repeat");
+        }
+    }
+
+    @Test
+    void distinctItemListsAreRecalledInOrderThroughTheFrontEnd() {
+        for (int length = 2; length <= 4; length++) {
+            var c = new ListParsePerformanceHarness.Condition("distinct-learned", MotorParams.working(), length, 0f, 8)
+                    .learned(ListParsePerformanceHarness.LEARNED_RANKS);
+            for (var t : ListParsePerformanceHarness.runBatch(c, 8, 5L)) {
+                assertArrayEquals(t.list(), t.performed(), "length " + length);
+            }
+        }
+    }
+
+    @Test
+    void aBrokenFrontEndFailsTheRepeatScorer() {
+        // each control removes one equation's effect; the scorer that passes the engineered front end must fail it
+        var base = new ListParsePerformanceHarness.Condition("rep-ctl", MotorParams.working(), 4, 0f, 8).withRepeats(1)
+                .learned(ListParsePerformanceHarness.LEARNED_RANKS);
+        var rp = RankParams.engineered();
+        for (var broken : new RankParams[] {rp.withDepletion(0f), rp.withMapOffSurround(0f), rp.withDriveGain(0f)}) {
+            long exact = Arrays.stream(ListParsePerformanceHarness.runBatch(base.withRank(broken), 8, 6L))
+                               .filter(ListParsePerformanceHarness::exact).count();
+            assertEquals(0L, exact, "exact trials with " + broken);
+        }
+    }
+
+    @Test
+    void performanceStepWithTheFrontEndAllocatesNothing() {
+        var mx = (com.sun.management.ThreadMXBean) java.lang.management.ManagementFactory.getThreadMXBean();
+        assertTrue(mx.isThreadAllocatedMemorySupported() && mx.isThreadAllocatedMemoryEnabled(), "no per-thread counter");
+        long tid = Thread.currentThread().threadId();
+        int m = 2, pool = 5, ranks = 4;
+        var d = inert(pool * ranks);
+        var pc = new ListParsePerformanceCircuit(d, MotorParams.working(), m, 16, new ListParseRankCircuit(pool, ranks, m, RankParams.engineered()));
+        var proto = ListParseProtocol.serial(0, 1, 0, 3).withStepsPerUnit(500);
+        int steps = 20_000;
+        for (int pass = 0; pass < 4; pass++) { // warm
+            pc.reset();
+            for (int st = 0; st < steps; st++) {
+                for (int b = 0; b < m; b++) { proto.write(st, pc.input(), pool, b, m); pc.setVolition(b, st > steps / 2 ? 1f : 0f); }
+                pc.step(proto.dt());
+            }
+        }
+        pc.reset();
+        long before = mx.getThreadAllocatedBytes(tid);
+        for (int st = 0; st < steps; st++) {
+            for (int b = 0; b < m; b++) { proto.write(st, pc.input(), pool, b, m); pc.setVolition(b, st > steps / 2 ? 1f : 0f); }
+            pc.step(proto.dt());
+        }
+        assertEquals(0L, mx.getThreadAllocatedBytes(tid) - before, "bytes allocated by " + steps + " steps with the front end");
+        assertTrue(pc.ranks().y(0) > 0f, "the front end ran");
+    }
+
+    @Test
     void withoutVolitionNothingIsPerformed() {
         var cond = new ListParsePerformanceHarness.Condition("v0", MotorParams.engineered(), 4, 0f, 4).withVolition(false);
         for (var t : ListParsePerformanceHarness.runBatch(cond, 4, 3L)) assertEquals(0, t.performed().length);

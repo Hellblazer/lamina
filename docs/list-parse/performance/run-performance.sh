@@ -4,7 +4,7 @@
 # the background, one at a time:
 #   lab-remote -c lab-m --fetch target/eka-performance -- bash docs/list-parse/performance/run-performance.sh confirm
 #   lab-remote -c lab-m --fetch target/eka-performance -- bash docs/list-parse/performance/run-performance.sh rest
-# Modes: confirm (README: held-out confirmation, stored gradient, Figure 15) | rest (last-item trace, lambda sweep, ablations at lambda 1, noise
+# Modes: gq5 (the learned item-order-rank front end: sequential P4, then P1 to P3 through it) | confirm (README: held-out confirmation, stored gradient, Figure 15) | rest (last-item trace, lambda sweep, ablations at lambda 1, noise
 # sweep, P4, step size) | one <variant> <lists> [noise,noise...] | all. Every record's name carries its variant and its lists per
 # cell (and its step size where it is not 1/500), so no run overwrites another. Records land in target/eka-performance.
 # The seed is the held-out seed declared in README.md. The revision in each record is the placeholder c3134cc.
@@ -36,12 +36,19 @@ rest() {
   study working 200 0,0.015 -dt500
   study working 200 0,0.015 -dt1000 -Deka.stepsPerUnit=1000
 }
+# lamina-gq5: the learned item-order-rank front end. P4 with sequential stopping (cap 2016 lists per cell), then P1 to P3 through
+# the front end at 2000 lists per cell, as in the held-out run. Declared in README.md before either was run.
+gq5() {
+  java -cp "$CP" $H p4seq 2016 "$SEED" "$OUT/p4seq-learned-working-cap2016.txt" working "$NT" > /dev/null
+  study learned-working 2000
+}
 case "${1:-all}" in
   confirm) confirm ;;
   rest) rest ;;
+  gq5) gq5 ;;
   one) study "$2" "$3" "${4:-0,0.015}" ;;
   all) confirm; rest ;;
-  *) echo "usage: confirm | rest | one <variant> <lists> [noises] | all" >&2; exit 2 ;;
+  *) echo "usage: confirm | rest | gq5 | one <variant> <lists> [noises] | all" >&2; exit 2 ;;
 esac
 { echo "rev c3134cc"; uname -a; lscpu 2>/dev/null | grep 'Model name' || true; nproc 2>/dev/null || true; java -version 2>&1; } > "$OUT/host-${1:-all}.txt"
 echo done

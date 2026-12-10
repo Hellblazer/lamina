@@ -17,6 +17,10 @@ package com.hellblazer.lamina.cortical.listparse;
  * the items of its selections in order. Counting every crossing, not the first of each item, is what lets a study see
  * perseveration.
  *
+ * <p>With an item-order-rank front end ({@link ListParseRankCircuit}, lamina-gq5) the storage side has one cell per (item,
+ * rank) and the front end writes its input each step from the plain item input; the performed item is the selected cell
+ * modulo the item count. Without one nothing here changes.
+ *
  * <p>The interface noise is the one reading the paper's noise trials leave to this circuit (A.2 adds zero-mean
  * Gaussian noise to Y once, in a surrogate read-out): {@link #setNoise} adds a fixed offset to each Y_i on its way to
  * the motor circuit for the whole run. See the performance README.
@@ -25,6 +29,7 @@ public final class ListParsePerformanceCircuit {
 
     private final ListParseKitCircuit storage;
     private final ListParseMotorCircuit motor;
+    private final ListParseRankCircuit ranks;
     private final int items;
     private final int batch;
     private final float[] noise;
@@ -40,6 +45,24 @@ public final class ListParsePerformanceCircuit {
      * @param capacity most selections kept per member; the count goes on past it
      */
     public ListParsePerformanceCircuit(ListParseDescription d, MotorParams motorParams, int batch, int capacity) {
+        this(d, motorParams, batch, capacity, null);
+    }
+
+    /**
+     * With an item-order-rank front end (lamina-gq5): the caller writes the plain item input to {@link #input}, which is
+     * then the front end's {@code [item][batch]} buffer, and the front end writes the storage side's input, one cell per
+     * (item, rank). The description has {@code items * ranks} cells, cell {@code i + items * r}; the performed item is the
+     * cell modulo the item count. With a null front end the circuit is the one above, bit for bit.
+     *
+     * @param ranks the front end, or null for none
+     */
+    public ListParsePerformanceCircuit(ListParseDescription d, MotorParams motorParams, int batch, int capacity,
+                                       ListParseRankCircuit ranks) {
+        if (ranks != null && (ranks.items() * ranks.ranks() != d.items() || ranks.batch() != batch)) {
+            throw new IllegalArgumentException("front end " + ranks.items() + " x " + ranks.ranks() + " at batch "
+                                               + ranks.batch() + " for " + d.items() + " cells at batch " + batch);
+        }
+        this.ranks = ranks;
         this.storage = new ListParseKitCircuit(d, batch);
         this.items = d.items();
         this.batch = batch;
@@ -61,8 +84,11 @@ public final class ListParsePerformanceCircuit {
 
     public int batch() { return batch; }
 
-    /** The item input {@code [item][batch]}, as {@link ListParseKitCircuit#input}. */
-    public float[] input() { return storage.input(); }
+    /** The item input {@code [item][batch]}, as {@link ListParseKitCircuit#input}; with a front end, the front end's. */
+    public float[] input() { return ranks == null ? storage.input() : ranks.input(); }
+
+    /** The item-order-rank front end, or null. */
+    public ListParseRankCircuit ranks() { return ranks; }
 
     public void setVolition(int b, float vm) { motor.setVolition(b, vm); }
 
@@ -76,6 +102,9 @@ public final class ListParsePerformanceCircuit {
     public void reset() {
         storage.reset();
         motor.reset();
+        if (ranks != null) {
+            ranks.reset();
+        }
         java.util.Arrays.fill(noise, 0f);
         java.util.Arrays.fill(count, 0);
         java.util.Arrays.fill(above, false);
@@ -90,8 +119,14 @@ public final class ListParsePerformanceCircuit {
         for (int k = 0; k < n; k++) {
             in[k] = y[yCellOffset + k] + noise[k];
         }
+        if (ranks != null) {
+            ranks.drive(storage.input());
+        }
         motor.step(dt);
         storage.step(dt);
+        if (ranks != null) {
+            ranks.step(dt);
+        }
         step++;
         for (int i = 0; i < items; i++) {
             for (int b = 0; b < batch; b++) {

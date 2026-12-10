@@ -243,4 +243,31 @@ class ListParsePerformanceHarnessTest {
             assertFalse(ListParsePerformanceHarness.didNotStop(t, c));
         }
     }
+
+    // ---- the sequential P4 study (lamina-gq5) ----
+
+    @Test
+    void theFirstListsOfAConditionDoNotDependOnHowManyAreRun() throws Exception {
+        var c = new Condition("prefix", MotorParams.working(), 2, 0f, 12).withRepeats(0);
+        Trial[] eight = ListParsePerformanceHarness.runBatches(c, 8, 7L, 2, 4, 0, 2);
+        Trial[] twelve = ListParsePerformanceHarness.runBatches(c, 12, 7L, 2, 4, 0, 3);
+        assertEquals(12, twelve.length);
+        for (int i = 0; i < 8; i++) {
+            assertArrayEquals(eight[i].list(), twelve[i].list(), "list " + i);
+            assertArrayEquals(eight[i].performed(), twelve[i].performed(), "performed " + i);
+        }
+        Trial[] added = ListParsePerformanceHarness.runBatches(c, 12, 7L, 2, 4, 2, 1); // the third batch alone is the last four
+        for (int i = 0; i < 4; i++) assertArrayEquals(twelve[8 + i].list(), added[i].list());
+    }
+
+    @Test
+    void theStoppingRuleStopsAtNinetySixListsWhenEveryListIsRight() {
+        // 96 of 96: the Wilson 95% interval is [.9617, 1], half-width .019, under the .02 the study stops at
+        var w = ListParsePerformanceHarness.wilson(96, 96);
+        assertTrue((w.hi() - w.lo()) / 2 <= ListParsePerformanceHarness.STOP_HALF_WIDTH, w.toString());
+        var fewer = ListParsePerformanceHarness.wilson(64, 64);
+        assertTrue((fewer.hi() - fewer.lo()) / 2 > ListParsePerformanceHarness.STOP_HALF_WIDTH, "64 of 64 is not yet narrow enough: " + fewer);
+        var half = ListParsePerformanceHarness.wilson(48, 96);
+        assertTrue((half.hi() - half.lo()) / 2 > ListParsePerformanceHarness.STOP_HALF_WIDTH, "a rate of .5 at 96 lists is not: " + half);
+    }
 }

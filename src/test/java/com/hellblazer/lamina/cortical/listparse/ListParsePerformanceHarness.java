@@ -46,29 +46,44 @@ final class ListParsePerformanceHarness {
      *                     of its presentation rank (an item-order-rank input, engineered; see the README), decoded back
      */
     record Condition(String name, MotorParams motor, int length, float noiseSd, int lists, int pool, int cellsPerItem,
-                     int repeats, boolean volition, float itemAmplitude) {
+                     int repeats, boolean volition, float itemAmplitude, int learnedRanks, RankParams rank) {
 
         Condition(String name, MotorParams motor, int length, float noiseSd, int lists) {
-            this(name, motor, length, noiseSd, lists, ITEMS, 1, 0, true, 0.1f);
+            this(name, motor, length, noiseSd, lists, ITEMS, 1, 0, true, 0.1f, 0, RankParams.engineered());
         }
 
         Condition withName(String n) {
-            return new Condition(n, motor, length, noiseSd, lists, pool, cellsPerItem, repeats, volition, itemAmplitude);
+            return new Condition(n, motor, length, noiseSd, lists, pool, cellsPerItem, repeats, volition, itemAmplitude,
+                                 learnedRanks, rank);
         }
 
         Condition withRepeats(int r) {
-            return new Condition(name, motor, length, noiseSd, lists, pool, cellsPerItem, r, volition, itemAmplitude);
+            return new Condition(name, motor, length, noiseSd, lists, pool, cellsPerItem, r, volition, itemAmplitude,
+                                 learnedRanks, rank);
         }
 
         Condition rankCoded(int ranks) {
-            return new Condition(name, motor, length, noiseSd, lists, pool, ranks, repeats, volition, itemAmplitude);
+            return new Condition(name, motor, length, noiseSd, lists, pool, ranks, repeats, volition, itemAmplitude,
+                                 learnedRanks, rank);
+        }
+
+        /** The plain item input through the item-order-rank front end ({@link ListParseRankCircuit}) with this many rank cells per item. */
+        Condition learned(int ranks) {
+            return new Condition(name, motor, length, noiseSd, lists, pool, cellsPerItem, repeats, volition,
+                                 itemAmplitude, ranks, rank);
+        }
+
+        Condition withRank(RankParams r) {
+            return new Condition(name, motor, length, noiseSd, lists, pool, cellsPerItem, repeats, volition,
+                                 itemAmplitude, learnedRanks, r);
         }
 
         Condition withVolition(boolean v) {
-            return new Condition(name, motor, length, noiseSd, lists, pool, cellsPerItem, repeats, v, itemAmplitude);
+            return new Condition(name, motor, length, noiseSd, lists, pool, cellsPerItem, repeats, v, itemAmplitude,
+                                 learnedRanks, rank);
         }
 
-        int cells() { return pool * cellsPerItem; }
+        int cells() { return pool * Math.max(cellsPerItem, learnedRanks); }
 
         long cueSteps() { return (long) (length * IOI + READ_DELAY) * STEPS_PER_UNIT; }
 
@@ -111,7 +126,9 @@ final class ListParsePerformanceHarness {
         int cells = c.cells();
         var d = new ListParseDescription(cells, new int[][] {{0}}, new float[cells], new float[cells],
                                          ListParseParams.published());
-        var pc = new ListParsePerformanceCircuit(d, c.motor(), count, MAX_SELECTIONS);
+        var front = c.learnedRanks() > 0 ? new ListParseRankCircuit(c.pool(), c.learnedRanks(), count, c.rank()) : null;
+        var pc = new ListParsePerformanceCircuit(d, c.motor(), count, MAX_SELECTIONS, front);
+        int rows = front == null ? cells : c.pool(); // the item input has one row per cell, or per item with a front end
         int[][] lists = new int[count][];
         ListParseProtocol[] protocols = new ListParseProtocol[count];
         for (int b = 0; b < count; b++) {
@@ -127,7 +144,7 @@ final class ListParsePerformanceHarness {
         long cue = c.cueSteps(), end = c.endSteps();
         for (long s = 0; s < end; s++) {
             for (int b = 0; b < count; b++) {
-                protocols[b].write(s, pc.input(), cells, b, count);
+                protocols[b].write(s, pc.input(), rows, b, count);
                 pc.setVolition(b, c.volition() && s >= cue ? 1f : 0f);
             }
             pc.step(dt);
@@ -156,13 +173,23 @@ final class ListParsePerformanceHarness {
     /** All trials of the condition: batches of {@code batch} on a pool of {@code threads}, trial order fixed by the seed. */
     static Trial[] run(Condition c, long baseSeed, int threads, int batch) throws Exception {
         int batches = (c.lists() + batch - 1) / batch;
+        return runBatches(c, c.lists(), baseSeed, threads, batch, 0, batches);
+    }
+
+    /**
+     * Batches {@code first} to {@code first + count - 1} of a condition of {@code total} lists. Batch k always draws its lists and
+     * noise from the same seed, so the first n lists of a condition are the same whatever the total, and a sequential study
+     * can add blocks without disturbing the lists already scored.
+     */
+    static Trial[] runBatches(Condition c, int total, long baseSeed, int threads, int batch, int first, int count) throws Exception {
         ExecutorService ex = Executors.newFixedThreadPool(threads);
         try {
             List<Future<Trial[]>> fs = new ArrayList<>();
-            for (int k = 0; k < batches; k++) {
-                int count = Math.min(batch, c.lists() - k * batch);
+            for (int k = first; k < first + count; k++) {
+                int n = Math.min(batch, total - k * batch);
+                if (n <= 0) break;
                 long seed = mix(cellSeed(baseSeed, c), k, 0L);
-                fs.add(ex.submit(() -> runBatch(c, count, seed)));
+                fs.add(ex.submit(() -> runBatch(c, n, seed)));
             }
             List<Trial> all = new ArrayList<>();
             for (var f : fs) all.addAll(Arrays.asList(f.get()));
@@ -558,6 +585,7 @@ final class ListParsePerformanceHarness {
         for (float noise : noises) {
             for (int len = 2; len <= 7; len++) {
                 var c = new Condition(label + "-L" + len + "-n" + noiseLabel(noise), motor, len, noise, lists);
+                if (learned(label)) c = c.learned(LEARNED_RANKS);
                 Trial[] t = run(c, seed, threads, 64);
                 rec.append(describe(c, t)).append('\n');
                 rec.append(stallExamples(c, t, 3));
@@ -585,7 +613,14 @@ final class ListParsePerformanceHarness {
 
     private static String noiseLabel(float noise) { return noise == 0f ? "0" : String.format(Locale.ROOT, "%.4f", noise); }
 
+    /** Rank cells per item of the learned front end in a study. */
+    static final int LEARNED_RANKS = 8;
+
+    /** Whether a variant label names the learned item-order-rank front end ({@code learned-<motor variant>}). */
+    static boolean learned(String label) { return label.startsWith("learned-"); }
+
     static MotorParams variant(String which) {
+        if (learned(which)) return variant(which.substring(8));
         if (which.startsWith("printed-lambda-")) return MotorParams.printed().withRateDecay(Float.parseFloat(which.substring(15)));
         if (which.startsWith("lambda-")) return MotorParams.engineered().withRateDecay(Float.parseFloat(which.substring(7)));
         MotorParams w = MotorParams.working();
@@ -609,10 +644,11 @@ final class ListParsePerformanceHarness {
         StringBuilder rec = new StringBuilder(header("p4", label, seed, lists, motor));
         for (float noise : new float[] {0f, NOISE_SD}) {
             for (int len : new int[] {4, 5}) {
-                for (boolean rank : new boolean[] {false, true}) {
-                    var c = new Condition(label + "-L" + len + "-rep1-" + (rank ? "rank" : "plain") + "-n" + noiseLabel(noise),
+                for (String arm : new String[] {"plain", "rank", "learned"}) {
+                    var c = new Condition(label + "-L" + len + "-rep1-" + arm + "-n" + noiseLabel(noise),
                                           motor, len, noise, lists).withRepeats(1);
-                    if (rank) c = c.rankCoded(len);
+                    if (arm.equals("rank")) c = c.rankCoded(len);
+                    if (arm.equals("learned")) c = c.learned(LEARNED_RANKS);
                     Trial[] t = run(c, seed, threads, 32);
                     rec.append(describe(c, t)).append('\n');
                 }
@@ -623,8 +659,53 @@ final class ListParsePerformanceHarness {
         return s;
     }
 
+    /** Lists added per block of the sequential P4 study: three batches of 32. */
+    static final int BLOCK_BATCHES = 3;
+    /** The sequential P4 study stops a cell when the half-width of its 95% Wilson interval for the exact-order rate is at most this. */
+    static final double STOP_HALF_WIDTH = 0.02;
+
+    /**
+     * P4 with sequential stopping (lamina-gq5), declared in README.md before the run. For each of the four cells (L = 4, 5;
+     * noise 0 and .015) the learned arm adds blocks of {@code 32 * BLOCK_BATCHES} lists until the Wilson interval of its
+     * exact-order rate has half-width {@link #STOP_HALF_WIDTH} or less, or the cap is reached; the plain and rank-coded arms
+     * are then scored on the same first n lists. The trajectory of the interval is recorded.
+     */
+    static String p4Sequential(Path out, int cap, long seed, int threads, MotorParams motor, String label) throws Exception {
+        StringBuilder rec = new StringBuilder(header("p4seq", label, seed, cap, motor));
+        rec.append("# blocks of ").append(32 * BLOCK_BATCHES).append(" lists; a cell stops when the Wilson half-width of its learned-arm exact rate is at most ")
+           .append(STOP_HALF_WIDTH).append(" or at the cap of ").append(cap).append(" lists\n");
+        for (float noise : new float[] {0f, NOISE_SD}) {
+            for (int len : new int[] {4, 5}) {
+                var learned = new Condition(label + "-L" + len + "-rep1-learned-n" + noiseLabel(noise), motor, len, noise, cap)
+                        .withRepeats(1).learned(LEARNED_RANKS);
+                List<Trial> all = new ArrayList<>();
+                int block = 0;
+                while (true) {
+                    all.addAll(Arrays.asList(runBatches(learned, cap, seed, threads, 32, block * BLOCK_BATCHES, BLOCK_BATCHES)));
+                    block++;
+                    long k = all.stream().filter(ListParsePerformanceHarness::exact).count();
+                    Ci w = wilson(k, all.size());
+                    rec.append(String.format(Locale.ROOT, "  L=%d noise=%.4f block %d n=%d exact %d %s half-width %.4f%n", len, noise, block, all.size(), k, w,
+                                             (w.hi() - w.lo()) / 2));
+                    if ((w.hi() - w.lo()) / 2 <= STOP_HALF_WIDTH || all.size() >= cap) break;
+                }
+                int n = all.size();
+                rec.append(describe(learned, all.toArray(new Trial[0]))).append('\n');
+                for (String arm : new String[] {"plain", "rank"}) {
+                    var c = new Condition(label + "-L" + len + "-rep1-" + arm + "-n" + noiseLabel(noise), motor, len, noise, n).withRepeats(1);
+                    if (arm.equals("rank")) c = c.rankCoded(len);
+                    rec.append(describe(c, runBatches(c, n, seed, threads, 32, 0, n / 32))).append('\n');
+                }
+            }
+        }
+        String s = rec.toString();
+        if (out != null) Files.writeString(out, s);
+        return s;
+    }
+
     /**
      * {@code study <lists> <seed> <out> <variant> <threads> [noise,noise...]}, {@code p4 <lists> <seed> <out> <variant> <threads>},
+     * {@code p4seq <cap> <seed> <out> <variant> <threads>} (sequential stopping, learned arm), 
      * {@code gradient <out>}, {@code lastitem <out>}, {@code stalls <out> <variant>}, {@code fig15 <out> <variant>...}.
      */
     public static void main(String[] args) throws Exception {
@@ -643,6 +724,8 @@ final class ListParsePerformanceHarness {
             }
             case "p4" -> System.out.print(p4Study(Path.of(args[3]), Integer.parseInt(args[1]), Long.parseLong(args[2]),
                                                   Integer.parseInt(args[5]), variant(args[4]), args[4]));
+            case "p4seq" -> System.out.print(p4Sequential(Path.of(args[3]), Integer.parseInt(args[1]), Long.parseLong(args[2]),
+                                                          Integer.parseInt(args[5]), variant(args[4]), args[4]));
             case "gradient" -> {
                 String g = gradientReport();
                 Files.writeString(Path.of(args[1]), g);

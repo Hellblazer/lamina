@@ -2,7 +2,8 @@
 
 Status, from the held-out run (seed 20261212, `MotorParams.working()`, 2000 lists per cell): P1 and P3 hold. P2(a), that errors
 are near-neighbour displacements, holds. P2(b), a bowed serial position curve, is met as scored and is not evidence of recency:
-the stored gradient has primacy only, and a null that makes nothing but adjacent swaps bows the same way. P4 is not met.
+the stored gradient has primacy only, and a null that makes nothing but adjacent swaps bows the same way. P4 is not met with plain
+input by the printed storage; with the item-order-rank front end of lamina-gq5 it is met (see P4 below).
 The circuit misses the first of the five Figure 15 intervals by .08 units over the tolerance. The printed circuit orders the list
 and then perseverates; it meets none of the tests. Records are in `records/`; the script that produced them is
 `run-performance.sh`. The first study (seed 20261209) is kept in `records/first-study-seed-20261209/` and is not the basis of
@@ -14,7 +15,7 @@ any claim below except where marked.
 | P2(a) error shape, L = 5 to 7 | holds. Displaced share of item errors 1.000, .999 or better; displacements within two places 1.000 with lower bounds .991, .997, .999 against nulls .70, .60, .52 | within one place: 1.000, .987, .959 |
 | P2(b) bow | met as scored at L = 5, 6, 7; not diagnostic | adjacent-swap null bowed in 200 of 200 replicates at every L; stored Y strictly decreasing; at 300 lists the curve is not bowed at L = 5 and 6 |
 | P3 no perseveration | holds. 0 perseverated, 0 intrusions, 0 over-length in 12 cells of 2000 lists (95% upper bound .0015 each) | 5 of 2000 lists at L = 7 with noise select the last item late (89 to 121 units); see P3 |
-| P4 repeated item | not met. Plain input: exact 0.000 [0.000, 0.008] at L = 4, 5, with and without noise | a hand-supplied rank code recovers 1.000 / .990 (L = 4), 1.000 / .900 (L = 5), the same as distinct items |
+| P4 repeated item | not met by the printed storage on plain input: exact 0.000 [0.000, 0.008] at L = 4, 5, with and without noise. Met through the learned front end (lamina-gq5): noise 0 1.000 [.962, 1.000] at L = 4 and 5 (96 lists each); noise .015 .990 [.963, .997] at L = 4 (192 lists) and .883 [.862, .901] at L = 5 (1056 lists) | a hand-supplied rank code gives 1.000 / .995 (L = 4), 1.000 / .900 (L = 5) on the same lists; distinct items give .985 and .896 |
 
 The bead is met when P1 to P3 hold, and they hold as scored; the P2(b) entry is a pass of the declared scorer and not of the
 claim it was written for. P1 and P3 hold at every lambda tried (.1 to 2). Lambda changes only the accuracy at L = 6 and 7 and the
@@ -66,6 +67,31 @@ held-out run below was declared before it was run.
 - Figure 15: six noise-free items, cue at 35, selection intervals against the figure's, tolerance .5 units (the legacy test's), for the
   kit circuit at each lambda and for the printed circuit at lambda 1.
 
+## Declared before the learned item-rank run (lamina-gq5)
+
+P4 failed in the held-out run because a repeated item is one cell of the working memory. The front end of lamina-gq5
+(`ListParseRankCircuit`, below) gives a cell to each (item, rank) with the rank taken from a count of onsets, with no code
+supplied from outside. Its constants were set before any performance run, from a double-precision prototype of one noise-free
+list of five, to carry a plain pulse's mass (.1) into the right cell and no other (`ListParseRankCircuitTest`). One 64-list
+run of the P4 conditions on the held-out seed 20261212 was made after that and before the rules below; nothing was changed
+after it, and its lists are the first 64 of the run. Controls on seed 5 (32 lists, L = 4, no noise): no depletion of the transmitter and no off-surround in the map each
+failed; halving or doubling the drive gain did not.
+
+Rules, fixed here:
+
+- Seed 20261212 (the held-out seed). Cell seeds as before: the lists and noise of a cell do not depend on the arm.
+- P4: lists of four and five with one nonadjacent repeat; noise 0 and .015; plain input through the front end ("learned"), with
+  the plain and the hand rank-coded arms scored on the same lists. Sequential stopping: lists are added to a learned-arm cell in
+  blocks of 96 until the half-width of the Wilson 95% interval of its exact-order rate is .02 or less, or 2016 lists (the
+  cap). The plain and rank arms are then run on the same first n lists.
+- P4 is met when, in all four learned cells: no performed item is perseverated, intruded or over-length; with noise 0 the
+  exact-order point estimate is at least .95; with noise .015 the interval overlaps the held-out interval for a list of the same
+  length without a repeat ([.979, .989] at L = 4 and [.882, .909] at L = 5). It is not met if any cell fails.
+- P1 to P3 through the front end: the same 12 cells at 2000 lists, scored as in the first table, with the same bars (P1 point
+  estimate at least .95 for L <= 4 at both noise levels, zero perseverated and zero over-length trials in every cell). The plain
+  path is not changed (`ListParseBitIdentityTest.DIGEST`, and the storage-side test with the performance path on).
+- 8 rank cells per item (`LEARNED_RANKS`), so a list of up to eight items; nothing is tuned between cells.
+
 ## Equations
 
 Grossberg and Pearson 2008, Appendix, in TR-08-002 numbering. The Appendix section is given with each equation; the page
@@ -106,6 +132,42 @@ beside a plain `ListParseKitCircuit` on three lists and asserts both areas' stat
 side running (it selects), so the storage side is bit-identical with the performance path on. The pinned storage digest
 `ListParseBitIdentityTest.DIGEST` is unchanged.
 
+## The item-order-rank front end (lamina-gq5)
+
+`ListParseRankCircuit` turns the plain item input into the input of a working memory with one cell per (item, rank), cell
+`i + items * r`, with no rank code supplied from outside. A repeated item has a cell at each of its ranks and stops
+merging. Nothing in it learns: the rank of an item is the number of onsets before it. The print has no learning rule for
+the counting cells either (SpaN's number map is fixed, lisTELOS updates its counting cells "algorithmically", sec 4.5).
+"Learned" in the bead's title is read here as "produced by the circuit".
+
+Sources: Grossberg and Repin 2003 (SpaN), Appendix A (eqs A1 to A7), for the count and its map; Silver et al. 2011 (lisTELOS)
+eq 12's bottom-up term for the product of rank and item; Grossberg and Pearson 2008 for the claim that rank selectivity in
+prefrontal cortex comes from the parietal number map. Item `i` is the cell index modulo the item count. The print gives forms and
+no values for SpaN's symbols, so every value is engineered (`RankParams`).
+
+| Eq | Source | Form | Class | Status |
+|----|--------|------|-------|--------|
+| A1 | SpaN A.1 | dx_i/dt = -A x_i + g I_i (+ alpha) | `ListParseRankCircuit`, `Layer6` at e = 0 | form printed; alpha = 0, A = 20 and g = 10 engineered |
+| A2 | SpaN A.1 | dz_i/dt = B (1 - z_i) - C [x_i]+ z_i | kit `Habituated` gate on x | form printed; B = 1, C = 100 engineered; z(0) = 1 as printed at alpha = 0 |
+| A3 | SpaN A.1 | y = sum over time of [x z - Y]+, Y = x(0) z(0) | `Total` of `Product`, `Layer6` integrator | form printed, read in continuous time and summed over the item cells; Y = 0 at alpha = 0 |
+| A4 | SpaN A.2 | s_r = ([y - T_r]+)^n / (beta^n + ([y - T_r]+)^n) | `RankMap` | form printed, T_r linear in r as printed; beta constant (printed hyperbolic), n = 4, T_r = (r - .1) count step engineered |
+| A5 | SpaN A.2 | S_r = s_r / sum_k s_k | none | omitted |
+| A6 | SpaN A.2 | dp_r/dt = -D p_r + (1 - p_r) sum_k F_rk S_k - (p_r + E) sum_k G_rk S_k | `RankMap`, `Kernels.shuntRate` | form printed; on-center only its own sigmoid, off-surround only the next node's (engineered); D = .05, F = 1, G = 100, E = 0 |
+| A7 | SpaN A.2 | Gaussian F_ik, G_ik | none | replaced by the one-cell kernels of A6 |
+| 12 (term) | lisTELOS 4.6 | 2 mu W_i P_r f5(P_i) into M_ir | `ListParseRankCircuit.drive` | product printed; P_r is the analog map cell p_r (print: binary, algorithmic, no equation), P_i the item transient [x_i z_i - Y]+ (print: 7a cell, eqs 5 to 8); mu = W = 1; gain 7.4 engineered |
+
+The working memory itself is not lisTELOS's eq 12 (M_ir and its interneurons, eqs 12, 16, 17): it is LIST PARSE's eqs 2 and 3
+with one cell per (item, rank), `ListParseKitCircuit` unchanged, because P1 to P3 are measured on that circuit and the
+Grossberg and Pearson account puts rank cells into it. The 7a transient cells (lisTELOS eqs 5 to 8) are not used; the SpaN
+detector stands in for them, one printed mechanism for both the count and the item's pulse. At reset the map is at its rest
+state for a count of zero, so the rank-1 cell is active before the first item. The count step (.01535), the gain and the
+thresholds depend on the Euler step (1/500); they were measured at it.
+
+A step of the front end is checked against `RankEquations`, an independent double transcription (`ListParseRankCircuitTest`):
+gap under 2e-6 over 40 random states at batch 3 for four parameter settings, eight mutated transcriptions each differ by more
+than 2e-5, hand-computed equilibria for x, z, y and the map, one count step per onset, the (item, rank) cell mass of lists with
+and without a repeat, and zero bytes allocated by 4000 steps and drives.
+
 ## Departures from print
 
 Each is a parameter of `MotorParams` or a stated choice of the harness. `MotorParams.printed()` is the printed circuit,
@@ -121,7 +183,7 @@ Each is a parameter of `MotorParams` or a stated choice of the harness. `MotorPa
 | E_i, the attentional boost of eq 9 | present in the paper's form | omitted | The paper uses it only in the monkey copying task (A.6); nothing tested here needs it. It is not implemented, so its effect is unmeasured |
 | Interface noise, A.2 | zero-mean Gaussian, SD .015, added to Y once, in a surrogate read-out | the same Gaussian drawn once per trial and item and held as a fixed offset on each Y_i from t = 0 for the whole run | The printed gate closes about .02 units after the cue (f4's half point), so a read-out at one instant leaves no window to read; a fixed offset is the reading that lets noise reach the plan field. The paper's own protocol is not recoverable from the indexed text |
 | Interface noise, SD or variance | ".015" | SD .015 | The text does not say whether .015 is an SD or a variance. If it is a variance the SD is .1225 and P1 fails (below), so the reading decides the result |
-| Item-order-rank input (P4 only) | one cell per item | one cell per (item, presentation rank); performed item is the cell mod ten | A repeated item has one cell in the printed storage, so its two presentations merge; a stretch measure of the bead |
+| Item-order-rank input (P4 only) | one cell per item | one cell per (item, presentation rank); performed item is the cell mod ten | A repeated item has one cell in the printed storage, so its two presentations merge; a stretch measure of the bead. The hand-supplied form is the control arm; `ListParseRankCircuit` (lamina-gq5) produces the rank from a count of onsets and replaces it |
 
 The gate exponent, trace gain (20) and floor (.4) were set from the exploratory runs of 16 to 200 lists, not fitted to a
 figure. Lambda 1 was chosen from the legacy Figure 15 check and the first study's lambda .1 result; the held-out run fixed it
@@ -274,12 +336,61 @@ Lists of four and five with one repeated item, nonadjacent (A B A C and its shuf
 P4 is not met by the circuit as printed. A repeated item is one cell, its two presentations add, and it is performed once. The
 rank-coded input is an engineered representation supplied by hand: one cell per item at each rank, the performed item read from
 the cell. With it a repeated item performs like distinct items (the accuracies with noise are those of lists of the same
-length: .985 and .896), which says only that the performance circuit is indifferent to what the cells mean. A learned
-item-order-rank representation (Silver et al. 2011) is not built here.
+length: .985 and .896), which says only that the performance circuit is indifferent to what the cells mean.
+
+#### With the item-order-rank front end (lamina-gq5)
+
+Rules declared above, held-out seed 20261212, `working()`, one nonadjacent repeat, sequential stopping at a Wilson half-width of
+.02 (`records/p4-seq-learned-working-cap2016.txt`; the plain and rank arms are scored on the same first n lists as the learned
+arm):
+
+| cell | n | learned (plain input, rank from the circuit) | hand rank code | plain input, no front end | distinct items, same L (first table) |
+|---|---|---|---|---|---|
+| L = 4, noise 0 | 96 | 1.000 [.962, 1.000] | 1.000 [.962, 1.000] | 0.000 [.000, .038] | 1.000 [.998, 1.000] |
+| L = 5, noise 0 | 96 | 1.000 [.962, 1.000] | 1.000 [.962, 1.000] | 0.000 [.000, .038] | 1.000 [.998, 1.000] |
+| L = 4, noise .015 | 192 | .990 [.963, .997] | .995 [.971, .999] | 0.000 [.000, .020] | .985 [.979, .989] |
+| L = 5, noise .015 | 1056 | .883 [.862, .901] | .900 [.880, .916] | 0.000 [.000, .004] | .896 [.882, .909] |
+
+No perseverated, intruded, did-not-stop or over-length trial in any cell. Every learned cell meets the declared rule: the noise 0
+cells are at 1.000 against a bar of .95, the noise cells' intervals overlap the same-length distinct-item intervals. The L = 5
+noise cell stopped at 1056 lists after 11 blocks; its half-width passed .02 at block 11 (.0194). The point estimate sits .013 under
+the distinct-item rate and the hand code's .900 sits .004 above it; the intervals do not separate any two of the three.
+
+P1 to P3 through the front end (12 cells, 2000 lists each, `records/study-learned-working-n2000.txt`), against the plain path of
+the first table:
+
+| | noise 0 | noise .015, learned | noise .015, plain path |
+|---|---|---|---|
+| L = 2 | 1.000 [.998, 1.000] | 1.000 [.998, 1.000] | 1.000 |
+| L = 3 | 1.000 [.998, 1.000] | .999 [.996, 1.000] | .999 [.996, .999] |
+| L = 4 | 1.000 [.998, 1.000] | .985 [.978, .989] | .985 [.979, .989] |
+| L = 5 | 1.000 [.998, 1.000] | .891 [.877, .904] | .896 [.882, .909] |
+| L = 6 | 1.000 [.998, 1.000] | .650 [.628, .670] | .711 [.690, .730] |
+| L = 7 | 1.000 [.998, 1.000] | .380 [.359, .401] | .403 [.381, .424] |
+
+P1 holds through the front end (every L <= 4 cell above .95, lower bound .978), and P3 holds (0 perseverated, 0 intrusions, 0
+over-length in 12 cells; 6 of 2000 lists at L = 7 with noise did not stop, against 5 on the plain path). The front end costs
+accuracy under noise at L = 6: .650 against .711, with intervals that do not overlap, and at L = 7 the difference is inside the
+intervals. The errors keep their shape (displaced share 1.000; within two places 1.000 at L = 5 to 7). The cause is not examined here. Below L = 5 the front end gives the plain path's accuracies within their intervals.
+
+Controls (seed 5, 32 lists, L = 4, noise 0; not held-out; not recorded in `records/`): engineered 1.000; no transmitter depletion
+(C = 0) exact 0.000, wrong order; no off-surround in the map (G = 0) exact 0.000, every list perseverated; drive gain halved or
+doubled still 1.000. The gain is not at a knife edge. The same removals fail the repeat scorer in `ListParsePerformanceCircuitTest`.
 
 ## Open items
 
-- P4 is not met. The next step is a learned item-order-rank storage, not another tuning of the motor side.
+- P4 holds through the learned item-order-rank front end of lamina-gq5 and is still not met by the printed storage. Open under it:
+  - "Learned" is read as "generated by the circuit". Nothing adapts: the print has no learning rule for the counting cells either
+    (Grossberg and Repin's number map is fixed; lisTELOS updates its counting cells algorithmically). An adaptive map from count
+    to rank cell is not built.
+  - The working memory is LIST PARSE's eqs 2 and 3 with one cell per (item, rank), not lisTELOS's eq 12 with its interneurons,
+    eqs 16 and 17, and not their 7a onset cells (eqs 5 to 8). Whether those would change P1 to P4 is not tested.
+  - Every value in `RankParams` is engineered, set from a double prototype of one noise-free list of five and a 64-list look at
+    the held-out seed's P4 conditions before the rules were written (disclosed in the declaration; nothing was changed after it).
+    Seed 5 control arms were looked at after that look and changed nothing. A fresh seed would be the clean check.
+  - Eight ranks per item (`LEARNED_RANKS`); the front end is checked up to L = 7 with noise only.
+  - The map and count depend on the Euler step 1/500; the step-size check (1/1000) was not repeated through the front end.
+  - The learned arm is lower than the plain path at L = 6 with noise (.650 against .711); cause untested.
 - A recency mechanism in storage, if the paper's bow is to be reproduced for the right reason, is not built; the present circuit
   is primacy-only and its bow is a neighbour-swap end effect.
 - `working()` misses Figure 15 interval 1 by .08 units over the tolerance.
@@ -291,7 +402,7 @@ item-order-rank representation (Silver et al. 2011) is not built here.
   of d870be9, so their revision line does not identify the code that made them. In `study-printed.txt` of the first study, `NaN`
   in the displacement shares means there were no displacements to take a share of.
 - `ListParsePerformanceHarnessTest` is the guard that each measure can fail; the studies are run through `run-performance.sh`
-  (`confirm`, then `rest`, one at a time).
+  (`confirm`, then `rest`, one at a time; `gq5` for the learned front end's P4 and P1 to P3 runs).
 
 ## The first study (seed 20261209), for the record
 
