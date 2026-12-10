@@ -157,6 +157,74 @@ class IdentityTagsTest {
         assertThrows(IllegalArgumentException.class, () -> new IdentityTags(0));
     }
 
+    // ------------------------------------------------------------------------------------------------ eligibility
+
+    @Test
+    void keyForbidsTheChunksOutsideTheListsFamily() {
+        var t = new IdentityTags(4, new int[] {0, 1, 0, 1});
+        t.present(IdentityTags.NONE);
+        for (int j = 0; j < 4; j++) {
+            assertEquals(false, t.forbidden(j), "teacher off: nothing forbidden");
+        }
+        t.present(2); // list 2 is in family 0
+        assertEquals(false, t.forbidden(0));
+        assertEquals(true, t.forbidden(1));
+        assertEquals(false, t.forbidden(2));
+        assertEquals(true, t.forbidden(3));
+        t.present(3);
+        assertEquals(true, t.forbidden(0));
+        assertEquals(false, t.forbidden(3));
+        var none = new IdentityTags(4);
+        none.present(2);
+        for (int j = 0; j < 4; j++) {
+            assertEquals(false, none.forbidden(j), "no key: nothing forbidden");
+        }
+        assertThrows(IllegalArgumentException.class, () -> new IdentityTags(4, new int[] {0, 1}));
+        assertThrows(IllegalArgumentException.class, () -> new SearchLearner(START, Precision.COMPENSATED, DTD, 1f, Kg14Selection.PRINTED,
+                                                                              MatchParams.kg14(.5f), 40, null, false, new int[START.chunkCount()]));
+    }
+
+    /**
+     * With the item-set key a trial's winner is a chunk of the list's own item set whatever the random start would have chosen, the forbidden
+     * chunks are not counted as resets, and with a key that puts every chunk in one family the trial is the unkeyed one, bit for bit.
+     */
+    @Test
+    void winnerIsInTheListsFamilyAndOneFamilyIsTheUnkeyedTrial() {
+        int n = START.chunkCount();
+        int[] key = new int[n];
+        java.util.Map<String, Integer> ids = new java.util.HashMap<>();
+        for (int j = 0; j < n; j++) {
+            key[j] = ids.computeIfAbsent(Arrays.toString(START.sets()[j]), k -> ids.size());
+        }
+        var keyed = new SearchLearner(START, Precision.COMPENSATED, DTD, 1f, Kg14Selection.PRINTED, MatchParams.kg14(1f, MatchKind.IDENTITY), 60, null, true, key);
+        var free = learner();
+        int outside = 0, won = 0;
+        for (int t = 1; t <= 24; t++) {
+            var f = free.present(t);
+            var k = keyed.present(t);
+            outside += f.winner() >= 0 && key[f.winner()] != key[t - 1] ? 1 : 0;
+            if (k.winner() >= 0) {
+                won++;
+                assertEquals(key[t - 1], key[k.winner()], "trial " + t + ": the winner is of the list's own item set");
+            }
+            for (int j = 0; j < n; j++) {
+                assertEquals(key[j] != key[t - 1], keyed.match().gate(j) >= 1f || keyed.tags().forbidden(j), "chunk " + j);
+            }
+            assertTrue(k.shut() <= n - 1);
+        }
+        assertTrue(outside > 0, "the unkeyed search let a chunk of another item set win some of these lists: " + outside);
+        assertTrue(won > 0, "the keyed search finds winners: " + won);
+
+        var one = new SearchLearner(START, Precision.COMPENSATED, DTD, 1f, Kg14Selection.PRINTED, MatchParams.kg14(1f, MatchKind.IDENTITY), 60, null, true, new int[n]);
+        var plain = learner();
+        for (int t = 1; t <= 6; t++) {
+            var a = plain.present(t);
+            var b = one.present(t);
+            assertEquals(a, b, "one family: trial " + t + " as the unkeyed trial");
+        }
+        assertTrue(Arrays.equals(plain.frozenDescription().w(), one.frozenDescription().w()));
+    }
+
     // ------------------------------------------------------------------------------------------------ the search
 
     static final Kg14Description START = CommitmentTest.randomStart(Kg14Description.seeded(4, 5, Kg14Params.CHOSEN));

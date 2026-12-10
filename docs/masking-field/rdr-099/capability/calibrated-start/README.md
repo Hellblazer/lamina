@@ -80,6 +80,10 @@ Learning does not make noise worse in either arm; it raises both. What it does n
 
 Reset plus fast commit (A = 1000), seed 5, one run: bar not met, recognized 114/205 = .556 [.488, .623], the same captors as without fast commit. See `reset-fast/`.
 
+## Diagnostic and eligibility
+
+The per-chunk captor diagnostic is in `diagnostic/`: the captors are the chunks that hold a shorter list than their own size. Restricting a list to chunks of its own item set (`eligibility/`) gives 205/205 and the bar MET on seeds 5, 6 and 7.
+
 ## Not run
 
 - Option 4 (the overlap or shape search at its best setting). Both arms fail by a wide margin (reset's Wilson upper end .651 against a required lower end of .95), the earlier search rounds ended at 80/205 or lower from the uniform start, and the earlier rounds cost about 20 minutes per setting. Not justified by these counts.

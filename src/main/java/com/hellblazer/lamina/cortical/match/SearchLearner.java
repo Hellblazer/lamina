@@ -89,7 +89,19 @@ public final class SearchLearner {
      */
     public SearchLearner(Kg14Description d, Precision precision, double dt, float alpha, Kg14Selection selection, MatchParams params,
                          double maxTime, CommitParams commit, boolean teacher) {
+        this(d, precision, dt, alpha, selection, params, maxTime, commit, teacher, null);
+    }
+
+    /**
+     * @param key with a teacher, per chunk its family: chunk j may learn list l (the own list of chunk l) only if {@code key[j] == key[l]}
+     *            ({@link IdentityTags}); the other chunks start every trial shut. Null for no rule: then the trial is the one without it, bit for bit
+     */
+    public SearchLearner(Kg14Description d, Precision precision, double dt, float alpha, Kg14Selection selection, MatchParams params,
+                         double maxTime, CommitParams commit, boolean teacher, int[] key) {
         Objects.requireNonNull(precision, "precision");
+        if (key != null && !teacher) {
+            throw new IllegalArgumentException("an eligibility key needs a teacher");
+        }
         if (teacher != (params.kind() == MatchKind.IDENTITY)) {
             throw new IllegalArgumentException("teacher " + teacher + " with the " + params.kind() + " match");
         }
@@ -105,7 +117,7 @@ public final class SearchLearner {
         this.law = circuit.law();
         this.alpha = alpha;
         this.commit = commit == null ? null : new Commitment(d.chunkCount(), commit);
-        this.tags = teacher ? new IdentityTags(d.chunkCount()) : null;
+        this.tags = teacher ? new IdentityTags(d.chunkCount(), key) : null;
         this.match = new MatchReset(law.weights(), params, this.commit, tags);
         this.bu = commit == null ? null : new float[d.chunkCount()];
         this.items = d.items();
@@ -154,10 +166,10 @@ public final class SearchLearner {
         }
         circuit.reset();
         Arrays.fill(circuit.input(), 0f);
-        match.reset();
         if (tags != null) {
-            tags.present(chunk);
+            tags.present(chunk); // before the reset: it starts the chunks outside the list's family shut
         }
+        match.reset();
         float dtf = (float) dt;
         int stop = horizon, step = 0, winner = -1, cross = -1;
         boolean over = false;

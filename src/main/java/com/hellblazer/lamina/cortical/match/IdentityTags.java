@@ -27,6 +27,14 @@ import java.util.Arrays;
  *       {@code m = 1 - h(c_J*) mu_J*} ({@link MatchKind#IDENTITY}). With no teacher ({@code presented < 0}) every {@code mu} is 0.</li>
  * </ol>
  *
+ * <p><b>Eligibility</b> (optional, engineered, lamina-63u's eligibility round). With a {@code key} per chunk, list {@code l} (identity {@code l},
+ * the list of chunk {@code l}) may be learned only by chunks with {@code key[j] == key[l]}: the print gives each list chunk
+ * connections from its own items only and has the field select "between list chunks of the same length, but which receive different
+ * inputs, so long as the weights to the Masking Field are balanced" (T3 45b31381), so a chunk of another item set should not win; with
+ * the random start it does, and a four-item chunk that learned a three-item list captures the lists of its items. {@link #forbidden}
+ * names the chunks outside the presented list's family; {@link MatchReset#reset} starts them shut. With no key nothing is forbidden
+ * and the class is as before.
+ *
  * <p>No allocation after the constructor.
  */
 public final class IdentityTags {
@@ -36,14 +44,29 @@ public final class IdentityTags {
 
     private final int[] tag;
     private final float[] mu;
+    private final int[] key;
+    private final boolean[] forbidden;
     private int presented = NONE;
 
     public IdentityTags(int chunks) {
+        this(chunks, null);
+    }
+
+    /**
+     * @param key per chunk, its family (for the item-set rule, an id of its item set), or null for no eligibility rule; chunk j may learn
+     *            list l only if {@code key[j] == key[l]}
+     */
+    public IdentityTags(int chunks, int[] key) {
         if (chunks < 1) {
             throw new IllegalArgumentException("chunks " + chunks);
         }
+        if (key != null && key.length != chunks) {
+            throw new IllegalArgumentException("key " + key.length + " for " + chunks + " chunks");
+        }
         this.tag = new int[chunks];
         this.mu = new float[chunks];
+        this.key = key == null ? null : key.clone();
+        this.forbidden = new boolean[chunks];
         Arrays.fill(tag, NONE);
     }
 
@@ -52,6 +75,7 @@ public final class IdentityTags {
         presented = identity;
         for (int j = 0; j < tag.length; j++) {
             mu[j] = identity >= 0 && tag[j] >= 0 && tag[j] != identity ? 1f : 0f;
+            forbidden[j] = key != null && identity >= 0 && key[j] != key[identity];
         }
     }
 
@@ -66,6 +90,9 @@ public final class IdentityTags {
             tag[j] = presented;
         }
     }
+
+    /** True when an eligibility rule is set and chunk j is outside the presented list's family: it starts the trial shut. */
+    public boolean forbidden(int j) { return forbidden[j]; }
 
     /** Chunk j's mismatch input for the list presented, 1 when it is committed to another list. */
     public float mismatch(int j) { return mu[j]; }

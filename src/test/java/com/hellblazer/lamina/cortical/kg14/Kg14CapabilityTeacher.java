@@ -41,8 +41,20 @@ public final class Kg14CapabilityTeacher {
     private Kg14CapabilityTeacher() {}
 
     /** One configuration: a seed, the fast-commit gain A (0: the plain law) and the trial horizon in time units (engineered: a search that passes over chunks needs longer than the learner's trial). */
-    record Config(int seed, float fast, double maxTime) {
-        String name() { return String.format(Locale.ROOT, "seed%d-A%s-T%.0f", seed, fast, maxTime); }
+    record Config(int seed, float fast, double maxTime, boolean sameSet) {
+        Config(int seed, float fast, double maxTime) { this(seed, fast, maxTime, false); }
+
+        String name() { return String.format(Locale.ROOT, "seed%d-A%s-T%.0f%s", seed, fast, maxTime, sameSet ? "-set" : ""); }
+    }
+
+    /** An id per item set: chunk j may learn list l only if their item sets are equal (the eligibility rule of {@link IdentityTags}). */
+    static int[] setKey(Kg14Description d) {
+        java.util.Map<String, Integer> ids = new java.util.HashMap<>();
+        int[] key = new int[d.chunkCount()];
+        for (int j = 0; j < key.length; j++) {
+            key[j] = ids.computeIfAbsent(Arrays.toString(d.sets()[j]), k -> ids.size());
+        }
+        return key;
     }
 
     /** One pass's counts. */
@@ -58,13 +70,14 @@ public final class Kg14CapabilityTeacher {
         return -1;
     }
 
-    record Result(Config config, Run run, List<PassCounts> passes, IdentityTags tags, boolean[] tagMatchesAssignment, long millis) {}
+    record Result(Config config, Run run, List<PassCounts> passes, IdentityTags tags, boolean[] tagMatchesAssignment, long millis, Kg14Description frozen) {}
 
     static Result learn(Kg14Description start, long seed, Config cf, float alpha, int maxPasses, int every, int quiet, Score structured, Score r0) {
         long t0 = System.nanoTime();
         int chunks = start.chunkCount();
         CommitParams commit = cf.fast() > 0f ? new CommitParams(1f, 0f, cf.fast()) : null;
-        var learner = new SearchLearner(start, Precision.COMPENSATED, DT, alpha, SELECTION, MatchParams.kg14(1f, MatchKind.IDENTITY), cf.maxTime(), commit);
+        var learner = new SearchLearner(start, Precision.COMPENSATED, DT, alpha, SELECTION, MatchParams.kg14(1f, MatchKind.IDENTITY), cf.maxTime(), commit, true,
+                                        cf.sameSet() ? setKey(start) : null);
         IdentityTags tags = learner.tags();
         int[][] trials = new int[maxPasses][chunks];
         List<Row> rows = new ArrayList<>();
@@ -117,7 +130,7 @@ public final class Kg14CapabilityTeacher {
             match[j] = score.assigned()[j] >= 0 && tags.tag(score.assigned()[j]) == j;
         }
         Run run = new Run(alpha, done, settled, rows, used, prev, score, structured, r0);
-        return new Result(cf, run, passes, tags, match, (System.nanoTime() - t0) / 1_000_000);
+        return new Result(cf, run, passes, tags, match, (System.nanoTime() - t0) / 1_000_000, learner.frozenDescription());
     }
 
     static String resetsTable(Result r, int rowsShown) {

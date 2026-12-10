@@ -1,0 +1,12 @@
+seed 7 structured W(0), reference
+  recognized 205 of 205 = 1.0000 [0.9816, 1.0000]; injective 205, stable 205, distinct winners 205, no winner 0
+  order 1.0000 [0.9924, 1.0000] (500 of 500 sampled pairs)
+  noise 10% 1.0000 [0.9936, 1.0000] (600 of 600)
+  noise 20% 0.9733 [0.9571, 0.9835] (584 of 600)
+  noise 30% 0.8317 [0.7996, 0.8595] (499 of 600)
+seed 7 calibrated start (KG14 eq 8 noise), frozen, before any learning
+  recognized 42 of 205 = 0.2049 [0.1553, 0.2653]; injective 51, stable 155, distinct winners 102, no winner 0
+  order 0.8780 [0.8464, 0.9038] (439 of 500 sampled pairs)
+  noise 10% 0.9250 [0.9011, 0.9435] (555 of 600)
+  noise 20% 0.8667 [0.8371, 0.8915] (520 of 600)
+  noise 30% 0.7650 [0.7295, 0.7972] (459 of 600)

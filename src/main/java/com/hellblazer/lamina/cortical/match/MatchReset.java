@@ -162,6 +162,11 @@ public final class MatchReset {
         drive = 0f;
         Arrays.fill(gate, 0f);
         Arrays.fill(expect, 0f);
+        if (tags != null) { // the chunks outside the presented list's family start shut (eligibility; none without a key)
+            for (int j = 0; j < chunks; j++) {
+                gate[j] = tags.forbidden(j) ? 1f : 0f;
+            }
+        }
     }
 
     /**
@@ -315,11 +320,11 @@ public final class MatchReset {
     /** The top-down expectation of item i at the last step, {@code H V_i}. */
     public float expectation(int i) { return expect[i]; }
 
-    /** Chunks whose gate is above {@code level}. */
+    /** Chunks whose gate is above {@code level}, not counting the chunks an eligibility rule started shut. */
     public int shut(float level) {
         int n = 0;
         for (int j = 0; j < chunks; j++) {
-            if (gate[j] > level) {
+            if (gate[j] > level && !(tags != null && tags.forbidden(j))) {
                 n++;
             }
         }

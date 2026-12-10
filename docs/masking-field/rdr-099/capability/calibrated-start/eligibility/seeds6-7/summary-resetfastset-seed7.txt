@@ -1,0 +1,19 @@
+resetfastset-seed7: 205 chunks, 205 tagged, 205 lists, 205 lists with a tagged chunk, 0 with none
+
+tag size (rows) against chunk size (columns), tagged chunks:
+      chunk1chunk2chunk3chunk4
+tag 1      5     0     0     0
+tag 2      0    20     0     0
+tag 3      0     0    60     0
+tag 4      0     0     0   120
+
+size match: 205 of 205 tagged chunks; set match (tag's item set equals the chunk's): 205 of 205
+cosine to the tag's crossing template: set-matched chunks median 1.0000 min 1.0000 (L1 median 0.0005 max 0.0016); set-mismatched chunks median NaN min NaN (L1 median NaN)
+lists with a tagged chunk: that chunk wins the list unaided for 205 of 205
+
+captors (chunks that win more than one list): 0, holding 0 lists
+chunk	size	set	tag	tag size	tag set	lists won	sizes of the lists won	tag set against the lists won: equal/tag inside list/list inside tag/overlap/disjoint
+captors whose tag is a shorter list than the chunk: 0 of 0; tag shorter than 4 items: 0 of 0
+
+lists with no tagged chunk (0): []; of them no winner at all 0, won by a captor 0
+lists with a tagged chunk not won by it, by list size: 1-item 0/5  2-item 0/20  3-item 0/60  4-item 0/120  

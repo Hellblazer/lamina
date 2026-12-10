@@ -26,7 +26,8 @@ import java.util.concurrent.Future;
  * <li>plain: the printed instar learner ({@link Kg14CapabilityLearned#learn}) to a plateau, no search;
  * <li>reset: the same with the supervised identity reset ({@code MatchKind.IDENTITY}, {@link Kg14CapabilityTeacher#learn}), horizon 300,
  * no fast commit; scored with no teacher and no search;
- * <li>resetfast: reset with the fast-commit law, A = 1000.
+ * <li>resetfast: reset with the fast-commit law, A = 1000;
+ * <li>resetfastset, resetset: the same with the eligibility rule: a list may be learned only by a chunk of its own item set.
  * </ol>
  * Bar after learning: recognized at least 99 percent with a Wilson lower bound at least 95 percent; order at least 99 percent; noise
  * 20 and 30 percent within 3 and 5 points of the structured field's ({@link Kg14CapabilityLearned#bar}); and learning must not
@@ -55,7 +56,7 @@ public final class Kg14CapabilityCalibrated {
         return new Verdict(Kg14CapabilityLearned.bar(learned, structured), keeps(learned.noise()[1], start.noise()[1]), keeps(learned.noise()[2], start.noise()[2]));
     }
 
-    record Arm(String name, int seed, Run run, Score score, long millis, String extra) {}
+    record Arm(String name, int seed, Run run, Score score, long millis, String extra, Kg14Description frozen, int[] tag) {}
 
     static String ci(Interval i) { return String.format(Locale.ROOT, "%.3f [%.3f, %.3f]", i.p(), i.lo(), i.hi()); }
 
@@ -121,7 +122,7 @@ public final class Kg14CapabilityCalibrated {
                 for (String arm : arms) {
                     futures.add(pool.submit(() -> {
                         Arm a = arm.equals("plain") ? plain(start[k], seeds[k], alpha, maxPasses, every, quiet, structured[k], r0[k])
-                                                    : reset(arm, arm.equals("resetfast") ? FAST_COMMIT : 0f, start[k], seeds[k], alpha, maxPasses, every, quiet, structured[k], r0[k]);
+                                                    : reset(arm, arm.startsWith("resetfast") ? FAST_COMMIT : 0f, arm.endsWith("set"), start[k], seeds[k], alpha, maxPasses, every, quiet, structured[k], r0[k]);
                         write(out, a, structured[k], r0[k], start[k], quiet, maxPasses);
                         return a;
                     }));
@@ -156,14 +157,18 @@ public final class Kg14CapabilityCalibrated {
     static Arm plain(Kg14Description start, int seed, float alpha, int maxPasses, int every, int quiet, Score structured, Score r0) {
         long t0 = System.nanoTime();
         Run run = Kg14CapabilityLearned.learn(start, seed, alpha, maxPasses, every, quiet, true, structured, r0);
-        return new Arm("plain", seed, run, run.score(), (System.nanoTime() - t0) / 1_000_000, "");
+        return new Arm("plain", seed, run, run.score(), (System.nanoTime() - t0) / 1_000_000, "", null, null);
     }
 
-    static Arm reset(String name, float fast, Kg14Description start, int seed, float alpha, int maxPasses, int every, int quiet, Score structured, Score r0) {
-        var cf = new Kg14CapabilityTeacher.Config(seed, fast, HORIZON);
+    static Arm reset(String name, float fast, boolean sameSet, Kg14Description start, int seed, float alpha, int maxPasses, int every, int quiet, Score structured, Score r0) {
+        var cf = new Kg14CapabilityTeacher.Config(seed, fast, HORIZON, sameSet);
         var r = Kg14CapabilityTeacher.learn(start, seed, cf, alpha, maxPasses, every, quiet, structured, r0);
         String extra = Kg14CapabilityTeacher.resetsTable(r, Integer.MAX_VALUE) + String.format(Locale.ROOT, "committed chunks at the end: %d of %d%n", r.tags().committed(), r.run().assigned().length);
-        return new Arm(name, seed, r.run(), r.run().score(), r.millis(), extra);
+        int[] tag = new int[start.chunkCount()];
+        for (int j = 0; j < tag.length; j++) {
+            tag[j] = r.tags().tag(j);
+        }
+        return new Arm(name, seed, r.run(), r.run().score(), r.millis(), extra, r.frozen(), tag);
     }
 
     /** Captors at readout: chunks assigned more than one list, by chunk size, and the lists they hold. */
@@ -199,6 +204,13 @@ public final class Kg14CapabilityCalibrated {
          .append(Kg14CapabilityLearned.describe("learned (" + a.name() + "), frozen float(hi - lo), read with no teacher and no search", a.score()));
         b.append("trajectory\n").append(Kg14CapabilityLearned.trajectory(run)).append(Kg14CapabilityLearned.creditReport(run)).append(a.extra());
         b.append(captors(a.score().assigned(), field));
+        if (a.tag() != null) { // the per-chunk diagnostic of the end state (Kg14CapabilityDiagnostic)
+            try {
+                b.append("\n").append(Kg14CapabilityDiagnostic.analyze(Kg14CapabilityLearned.structured(a.seed()), a.frozen(), a.tag(), out, a.name() + "-seed" + a.seed()));
+            } catch (IOException e) {
+                throw new UncheckedIOException(e);
+            }
+        }
         b.append(verdictLines(a.name(), a.score(), r0, structured));
         try {
             Files.writeString(out.resolve(a.name() + "-seed" + a.seed() + ".txt"), b.toString());
