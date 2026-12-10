@@ -13,7 +13,7 @@ L3 [full] BHLAW: lightest patch of the 10-patch Mondrian reads 0.8537 [0.8309, 0
    insulation: no frame minus white frame 0.1765 [0.1578, 0.1952] (n=12); black frame relative change 0.0952 [0.0893, 0.1011] (n=12)
    area effect (mean over L2/L1 = 0.1, 0.3): f = 0.1 0.3 0.5 0.7 0.9; lower field in white: 0.263 0.424 0.478 0.570 0.796 ; highest field in white: 0.996 0.999 1.001 1.138 1.603 
    psi' within the printed ODE's reachable range [0.13, 0.65] (A20) in 100% of 10-patch displays; mean psi' 0.277
-   L3 BHLAW HOLDS; articulation FAILS; configuration FAILS; insulation FAILS; area FAILS
+   L3 BHLAW HOLDS; articulation rise HOLDS, top patch within 20% of white FAILS; configuration FAILS; insulation by white HOLDS, black frame <10% FAILS; area rise HOLDS, area end (>=0.9 at f=0.9, highest above white, within 10% at f=0.1) FAILS
 L4 [full] patch on dark minus patch on light, in white: 0.4581 [0.4157, 0.5005] (n=12); control (equal surrounds): 0.0000 [-0.0000, 0.0000] (n=12)
    L4 HOLDS (lower 95% bound > 0.005; control within 0.002)
 -- ablations
@@ -26,16 +26,16 @@ L3 [noAnchoring] BHLAW: lightest patch of the 10-patch Mondrian reads 0.3233 [0.
    articulation: darkest patch, 2 minus 5 patches 0.0043 [-0.0037, 0.0122] (n=12); 5 minus 10 patches 0.0057 [-0.0020, 0.0134] (n=12); lightest patch over all 0.224..0.361 of white
    configuration: staircase minus Mondrian, darkest patch -0.0061 [-0.0114, -0.0008] (n=12)
    insulation: no frame minus white frame 0.0781 [0.0748, 0.0813] (n=12); black frame relative change 0.1144 [0.1099, 0.1188] (n=12)
-   area effect (mean over L2/L1 = 0.1, 0.3): f = 0.1 0.3 0.5 0.7 0.9; lower field in white: 0.000 0.000 0.000 0.000 0.000 ; highest field in white: 0.000 0.000 0.000 0.000 0.000 
+   area effect: not run for this model
    psi' within the printed ODE's reachable range [0.13, 0.65] (A20) in 100% of 10-patch displays; mean psi' 0.277
-   L3 BHLAW FAILS; articulation FAILS; configuration FAILS; insulation FAILS; area FAILS
+   L3 BHLAW FAILS; articulation rise FAILS, top patch within 20% of white FAILS; configuration FAILS; insulation by white HOLDS, black frame <10% FAILS; area rise FAILS, area end (>=0.9 at f=0.9, highest above white, within 10% at f=0.1) FAILS
 L3 [luminanceOnly] BHLAW: lightest patch of the 10-patch Mondrian reads 0.9157 [0.8877, 0.9437] (n=12) of white (n=12)
    articulation: darkest patch, 2 minus 5 patches 0.0696 [0.0380, 0.1012] (n=12); 5 minus 10 patches 0.0532 [0.0200, 0.0864] (n=12); lightest patch over all 0.827..0.997 of white
    configuration: staircase minus Mondrian, darkest patch -0.0608 [-0.0744, -0.0472] (n=12)
    insulation: no frame minus white frame 0.1568 [0.1388, 0.1747] (n=12); black frame relative change 0.0878 [0.0817, 0.0940] (n=12)
-   area effect (mean over L2/L1 = 0.1, 0.3): f = 0.1 0.3 0.5 0.7 0.9; lower field in white: 0.000 0.000 0.000 0.000 0.000 ; highest field in white: 0.000 0.000 0.000 0.000 0.000 
+   area effect: not run for this model
    psi' within the printed ODE's reachable range [0.13, 0.65] (A20) in 100% of 10-patch displays; mean psi' 0.183
-   L3 BHLAW HOLDS; articulation HOLDS; configuration FAILS; insulation HOLDS; area FAILS
+   L3 BHLAW HOLDS; articulation rise HOLDS, top patch within 20% of white HOLDS; configuration FAILS; insulation by white HOLDS, black frame <10% HOLDS; area rise FAILS, area end (>=0.9 at f=0.9, highest above white, within 10% at f=0.1) FAILS
 L4 [flat] patch on dark minus patch on light, in white: 0.0000 [0.0000, 0.0000] (n=12); control (equal surrounds): 0.0000 [0.0000, 0.0000] (n=12)
    L4 FAILS (lower 95% bound > 0.005; control within 0.002)
-== done in 1913 s
+== done in 1755 s
