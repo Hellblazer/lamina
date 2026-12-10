@@ -1,0 +1,34 @@
+filling-in capability, lamina-y7q: 24 square displays, 12 articulation seeds, mu 1000.0 nu 10000.0
+Wilson intervals treat patches and displays of one kind as independent; they are narrower than the sampling warrants.
+
+F1/F2: 24 square displays, 96 x 96, seeds 5000..5023
+  contrast kept C, gap 0: mean 0.9723 [0.9526, 0.9919], min 0.7868, max 0.9942
+  contrast kept C, gap 1: mean 0.7820 [0.7480, 0.8160], min 0.6254, max 0.8704
+  contrast kept C, gap 3: mean 0.7082 [0.6676, 0.7489], min 0.5264, max 0.8171
+  contrast kept C, gap 6: mean 0.6517 [0.6067, 0.6966], min 0.4545, max 0.7740
+  contrast kept with no gate (nu = 0): mean 0.1038 [0.0966, 0.1109]
+  wall closure: the weakest crossing link has boundary sum above 1 on 16 of 24 displays
+  C falls with the gap (g = 0 to 1 to 3 to 6) on 24 of 24 displays
+  F1 (C >= 0.95 at g = 0): 20/24, Wilson 95% [0.641, 0.933] -> fails
+  F2 (C <= 0.9 at g = 3): 24/24, Wilson 95% [0.862, 1.000] -> holds
+  ablation, no gate, F1: 0/24, Wilson 95% [0.000, 0.138] -> fails, as declared
+
+F3: 17 displays, 200 x 200, 138 patches
+  |filled - port 1| in white: mean 0.0531 [0.0474, 0.0589], max 0.1379
+    articulation10  120 patches: mean 0.0550, max 0.1379
+    fig7              2 patches: mean 0.0632, max 0.0647
+    simultaneous      6 patches: mean 0.0599, max 0.1153
+    staircase10      10 patches: mean 0.0253, max 0.0568
+  F3a (|difference| <= 0.1 of white): 122/138, Wilson 95% [0.820, 0.927] -> holds
+  F3b (order of pairs separated by more than 0.05 kept): 16/17, Wilson 95% [0.730, 0.990] -> holds
+  ablation, no gate: F3a 31/138, Wilson 95% [0.163, 0.301], F3b 1/17, Wilson 95% [0.010, 0.270]
+  display 0 (articulation10) port 1 [0.527 0.880 0.538 0.774 0.420 0.343 0.143 0.410 0.185 0.556] filled [0.590 0.980 0.591 0.863 0.483 0.322 0.169 0.431 0.198 0.604]
+  display 1 (articulation10) port 1 [0.331 0.206 0.829 0.453 0.162 0.354 0.416 0.675 0.445 0.739] filled [0.341 0.288 0.967 0.510 0.119 0.423 0.435 0.765 0.499 0.860]
+  display 4 (articulation10) port 1 [0.386 0.540 0.281 0.776 0.439 0.531 0.877 0.169 0.252 0.679] filled [0.484 0.529 0.278 0.870 0.478 0.598 0.982 0.193 0.219 0.768]
+  display 6 (articulation10) port 1 [0.221 0.289 0.842 0.316 0.733 0.479 0.862 0.513 0.209 0.606] filled [0.202 0.244 0.973 0.324 0.850 0.553 0.987 0.575 0.241 0.696]
+  display 8 (articulation10) port 1 [0.417 0.874 0.697 0.449 0.286 0.595 0.167 0.604 0.196 0.754] filled [0.454 0.982 0.777 0.498 0.313 0.682 0.135 0.675 0.193 0.854]
+  display 9 (articulation10) port 1 [0.873 0.538 0.765 0.189 0.299 0.407 0.542 0.220 0.696 0.398] filled [0.981 0.596 0.862 0.213 0.260 0.493 0.544 0.223 0.783 0.450]
+  display 10 (articulation10) port 1 [0.257 0.608 0.457 0.129 0.547 0.553 0.878 0.384 0.275 0.744] filled [0.269 0.641 0.486 0.152 0.609 0.618 0.980 0.376 0.331 0.841]
+  display 11 (articulation10) port 1 [0.745 0.168 0.706 0.299 0.846 0.521 0.195 0.263 0.523 0.649] filled [0.861 0.156 0.811 0.315 0.971 0.589 0.226 0.247 0.601 0.715]
+  display 14 (simultaneous) port 1 [0.891 0.358] filled [0.995 0.332]
+  display 16 (simultaneous) port 1 [0.876 0.430] filled [0.991 0.422]
