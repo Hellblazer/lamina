@@ -75,6 +75,77 @@ class Kg14CapabilityLearnedTest {
     }
 
     @Test
+    void calibratedFieldIsKg14Eq8WithPerChunkNoiseSummingToOne() {
+        var c = Kg14CapabilityLearned.calibratedField(STRUCTURED, 5);
+        int chunks = STRUCTURED.chunkCount();
+        float[] w = c.w();
+        double[] mean = new double[5];
+        int[] n = new int[5];
+        for (int j = 0; j < chunks; j++) {
+            int s = STRUCTURED.chunkSize(j);
+            double total = 0;
+            int onSet = 0;
+            for (int i = 0; i < STRUCTURED.items(); i++) {
+                onSet += w[i * chunks + j] != 0f ? 1 : 0;
+            }
+            assertEquals(s, onSet, "nonzero exactly on the chunk's set; chunk " + j);
+            for (int i : STRUCTURED.sets()[j]) {
+                double v = w[i * chunks + j];
+                total += v;
+                mean[s] += v;
+                n[s]++;
+                if (s > 1) {
+                    double p = Kg14Params.P * Math.sqrt((s + 1.0) / (s - 1.0));
+                    assertTrue(v >= (1.0 / s) * (1 - p) - 1e-6 && v <= (1.0 / s) * (1 - p) + p + 1e-6, "chunk " + j + " weight " + v + " outside the eq 8 range");
+                }
+            }
+            assertEquals(1.0, total, 1e-5, "sum r = 1 makes every chunk's weights sum to 1; chunk " + j);
+            if (s == 1) {
+                assertEquals(1f, w[STRUCTURED.sets()[j][0] * chunks + j]);
+            }
+        }
+        for (int s = 1; s <= 4; s++) {
+            assertEquals(1.0 / s, mean[s] / n[s], 1e-6 + (s == 1 ? 0 : 0.01), "mean weight is 1/s, " + s + " items");
+        }
+        // p_s: .3 for 2 items, .245 for 3, .2236 for 4 (the print's "p about .17 to .3")
+        assertEquals(0.3, Kg14Params.P * Math.sqrt(3), 1e-9);
+        assertEquals(0.2236, Kg14Params.P * Math.sqrt(5.0 / 3), 1e-4);
+        assertArrayEquals(w, Kg14CapabilityLearned.calibratedField(STRUCTURED, 5).w(), "seeded");
+        assertFalse(Arrays.equals(w, Kg14CapabilityLearned.calibratedField(STRUCTURED, 6).w()), "another seed differs");
+        assertFalse(Arrays.equals(w, Kg14CapabilityLearned.randomField(STRUCTURED, 5).w()), "not the uniform start");
+        assertArrayEquals(STRUCTURED.orders()[9], c.orders()[9], "the list inventory is the structured field's");
+        // two chunks of one item set draw different r (per chunk, not per size)
+        int a = -1, b = -1;
+        for (int j = 0; j < chunks && b < 0; j++) {
+            if (STRUCTURED.chunkSize(j) == 3) {
+                if (a < 0) {
+                    a = j;
+                } else if (Arrays.equals(STRUCTURED.sets()[a], STRUCTURED.sets()[j])) {
+                    b = j;
+                }
+            }
+        }
+        float[] va = new float[3], vb = new float[3];
+        for (int q = 0; q < 3; q++) {
+            va[q] = w[STRUCTURED.sets()[a][q] * chunks + a];
+            vb[q] = w[STRUCTURED.sets()[b][q] * chunks + b];
+        }
+        assertFalse(Arrays.equals(va, vb), "the orders of one set are not permutations of one vector");
+    }
+
+    @Test
+    void calibratedFieldScoresAndLearns() {
+        var c = Kg14CapabilityLearned.calibratedField(STRUCTURED, 5);
+        var s = Kg14CapabilityLearned.score(c, 5, Kg14Capability.DT);
+        assertEquals(64, s.lists());
+        for (int a : s.assigned()) {
+            assertTrue(a >= -1 && a < 64);
+        }
+        var run = Kg14CapabilityLearned.learn(c, 5, 0.1f, 2, 1, Integer.MAX_VALUE, false, null, null);
+        assertEquals(2, run.passes());
+    }
+
+    @Test
     void assignmentArithmetic() {
         int[] a = {3, 3, 1, 2, -1};
         assertEquals(2, Kg14CapabilityLearned.unique(a), "lists 2 and 3 have a winner no other list has");

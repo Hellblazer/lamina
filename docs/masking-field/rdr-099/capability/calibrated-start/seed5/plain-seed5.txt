@@ -1,0 +1,54 @@
+seed 5, calibrated start, plain learning, alpha 1.0 (1.00e+03 x the printed rate: a departure from RDR-100), 22 passes of at most 100, assignment unchanged at 3 consecutive checkpoints (308 s)
+structured W(0), reference
+  recognized 205 of 205 = 1.0000 [0.9816, 1.0000]; injective 205, stable 205, distinct winners 205, no winner 0
+  order 1.0000 [0.9924, 1.0000] (500 of 500 sampled pairs)
+  noise 10% 1.0000 [0.9936, 1.0000] (600 of 600)
+  noise 20% 0.9717 [0.9551, 0.9822] (583 of 600)
+  noise 30% 0.8300 [0.7979, 0.8579] (498 of 600)
+calibrated start, before learning
+  recognized 39 of 205 = 0.1902 [0.1424, 0.2495]; injective 45, stable 155, distinct winners 99, no winner 0
+  order 0.8500 [0.8160, 0.8786] (425 of 500 sampled pairs)
+  noise 10% 0.9233 [0.8992, 0.9420] (554 of 600)
+  noise 20% 0.8350 [0.8032, 0.8626] (501 of 600)
+  noise 30% 0.7633 [0.7277, 0.7956] (458 of 600)
+learned (plain), frozen float(hi - lo), read with no teacher and no search
+  recognized 48 of 205 = 0.2341 [0.1814, 0.2967]; injective 49, stable 181, distinct winners 117, no winner 0
+  order 0.9220 [0.8951, 0.9424] (461 of 500 sampled pairs)
+  noise 10% 0.9767 [0.9612, 0.9861] (586 of 600)
+  noise 20% 0.9117 [0.8863, 0.9318] (547 of 600)
+  noise 30% 0.8000 [0.7661, 0.8301] (480 of 600)
+trajectory
+passes	unique	distinct	no winner	churn	credit(this pass vs this assignment)	no-winner trials
+0	45	99	0	0	-	0
+1	49	105	0	12	0.961	0
+2	50	109	0	10	0.966	0
+3	52	110	0	1	0.995	0
+4	52	112	0	5	0.995	0
+5	52	113	0	3	0.990	0
+6	47	113	0	6	0.980	0
+7	45	113	0	2	0.995	0
+8	45	113	0	0	1.000	0
+9	45	113	0	0	1.000	0
+10	47	114	0	1	0.995	0
+11	47	114	0	0	1.000	0
+12	49	115	0	1	0.995	0
+13	49	115	0	0	1.000	0
+14	48	115	0	1	0.995	0
+15	48	115	0	0	1.000	0
+16	47	115	0	1	1.000	0
+17	46	115	0	1	1.000	0
+18	48	116	0	1	0.995	0
+19	49	117	0	1	1.000	0
+20	49	117	0	0	1.000	0
+21	49	117	0	0	1.000	0
+22	49	117	0	0	1.000	0
+credit: 0.9539 of all 4510 learning trials were won by the chunk finally assigned to the list (final assignment: 205 lists, 117 distinct chunks, 68 chunks hold more than one list, at most 4 on one chunk); last pass: 68 chunks won more than one list, no winner on 0 trials
+credit by pass (pass:fraction): 1:0.795 10:0.966 20:1.000 22:1.000 
+plain:
+  recognized >= .99 with Wilson lower >= .95: 0.2341, lower 0.1814 -> FAIL
+  order >= .99: 0.9220 -> FAIL
+  noise 20 within 3 points of structured (0.9717 - .03 = 0.9417): 0.9117 -> FAIL
+  noise 30 within 5 points of structured (0.8300 - .05 = 0.7800): 0.8000 -> pass
+  noise 20 not below start (0.8350) by more than its half-width 0.0297: 0.9117 -> pass
+  noise 30 not below start (0.7633) by more than its half-width 0.0339: 0.8000 -> pass
+  bar NOT MET

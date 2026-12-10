@@ -1,0 +1,198 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+package com.hellblazer.lamina.cortical.kg14;
+
+import com.hellblazer.lamina.cortical.kg14.Kg14CapabilityLearned.Run;
+import com.hellblazer.lamina.cortical.kg14.Kg14CapabilityLearned.Score;
+import com.hellblazer.lamina.cortical.kg14.Kg14CapabilityStates.Interval;
+
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Locale;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+
+/**
+ * lamina-63u, the learning test from KG14's printed noisy start ({@link Kg14CapabilityLearned#calibratedField}) instead of
+ * U[0, 2 m_j]. Declared before any run (owner, 2026-12-10): learning is scored by what it adds over the starting field.
+ * <ol>
+ * <li>start: the calibrated field's own score, frozen weights, the learned-assignment scoring of {@link Kg14CapabilityLearned#score};
+ * <li>plain: the printed instar learner ({@link Kg14CapabilityLearned#learn}) to a plateau, no search;
+ * <li>reset: the same with the supervised identity reset ({@code MatchKind.IDENTITY}, {@link Kg14CapabilityTeacher#learn}), horizon 300,
+ * no fast commit; scored with no teacher and no search.
+ * </ol>
+ * Bar after learning: recognized at least 99 percent with a Wilson lower bound at least 95 percent; order at least 99 percent; noise
+ * 20 and 30 percent within 3 and 5 points of the structured field's ({@link Kg14CapabilityLearned#bar}); and learning must not
+ * lower noise 20 or noise 30 below the start's by more than the half-width of the start's Wilson interval ({@link #keeps}).
+ */
+public final class Kg14CapabilityCalibrated {
+
+    static final double DT = Kg14Capability.DT;
+    static final double HORIZON = 300;
+
+    private Kg14CapabilityCalibrated() {}
+
+    /** The bar's four conditions and the two no-worse-than-the-start conditions. */
+    record Verdict(Kg14CapabilityLearned.Bar bar, boolean keeps20, boolean keeps30) {
+        boolean met() { return bar.met() && keeps20 && keeps30; }
+    }
+
+    /** The learned fraction is no lower than the start's minus the half-width of the start's Wilson interval. */
+    static boolean keeps(Interval learned, Interval start) {
+        return learned.p() >= start.p() - (start.hi() - start.lo()) / 2;
+    }
+
+    static Verdict verdict(Score learned, Score start, Score structured) {
+        return new Verdict(Kg14CapabilityLearned.bar(learned, structured), keeps(learned.noise()[1], start.noise()[1]), keeps(learned.noise()[2], start.noise()[2]));
+    }
+
+    record Arm(String name, int seed, Run run, Score score, long millis, String extra) {}
+
+    static String ci(Interval i) { return String.format(Locale.ROOT, "%.3f [%.3f, %.3f]", i.p(), i.lo(), i.hi()); }
+
+    /** One table row: recognized, order, noise, distinct chunks, capture. */
+    static String row(String label, Score s) {
+        return String.format(Locale.ROOT, "| %s | %d/%d = %s | %s | %s | %s | %s | %d | %d chunks, most %d | %d |", label, s.recognized(), s.lists(), ci(s.recognizedCi()), ci(s.order()),
+                             ci(s.noise()[0]), ci(s.noise()[1]), ci(s.noise()[2]), s.distinct(), Kg14CapabilityLearned.capturingChunks(s.assigned()), Kg14CapabilityLearned.maxCapture(s.assigned()),
+                             s.noWinner());
+    }
+
+    static final String HEAD = "| field | recognized | order | noise 10% | noise 20% | noise 30% | distinct chunks | captured (chunks holding >1 list) | no winner |\n|---|---|---|---|---|---|---|---|---|\n";
+
+    static String verdictLines(String arm, Score learned, Score start, Score structured) {
+        Verdict v = verdict(learned, start, structured);
+        Interval r = learned.recognizedCi();
+        double h20 = (start.noise()[1].hi() - start.noise()[1].lo()) / 2, h30 = (start.noise()[2].hi() - start.noise()[2].lo()) / 2;
+        return String.format(Locale.ROOT, "%s:%n"
+                                         + "  recognized >= .99 with Wilson lower >= .95: %.4f, lower %.4f -> %s%n"
+                                         + "  order >= .99: %.4f -> %s%n"
+                                         + "  noise 20 within 3 points of structured (%.4f - .03 = %.4f): %.4f -> %s%n"
+                                         + "  noise 30 within 5 points of structured (%.4f - .05 = %.4f): %.4f -> %s%n"
+                                         + "  noise 20 not below start (%.4f) by more than its half-width %.4f: %.4f -> %s%n"
+                                         + "  noise 30 not below start (%.4f) by more than its half-width %.4f: %.4f -> %s%n"
+                                         + "  bar %s%n", arm, r.p(), r.lo(), v.bar().recognized() ? "pass" : "FAIL", learned.order().p(), v.bar().order() ? "pass" : "FAIL",
+                             structured.noise()[1].p(), structured.noise()[1].p() - Kg14CapabilityLearned.BAR_NOISE20, learned.noise()[1].p(), v.bar().noise20() ? "pass" : "FAIL",
+                             structured.noise()[2].p(), structured.noise()[2].p() - Kg14CapabilityLearned.BAR_NOISE30, learned.noise()[2].p(), v.bar().noise30() ? "pass" : "FAIL",
+                             start.noise()[1].p(), h20, learned.noise()[1].p(), v.keeps20() ? "pass" : "FAIL", start.noise()[2].p(), h30, learned.noise()[2].p(), v.keeps30() ? "pass" : "FAIL",
+                             v.met() ? "MET" : "NOT MET");
+    }
+
+    /** The start's score, then the arms in their own threads; files are written as each arm finishes. */
+    static void run(Path out, float alpha, int maxPasses, int every, int quiet, List<String> arms, int[] seeds) throws IOException, InterruptedException, ExecutionException {
+        Files.createDirectories(out);
+        Kg14Description[] st = new Kg14Description[seeds.length], start = new Kg14Description[seeds.length];
+        Score[] structured = new Score[seeds.length], r0 = new Score[seeds.length];
+        ExecutorService pool = Executors.newFixedThreadPool(seeds.length * (arms.size() + 1));
+        try {
+            List<Future<?>> prep = new ArrayList<>();
+            for (int i = 0; i < seeds.length; i++) {
+                int k = i;
+                prep.add(pool.submit(() -> {
+                    st[k] = Kg14CapabilityLearned.structured(seeds[k]);
+                    start[k] = Kg14CapabilityLearned.calibratedField(st[k], seeds[k]);
+                    structured[k] = Kg14CapabilityLearned.score(st[k], seeds[k], DT);
+                }));
+                prep.add(pool.submit(() -> {
+                    Kg14Description s = Kg14CapabilityLearned.calibratedField(Kg14CapabilityLearned.structured(seeds[k]), seeds[k]);
+                    r0[k] = Kg14CapabilityLearned.score(s, seeds[k], DT);
+                }));
+            }
+            for (Future<?> f : prep) {
+                f.get();
+            }
+            for (int i = 0; i < seeds.length; i++) {
+                Files.writeString(out.resolve("start-seed" + seeds[i] + ".txt"),
+                                  Kg14CapabilityLearned.describe("seed " + seeds[i] + " structured W(0), reference", structured[i])
+                                  + Kg14CapabilityLearned.describe("seed " + seeds[i] + " calibrated start (KG14 eq 8 noise), frozen, before any learning", r0[i]));
+                System.out.print(Kg14CapabilityLearned.describe("seed " + seeds[i] + " calibrated start", r0[i]));
+            }
+            List<Future<Arm>> futures = new ArrayList<>();
+            for (int i = 0; i < seeds.length; i++) {
+                int k = i;
+                for (String arm : arms) {
+                    futures.add(pool.submit(() -> {
+                        Arm a = arm.equals("plain") ? plain(start[k], seeds[k], alpha, maxPasses, every, quiet, structured[k], r0[k])
+                                                    : reset(start[k], seeds[k], alpha, maxPasses, every, quiet, structured[k], r0[k]);
+                        write(out, a, structured[k], r0[k], quiet, maxPasses);
+                        return a;
+                    }));
+                }
+            }
+            List<Arm> done = new ArrayList<>();
+            for (Future<Arm> f : futures) {
+                done.add(f.get());
+            }
+            StringBuilder b = new StringBuilder();
+            for (int i = 0; i < seeds.length; i++) {
+                b.append(String.format(Locale.ROOT, "## seed %d%n%n", seeds[i])).append(HEAD).append(row("structured W(0)", structured[i])).append('\n').append(row("calibrated start", r0[i])).append('\n');
+                for (Arm a : done) {
+                    if (a.seed() == seeds[i]) {
+                        b.append(row(a.name() + ", " + a.run().passes() + " passes" + (a.run().settled() ? "" : " (limit)"), a.score())).append('\n');
+                    }
+                }
+                b.append('\n');
+                for (Arm a : done) {
+                    if (a.seed() == seeds[i]) {
+                        b.append(verdictLines(a.name(), a.score(), r0[i], structured[i])).append('\n');
+                    }
+                }
+            }
+            Files.writeString(out.resolve("summary.txt"), b.toString());
+            System.out.print(b);
+        } finally {
+            pool.shutdownNow();
+        }
+    }
+
+    static Arm plain(Kg14Description start, int seed, float alpha, int maxPasses, int every, int quiet, Score structured, Score r0) {
+        long t0 = System.nanoTime();
+        Run run = Kg14CapabilityLearned.learn(start, seed, alpha, maxPasses, every, quiet, true, structured, r0);
+        return new Arm("plain", seed, run, run.score(), (System.nanoTime() - t0) / 1_000_000, "");
+    }
+
+    static Arm reset(Kg14Description start, int seed, float alpha, int maxPasses, int every, int quiet, Score structured, Score r0) {
+        var cf = new Kg14CapabilityTeacher.Config(seed, 0f, HORIZON);
+        var r = Kg14CapabilityTeacher.learn(start, seed, cf, alpha, maxPasses, every, quiet, structured, r0);
+        String extra = Kg14CapabilityTeacher.resetsTable(r, 12) + String.format(Locale.ROOT, "committed chunks at the end: %d of %d%n", r.tags().committed(), r.run().assigned().length);
+        return new Arm("reset", seed, r.run(), r.run().score(), r.millis(), extra);
+    }
+
+    static void write(Path out, Arm a, Score structured, Score r0, int quiet, int maxPasses) {
+        Run run = a.run();
+        StringBuilder b = new StringBuilder();
+        b.append(String.format(Locale.ROOT, "seed %d, calibrated start, %s learning, alpha %s (%.3g x the printed rate: a departure from RDR-100), %d passes of at most %d, %s (%.0f s)%n", a.seed(), a.name(),
+                               run.alpha(), run.alpha() / Kg14Params.LEARNING_RATE, run.passes(), maxPasses, run.settled() ? "assignment unchanged at " + quiet + " consecutive checkpoints" : "ran to the pass limit",
+                               a.millis() / 1000.0));
+        b.append(Kg14CapabilityLearned.describe("structured W(0), reference", structured)).append(Kg14CapabilityLearned.describe("calibrated start, before learning", r0))
+         .append(Kg14CapabilityLearned.describe("learned (" + a.name() + "), frozen float(hi - lo), read with no teacher and no search", a.score()));
+        b.append("trajectory\n").append(Kg14CapabilityLearned.trajectory(run)).append(Kg14CapabilityLearned.creditReport(run)).append(a.extra());
+        b.append(verdictLines(a.name(), a.score(), r0, structured));
+        try {
+            Files.writeString(out.resolve(a.name() + "-seed" + a.seed() + ".txt"), b.toString());
+            StringBuilder t = new StringBuilder("list\tlearned assigned chunk\tstart assigned\tstructured chunk\n");
+            for (int j = 0; j < a.score().assigned().length; j++) {
+                t.append(String.format(Locale.ROOT, "%d\t%d\t%d\t%d%n", j, a.score().assigned()[j], r0.assigned()[j], structured.assigned()[j]));
+            }
+            Files.writeString(out.resolve("assignment-" + a.name() + "-seed" + a.seed() + ".tsv"), t.toString());
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+        System.out.print(b);
+    }
+
+    /** {@code <out> <alpha> <maxPasses> <every> <quiet> <arms: plain,reset> <seed>...}; the seeds run in parallel threads. */
+    public static void main(String[] args) throws Exception {
+        if (args.length < 7) {
+            System.err.println("usage: <out> <alpha> <maxPasses> <every> <quiet> <plain|reset|plain,reset> <seed>...");
+            System.exit(2);
+        }
+        int[] seeds = Arrays.stream(args, 6, args.length).mapToInt(Integer::parseInt).toArray();
+        run(Path.of(args[0]), Float.parseFloat(args[1]), Integer.parseInt(args[2]), Integer.parseInt(args[3]), Integer.parseInt(args[4]), List.of(args[5].split(",")), seeds);
+    }
+}

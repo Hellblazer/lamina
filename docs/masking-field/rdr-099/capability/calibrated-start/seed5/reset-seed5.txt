@@ -1,0 +1,92 @@
+seed 5, calibrated start, reset learning, alpha 1.0 (1.00e+03 x the printed rate: a departure from RDR-100), 41 passes of at most 100, assignment unchanged at 3 consecutive checkpoints (735 s)
+structured W(0), reference
+  recognized 205 of 205 = 1.0000 [0.9816, 1.0000]; injective 205, stable 205, distinct winners 205, no winner 0
+  order 1.0000 [0.9924, 1.0000] (500 of 500 sampled pairs)
+  noise 10% 1.0000 [0.9936, 1.0000] (600 of 600)
+  noise 20% 0.9717 [0.9551, 0.9822] (583 of 600)
+  noise 30% 0.8300 [0.7979, 0.8579] (498 of 600)
+calibrated start, before learning
+  recognized 39 of 205 = 0.1902 [0.1424, 0.2495]; injective 45, stable 155, distinct winners 99, no winner 0
+  order 0.8500 [0.8160, 0.8786] (425 of 500 sampled pairs)
+  noise 10% 0.9233 [0.8992, 0.9420] (554 of 600)
+  noise 20% 0.8350 [0.8032, 0.8626] (501 of 600)
+  noise 30% 0.7633 [0.7277, 0.7956] (458 of 600)
+learned (reset), frozen float(hi - lo), read with no teacher and no search
+  recognized 120 of 205 = 0.5854 [0.5170, 0.6506]; injective 122, stable 197, distinct winners 130, no winner 0
+  order 0.8440 [0.8096, 0.8732] (422 of 500 sampled pairs)
+  noise 10% 0.9967 [0.9879, 0.9991] (598 of 600)
+  noise 20% 0.9517 [0.9314, 0.9661] (571 of 600)
+  noise 30% 0.8683 [0.8389, 0.8931] (521 of 600)
+trajectory
+passes	unique	distinct	no winner	churn	credit(this pass vs this assignment)	no-winner trials
+0	45	99	0	0	-	0
+1	43	98	0	6	0.366	5
+2	42	98	0	6	0.380	5
+3	45	102	0	7	0.390	5
+4	49	103	0	5	0.395	5
+5	55	105	0	8	0.420	5
+6	59	107	0	6	0.424	6
+7	67	110	0	9	0.439	5
+8	70	115	0	11	0.454	5
+9	71	114	0	5	0.463	5
+10	67	111	0	6	0.463	5
+11	66	111	0	11	0.488	5
+12	71	114	0	8	0.502	5
+13	76	117	0	10	0.527	5
+14	79	118	0	3	0.532	5
+15	81	120	0	4	0.546	5
+16	80	120	0	5	0.566	5
+17	92	126	0	8	0.590	5
+18	97	127	0	8	0.600	5
+19	102	128	0	6	0.605	5
+20	100	126	0	5	0.600	7
+21	104	127	0	6	0.610	5
+22	108	129	0	2	0.620	5
+23	107	128	0	3	0.615	6
+24	107	127	0	3	0.610	5
+25	110	128	0	2	0.615	5
+26	110	128	0	1	0.620	5
+27	109	125	0	6	0.605	5
+28	109	125	0	1	0.610	6
+29	115	128	0	3	0.624	5
+30	116	128	0	2	0.624	5
+31	118	129	0	1	0.629	5
+32	118	129	0	0	0.629	5
+33	119	129	0	2	0.629	5
+34	121	130	0	1	0.634	5
+35	123	131	0	1	0.639	5
+36	123	131	0	0	0.639	5
+37	123	131	0	0	0.639	5
+38	122	130	0	1	0.634	5
+39	122	130	0	0	0.634	5
+40	122	130	0	0	0.634	5
+41	122	130	0	0	0.634	5
+credit: 0.6337 of all 8405 learning trials were won by the chunk finally assigned to the list (final assignment: 205 lists, 130 distinct chunks, 8 chunks hold more than one list, at most 17 on one chunk); last pass: 0 chunks won more than one list, no winner on 5 trials
+credit by pass (pass:fraction): 1:0.634 10:0.634 20:0.624 30:0.634 40:0.634 41:0.634 
+resets per pass (chunks shut, summed over the pass's 205 trials); 4-3-2-1 is KG14's list: 7, 3, 1, 1, 1, 0 on presentations 1 to 6
+pass	resets	trials with a reset	resets per trial	resets on 4-3-2-1	trials won by their own chunk	no-winner trials	committed chunks	lists held by >1 chunk	lists held by none	tagged chunks off their list's item set	seconds
+1	565	131	2.756	12	30	5	200	0	5	7	19.1
+2	522	131	2.546	9	30	5	200	0	5	7	18.1
+3	484	128	2.361	8	30	5	200	0	5	7	17.0
+4	463	127	2.259	8	30	5	200	0	5	7	16.7
+5	437	125	2.132	7	30	5	200	0	5	7	16.2
+6	429	120	2.093	5	30	6	200	0	5	7	16.0
+7	381	118	1.859	4	30	5	200	0	5	7	15.4
+8	365	114	1.780	4	30	5	200	0	5	7	14.7
+9	348	111	1.698	4	30	5	200	0	5	7	13.8
+10	326	110	1.590	4	30	5	200	0	5	7	13.9
+11	309	109	1.507	3	30	5	200	0	5	7	13.5
+12	296	104	1.444	3	30	5	200	0	5	7	13.1
+20	264	83	1.288	2	30	7	200	0	5	7	12.1
+30	197	77	0.961	1	30	5	201	1	5	8	10.6
+40	195	75	0.951	0	30	5	203	3	5	9	10.5
+41	195	75	0.951	0	30	5	203	3	5	9	10.5
+committed chunks at the end: 203 of 205
+reset:
+  recognized >= .99 with Wilson lower >= .95: 0.5854, lower 0.5170 -> FAIL
+  order >= .99: 0.8440 -> FAIL
+  noise 20 within 3 points of structured (0.9717 - .03 = 0.9417): 0.9517 -> pass
+  noise 30 within 5 points of structured (0.8300 - .05 = 0.7800): 0.8683 -> pass
+  noise 20 not below start (0.8350) by more than its half-width 0.0297: 0.9517 -> pass
+  noise 30 not below start (0.7633) by more than its half-width 0.0339: 0.8683 -> pass
+  bar NOT MET

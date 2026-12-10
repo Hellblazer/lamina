@@ -78,6 +78,41 @@ public final class Kg14CapabilityLearned {
         return new Kg14Description(items, structured.sets(), structured.orders(), w, structured.params());
     }
 
+    /**
+     * KG14's printed noisy start (eq 8, section 6.2.3; weaker condition of section 6.2.2: "a random value r_ij was chosen for each
+     * item x_i and list chunk c_j, rather than for each list size |J|"): for chunk j with s = |J| items,
+     * {@code W_ij = (1/s)(1 - p_s) + r_ij p_s}, {@code p_s = p sqrt((s+1)/(s-1))}, {@code p = 3/(10 sqrt 3)}, r_ij iid uniform on
+     * [0, 1] over the chunk's items and then divided by their sum, so the chunk's weights sum to 1 and average 1/s. A singleton has
+     * W = 1 (its r is 1; p_1 is undefined and drops out). Each chunk draws its own r; the draw depends on the seed and the chunk only,
+     * on a stream apart from {@link #randomField}'s. The chunks and lists are the structured field's.
+     */
+    static Kg14Description calibratedField(Kg14Description structured, long seed) {
+        int chunks = structured.chunkCount(), items = structured.items();
+        float[] w = new float[structured.w().length];
+        for (int j = 0; j < chunks; j++) {
+            int[] set = structured.sets()[j];
+            int s = set.length;
+            if (s == 1) {
+                w[set[0] * chunks + j] = 1f;
+                continue;
+            }
+            SplittableRandom rng = new SplittableRandom(seed * 104_729L + j + CALIBRATED_STREAM);
+            double[] r = new double[s];
+            double sum = 0;
+            for (int q = 0; q < s; q++) {
+                r[q] = rng.nextDouble();
+                sum += r[q];
+            }
+            double p = Kg14Params.P * Math.sqrt((s + 1.0) / (s - 1.0));
+            for (int q = 0; q < s; q++) {
+                w[set[q] * chunks + j] = (float) ((1.0 / s) * (1 - p) + r[q] / sum * p);
+            }
+        }
+        return new Kg14Description(items, structured.sets(), structured.orders(), w, structured.params());
+    }
+
+    static final long CALIBRATED_STREAM = 1L << 40;
+
     // ------------------------------------------------------------------------------------------ assignment arithmetic
 
     /** Lists whose winner exists and no other list shares. */
