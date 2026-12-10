@@ -1,0 +1,49 @@
+package com.hellblazer.lamina.cortical.kg14;
+
+import com.hellblazer.lamina.cortical.match.*;
+import com.hellblazer.lamina.cortical.pathway.Precision;
+import java.util.*;
+
+public class Diag {
+    public static void main(String[] a) {
+        Kg14Description st = Kg14CapabilityLearned.structured(5);
+        Kg14Description start = Kg14CapabilityLearned.randomField(st, 5);
+        int chunks = start.chunkCount();
+        var learner = new SearchLearner(start, Precision.COMPENSATED, 1.0 / 256, 1f, Kg14CapabilitySearch.SELECTION, MatchParams.kg14(.75f, MatchKind.SHAPE), 60, new CommitParams(1f, 0f, 1000f));
+        int passes = Integer.parseInt(a[0]);
+        for (int p = 1; p <= passes; p++) for (int t = 0; t < chunks; t++) learner.present((p - 1) * chunks + t + 1);
+        Kg14Description fz = learner.frozenDescription();
+        int[] asg = Kg14CapabilitySearch.assignment(fz);
+        Map<Integer, List<Integer>> by = new TreeMap<>();
+        for (int j = 0; j < chunks; j++) by.computeIfAbsent(asg[j], k -> new ArrayList<>()).add(j);
+        float[] w = fz.w(), w0 = st.w();
+        var commit = learner.match().commitment();
+        // sums per chunk
+        double[] sum = new double[chunks], sumS = new double[chunks];
+        for (int j = 0; j < chunks; j++) for (int i = 0; i < fz.items(); i++) { sum[j] += w[i * chunks + j]; sumS[j] += w0[i * chunks + j]; }
+        System.out.println("structured sum range: " + Arrays.stream(sumS).min().getAsDouble() + " " + Arrays.stream(sumS).max().getAsDouble());
+        System.out.println("learned sum: committed mean/min/max, uncommitted mean/min/max");
+        double[] c = new double[4], u = new double[4]; c[1]=u[1]=9; c[2]=u[2]=-9; int nc=0,nu=0;
+        for (int j = 0; j < chunks; j++) { boolean cm = commit.k(j) > .5f; double[] t = cm ? c : u; t[0]+=sum[j]; t[1]=Math.min(t[1],sum[j]); t[2]=Math.max(t[2],sum[j]); if (cm) nc++; else nu++; }
+        System.out.printf("committed %d: %.3f %.3f %.3f ; uncommitted %d: %.3f %.3f %.3f%n", nc, c[0]/nc, c[1], c[2], nu, u[0]/Math.max(nu,1), u[1], u[2]);
+        float[] ws = start.w(); double mc=0, mu=0; double all=0;
+        for (int j = 0; j < chunks; j++) { double q = 0; for (int i = 0; i < start.items(); i++) q += ws[i * chunks + j]; all += q; if (commit.k(j) > .5f) mc += q; else mu += q; }
+        System.out.printf("random start sum: all mean %.3f; chunks later committed %.3f; chunks never committed %.3f%n", all/chunks, mc/Math.max(nc,1), mu/Math.max(nu,1));
+        int shown = 0;
+        for (var e : by.entrySet()) {
+            if (e.getValue().size() < 6 || shown++ > 5) continue;
+            int j = e.getKey();
+            System.out.printf("chunk %d (set size %d) k %.3f sum %.3f holds %d lists %s; own-list winner %d%n", j, fz.sets()[j].length, commit.k(j), sum[j], e.getValue().size(), e.getValue(), asg[j]);
+        }
+        int own = 0; for (int j = 0; j < chunks; j++) if (asg[j] == j) own++;
+        System.out.println("lists whose clean winner is their own chunk: " + own + " of " + chunks + "; distinct " + by.size());
+        // sizes of committed chunks
+        int[] bySize = new int[6], comSize = new int[6], distSize = new int[6];
+        for (int j = 0; j < chunks; j++) { int s = fz.sets()[j].length; bySize[s]++; if (commit.k(j) > .5f) comSize[s]++; }
+        for (var e : by.entrySet()) distSize[fz.sets()[e.getKey()].length]++;
+        for (int s = 1; s <= 4; s++) System.out.printf("size %d: %d chunks, %d committed, %d distinct clean winners among them%n", s, bySize[s], comSize[s], distSize[s]);
+        // winners' set size vs list's set size
+        int sameSet = 0; for (int j = 0; j < chunks; j++) if (Arrays.equals(Arrays.stream(fz.sets()[asg[j]]).sorted().toArray(), Arrays.stream(fz.sets()[j]).sorted().toArray())) sameSet++;
+        System.out.println("lists whose clean winner has the same item set: " + sameSet);
+    }
+}

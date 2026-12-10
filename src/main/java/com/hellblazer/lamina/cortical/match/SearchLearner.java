@@ -53,6 +53,8 @@ public final class SearchLearner {
     private final int horizon;
     private final int post;
     private final float[] bu;
+    private final float alpha;
+    private final Commitment commit;
 
     public SearchLearner(Kg14Description d, Precision precision, double dt, float alpha, Kg14Selection selection, MatchParams params) {
         this(d, precision, dt, alpha, selection, params, Kg14Params.T_END);
@@ -82,7 +84,9 @@ public final class SearchLearner {
         this.post = Math.toIntExact(Math.round(Kg14LearningProtocol.POST_CROSSING / dt));
         this.circuit = new Kg14Circuit(d, 1, precision, selection, alpha);
         this.law = circuit.law();
-        this.match = new MatchReset(law.weights(), params, commit == null ? null : new Commitment(d.chunkCount(), commit));
+        this.alpha = alpha;
+        this.commit = commit == null ? null : new Commitment(d.chunkCount(), commit);
+        this.match = new MatchReset(law.weights(), params, this.commit);
         this.bu = commit == null ? null : new float[d.chunkCount()];
         this.items = d.items();
         this.chunks = d.chunkCount();
@@ -129,6 +133,9 @@ public final class SearchLearner {
             step++;
             float[] x = circuit.lower().state(); // the state array is re-read each step: the circuit may swap its buffers
             float[] c = circuit.upper().state();
+            if (commit != null) {
+                commit.learn(law.weights(), x, 0, c, 0, dtf, alpha); // fast commit: no-op at A = 0
+            }
             if (bu != null) {
                 for (int j = 0; j < chunks; j++) {
                     bu[j] = circuit.bottomUp(j, 0);

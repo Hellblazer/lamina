@@ -2,6 +2,7 @@
 package com.hellblazer.lamina.cortical.match;
 
 import com.hellblazer.lamina.cortical.kg14.Kg14Params;
+import com.hellblazer.lamina.cortical.pathway.SparseRows;
 
 import java.util.Arrays;
 import java.util.Objects;
@@ -26,6 +27,16 @@ import java.util.Objects;
  *       {@code (1 - c) R B S_J} (printed: {@link Kg14Params#R}, {@link Kg14Params#B}, {@code 4 dc/dt}, {@link Kg14Params#TIME_SCALE});
  *       this adds {@code beta k_J} of it, so a committed chunk's bottom-up gain is {@code R B (1 + beta k_J)}. Applied after each Euler step
  *       of eq 6 (the same Lie splitting as the reset's inhibition), before the match is read.</li>
+ *   <li>{@code dW_iJ/dt += alpha A (1 - k_J) f(c_J) [(1 - W_iJ) x_i - W_iJ sum_{k != i} x_k]}. Fast commit, slow recode (Carpenter, Grossberg
+ *       and Rosen 1991 Fuzzy ART, learning rate 1 for an uncommitted node and beta below 1 after): eq 12's rate is
+ *       {@code alpha (1 + A (1 - k_J))}, the same law with the rate gated by commitment, so an uncommitted chunk's template is written
+ *       toward {@code x / sum x} in one trial and a committed chunk learns at {@code alpha}. <b>Engineered</b>: the print has the discrete
+ *       rule. Applied after each Euler step of eq 12 (the same Lie splitting), by {@link #learn}, on the weights the law writes; a
+ *       wrapper, so the kit's {@code InstarLaw} is untouched. With constant {@code x} and {@code c} the bracket is
+ *       {@code X (x_i / X - W_iJ)}, {@code X = sum x}, so a template relaxes to {@code x / X} as
+ *       {@code 1 - exp(-alpha X f [t + A (1 - exp(-gamma f t)) / gamma])} (k from piece 1): the one-trial movement of an uncommitted chunk.
+ *       The step is taken as the exact relaxation over {@code dt} at the step's {@code x}, {@code c} and {@code k}
+ *       ({@code W <- x/X + (W - x/X) exp(-dt alpha A (1 - k) f X)}), the first-order equal of the Euler step, so it is stable at any A.</li>
  * </ol>
  *
  * <p>With no {@code Commitment} the {@link MatchReset} and {@link SearchLearner} run exactly as before (option C: no commitment).
@@ -95,6 +106,47 @@ public final class Commitment {
             float cj = c[cAt + j];
             float room = 1f - cj; // eq 6's ceiling, as in the printed bottom-up term
             c[cAt + j] = cj + g * room * k[j] * bu[j];
+        }
+    }
+
+    /**
+     * Piece 4: the extra instar increment of the uncommitted chunks, written into the weights ({@code w.value()}, the float eq 12 reads;
+     * the law's compensation is left as it is). A no-op when {@code A} is 0.
+     *
+     * @param w     the live weights, chunk j's taps over item columns
+     * @param x     item activity, item i at {@code x[xAt + i]}
+     * @param c     chunk activity, chunk j at {@code c[cAt + j]}
+     * @param alpha eq 12's rate of the learner
+     */
+    public void learn(SparseRows w, float[] x, int xAt, float[] c, int cAt, float dt, float alpha) {
+        float fast = p.fast();
+        if (fast == 0f) {
+            return;
+        }
+        int items = w.cols();
+        float total = 0f;
+        for (int i = 0; i < items; i++) {
+            total += x[xAt + i];
+        }
+        if (!(total > 0f)) {
+            return;
+        }
+        int[] start = w.start(), column = w.column();
+        float[] value = w.value();
+        float drive = dt * alpha * total; // the slow law's relaxation per unit f(c): alpha f X dt
+        for (int j = 0; j < k.length; j++) {
+            float fj = signal(c[cAt + j]);
+            if (fj == 0f) {
+                continue;
+            }
+            float room = 1f - k[j];
+            if (room > 0f) {
+                float keep = (float) Math.exp(-(double) fast * room * fj * drive); // the step's relaxation, exact: stable at any A
+                for (int q = start[j]; q < start[j + 1]; q++) {
+                    float target = x[xAt + column[q]] / total;
+                    value[q] = target + (value[q] - target) * keep;
+                }
+            }
         }
     }
 

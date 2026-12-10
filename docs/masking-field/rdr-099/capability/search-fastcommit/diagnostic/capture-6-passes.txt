@@ -1,0 +1,16 @@
+structured sum range: 0.9999999701976776 1.0
+learned sum: committed mean/min/max, uncommitted mean/min/max
+committed 140: 1.000 0.997 1.003 ; uncommitted 65: 0.633 0.130 1.119
+random start sum: all mean 1.000; chunks later committed 1.177; chunks never committed 0.618
+chunk 94 (set size 4) k 1.000 sum 1.000 holds 6 lists [28, 87, 89, 97, 99, 103]; own-list winner 100
+chunk 108 (set size 4) k 1.000 sum 1.000 holds 6 lists [25, 26, 85, 91, 92, 93]; own-list winner 92
+chunk 142 (set size 4) k 1.000 sum 1.000 holds 7 lists [74, 76, 148, 152, 153, 154, 155]; own-list winner 148
+chunk 159 (set size 4) k 1.000 sum 1.000 holds 10 lists [50, 52, 53, 54, 160, 166, 170, 172, 176, 178]; own-list winner 165
+chunk 165 (set size 4) k 1.000 sum 1.000 holds 7 lists [43, 44, 47, 159, 165, 169, 171]; own-list winner 165
+chunk 171 (set size 4) k 1.000 sum 1.000 holds 13 lists [55, 56, 57, 58, 59, 60, 161, 162, 167, 168, 173, 174, 179]; own-list winner 165
+lists whose clean winner is their own chunk: 16 of 205; distinct 92
+size 1: 5 chunks, 1 committed, 1 distinct clean winners among them
+size 2: 20 chunks, 10 committed, 6 distinct clean winners among them
+size 3: 60 chunks, 38 committed, 21 distinct clean winners among them
+size 4: 120 chunks, 91 committed, 64 distinct clean winners among them
+lists whose clean winner has the same item set: 161

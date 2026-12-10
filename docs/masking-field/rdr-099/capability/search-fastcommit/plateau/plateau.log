@@ -1,0 +1,28 @@
+lab-remote: identity work register constantine:63638:1796894699 failed: nx did nothing (ppid 1): no identity is bound to this process: nothing registered
+lab-remote: auto: hellmini (chas 28/60 threads 65G free (ledger: 1 counted, 0 in status); hellmini 12/12 threads 14G free; qwent 12/20 threads 17G free warm; lab-s runs as lab-mac-s there)
+lab-remote: 2377 files, 20 of them untracked
+lab-remote: hellmini lab-mac-s in lab-remote/dyad-eb2a53d1: env MATCH_KIND=grid bash docs/masking-field/rdr-099/capability/run-search.sh plateau 5 1.0 60 100 5 3 1.0 shape:0.75:0:1000
+shape rho 0.750 commit gamma 1.00 beta 0.00 A 1000 pass 5: unique 50 distinct 93 churn 144 | last pass: searched 37 trials, shut 47, no winner 2 | capturing chunks 43 | committed 139
+shape rho 0.750 commit gamma 1.00 beta 0.00 A 1000 pass 10: unique 55 distinct 98 churn 19 | last pass: searched 33 trials, shut 56, no winner 5 | capturing chunks 43 | committed 142
+shape rho 0.750 commit gamma 1.00 beta 0.00 A 1000 pass 15: unique 59 distinct 101 churn 11 | last pass: searched 36 trials, shut 50, no winner 2 | capturing chunks 42 | committed 144
+shape rho 0.750 commit gamma 1.00 beta 0.00 A 1000 pass 20: unique 64 distinct 104 churn 4 | last pass: searched 33 trials, shut 41, no winner 1 | capturing chunks 40 | committed 147
+shape rho 0.750 commit gamma 1.00 beta 0.00 A 1000 pass 25: unique 61 distinct 103 churn 7 | last pass: searched 32 trials, shut 37, no winner 0 | capturing chunks 42 | committed 148
+shape rho 0.750 commit gamma 1.00 beta 0.00 A 1000 pass 30: unique 63 distinct 103 churn 6 | last pass: searched 31 trials, shut 34, no winner 0 | capturing chunks 40 | committed 148
+shape rho 0.750 commit gamma 1.00 beta 0.00 A 1000 pass 35: unique 61 distinct 102 churn 6 | last pass: searched 32 trials, shut 47, no winner 2 | capturing chunks 41 | committed 151
+shape rho 0.750 commit gamma 1.00 beta 0.00 A 1000 pass 40: unique 64 distinct 103 churn 6 | last pass: searched 30 trials, shut 40, no winner 1 | capturing chunks 39 | committed 151
+shape rho 0.750 commit gamma 1.00 beta 0.00 A 1000 pass 45: unique 66 distinct 105 churn 7 | last pass: searched 31 trials, shut 47, no winner 2 | capturing chunks 39 | committed 152
+shape rho 0.750 commit gamma 1.00 beta 0.00 A 1000 pass 50: unique 70 distinct 108 churn 4 | last pass: searched 28 trials, shut 41, no winner 2 | capturing chunks 38 | committed 154
+shape rho 0.750 commit gamma 1.00 beta 0.00 A 1000 pass 55: unique 70 distinct 109 churn 7 | last pass: searched 28 trials, shut 42, no winner 2 | capturing chunks 39 | committed 155
+shape rho 0.750 commit gamma 1.00 beta 0.00 A 1000 pass 60: unique 67 distinct 107 churn 4 | last pass: searched 30 trials, shut 42, no winner 2 | capturing chunks 40 | committed 155
+shape rho 0.750 commit gamma 1.00 beta 0.00 A 1000 pass 65: unique 68 distinct 107 churn 3 | last pass: searched 32 trials, shut 44, no winner 2 | capturing chunks 39 | committed 156
+shape rho 0.750 commit gamma 1.00 beta 0.00 A 1000 pass 70: unique 68 distinct 107 churn 1 | last pass: searched 32 trials, shut 47, no winner 3 | capturing chunks 39 | committed 157
+shape rho 0.750 commit gamma 1.00 beta 0.00 A 1000 pass 75: unique 68 distinct 107 churn 1 | last pass: searched 32 trials, shut 39, no winner 1 | capturing chunks 39 | committed 158
+shape rho 0.750 commit gamma 1.00 beta 0.00 A 1000 pass 80: unique 70 distinct 108 churn 2 | last pass: searched 32 trials, shut 38, no winner 1 | capturing chunks 38 | committed 159
+shape rho 0.750 commit gamma 1.00 beta 0.00 A 1000 pass 85: unique 74 distinct 110 churn 3 | last pass: searched 31 trials, shut 38, no winner 1 | capturing chunks 36 | committed 160
+shape rho 0.750 commit gamma 1.00 beta 0.00 A 1000 pass 90: unique 72 distinct 109 churn 2 | last pass: searched 31 trials, shut 38, no winner 1 | capturing chunks 37 | committed 160
+shape rho 0.750 commit gamma 1.00 beta 0.00 A 1000 pass 95: unique 74 distinct 110 churn 2 | last pass: searched 31 trials, shut 35, no winner 0 | capturing chunks 36 | committed 161
+shape rho 0.750 commit gamma 1.00 beta 0.00 A 1000 pass 100: unique 72 distinct 109 churn 10 | last pass: searched 30 trials, shut 34, no winner 0 | capturing chunks 37 | committed 162
+shape rho 0.750 commit gamma 1.00 beta 0.00 A 1000: 100 passes (limit); recognized 61 of 205 = 0.2976 [0.2392, 0.3634]; order 0.8960 [0.8662, 0.9198]; noise20 0.9200, noise30 0.8083 (structured 0.9717, 0.8300); 37 chunks hold >1 list, most 12 on one chunk, 109 distinct; 162 committed; no-winner trials last pass 0; bar NOT MET
+shape rho 0.750 commit gamma 1.00 beta 0.00 A 1000: 100 passes (limit); recognized 61 of 205 = 0.2976 [0.2392, 0.3634]; order 0.8960 [0.8662, 0.9198]; noise20 0.9200, noise30 0.8083 (structured 0.9717, 0.8300); 37 chunks hold >1 list, most 12 on one chunk, 109 distinct; 162 committed; no-winner trials last pass 0; bar NOT MET
+done
+lab-remote: identity work done constantine:63638:1796894699 failed (try 1 of 2): nx did nothing (ppid 1): no identity is bound to this process: nothing registered; register had failed too, so there may be no row

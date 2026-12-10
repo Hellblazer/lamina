@@ -1,0 +1,2 @@
+shape rho 0.900 commit gamma 1.00 beta 0.00 A 1000 pass 5: unique 13 distinct 44 churn 159 | last pass: searched 124 trials, shut 247, no winner 2 | capturing chunks 31 | committed 163
+shape rho 0.900 commit gamma 1.00 beta 0.00 A 1000: 5 passes (pilot, no score)

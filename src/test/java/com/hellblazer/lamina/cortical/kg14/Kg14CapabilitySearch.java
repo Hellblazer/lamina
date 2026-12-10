@@ -57,7 +57,8 @@ public final class Kg14CapabilitySearch {
 
     static String tag(MatchKind kind, float rho, CommitParams commit) {
         return String.format(Locale.ROOT, "%s rho %.3f%s", kind.name().toLowerCase(Locale.ROOT), rho,
-                             commit == null ? "" : String.format(Locale.ROOT, " commit gamma %.3g beta %.3g", commit.rate(), commit.bias()));
+                             commit == null ? "" : String.format(Locale.ROOT, " commit gamma %.3g beta %.3g%s", commit.rate(), commit.bias(),
+                                                                 commit.fast() > 0f ? String.format(Locale.ROOT, " A %.4g", commit.fast()) : ""));
     }
 
     /** With ART's uncommitted nodes ({@code commit} not null: lamina-63u's third round). */
@@ -110,7 +111,7 @@ public final class Kg14CapabilitySearch {
         StringBuilder b = new StringBuilder();
         b.append(String.format(Locale.ROOT, "seed %d, random start, alpha %s (%.3g x the printed rate: a departure from RDR-100), vigilance %.3f, %s match, ART search in learning%s, %d passes, %s (%.0f s)%n", seed,
                                run.alpha(), run.alpha() / Kg14Params.LEARNING_RATE, s.vigilance(), kind.name().toLowerCase(Locale.ROOT),
-                               s.commit() == null ? ", no commitment" : String.format(Locale.ROOT, " with ART uncommitted nodes (gamma %.3g, beta %.3g; %d chunks committed above .5 at the end)", s.commit().rate(), s.commit().bias(), s.committed()), run.passes(),
+                               s.commit() == null ? ", no commitment" : String.format(Locale.ROOT, " with ART uncommitted nodes (gamma %.3g, beta %.3g, fast-commit gain A %.4g; %d chunks committed above .5 at the end)", s.commit().rate(), s.commit().bias(), s.commit().fast(), s.committed()), run.passes(),
                                run.settled() ? "assignment unchanged at " + quiet + " consecutive checkpoints" : "ran to the pass limit", s.millis() / 1000.0));
         b.append(Kg14CapabilityLearned.describe("structured W(0), reference", structured)).append(Kg14CapabilityLearned.describe("R0 random W(0)", r0))
          .append(Kg14CapabilityLearned.describe("learned with search, frozen float(hi - lo), read with no search", run.score()));
@@ -169,7 +170,7 @@ public final class Kg14CapabilitySearch {
     record Config(MatchKind kind, float rho, CommitParams commit) {
         String name() {
             return String.format(Locale.ROOT, "%s-rho%.3f%s", kind.name().toLowerCase(Locale.ROOT), rho,
-                                 commit == null ? "-nocommit" : String.format(Locale.ROOT, "-g%.3g-b%.3g", commit.rate(), commit.bias()));
+                                 commit == null ? "-nocommit" : String.format(Locale.ROOT, "-g%.3g-b%.3g-A%.4g", commit.rate(), commit.bias(), commit.fast()));
         }
     }
 
@@ -216,12 +217,113 @@ public final class Kg14CapabilitySearch {
         System.out.print(summary);
     }
 
-    /** {@code kind:rho:bias} with bias {@code off} for no commitment. */
+
+    // ------------------------------------------------------------------------------------------ one-trial movement (no scoring)
+
+    /**
+     * The one-trial check of lamina-63u's fourth round: on the random start, the first pass of trials (each chunk's own list once, in order,
+     * learning carrying on), how far each trial's winner's template moves toward {@code x / sum x} (x at the trial's end), as
+     * {@code 1 - |W1 - t| / |W0 - t|} over the winner's taps, by list size; with the winner's commitment after the trial and how many
+     * other chunks' weights moved by more than {@code 1e-3} of their own sum (collateral writing).
+     */
+    static String oneTrial(Kg14Description start, float alpha, double maxTime, float rho, MatchKind kind, CommitParams commit) {
+        var learner = new SearchLearner(start, Precision.COMPENSATED, DT, alpha, SELECTION, MatchParams.kg14(rho, kind), maxTime, commit);
+        int chunks = start.chunkCount();
+        var rows = learner.circuit().law().weights();
+        float[] value = rows.value();
+        float[] before = new float[value.length];
+        int maxSize = 0;
+        for (int[] o : start.orders()) {
+            maxSize = Math.max(maxSize, o.length);
+        }
+        double[] fresh = new double[maxSize + 1], freshMin = new double[maxSize + 1];
+        int[] nFresh = new int[maxSize + 1];
+        Arrays.fill(freshMin, Double.MAX_VALUE);
+        double[] frac = new double[maxSize + 1], kk = new double[maxSize + 1], coll = new double[maxSize + 1], fracMin = new double[maxSize + 1];
+        int[] n = new int[maxSize + 1];
+        Arrays.fill(fracMin, Double.MAX_VALUE);
+        int none = 0, searched = 0;
+        for (int t = 1; t <= chunks; t++) {
+            System.arraycopy(value, 0, before, 0, value.length);
+            float[] kBefore = new float[chunks];
+            if (commit != null) {
+                for (int o = 0; o < chunks; o++) {
+                    kBefore[o] = learner.match().commitment().k(o);
+                }
+            }
+            var tr = learner.present(t);
+            searched += tr.shut() > 0 ? 1 : 0;
+            if (tr.winner() < 0) {
+                none++;
+                continue;
+            }
+            int j = tr.winner();
+            float[] x = learner.circuit().lower().state();
+            double total = 0;
+            for (int i = 0; i < start.items(); i++) {
+                total += x[i];
+            }
+            double d0 = 0, d1 = 0;
+            for (int q = rows.start()[j]; q < rows.start()[j + 1]; q++) {
+                double tgt = x[rows.column()[q]] / total;
+                d0 += (before[q] - tgt) * (before[q] - tgt);
+                d1 += (value[q] - tgt) * (value[q] - tgt);
+            }
+            int moved = 0;
+            for (int o = 0; o < chunks; o++) {
+                if (o == j) {
+                    continue;
+                }
+                double sum = 0, dmax = 0;
+                for (int q = rows.start()[o]; q < rows.start()[o + 1]; q++) {
+                    sum += before[q];
+                    dmax = Math.max(dmax, Math.abs(value[q] - before[q]));
+                }
+                moved += dmax > 1e-3 * sum ? 1 : 0;
+            }
+            int size = start.orders()[t - 1].length;
+            double f = 1 - Math.sqrt(d1 / d0);
+            if (kBefore[j] < .05f) {
+                fresh[size] += f;
+                freshMin[size] = Math.min(freshMin[size], f);
+                nFresh[size]++;
+            }
+            frac[size] += f;
+            fracMin[size] = Math.min(fracMin[size], f);
+            kk[size] += commit == null ? 0 : learner.match().commitment().k(j);
+            coll[size] += moved;
+            n[size]++;
+        }
+        StringBuilder b = new StringBuilder(String.format(Locale.ROOT, "%s, alpha %s, first pass of %d trials: %d with no winner, %d searched%n", tag(kind, rho, commit), alpha, chunks, none, searched));
+        b.append("size\ttrials\tmean fraction of the way to x/sum x\tworst\tmean winner k after\tmean other chunks moved >1e-3\tuncommitted winners (k < .05 before)\ttheir mean\ttheir worst\n");
+        for (int size = 1; size <= maxSize; size++) {
+            if (n[size] > 0) {
+                b.append(String.format(Locale.ROOT, "%d\t%d\t%.4f\t%.4f\t%.4f\t%.2f\t%d\t%.4f\t%.4f%n", size, n[size], frac[size] / n[size], fracMin[size], kk[size] / n[size], coll[size] / n[size],
+                                       nFresh[size], nFresh[size] == 0 ? Double.NaN : fresh[size] / nFresh[size], nFresh[size] == 0 ? Double.NaN : freshMin[size]));
+            }
+        }
+        return b.toString();
+    }
+
+    static void oneTrial(Path out, int seed, float alpha, double maxTime, float rho, MatchKind kind, float gamma, float[] gains) throws IOException {
+        Files.createDirectories(out);
+        Kg14Description st = Kg14CapabilityLearned.structured(seed);
+        Kg14Description start = Kg14CapabilityLearned.randomField(st, seed);
+        String[] text = new String[gains.length];
+        IntStream.range(0, gains.length).parallel().forEach(i -> {
+            text[i] = String.format(Locale.ROOT, "A = %s, gamma %s%n", gains[i], gamma)
+                      + oneTrial(start, alpha, maxTime, rho, kind, new CommitParams(gamma, 0f, gains[i]));
+            System.out.print(text[i]);
+        });
+        Files.writeString(out.resolve("one-trial-seed" + seed + ".txt"), String.join("\n", text));
+    }
+
+    /** {@code kind:rho:bias[:fast]} with bias {@code off} for no commitment; {@code fast} is the gain A of lamina-63u's fourth round (default 0). */
     static Config parseConfig(String spec, float gamma) {
         String[] f = spec.split(":");
         MatchKind kind = MatchKind.valueOf(f[0].toUpperCase(Locale.ROOT));
         float rho = Float.parseFloat(f[1]);
-        return new Config(kind, rho, f[2].equals("off") ? null : new CommitParams(gamma, Float.parseFloat(f[2])));
+        return new Config(kind, rho, f[2].equals("off") ? null : new CommitParams(gamma, Float.parseFloat(f[2]), f.length > 3 ? Float.parseFloat(f[3]) : 0f));
     }
 
     // ------------------------------------------------------------------------------------------ separation (no learning)
@@ -433,13 +535,19 @@ public final class Kg14CapabilitySearch {
                 configs.add(parseConfig(args[i], gamma));
             }
             grid(Path.of(args[1]), Integer.parseInt(args[2]), Float.parseFloat(args[3]), Double.parseDouble(args[4]), Integer.parseInt(args[5]), Integer.parseInt(args[6]), Integer.parseInt(args[7]), configs, args[0].equals("grid"));
+        } else if (args.length >= 9 && args[0].equals("one-trial")) { // one-trial <out> <seed> <alpha> <maxTime> <kind> <rho> <gamma> <A>...
+            float[] gains = new float[args.length - 8];
+            for (int i = 8; i < args.length; i++) {
+                gains[i - 8] = Float.parseFloat(args[i]);
+            }
+            oneTrial(Path.of(args[1]), Integer.parseInt(args[2]), Float.parseFloat(args[3]), Double.parseDouble(args[4]), Float.parseFloat(args[6]), MatchKind.valueOf(args[5].toUpperCase(Locale.ROOT)), Float.parseFloat(args[7]), gains);
         } else if (args.length == 3 && args[0].equals("separation")) {
             Files.createDirectories(Path.of(args[1]));
             String text = separation(Kg14CapabilityLearned.structured(Integer.parseInt(args[2])));
             Files.writeString(Path.of(args[1]).resolve("separation-seed" + args[2] + ".txt"), text);
             System.out.print(text);
         } else {
-            System.err.println("usage: grid|pilot-grid <out> <seed> <alpha> <maxTime> <maxPasses> <every> <quiet> <gamma> <kind:rho:bias|off>... | sweep|sweep-shape <out> <seed> <alpha> <maxTime> <maxPasses> <every> <quiet> <rho>... | separation <out> <seed>");
+            System.err.println("usage: grid|pilot-grid <out> <seed> <alpha> <maxTime> <maxPasses> <every> <quiet> <gamma> <kind:rho:bias[:A]|off>... | sweep|sweep-shape <out> <seed> <alpha> <maxTime> <maxPasses> <every> <quiet> <rho>... | separation <out> <seed>");
             System.exit(2);
         }
     }
