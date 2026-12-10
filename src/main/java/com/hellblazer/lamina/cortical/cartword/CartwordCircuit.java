@@ -72,6 +72,11 @@ public final class CartwordCircuit {
     }
 
     public CartwordCircuit(int batch, LowerParams lp, UpperParams up, GateParams gp) {
+        this(batch, lp, up, gp, Departures.PRINT);
+    }
+
+    /** {@code departures} is {@link Departures#PRINT} for the printed circuit (RDR-100). */
+    public CartwordCircuit(int batch, LowerParams lp, UpperParams up, GateParams gp, Departures departures) {
         this.batch = batch;
         this.input = new float[N * batch];
         int B = batch;
@@ -148,7 +153,7 @@ public final class CartwordCircuit {
                                       RateGate.none(cur(CL * B))); // eq 19 as printed: C^L
         float[] buCoef = new float[C];
         for (int j = 0; j < C; j++) {
-            buCoef[j] = up.buGain() / sizes[j];
+            buCoef[j] = up.buGain() * departures.buGainScale() / sizes[j];
         }
         Term clOut = new Rectified(1f, cur(CL * B), up.gammaL());
         CorticalModule upper = new CorticalModule(UPPER_STATE, UPPER_SCRATCH, batch,
@@ -157,7 +162,7 @@ public final class CartwordCircuit {
                                         new WeightedSum[] {
                                         new WeightedSum(new Hill(1f, cur(CL * B), Signal.hill(up.gammaL(), up.hillExponent(), up.f2Half2(), true)),
                                                         ChunkCode.topDown(up), C, N, S_TD * B), // eq 13 td
-                                        new WeightedSum(new Gated(1f, cur(X * B), ZXL * B),
+                                        new WeightedSum(itemSignal(departures, B),
                                                         ChunkCode.bottomUp(up), buCoef, N, C, S_BJ * B)}, // eq 17 b_J
                                         new Masking[] {new FactoredMasking(new Hill(1f, cur(CL * B),
                                                                          Signal.hill(0f, up.hillExponent(), up.gHalf2(), up.rectifyChunkSignals())),
@@ -176,6 +181,15 @@ public final class CartwordCircuit {
         Signal f2 = Signal.hill(0f, up.hillExponent(), up.f2Half2(), up.rectifyChunkSignals());
         return up.chunkSelfGateOutside() ? new HillTimesGate(sizes, cur(CL * B), f2, ZL * B)
                                          : new HillOfGated(sizes, cur(CL * B), f2, ZL * B);
+    }
+
+    /** Eq 17's item term {@code X_i Z^XL_i}; D1 passes X_i through a Hill signal first ({@link Departures}). */
+    private static Term itemSignal(Departures d, int B) {
+        float[] ones = new float[N];
+        java.util.Arrays.fill(ones, 1f);
+        return d.itemSignal() ? new HillTimesGate(ones, cur(X * B),
+                                                  Signal.hill(0f, 2, d.itemHalf2(), true), ZXL * B) // engineering: D1 item signal, exponent as f1, f2, g
+                              : new Gated(1f, cur(X * B), ZXL * B);
     }
 
     public int batch() { return batch; }

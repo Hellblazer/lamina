@@ -1,0 +1,526 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+package com.hellblazer.lamina.cortical.cartword;
+
+import java.io.IOException;
+import java.io.PrintStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.SplittableRandom;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.function.IntFunction;
+
+/**
+ * cARTWORD capability harness (lamina-1eg). The declarations are in docs/cartword/capability/README.md and were
+ * written before any run. Each test draws randomized trials in rounds of {@link #ROUND} members of one batch,
+ * scores them, and stops as soon as the Wilson 95% interval of the pass proportion lies wholly on one side of
+ * the bar {@link #BAR} (sequential stopping), or at {@link #MAX} trials. Trial i of test T is drawn from a seed
+ * mixed from T and i alone, so a longer run contains the shorter one.
+ *
+ * <p>Run: {@code CartwordCapability SETTINGS OUTFILE [THREADS]} where SETTINGS is a comma list of setting names.
+ */
+public final class CartwordCapability {
+
+    static final int ROUND = 50;
+    static final int MAX = 400;
+    static final double BAR = 0.90;
+    static final double Z = 1.96;
+    static final float HORIZON_MS = 600f; // Fig 3 p. 448: 600 ms trace
+    static final int WORD_A = 0, WORD_B = 1; // "1-2-3" (chunk 6), "1-4-5" (chunk 7)
+    static final int[][] WORDS = {{0, 1, 2}, {0, 3, 4}};
+    static final int CHUNK_OF_WORD_A = 5, CHUNK_OF_WORD_B = 6;
+    static final float PERCEPT = 0.5f; // eq 4 p. 452: gamma_I, the percept is [C^I - 0.5]+
+    static final int N = ChunkCode.ITEMS, C = ChunkCode.CHUNKS;
+
+    /** One scored setting: how to build the circuit and what input amplitude to drive it with. */
+    public record Setting(String name, IntFunction<CartwordCircuit> circuit, float amplitude, float gammaL) {}
+
+    public static Setting production() {
+        return new Setting("A", CartwordCircuit::new, CartwordProtocol.AMPLITUDE, 0.2f);
+    }
+
+    public static Setting printed() {
+        return new Setting("P", b -> new CartwordCircuit(b, LowerParams.published(), UpperParams.printed(),
+                                                         GateParams.published()),
+                           CartwordProtocol.PRINTED_AMPLITUDE, 0.2f);
+    }
+
+    /** A setting with a departure (RDR-100), at the production reading A or the printed readings P. */
+    public static Setting departed(String name, boolean printedReading, Departures d) {
+        UpperParams up = printedReading ? UpperParams.printed() : UpperParams.published();
+        return new Setting(name, b -> new CartwordCircuit(b, LowerParams.published(), up, GateParams.published(), d),
+                           printedReading ? CartwordProtocol.PRINTED_AMPLITUDE : CartwordProtocol.AMPLITUDE, 0.2f);
+    }
+
+    static Setting named(String n) {
+        return switch (n) {
+            case "A" -> production();
+            case "P" -> printed();
+            case "A+D1" -> departed(n, false, Departures.D1);
+            case "P+D1" -> departed(n, true, Departures.D1);
+            default -> throw new IllegalArgumentException("unknown setting " + n);
+        };
+    }
+
+    // ------------------------------------------------------------------ trials
+
+    enum Noise {NONE, DET, RANDOM}
+
+    /** One member's input schedule: segments, noise form, amplitude multiplier and its own noise stream. */
+    static final class Trial {
+        final List<CartwordProtocol.Segment> segments = new ArrayList<>();
+        Noise noise = Noise.NONE;
+        float gain = 1f;
+        long noiseSeed;
+        SplittableRandom rng;
+        float finalOnset = Float.NaN, noiseFrom = Float.NaN, noiseTo = Float.NaN;
+        int word, noiseCount2, noiseCount4; // the word targeted, noise draws on items 2 and 4
+
+        void begin() {
+            rng = new SplittableRandom(noiseSeed);
+        }
+
+        void write(float tMs, float amplitude, float[] in, int b, int batch) {
+            for (int i = 0; i < N; i++) in[i * batch + b] = 0f;
+            for (CartwordProtocol.Segment s : segments) {
+                if (s.fromMs() <= tMs && tMs < s.toMs()) {
+                    if (s.item() == CartwordProtocol.NOISE) {
+                        if (noise == Noise.DET) {
+                            for (int i = 0; i < N; i++) in[i * batch + b] += gain * amplitude / N;
+                        } else if (noise == Noise.RANDOM) {
+                            int i = rng.nextInt(N);
+                            in[i * batch + b] += gain * amplitude;
+                            if (i == 1) noiseCount2++;
+                            if (i == 3) noiseCount4++;
+                        }
+                    } else {
+                        in[s.item() * batch + b] += gain * amplitude;
+                    }
+                }
+            }
+        }
+    }
+
+    /** What one member showed over the run. */
+    static final class Obs {
+        final float[] clEnd = new float[C];
+        final float[] clMax = new float[C];
+        final float[] ciMax = new float[N];
+        final float[] firstCross = new float[N]; // ms of the first C^I_i > 0.5, or -1
+        int leadAtFinal = -1; // chunk (5 or 6) with the larger C^L when the final item starts
+        float leadMargin;
+        float maxExceed; // largest excursion outside the declared bounds
+        boolean nonFinite;
+        Obs() {
+            java.util.Arrays.fill(firstCross, -1f);
+        }
+        int winner() {
+            int w = 0;
+            for (int j = 1; j < C; j++) if (clEnd[j] > clEnd[w]) w = j;
+            return w;
+        }
+    }
+
+    static long seedFor(String test, int i) {
+        long h = 0xcbf29ce484222325L;
+        for (char ch : test.toCharArray()) h = (h ^ ch) * 0x100000001b3L;
+        h = (h ^ i) * 0x100000001b3L;
+        return new SplittableRandom(h).nextLong();
+    }
+
+    static int ms(SplittableRandom r, int lo, int hi) {
+        return lo + r.nextInt(hi - lo + 1);
+    }
+
+    /** "1-x-3" or "1-x-5" with x noise or silence; durations 40-60 ms, gaps 0-10 ms (the figures use 50 and 0). */
+    static Trial word(SplittableRandom r, int word, Noise noise, boolean silentMiddle, float finalItem) {
+        Trial t = new Trial();
+        t.word = word;
+        t.noise = noise;
+        int d1 = ms(r, 40, 60), g1 = ms(r, 0, 10), d2 = ms(r, 40, 60), g2 = ms(r, 0, 10), d3 = ms(r, 40, 60);
+        int[] w = WORDS[word];
+        int a = 0, b = d1 + g1, c = b + d2 + g2;
+        t.segments.add(new CartwordProtocol.Segment(a, a + d1, w[0]));
+        if (noise != Noise.NONE) {
+            t.segments.add(new CartwordProtocol.Segment(b, b + d2, CartwordProtocol.NOISE));
+            t.noiseFrom = b;
+            t.noiseTo = b + d2;
+        } else if (!silentMiddle) {
+            t.segments.add(new CartwordProtocol.Segment(b, b + d2, w[1]));
+        }
+        t.segments.add(new CartwordProtocol.Segment(c, c + d3, w[2]));
+        t.finalOnset = c;
+        t.noiseSeed = r.nextLong();
+        return t;
+    }
+
+    /** A random item sequence of random length, durations and amplitude gain, with noise segments; W4. */
+    static Trial stress(SplittableRandom r, Noise noise) {
+        Trial t = new Trial();
+        t.noise = noise;
+        t.gain = new float[] {1f, 2f, 4f, 10f}[r.nextInt(4)];
+        float at = 0f;
+        int n = ms(r, 3, 8);
+        for (int k = 0; k < n && at < 450f; k++) {
+            int d = ms(r, 10, 100);
+            int item = r.nextInt(N + 1) == N ? CartwordProtocol.NOISE : r.nextInt(N);
+            t.segments.add(new CartwordProtocol.Segment(at, at + d, item));
+            at += d + ms(r, 0, 30);
+        }
+        if (r.nextInt(4) == 0) { // all five items at once, held 100 ms
+            for (int i = 0; i < N; i++) t.segments.add(new CartwordProtocol.Segment(200f, 300f, i));
+        }
+        t.noiseSeed = r.nextLong();
+        return t;
+    }
+
+    /** Noise alone, 50 ms (the paper's noise segment) starting at 0, then silence. */
+    static Trial noiseOnly(SplittableRandom r, Noise noise) {
+        Trial t = new Trial();
+        t.noise = noise;
+        int on = ms(r, 0, 100);
+        t.segments.add(new CartwordProtocol.Segment(on, on + 50f, CartwordProtocol.NOISE));
+        t.noiseSeed = r.nextLong();
+        return t;
+    }
+
+    // ------------------------------------------------------------------ the run
+
+    static Obs[] run(Setting s, Trial[] trials, float horizonMs, boolean checkBounds) {
+        int m = trials.length;
+        CartwordCircuit c = s.circuit().apply(m);
+        Obs[] obs = new Obs[m];
+        for (int b = 0; b < m; b++) {
+            obs[b] = new Obs();
+            trials[b].begin();
+        }
+        float dt = CartwordProtocol.DT;
+        int spm = Math.round(1f / (dt * CartwordProtocol.MS_PER_UNIT));
+        long steps = (long) (horizonMs * spm);
+        float[] lo = c.lower().state(), up = c.upper().state();
+        boolean[] atFinal = new boolean[m];
+        for (long step = 0; step < steps; step++) {
+            float t = (float) ((double) step / spm);
+            for (int b = 0; b < m; b++) {
+                Trial tr = trials[b];
+                if (!atFinal[b] && !Float.isNaN(tr.finalOnset) && t >= tr.finalOnset) {
+                    atFinal[b] = true;
+                    float c6 = c.upperAt(CartwordCircuit.CL + CHUNK_OF_WORD_A, b);
+                    float c7 = c.upperAt(CartwordCircuit.CL + CHUNK_OF_WORD_B, b);
+                    obs[b].leadAtFinal = c6 >= c7 ? CHUNK_OF_WORD_A : CHUNK_OF_WORD_B;
+                    obs[b].leadMargin = Math.abs(c6 - c7);
+                }
+                tr.write(t, s.amplitude(), c.input(), b, m);
+            }
+            c.step(dt);
+            if (step % spm == spm - 1) { // each whole ms
+                float ms = (step + 1) / (float) spm;
+                for (int b = 0; b < m; b++) {
+                    Obs o = obs[b];
+                    for (int i = 0; i < N; i++) {
+                        float v = c.lowerAt(CartwordCircuit.CI + i, b);
+                        o.ciMax[i] = Math.max(o.ciMax[i], v);
+                        if (v > PERCEPT && o.firstCross[i] < 0f) o.firstCross[i] = ms;
+                    }
+                    for (int j = 0; j < C; j++) {
+                        o.clMax[j] = Math.max(o.clMax[j], c.upperAt(CartwordCircuit.CL + j, b));
+                    }
+                }
+            }
+            if (checkBounds && step % 4 == 0) checkBounds(lo, up, m, obs);
+        }
+        for (int b = 0; b < m; b++) {
+            for (int j = 0; j < C; j++) obs[b].clEnd[j] = c.upperAt(CartwordCircuit.CL + j, b);
+        }
+        return obs;
+    }
+
+    /** Declared bounds: every activity in [0, 1], C^L in [-1, 1] (inhibitory saturation 1), every gate in [0, 1]. */
+    static void checkBounds(float[] lo, float[] up, int m, Obs[] obs) {
+        for (int idx = 0; idx < lo.length; idx++) {
+            excursion(lo[idx], 0f, 1f, idx % m, obs);
+        }
+        int clFrom = CartwordCircuit.CL * m, clTo = (CartwordCircuit.CL + C) * m;
+        for (int idx = 0; idx < up.length; idx++) {
+            float floor = idx >= clFrom && idx < clTo ? -1f : 0f;
+            excursion(up[idx], floor, 1f, idx % m, obs);
+        }
+    }
+
+    static void excursion(float v, float floor, float ceiling, int b, Obs[] obs) {
+        if (Float.isNaN(v) || Float.isInfinite(v)) {
+            obs[b].nonFinite = true;
+        } else if (v > ceiling) {
+            obs[b].maxExceed = Math.max(obs[b].maxExceed, v - ceiling);
+        } else if (v < floor) {
+            obs[b].maxExceed = Math.max(obs[b].maxExceed, floor - v);
+        }
+    }
+
+    // ------------------------------------------------------------------ statistics
+
+    static double[] wilson(int k, int n) {
+        double p = (double) k / n, z2 = Z * Z;
+        double d = 1 + z2 / n, c = (p + z2 / (2 * n)) / d;
+        double h = Z * Math.sqrt(p * (1 - p) / n + z2 / (4.0 * n * n)) / d;
+        return new double[] {Math.max(0, c - h), Math.min(1, c + h)};
+    }
+
+    /** A scored claim: a trial generator and a per-trial pass rule over rounds of members. */
+    interface Claim {
+        /** Pass count and diagnostics for trial indices [from, from+ROUND). */
+        int[] round(Setting s, int from, StringBuilder diag);
+    }
+
+    record Verdict(String test, String setting, int k, int n, double lo, double hi, String verdict, String diag) {
+        String line() {
+            return String.format("%s\t%s\t%d\t%d\t%.3f\t%.3f\t%.3f\t%s\t%s", test, setting, k, n, (double) k / n, lo,
+                                 hi, verdict, diag);
+        }
+    }
+
+    static Verdict score(String test, Setting s, Claim claim) {
+        int k = 0, n = 0;
+        StringBuilder diag = new StringBuilder();
+        double[] w;
+        String v;
+        int[] extra = null;
+        do {
+            int[] r = claim.round(s, n, diag);
+            k += r[0];
+            n += r[1];
+            w = wilson(k, n);
+            v = w[0] >= BAR ? "PASS" : w[1] < BAR ? "FAIL" : "inconclusive";
+        } while (v.equals("inconclusive") && n < MAX);
+        return new Verdict(test, s.name(), k, n, w[0], w[1], v, diag.toString().replace('\n', ' '));
+    }
+
+    // ------------------------------------------------------------------ the claims
+
+    static Trial[] draw(String test, int from, int count, java.util.function.BiFunction<SplittableRandom, Integer, Trial> f) {
+        Trial[] t = new Trial[count];
+        for (int i = 0; i < count; i++) t[i] = f.apply(new SplittableRandom(seedFor(test, from + i)), from + i);
+        return t;
+    }
+
+    static boolean largestIs(Obs o, int chunk, float gammaL) {
+        return o.winner() == chunk && o.clEnd[chunk] > gammaL;
+    }
+
+    static int chunkOf(int word) {
+        return word == WORD_A ? CHUNK_OF_WORD_A : CHUNK_OF_WORD_B;
+    }
+
+    /** W1: the presented word's chunk is the largest of the seven at 600 ms; both words, jittered timing. */
+    static Claim w1() {
+        return (s, from, diag) -> {
+            Trial[] tr = draw("W1", from, ROUND, (r, i) -> {
+                Trial t = word(r, i % 2, Noise.NONE, false, 0);
+                return t;
+            });
+            Obs[] o = run(s, tr, HORIZON_MS, false);
+            int k = 0, a = 0, bw = 0;
+            for (int i = 0; i < ROUND; i++) {
+                boolean ok = largestIs(o[i], chunkOf(tr[i].word), s.gammaL());
+                if (ok) k++;
+                else diag.append("w").append(tr[i].word).append("->c").append(o[i].winner() + 1).append(' ');
+            }
+            return new int[] {k, ROUND};
+        };
+    }
+
+    /** True when the trial restored its word: chunk largest, middle item perceived, the rival word's items not. */
+    static boolean restored(Obs o, Trial t, float gammaL) {
+        int[] w = WORDS[t.word], rival = WORDS[1 - t.word];
+        if (!largestIs(o, chunkOf(t.word), gammaL)) return false;
+        if (o.firstCross[w[1]] < 0f) return false;
+        return o.firstCross[rival[1]] < 0f && o.firstCross[rival[2]] < 0f;
+    }
+
+    /** W2a: noise replaces the middle item; the word is restored. */
+    static Claim w2(Noise noise) {
+        return (s, from, diag) -> {
+            Trial[] tr = draw("W2" + noise, from, ROUND, (r, i) -> word(r, i % 2, noise, false, 0));
+            Obs[] o = run(s, tr, HORIZON_MS, false);
+            int k = 0, chunk = 0, mid = 0, rivalFree = 0, lead = 0, leadWon = 0, noiseWon = 0;
+            for (int i = 0; i < ROUND; i++) {
+                if (restored(o[i], tr[i], s.gammaL())) k++;
+                int[] w = WORDS[tr[i].word], rv = WORDS[1 - tr[i].word];
+                if (largestIs(o[i], chunkOf(tr[i].word), s.gammaL())) chunk++;
+                if (o[i].firstCross[w[1]] >= 0f) mid++;
+                if (o[i].firstCross[rv[1]] < 0f && o[i].firstCross[rv[2]] < 0f) rivalFree++;
+                if (o[i].leadAtFinal == chunkOf(tr[i].word)) lead++;
+                if (o[i].leadAtFinal == o[i].winner()) leadWon++;
+                int noiseLead = tr[i].noiseCount2 >= tr[i].noiseCount4 ? CHUNK_OF_WORD_A : CHUNK_OF_WORD_B;
+                if (o[i].winner() == noiseLead) noiseWon++;
+            }
+            diag.append(String.format("chunkWins %d/%d, midPerceived %d, rivalSilent %d, chunkLeadingAtFinalOnset %d, winnerWasLeadAtFinalOnset %d, winnerWasNoiseLead(n2>=n4) %d; ",
+                                      chunk, ROUND, mid, rivalFree, lead, leadWon, noiseWon));
+            return new int[] {k, ROUND};
+        };
+    }
+
+    /** W2b: silence replaces the middle item; the middle item is never perceived (no restoration). */
+    static Claim w2Silence() {
+        return (s, from, diag) -> {
+            Trial[] tr = draw("W2S", from, ROUND, (r, i) -> word(r, i % 2, Noise.NONE, true, 0));
+            Obs[] o = run(s, tr, HORIZON_MS, false);
+            int k = 0;
+            for (int i = 0; i < ROUND; i++) {
+                if (o[i].firstCross[WORDS[tr[i].word][1]] < 0f) k++;
+            }
+            return new int[] {k, ROUND};
+        };
+    }
+
+    /** W2c: silence replaces the middle item; the word chunk is still the largest at 600 ms (Sec. IV C, Fig 5). */
+    static Claim w2SilenceChunk() {
+        return (s, from, diag) -> {
+            Trial[] tr = draw("W2S", from, ROUND, (r, i) -> word(r, i % 2, Noise.NONE, true, 0));
+            Obs[] o = run(s, tr, HORIZON_MS, false);
+            int k = 0;
+            float latestWin = 0f, earliestLoss = 1e9f;
+            for (int i = 0; i < ROUND; i++) {
+                if (largestIs(o[i], chunkOf(tr[i].word), s.gammaL())) {
+                    k++;
+                    latestWin = Math.max(latestWin, tr[i].finalOnset);
+                } else {
+                    earliestLoss = Math.min(earliestLoss, tr[i].finalOnset);
+                }
+            }
+            diag.append(String.format("final item onset (ms): latest win %.0f, earliest loss %.0f; ", latestWin,
+                                      earliestLoss));
+            return new int[] {k, ROUND};
+        };
+    }
+
+    /**
+     * W3: the same prefix and the same noise draw followed by 3 and by 5; each restores its own word. Members 2i and
+     * 2i+1 share timings and the noise stream; they differ in the final item only.
+     */
+    static Claim w3(Noise noise) {
+        return (s, from, diag) -> {
+            int pairs = ROUND / 2;
+            Trial[] tr = new Trial[ROUND];
+            for (int p = 0; p < pairs; p++) {
+                Trial a = word(new SplittableRandom(seedFor("W3" + noise, from / 2 + p)), WORD_A, noise, false, 0);
+                Trial b = word(new SplittableRandom(seedFor("W3" + noise, from / 2 + p)), WORD_B, noise, false, 0);
+                tr[2 * p] = a;
+                tr[2 * p + 1] = b;
+            }
+            Obs[] o = run(s, tr, HORIZON_MS, false);
+            int k = 0, same = 0, late = 0, lateOf = 0;
+            for (int p = 0; p < pairs; p++) {
+                Obs a = o[2 * p], b = o[2 * p + 1];
+                boolean ra = restored(a, tr[2 * p], s.gammaL()), rb = restored(b, tr[2 * p + 1], s.gammaL());
+                if (ra && rb) k++;
+                if (a.winner() == b.winner()) same++;
+                for (int q : new int[] {2 * p, 2 * p + 1}) {
+                    int mid = WORDS[tr[q].word][1];
+                    if (restored(o[q], tr[q], s.gammaL())) {
+                        lateOf++;
+                        if (o[q].firstCross[mid] >= tr[q].finalOnset) late++;
+                    }
+                }
+            }
+            diag.append(String.format("pairsWithSameWinner %d/%d, restoredItemFirstPerceivedAfterFinalOnset %d/%d; ", same,
+                                      pairs, late, lateOf));
+            return new int[] {k, pairs};
+        };
+    }
+
+    /** W4a: bounded and finite under random item, noise and 1-10x amplitude stress, 1500 ms. */
+    static Claim w4Bounded() {
+        return (s, from, diag) -> {
+            Trial[] tr = draw("W4B", from, ROUND, (r, i) -> stress(r, i % 2 == 0 ? Noise.RANDOM : Noise.DET));
+            Obs[] o = run(s, tr, 1500f, true);
+            int k = 0;
+            float worst = 0f;
+            for (Obs x : o) {
+                worst = Math.max(worst, x.maxExceed);
+                if (!x.nonFinite && x.maxExceed <= 1e-3f) k++;
+            }
+            diag.append(String.format("worstExcursion %.2e; ", worst));
+            return new int[] {k, ROUND};
+        };
+    }
+
+    /** W4b: a noise burst alone (50 ms, random or deterministic) leaves every chunk at or below gamma_L. */
+    static Claim w4NoChunkFromNoise() {
+        return (s, from, diag) -> {
+            Trial[] tr = draw("W4N", from, ROUND, (r, i) -> noiseOnly(r, i % 2 == 0 ? Noise.RANDOM : Noise.DET));
+            Obs[] o = run(s, tr, HORIZON_MS, false);
+            int k = 0, percepts = 0;
+            float worst = 0f;
+            for (Obs x : o) {
+                float m = 0f;
+                for (int j = 0; j < C; j++) m = Math.max(m, x.clMax[j]);
+                worst = Math.max(worst, m);
+                if (m <= s.gammaL()) k++;
+                for (int i = 0; i < N; i++) if (x.firstCross[i] >= 0f) { percepts++; break; }
+            }
+            diag.append(String.format("maxChunkActivity %.3f, trials with an item perceived %d/%d; ", worst, percepts, ROUND));
+            return new int[] {k, ROUND};
+        };
+    }
+
+    /** W4c: with no input every state stays exactly at its start for 1500 ms (one deterministic run, reported as n = 1). */
+    static Claim w4Rest() {
+        return (s, from, diag) -> {
+            CartwordCircuit c = s.circuit().apply(1);
+            float[] a = new float[CartwordCircuit.MEMBER_STATE], b = new float[CartwordCircuit.MEMBER_STATE];
+            c.read(0, a);
+            for (long k = 0; k < 1500L * 40; k++) c.step(CartwordProtocol.DT);
+            c.read(0, b);
+            return new int[] {java.util.Arrays.equals(a, b) ? 1 : 0, 1};
+        };
+    }
+
+    // ------------------------------------------------------------------ driver
+
+    static List<java.util.concurrent.Callable<Verdict>> tasks(List<Setting> settings, boolean skipDiag) {
+        List<java.util.concurrent.Callable<Verdict>> t = new ArrayList<>();
+        for (Setting s : settings) {
+            t.add(() -> score("W1 word chunk wins", s, w1()));
+            t.add(() -> score("W2a restoration, noise deterministic 1/5", s, w2(Noise.DET)));
+            t.add(() -> score("W2a restoration, noise random per step", s, w2(Noise.RANDOM)));
+            t.add(() -> score("W2b silence, middle item never perceived", s, w2Silence()));
+            t.add(() -> score("W2c silence, word chunk still wins", s, w2SilenceChunk()));
+            t.add(() -> score("W3 backward effect, noise deterministic 1/5", s, w3(Noise.DET)));
+            t.add(() -> score("W3 backward effect, noise random per step", s, w3(Noise.RANDOM)));
+            t.add(() -> score("W4a bounded and finite", s, w4Bounded()));
+            t.add(() -> score("W4b noise alone makes no chunk", s, w4NoChunkFromNoise()));
+            t.add(() -> {
+                Verdict v = score("W4c rest stays exactly at rest", s, w4Rest());
+                return v;
+            });
+        }
+        return t;
+    }
+
+    public static void main(String[] args) throws Exception {
+        List<Setting> settings = new ArrayList<>();
+        for (String n : args[0].split(",")) {
+            settings.add(named(n));
+        }
+        int threads = args.length > 2 ? Integer.parseInt(args[2]) : Runtime.getRuntime().availableProcessors();
+        ExecutorService ex = Executors.newFixedThreadPool(threads);
+        List<String> lines = new ArrayList<>();
+        lines.add("test\tsetting\tk\tn\trate\twilson_lo\twilson_hi\tverdict\tdiagnostics");
+        try {
+            List<Future<Verdict>> fs = new ArrayList<>();
+            for (var t : tasks(settings, false)) fs.add(ex.submit(t));
+            for (Future<Verdict> f : fs) lines.add(f.get().line());
+        } finally {
+            ex.shutdownNow(); // a failed task must not leave idle pool threads holding the JVM (and the lab grant) open
+        }
+        PrintStream out = System.out;
+        lines.forEach(out::println);
+        Path file = Path.of(args[1]);
+        if (file.getParent() != null) Files.createDirectories(file.getParent());
+        Files.write(file, lines);
+    }
+}
