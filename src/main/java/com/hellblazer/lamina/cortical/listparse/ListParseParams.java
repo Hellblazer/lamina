@@ -5,10 +5,8 @@ package com.hellblazer.lamina.cortical.listparse;
  * The constants of LIST PARSE eqs 2, 3 and 5 (Grossberg &amp; Pearson 2008, Appendix A.3-A.5, pp. 96-98 of the
  * manuscript), and the reading options the printed text leaves open, as data.
  *
- * <p>The fields are copied from the legacy {@code dynamics.ListParseMaskingField.Params} and
- * {@code ListParseWorkingMemory} rather than reused: ART-q1c2.6 deletes those classes, and the kit package
- * must not depend on them. The values are the same floats, so a description built from the legacy classes
- * runs the same equations.
+ * <p>The fields were copied from the legacy masking field and working memory (deleted in RDR-099 Phase 4) and
+ * are the same floats.
  *
  * <p>The options, each fixed at construction so no role kernel branches on it:
  * <ul>

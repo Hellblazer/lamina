@@ -1,9 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package com.hellblazer.lamina.cortical.listparse;
 
-import com.hellblazer.lamina.dynamics.ListParseCircuit;
-import com.hellblazer.lamina.dynamics.ListParseMaskingField;
-import com.hellblazer.lamina.dynamics.ListParseWorkingMemory;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
@@ -328,57 +325,34 @@ class ListParseG08GateTest {
     }
 
     /**
-     * Cross-check against the legacy double accumulation in {@code ListParseFigure13Test.weightsUnmoved} (legacy
-     * {@link ListParseCircuit}, top-down off, same protocol, dt 5e-5, 30 time units): the legacy drift of W and of M
-     * from .001 is the first-order change A - W0 B, Am - W0 Bm of this test, apart from the legacy's W moving by at most
-     * 7e-5 during the window (which changes the W B term by under 1e-9 relative to A). The two circuits are separate
-     * implementations in FP32 and the measured relative difference is 3e-6 (W) and 4e-6 (M); the tolerance is 1e-3,
-     * 250 times that and far below what a wrong gate, a missing d1 X_i, a wrong window or a wrong Y term does (tens of
-     * percent). The A - W0 B figure is dominated by A (W0 B is about 1e-3 of it), so the h1 coefficient is held by
-     * {@link #eq6IntegrandAgainstItsFixedPoint}, not here.
+     * The kit's first-order change A - W0 B, Am - W0 Bm (top-down off, the same protocol, dt 5e-5, 30 time units)
+     * against the drift the legacy circuit's double accumulation gave: max|W - .001| = 7.254832e-7 and
+     * max|M - .001| = 2.858455e-6. Provenance: the legacy circuit with the legacy working memory's b = .7, run by this
+     * protocol with eqs 6 and 8 accumulated in double from its trajectory (the accumulation of
+     * {@code ListParseFigure13Test.weightsUnmoved}, eq 6's sum over every item), at the commit that deleted the legacy
+     * classes (RDR-099 Phase 4, lamina develop cc4e5e9). The legacy W moved by at most 7e-5 during the window, which
+     * changes the W B term by under 1e-9 relative to A. The two circuits were separate implementations in FP32 and the
+     * measured relative difference was 3e-6 (W) and 4e-6 (M); the tolerance is 1e-3, 250 times that and far below what
+     * a wrong gate, a missing d1 X_i, a wrong window or a wrong Y term does (tens of percent). The A - W0 B figure is
+     * dominated by A (W0 B is about 1e-3 of it), so the h1 coefficient is held by {@link #eq6IntegrandAgainstItsFixedPoint},
+     * not here.
      */
     @Test
     void firstOrderChangeMatchesLegacyDrift() {
         Run off = drive(false, ListParseProtocol.STEPS_PER_UNIT);
-        var circ = ListParseCircuit.prefixes(N, ListParseWorkingMemory.PUBLISHED_B,
-                                             ListParseMaskingField.Params.published());
-        var f = circ.field();
-        var in = new float[N];
-        double[][] wd = new double[N][N], md = new double[N][N];
-        for (var r : wd) Arrays.fill(r, W0);
-        for (var r : md) Arrays.fill(r, W0);
-        double dt = 5e-5f;
-        for (int s = 0; s < 30 * 20_000; s++) {
-            var x = circ.memory().x();
-            var y = circ.memory().y();
-            for (int j = 0; j < N; j++) {
-                double cj = Math.max(f.c()[j], 0);
-                double g = Math.pow(cj, 3) / (1e-15 + Math.pow(cj, 3));
-                double sum = 0;
-                for (int i = 0; i < N; i++) sum += x[i]; // eq 6's sum over every item l != i
-                for (int i = 0; i <= j; i++) wd[j][i] += dt * g * ((1 - wd[j][i]) * x[i] - 2 * wd[j][i] * (sum - x[i]));
-                for (int i = 0; i < N; i++) md[j][i] += dt * g * (y[i] - md[j][i]);
-            }
-            int k = s / (5 * 20_000);
-            Arrays.fill(in, 0f);
-            if (k < N && s % (5 * 20_000) < 20_000) in[k] = 0.1f;
-            circ.step(in, 5e-5f);
-        }
-        double legacyW = 0, legacyM = 0, kitW = 0, kitM = 0;
+        double legacyW = 7.254831986781493E-7, legacyM = 2.8584551011556596E-6; // the legacy drift, as above
+        double kitW = 0, kitM = 0;
         for (int j = 0; j < N; j++) {
             for (int i = 0; i <= j; i++) {
-                legacyW = Math.max(legacyW, Math.abs(wd[j][i] - W0));
                 kitW = Math.max(kitW, Math.abs(off.a[j][i] - W0 * off.b[j][i]));
             }
             for (int i = 0; i < N; i++) {
-                legacyM = Math.max(legacyM, Math.abs(md[j][i] - W0));
                 kitM = Math.max(kitM, Math.abs(off.am[j][i] - W0 * off.bm[j]));
             }
         }
         System.out.println(String.format(Locale.ROOT,
                 "legacy double drift max|W-.001| %.4e vs kit A - W0 B %.4e (rel %.2e); max|M-.001| %.4e vs Am - W0 Bm %.4e (rel %.2e)",
                 legacyW, kitW, rel(kitW, legacyW), legacyM, kitM, rel(kitM, legacyM)));
-        assertTrue(legacyW > 1e-9 && legacyM > 1e-9, "the legacy drift is live");
         assertEquals(legacyW, kitW, 1e-3 * legacyW, "eq 6 first-order change against the legacy drift");
         assertEquals(legacyM, kitM, 1e-3 * legacyM, "eq 8 first-order change against the legacy drift");
     }

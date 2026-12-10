@@ -4,8 +4,8 @@ package com.hellblazer.lamina.dynamics;
 import java.util.Random;
 
 /**
- * Grossberg &amp; Pearson (2008) immediate serial recall protocol on a {@link Memory} (the legacy
- * {@link ListParseWorkingMemory}, or the working memory of the kit circuit behind the same interface):
+ * Grossberg &amp; Pearson (2008) immediate serial recall protocol on a {@link Memory} (the working memory of the
+ * kit circuit behind the same interface):
  * list presentation, the recall cue, and the noise / threshold / sort readout (Sections 5.2–5.6,
  * Appendix A.2, Table 3).
  *
@@ -48,7 +48,7 @@ public final class ListParseSerialRecall {
 
     /**
      * What a recall run needs of a working memory: clear it, step it with the item input, read layer 6.
-     * {@link ListParseWorkingMemory} implements it; so does the kit subject of the LIST PARSE tests.
+     * The kit subject of the LIST PARSE tests implements it.
      */
     public interface Memory {
         int getCapacity();

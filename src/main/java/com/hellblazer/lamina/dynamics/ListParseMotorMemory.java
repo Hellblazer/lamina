@@ -5,8 +5,8 @@ import java.util.Arrays;
 
 /**
  * LIST PARSE motor working memory, VITE trajectory generator and motor volition, Grossberg &amp;
- * Pearson (2008) Appendix A.6–A.9, Eqs (9)–(21). It reads the layer 6 gradient Y of
- * {@link ListParseWorkingMemory} and performs it as a sequence of movements.
+ * Pearson (2008) Appendix A.6–A.9, Eqs (9)–(21). It reads the layer 6 gradient Y of the LIST PARSE working
+ * memory (layers 4 and 6 of the kit circuit) and performs it as a sequence of movements.
  *
  * <pre>
  *  2 dF_i/dt = -.1F_i + (1-F_i)[(1+G) f3(F_i) + E_i + (1-f4(G)) f5(Y_i)]

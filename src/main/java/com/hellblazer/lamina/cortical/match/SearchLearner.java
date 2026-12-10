@@ -40,7 +40,7 @@ public final class SearchLearner {
     public record Trial(int number, int chunk, int winner, int cross, int end, int shut, float match) {}
 
     /** A gate above this level counts a chunk as passed over: a charged gate need only hold its chunk below the selection level. */
-    static final float SHUT = 0.05f;
+    static final float SHUT = 0.05f; // engineering: count threshold only (RDR-100, lamina-63u), a quarter of the eq 11 selection level .2
 
     private final Kg14Description description;
     private final double dt;

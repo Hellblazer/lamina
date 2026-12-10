@@ -4,52 +4,36 @@ package com.hellblazer.lamina.dynamics;
 import com.hellblazer.lamina.cortical.listparse.ListParseDescription;
 import com.hellblazer.lamina.cortical.listparse.ListParseKitCircuit;
 import com.hellblazer.lamina.cortical.listparse.ListParseParams;
-import org.junit.jupiter.api.extension.AfterAllCallback;
-import org.junit.jupiter.api.extension.AfterEachCallback;
-import org.junit.jupiter.api.extension.BeforeAllCallback;
-import org.junit.jupiter.api.extension.BeforeEachCallback;
-import org.junit.jupiter.api.extension.ExtensionContext;
+import com.hellblazer.lamina.cortical.pathway.Precision;
 
-import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.List;
 
 /**
- * The surface a moved LIST PARSE test may use (RDR-094 Step 2): construction from a
+ * The surface a LIST PARSE test may use (RDR-094 Step 2, RDR-099 Phase 4): construction from a
  * {@link ListParseDescription}, reset, one step of the whole circuit, member 0 of each population copied out,
- * and the description values the tests read (chunk size, overlap, masking denominator, parameters). One
- * implementation per circuit: {@link Impl#LEGACY} wraps {@link ListParseCircuit}, {@link Impl#KIT} wraps
- * {@link ListParseKitCircuit} at batch size 1. {@link ListParseSplitTest} decides in code which tests move.
+ * and the description values the tests read (chunk size, overlap, masking denominator, parameters). The one
+ * implementation, {@link Kit}, wraps {@link ListParseKitCircuit} at batch size 1, frozen or with eqs 6 and 8
+ * attached ({@link Precision}).
  *
- * <p>The legacy circuit runs as the original tests ran it, learning on ({@code Params.published()}); a moved
- * test is valid only if that leaves W and M bit-identical. {@link WeightsUnchanged} checks every legacy
- * subject a moved test can read, after each moved test, outside the test body.
- *
- * <p>Three builders beyond {@link Impl#build}, each for a test the plain builder cannot serve (lamina-s3h):
- * {@link Impl#workingMemory} is layers 4 and 6 alone, the circuit with an inert chunk field (W = M = 0, so C
- * stays 0, the legacy gate f2(0) is 0 and nothing moves); {@link Impl#frozen} is the circuit with the
- * legacy learning off, for a test that sets an active chunk, whose legacy learning-on run would move W or M
- * (the kit has none) or whose original ran with learning off; and {@link #load} sets the activities from
- * outside, as a test that wrote the legacy arrays did. {@link WeightsUnchanged} also checks, after each moved
- * test, that the chunk of every {@code workingMemory} subject, kit or legacy, is exactly 0.
+ * <p>Builders on {@link Impl}: {@link Impl#build} is the frozen circuit (no law, the bit-identical frozen path);
+ * {@link Impl#learning} attaches eqs 6 and 8 (COMPENSATED, the production state, or PLAIN_FP32, the FP32 absorption
+ * path); {@link Impl#workingMemory} is layers 4 and 6 alone, the circuit with an inert chunk field (W = M = 0, so C
+ * stays 0 and nothing moves); {@link #load} sets the activities from outside.
  */
 interface ListParseSubject extends ListParseSerialRecall.Memory {
 
-    enum Impl {
-        LEGACY, KIT;
+    /** Builders, one per kind of subject. */
+    final class Impl {
+        private Impl() {}
 
-        /** A subject built from the description, with learning frozen on the kit. */
-        ListParseSubject build(ListParseDescription d) {
-            return this == LEGACY ? new Legacy(d, false) : new Kit(d);
+        /** A frozen subject (no law) built from the description. */
+        static Kit build(ListParseDescription d) {
+            return new Kit(d, null);
         }
 
-        /**
-         * As {@link #build}, with the legacy learning off (the kit has none). For a test that sets an active
-         * chunk from outside: the legacy learning-on run moves W or M, so {@link WeightsUnchanged} could not
-         * hold it, and the weights the test reads are the weights the kit holds.
-         */
-        ListParseSubject frozen(ListParseDescription d) {
-            return this == LEGACY ? new Legacy(d, true) : new Kit(d);
+        /** A subject with eqs 6 and 8 attached at the given precision. */
+        static Kit learning(ListParseDescription d, Precision precision) {
+            return new Kit(d, precision);
         }
 
         /**
@@ -57,20 +41,18 @@ interface ListParseSubject extends ListParseSerialRecall.Memory {
          * one chunk has W = M = 0, so the chunk stays at 0 and the weights do not move, with b = {@code b} and
          * the published e and F.
          */
-        ListParseSubject workingMemory(int items, float b) {
-            var s = build(new ListParseDescription(items, new int[][] {{0}}, new float[items], new float[items],
-                                                   ListParseParams.published().withB(b)));
-            WeightsUnchanged.INERT.add(s); // the harness checks the chunk stays exactly 0
-            return s;
+        static Kit workingMemory(int items, float b) {
+            return build(new ListParseDescription(items, new int[][] {{0}}, new float[items], new float[items],
+                                                  ListParseParams.published().withB(b)));
         }
 
-        /** As {@code ListParseCircuit.prefixes(n, b, params)}: chunk k connected to items 0..k. */
-        ListParseSubject prefixes(int items, float b, ListParseParams p) {
+        /** Chunk k connected to items 0..k. */
+        static Kit prefixes(int items, float b, ListParseParams p) {
             return build(ListParseDescription.prefixes(items, p.withB(b)));
         }
 
-        /** As {@code ListParseCircuit.of(n, chunks, b, params)}. */
-        ListParseSubject of(int items, int[][] chunks, float b, ListParseParams p) {
+        /** The chunks of {@code chunks}, W = M = .001. */
+        static Kit of(int items, int[][] chunks, float b, ListParseParams p) {
             return build(ListParseDescription.of(items, chunks, p.withB(b)));
         }
     }
@@ -108,88 +90,27 @@ interface ListParseSubject extends ListParseSerialRecall.Memory {
 
     ListParseParams params();
 
-    /** The legacy circuit, configured from the description; W and M written from it. */
-    final class Legacy implements ListParseSubject {
-        private static final List<Legacy> LIVE = new ArrayList<>();
-
-        private final ListParseDescription d;
-        private final ListParseCircuit circuit;
-        private final float[] w0;
-        private final float[] m0;
-
-        Legacy(ListParseDescription d, boolean frozen) {
-            ListParseParams p = d.params();
-            if (p.itemDecay() != ListParseWorkingMemory.DECAY) {
-                throw new IllegalArgumentException("legacy item decay is fixed at " + ListParseWorkingMemory.DECAY);
-            }
-            var pub = ListParseMaskingField.Params.published();
-            var lp = new ListParseMaskingField.Params(p.chunkDecay(), p.excitationGain(), p.normalizer(),
-                                                      p.selfExcitation(), p.inhibitionGain(), p.f1Half(), pub.f2Half(),
-                                                      pub.a1(), pub.d1(), pub.h1(), pub.a2(), p.initialWeight(),
-                                                      p.initialWeight(), p.rectifyF1(), pub.rectifyF2(),
-                                                      p.selfInhibition(), pub.surroundAllItems(),
-                                                      pub.learning() && !frozen, p.inputFromLayer6());
-            int n = d.items(), nc = d.chunkCount();
-            var field = new ListParseMaskingField(n, d.chunks(), lp);
-            float[] w = d.w(), m = d.m();
-            for (int j = 0; j < nc; j++) {
-                for (int i = 0; i < n; i++) {
-                    field.w()[j * n + i] = w[i * nc + j];
-                }
-            }
-            System.arraycopy(m, 0, field.m(), 0, m.length);
-            this.d = d;
-            this.circuit = new ListParseCircuit(new ListParseWorkingMemory(n, p.e(), p.surround(), p.b()), field,
-                                                p.topDown());
-            this.w0 = field.w().clone();
-            this.m0 = field.m().clone();
-            LIVE.add(this);
-        }
-
-        @Override public int getCapacity() { return d.items(); }
-
-        @Override public boolean topDown() { return circuit.topDownFeedback(); }
-
-        @Override public void reset() { circuit.reset(); }
-
-        @Override public void step(float[] input, float dt) { circuit.step(input, dt); }
-
-        @Override
-        public void load(float[] x, float[] y, float[] c) {
-            System.arraycopy(x, 0, circuit.memory().x(), 0, d.items());
-            System.arraycopy(y, 0, circuit.memory().y(), 0, d.items());
-            System.arraycopy(c, 0, circuit.field().c(), 0, d.chunkCount());
-        }
-
-        @Override public float[] x() { return circuit.memory().x().clone(); }
-
-        @Override public float[] y() { return circuit.memory().y().clone(); }
-
-        @Override public float[] c() { return circuit.field().c().clone(); }
-
-        @Override public int chunkSize(int j) { return circuit.field().chunkSize(j); }
-
-        @Override public int overlap(int j, int k) { return circuit.field().overlap(j, k); }
-
-        @Override public double denominator(int j) { return circuit.field().denominator(j); }
-
-        @Override public ListParseParams params() { return d.params(); }
-
-        /** W and M as constructed, bit for bit. */
-        boolean weightsUnchanged() {
-            return Arrays.equals(w0, circuit.field().w()) && Arrays.equals(m0, circuit.field().m());
-        }
-    }
-
-    /** The kit circuit at batch size 1. */
+    /** The kit circuit at batch size 1, with or without eqs 6 and 8. */
     final class Kit implements ListParseSubject {
         private final ListParseKitCircuit circuit;
         private final float[] state;
+        private final int items;
+        private final int chunks;
+        private final ListParseDescription description;
 
         Kit(ListParseDescription d) {
-            this.circuit = new ListParseKitCircuit(d, 1);
-            this.state = new float[circuit.memberState()];
+            this(d, null);
         }
+
+        Kit(ListParseDescription d, Precision learning) {
+            this.circuit = new ListParseKitCircuit(d, 1, learning);
+            this.state = new float[circuit.memberState()];
+            this.items = d.items();
+            this.chunks = d.chunkCount();
+            this.description = d;
+        }
+
+        ListParseKitCircuit circuit() { return circuit; }
 
         @Override public int getCapacity() { return circuit.items(); }
 
@@ -223,6 +144,15 @@ interface ListParseSubject extends ListParseSerialRecall.Memory {
 
         @Override public float[] c() { return slice(2 * circuit.items(), circuit.chunks()); }
 
+        /** X_i, without a copy of the whole state. */
+        float x(int i) { return circuit.x(i, 0); }
+
+        /** Y_i, without a copy of the whole state. */
+        float y(int i) { return circuit.y(i, 0); }
+
+        /** C_j, without a copy of the whole state. */
+        float c(int j) { return circuit.c(j, 0); }
+
         @Override public int chunkSize(int j) { return circuit.description().chunkSize(j); }
 
         @Override public int overlap(int j, int k) { return circuit.description().overlap(j, k); }
@@ -230,87 +160,90 @@ interface ListParseSubject extends ListParseSerialRecall.Memory {
         @Override public double denominator(int j) { return circuit.description().maskingDenominator(j); }
 
         @Override public ListParseParams params() { return circuit.description().params(); }
-    }
 
-    /**
-     * W and M are unmoved in every legacy subject a moved test (one that takes an {@link Impl}) can read: those
-     * built in {@code @BeforeAll} (shared runs) and those built during the test. A moved test whose legacy run
-     * moved a weight is not a valid move, so the test fails here. A legacy-only test's own subjects are dropped
-     * unchecked; the shared ones stay. After the class, at least one subject must have been checked if any
-     * moved test ran, so a class whose tests build nothing on the legacy side cannot pass the check vacuously.
-     */
-    final class WeightsUnchanged implements BeforeAllCallback, BeforeEachCallback, AfterEachCallback, AfterAllCallback {
-        private static final ExtensionContext.Namespace NS = ExtensionContext.Namespace.create(WeightsUnchanged.class);
-        /** Every {@link Impl#workingMemory} subject, either implementation: its chunk must stay exactly 0. */
-        static final List<ListParseSubject> INERT = new ArrayList<>();
-
-        @Override
-        public void beforeAll(ExtensionContext context) {
-            Legacy.LIVE.clear(); // nothing from an earlier class
-            INERT.clear();
-            context.getStore(NS).put("moved", 0);
-            context.getStore(NS).put("checked", 0);
-        }
-
-        @Override
-        public void beforeEach(ExtensionContext context) {
-            context.getStore(NS).put("mark", Legacy.LIVE.size());
-            context.getStore(NS).put("markInert", INERT.size());
-        }
-
-        @Override
-        public void afterEach(ExtensionContext context) {
-            int mark = context.getStore(NS).get("mark", Integer.class);
-            var own = Legacy.LIVE.subList(mark, Legacy.LIVE.size());
-            var ownInert = INERT.subList(context.getStore(NS).get("markInert", Integer.class), INERT.size());
-            try {
-                if (!Arrays.asList(context.getRequiredTestMethod().getParameterTypes()).contains(Impl.class)) {
-                    return; // legacy-only: nothing moved, its own subjects are not checked
-                }
-                var classStore = classContext(context).getStore(NS);
-                classStore.put("moved", classStore.get("moved", Integer.class) + 1);
-                int checked = 0;
-                for (ListParseSubject s : INERT) {
-                    for (float c : s.c()) {
-                        if (c != 0f) {
-                            throw new AssertionError(context.getRequiredTestMethod().getName() + " "
-                                                     + context.getDisplayName() + ": the inert chunk of a working "
-                                                     + "memory left 0 (" + s.getClass().getSimpleName() + " C = " + c + ")");
-                        }
-                    }
-                }
-                for (Legacy s : Legacy.LIVE) {
-                    if (!s.weightsUnchanged()) {
-                        throw new AssertionError(context.getRequiredTestMethod().getName() + " "
-                                                 + context.getDisplayName() + ": the legacy run moved W or M ("
-                                                 + s.d.params() + ")");
-                    }
-                    checked++;
-                }
-                classStore.put("checked", classStore.get("checked", Integer.class) + checked);
-            } finally {
-                own.clear(); // this test's subjects go; the shared @BeforeAll ones stay
-                ownInert.clear();
+        /** The tap of W for chunk j and item i, or -1 when the item is not in the chunk. */
+        private int tap(int j, int i) {
+            if (circuit.instar() == null) return -1;
+            var rows = circuit.instar().weights();
+            for (int p = rows.start()[j]; p < rows.start()[j + 1]; p++) {
+                if (rows.column()[p] == i) return p;
             }
+            return -1;
         }
 
-        /** The class's context: a parameterized invocation sits two levels below it. */
-        private static ExtensionContext classContext(ExtensionContext c) {
-            while (c.getTestMethod().isPresent()) {
-                c = c.getParent().orElseThrow();
-            }
-            return c;
+        /** Eq 6's W_ij, the float the kernel reads (hi); 0 off the chunk. */
+        float wHi(int j, int i) {
+            if (circuit.instar() == null) return description.w()[i * chunks + j];
+            int p = tap(j, i);
+            return p < 0 ? 0f : circuit.instar().weights().value()[p];
         }
 
-        @Override
-        public void afterAll(ExtensionContext context) {
-            int moved = context.getStore(NS).get("moved", Integer.class);
-            int checked = context.getStore(NS).get("checked", Integer.class);
-            Legacy.LIVE.clear();
-            INERT.clear();
-            if (moved > 0 && checked == 0) {
-                throw new AssertionError(context.getDisplayName() + ": " + moved
-                                         + " moved test(s) ran and no legacy subject was checked");
+        /** Eq 6's W_ij, the exact value hi - lo; 0 off the chunk. */
+        double w(int j, int i) {
+            if (circuit.instar() == null) return description.w()[i * chunks + j];
+            int p = tap(j, i);
+            return p < 0 ? 0.0 : circuit.instar().exact(p);
+        }
+
+        /** Eq 8's M_ji, the float the kernel reads (hi). */
+        float mHi(int j, int i) {
+            if (circuit.outstar() == null) return description.m()[j * items + i];
+            int p = i * chunks + j;
+            return (float) (circuit.outstar().exact(p) + circuit.outstar().lo(p));
+        }
+
+        /** Eq 8's M_ji, the exact value hi - lo. */
+        double m(int j, int i) {
+            return circuit.outstar() == null ? description.m()[j * items + i] : circuit.outstar().exact(i * chunks + j);
+        }
+
+        /** Every W entry hi, row-major {@code [chunk][item]}. */
+        float[] wHi() {
+            var out = new float[chunks * items];
+            for (int j = 0; j < chunks; j++) for (int i = 0; i < items; i++) out[j * items + i] = wHi(j, i);
+            return out;
+        }
+
+        /** Every W entry exact, row-major {@code [chunk][item]}. */
+        double[] w() {
+            var out = new double[chunks * items];
+            for (int j = 0; j < chunks; j++) for (int i = 0; i < items; i++) out[j * items + i] = w(j, i);
+            return out;
+        }
+
+        /** Every M entry exact, row-major {@code [chunk][item]}. */
+        double[] m() {
+            var out = new double[chunks * items];
+            for (int j = 0; j < chunks; j++) for (int i = 0; i < items; i++) out[j * items + i] = m(j, i);
+            return out;
+        }
+
+        /** Every M entry hi, row-major {@code [chunk][item]}. */
+        float[] mHi() {
+            var out = new float[chunks * items];
+            for (int j = 0; j < chunks; j++) for (int i = 0; i < items; i++) out[j * items + i] = mHi(j, i);
+            return out;
+        }
+
+        /** Eq 4: f1 of {@code [c]+}, in double. */
+        double f1(double c) { return hill(c, params().f1Half()); }
+
+        /** Eq 7: f2 of {@code [c]+}, in double. */
+        double f2(double c) { return hill(c, ListParseParams.F2_HALF); }
+
+        private static double hill(double c, double half) {
+            if (c <= 0) return 0;
+            double c3 = c * c * c;
+            return c3 / (half * half * half + c3);
+        }
+
+        /** Eq 3's top-down sum {@code out_i = Σ_j f1(C_j) M_ji}. */
+        void feedback(float[] out) {
+            Arrays.fill(out, 0f);
+            for (int j = 0; j < chunks; j++) {
+                double g = f1(c(j));
+                if (g == 0) continue;
+                for (int i = 0; i < items; i++) out[i] += (float) (g * m(j, i));
             }
         }
     }

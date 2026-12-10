@@ -314,6 +314,44 @@ class ListParseKitTest {
         assertTrue(top > 10 * ListParseParams.F1_HALF, "largest chunk over the run " + top);
     }
 
+    /**
+     * A step with eqs 6 and 8 attached allocates nothing, at both precisions ({@link #stepDoesNotAllocate} has no law).
+     * Four unmeasured passes, then the measured one; a weight of each law must have moved inside the measured steps, so
+     * the update loops ran and not only their early-out on a shut gate.
+     */
+    @Test
+    void stepWithTheLawDoesNotAllocate() {
+        var mx = (com.sun.management.ThreadMXBean) ManagementFactory.getThreadMXBean();
+        assertTrue(mx.isThreadAllocatedMemorySupported() && mx.isThreadAllocatedMemoryEnabled(),
+                   "per-thread allocation counter unavailable: a zero would mean nothing");
+        long tid = Thread.currentThread().threadId();
+        long t0 = mx.getThreadAllocatedBytes(tid);
+        sink = new float[1024];
+        assertTrue(mx.getThreadAllocatedBytes(tid) - t0 >= 4096, "the counter missed a 4 KB allocation");
+        ListParseDescription d = seeded(5, CHUNKS, ListParseParams.published().withTopDown(true), 7L);
+        ListParseProtocol p = ListParseProtocol.serial(0, 1, 2, 3, 4).withStepsPerUnit(1000);
+        int steps = 20_000;
+        float[][] rows = new float[steps / 100][5];
+        for (int t = 0; t < rows.length; t++) p.write(t * 100L, rows[t], 5, 0, 1);
+        for (var precision : com.hellblazer.lamina.cortical.pathway.Precision.values()) {
+            for (int pass = 0; pass < 4; pass++) drive(new ListParseKitCircuit(d, 1, precision), rows, steps, p.dt());
+            ListParseKitCircuit c = new ListParseKitCircuit(d, 1, precision);
+            var w0 = new double[c.instar().weights().value().length];
+            for (int q = 0; q < w0.length; q++) w0[q] = c.instar().exact(q);
+            var m0 = new double[d.items() * d.chunkCount()];
+            for (int q = 0; q < m0.length; q++) m0[q] = c.outstar().exact(q);
+            long before = mx.getThreadAllocatedBytes(tid);
+            drive(c, rows, steps, p.dt());
+            long bytes = mx.getThreadAllocatedBytes(tid) - before;
+            assertEquals(0L, bytes, "bytes allocated by " + steps + " steps with eqs 6 and 8 attached, " + precision);
+            int movedW = 0, movedM = 0;
+            for (int q = 0; q < w0.length; q++) if (c.instar().exact(q) != w0[q]) movedW++;
+            for (int q = 0; q < m0.length; q++) if (c.outstar().exact(q) != m0[q]) movedM++;
+            assertTrue(movedW > 0 && movedM > 0, "both laws moved a weight in the measured steps, " + precision
+                                                 + ": W " + movedW + ", M " + movedM);
+        }
+    }
+
     /** Steps the circuit through the rows; returns the largest chunk activity seen (primitive reads only). */
     private static float drive(ListParseKitCircuit c, float[][] rows, int steps, float dt) {
         float[] in = c.input();

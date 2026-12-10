@@ -2,7 +2,6 @@
 package com.hellblazer.lamina.cortical.kg14;
 
 import com.hellblazer.lamina.cortical.layer.Layer;
-import com.hellblazer.lamina.dynamics.GatedItemWorkingMemory;
 import com.hellblazer.lamina.dynamics.fidelity.OdeFidelityChecker;
 import com.hellblazer.lamina.dynamics.fidelity.OdeFidelityChecker.Sample;
 import com.hellblazer.lamina.dynamics.fidelity.Subjects;
@@ -24,8 +23,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * RDR-094 Step 3 gates on the KG14 selective field that run in seconds: A0 fidelity of eqs 2, 3, 6 and 7 on
- * the production class against {@link Kg14Equations} (double, independent); STORE 2 against
- * {@link GatedItemWorkingMemory}; the chunk enumeration and weights against the probe; the sums, the gate
+ * the production class against {@link Kg14Equations} (double, independent); STORE 2 against the legacy
+ * values written in at the deletion commit; the chunk enumeration and weights against the probe; the sums, the gate
  * placement, the protocol; batch members bit-identical to single runs; no allocation in a step; and every
  * list over 4 items (64 chunks) selected exactly, as the probe selects it.
  */
@@ -176,35 +175,52 @@ class Kg14KitTest {
     }
 
     /**
-     * STORE 2 on the kit against the legacy {@link GatedItemWorkingMemory} over the published pulse protocol
-     * (four items, eq 1): x and y agree at every step within the A0 tolerance, and while no item is on x does
-     * not move at all.
+     * STORE 2 (eqs 2 and 3, four items, eq 1 protocol, step 2^-8) against the x and y the legacy
+     * legacy gated item working memory (4 items) held at five steps, written in at the commit that deleted it (RDR-099
+     * Phase 4; lamina develop cc4e5e9, the class run by this protocol with its slots claimed): steps 384, 768, 1152
+     * and 1536 are the ends of the four pulse-and-interval pairs, 2304 the end of the 3 time units of retention.
+     * x and y agree within the A0 tolerance; while no item is on x does not move at all.
      */
     @Test
-    void store2AgreesWithGatedItemWorkingMemory() {
+    void store2AgreesWithTheLegacyValuesAtTheDeletionCommit() {
+        int[] marks = {384, 768, 1152, 1536, 2304};
+        float[][] legacyX = {
+            {0.0058326046f, 0.0f, 0.0f, 0.0f},
+            {0.0067408285f, 0.0058197235f, 0.0f, 0.0f},
+            {0.007834011f, 0.0066987886f, 0.005804883f, 0.0f},
+            {0.009063621f, 0.0077494816f, 0.00665072f, 0.0057879006f},
+            {0.009063621f, 0.0077494816f, 0.00665072f, 0.0057879006f}};
+        float[][] legacyY = {
+            {0.005700432f, 0.0f, 0.0f, 0.0f},
+            {0.0067172516f, 0.005687842f, 0.0f, 0.0f},
+            {0.007808704f, 0.0066758795f, 0.005673337f, 0.0f},
+            {0.009035183f, 0.0077251527f, 0.0066285715f, 0.0056567397f},
+            {0.009063598f, 0.00774947f, 0.006650708f, 0.005787889f}};
         int n = 4;
         int[] list = {0, 1, 2, 3};
         Kg14Circuit kit = new Kg14Circuit(Kg14Fixture.field(0, n), 1);
-        GatedItemWorkingMemory legacy = new GatedItemWorkingMemory(n);
-        while (legacy.getItemCount() < n) legacy.add();
-        float[] in = new float[n];
         float[] before = new float[n];
         int steps = (int) Math.round((list.length * (Kg14Params.ALPHA + Kg14Params.BETA) + 3) / STEP); // engineering: 3 time units of retention after the last item
-        int gapSteps = 0;
+        assertEquals(marks[marks.length - 1], steps);
+        int gapSteps = 0, m = 0;
         for (int s = 0; s < steps; s++) {
             Kg14Protocol.write(list, s, STEP, kit.input(), n, 0, 1);
-            Kg14Protocol.write(list, s, STEP, in, n, 0, 1);
             boolean silent = Kg14Protocol.itemAt(list, s, STEP) < 0;
             for (int i = 0; i < n; i++) before[i] = kit.x(i, 0);
             kit.step((float) STEP);
-            legacy.step(in, (float) STEP);
             for (int i = 0; i < n; i++) {
-                assertClose(legacy.x()[i], kit.x(i, 0), "x" + i + " step " + s);
-                assertClose(legacy.y()[i], kit.y(i, 0), "y" + i + " step " + s);
                 if (silent) assertEquals(before[i], kit.x(i, 0), "x" + i + " moved with no input, step " + s);
+            }
+            if (s + 1 == marks[m]) {
+                for (int i = 0; i < n; i++) {
+                    assertClose(legacyX[m][i], kit.x(i, 0), "x" + i + " step " + (s + 1));
+                    assertClose(legacyY[m][i], kit.y(i, 0), "y" + i + " step " + (s + 1));
+                }
+                m++;
             }
             if (silent) gapSteps++;
         }
+        assertEquals(marks.length, m);
         assertTrue(gapSteps > 0 && kit.x(3, 0) > 0f && kit.y(3, 0) > 0f, "the protocol stored all four items");
     }
 

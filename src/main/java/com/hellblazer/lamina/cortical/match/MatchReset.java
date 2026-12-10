@@ -77,7 +77,7 @@ public final class MatchReset {
     private final float[] gate;
     private final float[] expect;
     /** The variance of a normalized pattern below which it counts as flat (engineered). */
-    static final double FLAT = 1e-10;
+    static final double FLAT = 1e-10; // engineering: flat-variance cut for the shape match (RDR-100, lamina-63u)
     private final float theta2;
     private float a;
     private float match = 1f;
@@ -192,7 +192,7 @@ public final class MatchReset {
                 sv += expect[i] / h;
             }
         }
-        if (n < 2) {
+        if (n < 2) { // engineering: a correlation needs two points (RDR-100, lamina-63u)
             return 1f;
         }
         double mx = sx / n, mv = sv / n, cxx = 0, cvv = 0, cxv = 0;

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package com.hellblazer.lamina.dynamics;
 
+import com.hellblazer.lamina.cortical.listparse.ListParseParams;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -24,21 +25,18 @@ import static com.hellblazer.lamina.dynamics.ListParseSelectivityTest.*;
  * Characterization only: it prints and asserts nothing about the outcome. Run with
  * {@code -Dselectivity.norm=true}.
  *
- * <p>Tests moved to {@link ListParseSubject}: 0; legacy-only: 1. The split is decided in code by
- * {@link ListParseSplitTest} (RDR-094 Step 2).
- *
  * @author Hal Hildebrand
  */
 @Tag("slow")
 @EnabledIfSystemProperty(named = "selectivity.norm", matches = "true")
 class ListParseNormalizationProbeTest {
 
-    static ListParseMaskingField.Params perSize(float gain) {
-        var p = ListParseMaskingField.Params.published();
-        return new ListParseMaskingField.Params(p.decay(), gain, 0f, p.selfExcitation(), p.inhibitionGain(),
-                                                p.f1Half(), p.f2Half(), p.a1(), p.d1(), p.h1(), p.a2(), p.wInit(),
-                                                p.mInit(), p.rectifyF1(), p.rectifyF2(), p.selfInhibition(),
-                                                p.surroundAllItems(), p.learning(), p.inputFromLayer6());
+    /** The bottom-up coefficient {@code g/|J|}: gain g, normalizer 0 (engineering: the probe's arm, not a printed value). */
+    static ListParseParams perSize(float gain) {
+        var p = ListParseParams.published();
+        return new ListParseParams(p.itemDecay(), p.e(), p.surround(), p.b(), p.chunkDecay(), gain, 0f,
+                                   p.selfExcitation(), p.inhibitionGain(), p.f1Half(), p.initialWeight(),
+                                   p.selfInhibition(), p.inputFromLayer6(), p.topDown(), p.rectifyF1());
     }
 
     @ParameterizedTest(name = "{0} g={1}")

@@ -172,7 +172,12 @@ class AreaPairLawStageTest {
         assertEquals(expected, f.lower().scratch()[0], 1e-6, "scratch of step 2 is sum x W with the written weights");
     }
 
-    /** Without a law the pair steps as it did: the same slabs bit for bit as a pair built by the three-argument constructor. */
+    /**
+     * An empty law list steps like no law list: the same slabs bit for bit as a pair built without one. Both pairs are
+     * built by the code after the change, so this does not compare against the pair as it stepped before the law
+     * stage; the drift gate for that is the oracle bit-identity tests ({@code Kg14BitIdentityTest},
+     * {@code ListParseBitIdentityTest} and the rest), which hold the frozen path to recorded values.
+     */
     @Test
     void withNoLawTheStepIsTheStepOfThePairWithoutTheStage() {
         var a = fixture(1, false);
