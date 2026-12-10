@@ -1,0 +1,25 @@
+C2b redraw render check
+W+ kernel 13x13 (reach 6 cells); end-to-end gap of collinear path bars 8 cells
+One element, strength 0.2, centre (20, 48): summed luminance (target 6.4000), pixels with luminance, peak luminance
+   0 deg  sum 6.400000  pixels 32  peak 0.2000
+  15 deg  sum 6.400000  pixels 44  peak 0.1998
+  30 deg  sum 6.400000  pixels 46  peak 0.2000
+  45 deg  sum 6.400000  pixels 46  peak 0.2000
+  60 deg  sum 6.400000  pixels 46  peak 0.2000
+  75 deg  sum 6.400000  pixels 44  peak 0.1998
+  90 deg  sum 6.400000  pixels 32  peak 0.2000
+Largest absolute difference between the rasters of two angles (0 means identical pixel patterns):
+   0: 0.0000 0.1750 0.2000 0.2000 0.2000 0.2000 0.2000
+  15: 0.1750 0.0000 0.1436 0.1998 0.2000 0.1998 0.2000
+  30: 0.2000 0.1436 0.0000 0.1500 0.2000 0.2000 0.2000
+  45: 0.2000 0.1998 0.1500 0.0000 0.1500 0.1998 0.2000
+  60: 0.2000 0.2000 0.2000 0.1500 0.0000 0.1436 0.2000
+  75: 0.2000 0.1998 0.2000 0.1998 0.1436 0.0000 0.1750
+  90: 0.2000 0.2000 0.2000 0.2000 0.2000 0.1750 0.0000
+  smallest off-diagonal difference among 0/15/30/45/60: 0.1436 (71.8% of the 0.2 strength)
+Over 36 stimuli (seed 1001), each at beta 0, 30, 60, both arms (4266 elements rendered):
+  largest |summed luminance - strength x 32| over every element: 8.88e-16
+  staggered path elements against their collinear twin (pixel indices shifted by 6 rows, luminance): largest difference 0.0
+  distractor rasters collinear arm against staggered arm: largest difference 0.0
+  distractors per stimulus (attempted 36, placed while at least 10 from every path and staggered centre and each other): min 11, mean 14.8, max 19
+  smallest centre distance between two elements drawn together (either arm) 10.00 (minimum asked 10; an element's half-extent is 4.47)

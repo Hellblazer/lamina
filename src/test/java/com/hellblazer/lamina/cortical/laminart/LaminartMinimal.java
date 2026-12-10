@@ -30,6 +30,10 @@ import static com.hellblazer.lamina.cortical.laminart.LaminartCapability.*;
  * {@code LaminartMinimal c2bdiag SPEC N SEED THREADS [OUT]}: the path-among-distractors Delta at jitters 0 to 90 in steps of
  * 15, by plane, and the response of one isolated bar at the same angles. {@code c2bscr SPEC N SEED THREADS [OUT]}: the same
  * path elements collinear and staggered (contour gain with the element footprint held fixed).
+ *
+ * <p>lamina-79q, 2026-12-10: {@code c2b2check SEED N} the render check of the redrawn C2b ({@link LaminartC2bRedraw}, no circuit);
+ * {@code c2b2run SPEC SEED THREADS [OUT]} the isolated-element response by angle, then the redrawn C2b measure. The old C2b and the
+ * diagnostics above stay as they were; {@code eval} also takes {@code c2b2} as a measure.
  */
 final class LaminartMinimal {
 
@@ -45,6 +49,7 @@ final class LaminartMinimal {
                 case "c1" -> LaminartCapabilityKit.c1(st, seed, inner);
                 case "c2a" -> LaminartCapabilityKit.c2a(st, seed, 1);
                 case "c2b" -> LaminartCapabilityKit.c2b(st, seed, inner);
+                case "c2b2" -> LaminartC2bRedraw.c2b(st, seed, inner);
                 case "c3" -> LaminartCapabilityKit.c3(st, seed, inner);
                 case "c4" -> LaminartCapabilityKit.c4(st);
                 default -> throw new IllegalArgumentException(m);
@@ -249,6 +254,19 @@ final class LaminartMinimal {
             case "c2bscr" -> {
                 String s = scramble(parse(args[1]), Integer.parseInt(args[2]), Long.parseLong(args[3]), Integer.parseInt(args[4]));
                 emit(s, args.length > 5 ? Path.of(args[5]) : null);
+            }
+            case "c2b2check" -> emit(LaminartC2bRedraw.renderCheck(Long.parseLong(args[1]), Integer.parseInt(args[2])), args.length > 3 ? Path.of(args[3]) : null);
+            case "c2b2run" -> {
+                var st = parse(args[1]);
+                long seed = Long.parseLong(args[2]);
+                int threads = Integer.parseInt(args[3]);
+                var out = args.length > 4 && !args[4].isEmpty() ? Path.of(args[4]) : null;
+                long t0 = System.nanoTime();
+                emit(LaminartC2bRedraw.isolated(st, threads) + String.format(Locale.ROOT, "(isolated, %.0f s)%n", (System.nanoTime() - t0) / 1e9), out);
+                t0 = System.nanoTime();
+                var r = LaminartC2bRedraw.c2b(st, seed, threads);
+                r.line("(kit c2b2, %s, seed=%d, %.0f s)", st.name(), seed, (System.nanoTime() - t0) / 1e9);
+                emit(r.sb.toString(), out);
             }
             default -> throw new IllegalArgumentException(args[0]);
         }

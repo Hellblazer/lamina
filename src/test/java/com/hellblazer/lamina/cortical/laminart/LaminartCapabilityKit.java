@@ -25,7 +25,7 @@ import static com.hellblazer.lamina.cortical.laminart.LaminartCapability.*;
  * most the tolerance, a stop rule holds, or the cap (t 2500; 1500 for the C1 starts). Sampling is sequential: 12 samples,
  * then 12 more while a verdict straddles its bar, to 36.
  *
- * <p>Run: {@code LaminartCapabilityKit SETTING MEASURES SEED THREADS [OUTFILE]}, MEASURES a comma list of c1, c2a, c2b, c3,
+ * <p>Run: {@code LaminartCapabilityKit SETTING MEASURES SEED THREADS [OUTFILE]}, MEASURES a comma list of c1, c2a, c2b, c2b2 (the redraw of 2026-12-10, {@link LaminartC2bRedraw}), c3,
  * c4. The setting is a {@link LaminartCapability#parse} spec; levers the kit has no option for (wrap, attention gains)
  * must be at the print, and speed must be 1.
  */
@@ -435,6 +435,7 @@ final class LaminartCapabilityKit {
                 case "c1" -> c1(st, seed, threads);
                 case "c2a" -> c2a(st, seed, threads);
                 case "c2b" -> c2b(st, seed, threads);
+                case "c2b2" -> LaminartC2bRedraw.c2b(st, seed, threads);
                 case "c3" -> c3(st, seed, threads);
                 case "c4" -> c4(st);
                 default -> throw new IllegalArgumentException(m);
