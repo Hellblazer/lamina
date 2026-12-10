@@ -28,7 +28,10 @@ import java.util.concurrent.Future;
  * no fast commit; scored with no teacher and no search;
  * <li>resetfast: reset with the fast-commit law, A = 1000;
  * <li>resetfastset, resetset: the same with the eligibility rule: a list may be learned only by a chunk of its own item set (the teacher's key);
- * <li>resetfastwm: the same rule with the item set read from working memory at the end of the presentation.
+ * <li>resetfastwm: the same rule with the item set read from working memory at the end of the presentation;
+ * <li>the ablation arms of lamina-0la, each {@code resetfastwm} with one piece put back: {@code resetfastwmpa} the printed alpha
+ * ({@link Kg14Params#LEARNING_RATE}) in place of the alpha argument, {@code resetwm} no fast commit (A = 0), {@code resetwmpa} both,
+ * {@code resetfastwmrs} the random start U[0, 2 m_j] ({@link Kg14CapabilityLearned#randomField}) in place of the calibrated start.
  * </ol>
  * Bar after learning: recognized at least 99 percent with a Wilson lower bound at least 95 percent; order at least 99 percent; noise
  * 20 and 30 percent within 3 and 5 points of the structured field's ({@link Kg14CapabilityLearned#bar}); and learning must not
@@ -63,7 +66,9 @@ public final class Kg14CapabilityCalibrated {
      * {@code resetfastwm} the same rule read from working memory (f141f78). An earlier test of the name's last letters ({@code endsWith("set")})
      * matched {@code reset} itself and gave the plain arm the key.
      */
-    record ArmConfig(boolean fast, boolean sameSet, boolean wm) {
+    record ArmConfig(boolean fast, boolean sameSet, boolean wm, boolean printedAlpha, boolean randomStart) {
+        ArmConfig(boolean fast, boolean sameSet, boolean wm) { this(fast, sameSet, wm, false, false); }
+
         static ArmConfig of(String name) {
             return switch (name) {
                 case "reset" -> new ArmConfig(false, false, false);
@@ -71,12 +76,18 @@ public final class Kg14CapabilityCalibrated {
                 case "resetfast" -> new ArmConfig(true, false, false);
                 case "resetfastset" -> new ArmConfig(true, true, false);
                 case "resetfastwm" -> new ArmConfig(true, false, true);
+                // lamina-0la: resetfastwm with one piece put back
+                case "resetfastwmpa" -> new ArmConfig(true, false, true, true, false);
+                case "resetwm" -> new ArmConfig(false, false, true, false, false);
+                case "resetwmpa" -> new ArmConfig(false, false, true, true, false);
+                case "resetfastwmrs" -> new ArmConfig(true, false, true, false, true);
                 default -> throw new IllegalArgumentException("unknown arm " + name);
             };
         }
     }
 
-    record Arm(String name, int seed, Run run, Score score, long millis, String extra, Kg14Description frozen, int[] tag) {}
+    /** {@code start}: the field the arm started from, {@code r0} its score, {@code startLabel} how the reports name it. */
+    record Arm(String name, int seed, Run run, Score score, long millis, String extra, Kg14Description frozen, int[] tag, Kg14Description start, Score r0, String startLabel) {}
 
     static String ci(Interval i) { return String.format(Locale.ROOT, "%.3f [%.3f, %.3f]", i.p(), i.lo(), i.hi()); }
 
@@ -146,9 +157,19 @@ public final class Kg14CapabilityCalibrated {
                             a = plain(start[k], seeds[k], alpha, maxPasses, every, quiet, structured[k], r0[k]);
                         } else {
                             ArmConfig cf = ArmConfig.of(arm);
-                            a = reset(arm, cf.fast() ? FAST_COMMIT : 0f, cf.sameSet(), cf.wm(), start[k], seeds[k], alpha, maxPasses, every, quiet, structured[k], r0[k]);
+                            Kg14Description from = start[k];
+                            Score fromScore = r0[k];
+                            String label = "calibrated start";
+                            if (cf.randomStart()) { // the old start U[0, 2 m_j]; its own score is the arm's start
+                                from = Kg14CapabilityLearned.randomField(st[k], seeds[k]);
+                                fromScore = Kg14CapabilityLearned.score(from, seeds[k], DT);
+                                label = "random start U[0, 2 m_j]";
+                            }
+                            a = reset(arm, cf.fast() ? FAST_COMMIT : 0f, cf.sameSet(), cf.wm(), from, seeds[k], cf.printedAlpha() ? Kg14Params.LEARNING_RATE : alpha, maxPasses, every, quiet, structured[k],
+                                      fromScore);
+                            a = new Arm(a.name(), a.seed(), a.run(), a.score(), a.millis(), a.extra(), a.frozen(), a.tag(), from, fromScore, label);
                         }
-                        write(out, a, structured[k], r0[k], start[k], quiet, maxPasses);
+                        write(out, a, structured[k], quiet, maxPasses);
                         return a;
                     }));
                 }
@@ -163,12 +184,15 @@ public final class Kg14CapabilityCalibrated {
                 for (Arm a : done) {
                     if (a.seed() == seeds[i]) {
                         b.append(row(a.name() + ", " + a.run().passes() + " passes" + (a.run().settled() ? "" : " (limit)"), a.score())).append('\n');
+                        if (a.startLabel().startsWith("random")) {
+                            b.append(row(a.name() + " start (" + a.startLabel() + ")", a.r0())).append('\n');
+                        }
                     }
                 }
                 b.append('\n');
                 for (Arm a : done) {
                     if (a.seed() == seeds[i]) {
-                        b.append(verdictLines(a.name(), a.score(), r0[i], structured[i])).append('\n');
+                        b.append(verdictLines(a.name(), a.score(), a.r0(), structured[i])).append('\n');
                     }
                 }
             }
@@ -182,7 +206,7 @@ public final class Kg14CapabilityCalibrated {
     static Arm plain(Kg14Description start, int seed, float alpha, int maxPasses, int every, int quiet, Score structured, Score r0) {
         long t0 = System.nanoTime();
         Run run = Kg14CapabilityLearned.learn(start, seed, alpha, maxPasses, every, quiet, true, structured, r0);
-        return new Arm("plain", seed, run, run.score(), (System.nanoTime() - t0) / 1_000_000, "", null, null);
+        return new Arm("plain", seed, run, run.score(), (System.nanoTime() - t0) / 1_000_000, "", null, null, start, r0, "calibrated start");
     }
 
     static Arm reset(String name, float fast, boolean sameSet, Kg14Description start, int seed, float alpha, int maxPasses, int every, int quiet, Score structured, Score r0) {
@@ -202,7 +226,7 @@ public final class Kg14CapabilityCalibrated {
         for (int j = 0; j < tag.length; j++) {
             tag[j] = r.tags().tag(j);
         }
-        return new Arm(name, seed, r.run(), r.run().score(), r.millis(), extra, r.frozen(), tag);
+        return new Arm(name, seed, r.run(), r.run().score(), r.millis(), extra, r.frozen(), tag, start, r0, "calibrated start");
     }
 
     /** Captors at readout: chunks assigned more than one list, by chunk size, and the lists they hold. */
@@ -228,13 +252,15 @@ public final class Kg14CapabilityCalibrated {
         return b.append('\n').toString();
     }
 
-    static void write(Path out, Arm a, Score structured, Score r0, Kg14Description field, int quiet, int maxPasses) {
+    static void write(Path out, Arm a, Score structured, int quiet, int maxPasses) {
         Run run = a.run();
+        Score r0 = a.r0();
+        Kg14Description field = a.start();
         StringBuilder b = new StringBuilder();
-        b.append(String.format(Locale.ROOT, "seed %d, calibrated start, %s learning, alpha %s (%.3g x the printed rate: a departure from RDR-100), %d passes of at most %d, %s (%.0f s)%n", a.seed(), a.name(),
+        b.append(String.format(Locale.ROOT, "seed %d, %s, %s learning, alpha %s (%.3g x the printed rate: a departure from RDR-100), %d passes of at most %d, %s (%.0f s)%n", a.seed(), a.startLabel(), a.name(),
                                run.alpha(), run.alpha() / Kg14Params.LEARNING_RATE, run.passes(), maxPasses, run.settled() ? "assignment unchanged at " + quiet + " consecutive checkpoints" : "ran to the pass limit",
                                a.millis() / 1000.0));
-        b.append(Kg14CapabilityLearned.describe("structured W(0), reference", structured)).append(Kg14CapabilityLearned.describe("calibrated start, before learning", r0))
+        b.append(Kg14CapabilityLearned.describe("structured W(0), reference", structured)).append(Kg14CapabilityLearned.describe(a.startLabel() + ", before learning", r0))
          .append(Kg14CapabilityLearned.describe("learned (" + a.name() + "), frozen float(hi - lo), read with no teacher and no search", a.score()));
         b.append("trajectory\n").append(Kg14CapabilityLearned.trajectory(run)).append(Kg14CapabilityLearned.creditReport(run)).append(a.extra());
         b.append(captors(a.score().assigned(), field));
@@ -259,7 +285,7 @@ public final class Kg14CapabilityCalibrated {
         System.out.print(b);
     }
 
-    /** {@code <out> <alpha> <maxPasses> <every> <quiet> <arms: plain, reset, resetfast, resetset, resetfastset, resetfastwm> <seed>...}; the seeds run in parallel threads. */
+    /** {@code <out> <alpha> <maxPasses> <every> <quiet> <arms: plain, reset, resetfast, resetset, resetfastset, resetfastwm, resetfastwmpa, resetwm, resetwmpa, resetfastwmrs> <seed>...}; the seeds run in parallel threads. */
     public static void main(String[] args) throws Exception {
         if (args.length < 7) {
             System.err.println("usage: <out> <alpha> <maxPasses> <every> <quiet> <plain|reset|resetfast|...> <seed>...");

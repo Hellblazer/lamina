@@ -4,6 +4,7 @@ package com.hellblazer.lamina.cortical.kg14;
 import com.hellblazer.lamina.cortical.kg14.Kg14CapabilityStates.Interval;
 import org.junit.jupiter.api.Test;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -59,6 +60,25 @@ class Kg14CapabilityCalibratedTest {
         assertTrue(fastSet.fast() && fastSet.sameSet() && !fastSet.wm());
         var fastWm = Kg14CapabilityCalibrated.ArmConfig.of("resetfastwm");
         assertTrue(fastWm.fast() && !fastWm.sameSet() && fastWm.wm());
+        assertFalse(fastWm.printedAlpha() || fastWm.randomStart(), "the declared arm keeps alpha 1.0 and the calibrated start");
         org.junit.jupiter.api.Assertions.assertThrows(IllegalArgumentException.class, () -> Kg14CapabilityCalibrated.ArmConfig.of("resetfastsets"));
+    }
+
+    /** lamina-0la: each ablation arm is {@code resetfastwm} with exactly one piece put back, or both alpha and fast commit. */
+    @Test
+    void ablationArmsPutBackOnePieceEach() {
+        var pa = Kg14CapabilityCalibrated.ArmConfig.of("resetfastwmpa");
+        assertTrue(pa.fast() && pa.wm() && !pa.sameSet() && pa.printedAlpha() && !pa.randomStart());
+        var a0 = Kg14CapabilityCalibrated.ArmConfig.of("resetwm");
+        assertTrue(!a0.fast() && a0.wm() && !a0.sameSet() && !a0.printedAlpha() && !a0.randomStart());
+        var both = Kg14CapabilityCalibrated.ArmConfig.of("resetwmpa");
+        assertTrue(!both.fast() && both.wm() && !both.sameSet() && both.printedAlpha() && !both.randomStart());
+        var rs = Kg14CapabilityCalibrated.ArmConfig.of("resetfastwmrs");
+        assertTrue(rs.fast() && rs.wm() && !rs.sameSet() && !rs.printedAlpha() && rs.randomStart());
+        for (String old : new String[] {"reset", "resetset", "resetfast", "resetfastset"}) {
+            var c = Kg14CapabilityCalibrated.ArmConfig.of(old);
+            assertFalse(c.printedAlpha() || c.randomStart(), old + " is unchanged");
+        }
+        assertEquals(0.001f, Kg14Params.LEARNING_RATE, "the printed alpha");
     }
 }
