@@ -95,7 +95,7 @@ models from them. The README has the full picture and figures.
 | `cortical.layer` | `Layer6`, `Layer4` and `Layer23` role kernels, the `Shunt` constants and `RateCheck`. |
 | `cortical.module` | `CorticalModule` (one state slab per area, ping-pong buffers) and the `Projection`s that join areas. |
 | `cortical.cartword`, `cortical.listparse`, `cortical.kg14` | Assemblies of published circuits on the kit, with their parameters and protocols. |
-| `dynamics` | Earlier hand-written ports (LIST PARSE, the Kazerounian and Grossberg 2014 working memory and masking field). They are the legacy oracles the kit ports are tested against step for step, and they stay until the learning RDR (ART-q1c2.6) moves their learning laws; do not delete them as replaced code. |
+| `dynamics` | Earlier hand-written ports still in use: competitive queuing, the habituative transmitter, the LIST PARSE motor memory and serial recall, and shunting competition. The legacy working memory, masking field and LIST PARSE circuit were replaced by the kit ports and deleted in RDR-099 Phase 4 (749fa6c). |
 
 A circuit is an assembly: role kernels given sets of terms, inside modules, joined by projections. Role
 kernels never branch on a circuit; a paper's reading options are description data.
