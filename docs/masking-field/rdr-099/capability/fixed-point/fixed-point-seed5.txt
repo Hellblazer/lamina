@@ -1,0 +1,92 @@
+seed 5, fixed-point diagnostic, alpha 1.0 for the iteration (the fixed point does not depend on it), tolerance 1e-04 per pass; trajectories 4 s
+structured-field crossing (steps): min 2359, max 3044; windows (crossing + 1280 steps): max 4324 steps
+structured W(0), reference
+  recognized 205 of 205 = 1.0000 [0.9816, 1.0000]; injective 205, stable 205, distinct winners 205, no winner 0
+  order 1.0000 [0.9924, 1.0000] (500 of 500 sampled pairs)
+  noise 10% 1.0000 [0.9936, 1.0000] (600 of 600)
+  noise 20% 0.9717 [0.9551, 0.9822] (583 of 600)
+  noise 30% 0.8300 [0.7979, 0.8579] (498 of 600)
+A teacher-forced, gate clamped to 1 on the own chunk
+  recognized 205 of 205 = 1.0000 [0.9816, 1.0000]; injective 205, stable 205, distinct winners 205, no winner 0
+  order 1.0000 [0.9924, 1.0000] (500 of 500 sampled pairs)
+  noise 10% 1.0000 [0.9936, 1.0000] (600 of 600)
+  noise 20% 0.9750 [0.9592, 0.9848] (585 of 600)
+  noise 30% 0.8450 [0.8139, 0.8718] (507 of 600)
+  iteration: at most 72 passes, last-pass relative change at most 1.00e-04, gap to the closed form at most 9.46e-04
+  bar: recognized true, order true, noise 20 true, noise 30 true -> MET
+B teacher-forced, gate f(c_J) of the structured trial
+  recognized 205 of 205 = 1.0000 [0.9816, 1.0000]; injective 205, stable 205, distinct winners 205, no winner 0
+  order 1.0000 [0.9924, 1.0000] (500 of 500 sampled pairs)
+  noise 10% 1.0000 [0.9936, 1.0000] (600 of 600)
+  noise 20% 0.9717 [0.9551, 0.9822] (583 of 600)
+  noise 30% 0.8267 [0.7943, 0.8549] (496 of 600)
+  iteration: at most 371 passes, last-pass relative change at most 1.00e-04, gap to the closed form at most 7.57e-03
+  bar: recognized true, order true, noise 20 true, noise 30 true -> MET
+C1 W = x/X at the end of the list's presentation
+  recognized 205 of 205 = 1.0000 [0.9816, 1.0000]; injective 205, stable 205, distinct winners 205, no winner 0
+  order 1.0000 [0.9924, 1.0000] (500 of 500 sampled pairs)
+  noise 10% 1.0000 [0.9936, 1.0000] (600 of 600)
+  noise 20% 0.9683 [0.9511, 0.9796] (581 of 600)
+  noise 30% 0.8267 [0.7943, 0.8549] (496 of 600)
+  bar: recognized true, order true, noise 20 true, noise 30 true -> MET
+C2 W = x/X at the structured crossing
+  recognized 205 of 205 = 1.0000 [0.9816, 1.0000]; injective 205, stable 205, distinct winners 205, no winner 0
+  order 1.0000 [0.9924, 1.0000] (500 of 500 sampled pairs)
+  noise 10% 1.0000 [0.9936, 1.0000] (600 of 600)
+  noise 20% 0.9683 [0.9511, 0.9796] (581 of 600)
+  noise 30% 0.8267 [0.7943, 0.8549] (496 of 600)
+  bar: recognized true, order true, noise 20 true, noise 30 true -> MET
+
+margin at the readout, own chunk's c minus the best other-order chunk of the same item set (lists of 4 items, 120 lists; negative: a wrong order beat the own chunk)
+  structured W(0)                                                own c 0.2002; margin mean 0.2071, median 0.2071, 10th pct 0.2071, min 0.2071; margin <= 0 on 0 of 120; own chunk not the winner on 0
+  A teacher-forced, gate clamped to 1 on the own chunk           own c 0.2021; margin mean 0.2284, median 0.2282, 10th pct 0.2263, min 0.2255; margin <= 0 on 0 of 120; own chunk not the winner on 0
+  B teacher-forced, gate f(c_J) of the structured trial          own c 0.2023; margin mean 0.2289, median 0.2287, 10th pct 0.2265, min 0.2239; margin <= 0 on 0 of 120; own chunk not the winner on 0
+  C1 W = x/X at the end of the list's presentation               own c 0.2039; margin mean 0.2310, median 0.2310, 10th pct 0.2310, min 0.2310; margin <= 0 on 0 of 120; own chunk not the winner on 0
+  C2 W = x/X at the structured crossing                          own c 0.2039; margin mean 0.2310, median 0.2310, 10th pct 0.2310, min 0.2310; margin <= 0 on 0 of 120; own chunk not the winner on 0
+margins for lists of 2 items (mean margin, margin <= 0)
+  structured W(0)                                                mean 0.2281, min 0.2281, <= 0 on 0 of 20
+  A teacher-forced, gate clamped to 1 on the own chunk           mean 0.2241, min 0.2229, <= 0 on 0 of 20
+  B teacher-forced, gate f(c_J) of the structured trial          mean 0.2140, min 0.2097, <= 0 on 0 of 20
+  C1 W = x/X at the end of the list's presentation               mean 0.2142, min 0.2142, <= 0 on 0 of 20
+  C2 W = x/X at the structured crossing                          mean 0.2142, min 0.2142, <= 0 on 0 of 20
+margins for lists of 3 items (mean margin, margin <= 0)
+  structured W(0)                                                mean 0.2255, min 0.2255, <= 0 on 0 of 60
+  A teacher-forced, gate clamped to 1 on the own chunk           mean 0.2335, min 0.2312, <= 0 on 0 of 60
+  B teacher-forced, gate f(c_J) of the structured trial          mean 0.2267, min 0.2238, <= 0 on 0 of 60
+  C1 W = x/X at the end of the list's presentation               mean 0.2265, min 0.2265, <= 0 on 0 of 60
+  C2 W = x/X at the structured crossing                          mean 0.2265, min 0.2265, <= 0 on 0 of 60
+
+bottom-up drive gap at the end of presentation, (own - best other order) / own, sum_i x_i Z_i W_iJ over the chunks of one item set (lists of 4 items)
+  structured W(0)                                               : mean 0.0012, median 0.0012, min 0.0012, 10th percentile 0.0012, max 0.0012
+  A teacher-forced, gate clamped to 1 on the own chunk          : mean 0.0053, median 0.0053, min 0.0050, 10th percentile 0.0051, max 0.0055
+  B teacher-forced, gate f(c_J) of the structured trial         : mean 0.0034, median 0.0034, min 0.0015, 10th percentile 0.0024, max 0.0052
+  C1 W = x/X at the end of the list's presentation              : mean 0.0034, median 0.0034, min 0.0034, 10th percentile 0.0034, max 0.0034
+  C2 W = x/X at the structured crossing                         : mean 0.0034, median 0.0034, min 0.0034, 10th percentile 0.0034, max 0.0034
+
+gradient of the templates along the list (position 0 is the first item presented)
+  working memory x_q / X at the end of presentation (and x Z, normalized), mean by list position
+    size 2: x/X [0.5367 0.4633]; xZ/sum xZ [0.5364 0.4636]
+    size 3: x/X [0.3852 0.3294 0.2854]; xZ/sum xZ [0.3848 0.3294 0.2858]
+    size 4: x/X [0.3098 0.2649 0.2274 0.1979]; xZ/sum xZ [0.3093 0.2649 0.2276 0.1983]
+  structured W(0)
+    size 2 (20 chunks): mean W by list position [0.5678 0.4322]; mean first/last 1.314; mean adjacent gap 0.1355, smallest 0.13554; coefficient of variation 0.136; strictly decreasing along the list 20 of 20
+    size 3 (60 chunks): mean W by list position [0.4230 0.3214 0.2557]; mean first/last 1.654; mean adjacent gap 0.0837, smallest 0.06572; coefficient of variation 0.206; strictly decreasing along the list 60 of 60
+    size 4 (120 chunks): mean W by list position [0.3091 0.2718 0.2147 0.2044]; mean first/last 1.512; mean adjacent gap 0.0349, smallest 0.01027; coefficient of variation 0.171; strictly decreasing along the list 120 of 120
+  A teacher-forced, gate clamped to 1 on the own chunk
+    size 2 (20 chunks): mean W by list position [0.5582 0.4418]; mean first/last 1.263; mean adjacent gap 0.1164, smallest 0.11608; coefficient of variation 0.116; strictly decreasing along the list 20 of 20
+    size 3 (60 chunks): mean W by list position [0.4146 0.3282 0.2572]; mean first/last 1.612; mean adjacent gap 0.0787, smallest 0.07092; coefficient of variation 0.193; strictly decreasing along the list 60 of 60
+    size 4 (120 chunks): mean W by list position [0.3403 0.2733 0.2167 0.1698]; mean first/last 2.004; mean adjacent gap 0.0568, smallest 0.04681; coefficient of variation 0.255; strictly decreasing along the list 120 of 120
+  B teacher-forced, gate f(c_J) of the structured trial
+    size 2 (20 chunks): mean W by list position [0.5367 0.4634]; mean first/last 1.158; mean adjacent gap 0.0733, smallest 0.07103; coefficient of variation 0.073; strictly decreasing along the list 20 of 20
+    size 3 (60 chunks): mean W by list position [0.3853 0.3294 0.2855]; mean first/last 1.350; mean adjacent gap 0.0499, smallest 0.04275; coefficient of variation 0.123; strictly decreasing along the list 60 of 60
+    size 4 (120 chunks): mean W by list position [0.3097 0.2649 0.2274 0.1979]; mean first/last 1.565; mean adjacent gap 0.0373, smallest 0.02893; coefficient of variation 0.167; strictly decreasing along the list 120 of 120
+  C1 W = x/X at the end of the list's presentation
+    size 2 (20 chunks): mean W by list position [0.5367 0.4633]; mean first/last 1.158; mean adjacent gap 0.0733, smallest 0.07333; coefficient of variation 0.073; strictly decreasing along the list 20 of 20
+    size 3 (60 chunks): mean W by list position [0.3852 0.3294 0.2854]; mean first/last 1.350; mean adjacent gap 0.0499, smallest 0.04395; coefficient of variation 0.122; strictly decreasing along the list 60 of 60
+    size 4 (120 chunks): mean W by list position [0.3098 0.2649 0.2274 0.1979]; mean first/last 1.566; mean adjacent gap 0.0373, smallest 0.02950; coefficient of variation 0.168; strictly decreasing along the list 120 of 120
+  C2 W = x/X at the structured crossing
+    size 2 (20 chunks): mean W by list position [0.5367 0.4633]; mean first/last 1.158; mean adjacent gap 0.0733, smallest 0.07333; coefficient of variation 0.073; strictly decreasing along the list 20 of 20
+    size 3 (60 chunks): mean W by list position [0.3852 0.3294 0.2854]; mean first/last 1.350; mean adjacent gap 0.0499, smallest 0.04395; coefficient of variation 0.122; strictly decreasing along the list 60 of 60
+    size 4 (120 chunks): mean W by list position [0.3098 0.2649 0.2274 0.1979]; mean first/last 1.566; mean adjacent gap 0.0373, smallest 0.02950; coefficient of variation 0.168; strictly decreasing along the list 120 of 120
+
+total 330 s
