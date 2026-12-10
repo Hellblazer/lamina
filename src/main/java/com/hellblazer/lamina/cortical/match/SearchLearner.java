@@ -34,13 +34,19 @@ public final class SearchLearner {
      * @param winner  chunk index, or -1 for none
      * @param cross   steps taken at the last crossing, or -1
      * @param end     steps taken when the trial ended
-     * @param shut    chunks whose reset gate was above {@link #SHUT} at the end: the chunks the search passed over
+     * @param shut    chunks whose reset gate was above {@link #SHUT} ({@link #RESET} with a teacher) at the end: the chunks the search passed over
      * @param match   the match at the trial's end
      */
     public record Trial(int number, int chunk, int winner, int cross, int end, int shut, float match) {}
 
     /** A gate above this level counts a chunk as passed over: a charged gate need only hold its chunk below the selection level. */
     static final float SHUT = 0.05f; // engineering: count threshold only (RDR-100, lamina-63u), a quarter of the eq 11 selection level .2
+
+    /**
+     * The identity match's count level: a gate that stops a chunk (the shunting inhibition {@code iota R} collapses its activity) charges to
+     * about .05 and no further, because the activity, and with it the charging signal, is gone; the other chunks' gates stay near 0.
+     */
+    static final float RESET = 0.01f; // engineering: count threshold only (RDR-100, lamina-63u), a fifth of SHUT
 
     private final Kg14Description description;
     private final double dt;
@@ -55,6 +61,7 @@ public final class SearchLearner {
     private final float[] bu;
     private final float alpha;
     private final Commitment commit;
+    private final IdentityTags tags;
 
     public SearchLearner(Kg14Description d, Precision precision, double dt, float alpha, Kg14Selection selection, MatchParams params) {
         this(d, precision, dt, alpha, selection, params, Kg14Params.T_END);
@@ -73,7 +80,19 @@ public final class SearchLearner {
      */
     public SearchLearner(Kg14Description d, Precision precision, double dt, float alpha, Kg14Selection selection, MatchParams params,
                          double maxTime, CommitParams commit) {
+        this(d, precision, dt, alpha, selection, params, maxTime, commit, params.kind() == MatchKind.IDENTITY);
+    }
+
+    /**
+     * @param teacher a teacher names each trial's list and the chunks carry committed identities ({@link IdentityTags}, KG14's supervised
+     *                reset): required for {@link MatchKind#IDENTITY} and refused for any other match
+     */
+    public SearchLearner(Kg14Description d, Precision precision, double dt, float alpha, Kg14Selection selection, MatchParams params,
+                         double maxTime, CommitParams commit, boolean teacher) {
         Objects.requireNonNull(precision, "precision");
+        if (teacher != (params.kind() == MatchKind.IDENTITY)) {
+            throw new IllegalArgumentException("teacher " + teacher + " with the " + params.kind() + " match");
+        }
         if (!(maxTime >= Kg14Params.T_END)) {
             throw new IllegalArgumentException("maxTime " + maxTime);
         }
@@ -86,7 +105,8 @@ public final class SearchLearner {
         this.law = circuit.law();
         this.alpha = alpha;
         this.commit = commit == null ? null : new Commitment(d.chunkCount(), commit);
-        this.match = new MatchReset(law.weights(), params, this.commit);
+        this.tags = teacher ? new IdentityTags(d.chunkCount()) : null;
+        this.match = new MatchReset(law.weights(), params, this.commit, tags);
         this.bu = commit == null ? null : new float[d.chunkCount()];
         this.items = d.items();
         this.chunks = d.chunkCount();
@@ -97,11 +117,14 @@ public final class SearchLearner {
 
     public MatchReset match() { return match; }
 
+    /** The committed identities, or null with no teacher. */
+    public IdentityTags tags() { return tags; }
+
     public Kg14Description description() { return description; }
 
     public double dt() { return dt; }
 
-    /** Trial k presents the own list of chunk {@code (k - 1) mod chunks}. */
+    /** Trial k presents the own list of chunk {@code (k - 1) mod chunks}; with a teacher its identity is that chunk's index. */
     public Trial present(int number) {
         if (number < 1) {
             throw new IllegalArgumentException("trial " + number);
@@ -110,9 +133,17 @@ public final class SearchLearner {
         return run(number, chunk, orders[chunk]);
     }
 
-    /** A trial on a list the caller gives (chunk -1). */
+    /** A trial on a list the caller gives (chunk -1); with a teacher its identity is {@link IdentityTags#NONE}, so no chunk is mismatched. */
     public Trial presentList(int number, int[] list) {
         return run(number, -1, list.clone());
+    }
+
+    /** A trial on a list the caller gives, with the teacher naming it {@code identity}. */
+    public Trial presentList(int number, int[] list, int identity) {
+        if (tags == null) {
+            throw new IllegalStateException("no teacher");
+        }
+        return run(number, identity, list.clone());
     }
 
     private Trial run(int number, int chunk, int[] list) {
@@ -124,6 +155,9 @@ public final class SearchLearner {
         circuit.reset();
         Arrays.fill(circuit.input(), 0f);
         match.reset();
+        if (tags != null) {
+            tags.present(chunk);
+        }
         float dtf = (float) dt;
         int stop = horizon, step = 0, winner = -1, cross = -1;
         boolean over = false;
@@ -162,7 +196,10 @@ public final class SearchLearner {
             }
             over = now;
         }
-        return new Trial(number, chunk, winner, cross, step, match.shut(SHUT), match.match());
+        if (tags != null && winner >= 0) {
+            tags.commit(winner); // the chunk that learned the list for the trial's last five time units takes its identity if it had none
+        }
+        return new Trial(number, chunk, winner, cross, step, match.shut(tags == null ? SHUT : RESET), match.match());
     }
 
     /** The field with the weights a checkpoint freezes: {@code float(hi - lo)} in the description's dense layout. */

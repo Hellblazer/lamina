@@ -1,0 +1,92 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+package com.hellblazer.lamina.cortical.match;
+
+import java.util.Arrays;
+
+/**
+ * The committed-identity tags of KG14's supervised learning (lamina-63u, fifth round), and the teacher's signal that names the list
+ * being presented. KG14 (Kazerounian and Grossberg 2014, section 6.2.6 and the supervised-learning simulation, T3 e085cae0 and e63b108c)
+ * prints a discrete rule: "If a sequence is presented, and a list chunk wins the competition (exceeds the threshold activity of 0.2),
+ * if the list has not previously been selected in response to any other sequence, the chunk is allowed to learn for five simulation time
+ * units, at which point the trial ends. If, however, the selected list chunk has previously been associated with a different sequence,
+ * the activity [of] the cell is reset, and the resulting disinhibition of other cells enables another list chunk to win. This reset, or
+ * search, process continues until a list chunk is selected which has not previously been committed to an alternate sequence than the one
+ * currently being presented."
+ *
+ * <ol>
+ *   <li>{@code tag_J}: the identity of the list chunk J was first selected for, or none. <b>Printed</b> as a fact ("has previously been
+ *       selected in response to any other sequence"); <b>engineered</b> as an integer register, set by {@link #commit} when the trial
+ *       ends with an untagged chunk as its winner (the chunk "is allowed to learn for five simulation time units, at which point the
+ *       trial ends": the learning is the trial's last five time units, so the tag is set at its end). A tagged chunk is never
+ *       re-tagged. The print says nothing of a chunk selected again for the sequence it already holds: it learns, as the later
+ *       presentations of 4-3-2-1 show (no resets from the 6th, e085cae0), so it is not reset.</li>
+ *   <li>{@code mu_J = [tag_J set and tag_J != presented]}, 1 or 0: the teacher's comparison of the chunk's committed identity with the
+ *       identity of the list now presented. <b>Printed</b> as the test "previously associated with a different sequence";
+ *       <b>engineered</b> as a 0/1 input held for the trial (it is filled by {@link #present} at the trial's start, outside the
+ *       dynamics, as a teacher's signal is), which drives the orienting node of {@link MatchReset} through
+ *       {@code m = 1 - h(c_J*) mu_J*} ({@link MatchKind#IDENTITY}). With no teacher ({@code presented < 0}) every {@code mu} is 0.</li>
+ * </ol>
+ *
+ * <p>No allocation after the constructor.
+ */
+public final class IdentityTags {
+
+    /** The tag of a chunk that has not learned a list, and the presented identity when the teacher is off. */
+    public static final int NONE = -1;
+
+    private final int[] tag;
+    private final float[] mu;
+    private int presented = NONE;
+
+    public IdentityTags(int chunks) {
+        if (chunks < 1) {
+            throw new IllegalArgumentException("chunks " + chunks);
+        }
+        this.tag = new int[chunks];
+        this.mu = new float[chunks];
+        Arrays.fill(tag, NONE);
+    }
+
+    /** The teacher names the list now presented: every chunk's mismatch input is set for the trial. */
+    public void present(int identity) {
+        presented = identity;
+        for (int j = 0; j < tag.length; j++) {
+            mu[j] = identity >= 0 && tag[j] >= 0 && tag[j] != identity ? 1f : 0f;
+        }
+    }
+
+    /** The teacher is off: no chunk is mismatched. */
+    public void release() {
+        present(NONE);
+    }
+
+    /** The trial ended with chunk {@code j} as its winner: an untagged chunk learned the presented list and takes its identity. */
+    public void commit(int j) {
+        if (presented >= 0 && tag[j] < 0) {
+            tag[j] = presented;
+        }
+    }
+
+    /** Chunk j's mismatch input for the list presented, 1 when it is committed to another list. */
+    public float mismatch(int j) { return mu[j]; }
+
+    /** Chunk j's committed identity, or {@link #NONE}. */
+    public int tag(int j) { return tag[j]; }
+
+    /** The identity now presented, or {@link #NONE}. */
+    public int presented() { return presented; }
+
+    public int chunks() { return tag.length; }
+
+    /** Chunks that carry a tag. */
+    public int committed() {
+        int n = 0;
+        for (int t : tag) {
+            n += t >= 0 ? 1 : 0;
+        }
+        return n;
+    }
+
+    /** Set a tag (tests). */
+    void set(int j, int identity) { tag[j] = identity; }
+}

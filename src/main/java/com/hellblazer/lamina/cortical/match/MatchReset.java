@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package com.hellblazer.lamina.cortical.match;
 
+import com.hellblazer.lamina.cortical.kg14.Kg14Params;
 import com.hellblazer.lamina.cortical.pathway.SparseRows;
 
 import java.util.Arrays;
@@ -70,6 +71,20 @@ import java.util.Objects;
  * inhibition of term 6. With no commitment (the constructor without one) every term above is as written and the step is bit for bit
  * the step without the option.
  *
+ * <p><b>The identity match</b> ({@link MatchKind#IDENTITY}, lamina-63u's fifth round, engineered) replaces term 3's {@code m}; terms 1, 2
+ * and 4 to 6 are unchanged. KG14's supervised learning resets a chunk that wins a list when it "has previously been associated with a
+ * different sequence" and lets the search go on (printed as a discrete rule, T3 e085cae0; see {@link IdentityTags}). Here the teacher's
+ * comparison of the winner's committed identity with the presented one is the input {@code mu_J*} in {0, 1} and the match is
+ * {@code m = 1 - H mu_J*}: with vigilance 1 the orienting node's drive {@code psi s [1 - m]^+ = psi s H mu_J*} is the winner's top-down
+ * gain when it is committed to another list and 0 otherwise. No overlap or shape is read, and no commitment blend is applied (the tag is
+ * the commitment). The orienting node, the reset gates and the shunting inhibition are the same ODEs as for the pattern matches, with one
+ * change of signal: the winner's gain {@code H} and the gates' charging signal are the selection signal
+ * {@code h(c) = c^8 / (c^8 + 0.2^8)} (half-maximum at the selection level of KG14 eq 11, {@link Kg14Params#THRESHOLD}; the exponent is
+ * engineered), not the half-maximum-{@code .1}, exponent-2 Hill of the pattern matches. KG14 resets a chunk that has won, that is, one
+ * that has crossed the level. A drive and a charge that grow as {@code c^2} at a chunk still a few hundredths below the level start a
+ * partial reset on a chunk that is merely rising, which the shunting inhibition holds there: in a trial the chunk neither crosses nor is
+ * shut (measured before this signal was chosen: chunk 40 held at {@code c = .005} for the 12 time units run, its gate {@code .003}).
+ *
  * <p>No allocation in {@link #step}; every array is made in the constructor. One member (batch 1), as the instar law allows.
  */
 public final class MatchReset {
@@ -85,7 +100,9 @@ public final class MatchReset {
     /** The variance of a normalized pattern below which it counts as flat (engineered). */
     static final double FLAT = 1e-10; // engineering: flat-variance cut for the shape match (RDR-100, lamina-63u)
     private final float theta2;
+    private final float selected8;
     private final Commitment commit;
+    private final IdentityTags tags;
     private float a;
     private float match = 1f;
     private int winner = -1;
@@ -103,9 +120,22 @@ public final class MatchReset {
      * @param commit  ART's uncommitted nodes ({@link Commitment}), or null for none: then every term is as in the class comment, bit for bit
      */
     public MatchReset(SparseRows weights, MatchParams params, Commitment commit) {
+        this(weights, params, commit, null);
+    }
+
+    /**
+     * @param weights the live weights, target chunk j's taps over item columns ({@code weights.cols()} items); read, never written
+     * @param commit  ART's uncommitted nodes ({@link Commitment}), or null for none
+     * @param tags    the committed identities and the teacher's signal, read; required for {@link MatchKind#IDENTITY}, null otherwise
+     */
+    public MatchReset(SparseRows weights, MatchParams params, Commitment commit, IdentityTags tags) {
         Objects.requireNonNull(weights, "weights");
-        this.commit = commit;
         Objects.requireNonNull(params, "params");
+        if ((params.kind() == MatchKind.IDENTITY) != (tags != null)) {
+            throw new IllegalArgumentException("identity tags go with the identity match: " + params.kind() + ", tags " + (tags != null));
+        }
+        this.commit = commit;
+        this.tags = tags;
         this.p = params;
         this.items = weights.cols();
         this.chunks = weights.rows();
@@ -115,6 +145,8 @@ public final class MatchReset {
         this.gate = new float[chunks];
         this.expect = new float[items];
         this.theta2 = params.readout() * params.readout();
+        float t2 = Kg14Params.THRESHOLD * Kg14Params.THRESHOLD, t4 = t2 * t2;
+        this.selected8 = t4 * t4;
     }
 
     public MatchParams params() { return p; }
@@ -187,6 +219,10 @@ public final class MatchReset {
         }
         winner = max > 0f ? arg : -1;
         float h = signal(max);
+        if (tags != null) { // the identity match reads no template
+            match = total > 0f ? 1f - h * tags.mismatch(arg) : 1f;
+            return match;
+        }
         Arrays.fill(expect, 0f);
         float norm = 0f;
         for (int q = start[arg]; q < start[arg + 1]; q++) {
@@ -252,6 +288,10 @@ public final class MatchReset {
     private float signal(float cj) {
         if (!(cj > 0f)) {
             return 0f;
+        }
+        if (tags != null) { // the identity match: the selection signal, chosen at construction
+            float q = cj * cj, o = q * q, e = o * o;
+            return e / (e + selected8);
         }
         float sq = cj * cj;
         return sq / (sq + theta2);

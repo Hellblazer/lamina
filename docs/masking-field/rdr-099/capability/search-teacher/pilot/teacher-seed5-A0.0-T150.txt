@@ -1,0 +1,33 @@
+seed 5, random start, alpha 1.0 (1.00e+03 x the printed rate: a departure from RDR-100), KG14 supervised reset (identity tags, teacher in learning only), fast-commit gain A 0.0, trial horizon 150 time units, 2 passes, ran to the pass limit (176 s)
+structured W(0), reference
+  recognized 205 of 205 = 1.0000 [0.9816, 1.0000]; injective 205, stable 205, distinct winners 205, no winner 0
+  order 1.0000 [0.9924, 1.0000] (500 of 500 sampled pairs)
+  noise 10% 1.0000 [0.9936, 1.0000] (600 of 600)
+  noise 20% 0.9717 [0.9551, 0.9822] (583 of 600)
+  noise 30% 0.8300 [0.7979, 0.8579] (498 of 600)
+R0 random W(0)
+  recognized 5 of 205 = 0.0244 [0.0105, 0.0558]; injective 6, stable 175, distinct winners 45, no winner 0
+  order 0.6720 [0.6297, 0.7117] (336 of 500 sampled pairs)
+  noise 10% 0.9567 [0.9373, 0.9703] (574 of 600)
+  noise 20% 0.9117 [0.8863, 0.9318] (547 of 600)
+  noise 30% 0.8767 [0.8479, 0.9006] (526 of 600)
+learned with the supervised reset, frozen float(hi - lo), read with no teacher and no search
+  recognized 6 of 205 = 0.0293 [0.0135, 0.0624]; injective 10, stable 176, distinct winners 49, no winner 0
+  order 0.7000 [0.6584, 0.7385] (350 of 500 sampled pairs)
+  noise 10% 0.9650 [0.9471, 0.9770] (579 of 600)
+  noise 20% 0.9100 [0.8844, 0.9304] (546 of 600)
+  noise 30% 0.8650 [0.8353, 0.8900] (519 of 600)
+trajectory
+passes	unique	distinct	no winner	churn	credit(this pass vs this assignment)	no-winner trials
+0	6	45	0	0	-	0
+1	6	46	0	6	0.098	80
+2	10	49	0	9	0.102	80
+credit: 0.1024 of all 410 learning trials were won by the chunk finally assigned to the list (final assignment: 205 lists, 49 distinct chunks, 39 chunks hold more than one list, at most 18 on one chunk); last pass: 0 chunks won more than one list, no winner on 80 trials
+credit by pass (pass:fraction): 1:0.102 2:0.102 
+resets per pass (chunks shut, summed over the pass's 205 trials); 4-3-2-1 is KG14's list: 7, 3, 1, 1, 1, 0 on presentations 1 to 6
+pass	resets	trials with a reset	resets per trial	resets on 4-3-2-1	trials won by their own chunk	no-winner trials	committed chunks	lists held by >1 chunk	lists held by none	tagged chunks off their list's item set	seconds
+1	2093	184	10.210	16	8	80	125	0	80	64	47.1
+2	2086	183	10.176	16	8	80	125	0	80	64	48.1
+at the end: 125 chunks committed of 205; 21 lists whose assigned chunk (clean readout) carries their own tag
+capture count at the end: 39 chunks hold more than one list, at most 18 on one chunk, 49 distinct chunks for 205 lists
+bar: recognized >= 99% with lower bound >= 95%: false; order >= 99%: false; noise 20% within 3 points (0.9100 against 0.9717): false; noise 30% within 5 points (0.8650 against 0.8300): true -> NOT MET

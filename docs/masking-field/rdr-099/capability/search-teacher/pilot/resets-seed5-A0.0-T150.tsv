@@ -1,0 +1,4 @@
+resets per pass (chunks shut, summed over the pass's 205 trials); 4-3-2-1 is KG14's list: 7, 3, 1, 1, 1, 0 on presentations 1 to 6
+pass	resets	trials with a reset	resets per trial	resets on 4-3-2-1	trials won by their own chunk	no-winner trials	committed chunks	lists held by >1 chunk	lists held by none	tagged chunks off their list's item set	seconds
+1	2093	184	10.210	16	8	80	125	0	80	64	47.1
+2	2086	183	10.176	16	8	80	125	0	80	64	48.1
