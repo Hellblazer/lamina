@@ -1,0 +1,17 @@
+separation on the structured field (no learning), pattern at the crossing and 1 and 5 time units after it; worst own score and best other score over lists and times
+size	match	lists	own min	own mean(worst)	other order max	other order mean(best)	any other max	any other mean(best)	window own min - other order max	lists with own > other order
+2	overlap	20	0.9689	0.9689	0.8956	0.8956	0.8956	0.8956	+0.0733	20
+2	union	20	1.0000	1.0000	-1.0000	-1.0000	1.0000	1.0000	+2.0000	20
+2	list items	20	1.0000	1.0000	-1.0000	-1.0000	1.0000	1.0000	+2.0000	20
+2	all items	20	0.9969	0.9969	0.9644	0.9644	0.9644	0.9644	+0.0325	20
+2	mean winner activity at the crossing 0.202, mean H = h(c) 0.803 (m = 1 - H (1 - r))
+3	overlap	60	0.9622	0.9622	0.9263	0.9263	0.9263	0.9263	+0.0359	60
+3	union	60	0.9985	0.9985	0.6559	0.6559	0.9353	0.9353	+0.3426	60
+3	list items	60	0.9985	0.9985	0.6559	0.6559	0.9823	0.9823	+0.3426	60
+3	all items	60	0.9922	0.9922	0.9720	0.9720	0.9720	0.9720	+0.0202	60
+3	mean winner activity at the crossing 0.200, mean H = h(c) 0.801 (m = 1 - H (1 - r))
+4	overlap	120	0.9866	0.9866	0.9763	0.9763	0.9763	0.9763	+0.0103	120
+4	union	120	0.9826	0.9826	0.9403	0.9403	0.9468	0.9468	+0.0423	120
+4	list items	120	0.9826	0.9826	0.9403	0.9403	0.9665	0.9665	+0.0423	120
+4	all items	120	0.9978	0.9978	0.9925	0.9925	0.9925	0.9925	+0.0053	120
+4	mean winner activity at the crossing 0.200, mean H = h(c) 0.800 (m = 1 - H (1 - r))

@@ -1,0 +1,20 @@
+lab-remote: auto: chas (chas 44/60 threads 107G free; hellmini 12/12 threads 14G free; qwent 20/20 threads 33G free)
+lab-remote: 2311 files, 3 of them untracked
+lab-remote: chas lab-m in lab-remote/dyad63-f81a4a53: env MATCH_KIND=shape bash docs/masking-field/rdr-099/capability/run-search.sh s1 5 1.0 60 30 10 99 0.96 0.97 0.98
+SHAPE rho 0.960 pass 10: unique 18 distinct 60 churn 97 | last pass: searched 164 trials, shut 484, no winner 126 | capturing chunks 42
+SHAPE rho 0.970 pass 10: unique 15 distinct 56 churn 86 | last pass: searched 163 trials, shut 429, no winner 148 | capturing chunks 41
+SHAPE rho 0.980 pass 10: unique 17 distinct 54 churn 88 | last pass: searched 159 trials, shut 361, no winner 163 | capturing chunks 37
+SHAPE rho 0.960 pass 20: unique 21 distinct 61 churn 50 | last pass: searched 166 trials, shut 487, no winner 119 | capturing chunks 40
+SHAPE rho 0.970 pass 20: unique 22 distinct 60 churn 53 | last pass: searched 163 trials, shut 436, no winner 148 | capturing chunks 38
+SHAPE rho 0.980 pass 20: unique 20 distinct 54 churn 31 | last pass: searched 150 trials, shut 332, no winner 166 | capturing chunks 34
+SHAPE rho 0.960 pass 30: unique 14 distinct 58 churn 30 | last pass: searched 172 trials, shut 515, no winner 125 | capturing chunks 44
+SHAPE rho 0.970 pass 30: unique 26 distinct 62 churn 27 | last pass: searched 171 trials, shut 452, no winner 151 | capturing chunks 36
+shape rho 0.960: 30 passes (limit); recognized 9 of 205 = 0.0439 [0.0233, 0.0813]; order 0.7760 [0.7374, 0.8104]; noise20 0.8533, noise30 0.7817 (structured 0.9717, 0.8300); 44 chunks hold >1 list, most 17 on one chunk, 58 distinct; bar NOT MET
+SHAPE rho 0.980 pass 30: unique 22 distinct 57 churn 46 | last pass: searched 151 trials, shut 358, no winner 159 | capturing chunks 35
+shape rho 0.970: 30 passes (limit); recognized 18 of 205 = 0.0878 [0.0563, 0.1345]; order 0.7800 [0.7416, 0.8141]; noise20 0.8367, noise30 0.7783 (structured 0.9717, 0.8300); 36 chunks hold >1 list, most 15 on one chunk, 62 distinct; bar NOT MET
+shape rho 0.980: 30 passes (limit); recognized 17 of 205 = 0.0829 [0.0524, 0.1288]; order 0.8000 [0.7627, 0.8327]; noise20 0.8600, noise30 0.7900 (structured 0.9717, 0.8300); 35 chunks hold >1 list, most 14 on one chunk, 57 distinct; bar NOT MET
+shape rho 0.960: 30 passes (limit); recognized 9 of 205 = 0.0439 [0.0233, 0.0813]; order 0.7760 [0.7374, 0.8104]; noise20 0.8533, noise30 0.7817 (structured 0.9717, 0.8300); 44 chunks hold >1 list, most 17 on one chunk, 58 distinct; bar NOT MET
+shape rho 0.970: 30 passes (limit); recognized 18 of 205 = 0.0878 [0.0563, 0.1345]; order 0.7800 [0.7416, 0.8141]; noise20 0.8367, noise30 0.7783 (structured 0.9717, 0.8300); 36 chunks hold >1 list, most 15 on one chunk, 62 distinct; bar NOT MET
+shape rho 0.980: 30 passes (limit); recognized 17 of 205 = 0.0829 [0.0524, 0.1288]; order 0.8000 [0.7627, 0.8327]; noise20 0.8600, noise30 0.7900 (structured 0.9717, 0.8300); 35 chunks hold >1 list, most 14 on one chunk, 57 distinct; bar NOT MET
+done
+lab-remote: identity work done constantine:80132:1796868810 failed (try 1 of 2): nx did nothing (ppid 1): no identity is bound to this process: nothing registered; register had failed too, so there may be no row

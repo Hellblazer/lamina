@@ -16,10 +16,19 @@ package com.hellblazer.lamina.cortical.match;
  *                   of KG14 eq 11)
  * @param inputHalf  half-maximum of the input-on signal that lets the orienting node respond: the total item activity at which
  *                   it is half on
+ * @param kind       how the item pattern is scored against the template; {@link MatchKind#OVERLAP} is the printed fuzzy AND,
+ *                   {@link MatchKind#SHAPE} the engineered correlation of the deviations from the flat pattern
  */
-public record MatchParams(float vigilance, float psi, float tauA, float kappa, float lambda, float iota, float readout, float inputHalf) {
+public record MatchParams(float vigilance, float psi, float tauA, float kappa, float lambda, float iota, float readout, float inputHalf,
+                          MatchKind kind) {
+
+    /** The overlap match, as lamina-63u first built it. */
+    public MatchParams(float vigilance, float psi, float tauA, float kappa, float lambda, float iota, float readout, float inputHalf) {
+        this(vigilance, psi, tauA, kappa, lambda, iota, readout, inputHalf, MatchKind.OVERLAP);
+    }
 
     public MatchParams {
+        java.util.Objects.requireNonNull(kind, "kind");
         if (!(vigilance >= 0f && vigilance <= 1f)) {
             throw new IllegalArgumentException("vigilance " + vigilance);
         }
@@ -30,13 +39,23 @@ public record MatchParams(float vigilance, float psi, float tauA, float kappa, f
         }
     }
 
-    /** The engineered constants of the KG14 field, with the given vigilance. */
+    /** The engineered constants of the KG14 field, with the given vigilance and the overlap match. */
     public static MatchParams kg14(float vigilance) {
-        return new MatchParams(vigilance, 1f, 1f / 32f, 100f, 0f, 64f, 0.1f, 0.005f); // engineering: lamina-63u
+        return kg14(vigilance, MatchKind.OVERLAP);
+    }
+
+    /** The engineered constants of the KG14 field, with the given vigilance and match. */
+    public static MatchParams kg14(float vigilance, MatchKind kind) {
+        return new MatchParams(vigilance, 1f, 1f / 32f, 100f, 0f, 64f, 0.1f, 0.005f, kind); // engineering: lamina-63u
     }
 
     /** The same constants at another vigilance; 0 is no search (the orienting node never fires). */
     public MatchParams withVigilance(float rho) {
-        return new MatchParams(rho, psi, tauA, kappa, lambda, iota, readout, inputHalf);
+        return new MatchParams(rho, psi, tauA, kappa, lambda, iota, readout, inputHalf, kind);
+    }
+
+    /** The same constants with another match. */
+    public MatchParams withKind(MatchKind k) {
+        return new MatchParams(vigilance, psi, tauA, kappa, lambda, iota, readout, inputHalf, k);
     }
 }

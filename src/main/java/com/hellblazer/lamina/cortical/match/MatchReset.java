@@ -45,6 +45,25 @@ import java.util.Objects;
  *       chunk that read out the failed template is shut. Applied after each Euler step of eq 6 (Lie splitting; both are explicit Euler).</li>
  * </ol>
  *
+ * <p><b>The shape match</b> ({@link MatchKind#SHAPE}) replaces term 3's {@code m}; terms 1, 2 and 4 to 6 are unchanged. Engineered, an
+ * RDR-100 departure (lamina-63u). The reason: the item working memory is nearly flat, so the overlap of a list's own template with the
+ * list and the overlap of another order of the same items with it are both near 1 (.987 against .976 at four items on the structured
+ * field), and no vigilance separates them; the search then shuts the right chunks as often as the wrong ones. What tells two orders
+ * apart is the small deviation of {@code x} from the flat pattern, so the match is taken on that deviation: with {@code S} the items
+ * where {@code xh_i > 0} or the template has a tap ({@code W_iJ* > 0}), {@code n = |S|},
+ * <pre>
+ *   mx = mean_S xh,  mv = mean_S V,   r = sum_S (xh_i - mx)(V_i - mv) / sqrt(sum_S (xh_i - mx)^2  sum_S (V_i - mv)^2),
+ *   m = max(0, (1 - H) + H r).
+ * </pre>
+ * {@code S} is the union, so an item the template holds and the list lacks (or the reverse) enters as a zero against a positive and
+ * costs correlation, where centering on the list's items alone would not see it. {@code r} is scale free, so {@code H} (which scales
+ * the expectation) leaves it and enters only as the gain of term 3: {@code m = 1} with no chunk active, as for the overlap. The
+ * degenerate cases are set so the node stays quiet unless there is evidence of a mismatch: {@code n < 2}, no active item, or both
+ * deviations zero give {@code r = 1}; exactly one deviation zero (a flat pattern against a shaped template) gives {@code r = 0}. The
+ * flatness cut is a variance of {@code 1e-10} of the normalized patterns (their entries are of order {@code 1/n}), engineered.
+ * {@code r} lies in [-1, 1]; {@code m} is cut at 0 so that, as for the overlap, vigilance 0 is no search (a reversed order and a null
+ * correlation both count as no match at all).
+ *
  * <p>No allocation in {@link #step}; every array is made in the constructor. One member (batch 1), as the instar law allows.
  */
 public final class MatchReset {
@@ -57,6 +76,8 @@ public final class MatchReset {
     private final float[] value;
     private final float[] gate;
     private final float[] expect;
+    /** The variance of a normalized pattern below which it counts as flat (engineered). */
+    static final double FLAT = 1e-10;
     private final float theta2;
     private float a;
     private float match = 1f;
@@ -144,7 +165,9 @@ public final class MatchReset {
         }
         float g = 1f - h;
         float m = 1f;
-        if (total > 0f) {
+        if (p.kind() == MatchKind.SHAPE) {
+            m = total > 0f && h > 0f && norm > 0f ? Math.max(0f, g + h * correlation(x, xAt, total, h)) : 1f;
+        } else if (total > 0f) {
             float sum = 0f;
             for (int i = 0; i < items; i++) {
                 sum += Math.min(x[xAt + i] / total, expect[i] + g);
@@ -153,6 +176,39 @@ public final class MatchReset {
         }
         match = m;
         return m;
+    }
+
+    /**
+     * Pearson correlation of the normalized item pattern with the winner's normalized template over the items either holds; the
+     * degenerate cases are in the class comment. The template is {@code expect / h}, which sums to 1.
+     */
+    private float correlation(float[] x, int xAt, float total, float h) {
+        int n = 0;
+        double sx = 0, sv = 0;
+        for (int i = 0; i < items; i++) {
+            if (x[xAt + i] > 0f || expect[i] > 0f) {
+                n++;
+                sx += x[xAt + i] / total;
+                sv += expect[i] / h;
+            }
+        }
+        if (n < 2) {
+            return 1f;
+        }
+        double mx = sx / n, mv = sv / n, cxx = 0, cvv = 0, cxv = 0;
+        for (int i = 0; i < items; i++) {
+            if (x[xAt + i] > 0f || expect[i] > 0f) {
+                double dx = x[xAt + i] / total - mx, dv = expect[i] / h - mv;
+                cxx += dx * dx;
+                cvv += dv * dv;
+                cxv += dx * dv;
+            }
+        }
+        boolean flatX = cxx / n < FLAT, flatV = cvv / n < FLAT;
+        if (flatX || flatV) {
+            return flatX && flatV ? 1f : 0f;
+        }
+        return (float) (cxv / Math.sqrt(cxx * cvv));
     }
 
     private float signal(float cj) {
