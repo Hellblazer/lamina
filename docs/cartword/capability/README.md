@@ -10,7 +10,7 @@ Result at the production setting (reading A): word chunking (W1), restoration un
 hold. Restoration and the backward effect under the paper's own random per-step noise (W2a-R, W3-R) do not: 17 of 50
 and 0 of 25 pairs. The word chunk does not survive a silence much longer than the figure's (W2c, 9 of 50). Noise alone makes a
 chunk and a percept (W4b, 0 of 50). One engineered departure (D1, an item signal into the chunks) was tried against the first two;
-it did not repair them and it is not the default. Print stays the default of every constructor.
+it did not repair them and it is not the default. Print stays the default of every constructor. A second pass (2026-12-10, last section) diagnoses the random-noise failures and scores a second departure, D3, which meets the bar at reading A.
 
 ## What was scored
 
@@ -142,9 +142,138 @@ own random noise the final item does not decide the word. That claim is not met 
 - `CartwordCapabilityTrace.java` (same package): per-20-ms traces for the diagnoses above.
 - `CartwordCapabilityTest.java` (same package): the instrument, print as default, D1 not vacuous, one round of W1/W2a-D/W2b/W4c, and the recorded verdicts re-derived from their counts.
 - `src/main/java/com/hellblazer/lamina/cortical/cartword/Departures.java`, and the departure constructor of `CartwordCircuit`.
-- `run.sh`, `out/baseline.tsv` (first run, A and P), `out/verdicts.tsv` (second run: A, P, A+D1, P+D1).
+- `run.sh`, `out/baseline.tsv` (first run, A and P), `out/verdicts.tsv` (second run: A, P, A+D1, P+D1), `out/verdicts-d3.tsv` (second pass: A+D3:0.03, P+D3:0.03).
+- `CartwordCapabilityLockin.java` (same package): the lock-in diagnosis of the second pass; `-Dcw.salt=cal` draws the calibration stream, `-Dcw.only=W1,W2a` restricts the tests run.
 
 ```
 lab-remote -c lab-m --wait 120 --fetch docs/cartword/capability/out -- \
   bash docs/cartword/capability/run.sh A,P,A+D1,P+D1 docs/cartword/capability/out/verdicts.tsv 8
 ```
+
+## Second pass, 2026-12-10: the paper's random noise (lamina-1eg)
+
+This section was written before the scoring run it declares. The first pass above stays as it was.
+
+### Diagnosis against the print
+
+The paper's text (T3, knowledge__art-papers, Grossberg & Kazerounian 2011, chunk `b3e809b9`) gives the list-chunk layer as eq 17:
+`0.5 dC_J/dt = -0.1 C_J + [1 - C_J]{(70/|J|) X_i W_ij Z_i^(X,L) + |J| f2(C_J Z_J)} - [C_J + 1]{sum_K g(C_K)|K|(1 + |K n J|)}`.
+Time constant 0.5, passive decay 0.1, input gain 70/|J|, self-excitation |J| f2, off-surround through g. The item cells (eqs 13 and 15)
+have decay 0.1 with time constant 1 and input gains of 0.05 to 0.1, so the print itself makes the chunk layer about 20 times faster than the
+item layer (5 ms against 100 ms at OR-1's 10 ms per unit; the ratio does not depend on OR-1). Chunk `7f47bda9` states the intent:
+"each cell accumulates evidence from its inputs until enough evidence has been sensed for the cell to fire".
+
+The kit's values against the print: the time constant 0.5, the 70/|J| gain, f2, g, the weights W and the habituative constants are the print's.
+The readings that differ are OR-6 (rectified signals), OR-7 (masking sum over K != J, where the print's sum runs over every K), OR-8 and OR-18
+(readings A and P are both scored; both fail the same way). Restoring the print's K = J term does not slow the lock-in. It stops any chunk from
+rising: in none of the 50 random-noise W2a trials does chunk 6 or 7 pass gamma_L in 600 ms (probe `A+OR7`). OR-7 is what lets a chunk take off, so it is not the cause and not a remedy.
+
+So the 20 ms lock-in is a property of the print's dynamics as the kit implements them, not of a kit setting. The two list chunks "1-2-3" and "1-4-5"
+share item 1 and have equal weights by position; item 1 drives both, they take off together, and the symmetric state is unstable. Whichever chunk has
+any lead, however small, wins. Under DET noise nothing is unequal and the final item breaks the tie. Under random noise every non-presented item
+cell carries a different amount of noise.
+
+Measured on the declared W2a random-noise trials 0-49 (`CartwordCapabilityLockin`, seed stream unchanged from the first pass), reading A:
+
+| Quantity | A | P |
+|---|---|---|
+| word chunk largest at 600 ms | 29/50 | 31/50 |
+| the first of chunks 6 and 7 to pass gamma_L is the winner | 50/50 | 50/50 |
+| the leader when the final item starts is the winner | 50/50 | 50/50 |
+| that crossing comes before the final item's onset | 45/50 | 47/50 |
+| crossing minus final onset (ms) | mean -10.1, range -25 to +10 | mean -14.5, range -31 to +10 |
+| X of the final item at the crossing | 0.0027 | 0.0038 |
+| X of the middle item at the crossing | 0.0027 | 0.0038 |
+| ms after its onset when the final item's X first passes 0.1, where it does (not at all in the trials a rival chunk wins) | 74 to 93 | 79 to 228 |
+
+The winner crosses at 97 to 111 ms in every trial at A (88 to 116 at P), whatever the final item's onset (89 to 130 ms): the commitment happens about 50 ms after the
+noise begins, while every item cell except item 1 holds noise-level activity of about 0.003, and the final item's cell needs about 80 ms to reach 0.1.
+The lock-in precedes the evidence it should wait for.
+
+A slower chunk layer (a probe, on a separate trial stream, `-Dcw.salt=cal`; code not kept). Chunk time constant times 1, 2, 3, 4, 6, 8 at reading A:
+word chunk largest 26, 26, 28, 34, 39, 42 of 50; crossing minus final onset, mean -9, +10, +27, +39, +57, +69 ms. The first chunk to cross was still
+the winner in 47 to 50 of 50 at every factor. Slowing delays the commitment and does not remove it: a tiny asymmetry decides the competition at any speed, so
+it buys about 10 ms of delay per unit of factor. D1 (previous pass) did not remove the asymmetry
+either, it only scaled it. What removes the asymmetry is a signal that is exactly zero for noise-level items.
+
+### Remedy: D3, a thresholded item signal (RDR-100 departure, option, PRINT stays the default)
+
+Eq 17 sends the item activity to the chunks as the identity, `X_i Z^XL_i`. Every other signal between the model's areas is thresholded
+(gamma_I = 0.5, gamma_Y = 0.5, gamma_F = 0.65, gamma_L = 0.2); this one is not. D3 is D1's Hill signal with a threshold: the chunks receive
+`g_D3 f([X_i - theta]+) Z^XL_i`, `f(u) = u^2 / (0.04 + u^2)`, half-saturation 0.2^2 (the item activity scale of Fig 3) as in D1, and `g_D3` set so that an item at
+0.2 sends the printed drive 0.2. Item activity below theta then adds exactly nothing to the chunk competition, so noise-level activity on items 2 to 5 cannot start it, and the competition
+waits for an item that has risen above the noise floor (the final item, about 40 to 60 ms after its onset). It is the third form named in the brief: a faster-than-linear
+chunk signal with a higher threshold. The slower chunk layer is the first form; the diagnosis does not support it (above). The second, a gate driven by working-memory
+settling, needs a derivative term the kit does not have and is not tried.
+
+Theta = 0.03. It was picked on the calibration stream (the harness salted `cal`, trials disjoint from the declared ones), over the grid 0.01, 0.02, 0.03, 0.05 at
+reading A, W1/W2a/W3 only, first rounds:
+
+| theta | W2a random | W3 random | W3 DET |
+|---|---|---|---|
+| 0.01 | 40/50 FAIL | 16/25 FAIL | 50/50 |
+| 0.02 | 98/100 PASS (second look) | 50/50 PASS | 50/50 |
+| 0.03 | 50/50 PASS | 50/50 PASS | 50/50 |
+| 0.05 | 99/100 PASS | 166/175 PASS | 96/100 PASS, lower end 0.902 |
+
+W1 held at 50/50 in all four. Theta 0.03 is the smallest on the grid at which every calibration test passed at its first 50 trials; it was chosen
+after the whole grid had been seen. The declared stream below has not been run at any departure.
+
+### Bar
+
+The existing capability tests under the paper's random per-step noise, with the first pass's declarations unchanged: trial draws, rounds of 50 (25
+pairs for W3), at most 400 trials, Wilson 95% interval, pass bar 0.90 on the interval's lower end, fail when the upper end is below it.
+
+- W1 word chunk wins, W2b silence leaves the middle item unperceived, W4a bounded, W4c rest: they must pass (the first pass's results at A and P).
+- W2a restoration and W3 backward effect under DET noise: they must still pass (the simplified noise).
+- W2a restoration and W3 backward effect under random noise: the claims at issue; they must pass.
+- W2c and W4b are reported, not part of this bar (both failed in the first pass; W4b is not the paper's claim).
+- Print stays the default: `CartwordBitIdentityTest` and `CartwordCapabilityTest.printIsTheDefaultDeparture` stay green.
+
+One run, both readings: `A+D3:0.03` and `P+D3:0.03`, the declared stream, all ten tests, recorded in `out/verdicts-d3.tsv`. No second run.
+
+### Results
+
+`out/verdicts-d3.tsv`, one run, the declared stream. Proportion k/n, Wilson 95% interval; the pre-departure counts are the first pass's.
+
+| Test | A before | A + D3 | P before | P + D3 |
+|---|---|---|---|---|
+| W1 word chunk wins | 50/50 PASS | 50/50 [0.93, 1.00] PASS | 50/50 PASS | 50/50 PASS |
+| W2a restoration, noise DET | 50/50 PASS | 50/50 [0.93, 1.00] PASS | 50/50 PASS | 30/50 [0.46, 0.72] FAIL |
+| W2a restoration, noise random | 17/50 FAIL | 50/50 [0.93, 1.00] PASS | 31/50 FAIL | 32/50 [0.50, 0.76] FAIL |
+| W2b silence, no restoration | 50/50 PASS | 50/50 [0.93, 1.00] PASS | 50/50 PASS | 50/50 PASS |
+| W2c silence, word chunk wins (outside the bar) | 9/50 FAIL | 50/50 [0.93, 1.00] PASS | 39/50 FAIL | 50/50 PASS |
+| W3 backward effect, noise DET | 50/50 pairs PASS | 50/50 [0.93, 1.00] PASS | 50/50 PASS | 14/25 [0.37, 0.73] FAIL |
+| W3 backward effect, noise random | 0/25 FAIL | 50/50 pairs [0.93, 1.00] PASS | 0/25 FAIL | 15/25 [0.41, 0.77] FAIL |
+| W4a bounded | 50/50 PASS | 50/50 PASS (worst excursion 0) | 50/50 PASS | 50/50 PASS (worst 9.2e-4) |
+| W4b noise alone, no chunk (outside the bar) | 0/50 FAIL | 25/50 [0.37, 0.63] FAIL | 0/50 FAIL | 25/50 FAIL |
+| W4c rest | exact PASS | exact PASS | exact PASS | exact PASS |
+
+At the production reading A the bar is met: every test in it passes, restoration under random noise at 50 of 50 trials (first look) and the backward effect at 50 of 50
+pairs (two rounds of 25; no pair shares a winner, and the restored item is first perceived after the final item's onset in all 100 restored members), and
+nothing that passed before has failed. W2c, outside the bar, also passes (the word chunk wins at every final onset up to 132 ms, the longest drawn). W4b
+still fails at 25 of 50: with D3 a random-noise burst makes no percept in 1 of 50 trials, and the deterministic one-fifth burst still raises the chunks (maximum 0.834).
+
+At the printed reading P the bar is not met, and it is worse than before on the tests that passed. The chunk side is repaired (the word chunk is largest
+in 50 of 50 DET trials and 48 of 50 random-noise trials), but the middle item is perceived in only 30 of 50 (DET) and 32 of 50 (random) trials, and W3
+fails under both noises. Theta was calibrated at A only, and P was not examined further; D3 as declared is a reading-A departure.
+
+Where the commitment now falls (`CartwordCapabilityLockin`, the W2a random-noise trials 0-49, run after the scoring, not part of it): at A the winning chunk crosses
+gamma_L 65 ms after the final onset on average and in none of the 50 trials before it (as printed: 45 of 50 before, mean 10 ms before); X of the final item at the
+crossing is 0.055 against 0.036 for the middle item (as printed: 0.0027 each). The leader at the final onset now matches the winner in 25 of 50, which is chance.
+
+### Departure record (RDR-100)
+
+D3, `Departures.thresholdedItems(0.03f)`: an option on `CartwordCircuit(batch, lp, up, gp, Departures)`, `Departures.PRINT` unchanged and the default of
+every other constructor (`CartwordBitIdentityTest`, `CartwordCapabilityTest.printIsTheDefaultDeparture`). One engineered change to eq 17's
+item term: `X_i` becomes `g_D3 f([X_i - 0.03]+)`. theta = 0.03 and the half-saturation 0.04 are engineering values (the first chosen on the calibration
+stream, the second D1's); the departure is the least change found that removes the lead from item activity the noise leaves behind, and it is not claimed
+to be the paper's. It is adopted at reading A only, as an option, not as the default: the default stays print because P fails with it and because the printed
+equation has no such threshold. D1 stays in the code as the record of the earlier attempt.
+
+### Verdict, second pass
+
+At reading A with D3, cARTWORD meets the declared bar under the paper's own random noise: the final item decides the restored word on all 50 trials and
+all 50 pairs, in a circuit that otherwise passes what it passed before. As printed, and with the departure at reading P, it does not. The cause of the
+printed failure is the chunk layer committing on the lead noise leaves, about 50 ms after the noise starts and before the final item has risen
+above noise level; it is the print's competition between two chunks that share item 1, not a kit reading.

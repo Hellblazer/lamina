@@ -1,0 +1,21 @@
+test	setting	k	n	rate	wilson_lo	wilson_hi	verdict	diagnostics
+W1 word chunk wins	A+D3:0.03	50	50	1.000	0.929	1.000	PASS	
+W2a restoration, noise deterministic 1/5	A+D3:0.03	50	50	1.000	0.929	1.000	PASS	chunkWins 50/50, midPerceived 50, rivalSilent 50, chunkLeadingAtFinalOnset 25, winnerWasLeadAtFinalOnset 25, winnerWasNoiseLead(n2>=n4) 25; 
+W2a restoration, noise random per step	A+D3:0.03	50	50	1.000	0.929	1.000	PASS	chunkWins 50/50, midPerceived 50, rivalSilent 50, chunkLeadingAtFinalOnset 25, winnerWasLeadAtFinalOnset 25, winnerWasNoiseLead(n2>=n4) 25; 
+W2b silence, middle item never perceived	A+D3:0.03	50	50	1.000	0.929	1.000	PASS	
+W2c silence, word chunk still wins	A+D3:0.03	50	50	1.000	0.929	1.000	PASS	final item onset (ms): latest win 132, earliest loss 1000000000; 
+W3 backward effect, noise deterministic 1/5	A+D3:0.03	50	50	1.000	0.929	1.000	PASS	pairsWithSameWinner 0/25, restoredItemFirstPerceivedAfterFinalOnset 50/50; pairsWithSameWinner 0/25, restoredItemFirstPerceivedAfterFinalOnset 50/50; 
+W3 backward effect, noise random per step	A+D3:0.03	50	50	1.000	0.929	1.000	PASS	pairsWithSameWinner 0/25, restoredItemFirstPerceivedAfterFinalOnset 50/50; pairsWithSameWinner 0/25, restoredItemFirstPerceivedAfterFinalOnset 50/50; 
+W4a bounded and finite	A+D3:0.03	50	50	1.000	0.929	1.000	PASS	worstExcursion 0.00e+00; 
+W4b noise alone makes no chunk	A+D3:0.03	25	50	0.500	0.366	0.634	FAIL	maxChunkActivity 0.834, trials with an item perceived 1/50; 
+W4c rest stays exactly at rest	A+D3:0.03	35	35	1.000	0.901	1.000	PASS	
+W1 word chunk wins	P+D3:0.03	50	50	1.000	0.929	1.000	PASS	
+W2a restoration, noise deterministic 1/5	P+D3:0.03	30	50	0.600	0.462	0.724	FAIL	chunkWins 50/50, midPerceived 30, rivalSilent 50, chunkLeadingAtFinalOnset 25, winnerWasLeadAtFinalOnset 25, winnerWasNoiseLead(n2>=n4) 25; 
+W2a restoration, noise random per step	P+D3:0.03	32	50	0.640	0.501	0.759	FAIL	chunkWins 48/50, midPerceived 32, rivalSilent 49, chunkLeadingAtFinalOnset 25, winnerWasLeadAtFinalOnset 25, winnerWasNoiseLead(n2>=n4) 27; 
+W2b silence, middle item never perceived	P+D3:0.03	50	50	1.000	0.929	1.000	PASS	
+W2c silence, word chunk still wins	P+D3:0.03	50	50	1.000	0.929	1.000	PASS	final item onset (ms): latest win 132, earliest loss 1000000000; 
+W3 backward effect, noise deterministic 1/5	P+D3:0.03	14	25	0.560	0.371	0.733	FAIL	pairsWithSameWinner 0/25, restoredItemFirstPerceivedAfterFinalOnset 28/28; 
+W3 backward effect, noise random per step	P+D3:0.03	15	25	0.600	0.407	0.766	FAIL	pairsWithSameWinner 3/25, restoredItemFirstPerceivedAfterFinalOnset 35/35; 
+W4a bounded and finite	P+D3:0.03	50	50	1.000	0.929	1.000	PASS	worstExcursion 9.22e-04; 
+W4b noise alone makes no chunk	P+D3:0.03	25	50	0.500	0.366	0.634	FAIL	maxChunkActivity 0.758, trials with an item perceived 25/50; 
+W4c rest stays exactly at rest	P+D3:0.03	35	35	1.000	0.901	1.000	PASS	

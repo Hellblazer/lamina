@@ -56,6 +56,19 @@ public final class CartwordCapability {
     }
 
     static Setting named(String n) {
+        int d2 = n.indexOf("+D3:"); // "A+D3:0.02" is reading A with D3 at threshold 0.02, "P+D3:0.02" the printed readings
+        if (d2 > 0) {
+            return departed(n, n.startsWith("P"), Departures.thresholdedItems(Float.parseFloat(n.substring(d2 + 4))));
+        }
+        if (n.equals("A+OR7")) { // probe only: eq 17's masking sum over all K, self included (print), against OR-7's K != J
+            UpperParams u = UpperParams.published();
+            UpperParams self = new UpperParams(u.decay(), u.ceiling(), u.e(), u.driveIY(), u.d(), u.eta(), u.surroundX(),
+                                               u.gammaL(), u.buGain(), u.chunkFloor(), u.chunkTimeScale(), u.f2Half2(),
+                                               u.gHalf2(), u.diagonalWeight(), u.hillExponent(), u.rectifyChunkSignals(),
+                                               true, u.chunkSelfGateOutside(), u.chunkGateThresholded());
+            return new Setting(n, b -> new CartwordCircuit(b, LowerParams.published(), self, GateParams.published()),
+                               CartwordProtocol.AMPLITUDE, 0.2f);
+        }
         return switch (n) {
             case "A" -> production();
             case "P" -> printed();
@@ -124,9 +137,14 @@ public final class CartwordCapability {
         }
     }
 
+    /** A calibration run draws its trials from a separate stream: {@code -Dcw.salt=cal}. Empty (the default) is the declared stream. */
+    static final String SALT = System.getProperty("cw.salt", "");
+    /** {@code -Dcw.only=W1,W2a} restricts a run to the tests whose names start with one of the prefixes. */
+    static final String ONLY = System.getProperty("cw.only", "");
+
     static long seedFor(String test, int i) {
         long h = 0xcbf29ce484222325L;
-        for (char ch : test.toCharArray()) h = (h ^ ch) * 0x100000001b3L;
+        for (char ch : (test + SALT).toCharArray()) h = (h ^ ch) * 0x100000001b3L;
         h = (h ^ i) * 0x100000001b3L;
         return new SplittableRandom(h).nextLong();
     }
@@ -484,21 +502,24 @@ public final class CartwordCapability {
     static List<java.util.concurrent.Callable<Verdict>> tasks(List<Setting> settings, boolean skipDiag) {
         List<java.util.concurrent.Callable<Verdict>> t = new ArrayList<>();
         for (Setting s : settings) {
-            t.add(() -> score("W1 word chunk wins", s, w1()));
-            t.add(() -> score("W2a restoration, noise deterministic 1/5", s, w2(Noise.DET)));
-            t.add(() -> score("W2a restoration, noise random per step", s, w2(Noise.RANDOM)));
-            t.add(() -> score("W2b silence, middle item never perceived", s, w2Silence()));
-            t.add(() -> score("W2c silence, word chunk still wins", s, w2SilenceChunk()));
-            t.add(() -> score("W3 backward effect, noise deterministic 1/5", s, w3(Noise.DET)));
-            t.add(() -> score("W3 backward effect, noise random per step", s, w3(Noise.RANDOM)));
-            t.add(() -> score("W4a bounded and finite", s, w4Bounded()));
-            t.add(() -> score("W4b noise alone makes no chunk", s, w4NoChunkFromNoise()));
-            t.add(() -> {
-                Verdict v = score("W4c rest stays exactly at rest", s, w4Rest());
-                return v;
-            });
+            add(t, "W1 word chunk wins", s, w1());
+            add(t, "W2a restoration, noise deterministic 1/5", s, w2(Noise.DET));
+            add(t, "W2a restoration, noise random per step", s, w2(Noise.RANDOM));
+            add(t, "W2b silence, middle item never perceived", s, w2Silence());
+            add(t, "W2c silence, word chunk still wins", s, w2SilenceChunk());
+            add(t, "W3 backward effect, noise deterministic 1/5", s, w3(Noise.DET));
+            add(t, "W3 backward effect, noise random per step", s, w3(Noise.RANDOM));
+            add(t, "W4a bounded and finite", s, w4Bounded());
+            add(t, "W4b noise alone makes no chunk", s, w4NoChunkFromNoise());
+            add(t, "W4c rest stays exactly at rest", s, w4Rest());
         }
         return t;
+    }
+
+    private static void add(List<java.util.concurrent.Callable<Verdict>> t, String test, Setting s, Claim claim) {
+        boolean wanted = ONLY.isEmpty();
+        for (String prefix : ONLY.split(",")) wanted |= !prefix.isEmpty() && test.startsWith(prefix);
+        if (wanted) t.add(() -> score(test, s, claim));
     }
 
     public static void main(String[] args) throws Exception {

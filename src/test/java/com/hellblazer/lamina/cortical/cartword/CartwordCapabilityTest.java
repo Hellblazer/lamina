@@ -81,6 +81,54 @@ class CartwordCapabilityTest {
         assertNotEquals(a.upperAt(CartwordCircuit.CL + 5, 0), b.upperAt(CartwordCircuit.CL + 5, 0));
     }
 
+    /** Non-vacuity: D3 is not PRINT, and D3 at threshold 0 is D1's signal (the threshold is the only difference). */
+    @Test
+    void departureD3ChangesTheTrajectoryAndThresholdZeroIsD1() {
+        CartwordProtocol p = CartwordProtocol.fig3();
+        CartwordCircuit a = new CartwordCircuit(1);
+        CartwordCircuit b = new CartwordCircuit(1, LowerParams.published(), UpperParams.published(), GateParams.published(),
+                                                Departures.thresholdedItems(0.03f));
+        CartwordCircuit d1 = new CartwordCircuit(1, LowerParams.published(), UpperParams.published(), GateParams.published(),
+                                                 Departures.D1);
+        CartwordCircuit d3zero = new CartwordCircuit(1, LowerParams.published(), UpperParams.published(), GateParams.published(),
+                                                     new Departures(true, 0.04f, 0.4f, 0f));
+        for (long s = 0; s < 100L * p.stepsPerMs(); s++) {
+            for (CartwordCircuit c : new CartwordCircuit[] {a, b, d1, d3zero}) {
+                p.write(p.ms(s), c.input(), 0, 1);
+                c.step(p.dt());
+            }
+        }
+        assertNotEquals(a.upperAt(CartwordCircuit.CL + 5, 0), b.upperAt(CartwordCircuit.CL + 5, 0));
+        assertEquals(d1.upperAt(CartwordCircuit.CL + 5, 0), d3zero.upperAt(CartwordCircuit.CL + 5, 0));
+    }
+
+    /**
+     * The mechanism, not the score: a random-noise burst after item 1 leaves chunks 6 and 7 exactly equal under D3
+     * (the noise-level item activity is below the threshold, so nothing separates them) and unequal as printed.
+     */
+    @Test
+    void thresholdKeepsNoiseLevelActivityOutOfTheChunkCompetition() {
+        float[] gap = new float[2];
+        Departures[] d = {Departures.PRINT, Departures.thresholdedItems(0.03f)};
+        for (int k = 0; k < 2; k++) {
+            CartwordCapability.Trial t = new CartwordCapability.Trial();
+            t.noise = CartwordCapability.Noise.RANDOM;
+            t.segments.add(new CartwordProtocol.Segment(0, 45, 0));
+            t.segments.add(new CartwordProtocol.Segment(52, 93, CartwordProtocol.NOISE));
+            t.noiseSeed = 1L;
+            t.begin();
+            CartwordCircuit c = new CartwordCircuit(1, LowerParams.published(), UpperParams.published(), GateParams.published(), d[k]);
+            int spm = Math.round(1f / (CartwordProtocol.DT * CartwordProtocol.MS_PER_UNIT));
+            for (long s = 0; s < 110L * spm; s++) {
+                t.write((float) ((double) s / spm), CartwordProtocol.AMPLITUDE, c.input(), 0, 1);
+                c.step(CartwordProtocol.DT);
+            }
+            gap[k] = Math.abs(c.upperAt(CartwordCircuit.CL + 5, 0) - c.upperAt(CartwordCircuit.CL + 6, 0));
+        }
+        assertTrue(gap[0] > 0.01f, "control: as printed the noise separates the chunks, gap " + gap[0]);
+        assertEquals(0f, gap[1], 0f, "under D3 the chunks stay exactly tied");
+    }
+
     /** One round of W1 at the production setting: both words, jittered timing, the word chunk is the largest. */
     @Test
     void w1HoldsForOneRoundAtThePrintedProtocol() {
@@ -110,21 +158,23 @@ class CartwordCapabilityTest {
     /** Every recorded verdict follows from its own counts: the interval is recomputed and the verdict re-derived. */
     @Test
     void recordedVerdictsFollowFromTheirCounts() throws IOException {
-        Path out = Path.of("docs/cartword/capability/out/verdicts.tsv");
-        assertTrue(Files.exists(out), "the scored verdicts are recorded in " + out);
-        List<String> lines = Files.readAllLines(out);
-        int rows = 0;
-        for (String line : lines.subList(1, lines.size())) {
-            String[] f = line.split("\t");
-            int k = Integer.parseInt(f[2]), n = Integer.parseInt(f[3]);
-            double[] w = CartwordCapability.wilson(k, n);
-            assertEquals(Double.parseDouble(f[5]), w[0], 0.0006, line);
-            assertEquals(Double.parseDouble(f[6]), w[1], 0.0006, line);
-            String verdict = w[0] >= CartwordCapability.BAR ? "PASS" : w[1] < CartwordCapability.BAR ? "FAIL" : "inconclusive";
-            assertEquals(verdict, f[7], line);
-            assertFalse(n > CartwordCapability.MAX, line);
-            rows++;
+        for (String file : List.of("verdicts.tsv", "verdicts-d3.tsv")) {
+            Path out = Path.of("docs/cartword/capability/out/" + file);
+            assertTrue(Files.exists(out), "the scored verdicts are recorded in " + out);
+            List<String> lines = Files.readAllLines(out);
+            int rows = 0;
+            for (String line : lines.subList(1, lines.size())) {
+                String[] f = line.split("\t");
+                int k = Integer.parseInt(f[2]), n = Integer.parseInt(f[3]);
+                double[] w = CartwordCapability.wilson(k, n);
+                assertEquals(Double.parseDouble(f[5]), w[0], 0.0006, line);
+                assertEquals(Double.parseDouble(f[6]), w[1], 0.0006, line);
+                String verdict = w[0] >= CartwordCapability.BAR ? "PASS" : w[1] < CartwordCapability.BAR ? "FAIL" : "inconclusive";
+                assertEquals(verdict, f[7], line);
+                assertFalse(n > CartwordCapability.MAX, line);
+                rows++;
+            }
+            assertTrue(rows >= (file.equals("verdicts.tsv") ? 18 : 20), "non-vacuity: " + rows + " verdict rows were checked in " + file);
         }
-        assertTrue(rows >= 18, "non-vacuity: " + rows + " verdict rows were checked");
     }
 }

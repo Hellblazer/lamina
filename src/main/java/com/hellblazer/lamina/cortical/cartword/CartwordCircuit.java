@@ -188,7 +188,7 @@ public final class CartwordCircuit {
         float[] ones = new float[N];
         java.util.Arrays.fill(ones, 1f);
         return d.itemSignal() ? new HillTimesGate(ones, cur(X * B),
-                                                  Signal.hill(0f, 2, d.itemHalf2(), true), ZXL * B) // engineering: D1 item signal, exponent as f1, f2, g
+                                                  Signal.hill(d.itemThreshold(), 2, d.itemHalf2(), true), ZXL * B) // engineering: D1 item signal, exponent as f1, f2, g
                               : new Gated(1f, cur(X * B), ZXL * B);
     }
 
