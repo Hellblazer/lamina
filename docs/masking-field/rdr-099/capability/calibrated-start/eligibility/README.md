@@ -1,7 +1,7 @@
-# lamina-63u: eligibility by item set, reset plus fast commit, from the calibrated start
+# lamina-63u: eligibility by item set (engineered, supervised), reset plus fast commit, from the calibrated start
 
 Seeds 5, 6, 7. Same declared bar, same scoring (frozen weights, no teacher, no search, `Kg14CapabilityLearned.score`), same plateau rule (3 unchanged checkpoints, at most 100 passes), same no-worse-than-start noise rule as `../README.md`.
-Arm `resetfastset` of `Kg14CapabilityCalibrated`: `MatchKind.IDENTITY`, fast commit A = 1000, horizon 300, alpha 1.0, printed instar eq 12, sizeNormalized, calibrated start (KG14 eq 8, per chunk), plus the rule below.
+Arm `resetfastset` of `Kg14CapabilityCalibrated`: `MatchKind.IDENTITY`, fast commit A = 1000, horizon 300, instar eq 12 at alpha 1.0 (1,000 times the printed rate; with A = 1000 an uncommitted chunk learns at about 1e6 times the printed rate until it commits), sizeNormalized, calibrated start (KG14 eq 8, per chunk, a reading of the print), plus the rule below. Supervised: the teacher's identity drives the reset.
 Files: `seed5/`, `seeds6-7/` (scores, trajectory, resets per pass, per-chunk and per-list diagnostic of the end state, assignments, `summary.txt`, `host.txt`).
 
 ## Result
@@ -33,22 +33,26 @@ End state, all three seeds: 205 of 205 tagged chunks match their tag in size and
 ## The printed passage, and what is not printed
 
 KG14 does not state a rule for which chunk may learn a list in the supervised run. What it gives:
-- each list has its own chunk: "3!(5 choose 3) + 4!(5 choose 4) = 205 different combinations of sequences drawn from five items, up to length 4" (T3 `ca4b444e`);
-- selection between chunks that receive different inputs rests on a chunk receiving all of its inputs: "the Masking Field can also select between list chunks of the same length, but which receive different inputs, so long as the weights to the Masking Field are balanced. For example, if one list chunk receives its bottom-up inputs from the items 1, 2, 3, and 4, and the other from 1, 2, 3, and 5, then when the sequence 1-2-3-4 is presented, the first list chunk will be selected because it receives all of its bottom-up inputs" (`45b31381`, quoted in part);
+- each list has its own chunk: "3!(5 choose 3) + 4!(5 choose 4) = 205 different combinations of sequences drawn from five items, up to length 4" (T3 `ca4b444e`). This quote is partial: the extraction lost the 1- and 2-item terms, so the two terms shown sum to 180; the count is 5 + 20 + 60 + 120 = 205, and the general formula in the same passage has all four terms;
+- selection between chunks of one length that receive different inputs rests on a chunk receiving all of its inputs: "the Masking Field can also select between list chunks of the same length, but which receive different inputs, so long as the weights to the Masking Field are balanced. For example, if one list chunk receives its bottom-up inputs from the items 1, 2, 3, and 4, and the other from 1, 2, 3, and 5, then when the sequence 1-2-3-4 is presented, the first list chunk will be selected because it receives all of its bottom-up inputs" (`45b31381`, quoted in part: the sentence goes on "which will give it a larger total input because of balanced weights"). It concerns selection between same-length chunks, not which chunk may learn a list, and it is not a training-eligibility rule;
 - the reset rule concerns a chunk "previously associated with a different sequence" only (`e085cae0`).
 
-The balanced weights of the structured field give the selection the first passage describes. The per-chunk calibrated start (KG14 eq 8, `80a8f30b`) does not give it to every list: an untagged chunk of a bigger set can win a short list, and the reset does not stop it (it holds nothing).
+The balanced weights of the structured field give the selection the first passage describes. The per-chunk calibrated start (KG14 eq 8, `70196649`, `99df0a53`) does not give it to every list: an untagged chunk of a bigger set can win a short list, and the reset does not stop it (it holds nothing).
 
 ## The change (an RDR-100 departure, engineered)
 
 A list may be learned only by a chunk of its own item set. `IdentityTags(chunks, key)`: with a per-chunk family key (an id of the item set), chunk j is forbidden for the presented list l when `key[j] != key[l]`. `MatchReset.reset()` starts the forbidden chunks with their reset gate at 1,
-so their shunting inhibition keeps them from crossing .2 and they are never active (no fast-commit write on them, no search time); `MatchReset.shut()` does not count them as resets. `SearchLearner` takes the key (`teacher` required) and presents the list's identity before the reset. With no key nothing is forbidden and every trial, digest and test is the earlier one.
+so their shunting inhibition keeps them from crossing .2 and no search time is spent on them. They are not exactly inactive: eq 12's write and the fast-commit write are scaled by f(c), which is 0 only at c = 0 (`Commitment.learn` skips only f = 0). Measured on a 64-chunk field with fast commit A = 1000 and the key, 24 trials (`IdentityTagsTest`): the largest change of a forbidden chunk's weight in a trial is 6e-8, one float step, against .94 for a chunk that learns. The end-state templates are exact (cosine 1.0000), so no result depends on it; `MatchReset.shut()` does not count them as resets. `SearchLearner` takes the key (`teacher` required) and presents the list's identity before the reset. With no key nothing is forbidden and every trial, digest and test is the earlier one.
 The harness builds the key from `Kg14Description.sets()` (`Kg14CapabilityTeacher.setKey`). The rule still leaves the learner the whole order problem: within an item set the teacher's reset chooses among the s! chunks and learning has to leave the lists of one set apart, which is KG14's 1-2-3-4 against 4-3-2-1.
 Not tested: whether fast commit is needed with the rule (A = 0 and the set rule were not run), and size-only eligibility. Main code is additive: three files, two new constructors, one loop and one condition; no literals other than 0 and 1.
 
 ## Not shown
 
-The rule gives the item set of the list to the learner's search, as the teacher's identity already gives the list. This run shows that with it the printed laws, the calibrated start and fast commit reach the structured field's scores on three seeds; it does not show that the set restriction is what KG14's network does by itself.
+The rule gives the item set of the list to the learner's search, as the teacher's identity already gives the list. This run shows that with it the instar law at 1,000 times the printed rate, fast commit, the identity reset and the calibrated start (as read from the print) reach the structured field's scores on three seeds, supervised; it does not show that the set restriction is what KG14's network does by itself, and the plain arm without the rule stays at 48 of 205. Not tested: the printed alpha with the rule, A = 0 with the rule, the random start with the rule, and a list with a repeated item.
+
+## Observations
+
+Seed 6, pass 2 had 2 trials with no winner (credit .990 in that pass); the lists were won in the later passes and the end state has 205 committed chunks and no list without one. Seeds 5 and 7 had none.
 
 ## Tests
 

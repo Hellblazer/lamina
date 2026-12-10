@@ -208,7 +208,13 @@ class IdentityTagsTest {
                 assertEquals(key[t - 1], key[k.winner()], "trial " + t + ": the winner is of the list's own item set");
             }
             for (int j = 0; j < n; j++) {
-                assertEquals(key[j] != key[t - 1], keyed.match().gate(j) >= 1f || keyed.tags().forbidden(j), "chunk " + j);
+                boolean shutOut = key[j] != key[t - 1];
+                assertEquals(shutOut, keyed.tags().forbidden(j), "trial " + t + " chunk " + j + ": forbidden is the key's");
+                if (shutOut) {
+                    assertTrue(keyed.match().gate(j) >= 1f, "trial " + t + " chunk " + j + ": a forbidden chunk's gate stays at 1: " + keyed.match().gate(j));
+                } else {
+                    assertTrue(keyed.match().gate(j) < 1f, "trial " + t + " chunk " + j + ": an eligible chunk is not shut at 1: " + keyed.match().gate(j));
+                }
             }
             assertTrue(k.shut() <= n - 1);
         }
@@ -223,6 +229,96 @@ class IdentityTagsTest {
             assertEquals(a, b, "one family: trial " + t + " as the unkeyed trial");
         }
         assertTrue(Arrays.equals(plain.frozenDescription().w(), one.frozenDescription().w()));
+    }
+
+    /** The item-set key of {@link #START}: an id per item set. */
+    static int[] setKey() {
+        int n = START.chunkCount();
+        int[] key = new int[n];
+        java.util.Map<String, Integer> ids = new java.util.HashMap<>();
+        for (int j = 0; j < n; j++) {
+            key[j] = ids.computeIfAbsent(Arrays.toString(START.sets()[j]), k -> ids.size());
+        }
+        return key;
+    }
+
+    /** Fast commit at the passing configuration's A = 1000 (gamma 1, beta 0, as the harness). */
+    static final CommitParams FAST = new CommitParams(1f, 0f, 1000f);
+
+    /** The largest change of a tap of a chunk outside list {@code l}'s set, and of one inside it, over one trial. */
+    static double[] moved(float[] before, SparseRows w, int[] key, int l) {
+        double outside = 0, inside = 0;
+        for (int j = 0; j < key.length; j++) {
+            for (int q = w.start()[j]; q < w.start()[j + 1]; q++) {
+                double d = Math.abs(w.value()[q] - before[q]);
+                if (key[j] != key[l]) {
+                    outside = Math.max(outside, d);
+                } else {
+                    inside = Math.max(inside, d);
+                }
+            }
+        }
+        return new double[] {outside, inside};
+    }
+
+    /**
+     * The passing configuration on a small field: IDENTITY, fast commit A = 1000, the item-set key. Measured over these 24 trials (64 chunks, 4 items):
+     * the largest change of a forbidden chunk's weight in a trial is 6e-8, one float step, against .94 for the chunks that learn. The forbidden
+     * chunks are shut from the first step, not exactly inactive: eq 12 and the fast-commit write are scaled by f(c), which is 0 only at c = 0. The
+     * winner of every trial that has one is a chunk of the list's own item set and takes the list's identity.
+     */
+    @Test
+    void passingConfigurationLeavesForbiddenChunksNearlyUnchangedAndTheWinnerHoldsTheListsSet() {
+        int[] key = setKey();
+        var s = new SearchLearner(START, Precision.COMPENSATED, DTD, 1f, Kg14Selection.PRINTED, MatchParams.kg14(1f, MatchKind.IDENTITY), 60, FAST, true, key);
+        SparseRows w = s.circuit().law().weights();
+        double outside = 0, inside = 0;
+        int won = 0;
+        for (int t = 1; t <= 24; t++) {
+            float[] before = w.value().clone();
+            var tr = s.present(t);
+            double[] m = moved(before, w, key, t - 1);
+            outside = Math.max(outside, m[0]);
+            inside = Math.max(inside, m[1]);
+            if (tr.winner() >= 0) {
+                won++;
+                assertTrue(Arrays.equals(START.sets()[tr.winner()], START.sets()[t - 1]), "trial " + t + ": the winner holds the list's item set");
+                assertEquals(t - 1, s.tags().tag(tr.winner()), "trial " + t + ": and takes the list's identity");
+            }
+        }
+        assertTrue(won > 0, "winners: " + won);
+        assertTrue(outside < 1e-6, "a forbidden chunk's weight moved by " + outside);
+        assertTrue(inside > .5, "the chunks that learn are written: " + inside);
+    }
+
+    /** A hash of the first 40 trials on the random start (winner, crossing, end, resets, match) and of the frozen weights and tags: identity reset, no key, no working-memory rule. */
+    static long digest(CommitParams commit) {
+        var s = new SearchLearner(START, Precision.COMPENSATED, DTD, 1f, Kg14Selection.PRINTED, MatchParams.kg14(1f, MatchKind.IDENTITY), 60, commit);
+        long h = 17;
+        for (int t = 1; t <= 40; t++) {
+            var tr = s.present(t);
+            h = 31 * h + tr.winner();
+            h = 31 * h + tr.cross();
+            h = 31 * h + tr.end();
+            h = 31 * h + tr.shut();
+            h = 31 * h + Float.floatToIntBits(tr.match());
+        }
+        h = 31 * h + Arrays.hashCode(s.frozenDescription().w());
+        for (int j = 0; j < START.chunkCount(); j++) {
+            h = 31 * h + s.tags().tag(j);
+        }
+        return h;
+    }
+
+    // taken on a clean clone of a39d644 (the identity reset before any eligibility rule existed), by this method
+    static final long DIGEST_IDENTITY = -7542947145978011079L; // a39d644
+    static final long DIGEST_IDENTITY_FAST = 5442686694048349401L; // a39d644
+
+    /** IDENTITY with no key and no working-memory rule is the identity reset of a39d644, bit for bit, without and with fast commit. */
+    @Test
+    void identityWithNoKeyIsTheEarlierRoundBitForBit() {
+        assertEquals(DIGEST_IDENTITY, digest(null));
+        assertEquals(DIGEST_IDENTITY_FAST, digest(FAST));
     }
 
     // ------------------------------------------------------------------------------------------------ the search

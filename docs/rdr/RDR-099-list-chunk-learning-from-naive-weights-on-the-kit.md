@@ -1012,6 +1012,73 @@ from the spikes; the span costs hours on the lab hosts, which is proportionate.
   the owner's.
 - The SIMD (lamina-8k8) and GPU (lamina-r5j) beads are deferred; K60 records what they inherit.
 
+## Outcome of the capability work (lamina-fs7.22, lamina-63u)
+
+This section records the capability test that replaced Phases 2 and 3 (see the 2026-12-09 revision line), and states the outcome under the old and the new criterion where a criterion changed after data, as the Outcomes section above requires. That section also closes the question with no change to alpha, the input or the start; the capability work changed alpha and the start, so this section is the revision that rule asks for. The files are under `docs/masking-field/rdr-099/capability/`, and its README indexes the rounds.
+
+### The re-pose
+
+The first capability test (9443e0a, seed 5) asked whether learning makes the field recognize better than W(0) does, on the bar the bead stated: exact pick no worse, and at least two of margin, order and noise better. W(0) already recognizes 205 of 205 lists, so exact pick and order sit at their ceilings before any learning. The bar was not met at the printed rate over 440 passes or at five analytic learned states (d from .5 to .01), because there was nothing to gain.
+
+The test was then posed on a start that does not recognize: the structured field's weights redrawn uniform on [0, 2 m_j] (a7bb947), scored on the frozen weights with no teacher and no search. The bar, declared before the runs: recognized at least .99 with a Wilson lower bound of at least .95, order at least .99 on 500 sampled pairs, and noise at 20 and 30 percent within 3 and 5 points of the structured field's. For the calibrated-start rounds one more line was declared: learning must not lower noise at 20 or 30 percent below the start's by more than the half-width of the start's Wilson interval. That line is in the bead notes before the run and first in git with the results.
+
+### The criterion change: the start
+
+Under the random start no arm met the bar. Plain learning reached 80 of 205 recognized, and the supervised reset 10 of 205: 49 of the 120 four-item lists never found a chunk, because the chunks left untagged had weight sums of .48 to .78 against 1.4 to 2.0 for the winners and never crossed the selection level (a57a28b). The random start leaves dead chunks.
+
+The start was changed to KG14's calibrated initial noise, eq 8 of section 6.2.3 (T3 70196649), drawn per chunk. The supervised paragraph (T3 99df0a53) is the passage that adds this noise to the initial weights; it takes its remaining parameters from unsupervised learning. Which of the print's two noise conditions the supervised run used is not printed, and the per-item, per-chunk draw (the unsupervised weaker condition, T3 80a8f30b) is a reading.
+
+- Old start, outcome: not met. Best 80 of 205 (plain), 10 of 205 (supervised reset).
+- New start, outcome: not met for the arms the print describes without the rule below: plain 48 of 205 (start 39), identity reset 120, reset plus fast commit 114. Met with the item-set rule, on seeds 5, 6 and 7: 205 of 205 recognized, order 1.000, noise within the bar, no chunk holding more than one list.
+
+The bar itself did not change. The start changed, and then the learner (reset, fast commit, the rule); the pass depends on all of them.
+
+### Ledger
+
+Seed 5 unless stated; recognized lists of 205 on the frozen weights. Each round is one commit.
+
+- Random start, instar at alpha 1.0, plain (a7bb947): 80 (5 before learning).
+- Overlap match and reset, vigilance .75 (3841212): 62.
+- Shape match and reset (3c3580f): 9 to 18.
+- Commitment state (6dea6d7): overlap 80, shape 50.
+- Fast commit, A = 1000, shape match (2dcbc0e): 61.
+- Fixed point of eq 12, teacher-forced, a diagnostic and not a learning run (6cd1987): 205.
+- Identity reset, random start (a57a28b): 10.
+- Calibrated start, plain (1c50cc3): 48.
+- Calibrated start, identity reset (1c50cc3): 120.
+- Calibrated start, reset plus fast commit (a39d644): 114.
+- Per-chunk captor diagnostic (68445cc): not a score; 7 of 201 tagged chunks hold a shorter list than their size.
+- Item-set eligibility from the teacher's key (68445cc): 205 on seeds 5, 6 and 7.
+- Item-set eligibility read from working memory (f141f78): 205 on seeds 5, 6 and 7.
+
+### Departures from print
+
+Every item here is engineered under RDR-100: the print does not give it. Evidence is what the repo holds, and several rest on little.
+
+- Alpha 1.0, 1,000 times the printed rate. Chosen as the best of a four-rate pilot (.03, .1, .3, 1.0) of 30 passes on the random start, plain eq 12, no search. With fast commit an uncommitted chunk learns at about 1e6 times the printed rate until it commits. Not tested with the rule at the printed alpha.
+- Fast commit, A = 1000. The smallest round number that moves an uncommitted winner more than .99 of the way to x / sum x in one trial at every list size (the one-trial table of 2dcbc0e, A of 0, 100, 300, 500, 1000). The print has the discrete rule.
+- The identity reset's input form: a 0 or 1 mismatch input from the teacher, held for the trial. The print gives the reset as a rule (T3 e085cae0). The resets on 4-3-2-1 come out 12, 0, 0, 0 on the calibrated start; the print's 7, 3, 1, 1, 1 is a different shape, and the count excludes the chunks the rule shuts at the start.
+- Signal exponent 8 for the reset's gain and charge. One observation supports it: at exponent 2, chunk 40 held at c = .005 with a gate of .003 for 12 time units and neither crossed nor was shut. No sweep, no run record.
+- Trial horizon 300. A three-point pilot of 150, 300 and 600 time units on the random start with A = 0 gave 80, 49 and 49 trials per pass with no winner; carried to the calibrated start unchanged.
+- Working-memory threshold .0025 for the eligibility read. Read from the trace: an absent item has x Z of exactly 0, the weakest present item .005786. Every threshold in (0, .0057] gives the same sets for all 205 lists, and .0025 lies inside. The evidence is the census, not a sweep of learning.
+- The item-set eligibility rule: a list may be learned only by a chunk whose item set is the list's. The print gives no training-eligibility rule; the passage on same-length selection (T3 45b31381) is about selection. Evidence: with the identity reset the assigned chunk has the list's item set for 169 of 205 lists (168 with fast commit), against 204 for plain learning and 205 with the rule; the 7 chunks that hold a shorter list than their size win 82 lists, all 72 whose own chunk loses among them. The forbidden chunks are shut, not exactly inactive: the largest change of a forbidden chunk's weight in a trial is 6e-8 with the teacher's key, and 4.9e-4 with the working-memory read, which shuts them only from the end of the presentation.
+
+### Scope
+
+The pass is supervised: the teacher's identity drives the reset, and the plain arm without a teacher stays at 48 of 205. The item set is read from working memory at the end of the presentation, and the presentation's end is the presenter's event. The field is the kit's CHOSEN-gain, KG14-shaped field, not KG14 as printed (RDR-094 discovery 12, RDR-100). Seed 5 is the design seed: the diagnostic, the rule and every engineered value above were chosen with it in view, so seeds 6 and 7 are the confirmation, and they pass. Scoring is on the 205 training lists; no list is held out. The presentation order is fixed, in list-index order, and the seeds change the start draw only. The calibrated start contributes little beyond allocation order, because one fast-commit trial overwrites a chunk's template (cosine to the exact template 1.0000).
+
+### What the work shows
+
+The fixed point of the printed instar separates the orders: teacher-forced eq 12 from the random start gives 205 of 205 recognized, order 1.000, noise .968 to .975 at 20 percent and .827 to .845 at 30 percent (6cd1987). The limit is assignment, which chunk learns which list. Capture is a binding failure: a larger chunk can take a shorter list, and then wins that list and every longer list that contains it. Eligibility read from working memory removes it: 205 of 205 tagged chunks match their tag in size and item set, and none is a captor. Learning counts as working here, supervised, with the rule recorded as a departure from print.
+
+### Untested
+
+The printed alpha with the rule; A = 0 with the rule; the random start with the rule; size-only eligibility; a list with a repeated item; eligibility read before the end of the presentation.
+
+### The U0 to U4 ledger
+
+No entry is scored by the scorer: Phases 2 and 3 are deferred, and no scorer was run on any record. The seed 5 span of the first capability test (440 passes at the printed rate, 90,200 trials, `capability/seed5-printed-rate/span-seed5.txt`) answers part of it. E1 holds (d_j below 1 for 200 of 200) and E1c fails (0 of 200 at d_j of .1 or less; median d_j .9698). Exact picks are 205 at all 23 checkpoints, all 90,200 trials are won by their own chunk, d_j never rises between checkpoints, and N3 is 7.7e-4 against the 1e-2 bound. The measured median 1 - d_j is .030234 against the restated .0302421, and controls (b), (c), (d) and (f) held on seed 5 at 91188e0. That is the pattern U2 names, on seed 5 only: seeds 6 to 9 were not run after learning, so U2 is not scored. U0, U1, U3 and U4 are not reached on seed 5 and not scored. The arms with search, reset, commitment or fast commit depart from eq 12 and are not entries of this ledger. The G08 ledger (GL0 to GL3) is untouched by this work and stays not scored.
+
 ## References
 
 - Kazerounian & Grossberg 2014, Frontiers in Psychology 5:1053: eqs 1 to 13, sections 6.3, 7.1 to 7.3 (T3
@@ -1038,3 +1105,4 @@ from the spikes; the span costs hours on the lab hosts, which is proportionate.
 - 2026-12-09: Phase 1 review (lamina-fs7.11). Wording matched to reviewed code: K60 API and JMH numbers; exact value hi − lo and the corrected precision figures (discoveries 4 and 5, Precision); plain-FP32 mode; Phase 4 inventory and weightsUnmoved; controls (c), (d), (f); measured cost and the seed contingency (full span on seeds 6 to 9); OR-3 to the printed all-items sum; OR-7; CHOSEN limit (O4a). No criterion or outcome changed.
 - 2026-12-09: owner redirected the work to capabilities (RDR-100). Phases 2 and 3 (the outcome ledger and the G08 check) are deferred; the KG14 learning capability test in bead lamina-fs7.22 replaces them. Phase 4 stands.
 - 2026-12-10: Phase 4 review (lamina-fs7.20, lamina-fs7.21). Wording matched to reviewed code: the reasons for the ten retired tests, the outcomes under the kit's printed all-items law (open- and closed-loop W*, the 2e-5 and .8 bounds, P3 N = 2, the tie-break counts), and the plain-FP32 absorption finding in Precision. No criterion or outcome of the pre-declared KG14 or G08 records changed.
+- 2026-12-10: Outcome of the capability work (lamina-fs7.22, lamina-63u). The start criterion changed from U[0, 2 m_j] to KG14 eq 8 after data; the outcome under both starts, the round ledger, the departures from print, the scope and the untested cases are in the new section. The pre-declared U0 to U4 and GL0 to GL3 records are unchanged; U2 is read on seed 5 only and not scored.

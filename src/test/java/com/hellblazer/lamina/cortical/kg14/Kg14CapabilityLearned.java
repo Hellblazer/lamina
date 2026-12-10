@@ -79,12 +79,16 @@ public final class Kg14CapabilityLearned {
     }
 
     /**
-     * KG14's printed noisy start (eq 8, section 6.2.3; weaker condition of section 6.2.2: "a random value r_ij was chosen for each
-     * item x_i and list chunk c_j, rather than for each list size |J|"): for chunk j with s = |J| items,
+     * KG14's printed noisy start (eq 8, section 6.2.3, T3 70196649; the supervised paragraph 99df0a53 adds this noise to the initial weights
+     * and takes its remaining parameters from unsupervised learning; the unsupervised weaker condition, 80a8f30b, in which not every sequence
+     * need be learned by a distinct chunk, draws "a random value r_ij ... for each item x_i and list chunk c_j, rather than for each list size
+     * |J|", and that per-item, per-chunk draw is the one used here): for chunk j with s = |J| items,
      * {@code W_ij = (1/s)(1 - p_s) + r_ij p_s}, {@code p_s = p sqrt((s+1)/(s-1))}, {@code p = 3/(10 sqrt 3)}, r_ij iid uniform on
      * [0, 1] over the chunk's items and then divided by their sum, so the chunk's weights sum to 1 and average 1/s. A singleton has
      * W = 1 (its r is 1; p_1 is undefined and drops out). Each chunk draws its own r; the draw depends on the seed and the chunk only,
-     * on a stream apart from {@link #randomField}'s. The chunks and lists are the structured field's.
+     * on a stream apart from {@link #randomField}'s. The chunks and lists are the structured field's. Which condition the supervised run used
+     * is not printed; the reading here is an assumption. The length property of the deterministic part, which keeps a chunk from being too
+     * active for shorter sequences, is stated in 70196649.
      */
     static Kg14Description calibratedField(Kg14Description structured, long seed) {
         int chunks = structured.chunkCount(), items = structured.items();

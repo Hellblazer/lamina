@@ -229,7 +229,7 @@ public final class SearchLearner {
             if (now && !over) {
                 winner = arg;
                 cross = step;
-                stop = Math.min(step + post, horizon + post);
+                stop = step + post; // step < horizon here, so this is below horizon + post
             } else if (!now && over) {
                 winner = -1;
                 cross = -1;

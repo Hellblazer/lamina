@@ -70,6 +70,36 @@ class WmEligibilityTest {
         assertTrue(won > n / 2, "the search finds winners: " + won);
     }
 
+    /**
+     * The passing configuration with the item set read from working memory: IDENTITY, fast commit A = 1000, the WM rule, on the small field. The
+     * chunks outside the set are shut only from the end of the presentation, so before the read every chunk may write: measured over these
+     * trials the largest change of a chunk outside the list's set is 4.9e-4 (the chunks that learn move by .94), where the keyed rule's is 6e-8
+     * ({@code IdentityTagsTest}). The winner is a chunk of the list's item set and takes the list's identity.
+     */
+    @Test
+    void passingConfigurationWritesOutsideTheSetOnlyBeforeTheRead() {
+        int[] key = IdentityTagsTest.setKey();
+        var s = new SearchLearner(START, Precision.COMPENSATED, DTD, 1f, Kg14Selection.PRINTED, IDENTITY, 60, IdentityTagsTest.FAST, true, null, new WmEligibility(START));
+        var w = s.circuit().law().weights();
+        double outside = 0, inside = 0;
+        int won = 0;
+        for (int t = 1; t <= 24; t++) {
+            float[] before = w.value().clone();
+            var tr = s.present(t);
+            double[] m = IdentityTagsTest.moved(before, w, key, t - 1);
+            outside = Math.max(outside, m[0]);
+            inside = Math.max(inside, m[1]);
+            if (tr.winner() >= 0) {
+                won++;
+                assertTrue(Arrays.equals(START.sets()[tr.winner()], START.sets()[t - 1]), "trial " + t + ": the winner holds the list's item set");
+                assertEquals(t - 1, s.tags().tag(tr.winner()), "trial " + t + ": and takes the list's identity");
+            }
+        }
+        assertTrue(won > 0, "winners: " + won);
+        assertTrue(outside < 2e-3, "a chunk outside the set moved by " + outside);
+        assertTrue(inside > .5, "the chunks that learn are written: " + inside);
+    }
+
     @Test
     void refusesAKeyAndNoTeacherAndAnotherField() {
         int[] key = new int[START.chunkCount()];

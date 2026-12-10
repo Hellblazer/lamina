@@ -1,6 +1,6 @@
 # lamina-63u: eligibility read from working memory, reset plus fast commit, from the calibrated start
 
-Seeds 5, 6, 7. Same arm as `../eligibility/` (`resetfastset`: `MatchKind.IDENTITY`, fast commit A = 1000, horizon 300, alpha 1.0, printed instar eq 12, sizeNormalized, calibrated start per chunk), same declared bar, same scoring (frozen weights, no teacher, no search, `Kg14CapabilityLearned.score`), same plateau rule (3 unchanged checkpoints, at most 100 passes), same no-worse-than-start rule. One change: the item set that decides which chunks may learn the list is no longer the teacher's key. It is read from the circuit's item working memory. Arm name `resetfastwm`.
+Seeds 5, 6, 7. Same arm as `../eligibility/` (`resetfastset`: `MatchKind.IDENTITY`, fast commit A = 1000, horizon 300, instar eq 12 at alpha 1.0, 1,000 times the printed rate, sizeNormalized, calibrated start per chunk as read from the print), same declared bar, same scoring (frozen weights, no teacher, no search, `Kg14CapabilityLearned.score`), same plateau rule (3 unchanged checkpoints, at most 100 passes), same no-worse-than-start rule. One change: the item set that decides which chunks may learn the list is no longer the teacher's key. It is read from the circuit's item working memory. Arm name `resetfastwm`.
 Files: `census.md` (before learning), `seed5/`, `seeds6-7/` (scores, resets per pass, per-chunk and per-list diagnostic, assignments, `summary.txt`, `host.txt`).
 
 ## Result
@@ -53,7 +53,13 @@ WM read at the end of the presentation, threshold .0025, against `Kg14Capability
 
 ## Not shown
 
-The learner no longer gets the item set from the teacher, but it still gets two things from outside: the list's identity (the reset's mismatch input, printed and supervised, as before) and the moment the presentation ends. A rule that reads the set from WM at the end of the presentation is a departure from RDR-100 as the key was: KG14 does not print which chunks may learn, and this shows that what the item working memory holds at the end of a list is enough to name them. It does not show that this is what KG14's network does by itself. Not tested: eligibility read earlier than the end of the presentation (the chunks of a prefix set would then be eligible), and a list with a repeated item.
+The learner no longer gets the item set from the teacher, but it still gets two things from outside: the list's identity (the reset's mismatch input, printed and supervised, as before) and the moment the presentation ends. A rule that reads the set from WM at the end of the presentation is a departure from RDR-100 as the key was: KG14 does not print which chunks may learn, and this shows that what the item working memory holds at the end of a list is enough to name them. It does not show that this is what KG14's network does by itself. The pass is supervised (the teacher's identity drives the reset). Not tested: the printed alpha with the rule, A = 0 with the rule, the random start with the rule, size-only eligibility, eligibility read earlier than the end of the presentation (the chunks of a prefix set would then be eligible), and a list with a repeated item.
+
+## Writes before the read
+
+The chunks the read shuts are not shut before it, so they can write during the presentation: eq 12's write and the fast-commit write are scaled by f(c) and every chunk has some c > 0. Measured on a 64-chunk field with fast commit A = 1000 and this rule, 24 trials (`WmEligibilityTest`): the largest change of a weight of a chunk outside the list's set is 4.9e-4 in a trial, against .94 for a chunk that learns; with the teacher's key, which shuts them from the first step, it is 6e-8 (`IdentityTagsTest`). The end-state templates are exact (cosine 1.0000) in all three seeds.
+
+Seed 6, pass 2 had 1 trial with no winner (credit .995 in that pass); in the key arm (`../eligibility/`) the same pass had 2. The lists were won in later passes.
 
 ## Tests
 

@@ -146,7 +146,7 @@ public final class MatchReset {
         this.expect = new float[items];
         this.theta2 = params.readout() * params.readout();
         float t2 = Kg14Params.THRESHOLD * Kg14Params.THRESHOLD, t4 = t2 * t2;
-        this.selected8 = t4 * t4;
+        this.selected8 = t4 * t4; // engineering: the identity signal's exponent 8 (.2^8), one observation at exponent 2 (RDR-100, lamina-63u)
     }
 
     public MatchParams params() { return p; }
@@ -306,7 +306,7 @@ public final class MatchReset {
             return 0f;
         }
         if (tags != null) { // the identity match: the selection signal, chosen at construction
-            float q = cj * cj, o = q * q, e = o * o;
+            float q = cj * cj, o = q * q, e = o * o; // engineering: c^8 by three squarings; exponent 8 rests on one observation at exponent 2, no sweep (RDR-100, lamina-63u)
             return e / (e + selected8);
         }
         float sq = cj * cj;

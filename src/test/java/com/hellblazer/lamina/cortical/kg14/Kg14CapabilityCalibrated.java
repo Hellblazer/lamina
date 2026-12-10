@@ -27,7 +27,8 @@ import java.util.concurrent.Future;
  * <li>reset: the same with the supervised identity reset ({@code MatchKind.IDENTITY}, {@link Kg14CapabilityTeacher#learn}), horizon 300,
  * no fast commit; scored with no teacher and no search;
  * <li>resetfast: reset with the fast-commit law, A = 1000;
- * <li>resetfastset, resetset: the same with the eligibility rule: a list may be learned only by a chunk of its own item set.
+ * <li>resetfastset, resetset: the same with the eligibility rule: a list may be learned only by a chunk of its own item set (the teacher's key);
+ * <li>resetfastwm: the same rule with the item set read from working memory at the end of the presentation.
  * </ol>
  * Bar after learning: recognized at least 99 percent with a Wilson lower bound at least 95 percent; order at least 99 percent; noise
  * 20 and 30 percent within 3 and 5 points of the structured field's ({@link Kg14CapabilityLearned#bar}); and learning must not
@@ -54,6 +55,25 @@ public final class Kg14CapabilityCalibrated {
 
     static Verdict verdict(Score learned, Score start, Score structured) {
         return new Verdict(Kg14CapabilityLearned.bar(learned, structured), keeps(learned.noise()[1], start.noise()[1]), keeps(learned.noise()[2], start.noise()[2]));
+    }
+
+    /**
+     * The reset arms by name, matched explicitly: {@code reset} is the plain identity reset (no fast commit, no eligibility rule; the 120 of 205
+     * run of 1c50cc3), {@code resetfast} adds fast commit (114 of 205, a39d644), the {@code set} suffix the teacher-key item-set rule (68445cc), and
+     * {@code resetfastwm} the same rule read from working memory (f141f78). An earlier test of the name's last letters ({@code endsWith("set")})
+     * matched {@code reset} itself and gave the plain arm the key.
+     */
+    record ArmConfig(boolean fast, boolean sameSet, boolean wm) {
+        static ArmConfig of(String name) {
+            return switch (name) {
+                case "reset" -> new ArmConfig(false, false, false);
+                case "resetset" -> new ArmConfig(false, true, false);
+                case "resetfast" -> new ArmConfig(true, false, false);
+                case "resetfastset" -> new ArmConfig(true, true, false);
+                case "resetfastwm" -> new ArmConfig(true, false, true);
+                default -> throw new IllegalArgumentException("unknown arm " + name);
+            };
+        }
     }
 
     record Arm(String name, int seed, Run run, Score score, long millis, String extra, Kg14Description frozen, int[] tag) {}
@@ -121,8 +141,13 @@ public final class Kg14CapabilityCalibrated {
                 int k = i;
                 for (String arm : arms) {
                     futures.add(pool.submit(() -> {
-                        Arm a = arm.equals("plain") ? plain(start[k], seeds[k], alpha, maxPasses, every, quiet, structured[k], r0[k])
-                                                    : reset(arm, arm.startsWith("resetfast") ? FAST_COMMIT : 0f, arm.endsWith("set"), arm.endsWith("wm"), start[k], seeds[k], alpha, maxPasses, every, quiet, structured[k], r0[k]);
+                        Arm a;
+                        if (arm.equals("plain")) {
+                            a = plain(start[k], seeds[k], alpha, maxPasses, every, quiet, structured[k], r0[k]);
+                        } else {
+                            ArmConfig cf = ArmConfig.of(arm);
+                            a = reset(arm, cf.fast() ? FAST_COMMIT : 0f, cf.sameSet(), cf.wm(), start[k], seeds[k], alpha, maxPasses, every, quiet, structured[k], r0[k]);
+                        }
                         write(out, a, structured[k], r0[k], start[k], quiet, maxPasses);
                         return a;
                     }));
@@ -234,7 +259,7 @@ public final class Kg14CapabilityCalibrated {
         System.out.print(b);
     }
 
-    /** {@code <out> <alpha> <maxPasses> <every> <quiet> <arms: plain, reset, resetfast> <seed>...}; the seeds run in parallel threads. */
+    /** {@code <out> <alpha> <maxPasses> <every> <quiet> <arms: plain, reset, resetfast, resetset, resetfastset, resetfastwm> <seed>...}; the seeds run in parallel threads. */
     public static void main(String[] args) throws Exception {
         if (args.length < 7) {
             System.err.println("usage: <out> <alpha> <maxPasses> <every> <quiet> <plain|reset|resetfast|...> <seed>...");

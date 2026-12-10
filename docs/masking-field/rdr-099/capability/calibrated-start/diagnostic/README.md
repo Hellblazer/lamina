@@ -44,7 +44,12 @@ The other 2 captors (chunks 89 and 179) have a correct tag (their own 4-item lis
 
 Of 200 lists with a tagged chunk, 128 are won by it unaided. The 72 that are not: 1 of 5 one-item lists, 5 of 20 two-item, 27 of 60 three-item, 39 of 115 four-item. Every one of the 72 is won by one of the 7 mismatched chunks (82 lists in all are won by them). For those lists the readout c is, median, -.037 for the tagged chunk (it is inhibited to zero) and .2027 for the winner.
 
-## How a four-item chunk got a three-item list (inference from the pass order and the tags; the crossing order was not logged)
+## How a four-item chunk got a three-item list: the crossing-order mechanism is refuted
 
-The pass presents the 1-, 2- and 3-item lists first (list index order). On the calibrated start an untagged chunk of a bigger set that has the three items among its taps can cross .2 before the list's own chunk does; it is untagged, so the teacher does not reset it, it learns the list for five time units and takes the tag. The reset only guards a chunk that holds another list.
-That happens to 5 four-item chunks, 1 three-item chunk and 1 two-item chunk in this run. KG14 prints the opposite case for the competition (T3 45b31381: a chunk that "receives all of its bottom-up inputs" is selected over one that does not, with balanced weights); the calibrated start does not give that margin to every list.
+The first reading, written before the item-set counts were compared: the pass presents the 1-, 2- and 3-item lists first (list index order); on the calibrated start an untagged chunk of a bigger set that has the three items among its taps crosses .2 before the list's own chunk does; it is untagged, so the teacher does not reset it, it learns the list for five time units and takes the tag. The crossing order was never logged, so this was an inference.
+
+The counts refute it as the cause. The plain arm has no reset and no tags, and its assigned chunk has the list's item set for 204 of 205 lists (`../seed5/assignment-plain-seed5.tsv`). With the identity reset the same count is 169 of 205 (`../seed5/assignment-reset-seed5.tsv`) and with reset plus fast commit 168 of 205 (`../reset-fast/assignment-resetfast-seed5.tsv`). If a bigger untagged chunk crossed first and won a short list in the first place, the plain arm would show it too. It does not: the lists leave their item set only when the reset search runs, which shuts the right chunk and sends the list on to another. The rule that restricts the search to the list's item set gives 205 of 205 (`../eligibility/`, `../eligibility-wm/`). The mechanism by which the reset search lands a shorter list on a bigger chunk has not been traced.
+
+The passage T3 45b31381 is not the opposite case of this: it concerns selection between chunks of one length that receive different inputs, with balanced weights, and says nothing of which chunk may learn a list.
+
+The hypothesis and the falsifier for this diagnostic were stated in the session that ran it and are not recorded in the repo; the falsifier as worded was met and set aside (see Result).

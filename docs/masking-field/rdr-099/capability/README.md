@@ -6,6 +6,8 @@ states, sampling, the confirmation run), tests `Kg14CapabilityTest` (11) and `Kg
 `run-capability.sh` under `lab-remote`. The bead's text is the spec; Amendment 1 (margin read at the trial end) is applied and the old
 reading is printed beside it.
 
+This README covers the first test only. Every later round and its score is indexed at the end (Rounds after the first test); the RDR-099 outcome section carries the full account.
+
 ## Result
 
 The bar is not met on seed 5, at the printed rate or at any learned state tried. Naive weights already score perfectly on the exact
@@ -116,3 +118,23 @@ the noise counts are identical, and the margin differs at the 4th digit.
 - Seeds 5 to 9 W(0) were first measured before the end-of-trial margin and supplement lines existed (`before-w0/`); the seed 5 span run and `margins-seed5.txt` reproduce the same numbers.
 - The seed 5 span ran on the tree at 91188e0. The sampled states and the confirmation ran from a copy of 91188e0 plus the harness and the rate parameter only, so another session's uncommitted edits to the main sources did not enter.
 - Learning rate: `Kg14Circuit(d, batch, Precision, float alpha)`, `Kg14LearningProtocol.Learner(d, precision, dt, alpha)` and `Kg14LearningProtocol.run(..., alpha)`; default `Kg14Params.LEARNING_RATE` = .001. A rate other than the printed one is an engineering departure (RDR-100); the manifest records `learningRate`.
+
+## Rounds after the first test
+
+The first test found W(0) already recognizing 205 of 205, so the bar could not be met. Later rounds start from a field that does not recognize and score the learned weights frozen, with no teacher and no search. Seed 5, recognized lists of 205, one commit each; the account, the departures from print and the scope are in the RDR-099 outcome section.
+
+| round | directory | commit | score |
+|---|---|---|---|
+| random start, instar alpha 1.0, plain | `random-start/` | a7bb947 | 80 (5 before learning) |
+| overlap match and reset | `search/` | 3841212 | 62 |
+| shape match and reset | `search-shape/` | 3c3580f | 9 to 18 |
+| commitment state | `search-commit/` | 6dea6d7 | overlap 80, shape 50 |
+| fast commit, A = 1000 | `search-fastcommit/` | 2dcbc0e | 61 |
+| fixed point of eq 12, teacher-forced (diagnostic, not learning) | `fixed-point/` | 6cd1987 | 205 |
+| identity reset, random start | `search-teacher/` | a57a28b | 10 |
+| calibrated start, plain | `calibrated-start/` | 1c50cc3 | 48 (start 39) |
+| calibrated start, identity reset | `calibrated-start/` | 1c50cc3 | 120 |
+| calibrated start, reset plus fast commit | `calibrated-start/reset-fast/` | a39d644 | 114 |
+| per-chunk captor diagnostic | `calibrated-start/diagnostic/` | 68445cc | not a score: 7 of 201 tagged chunks hold a shorter list than their size |
+| item-set eligibility, teacher's key | `calibrated-start/eligibility/` | 68445cc | 205 on seeds 5, 6, 7 |
+| item-set eligibility, read from working memory | `calibrated-start/eligibility-wm/` | f141f78 | 205 on seeds 5, 6, 7 |

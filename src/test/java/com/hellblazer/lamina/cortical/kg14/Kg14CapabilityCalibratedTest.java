@@ -42,4 +42,23 @@ class Kg14CapabilityCalibratedTest {
         assertFalse(v.met());
         assertFalse(Kg14CapabilityCalibrated.verdict(score(100, ord, p20, p30), start, structured).met(), "recognized fails the bar");
     }
+
+    /**
+     * The arm names are matched explicitly. {@code reset} once ended in "set" and so ran with the item-set key; the recorded 120 of 205 is the
+     * arm with neither fast commit nor an eligibility rule.
+     */
+    @Test
+    void armNamesSelectTheirOwnConfiguration() {
+        var reset = Kg14CapabilityCalibrated.ArmConfig.of("reset");
+        assertFalse(reset.fast() || reset.sameSet() || reset.wm(), "the plain identity reset has no fast commit and no rule");
+        assertTrue(Kg14CapabilityCalibrated.ArmConfig.of("resetfast").fast());
+        assertFalse(Kg14CapabilityCalibrated.ArmConfig.of("resetfast").sameSet());
+        assertTrue(Kg14CapabilityCalibrated.ArmConfig.of("resetset").sameSet());
+        assertFalse(Kg14CapabilityCalibrated.ArmConfig.of("resetset").fast());
+        var fastSet = Kg14CapabilityCalibrated.ArmConfig.of("resetfastset");
+        assertTrue(fastSet.fast() && fastSet.sameSet() && !fastSet.wm());
+        var fastWm = Kg14CapabilityCalibrated.ArmConfig.of("resetfastwm");
+        assertTrue(fastWm.fast() && !fastWm.sameSet() && fastWm.wm());
+        org.junit.jupiter.api.Assertions.assertThrows(IllegalArgumentException.class, () -> Kg14CapabilityCalibrated.ArmConfig.of("resetfastsets"));
+    }
 }

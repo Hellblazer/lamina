@@ -6,8 +6,11 @@ over that start. Code: `Kg14CapabilityLearned.calibratedField`, harness `Kg14Cap
 
 ## Result
 
-The bar is not met. Plain instar learning takes recognized from 39 of 205 to 48 of 205, and the supervised identity reset to 120 of 205 (.585, Wilson [.517, .651]),
-against .99 with a lower bound of .95. Seeds 6 and 7 were not run (the brief runs them only if seed 5 passes).
+This README records the first round from the calibrated start, and its two arms. On seed 5 the bar is not met in either: plain instar learning takes recognized from 39 of 205 to 48 of 205,
+and the supervised identity reset to 120 of 205 (.585, Wilson [.517, .651]), against .99 with a lower bound of .95. Seeds 6 and 7 were not run for these two arms (the brief runs them only if seed 5 passes).
+
+The later rounds on the same start: reset plus fast commit, 114 of 205, not met (`reset-fast/`); then the item-set rule on top of that arm, 205 of 205 and the bar met on seeds 5, 6 and 7, with the set
+given by the teacher's key (`eligibility/`) and read from working memory (`eligibility-wm/`). Seeds 6 and 7 were run for those arms. The rule is an engineered departure from print and the pass is supervised; see the RDR-099 outcome section.
 
 ## The printed passage
 
@@ -17,9 +20,10 @@ KG14 (Kazerounian and Grossberg 2014, T3 `knowledge__art-papers`, "Real-time lea
 
 "The random values r_ij are uniformly distributed between 0 and 1 such that sum_{j in J} r_ij = 1" (`70196649`). The coefficient is chosen so the coefficient of variation is
 independent of J: p_|J| = p sqrt((J+1)/(J-1)), p = 3/(10 sqrt 3) (`036e79ed`). The supervised paragraph, chunk `99df0a53`: "noise is added to the initial weights by defining" eq 8, "r is a random
-variable chosen from a uniform distribution, and normalized such that sum r_ij = 1. The remaining parameters were chosen as in unsupervised learning". Chunk `80a8f30b` gives the weaker
-condition: "a random value r_ij was chosen for each item x_i and list chunk c_j, rather than for each list size |J|", with the same p_|J| and p. The square brackets of eq 8 appear as ceiling
-brackets in `99df0a53`; that is an extraction artifact, `70196649` has plain brackets. The deterministic part (1/|J|)(1 - p_|J|) "normalizes the maximum total bottom-up input to the cell" (`70196649`).
+variable chosen from a uniform distribution, and normalized such that sum r_ij = 1. The remaining parameters were chosen as in unsupervised learning". Chunk `80a8f30b` is from the
+unsupervised run, under the weaker condition that not every sequence need be learned by a distinct chunk: "a random value r_ij was chosen for each item x_i and list chunk c_j, rather than for each list size |J|", with the same p_|J| and p.
+The supervised paragraph does not say which of the two conditions it used, so the per-item, per-chunk draw below is a reading, not a print. The square brackets of eq 8 appear as ceiling
+brackets in `99df0a53`; that reads as an extraction artifact (inference: `70196649` prints the same equation with plain brackets; the print itself was not checked). The deterministic part (1/|J|)(1 - p_|J|) "normalizes the maximum total bottom-up input to the cell" (`70196649`), which keeps cells that code lists of a given length from becoming too active in response to shorter sequences.
 
 ## What I implemented, and where the print is ambiguous
 
@@ -32,7 +36,7 @@ For chunk j with s items (s = |J|; the print's J in the square root is the same 
 
 Readings picked, closest to the text:
 
-- Per chunk. The print has two noise conditions. The strict one (one r per list size, permuted over the chunks of that size) is the structured field here (`Kg14Description.of`, the probe's weights), which recognizes 205/205. The supervised paragraph does not say which; the weaker condition (`80a8f30b`), one r per item and chunk, is the one that removes the built-in selectivity, so each chunk draws its own r. The draw depends on seed and chunk only.
+- Per chunk. The print has two noise conditions. The strict one (one r per list size, permuted over the chunks of that size) is the structured field here (`Kg14Description.of`, the probe's weights), which recognizes 205/205. The supervised paragraph does not say which; the unsupervised weaker condition (`80a8f30b`, distinct chunks not required), one r per item and chunk, is the one chosen here as an assumption. It removes the structured field's built-in selectivity, so each chunk draws its own r. The draw depends on seed and chunk only.
 - The normalization sum over "j in J" is over the chunk's items (the subscripts i and j are swapped in the print); r is the uniform draw divided by its sum. This is not the Dirichlet(1) draw the structured field uses for its r (`Kg14Description.seeded`, the probe's `r-vectors.txt`): the print says uniform then normalized, so the literal reading is used.
 - The chunks, orders and list inventory are the structured field's; only W changes.
 
@@ -87,7 +91,7 @@ The per-chunk captor diagnostic is in `diagnostic/`: the captors are the chunks 
 ## Not run
 
 - Option 4 (the overlap or shape search at its best setting). Both arms fail by a wide margin (reset's Wilson upper end .651 against a required lower end of .95), the earlier search rounds ended at 80/205 or lower from the uniform start, and the earlier rounds cost about 20 minutes per setting. Not justified by these counts.
-- Seeds 6 and 7, by the brief's condition.
+- Seeds 6 and 7 for these two arms, by the brief's condition. They were run for the item-set rule arms (`eligibility/`, `eligibility-wm/`).
 
 ## Files
 

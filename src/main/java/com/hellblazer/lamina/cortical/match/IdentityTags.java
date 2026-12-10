@@ -27,13 +27,20 @@ import java.util.Arrays;
  *       {@code m = 1 - h(c_J*) mu_J*} ({@link MatchKind#IDENTITY}). With no teacher ({@code presented < 0}) every {@code mu} is 0.</li>
  * </ol>
  *
- * <p><b>Eligibility</b> (optional, engineered, lamina-63u's eligibility round). With a {@code key} per chunk, list {@code l} (identity {@code l},
- * the list of chunk {@code l}) may be learned only by chunks with {@code key[j] == key[l]}: the print gives each list chunk
- * connections from its own items only and has the field select "between list chunks of the same length, but which receive different
- * inputs, so long as the weights to the Masking Field are balanced" (T3 45b31381), so a chunk of another item set should not win; with
- * the random start it does, and a four-item chunk that learned a three-item list captures the lists of its items. {@link #forbidden}
- * names the chunks outside the presented list's family; {@link MatchReset#reset} starts them shut. With no key nothing is forbidden
- * and the class is as before.
+ * <p><b>Eligibility</b> (optional, engineered, lamina-63u's eligibility round; an RDR-100 departure). With a {@code key} per chunk, list
+ * {@code l} (identity {@code l}, the list of chunk {@code l}) may be learned only by chunks with {@code key[j] == key[l]}. KG14 prints no
+ * such training rule. What it prints near it: selection between list chunks of one length that receive different inputs works "so long as
+ * the weights to the Masking Field are balanced", the chunk that "receives all of its bottom-up inputs" being selected (T3 45b31381, a
+ * statement about selection, not about which chunk may learn); and the 1/|J| scaling of the initial weights keeps cells that code lists of a
+ * given length from becoming too active in response to shorter sequences (T3 70196649, section 6.2.3). From the calibrated start an untagged
+ * chunk of a bigger item set can still win a shorter list, and a four-item chunk that learned a three-item list then captures the lists of
+ * its items; the rule keeps it from learning them. {@link #forbidden} names the chunks outside the presented list's family;
+ * {@link MatchReset#reset} starts them shut (reset gate 1), so the shunting inhibition holds them near 0 and they do not cross the selection
+ * level. They are not exactly inactive: eq 12's and the fast-commit write are scaled by f(c), which is 0 only at c = 0. Measured on a
+ * 64-chunk field, IDENTITY with fast commit A = 1000 and the key, 24 trials: the largest change of any forbidden chunk's weight in a trial is
+ * 6e-8 (one float step), against .94 for the chunks that learn ({@code IdentityTagsTest}). With the rule read from working memory
+ * ({@link WmEligibility}) the chunks are shut only from the end of the presentation, so before the read every chunk may write: the largest
+ * change of a chunk outside the list's set is 4.9e-4 in the same measurement. With no key nothing is forbidden and the class is as before.
  *
  * <p>No allocation after the constructor.
  */
