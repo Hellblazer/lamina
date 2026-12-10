@@ -1,4 +1,4 @@
-# lamina-eka p4seq working seed 20261212 lists/cell 2016 dt 1/500 rev <SHA> motor MotorParams[rateDecay=1.0, gateExponent=8, iorGain=100.0, iorTraceGain=20.0, competitionFloor=0.4]
+# lamina-eka p4seq working seed 20261212 lists/cell 2016 dt 1/500 rev 538ed30 motor MotorParams[rateDecay=1.0, gateExponent=8, iorGain=100.0, iorTraceGain=20.0, competitionFloor=0.4]
 # blocks of 96 lists; a cell stops when the Wilson half-width of its learned-arm exact rate is at most 0.02 or at the cap of 2016 lists
   L=4 noise=0.0000 block 1 n=96 exact 96 1.000 [0.962, 1.000] half-width 0.0192
 working-L4-rep1-learned-n0     L=4 noise=0.0000 lists=96 | exact 1.000 [0.962, 1.000] | first pass in order 1.000 [0.962, 1.000] | perseverated 0 (95% upper bound 0.0313) | did-not-stop 0 | intrusions 0 | over-length 0
