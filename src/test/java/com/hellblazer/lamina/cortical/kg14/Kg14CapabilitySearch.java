@@ -5,6 +5,7 @@ import com.hellblazer.lamina.cortical.kg14.Kg14CapabilityLearned.Bar;
 import com.hellblazer.lamina.cortical.kg14.Kg14CapabilityLearned.Row;
 import com.hellblazer.lamina.cortical.kg14.Kg14CapabilityLearned.Run;
 import com.hellblazer.lamina.cortical.kg14.Kg14CapabilityLearned.Score;
+import com.hellblazer.lamina.cortical.match.CommitParams;
 import com.hellblazer.lamina.cortical.match.MatchKind;
 import com.hellblazer.lamina.cortical.match.MatchParams;
 import com.hellblazer.lamina.cortical.match.SearchLearner;
@@ -37,7 +38,7 @@ public final class Kg14CapabilitySearch {
     private Kg14CapabilitySearch() {}
 
     /** What a search run leaves beyond {@link Run}: per checkpoint, the search's own counts over the checkpoint's last pass. */
-    record Search(float vigilance, Run run, List<int[]> perCheckpoint, long millis) {}
+    record Search(float vigilance, Run run, List<int[]> perCheckpoint, long millis, CommitParams commit, int committed) {}
 
     /** Assignment from the frozen weights, no search: the clean winner of every list. */
     static int[] assignment(Kg14Description frozen) {
@@ -51,9 +52,19 @@ public final class Kg14CapabilitySearch {
     }
 
     static Search learn(Kg14Description start, long seed, float alpha, float rho, MatchKind kind, double maxTime, int maxPasses, int every, int quiet, boolean finalScore, Score structured, Score r0) {
+        return learn(start, seed, alpha, rho, kind, null, maxTime, maxPasses, every, quiet, finalScore, structured, r0);
+    }
+
+    static String tag(MatchKind kind, float rho, CommitParams commit) {
+        return String.format(Locale.ROOT, "%s rho %.3f%s", kind.name().toLowerCase(Locale.ROOT), rho,
+                             commit == null ? "" : String.format(Locale.ROOT, " commit gamma %.3g beta %.3g", commit.rate(), commit.bias()));
+    }
+
+    /** With ART's uncommitted nodes ({@code commit} not null: lamina-63u's third round). */
+    static Search learn(Kg14Description start, long seed, float alpha, float rho, MatchKind kind, CommitParams commit, double maxTime, int maxPasses, int every, int quiet, boolean finalScore, Score structured, Score r0) {
         long t0 = System.nanoTime();
         int chunks = start.chunkCount();
-        var learner = new SearchLearner(start, Precision.COMPENSATED, DT, alpha, SELECTION, MatchParams.kg14(rho, kind), maxTime);
+        var learner = new SearchLearner(start, Precision.COMPENSATED, DT, alpha, SELECTION, MatchParams.kg14(rho, kind), maxTime, commit);
         int[][] trials = new int[maxPasses][chunks];
         List<Row> rows = new ArrayList<>();
         List<int[]> counts = new ArrayList<>(); // pass, trials with a search, chunks shut in total, trials with no winner, capturing chunks, most on one chunk
@@ -78,9 +89,10 @@ public final class Kg14CapabilitySearch {
                 int c = Kg14CapabilityLearned.churn(prev, now);
                 rows.add(new Row(p, Kg14CapabilityLearned.unique(now), Kg14CapabilityLearned.distinct(now), Kg14CapabilityLearned.noWinner(now), c,
                                  Kg14CapabilityLearned.credit(trials[p - 1], now), none));
-                counts.add(new int[] {p, searched, shut, none, Kg14CapabilityLearned.capturingChunks(now), Kg14CapabilityLearned.maxCapture(now)});
-                System.out.printf(Locale.ROOT, kind + " rho %.3f pass %d: unique %d distinct %d churn %d | last pass: searched %d trials, shut %d, no winner %d | capturing chunks %d%n",
-                                  rho, p, Kg14CapabilityLearned.unique(now), Kg14CapabilityLearned.distinct(now), c, searched, shut, none, Kg14CapabilityLearned.capturingChunks(now));
+                int committed = commit == null ? 0 : learner.match().commitment().committed(.5f);
+                counts.add(new int[] {p, searched, shut, none, Kg14CapabilityLearned.capturingChunks(now), Kg14CapabilityLearned.maxCapture(now), committed});
+                System.out.printf(Locale.ROOT, "%s pass %d: unique %d distinct %d churn %d | last pass: searched %d trials, shut %d, no winner %d | capturing chunks %d | committed %d%n",
+                                  tag(kind, rho, commit), p, Kg14CapabilityLearned.unique(now), Kg14CapabilityLearned.distinct(now), c, searched, shut, none, Kg14CapabilityLearned.capturingChunks(now), committed);
                 still = c == 0 ? still + 1 : 0;
                 settled = still >= quiet;
                 prev = now;
@@ -89,22 +101,23 @@ public final class Kg14CapabilitySearch {
         int[][] used = Arrays.copyOf(trials, done);
         Score score = finalScore ? Kg14CapabilityLearned.score(learner.frozenDescription(), seed, DT) : null;
         Run run = new Run(alpha, done, settled, rows, used, prev, score, structured, r0);
-        return new Search(rho, run, counts, (System.nanoTime() - t0) / 1_000_000);
+        return new Search(rho, run, counts, (System.nanoTime() - t0) / 1_000_000, commit, commit == null ? 0 : learner.match().commitment().committed(.5f));
     }
 
     static String describeSearch(MatchKind kind, long seed, Search s, Score structured, Score r0, int quiet) {
         Run run = s.run();
         Bar bar = Kg14CapabilityLearned.bar(run.score(), structured);
         StringBuilder b = new StringBuilder();
-        b.append(String.format(Locale.ROOT, "seed %d, random start, alpha %s (%.3g x the printed rate: a departure from RDR-100), vigilance %.3f, %s match, ART search in learning, %d passes, %s (%.0f s)%n", seed,
-                               run.alpha(), run.alpha() / Kg14Params.LEARNING_RATE, s.vigilance(), kind.name().toLowerCase(Locale.ROOT), run.passes(),
+        b.append(String.format(Locale.ROOT, "seed %d, random start, alpha %s (%.3g x the printed rate: a departure from RDR-100), vigilance %.3f, %s match, ART search in learning%s, %d passes, %s (%.0f s)%n", seed,
+                               run.alpha(), run.alpha() / Kg14Params.LEARNING_RATE, s.vigilance(), kind.name().toLowerCase(Locale.ROOT),
+                               s.commit() == null ? ", no commitment" : String.format(Locale.ROOT, " with ART uncommitted nodes (gamma %.3g, beta %.3g; %d chunks committed above .5 at the end)", s.commit().rate(), s.commit().bias(), s.committed()), run.passes(),
                                run.settled() ? "assignment unchanged at " + quiet + " consecutive checkpoints" : "ran to the pass limit", s.millis() / 1000.0));
         b.append(Kg14CapabilityLearned.describe("structured W(0), reference", structured)).append(Kg14CapabilityLearned.describe("R0 random W(0)", r0))
          .append(Kg14CapabilityLearned.describe("learned with search, frozen float(hi - lo), read with no search", run.score()));
         b.append("trajectory\n").append(Kg14CapabilityLearned.trajectory(run)).append(Kg14CapabilityLearned.creditReport(run));
-        b.append("search counts over each checkpoint's last pass\npass\ttrials searched\tchunks shut\tno-winner trials\tchunks holding >1 list\tmost lists on one chunk\n");
+        b.append("search counts over each checkpoint's last pass\npass\ttrials searched\tchunks shut\tno-winner trials\tchunks holding >1 list\tmost lists on one chunk\tchunks committed\n");
         for (int[] c : s.perCheckpoint()) {
-            b.append(String.format(Locale.ROOT, "%d\t%d\t%d\t%d\t%d\t%d%n", c[0], c[1], c[2], c[3], c[4], c[5]));
+            b.append(String.format(Locale.ROOT, "%d\t%d\t%d\t%d\t%d\t%d\t%d%n", c[0], c[1], c[2], c[3], c[4], c[5], c[6]));
         }
         int[] a = run.score().assigned();
         b.append(String.format(Locale.ROOT, "capture count at the end: %d chunks hold more than one list, at most %d on one chunk, %d distinct chunks for %d lists%n",
@@ -149,6 +162,66 @@ public final class Kg14CapabilitySearch {
         }
         Files.writeString(out.resolve("summary-seed" + seed + ".txt"), summary.toString());
         System.out.print(summary);
+    }
+
+
+    /** One configuration of a grid: the match, the vigilance and the commitment (null: none). */
+    record Config(MatchKind kind, float rho, CommitParams commit) {
+        String name() {
+            return String.format(Locale.ROOT, "%s-rho%.3f%s", kind.name().toLowerCase(Locale.ROOT), rho,
+                                 commit == null ? "-nocommit" : String.format(Locale.ROOT, "-g%.3g-b%.3g", commit.rate(), commit.bias()));
+        }
+    }
+
+    /** One seed, each configuration in its own thread; each run's files are written as it finishes. */
+    static void grid(Path out, int seed, float alpha, double maxTime, int maxPasses, int every, int quiet, List<Config> configs, boolean finalScore) throws IOException {
+        Files.createDirectories(out);
+        Kg14Description st = Kg14CapabilityLearned.structured(seed);
+        Kg14Description start = Kg14CapabilityLearned.randomField(st, seed);
+        Score structured = Kg14CapabilityLearned.score(st, seed, DT), r0 = Kg14CapabilityLearned.score(start, seed, DT);
+        String[] lines = new String[configs.size()];
+        IntStream.range(0, configs.size()).parallel().forEach(i -> {
+            Config cf = configs.get(i);
+            Search s = learn(start, seed, alpha, cf.rho(), cf.kind(), cf.commit(), maxTime, maxPasses, every, quiet, finalScore, structured, r0);
+            if (!finalScore) {
+                lines[i] = String.format(Locale.ROOT, "%s: %d passes (pilot, no score)%n", tag(cf.kind(), cf.rho(), cf.commit()), s.run().passes());
+                System.out.print(lines[i]);
+                return;
+            }
+            String text = describeSearch(cf.kind(), seed, s, structured, r0, quiet);
+            Score sc = s.run().score();
+            Bar bar = Kg14CapabilityLearned.bar(sc, structured);
+            lines[i] = String.format(Locale.ROOT, "%s: %d passes%s; recognized %d of %d = %.4f [%.4f, %.4f]; order %.4f [%.4f, %.4f]; noise20 %.4f, noise30 %.4f (structured %.4f, %.4f); %d chunks hold >1 list, most %d on one chunk, %d distinct; %d committed; no-winner trials last pass %d; bar %s%n",
+                                       tag(cf.kind(), cf.rho(), cf.commit()), s.run().passes(), s.run().settled() ? " (settled)" : " (limit)", sc.recognized(), sc.lists(), sc.recognizedCi().p(), sc.recognizedCi().lo(), sc.recognizedCi().hi(),
+                                       sc.order().p(), sc.order().lo(), sc.order().hi(), sc.noise()[1].p(), sc.noise()[2].p(), structured.noise()[1].p(), structured.noise()[2].p(),
+                                       Kg14CapabilityLearned.capturingChunks(sc.assigned()), Kg14CapabilityLearned.maxCapture(sc.assigned()), sc.distinct(), s.committed(),
+                                       s.perCheckpoint().isEmpty() ? -1 : s.perCheckpoint().get(s.perCheckpoint().size() - 1)[3], bar.met() ? "MET" : "NOT MET");
+            try {
+                Files.writeString(out.resolve(String.format(Locale.ROOT, "search-seed%d-%s.txt", seed, cf.name())), text);
+                StringBuilder a = new StringBuilder("list\tassigned chunk\tr0 assigned\tstructured chunk\n");
+                for (int j = 0; j < sc.assigned().length; j++) {
+                    a.append(String.format(Locale.ROOT, "%d\t%d\t%d\t%d%n", j, sc.assigned()[j], r0.assigned()[j], structured.assigned()[j]));
+                }
+                Files.writeString(out.resolve(String.format(Locale.ROOT, "assignment-seed%d-%s.tsv", seed, cf.name())), a.toString());
+            } catch (IOException e) {
+                throw new java.io.UncheckedIOException(e);
+            }
+            System.out.print(lines[i]);
+        });
+        StringBuilder summary = new StringBuilder();
+        for (String l : lines) {
+            summary.append(l);
+        }
+        Files.writeString(out.resolve("summary-seed" + seed + ".txt"), summary.toString());
+        System.out.print(summary);
+    }
+
+    /** {@code kind:rho:bias} with bias {@code off} for no commitment. */
+    static Config parseConfig(String spec, float gamma) {
+        String[] f = spec.split(":");
+        MatchKind kind = MatchKind.valueOf(f[0].toUpperCase(Locale.ROOT));
+        float rho = Float.parseFloat(f[1]);
+        return new Config(kind, rho, f[2].equals("off") ? null : new CommitParams(gamma, Float.parseFloat(f[2])));
     }
 
     // ------------------------------------------------------------------------------------------ separation (no learning)
@@ -353,13 +426,20 @@ public final class Kg14CapabilitySearch {
             }
             MatchKind kind = args[0].equals("sweep") ? MatchKind.OVERLAP : MatchKind.SHAPE;
             sweep(Path.of(args[1]), kind, Integer.parseInt(args[2]), Float.parseFloat(args[3]), Double.parseDouble(args[4]), Integer.parseInt(args[5]), Integer.parseInt(args[6]), Integer.parseInt(args[7]), rhos);
+        } else if (args.length >= 10 && (args[0].equals("grid") || args[0].equals("pilot-grid"))) {
+            float gamma = Float.parseFloat(args[8]);
+            List<Config> configs = new ArrayList<>();
+            for (int i = 9; i < args.length; i++) {
+                configs.add(parseConfig(args[i], gamma));
+            }
+            grid(Path.of(args[1]), Integer.parseInt(args[2]), Float.parseFloat(args[3]), Double.parseDouble(args[4]), Integer.parseInt(args[5]), Integer.parseInt(args[6]), Integer.parseInt(args[7]), configs, args[0].equals("grid"));
         } else if (args.length == 3 && args[0].equals("separation")) {
             Files.createDirectories(Path.of(args[1]));
             String text = separation(Kg14CapabilityLearned.structured(Integer.parseInt(args[2])));
             Files.writeString(Path.of(args[1]).resolve("separation-seed" + args[2] + ".txt"), text);
             System.out.print(text);
         } else {
-            System.err.println("usage: sweep|sweep-shape <out> <seed> <alpha> <maxTime> <maxPasses> <every> <quiet> <rho>... | separation <out> <seed>");
+            System.err.println("usage: grid|pilot-grid <out> <seed> <alpha> <maxTime> <maxPasses> <every> <quiet> <gamma> <kind:rho:bias|off>... | sweep|sweep-shape <out> <seed> <alpha> <maxTime> <maxPasses> <every> <quiet> <rho>... | separation <out> <seed>");
             System.exit(2);
         }
     }

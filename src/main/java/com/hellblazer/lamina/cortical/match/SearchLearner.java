@@ -52,17 +52,25 @@ public final class SearchLearner {
     private final int[][] orders;
     private final int horizon;
     private final int post;
+    private final float[] bu;
 
     public SearchLearner(Kg14Description d, Precision precision, double dt, float alpha, Kg14Selection selection, MatchParams params) {
         this(d, precision, dt, alpha, selection, params, Kg14Params.T_END);
     }
 
+    public SearchLearner(Kg14Description d, Precision precision, double dt, float alpha, Kg14Selection selection, MatchParams params,
+                         double maxTime) {
+        this(d, precision, dt, alpha, selection, params, maxTime, null);
+    }
+
     /**
      * @param maxTime the trial's horizon in time units: {@link Kg14Params#T_END} is the learner's; a search that passes over chunks needs
      *                longer (engineering: lamina-63u)
+     * @param commit  ART's uncommitted nodes ({@link Commitment}) with these constants, or null for none: then the trial is the one
+     *                without them, bit for bit
      */
     public SearchLearner(Kg14Description d, Precision precision, double dt, float alpha, Kg14Selection selection, MatchParams params,
-                         double maxTime) {
+                         double maxTime, CommitParams commit) {
         Objects.requireNonNull(precision, "precision");
         if (!(maxTime >= Kg14Params.T_END)) {
             throw new IllegalArgumentException("maxTime " + maxTime);
@@ -74,7 +82,8 @@ public final class SearchLearner {
         this.post = Math.toIntExact(Math.round(Kg14LearningProtocol.POST_CROSSING / dt));
         this.circuit = new Kg14Circuit(d, 1, precision, selection, alpha);
         this.law = circuit.law();
-        this.match = new MatchReset(law.weights(), params);
+        this.match = new MatchReset(law.weights(), params, commit == null ? null : new Commitment(d.chunkCount(), commit));
+        this.bu = commit == null ? null : new float[d.chunkCount()];
         this.items = d.items();
         this.chunks = d.chunkCount();
         this.orders = d.orders();
@@ -120,7 +129,12 @@ public final class SearchLearner {
             step++;
             float[] x = circuit.lower().state(); // the state array is re-read each step: the circuit may swap its buffers
             float[] c = circuit.upper().state();
-            match.step(x, 0, c, 0, dtf);
+            if (bu != null) {
+                for (int j = 0; j < chunks; j++) {
+                    bu[j] = circuit.bottomUp(j, 0);
+                }
+            }
+            match.step(x, 0, c, 0, dtf, bu);
             int arg = 0;
             float max = c[0];
             for (int j = 1; j < chunks; j++) {

@@ -1,0 +1,45 @@
+lab-remote: auto: chas (chas 44/60 threads 94G free; hellmini 12/12 threads 14G free; qwent 20/20 threads 33G free)
+lab-remote: 2311 files, 5 of them untracked
+lab-remote: chas lab-m in lab-remote/dyad-63u-d5ffcaf5: env MATCH_KIND=pilot-grid bash docs/masking-field/rdr-099/capability/run-search.sh pA 5 1.0 60 3 1 99 1.0 shape:0.97:1 shape:0.9:1 shape:0.75:1 shape:0.5:1 overlap:0.75:1 overlap:0.9:1 shape:0.9:0 overlap:0.75:0
+overlap rho 0.750 commit gamma 1.00 beta 1.00 pass 1: unique 11 distinct 45 churn 92 | last pass: searched 25 trials, shut 32, no winner 3 | capturing chunks 34 | committed 20
+overlap rho 0.750 commit gamma 1.00 beta 0.00 pass 1: unique 12 distinct 71 churn 92 | last pass: searched 5 trials, shut 7, no winner 2 | capturing chunks 59 | committed 59
+shape rho 0.500 commit gamma 1.00 beta 1.00 pass 1: unique 15 distinct 56 churn 90 | last pass: searched 80 trials, shut 213, no winner 10 | capturing chunks 41 | committed 54
+overlap rho 0.900 commit gamma 1.00 beta 1.00 pass 1: unique 11 distinct 56 churn 102 | last pass: searched 128 trials, shut 207, no winner 13 | capturing chunks 45 | committed 35
+shape rho 0.750 commit gamma 1.00 beta 1.00 pass 1: unique 16 distinct 53 churn 66 | last pass: searched 108 trials, shut 504, no winner 33 | capturing chunks 37 | committed 67
+overlap rho 0.750 commit gamma 1.00 beta 1.00 pass 2: unique 10 distinct 43 churn 5 | last pass: searched 10 trials, shut 33, no winner 5 | capturing chunks 33 | committed 23
+shape rho 0.900 commit gamma 1.00 beta 1.00 pass 1: unique 15 distinct 51 churn 35 | last pass: searched 152 trials, shut 863, no winner 88 | capturing chunks 36 | committed 79
+overlap rho 0.750 commit gamma 1.00 beta 0.00 pass 2: unique 21 distinct 84 churn 38 | last pass: searched 6 trials, shut 8, no winner 1 | capturing chunks 63 | committed 81
+shape rho 0.500 commit gamma 1.00 beta 1.00 pass 2: unique 22 distinct 65 churn 72 | last pass: searched 37 trials, shut 105, no winner 3 | capturing chunks 43 | committed 59
+shape rho 0.900 commit gamma 1.00 beta 0.00 pass 1: unique 10 distinct 50 churn 27 | last pass: searched 141 trials, shut 667, no winner 81 | capturing chunks 40 | committed 86
+shape rho 0.970 commit gamma 1.00 beta 1.00 pass 1: unique 12 distinct 49 churn 20 | last pass: searched 186 trials, shut 846, no winner 142 | capturing chunks 37 | committed 75
+overlap rho 0.750 commit gamma 1.00 beta 1.00 pass 3: unique 10 distinct 44 churn 10 | last pass: searched 15 trials, shut 33, no winner 4 | capturing chunks 34 | committed 25
+overlap rho 0.750 commit gamma 1.00 beta 1.00: 3 passes (pilot, no score)
+overlap rho 0.900 commit gamma 1.00 beta 1.00 pass 2: unique 15 distinct 54 churn 33 | last pass: searched 95 trials, shut 208, no winner 22 | capturing chunks 39 | committed 35
+overlap rho 0.750 commit gamma 1.00 beta 0.00 pass 3: unique 28 distinct 94 churn 33 | last pass: searched 5 trials, shut 10, no winner 2 | capturing chunks 66 | committed 93
+overlap rho 0.750 commit gamma 1.00 beta 0.00: 3 passes (pilot, no score)
+shape rho 0.750 commit gamma 1.00 beta 1.00 pass 2: unique 13 distinct 57 churn 49 | last pass: searched 87 trials, shut 465, no winner 20 | capturing chunks 44 | committed 84
+shape rho 0.500 commit gamma 1.00 beta 1.00 pass 3: unique 26 distinct 72 churn 58 | last pass: searched 42 trials, shut 103, no winner 3 | capturing chunks 46 | committed 61
+shape rho 0.500 commit gamma 1.00 beta 1.00: 3 passes (pilot, no score)
+shape rho 0.900 commit gamma 1.00 beta 1.00 pass 2: unique 14 distinct 52 churn 28 | last pass: searched 147 trials, shut 1019, no winner 70 | capturing chunks 38 | committed 105
+overlap rho 0.900 commit gamma 1.00 beta 1.00 pass 3: unique 16 distinct 53 churn 5 | last pass: searched 98 trials, shut 204, no winner 23 | capturing chunks 37 | committed 37
+overlap rho 0.900 commit gamma 1.00 beta 1.00: 3 passes (pilot, no score)
+shape rho 0.750 commit gamma 1.00 beta 1.00 pass 3: unique 16 distinct 57 churn 22 | last pass: searched 80 trials, shut 449, no winner 18 | capturing chunks 41 | committed 90
+shape rho 0.750 commit gamma 1.00 beta 1.00: 3 passes (pilot, no score)
+shape rho 0.900 commit gamma 1.00 beta 0.00 pass 2: unique 8 distinct 51 churn 27 | last pass: searched 139 trials, shut 768, no winner 65 | capturing chunks 43 | committed 107
+shape rho 0.970 commit gamma 1.00 beta 1.00 pass 2: unique 12 distinct 50 churn 11 | last pass: searched 177 trials, shut 756, no winner 153 | capturing chunks 38 | committed 106
+shape rho 0.900 commit gamma 1.00 beta 1.00 pass 3: unique 14 distinct 52 churn 18 | last pass: searched 144 trials, shut 989, no winner 68 | capturing chunks 38 | committed 113
+shape rho 0.900 commit gamma 1.00 beta 1.00: 3 passes (pilot, no score)
+shape rho 0.900 commit gamma 1.00 beta 0.00 pass 3: unique 8 distinct 52 churn 26 | last pass: searched 137 trials, shut 757, no winner 64 | capturing chunks 44 | committed 118
+shape rho 0.900 commit gamma 1.00 beta 0.00: 3 passes (pilot, no score)
+shape rho 0.970 commit gamma 1.00 beta 1.00 pass 3: unique 10 distinct 50 churn 17 | last pass: searched 170 trials, shut 692, no winner 150 | capturing chunks 40 | committed 114
+shape rho 0.970 commit gamma 1.00 beta 1.00: 3 passes (pilot, no score)
+shape rho 0.970 commit gamma 1.00 beta 1.00: 3 passes (pilot, no score)
+shape rho 0.900 commit gamma 1.00 beta 1.00: 3 passes (pilot, no score)
+shape rho 0.750 commit gamma 1.00 beta 1.00: 3 passes (pilot, no score)
+shape rho 0.500 commit gamma 1.00 beta 1.00: 3 passes (pilot, no score)
+overlap rho 0.750 commit gamma 1.00 beta 1.00: 3 passes (pilot, no score)
+overlap rho 0.900 commit gamma 1.00 beta 1.00: 3 passes (pilot, no score)
+shape rho 0.900 commit gamma 1.00 beta 0.00: 3 passes (pilot, no score)
+overlap rho 0.750 commit gamma 1.00 beta 0.00: 3 passes (pilot, no score)
+done
+exit 0

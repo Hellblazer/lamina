@@ -64,6 +64,12 @@ import java.util.Objects;
  * {@code r} lies in [-1, 1]; {@code m} is cut at 0 so that, as for the overlap, vigilance 0 is no search (a reversed order and a null
  * correlation both count as no match at all).
  *
+ * <p><b>Uncommitted nodes</b> ({@link Commitment}, lamina-63u's third round, engineered). With a commitment the match of term 3 is blended
+ * by the winner's commitment, {@code m_eff = (1 - k_J) + k_J m}, so that a chunk that has not learned anything passes every match, as an
+ * uncommitted ART node does; the commitment's bias on the bottom-up drive is applied before the match is read and its charge after the
+ * inhibition of term 6. With no commitment (the constructor without one) every term above is as written and the step is bit for bit
+ * the step without the option.
+ *
  * <p>No allocation in {@link #step}; every array is made in the constructor. One member (batch 1), as the instar law allows.
  */
 public final class MatchReset {
@@ -79,6 +85,7 @@ public final class MatchReset {
     /** The variance of a normalized pattern below which it counts as flat (engineered). */
     static final double FLAT = 1e-10; // engineering: flat-variance cut for the shape match (RDR-100, lamina-63u)
     private final float theta2;
+    private final Commitment commit;
     private float a;
     private float match = 1f;
     private int winner = -1;
@@ -88,7 +95,16 @@ public final class MatchReset {
      * @param weights the live weights, target chunk j's taps over item columns ({@code weights.cols()} items); read, never written
      */
     public MatchReset(SparseRows weights, MatchParams params) {
+        this(weights, params, null);
+    }
+
+    /**
+     * @param weights the live weights, target chunk j's taps over item columns ({@code weights.cols()} items); read, never written
+     * @param commit  ART's uncommitted nodes ({@link Commitment}), or null for none: then every term is as in the class comment, bit for bit
+     */
+    public MatchReset(SparseRows weights, MatchParams params, Commitment commit) {
         Objects.requireNonNull(weights, "weights");
+        this.commit = commit;
         Objects.requireNonNull(params, "params");
         this.p = params;
         this.items = weights.cols();
@@ -102,6 +118,9 @@ public final class MatchReset {
     }
 
     public MatchParams params() { return p; }
+
+    /** The commitment state, or null. */
+    public Commitment commitment() { return commit; }
 
     /** Trial start: the orienting node at rest, every gate open. */
     public void reset() {
@@ -122,6 +141,19 @@ public final class MatchReset {
      * @param dt  time step
      */
     public void step(float[] x, int xAt, float[] c, int cAt, float dt) {
+        step(x, xAt, c, cAt, dt, null);
+    }
+
+    /**
+     * {@link #step(float[], int, float[], int, float)} with a {@link Commitment}: the commitment's bias on the bottom-up drive is applied
+     * first, the match is blended by the winner's commitment, and the commitments charge last, on the activity the inhibition leaves.
+     *
+     * @param bu the bottom-up sums of eq 6, chunk j at {@code bu[j]}; read only with a commitment
+     */
+    public void step(float[] x, int xAt, float[] c, int cAt, float dt, float[] bu) {
+        if (commit != null) {
+            commit.bias(c, cAt, bu, dt);
+        }
         float total = 0f;
         for (int i = 0; i < items; i++) {
             total += x[xAt + i];
@@ -137,6 +169,9 @@ public final class MatchReset {
             float h = signal(cj);
             gate[j] = rj + dt * (p.kappa() * aOld * h * (1f - rj) - p.lambda() * rj);
             c[cAt + j] = cj * (1f - dt * p.iota() * rj);
+        }
+        if (commit != null) {
+            commit.charge(c, cAt, dt);
         }
     }
 
@@ -173,6 +208,9 @@ public final class MatchReset {
                 sum += Math.min(x[xAt + i] / total, expect[i] + g);
             }
             m = sum;
+        }
+        if (commit != null && winner >= 0) {
+            m = commit.blend(winner, m);
         }
         match = m;
         return m;

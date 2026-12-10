@@ -1,0 +1,10 @@
+trial 1 chunk 7 size 2 xTot 0.0058: moved 0.0136 of the way to x/sum x
+trial 2 chunk 6 size 2 xTot 0.0058: moved 0.0136 of the way to x/sum x
+trial 3 chunk 20 size 2 xTot 0.0058: moved 0.0136 of the way to x/sum x
+trial 4 chunk 3 size 1 xTot 0.0058: moved 0.0130 of the way to x/sum x
+trial 5 chunk 24 size 2 xTot 0.0058: moved 0.0136 of the way to x/sum x
+trial 6 chunk 31 size 3 xTot 0.0126: moved 0.0294 of the way to x/sum x
+size 1: mean fraction of the way after one trial 0.0130 over 1 trials
+size 2: mean fraction of the way after one trial 0.0250 over 15 trials
+size 3: mean fraction of the way after one trial 0.0430 over 41 trials
+size 4: mean fraction of the way after one trial 0.0634 over 148 trials

@@ -3,6 +3,8 @@
 # lamina-63u: the fs7.22 random-start bar with ART search in the learning trials (Kg14CapabilitySearch). Run from the repository root, in the background:
 #   lab-remote -c lab-m --wait 120 --fetch target/rdr099-search -- env MATCH_KIND=<overlap|shape> bash docs/masking-field/rdr-099/capability/run-search.sh <tag> <seed> <alpha> <maxTime> <maxPasses> <every> <quiet> <rho>... > lab-out/search-<tag>.log 2>&1
 #   lab-remote -c lab-s --wait 120 --fetch target/rdr099-search -- env MATCH_KIND=separation bash docs/masking-field/rdr-099/capability/run-search.sh <tag> <seed>
+#   lab-remote -c lab-m --wait 120 --fetch target/rdr099-search -- env MATCH_KIND=grid bash docs/masking-field/rdr-099/capability/run-search.sh <tag> <seed> <alpha> <maxTime> <maxPasses> <every> <quiet> <gamma> <kind:rho:bias|off>... > lab-out/search-<tag>.log 2>&1
+# MATCH_KIND=grid is the third round (ART uncommitted nodes, search-commit): one thread per kind:rho:bias, bias off for no commitment; pilot-grid is the same without the final score.
 # MATCH_KIND defaults to overlap (the 3841212 runs); shape is the correlation match; separation measures both on the structured field, no learning.
 set -euo pipefail
 ROOT=$(pwd)
@@ -15,6 +17,8 @@ case "$KIND" in
   overlap) MODE=sweep ;;
   shape) MODE=sweep-shape ;;
   separation) MODE=separation ;;
+  grid) MODE=grid ;;
+  pilot-grid) MODE=pilot-grid ;;
   *) echo "MATCH_KIND $KIND" >&2; exit 2 ;;
 esac
 java -cp "$ROOT/target/test-classes:$ROOT/target/classes:$(cat "$ROOT/cp.txt")" \

@@ -1,0 +1,40 @@
+seed 5, random start, alpha 1.0 (1.00e+03 x the printed rate: a departure from RDR-100), vigilance 0.850, shape match, ART search in learning with ART uncommitted nodes (gamma 0.0300, beta 0.250; 104 chunks committed above .5 at the end), 30 passes, ran to the pass limit (735 s)
+structured W(0), reference
+  recognized 205 of 205 = 1.0000 [0.9816, 1.0000]; injective 205, stable 205, distinct winners 205, no winner 0
+  order 1.0000 [0.9924, 1.0000] (500 of 500 sampled pairs)
+  noise 10% 1.0000 [0.9936, 1.0000] (600 of 600)
+  noise 20% 0.9717 [0.9551, 0.9822] (583 of 600)
+  noise 30% 0.8300 [0.7979, 0.8579] (498 of 600)
+R0 random W(0)
+  recognized 5 of 205 = 0.0244 [0.0105, 0.0558]; injective 6, stable 175, distinct winners 45, no winner 0
+  order 0.6720 [0.6297, 0.7117] (336 of 500 sampled pairs)
+  noise 10% 0.9567 [0.9373, 0.9703] (574 of 600)
+  noise 20% 0.9117 [0.8863, 0.9318] (547 of 600)
+  noise 30% 0.8767 [0.8479, 0.9006] (526 of 600)
+learned with search, frozen float(hi - lo), read with no search
+  recognized 23 of 205 = 0.1122 [0.0759, 0.1627]; injective 38, stable 148, distinct winners 81, no winner 0
+  order 0.8160 [0.7797, 0.8475] (408 of 500 sampled pairs)
+  noise 10% 0.9233 [0.8992, 0.9420] (554 of 600)
+  noise 20% 0.8083 [0.7749, 0.8378] (485 of 600)
+  noise 30% 0.7750 [0.7399, 0.8066] (465 of 600)
+trajectory
+passes	unique	distinct	no winner	churn	credit(this pass vs this assignment)	no-winner trials
+0	6	45	0	0	-	0
+5	23	77	0	143	0.312	16
+10	35	88	0	69	0.273	20
+15	31	84	0	47	0.234	29
+20	31	82	0	36	0.273	20
+25	36	84	0	27	0.293	25
+30	38	81	0	18	0.293	25
+credit: 0.2967 of all 6150 learning trials were won by the chunk finally assigned to the list (final assignment: 205 lists, 81 distinct chunks, 43 chunks hold more than one list, at most 12 on one chunk); last pass: 59 chunks won more than one list, no winner on 25 trials
+credit by pass (pass:fraction): 1:0.273 10:0.312 20:0.283 30:0.293 
+search counts over each checkpoint's last pass
+pass	trials searched	chunks shut	no-winner trials	chunks holding >1 list	most lists on one chunk	chunks committed
+5	85	371	16	54	10	47
+10	93	390	20	53	9	77
+15	99	455	29	53	11	92
+20	96	447	20	51	12	98
+25	97	465	25	48	11	104
+30	96	385	25	43	12	104
+capture count at the end: 43 chunks hold more than one list, at most 12 on one chunk, 81 distinct chunks for 205 lists
+bar: recognized >= 99% with lower bound >= 95%: false; order >= 99%: false; noise 20% within 3 points (0.8083 against 0.9717): false; noise 30% within 5 points (0.7750 against 0.8300): false -> NOT MET

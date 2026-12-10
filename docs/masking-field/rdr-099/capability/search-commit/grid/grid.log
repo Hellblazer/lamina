@@ -1,0 +1,56 @@
+lab-remote: identity work register constantine:25056:1796891587 failed: nx did nothing (ppid 25055): no identity is bound to this process: nothing registered
+lab-remote: auto: chas (chas 28/60 threads 73G free warm (ledger: 0 counted, 1 in status))
+lab-remote: 2312 files, 6 of them untracked
+lab-remote: chas lab-l in lab-remote/dyad-63u-d5ffcaf5: env MATCH_KIND=grid bash docs/masking-field/rdr-099/capability/run-search.sh g1 5 1.0 60 30 5 99 0.03 shape:0.6:0 shape:0.75:0 shape:0.85:0 shape:0.75:0.25 shape:0.85:0.25 overlap:0.75:0
+lab-remote: moved 1 stale files aside to .lab-remote/removed/ in the copy (full list .lab-remote/removed.txt; not in this run's file list, not ignored; LAB_REMOTE_CLEAN=0 keeps them): cp.txt
+overlap rho 0.750 commit gamma 0.0300 beta 0.00 pass 5: unique 35 distinct 106 churn 125 | last pass: searched 0 trials, shut 0, no winner 0 | capturing chunks 71 | committed 54
+shape rho 0.600 commit gamma 0.0300 beta 0.00 pass 5: unique 34 distinct 101 churn 122 | last pass: searched 21 trials, shut 29, no winner 1 | capturing chunks 67 | committed 51
+shape rho 0.750 commit gamma 0.0300 beta 0.250 pass 5: unique 16 distinct 69 churn 171 | last pass: searched 42 trials, shut 115, no winner 1 | capturing chunks 53 | committed 48
+shape rho 0.850 commit gamma 0.0300 beta 0.250 pass 5: unique 23 distinct 77 churn 143 | last pass: searched 85 trials, shut 371, no winner 16 | capturing chunks 54 | committed 47
+shape rho 0.750 commit gamma 0.0300 beta 0.00 pass 5: unique 30 distinct 99 churn 124 | last pass: searched 30 trials, shut 47, no winner 1 | capturing chunks 69 | committed 54
+overlap rho 0.750 commit gamma 0.0300 beta 0.00 pass 10: unique 40 distinct 117 churn 44 | last pass: searched 1 trials, shut 1, no winner 0 | capturing chunks 77 | committed 94
+shape rho 0.850 commit gamma 0.0300 beta 0.00 pass 5: unique 31 distinct 94 churn 110 | last pass: searched 48 trials, shut 108, no winner 7 | capturing chunks 63 | committed 49
+shape rho 0.600 commit gamma 0.0300 beta 0.00 pass 10: unique 49 distinct 117 churn 51 | last pass: searched 21 trials, shut 30, no winner 0 | capturing chunks 68 | committed 97
+shape rho 0.750 commit gamma 0.0300 beta 0.250 pass 10: unique 26 distinct 79 churn 69 | last pass: searched 50 trials, shut 129, no winner 0 | capturing chunks 53 | committed 71
+overlap rho 0.750 commit gamma 0.0300 beta 0.00 pass 15: unique 56 distinct 128 churn 30 | last pass: searched 2 trials, shut 4, no winner 1 | capturing chunks 72 | committed 119
+shape rho 0.850 commit gamma 0.0300 beta 0.250 pass 10: unique 35 distinct 88 churn 69 | last pass: searched 93 trials, shut 390, no winner 20 | capturing chunks 53 | committed 77
+shape rho 0.600 commit gamma 0.0300 beta 0.00 pass 15: unique 56 distinct 124 churn 27 | last pass: searched 19 trials, shut 29, no winner 0 | capturing chunks 68 | committed 116
+shape rho 0.750 commit gamma 0.0300 beta 0.250 pass 15: unique 26 distinct 76 churn 48 | last pass: searched 48 trials, shut 116, no winner 3 | capturing chunks 50 | committed 86
+shape rho 0.750 commit gamma 0.0300 beta 0.00 pass 10: unique 49 distinct 113 churn 50 | last pass: searched 29 trials, shut 45, no winner 2 | capturing chunks 64 | committed 95
+overlap rho 0.750 commit gamma 0.0300 beta 0.00 pass 20: unique 64 distinct 131 churn 21 | last pass: searched 3 trials, shut 6, no winner 1 | capturing chunks 67 | committed 123
+shape rho 0.600 commit gamma 0.0300 beta 0.00 pass 20: unique 60 distinct 127 churn 17 | last pass: searched 19 trials, shut 23, no winner 0 | capturing chunks 67 | committed 124
+shape rho 0.850 commit gamma 0.0300 beta 0.00 pass 10: unique 45 distinct 107 churn 58 | last pass: searched 61 trials, shut 202, no winner 14 | capturing chunks 62 | committed 92
+shape rho 0.750 commit gamma 0.0300 beta 0.250 pass 20: unique 28 distinct 76 churn 30 | last pass: searched 45 trials, shut 126, no winner 6 | capturing chunks 48 | committed 90
+shape rho 0.850 commit gamma 0.0300 beta 0.250 pass 15: unique 31 distinct 84 churn 47 | last pass: searched 99 trials, shut 455, no winner 29 | capturing chunks 53 | committed 92
+overlap rho 0.750 commit gamma 0.0300 beta 0.00 pass 25: unique 81 distinct 139 churn 19 | last pass: searched 3 trials, shut 8, no winner 2 | capturing chunks 58 | committed 130
+shape rho 0.600 commit gamma 0.0300 beta 0.00 pass 25: unique 72 distinct 131 churn 16 | last pass: searched 19 trials, shut 24, no winner 0 | capturing chunks 59 | committed 131
+shape rho 0.750 commit gamma 0.0300 beta 0.00 pass 15: unique 62 distinct 123 churn 33 | last pass: searched 21 trials, shut 30, no winner 0 | capturing chunks 61 | committed 116
+shape rho 0.750 commit gamma 0.0300 beta 0.250 pass 25: unique 28 distinct 76 churn 21 | last pass: searched 43 trials, shut 107, no winner 7 | capturing chunks 48 | committed 90
+overlap rho 0.750 commit gamma 0.0300 beta 0.00 pass 30: unique 83 distinct 140 churn 10 | last pass: searched 4 trials, shut 7, no winner 1 | capturing chunks 57 | committed 136
+shape rho 0.600 commit gamma 0.0300 beta 0.00 pass 30: unique 74 distinct 133 churn 13 | last pass: searched 17 trials, shut 22, no winner 0 | capturing chunks 59 | committed 136
+shape rho 0.850 commit gamma 0.0300 beta 0.250 pass 20: unique 31 distinct 82 churn 36 | last pass: searched 96 trials, shut 447, no winner 20 | capturing chunks 51 | committed 98
+shape rho 0.850 commit gamma 0.0300 beta 0.00 pass 15: unique 63 distinct 114 churn 44 | last pass: searched 64 trials, shut 196, no winner 13 | capturing chunks 51 | committed 113
+shape rho 0.750 commit gamma 0.0300 beta 0.00 pass 20: unique 66 distinct 128 churn 26 | last pass: searched 17 trials, shut 25, no winner 0 | capturing chunks 62 | committed 125
+shape rho 0.750 commit gamma 0.0300 beta 0.250 pass 30: unique 36 distinct 80 churn 24 | last pass: searched 38 trials, shut 82, no winner 5 | capturing chunks 44 | committed 92
+shape rho 0.750 commit gamma 0.0300 beta 0.00 pass 25: unique 76 distinct 133 churn 18 | last pass: searched 16 trials, shut 25, no winner 0 | capturing chunks 57 | committed 131
+shape rho 0.850 commit gamma 0.0300 beta 0.00 pass 20: unique 50 distinct 105 churn 27 | last pass: searched 73 trials, shut 200, no winner 15 | capturing chunks 55 | committed 122
+shape rho 0.850 commit gamma 0.0300 beta 0.250 pass 25: unique 36 distinct 84 churn 27 | last pass: searched 97 trials, shut 465, no winner 25 | capturing chunks 48 | committed 104
+shape rho 0.600 commit gamma 0.0300 beta 0.00: 30 passes (limit); recognized 54 of 205 = 0.2634 [0.2079, 0.3277]; order 0.9500 [0.9272, 0.9659]; noise20 0.8350, noise30 0.7117 (structured 0.9717, 0.8300); 59 chunks hold >1 list, most 4 on one chunk, 133 distinct; 136 committed; no-winner trials last pass 0; bar NOT MET
+overlap rho 0.750 commit gamma 0.0300 beta 0.00: 30 passes (limit); recognized 61 of 205 = 0.2976 [0.2392, 0.3634]; order 0.9480 [0.9249, 0.9643]; noise20 0.8300, noise30 0.7417 (structured 0.9717, 0.8300); 57 chunks hold >1 list, most 5 on one chunk, 140 distinct; 136 committed; no-winner trials last pass 1; bar NOT MET
+shape rho 0.750 commit gamma 0.0300 beta 0.00 pass 30: unique 79 distinct 134 churn 13 | last pass: searched 19 trials, shut 34, no winner 1 | capturing chunks 55 | committed 134
+shape rho 0.750 commit gamma 0.0300 beta 0.250: 30 passes (limit); recognized 21 of 205 = 0.1024 [0.0680, 0.1515]; order 0.8620 [0.8290, 0.8895]; noise20 0.8267, noise30 0.7217 (structured 0.9717, 0.8300); 44 chunks hold >1 list, most 11 on one chunk, 80 distinct; 92 committed; no-winner trials last pass 5; bar NOT MET
+shape rho 0.850 commit gamma 0.0300 beta 0.00 pass 25: unique 56 distinct 103 churn 29 | last pass: searched 77 trials, shut 217, no winner 16 | capturing chunks 47 | committed 129
+shape rho 0.850 commit gamma 0.0300 beta 0.250 pass 30: unique 38 distinct 81 churn 18 | last pass: searched 96 trials, shut 385, no winner 25 | capturing chunks 43 | committed 104
+shape rho 0.850 commit gamma 0.0300 beta 0.00 pass 30: unique 57 distinct 97 churn 29 | last pass: searched 76 trials, shut 207, no winner 17 | capturing chunks 40 | committed 133
+shape rho 0.750 commit gamma 0.0300 beta 0.00: 30 passes (limit); recognized 60 of 205 = 0.2927 [0.2347, 0.3583]; order 0.9480 [0.9249, 0.9643]; noise20 0.8500, noise30 0.7333 (structured 0.9717, 0.8300); 55 chunks hold >1 list, most 6 on one chunk, 134 distinct; 134 committed; no-winner trials last pass 1; bar NOT MET
+shape rho 0.850 commit gamma 0.0300 beta 0.250: 30 passes (limit); recognized 23 of 205 = 0.1122 [0.0759, 0.1627]; order 0.8160 [0.7797, 0.8475]; noise20 0.8083, noise30 0.7750 (structured 0.9717, 0.8300); 43 chunks hold >1 list, most 12 on one chunk, 81 distinct; 104 committed; no-winner trials last pass 25; bar NOT MET
+shape rho 0.850 commit gamma 0.0300 beta 0.00: 30 passes (limit); recognized 31 of 205 = 0.1512 [0.1086, 0.2066]; order 0.8500 [0.8160, 0.8786]; noise20 0.8450, noise30 0.7417 (structured 0.9717, 0.8300); 40 chunks hold >1 list, most 12 on one chunk, 97 distinct; 133 committed; no-winner trials last pass 17; bar NOT MET
+shape rho 0.600 commit gamma 0.0300 beta 0.00: 30 passes (limit); recognized 54 of 205 = 0.2634 [0.2079, 0.3277]; order 0.9500 [0.9272, 0.9659]; noise20 0.8350, noise30 0.7117 (structured 0.9717, 0.8300); 59 chunks hold >1 list, most 4 on one chunk, 133 distinct; 136 committed; no-winner trials last pass 0; bar NOT MET
+shape rho 0.750 commit gamma 0.0300 beta 0.00: 30 passes (limit); recognized 60 of 205 = 0.2927 [0.2347, 0.3583]; order 0.9480 [0.9249, 0.9643]; noise20 0.8500, noise30 0.7333 (structured 0.9717, 0.8300); 55 chunks hold >1 list, most 6 on one chunk, 134 distinct; 134 committed; no-winner trials last pass 1; bar NOT MET
+shape rho 0.850 commit gamma 0.0300 beta 0.00: 30 passes (limit); recognized 31 of 205 = 0.1512 [0.1086, 0.2066]; order 0.8500 [0.8160, 0.8786]; noise20 0.8450, noise30 0.7417 (structured 0.9717, 0.8300); 40 chunks hold >1 list, most 12 on one chunk, 97 distinct; 133 committed; no-winner trials last pass 17; bar NOT MET
+shape rho 0.750 commit gamma 0.0300 beta 0.250: 30 passes (limit); recognized 21 of 205 = 0.1024 [0.0680, 0.1515]; order 0.8620 [0.8290, 0.8895]; noise20 0.8267, noise30 0.7217 (structured 0.9717, 0.8300); 44 chunks hold >1 list, most 11 on one chunk, 80 distinct; 92 committed; no-winner trials last pass 5; bar NOT MET
+shape rho 0.850 commit gamma 0.0300 beta 0.250: 30 passes (limit); recognized 23 of 205 = 0.1122 [0.0759, 0.1627]; order 0.8160 [0.7797, 0.8475]; noise20 0.8083, noise30 0.7750 (structured 0.9717, 0.8300); 43 chunks hold >1 list, most 12 on one chunk, 81 distinct; 104 committed; no-winner trials last pass 25; bar NOT MET
+overlap rho 0.750 commit gamma 0.0300 beta 0.00: 30 passes (limit); recognized 61 of 205 = 0.2976 [0.2392, 0.3634]; order 0.9480 [0.9249, 0.9643]; noise20 0.8300, noise30 0.7417 (structured 0.9717, 0.8300); 57 chunks hold >1 list, most 5 on one chunk, 140 distinct; 136 committed; no-winner trials last pass 1; bar NOT MET
+done
+lab-remote: identity work done constantine:25056:1796891587 failed (try 1 of 2): nx did nothing (ppid 25055): no identity is bound to this process: nothing registered; register had failed too, so there may be no row
+exit 0
