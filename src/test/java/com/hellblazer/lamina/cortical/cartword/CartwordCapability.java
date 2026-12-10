@@ -58,7 +58,12 @@ public final class CartwordCapability {
     static Setting named(String n) {
         int d2 = n.indexOf("+D3:"); // "A+D3:0.02" is reading A with D3 at threshold 0.02, "P+D3:0.02" the printed readings
         if (d2 > 0) {
-            return departed(n, n.startsWith("P"), Departures.thresholdedItems(Float.parseFloat(n.substring(d2 + 4))));
+            String[] part = n.substring(d2 + 4).split(":g"); // an optional ":g0.8" scales the item gain (calibration probes)
+            String[] th = part[0].split(":h"); // an optional ":h0.01" sets the half-saturation squared
+            Departures d3 = th.length > 1 ? Departures.thresholdedItems(Float.parseFloat(th[0]), Float.parseFloat(th[1]))
+                                          : Departures.thresholdedItems(Float.parseFloat(th[0]));
+            if (part.length > 1) d3 = new Departures(true, d3.itemHalf2(), d3.buGainScale() * Float.parseFloat(part[1]), d3.itemThreshold());
+            return departed(n, n.startsWith("P"), d3);
         }
         if (n.equals("A+OR7")) { // probe only: eq 17's masking sum over all K, self included (print), against OR-7's K != J
             UpperParams u = UpperParams.published();

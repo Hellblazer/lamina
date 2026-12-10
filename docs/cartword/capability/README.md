@@ -277,3 +277,69 @@ At reading A with D3, cARTWORD meets the declared bar under the paper's own rand
 all 50 pairs, in a circuit that otherwise passes what it passed before. As printed, and with the departure at reading P, it does not. The cause of the
 printed failure is the chunk layer committing on the lead noise leaves, about 50 ms after the noise starts and before the final item has risen
 above noise level; it is the print's competition between two chunks that share item 1, not a kit reading.
+
+## Third pass, 2026-12-10: why D3 fails at reading P (lamina-1eg)
+
+Written before the scoring run it declares. The second pass above stays as it was.
+
+### Diagnosis
+
+Declared W2a DET stream, trials 0-49 (`CartwordCapabilityRestore`, a new diagnostic in the same package). A trial restores when the middle item's percept C^I passes 0.5.
+
+| | A | A + D3 | P | P + D3 |
+|---|---|---|---|---|
+| restored, of 50 | 50 | 50 | 50 | 30 |
+| peak C^I of the middle item, restored | 0.566 | 0.522 | 0.563 | 0.517 |
+| peak C^I of the middle item, not restored | | | | 0.492 (n = 20) |
+| peak X of item 1 | 0.156 | 0.147 | 0.141 | 0.146 |
+| winning chunk crosses gamma_L, ms after the final onset | -0.1 | 65.6 | 32.1 | 54.3 |
+| peak Y of the middle item | 0.620 | 0.727 | 0.650 | 0.734 |
+
+- The item scale is the same at P and at A. P's input is twice A's, and the items saturate: X of item 1 peaks at 0.14 to 0.16 in all four columns. Theta 0.03 is not mis-scaled for P.
+- The top-down drive to the middle item is not weak or late in a way that separates passing from failing trials: Y of the middle item peaks at 0.73 and F of the middle item at 0.96 in restored and failed trials alike.
+- The miss is a margin. The middle item's percept peaks at 0.49 to 0.52 against the threshold 0.5, and D3 takes about 0.045 off the printed 0.56 at both readings. At A the 50 trials sit just above 0.5 (0.522), at P they straddle it. A + D3 passes by 0.02.
+- Why D3 takes it off (trial 0 of the stream, P, P + D3, 20 ms samples). After D3 the chunks stay low and tied while they wait, so the winner's transmitter is barely depleted when it commits (Z^L of the word chunk 0.85 at 160 ms, against 0.39 as printed), and it wins at 0.75 where the printed winner reaches 0.60. The stronger winner primes the final item as well: F of item 3 re-ignites at 260 ms (0.40, then 0.96) in the same window in which the middle item rises, and E of item 3 reaches 0.07 to 0.09 (0.014 as printed). E of the middle item then peaks at 0.086 instead of 0.105 and its percept at 0.497 instead of 0.559. At A the same happens with a thinner loss of margin that still clears 0.5.
+- Theta does not cure it. At P on the calibration stream (salt `cal`, W1/W2a/W3, first looks): theta 0.005, 0.01, 0.015 gives W2a-DET 50/50 and W3-DET 50/50 but W2a-random 32, 34, 36 of 50 and W3-random 1, 8, 13 of 25 (the random-noise failures return); 0.02 gives 40/50 and 11/25; 0.03 and 0.05 break the middle item (W2a-DET 34/50 and 27/50). There is no theta at which both hold.
+
+Cause, then: D3's signal `f` has its half-saturation at 0.2^2, so just above the threshold it is nearly dead, the chunks commit late and at full strength, and the winner re-ignites the final item over the middle one. The remedy is in the signal's shape, not in theta: a smaller half-saturation lets the chunk see the final item at once when it rises above the threshold, so it commits at about the printed strength.
+
+### Change: D3 at P takes a sharper signal (RDR-100, engineered)
+
+`Departures.thresholdedItems(theta, half2)`, new overload; `thresholdedItems(theta)` is the same call with half2 = 0.04, so D3 at A is unchanged.
+At P the departure is theta = 0.04, half2 = 0.005, gain set the same way (an item at 0.2 sends 0.2). Chosen on the calibration stream over theta in {0.02, 0.03, 0.04}
+and half2 in {0.02, 0.01, 0.005, 0.0025} (plus 0.04 and 0.0006 at theta 0.03), W1/W2a/W3, P reading. Rule: of the grid points at which every calibration test passed at its first 50 trials
+(theta 0.04 with half2 0.005 and with 0.0025), the larger half2, which is the milder change from D3. Chosen after the whole grid had been seen.
+On the calibration stream this setting restores 50 of 50 DET trials with the middle item's percept peaking at 0.552, the word chunk
+crossing 57 ms after the final onset at a peak of 0.63 (D3 at P: 0.516, 0.75). The declared stream has not been run at it.
+
+A is untouched: `Departures.thresholdedItems(0.03f)` gives the same record as before, and its trajectory is pinned bit for bit by a test (`CartwordCapabilityTest`).
+
+### Bar
+
+The second pass's bar, at reading P: W1, W2b, W4a, W4c, W2a and W3 under DET noise, and W2a and W3 under random noise, all PASS by the same rule (Wilson 95% lower end at least 0.90,
+rounds of 50 and 25 pairs, up to 400). W2c and W4b are reported only. One run, `P+D3:0.04:h0.005`, the declared stream, all ten tests, `out/verdicts-d3p.tsv`. No second run.
+
+### Results
+
+`out/verdicts-d3p.tsv`, one run, the declared stream, `P+D3:0.04:h0.005`. Proportion k/n, Wilson 95% interval; "P before" is the first pass, "P + D3 (0.03)" the second.
+
+| Test | P before | P + D3 (0.03) | P + D3 (0.04, half2 0.005) |
+|---|---|---|---|
+| W1 word chunk wins | 50/50 PASS | 50/50 PASS | 50/50 [0.93, 1.00] PASS |
+| W2a restoration, noise DET | 50/50 PASS | 30/50 FAIL | 50/50 [0.93, 1.00] PASS |
+| W2a restoration, noise random | 31/50 FAIL | 32/50 FAIL | 50/50 [0.93, 1.00] PASS |
+| W2b silence, no restoration | 50/50 PASS | 50/50 PASS | 50/50 [0.93, 1.00] PASS |
+| W3 backward effect, noise DET | 50/50 pairs PASS | 14/25 FAIL | 50/50 pairs [0.93, 1.00] PASS |
+| W3 backward effect, noise random | 0/25 FAIL | 15/25 FAIL | 50/50 pairs [0.93, 1.00] PASS |
+| W4a bounded | 50/50 PASS | 50/50 PASS | 99/100 [0.95, 1.00] PASS (one trial 1.7e-3 outside the bounds, tolerance 1e-3) |
+| W4c rest | exact PASS | exact PASS | exact PASS |
+| W2c silence, word chunk wins (outside the bar) | 39/50 FAIL | 50/50 PASS | 32/50 [0.50, 0.76] FAIL (latest win at final onset 117 ms, earliest loss 116) |
+| W4b noise alone, no chunk (outside the bar) | 0/50 FAIL | 25/50 FAIL | 0/50 FAIL |
+
+The bar is met at reading P: every test in it passes, restoration and the backward effect under both noises at 50 of 50 (W3 in two rounds of 25 pairs, no pair sharing a
+winner, the restored item first perceived after the final onset in every restored member). Reading A is unchanged. W2c and W4b fail as they did before D3 at P; W2c passed at
+P with the milder signal and fails with the sharper one, a trade this record does not claim to resolve. W4a's one excursion of 1.7e-3 is in the 1500 ms stress trials at amplitude up to 10 times; the pass rule tolerates 1e-3 per trial and
+99 of 100 trials are inside it.
+
+D3 now has one form per reading: A, `thresholdedItems(0.03f)`; P, `thresholdedItems(0.04f, 0.005f)`. Both are options; print is the default. The theta and half-saturation at P were chosen on the
+calibration stream and the signal's shape is the change the diagnosis pointed to; neither is claimed to be the paper's.

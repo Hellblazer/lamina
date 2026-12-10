@@ -38,8 +38,13 @@ public record Departures(boolean itemSignal, float itemHalf2, float buGainScale,
      * so that an item at 0.2 (the item activity scale of Fig 3) sends the printed drive 0.2.
      */
     public static Departures thresholdedItems(float theta) {
+        return thresholdedItems(theta, 0.04f); // engineering: 0.04 = 0.2^2, D1's half-saturation
+    }
+
+    /** D3 with half-saturation squared {@code half2}; the gain is set the same way, for an item at 0.2. */
+    public static Departures thresholdedItems(float theta, float half2) {
         float u = 0.2f - theta; // engineering: 0.2 is the item activity scale of Fig 3, as in D1
-        float f = u * u / (0.04f + u * u); // engineering: 0.04 = 0.2^2, D1's half-saturation
-        return new Departures(true, 0.04f, 0.2f / f, theta); // engineering: RDR-100 departure D3
+        float f = u * u / (half2 + u * u);
+        return new Departures(true, half2, 0.2f / f, theta); // engineering: RDR-100 departure D3
     }
 }

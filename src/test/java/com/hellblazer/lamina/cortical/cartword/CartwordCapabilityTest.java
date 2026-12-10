@@ -129,6 +129,22 @@ class CartwordCapabilityTest {
         assertEquals(0f, gap[1], 0f, "under D3 the chunks stay exactly tied");
     }
 
+    /** D3 at A is unchanged by the half-saturation overload: the chunk activities after 150 ms of Fig 3 match the second pass's bits. */
+    @Test
+    void departureD3AtReadingAIsBitIdenticalToTheSecondPass() {
+        CartwordProtocol p = CartwordProtocol.fig3();
+        CartwordCircuit c = new CartwordCircuit(1, LowerParams.published(), UpperParams.published(), GateParams.published(),
+                                                Departures.thresholdedItems(0.03f));
+        for (long s = 0; s < 150L * p.stepsPerMs(); s++) {
+            p.write(p.ms(s), c.input(), 0, 1);
+            c.step(p.dt());
+        }
+        assertEquals(1048494136, Float.floatToIntBits(c.upperAt(CartwordCircuit.CL, 0)));
+        assertEquals(1060355108, Float.floatToIntBits(c.upperAt(CartwordCircuit.CL + 5, 0)));
+        assertEquals(-1101264665, Float.floatToIntBits(c.upperAt(CartwordCircuit.CL + 6, 0)));
+        assertEquals(Departures.thresholdedItems(0.03f, 0.04f), Departures.thresholdedItems(0.03f));
+    }
+
     /** One round of W1 at the production setting: both words, jittered timing, the word chunk is the largest. */
     @Test
     void w1HoldsForOneRoundAtThePrintedProtocol() {
@@ -158,7 +174,7 @@ class CartwordCapabilityTest {
     /** Every recorded verdict follows from its own counts: the interval is recomputed and the verdict re-derived. */
     @Test
     void recordedVerdictsFollowFromTheirCounts() throws IOException {
-        for (String file : List.of("verdicts.tsv", "verdicts-d3.tsv")) {
+        for (String file : List.of("verdicts.tsv", "verdicts-d3.tsv", "verdicts-d3p.tsv")) {
             Path out = Path.of("docs/cartword/capability/out/" + file);
             assertTrue(Files.exists(out), "the scored verdicts are recorded in " + out);
             List<String> lines = Files.readAllLines(out);
@@ -174,7 +190,7 @@ class CartwordCapabilityTest {
                 assertFalse(n > CartwordCapability.MAX, line);
                 rows++;
             }
-            assertTrue(rows >= (file.equals("verdicts.tsv") ? 18 : 20), "non-vacuity: " + rows + " verdict rows were checked in " + file);
+            assertTrue(rows >= (file.equals("verdicts.tsv") ? 18 : file.equals("verdicts-d3.tsv") ? 20 : 10), "non-vacuity: " + rows + " verdict rows were checked in " + file);
         }
     }
 }
