@@ -1,0 +1,46 @@
+filling-in with the LAMINART boundary, lamina-y7q: mode score12, mu 1000.0 nu 10000.0, setting core5-cg4:wp=0.5254,cg=4,lam=0.9897,tp1=0.7801,gam=0.2582
+Wilson intervals treat patches and displays of one kind as independent; they are narrower than the sampling warrants.
+
+F1/F2: 24 square displays, 96 x 96, LAMINART core5-cg4, input gain 10.0, output gain 5.6
+  per display: seed, rho, side | C at g = 0, 1, 3, 6 for D1 and for LAMINART | weakest crossing link (boundary sum) | settle t, peak Y
+  5000 rho 0.302 side 33 | D1 0.991 0.782 0.698 0.633 | LAM 0.991 0.844 0.750 0.678 | closure D1 1.576 LAM 1.519 | t 713.3 peak Y 1.064
+  5001 rho 2.383 side 33 | D1 0.993 0.787 0.709 0.650 | LAM 0.991 0.845 0.757 0.692 | closure D1 1.875 LAM 1.477 | t 718.4 peak Y 1.066
+  5002 rho 0.522 side 32 | D1 0.938 0.741 0.663 0.602 | LAM 0.991 0.837 0.741 0.670 | closure D1 0.206 LAM 1.605 | t 784.4 peak Y 1.049
+      left wall, boundary columns c0-5..c0+3, middle row:  D1 0.000 0.000 0.000 0.000 0.107 0.000 0.000 0.000 0.000 | LAM 0.000 0.000 0.000 0.463 0.924 0.461 0.000 0.000 0.000
+      top wall, boundary rows r0-5..r0+3, middle column:   D1 0.000 0.000 0.000 0.000 0.105 0.000 0.000 0.000 0.000 | LAM 0.000 0.000 0.000 0.507 1.018 0.510 0.000 0.000 0.000
+  5003 rho 4.596 side 32 | D1 0.993 0.774 0.689 0.624 | LAM 0.991 0.837 0.740 0.669 | closure D1 1.979 LAM 1.422 | t 746.9 peak Y 1.065
+  5004 rho 2.965 side 35 | D1 0.993 0.801 0.721 0.659 | LAM 0.991 0.856 0.768 0.700 | closure D1 1.941 LAM 1.452 | t 727.5 peak Y 1.066
+  5005 rho 0.468 side 35 | D1 0.974 0.789 0.714 0.655 | LAM 0.991 0.857 0.770 0.704 | closure D1 0.493 LAM 1.586 | t 743.1 peak Y 1.055
+  5006 rho 0.583 side 34 | D1 0.787 0.662 0.610 0.569 | LAM 0.991 0.852 0.767 0.704 | closure D1 0.045 LAM 1.609 | t 987.1 peak Y 1.039
+      left wall, boundary columns c0-5..c0+3, middle row:  D1 0.000 0.000 0.000 0.000 0.026 0.000 0.000 0.000 0.000 | LAM 0.000 0.000 0.000 0.466 0.931 0.465 0.000 0.000 0.000
+      top wall, boundary rows r0-5..r0+3, middle column:   D1 0.000 0.000 0.000 0.000 0.025 0.000 0.000 0.000 0.000 | LAM 0.000 0.000 0.000 0.510 1.024 0.513 0.000 0.000 0.000
+  5007 rho 4.118 side 34 | D1 0.993 0.792 0.710 0.646 | LAM 0.991 0.850 0.758 0.688 | closure D1 1.973 LAM 1.428 | t 742.2 peak Y 1.065
+  5008 rho 0.521 side 45 | D1 0.964 0.837 0.781 0.736 | LAM 0.993 0.899 0.834 0.783 | closure D1 0.295 LAM 1.598 | t 763.6 peak Y 1.052
+  5009 rho 4.607 side 45 | D1 0.994 0.859 0.801 0.754 | LAM 0.992 0.898 0.834 0.783 | closure D1 1.971 LAM 1.431 | t 738.4 peak Y 1.065
+  5010 rho 0.270 side 43 | D1 0.993 0.850 0.788 0.738 | LAM 0.992 0.892 0.824 0.769 | closure D1 1.781 LAM 1.492 | t 714.4 peak Y 1.065
+  5011 rho 2.666 side 44 | D1 0.994 0.857 0.801 0.757 | LAM 0.992 0.896 0.833 0.785 | closure D1 1.894 LAM 1.471 | t 719.0 peak Y 1.066
+  5012 rho 1.720 side 47 | D1 0.980 0.855 0.800 0.755 | LAM 0.993 0.904 0.842 0.792 | closure D1 0.530 LAM 1.582 | t 739.0 peak Y 1.056
+  5013 rho 0.242 side 47 | D1 0.994 0.867 0.813 0.770 | LAM 0.992 0.904 0.844 0.796 | closure D1 1.862 LAM 1.482 | t 716.6 peak Y 1.065
+  5014 rho 0.301 side 46 | D1 0.993 0.864 0.809 0.766 | LAM 0.992 0.901 0.841 0.794 | closure D1 1.728 LAM 1.505 | t 712.9 peak Y 1.065
+  5015 rho 2.388 side 46 | D1 0.994 0.863 0.806 0.760 | LAM 0.992 0.901 0.838 0.788 | closure D1 1.827 LAM 1.487 | t 715.1 peak Y 1.065
+  5016 rho 1.541 side 24 | D1 0.907 0.625 0.526 0.454 | LAM 0.989 0.755 0.630 0.545 | closure D1 0.170 LAM 1.606 | t 810.2 peak Y 1.047
+      left wall, boundary columns c0-5..c0+3, middle row:  D1 0.000 0.000 0.000 0.000 0.086 0.000 0.000 0.000 0.000 | LAM 0.000 0.000 0.000 0.456 0.913 0.457 0.000 0.000 0.000
+      top wall, boundary rows r0-5..r0+3, middle column:   D1 0.000 0.000 0.000 0.000 0.086 0.000 0.000 0.000 0.000 | LAM 0.000 0.000 0.000 0.502 1.008 0.506 0.000 0.000 0.000
+  5017 rho 0.270 side 24 | D1 0.989 0.663 0.553 0.476 | LAM 0.988 0.755 0.631 0.546 | closure D1 1.620 LAM 1.512 | t 718.3 peak Y 1.064
+  5018 rho 2.972 side 48 | D1 0.994 0.870 0.817 0.774 | LAM 0.992 0.906 0.847 0.800 | closure D1 1.918 LAM 1.462 | t 722.3 peak Y 1.066
+  5019 rho 0.467 side 48 | D1 0.985 0.863 0.809 0.765 | LAM 0.993 0.907 0.846 0.798 | closure D1 0.696 LAM 1.572 | t 730.4 peak Y 1.058
+  5020 rho 4.601 side 26 | D1 0.992 0.701 0.600 0.528 | LAM 0.989 0.781 0.666 0.588 | closure D1 1.983 LAM 1.415 | t 754.9 peak Y 1.065
+  5021 rho 0.302 side 27 | D1 0.989 0.716 0.622 0.554 | LAM 0.989 0.794 0.685 0.611 | closure D1 1.510 LAM 1.525 | t 715.5 peak Y 1.063
+  5022 rho 2.663 side 25 | D1 0.991 0.686 0.584 0.512 | LAM 0.989 0.770 0.653 0.575 | closure D1 1.937 LAM 1.454 | t 731.1 peak Y 1.065
+  5023 rho 0.522 side 26 | D1 0.918 0.663 0.571 0.503 | LAM 0.989 0.782 0.666 0.586 | closure D1 0.182 LAM 1.606 | t 799.6 peak Y 1.048
+      left wall, boundary columns c0-5..c0+3, middle row:  D1 0.000 0.000 0.000 0.000 0.094 0.000 0.000 0.000 0.000 | LAM 0.000 0.000 0.000 0.456 0.913 0.457 0.000 0.000 0.000
+      top wall, boundary rows r0-5..r0+3, middle column:   D1 0.000 0.000 0.000 0.000 0.093 0.000 0.000 0.000 0.000 | LAM 0.000 0.000 0.000 0.502 1.008 0.506 0.000 0.000 0.000
+  contrast kept C, gap 0: D1 mean 0.9723 [0.9526, 0.9919]; LAMINART mean 0.9910 [0.9904, 0.9916], min 0.9883
+  contrast kept C, gap 1: D1 mean 0.7820 [0.7480, 0.8160]; LAMINART mean 0.8510 [0.8288, 0.8733], min 0.7552
+  contrast kept C, gap 3: D1 mean 0.7082 [0.6676, 0.7489]; LAMINART mean 0.7652 [0.7335, 0.7970], min 0.6303
+  contrast kept C, gap 6: D1 mean 0.6517 [0.6067, 0.6966]; LAMINART mean 0.7017 [0.6645, 0.7390], min 0.5455
+  C falls with the gap on D1 24 of 24, LAMINART 24 of 24; LAMINART settle converged on 24 of 24
+  F1 (C >= 0.95 at g = 0): D1 20/24, Wilson 95% [0.641, 0.933] -> misses
+  F1 (C >= 0.95 at g = 0): LAMINART 24/24, Wilson 95% [0.862, 1.000] -> holds
+  F2 (C <= 0.9 at g = 3): D1 24/24, Wilson 95% [0.862, 1.000] -> holds
+  F2 (C <= 0.9 at g = 3): LAMINART 24/24, Wilson 95% [0.862, 1.000] -> holds

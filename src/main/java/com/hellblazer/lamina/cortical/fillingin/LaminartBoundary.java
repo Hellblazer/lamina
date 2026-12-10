@@ -1,0 +1,119 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+package com.hellblazer.lamina.cortical.fillingin;
+
+import com.hellblazer.lamina.cortical.laminart.LaminartCircuit;
+import com.hellblazer.lamina.cortical.laminart.LaminartLattice;
+
+import java.util.Arrays;
+
+/**
+ * The boundary of the surface stage from LAMINART (departure D1 of docs/fillingin/README.md, lifted): Y of eq 6 is the
+ * layer 2/3 output of V2 summed over orientation, {@code Y_ab = gain * mean over the 2 x 2 cells around the corner of
+ * sum_k [z_V2,k - Gamma]+}.
+ *
+ * <p>Fang and Grossberg (2009), eq 6 p. 56 and the text before eq 4: the gating coefficients are set "by the boundary
+ * signals Y_ijkd" of V2 layer 2/3 bipole cells, summed over orientation k, with the boundary lattice offset by (0.5, 0.5)
+ * from the surface lattice (eq 7). The output rectification [z - Gamma]+ is the circuit's own F of R&G eq 13 with the
+ * circuit's Gamma ({@code Options.gamma}, passed in). The kit lattice and the surface lattice are the same grid, so the
+ * half-offset lattice of {@link BoundaryGate} is reached by averaging F over the four cells around each corner; the
+ * average and the gain are engineered, not printed.
+ *
+ * <p>The circuit is driven to rest on one image at a time: it is zeroed, loaded with {@code image} (no attention), and
+ * stepped at {@code dt} until the largest per-step |dz|/dt over both areas is at most {@code rateTol}, or {@code capT}
+ * (the stop rule of the LAMINART capability runs, {@code LaminartCapabilityKit.drive}, including its five-step minimum). The circuit is built by the
+ * caller (its kernels are data owned by the LAMINART tests) with batch 1 on a lattice of {@code rows x cols} cells.
+ * Not thread safe: one instance per thread.
+ */
+public final class LaminartBoundary {
+
+    private final LaminartCircuit circuit;
+    private final int rows, cols, nk, z1, z2;
+    private final float gamma, gain, dt, rateTol, capT;
+    private final float[] f;
+    private float lastT;
+    private boolean lastConverged;
+
+    /**
+     * @param circuit V1 and V2, batch 1, on {@code lattice}
+     * @param gamma   the output threshold Gamma of F (the circuit's own)
+     * @param gain    the scale from sum_k F to Y (engineered)
+     * @param dt      the time step
+     * @param rateTol the stop rule: largest per-step |dz|/dt
+     * @param capT    the cap on time
+     */
+    public LaminartBoundary(LaminartCircuit circuit, LaminartLattice lattice, float gamma, float gain, float dt,
+                            float rateTol, float capT) {
+        if (circuit.batch() != 1) throw new IllegalArgumentException("batch " + circuit.batch());
+        this.circuit = circuit;
+        this.rows = lattice.rows();
+        this.cols = lattice.cols();
+        this.nk = lattice.cells();
+        this.z1 = circuit.stateOffsets()[3]; // engineering: V1 z is the fourth of stateOffsets (v+, v-, m, z, ...)
+        this.z2 = circuit.v2StateOffsets()[1];
+        this.gamma = gamma;
+        this.gain = gain;
+        this.dt = dt;
+        this.rateTol = rateTol;
+        this.capT = capT;
+        this.f = new float[rows * cols];
+    }
+
+    /** Rest, load {@code image} (rows x cols, row-major, no attention), settle. */
+    public void settle(float[] image) {
+        Arrays.fill(circuit.v1().state(), 0f);
+        Arrays.fill(circuit.v2().state(), 0f);
+        circuit.stimulus(image, 0, 0f, 0f, 0f);
+        float[] prev = new float[2 * nk]; // engineering: both areas' z
+        long cap = Math.round(capT / dt);
+        long steps = 0;
+        lastConverged = false;
+        while (steps < cap) {
+            System.arraycopy(circuit.v1().state(), z1, prev, 0, nk); // state() is read afresh: the module swaps its buffers
+            System.arraycopy(circuit.v2().state(), z2, prev, nk, nk);
+            circuit.step(dt);
+            steps++;
+            float[] s1 = circuit.v1().state(), s2 = circuit.v2().state();
+            double rate = 0;
+            for (int i = 0; i < nk; i++) {
+                rate = Math.max(rate, Math.max(Math.abs(s1[z1 + i] - prev[i]), Math.abs(s2[z2 + i] - prev[nk + i])) / dt);
+            }
+            if (steps >= 5 && rate <= rateTol) { // engineering: the first step only solves the equilibria and moves nothing (LaminartCapabilityKit.drive's rule)
+                lastConverged = true;
+                break;
+            }
+        }
+        lastT = steps * dt;
+    }
+
+    /** {@code y} of {@code (rows - 1) x (cols - 1)} corners, from the circuit's present state. */
+    public void read(float[] y) {
+        int plane = rows * cols;
+        float[] s2 = circuit.v2().state();
+        for (int c = 0; c < plane; c++) {
+            float sum = 0f;
+            for (int k = nk / plane - 1; k >= 0; k--) sum += Math.max(s2[z2 + k * plane + c] - gamma, 0f);
+            f[c] = sum;
+        }
+        int bc = cols - 1;
+        for (int a = 0; a < rows - 1; a++) {
+            for (int b = 0; b < bc; b++) {
+                int i = a * cols + b;
+                y[a * bc + b] = gain * 0.25f * (f[i] + f[i + 1] + f[i + cols] + f[i + cols + 1]); // engineering: the mean of the four cells around a corner
+            }
+        }
+    }
+
+    /** {@link #settle} then {@link #read}. */
+    public void compute(float[] image, float[] y) {
+        settle(image);
+        read(y);
+    }
+
+    /** The F plane, sum over orientation, before the lattice shift (zero-copy; valid after {@link #read}). */
+    public float[] outputPlane() { return f; }
+
+    /** Time at which the last {@link #settle} stopped. */
+    public float lastT() { return lastT; }
+
+    public boolean lastConverged() { return lastConverged; }
+}

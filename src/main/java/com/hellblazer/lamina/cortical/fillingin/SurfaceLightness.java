@@ -46,6 +46,12 @@ public final class SurfaceLightness {
     /** The interim boundary from the front end's retinal signal S. */
     public void computeBoundary(float[] s) { edges.compute(s, boundary); }
 
+    /**
+     * The LAMINART boundary (V2 layer 2/3, departure D1 lifted) from {@code image}, the input of the kit circuit that
+     * {@code source} drives; replaces {@link #computeBoundary}'s interim boundary.
+     */
+    public void computeBoundary(LaminartBoundary source, float[] image) { source.compute(image, boundary); }
+
     /** Fill in {@code pooled} (M) under the current boundary and anchor the result. Returns the solver iterations. */
     public int fill(float[] pooled) {
         gate.gate(boundary);
@@ -59,6 +65,12 @@ public final class SurfaceLightness {
     /** The whole stage on a processed front end: interim boundary from S, fill-in of M, anchoring. */
     public int process(LightnessFrontEnd frontEnd) {
         computeBoundary(frontEnd.retinal());
+        return fill(frontEnd.pooled());
+    }
+
+    /** The whole stage with the LAMINART boundary, driven by {@code laminartInput} (the same size as the front end's image). */
+    public int process(LightnessFrontEnd frontEnd, LaminartBoundary source, float[] laminartInput) {
+        computeBoundary(source, laminartInput);
         return fill(frontEnd.pooled());
     }
 

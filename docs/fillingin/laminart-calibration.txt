@@ -1,0 +1,151 @@
+LaminartBoundaryProbe on held-out squares 9000..9003 (docs/fillingin/README.md, 2026-12-10); input gain g_in as shown, output gain 1; lab-remote chas lab-m
+=== input gain 2
+seed 9000 gin 2.0 rho 0.303 side 24: settle t=1865.5 converged=true 1366s; F peak 0.1495, sum 0.770
+  F across left wall (row 31, cols 17..24): 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000
+  F across top wall (col 33, rows 15..22): 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000
+  F across right wall (row 31, cols 41..48): 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000
+  F across bottom wall (col 33, rows 39..46): 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000
+  weakest crossing link, boundary sum at output gain 1: 0.0000; F outside walls (max beyond 6 px of the square) 0.0000
+seed 9001 gin 2.0 rho 2.373 side 25: settle t=880.9 converged=true 927s; F peak 0.1775, sum 1.334
+  F across left wall (row 43, cols 38..45): 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000
+  F across top wall (col 54, rows 27..34): 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000
+  F across right wall (row 43, cols 63..70): 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000
+  F across bottom wall (col 54, rows 52..59): 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000
+  weakest crossing link, boundary sum at output gain 1: 0.0000; F outside walls (max beyond 6 px of the square) 0.0000
+seed 9002 gin 2.0 rho 0.524 side 48: settle t=2134.8 converged=true 1439s; F peak 0.0456, sum 0.177
+  F across left wall (row 44, cols 21..28): 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000
+  F across top wall (col 49, rows 16..23): 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000
+  F across right wall (row 44, cols 69..76): 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000
+  F across bottom wall (col 49, rows 64..71): 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000
+  weakest crossing link, boundary sum at output gain 1: 0.0000; F outside walls (max beyond 6 px of the square) 0.0000
+seed 9003 gin 2.0 rho 4.577 side 24: settle t=752.7 converged=true 750s; F peak 0.1911, sum 1.478
+  F across left wall (row 59, cols 15..22): 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000
+  F across top wall (col 31, rows 43..50): 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000
+  F across right wall (row 59, cols 39..46): 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000
+  F across bottom wall (col 31, rows 67..74): 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000
+  weakest crossing link, boundary sum at output gain 1: 0.0000; F outside walls (max beyond 6 px of the square) 0.0000
+=== input gain 3
+seed 9000 gin 3.0 rho 0.303 side 24: settle t=2500.0 converged=false 1582s; F peak 0.2243, sum 9.958
+  F across left wall (row 31, cols 17..24): 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000
+  F across top wall (col 33, rows 15..22): 0.0000 0.0000 0.0000 0.0000 0.2122 0.0000 0.0000 0.0000
+  F across right wall (row 31, cols 41..48): 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000
+  F across bottom wall (col 33, rows 39..46): 0.0000 0.0000 0.0000 0.2121 0.0000 0.0000 0.0000 0.0000
+  weakest crossing link, boundary sum at output gain 1: 0.0000; F outside walls (max beyond 6 px of the square) 0.0000
+seed 9001 gin 3.0 rho 2.373 side 25: settle t=1211.4 converged=true 1091s; F peak 0.2849, sum 24.906
+  F across left wall (row 43, cols 38..45): 0.0000 0.0000 0.0000 0.0000 0.1880 0.0000 0.0000 0.0000
+  F across top wall (col 54, rows 27..34): 0.0000 0.0000 0.0000 0.1783 0.1842 0.0000 0.0000 0.0000
+  F across right wall (row 43, cols 63..70): 0.0000 0.0000 0.0000 0.1881 0.0000 0.0000 0.0000 0.0000
+  F across bottom wall (col 54, rows 52..59): 0.0000 0.0000 0.0000 0.1836 0.1789 0.0000 0.0000 0.0000
+  weakest crossing link, boundary sum at output gain 1: 0.1587; F outside walls (max beyond 6 px of the square) 0.0000
+seed 9002 gin 3.0 rho 0.524 side 48: settle t=1264.8 converged=true 1148s; F peak 0.1656, sum 1.189
+  F across left wall (row 44, cols 21..28): 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000
+  F across top wall (col 49, rows 16..23): 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000
+  F across right wall (row 44, cols 69..76): 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000
+  F across bottom wall (col 49, rows 64..71): 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000
+  weakest crossing link, boundary sum at output gain 1: 0.0000; F outside walls (max beyond 6 px of the square) 0.0000
+seed 9003 gin 3.0 rho 4.577 side 24: settle t=981.0 converged=true 973s; F peak 0.2853, sum 29.460
+  F across left wall (row 59, cols 15..22): 0.0000 0.0000 0.0000 0.1616 0.1661 0.0000 0.0000 0.0000
+  F across top wall (col 31, rows 43..50): 0.0000 0.0000 0.0000 0.1785 0.1837 0.0000 0.0000 0.0000
+  F across right wall (row 59, cols 39..46): 0.0000 0.0000 0.0000 0.1667 0.1609 0.0000 0.0000 0.0000
+  F across bottom wall (col 31, rows 67..74): 0.0000 0.0000 0.0000 0.1831 0.1792 0.0000 0.0000 0.0000
+  weakest crossing link, boundary sum at output gain 1: 0.2117; F outside walls (max beyond 6 px of the square) 0.0000
+=== input gain 4
+seed 9000 gin 4.0 rho 0.303 side 24: settle t=1102.1 converged=true 1071s; F peak 0.2839, sum 29.403
+  F across left wall (row 31, cols 17..24): 0.0000 0.0000 0.0000 0.1612 0.1661 0.0000 0.0000 0.0000
+  F across top wall (col 33, rows 15..22): 0.0000 0.0000 0.0000 0.1784 0.1837 0.0000 0.0000 0.0000
+  F across right wall (row 31, cols 41..48): 0.0000 0.0000 0.0000 0.1667 0.1605 0.0000 0.0000 0.0000
+  F across bottom wall (col 33, rows 39..46): 0.0000 0.0000 0.0000 0.1831 0.1791 0.0000 0.0000 0.0000
+  weakest crossing link, boundary sum at output gain 1: 0.2102; F outside walls (max beyond 6 px of the square) 0.0000
+seed 9001 gin 4.0 rho 2.373 side 25: settle t=982.6 converged=true 994s; F peak 0.2890, sum 31.441
+  F across left wall (row 43, cols 38..45): 0.0000 0.0000 0.0000 0.1627 0.1658 0.0000 0.0000 0.0000
+  F across top wall (col 54, rows 27..34): 0.0000 0.0000 0.0000 0.1803 0.1824 0.0000 0.0000 0.0000
+  F across right wall (row 43, cols 63..70): 0.0000 0.0000 0.0000 0.1664 0.1620 0.0000 0.0000 0.0000
+  F across bottom wall (col 54, rows 52..59): 0.0000 0.0000 0.0000 0.1818 0.1810 0.0000 0.0000 0.0000
+  weakest crossing link, boundary sum at output gain 1: 0.2440; F outside walls (max beyond 6 px of the square) 0.0000
+seed 9002 gin 4.0 rho 0.524 side 48: settle t=2500.0 converged=false 1604s; F peak 0.2156, sum 20.261
+  F across left wall (row 44, cols 21..28): 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000
+  F across top wall (col 49, rows 16..23): 0.0000 0.0000 0.0000 0.0000 0.2156 0.0000 0.0000 0.0000
+  F across right wall (row 44, cols 69..76): 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000
+  F across bottom wall (col 49, rows 64..71): 0.0000 0.0000 0.0000 0.2155 0.0000 0.0000 0.0000 0.0000
+  weakest crossing link, boundary sum at output gain 1: 0.0000; F outside walls (max beyond 6 px of the square) 0.0000
+seed 9003 gin 4.0 rho 4.577 side 24: settle t=927.9 converged=true 971s; F peak 0.2919, sum 30.037
+  F across left wall (row 59, cols 15..22): 0.0000 0.0000 0.0000 0.1623 0.1650 0.0000 0.0000 0.0000
+  F across top wall (col 31, rows 43..50): 0.0000 0.0000 0.0000 0.1800 0.1818 0.0000 0.0000 0.0000
+  F across right wall (row 59, cols 39..46): 0.0000 0.0000 0.0000 0.1657 0.1616 0.0000 0.0000 0.0000
+  F across bottom wall (col 31, rows 67..74): 0.0000 0.0000 0.0000 0.1811 0.1806 0.0000 0.0000 0.0000
+  weakest crossing link, boundary sum at output gain 1: 0.2478; F outside walls (max beyond 6 px of the square) 0.0000
+=== input gain 6
+seed 9000 gin 6.0 rho 0.303 side 24: settle t=984.8 converged=true 894s; F peak 0.2933, sum 30.418
+  F across left wall (row 31, cols 17..24): 0.0000 0.0000 0.0000 0.1633 0.1639 0.0000 0.0000 0.0000
+  F across top wall (col 33, rows 15..22): 0.0000 0.0000 0.0000 0.1797 0.1815 0.0000 0.0000 0.0000
+  F across right wall (row 31, cols 41..48): 0.0000 0.0000 0.0000 0.1646 0.1626 0.0000 0.0000 0.0000
+  F across bottom wall (col 33, rows 39..46): 0.0000 0.0000 0.0000 0.1808 0.1805 0.0000 0.0000 0.0000
+  weakest crossing link, boundary sum at output gain 1: 0.2872; F outside walls (max beyond 6 px of the square) 0.0000
+seed 9001 gin 6.0 rho 2.373 side 25: settle t=765.0 converged=true 847s; F peak 0.2956, sum 31.706
+  F across left wall (row 43, cols 38..45): 0.0000 0.0000 0.0000 0.1624 0.1624 0.0000 0.0000 0.0000
+  F across top wall (col 54, rows 27..34): 0.0000 0.0000 0.0000 0.1788 0.1803 0.0000 0.0000 0.0000
+  F across right wall (row 43, cols 63..70): 0.0000 0.0000 0.0000 0.1631 0.1616 0.0000 0.0000 0.0000
+  F across bottom wall (col 54, rows 52..59): 0.0000 0.0000 0.0000 0.1795 0.1796 0.0000 0.0000 0.0000
+  weakest crossing link, boundary sum at output gain 1: 0.2847; F outside walls (max beyond 6 px of the square) 0.0000
+seed 9002 gin 6.0 rho 0.524 side 48: settle t=913.1 converged=true 902s; F peak 0.2860, sum 63.204
+  F across left wall (row 44, cols 21..28): 0.0000 0.0000 0.0000 0.1675 0.1670 0.0000 0.0000 0.0000
+  F across top wall (col 49, rows 16..23): 0.0000 0.0000 0.0000 0.1833 0.1842 0.0000 0.0000 0.0000
+  F across right wall (row 44, cols 69..76): 0.0000 0.0000 0.0000 0.1677 0.1668 0.0000 0.0000 0.0000
+  F across bottom wall (col 49, rows 64..71): 0.0000 0.0000 0.0000 0.1835 0.1841 0.0000 0.0000 0.0000
+  weakest crossing link, boundary sum at output gain 1: 0.2123; F outside walls (max beyond 6 px of the square) 0.0000
+seed 9003 gin 6.0 rho 4.577 side 24: settle t=732.5 converged=true 833s; F peak 0.2969, sum 30.109
+  F across left wall (row 59, cols 15..22): 0.0000 0.0000 0.0000 0.1606 0.1603 0.0000 0.0000 0.0000
+  F across top wall (col 31, rows 43..50): 0.0000 0.0000 0.0000 0.1773 0.1789 0.0000 0.0000 0.0000
+  F across right wall (row 59, cols 39..46): 0.0000 0.0000 0.0000 0.1613 0.1598 0.0000 0.0000 0.0000
+  F across bottom wall (col 31, rows 67..74): 0.0000 0.0000 0.0000 0.1780 0.1781 0.0000 0.0000 0.0000
+  weakest crossing link, boundary sum at output gain 1: 0.2797; F outside walls (max beyond 6 px of the square) 0.0000
+=== input gain 10
+seed 9000 gin 10.0 rho 0.303 side 24: settle t=718.6 converged=true 750s; F peak 0.2977, sum 29.762
+  F across left wall (row 31, cols 17..24): 0.0000 0.0000 0.0000 0.1579 0.1573 0.0000 0.0000 0.0000
+  F across top wall (col 33, rows 15..22): 0.0000 0.0000 0.0000 0.1751 0.1767 0.0000 0.0000 0.0000
+  F across right wall (row 31, cols 41..48): 0.0000 0.0000 0.0000 0.1585 0.1570 0.0000 0.0000 0.0000
+  F across bottom wall (col 33, rows 39..46): 0.0000 0.0000 0.0000 0.1757 0.1762 0.0000 0.0000 0.0000
+  weakest crossing link, boundary sum at output gain 1: 0.2727; F outside walls (max beyond 6 px of the square) 0.0000
+seed 9001 gin 10.0 rho 2.373 side 25: settle t=725.7 converged=true 817s; F peak 0.2982, sum 30.512
+  F across left wall (row 43, cols 38..45): 0.0000 0.0000 0.0000 0.1535 0.1524 0.0000 0.0000 0.0000
+  F across top wall (col 54, rows 27..34): 0.0000 0.0000 0.0000 0.1714 0.1734 0.0000 0.0000 0.0000
+  F across right wall (row 43, cols 63..70): 0.0000 0.0000 0.0000 0.1538 0.1521 0.0000 0.0000 0.0000
+  F across bottom wall (col 54, rows 52..59): 0.0000 0.0000 0.0000 0.1721 0.1728 0.0000 0.0000 0.0000
+  weakest crossing link, boundary sum at output gain 1: 0.2621; F outside walls (max beyond 6 px of the square) 0.0000
+seed 9002 gin 10.0 rho 0.524 side 48: settle t=760.6 converged=true 836s; F peak 0.2956, sum 63.693
+  F across left wall (row 44, cols 21..28): 0.0000 0.0000 0.0000 0.1660 0.1650 0.0000 0.0000 0.0000
+  F across top wall (col 49, rows 16..23): 0.0000 0.0000 0.0000 0.1817 0.1824 0.0000 0.0000 0.0000
+  F across right wall (row 44, cols 69..76): 0.0000 0.0000 0.0000 0.1658 0.1651 0.0000 0.0000 0.0000
+  F across bottom wall (col 49, rows 64..71): 0.0000 0.0000 0.0000 0.1816 0.1826 0.0000 0.0000 0.0000
+  weakest crossing link, boundary sum at output gain 1: 0.2850; F outside walls (max beyond 6 px of the square) 0.0000
+seed 9003 gin 10.0 rho 4.577 side 24: settle t=758.1 converged=true 705s; F peak 0.2982, sum 28.586
+  F across left wall (row 59, cols 15..22): 0.0000 0.0000 0.0000 0.1480 0.1474 0.0000 0.0000 0.0000
+  F across top wall (col 31, rows 43..50): 0.0000 0.0000 0.0000 0.1673 0.1704 0.0000 0.0000 0.0000
+  F across right wall (row 59, cols 39..46): 0.0000 0.0000 0.0000 0.1493 0.1464 0.0000 0.0000 0.0000
+  F across bottom wall (col 31, rows 67..74): 0.0000 0.0000 0.0000 0.1688 0.1688 0.0000 0.0000 0.0000
+  weakest crossing link, boundary sum at output gain 1: 0.2522; F outside walls (max beyond 6 px of the square) 0.0000
+=== input gain 16
+seed 9000 gin 16.0 rho 0.303 side 24: settle t=843.3 converged=true 851s; F peak 0.2980, sum 28.063
+  F across left wall (row 31, cols 17..24): 0.0000 0.0000 0.0000 0.1428 0.1426 0.0000 0.0000 0.0000
+  F across top wall (col 33, rows 15..22): 0.0000 0.0000 0.0000 0.1635 0.1678 0.0000 0.0000 0.0000
+  F across right wall (row 31, cols 41..48): 0.0000 0.0000 0.0000 0.1449 0.1410 0.0000 0.0000 0.0000
+  F across bottom wall (col 33, rows 39..46): 0.0000 0.0000 0.0000 0.1660 0.1656 0.0000 0.0000 0.0000
+  weakest crossing link, boundary sum at output gain 1: 0.2439; F outside walls (max beyond 6 px of the square) 0.0000
+seed 9001 gin 16.0 rho 2.373 side 25: settle t=1728.1 converged=true 1212s; F peak 0.3002, sum 26.557
+  F across left wall (row 43, cols 38..45): 0.0000 0.0000 0.0000 0.1347 0.1351 0.0000 0.0000 0.0000
+  F across top wall (col 54, rows 27..34): 0.0000 0.0000 0.0000 0.1579 0.1655 0.0000 0.0000 0.0000
+  F across right wall (row 43, cols 63..70): 0.0000 0.0000 0.0000 0.1607 0.0000 0.0000 0.0000 0.0000
+  F across bottom wall (col 54, rows 52..59): 0.0000 0.0000 0.0000 0.1629 0.1608 0.0000 0.0000 0.0000
+  weakest crossing link, boundary sum at output gain 1: 0.1422; F outside walls (max beyond 6 px of the square) 0.0000
+seed 9002 gin 16.0 rho 0.524 side 48: settle t=716.2 converged=true 849s; F peak 0.2982, sum 61.375
+  F across left wall (row 44, cols 21..28): 0.0000 0.0000 0.0000 0.1586 0.1569 0.0000 0.0000 0.0000
+  F across top wall (col 49, rows 16..23): 0.0000 0.0000 0.0000 0.1754 0.1765 0.0000 0.0000 0.0000
+  F across right wall (row 44, cols 69..76): 0.0000 0.0000 0.0000 0.1582 0.1572 0.0000 0.0000 0.0000
+  F across bottom wall (col 49, rows 64..71): 0.0000 0.0000 0.0000 0.1752 0.1769 0.0000 0.0000 0.0000
+  weakest crossing link, boundary sum at output gain 1: 0.2649; F outside walls (max beyond 6 px of the square) 0.0000
+seed 9003 gin 16.0 rho 4.577 side 24: settle t=1822.1 converged=true 1241s; F peak 0.3005, sum 23.583
+  F across left wall (row 59, cols 15..22): 0.0000 0.0000 0.0000 0.0000 0.1575 0.0000 0.0000 0.0000
+  F across top wall (col 31, rows 43..50): 0.0000 0.0000 0.0000 0.1598 0.1678 0.0000 0.0000 0.0000
+  F across right wall (row 59, cols 39..46): 0.0000 0.0000 0.0000 0.1584 0.0000 0.0000 0.0000 0.0000
+  F across bottom wall (col 31, rows 67..74): 0.0000 0.0000 0.0000 0.1661 0.1620 0.0000 0.0000 0.0000
+  weakest crossing link, boundary sum at output gain 1: 0.1420; F outside walls (max beyond 6 px of the square) 0.0000

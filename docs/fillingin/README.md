@@ -3,7 +3,9 @@
 Port 2 of `docs/research/art-vision-audit.md`. Package `com.hellblazer.lamina.cortical.fillingin`, on the lightness front end
 of lamina-8cv (`docs/lightness/README.md`). Verdict first: the stage is built from the printed equations and its solver tests
 pass; F2 (leak through a gap) holds, F1 (stays inside a closed boundary) does not meet its bar, and F3 (lightness against
-port 1) is below. The boundary is the interim one, not LAMINART (departure D1).
+port 1) is below. The boundary is the interim one, not LAMINART (departure D1). With the boundary from LAMINART at `core5-cg4`
+(last section, 2026-12-10), F1 holds (24 of 24), F2 holds, F3b holds and F3a misses by three patches (105 of 138, Wilson lower bound
+0.683); D1 stays selectable and is the default.
 
 ## Sources
 
@@ -86,7 +88,7 @@ F3 compares against port 1, not against the paper's data.
 
 ## Departures from print
 
-D1 (boundary input, E). The printed boundary is the V2 layer 2/3 output of LAMINART (eq 6's Y), summed over orientation. It
+D1 (boundary input, E; lifted on 2026-12-10 as an option, see the last section: `LaminartBoundary` supplies the printed source, and the interim input below remains the default). The printed boundary is the V2 layer 2/3 output of LAMINART (eq 6's Y), summed over orientation. It
 is not used. The kit's `LaminartCircuit` is built and validated on sparse bar displays of 12 x 52 to 20 x 48 cells with two
 orientations, and its capability setting meets C1, C2a and C3 but not C2b and C4 (`docs/laminart/capability/README.md`);
 nothing in it has been run on a natural 200 x 200 display, and the kit's lattice and the surface lattice are the same grid, so
@@ -135,3 +137,142 @@ zero allocation), `LightnessBoundaryTest` (3: hand values of 1 - A7, the corner 
 maximum at white; zero allocation) - 15 in all. `FillingInCapabilityTest` (1, tag `slow`, excluded from the default run) is the
 scored gate: it asserts F2, F3a, F3b and the ablation, and leaves F1 unasserted. `CorticalStructureTest` passes with the new
 package (5 of 5).
+
+## 2026-12-10: the boundary from LAMINART (core5-cg4)
+
+Declared before any LAMINART display of the scored set was run. The numbers of the two scale choices come from held-out
+displays (seeds 9000 to 9003, not in 5000 to 5023), told below.
+
+### The printed boundary
+
+Fang and Grossberg (2009), T3 `knowledge__art-papers`: the gating coefficients of eq 6 are set "by the boundary signals Y_ijkd"
+(chunk 026bc0a7, eq 6 and the text under eq 5), summed over orientation k in eq 6, and eq 7 puts the boundary lattice half a
+cell off the surface lattice (chunk 397b53d2). Where the signals come from is in two places. Chunk 5313b86b: completed V2
+boundaries "form compartments in V2 thin stripes within which filling-in ... occurs", and closed boundaries "can contain the
+filling-in process". The 2012 spiking version of the same stage (chunk 32e3bac5) says the gating cells "respond to the boundary
+signals from V2 layer 2/3". The cells are the layer 2/3 bipole cells of eq 34 (chunk 80855c7f). So Y is the output of V2 layer
+2/3, summed over orientation, which is the signal the kit's `LaminartCircuit` has as F(z) of area 2, F = [z - Gamma]+ (R&G eq 13).
+The paper's Matlab code reads the half-pixel boundary indexes as integers by subtracting (0.5, 0.5) (chunk 397b53d2); nothing
+printed says how its boundary signal is scaled against mu = 1000 and nu = 10000, so the scale is engineered here (D5 stays open).
+
+### The wiring
+
+`LaminartBoundary` (package `fillingin`, additive) drives a `LaminartCircuit` (V1 and V2, batch 1, two orientations, built by the
+caller from `Options` of `core5-cg4`: wp 0.5254, cg 4, lam 0.9897, tp1 0.7801, gam 0.2582, the rest at print) to rest on one image
+and reads Y. `SurfaceLightness.computeBoundary(LaminartBoundary, image)` and `process(frontEnd, source, input)` put it in the
+`boundary()` array; the existing `computeBoundary(float[])` (D1) and `process(frontEnd)` are unchanged and remain the default.
+Engineered steps, each one of them:
+
+| Step | Choice |
+|---|---|
+| L1 input | The front end's S (`retinal()`) times an input gain g_in. S is the signal D1 read, so only the boundary operator differs between the two arms. LAMINART has no luminance adaptation of its own: the scenes it was validated on are lines of strength 0.08 to 0.30 on a blank field. S for the squares has an edge step of 0.054 to 0.127 whatever the luminance, so one global gain suffices. |
+| L2 grid | The kit lattice is the surface grid itself (96 x 96 for F1 and F2, 200 x 200 for F3), two orientations (0 and 90 degrees, the lattice of the capability runs). No resampling of the input. |
+| L3 output | F = [z_V2 - Gamma]+ with the circuit's own Gamma (0.2582), summed over the two orientations. |
+| L4 half lattice | Y at corner (a, b) is the mean of F over the four cells around it, which puts the kit's lattice on eq 7's half-offset lattice. |
+| L5 output gain | Y = g_out times that mean. The scale of the paper's Y against nu = 10000 is not printed. |
+| L6 settle | The circuit is zeroed and stepped at dt 0.1 until the largest per-step |dz|/dt over both areas is at most 1e-5 (at least five steps), or t = 2500: the stop rule of `LaminartCapabilityKit.drive`. A display that hits the cap is reported as not converged. |
+| L7 gap | F2 opens the g links over the width of the wall (boundary columns c0-4 to c0+2 on the rows of the gap) in place of the single column of the first run, because the LAMINART wall is two cells thick (three boundary columns). For D1 the two operators give the same boundary; the report's D1 arm must reproduce `capability-run.txt` (C 0.972 at g = 0, 20 of 24). |
+
+The two gains were set on four held-out squares (seeds 9000 to 9003, `LaminartBoundaryProbe`; ratios 0.30, 2.37, 0.52, 4.58, sides
+24, 25, 48, 24), never on a scored seed. The V2 output across the wall:
+
+| g_in | what the four squares do |
+|---|---|
+| 2 | no wall on any (F peak 0.05 to 0.19, nothing along a side) |
+| 3 | a wall on 2 of 4 (the weak squares, ratios 0.30 and 0.52, form none; one did not settle by t = 2500) |
+| 4 | a wall on 3 of 4 (ratio 0.52, side 48: corners only, not settled by t = 2500) |
+| 6 | a closed two-cell wall on all four; F 0.16 to 0.18 per cell, nothing within the square or beyond 6 cells |
+| 10 | the same on all four, F 0.15 to 0.18 |
+| 16 | walls break on two of the four (a cell of the right wall at zero, weakest link 0.14); settle times of 1700 |
+
+So the wall of a closed square needs an input above 4 to 6 and is bistable at the weak end (a LAMINART property, the
+nucleation of a bipole group). g_in is 10: both 6 and 10 close all four, and 10 is the one farther from the weak-edge cliff, which is
+the failure F1 is about. Across g_in = 6 to 16 the wall's F barely moves, because the LGN of the kit saturates. For g_out the
+weakest crossing link of a held-out square had boundary sum 0.272, 0.262, 0.285 and 0.252 at g_out = 1 (g_in = 10), median 0.267. D1's well-closed
+squares had 1.5 to 2.0 (README, "Where F1 misses"); g_out is 1.5 / 0.267 = 5.6, so that a typical wall's weakest link sits where D1's
+closed walls sat. Raw output: `docs/fillingin/laminart-calibration.txt`.
+
+Run time is the cost of this stage: the circuit settles in t of 700 to 2100 at dt 0.1 (7000 to 21000 steps), 700 to 1600 s on
+a shared 8-core host with 12 displays in flight at 96 x 96, and 4.3 times the cells at 200 x 200 (1.4 GB per circuit).
+
+### The bar
+
+Unchanged. Same stimuli (squares of seeds 5000 to 5023, the 17 anchoring displays with 12 articulation seeds), same thresholds, same
+rules, in the same run as the D1 arm so the two are paired:
+
+| Test | Bar |
+|---|---|
+| F1 | a display passes iff C >= 0.95 at g = 0; holds iff the 95% Wilson lower bound of the pass proportion is at least 0.70 |
+| F2 | a display passes iff C(g = 3) <= 0.90; holds iff the Wilson lower bound is at least 0.70. Reported: C at g = 0, 1, 3, 6 |
+| F3a | a patch passes iff the filled-in lightness is within 0.10 of white of port 1's; holds iff the Wilson lower bound over patches is at least 0.70 |
+| F3b | a display passes iff every pair port 1 separates by more than 0.05 keeps its order; holds iff the Wilson lower bound over displays is at least 0.70 |
+
+The ablation (nu = 0) does not read the boundary and is not rerun. One scored run, no second pass. A display that does not settle
+by t = 2500 is scored on the state it reached and listed. Reproduce with `lab-remote -c lab-l --wait 120 -- bash docs/fillingin/run-lam.sh score12 10 5.6
+16 docs/fillingin/laminart-run-score12.txt` (and `score3` with `HEAP=40g` and 17 threads); the calibration is `docs/fillingin/run-probe.sh`.
+
+### Results, one scored run (2026-12-10)
+
+`laminart-run-score12.txt` (F1, F2) and `laminart-run-score3.txt` (F3), both from `FillingInLaminartCapability` with g_in 10 and g_out 5.6,
+one run of each, on chas (`lab-l`). The D1 arm of the same run reproduces the first run line for line (C 0.972, 0.782, 0.708, 0.652; F1
+20 of 24; F3a 122 of 138; F3b 16 of 17), so the paired comparison is on identical stimuli and the new gap operator changes nothing for D1.
+The diagnosis before the run is `laminart-diagnosis.txt`.
+
+| Test | D1 | LAMINART core5-cg4 | Verdict with LAMINART |
+|---|---|---|---|
+| F1 closed boundary, C >= 0.95 at g = 0 | 20/24, Wilson [0.641, 0.933]; C mean 0.972 [0.953, 0.992] | 24/24, Wilson [0.862, 1.000]; C mean 0.991 [0.990, 0.992], least 0.988 | holds (D1 missed) |
+| F2 leak through a gap, C(g = 3) <= 0.90 | 24/24, [0.862, 1.000]; C mean 0.708 [0.668, 0.749] | 24/24, [0.862, 1.000]; C mean 0.765 [0.734, 0.797], largest 0.847 | holds |
+| F2 report, C at g = 0, 1, 3, 6 | 0.972, 0.782, 0.708, 0.652, falls on 24/24 | 0.991, 0.851, 0.765, 0.702, falls on 24/24 | |
+| F3a patch within 0.10 of white of port 1 | 122/138, [0.820, 0.927]; mean difference 0.053 [0.047, 0.059] | 105/138, [0.683, 0.824]; mean difference 0.077 [0.069, 0.085], largest 0.381 | misses (108 of 138 would have held) |
+| F3b order of pairs | 16/17, [0.730, 0.990] | 16/17, [0.730, 0.990] | holds |
+
+F1. All four displays that D1 missed (seeds 5002, 5006, 5016, 5023; D1 C 0.938, 0.787, 0.907, 0.918) now keep C of 0.989 to 0.991. The
+cause is the strength of the wall at the weak link. D1's weakest crossing link had boundary sum 0.045 to 0.206 on those four (its
+edge signal is 0.025 to 0.107 at the corner, against 1.5 to 2.0 on the displays it closes), because a low-contrast edge sits at the foot
+of A7's sigmoid. LAMINART's wall is two cells thick, three boundary columns, with Y of 0.91 to 1.02 on the middle column and 0.46 to 0.51 on each side (peak 1.04 to
+1.07 over the 24 displays), and the weakest link is 1.4 to 1.6 on every one of the 24 squares, contrast-ratio independent (0.24 to 4.6), because the
+LGN of the kit saturates and the bipole group either forms and holds or does not form (the g_in = 2 to 4 rows of the calibration). The
+four squares D1 missed have the lowest S steps of the 24 (0.054 to 0.061), and the held-out calibration shows the failure mode that would
+return them: below g_in of 6 a weak square forms no wall. That is a cliff in the input gain, and g_in was set on held-out squares, so the F1 result holds
+at the gain declared and says nothing about 4, where one of four held-out squares failed.
+
+F2. Both arms open the same links by the same operator and both leak, LAMINART less (C 0.765 against 0.708 at g = 3): its wall is two
+cells thick, so a gap of three links leaves more of the wall's flanks in place.
+
+F3a. 33 of 138 patches are over 0.10 from port 1 against 16 for D1; every one of the 33 is lighter than port 1's (an overshoot),
+and 31 are on the 13 displays that did not settle (see below). The 4 displays that settled (Fig 7 and the three simultaneous-contrast
+displays, 8 patches) give the same F3a count as D1 (6 of 8 in both; the two misses are the lightest patch of each simultaneous display, the cusp
+account of F3a above). Two displays carry 17 of the 33: display 7 (9 patches over; the patch that port 1 reads at 0.169
+comes out at 0.549, against 0.157 for D1, and that is the one order failure of LAMINART in F3b) and display 1 (8 over: eight of its ten
+patches are 0.10 to 0.20 above port 1). Display 11 (6) and display 4 (4) follow; D1 fails the order of display 4. The overshoots are spread
+over mid and light patches, and one dark patch is pulled up by 0.38. The run keeps only patch lightnesses, not the boundary of those
+displays, so it does not say whether this is walls still open at the cap or the anchoring reacting to a lowered maximum; neither was tested.
+
+Settling. Every one of the 24 squares settled (t 713 to 987 at dt 0.1, 7000 to 10000 steps). On the 200 x 200 displays 13 of 17 hit the cap
+of t = 2500: all 12 articulation displays and the staircase; Fig 7 settled at 736 and the three simultaneous-contrast displays at 896
+to 1000. The declared rule scored those 13 on the state they had. This run does not say whether a longer run would close the walls
+that are open at t = 2500 or whether those are a slow drift, and F3a was not rerun with a larger cap, because the cap is part of the
+declaration and one run was the plan. 
+
+Cost. A LAMINART settle is 7000 to 25000 steps of a circuit that is 0.14 s per step at 200 x 200 on the 16 cores
+of the laptop (measured on a loaded machine; a 96 x 96 settle of 10500 steps took 307 s). The F1 and F2 run (24 settles at 96 x 96, 16 threads) took
+about 20 minutes on `lab-l` after a 14-minute queue; the F3 run
+(17 settles at 200 x 200, 17 threads, 42 GB resident with `-Xmx40g`) took 2 hours 18 minutes. The D1 stage is a single conjugate-gradient solve, under a second.
+
+### Departures from print, added 2026-12-10
+
+D9 (boundary scale, E). Input gain 10, output gain 5.6, the 2 x 2 mean, the rectification at the circuit's Gamma, the settle rule and the
+wall-width gap (L1 to L7 above). None is printed. The two gains were set on held-out displays from rules fixed before the scored run;
+a different g_in near 6 to 10 is expected to change little, and 4 or 16 is known to change a lot.
+
+D10 (setting). `core5-cg4` is the LAMINART setting that meets C1, C2a, C3 and C4; it does not meet C2b (`docs/laminart/capability/README.md`),
+and its V2 output along a long strong line is not uniform: in a scratch probe (not kept in a file) a 24-cell horizontal line of strength 0.3 on
+the 12 x 52 lattice gave V2 output 0.39 near its ends and 0.05 to 0.15 in the middle, where a line of 0.12 is flat at 0.43. The squares did not
+show it: the weakest crossing link, a minimum over every link of the wall, is 1.4 to 1.6 on all 24.
+
+### Tests (2026-12-10)
+
+`LaminartBoundaryTest` (2: the read by hand, a line settling to a boundary on it and none far from it) joins the 15 solver tests of the first
+run. `FillingInLaminartCapability` is a harness with a `main`, not a JUnit test; `LaminartBoundaryProbe` is the held-out calibration.
+`LaminartKitSetting` (test source of package `laminart`) is the public door to the capability kit circuit. The default `SurfaceLightness`
+path is untouched: the fillingin tests, the lightness tests and `CorticalStructureTest` pass (counts in the lamina-y7q hand-back).
