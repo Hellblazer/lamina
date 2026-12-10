@@ -1,0 +1,9 @@
+lab-remote: auto: qwent (chas 6/60 threads 10G free; hellmini 4/12 threads 0G free (ledger: 2 counted, 1 in status); qwent 12/20 threads 20G free)
+lab-remote: 2487 files, 0 of them untracked
+lab-remote: qwent lab-m in lab-remote/dyad-c2b3-tests-d0a53910: ./mvnw -B '-Dtest=com.hellblazer.lamina.cortical.laminart.*Test,CorticalStructureTest' test
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.128 s -- in com.hellblazer.lamina.cortical.CorticalStructureTest
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.978 s -- in com.hellblazer.lamina.cortical.laminart.LaminartCapabilityTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 10.01 s -- in com.hellblazer.lamina.cortical.laminart.LaminartCircuitOptionsTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.027 s -- in com.hellblazer.lamina.cortical.laminart.LaminartC2bRedrawTest
+[INFO] Tests run: 828, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS

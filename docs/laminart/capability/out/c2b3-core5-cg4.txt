@@ -1,0 +1,34 @@
+C2b redraw diagnostic, original 20x48: isolated element (strength 0.2, centre (10, 24)), luminance-weighted mean z over its pixels
+angle  pixels  V1 p0   V1 p1   V1 max  V2 p0   V2 p1   V2 max
+   0      8    0.1664  0.3927  0.3927  0.1198  0.3898  0.3898
+  15     14    0.1300  0.3159  0.3498  0.0602  0.2639  0.2994
+  30     16    0.1977  0.1966  0.2778  0.1372  0.1302  0.2294
+  45     18    0.2334  0.2399  0.2646  0.1426  0.1515  0.1986
+  60     16    0.1905  0.2055  0.2776  0.1224  0.1478  0.2304
+  75     14    0.3100  0.1333  0.3476  0.2545  0.0723  0.3027
+  90      8    0.3847  0.1700  0.3847  0.3786  0.1264  0.3786
+(isolated, 27 s)
+C2b redraw, original 20x48 (equal-energy elements, contour gain = collinear minus staggered), kit, setting core5-cg4 [Params[tPlusV2Scale=0.625, v21=1.0, v12Y=5.0, lambda=0.9897, kernelSeed=0] Options[hV2Scale=1.0, reflect=false, symmetrisedW=false, tPlusV1Scale=0.7801, hV1Scale=1.0] Extras[wPlusScale=0.5254 gammaF=0.2582 cGain=4.0] attScale=1.0], seed 2001
+SAMPLE c2b3 0 gainV2 0.0168 -0.0143 -0.0036 deltaV2 0.1203 -0.0519 -0.0565 gainV1 -0.0058 -0.0068 -0.0022
+SAMPLE c2b3 1 gainV2 0.0201 0.0018 0.0084 deltaV2 0.1324 -0.0496 -0.0489 gainV1 -0.0004 -0.0035 0.0017
+SAMPLE c2b3 2 gainV2 0.0303 0.0077 0.0218 deltaV2 0.1134 -0.0223 -0.0093 gainV1 0.0057 0.0027 0.0070
+SAMPLE c2b3 3 gainV2 0.0275 -0.0165 -0.0137 deltaV2 0.2348 -0.1096 -0.1108 gainV1 0.0071 -0.0040 -0.0070
+SAMPLE c2b3 4 gainV2 0.0135 0.0004 0.0150 deltaV2 0.1648 -0.0302 -0.0434 gainV1 -0.0013 0.0000 0.0036
+SAMPLE c2b3 5 gainV2 0.0130 -0.0115 0.0100 deltaV2 0.1029 -0.0497 -0.0418 gainV1 -0.0094 -0.0075 0.0015
+SAMPLE c2b3 6 gainV2 0.0011 -0.0286 -0.0075 deltaV2 0.1012 -0.0515 -0.0503 gainV1 -0.0084 -0.0131 -0.0083
+SAMPLE c2b3 7 gainV2 0.0118 -0.0220 -0.0052 deltaV2 0.0850 -0.0567 -0.0492 gainV1 -0.0119 -0.0123 -0.0031
+SAMPLE c2b3 8 gainV2 0.0241 0.0117 0.0035 deltaV2 0.2196 -0.0525 -0.0699 gainV1 0.0062 0.0041 0.0038
+SAMPLE c2b3 9 gainV2 0.0233 -0.0004 0.0011 deltaV2 0.2481 -0.0235 -0.0381 gainV1 0.0054 -0.0036 -0.0042
+SAMPLE c2b3 10 gainV2 0.0113 -0.0034 0.0203 deltaV2 0.1361 -0.0351 -0.0245 gainV1 -0.0104 -0.0041 0.0065
+SAMPLE c2b3 11 gainV2 0.0273 -0.0054 0.0220 deltaV2 0.1038 -0.0446 -0.0200 gainV1 0.0079 -0.0021 0.0055
+  beta  0  contour gain V2 0.0183 [0.0129, 0.0238] n=12
+  beta 30  contour gain V2 -0.0067 [-0.0144, 0.0010] n=12
+  beta 60  contour gain V2 0.0060 [-0.0017, 0.0137] n=12
+  gain(0) 0.0183 [0.0129, 0.0238] n=12; gain(0)-gain(30) 0.0251 [0.0190, 0.0312] n=12; gain(30)-gain(60) -0.0127 [-0.0194, -0.0061] n=12
+C2b redraw (original 20x48) NOT MET
+  diagnostic, old Delta on the new rendering, beta  0: 0.1469 [0.1108, 0.1829] n=12
+  diagnostic, old Delta on the new rendering, beta 30: -0.0481 [-0.0625, -0.0337] n=12
+  diagnostic, old Delta on the new rendering, beta 60: -0.0469 [-0.0634, -0.0303] n=12
+  diagnostic, old Delta intervals: Delta(0) 0.1469 [0.1108, 0.1829] n=12; paired 0-30 0.1950 [0.1533, 0.2367] n=12; paired 30-60 -0.0012 [-0.0091, 0.0067] n=12 (would be not met)
+  diagnostic, V1 contour gain: gain(0) -0.0013 [-0.0061, 0.0036] n=12; gain(0)-gain(30) 0.0029 [-0.0004, 0.0062] n=12; gain(30)-gain(60) -0.0046 [-0.0072, -0.0019] n=12
+(kit c2b3, core5-cg4, seed=2001, 598 s)

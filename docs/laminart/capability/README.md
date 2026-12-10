@@ -13,6 +13,11 @@ pairing straddles it. The capability bar (all four on one setting) is not met on
 Result of the C2b redraw (below, 2026-12-10): the redrawn C2b is not met on `core5-cg4`. The contour gain, collinear minus staggered, is
 indistinguishable from zero at 0 degrees (-0.0015 [-0.0036, 0.0006], n = 36), so the run does not reach the 30-versus-60 question.
 
+Result of the C2b redraw at original scale (below, 2026-12-10): the C2b measure the redraw defines at 20 x 48 is not met on `core5-cg4`, and it is
+the C2b measure of record. gain(0) is above zero (0.0183 [0.0129, 0.0238], n = 12), so the circuit does integrate a collinear path when the path is in
+the bipole's reach. gain(0) - gain(30) is above zero (0.0251 [0.0190, 0.0312]). gain(30) - gain(60) is below zero (-0.0127 [-0.0194, -0.0061]): 60 degrees
+gains more than 30. The run stopped at n = 12 on the declared early-stop rule.
+
 ## Tests
 
 The measures are in `LaminartCapability` (FP64 copy) and `LaminartCapabilityKit` (kit); the kit runs the same scenes, the same
@@ -226,7 +231,7 @@ pairing: the declared Delta cannot tell a 60-degree path from a 30-degree one on
 can has an interval that includes zero at n = 24. No lever was searched for C2b; its response to the gain (30-60 interval centre
 -0.017 at 17.7, -0.002 at 4) is the only dependence seen, at two gains.
 
-## C2b redraw: replaces the old C2b measure (declared 2026-12-10, before any run)
+## C2b redraw: replaces the old C2b measure (declared 2026-12-10, before any run; replaced in turn by the original-scale redraw below as the C2b measure, result kept)
 
 The owner approved a redraw of the C2b stimulus and measure after the diagnosis above. This section replaces the old C2b measure
 (the 20 x 48 path among 18 random-angle distractors, scored by Delta). The old measure stays selectable as `c2b` and its record
@@ -324,6 +329,112 @@ Diagnostics, no verdict:
 C1, C2a, C3 and C4 are unaffected (they do not use the C2b stimulus) and were not rerun. The capability bar is still not met, on C2b alone; the C2b the redraw defines has no usable
 reading at this geometry.
 
+## C2b redraw at original scale (declared 2026-12-10, before any run)
+
+The owner approved one rerun of the C2b redraw at the original 20 x 48 scale, after the 40 x 96 result above (gain(0) -0.0015
+[-0.0036, 0.0006], n = 36). This section replaces the 40 x 96 declaration as the C2b measure. That declaration and its result stay as
+recorded; its measure stays selectable as `c2b2`, the old C2b as `c2b`. The new measure is `c2b3` in the kit. Everything below is fixed
+before the first circuit run on it; one run, and no variant after it.
+
+Why: on the doubled picture the end-to-end gap between collinear bars was 8 cells and the W+ kernel (13 x 13) reaches 6, so the path was
+outside the bipole's reach. At the original scale the end-to-end gap is 4 (spacing 8, bar length 4), inside the reach of 6. The earlier
+footprint-controlled diagnostic at this scale (spacing 8, gap 4, jagged rasters, seed 1, 24 stimuli) read +0.0183 [0.0160, 0.0206] at 0
+degrees on `core5-cg4`.
+
+Stimulus (`LaminartC2bRedraw.ORIGINAL`, test side). The numbers are the old C2b's, read from `LaminartCapability` (PATH_ROWS 20, PATH_COLS 48,
+PATH_N 5, PATH_SPACING 8, DIST_N 18, ELEM_HALF_LEN 2, ELEM_HALF_THICK 1, minimum distance 5.0) and converted from the old index
+coordinates (pixel r at r) to the redraw's continuous coordinates (pixel r covers [r, r+1)) by adding 0.5:
+
+- Canvas 20 x 48. Bars 4 x 2 (half length 2, half thickness 1, area 8), a path of 5 at spacing 8, so the end-to-end gap is 4. Coordinates
+  are continuous; path centres lie on pixel edges.
+- Path first row 6 to 14 and first column 6 to 11, both in steps of 1. The old measure drew rows 5.5 to 14.5 (index), which is 6 to 15 here;
+  a bar at row 15 in the staggered arm (row 18) would leave the canvas (18 + 2.24 > 20), so the range stops at 14 (9 values, as the 40 x 96
+  declaration had). Columns 5.5 to 10.5 (index) are 6 to 11 here, unchanged.
+- Distractors: 18 attempted, centres at integers, rows 3 to 17 and columns 3 to 45. The old range, 2.5 to 17.5 and 2.5 to 45.5 in index
+  coordinates, is 3 to 18 and 3 to 46 here; the largest range in which an element (half extent 2.24 at any angle) stays on the canvas is 3 to 17 and 3 to 45.
+  Angles U[0, 180). Each centre is at least 5 from every path centre in either arrangement and from every other distractor (the old minimum
+  distance, with the staggered centres added as in the 40 x 96 declaration); 50000 tries, then stop. Where fewer than 18 fit, the stimulus
+  has fewer, and the render check reports the mean count.
+  Amendment, made after the first render check and before any circuit run: at this scale a centre distance of 5 leaves a gap of only 0.53
+  between two bars (half extent 2.24 each), and the check found two elements sharing a pixel in 31 of 108 (stimulus, beta) renders of the first
+  36 stimuli (4147 of 9000 over 3000). The 40 x 96 picture, at 10 and half extent 4.47, had none. A distractor is therefore also rejected when its rendered
+  pixels coincide with a pixel of any path element as rendered at beta 0, 30 or 60 in either arrangement, or of a distractor already placed.
+  The minimum centre distance of 5 stays. The rule applies to the original-scale geometry only; the 40 x 96 stimulus is unchanged.
+- Path elements are turned by their own sign (random, fixed per stimulus) times beta, beta in {0, 30, 60} degrees; strength U[0.10, 0.30].
+- Rendering: each element at 8 x 8 subsamples per pixel, box-filtered to the pixel, then scaled so its summed luminance is exactly strength x 8
+  at every angle. Path elements and distractors alike.
+- Staggered arrangement: the same five elements at the same angles, element i moved 3 rows down (i even) or up (i odd). This is the original-scale equivalent
+  of the 40 x 96 run's 6 rows (half of it). A shift of whole rows leaves each rendering the same pixel pattern, translated. Adjacent staggered
+  elements are 6 rows and 8 columns apart (centre distance 10); an element is never drawn with its own collinear twin; the distractors are
+  the same rasters in both arms. The render check tests that elements share no pixel and that centre distances hold; 3 rows is kept if it passes,
+  and the smallest shift that passes is taken if it does not (declared now, before the check).
+
+Measure, intervals and sampling: those of the 40 x 96 declaration, unchanged. The response of an element is the luminance-weighted mean, over
+its pixels, of the larger of [z]+ in the two V2 planes; the contour gain of one stimulus at beta is the mean response of the five path
+elements collinear minus staggered, both settled to rest on the kit (dt 0.1, rate tolerance 1e-5, cap t 2500). Three paired 95% t intervals over
+stimuli: gain(0) above 0; gain(0) minus gain(30) above 0; gain(30) minus gain(60) above 0. 12 stimuli, 12 more while an interval straddles
+zero, cap 36, stopping early when an upper end is below zero. Fresh seed 2001: stimulus i draws from `rng(2001, i)`. C2b is met when all
+three lower ends are above zero. Setting `core5-cg4` (wp .5254, cg 4, lam .9897, tp1 .7801, gam .2582, the rest at print), kit, speed 1, one run.
+
+Reading of the result, fixed now:
+
+- gain(0) lower end above 0 but 30 against 60 not separating: reported as the circuit's limit on a two-orientation lattice, with the numbers.
+- gain(0) interval including zero or below it: reported as such and the work stops. No further variants.
+
+Diagnostics, no verdict: the response of one isolated element (strength 0.2, centre (10, 24)) at 0, 15, 30, 45, 60, 75, 90 degrees, V1 and
+V2, by plane; the V1 contour gain; the old Delta (path minus distractor mean, collinear arrangement) at beta 0, 30, 60 on the new stimuli.
+
+The end-to-end gap (4) is within the W+ reach (6). C1, C2a, C3 and C4 do not call the C2b stimulus or measure and are not rerun.
+
+### Render check at original scale (before the run)
+
+`out/c2b3-render-check.txt` (seed 2001, the first 36 stimuli, each at beta 0, 30, 60 in both arms, 4332 elements) and `out/c2b3-render-check-3000.txt`
+(the first 3000 stimuli, 191308 elements; 0 of 9000 renders threw). Both are of the code as amended; the first check, before the amendment above, threw in 31 of 108 renders.
+
+- Summed luminance of an element is strength x 8 at every angle; the largest deviation over all elements is 4.4e-16. The isolated element at strength 0.2
+  is 1.6000 at 0, 15, 30, 45, 60, 75 and 90 degrees.
+- Pixels with luminance: 8, 14, 16, 18, 16, 14, 8 at 0 to 90 degrees. The largest absolute difference between the rasters of two angles among 0/15/30/45/60 is
+  at least 0.0688 (15 and 30; 34% of the 0.2 strength; 0-15 0.0750, 30-45 and 45-60 0.0731), so the five patterns are distinct. 0 and 90 differ by 0.2.
+- Staggered path elements equal their collinear twin pixel for pixel and in luminance after a shift of 3 rows (largest difference 0.0); the distractor rasters are the same in both
+  arms (0.0). The 3-row shift is kept.
+- Spacing kept: the smallest centre distance between two elements drawn together, either arm, is 5.00 (the minimum asked); no two elements share a pixel and none leaves
+  the image in any of the 9000 renders. The end-to-end gap between collinear bars is 4 against a kernel reach of 6.
+- Distractors placed per stimulus (18 attempted): 36 stimuli min 12, mean 15.1, max 18; 3000 stimuli min 10, mean 15.0, max 18.
+- The 40 x 96 render check, rerun on the refactored code (`c2b2check 1001 36`), gives the same numbers as `out/c2b-redraw-render-check.txt`.
+
+### Result of the redraw at original scale, `core5-cg4`, kit, speed 1, seed 2001, one run
+
+Raw output: `out/c2b3-core5-cg4.txt`. The run stopped at n = 12: the upper end of the gain(30) - gain(60) interval is below zero, which the declared rule treats as clearly failed.
+It ran on hellmini (lab-mac-m, macOS), 598 s; the earlier C2b runs were on Linux hosts (a Math intrinsic could differ in the last digits; not checked).
+
+| Contour gain (V2, collinear minus staggered) | Mean [95% t interval], n = 12 |
+|---|---|
+| gain(0) | 0.0183 [0.0129, 0.0238] |
+| gain(30) | -0.0067 [-0.0144, 0.0010] |
+| gain(60) | 0.0060 [-0.0017, 0.0137] |
+| gain(0) - gain(30), declared | 0.0251 [0.0190, 0.0312] |
+| gain(30) - gain(60), declared | -0.0127 [-0.0194, -0.0061] |
+
+Verdict by the declared intervals: C2b redraw (original scale) NOT MET. Two of three clear zero; the third is on the wrong side of it.
+
+Reading, as declared. gain(0) is above zero, so the zero of the 40 x 96 run fits the kernel's reach (the risk declared for that run) and is not a failure of the circuit to integrate: with the end-to-end gap at 4, inside the reach of 6,
+collinear bars facilitate each other by 0.0183 in V2 (for scale, the isolated element's V2 response at 0 degrees is 0.390). gain(0) - gain(30) is positive, so the facilitation
+falls off from 0 to 30 degrees. 30 against 60 does not separate in the expected direction: gain(30) and gain(60) each have an interval that includes zero, and the
+paired difference is below zero, 60 degrees above 30. That is reported as the circuit's limit on a two-orientation lattice: the facilitation at 0 degrees is there, and it does not fall off further
+from 30 to 60. No further variants are run.
+
+Diagnostics, no verdict:
+
+- Isolated element, strength 0.2, centre (10, 24), V2 larger-of-planes (luminance-weighted): 0.3898, 0.2994, 0.2294, 0.1986, 0.2304, 0.3027, 0.3786 at 0, 15, 30, 45, 60, 75, 90 degrees
+  (V1: 0.3927, 0.3498, 0.2778, 0.2646, 0.2776, 0.3476, 0.3847). V2 plane 1 (horizontal) leads at 0, 15 and 30 and plane 0 at 75 and 90; the planes are about equal at 45 and 60. The response is nearly symmetric about
+  45 degrees (0 and 90: 0.390, 0.379; 15 and 75: 0.299, 0.303), and 30 and 60 degrees are matched (0.2294 and 0.2304), so the 30-versus-60 comparison here is between context effects of elements with the same own response.
+  The spread across angles (0.199 to 0.390) is larger than at 40 x 96 (0.135 to 0.158): the bar is 8 pixels at 0 and 90 degrees and 14 to 18 in between.
+- The old Delta on the new stimuli: Delta(0) 0.1469 [0.1108, 0.1829], Delta(30) -0.0481 [-0.0625, -0.0337], Delta(60) -0.0469 [-0.0634, -0.0303]; paired 0-30 0.1950 [0.1533, 0.2367], paired
+  30-60 -0.0012 [-0.0091, 0.0067]. The old test would read not met (30-60 straddles zero). Delta(0) is large because it reads the element's own response (0.39 at 0 degrees against about 0.2 at the other angles) and the contour gain does not.
+- V1 contour gain: gain(0) -0.0013 [-0.0061, 0.0036]; gain(0) - gain(30) 0.0029 [-0.0004, 0.0062]; gain(30) - gain(60) -0.0046 [-0.0072, -0.0019]. V1 shows no facilitation at 0 degrees; the V2 gain at 0 degrees arises in V2.
+
+C1, C2a, C3 and C4 are unaffected and were not rerun. The capability bar (all four on one setting) is still not met, on C2b alone.
+
 ## Code
 
 - `LaminartCircuit.Options` (record, `PRINT` is the default; 12 fields as above). A circuit built with `Options.PRINT`, or by
@@ -335,10 +446,15 @@ reading at this geometry.
   collinear-versus-staggered control. `minimal.sh` is its launcher. No main code changed in lamina-79q.
 - `LaminartC2bRedraw` (test side, 2026-12-10): the redrawn C2b stimulus, measure (`c2b2`, also a measure of `eval` and of the kit's `main`), render check and
   isolated-element diagnostic. `LaminartMinimal c2b2check SEED N [OUT]` is the render check (no circuit), `c2b2run SPEC SEED THREADS [OUT]` the run.
+  The class takes a `Geo` (picture scale): `DOUBLED` (40 x 96, `c2b2`) and `ORIGINAL` (20 x 48, `c2b3`; distractors also kept off every path pixel). `c2b3check SEED N [OUT]` and `c2b3run SPEC SEED THREADS [OUT]`
+  are the original-scale render check and run; `eval` and the kit's `main` take `c2b3` as a measure. The 40 x 96 stimulus draws the same random numbers as before.
   The old `c2b` of the kit and of the FP64 copy is unchanged.
 - `run.sh` runs one measure set, `confirm.sh` the confirmation (copy, then kit), `followup.sh` the short samples, the print comparison and the tests.
 
 ## Tests
+
+C2b redraw at original scale (2026-12-10): the same command on qwent (lab-m, from a scratch clone of ac7ee19 plus the files of this change): 828 run, 0 failures, 0 errors, 0 skipped
+(`out/c2b3-tests.txt`; `LaminartC2bRedrawTest` 8, `LaminartCapabilityTest` 12, `LaminartCircuitOptionsTest` 4, `CorticalStructureTest` 5 of 5). No main code changed, `Options.PRINT` untouched.
 
 C2b redraw (2026-12-10): `-Dtest='com.hellblazer.lamina.cortical.laminart.*Test,CorticalStructureTest'` on chas (lab-m, from a scratch clone of d5fc112 plus the redraw files): 827 run, 0 failures, 0
 errors, 0 skipped (`out/c2b-redraw-tests.txt`; `LaminartC2bRedrawTest` 7, `LaminartCapabilityTest` 12, `LaminartCircuitOptionsTest` 4, `CorticalStructureTest` 5 of 5). No main code changed.
@@ -351,8 +467,8 @@ errors, 0 skipped (`LaminartCircuitOptionsTest` 4, `LaminartCapabilityTest` 12).
 
 ## Open
 
-- C2b: the redraw reads zero contour gain at 0 degrees on the doubled picture. Not done, needs its own declaration: a stimulus whose end-to-end gap and
-  spacing are set against the 13 x 13 kernel (reach 6) rather than doubled, to find out whether the zero is the kernel's reach or the circuit.
+- C2b: at the original scale the redraw reads contour gain 0.0183 [0.0129, 0.0238] at 0 degrees and a reversed 30-versus-60 pairing (-0.0127 [-0.0194, -0.0061]); the doubled picture's zero fits the
+  kernel's reach (not tested separately). Not met; no further variants were approved.
 - Done in lamina-79q: the minimal set (five levers) and C4. Not done: C2b, which fails on the 30-60 pairing; the gain's window for
   C2b (only 17.7 and 4 were run); a gain of 5; a second seed for `core5-cg4`; the FP64 copy at `core5-cg4`.
 - No attention lever exists in `Options`; attention enhancement is 0.2% (V1) and 1.8% (V2) at `core5-cg4`.

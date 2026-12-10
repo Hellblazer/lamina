@@ -34,6 +34,9 @@ import static com.hellblazer.lamina.cortical.laminart.LaminartCapability.*;
  * <p>lamina-79q, 2026-12-10: {@code c2b2check SEED N} the render check of the redrawn C2b ({@link LaminartC2bRedraw}, no circuit);
  * {@code c2b2run SPEC SEED THREADS [OUT]} the isolated-element response by angle, then the redrawn C2b measure. The old C2b and the
  * diagnostics above stay as they were; {@code eval} also takes {@code c2b2} as a measure.
+ *
+ * <p>lamina-79q, 2026-12-10, second declaration: {@code c2b3check SEED N [OUT]} and {@code c2b3run SPEC SEED THREADS [OUT]} are the same
+ * for the redraw at the old C2b's own scale (20 x 48, {@link LaminartC2bRedraw#ORIGINAL}); {@code eval} also takes {@code c2b3}.
  */
 final class LaminartMinimal {
 
@@ -50,6 +53,7 @@ final class LaminartMinimal {
                 case "c2a" -> LaminartCapabilityKit.c2a(st, seed, 1);
                 case "c2b" -> LaminartCapabilityKit.c2b(st, seed, inner);
                 case "c2b2" -> LaminartC2bRedraw.c2b(st, seed, inner);
+                case "c2b3" -> LaminartC2bRedraw.c2b(LaminartC2bRedraw.ORIGINAL, st, seed, inner);
                 case "c3" -> LaminartCapabilityKit.c3(st, seed, inner);
                 case "c4" -> LaminartCapabilityKit.c4(st);
                 default -> throw new IllegalArgumentException(m);
@@ -256,6 +260,20 @@ final class LaminartMinimal {
                 emit(s, args.length > 5 ? Path.of(args[5]) : null);
             }
             case "c2b2check" -> emit(LaminartC2bRedraw.renderCheck(Long.parseLong(args[1]), Integer.parseInt(args[2])), args.length > 3 ? Path.of(args[3]) : null);
+            case "c2b3check" -> emit(LaminartC2bRedraw.renderCheck(LaminartC2bRedraw.ORIGINAL, Long.parseLong(args[1]), Integer.parseInt(args[2])), args.length > 3 ? Path.of(args[3]) : null);
+            case "c2b3run" -> {
+                var st = parse(args[1]);
+                long seed = Long.parseLong(args[2]);
+                int threads = Integer.parseInt(args[3]);
+                var out = args.length > 4 && !args[4].isEmpty() ? Path.of(args[4]) : null;
+                var g = LaminartC2bRedraw.ORIGINAL;
+                long t0 = System.nanoTime();
+                emit(LaminartC2bRedraw.isolated(g, st, threads) + String.format(Locale.ROOT, "(isolated, %.0f s)%n", (System.nanoTime() - t0) / 1e9), out);
+                t0 = System.nanoTime();
+                var r = LaminartC2bRedraw.c2b(g, st, seed, threads);
+                r.line("(kit c2b3, %s, seed=%d, %.0f s)", st.name(), seed, (System.nanoTime() - t0) / 1e9);
+                emit(r.sb.toString(), out);
+            }
             case "c2b2run" -> {
                 var st = parse(args[1]);
                 long seed = Long.parseLong(args[2]);

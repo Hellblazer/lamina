@@ -28,9 +28,25 @@ final class LaminartC2bRedraw {
 
     private LaminartC2bRedraw() {}
 
-    static final int ROWS = 40, COLS = 96, PATH_N = 5, SPACING = 16, DIST_N = 36, SS = 8;
-    static final double HALF_LEN = 4, HALF_THICK = 2, MIN_DIST = 10, SHIFT = 6;
-    static final double AREA = 4 * HALF_LEN * HALF_THICK;
+    /**
+     * One picture scale. {@link #DOUBLED} is the 40 x 96 redraw of 2026-12-10 (measure {@code c2b2}); {@link #ORIGINAL} is the
+     * 20 x 48 redraw at the old C2b's own scale (measure {@code c2b3}). The path's first row and column are
+     * base + step x U[0, n) (continuous coordinates, on pixel edges); distractor centres are integers base + U[0, n).
+     * With {@code pixelApart} a distractor is also rejected when its rendered pixels share a pixel with any path element as rendered at any
+     * beta in either arrangement, or with a distractor already placed (needed at the original scale, where a centre distance of 5 leaves a
+     * gap of 0.53 between two bars; added 2026-12-10 before any circuit run on {@link #ORIGINAL}, after the render check showed the sharing).
+     */
+    record Geo(String name, int rows, int cols, int spacing, int distN, double halfLen, double halfThick, double minDist, double shift,
+               int r0Base, int r0Step, int r0N, int c0Base, int c0Step, int c0N, int dRowBase, int dRowN, int dColBase, int dColN, boolean pixelApart) {
+        double area() { return 4 * halfLen * halfThick; }
+    }
+
+    static final Geo DOUBLED = new Geo("doubled 40x96", 40, 96, 16, 36, 4, 2, 10, 6, 12, 2, 9, 12, 2, 6, 5, 31, 5, 87, false);
+    static final Geo ORIGINAL = new Geo("original 20x48", 20, 48, 8, 18, 2, 1, 5, 3, 6, 1, 9, 6, 1, 6, 3, 15, 3, 43, true);
+
+    static final int ROWS = DOUBLED.rows(), COLS = DOUBLED.cols(), PATH_N = 5, SS = 8;
+    static final double SHIFT = DOUBLED.shift();
+    static final double AREA = DOUBLED.area();
     static final double[] BETAS = {0, 30, 60};
     static final double[] ISO_ANGLES = {0, 15, 30, 45, 60, 75, 90};
     static final int FIRST = LaminartCapabilityKit.FIRST, MAX = LaminartCapabilityKit.MAX;
@@ -48,27 +64,40 @@ final class LaminartC2bRedraw {
 
     record Stim(Scene.Raster raster, Patch[] path, Patch[] distractors) {}
 
-    static Recipe recipe(Random rng) {
+    static Recipe recipe(Random rng) { return recipe(DOUBLED, rng); }
+
+    static Recipe recipe(Geo g, Random rng) {
         double strength = .10 + .20 * rng.nextDouble();
-        double r0 = 12 + 2 * rng.nextInt(9), c0 = 12 + 2 * rng.nextInt(6);
+        double r0 = g.r0Base() + g.r0Step() * rng.nextInt(g.r0N()), c0 = g.c0Base() + g.c0Step() * rng.nextInt(g.c0N());
         El[] path = new El[PATH_N], stag = new El[PATH_N];
         int[] sign = new int[PATH_N];
         for (int i = 0; i < PATH_N; i++) {
-            path[i] = new El(r0, c0 + i * SPACING, 0);
-            stag[i] = new El(r0 + (i % 2 == 0 ? SHIFT : -SHIFT), c0 + i * SPACING, 0);
+            path[i] = new El(r0, c0 + i * g.spacing(), 0);
+            stag[i] = new El(r0 + (i % 2 == 0 ? g.shift() : -g.shift()), c0 + i * g.spacing(), 0);
             sign[i] = rng.nextBoolean() ? 1 : -1;
         }
         List<El> all = new ArrayList<>(List.of(path));
         all.addAll(List.of(stag));
+        boolean[] used = new boolean[g.rows() * g.cols()];
+        if (g.pixelApart()) for (El[] arm : new El[][] {path, stag}) for (int i = 0; i < PATH_N; i++) for (double beta : BETAS) {
+            for (int q : patch(g, new El(arm[i].row(), arm[i].col(), sign[i] * beta), 1).px()) used[q] = true;
+        }
         List<El> dist = new ArrayList<>();
         int tries = 0;
-        while (dist.size() < DIST_N && tries++ < 50000) {
-            double r = 5 + rng.nextInt(31), c = 5 + rng.nextInt(87);
+        while (dist.size() < g.distN() && tries++ < 50000) {
+            double r = g.dRowBase() + rng.nextInt(g.dRowN()), c = g.dColBase() + rng.nextInt(g.dColN());
             boolean ok = true;
-            for (El e : all) if (Math.hypot(e.row() - r, e.col() - c) < MIN_DIST) ok = false;
+            for (El e : all) if (Math.hypot(e.row() - r, e.col() - c) < g.minDist()) ok = false;
             double deg = 180 * rng.nextDouble();
             if (!ok) continue;
             El d = new El(r, c, deg);
+            if (g.pixelApart()) {
+                int[] px = patch(g, d, 1).px();
+                boolean clash = false;
+                for (int q : px) if (used[q]) clash = true;
+                if (clash) continue;
+                for (int q : px) used[q] = true;
+            }
             dist.add(d);
             all.add(d);
         }
@@ -76,11 +105,13 @@ final class LaminartC2bRedraw {
     }
 
     /** The element at 8x8 subsamples per pixel, box-filtered, scaled to a summed luminance of strength x AREA. */
-    static Patch patch(El e, double strength) {
+    static Patch patch(El e, double strength) { return patch(DOUBLED, e, strength); }
+
+    static Patch patch(Geo g, El e, double strength) {
         double th = Math.toRadians(e.deg()), ct = Math.cos(th), st = Math.sin(th);
-        double ext = Math.hypot(HALF_LEN, HALF_THICK);
+        double ext = Math.hypot(g.halfLen(), g.halfThick());
         int r0 = (int) Math.floor(e.row() - ext), r1 = (int) Math.ceil(e.row() + ext), c0 = (int) Math.floor(e.col() - ext), c1 = (int) Math.ceil(e.col() + ext);
-        if (r0 < 0 || c0 < 0 || r1 > ROWS || c1 > COLS) throw new IllegalArgumentException("element leaves the image: " + e);
+        if (r0 < 0 || c0 < 0 || r1 > g.rows() || c1 > g.cols()) throw new IllegalArgumentException("element leaves the image: " + e);
         var px = new ArrayList<Integer>();
         var cov = new ArrayList<Double>();
         double total = 0;
@@ -89,36 +120,38 @@ final class LaminartC2bRedraw {
             for (int a = 0; a < SS; a++) for (int b = 0; b < SS; b++) {
                 double dy = r + (a + .5) / SS - e.row(), dx = c + (b + .5) / SS - e.col();
                 double along = dx * ct + dy * st, perp = -dx * st + dy * ct;
-                if (Math.abs(along) <= HALF_LEN && Math.abs(perp) <= HALF_THICK) in++;
+                if (Math.abs(along) <= g.halfLen() && Math.abs(perp) <= g.halfThick()) in++;
             }
             if (in == 0) continue;
-            px.add(r * COLS + c);
+            px.add(r * g.cols() + c);
             double f = in / (double) (SS * SS);
             cov.add(f);
             total += f;
         }
-        double scale = AREA / total;
+        double scale = g.area() / total;
         double[] lum = new double[px.size()];
         for (int i = 0; i < lum.length; i++) lum[i] = strength * cov.get(i) * scale;
         return new Patch(px.stream().mapToInt(Integer::intValue).toArray(), lum);
     }
 
     /** The scene: path elements at +-beta (signs from the recipe), collinear or staggered; the distractors identical either way. */
-    static Stim render(Recipe rc, double beta, boolean staggered) {
-        double[] im = new double[ROWS * COLS];
-        boolean[] used = new boolean[ROWS * COLS];
+    static Stim render(Recipe rc, double beta, boolean staggered) { return render(DOUBLED, rc, beta, staggered); }
+
+    static Stim render(Geo g, Recipe rc, double beta, boolean staggered) {
+        double[] im = new double[g.rows() * g.cols()];
+        boolean[] used = new boolean[g.rows() * g.cols()];
         Patch[] path = new Patch[PATH_N], dist = new Patch[rc.distractors().length];
         for (int i = 0; i < PATH_N; i++) {
             El c = (staggered ? rc.staggered() : rc.path())[i];
-            path[i] = patch(new El(c.row(), c.col(), rc.sign()[i] * beta), rc.strength());
+            path[i] = patch(g, new El(c.row(), c.col(), rc.sign()[i] * beta), rc.strength());
         }
-        for (int i = 0; i < dist.length; i++) dist[i] = patch(rc.distractors()[i], rc.strength());
+        for (int i = 0; i < dist.length; i++) dist[i] = patch(g, rc.distractors()[i], rc.strength());
         for (var group : new Patch[][] {path, dist}) for (var p : group) for (int i = 0; i < p.px().length; i++) {
             if (used[p.px()[i]]) throw new IllegalStateException("two elements share a pixel");
             used[p.px()[i]] = true;
             im[p.px()[i]] = p.lum()[i];
         }
-        return new Stim(new Scene.Raster(ROWS, COLS, im), path, dist);
+        return new Stim(new Scene.Raster(g.rows(), g.cols(), im), path, dist);
     }
 
     /** Luminance-weighted mean over the element's pixels of the larger [z]+ of the two planes. */
@@ -140,15 +173,21 @@ final class LaminartC2bRedraw {
 
     // ------------------------------------------------------------------ the render check (no circuit)
 
-    static String renderCheck(long seed, int stimuli) {
-        var sb = new StringBuilder("C2b redraw render check\n");
+    static String renderCheck(long seed, int stimuli) { return renderCheck(DOUBLED, seed, stimuli); }
+
+    static String renderCheck(Geo g, long seed, int stimuli) {
+        var sb = new StringBuilder("C2b redraw render check, " + g.name() + "\n");
+        final double AREA = g.area(), SHIFT = g.shift(), MIN_DIST = g.minDist();
+        final int ROWS = g.rows(), COLS = g.cols(), DIST_N = g.distN(), SPACING = g.spacing();
+        final double HALF_LEN = g.halfLen(), HALF_THICK = g.halfThick();
+        final double cy = ROWS / 2, cx = COLS / 2;
         var f = (java.util.function.BiConsumer<String, Object[]>) (fmt, a) -> sb.append(String.format(Locale.ROOT, fmt, a)).append('\n');
         int kn = LaminartData.kernel("w-plus-r1-k1", Bin.CENTRE).n();
         f.accept("W+ kernel %dx%d (reach %d cells); end-to-end gap of collinear path bars %.0f cells", new Object[] {kn, kn, kn / 2, SPACING - 2 * HALF_LEN});
-        f.accept("One element, strength 0.2, centre (20, 48): summed luminance (target %.4f), pixels with luminance, peak luminance", new Object[] {.2 * AREA});
+        f.accept("One element, strength 0.2, centre (%.0f, %.0f): summed luminance (target %.4f), pixels with luminance, peak luminance", new Object[] {cy, cx, .2 * AREA});
         Patch[] iso = new Patch[ISO_ANGLES.length];
         for (int j = 0; j < iso.length; j++) {
-            iso[j] = patch(new El(20, 48, ISO_ANGLES[j]), .2);
+            iso[j] = patch(g, new El(cy, cx, ISO_ANGLES[j]), .2);
             f.accept("  %2.0f deg  sum %.6f  pixels %2d  peak %.4f", new Object[] {ISO_ANGLES[j], iso[j].sum(), iso[j].px().length, Arrays.stream(iso[j].lum()).max().orElse(0)});
         }
         f.accept("Largest absolute difference between the rasters of two angles (0 means identical pixel patterns):", new Object[0]);
@@ -156,7 +195,7 @@ final class LaminartC2bRedraw {
         for (int a = 0; a < iso.length; a++) {
             var row = new StringBuilder(String.format(Locale.ROOT, "  %2.0f:", ISO_ANGLES[a]));
             for (int b = 0; b < iso.length; b++) {
-                double d = maxDiff(iso[a], iso[b]);
+                double d = maxDiff(g, iso[a], iso[b]);
                 row.append(String.format(Locale.ROOT, " %.4f", d));
                 if (a != b && ISO_ANGLES[a] <= 60 && ISO_ANGLES[b] <= 60) minOff = Math.min(minOff, d);
             }
@@ -164,16 +203,22 @@ final class LaminartC2bRedraw {
         }
         f.accept("  smallest off-diagonal difference among 0/15/30/45/60: %.4f (%.1f%% of the 0.2 strength)", new Object[] {minOff, 100 * minOff / .2});
         double worstSum = 0, worstStag = 0, worstDist = 0, minGap = Double.POSITIVE_INFINITY;
-        int nElems = 0, dMin = Integer.MAX_VALUE, dMax = 0;
+        int nElems = 0, dMin = Integer.MAX_VALUE, dMax = 0, shared = 0;
         double dSum = 0;
         for (int i = 0; i < stimuli; i++) {
-            var rc = recipe(rng(seed, i));
+            var rc = recipe(g, rng(seed, i));
             dMin = Math.min(dMin, rc.distractors().length);
             dMax = Math.max(dMax, rc.distractors().length);
             dSum += rc.distractors().length;
             for (double beta : BETAS) {
-                var coll = render(rc, beta, false);
-                var stag = render(rc, beta, true);
+                Stim coll, stag;
+                try {
+                    coll = render(g, rc, beta, false);
+                    stag = render(g, rc, beta, true);
+                } catch (IllegalStateException | IllegalArgumentException ex) {
+                    shared++;
+                    continue;
+                }
                 for (var st : new Stim[] {coll, stag}) for (var grp : new Patch[][] {st.path(), st.distractors()}) for (var p : grp) {
                     worstSum = Math.max(worstSum, Math.abs(p.sum() - rc.strength() * AREA));
                     nElems++;
@@ -205,12 +250,13 @@ final class LaminartC2bRedraw {
         f.accept("  staggered path elements against their collinear twin (pixel indices shifted by %.0f rows, luminance): largest difference %s", new Object[] {SHIFT, worstStag});
         f.accept("  distractor rasters collinear arm against staggered arm: largest difference %s", new Object[] {worstDist});
         f.accept("  distractors per stimulus (attempted %d, placed while at least %.0f from every path and staggered centre and each other): min %d, mean %.1f, max %d", new Object[] {DIST_N, MIN_DIST, dMin, dSum / stimuli, dMax});
+        f.accept("  (stimulus, beta) pairs where render threw (two elements share a pixel, or one leaves the image): %d of %d", new Object[] {shared, stimuli * BETAS.length});
         f.accept("  smallest centre distance between two elements drawn together (either arm) %.2f (minimum asked %.0f; an element's half-extent is %.2f)", new Object[] {minGap, MIN_DIST, Math.hypot(HALF_LEN, HALF_THICK)});
         return sb.toString();
     }
 
-    private static double maxDiff(Patch a, Patch b) {
-        double[] x = new double[ROWS * COLS], y = new double[ROWS * COLS];
+    private static double maxDiff(Geo g, Patch a, Patch b) {
+        double[] x = new double[g.rows() * g.cols()], y = new double[g.rows() * g.cols()];
         for (int i = 0; i < a.px().length; i++) x[a.px()[i]] = a.lum()[i];
         for (int i = 0; i < b.px().length; i++) y[b.px()[i]] = b.lum()[i];
         double m = 0;
@@ -237,17 +283,17 @@ final class LaminartC2bRedraw {
     }
 
     /** {path V2, path V1, distractor V2, distractor V1} of one (stimulus, beta, arm). */
-    static double[] one(Setting st, long seed, int stim, int j, boolean staggered) {
-        var rc = recipe(rng(seed, stim));
-        var sc = render(rc, BETAS[j], staggered);
+    static double[] one(Geo g, Setting st, long seed, int stim, int j, boolean staggered) {
+        var rc = recipe(g, rng(seed, stim));
+        var sc = render(g, rc, BETAS[j], staggered);
         var s = LaminartCapabilityKit.settle(st, sc.raster(), 0, 0, 0).kit().snap();
         return new double[] {mean(s, true, sc.path()), mean(s, false, sc.path()), mean(s, true, sc.distractors()), mean(s, false, sc.distractors())};
     }
 
-    static void grow(List<double[]> res, int n, Setting st, long seed, int threads) {
+    static void grow(Geo g, List<double[]> res, int n, Setting st, long seed, int threads) {
         var jobs = new ArrayList<int[]>();
         for (int i = res.size(); i < n; i++) for (int j = 0; j < BETAS.length; j++) for (int a = 0; a < 2; a++) jobs.add(new int[] {i, j, a});
-        var done = pmap(jobs, jb -> one(st, seed, jb[0], jb[1], jb[2] == 1), threads);
+        var done = pmap(jobs, jb -> one(g, st, seed, jb[0], jb[1], jb[2] == 1), threads);
         res.addAll(assemble(done, n - res.size()));
     }
 
@@ -274,22 +320,24 @@ final class LaminartC2bRedraw {
         return worst;
     }
 
-    static Report c2b(Setting st, long seed, int threads) {
+    static Report c2b(Setting st, long seed, int threads) { return c2b(DOUBLED, st, seed, threads); }
+
+    static Report c2b(Geo g, Setting st, long seed, int threads) {
         var rep = new Report();
-        rep.line("C2b redraw (equal-energy elements, contour gain = collinear minus staggered), kit, setting %s, seed %d", st, seed);
+        rep.line("C2b redraw, %s (equal-energy elements, contour gain = collinear minus staggered), kit, setting %s, seed %d", g.name(), st, seed);
         var res = new ArrayList<double[]>();
         int n = FIRST;
-        grow(res, n, st, seed, threads);
-        while (verdict(intervals(res, 0)) == 0 && n < MAX) grow(res, n += 12, st, seed, threads);
+        grow(g, res, n, st, seed, threads);
+        while (verdict(intervals(res, 0)) == 0 && n < MAX) grow(g, res, n += 12, st, seed, threads);
         for (int i = 0; i < res.size(); i++) {
             var r = res.get(i);
-            rep.line("SAMPLE c2b2 %d gainV2 %.4f %.4f %.4f deltaV2 %.4f %.4f %.4f gainV1 %.4f %.4f %.4f", i, r[0], r[1], r[2], r[3], r[4], r[5], r[6], r[7], r[8]);
+            rep.line("SAMPLE %s %d gainV2 %.4f %.4f %.4f deltaV2 %.4f %.4f %.4f gainV1 %.4f %.4f %.4f", g == DOUBLED ? "c2b2" : "c2b3", i, r[0], r[1], r[2], r[3], r[4], r[5], r[6], r[7], r[8]);
         }
         for (int j = 0; j < BETAS.length; j++) rep.line("  beta %2.0f  contour gain V2 %s", BETAS[j], tCi(col(res, j)));
         var c = intervals(res, 0);
         rep.line("  gain(0) %s; gain(0)-gain(30) %s; gain(30)-gain(60) %s", c[0], c[1], c[2]);
         rep.met = c[0].lo() > 0 && c[1].lo() > 0 && c[2].lo() > 0;
-        rep.line("C2b redraw %s", rep.met ? "MET" : "NOT MET");
+        rep.line("C2b redraw (%s) %s", g.name(), rep.met ? "MET" : "NOT MET");
         var d = intervals(res, 3);
         for (int j = 0; j < BETAS.length; j++) rep.line("  diagnostic, old Delta on the new rendering, beta %2.0f: %s", BETAS[j], tCi(col(res, 3 + j)));
         rep.line("  diagnostic, old Delta intervals: Delta(0) %s; paired 0-30 %s; paired 30-60 %s (would be %s)", d[0], d[1], d[2],
@@ -308,14 +356,17 @@ final class LaminartC2bRedraw {
     // ------------------------------------------------------------------ the isolated element, by angle
 
     /** One element of strength 0.2 at (20, 48) on the doubled canvas, at 0 to 90 degrees: its own response, by plane and by area. */
-    static String isolated(Setting st, int threads) {
-        var sb = new StringBuilder("C2b redraw diagnostic: isolated element (strength 0.2, centre (20, 48)), luminance-weighted mean z over its pixels\n");
+    static String isolated(Setting st, int threads) { return isolated(DOUBLED, st, threads); }
+
+    static String isolated(Geo g, Setting st, int threads) {
+        final double cy = g.rows() / 2, cx = g.cols() / 2;
+        var sb = new StringBuilder(String.format(Locale.ROOT, "C2b redraw diagnostic, %s: isolated element (strength 0.2, centre (%.0f, %.0f)), luminance-weighted mean z over its pixels%n", g.name(), cy, cx));
         sb.append("angle  pixels  V1 p0   V1 p1   V1 max  V2 p0   V2 p1   V2 max\n");
         var rows = pmap(Arrays.stream(ISO_ANGLES).boxed().toList(), deg -> {
-            var p = patch(new El(20, 48, deg), .2);
-            double[] im = new double[ROWS * COLS];
+            var p = patch(g, new El(cy, cx, deg), .2);
+            double[] im = new double[g.rows() * g.cols()];
             for (int i = 0; i < p.px().length; i++) im[p.px()[i]] = p.lum()[i];
-            var s = LaminartCapabilityKit.settle(st, new Scene.Raster(ROWS, COLS, im), 0, 0, 0).kit().snap();
+            var s = LaminartCapabilityKit.settle(st, new Scene.Raster(g.rows(), g.cols(), im), 0, 0, 0).kit().snap();
             return String.format(Locale.ROOT, "%4.0f   %4d    %.4f  %.4f  %.4f  %.4f  %.4f  %.4f", deg, p.px().length, plane(s, false, 0, p), plane(s, false, 1, p),
                                  response(s, false, p), plane(s, true, 0, p), plane(s, true, 1, p), response(s, true, p));
         }, threads);
