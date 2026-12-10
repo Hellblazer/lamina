@@ -156,12 +156,58 @@ public final class LaminartEquations {
         }
     }
 
+    /**
+     * The levers of lamina-n9v (the capability search), each at its printed value in {@link #DEFAULT}, so a copy built with
+     * the default is the printed model bit for bit ({@code LaminartCapabilityTest} checks it against the plain constructor).
+     * {@code wPlusScale} scales the W+ taps (G&amp;W's C3), {@code tMinusScale} the four T- entries, {@code psi} is eq 20's psi,
+     * {@code gammaF} is eq 13's Gamma, {@code aExcit} and {@code aInhib} are the direct attention gains into z (eq 20) and
+     * s (eq 21), {@code attX} the attention gain into layer 6's x (eqs 15 and 22), and {@code cGain} scales the complex-cell output C of eq 12 (the bottom-up gain into layers 6 and 4), {@code phi} is eq 14's and eq 22's phi (layer 2/3 feedback into layer 6), {@code speed} multiplies delta_m and delta_z (a screening device: the fixed points do not move, the approach to them is faster; the confirmations run at 1), {@code wrap} makes the layer 2/3 H,
+     * layer 4 W and simple-cell kernels read the opposite edge instead of zero (G&amp;W's wrap-around), which overrides
+     * {@link Options#reflect()}.
+     */
+    public record Extras(double wPlusScale, double tMinusScale, double psi, double gammaF, double aExcit, double aInhib,
+                         double attX, boolean wrap, double cGain, double speed, double phi) {
+        public static final Extras DEFAULT = new Extras(1, 1, PSI, THETA_F, A_EXCIT, A_INHIB, 1, false, 1, 1, PHI);
+
+        public Extras withWPlusScale(double v) { return new Extras(v, tMinusScale, psi, gammaF, aExcit, aInhib, attX, wrap, cGain, speed, phi); }
+        public Extras withTMinusScale(double v) { return new Extras(wPlusScale, v, psi, gammaF, aExcit, aInhib, attX, wrap, cGain, speed, phi); }
+        public Extras withPsi(double v) { return new Extras(wPlusScale, tMinusScale, v, gammaF, aExcit, aInhib, attX, wrap, cGain, speed, phi); }
+        public Extras withGammaF(double v) { return new Extras(wPlusScale, tMinusScale, psi, v, aExcit, aInhib, attX, wrap, cGain, speed, phi); }
+        public Extras withAExcit(double v) { return new Extras(wPlusScale, tMinusScale, psi, gammaF, v, aInhib, attX, wrap, cGain, speed, phi); }
+        public Extras withAInhib(double v) { return new Extras(wPlusScale, tMinusScale, psi, gammaF, aExcit, v, attX, wrap, cGain, speed, phi); }
+        public Extras withAttX(double v) { return new Extras(wPlusScale, tMinusScale, psi, gammaF, aExcit, aInhib, v, wrap, cGain, speed, phi); }
+        public Extras withCGain(double v) { return new Extras(wPlusScale, tMinusScale, psi, gammaF, aExcit, aInhib, attX, wrap, v, speed, phi); }
+        public Extras withSpeed(double v) { return new Extras(wPlusScale, tMinusScale, psi, gammaF, aExcit, aInhib, attX, wrap, cGain, v, phi); }
+        public Extras withPhi(double v) { return new Extras(wPlusScale, tMinusScale, psi, gammaF, aExcit, aInhib, attX, wrap, cGain, speed, v); }
+        public Extras withWrap(boolean v) { return new Extras(wPlusScale, tMinusScale, psi, gammaF, aExcit, aInhib, attX, v, cGain, speed, phi); }
+
+        @Override
+        public String toString() {
+            if (equals(DEFAULT)) return "Extras[default]";
+            var sb = new StringBuilder("Extras[");
+            if (wPlusScale != 1) sb.append("wPlusScale=").append(wPlusScale).append(' ');
+            if (tMinusScale != 1) sb.append("tMinusScale=").append(tMinusScale).append(' ');
+            if (psi != PSI) sb.append("psi=").append(psi).append(' ');
+            if (gammaF != THETA_F) sb.append("gammaF=").append(gammaF).append(' ');
+            if (aExcit != A_EXCIT) sb.append("aExcit=").append(aExcit).append(' ');
+            if (aInhib != A_INHIB) sb.append("aInhib=").append(aInhib).append(' ');
+            if (attX != 1) sb.append("attX=").append(attX).append(' ');
+            if (wrap) sb.append("wrap ");
+            if (cGain != 1) sb.append("cGain=").append(cGain).append(' ');
+            if (speed != 1) sb.append("speed=").append(speed).append(' ');
+            if (phi != PHI) sb.append("phi=").append(phi).append(' ');
+            return sb.toString().trim() + "]";
+        }
+    }
+
     record Tap(int da, int db, double w) {}
 
     final boolean fp32;
     final Params params;
     /** The RDR-097 switches; {@link Options#OFF} for the printed model. */
     final Options options;
+    /** The lamina-n9v levers; {@link Extras#DEFAULT} for the printed model. */
+    final Extras ex;
     /** The kernel reading when {@code params.kernelSeed()} is 0; CENTRE with a seed. */
     final Bin bin;
     /** False for V1 alone (Phase 2): V2 is never stepped, so x_V2 stays 0 and eq 14's V21 term vanishes. */
@@ -199,7 +245,7 @@ public final class LaminartEquations {
             m = new double[nk]; z = new double[nk]; s = new double[nk]; x = new double[nk]; y = new double[nk];
             c = new double[nk]; mN = new double[nk]; zN = new double[nk]; sN = new double[nk];
             wMinusM = new double[nk]; wPlusM = new double[nk]; hF = new double[nk]; tpS = new double[nk]; tmS = new double[nk];
-            wPlus = wSet("w-plus", bin, 1);
+            wPlus = wSet("w-plus", bin, ex.wPlusScale());
             wMinus = wSet("w-minus", bin, options.wMinusScale());
             double hScale = isV1 ? options.hV1Scale() : options.hV2Scale();
             h = new Tap[][] {taps(kernel(isV1 ? "h-v1-r1-k1" : "h-v2-r1-k1", bin), hScale),
@@ -276,11 +322,18 @@ public final class LaminartEquations {
     /** @param options RDR-097's switches; {@link Options#OFF} is the printed model */
     public LaminartEquations(int rows, int cols, double[] input, double attPeak, double attRow, double attCol, Bin bin,
                              boolean fp32, boolean withV2, Params params, Options options) {
+        this(rows, cols, input, attPeak, attRow, attCol, bin, fp32, withV2, params, options, Extras.DEFAULT);
+    }
+
+    /** @param extras the capability search's levers; {@link Extras#DEFAULT} is the printed model */
+    public LaminartEquations(int rows, int cols, double[] input, double attPeak, double attRow, double attCol, Bin bin,
+                             boolean fp32, boolean withV2, Params params, Options options, Extras extras) {
         if (params.kernelSeed() > 0 && bin != Bin.CENTRE) {
             throw new IllegalArgumentException("a kernel draw (seed " + params.kernelSeed() + ") has no bin: build it with Bin.CENTRE, not " + bin);
         }
         this.params = params;
         this.options = options;
+        this.ex = extras;
         this.bin = bin;
         this.fp32 = fp32;
         this.withV2 = withV2;
@@ -327,6 +380,9 @@ public final class LaminartEquations {
 
     /** eq 13: F(z, Gamma) = max(z - Gamma, 0). */
     static double bigF(double z) { return pos(z - THETA_F); }
+
+    /** eq 13 with this copy's Gamma ({@link Extras#gammaF()}); the printed 0.2 by default. */
+    double bigFx(double z) { return pos(z - ex.gammaF()); }
 
     /** eq 16: f(w) = mu w^n / (nu^n + w^n). */
     double f(double w) {
@@ -386,7 +442,8 @@ public final class LaminartEquations {
      * 8-9): {@link #conv} unless the switch is on. The retina and LGN call {@link #conv} directly.
      */
     void convSite(double[] src, int srcOff, Tap[] taps, double[] dst, int dstOff, boolean accumulate) {
-        if (options.reflect()) convReflect(src, srcOff, taps, dst, dstOff, accumulate);
+        if (ex.wrap()) convWrap(src, srcOff, taps, dst, dstOff, accumulate);
+        else if (options.reflect()) convReflect(src, srcOff, taps, dst, dstOff, accumulate);
         else conv(src, srcOff, taps, dst, dstOff, accumulate);
     }
 
@@ -396,6 +453,18 @@ public final class LaminartEquations {
             double acc = accumulate ? dst[dstOff + i * cols + j] : 0;
             for (var t : taps) {
                 int p = mirror(i + t.da, rows), q = mirror(j + t.db, cols);
+                acc = r(acc + r(t.w * src[srcOff + p * cols + q]));
+            }
+            dst[dstOff + i * cols + j] = acc;
+        }
+    }
+
+    /** As {@link #conv} with a tap outside the lattice reading the cell on the opposite edge (G&amp;W's wrap-around). */
+    private void convWrap(double[] src, int srcOff, Tap[] taps, double[] dst, int dstOff, boolean accumulate) {
+        for (int i = 0; i < rows; i++) for (int j = 0; j < cols; j++) {
+            double acc = accumulate ? dst[dstOff + i * cols + j] : 0;
+            for (var t : taps) {
+                int p = Math.floorMod(i + t.da, rows), q = Math.floorMod(j + t.db, cols);
                 acc = r(acc + r(t.w * src[srcOff + p * cols + q]));
             }
             dst[dstOff + i * cols + j] = acc;
@@ -455,7 +524,7 @@ public final class LaminartEquations {
 
     private void reductions(Area a) {
         var fz = new double[n * K];
-        for (int i = 0; i < n * K; i++) fz[i] = r(bigF(a.z[i]));
+        for (int i = 0; i < n * K; i++) fz[i] = r(bigFx(a.z[i]));
         for (int k = 0; k < K; k++) {
             int o = k * n;
             java.util.Arrays.fill(a.wMinusM, o, o + n, 0);
@@ -465,7 +534,7 @@ public final class LaminartEquations {
                 double tp = 0, tm = 0;
                 for (int rr = 0; rr < K; rr++) {
                     tp = r(tp + r(a.tPlus[rr][k] * a.s[rr * n + i]));
-                    tm = r(tm + r(T_MINUS[rr][k] * a.s[rr * n + i]));
+                    tm = r(tm + r(ex.tMinusScale() * T_MINUS[rr][k] * a.s[rr * n + i]));
                 }
                 a.tpS[o + i] = tp;
                 a.tmS[o + i] = tm;
@@ -479,15 +548,16 @@ public final class LaminartEquations {
             // eq 19 (additive): -m + eta- x - m f(sum W- m)
             double fm = f(a.wMinusM[c]);
             double rm = r(r(-a.m[c] + r(ETA_MINUS * a.x[c])) - r(a.m[c] * fm));
-            record(Pop.M, DELTA_M * (1 + fm), rm * DELTA_M, dt, i);
-            a.mN[c] = r(a.m[c] + r(dt * r(DELTA_M * rm)));
+            double dM = DELTA_M * ex.speed(), dZ = DELTA_Z * ex.speed();
+            record(Pop.M, dM * (1 + fm), rm * dM, dt, i);
+            a.mN[c] = r(a.m[c] + r(dt * r(dM * rm)));
             // eq 20: -z + (1 - z)(lambda [y]+ + sum H F(z) + a_excit att) - (z + psi) sum_r T+ s
-            double p = r(r(r(params.lambda() * pos(a.y[c])) + a.hF[c]) + r(A_EXCIT * att[i]));
-            double rz = r(r(-a.z[c] + r((1 - a.z[c]) * p)) - r((a.z[c] + PSI) * a.tpS[c]));
-            record(Pop.Z, DELTA_Z * (1 + p + a.tpS[c]), rz * DELTA_Z, dt, i);
-            a.zN[c] = r(a.z[c] + r(dt * r(DELTA_Z * rz)));
+            double p = r(r(r(params.lambda() * pos(a.y[c])) + a.hF[c]) + r(ex.aExcit() * att[i]));
+            double rz = r(r(-a.z[c] + r((1 - a.z[c]) * p)) - r((a.z[c] + ex.psi()) * a.tpS[c]));
+            record(Pop.Z, dZ * (1 + p + a.tpS[c]), rz * dZ, dt, i);
+            a.zN[c] = r(a.z[c] + r(dt * r(dZ * rz)));
             // eq 21 (additive, sum over r class T): -s + sum H F(z) + a_inhib att - s sum_r T- s
-            double rs = r(r(r(-a.s[c] + a.hF[c]) + r(A_INHIB * att[i])) - r(a.s[c] * a.tmS[c]));
+            double rs = r(r(r(-a.s[c] + a.hF[c]) + r(ex.aInhib() * att[i])) - r(a.s[c] * a.tmS[c]));
             record(Pop.S, DELTA_S * (1 + a.tmS[c]), rs * DELTA_S, dt, i);
             a.sN[c] = r(a.s[c] + r(dt * r(DELTA_S * rs)));
         }
@@ -561,7 +631,7 @@ public final class LaminartEquations {
             convSite(off, 0, doogNeg[k], ll, 0, false); // eq 9, [-D]+
             for (int i = 0; i < n; i++) sk[k][i] = r(GAMMA * pos(r(r(rr[i] + ll[i]) - Math.abs(r(rr[i] - ll[i]))))); // eq 11
         }
-        for (int k = 0; k < K; k++) for (int i = 0; i < n; i++) v1.c[k * n + i] = r(sk[k][i] + sk[k + K][i]); // eq 12
+        for (int k = 0; k < K; k++) for (int i = 0; i < n; i++) v1.c[k * n + i] = r(ex.cGain() * r(sk[k][i] + sk[k + K][i])); // eq 12
     }
 
     /** K55 stage: x_V2, x_V1, y_V2, y_V1 at equilibrium, from the current m, z and C. */
@@ -576,18 +646,18 @@ public final class LaminartEquations {
         for (int c = 0; c < n * K && withV2; c++) { // eq 22 at equilibrium
             int i = c % n;
             double v12 = mutations.contains(Mutation.DROP_V12X) ? 0 : V12_6;
-            double p = r(r(r(v12 * bigF(v1.z[c])) + r(PHI * bigF(v2.z[c]))) + att[i]);
+            double p = r(r(r(v12 * bigFx(v1.z[c])) + r(ex.phi() * bigFx(v2.z[c]))) + r(ex.attX() * att[i]));
             v2.x[c] = r(p / r(1 + p));
         }
         for (int c = 0; c < n * K; c++) { // eq 15
             int i = c % n;
             double v21 = mutations.contains(Mutation.DROP_V21) ? 0 : params.v21();
-            double p = r(r(r(r(ALPHA * v1.c[c]) + r(PHI * bigF(v1.z[c]))) + r(v21 * v2.x[c])) + att[i]);
+            double p = r(r(r(r(ALPHA * v1.c[c]) + r(ex.phi() * bigFx(v1.z[c]))) + r(v21 * v2.x[c])) + r(ex.attX() * att[i]));
             v1.x[c] = r(p / r(1 + p));
         }
         for (int c = 0; c < n * K && withV2; c++) { // eq 23 at equilibrium
             double v12 = mutations.contains(Mutation.DROP_V12Y) ? 0 : params.v12Y();
-            double p = r(r(v12 * bigF(v1.z[c])) + r(ETA_PLUS * v2.x[c]));
+            double p = r(r(v12 * bigFx(v1.z[c])) + r(ETA_PLUS * v2.x[c]));
             double q = f(v2.wPlusM[c]);
             v2.y[c] = r(r(p - q) / r(r(1 + p) + q));
         }

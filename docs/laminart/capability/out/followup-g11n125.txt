@@ -1,0 +1,141 @@
+C1 stable rest, setting g11n125 [Params[tPlusV2Scale=0.6296, v21=1.0, v12Y=5.0, lambda=0.9897, kernelSeed=0] Options[hV2Scale=0.9429, reflect=false, symmetrisedW=false, tPlusV1Scale=0.7801, hV1Scale=0.9429, wMinusScale=3.9212] Extras[wPlusScale=0.5254 tMinusScale=1.172 psi=0.5551 gammaF=0.2582 cGain=17.7277 phi=2.1942] attScale=1.0]
+SAMPLE c1 offset 0 pass=true endMax=0.0078 t=448.0 conv=false
+SAMPLE c1 offset 1 pass=true endMax=0.0079 t=424.0 conv=false
+SAMPLE c1 offset 2 pass=true endMax=0.0078 t=430.0 conv=false
+SAMPLE c1 offset 3 pass=true endMax=0.0078 t=460.0 conv=false
+SAMPLE c1 offset 4 pass=true endMax=0.0080 t=478.0 conv=false
+SAMPLE c1 offset 5 pass=true endMax=0.0078 t=444.0 conv=false
+SAMPLE c1 offset 6 pass=true endMax=0.0079 t=450.0 conv=false
+SAMPLE c1 offset 7 pass=true endMax=0.0079 t=422.0 conv=false
+SAMPLE c1 offset 8 pass=true endMax=0.0079 t=460.0 conv=false
+SAMPLE c1 offset 9 pass=true endMax=0.0078 t=444.0 conv=false
+SAMPLE c1 offset 10 pass=true endMax=0.0078 t=416.0 conv=false
+SAMPLE c1 offset 11 pass=true endMax=0.0079 t=424.0 conv=false
+SAMPLE c1 decay 0 pass=true endMax=0.0000 t=681.2 conv=true
+SAMPLE c1 decay 1 pass=true endMax=0.0054 t=609.6 conv=true
+SAMPLE c1 decay 2 pass=true endMax=0.0087 t=1337.7 conv=true
+SAMPLE c1 decay 3 pass=true endMax=0.0000 t=684.5 conv=true
+SAMPLE c1 decay 4 pass=true endMax=0.0000 t=615.0 conv=true
+SAMPLE c1 decay 5 pass=true endMax=0.0030 t=969.7 conv=true
+SAMPLE c1 decay 6 pass=true endMax=0.0000 t=1116.7 conv=true
+SAMPLE c1 decay 7 pass=true endMax=0.0000 t=630.2 conv=true
+SAMPLE c1 decay 8 pass=true endMax=0.0003 t=630.0 conv=true
+SAMPLE c1 decay 9 pass=true endMax=0.0005 t=726.1 conv=true
+SAMPLE c1 decay 10 pass=true endMax=0.0001 t=869.7 conv=true
+SAMPLE c1 decay 11 pass=true endMax=0.0002 t=801.1 conv=true
+  offset    pass 12/12, exact 95% lower bound 0.735 -> met
+  decay     pass 12/12, exact 95% lower bound 0.735 -> met
+C1 MET
+(c1od, n=12, seed=1, cap=2500 tol=1e-05, 241 s)
+C2a contour completion on a line, setting g11n125 [Params[tPlusV2Scale=0.6296, v21=1.0, v12Y=5.0, lambda=0.9897, kernelSeed=0] Options[hV2Scale=0.9429, reflect=false, symmetrisedW=false, tPlusV1Scale=0.7801, hV1Scale=0.9429, wMinusScale=3.9212] Extras[wPlusScale=0.5254 tMinusScale=1.172 psi=0.5551 gammaF=0.2582 cGain=17.7277 phi=2.1942] attScale=1.0]
+SAMPLE c2a 0 gap=false g=0 I=0.163 lineV2=0.405 gapV2=NaN gapV1=NaN outV1=0.083 outV2=0.136 pass=true t=923 conv=true
+SAMPLE c2a 1 gap=true g=3 I=0.236 lineV2=0.422 gapV2=0.371 gapV1=0.175 outV1=0.099 outV2=0.145 pass=true t=1005 conv=true
+SAMPLE c2a 2 gap=false g=0 I=0.291 lineV2=0.429 gapV2=NaN gapV1=NaN outV1=0.110 outV2=0.150 pass=true t=644 conv=true
+SAMPLE c2a 3 gap=true g=4 I=0.166 lineV2=0.401 gapV2=0.231 gapV1=0.134 outV1=0.085 outV2=0.134 pass=true t=783 conv=true
+SAMPLE c2a 4 gap=false g=0 I=0.221 lineV2=0.427 gapV2=NaN gapV1=NaN outV1=0.096 outV2=0.145 pass=true t=663 conv=true
+SAMPLE c2a 5 gap=true g=5 I=0.290 lineV2=0.416 gapV2=0.230 gapV1=0.174 outV1=0.109 outV2=0.143 pass=true t=666 conv=true
+SAMPLE c2a 6 gap=false g=0 I=0.143 lineV2=0.182 gapV2=NaN gapV1=NaN outV1=0.083 outV2=0.074 pass=false t=951 conv=true
+SAMPLE c2a 7 gap=true g=4 I=0.118 lineV2=0.398 gapV2=0.231 gapV1=0.144 outV1=0.108 outV2=0.157 pass=true t=1946 conv=true
+SAMPLE c2a 8 gap=false g=0 I=0.192 lineV2=0.420 gapV2=NaN gapV1=NaN outV1=0.090 outV2=0.142 pass=true t=739 conv=true
+SAMPLE c2a 9 gap=true g=5 I=0.246 lineV2=0.419 gapV2=0.233 gapV1=0.162 outV1=0.102 outV2=0.145 pass=true t=634 conv=true
+SAMPLE c2a 10 gap=false g=0 I=0.239 lineV2=0.426 gapV2=NaN gapV1=NaN outV1=0.100 outV2=0.147 pass=true t=635 conv=true
+SAMPLE c2a 11 gap=true g=5 I=0.293 lineV2=0.420 gapV2=0.233 gapV1=0.175 outV1=0.109 outV2=0.147 pass=true t=654 conv=true
+SAMPLE c2a 12 gap=false g=0 I=0.147 lineV2=0.285 gapV2=NaN gapV1=NaN outV1=0.083 outV2=0.085 pass=true t=1170 conv=true
+SAMPLE c2a 13 gap=true g=3 I=0.196 lineV2=0.411 gapV2=0.256 gapV1=0.152 outV1=0.090 outV2=0.140 pass=true t=788 conv=true
+SAMPLE c2a 14 gap=false g=0 I=0.270 lineV2=0.431 gapV2=NaN gapV1=NaN outV1=0.107 outV2=0.149 pass=true t=608 conv=true
+SAMPLE c2a 15 gap=true g=4 I=0.267 lineV2=0.427 gapV2=0.372 gapV1=0.178 outV1=0.106 outV2=0.148 pass=true t=1398 conv=true
+SAMPLE c2a 16 gap=false g=0 I=0.121 lineV2=0.188 gapV2=NaN gapV1=NaN outV1=0.084 outV2=0.076 pass=false t=750 conv=true
+SAMPLE c2a 17 gap=true g=4 I=0.175 lineV2=0.406 gapV2=0.235 gapV1=0.146 outV1=0.107 outV2=0.159 pass=true t=886 conv=true
+SAMPLE c2a 18 gap=false g=0 I=0.168 lineV2=0.408 gapV2=NaN gapV1=NaN outV1=0.084 outV2=0.137 pass=true t=848 conv=true
+SAMPLE c2a 19 gap=true g=4 I=0.222 lineV2=0.416 gapV2=0.247 gapV1=0.163 outV1=0.096 outV2=0.142 pass=true t=668 conv=true
+SAMPLE c2a 20 gap=false g=0 I=0.296 lineV2=0.433 gapV2=NaN gapV1=NaN outV1=0.110 outV2=0.150 pass=true t=632 conv=true
+SAMPLE c2a 21 gap=true g=5 I=0.145 lineV2=0.397 gapV2=0.214 gapV1=0.132 outV1=0.084 outV2=0.131 pass=true t=751 conv=true
+SAMPLE c2a 22 gap=false g=0 I=0.199 lineV2=0.422 gapV2=NaN gapV1=NaN outV1=0.092 outV2=0.143 pass=true t=712 conv=true
+SAMPLE c2a 23 gap=true g=3 I=0.216 lineV2=0.418 gapV2=0.369 gapV1=0.160 outV1=0.094 outV2=0.143 pass=true t=1167 conv=true
+  line interior V2 plane 1: 0.3920 [0.3625, 0.4215] n=24
+  gap middle V2 plane 1:    0.2685 [0.2288, 0.3082] n=12
+  outside max V1/V2:        0.1369 [0.1278, 0.1459] n=24
+  parts: present 22/24, filled 12/12, no spread 24/24
+  joint     pass 22/24, exact 95% lower bound 0.730 -> met
+C2a MET
+(c2a, n=24, seed=1, cap=2500 tol=1e-05, 116 s)
+=== print, for comparison ===
+C3 attention, setting print [Params[tPlusV2Scale=0.625, v21=1.0, v12Y=5.0, lambda=1.5, kernelSeed=0] Options[hV2Scale=1.0, reflect=false, symmetrisedW=false] Extras[default] attScale=1.0]
+SAMPLE c3 0 V1 attA 0.0852 noA 0.1275 attB 0.1155 noB 0.1156 | V2 attA 0.2854 noA 0.2908 attB 0.2892 noB 0.2893 conv=0
+SAMPLE c3 1 V1 attA 0.0564 noA 0.0995 attB 0.0861 noB 0.0862 | V2 attA 0.2600 noA 0.2562 attB 0.2560 noB 0.2560 conv=0
+SAMPLE c3 2 V1 attA 0.0515 noA 0.0721 attB 0.0556 noB 0.0557 | V2 attA 0.2800 noA 0.2635 attB 0.2511 noB 0.2511 conv=0
+SAMPLE c3 3 V1 attA 0.0725 noA 0.1067 attB 0.0779 noB 0.0794 | V2 attA 0.2845 noA 0.2860 attB 0.2317 noB 0.2319 conv=0
+SAMPLE c3 4 V1 attA 0.0793 noA 0.1138 attB 0.1170 noB 0.0792 | V2 attA 0.3052 noA 0.3039 attB 0.3170 noB 0.3215 conv=0
+SAMPLE c3 5 V1 attA 0.0474 noA 0.0590 attB 0.0472 noB 0.0473 | V2 attA 0.2772 noA 0.2460 attB 0.2310 noB 0.2310 conv=0
+SAMPLE c3 6 V1 attA 0.0781 noA 0.0871 attB 0.0799 noB 0.1565 | V2 attA 0.2447 noA 0.2381 attB 0.2457 noB 0.3008 conv=0
+SAMPLE c3 7 V1 attA 0.0884 noA 0.1465 attB 0.1294 noB 0.1295 | V2 attA 0.2977 noA 0.2736 attB 0.2812 noB 0.2814 conv=0
+SAMPLE c3 8 V1 attA 0.0921 noA 0.1237 attB 0.0998 noB 0.0999 | V2 attA 0.2645 noA 0.2667 attB 0.3143 noB 0.3143 conv=0
+SAMPLE c3 9 V1 attA 0.0572 noA 0.0799 attB 0.0974 noB 0.0976 | V2 attA 0.2480 noA 0.2553 attB 0.2521 noB 0.2521 conv=0
+SAMPLE c3 10 V1 attA 0.0539 noA 0.0976 attB 0.0793 noB 0.0792 | V2 attA 0.2750 noA 0.2563 attB 0.2989 noB 0.2990 conv=0
+SAMPLE c3 11 V1 attA 0.0658 noA 0.0986 attB 0.0988 noB 0.0989 | V2 attA 0.2971 noA 0.2805 attB 0.2708 noB 0.2708 conv=1
+  attended / none, V1 0.6829 [0.6374, 0.7345] n=12
+  attended / none, V2 1.0318 [1.0069, 1.0593] n=12
+  unattended bar attended-run / none, V1 0.9635 [0.8185, 1.1022] n=12   V2 0.9818 [0.9485, 0.9999] n=12
+  converged 1/12
+SAMPLE c3alone 0 maxZ=0.1378 conv=1
+SAMPLE c3alone 1 maxZ=0.1347 conv=1
+SAMPLE c3alone 2 maxZ=0.1314 conv=1
+SAMPLE c3alone 3 maxZ=0.1331 conv=1
+SAMPLE c3alone 4 maxZ=0.1401 conv=1
+SAMPLE c3alone 5 maxZ=0.1381 conv=1
+SAMPLE c3alone 6 maxZ=0.1327 conv=1
+SAMPLE c3alone 7 maxZ=0.1310 conv=1
+  attention alone: largest z over all cells 0.1401, 8/8 positions subthreshold
+C3 enhancement NOT met, attention alone met -> NOT MET
+(c3, n=12, seed=1, cap=2500 tol=1e-05, 386 s)
+C4 Figs 1b and 3 orderings, setting print [Params[tPlusV2Scale=0.625, v21=1.0, v12Y=5.0, lambda=1.5, kernelSeed=0] Options[hV2Scale=1.0, reflect=false, symmetrisedW=false] Extras[default] attScale=1.0]
+  FIG1_LOW_FLANKERS  t=2471 conv=true
+  FIG1_LOW_ALONE     t=2500 conv=false
+  FIG3A              t=2084 conv=true
+  FIG3B              t=2146 conv=true
+  FIG3C              t=2500 conv=false
+  Fig 1b cells 17/18 with 0.2245 0.3061 without 0.1569 0.1709 -> ordering holds
+  Fig 3e bar alone 0.1583 cross 0.1524 iso 0.0995 -> ordering holds
+C4 MET
+(c4, n=12, seed=1, cap=2500 tol=1e-05, 177 s)
+=== tests ===
+[INFO] Tests run: 26, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.136 s -- in com.hellblazer.lamina.cortical.laminart.Rdr097ScorerTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.171 s -- in com.hellblazer.lamina.cortical.laminart.LaminartMeasureGuardTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.016 s -- in com.hellblazer.lamina.cortical.laminart.Rdr096PassRuleResultsTest
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.014 s -- in com.hellblazer.lamina.cortical.laminart.LaminartReadoutTest
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.913 s -- in com.hellblazer.lamina.cortical.laminart.Rdr097RunnerTest
+[INFO] Tests run: 30, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.098 s -- in com.hellblazer.lamina.cortical.laminart.Rdr098Phase2Test
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.696 s -- in com.hellblazer.lamina.cortical.laminart.Rdr097Phase2Test
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 12.40 s -- in com.hellblazer.lamina.cortical.laminart.LaminartTwoStartTest
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.433 s -- in com.hellblazer.lamina.cortical.laminart.Rdr098OutcomeTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.893 s -- in com.hellblazer.lamina.cortical.laminart.LaminartEquationsTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.322 s -- in com.hellblazer.lamina.cortical.laminart.LaminartEquationsLayer6OnlyTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 16.13 s -- in com.hellblazer.lamina.cortical.laminart.LaminartCircuitOptionsTest
+[INFO] Tests run: 56, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.501 s -- in com.hellblazer.lamina.cortical.laminart.Rdr098ScorerTest
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.129 s -- in com.hellblazer.lamina.cortical.laminart.Rdr097Phase2ReportTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.025 s -- in com.hellblazer.lamina.cortical.laminart.Rdr097RecordTest
+[INFO] Tests run: 22, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.544 s -- in com.hellblazer.lamina.cortical.laminart.Rdr098StabilityTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.070 s -- in com.hellblazer.lamina.cortical.laminart.LaminartReadoutRescoreTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in com.hellblazer.lamina.cortical.laminart.Rdr098SpreadTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in com.hellblazer.lamina.cortical.laminart.LaminartLatticeTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.318 s -- in com.hellblazer.lamina.cortical.laminart.Rdr098RescoreTest
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 11.16 s -- in com.hellblazer.lamina.cortical.laminart.Rdr096Step0Test
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.156 s -- in com.hellblazer.lamina.cortical.laminart.Rdr097StartsTest
+[INFO] Tests run: 44, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.484 s -- in com.hellblazer.lamina.cortical.laminart.Rdr097Phase0ReportTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.404 s -- in com.hellblazer.lamina.cortical.laminart.LaminartRdr098InertnessTest
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.002 s -- in com.hellblazer.lamina.cortical.laminart.LaminartParamsTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 12.31 s -- in com.hellblazer.lamina.cortical.laminart.LaminartAuditKitTest
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.099 s -- in com.hellblazer.lamina.cortical.laminart.LaminartKernelDrawTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.137 s -- in com.hellblazer.lamina.cortical.laminart.Rdr097TailDecodeTest
+[INFO] Tests run: 37, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.436 s -- in com.hellblazer.lamina.cortical.laminart.LaminartRdr097SwitchesTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 28.61 s -- in com.hellblazer.lamina.cortical.laminart.LaminartAuditStimuliTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.900 s -- in com.hellblazer.lamina.cortical.laminart.LaminartRunRecordTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in com.hellblazer.lamina.cortical.laminart.LaminartGateScoreRunsTest
+[INFO] Tests run: 36, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.714 s -- in com.hellblazer.lamina.cortical.laminart.Rdr096Step0ScorerTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.290 s -- in com.hellblazer.lamina.cortical.laminart.Rdr098Phase1ReportTest
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.600 s -- in com.hellblazer.lamina.cortical.laminart.LaminartCapabilityTest
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.188 s -- in com.hellblazer.lamina.cortical.laminart.Rdr096VariantsTest
+[INFO] Tests run: 27, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.832 s -- in com.hellblazer.lamina.cortical.laminart.Rdr098Phase1Test
+[INFO] Tests run: 30, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in com.hellblazer.lamina.cortical.laminart.Rdr097Phase0VerdictsTest
+[INFO] Tests run: 820, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS

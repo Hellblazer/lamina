@@ -68,6 +68,42 @@ public final class LaminartCircuit {
     static final float[][] T_MINUS = {{.2719f, .0388f}, // eq 21 p. 26
                                       {.0428f, .2506f}}; // eq 21 p. 26
 
+    /**
+     * The levers of lamina-n9v (the capability setting, docs/laminart/capability/README.md), one factor or value each.
+     * {@link #PRINT} holds the printed constants, and a circuit built with it is the printed circuit bit for bit (every
+     * factor is exactly 1 and every value is the constant's own). {@code wPlusScale} and {@code wMinusScale} scale every tap
+     * of the W+ (eq 18) and W- (eq 19) kernels, {@code hV1Scale} and {@code hV2Scale} every tap of the layer 2/3 H kernel
+     * of that area (eq 20, and eq 21's drive), {@code tPlusV1Scale} the V1 T+ matrix, {@code tPlusV2Scale} V2's T+ as a factor
+     * on the printed matrix (printed 0.625), {@code tMinusScale} the T- matrix of both areas, {@code psi} eq 20's psi,
+     * {@code gamma} eq 13's Gamma (printed 0.2: every F, in both areas), {@code lambda} eq 20's lambda, {@code phi} eq 14's
+     * and eq 22's phi, {@code cGain} a factor on the complex-cell output C of eq 12.
+     */
+    public record Options(float wPlusScale, float wMinusScale, float hV1Scale, float hV2Scale, float tPlusV1Scale,
+                          float tPlusV2Scale, float tMinusScale, float psi, float gamma, float lambda, float phi,
+                          float cGain) {
+        public static final Options PRINT = new Options(1f, 1f, 1f, 1f, 1f, T_PLUS_V2_SCALE, 1f, PSI, THETA_F, LAMBDA, PHI, 1f);
+
+        public Options {
+            for (float v : new float[] {wPlusScale, wMinusScale, hV1Scale, hV2Scale, tPlusV1Scale, tPlusV2Scale, tMinusScale,
+                                        psi, gamma, lambda, phi, cGain}) {
+                if (!Float.isFinite(v) || v < 0f) throw new IllegalArgumentException("an option must be finite and not negative: " + v);
+            }
+        }
+
+        public Options withWPlusScale(float v) { return new Options(v, wMinusScale, hV1Scale, hV2Scale, tPlusV1Scale, tPlusV2Scale, tMinusScale, psi, gamma, lambda, phi, cGain); }
+        public Options withWMinusScale(float v) { return new Options(wPlusScale, v, hV1Scale, hV2Scale, tPlusV1Scale, tPlusV2Scale, tMinusScale, psi, gamma, lambda, phi, cGain); }
+        public Options withHV1Scale(float v) { return new Options(wPlusScale, wMinusScale, v, hV2Scale, tPlusV1Scale, tPlusV2Scale, tMinusScale, psi, gamma, lambda, phi, cGain); }
+        public Options withHV2Scale(float v) { return new Options(wPlusScale, wMinusScale, hV1Scale, v, tPlusV1Scale, tPlusV2Scale, tMinusScale, psi, gamma, lambda, phi, cGain); }
+        public Options withTPlusV1Scale(float v) { return new Options(wPlusScale, wMinusScale, hV1Scale, hV2Scale, v, tPlusV2Scale, tMinusScale, psi, gamma, lambda, phi, cGain); }
+        public Options withTPlusV2Scale(float v) { return new Options(wPlusScale, wMinusScale, hV1Scale, hV2Scale, tPlusV1Scale, v, tMinusScale, psi, gamma, lambda, phi, cGain); }
+        public Options withTMinusScale(float v) { return new Options(wPlusScale, wMinusScale, hV1Scale, hV2Scale, tPlusV1Scale, tPlusV2Scale, v, psi, gamma, lambda, phi, cGain); }
+        public Options withPsi(float v) { return new Options(wPlusScale, wMinusScale, hV1Scale, hV2Scale, tPlusV1Scale, tPlusV2Scale, tMinusScale, v, gamma, lambda, phi, cGain); }
+        public Options withGamma(float v) { return new Options(wPlusScale, wMinusScale, hV1Scale, hV2Scale, tPlusV1Scale, tPlusV2Scale, tMinusScale, psi, v, lambda, phi, cGain); }
+        public Options withLambda(float v) { return new Options(wPlusScale, wMinusScale, hV1Scale, hV2Scale, tPlusV1Scale, tPlusV2Scale, tMinusScale, psi, gamma, v, phi, cGain); }
+        public Options withPhi(float v) { return new Options(wPlusScale, wMinusScale, hV1Scale, hV2Scale, tPlusV1Scale, tPlusV2Scale, tMinusScale, psi, gamma, lambda, v, cGain); }
+        public Options withCGain(float v) { return new Options(wPlusScale, wMinusScale, hV1Scale, hV2Scale, tPlusV1Scale, tPlusV2Scale, tMinusScale, psi, gamma, lambda, phi, v); }
+    }
+
     /** One area's m, z, s, x, y state offsets and its five scratch reductions, in cells per member. */
     private record Area(int m, int z, int s, int x, int y, int wMinusM, int wPlusM, int hF, int tPlusS, int tMinusS) {
         /** Five state variables from {@code state} and five reductions from {@code scratch}, each nk cells. */
@@ -92,6 +128,7 @@ public final class LaminartCircuit {
     private final Area one, two;
     private final int uPlus, uMinus, att;
     private final Signal hill;
+    private final Options o;
 
     /** V1 alone (Phase 2). */
     public LaminartCircuit(LaminartLattice lattice, int batch, LaminartKernels kernels) {
@@ -100,15 +137,22 @@ public final class LaminartCircuit {
 
     /** V1 and V2 (Phase 3); {@code v2Kernels} null for V1 alone. */
     public LaminartCircuit(LaminartLattice lattice, int batch, LaminartKernels v1Kernels, LaminartKernels v2Kernels) {
+        this(lattice, batch, v1Kernels, v2Kernels, Options.PRINT);
+    }
+
+    /** V1 and V2 with the capability levers of {@code options}; {@link Options#PRINT} is the printed circuit. */
+    public LaminartCircuit(LaminartLattice lattice, int batch, LaminartKernels v1Kernels, LaminartKernels v2Kernels,
+                           Options options) {
         if (lattice.orientations() != T_PLUS.length) {
             throw new IllegalArgumentException("T is " + T_PLUS.length + " x " + T_PLUS.length + ", lattice has "
                                                + lattice.orientations() + " orientations");
         }
+        this.o = options;
         this.lattice = lattice;
         this.batch = batch;
         this.n = lattice.planeCells();
         this.nk = lattice.cells();
-        this.frontEnd = new LaminartFrontEnd(lattice, batch);
+        this.frontEnd = new LaminartFrontEnd(lattice, batch, options.cGain());
         this.hill = Signal.hill(0f, NEXP, (float) Math.pow(NU, NEXP), false); // eq 16: mu w^n / (nu^n + w^n)
 
         vPlus = 0;
@@ -130,15 +174,15 @@ public final class LaminartCircuit {
         // eq 14 with V21 x_V2 (absent with no V2); eq 15: x = P / (1 + P)
         Term v21 = new Linear(V21, Source.otherCur(two.x() * batch));
         Term[] x1Drives = withV2
-                          ? new Term[] {new Linear(ALPHA, cur(c)), new Rectified(PHI, cur(one.z()), THETA_F),
+                          ? new Term[] {new Linear(ALPHA, cur(c)), new Rectified(o.phi(), cur(one.z()), o.gamma()),
                                         new Linear(1f, in(att)), v21}
-                          : new Term[] {new Linear(ALPHA, cur(c)), new Rectified(PHI, cur(one.z()), THETA_F),
+                          : new Term[] {new Linear(ALPHA, cur(c)), new Rectified(o.phi(), cur(one.z()), o.gamma()),
                                         new Linear(1f, in(att))};
         // eq 18: y = (P - Q) / (1 + P + Q), P = C + eta+ x, Q = f(sum W+ m)
         Term[] y1Drives = {new Linear(1f, cur(c)), new Linear(ETA_PLUS, cur(one.x()))};
         Layer[] v1Layers = layers(one, x1Drives, y1Drives);
         WeightedSum[] fb = frontEnd.feedback(cur(one.x()), a * batch, bSum * batch);
-        WeightedSum[] v1Sums = sums(one, v1Kernels, 1f);
+        WeightedSum[] v1Sums = sums(one, v1Kernels, o.tPlusV1Scale(), o.hV1Scale());
         WeightedSum[] all1 = concat(fb, v1Sums);
         this.v1 = new CorticalModule(c + nk, one.tMinusS() + nk, batch, new Total[0], all1, new Masking[0],
                                      concat(new Layer[] {lgnPlus, lgnMinus}, v1Layers));
@@ -146,13 +190,13 @@ public final class LaminartCircuit {
         Projection projection;
         if (withV2) {
             // eq 22: x_V2 = P / (1 + P), P = V12^6 F(z_V1) + phi F(z_V2) + att
-            Term v12x = new Rectified(V12_6, Source.otherCur(one.z() * batch), THETA_F);
+            Term v12x = new Rectified(V12_6, Source.otherCur(one.z() * batch), o.gamma());
             // eq 23: y_V2 = (P - Q) / (1 + P + Q), P = V12^4 F(z_V1) + eta+ x_V2, Q = f(sum W+ m_V2)
-            Term v12y = new Rectified(V12_4, Source.otherCur(one.z() * batch), THETA_F);
-            Term[] x2Drives = {v12x, new Rectified(PHI, cur(two.z()), THETA_F), new Linear(1f, in(att))};
+            Term v12y = new Rectified(V12_4, Source.otherCur(one.z() * batch), o.gamma());
+            Term[] x2Drives = {v12x, new Rectified(o.phi(), cur(two.z()), o.gamma()), new Linear(1f, in(att))};
             Term[] y2Drives = {v12y, new Linear(ETA_PLUS, cur(two.x()))};
             this.v2 = new CorticalModule(two.y() + nk, two.tMinusS() + nk, batch, new Total[0],
-                                         sums(two, v2Kernels, T_PLUS_V2_SCALE), new Masking[0],
+                                         sums(two, v2Kernels, o.tPlusV2Scale(), o.hV2Scale()), new Masking[0],
                                          layers(two, x2Drives, y2Drives));
             projection = new Projection(new Term[] {v12x, v12y}, new Term[] {v21}, new Habituated[0],
                                         new Habituated[0]);
@@ -171,8 +215,8 @@ public final class LaminartCircuit {
                                    new Term[] {new Linear(ETA_MINUS, cur(ar.x()))},
                                    new Term[] {new Hill(MU, sc(ar.wMinusM()), hill)});
         // eq 20: -z + (1 - z)(lambda [y]+ + sum H F(z) + a_excit att) - (z + psi) sum_r T+ s
-        Layer layer23z = integrated(ar.z(), new Shunt(1f, 1f, PSI, 1f / DELTA_Z),
-                                    new Term[] {new Rectified(LAMBDA, cur(ar.y()), 0f), new Linear(1f, sc(ar.hF())),
+        Layer layer23z = integrated(ar.z(), new Shunt(1f, 1f, o.psi(), 1f / DELTA_Z),
+                                    new Term[] {new Rectified(o.lambda(), cur(ar.y()), 0f), new Linear(1f, sc(ar.hF())),
                                                 new Linear(A_EXCIT, in(att))},
                                     new Term[] {new Linear(1f, sc(ar.tPlusS()))});
         // eq 21, additive: -s + sum H F(z) + a_inhib att - s sum_r T- s
@@ -186,17 +230,20 @@ public final class LaminartCircuit {
     }
 
     /** One area's reductions: sum W- m, sum W+ m, sum H F(z) (same orientation), sum T+ s (scaled), sum T- s. */
-    private WeightedSum[] sums(Area ar, LaminartKernels kernels, float tPlusScale) {
+    private WeightedSum[] sums(Area ar, LaminartKernels kernels, float tPlusScale, float hScale) {
         int wr = kernels.wRadius(), hr = kernels.hRadius();
+        double wp = o.wPlusScale(), wm = o.wMinusScale(), hs = hScale, tm = o.tMinusScale();
         return new WeightedSum[] {
-        new WeightedSum(new Linear(1f, cur(ar.m())), lattice.orientedRows(wr, kernels.wMinus()), ar.wMinusM() * batch),
-        new WeightedSum(new Linear(1f, cur(ar.m())), lattice.orientedRows(wr, kernels.wPlus()), ar.wPlusM() * batch),
-        new WeightedSum(new Rectified(1f, cur(ar.z()), THETA_F), // F(z), eq 13
-                        lattice.orientedRows(hr, (r, k, dr, dc) -> r == k ? kernels.h().at(r, k, dr, dc) : 0),
+        new WeightedSum(new Linear(1f, cur(ar.m())), lattice.orientedRows(wr, (r, k, dr, dc) -> wm * kernels.wMinus().at(r, k, dr, dc)),
+                        ar.wMinusM() * batch),
+        new WeightedSum(new Linear(1f, cur(ar.m())), lattice.orientedRows(wr, (r, k, dr, dc) -> wp * kernels.wPlus().at(r, k, dr, dc)),
+                        ar.wPlusM() * batch),
+        new WeightedSum(new Rectified(1f, cur(ar.z()), o.gamma()), // F(z), eq 13
+                        lattice.orientedRows(hr, (r, k, dr, dc) -> r == k ? hs * kernels.h().at(r, k, dr, dc) : 0),
                         ar.hF() * batch),
         new WeightedSum(new Linear(1f, cur(ar.s())),
                         lattice.orientedRows(0, (r, k, dr, dc) -> tPlusScale * T_PLUS[r][k]), ar.tPlusS() * batch),
-        new WeightedSum(new Linear(1f, cur(ar.s())), lattice.orientedRows(0, (r, k, dr, dc) -> T_MINUS[r][k]),
+        new WeightedSum(new Linear(1f, cur(ar.s())), lattice.orientedRows(0, (r, k, dr, dc) -> tm * T_MINUS[r][k]),
                         ar.tMinusS() * batch)};
     }
 

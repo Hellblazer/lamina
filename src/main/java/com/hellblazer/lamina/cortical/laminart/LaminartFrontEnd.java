@@ -50,10 +50,15 @@ public final class LaminartFrontEnd {
     private final SparseRows g;
     private final SparseRows[] dPos, dNeg; // [D^(k)]+ and [-D^(k)]+, k = 0 .. 2K-1
     private final float[] on, r, l, s;
+    private final float cGain;
 
-    public LaminartFrontEnd(LaminartLattice lattice, int batch) {
+    public LaminartFrontEnd(LaminartLattice lattice, int batch) { this(lattice, batch, 1f); }
+
+    /** @param cGain a factor on the complex-cell output C of eq 12; 1 is the printed circuit, bit for bit; lamina-n9v. */
+    public LaminartFrontEnd(LaminartLattice lattice, int batch, float cGain) {
         this.lattice = lattice;
         this.batch = batch;
+        this.cGain = cGain;
         this.g = lattice.planeRows(G_RADIUS, LaminartFrontEnd::gauss);
         int kk = 2 * lattice.orientations(); // eq 10 p. 22: k = 1 .. 2K
         dPos = new SparseRows[kk];
@@ -151,7 +156,7 @@ public final class LaminartFrontEnd {
         for (int t = 0; t < half; t++) {
             int lo = t * plane, hi = lo + half * plane;
             for (int k = 0; k < plane; k++) {
-                c[cOff + lo + k] = s[lo + k] + s[hi + k]; // eq 12
+                c[cOff + lo + k] = cGain * (s[lo + k] + s[hi + k]); // eq 12 (cGain 1 is the print)
             }
         }
     }
