@@ -1,0 +1,48 @@
+seed 5, calibrated start, resetfast learning, alpha 1.0 (1.00e+03 x the printed rate: a departure from RDR-100), 6 passes of at most 100, assignment unchanged at 3 consecutive checkpoints (357 s)
+structured W(0), reference
+  recognized 205 of 205 = 1.0000 [0.9816, 1.0000]; injective 205, stable 205, distinct winners 205, no winner 0
+  order 1.0000 [0.9924, 1.0000] (500 of 500 sampled pairs)
+  noise 10% 1.0000 [0.9936, 1.0000] (600 of 600)
+  noise 20% 0.9717 [0.9551, 0.9822] (583 of 600)
+  noise 30% 0.8300 [0.7979, 0.8579] (498 of 600)
+calibrated start, before learning
+  recognized 39 of 205 = 0.1902 [0.1424, 0.2495]; injective 45, stable 155, distinct winners 99, no winner 0
+  order 0.8500 [0.8160, 0.8786] (425 of 500 sampled pairs)
+  noise 10% 0.9233 [0.8992, 0.9420] (554 of 600)
+  noise 20% 0.8350 [0.8032, 0.8626] (501 of 600)
+  noise 30% 0.7633 [0.7277, 0.7956] (458 of 600)
+learned (resetfast), frozen float(hi - lo), read with no teacher and no search
+  recognized 114 of 205 = 0.5561 [0.4877, 0.6225]; injective 119, stable 195, distinct winners 128, no winner 0
+  order 0.8440 [0.8096, 0.8732] (422 of 500 sampled pairs)
+  noise 10% 0.9900 [0.9784, 0.9954] (594 of 600)
+  noise 20% 0.9633 [0.9451, 0.9757] (578 of 600)
+  noise 30% 0.8800 [0.8516, 0.9036] (528 of 600)
+trajectory
+passes	unique	distinct	no winner	churn	credit(this pass vs this assignment)	no-winner trials
+0	45	99	0	0	-	0
+1	127	136	0	127	0.663	5
+2	119	128	0	9	0.620	6
+3	119	128	0	1	0.624	5
+4	119	128	0	0	0.624	5
+5	119	128	0	0	0.624	5
+6	119	128	0	0	0.624	5
+credit: 0.6236 of all 1230 learning trials were won by the chunk finally assigned to the list (final assignment: 205 lists, 128 distinct chunks, 9 chunks hold more than one list, at most 17 on one chunk); last pass: 0 chunks won more than one list, no winner on 5 trials
+credit by pass (pass:fraction): 1:0.624 6:0.624 
+resets per pass (chunks shut, summed over the pass's 205 trials); 4-3-2-1 is KG14's list: 7, 3, 1, 1, 1, 0 on presentations 1 to 6
+pass	resets	trials with a reset	resets per trial	resets on 4-3-2-1	trials won by their own chunk	no-winner trials	committed chunks	lists held by >1 chunk	lists held by none	tagged chunks off their list's item set	seconds
+1	562	131	2.741	12	30	5	200	0	5	7	38.7
+2	226	76	1.102	0	30	6	201	1	5	7	24.0
+3	198	78	0.966	0	30	5	201	1	5	7	22.7
+4	197	77	0.961	0	30	5	201	1	5	7	22.7
+5	197	77	0.961	0	30	5	201	1	5	7	22.7
+6	197	77	0.961	0	30	5	201	1	5	7	22.8
+committed chunks at the end: 201 of 205
+captors at readout: 9 chunks hold more than one list, most 17 on one chunk, 86 lists on them; by chunk size (chunks/lists): 1-item 0/0 2-item 1/2 3-item 1/4 4-item 7/80
+resetfast:
+  recognized >= .99 with Wilson lower >= .95: 0.5561, lower 0.4877 -> FAIL
+  order >= .99: 0.8440 -> FAIL
+  noise 20 within 3 points of structured (0.9717 - .03 = 0.9417): 0.9633 -> pass
+  noise 30 within 5 points of structured (0.8300 - .05 = 0.7800): 0.8800 -> pass
+  noise 20 not below start (0.8350) by more than its half-width 0.0297: 0.9633 -> pass
+  noise 30 not below start (0.7633) by more than its half-width 0.0339: 0.8800 -> pass
+  bar NOT MET

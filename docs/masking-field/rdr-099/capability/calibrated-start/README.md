@@ -76,6 +76,10 @@ Learning does not make noise worse in either arm; it raises both. What it does n
 - Yet the frozen field read with no teacher has 130 distinct winners, and 8 chunks (7 of them 4-item) hold 83 of the 205 lists, one holds 17. The credit measure is .634 over all 8,405 learning trials: in about a third of the trials the chunk that learned the list, after its resets, is not the chunk the unaided competition picks for it. The reset steers learning to an untagged chunk; it does not change which chunk wins unaided, and a committed 4-item chunk keeps winning other 4-item lists when no teacher is there to shut it. Recognition without the teacher is capped by that, at .585 here.
 - The same pattern as `search-teacher/` (random start: 10/205), with the cap lifted from dead chunks (49 lists without a chunk there, 5 here) to unaided capture.
 
+## Follow-up run
+
+Reset plus fast commit (A = 1000), seed 5, one run: bar not met, recognized 114/205 = .556 [.488, .623], the same captors as without fast commit. See `reset-fast/`.
+
 ## Not run
 
 - Option 4 (the overlap or shape search at its best setting). Both arms fail by a wide margin (reset's Wilson upper end .651 against a required lower end of .95), the earlier search rounds ended at 80/205 or lower from the uniform start, and the earlier rounds cost about 20 minutes per setting. Not justified by these counts.

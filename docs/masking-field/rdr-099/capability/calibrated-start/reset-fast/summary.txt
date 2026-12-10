@@ -1,0 +1,17 @@
+## seed 5
+
+| field | recognized | order | noise 10% | noise 20% | noise 30% | distinct chunks | captured (chunks holding >1 list) | no winner |
+|---|---|---|---|---|---|---|---|---|
+| structured W(0) | 205/205 = 1.000 [0.982, 1.000] | 1.000 [0.992, 1.000] | 1.000 [0.994, 1.000] | 0.972 [0.955, 0.982] | 0.830 [0.798, 0.858] | 205 | 0 chunks, most 1 | 0 |
+| calibrated start | 39/205 = 0.190 [0.142, 0.249] | 0.850 [0.816, 0.879] | 0.923 [0.899, 0.942] | 0.835 [0.803, 0.863] | 0.763 [0.728, 0.796] | 99 | 54 chunks, most 10 | 0 |
+| resetfast, 6 passes | 114/205 = 0.556 [0.488, 0.622] | 0.844 [0.810, 0.873] | 0.990 [0.978, 0.995] | 0.963 [0.945, 0.976] | 0.880 [0.852, 0.904] | 128 | 9 chunks, most 17 | 0 |
+
+resetfast:
+  recognized >= .99 with Wilson lower >= .95: 0.5561, lower 0.4877 -> FAIL
+  order >= .99: 0.8440 -> FAIL
+  noise 20 within 3 points of structured (0.9717 - .03 = 0.9417): 0.9633 -> pass
+  noise 30 within 5 points of structured (0.8300 - .05 = 0.7800): 0.8800 -> pass
+  noise 20 not below start (0.8350) by more than its half-width 0.0297: 0.9633 -> pass
+  noise 30 not below start (0.7633) by more than its half-width 0.0339: 0.8800 -> pass
+  bar NOT MET
+

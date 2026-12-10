@@ -25,7 +25,8 @@ import java.util.concurrent.Future;
  * <li>start: the calibrated field's own score, frozen weights, the learned-assignment scoring of {@link Kg14CapabilityLearned#score};
  * <li>plain: the printed instar learner ({@link Kg14CapabilityLearned#learn}) to a plateau, no search;
  * <li>reset: the same with the supervised identity reset ({@code MatchKind.IDENTITY}, {@link Kg14CapabilityTeacher#learn}), horizon 300,
- * no fast commit; scored with no teacher and no search.
+ * no fast commit; scored with no teacher and no search;
+ * <li>resetfast: reset with the fast-commit law, A = 1000.
  * </ol>
  * Bar after learning: recognized at least 99 percent with a Wilson lower bound at least 95 percent; order at least 99 percent; noise
  * 20 and 30 percent within 3 and 5 points of the structured field's ({@link Kg14CapabilityLearned#bar}); and learning must not
@@ -35,6 +36,8 @@ public final class Kg14CapabilityCalibrated {
 
     static final double DT = Kg14Capability.DT;
     static final double HORIZON = 300;
+    /** The fast-commit gain A of arm {@code resetfast} (2dcbc0e, the fourth round's law; gamma 1, beta 0). */
+    static final float FAST_COMMIT = 1000f;
 
     private Kg14CapabilityCalibrated() {}
 
@@ -118,8 +121,8 @@ public final class Kg14CapabilityCalibrated {
                 for (String arm : arms) {
                     futures.add(pool.submit(() -> {
                         Arm a = arm.equals("plain") ? plain(start[k], seeds[k], alpha, maxPasses, every, quiet, structured[k], r0[k])
-                                                    : reset(start[k], seeds[k], alpha, maxPasses, every, quiet, structured[k], r0[k]);
-                        write(out, a, structured[k], r0[k], quiet, maxPasses);
+                                                    : reset(arm, arm.equals("resetfast") ? FAST_COMMIT : 0f, start[k], seeds[k], alpha, maxPasses, every, quiet, structured[k], r0[k]);
+                        write(out, a, structured[k], r0[k], start[k], quiet, maxPasses);
                         return a;
                     }));
                 }
@@ -156,14 +159,37 @@ public final class Kg14CapabilityCalibrated {
         return new Arm("plain", seed, run, run.score(), (System.nanoTime() - t0) / 1_000_000, "");
     }
 
-    static Arm reset(Kg14Description start, int seed, float alpha, int maxPasses, int every, int quiet, Score structured, Score r0) {
-        var cf = new Kg14CapabilityTeacher.Config(seed, 0f, HORIZON);
+    static Arm reset(String name, float fast, Kg14Description start, int seed, float alpha, int maxPasses, int every, int quiet, Score structured, Score r0) {
+        var cf = new Kg14CapabilityTeacher.Config(seed, fast, HORIZON);
         var r = Kg14CapabilityTeacher.learn(start, seed, cf, alpha, maxPasses, every, quiet, structured, r0);
-        String extra = Kg14CapabilityTeacher.resetsTable(r, 12) + String.format(Locale.ROOT, "committed chunks at the end: %d of %d%n", r.tags().committed(), r.run().assigned().length);
-        return new Arm("reset", seed, r.run(), r.run().score(), r.millis(), extra);
+        String extra = Kg14CapabilityTeacher.resetsTable(r, Integer.MAX_VALUE) + String.format(Locale.ROOT, "committed chunks at the end: %d of %d%n", r.tags().committed(), r.run().assigned().length);
+        return new Arm(name, seed, r.run(), r.run().score(), r.millis(), extra);
     }
 
-    static void write(Path out, Arm a, Score structured, Score r0, int quiet, int maxPasses) {
+    /** Captors at readout: chunks assigned more than one list, by chunk size, and the lists they hold. */
+    static String captors(int[] assigned, Kg14Description field) {
+        int[] count = new int[assigned.length];
+        for (int a : assigned) {
+            if (a >= 0) {
+                count[a]++;
+            }
+        }
+        int[] chunks = new int[Kg14Params.MAX_LIST + 1], lists = new int[Kg14Params.MAX_LIST + 1];
+        for (int c = 0; c < count.length; c++) {
+            if (count[c] > 1) {
+                chunks[field.chunkSize(c)]++;
+                lists[field.chunkSize(c)] += count[c];
+            }
+        }
+        StringBuilder b = new StringBuilder(String.format(Locale.ROOT, "captors at readout: %d chunks hold more than one list, most %d on one chunk, %d lists on them; by chunk size (chunks/lists):",
+                                                           Kg14CapabilityLearned.capturingChunks(assigned), Kg14CapabilityLearned.maxCapture(assigned), Arrays.stream(lists).sum()));
+        for (int s = 1; s <= Kg14Params.MAX_LIST; s++) {
+            b.append(String.format(Locale.ROOT, " %d-item %d/%d", s, chunks[s], lists[s]));
+        }
+        return b.append('\n').toString();
+    }
+
+    static void write(Path out, Arm a, Score structured, Score r0, Kg14Description field, int quiet, int maxPasses) {
         Run run = a.run();
         StringBuilder b = new StringBuilder();
         b.append(String.format(Locale.ROOT, "seed %d, calibrated start, %s learning, alpha %s (%.3g x the printed rate: a departure from RDR-100), %d passes of at most %d, %s (%.0f s)%n", a.seed(), a.name(),
@@ -172,6 +198,7 @@ public final class Kg14CapabilityCalibrated {
         b.append(Kg14CapabilityLearned.describe("structured W(0), reference", structured)).append(Kg14CapabilityLearned.describe("calibrated start, before learning", r0))
          .append(Kg14CapabilityLearned.describe("learned (" + a.name() + "), frozen float(hi - lo), read with no teacher and no search", a.score()));
         b.append("trajectory\n").append(Kg14CapabilityLearned.trajectory(run)).append(Kg14CapabilityLearned.creditReport(run)).append(a.extra());
+        b.append(captors(a.score().assigned(), field));
         b.append(verdictLines(a.name(), a.score(), r0, structured));
         try {
             Files.writeString(out.resolve(a.name() + "-seed" + a.seed() + ".txt"), b.toString());
@@ -186,10 +213,10 @@ public final class Kg14CapabilityCalibrated {
         System.out.print(b);
     }
 
-    /** {@code <out> <alpha> <maxPasses> <every> <quiet> <arms: plain,reset> <seed>...}; the seeds run in parallel threads. */
+    /** {@code <out> <alpha> <maxPasses> <every> <quiet> <arms: plain, reset, resetfast> <seed>...}; the seeds run in parallel threads. */
     public static void main(String[] args) throws Exception {
         if (args.length < 7) {
-            System.err.println("usage: <out> <alpha> <maxPasses> <every> <quiet> <plain|reset|plain,reset> <seed>...");
+            System.err.println("usage: <out> <alpha> <maxPasses> <every> <quiet> <plain|reset|resetfast|...> <seed>...");
             System.exit(2);
         }
         int[] seeds = Arrays.stream(args, 6, args.length).mapToInt(Integer::parseInt).toArray();
