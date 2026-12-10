@@ -1033,7 +1033,7 @@ The start was changed to KG14's calibrated initial noise, eq 8 of section 6.2.3 
 - Old start, outcome: not met. Best 80 of 205 (plain), 10 of 205 (supervised reset).
 - New start, outcome: not met for the arms the print describes without the rule below: plain 48 of 205 (start 39), identity reset 120, reset plus fast commit 114. Met with the item-set rule, on seeds 5, 6 and 7: 205 of 205 recognized, order 1.000, noise within the bar, no chunk holding more than one list.
 
-The bar's lines did not change; for the calibrated-start rounds one line was added, that learning must not lower noise robustness below the start's. The start changed, and then the learner (reset, fast commit, the rule); the pass depends on all of them.
+The bar's lines did not change; for the calibrated-start rounds one line was added, that learning must not lower noise robustness below the start's. The start changed, and then the learner (reset, fast commit, the rule). The ablation (e7a2b8b) then showed the pass does not depend on the start: with the learner held fixed, the random start U[0, 2 m_j] also passes on seeds 5, 6 and 7, so the criterion change of the start is not needed for the outcome. That arm's added line is read against the calibrated start's noise scores, the reference it was declared for; against the random start's own scores it fails at 30 percent, because a start that recognizes 5 to 7 lists counts as noise-stable under the score's definition.
 
 ### Ledger
 
@@ -1052,13 +1052,14 @@ Seed 5 unless stated; recognized lists of 205 on the frozen weights. Each round 
 - Per-chunk captor diagnostic (68445cc): not a score; 7 of 201 tagged chunks hold a shorter list than their size.
 - Item-set eligibility from the teacher's key (68445cc): 205 on seeds 5, 6 and 7.
 - Item-set eligibility read from working memory (f141f78): 205 on seeds 5, 6 and 7.
+- Ablation of that arm, one piece back to print at a time (e7a2b8b): printed alpha with fast commit 38, printed alpha without it 39, A = 0 at alpha 1.0 201 (38 passes), random start 205 on seeds 5, 6 and 7.
 
 ### Departures from print
 
 Every item here is engineered under RDR-100: the print does not give it. Evidence is what the repo holds, and several rest on little.
 
-- Alpha 1.0, 1,000 times the printed rate. Chosen as the best of a four-rate pilot (.03, .1, .3, 1.0) of 30 passes on the random start, plain eq 12, no search. With fast commit an uncommitted chunk learns at about 1e6 times the printed rate until it commits. Not tested with the rule at the printed alpha.
-- Fast commit, A = 1000. The smallest round number that moves an uncommitted winner more than .99 of the way to x / sum x in one trial at every list size (the one-trial table of 2dcbc0e, A of 0, 100, 300, 500, 1000). KG14 does not print it; the discrete analogue (an uncommitted node learns at rate 1) is Fuzzy ART's (Carpenter, Grossberg and Rosen 1991).
+- Alpha 1.0, 1,000 times the printed rate. Chosen as the best of a four-rate pilot (.03, .1, .3, 1.0) of 30 passes on the random start, plain eq 12, no search. With fast commit an uncommitted chunk learns at about 1e6 times the printed rate until it commits. Needed: with the rule at the printed alpha the assignment stays the start's, 38 of 205 with fast commit and 39 without (e7a2b8b). Those arms settled by the plateau rule in 3 and 4 passes; the printed alpha over many more passes is untested.
+- Fast commit, A = 1000. The smallest round number that moves an uncommitted winner more than .99 of the way to x / sum x in one trial at every list size (the one-trial table of 2dcbc0e, A of 0, 100, 300, 500, 1000). KG14 does not print it; the discrete analogue (an uncommitted node learns at rate 1) is Fuzzy ART's (Carpenter, Grossberg and Rosen 1991). Needed for the bar as declared: without it the arm learns 201 of 205 in 38 passes against 5, recognized .980 against the .99 line, with a Wilson lower bound of .951 (e7a2b8b).
 - The identity reset's input form: a 0 or 1 mismatch input from the teacher, held for the trial. The print gives the reset as a rule (T3 e085cae0). The resets on 4-3-2-1 come out 12, 0, 0, 0 on the calibrated start; the print's 7, 3, 1, 1, 1 is a different shape, and the count excludes the chunks the rule shuts at the start.
 - Signal exponent 8 for the reset's gain and charge. One observation supports it: at exponent 2, chunk 40 held at c = .005 with a gate of .003 for 12 time units and neither crossed nor was shut. No sweep, no run record.
 - Trial horizon 300. A three-point pilot of 150, 300 and 600 time units on the random start with A = 0 gave 80, 49 and 49 trials per pass with no winner; carried to the calibrated start unchanged.
@@ -1068,7 +1069,7 @@ Every item here is engineered under RDR-100: the print does not give it. Evidenc
 
 ### Scope
 
-The pass is supervised: the teacher's identity drives the reset, and the plain arm without a teacher stays at 48 of 205. The item set is read from working memory at the end of the presentation, and the presentation's end is the presenter's event. The field is the kit's CHOSEN-gain, KG14-shaped field, not KG14 as printed (RDR-094 discovery 12, RDR-100). Seed 5 is the design seed: the diagnostic, the rule and every engineered value above were chosen with it in view, so seeds 6 and 7 are the confirmation, and they pass. Scoring is on the 205 training lists; no list is held out. The presentation order is fixed, in list-index order, and the seeds change the start draw only. The calibrated start may contribute little beyond allocation order, since one fast-commit trial overwrites a chunk's template (cosine to the exact template 1.0000); this is an inference, and the runs that would show it (the random start with the rule, A = 0 with the rule) are untested.
+The pass is supervised: the teacher's identity drives the reset, and the plain arm without a teacher stays at 48 of 205. The item set is read from working memory at the end of the presentation, and the presentation's end is the presenter's event. The field is the kit's CHOSEN-gain, KG14-shaped field, not KG14 as printed (RDR-094 discovery 12, RDR-100). Seed 5 is the design seed: the diagnostic, the rule and every engineered value above were chosen with it in view, so seeds 6 and 7 are the confirmation, and they pass. Scoring is on the 205 training lists; no list is held out. The presentation order is fixed, in list-index order, and the seeds change the start draw only. The start is not needed: the random start with the rule reaches the same end state on seeds 5, 6 and 7 in 5 passes, with 0 captors, because one fast-commit trial overwrites a chunk's template (cosine to the exact template 1.0000) (e7a2b8b). The identity reset and the rule were held fixed in every ablation arm, so their necessity is not tested.
 
 ### What the work shows
 
@@ -1076,7 +1077,7 @@ The fixed point of the printed instar separates the orders: teacher-forced eq 12
 
 ### Untested
 
-The printed alpha with the rule; A = 0 with the rule; the random start with the rule; size-only eligibility; a list with a repeated item; eligibility read before the end of the presentation.
+The printed alpha over many more passes, and rates between it and 1.0; other values of A; the pass without the identity reset or without the rule; size-only eligibility; a list with a repeated item; eligibility read before the end of the presentation.
 
 ### The U0 to U4 ledger
 
@@ -1110,3 +1111,4 @@ No entry is scored by the scorer: Phases 2 and 3 are deferred, and no scorer was
 - 2026-12-10: Phase 4 review (lamina-fs7.20, lamina-fs7.21). Wording matched to reviewed code: the reasons for the ten retired tests, the outcomes under the kit's printed all-items law (open- and closed-loop W*, the 2e-5 and .8 bounds, P3 N = 2, the tie-break counts), and the plain-FP32 absorption finding in Precision. No criterion or outcome of the pre-declared KG14 or G08 records changed.
 - 2026-12-10: Outcome of the capability work (lamina-fs7.22, lamina-63u). The start criterion changed from U[0, 2 m_j] to KG14 eq 8 after data; the outcome under both starts, the round ledger, the departures from print, the scope and the untested cases are in the new section. The pre-declared U0 to U4 and GL0 to GL3 records are unchanged; U2 is read on seed 5 only and not scored.
 - 2026-12-10: round-2 critique fixes (orienting-node, reset-gate and commitment constants named as engineered; fast-commit source named as Fuzzy ART; capture wording, fixed-point noise range, start-contribution inference, bar wording). Closed as implemented, supervised, with the departures recorded; post-mortem docs/rdr/post-mortem/099-list-chunk-learning-from-naive-weights-on-the-kit.md.
+- 2026-12-10: ablation outcome recorded (e7a2b8b, lamina-0la): alpha 1.0 and fast commit needed; the calibrated start not needed, the random start passing with its added line read against the calibrated start's scores. Ledger row, the two departure lines, Scope and Untested amended.

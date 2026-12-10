@@ -8,14 +8,14 @@ RDR-099 asked whether the kit's KG14-shaped masking field learns list chunks fro
 
 Implemented, supervised, with engineered departures. The record is the section "Outcome of the capability work" in the RDR and `docs/masking-field/rdr-099/capability/`, at lamina 780b26b and the commit that adds this file.
 
-Learning meets the bar on seeds 5, 6 and 7 (205 of 205, order 1.000, noise level with the structured field) from KG14's printed calibrated start (eq 8), with the printed identity reset driven by a teacher, fast commit, and an item-set eligibility rule read from working memory (f141f78). From the uniform random start the RDR first used, nothing met the bar: best 80 of 205. Without the eligibility rule, nothing met it from the calibrated start either: best 120 of 205.
+Learning meets the bar on seeds 5, 6 and 7 (205 of 205, order 1.000, noise level with the structured field) from KG14's printed calibrated start (eq 8), with the printed identity reset driven by a teacher, fast commit, and an item-set eligibility rule read from working memory (f141f78). From the uniform random start the RDR first used, nothing met the bar: best 80 of 205. Without the eligibility rule, nothing met it from the calibrated start either: best 120 of 205. The later ablation (e7a2b8b) showed the start does not matter once the rule is in: the random start with the rule passes on all three seeds. Alpha 1.0 and fast commit are needed.
 
 U0-U4 and GL0-GL3 were not scored; fs7.12 to fs7.18 close unrun.
 
 ## What Diverged from the Plan
 
 - The question changed from scored span runs to a capability bar, after the ceiling result.
-- The start changed from U[0, 2m_j] to KG14 eq 8, after the random start left chunks too weak ever to win (a57a28b). This is a criterion change, recorded with outcomes under both starts.
+- The start changed from U[0, 2m_j] to KG14 eq 8, after the random start left chunks too weak ever to win (a57a28b). This is a criterion change, recorded with outcomes under both starts. The ablation later showed it was not needed for the pass: the missing piece was the eligibility rule, not the start.
 - The learner gained parts the print does not give: alpha 1.0 (1,000 times the printed rate), fast commit, the reset's input form and its orienting-node constants, exponent 8, horizon 300, the working-memory threshold, and the item-set rule. Each is listed in the RDR with its evidence; several rest on one observation or a short pilot.
 - Twelve rounds ran before the pass. Six learning mechanisms failed from the random start; three arms failed from the calibrated start.
 
@@ -37,5 +37,5 @@ U0-U4 and GL0-GL3 were not scored; fs7.12 to fs7.18 close unrun.
 
 ## Follow-ups
 
-- lamina-0la: unchecked assumptions in MatchReset (dt times iota, lambda, vigilance), double-precision exp on the passing path, trial-level allocation, the untested ablations (printed alpha, A = 0, random start, each with the rule), and seed 5 as the design seed.
+- lamina-0la: unchecked assumptions in MatchReset (dt times iota, lambda, vigilance), double-precision exp on the passing path, trial-level allocation, and seed 5 as the design seed. The ablations ran (e7a2b8b); left untested are the printed alpha over many passes and the pass without the reset or the rule.
 - Unsupervised learning (no teacher identity) is not shown: plain learning from the calibrated start stays at 48 of 205.
