@@ -2,7 +2,9 @@
 title: "List-chunk learning from naive weights on the laminar kit"
 id: RDR-099
 type: Architecture
-status: accepted
+status: closed
+close_reason: capability bar met on seeds 5-7, supervised, with engineered departures recorded; Phases 2-3 not run
+closed_date: 2026-12-10
 priority: medium
 author: Hal Hildebrand
 reviewed-by: self
@@ -1031,7 +1033,7 @@ The start was changed to KG14's calibrated initial noise, eq 8 of section 6.2.3 
 - Old start, outcome: not met. Best 80 of 205 (plain), 10 of 205 (supervised reset).
 - New start, outcome: not met for the arms the print describes without the rule below: plain 48 of 205 (start 39), identity reset 120, reset plus fast commit 114. Met with the item-set rule, on seeds 5, 6 and 7: 205 of 205 recognized, order 1.000, noise within the bar, no chunk holding more than one list.
 
-The bar itself did not change. The start changed, and then the learner (reset, fast commit, the rule); the pass depends on all of them.
+The bar's lines did not change; for the calibrated-start rounds one line was added, that learning must not lower noise robustness below the start's. The start changed, and then the learner (reset, fast commit, the rule); the pass depends on all of them.
 
 ### Ledger
 
@@ -1056,20 +1058,21 @@ Seed 5 unless stated; recognized lists of 205 on the frozen weights. Each round 
 Every item here is engineered under RDR-100: the print does not give it. Evidence is what the repo holds, and several rest on little.
 
 - Alpha 1.0, 1,000 times the printed rate. Chosen as the best of a four-rate pilot (.03, .1, .3, 1.0) of 30 passes on the random start, plain eq 12, no search. With fast commit an uncommitted chunk learns at about 1e6 times the printed rate until it commits. Not tested with the rule at the printed alpha.
-- Fast commit, A = 1000. The smallest round number that moves an uncommitted winner more than .99 of the way to x / sum x in one trial at every list size (the one-trial table of 2dcbc0e, A of 0, 100, 300, 500, 1000). The print has the discrete rule.
+- Fast commit, A = 1000. The smallest round number that moves an uncommitted winner more than .99 of the way to x / sum x in one trial at every list size (the one-trial table of 2dcbc0e, A of 0, 100, 300, 500, 1000). KG14 does not print it; the discrete analogue (an uncommitted node learns at rate 1) is Fuzzy ART's (Carpenter, Grossberg and Rosen 1991).
 - The identity reset's input form: a 0 or 1 mismatch input from the teacher, held for the trial. The print gives the reset as a rule (T3 e085cae0). The resets on 4-3-2-1 come out 12, 0, 0, 0 on the calibrated start; the print's 7, 3, 1, 1, 1 is a different shape, and the count excludes the chunks the rule shuts at the start.
 - Signal exponent 8 for the reset's gain and charge. One observation supports it: at exponent 2, chunk 40 held at c = .005 with a gate of .003 for 12 time units and neither crossed nor was shut. No sweep, no run record.
 - Trial horizon 300. A three-point pilot of 150, 300 and 600 time units on the random start with A = 0 gave 80, 49 and 49 trials per pass with no winner; carried to the calibrated start unchanged.
+- The orienting node, the reset gates and the commitment state, with their constants: psi = 1, tauA = 1/32, kappa = 100, lambda = 0, iota = 64, inputHalf = .005, the L1 normalization of x and the gate s = sum x / (sum x + u0) in MatchReset, and dk/dt = gamma f(c)(1 - k) with gamma = 1 and bias 0 in Commitment (fast commit's A(1 - k) depends on k). The form follows Boardman et al. 1997 eqs 13-14 in kind; the constants are engineered, and no sweep of them is recorded (the search rounds swept vigilance only). The MatchReset and Commitment class docs give each term.
 - Working-memory threshold .0025 for the eligibility read. Read from the trace: an absent item has x Z of exactly 0, the weakest present item .005786. Every threshold in (0, .0057] gives the same sets for all 205 lists, and .0025 lies inside. The evidence is the census, not a sweep of learning.
 - The item-set eligibility rule: a list may be learned only by a chunk whose item set is the list's. The print gives no training-eligibility rule; the passage on same-length selection (T3 45b31381) is about selection. Evidence: with the identity reset the assigned chunk has the list's item set for 169 of 205 lists (168 with fast commit), against 204 for plain learning and 205 with the rule; the 7 chunks that hold a shorter list than their size win 82 lists, all 72 whose own chunk loses among them. The forbidden chunks are shut, not exactly inactive: the largest change of a forbidden chunk's weight in a trial is 6e-8 with the teacher's key, and 4.9e-4 with the working-memory read, which shuts them only from the end of the presentation.
 
 ### Scope
 
-The pass is supervised: the teacher's identity drives the reset, and the plain arm without a teacher stays at 48 of 205. The item set is read from working memory at the end of the presentation, and the presentation's end is the presenter's event. The field is the kit's CHOSEN-gain, KG14-shaped field, not KG14 as printed (RDR-094 discovery 12, RDR-100). Seed 5 is the design seed: the diagnostic, the rule and every engineered value above were chosen with it in view, so seeds 6 and 7 are the confirmation, and they pass. Scoring is on the 205 training lists; no list is held out. The presentation order is fixed, in list-index order, and the seeds change the start draw only. The calibrated start contributes little beyond allocation order, because one fast-commit trial overwrites a chunk's template (cosine to the exact template 1.0000).
+The pass is supervised: the teacher's identity drives the reset, and the plain arm without a teacher stays at 48 of 205. The item set is read from working memory at the end of the presentation, and the presentation's end is the presenter's event. The field is the kit's CHOSEN-gain, KG14-shaped field, not KG14 as printed (RDR-094 discovery 12, RDR-100). Seed 5 is the design seed: the diagnostic, the rule and every engineered value above were chosen with it in view, so seeds 6 and 7 are the confirmation, and they pass. Scoring is on the 205 training lists; no list is held out. The presentation order is fixed, in list-index order, and the seeds change the start draw only. The calibrated start may contribute little beyond allocation order, since one fast-commit trial overwrites a chunk's template (cosine to the exact template 1.0000); this is an inference, and the runs that would show it (the random start with the rule, A = 0 with the rule) are untested.
 
 ### What the work shows
 
-The fixed point of the printed instar separates the orders: teacher-forced eq 12 from the random start gives 205 of 205 recognized, order 1.000, noise .968 to .975 at 20 percent and .827 to .845 at 30 percent (6cd1987). The limit is assignment, which chunk learns which list. Capture is a binding failure: a larger chunk can take a shorter list, and then wins that list and every longer list that contains it. Eligibility read from working memory removes it: 205 of 205 tagged chunks match their tag in size and item set, and none is a captor. Learning counts as working here, supervised, with the rule recorded as a departure from print.
+The fixed point of the printed instar separates the orders: teacher-forced eq 12 from the random start gives 205 of 205 recognized, order 1.000, noise .972 to .975 at 20 percent and .827 to .845 at 30 percent for the two eq-12 iterations (6cd1987; the two variants that set W = x/X directly give .968). The limit is assignment, which chunk learns which list. Capture is a binding failure: a larger chunk can take a shorter list, and then wins that list and many of the longer lists that contain it (chunk 100, tagged 0-1-2, wins 9 of the 4-item lists containing those items). Eligibility read from working memory removes it: 205 of 205 tagged chunks match their tag in size and item set, and none is a captor. Learning counts as working here, supervised, with the rule recorded as a departure from print.
 
 ### Untested
 
@@ -1106,3 +1109,4 @@ No entry is scored by the scorer: Phases 2 and 3 are deferred, and no scorer was
 - 2026-12-09: owner redirected the work to capabilities (RDR-100). Phases 2 and 3 (the outcome ledger and the G08 check) are deferred; the KG14 learning capability test in bead lamina-fs7.22 replaces them. Phase 4 stands.
 - 2026-12-10: Phase 4 review (lamina-fs7.20, lamina-fs7.21). Wording matched to reviewed code: the reasons for the ten retired tests, the outcomes under the kit's printed all-items law (open- and closed-loop W*, the 2e-5 and .8 bounds, P3 N = 2, the tie-break counts), and the plain-FP32 absorption finding in Precision. No criterion or outcome of the pre-declared KG14 or G08 records changed.
 - 2026-12-10: Outcome of the capability work (lamina-fs7.22, lamina-63u). The start criterion changed from U[0, 2 m_j] to KG14 eq 8 after data; the outcome under both starts, the round ledger, the departures from print, the scope and the untested cases are in the new section. The pre-declared U0 to U4 and GL0 to GL3 records are unchanged; U2 is read on seed 5 only and not scored.
+- 2026-12-10: round-2 critique fixes (orienting-node, reset-gate and commitment constants named as engineered; fast-commit source named as Fuzzy ART; capture wording, fixed-point noise range, start-contribution inference, bar wording). Closed as implemented, supervised, with the departures recorded; post-mortem docs/rdr/post-mortem/099-list-chunk-learning-from-naive-weights-on-the-kit.md.
