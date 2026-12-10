@@ -10,6 +10,7 @@ import com.hellblazer.lamina.cortical.match.IdentityTags;
 import com.hellblazer.lamina.cortical.match.MatchKind;
 import com.hellblazer.lamina.cortical.match.MatchParams;
 import com.hellblazer.lamina.cortical.match.SearchLearner;
+import com.hellblazer.lamina.cortical.match.WmEligibility;
 import com.hellblazer.lamina.cortical.pathway.Precision;
 
 import java.io.IOException;
@@ -41,10 +42,12 @@ public final class Kg14CapabilityTeacher {
     private Kg14CapabilityTeacher() {}
 
     /** One configuration: a seed, the fast-commit gain A (0: the plain law) and the trial horizon in time units (engineered: a search that passes over chunks needs longer than the learner's trial). */
-    record Config(int seed, float fast, double maxTime, boolean sameSet) {
-        Config(int seed, float fast, double maxTime) { this(seed, fast, maxTime, false); }
+    record Config(int seed, float fast, double maxTime, boolean sameSet, boolean wm) {
+        Config(int seed, float fast, double maxTime, boolean sameSet) { this(seed, fast, maxTime, sameSet, false); }
 
-        String name() { return String.format(Locale.ROOT, "seed%d-A%s-T%.0f%s", seed, fast, maxTime, sameSet ? "-set" : ""); }
+        Config(int seed, float fast, double maxTime) { this(seed, fast, maxTime, false, false); }
+
+        String name() { return String.format(Locale.ROOT, "seed%d-A%s-T%.0f%s%s", seed, fast, maxTime, sameSet ? "-set" : "", wm ? "-wm" : ""); }
     }
 
     /** An id per item set: chunk j may learn list l only if their item sets are equal (the eligibility rule of {@link IdentityTags}). */
@@ -70,14 +73,23 @@ public final class Kg14CapabilityTeacher {
         return -1;
     }
 
-    record Result(Config config, Run run, List<PassCounts> passes, IdentityTags tags, boolean[] tagMatchesAssignment, long millis, Kg14Description frozen) {}
+    /** The WM eligibility rule's own counts over a run's trials: trials run, trials whose WM-read set differs from the item-set key's, trials with a chunk above the selection level before the read. */
+    record WmCheck(int trials, int differ, int early) {}
+
+    record Result(Config config, Run run, List<PassCounts> passes, IdentityTags tags, boolean[] tagMatchesAssignment, long millis, Kg14Description frozen, WmCheck wm) {
+        Result(Config config, Run run, List<PassCounts> passes, IdentityTags tags, boolean[] tagMatchesAssignment, long millis, Kg14Description frozen) {
+            this(config, run, passes, tags, tagMatchesAssignment, millis, frozen, null);
+        }
+    }
 
     static Result learn(Kg14Description start, long seed, Config cf, float alpha, int maxPasses, int every, int quiet, Score structured, Score r0) {
         long t0 = System.nanoTime();
         int chunks = start.chunkCount();
         CommitParams commit = cf.fast() > 0f ? new CommitParams(1f, 0f, cf.fast()) : null;
         var learner = new SearchLearner(start, Precision.COMPENSATED, DT, alpha, SELECTION, MatchParams.kg14(1f, MatchKind.IDENTITY), cf.maxTime(), commit, true,
-                                        cf.sameSet() ? setKey(start) : null);
+                                        cf.sameSet() ? setKey(start) : null, cf.wm() ? new WmEligibility(start) : null);
+        int[] teacherKey = cf.wm() ? setKey(start) : null; // the check only: the learner never sees it
+        int wmTrials = 0, wmDiffer = 0;
         IdentityTags tags = learner.tags();
         int[][] trials = new int[maxPasses][chunks];
         List<Row> rows = new ArrayList<>();
@@ -91,6 +103,14 @@ public final class Kg14CapabilityTeacher {
             int resets = 0, trialsReset = 0, none = 0, own = 0, resets4321 = 0;
             for (int t = 0; t < chunks; t++) {
                 var tr = learner.present((p - 1) * chunks + t + 1);
+                if (teacherKey != null) {
+                    wmTrials++;
+                    boolean differ = false;
+                    for (int j = 0; j < chunks && !differ; j++) {
+                        differ = learner.wm().eligible(j) != (teacherKey[j] == teacherKey[t]);
+                    }
+                    wmDiffer += differ ? 1 : 0;
+                }
                 trials[p - 1][t] = tr.winner();
                 resets += tr.shut();
                 trialsReset += tr.shut() > 0 ? 1 : 0;
@@ -130,7 +150,8 @@ public final class Kg14CapabilityTeacher {
             match[j] = score.assigned()[j] >= 0 && tags.tag(score.assigned()[j]) == j;
         }
         Run run = new Run(alpha, done, settled, rows, used, prev, score, structured, r0);
-        return new Result(cf, run, passes, tags, match, (System.nanoTime() - t0) / 1_000_000, learner.frozenDescription());
+        return new Result(cf, run, passes, tags, match, (System.nanoTime() - t0) / 1_000_000, learner.frozenDescription(),
+                          cf.wm() ? new WmCheck(wmTrials, wmDiffer, learner.wmEarlyTrials()) : null);
     }
 
     static String resetsTable(Result r, int rowsShown) {

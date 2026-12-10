@@ -79,6 +79,22 @@ public final class IdentityTags {
         }
     }
 
+    /**
+     * Eligibility read from working memory ({@link WmEligibility}) in place of a key: the chunks it does not name become forbidden for the
+     * rest of the trial. Refused with a key.
+     */
+    public void restrict(boolean[] eligible) {
+        if (key != null) {
+            throw new IllegalStateException("an eligibility key is set");
+        }
+        if (eligible.length != tag.length) {
+            throw new IllegalArgumentException("eligible " + eligible.length + " for " + tag.length + " chunks");
+        }
+        for (int j = 0; j < tag.length; j++) {
+            forbidden[j] = !eligible[j];
+        }
+    }
+
     /** The teacher is off: no chunk is mismatched. */
     public void release() {
         present(NONE);

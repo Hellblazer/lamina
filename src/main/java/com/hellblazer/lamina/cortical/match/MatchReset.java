@@ -169,6 +169,17 @@ public final class MatchReset {
         }
     }
 
+    /** Mid-trial, after {@link IdentityTags#restrict}: the chunks now forbidden are shut, as {@link #reset} shuts them at a trial's start. */
+    public void shutForbidden() {
+        if (tags != null) {
+            for (int j = 0; j < chunks; j++) {
+                if (tags.forbidden(j)) {
+                    gate[j] = 1f;
+                }
+            }
+        }
+    }
+
     /**
      * One explicit Euler step of the orienting node and the reset gates from the state the circuit's step wrote, then the
      * shunting inhibition of the gated chunks on {@code c}.

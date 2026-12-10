@@ -62,6 +62,9 @@ public final class SearchLearner {
     private final float alpha;
     private final Commitment commit;
     private final IdentityTags tags;
+    private final WmEligibility wm;
+    private final float[] gated;
+    private int wmEarly;
 
     public SearchLearner(Kg14Description d, Precision precision, double dt, float alpha, Kg14Selection selection, MatchParams params) {
         this(d, precision, dt, alpha, selection, params, Kg14Params.T_END);
@@ -98,9 +101,22 @@ public final class SearchLearner {
      */
     public SearchLearner(Kg14Description d, Precision precision, double dt, float alpha, Kg14Selection selection, MatchParams params,
                          double maxTime, CommitParams commit, boolean teacher, int[] key) {
+        this(d, precision, dt, alpha, selection, params, maxTime, commit, teacher, key, null);
+    }
+
+    /**
+     * @param wm with a teacher and no key, eligibility read from the circuit's working memory ({@link WmEligibility}): at the end of each
+     *           trial's presentation the chunks whose item set is not the set of active items are shut for the rest of the trial; until then
+     *           none is. Null for no rule: then the trial is the one without it, bit for bit
+     */
+    public SearchLearner(Kg14Description d, Precision precision, double dt, float alpha, Kg14Selection selection, MatchParams params,
+                         double maxTime, CommitParams commit, boolean teacher, int[] key, WmEligibility wm) {
         Objects.requireNonNull(precision, "precision");
         if (key != null && !teacher) {
             throw new IllegalArgumentException("an eligibility key needs a teacher");
+        }
+        if (wm != null && (!teacher || key != null || wm.chunks() != d.chunkCount() || wm.items() != d.items())) {
+            throw new IllegalArgumentException("a WM eligibility rule needs a teacher, no key, and this field's chunks");
         }
         if (teacher != (params.kind() == MatchKind.IDENTITY)) {
             throw new IllegalArgumentException("teacher " + teacher + " with the " + params.kind() + " match");
@@ -118,6 +134,8 @@ public final class SearchLearner {
         this.alpha = alpha;
         this.commit = commit == null ? null : new Commitment(d.chunkCount(), commit);
         this.tags = teacher ? new IdentityTags(d.chunkCount(), key) : null;
+        this.wm = wm;
+        this.gated = wm == null ? null : new float[d.items()];
         this.match = new MatchReset(law.weights(), params, this.commit, tags);
         this.bu = commit == null ? null : new float[d.chunkCount()];
         this.items = d.items();
@@ -133,6 +151,12 @@ public final class SearchLearner {
     public IdentityTags tags() { return tags; }
 
     public Kg14Description description() { return description; }
+
+    /** The WM eligibility rule, or null. */
+    public WmEligibility wm() { return wm; }
+
+    /** Trials in which a chunk was already above the selection level when the eligibility was read from working memory. */
+    public int wmEarlyTrials() { return wmEarly; }
 
     public double dt() { return dt; }
 
@@ -172,11 +196,16 @@ public final class SearchLearner {
         match.reset();
         float dtf = (float) dt;
         int stop = horizon, step = 0, winner = -1, cross = -1;
+        int lastItem = list.length - 1;
+        int readAt = wm == null ? -1 : Math.toIntExact(Math.round((lastItem * ((double) Kg14Params.ALPHA + Kg14Params.BETA) + Kg14Params.ALPHA) / dt)); // the last pulse ends
         boolean over = false;
         while (step < stop) {
             Kg14Protocol.write(list, step, dt, circuit.input(), items, 0, 1);
             circuit.step(dtf);
             step++;
+            if (step == readAt) {
+                restrictFromWm(over);
+            }
             float[] x = circuit.lower().state(); // the state array is re-read each step: the circuit may swap its buffers
             float[] c = circuit.upper().state();
             if (commit != null) {
@@ -212,6 +241,17 @@ public final class SearchLearner {
             tags.commit(winner); // the chunk that learned the list for the trial's last five time units takes its identity if it had none
         }
         return new Trial(number, chunk, winner, cross, step, match.shut(tags == null ? SHUT : RESET), match.match());
+    }
+
+    /** The end of the presentation: read the gated signal {@code x_i Z_i} the chunks read, name the eligible chunks, shut the others. */
+    private void restrictFromWm(boolean early) {
+        for (int i = 0; i < items; i++) {
+            gated[i] = circuit.x(i, 0) * circuit.z(i, 0);
+        }
+        wm.evaluate(gated);
+        tags.restrict(wm.mask());
+        match.shutForbidden();
+        wmEarly += early ? 1 : 0;
     }
 
     /** The field with the weights a checkpoint freezes: {@code float(hi - lo)} in the description's dense layout. */

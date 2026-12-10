@@ -122,7 +122,7 @@ public final class Kg14CapabilityCalibrated {
                 for (String arm : arms) {
                     futures.add(pool.submit(() -> {
                         Arm a = arm.equals("plain") ? plain(start[k], seeds[k], alpha, maxPasses, every, quiet, structured[k], r0[k])
-                                                    : reset(arm, arm.startsWith("resetfast") ? FAST_COMMIT : 0f, arm.endsWith("set"), start[k], seeds[k], alpha, maxPasses, every, quiet, structured[k], r0[k]);
+                                                    : reset(arm, arm.startsWith("resetfast") ? FAST_COMMIT : 0f, arm.endsWith("set"), arm.endsWith("wm"), start[k], seeds[k], alpha, maxPasses, every, quiet, structured[k], r0[k]);
                         write(out, a, structured[k], r0[k], start[k], quiet, maxPasses);
                         return a;
                     }));
@@ -161,9 +161,18 @@ public final class Kg14CapabilityCalibrated {
     }
 
     static Arm reset(String name, float fast, boolean sameSet, Kg14Description start, int seed, float alpha, int maxPasses, int every, int quiet, Score structured, Score r0) {
-        var cf = new Kg14CapabilityTeacher.Config(seed, fast, HORIZON, sameSet);
+        return reset(name, fast, sameSet, false, start, seed, alpha, maxPasses, every, quiet, structured, r0);
+    }
+
+    /** {@code wm}: the item-set rule read from working memory ({@link com.hellblazer.lamina.cortical.match.WmEligibility}), arm {@code resetfastwm}. */
+    static Arm reset(String name, float fast, boolean sameSet, boolean wm, Kg14Description start, int seed, float alpha, int maxPasses, int every, int quiet, Score structured, Score r0) {
+        var cf = new Kg14CapabilityTeacher.Config(seed, fast, HORIZON, sameSet, wm);
         var r = Kg14CapabilityTeacher.learn(start, seed, cf, alpha, maxPasses, every, quiet, structured, r0);
         String extra = Kg14CapabilityTeacher.resetsTable(r, Integer.MAX_VALUE) + String.format(Locale.ROOT, "committed chunks at the end: %d of %d%n", r.tags().committed(), r.run().assigned().length);
+        if (r.wm() != null) {
+            extra += String.format(Locale.ROOT, "WM eligibility read at the end of each presentation: %d trials, %d whose set differs from the item-set key's, %d with a chunk above the selection level before the read%n",
+                                   r.wm().trials(), r.wm().differ(), r.wm().early());
+        }
         int[] tag = new int[start.chunkCount()];
         for (int j = 0; j < tag.length; j++) {
             tag[j] = r.tags().tag(j);
