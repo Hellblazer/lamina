@@ -44,6 +44,7 @@ import java.util.List;
  * @author Hal Hildebrand
  */
 @Tag("slow") // long closed-loop experiment runs: excluded from the default build (pom surefire.excludedGroups)
+@org.junit.jupiter.api.extension.ExtendWith(ListParseSubject.InertChunks.class) // every working-memory subject keeps its chunk at exactly 0
 class ListParseClosedLoopTest {
 
     /** The absorbing path: eqs 6 and 8 in plain FP32, where an increment under half an ulp of the weight is dropped. */
@@ -163,6 +164,17 @@ class ListParseClosedLoopTest {
         assertTrue(s.rate() < 1.5, s.exp().name + ": Euler self-rate*dt " + s.rate());
     }
 
+    /** Pins {@code "[list]->[winner]"} pairs: the winner of each list is exactly that chunk. */
+    static void pinWinners(Experiment e, String... pins) {
+        for (String pin : pins) {
+            var parts = pin.split("->");
+            var items = parts[0].replaceAll("[\\[\\]]", "").split(",");
+            var list = new int[items.length];
+            for (int q = 0; q < list.length; q++) list[q] = Integer.parseInt(items[q]);
+            assertEquals(parts[1], show(e.chunks.get(argmax(e.read(list).c()))), e.name + ": the winner of " + parts[0]);
+        }
+    }
+
     static void expectOrder(Summary s, int[] order) {
         assertEquals(Arrays.toString(order), Arrays.toString(s.order()), s.exp().name + ": order-correct per N");
     }
@@ -197,6 +209,9 @@ class ListParseClosedLoopTest {
         expectOrder(pl, new int[]{0, 1, 1, 2});
         assertEquals(pl.score().misses(), pl.score().missesSupersets(), "P4 loop: every miss is a containing superset");
         assertEquals(15, pl.setDiffer(), "P4: the loop changes the winner's item set for 15 of 64 lists");
+        // beside the pinned counts: every winner contains its list and has at most N + 1 items, open and closed
+        assertWinnersContainTheList(po.exp(), n, P4_MAX_SIZE);
+        assertWinnersContainTheList(pl.exp(), n, P4_MAX_SIZE);
         // Kit peaks: C 2.42e-7, f2 1.42e-5 (the legacy circuit stayed under 1e-5 and its float W did not move at all). At that f2
         // the law's increments reach half an ulp of W = .001, so plain FP32 absorbs only part of the P4 drift (50 reset
         // presentations: float W 1.0e-3 against the shadow's 1.1e-3) and "no float W drift" is not a P4 property of the kit; the
@@ -247,6 +262,30 @@ class ListParseClosedLoopTest {
                     assertEquals(show(new int[]{pick}), show(openW.exp().chunks.get(argmax(openW.exp().read(list).c()))),
                                  "open W*: the " + (list.length == 2 ? "first" : "last") + " item's singleton wins " + show(list));
                 }
+                // The closed-loop winners, pinned (RDR-099 Phase 4 follow-up, lamina-3xh). W* with M uniform: at N = 2 the
+                // singleton of an item the list does not hold, at N = 3 a size-3 chunk with one absent item swapped in.
+                pinWinners(loopW.exp(), "[0,1]->[2]", "[1,0]->[2]", "[1,2]->[0]", "[2,3]->[0]", "[3,2]->[0]", "[3,0]->[1]",
+                           "[0,1,2]->[0,3,2]", "[0,2,1]->[3,2,1]", "[1,2,3]->[2,3,0]", "[2,0,1]->[3,1,0]", "[3,2,1]->[3,0,1]");
+                for (var list : sequences(n, 2, 3)) {
+                    var win = loopW.exp().chunks.get(argmax(loopW.exp().read(list).c()));
+                    int absent = 0;
+                    for (int i : win) if ((mask(list) >> i & 1) == 0) absent++;
+                    var what = "W* loop: the winner of " + show(list) + " is " + show(win);
+                    if (list.length == 2) {
+                        assertTrue(win.length == 1 && absent == 1, what + ", the singleton of an absent item");
+                    } else {
+                        assertTrue(win.length == 3 && absent == 1, what + ", three items with exactly one absent");
+                    }
+                }
+                // With M at M* the N = 2 winners are size-3 chunks without the first item, the N = 3 winners size-4 chunks
+                pinWinners(loopMW.exp(), "[0,1]->[2,1,3]", "[1,0]->[2,0,3]", "[2,3]->[1,3,0]", "[3,2]->[1,2,0]",
+                           "[0,1,2]->[2,1,0,3]", "[1,2,3]->[3,2,1,0]", "[2,1,0]->[0,1,2,3]", "[3,0,2]->[2,0,3,1]");
+                for (var list : sequences(n, 2, 3)) {
+                    var win = loopMW.exp().chunks.get(argmax(loopMW.exp().read(list).c()));
+                    assertEquals(list.length == 2 ? 3 : 4, win.length, "W* M* loop: winner size for " + show(list) + " -> " + show(win));
+                    if (list.length == 3) assertEquals(mask(list), mask(win) & mask(list), "W* M* loop: the N = 3 winner contains the list " + show(list) + " -> " + show(win));
+                }
+                assertWinnersContainTheList(loopM.exp(), n, P4_MAX_SIZE);
             } else {
                 expect(loop, new int[]{0, 0, 24, 24});
                 expect(loopM, new int[]{0, 0, 24, 24});
@@ -286,6 +325,9 @@ class ListParseClosedLoopTest {
         expect(loopMW, new int[]{5, 2, 2, 0, 0});
         assertTrue(loop.peakF2() < 1e-5 && loop.peakC() < 1e-5);
         assertTrue(loopM.peakF2() < 1e-5 && loopM.peakC() < 1e-5);
+        // beside the pinned N = 3 count: every winner contains its list, of at most N + 1 items (N = 1: at most 3)
+        assertWinnersContainTheList(open.exp(), n, S5_MAX_SIZE);
+        assertWinnersContainTheList(loop.exp(), n, S5_MAX_SIZE);
     }
 
     // ------------------------------------------------------------------ dt check for the closed loop

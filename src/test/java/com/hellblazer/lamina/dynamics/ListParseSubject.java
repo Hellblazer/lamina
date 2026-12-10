@@ -6,7 +6,13 @@ import com.hellblazer.lamina.cortical.listparse.ListParseKitCircuit;
 import com.hellblazer.lamina.cortical.listparse.ListParseParams;
 import com.hellblazer.lamina.cortical.pathway.Precision;
 
+import org.junit.jupiter.api.extension.AfterAllCallback;
+import org.junit.jupiter.api.extension.AfterEachCallback;
+import org.junit.jupiter.api.extension.ExtensionContext;
+
 import java.util.Arrays;
+import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 /**
  * The surface a LIST PARSE test may use (RDR-094 Step 2, RDR-099 Phase 4): construction from a
@@ -42,8 +48,10 @@ interface ListParseSubject extends ListParseSerialRecall.Memory {
          * the published e and F.
          */
         static Kit workingMemory(int items, float b) {
-            return build(new ListParseDescription(items, new int[][] {{0}}, new float[items], new float[items],
-                                                  ListParseParams.published().withB(b)));
+            var s = build(new ListParseDescription(items, new int[][] {{0}}, new float[items], new float[items],
+                                                   ListParseParams.published().withB(b)));
+            InertChunks.register(s); // the extension checks, after the test, that the chunk stayed exactly 0
+            return s;
         }
 
         /** Chunk k connected to items 0..k. */
@@ -245,6 +253,51 @@ interface ListParseSubject extends ListParseSerialRecall.Memory {
                 if (g == 0) continue;
                 for (int i = 0; i < items; i++) out[i] += (float) (g * m(j, i));
             }
+        }
+    }
+    /**
+     * Holds every {@link Impl#workingMemory} subject to its contract: the one chunk has W = M = 0 and stays at exactly 0
+     * for the whole test, so the layers 4 and 6 a test reads are the working memory alone. Register a class with
+     * {@code @ExtendWith(ListParseSubject.InertChunks.class)}; after each test the extension reads C of every
+     * working-memory subject built since the last check and fails the test if any entry is not 0. {@link #checked}
+     * counts the subjects it has read, so a test can assert the check saw its subject (a pass over no subject is
+     * visible).
+     */
+    final class InertChunks implements AfterEachCallback, AfterAllCallback {
+        private static final List<ListParseSubject> LIVE = new CopyOnWriteArrayList<>();
+        private static final java.util.concurrent.atomic.AtomicInteger CHECKED = new java.util.concurrent.atomic.AtomicInteger();
+
+        static void register(ListParseSubject s) { LIVE.add(s); }
+
+        /** Subjects read by the check since the JVM started. */
+        static int checked() { return CHECKED.get(); }
+
+        /** Subjects registered and not yet read. */
+        static int pending() { return LIVE.size(); }
+
+        /** Every pending subject's chunk activities, all exactly 0; the subjects are then dropped. */
+        static void check(String where) {
+            var batch = List.copyOf(LIVE);
+            LIVE.removeAll(batch);
+            for (ListParseSubject s : batch) {
+                float[] c = s.c();
+                for (int j = 0; j < c.length; j++) {
+                    if (c[j] != 0f) {
+                        throw new AssertionError(where + ": the inert chunk " + j + " of a working memory left 0 (C = " + c[j] + ")");
+                    }
+                }
+                CHECKED.incrementAndGet();
+            }
+        }
+
+        @Override
+        public void afterEach(ExtensionContext context) {
+            check(context.getRequiredTestMethod().getName() + " " + context.getDisplayName());
+        }
+
+        @Override
+        public void afterAll(ExtensionContext context) {
+            check(context.getDisplayName());
         }
     }
 }

@@ -23,6 +23,7 @@ import static org.junit.jupiter.api.Assertions.*;
  * fitted: the parameters are the paper's Appendix values.
  *
  */
+@org.junit.jupiter.api.extension.ExtendWith(ListParseSubject.InertChunks.class) // every working-memory subject keeps its chunk at exactly 0
 class ListParseSerialRecallSolverTest {
 
     private static final int   STEPS_PER_STU = 1000;

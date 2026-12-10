@@ -56,6 +56,7 @@ import static org.junit.jupiter.api.Assertions.*;
  *
  * @author Hal Hildebrand
  */
+@org.junit.jupiter.api.extension.ExtendWith(ListParseSubject.InertChunks.class) // every working-memory subject keeps its chunk at exactly 0
 class ListParseFigure13Test {
 
     static final int   N = 6;

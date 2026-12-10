@@ -14,6 +14,7 @@ import static org.junit.jupiter.api.Assertions.*;
  * Solver tests for the LIST PARSE kit circuit ({@link com.hellblazer.lamina.cortical.listparse.ListParseKitCircuit})
  * and its eq 3 top-down term, Grossberg &amp; Pearson (2008) Eq (3). Frozen weights: the circuit is built with no law.
  */
+@org.junit.jupiter.api.extension.ExtendWith(ListParseSubject.InertChunks.class) // every working-memory subject keeps its chunk at exactly 0
 class ListParseCircuitTest {
 
     @Test

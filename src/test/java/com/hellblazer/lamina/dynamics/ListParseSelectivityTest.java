@@ -53,6 +53,7 @@ import java.util.concurrent.atomic.DoubleAccumulator;
  * @author Hal Hildebrand
  */
 @Tag("slow") // long closed-loop experiment runs: excluded from the default build (pom surefire.excludedGroups)
+@org.junit.jupiter.api.extension.ExtendWith(ListParseSubject.InertChunks.class) // every working-memory subject keeps its chunk at exactly 0
 class ListParseSelectivityTest {
 
     static final float DT = 5e-5f;
@@ -484,6 +485,31 @@ class ListParseSelectivityTest {
         return h;
     }
 
+    /** Largest winner size per N for the P4 field (items 4): N = 1 is won by a pair, N = 2 and 3 by a chunk of size N or N + 1. */
+    static final int[] P4_MAX_SIZE = {0, 2, 3, 4, 4};
+    /** The same for S5. N = 1 is won by a pair or a triple (3 of the 5 singletons: size N + 2), N >= 2 by size N or N + 1. */
+    static final int[] S5_MAX_SIZE = {0, 3, 3, 4, 4, 5};
+
+    /**
+     * What holds under the pinned set-correct counts, whichever way rounding breaks the tie among the permutation chunks
+     * (RDR-099 Phase 4, lamina-3xh). For every list the winner is positive, contains every item of the list (so it is a
+     * superset of the list and contains its first item, and every miss is a containing superset), and is no larger than
+     * {@code maxSize[N]}. Measured on the kit with uniform W, loop open and closed, and for P4 with the chunks enumerated
+     * forward and in reverse, where the N = 3 set-correct count moves from 10 to 17 and these properties do not.
+     */
+    static void assertWinnersContainTheList(Experiment e, int maxLen, int[] maxSize) {
+        for (var list : sequences(e.nItems, 1, maxLen)) {
+            int n = list.length;
+            var r = e.read(list);
+            int w = argmax(r.c());
+            var win = e.chunks.get(w);
+            assertTrue(r.c()[w] > 0f, e.name + ": the winner of " + show(list) + " is positive");
+            assertEquals(mask(list), mask(win) & mask(list),
+                         e.name + ": the winner of " + show(list) + " contains the list's items (and so its first item): " + show(win));
+            assertTrue(win.length <= maxSize[n], e.name + ": the winner of " + show(list) + " has at most " + maxSize[n] + " items: " + show(win));
+        }
+    }
+
     static void assertStable(Experiment e) {
         assertTrue(e.maxRateDt.get() < 1.5, e.name + ": Euler self-rate*dt " + e.maxRateDt.get() + " must stay under 1.5");
     }
@@ -521,6 +547,7 @@ class ListParseSelectivityTest {
         assertEquals(sc.misses(), sc.missesSupersets());
         assertEquals(0, sc.orderHits(1), "N=1: no chunk of the list's own order can win");
         assertEquals(2, sc.orderHits(2), "N=2: 2 of 12 winners are the list's own order, by rounding");
+        assertWinnersContainTheList(e, 4, P4_MAX_SIZE);
     }
 
     @Test
@@ -556,6 +583,7 @@ class ListParseSelectivityTest {
         // N = 3: 4 of 60 on the kit, where the legacy circuit gave 0 (rounding breaks a symmetric tie between supersets)
         assertArrayEquals(new int[]{0, 0, 4, 120, 120}, setHits(sc, 5), "set-correct per N=1..5 (of 5, 20, 60, 120, 120)");
         assertEquals(sc.misses(), sc.missesSupersets());
+        assertWinnersContainTheList(e, 5, S5_MAX_SIZE);
     }
 
     @Test
@@ -618,6 +646,9 @@ class ListParseSelectivityTest {
         assertArrayEquals(new int[]{0, 4, 17, 24}, setHits(sc, 4), "reversed enumeration: set-correct counts");
         assertEquals(10, setHits(score(fwd, 4, true, false), 4)[2], "forward enumeration, N=3: set-correct");
         assertTrue(differ > 0, "the winning permutation depends on the enumeration order: it is rounding, not list order");
+        // what rounding does not move: both enumerations answer a chunk that contains the list, of at most the same size
+        assertWinnersContainTheList(rev, 4, P4_MAX_SIZE);
+        assertWinnersContainTheList(fwd, 4, P4_MAX_SIZE);
     }
 
     static List<int[]> reversed(List<int[]> a) {

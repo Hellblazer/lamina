@@ -24,6 +24,7 @@ import static org.junit.jupiter.api.Assertions.*;
  * 15.52, 19.94, 24.07 (T2 {@code ART_seminar/gp08-motor-wm-fig15-check}).
  *
  */
+@org.junit.jupiter.api.extension.ExtendWith(ListParseSubject.InertChunks.class) // every working-memory subject keeps its chunk at exactly 0
 class ListParseMotorMemorySolverTest {
 
     private static final int   STEPS_PER_STU = 500;

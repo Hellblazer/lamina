@@ -877,8 +877,8 @@ every item as printed (legacy: the chunk's own items), the instar reads X, and t
 item outside J. Tests that pinned a legacy outcome were re-pinned at the kit's value, with the legacy value beside it.
 The kit values differ, and several are not the selectivity the legacy runs showed:
 
-- Open loop, P4 with W at W*: the winner is the first item's singleton at N = 2, the prefix of the first two items at
-  N = 3, and a 3-item chunk at N = 4. The legacy circuit answered the first item's singleton at every N >= 2.
+- Open loop, P4 with W at W*: the winner is the first item's singleton at N = 2, the last item's singleton at N = 3,
+  and a 3-item chunk at N = 4 (the prefix of the first two items at N = 3 is the n = 3 smoke field's answer). The legacy circuit answered the first item's singleton at every N >= 2.
 - Closed loop, P4 with W at W*: the winners are unrelated to the list. At N = 2 the winner is the singleton of an item
   that is not in the list ([0,1] gives [2]); at N = 3 an absent item is swapped in ([0,1,2] gives [0,3,2]). The N = 4
   set-correct count of 24 is vacuous, since every size-4 chunk has the same item set. The legacy last-item recency

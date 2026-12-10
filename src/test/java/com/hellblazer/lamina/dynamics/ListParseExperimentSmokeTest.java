@@ -29,8 +29,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  *   <li>W at the instar fixed point W* (the own-items fixed point, not the kit's): only the singletons are set-correct
  *       with M uniform; with M at M* and the loop closed the N = 2 lists are set-correct too ({N, 6, 0}). The gate opens,
  *       and with the loop closed M moves to Y by more than .8 (.86 and .93 measured);</li>
- *   <li>W*, sequence field, loop open: the winner opens with the list's first item. It is the first item's singleton at
- *       N = 2 and the prefix of the first two items at N = 3 (primacy, not pinned to one chunk);</li>
+ *   <li>W*, sequence field, loop open: primacy. The winner is the first item's singleton at N = 2 and the prefix of the
+ *       first two items at N = 3, for every list (pinned exactly);</li>
  *   <li>the W* regime's set-correct counts do not depend on dt, compared at two stable steps.</li>
  * </ul>
  * The slow class's closed-loop W* winners (the legacy circuit: the last item's singleton for lists of three or more)
@@ -85,11 +85,11 @@ class ListParseExperimentSmokeTest {
         // Primacy: the winner opens with the list's first item. The legacy circuit's winner was the first item's
         // singleton for every list; on the kit it is the singleton for N = 2 and the prefix of the first two items for
         // N = 3, because eq 6's competition sums over every item as printed and erodes the singleton's W once the
-        // later items are on (RDR-099 Phase 4).
+        // later items are on (RDR-099 Phase 4). Pinned for every list: [a, b] -> [a], [a, b, c] -> [a, b].
         for (var list : sequences(N, 2, N)) {
             var winner = openW.exp().chunks.get(argmax(openW.exp().read(list).c()));
-            assertEquals(list[0], winner[0], "open W*: the winner opens with the first item " + show(list) + " -> " + show(winner));
-            assertTrue(winner.length < list.length, "open W*: a shorter chunk wins " + show(list) + " -> " + show(winner));
+            var expected = Arrays.copyOf(list, list.length - 1);
+            assertEquals(show(expected), show(winner), "open W*: the winner of " + show(list) + " is its first " + expected.length + " item(s)");
         }
     }
 

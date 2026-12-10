@@ -346,8 +346,8 @@ the kit (legacy 0, 0, 12, 0).
 
 W at the own-items fixed point W* (`instarFixedPoints`; it is the legacy reading's fixed point, not the kit's):
 
-- Open loop, P4: the winner is the first item's singleton at N = 2, the prefix of the first two items at N = 3 and a
-  3-item chunk at N = 4. The legacy field gave the first item's singleton at every N >= 2. Set-correct is 4, 0, 0, 0
+- Open loop, P4: the winner is the first item's singleton at N = 2, the last item's singleton at N = 3 and a
+  3-item chunk at N = 4 (the first-two-item prefix at N = 3 is the n = 3 smoke field's answer). The legacy field gave the first item's singleton at every N >= 2. Set-correct is 4, 0, 0, 0
   as before, but the winner no longer holds: only N = 1 holds 5 later (legacy: all).
 - Closed loop, P4: the winners are unrelated to the list. At N = 2 the winner is the singleton of an item not in the
   list ([0,1] gives [2]); at N = 3 an absent item is swapped in ([0,1,2] gives [0,3,2]). The legacy field gave the last
