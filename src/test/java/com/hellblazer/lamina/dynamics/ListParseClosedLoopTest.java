@@ -178,7 +178,7 @@ class ListParseClosedLoopTest {
         var sl = report(new Experiment("S4-loop", n, s, null, null, true), n, false, so.exp());
         expect(so, new int[]{0, 0, 24, 24});
         expect(sl, new int[]{0, 0, 24, 24});
-        // on the kit the loop changes the winner of one N = 3 list, a rounding-level tie among the supersets (the legacy circuit: none)
+        // on the kit the loop changes the winner of one N = 3 list, rounding breaks a symmetric tie among the supersets (the legacy circuit: none)
         assertEquals(1, sl.winnersDiffer(), "S4: the loop changes one winner");
         assertTrue(sl.maxRelDc() < 1e-3, "S4: winner C moves by " + sl.maxRelDc());
         // the weights of the production state follow the shadow; in plain FP32 the increments are absorbed, W does not move
@@ -277,7 +277,7 @@ class ListParseClosedLoopTest {
         var openW = report(new Experiment("S5-open-W*", n, chunks, wStar), n, false, null);
         var loopW = report(new Experiment("S5-loop-W*", n, chunks, wStar, null, true), n, false, openW.exp());
         var loopMW = report(new Experiment("S5-loop-M*-W*", n, chunks, wStar, mStar, true), n, false, openW.exp());
-        // N = 3: 4 of 60 on the kit open and closed (legacy 0), a rounding-level tie among supersets; loop + M* + W*: 2 and 2 at N = 2, 3 (legacy 0)
+        // N = 3: 4 of 60 on the kit open and closed (legacy 0), rounding breaks a symmetric tie among supersets; loop + M* + W*: 2 and 2 at N = 2, 3 (legacy 0)
         expect(open, new int[]{0, 0, 4, 120, 120});
         expect(loop, new int[]{0, 0, 4, 120, 120});
         expect(loopM, new int[]{0, 0, 20, 120, 120});
@@ -423,7 +423,16 @@ class ListParseClosedLoopTest {
      */
     static double[][] repeated(String name, int nItems, List<int[]> chunks, int[] list, int reps, boolean resetBetween,
                                int printEvery, Precision precision) {
-        var e = new Experiment(name, nItems, chunks, null, null, true).withPrecision(precision);
+        return repeated(new Experiment(name, nItems, chunks, null, null, true).withPrecision(precision), list, reps,
+                        resetBetween, printEvery);
+    }
+
+    /** As above on the given experiment, so a caller can run it frozen ({@link Experiment#withLaw}). */
+    static double[][] repeated(Experiment e, int[] list, int reps, boolean resetBetween, int printEvery) {
+        var name = e.name;
+        var nItems = e.nItems;
+        var chunks = e.chunks;
+        var precision = e.precision;
         e.prepare();
         var circ = e.fresh();
         var baseW = circ.w();
@@ -434,7 +443,7 @@ class ListParseClosedLoopTest {
         for (int j = 0; j < chunks.size(); j++) if (Arrays.equals(chunks.get(j), list)) jOwn = j;
         int absent = nItems - 1;                              // an item the list never presents
         var rows = new double[reps][];
-        System.out.println("== " + name + ": list " + show(list) + " x " + reps + ", loop + learning on (" + precision + "), naive weights,"
+        System.out.println("== " + name + ": list " + show(list) + " x " + reps + ", loop on, learning " + (e.law ? "on (" + precision + ")" : "off (frozen)") + ", naive weights,"
                            + (resetBetween ? " memory and C reset between presentations" : " 5-unit gap, state carried over"));
         System.out.println("   pres  winner@5N    C(winner)   C(own)     peakC     peakf2    peakFb    lawW      lawM      doubleW   doubleM"
                            + "   X,Y at start (max)   X,Y item " + absent + " at 5N");
@@ -504,10 +513,23 @@ class ListParseClosedLoopTest {
         assertEquals(s4[49][6], s4[49][4], 1e-3 * s4[49][6], "S4 production M drift " + s4[49][4] + " vs shadow " + s4[49][6]);
         // P4 with the loop and state carried over: the gate and the feedback grow with presentations
         assertTrue(p4[49][1] > p4[0][1] && p4[49][2] > 5 * p4[0][2], "P4 peak f2 and feedback grow");
-        // with memory reset between presentations nothing accumulates in the dynamics
-        // (the legacy circuit's float weights did not move, so peak f2 was constant to 1e-8; on the kit the law moves them
-        // and the gate grows with them, 1.3e-5 to 3.0e-5 over the 50 presentations, in plain FP32 as well: 1.3e-5 to 2.7e-5)
-        assertEquals(p4[0][1], p4r[0][1], 1e-8, "P4 reset: the first presentation is the carried-over run's first");
+        // With memory reset between presentations the circuit has no state to carry, so on the frozen circuit (no law) every
+        // presentation gives the same peak f2: a reset that leaked state would show here. Without the reset the frozen
+        // circuit does carry state (the control), so the check can fail.
+        var p4frozenReset = repeated(new Experiment("P4-repeat-reset-frozen", 4, sequences(4, 1, 4), null, null, true).withLaw(false),
+                                     list, 50, true, 10);
+        var p4frozenCarried = repeated(new Experiment("P4-repeat-frozen", 4, sequences(4, 1, 4), null, null, true).withLaw(false),
+                                       list, 50, false, 10);
+        for (int k = 1; k < 50; k++) {
+            assertEquals(p4frozenReset[0][1], p4frozenReset[k][1], 0.0, "P4 frozen, reset: peak f2 constant, presentation " + (k + 1));
+        }
+        assertEquals(0.0, p4frozenReset[49][3], "P4 frozen: W does not move");
+        assertTrue(Math.abs(p4frozenCarried[49][1] - p4frozenCarried[0][1]) > 1e-7,
+                   "P4 frozen, carried over: peak f2 differs between presentations (the control): " + p4frozenCarried[0][1] + " to "
+                   + p4frozenCarried[49][1]);
+        // With the law on and memory reset, peak f2 follows the learned weights (the legacy circuit's float weights did not
+        // move, so its peak f2 was constant to 1e-8; on the kit the law moves them and the gate grows with them, 1.3e-5 to
+        // 3.0e-5 over the 50 presentations, in plain FP32 as well: 1.3e-5 to 2.7e-5)
         assertTrue(p4r[49][3] > 1e-4 && p4r[49][1] > 1.5 * p4r[0][1],
                    "P4 reset: peak f2 follows the learned weights, " + p4r[0][1] + " to " + p4r[49][1] + " at W drift " + p4r[49][3]);
     }

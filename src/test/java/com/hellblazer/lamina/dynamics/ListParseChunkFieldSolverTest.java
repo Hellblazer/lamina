@@ -30,6 +30,38 @@ import static org.junit.jupiter.api.Assertions.*;
  *
  * <p>The kit sums eq 6's competition over every item k != i, as printed; the legacy field summed over the chunk's
  * connected items by default, so the learning hand cases below are recomputed for the all-items surround.
+ *
+ * <p>Legacy tests retired by RDR-099 Phase 4 (commit 749fa6c) with no test of the same name here. The reason for each
+ * is written here because the commit message did not carry it.
+ * <ul>
+ *   <li>{@code MaskingFieldFig8Test.ca6_figure8_atUnitGains}, {@code figure8_gate} and {@code ca6_sensitivities}: the
+ *       tests ran the RDR-084 placeholder field at E = F = L = H = 1, and Figures 6 to 8 do not reproduce from the
+ *       printed equations at any gains ({@code docs/masking-field/kg2014-fig6-8-replication.md}); the gate was already
+ *       {@code @Disabled} for that reason and the sensitivities only printed. The primacy gradient the first test
+ *       asserted is covered on the kit by {@code Kg14StoreTwoTest.publishedConstantsArePurePrimacyToTwelve}. Two of its
+ *       invariants are dropped, not moved: "a 1-chunk leads after item 1" and "the race ends within the window", both
+ *       at unit gains. Nothing on the kit asserts them.</li>
+ *   <li>{@code ListParseMaskingFieldSolverTest.signalFunctions}: the f1 and f2 point values (half-points 1e-6 and 1e-5,
+ *       exponent 3) were methods of the legacy class. On the kit f1 is inside eq 5 and is checked only through the A0
+ *       oracle, {@code ListParseKitTest.a0EquationsTwoThreeAndFiveOnTheProductionClass}; no test asserts an f1 or f2
+ *       point value. f2 is inside the law, and the hand case {@link #learning_byHand} reads it at three values of C.</li>
+ *   <li>{@code f1Singular}: the unrectified singularity at C^3 = -1e-18 is covered only through the A0 oracle, whose
+ *       variants include {@code withRectifyF1(false)} ({@code a0EquationsTwoThreeAndFiveOnTheProductionClass}) and whose
+ *       wrong readings include the unrectified bottom-up term ({@code ListParseKitTest.a0RejectsEachWrongReading}); no
+ *       test puts C at the singular value itself.</li>
+ *   <li>{@code learning_surroundAllItems}: all-items is the kit's only surround, so the option is gone. The all-items
+ *       value is asserted by {@link #learning_byHand} in this class.</li>
+ *   <li>{@code a0_odeFidelity} and {@code a0_options}: {@code ListParseKitTest.a0EquationsTwoThreeAndFiveOnTheProductionClass}
+ *       and {@code a0SingleChunk}, over the kit's option variants (self-inhibition off, Layer 6 input, top-down, B,
+ *       unrectified f1). The legacy learning-off and all-items-surround options no longer exist.</li>
+ *   <li>{@code smallRegimeRelative}: {@code ListParseKitTest.smallRegimeRelative}, the same 800 comparisons on the kit
+ *       circuit.</li>
+ *   <li>{@code feedbackSum}: the kit has no feedback method on the circuit. The Eq (3) top-down term
+ *       {@code Σ_j f1(C_j) M_ji} is read inside layer 6 and is checked only through the A0 oracle
+ *       ({@code ListParseKitTest.a0PrefixFieldAtInitialWeights} and the {@code withTopDown(true)} variants of
+ *       {@code a0EquationsTwoThreeAndFiveOnTheProductionClass}); the test subject's {@code feedback()} helper is read as a
+ *       peak in the closed-loop runs and its value is not asserted.</li>
+ * </ul>
  */
 class ListParseChunkFieldSolverTest {
 

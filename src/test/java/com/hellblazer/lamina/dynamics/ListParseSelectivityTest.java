@@ -43,7 +43,8 @@ import java.util.concurrent.atomic.DoubleAccumulator;
  * sequence of length 1..n (one chunk per sequence). <b>learned</b> = {@code W} set to the Eq (6) instar
  * fixed point of the chunk's own sequence, {@code W_ij = d1 X_i / (d1 X_i + h1 Σ_{k≠i, k∈j} X_k)}, with
  * {@code X} the layer 4 pattern at the end of the sequence's last window (surround over the chunk's own
- * items, the default reading): the weights Eq (6) would converge to, not a fitted value.
+ * items, the legacy reading; the kit's eq 6 sums over every item, so these are not its fixed points): the weights the
+ * own-items reading would converge to, not a fitted value.
  *
  * <p>The circuit is the kit circuit with eqs 6 and 8 attached (RDR-099 Phase 4): {@link Experiment} builds it with
  * the law in {@link Precision#COMPENSATED}, the production state, and runs each list on its own from naive weights.
@@ -151,7 +152,11 @@ class ListParseSelectivityTest {
         }
     }
 
-    /** {@code W_ij = d1 X_i / (d1 X_i + h1 Σ_{k≠i, k∈J} X_k)} for each chunk's own items; row j, item i. */
+    /**
+     * {@code W_ij = d1 X_i / (d1 X_i + h1 Σ_{k≠i, k∈J} X_k)} for each chunk's own items; row j, item i. This is the
+     * own-items fixed point of the legacy reading, not the kit's: the kit's eq 6 sums its competition over every item
+     * ({@code Σ_{k≠i}}, as printed), so with the gate open W moves off these values once items outside the chunk are on.
+     */
     static float[][] instarFixedPoints(int n, List<int[]> chunks) {
         var w = new float[chunks.size()][n];
         for (int j = 0; j < chunks.size(); j++) {
@@ -182,6 +187,7 @@ class ListParseSelectivityTest {
         private int[][] members;
         ListParseParams params = ListParseParams.published();
         Precision precision = Precision.COMPENSATED;
+        boolean law = true;                        // false: the frozen circuit, no eqs 6 and 8 (the bit-identical frozen path)
         final Map<List<Integer>, Read[]> reads = new ConcurrentHashMap<>();
         final DoubleAccumulator maxRateDt = new DoubleAccumulator(Math::max, 0);
         long millis;
@@ -192,6 +198,7 @@ class ListParseSelectivityTest {
         Experiment again(String newName, float step) {
             return new Experiment(newName, nItems, chunks, initialW, initialM, feedback).withParams(params)
                                                                                          .withPrecision(precision)
+                                                                                         .withLaw(law)
                                                                                          .withDt(step);
         }
 
@@ -204,6 +211,12 @@ class ListParseSelectivityTest {
         /** The precision of the law's weights: COMPENSATED is the production state, PLAIN_FP32 the absorbing path. */
         Experiment withPrecision(Precision p) {
             this.precision = p;
+            return this;
+        }
+
+        /** With {@code false}, the circuit is built with no law: W and M stay at their starting values. */
+        Experiment withLaw(boolean attached) {
+            this.law = attached;
             return this;
         }
 
@@ -228,7 +241,7 @@ class ListParseSelectivityTest {
             this.feedback = feedback;
         }
 
-        /** The circuit with eqs 6 and 8 attached, from naive weights or the given W and M. */
+        /** The circuit with eqs 6 and 8 attached (unless {@link #withLaw}), from naive weights or the given W and M. */
         Kit fresh() {
             int nc = chunks.size();
             int[][] ch = chunks.toArray(new int[0][]);
@@ -243,7 +256,8 @@ class ListParseSelectivityTest {
                     for (int i = 0; i < nItems; i++) m[j * nItems + i] = initialM[j][i] == 0f ? M_FLOOR : initialM[j][i];
                 }
             }
-            return Impl.learning(new ListParseDescription(nItems, ch, w, m, p), precision);
+            var d = new ListParseDescription(nItems, ch, w, m, p);
+            return law ? Impl.learning(d, precision) : Impl.build(d);
         }
 
         /** Five time units: item {@code item} for the first one (or none, when negative), then silence. */
@@ -539,7 +553,7 @@ class ListParseSelectivityTest {
         var sc = score(e, 5, false);
         assertStable(e);
         assertAllPositiveAndHeld(sc, 5);
-        // N = 3: 4 of 60 on the kit, where the legacy circuit gave 0 (a rounding-level difference between supersets)
+        // N = 3: 4 of 60 on the kit, where the legacy circuit gave 0 (rounding breaks a symmetric tie between supersets)
         assertArrayEquals(new int[]{0, 0, 4, 120, 120}, setHits(sc, 5), "set-correct per N=1..5 (of 5, 20, 60, 120, 120)");
         assertEquals(sc.misses(), sc.missesSupersets());
     }

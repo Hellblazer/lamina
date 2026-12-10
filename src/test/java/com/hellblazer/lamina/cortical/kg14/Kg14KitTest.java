@@ -176,7 +176,7 @@ class Kg14KitTest {
 
     /**
      * STORE 2 (eqs 2 and 3, four items, eq 1 protocol, step 2^-8) against the x and y the legacy
-     * legacy gated item working memory (4 items) held at five steps, written in at the commit that deleted it (RDR-099
+     * gated item working memory (4 items) held at five steps, written in at the commit that deleted it (RDR-099
      * Phase 4; lamina develop cc4e5e9, the class run by this protocol with its slots claimed): steps 384, 768, 1152
      * and 1536 are the ends of the four pulse-and-interval pairs, 2304 the end of the 3 time units of retention.
      * x and y agree within the A0 tolerance; while no item is on x does not move at all.

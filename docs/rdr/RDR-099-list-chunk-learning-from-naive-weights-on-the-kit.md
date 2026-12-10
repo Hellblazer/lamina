@@ -551,6 +551,10 @@ if a compiler rewrites (t − hi) − y as 0. Java evaluates float expressions s
 compile the compensated add without reassociation, and keep the test that a sub-half-ulp increment
 accumulates.
 
+Phase 4 found the "plain FP32 absorbs the increments" premise holds only where f2 stays small. On the P4 loop the kit's peak
+f2 is 1.4e-5, the increments reach half an ulp of W = .001, and plain FP32 absorbs only part of the drift (50 reset
+presentations: float W 1.0e-3 against the shadow's 1.1e-3).
+
 Rejected alternatives: a double master copy (the earlier draft's recommendation; departs from "State is FP32"
 and needs a 64-bit type on every back end), and applying a trial's accumulated change at trial end (changes
 the integration scheme, so the step is no longer one simultaneous Euler step of the published system).
@@ -827,7 +831,8 @@ Rules, one per kind of test:
 - `ListParseSplitTest` is deleted with the split it classifies.
 - KG14-side legacy tests are re-pointed at `Kg14Circuit` (STORE 2, eqs 6 and 7) and at `InstarLaw` (eq 12).
   `MaskingFieldFig8Test` tests RDR-084's placeholder-gain field; each of its 3 tests is re-pointed or retired,
-  and the reason is written in the Phase 4 commit and the implementation record.
+  and the reason is written in the implementation record below and in the class javadoc of
+  `ListParseChunkFieldSolverTest` (the Phase 4 commit message did not carry it).
 - The fidelity helpers are re-pointed at kit subjects. The main-code javadoc is edited to name the kit.
 
 Assertions whose meaning changes under the compensated pair. They assert FP32 absorption, which the pair
@@ -841,6 +846,59 @@ relative. Line 466 (double shadow drift above 1e-4) then describes the productio
 Then delete `ListParseWorkingMemory`, `ListParseMaskingField`, `ListParseCircuit`, `GatedItemWorkingMemory`
 and `MaskingField` in the same change. The project CLAUDE.md's `dynamics` row then describes deleted code;
 editing CLAUDE.md is for the owner.
+
+#### Implementation record (Phase 4, commit 749fa6c, reviewed 2026-12-10)
+
+Method counts moved as inventoried: `MaskingFieldSolverTest` 15 to 10, `GatedItemWorkingMemorySolverTest` 12 to 7,
+`ListParseMaskingFieldSolverTest` 19 to 12 (now `ListParseChunkFieldSolverTest`). The five legacy classes are deleted
+and no source file names them. Ten tests were retired with no test of the same name on the kit. The reasons, which the
+commit message did not give:
+
+- `MaskingFieldFig8Test.ca6_figure8_atUnitGains`, `figure8_gate` and `ca6_sensitivities`. The legacy field ran at the
+  RDR-084 placeholder gains E = F = L = H = 1. Figures 6 to 8 do not reproduce from the printed equations at any gains
+  (`docs/masking-field/kg2014-fig6-8-replication.md`); the gate was already disabled for that reason and the
+  sensitivities only printed. The primacy gradient is asserted on the kit by
+  `Kg14StoreTwoTest.publishedConstantsArePurePrimacyToTwelve`. Two invariants of the first test are dropped and nothing
+  asserts them now: a 1-chunk leads after item 1, and the race to threshold ends, both at unit gains.
+- Seven `ListParseMaskingFieldSolverTest` tests. `signalFunctions`, `f1Singular`, `a0_odeFidelity` and `a0_options` are
+  covered by `ListParseKitTest.a0EquationsTwoThreeAndFiveOnTheProductionClass` (with `a0SingleChunk` and
+  `a0RejectsEachWrongReading`); `smallRegimeRelative` by `ListParseKitTest.smallRegimeRelative`; `feedbackSum` only
+  through the A0 top-down variants (`a0PrefixFieldAtInitialWeights` and the `withTopDown(true)` variants);
+  `learning_surroundAllItems` is moot, since all-items is the kit's only surround, and its value is asserted by
+  `ListParseChunkFieldSolverTest.learning_byHand`. The f1 and f2 point values and the unrectified singularity at
+  C^3 = -1e-18 are now covered only through the A0 oracle: no test asserts a point value or puts C at the singular value.
+
+The same list is in the javadoc of `ListParseChunkFieldSolverTest`.
+
+#### Outcomes under the kit's printed law (2026-12-10)
+
+The kit differs from the legacy classes in three readings, named in the commit message: eq 6's competition sums over
+every item as printed (legacy: the chunk's own items), the instar reads X, and the eq 12 off-surround sums over every
+item outside J. Tests that pinned a legacy outcome were re-pinned at the kit's value, with the legacy value beside it.
+The kit values differ, and several are not the selectivity the legacy runs showed:
+
+- Open loop, P4 with W at W*: the winner is the first item's singleton at N = 2, the prefix of the first two items at
+  N = 3, and a 3-item chunk at N = 4. The legacy circuit answered the first item's singleton at every N >= 2.
+- Closed loop, P4 with W at W*: the winners are unrelated to the list. At N = 2 the winner is the singleton of an item
+  that is not in the list ([0,1] gives [2]); at N = 3 an absent item is swapped in ([0,1,2] gives [0,3,2]). The N = 4
+  set-correct count of 24 is vacuous, since every size-4 chunk has the same item set. The legacy last-item recency
+  assertion was retired; the open-loop primacy assertion at N = 2 and 3 replaces it.
+- Bounds that changed. P4 loop peak f2 under 1e-5 became under 2e-5; measured 1.42e-5, with peak C 2.42e-7 (bound 3e-7). In
+  `ListParseExperimentSmokeTest`, M moving by more than .9 became more than .8; measured .86 (M* and W*) and .93 (W*).
+- P3 (smoke test, W uniform, loop open) at N = 2 went from 6 of 6 set-correct to 0 of 6.
+- The pinned P4 and S5 counts come from rounding breaking a symmetric tie among the permutation chunks, not from a
+  structural property: P4 set-correct is 0, 4, 10, 24 open and 0, 4, 11, 24 closed (legacy 0, 0, 24, 24 and 0, 0, 2, 24); S5
+  N = 3 is 4 of 60 (legacy 0). The review found, at P4 N = 3, 10 size-3 and 14 size-4 winners with a margin of at least 31%
+  to the best chunk of the other size, and the 10 became 17 when the chunk enumeration order was reversed. Which size
+  wins is therefore rounding; the pins record one outcome.
+- The P4 loop assertion that plain FP32 leaves float W unmoved (`pl.dW() == 0f`) was retired, not moved to
+  `PLAIN_FP32`: see the Precision section. The S4 version moved and holds.
+- The run3 reset check compared two runs of the same computation. It now runs a frozen circuit (no law) with memory
+  reset between presentations and asserts peak f2 is the same on all 50, with a carried-over frozen run as the control.
+
+Not done in Phase 4, filed as a follow-up bead: pin the closed-loop and smoke winner identities exactly; add structural
+invariants beside the pinned tie counts; restore a scattered-chunk eq 6, 8 and 12 sweep against the independent
+reference; restore the check that the working-memory subjects hold inert chunks at C = 0.
 
 ### Cost estimate
 
@@ -979,3 +1037,4 @@ from the spikes; the span costs hours on the lab hosts, which is proportionate.
 - 2026-12-09: Fixes for gate round 1 S1 to S7 and the observations, with the decisions on Q1 to Q3; research `099-research-5` to `099-research-9`.
 - 2026-12-09: Phase 1 review (lamina-fs7.11). Wording matched to reviewed code: K60 API and JMH numbers; exact value hi − lo and the corrected precision figures (discoveries 4 and 5, Precision); plain-FP32 mode; Phase 4 inventory and weightsUnmoved; controls (c), (d), (f); measured cost and the seed contingency (full span on seeds 6 to 9); OR-3 to the printed all-items sum; OR-7; CHOSEN limit (O4a). No criterion or outcome changed.
 - 2026-12-09: owner redirected the work to capabilities (RDR-100). Phases 2 and 3 (the outcome ledger and the G08 check) are deferred; the KG14 learning capability test in bead lamina-fs7.22 replaces them. Phase 4 stands.
+- 2026-12-10: Phase 4 review (lamina-fs7.20, lamina-fs7.21). Wording matched to reviewed code: the reasons for the ten retired tests, the outcomes under the kit's printed all-items law (open- and closed-loop W*, the 2e-5 and .8 bounds, P3 N = 2, the tie-break counts), and the plain-FP32 absorption finding in Precision. No criterion or outcome of the pre-declared KG14 or G08 records changed.

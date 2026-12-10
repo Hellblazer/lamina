@@ -18,17 +18,23 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * The list-parse experiments of {@link ListParseSelectivityTest} and {@link ListParseClosedLoopTest}, scaled
  * down to three items so they run in the default build. Those two classes are tagged slow (about ten minutes
  * on 16 cores) and pin the measured counts at four and five items; this class checks, at n = 3, the
- * patterns they state for any n, with the same protocol (b = .7, dt = 5e-5, self-rate check):
+ * patterns they state for any n, with the same protocol (b = .7, dt = 5e-5, self-rate check), on the kit circuit
+ * under the printed all-items eq 6 (RDR-099 Phase 4; {@code docs/masking-field/listparse-selectivity.md},
+ * "Kit under the printed law"):
  * <ul>
- *   <li>W uniform at .001, loop open or closed with M = .001: set-correct is 0 for N <= n-2 and every list
- *       for N >= n-1 (superset misses), and f2 stays under 1e-5 so learning stays off;</li>
- *   <li>W at the instar fixed point W*: only the singletons are set-correct, the gate opens, and with the loop
- *       closed M moves to about 1;</li>
- *   <li>W*, sequence field, loop open: the first item's singleton wins (primacy);</li>
+ *   <li>W uniform at .001, loop open or closed with M = .001: the subset field is set-correct for no list at N = 1 and
+ *       every list for N >= n-1 (superset misses). The sequence field is set-correct for every list only at N = n; at
+ *       N = n-1 = 2 it is 0 of 6, because rounding breaks a symmetric tie among the permutation chunks and a size-3
+ *       chunk then wins. f2 stays under 1e-5, so learning stays off;</li>
+ *   <li>W at the instar fixed point W* (the own-items fixed point, not the kit's): only the singletons are set-correct
+ *       with M uniform; with M at M* and the loop closed the N = 2 lists are set-correct too ({N, 6, 0}). The gate opens,
+ *       and with the loop closed M moves to Y by more than .8 (.86 and .93 measured);</li>
+ *   <li>W*, sequence field, loop open: the winner opens with the list's first item. It is the first item's singleton at
+ *       N = 2 and the prefix of the first two items at N = 3 (primacy, not pinned to one chunk);</li>
  *   <li>the W* regime's set-correct counts do not depend on dt, compared at two stable steps.</li>
  * </ul>
- * The slow class's recency result (closed loop W*: the last item's singleton wins for lists of three or more)
- * does not hold at n = 3, where [0,1,2] goes to the first item's singleton, so it is not checked here.
+ * The slow class's closed-loop W* winners (the legacy circuit: the last item's singleton for lists of three or more)
+ * are not checked here: on the kit they are not the list's items at all (RDR-099 Phase 4 record).
  */
 class ListParseExperimentSmokeTest {
 
@@ -44,7 +50,7 @@ class ListParseExperimentSmokeTest {
             var loop = report(new Experiment(kind + "-loop", N, chunks, null, null, true), N, seq, open.exp());
             // S3 {0, 6, 6}. P3 {0, 0, 6} on the kit; the legacy circuit gave {0, 6, 6} (RDR-099 Phase 4): the 6 orderings of
             // each item set tie exactly in the legacy sums and differ by FP32 summation order in the kit, and at
-            // C ~ 1e-7 the margin between the size-2 and size-3 chunks is that rounding, so at N = 2 a size-3 chunk wins.
+            // C ~ 1e-7 rounding breaks that symmetric tie, so at N = 2 a size-3 chunk wins.
             expect(open, seq ? new int[] {0, 0, 6} : new int[] {0, 6, 6});
             if (!seq) {
                 expect(loop, new int[] {0, 6, 6});

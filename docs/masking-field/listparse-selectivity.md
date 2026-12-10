@@ -320,3 +320,50 @@ runner gained the feedback, M, dt and drift options, still passes: 8 tests, 2 sk
   alone with a seed.
 - `run3Extended`: gated by `-Dclosedloop.long=N`, prints only (300 presentations took about an hour on chas).
 - Steps are lowered automatically where the self-rate check fails (`report`): S4 W* to dt/14, S5 W* to dt/6.
+
+# Kit under the printed law (2026-12-10)
+
+This section supersedes the P4, P4-learned, S5 and closed-loop W* results above where the numbers differ. The text
+above is the legacy circuit (`ListParseMaskingField`, `ListParseCircuit`), left as it was run. RDR-099 Phase 4 moved
+the tests onto the kit circuit and deleted the legacy classes (commit 749fa6c). The kit sums eq 6's competition over
+every item as printed, where the legacy field summed over the chunk's own items; its instar reads X. The tests pin the
+kit's counts, the legacy count beside each. Values are from the test comments and the 749fa6c reviews.
+
+Set-correct, open loop, W uniform at .001:
+
+| Field | Legacy | Kit |
+|---|---|---|
+| S4 | 0, 0, 24, 24 | 0, 0, 24, 24 |
+| P4 | 0, 0, 24, 24 | 0, 4, 10, 24 |
+| S5 | 0, 0, 0, 120, 120 | 0, 0, 4, 120, 120 |
+| P3 (smoke test) | 0, 6, 6 | 0, 0, 6 |
+
+The P4, S5 and P3 differences are rounding. The permutation chunks of one set start equal and FP32 rounding breaks
+the tie; the winner's size then follows from that, with an order-one margin to the best chunk of the other size (P4
+N = 3: 10 size-3 and 14 size-4 winners, at least 31% apart; reversing the chunk enumeration order turns the 10 into
+17). The counts are one outcome of a symmetric tie, not a property of the field. P4 order-correct is 0, 2, 4, 1 on
+the kit (legacy 0, 0, 12, 0).
+
+W at the own-items fixed point W* (`instarFixedPoints`; it is the legacy reading's fixed point, not the kit's):
+
+- Open loop, P4: the winner is the first item's singleton at N = 2, the prefix of the first two items at N = 3 and a
+  3-item chunk at N = 4. The legacy field gave the first item's singleton at every N >= 2. Set-correct is 4, 0, 0, 0
+  as before, but the winner no longer holds: only N = 1 holds 5 later (legacy: all).
+- Closed loop, P4: the winners are unrelated to the list. At N = 2 the winner is the singleton of an item not in the
+  list ([0,1] gives [2]); at N = 3 an absent item is swapped in ([0,1,2] gives [0,3,2]). The legacy field gave the last
+  item's singleton for N >= 3. Set-correct 4, 0, 0, 24: the 24 is vacuous, because every size-4 chunk has the same item
+  set. With M at M* as well, the P3 smoke field is set-correct for every N = 2 list.
+
+Closed loop, W uniform: P4 set-correct 0, 4, 11, 24 (legacy 0, 0, 2, 24), order-correct 0, 1, 1, 2 (legacy 0, 0, 0, 4);
+with M at M* 0, 4, 16, 24 (legacy 0, 0, 0, 24). The loop changes the item set of the winner for 15 of 64 P4 lists, and
+one N = 3 S4 list changes winner. S5 N = 3 is 4 of 60 open and closed (legacy 0), 20 of 60 at M*.
+
+Learning: peak f2 on the P4 loop is 1.42e-5 with peak C 2.42e-7 (legacy: under 1e-5; the assertion is now under 2e-5).
+Plain FP32 absorbs only part of the drift there (50 reset presentations: float W 1.0e-3 against the shadow's 1.1e-3),
+where the legacy float W did not move; the S4 run still leaves float W unmoved. On the P4 repeated-presentation run
+with memory reset, peak f2 grows from 1.3e-5 to 3.0e-5 over 50 presentations (2.7e-5 in plain FP32), so the legacy
+"reset control is constant" does not hold on the kit with the law on; a frozen circuit with reset holds it. M moves to Y by .86
+(M* and W*) and .93 (W*) in the smoke field (legacy: over .9; the assertion is now over .8).
+
+The earlier conclusions that the closed loop gives no order selectivity and does not fix superset stealing stand. The W*
+recency result and the P4 tie counts no longer stand as evidence.
