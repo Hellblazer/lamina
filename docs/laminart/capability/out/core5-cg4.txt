@@ -1,0 +1,321 @@
+=== core5-cg4 ===
+C3 attention, kit, setting core5-cg4 [Params[tPlusV2Scale=0.625, v21=1.0, v12Y=5.0, lambda=0.9897, kernelSeed=0] Options[hV2Scale=1.0, reflect=false, symmetrisedW=false, tPlusV1Scale=0.7801, hV1Scale=1.0] Extras[wPlusScale=0.5254 gammaF=0.2582 cGain=4.0] attScale=1.0]
+SAMPLE c3 0 V1 attA 0.3696 noA 0.3689 | V2 attA 0.4268 noA 0.4200
+SAMPLE c3 1 V1 attA 0.3652 noA 0.3645 | V2 attA 0.4250 noA 0.4176
+SAMPLE c3 2 V1 attA 0.3618 noA 0.3606 | V2 attA 0.4229 noA 0.4148
+SAMPLE c3 3 V1 attA 0.3694 noA 0.3688 | V2 attA 0.4268 noA 0.4199
+SAMPLE c3 4 V1 attA 0.3661 noA 0.3655 | V2 attA 0.4254 noA 0.4181
+SAMPLE c3 5 V1 attA 0.3618 noA 0.3606 | V2 attA 0.4229 noA 0.4149
+SAMPLE c3 6 V1 attA 0.3707 noA 0.3698 | V2 attA 0.4273 noA 0.4205
+SAMPLE c3 7 V1 attA 0.3715 noA 0.3704 | V2 attA 0.4277 noA 0.4209
+SAMPLE c3 8 V1 attA 0.3679 noA 0.3674 | V2 attA 0.4261 noA 0.4191
+SAMPLE c3 9 V1 attA 0.3645 noA 0.3638 | V2 attA 0.4247 noA 0.4172
+SAMPLE c3 10 V1 attA 0.3650 noA 0.3643 | V2 attA 0.4249 noA 0.4175
+SAMPLE c3 11 V1 attA 0.3616 noA 0.3604 | V2 attA 0.4228 noA 0.4147
+  attended / none, V1 1.0024 [1.0020, 1.0028] n=12
+  attended / none, V2 1.0176 [1.0169, 1.0184] n=12
+SAMPLE c3alone 0 maxZ=0.1109
+SAMPLE c3alone 1 maxZ=0.1083
+SAMPLE c3alone 2 maxZ=0.1055
+SAMPLE c3alone 3 maxZ=0.1069
+SAMPLE c3alone 4 maxZ=0.1128
+SAMPLE c3alone 5 maxZ=0.1112
+SAMPLE c3alone 6 maxZ=0.1066
+SAMPLE c3alone 7 maxZ=0.1051
+  attention alone: largest z 0.1128, 8/8 positions subthreshold
+C3 enhancement met, attention alone met -> MET
+(kit c3, core5-cg4, seed=1, 145 s)
+=== core5-cg4-drop-tp1 ===
+C4 Figs 1b and 3 orderings, kit, setting core5-cg4-drop-tp1 [Params[tPlusV2Scale=0.625, v21=1.0, v12Y=5.0, lambda=0.9897, kernelSeed=0] Options[hV2Scale=1.0, reflect=false, symmetrisedW=false] Extras[wPlusScale=0.5254 gammaF=0.2582 cGain=4.0] attScale=1.0]
+  FIG1_LOW_FLANKERS  t=915 conv=true
+  FIG1_LOW_ALONE     t=921 conv=true
+  FIG3A              t=736 conv=true
+  FIG3B              t=810 conv=true
+  FIG3C              t=1075 conv=true
+  Fig 1b cells 17/18 with 0.3219 0.3219 without 0.3227 0.3227 -> ORDERING LOST
+  Fig 3e bar alone 0.3580 cross 0.3449 iso 0.3443 -> ordering holds
+C4 NOT MET
+(kit c4, core5-cg4-drop-tp1, seed=1, 223 s)
+=== core5-cg4-drop-wp ===
+C2a contour completion on a line, kit, setting core5-cg4-drop-wp [Params[tPlusV2Scale=0.625, v21=1.0, v12Y=5.0, lambda=0.9897, kernelSeed=0] Options[hV2Scale=1.0, reflect=false, symmetrisedW=false, tPlusV1Scale=0.7801, hV1Scale=1.0] Extras[gammaF=0.2582 cGain=4.0] attScale=1.0]
+SAMPLE c2a 0 gap=false g=0 I=0.163 lineV2=0.008 gapV2=NaN gapV1=NaN outV1=0.048 outV2=0.034 pass=false
+SAMPLE c2a 1 gap=true g=3 I=0.236 lineV2=-0.000 gapV2=0.000 gapV1=0.000 outV1=0.060 outV2=0.048 pass=false
+SAMPLE c2a 2 gap=false g=0 I=0.291 lineV2=-0.000 gapV2=NaN gapV1=NaN outV1=0.064 outV2=0.051 pass=false
+SAMPLE c2a 3 gap=true g=4 I=0.166 lineV2=0.004 gapV2=0.000 gapV1=0.000 outV1=0.050 outV2=0.037 pass=false
+SAMPLE c2a 4 gap=false g=0 I=0.221 lineV2=-0.000 gapV2=NaN gapV1=NaN outV1=0.058 outV2=0.046 pass=false
+SAMPLE c2a 5 gap=true g=5 I=0.290 lineV2=-0.000 gapV2=0.000 gapV1=0.000 outV1=0.064 outV2=0.051 pass=false
+SAMPLE c2a 6 gap=false g=0 I=0.143 lineV2=0.013 gapV2=NaN gapV1=NaN outV1=0.036 outV2=0.000 pass=false
+SAMPLE c2a 7 gap=true g=4 I=0.118 lineV2=0.098 gapV2=0.000 gapV1=0.042 outV1=0.040 outV2=0.000 pass=false
+SAMPLE c2a 8 gap=false g=0 I=0.192 lineV2=-0.000 gapV2=NaN gapV1=NaN outV1=0.055 outV2=0.043 pass=false
+SAMPLE c2a 9 gap=true g=5 I=0.246 lineV2=-0.000 gapV2=0.000 gapV1=0.000 outV1=0.061 outV2=0.048 pass=false
+SAMPLE c2a 10 gap=false g=0 I=0.239 lineV2=-0.000 gapV2=NaN gapV1=NaN outV1=0.060 outV2=0.048 pass=false
+SAMPLE c2a 11 gap=true g=5 I=0.293 lineV2=-0.000 gapV2=0.000 gapV1=0.000 outV1=0.064 outV2=0.051 pass=false
+  line interior V2 plane 1: 0.0102 [-0.0076, 0.0280] n=12
+  gap middle V2 plane 1:    0.0000 [0.0000, 0.0000] n=6
+  parts: present 0/12, filled 0/6, no spread 12/12
+  joint     pass 0/12, exact 95% lower bound 0.000 -> NOT met
+C2a NOT MET
+(kit c2a, core5-cg4-drop-wp, seed=1, 242 s)
+=== core5-cg4-drop-wp ===
+C4 Figs 1b and 3 orderings, kit, setting core5-cg4-drop-wp [Params[tPlusV2Scale=0.625, v21=1.0, v12Y=5.0, lambda=0.9897, kernelSeed=0] Options[hV2Scale=1.0, reflect=false, symmetrisedW=false, tPlusV1Scale=0.7801, hV1Scale=1.0] Extras[gammaF=0.2582 cGain=4.0] attScale=1.0]
+  FIG1_LOW_FLANKERS  t=1470 conv=true
+  FIG1_LOW_ALONE     t=1211 conv=true
+  FIG3A              t=804 conv=true
+  FIG3B              t=1102 conv=true
+  FIG3C              t=1322 conv=true
+  Fig 1b cells 17/18 with 0.3267 0.3266 without 0.3464 0.3463 -> ORDERING LOST
+  Fig 3e bar alone 0.2634 cross 0.1805 iso 0.1693 -> ordering holds
+C4 NOT MET
+(kit c4, core5-cg4-drop-wp, seed=1, 282 s)
+=== core5-cg4-drop-lam ===
+C4 Figs 1b and 3 orderings, kit, setting core5-cg4-drop-lam [Params[tPlusV2Scale=0.625, v21=1.0, v12Y=5.0, lambda=1.5, kernelSeed=0] Options[hV2Scale=1.0, reflect=false, symmetrisedW=false, tPlusV1Scale=0.7801, hV1Scale=1.0] Extras[wPlusScale=0.5254 gammaF=0.2582 cGain=4.0] attScale=1.0]
+  FIG1_LOW_FLANKERS  t=1125 conv=true
+  FIG1_LOW_ALONE     t=612 conv=true
+  FIG3A              t=2500 conv=false
+  FIG3B              t=2074 conv=true
+  FIG3C              t=500 conv=true
+  Fig 1b cells 17/18 with 0.3819 0.3817 without 0.4432 0.4432 -> ORDERING LOST
+  Fig 3e bar alone 0.3882 cross 0.4245 iso 0.3726 -> ORDERING LOST
+C4 NOT MET
+(kit c4, core5-cg4-drop-lam, seed=1, 382 s)
+=== core5-cg2 ===
+C4 Figs 1b and 3 orderings, kit, setting core5-cg2 [Params[tPlusV2Scale=0.625, v21=1.0, v12Y=5.0, lambda=0.9897, kernelSeed=0] Options[hV2Scale=1.0, reflect=false, symmetrisedW=false, tPlusV1Scale=0.7801, hV1Scale=1.0] Extras[wPlusScale=0.5254 gammaF=0.2582 cGain=2.0] attScale=1.0]
+  FIG1_LOW_FLANKERS  t=368 conv=true
+  FIG1_LOW_ALONE     t=368 conv=true
+  FIG3A              t=764 conv=true
+  FIG3B              t=768 conv=true
+  FIG3C              t=818 conv=true
+  Fig 1b cells 17/18 with 0.2282 0.2282 without 0.2283 0.2283 -> ORDERING LOST
+  Fig 3e bar alone 0.3801 cross 0.3712 iso 0.3716 -> ORDERING LOST
+C4 NOT MET
+(kit c4, core5-cg2, seed=1, 167 s)
+=== core5-cg4 ===
+C1 stable rest on the kit, setting core5-cg4 [Params[tPlusV2Scale=0.625, v21=1.0, v12Y=5.0, lambda=0.9897, kernelSeed=0] Options[hV2Scale=1.0, reflect=false, symmetrisedW=false, tPlusV1Scale=0.7801, hV1Scale=1.0] Extras[wPlusScale=0.5254 gammaF=0.2582 cGain=4.0] attScale=1.0]
+SAMPLE c1 speckle 0 pass=true endMax=0.0080 t=496.0 conv=false
+SAMPLE c1 speckle 1 pass=true endMax=0.0080 t=500.0 conv=false
+SAMPLE c1 speckle 2 pass=true endMax=0.0078 t=500.0 conv=false
+SAMPLE c1 speckle 3 pass=true endMax=0.0078 t=496.0 conv=false
+SAMPLE c1 speckle 4 pass=true endMax=0.0079 t=502.0 conv=false
+SAMPLE c1 speckle 5 pass=true endMax=0.0078 t=492.0 conv=false
+SAMPLE c1 speckle 6 pass=true endMax=0.0080 t=492.0 conv=false
+SAMPLE c1 speckle 7 pass=true endMax=0.0080 t=492.0 conv=false
+SAMPLE c1 speckle 8 pass=true endMax=0.0080 t=490.0 conv=false
+SAMPLE c1 speckle 9 pass=true endMax=0.0079 t=496.0 conv=false
+SAMPLE c1 speckle 10 pass=true endMax=0.0078 t=494.0 conv=false
+SAMPLE c1 speckle 11 pass=true endMax=0.0079 t=492.0 conv=false
+  speckle   pass 12/12, exact 95% lower bound 0.735 -> met
+SAMPLE c1 strip 0 pass=true endMax=0.0079 t=534.0 conv=false
+SAMPLE c1 strip 1 pass=true endMax=0.0079 t=654.0 conv=false
+SAMPLE c1 strip 2 pass=true endMax=0.0079 t=712.0 conv=false
+SAMPLE c1 strip 3 pass=true endMax=0.0078 t=634.0 conv=false
+SAMPLE c1 strip 4 pass=true endMax=0.0079 t=640.0 conv=false
+SAMPLE c1 strip 5 pass=true endMax=0.0079 t=752.0 conv=false
+SAMPLE c1 strip 6 pass=true endMax=0.0080 t=900.0 conv=false
+SAMPLE c1 strip 7 pass=true endMax=0.0080 t=756.0 conv=false
+SAMPLE c1 strip 8 pass=true endMax=0.0080 t=642.0 conv=false
+SAMPLE c1 strip 9 pass=true endMax=0.0079 t=720.0 conv=false
+SAMPLE c1 strip 10 pass=true endMax=0.0079 t=856.0 conv=false
+SAMPLE c1 strip 11 pass=true endMax=0.0079 t=592.0 conv=false
+  strip     pass 12/12, exact 95% lower bound 0.735 -> met
+SAMPLE c1 offset 0 pass=true endMax=0.0079 t=656.0 conv=false
+SAMPLE c1 offset 1 pass=true endMax=0.0079 t=636.0 conv=false
+SAMPLE c1 offset 2 pass=true endMax=0.0080 t=566.0 conv=false
+SAMPLE c1 offset 3 pass=true endMax=0.0078 t=536.0 conv=false
+SAMPLE c1 offset 4 pass=true endMax=0.0080 t=670.0 conv=false
+SAMPLE c1 offset 5 pass=true endMax=0.0079 t=538.0 conv=false
+SAMPLE c1 offset 6 pass=true endMax=0.0079 t=640.0 conv=false
+SAMPLE c1 offset 7 pass=true endMax=0.0078 t=582.0 conv=false
+SAMPLE c1 offset 8 pass=true endMax=0.0079 t=522.0 conv=false
+SAMPLE c1 offset 9 pass=true endMax=0.0079 t=662.0 conv=false
+SAMPLE c1 offset 10 pass=true endMax=0.0079 t=614.0 conv=false
+SAMPLE c1 offset 11 pass=true endMax=0.0080 t=608.0 conv=false
+  offset    pass 12/12, exact 95% lower bound 0.735 -> met
+SAMPLE c1 decay 0 pass=true endMax=0.1133 t=915.3 conv=true
+SAMPLE c1 decay 1 pass=true endMax=0.1122 t=1231.5 conv=true
+SAMPLE c1 decay 2 pass=true endMax=0.0175 t=699.5 conv=true
+SAMPLE c1 decay 3 pass=true endMax=0.0930 t=985.9 conv=true
+SAMPLE c1 decay 4 pass=true endMax=0.0229 t=821.4 conv=true
+SAMPLE c1 decay 5 pass=true endMax=0.0227 t=691.0 conv=true
+SAMPLE c1 decay 6 pass=true endMax=0.1674 t=855.8 conv=true
+SAMPLE c1 decay 7 pass=true endMax=0.0807 t=1278.7 conv=true
+SAMPLE c1 decay 8 pass=true endMax=0.0378 t=1661.6 conv=true
+SAMPLE c1 decay 9 pass=true endMax=0.0512 t=766.3 conv=true
+SAMPLE c1 decay 10 pass=true endMax=0.0197 t=811.7 conv=true
+SAMPLE c1 decay 11 pass=true endMax=0.0394 t=666.5 conv=true
+  decay     pass 12/12, exact 95% lower bound 0.735 -> met
+C1 MET
+(kit c1, core5-cg4, seed=1, 470 s)
+=== core5-cg4-drop-tp1 ===
+C2a contour completion on a line, kit, setting core5-cg4-drop-tp1 [Params[tPlusV2Scale=0.625, v21=1.0, v12Y=5.0, lambda=0.9897, kernelSeed=0] Options[hV2Scale=1.0, reflect=false, symmetrisedW=false] Extras[wPlusScale=0.5254 gammaF=0.2582 cGain=4.0] attScale=1.0]
+SAMPLE c2a 0 gap=false g=0 I=0.163 lineV2=0.396 gapV2=NaN gapV1=NaN outV1=0.069 outV2=0.147 pass=true
+SAMPLE c2a 1 gap=true g=3 I=0.236 lineV2=0.404 gapV2=0.385 gapV1=0.070 outV1=0.068 outV2=0.150 pass=true
+SAMPLE c2a 2 gap=false g=0 I=0.291 lineV2=0.213 gapV2=NaN gapV1=NaN outV1=0.073 outV2=0.081 pass=true
+SAMPLE c2a 3 gap=true g=4 I=0.166 lineV2=0.414 gapV2=0.395 gapV1=0.174 outV1=0.068 outV2=0.154 pass=true
+SAMPLE c2a 4 gap=false g=0 I=0.221 lineV2=0.230 gapV2=NaN gapV1=NaN outV1=0.074 outV2=0.098 pass=true
+SAMPLE c2a 5 gap=true g=5 I=0.290 lineV2=0.401 gapV2=0.234 gapV1=0.118 outV1=0.075 outV2=0.146 pass=true
+SAMPLE c2a 6 gap=false g=0 I=0.143 lineV2=0.349 gapV2=NaN gapV1=NaN outV1=0.070 outV2=0.155 pass=true
+SAMPLE c2a 7 gap=true g=4 I=0.118 lineV2=0.417 gapV2=0.395 gapV1=0.205 outV1=0.067 outV2=0.154 pass=true
+SAMPLE c2a 8 gap=false g=0 I=0.192 lineV2=0.268 gapV2=NaN gapV1=NaN outV1=0.074 outV2=0.099 pass=true
+SAMPLE c2a 9 gap=true g=5 I=0.246 lineV2=0.373 gapV2=0.215 gapV1=0.114 outV1=0.071 outV2=0.139 pass=true
+SAMPLE c2a 10 gap=false g=0 I=0.239 lineV2=0.247 gapV2=NaN gapV1=NaN outV1=0.074 outV2=0.095 pass=true
+SAMPLE c2a 11 gap=true g=5 I=0.293 lineV2=0.377 gapV2=0.218 gapV1=0.117 outV1=0.075 outV2=0.146 pass=true
+  line interior V2 plane 1: 0.3407 [0.2912, 0.3903] n=12
+  gap middle V2 plane 1:    0.3069 [0.2094, 0.4044] n=6
+  parts: present 12/12, filled 6/6, no spread 12/12
+  joint     pass 12/12, exact 95% lower bound 0.735 -> met
+C2a MET
+(kit c2a, core5-cg4-drop-tp1, seed=1, 337 s)
+=== core5-cg4-drop-gam ===
+C2a contour completion on a line, kit, setting core5-cg4-drop-gam [Params[tPlusV2Scale=0.625, v21=1.0, v12Y=5.0, lambda=0.9897, kernelSeed=0] Options[hV2Scale=1.0, reflect=false, symmetrisedW=false, tPlusV1Scale=0.7801, hV1Scale=1.0] Extras[wPlusScale=0.5254 cGain=4.0] attScale=1.0]
+SAMPLE c2a 0 gap=false g=0 I=0.163 lineV2=0.471 gapV2=NaN gapV1=NaN outV1=0.377 outV2=0.474 pass=false
+SAMPLE c2a 1 gap=true g=3 I=0.236 lineV2=0.472 gapV2=0.449 gapV1=0.220 outV1=0.377 outV2=0.475 pass=false
+SAMPLE c2a 2 gap=false g=0 I=0.291 lineV2=0.473 gapV2=NaN gapV1=NaN outV1=0.377 outV2=0.475 pass=false
+SAMPLE c2a 3 gap=true g=4 I=0.166 lineV2=0.472 gapV2=0.452 gapV1=0.234 outV1=0.376 outV2=0.471 pass=false
+SAMPLE c2a 4 gap=false g=0 I=0.221 lineV2=0.471 gapV2=NaN gapV1=NaN outV1=0.375 outV2=0.471 pass=false
+SAMPLE c2a 5 gap=true g=5 I=0.290 lineV2=0.474 gapV2=0.443 gapV1=0.192 outV1=0.377 outV2=0.475 pass=false
+SAMPLE c2a 6 gap=false g=0 I=0.143 lineV2=0.471 gapV2=NaN gapV1=NaN outV1=0.377 outV2=0.474 pass=false
+SAMPLE c2a 7 gap=true g=4 I=0.118 lineV2=0.474 gapV2=0.466 gapV1=0.291 outV1=0.377 outV2=0.474 pass=false
+SAMPLE c2a 8 gap=false g=0 I=0.192 lineV2=0.471 gapV2=NaN gapV1=NaN outV1=0.377 outV2=0.472 pass=false
+SAMPLE c2a 9 gap=true g=5 I=0.246 lineV2=0.472 gapV2=0.443 gapV1=0.187 outV1=0.377 outV2=0.474 pass=false
+SAMPLE c2a 10 gap=false g=0 I=0.239 lineV2=0.472 gapV2=NaN gapV1=NaN outV1=0.377 outV2=0.475 pass=false
+SAMPLE c2a 11 gap=true g=5 I=0.293 lineV2=0.473 gapV2=0.443 gapV1=0.191 outV1=0.377 outV2=0.475 pass=false
+  line interior V2 plane 1: 0.4722 [0.4716, 0.4728] n=12
+  gap middle V2 plane 1:    0.4494 [0.4399, 0.4589] n=6
+  parts: present 12/12, filled 6/6, no spread 0/12
+  joint     pass 0/12, exact 95% lower bound 0.000 -> NOT met
+C2a NOT MET
+(kit c2a, core5-cg4-drop-gam, seed=1, 331 s)
+=== core5-cg3 ===
+C4 Figs 1b and 3 orderings, kit, setting core5-cg3 [Params[tPlusV2Scale=0.625, v21=1.0, v12Y=5.0, lambda=0.9897, kernelSeed=0] Options[hV2Scale=1.0, reflect=false, symmetrisedW=false, tPlusV1Scale=0.7801, hV1Scale=1.0] Extras[wPlusScale=0.5254 gammaF=0.2582 cGain=3.0] attScale=1.0]
+  FIG1_LOW_FLANKERS  t=849 conv=true
+  FIG1_LOW_ALONE     t=850 conv=true
+  FIG3A              t=665 conv=true
+  FIG3B              t=671 conv=true
+  FIG3C              t=694 conv=true
+  Fig 1b cells 17/18 with 0.3214 0.3214 without 0.3144 0.3144 -> ordering holds
+  Fig 3e bar alone 0.3882 cross 0.3743 iso 0.3743 -> ORDERING LOST
+C4 NOT MET
+(kit c4, core5-cg3, seed=1, 148 s)
+=== core5-cg4-drop-gam ===
+C4 Figs 1b and 3 orderings, kit, setting core5-cg4-drop-gam [Params[tPlusV2Scale=0.625, v21=1.0, v12Y=5.0, lambda=0.9897, kernelSeed=0] Options[hV2Scale=1.0, reflect=false, symmetrisedW=false, tPlusV1Scale=0.7801, hV1Scale=1.0] Extras[wPlusScale=0.5254 cGain=4.0] attScale=1.0]
+  FIG1_LOW_FLANKERS  t=933 conv=true
+  FIG1_LOW_ALONE     t=1825 conv=true
+  FIG3A              t=1084 conv=true
+  FIG3B              t=1727 conv=true
+  FIG3C              t=2500 conv=false
+  Fig 1b cells 17/18 with 0.3398 0.3398 without 0.3472 0.3471 -> ORDERING LOST
+  Fig 3e bar alone 0.3411 cross 0.2643 iso 0.2583 -> ordering holds
+C4 NOT MET
+(kit c4, core5-cg4-drop-gam, seed=1, 383 s)
+=== core5-cg2 ===
+C2a contour completion on a line, kit, setting core5-cg2 [Params[tPlusV2Scale=0.625, v21=1.0, v12Y=5.0, lambda=0.9897, kernelSeed=0] Options[hV2Scale=1.0, reflect=false, symmetrisedW=false, tPlusV1Scale=0.7801, hV1Scale=1.0] Extras[wPlusScale=0.5254 gammaF=0.2582 cGain=2.0] attScale=1.0]
+SAMPLE c2a 0 gap=false g=0 I=0.163 lineV2=0.428 gapV2=NaN gapV1=NaN outV1=0.098 outV2=0.163 pass=true
+SAMPLE c2a 1 gap=true g=3 I=0.236 lineV2=0.431 gapV2=0.403 gapV1=0.211 outV1=0.103 outV2=0.165 pass=true
+SAMPLE c2a 2 gap=false g=0 I=0.291 lineV2=0.419 gapV2=NaN gapV1=NaN outV1=0.101 outV2=0.161 pass=true
+SAMPLE c2a 3 gap=true g=4 I=0.166 lineV2=0.433 gapV2=0.403 gapV1=0.243 outV1=0.099 outV2=0.165 pass=true
+SAMPLE c2a 4 gap=false g=0 I=0.221 lineV2=0.426 gapV2=NaN gapV1=NaN outV1=0.101 outV2=0.163 pass=true
+SAMPLE c2a 5 gap=true g=5 I=0.290 lineV2=0.432 gapV2=0.400 gapV1=0.224 outV1=0.108 outV2=0.166 pass=true
+SAMPLE c2a 6 gap=false g=0 I=0.143 lineV2=0.431 gapV2=NaN gapV1=NaN outV1=0.095 outV2=0.163 pass=true
+SAMPLE c2a 7 gap=true g=4 I=0.118 lineV2=0.430 gapV2=0.401 gapV1=0.254 outV1=0.095 outV2=0.162 pass=true
+SAMPLE c2a 8 gap=false g=0 I=0.192 lineV2=0.428 gapV2=NaN gapV1=NaN outV1=0.100 outV2=0.163 pass=true
+SAMPLE c2a 9 gap=true g=5 I=0.246 lineV2=0.431 gapV2=0.402 gapV1=0.228 outV1=0.102 outV2=0.164 pass=true
+SAMPLE c2a 10 gap=false g=0 I=0.239 lineV2=0.424 gapV2=NaN gapV1=NaN outV1=0.102 outV2=0.163 pass=true
+SAMPLE c2a 11 gap=true g=5 I=0.293 lineV2=0.431 gapV2=0.400 gapV1=0.221 outV1=0.108 outV2=0.166 pass=true
+  line interior V2 plane 1: 0.4286 [0.4260, 0.4312] n=12
+  gap middle V2 plane 1:    0.4015 [0.3999, 0.4031] n=6
+  parts: present 12/12, filled 6/6, no spread 12/12
+  joint     pass 12/12, exact 95% lower bound 0.735 -> met
+C2a MET
+(kit c2a, core5-cg2, seed=1, 252 s)
+=== core5-cg4-drop-lam ===
+C2a contour completion on a line, kit, setting core5-cg4-drop-lam [Params[tPlusV2Scale=0.625, v21=1.0, v12Y=5.0, lambda=1.5, kernelSeed=0] Options[hV2Scale=1.0, reflect=false, symmetrisedW=false, tPlusV1Scale=0.7801, hV1Scale=1.0] Extras[wPlusScale=0.5254 gammaF=0.2582 cGain=4.0] attScale=1.0]
+SAMPLE c2a 0 gap=false g=0 I=0.163 lineV2=0.490 gapV2=NaN gapV1=NaN outV1=0.421 outV2=0.507 pass=false
+SAMPLE c2a 1 gap=true g=3 I=0.236 lineV2=0.492 gapV2=0.448 gapV1=0.180 outV1=0.421 outV2=0.508 pass=false
+SAMPLE c2a 2 gap=false g=0 I=0.291 lineV2=0.482 gapV2=NaN gapV1=NaN outV1=0.420 outV2=0.508 pass=false
+SAMPLE c2a 3 gap=true g=4 I=0.166 lineV2=0.493 gapV2=0.447 gapV1=0.225 outV1=0.422 outV2=0.507 pass=false
+SAMPLE c2a 4 gap=false g=0 I=0.221 lineV2=0.485 gapV2=NaN gapV1=NaN outV1=0.422 outV2=0.507 pass=false
+SAMPLE c2a 5 gap=true g=5 I=0.290 lineV2=0.493 gapV2=0.448 gapV1=0.176 outV1=0.422 outV2=0.508 pass=false
+SAMPLE c2a 6 gap=false g=0 I=0.143 lineV2=0.489 gapV2=NaN gapV1=NaN outV1=0.421 outV2=0.508 pass=false
+SAMPLE c2a 7 gap=true g=4 I=0.118 lineV2=0.493 gapV2=0.458 gapV1=0.273 outV1=0.422 outV2=0.508 pass=false
+SAMPLE c2a 8 gap=false g=0 I=0.192 lineV2=0.487 gapV2=NaN gapV1=NaN outV1=0.422 outV2=0.508 pass=false
+SAMPLE c2a 9 gap=true g=5 I=0.246 lineV2=0.492 gapV2=0.448 gapV1=0.190 outV1=0.420 outV2=0.507 pass=false
+SAMPLE c2a 10 gap=false g=0 I=0.239 lineV2=0.487 gapV2=NaN gapV1=NaN outV1=0.422 outV2=0.507 pass=false
+SAMPLE c2a 11 gap=true g=5 I=0.293 lineV2=0.490 gapV2=0.448 gapV1=0.174 outV1=0.420 outV2=0.508 pass=false
+  line interior V2 plane 1: 0.4894 [0.4871, 0.4917] n=12
+  gap middle V2 plane 1:    0.4495 [0.4453, 0.4537] n=6
+  parts: present 12/12, filled 6/6, no spread 0/12
+  joint     pass 0/12, exact 95% lower bound 0.000 -> NOT met
+C2a NOT MET
+(kit c2a, core5-cg4-drop-lam, seed=1, 658 s)
+=== core5-cg3 ===
+C2a contour completion on a line, kit, setting core5-cg3 [Params[tPlusV2Scale=0.625, v21=1.0, v12Y=5.0, lambda=0.9897, kernelSeed=0] Options[hV2Scale=1.0, reflect=false, symmetrisedW=false, tPlusV1Scale=0.7801, hV1Scale=1.0] Extras[wPlusScale=0.5254 gammaF=0.2582 cGain=3.0] attScale=1.0]
+SAMPLE c2a 0 gap=false g=0 I=0.163 lineV2=0.425 gapV2=NaN gapV1=NaN outV1=0.101 outV2=0.163 pass=true
+SAMPLE c2a 1 gap=true g=3 I=0.236 lineV2=0.427 gapV2=0.401 gapV1=0.160 outV1=0.102 outV2=0.164 pass=true
+SAMPLE c2a 2 gap=false g=0 I=0.291 lineV2=0.395 gapV2=NaN gapV1=NaN outV1=0.100 outV2=0.152 pass=true
+SAMPLE c2a 3 gap=true g=4 I=0.166 lineV2=0.432 gapV2=0.403 gapV1=0.227 outV1=0.103 outV2=0.166 pass=true
+SAMPLE c2a 4 gap=false g=0 I=0.221 lineV2=0.404 gapV2=NaN gapV1=NaN outV1=0.102 outV2=0.163 pass=true
+SAMPLE c2a 5 gap=true g=5 I=0.290 lineV2=0.431 gapV2=0.399 gapV1=0.191 outV1=0.108 outV2=0.166 pass=true
+SAMPLE c2a 6 gap=false g=0 I=0.143 lineV2=0.428 gapV2=NaN gapV1=NaN outV1=0.100 outV2=0.163 pass=true
+SAMPLE c2a 7 gap=true g=4 I=0.118 lineV2=0.432 gapV2=0.402 gapV1=0.248 outV1=0.102 outV2=0.165 pass=true
+SAMPLE c2a 8 gap=false g=0 I=0.192 lineV2=0.420 gapV2=NaN gapV1=NaN outV1=0.101 outV2=0.162 pass=true
+SAMPLE c2a 9 gap=true g=5 I=0.246 lineV2=0.427 gapV2=0.400 gapV1=0.199 outV1=0.101 outV2=0.163 pass=true
+SAMPLE c2a 10 gap=false g=0 I=0.239 lineV2=0.408 gapV2=NaN gapV1=NaN outV1=0.101 outV2=0.158 pass=true
+SAMPLE c2a 11 gap=true g=5 I=0.293 lineV2=0.428 gapV2=0.398 gapV1=0.185 outV1=0.108 outV2=0.166 pass=true
+  line interior V2 plane 1: 0.4214 [0.4135, 0.4292] n=12
+  gap middle V2 plane 1:    0.4004 [0.3986, 0.4023] n=6
+  parts: present 12/12, filled 6/6, no spread 12/12
+  joint     pass 12/12, exact 95% lower bound 0.735 -> met
+C2a MET
+(kit c2a, core5-cg3, seed=1, 227 s)
+=== core5-cg4 ===
+C2b path among distractors, kit, setting core5-cg4 [Params[tPlusV2Scale=0.625, v21=1.0, v12Y=5.0, lambda=0.9897, kernelSeed=0] Options[hV2Scale=1.0, reflect=false, symmetrisedW=false, tPlusV1Scale=0.7801, hV1Scale=1.0] Extras[wPlusScale=0.5254 gammaF=0.2582 cGain=4.0] attScale=1.0]
+SAMPLE c2b 0 deltaV2 0.1167 0.0301 0.0174
+SAMPLE c2b 1 deltaV2 0.0316 -0.0040 0.0013
+SAMPLE c2b 2 deltaV2 0.0109 0.0217 0.0360
+SAMPLE c2b 3 deltaV2 0.0501 -0.0177 -0.0112
+SAMPLE c2b 4 deltaV2 -0.0084 -0.0329 -0.0109
+SAMPLE c2b 5 deltaV2 0.0070 0.0275 0.0398
+SAMPLE c2b 6 deltaV2 0.0850 -0.0055 -0.0407
+SAMPLE c2b 7 deltaV2 0.1017 -0.0295 -0.0265
+SAMPLE c2b 8 deltaV2 0.0897 0.0242 0.0197
+SAMPLE c2b 9 deltaV2 -0.0045 0.0119 0.0197
+SAMPLE c2b 10 deltaV2 0.0833 0.0231 0.0235
+SAMPLE c2b 11 deltaV2 0.0215 0.0347 0.0444
+SAMPLE c2b 12 deltaV2 0.1274 0.0270 0.0319
+SAMPLE c2b 13 deltaV2 0.0623 -0.0038 -0.0043
+SAMPLE c2b 14 deltaV2 -0.0554 -0.0068 0.0030
+SAMPLE c2b 15 deltaV2 0.0239 -0.0141 -0.0030
+SAMPLE c2b 16 deltaV2 0.1014 -0.0214 -0.0355
+SAMPLE c2b 17 deltaV2 0.0758 -0.0118 -0.0076
+SAMPLE c2b 18 deltaV2 0.1127 0.0251 0.0187
+SAMPLE c2b 19 deltaV2 0.0631 0.0215 0.0244
+SAMPLE c2b 20 deltaV2 0.0309 0.0155 0.0308
+SAMPLE c2b 21 deltaV2 0.0587 -0.0359 -0.0474
+SAMPLE c2b 22 deltaV2 0.0499 0.0057 -0.0063
+SAMPLE c2b 23 deltaV2 0.0421 0.0062 0.0220
+SAMPLE c2b 24 deltaV2 -0.0184 -0.0060 -0.0049
+SAMPLE c2b 25 deltaV2 0.0526 0.0224 0.0435
+SAMPLE c2b 26 deltaV2 0.0948 -0.0389 -0.1009
+SAMPLE c2b 27 deltaV2 0.0889 0.0212 0.0193
+SAMPLE c2b 28 deltaV2 -0.0431 -0.0275 0.0195
+SAMPLE c2b 29 deltaV2 -0.0399 -0.0177 -0.0039
+SAMPLE c2b 30 deltaV2 0.0746 -0.0328 -0.0511
+SAMPLE c2b 31 deltaV2 0.0906 0.0007 -0.0032
+SAMPLE c2b 32 deltaV2 -0.0151 -0.0194 0.0053
+SAMPLE c2b 33 deltaV2 0.0508 0.0049 0.0127
+SAMPLE c2b 34 deltaV2 0.0659 -0.0461 -0.0550
+SAMPLE c2b 35 deltaV2 0.0678 0.0231 0.0213
+  jitter  0  Delta V2 0.0485 [0.0324, 0.0647] n=36
+  jitter 30  Delta V2 -0.0007 [-0.0086, 0.0072] n=36
+  jitter 60  Delta V2 0.0012 [-0.0096, 0.0119] n=36
+  Delta(0) 0.0485 [0.0324, 0.0647] n=36; paired 0-30 0.0492 [0.0326, 0.0658] n=36; paired 30-60 -0.0019 [-0.0080, 0.0042] n=36
+C2b NOT MET
+(kit c2b, core5-cg4, seed=1, 1860 s)
+C2b scramble control, kit, setting core5-cg4 [Params[tPlusV2Scale=0.625, v21=1.0, v12Y=5.0, lambda=0.9897, kernelSeed=0] Options[hV2Scale=1.0, reflect=false, symmetrisedW=false, tPlusV1Scale=0.7801, hV1Scale=1.0] Extras[wPlusScale=0.5254 gammaF=0.2582 cGain=4.0] attScale=1.0], 24 stimuli
+Mean path-element response (larger of planes), collinear and staggered, and their paired difference:
+  jitter  0  V2 collinear 0.4037 staggered 0.3854 gain 0.0183 [0.0160, 0.0206] n=24   V1 gain -0.0027 [-0.0045, -0.0009] n=24
+  jitter 30  V2 collinear 0.3228 staggered 0.3156 gain 0.0072 [0.0032, 0.0112] n=24   V1 gain -0.0028 [-0.0037, -0.0019] n=24
+  jitter 60  V2 collinear 0.3137 staggered 0.3089 gain 0.0047 [0.0011, 0.0084] n=24   V1 gain 0.0048 [0.0012, 0.0084] n=24
+  jitter 90  V2 collinear 0.3723 staggered 0.3737 gain -0.0014 [-0.0026, -0.0002] n=24   V1 gain -0.0014 [-0.0023, -0.0005] n=24
+Gain(30) - Gain(60), V2: 0.0024 [-0.0025, 0.0073] n=24
+Gain(0) - Gain(90), V2: 0.0197 [0.0175, 0.0220] n=24

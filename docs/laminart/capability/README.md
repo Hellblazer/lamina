@@ -4,7 +4,11 @@ Raizada and Grossberg 2001 (R&G) as printed does not hold a stable rest and does
 (RDR-096 to RDR-098). This record tests one circuit setting, `g11n125`, against four capability tests declared before any run,
 on the FP64 copy and once on the production kit circuit (`LaminartCircuit`, FP32, built with `LaminartCircuit.Options`).
 
-Result: C1, C2a and C3 hold. C2b and C4 do not. The capability bar (all four on one setting) is not met.
+Result for `g11n125`: C1, C2a and C3 hold. C2b and C4 do not. The capability bar (all four on one setting) is not met.
+
+Result of lamina-79q (below): five levers are enough, not eleven, and one of them lowered (`core5-cg4`, complex-cell gain 4 in place of
+17.7) holds C1, C2a, C3 and C4 on the kit. C2b still fails: two of its three declared intervals clear zero, the 30-versus-60
+pairing straddles it. The capability bar (all four on one setting) is not met on C2b alone.
 
 ## Tests
 
@@ -94,21 +98,154 @@ ghost states persist); print C2a fails by spread. C2b was not run on the print.
 
 So `g11n125` holds C1, C2a and C3's enhancement where the print does not (the print's C3 ratio sits below 1 in V1, on unconverged runs), and gives up C4's Fig 1b ordering, which the print holds.
 
+## lamina-79q: lever drop, the C2b diagnosis, and a setting with five levers
+
+Kit circuit (FP32), speed 1, the same measures and sampling as above, seed 1. Raw output is in `out/lever-drop-and-c2b-diag.txt`,
+`out/core5-sweep-and-scramble.txt` and `out/core5-cg4.txt`; the specs are `out/*.spec`; `minimal.sh` runs them.
+
+### Lever drop
+
+`g11n125` with one lever put back at print each time (H counts as one lever, both areas). C4 is the Fig 1b ordering (readout cell
+17 with flankers / without) and the Fig 3e ordering; C2a is passes / samples with the exact 95% lower bound; C3 is the
+attended/none ratio, V1 and V2.
+
+| Run | Fig 1b with / without | Fig 3e | C2a | C3 V1, V2 |
+|---|---|---|---|---|
+| `g11n125` | 0.3875 / 0.4043 lost | holds | 22/24, 0.730 | 1.0134, 1.0211 (met) |
+| W+ back to 1 | 0.2367 / 0.3520 lost | lost | 4/12, 0.099 | 1.036, 1.155 (met) |
+| W- back to 1 | 0.3875 / 0.4043 lost | holds | 22/24, 0.730 | 1.0134, 1.0211 (met); every number as for `g11n125` |
+| complex-cell gain back to 1 | 0.1545 / 0.1545 lost | lost | 9/24, 0.188 | 1.164, 1.752 (met) |
+| lambda back to 1.5 | 0.4482 / 0.4733 lost | holds | 9/24, 0.188 | 1.0057, 1.0034 (met) |
+| H scales back to 1 | 0.3888 / 0.4049 lost | holds | 12/12, 0.735 | 1.0132, 1.0189 (met) |
+| V1 T+ back to 1 | 0.3607 / 0.3789 lost | holds | 19/36, 0.355 | 1.008, 1.106 (met) |
+| V2 T+ back to 0.625 | 0.3875 / 0.4043 lost | holds | 22/24, 0.730 | 1.0134, 1.0208 (met) |
+| psi back to 0.5 | 0.3958 / 0.4133 lost | holds | 12/12, 0.735 | 1.0133, 1.0167 (met) |
+| Gamma back to 0.2 | 0.3614 / 0.3741 lost | holds | 0/12, 0.000 | 1.0134, 1.0034 (met) |
+| T- back to 1 | 0.3857 / 0.4028 lost | holds | 22/24, 0.730 | 1.0130, 1.0219 (met) |
+| phi back to 2 | 0.3892 / 0.4043 lost | holds | 22/24, 0.730 | 1.0132, 1.0224 (met) |
+| print (all back) | 0.2245 / 0.1569 holds | holds | 0/12, 0.000 | 0.683, 1.032 (V1 not met) |
+
+Readings:
+
+- No single lever restores Fig 1b. Every one-lever return leaves the flanker effect suppressive.
+- Six levers are not needed for C2a, C3 or the Fig 3e ordering: W-, the H scales, V2 T+, psi, T- and phi. W- is exactly inert on
+  this scene set: the three measures match `g11n125` in every printed digit. (Eq 19 passes W- m through the Hill function with
+  exponent 6 and knee 1.1, so a scale on W- changes nothing while m stays well under the knee; that reading was not checked
+  against the m values.) The other five change C2a, C3 and C4 by a sample or in the fourth digit.
+- Five levers are needed for C2a: W+ (4/12 without it), the complex-cell gain (9/24), lambda (9/24), V1 T+ (19/36), Gamma (0/12).
+- The print's C2a is 0/12 and its Fig 1b is held, so the complex-cell gain, which `g11n125` set to 17.7, is the lever tied to
+  both: at that gain a bar sits at a ceiling of about 0.4 in V2 (line interiors read 0.39 to 0.45 for strengths 0.12 to 0.29 at
+  gain 17.7, and an isolated bar of strength 0.2 reads 0.40), and the flanker effect cannot show. That is a reading of these
+  numbers, not a separate test.
+
+### Complex-cell gain sweep (the other four levers at their `g11n125` values, the six inert ones at print)
+
+| gain | Fig 1b with / without | Fig 3e alone / cross / iso | C2a |
+|---|---|---|---|
+| 2 | 0.2282 / 0.2283 lost | 0.3801 / 0.3712 / 0.3716 lost | 12/12, 0.735 |
+| 3 | 0.3214 / 0.3144 holds | 0.3882 / 0.3743 / 0.3743 holds (iso below cross by under 0.0001) | 12/12, 0.735 |
+| 4 | 0.3674 / 0.3558 holds | 0.3921 / 0.3738 / 0.3733 holds | 12/12, 0.735 |
+| 6 | 0.3793 / 0.3754 holds | 0.3952 / 0.3691 / 0.3677 holds | 33/36, 0.775 |
+| 8 | 0.3853 / 0.3842 holds | 0.3954 / 0.3640 / 0.3619 holds | 32/36, 0.739 |
+| 11 | 0.3896 / 0.3942 lost | 0.3940 / 0.3592 / 0.3567 holds | 23/24, 0.789 |
+| 14 | 0.3928 / 0.4021 lost | 0.3923 / 0.3559 / 0.3534 holds | 23/24, 0.789 |
+| 17.7 | 0.3955 / 0.4104 lost | 0.3884 / 0.3576 / 0.3566 holds | 12/12, 0.735 |
+
+Fig 1b holds from gain 3 to 8 and is lost on both sides. C2a holds across the whole sweep, so C2a and C4 do not conflict once the
+gain is lowered. The two C4 margins move against each other: the Fig 1b margin falls with gain (0.0116 at 4, 0.0011 at 8) and
+the Fig 3e margin rises (0.0005 at 4, 0.0021 at 8). Gain 4 was taken for the larger Fig 1b margin; 5 was not run. At gain 4 the
+four levers were dropped again one at a time (`out/core5-cg4.txt`): W+, lambda, V1 T+ and Gamma are each still needed for C4
+(Fig 1b lost in all four) and W+, lambda and Gamma for C2a (0/12 each); V1 T+ is not needed for C2a (12/12).
+
+### The chosen setting, `core5-cg4`, on the kit
+
+| Test | Result | Verdict |
+|---|---|---|
+| C1 speckle, strip, offset, decay | 12/12 in each family, lower bound 0.735 each | met |
+| C2a | 12/12, lower bound 0.735; line interior V2 0.398 [0.369, 0.427], gap middle 0.399 [0.397, 0.401]; nothing at distance 3 or more above 0.2 | met |
+| C2b | Delta(0) 0.0485 [0.0324, 0.0647]; paired 0-30 0.0492 [0.0326, 0.0658]; paired 30-60 -0.0019 [-0.0080, 0.0042]; n = 36 (the cap) | NOT met: the 30-60 interval straddles zero |
+| C3 | attended/none V1 1.0024 [1.0020, 1.0028], V2 1.0176 [1.0169, 1.0184]; attention alone largest z 0.113, 8/8 subthreshold | met |
+| C4 | Fig 1b with 0.3674 / 0.3673, without 0.3558 / 0.3558; Fig 3e alone 0.3921, cross 0.3738, iso 0.3733 | met |
+
+(C2a and C4 are from `out/core5-sweep-and-scramble.txt`, C1, C2b and C3 from `out/core5-cg4.txt`; one spec, one seed, the kit's
+own sequential sampling.) The effects are small. The Fig 1b flanker effect is 3% (the print's is 43% at cell 17), the Fig 3e margin
+is 0.0005, and attention raises the attended bar by 0.2% in V1 and 1.8% in V2. C3 passes as declared (ratio interval above 1) with
+an effect this size. No lever on attention was searched.
+
+Departures from print, five levers (the other seven of `g11n125` are at print):
+
+| Lever | Print | `core5-cg4` | Source |
+|---|---|---|---|
+| W+ scale (`wPlusScale`) | 1 | 0.5254 | G&W 2001 (CerCor) name the W+ scale as a stability parameter: W+ reduced 50% keeps their bipole rule, 60% loses it (ledger N6, N7). This is 47% down, inside the band; the value is from the search. |
+| complex-cell gain (`cGain`) | 1 | 4 | Scales C of eq 12. G&W's pooled C carries an omega correction (omega 6) that R&G 2001 omit, so a bottom-up gain has precedent in kind; the size is from the sweep above (Fig 1b needs 3 to 8). |
+| lambda (eq 20) | 1.5 | 0.9897 | R&G and TR-98 print 1.5, G&W CerCor and TR-00 print 1.25; 0.99 matches neither. From the search. |
+| V1 T+ scale (`tPlusV1Scale`) | 1 | 0.7801 | G&W: T+ reduced 30% keeps the bipole rule, 50% partly loses it, tau named a stability parameter (ledger N6, N7). 22% is inside the band; the value is from the search. |
+| Gamma (eq 13, every F, both areas) | 0.2 | 0.2582 | R&G: smaller Gamma allows stronger grouping, larger needs stronger attention; G&W use 0.1. This setting goes the other way. From the search. |
+
+Two of the five (W+, V1 T+) sit inside G&W's published tolerance. The other three have no paper source for the value, and Gamma
+moves against both papers' direction. All five values except the gain are the searched values of `g11n125`, not re-searched here.
+
+### C2b diagnosis (the two-orientation lattice)
+
+Hypothesis from the earlier record: on a lattice with two orientations a 60-degree bar is closer to the vertical plane, so the
+declared 30-then-60 ordering partly measures the lattice. Tested on `g11n125` (24 stimuli, jitters 0 to 90 in steps of 15, the
+response of one isolated bar at the same angles, then a collinear-versus-staggered control), `out/lever-drop-and-c2b-diag.txt` and
+`out/core5-sweep-and-scramble.txt`:
+
+- The raster collapses angles and changes the footprint. For the path elements (centres on half-integers) jitters 0 and 15 give
+  the same Delta in all 24 stimuli, to four digits, and so do 75 and 90, so those pairs are the same pixels. For the isolated bar
+  (centre row 9.5, column 24) the pixel counts are 10, 6, 10, 6, 8, 8, 12 at 0, 15, 30, 45, 60, 75, 90 degrees, and 60 and 75
+  give the same response. A bar's footprint changes with its angle, so the response changes with it.
+- The order is reversed with no path at all. One isolated bar of strength 0.2 gives a V2 response in its dominant plane of 0.272
+  at 30 degrees and 0.377 at 60, so the 60-degree element is the stronger one before any context acts. The path Delta
+  (path elements minus the same distractors) reads 0.011 at 30 and 0.027 at 60, in the same direction.
+- A non-collinear control does no worse than the path. At jitter 90 the path elements are vertical bars side by side, which
+  gives no collinear support; Delta there is 0.032, above Delta at 0 (0.025). So Delta does not isolate contour integration.
+- Control with the footprint fixed: the same elements as a collinear row and as a staggered row (alternate bars 3 rows up and
+  down, whole-row shifts, so every footprint is unchanged). The contour gain (collinear minus staggered, mean path-element
+  response in V2) at `g11n125` is 0.0034 at 0 degrees, 0.0002 at 30, 0.0075 at 60 and -0.0011 at 90, about 1% of a response of
+  0.37 to 0.39. A response that saturated cannot carry a context effect, and 30 versus 60 is still reversed (-0.0072
+  [-0.0115, -0.0030]), by 2% of the response.
+- At `core5-cg4` the same control gives 0.0183 [0.0160, 0.0206] at 0, 0.0072 [0.0032, 0.0112] at 30, 0.0047 [0.0011, 0.0084] at 60
+  and -0.0014 [-0.0026, -0.0002] at 90 (24 stimuli, V2): the declared order 0 > 30 > 60 > 90 in the means, 30 against 60 not
+  separated (+0.0024 [-0.0025, 0.0073]) and 0 against 90 clear (0.0197 [0.0175, 0.0220]).
+
+So the lattice and footprint account for the reversal in the declared Delta measure, and part of the declared test's 30-60
+pairing is element size, not context. The declared test itself is unchanged and fails at `core5-cg4` (30-60 interval
+[-0.0080, 0.0042]); the footprint-controlled measure is a diagnostic, chosen after the failure, and carries no verdict. What
+separates 30 from 60 on the controlled measure was not run beyond 24 stimuli.
+
+### Verdict
+
+No setting tried holds C1 to C4 as declared. `core5-cg4` holds C1, C2a, C3 and C4 with five levers, and fails C2b on one of its
+three intervals. There is no conflict between C2a and C4 once the gain is lowered (above). C2b's remaining failure is the 30-60
+pairing: the declared Delta cannot tell a 60-degree path from a 30-degree one on this raster, and the controlled measure that
+can has an interval that includes zero at n = 24. No lever was searched for C2b; its response to the gain (30-60 interval centre
+-0.017 at 17.7, -0.002 at 4) is the only dependence seen, at two gains.
+
 ## Code
 
 - `LaminartCircuit.Options` (record, `PRINT` is the default; 12 fields as above). A circuit built with `Options.PRINT`, or by
   the constructors that name no options, has the same state bit for bit as the circuit before the options existed; `LaminartCircuitOptionsTest`
   pins a state hash taken from HEAD and shows that each lever moves the state. `LaminartFrontEnd` takes the C gain.
 - The FP64 copy has the same levers in `LaminartEquations.Extras` (test side).
+- `LaminartMinimal` (test side, lamina-79q): `eval` runs a file of specs (one task per setting and measure, several as threads in
+  one JVM, `|m1,m2` after a spec names its own measures), `c2bdiag` the jitter sweep and isolated-bar response, `c2bscr` the
+  collinear-versus-staggered control. `minimal.sh` is its launcher. No main code changed in lamina-79q.
 - `run.sh` runs one measure set, `confirm.sh` the confirmation (copy, then kit), `followup.sh` the short samples, the print comparison and the tests.
 
 ## Tests
 
-`-Dtest='com.hellblazer.lamina.cortical.laminart.*Test,CorticalStructureTest'` on chas (lab-m, default groups, `slow` excluded): 820 run, 0 failures, 0
+lamina-79q: the same command on chas (lab-m) from a scratch clone of HEAD plus the lamina-79q files: 820 run, 0 failures, 0 errors, 0 skipped
+(`LaminartCircuitOptionsTest` 4, `LaminartCapabilityTest` 12, `CorticalStructureTest` 5 of 5). No main code changed, so `Options.PRINT` is untouched.
+
+lamina-n9v: `-Dtest='com.hellblazer.lamina.cortical.laminart.*Test,CorticalStructureTest'` on chas (lab-m, default groups, `slow` excluded): 820 run, 0 failures, 0
 errors, 0 skipped (`LaminartCircuitOptionsTest` 4, `LaminartCapabilityTest` 12). `CorticalStructureTest` alone: 5 of 5.
 
 ## Open
 
-- Minimal set: ablate `g11n125` toward print in groups and keep the levers each test needs (not done).
-- C2b and C4 fail on this setting. No lever was searched for them.
-- The kit's C1 decay is looser than the copy's; not investigated.
+- Done in lamina-79q: the minimal set (five levers) and C4. Not done: C2b, which fails on the 30-60 pairing; the gain's window for
+  C2b (only 17.7 and 4 were run); a gain of 5; a second seed for `core5-cg4`; the FP64 copy at `core5-cg4`.
+- No attention lever exists in `Options`; attention enhancement is 0.2% (V1) and 1.8% (V2) at `core5-cg4`.
+- The kit's C1 decay is looser than the copy's at `g11n125`; at `core5-cg4` it is 12/12.
+- `core5` at gain 17.7 had its C1 started and stopped unfinished (no result).
