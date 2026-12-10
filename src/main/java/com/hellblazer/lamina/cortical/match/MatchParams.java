@@ -1,0 +1,42 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+package com.hellblazer.lamina.cortical.match;
+
+/**
+ * The constants of {@link MatchReset}. Only the vigilance has a printed role ({@code rho}, Carpenter and Grossberg 1987 ART 1
+ * eq 3: {@code rho = P / Q}; Boardman et al. 1997 eq 13); every other constant is engineered (RDR-100), a time constant or a
+ * gain of the continuous version of a printed rule, and is recorded as such in {@link MatchReset}.
+ *
+ * @param vigilance  rho in [0, 1]: a match below it excites the orienting node
+ * @param psi        gain of the orienting drive (Boardman et al. 1997 eq 13's psi)
+ * @param tauA       time constant of the orienting node, time units
+ * @param kappa      charging rate of a chunk's reset gate per unit of orienting activity and chunk signal
+ * @param lambda     passive release of a reset gate per time unit; zero holds a reset for the rest of the trial
+ * @param iota       shunting inhibition a fully charged reset gate puts on its chunk, per time unit
+ * @param readout    half-maximum of the chunk's top-down readout signal and of its reset-charging signal (.1, half the selection level
+ *                   of KG14 eq 11)
+ * @param inputHalf  half-maximum of the input-on signal that lets the orienting node respond: the total item activity at which
+ *                   it is half on
+ */
+public record MatchParams(float vigilance, float psi, float tauA, float kappa, float lambda, float iota, float readout, float inputHalf) {
+
+    public MatchParams {
+        if (!(vigilance >= 0f && vigilance <= 1f)) {
+            throw new IllegalArgumentException("vigilance " + vigilance);
+        }
+        if (!(psi >= 0f) || !(tauA > 0f) || !(kappa >= 0f) || !(lambda >= 0f) || !(iota >= 0f) || !(readout > 0f) || !(inputHalf > 0f)
+            || !Float.isFinite(psi + tauA + kappa + lambda + iota + readout + inputHalf)) {
+            throw new IllegalArgumentException("psi " + psi + ", tauA " + tauA + ", kappa " + kappa + ", lambda " + lambda + ", iota " + iota
+                                               + ", readout " + readout + ", inputHalf " + inputHalf);
+        }
+    }
+
+    /** The engineered constants of the KG14 field, with the given vigilance. */
+    public static MatchParams kg14(float vigilance) {
+        return new MatchParams(vigilance, 1f, 1f / 32f, 100f, 0f, 64f, 0.1f, 0.005f); // engineering: lamina-63u
+    }
+
+    /** The same constants at another vigilance; 0 is no search (the orienting node never fires). */
+    public MatchParams withVigilance(float rho) {
+        return new MatchParams(rho, psi, tauA, kappa, lambda, iota, readout, inputHalf);
+    }
+}

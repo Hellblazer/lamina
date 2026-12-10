@@ -1,0 +1,34 @@
+seed 5, random start, alpha 1.0 (1.00e+03 x the printed rate: a departure from RDR-100), vigilance 0.900, ART search in learning, 30 passes, ran to the pass limit (970 s)
+structured W(0), reference
+  recognized 205 of 205 = 1.0000 [0.9816, 1.0000]; injective 205, stable 205, distinct winners 205, no winner 0
+  order 1.0000 [0.9924, 1.0000] (500 of 500 sampled pairs)
+  noise 10% 1.0000 [0.9936, 1.0000] (600 of 600)
+  noise 20% 0.9717 [0.9551, 0.9822] (583 of 600)
+  noise 30% 0.8300 [0.7979, 0.8579] (498 of 600)
+R0 random W(0)
+  recognized 5 of 205 = 0.0244 [0.0105, 0.0558]; injective 6, stable 175, distinct winners 45, no winner 0
+  order 0.6720 [0.6297, 0.7117] (336 of 500 sampled pairs)
+  noise 10% 0.9567 [0.9373, 0.9703] (574 of 600)
+  noise 20% 0.9117 [0.8863, 0.9318] (547 of 600)
+  noise 30% 0.8767 [0.8479, 0.9006] (526 of 600)
+learned with search, frozen float(hi - lo), read with no search
+  recognized 10 of 205 = 0.0488 [0.0267, 0.0875]; injective 22, stable 162, distinct winners 58, no winner 0
+  order 0.8040 [0.7669, 0.8364] (402 of 500 sampled pairs)
+  noise 10% 0.9467 [0.9257, 0.9620] (568 of 600)
+  noise 20% 0.8650 [0.8353, 0.8900] (519 of 600)
+  noise 30% 0.8133 [0.7802, 0.8425] (488 of 600)
+trajectory
+passes	unique	distinct	no winner	churn	credit(this pass vs this assignment)	no-winner trials
+0	6	45	0	0	-	0
+10	18	61	0	173	0.220	32
+20	24	62	0	46	0.239	29
+30	22	58	0	32	0.259	19
+credit: 0.1885 of all 6150 learning trials were won by the chunk finally assigned to the list (final assignment: 205 lists, 58 distinct chunks, 36 chunks hold more than one list, at most 13 on one chunk); last pass: 62 chunks won more than one list, no winner on 19 trials
+credit by pass (pass:fraction): 1:0.034 10:0.176 20:0.229 30:0.259 
+search counts over each checkpoint's last pass
+pass	trials searched	chunks shut	no-winner trials	chunks holding >1 list	most lists on one chunk
+10	154	271	32	43	12
+20	154	272	29	38	11
+30	150	250	19	36	13
+capture count at the end: 36 chunks hold more than one list, at most 13 on one chunk, 58 distinct chunks for 205 lists
+bar: recognized >= 99% with lower bound >= 95%: false; order >= 99%: false; noise 20% within 3 points (0.8650 against 0.9717): false; noise 30% within 5 points (0.8133 against 0.8300): true -> NOT MET

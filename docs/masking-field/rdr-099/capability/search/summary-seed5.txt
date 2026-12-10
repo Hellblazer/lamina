@@ -1,0 +1,3 @@
+rho 0.750: 30 passes (limit); recognized 62 of 205 = 0.3024 [0.2437, 0.3685]; order 0.9460 [0.9226, 0.9626]; noise20 0.8267, noise30 0.7033 (structured 0.9717, 0.8300); 53 chunks hold >1 list, most 5 on one chunk, 135 distinct; bar NOT MET
+rho 0.850: 30 passes (limit); recognized 37 of 205 = 0.1805 [0.1339, 0.2389]; order 0.9060 [0.8772, 0.9286]; noise20 0.7933, noise30 0.6833 (structured 0.9717, 0.8300); 50 chunks hold >1 list, most 14 on one chunk, 109 distinct; bar NOT MET
+rho 0.900: 30 passes (limit); recognized 10 of 205 = 0.0488 [0.0267, 0.0875]; order 0.8040 [0.7669, 0.8364]; noise20 0.8650, noise30 0.8133 (structured 0.9717, 0.8300); 36 chunks hold >1 list, most 13 on one chunk, 58 distinct; bar NOT MET

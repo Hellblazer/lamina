@@ -1,0 +1,21 @@
+lab-remote: auto: chas (chas 44/60 threads 107G free; hellmini 12/12 threads 14G free; qwent 20/20 threads 33G free)
+lab-remote: 2298 files, 7 of them untracked
+lab-remote: chas lab-m in lab-remote/dyad-wk-c0990b69: bash docs/masking-field/rdr-099/capability/run-search.sh p1 5 1.0 120 30 5 99 0.85 0.90 0.95 0.98
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/home/nxtest/.m2/wrapper/dists/apache-maven-3.9.10/e5402a93/lib/guice-5.1.0-classes.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner
+WARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release
+rho 0.850 pass 5: unique 30 distinct 92 churn 149 | last pass: searched 59 trials, shut 120, no winner 6 | capturing chunks 62
+rho 0.900 pass 5: unique 17 distinct 66 churn 147 | last pass: searched 143 trials, shut 314, no winner 7 | capturing chunks 49
+rho 0.850 pass 10: unique 43 distinct 99 churn 52 | last pass: searched 67 trials, shut 118, no winner 5 | capturing chunks 56
+rho 0.950 pass 5: unique 15 distinct 58 churn 136 | last pass: searched 181 trials, shut 703, no winner 30 | capturing chunks 43
+rho 0.850 pass 15: unique 39 distinct 100 churn 41 | last pass: searched 64 trials, shut 116, no winner 5 | capturing chunks 61
+rho 0.900 pass 10: unique 17 distinct 61 churn 57 | last pass: searched 156 trials, shut 347, no winner 8 | capturing chunks 44
+rho 0.980 pass 5: unique 13 distinct 54 churn 97 | last pass: searched 192 trials, shut 1136, no winner 124 | capturing chunks 41
+rho 0.850 pass 20: unique 57 distinct 108 churn 42 | last pass: searched 76 trials, shut 124, no winner 5 | capturing chunks 51
+rho 0.850 pass 25: unique 55 distinct 109 churn 23 | last pass: searched 67 trials, shut 109, no winner 5 | capturing chunks 54
+rho 0.900 pass 15: unique 27 distinct 65 churn 35 | last pass: searched 160 trials, shut 311, no winner 6 | capturing chunks 38
+rho 0.950 pass 10: unique 9 distinct 59 churn 37 | last pass: searched 189 trials, shut 757, no winner 23 | capturing chunks 50
+rho 0.850 pass 30: unique 60 distinct 109 churn 20 | last pass: searched 64 trials, shut 109, no winner 4 | capturing chunks 49
+rho 0.900 pass 20: unique 22 distinct 60 churn 18 | last pass: searched 156 trials, shut 308, no winner 6 | capturing chunks 38
+lab-remote: interrupted (exit 130)

@@ -1,0 +1,25 @@
+lab-remote: auto: chas (chas 36/60 threads 91G free warm; hellmini 12/12 threads 14G free; qwent 20/20 threads 33G free)
+lab-remote: 2298 files, 7 of them untracked
+lab-remote: chas lab-m in lab-remote/dyad-wk-c0990b69: bash docs/masking-field/rdr-099/capability/run-search.sh p2 5 1.0 60 30 10 99 0.75 0.85 0.90
+lab-remote: moved 1 stale files aside to .lab-remote/removed/ in the copy (full list .lab-remote/removed.txt; not in this run's file list, not ignored; LAB_REMOTE_CLEAN=0 keeps them): cp.txt
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/home/nxtest/.m2/wrapper/dists/apache-maven-3.9.10/e5402a93/lib/guice-5.1.0-classes.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner
+WARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release
+rho 0.750 pass 10: unique 45 distinct 118 churn 146 | last pass: searched 12 trials, shut 14, no winner 1 | capturing chunks 73
+rho 0.850 pass 10: unique 42 distinct 99 churn 167 | last pass: searched 67 trials, shut 96, no winner 6 | capturing chunks 57
+rho 0.750 pass 20: unique 55 distinct 124 churn 46 | last pass: searched 14 trials, shut 17, no winner 1 | capturing chunks 69
+rho 0.900 pass 10: unique 18 distinct 61 churn 173 | last pass: searched 154 trials, shut 271, no winner 32 | capturing chunks 43
+rho 0.850 pass 20: unique 57 distinct 108 churn 69 | last pass: searched 76 trials, shut 102, no winner 5 | capturing chunks 51
+rho 0.750 pass 30: unique 82 distinct 135 churn 34 | last pass: searched 10 trials, shut 13, no winner 1 | capturing chunks 53
+rho 0.750: 30 passes (limit); recognized 62 of 205 = 0.3024 [0.2437, 0.3685]; order 0.9460 [0.9226, 0.9626]; noise20 0.8267, noise30 0.7033 (structured 0.9717, 0.8300); 53 chunks hold >1 list, most 5 on one chunk, 135 distinct; bar NOT MET
+rho 0.850 pass 30: unique 59 distinct 109 churn 33 | last pass: searched 63 trials, shut 89, no winner 5 | capturing chunks 50
+rho 0.900 pass 20: unique 24 distinct 62 churn 46 | last pass: searched 154 trials, shut 272, no winner 29 | capturing chunks 38
+rho 0.850: 30 passes (limit); recognized 37 of 205 = 0.1805 [0.1339, 0.2389]; order 0.9060 [0.8772, 0.9286]; noise20 0.7933, noise30 0.6833 (structured 0.9717, 0.8300); 50 chunks hold >1 list, most 14 on one chunk, 109 distinct; bar NOT MET
+rho 0.900 pass 30: unique 22 distinct 58 churn 32 | last pass: searched 150 trials, shut 250, no winner 19 | capturing chunks 36
+rho 0.900: 30 passes (limit); recognized 10 of 205 = 0.0488 [0.0267, 0.0875]; order 0.8040 [0.7669, 0.8364]; noise20 0.8650, noise30 0.8133 (structured 0.9717, 0.8300); 36 chunks hold >1 list, most 13 on one chunk, 58 distinct; bar NOT MET
+rho 0.750: 30 passes (limit); recognized 62 of 205 = 0.3024 [0.2437, 0.3685]; order 0.9460 [0.9226, 0.9626]; noise20 0.8267, noise30 0.7033 (structured 0.9717, 0.8300); 53 chunks hold >1 list, most 5 on one chunk, 135 distinct; bar NOT MET
+rho 0.850: 30 passes (limit); recognized 37 of 205 = 0.1805 [0.1339, 0.2389]; order 0.9060 [0.8772, 0.9286]; noise20 0.7933, noise30 0.6833 (structured 0.9717, 0.8300); 50 chunks hold >1 list, most 14 on one chunk, 109 distinct; bar NOT MET
+rho 0.900: 30 passes (limit); recognized 10 of 205 = 0.0488 [0.0267, 0.0875]; order 0.8040 [0.7669, 0.8364]; noise20 0.8650, noise30 0.8133 (structured 0.9717, 0.8300); 36 chunks hold >1 list, most 13 on one chunk, 58 distinct; bar NOT MET
+done
+exit 0
