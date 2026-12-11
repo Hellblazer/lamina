@@ -409,13 +409,16 @@ final class KitSequentialRun {
 
     /**
      * C2b under the sequential rule: looks at 8, 16, 24, 36, each contrast its own boundary and futility test, arms dropped once no
-     * undecided contrast needs them. Look 1 runs the 0-degree arms of all eight stimuli first (a PART0 line each), writes the PARTIAL line (g0,
-     * t0, CP0 and gain(0)'s state), and only then the 30- and 60-degree arms.
+     * undecided contrast needs them. Look 1 is {@link KitSequential#lookOne}: the 0-degree arms of all eight stimuli first (a PART0 line each),
+     * the PARTIAL line (g0, t0, CP0 and gain(0)'s state), and, unless gain(0) is decided not met there, the 30- and 60-degree arms, the reversal
+     * check and the go/no-go on E = r g0 against 0.488 s_hat (a GONOGO line), then the look's DECISION line.
      *
+     * @param r the V2 ratio (C30 - C60) / C0 of Step 4, the go/no-go's; it must be given (NaN is refused)
      * @param covariates the ANCOVA diagnostic's covariates, null for none
      * @param muCount the population mean of the second covariate
      */
     static Report c2b(Path out, String measure, String title, Setting st, long seed, double r, int threads, JobSource src, Covariates covariates, double muCount) {
+        if (Double.isNaN(r)) throw new Refused("C2b's go/no-go needs r (the V2 ratio of Step 4); none was given");
         var log = Log.open(out, header(measure, st, seed, r));
         log.emit(String.format(Locale.ROOT, "C2b %s under the sequential rule (looks at n = 8, 16, 24, 36), kit, setting %s, seed %d", title, st, seed));
         int planes = st.orientations();
@@ -426,51 +429,87 @@ final class KitSequentialRun {
         boolean met = false;
         int lastLook = -1;
         double[] lastCp = null;
+        KitSequential.LookOne lookOne = null;
         for (int k = 0; k < LOOKS.length; k++) {
             int n = LOOKS[k];
             boolean[] arms = KitSequential.armsNeeded(states);
-            double[][] fresh;
+            State[] after;
+            double[] t = new double[3];
+            double[] cp;
+            boolean stop, allMet;
+            Arrays.fill(t, Double.NaN);
             if (k == 0) {
                 var arm0 = new boolean[] {true, false, false};
-                double[][] part = log.rows("PART0 " + measure, lay, 0, n, idx -> c2bRows(idx, arm0, null, planes, src, threads));
-                checkArms(part, arm0, planes, "PART0");
-                double[] g0 = new double[n];
-                for (int i = 0; i < n; i++) g0[i] = part[i][0];
-                double t0 = KitSequential.pairedT(g0, n);
-                log.emit(String.format(Locale.ROOT, "PARTIAL %s look=1 n=%d g0=%s t0=%s cp0=%s gain0=%s", measure, n, fmt(Arrays.stream(g0).average().orElse(Double.NaN)), fmt(t0),
-                                       fmt(KitSequential.conditionalPower(t0, n)), KitSequential.single(t0, 0)));
                 var rest = new boolean[] {false, true, true};
-                fresh = log.rows("SAMPLE " + measure, lay, 0, n, idx -> c2bRows(idx, rest, part, planes, src, threads));
-                checkArms(fresh, arms, planes, "SAMPLE");
+                double[][][] part = new double[1][][], fresh = new double[1][][];
+                lookOne = KitSequential.lookOne(() -> {
+                    part[0] = log.rows("PART0 " + measure, lay, 0, n, idx -> c2bRows(idx, arm0, null, planes, src, threads));
+                    checkArms(part[0], arm0, planes, "PART0");
+                    double[] g0 = new double[n];
+                    for (int i = 0; i < n; i++) g0[i] = part[0][i][0];
+                    return g0;
+                }, first -> log.emit(String.format(Locale.ROOT, "PARTIAL %s look=1 n=%d g0=%s t0=%s cp0=%s gain0=%s", measure, n, fmt(first.g0()), fmt(first.t0()),
+                                                   fmt(first.cp0()), first.state())), () -> {
+                    fresh[0] = log.rows("SAMPLE " + measure, lay, 0, n, idx -> c2bRows(idx, rest, part[0], planes, src, threads));
+                    checkArms(fresh[0], arms, planes, "SAMPLE");
+                    double[] g30 = new double[n], g60 = new double[n];
+                    for (int i = 0; i < n; i++) {
+                        g30[i] = fresh[0][i][1];
+                        g60[i] = fresh[0][i][2];
+                    }
+                    return new double[][] {g30, g60};
+                }, r);
+                rows.addAll(Arrays.asList(fresh[0] != null ? fresh[0] : part[0]));
+                after = lookOne.states();
+                t = lookOne.t();
+                cp = lookOne.cp();
+                stop = lookOne.stop();
+                allMet = lookOne.met();
+                if (!Double.isNaN(lookOne.e())) {
+                    log.emit(String.format(Locale.ROOT, "GONOGO %s look=1 n=%d g0=%s r=%s e=%s shat=%s mde1=%s result=%s", measure, n, fmt(lookOne.first().g0()), fmt(r), fmt(lookOne.e()),
+                                           fmt(lookOne.sHat()), fmt(lookOne.mde1()), lookOne.outcome() == KitSequential.Outcome.CONTINUE ? "GO" : "NO_GO"));
+                }
             } else {
                 int from = rows.size();
-                fresh = log.rows("SAMPLE " + measure, lay, from, n, idx -> c2bRows(idx, arms, null, planes, src, threads));
+                double[][] fresh = log.rows("SAMPLE " + measure, lay, from, n, idx -> c2bRows(idx, arms, null, planes, src, threads));
                 checkArms(fresh, arms, planes, "SAMPLE");
+                rows.addAll(Arrays.asList(fresh));
+                for (int j = 0; j < 3; j++) if (!states[j].decided()) t[j] = KitSequential.pairedT(contrast(rows, j, n), n);
+                var res = KitSequential.look(states, t, k);
+                after = res.states();
+                cp = res.cp();
+                stop = res.stop();
+                allMet = res.met();
             }
-            rows.addAll(Arrays.asList(fresh));
-            double[] t = new double[3];
-            Arrays.fill(t, Double.NaN);
-            for (int j = 0; j < 3; j++) if (!states[j].decided()) t[j] = KitSequential.pairedT(contrast(rows, j, n), n);
-            var res = KitSequential.look(states, t, k);
             var sb = new StringBuilder(String.format(Locale.ROOT, "DECISION %s look=%d n=%d", measure, k + 1, n));
             for (int j = 0; j < 3; j++) {
                 if (states[j].decided()) sb.append(String.format(Locale.ROOT, " | %s held=%s", CONTRASTS[j], states[j]));
+                else if (after[j] == State.NOT_RUN) sb.append(String.format(Locale.ROOT, " | %s state=%s", CONTRASTS[j], after[j]));
                 else sb.append(String.format(Locale.ROOT, " | %s t=%s c=%s cp=%s state=%s", CONTRASTS[j], fmt(t[j]), fmt(KitSequential.T_BOUND[k]),
-                                             Double.isNaN(res.cp()[j]) ? "-" : fmt(res.cp()[j]), res.states()[j]));
-                if (!states[j].decided() && res.states()[j].decided()) settled[j] = new Settled(res.states()[j], k, t[j], res.cp()[j]);
+                                             Double.isNaN(cp[j]) ? "-" : fmt(cp[j]), after[j]));
+                if (!states[j].decided() && after[j].decided() && after[j] != State.NOT_RUN) settled[j] = new Settled(after[j], k, t[j], cp[j]);
             }
             log.emit(sb.toString());
-            states = res.states();
+            states = after;
             lastLook = k;
-            lastCp = res.cp();
-            if (res.stop()) {
-                met = res.met();
+            lastCp = cp;
+            if (stop) {
+                met = allMet;
                 break;
             }
         }
         log.emit(String.format(Locale.ROOT, "  stopped at look %d (n = %d), boundary %s, conditional powers %s", lastLook + 1, LOOKS[lastLook], fmt(KitSequential.T_BOUND[lastLook]),
                                Arrays.stream(lastCp).mapToObj(v -> Double.isNaN(v) ? "-" : fmt(v)).toList()));
+        if (lastLook == 0) log.emit("  look 1: " + lookOne.reading());
+        if (lastLook == 0 && lookOne.outcome() == KitSequential.Outcome.NOT_RUN_AT_ADEQUATE_POWER) {
+            log.emit(String.format(Locale.ROOT, "  C2b not run at adequate power: g0 %s, r %s, E %s, s_hat %s, MDE_1 %s; no verdict on C2b", fmt(lookOne.first().g0()), fmt(r), fmt(lookOne.e()),
+                                   fmt(lookOne.sHat()), fmt(lookOne.mde1())));
+        }
         for (int j = 0; j < 3; j++) {
+            if (states[j] == State.NOT_RUN) {
+                log.emit(String.format(Locale.ROOT, "  %-9s not run (its arms were not run)", CONTRASTS[j]));
+                continue;
+            }
             if (settled[j] == null) { // a contrast still undecided when another stopped C2b
                 log.emit(String.format(Locale.ROOT, "  %-9s undecided when C2b stopped", CONTRASTS[j]));
                 continue;
@@ -478,7 +517,8 @@ final class KitSequentialRun {
             var s = settled[j];
             int nj = LOOKS[s.look()];
             double[] x = contrast(rows, j, nj);
-            log.emit(String.format(Locale.ROOT, "  %-9s %s at look %d (n = %d): mean %s, t %s, boundary %s", CONTRASTS[j], s.state(), s.look() + 1, nj, fmt(Arrays.stream(x).average().orElse(Double.NaN)),
+            String verdict = s.state() == State.NOT_ABOVE_ZERO ? KitSequential.GAIN0_NOT_ABOVE_ZERO : String.format(Locale.ROOT, "%s at look %d (n = %d)", s.state(), s.look() + 1, nj);
+            log.emit(String.format(Locale.ROOT, "  %-9s %s: mean %s, t %s, boundary %s", CONTRASTS[j], verdict, fmt(Arrays.stream(x).average().orElse(Double.NaN)),
                                    fmt(s.t()), fmt(KitSequential.T_BOUND[s.look()])));
             if (covariates != null) {
                 double[] cs = new double[nj], cc = new double[nj];
@@ -491,7 +531,8 @@ final class KitSequentialRun {
                 log.emit(String.format(Locale.ROOT, "  %-9s ANCOVA (diagnostic, no role in any decision): adjusted %s [%s, %s], df %d", CONTRASTS[j], fmt(a.adjusted()), fmt(a.lo()), fmt(a.hi()), a.df()));
             }
         }
-        log.emit(String.format(Locale.ROOT, "C2b %s %s", title, met ? "MET" : "NOT MET"));
+        boolean noGo = lastLook == 0 && lookOne.outcome() == KitSequential.Outcome.NOT_RUN_AT_ADEQUATE_POWER;
+        log.emit(String.format(Locale.ROOT, "C2b %s %s", title, met ? "MET" : noGo ? "NOT RUN AT ADEQUATE POWER (no verdict)" : "NOT MET"));
         log.emit("DONE " + measure);
         log.finish();
         return report(log, met);

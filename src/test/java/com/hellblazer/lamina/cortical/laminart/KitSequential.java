@@ -4,6 +4,10 @@ package com.hellblazer.lamina.cortical.laminart;
 import static com.hellblazer.lamina.cortical.laminart.LaminartCapability.P_LOWER;
 import static com.hellblazer.lamina.cortical.laminart.LaminartCapability.cpLower;
 
+import java.util.Arrays;
+import java.util.function.Consumer;
+import java.util.function.Supplier;
+
 /**
  * RDR-101 Step 9 (lamina-82r.14): the sequential stopping rule of Phase 3, as pure functions with no circuit. The kit's 12-then-12 rule
  * stays the default; {@link KitSequentialRun} drives these decisions against the capability measures with a per-look append.
@@ -19,6 +23,8 @@ import static com.hellblazer.lamina.cortical.laminart.LaminartCapability.cpLower
  *       ({@link #tMultiplier}), the last raised to 2.107 so the two-sided type I error is at most 0.05 (a stored fixture, RDR R12).</li>
  *   <li>Futility, C2b only, at looks 1 to 3, for contrasts still undecided: conditional power under the design alternative
  *       ({@link #conditionalPower}); C2b stops not met when any undecided contrast's is below 0.10.</li>
+ *   <li>C2b's look 1 (Step 10, lamina-82r.15, {@link #lookOne}): gain(0) from the 0-degree arms first, then the 30- and 60-degree
+ *       arms, the reversal check, and the go/no-go on E = r g0 against MDE_1 = 0.488 s_hat.</li>
  * </ul>
  */
 final class KitSequential {
@@ -38,6 +44,19 @@ final class KitSequential {
     static final double THETA = 2.928;
 
     static final double CP_FLOOR = 0.10;
+
+    /** The minimum detectable effect in units of the contrast's SD at 80% power (R12): 0.488. */
+    static final double MDE_FACTOR = 0.488;
+
+    /** The K = 2 gain(0) (R1) and the SD of K = 2's per-stimulus 30-60 differences (R1), for the pre-check. */
+    static final double K2_GAIN0 = 0.0183;
+    static final double K2_SD_30_60 = 0.0105;
+
+    /** The pre-check's 30-60 minimum detectable effect at the K = 2 spread, 0.488 x 0.0105 = 0.005124, unrounded. */
+    static final double PRECHECK_MDE = MDE_FACTOR * K2_SD_30_60;
+
+    /** The reading of a gain(0) whose look-1 mean is at or below zero with no lower crossing (not a reversal). */
+    static final String GAIN0_NOT_ABOVE_ZERO = "gain(0) not above zero at look 1 (n = 8)";
 
     /** The spending function's constant (RDR, Step 9: 1.95996). */
     static final double SPEND_Z = 1.95996;
@@ -70,9 +89,13 @@ final class KitSequential {
 
     // ------------------------------------------------------------------ C2b contrasts
 
-    /** UND: undecided; MET: crossed the upper boundary; REV: crossed the lower one; FUT: futility; NOT_MET: reached n = 36 between the boundaries. */
+    /**
+     * UND: undecided; MET: crossed the upper boundary; REV: crossed the lower one; FUT: futility; NOT_MET: reached n = 36 between the boundaries;
+     * NOT_ABOVE_ZERO: gain(0)'s look-1 mean at or below zero with no lower crossing (not met, and not a reversal); NOT_RUN: the contrast's arms never
+     * ran because C2b stopped at gain(0), which is not a verdict on the contrast.
+     */
     enum State {
-        UND, MET, REV, FUT, NOT_MET;
+        UND, MET, REV, FUT, NOT_MET, NOT_ABOVE_ZERO, NOT_RUN;
 
         boolean decided() { return this != UND; }
     }
@@ -104,7 +127,7 @@ final class KitSequential {
         boolean allMet = true, anyBad = false;
         for (State s : after) {
             allMet &= s == State.MET;
-            anyBad |= s == State.REV || s == State.FUT || s == State.NOT_MET;
+            anyBad |= s == State.REV || s == State.FUT || s == State.NOT_MET || s == State.NOT_ABOVE_ZERO;
         }
         return new Look(after, cp, allMet || anyBad, allMet);
     }
@@ -120,6 +143,114 @@ final class KitSequential {
      */
     static boolean[] armsNeeded(State[] s) {
         return new boolean[] {!s[0].decided() || !s[1].decided(), !s[1].decided() || !s[2].decided(), !s[2].decided()};
+    }
+
+    // ------------------------------------------------------------------ look 1 and the go/no-go (Step 10)
+
+    /** The pre-check before Phase 2: E0 = r x 0.0183 against the K = 2 30-60 minimum detectable effect. {@code passes}: E0 reaches it. */
+    record Precheck(double e0, double mde, boolean passes) {}
+
+    static Precheck precheck(double r) {
+        double e0 = r * K2_GAIN0;
+        return new Precheck(e0, PRECHECK_MDE, e0 >= PRECHECK_MDE);
+    }
+
+    /** What look 1 ended as. */
+    enum Outcome {
+        /** gain(0) from the 0-degree arms stopped C2b (not above zero, a lower crossing, or futility); the 30- and 60-degree arms were not run. */
+        GAIN0_NOT_MET,
+        /** A 0-30 or 30-60 lower crossing, recorded ahead of the go/no-go. */
+        REVERSAL,
+        /** E = r g0 below MDE_1 = 0.488 s_hat: no verdict on C2b. */
+        NOT_RUN_AT_ADEQUATE_POWER,
+        /** The go/no-go passed; {@code stop} and {@code met} are the look-1 boundary and futility decisions. */
+        CONTINUE
+    }
+
+    /** Look 1's first stage: gain(0) from the eight 0-degree gains. */
+    record First(double g0, double t0, double cp0, State state) {
+        /** gain(0) is decided not met here, so the 30- and 60-degree arms are not run. */
+        boolean stops() { return state.decided() && state != State.MET; }
+    }
+
+    /**
+     * The result of look 1. {@code states}, {@code t} and {@code cp} are in the order of {@link #CONTRASTS} (t NaN where the contrast's arms did
+     * not run; cp NaN where futility was not evaluated); {@code e}, {@code sHat} and {@code mde1} are NaN where the go/no-go was not evaluated.
+     */
+    record LookOne(First first, State[] states, double[] t, double[] cp, double e, double sHat, double mde1, Outcome outcome, boolean stop, boolean met,
+                   String reading) {}
+
+    /**
+     * Stage one: gain(0). A lower crossing (t0 at or below -9.399) is a reversal; otherwise a mean at or below zero is "not above zero", whatever
+     * its t; otherwise futility (CP0 below 0.10), which cannot occur for a positive mean at n = 8 (CP0 exceeds 0.5 for every t0 above zero, f = 8/36)
+     * and stays as the rule; otherwise met at t0 at or above 9.399; otherwise undecided.
+     */
+    static First lookOneFirst(double[] gain0) {
+        if (gain0.length != LOOKS[0]) throw new IllegalArgumentException("look 1 takes " + LOOKS[0] + " stimuli, not " + gain0.length);
+        double g0 = Arrays.stream(gain0).average().orElse(Double.NaN);
+        double t0 = pairedT(gain0, LOOKS[0]);
+        State s = g0 <= 0 && t0 > -T_BOUND[0] ? State.NOT_ABOVE_ZERO : single(t0, 0);
+        return new First(g0, t0, conditionalPower(t0, LOOKS[0]), s);
+    }
+
+    /** The sample SD of the first {@code n} values, divisor n - 1. */
+    static double sd(double[] x, int n) {
+        double sum = 0;
+        for (int i = 0; i < n; i++) sum += x[i];
+        double mean = sum / n, ss = 0;
+        for (int i = 0; i < n; i++) ss += (x[i] - mean) * (x[i] - mean);
+        return Math.sqrt(ss / (n - 1));
+    }
+
+    /**
+     * C2b's look 1, separate from the boundary logic and with no circuit: {@code arm0} returns the eight stimuli's gain(0), {@code afterFirst}
+     * is told gain(0)'s first stage (the run writes its PARTIAL line there, stop or not), and {@code rest} (called only when gain(0) is not
+     * decided not met) returns the 30- and 60-degree gains of the same stimuli as {@code {gain30, gain60}}. {@code r} is the V2 ratio of Step 4.
+     *
+     * <p>Order: gain(0) first (its 0-degree arms alone); a stop there leaves the other two contrasts {@link State#NOT_RUN}. Otherwise the three
+     * contrasts' t statistics, the boundaries, and a lower crossing of 0-30 or 30-60 is a reversal, ahead of the go/no-go. Then the go/no-go: E = r g0
+     * against MDE_1 = 0.488 s_hat, s_hat the SD of the eight 30-60 differences (divisor 7). Below it C2b stops as not run at adequate power;
+     * at or above it the look-1 boundary and futility decisions of {@link #look} apply.
+     */
+    static LookOne lookOne(Supplier<double[]> arm0, Consumer<First> afterFirst, Supplier<double[][]> rest, double r) {
+        if (Double.isNaN(r)) throw new IllegalArgumentException("the go/no-go needs r");
+        double[] g0 = arm0.get();
+        First f = lookOneFirst(g0);
+        afterFirst.accept(f);
+        int n = LOOKS[0];
+        if (f.stops()) {
+            String reading = f.state() == State.NOT_ABOVE_ZERO ? GAIN0_NOT_ABOVE_ZERO
+                    : f.state() == State.REV ? String.format(java.util.Locale.ROOT, "reversal: gain(0) at look 1 (n = 8), t = %.4f at or below -%s", f.t0(), T_BOUND[0])
+                    : String.format(java.util.Locale.ROOT, "gain(0) futile at look 1 (n = 8), conditional power %.4f below %s", f.cp0(), CP_FLOOR);
+            return new LookOne(f, new State[] {f.state(), State.NOT_RUN, State.NOT_RUN}, new double[] {f.t0(), Double.NaN, Double.NaN},
+                               new double[] {f.cp0(), Double.NaN, Double.NaN}, Double.NaN, Double.NaN, Double.NaN, Outcome.GAIN0_NOT_MET, true, false, reading);
+        }
+        double[][] gr = rest.get();
+        double[] g30 = gr[0], g60 = gr[1];
+        double[] d01 = new double[n], d12 = new double[n];
+        for (int i = 0; i < n; i++) {
+            d01[i] = g0[i] - g30[i];
+            d12[i] = g30[i] - g60[i];
+        }
+        double[] t = {f.t0(), pairedT(d01, n), pairedT(d12, n)};
+        State[] before = {f.state(), State.UND, State.UND};
+        Look l = look(before, t, 0);
+        if (l.states()[1] == State.REV || l.states()[2] == State.REV) {
+            String which = l.states()[1] == State.REV && l.states()[2] == State.REV ? "gain(0) - gain(30) and gain(30) - gain(60)"
+                    : l.states()[1] == State.REV ? "gain(0) - gain(30)" : "gain(30) - gain(60)";
+            return new LookOne(f, l.states(), t, l.cp(), Double.NaN, Double.NaN, Double.NaN, Outcome.REVERSAL, true, false, "reversal at look 1 (n = 8): " + which);
+        }
+        double e = r * f.g0(), sHat = sd(d12, n), mde1 = MDE_FACTOR * sHat;
+        if (e < mde1) {
+            return new LookOne(f, before, t, nanCp(), e, sHat, mde1, Outcome.NOT_RUN_AT_ADEQUATE_POWER, true, false, "not run at adequate power");
+        }
+        return new LookOne(f, l.states(), t, l.cp(), e, sHat, mde1, Outcome.CONTINUE, l.stop(), l.met(), l.stop() ? (l.met() ? "met at look 1" : "not met at look 1") : "continue to look 2");
+    }
+
+    private static double[] nanCp() {
+        double[] cp = new double[CONTRASTS.length];
+        Arrays.fill(cp, Double.NaN);
+        return cp;
     }
 
     /** CP_j = 1 - Phi((2.017 - t sqrt(f) - theta (1 - f)) / sqrt(1 - f)), f = n / 36: the chance of ending above the last boundary under the design alternative. */

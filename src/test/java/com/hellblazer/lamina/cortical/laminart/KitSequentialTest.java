@@ -345,6 +345,12 @@ class KitSequentialTest {
         return KitSequentialRun.c2b(file, "c2b3", "scripted", K2, 2001, r, 4, src, cov(), 3.4);
     }
 
+    /**
+     * The V2 ratio r the scripted runs are given. The go/no-go (Step 10) compares E = r g0 with 0.488 s_hat, and the scripts' noise (0.03) makes
+     * s_hat about 0.04, so r = 2 lets look 1 continue and these tests reach the later looks; the go/no-go itself is in KitSequentialLookOneTest.
+     */
+    private static final double R_GO = 2.0;
+
     private static final double[] GAINS = {0.05, 0.02, 0.0};
     private static final double NOISE = .03;
 
@@ -354,10 +360,10 @@ class KitSequentialTest {
     void theScriptReachesLaterLooksAndDropsArmsSoTheDurabilityTestsAreNotVacuous() throws IOException {
         var f = dir.resolve("a.txt");
         var script = new Script(GAINS, NOISE);
-        var rep = c2b(f, script, 0.21);
+        var rep = c2b(f, script, R_GO);
         String text = read(f);
         assertTrue(text.startsWith("HEADER measure=c2b3 setting="));
-        assertTrue(text.lines().findFirst().orElseThrow().endsWith(" seed=2001 r=0.210000000 rule=sequential"), text.lines().findFirst().orElseThrow());
+        assertTrue(text.lines().findFirst().orElseThrow().endsWith(" seed=2001 r=2.00000000 rule=sequential"), text.lines().findFirst().orElseThrow());
         long decisions = text.lines().filter(l -> l.startsWith("DECISION ")).count();
         assertTrue(decisions >= 3, "looks reached: " + decisions);
         assertTrue(text.lines().anyMatch(l -> l.startsWith("PARTIAL c2b3 look=1 n=8 ")));
@@ -374,17 +380,17 @@ class KitSequentialTest {
     void aRunStoppedAfterLookOneResumesToTheFileOfAnUninterruptedRun() throws IOException {
         var whole = dir.resolve("whole.txt");
         var s0 = new Script(GAINS, NOISE);
-        c2b(whole, s0, 0.21);
+        c2b(whole, s0, R_GO);
         var f = dir.resolve("stopped.txt");
         var s1 = new Script(GAINS, NOISE);
         s1.failOn = j -> j[0] >= LOOKS[0]; // look 2's first stimulus
-        assertThrows(RuntimeException.class, () -> c2b(f, s1, 0.21));
+        assertThrows(RuntimeException.class, () -> c2b(f, s1, R_GO));
         var partial = read(f);
         assertTrue(partial.lines().anyMatch(l -> l.startsWith("DECISION c2b3 look=1 ")), "look 1 was appended before the stop");
         assertFalse(partial.lines().anyMatch(l -> l.startsWith("DECISION c2b3 look=2 ")));
         assertEquals(8, partial.lines().filter(l -> l.startsWith("SAMPLE ")).count());
         var s2 = new Script(GAINS, NOISE);
-        var rep = c2b(f, s2, 0.21);
+        var rep = c2b(f, s2, R_GO);
         assertEquals(read(whole), read(f));
         assertEquals(read(whole), rep.sb.toString());
         assertTrue(s2.seen.stream().noneMatch(j -> j[0] < LOOKS[0]), "look 1's stimuli were not run again");
@@ -395,17 +401,17 @@ class KitSequentialTest {
     @Test
     void aRunStoppedAfterLookOnesZeroDegreeArmsResumesAtTheThirtyAndSixtyArms() throws IOException {
         var whole = dir.resolve("whole.txt");
-        c2b(whole, new Script(GAINS, NOISE), 0.21);
+        c2b(whole, new Script(GAINS, NOISE), R_GO);
         var f = dir.resolve("partial.txt");
         var s1 = new Script(GAINS, NOISE);
         s1.failOn = j -> j[1] != 0;
-        assertThrows(RuntimeException.class, () -> c2b(f, s1, 0.21));
+        assertThrows(RuntimeException.class, () -> c2b(f, s1, R_GO));
         var lines = read(f).lines().toList();
         assertTrue(lines.get(lines.size() - 1).startsWith("PARTIAL c2b3 look=1 n=8 g0="), lines.get(lines.size() - 1));
         assertEquals(8, lines.stream().filter(l -> l.startsWith("PART0 ")).count());
         assertEquals(0, lines.stream().filter(l -> l.startsWith("SAMPLE ")).count());
         var s2 = new Script(GAINS, NOISE);
-        c2b(f, s2, 0.21);
+        c2b(f, s2, R_GO);
         assertEquals(read(whole), read(f));
         assertTrue(s2.seen.stream().noneMatch(j -> j[0] < LOOKS[0] && j[1] == 0), "the 0-degree arms of look 1 were not run again");
         assertTrue(s2.seen.stream().anyMatch(j -> j[0] < LOOKS[0] && j[1] == 1));
@@ -416,7 +422,7 @@ class KitSequentialTest {
         // one run that ends met, one that ends not met after an arm was dropped
         for (var sc : new double[][] {{0.05, 0.02, 0.0}, {0.04, 0.02, 0.01}}) {
             var whole = dir.resolve("whole" + sc[0] + ".txt");
-            c2b(whole, new Script(sc, NOISE), 0.21);
+            c2b(whole, new Script(sc, NOISE), R_GO);
             String text = read(whole);
             var lines = text.lines().toList();
             assertTrue(lines.size() > 50, "lines " + lines.size());
@@ -424,12 +430,12 @@ class KitSequentialTest {
                 var f = dir.resolve("cut" + sc[0] + "-" + cut + ".txt");
                 String prefix = String.join("\n", lines.subList(0, cut)) + "\n";
                 Files.writeString(f, prefix);
-                c2b(f, new Script(sc, NOISE), 0.21);
+                c2b(f, new Script(sc, NOISE), R_GO);
                 assertEquals(text, read(f), "cut after line " + cut);
                 // the same with the next line cut short (a kill during the write)
                 var g = dir.resolve("torn" + sc[0] + "-" + cut + ".txt");
                 Files.writeString(g, prefix + lines.get(cut).substring(0, lines.get(cut).length() / 2));
-                c2b(g, new Script(sc, NOISE), 0.21);
+                c2b(g, new Script(sc, NOISE), R_GO);
                 assertEquals(text, read(g), "torn after line " + cut);
             }
         }
@@ -438,11 +444,11 @@ class KitSequentialTest {
     @Test
     void aFinishedFileResumesWithNoSettlesAndNoChange() throws IOException {
         var f = dir.resolve("done.txt");
-        c2b(f, new Script(GAINS, NOISE), 0.21);
+        c2b(f, new Script(GAINS, NOISE), R_GO);
         String before = read(f);
         var s = new Script(GAINS, NOISE);
         s.failOn = j -> true;
-        var rep = c2b(f, s, 0.21);
+        var rep = c2b(f, s, R_GO);
         assertEquals(before, read(f));
         assertEquals(before, rep.sb.toString());
     }
@@ -450,14 +456,14 @@ class KitSequentialTest {
     @Test
     void aFileFromAnotherSettingSeedOrRIsRefusedAndLeftAlone() throws IOException {
         var f = dir.resolve("h.txt");
-        c2b(f, new Script(GAINS, NOISE), 0.21);
+        c2b(f, new Script(GAINS, NOISE), R_GO);
         String before = read(f);
         var s = new Script(GAINS, NOISE);
-        assertThrows(Refused.class, () -> KitSequentialRun.c2b(f, "c2b3", "scripted", K2, 2002, 0.21, 4, s, cov(), 3.4), "seed");
-        assertThrows(Refused.class, () -> c2b(f, s, 0.22), "r");
+        assertThrows(Refused.class, () -> KitSequentialRun.c2b(f, "c2b3", "scripted", K2, 2002, R_GO, 4, s, cov(), 3.4), "seed");
+        assertThrows(Refused.class, () -> c2b(f, s, R_GO + 0.01), "r");
         assertThrows(Refused.class, () -> c2b(f, s, Double.NaN), "r absent");
         var other = LaminartCapability.parse("scripted:wp=0.5254,cg=4,lam=0.9897,tp1=0.7801,gam=0.2582");
-        assertThrows(Refused.class, () -> KitSequentialRun.c2b(f, "c2b3", "scripted", other, 2001, 0.21, 4, s, cov(), 3.4), "setting");
+        assertThrows(Refused.class, () -> KitSequentialRun.c2b(f, "c2b3", "scripted", other, 2001, R_GO, 4, s, cov(), 3.4), "setting");
         assertEquals(before, read(f), "a refused file is not changed");
         assertEquals(0, s.calls.get());
     }
@@ -465,14 +471,14 @@ class KitSequentialTest {
     @Test
     void aFileWhoseDecisionLinesDisagreeWithTheStoredValuesIsRefused() throws IOException {
         var whole = dir.resolve("whole.txt");
-        c2b(whole, new Script(GAINS, NOISE), 0.21);
+        c2b(whole, new Script(GAINS, NOISE), R_GO);
         String text = read(whole);
         // a stored state changed
         String edited = text.replaceFirst("(DECISION c2b3 look=1 [^\n]*state=)UND", "$1MET");
         assertNotEquals(text, edited);
         var f = dir.resolve("e1.txt");
         Files.writeString(f, edited);
-        var err = assertThrows(Refused.class, () -> c2b(f, new Script(GAINS, NOISE), 0.21));
+        var err = assertThrows(Refused.class, () -> c2b(f, new Script(GAINS, NOISE), R_GO));
         assertTrue(err.getMessage().contains("differs from the one re-derived"), err.getMessage());
         // a stored SAMPLE value changed
         var lines = new ArrayList<>(text.lines().toList());
@@ -481,7 +487,7 @@ class KitSequentialTest {
         lines.set(i, lines.get(i).replaceFirst("gainV2 [^ ]+", "gainV2 0.250000000"));
         var g = dir.resolve("e2.txt");
         Files.writeString(g, String.join("\n", lines) + "\n");
-        assertThrows(Refused.class, () -> c2b(g, new Script(GAINS, NOISE), 0.21));
+        assertThrows(Refused.class, () -> c2b(g, new Script(GAINS, NOISE), R_GO));
         // a stored arm dropped where the run needs it
         lines = new ArrayList<>(text.lines().toList());
         i = 0;
@@ -489,24 +495,116 @@ class KitSequentialTest {
         lines.set(i, lines.get(i).replaceFirst("gainV2 [^ ]+", "gainV2 NR"));
         var h = dir.resolve("e3.txt");
         Files.writeString(h, String.join("\n", lines) + "\n");
-        assertThrows(Refused.class, () -> c2b(h, new Script(GAINS, NOISE), 0.21));
+        assertThrows(Refused.class, () -> c2b(h, new Script(GAINS, NOISE), R_GO));
         // a line the run would not write
         var k = dir.resolve("e4.txt");
         Files.writeString(k, text + "SAMPLE c2b3 99 gainV2 1 2 3\n");
-        assertThrows(Refused.class, () -> c2b(k, new Script(GAINS, NOISE), 0.21));
+        assertThrows(Refused.class, () -> c2b(k, new Script(GAINS, NOISE), R_GO));
     }
 
     @Test
     void aReversalAtLookOneStopsC2bAndEveryArmWasRun() throws IOException {
         var f = dir.resolve("rev.txt");
         var s = new Script(new double[] {0.05, 0.2, 0.0}, .005); // gain(0) - gain(30) strongly negative
-        var rep = c2b(f, s, 0.21);
+        var rep = c2b(f, s, R_GO);
         String text = read(f);
         assertEquals(1, text.lines().filter(l -> l.startsWith("DECISION ")).count());
         assertTrue(text.contains("state=REV"));
         assertTrue(text.contains("C2b scripted NOT MET"));
         assertFalse(rep.met);
         assertEquals(6 * 8, s.calls.get());
+    }
+
+    /** Every cut of the file after a line, and every torn line, resumes to the uninterrupted file; returns the uninterrupted file's text. */
+    private String resumesFromEveryCut(String name, double[] sc, double noise, double r) throws IOException {
+        var whole = dir.resolve(name + "-whole.txt");
+        c2b(whole, new Script(sc, noise), r);
+        String text = read(whole);
+        var lines = text.lines().toList();
+        for (int cut = 1; cut < lines.size(); cut++) {
+            var f = dir.resolve(name + "-cut" + cut + ".txt");
+            String prefix = String.join("\n", lines.subList(0, cut)) + "\n";
+            Files.writeString(f, prefix);
+            c2b(f, new Script(sc, noise), r);
+            assertEquals(text, read(f), name + ": cut after line " + cut);
+            var g = dir.resolve(name + "-torn" + cut + ".txt");
+            Files.writeString(g, prefix + lines.get(cut).substring(0, lines.get(cut).length() / 2));
+            c2b(g, new Script(sc, noise), r);
+            assertEquals(text, read(g), name + ": torn after line " + cut);
+        }
+        return text;
+    }
+
+    @Test
+    void aRunThatStopsAtGainZeroNotAboveZeroRunsTwoSettlesPerStimulusAndResumesFromEveryCut() throws IOException {
+        var sc = new double[] {-0.01, 0.02, 0.0};
+        var script = new Script(sc, 0.005);
+        var f = dir.resolve("g0.txt");
+        var rep = c2b(f, script, R_GO);
+        assertEquals(2 * 8, script.calls.get(), "two settles per stimulus, not six");
+        assertTrue(script.seen.stream().allMatch(j -> j[1] == 0), "only the 0-degree arms ran");
+        String text = read(f);
+        assertEquals(8, text.lines().filter(l -> l.startsWith("PART0 ")).count());
+        assertEquals(0, text.lines().filter(l -> l.startsWith("SAMPLE ")).count());
+        assertTrue(text.lines().anyMatch(l -> l.startsWith("PARTIAL c2b3 look=1 n=8 ") && l.endsWith("gain0=NOT_ABOVE_ZERO")));
+        assertTrue(text.lines().anyMatch(l -> l.startsWith("DECISION c2b3 look=1 n=8 | gain0 t=") && l.contains("state=NOT_ABOVE_ZERO") && l.contains("| gain0-30 state=NOT_RUN | gain30-60 state=NOT_RUN")), text);
+        assertTrue(text.contains("gain(0) not above zero at look 1 (n = 8)"));
+        assertFalse(text.contains("state=REV"));
+        assertTrue(text.lines().anyMatch(l -> l.startsWith("  gain0-30  not run")) && text.lines().anyMatch(l -> l.startsWith("  gain30-60 not run")), text);
+        assertTrue(text.contains("C2b scripted NOT MET"));
+        assertFalse(rep.met);
+        assertEquals(text, resumesFromEveryCut("g0stop", sc, 0.005, R_GO));
+    }
+
+    @Test
+    void aRunThatStopsAtAGainZeroLowerCrossingIsAReversalWithTheOtherArmsNotRunAndResumesFromEveryCut() throws IOException {
+        var sc = new double[] {-0.2, 0.02, 0.0};
+        var script = new Script(sc, 0.005);
+        var rep = c2b(dir.resolve("g0rev.txt"), script, R_GO);
+        assertEquals(2 * 8, script.calls.get());
+        String text = read(dir.resolve("g0rev.txt"));
+        assertTrue(text.lines().anyMatch(l -> l.startsWith("PARTIAL ") && l.endsWith("gain0=REV")));
+        assertTrue(text.contains("reversal: gain(0) at look 1 (n = 8)"));
+        assertFalse(text.contains("not above zero"));
+        assertFalse(rep.met);
+        assertEquals(text, resumesFromEveryCut("g0rev", sc, 0.005, R_GO));
+    }
+
+    @Test
+    void aRunThatFailsTheGoNoGoIsNotRunAtAdequatePowerWithItsNumbersAndResumesFromEveryCut() throws IOException {
+        double r = 0.01; // E = 0.0005 against MDE_1 of about 0.02
+        var script = new Script(GAINS, NOISE);
+        var f = dir.resolve("nogo.txt");
+        var rep = c2b(f, script, r);
+        assertEquals(6 * 8, script.calls.get(), "every arm of look 1 had run when the screen was applied");
+        String text = read(f);
+        var gonogo = text.lines().filter(l -> l.startsWith("GONOGO c2b3 look=1 n=8 ")).toList();
+        assertEquals(1, gonogo.size());
+        assertTrue(gonogo.get(0).endsWith("result=NO_GO"), gonogo.get(0));
+        assertTrue(text.contains("not run at adequate power"));
+        assertTrue(text.lines().anyMatch(l -> l.startsWith("  C2b not run at adequate power: g0 ") && l.contains(", r 0.0100000000, E ") && l.contains(", s_hat ") && l.contains(", MDE_1 ")), text);
+        assertEquals(1, text.lines().filter(l -> l.startsWith("DECISION ")).count());
+        assertTrue(text.contains("C2b scripted NOT RUN AT ADEQUATE POWER (no verdict)"));
+        assertFalse(text.contains("C2b scripted NOT MET"), "the go/no-go is not a not-met verdict");
+        assertFalse(rep.met);
+        assertFalse(text.contains("state=NOT_RUN"), "the contrasts' arms ran");
+        assertEquals(text, resumesFromEveryCut("nogo", GAINS, NOISE, r));
+        // the same data with a larger r passes the screen and goes on
+        var go = c2b(dir.resolve("go.txt"), new Script(GAINS, NOISE), R_GO);
+        assertTrue(read(dir.resolve("go.txt")).lines().anyMatch(l -> l.startsWith("GONOGO c2b3 ") && l.endsWith("result=GO")));
+        assertTrue(read(dir.resolve("go.txt")).lines().filter(l -> l.startsWith("DECISION ")).count() > 1);
+    }
+
+    @Test
+    void aFileWhoseGoNoGoLineWasEditedIsRefusedAndAnAbsentRIsRefusedBeforeAnythingIsWritten() throws IOException {
+        var whole = dir.resolve("nogo-whole.txt");
+        c2b(whole, new Script(GAINS, NOISE), 0.01);
+        var edited = dir.resolve("nogo-edited.txt");
+        Files.writeString(edited, read(whole).replace("result=NO_GO", "result=GO"));
+        assertThrows(Refused.class, () -> c2b(edited, new Script(GAINS, NOISE), 0.01));
+        var fresh = dir.resolve("never.txt");
+        assertThrows(Refused.class, () -> c2b(fresh, new Script(GAINS, NOISE), Double.NaN));
+        assertFalse(Files.exists(fresh), "no header was written for a run that cannot be decided");
     }
 
     // ------------------------------------------------------------------ pass proportions, on scripted samplers
@@ -569,7 +667,7 @@ class KitSequentialTest {
         var f = dir.resolve("two.txt");
         double[] rate = {1, 1, 1, 1};
         KitSequentialRun.c1(f, K2, 1, families(new AtomicInteger(), new int[] {-1, 0}, rate));
-        c2b(f, new Script(GAINS, NOISE), 0.21);
+        c2b(f, new Script(GAINS, NOISE), R_GO);
         String both = read(f);
         assertEquals(2, both.lines().filter(l -> l.startsWith("HEADER ")).count());
         // both resume with nothing to do
@@ -577,7 +675,7 @@ class KitSequentialTest {
         KitSequentialRun.c1(f, K2, 1, families(c, new int[] {-1, 0}, rate));
         var s = new Script(GAINS, NOISE);
         s.failOn = j -> true;
-        c2b(f, s, 0.21);
+        c2b(f, s, R_GO);
         assertEquals(0, c.get());
         assertEquals(both, read(f));
         assertThrows(Refused.class, () -> KitSequentialRun.c1(f, K2, 2, families(new AtomicInteger(), new int[] {-1, 0}, rate)));
@@ -585,7 +683,7 @@ class KitSequentialTest {
         var g = dir.resolve("blocked.txt");
         var s2 = new Script(GAINS, NOISE);
         s2.failOn = j -> j[0] >= 8;
-        assertThrows(RuntimeException.class, () -> c2b(g, s2, 0.21));
+        assertThrows(RuntimeException.class, () -> c2b(g, s2, R_GO));
         assertThrows(Refused.class, () -> KitSequentialRun.c1(g, K2, 1, families(new AtomicInteger(), new int[] {-1, 0}, rate)));
     }
 
@@ -641,7 +739,7 @@ class KitSequentialTest {
         var st = LaminartCapability.parse(RECORD_SPEC);
         int threads = Math.max(2, Runtime.getRuntime().availableProcessors());
         var whole = dir.resolve("kit-whole.txt");
-        LaminartCapabilityKit.measure("c2b3", st, 2001, threads, LaminartCapabilityKit.RULE_SEQUENTIAL, 0.21, whole);
+        LaminartCapabilityKit.measure("c2b3", st, 2001, threads, LaminartCapabilityKit.RULE_SEQUENTIAL, R_GO, whole);
         String text = read(whole);
         var lines = text.lines().toList();
         int partial = 0;
@@ -654,7 +752,7 @@ class KitSequentialTest {
             assertNotEquals(0, i < 8 ? b : 1, "a 0-degree arm of look 1 was run again");
             return LaminartC2bRedraw.one(LaminartC2bRedraw.ORIGINAL, st, 2001, i, b, s);
         };
-        KitSequentialRun.c2b(f, "c2b3", LaminartC2bRedraw.ORIGINAL.name(), st, 2001, 0.21, threads, counting, i -> KitSequentialRun.covariates(LaminartC2bRedraw.ORIGINAL, 2001, i),
+        KitSequentialRun.c2b(f, "c2b3", LaminartC2bRedraw.ORIGINAL.name(), st, 2001, R_GO, threads, counting, i -> KitSequentialRun.covariates(LaminartC2bRedraw.ORIGINAL, 2001, i),
                              KitSequential.DISTRACTOR_COUNT_MEAN_ORIGINAL);
         assertEquals(text, read(f));
         assertTrue(calls.get() >= 32);

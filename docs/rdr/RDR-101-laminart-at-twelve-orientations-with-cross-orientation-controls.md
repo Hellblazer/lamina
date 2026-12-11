@@ -884,17 +884,25 @@ The Phase 3 stopping rule goes into the capability harness as a selectable rule 
 
 #### Step 10: C2b look 1 and the go/no-go
 
-The look-1 order and the go/no-go of Phase 3 go into `KitSequential` as their own method, separate from the boundary logic,
-so they can be tested without a circuit. Tests first, on scripted per-stimulus contour gains for stimuli 0 to 7:
+The look-1 order and the go/no-go of Phase 3 go into `KitSequential.lookOne` as their own method, separate from the boundary
+logic, so they can be tested without a circuit; r is an argument. Tests first, on scripted per-stimulus contour gains for
+stimuli 0 to 7:
 
-- The pre-check E0 = r x 0.0183 against 0.0051 from a given r, to 1e-9.
-- A 0-degree mean at or below zero: gain(0) not met; the 30 and 60 arms are not run (a settle counter asserts two settles per
-  stimulus, not six).
-- A positive 0-degree mean with gain(0)'s conditional power below 0.10: gain(0) not met; the 30 and 60 arms are not run.
+- The pre-check E0 = r x 0.0183 against 0.005124 (0.488 x 0.0105, unrounded) from a given r, to 1e-9.
+- A 0-degree mean at or below zero with no lower crossing (t0 above -9.399): gain(0) not met, read "gain(0) not above zero at
+  look 1 (n = 8)" and not as a reversal; the 30 and 60 arms are not run (a settle counter asserts two settles per stimulus, not
+  six) and the other two contrasts are recorded "not run".
+- A 0-degree t0 at or below -9.399: gain(0) not met, recorded as a reversal; the 30 and 60 arms are not run.
+- gain(0)'s conditional power cannot be below 0.10 for a positive mean at n = 8 (f = 8/36, theta = 2.928: for t0 > 0 the
+  argument of Phi is negative, so CP0 exceeds 0.5). The CP0 clause stays in the code, and a property test replaces the test
+  "a positive mean with CP0 below 0.10": over t0 > 0 and over scripted positive-mean data, CP0 > 0.5 and the 30 and 60 arms run.
 - gain(0) passing, and E = r g0 below 0.488 s_hat: "not run at adequate power", with s_hat the SD of the eight 30-60
   differences with divisor 7, checked against a hand value to 1e-9.
-- The same data with a 30-60 t statistic at or below -9.399: recorded as a reversal, ahead of the go/no-go.
+- The same data with a 0-30 or 30-60 t statistic at or below -9.399: recorded as a reversal, ahead of the go/no-go (with r small
+  enough that the go/no-go alone would have stopped C2b).
 - E at or above 0.488 s_hat: C2b continues to look 2 with the look-1 decisions applied.
+- Resume: a file that stops at look 1 (gain(0) not above zero, a gain(0) lower crossing, or the go/no-go) resumes from every cut
+  to the uninterrupted file.
 
 ### Phase 2: Calibration (declared above)
 
@@ -951,7 +959,8 @@ longer run contains the shorter one.
 - Futility, C2b only: at looks 8, 16 and 24, for each contrast j still undecided at that look, the conditional power under
   the design alternative, CP_j = 1 - Phi((2.017 - t_j sqrt(f) - theta (1 - f)) / sqrt(1 - f)), with f = n/36, t_j the
   contrast's t statistic, and theta = 6 x 0.488 = 2.928. The design alternative is stated in units of the contrast's own
-  per-stimulus SD: 0.488 SD is the effect at which this sequential rule has 80% power (R12, recomputed), so the rule does not
+  per-stimulus SD: 0.488 SD is the effect at which this sequential rule has 80% power (R12, recomputed; 0.76 for gain(0) under the
+  look-1 rules, below), so the rule does not
   depend on A9. At the R1 SDs it is 0.0041 (gain(0)), 0.0047 (gain(0) - gain(30)) and 0.0051 (gain(30) - gain(60)). A contrast
   already decided met is not subject to futility. C2b stops as not met when any undecided CP_j is below 0.10. Futility is
   followed in every run and treated as non-binding in the type I calculation. The draft's rule, conditional power under the
@@ -992,16 +1001,20 @@ variants, give power without the look-1 rules (gain(0) judged first and the go/n
 power, stated after the go/no-go.
 
 Pre-check, before Phase 2. With r from Step 4 and the K = 2 gain(0), E0 = r x 0.0183 is compared with the 30-60 MDE at the
-R1 spread, 0.488 x 0.0105 = 0.0051 (that is, r against 0.28). The result is written to the README before Phase 2. If E0 is
-below 0.0051, the README says that at K = 2's gain and spread C2b is expected to stop at its go/no-go. Nothing else follows
+R1 spread, 0.488 x 0.0105 = 0.005124, unrounded (that is, r against 0.28). The result is written to the README before Phase 2. If E0 is
+below 0.005124, the README says that at K = 2's gain and spread C2b is expected to stop at its go/no-go. Nothing else follows
 from it: the calibration and C1 to C4 at K = 12 are results on their own (C1 at K = 12 is the Minimum Viable Validation), and
 K = 12's gain(0) and spread are unmeasured (A8, A9), so the pre-check does not stop the work.
 
 C2b look 1 and the go/no-go, declared now, in this order (Step 10 tests it):
 
 1. Run the 0-degree arms (collinear and staggered, two of the six settles) of stimuli 0 to 7. Let g0 be the mean of the eight
-   gain(0) values, t0 its t statistic and CP0 its conditional power. gain(0) is judged first: if g0 <= 0, or t0 <= -9.399, or
-   CP0 < 0.10, gain(0) is not met and C2b stops (Failure readings). If t0 >= 9.399, gain(0) is met.
+   gain(0) values, t0 its t statistic and CP0 its conditional power. gain(0) is judged first: if t0 <= -9.399, that is a lower
+   crossing and a reversal; otherwise, if g0 <= 0, gain(0) is not above zero at look 1 (n = 8); otherwise, if CP0 < 0.10, gain(0)
+   is futile. Each of these is gain(0) not met and C2b stops (Failure readings); the other two contrasts are recorded "not run",
+   since their arms never ran. If t0 >= 9.399, gain(0) is met. For a positive mean CP0 is above 0.5 at n = 8 (f = 8/36, so
+   sqrt(f) = 0.4714 and theta (1 - f) = 2.277 exceed 2.017), so the CP0 clause cannot fire at look 1; it stays as the rule. The
+   screen on g0 <= 0 costs gain(0) power only near the design effect: 0.76, not 0.80, at 0.488 SD.
 2. Otherwise run the 30- and 60-degree arms of the same eight stimuli, completing look 1. A lower-boundary crossing (t <=
    -9.399) by gain(0) - gain(30) or gain(30) - gain(60) ends C2b as a reversal (Failure readings).
 3. Go/no-go. Let s_hat be the SD of the eight per-stimulus 30-60 differences (divisor 7, df 7) and r the V2 ratio (C30 - C60)
@@ -1011,7 +1024,7 @@ C2b look 1 and the go/no-go, declared now, in this order (Step 10 tests it):
    that is not a "not met" verdict. With 7 df, the true SD lies between 0.71 and 1.80 times s_hat with 90% probability
    (chi-square quantiles), so this is a coarse screen and is declared as one.
 
-At the K = 2 spread the go/no-go passes when E >= 0.0051; at the K = 6 spread (0.0632) it would need E >= 0.031, which r g0
+At the K = 2 spread the go/no-go passes when E >= 0.005124; at the K = 6 spread (0.0632) it would need E >= 0.031, which r g0
 reaches only with g0 above 0.07 at r = 0.42. Look 1 is 8 of the 36 stimuli; the go/no-go spends it before the other 28.
 
 The go/no-go costs power, and the tables above do not show it. The figures here were recomputed by the fix check (three
@@ -1086,8 +1099,10 @@ two doc corrections in References; post-mortem.
   stopping look k. Every C2b record carries the stopping look, each contrast's estimate, interval, s_k and state, and the Step 4
   support diagnostic. No C2b outcome is followed by a variant (no other H scale, lambda, mu, A_m or K), and the fallback is not
   used for C2b: normalization adds no collinear support.
-- C2b gain(0) not met at look 1 by g0 <= 0, or by a lower crossing at any look: recorded as "the K = 12 kernel does not
-  integrate at this geometry" (with g0 <= 0 or a lower crossing named as a reversal: the staggered arm gains more); stop.
+- C2b gain(0) not met at look 1 by g0 <= 0 with no lower crossing: recorded as "gain(0) not above zero at look 1 (n = 8)", with
+  g0 and t0; it is not called a reversal, and the other two contrasts are recorded "not run"; stop.
+- C2b gain(0) not met by a lower crossing (t <= -c_k) at any look: recorded as "the K = 12 kernel does not integrate at this
+  geometry", a reversal (the staggered arm gains more); at look 1 the other two contrasts are recorded "not run"; stop.
 - C2b gain(0) not met by futility or at n = 36: recorded as "gain(0) not distinguishable from zero at MDE_k"; stop.
 - C2b go/no-go fails (E below MDE_1 = 0.488 s_hat at look 1): recorded as "C2b not run at adequate power: expected 30-60
   separation E below the minimum detectable effect at the observed look-1 spread", with g0, r, E, s_hat and MDE_1; no verdict
@@ -1122,7 +1137,7 @@ None.
 - **Scenario**: Competition and fallback in eq 20 — **Verify**: scratch value, one-step dz and analytic equilibrium to 1e-6, 1e-6 and 1e-5.
 - **Scenario**: Power iteration — **Verify**: FP64 synthetic real, complex and unstable spectra to 5%; FP32 to 10% including the +0.002 slow unstable mode (amplitude 1e-3) and a -0.2 stable mode with the pilot round and adaptive round length; the zero-difference guard; marginal estimates compared as 0; two amplitudes agree to 10% on the kit; blank-scene sanity mu12 = mu2 to 10%.
 - **Scenario**: Sequential rule — **Verify**: curtailment against enumeration; z boundaries against the stored fixture to 1e-4 and t multipliers to 1e-3; simulated type I at most 0.0507 with the stored final multiplier 2.107; futility against hand values and applied to undecided contrasts only; the `c2b3` K = 2 record (n = 12) reproduced; per-look append and resume identical to an uninterrupted run.
-- **Scenario**: C2b look 1 and go/no-go — **Verify**: gain(0) judged first (g0 <= 0 or CP0 < 0.10 stops before the 30 and 60 arms); reversal recorded ahead of the go/no-go; MDE_1 = 0.488 s_hat against a hand value.
+- **Scenario**: C2b look 1 and go/no-go — **Verify**: gain(0) judged first (g0 <= 0 reads "gain(0) not above zero at look 1 (n = 8)", a lower crossing is a reversal, and either stops before the 30 and 60 arms, which a settle counter shows; CP0 > 0.5 for every positive mean at n = 8); reversal recorded ahead of the go/no-go; contrasts whose arms never ran recorded "not run"; E0 against 0.005124 and MDE_1 = 0.488 s_hat against hand values to 1e-9; r from the argument; resume from every cut of a file that stops at look 1.
 - **Scenario**: Unsupported K or misplaced options — **Verify**: exceptions, not silent fallbacks.
 - **Scenario**: Calibration and bars — **Verify**: as declared in Phases 2 and 3, against the failure readings.
 
