@@ -858,8 +858,11 @@ The Phase 3 stopping rule goes into the capability harness as a selectable rule 
 - Boundaries: the z values from the spending function alpha(t) = 2 - 2 Phi(1.95996 / sqrt(t)), two-sided symmetric, at
   t = 8/36, 16/36, 24/36, 1, against a stored fixture of 4.1577, 2.9412, 2.4288, 2.0170 to 1e-4. The fixture comes from R12's
   Simpson-rule recursion (stable to six decimals from 500 to 2000 panels per look) and agrees with the gate critic's
-  independent values at three decimals; before acceptance of the code it is checked against gsDesign or rpact with that
-  spending function supplied explicitly, and the output is committed beside the test. The t multipliers at df 7, 15, 23 are
+  independent values at three decimals. The independent check of the z boundaries is a multivariate-normal computation
+  (`fixture_check_mvn.py`, scipy), committed with its output (`fixture_check_mvn.out.txt`) beside the test: the probability of
+  having crossed by each look, computed from the fixture's z values, matches the spending function to 3e-6 in alpha at the
+  largest (look 4), about 3e-5 in z. `gsdesign_check.R` (gsDesign and rpact, spending function supplied explicitly) is also
+  committed, marked NOT YET RUN because the build machine has no R; it is optional and not a gate. The t multipliers at df 7, 15, 23 are
   the t quantiles of the nominal p computed from the unrounded z, stored as 9.3989, 3.4931, 2.6246 and asserted to 1e-3
   (R12 gives the precision argument).
 - Final multiplier: a stored fixture, 2.107, from R12's grid recursion on the t statistic (the smallest value on a 0.001 grid,
@@ -1288,3 +1291,4 @@ edge of detectability, so the C2b result can be read either way.
 - 2026-12-11: go/no-go power disclosed and wording fixed (lamina-82r.18); no declared value changed.
 - 2026-12-11: Phase 1 batch A review (lamina-82r.7, lamina-82r.8): provenance table cells for H at m = 0, G_1, and the fallback's pool amended to match the reviewed code; Step 4's diagnostic runs at seed 2001; no declared number, bar or rule changed.
 - 2026-12-11: Phase 3 batch C (lamina-82r.15, 000abcc): look-1 and go/no-go labels and constants amended to the code. Review fixes (lamina-82r.16, lamina-82r.17): the final-multiplier grid sentence now gives the committed script's numbers (161-point grid 2.110; 321 to 1281 points 2.107; type I 0.049954 at 641, 0.049953 at 1281, 0.050038 at 2.106; the draft's 2.105 gives 0.0501, not 0.0502); the CP0 sentence states CP0 = 0.616 at t0 = 0 and rising; the MDE definition and the 30-60 reading say the 80% power is without the look-1 rules; the C2b record lines carry every contrast's mean, s_k, interval and MDE_k. No declared number, bar or rule changed.
+- 2026-12-11: Decision (Step 9, lamina-82r.14): the independent check of the Step 9 z boundaries is the committed scipy multivariate-normal check (largest difference 3e-6 in alpha, about 3e-5 in z); the gsDesign/rpact script stays in the tree as an optional second check, not run. No declared number, bar or rule changed.
