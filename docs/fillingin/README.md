@@ -284,3 +284,70 @@ show it: the weakest crossing link, a minimum over every link of the wall, is 1.
 run. `FillingInLaminartCapability` is a harness with a `main`, not a JUnit test; `LaminartBoundaryProbe` is the held-out calibration.
 `LaminartKitSetting` (test source of package `laminart`) is the public door to the capability kit circuit. The default `SurfaceLightness`
 path is untouched: the fillingin tests, the lightness tests and `CorticalStructureTest` pass (counts in the lamina-y7q hand-back).
+
+## 2026-12-10, second run: F3 at the LAMINART boundary with the settle cap raised to t = 10000
+
+A change to a declared criterion, made after the first result (254d774) and recorded as such. In the first run 13 of the 17 F3 displays
+hit the cap of t = 2500 and were scored on the state they had; F3a missed (105 of 138, Wilson lower bound 0.683) with 31 of the 33
+over-0.10 patches on those 13. The owner approved one rerun of F3 with a longer cap. Declared before the run:
+
+- The settle rule is unchanged: dt 0.1, largest per-step |dz|/dt at most 1e-5, at least five steps. The cap goes from t = 2500 to t = 10000.
+- Same code, same 17 displays (12 articulation seeds, the staircase, Fig 7, three simultaneous-contrast displays), same patches (central
+  half), same thresholds (F3a: within 0.10 of white, Wilson lower bound at least 0.70; F3b: order of pairs separated by more than 0.05,
+  Wilson lower bound at least 0.70), same gains (g_in 10, g_out 5.6). All 17 are rerun, so F3b's order and the four displays that settled
+  are checked under the same code. F1 and F2 are not rerun: every one of their 24 squares settled before t = 1000.
+- Both caps are reported. Each display is run once and read at t = 2500 (or earlier, if it settled) and at its end; the t = 2500 reading is the
+  declared verdict of the first run restated, beside the t = 10000 verdict, and the first run's file (`laminart-run-score3.txt`) stays
+  on record. The two should agree on the t = 2500 reading if the run is deterministic; the report says whether they do.
+- A display that has not settled at t = 10000 is reported as unsettled with its last rate, and scored on that state. The cap is not raised again.
+- Recorded per display: the time at which it stopped and the last largest rate, at both readings; the patch lightnesses at both; the
+  weakest crossing link on each side of every patch at both (the F1 diagnosis measure, per side), with its row or column; and the
+  boundary lattice at both readings (`laminart-f3-boundary/display-NN-t2500.bin.gz` and `display-NN-end.bin.gz`: gzipped big-endian float32,
+  199 x 199, row-major, after the g_out scaling). `FillingInLaminartCapability` mode `score3long` (`-Dfillingin.cap=10000`).
+- Reproduce with `lab-remote -c lab-l --wait 120 --fetch docs/fillingin/laminart-run-score3-cap10000.txt --fetch docs/fillingin/laminart-f3-boundary
+  -- env HEAP=40g JAVA_OPTS="-Dfillingin.cap=10000 -Dfillingin.boundaryDir=docs/fillingin/laminart-f3-boundary" bash docs/fillingin/run-lam.sh score3long 10 5.6 17 docs/fillingin/laminart-run-score3-cap10000.txt`.
+- The first launch of this run (14:44 to about 15:55) was killed externally by another session's `pkill -f` at t of roughly 750 on the
+  displays still running, before it wrote its report; no scored output exists from it. What it left in the log: 17 progress lines at
+  t = 500 (largest rate 1e-3 to 1.5e-3 on every display, all unsettled) and Fig 7 settling at t = 736.0 with rate 9.98e-6, the same time as
+  the first run. It is relaunched once, unchanged (same code, gains, cap and checkpoint); it is not a second scored attempt.
+
+### Result of the second run (declared above)
+
+Raw report: `laminart-run-score3-cap10000.txt`; boundary lattices: `laminart-f3-boundary/` (gzipped big-endian float32, 199 x 199). One run, chas lab-l,
+17 threads, `-Xmx40g`, started 16:03 and ended 23:17 (7 h 14 min; the killed first launch had run 1 h 50 min). The t = 2500 reading reproduces
+the first run exactly: F3a 105 of 138, F3b 16 of 17, display 7 patch 6 at 0.549.
+
+| | D1 | LAMINART, t = 2500 | LAMINART, cap t = 10000 |
+|---|---|---|---|
+| F3a, patches within 0.10 of port 1 | 122/138, [0.820, 0.927], holds | 105/138, [0.683, 0.824], misses | 121/138, [0.812, 0.922], holds |
+| F3b, order kept | 16/17, [0.730, 0.990], holds | 16/17, [0.730, 0.990], holds | 17/17, [0.816, 1.000], holds |
+| displays settled | | 4 of 17 | 15 of 17 |
+
+Settle times (rate rule 1e-5): display 13 (Fig 7) 736; simultaneous 15, 14, 16 at 896, 909, 1000; articulation seeds 8, 3, 10 at 2920, 2917, 3006;
+2, 5, staircase (12), 1, 4, 0 at 3718, 3787, 3841, 3939, 4099, 4455; 6 at 7433; 9 at 8218. Not settled at t = 10000: display 7, last rate 1.79e-5
+(falling, 5.7e-5 at 8500 and 2.0e-5 at 9500), and display 11, last rate 8.9e-4 (no decay over the run; its lightness moved by at most 0.05 per patch
+between 2500 and 10000, with order unchanged). Both are scored on the state they have; the cap is not raised again.
+
+What the extra time did. Largest change of any patch between t = 2500 and the end: 0.00 on displays 0, 3, 8, 10 (and on the four that had settled
+before 2500), 0.004 to 0.069 on displays 1, 2, 4, 5, 6, 9, 11, 12, and 0.35 on display 7. The change that matters is display 7: patch 6 goes from 0.549 to
+0.199 (port 1 0.169, D1 0.157), eight of the other nine fall 0.06 to 0.14 with it and patch 7 rises 0.15 (0.817 to 0.966, port 1 0.897); the 9 patches over 0.10 from port 1 at 2500 on that display
+are 0 at the end (largest difference 0.077).
+In the boundary lattice of display 7, the wall between patches 6 and 7 is absent along its whole length at t = 2500 (64 of 64 central links
+below 0.2, weakest 0.00) and present at the end (weakest 0.87). The wall above patch 6 (against patch 1) has a 16-link gap
+at both readings, and patch 6 is still within 0.04 of port 1: the closed side matters, the gap above does not. The earlier 0.549 was patch 6 filling
+in with its light neighbour, patch 7 (0.90 ratio). A wall that is open at 2500 and closes by itself later is why the first run was a statement
+about a cap and not about the model.
+
+The 17 patches still over 0.10 from port 1 at the cap (all lighter than port 1, as D1's misses are): display 1 six (patches 2, 3, 6, 7, 8, 9), display 11 four
+(0, 2, 3, 4), and one each on displays 3, 4, 6, 9, 10, 14, 16. On display 1 all ten patch walls are closed at both readings (weakest
+central link 0.69 or more; one gap of 5 links at 2500, patches 1|2, closes), so these are not leaks. They are the same over-brightening
+as D1's light-end misses: all six patches with port 1 above 0.40 sit 0.11 to 0.19 above it.
+On the staircase (display 12) walls 0|1 and 1|2, the two lowest-contrast steps (rho 0.030, 0.044, 0.064), are absent at both readings (154 of 154 central
+links below 0.2), so patches 0 to 2 fill together and read 0.163, 0.169, 0.176 against port 1 0.120, 0.155, 0.197; the other steps are closed
+(weakest shared-side link 0.74 or more). Staircase patches stay within 0.10 of port 1 anyway, so F3a does not see it. Side minima were taken over central links with
+8 cells trimmed at each end (3 on the staircase, whose patches are 16 wide); the per-patch numbers in the report take the whole side, corners
+included, and read 0.00 wherever a corner of four tiles is open.
+
+Verdict: under the cap declared here F3a holds (121 of 138, lower bound 0.812 against 0.70) and F3b holds (17 of 17). The t = 2500 verdict of the first
+run (F3a misses) stays on record as declared; its cause was the cap, with display 7's patch 6 as the one wall that was open at the cap and closed later.
+The LAMINART boundary is at D1's F3a level (121 against 122) and a little better on order (17 against 16).

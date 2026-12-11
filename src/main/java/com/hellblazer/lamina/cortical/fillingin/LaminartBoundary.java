@@ -31,6 +31,8 @@ public final class LaminartBoundary {
     private final float gamma, gain, dt, rateTol, capT;
     private final float[] f;
     private float lastT;
+    private long steps;
+    private double lastRate = Double.NaN;
     private boolean lastConverged;
 
     /**
@@ -58,16 +60,31 @@ public final class LaminartBoundary {
         this.f = new float[rows * cols];
     }
 
-    /** Rest, load {@code image} (rows x cols, row-major, no attention), settle. */
+    /** Rest, load {@code image} (rows x cols, row-major, no attention), settle to the cap given at construction. */
     public void settle(float[] image) {
+        begin(image);
+        advance(capT);
+    }
+
+    /** Zero the circuit and load {@code image}; no step is taken. */
+    public void begin(float[] image) {
         Arrays.fill(circuit.v1().state(), 0f);
         Arrays.fill(circuit.v2().state(), 0f);
         circuit.stimulus(image, 0, 0f, 0f, 0f);
-        float[] prev = new float[2 * nk]; // engineering: both areas' z
-        long cap = Math.round(capT / dt);
-        long steps = 0;
+        steps = 0;
         lastConverged = false;
-        while (steps < cap) {
+        lastRate = Double.NaN;
+        lastT = 0f;
+    }
+
+    /**
+     * Step on from where the last call stopped until the rule holds or time {@code untilT} is reached; true if the
+     * rule holds (a later call then does nothing). The first call after {@link #begin} starts at t = 0.
+     */
+    public boolean advance(float untilT) {
+        float[] prev = new float[2 * nk]; // engineering: both areas' z
+        long cap = Math.round(untilT / dt);
+        while (steps < cap && !lastConverged) {
             System.arraycopy(circuit.v1().state(), z1, prev, 0, nk); // state() is read afresh: the module swaps its buffers
             System.arraycopy(circuit.v2().state(), z2, prev, nk, nk);
             circuit.step(dt);
@@ -77,12 +94,13 @@ public final class LaminartBoundary {
             for (int i = 0; i < nk; i++) {
                 rate = Math.max(rate, Math.max(Math.abs(s1[z1 + i] - prev[i]), Math.abs(s2[z2 + i] - prev[nk + i])) / dt);
             }
+            lastRate = rate;
             if (steps >= 5 && rate <= rateTol) { // engineering: the first step only solves the equilibria and moves nothing (LaminartCapabilityKit.drive's rule)
                 lastConverged = true;
-                break;
             }
         }
         lastT = steps * dt;
+        return lastConverged;
     }
 
     /** {@code y} of {@code (rows - 1) x (cols - 1)} corners, from the circuit's present state. */
@@ -116,4 +134,7 @@ public final class LaminartBoundary {
     public float lastT() { return lastT; }
 
     public boolean lastConverged() { return lastConverged; }
+
+    /** The largest per-step |dz|/dt of the last step taken (NaN before any). */
+    public double lastRate() { return lastRate; }
 }

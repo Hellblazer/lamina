@@ -4,4 +4,4 @@ set -euo pipefail
 ROOT=$(pwd)
 "$ROOT/mvnw" -q -DskipTests test-compile dependency:build-classpath -Dmdep.outputFile=target/cp.txt -Dmdep.includeScope=test >&2
 CP="$ROOT/target/test-classes:$ROOT/target/classes:$(cat "$ROOT/target/cp.txt")"
-java -Xmx${HEAP:-12g} -cp "$CP" com.hellblazer.lamina.cortical.fillingin.FillingInLaminartCapability "$@"
+java -Xmx${HEAP:-12g} ${JAVA_OPTS:-} -cp "$CP" com.hellblazer.lamina.cortical.fillingin.FillingInLaminartCapability "$@"

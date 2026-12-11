@@ -34,11 +34,14 @@ final class FillingInLaminartCapability {
 
     static final String SPEC = LaminartKitSetting.CORE5_CG4;
     static final float CAP_T = 2500f; // engineering: the cap of the LAMINART capability runs
+    static final float LONG_CHECKPOINT = 2500f; // engineering: the cap of the first scored run, kept as the checkpoint of the rerun
     static final int WALL_HALF_WIDTH = 3; // engineering: the gap opens boundary columns c0-1-3 .. c0-1+3
     /** The squares of the first scored run (seeds 5000 + k) whose D1 contrast was under 0.95. */
     static final long[] F1_MISSES = {5002, 5006, 5016, 5023}; // docs/fillingin/capability-run.txt
 
     final float inGain, outGain;
+    /** The cap on settle time of this run: {@link #CAP_T}, or the {@code fillingin.cap} property (the F3 rerun of 2026-12-10 uses 10000). */
+    final float capT;
 
     /** Per-thread models: a front end, the D1 stage and the LAMINART stage for one display size. */
     final class Models {
@@ -52,7 +55,7 @@ final class FillingInLaminartCapability {
             d1 = new SurfaceLightness(LP, PRINTED, n, n);
             lam = new SurfaceLightness(LP, PRINTED, n, n);
             boundary = new LaminartBoundary(LaminartKitSetting.circuit(SPEC, n, n), new LaminartLattice(n, n, 2), // engineering: two orientations, the kit's lattice
-                                            LaminartKitSetting.gamma(SPEC), outGain, LaminartKitSetting.dt(), LaminartKitSetting.rateTol(), CAP_T);
+                                            LaminartKitSetting.gamma(SPEC), outGain, LaminartKitSetting.dt(), LaminartKitSetting.rateTol(), capT);
             input = new float[n * n];
         }
 
@@ -69,7 +72,10 @@ final class FillingInLaminartCapability {
     private final ForkJoinPool pool;
     private final List<String> report = new ArrayList<>();
 
-    FillingInLaminartCapability(float inGain, float outGain, int threads) {
+    FillingInLaminartCapability(float inGain, float outGain, int threads) { this(inGain, outGain, threads, CAP_T); }
+
+    FillingInLaminartCapability(float inGain, float outGain, int threads, float capT) {
+        this.capT = capT;
         this.inGain = inGain;
         this.outGain = outGain;
         this.pool = new ForkJoinPool(threads);
@@ -267,6 +273,132 @@ final class FillingInLaminartCapability {
         return new F3Verdict(pa, pb, np, oa, ob, rs.size());
     }
 
+
+    // ---- F3 rerun with the cap raised (2026-12-10), both caps scored from one trajectory ----
+
+    /** The weakest crossing link of each side of {@code r}: {left, right, top, bottom} boundary sums, and the row or column of each. */
+    static double[][] sideClosures(float[] y, Rect r, int n) {
+        int bc = n - 1;
+        double[] least = {Double.MAX_VALUE, Double.MAX_VALUE, Double.MAX_VALUE, Double.MAX_VALUE};
+        double[] at = new double[4];
+        for (int i = r.r0(); i < r.r1(); i++) {
+            double l = y[(i - 1) * bc + r.c0() - 1] + y[i * bc + r.c0() - 1], rt = y[(i - 1) * bc + r.c1() - 1] + y[i * bc + r.c1() - 1];
+            if (l < least[0]) { least[0] = l; at[0] = i; }
+            if (rt < least[1]) { least[1] = rt; at[1] = i; }
+        }
+        for (int j = r.c0(); j < r.c1(); j++) {
+            double t = y[(r.r0() - 1) * bc + j - 1] + y[(r.r0() - 1) * bc + j], b = y[(r.r1() - 1) * bc + j - 1] + y[(r.r1() - 1) * bc + j];
+            if (t < least[2]) { least[2] = t; at[2] = j; }
+            if (b < least[3]) { least[3] = b; at[3] = j; }
+        }
+        return new double[][] {least, at};
+    }
+
+    /** One state of the LAMINART stage on a display: the time reached, whether the rule held, the last rate, patch lightness, side closures. */
+    record Snap(float t, boolean settled, double rate, double[] lightness, double[][][] sides) {}
+
+    record LongResult(String kind, double[] port1, double[] d1, double[] rho, Snap early, Snap end) {}
+
+    private Snap snapshot(Models m, Display d, java.nio.file.Path boundaryFile) {
+        float white = LP.white();
+        m.boundary.read(m.lam.boundary());
+        m.lam.fill(m.fe.pooled());
+        float[] y = m.lam.boundary();
+        double[][][] sides = new double[d.regions().length][][];
+        for (int i = 0; i < sides.length; i++) sides[i] = sideClosures(y, d.regions()[i], FillingInStimuli.N);
+        saveBoundary(boundaryFile, y);
+        return new Snap(m.boundary.lastT(), m.boundary.lastConverged(), m.boundary.lastRate(), patches(m.lam.lightness(), d, white), sides);
+    }
+
+    private static void saveBoundary(java.nio.file.Path file, float[] y) {
+        try {
+            java.nio.file.Files.createDirectories(file.toAbsolutePath().getParent());
+            java.nio.ByteBuffer bb = java.nio.ByteBuffer.allocate(y.length * Float.BYTES);
+            bb.asFloatBuffer().put(y);
+            try (var out = new java.util.zip.GZIPOutputStream(java.nio.file.Files.newOutputStream(file))) { out.write(bb.array()); }
+        } catch (java.io.IOException e) {
+            throw new java.io.UncheckedIOException(e);
+        }
+    }
+
+    static final java.nio.file.Path BOUNDARY_DIR = java.nio.file.Path.of(System.getProperty("fillingin.boundaryDir", "target/f3-boundary"));
+
+    LongResult f3Long(Display d, int k, float checkpoint) {
+        Models m = large.get();
+        m.fe.process(d.image(), HC_TOL);
+        float white = LP.white();
+        m.d1.process(m.fe);
+        double[] d1 = patches(m.d1.lightness(), d, white), port1 = patches(m.fe.lightness(), d, white);
+        float[] s = m.fe.retinal();
+        for (int i = 0; i < m.input.length; i++) m.input[i] = s[i] * inGain;
+        m.boundary.begin(m.input);
+        float chunk = 500f; // engineering: progress is printed every 500 time units
+        for (float t = chunk; ; t += chunk) {
+            boolean done = m.boundary.advance(Math.min(t, checkpoint));
+            System.out.printf("  progress display %d t %.1f rate %.3g%s%n", k, m.boundary.lastT(), m.boundary.lastRate(), done ? " settled" : "");
+            if (done || t >= checkpoint) break;
+        }
+        Snap early = snapshot(m, d, BOUNDARY_DIR.resolve(String.format("display-%02d-t%d.bin.gz", k, Math.round(checkpoint))));
+        System.out.printf("  display %d checkpoint t %.1f settled %b rate %.3g%n", k, early.t(), early.settled(), early.rate());
+        for (float t = checkpoint + chunk; !m.boundary.lastConverged() && m.boundary.lastT() < capT; t += chunk) {
+            m.boundary.advance(Math.min(t, capT));
+            System.out.printf("  progress display %d t %.1f rate %.3g%s%n", k, m.boundary.lastT(), m.boundary.lastRate(), m.boundary.lastConverged() ? " settled" : "");
+        }
+        Snap end = snapshot(m, d, BOUNDARY_DIR.resolve(String.format("display-%02d-end.bin.gz", k)));
+        double[] rho = new double[d.rho().length];
+        for (int i = 0; i < rho.length; i++) rho[i] = d.rho()[i];
+        return new LongResult(d.kind(), port1, d1, rho, early, end);
+    }
+
+    /** F3 at the LAMINART boundary scored at the checkpoint and at the cap from one run per display. */
+    void f3Long(int articulationSeeds, float checkpoint) {
+        List<Display> displays = f3Displays(articulationSeeds);
+        List<LongResult> rs = parallel(displays.size(), k -> {
+            LongResult r = f3Long(displays.get(k), k, checkpoint);
+            System.out.printf("  display %d (%s) done: t %.1f settled %b rate %.3g%n", k, r.kind(), r.end().t(), r.end().settled(), r.end().rate());
+            return r;
+        });
+        line("");
+        line("F3 rerun: " + rs.size() + " displays, 200 x 200, LAMINART core5-cg4, input gain " + inGain + ", output gain " + outGain + ", checkpoint t " + checkpoint + ", cap t " + capT);
+        int np = 0, pa1 = 0, pa2 = 0, o1 = 0, o2 = 0, oD = 0, pD = 0, settled1 = 0, settled2 = 0;
+        for (int k = 0; k < rs.size(); k++) {
+            LongResult r = rs.get(k);
+            boolean ka = orderKept(r.port1(), r.early().lightness()), kb = orderKept(r.port1(), r.end().lightness()), kd = orderKept(r.port1(), r.d1());
+            if (ka) o1++;
+            if (kb) o2++;
+            if (kd) oD++;
+            if (r.early().settled()) settled1++;
+            if (r.end().settled()) settled2++;
+            for (int i = 0; i < r.port1().length; i++) {
+                np++;
+                if (Math.abs(r.early().lightness()[i] - r.port1()[i]) <= F3A_BAR) pa1++;
+                if (Math.abs(r.end().lightness()[i] - r.port1()[i]) <= F3A_BAR) pa2++;
+                if (Math.abs(r.d1()[i] - r.port1()[i]) <= F3A_BAR) pD++;
+            }
+            line(String.format("  display %d (%s): at t %.1f %s (rate %.3g), at t %.1f %s (rate %.3g); order D1 %b, early %b, end %b", k, r.kind(), r.early().t(),
+                               r.early().settled() ? "settled" : "UNSETTLED", r.early().rate(), r.end().t(), r.end().settled() ? "settled" : "UNSETTLED", r.end().rate(), kd, ka, kb));
+            line("      port 1 " + fmt3(r.port1()));
+            line("      D1     " + fmt3(r.d1()));
+            line("      t " + (int) checkpoint + " " + fmt3(r.early().lightness()));
+            line("      end    " + fmt3(r.end().lightness()));
+            line("      patch luminance ratio rho " + fmt3(r.rho()));
+            line("      weakest crossing link per patch at the end, sides left/right/top/bottom (boundary sum; at t " + (int) checkpoint + " in brackets):");
+            for (int i = 0; i < r.port1().length; i++) {
+                double[][] e = r.end().sides()[i], c = r.early().sides()[i];
+                line(String.format("        patch %d: %.2f %.2f %.2f %.2f  [%.2f %.2f %.2f %.2f]  at %.0f %.0f %.0f %.0f", i, e[0][0], e[0][1], e[0][2], e[0][3], c[0][0], c[0][1], c[0][2], c[0][3],
+                                   e[1][0], e[1][1], e[1][2], e[1][3]));
+            }
+        }
+        int nd = rs.size();
+        line(String.format("  settled at the checkpoint on %d of %d, at the cap on %d of %d", settled1, nd, settled2, nd));
+        line("  F3a D1 (reference): " + wilsonText(pD, np) + " -> " + verdict(pD, np));
+        line("  F3a cap " + (int) checkpoint + ": " + wilsonText(pa1, np) + " -> " + verdict(pa1, np));
+        line("  F3a cap " + (int) capT + ": " + wilsonText(pa2, np) + " -> " + verdict(pa2, np));
+        line("  F3b D1 (reference): " + wilsonText(oD, nd) + " -> " + verdict(oD, nd));
+        line("  F3b cap " + (int) checkpoint + ": " + wilsonText(o1, nd) + " -> " + verdict(o1, nd));
+        line("  F3b cap " + (int) capT + ": " + wilsonText(o2, nd) + " -> " + verdict(o2, nd));
+    }
+
     private static String fmt3(double[] a) {
         StringBuilder sb = new StringBuilder("[");
         for (int i = 0; i < a.length; i++) sb.append(i == 0 ? "" : " ").append(String.format("%.3f", a[i]));
@@ -276,7 +408,7 @@ final class FillingInLaminartCapability {
     record Verdict(F12 f12, F3Verdict f3, List<String> report) {}
 
     static Verdict run(String mode, float inGain, float outGain, int squares, int articulationSeeds, int threads) {
-        var h = new FillingInLaminartCapability(inGain, outGain, threads);
+        var h = new FillingInLaminartCapability(inGain, outGain, threads, Float.parseFloat(System.getProperty("fillingin.cap", String.valueOf(CAP_T))));
         h.line("filling-in with the LAMINART boundary, lamina-y7q: mode " + mode + ", mu " + PRINTED.mu() + " nu " + PRINTED.nu() + ", setting " + SPEC);
         h.line("Wilson intervals treat patches and displays of one kind as independent; they are narrower than the sampling warrants.");
         F12 a = null;
@@ -286,8 +418,9 @@ final class FillingInLaminartCapability {
         } else {
             long[] seeds = new long[squares];
             for (int k = 0; k < squares; k++) seeds[k] = 5000L + k;
-            if (!mode.equals("score3")) a = h.f1f2(seeds, true);
-            if (!mode.equals("score12")) b = h.f3(articulationSeeds);
+            if (!mode.equals("score3") && !mode.equals("score3long")) a = h.f1f2(seeds, true);
+            if (mode.equals("score3long")) h.f3Long(articulationSeeds, Float.parseFloat(System.getProperty("fillingin.checkpoint", String.valueOf(LONG_CHECKPOINT))));
+            else if (!mode.equals("score12")) b = h.f3(articulationSeeds);
         }
         h.pool.shutdown();
         return new Verdict(a, b, h.report());
