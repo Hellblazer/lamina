@@ -11,7 +11,8 @@ port 1) is below. The boundary is the interim one, not LAMINART (departure D1). 
 
 The printed equations are eqs 4-7 of Fang and Grossberg, "From stereogram to surface: how the brain sees the world in depth",
 Spatial Vision 22 (2009), T3 `knowledge__art-papers` chunks 25cd6e72 and 026bc0a7. They state that the stage follows
-Grossberg and Todorovic (1988), whose text is not in T3, so the equations were not checked against the original. Grossberg and
+Grossberg and Todorovic (1988), Perception & Psychophysics 43:241-277 (DOI 10.3758/BF03207869). Its text was added to T3 on
+2026-12-10 (catalog 1.12.469); the equations here have not yet been checked against it. Grossberg and
 Hong (2006), "A neural model of surface perception: lightness, anchoring, and filling-in" (T3 chunks e1306a9e, c868a649), is the
 use made of the stage here: M, the multiple-scale output of the lightness front end, is the filling-in input, and the filled-in
 activity is anchored. The conductance formula of that paper is an image in T3 and was not read. Hong and Grossberg 2004
