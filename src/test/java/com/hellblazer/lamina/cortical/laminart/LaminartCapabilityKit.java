@@ -62,10 +62,12 @@ final class LaminartCapabilityKit {
         Kit(Setting st, Scene.Raster sc, double peak, double row, double col) {
             rows = sc.rows();
             cols = sc.cols();
-            lat = new LaminartLattice(rows, cols, 2);
+            int planes = st.orientations(); // lamina-jho: 2 is the print's lattice; more planes take LaminartOrientations' kernels
+            lat = new LaminartLattice(rows, cols, planes);
             n = lat.planeCells();
             nk = lat.cells();
-            circ = new LaminartCircuit(lat, 1, LaminartGateRuns.kernels(Bin.CENTRE, false), LaminartGateRuns.kernels(Bin.CENTRE, true), options(st));
+            circ = new LaminartCircuit(lat, 1, LaminartOrientations.kernels(LaminartGateRuns.kernels(Bin.CENTRE, false), planes),
+                                       LaminartOrientations.kernels(LaminartGateRuns.kernels(Bin.CENTRE, true), planes), options(st));
             z1 = circ.stateOffsets()[3];
             z2 = circ.v2StateOffsets()[1];
             load(sc, peak * st.attScale(), row, col);
@@ -157,11 +159,18 @@ final class LaminartCapabilityKit {
     static C1Sample c1Start(Setting st, int type, long seed, int idx) {
         var rng = rng(seed, 100 * type + idx);
         var blank = Scene.Raster.blank(C1_ROWS, C1_COLS);
-        var donor = st.build(blank, 0, 0, 0); // the copy only draws the start state; the kit runs it
-        perturbStart(donor, type, rng);
         var kit = new Kit(st, blank, 0, 0, 0);
-        kit.put(false, donor.v1.m, donor.v1.z, donor.v1.s);
-        kit.put(true, donor.v2.m, donor.v2.z, donor.v2.s);
+        if (st.orientations() == K) {
+            var donor = st.build(blank, 0, 0, 0); // the copy only draws the start state; the kit runs it
+            perturbStart(donor, type, rng);
+            kit.put(false, donor.v1.m, donor.v1.z, donor.v1.s);
+            kit.put(true, donor.v2.m, donor.v2.z, donor.v2.s);
+        } else { // K planes: the same draws on rest arrays of K planes (the copy has two)
+            double[][][] a = new double[2][3][kit.nk];
+            perturbStart(a, kit.n, st.orientations(), type, rng);
+            kit.put(false, a[0][1], a[0][0], a[0][2]);
+            kit.put(true, a[1][1], a[1][0], a[1][2]);
+        }
         var run = drive(kit, 1500, 1e-6, (k, rate) -> k.snap().max() <= THRESH && rate <= 1e-4);
         double mx = run.kit().snap().max();
         return new C1Sample(type == 0 ? "speckle" : "strip", idx, !run.diverged() && mx <= THRESH, mx, run.t(), run.converged());
@@ -410,7 +419,8 @@ final class LaminartCapabilityKit {
             var in = sts[i].input();
             var run = drive(new Kit(st, new Scene.Raster(in.rows(), in.cols(), in.image()), 0, 0, 0), 2500, RATE_TOL, null);
             var k = run.kit();
-            out[i] = LaminartReadout.read(sts[i], in.rows(), in.cols(), (r, c, o) -> k.s1()[k.z1 + k.lat.index(r, c, o)]);
+            int planes = st.orientations(); // the readout's plane 1 is the horizontal plane, K/2 of K
+            out[i] = LaminartReadout.read(sts[i], in.rows(), in.cols(), (r, c, o) -> k.s1()[k.z1 + k.lat.index(r, c, o == 0 ? 0 : planes / 2)]);
             rep.line("  %-18s t=%.0f conv=%b", sts[i], run.t(), run.converged());
         }
         double[] w = out[0], wo = out[1], a = out[2], iso = out[3], cross = out[4];

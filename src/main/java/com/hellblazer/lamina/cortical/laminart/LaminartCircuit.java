@@ -129,6 +129,7 @@ public final class LaminartCircuit {
     private final int uPlus, uMinus, att;
     private final Signal hill;
     private final Options o;
+    private final float[][] tPlus, tMinus; // [source][target]: the printed T at K = 2, else LaminartOrientations
 
     /** V1 alone (Phase 2). */
     public LaminartCircuit(LaminartLattice lattice, int batch, LaminartKernels kernels) {
@@ -143,10 +144,13 @@ public final class LaminartCircuit {
     /** V1 and V2 with the capability levers of {@code options}; {@link Options#PRINT} is the printed circuit. */
     public LaminartCircuit(LaminartLattice lattice, int batch, LaminartKernels v1Kernels, LaminartKernels v2Kernels,
                            Options options) {
-        if (lattice.orientations() != T_PLUS.length) {
+        if (lattice.orientations() < T_PLUS.length) {
             throw new IllegalArgumentException("T is " + T_PLUS.length + " x " + T_PLUS.length + ", lattice has "
                                                + lattice.orientations() + " orientations");
         }
+        // lamina-jho: K > 2 planes take the K-plane T and kernels of LaminartOrientations (engineering); K = 2 is the print
+        this.tPlus = LaminartOrientations.tMatrix(T_PLUS, lattice.orientations());
+        this.tMinus = LaminartOrientations.tMatrix(T_MINUS, lattice.orientations());
         this.o = options;
         this.lattice = lattice;
         this.batch = batch;
@@ -242,8 +246,8 @@ public final class LaminartCircuit {
                         lattice.orientedRows(hr, (r, k, dr, dc) -> r == k ? hs * kernels.h().at(r, k, dr, dc) : 0),
                         ar.hF() * batch),
         new WeightedSum(new Linear(1f, cur(ar.s())),
-                        lattice.orientedRows(0, (r, k, dr, dc) -> tPlusScale * T_PLUS[r][k]), ar.tPlusS() * batch),
-        new WeightedSum(new Linear(1f, cur(ar.s())), lattice.orientedRows(0, (r, k, dr, dc) -> tm * T_MINUS[r][k]),
+                        lattice.orientedRows(0, (r, k, dr, dc) -> tPlusScale * tPlus[r][k]), ar.tPlusS() * batch),
+        new WeightedSum(new Linear(1f, cur(ar.s())), lattice.orientedRows(0, (r, k, dr, dc) -> tm * tMinus[r][k]),
                         ar.tMinusS() * batch)};
     }
 

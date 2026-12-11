@@ -128,8 +128,9 @@ public final class LaminartFrontEnd {
     /** Eqs 6 and 7: A = C1 sum_k x into scratch {@code aOut}, B = C2 sum_pqk G x_pqk into {@code bOut}. */
     public WeightedSum[] feedback(Source x, int aOut, int bOut) {
         Term xt = new Linear(1f, x);
-        return new WeightedSum[] {new WeightedSum(xt, lattice.planeFromOriented(0, (dr, dc) -> C1), aOut),
-                                  new WeightedSum(xt, lattice.planeFromOriented(G_RADIUS, (dr, dc) -> C2 * gauss(dr, dc)),
+        double sum = LaminartOrientations.massScale(lattice.orientations()); // lamina-jho: a sum over K planes carries the two-plane mass; 1 at K = 2
+        return new WeightedSum[] {new WeightedSum(xt, lattice.planeFromOriented(0, (dr, dc) -> C1 * sum), aOut),
+                                  new WeightedSum(xt, lattice.planeFromOriented(G_RADIUS, (dr, dc) -> C2 * sum * gauss(dr, dc)),
                                                   bOut)};
     }
 

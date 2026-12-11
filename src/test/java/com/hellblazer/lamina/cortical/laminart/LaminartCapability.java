@@ -69,24 +69,30 @@ final class LaminartCapability {
     // ------------------------------------------------------------------ settings
 
     /** One circuit setting of the FP64 copy: the print is {@link #PRINT}; {@code attScale} multiplies the printed peaks. */
-    record Setting(String name, Params params, Options options, Extras extras, double attScale) {
+    record Setting(String name, Params params, Options options, Extras extras, double attScale, int orientations) {
         static final Setting PRINT = new Setting("print", Params.PRINTED, Options.OFF, Extras.DEFAULT, 1);
 
+        /** The print's two orientation planes (the FP64 copy has no other). */
+        Setting(String name, Params params, Options options, Extras extras, double attScale) {
+            this(name, params, options, extras, attScale, K);
+        }
+
         LaminartEquations build(Scene.Raster sc, double attPeak, double attRow, double attCol) {
+            if (orientations != K) throw new IllegalArgumentException("the FP64 copy has two orientation planes, not " + orientations);
             return new LaminartEquations(sc.rows(), sc.cols(), sc.image(), attPeak * attScale, attRow, attCol, Bin.CENTRE,
                                          false, true, params, options, extras);
         }
 
         @Override
         public String toString() {
-            return name + " [" + params + " " + options + " " + extras + " attScale=" + attScale + "]";
+            return name + " [" + params + " " + options + " " + extras + " attScale=" + attScale + (orientations == K ? "" : " orientations=" + orientations) + "]";
         }
     }
 
     /**
      * A setting from {@code name:key=value,...}; keys wm (W- scale), tp1, tp2 (V1, V2 T+ scale), h1, h2 (H scales), wp (W+
      * scale), tm (T- scale), psi, gam (Gamma), aex, ain (direct attention gains into z and s), attx (attention into layer 6), cg (complex-cell gain, C of eq 12),
-     * att (attention peak scale), wrap (0 or 1), lam, v21, v12y. Unnamed keys keep the print.
+     * att (attention peak scale), wrap (0 or 1), lam, v21, v12y, K (orientation planes, the kit only, even, default 2; lamina-jho). Unnamed keys keep the print.
      */
     static Setting parse(String spec) {
         String name = spec, kv = "";
@@ -99,6 +105,7 @@ final class LaminartCapability {
         Options o = Options.OFF;
         Extras e = Extras.DEFAULT;
         double att = 1;
+        int planes = K;
         for (String t : kv.split(",")) {
             if (t.isBlank()) continue;
             String[] f = t.split("=");
@@ -120,6 +127,10 @@ final class LaminartCapability {
                 case "sp" -> e = e.withSpeed(v);
                 case "phi" -> e = e.withPhi(v);
                 case "att" -> att = v;
+                case "K" -> {
+                    planes = (int) v;
+                    if (planes != v || planes < 2 || planes % 2 != 0) throw new IllegalArgumentException("K must be an even integer of at least 2: " + f[1]);
+                }
                 case "wrap" -> e = e.withWrap(v != 0);
                 case "lam" -> p = p.withLambda(v);
                 case "v21" -> p = p.withV21(v);
@@ -127,7 +138,7 @@ final class LaminartCapability {
                 default -> throw new IllegalArgumentException("unknown setting key " + f[0]);
             }
         }
-        return new Setting(name, p, o, e, att);
+        return new Setting(name, p, o, e, att, planes);
     }
 
     // ------------------------------------------------------------------ scenes
@@ -147,6 +158,12 @@ final class LaminartCapability {
         static Snap of(LaminartEquations eq) { return new Snap(eq.rows, eq.cols, eq.v1.z.clone(), eq.v2.z.clone()); }
 
         double z(boolean area2, int k, int r, int c) { return (area2 ? v2 : v1)[k * rows * cols + r * cols + c]; }
+
+        /** Orientation planes in the snapshot. */
+        int planes() { return v1.length / (rows * cols); }
+
+        /** The horizontal plane (offset axis along the rows): 1 of two, K/2 of K. Plane 0 is vertical. */
+        int horizontal() { return planes() / 2; }
 
         double max() {
             double mx = Double.NEGATIVE_INFINITY;
@@ -224,13 +241,13 @@ final class LaminartCapability {
     }
 
     private static double rowMean(Snap s, boolean area2, int c) {
-        return (s.z(area2, 1, LINE_ROW, c) + s.z(area2, 1, LINE_ROW + 1, c)) / 2;
+        return (s.z(area2, s.horizontal(), LINE_ROW, c) + s.z(area2, s.horizontal(), LINE_ROW + 1, c)) / 2;
     }
 
     /** Largest z over both planes at Chebyshev distance 3 or more from the line's bounding box (rows 5-6, hull columns). */
     static double outsideMax(Snap s, boolean area2, LineScene sc) {
         double mx = Double.NEGATIVE_INFINITY;
-        for (int k = 0; k < K; k++) for (int r = 0; r < s.rows(); r++) for (int c = 0; c < s.cols(); c++) {
+        for (int k = 0; k < s.planes(); k++) for (int r = 0; r < s.rows(); r++) for (int c = 0; c < s.cols(); c++) {
             int dr = r < LINE_ROW ? LINE_ROW - r : Math.max(0, r - (LINE_ROW + 1));
             int dc = c < sc.hullC0() ? sc.hullC0() - c : Math.max(0, c - sc.hullC1());
             if (Math.max(dr, dc) >= 3) mx = Math.max(mx, s.z(area2, k, r, c));
@@ -309,7 +326,9 @@ final class LaminartCapability {
         double sum = 0;
         for (int p : px) {
             int r = p / s.cols(), c = p % s.cols();
-            sum += Math.max(0, Math.max(s.z(area2, 0, r, c), s.z(area2, 1, r, c)));
+            double best = Double.NEGATIVE_INFINITY;
+            for (int k = 0; k < s.planes(); k++) best = Math.max(best, s.z(area2, k, r, c));
+            sum += Math.max(0, best);
         }
         return sum / px.length;
     }
@@ -354,7 +373,7 @@ final class LaminartCapability {
     /** Mean [z]+ in plane 1 over the pixels. */
     static double barResponse(Snap s, boolean area2, int[] px) {
         double sum = 0;
-        for (int p : px) sum += Math.max(0, s.z(area2, 1, p / s.cols(), p % s.cols()));
+        for (int p : px) sum += Math.max(0, s.z(area2, s.horizontal(), p / s.cols(), p % s.cols()));
         return sum / px.length;
     }
 
@@ -499,28 +518,36 @@ final class LaminartCapability {
 
     /** A start state written into a blank copy's donor: speckle (type 0) or ghost strips (type 1). */
     static void perturbStart(LaminartEquations donor, int type, Random rng) {
-        int n = donor.n;
-        for (var a : new LaminartEquations.Area[] {donor.v1, donor.v2}) {
-            if (type == 0) {
-                for (int i = 0; i < n * K; i++) {
+        perturbStart(new double[][][] {{donor.v1.z, donor.v1.m, donor.v1.s}, {donor.v2.z, donor.v2.m, donor.v2.s}}, donor.n, K, type, rng);
+    }
+
+    /**
+     * The same start on arrays: {@code areas[area][z, m, s]}, each {@code n * planes} cells in plane layout. The horizontal strips go in
+     * plane {@code planes / 2} (plane 1 of two), the vertical strip in plane 0; the draws are the two-plane draws in the same order.
+     */
+    static void perturbStart(double[][][] areas, int n, int planes, int type, Random rng) {
+        if (type == 0) {
+            for (var a : areas) {
+                for (int i = 0; i < n * planes; i++) {
                     if (rng.nextDouble() < .25) {
-                        a.z[i] = .9 * rng.nextDouble();
-                        a.m[i] = .3 * rng.nextDouble();
-                        a.s[i] = .3 * rng.nextDouble();
+                        a[0][i] = .9 * rng.nextDouble();
+                        a[1][i] = .3 * rng.nextDouble();
+                        a[2][i] = .3 * rng.nextDouble();
                     }
                 }
             }
         }
         if (type == 1) {
+            int h = planes / 2;
             for (int rep = 0; rep < 2; rep++) {
                 int r = 1 + rng.nextInt(C1_ROWS - 3), c0 = rng.nextInt(C1_COLS - 20 + 1);
-                for (var a : new LaminartEquations.Area[] {donor.v1, donor.v2}) {
-                    for (int rr = r; rr <= r + 1; rr++) for (int c = c0; c < c0 + 20; c++) a.z[1 * n + rr * C1_COLS + c] = .6;
+                for (var a : areas) {
+                    for (int rr = r; rr <= r + 1; rr++) for (int c = c0; c < c0 + 20; c++) a[0][h * n + rr * C1_COLS + c] = .6;
                 }
             }
             int c = 1 + rng.nextInt(C1_COLS - 3), r0 = rng.nextInt(C1_ROWS - 8 + 1);
-            for (var a : new LaminartEquations.Area[] {donor.v1, donor.v2}) {
-                for (int rr = r0; rr < r0 + 8; rr++) for (int cc = c; cc <= c + 1; cc++) a.z[rr * C1_COLS + cc] = .6;
+            for (var a : areas) {
+                for (int rr = r0; rr < r0 + 8; rr++) for (int cc = c; cc <= c + 1; cc++) a[0][rr * C1_COLS + cc] = .6;
             }
         }
     }

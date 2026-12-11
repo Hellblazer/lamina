@@ -21,6 +21,9 @@ the C2b measure of record. gain(0) is above zero (0.0183 [0.0129, 0.0238], n = 1
 the bipole's reach. gain(0) - gain(30) is above zero (0.0251 [0.0190, 0.0312]). gain(30) - gain(60) is below zero (-0.0127 [-0.0194, -0.0061]): 60 degrees
 gains more than 30. The run stopped at n = 12 on the declared early-stop rule.
 
+Result of lamina-jho (below, 2026-12-10): `core5-cg4` on six orientation planes (K = 6) does not meet C2b, C1, C2a, C3 or C4. gain(0) is below zero (-0.0089 [-0.0156, -0.0023], n = 24); the six-plane
+circuit sits on a saturated stored state (V2 about 0.67 everywhere), so contour gain has no room, and C1 to C4 fail with it. The two-plane circuit is unchanged and keeps its results above.
+
 ## Tests
 
 The measures are in `LaminartCapability` (FP64 copy) and `LaminartCapabilityKit` (kit); the kit runs the same scenes, the same
@@ -438,6 +441,84 @@ Diagnostics, no verdict:
 
 C1, C2a, C3 and C4 are unaffected and were not rerun. The capability bar (all four on one setting) is still not met, on C2b alone.
 
+## C2b with more orientation planes (lamina-jho; declared 2026-12-10, before any run of a circuit with more than two planes on C2b)
+
+Follow-up to the original-scale redraw above: `core5-cg4` on the two-orientation lattice gives gain(0) 0.0183 [0.0129, 0.0238] and a reversed 30-versus-60
+pairing, -0.0127 [-0.0194, -0.0061], with the two elements' own responses matched (0.2294, 0.2304). That was recorded as the limit of a lattice on which 30 and 60
+degrees project onto the same two planes. This section runs the same measure on a circuit with more planes. Everything below is fixed before the first such C2b run.
+
+### What the print uses
+
+The print has two orientations. R&G 2001 (TR-00-008, T3 `knowledge__art-papers`, chunk `b43b18e8`), after eq 10 (D at angle theta = pi (k-1) / K, k = 1 to 2K, "K being the total
+number of orientations"): "For simplicity, the number of orientations was set to K = 2 (vertical and horizontal) in the present simulations." G&W (TR-2000, chunk `eec86b61`):
+"In order to make the computer simulations tractable, the model presently represents only two orientations (vertical and horizontal)", and "If the model represented
+intermediate orientations as well, then the relative iso-orientation bias would be smaller". The G&W kernel figure caption (chunk `02ebbffc`) shows the kernels of the vertical cells and
+says those of the horizontal cells are not shown. R&G's own kernels (Figs 7 and 8, digitized in `src/test/resources/.../kernels`) are drawn for the vertical plane, and the circuit already takes the
+horizontal ones as the quarter turn of them (`rot90`). T+ and T- (eqs 20 and 21) are printed as 2 x 2 tables.
+
+So the print gives a formula for the oriented filters at any K (eq 10; `LaminartFrontEnd` already builds them for any K) and gives no bipole kernel (W+, W-, H) or T entry for a plane
+other than vertical and horizontal. Every K > 2 kernel below is an engineering choice, not the print's.
+
+### The circuit (`LaminartOrientations`, main code, additive)
+
+`new LaminartLattice(rows, cols, K)` with kernels from `LaminartOrientations.kernels(twoPlaneKernels, K)`. K = 2 returns the printed kernels and tables themselves, and the circuit is bit for bit what it was
+(`LaminartCircuitOptionsTest` pins a state hash taken before `Options` existed). Plane k's offset axis is at angle pi k / K from the column axis (eq 10): plane 0 vertical, plane K/2 horizontal.
+
+| Choice | What it is | Why |
+|---|---|---|
+| Rotation | A plane's W+, W- and H are the vertical plane's kernel turned to it, sampled by bilinear interpolation of the digitized grid (0 beyond it), support radius unchanged, then rescaled to the unturned kernel's mass (no rescale for a multiple of 90 degrees). The turn is taken in [-90, 90) degrees, so the horizontal plane is the existing `rot90` exactly. | The print's own way to get its second plane, extended to other angles. The digitized kernels are zero in the corners that a turn cuts. Rescaling: H is a one-pixel-wide line, and bilinear sampling of it at 45 degrees gained 10.6% of its mass in the first test, so each turned kernel is held to the unturned mass. |
+| Source orientation | W+ and W- from a source at angle difference D to a target: cos^2 D times the same-orientation kernel plus sin^2 D times the cross-orientation kernel. H joins a plane to itself only, as printed. | The print's two points (D = 0 and 90 degrees), joined by the simplest periodic weight. |
+| T+ and T- | The printed diagonal and off-diagonal entries interpolated over the target's angle (cos^2 of its turn), then the same cos^2 D blend over source. | Keeps the printed vertical-horizontal asymmetry of T and reproduces both printed tables at K = 2. |
+| Mass | Every sum over source orientation (W+, W-, T+, T-, eq 6's A, eq 7's B) is scaled by 2/K. H is not. | With K planes the cos^2 weights sum to K/2 where two planes sum to 1, so 2/K gives a target the two-plane total from a uniform source, and a lever (W+ scale, T+ scale, ...) keeps its meaning. The test `aTargetReceivesTheTwoPlaneMass` pins it (W+, W-, H and T+ masses, every plane, K = 4, 6, 12). Declared as engineered, not fitted to C2b. |
+| Front end | Unchanged. Eq 10 at pi k / K, sigma2 0.5, radius 3; eq 12 pools k and k + K. | The print's own formula at any K. At sigma2 0.5 on a pixel grid the DOOG is a gradient filter over the four neighbours, so its angular tuning is broad (a plane 30 degrees off an edge gets about 0.87 of the aligned drive). Not changed. |
+
+K = 6, angles 0, 30, 60, 90, 120, 150 degrees (planes 3, 4, 5, 0, 1, 2 hold the edge directions 0, 30, 60, 90, 120, 150 degrees of the stimulus). Why 6: the C2b elements are at 0, +-30 and +-60 degrees. K = 4 (45-degree spacing) puts 30 and 60 on opposite sides
+of the 45-degree plane, mirror images of each other, so it cannot order them either; K = 6 is the smallest K with a plane at each of 0, 30 and 60. K = 12 is not run. The print's K = 2 is the comparison. The cost is 3 times the cells and about 3 times the kernel taps of K = 2.
+
+### Declared run
+
+- Setting: `core5-cg4` with `K=6` (`core5-cg4:wp=0.5254,cg=4,lam=0.9897,tp1=0.7801,gam=0.2582,K=6`), kit, speed 1. No lever changed; none re-searched.
+- C2b: the measure of 47ee844 (`c2b3`): the stimulus, rendering, staggered arrangement, response (luminance-weighted mean of the larger [z]+ over all planes, V2), three paired 95% t intervals,
+  12 stimuli then 12 more while an interval straddles zero to 36, early stop when an upper end is below zero, fresh seed 2001, met when all three lower ends are above zero. Unchanged except that the response takes the larger over six planes in place of two.
+- C1, C2a, C3 and C4: the declared bars of the Tests table above, unchanged, on the same kit scenes, seed 1, the kit's own sequential sampling. C1 starts (speckle, strips) draw the two-plane random numbers in the same order on six planes (the strips go in the horizontal plane K/2 and plane 0); C2a, C3 read the horizontal plane K/2; C4's readout (plane 0 vertical, plane 1 horizontal) reads planes 0 and K/2. They must still pass.
+- One run. Reading of the result, fixed now:
+  - C2b met if all three lower ends are above zero and C1, C2a, C3, C4 each meet their bar: the capability bar is met on one setting.
+  - gain(0) above zero but gain(30) - gain(60) not above zero: reported as the circuit's limit with six planes too, and explained from the traces below. No further variants (no K = 12, no other kernel blend, no re-tuning).
+  - gain(0) not above zero: reported as such and the work stops.
+  - Any of C1, C2a, C3, C4 failing: reported as the K = 6 circuit not holding it at `core5-cg4`; the levers are not re-searched here.
+- Traces for the reading: the isolated element (strength 0.2, centre (10, 24)) at 0 to 90 degrees by plane, V1 and V2; and, in the C2b run, the path elements' V2 response by plane, collinear and staggered, at beta 0, 30, 60, averaged over the stimuli.
+- Comparison: the two-orientation results above (C2b `out/c2b3-core5-cg4.txt`; C1 to C4 `out/core5-cg4.txt`, `out/core5-sweep-and-scramble.txt`).
+
+### Result, `core5-cg4` with K = 6, kit, one run (2026-12-10)
+
+Run on chas (lab-l, 16 threads) from `jho.sh`: C2b seed 2001, C1 to C4 seed 1. Files `out/jho-c2b3-k6.txt`, `out/jho-c1c4-k6.txt`. Verdict: not met, and the bar is further away than at two planes.
+
+| Test | Two planes (`core5-cg4`) | Six planes | Verdict at six |
+|---|---|---|---|
+| C2b gain(0) | 0.0183 [0.0129, 0.0238] n = 12 | -0.0089 [-0.0156, -0.0023] n = 24 | NOT met (gain(0) below zero) |
+| C2b gain(0) - gain(30) | 0.0251 [0.0190, 0.0312] | -0.0112 [-0.0281, 0.0057] | straddles zero |
+| C2b gain(30) - gain(60) | -0.0127 [-0.0194, -0.0061] | -0.0109 [-0.0376, 0.0158] | straddles zero |
+| C2b V1 gain(0) (diagnostic) | | -0.0026 [-0.0165, 0.0114] | |
+| C1 | speckle, strip, offset, decay 12/12, 12/12, 6/6, 12/12 | speckle 0/12, strip 0/12, offset 0/6, decay 12/12 | NOT met |
+| C2a | 12/12; line interior V2 0.398, gap middle 0.399 | 0/12; line interior V2 0.657 [0.652, 0.663], gap middle 0.670 [0.667, 0.672], outside the line V2 0.673 | NOT met |
+| C3 attended / none | V1 1.0024 [1.0020, 1.0028], V2 1.0176 [1.0169, 1.0184] | V1 0.9286 [0.8547, 0.9965], V2 0.9265 [0.8445, 0.9995] (n = 36); attention alone 8/8 subthreshold | NOT met |
+| C4 | Fig 1b with 0.3674 / 0.3673, without 0.3558 / 0.3558; Fig 3e alone 0.3921, cross 0.3738, iso 0.3733 | Fig 1b with 0.6291 / 0.6291, without 0.6293 / 0.6293; Fig 3e alone 0.6197, cross 0.6128, iso 0.6240 | NOT met (both orderings lost) |
+
+C2b stopped at n = 24, not at the 36 cap: the reading rule fixed above says gain(0) not above zero is reported and the work stops, and the run's own rule stops when an upper end is below zero,
+which gain(0) reached at n = 24. No variant was run.
+
+What the traces show.
+
+- The circuit at six planes sits at a different operating point. An isolated 0.2-strength element reaches V2 0.6717 (0 degrees), 0.6586 (30), 0.6525 (60), 0.6583 (90), against 0.23 at two planes, and each lands on its own plane (0 degrees in plane 3, 30 in plane 4, 60 in plane 5, 90 in plane 0). The 30 and 60 degree responses are matched (0.6586, 0.6525). The same level, 0.67, is the V2 value outside the line in every C2a sample (0.626 to 0.674 in V1) and the level C1's speckles, strips and offsets all end at (0.66 to 0.68, never decaying); only the decay family, which starts from a lowered state, ends low. The sheet is on a stored, saturated state whatever the input, which is what C1 and C2a measure directly. This is not a stable rest, so it is not the two-plane circuit with finer angles.
+- With the elements at a ceiling, a contour gain has no room. The path elements' own plane at 0 degrees does show a collinear gain: plane 3 0.5906 collinear against 0.4917 staggered (+0.099). The planes beside it move the other way (plane 4 0.0347 against 0.1157, plane 2 0.1174 against 0.1438, plane 0 0.0756 against 0.0881). The declared response takes the larger over the six planes at each pixel, and its difference is -0.0089: the staggered arm's lost own-plane response is made up in the neighbouring planes, so the larger-of-planes response barely moves. The maximum itself is not in the output; this is read from the plane means.
+- At 30 and 60 degrees the plane differences have no consistent sign. At 30: plane 4 (30 degrees) -0.0485, plane 2 (150 degrees, the other element orientation) +0.0151, plane 5 +0.0544, plane 3 -0.0592. At 60: plane 5 (60 degrees) +0.0608, plane 1 (120 degrees) +0.0002, plane 2 (150 degrees) +0.0531, plane 4 -0.0957. Plane 2 is 90 degrees from the 60 degree element and shows a 0.27 response and a +0.053 difference; the traces do not say why. The 30-versus-60 question does not arise: gain(0) fails first.
+- C3: attended over none is below 1 because in 3 of 36 samples (2, 11, 33) attention takes the stored state down (V1 0.13, 0.06, 0.08 against 0.59 unattended). In the other 33 attended and unattended agree to the third digit. Attention alone stays subthreshold (0.113). The effect has the wrong sign here, which is not an enhancement.
+- C4: FIG3B and FIG3C did not converge by t = 2500. With every cell at 0.63 the flanker effect at cells 17 and 18 is 0.0002 and the Fig 3e margins are the third digit.
+
+Reading. The 2/K mass normalization makes the sum over source orientation of a uniform input equal to the two-plane total, but a coherent pattern in one plane now feeds the neighbouring planes at cos^2 30 = 0.75 and the self-gain through them is larger than at two planes, where the second plane is a quarter turn away. The loop gain of an iso-oriented pattern is therefore higher at K = 6, and `core5-cg4`, which sits next to the stability edge at two planes (lambda 0.9897), is past it. This is a reading of the resting state's saturation, not a measured eigenvalue. The result is: `core5-cg4` is a setting of the two-plane circuit; at six planes with these kernels, C2b is not testable at that setting because C1 and C2a already fail. Re-tuning the levers at K = 6 (or changing the blend or the normalization) would be a different, separately declared experiment; none was run here.
+
+Cost: chas, lab-l, 16 threads. isolated-element diagnostic 621 s, C2b measure 17,219 s, C1 2,895 s, C2a 460 s, C3 4,797 s, C4 2,900 s; 28,892 s (8.0 h) in all, with chas loaded by other jobs for most of it. The same measures at two planes took minutes each (C3 145 s, C4 213 s).
+
 ## Code
 
 - `LaminartCircuit.Options` (record, `PRINT` is the default; 12 fields as above). A circuit built with `Options.PRINT`, or by
@@ -452,9 +533,14 @@ C1, C2a, C3 and C4 are unaffected and were not rerun. The capability bar (all fo
   The class takes a `Geo` (picture scale): `DOUBLED` (40 x 96, `c2b2`) and `ORIGINAL` (20 x 48, `c2b3`; distractors also kept off every path pixel). `c2b3check SEED N [OUT]` and `c2b3run SPEC SEED THREADS [OUT]`
   are the original-scale render check and run; `eval` and the kit's `main` take `c2b3` as a measure. The 40 x 96 stimulus draws the same random numbers as before.
   The old `c2b` of the kit and of the FP64 copy is unchanged.
+- `LaminartOrientations` (main, lamina-jho, additive): `kernels(twoPlaneKernels, K)` and `tMatrix` for K planes (K even, >= 2; K = 2 returns the printed objects), `massScale(K)` = 2/K (used by `LaminartFrontEnd.feedback` for eqs 6 and 7 and by the kernels).
+  `LaminartCircuit` takes the T tables per instance. Test side: `Setting` has a sixth component `orientations` and a spec key `K`; `Snap` has `planes()` and `horizontal()`; `LaminartC2bRedraw` takes the larger over all planes and prints per-plane traces. `jho.sh` is the launcher of the K = 6 run.
 - `run.sh` runs one measure set, `confirm.sh` the confirmation (copy, then kit), `followup.sh` the short samples, the print comparison and the tests.
 
 ## Tests
+
+lamina-jho: `-Dtest='com.hellblazer.lamina.cortical.laminart.*Test,CorticalStructureTest,com.hellblazer.lamina.cortical.fillingin.*Test'` on qwent (lab-m, from a scratch clone of 254d774 plus the lamina-jho files): 851 run, 0 failures, 0 errors, 0 skipped
+(`LaminartOrientationsTest` 6, `LaminartCircuitOptionsTest` 4 (the pinned state hash passes: K = 2 is bit for bit unchanged), `LaminartCapabilityTest` 12, `LaminartC2bRedrawTest` 8, `CorticalStructureTest` 5 of 5, the fillingin tests 4 (`LaminartBoundaryTest` 2, `SurfaceLightnessTest` 2), the rest of the packages' tests).
 
 C2b redraw at original scale (2026-12-10): the same command on qwent (lab-m, from a scratch clone of ac7ee19 plus the files of this change): 828 run, 0 failures, 0 errors, 0 skipped
 (`out/c2b3-tests.txt`; `LaminartC2bRedrawTest` 8, `LaminartCapabilityTest` 12, `LaminartCircuitOptionsTest` 4, `CorticalStructureTest` 5 of 5). No main code changed, `Options.PRINT` untouched.
@@ -470,6 +556,7 @@ errors, 0 skipped (`LaminartCircuitOptionsTest` 4, `LaminartCapabilityTest` 12).
 
 ## Open
 
+- lamina-jho: K = 6 at `core5-cg4` is past the stability edge (saturated stored state, C1 and C2a fail), so the 30-versus-60 question is open at K > 2. Not done and not declared: re-searching the levers at K = 6, a different source blend, K = 12.
 - C2b: at the original scale the redraw reads contour gain 0.0183 [0.0129, 0.0238] at 0 degrees and a reversed 30-versus-60 pairing (-0.0127 [-0.0194, -0.0061]); the doubled picture's zero fits the
   kernel's reach (not tested separately). Not met; no further variants were approved.
 - Done in lamina-79q: the minimal set (five levers) and C4. Not done: C2b, which fails on the 30-60 pairing; the gain's window for

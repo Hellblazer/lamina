@@ -1,0 +1,128 @@
+C1 stable rest on the kit, setting core5-cg4 [Params[tPlusV2Scale=0.625, v21=1.0, v12Y=5.0, lambda=0.9897, kernelSeed=0] Options[hV2Scale=1.0, reflect=false, symmetrisedW=false, tPlusV1Scale=0.7801, hV1Scale=1.0] Extras[wPlusScale=0.5254 gammaF=0.2582 cGain=4.0] attScale=1.0 orientations=6]
+SAMPLE c1 speckle 0 pass=false endMax=0.6761 t=1500.0 conv=false
+SAMPLE c1 speckle 1 pass=false endMax=0.6715 t=1500.0 conv=false
+SAMPLE c1 speckle 2 pass=false endMax=0.6604 t=1500.0 conv=false
+SAMPLE c1 speckle 3 pass=false endMax=0.6676 t=1500.0 conv=false
+SAMPLE c1 speckle 4 pass=false endMax=0.6736 t=1500.0 conv=false
+SAMPLE c1 speckle 5 pass=false endMax=0.6673 t=1500.0 conv=false
+SAMPLE c1 speckle 6 pass=false endMax=0.6731 t=1500.0 conv=false
+SAMPLE c1 speckle 7 pass=false endMax=0.6671 t=1500.0 conv=false
+SAMPLE c1 speckle 8 pass=false endMax=0.6604 t=1500.0 conv=false
+SAMPLE c1 speckle 9 pass=false endMax=0.6787 t=1500.0 conv=false
+SAMPLE c1 speckle 10 pass=false endMax=0.6666 t=1500.0 conv=false
+SAMPLE c1 speckle 11 pass=false endMax=0.6735 t=1500.0 conv=false
+  speckle   pass 0/12, exact 95% lower bound 0.000 -> NOT met
+SAMPLE c1 strip 0 pass=false endMax=0.6759 t=735.1 conv=true
+SAMPLE c1 strip 1 pass=false endMax=0.6739 t=868.6 conv=true
+SAMPLE c1 strip 2 pass=false endMax=0.6790 t=784.0 conv=true
+SAMPLE c1 strip 3 pass=false endMax=0.6737 t=781.2 conv=true
+SAMPLE c1 strip 4 pass=false endMax=0.6770 t=796.0 conv=true
+SAMPLE c1 strip 5 pass=false endMax=0.6739 t=781.2 conv=true
+SAMPLE c1 strip 6 pass=false endMax=0.6775 t=851.4 conv=true
+SAMPLE c1 strip 7 pass=false endMax=0.6737 t=760.0 conv=true
+SAMPLE c1 strip 8 pass=false endMax=0.6739 t=868.5 conv=true
+SAMPLE c1 strip 9 pass=false endMax=0.6736 t=829.7 conv=true
+SAMPLE c1 strip 10 pass=false endMax=0.6735 t=852.4 conv=true
+SAMPLE c1 strip 11 pass=false endMax=0.6731 t=715.0 conv=true
+  strip     pass 0/12, exact 95% lower bound 0.000 -> NOT met
+SAMPLE c1 offset 0 pass=false endMax=0.6743 t=638.7 conv=true
+SAMPLE c1 offset 1 pass=false endMax=0.6742 t=1046.5 conv=true
+SAMPLE c1 offset 2 pass=false endMax=0.6742 t=1129.1 conv=true
+SAMPLE c1 offset 3 pass=false endMax=0.6742 t=1121.7 conv=true
+SAMPLE c1 offset 4 pass=false endMax=0.6743 t=628.2 conv=true
+SAMPLE c1 offset 5 pass=false endMax=0.6742 t=1075.8 conv=true
+  offset    pass 0/6, exact 95% lower bound 0.000 -> NOT met
+SAMPLE c1 decay 0 pass=true endMax=0.1000 t=1138.7 conv=true
+SAMPLE c1 decay 1 pass=true endMax=0.0732 t=905.6 conv=true
+SAMPLE c1 decay 2 pass=true endMax=0.0992 t=1136.0 conv=true
+SAMPLE c1 decay 3 pass=true endMax=0.0973 t=1180.1 conv=true
+SAMPLE c1 decay 4 pass=true endMax=0.1442 t=835.3 conv=true
+SAMPLE c1 decay 5 pass=true endMax=0.0731 t=976.3 conv=true
+SAMPLE c1 decay 6 pass=true endMax=0.1416 t=1300.9 conv=true
+SAMPLE c1 decay 7 pass=true endMax=0.1010 t=1950.0 conv=true
+SAMPLE c1 decay 8 pass=true endMax=0.1634 t=944.3 conv=true
+SAMPLE c1 decay 9 pass=true endMax=0.0185 t=927.0 conv=true
+SAMPLE c1 decay 10 pass=true endMax=0.0188 t=924.2 conv=true
+SAMPLE c1 decay 11 pass=true endMax=0.0817 t=1060.6 conv=true
+  decay     pass 12/12, exact 95% lower bound 0.735 -> met
+C1 NOT MET
+(kit c1, seed=1, 2895 s)
+C2a contour completion on a line, kit, setting core5-cg4 [Params[tPlusV2Scale=0.625, v21=1.0, v12Y=5.0, lambda=0.9897, kernelSeed=0] Options[hV2Scale=1.0, reflect=false, symmetrisedW=false, tPlusV1Scale=0.7801, hV1Scale=1.0] Extras[wPlusScale=0.5254 gammaF=0.2582 cGain=4.0] attScale=1.0 orientations=6]
+SAMPLE c2a 0 gap=false g=0 I=0.163 lineV2=0.654 gapV2=NaN gapV1=NaN outV1=0.632 outV2=0.674 pass=false
+SAMPLE c2a 1 gap=true g=3 I=0.236 lineV2=0.656 gapV2=0.667 gapV1=0.586 outV1=0.631 outV2=0.673 pass=false
+SAMPLE c2a 2 gap=false g=0 I=0.291 lineV2=0.652 gapV2=NaN gapV1=NaN outV1=0.632 outV2=0.673 pass=false
+SAMPLE c2a 3 gap=true g=4 I=0.166 lineV2=0.657 gapV2=0.671 gapV1=0.617 outV1=0.629 outV2=0.672 pass=false
+SAMPLE c2a 4 gap=false g=0 I=0.221 lineV2=0.650 gapV2=NaN gapV1=NaN outV1=0.626 outV2=0.670 pass=false
+SAMPLE c2a 5 gap=true g=5 I=0.290 lineV2=0.658 gapV2=0.668 gapV1=0.598 outV1=0.631 outV2=0.673 pass=false
+SAMPLE c2a 6 gap=false g=0 I=0.143 lineV2=0.674 gapV2=NaN gapV1=NaN outV1=0.632 outV2=0.674 pass=false
+SAMPLE c2a 7 gap=true g=4 I=0.118 lineV2=0.674 gapV2=0.674 gapV1=0.632 outV1=0.632 outV2=0.674 pass=false
+SAMPLE c2a 8 gap=false g=0 I=0.192 lineV2=0.651 gapV2=NaN gapV1=NaN outV1=0.630 outV2=0.672 pass=false
+SAMPLE c2a 9 gap=true g=5 I=0.246 lineV2=0.655 gapV2=0.669 gapV1=0.605 outV1=0.630 outV2=0.672 pass=false
+SAMPLE c2a 10 gap=false g=0 I=0.239 lineV2=0.651 gapV2=NaN gapV1=NaN outV1=0.631 outV2=0.673 pass=false
+SAMPLE c2a 11 gap=true g=5 I=0.293 lineV2=0.656 gapV2=0.668 gapV1=0.597 outV1=0.631 outV2=0.673 pass=false
+  line interior V2 plane 1: 0.6574 [0.6522, 0.6625] n=12
+  gap middle V2 plane 1:    0.6696 [0.6668, 0.6723] n=6
+  parts: present 12/12, filled 6/6, no spread 0/12
+  joint     pass 0/12, exact 95% lower bound 0.000 -> NOT met
+C2a NOT MET
+(kit c2a, seed=1, 460 s)
+C3 attention, kit, setting core5-cg4 [Params[tPlusV2Scale=0.625, v21=1.0, v12Y=5.0, lambda=0.9897, kernelSeed=0] Options[hV2Scale=1.0, reflect=false, symmetrisedW=false, tPlusV1Scale=0.7801, hV1Scale=1.0] Extras[wPlusScale=0.5254 gammaF=0.2582 cGain=4.0] attScale=1.0 orientations=6]
+SAMPLE c3 0 V1 attA 0.6100 noA 0.6121 | V2 attA 0.6586 noA 0.6589
+SAMPLE c3 1 V1 attA 0.6022 noA 0.6027 | V2 attA 0.6557 noA 0.6553
+SAMPLE c3 2 V1 attA 0.1283 noA 0.5925 | V2 attA 0.1328 noA 0.6460
+SAMPLE c3 3 V1 attA 0.6197 noA 0.6194 | V2 attA 0.6662 noA 0.6650
+SAMPLE c3 4 V1 attA 0.6130 noA 0.6139 | V2 attA 0.6626 noA 0.6620
+SAMPLE c3 5 V1 attA 0.6043 noA 0.6026 | V2 attA 0.6577 noA 0.6559
+SAMPLE c3 6 V1 attA 0.6154 noA 0.6170 | V2 attA 0.6633 noA 0.6630
+SAMPLE c3 7 V1 attA 0.6156 noA 0.6297 | V2 attA 0.6550 noA 0.6627
+SAMPLE c3 8 V1 attA 0.6049 noA 0.6060 | V2 attA 0.6540 noA 0.6537
+SAMPLE c3 9 V1 attA 0.6016 noA 0.6020 | V2 attA 0.6556 noA 0.6552
+SAMPLE c3 10 V1 attA 0.6016 noA 0.6022 | V2 attA 0.6553 noA 0.6549
+SAMPLE c3 11 V1 attA 0.0608 noA 0.5918 | V2 attA 0.0126 noA 0.6451
+SAMPLE c3 12 V1 attA 0.6104 noA 0.6118 | V2 attA 0.6554 noA 0.6551
+SAMPLE c3 13 V1 attA 0.6168 noA 0.6144 | V2 attA 0.6657 noA 0.6633
+SAMPLE c3 14 V1 attA 0.6140 noA 0.6145 | V2 attA 0.6679 noA 0.6672
+SAMPLE c3 15 V1 attA 0.6007 noA 0.6013 | V2 attA 0.6548 noA 0.6542
+SAMPLE c3 16 V1 attA 0.6160 noA 0.6367 | V2 attA 0.6590 noA 0.6706
+SAMPLE c3 17 V1 attA 0.6204 noA 0.6213 | V2 attA 0.6690 noA 0.6684
+SAMPLE c3 18 V1 attA 0.6099 noA 0.6116 | V2 attA 0.6579 noA 0.6582
+SAMPLE c3 19 V1 attA 0.6137 noA 0.6109 | V2 attA 0.6638 noA 0.6611
+SAMPLE c3 20 V1 attA 0.6023 noA 0.6021 | V2 attA 0.6575 noA 0.6572
+SAMPLE c3 21 V1 attA 0.6168 noA 0.6183 | V2 attA 0.6658 noA 0.6654
+SAMPLE c3 22 V1 attA 0.6129 noA 0.6138 | V2 attA 0.6675 noA 0.6670
+SAMPLE c3 23 V1 attA 0.6009 noA 0.6019 | V2 attA 0.6508 noA 0.6503
+SAMPLE c3 24 V1 attA 0.6086 noA 0.6087 | V2 attA 0.6654 noA 0.6649
+SAMPLE c3 25 V1 attA 0.6124 noA 0.6129 | V2 attA 0.6648 noA 0.6641
+SAMPLE c3 26 V1 attA 0.6348 noA 0.6348 | V2 attA 0.6728 noA 0.6717
+SAMPLE c3 27 V1 attA 0.6019 noA 0.6037 | V2 attA 0.6484 noA 0.6488
+SAMPLE c3 28 V1 attA 0.6043 noA 0.6049 | V2 attA 0.6575 noA 0.6572
+SAMPLE c3 29 V1 attA 0.6069 noA 0.6072 | V2 attA 0.6588 noA 0.6580
+SAMPLE c3 30 V1 attA 0.6193 noA 0.6316 | V2 attA 0.6623 noA 0.6679
+SAMPLE c3 31 V1 attA 0.6094 noA 0.6123 | V2 attA 0.6539 noA 0.6543
+SAMPLE c3 32 V1 attA 0.6046 noA 0.6056 | V2 attA 0.6559 noA 0.6556
+SAMPLE c3 33 V1 attA 0.0818 noA 0.5917 | V2 attA 0.0549 noA 0.6454
+SAMPLE c3 34 V1 attA 0.6128 noA 0.6159 | V2 attA 0.6566 noA 0.6573
+SAMPLE c3 35 V1 attA 0.6170 noA 0.6180 | V2 attA 0.6671 noA 0.6665
+  attended / none, V1 0.9286 [0.8547, 0.9965] n=36
+  attended / none, V2 0.9265 [0.8445, 0.9995] n=36
+SAMPLE c3alone 0 maxZ=0.1109
+SAMPLE c3alone 1 maxZ=0.1083
+SAMPLE c3alone 2 maxZ=0.1055
+SAMPLE c3alone 3 maxZ=0.1069
+SAMPLE c3alone 4 maxZ=0.1128
+SAMPLE c3alone 5 maxZ=0.1112
+SAMPLE c3alone 6 maxZ=0.1066
+SAMPLE c3alone 7 maxZ=0.1051
+  attention alone: largest z 0.1128, 8/8 positions subthreshold
+C3 enhancement NOT met, attention alone met -> NOT MET
+(kit c3, seed=1, 4797 s)
+C4 Figs 1b and 3 orderings, kit, setting core5-cg4 [Params[tPlusV2Scale=0.625, v21=1.0, v12Y=5.0, lambda=0.9897, kernelSeed=0] Options[hV2Scale=1.0, reflect=false, symmetrisedW=false, tPlusV1Scale=0.7801, hV1Scale=1.0] Extras[wPlusScale=0.5254 gammaF=0.2582 cGain=4.0] attScale=1.0 orientations=6]
+  FIG1_LOW_FLANKERS  t=825 conv=true
+  FIG1_LOW_ALONE     t=1132 conv=true
+  FIG3A              t=1437 conv=true
+  FIG3B              t=2500 conv=false
+  FIG3C              t=2500 conv=false
+  Fig 1b cells 17/18 with 0.6291 0.6291 without 0.6293 0.6293 -> ORDERING LOST
+  Fig 3e bar alone 0.6197 cross 0.6128 iso 0.6240 -> ORDERING LOST
+C4 NOT MET
+(kit c4, seed=1, 2900 s)

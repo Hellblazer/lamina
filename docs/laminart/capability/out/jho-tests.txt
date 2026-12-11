@@ -1,0 +1,961 @@
+lab-remote: identity work register constantine:73936:1796941451 failed: nx did nothing (ppid 1): no identity is bound to this process: nothing registered
+lab-remote: auto: qwent (chas 28/60 threads 49G free (ledger: 1 counted, 0 in status); hellmini 12/12 threads 14G free; qwent 20/20 threads 33G free)
+lab-remote: 2574 files, 3 of them untracked
+lab-remote: qwent lab-m in lab-remote/jho-095b939f: ./mvnw -B test '-Dtest=com.hellblazer.lamina.cortical.laminart.*Test,CorticalStructureTest,com.hellblazer.lamina.cortical.fillingin.*Test'
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/home/nxtest/.m2/wrapper/dists/apache-maven-3.9.10/e5402a93/lib/guice-5.1.0-classes.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner
+WARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -----------------------< com.hellblazer:lamina >------------------------
+[INFO] Building lamina 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ lamina ---
+[INFO] skip non existing resourceDirectory /home/nxtest/lab-remote/jho-095b939f/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ lamina ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 112 source files with javac [debug release 25] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ lamina ---
+[INFO] Copying 33 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ lamina ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 246 source files with javac [debug release 25] to target/test-classes
+[WARNING] /home/nxtest/lab-remote/jho-095b939f/src/test/java/com/hellblazer/lamina/cortical/laminart/LaminartArea2ExpressionTest.java:[128,102] non-varargs call of varargs method with inexact argument type for last parameter;
+  cast to java.lang.Object for a varargs call
+  cast to java.lang.Object[] for a non-varargs call and to suppress this warning
+[WARNING] /home/nxtest/lab-remote/jho-095b939f/src/test/java/com/hellblazer/lamina/cortical/laminart/LaminartArea2ExpressionTest.java:[130,102] non-varargs call of varargs method with inexact argument type for last parameter;
+  cast to java.lang.Object for a varargs call
+  cast to java.lang.Object[] for a non-varargs call and to suppress this warning
+[WARNING] /home/nxtest/lab-remote/jho-095b939f/src/test/java/com/hellblazer/lamina/cortical/laminart/LaminartArea2ExpressionTest.java:[132,102] non-varargs call of varargs method with inexact argument type for last parameter;
+  cast to java.lang.Object for a varargs call
+  cast to java.lang.Object[] for a non-varargs call and to suppress this warning
+[INFO] /home/nxtest/lab-remote/jho-095b939f/src/test/java/com/hellblazer/lamina/cortical/kg14/Kg14CapabilityFixedPoint.java: /home/nxtest/lab-remote/jho-095b939f/src/test/java/com/hellblazer/lamina/cortical/kg14/Kg14CapabilityFixedPoint.java uses unchecked or unsafe operations.
+[INFO] /home/nxtest/lab-remote/jho-095b939f/src/test/java/com/hellblazer/lamina/cortical/kg14/Kg14CapabilityFixedPoint.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- surefire:3.5.2:test (default-test) @ lamina ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.hellblazer.lamina.cortical.CorticalStructureTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.126 s -- in com.hellblazer.lamina.cortical.CorticalStructureTest
+[INFO] Running com.hellblazer.lamina.cortical.fillingin.SurfaceLightnessTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.549 s -- in com.hellblazer.lamina.cortical.fillingin.SurfaceLightnessTest
+[INFO] Running com.hellblazer.lamina.cortical.fillingin.LaminartBoundaryTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.807 s -- in com.hellblazer.lamina.cortical.fillingin.LaminartBoundaryTest
+[INFO] Running com.hellblazer.lamina.cortical.fillingin.LightnessBoundaryTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in com.hellblazer.lamina.cortical.fillingin.LightnessBoundaryTest
+[INFO] Running com.hellblazer.lamina.cortical.fillingin.SurfaceFillInTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.042 s -- in com.hellblazer.lamina.cortical.fillingin.SurfaceFillInTest
+[INFO] Running com.hellblazer.lamina.cortical.fillingin.BoundaryGateTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in com.hellblazer.lamina.cortical.fillingin.BoundaryGateTest
+[INFO] Running com.hellblazer.lamina.cortical.laminart.LaminartFrontEndTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.045 s -- in com.hellblazer.lamina.cortical.laminart.LaminartFrontEndTest
+[INFO] Running com.hellblazer.lamina.cortical.laminart.LaminartArea2ExpressionTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.068 s -- in com.hellblazer.lamina.cortical.laminart.LaminartArea2ExpressionTest
+[INFO] Running com.hellblazer.lamina.cortical.laminart.Rdr096Step0Test
+[1/3] draw-1/FIG1_LOW_ALONE.rest NOT_CONVERGED t 2.0
+[2/3] draw-2/FIG5.rest NOT_CONVERGED t 2.0
+[3/3] draw-1/FIG4.rest NOT_CONVERGED t 2.0
+[1/3] draw-1/FIG4.rest NOT_CONVERGED t 2.0 (on disk)
+[2/3] draw-2/FIG5.rest NOT_CONVERGED t 2.0 (on disk)
+[3/3] draw-1/FIG1_LOW_ALONE.rest NOT_CONVERGED t 2.0 (on disk)
+[1/3] draw-1/FIG4.rest NOT_CONVERGED t 2.0
+[2/3] draw-2/FIG5.rest NOT_CONVERGED t 2.0
+[3/3] draw-1/FIG1_LOW_ALONE.rest NOT_CONVERGED t 2.0
+[1/2] draw-1/FIG4.rest NOT_CONVERGED t 2.0
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.971 s -- in com.hellblazer.lamina.cortical.laminart.Rdr096Step0Test
+[INFO] Running com.hellblazer.lamina.cortical.laminart.LaminartRunOutcomeTest
+[INFO] Tests run: 18, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 8.796 s -- in com.hellblazer.lamina.cortical.laminart.LaminartRunOutcomeTest
+[INFO] Running com.hellblazer.lamina.cortical.laminart.Rdr097Phase0Test
+p0-step6-v1tplus-1.25/FIG4/p0.02 NOT_CONVERGED t 2.0 halvings 0
+p0-step6-v1tplus-1.5/FIG5/p0.02 NOT_CONVERGED t 2.0 halvings 0
+p0-step6-v1tplus-1.5/FIG4/p0.02 NOT_CONVERGED t 2.0 halvings 0
+p0-step6-v1tplus-1.25/FIG5/p0.02 NOT_CONVERGED t 2.0 halvings 0
+p0-step6-v1tplus-2.0/FIG4/p0.02 NOT_CONVERGED t 2.0 halvings 0
+p0-step6-hv1-0.9/FIG4/p0.02 NOT_CONVERGED t 2.0 halvings 0
+p0-step6-hv1-0.9/FIG5/p0.02 NOT_CONVERGED t 2.0 halvings 0
+p0-step6-v1tplus-2.0/FIG5/p0.02 NOT_CONVERGED t 2.0 halvings 0
+p0-step6-hv1-0.7/FIG5/p0.02 NOT_CONVERGED t 2.0 halvings 0
+p0-step6-hv1-0.8/FIG4/p0.02 NOT_CONVERGED t 2.0 halvings 0
+p0-step6-hv1-0.7/FIG4/p0.02 NOT_CONVERGED t 2.0 halvings 0
+p0-step6-hv1-0.8/FIG5/p0.02 NOT_CONVERGED t 2.0 halvings 0
+p0-step6-hv1-0.5/FIG5/p0.02 NOT_CONVERGED t 2.0 halvings 0
+p0-step6-hv1-0.5/FIG4/p0.02 NOT_CONVERGED t 2.0 halvings 0
+p0-step6-hv1-0.6/FIG5/p0.02 NOT_CONVERGED t 2.0 halvings 0
+p0-step6-hv1-0.6/FIG4/p0.02 NOT_CONVERGED t 2.0 halvings 0
+p0-step6-peak/FIG4/p0.05 NOT_CONVERGED t 2.0 halvings 0
+p0-step6-peak/FIG4/p0.1 NOT_CONVERGED t 2.0 halvings 0
+p0-step6-peak/FIG4/p0.2 NOT_CONVERGED t 2.0 halvings 0
+p0-step6-v1tplus-1.25/FIG5/p0.02 NOT_CONVERGED t 2.0 halvings 0 (on disk)
+p0-step6-v1tplus-1.25/FIG4/p0.02 NOT_CONVERGED t 2.0 halvings 0 (on disk)
+p0-step6-v1tplus-1.5/FIG4/p0.02 NOT_CONVERGED t 2.0 halvings 0 (on disk)
+p0-step6-v1tplus-1.5/FIG5/p0.02 NOT_CONVERGED t 2.0 halvings 0 (on disk)
+p0-step6-v1tplus-2.0/FIG4/p0.02 NOT_CONVERGED t 2.0 halvings 0 (on disk)
+p0-step6-v1tplus-2.0/FIG5/p0.02 NOT_CONVERGED t 2.0 halvings 0 (on disk)
+p0-step6-hv1-0.9/FIG4/p0.02 NOT_CONVERGED t 2.0 halvings 0 (on disk)
+p0-step6-hv1-0.9/FIG5/p0.02 NOT_CONVERGED t 2.0 halvings 0 (on disk)
+p0-step6-hv1-0.8/FIG4/p0.02 NOT_CONVERGED t 2.0 halvings 0 (on disk)
+p0-step6-hv1-0.8/FIG5/p0.02 NOT_CONVERGED t 2.0 halvings 0 (on disk)
+p0-step6-hv1-0.7/FIG4/p0.02 NOT_CONVERGED t 2.0 halvings 0 (on disk)
+p0-step6-hv1-0.7/FIG5/p0.02 NOT_CONVERGED t 2.0 halvings 0 (on disk)
+p0-step6-hv1-0.6/FIG5/p0.02 NOT_CONVERGED t 2.0 halvings 0 (on disk)
+p0-step6-hv1-0.6/FIG4/p0.02 NOT_CONVERGED t 2.0 halvings 0 (on disk)
+p0-step6-hv1-0.5/FIG4/p0.02 NOT_CONVERGED t 2.0 halvings 0 (on disk)
+p0-step6-hv1-0.5/FIG5/p0.02 NOT_CONVERGED t 2.0 halvings 0 (on disk)
+p0-step6-peak/FIG4/p0.05 NOT_CONVERGED t 2.0 halvings 0 (on disk)
+p0-step6-peak/FIG4/p0.1 NOT_CONVERGED t 2.0 halvings 0 (on disk)
+p0-step6-peak/FIG4/p0.2 NOT_CONVERGED t 2.0 halvings 0 (on disk)
+[2/6] p0-step0-printed/FIG4/start1 NOT_CONVERGED t 2.0 halvings 0
+[1/6] p0-step0-printed/FIG4/start2 NOT_CONVERGED t 2.0 halvings 0
+[3/6] p0-step0-printed/FIG5/start1 NOT_CONVERGED t 2.0 halvings 0
+[4/6] p0-step0-printed/FIG4/start3 NOT_CONVERGED t 2.0 halvings 0
+[5/6] p0-step0-printed/FIG5/start2 NOT_CONVERGED t 2.0 halvings 0
+[6/6] p0-step0-printed/FIG5/start3 NOT_CONVERGED t 2.0 halvings 0
+[1/6] p0-step0-printed/FIG4/start1 NOT_CONVERGED t 2.0 halvings 0 (on disk)
+[2/6] p0-step0-printed/FIG4/start2 NOT_CONVERGED t 2.0 halvings 0 (on disk)
+[3/6] p0-step0-printed/FIG5/start1 NOT_CONVERGED t 2.0 halvings 0 (on disk)
+[4/6] p0-step0-printed/FIG4/start3 NOT_CONVERGED t 2.0 halvings 0 (on disk)
+[5/6] p0-step0-printed/FIG5/start2 NOT_CONVERGED t 2.0 halvings 0 (on disk)
+[6/6] p0-step0-printed/FIG5/start3 NOT_CONVERGED t 2.0 halvings 0 (on disk)
+[1/2] p0-step1-v21-0/FIG5/rest NOT_CONVERGED t 2.0 halvings 0
+[2/2] p0-step1-v21-0/FIG4/rest NOT_CONVERGED t 2.0 halvings 0
+[1/1] p0-step3-timecourse/FIG4/rest NOT_CONVERGED t 2.0 halvings 0
+[1/1] p0-step3-timecourse/FIG4/rest NOT_CONVERGED t 2.0 halvings 0 (on disk)
+p0-step4-unperturbed READ_AT_T t 2.0 dt 0.100000 halvings 0 max rate 4.300e-03
+p0-step4-perturbed READ_AT_T t 2.0 dt 0.100000 halvings 0 max rate 4.300e-03
+p0-step4-unperturbed READ_AT_T t 2.0 dt 0.100000 halvings 0 max rate 4.300e-03 (on disk)
+p0-step4-perturbed READ_AT_T t 2.0 dt 0.100000 halvings 0 max rate 4.300e-03 (on disk)
+[1/1] p0-step2-pad12/FIG4/rest NOT_CONVERGED t 2.0 halvings 0
+[1/1] p0-step5-v21-0-reflect/FIG4/rest NOT_CONVERGED t 2.0 halvings 0
+[1/1] p0-step5-v21-0-reflect/FIG4/rest NOT_CONVERGED t 2.0 halvings 0 (on disk)
+[INFO] Tests run: 18, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.774 s -- in com.hellblazer.lamina.cortical.laminart.Rdr097Phase0Test
+[INFO] Running com.hellblazer.lamina.cortical.laminart.LaminartGateScoreRunsTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in com.hellblazer.lamina.cortical.laminart.LaminartGateScoreRunsTest
+[INFO] Running com.hellblazer.lamina.cortical.laminart.LaminartLatticeTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in com.hellblazer.lamina.cortical.laminart.LaminartLatticeTest
+[INFO] Running com.hellblazer.lamina.cortical.laminart.Rdr097RunnerTest
+[1/6] printed/FIG4/rest NOT_CONVERGED t 2.0 halvings 0
+[2/6] printed/FIG4/start1 NOT_CONVERGED t 2.0 halvings 0
+[3/6] printed/FIG5/rest NOT_CONVERGED t 2.0 halvings 0
+[4/6] printed/FIG5/start1 NOT_CONVERGED t 2.0 halvings 0
+[5/6] printed/FIG4_ATT_OFF/rest NOT_CONVERGED t 2.0 halvings 0
+[6/6] printed/FIG4_ATT_OFF/start1 NOT_CONVERGED t 2.0 halvings 0
+[1/6] printed/FIG4/rest NOT_CONVERGED t 2.0 halvings 0 (on disk)
+[2/6] printed/FIG4/start1 NOT_CONVERGED t 2.0 halvings 0 (on disk)
+[3/6] printed/FIG5/start1 NOT_CONVERGED t 2.0 halvings 0 (on disk)
+[4/6] printed/FIG5/rest NOT_CONVERGED t 2.0 halvings 0 (on disk)
+[5/6] printed/FIG4_ATT_OFF/rest NOT_CONVERGED t 2.0 halvings 0 (on disk)
+[6/6] printed/FIG4_ATT_OFF/start1 NOT_CONVERGED t 2.0 halvings 0 (on disk)
+[1/1] printed/FIG4/rest NOT_CONVERGED t 2.0 halvings 0
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.024 s -- in com.hellblazer.lamina.cortical.laminart.Rdr097RunnerTest
+[INFO] Running com.hellblazer.lamina.cortical.laminart.Rdr098ModalTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.060 s -- in com.hellblazer.lamina.cortical.laminart.Rdr098ModalTest
+[INFO] Running com.hellblazer.lamina.cortical.laminart.LaminartAuditStimuliTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 15.24 s -- in com.hellblazer.lamina.cortical.laminart.LaminartAuditStimuliTest
+[INFO] Running com.hellblazer.lamina.cortical.laminart.LaminartReadoutTest
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.012 s -- in com.hellblazer.lamina.cortical.laminart.LaminartReadoutTest
+[INFO] Running com.hellblazer.lamina.cortical.laminart.LaminartEquationsLayer6OnlyTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.172 s -- in com.hellblazer.lamina.cortical.laminart.LaminartEquationsLayer6OnlyTest
+[INFO] Running com.hellblazer.lamina.cortical.laminart.Rdr096BistabilityProbeTest
+[1/11] printed/CENTRE/FIG3B.rest CONVERGED t 918.8
+[2/11] printed/CENTRE/FIG3C.rest CONVERGED t 918.8
+[3/11] printed/CENTRE/FIG3A.rest CONVERGED t 918.8
+[4/11] printed/CENTRE/FIG4.rest CONVERGED t 918.8
+[5/11] printed/CENTRE/FIG4_ATT_OFF.rest CONVERGED t 918.8
+[6/11] printed/CENTRE/FIG5.rest CONVERGED t 918.8
+[7/11] printed/CENTRE/FIG1_LOW_FLANKERS.rest CONVERGED t 918.8
+[8/11] printed/CENTRE/FIG5_ATT_OFF.rest CONVERGED t 918.8
+[9/11] printed/CENTRE/FIG1_LOW_ALONE.rest CONVERGED t 918.8
+[10/11] printed/CENTRE/FIG1_HIGH_ALONE.rest CONVERGED t 918.8
+[11/11] printed/CENTRE/FIG1_HIGH_FLANKERS.rest CONVERGED t 918.8
+[1/11] printed/CENTRE/FIG4.rest CONVERGED t 918.8
+[2/11] printed/CENTRE/FIG3A.rest CONVERGED t 918.8
+[3/11] printed/CENTRE/FIG3B.rest CONVERGED t 918.8
+[4/11] printed/CENTRE/FIG3C.rest CONVERGED t 918.8
+[5/11] printed/CENTRE/FIG5_ATT_OFF.rest CONVERGED t 918.8
+[6/11] printed/CENTRE/FIG1_LOW_FLANKERS.rest CONVERGED t 918.8
+[7/11] printed/CENTRE/FIG4_ATT_OFF.rest CONVERGED t 918.8
+[8/11] printed/CENTRE/FIG5.rest CONVERGED t 918.8
+[9/11] printed/CENTRE/FIG1_HIGH_FLANKERS.rest CONVERGED t 918.8
+[10/11] printed/CENTRE/FIG1_LOW_ALONE.rest CONVERGED t 918.8
+[11/11] printed/CENTRE/FIG1_HIGH_ALONE.rest CONVERGED t 918.8
+[1/11] printed/CENTRE/FIG3B.rest CONVERGED t 918.8
+[2/11] printed/CENTRE/FIG3C.rest CONVERGED t 918.8
+[3/11] printed/CENTRE/FIG3A.rest CONVERGED t 918.8
+[4/11] printed/CENTRE/FIG4.rest CONVERGED t 918.8
+[5/11] printed/CENTRE/FIG4_ATT_OFF.rest CONVERGED t 918.8
+[6/11] printed/CENTRE/FIG1_LOW_FLANKERS.rest CONVERGED t 918.8
+[7/11] printed/CENTRE/FIG5.rest CONVERGED t 918.8
+[8/11] printed/CENTRE/FIG5_ATT_OFF.rest CONVERGED t 918.8
+[9/11] printed/CENTRE/FIG1_LOW_ALONE.rest CONVERGED t 918.8
+[10/11] printed/CENTRE/FIG1_HIGH_FLANKERS.rest CONVERGED t 918.8
+[11/11] printed/CENTRE/FIG1_HIGH_ALONE.rest CONVERGED t 918.8
+[1/8] variant CENTRE/FIG1_LOW_ALONE CONVERGED t 906.8
+[2/8] variant CENTRE/FIG4 CONVERGED t 906.8
+[3/8] CENTRE/FIG4.start1 CONVERGED t 565.2 start-distance 0.0681 diff 0.0000 same
+[4/8] CENTRE/FIG4.start2 CONVERGED t 583.9 start-distance 0.0498 diff 0.0000 same
+[5/8] CENTRE/FIG4.start0 CONVERGED t 584.4 start-distance 0.0017 diff 0.0000 same
+[6/8] CENTRE/FIG1_LOW_ALONE.start0 CONVERGED t 584.4 start-distance 0.0017 diff 0.0000 same
+[7/8] CENTRE/FIG1_LOW_ALONE.start2 CONVERGED t 538.2 start-distance 0.0703 diff 0.0000 same
+[8/8] CENTRE/FIG1_LOW_ALONE.start1 CONVERGED t 558.4 start-distance 0.0564 diff 0.0000 same
+[1/8] variant CENTRE/FIG4 CONVERGED t 906.8 (on disk)
+[2/8] variant CENTRE/FIG1_LOW_ALONE CONVERGED t 906.8 (on disk)
+[3/8] CENTRE/FIG4.start0 CONVERGED t 584.4 start-distance 0.0017 diff 0.0000 same (on disk)
+[5/8] CENTRE/FIG1_LOW_ALONE.start1 CONVERGED t 558.4 start-distance 0.0564 diff 0.0000 same (on disk)
+[6/8] CENTRE/FIG1_LOW_ALONE.start0 CONVERGED t 584.4 start-distance 0.0017 diff 0.0000 same (on disk)
+[4/8] CENTRE/FIG4.start2 CONVERGED t 583.9 start-distance 0.0498 diff 0.0000 same (on disk)
+[7/8] CENTRE/FIG1_LOW_ALONE.start2 CONVERGED t 538.2 start-distance 0.0703 diff 0.0000 same (on disk)
+[8/8] CENTRE/FIG4.start1 CONVERGED t 565.2 start-distance 0.0681 diff 0.0000 same (on disk)
+[1/11] printed/CENTRE/FIG3B.rest CONVERGED t 0.1
+[2/11] printed/CENTRE/FIG5.rest CONVERGED t 918.8
+[3/11] printed/CENTRE/FIG3A.rest CONVERGED t 918.8
+[4/11] printed/CENTRE/FIG3C.rest CONVERGED t 918.8
+[5/11] printed/CENTRE/FIG4.rest CONVERGED t 918.8
+[6/11] printed/CENTRE/FIG1_LOW_FLANKERS.rest CONVERGED t 918.8
+[7/11] printed/CENTRE/FIG5_ATT_OFF.rest CONVERGED t 918.8
+[8/11] printed/CENTRE/FIG4_ATT_OFF.rest CONVERGED t 918.8
+[9/11] printed/CENTRE/FIG1_LOW_ALONE.rest CONVERGED t 918.8
+[10/11] printed/CENTRE/FIG1_HIGH_FLANKERS.rest CONVERGED t 918.8
+[11/11] printed/CENTRE/FIG1_HIGH_ALONE.rest CONVERGED t 918.8
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 11.47 s -- in com.hellblazer.lamina.cortical.laminart.Rdr096BistabilityProbeTest
+[INFO] Running com.hellblazer.lamina.cortical.laminart.Rdr098ScorerTest
+[INFO] Tests run: 56, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.338 s -- in com.hellblazer.lamina.cortical.laminart.Rdr098ScorerTest
+[INFO] Running com.hellblazer.lamina.cortical.laminart.Rdr098Phase1ReportTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.221 s -- in com.hellblazer.lamina.cortical.laminart.Rdr098Phase1ReportTest
+[INFO] Running com.hellblazer.lamina.cortical.laminart.Rdr098RescoreTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.190 s -- in com.hellblazer.lamina.cortical.laminart.Rdr098RescoreTest
+[INFO] Running com.hellblazer.lamina.cortical.laminart.LaminartCapabilityTest
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.751 s -- in com.hellblazer.lamina.cortical.laminart.LaminartCapabilityTest
+[INFO] Running com.hellblazer.lamina.cortical.laminart.Rdr097BaselineTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.153 s -- in com.hellblazer.lamina.cortical.laminart.Rdr097BaselineTest
+[INFO] Running com.hellblazer.lamina.cortical.laminart.Rdr098Phase1Test
+RDR-098 Phase 1 step 4: layer-6-only diagnostic (G&R 2000 Fig 4b), FIG4_ATT_OFF from rest, V1 bottom-up term c removed from eq 18 and kept in eq 15
+setting p1-l6only-wminus-0.25-v21-0.0: W- scale 0.25, V21 0.0 (V2 feedback into V1 off)
+support class: OUTSIDE
+run: NOT_CONVERGED (not an end state at the stop rate) at t 2.0, dt 0.10000000149011612, halvings 0 (record already on disk)
+V1 layer 4 y at cells 47 to 51: largest 0.0 (row 0, plane vertical, cell 49), largest |y| 1.146871011910322E-8
+V1 layer 4 y over the line cells 6 to 43: largest |y| 0.09121861133766437
+V1 layer 2/3 z at cells 47 to 51: largest 0.0 (row 0, plane vertical, cell 47)
+V1 layer 2/3 z over the line cells 6 to 43: largest 0.04106206323517381
+reference: G&R 2000 reports layer 4 'only slightly above zero' (a simulation, no numeric bar); the layer 2/3 bar 0.2 is R&G 2001's output threshold
+report only; the per-cell table is FIG4_ATT_OFF.l6only.table.tsv
+rebuilt-y check: largest |y| over the stepped copy 0.09121861133766437, over table cells 0.09121861133766437, over line cells 6 to 43 0.09121861133766437, tail (cells 47 to 51) largest y 0.0, saved-arrays-only y at the same index 0.0
+RDR-098 Phase 1 step 4: layer-6-only diagnostic (G&R 2000 Fig 4b), FIG4_ATT_OFF from rest, V1 bottom-up term c removed from eq 18 and kept in eq 15
+setting p1-l6only-wminus-0.25-v21-0.0: W- scale 0.25, V21 0.0 (V2 feedback into V1 off)
+support class: OUTSIDE
+run: NOT_CONVERGED (not an end state at the stop rate) at t 2.0, dt 0.10000000149011612, halvings 0
+V1 layer 4 y at cells 47 to 51: largest 0.0 (row 0, plane vertical, cell 49), largest |y| 4.061652071608495E-16
+V1 layer 4 y over the line cells 6 to 43: largest |y| 0.08687695512083014
+V1 layer 2/3 z at cells 47 to 51: largest 0.0 (row 0, plane vertical, cell 47)
+V1 layer 2/3 z over the line cells 6 to 43: largest 0.002270152633808778
+reference: G&R 2000 reports layer 4 'only slightly above zero' (a simulation, no numeric bar); the layer 2/3 bar 0.2 is R&G 2001's output threshold
+report only; the per-cell table is FIG4_ATT_OFF.l6only.table.tsv
+RDR-098 Phase 1 step 4: layer-6-only diagnostic (G&R 2000 Fig 4b), FIG4_ATT_OFF from rest, V1 bottom-up term c removed from eq 18 and kept in eq 15
+setting p1-l6only-wminus-0.25-v21-0.0: W- scale 0.25, V21 0.0 (V2 feedback into V1 off)
+support class: OUTSIDE
+run: NOT_CONVERGED (not an end state at the stop rate) at t 2.0, dt 0.10000000149011612, halvings 0 (record already on disk)
+V1 layer 4 y at cells 47 to 51: largest 0.0 (row 0, plane vertical, cell 49), largest |y| 4.061652071608495E-16
+V1 layer 4 y over the line cells 6 to 43: largest |y| 0.08687695512083014
+V1 layer 2/3 z at cells 47 to 51: largest 0.0 (row 0, plane vertical, cell 47)
+V1 layer 2/3 z over the line cells 6 to 43: largest 0.002270152633808778
+reference: G&R 2000 reports layer 4 'only slightly above zero' (a simulation, no numeric bar); the layer 2/3 bar 0.2 is R&G 2001's output threshold
+report only; the per-cell table is FIG4_ATT_OFF.l6only.table.tsv
+RDR-098 Phase 1 step 4: layer-6-only diagnostic (G&R 2000 Fig 4b), FIG4_ATT_OFF from rest, V1 bottom-up term c removed from eq 18 and kept in eq 15
+setting p1-l6only-wminus-0.25-v21-1.0: W- scale 0.25, V21 1.0 (V2 feedback into V1 on)
+support class: OUTSIDE
+run: NOT_CONVERGED (not an end state at the stop rate) at t 2.0, dt 0.10000000149011612, halvings 0
+V1 layer 4 y at cells 47 to 51: largest 0.0 (row 0, plane vertical, cell 49), largest |y| 4.061652071608495E-16
+V1 layer 4 y over the line cells 6 to 43: largest |y| 0.08687695512083014
+V1 layer 2/3 z at cells 47 to 51: largest 0.0 (row 0, plane vertical, cell 47)
+V1 layer 2/3 z over the line cells 6 to 43: largest 0.002270152633808778
+reference: G&R 2000 reports layer 4 'only slightly above zero' (a simulation, no numeric bar); the layer 2/3 bar 0.2 is R&G 2001's output threshold
+report only; the per-cell table is FIG4_ATT_OFF.l6only.table.tsv
+[2/2] p1-wminus-0.25 stage A FIG5/rest NOT_CONVERGED t 2.0, check NOT_CONVERGED
+[1/2] p1-wminus-0.25 stage A FIG4/rest NOT_CONVERGED t 2.0, check NOT_CONVERGED
+[1/2] p1-wminus-0.25 stage A FIG4/rest NOT_CONVERGED t 2.0 (run on disk), check NOT_CONVERGED (on disk)
+[2/2] p1-wminus-0.25 stage A FIG5/rest NOT_CONVERGED t 2.0 (run on disk), check NOT_CONVERGED (on disk)
+[1/2] p1-wminus-0.25 stage A FIG4/rest NOT_CONVERGED t 2.0, check NOT_CONVERGED
+[2/2] p1-wminus-0.25 stage A FIG5/rest NOT_CONVERGED t 2.0, check NOT_CONVERGED
+RDR-098 Phase 1 step 4: layer-6-only diagnostic (G&R 2000 Fig 4b), FIG4_ATT_OFF from rest, V1 bottom-up term c removed from eq 18 and kept in eq 15
+setting p1-l6only-wminus-0.25-v21-0.0: W- scale 0.25, V21 0.0 (V2 feedback into V1 off)
+support class: OUTSIDE
+run: NOT_CONVERGED (not an end state at the stop rate) at t 2.0, dt 0.10000000149011612, halvings 0
+V1 layer 4 y at cells 47 to 51: largest 0.0 (row 0, plane vertical, cell 49), largest |y| 4.061652071608495E-16
+V1 layer 4 y over the line cells 6 to 43: largest |y| 0.08687695512083014
+V1 layer 2/3 z at cells 47 to 51: largest 0.0 (row 0, plane vertical, cell 47)
+V1 layer 2/3 z over the line cells 6 to 43: largest 0.002270152633808778
+reference: G&R 2000 reports layer 4 'only slightly above zero' (a simulation, no numeric bar); the layer 2/3 bar 0.2 is R&G 2001's output threshold
+report only; the per-cell table is FIG4_ATT_OFF.l6only.table.tsv
+[INFO] Tests run: 27, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.952 s -- in com.hellblazer.lamina.cortical.laminart.Rdr098Phase1Test
+[INFO] Running com.hellblazer.lamina.cortical.laminart.LaminartAuditKitTest
+copy, symmetrised W, top-bottom: max |mirror residual| 1.499e-15, state scale 5.749e-01
+W+ r1k1 (vertical) asymmetry: top-bottom 9.375e-03, left-right 9.375e-03
+W+ r2k2 (horizontal, rot90) asymmetry: top-bottom 9.375e-03, left-right 9.375e-03
+kit, symmetrised W, member 1 (ud true, lr false): max |mirror residual| 1.356e-06, state scale 6.598e-01
+kit, symmetrised W, member 2 (ud false, lr true): max |mirror residual| 1.151e-06, state scale 6.598e-01
+kit, symmetrised W, member 3 (ud true, lr true): max |mirror residual| 2.712e-06, state scale 6.598e-01
+kit, symmetrised W, top-bottom compared one row shifted: 8.347e-01
+kit, printed W: top-bottom residual 9.940e-02, left-right residual 6.023e-02
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.483 s -- in com.hellblazer.lamina.cortical.laminart.LaminartAuditKitTest
+[INFO] Running com.hellblazer.lamina.cortical.laminart.LaminartTwoStartTest
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.667 s -- in com.hellblazer.lamina.cortical.laminart.LaminartTwoStartTest
+[INFO] Running com.hellblazer.lamina.cortical.laminart.Rdr096VariantsTest
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.097 s -- in com.hellblazer.lamina.cortical.laminart.Rdr096VariantsTest
+[INFO] Running com.hellblazer.lamina.cortical.laminart.LaminartOrientationsTest
+K 4 centre-cell z by plane: 0.0000 0.0226 0.1751 0.0225
+K 6 centre-cell z by plane: 0.0000 0.0000 0.1059 0.1744 0.1059 0.0000
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.995 s -- in com.hellblazer.lamina.cortical.laminart.LaminartOrientationsTest
+[INFO] Running com.hellblazer.lamina.cortical.laminart.Rdr096PassRuleResultsTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.016 s -- in com.hellblazer.lamina.cortical.laminart.Rdr096PassRuleResultsTest
+[INFO] Running com.hellblazer.lamina.cortical.laminart.Rdr097ScorerTest
+[INFO] Tests run: 26, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.099 s -- in com.hellblazer.lamina.cortical.laminart.Rdr097ScorerTest
+[INFO] Running com.hellblazer.lamina.cortical.laminart.LaminartEquationsStepTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.060 s -- in com.hellblazer.lamina.cortical.laminart.LaminartEquationsStepTest
+[INFO] Running com.hellblazer.lamina.cortical.laminart.Rdr098StabilityTest
+[INFO] Tests run: 22, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.291 s -- in com.hellblazer.lamina.cortical.laminart.Rdr098StabilityTest
+[INFO] Running com.hellblazer.lamina.cortical.laminart.Rdr098OutcomeTest
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.242 s -- in com.hellblazer.lamina.cortical.laminart.Rdr098OutcomeTest
+[INFO] Running com.hellblazer.lamina.cortical.laminart.Rdr098SavedTest
+[1/2] p0-att-v21-0-hv1-0/FIG4_ATT_OFF/rest NOT_CONVERGED t 2.0 halvings 0
+[2/2] p0-att-v21-0-hv1-0/FIG4/rest NOT_CONVERGED t 2.0 halvings 0
+RDR-098 Phase 0 step 4: Fig 4 with V21 = 0 and H_V1 scale 0, from rest. V1 readout (rectified plane-1 z, mean of rows 5 and 6).
+attention 0.02: NOT_CONVERGED (counts as not meeting any measure) at t 2.0
+attention 0: NOT_CONVERGED (counts as not meeting any measure) at t 2.0
+mid-line (mean of cells 24 and 25): on 0.004213334253246664, off 0.004213334253246663, difference 8.673617379884035E-19
+line mean (cells 6 to 43): on 0.004300653968142654, off 0.004133249328977506, difference 1.6740463916514823E-4
+every line cell is in step4-line-table.tsv; report only, no stability check
+[1/2] p0-att-v21-0-hv1-0/FIG4/rest NOT_CONVERGED t 2.0 halvings 0 (on disk)
+[2/2] p0-att-v21-0-hv1-0/FIG4_ATT_OFF/rest NOT_CONVERGED t 2.0 halvings 0 (on disk)
+RDR-098 Phase 0 step 4: Fig 4 with V21 = 0 and H_V1 scale 0, from rest. V1 readout (rectified plane-1 z, mean of rows 5 and 6).
+attention 0.02: NOT_CONVERGED (counts as not meeting any measure) at t 2.0
+attention 0: NOT_CONVERGED (counts as not meeting any measure) at t 2.0
+mid-line (mean of cells 24 and 25): on 0.004213334253246664, off 0.004213334253246663, difference 8.673617379884035E-19
+line mean (cells 6 to 43): on 0.004300653968142654, off 0.004133249328977506, difference 1.6740463916514823E-4
+every line cell is in step4-line-table.tsv; report only, no stability check
+attention-blank-0.02	attention	BLANK	p0-att-printed	0.02	UNDECIDED	neither	1.000000e-06	9.761482e-07	9.998247e-07	9.757471e-07	1.821519e-03	1.769117e-03	0.2659	0.2655	2	0.10000000149011612	0.1	CONVERGED	2.0	-	-	475	unmirrored; modulation met
+printed-FIG4	printed-fig45	FIG4	printed	0.02	UNDECIDED	neither	1.000000e-06	1.372585e-06	9.999285e-07	1.490141e-06	9.994141e-08	9.933011e-08	0.2353	0.4575	2	0.10000000149011612	0.1	CONVERGED	3942.7	2.062416e-01	3.095270e-01	475	RDR-096 Step 0 printed rest end state; record dt 0.100000001, halvings 0
+p2-tplus-0.8-FIG4	rdr097-v2	FIG4	p2-tplus-0.8	0.02	UNDECIDED	neither	1.000000e-06	1.166779e-06	1.000000e-06	1.154013e-06	9.995689e-08	9.944021e-08	0.2247	0.4532	2	0.10000000149011612	0.1	CONVERGED	3858.4	2.347630e-02	7.014185e-02	475	RDR-097 p2-tplus-0.8 rest end state; record dt 0.10000000149011612, halvings 0
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.545 s -- in com.hellblazer.lamina.cortical.laminart.Rdr098SavedTest
+[INFO] Running com.hellblazer.lamina.cortical.laminart.Rdr097Phase2Test
+[1/16] p2-reflect/FIG4/start1 NOT_CONVERGED t 2.0 halvings 0
+[2/16] p2-reflect/FIG4/start2 NOT_CONVERGED t 2.0 halvings 0
+[3/16] p2-reflect/FIG4/rest NOT_CONVERGED t 2.0 halvings 0
+[4/16] p2-reflect/FIG4/start3 NOT_CONVERGED t 2.0 halvings 0
+[5/16] p2-reflect/FIG5/rest NOT_CONVERGED t 2.0 halvings 0
+[6/16] p2-reflect/FIG5/start1 NOT_CONVERGED t 2.0 halvings 0
+[7/16] p2-reflect/FIG5/start2 NOT_CONVERGED t 2.0 halvings 0
+[8/16] p2-reflect/FIG5/start3 NOT_CONVERGED t 2.0 halvings 0
+[9/16] p2-reflect/FIG4_ATT_OFF/rest NOT_CONVERGED t 2.0 halvings 0
+[10/16] p2-reflect/FIG4_ATT_OFF/start1 NOT_CONVERGED t 2.0 halvings 0
+[11/16] p2-reflect/FIG4_ATT_OFF/start2 NOT_CONVERGED t 2.0 halvings 0
+[12/16] p2-reflect/FIG4_ATT_OFF/start3 NOT_CONVERGED t 2.0 halvings 0
+[13/16] p2-reflect/FIG5_ATT_OFF/rest NOT_CONVERGED t 2.0 halvings 0
+[14/16] p2-reflect/FIG5_ATT_OFF/start1 NOT_CONVERGED t 2.0 halvings 0
+[15/16] p2-reflect/FIG5_ATT_OFF/start3 NOT_CONVERGED t 2.0 halvings 0
+[16/16] p2-reflect/FIG5_ATT_OFF/start2 NOT_CONVERGED t 2.0 halvings 0
+[1/16] p2-reflect/FIG4/rest NOT_CONVERGED t 2.0 halvings 0 (on disk)
+[2/16] p2-reflect/FIG4/start1 NOT_CONVERGED t 2.0 halvings 0 (on disk)
+[3/16] p2-reflect/FIG4/start2 NOT_CONVERGED t 2.0 halvings 0 (on disk)
+[4/16] p2-reflect/FIG4/start3 NOT_CONVERGED t 2.0 halvings 0 (on disk)
+[5/16] p2-reflect/FIG5/rest NOT_CONVERGED t 2.0 halvings 0 (on disk)
+[6/16] p2-reflect/FIG5/start1 NOT_CONVERGED t 2.0 halvings 0 (on disk)
+[7/16] p2-reflect/FIG5/start2 NOT_CONVERGED t 2.0 halvings 0 (on disk)
+[8/16] p2-reflect/FIG5/start3 NOT_CONVERGED t 2.0 halvings 0 (on disk)
+[9/16] p2-reflect/FIG4_ATT_OFF/start1 NOT_CONVERGED t 2.0 halvings 0 (on disk)
+[10/16] p2-reflect/FIG4_ATT_OFF/rest NOT_CONVERGED t 2.0 halvings 0 (on disk)
+[11/16] p2-reflect/FIG4_ATT_OFF/start2 NOT_CONVERGED t 2.0 halvings 0 (on disk)
+[12/16] p2-reflect/FIG4_ATT_OFF/start3 NOT_CONVERGED t 2.0 halvings 0 (on disk)
+[13/16] p2-reflect/FIG5_ATT_OFF/rest NOT_CONVERGED t 2.0 halvings 0 (on disk)
+[14/16] p2-reflect/FIG5_ATT_OFF/start1 NOT_CONVERGED t 2.0 halvings 0 (on disk)
+[15/16] p2-reflect/FIG5_ATT_OFF/start2 NOT_CONVERGED t 2.0 halvings 0 (on disk)
+[16/16] p2-reflect/FIG5_ATT_OFF/start3 NOT_CONVERGED t 2.0 halvings 0 (on disk)
+[2/16] p2-reflect/FIG4/start1 NOT_CONVERGED t 2.0 halvings 0 (on disk)
+[1/16] p2-reflect/FIG4/rest NOT_CONVERGED t 2.0 halvings 0 (on disk)
+[3/16] p2-reflect/FIG4/start2 NOT_CONVERGED t 2.0 halvings 0 (on disk)
+[4/16] p2-reflect/FIG4/start3 NOT_CONVERGED t 2.0 halvings 0 (on disk)
+[5/16] p2-reflect/FIG5/rest NOT_CONVERGED t 2.0 halvings 0 (on disk)
+[6/16] p2-reflect/FIG5/start1 NOT_CONVERGED t 2.0 halvings 0 (on disk)
+[7/16] p2-reflect/FIG5/start2 NOT_CONVERGED t 2.0 halvings 0 (on disk)
+[8/16] p2-reflect/FIG5/start3 NOT_CONVERGED t 2.0 halvings 0 (on disk)
+[9/16] p2-reflect/FIG4_ATT_OFF/rest NOT_CONVERGED t 2.0 halvings 0 (on disk)
+[10/16] p2-reflect/FIG4_ATT_OFF/start1 NOT_CONVERGED t 2.0 halvings 0 (on disk)
+[11/16] p2-reflect/FIG4_ATT_OFF/start2 NOT_CONVERGED t 2.0 halvings 0 (on disk)
+[12/16] p2-reflect/FIG4_ATT_OFF/start3 NOT_CONVERGED t 2.0 halvings 0 (on disk)
+[13/16] p2-reflect/FIG5_ATT_OFF/rest NOT_CONVERGED t 2.0 halvings 0 (on disk)
+[14/16] p2-reflect/FIG5_ATT_OFF/start2 NOT_CONVERGED t 2.0 halvings 0 (on disk)
+[15/16] p2-reflect/FIG5_ATT_OFF/start1 NOT_CONVERGED t 2.0 halvings 0 (on disk)
+[16/16] p2-reflect/FIG5_ATT_OFF/start3 NOT_CONVERGED t 2.0 halvings 0 (on disk)
+[1/16] p2-v1tplus-1.25/FIG4/rest NOT_CONVERGED t 2.0 halvings 0
+[2/16] p2-v1tplus-1.25/FIG4/start1 NOT_CONVERGED t 2.0 halvings 0
+[3/16] p2-v1tplus-1.25/FIG4/start2 NOT_CONVERGED t 2.0 halvings 0
+[4/16] p2-v1tplus-1.25/FIG4/start3 NOT_CONVERGED t 2.0 halvings 0
+[5/16] p2-v1tplus-1.25/FIG5/rest NOT_CONVERGED t 2.0 halvings 0
+[6/16] p2-v1tplus-1.25/FIG5/start1 NOT_CONVERGED t 2.0 halvings 0
+[7/16] p2-v1tplus-1.25/FIG5/start2 NOT_CONVERGED t 2.0 halvings 0
+[8/16] p2-v1tplus-1.25/FIG5/start3 NOT_CONVERGED t 2.0 halvings 0
+[9/16] p2-v1tplus-1.25/FIG4_ATT_OFF/rest NOT_CONVERGED t 2.0 halvings 0
+[10/16] p2-v1tplus-1.25/FIG4_ATT_OFF/start1 NOT_CONVERGED t 2.0 halvings 0
+[11/16] p2-v1tplus-1.25/FIG4_ATT_OFF/start2 NOT_CONVERGED t 2.0 halvings 0
+[12/16] p2-v1tplus-1.25/FIG4_ATT_OFF/start3 NOT_CONVERGED t 2.0 halvings 0
+[13/16] p2-v1tplus-1.25/FIG5_ATT_OFF/rest NOT_CONVERGED t 2.0 halvings 0
+[14/16] p2-v1tplus-1.25/FIG5_ATT_OFF/start2 NOT_CONVERGED t 2.0 halvings 0
+[15/16] p2-v1tplus-1.25/FIG5_ATT_OFF/start1 NOT_CONVERGED t 2.0 halvings 0
+[16/16] p2-v1tplus-1.25/FIG5_ATT_OFF/start3 NOT_CONVERGED t 2.0 halvings 0
+[1/16] p2-hv1-0.7/FIG4/rest NOT_CONVERGED t 2.0 halvings 0
+[2/16] p2-hv1-0.7/FIG4/start1 NOT_CONVERGED t 2.0 halvings 0
+[3/16] p2-hv1-0.7/FIG4/start3 NOT_CONVERGED t 2.0 halvings 0
+[4/16] p2-hv1-0.7/FIG5/rest NOT_CONVERGED t 2.0 halvings 0
+[5/16] p2-hv1-0.7/FIG4/start2 NOT_CONVERGED t 2.0 halvings 0
+[6/16] p2-hv1-0.7/FIG5/start1 NOT_CONVERGED t 2.0 halvings 0
+[7/16] p2-hv1-0.7/FIG4_ATT_OFF/rest NOT_CONVERGED t 2.0 halvings 0
+[8/16] p2-hv1-0.7/FIG5/start2 NOT_CONVERGED t 2.0 halvings 0
+[9/16] p2-hv1-0.7/FIG5/start3 NOT_CONVERGED t 2.0 halvings 0
+[10/16] p2-hv1-0.7/FIG4_ATT_OFF/start1 NOT_CONVERGED t 2.0 halvings 0
+[11/16] p2-hv1-0.7/FIG5_ATT_OFF/rest NOT_CONVERGED t 2.0 halvings 0
+[12/16] p2-hv1-0.7/FIG4_ATT_OFF/start2 NOT_CONVERGED t 2.0 halvings 0
+[13/16] p2-hv1-0.7/FIG4_ATT_OFF/start3 NOT_CONVERGED t 2.0 halvings 0
+[14/16] p2-hv1-0.7/FIG5_ATT_OFF/start1 NOT_CONVERGED t 2.0 halvings 0
+[15/16] p2-hv1-0.7/FIG5_ATT_OFF/start2 NOT_CONVERGED t 2.0 halvings 0
+[16/16] p2-hv1-0.7/FIG5_ATT_OFF/start3 NOT_CONVERGED t 2.0 halvings 0
+[1/16] p2-tplus-0.7/FIG4/rest NOT_CONVERGED t 2.0 halvings 0
+[2/16] p2-tplus-0.7/FIG4/start1 NOT_CONVERGED t 2.0 halvings 0
+[3/16] p2-tplus-0.7/FIG4/start3 NOT_CONVERGED t 2.0 halvings 0
+[4/16] p2-tplus-0.7/FIG4/start2 NOT_CONVERGED t 2.0 halvings 0
+[5/16] p2-tplus-0.7/FIG5/rest NOT_CONVERGED t 2.0 halvings 0
+[6/16] p2-tplus-0.7/FIG5/start2 NOT_CONVERGED t 2.0 halvings 0
+[7/16] p2-tplus-0.7/FIG5/start1 NOT_CONVERGED t 2.0 halvings 0
+[8/16] p2-tplus-0.7/FIG5/start3 NOT_CONVERGED t 2.0 halvings 0
+[9/16] p2-tplus-0.7/FIG4_ATT_OFF/rest NOT_CONVERGED t 2.0 halvings 0
+[10/16] p2-tplus-0.7/FIG4_ATT_OFF/start2 NOT_CONVERGED t 2.0 halvings 0
+[11/16] p2-tplus-0.7/FIG4_ATT_OFF/start1 NOT_CONVERGED t 2.0 halvings 0
+[12/16] p2-tplus-0.7/FIG4_ATT_OFF/start3 NOT_CONVERGED t 2.0 halvings 0
+[13/16] p2-tplus-0.7/FIG5_ATT_OFF/rest NOT_CONVERGED t 2.0 halvings 0
+[14/16] p2-tplus-0.7/FIG5_ATT_OFF/start2 NOT_CONVERGED t 2.0 halvings 0
+[15/16] p2-tplus-0.7/FIG5_ATT_OFF/start1 NOT_CONVERGED t 2.0 halvings 0
+[16/16] p2-tplus-0.7/FIG5_ATT_OFF/start3 NOT_CONVERGED t 2.0 halvings 0
+[1/16] p2-tplus-0.8/FIG4/rest NOT_CONVERGED t 2.0 halvings 0
+[2/16] p2-tplus-0.8/FIG4/start1 NOT_CONVERGED t 2.0 halvings 0
+[3/16] p2-tplus-0.8/FIG4/start3 NOT_CONVERGED t 2.0 halvings 0
+[4/16] p2-tplus-0.8/FIG4/start2 NOT_CONVERGED t 2.0 halvings 0
+[5/16] p2-tplus-0.8/FIG5/start1 NOT_CONVERGED t 2.0 halvings 0
+[6/16] p2-tplus-0.8/FIG5/start2 NOT_CONVERGED t 2.0 halvings 0
+[7/16] p2-tplus-0.8/FIG5/rest NOT_CONVERGED t 2.0 halvings 0
+[8/16] p2-tplus-0.8/FIG5/start3 NOT_CONVERGED t 2.0 halvings 0
+[9/16] p2-tplus-0.8/FIG4_ATT_OFF/rest NOT_CONVERGED t 2.0 halvings 0
+[10/16] p2-tplus-0.8/FIG4_ATT_OFF/start1 NOT_CONVERGED t 2.0 halvings 0
+[11/16] p2-tplus-0.8/FIG5_ATT_OFF/rest NOT_CONVERGED t 2.0 halvings 0
+[12/16] p2-tplus-0.8/FIG5_ATT_OFF/start1 NOT_CONVERGED t 2.0 halvings 0
+[13/16] p2-tplus-0.8/FIG4_ATT_OFF/start2 NOT_CONVERGED t 2.0 halvings 0
+[14/16] p2-tplus-0.8/FIG4_ATT_OFF/start3 NOT_CONVERGED t 2.0 halvings 0
+[15/16] p2-tplus-0.8/FIG5_ATT_OFF/start2 NOT_CONVERGED t 2.0 halvings 0
+[16/16] p2-tplus-0.8/FIG5_ATT_OFF/start3 NOT_CONVERGED t 2.0 halvings 0
+[1/16] p2-tplus-0.9/FIG4/rest NOT_CONVERGED t 2.0 halvings 0
+[2/16] p2-tplus-0.9/FIG4/start3 NOT_CONVERGED t 2.0 halvings 0
+[3/16] p2-tplus-0.9/FIG4/start2 NOT_CONVERGED t 2.0 halvings 0
+[4/16] p2-tplus-0.9/FIG4/start1 NOT_CONVERGED t 2.0 halvings 0
+[5/16] p2-tplus-0.9/FIG5/rest NOT_CONVERGED t 2.0 halvings 0
+[6/16] p2-tplus-0.9/FIG5/start1 NOT_CONVERGED t 2.0 halvings 0
+[7/16] p2-tplus-0.9/FIG5/start3 NOT_CONVERGED t 2.0 halvings 0
+[8/16] p2-tplus-0.9/FIG5/start2 NOT_CONVERGED t 2.0 halvings 0
+[9/16] p2-tplus-0.9/FIG4_ATT_OFF/rest NOT_CONVERGED t 2.0 halvings 0
+[10/16] p2-tplus-0.9/FIG4_ATT_OFF/start2 NOT_CONVERGED t 2.0 halvings 0
+[11/16] p2-tplus-0.9/FIG4_ATT_OFF/start1 NOT_CONVERGED t 2.0 halvings 0
+[12/16] p2-tplus-0.9/FIG4_ATT_OFF/start3 NOT_CONVERGED t 2.0 halvings 0
+[13/16] p2-tplus-0.9/FIG5_ATT_OFF/rest NOT_CONVERGED t 2.0 halvings 0
+[14/16] p2-tplus-0.9/FIG5_ATT_OFF/start1 NOT_CONVERGED t 2.0 halvings 0
+[15/16] p2-tplus-0.9/FIG5_ATT_OFF/start2 NOT_CONVERGED t 2.0 halvings 0
+[16/16] p2-tplus-0.9/FIG5_ATT_OFF/start3 NOT_CONVERGED t 2.0 halvings 0
+[1/16] p2-tplus-1.0/FIG4/rest NOT_CONVERGED t 2.0 halvings 0
+[2/16] p2-tplus-1.0/FIG4/start1 NOT_CONVERGED t 2.0 halvings 0
+[3/16] p2-tplus-1.0/FIG4/start2 NOT_CONVERGED t 2.0 halvings 0
+[4/16] p2-tplus-1.0/FIG4/start3 NOT_CONVERGED t 2.0 halvings 0
+[5/16] p2-tplus-1.0/FIG5/rest NOT_CONVERGED t 2.0 halvings 0
+[6/16] p2-tplus-1.0/FIG5/start2 NOT_CONVERGED t 2.0 halvings 0
+[7/16] p2-tplus-1.0/FIG5/start1 NOT_CONVERGED t 2.0 halvings 0
+[8/16] p2-tplus-1.0/FIG5/start3 NOT_CONVERGED t 2.0 halvings 0
+[9/16] p2-tplus-1.0/FIG4_ATT_OFF/rest NOT_CONVERGED t 2.0 halvings 0
+[10/16] p2-tplus-1.0/FIG4_ATT_OFF/start2 NOT_CONVERGED t 2.0 halvings 0
+[11/16] p2-tplus-1.0/FIG4_ATT_OFF/start1 NOT_CONVERGED t 2.0 halvings 0
+[12/16] p2-tplus-1.0/FIG4_ATT_OFF/start3 NOT_CONVERGED t 2.0 halvings 0
+[13/16] p2-tplus-1.0/FIG5_ATT_OFF/rest NOT_CONVERGED t 2.0 halvings 0
+[14/16] p2-tplus-1.0/FIG5_ATT_OFF/start1 NOT_CONVERGED t 2.0 halvings 0
+[15/16] p2-tplus-1.0/FIG5_ATT_OFF/start2 NOT_CONVERGED t 2.0 halvings 0
+[16/16] p2-tplus-1.0/FIG5_ATT_OFF/start3 NOT_CONVERGED t 2.0 halvings 0
+[1/16] p2-hv2-0.9/FIG4/rest NOT_CONVERGED t 2.0 halvings 0
+[2/16] p2-hv2-0.9/FIG4/start3 NOT_CONVERGED t 2.0 halvings 0
+[3/16] p2-hv2-0.9/FIG4/start2 NOT_CONVERGED t 2.0 halvings 0
+[4/16] p2-hv2-0.9/FIG4/start1 NOT_CONVERGED t 2.0 halvings 0
+[5/16] p2-hv2-0.9/FIG5/rest NOT_CONVERGED t 2.0 halvings 0
+[6/16] p2-hv2-0.9/FIG5/start1 NOT_CONVERGED t 2.0 halvings 0
+[7/16] p2-hv2-0.9/FIG5/start3 NOT_CONVERGED t 2.0 halvings 0
+[8/16] p2-hv2-0.9/FIG5/start2 NOT_CONVERGED t 2.0 halvings 0
+[9/16] p2-hv2-0.9/FIG4_ATT_OFF/rest NOT_CONVERGED t 2.0 halvings 0
+[10/16] p2-hv2-0.9/FIG4_ATT_OFF/start1 NOT_CONVERGED t 2.0 halvings 0
+[11/16] p2-hv2-0.9/FIG4_ATT_OFF/start2 NOT_CONVERGED t 2.0 halvings 0
+[12/16] p2-hv2-0.9/FIG4_ATT_OFF/start3 NOT_CONVERGED t 2.0 halvings 0
+[13/16] p2-hv2-0.9/FIG5_ATT_OFF/rest NOT_CONVERGED t 2.0 halvings 0
+[14/16] p2-hv2-0.9/FIG5_ATT_OFF/start1 NOT_CONVERGED t 2.0 halvings 0
+[15/16] p2-hv2-0.9/FIG5_ATT_OFF/start2 NOT_CONVERGED t 2.0 halvings 0
+[16/16] p2-hv2-0.9/FIG5_ATT_OFF/start3 NOT_CONVERGED t 2.0 halvings 0
+[1/16] p2-hv2-0.8/FIG4/rest NOT_CONVERGED t 2.0 halvings 0
+[2/16] p2-hv2-0.8/FIG4/start1 NOT_CONVERGED t 2.0 halvings 0
+[4/16] p2-hv2-0.8/FIG4/start3 NOT_CONVERGED t 2.0 halvings 0
+[3/16] p2-hv2-0.8/FIG4/start2 NOT_CONVERGED t 2.0 halvings 0
+[5/16] p2-hv2-0.8/FIG5/rest NOT_CONVERGED t 2.0 halvings 0
+[6/16] p2-hv2-0.8/FIG5/start1 NOT_CONVERGED t 2.0 halvings 0
+[7/16] p2-hv2-0.8/FIG5/start2 NOT_CONVERGED t 2.0 halvings 0
+[8/16] p2-hv2-0.8/FIG5/start3 NOT_CONVERGED t 2.0 halvings 0
+[9/16] p2-hv2-0.8/FIG4_ATT_OFF/rest NOT_CONVERGED t 2.0 halvings 0
+[10/16] p2-hv2-0.8/FIG4_ATT_OFF/start1 NOT_CONVERGED t 2.0 halvings 0
+[11/16] p2-hv2-0.8/FIG4_ATT_OFF/start2 NOT_CONVERGED t 2.0 halvings 0
+[12/16] p2-hv2-0.8/FIG4_ATT_OFF/start3 NOT_CONVERGED t 2.0 halvings 0
+[13/16] p2-hv2-0.8/FIG5_ATT_OFF/rest NOT_CONVERGED t 2.0 halvings 0
+[14/16] p2-hv2-0.8/FIG5_ATT_OFF/start2 NOT_CONVERGED t 2.0 halvings 0
+[15/16] p2-hv2-0.8/FIG5_ATT_OFF/start1 NOT_CONVERGED t 2.0 halvings 0
+[16/16] p2-hv2-0.8/FIG5_ATT_OFF/start3 NOT_CONVERGED t 2.0 halvings 0
+[1/16] p2-hv2-0.7/FIG4/rest NOT_CONVERGED t 2.0 halvings 0
+[2/16] p2-hv2-0.7/FIG4/start2 NOT_CONVERGED t 2.0 halvings 0
+[3/16] p2-hv2-0.7/FIG4/start1 NOT_CONVERGED t 2.0 halvings 0
+[4/16] p2-hv2-0.7/FIG4/start3 NOT_CONVERGED t 2.0 halvings 0
+[5/16] p2-hv2-0.7/FIG5/start3 NOT_CONVERGED t 2.0 halvings 0
+[6/16] p2-hv2-0.7/FIG5/start1 NOT_CONVERGED t 2.0 halvings 0
+[7/16] p2-hv2-0.7/FIG5/rest NOT_CONVERGED t 2.0 halvings 0
+[8/16] p2-hv2-0.7/FIG5/start2 NOT_CONVERGED t 2.0 halvings 0
+[9/16] p2-hv2-0.7/FIG4_ATT_OFF/rest NOT_CONVERGED t 2.0 halvings 0
+[10/16] p2-hv2-0.7/FIG4_ATT_OFF/start1 NOT_CONVERGED t 2.0 halvings 0
+[11/16] p2-hv2-0.7/FIG5_ATT_OFF/rest NOT_CONVERGED t 2.0 halvings 0
+[12/16] p2-hv2-0.7/FIG5_ATT_OFF/start1 NOT_CONVERGED t 2.0 halvings 0
+[13/16] p2-hv2-0.7/FIG4_ATT_OFF/start2 NOT_CONVERGED t 2.0 halvings 0
+[14/16] p2-hv2-0.7/FIG4_ATT_OFF/start3 NOT_CONVERGED t 2.0 halvings 0
+[15/16] p2-hv2-0.7/FIG5_ATT_OFF/start2 NOT_CONVERGED t 2.0 halvings 0
+[16/16] p2-hv2-0.7/FIG5_ATT_OFF/start3 NOT_CONVERGED t 2.0 halvings 0
+[1/16] p2-reflect/FIG4/rest NOT_CONVERGED t 2.0 halvings 0
+[2/16] p2-reflect/FIG4/start1 NOT_CONVERGED t 2.0 halvings 0
+[3/16] p2-reflect/FIG4/start3 NOT_CONVERGED t 2.0 halvings 0
+[4/16] p2-reflect/FIG4/start2 NOT_CONVERGED t 2.0 halvings 0
+[5/16] p2-reflect/FIG5/rest NOT_CONVERGED t 2.0 halvings 0
+[6/16] p2-reflect/FIG5/start1 NOT_CONVERGED t 2.0 halvings 0
+[7/16] p2-reflect/FIG5/start3 NOT_CONVERGED t 2.0 halvings 0
+[8/16] p2-reflect/FIG5/start2 NOT_CONVERGED t 2.0 halvings 0
+[9/16] p2-reflect/FIG4_ATT_OFF/rest NOT_CONVERGED t 2.0 halvings 0
+[10/16] p2-reflect/FIG4_ATT_OFF/start1 NOT_CONVERGED t 2.0 halvings 0
+[11/16] p2-reflect/FIG4_ATT_OFF/start2 NOT_CONVERGED t 2.0 halvings 0
+[12/16] p2-reflect/FIG4_ATT_OFF/start3 NOT_CONVERGED t 2.0 halvings 0
+[13/16] p2-reflect/FIG5_ATT_OFF/rest NOT_CONVERGED t 2.0 halvings 0
+[14/16] p2-reflect/FIG5_ATT_OFF/start1 NOT_CONVERGED t 2.0 halvings 0
+[15/16] p2-reflect/FIG5_ATT_OFF/start2 NOT_CONVERGED t 2.0 halvings 0
+[16/16] p2-reflect/FIG5_ATT_OFF/start3 NOT_CONVERGED t 2.0 halvings 0
+[1/16] p2-v12y-2/FIG4/start1 NOT_CONVERGED t 2.0 halvings 0
+[2/16] p2-v12y-2/FIG4/start2 NOT_CONVERGED t 2.0 halvings 0
+[3/16] p2-v12y-2/FIG4/rest NOT_CONVERGED t 2.0 halvings 0
+[4/16] p2-v12y-2/FIG4/start3 NOT_CONVERGED t 2.0 halvings 0
+[5/16] p2-v12y-2/FIG5/rest NOT_CONVERGED t 2.0 halvings 0
+[6/16] p2-v12y-2/FIG5/start1 NOT_CONVERGED t 2.0 halvings 0
+[7/16] p2-v12y-2/FIG5/start2 NOT_CONVERGED t 2.0 halvings 0
+[8/16] p2-v12y-2/FIG5/start3 NOT_CONVERGED t 2.0 halvings 0
+[9/16] p2-v12y-2/FIG4_ATT_OFF/rest NOT_CONVERGED t 2.0 halvings 0
+[10/16] p2-v12y-2/FIG4_ATT_OFF/start1 NOT_CONVERGED t 2.0 halvings 0
+[11/16] p2-v12y-2/FIG4_ATT_OFF/start2 NOT_CONVERGED t 2.0 halvings 0
+[12/16] p2-v12y-2/FIG4_ATT_OFF/start3 NOT_CONVERGED t 2.0 halvings 0
+[13/16] p2-v12y-2/FIG5_ATT_OFF/rest NOT_CONVERGED t 2.0 halvings 0
+[14/16] p2-v12y-2/FIG5_ATT_OFF/start1 NOT_CONVERGED t 2.0 halvings 0
+[15/16] p2-v12y-2/FIG5_ATT_OFF/start2 NOT_CONVERGED t 2.0 halvings 0
+[16/16] p2-v12y-2/FIG5_ATT_OFF/start3 NOT_CONVERGED t 2.0 halvings 0
+[1/16] p2-symw/FIG4/rest NOT_CONVERGED t 2.0 halvings 0
+[2/16] p2-symw/FIG4/start1 NOT_CONVERGED t 2.0 halvings 0
+[3/16] p2-symw/FIG4/start2 NOT_CONVERGED t 2.0 halvings 0
+[4/16] p2-symw/FIG4/start3 NOT_CONVERGED t 2.0 halvings 0
+[5/16] p2-symw/FIG5/rest NOT_CONVERGED t 2.0 halvings 0
+[6/16] p2-symw/FIG5/start1 NOT_CONVERGED t 2.0 halvings 0
+[7/16] p2-symw/FIG5/start2 NOT_CONVERGED t 2.0 halvings 0
+[8/16] p2-symw/FIG5/start3 NOT_CONVERGED t 2.0 halvings 0
+[9/16] p2-symw/FIG4_ATT_OFF/rest NOT_CONVERGED t 2.0 halvings 0
+[10/16] p2-symw/FIG4_ATT_OFF/start2 NOT_CONVERGED t 2.0 halvings 0
+[11/16] p2-symw/FIG4_ATT_OFF/start1 NOT_CONVERGED t 2.0 halvings 0
+[12/16] p2-symw/FIG4_ATT_OFF/start3 NOT_CONVERGED t 2.0 halvings 0
+[13/16] p2-symw/FIG5_ATT_OFF/rest NOT_CONVERGED t 2.0 halvings 0
+[14/16] p2-symw/FIG5_ATT_OFF/start2 NOT_CONVERGED t 2.0 halvings 0
+[15/16] p2-symw/FIG5_ATT_OFF/start1 NOT_CONVERGED t 2.0 halvings 0
+[16/16] p2-symw/FIG5_ATT_OFF/start3 NOT_CONVERGED t 2.0 halvings 0
+[1/16] p2-v1tplus-1.25/FIG4/rest NOT_CONVERGED t 2.0 halvings 0
+[2/16] p2-v1tplus-1.25/FIG4/start1 NOT_CONVERGED t 2.0 halvings 0
+[3/16] p2-v1tplus-1.25/FIG4/start2 NOT_CONVERGED t 2.0 halvings 0
+[4/16] p2-v1tplus-1.25/FIG4/start3 NOT_CONVERGED t 2.0 halvings 0
+[5/16] p2-v1tplus-1.25/FIG5/rest NOT_CONVERGED t 2.0 halvings 0
+[6/16] p2-v1tplus-1.25/FIG5/start1 NOT_CONVERGED t 2.0 halvings 0
+[7/16] p2-v1tplus-1.25/FIG5/start3 NOT_CONVERGED t 2.0 halvings 0
+[8/16] p2-v1tplus-1.25/FIG5/start2 NOT_CONVERGED t 2.0 halvings 0
+[9/16] p2-v1tplus-1.25/FIG4_ATT_OFF/rest NOT_CONVERGED t 2.0 halvings 0
+[10/16] p2-v1tplus-1.25/FIG4_ATT_OFF/start2 NOT_CONVERGED t 2.0 halvings 0
+[11/16] p2-v1tplus-1.25/FIG4_ATT_OFF/start3 NOT_CONVERGED t 2.0 halvings 0
+[12/16] p2-v1tplus-1.25/FIG4_ATT_OFF/start1 NOT_CONVERGED t 2.0 halvings 0
+[13/16] p2-v1tplus-1.25/FIG5_ATT_OFF/rest NOT_CONVERGED t 2.0 halvings 0
+[14/16] p2-v1tplus-1.25/FIG5_ATT_OFF/start2 NOT_CONVERGED t 2.0 halvings 0
+[15/16] p2-v1tplus-1.25/FIG5_ATT_OFF/start3 NOT_CONVERGED t 2.0 halvings 0
+[16/16] p2-v1tplus-1.25/FIG5_ATT_OFF/start1 NOT_CONVERGED t 2.0 halvings 0
+[1/16] p2-hv1-0.7/FIG4/rest NOT_CONVERGED t 2.0 halvings 0
+[2/16] p2-hv1-0.7/FIG4/start1 NOT_CONVERGED t 2.0 halvings 0
+[3/16] p2-hv1-0.7/FIG4/start2 NOT_CONVERGED t 2.0 halvings 0
+[4/16] p2-hv1-0.7/FIG4/start3 NOT_CONVERGED t 2.0 halvings 0
+[5/16] p2-hv1-0.7/FIG5/rest NOT_CONVERGED t 2.0 halvings 0
+[6/16] p2-hv1-0.7/FIG5/start2 NOT_CONVERGED t 2.0 halvings 0
+[7/16] p2-hv1-0.7/FIG5/start1 NOT_CONVERGED t 2.0 halvings 0
+[8/16] p2-hv1-0.7/FIG5/start3 NOT_CONVERGED t 2.0 halvings 0
+[9/16] p2-hv1-0.7/FIG4_ATT_OFF/rest NOT_CONVERGED t 2.0 halvings 0
+[10/16] p2-hv1-0.7/FIG4_ATT_OFF/start2 NOT_CONVERGED t 2.0 halvings 0
+[11/16] p2-hv1-0.7/FIG4_ATT_OFF/start1 NOT_CONVERGED t 2.0 halvings 0
+[12/16] p2-hv1-0.7/FIG4_ATT_OFF/start3 NOT_CONVERGED t 2.0 halvings 0
+[13/16] p2-hv1-0.7/FIG5_ATT_OFF/rest NOT_CONVERGED t 2.0 halvings 0
+[14/16] p2-hv1-0.7/FIG5_ATT_OFF/start2 NOT_CONVERGED t 2.0 halvings 0
+[15/16] p2-hv1-0.7/FIG5_ATT_OFF/start1 NOT_CONVERGED t 2.0 halvings 0
+[16/16] p2-hv1-0.7/FIG5_ATT_OFF/start3 NOT_CONVERGED t 2.0 halvings 0
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.330 s -- in com.hellblazer.lamina.cortical.laminart.Rdr097Phase2Test
+[INFO] Running com.hellblazer.lamina.cortical.laminart.Rdr097Phase2Step6Test
+p2-printed/BLANK/p0.2 CONVERGED t 100.0 halvings 0 (on disk)
+p2-printed/BLANK/p0.1 CONVERGED t 100.0 halvings 0 (on disk)
+p2-printed/BLANK/p0.05 CONVERGED t 100.0 halvings 0 (on disk)
+[1/8] p2-printed/FIG4/rest NOT_CONVERGED t 2.0 halvings 0
+[2/8] p2-printed/FIG4/start2 NOT_CONVERGED t 2.0 halvings 0
+[3/8] p2-printed/FIG4/start3 NOT_CONVERGED t 2.0 halvings 0
+[4/8] p2-printed/FIG4/start1 NOT_CONVERGED t 2.0 halvings 0
+[5/8] p2-printed/FIG5/rest NOT_CONVERGED t 2.0 halvings 0
+[7/8] p2-printed/FIG5/start3 NOT_CONVERGED t 2.0 halvings 0
+[6/8] p2-printed/FIG5/start1 NOT_CONVERGED t 2.0 halvings 0
+[8/8] p2-printed/FIG5/start2 NOT_CONVERGED t 2.0 halvings 0
+[1/8] p2-printed/FIG4/rest NOT_CONVERGED t 2.0 halvings 0
+[3/8] p2-printed/FIG4/start2 NOT_CONVERGED t 2.0 halvings 0
+[2/8] p2-printed/FIG4/start1 NOT_CONVERGED t 2.0 halvings 0
+[4/8] p2-printed/FIG4/start3 NOT_CONVERGED t 2.0 halvings 0
+[5/8] p2-printed/FIG5/rest NOT_CONVERGED t 2.0 halvings 0
+[6/8] p2-printed/FIG5/start1 NOT_CONVERGED t 2.0 halvings 0
+[7/8] p2-printed/FIG5/start3 NOT_CONVERGED t 2.0 halvings 0
+[8/8] p2-printed/FIG5/start2 NOT_CONVERGED t 2.0 halvings 0
+p2-printed/BLANK/p0.05 CONVERGED t 100.0 halvings 0 (on disk)
+p2-printed/BLANK/p0.1 CONVERGED t 100.0 halvings 0 (on disk)
+p2-printed/BLANK/p0.2 CONVERGED t 100.0 halvings 0 (on disk)
+[1/8] p2-printed/FIG4/rest NOT_CONVERGED t 2.0 halvings 0 (on disk)
+[2/8] p2-printed/FIG4/start3 NOT_CONVERGED t 2.0 halvings 0 (on disk)
+[3/8] p2-printed/FIG4/start1 NOT_CONVERGED t 2.0 halvings 0 (on disk)
+[4/8] p2-printed/FIG4/start2 NOT_CONVERGED t 2.0 halvings 0 (on disk)
+[5/8] p2-printed/FIG5/rest NOT_CONVERGED t 2.0 halvings 0 (on disk)
+[6/8] p2-printed/FIG5/start1 NOT_CONVERGED t 2.0 halvings 0 (on disk)
+[7/8] p2-printed/FIG5/start2 NOT_CONVERGED t 2.0 halvings 0 (on disk)
+[8/8] p2-printed/FIG5/start3 NOT_CONVERGED t 2.0 halvings 0 (on disk)
+[1/8] p2-printed/FIG4/rest NOT_CONVERGED t 2.0 halvings 0 (on disk)
+[2/8] p2-printed/FIG4/start1 NOT_CONVERGED t 2.0 halvings 0 (on disk)
+[3/8] p2-printed/FIG4/start2 NOT_CONVERGED t 2.0 halvings 0 (on disk)
+[4/8] p2-printed/FIG4/start3 NOT_CONVERGED t 2.0 halvings 0 (on disk)
+[5/8] p2-printed/FIG5/rest NOT_CONVERGED t 2.0 halvings 0 (on disk)
+[6/8] p2-printed/FIG5/start1 NOT_CONVERGED t 2.0 halvings 0 (on disk)
+[7/8] p2-printed/FIG5/start2 NOT_CONVERGED t 2.0 halvings 0 (on disk)
+[8/8] p2-printed/FIG5/start3 NOT_CONVERGED t 2.0 halvings 0 (on disk)
+p2-printed/BLANK/p0.05 NOT_CONVERGED t 2.0 halvings 0
+p2-printed/BLANK/p0.2 NOT_CONVERGED t 2.0 halvings 0
+p2-printed/BLANK/p0.1 NOT_CONVERGED t 2.0 halvings 0
+p2-printed/BLANK/p0.05 NOT_CONVERGED t 2.0 halvings 0 (on disk)
+p2-printed/BLANK/p0.1 NOT_CONVERGED t 2.0 halvings 0 (on disk)
+p2-printed/BLANK/p0.2 NOT_CONVERGED t 2.0 halvings 0 (on disk)
+[INFO] Tests run: 22, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.468 s -- in com.hellblazer.lamina.cortical.laminart.Rdr097Phase2Step6Test
+[INFO] Running com.hellblazer.lamina.cortical.laminart.Rdr098SpreadTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in com.hellblazer.lamina.cortical.laminart.Rdr098SpreadTest
+[INFO] Running com.hellblazer.lamina.cortical.laminart.Rdr098Phase2Test
+p2-printed/BLANK/p0.1 NOT_CONVERGED t 2.0 halvings 0
+p2-printed/BLANK/p0.2 NOT_CONVERGED t 2.0 halvings 0
+[1/29] p1-wminus-0.2 stage 2 FIG1_LOW_FLANKERS/rest NOT_CONVERGED t 2.0, check NOT_CONVERGED
+[2/29] p1-wminus-0.2 stage 2 FIG1_LOW_FLANKERS/start1 NOT_CONVERGED t 2.0, check NOT_CONVERGED
+[3/29] p1-wminus-0.2 stage 2 FIG1_LOW_FLANKERS/start2 NOT_CONVERGED t 2.0, check NOT_CONVERGED
+[4/29] p1-wminus-0.2 stage 2 FIG1_LOW_FLANKERS/start3 NOT_CONVERGED t 2.0, check NOT_CONVERGED
+[5/29] p1-wminus-0.2 stage 2 FIG1_LOW_ALONE/rest NOT_CONVERGED t 2.0, check NOT_CONVERGED
+[6/29] p1-wminus-0.2 stage 2 FIG1_LOW_ALONE/start1 NOT_CONVERGED t 2.0, check NOT_CONVERGED
+[7/29] p1-wminus-0.2 stage 2 FIG1_LOW_ALONE/start2 NOT_CONVERGED t 2.0, check NOT_CONVERGED
+[8/29] p1-wminus-0.2 stage 2 FIG1_HIGH_FLANKERS/rest NOT_CONVERGED t 2.0, check NOT_CONVERGED
+[9/29] p1-wminus-0.2 stage 2 FIG1_LOW_ALONE/start3 NOT_CONVERGED t 2.0, check NOT_CONVERGED
+[10/29] p1-wminus-0.2 stage 2 FIG1_HIGH_FLANKERS/start1 NOT_CONVERGED t 2.0, check NOT_CONVERGED
+[11/29] p1-wminus-0.2 stage 2 FIG1_HIGH_FLANKERS/start2 NOT_CONVERGED t 2.0, check NOT_CONVERGED
+[12/29] p1-wminus-0.2 stage 2 FIG1_HIGH_ALONE/rest NOT_CONVERGED t 2.0, check NOT_CONVERGED
+[13/29] p1-wminus-0.2 stage 2 FIG1_HIGH_FLANKERS/start3 NOT_CONVERGED t 2.0, check NOT_CONVERGED
+[14/29] p1-wminus-0.2 stage 2 FIG1_HIGH_ALONE/start2 NOT_CONVERGED t 2.0, check NOT_CONVERGED
+[15/29] p1-wminus-0.2 stage 2 FIG1_HIGH_ALONE/start1 NOT_CONVERGED t 2.0, check NOT_CONVERGED
+[16/29] p1-wminus-0.2 stage 2 FIG1_HIGH_ALONE/start3 NOT_CONVERGED t 2.0, check NOT_CONVERGED
+[17/29] p1-wminus-0.2 stage 2 FIG3A/rest NOT_CONVERGED t 2.0, check NOT_CONVERGED
+[18/29] p1-wminus-0.2 stage 2 FIG3A/start1 NOT_CONVERGED t 2.0, check NOT_CONVERGED
+[19/29] p1-wminus-0.2 stage 2 FIG3A/start2 NOT_CONVERGED t 2.0, check NOT_CONVERGED
+[20/29] p1-wminus-0.2 stage 2 FIG3A/start3 NOT_CONVERGED t 2.0, check NOT_CONVERGED
+[21/29] p1-wminus-0.2 stage 2 FIG3B/rest NOT_CONVERGED t 2.0, check NOT_CONVERGED
+[22/29] p1-wminus-0.2 stage 2 FIG3B/start1 NOT_CONVERGED t 2.0, check NOT_CONVERGED
+[23/29] p1-wminus-0.2 stage 2 FIG3B/start2 NOT_CONVERGED t 2.0, check NOT_CONVERGED
+[24/29] p1-wminus-0.2 stage 2 FIG3C/rest NOT_CONVERGED t 2.0, check NOT_CONVERGED
+[25/29] p1-wminus-0.2 stage 2 FIG3B/start3 NOT_CONVERGED t 2.0, check NOT_CONVERGED
+[26/29] p1-wminus-0.2 stage 2 FIG3C/start2 NOT_CONVERGED t 2.0, check NOT_CONVERGED
+[27/29] p1-wminus-0.2 stage 2 FIG3C/start1 NOT_CONVERGED t 2.0, check NOT_CONVERGED
+[28/29] p1-wminus-0.2 stage 2 BLANK/rest NOT_CONVERGED t 2.0, check NOT_CONVERGED
+[29/29] p1-wminus-0.2 stage 2 FIG3C/start3 NOT_CONVERGED t 2.0, check NOT_CONVERGED
+p1-wminus-0.2 2-unit check FIG4/rest: UNDECIDED
+p1-wminus-0.2 2-unit check FIG5/rest: UNDECIDED
+[1/29] p1-wminus-0.2 stage 2 FIG1_LOW_FLANKERS/start1 NOT_CONVERGED t 2.0 (run on disk), check NOT_CONVERGED (on disk)
+[2/29] p1-wminus-0.2 stage 2 FIG1_LOW_FLANKERS/rest NOT_CONVERGED t 2.0 (run on disk), check NOT_CONVERGED (on disk)
+[3/29] p1-wminus-0.2 stage 2 FIG1_LOW_FLANKERS/start2 NOT_CONVERGED t 2.0 (run on disk), check NOT_CONVERGED (on disk)
+[4/29] p1-wminus-0.2 stage 2 FIG1_LOW_FLANKERS/start3 NOT_CONVERGED t 2.0 (run on disk), check NOT_CONVERGED (on disk)
+[5/29] p1-wminus-0.2 stage 2 FIG1_LOW_ALONE/rest NOT_CONVERGED t 2.0 (run on disk), check NOT_CONVERGED (on disk)
+[6/29] p1-wminus-0.2 stage 2 FIG1_LOW_ALONE/start1 NOT_CONVERGED t 2.0 (run on disk), check NOT_CONVERGED (on disk)
+[7/29] p1-wminus-0.2 stage 2 FIG1_LOW_ALONE/start2 NOT_CONVERGED t 2.0 (run on disk), check NOT_CONVERGED (on disk)
+[8/29] p1-wminus-0.2 stage 2 FIG1_LOW_ALONE/start3 NOT_CONVERGED t 2.0 (run on disk), check NOT_CONVERGED (on disk)
+[9/29] p1-wminus-0.2 stage 2 FIG1_HIGH_FLANKERS/rest NOT_CONVERGED t 2.0 (run on disk), check NOT_CONVERGED (on disk)
+[10/29] p1-wminus-0.2 stage 2 FIG1_HIGH_FLANKERS/start1 NOT_CONVERGED t 2.0 (run on disk), check NOT_CONVERGED (on disk)
+[11/29] p1-wminus-0.2 stage 2 FIG1_HIGH_FLANKERS/start2 NOT_CONVERGED t 2.0 (run on disk), check NOT_CONVERGED (on disk)
+[12/29] p1-wminus-0.2 stage 2 FIG1_HIGH_FLANKERS/start3 NOT_CONVERGED t 2.0 (run on disk), check NOT_CONVERGED (on disk)
+[13/29] p1-wminus-0.2 stage 2 FIG1_HIGH_ALONE/rest NOT_CONVERGED t 2.0 (run on disk), check NOT_CONVERGED (on disk)
+[14/29] p1-wminus-0.2 stage 2 FIG1_HIGH_ALONE/start1 NOT_CONVERGED t 2.0 (run on disk), check NOT_CONVERGED (on disk)
+[15/29] p1-wminus-0.2 stage 2 FIG1_HIGH_ALONE/start2 NOT_CONVERGED t 2.0 (run on disk), check NOT_CONVERGED (on disk)
+[16/29] p1-wminus-0.2 stage 2 FIG1_HIGH_ALONE/start3 NOT_CONVERGED t 2.0 (run on disk), check NOT_CONVERGED (on disk)
+[17/29] p1-wminus-0.2 stage 2 FIG3A/rest NOT_CONVERGED t 2.0 (run on disk), check NOT_CONVERGED (on disk)
+[18/29] p1-wminus-0.2 stage 2 FIG3A/start1 NOT_CONVERGED t 2.0 (run on disk), check NOT_CONVERGED (on disk)
+[19/29] p1-wminus-0.2 stage 2 FIG3A/start2 NOT_CONVERGED t 2.0 (run on disk), check NOT_CONVERGED (on disk)
+[20/29] p1-wminus-0.2 stage 2 FIG3A/start3 NOT_CONVERGED t 2.0 (run on disk), check NOT_CONVERGED (on disk)
+[21/29] p1-wminus-0.2 stage 2 FIG3B/rest NOT_CONVERGED t 2.0 (run on disk), check NOT_CONVERGED (on disk)
+[22/29] p1-wminus-0.2 stage 2 FIG3B/start1 NOT_CONVERGED t 2.0 (run on disk), check NOT_CONVERGED (on disk)
+[23/29] p1-wminus-0.2 stage 2 FIG3B/start2 NOT_CONVERGED t 2.0 (run on disk), check NOT_CONVERGED (on disk)
+[24/29] p1-wminus-0.2 stage 2 FIG3B/start3 NOT_CONVERGED t 2.0 (run on disk), check NOT_CONVERGED (on disk)
+[25/29] p1-wminus-0.2 stage 2 FIG3C/rest NOT_CONVERGED t 2.0 (run on disk), check NOT_CONVERGED (on disk)
+[26/29] p1-wminus-0.2 stage 2 FIG3C/start1 NOT_CONVERGED t 2.0 (run on disk), check NOT_CONVERGED (on disk)
+[27/29] p1-wminus-0.2 stage 2 FIG3C/start2 NOT_CONVERGED t 2.0 (run on disk), check NOT_CONVERGED (on disk)
+[28/29] p1-wminus-0.2 stage 2 FIG3C/start3 NOT_CONVERGED t 2.0 (run on disk), check NOT_CONVERGED (on disk)
+[29/29] p1-wminus-0.2 stage 2 BLANK/rest NOT_CONVERGED t 2.0 (run on disk), check NOT_CONVERGED (on disk)
+p1-wminus-0.2 2-unit check FIG4/rest: UNDECIDED (on disk)
+p1-wminus-0.2 2-unit check FIG5/rest: UNDECIDED (on disk)
+[1/29] p1-wminus-0.2 stage 2 FIG1_LOW_FLANKERS/rest NOT_CONVERGED t 2.0, check NOT_CONVERGED
+[2/29] p1-wminus-0.2 stage 2 FIG1_LOW_FLANKERS/start1 NOT_CONVERGED t 2.0, check NOT_CONVERGED
+[3/29] p1-wminus-0.2 stage 2 FIG1_LOW_FLANKERS/start2 NOT_CONVERGED t 2.0, check NOT_CONVERGED
+[4/29] p1-wminus-0.2 stage 2 FIG1_LOW_FLANKERS/start3 NOT_CONVERGED t 2.0, check NOT_CONVERGED
+[5/29] p1-wminus-0.2 stage 2 FIG1_LOW_ALONE/rest NOT_CONVERGED t 2.0, check NOT_CONVERGED
+[6/29] p1-wminus-0.2 stage 2 FIG1_LOW_ALONE/start1 NOT_CONVERGED t 2.0, check NOT_CONVERGED
+[7/29] p1-wminus-0.2 stage 2 FIG1_LOW_ALONE/start2 NOT_CONVERGED t 2.0, check NOT_CONVERGED
+[8/29] p1-wminus-0.2 stage 2 FIG1_LOW_ALONE/start3 NOT_CONVERGED t 2.0, check NOT_CONVERGED
+[9/29] p1-wminus-0.2 stage 2 FIG1_HIGH_FLANKERS/rest NOT_CONVERGED t 2.0, check NOT_CONVERGED
+[10/29] p1-wminus-0.2 stage 2 FIG1_HIGH_FLANKERS/start1 NOT_CONVERGED t 2.0, check NOT_CONVERGED
+[11/29] p1-wminus-0.2 stage 2 FIG1_HIGH_FLANKERS/start2 NOT_CONVERGED t 2.0, check NOT_CONVERGED
+[12/29] p1-wminus-0.2 stage 2 FIG1_HIGH_FLANKERS/start3 NOT_CONVERGED t 2.0, check NOT_CONVERGED
+[13/29] p1-wminus-0.2 stage 2 FIG1_HIGH_ALONE/rest NOT_CONVERGED t 2.0, check NOT_CONVERGED
+[14/29] p1-wminus-0.2 stage 2 FIG1_HIGH_ALONE/start1 NOT_CONVERGED t 2.0, check NOT_CONVERGED
+[15/29] p1-wminus-0.2 stage 2 FIG1_HIGH_ALONE/start2 NOT_CONVERGED t 2.0, check NOT_CONVERGED
+[16/29] p1-wminus-0.2 stage 2 FIG1_HIGH_ALONE/start3 NOT_CONVERGED t 2.0, check NOT_CONVERGED
+[17/29] p1-wminus-0.2 stage 2 FIG3A/rest NOT_CONVERGED t 2.0, check NOT_CONVERGED
+[18/29] p1-wminus-0.2 stage 2 FIG3A/start1 NOT_CONVERGED t 2.0, check NOT_CONVERGED
+[19/29] p1-wminus-0.2 stage 2 FIG3A/start2 NOT_CONVERGED t 2.0, check NOT_CONVERGED
+[20/29] p1-wminus-0.2 stage 2 FIG3A/start3 NOT_CONVERGED t 2.0, check NOT_CONVERGED
+[21/29] p1-wminus-0.2 stage 2 FIG3B/rest NOT_CONVERGED t 2.0, check NOT_CONVERGED
+[22/29] p1-wminus-0.2 stage 2 FIG3B/start1 NOT_CONVERGED t 2.0, check NOT_CONVERGED
+[23/29] p1-wminus-0.2 stage 2 FIG3B/start2 NOT_CONVERGED t 2.0, check NOT_CONVERGED
+[24/29] p1-wminus-0.2 stage 2 FIG3B/start3 NOT_CONVERGED t 2.0, check NOT_CONVERGED
+[25/29] p1-wminus-0.2 stage 2 FIG3C/rest NOT_CONVERGED t 2.0, check NOT_CONVERGED
+[26/29] p1-wminus-0.2 stage 2 FIG3C/start1 NOT_CONVERGED t 2.0, check NOT_CONVERGED
+[27/29] p1-wminus-0.2 stage 2 FIG3C/start2 NOT_CONVERGED t 2.0, check NOT_CONVERGED
+[28/29] p1-wminus-0.2 stage 2 FIG3C/start3 NOT_CONVERGED t 2.0, check NOT_CONVERGED
+[29/29] p1-wminus-0.2 stage 2 BLANK/rest NOT_CONVERGED t 2.0, check NOT_CONVERGED
+p1-wminus-0.2 2-unit check FIG4/rest: UNDECIDED
+p1-wminus-0.2 2-unit check FIG5/rest: UNDECIDED
+[INFO] Tests run: 30, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.409 s -- in com.hellblazer.lamina.cortical.laminart.Rdr098Phase2Test
+[INFO] Running com.hellblazer.lamina.cortical.laminart.LaminartEquationsTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.500 s -- in com.hellblazer.lamina.cortical.laminart.LaminartEquationsTest
+[INFO] Running com.hellblazer.lamina.cortical.laminart.Rdr096PassRuleTest
+[INFO] Tests run: 55, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.021 s -- in com.hellblazer.lamina.cortical.laminart.Rdr096PassRuleTest
+[INFO] Running com.hellblazer.lamina.cortical.laminart.LaminartAuditEquationsTest
+Dec 10, 2026 2:25:51 PM com.hellblazer.lamina.cortical.laminart.LaminartAuditEquationsTest negativeZNeedsVerticalInterneuronsAtTheLineEnds
+INFO: 
+V21=0 Fig4 V1: min horizontal z rows 5-6 8.601e-193
+  cells 1-8 row 5: vert C / vert z / vert s / hor z / hor s
+     1  0.0000 -0.0085 0.0000  +0.0628 0.1275
+     2  0.0000 -0.0111 0.0001  +0.0854 0.1828
+     3  0.0000 -0.0090 0.0006  +0.1091 0.2416
+     4  0.0000 +0.0062 0.0023  +0.1374 0.3045
+     5  0.0062 +0.0514 0.0056  +0.1682 0.3720
+     6  0.0444 +0.1437 0.0088  +0.3638 0.4510
+     7  0.0000 +0.0573 0.0087  +0.3599 0.5082
+     8  0.0000 +0.0260 0.0056  +0.3408 0.5341
+  cells 41-48 row 5: vert C / vert z / vert s / hor z / hor s
+    41  0.0000 -0.0344 0.0000  +0.3367 0.5335
+    42  0.0000 -0.0323 0.0000  +0.3462 0.4989
+    43  0.0488 +0.0875 0.0000  +0.3458 0.4377
+    44  0.0094 +0.0030 0.0000  +0.1420 0.3610
+    45  0.0000 -0.0197 0.0000  +0.1231 0.2960
+    46  0.0000 -0.0155 0.0000  +0.1018 0.2305
+    47  0.0000 -0.0116 0.0000  +0.0803 0.1712
+    48  0.0000 -0.0080 0.0000  +0.0583 0.1170
+V21=0 Fig4 V2: min horizontal z rows 5-6 9.107e-02
+  cells 1-8 row 5: vert C / vert z / vert s / hor z / hor s
+     1  NaN -0.0205 0.0000  +0.4029 0.4984
+     2  NaN -0.0218 0.0001  +0.3747 0.5574
+     3  NaN -0.0174 0.0006  +0.3059 0.5981
+     4  NaN +0.0006 0.0023  +0.2784 0.6345
+     5  NaN +0.0339 0.0056  +0.2947 0.6771
+     6  NaN +0.0626 0.0087  +0.4052 0.7173
+     7  NaN +0.0614 0.0087  +0.3807 0.7435
+     8  NaN +0.0306 0.0055  +0.3698 0.7579
+  cells 41-48 row 5: vert C / vert z / vert s / hor z / hor s
+    41  NaN -0.0255 0.0000  +0.3578 0.6206
+    42  NaN -0.0243 0.0000  +0.3759 0.5897
+    43  NaN -0.0225 0.0000  +0.3922 0.5460
+    44  NaN -0.0203 0.0000  +0.2322 0.4884
+    45  NaN -0.0182 0.0000  +0.2149 0.4355
+    46  NaN -0.0164 0.0000  +0.2002 0.3931
+    47  NaN -0.0148 0.0000  +0.3167 0.3520
+    48  NaN -0.0126 0.0000  +0.1641 0.2993
+printed Fig4 V1: min horizontal z rows 5-6 4.251e-02
+  cells 1-8 row 5: vert C / vert z / vert s / hor z / hor s
+     1  0.0000 -0.0191 0.0000  +0.3693 0.2903
+     2  0.0000 -0.0181 0.0001  +0.3284 0.2998
+     3  0.0000 -0.0089 0.0006  +0.2993 0.2967
+     4  0.0000 +0.0215 0.0023  +0.1209 0.2676
+     5  0.0000 +0.0723 0.0057  +0.1210 0.2365
+     6  0.0369 +0.1746 0.0088  +0.1240 0.2154
+     7  0.0000 +0.1141 0.0089  +0.1194 0.2006
+     8  0.0000 +0.0761 0.0057  +0.1029 0.1810
+  cells 41-48 row 5: vert C / vert z / vert s / hor z / hor s
+    41  0.0000 -0.0061 0.0000  +0.0811 0.0889
+    42  0.0000 -0.0068 0.0000  +0.0743 0.0999
+    43  0.0342 +0.0804 0.0000  +0.0574 0.1149
+    44  0.0000 -0.0095 0.0000  +0.0679 0.1398
+    45  0.0000 -0.0115 0.0000  +0.2786 0.1706
+    46  0.0000 -0.0122 0.0000  +0.3293 0.1813
+    47  0.0000 -0.0111 0.0000  +0.0774 0.1637
+    48  0.0000 -0.0097 0.0000  +0.0690 0.1427
+printed Fig4 V2: min horizontal z rows 5-6 5.426e-02
+  cells 1-8 row 5: vert C / vert z / vert s / hor z / hor s
+     1  NaN -0.0220 0.0000  +0.4848 0.5357
+     2  NaN -0.0228 0.0001  +0.4603 0.5827
+     3  NaN -0.0170 0.0006  +0.4393 0.5894
+     4  NaN +0.0032 0.0023  +0.2610 0.5699
+     5  NaN +0.0391 0.0056  +0.2623 0.5519
+     6  NaN +0.0702 0.0087  +0.2636 0.5345
+     7  NaN +0.0712 0.0087  +0.2565 0.5092
+     8  NaN +0.0418 0.0056  +0.2432 0.4855
+  cells 41-48 row 5: vert C / vert z / vert s / hor z / hor s
+    41  NaN -0.0086 0.0000  +0.1211 0.2032
+    42  NaN -0.0095 0.0000  +0.1308 0.2236
+    43  NaN -0.0104 0.0000  +0.1410 0.2458
+    44  NaN -0.0116 0.0000  +0.1541 0.2757
+    45  NaN -0.0129 0.0000  +0.3881 0.3056
+    46  NaN -0.0131 0.0000  +0.4370 0.3100
+    47  NaN -0.0118 0.0000  +0.1561 0.2803
+    48  NaN -0.0104 0.0000  +0.1407 0.2451
+
+Dec 10, 2026 2:25:51 PM com.hellblazer.lamina.cortical.laminart.LaminartAuditEquationsTest layerFourBalanceInCommittedStates
+INFO: 
+V21=0 Fig4 V1 line 6-43            n= 76  C 0.0850  eta+x 0.3843  f(W+m) 0.1340  y +0.2067  m 0.0915  f(W-m) 1.9999  6->4 driving 0.95  f(W-m)>=0.9mu 1.00  Hcentre/hF 0.132
+V21=0 Fig4 V1 tail 44-51           n= 16  C 0.0000  eta+x 0.0000  f(W+m) 0.0010  y -0.0010  m 0.0000  f(W-m) 1.1189  6->4 driving 0.13  f(W-m)>=0.9mu 0.50  Hcentre/hF 0.000
+V21=0 Fig4 V2 line 6-43            n= 76  C 0.4596  eta+x 0.5553  f(W+m) 0.8108  y +0.0641  m 0.1322  f(W-m) 2.0000  6->4 driving 0.05  f(W-m)>=0.9mu 1.00  Hcentre/hF 0.098
+V21=0 Fig4 V2 past end 44-51       n= 16  C 0.0000  eta+x 0.3381  f(W+m) 0.1930  y +0.0778  m 0.0805  f(W-m) 1.9989  6->4 driving 0.44  f(W-m)>=0.9mu 1.00  Hcentre/hF 0.081
+V21=0 Fig4 V2 before line 1-5      n= 10  C 0.0000  eta+x 0.4434  f(W+m) 0.2788  y +0.1032  m 0.1056  f(W-m) 1.9999  6->4 driving 0.60  f(W-m)>=0.9mu 1.00  Hcentre/hF 0.130
+printed Fig4 V1 line 6-43          n= 76  C 0.0840  eta+x 0.3934  f(W+m) 0.2825  y +0.0974  m 0.0937  f(W-m) 1.9999  6->4 driving 0.49  f(W-m)>=0.9mu 1.00  Hcentre/hF 0.062
+printed Fig4 V1 past end 44-51     n= 16  C 0.0000  eta+x 0.4517  f(W+m) 0.1742  y +0.1284  m 0.1075  f(W-m) 1.9998  6->4 driving 0.56  f(W-m)>=0.9mu 1.00  Hcentre/hF 0.137
+printed Fig4 V2 line 6-43          n= 76  C 0.0976  eta+x 0.3847  f(W+m) 0.2452  y +0.0816  m 0.0916  f(W-m) 1.9999  6->4 driving 0.49  f(W-m)>=0.9mu 1.00  Hcentre/hF 0.056
+printed Fig4 V2 past end 44-51     n= 16  C 0.2982  eta+x 0.4757  f(W+m) 0.2098  y +0.1911  m 0.1133  f(W-m) 1.9998  6->4 driving 0.63  f(W-m)>=0.9mu 1.00  Hcentre/hF 0.116
+printed Fig4 V2 before line 1-5    n= 10  C 0.3456  eta+x 0.6174  f(W+m) 0.2557  y +0.2629  m 0.1470  f(W-m) 1.9999  6->4 driving 0.80  f(W-m)>=0.9mu 1.00  Hcentre/hF 0.163
+
+Dec 10, 2026 2:25:51 PM com.hellblazer.lamina.cortical.laminart.LaminartAuditEquationsTest oneSidedHorizontalInputIsNeverCancelledAtThePrintedPsiAndTPlus
+INFO: 
+V1: T+_22 0.8443 psi T+ 0.4222  E_crit (z* = Gamma) 0.6972  one H lobe 3.4191  F(z) on the lobe needed 0.2039  z*(E=0.1) 0.0497
+V2: T+_22 0.5277 psi T+ 0.2638  E_crit (z* = Gamma) 0.4313  one H lobe 3.2312  F(z) on the lobe needed 0.1335  z*(E=0.1) 0.0645
+
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.039 s -- in com.hellblazer.lamina.cortical.laminart.LaminartAuditEquationsTest
+[INFO] Running com.hellblazer.lamina.cortical.laminart.LaminartCircuitOptionsTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.050 s -- in com.hellblazer.lamina.cortical.laminart.LaminartCircuitOptionsTest
+[INFO] Running com.hellblazer.lamina.cortical.laminart.Rdr097MeasuresTest
+[INFO] Tests run: 27, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.013 s -- in com.hellblazer.lamina.cortical.laminart.Rdr097MeasuresTest
+[INFO] Running com.hellblazer.lamina.cortical.laminart.ShuntAdditiveFormTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in com.hellblazer.lamina.cortical.laminart.ShuntAdditiveFormTest
+[INFO] Running com.hellblazer.lamina.cortical.laminart.LaminartRdr097SwitchesTest
+[INFO] Tests run: 37, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.241 s -- in com.hellblazer.lamina.cortical.laminart.LaminartRdr097SwitchesTest
+[INFO] Running com.hellblazer.lamina.cortical.laminart.Rdr096PassRulePaperTest
+paper G5a margin +0.14419, G5b margin +0.15417
+paper G4a margin +0.11469
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in com.hellblazer.lamina.cortical.laminart.Rdr096PassRulePaperTest
+[INFO] Running com.hellblazer.lamina.cortical.laminart.Rdr097Phase2ReportTest
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.087 s -- in com.hellblazer.lamina.cortical.laminart.Rdr097Phase2ReportTest
+[INFO] Running com.hellblazer.lamina.cortical.laminart.Rdr097RecordTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.013 s -- in com.hellblazer.lamina.cortical.laminart.Rdr097RecordTest
+[INFO] Running com.hellblazer.lamina.cortical.laminart.Rdr097Phase0ReportTest
+[INFO] Tests run: 44, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.318 s -- in com.hellblazer.lamina.cortical.laminart.Rdr097Phase0ReportTest
+[INFO] Running com.hellblazer.lamina.cortical.laminart.LaminartC2bRedrawTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.892 s -- in com.hellblazer.lamina.cortical.laminart.LaminartC2bRedrawTest
+[INFO] Running com.hellblazer.lamina.cortical.laminart.LaminartRdr097InertnessTest
+RDR-097 inertness: 4 runs converged; outcome, t and the 9-digit run record equal; 44064 state values compared, 44064 bit-identical, largest relative difference of the rest 0.00e+00
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 55.34 s -- in com.hellblazer.lamina.cortical.laminart.LaminartRdr097InertnessTest
+[INFO] Running com.hellblazer.lamina.cortical.laminart.Rdr096Step0ScorerTest
+[INFO] Tests run: 36, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.430 s -- in com.hellblazer.lamina.cortical.laminart.Rdr096Step0ScorerTest
+[INFO] Running com.hellblazer.lamina.cortical.laminart.LaminartReadoutRescoreTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.043 s -- in com.hellblazer.lamina.cortical.laminart.LaminartReadoutRescoreTest
+[INFO] Running com.hellblazer.lamina.cortical.laminart.Rdr097Phase0VerdictsTest
+[INFO] Tests run: 30, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in com.hellblazer.lamina.cortical.laminart.Rdr097Phase0VerdictsTest
+[INFO] Running com.hellblazer.lamina.cortical.laminart.LaminartParamsTest
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.637 s -- in com.hellblazer.lamina.cortical.laminart.LaminartParamsTest
+[INFO] Running com.hellblazer.lamina.cortical.laminart.Rdr097StartsTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.102 s -- in com.hellblazer.lamina.cortical.laminart.Rdr097StartsTest
+[INFO] Running com.hellblazer.lamina.cortical.laminart.LaminartV1ExpressionTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.378 s -- in com.hellblazer.lamina.cortical.laminart.LaminartV1ExpressionTest
+[INFO] Running com.hellblazer.lamina.cortical.laminart.LaminartRunRecordTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.867 s -- in com.hellblazer.lamina.cortical.laminart.LaminartRunRecordTest
+[INFO] Running com.hellblazer.lamina.cortical.laminart.LaminartMeasureGuardTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.102 s -- in com.hellblazer.lamina.cortical.laminart.LaminartMeasureGuardTest
+[INFO] Running com.hellblazer.lamina.cortical.laminart.LaminartRdr098InertnessTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.188 s -- in com.hellblazer.lamina.cortical.laminart.LaminartRdr098InertnessTest
+[INFO] Running com.hellblazer.lamina.cortical.laminart.Rdr097TailDecodeTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.079 s -- in com.hellblazer.lamina.cortical.laminart.Rdr097TailDecodeTest
+[INFO] Running com.hellblazer.lamina.cortical.laminart.LaminartKernelDrawTest
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.049 s -- in com.hellblazer.lamina.cortical.laminart.LaminartKernelDrawTest
+[INFO] Running com.hellblazer.lamina.cortical.laminart.LaminartAuditKernelsTest
+Dec 10, 2026 2:27:07 PM com.hellblazer.lamina.cortical.laminart.LaminartAuditKernelsTest theDigitizedWFilesDifferFromTheirMirrorsByUpToOneBin
+INFO: w-plus-r1-k1: up-down 1.000000 bins, left-right 1.000000 bins, point 1.000000 bins, CW vs CCW quarter turn 1.000000 bins
+Dec 10, 2026 2:27:07 PM com.hellblazer.lamina.cortical.laminart.LaminartAuditKernelsTest theDigitizedWFilesDifferFromTheirMirrorsByUpToOneBin
+INFO: w-plus-r2-k1: up-down 1.000000 bins, left-right 1.000000 bins, point 1.000000 bins, CW vs CCW quarter turn 1.000000 bins
+Dec 10, 2026 2:27:07 PM com.hellblazer.lamina.cortical.laminart.LaminartAuditKernelsTest theDigitizedWFilesDifferFromTheirMirrorsByUpToOneBin
+INFO: w-minus-r1-k1: up-down 1.000000 bins, left-right 1.000000 bins, point 1.000000 bins, CW vs CCW quarter turn 1.000000 bins
+Dec 10, 2026 2:27:07 PM com.hellblazer.lamina.cortical.laminart.LaminartAuditKernelsTest theDigitizedWFilesDifferFromTheirMirrorsByUpToOneBin
+INFO: w-minus-r2-k1: up-down 1.000000 bins, left-right 1.000000 bins, point 1.000000 bins, CW vs CCW quarter turn 1.000000 bins
+Dec 10, 2026 2:27:07 PM com.hellblazer.lamina.cortical.laminart.LaminartAuditKernelsTest aRowSymmetricInputStaysRowSymmetricToRoundingWhenWIsSymmetric
+INFO: step 1 (t 0.1): row gap symmetrised W 1.388e-17, printed W 1.388e-17; V2 max |z| 0.0001
+Dec 10, 2026 2:27:07 PM com.hellblazer.lamina.cortical.laminart.LaminartAuditKernelsTest aRowSymmetricInputStaysRowSymmetricToRoundingWhenWIsSymmetric
+INFO: step 10 (t 1.0): row gap symmetrised W 5.551e-17, printed W 4.718e-15; V2 max |z| 0.0013
+Dec 10, 2026 2:27:07 PM com.hellblazer.lamina.cortical.laminart.LaminartAuditKernelsTest aRowSymmetricInputStaysRowSymmetricToRoundingWhenWIsSymmetric
+INFO: step 100 (t 10.0): row gap symmetrised W 1.110e-16, printed W 3.292e-06; V2 max |z| 0.0122
+Dec 10, 2026 2:27:08 PM com.hellblazer.lamina.cortical.laminart.LaminartAuditKernelsTest aRowSymmetricInputStaysRowSymmetricToRoundingWhenWIsSymmetric
+INFO: step 500 (t 50.0): row gap symmetrised W 1.110e-16, printed W 1.714e-04; V2 max |z| 0.0470
+Dec 10, 2026 2:27:12 PM com.hellblazer.lamina.cortical.laminart.LaminartAuditKernelsTest aRowSymmetricInputStaysRowSymmetricToRoundingWhenWIsSymmetric
+INFO: step 2000 (t 200.0): row gap symmetrised W 7.633e-16, printed W 6.839e-04; V2 max |z| 0.4008
+Dec 10, 2026 2:27:12 PM com.hellblazer.lamina.cortical.laminart.LaminartAuditKernelsTest wAsBuiltIsNotRowSymmetricAndTheSymmetrisedWIsExactly
+INFO: v1 W r1 k1: row-reflection gap W+ 0.00937500, W- 0.0625000
+Dec 10, 2026 2:27:12 PM com.hellblazer.lamina.cortical.laminart.LaminartAuditKernelsTest wAsBuiltIsNotRowSymmetricAndTheSymmetrisedWIsExactly
+INFO: v1 W r1 k2: row-reflection gap W+ 0.00937500, W- 0.0625000
+Dec 10, 2026 2:27:12 PM com.hellblazer.lamina.cortical.laminart.LaminartAuditKernelsTest wAsBuiltIsNotRowSymmetricAndTheSymmetrisedWIsExactly
+INFO: v1 W r2 k1: row-reflection gap W+ 0.00937500, W- 0.0625000
+Dec 10, 2026 2:27:12 PM com.hellblazer.lamina.cortical.laminart.LaminartAuditKernelsTest wAsBuiltIsNotRowSymmetricAndTheSymmetrisedWIsExactly
+INFO: v1 W r2 k2: row-reflection gap W+ 0.00937500, W- 0.0625000
+Dec 10, 2026 2:27:12 PM com.hellblazer.lamina.cortical.laminart.LaminartAuditKernelsTest wAsBuiltIsNotRowSymmetricAndTheSymmetrisedWIsExactly
+INFO: v2 W r1 k1: row-reflection gap W+ 0.00937500, W- 0.0625000
+Dec 10, 2026 2:27:12 PM com.hellblazer.lamina.cortical.laminart.LaminartAuditKernelsTest wAsBuiltIsNotRowSymmetricAndTheSymmetrisedWIsExactly
+INFO: v2 W r1 k2: row-reflection gap W+ 0.00937500, W- 0.0625000
+Dec 10, 2026 2:27:12 PM com.hellblazer.lamina.cortical.laminart.LaminartAuditKernelsTest wAsBuiltIsNotRowSymmetricAndTheSymmetrisedWIsExactly
+INFO: v2 W r2 k1: row-reflection gap W+ 0.00937500, W- 0.0625000
+Dec 10, 2026 2:27:12 PM com.hellblazer.lamina.cortical.laminart.LaminartAuditKernelsTest wAsBuiltIsNotRowSymmetricAndTheSymmetrisedWIsExactly
+INFO: v2 W r2 k2: row-reflection gap W+ 0.00937500, W- 0.0625000
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.220 s -- in com.hellblazer.lamina.cortical.laminart.LaminartAuditKernelsTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 851, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  02:50 min
+[INFO] Finished at: 2026-12-10T14:27:12-08:00
+[INFO] ------------------------------------------------------------------------
+lab-remote: identity work done constantine:73936:1796941451 failed (try 1 of 2): nx did nothing (ppid 1): no identity is bound to this process: nothing registered; register had failed too, so there may be no row

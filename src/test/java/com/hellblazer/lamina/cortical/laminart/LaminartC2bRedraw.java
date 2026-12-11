@@ -154,12 +154,14 @@ final class LaminartC2bRedraw {
         return new Stim(new Scene.Raster(g.rows(), g.cols(), im), path, dist);
     }
 
-    /** Luminance-weighted mean over the element's pixels of the larger [z]+ of the two planes. */
+    /** Luminance-weighted mean over the element's pixels of the largest [z]+ over the planes (two, or K with lamina-jho's planes). */
     static double response(Snap s, boolean area2, Patch p) {
         double sum = 0, w = 0;
         for (int i = 0; i < p.px().length; i++) {
             int r = p.px()[i] / s.cols(), c = p.px()[i] % s.cols();
-            sum += p.lum()[i] * Math.max(0, Math.max(s.z(area2, 0, r, c), s.z(area2, 1, r, c)));
+            double best = Double.NEGATIVE_INFINITY;
+            for (int k = 0; k < s.planes(); k++) best = Math.max(best, s.z(area2, k, r, c));
+            sum += p.lum()[i] * Math.max(0, best);
             w += p.lum()[i];
         }
         return sum / w;
@@ -266,28 +268,46 @@ final class LaminartC2bRedraw {
 
     // ------------------------------------------------------------------ the measure
 
-    /** [0..2] gain V2 at beta 0, 30, 60 (collinear minus staggered path-element mean); [3..5] the old Delta (path minus distractors, collinear arm); [6..8] V1 gain. */
+    /**
+     * [0..2] gain V2 at beta 0, 30, 60 (collinear minus staggered path-element mean); [3..5] the old Delta (path minus distractors, collinear arm); [6..8] V1 gain.
+     * When a job carries the path elements' V2 response by plane (lamina-jho, entries 4 on), columns 9 on are those, per (beta, arm: collinear then staggered, plane).
+     */
     static List<double[]> assemble(List<double[]> jobs, int count) {
         var out = new ArrayList<double[]>();
         for (int i = 0; i < count; i++) {
-            double[] r = new double[9];
+            int planes = jobs.get(i * BETAS.length * 2).length - 4;
+            double[] r = new double[9 + BETAS.length * 2 * planes];
             for (int j = 0; j < BETAS.length; j++) {
                 double[] coll = jobs.get((i * BETAS.length + j) * 2), stag = jobs.get((i * BETAS.length + j) * 2 + 1);
                 r[j] = coll[0] - stag[0];
                 r[3 + j] = coll[0] - coll[2];
                 r[6 + j] = coll[1] - stag[1];
+                for (int k = 0; k < planes; k++) {
+                    r[9 + (j * 2) * planes + k] = coll[4 + k];
+                    r[9 + (j * 2 + 1) * planes + k] = stag[4 + k];
+                }
             }
             out.add(r);
         }
         return out;
     }
 
-    /** {path V2, path V1, distractor V2, distractor V1} of one (stimulus, beta, arm). */
+    /** {path V2, path V1, distractor V2, distractor V1, then the path elements' V2 response in each plane} of one (stimulus, beta, arm). */
     static double[] one(Geo g, Setting st, long seed, int stim, int j, boolean staggered) {
         var rc = recipe(g, rng(seed, stim));
         var sc = render(g, rc, BETAS[j], staggered);
         var s = LaminartCapabilityKit.settle(st, sc.raster(), 0, 0, 0).kit().snap();
-        return new double[] {mean(s, true, sc.path()), mean(s, false, sc.path()), mean(s, true, sc.distractors()), mean(s, false, sc.distractors())};
+        double[] out = new double[4 + s.planes()];
+        out[0] = mean(s, true, sc.path());
+        out[1] = mean(s, false, sc.path());
+        out[2] = mean(s, true, sc.distractors());
+        out[3] = mean(s, false, sc.distractors());
+        for (int k = 0; k < s.planes(); k++) {
+            double t = 0;
+            for (var p : sc.path()) t += plane(s, true, k, p);
+            out[4 + k] = t / sc.path().length;
+        }
+        return out;
     }
 
     static void grow(Geo g, List<double[]> res, int n, Setting st, long seed, int threads) {
@@ -344,6 +364,22 @@ final class LaminartC2bRedraw {
                  d[0].lo() > 0 && d[1].lo() > 0 && d[2].lo() > 0 ? "met" : "not met");
         var g1 = intervals(res, 6);
         rep.line("  diagnostic, V1 contour gain: gain(0) %s; gain(0)-gain(30) %s; gain(30)-gain(60) %s", g1[0], g1[1], g1[2]);
+        int planes = (res.get(0).length - 9) / (2 * BETAS.length);
+        if (planes > 0) {
+            rep.line("  diagnostic, the path elements' V2 response by plane (mean over %d stimuli): collinear / staggered / difference", res.size());
+            for (int j = 0; j < BETAS.length; j++) {
+                var sb = new StringBuilder(String.format(Locale.ROOT, "    beta %2.0f", BETAS[j]));
+                for (int k = 0; k < planes; k++) {
+                    double coll = 0, stag = 0;
+                    for (var r : res) {
+                        coll += r[9 + (j * 2) * planes + k];
+                        stag += r[9 + (j * 2 + 1) * planes + k];
+                    }
+                    sb.append(String.format(Locale.ROOT, "  p%d %.4f/%.4f/%+.4f", k, coll / res.size(), stag / res.size(), (coll - stag) / res.size()));
+                }
+                rep.line("%s", sb);
+            }
+        }
         return rep;
     }
 
@@ -361,14 +397,24 @@ final class LaminartC2bRedraw {
     static String isolated(Geo g, Setting st, int threads) {
         final double cy = g.rows() / 2, cx = g.cols() / 2;
         var sb = new StringBuilder(String.format(Locale.ROOT, "C2b redraw diagnostic, %s: isolated element (strength 0.2, centre (%.0f, %.0f)), luminance-weighted mean z over its pixels%n", g.name(), cy, cx));
-        sb.append("angle  pixels  V1 p0   V1 p1   V1 max  V2 p0   V2 p1   V2 max\n");
+        int planes = st.orientations();
+        var hdr = new StringBuilder("angle  pixels");
+        for (var area : new String[] {"V1", "V2"}) {
+            for (int k = 0; k < planes; k++) hdr.append(String.format(Locale.ROOT, "  %s p%-3d", area, k));
+            hdr.append(String.format(Locale.ROOT, "  %s max ", area));
+        }
+        sb.append(hdr).append('\n');
         var rows = pmap(Arrays.stream(ISO_ANGLES).boxed().toList(), deg -> {
             var p = patch(g, new El(cy, cx, deg), .2);
             double[] im = new double[g.rows() * g.cols()];
             for (int i = 0; i < p.px().length; i++) im[p.px()[i]] = p.lum()[i];
             var s = LaminartCapabilityKit.settle(st, new Scene.Raster(g.rows(), g.cols(), im), 0, 0, 0).kit().snap();
-            return String.format(Locale.ROOT, "%4.0f   %4d    %.4f  %.4f  %.4f  %.4f  %.4f  %.4f", deg, p.px().length, plane(s, false, 0, p), plane(s, false, 1, p),
-                                 response(s, false, p), plane(s, true, 0, p), plane(s, true, 1, p), response(s, true, p));
+            var row = new StringBuilder(String.format(Locale.ROOT, "%4.0f   %4d  ", deg, p.px().length));
+            for (boolean area2 : new boolean[] {false, true}) {
+                for (int k = 0; k < planes; k++) row.append(String.format(Locale.ROOT, "  %.4f", plane(s, area2, k, p)));
+                row.append(String.format(Locale.ROOT, "  %.4f", response(s, area2, p)));
+            }
+            return row.toString();
         }, threads);
         for (var r : rows) sb.append(r).append('\n');
         return sb.toString();
