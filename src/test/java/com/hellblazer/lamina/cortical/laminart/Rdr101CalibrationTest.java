@@ -191,21 +191,35 @@ class Rdr101CalibrationTest {
         assertTrue(o.meets());
         assertFalse(o.part2Dropped());
         assertTrue(o.missed().isEmpty());
-        assertEquals(2, o.dropped().size(), "both scenes of the dropped start");
+        assertEquals(1, o.dropped().size(), "the scene K = 2 missed, not the start's other scene");
         assertEquals(0.6, o.dropped().get(0).maxZ(), "recorded with K = 2's end state, not K = 12's");
         assertEquals("u0.9", o.dropped().get(0).start());
+        assertEquals("blank", o.dropped().get(0).scene());
         // the starts K = 2 meets stay: K = 12 missing u0.67 is a miss
         var k12b = new ArrayList<>(allMet(FIVE));
         k12b.set(2, blank("u0.67", 0.5));
         var o2 = part2(k12b, k2);
         assertFalse(o2.part2());
         assertEquals(List.of("u0.67"), o2.missed());
-        // a miss on the line scene alone drops the whole start
+        // a start K = 2 misses on the blank scene is still held to the line scene: K = 12 missing u0.9 there is a miss
+        var k12line = new ArrayList<>(allMet(FIVE));
+        k12line.set(5, line("u0.9", 0.05));
+        var o2b = part2(k12line, k2);
+        assertFalse(o2b.part2(), "K = 2 met u0.9 on the line scene, so K = 12 must");
+        assertEquals(List.of("u0.9"), o2b.missed());
+        // a miss on the line scene alone drops the line scene alone: K = 12's blank result of s0 still counts
         var k2line = new ArrayList<>(allMet(FIVE));
         k2line.set(7, line("s0", 0.05));
         var o3 = part2(allMet(FIVE), k2line);
         assertEquals(List.of("s0"), o3.dropped().stream().map(StartResult::start).distinct().toList());
+        assertEquals(List.of("line"), o3.dropped().stream().map(StartResult::scene).toList());
         assertTrue(o3.part2());
+        var k12blank = new ArrayList<>(allMet(FIVE));
+        k12blank.set(6, blank("s0", 0.9));
+        assertEquals(List.of("s0"), part2(k12blank, k2line).missed(), "s0's blank scene is kept, and K = 12 misses it");
+        var k12lineOnly = new ArrayList<>(allMet(FIVE));
+        k12lineOnly.set(7, line("s0", 0.5));
+        assertTrue(part2(k12lineOnly, k2line).part2(), "s0's line scene is dropped, so K = 12's line miss is not held against it");
     }
 
     @Test
@@ -363,13 +377,13 @@ class Rdr101CalibrationTest {
         var line = Rdr101Calibration.lineScene(c);
         assertEquals(12, line.rows());
         assertEquals(52, line.cols());
-        assertArrayEquals(LaminartCapability.rasterOf(new int[][] {{0, 51}}, 0.2).image(), line.image(), 0, "rows 5 and 6, strength 0.2, the whole width");
-        for (int r = 0; r < 12; r++) for (int col = 0; col < 52; col++) assertEquals(r == 5 || r == 6 ? 0.2 : 0, line.image()[r * 52 + col], 0, "(" + r + "," + col + ")");
+        assertArrayEquals(LaminartCapability.rasterOf(new int[][] {{8, 43}}, 0.2).image(), line.image(), 0, "rows 5 and 6, strength 0.2, columns 8 to 43: C2a's 8-column margin");
+        for (int r = 0; r < 12; r++) for (int col = 0; col < 52; col++) assertEquals((r == 5 || r == 6) && col >= 8 && col <= 43 ? 0.2 : 0, line.image()[r * 52 + col], 0, "(" + r + "," + col + ")");
         var blank = Rdr101Calibration.blankScene(c);
         assertEquals(12, blank.rows());
         assertEquals(36, blank.cols());
         assertTrue(Arrays.stream(blank.image()).allMatch(v -> v == 0));
-        assertEquals("line=12x52@5/0,blank=12x36,cap=2500.0,rounds=40,tMax=100.0,iso=doubled_40x96", c.text());
+        assertEquals("line=12x52@5/8,blank=12x36,cap=2500.0,rounds=40,tMax=100.0,iso=doubled_40x96", c.text());
     }
 
     @Test
@@ -786,6 +800,35 @@ class Rdr101CalibrationTest {
         Files.writeString(half, String.join("\n", lines(point).subList(0, 5)) + "\n", StandardCharsets.UTF_8);
         assertThrows(Refused.class, () -> Rdr101Calibration.read(half), "an unfinished file is not read");
         assertDoesNotThrow(() -> Rdr101Calibration.report(Rdr101Calibration.read(point), Rdr101Calibration.read(point)));
+    }
+
+    static Rdr101Calibration.Recorded recorded(String header, Estimate line, Estimate blank, Estimate amp) {
+        var eig = new java.util.LinkedHashMap<String, Estimate>();
+        eig.put("line", line);
+        eig.put("blank", blank);
+        if (amp != null) eig.put("line1e-3", amp);
+        return new Rdr101Calibration.Recorded(header, eig, allMet(FIVE));
+    }
+
+    /** A target met while the blank sanity check or the amplitude check says NO is not printed as plainly met. */
+    @Test
+    void theTargetLineSaysMetOnlyWhenTheSanityAndAmplitudeChecksAgreeToo() {
+        var ref = recorded("ref", GOOD2, est(-0.04, true), est(-0.04, true));
+        var clean = Rdr101Calibration.report(recorded("k12", GOOD12, est(-0.04, true), est(-0.1, true)), ref);
+        assertTrue(clean.contains("SANITY blank mu12 = mu2 to 10%: yes") && clean.contains("AMPLITUDE 1e-3 against 1e-4 to 10% (this file): yes"), clean);
+        assertTrue(clean.endsWith("TARGET met\n"), clean);
+        var sanity = Rdr101Calibration.report(recorded("k12", GOOD12, est(-0.1, true), est(-0.1, true)), ref);
+        assertTrue(sanity.contains("SANITY blank mu12 = mu2 to 10%: NO"), sanity);
+        assertTrue(sanity.endsWith("TARGET met (sanity NO)\n"), sanity);
+        var amp = Rdr101Calibration.report(recorded("k12", GOOD12, est(-0.04, true), est(-0.5, true)), ref);
+        assertTrue(amp.contains("(this file): NO"), amp);
+        assertTrue(amp.endsWith("TARGET met (amplitude NO)\n"), amp);
+        var both = Rdr101Calibration.report(recorded("k12", GOOD12, est(-0.1, true), est(-0.5, true)), ref);
+        assertTrue(both.endsWith("TARGET met (sanity NO, amplitude NO)\n"), both);
+        var refAmp = Rdr101Calibration.report(recorded("k12", GOOD12, est(-0.04, true), est(-0.1, true)), recorded("ref", GOOD2, est(-0.04, true), est(-0.5, true)));
+        assertTrue(refAmp.endsWith("TARGET met (amplitude NO)\n"), "the reference's amplitude check counts too: " + refAmp);
+        var missed = Rdr101Calibration.report(recorded("k12", est(-0.01, true), est(-0.1, true), est(-0.5, true)), ref);
+        assertTrue(missed.endsWith("TARGET MISSED\n"), missed);
     }
 
     @Test

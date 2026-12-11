@@ -40,7 +40,9 @@ class KitScheduleTest {
         assertTrue(KitSchedule.warm(P12));
         assertEquals(25000, KitSchedule.steps(2500, 2), "a cap of 2500 is 25000 steps at K = 2, as it always was");
         assertEquals(1500, KitSchedule.time(15000, 2) - 0, 1e-3);
-        assertEquals((double) (4321 * LaminartGateRuns.DT), KitSchedule.time(4321, 2), 0, "K = 2's time is n * DT in float, unchanged");
+        assertEquals(4321 * (double) LaminartGateRuns.DT, KitSchedule.time(4321, 2), 0, "K = 2's time is n times the double of the float DT, as the old drive had it");
+        assertEquals(2500.0000372529, KitSchedule.time(25000, 2), 1e-9, "the old drive's value at the cap: 25000 steps of 0.10000000149");
+        assertNotEquals(2500.0, KitSchedule.time(25000, 2), 0, "not the float product, which reads 2500.0");
     }
 
     @Test
@@ -100,6 +102,59 @@ class KitScheduleTest {
         assertArrayEquals(want[0], got[0], 0f, "V1");
         assertArrayEquals(want[1], got[1], 0f, "V2");
         assertEquals((float) (45 * LaminartGateRuns.DT), got[2][0], 0f);
+    }
+
+    /**
+     * The rate {@code drive} hands its stop predicate is the largest |dz| over both areas divided by the dt of that step: at K = 12's
+     * step 20 that is 0.0125, not 0.1 (a division by the run dt would read it eight times too small). Computed by hand on a second kit.
+     */
+    @Test
+    void theRateDriveReportsIsPerUnitTimeOverTheDtOfTheStep() {
+        var line = Rdr101Calibration.lineScene(Rdr101CalibrationTest.SMALL);
+        var seen = new double[1];
+        var driven = new Kit(LaminartCapability.parse(K12), line, 0, 0, 0);
+        LaminartCapabilityKit.drive(driven, 5.0, -1, (kit, rate) -> {
+            seen[0] = rate;
+            return true; // asked at step 20, in the warm-up
+        });
+        var hand = new Kit(LaminartCapability.parse(K12), line, 0, 0, 0);
+        float[] prev = new float[2 * hand.nk];
+        for (int step = 0; step < 20; step++) {
+            for (int i = 0; i < hand.nk; i++) {
+                prev[i] = hand.s1()[hand.z1 + i];
+                prev[hand.nk + i] = hand.s2()[hand.z2 + i];
+            }
+            hand.circ.step((float) KitSchedule.WARM_DT);
+        }
+        double dz = 0;
+        for (int i = 0; i < hand.nk; i++) {
+            dz = Math.max(dz, Math.max(Math.abs((double) hand.s1()[hand.z1 + i] - prev[i]), Math.abs((double) hand.s2()[hand.z2 + i] - prev[hand.nk + i])));
+        }
+        assertTrue(dz > 0, "the circuit moves at step 20");
+        assertEquals(dz / (float) KitSchedule.WARM_DT, seen[0], 0, "per unit time over the step's own dt");
+        assertNotEquals(dz / LaminartGateRuns.DT, seen[0], 1e-9 * dz, "not over the run dt");
+    }
+
+    /**
+     * The Euler margin of the s equation (eq 21, delta_s 2.5) at dt 0.1 right after the warm-up from u0.9, the start whose first step is the
+     * tightest, on the 12 x 52 line scene: the step bound dt delta_s (1 + 2 sum T- s), the sum read from the circuit's scratch, must stay under
+     * 2 (a bound above 2 is a period-2 Euler cycle, which RateCheck's 1.5 does not see as a growing step). Measured 1.62 in V1 and 1.66 in V2;
+     * the test asks for under 1.8 and prints the values.
+     */
+    @Test
+    void theSEquationsEulerBoundStaysUnderTwoRightAfterTheWarmUp() {
+        var cfg = Rdr101Calibration.Config.DEFAULT;
+        Kit k = Rdr101Calibration.startKit(LaminartCapability.parse(K12), Rdr101Calibration.lineScene(cfg), Rdr101Calibration.uniform(.9));
+        int o1 = k.circ.scratchOffsets()[6], o2 = k.circ.v2ScratchOffsets()[4]; // sum T- s of V1 and of V2
+        for (int n = 0; n <= KitSchedule.WARM_STEPS; n++) k.circ.step((float) KitSchedule.dt(n, P12)); // the 40 steps of the warm-up and the first at 0.1
+        double v1 = 0, v2 = 0;
+        for (int i = 0; i < k.nk; i++) {
+            v1 = Math.max(v1, KitSchedule.RUN_DT * LaminartCircuit.DELTA_S * (1 + 2 * k.circ.v1().scratch()[o1 + i]));
+            v2 = Math.max(v2, KitSchedule.RUN_DT * LaminartCircuit.DELTA_S * (1 + 2 * k.circ.v2().scratch()[o2 + i]));
+        }
+        System.out.printf("s equation Euler bound dt delta_s (1 + 2 T- s) after the warm-up from u0.9, 12 x 52 line: V1 %.3f V2 %.3f (limit 2)%n", v1, v2);
+        assertTrue(v1 > 0.5 && v2 > 0.5, "the bound is read from a live circuit");
+        assertTrue(v1 < 1.8 && v2 < 1.8, "V1 " + v1 + " V2 " + v2);
     }
 
     /**

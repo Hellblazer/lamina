@@ -17,8 +17,8 @@ package com.hellblazer.lamina.cortical.laminart;
  *
  * <p>Time. A cap stays in time units. The warm-up covers the first half time unit in 40 steps where 0.1 would take 5, so a K = 12
  * settle takes 35 steps more than at K = 2: a cap of 2500 is 25035 steps. The simulated time after n steps is
- * {@code 40 * 0.0125 + (n - 40) * 0.1} in double (n * 0.0125 while n is under 40), not n * dt. At K = 2 it is {@code n * DT} in
- * float, as before, so a K = 2 record is unchanged.
+ * {@code 40 * 0.0125 + (n - 40) * 0.1} in double (n * 0.0125 while n is under 40), not n * dt. At K = 2 it is {@code n * (double) DT}, the
+ * float DT widened, as before, so a K = 2 record is unchanged.
  */
 final class KitSchedule {
 
@@ -41,7 +41,7 @@ final class KitSchedule {
 
     /** The simulated time after {@code n} steps of a settle. */
     static double time(long n, int planes) {
-        if (!warm(planes)) return n * LaminartGateRuns.DT; // float, as the kit's record has always had it
+        if (!warm(planes)) return n * (double) LaminartGateRuns.DT; // the float DT widened, as the kit's record has always had it: 25000 steps read 2500.0000373
         return Math.min(n, WARM_STEPS) * WARM_DT + Math.max(n - WARM_STEPS, 0) * RUN_DT;
     }
 

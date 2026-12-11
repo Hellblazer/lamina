@@ -399,10 +399,13 @@ critic's figures. Power was simulated on normal paired differences at the R1 SDs
   V^3_{k+o} with Z carrying (o, k), ee7db3b4; MRG eqs 22-24, 078f16a9). The print is ambiguous on both; the Step 4 test asserts
   the mirror and half-turn symmetries this reading implies. R11 gives the literal reading's numbers for comparison.
 - [ ] A4. Power iteration on the kit's FP32 integrator resolves the leading growth rate to 10% at perturbations of 1e-4 when
-  the per-round decay is kept above the FP32 floor (Calibration) — **Status**: Unverified — **Method**: Spike (Phase 1 Step 7 on
-  FP32 and FP64 synthetic systems; Phase 2 compares two amplitudes)
-- [ ] A5. A K = 12 circuit on a 20 x 48 C2b canvas fits 8 threads in 16 GB, `lab-m` on chas or qwent — **Status**:
-  Unverified — **Method**: Spike (Phase 1 Step 8 measures heap per circuit; hellmini's 6-core, 10 GB `lab-mac-m` is not used)
+  the per-round decay is kept above the FP32 floor (Calibration) — **Status**: Unverified, and false for a slow mode: at 1e-4 a float step
+  of dt x 0.002 x 1e-4 is below the rounding step of a state near 0.4, and the +0.002 synthetic test reads about 30% high there (Step 7 runs it at 1e-3). A mode that slow
+  on the circuit would be misread at 1e-4; Phase 2's comparison of the line eigenvalue at 1e-3 and 1e-4 to 10% (the AMPLITUDE line of the check) is the detector, and a NO there means the
+  1e-4 value is not trusted — **Method**: Spike (Phase 1 Step 7 on FP32 and FP64 synthetic systems; Phase 2 compares two amplitudes)
+- [x] A5. A K = 12 circuit on a 20 x 48 C2b canvas fits 8 threads in 16 GB, `lab-m` on chas or qwent — **Status**: Verified (Step 8, 1be3004): one circuit
+  retains 1.17 GB on 20 x 48 (0.67 GB on 12 x 52), eight at 8 threads retain 9.3 GB, under the -Xmx12g of Phase 3; construction fits in -Xmx2g (the 6.4 GB it allocates is transient) —
+  **Method**: Spike (hellmini's 6-core, 10 GB `lab-mac-m` is not used)
 - [ ] A6. The calibration target is monotone in A_m: if it is met at some A_m it is met at every larger A_m up to 10 —
   **Status**: Unverified — **Method**: Spike (Phase 2 tests A_m = 2.5 first, then 10 only if 2.5 fails or its verification
   fails, bisects only between a failing value and a passing one, and verifies each passing value from a cold eigenvalue
@@ -454,13 +457,13 @@ silent; "engineering" is our choice, recorded.
 | W+, W- cross orientation (r != k) | printed cross kernel | printed cross kernel turned to plane k, times w_v(r, k) | Borrowed: w_v is Bhatt A.19's perpendicular-peaked orientation profile with omega_v = 0.84 (layer 4), normalized over r != k to sum 1, so the cross mass is the print's |
 | T+, T- same orientation | printed diagonal | printed diagonal interpolated over the target's angle (jho) | Print at planes 0 and 6; engineering between |
 | T+, T- cross orientation | printed off-diagonal | printed off-diagonal (interpolated over target angle) times w_m(r, k) | Borrowed: Bhatt A.19's profile with omega_m = 2.5 (layer 2/3), normalized over r != k |
-| H (eq 20, eq 21's drive) | printed, same plane only | h(d) c(r, k, m, n), r and k any planes, (m, n) the displacement along and across the target's axis in lattice cells | Print for h(d), the centre column of R&G Fig 8 by distance (value rule and interpolation as in R11), which takes the place of eq 26's distance factor and of C_L; borrowed for c: RGM eq 26's cos^90((theta_r - theta_k) - arctan(2n/m)) times exp(-11 (n/m^2)^2), with the m = 0 column taken as the limit (n = 0: cos^90(theta_r - theta_k), which is 1 for r = k; n != 0: 0). Readings: the leading sgn(m) is a flank label (MRG eqs 22-23) that R&G's single H does not use, so both flanks are positive; the two-argument arctan equals the one-argument one under the even power 90; the internal sgn(m) is dropped so the kernel is half-turn symmetric (A3). Engineering: (m, n) in lattice cells, isotropic, in place of RGM's printed (2m/C_L, 2n/C_W) = (m/5, n), which leaves a kernel about three cells wide with no 30-degree support at this geometry (R11); no bilinear rotation of H; weights below 1e-3 of the kernel's peak dropped, then each target plane's whole kernel (the same-plane and every cross-plane tap alike, so their proportion is kept) multiplied by one factor that makes the H support at a target cell from a straight collinear line of that plane's own sources equal the axis planes', per area (engineering). The line runs through the target along the plane's edge direction (the direction the weight takes as m). Its sources are the lattice cells, the target's own included, whose centres lie within half a cell of the line (inclusive up to trig rounding: at 30 degrees the cells one column off the row axis sit exactly half a cell off), inside H's reach, each in the target's own plane at unit activity, weighed by the kernel as the circuit takes it (after the drop rule, before the scale). Plane 0 is the reference and plane 6 its transpose. One radial profile sampled on the lattice gives the planes unequal line support, because the curvature factor exp(-11 (n/m^2)^2) is 0.064 for a cell half a cell off the line at m = 1. The factors are 1 on planes 0 and 6; V1 1.40 on planes 3 and 9, 2.16 on 2, 4, 8 and 10, 2.34 on 1, 5, 7 and 11; V2 1.42, 1.98 and 2.06. The same-plane mass left is V1 7.00 on planes 0 and 6, 7.43 on 1, 5, 7 and 11, 7.17 on 2, 4, 8 and 10, 7.24 on 3 and 9 (V2 6.61, 7.15, 7.07, 7.13), and the all-source mass V1 27.4, 60.9, 55.7 and 37.0 (V2 33.8, 67.4, 64.2, 46.6). The front end's lobes are rescaled to their lattice sum, Step 2. The rule replaces d991bf8's, which set each plane's total same-plane mass to plane 0's and gave the oblique planes slightly smaller factors (Step 4 has the diagnostic under all three kernels). K = 2 is untouched. Not carried: R&G's side taps (8.7% of the V2 kernel's mass and 9.3% of V1's, computed
+| H (eq 20, eq 21's drive) | printed, same plane only | h(d) c(r, k, m, n), r and k any planes, (m, n) the displacement along and across the target's axis in lattice cells | Print for h(d), the centre column of R&G Fig 8 by distance (value rule and interpolation as in R11), which takes the place of eq 26's distance factor and of C_L; borrowed for c: RGM eq 26's cos^90((theta_r - theta_k) - arctan(2n/m)) times exp(-11 (n/m^2)^2), with the m = 0 column taken as the limit (n = 0: cos^90(theta_r - theta_k), which is 1 for r = k; n != 0: 0). Readings: the leading sgn(m) is a flank label (MRG eqs 22-23) that R&G's single H does not use, so both flanks are positive; the two-argument arctan equals the one-argument one under the even power 90; the internal sgn(m) is dropped so the kernel is half-turn symmetric (A3). Engineering: (m, n) in lattice cells, isotropic, in place of RGM's printed (2m/C_L, 2n/C_W) = (m/5, n), which leaves a kernel about three cells wide with no 30-degree support at this geometry (R11); no bilinear rotation of H; weights below 1e-3 of the kernel's peak dropped, then each target plane's whole kernel (the same-plane and every cross-plane tap alike, so their proportion is kept) multiplied by one factor that makes the H support at a target cell from a straight collinear line of that plane's own sources equal the axis planes', per area (engineering). The line runs through the target along the plane's edge direction (the direction the weight takes as m). Its sources are the lattice cells, the target's own included, whose centres lie within half a cell of the line (inclusive up to trig rounding: on the 30- and 60-degree planes the cells one row or one column from the target sit exactly half a cell off the line), inside H's reach, each in the target's own plane at unit activity, weighed by the kernel as the circuit takes it (after the drop rule, before the scale). Plane 0 is the reference and plane 6 its transpose. One radial profile sampled on the lattice gives the planes unequal line support, because the curvature factor exp(-11 (n/m^2)^2) is 0.064 for a cell half a cell off the line at m = 1. The factors are 1 on planes 0 and 6; V1 1.40 on planes 3 and 9, 2.16 on 2, 4, 8 and 10, 2.34 on 1, 5, 7 and 11; V2 1.42, 1.98 and 2.06. The same-plane mass left is V1 7.00 on planes 0 and 6, 7.43 on 1, 5, 7 and 11, 7.17 on 2, 4, 8 and 10, 7.24 on 3 and 9 (V2 6.61, 7.15, 7.07, 7.13), and the all-source mass V1 27.4, 60.9, 55.7 and 37.0 (V2 33.8, 67.4, 64.2, 46.6). The front end's lobes are rescaled to their lattice sum, Step 2. The rule replaces d991bf8's, which set each plane's total same-plane mass to plane 0's and gave the oblique planes slightly smaller factors (Step 4 has the diagnostic under all three kernels). K = 2 is untouched. Not carried: R&G's side taps (8.7% of the V2 kernel's mass and 9.3% of V1's, computed
 here from `h-v2-r1-k1.txt` and `h-v1-r1-k1.txt` with R11's value rule), so the same-plane on-axis H at K = 12 is
 the print's centre column only |
 | Orientation competition | absent | in eq 20: inhibition (z + psi)(sum_r T+_rk s_r + m_k), m_k = A_m sum_r,pq w_m'(r, k) G_1(p - i, q - j) F(z_pqr) | Borrowed: Bhatt A.28 with A.19's L (omega_m 2.5, all r including r = k, orientation part summing to 1) and spatial SD 1 (his smallest scale), G_1 his A.3 Gaussian with unit sum (A7), cut at radius 3 and normalised to unit sum over the cut window, with taps that fall outside the lattice dropped and not renormalised; reading: the signal is R&G's F(z) (eq 13, threshold Gamma) in place of Bhatt's [z - 0.005]+, because every layer 2/3 output in R&G passes through F; reading: m joins eq 20's existing shunting inhibition, the place Bhatt's A.21 puts it |
 | A_m | absent | 2.5 printed, raised only by the calibration rule | Borrowed value, calibration-adjusted (Calibration below) |
 | Fallback: pooled normalization | absent | in eq 20's inhibition: N = 2.0 (mean over the in-lattice cells within Euclidean distance 2 of sum_r F(z))^2 | Borrowed from Li 1998 eq A.6; reading: shunting (z + psi) N rather than Li's additive input, to keep eq 20's bounds. Built only if Phase 4 runs |
-| Euler schedule of a settle (dt) | dt 0.1 throughout | the first 40 steps of every settle from a set state at dt 0.0125 (half a time unit), then dt 0.1; RateCheck stays on for every step | Engineering, in the integration schedule only: the equations, parameters and bounds are as printed. After the H rescale per plane (d991bf8) the first Euler step at dt 0.1 from the uniform starts and some speckle starts moved a cell by more than RateCheck's bound of 1.5. The largest dt at which the first step stays within the bound is 0.0771 (u0.4), 0.0260 (u0.67) and 0.0166 (u0.9) on both the 12 x 36 and 12 x 52 lattices; 0.0125 clears all 14 starts. The power iteration steps small perturbations of a settled state and keeps dt 0.1. Caps stay in time units (lamina-82r.10) |
+| Euler schedule of a settle (dt) | dt 0.1 throughout | the first 40 steps of every settle from a set state at dt 0.0125 (half a time unit), then dt 0.1; RateCheck stays on for every step | Engineering, in the integration schedule only: the equations, parameters and bounds are as printed. After the H rescale per plane (d991bf8) the first Euler step at dt 0.1 from the uniform starts and some speckle starts moved a cell by more than RateCheck's bound of 1.5. The largest dt at which the first step stays within the bound is 0.0771 (u0.4), 0.0260 (u0.67) and 0.0166 (u0.9) on both the 12 x 36 and 12 x 52 lattices; 0.0125 clears all 14 starts. The power iteration steps small perturbations of a settled state and keeps dt 0.1. Caps stay in time units, and the step count of a cap is 40 + round((cap - 40 x 0.0125) / 0.1): 25,035 for t 2500, 20,035 for 2000, 15,035 for 1500 (the code rounds to the nearest step; these caps fall on the grid, so rounding up gives the same). Euler margin at dt 0.1 after the warm-up: the s equation's step bound dt delta_s (1 + 2 sum T- s), with the sum read from the circuit's scratch, must stay under 2. Measured on this kernel over the 14 probe starts of `KitScheduleTest` (the 12 x 36 blank and 12 x 52 line scenes, 640 steps each, the guard on): the largest Euler step RateCheck sees is 1.22 (u0.9), 0.78 (u0.67), 0.26 (u0.4) and 0.18 to 0.21 (the speckle starts), under its 1.5; the s bound is 1.62 in V1 and 1.66 in V2 right after the warm-up from u0.9, 1.34 and 1.38 from u0.67, at most 0.98 (V1) and 1.32 (V2) over the speckle starts, and 1.32 at t 60.5 on every start (under d991bf8's rescale the reviewer read 1.58 in V1 from u0.9 on the 12 x 52 line). A test asserts it stays under 1.8 there. A period-2 Euler cycle (the bound above 2) does not trip RateCheck's 1.5 as a growing step; it shows as a start that does not settle by the cap, which Phase 2 records as a miss, not as a rest (lamina-82r.10) |
 
 What is not changed: every printed constant of R&G; the five `core5-cg4` levers at their values (wp 0.5254, cg 4, lambda
 0.9897, tp1 0.7801, Gamma 0.2582); the stimuli, readouts and pass criteria of C1 to C4 and `c2b3` (the sampling rule and
@@ -508,7 +511,7 @@ rotating-pair test of Step 7). The earlier rule, on the spread of the last 10 pe
 does not grow with the window, so the fitted rule decides the pair (its standard error is under 1% of the slope there). Measured over the whole circuit (V1,
 V2 and the LGN coupled), with V2 alone (V1 clamped) as a diagnostic.
 
-Scenes. The line scene is the target: the C2a lattice, 12 x 52, one horizontal line of strength 0.2 on rows 5 and 6, no gap.
+Scenes. The line scene is the target: the C2a lattice, 12 x 52, one horizontal line of strength 0.2 on rows 5 and 6 in columns 8 to 43, the 8-column margin of C2a's own line scenes, no gap.
 The blank scene (the C1 lattice, 12 x 36, no input, from rest) is a sanity check, not a target. Blank rest is the all-zero
 state, where F(z) = [z - Gamma]+ and the Hill signals are flat, so every H, T, competition and feedback path through them has
 zero derivative there. The couplings that remain (for example x into y through eq 18's P) run one way, so in a suitable order
@@ -528,9 +531,9 @@ Target, declared now, two parts.
    indices 0 and 1, `perturbStart` type 0 at K = 12; `LaminartCapabilityKit.java:158-172`). On the blank scene every z must
    end at or below Gamma (0.2582, eq 13's threshold; C1's own bar is max z at or below 0.2) by t = 2500. On the line scene the settled state must match the state settled from rest to 1e-3 in
    every z. A start that does not settle by the cap is a miss. The family is run at K = 2 first (Phase 2 step 1). If K = 2
-   misses any start, the family as declared is not passable by the circuit whose C1 to C4 results stand, and the start that
-   K = 2 misses is dropped from the K = 12 target, recorded with the K = 2 end state; the starts K = 2 meets stay. If K = 2
-   misses every start, part 2 is dropped and the calibration rests on part 1 alone, recorded as such.
+   misses any start on a scene, the family as declared is not passable by the circuit whose C1 to C4 results stand there, and the start that
+   K = 2 misses is dropped from the K = 12 target on that scene only (its other scene stays if K = 2 meets it), recorded with the K = 2 end state; the starts and scenes K = 2 meets stay. If K = 2
+   misses every start on both scenes, part 2 is dropped and the calibration rests on part 1 alone, recorded as such.
 
 What may move. A_m only, upward from Bhatt's printed 2.5, to the smallest value on a grid of step 0.25 in [2.5, 10] that
 meets both parts. The range: 2.5 is the print and the RDR never goes below it; 10, four times the print, is the most this RDR
@@ -549,6 +552,16 @@ cold random direction (seed 101002), and the start family again with two new spe
   otherwise. Bisection ends when the pass and the miss are one grid step apart; the pass is A_m.
 - A pass at a value below a recorded miss is not looked for. If the target is not monotone (A6), bisection can return a
   verified pass that is not the smallest one on the grid; that is accepted and recorded with every point tested.
+
+Harness readings (lamina-82r.10; the code is the reference, and none of these has met calibration data):
+
+- The reference mode runs seven K = 2 starts, the three uniform ones and speckle 0 to 3, so the point's starts (speckle 0 and 1) and the verification's (2 and 3) each have a K = 2 result to be compared with.
+- The K = 2 drop is per scene, as part 2 above says. The first reading dropped the whole start when K = 2 missed either scene; that changed before any run.
+- The line scene keeps C2a's 8-column margin (columns 8 to 43 of 52). The first reading was full width (columns 0 to 51, margin 0); that changed before any run.
+- The blank sanity check and the amplitude check agree when the two estimates are both decided and differ by at most 10% of the reference's |Re mu|, with an absolute floor of 1e-5 (the marginal threshold: below it an estimate is rounding); two marginal estimates agree.
+  The report's TARGET line says `met` only when both checks agree, and otherwise `met (sanity NO)`, `met (amplitude NO)` or both; neither check enters the target.
+- The bisection takes the lower middle of the grid indices when their sum is odd, so its first point between 2.5 and 10 is 6.25.
+- The K = 2 report's simulated time stays n times the double of the float dt of 0.1 (2500.0000373 at the cap), as the kit's records have always had it; a K = 12 time is the double sum of the schedule.
 
 The calibration never reads a capability bar.
 
@@ -875,15 +888,28 @@ equilibria are rebuilt after a set.
 
 #### Step 8: Cost and heap
 
-`LaminartStepBenchmark` at K = 2 and 12 on 20 x 48 and 12 x 52: ms per step and retained heap per circuit, at batch 1, 2 and
-6. The circuit takes a batch (`LaminartCircuit.java:118`, `:135-145`); the kit uses 1. A C2b stimulus's six settles, or the
-perturbed and unperturbed copies of the power iteration, could run as one batched circuit and share the kernel structure. If
-batch 6 costs less per settle than six batch-1 circuits on the same cores, or the heap would otherwise cap the thread count,
-the harness runs batched, after a test that a batched run equals the batch-1 runs member by member to float precision. The
-thread count for Phase 3 is set from it (at most 8, heap under 12 GB). If construction alone takes over 2 GB per circuit,
-`orientedRows` moves to primitive arrays (output identical, pinned by Step 1's hashes).
+`LaminartStep8Bench` (the benchmark is that class; an earlier draft of this RDR called it `LaminartStepBenchmark`), run by `docs/laminart/bench/run-rdr101-step8.sh`, measured K = 2 and 12 on 20 x 48 and 12 x 52:
+ms per step and retained heap per circuit at batch 1, 2 and 6. The circuit takes a batch (`LaminartCircuit.java:118`, `:135-145`); the kit uses 1. Commit 1be3004, on chas under a `lab-m` grant (8 CPUs, a shared and loaded host),
+OpenJDK 25, -Xmx12g, dt 0.1, V1 and V2, a bar-and-line stimulus, the Euler guard off, best of three 3 s runs after 100 warm steps. One thread, one circuit (batch columns are ms per settle-step, the step time over the batch):
 
-The warm-up of the provenance table adds 35 steps to every K = 12 settle (40 steps cover the first half time unit that dt 0.1 covers in 5): a cap of t 2500 is 25,035 steps and one of t 1500 is 15,035, about 0.14% and 0.23% more. Caps and rate tolerances stay in time units.
+| K | lattice | batch 1 | batch 2 | batch 6 | retained per circuit |
+|---|---|---|---|---|---|
+| 2 | 20 x 48 | 3.53 | 3.33 | 3.27 | 26 MB |
+| 2 | 12 x 52 | 2.06 | 1.97 | 1.93 | 15 MB |
+| 12 | 20 x 48 | 117.31 | 113.04 | 110.17 | 1,165 MB |
+| 12 | 12 x 52 | 65.19 | 64.52 | 63.22 | 670 MB |
+
+Threads, each its own circuit, K = 12, 20 x 48, batch 1 (per-thread mean ms per step, the worst thread in brackets): 1 thread 120.0, 2 threads 119.6, 4 threads 118.0 (118.8), 6 threads 142.5 (171.1), 8 threads 169.0 (189.6),
+which is 8.3, 16.7, 33.7, 35.1 and 42.2 settle-steps per second and 1.2, 2.3, 4.7, 7.0 and 9.3 GB retained. At batch 6, 8 threads: 891.4 ms per step, 148.6 per settle-step, 48.8 settle-steps per second. K = 2 on 20 x 48 at 1, 4 and 8 threads:
+3.35, 3.80, 5.00 ms. Construction allocates 6.4 GB (K = 12, 20 x 48) and 3.8 GB (12 x 52), transient, and fits in -Xmx2g.
+
+Findings. K = 12 costs 33 times K = 2 per step. Eight threads give 5.1 times one thread's throughput, not 8, so a per-thread step slows to about 1.4 times. Batch 6 saves 6% per settle-step on 20 x 48 and 3% on 12 x 52 on one thread, and
+about 12% at 8 threads (148.6 against 169.0 ms; 48.8 against 42.2 settle-steps per second). That meets the condition this Step wrote ("if batch 6 costs less per settle than six batch-1 circuits"), and the decision is not to batch, on three grounds: a
+batched settle steps every member until the slowest has finished, so it pays for the slowest member's length, and a gap between the mean and the longest settle larger than 3 to 13% cancels the saving (no spread of settle lengths was measured);
+eight batch-1 circuits retain 9.3 GB, under 12 GB, so the heap does not cap the threads; and the primitive-array rows are not needed (construction fits in -Xmx2g). No batched-equality test was written. This departs from the Step's rule as first written, on those measurements.
+Phase 3 runs 8 threads, -Xmx12g, one circuit per thread, circuits constructed one at a time.
+
+The warm-up of the provenance table adds 35 steps to every K = 12 settle (40 steps cover the first half time unit that dt 0.1 covers in 5): steps = 40 + round((cap - 40 x 0.0125) / 0.1), so a cap of t 2500 is 25,035 steps, 2000 is 20,035 and 1500 is 15,035, about 0.14%, 0.18% and 0.23% more. The code rounds to the nearest step; these three caps fall on the grid, so rounding up gives the same counts. Caps and rate tolerances stay in time units.
 
 #### Step 9: Sequential stopping rule in the kit harness
 
@@ -952,7 +978,7 @@ All Phase 2 and Phase 3 runs use `lab-remote --host chas` or `--host qwent` with
 
 1. K = 2 `core5-cg4`: Re mu on the line scene (target reference) and the blank scene (sanity), and the V2-only diagnostic.
    Also on the line at perturbation 1e-3 to check A4; the two must agree to 10%. Then the start family (five starts, both
-   scenes) at K = 2; a start K = 2 misses is dropped from the K = 12 target as declared in Calibration, and recorded.
+   scenes) at K = 2 (the reference mode runs seven starts); a start K = 2 misses on a scene is dropped from the K = 12 target on that scene, as declared in Calibration, and recorded.
 2. K = 12 at A_m = 2.5: five eigenvalues (the line; the blank sanity check, mu12 = mu2 to 10%; the 30-degree line diagnostic;
    the line at 1e-3, the amplitude check; the V2-only line diagnostic), the start family on both scenes, and the
    isolated-element diagnostic. If 2.5 meets the target, its verification.
@@ -1197,42 +1223,41 @@ None.
 
 ### Performance Expectations
 
-Measured costs are in R2; estimates here are inferred and Phase 1 Step 8 replaces them. Per circuit step, K = 12 against
+Measured costs are in R2 and Step 8; the rest here is inferred. Per circuit step, K = 12 against
 K = 6: twice the cells; W+ and W- about the same taps per cell once cross weights under 1e-3 are dropped (six source planes
 in both); H two to three times the taps (cross-plane co-circular terms); a new competition sum of about 300 taps per cell (12
 planes, 5 x 5); 24 front-end filters of radius 5. That gives 2 to 4 times K = 6 per step. Settling time is unknown; the K = 6
 runs mostly sat on a saturated state, and some hit the C1 cap of t = 1500.
 
-Step rate. C2a at K = 6 ran 12 samples of up to 25,000 steps in 460 s, about 18 ms per step per thread on 12 x 52 if every
-sample ran to the cap (more if they stopped earlier). K = 12 is then about 36 to 72 ms per step per thread. K = 6 times were
-taken on a loaded chas.
+Step rate, measured (Step 8, 1be3004; replaces the 36 to 72 ms per step inferred from K = 6's 18 ms). One circuit on one thread: K = 12 takes 117 ms per step on 20 x 48 and 65 ms on 12 x 52 (K = 2: 3.5 and 2.1 ms).
+Eight circuits on eight threads: 169 ms per step on 20 x 48, 5.1 times one thread's throughput and a per-thread cost of about 1.4 times; at 12 x 52 the same slowdown would give about 94 ms (inferred, not measured). The benchmark ran
+with the Euler guard off, on a loaded host, best of three 3 s runs; a guarded run costs somewhat more per step and an idle host somewhat less. The budgets below are the earlier figures scaled by the measured step cost against the
+inferred one: 65 and 94 ms against 36 and 72 (a factor 1.8 at the low end of each range, 1.3 at the high end). Settle lengths are unmeasured, as before.
 
-Phase 2. One eigenvalue is a settle of up to 25,000 steps, then a 10-step pilot and 40 rounds of at most 1,000 steps on each
-of two copies: 80,000 steps for the rounds and about 105,000 in all. With the copies on two threads (or one batch-2 circuit)
-that is at most 65,000 step-times, 39 to 78 minutes. The adaptive round length only shortens rounds. The guard repeats a round at half its length: a round of n steps
+Phase 2. One eigenvalue is a settle of up to 25,035 steps, then a 10-step pilot and 40 rounds of at most 1,000 steps on each of two copies: 80,000 steps for the rounds. With the copies on two threads
+that is at most 65,035 step-times, 71 minutes at 65 ms and 102 minutes at 94 ms (39 to 78 minutes before). The adaptive round length only shortens rounds. The guard repeats a round at half its length: a round of n steps
 costs at most n + n/2 + n/4 = 1.75 n steps on each copy (the third discard ends the estimate), so the pilot is at most
 18 steps and a round of 1,000 steps at most 1,750; if every one of the 40 rounds were guarded the rounds would cost
-at most 140,000 steps on the two copies instead of 80,000, and a round the guard does not touch costs nothing extra. One A_m point (line eigenvalue plus the ten start-family settles on the remaining six cores) takes about 0.7
-to 1.3 h on lab-m's 8 cores, and a verification as much again. K = 2 reference with its start family: about 1 to 1.5 h
-(inferred: K = 2 steps cost a fraction of K = 12's). K = 12 at A_m = 2.5 (five eigenvalues and the start family): 2 to 4 h,
-plus its verification. If 2.5 passes, Phase 2 is about 4 to 7 h. If not: the A_m = 10 point and its verification, then about
-five sequential bisection points on the 0.25 grid, each passing point verified, 8 to 16 h more, about 12 to 23 h in all.
+at most 140,000 steps on the two copies instead of 80,000, 95,035 step-times with the settle, 103 to 149 minutes, and a round the guard does not touch costs nothing extra. One A_m point (line eigenvalue plus the ten start-family settles on the remaining six cores) takes about 1.3
+to 1.7 h on lab-m's 8 cores (0.7 to 1.3 h before), and a verification as much again. K = 2 reference with its start family (seven starts): about 1 to 1.5 h
+(inferred: K = 2 steps cost a fraction of K = 12's, 1/33 at the measured ratio). K = 12 at A_m = 2.5 (five eigenvalues and the start family): 3.6 to 5.2 h (2 to 4 before),
+plus its verification. If 2.5 passes, Phase 2 is about 7 to 9 h. If not: the A_m = 10 point and its verification, then about
+five sequential bisection points on the 0.25 grid, each passing point verified, 14 to 21 h more, about 22 to 30 h in all.
 
-Phase 3, per bar on lab-m (8 threads, half of jho's 16), from the K = 6 times in R2 times 2 to 4 for the step and times 2 for
-threads where samples run in parallel. C1: K = 6 ran 42 starts (12 speckle, 12 strip, 6 offset, 12 decay) in 2,895 s, which
-scales to 3.2 to 6.4 h; a pass needs 36 in each of the four families, 144 starts, 3.4 times as many, so about 11 to 22 h, and a
-failure decided at look 8 (32 starts) about 2.5 to 5 h; C1 starts at K = 12
-may settle more slowly than these figures assume. C2a: 1.5 to 3 h for a pass at 36, under 1 h for a failure at 8. C3 (kit
-rule; K = 6 ran to 36): 5.3 to 10.7 h. C4: 1.6 to 3.2 h (five stimuli, threads do not help). C2b: about 0.8 to 1.6 h per
-stimulus (717 s per stimulus at K = 6 on 16 threads); look 1's gain(0) part costs 2 to 4 h and the whole of look 1, which
-the go/no-go needs, 6.4 to 13 h; a run to 36 costs 29 to 57 h,
-and at the design effect the expected n is about 30 (24 to 48 h), less once per-contrast stopping drops the 0-degree arms.
+Phase 3, per bar on lab-m (8 threads, half of jho's 16), from the K = 6 times in R2 times 3.6 to 5.2 for the step (the measured 65 and 94 ms against R2's 18 ms at K = 6 on 12 x 52, itself an upper bound from capped runs on a loaded chas; 2 to 4 before) and times 2 for
+threads where samples run in parallel. C2b runs on 20 x 48, where a step costs 117 to 169 ms, so its figures are the least certain. C1: K = 6 ran 42 starts (12 speckle, 12 strip, 6 offset, 12 decay) in 2,895 s, which
+scales to 5.8 to 8.3 h; a pass needs 36 in each of the four families, 144 starts, 3.4 times as many, so about 20 to 29 h, and a
+failure decided at look 8 (32 starts) about 4.5 to 6.5 h; C1 starts at K = 12
+may settle more slowly than these figures assume. C2a: 2.7 to 3.9 h for a pass at 36, under 2 h for a failure at 8. C3 (kit
+rule; K = 6 ran to 36): 9.5 to 14 h. C4: 2.9 to 4.2 h (five stimuli, threads do not help). C2b: about 1.4 to 2.1 h per
+stimulus (717 s per stimulus at K = 6 on 16 threads); look 1's gain(0) part costs 3.6 to 5.2 h and the whole of look 1, which
+the go/no-go needs, 11.5 to 17 h; a run to 36 costs 52 to 74 h,
+and at the design effect the expected n is about 30 (43 to 62 h), less once per-contrast stopping drops the 0-degree arms.
 
 Bars run one after another in one lab-m grant: lab-remote allows one run per worktree at a time, and three bars sharing 8
-cores would take about the sum of their times anyway. Wall time on the pass path, Phase 2 through C2b: about 47 to 103 h, 2 to
-4.5 days, most of it C2b and C1. A C1 failure at look 8 ends the work at about 6.5 to 12 h, or 15 to 28 h when the calibration
-has to bisect. Batching (Step 8) may lower all of
-these; it was not measured.
+cores would take about the sum of their times anyway. Wall time on the pass path, Phase 2 through C2b: about 85 to 134 h, 3.5 to
+5.6 days (2 to 4.5 days before the measured step cost), most of it C2b and C1. A C1 failure at look 8 ends the work at about 12 to 16 h, or 27 to 36 h when the calibration
+has to bisect. Batching was measured (Step 8) and not adopted.
 
 ## Finalization Gate
 
@@ -1331,6 +1356,9 @@ edge of detectability, so the C2b result can be read either way.
 - 2026-12-11: Phase 3 batch C (lamina-82r.15, 000abcc): look-1 and go/no-go labels and constants amended to the code. Review fixes (lamina-82r.16, lamina-82r.17): the final-multiplier grid sentence now gives the committed script's numbers (161-point grid 2.110; 321 to 1281 points 2.107; type I 0.049954 at 641, 0.049953 at 1281, 0.050038 at 2.106; the draft's 2.105 gives 0.0501, not 0.0502); the CP0 sentence states CP0 = 0.616 at t0 = 0 and rising; the MDE definition and the 30-60 reading say the 80% power is without the look-1 rules; the C2b record lines carry every contrast's mean, s_k, interval and MDE_k. No declared number, bar or rule changed.
 - 2026-12-11: Decision (Step 9, lamina-82r.14): the independent check of the Step 9 z boundaries is the committed scipy multivariate-normal check (largest difference 3e-6 in alpha, about 3e-5 in z); the gsDesign/rpact script stays in the tree as an optional second check, not run. No declared number, bar or rule changed.
 - 2026-12-11: Decision (Step 4, lamina-82r.4; replaced below by the collinear-line rule): H is rescaled per target plane, an engineered departure recorded in the H provenance row. Each plane's whole kernel (same-plane and cross-plane taps alike) is multiplied by the factor that sets its same-plane lattice mass to plane 0's: V1 masses 7.00 / 5.18 / 3.18 to 3.31 become 7.00 on every plane, V2 6.61 / 5.04 / 3.47 to 3.56 become 6.61. Step 4's tests assert equal same-plane mass on every plane; the seed-2001 diagnostic values are in Step 4. K = 2 unchanged (both pinned hashes). The kernel's off-axis drive roughly doubles (all-source mass V1 27.4 on the axis planes against 25.8 to 26.5 elsewhere before, 35.8 to 57.4 after), which moves the Euler step of z: `LaminartCompetitionTest`'s constructed state, z random on 0 to 0.9 in every cell, took one step past the rate check's 1.5, so its z range is 0 to 0.7. No declared number, bar or rule changed.
-- 2026-12-11: Decision (Step 7 and Calibration, lamina-82r.9): the decided-or-not rule of the power-iteration estimate is a least-squares fit of the log of the largest entry over the last 10 rounds, decided when the fit's standard error is under 10% of |rate| (or under 1e-5), and Re mu is the fitted rate; it replaces the spread of the last 10 per-round rates, which left a rotating pair undecided. The marginal rule (|Re mu| at or below 1e-5 compares as 0), the guard, the pilot and the adaptive round length are unchanged. No declared target or bar changed.
+- 2026-12-11: Step 7 as built in 5323f73 (lamina-82r.9), recorded from the reviewed code: a round is n = max(1, round(T / dt)) whole Euler steps and its rate is ln(g) / (n dt); a discarded round repeats at half its T, below 1 down to one Euler step, and three discards in a row at any T end the estimate undecided; the reported rate is the Euler step's, ln|1 + dt lambda| / dt; marginal means |mean| at or below 1e-5 and only that (+0.002 is a slow unstable mode); the +0.002 FP32 test runs at amplitude 1e-3 (it reads about 30% high at 1e-4, now said in A4); the worst-case guard cost is 140,000 steps on the two copies against 80,000. The Step 7 and Calibration text carries each. No declared target or bar changed.
+- 2026-12-11: Decision (Step 7 and Calibration, lamina-82r.9): the decided-or-not rule of the power-iteration estimate is a least-squares fit of the log of the largest entry over the last 10 rounds, decided when the fit's standard error is under 10% of |rate| (or under 1e-5), and Re mu is the fitted rate; it replaces the spread of the last 10 per-round rates, which left a rotating pair undecided. The marginal rule (|Re mu| at or below 1e-5 compares as 0), the guard, the pilot and the adaptive round length are unchanged from 5323f73's (the line above). No declared target or bar changed.
 - 2026-12-11: Decision (Phase 2 harness, lamina-82r.10): a K = 12 settle from a set state takes its first 40 Euler steps at dt 0.0125, then 0.1, an engineered departure in the integration schedule recorded in the Euler-schedule provenance row; K = 2 unchanged (both pinned hashes). Reason: at dt 0.1 the first step from u0.4, u0.67, u0.9 and some speckle starts passed RateCheck's bound (first-step dt limits 0.0771, 0.0260, 0.0166). No declared number, bar, target, seed or rule changed.
 - 2026-12-11: Decision (Step 4, lamina-82r.4, lamina-82r.12, lamina-82r.13): the per-plane rescale of H is now the collinear-line rule in the H provenance row, replacing the same-plane-mass rule of d991bf8. Why: with d991bf8's rule V2 with distractors at seed 2001 gave C0 0.3028, C30 0.3655, C60 0.2277, C30 above C0, because equalizing total same-plane mass over-boosted the oblique planes. The new rule makes the H support at a target cell from a straight collinear line of its own plane's sources equal the axis planes' (factors V1 1.40 to 2.34, V2 1.42 to 2.06). The diagnostic was run three times, in this order: before any rescale (V2 with distractors r 0.2454, C0 > C30 > C60 in V2), after d991bf8's rescale (C30 above C0), and after this one (V2 with distractors C0 0.3028, C30 0.3908, C60 0.2434, r 0.4867, C30 above C0 again, a little more); Step 4 has the three rows side by side. The ordering expectation C0 > C30 > C60 is now stated apart from r, and (C0 - C30) / C0 is reported beside it. The expectation is not met by the production kernel at this seed. No Phase 2 or Phase 3 run has used H at K = 12. K = 2 unchanged (both pinned hashes). `LaminartCompetitionTest`'s z range stays 0 to 0.7: at 0.9 the step is 1.57, past the rate check's 1.5. No declared number, bar, target or rule, and not the pre-check rule, changed.
+- 2026-12-11: Decision (Step 8, lamina-82r.11, lamina-82r.12): Phase 3 is not batched (ratified). The table of commit 1be3004 is now in Step 8: K = 12 117 ms per step at 20 x 48 and 65 ms at 12 x 52; batch 6 saves 3 to 6% per settle-step on one thread and about 12% at 8 threads; a batch runs in lockstep to its slowest member; 8 threads, -Xmx12g, circuits constructed one at a time. A5 is marked verified (9.3 GB retained at 8 threads). The benchmark class is `LaminartStep8Bench`, not `LaminartStepBenchmark`. Performance Expectations restates the Phase 2 and Phase 3 budgets from the measured step cost (the benchmark ran with the guard off, on a loaded host, best of three). No declared number, bar or rule changed.
+- 2026-12-11: Batch B review fixes (lamina-82r.12, lamina-82r.13), recorded before any Phase 2 data: the K = 12 step count of a cap is 40 + round((cap - 0.5) / 0.1) (the code rounds; 2500, 2000 and 1500 give 25,035, 20,035, 15,035); the harness readings are in Calibration (seven K = 2 reference starts; a start K = 2 misses is dropped on that scene only; the line scene keeps C2a's 8-column margin; agree() is 10% of the reference with a 1e-5 floor; the bisection takes the lower middle; the TARGET line carries the sanity and amplitude caveats), the last two readings changed from the first draft's (the whole-start drop and the full-width line) before any run; the K = 2 time is the double of the float dt again (2500.0000373 at the cap, as the old drive had it), so the K = 2 record is unchanged in t as well; the s-equation Euler margin is in the Euler-schedule row. No declared number, bar, target or rule changed.

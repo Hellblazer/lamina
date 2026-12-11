@@ -41,7 +41,7 @@ import static com.hellblazer.lamina.cortical.laminart.KitSequentialRun.parse;
  * Nothing here reads a capability bar and nothing here changes a declared number.
  *
  * <p>Scenes ({@link Config#DEFAULT}). The line scene is the C2a lattice, 12 x 52, one horizontal line of strength 0.2 on rows 5
- * and 6 across the whole width, no gap. The blank scene is the C1 lattice, 12 x 36, no input. A line at another angle
+ * and 6 in columns 8 to 43, the 8-column margin of C2a's own line scenes ({@code LaminartCapability.lineScene}), no gap. The blank scene is the C1 lattice, 12 x 36, no input. A line at another angle
  * ({@link #lineAt}) is the 30-degree diagnostic. Every scene is settled by the kit's {@link LaminartCapabilityKit#drive}: largest
  * per-step |dz|/dt at most 1e-5, cap t 2500, dt 0.1.
  *
@@ -99,7 +99,7 @@ final class Rdr101Calibration {
     /** The sizes and caps of a run; {@link #DEFAULT} is the RDR's, a test passes small ones. */
     record Config(int lineRows, int lineCols, int lineRow, int lineMargin, int blankRows, int blankCols, double capT, int rounds, double tMax,
                   Geo iso) {
-        static final Config DEFAULT = new Config(LaminartCapability.LINE_ROWS, LaminartCapability.LINE_COLS, LaminartCapability.LINE_ROW, 0,
+        static final Config DEFAULT = new Config(LaminartCapability.LINE_ROWS, LaminartCapability.LINE_COLS, LaminartCapability.LINE_ROW, 8,
                                                  LaminartCapability.C1_ROWS, LaminartCapability.C1_COLS, 2500, 40, 100, LaminartC2bRedraw.DOUBLED);
 
         String text() {
@@ -208,8 +208,8 @@ final class Rdr101Calibration {
      *
      * @param part1        the line eigenvalue ({@link Rdr101Spectrum#meetsPart1})
      * @param part2Dropped K = 2 missed every start of this family, so part 2 is not applied
-     * @param dropped      K = 2's results (both scenes) of each start it missed, the end states the drop is recorded with
-     * @param missed       the K = 12 starts kept in the target that missed
+     * @param dropped      K = 2's result of each start on each scene it missed, the end states the drop is recorded with
+     * @param missed       the K = 12 starts that missed on a scene kept in the target
      * @param part2        every kept start met (true when none was kept, with {@code part2Dropped})
      * @param meets        part 1 and part 2
      */
@@ -218,7 +218,7 @@ final class Rdr101Calibration {
     /**
      * Target part 1 and part 2 (Calibration, "Target"). {@code k12} holds the K = 12 results of the family under test, both scenes of
      * each start; {@code k2} the K = 2 reference's, which must hold every start of {@code k12} on both scenes (a start it lacks is
-     * an error, not a pass). A start K = 2 misses on either scene is dropped from the target; when that is every start, part 2 is
+     * an error, not a pass). A start K = 2 misses on a scene is dropped from the target on that scene alone; when that is every start on both scenes, part 2 is
      * dropped. The blank sanity check and the amplitude check are separate ({@link #agree}).
      */
     static Outcome check(Estimate mu12, Estimate mu2, List<StartResult> k12, List<StartResult> k2) {
@@ -236,14 +236,14 @@ final class Rdr101Calibration {
         var missed = new ArrayList<String>();
         int kept = 0;
         for (String id : ids) {
-            boolean k2Missed = !meets(find(k2, id, "blank")) || !meets(find(k2, id, "line"));
-            if (k2Missed) {
-                dropped.add(find(k2, id, "blank"));
-                dropped.add(find(k2, id, "line"));
-                continue;
+            for (String scene : List.of("blank", "line")) {
+                if (!meets(find(k2, id, scene))) { // K = 2 missed this start on this scene only: this scene is dropped, the start's other scene stays
+                    dropped.add(find(k2, id, scene));
+                    continue;
+                }
+                kept++;
+                if (!meets(find(k12, id, scene)) && !missed.contains(id)) missed.add(id);
             }
-            kept++;
-            if (!meets(find(k12, id, "blank")) || !meets(find(k12, id, "line"))) missed.add(id);
         }
         boolean part2Dropped = kept == 0;
         boolean part2 = part2Dropped || missed.isEmpty();
@@ -619,7 +619,7 @@ final class Rdr101Calibration {
         var sb = new StringBuilder();
         sb.append(String.format(Locale.ROOT, "mu2 %s decided=%b, mu12 %s decided=%b%n", fmt(mu2.reMu()), mu2.decided(), fmt(mu12.reMu()), mu12.decided()));
         sb.append(String.format(Locale.ROOT, "PART1 %s%n", o.part1() ? "met" : "MISSED"));
-        if (o.part2Dropped()) sb.append("PART2 dropped: K = 2 misses every start of the family, the calibration rests on part 1 alone\n");
+        if (o.part2Dropped()) sb.append("PART2 dropped: K = 2 misses every start of the family on both scenes, the calibration rests on part 1 alone\n");
         else sb.append(String.format(Locale.ROOT, "PART2 %s%s%n", o.part2() ? "met" : "MISSED", o.missed().isEmpty() ? "" : " starts missed: " + o.missed()));
         for (var d : o.dropped()) {
             sb.append(String.format(Locale.ROOT, "DROPPED %s %s: K = 2 settled=%b diverged=%b t=%s maxZ=%s maxDev=%s%n", d.start(), d.scene(), d.settled(), d.diverged(),
@@ -627,13 +627,22 @@ final class Rdr101Calibration {
         }
         var b12 = k12.eig().get("blank");
         var b2 = k2.eig().get("blank");
-        if (b12 != null && b2 != null) sb.append(String.format(Locale.ROOT, "SANITY blank mu12 = mu2 to 10%%: %s%n", agree(b12, b2) ? "yes" : "NO"));
+        var caveats = new ArrayList<String>(); // a target met with a check that said NO is not printed as met alone
+        if (b12 != null && b2 != null) {
+            boolean ok = agree(b12, b2);
+            sb.append(String.format(Locale.ROOT, "SANITY blank mu12 = mu2 to 10%%: %s%n", ok ? "yes" : "NO"));
+            if (!ok) caveats.add("sanity NO");
+        }
         for (var r : List.of(k12, k2)) {
             var lo = r.eig().get("line");
             var hi = r.eig().get("line1e-3");
-            if (lo != null && hi != null) sb.append(String.format(Locale.ROOT, "AMPLITUDE 1e-3 against 1e-4 to 10%% (%s): %s%n", r == k12 ? "this file" : "reference", agree(hi, lo) ? "yes" : "NO"));
+            if (lo != null && hi != null) {
+                boolean ok = agree(hi, lo);
+                sb.append(String.format(Locale.ROOT, "AMPLITUDE 1e-3 against 1e-4 to 10%% (%s): %s%n", r == k12 ? "this file" : "reference", ok ? "yes" : "NO"));
+                if (!ok && !caveats.contains("amplitude NO")) caveats.add("amplitude NO");
+            }
         }
-        sb.append(String.format(Locale.ROOT, "TARGET %s%n", o.meets() ? "met" : "MISSED"));
+        sb.append(String.format(Locale.ROOT, "TARGET %s%n", !o.meets() ? "MISSED" : caveats.isEmpty() ? "met" : "met (" + String.join(", ", caveats) + ")"));
         return sb.toString();
     }
 
