@@ -328,3 +328,33 @@ A reading of the result, not tested separately: at 1,099 chunks, with 6 ordering
 items converge to nearly the same vector, so the readout cannot tell which of them the presented order belongs to, and the pick falls to the one
 that wins by a small margin. More passes (18 against 6) do not change that. Whether a different commit rule, a longer horizon or training with
 the held pool would is not tested here.
+
+## 2026-12-11: n = 8 and n = 9, learned arm, declared before any run
+
+The cost rule above (stop before runs of more than about 8 hours) is overridden for these two runs, by decision on 2026-12-11. The learned arm
+(`learn` and `learn-sn`) is run at n = 8 (2,080 chunks) and n = 9 (3,609 chunks), the same way n = 6 and 7 were.
+
+Unchanged: RDR-099's `resetfastwm` with the printed pool, the start draws and trial order (seeds 5 to 9), the test set (every list of length 1
+to 3, 500 sampled lists of length 4, the four prefix lists), the pick rule, the exact-by-committed-identity rule, the bar (Wilson 95% lower
+bound of at least .95 per list length and field size), the plateau rule (3 unchanged checkpoints in a row) and the miss classes. The cap is
+20 passes, as for the n = 7 plateau run; each draw trains to the plateau rule or to pass 20, whichever comes first, and the weights of its last
+pass are scored. A draw that settles before pass 20 is scored at its plateau; the pass count of every draw is recorded. The untrained arms at
+n = 8 and 9 are already on record (`base`, `start`, `base-sn` above) and are not run again.
+
+One change to the harness, test-side only (`Kg14ScaleLearned`, `Kg14ScaleLearnedTest`): after every pass each draw writes a checkpoint of
+everything the learner carries from one trial to the next (the instar weights as the pair hi and lo of the compensated add, the commitments,
+the committed identities, the count of quiet checkpoints), and a rerun of the same command continues from it. The n = 7 run lost its last
+passes to a host reboot and could not be continued, because the saved files held the frozen weights and tags but not that state. A test pins
+that a run continued from the checkpoint of pass 1 or 2 equals the run that was not stopped bit for bit (weights, compensation, commitments,
+tags, every later pass line), and that the driver's files are the same after a cut and a resume. A reboot costs at most the pass in progress.
+A resume is recorded in the run record below with its date and the pass it continued from; a run is not restarted from pass 0.
+
+Cost, from the n = 7 run (five draws in parallel, qwent lab-m, contended): 18 passes took 5.4 to 6.0 hours per draw, 20 passes about 6.6 hours.
+Scaled by the square of the chunk count (x3.6 at n = 8, x10.8 at n = 9) that is about 24 hours for n = 8 and 70 hours for n = 9 to the 20-pass
+cap, so the estimates in the cost pilot above (5 and 15 hours per six passes) are floors, and a plateau before pass 20 would shorten both. The
+two runs are separate `lab-remote` grants (`lab-m`, one per field size, from two checkouts of the same commit), started with
+`run-remote.sh` and `run-learn-plateau.sh`; outputs are copied to `results-n8-plateau/` and `results-n9-plateau/`.
+
+Expectation, written before any result: the learned arm fails the bar at lengths 2 to 4 at both sizes, with the same items in another order as
+the main miss, as at n = 6 and 7, and the exact rate falls with the field size (n = 7: 2,902 of 3,795 at pass 18). A pass at length 3 or 4 at
+n = 8 or 9, or an exact rate above n = 7's, would contradict that.

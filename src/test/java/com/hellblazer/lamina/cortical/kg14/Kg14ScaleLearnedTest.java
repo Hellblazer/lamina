@@ -5,7 +5,12 @@ import com.hellblazer.lamina.cortical.kg14.Kg14ScaleLearned.Member;
 import com.hellblazer.lamina.cortical.kg14.Kg14ScaleLearned.Miss;
 import com.hellblazer.lamina.cortical.kg14.Kg14ScaleLearned.Trial;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
@@ -14,6 +19,7 @@ import java.util.Set;
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /** lamina-8t0 Phase A harness: the test set's size and sampling, the miss classes, the verdict rule, and a small trained field. */
@@ -126,5 +132,140 @@ class Kg14ScaleLearnedTest {
                 assertEquals(Kg14ScaleLearned.classify(x.list(), st.orders()[t.tag()[x.winner()]]), x.miss());
             }
         }
+    }
+
+    // ------------------------------------------------------------------------------------------ resume after a stop
+
+    private static final int N = 4, SEED = 5;
+
+    private static void assertSameCheckpoint(Kg14ScaleLearned.Checkpoint a, Kg14ScaleLearned.Checkpoint b) {
+        assertEquals(a.pass(), b.pass());
+        assertEquals(a.still(), b.still());
+        assertArrayEquals(a.hi(), b.hi(), "weights hi");
+        assertArrayEquals(a.lo(), b.lo(), "weights lo (the compensation)");
+        assertArrayEquals(a.commit(), b.commit(), "commitments");
+        assertArrayEquals(a.tag(), b.tag(), "committed identities");
+    }
+
+    /**
+     * A run continued from the checkpoint of pass 1 or 2 is the run that was not stopped: every later pass line, the final weights (hi and the
+     * compensation lo), commitments and tags are bit for bit the same, through a write and read of the checkpoint file.
+     */
+    @Test
+    void resumeFromACheckpointIsTheRunThatWasNotStopped(@TempDir Path dir) throws IOException {
+        Kg14Description st = Kg14Fixture.field(SEED, N);
+        List<Kg14ScaleLearned.Checkpoint> cks = new ArrayList<>();
+        List<Kg14ScaleLearned.Pass> rows = new ArrayList<>();
+        int cap = 4;
+        var whole = Kg14ScaleLearned.train(st, SEED, Kg14ScaleLearned.PRINTED, cap, new Kg14ScaleLearned.PassSink() {
+            @Override
+            public void pass(Kg14ScaleLearned.Pass p) { rows.add(p); }
+
+            @Override
+            public void checkpoint(Kg14ScaleLearned.Checkpoint c) { cks.add(c); }
+        });
+        assertTrue(cks.size() >= 3, "the run must go past pass 2 for the test to say anything: " + cks.size() + " passes");
+        for (int from = 1; from <= 2; from++) {
+            Path f = dir.resolve("ck" + from + ".bin");
+            Kg14ScaleLearned.saveCheckpoint(f, N, SEED, cks.get(from - 1));
+            var loaded = Kg14ScaleLearned.loadCheckpoint(f, N, SEED);
+            assertSameCheckpoint(cks.get(from - 1), loaded);
+            List<Kg14ScaleLearned.Checkpoint> later = new ArrayList<>();
+            List<Kg14ScaleLearned.Pass> laterRows = new ArrayList<>();
+            var resumed = Kg14ScaleLearned.train(st, SEED, Kg14ScaleLearned.PRINTED, cap, new Kg14ScaleLearned.PassSink() {
+                @Override
+                public void pass(Kg14ScaleLearned.Pass p) { laterRows.add(p); }
+
+                @Override
+                public void checkpoint(Kg14ScaleLearned.Checkpoint c) { later.add(c); }
+            }, () -> false, loaded);
+            assertEquals(whole.passes(), resumed.passes());
+            assertEquals(whole.settled(), resumed.settled());
+            assertArrayEquals(whole.tag(), resumed.tag());
+            assertArrayEquals(whole.frozen().w(), resumed.frozen().w());
+            assertEquals(cks.size() - from, later.size(), "only the passes after the checkpoint are run");
+            for (int q = 0; q < later.size(); q++) {
+                assertSameCheckpoint(cks.get(from + q), later.get(q));
+                var a = rows.get(from + q);
+                var b = laterRows.get(q);
+                assertEquals(a.pass(), b.pass());
+                assertEquals(a.resets(), b.resets());
+                assertEquals(a.noWinner(), b.noWinner());
+                assertEquals(a.committed(), b.committed());
+                assertEquals(a.steps(), b.steps());
+                assertEquals(a.churn(), b.churn());
+                assertArrayEquals(a.field(), b.field());
+            }
+        }
+    }
+
+    @Test
+    void aCheckpointOfAnotherDrawOrSizeOrAShortFileIsRefused(@TempDir Path dir) throws IOException {
+        Kg14Description st = Kg14Fixture.field(SEED, N);
+        List<Kg14ScaleLearned.Checkpoint> cks = new ArrayList<>();
+        Kg14ScaleLearned.train(st, SEED, Kg14ScaleLearned.PRINTED, 1, new Kg14ScaleLearned.PassSink() {
+            @Override
+            public void pass(Kg14ScaleLearned.Pass p) {}
+
+            @Override
+            public void checkpoint(Kg14ScaleLearned.Checkpoint c) { cks.add(c); }
+        });
+        Path f = dir.resolve("ck.bin");
+        Kg14ScaleLearned.saveCheckpoint(f, N, SEED, cks.get(0));
+        assertThrows(IOException.class, () -> Kg14ScaleLearned.loadCheckpoint(f, N, SEED + 1));
+        assertThrows(IOException.class, () -> Kg14ScaleLearned.loadCheckpoint(f, N + 1, SEED));
+        byte[] bytes = Files.readAllBytes(f);
+        Files.write(f, Arrays.copyOf(bytes, bytes.length - 8));
+        assertThrows(IOException.class, () -> Kg14ScaleLearned.loadCheckpoint(f, N, SEED), "a file cut short is not read as a checkpoint");
+        Kg14Description other = Kg14Fixture.field(SEED, N + 1);
+        var small = new Kg14ScaleLearned.Checkpoint(1, 0, new float[3], new float[3], new float[2], new int[2]);
+        var learner = Kg14ScaleLearned.learner(Kg14CapabilityLearned.calibratedField(other, SEED), Kg14ScaleLearned.PRINTED);
+        assertThrows(IllegalStateException.class, () -> Kg14ScaleLearned.restore(learner, small), "a checkpoint of another size does not fit");
+    }
+
+    private static String stripTimes(Path log) throws IOException {
+        return String.join("\n", Files.readAllLines(log)).replaceAll("churn (\\d+), [0-9.]+ s;", "churn $1;").replaceAll("(?m), [0-9]+ s$", "");
+    }
+
+    /**
+     * The driver: a run cut after pass 2 (the cap is the cut) and run again with the real cap gives the files of a run that was not cut: trial
+     * rows, frozen weights, checkpoint, pass log. A draw that died while it was being scored is scored again without doubling its rows.
+     */
+    @Test
+    void learnResumesAfterAKillAndScoresOnce(@TempDir Path dir) throws Exception {
+        int cap = 4;
+        Path clean = dir.resolve("clean"), cut = dir.resolve("cut");
+        Kg14ScaleLearned.learn(clean, N, new int[] {SEED}, cap);
+        assertTrue(Files.exists(clean.resolve("done-n4-seed5")));
+        Kg14ScaleLearned.learn(cut, N, new int[] {SEED}, 2);
+        // the kill after pass 2: nothing after the checkpoint of pass 2 exists
+        Files.delete(cut.resolve("done-n4-seed5"));
+        Files.delete(cut.resolve("trials-learn-n4.tsv"));
+        Files.delete(cut.resolve("trials-learn-sn-n4.tsv"));
+        Kg14ScaleLearned.learn(cut, N, new int[] {SEED}, cap);
+        for (String f : List.of("trials-learn-n4.tsv", "trials-learn-sn-n4.tsv", "learned-n4-seed5.bin", "ckpt-n4-seed5.bin")) {
+            assertArrayEquals(Files.readAllBytes(clean.resolve(f)), Files.readAllBytes(cut.resolve(f)), f);
+        }
+        assertEquals(stripTimes(clean.resolve("train-n4-seed5.log")), stripTimes(cut.resolve("train-n4-seed5.log")));
+        // a draw that died while it was scored: its rows are there and its marker is not
+        Files.delete(cut.resolve("done-n4-seed5"));
+        Kg14ScaleLearned.learn(cut, N, new int[] {SEED}, cap);
+        assertArrayEquals(Files.readAllBytes(clean.resolve("trials-learn-n4.tsv")), Files.readAllBytes(cut.resolve("trials-learn-n4.tsv")), "scored once");
+        assertArrayEquals(Files.readAllBytes(clean.resolve("trials-learn-sn-n4.tsv")), Files.readAllBytes(cut.resolve("trials-learn-sn-n4.tsv")));
+        // a finished draw is left alone
+        byte[] before = Files.readAllBytes(cut.resolve("trials-learn-n4.tsv"));
+        Kg14ScaleLearned.learn(cut, N, new int[] {SEED}, cap);
+        assertArrayEquals(before, Files.readAllBytes(cut.resolve("trials-learn-n4.tsv")));
+    }
+
+    @Test
+    void trimLogKeepsThePassesTheCheckpointCovers(@TempDir Path dir) throws IOException {
+        Path log = dir.resolve("t.log");
+        Files.write(log, List.of("n 4 seed 5 pass 1: x", "n 4 seed 5 pass 2: x", "n 4 seed 5 pass 3: x", "n 4 seed 5: 3 passes, settled, 9 s"));
+        Kg14ScaleLearned.trimLog(log, 2);
+        assertEquals(List.of("n 4 seed 5 pass 1: x", "n 4 seed 5 pass 2: x"), Files.readAllLines(log));
+        Kg14ScaleLearned.trimLog(log, 0);
+        assertEquals(List.of(), Files.readAllLines(log));
+        Kg14ScaleLearned.trimLog(dir.resolve("none.log"), 0);
     }
 }

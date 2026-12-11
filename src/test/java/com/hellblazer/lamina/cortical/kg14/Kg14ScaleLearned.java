@@ -3,17 +3,21 @@ package com.hellblazer.lamina.cortical.kg14;
 
 import com.hellblazer.lamina.cortical.kg14.Kg14CapabilityStates.Interval;
 import com.hellblazer.lamina.cortical.match.CommitParams;
+import com.hellblazer.lamina.cortical.match.Commitment;
 import com.hellblazer.lamina.cortical.match.MatchKind;
 import com.hellblazer.lamina.cortical.match.MatchParams;
 import com.hellblazer.lamina.cortical.match.SearchLearner;
 import com.hellblazer.lamina.cortical.match.WmEligibility;
+import com.hellblazer.lamina.cortical.pathway.InstarLaw;
 import com.hellblazer.lamina.cortical.pathway.Precision;
 
+import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.nio.file.StandardOpenOption;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -256,24 +260,205 @@ public final class Kg14ScaleLearned {
 
         /** After each pass, the field and tags as they stand: a run that is stopped keeps its last pass. */
         default void snapshot(Kg14Description frozen, int[] tag) {}
+
+        /** After each pass, everything the learner carries into the next trial ({@link Checkpoint}): a run that dies resumes from the last one. */
+        default void checkpoint(Checkpoint c) {}
+    }
+
+    /**
+     * What the learner carries from one trial to the next, taken at a pass's end: the instar weights as the pair {@code hi}, {@code lo} (the
+     * compensated add of {@link InstarLaw}, so the exact value is {@code hi - lo}), the commitment {@code k} of every chunk
+     * ({@link Commitment}, never reset between trials), the committed identity of every chunk ({@link IdentityTags}), and the train loop's
+     * count of quiet checkpoints. Everything else (the circuit, the orienting node, the reset gates, the eligibility mask) starts each trial
+     * from rest, so a learner built from the calibrated start and given this state continues bit for bit.
+     */
+    record Checkpoint(int pass, int still, float[] hi, float[] lo, float[] commit, int[] tag) {}
+
+    private static float[] arrayField(Object o, String name) {
+        try {
+            var f = o.getClass().getDeclaredField(name);
+            f.setAccessible(true);
+            return (float[]) f.get(o);
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalStateException(o.getClass().getSimpleName() + "." + name, e);
+        }
+    }
+
+    private static int[] intArrayField(Object o, String name) {
+        try {
+            var f = o.getClass().getDeclaredField(name);
+            f.setAccessible(true);
+            return (int[]) f.get(o);
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalStateException(o.getClass().getSimpleName() + "." + name, e);
+        }
+    }
+
+    /** The learner's carried state (see {@link Checkpoint}) after pass {@code pass}. */
+    static Checkpoint capture(SearchLearner l, int pass, int still) {
+        InstarLaw law = l.circuit().law();
+        float[] hi = law.weights().value().clone();
+        float[] lo = new float[hi.length];
+        for (int p = 0; p < lo.length; p++) {
+            lo[p] = law.lo(p);
+        }
+        Commitment cm = l.match().commitment();
+        int nc = l.tags().chunks();
+        float[] k = new float[nc];
+        int[] tag = new int[nc];
+        for (int j = 0; j < nc; j++) {
+            k[j] = cm.k(j);
+            tag[j] = l.tags().tag(j);
+        }
+        return new Checkpoint(pass, still, hi, lo, k, tag);
+    }
+
+    /**
+     * Put {@code c} into a learner built from the same calibrated start. The weights, commitments and tags are private to the kit and the study
+     * does not change the kit, so the arrays are filled in place through reflection (the live arrays the circuit and the match read).
+     */
+    static void restore(SearchLearner l, Checkpoint c) {
+        InstarLaw law = l.circuit().law();
+        float[] hi = law.weights().value(), lo = arrayField(law, "lo");
+        Commitment cm = l.match().commitment();
+        float[] k = arrayField(cm, "k");
+        int[] tag = intArrayField(l.tags(), "tag");
+        if (c.hi().length != hi.length || c.lo().length != lo.length || c.commit().length != k.length || c.tag().length != tag.length) {
+            throw new IllegalStateException("checkpoint of pass " + c.pass() + " does not fit this field: taps " + c.hi().length + " against " + hi.length + ", chunks " + c.tag().length + " against "
+                                            + tag.length);
+        }
+        System.arraycopy(c.hi(), 0, hi, 0, hi.length);
+        System.arraycopy(c.lo(), 0, lo, 0, lo.length);
+        System.arraycopy(c.commit(), 0, k, 0, k.length);
+        System.arraycopy(c.tag(), 0, tag, 0, tag.length);
+    }
+
+    private static final int CKPT_MAGIC = 0x4B473143; // engineering: file tag "KG1C"
+
+    /** Write {@code c} to {@code file} whole or not at all: to a sibling, then an atomic move, so a reboot leaves the last complete checkpoint. */
+    static void saveCheckpoint(Path file, int n, int seed, Checkpoint c) throws IOException {
+        Path tmp = file.resolveSibling(file.getFileName() + ".tmp");
+        try (var o = new DataOutputStream(new java.io.BufferedOutputStream(Files.newOutputStream(tmp)))) {
+            o.writeInt(CKPT_MAGIC);
+            o.writeInt(n);
+            o.writeInt(seed);
+            o.writeInt(c.pass());
+            o.writeInt(c.still());
+            o.writeInt(c.hi().length);
+            o.writeInt(c.tag().length);
+            for (float v : c.hi()) {
+                o.writeFloat(v);
+            }
+            for (float v : c.lo()) {
+                o.writeFloat(v);
+            }
+            for (float v : c.commit()) {
+                o.writeFloat(v);
+            }
+            for (int v : c.tag()) {
+                o.writeInt(v);
+            }
+        }
+        Files.move(tmp, file, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
+    }
+
+    /** The checkpoint in {@code file}, refused when it is not one or is another field size or draw's. */
+    static Checkpoint loadCheckpoint(Path file, int n, int seed) throws IOException {
+        try (var in = new DataInputStream(new java.io.BufferedInputStream(Files.newInputStream(file)))) {
+            if (in.readInt() != CKPT_MAGIC) {
+                throw new IOException(file + " is not a checkpoint");
+            }
+            int fn = in.readInt(), fseed = in.readInt();
+            if (fn != n || fseed != seed) {
+                throw new IOException(file + " is n " + fn + " seed " + fseed + ", wanted n " + n + " seed " + seed);
+            }
+            int pass = in.readInt(), still = in.readInt(), taps = in.readInt(), nc = in.readInt();
+            float[] hi = new float[taps], lo = new float[taps], k = new float[nc];
+            int[] tag = new int[nc];
+            for (int i = 0; i < taps; i++) {
+                hi[i] = in.readFloat();
+            }
+            for (int i = 0; i < taps; i++) {
+                lo[i] = in.readFloat();
+            }
+            for (int j = 0; j < nc; j++) {
+                k[j] = in.readFloat();
+            }
+            for (int j = 0; j < nc; j++) {
+                tag[j] = in.readInt();
+            }
+            if (in.read() != -1) {
+                throw new IOException(file + " has bytes past its end");
+            }
+            return new Checkpoint(pass, still, hi, lo, k, tag);
+        }
+    }
+
+    /** Keep the pass lines of {@code log} up to pass {@code pass} (the summary line and any later pass go): the checkpoint is the record of how far the run got. */
+    static void trimLog(Path log, int pass) throws IOException {
+        if (!Files.exists(log)) {
+            return;
+        }
+        var pat = java.util.regex.Pattern.compile("^n \\d+ seed \\d+ pass (\\d+):");
+        List<String> keep = new ArrayList<>();
+        for (String line : Files.readAllLines(log)) {
+            var m = pat.matcher(line);
+            if (m.find() && Integer.parseInt(m.group(1)) <= pass) {
+                keep.add(line);
+            }
+        }
+        Files.write(log, keep);
+    }
+
+    /** Remove draw {@code seed}'s rows from a trial file: a draw that is scored again must not leave the rows of a scoring that was cut short. */
+    static void purge(Path file, int seed) throws IOException {
+        synchronized (LOCK) {
+            if (!Files.exists(file)) {
+                return;
+            }
+            List<String> lines = Files.readAllLines(file), keep = new ArrayList<>();
+            for (String line : lines) {
+                if (line.startsWith("arm\t") || !line.split("\t", -1)[2].equals(Integer.toString(seed))) {
+                    keep.add(line);
+                }
+            }
+            if (keep.size() != lines.size()) {
+                Path tmp = file.resolveSibling(file.getFileName() + ".tmp");
+                Files.write(tmp, keep);
+                Files.move(tmp, file, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
+            }
+        }
     }
 
     /** Train from the calibrated start of {@code st} at draw {@code seed}, to the plateau rule or {@code maxPasses}. */
     static Trained train(Kg14Description st, int seed, Kg14Selection sel, int maxPasses, PassSink sink) {
-        return train(st, seed, sel, maxPasses, sink, () -> false);
+        return train(st, seed, sel, maxPasses, sink, () -> false, null);
     }
 
     /** As above; {@code stop} is asked at the end of each pass and ends the run there, not settled. */
     static Trained train(Kg14Description st, int seed, Kg14Selection sel, int maxPasses, PassSink sink, java.util.function.BooleanSupplier stop) {
+        return train(st, seed, sel, maxPasses, sink, stop, null);
+    }
+
+    /**
+     * As above, continuing from {@code from} (the {@link Checkpoint} of an earlier run of this draw, or null): the learner is built from the calibrated
+     * start, given the checkpoint's state, and trains passes {@code from.pass() + 1} on. The result is the run that was not stopped, bit for bit.
+     * {@link Trained#passes()} counts every pass, those before the checkpoint included; {@link Trained#log()} holds only the passes this call ran.
+     */
+    static Trained train(Kg14Description st, int seed, Kg14Selection sel, int maxPasses, PassSink sink, java.util.function.BooleanSupplier stop, Checkpoint from) {
         long t0 = System.nanoTime();
         Kg14Description start = Kg14CapabilityLearned.calibratedField(st, seed);
         int nc = start.chunkCount();
         SearchLearner learner = learner(start, sel);
+        if (from != null) {
+            restore(learner, from);
+        }
         int[] prev = assignment(learner.frozenDescription(), sel);
         List<Pass> log = new ArrayList<>();
-        int still = 0;
-        boolean settled = false;
-        for (int p = 1; p <= maxPasses && !settled; p++) {
+        int done = from == null ? 0 : from.pass();
+        int still = from == null ? 0 : from.still();
+        boolean settled = still >= QUIET;
+        for (int p = done + 1; p <= maxPasses && !settled; p++) {
             long tp = System.nanoTime();
             int resets = 0, trialsReset = 0, none = 0;
             long steps = 0;
@@ -296,12 +481,14 @@ public final class Kg14ScaleLearned {
             sink.pass(row);
             still = churn == 0 ? still + 1 : 0;
             settled = still >= QUIET;
+            done = p;
             prev = now;
             int[] tagNow = new int[nc];
             for (int j = 0; j < nc; j++) {
                 tagNow[j] = learner.tags().tag(j);
             }
             sink.snapshot(learner.frozenDescription(), tagNow);
+            sink.checkpoint(capture(learner, p, still));
             if (!settled && stop.getAsBoolean()) {
                 break;
             }
@@ -310,7 +497,7 @@ public final class Kg14ScaleLearned {
         for (int j = 0; j < nc; j++) {
             tag[j] = learner.tags().tag(j);
         }
-        return new Trained(learner.frozenDescription(), tag, log.size(), settled, log, (System.nanoTime() - t0) / 1_000_000);
+        return new Trained(learner.frozenDescription(), tag, done, settled, log, (System.nanoTime() - t0) / 1_000_000);
     }
 
     static String passLine(int n, int seed, Pass p) {
@@ -502,7 +689,14 @@ public final class Kg14ScaleLearned {
         }
     }
 
-    /** The trained arm at field size {@code n}: each draw in its own thread, trained then scored, files written as each ends. */
+    /**
+     * The trained arm at field size {@code n}: each draw in its own thread, trained then scored, files written as each ends.
+     *
+     * <p>A run that dies resumes: after every pass a draw writes {@code ckpt-n<N>-seed<S>.bin} ({@link Checkpoint}, atomically), and a rerun of
+     * the same command continues each draw from its checkpoint, to the same weights and the same files as a run that was not stopped. A draw
+     * scored and recorded has {@code done-n<N>-seed<S>} and is not run again; a draw that died while scoring is trained from its checkpoint
+     * (no pass left to run when it was complete) and scored again with its earlier rows removed. A reboot costs at most the pass in progress.
+     */
     static void learn(Path out, int n, int[] seeds, int maxPasses) throws IOException, InterruptedException, ExecutionException {
         Files.createDirectories(out);
         ExecutorService pool = Executors.newFixedThreadPool(seeds.length);
@@ -510,9 +704,21 @@ public final class Kg14ScaleLearned {
             List<Future<?>> fs = new ArrayList<>();
             for (int seed : seeds) {
                 fs.add(pool.submit(() -> {
+                    Path done = out.resolve("done-n" + n + "-seed" + seed);
+                    if (Files.exists(done)) {
+                        System.out.printf(Locale.ROOT, "n %d seed %d: done, not run again%n", n, seed);
+                        return null;
+                    }
                     Kg14Description st = Kg14Fixture.field(seed, n);
                     Path log = out.resolve("train-n" + n + "-seed" + seed + ".log");
+                    Path ckpt = out.resolve("ckpt-n" + n + "-seed" + seed + ".bin");
                     Path stopFile = out.resolve("STOP-n" + n);
+                    Checkpoint from = Files.exists(ckpt) ? loadCheckpoint(ckpt, n, seed) : null;
+                    trimLog(log, from == null ? 0 : from.pass());
+                    if (from != null) {
+                        System.out.printf(Locale.ROOT, "n %d seed %d: resuming after pass %d (%d quiet checkpoints)%n", n, seed, from.pass(), from.still());
+                        System.out.flush();
+                    }
                     Trained t = train(st, seed, PRINTED, maxPasses, new PassSink() {
                         @Override
                         public void pass(Pass p) {
@@ -534,17 +740,30 @@ public final class Kg14ScaleLearned {
                                 throw new UncheckedIOException(e);
                             }
                         }
-                    }, () -> Files.exists(stopFile));
+
+                        @Override
+                        public void checkpoint(Checkpoint c) {
+                            try {
+                                saveCheckpoint(ckpt, n, seed, c);
+                            } catch (IOException e) {
+                                throw new UncheckedIOException(e);
+                            }
+                        }
+                    }, () -> Files.exists(stopFile), from);
                     try {
                         save(out.resolve("learned-n" + n + "-seed" + seed + ".bin"), t);
                         Files.writeString(log, String.format(Locale.ROOT, "n %d seed %d: %d passes, %s, %.0f s%n", n, seed, t.passes(), t.settled() ? "settled" : "ran to the pass limit", t.millis() / 1000.0),
                                           StandardOpenOption.APPEND);
+                        purge(out.resolve("trials-learn-n" + n + ".tsv"), seed);
+                        purge(out.resolve("trials-learn-sn-n" + n + ".tsv"), seed);
                     } catch (IOException e) {
                         throw new UncheckedIOException(e);
                     }
                     List<Member> ms = members(st, n, seed, false);
                     record(out, "learn", n, score("learn", t.frozen(), PRINTED, t.tag(), st, n, seed, ms), st);
                     record(out, "learn-sn", n, score("learn-sn", t.frozen(), SN, t.tag(), st, n, seed, ms), st);
+                    Files.writeString(done, "done\n");
+                    return null;
                 }));
             }
             for (Future<?> f : fs) {
