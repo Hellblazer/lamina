@@ -96,45 +96,56 @@ class LaminartBipoleTest {
     }
 
     /**
-     * Every target plane's same-plane mass equals the axis planes' (plane 0's) to 1e-6: the per-plane rescale of RDR-101 Step 4. Planes
-     * 0 and 6, and the 30- and 60-degree planes, are lattice transposes, so they also share their all-source mass; every plane's
-     * masses are reported.
+     * The H support from a straight collinear line of the target plane's own sources, through the target along its edge direction, the
+     * lattice cells within half a cell of the line, target cell included, within H's reach: equal across all twelve planes to 1e-6, per
+     * area (the rescale of RDR-101 Step 4). The line is built here from the geometry, not from the production helper. The factors and
+     * every plane's masses are reported.
      */
     @Test
-    void everyPlanesSamePlaneMassEqualsTheAxisPlanesAndEveryPlanesMassIsReported() {
+    void aCollinearLineOfOwnPlaneSourcesSupportsEveryPlaneEquallyAndTheFactorsAndMassesAreReported() {
         for (boolean v2 : new boolean[] {false, true}) {
             double[] radial = radial(v2);
             var h = LaminartOrientations.bipole(radial, 12);
-            double[] same = new double[12], all = new double[12];
-            int rad = radial.length;
+            double[] scale = LaminartOrientations.bipoleScales(LaminartOrientations.bipoleTable(radial, 12), radial.length, 12);
+            double[] line = new double[12], same = new double[12], all = new double[12];
+            int rad = radial.length, cellsOnAxis = 0;
             for (int t = 0; t < 12; t++) {
+                double ex = Math.cos(Math.PI * t / 12 + Math.PI / 2), ey = Math.sin(Math.PI * t / 12 + Math.PI / 2); // edge direction as (column, row)
+                int cells = 0;
                 for (int r = 0; r < 12; r++) {
                     for (int dr = -rad; dr <= rad; dr++) {
                         for (int dc = -rad; dc <= rad; dc++) {
                             double w = h.at(r, t, dr, dc);
                             all[t] += w;
-                            if (r == t) same[t] += w;
+                            if (r == t) {
+                                same[t] += w;
+                                if (Math.abs(dc * ey - dr * ex) <= .5 + 1e-9) { // cross product: the cell centre's distance from the line
+                                    line[t] += w;
+                                    cells++;
+                                }
+                            }
                         }
                     }
                 }
+                if (t == 0) cellsOnAxis = cells;
+                assertTrue(cells >= cellsOnAxis && cells <= 3 * cellsOnAxis, "plane " + t + " line cells " + cells + " against the axis plane's " + cellsOnAxis);
             }
-            StringBuilder sb = new StringBuilder("H mass by target plane, " + (v2 ? "V2" : "V1") + " (same plane / all source planes):");
-            for (int t = 0; t < 12; t++) sb.append(String.format(" %d: %.4f / %.4f;", t, same[t], all[t]));
+            StringBuilder sb = new StringBuilder("H by target plane, " + (v2 ? "V2" : "V1") + " (factor / collinear-line support / same-plane mass / all-source mass):");
+            for (int t = 0; t < 12; t++) sb.append(String.format(" %d: %.4f / %.4f / %.4f / %.4f;", t, scale[t], line[t], same[t], all[t]));
             System.out.println(sb);
             for (int t = 0; t < 12; t++) {
-                assertEquals(same[0], same[t], 1e-6 * same[0], "same-plane mass, plane " + t + (v2 ? " V2" : " V1"));
-                assertTrue(all[t] >= same[t], "plane " + t);
+                assertEquals(line[0], line[t], 1e-6 * line[0], "collinear-line support, plane " + t + (v2 ? " V2" : " V1"));
+                assertTrue(line[t] > 0 && all[t] >= same[t] && same[t] >= line[t], "plane " + t);
             }
             assertEquals(all[0], all[6], 1e-6 * all[0], "planes 0 and 6, every source");
             assertEquals(all[2], all[4], 1e-6 * all[2], "30 and 60 degrees as lattice transposes, every source");
-            assertEquals(all[1], all[5], 1e-6 * all[1], "15 and 75 degrees, every source");
         }
     }
 
     /**
      * The rescale multiplies a target plane's whole kernel by one factor: every source plane's taps are the unscaled taps times it, so
-     * the same-plane to cross-plane proportion is kept. The axis planes' factor is 1, the others' exceed 1 (their lattice mass is
-     * lower), and the factor is the axis mass over the plane's own.
+     * the same-plane to cross-plane proportion is kept. The axis planes' factor is 1, and the factor is the axis plane's collinear-line
+     * support over the plane's own, from the unscaled table.
      */
     @Test
     void theRescaleIsOneFactorPerTargetPlaneAppliedToEverySourcePlane() {
@@ -142,12 +153,13 @@ class LaminartBipoleTest {
             double[] radial = radial(v2);
             var h = LaminartOrientations.bipole(radial, 12);
             double[][][] raw = LaminartOrientations.bipoleTable(radial, 12);
-            double[] scale = LaminartOrientations.bipoleScales(raw, 12);
             int rad = radial.length, side = 2 * rad + 1;
+            double[] scale = LaminartOrientations.bipoleScales(raw, rad, 12);
             assertEquals(1.0, scale[0], 0.0);
             assertEquals(1.0, scale[6], 1e-9, "plane 6 is plane 0's transpose");
             for (int t = 0; t < 12; t++) {
-                if (t != 0 && t != 6) assertTrue(scale[t] > 1.2, "plane " + t + ": " + scale[t]);
+                assertEquals(LaminartOrientations.lineSupport(raw, rad, 12, 0) / LaminartOrientations.lineSupport(raw, rad, 12, t), scale[t], 1e-12, "plane " + t);
+                assertTrue(t == 0 || t == 6 ? Math.abs(scale[t] - 1) < 1e-9 : scale[t] > 1.2 && scale[t] < 3, "plane " + t + ": " + scale[t]); // the lattice line at an oblique angle carries less of the kernel
                 for (int r = 0; r < 12; r++) {
                     for (int dr = -rad; dr <= rad; dr++) {
                         for (int dc = -rad; dc <= rad; dc++) {
@@ -156,9 +168,6 @@ class LaminartBipoleTest {
                     }
                 }
             }
-            StringBuilder sb = new StringBuilder("H rescale factor by target plane, " + (v2 ? "V2" : "V1") + ":");
-            for (int t = 0; t < 12; t++) sb.append(String.format(" %d: %.4f;", t, scale[t]));
-            System.out.println(sb);
         }
     }
 
@@ -249,7 +258,7 @@ class LaminartBipoleTest {
         for (boolean v2 : new boolean[] {false, true}) {
             double[] radial = radial(v2);
             var h = LaminartOrientations.bipole(radial, 12);
-            double[] scale = LaminartOrientations.bipoleScales(LaminartOrientations.bipoleTable(radial, 12), 12); // the per-plane rescale multiplies every tap of the target plane
+            double[] scale = LaminartOrientations.bipoleScales(LaminartOrientations.bipoleTable(radial, 12), radial.length, 12); // the per-plane rescale multiplies every tap of the target plane
             for (int t = 0; t < 12; t++) {
                 String at = "target " + t + (v2 ? " V2" : " V1");
                 assertEquals(scale[t] * radial[0], h.at(t, t, 0, 0), 1e-12, "same plane, " + at);

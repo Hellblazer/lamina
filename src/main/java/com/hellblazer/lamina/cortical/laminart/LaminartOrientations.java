@@ -29,7 +29,7 @@ package com.hellblazer.lamina.cortical.laminart;
  * omega 0.84 for W (layer 4, A.18 to A.20) and 2.5 for T (layer 2/3, A.28).</li>
  * <li>Mass. Every kernel family keeps the print's mass per target: the same plane carries the printed same mass and the
  * other planes together the printed cross mass. There is no 2/K factor; eqs 6 and 7 at K = 12 carry 1/S_12
- * ({@link LaminartFrontEnd}) in its place. H at K = 12 is {@link #bipole}: the printed radial profile times RGM eq 26's co-circular angular factor, across planes, each target plane's kernel rescaled so its same-plane mass equals the axis planes'. K = 2 is the print.</li>
+ * ({@link LaminartFrontEnd}) in its place. H at K = 12 is {@link #bipole}: the printed radial profile times RGM eq 26's co-circular angular factor, across planes, each target plane's kernel rescaled so a collinear line of its own plane's sources gives the axis planes' support. K = 2 is the print.</li>
  * </ul>
  */
 public final class LaminartOrientations {
@@ -227,12 +227,12 @@ public final class LaminartOrientations {
     /**
      * H at {@code planes} planes on the lattice (RDR-101 Step 4): {@link #bipoleWeight} at integer displacements, within the
      * radial profile's support, weights below {@link #BIPOLE_DROP} of the profile's peak dropped, then each target plane's whole
-     * kernel (every source plane) multiplied by {@link #bipoleScales} so that its same-plane mass equals the axis planes'.
+     * kernel (every source plane) multiplied by {@link #bipoleScales} so that a straight collinear line of its own plane's sources supports its target as much as the axis planes' line does.
      */
     public static LaminartLattice.OrientedWeight bipole(double[] radial, int planes) {
         int radius = radial.length, side = 2 * radius + 1; // engineering: h(d) is 0 from d = radial.length
         double[][][] table = bipoleTable(radial, planes);
-        double[] scale = bipoleScales(table, planes);
+        double[] scale = bipoleScales(table, radius, planes);
         for (int t = 0; t < planes; t++) for (int r = 0; r < planes; r++) for (int i = 0; i < table[r][t].length; i++) table[r][t][i] *= scale[t];
         return (r, t, dr, dc) -> Math.abs(dr) > radius || Math.abs(dc) > radius ? 0 : table[r][t][side * (dr + radius) + dc + radius];
     }
@@ -256,16 +256,37 @@ public final class LaminartOrientations {
         return table;
     }
 
+    /** A cell counts as on the line when its centre is within this distance of it (half a cell, inclusive up to trig rounding). */
+    static final double LINE_HALF_WIDTH = .5 + 1e-9; // engineering: RDR-101 Step 4's collinear line, cells within half a cell of it
+
     /**
-     * The per-target-plane factor of H (RDR-101 Step 4): the same-plane mass of plane 0 (an axis plane, as is plane 6) over this
-     * plane's same-plane mass in the dropped lattice table. The lattice sampling of the one kernel gives the planes unequal
-     * same-plane mass (V1: 7.00 on planes 0 and 6, 5.18 on 3 and 9, 3.18 to 3.31 elsewhere), so the factor puts every plane's on
-     * the axis planes', per area, as the front end's lobes are (Step 2). The factor multiplies the target's whole kernel.
+     * The H support at a target cell of plane {@code t} from a straight collinear line of plane-{@code t} sources (RDR-101 Step 4): the
+     * line runs through the target along the plane's edge direction (the direction {@link #bipoleWeight} takes as m); the sources are
+     * the lattice cells, the target's own included, whose centres lie within half a cell of it, inside H's reach, each of unit
+     * activity and in plane t, weighed by the dropped lattice table (before the scale), so the sum is what the circuit would take.
      */
-    static double[] bipoleScales(double[][][] table, int planes) {
-        double[] same = new double[planes], scale = new double[planes];
-        for (int t = 0; t < planes; t++) for (double w : table[t][t]) same[t] += w;
-        for (int t = 0; t < planes; t++) scale[t] = same[t] > 0 ? same[0] / same[t] : 1;
+    static double lineSupport(double[][][] table, int radius, int planes, int t) {
+        int side = 2 * radius + 1;
+        double phi = Math.PI * t / planes + Math.PI / 2, sin = Math.sin(phi), cos = Math.cos(phi), sum = 0; // engineering: the edge direction, as bipoleWeight
+        for (int dr = -radius; dr <= radius; dr++) {
+            for (int dc = -radius; dc <= radius; dc++) {
+                double n = -dc * sin + dr * cos; // the distance across the line
+                if (Math.abs(n) <= LINE_HALF_WIDTH) sum += table[t][t][side * (dr + radius) + dc + radius];
+            }
+        }
+        return sum;
+    }
+
+    /**
+     * The per-target-plane factor of H (RDR-101 Step 4): the collinear-line support of plane 0 (an axis plane, as is plane 6) over this
+     * plane's, from {@link #lineSupport} on the dropped lattice table. The lattice samples one kernel unevenly across the planes, and
+     * rescaling the total same-plane mass instead (d991bf8) over-boosted the oblique planes, so the factor equates what a straight
+     * collinear line of plane-t sources gives the target, which is what the contour tests ask of H. It multiplies the target's whole kernel.
+     */
+    static double[] bipoleScales(double[][][] table, int radius, int planes) {
+        double[] line = new double[planes], scale = new double[planes];
+        for (int t = 0; t < planes; t++) line[t] = lineSupport(table, radius, planes, t);
+        for (int t = 0; t < planes; t++) scale[t] = line[t] > 0 ? line[0] / line[t] : 1;
         return scale;
     }
 

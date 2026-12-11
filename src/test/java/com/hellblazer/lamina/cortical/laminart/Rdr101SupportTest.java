@@ -83,23 +83,32 @@ class Rdr101SupportTest {
 
     /**
      * The diagnostic itself: the first 36 c2b3 stimuli of seed 2001, V1 and V2, the measured spread, the production K = 12 kernel.
-     * Prints r with the picture's distractors as sources and without.
+     * Prints C0, C30, C60, r = (C30 - C60)/C0 and (C0 - C30)/C0 with the picture's distractors as sources and without, then the
+     * ordering of C0, C30 and C60 (no assertion on the ordering). Pinned (RDR-101 Step 4, H rescaled so a collinear line of a plane's
+     * own sources supports its target as the axis planes' does): [V1 with, V1 without, V2 with, V2 without] C0, C30, C60. For the
+     * record, r with / without distractors was V1 -0.6373 / 0.5208 and V2 0.2454 / 0.5222 before any rescale, and V2 with distractors
+     * gave C0 0.3028, C30 0.3655, C60 0.2277 after the same-plane-mass rescale of d991bf8.
      */
     @Test
-    void theDiagnosticPrintsRInV1AndV2AtTheSeedOfRecord() {
+    void theDiagnosticPrintsTheContrastsInV1AndV2AtTheSeedOfRecord() {
         float[][] spread = Rdr101Support.measuredSpread(G);
+        double[][] want = {PIN_V1_WITH, PIN_V1_WITHOUT, PIN_V2_WITH, PIN_V2_WITHOUT};
+        double[][] got = new double[4][];
+        int at = 0;
         for (boolean v2 : new boolean[] {false, true}) {
             var h = LaminartOrientations.kernels(LaminartGateRuns.kernels(Bin.CENTRE, v2), 12).h();
             for (boolean distractors : new boolean[] {true, false}) {
                 var c = Rdr101Support.contrast(G, SEED_OF_RECORD, 36, h, spread, distractors);
-                System.out.printf(Locale.ROOT, "RDR-101 support diagnostic, %s, first 36 c2b3 stimuli, seed %d, %s: C0 %.4f C30 %.4f C60 %.4f r = (C30 - C60)/C0 = %.4f%n",
-                                  v2 ? "V2" : "V1", SEED_OF_RECORD, distractors ? "with distractors" : "no distractors", c.c0(), c.c30(), c.c60(), c.r());
+                System.out.printf(Locale.ROOT, "RDR-101 support diagnostic, %s, first 36 c2b3 stimuli, seed %d, %s: C0 %.4f C30 %.4f C60 %.4f r = (C30 - C60)/C0 = %.4f (C0 - C30)/C0 = %.4f; order %s%n",
+                                  v2 ? "V2" : "V1", SEED_OF_RECORD, distractors ? "with distractors" : "no distractors", c.c0(), c.c30(), c.c60(), c.r(),
+                                  (c.c0() - c.c30()) / c.c0(), c.c0() > c.c30() && c.c30() > c.c60() ? "C0 > C30 > C60" : "not C0 > C30 > C60");
                 assertTrue(Double.isFinite(c.r()));
-                // the record: the production kernel with H rescaled per target plane (RDR-101 Step 4); before the rescale these were
-                // V1 -0.6373 / 0.5208 and V2 0.2454 / 0.5222 (with / without distractors)
-                double want = v2 ? (distractors ? .4553 : .9689) : (distractors ? -1.3465 : 1.1003);
-                assertEquals(want, c.r(), 5e-4, (v2 ? "V2 " : "V1 ") + (distractors ? "with" : "without") + " distractors");
+                got[at++] = new double[] {c.c0(), c.c30(), c.c60()};
             }
         }
+        String[] name = {"V1 with distractors", "V1 without distractors", "V2 with distractors", "V2 without distractors"};
+        for (int i = 0; i < 4; i++) for (int j = 0; j < 3; j++) assertEquals(want[i][j], got[i][j], 5e-4, name[i] + " C" + new String[] {"0", "30", "60"}[j]);
     }
+
+    static final double[] PIN_V1_WITH = {.0948, .2554, .3861}, PIN_V1_WITHOUT = {.9878, 1.2128, .0992}, PIN_V2_WITH = {.3028, .3908, .2434}, PIN_V2_WITHOUT = {.9157, 1.0445, .0961};
 }
