@@ -446,7 +446,7 @@ silent; "engineering" is our choice, recorded.
 
 | Term | K = 2 | K = 12 | Source at K = 12 |
 | --- | --- | --- | --- |
-| Front-end filter (eq 10) | round DOOG, sigma2 0.5, radius 3 | elongated DOOG: sigma 0.5 across, 1.5 along, offset sigma2/2 across; radius 5 | Print for sigma2 and offset; borrowed for the ratio 3 (ARTSCENE eq 7), supported by R&G's own text (R5); engineering for the radius (3 SDs of the long axis) |
+| Front-end filter (eq 10) | round DOOG, sigma2 0.5, radius 3 | elongated DOOG: sigma 0.5 across, 1.5 along, offset sigma2/2 across; radius 5 | Print for sigma2 and offset; borrowed for the ratio 3 (ARTSCENE eq 7), supported by R&G's own text (R5); engineering for the radius (3 SDs of the long axis); engineering also for a per-plane scale on each sampled lobe so its lattice sum equals eq 10's K = 2 lattice sum (an SD of 0.5 across is undersampled on a unit lattice, and the unscaled lobe sums ranged 0.23 to 0.37 by plane) |
 | Eqs 6, 7 (LGN feedback sums over orientation) | as printed | times 1/S_12, S_12 derived from the front end | Engineering: S_12 is the summed complex-cell response of all 12 planes to a straight edge on a plane's axis over that plane's own response, computed by the production front end at construction, so one edge contributes one plane's worth as at K = 2 |
 | W+, W- same orientation (r = k) | printed kernels | printed kernel turned to plane k (the jho rotation, mass-preserving) | Print, rotated (jho method kept) |
 | W+, W- cross orientation (r != k) | printed cross kernel | printed cross kernel turned to plane k, times w_v(r, k) | Borrowed: w_v is Bhatt A.19's perpendicular-peaked orientation profile with omega_v = 0.84 (layer 4), normalized over r != k to sum 1, so the cross mass is the print's |

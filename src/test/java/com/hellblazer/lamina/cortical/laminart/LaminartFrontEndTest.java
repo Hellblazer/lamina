@@ -390,4 +390,129 @@ class LaminartFrontEndTest {
             }
         }
     }
+
+    // ---- RDR-101 Step 2: the elongated filter at K = 12 ----
+
+    static final LaminartLattice LAT12 = new LaminartLattice(31, 31, 12);
+
+    /**
+     * Moments of eq 10's elongated form at K = 12 (SDs .5 across, 1.5 along, offset .25 across), taken from the production
+     * {@link LaminartFrontEnd#doogElongated} at real displacements, because a unit lattice cannot resolve an SD of 0.5 across
+     * (the integer taps at plane 0 sit at x = -2 .. 2). D = g(x + d) - g(x - d) across (the positive lobe at -d, as eq 10), times
+     * the along Gaussian. Along: the SD of the weight sum_x x D(a, x), which is the along Gaussian. Across: sum x^3 D / sum x D
+     * = d^2 + 3 sigma^2 for the two offset Gaussians, so sigma^2 = (that - d^2) / 3.
+     */
+    @Test
+    void theElongatedFilterHasSdsOneAndAHalfAlongAndAHalfAcross() {
+        double d = .25, h = .02;
+        for (int k : new int[] {0, 1, 3, 5, 6, 9, 11}) {
+            double th = Math.PI * k / 12, cs = Math.cos(th), sn = Math.sin(th);
+            double m1 = 0, m3 = 0, wa = 0, wa2 = 0;
+            for (double a = -10; a <= 10; a += h) {
+                double row = 0;
+                for (double x = -4; x <= 4; x += h) {
+                    // displacement (dc, dr) = x (cos th, sin th) + a (-sin th, cos th)
+                    double dd = LaminartFrontEnd.doogElongated(th, x * sn + a * cs, x * cs - a * sn);
+                    m1 += x * dd;
+                    m3 += x * x * x * dd;
+                    row += x * dd * h;
+                }
+                wa += row;
+                wa2 += a * a * row;
+            }
+            double along = wa2 / wa, across = (m3 / m1 - d * d) / 3;
+            assertEquals(2.25, along, .02 * 2.25, "along variance (SD 1.5), plane " + k);
+            assertEquals(.25, across, .02 * .25, "across variance (SD 0.5), plane " + k);
+            assertEquals(9.0, along / across, .02 * 9, "ratio of second moments, plane " + k);
+        }
+    }
+
+    /** The positive lobe [D]+ (eq 8) at an interior target, summed: the elongated filter at every plane against the round eq 10 filter at K = 2. */
+    @Test
+    void theElongatedPositiveLobeSumsToEq10sWithinOnePercent() {
+        var round = new LaminartFrontEnd(new LaminartLattice(31, 31, 2), 1);
+        double want = lobeSum(round.lobe(0, true), 31, 31);
+        var elongated = new LaminartFrontEnd(LAT12, 1);
+        StringBuilder sb = new StringBuilder("positive-lobe sum by plane, round eq 10 " + String.format("%.4f", want) + ":");
+        for (int k = 0; k < 24; k++) {
+            double got = lobeSum(elongated.lobe(k, true), 31, 31);
+            sb.append(String.format(" %.4f", got));
+        }
+        System.out.println(sb);
+        double wantNeg = lobeSum(round.lobe(0, false), 31, 31);
+        for (int k = 0; k < 24; k++) {
+            assertEquals(want, lobeSum(elongated.lobe(k, true), 31, 31), .01 * want, "positive lobe, filter " + k + " " + sb);
+            assertEquals(wantNeg, lobeSum(elongated.lobe(k, false), 31, 31), .01 * wantNeg, "negative lobe, filter " + k);
+        }
+    }
+
+    private static double lobeSum(com.hellblazer.lamina.cortical.pathway.SparseRows rows, int r, int c) {
+        int j = (r / 2) * c + c / 2;
+        double sum = 0;
+        for (int p = rows.start()[j]; p < rows.start()[j + 1]; p++) sum += rows.value()[p];
+        return sum;
+    }
+
+    /** A unit-contrast straight step edge through the lattice centre, its normal at {@code th} (eq 10's offset axis), 8 x 8 coverage per cell. */
+    static float[] stepEdge(LaminartLattice lat, double th) {
+        float[] im = new float[lat.planeCells()];
+        double cr = (lat.rows() - 1) / 2., cc = (lat.cols() - 1) / 2., nx = Math.cos(th), ny = Math.sin(th);
+        for (int r = 0; r < lat.rows(); r++) {
+            for (int c = 0; c < lat.cols(); c++) {
+                int on = 0;
+                for (int i = 0; i < 8; i++) {
+                    for (int j = 0; j < 8; j++) {
+                        double y = r - .5 + (i + .5) / 8 - cr, x = c - .5 + (j + .5) / 8 - cc;
+                        if (nx * x + ny * y >= 0) on++;
+                    }
+                }
+                im[r * lat.cols() + c] = on / 64f;
+            }
+        }
+        return im;
+    }
+
+    /** Eq 1-3 retina, eq 4 at equilibrium with no feedback (v = u / (1 + u)), eqs 8-12: the peak of C_k over the central 13 x 13 cells, k = 0 .. K - 1. */
+    static double[] peakComplexResponse(LaminartLattice lat, float[] image) {
+        var front = new LaminartFrontEnd(lat, 1);
+        int n = lat.planeCells();
+        float[] up = new float[n], um = new float[n], v = new float[2 * n], c = new float[lat.cells()];
+        front.retina(image, 0, up, um, 0);
+        for (int i = 0; i < n; i++) {
+            v[i] = up[i] / (1 + up[i]);
+            v[n + i] = um[i] / (1 + um[i]);
+        }
+        front.simpleCells(v, 0, n, c, 0);
+        double[] peak = new double[lat.orientations()];
+        for (int k = 0; k < peak.length; k++) {
+            for (int r = lat.rows() / 2 - 6; r <= lat.rows() / 2 + 6; r++) {
+                for (int q = lat.cols() / 2 - 6; q <= lat.cols() / 2 + 6; q++) peak[k] = Math.max(peak[k], c[lat.index(r, q, k)]);
+            }
+        }
+        return peak;
+    }
+
+    /**
+     * R7 (RDR-101): a plane 30 degrees off the edge gets at most 0.6 of the aligned plane's complex-cell response (R7's continuous
+     * value for ratio 3 is 0.50; the round filter's is 0.87). At K = 12 the planes are 15 degrees apart, so 15, 30, 45 and 60 degrees
+     * are planes 1 to 4 over from the aligned one, both ways; the measured ratios are printed.
+     */
+    @Test
+    void aPlaneThirtyDegreesOffTheEdgeRespondsAtMostSixTenthsOfTheAlignedPlane() {
+        StringBuilder report = new StringBuilder("complex-cell response to a unit step edge, K = 12, ratio to the aligned plane (central 13 x 13 peak):");
+        for (int aligned : new int[] {0, 3, 6}) {
+            double[] peak = peakComplexResponse(LAT12, stepEdge(LAT12, Math.PI * aligned / 12));
+            for (int k = 0; k < 12; k++) if (k != aligned) assertTrue(peak[aligned] > peak[k], "plane " + aligned + " is the aligned one, not " + k);
+            report.append("\n  aligned plane ").append(aligned).append(", degrees off (+ / -):");
+            for (int off = 1; off <= 4; off++) {
+                double up = peak[(aligned + off) % 12] / peak[aligned], down = peak[(aligned - off + 12) % 12] / peak[aligned];
+                report.append(String.format(" %d: %.3f / %.3f;", 15 * off, up, down));
+                if (off == 2) {
+                    assertTrue(up <= .6, "30 degrees off, +: " + up);
+                    assertTrue(down <= .6, "30 degrees off, -: " + down);
+                }
+            }
+        }
+        System.out.println(report);
+    }
 }

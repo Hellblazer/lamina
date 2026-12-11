@@ -44,6 +44,10 @@ public final class LaminartFrontEnd {
     static final double SIGMA2 = .5; // eq 10 p. 22
     static final double GAMMA = 10; // eq 11 p. 22 (page inferred: eq 10's page; not read on the image)
     static final int D_RADIUS = 3; // engineering: the FP64 copy's cut (LaminartEquations.doog)
+    // RDR-101 Step 2, K = 12 only
+    static final double ALONG_RATIO = 3; // borrowed: ARTSCENE eq 7 (Grossberg & Huang 2009), long-to-short axis ratio 3; R&G's text calls the subfield elongated
+    static final double SIGMA_ALONG = ALONG_RATIO * SIGMA2; // 1.5 along the edge, SIGMA2 (eq 10 p. 22) across it
+    static final int D_RADIUS_12 = 5; // engineering: 3 SDs of the long axis (3 x 1.5, rounded up)
 
     private final LaminartLattice lattice;
     private final int batch;
@@ -63,10 +67,16 @@ public final class LaminartFrontEnd {
         int kk = 2 * lattice.orientations(); // eq 10 p. 22: k = 1 .. 2K
         dPos = new SparseRows[kk];
         dNeg = new SparseRows[kk];
+        boolean elongated = lattice.orientations() == LaminartOrientations.TWELVE_ORIENTATIONS; // RDR-101: K = 12 only; K = 2 is eq 10 as printed
+        int radius = elongated ? D_RADIUS_12 : D_RADIUS;
+        double posRef = lobeSum(0, D_RADIUS, true, false), negRef = lobeSum(0, D_RADIUS, false, false); // eq 10's lattice lobes at K = 2, plane 0
         for (int k = 0; k < kk; k++) {
             double th = Math.PI * k / lattice.orientations();
-            dPos[k] = lattice.planeRows(D_RADIUS, (dr, dc) -> Math.max(doog(th, dr, dc), 0));
-            dNeg[k] = lattice.planeRows(D_RADIUS, (dr, dc) -> Math.max(-doog(th, dr, dc), 0));
+            // RDR-101 Step 2, engineering: each elongated lobe is scaled so its lattice sum equals eq 10's K = 2 lattice sum, because
+            // an SD of 0.5 across is undersampled on a unit lattice and the sampled lobe mass varies with the plane (0.23 to 0.37)
+            double sp = elongated ? posRef / lobeSum(th, D_RADIUS_12, true, true) : 1, sn = elongated ? negRef / lobeSum(th, D_RADIUS_12, false, true) : 1;
+            dPos[k] = lattice.planeRows(radius, (dr, dc) -> sp * Math.max(elongated ? doogElongated(th, dr, dc) : doog(th, dr, dc), 0));
+            dNeg[k] = lattice.planeRows(radius, (dr, dc) -> sn * Math.max(-(elongated ? doogElongated(th, dr, dc) : doog(th, dr, dc)), 0));
         }
         int n = lattice.planeCells() * batch;
         on = new float[n];
@@ -91,6 +101,32 @@ public final class LaminartFrontEnd {
         double ax = dc + dl * Math.cos(th), ay = dr + dl * Math.sin(th);
         double bx = dc - dl * Math.cos(th), by = dr - dl * Math.sin(th);
         return norm * (Math.exp(-(ax * ax + ay * ay) / (2 * s2)) - Math.exp(-(bx * bx + by * by) / (2 * s2))); // eq 10 p. 22
+    }
+
+    /** The sum over an unclipped lattice neighbourhood of eq 10's [D]+ ({@code positive}) or [-D]+, round or elongated, at angle th. */
+    private static double lobeSum(double th, int radius, boolean positive, boolean elongated) {
+        double sum = 0;
+        for (int dr = -radius; dr <= radius; dr++) {
+            for (int dc = -radius; dc <= radius; dc++) {
+                double d = elongated ? doogElongated(th, dr, dc) : doog(th, dr, dc);
+                sum += Math.max(positive ? d : -d, 0);
+            }
+        }
+        return sum;
+    }
+
+    /**
+     * Eq 10 elongated (K = 12): D at source minus target offset (dc along x, dr along y), the same difference of two Gaussians
+     * offset by sigma2 / 2 along (cos th, sin th) (eq 10 p. 22), each with SD sigma2 across the edge (the offset axis) and
+     * 3 sigma2 along it (ARTSCENE eq 7's ratio 3), unit mass: norm 1 / (2 pi sigma2 3 sigma2). Real displacements, so the
+     * moments can be taken off the formula.
+     */
+    static double doogElongated(double th, double dr, double dc) {
+        double dl = SIGMA2 / 2, norm = 1 / (2 * Math.PI * SIGMA2 * SIGMA_ALONG); // eq 10 p. 22 offset; ARTSCENE eq 7 along SD
+        double cs = Math.cos(th), sn = Math.sin(th);
+        double x = dc * cs + dr * sn, a = -dc * sn + dr * cs; // across (the offset axis) and along the edge
+        double along = Math.exp(-a * a / (2 * SIGMA_ALONG * SIGMA_ALONG));
+        return norm * along * (Math.exp(-(x + dl) * (x + dl) / (2 * SIGMA2 * SIGMA2)) - Math.exp(-(x - dl) * (x - dl) / (2 * SIGMA2 * SIGMA2))); // eq 10: positive lobe at -dl, as doog
     }
 
     /**
