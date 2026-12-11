@@ -1,7 +1,7 @@
 # lamina-377: KG14 selection at scale, three pools side by side
 
 Bead lamina-377. Owner direction 2026-12-09: capability over reproduction; record the departure from print (RDR-100).
-Commit: `9443e0a` (to be filled in).
+Run code commit: `9443e0a`.
 Code: `Kg14Selection` (the three pools), `SoftmaxMasking`/`SoftmaxMaskPass`, an optional normalizer on `FactoredMasking`,
 the harness `Kg14AtScale` (test tree). Tests: `Kg14SelectionTest`, `Kg14AtScaleTest`. The printed pool stays the default; `Kg14BitIdentityTest` is unchanged and green.
 

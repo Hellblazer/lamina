@@ -10,6 +10,16 @@ Equation numbers are the paper's (A1 to A47). The T3 copy of the paper has no pa
 has no numbered equations, so "eq N" in the code means appendix equation AN. Table 1 is garbled in T3; the reading
 of its rows is in the table below and in `LightnessParams`.
 
+## Verdict
+
+The lightness front end (A1 to A31) is built from the printed equations and holds the declared capabilities for illumination invariance (L1), gradient
+discounting on the contrast channels (L2), Fig 7 as printed (L2b), BHLAW anchoring of the lightest patch (L3), the articulation rise, the white-frame insulation
+effect, and simultaneous contrast (L4). Four L3 claims are not met: the top patch under articulation (0.781 against 0.8), the black-frame insulation bound
+(0.095 against below 0.1), configuration (staircase minus Mondrian -0.044, declared above 0, the sign is opposite), and the end of the area-effect curve
+(0.796 against 0.9). No fix was tried for them. `LightnessCapabilityTest` passes with 12 samples per display (rerun at 749fa6c, c262f25); it asserts the met claims and
+leaves the four unmet ones unasserted. The chromatic stages (A32 to A47) are not built. Every departure from print is listed under Departures from print (D1 to D6),
+and the ablations show that each measure can fail.
+
 ## Pipeline
 
 Retinal image I (luminance on a 200 x 200 grid) goes through

@@ -10,7 +10,15 @@ Result at the production setting (reading A): word chunking (W1), restoration un
 hold. Restoration and the backward effect under the paper's own random per-step noise (W2a-R, W3-R) do not: 17 of 50
 and 0 of 25 pairs. The word chunk does not survive a silence much longer than the figure's (W2c, 9 of 50). Noise alone makes a
 chunk and a percept (W4b, 0 of 50). One engineered departure (D1, an item signal into the chunks) was tried against the first two;
-it did not repair them and it is not the default. Print stays the default of every constructor. A second pass (2026-12-10, last section) diagnoses the random-noise failures and scores a second departure, D3, which meets the bar at reading A.
+it did not repair them and it is not the default. Print stays the default of every constructor. That is the first pass.
+
+A second pass (2026-12-10, 915712a) diagnoses the random-noise failures and scores a second departure, D3, a thresholded item signal. At reading A it meets
+the bar under the paper's random noise: restoration 50 of 50 trials and the backward effect 50 of 50 pairs, nothing that passed before failing. At reading P the same D3
+fails (restoration 30 of 50 under deterministic noise).
+
+A third pass (2026-12-10, e93615c) gives D3 a sharper signal at reading P (theta 0.04, half-saturation 0.005, chosen on the calibration stream after the whole grid had been seen). At P
+it meets the random-noise bar for restoration and the backward effect, both noises, 50 of 50, and reading A is bit-identical. W2c, outside the bar, fails at P (32 of 50) and W4b fails at both
+readings. D3 is an option at each reading; print is still the default, and print itself does not meet the random-noise claim.
 
 ## What was scored
 
@@ -130,7 +138,7 @@ No fix was tried for W2c or W4b. W2c's claim holds at the paper's one timing and
 fix would add a noise-against-silence mechanism the paper does not have. A second fix for W2a-R and W3-R would have to act on the
 chunk competition's speed or tie handling (the lock-in), which is a change to eq 17's dynamics, and the one attempt allowed here is spent.
 
-## Verdict
+## Verdict, first pass
 
 On the kit at the printed setting, cARTWORD chunks words reliably, restores a masked item from later context only when the noise leaves
 the competing chunks exactly tied (the paper's one-fifth equivalent), does not restore under silence, and stays bounded. Under the paper's

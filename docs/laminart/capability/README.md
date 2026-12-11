@@ -4,13 +4,16 @@ Raizada and Grossberg 2001 (R&G) as printed does not hold a stable rest and does
 (RDR-096 to RDR-098). This record tests one circuit setting, `g11n125`, against four capability tests declared before any run,
 on the FP64 copy and once on the production kit circuit (`LaminartCircuit`, FP32, built with `LaminartCircuit.Options`).
 
+Current verdict (47ee844, 2026-12-10): the capability bar is not met. On `core5-cg4`, five levers off print with the complex-cell gain at 4, C1, C2a, C3 and C4 hold
+on the kit and C2b does not. The C2b measure of record is the original-scale redraw (last paragraph below).
+
 Result for `g11n125`: C1, C2a and C3 hold. C2b and C4 do not. The capability bar (all four on one setting) is not met.
 
 Result of lamina-79q (below): five levers are enough, not eleven, and one of them lowered (`core5-cg4`, complex-cell gain 4 in place of
 17.7) holds C1, C2a, C3 and C4 on the kit. C2b still fails: two of its three declared intervals clear zero, the 30-versus-60
 pairing straddles it. The capability bar (all four on one setting) is not met on C2b alone.
 
-Result of the C2b redraw (below, 2026-12-10): the redrawn C2b is not met on `core5-cg4`. The contour gain, collinear minus staggered, is
+Result of the C2b redraw at 40 x 96 (below, 2026-12-10; replaced as the measure of record by the original-scale redraw): the redrawn C2b is not met on `core5-cg4`. The contour gain, collinear minus staggered, is
 indistinguishable from zero at 0 degrees (-0.0015 [-0.0036, 0.0006], n = 36), so the run does not reach the 30-versus-60 question.
 
 Result of the C2b redraw at original scale (below, 2026-12-10): the C2b measure the redraw defines at 20 x 48 is not met on `core5-cg4`, and it is

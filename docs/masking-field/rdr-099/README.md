@@ -3,6 +3,16 @@
 Records for RDR-099 (list-chunk learning from naive weights on the kit). Design of record:
 `docs/rdr/RDR-099-list-chunk-learning-from-naive-weights-on-the-kit.md`.
 
+## Verdict
+
+RDR-099 closed on 2026-12-10 (b99fd8e): list-chunk learning meets the capability bar on seeds 5, 6 and 7 (205 of 205 lists, order 1.000, noise level with the structured field),
+supervised, with engineered departures recorded in the RDR. The learner starts from KG14's printed calibrated start (eq 8) and uses the printed identity reset driven by a teacher, fast commit and an item-set
+eligibility rule read from working memory (f141f78). The ablation (e7a2b8b) showed that the start does not matter once the eligibility rule is in, and that alpha 1.0 and fast commit are needed.
+The scored span runs and scorer the RDR first planned (U0 to U4, GL0 to GL3) were not run.
+
+This directory holds the Phase 0 and Step 1 to 5 records that came before the capability work: the G08 gate, the eq 12 probe, the learning runners and their record format, controls (b), (c), (d) and (f)
+(all hold on seed 5), and the span cost. The capability work and its rounds are in `capability/README.md`; the account is in the RDR's outcome section and `docs/rdr/post-mortem/099-list-chunk-learning-from-naive-weights-on-the-kit.md`.
+
 ## Step 2 (lamina-fs7.2): G08's eq 6 gate on its own start
 
 Test: `src/test/java/com/hellblazer/lamina/cortical/listparse/ListParseG08GateTest.java`. It writes `target/g08_gate.out` by

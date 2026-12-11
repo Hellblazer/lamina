@@ -3,6 +3,15 @@
 Declared 2026-12-10, before any scored run of this study. The cost pilot (below) ran first; it scored nothing in the field sizes under test.
 Phase B (the competition arms) is not part of this study.
 
+## Verdict (2d430d4)
+
+Bar: exact pick on every scored list, Wilson lower bound of at least .95 per list length and field size. The structured baseline field is exact on every scored list at n = 6 and 7
+(2,580 of 2,580 and 3,795 of 3,795) and fails at n = 8 and 9 at length 3 (40% of lists, every miss a superset with one extra item) and at length 1 (20%); the failures are all-or-nothing by draw (two of five draws lose every length-3 list).
+RDR-099's learner, trained at the field size, does not reach the bar: at n = 6 it picks 2,491 of 2,580 exactly and fails at length 3 (6.7% miss); at n = 7, after 6 passes and not settled,
+it fails at lengths 2, 3 and 4 and does worse than the baseline. Most of its misses are the same items in another order (886 of 971 at n = 6 and 7); the superset steal is nearly gone, and order confusion replaces it.
+n = 8 and 9 were not run for the learned arm (cost rule). A further n = 7 run to the plateau rule is running (lamina-8t0); no result from it is recorded here.
+The full verdict, with the departures and caveats, is under "Verdict" below.
+
 ## Question
 
 The KG14-shaped field (`Kg14Params.CHOSEN`: E = 1, F = 10, L = 17.7828, H = 562.341, off-surround reading, step 2^-8) picks the exact list at 205
