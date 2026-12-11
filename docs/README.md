@@ -10,15 +10,15 @@ print is recorded where the code departs, and print stays the default of every c
 
 Each verdict is the newest one in the circuit's own README. "Partly met" means some of the declared tests hold and some do not; the details below say which.
 
-| Circuit (RDR) | Verdict | In one line | Next |
+| Circuit (RDR) | Verdict | What it does and does not do | Next |
 |---|---|---|---|
-| cARTWORD (093) | Partly met | Holds under the paper's deterministic noise; under its random noise restoration and the backward effect need the D3 option; W2c (reading P) and W4b fail. | none |
-| LIST PARSE (094) | Partly met | P1 to P3 hold; repeated items (P4) only through the engineered rank front end; Figure 15 interval 1 misses by .08. | none |
-| List-chunk learning (099) | Met | Supervised, seeds 5 to 7: 205 of 205 lists, order 1.000. | lamina-0la |
-| LAMINART (095 to 098, 100) | Not met | C1, C2a, C3, C4 hold; C2b (30 degrees above 60) fails at K = 2 and K = 6. | RDR-101 Phase 2 calibration (lamina-82r) |
-| KG14 masking field at scale | Partly met | Structured field exact at 205 chunks; a superset steals at 516 and up unless the pool is size-normalized; the learned arm fails at n = 6 and 7. | n = 8 and 9 learned runs wait on a decision (lamina-8t0) |
-| Filling-in | Met with the LAMINART boundary | F1 to F3 hold with the LAMINART boundary; the default boundary misses F1 (20 of 24). | choice of default boundary |
-| Lightness | Partly met | Invariance, anchoring and simultaneous contrast hold; four L3 claims fail. | none |
+| cARTWORD (093) | Partly met | Learns and picks the word; fills in a phoneme masked by noise and lets later sound revise an earlier percept, but only with the paper's fixed noise. With the paper's random noise those two need an engineered fix (an item signal with a threshold). Fails to hold a word across a long silence, and noise alone wrongly produces a word. | none |
+| LIST PARSE (094) | Partly met | Recalls lists of up to four items in order, with the right error pattern and no repeats. Lists with a repeated item fail as printed and work only through an engineered front end. One timing interval from the paper misses. | none |
+| List-chunk learning (099) | Met | Learns a chunk for every one of 205 lists, in the right order, from untrained weights, with a teacher. | lamina-0la |
+| LAMINART (095 to 098, 100) | Not met | Groups dots into lines, completes a line across a gap, and lets attention enhance a target. Fails to prefer a smooth contour (bend of 30 degrees) over a sharper one (60 degrees) with 2 or 6 orientations; the 12-orientation version is being calibrated. | RDR-101 Phase 2 calibration (lamina-82r) |
+| KG14 masking field at scale | Partly met | With hand-set weights, picks the exact list chunk among 205; with 516 or more, a chunk for a longer list steals the win unless an engineered normalization is added. With learned weights it confuses item order at 6 and 7 items. | n = 8 and 9 learned runs wait on a decision (lamina-8t0) |
+| Filling-in | Met with the LAMINART boundary | With LAMINART supplying the boundary, brightness stays inside a closed boundary, leaks through a gap, and matches the lightness model. With the simpler default boundary it leaks out of 4 of 24 closed shapes. | choice of default boundary |
+| Lightness | Partly met | Ignores the overall illumination level, anchors the lightest patch to white, and shows simultaneous contrast. Misses four anchoring effects, among them the effect of a black frame and one configuration effect, which comes out with the wrong sign. | none |
 
 ### Details
 
