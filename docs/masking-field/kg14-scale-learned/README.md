@@ -23,7 +23,7 @@ Bar: exact pick on every scored list, Wilson lower bound of at least .95 per lis
 (2,580 of 2,580 and 3,795 of 3,795) and fails at n = 8 and 9 at length 3 (40% of lists, every miss a superset: a chunk for the list plus one extra item) and at length 1 (20%); the failures are all-or-nothing by draw (two of five draws lose every length-3 list).
 RDR-099's learner, trained at the field size, does not reach the bar: at n = 6 it picks 2,491 of 2,580 exactly and fails at length 3 (6.7% miss); at n = 7, after 6 passes and not settled,
 it fails at lengths 2, 3 and 4 and does worse than the baseline. Most of its misses are the same items in another order (886 of 971 at n = 6 and 7); the superset steal is nearly gone, and order confusion replaces it.
-n = 8 and 9 were not run for the learned arm (the cost rule: stop before runs that would take more than about 8 hours). A further n = 7 run to the plateau rule is running (lamina-8t0); no result from it is recorded here.
+n = 8 and 9 were not run for the learned arm (the cost rule: stop before runs that would take more than about 8 hours). A further n = 7 run to the plateau rule reached pass 18 before a host reboot ended it; its result is under "n = 7 to the plateau" below (2,902 of 3,795 exact).
 The full verdict, with the departures and caveats, is under "Verdict" below.
 
 ## Question
