@@ -77,6 +77,9 @@ public final class LaminartFrontEnd {
 
     public LaminartLattice lattice() { return lattice; }
 
+    /** The rows of eq 8's [D^(k)]+ (or eq 9's [-D^(k)]+ when not {@code positive}), k = 0 .. 2K - 1: for tests of the filters. */
+    SparseRows lobe(int k, boolean positive) { return positive ? dPos[k] : dNeg[k]; }
+
     /** Eq 3: G at source minus target offset. */
     static double gauss(int dr, int dc) {
         return Math.exp(-(dr * dr + dc * dc) / (2 * SIGMA1 * SIGMA1)) / (2 * Math.PI * SIGMA1 * SIGMA1); // eq 3 p. 20

@@ -350,4 +350,44 @@ class LaminartFrontEndTest {
         assertEquals(2f * .5f + .5f * 3f * 3f + 1.5f * .5f * .7f, mixedOut[0], 1e-6f);
         assertEquals(sum, mixedOut[1], 1e-6f);
     }
+
+    /** Eq 10 (R&G 2001 p. 22), written out again here: D at offset (dr rows, dc columns), sigma2 0.5, offset sigma2/2 along (cos th, sin th). */
+    static double eq10(double th, int dr, int dc) {
+        double s2 = .25, dl = .25;
+        double ax = dc + dl * Math.cos(th), ay = dr + dl * Math.sin(th), bx = dc - dl * Math.cos(th), by = dr - dl * Math.sin(th);
+        return (Math.exp(-(ax * ax + ay * ay) / (2 * s2)) - Math.exp(-(bx * bx + by * by) / (2 * s2))) / (2 * Math.PI * s2);
+    }
+
+    /**
+     * RDR-101 Step 1: at K = 2 the production front end's [D]+ (eq 8) and [-D]+ (eq 9) rows are, tap for tap, eq 10 at
+     * theta = pi k / K, k = 0 .. 2K - 1, radius 3, rounded to float, zero taps skipped; no tap is missing and none is extra.
+     */
+    @Test
+    void theTwoPlaneFiltersAreEq10ValueForValue() {
+        var lat = new LaminartLattice(9, 8, 2);
+        var front = new LaminartFrontEnd(lat, 1);
+        for (int k = 0; k < 4; k++) {
+            double th = Math.PI * k / 2;
+            for (boolean positive : new boolean[] {true, false}) {
+                var rows = front.lobe(k, positive);
+                int taps = 0;
+                for (int j = 0; j < lat.planeCells(); j++) {
+                    int r = j / lat.cols(), c = j % lat.cols(), at = rows.start()[j];
+                    for (int p = Math.max(0, r - 3); p <= Math.min(lat.rows() - 1, r + 3); p++) {
+                        for (int q = Math.max(0, c - 3); q <= Math.min(lat.cols() - 1, c + 3); q++) {
+                            double d = eq10(th, p - r, q - c);
+                            float want = (float) Math.max(positive ? d : -d, 0);
+                            if (want == 0f) continue;
+                            assertEquals(p * lat.cols() + q, rows.column()[at], "plane " + k + " target " + j + " tap " + at);
+                            assertEquals(want, rows.value()[at], 1e-7f * Math.abs(want), "eq 10, plane " + k + " target " + j + " tap " + at);
+                            at++;
+                            taps++;
+                        }
+                    }
+                    assertEquals(at, rows.start()[j + 1], "an extra tap at plane " + k + " target " + j);
+                }
+                assertTrue(taps > 0, "plane " + k + " has taps");
+            }
+        }
+    }
 }

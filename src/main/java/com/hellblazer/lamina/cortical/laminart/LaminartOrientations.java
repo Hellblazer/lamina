@@ -38,6 +38,17 @@ public final class LaminartOrientations {
     /** The print's orientation count. */
     public static final int PRINT_ORIENTATIONS = 2; // eq 10 p. 22: K = 2 in the present simulations
 
+    /** The other orientation count built (RDR-101): twelve planes, 15 degrees apart. */
+    public static final int TWELVE_ORIENTATIONS = 12; // RDR-101: K = 12, engineering
+
+    /** K is the print's 2 or RDR-101's 12; anything else is refused (lamina-82r.1; the jho K = 4 and 6 are reproducible at 38a5b80). */
+    static int checked(int k) {
+        if (k != PRINT_ORIENTATIONS && k != TWELVE_ORIENTATIONS) {
+            throw new IllegalArgumentException("K is " + PRINT_ORIENTATIONS + " or " + TWELVE_ORIENTATIONS + ", not " + k);
+        }
+        return k;
+    }
+
     private static final double SNAP = 1e-12; // engineering: a trig value this close to an integer is that integer, so K = 2 is exact
 
     /** The scale of every sum over source orientation: 2/K; exactly 1 at the print's K = 2. */
@@ -65,11 +76,11 @@ public final class LaminartOrientations {
     }
 
     /**
-     * The K-plane T matrix [source][target] from the printed two-plane one: the printed entries interpolated over the target's
+     * The K-plane T matrix [source][target] (K = 2 or 12, else {@link IllegalArgumentException}) from the printed two-plane one: the printed entries interpolated over the target's
      * angle (diagonal and off-diagonal) and over the source-target angle, times {@link #massScale}. K = 2 returns {@code t2}.
      */
     public static float[][] tMatrix(float[][] t2, int k) {
-        if (k == PRINT_ORIENTATIONS) return t2;
+        if (checked(k) == PRINT_ORIENTATIONS) return t2;
         float[][] out = new float[k][k];
         for (int target = 0; target < k; target++) {
             double c = snap(Math.cos(turn(target, k))), v = snap(c * c), h = 1 - v; // vertical and horizontal share of the target
@@ -85,7 +96,7 @@ public final class LaminartOrientations {
 
     /** The K-plane kernels of one area from its two-plane kernels (vertical plane 0 and horizontal plane 1 of {@code two}). */
     public static LaminartKernels kernels(LaminartKernels two, int k) {
-        if (k == PRINT_ORIENTATIONS) return two;
+        if (checked(k) == PRINT_ORIENTATIONS) return two;
         int wr = two.wRadius(), hr = two.hRadius();
         double[][][] wp = oriented(two.wPlus(), wr, k, true), wm = oriented(two.wMinus(), wr, k, true);
         double[][][] h = oriented(two.h(), hr, k, false);

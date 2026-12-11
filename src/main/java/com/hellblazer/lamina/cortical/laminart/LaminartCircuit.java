@@ -104,6 +104,20 @@ public final class LaminartCircuit {
         public Options withCGain(float v) { return new Options(wPlusScale, wMinusScale, hV1Scale, hV2Scale, tPlusV1Scale, tPlusV2Scale, tMinusScale, psi, gamma, lambda, phi, v); }
     }
 
+    /**
+     * The cross-orientation controls of RDR-101 at K = 12: {@code competitionGain} is A_m, the gain of eq 20's orientation
+     * competition m (Bhatt 2007 A.28; Step 5), and {@code normalizationGain} is the fallback pooled normalization N's gain,
+     * 0 (off) or 2.0 (Li 1998 A.6). A circuit at K = 2 takes {@code null}: it is the printed circuit, and a non-null cross there
+     * throws. At K = 12 a null cross is the circuit without the controls.
+     */
+    public record CrossOrientation(float competitionGain, float normalizationGain) {
+        public CrossOrientation {
+            if (!Float.isFinite(competitionGain) || competitionGain < 0f || !Float.isFinite(normalizationGain) || normalizationGain < 0f) {
+                throw new IllegalArgumentException("a gain must be finite and not negative: " + competitionGain + ", " + normalizationGain);
+            }
+        }
+    }
+
     /** One area's m, z, s, x, y state offsets and its five scratch reductions, in cells per member. */
     private record Area(int m, int z, int s, int x, int y, int wMinusM, int wPlusM, int hF, int tPlusS, int tMinusS) {
         /** Five state variables from {@code state} and five reductions from {@code scratch}, each nk cells. */
@@ -144,6 +158,19 @@ public final class LaminartCircuit {
     /** V1 and V2 with the capability levers of {@code options}; {@link Options#PRINT} is the printed circuit. */
     public LaminartCircuit(LaminartLattice lattice, int batch, LaminartKernels v1Kernels, LaminartKernels v2Kernels,
                            Options options) {
+        this(lattice, batch, v1Kernels, v2Kernels, options, null);
+    }
+
+    /**
+     * V1 and V2 with the capability levers of {@code options} and the cross-orientation controls of {@code cross} (RDR-101):
+     * {@code cross} is null at K = 2, where a non-null one throws {@link IllegalArgumentException}. The controls enter the
+     * equations in Step 5; until then a K = 12 circuit takes and ignores it.
+     */
+    public LaminartCircuit(LaminartLattice lattice, int batch, LaminartKernels v1Kernels, LaminartKernels v2Kernels,
+                           Options options, CrossOrientation cross) {
+        if (cross != null && lattice.orientations() == LaminartOrientations.PRINT_ORIENTATIONS) {
+            throw new IllegalArgumentException("K = 2 is the printed circuit: it takes no cross-orientation controls, got " + cross);
+        }
         if (lattice.orientations() < T_PLUS.length) {
             throw new IllegalArgumentException("T is " + T_PLUS.length + " x " + T_PLUS.length + ", lattice has "
                                                + lattice.orientations() + " orientations");

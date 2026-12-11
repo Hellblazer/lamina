@@ -123,4 +123,29 @@ class LaminartCircuitOptionsTest {
         assertThrows(IllegalArgumentException.class, () -> LaminartCapabilityKit.options(LaminartCapability.parse("x:wrap=1")));
         assertThrows(IllegalArgumentException.class, () -> LaminartCapabilityKit.options(LaminartCapability.parse("x:sp=10")));
     }
+
+    static LaminartCircuit crossCircuit(LaminartCircuit.CrossOrientation cross) {
+        return new LaminartCircuit(new LaminartLattice(12, 40, 2), 1, kernels(), kernels(), LaminartCircuit.Options.PRINT, cross);
+    }
+
+    /** RDR-101 Step 1: both K = 2 hashes pass unchanged through the constructor that takes a CrossOrientation, with cross == null. */
+    @Test
+    void bothPinnedHashesPassThroughTheCrossOrientationConstructor() {
+        assertEquals(PRE_OPTIONS_HASH, hash(crossCircuit(null)), "the 400-step hash at strength 0.25");
+        var run = strongRun(crossCircuit(null));
+        assertTrue(run.maxV1Z() > GAMMA_CG4 && run.maxV2Z() > GAMMA_CG4, "z passes Gamma in V1 and V2");
+        assertEquals(STRONG_HASH, run.hash(), "the strength 1, 1500-step hash");
+    }
+
+    @Test
+    void aCrossOrientationAtTwoPlanesThrows() {
+        assertThrows(IllegalArgumentException.class, () -> crossCircuit(new LaminartCircuit.CrossOrientation(2.5f, 0f)));
+        assertThrows(IllegalArgumentException.class, () -> crossCircuit(new LaminartCircuit.CrossOrientation(0f, 0f)), "even an all-zero cross is not null");
+    }
+
+    @Test
+    void aCrossOrientationGainMustBeFiniteAndNotNegative() {
+        assertThrows(IllegalArgumentException.class, () -> new LaminartCircuit.CrossOrientation(-1f, 0f));
+        assertThrows(IllegalArgumentException.class, () -> new LaminartCircuit.CrossOrientation(2.5f, Float.NaN));
+    }
 }
