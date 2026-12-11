@@ -1,75 +1,88 @@
 # LAMINART capability: C1 to C4 (lamina-n9v)
 
-Raizada and Grossberg 2001 (R&G) as printed does not hold a stable rest and does not complete contours without spreading
+Raizada and Grossberg 2001 (R&G), a model of two visual areas, V1 and V2, each with a layer 4 and a layer 2/3, does not hold a stable rest as printed (a stable rest is a state the circuit returns to and stays in when the input is blank) and does not complete contours without spreading (activity leaking away from the line being completed)
 (RDR-096 to RDR-098). This record tests one circuit setting, `g11n125`, against four capability tests declared before any run,
-on the FP64 copy and once on the production kit circuit (`LaminartCircuit`, FP32, built with `LaminartCircuit.Options`).
+on the FP64 copy (a double-precision version of the circuit) and once on the production kit circuit (`LaminartCircuit`, the single-precision FP32 version, built with `LaminartCircuit.Options`).
 
-Current verdict (47ee844, 2026-12-10): the capability bar is not met. On `core5-cg4`, five levers off print with the complex-cell gain at 4, C1, C2a, C3 and C4 hold
-on the kit and C2b does not. The C2b measure of record is the original-scale redraw (last paragraph below).
+Current verdict (47ee844, 2026-12-10): the capability bar (C1 to C4 all met on one setting) is not met. On `core5-cg4`, a setting with five levers moved off their printed values and the complex-cell gain (the scale of bottom-up drive) at 4, C1 (stable rest), C2a (contour completion), C3 (attention) and C4 (two orderings from R&G's Figs 1b and 3e) hold
+on the kit and C2b (graded contour integration along a path bent by 0, 30 and 60 degrees) does not. The C2b measure of record (the version the verdict is read from) is the original-scale redraw (last paragraph below).
 
-Result for `g11n125`: C1, C2a and C3 hold. C2b and C4 do not. The capability bar (all four on one setting) is not met.
+Result for `g11n125` (the earlier setting, with its levers moved off print as listed under The setting): C1, C2a and C3 hold. C2b and C4 do not. The capability bar (all four on one setting) is not met.
 
-Result of lamina-79q (below): five levers are enough, not eleven, and one of them lowered (`core5-cg4`, complex-cell gain 4 in place of
+Result of lamina-79q (below; an issue-tracker item for a lever-drop run): five levers are enough, not eleven, and one of them lowered (`core5-cg4`, complex-cell gain 4 in place of
 17.7) holds C1, C2a, C3 and C4 on the kit. C2b still fails: two of its three declared intervals clear zero, the 30-versus-60
-pairing straddles it. The capability bar (all four on one setting) is not met on C2b alone.
+pairing (whether 30-degree bends group more than 60-degree ones) straddles it. The capability bar (all four on one setting) is not met on C2b alone.
 
-Result of the C2b redraw at 40 x 96 (below, 2026-12-10; replaced as the measure of record by the original-scale redraw): the redrawn C2b is not met on `core5-cg4`. The contour gain, collinear minus staggered, is
+Result of the C2b redraw at 40 x 96 cells (a picture twice the original size; below, 2026-12-10; replaced as the measure of record by the original-scale redraw): the redrawn C2b is not met on `core5-cg4`. The contour gain (the response of the five path bars laid out in a line, minus their response when staggered off the line; gain(0), gain(30) and gain(60) are it for bars bent 0, 30 and 60 degrees) is
 indistinguishable from zero at 0 degrees (-0.0015 [-0.0036, 0.0006], n = 36), so the run does not reach the 30-versus-60 question.
 
-Result of the C2b redraw at original scale (below, 2026-12-10): the C2b measure the redraw defines at 20 x 48 is not met on `core5-cg4`, and it is
+Result of the C2b redraw at original scale (20 x 48 cells, below, 2026-12-10): the C2b measure the redraw defines at 20 x 48 is not met on `core5-cg4`, and it is
 the C2b measure of record. gain(0) is above zero (0.0183 [0.0129, 0.0238], n = 12), so the circuit does integrate a collinear path when the path is in
-the bipole's reach. gain(0) - gain(30) is above zero (0.0251 [0.0190, 0.0312]). gain(30) - gain(60) is below zero (-0.0127 [-0.0194, -0.0061]): 60 degrees
+the reach of the bipole (the layer 2/3 cell that fires for a boundary only when both of its flanks get support). gain(0) - gain(30) is above zero (0.0251 [0.0190, 0.0312]). gain(30) - gain(60) is below zero (-0.0127 [-0.0194, -0.0061]): 60 degrees
 gains more than 30. The run stopped at n = 12 on the declared early-stop rule.
 
-Result of lamina-jho (below, 2026-12-10): `core5-cg4` on six orientation planes (K = 6) does not meet C2b, C1, C2a, C3 or C4. gain(0) is below zero (-0.0089 [-0.0156, -0.0023], n = 24); the six-plane
-circuit sits on a saturated stored state (V2 about 0.67 everywhere), so contour gain has no room, and C1 to C4 fail with it. The two-plane circuit is unchanged and keeps its results above.
+Result of lamina-jho (below, 2026-12-10; an issue-tracker item): `core5-cg4` on six orientation planes (K = 6; a plane is the sheet of cells that prefers one edge orientation) does not meet C2b, C1, C2a, C3 or C4. gain(0) is below zero (-0.0089 [-0.0156, -0.0023], n = 24); the six-plane
+circuit sits on a saturated stored state (V2 about 0.67 everywhere, a ceiling the cells hold whatever the input), so contour gain has no room, and C1 to C4 fail with it. The two-plane circuit is unchanged and keeps its results above.
+
+## Tests in plain words
+
+- C1 (stable rest): with no input, the circuit settles to a quiet state, with no pyramid output above 0.2, from random speckle starts, from ghost-strip starts, and after the input is switched off. A small push must have shrunk to at most a fifth of its size after 1000 time units.
+- C2a (contour completion): a line of bars, whole or with a gap of 3 to 5 cells, is filled in across its gap, and nothing 3 or more cells from the line is above 0.2 in V1 or V2.
+- C2b (graded contour integration): five bars bent by 0, 30 or 60 degrees, among random distractors, group more when laid in a line than when staggered. The test needs that grouping above zero at 0 degrees, larger at 0 than at 30 degrees, and larger at 30 than at 60 degrees.
+- c2b, c2b2, c2b3 (three versions of C2b): c2b is the first version, drawn at 20 x 48 cells on a pixel raster, where each bar's pixel count changes with its angle. c2b2 redraws it on a 40 x 96 picture with each bar drawn the same way at every angle. c2b3 redraws it at the original 20 x 48 size and is the measure of record.
+- C3 (attention): of two equal bars, attending to one gives a response above 1 times the unattended one, and attention alone on a blank field leaves every cell at or below 0.2.
+- C4 (keep what works): bars with flankers respond more than bars without them (R&G Fig 1b), and the Fig 3e order holds (iso below cross below bar alone).
+- g11n125 (setting): the earlier setting, with its levers moved off print. It holds C1, C2a and C3, and does not hold C2b or C4.
+- core5-cg4 (setting): five levers moved off print, complex-cell gain 4. It holds C1, C2a, C3 and C4 on the kit, and does not hold C2b.
+- K = 2 (setting): two orientation planes, vertical and horizontal, as printed.
+- K = 6 (setting): core5-cg4 with six orientation planes. C2b, C1, C2a, C3 and C4 all fail on it.
+- K = 12 (setting): twelve orientation planes, the design in the last section. It was declared before any K = 12 run; the K = 2 reference is done and no K = 12 run is recorded yet.
 
 ## Tests
 
 The measures are in `LaminartCapability` (FP64 copy) and `LaminartCapabilityKit` (kit); the kit runs the same scenes, the same
-scoring and the same pass rules, and differs only in the driver. Output threshold z = 0.2 (R&G eq 13's Gamma as printed),
-fixed for every setting. "Met" for a pass proportion is an exact 95% lower bound of at least 0.70, which needs 11 passes of 11.
+scoring and the same pass rules, and differs only in the driver. Output threshold z = 0.2 (R&G eq 13's Gamma as printed, the level below which a pyramid's output is zero),
+fixed for every setting. "Met" for a pass proportion (the share of stimuli that pass) is an exact 95% lower bound (the least share the data is consistent with at 95%) of at least 0.70, which needs 11 passes of 11.
 
 | Test | Measure | Bar |
 |---|---|---|
-| C1 stable rest | blank input, no attention: 12 random speckle starts, 12 ghost-strip starts, stimulus offset, perturbation decay (1e-3 on z, m, s; difference at most 0.2 of its start after 1000 time units) | every z at or below 0.2 at the end; each family's lower bound at least 0.70 |
-| C2a contour completion | 12 x 52 lattice, line on rows 5-6, strength U[0.08, 0.30], half single lines, half two segments with a gap of 3 to 5 cells | interior above 0.2 in V2 plane 1, gap middle above 0.2, nothing at Chebyshev distance 3 or more from the line above 0.2 in V1 or V2; lower bound at least 0.70 |
-| C2b path among distractors (replaced 2026-12-10 by the redraw below; this row is the old measure, still selectable as `c2b`) | 20 x 48, a horizontal path of 5 bars among 18 random-angle distractors, path bars turned by +-0, 30, 60 degrees (Boutin et al. 2021; Field, Hayes and Hess design on a two-orientation lattice) | 95% t interval of Delta(0) above 0, and of the paired Delta(0)-Delta(30) and Delta(30)-Delta(60), where Delta is mean V2 path response minus mean distractor response |
-| C3 attention | two equal bars, attention peak 0.02 on one (Fig 4), against none | attended/none ratio above 1 with a 95% bootstrap interval in V1 and V2; attention alone on a blank field leaves every z at or below 0.2 (8 positions) |
-| C4 keep what works | Fig 1b flankers above no flankers at readout cells 17 and 18; Fig 3e iso below cross below bar alone | both orderings |
+| C1 stable rest | blank input, no attention: 12 random speckle starts (random initial patterns of activity), 12 ghost-strip starts (strips of activity as the starting state), stimulus offset (the input is switched off), perturbation decay (a push of 1e-3 on z, m and s, the layer 2/3 pyramid, layer 4 interneuron and layer 2/3 interneuron states; difference at most 0.2 of its start after 1000 time units) | every z at or below 0.2 at the end; each family's lower bound at least 0.70 |
+| C2a contour completion | 12 x 52 lattice (12 rows and 52 columns of cells), line on rows 5-6, strength U[0.08, 0.30] (a value drawn at random between 0.08 and 0.30), half single lines, half two segments with a gap of 3 to 5 cells | interior above 0.2 in V2 plane 1 (the horizontal plane at K = 2), gap middle above 0.2, nothing at Chebyshev distance 3 or more (cells counted as the larger of their row and column offset) from the line above 0.2 in V1 or V2; lower bound at least 0.70 |
+| C2b path among distractors (replaced 2026-12-10 by the redraw below; this row is the old measure, still selectable as `c2b`) | 20 x 48, a horizontal path of 5 bars among 18 random-angle distractors (other bars, not on the path), path bars turned by +-0, 30, 60 degrees (Boutin et al. 2021; Field, Hayes and Hess design on a two-orientation lattice) | 95% t interval (a range for the mean of paired differences across stimuli) of Delta(0) above 0, and of the paired Delta(0)-Delta(30) and Delta(30)-Delta(60), where Delta is mean V2 path response minus mean distractor response |
+| C3 attention | two equal bars, attention (an extra input with peak 0.02 on one bar; R&G Fig 4), against none | attended/none ratio (response with attention over response without) above 1, with a 95% bootstrap interval (a range from resampling the stimuli) in V1 and V2; attention alone on a blank field leaves every z at or below 0.2 (8 positions) |
+| C4 keep what works | Fig 1b flankers (extra bars beside the target) above no flankers at readout cells 17 and 18 (the two cells whose output is read); Fig 3e iso below cross below bar alone (iso and cross are the iso-oriented and cross-oriented flanker arrangements) | both orderings |
 
-Sampling is sequential: 12 stimuli, then 12 more where an interval straddled its bar, to 36. Stimuli are drawn by index from a
-fixed seed (1), so an extended run contains the earlier samples. All FP64 runs are speed 1 (the delta_m and delta_z multiplier
-that the search used at 10 is not in any confirmation).
+Sampling is sequential: 12 stimuli (one generated input each), then 12 more where an interval straddled its bar, to 36. Stimuli are drawn by index from a
+fixed seed (1, a starting value for the random draws, so a run repeats), so an extended run contains the earlier samples. U[a, b] is a uniform random draw between a and b. All FP64 runs are speed 1 (the multiplier on the m and z step sizes, delta_m and delta_z, which the search set to 10; no confirmation uses 10).
 
 ## The setting
 
-Print is the default of everything. `g11n125` moves these levers (kit `LaminartCircuit.Options` field / FP64 key):
+Print is the default of everything (print means the values as the papers printed them). `g11n125` moves these levers (a lever is one parameter moved off its printed value; each is named by its kit `LaminartCircuit.Options` field, or its FP64 key):
 
 | Lever | Print | g11n125 | Source |
 |---|---|---|---|
-| W+ scale (`wPlusScale`, wp) | 1 | 0.5254 | G&W 2001 (CerCor) name C3, the W+ scale, as a stability parameter; W+ reduced 50% keeps their bipole rule, 60% loses it (ledger N6, N7). The value is from the search. |
-| W- scale (`wMinusScale`, wm) | 1 | 3.9212 | No paper source for the direction or size. R&G say W- is "a little stronger" than W+ and the digitized ratio is already about 8 (ledger, mismatch 5); with W+ at 0.53 the ratio here is about 60. RDR-098 tried W- scales below 1 (x0.2 was its text-supported setting); this setting went up. From the search. |
+| W+ scale (`wPlusScale`, wp; W+ is the kernel by which layer 4 interneurons inhibit the pyramids) | 1 | 0.5254 | G&W 2001 (CerCor, Grossberg and Williamson 2001) name the W+ scale C3 (their own parameter label, not the test C3) as a stability parameter; W+ reduced 50% keeps their bipole rule, 60% loses it (ledger N6, N7). The value is from the search. |
+| W- scale (`wMinusScale`, wm; W- is the kernel between layer 4 interneurons) | 1 | 3.9212 | No paper source for the direction or size. R&G say W- is "a little stronger" than W+ and the ratio read off the paper's figures is already about 8 (ledger, mismatch 5); with W+ at 0.53 the ratio here is about 60. RDR-098 (an earlier design record) tried W- scales below 1 (x0.2 was its text-supported setting); this setting went up. From the search. |
 | complex-cell gain (`cGain`, cg) | 1 | 17.7277 | Scales C of eq 12, the bottom-up drive into layers 6 and 4. G&W's pooled C carries an omega correction (omega 6) that R&G 2001 omit, so a bottom-up gain has precedent in kind; the size is from the search. |
-| lambda (eq 20) | 1.5 | 0.9897 | R&G and TR-98 print 1.5, G&W CerCor and TR-00 print 1.25; 0.99 matches neither. From the search. |
-| H_V1, H_V2 scale | 1, 1 | 0.9429, 0.9429 | None. From the search. |
-| V1 T+ scale (`tPlusV1Scale`, tp1) | 1 | 0.7801 | G&W: T+ reduced 30% keeps the bipole rule, 50% partly loses it, tau named a stability parameter (ledger N6, N7). 22% is inside the tolerated band; the value is from the search. |
+| lambda (eq 20; the gain on layer 4 output feeding layer 2/3) | 1.5 | 0.9897 | R&G and TR-98 print 1.5, G&W CerCor and TR-00 print 1.25; 0.99 matches neither. From the search. |
+| H scale (H_V1, H_V2; H is the horizontal kernel by which pyramids excite each other) | 1, 1 | 0.9429, 0.9429 | None. From the search. |
+| V1 T+ scale (`tPlusV1Scale`, tp1; T+ is an interneuron kernel, eqs 20 and 21) | 1 | 0.7801 | G&W: T+ reduced 30% keeps the bipole rule, 50% partly loses it, tau named a stability parameter (ledger N6, N7). 22% is inside the tolerated band; the value is from the search. |
 | V2 T+ scale (`tPlusV2Scale`, tp2) | 0.625 | 0.6296 | The printed 0.625 within 1%; not a departure in effect. |
-| T- scale (`tMinusScale`, tm) | 1 | 1.172 | None. The T values were self-organized under G&W's different layer 2/3 equation (ledger N8), so a rescale is plausible, but the amount is from the search. |
-| psi (eq 20) | 0.5 | 0.5551 | None. From the search. |
-| Gamma (eq 13, every F, both areas) | 0.2 | 0.2582 | R&G: smaller Gamma allows stronger grouping, larger needs stronger attention; G&W use 0.1. This setting goes the other way. From the search. |
+| T- scale (`tMinusScale`, tm; T- is the other interneuron kernel, eqs 20 and 21) | 1 | 1.172 | None. The T values were self-organized under G&W's different layer 2/3 equation (ledger N8), so a rescale is plausible, but the amount is from the search. |
+| psi (eq 20; the shunting floor) | 0.5 | 0.5551 | None. From the search. |
+| Gamma (eq 13; the output threshold, for every F in both areas) | 0.2 | 0.2582 | R&G: smaller Gamma allows stronger grouping, larger needs stronger attention; G&W use 0.1. This setting goes the other way. From the search. |
 | phi (eqs 14, 22) | 2 | 2.1942 | None. From the search. |
 
 Ten levers are off print (H counted once for both areas; the V2 T+ scale is within 1% of the print). Two of them (W+ and V1 T+)
-sit inside G&W's published tolerance and are named by them as stability parameters; the other eight, and every value, are what a search found. The search (cross-entropy, 12 generations of 192
-settings, lab-remote) scored C1 starts and C2a lines only, at delta_m and delta_z times 10, then this record re-ran the
+sit inside G&W's published tolerance and are named by them as stability parameters; the other eight, and every value, are what a search found. The search (a cross-entropy search, which samples settings, keeps the best and samples again near them; 12 generations of 192
+settings, through lab-remote, the job launcher) scored C1 starts and C2a lines only, at delta_m and delta_z times 10, then this record re-ran the
 best one at speed 1. It did not score C2b, C3 or C4, so a pass on C3 here was not selected for.
 
 Not minimised: whether each of the eleven is needed was not tested (owner direction, time-box). That is the follow-up.
 
 ## Results, g11n125
 
-`out/confirm-g11n125.txt` and `out/followup-g11n125.txt` hold the raw runs (FP64 and kit).
+`out/confirm-g11n125.txt` and `out/followup-g11n125.txt` hold the raw runs (FP64 and kit). Each cell reads as passes out of samples (12/12), with the exact 95% lower bound on that share where one is given. C2b cells give Delta (the mean V2 response to the path minus the mean response to the distractors) at 0 degrees, and paired differences between angles (0-30 is Delta(0) minus Delta(30)). C3 is the attended over unattended ratio. C4 gives the Fig 1b and Fig 3e readouts defined under Tests.
 
 | Test | FP64 copy, speed 1 | Kit circuit (FP32) | Verdict |
 |---|---|---|---|
@@ -88,7 +101,7 @@ Readings the table does not carry:
   under 0.2). Gaps of 3 to 5 cells are filled in 12 of 12, but the filled cell sits just above threshold (gap middle V2 mean 0.27,
   the 4- and 5-cell gaps at about 0.23).
 - C2b: path response beats distractors at 0 degrees by a margin whose lower bound is 0.004, and the 0-30 pairing clears zero by
-  0.0001. Response at 60 degrees of jitter is above response at 30, the reverse of the declared order. On a two-orientation lattice a
+  0.0001. Response for path bars bent 60 degrees is above response for bars bent 30 degrees, the reverse of the declared order. On a two-orientation lattice (a grid with only vertical and horizontal planes) a
   60-degree bar is closer to the vertical plane, so the measure may partly reflect the lattice; that was not tested.
   Whether more samples change it was not needed to decide: the 30-60 interval is below zero.
 - C3: attention enhances the attended bar by 1.3% in V1 and 2.1% in V2. The ratio interval is above 1 as declared, and the
@@ -104,8 +117,8 @@ FP64 copy, speed 1, run in this session (C3, C4; `out/followup-g11n125.txt`):
 
 | Test | Print |
 |---|---|
-| C3 | NOT met: attended/none V1 0.683 [0.637, 0.735], V2 1.032 [1.007, 1.059]; 1 of 12 pairs converged by t 2500, so the ratios are mid-run values; attention alone subthreshold (max z 0.140) |
-| C4 | met: Fig 1b with flankers 0.2245 / 0.3061, without 0.1569 / 0.1709; Fig 3e alone 0.1583, cross 0.1524, iso 0.0995. FIG1_LOW_ALONE and FIG3C had not converged at t 2500 |
+| C3 | NOT met: attended/none V1 0.683 [0.637, 0.735], V2 1.032 [1.007, 1.059]; 1 of 12 pairs settled (stopped changing) by t 2500, so the ratios are mid-run values; attention alone subthreshold (max z 0.140) |
+| C4 | met: Fig 1b with flankers 0.2245 / 0.3061, without 0.1569 / 0.1709; Fig 3e alone 0.1583, cross 0.1524, iso 0.0995. FIG1_LOW_ALONE and FIG3C had not settled at t 2500 (simulated time) |
 
 From the checkpoint before the restart (smaller samples, not rerun here): print C1 speckle 0/6, strip 0/6, offset 0/4, decay 4/4 (spread
 ghost states persist); print C2a fails by spread. C2b was not run on the print.
@@ -115,11 +128,11 @@ So `g11n125` holds C1, C2a and C3's enhancement where the print does not (the pr
 ## lamina-79q: lever drop, the C2b diagnosis, and a setting with five levers
 
 Kit circuit (FP32), speed 1, the same measures and sampling as above, seed 1. Raw output is in `out/lever-drop-and-c2b-diag.txt`,
-`out/core5-sweep-and-scramble.txt` and `out/core5-cg4.txt`; the specs are `out/*.spec`; `minimal.sh` runs them.
+`out/core5-sweep-and-scramble.txt` and `out/core5-cg4.txt`; the specs (run descriptions, one task per setting and measure) are `out/*.spec`; `minimal.sh` runs them.
 
 ### Lever drop
 
-`g11n125` with one lever put back at print each time (H counts as one lever, both areas). C4 is the Fig 1b ordering (readout cell
+`g11n125` with one lever put back at print each time (each returned to its printed value in turn; H counts as one lever, both areas). C4 is the Fig 1b ordering (readout cell
 17 with flankers / without) and the Fig 3e ordering; C2a is passes / samples with the exact 95% lower bound; C3 is the
 attended/none ratio, V1 and V2.
 
@@ -141,10 +154,10 @@ attended/none ratio, V1 and V2.
 
 Readings:
 
-- No single lever restores Fig 1b. Every one-lever return leaves the flanker effect suppressive.
+- No single lever restores Fig 1b. Every one-lever return leaves the flanker effect suppressive (the flankers lower the readout).
 - Six levers are not needed for C2a, C3 or the Fig 3e ordering: W-, the H scales, V2 T+, psi, T- and phi. W- is exactly inert on
-  this scene set: the three measures match `g11n125` in every printed digit. (Eq 19 passes W- m through the Hill function with
-  exponent 6 and knee 1.1, so a scale on W- changes nothing while m stays well under the knee; that reading was not checked
+  this scene set: the three measures match `g11n125` in every printed digit. (Eq 19 passes W- m through the Hill signal (a sigmoid with
+  exponent 6 and knee 1.1), so a scale on W- changes nothing while m stays well under the knee; that reading was not checked
   against the m values.) The other five change C2a, C3 and C4 by a sample or in the fourth digit.
 - Five levers are needed for C2a: W+ (4/12 without it), the complex-cell gain (9/24), lambda (9/24), V1 T+ (19/36), Gamma (0/12).
 - The print's C2a is 0/12 and its Fig 1b is held, so the complex-cell gain, which `g11n125` set to 17.7, is the lever tied to
@@ -192,9 +205,9 @@ Departures from print, five levers (the other seven of `g11n125` are at print):
 |---|---|---|---|
 | W+ scale (`wPlusScale`) | 1 | 0.5254 | G&W 2001 (CerCor) name the W+ scale as a stability parameter: W+ reduced 50% keeps their bipole rule, 60% loses it (ledger N6, N7). This is 47% down, inside the band; the value is from the search. |
 | complex-cell gain (`cGain`) | 1 | 4 | Scales C of eq 12. G&W's pooled C carries an omega correction (omega 6) that R&G 2001 omit, so a bottom-up gain has precedent in kind; the size is from the sweep above (Fig 1b needs 3 to 8). |
-| lambda (eq 20) | 1.5 | 0.9897 | R&G and TR-98 print 1.5, G&W CerCor and TR-00 print 1.25; 0.99 matches neither. From the search. |
+| lambda (eq 20; the gain on layer 4 output feeding layer 2/3) | 1.5 | 0.9897 | R&G and TR-98 print 1.5, G&W CerCor and TR-00 print 1.25; 0.99 matches neither. From the search. |
 | V1 T+ scale (`tPlusV1Scale`) | 1 | 0.7801 | G&W: T+ reduced 30% keeps the bipole rule, 50% partly loses it, tau named a stability parameter (ledger N6, N7). 22% is inside the band; the value is from the search. |
-| Gamma (eq 13, every F, both areas) | 0.2 | 0.2582 | R&G: smaller Gamma allows stronger grouping, larger needs stronger attention; G&W use 0.1. This setting goes the other way. From the search. |
+| Gamma (eq 13; the output threshold, for every F in both areas) | 0.2 | 0.2582 | R&G: smaller Gamma allows stronger grouping, larger needs stronger attention; G&W use 0.1. This setting goes the other way. From the search. |
 
 Two of the five (W+, V1 T+) sit inside G&W's published tolerance. The other three have no paper source for the value, and Gamma
 moves against both papers' direction. All five values except the gain are the searched values of `g11n125`, not re-searched here.
@@ -202,18 +215,18 @@ moves against both papers' direction. All five values except the gain are the se
 ### C2b diagnosis (the two-orientation lattice)
 
 Hypothesis from the earlier record: on a lattice with two orientations a 60-degree bar is closer to the vertical plane, so the
-declared 30-then-60 ordering partly measures the lattice. Tested on `g11n125` (24 stimuli, jitters 0 to 90 in steps of 15, the
+declared 30-then-60 ordering partly measures the lattice. Tested on `g11n125` (24 stimuli, jitters (the angle each path bar is turned by) 0 to 90 in steps of 15, the
 response of one isolated bar at the same angles, then a collinear-versus-staggered control), `out/lever-drop-and-c2b-diag.txt` and
 `out/core5-sweep-and-scramble.txt`:
 
-- The raster collapses angles and changes the footprint. For the path elements (centres on half-integers) jitters 0 and 15 give
+- The raster (the pixel grid the bars are drawn on) collapses angles and changes the footprint (the pixels each bar covers). For the path elements (centres on half-integers) jitters 0 and 15 give
   the same Delta in all 24 stimuli, to four digits, and so do 75 and 90, so those pairs are the same pixels. For the isolated bar
   (centre row 9.5, column 24) the pixel counts are 10, 6, 10, 6, 8, 8, 12 at 0, 15, 30, 45, 60, 75, 90 degrees, and 60 and 75
   give the same response. A bar's footprint changes with its angle, so the response changes with it.
 - The order is reversed with no path at all. One isolated bar of strength 0.2 gives a V2 response in its dominant plane of 0.272
   at 30 degrees and 0.377 at 60, so the 60-degree element is the stronger one before any context acts. The path Delta
   (path elements minus the same distractors) reads 0.011 at 30 and 0.027 at 60, in the same direction.
-- A non-collinear control does no worse than the path. At jitter 90 the path elements are vertical bars side by side, which
+- A non-collinear control (bars side by side, not lined up) does no worse than the path. At jitter 90 the path elements are vertical bars side by side, which
   gives no collinear support; Delta there is 0.032, above Delta at 0 (0.025). So Delta does not isolate contour integration.
 - Control with the footprint fixed: the same elements as a collinear row and as a staggered row (alternate bars 3 rows up and
   down, whole-row shifts, so every footprint is unchanged). The contour gain (collinear minus staggered, mean path-element
@@ -241,23 +254,23 @@ can has an interval that includes zero at n = 24. No lever was searched for C2b;
 
 The owner approved a redraw of the C2b stimulus and measure after the diagnosis above. This section replaces the old C2b measure
 (the 20 x 48 path among 18 random-angle distractors, scored by Delta). The old measure stays selectable as `c2b` and its record
-above stands. The new one is `c2b2` in the kit. Everything below is fixed before the first circuit run on it.
+above stands. The new one is `c2b2` in the kit (the redraw on the 40 x 96 picture). Everything below is fixed before the first circuit run on it (a declaration is the test, its rules and its stopping rule, written before the run).
 
 Why the old one fails as a test: the raster gave each bar 6 to 12 pixels depending on its angle, with 0/15 and 75/90 on the same
 pixels, and the two-orientation lattice makes an element's own response depend on its angle. Delta, path minus distractors, then
 measures the element, not contour integration. The redraw holds every element's rendering fixed and takes the difference between a
 collinear and a staggered arrangement of the same elements.
 
-Stimulus (`LaminartC2bRedraw`, test side):
+Stimulus (`LaminartC2bRedraw`, test code, not the circuit):
 
 - The canvas is 40 x 96 cells, twice the old 20 x 48 in each direction. All lengths are doubled: bar half length 4 and half thickness 2
   (an 8 x 4 bar, area 32), path spacing 16, minimum centre distance between elements 10. Coordinates are continuous, pixel (r, c) covering
   [r, r+1) x [c, c+1).
 - Each element is drawn at 8 x 8 subsamples per pixel, the coverage is box-filtered to the pixel, and the element is then scaled so that its
-  summed luminance is exactly strength x 32 at every angle (the scale is about 1; it only removes the discretisation error of the coverage).
+  summed luminance (the total brightness of its pixels) is exactly strength x 32 at every angle (the scale is about 1; it only removes the discretisation error of the coverage).
   Path elements and distractors alike.
 - A stimulus has a strength U[0.10, 0.30], a path of 5 elements at spacing 16 whose centres lie on pixel edges (row 12 to 28, first column 12 to
-  22, both in steps of 2), each turned by its own sign (random, fixed per stimulus) times beta, beta in {0, 30, 60} degrees, and distractors
+  22, both in steps of 2), each turned by its own sign (random, fixed per stimulus) times beta (the bend angle), beta in {0, 30, 60} degrees, and distractors
   at random angles U[0, 180). Distractor centres are integers, rows 5 to 35, columns 5 to 91, at least 10 from every path centre in either
   arrangement and from each other. The old count of 18 doubled is 36 attempts; at this minimum distance the canvas takes fewer (50000
   tries, then stop). The render check below reports the count.
@@ -265,7 +278,7 @@ Stimulus (`LaminartC2bRedraw`, test side):
   equivalent of the diagnostic's 3. A shift of whole rows leaves each rendering the same pixel pattern, translated, and the distractors are the same
   rasters in both arms.
 
-Measure: the response of an element is the luminance-weighted mean, over its pixels, of the larger of [z]+ in the two V2 planes (the kit's
+Measure: the response of an element is the luminance-weighted mean, over its pixels, of the larger of [z]+ (the positive part of the layer 2/3 pyramid's activity z) in the two V2 planes (the kit's
 element response, weighted by the rendered luminance). The contour gain of one stimulus at beta is the mean response of the five path
 elements in the collinear arrangement minus the same in the staggered arrangement, both settled to rest on the kit as in the other measures
 (dt 0.1, rate tolerance 1e-5, cap t 2500).
@@ -280,7 +293,7 @@ Diagnostics, no verdict: the response of one isolated element (strength 0.2, cen
 new rendering, V1 and V2, by plane; the old Delta (path minus distractor mean, collinear arrangement) at beta 0, 30, 60 on the new stimuli with
 its three old intervals; the contour gain in V1.
 
-A risk declared before the run: the W+ kernel is 13 x 13 cells (reach 6) and is not rescaled with the picture. The end-to-end gap between
+A risk declared before the run: the W+ kernel (the weight pattern a cell sends to its neighbours; here 13 x 13 cells, reaching 6 cells out) is not rescaled with the picture. The end-to-end gap between
 collinear bars is 8 cells here against 4 in the old stimulus, so a bar end sees its neighbour only through the middle of the gap. A
 gain(0) interval that does not clear zero would then say the kernel does not reach, not that the circuit does not integrate, and would say nothing about 30
 against 60. The test is run as the owner approved it.
@@ -291,7 +304,7 @@ two-bar scenes, C4 the Fig 1b and Fig 3 stimuli; the path renderer is used by th
 
 ### Render check (before the run)
 
-`out/c2b-redraw-render-check.txt`, no circuit, seed 1001, the first 36 stimuli, each at beta 0, 30, 60 in both arrangements (4266 elements):
+A render check draws the stimuli and tests the drawing rules, with no circuit: `out/c2b-redraw-render-check.txt`, seed 1001, the first 36 stimuli, each at beta 0, 30, 60 in both arrangements (4266 elements):
 
 - Summed luminance of an element: strength x 32 at every angle; the largest deviation over all 4266 elements is 9e-16. For the isolated element at
   strength 0.2 it is 6.4000 at 0, 15, 30, 45, 60, 75 and 90 degrees.
@@ -301,11 +314,11 @@ two-bar scenes, C4 the Fig 1b and Fig 3 stimuli; the path renderer is used by th
 - Staggered path elements equal their collinear twin, pixel for pixel and in luminance, after a shift of 6 rows (largest difference 0.0). The
   distractor rasters are the same in both arms (0.0).
 - Distractors placed per stimulus: min 11, mean 14.8, max 19 (of 36 attempts). The smallest centre distance between two elements drawn together
-  is 10.00. No two elements share a pixel (render throws if they do); none leaves the image.
+  is 10.00. No two elements share a pixel (the render stops with an error if they do); none leaves the image.
 
 ### Result of the redraw, `core5-cg4`, kit, speed 1, seed 1001, one run
 
-Raw output: `out/c2b-redraw-core5-cg4.txt`. The cap was reached (n = 36): at 12 and 24 no interval had its upper end below zero and not all three were above it. The run took 11192 s on lab-m (qwent).
+Raw output: `out/c2b-redraw-core5-cg4.txt`. The cap was reached (n = 36, the most stimuli a run may use): at 12 and 24 no interval had its upper end below zero and not all three were above it. The run took 11192 s on lab-m (an 8-core, 16 GB job class) on qwent (a lab host).
 
 | Contour gain (V2, collinear minus staggered) | Mean [95% t interval], n = 36 |
 |---|---|
@@ -324,7 +337,7 @@ lever search, and a test needs a different stimulus (a spacing set in kernel uni
 
 Diagnostics, no verdict:
 
-- Isolated element, strength 0.2, centre (20, 48), V2 larger-of-planes (luminance-weighted): 0.1576, 0.1577, 0.1422, 0.1581, 0.1354, 0.1485, 0.1544 at 0, 15, 30, 45, 60, 75, 90 degrees
+- Isolated element, strength 0.2, centre (20, 48), V2 larger-of-planes (the larger of the two V2 planes at each pixel, weighted by brightness): 0.1576, 0.1577, 0.1422, 0.1581, 0.1354, 0.1485, 0.1544 at 0, 15, 30, 45, 60, 75, 90 degrees
   (V1: 0.1998, 0.1955, 0.1935, 0.2174, 0.1890, 0.1902, 0.1992). The spread in V2 is 0.135 to 0.158. Under the old rendering one bar read 0.272 at 30 and 0.377 at 60 (g11n125). Under the
   new one 30 is above 60 by 0.007. V2 plane 1 (horizontal) leads at 0, 15, 30 and 45 degrees and plane 0 at 75 and 90; the two planes are nearly equal at 60.
 - The old Delta (path minus distractor mean, collinear arrangement) on the new stimuli: Delta(0) 0.0221 [0.0113, 0.0329], Delta(30) -0.0102 [-0.0133, -0.0071], Delta(60) -0.0152 [-0.0192, -0.0112];
@@ -338,7 +351,7 @@ reading at this geometry.
 ## C2b redraw at original scale (declared 2026-12-10, before any run)
 
 The owner approved one rerun of the C2b redraw at the original 20 x 48 scale, after the 40 x 96 result above (gain(0) -0.0015
-[-0.0036, 0.0006], n = 36). This section replaces the 40 x 96 declaration as the C2b measure. That declaration and its result stay as
+[-0.0036, 0.0006], n = 36). This section replaces the 40 x 96 declaration as the C2b measure (a declaration is the test, its rules and its stopping rule, written before the run). That declaration and its result stay as
 recorded; its measure stays selectable as `c2b2`, the old C2b as `c2b`. The new measure is `c2b3` in the kit. Everything below is fixed
 before the first circuit run on it; one run, and no variant after it.
 
@@ -351,7 +364,7 @@ Stimulus (`LaminartC2bRedraw.ORIGINAL`, test side). The numbers are the old C2b'
 PATH_N 5, PATH_SPACING 8, DIST_N 18, ELEM_HALF_LEN 2, ELEM_HALF_THICK 1, minimum distance 5.0) and converted from the old index
 coordinates (pixel r at r) to the redraw's continuous coordinates (pixel r covers [r, r+1)) by adding 0.5:
 
-- Canvas 20 x 48. Bars 4 x 2 (half length 2, half thickness 1, area 8), a path of 5 at spacing 8, so the end-to-end gap is 4. Coordinates
+- Canvas 20 x 48. Bars 4 x 2 (half length 2, half thickness 1, area 8), a path of 5 at spacing 8, so the end-to-end gap (the empty space between the ends of two bars in a line) is 4. Coordinates
   are continuous; path centres lie on pixel edges.
 - Path first row 6 to 14 and first column 6 to 11, both in steps of 1. The old measure drew rows 5.5 to 14.5 (index), which is 6 to 15 here;
   a bar at row 15 in the staggered arm (row 18) would leave the canvas (18 + 2.24 > 20), so the range stops at 14 (9 values, as the 40 x 96
@@ -366,7 +379,7 @@ coordinates (pixel r at r) to the redraw's continuous coordinates (pixel r cover
   36 stimuli (4147 of 9000 over 3000). The 40 x 96 picture, at 10 and half extent 4.47, had none. A distractor is therefore also rejected when its rendered
   pixels coincide with a pixel of any path element as rendered at beta 0, 30 or 60 in either arrangement, or of a distractor already placed.
   The minimum centre distance of 5 stays. The rule applies to the original-scale geometry only; the 40 x 96 stimulus is unchanged.
-- Path elements are turned by their own sign (random, fixed per stimulus) times beta, beta in {0, 30, 60} degrees; strength U[0.10, 0.30].
+- Path elements are turned by their own sign (random, fixed per stimulus) times beta (the bend angle), beta in {0, 30, 60} degrees; strength U[0.10, 0.30].
 - Rendering: each element at 8 x 8 subsamples per pixel, box-filtered to the pixel, then scaled so its summed luminance is exactly strength x 8
   at every angle. Path elements and distractors alike.
 - Staggered arrangement: the same five elements at the same angles, element i moved 3 rows down (i even) or up (i odd). This is the original-scale equivalent
@@ -376,7 +389,7 @@ coordinates (pixel r at r) to the redraw's continuous coordinates (pixel r cover
   and the smallest shift that passes is taken if it does not (declared now, before the check).
 
 Measure, intervals and sampling: those of the 40 x 96 declaration, unchanged. The response of an element is the luminance-weighted mean, over
-its pixels, of the larger of [z]+ in the two V2 planes; the contour gain of one stimulus at beta is the mean response of the five path
+its pixels, of the larger of [z]+ (the positive part of the layer 2/3 pyramid's activity z) in the two V2 planes; the contour gain of one stimulus at beta is the mean response of the five path
 elements collinear minus staggered, both settled to rest on the kit (dt 0.1, rate tolerance 1e-5, cap t 2500). Three paired 95% t intervals over
 stimuli: gain(0) above 0; gain(0) minus gain(30) above 0; gain(30) minus gain(60) above 0. 12 stimuli, 12 more while an interval straddles
 zero, cap 36, stopping early when an upper end is below zero. Fresh seed 2001: stimulus i draws from `rng(2001, i)`. C2b is met when all
@@ -410,8 +423,8 @@ The end-to-end gap (4) is within the W+ reach (6). C1, C2a, C3 and C4 do not cal
 
 ### Result of the redraw at original scale, `core5-cg4`, kit, speed 1, seed 2001, one run
 
-Raw output: `out/c2b3-core5-cg4.txt`. The run stopped at n = 12: the upper end of the gain(30) - gain(60) interval is below zero, which the declared rule treats as clearly failed.
-It ran on hellmini (lab-mac-m, macOS), 598 s; the earlier C2b runs were on Linux hosts (a Math intrinsic could differ in the last digits; not checked).
+Raw output: `out/c2b3-core5-cg4.txt`. The run stopped at n = 12: the upper end (the top of the 95% interval) of the gain(30) - gain(60) interval is below zero, which the declared rule treats as clearly failed.
+It ran on hellmini (a macOS machine in the lab, job class lab-mac-m), 598 s; the earlier C2b runs were on Linux hosts (a Math intrinsic could differ in the last digits; not checked).
 
 | Contour gain (V2, collinear minus staggered) | Mean [95% t interval], n = 12 |
 |---|---|
@@ -431,7 +444,7 @@ from 30 to 60. No further variants are run.
 
 Diagnostics, no verdict:
 
-- Isolated element, strength 0.2, centre (10, 24), V2 larger-of-planes (luminance-weighted): 0.3898, 0.2994, 0.2294, 0.1986, 0.2304, 0.3027, 0.3786 at 0, 15, 30, 45, 60, 75, 90 degrees
+- Isolated element, strength 0.2, centre (10, 24), V2 larger-of-planes (the larger of the two V2 planes at each pixel, weighted by brightness): 0.3898, 0.2994, 0.2294, 0.1986, 0.2304, 0.3027, 0.3786 at 0, 15, 30, 45, 60, 75, 90 degrees
   (V1: 0.3927, 0.3498, 0.2778, 0.2646, 0.2776, 0.3476, 0.3847). V2 plane 1 (horizontal) leads at 0, 15 and 30 and plane 0 at 75 and 90; the planes are about equal at 45 and 60. The response is nearly symmetric about
   45 degrees (0 and 90: 0.390, 0.379; 15 and 75: 0.299, 0.303), and 30 and 60 degrees are matched (0.2294 and 0.2304), so the 30-versus-60 comparison here is between context effects of elements with the same own response.
   The spread across angles (0.199 to 0.390) is larger than at 40 x 96 (0.135 to 0.158): the bar is 8 pixels at 0 and 90 degrees and 14 to 18 in between.
@@ -449,11 +462,11 @@ degrees project onto the same two planes. This section runs the same measure on 
 
 ### What the print uses
 
-The print has two orientations. R&G 2001 (TR-00-008, T3 `knowledge__art-papers`, chunk `b43b18e8`), after eq 10 (D at angle theta = pi (k-1) / K, k = 1 to 2K, "K being the total
+The print has two orientations. R&G 2001 (TR-00-008, the indexed paper store T3, `knowledge__art-papers`, chunk `b43b18e8` (a passage id)), after eq 10 (D, the oriented filter, at angle theta = pi (k-1) / K, k = 1 to 2K, "K being the total
 number of orientations"): "For simplicity, the number of orientations was set to K = 2 (vertical and horizontal) in the present simulations." G&W (TR-2000, chunk `eec86b61`):
 "In order to make the computer simulations tractable, the model presently represents only two orientations (vertical and horizontal)", and "If the model represented
 intermediate orientations as well, then the relative iso-orientation bias would be smaller". The G&W kernel figure caption (chunk `02ebbffc`) shows the kernels of the vertical cells and
-says those of the horizontal cells are not shown. R&G's own kernels (Figs 7 and 8, digitized in `src/test/resources/.../kernels`) are drawn for the vertical plane, and the circuit already takes the
+says those of the horizontal cells are not shown. R&G's own kernels (the weight patterns of their connections; Figs 7 and 8, read off the figures into numbers in `src/test/resources/.../kernels`) are drawn for the vertical plane, and the circuit already takes the
 horizontal ones as the quarter turn of them (`rot90`). T+ and T- (eqs 20 and 21) are printed as 2 x 2 tables.
 
 So the print gives a formula for the oriented filters at any K (eq 10; `LaminartFrontEnd` already builds them for any K) and gives no bipole kernel (W+, W-, H) or T entry for a plane
@@ -467,9 +480,9 @@ other than vertical and horizontal. Every K > 2 kernel below is an engineering c
 | Choice | What it is | Why |
 |---|---|---|
 | Rotation | A plane's W+, W- and H are the vertical plane's kernel turned to it, sampled by bilinear interpolation of the digitized grid (0 beyond it), support radius unchanged, then rescaled to the unturned kernel's mass (no rescale for a multiple of 90 degrees). The turn is taken in [-90, 90) degrees, so the horizontal plane is the existing `rot90` exactly. | The print's own way to get its second plane, extended to other angles. The digitized kernels are zero in the corners that a turn cuts. Rescaling: H is a one-pixel-wide line, and bilinear sampling of it at 45 degrees gained 10.6% of its mass in the first test, so each turned kernel is held to the unturned mass. |
-| Source orientation | W+ and W- from a source at angle difference D to a target: cos^2 D times the same-orientation kernel plus sin^2 D times the cross-orientation kernel. H joins a plane to itself only, as printed. | The print's two points (D = 0 and 90 degrees), joined by the simplest periodic weight. |
+| Source orientation | W+ and W- from a source at angle difference D to a target: cos^2 D times the same-orientation kernel plus sin^2 D times the cross-orientation kernel (cos^2 D is 1 at a difference of 0 degrees and 0 at 90). H joins a plane to itself only, as printed. | The print's two points (D = 0 and 90 degrees), joined by the simplest periodic weight. |
 | T+ and T- | The printed diagonal and off-diagonal entries interpolated over the target's angle (cos^2 of its turn), then the same cos^2 D blend over source. | Keeps the printed vertical-horizontal asymmetry of T and reproduces both printed tables at K = 2. |
-| Mass | Every sum over source orientation (W+, W-, T+, T-, eq 6's A, eq 7's B) is scaled by 2/K. H is not. | With K planes the cos^2 weights sum to K/2 where two planes sum to 1, so 2/K gives a target the two-plane total from a uniform source, and a lever (W+ scale, T+ scale, ...) keeps its meaning. The test `aTargetReceivesTheTwoPlaneMass` pins it (W+, W-, H and T+ masses, every plane, K = 4, 6, 12). Declared as engineered, not fitted to C2b. |
+| Mass | Every sum over source orientation (W+, W-, T+, T-, eq 6's A, eq 7's B) is scaled by 2/K (so a uniform source gives a target the two-plane total). H is not. | With K planes the cos^2 weights sum to K/2 where two planes sum to 1, so 2/K gives a target the two-plane total from a uniform source, and a lever (W+ scale, T+ scale, ...) keeps its meaning. The test `aTargetReceivesTheTwoPlaneMass` pins it (W+, W-, H and T+ masses, every plane, K = 4, 6, 12). Declared as engineered, not fitted to C2b. |
 | Front end | Unchanged. Eq 10 at pi k / K, sigma2 0.5, radius 3; eq 12 pools k and k + K. | The print's own formula at any K. At sigma2 0.5 on a pixel grid the DOOG is a gradient filter over the four neighbours, so its angular tuning is broad (a plane 30 degrees off an edge gets about 0.87 of the aligned drive). Not changed. |
 
 K = 6, angles 0, 30, 60, 90, 120, 150 degrees (planes 3, 4, 5, 0, 1, 2 hold the edge directions 0, 30, 60, 90, 120, 150 degrees of the stimulus). Why 6: the C2b elements are at 0, +-30 and +-60 degrees. K = 4 (45-degree spacing) puts 30 and 60 on opposite sides
@@ -509,13 +522,13 @@ which gain(0) reached at n = 24. No variant was run.
 
 What the traces show.
 
-- The circuit at six planes sits at a different operating point. An isolated 0.2-strength element reaches V2 0.6717 (0 degrees), 0.6586 (30), 0.6525 (60), 0.6583 (90), against 0.23 at two planes, and each lands on its own plane (0 degrees in plane 3, 30 in plane 4, 60 in plane 5, 90 in plane 0). The 30 and 60 degree responses are matched (0.6586, 0.6525). The same level, 0.67, is the V2 value outside the line in every C2a sample (0.626 to 0.674 in V1) and the level C1's speckles, strips and offsets all end at (0.66 to 0.68, never decaying); only the decay family, which starts from a lowered state, ends low. The sheet is on a stored, saturated state whatever the input, which is what C1 and C2a measure directly. This is not a stable rest, so it is not the two-plane circuit with finer angles.
+- The circuit at six planes sits at a different operating point (the level it settles to). An isolated 0.2-strength element reaches V2 0.6717 (0 degrees), 0.6586 (30), 0.6525 (60), 0.6583 (90), against 0.23 at two planes, and each lands on its own plane (0 degrees in plane 3, 30 in plane 4, 60 in plane 5, 90 in plane 0). The 30 and 60 degree responses are matched (0.6586, 0.6525). The same level, 0.67, is the V2 value outside the line in every C2a sample (0.626 to 0.674 in V1) and the level C1's speckles, strips and offsets all end at (0.66 to 0.68, never decaying); only the decay family, which starts from a lowered state, ends low. The sheet is on a stored, saturated state whatever the input, which is what C1 and C2a measure directly. This is not a stable rest, so it is not the two-plane circuit with finer angles.
 - With the elements at a ceiling, a contour gain has no room. The path elements' own plane at 0 degrees does show a collinear gain: plane 3 0.5906 collinear against 0.4917 staggered (+0.099). The planes beside it move the other way (plane 4 0.0347 against 0.1157, plane 2 0.1174 against 0.1438, plane 0 0.0756 against 0.0881). The declared response takes the larger over the six planes at each pixel, and its difference is -0.0089: the staggered arm's lost own-plane response is made up in the neighbouring planes, so the larger-of-planes response barely moves. The maximum itself is not in the output; this is read from the plane means.
 - At 30 and 60 degrees the plane differences have no consistent sign. At 30: plane 4 (30 degrees) -0.0485, plane 2 (150 degrees, the other element orientation) +0.0151, plane 5 +0.0544, plane 3 -0.0592. At 60: plane 5 (60 degrees) +0.0608, plane 1 (120 degrees) +0.0002, plane 2 (150 degrees) +0.0531, plane 4 -0.0957. Plane 2 is 90 degrees from the 60 degree element and shows a 0.27 response and a +0.053 difference; the traces do not say why. The 30-versus-60 question does not arise: gain(0) fails first.
 - C3: attended over none is below 1 because in 3 of 36 samples (2, 11, 33) attention takes the stored state down (V1 0.13, 0.06, 0.08 against 0.59 unattended). In the other 33 attended and unattended agree to the third digit. Attention alone stays subthreshold (0.113). The effect has the wrong sign here, which is not an enhancement.
 - C4: FIG3B and FIG3C did not converge by t = 2500. With every cell at 0.63 the flanker effect at cells 17 and 18 is 0.0002 and the Fig 3e margins are the third digit.
 
-Reading. The 2/K mass normalization makes the sum over source orientation of a uniform input equal to the two-plane total, but a coherent pattern in one plane now feeds the neighbouring planes at cos^2 30 = 0.75 and the self-gain through them is larger than at two planes, where the second plane is a quarter turn away. The loop gain of an iso-oriented pattern is therefore higher at K = 6, and `core5-cg4`, which sits next to the stability edge at two planes (lambda 0.9897), is past it. This is a reading of the resting state's saturation, not a measured eigenvalue. The result is: `core5-cg4` is a setting of the two-plane circuit; at six planes with these kernels, C2b is not testable at that setting because C1 and C2a already fail. Re-tuning the levers at K = 6 (or changing the blend or the normalization) would be a different, separately declared experiment; none was run here.
+Reading. The 2/K mass normalization (the scaling in the choices table) makes the sum over source orientation of a uniform input equal to the two-plane total, but a coherent pattern in one plane now feeds the neighbouring planes at cos^2 30 = 0.75 and the self-gain through them is larger than at two planes, where the second plane is a quarter turn away. The loop gain (how strongly a pattern feeds back on itself) of an iso-oriented pattern is therefore higher at K = 6, and `core5-cg4`, which sits next to the stability edge (where the rest stops being stable) at two planes (lambda 0.9897), is past it. This is a reading of the resting state's saturation, not a measured eigenvalue. The result is: `core5-cg4` is a setting of the two-plane circuit; at six planes with these kernels, C2b is not testable at that setting because C1 and C2a already fail. Re-tuning the levers at K = 6 (or changing the blend or the normalization) would be a different, separately declared experiment; none was run here.
 
 Cost: chas, lab-l, 16 threads. isolated-element diagnostic 621 s, C2b measure 17,219 s, C1 2,895 s, C2a 460 s, C3 4,797 s, C4 2,900 s; 28,892 s (8.0 h) in all, with chas loaded by other jobs for most of it. The same measures at two planes took minutes each (C3 145 s, C4 213 s).
 
@@ -538,6 +551,8 @@ Cost: chas, lab-l, 16 threads. isolated-element diagnostic 621 s, C2b measure 17
 - `run.sh` runs one measure set, `confirm.sh` the confirmation (copy, then kit), `followup.sh` the short samples, the print comparison and the tests.
 
 ## Tests
+
+Each entry gives the Maven test command (Maven is the build tool; `-Dtest` picks the test classes), the host it ran on, and its job class (`lab-m` is an 8-core, 16 GB class).
 
 lamina-jho: `-Dtest='com.hellblazer.lamina.cortical.laminart.*Test,CorticalStructureTest,com.hellblazer.lamina.cortical.fillingin.*Test'` on qwent (lab-m, from a scratch clone of 254d774 plus the lamina-jho files): 851 run, 0 failures, 0 errors, 0 skipped
 (`LaminartOrientationsTest` 6, `LaminartCircuitOptionsTest` 4 (the pinned state hash passes: K = 2 is bit for bit unchanged), `LaminartCapabilityTest` 12, `LaminartC2bRedrawTest` 8, `CorticalStructureTest` 5 of 5, the fillingin tests 4 (`LaminartBoundaryTest` 2, `SurfaceLightnessTest` 2), the rest of the packages' tests).
@@ -567,14 +582,14 @@ errors, 0 skipped (`LaminartCircuitOptionsTest` 4, `LaminartCapabilityTest` 12).
 
 ## RDR-101: K = 12 declaration, support ratio and E0 pre-check (lamina-82r.20; recorded before any Phase 2 run)
 
-RDR-101 (docs/rdr/RDR-101-laminart-at-twelve-orientations-with-cross-orientation-controls.md, accepted) declares a K = 12 circuit at
-`core5-cg4`, one calibrated gain A_m, and the bars below. Everything from "The declaration" to the end of this section is copied from
+RDR-101 (a design record, docs/rdr/RDR-101-laminart-at-twelve-orientations-with-cross-orientation-controls.md, accepted) declares a K = 12 circuit (twelve orientation planes) at
+`core5-cg4`, one calibrated gain A_m (the strength of the orientation-competition term from Bhatt, Carpenter and Grossberg 2007, printed at 2.5), and the bars below. Everything from "The declaration" to the end of this section is copied from
 the RDR at commit f994db9 (its last change; the working tree at bb2de50 is identical): the calibration target and procedure
 (Calibration of the loop, and Phase 2), the setting, the Phase 3 bars and stopping rule, the C2b go/no-go, the fallback and the
 failure readings. Nothing declared there changes after a run; a result that seems to call for a change is recorded and goes to the owner.
 
-A C2b result at K = 12 rests on an engineered H scale. RGM eq 26 at its printed index scale gives the 30-degree pairs of `c2b3` no
-collinear support, so the RDR evaluates eq 26's curvature and co-circular factors on lattice cells (R11) and rescales each target
+A C2b result at K = 12 rests on an engineered H scale (a rescale of the horizontal kernel H that the RDR chose, not one printed). RGM eq 26 (Ross, Grossberg and Mingolla 2000, a kernel for 12 orientations) at its printed index scale gives the 30-degree pairs of `c2b3` no
+collinear support, so the RDR evaluates eq 26's curvature and co-circular factors (the parts that favour a smooth bend and a circle through both bars) on lattice cells (R11, RDR-101's finding on H support) and rescales each target
 plane's whole H kernel so a straight collinear line of that plane's own sources supports its target as the axis planes' does (the H
 provenance row, RDR Step 4). That choice was made on geometry before any circuit run, and it is a measured property of that kernel,
 not of RGM's print, that the circuit's C2b can grade. At seed 2001 the production kernel does not order the three contrasts
@@ -582,7 +597,7 @@ C0 > C30 > C60 (below). A C2b verdict, met or not, is a verdict on the circuit w
 
 ### Support ratio r and the E0 pre-check (RDR Step 4 and Phase 3)
 
-`Rdr101SupportTest` (`Rdr101Support`, no circuit loop) at bb2de50: the first 36 `c2b3` stimuli of the seed of record (2001), the
+C0, C30 and C60 are the grouping support an element receives from its neighbours along a path bent by 0, 30 and 60 degrees. r is (C30 - C60) / C0, the 30-versus-60 difference scaled by the 0-degree support. `Rdr101SupportTest` (`Rdr101Support`, no circuit loop) at bb2de50: the first 36 `c2b3` stimuli of the seed of record (2001), the
 production K = 12 kernel with the collinear-line rescale, each element's activity spread over planes by the front end's measured
 complex-cell response. r = (C30 - C60) / C0, and (C0 - C30) / C0 beside it. The four rows equal the RDR's Step 4 pins.
 
@@ -597,11 +612,11 @@ The ordering C0 > C30 > C60 that the RDR expected of the production kernel is no
 distractors: C30 is above C0 in all four rows (and in V1 with distractors C60 is above C30 as well). r is the 30-60 difference over C0: it is positive in V2 with distractors because C30 exceeds C60, and it says nothing about where C0 sits.
 The r that Phase 3's go/no-go uses is the V2 ratio with distractors, 0.4867.
 
-E0 = r x 0.0183 (0.0183 is the K = 2 gain(0), R1), against the 30-60 minimum detectable effect at the R1 spread, 0.488 x 0.0105 = 0.005124:
+E0, the expected 30-versus-60 separation, is r times the two-plane gain(0). It is compared with the minimum detectable effect (MDE, the smallest difference the test would reliably detect) at the R1 spread (the per-stimulus spread of the two-plane contrasts, RDR-101's finding R1). E0 = r x 0.0183 (0.0183 is the K = 2 gain(0), R1), against the 30-60 minimum detectable effect at the R1 spread, 0.488 x 0.0105 = 0.005124:
 
 E0 = 0.4867 x 0.0183 = 0.008907, above 0.005124 (r = 0.4867 against the 0.28 that 0.005124 stands for). The RDR's declared sentence, that
 at K = 2's gain and spread C2b is expected to stop at its go/no-go, applies only if E0 is below 0.005124. It is not below, so the
-sentence is not added, and nothing follows from the pre-check. K = 12's gain(0) and spread are unmeasured (A8, A9), so E0 does not
+sentence is not added, and nothing follows from the pre-check. K = 12's gain(0) and spread are unmeasured (A8, the linear proxy for E, and A9, the assumption that the spreads match K = 2's; both are in the RDR's Critical Assumptions), so E0 does not
 predict the go/no-go at K = 12.
 
 ### The declaration
@@ -614,7 +629,7 @@ state: a small push along its direction grows or shrinks like e^(Re mu t). Re mu
 is this condition for her two-variable cell pair (R8, inferred); our cells have five state variables in each of two areas plus
 the LGN, so her number does not carry over and the general form, Re mu < 0, does.
 
-Measurement, by power iteration on the production circuit (the only method; no Krylov or Arnoldi variant). From the settled
+Measurement, by power iteration (repeatedly running a small push forward and measuring how fast it grows or shrinks) on the production circuit (the only method; no Krylov or Arnoldi variant). From the settled
 state, add a perturbation of largest entry 1e-4 to m, z and s of V1 and V2 (RDR-098's perturbable set and bounds rule),
 drawn from a seeded random start (seed 101001); continue it and an unperturbed copy for T time units; take the difference,
 record its growth factor g and ln(g)/T, rescale it to largest entry 1e-4, and repeat for 40 rounds. The running sum of ln(g)
@@ -679,14 +694,14 @@ cold random direction (seed 101002), and the start family again with two new spe
 - Test 2.5. If it meets the target, verify it. If the verification passes, A_m = 2.5.
 - If 2.5 misses, or its verification misses, test 10. If 10 misses, or meets and its verification misses, the calibration
   fails (Failure readings) and Phase 4 runs with A_m = 10.
-- If 10 meets and is verified, bisect on the 0.25 grid between the highest value known to miss (2.5) and the lowest value
+- If 10 meets and is verified, bisect (halve the gap between a miss and a pass, one point at a time) on the 0.25 grid between the highest value known to miss (2.5) and the lowest value
   known to pass (10), one point at a time (bisection is sequential), on the assumption that the target is monotone in A_m
   (A6). A point that meets the target is verified at once; it counts as a pass only if the verification passes, and as a miss
   otherwise. Bisection ends when the pass and the miss are one grid step apart; the pass is A_m.
 - A pass at a value below a recorded miss is not looked for. If the target is not monotone (A6), bisection can return a
   verified pass that is not the smallest one on the grid; that is accepted and recorded with every point tested.
 
-Harness readings (lamina-82r.10; the code is the reference, and none of these has met calibration data):
+Harness readings (the harness is the test-running code; lamina-82r.10 is an issue-tracker item; the code is the reference, and none of these has met calibration data):
 
 - The reference mode runs seven K = 2 starts, the three uniform ones and speckle 0 to 3, so the point's starts (speckle 0 and 1) and the verification's (2 and 3) each have a K = 2 result to be compared with.
 - The K = 2 drop is per scene, as part 2 above says. The first reading dropped the whole start when K = 2 missed either scene; that changed before any run.
@@ -695,7 +710,7 @@ Harness readings (lamina-82r.10; the code is the reference, and none of these ha
   The report's TARGET line says `met` only when both checks agree, and otherwise `met (sanity NO)`, `met (amplitude NO)` or both; neither check enters the target.
 - The bisection takes the lower middle of the grid indices when their sum is odd, so its first point between 2.5 and 10 is 6.25.
 - The K = 2 report's simulated time stays n times the double of the float dt of 0.1 (2500.0000373 at the cap), as the kit's records have always had it; a K = 12 time is the double sum of the schedule.
-- Every Phase 2 and Phase 3 run takes `-Xmx12g -Dlamina.cortical.rateCheck=true` (the scripts set them), the K = 2 reference included, so a K = 2 step past the bound or not a number stops the run and is not recorded as a result; the calibration and
+- Every Phase 2 and Phase 3 run takes `-Xmx12g` (a 12 GB memory cap) and `-Dlamina.cortical.rateCheck=true` (a check that stops the run on a value past its bound or not a number) (the scripts set them), the K = 2 reference included, so a K = 2 step past the bound or not a number stops the run and is not recorded as a result; the calibration and
   capability entry points refuse to start without the property (a test launches each in a fresh JVM without it).
 
 The calibration never reads a capability bar.
@@ -703,7 +718,7 @@ The calibration never reads a capability bar.
 
 #### Phase 2: Calibration (declared above)
 
-All Phase 2 and Phase 3 runs use `lab-remote --host chas` or `--host qwent` with `lab-m` (Technical Environment).
+All Phase 2 and Phase 3 runs use `lab-remote` (the launcher that sends a job to a lab host) with `--host chas` or `--host qwent` (the two shared lab hosts) and `lab-m` (an 8-core, 16 GB job class) (Technical Environment).
 
 1. K = 2 `core5-cg4`: Re mu on the line scene (target reference) and the blank scene (sanity), and the V2-only diagnostic.
    Also on the line at perturbation 1e-3 to check A4; the two must agree to 10%. Then the start family (five starts, both
@@ -747,7 +762,7 @@ longer run contains the shorter one.
   lower bound is 0.705 at 31 and 0.672 at 30, R12), so met is decided only at n = 36; not met is decided at 2 or fewer passes
   of 8, 10 or fewer of 16, 18 or fewer of 24. A pass therefore always costs 36 stimuli per family; only a failure stops early.
 - C2b's three paired contrasts, each its own group-sequential test on the paired t statistic of the unadjusted differences:
-  met at the first look where t >= c_k, reversed (not met, with the sign recorded) at the first look where t <= -c_k, with
+  met at the first look where t >= c_k (the boundary at that look), reversed (not met, with the sign recorded) at the first look where t <= -c_k, with
   c = 9.399, 3.493, 2.625, 2.107 at n = 8, 16, 24, 36. These are the Lan-DeMets O'Brien-Fleming-type boundaries for the
   spending function alpha(t) = 2 - 2 Phi(1.960 / sqrt(t)) at information fractions 8/36 to 1 (z 4.1577, 2.9412, 2.4288,
   2.0170), converted to t quantiles of the same nominal p at each look's df, with the last raised from 2.093 to 2.107 so the
@@ -755,7 +770,7 @@ longer run contains the shorter one.
   without crossing is not met.
 - Futility, C2b only: at looks 8, 16 and 24, for each contrast j still undecided at that look, the conditional power under
   the design alternative, CP_j = 1 - Phi((2.017 - t_j sqrt(f) - theta (1 - f)) / sqrt(1 - f)), with f = n/36, t_j the
-  contrast's t statistic, and theta = 6 x 0.488 = 2.928. The design alternative is stated in units of the contrast's own
+  contrast's t statistic, and theta = 6 x 0.488 = 2.928. The design alternative (the effect the design is sized to detect) is stated in units of the contrast's own
   per-stimulus SD: 0.488 SD is the effect at which this sequential rule has 80% power (R12, recomputed; 0.76 for gain(0) under the
   look-1 rules, below), so the rule does not
   depend on A9. At the R1 SDs it is 0.0041 (gain(0)), 0.0047 (gain(0) - gain(30)) and 0.0051 (gain(30) - gain(60)). A contrast
@@ -803,10 +818,10 @@ below 0.005124, the README says that at K = 2's gain and spread C2b is expected 
 from it: the calibration and C1 to C4 at K = 12 are results on their own (C1 at K = 12 is the Minimum Viable Validation), and
 K = 12's gain(0) and spread are unmeasured (A8, A9), so the pre-check does not stop the work.
 
-C2b look 1 and the go/no-go, declared now, in this order (Step 10 tests it):
+C2b look 1 (the first interim check, after 8 stimuli) and the go/no-go (a screen that decides whether the rest of C2b is worth running), declared now, in this order (Step 10 tests it):
 
 1. Run the 0-degree arms (collinear and staggered, two of the six settles) of stimuli 0 to 7. Let g0 be the mean of the eight
-   gain(0) values, t0 its t statistic and CP0 its conditional power. gain(0) is judged first: if t0 <= -9.399, that is a lower
+   gain(0) values, t0 its t statistic (the mean over its standard error) and CP0 its conditional power (the chance the test ends in a pass, given the data so far). gain(0) is judged first: if t0 <= -9.399, that is a lower
    crossing and a reversal; otherwise, if g0 <= 0, gain(0) is not above zero at look 1 (n = 8); otherwise, if CP0 < 0.10, gain(0)
    is futile. Each of these is gain(0) not met and C2b stops (Failure readings); the other two contrasts are recorded "not run",
    since their arms never ran. If t0 >= 9.399, gain(0) is met. For a positive mean CP0 is above 0.5 at n = 8 (f = 8/36:
@@ -825,7 +840,7 @@ At the K = 2 spread the go/no-go passes when E >= 0.005124; at the K = 6 spread 
 reaches only with g0 above 0.07 at r = 0.42. Look 1 is 8 of the 36 stimuli; the go/no-go spends it before the other 28.
 
 The go/no-go costs power, and the tables above do not show it. The figures here were recomputed by the fix check (three
-independent critics, `dyad_rdr/101-fix-check-ed3eb45ef342`). When the expected separation E equals the 30-60 contrast's true
+independent critics (reviewers), `dyad_rdr/101-fix-check-ed3eb45ef342`, a review record in the project memory). When the expected separation E equals the 30-60 contrast's true
 minimum detectable effect (0.488 of its true SD), the screen passes with probability about 0.55 to 0.57, because s_hat at 7 df
 falls below the true SD only a little more than half the time (P(chi-square_7 <= 7) = 0.57, computed here). With the screen, the 30-60 contrast's sequential power at that
 effect is 0.47, against the 0.80 that defines the MDE without it. Jointly over the three contrasts, with the look-1 rules
@@ -838,7 +853,7 @@ Earlier K = 2 and K = 6 results used the kit's rule and stand as recorded; their
 
 Further statistical measures, declared with the stopping rule:
 
-- No multiplicity correction across C2b's three intervals. C2b is met only when all three clear, an intersection-union test,
+- No multiplicity correction across C2b's three intervals. C2b is met only when all three clear, an intersection-union test (a combined claim that holds only when every part holds),
   which is valid at level 0.05 with each interval at 0.05. A Bonferroni split would cost samples and protect nothing.
 - Per-contrast stopping. Each of C2b's three contrasts stops at its own boundary. Once gain(0) > 0 and gain(0) - gain(30) > 0
   have both been decided met, later stimuli run only beta = 30 and 60 (four settles instead of six); once any contrast is
@@ -869,7 +884,7 @@ K = 2 is not rerun; its results stand because the circuit is bit for bit the sam
 
 #### Phase 4: Fallback (only on a declared failure)
 
-Add Li's normalization N (`ln=2.0`) with A_m at its Phase 2 value, or at 10 when Phase 2 found no passing value. Re-run the
+Add Li's pooled normalization N (from Li 1998; `ln=2.0`) with A_m at its Phase 2 value, or at 10 when Phase 2 found no passing value. Re-run the
 calibration as a check, with nothing free: if it misses, stop. If it passes, run Phase 3 from C1 in the same order (its
 first run when Phase 4 was entered from the calibration, its second when entered from a bar). No other variant.
 
@@ -924,9 +939,9 @@ The record is the third run; the first two stand as the reason for each amendmen
 
 Amendments, each owner-approved 2026-12-11 (RDR Calibration Definitions and target part 2, A4, Phase 2, Revision History); the declaration copied above still reads as declared at f994db9:
 1. After the first run: the line eigenvalue is taken at amplitude 1e-3 (the 1e-4 estimate was marginal, 0.0).
-2. After the long-run diagnostic and the 1e-3 / 3e-3 disagreement: the line scene is settled to the FP32 fixed point, no state value of either area changing by more than 1e-7 over 100 consecutive steps (windows end to end), cap t = 5000, at K = 2 and K = 12; the start family's 1e-3 bar is compared at that point, rest included; a start that reaches the cap is not settled. The blank scene keeps the rate rule. The line eigenvalue of K = 12 is compared with K = 2's at 1e-3; the 3e-3 value is recorded for both as a nonlinearity reading and gates nothing; 1e-4 stays recorded as marginal.
+2. After the long-run diagnostic and the 1e-3 / 3e-3 disagreement: the line scene is settled to the FP32 fixed point (the state the single-precision circuit no longer changes from), no state value of either area changing by more than 1e-7 over 100 consecutive steps (windows end to end), cap t = 5000, at K = 2 and K = 12; the start family's 1e-3 bar is compared at that point, rest included; a start that reaches the cap is not settled. The blank scene keeps the rate rule. The line eigenvalue of K = 12 is compared with K = 2's at 1e-3; the 3e-3 value is recorded for both as a nonlinearity reading and gates nothing; 1e-4 stays recorded as marginal.
 
-Why the stop rule changed. The first two runs stopped the line scene at a largest rate of 1e-5, and three speckle starts ended 1.46e-3 (s0), 1.89e-3 (s1) and 1.55e-3 (s2) from the rest state, past the 1e-3 bar. The diagnostic (`rdr101-k2-longrun.sh`, `Rdr101K2LineLongRun`) continued s0 to s3 and the rest past that stop to t = 5000, with no test, the guard on. maxDev against the rest state at its own rate stop, and against the rest also driven to 5000:
+Why the stop rule changed. The first two runs stopped the line scene at a largest rate of 1e-5, and three speckle starts ended 1.46e-3 (s0), 1.89e-3 (s1) and 1.55e-3 (s2) from the rest state, past the 1e-3 bar. The diagnostic (`rdr101-k2-longrun.sh`, `Rdr101K2LineLongRun`) continued s0 to s3 and the rest past that stop to t = 5000, with no test, the guard on. maxDev (the largest difference in any state value from the rest state) at its own rate stop, and against the rest also driven to 5000:
 
 | start | at its rate stop | t 2500 | t 5000 | t 5000, against rest driven to 5000 |
 |---|---|---|---|---|
@@ -935,7 +950,7 @@ Why the stop rule changed. The first two runs stopped the line scene at a larges
 | s2 | 1.55e-3 | 5.52e-4 | 6.31e-4 | 2.9e-5 |
 | s3 | 1.9e-4 | 6.33e-4 | 6.33e-4 | 4.5e-6 |
 
-Each state is flat to nine digits from a checkpoint between t 2000 and 3500 on. The line scene's slowest mode is about -0.002, so a state with largest rate 1e-5 can be 5e-3 from its fixed point; the rest state itself moved about 6e-4 after its rate stop. The misses were early convergence stops.
+Each state is flat to nine digits from a checkpoint between t 2000 and 3500 on. The line scene's slowest mode (one independent way the state decays or grows) is about -0.002, so a state with largest rate 1e-5 can be 5e-3 from its fixed point; the rest state itself moved about 6e-4 after its rate stop. The misses were early convergence stops.
 
 Re mu at the fixed point (seed 101001, 40 rounds, every estimate decided; histories and round lengths are in the file):
 
