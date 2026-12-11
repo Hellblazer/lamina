@@ -266,7 +266,7 @@ public final class LaminartOrientations {
      * activity and in plane t, weighed by the dropped lattice table (before the scale), so the sum is what the circuit would take.
      */
     static double lineSupport(double[][][] table, int radius, int planes, int t) {
-        int side = 2 * radius + 1;
+        int side = 2 * radius + 1; // engineering: the table's side, as in bipoleTable
         double phi = Math.PI * t / planes + Math.PI / 2, sin = Math.sin(phi), cos = Math.cos(phi), sum = 0; // engineering: the edge direction, as bipoleWeight
         for (int dr = -radius; dr <= radius; dr++) {
             for (int dc = -radius; dc <= radius; dc++) {
