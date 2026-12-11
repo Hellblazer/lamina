@@ -225,7 +225,8 @@ public final class Kg14ScaleLearned {
     // ------------------------------------------------------------------------------------------ training
 
     /** One pass's counts. */
-    record Pass(int pass, int resets, int trialsReset, int noWinner, int committed, long steps, long millis, int churn) {}
+    /** {@code field}: the clean winner of every list of the field read against the committed tags at the checkpoint, counted by {@link Miss} ordinal. */
+    record Pass(int pass, int resets, int trialsReset, int noWinner, int committed, long steps, long millis, int churn, int[] field) {}
 
     record Trained(Kg14Description frozen, int[] tag, int passes, boolean settled, List<Pass> log, long millis) {}
 
@@ -285,7 +286,12 @@ public final class Kg14ScaleLearned {
             }
             int[] now = assignment(learner.frozenDescription(), sel);
             int churn = Kg14CapabilityLearned.churn(prev, now);
-            Pass row = new Pass(p, resets, trialsReset, none, learner.tags().committed(), steps, (System.nanoTime() - tp) / 1_000_000, churn);
+            int[] field = new int[Miss.values().length];
+            for (int j = 0; j < nc; j++) {
+                int w = now[j], id = w < 0 ? -1 : learner.tags().tag(w);
+                field[(w < 0 ? Miss.NO_PICK : id < 0 ? Miss.OTHER : classify(start.orders()[j], start.orders()[id])).ordinal()]++;
+            }
+            Pass row = new Pass(p, resets, trialsReset, none, learner.tags().committed(), steps, (System.nanoTime() - tp) / 1_000_000, churn, field);
             log.add(row);
             sink.pass(row);
             still = churn == 0 ? still + 1 : 0;
@@ -308,8 +314,10 @@ public final class Kg14ScaleLearned {
     }
 
     static String passLine(int n, int seed, Pass p) {
-        return String.format(Locale.ROOT, "n %d seed %d pass %d: resets %d in %d trials, no winner %d, committed %d, steps %d, churn %d, %.1f s", n, seed, p.pass(), p.resets(), p.trialsReset(),
-                             p.noWinner(), p.committed(), p.steps(), p.churn(), p.millis() / 1000.0);
+        return String.format(Locale.ROOT, "n %d seed %d pass %d: resets %d in %d trials, no winner %d, committed %d, steps %d, churn %d, %.1f s; field lists exact %d, same set %d, super1 %d, super2plus %d, subset %d, other %d, no pick %d",
+                             n, seed, p.pass(), p.resets(), p.trialsReset(), p.noWinner(), p.committed(), p.steps(), p.churn(), p.millis() / 1000.0, p.field()[Miss.EXACT.ordinal()],
+                             p.field()[Miss.SAME_SET.ordinal()], p.field()[Miss.SUPER1.ordinal()], p.field()[Miss.SUPER2PLUS.ordinal()], p.field()[Miss.SUBSET.ordinal()],
+                             p.field()[Miss.OTHER.ordinal()], p.field()[Miss.NO_PICK.ordinal()]);
     }
 
     // ------------------------------------------------------------------------------------------ tallies and tables
@@ -585,11 +593,197 @@ public final class Kg14ScaleLearned {
         return b.toString();
     }
 
+    // ------------------------------------------------------------------------------------------ order confusion
+
+    /** Column {@code j} of the {@code [item][chunk]} weights: chunk j's template. */
+    static double[] template(float[] w, int items, int nc, int j) {
+        double[] t = new double[items];
+        for (int i = 0; i < items; i++) {
+            t[i] = w[i * nc + j];
+        }
+        return t;
+    }
+
+    static double cosine(double[] a, double[] b) {
+        double ab = 0, aa = 0, bb = 0;
+        for (int i = 0; i < a.length; i++) {
+            ab += a[i] * b[i];
+            aa += a[i] * a[i];
+            bb += b[i] * b[i];
+        }
+        return aa == 0 || bb == 0 ? Double.NaN : ab / Math.sqrt(aa * bb);
+    }
+
+    record Bin(int items, int nc, float[] w, int[] tag) {}
+
+    static Bin load(Path file) throws IOException {
+        try (var in = new java.io.DataInputStream(new java.io.BufferedInputStream(Files.newInputStream(file)))) {
+            int items = in.readInt(), nc = in.readInt();
+            float[] w = new float[items * nc];
+            for (int i = 0; i < w.length; i++) {
+                w[i] = in.readFloat();
+            }
+            int[] tag = new int[nc];
+            for (int j = 0; j < nc; j++) {
+                tag[j] = in.readInt();
+            }
+            return new Bin(items, nc, w, tag);
+        }
+    }
+
+    static String stats(List<Double> v) {
+        if (v.isEmpty()) {
+            return "none";
+        }
+        var s = v.stream().sorted().toList();
+        return String.format(Locale.ROOT, "n %d, min %.4f, median %.4f, mean %.4f, max %.4f", s.size(), s.get(0), s.get(s.size() / 2), s.stream().mapToDouble(Double::doubleValue).average().orElse(0),
+                             s.get(s.size() - 1));
+    }
+
+    /**
+     * For the order-confused misses of the learned arm (class SAME_SET): is there a chunk committed to the presented list at all, and if so how close
+     * is its learned template to the winner's (cosine over the item weights), against the same pair's templates at the calibrated start and against
+     * pairs of permutation twins that were resolved correctly.
+     */
+    static String confusion(Path dir, int n, int[] seeds) throws IOException {
+        List<String[]> rows = read(dir, "learn").stream().filter(r -> Integer.parseInt(r[1]) == n).toList();
+        StringBuilder b = new StringBuilder("### order confusion at n " + n + ": templates of the winner and of the chunk committed to the presented list\n\n");
+        List<Double> learnedCos = new ArrayList<>(), startCos = new ArrayList<>(), twinLearned = new ArrayList<>(), twinStart = new ArrayList<>();
+        int confused = 0, noChunk = 0, selfWin = 0;
+        List<String> examples = new ArrayList<>();
+        for (int seed : seeds) {
+            Bin bin = load(dir.resolve("learned-n" + n + "-seed" + seed + ".bin"));
+            Kg14Description st = Kg14Fixture.field(seed, n);
+            Kg14Description start = Kg14CapabilityLearned.calibratedField(st, seed);
+            int nc = bin.nc();
+            int[] chunkOf = new int[nc]; // the chunk committed to list j, or -1
+            Arrays.fill(chunkOf, -1);
+            for (int c = 0; c < nc; c++) {
+                if (bin.tag()[c] >= 0 && chunkOf[bin.tag()[c]] < 0) {
+                    chunkOf[bin.tag()[c]] = c;
+                }
+            }
+            int none = 0, multi = 0;
+            for (int j = 0; j < nc; j++) {
+                int cnt = 0;
+                for (int c = 0; c < nc; c++) {
+                    cnt += bin.tag()[c] == j ? 1 : 0;
+                }
+                none += cnt == 0 ? 1 : 0;
+                multi += cnt > 1 ? 1 : 0;
+            }
+            b.append(String.format(Locale.ROOT, "seed %d: of %d lists, %d have no chunk committed to them and %d have two or more.%n%n", seed, nc, none, multi));
+            for (String[] r : rows) {
+                if (Integer.parseInt(r[2]) != seed) {
+                    continue;
+                }
+                int list = Integer.parseInt(r[3]), win = Integer.parseInt(r[8]);
+                if (r[12].equals("SAME_SET")) {
+                    confused++;
+                    int c = chunkOf[list];
+                    if (c < 0) {
+                        noChunk++;
+                        continue;
+                    }
+                    if (c == win) {
+                        selfWin++;
+                        continue;
+                    }
+                    double l = cosine(template(bin.w(), bin.items(), nc, win), template(bin.w(), bin.items(), nc, c));
+                    double s0 = cosine(template(start.w(), start.items(), nc, win), template(start.w(), start.items(), nc, c));
+                    learnedCos.add(l);
+                    startCos.add(s0);
+                    if (examples.size() < 14 && (examples.size() < 2 || list % 7 == 0)) {
+                        examples.add(String.format(Locale.ROOT, "| %d | %s | %s | %.4f | %.4f |", seed, r[4], r[10], l, s0));
+                    }
+                } else if (r[12].equals("EXACT") && Integer.parseInt(r[5]) >= 2) {
+                    // a resolved list: cosine between its chunk and the chunk committed to the next permutation of the same items, if one exists
+                    int[] ord = st.orders()[list];
+                    for (int j = 0; j < nc; j++) {
+                        if (j != list && Arrays.equals(st.sets()[j], st.sets()[list]) && chunkOf[j] >= 0 && win >= 0 && chunkOf[j] != win) {
+                            twinLearned.add(cosine(template(bin.w(), bin.items(), nc, win), template(bin.w(), bin.items(), nc, chunkOf[j])));
+                            twinStart.add(cosine(template(start.w(), start.items(), nc, win), template(start.w(), start.items(), nc, chunkOf[j])));
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+        b.append(String.format(Locale.ROOT, "Order-confused misses (same items, another order): %d. Of these, no chunk is committed to the presented list: %d; the winner is itself the chunk committed to it: %d; both exist and differ: %d.%n%n",
+                               confused, noChunk, selfWin, learnedCos.size()));
+        b.append("Cosine of the item-weight templates, winner against the chunk committed to the presented list (both exist and differ):\n\n");
+        b.append("- learned weights: ").append(stats(learnedCos)).append("\n- the same pairs at the calibrated start: ").append(stats(startCos)).append("\n");
+        b.append("- control, resolved lists (exact pick) against the chunk committed to another order of the same items, learned: ").append(stats(twinLearned)).append("\n");
+        b.append("- the same control pairs at the calibrated start: ").append(stats(twinStart)).append("\n\n");
+        b.append("| seed | presented | picked list | cos learned | cos start |\n|---|---|---|---|---|\n");
+        examples.forEach(e -> b.append(e).append('\n'));
+        return b.toString();
+    }
+
+    /** Per pass, per draw: the pass line's counts, from {@code train-n<N>-seed<S>.log}. */
+    static String trajectory(Path dir, int n, int[] seeds) throws IOException {
+        var pat = java.util.regex.Pattern.compile("pass (\\d+): resets (\\d+) in (\\d+) trials, no winner (\\d+), committed (\\d+), steps (\\d+), churn (\\d+), [\\d.]+ s; field lists exact (\\d+), same set (\\d+), super1 (\\d+), super2plus (\\d+), subset (\\d+), other (\\d+), no pick (\\d+)");
+        StringBuilder b = new StringBuilder("### trajectory at n " + n + " (every list of the field, clean winner against the committed tags, at each pass end)\n\n");
+        for (int seed : seeds) {
+            b.append("seed ").append(seed).append("\n\n| pass | no winner | committed | churn | field exact | same set | super1 | other | no pick |\n|---|---|---|---|---|---|---|---|---|\n");
+            for (String line : Files.readAllLines(dir.resolve("train-n" + n + "-seed" + seed + ".log"))) {
+                var m = pat.matcher(line);
+                if (m.find()) {
+                    b.append(String.format(Locale.ROOT, "| %s | %s | %s | %s | %s | %s | %s | %d | %s |%n", m.group(1), m.group(4), m.group(5), m.group(7), m.group(8), m.group(9), m.group(10),
+                                           Integer.parseInt(m.group(11)) + Integer.parseInt(m.group(12)) + Integer.parseInt(m.group(13)), m.group(14)));
+                } else if (line.contains("passes")) {
+                    b.append("\n").append(line).append('\n');
+                }
+            }
+            b.append('\n');
+        }
+        return b.toString();
+    }
+
+    /**
+     * Score the weights saved after pass {@code pass} of each draw ({@code snap/p<pass>-seed<S>.bin}, from {@code in}) on the same test set as
+     * {@link #learn}: arms learn and learn-sn into {@code out}, with the bin copied there as {@code learned-n<N>-seed<S>.bin} for {@link #confusion}.
+     */
+    static void rescore(Path in, Path out, int n, int[] seeds, int pass) throws IOException, InterruptedException, ExecutionException {
+        Files.createDirectories(out);
+        ExecutorService pool = Executors.newFixedThreadPool(seeds.length);
+        try {
+            List<Future<?>> fs = new ArrayList<>();
+            for (int seed : seeds) {
+                fs.add(pool.submit(() -> {
+                    Kg14Description st = Kg14Fixture.field(seed, n);
+                    Path bin = in.resolve("snap").resolve("p" + pass + "-seed" + seed + ".bin");
+                    Bin b = load(bin);
+                    Kg14Description frozen = new Kg14Description(b.items(), st.sets(), st.orders(), b.w(), st.params());
+                    Files.copy(bin, out.resolve("learned-n" + n + "-seed" + seed + ".bin"), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+                    List<Member> ms = members(st, n, seed, false);
+                    record(out, "learn", n, score("learn", frozen, PRINTED, b.tag(), st, n, seed, ms), st);
+                    record(out, "learn-sn", n, score("learn-sn", frozen, SN, b.tag(), st, n, seed, ms), st);
+                    return null;
+                }));
+            }
+            for (Future<?> f : fs) {
+                f.get();
+            }
+        } finally {
+            pool.shutdownNow();
+        }
+    }
+
     /** {@code baseline <out> [threads]}, {@code learn <out> <n> <seed,...>}, {@code report <out>}, {@code pilot <trials> <n,...>}, {@code pilot-train <out> <n> <seed>}. */
     public static void main(String[] args) throws Exception {
         switch (args[0]) {
             case "baseline" -> baseline(Path.of(args[1]), SIZES, SEEDS, args.length > 2 ? Integer.parseInt(args[2]) : 8);
             case "learn" -> learn(Path.of(args[1]), Integer.parseInt(args[2]), Arrays.stream(args[3].split(",")).mapToInt(Integer::parseInt).toArray(), args.length > 4 ? Integer.parseInt(args[4]) : MAX_PASSES);
+            case "rescore" -> rescore(Path.of(args[1]), Path.of(args[2]), Integer.parseInt(args[3]), Arrays.stream(args[4].split(",")).mapToInt(Integer::parseInt).toArray(), Integer.parseInt(args[5]));
+            case "confusion" -> {
+                Path dir = Path.of(args[1]);
+                int n = Integer.parseInt(args[2]);
+                int[] seeds = Arrays.stream(args[3].split(",")).mapToInt(Integer::parseInt).toArray();
+                String out = trajectory(dir, n, seeds) + "\n" + confusion(dir, n, seeds);
+                Files.writeString(dir.resolve("confusion-n" + n + ".md"), out);
+                System.out.print(out);
+            }
             case "pilot" -> pilot(Arrays.stream(args[2].split(",")).mapToInt(Integer::parseInt).toArray(), Integer.parseInt(args[1]));
             case "pilot-train" -> {
                 // a full training at a small size, to check the harness against RDR-099 (n = 5 is the printed rule bit for bit) and to count passes

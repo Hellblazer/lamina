@@ -95,6 +95,23 @@ all four sizes.
 written per arm and field size as each draw ends: `trials-<arm>-n<N>.tsv`, `train-n<N>-seed<S>.log` (one line per pass), `learned-n<N>-seed<S>.bin`
 (frozen weights and tags, for rescoring), `tables.md` (the tables below, regenerated from the trial files by `report`).
 
+## 2026-12-10: n = 7 run to the plateau rule
+
+The owner approved one more run: the n = 7 learned arm on all five draws (seeds 5 to 9) to the declared plateau rule (3 unchanged checkpoints, at
+most 100 passes; stopped and reported as a trajectory if it passes 50 passes unsettled). The 6-pass n = 7 result below stays on record unchanged.
+The run restarts from pass 0 (the learner is deterministic, and the saved files hold the weights and tags but not the learner's other state, so an
+exact continuation was not attempted); passes 1 to 6 are compared with the earlier run's lines as a check. The pass log now also counts, at each
+checkpoint, how every list of the field is read (exact, same items in another order, +1 superset, other, no pick). The question is whether order
+confusion shrinks with more passes or persists, and whether the winner and the correct chunk learned near-identical templates (cosine of the
+item-weight vectors; `confusion` mode of `Kg14ScaleLearned`, output `confusion-n7.md`). Results are added below under "n = 7 to the plateau".
+
+Cap cut, 2026-12-10 (recorded before any result past pass 7 was seen): the 50-pass cap of this run was cut to 20 passes by decision of the owner.
+After pass 7 the field-wide reading showed no gain since pass 4 (exact 854 to 885 of 1,099 lists per draw, about 78 to 80%, the same items in
+another order the main miss, churn 5 to 11 per pass, trials ending with no winner rising slowly), so the plateau rule was judged unlikely to
+fire. The weights after pass 20 are scored. The draws run at different speeds, so a stop file would have stopped the faster draws after pass 20
+and the slower ones before it; a watcher copies each draw's weights after every pass (`snap/p<N>-seed<S>.bin`) and the pass-20 copies are scored
+(`rescore` mode, the same test set and arms as before). The run process is then stopped.
+
 ## Cost pilot (run before the scored runs; qwent, lab-m, uncontended)
 
 First 12 trials of pass 1 of `resetfastwm` at seed 5, and the batched readout of 512 lists.
@@ -126,7 +143,7 @@ owner's decision.
   quiet checkpoints, at most 100 passes). The first run of n = 7 ran to pass 6 with churn 6 to 11 per pass (the count of chunks whose committed
   identity changed) and no sign of reaching three quiet checkpoints; it was stopped to bound the cost, and the run was repeated with a stop file
   that keeps the last pass's weights (identical pass-1 to pass-6 lines, the learner is deterministic). The n = 7 learned numbers below are the
-  weights after 6 passes. Whether more passes would raise them is not measured; the miss rate was still falling slowly (pass 6: 1,077 to 1,082
+  weights after 6 passes. Whether more passes would raise them was measured afterwards (see "n = 7 to the plateau": pass 18 is no better); the miss rate was still falling slowly (pass 6: 1,077 to 1,082
   chunks committed out of 1,099, 170 to 210 trials per pass ending with no winner).
 - Run on qwent (lab-m grant, `nxtest@qwent-test`); the first attempt on lab-l was not placed within 12 minutes because two other agents held lab-l.
 
@@ -224,3 +241,76 @@ tested.
 - Length 4 at n = 7 to 9 is a sample of 500 of 840, 1,680, 3,024 lists, the same sample for every arm in a draw.
 - The Wilson intervals pool lists that share a field; they are narrower than the draw-to-draw spread supports.
 - Main code was not changed. Test-side files only: `Kg14ScaleLearned`, `Kg14ScaleLearnedTest`.
+
+## n = 7 to the plateau
+
+A host reboot ended the run before the 20-pass cap. The draws had reached pass 18 (seed 6), 19 (seeds 5, 7, 9) and 20 (seed 8). Pass 18, the last
+pass all five draws reached, is the pass of record; the later passes are the check beside it. The plateau rule (churn 0 at three consecutive
+checkpoints) did not fire in any draw: churn at pass 18 was 1, 1, 1, 2, 9 (seeds 5 to 9) and was never 0. The run restarted from pass 0 after the
+6-pass run (passes 1 to 6 are identical to it); the weights were scored from the per-pass copies (`rescore` mode), `run-n7-plateau.sh`, files in
+`results-n7-plateau/` (`p18/` for the record, `last/` for the check, `in/` for the weights and full logs).
+
+### Scored table, pass 18 (`learn`, printed pool; test set as declared)
+
+| n, length | lists | exact | misses | miss rate, Wilson 95% | bar |
+|---|---|---|---|---|---|
+| n 7, length 1 | 35 | 35 | 0 | 0.0000 [0.0000, 0.0989] | no miss, underpowered |
+| n 7, length 2 | 210 | 204 | 6 | 0.0286 [0.0132, 0.0609] | FAIL |
+| n 7, length 3 | 1050 | 603 | 447 | 0.4257 [0.3961, 0.4558] | FAIL |
+| n 7, length 4 | 2500 | 2060 | 440 | 0.1760 [0.1616, 0.1914] | FAIL |
+| n 7, all scored lists | 3795 | 2902 | 893 | 0.2353 [0.2221, 0.2491] | FAIL |
+
+Prefix lists: 15 of 20 exact. Miss classes over the 893 misses: same items in another order 827, +1 superset 56, other 10. Per draw, exact at
+length 3: 109, 119, 130, 126, 119 of 210; at length 4: 415, 403, 418, 417, 407 of 500.
+
+Against the 6-pass result (2,913 of 3,795; length 2 194, length 3 611, length 4 2,073): 12 passes more moved the total by 11 lists in the wrong
+direction, and length 2 improved from 194 to 204. Read through the held 205-chunk pool (`learn-sn`) the same weights give 2,914 of 3,795, with no
++1 supersets (881 same-order-other misses).
+
+Check, each draw at its last saved pass (seed 8 at 20, seeds 5, 7, 9 at 19, seed 6 at 18): 2,899 of 3,795 exact (length 2: 205, length 3: 602,
+length 4: 2,057), same items in another order 831, +1 superset 55, other 10. Nothing moved beyond 3 lists in the total.
+
+### Per-pass series (all five draws summed; every list of the field, 5 x 1,099 = 5,495, clean winner against the committed tags)
+
+| pass | no-winner trials | churn | exact | same items, other order | +1 superset | other |
+|---|---|---|---|---|---|---|
+| 1 | 288 | 4140 | 4342 | 1037 | 29 | 87 |
+| 2 | 807 | 583 | 4169 | 1231 | 55 | 40 |
+| 3 | 873 | 139 | 4254 | 1153 | 59 | 29 |
+| 4 | 900 | 77 | 4299 | 1113 | 61 | 22 |
+| 5 | 929 | 45 | 4316 | 1096 | 63 | 20 |
+| 6 | 969 | 39 | 4311 | 1100 | 61 | 23 |
+| 7 | 991 | 30 | 4312 | 1102 | 62 | 19 |
+| 8 | 1044 | 22 | 4315 | 1100 | 62 | 18 |
+| 9 | 1065 | 24 | 4319 | 1099 | 59 | 18 |
+| 10 | 1085 | 25 | 4310 | 1110 | 59 | 16 |
+| 11 | 1132 | 21 | 4307 | 1116 | 57 | 15 |
+| 12 | 1193 | 14 | 4305 | 1119 | 58 | 13 |
+| 13 | 1268 | 13 | 4303 | 1123 | 57 | 12 |
+| 14 | 1313 | 20 | 4302 | 1125 | 57 | 11 |
+| 15 | 1384 | 19 | 4299 | 1126 | 56 | 14 |
+| 16 | 1376 | 20 | 4292 | 1135 | 55 | 13 |
+| 17 | 1371 | 14 | 4289 | 1141 | 55 | 10 |
+| 18 | 1376 | 14 | 4288 | 1141 | 56 | 10 |
+
+The per-draw tables are in `results-n7-plateau/p18/confusion-n7.md`. Churn falls from about 830 per draw to 1 to 9 and stays above 0. Exact
+recall peaks at pass 9 (4,319 of 5,495, 78.6%) and drifts down to 4,288 (78.0%). Order confusion does not shrink: 1,100 at pass 4 to 8, 1,141 at
+pass 18, with the +1 superset steal and other-set misses falling slightly instead. The number of trials that end with no winner keeps growing,
+from 288 at pass 1 to about 1,376 (275 per draw, one trial in four).
+
+### Order confusion and the templates (pass 18)
+
+Of 1,099 lists per draw, 41 to 47 have no chunk committed to them and 26 to 36 have two or more. Of the 828 order-confused misses in the scored
+set, 159 are lists with no committed chunk and 669 are lists that have one while the pick is another chunk
+with the same items in another order.
+
+For the 669, the cosine between the item-weight templates of the winner and of the chunk committed to the presented list is median .9968 (min
+.9780, mean .9956). The same pairs at the calibrated start: median .9912 (min .9018). For comparison, resolved lists against the chunk committed
+to another order of the same items: median .9785 (n = 2,861), learned, and .9805 at the start. So the confused pairs started closer than the
+resolved ones and learning moved them closer still: the two chunks hold near-identical templates, and the order information left in the weights is
+small: 1 minus the cosine is about .003. The learner does not separate them; the pass-to-pass tables show it is not on the way to doing so.
+
+A reading of the result, not tested separately: at 1,099 chunks, with 6 orderings of each three-item set and 24 of each four-item set, the weights of chunks that share
+items converge to nearly the same vector, so the readout cannot tell which of them the presented order belongs to, and the pick falls to the one
+that wins by a small margin. More passes (18 against 6) do not change that. Whether a different commit rule, a longer horizon or training with
+the held pool would is not tested here.
