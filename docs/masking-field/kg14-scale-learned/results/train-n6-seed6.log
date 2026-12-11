@@ -1,0 +1,8 @@
+n 6 seed 6 pass 1: resets 1444 in 351 trials, no winner 7, committed 509, steps 3628916, churn 360, 280.8 s
+n 6 seed 6 pass 2: resets 131 in 23 trials, no winner 8, committed 512, steps 2328636, churn 6, 259.3 s
+n 6 seed 6 pass 3: resets 97 in 20 trials, no winner 8, committed 513, steps 2309042, churn 1, 319.6 s
+n 6 seed 6 pass 4: resets 92 in 20 trials, no winner 8, committed 514, steps 2304874, churn 1, 283.8 s
+n 6 seed 6 pass 5: resets 110 in 19 trials, no winner 9, committed 514, steps 2373416, churn 0, 290.3 s
+n 6 seed 6 pass 6: resets 133 in 19 trials, no winner 10, committed 514, steps 2444063, churn 0, 281.1 s
+n 6 seed 6 pass 7: resets 155 in 19 trials, no winner 11, committed 514, steps 2514387, churn 0, 283.9 s
+n 6 seed 6: 7 passes, settled, 2079 s

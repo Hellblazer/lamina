@@ -1,0 +1,40 @@
+n 6 seed 7 pass 1: resets 1367 in 330 trials, no winner 9, committed 507, steps 3655831, churn 349, 255.5 s
+n 6 seed 8 pass 1: resets 1408 in 345 trials, no winner 12, committed 504, steps 3910813, churn 336, 264.5 s
+n 6 seed 5 pass 1: resets 1372 in 337 trials, no winner 6, committed 510, steps 3471439, churn 360, 264.9 s
+n 6 seed 6 pass 1: resets 1444 in 351 trials, no winner 7, committed 509, steps 3628916, churn 360, 280.8 s
+n 6 seed 9 pass 1: resets 1401 in 318 trials, no winner 8, committed 508, steps 3650941, churn 345, 366.1 s
+n 6 seed 8 pass 2: resets 56 in 15 trials, no winner 5, committed 512, steps 2101229, churn 2, 174.8 s
+n 6 seed 7 pass 2: resets 250 in 28 trials, no winner 15, committed 511, steps 2849669, churn 11, 211.5 s
+n 6 seed 5 pass 2: resets 92 in 24 trials, no winner 5, committed 514, steps 2123305, churn 8, 196.8 s
+n 6 seed 6 pass 2: resets 131 in 23 trials, no winner 8, committed 512, steps 2328636, churn 6, 259.3 s
+n 6 seed 9 pass 2: resets 89 in 18 trials, no winner 3, committed 514, steps 1991636, churn 6, 264.3 s
+n 6 seed 8 pass 3: resets 33 in 13 trials, no winner 2, committed 515, steps 1863190, churn 1, 257.1 s
+n 6 seed 5 pass 3: resets 65 in 21 trials, no winner 6, committed 514, steps 2160298, churn 0, 284.8 s
+n 6 seed 7 pass 3: resets 141 in 25 trials, no winner 8, committed 515, steps 2316020, churn 3, 304.3 s
+n 6 seed 6 pass 3: resets 97 in 20 trials, no winner 8, committed 513, steps 2309042, churn 1, 319.6 s
+n 6 seed 9 pass 3: resets 86 in 16 trials, no winner 3, committed 516, steps 1957999, churn 1, 287.4 s
+n 6 seed 8 pass 4: resets 63 in 13 trials, no winner 4, committed 516, steps 2007883, churn 0, 293.5 s
+n 6 seed 7 pass 4: resets 131 in 21 trials, no winner 7, committed 516, steps 2235752, churn 0, 302.9 s
+n 6 seed 5 pass 4: resets 107 in 20 trials, no winner 7, committed 515, steps 2230037, churn 0, 324.4 s
+n 6 seed 6 pass 4: resets 92 in 20 trials, no winner 8, committed 514, steps 2304874, churn 1, 283.8 s
+n 6 seed 9 pass 4: resets 111 in 17 trials, no winner 5, committed 516, steps 2101566, churn 0, 294.0 s
+n 6 seed 8 pass 5: resets 62 in 13 trials, no winner 4, committed 516, steps 2006122, churn 0, 283.2 s
+n 6 seed 7 pass 5: resets 153 in 22 trials, no winner 9, committed 516, steps 2380570, churn 0, 306.6 s
+n 6 seed 5 pass 5: resets 107 in 20 trials, no winner 7, committed 515, steps 2227559, churn 0, 310.1 s
+n 6 seed 6 pass 5: resets 110 in 19 trials, no winner 9, committed 514, steps 2373416, churn 0, 290.3 s
+learn n 6 seed 5: scored lists exact 496 of 516; prefixes exact 4 of 4
+n 6 seed 9 pass 5: resets 124 in 16 trials, no winner 5, committed 516, steps 2098689, churn 0, 272.3 s
+n 6 seed 8 pass 6: resets 40 in 13 trials, no winner 3, committed 516, steps 1929629, churn 0, 253.8 s
+learn-sn n 6 seed 5: scored lists exact 498 of 516; prefixes exact 4 of 4
+learn n 6 seed 8: scored lists exact 503 of 516; prefixes exact 4 of 4
+n 6 seed 7 pass 6: resets 172 in 21 trials, no winner 9, committed 516, steps 2377656, churn 0, 304.2 s
+n 6 seed 6 pass 6: resets 133 in 19 trials, no winner 10, committed 514, steps 2444063, churn 0, 281.1 s
+learn-sn n 6 seed 8: scored lists exact 504 of 516; prefixes exact 4 of 4
+n 6 seed 9 pass 6: resets 146 in 16 trials, no winner 6, committed 516, steps 2170377, churn 0, 278.6 s
+learn n 6 seed 7: scored lists exact 495 of 516; prefixes exact 4 of 4
+learn n 6 seed 9: scored lists exact 500 of 516; prefixes exact 4 of 4
+learn-sn n 6 seed 7: scored lists exact 497 of 516; prefixes exact 4 of 4
+n 6 seed 6 pass 7: resets 155 in 19 trials, no winner 11, committed 514, steps 2514387, churn 0, 283.9 s
+learn-sn n 6 seed 9: scored lists exact 501 of 516; prefixes exact 4 of 4
+learn n 6 seed 6: scored lists exact 497 of 516; prefixes exact 4 of 4
+learn-sn n 6 seed 6: scored lists exact 501 of 516; prefixes exact 4 of 4

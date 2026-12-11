@@ -1,0 +1,7 @@
+n 6 seed 7 pass 1: resets 1367 in 330 trials, no winner 9, committed 507, steps 3655831, churn 349, 255.5 s
+n 6 seed 7 pass 2: resets 250 in 28 trials, no winner 15, committed 511, steps 2849669, churn 11, 211.5 s
+n 6 seed 7 pass 3: resets 141 in 25 trials, no winner 8, committed 515, steps 2316020, churn 3, 304.3 s
+n 6 seed 7 pass 4: resets 131 in 21 trials, no winner 7, committed 516, steps 2235752, churn 0, 302.9 s
+n 6 seed 7 pass 5: resets 153 in 22 trials, no winner 9, committed 516, steps 2380570, churn 0, 306.6 s
+n 6 seed 7 pass 6: resets 172 in 21 trials, no winner 9, committed 516, steps 2377656, churn 0, 304.2 s
+n 6 seed 7: 6 passes, settled, 1770 s

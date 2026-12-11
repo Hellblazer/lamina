@@ -1,0 +1,21 @@
+arm	n	seed	chunk	list	length	in_set	prefix	winner	identity	pick_list	exact	class	step	t
+base-sn-c	8	0	0	0	1	0	1	0	0	0	1	EXACT	3795	14.8242
+base-sn-c	8	0	9	0 1	2	0	1	9	9	0 1	1	EXACT	3893	15.2070
+base-sn-c	8	0	68	0 1 2	3	0	1	68	68	0 1 2	1	EXACT	2531	9.8867
+base-sn-c	8	0	419	0 1 2 3	4	0	1	419	419	0 1 2 3	1	EXACT	2801	10.9414
+base-sn-c	8	1	0	0	1	0	1	0	0	0	1	EXACT	3729	14.5664
+base-sn-c	8	1	8	0 1	2	0	1	8	8	0 1	1	EXACT	3198	12.4922
+base-sn-c	8	1	64	0 1 2	3	0	1	64	64	0 1 2	1	EXACT	2678	10.4609
+base-sn-c	8	1	402	0 1 2 3	4	0	1	402	402	0 1 2 3	1	EXACT	2614	10.2109
+base-sn-c	8	2	0	0	1	0	1	0	0	0	1	EXACT	3241	12.6602
+base-sn-c	8	2	9	0 1	2	0	1	9	9	0 1	1	EXACT	2961	11.5664
+base-sn-c	8	2	69	0 1 2	3	0	1	69	69	0 1 2	1	EXACT	3280	12.8125
+base-sn-c	8	2	404	0 1 2 3	4	0	1	404	404	0 1 2 3	1	EXACT	2657	10.3789
+base-sn-c	8	3	0	0	1	0	1	0	0	0	1	EXACT	3353	13.0977
+base-sn-c	8	3	9	0 1	2	0	1	9	9	0 1	1	EXACT	2857	11.1602
+base-sn-c	8	3	66	0 1 2	3	0	1	66	66	0 1 2	1	EXACT	2970	11.6016
+base-sn-c	8	3	420	0 1 2 3	4	0	1	420	420	0 1 2 3	1	EXACT	2637	10.3008
+base-sn-c	8	4	0	0	1	0	1	0	0	0	1	EXACT	3669	14.3320
+base-sn-c	8	4	8	0 1	2	0	1	8	8	0 1	1	EXACT	2803	10.9492
+base-sn-c	8	4	65	0 1 2	3	0	1	65	65	0 1 2	1	EXACT	2600	10.1563
+base-sn-c	8	4	413	0 1 2 3	4	0	1	413	413	0 1 2 3	1	EXACT	3121	12.1914

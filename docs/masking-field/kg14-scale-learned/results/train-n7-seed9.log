@@ -1,0 +1,7 @@
+n 7 seed 9 pass 1: resets 3756 in 711 trials, no winner 57, committed 1042, steps 9313518, churn 844, 568.3 s
+n 7 seed 9 pass 2: resets 3021 in 269 trials, no winner 155, committed 1072, steps 15110200, churn 114, 833.2 s
+n 7 seed 9 pass 3: resets 2974 in 271 trials, no winner 169, committed 1079, steps 16035678, churn 27, 877.0 s
+n 7 seed 9 pass 4: resets 3042 in 262 trials, no winner 175, committed 1081, steps 16452082, churn 15, 897.4 s
+n 7 seed 9 pass 5: resets 3213 in 258 trials, no winner 188, committed 1081, steps 17376587, churn 9, 946.5 s
+n 7 seed 9 pass 6: resets 3445 in 258 trials, no winner 200, committed 1081, steps 18251297, churn 11, 1044.8 s
+n 7 seed 9: 6 passes, ran to the pass limit, 5282 s
