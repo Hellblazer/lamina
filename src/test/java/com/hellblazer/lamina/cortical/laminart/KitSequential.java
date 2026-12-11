@@ -1,0 +1,365 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+package com.hellblazer.lamina.cortical.laminart;
+
+import static com.hellblazer.lamina.cortical.laminart.LaminartCapability.P_LOWER;
+import static com.hellblazer.lamina.cortical.laminart.LaminartCapability.cpLower;
+
+/**
+ * RDR-101 Step 9 (lamina-82r.14): the sequential stopping rule of Phase 3, as pure functions with no circuit. The kit's 12-then-12 rule
+ * stays the default; {@link KitSequentialRun} drives these decisions against the capability measures with a per-look append.
+ *
+ * <p>Looks are at n = 8, 16, 24 and 36 stimuli (information fractions 8/36 to 1), drawn by index from the same seeds.
+ * <ul>
+ *   <li>Pass-proportion bars (C1 by family, C2a): curtailment. The verdict at n = 36 is met when the exact lower bound is at least
+ *       0.70 (31 passes); a look decides as soon as the remaining stimuli cannot change that ({@link #proportion}).</li>
+ *   <li>C2b's three paired contrasts: each is its own group-sequential test on the paired t statistic of its per-stimulus
+ *       differences, met at the first look where t reaches the boundary, reversed where t reaches its negative
+ *       ({@link #T_BOUND}). The boundaries are the Lan-DeMets O'Brien-Fleming-type z values for the spending function
+ *       alpha(t) = 2 - 2 Phi(1.95996 / sqrt(t)) ({@link #zBoundaries}) as t quantiles of the same nominal p at each look's df
+ *       ({@link #tMultiplier}), the last raised to 2.107 so the two-sided type I error is at most 0.05 (a stored fixture, RDR R12).</li>
+ *   <li>Futility, C2b only, at looks 1 to 3, for contrasts still undecided: conditional power under the design alternative
+ *       ({@link #conditionalPower}); C2b stops not met when any undecided contrast's is below 0.10.</li>
+ * </ul>
+ */
+final class KitSequential {
+
+    private KitSequential() {}
+
+    static final int[] LOOKS = {8, 16, 24, 36};
+    static final int FINAL_N = 36;
+
+    /** The t multipliers of C2b at each look (R12); the first three are 9.3989, 3.4931, 2.6246 to 1e-3, the last is the grid-recursion fixture. */
+    static final double[] T_BOUND = {9.399, 3.493, 2.625, 2.107};
+
+    /** The z boundary at the last look (R12), used by the conditional power. */
+    static final double Z_FINAL = 2.017;
+
+    /** The design alternative in units of the contrast's own SD: 6 x 0.488 (0.488 SD is the effect at 80% power, R12). */
+    static final double THETA = 2.928;
+
+    static final double CP_FLOOR = 0.10;
+
+    /** The spending function's constant (RDR, Step 9: 1.95996). */
+    static final double SPEND_Z = 1.95996;
+
+    /** The ANCOVA diagnostic's population means: stimulus strength U[0.10, 0.30]; the distractor count near the path from 10^5 draws of the c2b3 recipe generator (seed 101001). */
+    static final double STRENGTH_MEAN = 0.20;
+    static final double DISTRACTOR_COUNT_MEAN_ORIGINAL = 14.82478;
+
+    static final String[] CONTRASTS = {"gain0", "gain0-30", "gain30-60"};
+
+    // ------------------------------------------------------------------ pass proportions
+
+    enum Decision { MET, NOT_MET, CONTINUE }
+
+    /** The fewest passes of {@link #FINAL_N} whose exact two-sided 95% lower bound reaches the bar: 31. */
+    static final int MIN_PASS;
+
+    static {
+        int k = 0;
+        while (k <= FINAL_N && cpLower(k, FINAL_N) < P_LOWER) k++;
+        MIN_PASS = k;
+    }
+
+    /** Curtailment: met once the passes so far reach {@link #MIN_PASS}; not met once even all the remaining stimuli passing falls short. */
+    static Decision proportion(int pass, int n) {
+        if (pass >= MIN_PASS) return Decision.MET;
+        if (pass + (FINAL_N - n) < MIN_PASS) return Decision.NOT_MET;
+        return Decision.CONTINUE;
+    }
+
+    // ------------------------------------------------------------------ C2b contrasts
+
+    /** UND: undecided; MET: crossed the upper boundary; REV: crossed the lower one; FUT: futility; NOT_MET: reached n = 36 between the boundaries. */
+    enum State {
+        UND, MET, REV, FUT, NOT_MET;
+
+        boolean decided() { return this != UND; }
+    }
+
+    /** The result of one look: new states, the conditional power of each contrast evaluated for futility (NaN where none was), and whether C2b stops. */
+    record Look(State[] states, double[] cp, boolean stop, boolean met) {}
+
+    /**
+     * Applies look {@code look} (0 to 3) to the contrasts' t statistics. Only contrasts undecided before the look are evaluated: first
+     * the boundaries, then, at looks 0 to 2, futility. A contrast already decided is held as it was. C2b stops when any contrast is
+     * reversed, futile or not met, or when all are met; at the last look every contrast is decided.
+     */
+    static Look look(State[] before, double[] t, int look) {
+        int m = before.length;
+        State[] after = before.clone();
+        double[] cp = new double[m];
+        java.util.Arrays.fill(cp, Double.NaN);
+        boolean last = look == LOOKS.length - 1;
+        for (int j = 0; j < m; j++) {
+            if (before[j].decided()) continue;
+            if (t[j] >= T_BOUND[look]) after[j] = State.MET;
+            else if (t[j] <= -T_BOUND[look]) after[j] = State.REV;
+            else if (last) after[j] = State.NOT_MET;
+            else {
+                cp[j] = conditionalPower(t[j], LOOKS[look]);
+                if (cp[j] < CP_FLOOR) after[j] = State.FUT;
+            }
+        }
+        boolean allMet = true, anyBad = false;
+        for (State s : after) {
+            allMet &= s == State.MET;
+            anyBad |= s == State.REV || s == State.FUT || s == State.NOT_MET;
+        }
+        return new Look(after, cp, allMet || anyBad, allMet);
+    }
+
+    /** The single contrast's state at one look, for the 0-degree arms' partial look (no other contrast involved). */
+    static State single(double t, int look) {
+        return look(new State[] {State.UND}, new double[] {t}, look).states()[0];
+    }
+
+    /**
+     * Which beta arms (0, 30, 60 degrees) the next stimuli still need: arm 0 serves contrasts gain(0) and gain(0)-gain(30), arm 30 serves
+     * gain(0)-gain(30) and gain(30)-gain(60), arm 60 serves gain(30)-gain(60); an arm is needed while any contrast it serves is undecided.
+     */
+    static boolean[] armsNeeded(State[] s) {
+        return new boolean[] {!s[0].decided() || !s[1].decided(), !s[1].decided() || !s[2].decided(), !s[2].decided()};
+    }
+
+    /** CP_j = 1 - Phi((2.017 - t sqrt(f) - theta (1 - f)) / sqrt(1 - f)), f = n / 36: the chance of ending above the last boundary under the design alternative. */
+    static double conditionalPower(double t, int n) {
+        double f = (double) n / FINAL_N;
+        return normalSf((Z_FINAL - t * Math.sqrt(f) - THETA * (1 - f)) / Math.sqrt(1 - f));
+    }
+
+    /** The paired t statistic of the first {@code n} values (divisor n - 1); 0 for a constant zero series, infinite for another constant. */
+    static double pairedT(double[] x, int n) {
+        double sum = 0;
+        for (int i = 0; i < n; i++) sum += x[i];
+        double mean = sum / n, ss = 0;
+        for (int i = 0; i < n; i++) ss += (x[i] - mean) * (x[i] - mean);
+        double se = Math.sqrt(ss / (n - 1) / n);
+        if (se == 0) return mean == 0 ? 0 : Math.copySign(Double.POSITIVE_INFINITY, mean);
+        return mean / se;
+    }
+
+    /** The look (1 to 4) at which {@code x} (at least 36 paired differences) first reaches a boundary in either direction, 0 if none does. */
+    static int firstCrossing(double[] x) {
+        for (int k = 0; k < LOOKS.length; k++) {
+            if (Math.abs(pairedT(x, LOOKS[k])) >= T_BOUND[k]) return k + 1;
+        }
+        return 0;
+    }
+
+    // ------------------------------------------------------------------ covariate adjustment (a diagnostic, no role in any decision)
+
+    /** The adjusted mean (the fit at the covariates' population means) and its t interval on n - 3 df. */
+    record Ancova(double adjusted, double lo, double hi, int df, double[] coefficients) {}
+
+    /**
+     * Least squares of {@code y} on an intercept and the two covariates centred at their population means {@code muS}, {@code muC}.
+     * The intercept is the adjusted mean; its standard error is sqrt(s^2 (X'X)^-1_00) with s^2 = RSS / (n - 3).
+     */
+    static Ancova ancova(double[] y, double[] s, double[] c, double muS, double muC) {
+        int n = y.length;
+        double[][] a = new double[3][3];
+        double[] b = new double[3];
+        for (int i = 0; i < n; i++) {
+            double[] x = {1, s[i] - muS, c[i] - muC};
+            for (int p = 0; p < 3; p++) {
+                b[p] += x[p] * y[i];
+                for (int q = 0; q < 3; q++) a[p][q] += x[p] * x[q];
+            }
+        }
+        double[] beta = solve(a, b);
+        double[] e0 = solve(a, new double[] {1, 0, 0});
+        double rss = 0;
+        for (int i = 0; i < n; i++) {
+            double r = y[i] - beta[0] - beta[1] * (s[i] - muS) - beta[2] * (c[i] - muC);
+            rss += r * r;
+        }
+        int df = n - 3;
+        double h = tQuantile(.975, df) * Math.sqrt(rss / df * e0[0]);
+        return new Ancova(beta[0], beta[0] - h, beta[0] + h, df, beta);
+    }
+
+    /** Gaussian elimination with partial pivoting on copies of the arguments. */
+    static double[] solve(double[][] a0, double[] b0) {
+        int n = b0.length;
+        double[][] a = new double[n][];
+        for (int i = 0; i < n; i++) a[i] = a0[i].clone();
+        double[] b = b0.clone();
+        for (int col = 0; col < n; col++) {
+            int piv = col;
+            for (int r = col + 1; r < n; r++) if (Math.abs(a[r][col]) > Math.abs(a[piv][col])) piv = r;
+            double[] tr = a[col];
+            a[col] = a[piv];
+            a[piv] = tr;
+            double tb = b[col];
+            b[col] = b[piv];
+            b[piv] = tb;
+            for (int r = col + 1; r < n; r++) {
+                double f = a[r][col] / a[col][col];
+                for (int k = col; k < n; k++) a[r][k] -= f * a[col][k];
+                b[r] -= f * b[col];
+            }
+        }
+        double[] x = new double[n];
+        for (int r = n - 1; r >= 0; r--) {
+            double s = b[r];
+            for (int k = r + 1; k < n; k++) s -= a[r][k] * x[k];
+            x[r] = s / a[r][r];
+        }
+        return x;
+    }
+
+    // ------------------------------------------------------------------ boundaries
+
+    /** The spending function: the type I error (two-sided) used by information fraction t. */
+    static double spend(double t) { return 2 * normalSf(SPEND_Z / Math.sqrt(t)); }
+
+    /**
+     * Two-sided symmetric z boundaries at the information fractions {@code info} (increasing, the last 1) for the spending function
+     * {@link #spend}: the Lan-DeMets recursion. The continuation density of the B-value S_k = Z_k sqrt(t_k) is carried on a Simpson grid
+     * of {@code panels} panels over (-b_k, b_k); each look's boundary is the b whose crossing probability, from the previous look's
+     * density, equals the spending increment.
+     */
+    static double[] zBoundaries(double[] info, int panels) {
+        int m = info.length;
+        double[] z = new double[m];
+        double[] u = null, mass = null; // previous look's nodes and Simpson-weighted density
+        double prevT = 0, prevSpend = 0;
+        for (int k = 0; k < m; k++) {
+            double incr = spend(info[k]) - prevSpend;
+            double delta = info[k] - prevT, sd = Math.sqrt(delta);
+            double lo = 0, hi = 40 * sd + 10;
+            for (int it = 0; it < 70; it++) {
+                double b = (lo + hi) / 2;
+                double cross;
+                if (k == 0) cross = 2 * normalSf(b / sd);
+                else {
+                    cross = 0;
+                    for (int i = 0; i < u.length; i++) cross += mass[i] * (normalSf((b - u[i]) / sd) + normalSf((b + u[i]) / sd));
+                }
+                if (cross > incr) lo = b;
+                else hi = b;
+            }
+            double b = (lo + hi) / 2;
+            z[k] = b / Math.sqrt(info[k]);
+            // the continuation density on (-b, b)
+            double[] nu = new double[panels + 1], nm = new double[panels + 1];
+            double h = 2 * b / panels;
+            for (int j = 0; j <= panels; j++) {
+                nu[j] = -b + j * h;
+                double dens;
+                if (k == 0) dens = normalPdf(nu[j] / sd) / sd;
+                else {
+                    dens = 0;
+                    for (int i = 0; i < u.length; i++) dens += mass[i] * normalPdf((nu[j] - u[i]) / sd) / sd;
+                }
+                double w = (j == 0 || j == panels) ? 1 : (j % 2 == 1 ? 4 : 2);
+                nm[j] = dens * w * h / 3;
+            }
+            u = nu;
+            mass = nm;
+            prevT = info[k];
+            prevSpend = spend(info[k]);
+        }
+        return z;
+    }
+
+    /** The t quantile at the two-sided nominal p of the z boundary {@code z}, on {@code df} degrees of freedom. */
+    static double tMultiplier(double z, int df) {
+        double p = 2 * normalSf(z);
+        return tTwoSidedQuantile(p, df);
+    }
+
+    // ------------------------------------------------------------------ distributions
+
+    static double normalPdf(double x) { return Math.exp(-.5 * x * x) / Math.sqrt(2 * Math.PI); }
+
+    /** P(Z > x) for a standard normal. */
+    static double normalSf(double x) { return .5 * erfc(x / Math.sqrt(2)); }
+
+    static double normalCdf(double x) { return .5 * erfc(-x / Math.sqrt(2)); }
+
+    /** The complementary error function: the positive series for x below 3, the continued fraction above. Relative error below 1e-12. */
+    static double erfc(double x) {
+        if (x < 0) return 2 - erfc(-x);
+        if (x < 3) {
+            double term = x, sum = x;
+            for (int n = 1; n < 200; n++) {
+                term *= 2 * x * x / (2 * n + 1);
+                sum += term;
+                if (term < 1e-17 * sum) break;
+            }
+            return 1 - 2 / Math.sqrt(Math.PI) * Math.exp(-x * x) * sum;
+        }
+        double f = x;
+        for (int k = 120; k >= 1; k--) f = x + (k / 2.0) / f;
+        return Math.exp(-x * x) / (Math.sqrt(Math.PI) * f);
+    }
+
+    /** P(T > t) for Student's t on {@code df} degrees of freedom, t at least 0. */
+    static double tSf(double t, int df) { return .5 * betai(df / 2.0, .5, df / (df + t * t)); }
+
+    /** The t with two-sided tail probability {@code p}. */
+    static double tTwoSidedQuantile(double p, int df) {
+        double lo = 0, hi = 1;
+        while (2 * tSf(hi, df) > p) hi *= 2;
+        for (int it = 0; it < 200; it++) {
+            double mid = (lo + hi) / 2;
+            if (2 * tSf(mid, df) > p) lo = mid;
+            else hi = mid;
+        }
+        return (lo + hi) / 2;
+    }
+
+    /** The t quantile with {@code q} of the mass below it, q above one half. */
+    static double tQuantile(double q, int df) { return tTwoSidedQuantile(2 * (1 - q), df); }
+
+    /** The regularized incomplete beta function I_x(a, b) (continued fraction, modified Lentz). */
+    static double betai(double a, double b, double x) {
+        if (x <= 0) return 0;
+        if (x >= 1) return 1;
+        double bt = Math.exp(lgamma(a + b) - lgamma(a) - lgamma(b) + a * Math.log(x) + b * Math.log1p(-x));
+        if (x < (a + 1) / (a + b + 2)) return bt * betacf(a, b, x) / a;
+        return 1 - bt * betacf(b, a, 1 - x) / b;
+    }
+
+    private static double betacf(double a, double b, double x) {
+        final double tiny = 1e-300;
+        double qab = a + b, qap = a + 1, qam = a - 1;
+        double c = 1, d = 1 - qab * x / qap;
+        if (Math.abs(d) < tiny) d = tiny;
+        d = 1 / d;
+        double h = d;
+        for (int m = 1; m <= 500; m++) {
+            int m2 = 2 * m;
+            double aa = m * (b - m) * x / ((qam + m2) * (a + m2));
+            d = 1 + aa * d;
+            if (Math.abs(d) < tiny) d = tiny;
+            c = 1 + aa / c;
+            if (Math.abs(c) < tiny) c = tiny;
+            d = 1 / d;
+            h *= d * c;
+            aa = -(a + m) * (qab + m) * x / ((a + m2) * (qap + m2));
+            d = 1 + aa * d;
+            if (Math.abs(d) < tiny) d = tiny;
+            c = 1 + aa / c;
+            if (Math.abs(c) < tiny) c = tiny;
+            d = 1 / d;
+            double del = d * c;
+            h *= del;
+            if (Math.abs(del - 1) < 1e-15) break;
+        }
+        return h;
+    }
+
+    private static final double[] LANCZOS = {0.99999999999980993, 676.5203681218851, -1259.1392167224028, 771.32342877765313, -176.61502916214059,
+                                             12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7};
+
+    /** ln Gamma(x) for x above 0.5 (Lanczos, g = 7). */
+    static double lgamma(double x) {
+        x -= 1;
+        double a = LANCZOS[0], t = x + 7.5;
+        for (int i = 1; i < 9; i++) a += LANCZOS[i] / (x + i);
+        return .5 * Math.log(2 * Math.PI) + (x + .5) * Math.log(t) - t + Math.log(a);
+    }
+}

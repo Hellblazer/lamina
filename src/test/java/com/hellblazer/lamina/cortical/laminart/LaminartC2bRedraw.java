@@ -277,19 +277,31 @@ final class LaminartC2bRedraw {
         for (int i = 0; i < count; i++) {
             int planes = jobs.get(i * BETAS.length * 2).length - 4;
             double[] r = new double[9 + BETAS.length * 2 * planes];
-            for (int j = 0; j < BETAS.length; j++) {
-                double[] coll = jobs.get((i * BETAS.length + j) * 2), stag = jobs.get((i * BETAS.length + j) * 2 + 1);
-                r[j] = coll[0] - stag[0];
-                r[3 + j] = coll[0] - coll[2];
-                r[6 + j] = coll[1] - stag[1];
-                for (int k = 0; k < planes; k++) {
-                    r[9 + (j * 2) * planes + k] = coll[4 + k];
-                    r[9 + (j * 2 + 1) * planes + k] = stag[4 + k];
-                }
-            }
+            for (int j = 0; j < BETAS.length; j++) fillBeta(r, j, jobs.get((i * BETAS.length + j) * 2), jobs.get((i * BETAS.length + j) * 2 + 1), planes);
             out.add(r);
         }
         return out;
+    }
+
+    /** Beta {@code j}'s columns of one stimulus's row (see {@link #assemble}) from its collinear and staggered job results. */
+    static void fillBeta(double[] r, int j, double[] coll, double[] stag, int planes) {
+        r[j] = coll[0] - stag[0];
+        r[3 + j] = coll[0] - coll[2];
+        r[6 + j] = coll[1] - stag[1];
+        for (int k = 0; k < planes; k++) {
+            r[9 + (j * 2) * planes + k] = coll[4 + k];
+            r[9 + (j * 2 + 1) * planes + k] = stag[4 + k];
+        }
+    }
+
+    /** The columns of a row that beta {@code j} fills, in order: gain V2, old Delta, gain V1, then its collinear and staggered plane responses. */
+    static int[] betaColumns(int j, int planes) {
+        int[] c = new int[3 + 2 * planes];
+        c[0] = j;
+        c[1] = 3 + j;
+        c[2] = 6 + j;
+        for (int k = 0; k < 2 * planes; k++) c[3 + k] = 9 + (j * 2) * planes + k;
+        return c;
     }
 
     /** {path V2, path V1, distractor V2, distractor V1, then the path elements' V2 response in each plane} of one (stimulus, beta, arm). */

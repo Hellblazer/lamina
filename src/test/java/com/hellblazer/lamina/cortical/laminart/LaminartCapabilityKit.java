@@ -272,14 +272,17 @@ final class LaminartCapabilityKit {
         return rep;
     }
 
+    /** One C2a stimulus: the odd indices carry the gap. */
+    static C2a c2aSample(Setting st, long seed, int i) {
+        var sc = lineScene(rng(seed, i), i % 2 == 1);
+        return scoreLine(sc, settle(st, sc.raster(), 0, 0, 0).kit().snap());
+    }
+
     static Report c2a(Setting st, long seed, int threads) {
         var rep = new Report();
         rep.line("C2a contour completion on a line, kit, setting %s", st);
         var res = new ArrayList<C2a>();
-        Sampler<C2a> f = i -> {
-            var sc = lineScene(rng(seed, i), i % 2 == 1);
-            return scoreLine(sc, settle(st, sc.raster(), 0, 0, 0).kit().snap());
-        };
+        Sampler<C2a> f = i -> c2aSample(st, seed, i);
         int n = FIRST;
         grow(res, n, f, threads);
         while (n < MAX && proportionVerdict((int) res.stream().filter(C2a::pass).count(), res.size()) == 0) grow(res, n += 12, f, threads);
@@ -434,26 +437,65 @@ final class LaminartCapabilityKit {
 
     // ------------------------------------------------------------------ driver
 
+    /** The rules a measure can run under: the kit's 12-then-12 (the default), or the group-sequential rule of RDR-101 ({@link KitSequential}). */
+    static final String RULE_KIT = "kit", RULE_SEQUENTIAL = KitSequentialRun.RULE;
+
+    /** The measures the sequential rule covers; C3 and C4 keep the kit's rule. */
+    static boolean sequential(String measure, String rule) {
+        return RULE_SEQUENTIAL.equals(rule) && java.util.Set.of("c1", "c2a", "c2b2", "c2b3").contains(measure);
+    }
+
+    /**
+     * One measure. Under the sequential rule the report is also the output file: each look is appended to {@code out} as it is decided
+     * and an existing block with a matching header is resumed ({@link KitSequentialRun}); {@code r} is C2b's V2 ratio (NaN for none).
+     */
+    static Report measure(String m, Setting st, long seed, int threads, String rule, double r, java.nio.file.Path out) {
+        if (!RULE_KIT.equals(rule) && !RULE_SEQUENTIAL.equals(rule)) throw new IllegalArgumentException("rule: " + rule);
+        if (sequential(m, rule)) {
+            return switch (m) {
+                case "c1" -> KitSequentialRun.c1(st, seed, threads, out);
+                case "c2a" -> KitSequentialRun.c2a(st, seed, threads, out);
+                case "c2b2" -> KitSequentialRun.c2b(LaminartC2bRedraw.DOUBLED, st, seed, r, threads, out);
+                default -> KitSequentialRun.c2b(LaminartC2bRedraw.ORIGINAL, st, seed, r, threads, out);
+            };
+        }
+        return switch (m) {
+            case "c1" -> c1(st, seed, threads);
+            case "c2a" -> c2a(st, seed, threads);
+            case "c2b" -> c2b(st, seed, threads);
+            case "c2b2" -> LaminartC2bRedraw.c2b(st, seed, threads);
+            case "c2b3" -> LaminartC2bRedraw.c2b(LaminartC2bRedraw.ORIGINAL, st, seed, threads);
+            case "c3" -> c3(st, seed, threads);
+            case "c4" -> c4(st);
+            default -> throw new IllegalArgumentException(m);
+        };
+    }
+
+    /**
+     * {@code SETTING MEASURES SEED THREADS [OUTFILE [RULE [R]]]}: RULE is {@code kit} (default) or {@code sequential} (c1, c2a, c2b2, c2b3; the
+     * others keep the kit's rule); R is C2b's V2 ratio, recorded in the sequential header.
+     */
     public static void main(String[] args) throws java.io.IOException {
         Setting st = parse(args[0]);
         long seed = Long.parseLong(args[2]);
         int threads = Integer.parseInt(args[3]);
         var out = args.length > 4 && !args[4].isEmpty() ? java.nio.file.Path.of(args[4]) : null;
+        String rule = args.length > 5 && !args[5].isEmpty() ? args[5] : RULE_KIT;
+        double r = args.length > 6 && !args[6].isEmpty() ? Double.parseDouble(args[6]) : Double.NaN;
         for (String m : args[1].split(",")) {
+            m = m.trim();
             long t0 = System.nanoTime();
-            Report r = switch (m.trim()) {
-                case "c1" -> c1(st, seed, threads);
-                case "c2a" -> c2a(st, seed, threads);
-                case "c2b" -> c2b(st, seed, threads);
-                case "c2b2" -> LaminartC2bRedraw.c2b(st, seed, threads);
-                case "c2b3" -> LaminartC2bRedraw.c2b(LaminartC2bRedraw.ORIGINAL, st, seed, threads);
-                case "c3" -> c3(st, seed, threads);
-                case "c4" -> c4(st);
-                default -> throw new IllegalArgumentException(m);
-            };
-            r.line("(kit %s, seed=%d, %.0f s)", m, seed, (System.nanoTime() - t0) / 1e9);
-            System.out.print(r.sb);
-            if (out != null) java.nio.file.Files.writeString(out, r.sb.toString(), java.nio.file.StandardOpenOption.CREATE, java.nio.file.StandardOpenOption.APPEND);
+            boolean durable = sequential(m, rule);
+            Report rep = measure(m, st, seed, threads, rule, r, out);
+            String timing = String.format(Locale.ROOT, "(kit %s, seed=%d, %.0f s)%n", m, seed, (System.nanoTime() - t0) / 1e9);
+            if (durable) {
+                System.out.print(rep.sb);
+                System.out.print(timing); // the file already holds the block, line by line
+            } else {
+                rep.sb.append(timing);
+                System.out.print(rep.sb);
+                if (out != null) java.nio.file.Files.writeString(out, rep.sb.toString(), java.nio.file.StandardOpenOption.CREATE, java.nio.file.StandardOpenOption.APPEND);
+            }
         }
     }
 }

@@ -1,0 +1,5 @@
+look 1: crossed by now 3.21467800e-05  spending function 3.21463550e-05  difference +4.25e-10  (about +3.0e-06 in z)
+look 2: crossed by now 3.28283482e-03  spending function 3.28275809e-03  difference +7.67e-08  (about +7.3e-06 in z)
+look 3: crossed by now 1.63745495e-02  spending function 1.63748848e-02  difference -3.35e-07  (about -8.0e-06 in z)
+look 4: crossed by now 5.00034925e-02  spending function 5.00004658e-02  difference +3.03e-06  (about +2.9e-05 in z)
+largest difference 3.03e-06
