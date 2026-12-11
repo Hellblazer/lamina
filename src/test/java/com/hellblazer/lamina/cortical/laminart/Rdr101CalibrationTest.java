@@ -620,7 +620,7 @@ class Rdr101CalibrationTest {
     @Test
     void theKeysOfEachModeAreTheDeclaredResultsInOrder() {
         var point = Rdr101Calibration.keys(Mode.POINT);
-        assertEquals(List.of("REST line", "EIG line", "EIG blank", "EIG line30", "EIG line1e-3", "EIG v2line"), point.subList(0, 6), "five eigenvalues");
+        assertEquals(List.of("REST line", "EIG line", "EIG blank", "EIG line30", "EIG line3e-3", "EIG v2line"), point.subList(0, 6), "five eigenvalues");
         assertEquals(1 + 5 + 10 + 7 + 1, point.size());
         assertEquals("START u0.4 blank", point.get(6));
         assertEquals("START s1 line", point.get(15));
@@ -630,8 +630,8 @@ class Rdr101CalibrationTest {
         assertEquals(1 + 1 + 10 + 1, verify.size(), "no isolated element, one eigenvalue");
         assertTrue(verify.contains("START s2 line") && verify.contains("START s3 blank") && !verify.contains("START s0 blank"));
         var ref = Rdr101Calibration.keys(Mode.REFERENCE);
-        assertEquals(List.of("REST line", "EIG line", "EIG blank", "EIG v2line", "EIG line1e-3"), ref.subList(0, 5));
-        assertEquals(1 + 4 + 14 + 1, ref.size());
+        assertEquals(List.of("REST line", "EIG line", "EIG blank", "EIG v2line", "EIG line3e-3", "EIG line1e-4"), ref.subList(0, 6));
+        assertEquals(1 + 5 + 14 + 1, ref.size());
         assertEquals("DONE", ref.get(ref.size() - 1));
         assertEquals(Mode.POINT.seed, 101001);
         assertEquals(Mode.VERIFY.seed, 101002);
@@ -647,12 +647,15 @@ class Rdr101CalibrationTest {
         assertEquals(1 + keys.size(), ls.size());
         assertEquals(Rdr101Calibration.header(K2, Mode.REFERENCE, SMALL), ls.get(0));
         for (int i = 0; i < keys.size(); i++) assertTrue(ls.get(1 + i).equals(keys.get(i)) || ls.get(1 + i).startsWith(keys.get(i) + " "), ls.get(1 + i));
-        assertEquals(4, ls.stream().filter(l -> l.startsWith("EIG ")).count());
+        assertEquals(5, ls.stream().filter(l -> l.startsWith("EIG ")).count());
         assertEquals(14, ls.stream().filter(l -> l.startsWith("START ")).count());
         var eigen = ls.stream().filter(l -> l.startsWith("EIG line ")).findFirst().orElseThrow();
         assertTrue(eigen.contains("seed=101001") && eigen.contains("amp=") && eigen.contains("circuit=whole") && eigen.contains("history=") && eigen.contains("roundT="), eigen);
         assertTrue(ls.stream().anyMatch(l -> l.startsWith("EIG v2line ") && l.contains("circuit=v2only")));
-        assertTrue(ls.stream().anyMatch(l -> l.startsWith("EIG line1e-3 ") && l.contains("amp=0.00100000")));
+        assertTrue(eigen.contains("amp=0.00100000"), "the line eigenvalue is taken at 1e-3 (A4, owner-approved 2026-12-11): " + eigen);
+        assertTrue(ls.stream().anyMatch(l -> l.startsWith("EIG line3e-3 ") && l.contains("amp=0.00300000")), "its amplitude check is at 3e-3");
+        assertTrue(ls.stream().anyMatch(l -> l.startsWith("EIG line1e-4 ") && l.contains("amp=0.00010000")), "the 1e-4 estimate stays recorded");
+        assertTrue(ls.stream().anyMatch(l -> l.startsWith("EIG blank ") && l.contains("amp=0.00010000")), "the blank sanity check stays at 1e-4");
         var blankStart = ls.stream().filter(l -> l.startsWith("START u0.67 blank ")).findFirst().orElseThrow();
         assertTrue(blankStart.contains("maxDev=NA") && blankStart.contains("settled=") && blankStart.contains("diverged=") && blankStart.contains("maxZ1=") && blankStart.contains("t="), blankStart);
         assertFalse(ls.stream().filter(l -> l.startsWith("START u0.67 line ")).findFirst().orElseThrow().contains("maxDev=NA"));
@@ -828,7 +831,7 @@ class Rdr101CalibrationTest {
         Rdr101Calibration.run(K2, Mode.POINT, point, SMALL, 2);
         var r = Rdr101Calibration.read(ref);
         var p = Rdr101Calibration.read(point);
-        assertEquals(List.of("line", "blank", "v2line", "line1e-3"), List.copyOf(r.eig().keySet()));
+        assertEquals(List.of("line", "blank", "v2line", "line3e-3", "line1e-4"), List.copyOf(r.eig().keySet()));
         assertEquals(5, p.eig().size());
         assertEquals(10, p.starts().size());
         assertEquals(14, r.starts().size());
@@ -846,7 +849,7 @@ class Rdr101CalibrationTest {
         var eig = new java.util.LinkedHashMap<String, Estimate>();
         eig.put("line", line);
         eig.put("blank", blank);
-        if (amp != null) eig.put("line1e-3", amp);
+        if (amp != null) eig.put("line3e-3", amp);
         return new Rdr101Calibration.Recorded(header, eig, allMet(FIVE));
     }
 
@@ -855,7 +858,7 @@ class Rdr101CalibrationTest {
     void theTargetLineSaysMetOnlyWhenTheSanityAndAmplitudeChecksAgreeToo() {
         var ref = recorded("ref", GOOD2, est(-0.04, true), est(-0.04, true));
         var clean = Rdr101Calibration.report(recorded("k12", GOOD12, est(-0.04, true), est(-0.1, true)), ref);
-        assertTrue(clean.contains("SANITY blank mu12 = mu2 to 10%: yes") && clean.contains("AMPLITUDE 1e-3 against 1e-4 to 10% (this file): yes"), clean);
+        assertTrue(clean.contains("SANITY blank mu12 = mu2 to 10%: yes") && clean.contains("AMPLITUDE 3e-3 against 1e-3 to 10% (this file): yes"), clean);
         assertTrue(clean.endsWith("TARGET met\n"), clean);
         var sanity = Rdr101Calibration.report(recorded("k12", GOOD12, est(-0.1, true), est(-0.1, true)), ref);
         assertTrue(sanity.contains("SANITY blank mu12 = mu2 to 10%: NO"), sanity);
@@ -880,7 +883,8 @@ class Rdr101CalibrationTest {
         var st = LaminartCapability.parse(K2);
         var raster = Rdr101Calibration.lineScene(SMALL);
         var run = LaminartCapabilityKit.drive(new Kit(st, raster, 0, 0, 0), SMALL.capT(), LaminartCapabilityKit.RATE_TOL, null);
-        var direct = Rdr101Spectrum.leading(Rdr101Calibration.stepper(st, raster, run.kit(), false), SMALL.tMax(), SMALL.rounds(), Rdr101Calibration.SEED_VERIFY);
+        var direct = Rdr101Spectrum.leading(Rdr101Calibration.stepper(st, raster, run.kit(), false), SMALL.tMax(), SMALL.rounds(), Rdr101Calibration.SEED_VERIFY,
+                                           Rdr101Spectrum.Config.DEFAULT.withAmplitude(Rdr101Calibration.AMP_LINE));
         assertEquals(direct.reMu(), e.reMu(), Math.abs(direct.reMu()) * 1e-8 + 1e-12, "to the nine digits the file holds");
         assertArrayEquals(direct.history(), e.history(), 1e-7);
         assertArrayEquals(direct.roundT(), e.roundT(), 1e-7);

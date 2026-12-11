@@ -46,7 +46,7 @@ import static com.hellblazer.lamina.cortical.laminart.KitSequentialRun.parse;
  * per-step |dz|/dt at most 1e-5, cap t 2500, dt 0.1.
  *
  * <p>Eigenvalues. {@link Rdr101Spectrum#leading} over a {@link KitStepper} on the settled state: seed 101001 for a point and the
- * reference, 101002 for a verification; amplitude 1e-4, or 1e-3 for the amplitude check; the whole circuit, or V2 alone with V1
+ * reference, 101002 for a verification; amplitude 1e-3 for the line (3e-3 for its amplitude check, and the 1e-4 estimate recorded beside it in the reference), 1e-4 for the others; the whole circuit, or V2 alone with V1
  * clamped ({@link KitStepper#v2Only}). A scene that did not settle by the cap is recorded undecided.
  *
  * <p>Start family. Five starts, each settled on the blank scene and on the line scene: m, z and s of V1 and V2 all at 0.4, 0.67 and
@@ -72,7 +72,8 @@ final class Rdr101Calibration {
     static final double GAMMA = 0.2582;
     /** The line scene's settled z must be within this of the state settled from rest. */
     static final double LINE_TOL = 1e-3;
-    static final double AMP_LOW = 1e-4, AMP_HIGH = 1e-3;
+    /** AMP_LOW: the blank sanity check and the 30-degree and V2-only diagnostics, and the line's recorded 1e-4 estimate. AMP_LINE: the line eigenvalue (the target). AMP_CHECK: its amplitude check (A4). */
+    static final double AMP_LOW = 1e-4, AMP_LINE = 1e-3, AMP_CHECK = 3e-3;
     /** The sanity and amplitude checks agree to this share of the reference. */
     static final double AGREE = 0.1;
     static final double STRENGTH = .2;
@@ -394,13 +395,14 @@ final class Rdr101Calibration {
     private record Eig(String name, String scene, boolean v2Only, double amp) {}
 
     private static List<Eig> eigenvalues(Mode mode) {
-        var line = new Eig("line", "line", false, AMP_LOW);
+        var line = new Eig("line", "line", false, AMP_LINE);
+        var check = new Eig("line3e-3", "line", false, AMP_CHECK);
         return switch (mode) {
-            case POINT -> List.of(line, new Eig("blank", "blank", false, AMP_LOW), new Eig("line30", "line30", false, AMP_LOW),
-                                  new Eig("line1e-3", "line", false, AMP_HIGH), new Eig("v2line", "line", true, AMP_LOW));
+            case POINT -> List.of(line, new Eig("blank", "blank", false, AMP_LOW), new Eig("line30", "line30", false, AMP_LOW), check,
+                                  new Eig("v2line", "line", true, AMP_LOW));
             case VERIFY -> List.of(line);
-            case REFERENCE -> List.of(line, new Eig("blank", "blank", false, AMP_LOW), new Eig("v2line", "line", true, AMP_LOW),
-                                      new Eig("line1e-3", "line", false, AMP_HIGH));
+            case REFERENCE -> List.of(line, new Eig("blank", "blank", false, AMP_LOW), new Eig("v2line", "line", true, AMP_LOW), check,
+                                      new Eig("line1e-4", "line", false, AMP_LOW));
         };
     }
 
@@ -647,10 +649,10 @@ final class Rdr101Calibration {
         }
         for (var r : List.of(k12, k2)) {
             var lo = r.eig().get("line");
-            var hi = r.eig().get("line1e-3");
+            var hi = r.eig().get("line3e-3");
             if (lo != null && hi != null) {
                 boolean ok = agree(hi, lo);
-                sb.append(String.format(Locale.ROOT, "AMPLITUDE 1e-3 against 1e-4 to 10%% (%s): %s%n", r == k12 ? "this file" : "reference", ok ? "yes" : "NO"));
+                sb.append(String.format(Locale.ROOT, "AMPLITUDE 3e-3 against 1e-3 to 10%% (%s): %s%n", r == k12 ? "this file" : "reference", ok ? "yes" : "NO"));
                 if (!ok && !caveats.contains("amplitude NO")) caveats.add("amplitude NO");
             }
         }
