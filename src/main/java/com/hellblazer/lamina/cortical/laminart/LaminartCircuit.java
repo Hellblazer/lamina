@@ -13,9 +13,11 @@ import com.hellblazer.lamina.cortical.pathway.Habituated;
 import com.hellblazer.lamina.cortical.pathway.Hill;
 import com.hellblazer.lamina.cortical.pathway.Linear;
 import com.hellblazer.lamina.cortical.pathway.Masking;
+import com.hellblazer.lamina.cortical.pathway.Product;
 import com.hellblazer.lamina.cortical.pathway.RateGate;
 import com.hellblazer.lamina.cortical.pathway.Rectified;
 import com.hellblazer.lamina.cortical.pathway.Source;
+import com.hellblazer.lamina.cortical.pathway.SparseRows;
 import com.hellblazer.lamina.cortical.pathway.Term;
 import com.hellblazer.lamina.cortical.pathway.Total;
 import com.hellblazer.lamina.cortical.pathway.WeightedSum;
@@ -60,6 +62,8 @@ public final class LaminartCircuit {
     static final float V12_6 = 1f; // eq 22 p. 25
     static final float V12_4 = 5f; // eq 23 p. 25
     static final float T_PLUS_V2_SCALE = .625f; // eq 20 p. 26: V2's T+ is V1's times 0.625, stated in the text under the T table
+    static final float A_M = 2.5f; // engineering: RDR-101, Bhatt 2007 A.28's A_m: the competition gain of a K = 12 circuit built with no CrossOrientation
+    static final int POOL_RADIUS = 2; // engineering: RDR-101, Li 1998 A.6's "within distance 2"
     static final float ATT_SD = 1.5f; // Fig 4 p. 26: sd 1.5 for every attentional simulation (Figs 4, 5)
     static final float ATT_TWO_VAR = 2f * ATT_SD * ATT_SD; // Fig 4 p. 26: the Gaussian exp(-d^2 / (2 sd^2))
     // T[r][k], r the source orientation, k the target
@@ -119,12 +123,15 @@ public final class LaminartCircuit {
     }
 
     /** One area's m, z, s, x, y state offsets and its five scratch reductions, in cells per member. */
-    private record Area(int m, int z, int s, int x, int y, int wMinusM, int wPlusM, int hF, int tPlusS, int tMinusS) {
-        /** Five state variables from {@code state} and five reductions from {@code scratch}, each nk cells. */
+    private record Area(int m, int z, int s, int x, int y, int wMinusM, int wPlusM, int hF, int tPlusS, int tMinusS, int comp, int pool) {
+        /**
+         * Five state variables from {@code state} and five reductions from {@code scratch}, each nk cells; at K = 12 two more
+         * after them: the orientation competition m of eq 20 and the fallback's pooled mean.
+         */
         static Area at(int state, int scratch, int nk) {
             int z = state + nk, s = z + nk, x = s + nk, y = x + nk;
             int wPlus = scratch + nk, h = wPlus + nk, tPlus = h + nk, tMinus = tPlus + nk;
-            return new Area(state, z, s, x, y, scratch, wPlus, h, tPlus, tMinus);
+            return new Area(state, z, s, x, y, scratch, wPlus, h, tPlus, tMinus, tMinus + nk, tMinus + nk + nk);
         }
     }
 
@@ -144,6 +151,8 @@ public final class LaminartCircuit {
     private final Signal hill;
     private final Options o;
     private final float[][] tPlus, tMinus; // [source][target]: the printed T at K = 2, else LaminartOrientations
+    private final boolean twelve; // K = 12: the orientation competition (eq 20's m) is built
+    private final float competitionGain, normalizationGain; // A_m and the fallback's gain; 0 at K = 2
 
     /** V1 alone (Phase 2). */
     public LaminartCircuit(LaminartLattice lattice, int batch, LaminartKernels kernels) {
@@ -158,18 +167,23 @@ public final class LaminartCircuit {
     /** V1 and V2 with the capability levers of {@code options}; {@link Options#PRINT} is the printed circuit. */
     public LaminartCircuit(LaminartLattice lattice, int batch, LaminartKernels v1Kernels, LaminartKernels v2Kernels,
                            Options options) {
-        this(lattice, batch, v1Kernels, v2Kernels, options, null);
+        this(lattice, batch, v1Kernels, v2Kernels, options,
+             lattice.orientations() == LaminartOrientations.TWELVE_ORIENTATIONS ? new CrossOrientation(A_M, 0f) : null);
     }
 
     /**
      * V1 and V2 with the capability levers of {@code options} and the cross-orientation controls of {@code cross} (RDR-101):
-     * {@code cross} is null at K = 2, where a non-null one throws {@link IllegalArgumentException}. The controls enter the
-     * equations in Step 5; until then a K = 12 circuit takes and ignores it.
+     * {@code cross} is null at K = 2, where a non-null one throws {@link IllegalArgumentException}, and required at K = 12,
+     * where null throws it too (the shorter constructors pass A_m = {@value #A_M} and no fallback). A_m is {@code competitionGain};
+     * the fallback pooled normalization is built only when {@code normalizationGain} is not 0.
      */
     public LaminartCircuit(LaminartLattice lattice, int batch, LaminartKernels v1Kernels, LaminartKernels v2Kernels,
                            Options options, CrossOrientation cross) {
         if (cross != null && lattice.orientations() == LaminartOrientations.PRINT_ORIENTATIONS) {
             throw new IllegalArgumentException("K = 2 is the printed circuit: it takes no cross-orientation controls, got " + cross);
+        }
+        if (cross == null && lattice.orientations() == LaminartOrientations.TWELVE_ORIENTATIONS) {
+            throw new IllegalArgumentException("K = 12 takes its cross-orientation controls: a null CrossOrientation");
         }
         if (lattice.orientations() < T_PLUS.length) {
             throw new IllegalArgumentException("T is " + T_PLUS.length + " x " + T_PLUS.length + ", lattice has "
@@ -179,6 +193,9 @@ public final class LaminartCircuit {
         this.tPlus = LaminartOrientations.tMatrix(T_PLUS, lattice.orientations());
         this.tMinus = LaminartOrientations.tMatrix(T_MINUS, lattice.orientations());
         this.o = options;
+        this.twelve = cross != null;
+        this.competitionGain = cross == null ? 0f : cross.competitionGain();
+        this.normalizationGain = cross == null ? 0f : cross.normalizationGain();
         this.lattice = lattice;
         this.batch = batch;
         this.n = lattice.planeCells();
@@ -215,7 +232,7 @@ public final class LaminartCircuit {
         WeightedSum[] fb = frontEnd.feedback(cur(one.x()), a * batch, bSum * batch);
         WeightedSum[] v1Sums = sums(one, v1Kernels, o.tPlusV1Scale(), o.hV1Scale());
         WeightedSum[] all1 = concat(fb, v1Sums);
-        this.v1 = new CorticalModule(c + nk, one.tMinusS() + nk, batch, new Total[0], all1, new Masking[0],
+        this.v1 = new CorticalModule(c + nk, scratchEnd(one), batch, new Total[0], all1, new Masking[0],
                                      concat(new Layer[] {lgnPlus, lgnMinus}, v1Layers));
 
         Projection projection;
@@ -226,7 +243,7 @@ public final class LaminartCircuit {
             Term v12y = new Rectified(V12_4, Source.otherCur(one.z() * batch), o.gamma());
             Term[] x2Drives = {v12x, new Rectified(o.phi(), cur(two.z()), o.gamma()), new Linear(1f, in(att))};
             Term[] y2Drives = {v12y, new Linear(ETA_PLUS, cur(two.x()))};
-            this.v2 = new CorticalModule(two.y() + nk, two.tMinusS() + nk, batch, new Total[0],
+            this.v2 = new CorticalModule(two.y() + nk, scratchEnd(two), batch, new Total[0],
                                          sums(two, v2Kernels, o.tPlusV2Scale(), o.hV2Scale()), new Masking[0],
                                          layers(two, x2Drives, y2Drives));
             projection = new Projection(new Term[] {v12x, v12y}, new Term[] {v21}, new Habituated[0],
@@ -249,7 +266,7 @@ public final class LaminartCircuit {
         Layer layer23z = integrated(ar.z(), new Shunt(1f, 1f, o.psi(), 1f / DELTA_Z),
                                     new Term[] {new Rectified(o.lambda(), cur(ar.y()), 0f), new Linear(1f, sc(ar.hF())),
                                                 new Linear(A_EXCIT, in(att))},
-                                    new Term[] {new Linear(1f, sc(ar.tPlusS()))});
+                                    z23Inhibition(ar));
         // eq 21, additive: -s + sum H F(z) + a_inhib att - s sum_r T- s
         Layer layer23s = integrated(ar.s(), new Shunt(1f, 1f, 0f, 1f / DELTA_S, 0f),
                                     new Term[] {new Linear(1f, sc(ar.hF())), new Linear(A_INHIB, in(att))},
@@ -260,12 +277,27 @@ public final class LaminartCircuit {
         return new Layer[] {layer4m, layer23z, layer23s, layer6, layer4y};
     }
 
+    /** The end of one area's scratch: its five reductions, and at K = 12 the competition's and, with the fallback, the pool's. */
+    private int scratchEnd(Area ar) { return (twelve ? (normalizationGain != 0f ? ar.pool() : ar.comp()) : ar.tMinusS()) + nk; }
+
+    /**
+     * Eq 20's inhibition (z + psi)(sum_r T+_rk s_r + m_k + N): at K = 12 m_k is the orientation competition (Bhatt 2007 A.28,
+     * its reduction {@code comp}) and N the fallback (Li 1998 A.6 read as shunting, {@code gain (pool)^2}), each its own term.
+     */
+    private Term[] z23Inhibition(Area ar) {
+        if (!twelve) return new Term[] {new Linear(1f, sc(ar.tPlusS()))};
+        return normalizationGain == 0f
+               ? new Term[] {new Linear(1f, sc(ar.tPlusS())), new Linear(1f, sc(ar.comp()))}
+               : new Term[] {new Linear(1f, sc(ar.tPlusS())), new Linear(1f, sc(ar.comp())),
+                             new Product(normalizationGain, sc(ar.pool()), sc(ar.pool()))};
+    }
+
     /** One area's reductions: sum W- m, sum W+ m, sum H F(z) (same orientation at K = 2, every source plane at K = 12), sum T+ s (scaled), sum T- s. */
     private WeightedSum[] sums(Area ar, LaminartKernels kernels, float tPlusScale, float hScale) {
         int wr = kernels.wRadius(), hr = kernels.hRadius();
         double wp = o.wPlusScale(), wm = o.wMinusScale(), hs = hScale, tm = o.tMinusScale();
         boolean crossH = lattice.orientations() == LaminartOrientations.TWELVE_ORIENTATIONS;
-        return new WeightedSum[] {
+        WeightedSum[] five = new WeightedSum[] {
         new WeightedSum(new Linear(1f, cur(ar.m())), lattice.orientedRows(wr, (r, k, dr, dc) -> wm * kernels.wMinus().at(r, k, dr, dc)),
                         ar.wMinusM() * batch),
         new WeightedSum(new Linear(1f, cur(ar.m())), lattice.orientedRows(wr, (r, k, dr, dc) -> wp * kernels.wPlus().at(r, k, dr, dc)),
@@ -277,6 +309,24 @@ public final class LaminartCircuit {
                         lattice.orientedRows(0, (r, k, dr, dc) -> tPlusScale * tPlus[r][k]), ar.tPlusS() * batch),
         new WeightedSum(new Linear(1f, cur(ar.s())), lattice.orientedRows(0, (r, k, dr, dc) -> tm * tMinus[r][k]),
                         ar.tMinusS() * batch)};
+        if (!twelve) return five;
+        // eq 20's m (RDR-101): m_k = A_m sum_{r,p,q} w_m'(r, k) G_1(p - i, q - j) F(z_pqr), Bhatt 2007 A.28 with A.19 (omega_m) and A.3
+        double[][] profile = LaminartOrientations.competitionProfile(lattice.orientations(), LaminartOrientations.OMEGA_M);
+        double am = competitionGain;
+        WeightedSum comp = new WeightedSum(new Rectified(1f, cur(ar.z()), o.gamma()), // F(z), eq 13
+                                           lattice.orientedRows(LaminartOrientations.G1_RADIUS,
+                                                                (r, k, dr, dc) -> am * profile[r][k] * LaminartOrientations.gaussian1(dr, dc)),
+                                           ar.comp() * batch);
+        if (normalizationGain == 0f) return concat(five, new WeightedSum[] {comp});
+        // the fallback's pool (Li 1998 A.6): the mean over the cells within distance 2 of sum_r F(z), broadcast to every plane
+        int r2 = POOL_RADIUS * POOL_RADIUS;
+        SparseRows reach = lattice.orientedRows(POOL_RADIUS, (r, k, dr, dc) -> dr * dr + dc * dc <= r2 ? 1.0 : 0.0);
+        float[] mean = new float[reach.rows()];
+        for (int j = 0; j < mean.length; j++) { // the in-lattice cells within the distance, counted once per source plane
+            mean[j] = (float) lattice.orientations() / (reach.start()[j + 1] - reach.start()[j]);
+        }
+        WeightedSum pool = new WeightedSum(new Rectified(1f, cur(ar.z()), o.gamma()), reach, mean, ar.pool() * batch);
+        return concat(five, new WeightedSum[] {comp, pool});
     }
 
     private static <T> T[] concat(T[] p, T[] q) {
@@ -355,6 +405,15 @@ public final class LaminartCircuit {
     /** Per-member offsets of V2's scratch reductions, in cells: sum W- m, sum W+ m, sum H F(z), T+ s, T- s. */
     public int[] v2ScratchOffsets() {
         return new int[] {two.wMinusM(), two.wPlusM(), two.hF(), two.tPlusS(), two.tMinusS()};
+    }
+
+    /**
+     * Per-member offsets, in cells, of the K = 12 reductions of eq 20's inhibition: V1's m, V2's m, V1's pooled mean and V2's pooled
+     * mean; -1 where the circuit has none (K = 2; the pools without the fallback).
+     */
+    public int[] competitionScratchOffsets() {
+        int pool = twelve && normalizationGain != 0f ? 1 : 0;
+        return new int[] {twelve ? one.comp() : -1, twelve ? two.comp() : -1, pool == 1 ? one.pool() : -1, pool == 1 ? two.pool() : -1};
     }
 
     /** Per-member offsets of V1's scratch reductions, in cells: A, B, sum W- m, sum W+ m, sum H F(z), T+ s, T- s. */

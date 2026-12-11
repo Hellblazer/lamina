@@ -95,6 +95,40 @@ public final class LaminartOrientations {
     }
 
     /**
+     * The orientation part of Bhatt 2007 A.28's competition at {@code k} planes, [source r][target t], over every source plane
+     * including r = t: A.19's exp(-(k/2 - d)^2 / (2 omega^2)) with d the circular distance, normalised over r to sum 1.
+     */
+    public static double[][] competitionProfile(int k, double omega) {
+        double[][] w = new double[k][k];
+        for (int t = 0; t < k; t++) {
+            double sum = 0;
+            for (int r = 0; r < k; r++) {
+                int d = Math.min(Math.abs(r - t), k - Math.abs(r - t));
+                w[r][t] = Math.exp(-Math.pow(k / 2.0 - d, 2) / (2 * omega * omega)); // engineering: Bhatt 2007 A.19's L, peaked at the perpendicular
+                sum += w[r][t];
+            }
+            for (int r = 0; r < k; r++) w[r][t] /= sum; // engineering: the orientation part sums to 1
+        }
+        return w;
+    }
+
+    /** The radius at which {@link #gaussian1} is cut. */
+    static final int G1_RADIUS = 3; // engineering: three SDs of Bhatt 2007 A.3's G_1
+
+    /**
+     * Bhatt 2007 A.3's Gaussian of SD 1 (his smallest scale) at offset (dr, dc), cut at {@link #G1_RADIUS} and normalised to unit
+     * sum over the cut window; 0 outside it. Taps that fall outside the lattice are dropped by the lattice, not renormalised.
+     */
+    public static double gaussian1(int dr, int dc) {
+        if (Math.abs(dr) > G1_RADIUS || Math.abs(dc) > G1_RADIUS) return 0;
+        double z = 0;
+        for (int p = -G1_RADIUS; p <= G1_RADIUS; p++) {
+            for (int q = -G1_RADIUS; q <= G1_RADIUS; q++) z += Math.exp(-(p * p + q * q) / 2.0); // engineering: SD 1
+        }
+        return Math.exp(-(dr * dr + dc * dc) / 2.0) / z; // engineering: SD 1, unit sum
+    }
+
+    /**
      * The K-plane T matrix [source][target] (K = 2 or 12, else {@link IllegalArgumentException}) from the printed two-plane
      * one: the printed diagonal, interpolated over the target's angle, for the same plane, and the printed off-diagonal,
      * interpolated the same way, times {@link #crossProfile} (omega {@link #OMEGA_M}) for the other planes. K = 2 returns {@code t2}.
