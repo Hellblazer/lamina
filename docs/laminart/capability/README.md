@@ -73,12 +73,12 @@ Print is the default of everything (print means the values as the papers printed
 | Gamma (eq 13; the output threshold, for every F in both areas) | 0.2 | 0.2582 | R&G: smaller Gamma allows stronger grouping, larger needs stronger attention; G&W use 0.1. This setting goes the other way. From the search. |
 | phi (eqs 14, 22) | 2 | 2.1942 | None. From the search. |
 
-Ten levers are off print (H counted once for both areas; the V2 T+ scale is within 1% of the print). Two of them (W+ and V1 T+)
+Ten levers are off print (H counted once for both areas; eleven, the count used elsewhere in this record, when H is counted per area; the V2 T+ scale is within 1% of the print). Two of them (W+ and V1 T+)
 sit inside G&W's published tolerance and are named by them as stability parameters; the other eight, and every value, are what a search found. The search (a cross-entropy search, which samples settings, keeps the best and samples again near them; 12 generations of 192
 settings, through lab-remote, the job launcher) scored C1 starts and C2a lines only, at delta_m and delta_z times 10, then this record re-ran the
 best one at speed 1. It did not score C2b, C3 or C4, so a pass on C3 here was not selected for.
 
-Not minimised: whether each of the eleven is needed was not tested (owner direction, time-box). That is the follow-up.
+Not minimised: whether each of the eleven is needed was not tested (time-boxed). That is the follow-up.
 
 ## Results, g11n125
 
@@ -252,7 +252,7 @@ can has an interval that includes zero at n = 24. No lever was searched for C2b;
 
 ## C2b redraw: replaces the old C2b measure (declared 2026-12-10, before any run; replaced in turn by the original-scale redraw below as the C2b measure, result kept)
 
-The owner approved a redraw of the C2b stimulus and measure after the diagnosis above. This section replaces the old C2b measure
+The C2b stimulus and measure were redrawn after the diagnosis above. This section replaces the old C2b measure
 (the 20 x 48 path among 18 random-angle distractors, scored by Delta). The old measure stays selectable as `c2b` and its record
 above stands. The new one is `c2b2` in the kit (the redraw on the 40 x 96 picture). Everything below is fixed before the first circuit run on it (a declaration is the test, its rules and its stopping rule, written before the run).
 
@@ -296,7 +296,7 @@ its three old intervals; the contour gain in V1.
 A risk declared before the run: the W+ kernel (the weight pattern a cell sends to its neighbours; here 13 x 13 cells, reaching 6 cells out) is not rescaled with the picture. The end-to-end gap between
 collinear bars is 8 cells here against 4 in the old stimulus, so a bar end sees its neighbour only through the middle of the gap. A
 gain(0) interval that does not clear zero would then say the kernel does not reach, not that the circuit does not integrate, and would say nothing about 30
-against 60. The test is run as the owner approved it.
+against 60. The test is run as approved.
 
 C1, C2a, C3 and C4 do not call the C2b stimulus or measure (C1 uses the blank, speckle, strip and line scenes, C2a the 12 x 52 line scenes, C3 the
 two-bar scenes, C4 the Fig 1b and Fig 3 stimuli; the path renderer is used by the kit's `c2b`, the FP64 `c2b`, the diagnostics and
@@ -350,7 +350,7 @@ reading at this geometry.
 
 ## C2b redraw at original scale (declared 2026-12-10, before any run)
 
-The owner approved one rerun of the C2b redraw at the original 20 x 48 scale, after the 40 x 96 result above (gain(0) -0.0015
+One rerun of the C2b redraw was made at the original 20 x 48 scale, after the 40 x 96 result above (gain(0) -0.0015
 [-0.0036, 0.0006], n = 36). This section replaces the 40 x 96 declaration as the C2b measure (a declaration is the test, its rules and its stopping rule, written before the run). That declaration and its result stay as
 recorded; its measure stays selectable as `c2b2`, the old C2b as `c2b`. The new measure is `c2b3` in the kit. Everything below is fixed
 before the first circuit run on it; one run, and no variant after it.
@@ -937,7 +937,7 @@ Setting `core5-cg4:wp=0.5254,cg=4,lam=0.9897,tp1=0.7801,gam=0.2582,K=2`, `rdr101
 The record is the third run; the first two stand as the reason for each amendment. Files under `out/`: `rdr101-k2-reference-first.txt` (rate stop at 1e-5; line eigenvalue at 1e-4, check at 1e-3),
 `rdr101-k2-reference-second.txt` (rate stop; line at 1e-3, check at 3e-3), `rdr101-k2-line-longrun.txt` (the diagnostic below), `rdr101-k2-reference.txt` (the reference, 382 s).
 
-Amendments, each owner-approved 2026-12-11 (RDR Calibration Definitions and target part 2, A4, Phase 2, Revision History); the declaration copied above still reads as declared at f994db9:
+Amendments, each approved 2026-12-11 (RDR Calibration Definitions and target part 2, A4, Phase 2, Revision History); the declaration copied above still reads as declared at f994db9:
 1. After the first run: the line eigenvalue is taken at amplitude 1e-3 (the 1e-4 estimate was marginal, 0.0).
 2. After the long-run diagnostic and the 1e-3 / 3e-3 disagreement: the line scene is settled to the FP32 fixed point (the state the single-precision circuit no longer changes from), no state value of either area changing by more than 1e-7 over 100 consecutive steps (windows end to end), cap t = 5000, at K = 2 and K = 12; the start family's 1e-3 bar is compared at that point, rest included; a start that reaches the cap is not settled. The blank scene keeps the rate rule. The line eigenvalue of K = 12 is compared with K = 2's at 1e-3; the 3e-3 value is recorded for both as a nonlinearity reading and gates nothing; 1e-4 stays recorded as marginal.
 
