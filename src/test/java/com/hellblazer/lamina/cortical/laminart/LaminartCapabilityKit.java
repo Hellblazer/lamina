@@ -67,7 +67,7 @@ final class LaminartCapabilityKit {
             n = lat.planeCells();
             nk = lat.cells();
             circ = new LaminartCircuit(lat, 1, LaminartOrientations.kernels(LaminartGateRuns.kernels(Bin.CENTRE, false), planes),
-                                       LaminartOrientations.kernels(LaminartGateRuns.kernels(Bin.CENTRE, true), planes), options(st));
+                                       LaminartOrientations.kernels(LaminartGateRuns.kernels(Bin.CENTRE, true), planes), options(st), st.cross());
             z1 = circ.stateOffsets()[3];
             z2 = circ.v2StateOffsets()[1];
             load(sc, peak * st.attScale(), row, col);

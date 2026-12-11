@@ -14,11 +14,14 @@ public final class LaminartKitSetting {
     /** The setting of docs/laminart/capability/out/core5-cg4.spec. */
     public static final String CORE5_CG4 = "core5-cg4:wp=0.5254,cg=4,lam=0.9897,tp1=0.7801,gam=0.2582";
 
-    /** The kit circuit (V1 and V2, batch 1, two orientations, centre-bin kernels) for {@code spec} on rows x cols. */
+    /** The kit circuit (V1 and V2, batch 1, the spec's K orientations (2 by default), centre-bin kernels) for {@code spec} on rows x cols. */
     public static LaminartCircuit circuit(String spec, int rows, int cols) {
         var st = LaminartCapability.parse(spec);
-        return new LaminartCircuit(new LaminartLattice(rows, cols, 2), 1, LaminartGateRuns.kernels(Bin.CENTRE, false),
-                                   LaminartGateRuns.kernels(Bin.CENTRE, true), LaminartCapabilityKit.options(st));
+        int planes = st.orientations();
+        return new LaminartCircuit(new LaminartLattice(rows, cols, planes), 1,
+                                   LaminartOrientations.kernels(LaminartGateRuns.kernels(Bin.CENTRE, false), planes),
+                                   LaminartOrientations.kernels(LaminartGateRuns.kernels(Bin.CENTRE, true), planes),
+                                   LaminartCapabilityKit.options(st), st.cross());
     }
 
     /** Gamma of the setting (the circuit's own output threshold). */

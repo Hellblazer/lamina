@@ -69,8 +69,23 @@ final class LaminartCapability {
     // ------------------------------------------------------------------ settings
 
     /** One circuit setting of the FP64 copy: the print is {@link #PRINT}; {@code attScale} multiplies the printed peaks. */
-    record Setting(String name, Params params, Options options, Extras extras, double attScale, int orientations) {
+    record Setting(String name, Params params, Options options, Extras extras, double attScale, int orientations,
+                   LaminartCircuit.CrossOrientation cross) {
         static final Setting PRINT = new Setting("print", Params.PRINTED, Options.OFF, Extras.DEFAULT, 1);
+
+        /** {@code cross} is the kit circuit's cross-orientation controls (RDR-101): null at K = 2, A_m 2.5 and no fallback by default at K = 12. */
+        Setting {
+            if (orientations == LaminartOrientations.TWELVE_ORIENTATIONS && cross == null) {
+                cross = new LaminartCircuit.CrossOrientation(LaminartCircuit.A_M, 0f);
+            }
+            if (orientations != LaminartOrientations.TWELVE_ORIENTATIONS && cross != null) {
+                throw new IllegalArgumentException("cross-orientation controls (am, ln) belong to K = 12, not K = " + orientations);
+            }
+        }
+
+        Setting(String name, Params params, Options options, Extras extras, double attScale, int orientations) {
+            this(name, params, options, extras, attScale, orientations, null);
+        }
 
         /** The print's two orientation planes (the FP64 copy has no other). */
         Setting(String name, Params params, Options options, Extras extras, double attScale) {
@@ -85,14 +100,18 @@ final class LaminartCapability {
 
         @Override
         public String toString() {
-            return name + " [" + params + " " + options + " " + extras + " attScale=" + attScale + (orientations == K ? "" : " orientations=" + orientations) + "]";
+            return name + " [" + params + " " + options + " " + extras + " attScale=" + attScale + (orientations == K ? "" : " orientations=" + orientations)
+                   + (cross == null ? "" : " am=" + cross.competitionGain() + " ln=" + cross.normalizationGain()) + "]";
         }
     }
 
     /**
      * A setting from {@code name:key=value,...}; keys wm (W- scale), tp1, tp2 (V1, V2 T+ scale), h1, h2 (H scales), wp (W+
      * scale), tm (T- scale), psi, gam (Gamma), aex, ain (direct attention gains into z and s), attx (attention into layer 6), cg (complex-cell gain, C of eq 12),
-     * att (attention peak scale), wrap (0 or 1), lam, v21, v12y, K (orientation planes, the kit only, even, default 2; lamina-jho). Unnamed keys keep the print.
+     * att (attention peak scale), wrap (0 or 1), lam, v21, v12y, K (orientation planes, the kit only, even, default 2; lamina-jho),
+     * am (A_m, the orientation competition's gain of eq 20's m; K = 12 only, default 2.5, any non-negative finite number) and ln (the fallback
+     * pooled normalization: 0 for none, the default, or 2.0; any other value throws; K = 12 only; RDR-101). Unnamed keys keep the print;
+     * the order of the keys does not matter, and am or ln at K = 2 throws.
      */
     static Setting parse(String spec) {
         String name = spec, kv = "";
@@ -106,6 +125,7 @@ final class LaminartCapability {
         Extras e = Extras.DEFAULT;
         double att = 1;
         int planes = K;
+        Double am = null, ln = null;
         for (String t : kv.split(",")) {
             if (t.isBlank()) continue;
             String[] f = t.split("=");
@@ -131,6 +151,14 @@ final class LaminartCapability {
                     planes = (int) v;
                     if (planes != v || planes < 2 || planes % 2 != 0) throw new IllegalArgumentException("K must be an even integer of at least 2: " + f[1]);
                 }
+                case "am" -> {
+                    if (!(v >= 0) || Double.isInfinite(v)) throw new IllegalArgumentException("am must be a finite number of at least 0: " + f[1]);
+                    am = v;
+                }
+                case "ln" -> {
+                    if (v != 0 && v != 2.0) throw new IllegalArgumentException("ln is 0 or 2.0: " + f[1]); // RDR-101: the fallback is off or Li 1998's 2.0
+                    ln = v;
+                }
                 case "wrap" -> e = e.withWrap(v != 0);
                 case "lam" -> p = p.withLambda(v);
                 case "v21" -> p = p.withV21(v);
@@ -138,7 +166,13 @@ final class LaminartCapability {
                 default -> throw new IllegalArgumentException("unknown setting key " + f[0]);
             }
         }
-        return new Setting(name, p, o, e, att, planes);
+        if ((am != null || ln != null) && planes != LaminartOrientations.TWELVE_ORIENTATIONS) {
+            throw new IllegalArgumentException("am and ln are the K = 12 controls; this setting has K = " + planes);
+        }
+        var cross = planes == LaminartOrientations.TWELVE_ORIENTATIONS
+                    ? new LaminartCircuit.CrossOrientation(am == null ? LaminartCircuit.A_M : am.floatValue(), ln == null ? 0f : ln.floatValue())
+                    : null;
+        return new Setting(name, p, o, e, att, planes, cross);
     }
 
     // ------------------------------------------------------------------ scenes
