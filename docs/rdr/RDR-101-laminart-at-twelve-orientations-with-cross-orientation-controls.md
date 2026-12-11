@@ -482,15 +482,23 @@ record its growth factor g and ln(g)/T, rescale it to largest entry 1e-4, and re
 ln(g)/T over the last 10 rounds. The FP32 kit carries state near 0.4 with a rounding step near 3e-8, so a difference that
 decays below about 1e-5 is mostly rounding (inferred). The round length therefore adapts. A pilot round of T = 1 (10 Euler
 steps) comes first and is not counted; its rate sets the first counted round's length, so a fast-decaying start cannot be
-run for 100 time units and lost below the floor. After each round, T for the next is min(100, 2.3 / |ln(g)/T|), floored at 1.
+run for 100 time units and lost below the floor. A round is a whole number of Euler steps, n = max(1, round(T / dt)), and its
+rate is ln(g) / (n dt). After each round, T for the next is min(100, 2.3 / |rate|), floored at 1.
 Once the rate has settled this shrinks the difference by about e^-2.3, a tenth, per round; a round whose rate is faster than
 the previous one's, or one at the floor T = 1 with |rate| above 2.3, shrinks it more. Guard: a round whose difference ends
 with largest entry below 1e-6 (about 30 rounding steps), or exactly zero, is discarded and repeated from the same direction
-with half its T; three discards in a row at T = 1 make the estimate undecided. The estimate is accepted when the last 10
+and the same start with half its T. Halving may go below the floor of 1, down to one Euler step (T = 1 is 10 steps, then 5,
+then 3). Three discards in a row, at any T, end the estimate undecided; a discard run counts from the last accepted round.
+A system whose Euler rate is fast (lambda = -5 at dt 0.1 contracts by 0.5 a step, so a T = 1 round ends at 1e-7) is
+therefore measured at its shorter rounds, and what it reports is the rate of the Euler step, ln|1 + dt lambda| / dt =
+-6.93, which is the rate the circuit's own integration has. The estimate is accepted when the last 10
 values spread by less than 10% of |mean| or by less than 1e-5 in absolute terms; otherwise it is undecided, and undecided
-counts as a miss. An accepted estimate with |mean| at or below 1e-5 is marginal: it is compared with the target as Re mu = 0
+counts as a miss. An accepted estimate with |mean| at or below 1e-5 is marginal, and only that: a slow mode such as +0.002 is a slow unstable
+mode, not marginal. A marginal estimate is compared with the target as Re mu = 0
 (it meets part 1 when mu2 >= 0 or mu2 is marginal too, and misses it when mu2 < 0 is decided). A complex pair (an
-oscillation, Li's case) does not stop the method: the norm grows at e^(Re mu T) whatever the phase. Measured over the whole circuit (V1,
+oscillation, Li's case) does not stop the method: the norm grows at e^(Re mu T) whatever the phase, though the largest
+entry of a rotating difference is not a smooth function of the phase, so single rounds scatter (about 10% in the
+rotating-pair test of Step 7) and the spread rule can leave such an estimate undecided; its mean still follows Re mu. Measured over the whole circuit (V1,
 V2 and the LGN coupled), with V2 alone (V1 clamped) as a diagnostic.
 
 Scenes. The line scene is the target: the C2a lattice, 12 x 52, one horizontal line of strength 0.2 on rows 5 and 6, no gap.
@@ -816,13 +824,15 @@ equilibrium (E - psi I) / (1 + E + I), with I including m, to 1e-5. The fallback
 Tests on `Rdr098Stability.Linear` systems (2000 variables, seeded, FP64): leading real eigenvalue -0.01 recovered to 5%; a
 complex pair -0.005 plus or minus 0.05i recovered as Re mu to 5%; an unstable +0.002 recovered to 5% with the right sign. The
 same three spectra on an FP32 linear stepper (float state offset to 0.4, Euler at dt 0.1, the kit's arithmetic): recovered to
-10% with the adaptive round length, the +0.002 case included (a marginal unstable mode in FP32, which must come out positive
-and decided). Stable-mode resolution, FP32: a leading eigenvalue of -0.2 (decay per 100 time units of e^-20, far below the
+10% with the adaptive round length. The +0.002 case is the slow unstable mode: it runs at amplitude 1e-3 (at 1e-4 a float
+step of 0.1 x 0.002 x 1e-4 is below the rounding step of 0.4 and the estimate reads about 30% high) and must come out
+positive and decided to 10%. Stable-mode resolution, FP32: a leading eigenvalue of -0.2 (decay per 100 time units of e^-20, far below the
 rounding floor) is recovered to 10% with the pilot round and the adaptive round length, and with T fixed at 100 and no pilot
 the estimator reports undecided or a value above -0.1, which documents the floor the adaptive rule avoids. Guard: a system
-whose leading eigenvalue is -5 drives a T = 1 round below 1e-6; the test asserts the round is discarded and halved and the
-estimate is still decided to 10%; an FP32 system at an exact fixed point with zero difference after one step asserts the
-three-discard rule ends undecided. Near the floor: spectra of +5e-6 and -5e-6 come out marginal (|mean| at or below 1e-5) and
+whose leading eigenvalue is -5 drives a T = 1 round below 1e-6; the test asserts the round is discarded and halved below
+T = 1 (to 5 steps) and the estimate is still decided, to 10% of the Euler rate ln|1 + dt lambda| / dt = -6.93 at dt 0.1, not
+of -5; an FP32 system at an exact fixed point with zero difference after one step (lambda = -8 at dt 0.125) asserts three
+discards in a row, at T = 1, 0.5 and 0.25, end the estimate undecided. Near the floor: spectra of +5e-6 and -5e-6 come out marginal (|mean| at or below 1e-5, and only that) and
 are compared as 0 by the target check, against a hand-set mu2. On the kit stepper: only m, z and s are perturbed and the
 equilibria are rebuilt after a set.
 
@@ -1110,7 +1120,7 @@ None.
 - **Scenario**: Cross profiles — **Verify**: same-plane weights printed exactly; cross mass equals the print's (1e-6); peak at the perpendicular.
 - **Scenario**: H at the C2b geometry — **Verify**: the continuous weight function at the C2b centre displacements matches R11 (30-degree opposite-sign 0.1803 of collinear to 1e-3; 60-degree and same-sign below 1e-6); half-turn and mirror symmetry; plane masses reported; circuit H sum equals the hand sum; the support diagnostic reproduces R11's interior-pair values.
 - **Scenario**: Competition and fallback in eq 20 — **Verify**: scratch value, one-step dz and analytic equilibrium to 1e-6, 1e-6 and 1e-5.
-- **Scenario**: Power iteration — **Verify**: FP64 synthetic real, complex and unstable spectra to 5%; FP32 to 10% including the +0.002 marginal unstable mode and a -0.2 stable mode with the pilot round and adaptive round length; the zero-difference guard; marginal estimates compared as 0; two amplitudes agree to 10% on the kit; blank-scene sanity mu12 = mu2 to 10%.
+- **Scenario**: Power iteration — **Verify**: FP64 synthetic real, complex and unstable spectra to 5%; FP32 to 10% including the +0.002 slow unstable mode (amplitude 1e-3) and a -0.2 stable mode with the pilot round and adaptive round length; the zero-difference guard; marginal estimates compared as 0; two amplitudes agree to 10% on the kit; blank-scene sanity mu12 = mu2 to 10%.
 - **Scenario**: Sequential rule — **Verify**: curtailment against enumeration; z boundaries against the stored fixture to 1e-4 and t multipliers to 1e-3; simulated type I at most 0.0507 with the stored final multiplier 2.107; futility against hand values and applied to undecided contrasts only; the `c2b3` K = 2 record (n = 12) reproduced; per-look append and resume identical to an uninterrupted run.
 - **Scenario**: C2b look 1 and go/no-go — **Verify**: gain(0) judged first (g0 <= 0 or CP0 < 0.10 stops before the 30 and 60 arms); reversal recorded ahead of the go/no-go; MDE_1 = 0.488 s_hat against a hand value.
 - **Scenario**: Unsupported K or misplaced options — **Verify**: exceptions, not silent fallbacks.
@@ -1142,8 +1152,10 @@ taken on a loaded chas.
 
 Phase 2. One eigenvalue is a settle of up to 25,000 steps, then a 10-step pilot and 40 rounds of at most 1,000 steps on each
 of two copies: 80,000 steps for the rounds and about 105,000 in all. With the copies on two threads (or one batch-2 circuit)
-that is at most 65,000 step-times, 39 to 78 minutes. The adaptive round length only shortens rounds; the guard's repeats are
-at most three rounds of 10 steps each. One A_m point (line eigenvalue plus the ten start-family settles on the remaining six cores) takes about 0.7
+that is at most 65,000 step-times, 39 to 78 minutes. The adaptive round length only shortens rounds. The guard repeats a round at half its length: a round of n steps
+costs at most n + n/2 + n/4 = 1.75 n steps on each copy (the third discard ends the estimate), so the pilot is at most
+18 steps and a round of 1,000 steps at most 1,750; if every one of the 40 rounds were guarded the rounds would cost
+at most 140,000 steps on the two copies instead of 80,000, and a round the guard does not touch costs nothing extra. One A_m point (line eigenvalue plus the ten start-family settles on the remaining six cores) takes about 0.7
 to 1.3 h on lab-m's 8 cores, and a verification as much again. K = 2 reference with its start family: about 1 to 1.5 h
 (inferred: K = 2 steps cost a fraction of K = 12's). K = 12 at A_m = 2.5 (five eigenvalues and the start family): 2 to 4 h,
 plus its verification. If 2.5 passes, Phase 2 is about 4 to 7 h. If not: the A_m = 10 point and its verification, then about
