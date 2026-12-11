@@ -336,10 +336,11 @@ variance estimate varying across looks. The final multiplier is set by a grid re
 (S / sqrt(n), R / (n - 1)), S the sum of the differences and R their residual sum of squares, on a 641 x 641 grid; each
 look's increment is integrated by 56-point Gauss-Hermite (mean) and generalized Gauss-Laguerre (sum of squares) quadrature,
 mass is moved to the grid bilinearly, and the final look's tail is summed at the quadrature points without a grid. The
-smallest final multiplier with type I at most 0.05 comes out 2.1077, 2.1073, 2.1067, 2.1065 and 2.1064 on grids of 161 to
-641 points, so it is taken as 2.107 (rounded up), where the recursion gives 0.04995 and a 10^6-run simulation at seed
-101001 gives 0.0498. The earlier draft's 2.105 gives 0.0502 by the recursion. The look-1 rule that gain(0) is not met when
-its mean is at or below zero (Phase 3) costs power only near the design effect: 0.80 to 0.76 at 0.488 SD, nothing measurable at
+smallest final multiplier on a 0.001 grid with type I at most 0.05 comes out 2.110 on the 161-point grid and 2.107 on the
+321-, 641- and 1281-point grids (the committed script `r12_final_multiplier.py` and its output beside it). It is taken as
+2.107, where the recursion gives 0.049954 at 641 points and 0.049953 at 1281; 2.106 gives 0.050038 at 641. A 10^6-run
+simulation at seed 101001 gives 0.0498. The earlier draft's 2.105 gives 0.0501 by the recursion at 641 and 1281 points. The
+look-1 rule that gain(0) is not met when its mean is at or below zero (Phase 3) costs power only near the design effect: 0.80 to 0.76 at 0.488 SD, nothing measurable at
 K = 2's gain(0), which is 2.1 SD (recomputed, 2 x 10^5 runs). Normal-scale boundaries used on t
 statistics give 0.069, as the critic found. With t(5)-distributed differences the t-quantile rule gives 0.048. For pass
 proportions, the exact (Clopper-Pearson) two-sided 95% lower bound at n = 36 is 0.705 at 31 passes and 0.672 at 30, so a
@@ -930,7 +931,7 @@ stops a test when that probability is low. Curtailment stops a pass-proportion c
 longer change the verdict. The Clopper-Pearson interval is the exact binomial interval for a pass proportion. An
 intersection-union test declares a combined claim only when every part is declared on its own. ANCOVA (analysis of
 covariance) adjusts a mean difference for measured covariates by least squares. The minimum detectable effect (MDE) here is
-the true difference at which a contrast's sequential test has 80% power.
+the true difference at which a contrast's sequential test has 80% power (without the look-1 rules; see the go/no-go power paragraph).
 
 Setting `core5-cg4:wp=0.5254,cg=4,lam=0.9897,tp1=0.7801,gam=0.2582,K=12,am=<calibrated>`. The bars' criteria are the kit's,
 unchanged: C1 to C4 seed 1, cap 36 stimuli, exact 95% lower bound at least 0.70 for pass proportions; C3 the attended-over-none
@@ -1012,8 +1013,8 @@ C2b look 1 and the go/no-go, declared now, in this order (Step 10 tests it):
    gain(0) values, t0 its t statistic and CP0 its conditional power. gain(0) is judged first: if t0 <= -9.399, that is a lower
    crossing and a reversal; otherwise, if g0 <= 0, gain(0) is not above zero at look 1 (n = 8); otherwise, if CP0 < 0.10, gain(0)
    is futile. Each of these is gain(0) not met and C2b stops (Failure readings); the other two contrasts are recorded "not run",
-   since their arms never ran. If t0 >= 9.399, gain(0) is met. For a positive mean CP0 is above 0.5 at n = 8 (f = 8/36, so
-   sqrt(f) = 0.4714 and theta (1 - f) = 2.277 exceed 2.017), so the CP0 clause cannot fire at look 1; it stays as the rule. The
+   since their arms never ran. If t0 >= 9.399, gain(0) is met. For a positive mean CP0 is above 0.5 at n = 8 (f = 8/36:
+   CP0 at t0 = 0 is 0.616 and rises with t0), so the CP0 clause cannot fire at look 1; it stays as the rule. The
    screen on g0 <= 0 costs gain(0) power only near the design effect: 0.76, not 0.80, at 0.488 SD.
 2. Otherwise run the 30- and 60-degree arms of the same eight stimuli, completing look 1. A lower-boundary crossing (t <=
    -9.399) by gain(0) - gain(30) or gain(30) - gain(60) ends C2b as a reversal (Failure readings).
@@ -1111,7 +1112,7 @@ two doc corrections in References; post-mortem.
   futility or at n = 36, "gain(0) and gain(30) not distinguishable at MDE_k". A gain(0) still undecided is listed, not read.
 - C2b gain(30) - gain(60) not met with gain(0) and gain(0) - gain(30) both met: by a lower crossing, "reversal: gain(60)
   exceeds gain(30)", the K = 2 pattern (R1); by futility or at n = 36, "gain(30) and gain(60) not distinguishable at MDE_k
-  (80% power)". It is not recorded as a limit of the circuit.
+  (80% power, without the look-1 rules; see the go/no-go power paragraph)". It is not recorded as a limit of the circuit.
 - C2b gain(30) - gain(60) not met by futility while gain(0) or gain(0) - gain(30) is still undecided (futility applies to
   undecided contrasts only, so this can happen at looks 8 to 24): recorded as "C2b not met: gain(30) and gain(60) not
   distinguishable at MDE_k; gain(0) and gain(0) - gain(30) undecided at look k", with their estimates. The same form serves a
@@ -1286,3 +1287,4 @@ edge of detectability, so the C2b result can be read either way.
 - 2026-12-11: Post-gate fixes (345e484) fix-checked PASS (`dyad_rdr/101-fix-check-ed3eb45ef342`); accepted.
 - 2026-12-11: go/no-go power disclosed and wording fixed (lamina-82r.18); no declared value changed.
 - 2026-12-11: Phase 1 batch A review (lamina-82r.7, lamina-82r.8): provenance table cells for H at m = 0, G_1, and the fallback's pool amended to match the reviewed code; Step 4's diagnostic runs at seed 2001; no declared number, bar or rule changed.
+- 2026-12-11: Phase 3 batch C (lamina-82r.15, 000abcc): look-1 and go/no-go labels and constants amended to the code. Review fixes (lamina-82r.16, lamina-82r.17): the final-multiplier grid sentence now gives the committed script's numbers (161-point grid 2.110; 321 to 1281 points 2.107; type I 0.049954 at 641, 0.049953 at 1281, 0.050038 at 2.106; the draft's 2.105 gives 0.0501, not 0.0502); the CP0 sentence states CP0 = 0.616 at t0 = 0 and rising; the MDE definition and the 30-60 reading say the 80% power is without the look-1 rules; the C2b record lines carry every contrast's mean, s_k, interval and MDE_k. No declared number, bar or rule changed.

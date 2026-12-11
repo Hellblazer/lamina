@@ -259,7 +259,7 @@ class KitSequentialTest {
     }
 
     @Test
-    void theCovariatesPopulationMeanIsTheStoredOneAndTheRecipeGeneratorRunsNoCircuit() {
+    void theCovariatesAreTheRecipesStrengthAndABoundedDistractorCountAndTheStoredMeansAreInRange() {
         // strength is U[0.10, 0.30]
         assertEquals(0.20, KitSequential.STRENGTH_MEAN);
         var rc = LaminartC2bRedraw.recipe(LaminartC2bRedraw.ORIGINAL, LaminartCapability.rng(2001, 0));
@@ -269,7 +269,58 @@ class KitSequentialTest {
         assertTrue(KitSequential.DISTRACTOR_COUNT_MEAN_ORIGINAL > 0 && KitSequential.DISTRACTOR_COUNT_MEAN_ORIGINAL < LaminartC2bRedraw.ORIGINAL.distN());
     }
 
-    /** Recomputes the stored mean: 10^5 draws of the c2b3 recipe generator (seed 101001), distractor centres within 12 cells of a path centre. */
+    private static final int COUNT_DRAWS = 1000;
+    /** The sum of the distractor counts over the first {@link #COUNT_DRAWS} draws of seed 101001 (the slow test's draws 0 to 999), at a radius of 12. */
+    private static final long COUNT_SUM_FIRST_DRAWS = 14649;
+
+    /**
+     * The stored distractor-count mean without the 10^5-draw run: the first 1000 draws of the same generator and seed give a pinned sum (so the
+     * generator and the radius of 12 are pinned) and a mean the stored 14.82478 must lie within four standard errors of (so 10, or a radius of 6, fails).
+     */
+    @Test
+    void theStoredDistractorCountMeanAndTheRadiusAreHeldByAFastRunOfTheSameGenerator() {
+        assertEquals(12.0, KitSequentialRun.NEAR);
+        assertEquals(14.82478, KitSequential.DISTRACTOR_COUNT_MEAN_ORIGINAL, 0.0);
+        long sum = 0;
+        double sq = 0;
+        for (int i = 0; i < COUNT_DRAWS; i++) {
+            double c = KitSequentialRun.covariates(LaminartC2bRedraw.ORIGINAL, 101001, i)[1];
+            sum += (long) c;
+            sq += c * c;
+        }
+        assertEquals(COUNT_SUM_FIRST_DRAWS, sum);
+        double mean = (double) sum / COUNT_DRAWS, sd = Math.sqrt((sq - COUNT_DRAWS * mean * mean) / (COUNT_DRAWS - 1));
+        assertEquals(KitSequential.DISTRACTOR_COUNT_MEAN_ORIGINAL, mean, 4 * sd / Math.sqrt(COUNT_DRAWS), "mean " + mean + " sd " + sd);
+    }
+
+    @Test
+    void aDistractorIsNearThePathWhenItsCentreIsWithinTwelveCellsOfAPathCentreAndNotOtherwise() {
+        var path = new LaminartC2bRedraw.El[] {new LaminartC2bRedraw.El(10, 10, 0), new LaminartC2bRedraw.El(10, 18, 0)};
+        double[][] at = {{10, 22}, {22, 18}, {10 + 12.0001, 10}, {10, 31}, {4, 30}, {10, 24}, {18, 14}};
+        // distances to the nearest path centre: 4, 12 exactly, 12.0001, 13, 13.4, 6, 8.9
+        var ds = new LaminartC2bRedraw.El[at.length];
+        for (int i = 0; i < at.length; i++) ds[i] = new LaminartC2bRedraw.El(at[i][0], at[i][1], 0);
+        var rc = new LaminartC2bRedraw.Recipe(0.2, path, new int[] {1, 1}, new LaminartC2bRedraw.El[0], ds);
+        boolean[] want = {true, true, false, false, false, true, true};
+        int expect = 0;
+        for (int i = 0; i < at.length; i++) {
+            double best = Double.MAX_VALUE;
+            for (var p : path) best = Math.min(best, Math.hypot(at[i][0] - p.row(), at[i][1] - p.col()));
+            assertEquals(want[i], best <= 12, "the table: distance " + best);
+            expect += want[i] ? 1 : 0;
+            var one = new LaminartC2bRedraw.Recipe(0.2, path, new int[] {1, 1}, new LaminartC2bRedraw.El[0], new LaminartC2bRedraw.El[] {ds[i]});
+            assertEquals(want[i] ? 1 : 0, KitSequentialRun.distractorsNearPath(one), "distractor " + i + " at distance " + best);
+        }
+        assertEquals(expect, KitSequentialRun.distractorsNearPath(rc));
+        // a distractor 8 cells away is near at 12 and would not be at 6
+        assertEquals(1, KitSequentialRun.distractorsNearPath(new LaminartC2bRedraw.Recipe(0.2, path, new int[] {1, 1}, new LaminartC2bRedraw.El[0],
+                                                                                          new LaminartC2bRedraw.El[] {new LaminartC2bRedraw.El(10, 26, 0)})));
+    }
+
+    /**
+     * Recomputes the stored mean: 10^5 draws of the c2b3 recipe generator (seed 101001), distractor centres within 12 cells of a path centre.
+     * Run: {@code lab-remote -c lab-m -- ./mvnw test -Dtest=KitSequentialTest#theStoredDistractorCountMeanIsTenToTheFifthDrawsOfTheRecipeGenerator -Dsurefire.excludedGroups=none}.
+     */
     @Tag("slow")
     @Test
     void theStoredDistractorCountMeanIsTenToTheFifthDrawsOfTheRecipeGenerator() {
@@ -318,6 +369,8 @@ class KitSequentialTest {
         final AtomicInteger calls = new AtomicInteger();
         final List<int[]> seen = java.util.Collections.synchronizedList(new ArrayList<>());
         volatile java.util.function.Predicate<int[]> failOn = j -> false;
+        /** Jobs for which the circuit would return NaN (a diverged settle). */
+        volatile java.util.function.Predicate<int[]> nanOn = j -> false;
         final double[] gain;
         final double noise;
 
@@ -331,6 +384,7 @@ class KitSequentialTest {
             if (failOn.test(new int[] {stim, beta, staggered ? 1 : 0})) throw new IllegalStateException("stopped at stimulus " + stim + " beta " + beta);
             calls.incrementAndGet();
             seen.add(new int[] {stim, beta, staggered ? 1 : 0});
+            if (nanOn.test(new int[] {stim, beta, staggered ? 1 : 0})) return new double[] {Double.NaN, Double.NaN, Double.NaN, Double.NaN, Double.NaN, Double.NaN};
             var rng = new Random(stim * 31L + beta * 7L + 1000);
             double common = .1 + .01 * rng.nextGaussian();
             double eff = staggered ? 0 : gain[beta] + noise * new Random(stim * 131L + beta * 17L).nextGaussian();
@@ -515,6 +569,19 @@ class KitSequentialTest {
         assertEquals(6 * 8, s.calls.get());
     }
 
+    @Test
+    void aLookOneReversalOfZeroThirtyOrThirtySixtyResumesFromEveryCut() throws IOException {
+        for (var sc : new double[][] {{0.05, 0.2, 0.0}, {0.05, 0.02, 0.2}}) {
+            String text = resumesFromEveryCut("rev" + sc[1], sc, 0.005, R_GO);
+            assertEquals(1, text.lines().filter(l -> l.startsWith("DECISION ")).count(), "stopped at look 1");
+            assertTrue(text.lines().anyMatch(l -> l.startsWith("DECISION ") && l.contains("state=REV")), text);
+            assertTrue(text.contains("reversal at look 1 (n = 8): "), text);
+            assertTrue(text.contains("C2b scripted NOT MET"));
+            assertFalse(text.contains("GONOGO"), "the reversal is read ahead of the go/no-go");
+            assertEquals(8, text.lines().filter(l -> l.startsWith("SAMPLE ")).count(), "the 30- and 60-degree arms ran for all eight stimuli");
+        }
+    }
+
     /** Every cut of the file after a line, and every torn line, resumes to the uninterrupted file; returns the uninterrupted file's text. */
     private String resumesFromEveryCut(String name, double[] sc, double noise, double r) throws IOException {
         var whole = dir.resolve(name + "-whole.txt");
@@ -605,6 +672,166 @@ class KitSequentialTest {
         var fresh = dir.resolve("never.txt");
         assertThrows(Refused.class, () -> c2b(fresh, new Script(GAINS, NOISE), Double.NaN));
         assertFalse(Files.exists(fresh), "no header was written for a run that cannot be decided");
+    }
+
+    @Test
+    void aNaNGainRefusesTheRunAtLookOneAtTheZeroDegreeArmsAtTheOtherArmsAndAtALaterLook() throws IOException {
+        // NaN in gain(0): the PARTIAL line is never written and the run is not a pass
+        var s0 = new Script(new double[] {Double.NaN, 0.02, 0.0}, NOISE);
+        var f0 = dir.resolve("nan0.txt");
+        var e0 = assertThrows(IllegalArgumentException.class, () -> c2b(f0, s0, R_GO));
+        assertTrue(e0.getMessage().contains("gain(0)"), e0.getMessage());
+        assertFalse(read(f0).contains("PARTIAL"));
+        assertFalse(read(f0).contains("DONE c2b3"), "no verdict, no DONE line");
+        assertThrows(IllegalArgumentException.class, () -> c2b(f0, new Script(new double[] {Double.NaN, 0.02, 0.0}, NOISE), R_GO), "a rerun of the same file refuses again");
+        // NaN in gain(30), and in gain(60), at the 30- and 60-degree arms of look 1
+        for (int beta = 1; beta <= 2; beta++) {
+            final int b = beta;
+            var s = new Script(GAINS, NOISE);
+            s.nanOn = j -> j[1] == b && j[2] == 0 && j[0] == 3;
+            var f = dir.resolve("nan" + b + ".txt");
+            assertThrows(IllegalArgumentException.class, () -> c2b(f, s, R_GO));
+            assertFalse(read(f).contains("DECISION"), "beta " + b);
+            assertFalse(read(f).contains("DONE c2b3"), "beta " + b);
+        }
+        // NaN at look 2: the t statistic of an undecided contrast is NaN and look() refuses it
+        var s2 = new Script(GAINS, NOISE);
+        s2.nanOn = j -> j[0] == 10 && j[2] == 0;
+        var f2 = dir.resolve("nan-look2.txt");
+        assertThrows(IllegalArgumentException.class, () -> c2b(f2, s2, R_GO));
+        assertTrue(read(f2).contains("DECISION c2b3 look=1 "));
+        assertFalse(read(f2).contains("DECISION c2b3 look=2 "));
+        assertFalse(read(f2).contains("DONE c2b3"));
+    }
+
+    /** The values of stimulus rows by index (PART0 first, then SAMPLE over it) from a C2b file: the first three values, gain V2 at beta 0, 30, 60. */
+    private static double[][] gainRows(String text, int n) {
+        var out = new double[n][];
+        for (var tag : new String[] {"PART0 c2b3 ", "SAMPLE c2b3 "}) {
+            for (var l : text.lines().filter(l -> l.startsWith(tag)).toList()) {
+                String[] t = l.substring(tag.length()).split(" ");
+                int i = Integer.parseInt(t[0]);
+                double[] g = new double[3];
+                for (int k = 0; k < 3; k++) g[k] = KitSequentialRun.parse(t[2 + k]);
+                if (i < n) out[i] = g;
+            }
+        }
+        return out;
+    }
+
+    /**
+     * The closing lines of a C2b file, every contrast: its state, and where its arms ran the mean, s_k, interval at the look's multiplier and
+     * MDE_k = 0.488 s_k, each recomputed here from the stored SAMPLE rows. Returns how many contrasts had numbers.
+     */
+    private static int checkContrastRecord(String text) {
+        var lines = text.lines().toList();
+        int numbered = 0;
+        for (String name : KitSequential.CONTRASTS) {
+            var mine = lines.stream().filter(l -> l.startsWith("  " + name + " ") && !l.contains("ANCOVA")).toList();
+            assertEquals(1, mine.size(), name + " has exactly one record line: " + mine);
+            String l = mine.get(0);
+            if (l.contains(" not run (")) continue;
+            var m = java.util.regex.Pattern.compile("read at look (\\d) \\(n = (\\d+)\\), mean (\\S+), s_k (\\S+), t (\\S+), boundary (\\S+), interval \\[(\\S+), (\\S+)\\], MDE_k (\\S+)$").matcher(l);
+            assertTrue(m.find(), l);
+            int look = Integer.parseInt(m.group(1)), n = Integer.parseInt(m.group(2));
+            assertEquals(KitSequential.LOOKS[look - 1], n);
+            var g = gainRows(text, n);
+            double[] x = new double[n];
+            int j = KitSequential.CONTRASTS[0].equals(name) ? 0 : KitSequential.CONTRASTS[1].equals(name) ? 1 : 2;
+            double sum = 0;
+            for (int i = 0; i < n; i++) {
+                x[i] = j == 0 ? g[i][0] : j == 1 ? g[i][0] - g[i][1] : g[i][1] - g[i][2];
+                sum += x[i];
+            }
+            double mean = sum / n, ss = 0;
+            for (double v : x) ss += (v - mean) * (v - mean);
+            double sk = Math.sqrt(ss / (n - 1)), c = KitSequential.T_BOUND[look - 1], half = c * sk / Math.sqrt(n);
+            double tol = 2e-8 * (Math.abs(mean) + sk + half) + 1e-12;
+            assertEquals(mean, Double.parseDouble(m.group(3)), tol, l);
+            assertEquals(sk, Double.parseDouble(m.group(4)), tol, l);
+            assertEquals(mean / (sk / Math.sqrt(n)), Double.parseDouble(m.group(5)), 1e-6 * Math.max(1, Math.abs(mean / (sk / Math.sqrt(n)))), l);
+            assertEquals(c, Double.parseDouble(m.group(6)), 0, l);
+            assertEquals(mean - half, Double.parseDouble(m.group(7)), tol, l);
+            assertEquals(mean + half, Double.parseDouble(m.group(8)), tol, l);
+            assertEquals(0.488 * sk, Double.parseDouble(m.group(9)), tol, l);
+            numbered++;
+        }
+        return numbered;
+    }
+
+    @Test
+    void theStoppingRecordCarriesEveryContrastsStateMeanSkIntervalAndMdeKAndANoGoStopListsTheUndecidedOnes() throws IOException {
+        // go/no-go stop at look 1: nothing decided but gain(0) may be met; all three contrasts have numbers at look 1
+        var f = dir.resolve("rec-nogo.txt");
+        c2b(f, new Script(GAINS, NOISE), 0.01);
+        String t = read(f);
+        assertEquals(3, checkContrastRecord(t));
+        assertTrue(t.lines().anyMatch(l -> l.startsWith("  gain0-30  undecided when C2b stopped: read at look 1 (n = 8)")), t);
+        assertTrue(t.lines().anyMatch(l -> l.startsWith("  gain30-60 undecided when C2b stopped: read at look 1 (n = 8)")), t);
+        // a full run, a run that stops at gain(0), and the two reversals: every contrast has a line, numbers where its arms ran
+        assertEquals(3, checkContrastRecord(runText("rec-full", GAINS, NOISE, R_GO)));
+        assertEquals(3, checkContrastRecord(runText("rec-b", new double[] {0.04, 0.02, 0.01}, NOISE, R_GO)));
+        String g0 = runText("rec-g0", new double[] {-0.01, 0.02, 0.0}, 0.005, R_GO);
+        assertEquals(1, checkContrastRecord(g0));
+        assertTrue(g0.lines().anyMatch(l -> l.startsWith("  gain0     gain(0) not above zero at look 1 (n = 8): read at look 1 (n = 8), mean ")), g0);
+        assertEquals(3, checkContrastRecord(runText("rec-rev01", new double[] {0.05, 0.2, 0.0}, 0.005, R_GO)));
+        assertEquals(3, checkContrastRecord(runText("rec-rev12", new double[] {0.05, 0.02, 0.2}, 0.005, R_GO)));
+    }
+
+    private String runText(String name, double[] sc, double noise, double r) throws IOException {
+        var f = dir.resolve(name + ".txt");
+        c2b(f, new Script(sc, noise), r);
+        return read(f);
+    }
+
+    @Test
+    void aStopAfterAContrastWasDecidedEarlierListsTheOthersUndecidedWithTheirNumbersAtTheStoppingLook() throws IOException {
+        // find a scripted run where C2b stops at look 2 or later with a contrast decided earlier and one undecided or not met
+        boolean seen = false;
+        for (var sc : new double[][] {{0.05, 0.02, 0.0}, {0.04, 0.02, 0.01}, {0.05, 0.03, 0.025}, {0.03, 0.02, 0.019}, {0.05, 0.049, 0.048}}) {
+            String t = runText("rec-late-" + sc[1] + "-" + sc[2], sc, NOISE, R_GO);
+            checkContrastRecord(t);
+            long dec = t.lines().filter(l -> l.startsWith("DECISION ")).count();
+            if (dec >= 2 && t.lines().anyMatch(l -> l.startsWith("  gain") && l.contains("undecided when C2b stopped"))) {
+                seen = true;
+                // an undecided contrast is read at the stopping look, with the stopping look's boundary
+                var stop = t.lines().filter(l -> l.startsWith("  stopped at look ")).findFirst().orElseThrow();
+                int look = Integer.parseInt(stop.split(" ")[5]);
+                assertTrue(t.lines().anyMatch(l -> l.contains("undecided when C2b stopped: read at look " + look + " ")), t);
+            }
+        }
+        assertTrue(seen, "at least one scripted run stops with a contrast undecided after look 1");
+    }
+
+    // ------------------------------------------------------------------ measure(): the rule's route, without a circuit
+
+    /** A file whose block for {@code m} carries another seed, so a run that routes to {@code m}'s sequential driver refuses at once. */
+    private Path staleFor(String m, Setting st) throws IOException {
+        var f = dir.resolve("stale-" + m + ".txt");
+        Files.writeString(f, KitSequentialRun.header(m, st, 9999, Double.NaN) + "\n");
+        return f;
+    }
+
+    @Test
+    void measureRoutesEachSequentialMeasureToItsOwnDriverAndTheKitsRuleToTheKitsMeasures() throws IOException {
+        // under the sequential rule c1, c2a, c2b2 and c2b3 reach their drivers: the stale header (or the absent r) refuses before any circuit runs.
+        // The timeout fails the test fast if a mutation sends them to the kit's circuit instead.
+        for (String m : new String[] {"c1", "c2a", "c2b2", "c2b3"}) {
+            var f = staleFor(m, K2);
+            var err = org.junit.jupiter.api.Assertions.assertTimeoutPreemptively(java.time.Duration.ofSeconds(20),
+                    () -> assertThrows(Refused.class, () -> LaminartCapabilityKit.measure(m, K2, 2001, 2, LaminartCapabilityKit.RULE_SEQUENTIAL, 2.0, f)), m);
+            assertTrue(err.getMessage().contains("measure=" + m), m + ": " + err.getMessage());
+        }
+        // a measure the sequential rule does not cover goes to the kit's table, which names an unknown one
+        for (String rule : new String[] {LaminartCapabilityKit.RULE_KIT, LaminartCapabilityKit.RULE_SEQUENTIAL}) {
+            var err = assertThrows(IllegalArgumentException.class, () -> LaminartCapabilityKit.measure("nosuch", K2, 1, 1, rule, 2.0, null), rule);
+            assertEquals("nosuch", err.getMessage());
+        }
+        // the kit's rule never reaches a sequential driver: for c2b3 a missing r is only a sequential refusal
+        assertFalse(LaminartCapabilityKit.sequential("c2b3", LaminartCapabilityKit.RULE_KIT));
+        assertTrue(LaminartCapabilityKit.sequential("c2b3", LaminartCapabilityKit.RULE_SEQUENTIAL));
+        var noR = assertThrows(Refused.class, () -> LaminartCapabilityKit.measure("c2b3", K2, 2001, 2, LaminartCapabilityKit.RULE_SEQUENTIAL, Double.NaN, dir.resolve("never.txt")));
+        assertTrue(noR.getMessage().contains("needs r"), noR.getMessage());
     }
 
     // ------------------------------------------------------------------ pass proportions, on scripted samplers

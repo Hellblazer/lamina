@@ -176,7 +176,7 @@ class KitSequentialLookOneTest {
 
     @Test
     void cp0IsAboveOneHalfForEveryPositiveT0AtNEightSoTheCp0ClauseCannotFireAndTheArmsAlwaysRun() {
-        // analytic: sqrt(f) = 0.4714 and theta (1 - f) = 2.277 exceed 2.017, so the argument of Phi is negative for t0 > 0
+        // analytic: at t0 = 0 the argument of Phi is (2.017 - 2.277) / 0.8819 = -0.2948, so CP0 = 0.616 there, and the argument only falls as t0 rises
         double f = 8.0 / 36;
         assertTrue(KitSequential.Z_FINAL - KitSequential.THETA * (1 - f) < -0.25, "2.017 - 2.277 = -0.26");
         // the infimum over t0 > 0 is the value at 0+, 1 - Phi(-0.2948) = 0.616, and CP0 only rises with t0
@@ -297,6 +297,64 @@ class KitSequentialLookOneTest {
         assertEquals(Outcome.CONTINUE, at.outcome());
         assertEquals(edge * 0.999 * 0.0183, below.e(), 1e-12);
         assertThrows(IllegalArgumentException.class, () -> new Run(g, Double.NaN));
+    }
+
+    /** Eight dyadic values: mean plus u times {3, -3, 2, -2, 1, -1, 0, 0}, whose sum of squares is 28, so the SD (divisor 7) is exactly 2u. */
+    private static double[] exact(double mean, double u) {
+        double[] dev = {3, -3, 2, -2, 1, -1, 0, 0};
+        double[] x = new double[N];
+        for (int i = 0; i < N; i++) x[i] = mean + u * dev[i];
+        return x;
+    }
+
+    @Test
+    void eExactlyEqualToMdeOneContinuesAndOneUlpBelowItDoesNot() {
+        // g0 = 2^-6 exactly, so E = r g0 is an exact power-of-two scaling of r; the 30-60 differences have SD exactly 2 x 2^-10 = 2^-9
+        var g = Gains.of(exact(0x1p-6, 0x1p-8), exact(0x1p-8, 0x1p-10), exact(0x1p-8, 0x1p-10));
+        double mde = 0.488 * 0x1p-9;
+        double r = mde * 64; // E = r x 2^-6 = mde exactly
+        var at = new Run(g, r).result;
+        assertEquals(0x1p-6, at.first().g0(), 0.0);
+        assertEquals(0x1p-9, at.sHat(), 0.0, "s_hat is exact");
+        assertEquals(mde, at.mde1(), 0.0);
+        assertEquals(at.mde1(), at.e(), 0.0, "E and MDE_1 are equal to the bit");
+        assertEquals(Outcome.CONTINUE, at.outcome(), "E = MDE_1 passes the screen");
+        assertArrayEquals(new State[] {State.UND, State.UND, State.UND}, at.states());
+        assertFalse(at.stop());
+        var below = new Run(g, Math.nextDown(r)).result;
+        assertTrue(below.e() < below.mde1());
+        assertEquals(Outcome.NOT_RUN_AT_ADEQUATE_POWER, below.outcome());
+        assertEquals(Outcome.CONTINUE, new Run(g, Math.nextUp(r)).result.outcome());
+    }
+
+    // ------------------------------------------------------------------ a NaN sample is refused, never a pass
+
+    @Test
+    void aNaNOrInfiniteGainInAnyArmIsRefusedAndNeverGoesThroughTheGoNoGo() {
+        var good = Gains.of(series(0.0183, 6), series(0.0145, 5), series(0.004, 5));
+        for (double bad : new double[] {Double.NaN, Double.POSITIVE_INFINITY, Double.NEGATIVE_INFINITY}) {
+            for (int arm = 0; arm < 3; arm++) {
+                double[] g0 = good.g0().clone(), g30 = good.g30().clone(), g60 = good.g60().clone();
+                (arm == 0 ? g0 : arm == 1 ? g30 : g60)[3] = bad;
+                var hooks = new AtomicInteger();
+                var err = assertThrows(IllegalArgumentException.class, () -> KitSequential.lookOne(() -> g0, f -> hooks.incrementAndGet(), () -> new double[][] {g30, g60}, R_EXAMPLE),
+                                       "value " + bad + " in arm " + arm);
+                assertTrue(err.getMessage().contains("stimulus 3"), err.getMessage());
+                if (arm == 0) assertEquals(0, hooks.get(), "no PARTIAL line for a refused arm");
+            }
+        }
+        // a NaN mean that would otherwise read as a pass at r = 0 (E = NaN < MDE is false): refused, not GO
+        double[] nanAll = new double[N];
+        java.util.Arrays.fill(nanAll, Double.NaN);
+        assertThrows(IllegalArgumentException.class, () -> KitSequential.lookOne(() -> nanAll, f -> {}, () -> new double[][] {good.g30(), good.g60()}, 0.0));
+        assertThrows(IllegalArgumentException.class, () -> KitSequential.lookOneFirst(nanAll));
+        // a contrast with no t statistic at any look is refused by look(), where NaN would have continued at looks 1 to 3 and ended not met at 4
+        for (int look = 0; look < 4; look++) {
+            int l = look;
+            assertThrows(IllegalArgumentException.class, () -> KitSequential.look(new State[] {State.UND, State.UND, State.UND}, new double[] {1, Double.NaN, 1}, l));
+        }
+        // a decided contrast's NaN (not evaluated) is not read
+        assertEquals(State.MET, KitSequential.look(new State[] {State.MET, State.UND, State.UND}, new double[] {Double.NaN, 1, 1}, 0).states()[0]);
     }
 
     // ------------------------------------------------------------------ reversals, ahead of the go/no-go

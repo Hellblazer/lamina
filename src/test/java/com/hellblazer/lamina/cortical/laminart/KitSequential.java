@@ -116,6 +116,7 @@ final class KitSequential {
         boolean last = look == LOOKS.length - 1;
         for (int j = 0; j < m; j++) {
             if (before[j].decided()) continue;
+            if (Double.isNaN(t[j])) throw new IllegalArgumentException("contrast " + CONTRASTS[j] + " has no t statistic at look " + (look + 1) + " (NaN data)");
             if (t[j] >= T_BOUND[look]) after[j] = State.MET;
             else if (t[j] <= -T_BOUND[look]) after[j] = State.REV;
             else if (last) after[j] = State.NOT_MET;
@@ -187,10 +188,18 @@ final class KitSequential {
      */
     static First lookOneFirst(double[] gain0) {
         if (gain0.length != LOOKS[0]) throw new IllegalArgumentException("look 1 takes " + LOOKS[0] + " stimuli, not " + gain0.length);
+        requireFinite(gain0, "gain(0)");
         double g0 = Arrays.stream(gain0).average().orElse(Double.NaN);
         double t0 = pairedT(gain0, LOOKS[0]);
         State s = g0 <= 0 && t0 > -T_BOUND[0] ? State.NOT_ABOVE_ZERO : single(t0, 0);
         return new First(g0, t0, conditionalPower(t0, LOOKS[0]), s);
+    }
+
+    /** A NaN or infinite sample would end the go/no-go as a pass or a not-met by comparison accident: refuse it instead. */
+    private static void requireFinite(double[] x, String what) {
+        for (int i = 0; i < x.length; i++) {
+            if (!Double.isFinite(x[i])) throw new IllegalArgumentException(what + " of stimulus " + i + " is " + x[i] + ": look 1 refuses non-finite gains");
+        }
     }
 
     /** The sample SD of the first {@code n} values, divisor n - 1. */
@@ -227,6 +236,9 @@ final class KitSequential {
         }
         double[][] gr = rest.get();
         double[] g30 = gr[0], g60 = gr[1];
+        if (g30.length != n || g60.length != n) throw new IllegalArgumentException("look 1 takes " + n + " stimuli at each of the 30- and 60-degree arms");
+        requireFinite(g30, "gain(30)");
+        requireFinite(g60, "gain(60)");
         double[] d01 = new double[n], d12 = new double[n];
         for (int i = 0; i < n; i++) {
             d01[i] = g0[i] - g30[i];
@@ -410,7 +422,7 @@ final class KitSequential {
 
     static double normalCdf(double x) { return .5 * erfc(-x / Math.sqrt(2)); }
 
-    /** The complementary error function: the positive series for x below 3, the continued fraction above. Relative error below 1e-12. */
+    /** The complementary error function: the positive series for x below 3, the continued fraction above. Relative error about 1e-11. */
     static double erfc(double x) {
         if (x < 0) return 2 - erfc(-x);
         if (x < 3) {

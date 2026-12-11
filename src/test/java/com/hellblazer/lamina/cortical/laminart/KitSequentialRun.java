@@ -404,14 +404,32 @@ final class KitSequentialRun {
         return x;
     }
 
-    /** What the C2b run reports about one contrast. */
-    private record Settled(State state, int look, double t, double cp) {}
+    /** How and at which look a contrast was decided (index into {@link KitSequential#LOOKS}). */
+    private record Settled(State state, int look) {}
+
+    /** True where the first {@code n} rows hold a value in every column the contrast {@code j} reads. */
+    private static boolean ran(List<double[]> rows, int j, int n) {
+        int[] cols = j == 0 ? new int[] {0} : j == 1 ? new int[] {0, 1} : new int[] {1, 2};
+        for (int i = 0; i < n; i++) for (int c : cols) if (notRun(rows.get(i)[c])) return false;
+        return true;
+    }
+
+    /** The look at which a contrast is read in the record: the stopping look if its arms ran for all of its stimuli, else the latest earlier look at which they had. */
+    private static int readLook(List<double[]> rows, int j, int lastLook) {
+        for (int m = lastLook; m > 0; m--) if (ran(rows, j, LOOKS[m])) return m;
+        return 0;
+    }
 
     /**
      * C2b under the sequential rule: looks at 8, 16, 24, 36, each contrast its own boundary and futility test, arms dropped once no
      * undecided contrast needs them. Look 1 is {@link KitSequential#lookOne}: the 0-degree arms of all eight stimuli first (a PART0 line each),
      * the PARTIAL line (g0, t0, CP0 and gain(0)'s state), and, unless gain(0) is decided not met there, the 30- and 60-degree arms, the reversal
      * check and the go/no-go on E = r g0 against 0.488 s_hat (a GONOGO line), then the look's DECISION line.
+     *
+     * <p>At the stop every contrast gets one record line (RDR-101, Failure readings): its state and, where its arms ran, its mean, s_k, t, interval at the
+     * look's multiplier and MDE_k = 0.488 s_k, read at the stopping look (or the latest earlier look at which its arms had run); a contrast whose
+     * arms never ran is "not run". The lines are derived from the stored rows, so a resumed run writes the same text. A NaN or infinite gain
+     * is refused ({@link KitSequential#lookOne}, {@link KitSequential#look}), never read as a pass.
      *
      * @param r the V2 ratio (C30 - C60) / C0 of Step 4, the go/no-go's; it must be given (NaN is refused)
      * @param covariates the ANCOVA diagnostic's covariates, null for none
@@ -487,7 +505,7 @@ final class KitSequentialRun {
                 else if (after[j] == State.NOT_RUN) sb.append(String.format(Locale.ROOT, " | %s state=%s", CONTRASTS[j], after[j]));
                 else sb.append(String.format(Locale.ROOT, " | %s t=%s c=%s cp=%s state=%s", CONTRASTS[j], fmt(t[j]), fmt(KitSequential.T_BOUND[k]),
                                              Double.isNaN(cp[j]) ? "-" : fmt(cp[j]), after[j]));
-                if (!states[j].decided() && after[j].decided() && after[j] != State.NOT_RUN) settled[j] = new Settled(after[j], k, t[j], cp[j]);
+                if (!states[j].decided() && after[j].decided() && after[j] != State.NOT_RUN) settled[j] = new Settled(after[j], k);
             }
             log.emit(sb.toString());
             states = after;
@@ -505,27 +523,29 @@ final class KitSequentialRun {
             log.emit(String.format(Locale.ROOT, "  C2b not run at adequate power: g0 %s, r %s, E %s, s_hat %s, MDE_1 %s; no verdict on C2b", fmt(lookOne.first().g0()), fmt(r), fmt(lookOne.e()),
                                    fmt(lookOne.sHat()), fmt(lookOne.mde1())));
         }
+        // Every contrast, at the stopping look where its arms ran: its state, mean, s_k (SD of its per-stimulus differences, n_k - 1 df),
+        // interval at that look's multiplier and MDE_k = 0.488 s_k (RDR-101, Failure readings). All derived from the stored rows.
         for (int j = 0; j < 3; j++) {
             if (states[j] == State.NOT_RUN) {
                 log.emit(String.format(Locale.ROOT, "  %-9s not run (its arms were not run)", CONTRASTS[j]));
                 continue;
             }
-            if (settled[j] == null) { // a contrast still undecided when another stopped C2b
-                log.emit(String.format(Locale.ROOT, "  %-9s undecided when C2b stopped", CONTRASTS[j]));
-                continue;
-            }
             var s = settled[j];
-            int nj = LOOKS[s.look()];
+            int m = readLook(rows, j, lastLook), nj = LOOKS[m];
             double[] x = contrast(rows, j, nj);
-            String verdict = s.state() == State.NOT_ABOVE_ZERO ? KitSequential.GAIN0_NOT_ABOVE_ZERO : String.format(Locale.ROOT, "%s at look %d (n = %d)", s.state(), s.look() + 1, nj);
-            log.emit(String.format(Locale.ROOT, "  %-9s %s: mean %s, t %s, boundary %s", CONTRASTS[j], verdict, fmt(Arrays.stream(x).average().orElse(Double.NaN)),
-                                   fmt(s.t()), fmt(KitSequential.T_BOUND[s.look()])));
+            double mean = Arrays.stream(x).average().orElse(Double.NaN), sk = KitSequential.sd(x, nj), c = KitSequential.T_BOUND[m];
+            double half = c * sk / Math.sqrt(nj);
+            String verdict = s == null ? "undecided when C2b stopped"
+                    : s.state() == State.NOT_ABOVE_ZERO ? KitSequential.GAIN0_NOT_ABOVE_ZERO
+                    : String.format(Locale.ROOT, "%s at look %d (n = %d)", s.state(), s.look() + 1, LOOKS[s.look()]);
+            log.emit(String.format(Locale.ROOT, "  %-9s %s: read at look %d (n = %d), mean %s, s_k %s, t %s, boundary %s, interval [%s, %s], MDE_k %s", CONTRASTS[j], verdict, m + 1, nj,
+                                   fmt(mean), fmt(sk), fmt(KitSequential.pairedT(x, nj)), fmt(c), fmt(mean - half), fmt(mean + half), fmt(KitSequential.MDE_FACTOR * sk)));
             if (covariates != null) {
                 double[] cs = new double[nj], cc = new double[nj];
                 for (int i = 0; i < nj; i++) {
-                    double[] c = covariates.at(i);
-                    cs[i] = c[0];
-                    cc[i] = c[1];
+                    double[] cv = covariates.at(i);
+                    cs[i] = cv[0];
+                    cc[i] = cv[1];
                 }
                 var a = KitSequential.ancova(x, cs, cc, KitSequential.STRENGTH_MEAN, muCount);
                 log.emit(String.format(Locale.ROOT, "  %-9s ANCOVA (diagnostic, no role in any decision): adjusted %s [%s, %s], df %d", CONTRASTS[j], fmt(a.adjusted()), fmt(a.lo()), fmt(a.hi()), a.df()));
