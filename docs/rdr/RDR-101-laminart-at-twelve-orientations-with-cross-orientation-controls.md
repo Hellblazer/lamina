@@ -77,8 +77,8 @@ alone is cancelled by its own interneuron). Cutting same-plane T+ to a third at 
 balance for any pattern that lives in one plane. This is a reading of the code, not a measured cause; the K = 6 result
 (every cell near 0.67 from every start) fits it. A K > 2 circuit has to keep the printed same-orientation balance without
 the 2/K cut. This RDR keeps it as nearly as the print allows: T is printed only at planes 0 and 6 and is interpolated
-between, and the K = 12 H is unrotated and leaves out R&G's side taps (provenance table), so the balance is the print's at the
-two printed planes and approximate elsewhere. A pass will not isolate the mass rule as the cause.
+between, and the K = 12 H is unrotated and leaves out R&G's side taps (provenance table), so the balance matches the print at the
+two printed planes and is approximate elsewhere. A pass will not isolate the mass rule as the cause.
 
 #### Gap 3: At K > 2 the bipole kernel has no reach to bars that are off its axis
 
@@ -88,7 +88,8 @@ gives such neighbours no support at 30 degrees and none at 60 either, so with mo
 sit near zero and still could not be ordered. Every model that grades by angle has a lateral, co-circular fan: it links a
 cell to off-axis neighbours whose orientation fits a smooth curve through both (R5). The port has none. The Grossberg
 school's printed K = 12 laminar kernel (RGM eq 26) has a fan, but at its printed index scale (eqs 21-22) the fan is about
-three cells wide and gives the C2b 30-degree neighbours no support (R5, R11).
+three cells wide and gives the C2b 30-degree neighbours almost no support in the collinear arm (0.001 of the collinear
+weight at 0 degrees) and little in the staggered arm (0.014) (R5, R11).
 
 #### Gap 4: The front end's orientation tuning is broader than the planes are apart
 
@@ -163,7 +164,8 @@ R1. Two-plane C2b at `core5-cg4` (README, "Result of the redraw at original scal
 hellmini. The isolated element's V2 response is 0.2294 at 30 degrees and 0.2304 at 60, nearly symmetric about 45. The
 interval half-widths (0.0054, 0.0061, 0.0067) with t(11) = 2.201 imply per-stimulus standard deviations of the three paired
 differences of 0.0085, 0.0096 and 0.0105 (computed here); the 12 SAMPLE rows of `out/c2b3-core5-cg4.txt` give 0.0086, 0.0096
-and 0.0105 directly (recomputed here). The same rows give per-angle gain SDs of 0.0086, 0.0121 and 0.0122 at 0, 30 and 60
+and 0.0105 directly (recomputed here), the gain(0) difference being rounding. The RDR uses the interval-derived 0.0085 for
+gain(0) wherever an SD enters a figure. The same rows give per-angle gain SDs of 0.0086, 0.0121 and 0.0122 at 0, 30 and 60
 degrees, with correlations 0.62 (0 with 30), 0.24 (0 with 60) and 0.63 (30 with 60). The 24 SAMPLE rows of
 `out/jho-c2b3-k6.txt` (K = 6) give contrast SDs of 0.0158, 0.0401 and 0.0632, 1.8, 4.2 and 6.0 times the K = 2 values
 (recomputed here; that circuit was saturated and is not the one proposed). Whether the K = 2 spreads carry over to K = 12 is
@@ -228,7 +230,7 @@ R5. Grossberg-school kernels and controls above two orientations (T3, `knowledge
   Z = sgn(p - i) exp(-(D - rho)^2 / 2 s1^2 - F^2 / 2 s2^2 - (r pi / K - F)^2 / 2 s3^2), D the distance, F = tan^-1((p - i) /
   (s - (q - j))) the tangent at the source of the circle through the target tangent to its axis (radius s, eq 37). The
   constants are printed with eqs 31 and 34 (285149ad): E 0.15, Z 1, sigma_1 4.0, rho 10.0, sigma_2 0.3, sigma_3 0.1. sigma_3
-  is 5.4% below RGM's lambda 90 equivalent, 1/sqrt(90) = 0.1054 rad. F is a one-argument arctan, so a tangent of 120 degrees
+  is 5.1% below RGM's lambda 90 equivalent, 1/sqrt(90) = 0.1054 rad. F is a one-argument arctan, so a tangent of 120 degrees
   reads as -60: a co-circular pair at a position angle of 60 degrees gets the same F^2 penalty as one at 30 (R11).
 - Bhatt, Carpenter and Grossberg 2007, O = 12. Bipole ODE A.21 (e4b1e9a1): dz/dt = -z + (1 - z)(lambda_z [v - gamma]+ +
   beta_z [h^L - gamma]+ + beta_z [h^R - gamma]+) - (1 + z)(m + g^L + g^R), beta_z 7.5. Half-kernel A.23 (1a66fdf0, edb93192):
@@ -361,7 +363,7 @@ critic's figures. Power was simulated on normal paired differences at the R1 SDs
 - Documented: the jho K > 2 circuit cuts same-plane inhibition to 2/K and leaves the only lateral excitation whole (R3).
 - Documented: the port's H is line-shaped and same-plane only, so at K > 2 it cannot link a bar to off-axis neighbours (R3, R4, R10).
 - Documented: the printed K = 12 orientation tolerances nearly agree: RGM lambda 90 is an SD of 0.1054 rad, Gove's sigma_3 is
-  0.1 rad, 5.4% narrower (R5).
+  0.1 rad, 5.1% narrower (R5).
 - Documented: Bhatt's psi_z = 1e-4 rad admits only exact lattice matches; on a pixel grid with continuous angles almost no
   offset matches exactly, so the kernel would be nearly empty off the axis (R5; the consequence is inferred).
 - Documented: R&G's text says the simple-cell kernel is elongated; their eq 10 is round (R5).
@@ -408,8 +410,8 @@ critic's figures. Power was simulated on normal paired differences at the R1 SDs
 - [ ] A8. The expected 30-60 contour-gain separation scales with the H support contrast: E = g0 (C30 - C60) / C0, with g0
   the measured gain at 0 degrees — **Status**: Unverified (a linear proxy, inferred) — **Method**: none in this RDR; it is used
   only for the cheap pre-check and the go/no-go before the C2b budget is spent, and the README records it as a proxy
-- [ ] A9. The per-stimulus spreads of the three C2b contrasts at K = 12 are near the K = 2 values of R1 (0.0086, 0.0096,
-  0.0105) — **Status**: Unverified, and the only K > 2 evidence is against it: the K = 6 record gives 0.0158, 0.0401 and 0.0632
+- [ ] A9. The per-stimulus spreads of the three C2b contrasts at K = 12 are near the K = 2 values of R1 (0.0085, 0.0096,
+  0.0105; the SAMPLE rows give 0.0086 for gain(0)) — **Status**: Unverified, and the only K > 2 evidence is against it: the K = 6 record gives 0.0158, 0.0401 and 0.0632
   (R1, recomputed), though from a saturated circuit — **Method**: Measured in Phase 3. Nothing decides on this assumption: the
   go/no-go and the failure readings use the spread observed at look 1 and at the stopping look (Phase 3); the K = 2 numbers
   are used only for the sizing tables, which say what the design could resolve if A9 holds
@@ -615,7 +617,7 @@ measures the lattice.
 - It explains why K = 2 cannot pass; it says nothing about whether the circuit can, and the capability is real (R6).
 - The only K > 2 evidence is jho's, and R3 points at its mass rule, not at K > 2 itself.
 
-**Reason for rejection**: The test of the remedy is bounded (Cost) and built from printed terms. This stays the recorded outcome
+**Reason for rejection**: The test of the remedy is bounded (Step 8: Cost and heap; Performance Expectations) and built from printed terms. This stays the recorded outcome
 if this RDR's bars fail.
 
 ### Alternative 2: Tune the jho cos^2 blend
@@ -959,7 +961,7 @@ holds. For the 30-60 contrast alone:
 | 0.006 | 0.92 | 0.91 (27.7) | 0.91 (27.6) | 0.81 |
 | 0.008 | 0.99 | 0.99 (22.7) | 0.99 (22.7) | 0.95 |
 
-Jointly over the three contrasts, with per-stimulus gains at 0, 30 and 60 degrees modelled as independent with SDs 0.0085,
+Jointly over the three contrasts, with per-stimulus gains at 0, 30 and 60 degrees modelled as independent with SDs 0.0085 (the interval-derived value of R1),
 0.0045 and 0.0095 (the values that reproduce the three R1 contrast SDs; the independence is an assumption), and means g0, r
 g0 and 0 as R11's support ratio suggests (A8):
 
@@ -975,7 +977,9 @@ power is set almost entirely by the 30-60 contrast, and in the one-plane case at
 The same rows with the empirical covariance of the 12 K = 2 SAMPLE rows (correlations included) give 0.55, 0.82, 0.98 and
 0.99 (recomputed, 10^5 runs). With the covariance of the 24 K = 6 SAMPLE rows instead, joint power is 0.02 to 0.09 at r =
 0.21 and 0.03 to 0.21 at r = 0.42 for g0 from 0.0183 to 0.035 (recomputed). If K = 12's spreads are like K = 6's, the design
-cannot resolve the 30-60 contrast at these effects, and the go/no-go below is what detects that.
+cannot resolve the 30-60 contrast at these effects, and the go/no-go below is what detects that. Both tables, and these
+variants, give power without the look-1 rules (gain(0) judged first and the go/no-go); the procedure as declared has lower
+power, stated after the go/no-go.
 
 Pre-check, before Phase 2. With r from Step 4 and the K = 2 gain(0), E0 = r x 0.0183 is compared with the 30-60 MDE at the
 R1 spread, 0.488 x 0.0105 = 0.0051 (that is, r against 0.28). The result is written to the README before Phase 2. If E0 is
@@ -999,6 +1003,16 @@ C2b look 1 and the go/no-go, declared now, in this order (Step 10 tests it):
 
 At the K = 2 spread the go/no-go passes when E >= 0.0051; at the K = 6 spread (0.0632) it would need E >= 0.031, which r g0
 reaches only with g0 above 0.07 at r = 0.42. Look 1 is 8 of the 36 stimuli; the go/no-go spends it before the other 28.
+
+The go/no-go costs power, and the tables above do not show it. The figures here were recomputed by the fix check (three
+independent critics, `dyad_rdr/101-fix-check-ed3eb45ef342`). When the expected separation E equals the 30-60 contrast's true
+minimum detectable effect (0.488 of its true SD), the screen passes with probability about 0.55 to 0.57, because s_hat at 7 df
+falls below the true SD only a little more than half the time (P(chi-square_7 <= 7) = 0.57, computed here). With the screen, the 30-60 contrast's sequential power at that
+effect is 0.47, against the 0.80 that defines the MDE without it. Jointly over the three contrasts, with the look-1 rules
+applied and the per-stimulus gains drawn with the empirical covariance of the 12 K = 2 SAMPLE rows, power for the four rows of
+the joint table is 0.15, 0.51, 0.92 and 0.92. The baseline for these is the same covariance without the look-1 rules, 0.55,
+0.82, 0.98 and 0.99 (above); the table's independence model gives 0.56, 0.82, 0.98 and 0.99. The screen is kept as declared:
+it trades power near the MDE for not spending the other 28 stimuli when the expected separation is out of reach.
 
 Earlier K = 2 and K = 6 results used the kit's rule and stand as recorded; their intervals are not recomputed.
 
@@ -1243,3 +1257,4 @@ edge of detectability, so the C2b result can be read either way.
 - 2026-12-11: Gate round 2 — PASSED (0 Critical, 5 Significant, 0 ship-blocker(s)); blob `68cf2d6df814`; critique `dyad_rdr/101-gate-critique-2026-12-11-r2`.
 - 2026-12-11: post-gate fixes (round 2 Significants, fix-check items, observations).
 - 2026-12-11: Post-gate fixes (345e484) fix-checked PASS (`dyad_rdr/101-fix-check-ed3eb45ef342`); accepted.
+- 2026-12-11: go/no-go power disclosed and wording fixed (lamina-82r.18); no declared value changed.
