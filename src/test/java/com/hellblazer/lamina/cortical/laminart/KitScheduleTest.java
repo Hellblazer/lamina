@@ -173,7 +173,7 @@ class KitScheduleTest {
         var starts = new java.util.ArrayList<Rdr101Calibration.Start>();
         for (double level : Rdr101Calibration.LEVELS) starts.add(Rdr101Calibration.uniform(level));
         for (int idx = 0; idx < 4; idx++) starts.add(Rdr101Calibration.speckle(idx));
-        var runs = new java.util.ArrayList<Runnable>(); // 14 independent circuits: run them across the cores
+        var runs = new java.util.ArrayList<Runnable>(); // 14 independent circuits, run three at a time: each retains 0.5 to 0.7 GB and allocates several GB while it is built, and eight at once overran a 4 GB heap on chas
         for (var scene : scenes) {
             for (var s : starts) {
                 runs.add(() -> {
@@ -184,6 +184,23 @@ class KitScheduleTest {
                 });
             }
         }
-        runs.parallelStream().forEach(Runnable::run); // a trip or a failed assertion in any run is rethrown here
+        var pool = java.util.concurrent.Executors.newFixedThreadPool(3);
+        try {
+            var done = new java.util.ArrayList<java.util.concurrent.Future<?>>();
+            for (var r : runs) done.add(pool.submit(r));
+            for (var f : done) {
+                try {
+                    f.get(); // a trip or a failed assertion in any run is rethrown here
+                } catch (java.util.concurrent.ExecutionException e) {
+                    if (e.getCause() instanceof Error err) throw err;
+                    throw new IllegalStateException(e.getCause());
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                    throw new IllegalStateException(e);
+                }
+            }
+        } finally {
+            pool.shutdownNow();
+        }
     }
 }
