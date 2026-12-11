@@ -3,13 +3,27 @@
 Declared 2026-12-10, before any scored run of this study. The cost pilot (below) ran first; it scored nothing in the field sizes under test.
 Phase B (the competition arms) is not part of this study.
 
+## Tests and arms in plain words
+
+- Exact pick (the bar): the picked chunk is the list's own chunk. For a trained field, it is the chunk the teacher gave that list. A pass needs the Wilson 95% lower bound (a confidence bound) on the exact rate to be at least .95, at each list length and field size.
+- n: the number of items in the field. It sets the number of chunks: 516, 1,099, 2,080 and 3,609 at n = 6 to 9. A chunk is a stored code for one ordered list.
+- Length 1 to 4: lists of that many items. Length 4 is a random sample of 500 lists at n = 7 to 9 (all 360 at n = 6).
+- Superset +1: a miss where the picked chunk codes the list plus one extra item.
+- Same items in another order: a miss where the picked chunk codes the same items in a different order.
+- base: the structured field with the printed pool and no learning. This is the baseline.
+- start: the learned arm's own starting weights, with no learning.
+- learn: the field trained at the field size by RDR-099's rule, with weights frozen. This is the learned arm.
+- base-sn and learn-sn: the same two fields read through the size-normalized pool (the masking normalizer held at its 205-chunk value). Reference only.
+- Continuity rows: the four prefix lists of the earlier hold-out (0; 0 1; 0 1 2; 0 1 2 3), rescored.
+- Passes: one training round over every list. A run stops when three checkpoints in a row show no change (the plateau rule).
+
 ## Verdict (2d430d4)
 
-Bar: exact pick on every scored list, Wilson lower bound of at least .95 per list length and field size. The structured baseline field is exact on every scored list at n = 6 and 7
-(2,580 of 2,580 and 3,795 of 3,795) and fails at n = 8 and 9 at length 3 (40% of lists, every miss a superset with one extra item) and at length 1 (20%); the failures are all-or-nothing by draw (two of five draws lose every length-3 list).
+Bar: exact pick on every scored list, Wilson lower bound of at least .95 per list length and field size. The structured baseline field (`base`) is exact on every scored list at n = 6 and 7
+(2,580 of 2,580 and 3,795 of 3,795) and fails at n = 8 and 9 at length 3 (40% of lists, every miss a superset: a chunk for the list plus one extra item) and at length 1 (20%); the failures are all-or-nothing by draw (two of five draws lose every length-3 list).
 RDR-099's learner, trained at the field size, does not reach the bar: at n = 6 it picks 2,491 of 2,580 exactly and fails at length 3 (6.7% miss); at n = 7, after 6 passes and not settled,
 it fails at lengths 2, 3 and 4 and does worse than the baseline. Most of its misses are the same items in another order (886 of 971 at n = 6 and 7); the superset steal is nearly gone, and order confusion replaces it.
-n = 8 and 9 were not run for the learned arm (cost rule). A further n = 7 run to the plateau rule is running (lamina-8t0); no result from it is recorded here.
+n = 8 and 9 were not run for the learned arm (the cost rule: stop before runs that would take more than about 8 hours). A further n = 7 run to the plateau rule is running (lamina-8t0); no result from it is recorded here.
 The full verdict, with the departures and caveats, is under "Verdict" below.
 
 ## Question
@@ -61,7 +75,7 @@ all others; the trial files carry the full class.
 | `base` | the structured field, `Kg14Fixture.field(seed, n)` (KG14 eq 8 with one r per list size; the lamina-8jf field) | printed | none | the baseline |
 | `start` | the learned arm's own starting weights, `Kg14CapabilityLearned.calibratedField` (eq 8, one r per chunk) | printed | none | second reading of "calibrated start weights, no learning" |
 | `learn` | `resetfastwm`, trained at the field size, frozen weights, no teacher, no search | printed | yes | the learned arm |
-| `base-sn`, `learn-sn` | the same two fields read through `Kg14Selection.sizeNormalized()` (masking normalizer held at its 205-chunk value) | held at n = 5 | none further | reference only: this is lamina-8jf's CF-N lesion, which is not a Phase B arm and is not adopted; it is here because RDR-099's harness holds this pool at every size |
+| `base-sn`, `learn-sn` | the same two fields read through `Kg14Selection.sizeNormalized()` (masking normalizer held at its 205-chunk value) | held at n = 5 | none further | reference only: this is lamina-8jf's CF-N lesion (the size-normalized pool), which is not a Phase B arm and is not adopted; it is here because RDR-099's harness holds this pool at every size |
 
 The learned arm is RDR-099's `resetfastwm` (`docs/masking-field/rdr-099/capability/calibrated-start/eligibility-wm`): instar eq 12 at alpha 1.0,
 identity reset, fast commit A = 1000, eligibility read from working memory at the end of the presentation, calibrated start per chunk, trial
@@ -185,7 +199,7 @@ per-list rate. Lengths 2 and 4 are exact everywhere. Length 4 has no one-longer 
 
 Continuity rows. The old hold-out's draws (seeds 0 to 4) with the four prefix lists: `base` gives 71 of 80 (9 misses at n = 6 to 9: 1, 2, 2, 4;
 all superset +1), the number lamina-8jf reported. On the new draws (seeds 5 to 9) the same four lists give 74 of 80 (0, 0, 3, 3 misses). The
-CF-N pool gives 80 of 80 on both sets.
+CF-N pool (the size-normalized pool) gives 80 of 80 on both sets.
 
 ### Calibrated start, no learning (`start`)
 
@@ -229,7 +243,7 @@ Bar: exact pick on every scored list, Wilson lower bound of at least .95 per len
 - Learned arm, n = 8 and 9: not run (cost rule).
 
 RDR-099's learner does not reach the bar at 516 chunks and does worse at 1,099 within the passes it was given. About one trial in six at n = 7
-(170 to 210 of 1,099 per pass) still ends with no winner at pass 6, and churn was 6 to 11 per pass, so the plateau rule that stopped it at n = 5
+(170 to 210 of 1,099 per pass) still ends with no winner at pass 6, and churn (the count of chunks whose committed identity changed) was 6 to 11 per pass, so the plateau rule that stopped it at n = 5
 after four passes has not been met. Which cause dominates (too few passes, the commit gain, the horizon of 300, the printed pool) was not
 tested.
 

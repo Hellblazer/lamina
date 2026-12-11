@@ -3,9 +3,21 @@
 Port 2 of `docs/research/art-vision-audit.md`. Package `com.hellblazer.lamina.cortical.fillingin`, on the lightness front end
 of lamina-8cv (`docs/lightness/README.md`). Verdict first: the stage is built from the printed equations and its solver tests
 pass; F2 (leak through a gap) holds, F1 (stays inside a closed boundary) does not meet its bar, and F3 (lightness against
-port 1) is below. The boundary is the interim one, not LAMINART (departure D1). With the boundary from LAMINART at `core5-cg4`
-(last section, 2026-12-10), F1 holds (24 of 24), F2 holds, F3b holds and F3a misses by three patches (105 of 138, Wilson lower bound
+port 1, the lightness front end) is below. The boundary is the interim one, not LAMINART (departure D1, the boundary from the lightness contrast). With the boundary from LAMINART at `core5-cg4`
+(the LAMINART setting with five levers moved off print; last section, 2026-12-10), F1 holds (24 of 24), F2 holds, F3b holds and F3a misses by three patches (105 of 138, Wilson lower bound
 0.683); D1 stays selectable and is the default.
+
+## Tests in plain words
+
+C is the share of the square's contrast that the fill keeps: 1 when a closed wall holds the fill in, lower when it leaks out.
+
+- F1 (stays inside a closed boundary): 24 squares, each with a closed wall. A display passes when C is at least 0.95.
+- F2 (leaks through a gap): the same squares with three links of one wall opened. A display passes when C is 0.90 or less, a loss of at least 10 percent.
+- F3a (patch lightness): each patch's filled-in lightness is within 0.10 of white of port 1's value (port 1 is the lightness front end, docs/lightness/README.md).
+- F3b (order): each pair of patches that port 1 separates by more than 0.05 keeps its order.
+- Ablation, nu = 0: the boundary gate switched off, which must make F1 fail. This checks that the test can fail.
+
+A test holds when the 95 percent lower confidence bound on its pass rate is at least 0.70.
 
 ## Sources
 
@@ -348,6 +360,6 @@ links below 0.2), so patches 0 to 2 fill together and read 0.163, 0.169, 0.176 a
 8 cells trimmed at each end (3 on the staircase, whose patches are 16 wide); the per-patch numbers in the report take the whole side, corners
 included, and read 0.00 wherever a corner of four tiles is open.
 
-Verdict: under the cap declared here F3a holds (121 of 138, lower bound 0.812 against 0.70) and F3b holds (17 of 17). The t = 2500 verdict of the first
+Verdict: under the cap declared here (t = 10000, the longest simulated run before a display is scored) F3a holds (121 of 138, lower bound 0.812 against 0.70) and F3b holds (17 of 17). The t = 2500 verdict of the first
 run (F3a misses) stays on record as declared; its cause was the cap, with display 7's patch 6 as the one wall that was open at the cap and closed later.
 The LAMINART boundary is at D1's F3a level (121 against 122) and a little better on order (17 against 16).

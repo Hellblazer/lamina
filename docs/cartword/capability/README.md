@@ -5,20 +5,31 @@ different question: does the circuit do what the paper says it does, over random
 only at the figures' fixed protocol. The tests below were written from the paper's text and RDR-093 before the first scoring
 run. Two amendments after that run are listed under Amendments.
 
-Result at the production setting (reading A): word chunking (W1), restoration under the paper's deterministic one-fifth noise
-(W2a-D), no restoration under silence (W2b), the backward effect under deterministic noise (W3-D) and boundedness (W4a, W4c)
+Result at the production setting (reading A, the production default): word chunking (W1), restoration under the paper's deterministic one-fifth noise
+(W2a-D), no restoration under silence (W2b), the backward effect under deterministic noise (W3-D) and boundedness and rest (W4a, W4c; W4c means zero input gives no activity)
 hold. Restoration and the backward effect under the paper's own random per-step noise (W2a-R, W3-R) do not: 17 of 50
-and 0 of 25 pairs. The word chunk does not survive a silence much longer than the figure's (W2c, 9 of 50). Noise alone makes a
-chunk and a percept (W4b, 0 of 50). One engineered departure (D1, an item signal into the chunks) was tried against the first two;
+and 0 of 25 pairs. The word chunk does not survive a silence much longer than the figure's (W2c, the word chunk still wins under silence: 9 of 50). Noise alone makes a
+chunk and a percept (W4b, the claim that noise alone makes no chunk: met in 0 of 50 trials). One engineered departure (D1, an item signal into the chunks) was tried against the first two;
 it did not repair them and it is not the default. Print stays the default of every constructor. That is the first pass.
 
-A second pass (2026-12-10, 915712a) diagnoses the random-noise failures and scores a second departure, D3, a thresholded item signal. At reading A it meets
-the bar under the paper's random noise: restoration 50 of 50 trials and the backward effect 50 of 50 pairs, nothing that passed before failing. At reading P the same D3
+A second pass (2026-12-10, 915712a) diagnoses the random-noise failures and scores a second departure, D3, a thresholded item signal (item activity counts only above a noise floor). At reading A it meets
+the bar under the paper's random noise: restoration 50 of 50 trials and the backward effect 50 of 50 pairs, nothing that passed before failing. At reading P (the parameters exactly as printed) the same D3
 fails (restoration 30 of 50 under deterministic noise).
 
-A third pass (2026-12-10, e93615c) gives D3 a sharper signal at reading P (theta 0.04, half-saturation 0.005, chosen on the calibration stream after the whole grid had been seen). At P
-it meets the random-noise bar for restoration and the backward effect, both noises, 50 of 50, and reading A is bit-identical. W2c, outside the bar, fails at P (32 of 50) and W4b fails at both
+A third pass (2026-12-10, e93615c) gives D3 a sharper signal at reading P (theta 0.04, the threshold, and half-saturation 0.005, chosen on the calibration stream after the whole grid had been seen). At P
+it meets the random-noise bar for restoration and the backward effect, both noises, 50 of 50, and reading A is bit-identical. W2c (the word chunk still wins under silence; outside the bar) fails at P (32 of 50), and W4b (noise alone makes no chunk) fails at both
 readings. D3 is an option at each reading; print is still the default, and print itself does not meet the random-noise claim.
+
+## Tests in plain words
+
+- W1 (word chunking): a presented word, "1-2-3" or "1-4-5", activates its own chunk over the single-item chunks and over the rival word that shares item 1.
+- W2a (restoration): the middle item is replaced by noise, and the missing item is perceived and the word's chunk wins. W2a-D uses the paper's deterministic one-fifth noise; W2a-R uses the paper's random per-step noise.
+- W2b (no restoration under silence): the middle item is replaced by silence, and that item is never perceived.
+- W2c (the word chunk survives silence): the middle item is replaced by silence, and the word's chunk still wins. Outside the bar.
+- W3 (backward effect): two words share a prefix and a noise draw and differ only in the final item, and each restores its own word. W3-D and W3-R are the deterministic and random noise versions.
+- W4a (bounded): activity stays within its limits under long random input, including amplified input.
+- W4b (noise alone makes no chunk): a 50 ms burst of noise on its own raises no chunk above the chunk threshold. Outside the bar.
+- W4c (rest): with zero input, every state stays exactly at its start.
 
 ## What was scored
 
@@ -77,7 +88,7 @@ run, whose A and P rows reproduce the first run's counts.
 
 `out/verdicts.tsv` holds every row, with the diagnostics. Proportion k/n and Wilson 95% interval.
 
-| Test | A, production | P, printed | A + D1 | P + D1 |
+| Test | A, production | P, printed | A + D1 (D1 added to A) | P + D1 (D1 added to P) |
 |---|---|---|---|---|
 | W1 word chunk wins | 50/50 [0.93, 1.00] PASS | 50/50 [0.93, 1.00] PASS | 50/50 PASS | 50/50 PASS |
 | W2a restoration, noise DET | 50/50 [0.93, 1.00] PASS | 50/50 PASS | 50/50 PASS | 50/50 PASS |
@@ -88,7 +99,7 @@ run, whose A and P rows reproduce the first run's counts.
 | W3 backward effect, noise RANDOM | 0/25 pairs [0.00, 0.13] FAIL | 0/25 [0.00, 0.13] FAIL | 0/25 FAIL | 0/25 FAIL |
 | W4a bounded | 50/50 [0.93, 1.00] PASS (worst excursion 0) | 50/50 PASS (worst 7.9e-4) | 50/50 PASS | 50/50 PASS (worst 9.6e-4) |
 | W4b noise alone, no chunk | 0/50 [0.00, 0.07] FAIL | 0/50 FAIL | 0/50 FAIL | 0/50 FAIL |
-| W4c rest | exact, one run PASS | exact PASS | exact PASS | exact PASS |
+| W4c rest (zero input, no activity) | exact, one run PASS | exact PASS | exact PASS | exact PASS |
 
 Under DET noise all of W2a and W3 hold at every setting, and in W3 no pair shares a winner (0 of 25 in each round): the final item
 decides. Restored items are first perceived after the final item's onset in 50 of 50.
@@ -244,7 +255,7 @@ One run, both readings: `A+D3:0.03` and `P+D3:0.03`, the declared stream, all te
 
 `out/verdicts-d3.tsv`, one run, the declared stream. Proportion k/n, Wilson 95% interval; the pre-departure counts are the first pass's.
 
-| Test | A before | A + D3 | P before | P + D3 |
+| Test | A before | A + D3 (D3 added to A) | P before | P + D3 (D3 added to P) |
 |---|---|---|---|---|
 | W1 word chunk wins | 50/50 PASS | 50/50 [0.93, 1.00] PASS | 50/50 PASS | 50/50 PASS |
 | W2a restoration, noise DET | 50/50 PASS | 50/50 [0.93, 1.00] PASS | 50/50 PASS | 30/50 [0.46, 0.72] FAIL |
@@ -255,7 +266,7 @@ One run, both readings: `A+D3:0.03` and `P+D3:0.03`, the declared stream, all te
 | W3 backward effect, noise random | 0/25 FAIL | 50/50 pairs [0.93, 1.00] PASS | 0/25 FAIL | 15/25 [0.41, 0.77] FAIL |
 | W4a bounded | 50/50 PASS | 50/50 PASS (worst excursion 0) | 50/50 PASS | 50/50 PASS (worst 9.2e-4) |
 | W4b noise alone, no chunk (outside the bar) | 0/50 FAIL | 25/50 [0.37, 0.63] FAIL | 0/50 FAIL | 25/50 FAIL |
-| W4c rest | exact PASS | exact PASS | exact PASS | exact PASS |
+| W4c rest (zero input, no activity) | exact PASS | exact PASS | exact PASS | exact PASS |
 
 At the production reading A the bar is met: every test in it passes, restoration under random noise at 50 of 50 trials (first look) and the backward effect at 50 of 50
 pairs (two rounds of 25; no pair shares a winner, and the restored item is first perceived after the final item's onset in all 100 restored members), and
@@ -281,7 +292,7 @@ equation has no such threshold. D1 stays in the code as the record of the earlie
 
 ### Verdict, second pass
 
-At reading A with D3, cARTWORD meets the declared bar under the paper's own random noise: the final item decides the restored word on all 50 trials and
+At reading A with D3 (the thresholded item signal), cARTWORD meets the declared bar under the paper's own random noise: the final item decides the restored word on all 50 trials and
 all 50 pairs, in a circuit that otherwise passes what it passed before. As printed, and with the departure at reading P, it does not. The cause of the
 printed failure is the chunk layer committing on the lead noise leaves, about 50 ms after the noise starts and before the final item has risen
 above noise level; it is the print's competition between two chunks that share item 1, not a kit reading.
@@ -331,7 +342,7 @@ rounds of 50 and 25 pairs, up to 400). W2c and W4b are reported only. One run, `
 
 `out/verdicts-d3p.tsv`, one run, the declared stream, `P+D3:0.04:h0.005`. Proportion k/n, Wilson 95% interval; "P before" is the first pass, "P + D3 (0.03)" the second.
 
-| Test | P before | P + D3 (0.03) | P + D3 (0.04, half2 0.005) |
+| Test | P before | P + D3 (threshold 0.03) | P + D3 (threshold 0.04, half-saturation 0.005) |
 |---|---|---|---|
 | W1 word chunk wins | 50/50 PASS | 50/50 PASS | 50/50 [0.93, 1.00] PASS |
 | W2a restoration, noise DET | 50/50 PASS | 30/50 FAIL | 50/50 [0.93, 1.00] PASS |
@@ -340,7 +351,7 @@ rounds of 50 and 25 pairs, up to 400). W2c and W4b are reported only. One run, `
 | W3 backward effect, noise DET | 50/50 pairs PASS | 14/25 FAIL | 50/50 pairs [0.93, 1.00] PASS |
 | W3 backward effect, noise random | 0/25 FAIL | 15/25 FAIL | 50/50 pairs [0.93, 1.00] PASS |
 | W4a bounded | 50/50 PASS | 50/50 PASS | 99/100 [0.95, 1.00] PASS (one trial 1.7e-3 outside the bounds, tolerance 1e-3) |
-| W4c rest | exact PASS | exact PASS | exact PASS |
+| W4c rest (zero input, no activity) | exact PASS | exact PASS | exact PASS |
 | W2c silence, word chunk wins (outside the bar) | 39/50 FAIL | 50/50 PASS | 32/50 [0.50, 0.76] FAIL (latest win at final onset 117 ms, earliest loss 116) |
 | W4b noise alone, no chunk (outside the bar) | 0/50 FAIL | 25/50 FAIL | 0/50 FAIL |
 

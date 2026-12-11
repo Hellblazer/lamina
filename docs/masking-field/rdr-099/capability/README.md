@@ -8,11 +8,20 @@ reading is printed beside it.
 
 This README covers the first test only. Every later round and its score is indexed at the end (Rounds after the first test); the RDR-099 outcome section carries the full account.
 
+## Tests in plain words
+
+- Exact pick (1): for each of the 205 lists, the field picks the chunk that codes that list.
+- Margin (2): how far the picked chunk's activity stands above the best other chunk at the end of the trial (median and minimum over the 205 lists).
+- Order (3): for each list of two or more items, the chunk for its own order is above the chunk for each other order of the same items.
+- Noise (4): the share of trials that still pick the right chunk when each pulse of a list is scaled at random by up to 10, 20 or 30 percent.
+- E1 and E1c (diagnostics): the number of chunks whose d_j is below 1 (E1) and at most .1 (E1c). d_j is the fraction of the distance from a chunk's starting weights to its target that is still left.
+- The bar: the capability rule met when exact pick is no worse and at least two of margin, order and noise are better (the declared rules below).
+
 ## Result
 
-The bar is not met on seed 5, at the printed rate or at any learned state tried. Naive weights already score perfectly on the exact
+The bar is not met on seed 5, at the printed rate or at any learned state tried. Naive weights (W(0), the weights before learning) already score perfectly on the exact
 pick and on order sensitivity, so those two cannot improve, and the margin and the noise fraction do not move by more than their sampling
-error. Learning itself works as described (d_j falls as the closed form says, every trial is won by its own chunk, N3 7.7e-4); it just does not buy
+error. Learning itself works as described (d_j, the fraction of the distance to target still left, falls as the closed form says, every trial is won by its own chunk, N3 7.7e-4); it just does not buy
 recognition on these measures, because W(0) already recognizes.
 
 ## Definitions

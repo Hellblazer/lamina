@@ -24,59 +24,59 @@ Each verdict is the newest one in the circuit's own README. "Partly met" means s
 
 #### cARTWORD (093)
 
-Bar: Grossberg & Kazerounian 2011 Figs 3 to 7, then capability tests W1 to W4 declared from the paper's text before scoring: [cartword/capability](cartword/capability/README.md)
+Bar: Grossberg & Kazerounian 2011 Figs 3 to 7, then capability tests W1 to W4 (W1 word chunking, W2 restoration of a masked item, W3 backward effect, W4 stability), declared from the paper's text before scoring: [cartword/capability](cartword/capability/README.md)
 
-Verdict: As printed: word chunking, restoration and the backward effect under the one-fifth deterministic noise, no restoration under silence, boundedness hold; restoration and the backward effect under the paper's random per-step noise do not (17 of 50 and 0 of 25 pairs at reading A). With the D3 option the random-noise bar is met at reading A (50 of 50 trials, 50 of 50 pairs) and at reading P (50 of 50 each). W2c fails at P (32 of 50); W4b fails at both readings.
+Verdict: As printed: word chunking (W1), restoration (W2a) and the backward effect (W3) under the one-fifth deterministic noise, no restoration under silence (W2b), and boundedness (W4a) hold; restoration and the backward effect under the paper's random per-step noise do not (17 of 50 and 0 of 25 pairs at reading A, the production default, which is a fit to the digitized figures). With the D3 option (a thresholded item signal, which counts item activity only above a noise floor) the random-noise bar is met at reading A (50 of 50 trials, 50 of 50 pairs) and at reading P (the parameters exactly as printed; 50 of 50 each). W2c (the word chunk still wins under silence) fails at P (32 of 50); W4b (noise alone makes no chunk) fails at both readings.
 
-Departures: The production default, reading A, is a fit to the digitized figures (163 gated quantities, selected on the same figures). D3, a thresholded item signal, is an option at each reading (theta 0.03 at A; theta 0.04 with half-saturation 0.005 at P, chosen on the calibration stream after the whole grid was seen). D1 is not adopted. Print is the default.
+Departures: The production default, reading A, is a fit to the digitized figures (163 gated quantities, selected on the same figures). D3, a thresholded item signal, is an option at each reading (theta, the threshold: 0.03 at A; 0.04 with half-saturation 0.005 at P, chosen on the calibration stream after the whole grid was seen). D1, an earlier item-signal departure, is not adopted. Print is the default.
 
 Commits: 5327112, 915712a, e93615c; RDR-093 closed f99437c. Open beads: none.
 
 #### LIST PARSE (094)
 
-Bar: P1 to P4 of [list-parse/performance](list-parse/performance/README.md): exact order up to four items, error shape, no perseveration, repeated items; Figure 15 intervals
+Bar: P1 to P4 of [list-parse/performance](list-parse/performance/README.md): exact order up to four items (P1), error shape (P2), no perseveration (no item performed more often than it was presented, P3), repeated items (P4); Figure 15 intervals (the times between successive selections, against the paper's Figure 15)
 
-Verdict: Held-out run, 2000 lists per cell: P1 and P3 hold; P2(a) holds; P2(b) is met as scored and is not evidence of recency; P4 is not met by the printed storage on plain input (0.000) and is met through the item-order-rank front end (noise 0: 1.000 at L = 4 and 5; noise .015: .990 at L = 4, .883 at L = 5). Figure 15 interval 1 misses by .08 units. The printed circuit orders the list and then perseverates.
+Verdict: Held-out run, 2000 lists per cell (a cell is one list length, L, at one noise level): P1 (exact order) and P3 (no perseveration) hold; P2(a) (the errors are items displaced a place or two) holds; P2(b) (accuracy by position is bowed, higher at both ends) is met as scored and is not evidence of recency; P4 (a repeated item) is not met by the printed storage on plain input (0.000) and is met through the item-order-rank front end, which gives each item a cell for each of its positions (noise 0: 1.000 at L = 4 and 5; noise .015: .990 at L = 4, .883 at L = 5). Figure 15 interval 1 (the first of the five gaps between successive selections) misses by .08 units. The printed circuit orders the list and then performs it again and again.
 
-Departures: `working()` departs from print in the f4 exponent (8), an added inhibition of return, the lateral threshold (.4) and lambda (1); the noise is a fixed offset; the rank front end is engineered and nothing in it adapts.
+Departures: `working()` (the settings of the held-out run) departs from print in the f4 exponent (8; f4 is the rehearsal gate), an added inhibition of return (a selected item is held down so it is not selected again), the lateral threshold (.4) and lambda (1; the decay rate of the rate estimators, printed at .1); the noise is a fixed offset; the rank front end is engineered and nothing in it adapts.
 
 Commits: c3134cc, 538ed30, 22310bc, bd5d866. Open beads: none.
 
 #### List-chunk learning (099)
 
-Bar: Recognized at least .99 with Wilson lower bound at least .95, order at least .99, noise at 20 and 30 percent within 3 and 5 points of the structured field: [masking-field/rdr-099/capability](masking-field/rdr-099/capability/README.md)
+Bar: Recognized (the exact pick) at least .99 with a Wilson 95% lower bound (a confidence bound) at least .95, order at least .99, noise at 20 and 30 percent within 3 and 5 points of the structured field: [masking-field/rdr-099/capability](masking-field/rdr-099/capability/README.md)
 
-Verdict: Met on seeds 5, 6 and 7 (205 of 205 lists, order 1.000, noise level with the structured field), supervised. From the random start used first nothing met the bar (best 80 of 205). The scored span runs the RDR first planned were not run.
+Verdict: Met on seeds 5, 6 and 7 (205 of 205 lists, order 1.000, noise level with the structured field), supervised (a teacher supplies each list's chunk identity during training). From the random start used first nothing met the bar (best 80 of 205). The scored span runs the RDR first planned were not run.
 
-Departures: A teacher drives the printed identity reset; alpha 1.0 (1,000 times the printed rate), fast commit, an item-set eligibility rule read from working memory, and the reset's constants are engineered. The calibrated start is not needed once the eligibility rule is in.
+Departures: A teacher drives the printed identity reset; alpha 1.0 (the learning rate, 1,000 times the printed rate), fast commit, an item-set eligibility rule read from working memory, and the reset's constants are engineered. The calibrated start is not needed once the eligibility rule is in.
 
 Commits: f141f78, 68445cc, e7a2b8b, 4c1747b, b99fd8e. Open beads: lamina-0la.
 
 #### LAMINART (095 to 098, 100)
 
-Bar: Raizada & Grossberg 2001 figures (RDR-095 to 098), then capability tests C1 to C4 on one setting: [laminart/capability](laminart/capability/README.md)
+Bar: Raizada & Grossberg 2001 figures (RDR-095 to 098), then capability tests C1 to C4 (C1 stable rest, C2a contour completion, C2b a path among distractors, C3 attention, C4 the Fig 1b and Fig 3e orderings) on one setting: [laminart/capability](laminart/capability/README.md)
 
-Verdict: The kit holds the equations as transcribed (FP64 copy to 2.4e-5). The printed model does not reproduce Figs 4c and 5c, and the search for a difference ended inconclusive (096) and not found (097, 098). Capability bar not met: on `core5-cg4`, C1, C2a, C3 and C4 hold on the kit; C2b does not (gain(0) 0.0183, 60 degrees gains more than 30). Six orientation planes (lamina-jho) do not rescue C2b, and `core5-cg4` loses C1 to C4 at K = 6. RDR-101 (twelve planes with cross-orientation controls) has Phase 1 built and reviewed; at the seed of record the eq 26 kernel, scaled per plane to equal collinear-line support, gives V2 C30 above C60 (r .487) but not C0 above C30 (C0 .303, C30 .391). Phase 2 calibration is next.
+Verdict: The kit holds the equations as transcribed (FP64 copy to 2.4e-5). The printed model does not reproduce Figs 4c and 5c, and the search for a difference ended inconclusive (096) and not found (097, 098). Capability bar not met: on `core5-cg4` (the setting with five levers moved off print), C1, C2a, C3 and C4 hold on the kit; C2b (a path bent 30 degrees should gain more than one bent 60 degrees) does not: the contour gain at 0 degrees, gain(0), is 0.0183, and 60 degrees gains more than 30. Six orientation planes (K = 6, lamina-jho) do not rescue C2b, and `core5-cg4` loses C1 to C4 at K = 6. RDR-101 (twelve planes with cross-orientation controls) has Phase 1 built and reviewed; at the seed of record the eq 26 kernel, scaled per plane to equal collinear-line support, gives V2 C30 above C60 (r .487) but not C0 above C30 (C0 .303, C30 .391). C0, C30 and C60 are the responses to a contour bent by 0, 30 and 60 degrees. Phase 2 calibration is next.
 
-Departures: `core5-cg4` moves five levers off print: W+ scale 0.5254, complex-cell gain 4, lambda 0.9897, V1 T+ scale 0.7801, Gamma 0.2582. Effects are small (attention raises the attended bar 0.2 percent in V1 and 1.8 percent in V2). RDR-101 adds, at K = 12 only: an elongated front-end filter with per-plane lattice lobe normalization, orientation competition and a fallback normalization in eq 20, eq 26's angular factors on h(d) with a per-plane collinear-line scale, and a 40-step Euler warm-up at dt 0.0125.
+Departures: `core5-cg4` moves five levers off print: W+ scale 0.5254, complex-cell gain 4, lambda 0.9897, V1 T+ scale 0.7801, Gamma 0.2582. Effects are small (attention raises the attended bar 0.2 percent in V1 and 1.8 percent in V2). RDR-101 adds, at K = 12 only (twelve orientation planes): an elongated front-end filter with per-plane lattice lobe normalization, orientation competition and a fallback normalization in eq 20, eq 26's angular factors on h(d) with a per-plane collinear-line scale, and a 40-step Euler warm-up at dt 0.0125.
 
 Commits: 93d3a06, 009cbf2, 4232e92, c7ff883, 14ce56d, cc4e5e9, d5fc112, ac7ee19, 47ee844, 38a5b80, 0f69d52 (RDR-101 accepted). Open beads: lamina-1qb (parked under RDR-100), lamina-82r (RDR-101).
 
 #### KG14 masking field at scale
 
-Bar: Exact pick on every list at 64, 205, 1,099 and 3,609 chunks; [masking-field/kg14-scale-learned](masking-field/kg14-scale-learned/README.md) for the learned arm
+Bar: Exact pick (the chunk the field picks is the one coding the presented list) on every list at 64, 205, 1,099 and 3,609 chunks (a chunk is a stored code for one ordered list); [masking-field/kg14-scale-learned](masking-field/kg14-scale-learned/README.md) for the learned arm (the field after training)
 
-Verdict: Structured field with the printed pool: exact at 205 chunks on fresh draws (1025 of 1025); at 516 to 3,609 chunks a one-longer superset steals late (71 of 80 on the hold-out). Baseline is exact on every scored list at n = 6 and 7 and fails at n = 8 and 9 (length 3: 40 percent, length 1: 20 percent). The learned arm fails the bar at n = 6 and n = 7; order confusion replaces the steal. At n = 7, trained to pass 18 (a host reboot ended the run before the 20-pass cap), 2,902 of 3,795 lists are exact, the same as at 6 passes, and order-confused chunks converge to near-identical templates (median cosine .9968). A size-normalized masking pool is exact on the 3,609-chunk samples (460 of 460 on seeds 5 and 6). Under the printed model no gain set meets Fig 6A and selection together.
+Verdict: Structured field with the printed pool (the masking normalizer as printed, not held at a fixed size): exact at 205 chunks on fresh draws (1025 of 1025); at 516 to 3,609 chunks a one-longer superset (a chunk for the list plus one extra item) steals late (71 of 80 on the hold-out). Baseline is exact on every scored list at n = 6 and 7 (n is the number of items in the field) and fails at n = 8 and 9 (length 3: 40 percent, length 1: 20 percent). The learned arm (the field after RDR-099's training) fails the bar at n = 6 and n = 7; order confusion (the chunk for the same items in another order wins) replaces the steal. At n = 7, trained to pass 18 (a pass is one training round over every list; a host reboot ended the run before the 20-pass cap), 2,902 of 3,795 lists are exact, the same as at 6 passes, and order-confused chunks converge to near-identical templates (median cosine .9968). A size-normalized masking pool (the normalizer held at its 205-chunk value) is exact on the 3,609-chunk samples (460 of 460 on seeds 5 and 6). Under the printed model no gain set meets Fig 6A and selection together.
 
-Departures: The four masking gains are printed nowhere; `CHOSEN` is calibrated and fails Fig 6A. The size-normalized pool is engineered (RDR-100) and is not the default.
+Departures: The four masking gains are printed nowhere; `CHOSEN` (the four gains, set by calibration) fails Fig 6A. The size-normalized pool is engineered (RDR-100) and is not the default.
 
 Commits: e210759, f01e6ee, 9443e0a, e7d897e, 2d430d4, 486e91a. Open beads: lamina-8t0 (n = 8 and 9 learned runs not started).
 
 #### Filling-in
 
-Bar: F1 to F3 of [fillingin](fillingin/README.md): stays inside a closed boundary, leaks through a gap, lightness against the lightness front end
+Bar: F1 to F3 of [fillingin](fillingin/README.md): F1 stays inside a closed boundary, F2 leaks through a gap, F3 lightness against the lightness front end (port 1), with F3a the patch levels and F3b the order of patches
 
-Verdict: Default boundary (from the lightness contrast): F1 misses (20 of 24), F2, F3a and F3b hold. With the boundary from LAMINART at `core5-cg4`: F1 (24 of 24), F2 and F3b (17 of 17) hold, and F3a holds at a settle cap of t = 10000 (121 of 138, Wilson [.812, .922]); at the earlier cap of t = 2500 it missed (105 of 138) on displays that had not settled.
+Verdict: Default boundary (the edge map from the lightness contrast): F1 misses (20 of 24), F2, F3a (patch lightness within 0.10 of white of port 1's) and F3b hold. With the boundary from LAMINART at `core5-cg4` (the LAMINART setting with five levers moved off print): F1 (24 of 24), F2 and F3b (17 of 17) hold, and F3a holds at a settle cap of t = 10000 (the longest simulated run before a display is scored; 121 of 138, Wilson [.812, .922]); at the earlier cap of t = 2500 it missed (105 of 138) on displays that had not settled.
 
 Departures: The default boundary is engineered. The LAMINART boundary has an input and an output gain set on held-out squares. The integrators are engineered.
 
@@ -86,7 +86,7 @@ Commits: a15d929, 254d774, 3003f37. Open beads: none (whether LAMINART becomes t
 
 Bar: L1 to L4 of [lightness](lightness/README.md)
 
-Verdict: Holds illumination invariance, gradient discounting on the contrast channels, Fig 7 as printed, BHLAW anchoring, the articulation rise, white-frame insulation and simultaneous contrast. Four L3 claims are not met: articulation top patch (0.781), black-frame insulation (0.095), configuration (-0.044, opposite sign), area effect at 0.9 (0.796).
+Verdict: Holds illumination invariance (L1), gradient discounting on the contrast channels (L2), Fig 7 as printed (L2b), BHLAW anchoring (L3; the lightest patch reads near white), the articulation rise (L3; the black patch darkens as patches are added), white-frame insulation (L3; a white frame darkens a black patch) and simultaneous contrast (L4). Four L3 claims (the anchoring and appearance claims) are not met: the lightest patch under articulation (0.781), black-frame insulation (0.095), configuration (the staircase minus Mondrian black patch, -0.044, opposite sign), and the area effect at 0.9 (0.796).
 
 Departures: Six departures (D1 to D6): the integrators, a tabulated permeability, a one-pass border-normalized mean, this build's reading of the garbled Table 1, and classes that are not kit layers. Chromatic stages are not built.
 

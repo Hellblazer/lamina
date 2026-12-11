@@ -10,6 +10,18 @@ Equation numbers are the paper's (A1 to A47). The T3 copy of the paper has no pa
 has no numbered equations, so "eq N" in the code means appendix equation AN. Table 1 is garbled in T3; the reading
 of its rows is in the table below and in `LightnessParams`.
 
+## Tests in plain words
+
+- L1 (illumination invariance): multiplying the illumination by k, for k from 0.1 to 10, changes the output by less than 5 percent.
+- L2 (gradient discounting): a smooth illumination gradient gives a response, on the contrast channels, below 0.1 of the response to an edge.
+- L2b (Fig 7 as printed): the paper's Figure 7 display gives the printed patch ratio, input ratio and background rise, compared with the paper's values.
+- L3 BHLAW (anchoring): the lightest patch of a 10-patch Mondrian reads between 0.8 and 1.2 of white.
+- L3 articulation: adding patches darkens the black patch (the rise), and the lightest patch stays between 0.8 and 1.2 of white.
+- L3 insulation: a white frame darkens the black patch; a black frame changes it by less than 10 percent.
+- L3 configuration: the black patch of a staircase reads lighter than the black patch of a 2 x 5 Mondrian (staircase minus Mondrian above 0).
+- L3 area effect: the lower field gets lighter as f rises from 0.1 to 0.9, and reaches at least 0.9 of white at f = 0.9.
+- L4 (simultaneous contrast): the same patch reads lighter on a dark surround than on a light one; with equal surrounds the difference is zero.
+
 ## Verdict
 
 The lightness front end (A1 to A31) is built from the printed equations and holds the declared capabilities for illumination invariance (L1), gradient

@@ -1,11 +1,11 @@
 # LIST PARSE performance: rehearsal and ordered recall (lamina-eka)
 
-Status, from the held-out run (seed 20261212, `MotorParams.working()`, 2000 lists per cell): P1 and P3 hold. P2(a), that errors
-are near-neighbour displacements, holds. P2(b), a bowed serial position curve, is met as scored and is not evidence of recency:
+Status, from the held-out run (seed 20261212, `MotorParams.working()`, 2000 lists per cell): P1 (exact order) and P3 (no perseveration) hold. P2(a), that errors
+are near-neighbour displacements (items moved a place or two), holds. P2(b), a bowed serial position curve (accuracy higher at both ends), is met as scored and is not evidence of recency:
 the stored gradient has primacy only, and a null that makes nothing but adjacent swaps bows the same way. P4 is not met with plain
-input by the printed storage; with the item-order-rank front end of lamina-gq5 it is met (see P4 below).
-The circuit misses the first of the five Figure 15 intervals by .08 units over the tolerance. The printed circuit orders the list
-and then perseverates; it meets none of the tests. Records are in `records/`; the script that produced them is
+input by the printed storage; with the item-order-rank front end of lamina-gq5 (a front end that gives each item a cell for each of its positions in the list) it is met (see P4 below).
+The circuit misses the first of the five Figure 15 intervals (the gaps between successive selections) by .08 units over the tolerance. The printed circuit orders the list
+and then performs it again and again (perseverates); it meets none of the tests. Records are in `records/`; the script that produced them is
 `run-performance.sh`. The first study (seed 20261209) is kept in `records/first-study-seed-20261209/` and is not the basis of
 any claim below except where marked.
 
@@ -13,9 +13,18 @@ any claim below except where marked.
 |------|----------------------------|-------|
 | P1 exact order, L <= 4 | holds. Exact order 1.000 [.998, 1.000] at L = 2 to 7 without noise. With noise .015: L = 2 1.000, L = 3 .999 [.996, .999], L = 4 .985 [.979, .989] | every L <= 4 cell above .95, lower bounds .979 or higher |
 | P2(a) error shape, L = 5 to 7 | holds. Displaced share of item errors 1.000, .999 or better; displacements within two places 1.000 with lower bounds .991, .997, .999 against nulls .70, .60, .52 | within one place: 1.000, .987, .959 |
-| P2(b) bow | met as scored at L = 5, 6, 7; not diagnostic | adjacent-swap null bowed in 200 of 200 replicates at every L; stored Y strictly decreasing; at 300 lists the curve is not bowed at L = 5 and 6 |
+| P2(b) bow (accuracy by position is higher at both ends) | met as scored at L = 5, 6, 7; not diagnostic | adjacent-swap null bowed in 200 of 200 replicates at every L; stored Y strictly decreasing; at 300 lists the curve is not bowed at L = 5 and 6 |
 | P3 no perseveration | holds. 0 perseverated, 0 intrusions, 0 over-length in 12 cells of 2000 lists (95% upper bound .0015 each) | 5 of 2000 lists at L = 7 with noise select the last item late (89 to 121 units); see P3 |
 | P4 repeated item | not met by the printed storage on plain input: exact 0.000 [0.000, 0.008] at L = 4, 5, with and without noise. Met through the learned front end (lamina-gq5): noise 0 1.000 [.962, 1.000] at L = 4 and 5 (96 lists each); noise .015 .990 [.963, .997] at L = 4 (192 lists) and .883 [.862, .901] at L = 5 (1056 lists) | a hand-supplied rank code gives 1.000 / .995 (L = 4), 1.000 / .900 (L = 5) on the same lists; distinct items give .985 and .896 |
+
+## Tests in plain words
+
+- P1 (exact order): from rest, the circuit performs a list of L items (L = 2 to 4) in its presented order, with and without noise.
+- P2(a) (error shape): for L = 5 to 7 with noise, the wrong items are mostly displaced a place or two, more than a random arrangement would give.
+- P2(b) (bow): accuracy by serial position is higher at the first and last positions than in the middle. The record says this is not evidence of recency.
+- P3 (no perseveration): no item is performed more often than it was presented, and the performance does not run longer than the list.
+- P4 (repeated item): a list of four or five items with one item appearing twice (for example A B A C) is performed in exact order.
+- Figure 15 intervals: six noise-free items; the gaps between successive selections are compared with the paper's Figure 15 within 0.5 units.
 
 The bead is met when P1 to P3 hold, and they hold as scored; the P2(b) entry is a pass of the declared scorer and not of the
 claim it was written for. P1 and P3 hold at every lambda tried (.1 to 2). Lambda changes only the accuracy at L = 6 and 7 and the
