@@ -479,8 +479,9 @@ the LGN, so her number does not carry over and the general form, Re mu < 0, does
 Measurement, by power iteration on the production circuit (the only method; no Krylov or Arnoldi variant). From the settled
 state, add a perturbation of largest entry 1e-4 to m, z and s of V1 and V2 (RDR-098's perturbable set and bounds rule),
 drawn from a seeded random start (seed 101001); continue it and an unperturbed copy for T time units; take the difference,
-record its growth factor g and ln(g)/T, rescale it to largest entry 1e-4, and repeat for 40 rounds. Re mu is the mean of
-ln(g)/T over the last 10 rounds. The FP32 kit carries state near 0.4 with a rounding step near 3e-8, so a difference that
+record its growth factor g and ln(g)/T, rescale it to largest entry 1e-4, and repeat for 40 rounds. The running sum of ln(g)
+is the log of the largest entry of the unrescaled difference. Re mu is the slope of the least-squares line of that log against
+time over the last 10 rounds (eleven points: the start of the window and the end of each of its rounds). The FP32 kit carries state near 0.4 with a rounding step near 3e-8, so a difference that
 decays below about 1e-5 is mostly rounding (inferred). The round length therefore adapts. A pilot round of T = 1 (10 Euler
 steps) comes first and is not counted; its rate sets the first counted round's length, so a fast-decaying start cannot be
 run for 100 time units and lost below the floor. A round is a whole number of Euler steps, n = max(1, round(T / dt)), and its
@@ -492,14 +493,17 @@ and the same start with half its T. Halving may go below the floor of 1, down to
 then 3). Three discards in a row, at any T, end the estimate undecided; a discard run counts from the last accepted round.
 A system whose Euler rate is fast (lambda = -5 at dt 0.1 contracts by 0.5 a step, so a T = 1 round ends at 1e-7) is
 therefore measured at its shorter rounds, and what it reports is the rate of the Euler step, ln|1 + dt lambda| / dt =
--6.93, which is the rate the circuit's own integration has. The estimate is accepted when the last 10
-values spread by less than 10% of |mean| or by less than 1e-5 in absolute terms; otherwise it is undecided, and undecided
-counts as a miss. An accepted estimate with |mean| at or below 1e-5 is marginal, and only that: a slow mode such as +0.002 is a slow unstable
+-6.93, which is the rate the circuit's own integration has. The estimate is accepted when the fit's standard error (the
+residual standard deviation on n - 2 degrees, over the root of the sum of squared time deviations) is under 10% of |slope|
+or under 1e-5 in absolute terms (the second clause is what lets a flat, marginal estimate through); otherwise it is undecided,
+and undecided counts as a miss. An accepted estimate with |slope| at or below 1e-5 is marginal, and only that: a slow mode such as +0.002 is a slow unstable
 mode, not marginal. A marginal estimate is compared with the target as Re mu = 0
 (it meets part 1 when mu2 >= 0 or mu2 is marginal too, and misses it when mu2 < 0 is decided). A complex pair (an
 oscillation, Li's case) does not stop the method: the norm grows at e^(Re mu T) whatever the phase, though the largest
 entry of a rotating difference is not a smooth function of the phase, so single rounds scatter (about 10% in the
-rotating-pair test of Step 7) and the spread rule can leave such an estimate undecided; its mean still follows Re mu. Measured over the whole circuit (V1,
+rotating-pair test of Step 7). The earlier rule, on the spread of the last 10 per-round rates, left such an estimate undecided
+(26% to 29% of |mean| in that test) although its mean followed Re mu. The scatter of the log about the line is bounded and
+does not grow with the window, so the fitted rule decides the pair (its standard error is under 1% of the slope there). Measured over the whole circuit (V1,
 V2 and the LGN coupled), with V2 alone (V1 clamped) as a diagnostic.
 
 Scenes. The line scene is the target: the C2a lattice, 12 x 52, one horizontal line of strength 0.2 on rows 5 and 6, no gap.
@@ -830,9 +834,12 @@ equilibrium (E - psi I) / (1 + E + I), with I including m, to 1e-5. The fallback
 #### Step 7: Power iteration
 
 Tests on `Rdr098Stability.Linear` systems (2000 variables, seeded, FP64): leading real eigenvalue -0.01 recovered to 5%; a
-complex pair -0.005 plus or minus 0.05i recovered as Re mu to 5%; an unstable +0.002 recovered to 5% with the right sign. The
-same three spectra on an FP32 linear stepper (float state offset to 0.4, Euler at dt 0.1, the kit's arithmetic): recovered to
-10% with the adaptive round length. The +0.002 case is the slow unstable mode: it runs at amplitude 1e-3 (at 1e-4 a float
+complex pair -0.005 plus or minus 0.05i recovered as Re mu to 5% and decided; an unstable +0.002 recovered to 5% with the right
+sign. The same three spectra on an FP32 linear stepper (float state offset to 0.4, Euler at dt 0.1, the kit's arithmetic):
+recovered to 10% with the adaptive round length, the pair decided too. Re mu and the verdict are checked against a fit
+recomputed in the test from each estimate's own rates and round lengths. Growth that does not settle stays undecided: a pair
+whose blocks all turn at one rate (the largest entry swings by up to sqrt 2) about an Euler rate of -2e-4, FP64 and FP32,
+has a standard error above 10% of its slope (about a quarter in FP64). The +0.002 case is the slow unstable mode: it runs at amplitude 1e-3 (at 1e-4 a float
 step of 0.1 x 0.002 x 1e-4 is below the rounding step of 0.4 and the estimate reads about 30% high) and must come out
 positive and decided to 10%. Stable-mode resolution, FP32: a leading eigenvalue of -0.2 (decay per 100 time units of e^-20, far below the
 rounding floor) is recovered to 10% with the pilot round and the adaptive round length, and with T fixed at 100 and no pilot
@@ -1300,3 +1307,4 @@ edge of detectability, so the C2b result can be read either way.
 - 2026-12-11: Phase 3 batch C (lamina-82r.15, 000abcc): look-1 and go/no-go labels and constants amended to the code. Review fixes (lamina-82r.16, lamina-82r.17): the final-multiplier grid sentence now gives the committed script's numbers (161-point grid 2.110; 321 to 1281 points 2.107; type I 0.049954 at 641, 0.049953 at 1281, 0.050038 at 2.106; the draft's 2.105 gives 0.0501, not 0.0502); the CP0 sentence states CP0 = 0.616 at t0 = 0 and rising; the MDE definition and the 30-60 reading say the 80% power is without the look-1 rules; the C2b record lines carry every contrast's mean, s_k, interval and MDE_k. No declared number, bar or rule changed.
 - 2026-12-11: Decision (Step 9, lamina-82r.14): the independent check of the Step 9 z boundaries is the committed scipy multivariate-normal check (largest difference 3e-6 in alpha, about 3e-5 in z); the gsDesign/rpact script stays in the tree as an optional second check, not run. No declared number, bar or rule changed.
 - 2026-12-11: Decision (Step 4, lamina-82r.4): H is rescaled per target plane, an engineered departure recorded in the H provenance row. Each plane's whole kernel (same-plane and cross-plane taps alike) is multiplied by the factor that sets its same-plane lattice mass to plane 0's: V1 masses 7.00 / 5.18 / 3.18 to 3.31 become 7.00 on every plane, V2 6.61 / 5.04 / 3.47 to 3.56 become 6.61. Step 4's tests assert equal same-plane mass on every plane; the seed-2001 diagnostic values are in Step 4. K = 2 unchanged (both pinned hashes). The kernel's off-axis drive roughly doubles (all-source mass V1 27.4 on the axis planes against 25.8 to 26.5 elsewhere before, 35.8 to 57.4 after), which moves the Euler step of z: `LaminartCompetitionTest`'s constructed state, z random on 0 to 0.9 in every cell, took one step past the rate check's 1.5, so its z range is 0 to 0.7. No declared number, bar or rule changed.
+- 2026-12-11: Decision (Step 7 and Calibration, lamina-82r.9): the decided-or-not rule of the power-iteration estimate is a least-squares fit of the log of the largest entry over the last 10 rounds, decided when the fit's standard error is under 10% of |rate| (or under 1e-5), and Re mu is the fitted rate; it replaces the spread of the last 10 per-round rates, which left a rotating pair undecided. The marginal rule (|Re mu| at or below 1e-5 compares as 0), the guard, the pilot and the adaptive round length are unchanged. No declared target or bar changed.

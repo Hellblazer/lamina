@@ -12,7 +12,9 @@ import java.util.List;
  * {@link Stepper}. From a settled state, a seeded perturbation of largest entry {@link Config#amplitude} is added to the
  * stepper's perturbable variables; it and an unperturbed copy run on, the difference gives the round's growth factor
  * g (largest entry after over largest entry before) and rate ln(g) / (n dt), and the difference is rescaled to the
- * amplitude for the next round. Re mu is the mean rate of the last 10 counted rounds.
+ * amplitude for the next round. The running sum of ln g is the log of the largest entry of the unrescaled difference. Re mu
+ * is the slope of the least-squares line through that log against time, over the last 10 counted rounds: the point at the start
+ * of the window and the point at the end of each of its rounds.
  *
  * <p>Round length. A round is n = max(1, round(T / dt)) Euler steps. A pilot round of T = 1 comes first and is not
  * counted; after each round T is min(tMax, 2.3 / |rate|), floored at 1, so a decaying difference shrinks by about e^-2.3
@@ -22,8 +24,9 @@ import java.util.List;
  * and repeated from the same direction and the same start with half its T; halving may go below 1, down to one step.
  * Three discards in a row, at any T, end the estimate undecided. A discard run is counted from the last accepted round.
  *
- * <p>Verdict. Decided when the last 10 rates spread (largest minus smallest) by less than 10% of |mean| or less than
- * {@link #MARGINAL}; otherwise undecided, which counts as a miss. A decided estimate with |mean| at or below
+ * <p>Verdict. Decided when the fit's standard error (residual variance over n - 2, over the sum of squared time deviations)
+ * is under 10% of |slope| or under {@link #MARGINAL}; otherwise undecided, which counts as a miss. Fewer than 3 points, that
+ * is fewer than 2 counted rounds, is undecided. A decided estimate with |slope| at or below
  * {@link #MARGINAL} is marginal and is compared as 0 ({@link Estimate#comparable}, {@link #meetsPart1}).
  *
  * <p>The perturbation is RDR-098's: a seeded uniform draw on the perturbable variables ({@link Rdr098Stability#draw}),
@@ -36,10 +39,10 @@ final class Rdr101Spectrum {
 
     /** The guard's floor: a difference this small is about 30 float rounding steps at 0.4, and is mostly rounding. */
     static final double FLOOR = 1e-6;
-    /** |mean| at or below this is marginal; a spread at or below it is settled whatever the mean. */
+    /** |Re mu| at or below this is marginal; a standard error below it is settled whatever the slope. */
     static final double MARGINAL = 1e-5;
-    /** Spread of the last rates, as a share of |mean|, below which the estimate is decided. */
-    static final double SPREAD = 0.1;
+    /** The fit's standard error, as a share of |slope|, below which the estimate is decided. */
+    static final double SE_SHARE = 0.1;
     /** ln of the shrink a round aims at (a tenth). */
     static final double AIM = 2.3;
     static final double T_MIN = 1;
@@ -62,7 +65,8 @@ final class Rdr101Spectrum {
     }
 
     /**
-     * @param reMu       the mean of the last 10 counted rates (all of them when fewer); NaN when none was counted
+     * @param reMu       the fitted growth rate over the last 10 counted rounds (all of them when fewer); the mean of the
+     *                   counted rates when there are fewer than 2, NaN when none was counted
      * @param decided    the verdict above; false whenever the estimate ended on three discards
      * @param history    the rate of each counted round, the pilot excluded
      * @param roundT     the length n dt of each counted round, in time units
@@ -104,18 +108,19 @@ final class Rdr101Spectrum {
         Stepper base = settled.copy();
         double[] dir = start(base, seed, cfg.amplitude());
         List<Double> rates = new ArrayList<>(), lengths = new ArrayList<>(), discarded = new ArrayList<>();
-        if (dir == null) return undecided(rates, lengths, discarded, "no perturbation applied");
+        List<Double> times = new ArrayList<>(List.of(0.0)), logs = new ArrayList<>(List.of(0.0)); // the log of the unrescaled difference at each counted round's end
+        if (dir == null) return undecided(rates, lengths, discarded, times, logs, "no perturbation applied");
         double t = cfg.pilot() ? T_MIN : tMax;
         boolean pilot = cfg.pilot();
         int run = 0;
         while (rates.size() < rounds) {
             long n = Math.max(1, Math.round(t / dt));
             var r = round(base, dir, n, dt);
-            if (r.d0 == 0) return undecided(rates, lengths, discarded, "no perturbation applied");
-            if (Double.isNaN(r.end)) return undecided(rates, lengths, discarded, "not a number in a round");
+            if (r.d0 == 0) return undecided(rates, lengths, discarded, times, logs, "no perturbation applied");
+            if (Double.isNaN(r.end)) return undecided(rates, lengths, discarded, times, logs, "not a number in a round");
             if (r.end == 0 || r.end < FLOOR) {
                 discarded.add(n * dt);
-                if (++run >= MAX_DISCARDS) return undecided(rates, lengths, discarded, "three discards in a row");
+                if (++run >= MAX_DISCARDS) return undecided(rates, lengths, discarded, times, logs, "three discards in a row");
                 t /= 2;
                 continue;
             }
@@ -123,27 +128,53 @@ final class Rdr101Spectrum {
             double rate = Math.log(r.end / r.d0) / (n * dt);
             base = r.baseEnd;
             dir = rescale(base, r.diff, r.end, cfg.amplitude());
-            if (dir == null) return undecided(rates, lengths, discarded, "no perturbation applied");
+            if (dir == null) return undecided(rates, lengths, discarded, times, logs, "no perturbation applied");
             if (pilot) {
                 pilot = false;
             } else {
                 rates.add(rate);
                 lengths.add(n * dt);
+                times.add(times.get(times.size() - 1) + n * dt);
+                logs.add(logs.get(logs.size() - 1) + Math.log(r.end / r.d0));
             }
             t = cfg.adaptive() ? Math.max(T_MIN, Math.min(tMax, AIM / Math.abs(rate))) : tMax;
         }
-        int from = Math.max(0, rates.size() - LAST);
-        double sum = 0, lo = Double.POSITIVE_INFINITY, hi = Double.NEGATIVE_INFINITY;
-        for (int i = from; i < rates.size(); i++) {
-            double v = rates.get(i);
-            sum += v;
-            lo = Math.min(lo, v);
-            hi = Math.max(hi, v);
+        var fit = fit(times, logs);
+        if (fit == null) return undecided(rates, lengths, discarded, times, logs, "fewer than 2 counted rounds");
+        boolean decided = fit.se < SE_SHARE * Math.abs(fit.slope) || fit.se < MARGINAL;
+        return new Estimate(fit.slope, decided, array(rates), array(lengths), array(discarded),
+                            decided ? "" : "the fit over the last " + (fit.points - 1) + " rounds has slope " + fit.slope + " and standard error " + fit.se);
+    }
+
+    /** A least-squares line: its slope, the slope's standard error, and the number of points. */
+    private record Fit(double slope, double se, int points) {}
+
+    /**
+     * The line through the last {@link #LAST} rounds' points ((time, log) at the window's start and at the end of each round),
+     * or null when fewer than 3 points. The standard error is the residual standard deviation, n - 2 degrees, over the root of
+     * the sum of squared time deviations.
+     */
+    private static Fit fit(List<Double> times, List<Double> logs) {
+        int to = times.size(), from = Math.max(0, to - (LAST + 1)), n = to - from;
+        if (n < 3) return null;
+        double mx = 0, my = 0;
+        for (int i = from; i < to; i++) {
+            mx += times.get(i);
+            my += logs.get(i);
         }
-        double mean = sum / (rates.size() - from), spread = hi - lo;
-        boolean decided = spread < SPREAD * Math.abs(mean) || spread < MARGINAL;
-        return new Estimate(mean, decided, array(rates), array(lengths), array(discarded),
-                            decided ? "" : "the last " + (rates.size() - from) + " rates spread by " + spread + " about " + mean);
+        mx /= n;
+        my /= n;
+        double sxx = 0, sxy = 0;
+        for (int i = from; i < to; i++) {
+            sxx += (times.get(i) - mx) * (times.get(i) - mx);
+            sxy += (times.get(i) - mx) * (logs.get(i) - my);
+        }
+        double slope = sxy / sxx, ssr = 0;
+        for (int i = from; i < to; i++) {
+            double e = logs.get(i) - my - slope * (times.get(i) - mx);
+            ssr += e * e;
+        }
+        return new Fit(slope, Math.sqrt(ssr / (n - 2) / sxx), n);
     }
 
     private record Round(double d0, double end, double[] diff, Stepper baseEnd) {}
@@ -201,10 +232,12 @@ final class Rdr101Spectrum {
         return any ? out : null;
     }
 
-    private static Estimate undecided(List<Double> rates, List<Double> lengths, List<Double> discarded, String reason) {
+    private static Estimate undecided(List<Double> rates, List<Double> lengths, List<Double> discarded, List<Double> times, List<Double> logs,
+                                      String reason) {
+        var fit = fit(times, logs);
         int from = Math.max(0, rates.size() - LAST);
         double mean = rates.isEmpty() ? Double.NaN : rates.subList(from, rates.size()).stream().mapToDouble(Double::doubleValue).average().orElse(Double.NaN);
-        return new Estimate(mean, false, array(rates), array(lengths), array(discarded), reason);
+        return new Estimate(fit != null ? fit.slope : mean, false, array(rates), array(lengths), array(discarded), reason);
     }
 
     private static double[] array(List<Double> v) { return v.stream().mapToDouble(Double::doubleValue).toArray(); }

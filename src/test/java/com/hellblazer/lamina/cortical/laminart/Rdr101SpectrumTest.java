@@ -94,6 +94,19 @@ class Rdr101SpectrumTest {
             return at(fp32, 700, re, w, d);
         }
 
+        /**
+         * 700 blocks with the eigenvalues re plus or minus i w, one w for all of them, and 600 real modes as in {@link #pair}. The whole
+         * start turns together, so the largest entry swings by up to sqrt 2 (ln 0.35) about e^(re t) with the phase of the rotation.
+         */
+        static Modes uniformPair(double re, double w, boolean fp32) {
+            var rng = new Random(SEED + 11);
+            double[] ws = new double[700];
+            Arrays.fill(ws, w);
+            double[] d = new double[N - 1400];
+            for (int i = 0; i < d.length; i++) d[i] = -3 + 2.5 * rng.nextDouble();
+            return at(fp32, 700, re, ws, d);
+        }
+
         /** Every mode lambda. */
         static Modes all(double lambda, boolean fp32) {
             double[] d = new double[N];
@@ -163,7 +176,50 @@ class Rdr101SpectrumTest {
 
     static double euler(double lambda) { return Math.log(Math.abs(1 + DT * lambda)) / DT; }
 
+    /**
+     * The estimate's rule recomputed from its own record: the log of the largest entry is the running sum of rate x length, the line
+     * is fitted by least squares over the window's start and the end of each of the last 10 rounds, and the verdict is the standard
+     * error against 10% of |slope| (or the marginal floor). Returns {slope, standard error}.
+     */
+    static double[] refit(Estimate e) {
+        double[] rate = e.history(), len = e.roundT();
+        int rounds = Math.min(10, rate.length), first = rate.length - rounds;
+        double[] x = new double[rounds + 1], y = new double[rounds + 1];
+        double t = 0, log = 0;
+        for (int i = 0; i < first; i++) { // the window starts where the earlier rounds end
+            t += len[i];
+            log += rate[i] * len[i];
+        }
+        x[0] = t;
+        y[0] = log;
+        for (int i = first; i < rate.length; i++) {
+            t += len[i];
+            log += rate[i] * len[i];
+            x[i - first + 1] = t;
+            y[i - first + 1] = log;
+        }
+        int n = x.length;
+        double mx = Arrays.stream(x).average().getAsDouble(), my = Arrays.stream(y).average().getAsDouble(), sxx = 0, sxy = 0;
+        for (int i = 0; i < n; i++) {
+            sxx += (x[i] - mx) * (x[i] - mx);
+            sxy += (x[i] - mx) * (y[i] - my);
+        }
+        double slope = sxy / sxx, ssr = 0;
+        for (int i = 0; i < n; i++) ssr += Math.pow(y[i] - my - slope * (x[i] - mx), 2);
+        return new double[] {slope, Math.sqrt(ssr / (n - 2) / sxx)};
+    }
+
+    /** Re mu is the fitted slope and the verdict is the rule on its standard error, for every estimate with two or more counted rounds. */
+    static void assertIsTheFit(Estimate e) {
+        double[] f = refit(e);
+        assertEquals(f[0], e.reMu(), 1e-9 * Math.max(1e-3, Math.abs(f[0])), "Re mu is the fitted slope");
+        if (e.reason().isEmpty() || e.reason().contains("standard error")) {
+            assertEquals(f[1] < 0.1 * Math.abs(f[0]) || f[1] < Rdr101Spectrum.MARGINAL, e.decided(), "the verdict: slope " + f[0] + " se " + f[1]);
+        }
+    }
+
     static void assertWithin(double expected, Estimate e, double relative, String what) {
+        assertIsTheFit(e);
         assertTrue(e.decided(), what + " is decided: " + e.reason() + " " + Arrays.toString(e.history()) + " T " + Arrays.toString(e.roundT()));
         assertEquals(expected, e.reMu(), relative * Math.abs(expected), what + ": " + e.reMu());
     }
@@ -185,13 +241,25 @@ class Rdr101SpectrumTest {
     }
 
     /**
-     * The pair's Re mu is the mean of the last 10 rates, within the tolerance. The largest entry of a rotating
-     * difference is not a smooth function of the phase, so single rounds scatter by about 10% (ln g by 0.05 over T = 100):
-     * the estimate may come out undecided under the 10% spread rule, which the RDR's acceptance does not require of the
-     * pair, while the growth over all 40 rounds (the rates weighted by their lengths) still follows e^(Re mu t).
+     * The pair's Re mu is the slope fitted to the log of the largest entry over the last 10 rounds, and it is decided, within the
+     * tolerance. The largest entry of a rotating difference is not a smooth function of the phase, so single rounds scatter by
+     * about 10% (ln g by 0.05 over T = 100) and the spread of the last 10 rates was too wide for a decided verdict; the scatter
+     * about the line is bounded and does not grow with the window, so the fit's standard error is a small share of the slope. The
+     * growth over all 40 rounds (the rates weighted by their lengths) still follows e^(Re mu t).
      */
     static void assertPairRecovered(Estimate e, double relative) {
-        assertEquals(-0.005, e.reMu(), relative * 0.005, "mean of the last 10 rates " + Arrays.toString(e.history()));
+        double[] h = e.history();
+        double lo = Double.POSITIVE_INFINITY, hi = Double.NEGATIVE_INFINITY, mean = 0;
+        for (int i = h.length - 10; i < h.length; i++) {
+            lo = Math.min(lo, h[i]);
+            hi = Math.max(hi, h[i]);
+            mean += h[i] / 10;
+        }
+        System.out.printf(java.util.Locale.ROOT, "pair: fitted rate %.6f decided %b; the last 10 rates' mean %.6f, spread %.6f (%.0f%% of |mean|; the old rule needed under 10%%)%n",
+                          e.reMu(), e.decided(), mean, hi - lo, 100 * (hi - lo) / Math.abs(mean));
+        assertIsTheFit(e);
+        assertTrue(e.decided(), "the pair is decided: " + e.reason());
+        assertEquals(-0.005, e.reMu(), relative * 0.005, "fitted rate over the last 10 rounds " + Arrays.toString(e.history()));
         double growth = 0, time = 0;
         for (int i = 0; i < e.history().length; i++) {
             growth += e.history()[i] * e.roundT()[i];
@@ -199,6 +267,24 @@ class Rdr101SpectrumTest {
         }
         // Euler at dt 0.1 decays the slowest block (w = 1.2 x 0.05) at ln|1 + dt (-0.005 + 0.06i)| / dt = -0.00482
         assertEquals(-0.00482, growth / time, 0.02 * 0.00482, "growth over all 40 rounds");
+    }
+
+    /**
+     * Growth that does not settle stays undecided: one rotation rate for every block (the whole start turns together), so the largest
+     * entry swings by ln sqrt 2 about a decay of 2e-4 a time unit (the integrator's rate), and the standard error of the fitted slope (about 1e-4 over a
+     * window of about 1000 time units) is as large as the slope. The fit is not wrong by much, it is not resolved.
+     */
+    @Test
+    void growthThatDoesNotSettleStaysUndecided() {
+        for (boolean fp32 : new boolean[] {false, true}) {
+            // Euler at dt 0.1 grows a pure rotation (|1 + i dt w| > 1), so re is set to leave the integrator's own rate at -2e-4
+            double w = 0.3, re = (Math.sqrt(Math.exp(2 * DT * -2e-4) - DT * DT * w * w) - 1) / DT;
+            var e = Rdr101Spectrum.leading(Modes.uniformPair(re, w, fp32), 100, 40, SEED);
+            assertIsTheFit(e);
+            assertFalse(e.decided(), (fp32 ? "FP32 " : "FP64 ") + "is undecided: " + e);
+            assertTrue(e.reason().contains("standard error"), e.reason());
+            assertEquals(40, e.history().length);
+        }
     }
 
     @Test
