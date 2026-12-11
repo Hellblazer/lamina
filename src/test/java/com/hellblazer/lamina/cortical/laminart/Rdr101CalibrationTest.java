@@ -707,8 +707,8 @@ class Rdr101CalibrationTest {
     }
 
     /**
-     * K = 12 through the harness, result by result. The uniform starts and some speckle starts are not run here: at K = 12 their first
-     * Euler step of V1's s (eq 21) is past RateCheck's bound of 1.5, which the surefire runs turn on (see the hand-back of lamina-82r.10).
+     * K = 12 through the harness, result by result: the isolated element, two eigenvalues and an empty file. The whole run, start family
+     * included, is {@link #aTwelvePlanePointRunWithTheGuardOnWritesEveryResult}.
      */
     @Test
     void aTwelvePlaneResultHoldsItsIsolatedElementByPlaneAndItsEigenvaluesAndAnEmptyFileIsStarted(@TempDir Path dir) throws Exception {
@@ -725,6 +725,29 @@ class Rdr101CalibrationTest {
         Files.createFile(f); // an empty file is a new file
         Rdr101Calibration.run(K2, Mode.VERIFY, f, SMALL, 1);
         assertEquals(1 + Rdr101Calibration.keys(Mode.VERIFY).size(), lines(f).size());
+    }
+
+    /**
+     * lamina-82r.10: a K = 12 point from the first line to DONE with RateCheck on (surefire sets it). The uniform and speckle starts of
+     * its family tripped the guard at the first Euler step at dt 0.1; the warm-up of {@link KitSchedule} (40 steps at 0.0125) is what
+     * lets the run reach its end.
+     */
+    @Test
+    void aTwelvePlanePointRunWithTheGuardOnWritesEveryResult(@TempDir Path dir) throws IOException {
+        assertTrue(Boolean.getBoolean("lamina.cortical.rateCheck"), "-Dlamina.cortical.rateCheck=true (pom surefire)");
+        var f = dir.resolve("k12-point.txt");
+        Rdr101Calibration.run(K12, Mode.POINT, f, SMALL, 2);
+        var ls = lines(f);
+        var keys = Rdr101Calibration.keys(Mode.POINT);
+        assertEquals(1 + keys.size(), ls.size());
+        assertEquals("DONE", ls.get(ls.size() - 1));
+        var starts = ls.stream().filter(l -> l.startsWith("START ")).toList();
+        assertEquals(10, starts.size(), "five starts on two scenes");
+        for (var l : starts) {
+            assertEquals("false", field(l, "diverged"), l);
+            assertTrue(Double.parseDouble(field(l, "t")) > 0, "every start ran: " + l);
+        }
+        assertTrue(starts.stream().anyMatch(l -> l.startsWith("START u0.9 ")), "the start that needed 0.0125 is in the family");
     }
 
     static String header(List<String> ls) { return ls.get(0); }

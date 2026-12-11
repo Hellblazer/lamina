@@ -94,6 +94,11 @@ final class KitStepper implements Rdr098Stability.Stepper {
 
     @Override public int mirror(int i) { throw new UnsupportedOperationException("the kit has no mirror pairing here"); }
 
+    /**
+     * One Euler step of {@code dt}, whatever the caller passes (the power iteration's 0.1). The stepper perturbs a settled state by
+     * 1e-4 or so, so it takes no warm-up ({@link KitSchedule}): the first-step overshoot the warm-up removes belongs to a run from a
+     * set start, not to a small perturbation around a rest state.
+     */
     @Override public double step(double dt) {
         double[] before = get();
         circ.step((float) dt);

@@ -50,7 +50,8 @@ final class Rdr101Spectrum {
 
     /**
      * The method's parameters. {@code pilot} off starts the first round at tMax, {@code adaptive} off keeps every round at
-     * tMax; both off is the fixed-length estimator the RDR's test contrasts with.
+     * tMax; both off is the fixed-length estimator the RDR's test contrasts with. The iteration steps a perturbation of a settled
+     * state at dt 0.1 at every K and takes no warm-up: the K = 12 settle's warm-up ({@link KitSchedule}) is for runs from a set start.
      */
     record Config(double amplitude, double dt, boolean pilot, boolean adaptive) {
         static final Config DEFAULT = new Config(1e-4, Rdr098Stability.RUN_DT, true, true);
