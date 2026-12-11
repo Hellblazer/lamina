@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * lamina-n9v: {@link LaminartCircuit.Options}. The print is the default and leaves the circuit bit for bit as it was before
@@ -39,6 +40,35 @@ class LaminartCircuitOptionsTest {
         return h;
     }
 
+    /** The strong run's hash and the largest z any V1 and any V2 cell reached at any step (the F(z) paths are live when both pass Gamma). */
+    record StrongRun(long hash, float maxV1Z, float maxV2Z) {}
+
+    /**
+     * Strength 1, 1500 steps of 0.1, attention on (peak .02 at row 5.5, column 10, the stimulus call of {@link #hash}); the hash is
+     * {@link #hash}'s and the maxima are read through {@code stateOffsets()[3]} (V1 z) and {@code v2StateOffsets()[1]} (V2 z).
+     */
+    static StrongRun strongRun(LaminartCircuit c) {
+        float[] im = new float[12 * 40];
+        for (int col = 8; col < 30; col++) {
+            im[5 * 40 + col] = 1f;
+            im[6 * 40 + col] = 1f;
+        }
+        c.stimulus(im, 0, .02f, 5.5f, 10f);
+        int z1 = c.stateOffsets()[3], z2 = c.v2StateOffsets()[1], nk = 12 * 40 * 2;
+        float m1 = 0f, m2 = 0f;
+        for (int s = 0; s < 1500; s++) {
+            c.step(.1f);
+            for (int i = 0; i < nk; i++) {
+                m1 = Math.max(m1, c.v1().state()[z1 + i]);
+                m2 = Math.max(m2, c.v2().state()[z2 + i]);
+            }
+        }
+        long h = 1125899906842597L;
+        for (float v : c.v1().state()) h = 31 * h + Float.floatToIntBits(v);
+        for (float v : c.v2().state()) h = 31 * h + Float.floatToIntBits(v);
+        return new StrongRun(h, m1, m2);
+    }
+
     static LaminartCircuit circuit(LaminartCircuit.Options o) {
         return new LaminartCircuit(new LaminartLattice(12, 40, 2), 1, kernels(), kernels(), o);
     }
@@ -47,6 +77,20 @@ class LaminartCircuitOptionsTest {
     void thePrintIsTheDefaultAndMatchesTheCircuitBeforeOptions() {
         assertEquals(PRE_OPTIONS_HASH, hash(new LaminartCircuit(new LaminartLattice(12, 40, 2), 1, kernels(), kernels())));
         assertEquals(PRE_OPTIONS_HASH, hash(circuit(LaminartCircuit.Options.PRINT)));
+    }
+
+    /** The second K = 2 pin (lamina-82r.1), taken from HEAD 0f69d52 before any production change; see {@link #strongRun}. */
+    static final long STRONG_HASH = -1901003875542845631L; // max V1 z 0.467, max V2 z 0.478 on that run
+
+    /** Eq 13's Gamma at the core5-cg4 setting (RDR-101 line 51); PRINT's own Gamma is eq 14's 0.2, so z past 0.2582 is past both. */
+    static final float GAMMA_CG4 = .2582f;
+
+    @Test
+    void theStrongRunPassesGammaInV1AndV2AndIsPinned() {
+        var run = strongRun(circuit(LaminartCircuit.Options.PRINT));
+        assertTrue(run.maxV1Z() > GAMMA_CG4, "V1 z never passed Gamma: " + run.maxV1Z());
+        assertTrue(run.maxV2Z() > GAMMA_CG4, "V2 z never passed Gamma: " + run.maxV2Z());
+        assertEquals(STRONG_HASH, run.hash());
     }
 
     @Test
