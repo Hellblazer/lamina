@@ -45,7 +45,7 @@ public final class LaminartFrontEnd {
     static final double GAMMA = 10; // eq 11 p. 22 (page inferred: eq 10's page; not read on the image)
     static final int D_RADIUS = 3; // engineering: the FP64 copy's cut (LaminartEquations.doog)
     // RDR-101 Step 2, K = 12 only
-    static final double ALONG_RATIO = 3; // borrowed: ARTSCENE eq 7 (Grossberg & Huang 2009), long-to-short axis ratio 3; R&G's text calls the subfield elongated
+    static final double ALONG_RATIO = 3; // engineering: borrowed from ARTSCENE eq 7 (Grossberg & Huang 2009), long-to-short axis ratio 3; R&G's text calls the subfield elongated
     static final double SIGMA_ALONG = ALONG_RATIO * SIGMA2; // 1.5 along the edge, SIGMA2 (eq 10 p. 22) across it
     static final int D_RADIUS_12 = 5; // engineering: 3 SDs of the long axis (3 x 1.5, rounded up)
 
@@ -104,12 +104,12 @@ public final class LaminartFrontEnd {
         static final double VALUE = measure();
 
         private static double measure() {
-            var lat = new LaminartLattice(31, 31, LaminartOrientations.TWELVE_ORIENTATIONS);
+            var lat = new LaminartLattice(31, 31, LaminartOrientations.TWELVE_ORIENTATIONS); // engineering: S_12's probe lattice
             var front = new LaminartFrontEnd(lat, 1);
-            int n = lat.planeCells(), centre = lat.planeIndex(15, 15);
-            float[] image = new float[n], up = new float[n], um = new float[n], v = new float[2 * n], c = new float[lat.cells()];
-            for (int r = 0; r < 31; r++) {
-                for (int q = 0; q < 31; q++) image[r * 31 + q] = q > 15 ? 1f : q == 15 ? .5f : 0f; // the 8 x 8 coverage of an edge at the cell's centre
+            int n = lat.planeCells(), centre = lat.planeIndex(15, 15); // engineering: the probe's centre cell
+            float[] image = new float[n], up = new float[n], um = new float[n], v = new float[2 * n], c = new float[lat.cells()]; // engineering: v+ then v-
+            for (int r = 0; r < 31; r++) { // engineering: the probe's rows
+                for (int q = 0; q < 31; q++) image[r * 31 + q] = q > 15 ? 1f : q == 15 ? .5f : 0f; // engineering: the coverage of an edge through the centre cell
             }
             front.retina(image, 0, up, um, 0);
             for (int i = 0; i < n; i++) {
@@ -158,8 +158,9 @@ public final class LaminartFrontEnd {
         double dl = SIGMA2 / 2, norm = 1 / (2 * Math.PI * SIGMA2 * SIGMA_ALONG); // eq 10 p. 22 offset; ARTSCENE eq 7 along SD
         double cs = Math.cos(th), sn = Math.sin(th);
         double x = dc * cs + dr * sn, a = -dc * sn + dr * cs; // across (the offset axis) and along the edge
-        double along = Math.exp(-a * a / (2 * SIGMA_ALONG * SIGMA_ALONG));
-        return norm * along * (Math.exp(-(x + dl) * (x + dl) / (2 * SIGMA2 * SIGMA2)) - Math.exp(-(x - dl) * (x - dl) / (2 * SIGMA2 * SIGMA2))); // eq 10: positive lobe at -dl, as doog
+        double along = Math.exp(-a * a / (2 * SIGMA_ALONG * SIGMA_ALONG)); // eq 10 p. 22: the Gaussian's exponent, long axis
+        double up = x + dl, down = x - dl, across = 2 * SIGMA2 * SIGMA2; // eq 10 p. 22: the two offset centres, short axis
+        return norm * along * (Math.exp(-up * up / across) - Math.exp(-down * down / across)); // eq 10 p. 22: positive lobe at -dl, as doog
     }
 
     /**

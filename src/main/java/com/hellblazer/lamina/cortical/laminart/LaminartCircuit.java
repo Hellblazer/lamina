@@ -260,17 +260,18 @@ public final class LaminartCircuit {
         return new Layer[] {layer4m, layer23z, layer23s, layer6, layer4y};
     }
 
-    /** One area's reductions: sum W- m, sum W+ m, sum H F(z) (same orientation), sum T+ s (scaled), sum T- s. */
+    /** One area's reductions: sum W- m, sum W+ m, sum H F(z) (same orientation at K = 2, every source plane at K = 12), sum T+ s (scaled), sum T- s. */
     private WeightedSum[] sums(Area ar, LaminartKernels kernels, float tPlusScale, float hScale) {
         int wr = kernels.wRadius(), hr = kernels.hRadius();
         double wp = o.wPlusScale(), wm = o.wMinusScale(), hs = hScale, tm = o.tMinusScale();
+        boolean crossH = lattice.orientations() == LaminartOrientations.TWELVE_ORIENTATIONS;
         return new WeightedSum[] {
         new WeightedSum(new Linear(1f, cur(ar.m())), lattice.orientedRows(wr, (r, k, dr, dc) -> wm * kernels.wMinus().at(r, k, dr, dc)),
                         ar.wMinusM() * batch),
         new WeightedSum(new Linear(1f, cur(ar.m())), lattice.orientedRows(wr, (r, k, dr, dc) -> wp * kernels.wPlus().at(r, k, dr, dc)),
                         ar.wPlusM() * batch),
         new WeightedSum(new Rectified(1f, cur(ar.z()), o.gamma()), // F(z), eq 13
-                        lattice.orientedRows(hr, (r, k, dr, dc) -> r == k ? hs * kernels.h().at(r, k, dr, dc) : 0),
+                        lattice.orientedRows(hr, (r, k, dr, dc) -> r == k || crossH ? hs * kernels.h().at(r, k, dr, dc) : 0), // K = 12: H crosses planes (RDR-101 Step 4)
                         ar.hF() * batch),
         new WeightedSum(new Linear(1f, cur(ar.s())),
                         lattice.orientedRows(0, (r, k, dr, dc) -> tPlusScale * tPlus[r][k]), ar.tPlusS() * batch),

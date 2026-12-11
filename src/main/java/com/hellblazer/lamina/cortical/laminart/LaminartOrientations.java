@@ -29,7 +29,7 @@ package com.hellblazer.lamina.cortical.laminart;
  * omega 0.84 for W (layer 4, A.18 to A.20) and 2.5 for T (layer 2/3, A.28).</li>
  * <li>Mass. Every kernel family keeps the print's mass per target: the same plane carries the printed same mass and the
  * other planes together the printed cross mass. There is no 2/K factor; eqs 6 and 7 at K = 12 carry 1/S_12
- * ({@link LaminartFrontEnd}) in its place. H connects a plane to itself (Step 4 replaces it). K = 2 is the print.</li>
+ * ({@link LaminartFrontEnd}) in its place. H at K = 12 is {@link #bipole}: the printed radial profile times RGM eq 26's co-circular angular factor, across planes. K = 2 is the print.</li>
  * </ul>
  */
 public final class LaminartOrientations {
@@ -40,7 +40,7 @@ public final class LaminartOrientations {
     public static final int PRINT_ORIENTATIONS = 2; // eq 10 p. 22: K = 2 in the present simulations
 
     /** The other orientation count built (RDR-101): twelve planes, 15 degrees apart. */
-    public static final int TWELVE_ORIENTATIONS = 12; // RDR-101: K = 12, engineering
+    public static final int TWELVE_ORIENTATIONS = 12; // engineering: RDR-101's K = 12
 
     /** K is the print's 2 or RDR-101's 12; anything else is refused (lamina-82r.1; the jho K = 4 and 6 are reproducible at 38a5b80). */
     static int checked(int k) {
@@ -53,10 +53,10 @@ public final class LaminartOrientations {
     private static final double SNAP = 1e-12; // engineering: a trig value this close to an integer is that integer, so K = 2 is exact
 
     /** Bhatt, Carpenter and Grossberg 2007 A.19's omega for the layer 4 kernels W+ and W- (A.18 to A.20). */
-    static final double OMEGA_V = .84; // borrowed: Bhatt 2007 A.18-A.20, layer 4
+    static final double OMEGA_V = .84; // engineering: borrowed from Bhatt 2007 A.18-A.20, layer 4
 
     /** The same omega for the layer 2/3 matrices T+ and T- and the orientation competition (A.28, A.19). */
-    static final double OMEGA_M = 2.5; // borrowed: Bhatt 2007 A.28 with A.19, layer 2/3
+    static final double OMEGA_M = 2.5; // engineering: borrowed from Bhatt 2007 A.28 with A.19, layer 2/3
 
     /**
      * Bhatt 2007 A.19's orientation profile at {@code k} planes, [source r][target t]: for r != t, with d the circular distance
@@ -70,7 +70,7 @@ public final class LaminartOrientations {
             for (int r = 0; r < k; r++) {
                 if (r == t) continue;
                 int d = Math.min(Math.abs(r - t), k - Math.abs(r - t));
-                double v = Math.exp(-Math.pow(k / 2.0 - d, 2) / (2 * omega * omega)); // A.19: L, peaked at the perpendicular
+                double v = Math.exp(-Math.pow(k / 2.0 - d, 2) / (2 * omega * omega)); // engineering: Bhatt 2007 A.19's L, peaked at the perpendicular
                 w[r][t] = v;
                 sum += v;
             }
@@ -118,10 +118,81 @@ public final class LaminartOrientations {
     public static LaminartKernels kernels(LaminartKernels two, int k) {
         if (checked(k) == PRINT_ORIENTATIONS) return two;
         int wr = two.wRadius(), hr = two.hRadius();
-        double[][][] wp = oriented(two.wPlus(), wr, k, true), wm = oriented(two.wMinus(), wr, k, true);
-        double[][][] h = oriented(two.h(), hr, k, false);
+        double[][][] wp = oriented(two.wPlus(), wr, k), wm = oriented(two.wMinus(), wr, k);
+        // H (RDR-101 Step 4): the centre column of the printed vertical plane's kernel (Fig 8) by distance, the radial factor h(d)
+        double[] radial = new double[hr + 1];
+        for (int d = 0; d <= hr; d++) radial[d] = two.h().at(0, 0, d, 0);
         return new LaminartKernels(wr, (r, t, dr, dc) -> wp[r][t][index(dr, dc, wr)], (r, t, dr, dc) -> wm[r][t][index(dr, dc, wr)],
-                                   hr, (r, t, dr, dc) -> h[r][t][index(dr, dc, hr)]);
+                                   radial.length, bipole(radial, k));
+    }
+
+    /** RGM eq 26's lambda: the exponent of the cosine. */
+    static final int BIPOLE_LAMBDA = 90; // engineering: borrowed from Mingolla, Ross and Grossberg 1999 eq 26 (RGM), lambda 90
+
+    /** RGM eq 26's mu: the curvature penalty exp(-mu (n / m^2)^2). */
+    static final double BIPOLE_MU = 11; // engineering: borrowed from RGM eq 26, mu 11
+
+    /** Weights below this fraction of the kernel's peak are dropped from the lattice kernel. */
+    static final double BIPOLE_DROP = 1e-3; // engineering: RDR-101 Step 4's drop rule
+
+    /** A displacement this close to the target's axis-normal line counts as m = 0. */
+    private static final double M_ZERO = 1e-9; // engineering: trig rounding of a lattice displacement
+
+    /**
+     * h(d), R&G's Fig 8 centre column by distance: {@code radial[e]} at integer distance e, linear between integers, 0 beyond
+     * the array (so the last segment falls to the next integer's 0).
+     */
+    static double radialAt(double[] radial, double d) {
+        int e = (int) Math.floor(d);
+        double a = e < radial.length ? radial[e] : 0, b = e + 1 < radial.length ? radial[e + 1] : 0;
+        double frac = d - e;
+        return a + frac * (b - a);
+    }
+
+    /**
+     * The bipole weight H of RDR-101 (Step 4) at the real displacement (dr rows, dc columns), source minus target, from source
+     * plane {@code source} to target plane {@code target} of {@code planes}: h(d) c, with h {@link #radialAt} and, with m and n
+     * the displacement along and across the target's edge axis (the plane's offset axis turned a quarter turn; n in the sense
+     * that turns m towards it, as the angles do), RGM eq 26's c = cos^90((theta_r - theta_k) - arctan(2n/m)) exp(-11 (n/m^2)^2).
+     * Readings (RDR-101 provenance table, A3): both flanks positive, the internal sgn(m) dropped (the kernel is symmetric under
+     * the half turn), m and n in lattice cells; the m = 0 column is the limit (n != 0: 0; n = 0: the cosine factor cos^90 of the
+     * orientation difference, which is 1 for the same plane; for another plane at the same cell the table's "factor 1" is
+     * read as the limit along n = 0).
+     */
+    public static double bipoleWeight(double[] radial, int planes, int source, int target, double dr, double dc) {
+        double phi = Math.PI * target / planes + Math.PI / 2; // engineering: the target's edge direction, a quarter turn from its offset axis
+        double m = dc * Math.cos(phi) + dr * Math.sin(phi), n = -dc * Math.sin(phi) + dr * Math.cos(phi);
+        double delta = Math.PI * (source - target) / planes, h = radialAt(radial, Math.hypot(dr, dc)); // engineering: planes are a half turn apart
+        if (h == 0) return 0;
+        double c;
+        if (Math.abs(m) < M_ZERO) {
+            c = Math.abs(n) < M_ZERO ? Math.pow(Math.cos(delta), BIPOLE_LAMBDA) : 0;
+        } else {
+            c = Math.pow(Math.cos(delta - Math.atan(2 * n / m)), BIPOLE_LAMBDA) * Math.exp(-BIPOLE_MU * Math.pow(n / (m * m), 2)); // engineering: RGM eq 26, lattice cells
+        }
+        return h * c;
+    }
+
+    /**
+     * H at {@code planes} planes on the lattice (RDR-101 Step 4): {@link #bipoleWeight} at integer displacements, within the
+     * radial profile's support, weights below {@link #BIPOLE_DROP} of the profile's peak dropped.
+     */
+    public static LaminartLattice.OrientedWeight bipole(double[] radial, int planes) {
+        int radius = radial.length, side = 2 * radius + 1; // engineering: h(d) is 0 from d = radial.length
+        double peak = 0;
+        for (double v : radial) peak = Math.max(peak, v);
+        double[][][] table = new double[planes][planes][side * side];
+        for (int t = 0; t < planes; t++) {
+            for (int r = 0; r < planes; r++) {
+                for (int dr = -radius; dr <= radius; dr++) {
+                    for (int dc = -radius; dc <= radius; dc++) {
+                        double w = bipoleWeight(radial, planes, r, t, dr, dc);
+                        table[r][t][side * (dr + radius) + dc + radius] = w < BIPOLE_DROP * peak ? 0 : w;
+                    }
+                }
+            }
+        }
+        return (r, t, dr, dc) -> Math.abs(dr) > radius || Math.abs(dc) > radius ? 0 : table[r][t][side * (dr + radius) + dc + radius];
     }
 
     private static int index(int dr, int dc, int radius) {
@@ -134,21 +205,17 @@ public final class LaminartOrientations {
     private static double lerp(double a, double b, double t) { return a + t * (b - a); }
 
     /**
-     * Tables [source][target][offset] of one kernel family. {@code mixed}: W+ or W- (the turned same kernel for the same plane,
-     * the turned cross kernel times {@link #crossProfile}'s weight for the others); otherwise H (the vertical plane's kernel,
-     * source = target only, the rest zero).
+     * Tables [source][target][offset] of W+ or W-: the turned same kernel for the same plane, the turned cross kernel times
+     * {@link #crossProfile}'s weight for the others.
      */
-    private static double[][][] oriented(LaminartLattice.OrientedWeight two, int radius, int k, boolean mixed) {
+    private static double[][][] oriented(LaminartLattice.OrientedWeight two, int radius, int k) {
         int n = 2 * radius + 1; // engineering: the kernel's side
         double[][][] out = new double[k][k][n * n + 1];
-        double[][] profile = mixed ? crossProfile(k, OMEGA_V) : null;
+        double[][] profile = crossProfile(k, OMEGA_V);
         for (int target = 0; target < k; target++) {
-            double[] same = turned(two, radius, 0, target, k), cross = mixed ? turned(two, radius, 1, target, k) : null;
+            double[] same = turned(two, radius, 0, target, k), cross = turned(two, radius, 1, target, k);
             for (int source = 0; source < k; source++) {
-                if (!mixed && source != target) continue;
-                for (int i = 0; i < n * n; i++) {
-                    out[source][target][i] = !mixed || source == target ? same[i] : profile[source][target] * cross[i];
-                }
+                for (int i = 0; i < n * n; i++) out[source][target][i] = source == target ? same[i] : profile[source][target] * cross[i];
             }
         }
         return out;

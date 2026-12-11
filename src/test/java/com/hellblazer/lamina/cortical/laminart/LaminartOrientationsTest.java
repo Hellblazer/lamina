@@ -41,11 +41,6 @@ class LaminartOrientationsTest {
                 }
             }
         }
-        for (int dr = -TWO.hRadius(); dr <= TWO.hRadius(); dr++) {
-            for (int dc = -TWO.hRadius(); dc <= TWO.hRadius(); dc++) {
-                assertEquals(TWO.h().at(0, 0, dr, dc), many.h().at(0, 0, dr, dc), 1e-12, "H vertical");
-            }
-        }
     }
 
     /** RDR-101 Step 3, eqs 17-19 (W+, W-) and eqs 20-21 (T+, T-): at every target plane the same-plane entry is the printed one, turned or interpolated. */
@@ -140,11 +135,6 @@ class LaminartOrientationsTest {
                 assertEquals(wp2, wp, tol * wp2, "W+ mass, K " + k + " target " + t);
                 assertEquals(wm2, wm, tol * wm2, "W- mass, K " + k + " target " + t);
             }
-            double h0 = mass(TWO.h(), 0, 0, TWO.hRadius());
-            for (int t = 0; t < k; t++) {
-                double ht = mass(many.h(), t, t, TWO.hRadius());
-                assertEquals(h0, ht, 1e-9 * h0, "H mass (a one-pixel line turned), K " + k + " plane " + t);
-            }
             var tp = LaminartOrientations.tMatrix(LaminartCircuit.T_PLUS, k);
             for (int t = 0; t < k; t++) {
                 double sum = 0;
@@ -163,19 +153,6 @@ class LaminartOrientationsTest {
         double sum = 0;
         for (int dr = -radius; dr <= radius; dr++) for (int dc = -radius; dc <= radius; dc++) sum += w.at(r, k, dr, dc);
         return sum;
-    }
-
-    /** A kernel turned by 60 degrees and back by the symmetric plane is its reflection: plane k and plane K-k mirror across the column axis. */
-    @Test
-    void planesAtMinusAnglesMirrorEachOther() {
-        var many = LaminartOrientations.kernels(TWO, 12);
-        // H of plane 2 (30 degrees from vertical) and plane 10 (minus 30): equal up to the digitized kernel's own asymmetry
-        double a = 0, d = 0;
-        for (int dr = -8; dr <= 8; dr++) for (int dc = -8; dc <= 8; dc++) {
-            a += many.h().at(2, 2, dr, dc);
-            d += Math.abs(many.h().at(2, 2, dr, dc) - many.h().at(10, 10, dr, -dc));
-        }
-        assertTrue(d < .1 * a, "the plane at +30 mirrors the plane at -30: |diff| " + d + " of " + a);
     }
 
     @Test
