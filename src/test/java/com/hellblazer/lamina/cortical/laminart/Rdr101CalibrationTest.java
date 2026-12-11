@@ -44,7 +44,7 @@ class Rdr101CalibrationTest {
     /** Short caps on small lattices: the structure of a run, not its numbers. */
     /** A 10 x 16 canvas for the isolated element: a bar 4 long and 2 thick at its centre. */
     static final LaminartC2bRedraw.Geo ISO_SMALL = new LaminartC2bRedraw.Geo("small 10x16", 10, 16, 0, 0, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, false);
-    static final Config SMALL = new Config(8, 16, 3, 0, 8, 10, 20, 4, 5, ISO_SMALL);
+    static final Config SMALL = new Config(8, 16, 3, 0, 8, 10, 20, 100, 4, 5, ISO_SMALL);
 
     // ---------------------------------------------------------------- the target check, part 1
 
@@ -383,7 +383,7 @@ class Rdr101CalibrationTest {
         assertEquals(12, blank.rows());
         assertEquals(36, blank.cols());
         assertTrue(Arrays.stream(blank.image()).allMatch(v -> v == 0));
-        assertEquals("line=12x52@5/8,blank=12x36,cap=2500.0,rounds=40,tMax=100.0,iso=doubled_40x96", c.text());
+        assertEquals("line=12x52@5/8,blank=12x36,cap=2500.0,lineCap=5000.0,lineStop=fixed1.0E-7/100,rounds=40,tMax=100.0,iso=doubled_40x96", c.text());
     }
 
     @Test
@@ -595,7 +595,7 @@ class Rdr101CalibrationTest {
         for (String spec : new String[] {K2, K12}) {
             var st = LaminartCapability.parse(spec);
             int planes = st.orientations(), h = planes / 2; // Snap.horizontal(): plane K/2 is the horizontal plane, plane 0 the vertical
-            var cfg = new Config(8, 16, 3, 0, 8, 10, planes == 2 ? 200 : 100, 4, 5, ISO_SMALL);
+            var cfg = new Config(8, 16, 3, 0, 8, 10, planes == 2 ? 200 : 100, planes == 2 ? 200 : 100, 4, 5, ISO_SMALL);
             double[] meta = new double[3];
             double[][] flat = Rdr101Calibration.isolatedResponse(st, cfg, 0, meta);
             double[][] tall = Rdr101Calibration.isolatedResponse(st, cfg, 90, null);
@@ -701,7 +701,7 @@ class Rdr101CalibrationTest {
         assertThrows(Refused.class, () -> Rdr101Calibration.run(K2.replace("lam=0.9897", "lam=0.9"), Mode.VERIFY, f, SMALL, 1), "another parameter");
         assertThrows(Refused.class, () -> Rdr101Calibration.run(K2, Mode.POINT, f, SMALL, 1), "another mode");
         assertThrows(Refused.class, () -> Rdr101Calibration.run(K2, Mode.REFERENCE, f, SMALL, 1), "another mode and seed");
-        assertThrows(Refused.class, () -> Rdr101Calibration.run(K2, Mode.VERIFY, f, new Config(8, 16, 3, 0, 8, 10, 21, 4, 5, ISO_SMALL), 1), "another cap");
+        assertThrows(Refused.class, () -> Rdr101Calibration.run(K2, Mode.VERIFY, f, new Config(8, 16, 3, 0, 8, 10, 21, 40, 4, 5, ISO_SMALL), 1), "another cap");
         var seed = dir.resolve("seed.txt");
         Files.writeString(seed, kept.replace("seed=101002", "seed=101001"), StandardCharsets.UTF_8);
         assertThrows(Refused.class, () -> Rdr101Calibration.run(K2, Mode.VERIFY, seed, SMALL, 1), "a header that names another seed");
@@ -812,7 +812,7 @@ class Rdr101CalibrationTest {
     @Test
     void aSceneThatDoesNotSettleByTheCapIsRecordedUndecidedAndAMiss(@TempDir Path dir) throws IOException {
         var f = dir.resolve("cap.txt");
-        var cfg = new Config(8, 16, 3, 0, 8, 10, 1, 4, 5, ISO_SMALL); // t = 1: ten steps cannot settle the line
+        var cfg = new Config(8, 16, 3, 0, 8, 10, 1, 1, 4, 5, ISO_SMALL); // t = 1: ten steps cannot settle the line
         Rdr101Calibration.run(K2, Mode.VERIFY, f, cfg, 1);
         var ls = lines(f);
         assertTrue(ls.stream().anyMatch(l -> l.startsWith("REST line settled=false")), "the line did not settle");
@@ -837,7 +837,7 @@ class Rdr101CalibrationTest {
         assertEquals(14, r.starts().size());
         for (var s : p.starts()) assertEquals(s.scene().equals("blank"), Double.isNaN(s.maxDev()), s.start() + " " + s.scene());
         String report = Rdr101Calibration.report(p, r);
-        assertTrue(report.contains("PART1 ") && report.contains("TARGET ") && report.contains("SANITY blank") && report.contains("AMPLITUDE"), report);
+        assertTrue(report.contains("PART1 ") && report.contains("TARGET ") && report.contains("SANITY blank") && report.contains("NONLINEARITY"), report);
         assertTrue(report.contains("PART2 "), report);
         var half = dir.resolve("half.txt");
         Files.writeString(half, String.join("\n", lines(point).subList(0, 5)) + "\n", StandardCharsets.UTF_8);
@@ -853,25 +853,69 @@ class Rdr101CalibrationTest {
         return new Rdr101Calibration.Recorded(header, eig, allMet(FIVE));
     }
 
-    /** A target met while the blank sanity check or the amplitude check says NO is not printed as plainly met. */
+    /** A target met while the blank sanity check says NO is not printed as plainly met. The 3e-3 line value is a reading: it gates nothing, whatever its size. */
     @Test
-    void theTargetLineSaysMetOnlyWhenTheSanityAndAmplitudeChecksAgreeToo() {
+    void theTargetLineSaysMetOnlyWhenTheSanityCheckAgreesAndTheThreeEMinusThreeReadingGatesNothing() {
         var ref = recorded("ref", GOOD2, est(-0.04, true), est(-0.04, true));
         var clean = Rdr101Calibration.report(recorded("k12", GOOD12, est(-0.04, true), est(-0.1, true)), ref);
-        assertTrue(clean.contains("SANITY blank mu12 = mu2 to 10%: yes") && clean.contains("AMPLITUDE 3e-3 against 1e-3 to 10% (this file): yes"), clean);
+        assertTrue(clean.contains("SANITY blank mu12 = mu2 to 10%: yes") && clean.contains("NONLINEARITY Re mu at 3e-3 against 1e-3 (this file)"), clean);
         assertTrue(clean.endsWith("TARGET met\n"), clean);
         var sanity = Rdr101Calibration.report(recorded("k12", GOOD12, est(-0.1, true), est(-0.1, true)), ref);
         assertTrue(sanity.contains("SANITY blank mu12 = mu2 to 10%: NO"), sanity);
         assertTrue(sanity.endsWith("TARGET met (sanity NO)\n"), sanity);
-        var amp = Rdr101Calibration.report(recorded("k12", GOOD12, est(-0.04, true), est(-0.5, true)), ref);
-        assertTrue(amp.contains("(this file): NO"), amp);
-        assertTrue(amp.endsWith("TARGET met (amplitude NO)\n"), amp);
-        var both = Rdr101Calibration.report(recorded("k12", GOOD12, est(-0.1, true), est(-0.5, true)), ref);
-        assertTrue(both.endsWith("TARGET met (sanity NO, amplitude NO)\n"), both);
-        var refAmp = Rdr101Calibration.report(recorded("k12", GOOD12, est(-0.04, true), est(-0.1, true)), recorded("ref", GOOD2, est(-0.04, true), est(-0.5, true)));
-        assertTrue(refAmp.endsWith("TARGET met (amplitude NO)\n"), "the reference's amplitude check counts too: " + refAmp);
+        var far = Rdr101Calibration.report(recorded("k12", GOOD12, est(-0.04, true), est(-0.5, true)), ref);
+        assertTrue(far.contains("NONLINEARITY") && far.contains("not gated"), far);
+        assertTrue(far.endsWith("TARGET met\n"), "a 3e-3 value far from the 1e-3 one does not change the verdict: " + far);
+        var refFar = Rdr101Calibration.report(recorded("k12", GOOD12, est(-0.04, true), est(-0.1, true)), recorded("ref", GOOD2, est(-0.04, true), est(-0.5, true)));
+        assertTrue(refFar.endsWith("TARGET met\n"), "nor does the reference's: " + refFar);
+        var undecided = Rdr101Calibration.report(recorded("k12", GOOD12, est(-0.04, true), est(-0.5, false)), ref);
+        assertTrue(undecided.contains("not both decided") && undecided.endsWith("TARGET met\n"), undecided);
         var missed = Rdr101Calibration.report(recorded("k12", est(-0.01, true), est(-0.1, true), est(-0.5, true)), ref);
         assertTrue(missed.endsWith("TARGET MISSED\n"), missed);
+    }
+
+    /**
+     * The line scene stops at the FP32 fixed point, not at the kit's rate of 1e-5 (lamina-82r.21). K = 2, full size: a rate-only stop leaves
+     * speckle start s1 at 1.89e-3 from the rest state, past the 1e-3 bar (the first reference, 2036.6); the fixed point puts it far inside.
+     */
+    @Test
+    void theLineSceneStopsAtTheFixedPointAndAStartTheRateRuleMissedMeetsTheBar() throws Exception {
+        var cfg = Config.DEFAULT;
+        var st = LaminartCapability.parse(K2);
+        var scene = Rdr101Calibration.lineScene(cfg);
+        var rest = Rdr101Calibration.settle(new Kit(st, scene, 0, 0, 0), "line", cfg);
+        assertTrue(rest.converged() && !rest.diverged(), "rest reaches the fixed point");
+        var rateStop = LaminartCapabilityKit.drive(new Kit(st, scene, 0, 0, 0), cfg.capT(), LaminartCapabilityKit.RATE_TOL, null);
+        assertTrue(rest.t() > rateStop.t() + 100, "the fixed point is later than the rate stop: " + rest.t() + " against " + rateStop.t());
+        var more = Rdr101Calibration.driveToFixedPoint(rest.kit(), 20); // 200 steps on from the fixed point change nothing past FIXED_TOL
+        assertTrue(more.converged(), "a state at its fixed point stays there");
+        var line = Rdr101Calibration.compute(K2, Mode.REFERENCE, cfg, "START s1 line");
+        assertTrue(line.contains("settled=true"), line);
+        double t = Double.parseDouble(line.replaceAll(".* t=([^ ]*) .*", "$1"));
+        double dev = Double.parseDouble(line.replaceAll(".*maxDev=([^ ]*).*", "$1"));
+        assertTrue(t > 2036.6 + 50, "s1 stops later than the rate rule stopped it: " + line);
+        assertTrue(dev < Rdr101Calibration.LINE_TOL, "s1 meets the 1e-3 bar at the fixed point: " + line);
+    }
+
+    @Test
+    void aLineStartThatHitsTheCapBeforeTheFixedPointIsNotSettledAndIsAMiss() {
+        var tiny = new Config(SMALL.lineRows(), SMALL.lineCols(), SMALL.lineRow(), SMALL.lineMargin(), SMALL.blankRows(), SMALL.blankCols(), SMALL.capT(), 5, SMALL.rounds(), SMALL.tMax(), SMALL.iso());
+        var st = LaminartCapability.parse(K2);
+        var run = Rdr101Calibration.settle(new Kit(st, Rdr101Calibration.lineScene(tiny), 0, 0, 0), "line", tiny);
+        assertFalse(run.converged(), "not at the fixed point by t = 5");
+        assertEquals(KitSchedule.time(KitSchedule.steps(5, 2), 2), run.t(), 1e-9, "ran to the cap");
+        var r = new Rdr101Calibration.StartResult("s0", "line", false, false, run.t(), .1, .1, 0);
+        assertFalse(Rdr101Calibration.meets(r), "a start that did not settle is a miss whatever its maxDev");
+        assertTrue(Rdr101Calibration.header(K2, Mode.REFERENCE, tiny).contains("lineCap=5.0,lineStop=fixed1.0E-7/100"), Rdr101Calibration.header(K2, Mode.REFERENCE, tiny));
+    }
+
+    @Test
+    void theBlankSceneKeepsTheRateRule() {
+        var cfg = SMALL;
+        var st = LaminartCapability.parse(K2);
+        var blank = Rdr101Calibration.settle(new Kit(st, Rdr101Calibration.blankScene(cfg), 0, 0, 0), "blank", cfg);
+        var direct = LaminartCapabilityKit.drive(new Kit(st, Rdr101Calibration.blankScene(cfg), 0, 0, 0), cfg.capT(), LaminartCapabilityKit.RATE_TOL, null);
+        assertEquals(direct.t(), blank.t(), 0, "the blank scene stops where the kit's rate rule stops it");
     }
 
     @Test
@@ -882,7 +926,7 @@ class Rdr101CalibrationTest {
         // the same measurement made directly: settle, stepper, power iteration at seed 101002
         var st = LaminartCapability.parse(K2);
         var raster = Rdr101Calibration.lineScene(SMALL);
-        var run = LaminartCapabilityKit.drive(new Kit(st, raster, 0, 0, 0), SMALL.capT(), LaminartCapabilityKit.RATE_TOL, null);
+        var run = Rdr101Calibration.settle(new Kit(st, raster, 0, 0, 0), "line", SMALL); // the line scene's settle, as the run takes it
         var direct = Rdr101Spectrum.leading(Rdr101Calibration.stepper(st, raster, run.kit(), false), SMALL.tMax(), SMALL.rounds(), Rdr101Calibration.SEED_VERIFY,
                                            Rdr101Spectrum.Config.DEFAULT.withAmplitude(Rdr101Calibration.AMP_LINE));
         assertEquals(direct.reMu(), e.reMu(), Math.abs(direct.reMu()) * 1e-8 + 1e-12, "to the nine digits the file holds");

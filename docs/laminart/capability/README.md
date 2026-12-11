@@ -918,46 +918,49 @@ two doc corrections in References; post-mortem.
 
 ### Phase 2 step 1: the K = 2 reference (lamina-82r.21, 2026-12-11)
 
-Setting `core5-cg4:wp=0.5254,cg=4,lam=0.9897,tp1=0.7801,gam=0.2582,K=2`, `rdr101-calibrate.sh reference - 8`, `lab-remote -c lab-m` (chas), the Euler guard on, -Xmx12g, 325 s.
-Files: `out/rdr101-k2-reference-first.txt` (the first run, the line eigenvalue at 1e-4 and its check at 1e-3), `out/rdr101-k2-reference.txt` (the run under the amended amplitudes below), `out/rdr101-k2-line-longrun.txt` (the diagnostic below).
+Setting `core5-cg4:wp=0.5254,cg=4,lam=0.9897,tp1=0.7801,gam=0.2582,K=2`, `rdr101-calibrate.sh reference - 8`, `lab-remote -c lab-m` (chas), the Euler guard on, -Xmx12g.
+The record is the third run; the first two stand as the reason for each amendment. Files under `out/`: `rdr101-k2-reference-first.txt` (rate stop at 1e-5; line eigenvalue at 1e-4, check at 1e-3),
+`rdr101-k2-reference-second.txt` (rate stop; line at 1e-3, check at 3e-3), `rdr101-k2-line-longrun.txt` (the diagnostic below), `rdr101-k2-reference.txt` (the reference, 382 s).
 
-Amendment, owner-approved 2026-12-11 after the first run (RDR Calibration, A4, Phase 2, Revision History): the line-scene eigenvalue is taken at amplitude 1e-3 and checked at 3e-3 to 10%; the 1e-4 estimate stays recorded. The declaration copied above still reads 1e-4 and 1e-3, as declared at f994db9.
+Amendments, each owner-approved 2026-12-11 (RDR Calibration Definitions and target part 2, A4, Phase 2, Revision History); the declaration copied above still reads as declared at f994db9:
+1. After the first run: the line eigenvalue is taken at amplitude 1e-3 (the 1e-4 estimate was marginal, 0.0).
+2. After the long-run diagnostic and the 1e-3 / 3e-3 disagreement: the line scene is settled to the FP32 fixed point, no state value of either area changing by more than 1e-7 over 100 consecutive steps (windows end to end), cap t = 5000, at K = 2 and K = 12; the start family's 1e-3 bar is compared at that point, rest included; a start that reaches the cap is not settled. The blank scene keeps the rate rule. The line eigenvalue of K = 12 is compared with K = 2's at 1e-3; the 3e-3 value is recorded for both as a nonlinearity reading and gates nothing; 1e-4 stays recorded as marginal.
 
-Re mu (seed 101001, 40 rounds, round length 100 once settled; every estimate decided):
+Why the stop rule changed. The first two runs stopped the line scene at a largest rate of 1e-5, and three speckle starts ended 1.46e-3 (s0), 1.89e-3 (s1) and 1.55e-3 (s2) from the rest state, past the 1e-3 bar. The diagnostic (`rdr101-k2-longrun.sh`, `Rdr101K2LineLongRun`) continued s0 to s3 and the rest past that stop to t = 5000, with no test, the guard on. maxDev against the rest state at its own rate stop, and against the rest also driven to 5000:
 
-| scene, circuit | amplitude | Re mu | |
-|---|---|---|---|
-| line, whole | 1e-4 | 0.0 | marginal: the round rates fall to -3e-6 by round 11 and are flat 0 from round 13; a slow mode under the FP32 rounding step (A4) |
-| line, whole | 1e-3 | **-0.0019135** | the target's reference |
-| line, whole | 3e-3 | -0.0024251 | the amplitude check |
-| blank, whole | 1e-4 | -0.0125078 | sanity; every round -0.0125078 |
-| line, V2 alone | 1e-4 | -0.0050765 | diagnostic |
-
-The amplitude check does not hold: -0.0024251 against -0.0019135 is 26.7% of the reference, not 10%. The line rate grows more negative with the amplitude (0 at 1e-4, -0.0019 at 1e-3, -0.0024 at 3e-3); the 1e-3 estimate's own rounds drift between -0.0019 and -0.0020. The reference is therefore not a stable number at any amplitude run so far. Not resolved here; the owner decides how the line eigenvalue is to be taken.
-
-Start family (K = 2, both scenes, seven starts; `maxDev` is the largest |z - z_rest| over both areas on the line scene, the bar 1e-3, the blank bar every z at or below Gamma 0.2582). Blank scene: every start settles by t 515 to 685, largest z 0.0007 (V1) and 0.0008 (V2). Line scene (rest settled at t 1749.9, max z 0.43587):
-
-| start | t at stop | maxDev | meets 1e-3 |
-|---|---|---|---|
-| u0.4 | 1778.5 | 1.1e-5 | yes |
-| u0.67 | 1818.5 | 1.3e-5 | yes |
-| u0.9 | 1830.3 | 1.3e-5 | yes |
-| s0 | 1556.3 | 1.46e-3 | no |
-| s1 | 2036.6 | 1.89e-3 | no |
-| s2 | 1955.3 | 1.55e-3 | no |
-| s3 | 1727.9 | 1.9e-4 | yes |
-
-Read as the harness reads it, K = 2 misses s0 and s1 on the line scene (a declared drop from the K = 12 target on that scene) and s2 (a drop from the verification). The diagnostic below says why, and the drop has not been applied by anyone.
-
-Diagnostic (owner-approved; `rdr101-k2-longrun.sh`, `Rdr101K2LineLongRun`): s0 to s3 and the rest state continued past their convergence stop (largest |dz|/dt at most 1e-5) with no test, to t = 5000, the guard on. maxDev against the rest state at its own stop (what the reference records), and against the rest state driven to the same t:
-
-| start | at its stop | t 2500 | t 5000 | at t 5000 against rest driven to 5000 |
+| start | at its rate stop | t 2500 | t 5000 | t 5000, against rest driven to 5000 |
 |---|---|---|---|---|
 | s0 | 1.46e-3 | 9.65e-4 | 9.65e-4 | 3.9e-4 |
 | s1 | 1.89e-3 | 6.46e-4 | 6.31e-4 | 3.3e-5 |
 | s2 | 1.55e-3 | 5.52e-4 | 6.31e-4 | 2.9e-5 |
 | s3 | 1.9e-4 | 6.33e-4 | 6.33e-4 | 4.5e-6 |
 
-Every start is below 1e-3 by 5000 and none rises again; each state is exactly constant from some checkpoint between t 2000 (s0) and 3500 (s1) on (the same nine digits at every later checkpoint), so each reached an FP32 fixed point. The rest state moves too: s1, s2 and s3 end 3e-5 or less from the rest driven to 5000 and 6.3e-4 from the rest at its stop at 1749.9, so the rest moved about 6.3e-4 after its stop (inferred; the rest's own drift is not printed), and the 1e-3 bar was being applied between two states that had not finished moving. The reading is early convergence stops, not a second attractor: the line scene's slowest mode has rate about -0.002 (above), so a state whose largest |dz|/dt is 1e-5 can still be 1e-5 / 0.002 = 5e-3 from its fixed point, five times the bar. s0 is the one start that ends 3.9e-4 from the rest's final state, not 3e-5 or less, which is below the bar and recorded.
+Each state is flat to nine digits from a checkpoint between t 2000 and 3500 on. The line scene's slowest mode is about -0.002, so a state with largest rate 1e-5 can be 5e-3 from its fixed point; the rest state itself moved about 6e-4 after its rate stop. The misses were early convergence stops.
 
-What follows is for the owner, and nothing here changes it: as built, the harness's convergence test (rate 1e-5) and its line comparison (rest at its own stop) read three K = 2 starts as misses that the diagnostic says are not. Either the K = 2 and K = 12 settles on the line scene take a tighter stop or a longer cap before they are compared, or the three drops stand. The same stop is used at K = 12.
+Re mu at the fixed point (seed 101001, 40 rounds, every estimate decided; histories and round lengths are in the file):
+
+| scene, circuit | amplitude | Re mu | |
+|---|---|---|---|
+| line, whole | 1e-3 | **-0.0019436** | the target's reference |
+| line, whole | 3e-3 | -0.0024251 | nonlinearity reading: -24.8% of |Re mu(1e-3)| (more negative), not gated |
+| line, whole | 1e-4 | +3.0e-6 | marginal (|Re mu| at or below 1e-5): a slow mode under the FP32 rounding step (A4) |
+| line, V2 alone | 1e-4 | -0.0019522 | diagnostic |
+| blank, whole | 1e-4 | -0.0125078 | sanity; every round -0.0125078 |
+
+The line eigenvalue's base state is the fixed point (settled at t 2430.0). Against the rate-stop run its 1e-3 value moved from -0.0019135 to -0.0019436, and the V2-only value from -0.0050765 to -0.0019522. The 3e-3 value, -0.0024251, did not move to five digits, so the gap between the 3e-3 and 1e-3 values is 26.7% of the 1e-3 one at the rate-stop base state and 24.8% at the fixed point: it follows the perturbation size, not the base state.
+
+Start family (K = 2, seven starts, both scenes). Blank scene: every start settles by t 515 to 685, largest z 0.0007 (V1) and 0.0008 (V2), every one at or below Gamma 0.2582. Line scene, maxDev against the rest state at its fixed point, bar 1e-3:
+
+| start | t at the fixed point | maxDev | meets |
+|---|---|---|---|
+| u0.4 | 2460 | 4.9e-7 | yes |
+| u0.67 | 2500 | 3.9e-7 | yes |
+| u0.9 | 2510 | 6.1e-7 | yes |
+| s0 | 2070 | 3.9e-4 | yes |
+| s1 | 3100 | 3.3e-5 | yes |
+| s2 | 2980 | 2.9e-5 | yes |
+| s3 | 2340 | 4.5e-6 | yes |
+
+All 14 settles reached their stop (none at the cap), none diverged, and K = 2 meets every start on both scenes: no start is dropped from the K = 12 target or the verification, and part 2 stands in full. s0 ends 3.9e-4 from the rest, as it did in the diagnostic and in no other start; it is under the bar. The line-scene settles took t 2070 to 3100 against 1556 to 2037 at the rate stop; the run took 382 s against 325 s.
+
+The first run's other readings stand: blank sanity -0.0125078 at 1e-4. `Rdr101CalibrationTest` now fails on a rate-only stop of the line scene (start s1 would end at 1.89e-3) and on a gated 3e-3 value.

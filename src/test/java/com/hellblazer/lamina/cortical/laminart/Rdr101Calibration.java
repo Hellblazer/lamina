@@ -46,7 +46,7 @@ import static com.hellblazer.lamina.cortical.laminart.KitSequentialRun.parse;
  * per-step |dz|/dt at most 1e-5, cap t 2500, dt 0.1.
  *
  * <p>Eigenvalues. {@link Rdr101Spectrum#leading} over a {@link KitStepper} on the settled state: seed 101001 for a point and the
- * reference, 101002 for a verification; amplitude 1e-3 for the line (3e-3 for its amplitude check, and the 1e-4 estimate recorded beside it in the reference), 1e-4 for the others; the whole circuit, or V2 alone with V1
+ * reference, 101002 for a verification; amplitude 1e-3 for the line (3e-3 recorded beside it as a nonlinearity reading, not gated, and the 1e-4 estimate recorded in the reference), 1e-4 for the others; the whole circuit, or V2 alone with V1
  * clamped ({@link KitStepper#v2Only}). A scene that did not settle by the cap is recorded undecided.
  *
  * <p>Start family. Five starts, each settled on the blank scene and on the line scene: m, z and s of V1 and V2 all at 0.4, 0.67 and
@@ -72,15 +72,20 @@ final class Rdr101Calibration {
     static final double GAMMA = 0.2582;
     /** The line scene's settled z must be within this of the state settled from rest. */
     static final double LINE_TOL = 1e-3;
-    /** AMP_LOW: the blank sanity check and the 30-degree and V2-only diagnostics, and the line's recorded 1e-4 estimate. AMP_LINE: the line eigenvalue (the target). AMP_CHECK: its amplitude check (A4). */
+    /** AMP_LOW: the blank sanity check and the 30-degree and V2-only diagnostics, and the line's recorded 1e-4 estimate. AMP_LINE: the line eigenvalue (the target). AMP_CHECK: recorded beside it as a nonlinearity reading, not gated (A4). */
     static final double AMP_LOW = 1e-4, AMP_LINE = 1e-3, AMP_CHECK = 3e-3;
-    /** The sanity and amplitude checks agree to this share of the reference. */
+    /** The blank sanity check agrees to this share of the reference. */
     static final double AGREE = 0.1;
     static final double STRENGTH = .2;
     /** The uniform starts' level of m, z and s. */
     static final double[] LEVELS = {.4, .67, .9};
     static final double AM_MIN = 2.5, AM_MAX = 10, AM_STEP = .25;
     static final long START_SEED = 1;
+    /** The line scene is settled to the FP32 fixed point: no state value changes by more than FIXED_TOL over FIXED_WINDOW consecutive steps (lamina-82r.21, owner-approved 2026-12-11). */
+    static final double FIXED_TOL = 1e-7;
+    static final int FIXED_WINDOW = 100;
+    /** The line scene's cap, t = 5000 (the cap of the other scenes is {@link Config#capT}). */
+    static final double LINE_CAP_T = 5000;
 
     enum Mode {
         POINT(SEED_POINT), VERIFY(SEED_VERIFY), REFERENCE(SEED_POINT);
@@ -98,14 +103,14 @@ final class Rdr101Calibration {
     }
 
     /** The sizes and caps of a run; {@link #DEFAULT} is the RDR's, a test passes small ones. */
-    record Config(int lineRows, int lineCols, int lineRow, int lineMargin, int blankRows, int blankCols, double capT, int rounds, double tMax,
+    record Config(int lineRows, int lineCols, int lineRow, int lineMargin, int blankRows, int blankCols, double capT, double lineCapT, int rounds, double tMax,
                   Geo iso) {
         static final Config DEFAULT = new Config(LaminartCapability.LINE_ROWS, LaminartCapability.LINE_COLS, LaminartCapability.LINE_ROW, 8,
-                                                 LaminartCapability.C1_ROWS, LaminartCapability.C1_COLS, 2500, 40, 100, LaminartC2bRedraw.DOUBLED);
+                                                 LaminartCapability.C1_ROWS, LaminartCapability.C1_COLS, 2500, LINE_CAP_T, 40, 100, LaminartC2bRedraw.DOUBLED);
 
         String text() {
-            return String.format(Locale.ROOT, "line=%dx%d@%d/%d,blank=%dx%d,cap=%s,rounds=%d,tMax=%s,iso=%s", lineRows, lineCols, lineRow, lineMargin,
-                                 blankRows, blankCols, capT, rounds, tMax, iso.name().replace(' ', '_'));
+            return String.format(Locale.ROOT, "line=%dx%d@%d/%d,blank=%dx%d,cap=%s,lineCap=%s,lineStop=fixed%s/%d,rounds=%d,tMax=%s,iso=%s", lineRows, lineCols, lineRow, lineMargin,
+                                 blankRows, blankCols, capT, lineCapT, FIXED_TOL, FIXED_WINDOW, rounds, tMax, iso.name().replace(' ', '_'));
         }
     }
 
@@ -220,7 +225,7 @@ final class Rdr101Calibration {
      * Target part 1 and part 2 (Calibration, "Target"). {@code k12} holds the K = 12 results of the family under test, both scenes of
      * each start; {@code k2} the K = 2 reference's, which must hold every start of {@code k12} on both scenes (a start it lacks is
      * an error, not a pass). A start K = 2 misses on a scene is dropped from the target on that scene alone; when that is every start on both scenes, part 2 is
-     * dropped. The blank sanity check and the amplitude check are separate ({@link #agree}).
+     * dropped. The blank sanity check is separate ({@link #agree}); the 3e-3 line value is a reading and enters no verdict.
      */
     static Outcome check(Estimate mu12, Estimate mu2, List<StartResult> k12, List<StartResult> k2) {
         boolean part1 = Rdr101Spectrum.meetsPart1(mu12, mu2);
@@ -257,7 +262,7 @@ final class Rdr101Calibration {
     }
 
     /**
-     * Two estimates agree to 10% of the reference {@code b} (the blank sanity check mu12 = mu2, the amplitude check 1e-3 against 1e-4).
+     * Two estimates agree to 10% of the reference {@code b} (the blank sanity check mu12 = mu2).
      * Both must be decided; two marginal estimates are both 0 and agree, and a difference under {@link Rdr101Spectrum#MARGINAL} agrees too, since below that an estimate is rounding.
      */
     static boolean agree(Estimate a, Estimate b) {
@@ -370,8 +375,56 @@ final class Rdr101Calibration {
 
         /** The scene settled from rest. */
         KitRun settled(String scene) {
-            return memo("settled " + scene, () -> LaminartCapabilityKit.drive(new Kit(st, raster(scene), 0, 0, 0), cfg.capT(), LaminartCapabilityKit.RATE_TOL, null));
+            return memo("settled " + scene, () -> settle(new Kit(st, raster(scene), 0, 0, 0), scene, cfg));
         }
+    }
+
+    /** The settle of a scene: the line scene to the FP32 fixed point ({@link #driveToFixedPoint}), every other scene by the kit's rate rule. */
+    static KitRun settle(Kit kit, String scene, Config cfg) {
+        return scene.equals("line") ? driveToFixedPoint(kit, cfg.lineCapT()) : LaminartCapabilityKit.drive(kit, cfg.capT(), LaminartCapabilityKit.RATE_TOL, null);
+    }
+
+    /**
+     * Steps as {@link LaminartCapabilityKit#drive} does (same schedule, same divergence test, the cap in time units mapped to steps by
+     * {@link KitSchedule#steps}) until the state is at its FP32 fixed point: over {@link #FIXED_WINDOW} consecutive steps no value of the
+     * whole state of either area changes by more than {@link #FIXED_TOL}, or the cap. {@code converged} is true only for the fixed
+     * point; a run that reaches the cap is not settled. The window is tested at its end against its start, windows end to end.
+     */
+    static KitRun driveToFixedPoint(Kit k, double capT) {
+        int planes = k.lat.orientations();
+        long cap = KitSchedule.steps(capT, planes);
+        int len = k.nk;
+        float[] a1 = k.s1().clone(), a2 = k.s2().clone();
+        long steps = 0;
+        boolean conv = false, div = false;
+        while (steps < cap) {
+            k.circ.step((float) KitSchedule.dt(steps, planes));
+            steps++;
+            if (steps % FIXED_WINDOW != 0) continue;
+            double change = 0, mx = 0;
+            for (int i = 0; i < a1.length; i++) {
+                double v = k.s1()[i];
+                if (!Double.isFinite(v)) div = true;
+                change = Math.max(change, Math.abs(v - a1[i]));
+                a1[i] = k.s1()[i];
+            }
+            for (int i = 0; i < a2.length; i++) {
+                double v = k.s2()[i];
+                if (!Double.isFinite(v)) div = true;
+                change = Math.max(change, Math.abs(v - a2[i]));
+                a2[i] = k.s2()[i];
+            }
+            for (int i = 0; i < len; i++) mx = Math.max(mx, Math.max(Math.abs(k.s1()[k.z1 + i]), Math.abs(k.s2()[k.z2 + i])));
+            if (div || mx > 1e3) {
+                div = true;
+                break;
+            }
+            if (change <= FIXED_TOL) {
+                conv = true;
+                break;
+            }
+        }
+        return new KitRun(k, KitSchedule.time(steps, planes), conv, div);
     }
 
     private static String list(double[] v) {
@@ -451,7 +504,7 @@ final class Rdr101Calibration {
     }
 
     private static String startResult(Ctx c, Start s, String scene) {
-        var run = LaminartCapabilityKit.drive(startKit(c.st, c.raster(scene), s), c.cfg.capT(), LaminartCapabilityKit.RATE_TOL, null);
+        var run = settle(startKit(c.st, c.raster(scene), s), scene, c.cfg);
         Snap z = run.kit().snap();
         double dev = Double.NaN;
         boolean settled = run.converged();
@@ -647,13 +700,12 @@ final class Rdr101Calibration {
             sb.append(String.format(Locale.ROOT, "SANITY blank mu12 = mu2 to 10%%: %s%n", ok ? "yes" : "NO"));
             if (!ok) caveats.add("sanity NO");
         }
-        for (var r : List.of(k12, k2)) {
+        for (var r : List.of(k12, k2)) { // a reading of nonlinearity, in no verdict
             var lo = r.eig().get("line");
             var hi = r.eig().get("line3e-3");
             if (lo != null && hi != null) {
-                boolean ok = agree(hi, lo);
-                sb.append(String.format(Locale.ROOT, "AMPLITUDE 3e-3 against 1e-3 to 10%% (%s): %s%n", r == k12 ? "this file" : "reference", ok ? "yes" : "NO"));
-                if (!ok && !caveats.contains("amplitude NO")) caveats.add("amplitude NO");
+                String share = lo.decided() && hi.decided() && Math.abs(lo.reMu()) > 0 ? String.format(Locale.ROOT, "%+.1f%% of |Re mu(1e-3)|", 100 * (hi.reMu() - lo.reMu()) / Math.abs(lo.reMu())) : "not both decided";
+                sb.append(String.format(Locale.ROOT, "NONLINEARITY Re mu at 3e-3 against 1e-3 (%s): %s (recorded, not gated)%n", r == k12 ? "this file" : "reference", share));
             }
         }
         sb.append(String.format(Locale.ROOT, "TARGET %s%n", !o.meets() ? "MISSED" : caveats.isEmpty() ? "met" : "met (" + String.join(", ", caveats) + ")"));
