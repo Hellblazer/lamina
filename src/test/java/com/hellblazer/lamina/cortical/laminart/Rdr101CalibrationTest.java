@@ -764,6 +764,46 @@ class Rdr101CalibrationTest {
         assertTrue(starts.stream().anyMatch(l -> l.startsWith("START u0.9 ")), "the start that needed 0.0125 is in the family");
     }
 
+    /**
+     * A real run needs -Dlamina.cortical.rateCheck=true: {@code requireRateCheck} refuses without it, and a JVM started without the
+     * property exits non-zero before any result is written, from the calibration entry (docs/laminart/capability/rdr101-calibrate.sh)
+     * and from the capability entry's sequential rule (rdr101.sh). With the property the calibration entry runs (the in-process test above).
+     */
+    @Test
+    void aRealRunWithoutTheEulerGuardIsRefused(@TempDir Path dir) throws Exception {
+        assertDoesNotThrow(() -> Rdr101Calibration.requireRateCheck(true));
+        assertThrows(Refused.class, () -> Rdr101Calibration.requireRateCheck(false));
+        var calib = dir.resolve("refused-calibration.txt");
+        var refusedCalibration = launch(Rdr101Calibration.class.getName(), "run", K12, "point", calib.toString(), "1");
+        assertTrue(refusedCalibration.exit() > 0, refusedCalibration.out());
+        assertTrue(refusedCalibration.out().contains("lamina.cortical.rateCheck"), refusedCalibration.out());
+        assertFalse(Files.exists(calib), "no file written");
+        var cap = dir.resolve("refused-capability.txt");
+        var refusedCapability = launch(LaminartCapabilityKit.class.getName(), K12, "c1", "1", "1", cap.toString(), "sequential", "");
+        assertTrue(refusedCapability.exit() > 0, refusedCapability.out());
+        assertTrue(refusedCapability.out().contains("lamina.cortical.rateCheck"), refusedCapability.out());
+        assertFalse(Files.exists(cap), "no file written");
+    }
+
+    record Launched(int exit, String out) {}
+
+    /** A fresh JVM on this test run's class path, the system properties of the launch left at the defaults (the guard off). */
+    static Launched launch(String main, String... args) throws Exception {
+        var cmd = new ArrayList<String>(List.of(Path.of(System.getProperty("java.home"), "bin", "java").toString(), "-cp", System.getProperty("java.class.path"), main));
+        cmd.addAll(Arrays.asList(args));
+        var p = new ProcessBuilder(cmd).redirectErrorStream(true).start();
+        var out = new java.io.ByteArrayOutputStream();
+        var reader = new Thread(() -> { try { p.getInputStream().transferTo(out); } catch (IOException e) { /* the process ended */ } });
+        reader.start();
+        if (!p.waitFor(60, java.util.concurrent.TimeUnit.SECONDS)) { // a refusal is immediate; a run that started is a failure, not a wait
+            p.destroyForcibly().waitFor();
+            reader.join();
+            return new Launched(-1, "did not exit in 60 s (it started a run): " + out.toString(StandardCharsets.UTF_8));
+        }
+        reader.join();
+        return new Launched(p.exitValue(), out.toString(StandardCharsets.UTF_8));
+    }
+
     static String header(List<String> ls) { return ls.get(0); }
 
     @Test

@@ -6,7 +6,7 @@
 # AM is the calibrated competition gain A_m (Phase 2). R is C2b's V2 ratio (C30 - C60) / C0 from Step 4, required for c2b3: the go/no-go
 # compares E = R g0 with 0.488 s_hat. The output is OUTDIR/rdr101-BAR.txt (default docs/laminart/capability/out).
 # c1, c2a and c2b3 run under the sequential rule, appended look by look; rerunning the same command resumes the file, and a file from another
-# setting, seed or R is refused. c3 and c4 keep the kit's rule.
+# setting, seed or R is refused. The run takes -Xmx12g -Dlamina.cortical.rateCheck=true (the Euler guard) and refuses to start without it. c3 and c4 keep the kit's rule.
 set -euo pipefail
 BAR=${1:?bar: c1, c2a, c3, c4 or c2b3}
 T=${2:-16}
@@ -23,4 +23,4 @@ SPEC="core5-cg4:wp=0.5254,cg=4,lam=0.9897,tp1=0.7801,gam=0.2582,K=12,am=$AM"
 "$ROOT/mvnw" -q -DskipTests test-compile dependency:build-classpath -Dmdep.outputFile=target/cp.txt -Dmdep.includeScope=test >&2
 CP="$ROOT/target/test-classes:$ROOT/target/classes:$(cat "$ROOT/target/cp.txt")"
 mkdir -p "$OUT"
-java -cp "$CP" com.hellblazer.lamina.cortical.laminart.LaminartCapabilityKit "$SPEC" "$BAR" "$SEED" "$T" "$OUT/rdr101-$BAR.txt" sequential "$R"
+java -Xmx12g -Dlamina.cortical.rateCheck=true -cp "$CP" com.hellblazer.lamina.cortical.laminart.LaminartCapabilityKit "$SPEC" "$BAR" "$SEED" "$T" "$OUT/rdr101-$BAR.txt" sequential "$R"

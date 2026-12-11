@@ -6,6 +6,7 @@
 # MODE is reference (K = 2: the target's reference and the start family, speckle 0 to 3; AM is ignored, pass -),
 #   point (K = 12 at AM: five eigenvalues, the start family with speckle 0 and 1, the isolated element) or
 #   verify (K = 12 at AM: the line eigenvalue from seed 101002, the start family with speckle 2 and 3).
+# Every mode that runs, the K = 2 reference included, takes -Xmx12g -Dlamina.cortical.rateCheck=true (the Euler guard) and refuses to start without it.
 # The output is OUTDIR/rdr101-k2-reference.txt, or OUTDIR/rdr101-k12-amAM-MODE.txt (default docs/laminart/capability/out). It is appended result
 # by result; rerunning the same command resumes it, and a file from another setting, mode, seed or configuration is refused.
 # The verdict of a finished point or verification against the reference, and the next A_m of the search:
@@ -31,4 +32,4 @@ case "$MODE" in
   point|verify) SPEC="$BASE,K=12,am=$AM"; FILE="$OUT/rdr101-k12-am$AM-$MODE.txt" ;;
   *) echo "unknown mode: $MODE" >&2; exit 2 ;;
 esac
-java -cp "$CP" "$CLASS" run "$SPEC" "$MODE" "$FILE" "$T"
+java -Xmx12g -Dlamina.cortical.rateCheck=true -cp "$CP" "$CLASS" run "$SPEC" "$MODE" "$FILE" "$T"

@@ -498,6 +498,7 @@ final class LaminartCapabilityKit {
         var out = args.length > 4 && !args[4].isEmpty() ? java.nio.file.Path.of(args[4]) : null;
         String rule = args.length > 5 && !args[5].isEmpty() ? args[5] : RULE_KIT;
         double r = args.length > 6 && !args[6].isEmpty() ? Double.parseDouble(args[6]) : Double.NaN;
+        if (RULE_SEQUENTIAL.equals(rule)) Rdr101Calibration.requireRateCheck(Boolean.getBoolean(Rdr101Calibration.RATE_CHECK)); // the RDR-101 entry (docs/laminart/capability/rdr101.sh)
         for (String m : args[1].split(",")) {
             m = m.trim();
             long t0 = System.nanoTime();

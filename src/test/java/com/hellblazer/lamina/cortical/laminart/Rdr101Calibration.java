@@ -499,6 +499,17 @@ final class Rdr101Calibration {
         Refused(String m) { super(m); }
     }
 
+    /** The system property that turns the Euler guard on ({@code RateCheck}, which surefire sets). */
+    static final String RATE_CHECK = "lamina.cortical.rateCheck";
+
+    /**
+     * A real RDR-101 run takes the Euler guard: a step that moves an activity past 1.5, or is not a number, must stop the run and not
+     * be written down as a result. {@code on} is {@code Boolean.getBoolean(RATE_CHECK)} in a run; a run without the property is refused.
+     */
+    static void requireRateCheck(boolean on) {
+        if (!on) throw new Refused("-D" + RATE_CHECK + "=true is required: without it an unstable Euler step is not stopped and its result would be recorded");
+    }
+
     static String header(String spec, Mode mode, Config cfg) {
         return String.format(Locale.ROOT, "# rdr101-calibration setting=%s mode=%s seed=%d cfg=%s", spec, mode.text(), mode.seed, cfg.text());
     }
@@ -509,6 +520,7 @@ final class Rdr101Calibration {
      * threads and written in plan order.
      */
     static void run(String spec, Mode mode, Path file, Config cfg, int threads) throws IOException {
+        requireRateCheck(Boolean.getBoolean(RATE_CHECK));
         var st = LaminartCapability.parse(spec);
         String header = header(spec, mode, cfg);
         var keys = keys(mode);
