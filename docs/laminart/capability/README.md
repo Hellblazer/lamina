@@ -564,3 +564,354 @@ errors, 0 skipped (`LaminartCircuitOptionsTest` 4, `LaminartCapabilityTest` 12).
 - No attention lever exists in `Options`; attention enhancement is 0.2% (V1) and 1.8% (V2) at `core5-cg4`.
 - The kit's C1 decay is looser than the copy's at `g11n125`; at `core5-cg4` it is 12/12.
 - `core5` at gain 17.7 had its C1 started and stopped unfinished (no result).
+
+## RDR-101: K = 12 declaration, support ratio and E0 pre-check (lamina-82r.20; recorded before any Phase 2 run)
+
+RDR-101 (docs/rdr/RDR-101-laminart-at-twelve-orientations-with-cross-orientation-controls.md, accepted) declares a K = 12 circuit at
+`core5-cg4`, one calibrated gain A_m, and the bars below. Everything from "The declaration" to the end of this section is copied from
+the RDR at commit f994db9 (its last change; the working tree at bb2de50 is identical): the calibration target and procedure
+(Calibration of the loop, and Phase 2), the setting, the Phase 3 bars and stopping rule, the C2b go/no-go, the fallback and the
+failure readings. Nothing declared there changes after a run; a result that seems to call for a change is recorded and goes to the owner.
+
+A C2b result at K = 12 rests on an engineered H scale. RGM eq 26 at its printed index scale gives the 30-degree pairs of `c2b3` no
+collinear support, so the RDR evaluates eq 26's curvature and co-circular factors on lattice cells (R11) and rescales each target
+plane's whole H kernel so a straight collinear line of that plane's own sources supports its target as the axis planes' does (the H
+provenance row, RDR Step 4). That choice was made on geometry before any circuit run, and it is a measured property of that kernel,
+not of RGM's print, that the circuit's C2b can grade. At seed 2001 the production kernel does not order the three contrasts
+C0 > C30 > C60 (below). A C2b verdict, met or not, is a verdict on the circuit with this kernel.
+
+### Support ratio r and the E0 pre-check (RDR Step 4 and Phase 3)
+
+`Rdr101SupportTest` (`Rdr101Support`, no circuit loop) at bb2de50: the first 36 `c2b3` stimuli of the seed of record (2001), the
+production K = 12 kernel with the collinear-line rescale, each element's activity spread over planes by the front end's measured
+complex-cell response. r = (C30 - C60) / C0, and (C0 - C30) / C0 beside it. The four rows equal the RDR's Step 4 pins.
+
+| area, sources | C0 | C30 | C60 | r = (C30 - C60) / C0 | (C0 - C30) / C0 | C0 > C30 > C60 |
+|---|---|---|---|---|---|---|
+| V1 with distractors | 0.0948 | 0.2554 | 0.3861 | -1.3795 | -1.6951 | no |
+| V1 no distractors | 0.9878 | 1.2128 | 0.0992 | 1.1273 | -0.2277 | no |
+| V2 with distractors | 0.3028 | 0.3908 | 0.2434 | 0.4867 | -0.2907 | no |
+| V2 no distractors | 0.9157 | 1.0445 | 0.0961 | 1.0357 | -0.1406 | no |
+
+The ordering C0 > C30 > C60 that the RDR expected of the production kernel is not met at this seed, in V1 or V2, with or without
+distractors: C30 is above C0 in all four rows (and in V1 with distractors C60 is above C30 as well). r is the 30-60 difference over C0: it is positive in V2 with distractors because C30 exceeds C60, and it says nothing about where C0 sits.
+The r that Phase 3's go/no-go uses is the V2 ratio with distractors, 0.4867.
+
+E0 = r x 0.0183 (0.0183 is the K = 2 gain(0), R1), against the 30-60 minimum detectable effect at the R1 spread, 0.488 x 0.0105 = 0.005124:
+
+E0 = 0.4867 x 0.0183 = 0.008907, above 0.005124 (r = 0.4867 against the 0.28 that 0.005124 stands for). The RDR's declared sentence, that
+at K = 2's gain and spread C2b is expected to stop at its go/no-go, applies only if E0 is below 0.005124. It is not below, so the
+sentence is not added, and nothing follows from the pre-check. K = 12's gain(0) and spread are unmeasured (A8, A9), so E0 does not
+predict the go/no-go at K = 12.
+
+### The declaration
+
+##### Calibration of the loop
+
+Definitions. The settled state is where the kit's `drive` stops (largest rate of change at or below 1e-5, cap t = 2500,
+dt 0.1). The leading eigenvalue mu is the eigenvalue with the largest real part of the circuit's linearization about that
+state: a small push along its direction grows or shrinks like e^(Re mu t). Re mu < 0 means pushes die away. Li's lambda^1 < 2
+is this condition for her two-variable cell pair (R8, inferred); our cells have five state variables in each of two areas plus
+the LGN, so her number does not carry over and the general form, Re mu < 0, does.
+
+Measurement, by power iteration on the production circuit (the only method; no Krylov or Arnoldi variant). From the settled
+state, add a perturbation of largest entry 1e-4 to m, z and s of V1 and V2 (RDR-098's perturbable set and bounds rule),
+drawn from a seeded random start (seed 101001); continue it and an unperturbed copy for T time units; take the difference,
+record its growth factor g and ln(g)/T, rescale it to largest entry 1e-4, and repeat for 40 rounds. The running sum of ln(g)
+is the log of the largest entry of the unrescaled difference. Re mu is the slope of the least-squares line of that log against
+time over the last 10 rounds (eleven points: the start of the window and the end of each of its rounds). The FP32 kit carries state near 0.4 with a rounding step near 3e-8, so a difference that
+decays below about 1e-5 is mostly rounding (inferred). The round length therefore adapts. A pilot round of T = 1 (10 Euler
+steps) comes first and is not counted; its rate sets the first counted round's length, so a fast-decaying start cannot be
+run for 100 time units and lost below the floor. A round is a whole number of Euler steps, n = max(1, round(T / dt)), and its
+rate is ln(g) / (n dt). After each round, T for the next is min(100, 2.3 / |rate|), floored at 1.
+Once the rate has settled this shrinks the difference by about e^-2.3, a tenth, per round; a round whose rate is faster than
+the previous one's, or one at the floor T = 1 with |rate| above 2.3, shrinks it more. Guard: a round whose difference ends
+with largest entry below 1e-6 (about 30 rounding steps), or exactly zero, is discarded and repeated from the same direction
+and the same start with half its T. Halving may go below the floor of 1, down to one Euler step (T = 1 is 10 steps, then 5,
+then 3). Three discards in a row, at any T, end the estimate undecided; a discard run counts from the last accepted round.
+A system whose Euler rate is fast (lambda = -5 at dt 0.1 contracts by 0.5 a step, so a T = 1 round ends at 1e-7) is
+therefore measured at its shorter rounds, and what it reports is the rate of the Euler step, ln|1 + dt lambda| / dt =
+-6.93, which is the rate the circuit's own integration has. The estimate is accepted when the fit's standard error (the
+residual standard deviation on n - 2 degrees, over the root of the sum of squared time deviations) is under 10% of |slope|
+or under 1e-5 in absolute terms (the second clause is what lets a flat, marginal estimate through); otherwise it is undecided,
+and undecided counts as a miss. An accepted estimate with |slope| at or below 1e-5 is marginal, and only that: a slow mode such as +0.002 is a slow unstable
+mode, not marginal. A marginal estimate is compared with the target as Re mu = 0
+(it meets part 1 when mu2 >= 0 or mu2 is marginal too, and misses it when mu2 < 0 is decided). A complex pair (an
+oscillation, Li's case) does not stop the method: the norm grows at e^(Re mu T) whatever the phase, though the largest
+entry of a rotating difference is not a smooth function of the phase, so single rounds scatter (about 10% in the
+rotating-pair test of Step 7). The earlier rule, on the spread of the last 10 per-round rates, left such an estimate undecided
+(26% to 29% of |mean| in that test) although its mean followed Re mu. The scatter of the log about the line is bounded and
+does not grow with the window, so the fitted rule decides the pair (its standard error is under 1% of the slope there). Measured over the whole circuit (V1,
+V2 and the LGN coupled), with V2 alone (V1 clamped) as a diagnostic.
+
+Scenes. The line scene is the target: the C2a lattice, 12 x 52, one horizontal line of strength 0.2 on rows 5 and 6 in columns 8 to 43, the 8-column margin of C2a's own line scenes, no gap.
+The blank scene (the C1 lattice, 12 x 36, no input, from rest) is a sanity check, not a target. Blank rest is the all-zero
+state, where F(z) = [z - Gamma]+ and the Hill signals are flat, so every H, T, competition and feedback path through them has
+zero derivative there. The couplings that remain (for example x into y through eq 18's P) run one way, so in a suitable order
+of the variables the Jacobian is triangular and its eigenvalues are the leak terms on its diagonal, identical at K = 2 and 12
+(reasoned from eqs 13 and 18-21, not measured; the rectified terms have a kink at 0, and a perturbation of either sign leaves
+them at zero derivative only on the side the push takes).
+The check asserts mu12 = mu2 on the blank scene to 10%, which tests the measurement and nothing else. A line at 30 degrees
+is a diagnostic. The reference is `core5-cg4` at K = 2 on the same scenes, measured first, in Phase 2.
+
+Target, declared now, two parts.
+
+1. Line eigenvalue. Let mu2 and mu12 be the K = 2 and K = 12 values on the line scene. If mu2 < 0: mu12 <= mu2 / 2 (K = 12
+   may relax at no less than half the two-plane rate). If mu2 >= 0: mu12 <= mu2.
+2. Start family. The linear target cannot see a second, saturated attractor, which is what the K = 6 circuit had. From each
+   of five starts, the circuit is settled on the blank scene and on the line scene: m, z and s of V1 and V2 all set to 0.4,
+   to 0.67 (the K = 6 stored level) and to 0.9, and the first two C1 speckle starts of the kit (`c1Start` streams seed 1,
+   indices 0 and 1, `perturbStart` type 0 at K = 12; `LaminartCapabilityKit.java:158-172`). On the blank scene every z must
+   end at or below Gamma (0.2582, eq 13's threshold; C1's own bar is max z at or below 0.2) by t = 2500. On the line scene the settled state must match the state settled from rest to 1e-3 in
+   every z. A start that does not settle by the cap is a miss. The family is run at K = 2 first (Phase 2 step 1). If K = 2
+   misses any start on a scene, the family as declared is not passable by the circuit whose C1 to C4 results stand there, and the start that
+   K = 2 misses is dropped from the K = 12 target on that scene only (its other scene stays if K = 2 meets it), recorded with the K = 2 end state; the starts and scenes K = 2 meets stay. If K = 2
+   misses every start on both scenes, part 2 is dropped and the calibration rests on part 1 alone, recorded as such.
+
+What may move. A_m only, upward from Bhatt's printed 2.5, to the smallest value on a grid of step 0.25 in [2.5, 10] that
+meets both parts. The range: 2.5 is the print and the RDR never goes below it; 10, four times the print, is the most this RDR
+will call "Bhatt's term, calibrated". Above that the competition is a different term, and the RDR prefers the declared
+fallback (Phase 4) to a larger free gain. A_m multiplies a sum-normalized pool in Bhatt's print and here (A7), so the range
+carries no hidden 2 pi sigma^2 unit factor. Verification of a value that meets both parts: the line eigenvalue again from a
+cold random direction (seed 101002), and the start family again with two new speckle starts (`c1Start` seed 1, indices 2 and
+3, which the search never used) in place of indices 0 and 1, on both scenes. Procedure, every path:
+
+- Test 2.5. If it meets the target, verify it. If the verification passes, A_m = 2.5.
+- If 2.5 misses, or its verification misses, test 10. If 10 misses, or meets and its verification misses, the calibration
+  fails (Failure readings) and Phase 4 runs with A_m = 10.
+- If 10 meets and is verified, bisect on the 0.25 grid between the highest value known to miss (2.5) and the lowest value
+  known to pass (10), one point at a time (bisection is sequential), on the assumption that the target is monotone in A_m
+  (A6). A point that meets the target is verified at once; it counts as a pass only if the verification passes, and as a miss
+  otherwise. Bisection ends when the pass and the miss are one grid step apart; the pass is A_m.
+- A pass at a value below a recorded miss is not looked for. If the target is not monotone (A6), bisection can return a
+  verified pass that is not the smallest one on the grid; that is accepted and recorded with every point tested.
+
+Harness readings (lamina-82r.10; the code is the reference, and none of these has met calibration data):
+
+- The reference mode runs seven K = 2 starts, the three uniform ones and speckle 0 to 3, so the point's starts (speckle 0 and 1) and the verification's (2 and 3) each have a K = 2 result to be compared with.
+- The K = 2 drop is per scene, as part 2 above says. The first reading dropped the whole start when K = 2 missed either scene; that changed before any run.
+- The line scene keeps C2a's 8-column margin (columns 8 to 43 of 52). The first reading was full width (columns 0 to 51, margin 0); that changed before any run.
+- The blank sanity check and the amplitude check agree when the two estimates are both decided and differ by at most 10% of the reference's |Re mu|, with an absolute floor of 1e-5 (the marginal threshold: below it an estimate is rounding); two marginal estimates agree.
+  The report's TARGET line says `met` only when both checks agree, and otherwise `met (sanity NO)`, `met (amplitude NO)` or both; neither check enters the target.
+- The bisection takes the lower middle of the grid indices when their sum is odd, so its first point between 2.5 and 10 is 6.25.
+- The K = 2 report's simulated time stays n times the double of the float dt of 0.1 (2500.0000373 at the cap), as the kit's records have always had it; a K = 12 time is the double sum of the schedule.
+- Every Phase 2 and Phase 3 run takes `-Xmx12g -Dlamina.cortical.rateCheck=true` (the scripts set them), the K = 2 reference included, so a K = 2 step past the bound or not a number stops the run and is not recorded as a result; the calibration and
+  capability entry points refuse to start without the property (a test launches each in a fresh JVM without it).
+
+The calibration never reads a capability bar.
+
+
+#### Phase 2: Calibration (declared above)
+
+All Phase 2 and Phase 3 runs use `lab-remote --host chas` or `--host qwent` with `lab-m` (Technical Environment).
+
+1. K = 2 `core5-cg4`: Re mu on the line scene (target reference) and the blank scene (sanity), and the V2-only diagnostic.
+   Also on the line at perturbation 1e-3 to check A4; the two must agree to 10%. Then the start family (five starts, both
+   scenes) at K = 2 (the reference mode runs seven starts); a start K = 2 misses on a scene is dropped from the K = 12 target on that scene, as declared in Calibration, and recorded.
+2. K = 12 at A_m = 2.5: five eigenvalues (the line; the blank sanity check, mu12 = mu2 to 10%; the 30-degree line diagnostic;
+   the line at 1e-3, the amplitude check; the V2-only line diagnostic), the start family on both scenes, and the
+   isolated-element diagnostic. If 2.5 meets the target, its verification.
+3. If the target or the verification is missed: the paths declared in Calibration (A_m = 10, then bisection, each pass
+   verified).
+4. Record A_m, mu2, mu12, the round lengths, and the start-family end states in the README before Phase 3. If no A_m in
+   [2.5, 10] passes, go to Phase 4 with A_m = 10.
+
+#### Phase 3: Capability runs, one after another, on lab-m
+
+Terms. A group-sequential test looks at the data at fixed sample sizes (looks) and may stop at any of them. The information
+fraction t of a look is its n over the final n (8/36 at the first). A spending function alpha(t) says how much of the total
+type I error may have been used by information fraction t; Lan and DeMets (1983) showed how to turn one into boundaries at
+any looks, and the O'Brien-Fleming type spends almost nothing early, so early boundaries are very wide. Conditional power is
+the probability that a test will end above its final boundary, given the data so far and an assumed true effect; futility
+stops a test when that probability is low. Curtailment stops a pass-proportion count as soon as the remaining stimuli can no
+longer change the verdict. The Clopper-Pearson interval is the exact binomial interval for a pass proportion. An
+intersection-union test declares a combined claim only when every part is declared on its own. ANCOVA (analysis of
+covariance) adjusts a mean difference for measured covariates by least squares. The minimum detectable effect (MDE) here is
+the true difference at which a contrast's sequential test has 80% power (without the look-1 rules; see the go/no-go power paragraph).
+
+Setting `core5-cg4:wp=0.5254,cg=4,lam=0.9897,tp1=0.7801,gam=0.2582,K=12,am=<calibrated>`. The bars' criteria are the kit's,
+unchanged: C1 to C4 seed 1, cap 36 stimuli, exact 95% lower bound at least 0.70 for pass proportions; C3 the attended-over-none
+ratio with the kit's bootstrap interval; C2b `c2b3` seed 2001 (the stimuli of the K = 2 and K = 6 runs, so the three are
+paired), response the larger [z]+ over the 12 V2 planes, met when all three paired t intervals on the unadjusted differences
+lie above zero. Readouts as jho: C2a and C3 read plane K/2 = 6, C4 planes 0 and 6. C1 starts are drawn as the kit draws them at
+K planes, with speckle in every plane (Key Discoveries). Two things change for this RDR's runs and are declared here: the
+sampling rule (below, in place of the kit's 12, then 12 more while undecided, cap 36) for C1, C2a and C2b, and, for C2b only,
+the multiplier of the paired t interval at each look, which is the sequential boundary below in place of t(0.975). C3 and C4
+keep the kit's sampling rule: C3's percentile bootstrap (2000 resamples, `LaminartCapability.java:451-452`) cannot resolve a look-1
+spend of 3.2e-5 and has no sequential guarantee at n = 8, and C4 has five fixed stimuli.
+
+Stopping rule (declared before any K = 12 run). Looks at n = 8, 16, 24 and 36 stimuli, drawn by index from the same seeds, so a
+longer run contains the shorter one.
+
+- Pass-proportion bars (C1 by family, C2a): deterministic curtailment, exact. Met needs 31 or more passes of 36 (the exact
+  lower bound is 0.705 at 31 and 0.672 at 30, R12), so met is decided only at n = 36; not met is decided at 2 or fewer passes
+  of 8, 10 or fewer of 16, 18 or fewer of 24. A pass therefore always costs 36 stimuli per family; only a failure stops early.
+- C2b's three paired contrasts, each its own group-sequential test on the paired t statistic of the unadjusted differences:
+  met at the first look where t >= c_k, reversed (not met, with the sign recorded) at the first look where t <= -c_k, with
+  c = 9.399, 3.493, 2.625, 2.107 at n = 8, 16, 24, 36. These are the Lan-DeMets O'Brien-Fleming-type boundaries for the
+  spending function alpha(t) = 2 - 2 Phi(1.960 / sqrt(t)) at information fractions 8/36 to 1 (z 4.1577, 2.9412, 2.4288,
+  2.0170), converted to t quantiles of the same nominal p at each look's df, with the last raised from 2.093 to 2.107 so the
+  two-sided type I is at most 0.05 (R12: 0.04995 by grid recursion, 0.0498 by simulation). A contrast that reaches n = 36
+  without crossing is not met.
+- Futility, C2b only: at looks 8, 16 and 24, for each contrast j still undecided at that look, the conditional power under
+  the design alternative, CP_j = 1 - Phi((2.017 - t_j sqrt(f) - theta (1 - f)) / sqrt(1 - f)), with f = n/36, t_j the
+  contrast's t statistic, and theta = 6 x 0.488 = 2.928. The design alternative is stated in units of the contrast's own
+  per-stimulus SD: 0.488 SD is the effect at which this sequential rule has 80% power (R12, recomputed; 0.76 for gain(0) under the
+  look-1 rules, below), so the rule does not
+  depend on A9. At the R1 SDs it is 0.0041 (gain(0)), 0.0047 (gain(0) - gain(30)) and 0.0051 (gain(30) - gain(60)). A contrast
+  already decided met is not subject to futility. C2b stops as not met when any undecided CP_j is below 0.10. Futility is
+  followed in every run and treated as non-binding in the type I calculation. The draft's rule, conditional power under the
+  current trend, was dropped: it cut power at delta = 0.005 from 0.78 to 0.67.
+- Each bar's README entry records the look at which it stopped, the boundary used, and the conditional powers at that look.
+
+Power, simulated (R12 method; normal differences at the R1 SDs; 10^5 runs per row; final multiplier 2.105, the value before
+this revision; at 2.107 the power at the design effect is 0.800 against 0.80, recomputed). These tables hold only if A9
+holds. For the 30-60 contrast alone:
+
+| True 30-60 difference | Fixed n = 36 | Sequential, no futility (mean n) | Sequential with futility (mean n) | Current-trend futility (dropped) |
+| --- | --- | --- | --- | --- |
+| 0 | 0.025 | 0.025 (35.8) | 0.025 (26.4) | 0.019 |
+| 0.003 | 0.39 | 0.37 (34.2) | 0.37 (32.1) | 0.30 |
+| 0.004 | 0.60 | 0.59 (32.5) | 0.59 (31.6) | 0.49 |
+| 0.005 | 0.79 | 0.78 (30.3) | 0.78 (30.0) | 0.67 |
+| 0.006 | 0.92 | 0.91 (27.7) | 0.91 (27.6) | 0.81 |
+| 0.008 | 0.99 | 0.99 (22.7) | 0.99 (22.7) | 0.95 |
+
+Jointly over the three contrasts, with per-stimulus gains at 0, 30 and 60 degrees modelled as independent with SDs 0.0085 (the interval-derived value of R1),
+0.0045 and 0.0095 (the values that reproduce the three R1 contrast SDs; the independence is an assumption), and means g0, r
+g0 and 0 as R11's support ratio suggests (A8):
+
+| g0 | r | Contrasts (gain(0), 0-30, 30-60) | Joint power, no futility | Joint power, with futility (mean n) |
+| --- | --- | --- | --- | --- |
+| 0.0183 | 0.21 | 0.0183, 0.0145, 0.0038 | 0.56 | 0.56 (31.8) |
+| 0.025 | 0.21 | 0.0250, 0.0198, 0.0053 | 0.82 | 0.82 (29.4) |
+| 0.035 | 0.21 | 0.0350, 0.0277, 0.0074 | 0.98 | 0.98 (24.2) |
+| 0.0183 | 0.42 | 0.0183, 0.0106, 0.0077 | 0.99 | 0.99 (24.1) |
+
+g0 = 0.0183 is the K = 2 gain(0) (R1); r = 0.21 is R11's one-plane ratio and 0.42 its ratio with R7's front-end spread. Joint
+power is set almost entirely by the 30-60 contrast, and in the one-plane case at the K = 2 gain(0) it is about a coin toss.
+The same rows with the empirical covariance of the 12 K = 2 SAMPLE rows (correlations included) give 0.55, 0.82, 0.98 and
+0.99 (recomputed, 10^5 runs). With the covariance of the 24 K = 6 SAMPLE rows instead, joint power is 0.02 to 0.09 at r =
+0.21 and 0.03 to 0.21 at r = 0.42 for g0 from 0.0183 to 0.035 (recomputed). If K = 12's spreads are like K = 6's, the design
+cannot resolve the 30-60 contrast at these effects, and the go/no-go below is what detects that. Both tables, and these
+variants, give power without the look-1 rules (gain(0) judged first and the go/no-go); the procedure as declared has lower
+power, stated after the go/no-go.
+
+Pre-check, before Phase 2. With r from Step 4 and the K = 2 gain(0), E0 = r x 0.0183 is compared with the 30-60 MDE at the
+R1 spread, 0.488 x 0.0105 = 0.005124, unrounded (that is, r against 0.28). The result is written to the README before Phase 2. If E0 is
+below 0.005124, the README says that at K = 2's gain and spread C2b is expected to stop at its go/no-go. Nothing else follows
+from it: the calibration and C1 to C4 at K = 12 are results on their own (C1 at K = 12 is the Minimum Viable Validation), and
+K = 12's gain(0) and spread are unmeasured (A8, A9), so the pre-check does not stop the work.
+
+C2b look 1 and the go/no-go, declared now, in this order (Step 10 tests it):
+
+1. Run the 0-degree arms (collinear and staggered, two of the six settles) of stimuli 0 to 7. Let g0 be the mean of the eight
+   gain(0) values, t0 its t statistic and CP0 its conditional power. gain(0) is judged first: if t0 <= -9.399, that is a lower
+   crossing and a reversal; otherwise, if g0 <= 0, gain(0) is not above zero at look 1 (n = 8); otherwise, if CP0 < 0.10, gain(0)
+   is futile. Each of these is gain(0) not met and C2b stops (Failure readings); the other two contrasts are recorded "not run",
+   since their arms never ran. If t0 >= 9.399, gain(0) is met. For a positive mean CP0 is above 0.5 at n = 8 (f = 8/36:
+   CP0 at t0 = 0 is 0.616 and rises with t0), so the CP0 clause cannot fire at look 1; it stays as the rule. The
+   screen on g0 <= 0 costs gain(0) power only near the design effect: 0.76, not 0.80, at 0.488 SD.
+2. Otherwise run the 30- and 60-degree arms of the same eight stimuli, completing look 1. A lower-boundary crossing (t <=
+   -9.399) by gain(0) - gain(30) or gain(30) - gain(60) ends C2b as a reversal (Failure readings).
+3. Go/no-go. Let s_hat be the SD of the eight per-stimulus 30-60 differences (divisor 7, df 7) and r the V2 ratio (C30 - C60)
+   / C0 from Step 4. The expected 30-60 separation is E = r g0 (A8, a linear proxy) and the minimum detectable effect at the
+   observed spread is MDE_1 = 0.488 s_hat. If E >= MDE_1, C2b continues: the look-1 boundary and futility decisions apply,
+   then looks 2 to 4. If E < MDE_1, C2b stops and is recorded as not run at adequate power, with g0, r, E, s_hat and MDE_1;
+   that is not a "not met" verdict. With 7 df, the true SD lies between 0.71 and 1.80 times s_hat with 90% probability
+   (chi-square quantiles), so this is a coarse screen and is declared as one.
+
+At the K = 2 spread the go/no-go passes when E >= 0.005124; at the K = 6 spread (0.0632) it would need E >= 0.031, which r g0
+reaches only with g0 above 0.07 at r = 0.42. Look 1 is 8 of the 36 stimuli; the go/no-go spends it before the other 28.
+
+The go/no-go costs power, and the tables above do not show it. The figures here were recomputed by the fix check (three
+independent critics, `dyad_rdr/101-fix-check-ed3eb45ef342`). When the expected separation E equals the 30-60 contrast's true
+minimum detectable effect (0.488 of its true SD), the screen passes with probability about 0.55 to 0.57, because s_hat at 7 df
+falls below the true SD only a little more than half the time (P(chi-square_7 <= 7) = 0.57, computed here). With the screen, the 30-60 contrast's sequential power at that
+effect is 0.47, against the 0.80 that defines the MDE without it. Jointly over the three contrasts, with the look-1 rules
+applied and the per-stimulus gains drawn with the empirical covariance of the 12 K = 2 SAMPLE rows, power for the four rows of
+the joint table is 0.15, 0.51, 0.92 and 0.92. The baseline for these is the same covariance without the look-1 rules, 0.55,
+0.82, 0.98 and 0.99 (above); the table's independence model gives 0.56, 0.82, 0.98 and 0.99. The screen is kept as declared:
+it trades power near the MDE for not spending the other 28 stimuli when the expected separation is out of reach.
+
+Earlier K = 2 and K = 6 results used the kit's rule and stand as recorded; their intervals are not recomputed.
+
+Further statistical measures, declared with the stopping rule:
+
+- No multiplicity correction across C2b's three intervals. C2b is met only when all three clear, an intersection-union test,
+  which is valid at level 0.05 with each interval at 0.05. A Bonferroni split would cost samples and protect nothing.
+- Per-contrast stopping. Each of C2b's three contrasts stops at its own boundary. Once gain(0) > 0 and gain(0) - gain(30) > 0
+  have both been decided met, later stimuli run only beta = 30 and 60 (four settles instead of six); once any contrast is
+  decided not met, by boundary or futility, C2b stops.
+- Covariate adjustment is a reported diagnostic with no role in any decision. For each contrast, an ANCOVA on two covariates
+  whose population means are known before any run: the stimulus strength (U[0.10, 0.30], mean 0.20) and the number of distractor
+  centres within 12 cells of a path centre (its mean computed from 10^5 draws of the recipe generator, which runs no circuit),
+  each centred at its population mean. The adjusted mean and its t interval (n - 3 df) are written beside the verdict. Centring
+  at sample means, or a covariate without a known mean such as the stimulus's K = 2 contrast, would give anti-conservative
+  intervals (the critic's simulation: coverage 0.83 to 0.90 at multiple R^2 of 0.3 to 0.5), so neither is used.
+- Pairing is kept as it is: collinear and staggered arms share every distractor raster, and the three angles share the
+  distractor field, so each contrast is within stimulus.
+
+Considered and not used: stratified or Latin-hypercube stimulus draws (they would replace the seed-2001 stimuli and lose the
+pairing with K = 2 and K = 6); antithetic mirrored stimuli (the circuit is mirror-symmetric, so a mirror gives no new
+information); coarser integration as a multilevel control variate (it changes the measure's settled state); a Bayesian
+sequential rule (no cheaper than the group-sequential one at equal error rates, and harder to state before the run); reuse
+of the distractor-only settled state across arms (it assumes a unique equilibrium, which C1 tests and does not guarantee).
+
+Order, one bar at a time (lab-remote holds one run per worktree, so jobs from one worktree do not overlap):
+
+1. C1. If not met, stop Phase 3 (Failure readings).
+2. C2a, then C3, then C4.
+3. C2b, only if C1 to C4 are all met, with look 1 in the order declared above. Diagnostics with it: path elements' V2
+   response by plane, collinear and staggered, per beta.
+
+K = 2 is not rerun; its results stand because the circuit is bit for bit the same (Step 1).
+
+#### Phase 4: Fallback (only on a declared failure)
+
+Add Li's normalization N (`ln=2.0`) with A_m at its Phase 2 value, or at 10 when Phase 2 found no passing value. Re-run the
+calibration as a check, with nothing free: if it misses, stop. If it passes, run Phase 3 from C1 in the same order (its
+first run when Phase 4 was entered from the calibration, its second when entered from a bar). No other variant.
+
+#### Phase 5: Records
+
+README capability section with the declaration (copied from this RDR before Phase 2), every result, costs; scoreboard row; the
+two doc corrections in References; post-mortem.
+
+##### Failure readings, fixed now
+
+- All of C1, C2a, C3, C4 and C2b met at K = 12 (or after the fallback): the capability bar is met on one setting, with the
+  departures in the provenance table.
+- Calibration misses with no A_m in [2.5, 10]: Phase 4 with A_m = 10. If Phase 4's check misses too: recorded as "K = 12 with
+  these terms has no operating point at `core5-cg4` that meets the declared stability target"; stop.
+- Any of C1 to C4 not met: Phase 4, once. If still not met: recorded with the numbers; C2b not run; stop. A C1 miss is recorded
+  with the note that C1's K = 12 speckle starts carry about six times the active cells of K = 2's (Key Discoveries; the strip
+  starts do not scale with K), and with the Phase 2 start-family result beside it.
+- C2b. The contrasts are read in order: gain(0), then gain(0) - gain(30), then gain(30) - gain(60). C2b's record is "not met"
+  plus the reading of the first contrast in that order that was decided not met; contrasts still undecided at that look are
+  listed as undecided with their estimate and interval at that look's multiplier, and are not read. How a contrast was
+  decided sets its wording: a lower-boundary crossing (t <= -c_k) is a reversal, recorded with its sign and never as "not
+  distinguishable"; futility, or reaching n = 36 without crossing, is "not distinguishable at the minimum detectable effect
+  MDE_k = 0.488 s_k", with s_k the SD of that contrast's per-stimulus differences over the n_k stimuli run (n_k - 1 df) at the
+  stopping look k. Every C2b record carries the stopping look, each contrast's estimate, interval, s_k and state, and the Step 4
+  support diagnostic. No C2b outcome is followed by a variant (no other H scale, lambda, mu, A_m or K), and the fallback is not
+  used for C2b: normalization adds no collinear support.
+- C2b gain(0) not met at look 1 by g0 <= 0 with no lower crossing: recorded as "gain(0) not above zero at look 1 (n = 8)", with
+  g0 and t0; it is not called a reversal, and the other two contrasts are recorded "not run"; stop.
+- C2b gain(0) not met by a lower crossing (t <= -c_k) at any look: recorded as "the K = 12 kernel does not integrate at this
+  geometry", a reversal (the staggered arm gains more); at look 1 the other two contrasts are recorded "not run"; stop.
+- C2b gain(0) not met by futility or at n = 36: recorded as "gain(0) not distinguishable from zero at MDE_k"; stop.
+- C2b go/no-go fails (E below MDE_1 = 0.488 s_hat at look 1): recorded as "C2b not run at adequate power: expected 30-60
+  separation E below the minimum detectable effect at the observed look-1 spread", with g0, r, E, s_hat and MDE_1; no verdict
+  on C2b; stop.
+- C2b gain(0) - gain(30) not met (gain(0) met or undecided): by a lower crossing, "reversal: gain(30) exceeds gain(0)"; by
+  futility or at n = 36, "gain(0) and gain(30) not distinguishable at MDE_k". A gain(0) still undecided is listed, not read.
+- C2b gain(30) - gain(60) not met with gain(0) and gain(0) - gain(30) both met: by a lower crossing, "reversal: gain(60)
+  exceeds gain(30)", the K = 2 pattern (R1); by futility or at n = 36, "gain(30) and gain(60) not distinguishable at MDE_k
+  (80% power, without the look-1 rules; see the go/no-go power paragraph)". It is not recorded as a limit of the circuit.
+- C2b gain(30) - gain(60) not met by futility while gain(0) or gain(0) - gain(30) is still undecided (futility applies to
+  undecided contrasts only, so this can happen at looks 8 to 24): recorded as "C2b not met: gain(30) and gain(60) not
+  distinguishable at MDE_k; gain(0) and gain(0) - gain(30) undecided at look k", with their estimates. The same form serves a
+  30-60 reversal with the other two undecided.
+- In no case are the C2b criteria, the C1 to C4 bars, the seeds or the `core5-cg4` levers changed.
+
