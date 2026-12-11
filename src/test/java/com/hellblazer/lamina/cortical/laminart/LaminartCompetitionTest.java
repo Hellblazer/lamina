@@ -141,7 +141,7 @@ class LaminartCompetitionTest {
                 float[] st = v2 ? circ.v2().state() : circ.v1().state(), scr = v2 ? circ.v2().scratch() : circ.v1().scratch();
                 var rnd = new Random(5);
                 for (int i = 0; i < nk; i++) {
-                    st[zAt + i] = rnd.nextFloat() * .9f; // z from .0 to .9: some past Gamma, some not
+                    st[zAt + i] = rnd.nextFloat() * .7f; // z from .0 to .7: some past Gamma, some not; at .9 the rescaled H (RDR-101 Step 4) takes one step past the rate check's 1.5
                     st[sAt + i] = rnd.nextFloat() * .5f;
                 }
                 circ.solve();

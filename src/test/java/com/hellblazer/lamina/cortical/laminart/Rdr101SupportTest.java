@@ -95,6 +95,10 @@ class Rdr101SupportTest {
                 System.out.printf(Locale.ROOT, "RDR-101 support diagnostic, %s, first 36 c2b3 stimuli, seed %d, %s: C0 %.4f C30 %.4f C60 %.4f r = (C30 - C60)/C0 = %.4f%n",
                                   v2 ? "V2" : "V1", SEED_OF_RECORD, distractors ? "with distractors" : "no distractors", c.c0(), c.c30(), c.c60(), c.r());
                 assertTrue(Double.isFinite(c.r()));
+                // the record: the production kernel with H rescaled per target plane (RDR-101 Step 4); before the rescale these were
+                // V1 -0.6373 / 0.5208 and V2 0.2454 / 0.5222 (with / without distractors)
+                double want = v2 ? (distractors ? .4553 : .9689) : (distractors ? -1.3465 : 1.1003);
+                assertEquals(want, c.r(), 5e-4, (v2 ? "V2 " : "V1 ") + (distractors ? "with" : "without") + " distractors");
             }
         }
     }

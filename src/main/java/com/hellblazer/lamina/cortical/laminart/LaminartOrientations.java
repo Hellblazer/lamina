@@ -29,7 +29,7 @@ package com.hellblazer.lamina.cortical.laminart;
  * omega 0.84 for W (layer 4, A.18 to A.20) and 2.5 for T (layer 2/3, A.28).</li>
  * <li>Mass. Every kernel family keeps the print's mass per target: the same plane carries the printed same mass and the
  * other planes together the printed cross mass. There is no 2/K factor; eqs 6 and 7 at K = 12 carry 1/S_12
- * ({@link LaminartFrontEnd}) in its place. H at K = 12 is {@link #bipole}: the printed radial profile times RGM eq 26's co-circular angular factor, across planes. K = 2 is the print.</li>
+ * ({@link LaminartFrontEnd}) in its place. H at K = 12 is {@link #bipole}: the printed radial profile times RGM eq 26's co-circular angular factor, across planes, each target plane's kernel rescaled so its same-plane mass equals the axis planes'. K = 2 is the print.</li>
  * </ul>
  */
 public final class LaminartOrientations {
@@ -226,9 +226,19 @@ public final class LaminartOrientations {
 
     /**
      * H at {@code planes} planes on the lattice (RDR-101 Step 4): {@link #bipoleWeight} at integer displacements, within the
-     * radial profile's support, weights below {@link #BIPOLE_DROP} of the profile's peak dropped.
+     * radial profile's support, weights below {@link #BIPOLE_DROP} of the profile's peak dropped, then each target plane's whole
+     * kernel (every source plane) multiplied by {@link #bipoleScales} so that its same-plane mass equals the axis planes'.
      */
     public static LaminartLattice.OrientedWeight bipole(double[] radial, int planes) {
+        int radius = radial.length, side = 2 * radius + 1; // engineering: h(d) is 0 from d = radial.length
+        double[][][] table = bipoleTable(radial, planes);
+        double[] scale = bipoleScales(table, planes);
+        for (int t = 0; t < planes; t++) for (int r = 0; r < planes; r++) for (int i = 0; i < table[r][t].length; i++) table[r][t][i] *= scale[t];
+        return (r, t, dr, dc) -> Math.abs(dr) > radius || Math.abs(dc) > radius ? 0 : table[r][t][side * (dr + radius) + dc + radius];
+    }
+
+    /** H before the per-plane rescale: the dropped lattice table [source][target][(dr + radius) side + dc + radius]. */
+    static double[][][] bipoleTable(double[] radial, int planes) {
         int radius = radial.length, side = 2 * radius + 1; // engineering: h(d) is 0 from d = radial.length
         double peak = 0;
         for (double v : radial) peak = Math.max(peak, v);
@@ -243,7 +253,20 @@ public final class LaminartOrientations {
                 }
             }
         }
-        return (r, t, dr, dc) -> Math.abs(dr) > radius || Math.abs(dc) > radius ? 0 : table[r][t][side * (dr + radius) + dc + radius];
+        return table;
+    }
+
+    /**
+     * The per-target-plane factor of H (RDR-101 Step 4): the same-plane mass of plane 0 (an axis plane, as is plane 6) over this
+     * plane's same-plane mass in the dropped lattice table. The lattice sampling of the one kernel gives the planes unequal
+     * same-plane mass (V1: 7.00 on planes 0 and 6, 5.18 on 3 and 9, 3.18 to 3.31 elsewhere), so the factor puts every plane's on
+     * the axis planes', per area, as the front end's lobes are (Step 2). The factor multiplies the target's whole kernel.
+     */
+    static double[] bipoleScales(double[][][] table, int planes) {
+        double[] same = new double[planes], scale = new double[planes];
+        for (int t = 0; t < planes; t++) for (double w : table[t][t]) same[t] += w;
+        for (int t = 0; t < planes; t++) scale[t] = same[t] > 0 ? same[0] / same[t] : 1;
+        return scale;
     }
 
     private static int index(int dr, int dc, int radius) {
