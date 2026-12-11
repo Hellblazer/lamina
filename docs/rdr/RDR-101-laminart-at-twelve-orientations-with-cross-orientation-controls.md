@@ -1054,3 +1054,4 @@ edge of detectability, so the C2b result can be read either way.
 
 - 2026-12-11: drafted.
 - 2026-12-11: Gate round 1 — BLOCKED (1 Critical, 9 Significant, 1 ship-blocker(s)); blob `d916796ccfc4`; critique `dyad_rdr/101-gate-critique-2026-12-11-r1`.
+- 2026-12-11: Gate round 2 — PASSED (0 Critical, 5 Significant, 0 ship-blocker(s)); blob `68cf2d6df814`; critique `dyad_rdr/101-gate-critique-2026-12-11-r2`.
