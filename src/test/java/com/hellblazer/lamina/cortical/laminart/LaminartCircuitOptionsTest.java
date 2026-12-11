@@ -40,7 +40,7 @@ class LaminartCircuitOptionsTest {
         return h;
     }
 
-    /** The strong run's hash and the largest z any V1 and any V2 cell reached at any step (the F(z) paths are live when both pass Gamma). */
+    /** The strong run's hash and the largest z any V1 and any V2 cell reached at any step (the F(z) paths are live when both pass PRINT's Gamma). */
     record StrongRun(long hash, float maxV1Z, float maxV2Z) {}
 
     /**
@@ -82,14 +82,17 @@ class LaminartCircuitOptionsTest {
     /** The second K = 2 pin (lamina-82r.1), taken from HEAD 0f69d52 before any production change; see {@link #strongRun}. */
     static final long STRONG_HASH = -1901003875542845631L; // max V1 z 0.467, max V2 z 0.478 on that run
 
-    /** Eq 13's Gamma at the core5-cg4 setting (RDR-101 line 51); PRINT's own Gamma is eq 14's 0.2, so z past 0.2582 is past both. */
-    static final float GAMMA_CG4 = .2582f;
+    /**
+     * Eq 13's Gamma of the hashed run: PRINT's, eq 14's 0.2. The 0.2582 of the core5-cg4 setting (RDR-101 line 51) is that
+     * setting's, not this run's, which uses {@link LaminartCircuit.Options#PRINT}.
+     */
+    static final float GAMMA = LaminartCircuit.Options.PRINT.gamma();
 
     @Test
     void theStrongRunPassesGammaInV1AndV2AndIsPinned() {
         var run = strongRun(circuit(LaminartCircuit.Options.PRINT));
-        assertTrue(run.maxV1Z() > GAMMA_CG4, "V1 z never passed Gamma: " + run.maxV1Z());
-        assertTrue(run.maxV2Z() > GAMMA_CG4, "V2 z never passed Gamma: " + run.maxV2Z());
+        assertTrue(run.maxV1Z() > GAMMA, "V1 z never passed Gamma: " + run.maxV1Z());
+        assertTrue(run.maxV2Z() > GAMMA, "V2 z never passed Gamma: " + run.maxV2Z());
         assertEquals(STRONG_HASH, run.hash());
     }
 
@@ -133,7 +136,7 @@ class LaminartCircuitOptionsTest {
     void bothPinnedHashesPassThroughTheCrossOrientationConstructor() {
         assertEquals(PRE_OPTIONS_HASH, hash(crossCircuit(null)), "the 400-step hash at strength 0.25");
         var run = strongRun(crossCircuit(null));
-        assertTrue(run.maxV1Z() > GAMMA_CG4 && run.maxV2Z() > GAMMA_CG4, "z passes Gamma in V1 and V2");
+        assertTrue(run.maxV1Z() > GAMMA && run.maxV2Z() > GAMMA, "z passes Gamma in V1 and V2");
         assertEquals(STRONG_HASH, run.hash(), "the strength 1, 1500-step hash");
     }
 
