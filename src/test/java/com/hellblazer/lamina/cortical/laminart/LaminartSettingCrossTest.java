@@ -77,4 +77,34 @@ class LaminartSettingCrossTest {
         assertTrue(viaSpec.competitionScratchOffsets()[2] >= 0);
         assertEquals(-1, LaminartKitSetting.circuit(LaminartKitSetting.CORE5_CG4, 5, 5).competitionScratchOffsets()[0]);
     }
+
+    /**
+     * The setting's am is the gain of the circuit's competition, not only a number on the record: with z set in one cell, the
+     * competition scratch of the circuit built from "K=12,am=a" is a times profile times G_1 times F(z), and a = 0 gives 0.
+     */
+    @Test
+    void amReachesTheCircuitsCompetitionGain() {
+        var lat = new LaminartLattice(5, 5, 12);
+        var profile = LaminartOrientations.competitionProfile(12, LaminartOrientations.OMEGA_M);
+        float gamma = LaminartCircuit.Options.PRINT.gamma();
+        double[] seen = new double[3];
+        float[] gains = {0f, 1.5f, 3f};
+        for (int g = 0; g < gains.length; g++) {
+            for (boolean viaKit : new boolean[] {false, true}) {
+                String spec = "x:K=12,am=" + gains[g];
+                var circ = viaKit ? new LaminartCapabilityKit.Kit(LaminartCapability.parse(spec), Scene.Raster.blank(5, 5), 0, 0, 0).circ
+                                  : LaminartKitSetting.circuit(spec, 5, 5);
+                circ.v1().state()[circ.stateOffsets()[3] + lat.index(2, 2, 0)] = .8f;
+                circ.solve();
+                int comp = circ.competitionScratchOffsets()[0];
+                double got = circ.v1().scratch()[comp + lat.index(2, 3, 6)];
+                double want = gains[g] * profile[0][6] * LaminartOrientations.gaussian1(0, -1) * (.8f - gamma);
+                assertEquals(want, got, 1e-6, spec + (viaKit ? " (kit)" : " (spec)"));
+                seen[g] = got;
+            }
+        }
+        assertEquals(0.0, seen[0], 0.0, "am=0 turns the competition off");
+        assertTrue(seen[1] > 1e-3, "and a positive am does not");
+        assertEquals(2 * seen[1], seen[2], 1e-9, "the scratch is linear in am");
+    }
 }

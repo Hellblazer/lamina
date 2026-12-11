@@ -121,11 +121,28 @@ public final class LaminartOrientations {
      */
     public static double gaussian1(int dr, int dc) {
         if (Math.abs(dr) > G1_RADIUS || Math.abs(dc) > G1_RADIUS) return 0;
+        int row = dr + G1_RADIUS;
+        return G1_TABLE[row * G1_SIDE + dc + G1_RADIUS];
+    }
+
+    private static final int G1_SIDE = 2 * G1_RADIUS + 1; // engineering: the cut window's side
+
+    /** G_1's weights over the cut window, row-major, computed once: exp(-(dr^2 + dc^2) / 2) over their sum. */
+    private static final double[] G1_TABLE = g1Table();
+
+    private static double[] g1Table() {
+        double[] t = new double[G1_SIDE * G1_SIDE];
         double z = 0;
         for (int p = -G1_RADIUS; p <= G1_RADIUS; p++) {
-            for (int q = -G1_RADIUS; q <= G1_RADIUS; q++) z += Math.exp(-(p * p + q * q) / 2.0); // engineering: SD 1
+            for (int q = -G1_RADIUS; q <= G1_RADIUS; q++) {
+                double w = Math.exp(-(p * p + q * q) / 2.0); // engineering: SD 1
+                int row = p + G1_RADIUS;
+                t[row * G1_SIDE + q + G1_RADIUS] = w;
+                z += w;
+            }
         }
-        return Math.exp(-(dr * dr + dc * dc) / 2.0) / z; // engineering: SD 1, unit sum
+        for (int i = 0; i < t.length; i++) t[i] /= z; // engineering: unit sum over the cut window
+        return t;
     }
 
     /**
@@ -161,7 +178,7 @@ public final class LaminartOrientations {
     }
 
     /** RGM eq 26's lambda: the exponent of the cosine. */
-    static final int BIPOLE_LAMBDA = 90; // engineering: borrowed from Mingolla, Ross and Grossberg 1999 eq 26 (RGM), lambda 90
+    static final int BIPOLE_LAMBDA = 90; // engineering: borrowed from Ross, Grossberg and Mingolla 2000 eq 26 (RGM), lambda 90
 
     /** RGM eq 26's mu: the curvature penalty exp(-mu (n / m^2)^2). */
     static final double BIPOLE_MU = 11; // engineering: borrowed from RGM eq 26, mu 11

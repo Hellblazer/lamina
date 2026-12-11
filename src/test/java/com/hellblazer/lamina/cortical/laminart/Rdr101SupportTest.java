@@ -78,16 +78,22 @@ class Rdr101SupportTest {
         }
     }
 
-    /** The diagnostic itself: the first 36 c2b3 stimuli with their distractors, V1 and V2, the measured spread, the production K = 12 kernel. Prints r. */
+    /** The c2b3 seed of record (RDR-101: the stimuli of the K = 2 and K = 6 runs). */
+    static final long SEED_OF_RECORD = 2001;
+
+    /**
+     * The diagnostic itself: the first 36 c2b3 stimuli of seed 2001, V1 and V2, the measured spread, the production K = 12 kernel.
+     * Prints r with the picture's distractors as sources and without.
+     */
     @Test
-    void theDiagnosticPrintsRInV1AndV2() {
+    void theDiagnosticPrintsRInV1AndV2AtTheSeedOfRecord() {
         float[][] spread = Rdr101Support.measuredSpread(G);
         for (boolean v2 : new boolean[] {false, true}) {
             var h = LaminartOrientations.kernels(LaminartGateRuns.kernels(Bin.CENTRE, v2), 12).h();
-            for (long seed = 1; seed <= 3; seed++) {
-                var c = Rdr101Support.contrast(G, seed, 36, h, spread);
-                System.out.printf(Locale.ROOT, "RDR-101 support diagnostic, %s, first 36 c2b3 stimuli, seed %d, with distractors: C0 %.4f C30 %.4f C60 %.4f r = (C30 - C60)/C0 = %.4f%n",
-                                  v2 ? "V2" : "V1", seed, c.c0(), c.c30(), c.c60(), c.r());
+            for (boolean distractors : new boolean[] {true, false}) {
+                var c = Rdr101Support.contrast(G, SEED_OF_RECORD, 36, h, spread, distractors);
+                System.out.printf(Locale.ROOT, "RDR-101 support diagnostic, %s, first 36 c2b3 stimuli, seed %d, %s: C0 %.4f C30 %.4f C60 %.4f r = (C30 - C60)/C0 = %.4f%n",
+                                  v2 ? "V2" : "V1", SEED_OF_RECORD, distractors ? "with distractors" : "no distractors", c.c0(), c.c30(), c.c60(), c.r());
                 assertTrue(Double.isFinite(c.r()));
             }
         }

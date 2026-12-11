@@ -16,7 +16,7 @@ import static com.hellblazer.lamina.cortical.laminart.LaminartCapability.rng;
  * target coverage times source coverage times the kernel weight at their displacement, divided by the target's total coverage;
  * the neighbour's activity is spread over planes by {@code planeSpread[its plane][plane]}, and the target is in its own plane.
  * {@code C_beta} is the collinear arm's support minus the staggered arm's, in the units of the collinear arm's support at 0
- * degrees. With {@code distractors} the picture's distractors are further sources of every target (each in its nearest plane).
+ * degrees. With {@code distractors} the picture's distractors are further sources of every target, spread over planes by {@code planeSpread} like the path neighbours.
  */
 final class Rdr101Support {
 

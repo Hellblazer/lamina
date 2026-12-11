@@ -28,7 +28,7 @@ import com.hellblazer.lamina.cortical.pathway.WeightedSum;
  * <p>Oriented simple and complex cells (eqs 8-12): algebraic, from v. Eq 8 rectifies the kernel, [D]+, and sums
  * over positions; eq 9 the same with [-D]+ over the off signal; eq 11 S = gamma [R + L - |R - L|]+; eq 12
  * C_k = S_k + S_(k+K). D is eq 10's difference of offset Gaussians, sigma2 = 0.5, offset sigma2 / 2, angle
- * pi k / K, with (i, j) read as (column, row), cut at radius 3. S and C have no kit form (a WeightedSum assigns, it
+ * pi k / K, with (i, j) read as (column, row), cut at radius 3 (K = 2; the elongated K = 12 filter, radius 5). S and C have no kit form (a WeightedSum assigns, it
  * does not take a min), so they are circuit code here, over preallocated buffers.
  */
 public final class LaminartFrontEnd {

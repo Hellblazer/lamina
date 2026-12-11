@@ -10,7 +10,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /**
  * RDR-101 Step 4: H at K = 12, {@link LaminartOrientations#bipole}. Each test names the term it checks: h(d) is the centre column
  * of R&G 2001 Fig 8 (the kernel files; the value rule is {@link LaminartData}'s, (e + 0.5) cmax / 64, 0 for e = 0), c is
- * Mingolla, Ross and Grossberg 1999 eq 26 (RGM) as RDR-101 reads it, and the circuit's sum is eq 20's sum H F(z).
+ * Ross, Grossberg and Mingolla 2000 eq 26 (RGM) as RDR-101 reads it, and the circuit's sum is eq 20's sum H F(z).
  */
 class LaminartBipoleTest {
 
@@ -178,5 +178,56 @@ class LaminartBipoleTest {
         // another plane at the same cell gets a different, smaller sum, and cells with no source in range get 0
         assertTrue(circ.v1().scratch()[hF + lat.index(4, 4, plane(0))] < got);
         assertEquals(0.0, circ.v1().scratch()[hF + lat.index(0, 0, pt)], 0.0, "no source within the kernel's reach"); // (4, 8) is 8.9 away
+    }
+
+    /**
+     * The circuit wires H as (source r, target k). The pair above is swap-symmetric (planes 4 and 8 at (0, 4) give one weight both
+     * ways), so it cannot tell r from k; source plane 7 onto target plane 6 five columns away has about half the weight of the
+     * reverse (6 onto 7), and the scratch must follow the first.
+     */
+    @Test
+    void theCircuitsHWiringIsSourceThenTargetOnAnAsymmetricPair() {
+        var lat = new LaminartLattice(9, 9, 12);
+        var two1 = LaminartGateRuns.kernels(Bin.CENTRE, false);
+        var k1 = LaminartOrientations.kernels(two1, 12);
+        var circ = new LaminartCircuit(lat, 1, k1, LaminartOrientations.kernels(LaminartGateRuns.kernels(Bin.CENTRE, true), 12));
+        int z = circ.stateOffsets()[3], hF = circ.scratchOffsets()[4];
+        float gamma = LaminartCircuit.Options.PRINT.gamma();
+        // source plane 7 at (4, 7), target plane 6 at (4, 2): source minus target is (0, 5)
+        circ.v1().state()[z + lat.index(4, 7, 7)] = .9f;
+        circ.solve();
+        double forward = k1.h().at(7, 6, 0, 5), reverse = k1.h().at(6, 7, 0, 5);
+        assertTrue(Math.abs(forward - reverse) > 1e-3, "the pair is asymmetric: " + forward + " against " + reverse);
+        double got = circ.v1().scratch()[hF + lat.index(4, 2, 6)];
+        assertEquals(forward * (.9f - gamma), got, 1e-6, "H F(z), source 7 onto target 6");
+        assertTrue(Math.abs(reverse * (.9f - gamma) - got) > 1e-4, "not the swapped weight");
+    }
+
+    /**
+     * At the same cell (m = n = 0) the table's "factor 1" is the limit along n = 0, which for another plane is
+     * cos^90(theta_r - theta_k): h(0) for the same plane, 0.0442 h(0) one plane (15 degrees) away, and for two planes away
+     * (30 degrees, 2.4e-6) below the drop rule, so 0 in the lattice kernel. The continuous weight shows the tail the lattice drops.
+     */
+    @Test
+    void theSameCellCrossPlaneTapsAreTheCosinePowerOfTheOrientationDifference() {
+        for (boolean v2 : new boolean[] {false, true}) {
+            double[] radial = radial(v2);
+            var h = LaminartOrientations.bipole(radial, 12);
+            for (int t = 0; t < 12; t++) {
+                String at = "target " + t + (v2 ? " V2" : " V1");
+                assertEquals(radial[0], h.at(t, t, 0, 0), 1e-12, "same plane, " + at);
+                for (int sign : new int[] {-1, 1}) {
+                    int near = Math.floorMod(t + sign, 12), far = Math.floorMod(t + 2 * sign, 12);
+                    assertEquals(Math.pow(Math.cos(Math.PI / 12), 90) * radial[0], h.at(near, t, 0, 0), 1e-12, "one plane, source " + near + ", " + at);
+                    assertEquals(.0442, h.at(near, t, 0, 0) / radial[0], 5e-5, "0.0442 of h(0), source " + near + ", " + at);
+                    assertEquals(0.0, h.at(far, t, 0, 0), 0.0, "two planes: dropped, source " + far + ", " + at);
+                    assertEquals(Math.pow(Math.cos(Math.PI / 6), 90) * radial[0], LaminartOrientations.bipoleWeight(radial, 12, far, t, 0, 0), 1e-15,
+                                 "two planes, continuous, source " + far + ", " + at);
+                }
+                for (int s = 0; s < 12; s++) {
+                    if (Math.min(Math.floorMod(s - t, 12), Math.floorMod(t - s, 12)) > 2) assertEquals(0.0, h.at(s, t, 0, 0), 0.0, "beyond two planes, " + at);
+                }
+            }
+        }
     }
 }

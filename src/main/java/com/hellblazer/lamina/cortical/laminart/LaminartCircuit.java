@@ -112,7 +112,7 @@ public final class LaminartCircuit {
      * The cross-orientation controls of RDR-101 at K = 12: {@code competitionGain} is A_m, the gain of eq 20's orientation
      * competition m (Bhatt 2007 A.28; Step 5), and {@code normalizationGain} is the fallback pooled normalization N's gain,
      * 0 (off) or 2.0 (Li 1998 A.6). A circuit at K = 2 takes {@code null}: it is the printed circuit, and a non-null cross there
-     * throws. At K = 12 a null cross is the circuit without the controls.
+     * throws. At K = 12 a null cross throws too; the controls off are {@code new CrossOrientation(0f, 0f)}.
      */
     public record CrossOrientation(float competitionGain, float normalizationGain) {
         public CrossOrientation {
