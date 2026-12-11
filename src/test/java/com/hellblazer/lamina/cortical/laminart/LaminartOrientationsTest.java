@@ -18,39 +18,117 @@ class LaminartOrientationsTest {
     void twoPlanesAreThePrintUnchanged() {
         assertSame(TWO, LaminartOrientations.kernels(TWO, 2));
         assertSame(LaminartCircuit.T_PLUS, LaminartOrientations.tMatrix(LaminartCircuit.T_PLUS, 2));
-        assertEquals(1.0, LaminartOrientations.massScale(2));
     }
 
-    /** The horizontal plane of K is a turn of minus 90 degrees: the two-plane lattice's rot90, an exact permutation of the grid. */
+    static final double[][] WV = LaminartOrientations.crossProfile(12, .84), WM = LaminartOrientations.crossProfile(12, 2.5);
+
+    /**
+     * The horizontal plane of K = 12 is a turn of minus 90 degrees: the two-plane lattice's rot90, an exact permutation of the grid.
+     * RDR-101: the same plane is the printed same kernel (A.19's diagonal, no 2/K), the other planes the printed cross kernel times w_v.
+     */
     @Test
-    void theHorizontalPlaneIsTheTwoPlaneHorizontalKernelTimesTheMassScale() {
-        for (int k : new int[] {12}) { // lamina-82r.1: K is 2 or 12; Step 3 rewrites this for K = 12 without the mass scale
-            var many = LaminartOrientations.kernels(TWO, k);
-            double s = LaminartOrientations.massScale(k);
-            int h = k / 2;
-            for (int dr = -TWO.wRadius(); dr <= TWO.wRadius(); dr++) {
-                for (int dc = -TWO.wRadius(); dc <= TWO.wRadius(); dc++) {
-                    // source vertical or horizontal, target horizontal: the same two-plane entries (0 to 1 cross, 1 to 1 same)
-                    assertEquals(s * TWO.wPlus().at(1, 1, dr, dc), many.wPlus().at(h, h, dr, dc), 1e-12, "W+ same " + k);
-                    assertEquals(s * TWO.wPlus().at(0, 1, dr, dc), many.wPlus().at(0, h, dr, dc), 1e-12, "W+ cross " + k);
-                    assertEquals(s * TWO.wMinus().at(1, 1, dr, dc), many.wMinus().at(h, h, dr, dc), 1e-12, "W- same " + k);
-                    // target vertical: unturned
-                    assertEquals(s * TWO.wPlus().at(0, 0, dr, dc), many.wPlus().at(0, 0, dr, dc), 1e-12, "W+ vertical " + k);
-                    assertEquals(s * TWO.wPlus().at(1, 0, dr, dc), many.wPlus().at(h, 0, dr, dc), 1e-12, "W+ vertical cross " + k);
+    void theHorizontalPlaneIsTheTwoPlaneHorizontalKernelAndTheVerticalIsUnturned() {
+        var many = LaminartOrientations.kernels(TWO, 12);
+        int h = 6;
+        for (int dr = -TWO.wRadius(); dr <= TWO.wRadius(); dr++) {
+            for (int dc = -TWO.wRadius(); dc <= TWO.wRadius(); dc++) {
+                assertEquals(TWO.wPlus().at(1, 1, dr, dc), many.wPlus().at(h, h, dr, dc), 1e-7, "W+ same, target horizontal");
+                assertEquals(TWO.wMinus().at(1, 1, dr, dc), many.wMinus().at(h, h, dr, dc), 1e-7, "W- same, target horizontal");
+                assertEquals(TWO.wPlus().at(0, 0, dr, dc), many.wPlus().at(0, 0, dr, dc), 1e-7, "W+ same, target vertical");
+                for (int r = 0; r < 12; r++) {
+                    if (r != h) assertEquals(WV[r][h] * TWO.wPlus().at(0, 1, dr, dc), many.wPlus().at(r, h, dr, dc), 1e-7, "W+ cross to horizontal from " + r);
+                    if (r != 0) assertEquals(WV[r][0] * TWO.wPlus().at(1, 0, dr, dc), many.wPlus().at(r, 0, dr, dc), 1e-7, "W+ cross to vertical from " + r);
                 }
             }
-            for (int dr = -TWO.hRadius(); dr <= TWO.hRadius(); dr++) {
-                for (int dc = -TWO.hRadius(); dc <= TWO.hRadius(); dc++) {
-                    assertEquals(TWO.h().at(0, 0, dr, dc), many.h().at(0, 0, dr, dc), 1e-12, "H vertical " + k);
-                }
+        }
+        for (int dr = -TWO.hRadius(); dr <= TWO.hRadius(); dr++) {
+            for (int dc = -TWO.hRadius(); dc <= TWO.hRadius(); dc++) {
+                assertEquals(TWO.h().at(0, 0, dr, dc), many.h().at(0, 0, dr, dc), 1e-12, "H vertical");
             }
         }
     }
 
-    /** Every target receives the two-plane circuit's total weight from a uniform source activity, in W+, W- and T. */
+    /** RDR-101 Step 3, eqs 17-19 (W+, W-) and eqs 20-21 (T+, T-): at every target plane the same-plane entry is the printed one, turned or interpolated. */
+    @Test
+    void theSamePlaneIsThePrintedSameOrientationValueAtEveryTarget() {
+        var many = LaminartOrientations.kernels(TWO, 12);
+        for (int t = 0; t < 12; t++) {
+            double[] wp = LaminartOrientations.turned(TWO.wPlus(), TWO.wRadius(), 0, t, 12), wm = LaminartOrientations.turned(TWO.wMinus(), TWO.wRadius(), 0, t, 12);
+            int n = 2 * TWO.wRadius() + 1;
+            for (int dr = -TWO.wRadius(); dr <= TWO.wRadius(); dr++) {
+                for (int dc = -TWO.wRadius(); dc <= TWO.wRadius(); dc++) {
+                    int i = n * (dr + TWO.wRadius()) + dc + TWO.wRadius();
+                    assertEquals(wp[i], many.wPlus().at(t, t, dr, dc), 0, "W+ same, target " + t);
+                    assertEquals(wm[i], many.wMinus().at(t, t, dr, dc), 0, "W- same, target " + t);
+                }
+            }
+            // the turn keeps the printed mass: the same plane carries the full printed same mass, not 2/K of it
+            assertEquals(mass(TWO.wPlus(), 0, 0, TWO.wRadius()), mass(many.wPlus(), t, t, TWO.wRadius()), 1e-6 * mass(TWO.wPlus(), 0, 0, TWO.wRadius()), "W+ same mass " + t);
+            assertEquals(mass(TWO.wMinus(), 0, 0, TWO.wRadius()), mass(many.wMinus(), t, t, TWO.wRadius()), 1e-6 * Math.abs(mass(TWO.wMinus(), 0, 0, TWO.wRadius())), "W- same mass " + t);
+            double c = Math.cos(Math.toRadians(180. * t / 12)), v = c * c;
+            for (float[][] t2 : new float[][][] {LaminartCircuit.T_PLUS, LaminartCircuit.T_MINUS}) {
+                var tk = LaminartOrientations.tMatrix(t2, 12);
+                assertEquals((float) (v * t2[0][0] + (1 - v) * t2[1][1]), tk[t][t], 1e-6, "T same (interpolated printed diagonal), target " + t);
+            }
+        }
+    }
+
+    /** The other planes together carry the printed cross mass, W+ and W- (eqs 17-19) and T+ and T- (eqs 20-21), to 1e-6. */
+    @Test
+    void theCrossWeightsOverOtherPlanesSumToThePrintedCrossMass() {
+        var many = LaminartOrientations.kernels(TWO, 12);
+        double cp = mass(TWO.wPlus(), 1, 0, TWO.wRadius()), cm = mass(TWO.wMinus(), 1, 0, TWO.wRadius());
+        assertEquals(cp, mass(TWO.wPlus(), 0, 1, TWO.wRadius()), 1e-9 * cp, "the printed cross kernels have one mass");
+        for (int t = 0; t < 12; t++) {
+            double sp = 0, sm = 0;
+            for (int r = 0; r < 12; r++) {
+                if (r == t) continue;
+                sp += mass(many.wPlus(), r, t, TWO.wRadius());
+                sm += mass(many.wMinus(), r, t, TWO.wRadius());
+            }
+            assertEquals(cp, sp, 1e-6 * cp, "W+ cross mass, target " + t);
+            assertEquals(cm, sm, 1e-6 * Math.abs(cm), "W- cross mass, target " + t);
+        }
+        for (float[][] t2 : new float[][][] {LaminartCircuit.T_PLUS, LaminartCircuit.T_MINUS}) {
+            var tk = LaminartOrientations.tMatrix(t2, 12);
+            for (int t = 0; t < 12; t++) {
+                double c = Math.cos(Math.toRadians(180. * t / 12)), v = c * c;
+                double off = v * t2[1][0] + (1 - v) * t2[0][1], sum = 0;
+                for (int r = 0; r < 12; r++) if (r != t) sum += tk[r][t];
+                assertEquals(off, sum, 1e-6 * off, "T cross mass, target " + t);
+            }
+        }
+    }
+
+    /** A.19's profile: sums to 1 over the other planes, zero diagonal, peak at the perpendicular, symmetric, shift-invariant. */
+    @Test
+    void theCrossProfileIsA19sPerpendicularPeakedWeight() {
+        for (double omega : new double[] {.84, 2.5}) {
+            var w = LaminartOrientations.crossProfile(12, omega);
+            for (int t = 0; t < 12; t++) {
+                double sum = 0;
+                int arg = -1;
+                for (int r = 0; r < 12; r++) {
+                    sum += w[r][t];
+                    if (arg < 0 || w[r][t] > w[arg][t]) arg = r;
+                    assertEquals(w[t][r], w[r][t], 1e-15, "symmetric");
+                    assertEquals(w[(r + 1) % 12][(t + 1) % 12], w[r][t], 1e-15, "shift invariant");
+                }
+                assertEquals(1.0, sum, 1e-12, "omega " + omega + " target " + t);
+                assertEquals(0.0, w[t][t], 0, "diagonal");
+                assertEquals((t + 6) % 12, arg, "peak at the perpendicular plane, omega " + omega);
+            }
+        }
+        // A.19: exp(-(K/2 - d)^2 / (2 omega^2)) before normalising; the ratio of two entries is checkable by hand
+        var w = LaminartOrientations.crossProfile(12, .84);
+        assertEquals(Math.exp(-(1.0) / (2 * .84 * .84)), w[5][0] / w[6][0], 1e-12, "d = 5 against d = 6");
+        assertEquals(Math.exp(-(1.0) / (2 * .84 * .84)), w[7][0] / w[6][0], 1e-12, "the circular distance: plane 7 is d = 5 from plane 0");
+    }
+
+    /** Every target receives the two-plane circuit's total weight from a uniform source activity, in W+, W- and T: the same plane's printed mass and the other planes' printed cross mass, with no 2/K factor. */
     @Test
     void aTargetReceivesTheTwoPlaneMass() {
-        for (int k : new int[] {12}) { // lamina-82r.1: the K = 4 and K = 6 cases are gone with the K guard; Step 3 rewrites this for K = 12
+        for (int k : new int[] {12}) {
             var many = LaminartOrientations.kernels(TWO, k);
             for (int t = 0; t < k; t++) {
                 double wp = 0, wm = 0;

@@ -515,4 +515,66 @@ class LaminartFrontEndTest {
         }
         System.out.println(report);
     }
+
+    /** RDR-101 Step 3: S_12 is computed by the production front end at K = 12 and exceeds 1; it is 1 at K = 2. */
+    @Test
+    void s12IsComputedAtConstructionAndExceedsOne() {
+        var front = new LaminartFrontEnd(new LaminartLattice(9, 9, 12), 1);
+        System.out.println("S_12 = " + front.s12());
+        assertTrue(front.s12() > 1, "S_12 " + front.s12());
+        assertEquals(front.s12(), new LaminartFrontEnd(new LaminartLattice(5, 7, 12), 2).s12(), 0, "one value for every K = 12 front end");
+        assertEquals(1.0, new LaminartFrontEnd(new LaminartLattice(9, 9, 2), 1).s12(), 0);
+        // S_12 against the test's own edge: the summed complex response at the edge's centre cell over plane 0's
+        var lat = new LaminartLattice(31, 31, 12);
+        float[] im = stepEdge(lat, 0);
+        var f = new LaminartFrontEnd(lat, 1);
+        int n = lat.planeCells();
+        float[] up = new float[n], um = new float[n], v = new float[2 * n], c = new float[lat.cells()];
+        f.retina(im, 0, up, um, 0);
+        for (int i = 0; i < n; i++) {
+            v[i] = up[i] / (1 + up[i]);
+            v[n + i] = um[i] / (1 + um[i]);
+        }
+        f.simpleCells(v, 0, n, c, 0);
+        double sum = 0;
+        for (int k = 0; k < 12; k++) sum += c[lat.index(15, 15, k)];
+        assertEquals(sum / c[lat.index(15, 15, 0)], f.s12(), 1e-4 * f.s12(), "S_12 from the edge on plane 0's axis, read at the centre cell");
+    }
+
+    /** Eqs 6 and 7 at K = 12 are the printed C1 sum_k x and C2 sum_pqk G x times 1 / S_12, through the production WeightedSum; at K = 2 they are the printed sums. */
+    @Test
+    void eqs6And7AtTwelvePlanesAreThePrintedSumsOverS12() {
+        for (int planes : new int[] {2, 12}) {
+            var lat = new LaminartLattice(7, 8, planes);
+            var front = new LaminartFrontEnd(lat, 1);
+            int n = lat.planeCells(), nk = lat.cells();
+            var rnd = new Random(7);
+            float[] x = new float[nk];
+            for (int i = 0; i < nk; i++) x[i] = rnd.nextFloat();
+            float[][] t = new float[Source.TABLE_SIZE][];
+            t[Source.CUR] = x;
+            t[Source.SCRATCH] = new float[2 * n];
+            for (WeightedSum w : front.feedback(Source.cur(0), 0, n)) {
+                var pass = new SumPass(w, 1);
+                pass.run(t, new float[pass.tmpSize()]);
+            }
+            double inv = 1 / front.s12();
+            for (int r = 0; r < lat.rows(); r++) {
+                for (int c = 0; c < lat.cols(); c++) {
+                    double a = 0, b = 0;
+                    for (int k = 0; k < planes; k++) {
+                        a += x[lat.index(r, c, k)]; // eq 6: A = C1 sum_k x
+                        for (int p = Math.max(0, r - 4); p <= Math.min(lat.rows() - 1, r + 4); p++) {
+                            for (int q = Math.max(0, c - 4); q <= Math.min(lat.cols() - 1, c + 4); q++) {
+                                b += LaminartFrontEnd.gauss(p - r, q - c) * x[lat.index(p, q, k)]; // eq 7: B = C2 sum_pqk G x_pqk
+                            }
+                        }
+                    }
+                    int j = lat.planeIndex(r, c);
+                    assertEquals(LaminartFrontEnd.C1 * a * inv, t[Source.SCRATCH][j], 1e-5 * Math.abs(LaminartFrontEnd.C1 * a * inv) + 1e-6, "A, K " + planes);
+                    assertEquals(LaminartFrontEnd.C2 * b * inv, t[Source.SCRATCH][n + j], 1e-5 * Math.abs(LaminartFrontEnd.C2 * b * inv) + 1e-6, "B, K " + planes);
+                }
+            }
+        }
+    }
 }

@@ -20,15 +20,16 @@ package com.hellblazer.lamina.cortical.laminart;
  * the horizontal plane is a turn of minus 90, which is the two-plane lattice's own rot90 and an exact permutation of the grid.
  * The support radius is the base kernel's; a rotated square loses its corners beyond that radius, where the digitized kernels
  * are zero anyway.</li>
- * <li>Source orientation. W+ and W- from a source at angle difference D to a target are cos^2(D) times the same-orientation
- * kernel plus sin^2(D) times the cross-orientation kernel (the print's two points, D = 0 and 90 degrees), then the mass
- * scale below. T+ and T- are the same interpolation of the printed diagonal and off-diagonal entries, with the printed
- * diagonal and off-diagonal entries themselves interpolated over the target's angle between the vertical and horizontal target
- * (so the vertical-horizontal asymmetry of the print is kept).</li>
- * <li>Mass. A target sums over source orientations in W+, W-, T+, T-, and eqs 6 and 7 sum x over orientation. With K planes
- * the cos^2 weights sum to K/2 where two planes sum to 1, so every such sum is scaled by 2/K: the total weight a target
- * receives from a uniform source activity is that of the two-plane circuit, and the levers (W+ scale, T+ scale, ...) keep
- * their meaning. H connects a plane to itself and is not scaled. K = 2 reproduces the printed circuit bit for bit.</li>
+ * <li>Source orientation (RDR-101). W+ and W- from source plane r to target plane t: the same plane (r = t) is the printed
+ * same-orientation kernel turned to t; a different plane is the printed cross-orientation kernel turned to t, times
+ * {@link #crossProfile}'s weight w(r, t), which sums to 1 over r != t, so the cross mass is the print's. T+ and T-: the printed
+ * diagonal interpolated over the target's angle between the vertical and horizontal target (so the vertical-horizontal
+ * asymmetry of the print is kept) for r = t, and the printed off-diagonal, interpolated the same way, times the profile for
+ * r != t. The profile is Bhatt, Carpenter and Grossberg 2007 A.19's orientation weight: peaked at the perpendicular plane,
+ * omega 0.84 for W (layer 4, A.18 to A.20) and 2.5 for T (layer 2/3, A.28).</li>
+ * <li>Mass. Every kernel family keeps the print's mass per target: the same plane carries the printed same mass and the
+ * other planes together the printed cross mass. There is no 2/K factor; eqs 6 and 7 at K = 12 carry 1/S_12
+ * ({@link LaminartFrontEnd}) in its place. H connects a plane to itself (Step 4 replaces it). K = 2 is the print.</li>
  * </ul>
  */
 public final class LaminartOrientations {
@@ -51,8 +52,32 @@ public final class LaminartOrientations {
 
     private static final double SNAP = 1e-12; // engineering: a trig value this close to an integer is that integer, so K = 2 is exact
 
-    /** The scale of every sum over source orientation: 2/K; exactly 1 at the print's K = 2. */
-    public static double massScale(int k) { return (double) PRINT_ORIENTATIONS / k; }
+    /** Bhatt, Carpenter and Grossberg 2007 A.19's omega for the layer 4 kernels W+ and W- (A.18 to A.20). */
+    static final double OMEGA_V = .84; // borrowed: Bhatt 2007 A.18-A.20, layer 4
+
+    /** The same omega for the layer 2/3 matrices T+ and T- and the orientation competition (A.28, A.19). */
+    static final double OMEGA_M = 2.5; // borrowed: Bhatt 2007 A.28 with A.19, layer 2/3
+
+    /**
+     * Bhatt 2007 A.19's orientation profile at {@code k} planes, [source r][target t]: for r != t, with d the circular distance
+     * min(|r - t|, k - |r - t|) (the RDR's reading of A.19's min(r - k, O - r + k)), the weight exp(-(k/2 - d)^2 / (2 omega^2)),
+     * peaked at the perpendicular plane (d = k/2), normalised over r != t to sum 1. The diagonal is 0. Symmetric in r and t.
+     */
+    public static double[][] crossProfile(int k, double omega) {
+        double[][] w = new double[k][k];
+        for (int t = 0; t < k; t++) {
+            double sum = 0;
+            for (int r = 0; r < k; r++) {
+                if (r == t) continue;
+                int d = Math.min(Math.abs(r - t), k - Math.abs(r - t));
+                double v = Math.exp(-Math.pow(k / 2.0 - d, 2) / (2 * omega * omega)); // A.19: L, peaked at the perpendicular
+                w[r][t] = v;
+                sum += v;
+            }
+            for (int r = 0; r < k; r++) w[r][t] /= sum; // engineering: the cross mass is the print's
+        }
+        return w;
+    }
 
     /** Plane k's offset-axis angle in degrees from the column axis, pi k / K: 0 for plane 0, 90 for plane K/2. */
     public static double planeDegrees(int plane, int k) { return 180.0 * plane / k; } // engineering: a half turn in degrees
@@ -69,26 +94,21 @@ public final class LaminartOrientations {
         return Math.abs(v - r) < SNAP ? r : v;
     }
 
-    /** cos^2 of the angle between two planes' offset axes: the weight of the same-orientation kernel. */
-    static double same(int source, int target, int k) {
-        double c = snap(Math.cos(Math.toRadians(planeDegrees(source, k) - planeDegrees(target, k))));
-        return snap(c * c);
-    }
-
     /**
-     * The K-plane T matrix [source][target] (K = 2 or 12, else {@link IllegalArgumentException}) from the printed two-plane one: the printed entries interpolated over the target's
-     * angle (diagonal and off-diagonal) and over the source-target angle, times {@link #massScale}. K = 2 returns {@code t2}.
+     * The K-plane T matrix [source][target] (K = 2 or 12, else {@link IllegalArgumentException}) from the printed two-plane
+     * one: the printed diagonal, interpolated over the target's angle, for the same plane, and the printed off-diagonal,
+     * interpolated the same way, times {@link #crossProfile} (omega {@link #OMEGA_M}) for the other planes. K = 2 returns {@code t2}.
      */
     public static float[][] tMatrix(float[][] t2, int k) {
         if (checked(k) == PRINT_ORIENTATIONS) return t2;
         float[][] out = new float[k][k];
+        double[][] profile = crossProfile(k, OMEGA_M);
         for (int target = 0; target < k; target++) {
             double c = snap(Math.cos(turn(target, k))), v = snap(c * c), h = 1 - v; // vertical and horizontal share of the target
             double diag = v * t2[0][0] + h * t2[1][1];
             double off = v * t2[1][0] + h * t2[0][1];
             for (int source = 0; source < k; source++) {
-                double w = same(source, target, k);
-                out[source][target] = (float) (massScale(k) * lerp(off, diag, w));
+                out[source][target] = (float) (source == target ? diag : off * profile[source][target]);
             }
         }
         return out;
@@ -114,21 +134,20 @@ public final class LaminartOrientations {
     private static double lerp(double a, double b, double t) { return a + t * (b - a); }
 
     /**
-     * Tables [source][target][offset] of one kernel family. {@code mixed}: W+ or W- (same and cross kernel blended by source
-     * angle, mass scaled); otherwise H (the vertical plane's kernel, source = target only, the rest zero).
+     * Tables [source][target][offset] of one kernel family. {@code mixed}: W+ or W- (the turned same kernel for the same plane,
+     * the turned cross kernel times {@link #crossProfile}'s weight for the others); otherwise H (the vertical plane's kernel,
+     * source = target only, the rest zero).
      */
     private static double[][][] oriented(LaminartLattice.OrientedWeight two, int radius, int k, boolean mixed) {
         int n = 2 * radius + 1; // engineering: the kernel's side
         double[][][] out = new double[k][k][n * n + 1];
+        double[][] profile = mixed ? crossProfile(k, OMEGA_V) : null;
         for (int target = 0; target < k; target++) {
             double[] same = turned(two, radius, 0, target, k), cross = mixed ? turned(two, radius, 1, target, k) : null;
             for (int source = 0; source < k; source++) {
                 if (!mixed && source != target) continue;
-                double w = mixed ? same(source, target, k) : 1.0, scale = mixed ? massScale(k) : 1.0;
                 for (int i = 0; i < n * n; i++) {
-                    double v = w * same[i];
-                    if (mixed && w != 1.0) v += cross[i] * (1 - w);
-                    out[source][target][i] = scale * v;
+                    out[source][target][i] = !mixed || source == target ? same[i] : profile[source][target] * cross[i];
                 }
             }
         }
@@ -141,7 +160,7 @@ public final class LaminartOrientations {
      * unturned kernel's mass: bilinear sampling of the one-pixel-wide lines these kernels are gains or loses up to a tenth of
      * their mass on a lattice (most at 45 degrees), which would make the planes unequal.
      */
-    private static double[] turned(LaminartLattice.OrientedWeight two, int radius, int source, int target, int k) {
+    static double[] turned(LaminartLattice.OrientedWeight two, int radius, int source, int target, int k) {
         int n = 2 * radius + 1; // engineering: the kernel's side
         double a = turn(target, k), ca = snap(Math.cos(a)), sa = snap(Math.sin(a));
         double[] t = new double[n * n];

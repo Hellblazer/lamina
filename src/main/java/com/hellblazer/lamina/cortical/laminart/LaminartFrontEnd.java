@@ -90,6 +90,39 @@ public final class LaminartFrontEnd {
     /** The rows of eq 8's [D^(k)]+ (or eq 9's [-D^(k)]+ when not {@code positive}), k = 0 .. 2K - 1: for tests of the filters. */
     SparseRows lobe(int k, boolean positive) { return positive ? dPos[k] : dNeg[k]; }
 
+    /** S_12 (RDR-101 Step 3), 1 at K = 2: see {@link S12}. */
+    public double s12() { return lattice.orientations() == LaminartOrientations.TWELVE_ORIENTATIONS ? S12.VALUE : 1; }
+
+    /**
+     * S_12: the summed complex-cell response of all 12 planes to a straight edge on a plane's axis, over that plane's own
+     * response, from this class's own K = 12 front end (engineering, RDR-101: eqs 6 and 7 are multiplied by 1 / S_12, so one edge
+     * adds one plane's worth to A and B as at K = 2). Site: a 31 x 31 lattice, a unit-contrast vertical step edge through the
+     * centre cell (15, 15) (plane 0's axis; 8 x 8 coverage per cell), v the feedback-free equilibrium of eq 4 (v = u / (1 + u)),
+     * C of eq 12 read at the centre cell. Computed once, from the production retina and simple cells.
+     */
+    private static final class S12 {
+        static final double VALUE = measure();
+
+        private static double measure() {
+            var lat = new LaminartLattice(31, 31, LaminartOrientations.TWELVE_ORIENTATIONS);
+            var front = new LaminartFrontEnd(lat, 1);
+            int n = lat.planeCells(), centre = lat.planeIndex(15, 15);
+            float[] image = new float[n], up = new float[n], um = new float[n], v = new float[2 * n], c = new float[lat.cells()];
+            for (int r = 0; r < 31; r++) {
+                for (int q = 0; q < 31; q++) image[r * 31 + q] = q > 15 ? 1f : q == 15 ? .5f : 0f; // the 8 x 8 coverage of an edge at the cell's centre
+            }
+            front.retina(image, 0, up, um, 0);
+            for (int i = 0; i < n; i++) {
+                v[i] = up[i] / (1 + up[i]); // eq 4 at equilibrium with A = B = 0
+                v[n + i] = um[i] / (1 + um[i]);
+            }
+            front.simpleCells(v, 0, n, c, 0);
+            double sum = 0;
+            for (int k = 0; k < lat.orientations(); k++) sum += c[k * n + centre];
+            return sum / c[centre];
+        }
+    }
+
     /** Eq 3: G at source minus target offset. */
     static double gauss(int dr, int dc) {
         return Math.exp(-(dr * dr + dc * dc) / (2 * SIGMA1 * SIGMA1)) / (2 * Math.PI * SIGMA1 * SIGMA1); // eq 3 p. 20
@@ -167,7 +200,7 @@ public final class LaminartFrontEnd {
     /** Eqs 6 and 7: A = C1 sum_k x into scratch {@code aOut}, B = C2 sum_pqk G x_pqk into {@code bOut}. */
     public WeightedSum[] feedback(Source x, int aOut, int bOut) {
         Term xt = new Linear(1f, x);
-        double sum = LaminartOrientations.massScale(lattice.orientations()); // lamina-jho: a sum over K planes carries the two-plane mass; 1 at K = 2
+        double sum = 1 / s12(); // RDR-101: at K = 12 a sum over the planes carries one plane's worth of an edge (S_12); 1 at K = 2, the print
         return new WeightedSum[] {new WeightedSum(xt, lattice.planeFromOriented(0, (dr, dc) -> C1 * sum), aOut),
                                   new WeightedSum(xt, lattice.planeFromOriented(G_RADIUS, (dr, dc) -> C2 * sum * gauss(dr, dc)),
                                                   bOut)};
