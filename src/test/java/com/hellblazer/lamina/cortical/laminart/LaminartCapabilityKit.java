@@ -157,11 +157,23 @@ final class LaminartCapabilityKit {
     // ------------------------------------------------------------------ C1
 
     static C1Sample c1Start(Setting st, int type, long seed, int idx) {
+        var kit = startKit(st, Scene.Raster.blank(C1_ROWS, C1_COLS), type, seed, idx);
+        var run = drive(kit, 1500, 1e-6, (k, rate) -> k.snap().max() <= THRESH && rate <= 1e-4);
+        double mx = run.kit().snap().max();
+        return new C1Sample(type == 0 ? "speckle" : "strip", idx, !run.diverged() && mx <= THRESH, mx, run.t(), run.converged());
+    }
+
+    /**
+     * The kit on {@code scene} with {@link #c1Start}'s start state of (type, seed, idx), not yet driven. The draws are those of the
+     * C1 lattice's stream {@code rng(seed, 100 * type + idx)}, laid on the scene's own lattice; the ghost strips (type 1) are
+     * placed on the C1 lattice and need it.
+     */
+    static Kit startKit(Setting st, Scene.Raster scene, int type, long seed, int idx) {
+        if (type == 1 && (scene.rows() != C1_ROWS || scene.cols() != C1_COLS)) throw new IllegalArgumentException("the strips are placed on the C1 lattice");
         var rng = rng(seed, 100 * type + idx);
-        var blank = Scene.Raster.blank(C1_ROWS, C1_COLS);
-        var kit = new Kit(st, blank, 0, 0, 0);
+        var kit = new Kit(st, scene, 0, 0, 0);
         if (st.orientations() == K) {
-            var donor = st.build(blank, 0, 0, 0); // the copy only draws the start state; the kit runs it
+            var donor = st.build(scene, 0, 0, 0); // the copy only draws the start state; the kit runs it
             perturbStart(donor, type, rng);
             kit.put(false, donor.v1.m, donor.v1.z, donor.v1.s);
             kit.put(true, donor.v2.m, donor.v2.z, donor.v2.s);
@@ -171,9 +183,7 @@ final class LaminartCapabilityKit {
             kit.put(false, a[0][1], a[0][0], a[0][2]);
             kit.put(true, a[1][1], a[1][0], a[1][2]);
         }
-        var run = drive(kit, 1500, 1e-6, (k, rate) -> k.snap().max() <= THRESH && rate <= 1e-4);
-        double mx = run.kit().snap().max();
-        return new C1Sample(type == 0 ? "speckle" : "strip", idx, !run.diverged() && mx <= THRESH, mx, run.t(), run.converged());
+        return kit;
     }
 
     static C1Sample c1Offset(Setting st, long seed, int idx) {

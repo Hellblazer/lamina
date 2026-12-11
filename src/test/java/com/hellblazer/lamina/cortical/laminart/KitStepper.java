@@ -15,6 +15,11 @@ import java.util.function.Supplier;
  *
  * <p>{@code blank} builds a fresh circuit of the same lattice, kernels, options and stimulus; a {@link #copy()} is that
  * circuit with this member's whole state loaded. The stepper holds the circuit it is given and steps it.
+ *
+ * <p>{@link #v2Only} is the RDR-101 diagnostic "V2 alone, V1 clamped": only m, z and s of V2 are perturbable, and after every
+ * step V1's whole state (LGN, m, z, s, x, y, C) is put back to the settled values it was built with and the equilibria are
+ * solved again, so V2 reads a V1 that never moves. Both areas step from the same state (phase A of both reads the slab before
+ * either writes), so V2 never sees V1's step within the step it is clamped in.
  */
 final class KitStepper implements Rdr098Stability.Stepper {
 
@@ -22,24 +27,44 @@ final class KitStepper implements Rdr098Stability.Stepper {
     private final Supplier<LaminartCircuit> blank;
     private final int member, nk, slabs;
     private final int[] offsets; // the slab offset of each of the up to six variable groups, in cells
+    private final boolean v2Only;
+    private final float[] clamp; // V1's whole state for this member when v2Only, else null
 
     /** @param loaded the circuit holding the settled state; @param blank a fresh circuit, same build; @param member the batch member */
     KitStepper(LaminartCircuit loaded, Supplier<LaminartCircuit> blank, int member) {
+        this(loaded, blank, member, false);
+    }
+
+    /** V2 alone with V1 held at the state {@code loaded} has now. */
+    static KitStepper v2Only(LaminartCircuit loaded, Supplier<LaminartCircuit> blank, int member) {
+        return new KitStepper(loaded, blank, member, true);
+    }
+
+    private KitStepper(LaminartCircuit loaded, Supplier<LaminartCircuit> blank, int member, boolean v2Only) {
         if (member < 0 || member >= loaded.batch()) throw new IllegalArgumentException("member " + member + " of batch " + loaded.batch());
         this.circ = loaded;
         this.blank = blank;
         this.member = member;
+        this.v2Only = v2Only;
         int[] o1 = loaded.stateOffsets(), o2 = loaded.v2StateOffsets();
         this.nk = o1[3] - o1[2]; // m and z are one plane-set apart
         boolean withV2 = loaded.v2().stateSize() > 0;
-        this.slabs = withV2 ? 6 : 3;
-        this.offsets = withV2 ? new int[] {o1[2], o1[3], o1[4], o2[0], o2[1], o2[2]} : new int[] {o1[2], o1[3], o1[4]};
+        if (v2Only && !withV2) throw new IllegalArgumentException("V2 alone needs a V2");
+        this.slabs = v2Only ? 3 : withV2 ? 6 : 3;
+        this.offsets = v2Only ? new int[] {o2[0], o2[1], o2[2]}
+                              : withV2 ? new int[] {o1[2], o1[3], o1[4], o2[0], o2[1], o2[2]} : new int[] {o1[2], o1[3], o1[4]};
+        if (v2Only) {
+            clamp = new float[loaded.v1().stateSize()];
+            loaded.v1().read(member, clamp, 0);
+        } else {
+            clamp = null;
+        }
     }
 
     /** The circuit this stepper steps; a test reads the variables a perturbation must not touch. */
     LaminartCircuit circuit() { return circ; }
 
-    private float[] slab(int group) { return group < 3 ? circ.v1().state() : circ.v2().state(); }
+    private float[] slab(int group) { return v2Only || group >= 3 ? circ.v2().state() : circ.v1().state(); }
 
     @Override public int size() { return slabs * nk; }
 
@@ -72,6 +97,10 @@ final class KitStepper implements Rdr098Stability.Stepper {
     @Override public double step(double dt) {
         double[] before = get();
         circ.step((float) dt);
+        if (v2Only) {
+            circ.v1().load(member, clamp, 0);
+            circ.solve(); // V1's x, y, C and the reductions that read them, from the restored V1
+        }
         double[] after = get(); // the slabs swapped: read the current ones again
         double rate = 0;
         for (int i = 0; i < before.length; i++) rate = Math.max(rate, Math.abs(after[i] - before[i]) / dt);
@@ -87,6 +116,6 @@ final class KitStepper implements Rdr098Stability.Stepper {
         }
         System.arraycopy(circ.input(), 0, c.input(), 0, circ.input().length);
         c.solve();
-        return new KitStepper(c, blank, member);
+        return new KitStepper(c, blank, member, v2Only); // a clamped copy clamps the V1 it was loaded with: this member's, which has not moved
     }
 }

@@ -432,7 +432,7 @@ final class LaminartC2bRedraw {
         return sb.toString();
     }
 
-    private static double plane(Snap s, boolean area2, int plane, Patch p) {
+    static double plane(Snap s, boolean area2, int plane, Patch p) {
         double sum = 0, w = 0;
         for (int i = 0; i < p.px().length; i++) {
             sum += p.lum()[i] * Math.max(0, s.z(area2, plane, p.px()[i] / s.cols(), p.px()[i] % s.cols()));

@@ -1,0 +1,673 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+package com.hellblazer.lamina.cortical.laminart;
+
+import com.hellblazer.lamina.cortical.laminart.LaminartC2bRedraw.El;
+import com.hellblazer.lamina.cortical.laminart.LaminartC2bRedraw.Geo;
+import com.hellblazer.lamina.cortical.laminart.LaminartCapability.Scene;
+import com.hellblazer.lamina.cortical.laminart.LaminartCapability.Setting;
+import com.hellblazer.lamina.cortical.laminart.LaminartCapability.Snap;
+import com.hellblazer.lamina.cortical.laminart.LaminartCapabilityKit.Kit;
+import com.hellblazer.lamina.cortical.laminart.LaminartCapabilityKit.KitRun;
+import com.hellblazer.lamina.cortical.laminart.Rdr101Spectrum.Estimate;
+
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardOpenOption;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.Callable;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.function.Supplier;
+
+import static com.hellblazer.lamina.cortical.laminart.KitSequentialRun.fmt;
+import static com.hellblazer.lamina.cortical.laminart.KitSequentialRun.parse;
+
+/**
+ * RDR-101 Phase 2 harness (lamina-82r.10): one A_m point, one verification, or the K = 2 reference, for a setting. The design
+ * of record is the RDR's "Calibration of the loop" and Phase 2; this class measures and records, and its pure functions
+ * ({@link #check}, {@link #agree}, {@link #next}) apply the declared target and the declared A_m search to what was recorded.
+ * Nothing here reads a capability bar and nothing here changes a declared number.
+ *
+ * <p>Scenes ({@link Config#DEFAULT}). The line scene is the C2a lattice, 12 x 52, one horizontal line of strength 0.2 on rows 5
+ * and 6 across the whole width, no gap. The blank scene is the C1 lattice, 12 x 36, no input. A line at another angle
+ * ({@link #lineAt}) is the 30-degree diagnostic. Every scene is settled by the kit's {@link LaminartCapabilityKit#drive}: largest
+ * per-step |dz|/dt at most 1e-5, cap t 2500, dt 0.1.
+ *
+ * <p>Eigenvalues. {@link Rdr101Spectrum#leading} over a {@link KitStepper} on the settled state: seed 101001 for a point and the
+ * reference, 101002 for a verification; amplitude 1e-4, or 1e-3 for the amplitude check; the whole circuit, or V2 alone with V1
+ * clamped ({@link KitStepper#v2Only}). A scene that did not settle by the cap is recorded undecided.
+ *
+ * <p>Start family. Five starts, each settled on the blank scene and on the line scene: m, z and s of V1 and V2 all at 0.4, 0.67 and
+ * 0.9, and two speckle starts, which are {@link LaminartCapabilityKit#startKit}'s (C1's stream, seed 1, type 0), indices 0 and 1 for a
+ * point and 2 and 3 for a verification. The speckle draws are C1's, laid on the scene's own lattice (on the blank scene
+ * they are exactly C1's). Unlike C1's own start run the circuit is driven to the declared cap at rate 1e-5, and the end state is
+ * recorded: whether it settled, whether it diverged, t, the largest z of each area, and on the line scene the largest
+ * |z - z_rest| over both areas (z_rest is the state settled from rest on the line scene).
+ *
+ * <p>The output file is one header line, one line per result in a fixed order, and a closing DONE. Each line is appended as it
+ * finishes and a restart skips the results already in the file; a file whose header names another setting, mode, seed or
+ * configuration is refused, as is one whose lines are not the plan's first lines in order. Every value is {@code %.9g}.
+ *
+ * <p>Run: {@code Rdr101Calibration run SETTING MODE OUTFILE [THREADS]}, {@code check K12FILE K2FILE}, or
+ * {@code next AM:RESULT ...} (RESULT is pass, miss or verify-miss; the A_m search's next point from what was tested).
+ */
+final class Rdr101Calibration {
+
+    private Rdr101Calibration() {}
+
+    static final long SEED_POINT = 101001, SEED_VERIFY = 101002;
+    /** Eq 13's Gamma of the setting (not C1's 0.2 THRESH). */
+    static final double GAMMA = 0.2582;
+    /** The line scene's settled z must be within this of the state settled from rest. */
+    static final double LINE_TOL = 1e-3;
+    static final double AMP_LOW = 1e-4, AMP_HIGH = 1e-3;
+    /** The sanity and amplitude checks agree to this share of the reference. */
+    static final double AGREE = 0.1;
+    static final double STRENGTH = .2;
+    /** The uniform starts' level of m, z and s. */
+    static final double[] LEVELS = {.4, .67, .9};
+    static final double AM_MIN = 2.5, AM_MAX = 10, AM_STEP = .25;
+    static final long START_SEED = 1;
+
+    enum Mode {
+        POINT(SEED_POINT), VERIFY(SEED_VERIFY), REFERENCE(SEED_POINT);
+
+        final long seed;
+
+        Mode(long seed) { this.seed = seed; }
+
+        String text() { return name().toLowerCase(Locale.ROOT); }
+
+        static Mode of(String s) {
+            for (var m : values()) if (m.text().equals(s)) return m;
+            throw new IllegalArgumentException("mode: " + s + " (point, verify or reference)");
+        }
+    }
+
+    /** The sizes and caps of a run; {@link #DEFAULT} is the RDR's, a test passes small ones. */
+    record Config(int lineRows, int lineCols, int lineRow, int lineMargin, int blankRows, int blankCols, double capT, int rounds, double tMax,
+                  Geo iso) {
+        static final Config DEFAULT = new Config(LaminartCapability.LINE_ROWS, LaminartCapability.LINE_COLS, LaminartCapability.LINE_ROW, 0,
+                                                 LaminartCapability.C1_ROWS, LaminartCapability.C1_COLS, 2500, 40, 100, LaminartC2bRedraw.DOUBLED);
+
+        String text() {
+            return String.format(Locale.ROOT, "line=%dx%d@%d/%d,blank=%dx%d,cap=%s,rounds=%d,tMax=%s,iso=%s", lineRows, lineCols, lineRow, lineMargin,
+                                 blankRows, blankCols, capT, rounds, tMax, iso.name().replace(' ', '_'));
+        }
+    }
+
+    // ------------------------------------------------------------------ scenes
+
+    static Scene.Raster blankScene(Config c) { return Scene.Raster.blank(c.blankRows(), c.blankCols()); }
+
+    /** The target scene: one horizontal line of strength 0.2 on rows {@code lineRow} and the next, columns margin to cols - margin - 1. */
+    static Scene.Raster lineScene(Config c) { return lineAt(c, 0); }
+
+    /**
+     * A line of thickness 2 through the centre of the line scene's row pair and the middle column, at {@code deg} degrees from
+     * horizontal (positive toward larger row), strength 0.2 scaled by the pixel's coverage (8 x 8 subsamples), across the lattice.
+     * At 0 it is the horizontal line scene itself, cut by the margin.
+     */
+    static Scene.Raster lineAt(Config c, double deg) {
+        double[] im = new double[c.lineRows() * c.lineCols()];
+        if (deg == 0) {
+            for (int r = c.lineRow(); r <= c.lineRow() + 1; r++) {
+                for (int col = c.lineMargin(); col < c.lineCols() - c.lineMargin(); col++) im[r * c.lineCols() + col] = STRENGTH;
+            }
+            return new Scene.Raster(c.lineRows(), c.lineCols(), im);
+        }
+        double cy = c.lineRow() + 1.0, cx = c.lineCols() / 2.0, th = Math.toRadians(deg), ct = Math.cos(th), sn = Math.sin(th);
+        int ss = 8;
+        for (int r = 0; r < c.lineRows(); r++) {
+            for (int col = 0; col < c.lineCols(); col++) {
+                int in = 0;
+                for (int a = 0; a < ss; a++) {
+                    for (int b = 0; b < ss; b++) {
+                        double dy = r + (a + .5) / ss - cy, dx = col + (b + .5) / ss - cx;
+                        if (Math.abs(-dx * sn + dy * ct) <= 1) in++;
+                    }
+                }
+                im[r * c.lineCols() + col] = STRENGTH * in / (ss * ss);
+            }
+        }
+        return new Scene.Raster(c.lineRows(), c.lineCols(), im);
+    }
+
+    // ------------------------------------------------------------------ the start family
+
+    /** A start: uniform at {@code level} (idx -1), or the speckle start of C1's stream at {@code idx}. */
+    record Start(String id, double level, int idx) {
+        boolean uniform() { return idx < 0; }
+    }
+
+    static Start uniform(double level) { return new Start("u" + level, level, -1); }
+
+    static Start speckle(int idx) { return new Start("s" + idx, Double.NaN, idx); }
+
+    /** The family of a mode: three uniform starts and two speckle starts (0 and 1 for a point, 2 and 3 for a verification); the reference runs all four. */
+    static List<Start> family(Mode mode) {
+        var out = new ArrayList<Start>();
+        for (double l : LEVELS) out.add(uniform(l));
+        switch (mode) {
+            case POINT -> {
+                out.add(speckle(0));
+                out.add(speckle(1));
+            }
+            case VERIFY -> {
+                out.add(speckle(2));
+                out.add(speckle(3));
+            }
+            case REFERENCE -> {
+                for (int i = 0; i < 4; i++) out.add(speckle(i));
+            }
+        }
+        return out;
+    }
+
+    /** The kit on {@code scene} holding the start's state, not yet driven. */
+    static Kit startKit(Setting st, Scene.Raster scene, Start s) {
+        if (!s.uniform()) return LaminartCapabilityKit.startKit(st, scene, 0, START_SEED, s.idx());
+        var kit = new Kit(st, scene, 0, 0, 0);
+        double[] v = new double[kit.nk];
+        Arrays.fill(v, s.level());
+        kit.put(false, v, v, v);
+        kit.put(true, v, v, v);
+        return kit;
+    }
+
+    // ------------------------------------------------------------------ the target check (pure)
+
+    /**
+     * One start settled on one scene. {@code scene} is "blank" or "line"; {@code maxDev} is NaN on the blank scene. {@code settled}
+     * is true when the drive reached rate 1e-5 by the cap (on the line scene also that the rest state it is compared with did).
+     */
+    record StartResult(String start, String scene, boolean settled, boolean diverged, double t, double maxZ1, double maxZ2, double maxDev) {
+        double maxZ() { return Math.max(maxZ1, maxZ2); }
+    }
+
+    /** Part 2 for one start on one scene: settled by the cap, not diverged, and the blank's every z at or below Gamma, or the line's within 1e-3 of rest. */
+    static boolean meets(StartResult r) {
+        if (!r.settled() || r.diverged()) return false;
+        return r.scene().equals("blank") ? r.maxZ() <= GAMMA : r.maxDev() <= LINE_TOL; // NaN is a miss
+    }
+
+    /**
+     * The verdict of the declared target.
+     *
+     * @param part1        the line eigenvalue ({@link Rdr101Spectrum#meetsPart1})
+     * @param part2Dropped K = 2 missed every start of this family, so part 2 is not applied
+     * @param dropped      K = 2's results (both scenes) of each start it missed, the end states the drop is recorded with
+     * @param missed       the K = 12 starts kept in the target that missed
+     * @param part2        every kept start met (true when none was kept, with {@code part2Dropped})
+     * @param meets        part 1 and part 2
+     */
+    record Outcome(boolean part1, boolean part2Dropped, List<StartResult> dropped, List<String> missed, boolean part2, boolean meets) {}
+
+    /**
+     * Target part 1 and part 2 (Calibration, "Target"). {@code k12} holds the K = 12 results of the family under test, both scenes of
+     * each start; {@code k2} the K = 2 reference's, which must hold every start of {@code k12} on both scenes (a start it lacks is
+     * an error, not a pass). A start K = 2 misses on either scene is dropped from the target; when that is every start, part 2 is
+     * dropped. The blank sanity check and the amplitude check are separate ({@link #agree}).
+     */
+    static Outcome check(Estimate mu12, Estimate mu2, List<StartResult> k12, List<StartResult> k2) {
+        boolean part1 = Rdr101Spectrum.meetsPart1(mu12, mu2);
+        Set<String> ids = new LinkedHashSet<>();
+        for (var r : k12) ids.add(r.start());
+        if (ids.isEmpty()) throw new IllegalArgumentException("no K = 12 start results");
+        for (String id : ids) {
+            for (String scene : List.of("blank", "line")) {
+                if (find(k12, id, scene) == null) throw new IllegalArgumentException("K = 12 has no result for start " + id + " on the " + scene + " scene");
+                if (find(k2, id, scene) == null) throw new IllegalArgumentException("K = 2 has no result for start " + id + " on the " + scene + " scene");
+            }
+        }
+        var dropped = new ArrayList<StartResult>();
+        var missed = new ArrayList<String>();
+        int kept = 0;
+        for (String id : ids) {
+            boolean k2Missed = !meets(find(k2, id, "blank")) || !meets(find(k2, id, "line"));
+            if (k2Missed) {
+                dropped.add(find(k2, id, "blank"));
+                dropped.add(find(k2, id, "line"));
+                continue;
+            }
+            kept++;
+            if (!meets(find(k12, id, "blank")) || !meets(find(k12, id, "line"))) missed.add(id);
+        }
+        boolean part2Dropped = kept == 0;
+        boolean part2 = part2Dropped || missed.isEmpty();
+        return new Outcome(part1, part2Dropped, List.copyOf(dropped), List.copyOf(missed), part2, part1 && part2);
+    }
+
+    private static StartResult find(List<StartResult> rs, String id, String scene) {
+        for (var r : rs) if (r.start().equals(id) && r.scene().equals(scene)) return r;
+        return null;
+    }
+
+    /**
+     * Two estimates agree to 10% of the reference {@code b} (the blank sanity check mu12 = mu2, the amplitude check 1e-3 against 1e-4).
+     * Both must be decided; two marginal estimates are both 0 and agree, and a difference under {@link Rdr101Spectrum#MARGINAL} agrees too, since below that an estimate is rounding.
+     */
+    static boolean agree(Estimate a, Estimate b) {
+        if (!a.decided() || !b.decided()) return false;
+        if (a.marginal() && b.marginal()) return true; // both are 0
+        return Math.abs(a.reMu() - b.reMu()) <= Math.max(AGREE * Math.abs(b.reMu()), Rdr101Spectrum.MARGINAL);
+    }
+
+    // ------------------------------------------------------------------ the A_m search (pure)
+
+    /** One A_m tested: {@code meets} both parts, and {@code verified} when it did and the verification passed (false when not run). */
+    record Tested(double am, boolean meets, boolean verified) {
+        boolean pass() { return meets && verified; }
+    }
+
+    enum Kind { TEST, PASS, FAIL }
+
+    /** TEST: run {@code am} next. PASS: the calibration is {@code am}. FAIL: no A_m in [2.5, 10] passes; Phase 4 runs with {@code am} = 10. */
+    record Decision(Kind kind, double am) {}
+
+    private static int idx(double am) { return (int) Math.round((am - 0) / AM_STEP); }
+
+    private static double grid(int i) { return i * AM_STEP; }
+
+    /**
+     * The declared search over what has been tested so far, in the order it was tested. Test 2.5, which is A_m if it passes (meets and
+     * verified). If it does not, test 10; if that does not pass either, the calibration fails and Phase 4 runs with 10. If it does,
+     * bisect on the 0.25 grid between the highest value known to miss and the lowest known to pass, one point at a time: the middle
+     * of the two (the lower middle when the count of steps between them is odd), a pass moving the upper end down and a miss the
+     * lower end up, until they are one step apart; the pass is A_m. No value below a recorded miss is looked for, so a target that is
+     * not monotone can give a verified pass that is not the smallest on the grid, which is accepted. An out-of-order history throws.
+     */
+    static Decision next(List<Tested> history) {
+        int n = history.size();
+        if (n == 0) return new Decision(Kind.TEST, AM_MIN);
+        expect(history.get(0), AM_MIN, 0);
+        if (history.get(0).pass()) return done(n, 1, AM_MIN);
+        if (n == 1) return new Decision(Kind.TEST, AM_MAX);
+        expect(history.get(1), AM_MAX, 1);
+        if (!history.get(1).pass()) return done(n, 2, Double.NaN);
+        int lo = idx(AM_MIN), hi = idx(AM_MAX);
+        for (int i = 2; i < n; i++) {
+            if (hi - lo <= 1) throw new IllegalArgumentException("the search ended at " + grid(hi) + " before test " + i);
+            int mid = (lo + hi) / 2;
+            expect(history.get(i), grid(mid), i);
+            if (history.get(i).pass()) hi = mid;
+            else lo = mid;
+        }
+        return hi - lo <= 1 ? new Decision(Kind.PASS, grid(hi)) : new Decision(Kind.TEST, grid((lo + hi) / 2));
+    }
+
+    private static Decision done(int tested, int expected, double am) {
+        if (tested != expected) throw new IllegalArgumentException("the search ended after " + expected + " tests, " + tested + " given");
+        return Double.isNaN(am) ? new Decision(Kind.FAIL, AM_MAX) : new Decision(Kind.PASS, am);
+    }
+
+    private static void expect(Tested t, double am, int i) {
+        if (Math.abs(t.am() - am) > 1e-9) throw new IllegalArgumentException("test " + i + " should be A_m " + am + ", not " + t.am());
+        if (!t.meets() && t.verified()) throw new IllegalArgumentException("A_m " + t.am() + " is verified without meeting the target");
+    }
+
+    /** The search run to its end against {@code probe}, which does the point and, when it meets, the verification; the tested points in order. */
+    static List<Tested> search(java.util.function.DoubleFunction<Tested> probe) {
+        var tested = new ArrayList<Tested>();
+        while (next(tested).kind() == Kind.TEST) tested.add(probe.apply(next(tested).am()));
+        return tested;
+    }
+
+    // ------------------------------------------------------------------ the runs
+
+    /** One result: the first words of its line, and what computes the rest. */
+    private record Task(String key, Callable<String> body) {}
+
+    /** The settled states a run shares, computed once each. */
+    private static final class Ctx {
+        final Setting st;
+        final Config cfg;
+        final Mode mode;
+        private final Map<String, CompletableFuture<Object>> cache = new ConcurrentHashMap<>();
+
+        Ctx(Setting st, Config cfg, Mode mode) {
+            this.st = st;
+            this.cfg = cfg;
+            this.mode = mode;
+        }
+
+        @SuppressWarnings("unchecked")
+        <T> T memo(String key, Supplier<T> f) {
+            var fresh = new CompletableFuture<Object>();
+            var prior = cache.putIfAbsent(key, fresh);
+            if (prior != null) return (T) prior.join();
+            try {
+                T v = f.get();
+                fresh.complete(v);
+                return v;
+            } catch (RuntimeException | Error e) {
+                fresh.completeExceptionally(e);
+                throw e;
+            }
+        }
+
+        Scene.Raster raster(String scene) {
+            return switch (scene) {
+                case "blank" -> blankScene(cfg);
+                case "line" -> lineScene(cfg);
+                case "line30" -> lineAt(cfg, 30);
+                default -> throw new IllegalArgumentException(scene);
+            };
+        }
+
+        /** The scene settled from rest. */
+        KitRun settled(String scene) {
+            return memo("settled " + scene, () -> LaminartCapabilityKit.drive(new Kit(st, raster(scene), 0, 0, 0), cfg.capT(), LaminartCapabilityKit.RATE_TOL, null));
+        }
+    }
+
+    private static String list(double[] v) {
+        if (v.length == 0) return "-";
+        var sb = new StringBuilder();
+        for (int i = 0; i < v.length; i++) sb.append(i > 0 ? "," : "").append(fmt(v[i]));
+        return sb.toString();
+    }
+
+    private static double[] unlist(String s) {
+        return s.equals("-") ? new double[0] : Arrays.stream(s.split(",")).mapToDouble(KitSequentialRun::parse).toArray();
+    }
+
+    /** The stepper of a settled kit: whole circuit, or V2 alone with V1 clamped. */
+    static KitStepper stepper(Setting st, Scene.Raster raster, Kit settled, boolean v2Only) {
+        Supplier<com.hellblazer.lamina.cortical.laminart.LaminartCircuit> blank = () -> new Kit(st, raster, 0, 0, 0).circ;
+        return v2Only ? KitStepper.v2Only(settled.circ, blank, 0) : new KitStepper(settled.circ, blank, 0);
+    }
+
+    /** The plan of an eigenvalue result: its name, scene, whether V2 alone, and the amplitude. */
+    private record Eig(String name, String scene, boolean v2Only, double amp) {}
+
+    private static List<Eig> eigenvalues(Mode mode) {
+        var line = new Eig("line", "line", false, AMP_LOW);
+        return switch (mode) {
+            case POINT -> List.of(line, new Eig("blank", "blank", false, AMP_LOW), new Eig("line30", "line30", false, AMP_LOW),
+                                  new Eig("line1e-3", "line", false, AMP_HIGH), new Eig("v2line", "line", true, AMP_LOW));
+            case VERIFY -> List.of(line);
+            case REFERENCE -> List.of(line, new Eig("blank", "blank", false, AMP_LOW), new Eig("v2line", "line", true, AMP_LOW),
+                                      new Eig("line1e-3", "line", false, AMP_HIGH));
+        };
+    }
+
+    private static List<String> isolatedAngles(Mode mode) {
+        if (mode != Mode.POINT) return List.of();
+        return Arrays.stream(LaminartC2bRedraw.ISO_ANGLES).mapToObj(d -> Integer.toString((int) d)).toList();
+    }
+
+    /** The keys of a mode's results in the order they are written, DONE last. */
+    static List<String> keys(Mode mode) {
+        var out = new ArrayList<String>();
+        out.add("REST line");
+        for (var e : eigenvalues(mode)) out.add("EIG " + e.name());
+        for (var s : family(mode)) for (String scene : List.of("blank", "line")) out.add("START " + s.id() + " " + scene);
+        for (String a : isolatedAngles(mode)) out.add("ISO " + a);
+        out.add("DONE");
+        return out;
+    }
+
+    private static List<Task> tasks(Ctx c) {
+        var out = new ArrayList<Task>();
+        out.add(new Task("REST line", () -> {
+            var run = c.settled("line");
+            var z = run.kit().snap();
+            return String.format(Locale.ROOT, "settled=%b diverged=%b t=%s maxZ=%s", run.converged(), run.diverged(), fmt(run.t()), fmt(z.max()));
+        }));
+        for (var e : eigenvalues(c.mode)) out.add(new Task("EIG " + e.name(), () -> eigenvalue(c, e)));
+        for (var s : family(c.mode)) {
+            for (String scene : List.of("blank", "line")) out.add(new Task("START " + s.id() + " " + scene, () -> startResult(c, s, scene)));
+        }
+        for (String a : isolatedAngles(c.mode)) out.add(new Task("ISO " + a, () -> isolated(c, Double.parseDouble(a))));
+        return out;
+    }
+
+    private static String eigenvalue(Ctx c, Eig e) {
+        var run = c.settled(e.scene());
+        var step = stepper(c.st, c.raster(e.scene()), run.kit(), e.v2Only());
+        var est = Rdr101Spectrum.leading(step, c.cfg.tMax(), c.cfg.rounds(), c.mode.seed, Rdr101Spectrum.Config.DEFAULT.withAmplitude(e.amp()));
+        boolean settled = run.converged() && !run.diverged();
+        boolean decided = est.decided() && settled;
+        String reason = !settled ? "not_settled" : est.reason().isEmpty() ? "none" : est.reason().replace(' ', '_');
+        return String.format(Locale.ROOT, "seed=%d amp=%s circuit=%s scene=%s settled=%b settleT=%s reMu=%s decided=%b marginal=%b rounds=%d history=%s roundT=%s discardedT=%s reason=%s",
+                             c.mode.seed, fmt(e.amp()), e.v2Only() ? "v2only" : "whole", e.scene(), settled, fmt(run.t()), fmt(est.reMu()), decided,
+                             decided && Math.abs(est.reMu()) <= Rdr101Spectrum.MARGINAL, est.history().length, list(est.history()), list(est.roundT()),
+                             list(est.discardedT()), reason);
+    }
+
+    private static String startResult(Ctx c, Start s, String scene) {
+        var run = LaminartCapabilityKit.drive(startKit(c.st, c.raster(scene), s), c.cfg.capT(), LaminartCapabilityKit.RATE_TOL, null);
+        Snap z = run.kit().snap();
+        double dev = Double.NaN;
+        boolean settled = run.converged();
+        if (scene.equals("line")) {
+            var rest = c.settled("line");
+            settled &= rest.converged();
+            Snap r = rest.kit().snap();
+            dev = 0;
+            for (int i = 0; i < z.v1().length; i++) dev = Math.max(dev, Math.max(Math.abs(z.v1()[i] - r.v1()[i]), Math.abs(z.v2()[i] - r.v2()[i])));
+        }
+        double m1 = Double.NEGATIVE_INFINITY, m2 = m1;
+        for (double v : z.v1()) m1 = Math.max(m1, v);
+        for (double v : z.v2()) m2 = Math.max(m2, v);
+        return String.format(Locale.ROOT, "settled=%b diverged=%b t=%s maxZ1=%s maxZ2=%s maxDev=%s", settled, run.diverged(), fmt(run.t()), fmt(m1), fmt(m2),
+                             scene.equals("line") ? fmt(dev) : "NA");
+    }
+
+    /** The isolated element at {@code deg}: its luminance-weighted mean [z]+ over its pixels, by plane, in V1 and in V2. */
+    static double[][] isolatedResponse(Setting st, Config cfg, double deg, double[] outT) {
+        Geo g = cfg.iso();
+        var patch = LaminartC2bRedraw.patch(g, new El(g.rows() / 2, g.cols() / 2, deg), STRENGTH);
+        double[] im = new double[g.rows() * g.cols()];
+        for (int i = 0; i < patch.px().length; i++) im[patch.px()[i]] = patch.lum()[i];
+        var run = LaminartCapabilityKit.drive(new Kit(st, new Scene.Raster(g.rows(), g.cols(), im), 0, 0, 0), cfg.capT(), LaminartCapabilityKit.RATE_TOL, null);
+        var snap = run.kit().snap();
+        int planes = st.orientations();
+        double[][] out = new double[2][planes];
+        for (int a = 0; a < 2; a++) for (int k = 0; k < planes; k++) out[a][k] = LaminartC2bRedraw.plane(snap, a == 1, k, patch);
+        if (outT != null) {
+            outT[0] = run.t();
+            outT[1] = run.converged() && !run.diverged() ? 1 : 0;
+            outT[2] = patch.px().length;
+        }
+        return out;
+    }
+
+    private static String isolated(Ctx c, double deg) {
+        double[] meta = new double[3];
+        double[][] r = isolatedResponse(c.st, c.cfg, deg, meta);
+        return String.format(Locale.ROOT, "pixels=%d settled=%b t=%s V1=%s V2=%s", (int) meta[2], meta[1] == 1, fmt(meta[0]), list(r[0]), list(r[1]));
+    }
+
+    // ------------------------------------------------------------------ the file
+
+    /** A file the run will not continue from. */
+    static final class Refused extends IllegalStateException {
+        Refused(String m) { super(m); }
+    }
+
+    static String header(String spec, Mode mode, Config cfg) {
+        return String.format(Locale.ROOT, "# rdr101-calibration setting=%s mode=%s seed=%d cfg=%s", spec, mode.text(), mode.seed, cfg.text());
+    }
+
+    /**
+     * Computes what the file does not yet hold, appending each result as it finishes and DONE last. A file that stops anywhere
+     * (a killed run, a line cut short) resumes to the file an uninterrupted run writes. Results are computed on {@code threads}
+     * threads and written in plan order.
+     */
+    static void run(String spec, Mode mode, Path file, Config cfg, int threads) throws IOException {
+        var st = LaminartCapability.parse(spec);
+        String header = header(spec, mode, cfg);
+        var keys = keys(mode);
+        var stored = open(file, header, keys);
+        if (stored.size() == keys.size()) return;
+        var ctx = new Ctx(st, cfg, mode);
+        var all = tasks(ctx);
+        var pending = all.subList(stored.size(), all.size());
+        ExecutorService ex = Executors.newFixedThreadPool(Math.max(1, threads));
+        try {
+            var futs = new ArrayList<Future<String>>();
+            for (var t : pending) futs.add(ex.submit(t.body()));
+            for (int i = 0; i < pending.size(); i++) append(file, pending.get(i).key() + " " + futs.get(i).get());
+            append(file, "DONE");
+        } catch (InterruptedException | java.util.concurrent.ExecutionException e) {
+            if (e instanceof InterruptedException) Thread.currentThread().interrupt();
+            throw new IllegalStateException(e.getCause() != null ? e.getCause() : e);
+        } finally {
+            ex.shutdownNow();
+        }
+    }
+
+    /** The text of one result of a plan, computed alone: {@code key} is one of {@link #keys}, without DONE. */
+    static String compute(String spec, Mode mode, Config cfg, String key) throws Exception {
+        for (var t : tasks(new Ctx(LaminartCapability.parse(spec), cfg, mode))) if (t.key().equals(key)) return t.body().call();
+        throw new IllegalArgumentException("no result " + key + " in a " + mode.text() + " run");
+    }
+
+    /** The stored result lines after the header (checked to be the plan's first lines), the header written if there is none. */
+    private static List<String> open(Path file, String header, List<String> keys) throws IOException {
+        if (!Files.exists(file) || Files.size(file) == 0) {
+            append(file, header);
+            return List.of();
+        }
+        String content = Files.readString(file, StandardCharsets.UTF_8);
+        int nl = content.lastIndexOf('\n');
+        if (nl + 1 < content.length()) { // a line cut short by a kill: drop it
+            content = content.substring(0, nl + 1);
+            Files.writeString(file, content, StandardCharsets.UTF_8);
+        }
+        var lines = new ArrayList<>(List.of(content.split("\n", -1)));
+        if (!lines.isEmpty() && lines.get(lines.size() - 1).isEmpty()) lines.remove(lines.size() - 1);
+        if (lines.isEmpty()) { // only a cut-short header was there
+            Files.writeString(file, header + "\n", StandardCharsets.UTF_8);
+            return List.of();
+        }
+        if (!lines.get(0).equals(header)) throw new Refused("the file's header is\n  " + lines.get(0) + "\nthis run's is\n  " + header);
+        var stored = lines.subList(1, lines.size());
+        if (stored.size() > keys.size()) throw new Refused("the file holds " + stored.size() + " results, the plan " + keys.size());
+        for (int i = 0; i < stored.size(); i++) {
+            String key = keys.get(i), line = stored.get(i);
+            if (!(line.equals(key) || line.startsWith(key + " "))) throw new Refused("line " + (i + 2) + " should be " + key + ": " + line);
+        }
+        return List.copyOf(stored);
+    }
+
+    private static void append(Path file, String line) throws IOException {
+        Files.writeString(file, line + "\n", StandardCharsets.UTF_8, StandardOpenOption.CREATE, StandardOpenOption.APPEND);
+    }
+
+    // ------------------------------------------------------------------ reading a file back, and the check
+
+    /** A finished file: its header and its results. */
+    record Recorded(String header, Map<String, Estimate> eig, List<StartResult> starts) {}
+
+    private static Map<String, String> kv(String[] t, int from) {
+        var m = new LinkedHashMap<String, String>();
+        for (int i = from; i < t.length; i++) {
+            int e = t[i].indexOf('=');
+            if (e < 0) throw new Refused("not key=value: " + t[i]);
+            m.put(t[i].substring(0, e), t[i].substring(e + 1));
+        }
+        return m;
+    }
+
+    /** Reads a finished file (one ending in DONE); throws {@link Refused} for any other. */
+    static Recorded read(Path file) throws IOException {
+        var lines = Files.readAllLines(file, StandardCharsets.UTF_8);
+        if (lines.isEmpty() || !lines.get(0).startsWith("# rdr101-calibration ")) throw new Refused("not a calibration file: " + file);
+        if (!lines.get(lines.size() - 1).equals("DONE")) throw new Refused("not finished (no DONE line): " + file);
+        var eig = new LinkedHashMap<String, Estimate>();
+        var starts = new ArrayList<StartResult>();
+        for (String line : lines.subList(1, lines.size() - 1)) {
+            String[] t = line.split(" ");
+            switch (t[0]) {
+                case "EIG" -> {
+                    var m = kv(t, 2);
+                    eig.put(t[1], new Estimate(parse(m.get("reMu")), Boolean.parseBoolean(m.get("decided")), unlist(m.get("history")), unlist(m.get("roundT")),
+                                               unlist(m.get("discardedT")), m.get("reason").equals("none") ? "" : m.get("reason")));
+                }
+                case "START" -> {
+                    var m = kv(t, 3);
+                    starts.add(new StartResult(t[1], t[2], Boolean.parseBoolean(m.get("settled")), Boolean.parseBoolean(m.get("diverged")), parse(m.get("t")),
+                                               parse(m.get("maxZ1")), parse(m.get("maxZ2")), m.get("maxDev").equals("NA") ? Double.NaN : parse(m.get("maxDev"))));
+                }
+                default -> { }
+            }
+        }
+        return new Recorded(lines.get(0), eig, starts);
+    }
+
+    /** The text of the verdict of {@code k12} (a point or a verification) against {@code k2} (the reference). */
+    static String report(Recorded k12, Recorded k2) {
+        var mu12 = k12.eig().get("line");
+        var mu2 = k2.eig().get("line");
+        if (mu12 == null || mu2 == null) throw new Refused("both files need an EIG line result");
+        var o = check(mu12, mu2, k12.starts(), k2.starts());
+        var sb = new StringBuilder();
+        sb.append(String.format(Locale.ROOT, "mu2 %s decided=%b, mu12 %s decided=%b%n", fmt(mu2.reMu()), mu2.decided(), fmt(mu12.reMu()), mu12.decided()));
+        sb.append(String.format(Locale.ROOT, "PART1 %s%n", o.part1() ? "met" : "MISSED"));
+        if (o.part2Dropped()) sb.append("PART2 dropped: K = 2 misses every start of the family, the calibration rests on part 1 alone\n");
+        else sb.append(String.format(Locale.ROOT, "PART2 %s%s%n", o.part2() ? "met" : "MISSED", o.missed().isEmpty() ? "" : " starts missed: " + o.missed()));
+        for (var d : o.dropped()) {
+            sb.append(String.format(Locale.ROOT, "DROPPED %s %s: K = 2 settled=%b diverged=%b t=%s maxZ=%s maxDev=%s%n", d.start(), d.scene(), d.settled(), d.diverged(),
+                                    fmt(d.t()), fmt(d.maxZ()), fmt(d.maxDev())));
+        }
+        var b12 = k12.eig().get("blank");
+        var b2 = k2.eig().get("blank");
+        if (b12 != null && b2 != null) sb.append(String.format(Locale.ROOT, "SANITY blank mu12 = mu2 to 10%%: %s%n", agree(b12, b2) ? "yes" : "NO"));
+        for (var r : List.of(k12, k2)) {
+            var lo = r.eig().get("line");
+            var hi = r.eig().get("line1e-3");
+            if (lo != null && hi != null) sb.append(String.format(Locale.ROOT, "AMPLITUDE 1e-3 against 1e-4 to 10%% (%s): %s%n", r == k12 ? "this file" : "reference", agree(hi, lo) ? "yes" : "NO"));
+        }
+        sb.append(String.format(Locale.ROOT, "TARGET %s%n", o.meets() ? "met" : "MISSED"));
+        return sb.toString();
+    }
+
+    // ------------------------------------------------------------------ main
+
+    public static void main(String[] args) throws IOException {
+        if (args.length == 0) throw new IllegalArgumentException("run SETTING MODE OUTFILE [THREADS] | check K12FILE K2FILE | next AM:RESULT ...");
+        switch (args[0]) {
+            case "run" -> {
+                long t0 = System.nanoTime();
+                run(args[1], Mode.of(args[2]), Path.of(args[3]), Config.DEFAULT, args.length > 4 ? Integer.parseInt(args[4]) : 1);
+                System.out.printf(Locale.ROOT, "(rdr101 calibration %s %s, %.0f s)%n", args[1], args[2], (System.nanoTime() - t0) / 1e9);
+            }
+            case "check" -> System.out.print(report(read(Path.of(args[1])), read(Path.of(args[2]))));
+            case "next" -> {
+                var h = new ArrayList<Tested>();
+                for (int i = 1; i < args.length; i++) {
+                    String[] p = args[i].split(":");
+                    double am = Double.parseDouble(p[0]);
+                    h.add(switch (p[1]) {
+                        case "pass" -> new Tested(am, true, true);
+                        case "miss" -> new Tested(am, false, false);
+                        case "verify-miss" -> new Tested(am, true, false);
+                        default -> throw new IllegalArgumentException("result: " + p[1] + " (pass, miss or verify-miss)");
+                    });
+                }
+                var d = next(h);
+                System.out.println(switch (d.kind()) {
+                    case TEST -> "TEST " + d.am();
+                    case PASS -> "PASS " + d.am();
+                    case FAIL -> "FAIL Phase 4 runs with A_m = " + d.am();
+                });
+            }
+            default -> throw new IllegalArgumentException(args[0]);
+        }
+    }
+}
