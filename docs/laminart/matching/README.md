@@ -1,0 +1,68 @@
+# LAMINART matching rule through V2 to V1 (lamina-5ji)
+
+## Question
+
+Does the LAMINART circuit on the kit produce the ART matching rule through the folded feedback V2 layer 6 to V1 layer 6 to V1 layer 4, and if the rule works only weakly, which part is missing?
+
+## The three properties
+
+Raizada & Grossberg (2001, technical report on the cerebral cortex, T3 record RaizadaGrossberg-TR-2001-CerCor) state the matching rule as three properties of the top-down feedback. First, top-down feedback should enhance the bottom-up input it matches. Second, nonmatching bottom-up inputs that receive no excitatory top-down feedback should be suppressed. Third, top-down feedback on its own should be only modulatory: it primes the cells but cannot fire them to a supraliminal output. Grossberg's 1999 account of the same circuit (T3, "How does the cerebral cortex work?") states the third property as the top-down prime sensitizing cells without generating supraliminal output signals.
+
+The page numbers of the report were not read for this note; the wording above is from the T3 text, not from a quotation of the printed page.
+
+## Kit terms
+
+The circuit is `cortical.laminart.LaminartCircuit`, built on `core5-cg4` at K = 2 (the setting constants are in `LaminartCore5Cg4.OPTIONS`). Equations are cited by the provenance comments in the source:
+
+- Layer 6 x (eq 14, p. 23; eq 15): x = P / (1 + P), P = alpha C + phi F(z1) + att + V21 x2. The top-down term is V21 x2 (V21 = 1), which is the V2 layer 6 to V1 layer 6 path. With no V2, the term is absent.
+- Layer 4 y (eq 18, p. 24): y = (P - Q) / (1 + P + Q), P = C + eta+ x, Q = f(sum W+ m). Here eta+ = 2.1.
+- Layer 4 interneuron m (eq 19, p. 24): driven by eta- x with eta- = 1.5, inhibited by W- m.
+- Layer 2/3 z (eq 20, p. 25): driven by lambda [y]+ with lambda = 0.9897 in this setting, and by H F(z).
+- V2 layer 6 x2 (eq 22, p. 25): P = V12^6 F(z1) + phi F(z2) + att.
+
+The attention input `att` in the kit drives layer 6 of both areas directly (eq 14 and eq 22). So the prime in these probes enters V1 layer 6 both through V2 and through the shared attention input.
+
+## Probes
+
+Two probe classes in the test tree, nothing in production changed:
+
+- `LaminartMatchingProbeTest` (single bar, 14 x 48 lattice, bar strength U[0.10, 0.30], 12 seeds): conditions bottom-up only, the prime on the bar, the prime far away in the same row, and the prime alone. Output: `probe-core5-cg4-k2.txt`.
+- `LaminartMatchingProbeTest.twoBarProbe` (two bars, the C3 geometry from `LaminartCapability.twoBars`, 12 seeds): bottom-up only, and the prime on each bar in turn. Output: `probe-two-bars-core5-cg4-k2.txt`.
+
+Both drive the kit circuit to convergence with `LaminartCapabilityKit.drive` (rate tolerance 1e-5, capped at 2500 time units). Values are means over seeds of the per-seed bar-pixel mean, taking the largest value over the two orientation planes at each pixel. The off-bar column is the largest z outside the bars. Prime strength is C3's peak 0.02 with sd 1.5.
+
+## Measurements
+
+Two bars, means over 12 seeds (y, layer 4; z, layer 2/3; x1, V1 layer 6; x2, V2 layer 6):
+
+| Bar and condition | y | z | x1 | x2 |
+|---|---|---|---|---|
+| A, bottom-up only | 0.472458 | 0.366018 | 0.475581 | 0.299759 |
+| A, prime on A | 0.456276 | 0.367011 | 0.481029 | 0.310737 |
+| B, bottom-up only | 0.472459 | 0.366019 | 0.475581 | 0.299759 |
+| B, prime on A | 0.472461 | 0.366018 | 0.475580 | 0.299758 |
+| B, prime on B | 0.456303 | 0.367025 | 0.481042 | 0.310751 |
+
+Single bar, prime on the bar against bottom-up only (means over 12 seeds): y 0.473675 to 0.457607 (-3.4%), z 0.366726 to 0.367876 (+0.3%), x1 0.465707 to 0.471250 (+1.2%), x2 0.300444 to 0.311416 (+3.7%). The prime far away in the same row leaves every value equal to bottom-up only.
+
+Prime alone, on a blank scene: y 0.027429, z 0.042743, x1 0.013760, x2 0.007015, and the largest off-bar z 0.070088. C3's subthreshold line is z = 0.2 (`LaminartCapability.THRESH`).
+
+The z gain of +0.3% matches the 0.2% in V1 that the capability record reports for C3. The V2 gain here is +3.7% on the bar mean, against the 1.8% in the record; the record's figure is a different ratio, so the two are not compared directly.
+
+## Verdicts
+
+Property 1, top-down alone is only modulatory: holds in z and is incomplete in y. The prime alone gives z well under the threshold of 0.2 and layer 4 y of 0.027, about 6% of the bottom-up y. Layer 4 is not silent under the prime, but it does not fire the output stage above threshold.
+
+Property 2, matched bottom-up is enhanced: partly holds. Layer 6 is enhanced (+1.2% in V1, +3.7% in V2) and layer 2/3 z rises by 0.3%. Layer 4 y falls by 3.4%. The enhancement reaches the output only weakly, and the layer 4 response that the rule names as enhanced is lowered. Under eq 18 the prime raises Q (the inhibition through m and W+) more than it raises P (the excitation eta+ x), so the net effect on y is negative.
+
+Property 3, unmatched bottom-up is suppressed: absent. Bar B under a prime on bar A is identical to bottom-up alone to six decimals in y, z and x1. The prime on A reaches no part of B at this separation (15 columns), so no off-surround acts on B. I did not check the spatial reach of the W+ and W- kernels against this separation, so I cannot say here whether the cause is the kernel reach or the eq 19 term's coupling.
+
+## What it would take
+
+The rule has the right ingredients on paper: the top-down term enters layer 6 (eq 14 V21), layer 6 gates layer 4 through eta+ x (eq 18), and layer 4 interneurons m are driven by layer 6 (eq 19). What the probes show is that the layer 4 readout is dominated by the inhibitory path, and that the suppression of unmatched input is not reached. Two candidate causes follow from the equations and need a check before a circuit change is proposed: the spatial extent of the m inhibition on y, and whether the printed eq 18 gating needs a multiplicative match term that the additive P in eq 18 does not give.
+
+A capability bar for the matching rule would need, on one setting: Property 1 with layer 4 below a stated threshold under the prime alone; Property 2 with layer 4 y higher on the matched bar than on bottom-up alone, at a stated significance; Property 3 with a measured reduction of an unmatched bar at a separation past the kernel reach. The circuit change, if the checks support one, belongs in a draft RDR. None is drafted in this note.
+
+## Not done
+
+No RDR drafted. The kernel-reach check and the multiplicative-gating check are not run. No test asserts these results; the probes write files and make no comparison with a threshold.
