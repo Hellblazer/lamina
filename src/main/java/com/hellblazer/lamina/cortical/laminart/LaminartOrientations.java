@@ -209,8 +209,8 @@ public final class LaminartOrientations {
      * that turns m towards it, as the angles do), RGM eq 26's c = cos^90((theta_r - theta_k) - arctan(2n/m)) exp(-11 (n/m^2)^2).
      * Readings (RDR-101 provenance table, A3): both flanks positive, the internal sgn(m) dropped (the kernel is symmetric under
      * the half turn), m and n in lattice cells; the m = 0 column is the limit (n != 0: 0; n = 0: the cosine factor cos^90 of the
-     * orientation difference, which is 1 for the same plane; for another plane at the same cell the table's "factor 1" is
-     * read as the limit along n = 0).
+     * orientation difference, which is 1 for the same plane, and the same cos^90 for another plane at the same cell: the
+     * RDR-101 provenance table read "factor 1" there until commit 87e563d amended it to cos^90 to match this code).
      */
     public static double bipoleWeight(double[] radial, int planes, int source, int target, double dr, double dc) {
         double phi = Math.PI * target / planes + Math.PI / 2; // engineering: the target's edge direction, a quarter turn from its offset axis
