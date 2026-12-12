@@ -303,8 +303,8 @@ names the check. Numbered 1 to 12; the rest of the RDR cites them by number.
   off-surround. The assumption now is that a g_X chosen by the recognition sweep of Phase 3 Step 2, on the loop feed with the off-surround (untested), reaches
   half of x's settled recognition on held-out seeds.
   **Method**: Spike (Phase 3).
-- [ ] 10. Without the gates (loop closed, gates held at 1), the shorter list's chunk holds against the longer one at the probe's chosen delay, so
-  that a takeover with the gates can be credited to them. **Status**: Verified in the open-loop form by spike C (Key Discovery 24): no captured prefix
+- [ ] 10. With the loop closed and z_J held at 1 (condition C1; Z^X and eq 7's Z stay on), the shorter list's chunk holds against the longer one at the
+  probe's chosen delay, so that a takeover under G can be credited to z_J. **Status**: Verified in the open-loop form by spike C (Key Discovery 24): no captured prefix
   chunk is displaced at any of 14 delays, and the longer chunk wins only while nothing has crossed .2 at the final onset (delays up to about 4 on KG14's
   own clock). The assumption holds for the complete-before-capture case only, and the loop-closed form is control C1 of criterion (c).
   **Method**: Spike (control C1 of criterion (c)).
@@ -459,11 +459,12 @@ Criterion (c), resonant transfer. The probe follows GM00's Figs 12 and 13 on KG1
   item. Item sets differ between pairs. The draw's 10 lists (5 P and 5 L) are trained by RDR-099's learner as in RDR-102, and rows are stored for every
   committed chunk. A pair counts only if both P and L have a committed chunk; a pair without one is a miss, not dropped. The only
   exclusion is the screen below. Order: the committed-chunk check comes first and a pair that fails it is a miss and is not screened; a pair with both
-  committed is then screened. The Wilson denominator is the misses plus the screened pairs that pass.
-- Screen (Decided 2026-12-12, open question 2). Before a pair is scored, P is presented alone under condition C1 (loop closed, gates held at 1), with no
+  committed is then screened. Terms used throughout criterion (c): drawn pairs are all pairs drawn; screened-out pairs are those that fail the screen;
+  scored pairs are the misses plus the pairs that pass the screen. Every rate, bound and denominator of (c) is over scored pairs.
+- Screen (Decided 2026-12-12, open question 2). Before a pair is scored, P is presented alone under condition C1 (loop closed, z_J held at 1; Z^X and eq 7's Z on), with no
   final item, and read 10 time units after the time the final item would have come at d = 0. The pair is scored only if one of P's committed chunks is the largest
-  chunk and above .2 at that reading (ties within 1e-5 count as the largest, the tolerance of spike C). A pair whose prefix alone is led by any other chunk is excluded: it is counted and reported per draw, and scored
-  neither as a transfer nor as a miss. Spike C found 11 such pairs of 40 (an untagged superset chunk leads), so 29 of 40 (72.5%) pass in the open-loop
+  chunk and above .2 at that reading (ties within 1e-5 count as the largest, the tolerance of spike C). A pair whose prefix alone is led by any other chunk is screened out: it is counted and reported per draw, and is
+  neither a transfer nor a miss. Spike C found 11 such pairs of 40 (an untagged superset chunk leads), so 29 of 40 (72.5%) pass in the open-loop
   field; the loop-closed pass rate is reported, not assumed to equal it (Key Discovery 24). The screen reads the prefix alone, so it does not depend on the
   final item, the delay or the condition under test. It is applied once per pair, and the same pairs are scored under G, C1, the foil and d_late. The
   early winner at the final item's onset (below) is still required of a transfer; the screen only removes pairs for which the prefix cannot win at all.
@@ -479,26 +480,30 @@ Criterion (c), resonant transfer. The probe follows GM00's Figs 12 and 13 on KG1
   holds z_J on the self term alone, on the read-back alone, or Z^X alone is not declared: it needs a new condition and is left; spike A2 and the cARTWORD
   probe leave open which of the two z_J uses does the work (Decision Rationale). C0: loop open, gates off (the RDR-102 field), reported only.
 - Delays. The grid is d ∈ {0, .5, 1, 2, 4, 8, 16, 32} time units on the declared clock (Technical Design: LIST PARSE's 5-unit item timing); spike C's
-  delays are on KG14's 1.5-unit clock and are not comparable by value. On the calibration seeds (5 pairs per seed, 40 pairs before the screen), d_in is the smallest grid delay at
-  which condition G gives a transfer in at least 95% of the screened pairs (in-sample, above the scored bar of .90 because a first delay to reach a rate
-  is chosen on a high draw; at the 29 pairs of 40 that spike C's screen passes, 95% allows one miss), and d_late is the smallest grid delay above d_in at which G gives a transfer in at most
+  delays are on KG14's 1.5-unit clock and are not comparable by value. On the calibration seeds (5 pairs per seed, 40 drawn pairs), d_in is the smallest grid delay at
+  which condition G gives a transfer in at least 95% of the scored pairs (in-sample, above the scored bar of .90 because a first delay to reach a rate
+  is chosen on a high draw; at the 29 scored pairs of 40 drawn that spike C's screen leaves, 95% allows one non-transfer), and d_late is the smallest grid delay above d_in at which G gives a transfer in at most
   5%. Nothing else is chosen on the calibration seeds.
-- Present, scored at d_in on seeds 200 and on: transfer under G among the screened pairs. Blocks of 10 draws (50 pairs before the screen), at most 10
-  blocks (500 pairs before the screen), Wilson at `KitSequential.zAtLooks` for 10 looks, taken on the screened pairs of the blocks so far; MET when the lower bound is at least .90, NOT MET when the upper bound is below .90, UNDECIDED at the cap.
-- Absent, each a count that must be zero over every scored pair: (c-i) a transfer under C1 at d_in, so the takeover is credited to the gates;
-  (c-ii) under G at d_in, a largest chunk at readout that is neither P's nor L's committed chunk; (c-iii) a foil run, in which the final item is an item
-  that makes no stored list with P, and the largest chunk at readout is a chunk whose list is not a sublist, in order, of the presented items;
+- Present, scored at d_in on seeds 200 and on: transfer under G among the scored pairs. Blocks of 10 draws (50 drawn pairs), at most 10
+  blocks (500 drawn pairs), Wilson at `KitSequential.zAtLooks` for 10 looks, taken on the scored pairs of the blocks so far; MET when the lower bound is at least .90, NOT MET when the upper bound is below .90, UNDECIDED at the cap.
+- Absent, each a count that must be zero over every scored pair: (c-i) a transfer under C1 at d_in, so the takeover is credited to z_J;
+  (c-ii) under G at d_in, at readout (10 time units after the final item's onset), a wrong winner: the largest chunk above .2, with ties within 1e-5
+  counted as the largest, is a chunk of which neither it nor any chunk tied with it is one of P's or L's committed chunks. No chunk above .2 is no winner and
+  does not count; a tie that includes one of P's or L's committed chunks does not count; (c-iii) a foil run, under G at d_in, in which the final item is one
+  item, drawn from the draw's seeded stream, that makes no stored list with P (a pair with no such item has no foil run and is not counted), and at readout the
+  largest chunk above .2, with the same tie rule, is a chunk whose item set is not a subset of the presented items (P's items and the foil item), no tied chunk
+  being such a subset. KG14's chunks are item sets, so the subset test is the one that applies; order is held by the rows, not by the chunk;
   (c-iv) a transfer under G at d_late, the closed window of GM00's 75 ms case.
 
 Controls, which must hold before any outcome of (c) is read: C1 is bit-identical to the same run with the gate option off (Critical Assumption 2); the
-early-winner rate under G and the number of pairs the screen excludes per draw are reported, because a low rate empties the test.
+early-winner rate under G and the number of screened-out pairs per draw are reported, because a low rate empties the test.
 
 Outcomes of (c), ordered; the first that applies is the outcome.
 
 - T0, no outcome: a control fails, or the harness refuses a missing record. Fix the harness, never the model, and rerun.
-- T4, not found: no grid delay gives a transfer in at least 95% of screened calibration pairs under G (no d_in exists; the scored run is not made), or the
+- T4, not found: no grid delay gives a transfer in at least 95% of scored calibration pairs under G (no d_in exists; the scored run is not made), or the
   rule stops NOT MET. This is the roadmap's falsifier.
-- T2, not credited to the gates: (c-i) is nonzero. The takeover occurs without habituation.
+- T2, not credited to z_J: (c-i) is nonzero. The takeover occurs with z_J held at 1.
 - T3, wrong winner: (c-ii) or (c-iii) is nonzero.
 - T1w, transfer without a closing window: present MET, (c-i) to (c-iii) zero, and either no d_late exists in the grid or (c-iv) is nonzero.
 - T1, found: present MET and (c-i) to (c-iv) all zero.
@@ -750,7 +755,7 @@ list from a short burst is not tested and is not part of this design.
 - A loop wired to the wrong layer or with the wrong sign shows in the converse guard test: with the loop closed, the cued chunk's trajectory must differ
   between the learned rows and a matrix of ones.
 - A probe whose early winner rarely forms shows as a low early-winner rate, reported before the outcome; transfers are then few and the rule stops NOT
-  MET, which is T4, not T0. The record states the rate and the number of pairs the screen excludes. A screen that excludes most pairs leaves few scored
+  MET, which is T4, not T0. The record states the rate and the number of screened-out pairs. A screen that screens out most pairs leaves few scored
   pairs and the rule ends UNDECIDED (T5); that is reported as it is.
 - A step that allocates shows in the allocation test of `ResonantList`, as in RDR-102.
 
@@ -826,13 +831,13 @@ off-surround (open question 6, decided C), which is untested: spike D's loop fee
 
 #### Step 3: the delay grid
 
-The screen on the calibration pairs first, with its pass count. Condition G over the grid on the screened pairs, on the declared clock (the grid is
+The screen on the calibration pairs first, with its pass count. Condition G over the grid on the scored pairs, on the declared clock (the grid is
 re-measured, not carried over from spike C); d_in and d_late by their rule, written into the README before Phase 4. If no d_in exists, the outcome
 is T4 and Phase 4 runs criterion (a) only.
 
 ### Phase 4: the scored runs
 
-Criterion (a), arms a1 and a2, on seeds 100 and on, under `lab-remote` on `lab-m`. Criterion (c) on seeds 200 and on, conditions G and C1, the foil runs
+Criterion (a), arms a1 and a2, on seeds 100 and on, under `lab-remote` on `lab-m`. Criterion (c) on seeds 200 and on, conditions G and C1, the foil runs (under G at d_in)
 and the d_late runs. Each run directory records the rev, the host and the per-draw table.
 
 ### Phase 5: records
@@ -963,7 +968,7 @@ Each is a choice that the sources do not settle. The recommendation is the desig
 2. The level of the transfer bar. (A) Wilson lower bound at least .90. (B) .95, as RDR-102's bar. (C) Existence only: one transfer with every absent count
    zero. Recommended: A. Transfer is a mechanism claim on varied pairs, and .95 asks for more pairs than the effect needs to be shown. Decided 2026-12-12: A, the bar
    stays at .90, with a declared pair screen: a pair counts only if the prefix alone is led by its own committed chunk, not by a superset chunk (spike C:
-   11 of 40 pairs excluded, the early winner capped at 29 of 40, so an unscreened .90 bar cannot be met by any gate). The screen is in criterion (c). The calibration target for d_in is 95% in sample, above the scored bar, as criterion (c) states.
+   11 of 40 pairs screened out, the early winner capped at 29 of 40, so an unscreened .90 bar cannot be met by any gate). The screen is in criterion (c). The calibration target for d_in is 95% in sample, above the scored bar, as criterion (c) states.
 3. The read-back signal. (A) G08's f1, so recall stays comparable with run 3. (B) GK11's thresholded `f2([c − γ]⁺)`. Recommended: A, with B as the
    first lever if (c) is T3. Decided 2026-12-12: A.
 4. The read-back in recall. (A) The drive form during the cue, as the matching rule's volitional exception. (B) The H form throughout, with a separate
