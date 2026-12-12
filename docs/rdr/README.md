@@ -5,7 +5,7 @@ is the template for a post-mortem. `figures/` holds the diagrams of RDR-097. The
 
 ## Index
 
-Status and close date are the frontmatter's. The outcome is the post-mortem's account, in one line.
+Status and close date are the frontmatter's. For a closed RDR the outcome is the post-mortem's account, in one line. For one that is not closed the column holds its current decision, taken from the frontmatter's `close_reason` or from its status, and is replaced by the post-mortem's account when the RDR closes.
 
 | ID | Title | Status | Closed | Outcome | Post-mortem |
 |----|-------|--------|--------|---------|-------------|
@@ -17,6 +17,6 @@ Status and close date are the frontmatter's. The outcome is the post-mortem's ac
 | [RDR-098](RDR-098-laminart-combined-levers-w-minus-and-stable-states.md) | LAMINART's shape misses under combined levers, the text's W- and a stability check | closed | 2026-12-09 | Scorer's outcome Q4 (spread closed from rest for W- x0.2, with the guard on Fig 1b broken); after the cycle critique read as not found. | [098](post-mortem/098-laminart-combined-levers-w-minus-and-stable-states.md) |
 | [RDR-099](RDR-099-list-chunk-learning-from-naive-weights-on-the-kit.md) | List-chunk learning from naive weights on the laminar kit | closed | 2026-12-10 | Capability bar met on seeds 5 to 7, supervised, with engineered departures recorded; the planned span runs (Phases 2 and 3) were not run. | [099](post-mortem/099-list-chunk-learning-from-naive-weights-on-the-kit.md) |
 | [RDR-100](RDR-100-printed-equations-as-the-spec.md) | Printed equations as the spec: from figure reproduction to fidelity plus qualitative claims | accepted | | Decision: the printed equations are the spec; where print is silent the choice is a recorded reading; figure values are reported and never fitted; no further searches for unprinted parameters. | none yet |
-| [RDR-101](RDR-101-laminart-at-twelve-orientations-with-cross-orientation-controls.md) | LAMINART at twelve orientations with Grossberg-school cross-orientation controls | Deferred | | | none yet |
-| [RDR-102](RDR-102-list-store-and-recall.md) | List store and recall: KG14 commits a chunk to each list, an outstar reads it back into layer 6, and the motor side replays it | Accepted | | | none yet |
-| [RDR-103](RDR-103-laminar-resonance-between-list-chunks-and-working-memory.md) | Laminar resonance between list chunks and working memory | draft | | | none yet |
+| [RDR-101](RDR-101-laminart-at-twelve-orientations-with-cross-orientation-controls.md) | LAMINART at twelve orientations with Grossberg-school cross-orientation controls | Deferred | | Deferred: K = 2 meets the capability bar at the paper's own orientation count; twelve orientations is an extension nothing depends on. | none yet |
+| [RDR-102](RDR-102-list-store-and-recall.md) | List store and recall: KG14 commits a chunk to each list, an outstar reads it back into layer 6, and the motor side replays it | Accepted | | Accepted 2026-12-12: KG14 commits a chunk to each list, an outstar reads it back into layer 6, and the motor side replays it. | none yet |
+| [RDR-103](RDR-103-laminar-resonance-between-list-chunks-and-working-memory.md) | Laminar resonance between list chunks and working memory | draft | | Draft; no decision yet. | none yet |
