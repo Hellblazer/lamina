@@ -1,6 +1,6 @@
-[![CI](https://github.com/Hellblazer/lamina/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/Hellblazer/lamina/actions/workflows/ci.yml)
+# lamina
 
-![lamina: a modular implementation of Grossberg's laminar cortex](docs/figures/social-card/social-card.png)
+[![CI](https://github.com/Hellblazer/lamina/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/Hellblazer/lamina/actions/workflows/ci.yml)
 
 lamina is a modular Java implementation of Stephen Grossberg's laminar cortex. It builds the six-layered
 cortical circuit once, as reusable parts (one class per layer role, typed pathway terms, cortical areas and
