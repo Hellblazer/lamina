@@ -933,4 +933,125 @@ class Rdr101CalibrationTest {
         assertArrayEquals(direct.history(), e.history(), 1e-7);
         assertArrayEquals(direct.roundT(), e.roundT(), 1e-7);
     }
+
+    // ---------------------------------------------------------------- the heap (lamina-82r.22)
+
+    static final long TWELVE_GIB = 12L << 30;
+
+    @Test
+    void theBudgetNeverHoldsMoreThanItsCap() throws Exception {
+        var b = new Rdr101Budget(1000, 0); // a cap of 850
+        var rnd = new java.util.Random(7);
+        var live = new java.util.concurrent.atomic.AtomicLong();
+        var most = new java.util.concurrent.atomic.AtomicLong();
+        var pool = java.util.concurrent.Executors.newFixedThreadPool(8);
+        var done = new ArrayList<java.util.concurrent.Future<?>>();
+        for (int i = 0; i < 60; i++) {
+            long w = 50 + rnd.nextInt(350);
+            done.add(pool.submit(() -> {
+                b.acquire(w);
+                try {
+                    most.accumulateAndGet(live.addAndGet(w), Math::max);
+                    Thread.sleep(2);
+                } finally {
+                    live.addAndGet(-w);
+                    b.release(w);
+                }
+                return null;
+            }));
+        }
+        for (var f : done) f.get();
+        pool.shutdown();
+        assertTrue(most.get() <= b.cap(), "held " + most + " against a cap of " + b.cap());
+        assertTrue(most.get() > 400, "the tasks did overlap, or the test saw nothing: " + most);
+        assertTrue(b.peak() <= b.cap());
+        assertEquals(0, b.held(), "every task gave its bytes back");
+    }
+
+    @Test
+    void aTaskThatCannotFitBesideTheKeptStatesThrowsInsteadOfWaiting() {
+        var b = new Rdr101Budget(1000, 0);
+        b.reserve(500);
+        assertThrows(IllegalStateException.class, () -> b.acquire(400), "850 - 500 = 350 is all a task can ever have");
+        assertThrows(IllegalStateException.class, () -> b.reserve(400));
+        assertTrue(b.fits(350));
+        assertFalse(b.fits(351));
+    }
+
+    @Test
+    void circuitsAreBuiltOneAtATime() throws Exception {
+        var inside = new java.util.concurrent.atomic.AtomicInteger();
+        var most = new java.util.concurrent.atomic.AtomicInteger();
+        var pool = java.util.concurrent.Executors.newFixedThreadPool(8);
+        var done = new ArrayList<java.util.concurrent.Future<?>>();
+        for (int i = 0; i < 24; i++) {
+            done.add(pool.submit(() -> Rdr101Budget.construct(() -> {
+                most.accumulateAndGet(inside.incrementAndGet(), Math::max);
+                try { Thread.sleep(3); } catch (InterruptedException e) { Thread.currentThread().interrupt(); }
+                inside.decrementAndGet();
+                return 0;
+            })));
+        }
+        for (var f : done) f.get();
+        pool.shutdown();
+        assertEquals(1, most.get());
+    }
+
+    /** The measured retained sizes of one K = 12 circuit (Rdr101Heap on chas, -Xmx12g, 2026-12-11): the estimate must not fall under them. */
+    @Test
+    void theEstimateOfACircuitIsNotUnderWhatWasMeasured() {
+        assertTrue(Rdr101Budget.retained(12 * 52, 12) >= 703_000_000L);
+        assertTrue(Rdr101Budget.retained(20 * 48, 12) >= 1_221_000_000L);
+        assertTrue(Rdr101Budget.retained(40 * 96, 12) >= 4_880_000_000L);
+        assertTrue(Rdr101Budget.retained(20 * 48, 2) >= 26_000_000L);
+    }
+
+    /**
+     * The first point run (K = 12, A_m 2.5, 8 threads, -Xmx12g) ended in an OutOfMemoryError at its fifth eigenvalue: its first eight
+     * tasks held the REST state, five eigenvalues with three circuits each and two starts, about 15 GB at the measured sizes. The test
+     * states that demand, and that the run now admits every phase of the declared plans to the same heap.
+     */
+    @Test
+    void theDeclaredPointNeededMoreThanTheHeapAndNowFitsIt() {
+        var st = LaminartCapability.parse(K12);
+        var plan = Rdr101Calibration.plan(st, Config.DEFAULT, Mode.POINT);
+        var kept = Rdr101Calibration.kept(st, Config.DEFAULT, Mode.POINT);
+        long demand = kept[0];
+        for (var t : plan.subList(0, 8)) demand += t.bytes();
+        assertTrue(demand > TWELVE_GIB, "the first eight tasks held " + demand / 1e9 + " GB against 12 GiB");
+        for (var mode : new Mode[] {Mode.POINT, Mode.VERIFY}) {
+            var p = Rdr101Calibration.plan(st, Config.DEFAULT, mode);
+            var k = Rdr101Calibration.kept(st, Config.DEFAULT, mode);
+            var first = p.stream().filter(t -> !t.isolated()).toList();
+            var second = p.stream().filter(Rdr101Calibration.Task::isolated).toList();
+            var b1 = assertDoesNotThrow(() -> Rdr101Calibration.budget(TWELVE_GIB, first, k[0], k[1]), mode + " first phase");
+            assertDoesNotThrow(() -> Rdr101Calibration.budget(TWELVE_GIB, second, 0, k[2]), mode + " isolated elements");
+            assertTrue(b1.cap() - k[0] >= 3 * k[1], "an eigenvalue fits beside the kept states");
+        }
+        var ref = LaminartCapability.parse(K2);
+        var rp = Rdr101Calibration.plan(ref, Config.DEFAULT, Mode.REFERENCE);
+        var rk = Rdr101Calibration.kept(ref, Config.DEFAULT, Mode.REFERENCE);
+        assertDoesNotThrow(() -> Rdr101Calibration.budget(TWELVE_GIB, rp.stream().filter(t -> !t.isolated()).toList(), rk[0], rk[1]));
+    }
+
+    @Test
+    void aPlanThatCannotFitTheHeapIsRefusedBeforeItComputes() {
+        var st = LaminartCapability.parse(K12);
+        var plan = Rdr101Calibration.plan(st, Config.DEFAULT, Mode.POINT);
+        var kept = Rdr101Calibration.kept(st, Config.DEFAULT, Mode.POINT);
+        var iso = plan.stream().filter(Rdr101Calibration.Task::isolated).toList();
+        assertFalse(iso.isEmpty());
+        assertThrows(Refused.class, () -> Rdr101Calibration.budget(8L << 30, iso, 0, kept[2]), "a 40 x 96 circuit does not fit 8 GiB");
+        var first = plan.stream().filter(t -> !t.isolated()).toList();
+        assertThrows(Refused.class, () -> Rdr101Calibration.budget(4L << 30, first, kept[0], kept[1]));
+    }
+
+    @Test
+    void aRunOnSeveralThreadsWritesTheFileOneThreadWrites(@TempDir Path dir) throws IOException {
+        var one = dir.resolve("one.txt");
+        var four = dir.resolve("four.txt");
+        Rdr101Calibration.run(K2, Mode.VERIFY, one, SMALL, 1);
+        Rdr101Calibration.run(K2, Mode.VERIFY, four, SMALL, 4);
+        assertEquals(Files.readString(one), Files.readString(four));
+    }
 }

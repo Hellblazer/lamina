@@ -333,8 +333,10 @@ final class Rdr101Calibration {
 
     // ------------------------------------------------------------------ the runs
 
-    /** One result: the first words of its line, and what computes the rest. */
-    private record Task(String key, Callable<String> body) {}
+    /** One result: the first words of its line, what computes the rest, and the bytes of the circuits the task holds at once ({@link Rdr101Budget}). */
+    record Task(String key, Callable<String> body, long bytes) {
+        boolean isolated() { return key.startsWith("ISO "); }
+    }
 
     /** The settled states a run shares, computed once each. */
     private static final class Ctx {
@@ -364,6 +366,29 @@ final class Rdr101Calibration {
             }
         }
 
+        /** The circuits of one scene's lattice, in bytes. */
+        long circuit(String scene) {
+            var r = raster(scene);
+            return Rdr101Budget.retained(r.rows() * r.cols(), st.orientations());
+        }
+
+        /** The largest circuit of the first phase. */
+        long largest() { return Math.max(circuit("line"), circuit("blank")); }
+
+        long isoCircuit() { return Rdr101Budget.retained(cfg.iso().rows() * cfg.iso().cols(), st.orientations()); }
+
+        /** The settled states the run keeps for every task that needs them: the line scene's, and each other scene an eigenvalue is taken on. */
+        long cached() {
+            var scenes = new LinkedHashSet<String>(List.of("line"));
+            for (var e : eigenvalues(mode)) scenes.add(e.scene());
+            long b = 0;
+            for (String sc : scenes) b += circuit(sc);
+            return b;
+        }
+
+        /** Lets go of the settled states, when the tasks that read them are done. */
+        void dropCache() { cache.clear(); }
+
         Scene.Raster raster(String scene) {
             return switch (scene) {
                 case "blank" -> blankScene(cfg);
@@ -375,7 +400,7 @@ final class Rdr101Calibration {
 
         /** The scene settled from rest. */
         KitRun settled(String scene) {
-            return memo("settled " + scene, () -> settle(new Kit(st, raster(scene), 0, 0, 0), scene, cfg));
+            return memo("settled " + scene, () -> settle(Rdr101Budget.construct(() -> new Kit(st, raster(scene), 0, 0, 0)), scene, cfg));
         }
     }
 
@@ -440,7 +465,7 @@ final class Rdr101Calibration {
 
     /** The stepper of a settled kit: whole circuit, or V2 alone with V1 clamped. */
     static KitStepper stepper(Setting st, Scene.Raster raster, Kit settled, boolean v2Only) {
-        Supplier<com.hellblazer.lamina.cortical.laminart.LaminartCircuit> blank = () -> new Kit(st, raster, 0, 0, 0).circ;
+        Supplier<com.hellblazer.lamina.cortical.laminart.LaminartCircuit> blank = () -> Rdr101Budget.construct(() -> new Kit(st, raster, 0, 0, 0).circ);
         return v2Only ? KitStepper.v2Only(settled.circ, blank, 0) : new KitStepper(settled.circ, blank, 0);
     }
 
@@ -475,18 +500,28 @@ final class Rdr101Calibration {
         return out;
     }
 
+    /** The plan of a run with its tasks' circuit bytes, nothing computed. */
+    static List<Task> plan(Setting st, Config cfg, Mode mode) { return tasks(new Ctx(st, cfg, mode)); }
+
+    /** The bytes of the settled states a run keeps, and of the largest circuit of its first phase and of its second. */
+    static long[] kept(Setting st, Config cfg, Mode mode) {
+        var c = new Ctx(st, cfg, mode);
+        return new long[] {c.cached(), c.largest(), c.isoCircuit()};
+    }
+
     private static List<Task> tasks(Ctx c) {
         var out = new ArrayList<Task>();
         out.add(new Task("REST line", () -> {
             var run = c.settled("line");
             var z = run.kit().snap();
             return String.format(Locale.ROOT, "settled=%b diverged=%b t=%s maxZ=%s", run.converged(), run.diverged(), fmt(run.t()), fmt(z.max()));
-        }));
-        for (var e : eigenvalues(c.mode)) out.add(new Task("EIG " + e.name(), () -> eigenvalue(c, e)));
+        }, 0)); // the settled state is the kept one, held from the start
+        // an eigenvalue holds three circuits besides the settled one: the base, and the base and the perturbed copy stepped in a round
+        for (var e : eigenvalues(c.mode)) out.add(new Task("EIG " + e.name(), () -> eigenvalue(c, e), 3 * c.circuit(e.scene())));
         for (var s : family(c.mode)) {
-            for (String scene : List.of("blank", "line")) out.add(new Task("START " + s.id() + " " + scene, () -> startResult(c, s, scene)));
+            for (String scene : List.of("blank", "line")) out.add(new Task("START " + s.id() + " " + scene, () -> startResult(c, s, scene), c.circuit(scene)));
         }
-        for (String a : isolatedAngles(c.mode)) out.add(new Task("ISO " + a, () -> isolated(c, Double.parseDouble(a))));
+        for (String a : isolatedAngles(c.mode)) out.add(new Task("ISO " + a, () -> isolated(c, Double.parseDouble(a)), c.isoCircuit()));
         return out;
     }
 
@@ -504,7 +539,7 @@ final class Rdr101Calibration {
     }
 
     private static String startResult(Ctx c, Start s, String scene) {
-        var run = settle(startKit(c.st, c.raster(scene), s), scene, c.cfg);
+        var run = settle(Rdr101Budget.construct(() -> startKit(c.st, c.raster(scene), s)), scene, c.cfg);
         Snap z = run.kit().snap();
         double dev = Double.NaN;
         boolean settled = run.converged();
@@ -528,7 +563,7 @@ final class Rdr101Calibration {
         var patch = LaminartC2bRedraw.patch(g, new El(g.rows() / 2, g.cols() / 2, deg), STRENGTH);
         double[] im = new double[g.rows() * g.cols()];
         for (int i = 0; i < patch.px().length; i++) im[patch.px()[i]] = patch.lum()[i];
-        var run = LaminartCapabilityKit.drive(new Kit(st, new Scene.Raster(g.rows(), g.cols(), im), 0, 0, 0), cfg.capT(), LaminartCapabilityKit.RATE_TOL, null);
+        var run = LaminartCapabilityKit.drive(Rdr101Budget.construct(() -> new Kit(st, new Scene.Raster(g.rows(), g.cols(), im), 0, 0, 0)), cfg.capT(), LaminartCapabilityKit.RATE_TOL, null);
         var snap = run.kit().snap();
         int planes = st.orientations();
         double[][] out = new double[2][planes];
@@ -584,11 +619,21 @@ final class Rdr101Calibration {
         var ctx = new Ctx(st, cfg, mode);
         var all = tasks(ctx);
         var pending = all.subList(stored.size(), all.size());
+        long heap = Runtime.getRuntime().maxMemory();
+        // two phases: the tasks that read the kept settled states, then the isolated elements, which read none and run on a larger lattice
+        var first = pending.stream().filter(t -> !t.isolated()).toList();
+        var second = pending.stream().filter(Task::isolated).toList();
+        var phase1 = budget(heap, first, ctx.cached(), ctx.largest());
+        var phase2 = budget(heap, second, 0, ctx.isoCircuit());
         ExecutorService ex = Executors.newFixedThreadPool(Math.max(1, threads));
         try {
             var futs = new ArrayList<Future<String>>();
-            for (var t : pending) futs.add(ex.submit(t.body()));
-            for (int i = 0; i < pending.size(); i++) append(file, pending.get(i).key() + " " + futs.get(i).get());
+            for (var t : first) futs.add(ex.submit(admitted(phase1, t)));
+            for (int i = 0; i < first.size(); i++) append(file, first.get(i).key() + " " + futs.get(i).get());
+            ctx.dropCache();
+            futs.clear();
+            for (var t : second) futs.add(ex.submit(admitted(phase2, t)));
+            for (int i = 0; i < second.size(); i++) append(file, second.get(i).key() + " " + futs.get(i).get());
             append(file, "DONE");
         } catch (InterruptedException | java.util.concurrent.ExecutionException e) {
             if (e instanceof InterruptedException) Thread.currentThread().interrupt();
@@ -596,6 +641,35 @@ final class Rdr101Calibration {
         } finally {
             ex.shutdownNow();
         }
+    }
+
+    /**
+     * The admission of a phase's tasks to the heap: the kept settled states ({@code kept} bytes) held for good, and every task of the phase
+     * checked to fit beside them alone, so a plan that cannot run is refused before it computes.
+     */
+    static Rdr101Budget budget(long heap, List<Task> tasks, long kept, long largestCircuit) {
+        var b = new Rdr101Budget(heap, largestCircuit);
+        try {
+            b.reserve(kept);
+        } catch (IllegalStateException e) {
+            throw new Refused(e.getMessage());
+        }
+        for (var t : tasks) {
+            if (!b.fits(t.bytes())) throw new Refused(t.key() + " holds " + t.bytes() / 1_000_000 + " MB of circuits; beside the " + kept / 1_000_000 + " MB of settled states that is more than the "
+                                                      + b.cap() / 1_000_000 + " MB the heap of " + heap / 1_000_000 + " MB allows");
+        }
+        return b;
+    }
+
+    private static Callable<String> admitted(Rdr101Budget b, Task t) {
+        return () -> {
+            b.acquire(t.bytes());
+            try {
+                return t.body().call();
+            } finally {
+                b.release(t.bytes());
+            }
+        };
     }
 
     /** The text of one result of a plan, computed alone: {@code key} is one of {@link #keys}, without DONE. */
