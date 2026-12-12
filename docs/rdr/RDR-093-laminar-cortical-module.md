@@ -56,8 +56,8 @@ suppress chunks for its parts. dyad has two masking-field ports, and neither rep
 
 cARTWORD prints every constant (T2 `ART_seminar/cartword-2011-constants-page-check`). It is the first paper
 whose figures a port from the printed equations can be held to. Closing this gap means a structural match to
-Figs 3-7 (the structural gates) under the deterministic one-fifth-per-feature equivalent of the paper's noise
-(OR-5); quantitative misses are recorded as findings (OR-17).
+Figs 3-7 (the structural gates) under the deterministic one-fifth-per-feature noise the paper calls equivalent to its noise
+(OR-5; it is not equivalent in outcome, see the 2026-12-12 revision line); quantitative misses are recorded as findings (OR-17).
 
 What was shown, in three parts. At the printed readings the port is term by term from the page and reproduces
 the structure of the figures, and 34 of the 60 `expected.tsv` rows pass. Research 6-8 traced the misses to
@@ -73,8 +73,8 @@ One miss stays open. The paper's headline claim is restoration of a masked item 
 noise drawn at random each step. Under that protocol, at reading A, Fig 6 restores the word on 11 of 20 seeds and
 Fig 7 on 8 of 20; 19 seeds pick the same word in both figures, so the noise draw decides and the final item does
 not; item 3 is perceived in Fig 7 on 12 of 20 seeds although only noise drives it (Phase 4 as built, Reading A as
-built). The gates for Figs 6 and 7 close only under the deterministic equivalent, which the paper calls
-equivalent in the mean; the random-noise result is not reproduced.
+built). The gates for Figs 6 and 7 close only under the deterministic noise, which the paper calls
+equivalent in the mean; it passes only on exact symmetry between the two rival chunks, and the random-noise result is not reproduced.
 
 #### Gap 2: The laminar loop is missing
 
@@ -460,7 +460,7 @@ selects: OR-1 to OR-8 and OR-18. The rest are fixed interpretations written in t
 - **OR-4 Integration.** Simultaneous explicit Euler, dt 0.0025 units (decided 2026-12-06; 0.005 before). Under reading A
   the late events of Figs 6 and 7 carry first-order Euler error of about 2 ms at 0.005 (dt, dt/2, dt/4 offsets
   507.8, 506.5, 506.0 ms), which broke the pre-declared dt/2 bar; halving the step keeps the bar.
-- **OR-5 Noise.** Gates use the stated one-fifth deterministic equivalent; random noise is an experiment.
+- **OR-5 Noise.** Gates use the one-fifth deterministic noise the paper states as equivalent in the mean; random noise is an experiment.
 - **OR-6 Negative chunk signals in eq 17.** g and f2 are even functions; rectified (selected on Fig 3).
 - **OR-7 Masking sum in eq 17.** Excludes K = J (selected on Figs 3 and 6).
 - **OR-8 Form of eq 17's self term.** f2([C]+) Z, as the prose on p. 455 writes it (default, reading A).
@@ -1565,4 +1565,4 @@ and the batched layout, because adding the batch axis later would change every k
   missed targets are recorded and, decided the same day, accepted as recorded (P2 owns further speed). The rate check was aligned with what was built and its
   throw path tested (`RateCheckTest`); the allocation test now runs the Fig 3, 5 and 6 inputs; the never-driven
   claim about H(Y_i) was dropped; the two rows failing at two sigma are named.
-
+- 2026-12-12: the deterministic one-fifth noise named "the equivalent" of the paper's random noise above is not its equivalent in outcome. It passes the Fig 6 and 7 gates and W2a-D because chunks 6 and 7 see bit-identical arithmetic and the final item breaks an exact tie; a relative bias of 1e-6 toward the rival word's middle item takes restoration at reading A from 50 of 50 to 43 of 50, and 1e-4 to 2 of 50 (`docs/cartword/capability/README.md`, model properties). "Equivalent" in this record names the paper's statement, not a checked equivalence.

@@ -46,8 +46,8 @@ follow-on's first circuit.
 - Speed bar. The 1.2x role-kernel bar was replaced by the measured cost: 3.9x at Phase 2, 4.1-4.2x with the
   seventh term kind.
 - One by-eye target was wrong. Y_4 = Y_5 = 0.35 at 300 ms in Fig 6 digitizes to 0.286.
-- Random noise. The gates use the deterministic one-fifth-per-feature equivalent of the paper's per-step random
-  noise (OR-5). Under random noise at reading A, Fig 6 restores the word on 11 of 20 seeds and Fig 7 on 8 of 20;
+- Random noise. The gates use the deterministic one-fifth-per-feature noise the paper calls equivalent to its per-step random
+  noise (OR-5). Correction, 2026-12-12: it is not equivalent in outcome; it passes only on exact symmetry between the two rival chunks, and a relative bias of 1e-6 takes restoration at reading A from 50 of 50 to 43 of 50 (`docs/cartword/capability/README.md`, model properties). Under random noise at reading A, Fig 6 restores the word on 11 of 20 seeds and Fig 7 on 8 of 20;
   19 seeds pick the same word in both figures, so the noise draw decides, not the final item; item 3 is
   perceived in Fig 7 on 12 of 20 seeds although only noise drives it. The paper's headline claim, restoration
   from subsequent context, is not reproduced under its own stated noise protocol. It is an open miss.
