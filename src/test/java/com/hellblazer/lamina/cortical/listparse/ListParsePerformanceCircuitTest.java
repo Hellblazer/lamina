@@ -162,13 +162,33 @@ class ListParsePerformanceCircuitTest {
         }
     }
 
+    private static long exactAtAmplitude(float amplitude, RankParams rank, int length) {
+        var c = new ListParsePerformanceHarness.Condition("amp", MotorParams.working(), length, 0f, 8, ListParsePerformanceHarness.ITEMS, 1,
+                                                          1, true, amplitude, ListParsePerformanceHarness.LEARNED_RANKS, rank);
+        return Arrays.stream(ListParsePerformanceHarness.runBatch(c, 8, 6L)).filter(ListParsePerformanceHarness::exact).count();
+    }
+
+    @Test
+    void aLearnedRankRecallsARepeatWhenTheItemAmplitudeIsOffFivePercent() {
+        // seven items and one of them twice: the seventh rank cell is the one a count that goes with the amplitude loses first
+        for (float a : new float[] {.09f, .095f, .1f, .105f, .11f}) {
+            assertEquals(8L, exactAtAmplitude(a, RankParams.engineered(), 7), "exact lists of 8 at amplitude " + a);
+        }
+        // the front end before lamina-0la (the linear count, the old drive gain) does not
+        var before = RankParams.engineered().withCountLaw(1000f, 1000f).withDriveGain(7.4f);
+        long worst = 8;
+        for (float a : new float[] {.09f, .095f, .1f, .105f, .11f}) worst = Math.min(worst, exactAtAmplitude(a, before, 7));
+        assertTrue(worst < 8L, "non-vacuity: the linear count misses a rank cell at some amplitude of .09 to .11, exact " + worst + " of 8");
+    }
+
     @Test
     void aBrokenFrontEndFailsTheRepeatScorer() {
         // each control removes one equation's effect; the scorer that passes the engineered front end must fail it
         var base = new ListParsePerformanceHarness.Condition("rep-ctl", MotorParams.working(), 4, 0f, 8).withRepeats(1)
                 .learned(ListParsePerformanceHarness.LEARNED_RANKS);
         var rp = RankParams.engineered();
-        for (var broken : new RankParams[] {rp.withDepletion(0f), rp.withMapOffSurround(0f), rp.withDriveGain(0f)}) {
+        // (no transmitter depletion is not a control any more: the saturated count counts the onset without it, lamina-0la)
+        for (var broken : new RankParams[] {rp.withMapOffSurround(0f), rp.withDriveGain(0f)}) {
             long exact = Arrays.stream(ListParsePerformanceHarness.runBatch(base.withRank(broken), 8, 6L))
                                .filter(ListParsePerformanceHarness::exact).count();
             assertEquals(0L, exact, "exact trials with " + broken);
@@ -206,6 +226,72 @@ class ListParsePerformanceCircuitTest {
     void withoutVolitionNothingIsPerformed() {
         var cond = new ListParsePerformanceHarness.Condition("v0", MotorParams.engineered(), 4, 0f, 4).withVolition(false);
         for (var t : ListParsePerformanceHarness.runBatch(cond, 4, 3L)) assertEquals(0, t.performed().length);
+    }
+
+    /**
+     * One member of the no-floor study (floor .5, L 7, noise .015, seed 20261299, member 20) run alone: members are independent
+     * networks, so this is the trajectory it has in the 300-list batch. Items 3 and 6 are a near tie: item 6's selection cell
+     * touches .5 (peak S .5003) for a few hundredths of a unit with its target trace at .001, then item 3 wins, and item 6 is
+     * performed in its turn 2.7 units later. Returns the circuit after the run, with item 6's S episodes and their T peaks.
+     */
+    private static ListParsePerformanceCircuit runTieMember(float[] firstTargetPeakOfItem6, int[] crossingsOfItem6) {
+        int[] list = {3, 6, 0, 4, 9, 7, 5};
+        float[] noise = {0.001547f, 0.013358f, -0.005846f, -0.000058f, 0.008939f, 0.021977f, 0.025336f, 0.017249f, -0.016973f, -0.032362f};
+        int spu = ListParsePerformanceHarness.STEPS_PER_UNIT;
+        int cells = ListParsePerformanceHarness.ITEMS;
+        var pc = new ListParsePerformanceCircuit(inert(cells), MotorParams.working().withCompetitionFloor(MotorParams.S_THRESHOLD), 1, 40);
+        for (int i = 0; i < cells; i++) pc.setNoise(i, 0, noise[i]);
+        var proto = new ListParseProtocol(list, 0.1f, 1, ListParsePerformanceHarness.IOI, spu);
+        long cue = (long) (list.length * ListParsePerformanceHarness.IOI + ListParsePerformanceHarness.READ_DELAY) * spu;
+        long end = cue + (long) (12 * list.length + ListParsePerformanceHarness.QUIET_UNITS) * spu;
+        boolean above = false;
+        float peak = 0f;
+        for (long s = 0; s < end; s++) {
+            proto.write(s, pc.input(), cells, 0, 1);
+            pc.setVolition(0, s >= cue ? 1f : 0f);
+            pc.step(1f / spu);
+            boolean now = pc.motor().s(6, 0) > MotorParams.S_THRESHOLD;
+            if (now && !above) crossingsOfItem6[0]++;
+            if (crossingsOfItem6[0] == 1) peak = Math.max(peak, pc.motor().t(6, 0)); // T during and after the first crossing, until the second
+            above = now;
+        }
+        firstTargetPeakOfItem6[0] = peak;
+        return pc;
+    }
+
+    @Test
+    void aTieLosersBlipOfSelectionActivityIsNotAPerformance() {
+        // the printed readout (S crossing .5) counts the blip as item 6's performance and then counts the real one: 8 for 7 items
+        var crossings = new int[1];
+        var peak = new float[1];
+        var pc = runTieMember(peak, crossings);
+        assertEquals(2, crossings[0], "non-vacuity: item 6's selection cell crossed .5 twice, a blip and its turn");
+        // (the printed readout logs 3, 6, 6, 0, 4, 7, 5, 9 here: eight for seven items)
+        assertTrue(peak[0] < 0.05f, "non-vacuity: the blip's target trace stayed near 0, peak " + peak[0]);
+        int n = pc.selections(0);
+        int[] performed = new int[n];
+        for (int k = 0; k < n; k++) performed[k] = pc.selectedItem(0, k);
+        // seven performances for seven items; item 9's noise (-.032) moves it from fifth to last, a displacement and not a repeat
+        assertArrayEquals(new int[] {3, 6, 0, 4, 7, 5, 9}, performed, "each item performed once: " + Arrays.toString(performed));
+    }
+
+    @Test
+    void thePerformanceLevelIsHalfTheTargetTraceOfAnUncontestedItem() {
+        // an item alone in its list, noise 0: its target trace T (eq 15) peaks at the level an uncontested performance reaches
+        int spu = ListParsePerformanceHarness.STEPS_PER_UNIT;
+        var pc = new ListParsePerformanceCircuit(inert(ListParsePerformanceHarness.ITEMS), MotorParams.working(), 1, 8);
+        var proto = new ListParseProtocol(new int[] {0}, 0.1f, 1, ListParsePerformanceHarness.IOI, spu);
+        long cue = (long) (ListParsePerformanceHarness.IOI + ListParsePerformanceHarness.READ_DELAY) * spu;
+        float peak = 0f;
+        for (long s = 0; s < cue + 20L * spu; s++) {
+            proto.write(s, pc.input(), ListParsePerformanceHarness.ITEMS, 0, 1);
+            pc.setVolition(0, s >= cue ? 1f : 0f);
+            pc.step(1f / spu);
+            peak = Math.max(peak, pc.motor().t(0, 0));
+        }
+        assertTrue(peak > 0.85f && peak < 0.95f, "uncontested peak T " + peak);
+        assertEquals(peak / 2f, MotorParams.PERFORMANCE_LEVEL, 0.005f, "the level is half the uncontested peak " + peak);
+        assertEquals(1, pc.selections(0), "the uncontested item is performed once");
     }
 
     /** Small helper so the three tests above read the same way. */

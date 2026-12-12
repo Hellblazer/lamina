@@ -1,0 +1,57 @@
+# lamina-0la: episodes of S above .5 in 300 lists, L = 7, noise .015, seed 20261299 (the audit's), MotorParams.working() with the floor named
+# per row: peak of the target trace T over the episode, in twentieths; first-of-item | surplus (the item had already had an episode)
+# before the first table: peak S, peak T of an item alone in its list (len 1, 2, 6), noise 0
+## floor .5
+floor 0.50 len 1 first item: peak S 0.5588 peak T 0.9024 peak D 0.4906; P_0 at episode end 0.8526 (T at S crossing 0.0000)
+floor 0.50 len 2 first item: peak S 0.5498 peak T 0.8766 peak D 0.4715; P_0 at episode end 0.7857 (T at S crossing 0.0000)
+floor 0.50 len 6 first item: peak S 0.5214 peak T 0.6265 peak D 0.3084; P_0 at episode end 0.4821 (T at S crossing 0.0000)
+T-peak histogram by twentieth (episodes): first-of-item | surplus
+  0.00-0.05:    30 |     0
+  0.05-0.10:    18 |     0
+  0.10-0.15:     5 |     0
+  0.15-0.20:     4 |     0
+  0.20-0.25:     1 |     0
+  0.25-0.30:     3 |     0
+  0.30-0.35:     1 |     0
+  0.35-0.40:     0 |     0
+  0.40-0.45:     2 |     1
+  0.45-0.50:     7 |     0
+  0.50-0.55:    64 |     0
+  0.55-0.60:   205 |     2
+  0.60-0.65:   121 |     8
+  0.65-0.70:   142 |     4
+  0.70-0.75:   293 |     8
+  0.75-0.80:   396 |    11
+  0.80-0.85:   399 |     8
+  0.85-0.90:   230 |    12
+  0.90-0.95:   179 |     7
+  0.95-1.00:     0 |     0
+  1.00-1.05:     0 |     0
+delta P over episode: first-of-item min 0.0000 median 0.6335; surplus n=61 min 0.3255 median 0.5977 max 0.8484
+## floor .4
+floor 0.40 len 1 first item: peak S 0.5588 peak T 0.9024 peak D 0.4906; P_0 at episode end 0.8526 (T at S crossing 0.0000)
+floor 0.40 len 2 first item: peak S 0.5498 peak T 0.8766 peak D 0.4715; P_0 at episode end 0.7857 (T at S crossing 0.0000)
+floor 0.40 len 6 first item: peak S 0.5214 peak T 0.6265 peak D 0.3084; P_0 at episode end 0.4821 (T at S crossing 0.0000)
+T-peak histogram by twentieth (episodes): first-of-item | surplus
+  0.00-0.05:     0 |     0
+  0.05-0.10:     0 |     0
+  0.10-0.15:     0 |     0
+  0.15-0.20:     0 |     0
+  0.20-0.25:     0 |     0
+  0.25-0.30:     0 |     0
+  0.30-0.35:     0 |     0
+  0.35-0.40:     0 |     0
+  0.40-0.45:     0 |     0
+  0.45-0.50:     2 |     0
+  0.50-0.55:    56 |     0
+  0.55-0.60:   176 |     0
+  0.60-0.65:    64 |     0
+  0.65-0.70:     8 |     0
+  0.70-0.75:    76 |     0
+  0.75-0.80:   195 |     0
+  0.80-0.85:   249 |     0
+  0.85-0.90:   415 |     0
+  0.90-0.95:   859 |     0
+  0.95-1.00:     0 |     0
+  1.00-1.05:     0 |     0
+delta P over episode: first-of-item min 0.3619 median 0.7953; surplus n=0 min 0.0000 median 0.0000 max 0.0000

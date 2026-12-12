@@ -10,11 +10,11 @@ import com.hellblazer.lamina.cortical.module.AreaPair;
 import com.hellblazer.lamina.cortical.module.CorticalModule;
 import com.hellblazer.lamina.cortical.module.Projection;
 import com.hellblazer.lamina.cortical.pathway.Habituated;
+import com.hellblazer.lamina.cortical.pathway.HillOfGated;
 import com.hellblazer.lamina.cortical.pathway.Linear;
 import com.hellblazer.lamina.cortical.pathway.Masking;
 import com.hellblazer.lamina.cortical.pathway.Modulatory;
 import com.hellblazer.lamina.cortical.pathway.OffSurround;
-import com.hellblazer.lamina.cortical.pathway.Product;
 import com.hellblazer.lamina.cortical.pathway.RateGate;
 import com.hellblazer.lamina.cortical.pathway.Source;
 import com.hellblazer.lamina.cortical.pathway.Term;
@@ -34,9 +34,10 @@ import static com.hellblazer.lamina.cortical.pathway.Source.scratch;
  *   <li>Onset area (lower), Grossberg &amp; Repin 2003 (SpaN) Appendix A.1, one detector per item cell: the item activity
  *       x ({@code dx/dt = -A x + I}, eq A1, additive: a {@link Layer6} at {@code e = 0}), the habituative transmitter z
  *       ({@code dz/dt = B (1 - z) - C [x]+ z}, eq A2, a kit {@link Habituated} gate on x), and the count y
- *       ({@code dy/dt = sum_i [x_i z_i - Y]+}, eq A3, a {@link Total} of {@link Product} terms into an integrator). The
- *       product {@code x z} overshoots at an onset and falls as z depletes, so each item leaves one transient and y goes up
- *       by one count step per onset. The printed threshold Y is {@code x(0) z(0) = 0} with no tonic input.</li>
+ *       ({@code dy/dt = kappa sum_i h([x_i z_i - Y]+)}, eq A3, a {@link Total} of {@link HillOfGated} terms into an
+ *       integrator, {@code h(w) = w / (e + w)}). The product {@code x z} overshoots at an onset and falls as z depletes, so
+ *       each item leaves one transient and y goes up by one count step per onset; h saturates, so the step does not depend on
+ *       the pulse's amplitude ({@link RankParams}). The printed threshold Y is {@code x(0) z(0) = 0} with no tonic input.</li>
  *   <li>Rank area (upper): the rank map {@link RankMap} (eqs A4 and A6) over y: one active node between onsets, the rank
  *       of the next item.</li>
  * </ul>
@@ -89,7 +90,10 @@ public final class ListParseRankCircuit {
         Layer yLayer = new Layer6(yAt * B, 1, new Shunt(0f, 1f, 0f, 1f, 0f),
                                   new Term[] {new Linear(1f, scratch(sumAt * B))}, new Modulatory[0],
                                   new OffSurround[0], new Habituated[0], RateGate.none(cur(yAt * B)));
-        Total transients = new Total(new Term[] {new Product(1f, cur(X_AT * B), cur(zAt * B))}, n, sumAt * B);
+        float[] gain = new float[n]; // one coefficient per item cell
+        java.util.Arrays.fill(gain, params.countGain());
+        Total transients = new Total(new Term[] {new HillOfGated(gain, cur(X_AT * B),
+                                                                 Signal.hill(0f, 1, params.onsetHalf(), true), zAt * B)}, n, sumAt * B);
         CorticalModule onset = new CorticalModule(2 * n + 1, 1, B, new Total[] {transients}, new WeightedSum[0], // engineering: slab layout
                                                   new Masking[0], new Layer[] {xLayer, yLayer});
 

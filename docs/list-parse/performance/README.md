@@ -4,9 +4,11 @@ Status, from the held-out run (seed 20261212, `MotorParams.working()`, 2000 list
 are near-neighbour displacements (items moved a place or two), holds. P2(b), a bowed serial position curve (accuracy higher at both ends), is met as scored and is not evidence of recency:
 the stored gradient has primacy only, and a null that makes nothing but adjacent swaps bows the same way. P4 is not met with plain
 input by the printed storage; with the item-order-rank front end of lamina-gq5 (a front end that gives each item a cell for each of its positions in the list) it is met (see P4 below).
-The circuit misses the first of the five Figure 15 intervals (the gaps between successive selections) by .08 units over the tolerance. The printed circuit orders the list
+The circuit meets all five Figure 15 intervals (the gaps between successive performances) within .5 units under the performance readout of lamina-0la (below);
+under the readout the held-out run used it missed the first by .08. The printed circuit orders the list
 and then performs it again and again (perseverates); it meets none of the tests. Records are in `records/`; the script that produced them is
-`run-performance.sh`. The first study (seed 20261209) is kept in `records/first-study-seed-20261209/` and is not the basis of
+`run-performance.sh`. The held-out run's records are as they were made, with the readout that counted a selection cell crossing .5; `records/readout-0la/` re-measures them with the readout
+of lamina-0la, and its section below says what changed. The first study (seed 20261209) is kept in `records/first-study-seed-20261209/` and is not the basis of
 any claim below except where marked.
 
 | Test | Result on the held-out run | Notes |
@@ -15,7 +17,7 @@ any claim below except where marked.
 | P2(a) error shape, L = 5 to 7 | holds. Displaced share of item errors 1.000, .999 or better; displacements within two places 1.000 with lower bounds .991, .997, .999 against nulls .70, .60, .52 | within one place: 1.000, .987, .959 |
 | P2(b) bow (accuracy by position is higher at both ends) | met as scored at L = 5, 6, 7; not diagnostic | adjacent-swap null bowed in 200 of 200 replicates at every L; stored Y strictly decreasing; at 300 lists the curve is not bowed at L = 5 and 6 |
 | P3 no perseveration | holds. 0 perseverated, 0 intrusions, 0 over-length in 12 cells of 2000 lists (95% upper bound .0015 each) | 5 of 2000 lists at L = 7 with noise select the last item late (89 to 121 units); see P3 |
-| P4 repeated item | not met by the printed storage on plain input: exact 0.000 [0.000, 0.008] at L = 4, 5, with and without noise. Met through the learned front end (lamina-gq5): noise 0 1.000 [.962, 1.000] at L = 4 and 5 (96 lists each); noise .015 .990 [.963, .997] at L = 4 (192 lists) and .883 [.862, .901] at L = 5 (1056 lists) | a hand-supplied rank code gives 1.000 / .995 (L = 4), 1.000 / .900 (L = 5) on the same lists; distinct items give .985 and .896 |
+| P4 repeated item | not met by the printed storage on plain input: exact 0.000 [0.000, 0.008] at L = 4, 5, with and without noise. Met through the learned front end (lamina-gq5): noise 0 1.000 [.962, 1.000] at L = 4 and 5 (96 lists each); noise .015 .990 [.963, .997] at L = 4 (192 lists) and .885 [.865, .903] at L = 5 (1056 lists; .883 [.862, .901] before lamina-0la) | a hand-supplied rank code gives 1.000 / .995 (L = 4), 1.000 / .900 (L = 5) on the same lists; distinct items give .985 and .896 |
 
 ## Tests in plain words
 
@@ -24,7 +26,7 @@ any claim below except where marked.
 - P2(b) (bow): accuracy by serial position is higher at the first and last positions than in the middle. The record says this is not evidence of recency.
 - P3 (no perseveration): no item is performed more often than it was presented, and the performance does not run longer than the list.
 - P4 (repeated item): a list of four or five items with one item appearing twice (for example A B A C) is performed in exact order.
-- Figure 15 intervals: six noise-free items; the gaps between successive selections are compared with the paper's Figure 15 within 0.5 units.
+- Figure 15 intervals: six noise-free items; the gaps between successive performances are compared with the paper's Figure 15 within 0.5 units.
 
 The bead is met when P1 to P3 hold, and they hold as scored; the P2(b) entry is a pass of the declared scorer and not of the
 claim it was written for. P1 and P3 hold at every lambda tried (.1 to 2). Lambda changes only the accuracy at L = 6 and 7 and the
@@ -117,7 +119,7 @@ are `Layer6` (leaky integrator) and `Total` (a scalar reduction) from the shared
 | 11 | A.6 | f4(z) = z^2 / (.02^2 + z^2) | `MotorPlanField`, `Kernels.hill` | exponent engineered (2 to 8), half point .02 printed |
 | 12 | A.6 | f5(z) = [z - .165]+ | `MotorPlanField` | printed |
 | 13 | A.6 | dQ_i/dt = F_i - Q_i | `Layer6` | printed |
-| 14 | A.6 | dS_i/dt = -.1S_i + (1-S_i)([R]+ F_i + [S_i-.5]+) - 20 S_i sum_{k!=i} [S_k-.5]+ | `PlanSelectionField` | printed; the lateral threshold engineered (.5 to .4) |
+| 14 | A.6 | dS_i/dt = -.1S_i + (1-S_i)([R]+ F_i + [S_i-.5]+) - 20 S_i sum_{k!=i} [S_k-.5]+ | `PlanSelectionField` | printed; the lateral threshold engineered (.5 to .4) for the dwell of the winner's inhibition, not for perseveration (mechanism 3 below) |
 | 15 | A.6 | dT_i/dt = -.5T_i + (1-T_i) 100 [S_i-.5]+ | `Layer6` with a `Rectified` drive | printed |
 | 16 | A.7 | dD_i/dt = -D_i + [T_i]+ - P_i | `Layer6` | printed |
 | 17 | A.7 | dP_i/dt = [D_i]+ G | `PresentPosition` | printed |
@@ -158,8 +160,8 @@ no values for SpaN's symbols, so every value is engineered (`RankParams`).
 |----|--------|------|-------|--------|
 | A1 | SpaN A.1 | dx_i/dt = -A x_i + g I_i (+ alpha) | `ListParseRankCircuit`, `Layer6` at e = 0 | form printed; alpha = 0, A = 20 and g = 10 engineered |
 | A2 | SpaN A.1 | dz_i/dt = B (1 - z_i) - C [x_i]+ z_i | kit `Habituated` gate on x | form printed; B = 1, C = 100 engineered; z(0) = 1 as printed at alpha = 0 |
-| A3 | SpaN A.1 | y = sum over time of [x z - Y]+, Y = x(0) z(0) | `Total` of `Product`, `Layer6` integrator | form printed, read in continuous time and summed over the item cells; Y = 0 at alpha = 0 |
-| A4 | SpaN A.2 | s_r = ([y - T_r]+)^n / (beta^n + ([y - T_r]+)^n) | `RankMap` | form printed, T_r linear in r as printed; beta constant (printed hyperbolic), n = 4, T_r = (r - .1) count step engineered |
+| A3 | SpaN A.1 | y = sum over time of [x z - Y]+, Y = x(0) z(0) | `Total` of `HillOfGated`, `Layer6` integrator | printed form read in continuous time and summed over the item cells, with the integrand w = x z saturated: dy/dt = kappa sum_i w_i/(e + w_i), e = .001, kappa = .01465 (engineered, lamina-0la); Y = 0 at alpha = 0 |
+| A4 | SpaN A.2 | s_r = ([y - T_r]+)^n / (beta^n + ([y - T_r]+)^n) | `RankMap` | form printed, T_r linear in r as printed; beta constant (printed hyperbolic), n = 4, T_r = (r - .1) count step engineered; the count step is one onset's contribution, .01535 |
 | A5 | SpaN A.2 | S_r = s_r / sum_k s_k | none | omitted |
 | A6 | SpaN A.2 | dp_r/dt = -D p_r + (1 - p_r) sum_k F_rk S_k - (p_r + E) sum_k G_rk S_k | `RankMap`, `Kernels.shuntRate` | form printed; on-center only its own sigmoid, off-surround only the next node's (engineered); D = .05, F = 1, G = 100, E = 0 |
 | A7 | SpaN A.2 | Gaussian F_ik, G_ik | none | replaced by the one-cell kernels of A6 |
@@ -171,6 +173,18 @@ Grossberg and Pearson account puts rank cells into it. The 7a transient cells (l
 detector stands in for them, one printed mechanism for both the count and the item's pulse. At reset the map is at its rest
 state for a count of zero, so the rank-1 cell is active before the first item. The count step (.01535), the gain and the
 thresholds depend on the Euler step (1/500); they were measured at it.
+
+The printed count integrates x z, whose mass over an item goes as about a^.27 in the input amplitude a. With the thresholds set at
+a = .1 (T_r = (r - .1) .01535) the count at the seventh item is short of node 7's threshold at a = .09 and .095 (ratio to the
+one-onset step .973 and .987 per onset) and over node 8's at .11, so one item at a time loses its rank cell, and the amplitude is not
+a free choice of the protocol. A3 is therefore read with the integrand saturated, `h(w) = w/(e + w)` (the kit's `HillOfGated`, no new term): each
+item in its pulse adds about kappa, whatever its amplitude, and the count is a count of onsets. Float64 simulation of the front end: the
+count after k onsets is within .3% of k times the step for a = .09, .095, .1, .105, .11 and within 2% from .07 to .2 (.979 at .05,
+1.04 at .5). The thresholds and the lead are unchanged. The count is of items above e, so it still depends on how long an item stays up, as the old count did.
+`ListParseRankCircuitTest.everyItemGetsItsRankCellAtEveryAmplitudeAroundOneTenth` drives .09 to .11 and asserts every item its cell with
+diagonal mass above .7 a and off-diagonal below .03 a; `theUnsaturatedCountLosesARankCellAtAnAmplitudeOffByFivePercent` (the old linear count, e and kappa large) shows
+it would fail. At a = .1 the change moves the item's drive mass into its cell from .101 to .102 up to .106 to .107 (the switch to the next rank comes later), so `DRIVE_GAIN` went from 7.4 to 7.05 to
+put it back at .100 to .102; what changed at .1 is measured below.
 
 A step of the front end is checked against `RankEquations`, an independent double transcription (`ListParseRankCircuitTest`):
 gap under 2e-6 over 40 random states at batch 3 for four parameter settings, eight mutated transcriptions each differ by more
@@ -187,7 +201,7 @@ Each is a parameter of `MotorParams` or a stated choice of the harness. `MotorPa
 |-----------|---------|------|-----|
 | f4 exponent, eq 11 | 2 | 8 (half point .02 kept) | The printed gate leaks 4e-4 at G = 1 and the regenerative f3 reloads the plan field; mechanism 1 below |
 | Extra inhibition of return in eq 9 | none | `20 [T_i]+` added to the inhibition of F_i | T (eq 15) is the trace a selection leaves, decaying at .5; it holds the plan cell down after S_i falls under .5; mechanism 2 |
-| Lateral threshold of eq 14 | .5 | .4: the off-surround is `20 sum_k [S_k-.4]+` | Near-ties are selected together under the printed form; mechanism 3. At .45, .4 and .3 co-selection is gone in 100 exploratory trials (one case at .45, L = 6); at 0 nothing is selected |
+| Lateral threshold of eq 14 | .5 | .4: the off-surround is `20 sum_k [S_k-.4]+` | The winner's inhibition of the others lasts until S falls to .4 and not to .5, which paces the performance; mechanism 3. It was set as a fix for co-selection of near ties; that co-selection was the old readout counting a loser's blip (lamina-0la), and the floor is kept for its pace and for 2 points of accuracy at L >= 5. At 0 nothing is selected |
 | lambda in eqs 19, 20 | .1 | 1 | The printed lambda omits the seventh item at L = 7 even without noise, and its Figure 15 intervals are 6.7 to 9.6 units against the figure's 4.1 to 4.4; the legacy circuit's Figure 15 check also needed 1 |
 | E_i, the attentional boost of eq 9 | present in the paper's form | omitted | The paper uses it only in the monkey copying task (A.6); nothing tested here needs it. It is not implemented, so its effect is unmeasured |
 | Interface noise, A.2 | zero-mean Gaussian, SD .015, added to Y once, in a surrogate read-out | the same Gaussian drawn once per trial and item and held as a fixed offset on each Y_i from t = 0 for the whole run | The printed gate closes about .02 units after the cue (f4's half point), so a read-out at one instant leaves no window to read; a fixed offset is the reading that lets noise reach the plan field. The paper's own protocol is not recoverable from the indexed text |
@@ -196,8 +210,8 @@ Each is a parameter of `MotorParams` or a stated choice of the harness. `MotorPa
 
 The gate exponent, trace gain (20) and floor (.4) were set from the exploratory runs of 16 to 200 lists, not fitted to a
 figure. Lambda 1 was chosen from the legacy Figure 15 check and the first study's lambda .1 result; the held-out run fixed it
-beforehand. The performance circuit also adds, outside the equations: the selection log (a selection is `S` crossing .5
-upward, re-armed when it falls to .5 or below) and the cue.
+beforehand. The performance circuit also adds, outside the equations: the performance log (a performance is the target trace `T`
+rising past `MotorParams.PERFORMANCE_LEVEL`, .45, re-armed when it falls to .45 or below; section "The performance readout" below) and the cue.
 
 ## What the printed equations do
 
@@ -216,13 +230,64 @@ a prototype and checked by switching each departure off (records `study-working-
 2. Inhibition of return, `100 [S_i-.5]+`, acts only while S_i is above .5. S_i decays at rate .1, so a selected item's plan
    cell is released within a unit and regrows. Without the trace term (`no-trace`): perseverated in 300 of 300 trials in
    every cell.
-3. Two selection cells whose plan activities are within a percent of each other cross .5 together, because the printed
-   lateral inhibition starts only above .5. Both are performed. Floor back to .5 (`no-floor`): no perseveration without
-   noise; with noise .015 perseverated 1, 9, 21, 39, 63 of 300 at L = 3 to 7, and exact order falls to .997, .960, .877,
-   .597, .377 (against .997, .983, .907, .670, .420 with the floor).
+3. The lateral threshold sets how long the winner's inhibition lasts: by eq 14 a selection cell inhibits the others while its S is above
+   the floor, so at .4 it holds them down until S has fallen to .4 and at .5 only until .5. Measured, the noise-free intervals of
+   Figure 15 are 1.3 to 1.8 units shorter at .5 (below). It does not stop perseveration. Under the readout that counted S crossing .5 it seemed to: two cells whose plan activities are within a
+   percent of each other both touch .5, the loser's S peaks at .500 to .509 for a few hundredths of a unit with its target trace
+   near 0, and the log counted that as a performance and then counted the real one: 57 of 300 lists at L = 7 with noise, all with two
+   episodes starting within .2 units, and 1, 9, 21, 39, 63 of 300 at L = 3 to 7. Counted by the target trace (lamina-0la), floor .5
+   perseverates in 0, 0, 0, 0, 0 of those 300 lists and in 1 of 2000 at L = 6 (a late repeat of one item at 100 units, not a tie).
+   What the floor does at .5 against .4 is below under the readout section: Figure 15 intervals 1 to 2 units too short, and 1.6, 2.3,
+   2.5 points less exact order at L = 5, 6, 7.
 
 With inhibition of return off altogether (`no-ior`: gain 100 and trace 0) every cell has exact 0.000, first pass 0.000 and no
 perseveration: only one item is selected and it stays selected, so there is no sequence at all.
+
+## The performance readout (lamina-0la)
+
+The circuit logs a performance of item i, and the studies score the logged sequence. Until lamina-0la the log counted S_i crossing .5 upward, the selection threshold
+of eq 14. The print does not say that is a performance. Appendix A.6 has the winning selection cell activate the trajectory generator "through output to T_i"
+(eq 15 here, 16 in the TR-06-002 text), A.7 says that equation simplifies the idea that [S_i - .5]+ activates a learned target position, and the text on the
+trajectory generator has the present position P_i integrate (GO)(DV), that is `[D_i]+ G`, until it reaches the target. So the print defines a selection (one cell
+superthreshold, winner-take-all), a target (T_i, driven by the selection and decaying at .5), and a movement (P_i going to T_i). It gives no discrete event and no
+threshold for a performance, and no figure reads one off. The level below is therefore ours, taken from the model's own run and not from the studies.
+
+A performance of item i is now T_i rising past `MotorParams.PERFORMANCE_LEVEL` = .45, re-armed when T_i falls to .45 or below. T is the command the movement follows; P is not a
+usable readout because it never falls (`dP/dt = [D]+ G`), so a second performance of the same item moves it little. The level is half the peak T reaches for an item alone in its list,
+which is .902 (peak S .559); `ListParsePerformanceCircuitTest.thePerformanceLevelIsHalfTheTargetTraceOfAnUncontestedItem` measures it and asserts the constant is half of it. Half
+is the convention of every Hill signal in the circuit. In a list the peak is lower: .627 for the first of six noise-free items, and .5 to .93 across the episodes below.
+
+What the old readout counted. Over 300 lists (L = 7, noise .015, seed 20261299, floor .5; `records/readout-0la/episodes.txt`) the circuit has 2161 episodes of an S cell above .5:
+2100 are an item's first, 61 a cell's second. 65 of the 2161 have a peak T below .45 (62 below .40); the bin from .35 to .40 is empty, .40 to .45 holds 3 and .45 to .50 holds 7. With the floor at
+.4 there are 2100 episodes and none below .45 (the lowest bin, .45 to .50, holds 2). The 65 are near ties: the loser's S peaks at .500 to .509 for a few hundredths of a unit,
+its T stays near 0 (a movement of nothing), and it is performed properly 2 to 3 units later, so the old log counted it twice. A level anywhere from .35 to .45 gives the same count to
+within 3 episodes; .5 would delete real performances (2 of the 2100 at floor .4), so the level is not set higher. Eq 15 alone in double precision at dt 2e-3 and 2e-5
+shows the same loser transient (S peak .508, T peak .105, then winner-take-all), so it is the print's dynamics and not the step size.
+
+`ListParsePerformanceCircuitTest.aTieLosersBlipOfSelectionActivityIsNotAPerformance` runs one such list alone (floor .5, L = 7, member 20 of that run): its S crosses .5 twice and the first T
+peak is .001, the old log gave eight performances for seven items (3, 6, 6, 0, 4, 7, 5, 9), the new gives seven (3, 6, 0, 4, 7, 5, 9; item 9's noise moves it from fifth to last).
+
+Re-measured on the held-out seed with the new readout (`records/readout-0la/`), 2000 lists per cell, noise .015 unless said:
+
+| | floor .4 (`working()`), held-out run, S readout | floor .4, T readout | floor .5, T readout |
+|---|---|---|---|
+| exact L = 3 | .999 [.996, .999] | .999 [.996, .999] | .999 [.996, .999] |
+| exact L = 4 | .985 [.979, .989] | .985 [.979, .989] | .981 [.973, .986] |
+| exact L = 5 | .896 [.882, .909] | .896 [.882, .909] | .880 [.865, .894] |
+| exact L = 6 | .711 [.690, .730] | .711 [.690, .730] | .688 [.667, .707] |
+| exact L = 7 | .403 [.381, .424] | .403 [.381, .424] | .378 [.357, .399] |
+| noise 0, L = 2 to 7 | 1.000 in every cell | 1.000 in every cell | 1.000 in every cell |
+| perseverated, 12 cells | 0 | 0 | 1 (L = 6; a late repeat of item 0 at 100 units, not a tie) |
+| did not stop, L = 7 | 5 | 5 | 3 (and 3 at L = 6) |
+| Figure 15 intervals within .5 | interval 1 misses by .08 | all five | none of the five |
+
+At floor .4 every count and every P2 line of the record is identical to the held-out run (the stall lists are the same; only their times move, the first selection by about .5 units): the readout only changes which near-tie cells are counted, and floor .4 has none. At floor .5 (300 lists, the
+no-floor run of mechanism 3), perseverated goes from 0, 1, 9, 21, 39, 63 of 300 (L = 2 to 7) to 0 in all six, and exact order from .997, .960, .877, .597, .377 to .997, .980, .897, .643, .387 at L = 3 to 7.
+The no-trace and no-gate ablations are unchanged (300 of 300 perseverated, the same first-pass counts): mechanisms 1 and 2 stand, and mechanism 3's perseveration was the readout.
+
+Floor decision: kept at .4. The recorded reason (perseveration) is gone. What remains is measured: with the readout fixed, floor .5 gives Figure 15 intervals 1.0 to 2.1 units short in all five, 1.6, 2.3 and 2.5 points
+less exact order at L = 5, 6, 7 (the Wilson intervals overlap; the lists are the same), and one perseverated list of 2000 where floor .4 has none; P1 holds at both (L <= 4 above .95) and P3 misses by that one list at .5. The floor is a calibration of the pace of the
+performance, as the lambda is, and the table of departures says so.
 
 ## Results: held-out run
 
@@ -294,24 +359,31 @@ less the item is not selected in 250 units (the sixth item is the last). The noi
 
 ### Figure 15 intervals
 
-Six noise-free items, cue at 35, selection intervals in figure units against the figure's 4.11, 4.09, 4.27, 4.42, 4.13, tolerance
-.5 units (the legacy test's). Residual from the figure in brackets (`records/fig15.txt`).
+Six noise-free items, cue at 35, intervals between successive performances in figure units against the figure's 4.11, 4.09, 4.27, 4.42, 4.13, tolerance
+.5 units (the legacy test's). Residual from the figure in brackets. The first table is with the readout of lamina-0la (a performance is T past .45;
+`records/readout-0la/fig15.txt`), the second the held-out run's, which counted S crossing .5 (`records/fig15.txt`).
 
 | circuit | interval 1 | 2 | 3 | 4 | 5 | within .5 |
 |---------|-----------|---|---|---|---|-----------|
-| printed | 9.58 (+5.47) | 8.39 | 7.41 | 6.65 | 9.23 | no; the performance does not stop |
-| engineered, lambda .1 | 9.61 (+5.50) | 8.35 | 7.50 | 6.84 | 8.32 | no |
-| lambda .25 | 6.41 (+2.30) | 5.74 | 5.34 | 5.12 | 5.23 | no |
-| lambda .5 | 5.27 (+1.16) | 4.79 | 4.59 | 4.53 | 4.70 | no |
-| lambda 1 = `working()` | 4.69 (+.58) | 4.34 (+.25) | 4.17 (-.10) | 4.07 (-.35) | 4.26 (+.13) | no; interval 1 misses by .08 |
-| lambda 2 | 4.69 (+.58) | 4.29 | 4.02 | 3.86 (-.56) | 4.07 | no |
-| printed circuit, lambda 1 | 4.40 (+.29) | 4.29 (+.20) | 4.15 (-.12) | 4.16 (-.26) | 4.55 (+.42) | yes (then it perseverates) |
-| working, no trace term | 5.45 | 5.06 | 5.14 | 5.20 | 6.22 | no |
-| working, no floor | 3.25 | 2.98 | 2.68 | 2.25 | 2.62 | no |
+| printed | 9.39 (+5.28) | 8.33 | 7.38 | 6.62 | 9.27 | no; the performance does not stop |
+| engineered, lambda .1 | 9.41 (+5.30) | 8.28 | 7.46 | 6.81 | 8.38 | no |
+| lambda .25 | 6.19 (+2.08) | 5.68 | 5.31 | 5.09 | 5.21 | no |
+| lambda .5 | 5.07 (+.96) | 4.73 | 4.56 | 4.50 | 4.68 (+.55) | no |
+| lambda 1 = `working()` | 4.53 (+.42) | 4.28 (+.19) | 4.13 (-.14) | 4.04 (-.38) | 4.25 (+.12) | yes |
+| lambda 2 | 4.58 (+.47) | 4.23 | 3.98 | 3.81 (-.61) | 4.06 | no; interval 4 misses by .11 |
+| printed circuit, lambda 1 | 4.24 (+.13) | 4.24 (+.15) | 4.13 (-.14) | 4.13 (-.29) | 4.58 (+.45) | yes (then it perseverates) |
+| working, no trace term | 5.31 | 5.00 | 5.11 | 5.17 | 6.21 | no |
+| working, floor .5 (`no-floor`) | 3.14 (-.97) | 2.95 (-1.14) | 2.69 (-1.58) | 2.28 (-2.14) | 2.52 (-1.61) | no; all five |
 
-`working()` misses Figure 15 interval 1 by .08 over the tolerance. The printed equations with lambda 1 and no other departure fit
-every interval. No parameter was moved to close the .08; the departures that stop perseveration (gate, trace term, floor) leave
-the first interval .29 units longer than the printed form's at lambda 1 (4.69 against 4.40). This is reported, not repaired.
+| circuit | interval 1 | 2 | 3 | 4 | 5 | within .5 |
+|---------|-----------|---|---|---|---|-----------|
+| lambda 1 = `working()`, S readout | 4.69 (+.58) | 4.34 (+.25) | 4.17 (-.10) | 4.07 (-.35) | 4.26 (+.13) | no; interval 1 misses by .08 |
+| working, floor .5, S readout | 3.25 (-.86) | 2.98 (-1.11) | 2.68 (-1.59) | 2.25 (-2.17) | 2.62 (-1.51) | no |
+
+The first selection is logged later under the T readout (5.01 against 4.54 units after the cue) by more than the second (9.54 against 9.23), so interval 1
+shrinks by .16 and the .08 miss closes; no parameter was moved. The printed equations with lambda 1 and no other departure still fit every interval. The
+floor changes the pace by itself: with the gate and trace departures held, floor .5 makes every noise-free interval 1 to 2 units shorter than the figure's, floor .4 puts
+all five within .5. That, and the accuracy below, is what the floor is kept for.
 
 ### Lambda sweep and ablations (300 lists per cell, seed 20261212)
 
@@ -330,7 +402,7 @@ P1 and P3 do not depend on lambda. Lambda matters at L = 6 and 7, and at lambda 
 (`records/last-item.txt`): the plan cell of the seventh item, F7, is .0069, .0002, .0000 at 20, 30, 40 units after the cue at .1 against
 .0251, .2306, .0000 at lambda 1; the sixth selection comes at 44.4 and the seventh never. At .25, .5, 1 and 2 the last selection is at
 43.7, 35.2, 32.0, 31.5. The mechanism is the pace of selection against the competitive decay of the weakest plan cell: at the slow pace that cell has
-decayed before its turn. No lambda was tuned between .25 and 2. Ablations at lambda 1 are in the mechanism list above.
+decayed before its turn. It is not a threshold miss: at the cue Y_7 = .2457 against f5's .165, so f5 = .0807, and F7 starts at .063 (checked in lamina-0la). No lambda was tuned between .25 and 2. Ablations at lambda 1 are in the mechanism list above.
 
 ### P4: a repeated item
 
@@ -350,7 +422,7 @@ length: .985 and .896), which says only that the performance circuit is indiffer
 #### With the item-order-rank front end (lamina-gq5)
 
 Rules declared above, held-out seed 20261212, `working()`, one nonadjacent repeat, sequential stopping at a Wilson half-width of
-.02 (`records/p4-seq-learned-working-cap2016.txt`; the plain and rank arms are scored on the same first n lists as the learned
+.02 (`records/readout-0la/p4-seq-learned-working-cap2016.txt`, made after lamina-0la; the first run's is `records/p4-seq-learned-working-cap2016.txt`; the plain and rank arms are scored on the same first n lists as the learned
 arm):
 
 | cell | n | learned (plain input, rank from the circuit) | hand rank code | plain input, no front end | distinct items, same L (first table) |
@@ -358,33 +430,37 @@ arm):
 | L = 4, noise 0 | 96 | 1.000 [.962, 1.000] | 1.000 [.962, 1.000] | 0.000 [.000, .038] | 1.000 [.998, 1.000] |
 | L = 5, noise 0 | 96 | 1.000 [.962, 1.000] | 1.000 [.962, 1.000] | 0.000 [.000, .038] | 1.000 [.998, 1.000] |
 | L = 4, noise .015 | 192 | .990 [.963, .997] | .995 [.971, .999] | 0.000 [.000, .020] | .985 [.979, .989] |
-| L = 5, noise .015 | 1056 | .883 [.862, .901] | .900 [.880, .916] | 0.000 [.000, .004] | .896 [.882, .909] |
+| L = 5, noise .015 | 1056 | .885 [.865, .903] | .900 [.880, .916] | 0.000 [.000, .004] | .896 [.882, .909] |
 
 No perseverated, intruded, did-not-stop or over-length trial in any cell. Every learned cell meets the declared rule: the noise 0
 cells are at 1.000 against a bar of .95, the noise cells' intervals overlap the same-length distinct-item intervals. The L = 5
-noise cell stopped at 1056 lists after 11 blocks; its half-width passed .02 at block 11 (.0194). The point estimate sits .013 under
-the distinct-item rate and the hand code's .900 sits .004 above it; the intervals do not separate any two of the three.
+noise cell stopped at 1056 lists after 11 blocks; its half-width passed .02 at block 11 (.0192). The point estimate sits .011 under
+the distinct-item rate and the hand code's .900 sits .015 above it; the intervals do not separate any two of the three. The first run (before
+the saturated count and the T readout of lamina-0la) had the same cells but for 3 lists: .883 at L = 5 with noise (932 of 1056 against 935 now), 1.000 at noise 0 and .990 at L = 4 with noise as now, and the same 11 blocks.
 
-P1 to P3 through the front end (12 cells, 2000 lists each, `records/study-learned-working-n2000.txt`), against the plain path of
+P1 to P3 through the front end (12 cells, 2000 lists each, `records/readout-0la/study-learned-working-n2000.txt`; the figures are after lamina-0la, and the first run's differ by at most .007, at L = 3 to 7), against the plain path of
 the first table:
 
 | | noise 0 | noise .015, learned | noise .015, plain path |
 |---|---|---|---|
 | L = 2 | 1.000 [.998, 1.000] | 1.000 [.998, 1.000] | 1.000 |
-| L = 3 | 1.000 [.998, 1.000] | .999 [.996, 1.000] | .999 [.996, .999] |
+| L = 3 | 1.000 [.998, 1.000] | 1.000 [.997, 1.000] | .999 [.996, .999] |
 | L = 4 | 1.000 [.998, 1.000] | .985 [.978, .989] | .985 [.979, .989] |
-| L = 5 | 1.000 [.998, 1.000] | .891 [.877, .904] | .896 [.882, .909] |
-| L = 6 | 1.000 [.998, 1.000] | .650 [.628, .670] | .711 [.690, .730] |
-| L = 7 | 1.000 [.998, 1.000] | .380 [.359, .401] | .403 [.381, .424] |
+| L = 5 | 1.000 [.998, 1.000] | .893 [.878, .905] | .896 [.882, .909] |
+| L = 6 | 1.000 [.998, 1.000] | .656 [.635, .677] | .711 [.690, .730] |
+| L = 7 | 1.000 [.998, 1.000] | .387 [.366, .409] | .403 [.381, .424] |
 
 P1 holds through the front end (every L <= 4 cell above .95, lower bound .978), and P3 holds (0 perseverated, 0 intrusions, 0
 over-length in 12 cells; 6 of 2000 lists at L = 7 with noise did not stop, against 5 on the plain path). The front end costs
-accuracy under noise at L = 6: .650 against .711, with intervals that do not overlap, and at L = 7 the difference is inside the
+accuracy under noise at L = 6: .656 against .711, with intervals that do not overlap, and at L = 7 the difference is inside the
 intervals. The errors keep their shape (displaced share 1.000; within two places 1.000 at L = 5 to 7). The cause is not examined here. Below L = 5 the front end gives the plain path's accuracies within their intervals.
 
-Controls (seed 5, 32 lists, L = 4, noise 0; not held-out; not recorded in `records/`): engineered 1.000; no transmitter depletion
-(C = 0) exact 0.000, wrong order; no off-surround in the map (G = 0) exact 0.000, every list perseverated; drive gain halved or
-doubled still 1.000. The gain is not at a knife edge. The same removals fail the repeat scorer in `ListParsePerformanceCircuitTest`.
+Controls (seed 5, 32 lists, L = 4, noise 0; not held-out; not recorded in `records/`; re-run after the saturated count of lamina-0la): engineered 1.000; no
+off-surround in the map (G = 0) exact 0.000, every list perseverated; drive gain halved or doubled still 1.000; gain 0 exact 0.000. The
+gain is not at a knife edge. With the linear count, no transmitter depletion (C = 0) gave exact 0.000 (wrong order); with the saturated count it gives 1.000 on these 32 lists
+(32 of 32), because the count no longer depends on the mass an item leaves in x z, so depletion is no longer needed to keep the map's
+ranks apart in this arm; `ListParsePerformanceCircuitTest.aBrokenFrontEndFailsTheRepeatScorer` no longer lists the C = 0 control. The depletion's other role, the
+item pulse's decay in the unmasked circuit, is not examined.
 
 ## Open items
 
@@ -399,10 +475,10 @@ doubled still 1.000. The gain is not at a knife edge. The same removals fail the
     Seed 5 control arms were looked at after that look and changed nothing. A fresh seed would be the clean check.
   - Eight ranks per item (`LEARNED_RANKS`); the front end is checked up to L = 7 with noise only.
   - The map and count depend on the Euler step 1/500; the step-size check (1/1000) was not repeated through the front end.
-  - The learned arm is lower than the plain path at L = 6 with noise (.650 against .711); cause untested.
+  - The learned arm is lower than the plain path at L = 6 with noise (.656 against .711); cause untested.
 - A recency mechanism in storage, if the paper's bow is to be reproduced for the right reason, is not built; the present circuit
   is primacy-only and its bow is a neighbour-swap end effect.
-- `working()` misses Figure 15 interval 1 by .08 units over the tolerance.
+- Figure 15 interval 1 was .08 over the tolerance under the readout of the held-out run; with the performance readout of lamina-0la `working()` is within .5 on all five. The readout level (.45 of T) is ours, not the print's.
 - The noise protocol and the SD-or-variance reading of .015 are not settled by the indexed text. If it is a variance, P1 fails.
 - E_i is not implemented, so its effect is unknown.
 - The exploratory runs that set the three departures (16 to 200 lists, seeds 5, 7 and 11 to 17) were not recorded.

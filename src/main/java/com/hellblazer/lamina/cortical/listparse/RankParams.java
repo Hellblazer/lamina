@@ -13,10 +13,17 @@ package com.hellblazer.lamina.cortical.listparse;
  * <ul>
  *   <li>No tonic input ({@code alpha = 0}): then {@code x(0) z(0) = 0} and the printed threshold {@code Y = x(0) z(0)} of
  *       eq A3 is 0.</li>
- *   <li>Eq A3 is the continuous-time reading of the printed sum over discrete time: {@code dy/dt = sum_i [x_i z_i - Y]+}.
+ *   <li>Eq A3 is the continuous-time reading of the printed sum over discrete time, summed over the items, with the
+ *       transient passed through a saturating signal: {@code dy/dt = kappa sum_i h([x_i z_i - Y]+)}, {@code h(w) = w / (e + w)}.
  *       The transient detector of eqs A1 and A2 is one per item cell, so a repeated item restarts its own detector, and
- *       the counter integrates the sum over items (SpaN's text: serial attention gives each object a transient, an
- *       accumulator adds them).</li>
+ *       the counter adds one count per onset (SpaN's text: serial attention gives each object a transient, an
+ *       accumulator adds them). The saturation is what makes the counter count onsets and not their mass: with the printed
+ *       linear form {@code dy/dt = sum_i [x_i z_i - Y]+} a pulse's count goes as about the .27 power of its amplitude
+ *       (amplitude .09 gives .972 of the count step of .1, .11 gives 1.023), and a node's threshold, which sits a tenth of a
+ *       step below its count, is missed by a 1.3 percent shortfall at the seventh rank (at amplitude .095 one item of a list of
+ *       seven loses its rank cell). With {@code e} below the
+ *       plateau of {@code x z} that a pulse holds (.0083 at amplitude .1) the count is within 2 percent of its value at .1
+ *       from amplitude .07 to .2 (.979 at .05, 1.04 at .5; lamina-0la). {@code h} is the kit's Hill signal of exponent 1 on the gated activity.</li>
  *   <li>Eq A5 (normalisation of the sigmoid signals) is omitted, and the Gaussian kernels of eq A6 are replaced by
  *       one-cell kernels: node r is excited by its own sigmoid and inhibited by the sigmoid of node r + 1. The thresholds
  *       {@code T_r} rise linearly as printed; the slopes {@code beta_r} are constant (the print has them hyperbolic).</li>
@@ -29,7 +36,11 @@ package com.hellblazer.lamina.cortical.listparse;
  * @param onsetGain     gain from the item input I to x (the item pulses are .1; a pulse of 1 gives the transient a clean peak)
  * @param recovery      B of eq A2, recovery rate of the transmitter z toward 1
  * @param depletion     C of eq A2, mass-action depletion of z by {@code [x]+}
- * @param countStep     the increment of y one onset leaves (measured, see {@code ListParseRankCircuitTest})
+ * @param onsetHalf     e of the saturating onset signal {@code h(w) = w / (e + w)}, w = x z: the transient at which an onset
+ *                      counts half
+ * @param countGain     kappa, the rate at which a saturated onset signal raises y
+ * @param countStep     the increment of y one onset leaves (measured, see {@code ListParseRankCircuitTest}); the unit of the
+ *                      node thresholds and of beta
  * @param thresholdLead how far below its count node r's threshold {@code T_r} sits, as a fraction of {@code countStep}
  * @param sigmoidN      n of eq A4
  * @param sigmoidHalf   beta of eq A4, as a fraction of {@code countStep}
@@ -39,15 +50,17 @@ package com.hellblazer.lamina.cortical.listparse;
  * @param mapFloor      E of eq A6
  * @param driveGain     gain of the product {@code [x_i z_i - Y]+ p_r} into the working-memory input cell (i, r)
  */
-public record RankParams(float onsetDecay, float onsetGain, float recovery, float depletion, float countStep,
-                         float thresholdLead, int sigmoidN, float sigmoidHalf, float mapDecay, float mapOnCenter,
+public record RankParams(float onsetDecay, float onsetGain, float recovery, float depletion, float onsetHalf,
+                         float countGain, float countStep, float thresholdLead, int sigmoidN, float sigmoidHalf, float mapDecay, float mapOnCenter,
                          float mapOffSurround, float mapFloor, float driveGain) {
 
     public static final float ONSET_DECAY = 20f; // engineering: A of SpaN eq A1, transient lasts about .1 unit
     public static final float ONSET_GAIN = 10f; // engineering: item pulses of .1 reach x as 1
     public static final float RECOVERY = 1f; // engineering: B of SpaN eq A2, z recovers over a few units
     public static final float DEPLETION = 100f; // engineering: C of SpaN eq A2, z depleted within a tenth of a unit
-    public static final float COUNT_STEP = 0.01535f; // engineering: y after one onset, measured at dt 1/500
+    public static final float ONSET_HALF = 0.001f; // engineering: e of the onset signal, an eighth of the plateau x z = .0083 a pulse of .1 holds
+    public static final float COUNT_GAIN = 0.01465f; // engineering: kappa, set so one onset leaves COUNT_STEP: kappa times the saturated onset's duration of about 1.05
+    public static final float COUNT_STEP = 0.01535f; // engineering: y after one onset, measured at dt 1/500 (the same step as the unsaturated count left)
     public static final float THRESHOLD_LEAD = 0.1f; // engineering: T_r sits a tenth of a step below its count
     public static final int SIGMOID_N = 4; // engineering: n of SpaN eq A4
     public static final float SIGMOID_HALF = 0.05f; // engineering: beta of SpaN eq A4
@@ -55,31 +68,37 @@ public record RankParams(float onsetDecay, float onsetGain, float recovery, floa
     public static final float MAP_ON_CENTER = 1f;
     public static final float MAP_OFF_SURROUND = 100f; // engineering: G of SpaN eq A6, the next node quenches a rank cell
     public static final float MAP_FLOOR = 0f;
-    public static final float DRIVE_GAIN = 7.4f; // engineering: the transient carries a mass of .0135 into its cell, the plain pulse .1
+    public static final float DRIVE_GAIN = 7.05f; // engineering: the transient carries a mass of .0144 into its cell, the plain pulse .1 (7.4 and .0135 before the count saturated, lamina-0la)
 
     /** The engineered constants. */
     public static RankParams engineered() {
-        return new RankParams(ONSET_DECAY, ONSET_GAIN, RECOVERY, DEPLETION, COUNT_STEP, THRESHOLD_LEAD, SIGMOID_N,
+        return new RankParams(ONSET_DECAY, ONSET_GAIN, RECOVERY, DEPLETION, ONSET_HALF, COUNT_GAIN, COUNT_STEP, THRESHOLD_LEAD, SIGMOID_N,
                               SIGMOID_HALF, MAP_DECAY, MAP_ON_CENTER, MAP_OFF_SURROUND, MAP_FLOOR, DRIVE_GAIN);
     }
 
     public RankParams withDepletion(float v) {
-        return new RankParams(onsetDecay, onsetGain, recovery, v, countStep, thresholdLead, sigmoidN, sigmoidHalf,
+        return new RankParams(onsetDecay, onsetGain, recovery, v, onsetHalf, countGain, countStep, thresholdLead, sigmoidN, sigmoidHalf,
                               mapDecay, mapOnCenter, mapOffSurround, mapFloor, driveGain);
     }
 
+    /** The count law with another saturation and gain; a half far above the transient and a gain equal to it is the printed linear count. */
+    public RankParams withCountLaw(float half, float gain) {
+        return new RankParams(onsetDecay, onsetGain, recovery, depletion, half, gain, countStep, thresholdLead, sigmoidN,
+                              sigmoidHalf, mapDecay, mapOnCenter, mapOffSurround, mapFloor, driveGain);
+    }
+
     public RankParams withMapOffSurround(float v) {
-        return new RankParams(onsetDecay, onsetGain, recovery, depletion, countStep, thresholdLead, sigmoidN,
+        return new RankParams(onsetDecay, onsetGain, recovery, depletion, onsetHalf, countGain, countStep, thresholdLead, sigmoidN,
                               sigmoidHalf, mapDecay, mapOnCenter, v, mapFloor, driveGain);
     }
 
     public RankParams withMapFloor(float v) {
-        return new RankParams(onsetDecay, onsetGain, recovery, depletion, countStep, thresholdLead, sigmoidN,
+        return new RankParams(onsetDecay, onsetGain, recovery, depletion, onsetHalf, countGain, countStep, thresholdLead, sigmoidN,
                               sigmoidHalf, mapDecay, mapOnCenter, mapOffSurround, v, driveGain);
     }
 
     public RankParams withDriveGain(float v) {
-        return new RankParams(onsetDecay, onsetGain, recovery, depletion, countStep, thresholdLead, sigmoidN,
+        return new RankParams(onsetDecay, onsetGain, recovery, depletion, onsetHalf, countGain, countStep, thresholdLead, sigmoidN,
                               sigmoidHalf, mapDecay, mapOnCenter, mapOffSurround, mapFloor, v);
     }
 

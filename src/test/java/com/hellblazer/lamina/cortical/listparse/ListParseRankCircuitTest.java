@@ -123,16 +123,18 @@ class ListParseRankCircuitTest {
     }
 
     @Test
-    void countIntegratesTheGatedActivity() {
+    void countIntegratesTheSaturatedGatedActivity() {
         var c = new ListParseRankCircuit(N, R, 1, RP);
         for (int k = 0; k < SPU; k++) {
-            c.onset().state()[0] = .05f; // x_0, z_0 held; y integrates their product, eq A3 with Y = 0
+            c.onset().state()[0] = .05f; // x_0, z_0 held; y integrates kappa h(x z), eq A3 with Y = 0
             c.onset().state()[N] = .2f;
             c.onset().state()[1] = .05f; // x_1, z_1 held: two cells add
             c.onset().state()[N + 1] = .5f;
             c.step(1f / SPU);
         }
-        assertEquals(1.0 * (.05 * .2 + .05 * .5), c.y(0), 1e-5, "y(1) = sum_i x_i z_i times one time unit");
+        double e = RP.onsetHalf();
+        double expected = RP.countGain() * (.01 / (e + .01) + .025 / (e + .025));
+        assertEquals(expected, c.y(0), 1e-5 * expected, "y(1) = kappa sum_i x_i z_i / (e + x_i z_i) times one time unit");
     }
 
     @Test
@@ -184,6 +186,86 @@ class ListParseRankCircuitTest {
         masses(list, 10, 8, y);
         for (int k = 0; k < list.length; k++) {
             assertEquals((k + 1) * RP.countStep(), y[k], .01 * RP.countStep() * (k + 1), "count after " + (k + 1) + " onsets");
+        }
+    }
+
+    /** {@link #masses} at another pulse amplitude and parameter set. */
+    static double[][] masses(int[] list, int pool, int ranks, float amplitude, RankParams rp, double[] countAfter) {
+        var fe = new ListParseRankCircuit(pool, ranks, 1, rp);
+        var proto = new ListParseProtocol(list, amplitude, 1, 5, SPU);
+        double[][] mass = new double[pool][ranks];
+        float[] out = new float[pool * ranks];
+        float dt = 1f / SPU;
+        long total = (long) (list.length * 5 + 5) * SPU;
+        for (long s = 0; s < total; s++) {
+            proto.write(s, fe.input(), pool, 0, 1);
+            fe.drive(out);
+            for (int r = 0; r < ranks; r++) {
+                for (int i = 0; i < pool; i++) mass[i][r] += dt * out[r * pool + i];
+            }
+            fe.step(dt);
+            if (countAfter != null && s % (5L * SPU) == 5L * SPU - 1 && s / (5L * SPU) < countAfter.length) {
+                countAfter[(int) (s / (5L * SPU))] = fe.y(0);
+            }
+        }
+        return mass;
+    }
+
+    /** The smallest mass an item has in its own (item, rank) cell, and the largest in any cell that is not its own. */
+    static double[] diagonalAndOff(double[][] mass, int[] list, int pool, int ranks) {
+        double diag = Double.MAX_VALUE, off = 0;
+        for (int k = 0; k < list.length; k++) diag = Math.min(diag, mass[list[k]][k]);
+        for (int i = 0; i < pool; i++) {
+            for (int r = 0; r < ranks; r++) {
+                boolean listed = false;
+                for (int k = 0; k < list.length; k++) listed |= i == list[k] && r == k;
+                if (!listed) off = Math.max(off, mass[i][r]);
+            }
+        }
+        return new double[] {diag, off};
+    }
+
+    static final float[] AMPLITUDES = {.09f, .095f, .1f, .105f, .11f};
+
+    @Test
+    void everyItemGetsItsRankCellAtEveryAmplitudeAroundOneTenth() {
+        int[] list = {3, 1, 4, 0, 6, 2, 5}; // seven items: the seventh node's threshold is the one an amplitude drift misses first
+        for (float a : AMPLITUDES) {
+            double[] y = new double[list.length];
+            double[][] mass = masses(list, 10, 8, a, RP, y);
+            for (int k = 0; k < list.length; k++) {
+                assertEquals(1.0, y[k] / ((k + 1) * RP.countStep()), .01, "count after " + (k + 1) + " onsets at amplitude " + a);
+            }
+            double[] d = diagonalAndOff(mass, list, 10, 8);
+            assertTrue(d[0] > .7 * a, "amplitude " + a + ": the weakest item carries " + d[0] + " in its cell, the plain pulse's mass is " + a);
+            assertTrue(d[1] < .03 * a, "amplitude " + a + ": the largest mass outside the items' cells is " + d[1]);
+        }
+    }
+
+    @Test
+    void theUnsaturatedCountLosesARankCellAtAnAmplitudeOffByFivePercent() {
+        // non-vacuity of the test above: the printed linear count dy/dt = sum x z (a half far above the transient, a gain equal
+        // to it) counts each pulse as its mass, which goes as about the .27 power of the amplitude; at .095 an item loses its cell
+        int[] list = {3, 1, 4, 0, 6, 2, 5};
+        var linear = RP.withCountLaw(1000f, 1000f);
+        double[] y = new double[list.length];
+        double[][] atTenth = masses(list, 10, 8, .1f, linear, null);
+        assertTrue(diagonalAndOff(atTenth, list, 10, 8)[0] > .7 * .1, "the linear count is tuned for .1 and holds there");
+        double worst = Double.MAX_VALUE;
+        for (float a : AMPLITUDES) {
+            double[][] mass = masses(list, 10, 8, a, linear, y);
+            worst = Math.min(worst, diagonalAndOff(mass, list, 10, 8)[0] / a);
+        }
+        assertTrue(worst < .5, "the linear count loses a cell at some amplitude of .09 to .11: weakest cell carries " + worst + " of the plain pulse");
+    }
+
+    @Test
+    void theCountStepStaysWithinTwoPercentFromSevenHundredthsToTwoTenths() {
+        int[] list = {3};
+        for (float a : new float[] {.07f, .08f, .1f, .15f, .2f}) { // .05 gives .979 and .5 gives 1.04: the saturation is not complete
+            double[] y = new double[1];
+            masses(list, 10, 8, a, RP, y);
+            assertEquals(1.0, y[0] / RP.countStep(), .02, "count step at amplitude " + a);
         }
     }
 

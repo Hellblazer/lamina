@@ -28,9 +28,11 @@ package com.hellblazer.lamina.cortical.listparse;
  *                      (a briefly selected item keeps a residual plan activity that regrows).
  * @param competitionFloor the activity above which a selection cell inhibits the others in eq 14: the off-surround
  *                      is {@code 20 sum_k [S_k - competitionFloor]+}. Printed .5, the selection threshold. A lower floor
- *                      is engineered (.4; at 0 nothing is selected): the printed inhibition starts only after a cell is
- *                      already selected, so two cells whose plan activities are nearly equal cross .5 together and
- *                      are both performed.
+ *                      is engineered (.4; at 0 nothing is selected): the winner then inhibits the others until its S falls
+ *                      to .4, not .5, which paces the performance (Figure 15 intervals 1.3 to 1.8 units shorter at .5)
+ *                      and gives 1.6 to 2.5 points more exact order at L = 5 to 7. It is not what stops a near tie
+ *                      being performed twice: that was the old selection readout counting a loser's blip of S past .5
+ *                      (lamina-0la), which {@link #PERFORMANCE_LEVEL} no longer does.
  */
 public record MotorParams(float rateDecay, int gateExponent, float iorGain, float iorTraceGain, float competitionFloor) {
 
@@ -61,6 +63,15 @@ public record MotorParams(float rateDecay, int gateExponent, float iorGain, floa
     // eq 14: dS/dt = -.1S + (1-S)([R]+ F + [S-.5]+) - 20 S sum_{k != i}[S_k-.5]+
     public static final float S_DECAY = 0.1f; // engineering: printed value, eq 14 (A.6; page not in the indexed text)
     public static final float S_THRESHOLD = 0.5f; // engineering: printed value, the selection threshold of eq 14 (A.6; page not in the indexed text)
+    /**
+     * The level of the target trace T_i (eq 15) at which the performance log counts item i as performed: half the peak T
+     * reaches for an item alone in its list (.90 under {@link #working()}, measured by
+     * {@code ListParsePerformanceCircuitTest.thePerformanceLevelIsHalfTheTargetTraceOfAnUncontestedItem}), the half-point
+     * convention of f3, f4 and the rank sigmoid. The print gives no threshold for a performance: a selection is S past .5
+     * and the movement is P_i integrating {@code [D_i]+ G} toward T_i. A tie loser's selection activity can touch .5 for a
+     * few hundredths of a unit with T below .05 and moves nothing; a performed item's T peaks at .45 or more (all but 2 of 2100 episodes at floor .4 are above .5).
+     */
+    public static final float PERFORMANCE_LEVEL = 0.45f; // engineering: half the uncontested item's T peak (.90); not in the print
     public static final float S_INHIBITION = 20f; // engineering: printed value, eq 14 (A.6; page not in the indexed text)
     // eq 15: dT/dt = -.5T + (1-T) 100 [S-.5]+
     public static final float T_DECAY = 0.5f; // engineering: printed value, eq 15 (A.6; page not in the indexed text)

@@ -4,7 +4,7 @@
 # the background, one at a time:
 #   lab-remote -c lab-m --fetch target/eka-performance -- bash docs/list-parse/performance/run-performance.sh confirm
 #   lab-remote -c lab-m --fetch target/eka-performance -- bash docs/list-parse/performance/run-performance.sh rest
-# Modes: gq5 (the learned item-order-rank front end: sequential P4, then P1 to P3 through it) | confirm (README: held-out confirmation, stored gradient, Figure 15) | rest (last-item trace, lambda sweep, ablations at lambda 1, noise
+# Modes: readout (lamina-0la: the performance readout counts T past the performance level; P1 to P3 and Figure 15 at floor .4 and .5) | gq5 (the learned item-order-rank front end: sequential P4, then P1 to P3 through it) | confirm (README: held-out confirmation, stored gradient, Figure 15) | rest (last-item trace, lambda sweep, ablations at lambda 1, noise
 # sweep, P4, step size) | one <variant> <lists> [noise,noise...] | all. Every record's name carries its variant and its lists per
 # cell (and its step size where it is not 1/500), so no run overwrites another. Records land in target/eka-performance.
 # The seed is the held-out seed declared in README.md. The revision in each record is the placeholder c3134cc.
@@ -42,13 +42,24 @@ gq5() {
   java -cp "$CP" $H p4seq 2016 "$SEED" "$OUT/p4seq-learned-working-cap2016.txt" working "$NT" > /dev/null
   study learned-working 2000
 }
+# lamina-0la: the readout counts a performance when T_i passes MotorParams.PERFORMANCE_LEVEL, not S_i past .5. Floor .4 is `working`,
+# floor .5 is `working-no-floor`; both on the held-out seed, 2000 lists per cell, and the 300-list no-floor run of the first table.
+readout() {
+  java -cp "$CP" $H fig15 "$OUT/fig15.txt" printed engineered lambda-0.25 lambda-0.5 lambda-1 lambda-2 working printed-lambda-1 working-no-trace working-no-floor > /dev/null
+  study working 2000
+  study working-no-floor 2000
+  study working-no-floor 300
+  study working-no-trace 300
+  study working-no-gate 300
+}
 case "${1:-all}" in
+  readout) readout ;;
   confirm) confirm ;;
   rest) rest ;;
   gq5) gq5 ;;
   one) study "$2" "$3" "${4:-0,0.015}" ;;
   all) confirm; rest ;;
-  *) echo "usage: confirm | rest | gq5 | one <variant> <lists> [noises] | all" >&2; exit 2 ;;
+  *) echo "usage: confirm | rest | gq5 | readout | one <variant> <lists> [noises] | all" >&2; exit 2 ;;
 esac
 { echo "rev c3134cc"; uname -a; lscpu 2>/dev/null | grep 'Model name' || true; nproc 2>/dev/null || true; java -version 2>&1; } > "$OUT/host-${1:-all}.txt"
 echo done

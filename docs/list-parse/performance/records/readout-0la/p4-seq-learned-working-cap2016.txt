@@ -1,0 +1,29 @@
+# lamina-eka p4seq working seed 20261212 lists/cell 2016 dt 1/500 rev <SHA> motor MotorParams[rateDecay=1.0, gateExponent=8, iorGain=100.0, iorTraceGain=20.0, competitionFloor=0.4]
+# blocks of 96 lists; a cell stops when the Wilson half-width of its learned-arm exact rate is at most 0.02 or at the cap of 2016 lists
+  L=4 noise=0.0000 block 1 n=96 exact 96 1.000 [0.962, 1.000] half-width 0.0192
+working-L4-rep1-learned-n0     L=4 noise=0.0000 lists=96 | exact 1.000 [0.962, 1.000] | first pass in order 1.000 [0.962, 1.000] | perseverated 0 (95% upper bound 0.0313) | did-not-stop 0 | intrusions 0 | over-length 0
+working-L4-rep1-plain-n0       L=4 noise=0.0000 lists=96 | exact 0.000 [0.000, 0.038] | first pass in order 0.000 [0.000, 0.038] | perseverated 0 (95% upper bound 0.0313) | did-not-stop 0 | intrusions 0 | over-length 0
+working-L4-rep1-rank-n0        L=4 noise=0.0000 lists=96 | exact 1.000 [0.962, 1.000] | first pass in order 1.000 [0.962, 1.000] | perseverated 0 (95% upper bound 0.0313) | did-not-stop 0 | intrusions 0 | over-length 0
+  L=5 noise=0.0000 block 1 n=96 exact 96 1.000 [0.962, 1.000] half-width 0.0192
+working-L5-rep1-learned-n0     L=5 noise=0.0000 lists=96 | exact 1.000 [0.962, 1.000] | first pass in order 1.000 [0.962, 1.000] | perseverated 0 (95% upper bound 0.0313) | did-not-stop 0 | intrusions 0 | over-length 0
+working-L5-rep1-plain-n0       L=5 noise=0.0000 lists=96 | exact 0.000 [0.000, 0.038] | first pass in order 0.000 [0.000, 0.038] | perseverated 0 (95% upper bound 0.0313) | did-not-stop 0 | intrusions 0 | over-length 0
+working-L5-rep1-rank-n0        L=5 noise=0.0000 lists=96 | exact 1.000 [0.962, 1.000] | first pass in order 1.000 [0.962, 1.000] | perseverated 0 (95% upper bound 0.0313) | did-not-stop 0 | intrusions 0 | over-length 0
+  L=4 noise=0.0150 block 1 n=96 exact 95 0.990 [0.943, 0.998] half-width 0.0274
+  L=4 noise=0.0150 block 2 n=192 exact 190 0.990 [0.963, 0.997] half-width 0.0172
+working-L4-rep1-learned-n0.0150 L=4 noise=0.0150 lists=192 | exact 0.990 [0.963, 0.997] | first pass in order 0.990 [0.963, 0.997] | perseverated 0 (95% upper bound 0.0156) | did-not-stop 0 | intrusions 0 | over-length 0
+working-L4-rep1-plain-n0.0150  L=4 noise=0.0150 lists=192 | exact 0.000 [0.000, 0.020] | first pass in order 0.000 [0.000, 0.020] | perseverated 0 (95% upper bound 0.0156) | did-not-stop 0 | intrusions 0 | over-length 0
+working-L4-rep1-rank-n0.0150   L=4 noise=0.0150 lists=192 | exact 0.995 [0.971, 0.999] | first pass in order 0.995 [0.971, 0.999] | perseverated 0 (95% upper bound 0.0156) | did-not-stop 0 | intrusions 0 | over-length 0
+  L=5 noise=0.0150 block 1 n=96 exact 87 0.906 [0.831, 0.950] half-width 0.0593
+  L=5 noise=0.0150 block 2 n=192 exact 166 0.865 [0.809, 0.906] half-width 0.0485
+  L=5 noise=0.0150 block 3 n=288 exact 249 0.865 [0.820, 0.899] half-width 0.0395
+  L=5 noise=0.0150 block 4 n=384 exact 333 0.867 [0.830, 0.898] half-width 0.0340
+  L=5 noise=0.0150 block 5 n=480 exact 420 0.875 [0.842, 0.902] half-width 0.0296
+  L=5 noise=0.0150 block 6 n=576 exact 505 0.877 [0.847, 0.901] half-width 0.0269
+  L=5 noise=0.0150 block 7 n=672 exact 591 0.879 [0.853, 0.902] half-width 0.0246
+  L=5 noise=0.0150 block 8 n=768 exact 676 0.880 [0.855, 0.901] half-width 0.0230
+  L=5 noise=0.0150 block 9 n=864 exact 762 0.882 [0.859, 0.902] half-width 0.0215
+  L=5 noise=0.0150 block 10 n=960 exact 850 0.885 [0.864, 0.904] half-width 0.0202
+  L=5 noise=0.0150 block 11 n=1056 exact 935 0.885 [0.865, 0.903] half-width 0.0192
+working-L5-rep1-learned-n0.0150 L=5 noise=0.0150 lists=1056 | exact 0.885 [0.865, 0.903] | first pass in order 0.885 [0.865, 0.903] | perseverated 0 (95% upper bound 0.0028) | did-not-stop 0 | intrusions 0 | over-length 0
+working-L5-rep1-plain-n0.0150  L=5 noise=0.0150 lists=1056 | exact 0.000 [0.000, 0.004] | first pass in order 0.000 [0.000, 0.004] | perseverated 0 (95% upper bound 0.0028) | did-not-stop 0 | intrusions 0 | over-length 0
+working-L5-rep1-rank-n0.0150   L=5 noise=0.0150 lists=1056 | exact 0.900 [0.880, 0.916] | first pass in order 0.900 [0.880, 0.916] | perseverated 0 (95% upper bound 0.0028) | did-not-stop 0 | intrusions 0 | over-length 0

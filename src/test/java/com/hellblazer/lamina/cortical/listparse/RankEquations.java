@@ -9,7 +9,7 @@ package com.hellblazer.lamina.cortical.listparse;
  * <pre>
  *  dx_i/dt = -A x_i + g I_i                                          (A1, no tonic input)
  *  dz_i/dt = B (1 - z_i) - C [x_i]+ z_i                              (A2)
- *  dy/dt   = sum_i [x_i z_i - Y]+, Y = 0                             (A3, continuous time)
+ *  dy/dt   = kappa sum_i h([x_i z_i - Y]+), Y = 0, h(w) = w / (e + w)  (A3, continuous time, saturating onset signal)
  *  s_r     = ([y - T_r]+)^n / (beta^n + ([y - T_r]+)^n)              (A4)
  *  dp_r/dt = -D p_r + (1 - p_r) F s_r - (p_r + E) G s_{r+1}          (A6, one-cell kernels)
  * </pre>
@@ -18,7 +18,7 @@ final class RankEquations {
 
     /** Wrong readings, each a single term, used to show the check is not vacuous. */
     enum Mutation {
-        NONE, NO_DEPLETION, COUNT_WITHOUT_GATE, COUNT_DECAYS, NO_OFF_SURROUND, OFF_SURROUND_FROM_SELF, THRESHOLD_NOT_RAISED,
+        NONE, NO_DEPLETION, COUNT_WITHOUT_GATE, COUNT_NOT_SATURATING, COUNT_DECAYS, NO_OFF_SURROUND, OFF_SURROUND_FROM_SELF, THRESHOLD_NOT_RAISED,
         SIGMOID_UNRECTIFIED, X_WITHOUT_DECAY
     }
 
@@ -55,7 +55,8 @@ final class RankEquations {
             nx[i] = x[i] + dt * ((mu == Mutation.X_WITHOUT_DECAY ? 0 : -rp.onsetDecay() * x[i]) + rp.onsetGain() * input[i]);
             double deplete = mu == Mutation.NO_DEPLETION ? 0 : rp.depletion() * plus(x[i]) * z[i];
             nz[i] = z[i] + dt * (rp.recovery() * (1 - z[i]) - deplete);
-            sum += mu == Mutation.COUNT_WITHOUT_GATE ? plus(x[i]) : plus(x[i] * z[i]);
+            double w = mu == Mutation.COUNT_WITHOUT_GATE ? plus(x[i]) : plus(x[i] * z[i]);
+            sum += mu == Mutation.COUNT_NOT_SATURATING ? rp.countGain() * w / rp.onsetHalf() : rp.countGain() * w / (rp.onsetHalf() + w);
         }
         double ny = y + dt * (sum - (mu == Mutation.COUNT_DECAYS ? .1 * y : 0));
         for (int r = 0; r < ranks; r++) {

@@ -10,12 +10,17 @@ package com.hellblazer.lamina.cortical.listparse;
  *
  * <p>One step: copy Y (plus the member's fixed interface noise) and V_m into the motor input, step the motor circuit,
  * then step the storage circuit, so both read the same time point (simultaneous explicit Euler). The caller writes the
- * item input ({@link #input}) and V_m ({@link #setVolition}) before each step and reads the selections after.
+ * item input ({@link #input}) and V_m ({@link #setVolition}) before each step and reads the performances (called selections here) after.
  *
- * <p>A selection is an upward crossing of S_i past .5 (eq 14's fixed selection threshold); the cell re-arms when S_i
- * falls back to .5 or below, so a cell that is selected twice is counted twice. The performed sequence of member b is
- * the items of its selections in order. Counting every crossing, not the first of each item, is what lets a study see
- * perseveration.
+ * <p>A performance of item i is the target trace T_i (eq 15) rising past {@link MotorParams#PERFORMANCE_LEVEL}: the
+ * selected plan has driven its target to the level an item performed alone reaches (half its peak), and the trajectory
+ * generator's present position P_i (eq 17) is moving to it. The print says a selection is S_i past .5 (eq 14) and that the
+ * winner "activates the trajectory generator through output to T_i", with P_i integrating {@code [D_i]+ G} until it
+ * reaches T_i; it gives no discrete event or threshold for a performance, so the level is ours (see the performance
+ * README). Counting S_i past .5 instead counts a near tie's loser, whose selection activity touches .5 for a few
+ * hundredths of a unit with T_i near 0 and moves nothing. The cell re-arms when T_i falls to the level or below, so an
+ * item whose target is driven up twice is counted twice. The performed sequence of member b is the items of its
+ * performances in order. Counting every performance, not the first of each item, is what lets a study see perseveration.
  *
  * <p>With an item-order-rank front end ({@link ListParseRankCircuit}, lamina-gq5) the storage side has one cell per (item,
  * rank) and the front end writes its input each step from the plain item input; the performed item is the selected cell
@@ -42,7 +47,7 @@ public final class ListParsePerformanceCircuit {
     private long step;
 
     /**
-     * @param capacity most selections kept per member; the count goes on past it
+     * @param capacity most performances kept per member; the count goes on past it
      */
     public ListParsePerformanceCircuit(ListParseDescription d, MotorParams motorParams, int batch, int capacity) {
         this(d, motorParams, batch, capacity, null);
@@ -98,7 +103,7 @@ public final class ListParsePerformanceCircuit {
     /** Steps taken since construction or {@link #reset}. */
     public long steps() { return step; }
 
-    /** Every activity 0, the selection log empty, the noise 0. */
+    /** Every activity 0, the performance log empty, the noise 0. */
     public void reset() {
         storage.reset();
         motor.reset();
@@ -111,7 +116,7 @@ public final class ListParsePerformanceCircuit {
         step = 0;
     }
 
-    /** One step of both circuits, then the selection log. */
+    /** One step of both circuits, then the performance log. */
     public void step(float dt) {
         float[] y = storage.lower().state();
         float[] in = motor.input();
@@ -130,7 +135,7 @@ public final class ListParsePerformanceCircuit {
         step++;
         for (int i = 0; i < items; i++) {
             for (int b = 0; b < batch; b++) {
-                boolean now = motor.s(i, b) > MotorParams.S_THRESHOLD;
+                boolean now = motor.t(i, b) > MotorParams.PERFORMANCE_LEVEL;
                 if (now && !above[i * batch + b]) {
                     int c = count[b]++;
                     if (c < capacity) {
@@ -143,12 +148,12 @@ public final class ListParsePerformanceCircuit {
         }
     }
 
-    /** Selections member b has made (may exceed the capacity kept). */
+    /** Performances member b has made (may exceed the capacity kept). */
     public int selections(int b) { return count[b]; }
 
-    /** The item of member b's k-th selection, k below the smaller of {@link #selections} and the capacity. */
+    /** The item of member b's k-th performance, k below the smaller of {@link #selections} and the capacity. */
     public int selectedItem(int b, int k) { return selectedItem[b * capacity + k]; }
 
-    /** The step count at member b's k-th selection. */
+    /** The step count at which member b's k-th performance reached the level. */
     public long selectedStep(int b, int k) { return selectedStep[b * capacity + k]; }
 }
