@@ -214,5 +214,5 @@ Justified interpretations and gaps:
     ./mvnw -q test -Dtest=LaminartAuditKitTest
     lab-remote -c lab-m --fetch target/audit-kit -- ./mvnw -q test -Dtest=LaminartAuditKitFig4Test -Dsurefire.excludedGroups=none
 
-The slow test writes `target/audit-kit/fig4-kit.txt` and prints each checkpoint; the symmetrised run continues to
+The slow test writes `target/audit-kit/fig4-kit.txt` (the copy of its run is [`logs/fig4-kit.txt`](logs/fig4-kit.txt)) and prints each checkpoint; the symmetrised run continues to
 t = 40000.

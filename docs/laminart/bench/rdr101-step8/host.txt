@@ -1,0 +1,13 @@
+Linux chas 7.0.0-43-generic #43-Ubuntu SMP PREEMPT_DYNAMIC Fri Oct 23 13:25:25 UTC 2026 x86_64 GNU/Linux
+CPU(s):                                  64
+Model name:                              AMD Ryzen Threadripper PRO 3975WX 32-Cores
+Thread(s) per core:                      2
+Socket(s):                               1
+CPU(s) scaling MHz:                      76%
+8
+               total        used        free      shared  buff/cache   available
+Mem:          126587       34145       65670        5476       33482       92441
+Swap:           8191        2132        6059
+openjdk version "25.0.5.1" 2026-11-17
+OpenJDK Runtime Environment (build 25.0.5.1+2-1-26.04.1-Ubuntu)
+OpenJDK 64-Bit Server VM (build 25.0.5.1+2-1-26.04.1-Ubuntu, mixed mode, sharing)

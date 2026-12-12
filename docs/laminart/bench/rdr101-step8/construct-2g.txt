@@ -1,0 +1,2 @@
+constructed K = 12 20x48 batch 1 under max heap 2048 MB, allocated 6429 MB, circuit 1
+constructed K = 12 12x52 batch 1 under max heap 2048 MB, allocated 3790 MB, circuit 1

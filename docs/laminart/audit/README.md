@@ -1,6 +1,6 @@
 # LAMINART implementation audit
 
-The audit of the FP64 reference copy `LaminartEquations` and the production kit port, written for RDR-097 to check that its sweeps were not tuning parameters against broken code. Start with `laminart-implementation-audit.md`, which has the verdict. The tests are in `src/test/java/com/hellblazer/lamina/cortical/laminart/`; the slow ones write their numbers to `target/audit/`.
+The audit of the FP64 reference copy `LaminartEquations` and the production kit port, written for RDR-097 to check that its sweeps were not tuning parameters against broken code. Start with `laminart-implementation-audit.md`, which has the verdict. The tests are in `src/test/java/com/hellblazer/lamina/cortical/laminart/`; the slow ones write their numbers to `target/audit/`, and the copies of their runs are in `logs/`.
 
 - `laminart-implementation-audit.md`: the verdict and the findings by area.
 - `notes-equations.md`: the copy against Raizada & Grossberg 2001 and Grossberg & Raizada 2000, term by term. Read by `LaminartAuditEquationsTest`.

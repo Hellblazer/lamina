@@ -1,0 +1,4 @@
+FIG4 symmetrised W: step 1 5.204e-18; step 10 2.776e-17; step 100 6.939e-17; step 1000 8.327e-17; step 3000 4.052e-15;
+FIG5 symmetrised W: step 1 2.776e-17; step 10 1.110e-16; step 100 1.665e-16; step 1000 2.776e-16; step 3000 6.436e-16;
+FIG4 printed W: step 1 5.204e-18; step 10 2.663e-15; step 100 3.292e-06; step 1000 2.488e-04; step 3000 8.843e-03;
+FIG5 printed W: step 1 2.776e-17; step 10 4.329e-14; step 100 2.581e-05; step 1000 5.824e-04; step 3000 1.326e-02;

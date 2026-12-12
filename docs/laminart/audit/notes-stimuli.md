@@ -5,7 +5,7 @@ Scope: `LaminartStimuli`, `LaminartReadout`, `LaminartRun`, `Rdr097Measures`, `R
 `src/test/java/com/hellblazer/lamina/cortical/laminart/`. The question is whether RDR-097 could be tuning parameters
 against a defect in these parts. The paper text was read from T3 (R&G 2001, "Context-Sensitive Binding...": the
 inputs paragraph, eqs 14-15, 20-23, the Fig 4 and 5 captions). The audit tests are `LaminartAuditStimuliTest` (fast)
-and `LaminartAuditStimuliSaddleTest` (slow, about 3 minutes locally). Their numbers go to `target/audit/`.
+and `LaminartAuditStimuliSaddleTest` (slow, about 3 minutes locally). Their numbers go to `target/audit/`; the copies of the 2026-12-11 runs are in [`logs/`](logs/).
 
 Symptoms, as the audit brief numbers them: (1) activity past the line's end, (2) the S1 window at cells 47-51,
 (3) row asymmetry, (4) attention has almost no effect at the printed peak.
@@ -85,7 +85,7 @@ costs about 40 s on one core.
 ## X1 and X2: why the tail and the weak attention sit in eqs 20-21 (outside this scope)
 
 Decoded from `runs/p0-step1-v21-0/FIG4.p0.02.rest` (V21 = 0, attention 0.02), horizontal plane
-(`target/audit/attention-share.txt`, from `LaminartAuditStimuliTest.attentionShareOfLayer23DriveOnTheLine`):
+([`logs/attention-share.txt`](logs/attention-share.txt), from `LaminartAuditStimuliTest.attentionShareOfLayer23DriveOnTheLine`):
 
 | cell | λ[y]+ | Σ H F(z) | a_excit·att | ψ Σ T+ s | z | bottom-up only λy/(1+λy) |
 |---|---|---|---|---|---|---|
@@ -157,7 +157,7 @@ is 0.028 deep at cell 10. The p0-step6 peak runs show dips of z just below 0.2 t
   past Fig 5's last dash.
 - R1 and R2 read raw z of rows 5 and 6, plane 1, over the line or dash cells. The readout used for S and G is the
   rectified two-row mean. Since z ≥ 0 in every record, the rectification changes nothing measured so far.
-- Rows symmetry of the operators (S3): `target/audit/row-symmetry.txt`.
+- Rows symmetry of the operators (S3): [`logs/row-symmetry.txt`](logs/row-symmetry.txt).
 
 | circuit | step 1 | 10 | 100 | 1000 | 3000 |
 |---|---|---|---|---|---|

@@ -1,0 +1,20 @@
+# RDR-097 Gap 3 on the kit (FP32, V1+V2), Fig 4 attention 0.02, from rest, dt 0.1
+# copy (FP64) printed from rest, docs/laminart/rdr-097/scores/p0-step0-printed.txt: S1 0.2062 S2 0.3095 R1 0.1799 R2 0.4139 G4a -0.0150
+# copy symmetrised W at t 40000 (p0-step4-unperturbed): R1 0.143953 R2 0.119109
+printed  t     500  S1 0.0032 S2 0.0022 R1 0.0033 R2 0.0078 G4a -0.1091  row6-row5 V1 +0.0019 V2 +0.0057  rate 5.43e-03
+printed  t    1000  S1 0.1134 S2 0.2463 R1 0.0428 R2 0.1087 G4a +0.0020  row6-row5 V1 +0.0188 V2 +0.0709  rate 2.38e-03
+printed  t    2000  S1 0.2063 S2 0.3096 R1 0.1798 R2 0.4139 G4a -0.0155  row6-row5 V1 +0.1391 V2 +0.3368  rate 1.65e-05
+printed  t    4000  S1 0.2062 S2 0.3095 R1 0.1799 R2 0.4139 G4a -0.0150  row6-row5 V1 +0.1391 V2 +0.3363  rate 8.44e-20
+printed  t   10000  S1 0.2062 S2 0.3095 R1 0.1799 R2 0.4139 G4a -0.0150  row6-row5 V1 +0.1391 V2 +0.3363  rate 0.00e+00
+flipped  t     500  S1 0.0032 S2 0.0022 R1 0.0033 R2 0.0078 G4a -0.1091  row6-row5 V1 -0.0019 V2 -0.0057  rate 5.43e-03
+flipped  t    1000  S1 0.1135 S2 0.2463 R1 0.0428 R2 0.1086 G4a +0.0020  row6-row5 V1 -0.0188 V2 -0.0708  rate 2.38e-03
+flipped  t    2000  S1 0.2063 S2 0.3096 R1 0.1798 R2 0.4139 G4a -0.0155  row6-row5 V1 -0.1391 V2 -0.3368  rate 1.65e-05
+flipped  t    4000  S1 0.2062 S2 0.3095 R1 0.1799 R2 0.4139 G4a -0.0150  row6-row5 V1 -0.1391 V2 -0.3363  rate 8.47e-20
+flipped  t   10000  S1 0.2062 S2 0.3095 R1 0.1799 R2 0.4139 G4a -0.0150  row6-row5 V1 -0.1391 V2 -0.3363  rate 0.00e+00
+symw     t     500  S1 0.0032 S2 0.0022 R1 0.0000 R2 0.0000 G4a -0.1091  row6-row5 V1 +0.0000 V2 +0.0000  rate 5.39e-03
+symw     t    1000  S1 0.1144 S2 0.2508 R1 0.0000 R2 0.0000 G4a +0.0010  row6-row5 V1 +0.0000 V2 +0.0000  rate 1.85e-03
+symw     t    2000  S1 0.2519 S2 0.4008 R1 0.0033 R2 0.0033 G4a -0.0273  row6-row5 V1 +0.0004 V2 +0.0019  rate 2.23e-04
+symw     t    4000  S1 0.2517 S2 0.4008 R1 0.0635 R2 0.1118 G4a -0.0197  row6-row5 V1 -0.0178 V2 -0.0620  rate 3.95e-04
+symw     t   10000  S1 0.2523 S2 0.4009 R1 0.1452 R2 0.1385 G4a -0.0197  row6-row5 V1 -0.0084 V2 -0.0746  rate 5.52e-04
+symw     t   20000  S1 0.2523 S2 0.4009 R1 0.1452 R2 0.1624 G4a -0.0174  row6-row5 V1 -0.0153 V2 -0.0862  rate 5.67e-04
+symw     t   40000  S1 0.2522 S2 0.4009 R1 0.1443 R2 0.1509 G4a -0.0188  row6-row5 V1 -0.0135 V2 -0.0805  rate 4.77e-05
