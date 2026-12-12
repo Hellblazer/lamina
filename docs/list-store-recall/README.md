@@ -23,14 +23,14 @@ Revised 2026-12-12 (the first design is in "Superseded design" below). The chunk
   through f1 (eq 4), drives eq 3's term `Σ_j f1(c_j) M_ji` into layer 6, with the rows of the store. Nothing in recall maps an item set to a cell.
   The motor side is `ListParsePerformanceCircuit`'s, unchanged (`MotorParams.working()`); its storage side is built over one inert chunk cell and no
   top-down term, and eq 3's term is added to Y by operator splitting at the step. Layer 6 does not feed KG14's field back, so one run of the field
-  serves every reading (M, M = 0, held noise). `ListStoreTest.theFieldDoesNotDependOnLayer6` fails if layer 6 reaches the field by any route; closing the loop is lamina-uii (ROADMAP item 3) and reruns the bar.
+  serves every reading (M, M = 0, held noise). `ListStoreTest.theFieldDoesNotDependOnLayer6` fails if layer 6 reaches the field by the routes the test traces (the cued cell's c and the summed c, one field, one list); closing the loop is lamina-uii (ROADMAP item 3) and reruns the bar.
 - Cue. An excitatory input I to the chunk cell's eq 6, `4 dc/dt += (1 - c) I`, held for 15 time units.
 
 ## Fixed for the study
 
 | Item | Value |
 | --- | --- |
-| Draw | n = 6 items; 10 lists, length uniform on 2 to 5, items without repeats, each list sharing an item with another, no two lists with one item set (`ListRecallStudy.lists`) |
+| Draw | n = 6 items; 10 lists, length uniform on 2 to 5, items without repeats, each list sharing an item with another, no two lists with one item set (`ListRecallStudy.lists`); the 300 lists of the 30 draws are 76 distinct ordered lists over 38 item sets (see below the table) |
 | Learner | pass = each list once, in index order, the teacher naming the list by its index; settled when for 3 passes in a row every trial's winner carries the presented identity and no chunk gained an identity; at most 40 passes |
 | List's chunks | every chunk that carries its identity at the end of training |
 | Rows | for each of the list's chunks (row at its KG14 chunk id), M is the fixed point of eq 8 over a presentation of the list (eqs 2 and 3, top-down omitted, as G08 omits it in Figs 6 to 9, see "Eq 3's top-down term during learning" below), window 0 to 5L time units from the first onset, dt 5e-5, from rest; b = .7 |
@@ -39,10 +39,20 @@ Revised 2026-12-12 (the first design is in "Superseded design" below). The chunk
 | Score | a list is exact when each of its committed chunks, cued alone, performs exactly the list: same items, same order, nothing else |
 | Controls | M = 0 (every tap 1e-12): no cue performs anything. One unlearned chunk per draw (an untagged KG14 chunk of an item set none of the lists has, its row at the initial weight), cued the same way: performs nothing. Both counted over every draw; a nonzero count fails the study |
 | Stopping | blocks of 10 draws (100 lists), at most 10 blocks (1,000 lists); looks at each block end with the critical value of `KitSequential.zAtLooks` for those looks; Wilson interval at the look's z; stop MET when the lower bound is at least .95, NOT MET when the upper bound is below .95, UNDECIDED at the cap otherwise |
-| Seeds | draws 100, 101, ... in block order; the field's weights, the learner's start and the lists all come from the draw's seed |
+| Seeds | draws 100, 101, ... in block order; the field's weights, the learner's start and the lists all come from the draw's seed; the list stream is `new SplittableRandom(seed * 0x9E3779B97F4A7C15L + 17)` (`ListRecallStudy.java` 52-53), and adjacent seeds repeat lists (bead lamina-lja) |
 
-The unit of the bar is a list. Lists of one draw share one field, so the Wilson interval over lists is narrower than the draw-to-draw spread
+The unit of the bar is a list instance. Lists of one draw share one field, so the Wilson interval over lists is narrower than the draw-to-draw spread
 supports (the convention of `kg14-scale-learned`); the draws with every list exact are counted beside it.
+
+The 300 list instances of the 30 draws are 76 distinct ordered lists over 38 item sets, and 290 of the 300 recur in another draw ([3, 1] occurs in ten of the draws). The cause is the list seeding at `ListRecallStudy.java` 52-53 (the seed times `0x9E3779B97F4A7C15L`, plus 17); that adjacent
+seeds give shifted streams is inferred, not read here. The field and the learner differ per seed, so each repeat is a new trial on a new field, and the
+Wilson interval treats list instances on distinct fields as independent, which a repeated list is not. Counted from `run3/draws.tsv` (runs 1 and 2 have the
+same lists column, `diff <(cut -f1,2 run1/draws.tsv) <(cut -f1,2 run3/draws.tsv)`):
+
+    awk -F'\t' 'NR>1{s=$2; while(match(s,/\[[0-9][0-9, ]*\]/)){c[substr(s,RSTART,RLENGTH)]++; s=substr(s,RSTART+RLENGTH)}} END{for(l in c){d++; if(c[l]>1)r+=c[l]}; print d, r}' run3/draws.tsv    # 76 290
+    tail -n +2 run3/draws.tsv | cut -f2 | grep -o '\[[0-9][0-9, ]*\]' | sed 's/[^0-9]//g' | while read s; do echo $s | fold -w1 | sort | tr -d '\n'; echo; done | sort -u | wc -l    # 38
+
+Bead lamina-lja carries the rerun with hashed list seeds, as a new run directory; the bar and every result here are unchanged.
 
 Not part of the verdict, reported beside it: the held-noise reading (noise on from step 0, the harsher one); how many lists the frozen field recognizes
 (presented with no teacher and no search, it picks a chunk carrying the list's identity), which is the KG14 learner's question and not recall's.
@@ -143,7 +153,7 @@ With the term on, the read-back no longer carries the list: the cued chunk does 
 
 The lever off is the default path: the first 3 draws of the bar (seeds 100 to 102) rerun on this revision give `topdown/offcheck/draws.tsv` identical to the first three draws of `run3/draws.tsv` (30 of 30 exact, held noise 30 of 30, recognized 26 of 30).
 
-Limits. The feed is the cued cell's f1, held at its saturated value from the first step, and the rows were iterated over 11 to 15 presentations; KG14's own trajectory during a presentation (the chunk cell rising as the items load) was not run, so the term is at its largest here. The term at the print's own gate (C near 1e-7, f1 near 1e-3) was not run either. Replay from the first-pass rows (which differ from the default rows by 1.98e-2 to 4.13e-2 of the largest tap) was not scored. The optional checks for these were not run. RDR-099 records a related failure, a phantom item written into layer 6 by uniform M through eq 3's term (RDR-099 Gap 4, discovery 7, OR-6); this run is consistent with it and does not isolate the mechanism. What is established is that this circuit, with the committed chunk cell active, does not learn the same rows with the term on, and that the default path's omission of the term is what lets the rows stay selective.
+Limits. The feed is the cued cell's f1, held at its saturated value from the first step, and the rows were iterated over 11 to 15 presentations; KG14's own trajectory during a presentation (the chunk cell rising as the items load) was not run, so the term is at its largest here. The term at the print's own gate (C near 1e-7, f1 near 1e-3) was not run either. Replay from the first-pass rows (which differ from the default rows by 1.98e-2 to 4.13e-2 of the largest tap) was not scored. The optional checks for these were not run. RDR-099 found a phantom item written into layer 6 by uniform M through eq 3's term (Gap 4) only with working memory carried over between presentations; in its reset runs, from rest, "no takeoff occurs" over 50 presentations (discovery 7; OR-6 did not expect the term's reading "to decide the outcome" there), and those runs are at the print's own gate (peak C under 2.5e-7), the case not run here. The failure measured here is a different mechanism by the reading above, which this run does not isolate. What is established is that this circuit, with the committed chunk cell active, does not learn the same rows with the term on at full f1 (f1 of at least .999999 from the first step, 11 to 15 presentations), and that the default path's omission of the term is what lets the rows stay selective in that regime.
 
 ## Engineered departures
 
@@ -151,13 +161,13 @@ Limits. The feed is the cued cell's f1, held at its saturated value from the fir
    and learns nothing in 100 (review of the design, finding 2), and LIST PARSE's own field mixes overlapping lists (findings 3 and 4).
 2. M is set to eq 8's fixed point under the gate over the window, `∫ g Y dt / ∫ g dt`, from one presentation. a2 is not printed; the fixed point does not depend on it
    (`ListStoreTest.theRowIsTheFixedPointOfEq9`: eq 8 integrated at two small a2 over many presentations reaches it to 4e-3).
-3. The presentation that teaches M omits the top-down term. G08 omits it in Figs 6 to 9 (A.3), performance simulations on novel sequences; whether it omits it elsewhere is unsettled. So a row learned earlier does not enter a later list's Y. Measured (seeds 11 to 18,
-   "Eq 3's top-down term during learning"): with the term on during store (f1 at least .999999 from the first step, rows iterated over 11 to 15 presentations) the rows differ by 2.7 to 3.5 times the largest tap and replay falls to 0 of 80, so the omission is load-bearing; the print's gate and first-pass replay were not run.
+3. The presentation that teaches M omits the top-down term. G08 omits it in Figs 6 to 9 (A.3), performance simulations on novel sequences; whether it omits it elsewhere is unsettled. Every presentation starts from rest, which keeps working-memory carry-over out of the next presentation (RDR-102 critical assumption 10). With the term off no learned row can enter Y: `ListStore.fixedPoint` builds a fresh circuit and calls `circuit.reset()` on each call (`ListStore.java` 177-179), and the route by which a row enters Y, the `f1 * row[i]` feed (line 201), exists only under `learnTopDown`. Measured (seeds 11 to 18,
+   "Eq 3's top-down term during learning"): with the term on during store (f1 at least .999999 from the first step, rows iterated over 11 to 15 presentations) the rows differ by 2.7 to 3.5 times the largest tap and replay falls to 0 of 80, so the omission is load-bearing at full f1; the print's gate and first-pass replay were not run.
 4. The cue is an external input applied at the step by splitting; eq 5 has no input slot.
 5. Eq 3's term is added to layer 6 by operator splitting, with c_j of KG14's chunk cell as the signal's argument; LIST PARSE's own chunk layer is not used in recall. KG14's cell has no
    bottom-up filter from layer 6 here (working memory is empty), so the field does not depend on layer 6.
 6. The field of KG14 is extended to lists of 5.
-7. Presentations start from rest: the rest between learning presentations the review asks for (finding 10).
+7. Presentations start from rest: the rest between learning presentations the review asks for (finding 10), to keep working-memory carry-over out of the next presentation (RDR-102 critical assumption 10). A learned row enters Y only under `learnTopDown`, not on the default path.
 
 ## Reproduce
 
