@@ -427,23 +427,38 @@ class LaminartFrontEndTest {
         }
     }
 
-    /** The positive lobe [D]+ (eq 8) at an interior target, summed: the elongated filter at every plane against the round eq 10 filter at K = 2. */
+    /**
+     * The mass of each elongated lobe, [D]+ (eq 8) and [-D]+ (eq 9), summed over an interior target's taps, at every plane. The
+     * continuum's is the across-edge profile's: D(x) = g(x + d) - g(x - d), SD 0.5, d 0.25, is positive for x < 0, so its positive lobe
+     * has the mass Phi(d / SD) - Phi(-d / SD) = 0.3829, taken here by quadrature apart from the production code; the along-edge Gaussian has unit
+     * mass. The taps integrate the rectified kernel, so every plane has it, to the cut at radius 5 (within 0.3%) and the planes agree
+     * to 0.5%. The round K = 2 filter of eq 10 is the print's point-sampled one, 0.229, because an SD of 0.5 is below the lattice's
+     * spacing; the K = 12 filter is not rescaled to it (RDR-101 Step 2 revision: the point-sampled lobe sum was 0.23 on the axis
+     * planes and 0.37 at 15 degrees, and was rescaled per plane to 0.229).
+     */
     @Test
-    void theElongatedPositiveLobeSumsToEq10sWithinOnePercent() {
-        var round = new LaminartFrontEnd(new LaminartLattice(31, 31, 2), 1);
-        double want = lobeSum(round.lobe(0, true), 31, 31);
+    void theElongatedLobesCarryTheContinuumsMassOnEveryPlane() {
+        double sd = .5, d = .25, h = 1e-4, want = 0;
+        for (double x = -10 + h / 2; x < 0; x += h) {
+            double up = Math.exp(-(x + d) * (x + d) / (2 * sd * sd)) / (sd * Math.sqrt(2 * Math.PI)), down = Math.exp(-(x - d) * (x - d) / (2 * sd * sd)) / (sd * Math.sqrt(2 * Math.PI));
+            want += (up - down) * h;
+        }
+        assertEquals(.3829, want, 1e-4, "the continuum lobe mass");
         var elongated = new LaminartFrontEnd(LAT12, 1);
-        StringBuilder sb = new StringBuilder("positive-lobe sum by plane, round eq 10 " + String.format("%.4f", want) + ":");
+        StringBuilder sb = new StringBuilder("positive-lobe sum by plane, continuum " + String.format("%.4f", want) + ":");
+        double lo = 1e9, hi = 0;
         for (int k = 0; k < 24; k++) {
             double got = lobeSum(elongated.lobe(k, true), 31, 31);
             sb.append(String.format(" %.4f", got));
+            lo = Math.min(lo, got);
+            hi = Math.max(hi, got);
+            assertEquals(want, got, .003 * want, "positive lobe, filter " + k);
+            assertEquals(want, lobeSum(elongated.lobe(k, false), 31, 31), .003 * want, "negative lobe, filter " + k);
         }
         System.out.println(sb);
-        double wantNeg = lobeSum(round.lobe(0, false), 31, 31);
-        for (int k = 0; k < 24; k++) {
-            assertEquals(want, lobeSum(elongated.lobe(k, true), 31, 31), .01 * want, "positive lobe, filter " + k + " " + sb);
-            assertEquals(wantNeg, lobeSum(elongated.lobe(k, false), 31, 31), .01 * wantNeg, "negative lobe, filter " + k);
-        }
+        assertTrue(hi - lo < .005 * want, "the planes' lobe sums agree: " + lo + " to " + hi);
+        var round = new LaminartFrontEnd(new LaminartLattice(31, 31, 2), 1);
+        assertEquals(.2289, lobeSum(round.lobe(0, true), 31, 31), 1e-4, "the print's point-sampled K = 2 lobe, untouched");
     }
 
     private static double lobeSum(com.hellblazer.lamina.cortical.pathway.SparseRows rows, int r, int c) {
@@ -516,29 +531,138 @@ class LaminartFrontEndTest {
         System.out.println(report);
     }
 
-    /** RDR-101 Step 3: S_12 is computed by the production front end at K = 12 and exceeds 1; it is 1 at K = 2. */
+    /** A unit-contrast step edge, its normal at {@code th}, through the point {@code off} cells along the normal from the lattice centre, 8 x 8 coverage per cell. */
+    static float[] stepEdgeAt(LaminartLattice lat, double th, double off) {
+        float[] im = new float[lat.planeCells()];
+        double cr = (lat.rows() - 1) / 2., cc = (lat.cols() - 1) / 2., nx = Math.cos(th), ny = Math.sin(th);
+        for (int r = 0; r < lat.rows(); r++) {
+            for (int c = 0; c < lat.cols(); c++) {
+                int on = 0;
+                for (int i = 0; i < 8; i++) {
+                    for (int j = 0; j < 8; j++) {
+                        double y = r - .5 + (i + .5) / 8 - cr, x = c - .5 + (j + .5) / 8 - cc;
+                        if (nx * x + ny * y - off > 0) on++;
+                    }
+                }
+                im[r * lat.cols() + c] = on / 64f;
+            }
+        }
+        return im;
+    }
+
+    /**
+     * The complex-cell response of every plane k to an aligned edge at plane p = 0 .. 5, [p][k], each summed over the cells within 8 of
+     * the edge's centre along it and 3.5 across it, averaged over 16 offsets across a cell: the retina, eq 4 at equilibrium with no
+     * feedback, and eqs 8-12 as the production class runs them, on a 41 x 41 lattice (wider than the strip by the retina's and the
+     * filter's reach, so the lattice border is out of it). A sum along the edge is the quantity that does not depend on where the edge
+     * falls on the lattice; the response at one cell does.
+     */
+    static double[][] stripResponse(LaminartLattice lat) {
+        var front = new LaminartFrontEnd(lat, 1);
+        int n = lat.planeCells(), mid = lat.rows() / 2;
+        double[][] resp = new double[6][13]; // [p][k] for k < 12; [p][12] the edge's own plane's lobe response R before eq 11's minimum, both polarities
+        for (int p = 0; p < 6; p++) {
+            double th = Math.PI * p / 12, cs = Math.cos(th), sn = Math.sin(th);
+            for (int o = 0; o < 16; o++) {
+                double off = (o + .5) / 16 - .5;
+                float[] up = new float[n], um = new float[n], v = new float[2 * n], c = new float[lat.cells()];
+                front.retina(stepEdgeAt(lat, th, off), 0, up, um, 0);
+                for (int i = 0; i < n; i++) {
+                    v[i] = up[i] / (1 + up[i]);
+                    v[n + i] = um[i] / (1 + um[i]);
+                }
+                front.simpleCells(v, 0, n, c, 0);
+                for (int r = 0; r < lat.rows(); r++) {
+                    for (int q = 0; q < lat.cols(); q++) {
+                        double dx = q - mid, dy = r - mid, across = dx * cs + dy * sn - off, along = -dx * sn + dy * cs;
+                        if (Math.abs(across) > 3.5 || Math.abs(along) > 8) continue;
+                        for (int k = 0; k < 12; k++) resp[p][k] += c[k * n + lat.planeIndex(r, q)] / 16;
+                        for (int pol = 0; pol < 2; pol++) { // eq 8: R_k = sum [D_k]+ ([v+]+ - [v-]+), k = p and its opposite polarity p + 12
+                            var rows = front.lobe(p + 12 * pol, true);
+                            int j = lat.planeIndex(r, q);
+                            double rk = 0;
+                            for (int t = rows.start()[j]; t < rows.start()[j + 1]; t++) rk += rows.value()[t] * (Math.max(v[rows.column()[t]], 0) - Math.max(v[n + rows.column()[t]], 0));
+                            resp[p][12] += Math.max(rk, 0) / 16;
+                        }
+                    }
+                }
+            }
+        }
+        return resp;
+    }
+
+    static final double[][] STRIP = stripResponse(new LaminartLattice(41, 41, 12));
+
+    /**
+     * Per edge plane p = 0 .. 5, S = (the complex-cell response of all 12 planes) / (the response of plane p), from {@link #STRIP}.
+     */
+    static double[] stripS() {
+        double[] s = new double[6];
+        for (int p = 0; p < 6; p++) {
+            double all = 0;
+            for (int k = 0; k < 12; k++) all += STRIP[p][k];
+            s[p] = all / STRIP[p][p];
+        }
+        return s;
+    }
+
+    /**
+     * The aligned edge's response summed along it, per plane (RDR-101 Step 2 revision), by the same measure as the point-sampled,
+     * mass-rescaled filter it replaces (own-plane response per unit edge length, planes 0, 15, 30, 45 degrees): 0.7005, 0.6207, 0.6290,
+     * 0.8060, a 30% spread, against 0.6464, 0.6462, 0.6437, 0.7375 now. The three planes below 45 degrees agree to 0.4%; the 45 degree plane is
+     * 14% above, and that excess is in eq 11's minimum, not the filter: the lobe response R before the minimum, summed along the
+     * edge, is the same on every plane to 5% (2.378, 2.337, 2.302, 2.404 over the 16 cells), but min(R, L) on a lattice whose spacing across a
+     * diagonal is 0.71 samples the position tuning (about a cell wide) more finely than at the axis, and a sharp edge gives it more
+     * (on an edge ramped over an SD of 1 cell the 45 degree plane is within 0.3% of the axis plane). A gain on the filter would
+     * scale min(R, L) with it and so equalize this edge only. The tuning about the preferred plane is symmetric where the old
+     * filter's was not (plane 1: its neighbour toward the axis 0.720 against 1.173 away).
+     */
     @Test
-    void s12IsComputedAtConstructionAndExceedsOne() {
+    void anAlignedEdgeDrivesEveryPlaneAboutEquallyAndTheTuningIsSymmetric() {
+        double lo = 1e9, hi = 0, linLo = 1e9, linHi = 0;
+        StringBuilder sb = new StringBuilder("aligned-edge response summed along the edge (16 cells), own plane, lobe response R (tuning +-1 / +-2):");
+        for (int p = 0; p < 6; p++) {
+            double own = STRIP[p][p], lin = STRIP[p][12];
+            lo = Math.min(lo, own);
+            hi = Math.max(hi, own);
+            linLo = Math.min(linLo, lin);
+            linHi = Math.max(linHi, lin);
+            double up1 = STRIP[p][(p + 1) % 12] / own, dn1 = STRIP[p][(p + 11) % 12] / own, up2 = STRIP[p][(p + 2) % 12] / own, dn2 = STRIP[p][(p + 10) % 12] / own;
+            sb.append(String.format("%n  plane %d: %.4f, R %.4f (%.3f %.3f / %.3f %.3f)", p, own, lin, up1, dn1, up2, dn2));
+            for (int k = 0; k < 12; k++) if (k != p) assertTrue(STRIP[p][k] < own, "plane " + p + " answers its own edge best, not " + k);
+            assertEquals(up1, dn1, .05 * Math.max(up1, dn1), "the neighbours 15 degrees either side, plane " + p);
+            assertEquals(up2, dn2, .15 * Math.max(up2, dn2), "the planes 30 degrees either side, plane " + p);
+        }
+        System.out.println(sb);
+        assertTrue(linHi - linLo < .05 * linLo, "the lobe response along the edge, before eq 11's minimum: " + linLo + " to " + linHi);
+        assertTrue(hi - lo < .17 * lo, "own-plane drive over the planes: " + lo + " to " + hi);
+        for (int p : new int[] {1, 2}) assertEquals(STRIP[0][0], STRIP[p][p], .01 * STRIP[0][0], "plane " + p + " against the axis plane");
+    }
+
+    /**
+     * RDR-101 Step 3: S_12 is computed by the production front end at K = 12 and exceeds 1; it is 1 at K = 2. It is the mean over the
+     * edge planes of S, the response summed over the planes to an edge over the edge's own plane's, each summed along the edge; the
+     * test takes S per edge plane on a larger lattice with more offsets and finds every plane within 5% of the mean and the production value
+     * is their mean to 2%. (S at the one cell an edge passes through, at its centre, is 4.80 for plane 0 and 3.82 for plane 1: where
+     * the edge falls on the lattice, which a sum along the edge averages out, decides it.)
+     */
+    @Test
+    void s12IsComputedAtConstructionAndIsTheMeanOfSOverTheEdgePlanes() {
         var front = new LaminartFrontEnd(new LaminartLattice(9, 9, 12), 1);
         System.out.println("S_12 = " + front.s12());
         assertTrue(front.s12() > 1, "S_12 " + front.s12());
         assertEquals(front.s12(), new LaminartFrontEnd(new LaminartLattice(5, 7, 12), 2).s12(), 0, "one value for every K = 12 front end");
         assertEquals(1.0, new LaminartFrontEnd(new LaminartLattice(9, 9, 2), 1).s12(), 0);
-        // S_12 against the test's own edge: the summed complex response at the edge's centre cell over plane 0's
-        var lat = new LaminartLattice(31, 31, 12);
-        float[] im = stepEdge(lat, 0);
-        var f = new LaminartFrontEnd(lat, 1);
-        int n = lat.planeCells();
-        float[] up = new float[n], um = new float[n], v = new float[2 * n], c = new float[lat.cells()];
-        f.retina(im, 0, up, um, 0);
-        for (int i = 0; i < n; i++) {
-            v[i] = up[i] / (1 + up[i]);
-            v[n + i] = um[i] / (1 + um[i]);
+        double[] s = stripS();
+        double mean = 0, lo = 1e9, hi = 0;
+        for (double v : s) {
+            mean += v / s.length;
+            lo = Math.min(lo, v);
+            hi = Math.max(hi, v);
         }
-        f.simpleCells(v, 0, n, c, 0);
-        double sum = 0;
-        for (int k = 0; k < 12; k++) sum += c[lat.index(15, 15, k)];
-        assertEquals(sum / c[lat.index(15, 15, 0)], f.s12(), 1e-4 * f.s12(), "S_12 from the edge on plane 0's axis, read at the centre cell");
+        System.out.printf("S per edge plane 0..5: %.3f %.3f %.3f %.3f %.3f %.3f, mean %.3f; S_12 %.3f%n", s[0], s[1], s[2], s[3], s[4], s[5], mean, front.s12());
+        assertTrue(mean - lo < .05 * mean && hi - mean < .05 * mean, "S is within 5% of its mean on every edge plane: " + lo + " to " + hi);
+        assertEquals(mean, front.s12(), .02 * mean, "S_12 against the test's own mean over the planes");
     }
 
     /** Eqs 6 and 7 at K = 12 are the printed C1 sum_k x and C2 sum_pqk G x times 1 / S_12, through the production WeightedSum; at K = 2 they are the printed sums. */

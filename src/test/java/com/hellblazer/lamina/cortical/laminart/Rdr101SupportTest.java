@@ -60,8 +60,8 @@ class Rdr101SupportTest {
     }
 
     /**
-     * The lattice makes the measured tuning uneven: 45 degrees off is not below 30, and an element at plane 1 drives plane 0 harder than
-     * its own (1.42). The test asks for 1 at the own plane and positive, finite values elsewhere; the matrix is printed.
+     * The lattice makes the measured tuning uneven: the plane 15 degrees off a horizontal element answers it harder than its own plane
+     * does (1.084), where before the front end's lobes were area-integrated an element at plane 1 drove plane 0 harder than its own (1.42). The test asks for 1 at the own plane and positive, finite values elsewhere; the matrix is printed.
      */
     @Test
     void theMeasuredSpreadIsOneAtTheOwnPlaneAndFiniteElsewhere() {
@@ -84,13 +84,15 @@ class Rdr101SupportTest {
     /**
      * The diagnostic itself: the first 36 c2b3 stimuli of seed 2001, V1 and V2, the measured spread, the production K = 12 kernel.
      * Prints C0, C30, C60, r = (C30 - C60)/C0 and (C0 - C30)/C0 with the picture's distractors as sources and without, then the
-     * ordering of C0, C30 and C60 (no assertion on the ordering). Pinned (RDR-101 Step 4, H rescaled so a collinear line of a plane's
-     * own sources supports its target as the axis planes' does): [V1 with, V1 without, V2 with, V2 without] C0, C30, C60. For the
-     * record, r with / without distractors was V1 -0.6373 / 0.5208 and V2 0.2454 / 0.5222 before any rescale, and V2 with distractors
-     * gave C0 0.3028, C30 0.3655, C60 0.2277 after the same-plane-mass rescale of d991bf8 and C0 0.3028, C30 0.3908, C60 0.2434 after
-     * the collinear-line rescale on centre-sampled H (d7864b2). With H area-sampled (RDR-101 Step 4 revision) V2 with and without
-     * distractors and V1 without them order C0 > C30 > C60, asserted; V1 with distractors does not, under any kernel tried, the
-     * unscaled one included.
+     * ordering of C0, C30 and C60. Pinned (RDR-101 Step 4, H's total over the source planes the printed mass, a collinear line of a
+     * plane's own sources supporting it as the axis planes' does): [V1 with, V1 without, V2 with, V2 without] C0, C30, C60. V2 with and
+     * without distractors and V1 without them order C0 > C30 > C60, asserted. V1 with distractors does not, under any kernel tried, the
+     * unscaled one included: C0 is the largest of the three but C60 exceeds C30. For the record, with H's mass at 3.4 to 5.6 times the
+     * printed (area-sampled, collinear-line rescale only) the pins were V1 with .0839 .1441 .2008, V1 without .9860 .6701 .0568, V2 with
+     * .2740 .2279 .1407, V2 without .9035 .6319 .0555, so r = (C30 - C60)/C0 was -.676, .622, .318 and .638; it is now -.2407, .4506,
+     * .1841 and .4973. Before the area sampling r with / without distractors was V1 -0.6373 / 0.5208 and V2 0.2454 / 0.5222 before any
+     * rescale, and V2 with distractors gave C0 0.3028, C30 0.3655, C60 0.2277 after the same-plane-mass rescale of d991bf8 and C0 0.3028,
+     * C30 0.3908, C60 0.2434 after the collinear-line rescale on centre-sampled H (d7864b2).
      */
     @Test
     void theDiagnosticPrintsTheContrastsInV1AndV2AtTheSeedOfRecord() {
@@ -114,5 +116,5 @@ class Rdr101SupportTest {
         for (int i = 1; i < 4; i++) assertTrue(got[i][0] > got[i][1] && got[i][1] > got[i][2], name[i] + ": C0 > C30 > C60");
     }
 
-    static final double[] PIN_V1_WITH = {.0839, .1441, .2008}, PIN_V1_WITHOUT = {.9860, .6701, .0568}, PIN_V2_WITH = {.2740, .2279, .1407}, PIN_V2_WITHOUT = {.9035, .6319, .0555};
+    static final double[] PIN_V1_WITH = {.2526, .1171, .1779}, PIN_V1_WITHOUT = {.9821, .4640, .0215}, PIN_V2_WITH = {.3648, .1801, .1130}, PIN_V2_WITHOUT = {.8774, .4465, .0103};
 }

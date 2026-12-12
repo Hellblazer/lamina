@@ -28,7 +28,8 @@ import com.hellblazer.lamina.cortical.pathway.WeightedSum;
  * <p>Oriented simple and complex cells (eqs 8-12): algebraic, from v. Eq 8 rectifies the kernel, [D]+, and sums
  * over positions; eq 9 the same with [-D]+ over the off signal; eq 11 S = gamma [R + L - |R - L|]+; eq 12
  * C_k = S_k + S_(k+K). D is eq 10's difference of offset Gaussians, sigma2 = 0.5, offset sigma2 / 2, angle
- * pi k / K, with (i, j) read as (column, row), cut at radius 3 (K = 2; the elongated K = 12 filter, radius 5). S and C have no kit form (a WeightedSum assigns, it
+ * pi k / K, with (i, j) read as (column, row), cut at radius 3 (K = 2; the elongated K = 12 filter, radius 5, its taps the integrals of
+ * the rectified kernel against the lattice's bilinear hat: {@link #lobeTap}). S and C have no kit form (a WeightedSum assigns, it
  * does not take a min), so they are circuit code here, over preallocated buffers.
  */
 public final class LaminartFrontEnd {
@@ -48,6 +49,7 @@ public final class LaminartFrontEnd {
     static final double ALONG_RATIO = 3; // engineering: borrowed from ARTSCENE eq 7 (Grossberg & Huang 2009), long-to-short axis ratio 3; R&G's text calls the subfield elongated
     static final double SIGMA_ALONG = ALONG_RATIO * SIGMA2; // 1.5 along the edge, SIGMA2 (eq 10 p. 22) across it
     static final int D_RADIUS_12 = 5; // engineering: 3 SDs of the long axis (3 x 1.5, rounded up)
+    static final int LOBE_SUBSAMPLES = 8; // engineering: RDR-101 Step 2 revision, sub-samples per cell side in a lobe tap's integral
 
     private final LaminartLattice lattice;
     private final int batch;
@@ -69,14 +71,11 @@ public final class LaminartFrontEnd {
         dNeg = new SparseRows[kk];
         boolean elongated = lattice.orientations() == LaminartOrientations.TWELVE_ORIENTATIONS; // RDR-101: K = 12 only; K = 2 is eq 10 as printed
         int radius = elongated ? D_RADIUS_12 : D_RADIUS;
-        double posRef = lobeSum(0, D_RADIUS, true, false), negRef = lobeSum(0, D_RADIUS, false, false); // eq 10's lattice lobes at K = 2, plane 0
         for (int k = 0; k < kk; k++) {
             double th = Math.PI * k / lattice.orientations();
-            // RDR-101 Step 2, engineering: each elongated lobe is scaled so its lattice sum equals eq 10's K = 2 lattice sum, because
-            // an SD of 0.5 across is undersampled on a unit lattice and the sampled lobe mass varies with the plane (0.23 to 0.37)
-            double sp = elongated ? posRef / lobeSum(th, D_RADIUS_12, true, true) : 1, sn = elongated ? negRef / lobeSum(th, D_RADIUS_12, false, true) : 1;
-            dPos[k] = lattice.planeRows(radius, (dr, dc) -> sp * Math.max(elongated ? doogElongated(th, dr, dc) : doog(th, dr, dc), 0));
-            dNeg[k] = lattice.planeRows(radius, (dr, dc) -> sn * Math.max(-(elongated ? doogElongated(th, dr, dc) : doog(th, dr, dc)), 0));
+            double[][] pos = elongated ? lobeTaps(th, radius, true) : null, neg = elongated ? lobeTaps(th, radius, false) : null; // each tap once, not once per target cell
+            dPos[k] = lattice.planeRows(radius, (dr, dc) -> elongated ? pos[dr + radius][dc + radius] : Math.max(doog(th, dr, dc), 0));
+            dNeg[k] = lattice.planeRows(radius, (dr, dc) -> elongated ? neg[dr + radius][dc + radius] : Math.max(-doog(th, dr, dc), 0));
         }
         int n = lattice.planeCells() * batch;
         on = new float[n];
@@ -94,32 +93,63 @@ public final class LaminartFrontEnd {
     public double s12() { return lattice.orientations() == LaminartOrientations.TWELVE_ORIENTATIONS ? S12.VALUE : 1; }
 
     /**
-     * S_12: the summed complex-cell response of all 12 planes to a straight edge on a plane's axis, over that plane's own
-     * response, from this class's own K = 12 front end (engineering, RDR-101: eqs 6 and 7 are multiplied by 1 / S_12, so one edge
-     * adds one plane's worth to A and B as at K = 2). Site: a 31 x 31 lattice, a unit-contrast vertical step edge through the
-     * centre cell (15, 15) (plane 0's axis; 8 x 8 coverage per cell), v the feedback-free equilibrium of eq 4 (v = u / (1 + u)),
-     * C of eq 12 read at the centre cell. Computed once, from the production retina and simple cells.
+     * S_12: the summed complex-cell response of all 12 planes to a straight edge, over the edge's own plane's response, from this
+     * class's own K = 12 front end (engineering, RDR-101: eqs 6 and 7 are multiplied by 1 / S_12, so one edge adds one plane's worth
+     * to A and B as at K = 2). What an edge adds to B is its response summed along it, and a cell's share of that depends on where the
+     * edge falls on the lattice (the single plane-0 edge through the centre cell gave 4.80, the phase average 3.4), so the ratio is
+     * taken over the response summed over the cells of a strip along the edge: Site: a 33 x 33 lattice, a unit-contrast step edge
+     * through the centre, its normal at plane p's offset axis, p = 0 .. 5 (planes 6 .. 11 are their transposes and mirrors), at 8
+     * offsets across one cell (8 x 8 coverage per cell), v the feedback-free equilibrium of eq 4 (v = u / (1 + u)), C of eq 12
+     * summed over the cells within 6 of the centre along the edge and 3.5 across it. S_12 is the total over all planes and edges
+     * over the total of each edge's own plane. Computed once, from the production retina and simple cells.
      */
     private static final class S12 {
         static final double VALUE = measure();
+        static final int SIDE = 33; // engineering: S_12's probe lattice, wider than the strip by the retina's and the filter's reach plus the border's
+        static final int OFFSETS = 8; // engineering: edge offsets across one cell
+        static final int SAMPLES = 8; // engineering: coverage sub-samples per cell side
+        static final double ALONG = 6; // engineering: the strip's half length, cells
+        static final double ACROSS = 3.5; // engineering: the strip's half width, cells (the complex cell's response is 0 beyond about 1)
 
         private static double measure() {
-            var lat = new LaminartLattice(31, 31, LaminartOrientations.TWELVE_ORIENTATIONS); // engineering: S_12's probe lattice
+            var lat = new LaminartLattice(SIDE, SIDE, LaminartOrientations.TWELVE_ORIENTATIONS);
             var front = new LaminartFrontEnd(lat, 1);
-            int n = lat.planeCells(), centre = lat.planeIndex(15, 15); // engineering: the probe's centre cell
+            int n = lat.planeCells(), k = lat.orientations(), mid = SIDE / 2; // engineering: the probe's centre cell
             float[] image = new float[n], up = new float[n], um = new float[n], v = new float[2 * n], c = new float[lat.cells()]; // engineering: v+ then v-
-            for (int r = 0; r < 31; r++) { // engineering: the probe's rows
-                for (int q = 0; q < 31; q++) image[r * 31 + q] = q > 15 ? 1f : q == 15 ? .5f : 0f; // engineering: the coverage of an edge through the centre cell
+            double all = 0, own = 0;
+            for (int p = 0; p < k / 2; p++) { // engineering: planes 0 .. K/2 - 1, the others being their transposes and mirrors
+                double th = Math.PI * p / k, cs = Math.cos(th), sn = Math.sin(th);
+                for (int o = 0; o < OFFSETS; o++) {
+                    double off = (o + .5) / OFFSETS - .5; // engineering: offsets at the midpoints of one cell's width
+                    for (int r = 0; r < SIDE; r++) {
+                        for (int q = 0; q < SIDE; q++) {
+                            int in = 0;
+                            for (int a = 0; a < SAMPLES; a++) {
+                                for (int b = 0; b < SAMPLES; b++) {
+                                    double y = r - mid - .5 + (a + .5) / SAMPLES, x = q - mid - .5 + (b + .5) / SAMPLES; // engineering: sub-sample centres within the cell
+                                    if (x * cs + y * sn - off > 0) in++;
+                                }
+                            }
+                            image[r * SIDE + q] = in / (float) (SAMPLES * SAMPLES);
+                        }
+                    }
+                    front.retina(image, 0, up, um, 0);
+                    for (int i = 0; i < n; i++) {
+                        v[i] = up[i] / (1 + up[i]); // eq 4 at equilibrium with A = B = 0
+                        v[n + i] = um[i] / (1 + um[i]);
+                    }
+                    front.simpleCells(v, 0, n, c, 0);
+                    for (int r = 0; r < SIDE; r++) {
+                        for (int q = 0; q < SIDE; q++) {
+                            double dx = q - mid, dy = r - mid, across = dx * cs + dy * sn - off, along = -dx * sn + dy * cs;
+                            if (Math.abs(across) > ACROSS || Math.abs(along) > ALONG) continue;
+                            for (int t = 0; t < k; t++) all += c[t * n + lat.planeIndex(r, q)];
+                            own += c[p * n + lat.planeIndex(r, q)];
+                        }
+                    }
+                }
             }
-            front.retina(image, 0, up, um, 0);
-            for (int i = 0; i < n; i++) {
-                v[i] = up[i] / (1 + up[i]); // eq 4 at equilibrium with A = B = 0
-                v[n + i] = um[i] / (1 + um[i]);
-            }
-            front.simpleCells(v, 0, n, c, 0);
-            double sum = 0;
-            for (int k = 0; k < lat.orientations(); k++) sum += c[k * n + centre];
-            return sum / c[centre];
+            return all / own;
         }
     }
 
@@ -136,16 +166,40 @@ public final class LaminartFrontEnd {
         return norm * (Math.exp(-(ax * ax + ay * ay) / (2 * s2)) - Math.exp(-(bx * bx + by * by) / (2 * s2))); // eq 10 p. 22
     }
 
-    /** The sum over an unclipped lattice neighbourhood of eq 10's [D]+ ({@code positive}) or [-D]+, round or elongated, at angle th. */
-    private static double lobeSum(double th, int radius, boolean positive, boolean elongated) {
-        double sum = 0;
+    /**
+     * The taps of the elongated filter's [D]+ (eq 8; [-D]+ of eq 9 when not {@code positive}) at the lattice offsets
+     * -radius .. radius, indexed [dr + radius][dc + radius], th the filter's angle. A tap is the integral of the rectified continuous
+     * kernel {@link #doogElongated} against the bilinear hat of the tap, over the 2 x 2 cells around it. The kernel is rectified before it is integrated, as eq 8 rectifies it, so the lobes carry the
+     * continuum's mass wherever the lattice falls: a point sample, or the mean of D over a cell taken before the rectifier, loses the
+     * lobe where D changes sign inside a cell, which an SD of 0.5 across does at the plane's axis (lobe sum 0.23 on the axis planes
+     * against 0.37 at 15 degrees) and not at the oblique planes. The hat is the lattice's own interpolation: the filter reads a
+     * lattice of samples, and weighting by the hat gives a field linear across the kernel its continuum value whatever the plane,
+     * which a box over the cell, reading the field as constant in each cell, does not (a box leaves the axis planes' lobes half in the cell
+     * where an edge's signal is zero).
+     */
+    static double[][] lobeTaps(double th, int radius, boolean positive) {
+        double[][] taps = new double[2 * radius + 1][2 * radius + 1]; // engineering: the window's side
         for (int dr = -radius; dr <= radius; dr++) {
-            for (int dc = -radius; dc <= radius; dc++) {
-                double d = elongated ? doogElongated(th, dr, dc) : doog(th, dr, dc);
-                sum += Math.max(positive ? d : -d, 0);
+            for (int dc = -radius; dc <= radius; dc++) taps[dr + radius][dc + radius] = lobeTap(th, dr, dc, positive);
+        }
+        return taps;
+    }
+
+    /** One tap of {@link #lobeTaps}, at the offset (dr, dc). */
+    static double lobeTap(double th, int dr, int dc, boolean positive) {
+        int ss = LOBE_SUBSAMPLES;
+        double sum = 0;
+        for (int a = 0; a < 2 * ss; a++) { // engineering: the hat's support is two cells
+            double y = dr - 1 + (a + .5) / ss; // engineering: the sub-sample's centre
+            double wy = 1 - Math.abs(y - dr);
+            for (int b = 0; b < 2 * ss; b++) { // engineering: the hat's support is two cells
+                double x = dc - 1 + (b + .5) / ss; // engineering: the sub-sample's centre
+                double wx = 1 - Math.abs(x - dc);
+                double d = doogElongated(th, y, x);
+                sum += wy * wx * Math.max(positive ? d : -d, 0);
             }
         }
-        return sum;
+        return sum / (ss * ss);
     }
 
     /**
