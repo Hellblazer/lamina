@@ -63,7 +63,7 @@ Property 1, top-down alone is only modulatory: holds. The test is the 2001 one: 
 
 Property 2, matched bottom-up is enhanced: partly holds. Layer 6 is enhanced (+1.2% in V1, +3.7% in V2) and layer 2/3 z rises by 0.3%. Layer 4 y falls by 3.4%. The enhancement reaches the output only weakly. The sources read do not state that layer 4 must rise on a matched input. The 2021 account makes the on-centre a balance of excitation and inhibition, so the fall in y is a result to explain, not by itself a failure. Under eq 18 the prime raises Q (the inhibition through m and W+) more than it raises P (the excitation eta+ x), so the net effect on y is negative.
 
-Property 3, unmatched bottom-up is suppressed: weak support at 6.5 px, none at 8.5 px. With the prime on A, bar B's layer 2/3 z falls 0.4% and its V2 layer 6 x falls 0.4% when B lies 6.5 px from the prime centre. B's layer 4 y is unchanged. At 8.5 px every B value is within 0.1% of its bottom-up value. No interval is computed, so the 0.4% is not established as an effect. Bar B under a prime on bar A is equal to bottom-up alone to the six printed decimals in y, z and x1. That is a null result at a geometry that cannot test suppression. In the seed records the bars sit about 23 columns apart (seed 0: columns 3 and 35). The W+ kernel for r = 1 to k = 1 is 13 by 13 (its header in `src/main/resources/com/hellblazer/lamina/cortical/laminart/kernels/w-plus-r1-k1.txt`), with nonzero entries out to six pixels from the centre. Bar B lies outside that reach in every seed. An unchanged B is the expected outcome, so the off-surround is untested at a separation the kernel can reach.
+Property 3, unmatched bottom-up is suppressed: supported in direction at 2.5 px, weak at 6.5 px, none at 8.5 px. With the prime on A, bar B's layer 4 y falls 2.1%, its layer 2/3 z 1.3%, and its V2 layer 6 x 5.3% when B's nearest pixel is 2.5 px from the prime centre. The fall in B's y holds in 12 of 12 seeds (sign test, two-sided p about 0.0005). No interval is computed for the size, so the magnitudes are not established. At 6.5 px B's z and V2 x fall 0.4% and its y is flat. At 8.5 px every B value is within 0.1% of its bottom-up value. Bar B under a prime on bar A is equal to bottom-up alone to the six printed decimals in y, z and x1. That is a null result at a geometry that cannot test suppression. In the seed records the bars sit about 23 columns apart (seed 0: columns 3 and 35). The W+ kernel for r = 1 to k = 1 is 13 by 13 (its header in `src/main/resources/com/hellblazer/lamina/cortical/laminart/kernels/w-plus-r1-k1.txt`), with nonzero entries out to six pixels from the centre. Bar B lies outside that reach in every seed. An unchanged B is the expected outcome, so the off-surround is untested at a separation the kernel can reach.
 
 ## What it would take
 
@@ -83,6 +83,17 @@ A capability bar for the matching rule would need, on one setting: Property 1 wi
 | 3 (8.5 px) | A | 0.441171 to 0.424877 | 0.346539 to 0.347188 | 0.449722 to 0.453943 | 0.296737 to 0.304729 |
 
 Layer 4 y of A falls 4.0% at gap 1 and 3.7% at gap 3, the same direction as the single-bar probe's 3.4%. The unmatched bar's values move by 0.4% or less. Per-seed values are in the file; no interval is computed. Run through `lab-remote` on chas, lab-m, as a `slow` test.
+
+## Below-bar probe (2.5 px)
+
+`LaminartMatchingNearProbeTest.belowNonmatchProbe` (output `probe-below-core5-cg4-k2.txt`): bar B directly below the primed bar A, with one empty row between them, so B's nearest pixel row is 2.5 px from the prime centre. Means over 12 seeds, bottom-up (BU) against the prime on A:
+
+| Bar | y | z | x1 | x2 |
+|---|---|---|---|---|
+| B | 0.391400 to 0.383017 (-2.1%) | 0.301018 to 0.297030 (-1.3%) | 0.411088 to 0.406749 (-1.1%) | 0.154824 to 0.146546 (-5.3%) |
+| A | 0.415846 to 0.395932 (-4.8%) | 0.324933 to 0.323864 (-0.3%) | 0.448877 to 0.460863 (+2.7%) | 0.165251 to 0.205857 (+24.6%) |
+
+B's layer 4 y fell under the prime in 12 of 12 seeds. This is the direction property 3 predicts, and the largest unmatched-bar effect in the probes so far. The size has no interval, and A's V2 layer 6 change (+24.6%) is far larger than in the single-bar or side-by-side runs, so the geometry changes the V2 response a great deal. That is not checked here.
 
 ## Algebra check on the layer 4 fall
 

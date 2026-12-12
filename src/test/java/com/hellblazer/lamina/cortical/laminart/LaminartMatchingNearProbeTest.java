@@ -84,4 +84,55 @@ class LaminartMatchingNearProbeTest {
         Files.createDirectories(dir);
         Files.writeString(dir.resolve("probe-near-core5-cg4-k2.txt"), out.toString());
     }
+
+    /**
+     * Property 3 at 2.5 px: unmatched bar B directly below the primed bar A, with one empty row between them, so B's
+     * nearest pixel row is 2.5 px from the prime centre. Same measures as {@link #nearNonmatchProbe}. Writes
+     * docs/laminart/matching/probe-below-core5-cg4-k2.txt. Not a gate.
+     */
+    @Test
+    void belowNonmatchProbe() throws IOException {
+        var st = LaminartCapability.parse(LaminartKitSetting.CORE5_CG4);
+        Random rng = new Random(20261213L);
+        int rows = LaminartCapability.ATT_ROWS, cols = LaminartCapability.ATT_COLS;
+        StringBuilder out = new StringBuilder();
+        out.append("# LAMINART below-bar nonmatch probe (lamina-5ji, lamina-0v8), core5-cg4 K=2, seeds=").append(SEEDS).append('\n');
+        out.append("# bar A primed at its centre column; bar B directly below A with one empty row between, so B's nearest\n");
+        out.append("# pixel row is 2.5 px from the prime centre.\n");
+        out.append("# per bar: y z x1 x2 offMaxZ (the bar's own pixels; offMaxZ the largest z off both bars).\n");
+        double[][] aBu = new double[SEEDS][], bBu = new double[SEEDS][], aAtt = new double[SEEDS][], bAtt = new double[SEEDS][];
+        for (int i = 0; i < SEEDS; i++) {
+            double strength = .10 + .20 * rng.nextDouble(); // C3's U[0.10, 0.30]
+            int ca = 3 + rng.nextInt(5);
+            int ra = 2 + rng.nextInt(rows - 6); // B's second row is ra + 4, inside the lattice
+            int rb = ra + 3;
+            double[] im = new double[rows * cols];
+            for (int c = ca; c < ca + BAR; c++) {
+                for (int r = ra; r <= ra + 1; r++) im[r * cols + c] = strength;
+                for (int r = rb; r <= rb + 1; r++) im[r * cols + c] = strength;
+            }
+            var sc = new LaminartCapability.Scene.Raster(rows, cols, im);
+            int[] pa = pixels(ra, ca), pb = pixels(rb, ca);
+            var bu = LaminartMatchingProbeTest.drive(new LaminartCapabilityKit.Kit(st, sc, 0, 0, 0));
+            var att = LaminartMatchingProbeTest.drive(new LaminartCapabilityKit.Kit(st, sc, LaminartCapability.ATT_PEAK,
+                                                                                    ra + .5, ca + (BAR - 1) / 2.));
+            aBu[i] = LaminartMatchingProbeTest.measureBar(bu, pa, pb);
+            bBu[i] = LaminartMatchingProbeTest.measureBar(bu, pb, pa);
+            aAtt[i] = LaminartMatchingProbeTest.measureBar(att, pa, pb);
+            bAtt[i] = LaminartMatchingProbeTest.measureBar(att, pb, pa);
+            out.append(String.format(Locale.ROOT, "SEED %d strength=%.4f colA=%d rowA=%d rowB=%d%n", i, strength, ca, ra, rb));
+            LaminartMatchingProbeTest.line(out, "  A BU      ", aBu[i]);
+            LaminartMatchingProbeTest.line(out, "  A PRIME-A ", aAtt[i]);
+            LaminartMatchingProbeTest.line(out, "  B BU      ", bBu[i]);
+            LaminartMatchingProbeTest.line(out, "  B PRIME-A ", bAtt[i]);
+        }
+        out.append("# means over seeds\n");
+        LaminartMatchingProbeTest.line(out, "  A BU      ", LaminartMatchingProbeTest.col(aBu));
+        LaminartMatchingProbeTest.line(out, "  A PRIME-A ", LaminartMatchingProbeTest.col(aAtt));
+        LaminartMatchingProbeTest.line(out, "  B BU      ", LaminartMatchingProbeTest.col(bBu));
+        LaminartMatchingProbeTest.line(out, "  B PRIME-A ", LaminartMatchingProbeTest.col(bAtt));
+        Path dir = Path.of("docs/laminart/matching");
+        Files.createDirectories(dir);
+        Files.writeString(dir.resolve("probe-below-core5-cg4-k2.txt"), out.toString());
+    }
 }
