@@ -63,13 +63,13 @@ Property 1, top-down alone is only modulatory: holds in z and is incomplete in y
 
 Property 2, matched bottom-up is enhanced: partly holds. Layer 6 is enhanced (+1.2% in V1, +3.7% in V2) and layer 2/3 z rises by 0.3%. Layer 4 y falls by 3.4%. The enhancement reaches the output only weakly, and the layer 4 response that the rule names as enhanced is lowered. Under eq 18 the prime raises Q (the inhibition through m and W+) more than it raises P (the excitation eta+ x), so the net effect on y is negative.
 
-Property 3, unmatched bottom-up is suppressed: absent. Bar B under a prime on bar A is identical to bottom-up alone to six decimals in y, z and x1. The prime on A reaches no part of B at this separation (15 columns), so no off-surround acts on B. I did not check the spatial reach of the W+ and W- kernels against this separation, so I cannot say here whether the cause is the kernel reach or the eq 19 term's coupling.
+Property 3, unmatched bottom-up is suppressed: not tested. Bar B under a prime on bar A is equal to bottom-up alone to the six printed decimals in y, z and x1. That is a null result at a geometry that cannot test suppression. In the seed records the bars sit about 23 columns apart (seed 0: columns 3 and 35). The W kernels are 13 by 13 according to the critique, not confirmed in this note, so they reach about six pixels, and bar B lies outside any local off-surround in every seed. An unchanged B is the expected outcome, so the off-surround is untested at a separation the kernel can reach.
 
 ## What it would take
 
 The rule has the right ingredients on paper: the top-down term enters layer 6 (eq 14 V21), layer 6 gates layer 4 through eta+ x (eq 18), and layer 4 interneurons m are driven by layer 6 (eq 19). What the probes show is that the layer 4 readout is dominated by the inhibitory path, and that the suppression of unmatched input is not reached. Two candidate causes follow from the equations and need a check before a circuit change is proposed: the spatial extent of the m inhibition on y, and whether the printed eq 18 gating needs a multiplicative match term that the additive P in eq 18 does not give.
 
-A capability bar for the matching rule would need, on one setting: Property 1 with layer 4 below a stated threshold under the prime alone; Property 2 with layer 4 y higher on the matched bar than on bottom-up alone, at a stated significance; Property 3 with a measured reduction of an unmatched bar at a separation past the kernel reach. The circuit change, if the checks support one, belongs in a draft RDR. None is drafted in this note.
+A capability bar for the matching rule would need, on one setting: Property 1 with layer 4 below a stated threshold under the prime alone; Property 2 with layer 4 y higher on the matched bar than on bottom-up alone, at a stated significance; Property 3 with a measured reduction of an unmatched input placed a few pixels from the primed centre, inside the reach of the off-surround kernel, with the geometry stated per seed. The circuit change, if the checks support one, belongs in a draft RDR. None is drafted in this note.
 
 ## Not done
 
