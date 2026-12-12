@@ -614,7 +614,7 @@ errors, 0 skipped (`LaminartCircuitOptionsTest` 4, `LaminartCapabilityTest` 12).
 ## Open
 
 - lamina-jho: K = 6 at `core5-cg4` saturated (C1 and C2a fail), on a build with three code defects (Corrections of 2026-12-12); the 30-versus-60 question is open at K > 2, and the K = 6 failure is not evidence about it. Not done and not declared: K = 6 with the corrected kernels, a different source blend.
-- c2b4 (lamina-ucl, lamina-88e): C2b is met at K = 2 on `c2b4` (one seed, n = 24). Not done: a second seed, the other bars read with c2b4 as the C2b measure of record (C1 to C4 are unaffected by the stimulus), K = 12 on c2b4 (about 24 hours at 8 cores if its settles stop as K = 2's did), the ratio r recomputed on c2b4 elements for K = 12's go/no-go.
+- c2b4 (lamina-ucl, lamina-88e): C2b is met at K = 2 on `c2b4` (n = 24 independent random stimuli; the sequential interval is over stimuli, so no second seed is needed). Not done: the other bars read with c2b4 as the C2b measure of record (C1 to C4 are unaffected by the stimulus), K = 12 on c2b4 (about 24 hours at 8 cores if its settles stop as K = 2's did), the ratio r recomputed on c2b4 elements for K = 12's go/no-go.
 - C2b: at the original scale the redraw reads contour gain 0.0183 [0.0129, 0.0238] at 0 degrees and a reversed 30-versus-60 pairing (-0.0127 [-0.0194, -0.0061]); the doubled picture's zero fits the
   kernel's reach (not tested separately). Not met; no further variants were approved.
 - Done in lamina-79q: the minimal set (five levers) and C4. Not done: C2b, which fails on the 30-60 pairing; the gain's window for
