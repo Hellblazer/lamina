@@ -2,7 +2,7 @@
 
 This document explains the ART Matching Rule for two cortical areas. The higher area sends a top-down expectation. The lower area receives bottom-up input. We ask how the two meet in the lower area, what the theory says, and what our code does.
 
-The document has seven parts. Section 1 gives the rule as Grossberg states it. Section 2 gives the two-layer form from ART 1 and maps it to the `cortical.match` package. Section 3 gives the laminar form across two areas and maps it to the layer kit. Section 4 covers the open contradiction C1. Section 5 lists what a two-area stack in lamina does not have yet. Section 6 works one example. Section 7 lists what we did not source. A glossary follows.
+The document has eight parts. Section 1 gives the rule as Grossberg states it. Section 2 gives the two-layer form from ART 1 and maps it to the `cortical.match` package. Section 3 gives the laminar form across two areas and maps it to the layer kit. Section 4 covers the open contradiction C1. Section 5 lists what a two-area stack in lamina does not have yet. Section 6 works one example. Section 7 maps the two-area picture onto the classic ART diagram. Section 8 lists what we did not source. A glossary follows.
 
 Each claim has one tag.
 
@@ -142,9 +142,54 @@ Read the rows this way. The matched cell A rises above the control N. The expect
 
 The reset uses the ART 1 rule as the match package states it (`MatchReset.java#L36-L37`). Take `rho = 0.8` and `|I| = 10`. A matched input has `|X| = 9`. Then `rho|I| - |X| = 8 - 9 = -1`, so there is no reset and learning goes on. A mismatched input has `|X| = 5`. Then `8 - 5 = 3`, which is above zero, so the orienting node fires and the search begins (inferred arithmetic from the printed rule).
 
-## 7. What is not sourced or not checked
+## 7. Mapping to the classic ART diagram
+
+Figure 1 of Carpenter and Grossberg 1987 is the classic ART 1 diagram. Its caption describes two stages, F1 and F2, with adaptive pathways between them. It says that gain control lets F1 tell bottom-up input from a top-down template, and that the orienting subsystem resets F2 when F1 mismatches. The T3 copy is a 2003 reprint of the paper. (Printed; [Carpenter and Grossberg 1987](<https://doi.org/10.1016/S0734-189X(87)80014-2>).)
+
+![Classic ART 1 beside lamina's two-area circuit, with the four matching panels](figures/art-matching-classic.svg)
+
+The left side is ART 1, redrawn by us from that caption and from the text of the other papers below. It is not a copy of the figure. The right side is our two-area circuit from section 3. The numbers join the parts. 1 is F1 and layer 4. 2 is F2 and the higher area's layer 6. 3 is the bottom-up filter and the drive into layer 4. 4 is the template and the V21 path. 5 is gain control and the off-surround. 6 is the orienting subsystem and the node that is not built between areas. The bottom panels give the four properties of the matching rule. Each panel carries its section 6 values.
+
+T3 has no figure with four labelled panels (a) to (d) that we could find. We drew the panels from the texts of these figures:
+
+- Grossberg 1999, Spatial Vision (Figure 2C): the on-centre off-surround that realizes the four properties. (Printed; [Grossberg 1999](https://doi.org/10.1163/156856899x00102).)
+- Carpenter and Grossberg 1987, ART 1: the 2/3 rule in section 7 of the paper, with the text pointing to Fig. 5a to 5c. The figure's caption is not indexed. (Printed.)
+- Grossberg 1986, word recognition (Figure 4, panels a to c): one realization of the 2/3 rule. (Printed; T3 gives no DOI.)
+- Grossberg 2005, Linking Attention to Learning (Figure 107.1, panels A to C): the top-down on-centre off-surround. (Printed; T3 gives no DOI.)
+- Grossberg 2001, Linking the laminar circuits of visual cortex (Figure 1C): pathway 1 is mismatch and pathway 2 is match. (Printed; T3 gives no DOI.)
+- Grossberg 2021 (Figure 6): the layer 6 to layer 4 route. (Printed; [Grossberg 2021](https://doi.org/10.3389/fnsys.2021.650263).)
+
+We did not find a figure from the 2003 or 2013 papers with the four panels. T3 has the 2003 reprint of ART 1 and a 2012 record of the ART review. The 2012 record carries the folded-feedback figure as its Fig. 5. (Printed; the 2013 review is linked in section 2.)
+
+The table maps each classic element to our circuit. Status is what the code does at HEAD. An inferred correspondence is marked as inferred.
+
+| Classic element | Role in ART 1 | Laminar counterpart (area, layer, path) | Kit or code (pinned) | Status |
+| --- | --- | --- | --- | --- |
+| F1 | Input layer. The 2/3 rule decides which F1 cells fire. | Lower area, layer 4 `y`. The drive `C` and the layer 6 on-centre meet here (inferred). | [`LaminartCircuit.java#L231`](https://github.com/Hellblazer/lamina/blob/3b991a6bcbf84e1dd2cacf2c29c7aed1006a68e2/src/main/java/com/hellblazer/lamina/cortical/laminart/LaminartCircuit.java#L231), eq 18 | Partial. Eq 18 is a sum, not a 2/3 rule. |
+| F2 | Category layer. One winner codes the input. | Higher area, layer 6, as the source of the template (inferred). | [`MatchReset.java#L26-L28`](https://github.com/Hellblazer/lamina/blob/3b991a6bcbf84e1dd2cacf2c29c7aed1006a68e2/src/main/java/com/hellblazer/lamina/cortical/match/MatchReset.java#L26-L28) (KG14 chunk cells) | Partial. Built on the KG14 field, not in a laminar area. |
+| Bottom-up adaptive filter | Learned weights from F1 to F2. | Drive `C` into layer 4 (inferred). It is fixed in section 4, not learned. | [`MatchReset` constructor](https://github.com/Hellblazer/lamina/blob/3b991a6bcbf84e1dd2cacf2c29c7aed1006a68e2/src/main/java/com/hellblazer/lamina/cortical/match/MatchReset.java#L131) (`W_iJ`, learned) | Partial. Learned on KG14. Fixed in the laminar form. |
+| Top-down template or expectation | Learned pattern from the winner, sent back to F1. | Higher layer 6 to lower layer 6 (`V21`, eq 14, p. 23). Grossberg's route runs through layer 1 and layer 5 (Printed; [Grossberg 2021](https://doi.org/10.3389/fnsys.2021.650263), Figure 6). | [`LaminartCircuit.java#L225`](https://github.com/Hellblazer/lamina/blob/3b991a6bcbf84e1dd2cacf2c29c7aed1006a68e2/src/main/java/com/hellblazer/lamina/cortical/laminart/LaminartCircuit.java#L225) and [`#L251`](https://github.com/Hellblazer/lamina/blob/3b991a6bcbf84e1dd2cacf2c29c7aed1006a68e2/src/main/java/com/hellblazer/lamina/cortical/laminart/LaminartCircuit.java#L251) | Built as a kit term. The layer 1 and layer 5 route is not built. |
+| Attentional gain control (the 2/3 rule's nonspecific input) | Nonspecific excitation to F1. The template shuts it off. | No printed counterpart in the texts we read. Our candidate is the layer 6 to layer 4 off-surround, a nonspecific inhibitory term (inferred). | None | Not built as its own term. The candidate off-surround is built. |
+| Off-surround | Inhibits F1 cells that get no template. | Layer 6 to layer 4 on-centre off-surround, `Q = f(S)` (Printed; [Grossberg 2021](https://doi.org/10.3389/fnsys.2021.650263), Figure 6). | [`LaminartCircuit.java#L48`](https://github.com/Hellblazer/lamina/blob/3b991a6bcbf84e1dd2cacf2c29c7aed1006a68e2/src/main/java/com/hellblazer/lamina/cortical/laminart/LaminartCircuit.java#L48) (MU), [`#L206`](https://github.com/Hellblazer/lamina/blob/3b991a6bcbf84e1dd2cacf2c29c7aed1006a68e2/src/main/java/com/hellblazer/lamina/cortical/laminart/LaminartCircuit.java#L206) (Hill), [`#L277-L278`](https://github.com/Hellblazer/lamina/blob/3b991a6bcbf84e1dd2cacf2c29c7aed1006a68e2/src/main/java/com/hellblazer/lamina/cortical/laminart/LaminartCircuit.java#L277-L278) | Built in LAMINART. |
+| Orienting subsystem A | Compares the match with vigilance. Sends the reset. | None between areas (inferred). | [`MatchReset.java#L36-L37`](https://github.com/Hellblazer/lamina/blob/3b991a6bcbf84e1dd2cacf2c29c7aed1006a68e2/src/main/java/com/hellblazer/lamina/cortical/match/MatchReset.java#L36-L37) (KG14 only) | Not built between areas. Built on KG14. |
+| Vigilance `rho` | A threshold on the match. | None in the laminar form (section 5). | [`MatchParams.java#L5`](https://github.com/Hellblazer/lamina/blob/3b991a6bcbf84e1dd2cacf2c29c7aed1006a68e2/src/main/java/com/hellblazer/lamina/cortical/match/MatchParams.java#L5) | Built in the match package only. |
+| Reset of F2 | Inhibits the active category until the input is off. | None between areas. Roadmap item 8 is the nearest (section 5). | [`MatchReset.java#L41`](https://github.com/Hellblazer/lamina/blob/3b991a6bcbf84e1dd2cacf2c29c7aed1006a68e2/src/main/java/com/hellblazer/lamina/cortical/match/MatchReset.java#L41) | Not built between areas. Built on KG14. |
+| Search | After a reset, the list moves to another category. | None in the laminar form. | [`SearchLearner.presentList`](https://github.com/Hellblazer/lamina/blob/3b991a6bcbf84e1dd2cacf2c29c7aed1006a68e2/src/main/java/com/hellblazer/lamina/cortical/match/SearchLearner.java#L173) | Built on KG14 only. |
+| Learning in the resonant state | Weights change when the match holds. | None in the laminar form (inferred). | [`Commitment.java#L55`](https://github.com/Hellblazer/lamina/blob/3b991a6bcbf84e1dd2cacf2c29c7aed1006a68e2/src/main/java/com/hellblazer/lamina/cortical/match/Commitment.java#L55) | Partial. KG14 only. |
+
+Two correspondences are printed. The layer 6 to layer 4 on-centre off-surround realizes the matching rule, and its on-centre is modulatory (Printed; [Grossberg 2021](https://doi.org/10.3389/fnsys.2021.650263), Figure 6). The top-down route from a higher layer 6 reaches a lower area through layer 1 and layer 5 (same figure). We did not find a printed statement that the 2/3 rule is the layer 6 to layer 4 balance, or that gain control is the off-surround. The rows for those two are inferred.
+
+The RDR-102 result is the check on the 2/3 rule that the table cannot show. In the list-store study, the top-down term was left out of learning, as the classic rule requires. When the term was put back during store, the learned rows changed by 2.7 to 3.5 times the largest tap. Exact replay fell from 80 of 80 to 0 of 80 (seeds 11 to 18). (Measured; [list-store-recall README, top-down section](../../list-store-recall/README.md#eq-3s-top-down-term-during-learning-rdr-102-critical-assumption-14).) The study's own reading is that the term at full strength raised layer 4, and that each item's row then grew to about the same level. A separate run does not isolate that reading. In the classic diagram, a top-down term that drives cells without bottom-up input is the 2/3 rule being violated. That comparison is ours (inferred).
+
+## 8. What is not sourced or not checked
 
 We did not run any code. We did not run any test. The numbers in section 6 are arithmetic.
+
+The figure images are not indexed in T3. The captions and figure numbers in section 7 come from text in T3. We did not see the figures themselves.
+
+The four-panel figure is not in T3 as a captioned figure. Section 7 says which texts the panels were drawn from.
+
+The 1986, 2001 and 2005 papers and the 2012 review have no DOI in T3, so section 7 cites them by their T3 titles.
 
 Classic ART's equations for a laminar orienting node are not checked here. [resonance.md](../laminar/resonance.md#art-and-the-match) says the same.
 
