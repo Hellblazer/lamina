@@ -1,0 +1,13 @@
+seed 11: exact [10, 0, 10, 0] held [10, 0, 10, 0] of 10; control matches ListRecall.run: true; unsettled 0
+seed 12: exact [10, 0, 10, 0] held [10, 0, 10, 0] of 10; control matches ListRecall.run: true; unsettled 0
+seed 13: exact [10, 0, 10, 0] held [10, 0, 10, 0] of 10; control matches ListRecall.run: true; unsettled 0
+seed 14: exact [10, 0, 10, 0] held [10, 0, 10, 0] of 10; control matches ListRecall.run: true; unsettled 0
+seed 15: exact [10, 0, 10, 0] held [10, 0, 10, 0] of 10; control matches ListRecall.run: true; unsettled 0
+seed 16: exact [10, 0, 10, 0] held [10, 0, 10, 0] of 10; control matches ListRecall.run: true; unsettled 0
+seed 17: exact [10, 0, 10, 0] held [10, 0, 10, 0] of 10; control matches ListRecall.run: true; unsettled 0
+seed 18: exact [10, 0, 10, 0] held [10, 0, 10, 0] of 10; control matches ListRecall.run: true; unsettled 0
+arm CONTROL  exact 80 of 80; held noise 80 of 80; M = 0 cues performing 0; unlearned chunk performed in 0 of 8 draws
+arm READBACK exact 0 of 80; held noise 0 of 80; M = 0 cues performing 0; unlearned chunk performed in 0 of 8 draws
+arm SELF     exact 80 of 80; held noise 80 of 80; M = 0 cues performing 0; unlearned chunk performed in 0 of 8 draws
+arm BOTH     exact 0 of 80; held noise 0 of 80; M = 0 cues performing 0; unlearned chunk performed in 0 of 8 draws
+control equals ListRecall.run in 8 of 8 draws

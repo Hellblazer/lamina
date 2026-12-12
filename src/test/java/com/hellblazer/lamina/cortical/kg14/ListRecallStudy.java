@@ -35,21 +35,21 @@ import java.util.SplittableRandom;
  */
 public final class ListRecallStudy {
 
-    static final double DT = Kg14Capability.DT;
+    public static final double DT = Kg14Capability.DT;
     static final float ALPHA = Kg14Params.LEARNING_RATE;
     static final float FAST = Kg14CapabilityCalibrated.fastGain(ALPHA);
     static final double HORIZON = 300; // engineering: RDR-099 trial horizon
     static final int QUIET = 3, MAX_PASSES = 40; // engineering: RDR-099's plateau rule (3 quiet checkpoints), a checkpoint every pass; the cap bounds the cost
-    static final int STORE_STEPS = 20_000; // engineering: dt 5e-5 for the presentation, as the performance study's store
+    public static final int STORE_STEPS = 20_000; // engineering: dt 5e-5 for the presentation, as the performance study's store
 
     /**
      * One draw after KG14's learner: the lists, the pass count, per list the chunks that carry its committed identity (the cue targets), and, as
      * a diagnostic that is not part of the bar, whether the frozen field with no teacher picks one of them when the list is presented.
      */
-    record Trained(int items, int seed, int[][] lists, int passes, boolean settled, int[][] committed, boolean[] recognized, int[] tagOf, int chunks, int[][] sets, Kg14Description frozen) {}
+    public record Trained(int items, int seed, int[][] lists, int passes, boolean settled, int[][] committed, boolean[] recognized, int[] tagOf, int chunks, int[][] sets, Kg14Description frozen) {}
 
     /** A seeded draw of k lists over n items. */
-    static int[][] lists(int n, int k, long seed) {
+    public static int[][] lists(int n, int k, long seed) {
         SplittableRandom rng = new SplittableRandom(seed * 0x9E3779B97F4A7C15L + 17);
         while (true) {
             List<int[]> out = new ArrayList<>();
@@ -109,11 +109,11 @@ public final class ListRecallStudy {
         return true;
     }
 
-    static Kg14Description field(int n, int seed) {
+    public static Kg14Description field(int n, int seed) {
         return Kg14CapabilityLearned.calibratedField(Kg14Description.seeded(n, seed, Kg14Params.CHOSEN, Kg14Params.LIST_CAP), seed);
     }
 
-    static SearchLearner learner(Kg14Description start) {
+    public static SearchLearner learner(Kg14Description start) {
         return new SearchLearner(start, Precision.COMPENSATED, DT, ALPHA, Kg14Selection.PRINTED, MatchParams.kg14(1f, MatchKind.IDENTITY), HORIZON,
                                  new CommitParams(1f, 0f, FAST), true, null, new WmEligibility(start));
     }
@@ -124,7 +124,7 @@ public final class ListRecallStudy {
      * plateau rule, on the commitments). The list's chunks are the chunks that carry its identity. The frozen field is then read with no teacher
      * and no search ({@link Kg14Readout}) as a diagnostic of recognition.
      */
-    static Trained train(int n, int seed, int[][] lists) {
+    public static Trained train(int n, int seed, int[][] lists) {
         Kg14Description start = field(n, seed);
         SearchLearner l = learner(start);
         int k = lists.length;
@@ -166,10 +166,10 @@ public final class ListRecallStudy {
     }
 
     /** What recall scored on one draw: per list, what each of its committed chunks performed (and under the held-noise reading), and the controls. */
-    record Scored(int[][][] performed, boolean[] exact, int[][][] held, boolean[] exactHeld, int[][][] zeroM, int[][] unlearned) {}
+    public record Scored(int[][][] performed, boolean[] exact, int[][][] held, boolean[] exactHeld, int[][][] zeroM, int[][] unlearned) {}
 
     /** An untagged chunk whose item set is none of the lists' sets, for the unlearned-chunk control; the first one in index order after a seeded start. */
-    static int controlChunk(Trained t) {
+    public static int controlChunk(Trained t) {
         int nc = t.chunks();
         SplittableRandom rng = new SplittableRandom(t.seed() * 31L + 5);
         int start = rng.nextInt(nc);
@@ -207,7 +207,7 @@ public final class ListRecallStudy {
      * The store of a draw: a row for every committed chunk. With {@code f1ByChunk} null, the default path ({@link ListStore#learn}). Given, the
      * lever of RDR-102 critical assumption 9: eq 3's term on during the presentation, fed by that chunk's f1 trace; each chunk's result is added to {@code log}.
      */
-    static ListStore learnStore(Trained t, java.util.function.IntFunction<ListStore.Window> win, ListParseParams params,
+    public static ListStore learnStore(Trained t, java.util.function.IntFunction<ListStore.Window> win, ListParseParams params,
                                 java.util.function.IntFunction<java.util.function.DoubleUnaryOperator> f1ByChunk, List<TopDownLog> log) {
         int k = t.lists().length;
         var s = new ListStore(t.items(), params);
@@ -228,11 +228,11 @@ public final class ListRecallStudy {
         return s;
     }
 
-    static final int TD_PASSES = 60; // engineering: presentations of the list with the term on, to settle the row; reported when not settled
-    static final float TD_TOLERANCE = 1e-6f; // engineering: a tap's change between presentations, about ten float ulps of a tap near 1
-    static final double TD_UNITS = 25; // engineering: the longest window, 5 time units for each of 5 items
+    public static final int TD_PASSES = 60; // engineering: presentations of the list with the term on, to settle the row; reported when not settled
+    public static final float TD_TOLERANCE = 1e-6f; // engineering: a tap's change between presentations, about ten float ulps of a tap near 1
+    public static final double TD_UNITS = 25; // engineering: the longest window, 5 time units for each of 5 items
 
-    static Scored score(Trained t, ListRecall r, ListStore s) {
+    public static Scored score(Trained t, ListRecall r, ListStore s) {
         int k = t.lists().length;
         int control = controlChunk(t);
         int total = 0;
@@ -268,7 +268,7 @@ public final class ListRecallStudy {
         return new Scored(performed, exact, held, exactHeld, zeroM, new int[][] {out[0][total]});
     }
 
-    static ListStore.Window window(int length) { return new ListStore.Window(0, 5.0 * length); }
+    public static ListStore.Window window(int length) { return new ListStore.Window(0, 5.0 * length); }
 
     /** Train draws {@code seeds} in parallel threads. */
     static List<Trained> trainAll(int n, int k, int[] seeds, int threads) throws Exception {
