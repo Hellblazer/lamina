@@ -1,0 +1,3 @@
+assumption 10: the store with working memory and chunks carried over between presentations, eq 3's term off, lists in training order
+80 lists in 8 draws: exact from rest 80, exact with carry-over 8; rows within 4e-3 of the from-rest rows (largest tap difference, absolute): 8 lists;
+  worst absolute row difference 4.932e-01, worst relative to the row's largest tap 2.173e+00; the looped from-rest rows differ from ListStore's by at most 0.000e+00
