@@ -5,7 +5,9 @@
 RDR-093 proposed a laminar cortical library: role kernels per layer, pathway records and modules, proven by
 porting cARTWORD (Grossberg & Kazerounian 2011, eqs 4-20) term by term. The port was to be held to Figs 3-7.
 Quantitative misses were to be recorded as findings, not tuned away. The port is faithful at the printed
-readings; the production default, reading A, is a fit.
+readings; reading A, the production default from 2026-12-06 to 2026-12-12, is a fit. Since 970b471 (2026-12-12) the default is
+the print with OR-8's prose self term, which does better than reading A on the capability tests; reading A stays selectable,
+bit-identical, for the figure tests.
 
 ## Implementation Status
 
