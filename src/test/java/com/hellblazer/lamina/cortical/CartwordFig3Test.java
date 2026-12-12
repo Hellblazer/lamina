@@ -3,6 +3,7 @@ package com.hellblazer.lamina.cortical;
 
 import com.hellblazer.lamina.cortical.cartword.CartwordCircuit;
 import com.hellblazer.lamina.cortical.cartword.CartwordProtocol;
+import com.hellblazer.lamina.trace.EventTimes;
 import com.hellblazer.lamina.cortical.cartword.GateParams;
 import com.hellblazer.lamina.cortical.cartword.LowerParams;
 import com.hellblazer.lamina.cortical.cartword.UpperParams;
@@ -85,10 +86,7 @@ class CartwordFig3Test {
 
     /** First interpolated crossing of d from <= 0 to > 0 at or after sample {@code from}. */
     static Double cross(double[] d, int from) {
-        for (int t = Math.max(1, from); t < d.length; t++) {
-            if (d[t - 1] <= 0 && d[t] > 0) return t - 1 + (-d[t - 1]) / (d[t] - d[t - 1]);
-        }
-        return null;
+        return CartwordProbeTest.up(d, from);
     }
 
     static int argmax(double[] row) {
@@ -242,7 +240,7 @@ class CartwordFig3Test {
         double best = open;
         for (int j = 0; j < 7; j++) {
             double a = t[open - 1][25 + j], b = t[open][25 + j];
-            if (b > 0.2 && a <= 0.2) best = Math.min(best, open - 1 + (0.2 - a) / (b - a));
+            if (b > 0.2 && a <= 0.2) best = Math.min(best, EventTimes.crossing(open - 1, a, open, b, 0.2));
         }
         return best;
     }

@@ -13,6 +13,7 @@ import com.hellblazer.lamina.cortical.listparse.ListParseDescription;
 import com.hellblazer.lamina.cortical.listparse.ListParseParams;
 import com.hellblazer.lamina.cortical.pathway.Precision;
 import com.hellblazer.lamina.dynamics.ListParseSubject.Impl;
+import com.hellblazer.lamina.trace.EventTimes;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -221,18 +222,24 @@ class ListParseFigure13Test {
         return b;
     }
 
-    /** Offset after the onset 5(m-1) at which chunk m-1 first reaches the 0 line; NaN if it never does. */
+    /**
+     * Offset after the onset 5(m-1) at which chunk m-1 first reaches the 0 line, interpolated between the 0.01 records
+     * that bracket it; NaN if it never does.
+     */
     static double collapse(Run r, int m) {
         int on = 500 * (m - 1);
-        for (int i = on; i < on + 500; i++) if (r.c()[i][m - 2] <= ZERO_LINE) return (i - on) / 100.0;
-        return Double.NaN;
+        var c = r.c();
+        return EventTimes.firstAtOrBelow(i -> c[i][m - 2], on, on + 500, -on / 100.0, 0.01, ZERO_LINE);
     }
 
-    /** Offset after the onset at which chunk m first exceeds chunk m-1; NaN if it never does in the window. */
+    /**
+     * Offset after the onset at which chunk m first exceeds chunk m-1, interpolated between the 0.01 records that
+     * bracket it; NaN if it never does in the window.
+     */
     static double cross(Run r, int m) {
         int on = 500 * (m - 1);
-        for (int i = on; i < on + 500; i++) if (r.c()[i][m - 1] > r.c()[i][m - 2]) return (i - on) / 100.0;
-        return Double.NaN;
+        var c = r.c();
+        return EventTimes.firstAbove(i -> (double) c[i][m - 1] - c[i][m - 2], on, on + 500, -on / 100.0, 0.01, 0);
     }
 
     /** The nine (window, chunk) pairs the figure shows nonzero for chunks 2..5. */
@@ -606,7 +613,7 @@ class ListParseFigure13Test {
         double worst = converged(y07, y07half, true);
         double worstTime = timingDifference(y07, y07half);
         System.out.println(String.format("Fig13 Y reading rate*dt: b=.7 %.3f b=.2 %.3f; dt 1e-5 vs 5e-6: worst relative %.2e,"
-                                         + " worst transfer-time difference %.2f", y07.maxRateDt(), y02.maxRateDt(), worst,
+                                         + " worst transfer-time difference %.4f", y07.maxRateDt(), y02.maxRateDt(), worst,
                                          worstTime));
         assertTrue(y07.maxRateDt() < 1.5 && y02.maxRateDt() < 1.5);
         // first order in dt: the suppressed (negative) chunks differ by up to 8% between 1e-5 and 5e-6 and are inert
@@ -730,7 +737,7 @@ class ListParseFigure13Test {
         double worst = converged(x07, x07half, false);
         double worstTime = timingDifference(x07, x07half);
         System.out.println(String.format("Fig13 dt 5e-5: worst relative difference vs 2.5e-5 = %.2e, worst transfer-time"
-                                         + " difference %.2f; max rate*dt = %.3f (b=.2: %.3f)", worst, worstTime,
+                                         + " difference %.4f; max rate*dt = %.3f (b=.2: %.3f)", worst, worstTime,
                                          x07.maxRateDt(), x02.maxRateDt()));
         assertTrue(worst < 0.01, "worst relative difference " + worst);
         assertTrue(worstTime <= 0.02, "worst " + worstTime);

@@ -3,6 +3,7 @@ package com.hellblazer.lamina.cortical;
 
 import com.hellblazer.lamina.cortical.cartword.CartwordCircuit;
 import com.hellblazer.lamina.cortical.cartword.CartwordProtocol;
+import com.hellblazer.lamina.trace.EventTimes;
 import com.hellblazer.lamina.cortical.cartword.GateParams;
 import com.hellblazer.lamina.cortical.cartword.LowerParams;
 import com.hellblazer.lamina.cortical.cartword.UpperParams;
@@ -144,19 +145,16 @@ class CartwordProbeTest {
         return tr;
     }
 
-    /** Linear-interpolated first t >= from where d goes from <= 0 to > 0. */
+    /** Linear-interpolated first t >= from where d goes from <= 0 to > 0; null if it never does. */
     static Double up(double[] d, int from) {
-        for (int t = Math.max(1, from); t < d.length; t++) {
-            if (d[t - 1] <= 0 && d[t] > 0) return t - 1 + (-d[t - 1]) / (d[t] - d[t - 1]);
-        }
-        return null;
+        double t = EventTimes.rise(i -> d[i], from, d.length, 0, 1, 0);
+        return Double.isNaN(t) ? null : t;
     }
 
+    /** Linear-interpolated first t >= from where d goes from > 0 to <= 0; null if it never does. */
     static Double down(double[] d, int from) {
-        for (int t = Math.max(1, from); t < d.length; t++) {
-            if (d[t - 1] > 0 && d[t] <= 0) return t - 1 + d[t - 1] / (d[t - 1] - d[t]);
-        }
-        return null;
+        double t = EventTimes.fall(i -> d[i], from, d.length, 0, 1, 0);
+        return Double.isNaN(t) ? null : t;
     }
 
     static double[] col(double[][] tr, int k, double minus) {
