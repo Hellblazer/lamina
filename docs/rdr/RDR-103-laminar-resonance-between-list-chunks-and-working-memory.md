@@ -1002,3 +1002,4 @@ Each is a choice that the sources do not settle. The recommendation is the desig
   departure 5, Decision Rationale, Risks, Prerequisites, Phase 3 Step 2, Key Discovery 23, Critical Assumption 9). Per-item gate Z^X given its signal and
   condition C1 defined. Criterion (c) readout stated (tie tolerance, committed chunks, row store, miss and screen order, delay clock). The calibration target
   for d_in raised to .95. The Decision Rationale on the read-back gate corrected against Key Discovery 25. Proportionality rewritten.
+- 2026-12-12: Gate round 2 — PASSED (0 Critical, 8 Significant, 0 ship-blocker(s)); blob `5f039df6dd05`; critique `dyad_rdr/103-gate-critique-2026-12-12-r2`.
