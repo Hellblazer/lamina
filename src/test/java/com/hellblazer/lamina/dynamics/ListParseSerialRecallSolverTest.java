@@ -8,15 +8,15 @@ import org.junit.jupiter.api.Test;
 
 import java.util.Random;
 
-import static com.hellblazer.lamina.dynamics.ListParseSerialRecall.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * Solver tests for the working memory and {@link ListParseSerialRecall}, Grossberg &amp;
+ * Solver tests for the working memory and its recall readout, Grossberg &amp;
  * Pearson (2008) LIST PARSE, against the paper's Figure 8a (whole-list recall by list length) and
  * Figure 8c (whole-list recall of 3-item lists by unrehearsed retention interval). The working memory is
- * {@link ListParseSubject.Impl#workingMemory}: layers 4 and 6 of the kit circuit, behind
- * {@link ListParseSerialRecall.Memory}.
+ * {@link ListParseSubject.Impl#workingMemory}: layers 4 and 6 of the kit circuit. The presentation protocol and
+ * the noise, threshold and sort readout (Sections 5.2 to 5.6, Appendix A.2) are the static helpers below, which
+ * the deleted main class {@code ListParseSerialRecall} held; nothing but this test used them.
  *
  * <p>Figure targets were read from the simulation curves of the 2008 technical-report PDF
  * (page 24) rendered at 300 dpi; read-off uncertainty is about ±2 percentage points. Nothing is
@@ -29,6 +29,97 @@ class ListParseSerialRecallSolverTest {
     private static final int   STEPS_PER_STU = 1000;
     private static final int   TRIALS        = 100_000;
     private static final long  SEED          = 11L;
+
+    /** Input pulse magnitude (Appendix A.2). */
+    private static final float PULSE_MAGNITUDE = 0.1f;
+    /** Input pulse duration in s.t.u. (Appendix A.2). */
+    private static final float PULSE_DURATION = 1f;
+    /** Serial recall inter-onset interval in s.t.u., 500 ms (Appendix A.2). */
+    private static final float SERIAL_IOI = 5f;
+    /** Time from the recall cue to the noisy read of Y, s.t.u. (Appendix A.2). */
+    private static final float READ_DELAY = 5f;
+    /** Output (omission) threshold on noisy Y (Appendix A.2). */
+    private static final float OUTPUT_THRESHOLD = 0.165f;
+    /**
+     * Noise standard deviation on Y (Appendix A.2). GP08 prints three readings: standard deviation .015 (A.2),
+     * variance .015 (Sections 5.1 to 5.2), var = .23 (Table 3); only the A.2 reading reproduces Figures 8a and 8c.
+     */
+    private static final float NOISE_SD = 0.015f;
+    /** Simulation time units per second (one s.t.u. = 100 ms). */
+    private static final float STU_PER_SECOND = 10f;
+
+    /**
+     * Present {@code length} items to a fresh memory and return the noise-free layer 6 gradient at the read time,
+     * {@code READ_DELAY} after the recall cue, which falls one IOI after the last onset plus {@code retentionStu}.
+     */
+    private static float[] storedGradient(ListParseSubject memory, int length, float retentionStu, int stepsPerStu) {
+        if (length < 1 || length > memory.getCapacity()) {
+            throw new IllegalArgumentException("length " + length + " outside 1.." + memory.getCapacity());
+        }
+        memory.reset();
+        float dt = 1f / stepsPerStu;
+        int ioiSteps = Math.round(SERIAL_IOI * stepsPerStu);
+        int pulseSteps = Math.round(PULSE_DURATION * stepsPerStu);
+        long cueStep = (long) length * ioiSteps + Math.round(retentionStu * stepsPerStu);
+        long readStep = cueStep + Math.round(READ_DELAY * stepsPerStu);
+        float[] input = new float[memory.getCapacity()];
+        for (long s = 0; s < readStep; s++) {
+            java.util.Arrays.fill(input, 0f);
+            long item = s / ioiSteps;
+            if (item < length && s - item * ioiSteps < pulseSteps) input[(int) item] = PULSE_MAGNITUDE;
+            memory.step(input, dt);
+        }
+        float[] out = new float[length];
+        System.arraycopy(memory.y(), 0, out, 0, length);
+        return out;
+    }
+
+    /**
+     * One recall trial: add noise once, then select by decreasing activity above threshold.
+     *
+     * @param scratch  work array of at least {@code gradient.length}
+     * @param recalled receives presented-item indices in recall order
+     * @return number of items recalled (the rest were omitted)
+     */
+    private static int recallTrial(float[] gradient, float noiseSd, float threshold, Random rng, float[] scratch,
+                                   int[] recalled) {
+        int n = gradient.length;
+        for (int i = 0; i < n; i++) scratch[i] = gradient[i] + noiseSd * (float) rng.nextGaussian();
+        int count = 0;
+        for (int r = 0; r < n; r++) {
+            int best = -1;
+            float bestV = Float.NEGATIVE_INFINITY;
+            for (int i = 0; i < n; i++) {
+                if (scratch[i] > bestV) {
+                    bestV = scratch[i];
+                    best = i;
+                }
+            }
+            if (bestV > threshold) recalled[count++] = best;
+            scratch[best] = Float.NEGATIVE_INFINITY;
+        }
+        return count;
+    }
+
+    /** True when every item is recalled in its presented position. */
+    private static boolean wholeListCorrect(int[] recalled, int count, int length) {
+        if (count != length) return false;
+        for (int i = 0; i < length; i++) if (recalled[i] != i) return false;
+        return true;
+    }
+
+    /** Fraction of {@code trials} noise trials on {@code gradient} that recall the whole list correctly. */
+    private static float wholeListAccuracy(float[] gradient, float noiseSd, float threshold, int trials, Random rng) {
+        int n = gradient.length;
+        float[] scratch = new float[n];
+        int[] recalled = new int[n];
+        int correct = 0;
+        for (int t = 0; t < trials; t++) {
+            int count = recallTrial(gradient, noiseSd, threshold, rng, scratch, recalled);
+            if (wholeListCorrect(recalled, count, n)) correct++;
+        }
+        return (float) correct / trials;
+    }
 
     /** Figure 8a simulation curve, percent of lists correct, list lengths 2..10. */
     private static final float[] FIG_8A = {100f, 99f, 95f, 81f, 59f, 31f, 12f, 3f, 1f};

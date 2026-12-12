@@ -47,7 +47,6 @@ area back to the item area's layer 6.
 | `com.hellblazer.lamina.cortical.fillingin` | Boundary-gated surface filling-in (Fang and Grossberg 2009) on the lightness front end. |
 | `com.hellblazer.lamina.cortical.match` | ART search for the KG14 chunk field: match and reset, commitment, and the learning trial. |
 | `com.hellblazer.lamina.cortical.learning` | The record files of a learning run. |
-| `com.hellblazer.lamina.dynamics` | Three earlier hand-written solvers (the habituative transmitter, shunting competition and the LIST PARSE serial recall), kept for their tests; no circuit uses them. |
 
 State is single precision (FP32) and laid out as one slab per area, variable by cell by batch, so a
 step allocates nothing and several runs can share one step through the batch dimension.

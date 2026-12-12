@@ -101,7 +101,6 @@ models from them. The README has the full picture and figures.
 | `cortical.fillingin` | Boundary-gated surface filling-in (Fang & Grossberg 2009, eqs 4 to 7) on the lightness front end. The boundary comes from LAMINART (the default since eee06c3) or from the lightness contrast. |
 | `cortical.match` | ART search for the KG14 chunk field: match and reset against a learned template, a commitment state, the committed-identity tags of the supervised rule, eligibility read from working memory, and the learning trial that runs them. |
 | `cortical.learning` | The record files and manifest of an RDR-099 learning run. The instar and outstar laws are in `cortical.pathway`. |
-| `dynamics` | Three earlier hand-written ports, called only by tests: `HabituativeTransmitter`, `ListParseSerialRecall` and `ShuntingCompetition`. Competitive queuing and the LIST PARSE motor memory were deleted in e895ded. The legacy working memory, masking field and LIST PARSE circuit were replaced by the kit ports and deleted in RDR-099 Phase 4 (749fa6c). |
 
 A circuit is an assembly: role kernels given sets of terms, inside modules, joined by projections. Role
 kernels never branch on a circuit; a paper's reading options are description data.

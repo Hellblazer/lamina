@@ -26,7 +26,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
  * path); {@link Impl#workingMemory} is layers 4 and 6 alone, the circuit with an inert chunk field (W = M = 0, so C
  * stays 0 and nothing moves); {@link #load} sets the activities from outside.
  */
-interface ListParseSubject extends ListParseSerialRecall.Memory {
+interface ListParseSubject {
 
     /** Builders, one per kind of subject. */
     final class Impl {
@@ -65,12 +65,13 @@ interface ListParseSubject extends ListParseSerialRecall.Memory {
         }
     }
 
+    /** Number of items. */
+    int getCapacity();
+
     /** Every activity 0; the weights are kept. */
-    @Override
     void reset();
 
     /** One step of the whole circuit; {@code input[i]} is {@code I_i}. */
-    @Override
     void step(float[] input, float dt);
 
     /** Whether the circuit feeds {@code Σ_j f1(C_j) M_ji} into layer 6, as the circuit itself holds it. */
@@ -83,7 +84,6 @@ interface ListParseSubject extends ListParseSerialRecall.Memory {
     float[] x();
 
     /** Layer 6 Y, copied out. */
-    @Override
     float[] y();
 
     /** Chunks C, copied out. */
