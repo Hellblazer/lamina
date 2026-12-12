@@ -1,14 +1,14 @@
 Status: equations printed in T3 (STORE 1, STORE 2 and STORE 3 equations 1 to 39 in the indexed text, with some extraction garbling noted below). lamina: built in part (the STORE 2 item equation, inside the KG14 item field and LIST PARSE); STORE 1, STORE 0 and STORE 3 not built.
 
-## Papers and tumblers
+## Papers
 
-Bradski, Carpenter and Grossberg 1994, "STORE working memory networks for storage and recall of arbitrary temporal sequences", Biological Cybernetics, doi 10.1007/bf00198465. Catalog tumbler 1.12.271. Indexed in knowledge__art-papers (53 chunks, indexed 2026-10-26, text extracted by MinerU). The received and accepted dates in the text are 3 November 1992 and 2 May 1994. The equation chunks found by search were 253c1ca1 and b8823126 (eq 24).
+[Bradski, Carpenter and Grossberg 1994](https://doi.org/10.1007/bf00198465), "STORE working memory networks for storage and recall of arbitrary temporal sequences", Biological Cybernetics, doi [10.1007/bf00198465](https://doi.org/10.1007/bf00198465). Indexed in knowledge__art-papers (53 chunks, indexed 2026-10-26, text extracted by MinerU). The received and accepted dates in the text are 3 November 1992 and 2 May 1994. Its eq 24 (STORE 3 WTA) is in the indexed text.
 
 Bradski et al. 2003 (IJCNN): not found in T3. A chunk-level search and two catalog title searches returned no match. The survey cites it; it is not checked here.
 
 Bradski et al. 1992, the first STORE paper that the 1994 text cites for STORE 1, is not in T3 as a separate document.
 
-Later papers name STORE in T3 chunks: Grossberg and Pearson 2008 (the LIST PARSE paper, which cites STORE for repeated items), Kazerounian and Grossberg 2014 (the KG14 item field), and Silver et al. 2011 (which cites Bradski, Carpenter and Grossberg for the item-order-rank form). These citing chunks were seen in search output only. They were not read in full.
+Later papers name STORE in T3 chunks: [Grossberg and Pearson 2008](https://doi.org/10.1037/a0012618) (the LIST PARSE paper, which cites STORE for repeated items), [Kazerounian and Grossberg 2014](https://doi.org/10.3389/fpsyg.2014.01053) (the KG14 item field), and [Silver et al. 2011](https://doi.org/10.1016/j.neunet.2011.10.004) (which cites Bradski, Carpenter and Grossberg for the item-order-rank form). These citing chunks were seen in search output only. They were not read in full.
 
 ## Capability
 
@@ -38,11 +38,11 @@ STORE 2 keeps the two layers and adds a decay term -B x_i to F1. The decay moder
 
 STORE 3 adds the WTA preprocessor F0 (one field per repeat channel) and, in its position-gradient-shift (PGS) form, a shift register of activities A_sigma driven by the input duration (eqs 27 to 32).
 
-The paper's terms map onto lamina's laminar roles as the KG14 javadoc does: the x field is Layer4 and the y copy is Layer6 (src/main/java/com/hellblazer/lamina/cortical/kg14/Kg14Circuit.java). The paper does not use layer numbers.
+The paper's terms map onto lamina's laminar roles as the KG14 javadoc does: the x field is Layer4 and the y copy is Layer6 ([src/main/java/com/hellblazer/lamina/cortical/kg14/Kg14Circuit.java](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/kg14/Kg14Circuit.java)). The paper does not use layer numbers.
 
 ## Equations
 
-Source: the indexed text of Bradski, Carpenter and Grossberg 1994, chunks in the knowledge__art-papers collection (store_get of the title, saved locally). Equation numbers are the paper's.
+Source: the indexed text of [Bradski, Carpenter and Grossberg 1994](https://doi.org/10.1007/bf00198465), chunks in the knowledge__art-papers collection (store_get of the title, saved locally). Equation numbers are the paper's.
 
 STORE 1 input (eq 1): I_i(t) = 1 if alpha_i - t_i < t < t_i, and 0 otherwise.
 
@@ -92,26 +92,26 @@ Differences that matter for lamina. The KG14 item equation in lamina uses drive 
 
 ## Authors' code
 
-The local mirror ~/git/grossberg-lab-code holds two directories, telos and hong-grossberg-2004-lightness, and a README. Neither is a STORE model. Measured with ls on this mirror. No authors' code for STORE was found in the mirror.
+The lab code mirror has no STORE model. Its directories (see its README) cover TELOS, the lightness model, lisTELOS, SMART and others, and none is STORE.
 
 ## lamina status and records
 
-Built in part. The STORE 2 item equation (eq 7) is the item field of KG14. Kg14Circuit's javadoc (kg14/Kg14Circuit.java, lines 42 to 45) gives eq 2 of KG14 as dx_i/dt = (.01 I_i + y_i - x_i X - .7 x_i) I, with X the total of x. That is eq 7 with A = .01 and B = .7. The javadoc calls it "STORE 2". RDR-094 and RDR-099 use the same name ("KG14's item working memory is STORE 2, KG14 eqs 1 to 3", RDR-099, line 150). The same RDR (RDR-094) names the legacy class GatedItemWorkingMemory as the step-for-step oracle for STORE 2. The legacy class does not exist in src/main now (RDR-099 Phase 4 deleted it, per listparse/ListParseParams.java).
+Built in part. The STORE 2 item equation (eq 7) is the item field of KG14. Kg14Circuit's javadoc (kg14/Kg14Circuit.java, lines 42 to 45) gives eq 2 of KG14 as dx_i/dt = (.01 I_i + y_i - x_i X - .7 x_i) I, with X the total of x. That is eq 7 with A = .01 and B = .7. The javadoc calls it "STORE 2". [RDR-094](../../../rdr/RDR-094-list-parse-on-the-laminar-kit-and-selectivity-at-scale.md) and [RDR-099](../../../rdr/RDR-099-list-chunk-learning-from-naive-weights-on-the-kit.md) use the same name ("KG14's item working memory is STORE 2, KG14 eqs 1 to 3", [RDR-099, line 150](../../../rdr/RDR-099-list-chunk-learning-from-naive-weights-on-the-kit.md#technical-environment)). The same RDR ([RDR-094](../../../rdr/RDR-094-list-parse-on-the-laminar-kit-and-selectivity-at-scale.md)) names the legacy class GatedItemWorkingMemory as the step-for-step oracle for STORE 2. The legacy class does not exist in src/main now ([RDR-099](../../../rdr/RDR-099-list-chunk-learning-from-naive-weights-on-the-kit.md) Phase 4 deleted it, per [listparse/ListParseParams.java](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/listparse/ListParseParams.java)).
 
-The copy law is KG14's, not STORE 1994's. Kg14Circuit's eq 3 is dy/dt = 5 (x - y)(1 - I), and KG14 prints that rate: eq 3 of Kazerounian and Grossberg 2014 reads dy_i/dt = 5(x_i - y_i) I^C with I^C = 1 - I (T3 chunk 8778e23d). The javadoc cites KG14's eq 3 (`Kg14Params.Y_RATE`, "eq 3 p. 010"). STORE 1994's eq 3 has the same gate and no rate. The 5 is therefore printed, and the code is not departing from print.
+The copy law is KG14's, not STORE 1994's. Kg14Circuit's eq 3 is dy/dt = 5 (x - y)(1 - I), and KG14 prints that rate: eq 3 of [Kazerounian and Grossberg 2014](https://doi.org/10.3389/fpsyg.2014.01053) reads dy_i/dt = 5(x_i - y_i) I^C with I^C = 1 - I (eq 3, indexed text). The javadoc cites KG14's eq 3 ([`Kg14Params.Y_RATE`](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/kg14/Kg14Params.java#L22), "eq 3 p. 010"). STORE 1994's eq 3 has the same gate and no rate. The 5 is therefore printed, and the code is not departing from print.
 
-LIST PARSE eq 3 is not a STORE copy, and no lamina record says it is. Grossberg and Pearson 2008 (T3 id 14209822, Grossberg Pearson TR-06-002) print the layer 6 equation as dY_i/dt = -.1 Y_i + (1 - Y_i)(I_i + b [X_i]^+ + sum_j f1(C_j) M_ji), eq 3. That is a passive decay with a shunt, not a copy gated by I^c. ListParseParams gives eq 3 the gain b and the same decay constant (.1), which fits this law.
+LIST PARSE eq 3 is not a STORE copy, and no lamina record says it is. [Grossberg and Pearson 2008](https://doi.org/10.1037/a0012618) (the 2006 technical report, which has the same eq 3) print the layer 6 equation as dY_i/dt = -.1 Y_i + (1 - Y_i)(I_i + b [X_i]^+ + sum_j f1(C_j) M_ji), eq 3. That is a passive decay with a shunt, not a copy gated by I^c. ListParseParams gives eq 3 the gain b and the same decay constant (.1), which fits this law.
 
-LIST PARSE eq 2 may trace to STORE eq 7 in structure: both have a decay on x, a term for the input, and an off-surround of the total. ListParseParams gives the constants of eq 2 as itemDecay, e, surround F. The printed eq 2 of Grossberg and Pearson 2008 was not read in this pass, so the trace is structural only and needs the printed form.
+LIST PARSE eq 2 may trace to STORE eq 7 in structure: both have a decay on x, a term for the input, and an off-surround of the total. ListParseParams gives the constants of eq 2 as itemDecay, e, surround F. The printed eq 2 of [Grossberg and Pearson 2008](https://doi.org/10.1037/a0012618) was not read in this pass, so the trace is structural only and needs the printed form.
 
-The item-order-rank front end is not from STORE. lamina's ListParseRankCircuit (listparse/ListParseRankCircuit.java, and docs/list-parse/performance/README.md around lines 216 to 244) gives each (item, rank) a cell, with the rank from a count of onsets, and it cites Grossberg and Repin 2003 (SpaN, A1 to A7) and Silver et al. 2011 (eq 12); the record of lamina-gq5 says so. STORE 1994 has no rank count. Its handling of repeats is the channel preprocessor of STORE 3.
+The item-order-rank front end is not from STORE. lamina's ListParseRankCircuit ([listparse/ListParseRankCircuit.java](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/listparse/ListParseRankCircuit.java), and [docs/list-parse/performance/README.md](../../../list-parse/performance/README.md) around lines 216 to 244) gives each (item, rank) a cell, with the rank from a count of onsets, and it cites [Grossberg and Repin 2003](https://doi.org/10.1016/s0893-6080(03)00193-x) (SpaN, A1 to A7) and [Silver et al. 2011](https://doi.org/10.1016/j.neunet.2011.10.004) (eq 12); the record of lamina-gq5 says so. STORE 1994 has no rank count. Its handling of repeats is the channel preprocessor of STORE 3.
 
 ## Open questions
 
 Bradski et al. 2003 is not in T3. Its content, and whether it prints equations beyond those of STORE 1994, is unknown here.
 
-The printed LIST PARSE eq 2 (Grossberg and Pearson 2008, Appendix A.3) was not read in this pass. The structural trace from STORE eq 7 cannot be confirmed until it is.
+The printed LIST PARSE eq 2 ([Grossberg and Pearson 2008](https://doi.org/10.1037/a0012618), Appendix A.3) was not read in this pass. The structural trace from STORE eq 7 cannot be confirmed until it is.
 
 The STORE 3 WTA function f and the Table 1 values are not printed in a usable form in T3. Eq 24 needs the original PDF or the authors' code to settle f.
 
-KG14's drive .01 is printed in its eq 2 (T3 chunk 8778e23d; its prose says 0.1, which lamina reads as a misprint, `Kg14Params.X_INPUT`).
+KG14's drive .01 is printed in its eq 2 ([Kazerounian and Grossberg 2014](https://doi.org/10.3389/fpsyg.2014.01053), eq 2; the chunk holding eq 2 is not located here). Its prose says 0.1, which lamina reads as a misprint ([`Kg14Params.X_INPUT`](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/kg14/Kg14Params.java#L20)).

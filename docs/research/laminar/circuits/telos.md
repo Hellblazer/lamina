@@ -1,16 +1,16 @@
-Status: equations printed in T3 (Brown, Bullock and Grossberg 2004, numbered equations 1 to 56, all tags present, several lines garbled or duplicated); authors' C++ read for parameters, method only; lamina: not built.
+Status: equations printed in T3 ([Brown, Bullock and Grossberg 2004](https://doi.org/10.1016/j.neunet.2003.08.006), numbered equations 1 to 56, all tags present, several lines garbled or duplicated); authors' C++ read for parameters, method only; lamina: not built.
 
-# TELOS (Brown, Bullock and Grossberg 2004)
+# TELOS ([Brown, Bullock and Grossberg 2004](https://doi.org/10.1016/j.neunet.2003.08.006))
 
 TELOS is a model of how laminar frontal cortex, mainly the frontal eye fields (FEF), works with the basal ganglia (BG) to choose between a reactive saccade (an eye movement to a visible target) and a planned one (a movement prepared in advance, with the target chosen from memory or from a discrimination cue). The paper states the model as fourteen hypotheses (abstract, printed in T3). The BG are a set of subcortical nuclei that select among competing motor programs by opening a gate, and the gate here releases a saccade only once a plan is strong enough. TELOS is the model whose gate lisTELOS (listelos.md) takes over. Grossberg's 2021 review gives the name as "TElencephalic Laminar Objective Selector" (its Fig. 41 caption); the 2004 paper does not expand the acronym.
 
-## Papers and tumblers
+## Papers
 
-Brown, J. W., Bullock, D. and Grossberg, S. (2004), "How laminar frontal cortex and basal ganglia circuits interact to control planned and reactive saccades", Neural Networks 17, 471 to 510. Catalog tumbler 1.12.388. The T3 document is in knowledge__art-papers__voyage-context-3__v1, extracted by mineru, 186 chunks, indexed 2026-10-26. Catalog DOI 10.1016/j.neunet.2003.08.006.
+Brown, J. W., Bullock, D. and Grossberg, S. (2004), "How laminar frontal cortex and basal ganglia circuits interact to control planned and reactive saccades", Neural Networks 17, 471 to 510. The T3 document is in knowledge__art-papers__voyage-context-3__v1, extracted by mineru, 186 chunks, indexed 2026-10-26. Catalog DOI [10.1016/j.neunet.2003.08.006](https://doi.org/10.1016/j.neunet.2003.08.006).
 
-Year. The catalog and the T3 metadata both say 2003 (bib_year 2003), and the T1 note recorded 2003 for the same reason. The 2004 year is the issue year. Grossberg 2012 (the ART book, reference list) and Silver et al. 2011 both cite it as 2004, and the volume 17 pages 471 to 510 are the 2004 issue. The DOI suffix (2003.08) suggests the paper was published online in 2003. I resolve the year as 2004 for citation, and flag the catalog's bib_year 2003 as an online-year value to be annotated, not a different paper. The survey's 2004 is correct.
+Year. The catalog and the T3 metadata both say 2003 (bib_year 2003). The 2004 year is the issue year. Grossberg 2012 (the ART book, reference list) and [Silver et al. 2011](https://doi.org/10.1016/j.neunet.2011.10.004) both cite it as 2004, and the volume 17 pages 471 to 510 are the 2004 issue. The DOI suffix (2003.08) suggests the paper was published online in 2003. I resolve the year as 2004 for citation, and flag the catalog's bib_year 2003 as an online-year value to be annotated, not a different paper. The survey's 2004 is correct.
 
-Related T3 documents. Brown, Bullock and Grossberg 1999 (Journal of Neuroscience 19, 10502 to 10511, "How the basal ganglia use parallel excitatory and inhibitory learning pathways to selectively respond to unexpected rewarding cues"), indexed as a T3 document with a parameter table (chunks 9729c5fa and 6694d673). It is the learning model that TELOS's striatal weight rules build on, and it is a second source of constants, not checked here. Grossberg 2021 (1.12.351) gives TELOS in a summary figure. Silver et al. 2011 (1.12.404) cites TELOS for the BG consensus that gates a saccade.
+Related T3 documents. Brown, Bullock and Grossberg 1999 (Journal of Neuroscience 19, 10502 to 10511, "How the basal ganglia use parallel excitatory and inhibitory learning pathways to selectively respond to unexpected rewarding cues"), indexed as a T3 document with a parameter table (appendix). It is the learning model that TELOS's striatal weight rules build on, and it is a second source of constants, not checked here. [Grossberg 2021](https://doi.org/10.31083/j.jin.2021.01.406) gives TELOS in a summary figure. [Silver et al. 2011](https://doi.org/10.1016/j.neunet.2011.10.004) cites TELOS for the BG consensus that gates a saccade.
 
 ## Capability
 
@@ -61,7 +61,7 @@ The authors' code (map.params) gives the constants the code uses. For the printe
 | --- | --- | --- |
 | Eq 33: 70, 8, 2, 1.17 (striatal drive weights) | wt_plan_str_scale 70, wt_it_str_scale 8, wt_thal_str 2, wt_inh_str 1.17 | Yes |
 | Eq 33 and 27: 0.58 (striatal hyperpolarization constant) | bg_str_hyp 0.58 | Yes |
-| Eq 33: 50 (time scale of the thalamic-channel striatum) | bg_str_tau 50 | Yes; eq 27 uses 30 for the collicular channel, which the code does not reproduce by name |
+| Eq 33: 50 (time scale of the thalamic-channel striatum) | bg_str_tau 50 | Yes; eq 27 uses 30 for the collicular channel, which the code names wt_tau (in BG_STR_DIR_SC, map.cpp:1318) |
 | Eq 36: 0.46 and 0.25 (GPe tonic and STN) | wt_gpe_tonic 0.46, wt_stn_gpe 0.25 | Yes |
 | Eq 35: 0.77 and 2 (GPi tonic and STN) | bg_gp_tonic 0.77, wt_stn_gpi 2 | Yes |
 | Eq 35: 0.54 and 0.8 (GPi inhibition from striatum and GPe) | wt_str_gpi 0.54, wt_gpe_gpi 0.8 | Yes |
@@ -72,14 +72,14 @@ The authors' code (map.params) gives the constants the code uses. For the printe
 | Eq 14: 500 (plan layer rate) | cx_plan_tau 500 | Yes |
 | Eq 21: 125 and 0.6 (output layer rate and threshold) | cx_out_tau 125, cx_out_hyp 0.6 | Yes |
 | Eq 6: 25 (PPC rate, matched by number) | wt_tau_ppc 25 | Yes, by value |
-| Eq 11: 800 and 0.3 (SC inhibition by SNr, threshold 0.3) | wt_snr_sc 80, bg_snr_sc_thresh 0.3 | Partly: the code value is one tenth of 800, and the code's SC rate factor wt_tau_sc is 10. The product is 800 only if the SC equation multiplies by wt_tau_sc. Not checked. |
+| Eq 11: 800 and 0.3 (SC inhibition by SNr, threshold 0.3) | wt_snr_sc 80, bg_snr_sc_thresh 0.3 | Yes as a product: the SC equation (map.cpp:1373 to 1380) multiplies wt_tau_sc (10) by wt_snr_sc (80), giving 800. The threshold is bg_snr_sc_thresh. |
 | Eq 32: 100 (SNr rate) | wt_tau_gp 100 | Yes for the rate; the code's SNr equation uses this name at map.cpp around line 1365 |
 
 The code's map.params has 298 lines, most of them one name and one value. Many are not in the printed equations at all. They include the nonspecific arousal terms (na_*), the PFC what and mode streams (pfc_*, pfcmode_*), the SEF terms (sef_*, sefp_*, sefo_*), the output timing terms (oc_sac_dur, oc_burst_dur), the input timing terms (inp_*), the reinforcement terms (wt_alpha, wt_beta, wt_gamma and related), and the trace parameters (trace_alpha, cx_trace_*). The printed model has no nonspecific arousal: the words "nonspecific" and "arousal" appear in the printed text only for the layer VI arousal signal F^G.
 
 ## Authors' code
 
-Location: /Users/hal.hildebrand/git/grossberg-lab-code/telos (the local mirror of the Wayback snapshot dated 2024-04-15, as recorded in docs/research/oss-capability-sweep.md). Files: map.cpp (2,669 lines, the simulation class), map.params (298 lines of named constants, grouped by target cell), map.vars (state layout and the defines mapSize 3, numMaps 3, numGroups 3, numIT 5, featDim 2), makefile, COPYING (GPL-3), and a sim/ tree (libsim sources and XForms interface files). Headers say "Copyright (C) 2004 by Joshua W. Brown" and carry the GPL-3 notice.
+Location: the lab code mirror's telos directory, from the [Wayback snapshot dated 2024-04-15](http://ccsrv1.psych.indiana.edu/cclab/images/cclab_files/telos_gpl.tar.gz) (recorded in [docs/research/oss-capability-sweep.md](../../../research/oss-capability-sweep.md)). Files: map.cpp (2,669 lines, the simulation class), map.params (298 lines of named constants, grouped by target cell), map.vars (state layout and the defines mapSize 3, numMaps 3, numGroups 3, numIT 5, featDim 2), makefile, COPYING (GPL-3), and a sim/ tree (libsim sources and XForms interface files). Headers say "Copyright (C) 2004 by Joshua W. Brown" and carry the GPL-3 notice.
 
 What the code is. The file header describes it as the driver for "the basal ganglia multiple-mapping theory simulation". The class mapsim has a derivative function xdot (around map.cpp line 900) that computes every state variable, and a fourth-order Runge-Kutta integrator (the rk4 engine, around line 2504) advances the state. Parameters are read through the parameter object and the generated map.params.ini include at the start of xdot (around line 920). The code's model has three mappings (numMaps 3) with what and where streams. It contains the printed model's FEF, SC and BG terms, and also the nonspecific arousal, PFC and SEF terms listed above.
 
@@ -89,13 +89,13 @@ Use. The code is read for method and for the parameter values the paper leaves o
 
 ## lamina status and records
 
-Not built. No lamina RDR, module, or doc names TELOS (a search of docs/rdr, docs/research, docs/laminart, docs/cartword, docs/list-parse, docs/masking-field and docs/lightness for "telos" finds only the lisTELOS and oss-sweep references noted in listelos.md and the sweep). The survey (docs/research/laminar/sources.md) lists TELOS as not built, which is correct.
+Not built. No lamina RDR, module, or doc names TELOS (a search of [docs/rdr](../../../rdr), [docs/research](../../../research), [docs/laminart](../../../laminart), [docs/cartword](../../../cartword), [docs/list-parse](../../../list-parse), [docs/masking-field](../../../masking-field) and [docs/lightness](../../../lightness) for "telos" finds only the lisTELOS and oss-sweep references noted in listelos.md and the sweep). The survey ([docs/research/laminar/sources.md](../../../research/laminar/sources.md)) lists TELOS as not built, which is correct.
 
-The kit has the pathway types that TELOS's terms use, by the names in CLAUDE.md's architecture table: rectified terms ([x]^+ in most equations), Hill-type sigmoids (f^P, f^O, f^C with powers 8 and 10), gated and threshold terms (q(x, a) in eq 16), and habituative transmitters (V^X, B-bar). This match of term type to kit type is inferred from the names, not from a built test. A TELOS build would need the BG gate as a new assembly and the SC and thalamic stages, which are not in the kit.
+The kit has the pathway types that TELOS's terms use, by the names in [CLAUDE.md](../../../../CLAUDE.md)'s architecture table: rectified terms ([x]^+ in most equations), Hill-type sigmoids (f^P, f^O, f^C with powers 8 and 10), gated and threshold terms (q(x, a) in eq 16), and habituative transmitters (V^X, B-bar). This match of term type to kit type is inferred from the names, not from a built test. A TELOS build would need the BG gate as a new assembly and the SC and thalamic stages, which are not in the kit.
 
 ## Open questions
 
-Three constants disagree or are unresolved. The SC-to-SNr factor (800 printed, 80 in the code with a 10 rate factor) needs the SC equation in map.cpp to confirm the product. The striatal time scale differs between the two equations for the two channels (30 in eq 27, 50 in eq 33), and the code has one name for it (bg_str_tau = 50). The SNr coefficients 54 and 80 (eq 32, and Silver eq 37) are not in map.params under those values: 54 is absent, and 80 appears only as wt_snr_sc. The code's SNr equation was not traced to them.
+Two constants reconcile in the [map.cpp](http://ccsrv1.psych.indiana.edu/cclab/images/cclab_files/telos_gpl.tar.gz) code. The SC-to-SNr factor is 800 in print and wt_tau_sc times wt_snr_sc (10 times 80) in code. The striatal time scales are two channels: 30 for the collicular channel (wt_tau, eq 27) and 50 for the thalamic channel (bg_str_tau, eq 33). One constant stays open. The SNr coefficients 54 and 80 (eq 32, and Silver eq 37) are not in map.params under those values: 54 is absent, and 80 appears only as wt_snr_sc. The code's SNr equation was not traced to them.
 
 The learning constants of the 1999 Brown, Bullock and Grossberg model (its parameter table, indexed in T3) are not compared with the 2004 weight laws (eqs 52 to 56). Whether those constants are the source of the code's wt_* learning values is not checked.
 

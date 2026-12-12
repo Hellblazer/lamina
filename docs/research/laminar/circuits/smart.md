@@ -1,14 +1,14 @@
 Status: equations printed in T3 (cell-level only, Methods sections 4.2 to 4.8 and 4.10 to 4.11; most numbered equations present, a few garbled or missing); lamina: not built.
 
-# SMART (Grossberg and Versace 2008)
+# SMART ([Grossberg and Versace 2008](https://doi.org/10.1016/j.brainres.2008.04.024))
 
 SMART is the Synchronous Matching Adaptive Resonance Theory model. It takes the match-and-reset logic of adaptive resonance theory (ART, the theory in which a learned expectation is compared with the input, and a mismatch resets the search) and places it in a laminar thalamocortical circuit: six cortical layers, the thalamic nuclei that feed them, and the thalamic reticular nucleus (TRN, an inhibitory shell around the thalamus). Its cells are spiking neurons with multi-compartment dendrites, not the rate units that lamina's kit computes.
 
-## Papers and tumblers
+## Papers
 
-Grossberg, S. and Versace, M. (2008), "Spikes, synchrony, and attentive learning by laminar thalamocortical circuits", Brain Research. Catalog tumbler 1.12.348, DOI 10.1016/j.brainres.2008.04.024. The T3 document is in knowledge__art-papers__voyage-context-3__v1, extracted by mineru, 152 chunks, indexed 2026-10-27. The catalog and the document agree on authors, venue and year. The survey's 2008 date is correct.
+Grossberg, S. and Versace, M. (2008), "Spikes, synchrony, and attentive learning by laminar thalamocortical circuits", Brain Research, doi [10.1016/j.brainres.2008.04.024](https://doi.org/10.1016/j.brainres.2008.04.024). The T3 document is in knowledge__art-papers__voyage-context-3__v1, extracted by mineru, 152 chunks, indexed 2026-10-27. The catalog and the document agree on authors, venue and year. The survey's 2008 date is correct.
 
-Two later sources describe SMART without new equations. Grossberg 2021, "Attention: Multiple types, brain resonances, psychological functions, and conscious states" (1.12.351), gives SMART as a figure (its Fig. 36) and a summary paragraph. Grossberg 2025, the spiking neural network review in Brain Sciences, reprints the SMART diagram as Figure 11, which T3 marks as an image not indexed as text. The 2012 ART review (Neural Networks, 2012, "Adaptive Resonance Theory: How a brain learns to consciously attend, learn, and recognize a changing world") discusses the same nonspecific thalamic reset, without the SMART equations.
+Two later sources describe SMART without new equations. [Grossberg 2021](https://doi.org/10.31083/j.jin.2021.01.406), "Attention: Multiple types, brain resonances, psychological functions, and conscious states", gives SMART as a figure (its Fig. 36) and a summary paragraph. Grossberg 2025, the spiking neural network review in Brain Sciences, reprints the SMART diagram as Figure 11, which T3 marks as an image not indexed as text. The 2012 ART review (Neural Networks, 2012, "Adaptive Resonance Theory: How a brain learns to consciously attend, learn, and recognize a changing world") discusses the same nonspecific thalamic reset, without the SMART equations.
 
 ## Capability
 
@@ -54,13 +54,13 @@ The paper gives its cell parameters in Table 3 (passive properties of the cell s
 
 ## Authors' code
 
-No SMART code is in the local mirror (/Users/hal.hildebrand/git/grossberg-lab-code contains telos and hong-grossberg-2004-lightness only). The software sweep at docs/research/oss-capability-sweep.md records the lab page links as dead and lists TELOS and VisionModel as the archives it found. SMART is not among them.
+The lab code mirror has SMART's network file and the KInNeSS and SANNDRA source that run it, in [smart-versace-grossberg-2008](http://techlab.bu.edu/files/resources/software/Brain_Research_Paper_KINNESS_SMART_network.rar) (the same archive), added on 2026-12-12. Its equations were not read here. The software sweep at [docs/research/oss-capability-sweep.md](../../../research/oss-capability-sweep.md) records the lab page links as dead and lists TELOS and VisionModel as the archives it found; it does not list SMART.
 
 ## lamina status and records
 
-Not built. No RDR, module, or doc in lamina mentions SMART or Synchronous Matching ART. A text search of docs/rdr, docs/cartword, docs/laminart, docs/list-parse, docs/list-store-recall, docs/masking-field, docs/lightness and docs/fillingin finds only the word "smart" in prose. Lamina's kit is a rate kit: state is a float array, and the kernels compute shunting rate terms (CLAUDE.md, the architecture table). SMART's cells are spiking and multi-compartment, so a faithful build needs a cell model the kit does not have. That reading is inferred from the kit's description and the Methods, not from a test.
+Not built. No RDR, module, or doc in lamina mentions SMART or Synchronous Matching ART. A text search of [docs/rdr](../../../rdr), [docs/cartword](../../../cartword), [docs/laminart](../../../laminart), [docs/list-parse](../../../list-parse), [docs/list-store-recall](../../../list-store-recall), [docs/masking-field](../../../masking-field), [docs/lightness](../../../lightness) and [docs/fillingin](../../../fillingin) finds only the word "smart" in prose. Lamina's kit is a rate kit: state is a float array, and the kernels compute shunting rate terms ([CLAUDE.md](../../../../CLAUDE.md), the architecture table). SMART's cells are spiking and multi-compartment, so a faithful build needs a cell model the kit does not have. That reading is inferred from the kit's description and the Methods, not from a test.
 
-The T1 summary (scratch id 2ac896d0) ranks SMART first, described as the list-chunk to working-memory resonance. That description does not match the paper's content. SMART is a visual and thalamocortical match model, and nothing in its text concerns list chunks. The survey file (docs/research/laminar/sources.md) does not rank SMART: its shortlist puts lisTELOS first, and it says SMART "was considered and left off". The list-chunk resonance the survey wants is in cARTWORD and KG14, not here.
+A survey summary ([sources.md, corrections item 11](../sources.md#corrections-to-the-survey)) ranked SMART first, described as the list-chunk to working-memory resonance. That description does not match the paper's content. SMART is a visual and thalamocortical match model, and nothing in its text concerns list chunks. The survey file ([docs/research/laminar/sources.md](../../../research/laminar/sources.md)) does not rank SMART: its shortlist puts lisTELOS first, and it says SMART "was considered and left off". The list-chunk resonance the survey wants is in cARTWORD and KG14, not here.
 
 ## Open questions
 

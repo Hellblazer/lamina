@@ -4,9 +4,9 @@ Status: equations partly printed in T3 (two numbered equations in Bastos et al.;
 
 ## Papers and tumblers
 
-Bastos, A. M., Usrey, W. M., Adams, R. A., Mangun, G. R., Fries, P., and Friston, K. J. (2012). Canonical microcircuits for predictive coding. Neuron 76, 695 to 711, doi 10.1016/j.neuron.2012.10.038. Catalog tumbler 1.12.504, 98 chunks, indexed 2026-12-12 (doc id 75d34f0a in knowledge__art-papers__voyage-context-3__v1). The catalog file is the NIH author manuscript (PMC3777738), 47 pages. The survey (2026-12-12) recorded this paper as missing; it was added after the survey, and this file records the copy now in T3.
+Bastos, A. M., Usrey, W. M., Adams, R. A., Mangun, G. R., Fries, P., and Friston, K. J. (2012). Canonical microcircuits for predictive coding. Neuron 76, 695 to 711, doi [10.1016/j.neuron.2012.10.038](https://doi.org/10.1016/j.neuron.2012.10.038). 98 chunks, indexed 2026-12-12 in knowledge__art-papers__voyage-context-3__v1. The catalog file is the [NIH author manuscript (PMC3777738)](https://pmc.ncbi.nlm.nih.gov/articles/PMC3777738/), 47 pages. The [survey](../README.md) (2026-12-12) recorded this paper as missing; it was added after the survey, and this file records the copy now in T3.
 
-Douglas, R. J., and Martin, K. A. C. (2004). Neuronal circuits of the neocortex. Annual Review of Neuroscience 27, 419 to 451, doi 10.1146/annurev.neuro.27.070203.144152. Catalog tumbler 1.12.503, 90 chunks, indexed 2026-12-12 (doc id 9a858411). The running header in the T3 text matches the journal citation. The catalog entry does not record where this copy came from. The survey and the corpus-fill note said no legal free copy existed; that note predates this copy.
+Douglas, R. J., and Martin, K. A. C. (2004). Neuronal circuits of the neocortex. Annual Review of Neuroscience 27, 419 to 451, doi [10.1146/annurev.neuro.27.070203.144152](https://doi.org/10.1146/annurev.neuro.27.070203.144152). 90 chunks, indexed 2026-12-12. The running header in the T3 text matches the journal citation. The catalog entry does not record where this copy came from. The survey and the corpus-fill note said no legal free copy existed; that note predates this copy.
 
 ## Capability
 
@@ -14,7 +14,7 @@ Bastos et al. argue for a canonical cortical microcircuit, meaning one circuit o
 
 Douglas and Martin propose that the same laminar and tangential organization of spiny excitatory neurons, and the same patterns of smooth inhibitory neurons, appear wherever neocortex has been examined. Their functional model (Section "An Anatomical Model of Cortical Function") has superficial pyramidal cells in a patch receive feedforward input, feedback from deep pyramidal cells beneath the patch and from neighboring superficial patches, and cooperate to select one interpretation of their input. It is an anatomical model, not a fitted simulation.
 
-What the Grossberg 2021 paper says about Bastos et al. is in canonical-laminar-circuit.md. Section 3.8 of that paper cites Bastos et al. (2012, p. 698) for the claim that feedback connections "convey predictions from higher cortical areas to suppress prediction errors in lower areas", and argues that such top-down signals are suppressive only, while the ART on-center is modulatory. The 2021 paper therefore treats Bastos et al. as a contrasting model, not as a special case.
+What the [Grossberg 2021 paper](https://doi.org/10.3389/fnsys.2021.650263) says about Bastos et al. is in [canonical-laminar-circuit.md](canonical-laminar-circuit.md). Section 3.8 of that paper cites Bastos et al. (2012, p. 698) for the claim that feedback connections "convey predictions from higher cortical areas to suppress prediction errors in lower areas", and argues that such top-down signals are suppressive only, while the ART on-center is modulatory. The 2021 paper therefore treats Bastos et al. as a contrasting model, not as a special case.
 
 ## Layer and pathway structure
 
@@ -50,14 +50,14 @@ None for either paper. Neither paper links model code, and the survey found no c
 
 ## lamina status and records
 
-lamina has no predictive-coding code. A search of `src/main/java` for "predictive" and "prediction error" finds no match. The canonical layer roles in lamina (`Layer6`, `Layer4`, `Layer23`) are not labeled as error or prediction units, and the lamina records do not assign them that role. The docs and survey mention Bastos et al. only in the research folder (docs/research/oss-capability-sweep.md and docs/research/laminar/sources.md).
+lamina has no predictive-coding code. A search of `src/main/java` for "predictive" and "prediction error" finds no match. The canonical layer roles in lamina (`Layer6`, `Layer4`, `Layer23`) are not labeled as error or prediction units, and the lamina records do not assign them that role. The docs and survey mention Bastos et al. only in the research folder ([docs/research/oss-capability-sweep.md](../../oss-capability-sweep.md) and [docs/research/laminar/sources.md](../sources.md)).
 
-The two accounts put the populations in different places. Bastos et al. put predictions in deep layers and prediction errors in superficial layers. Grossberg 2021 puts the top-down expectation in layer 6 (the ART Matching Rule), which is in the deep layers, and puts bipole grouping in layer 2/3, which is superficial. The two agree on where top-down expectations sit. They disagree on what layer 2/3 carries: prediction errors for Bastos, boundary groupings for Grossberg, and the 2021 paper does not call them errors. The mapping is an inference from the two texts and is not a checked claim.
+The two accounts put the populations in different places. Bastos et al. put predictions in deep layers and prediction errors in superficial layers. [Grossberg 2021](https://doi.org/10.3389/fnsys.2021.650263) puts the top-down expectation in layer 6 (the ART Matching Rule), which is in the deep layers, and puts bipole grouping in layer 2/3, which is superficial. The two agree on where top-down expectations sit. They disagree on what layer 2/3 carries: prediction errors for Bastos, boundary groupings for Grossberg, and the 2021 paper does not call them errors. The mapping is an inference from the two texts and is not a checked claim.
 
 ## Open questions
 
 Whether lamina's layer 2/3 and layer 6 roles, which the code labels as drives and modulation rather than errors and predictions, should be tested against the frequency asymmetry the review derives. Nothing in lamina tests it.
 
-Whether the modulatory-versus-suppressive dispute in Section 3.8 of the 2021 paper can be decided by a lamina experiment. The 2021 paper proposes one: look for an on-center that becomes driving with matched bottom-up input. lamina's layer 6 to layer 4 path is the driving term printed in the LAMINART equations (RDR-095, Gap 5), so the question is open in the code as well.
+Whether the modulatory-versus-suppressive dispute in Section 3.8 of the [2021 paper](https://doi.org/10.3389/fnsys.2021.650263) can be decided by a lamina experiment. The 2021 paper proposes one: look for an on-center that becomes driving with matched bottom-up input. lamina's layer 6 to layer 4 path is the driving term printed in the LAMINART equations ([RDR-095](../../../rdr/RDR-095-laminart-on-the-laminar-kit.md), Gap 5), so the question is open in the code as well.
 
 Equation (1) of Bastos et al. could not be read in full from T3. A reading from the PDF would need a browser-side copy, which this session did not make.
