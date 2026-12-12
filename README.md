@@ -2,18 +2,35 @@
 
 [![CI](https://github.com/Hellblazer/lamina/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/Hellblazer/lamina/actions/workflows/ci.yml)
 
-A Java library for building Stephen Grossberg's laminar cortical circuits and the adaptive resonance
-models around them. Every model is a numerical integration of published equations, term by term, and is
-tested against the paper's equations and figures rather than tuned to look right.
+![lamina: a modular implementation of Grossberg's laminar cortex](docs/figures/social-card/social-card.png)
 
-The library builds the six-layered cortical circuit once, as reusable parts: one class per layer role
-(layer 6, layer 4, layers 2/3), typed pathway terms, cortical areas, and the projections between them. A
-circuit from a paper is an assembly of those parts with the paper's parameters. The first assembly is
-cARTWORD, Grossberg and Kazerounian's model of conscious speech perception and phonemic restoration
-([JASA 130(1), 440-460, 2011](https://doi.org/10.1121/1.3589258)); the same layer classes run both of
-its cortical areas.
+lamina is a modular Java implementation of Stephen Grossberg's laminar cortex. It builds the six-layered
+cortical circuit once, as reusable parts (one class per layer role, typed pathway terms, cortical areas and
+the projections between them), and assembles published circuits from those parts with each paper's
+parameters. The same layer classes run vision, working memory and list learning.
+
+Every model integrates the published equations term by term and is tested against the paper's equations
+and qualitative claims, not tuned to look right. Where a circuit needs something the paper does not print,
+the code records the departure, and the printed reading stays the default.
 
 The API is not yet stable.
+
+## What it does
+
+| Capability | Circuit | Verdict | Record |
+| --- | --- | --- | --- |
+| Groups dots into contours, completes a line across a gap, lets attention enhance a target | LAMINART (Raizada and Grossberg 2001) | Met at two orientations, five levers off print | [`docs/laminart`](docs/laminart) |
+| Fills brightness in up to a boundary and stops at it | Surface filling-in (Fang and Grossberg 2009) on LAMINART's boundary | Met | [`docs/fillingin`](docs/fillingin) |
+| Discounts the illuminant, anchors white, shows simultaneous contrast | Lightness front end (Hong and Grossberg 2004) | Partly met | [`docs/lightness`](docs/lightness) |
+| Holds a list in working memory and recalls it in order | LIST PARSE (Grossberg and Pearson 2008) | Partly met | [`docs/list-parse`](docs/list-parse) |
+| Picks the chunk for a list among thousands | KG14 masking field (Kazerounian and Grossberg 2014) | Partly met | [`docs/masking-field`](docs/masking-field) |
+| Learns a chunk for each list from untrained weights | KG14 with ART search | Met (205 lists) | [`docs/masking-field`](docs/masking-field) |
+| Stores a list under its chunk and replays it from the chunk alone | KG14 into LIST PARSE layer 6, motor replay | Met (300 of 300 lists) | [`docs/list-store-recall`](docs/list-store-recall) |
+| Recognizes words and restores a phoneme masked by noise | cARTWORD (Grossberg and Kazerounian 2011) | Partly met | [`docs/cartword`](docs/cartword) |
+
+"Partly met" means some declared tests hold and some do not. The [capability scoreboard](docs/README.md)
+says which, with the bar each circuit was held to and its departures from print. Laminar resonance between
+list chunks and working memory is the work in progress ([RDR-103](docs/rdr/RDR-103-laminar-resonance-between-list-chunks-and-working-memory.md)).
 
 ## The circuit
 
@@ -23,7 +40,7 @@ receives.
 
 ![One cortical area: layers 6, 4 and 2/3 and the pathways between them](docs/figures/laminar-column.svg)
 
-cARTWORD uses two such areas: an item area driven by the acoustic input, and a list-chunk area whose
+cARTWORD, the first assembly, uses two such areas: an item area driven by the acoustic input, and a list-chunk area whose
 layers 2/3 form a masking field. The chunks' total activity G opens the top-down path from the upper
 area back to the item area's layer 6.
 
@@ -145,11 +162,9 @@ figure does not follow from the printed equations.
 
 ## Design records
 
-`docs/rdr` holds the design records (RDRs). RDR-093 is the design of the cortical library and the
-record of how it was built and measured.
-
-The capability scoreboard, with each circuit's verdict, the bar it was held to and the departures from print, is in
-[`docs/README.md`](docs/README.md).
+`docs/rdr` holds the design records (RDRs), one per circuit or kit change, with an index in
+[`docs/rdr/README.md`](docs/rdr/README.md). RDR-093 is the design of the cortical library and the record of how
+it was built and measured.
 
 ## Provenance
 
