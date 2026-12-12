@@ -46,8 +46,6 @@ public final class ListParseLearningProtocol {
 
     /** RDR-099 G08 protocol: 100 presentations. */
     public static final int PRESENTATIONS = 100; // engineering: RDR-099 pre-declared criteria (G08 check), 100 presentations
-    /** RDR-099 G08 protocol: a checkpoint after every this many presentations. */
-    public static final int CHECKPOINT_PRESENTATIONS = 10; // engineering: RDR-099 pre-declared criteria (G08 check), 11 checkpoints over 100
 
     private ListParseLearningProtocol() {}
 

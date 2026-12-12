@@ -6,11 +6,10 @@ masking-field-formulations-survey`) found that only LIST PARSE prints every
 constant of its working memory and masking field. That is Appendix A.3–A.5,
 eqs 2–8, checked against the PDF.
 
-Classes:
-- `ListParseMaskingField` (eqs 4–8);
-- `ListParseCircuit` (working memory plus field, Euler step);
-- `ListParseWorkingMemory`, which was already in dyad, gains the eq 3 term from
-  chunks to layer 6.
+Classes at the time: `ListParseMaskingField` (eqs 4–8), `ListParseCircuit` (working memory plus
+field, Euler step) and `ListParseWorkingMemory` (gains the eq 3 term from chunks to layer 6). RDR-099
+Phase 4 (749fa6c) deleted them. The circuit is now `cortical.listparse.ListParseKitCircuit` with
+`ListParseParams`, checked by `ListParseKitTest` and `dynamics/ListParseChunkFieldSolverTest`.
 
 ## Readings
 
