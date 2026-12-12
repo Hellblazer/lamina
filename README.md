@@ -9,10 +9,6 @@ cortical circuit once, as reusable parts (one class per layer role, typed pathwa
 the projections between them), and assembles published circuits from those parts with each paper's
 parameters. The same layer classes run vision, working memory and list learning.
 
-Every model integrates the published equations term by term and is tested against the paper's equations
-and qualitative claims, not tuned to look right. Where a circuit needs something the paper does not print,
-the code records the departure, and the printed reading stays the default.
-
 The API is not yet stable.
 
 ## What it does
