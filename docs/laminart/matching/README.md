@@ -59,17 +59,27 @@ The capability record gives two attention gains for `core5-cg4` that disagree. I
 
 ## Verdicts
 
-Property 1, top-down alone is only modulatory: holds in z and is incomplete in y. The prime alone gives z well under the threshold of 0.2 and layer 4 y of 0.027, about 6% of the bottom-up y. Layer 4 is not silent under the prime, but it does not fire the output stage above threshold.
+Property 1, top-down alone is only modulatory: holds. The test is the 2001 one: feedback may give a weak layer 4 response, provided layer 2/3 stays below its output threshold. The prime alone gives mean z 0.043 and largest off-bar z 0.070. The printed threshold is Gamma = 0.2 (`LaminartCircuit` THETA_F), and core5-cg4 moves it to 0.2582 (`LaminartKitSetting` `gam=0.2582`). Both values are above 0.070, so the verdict holds at either. Layer 4 y is 0.027, about 6% of bottom-up y, which the sources describe as slightly above zero.
 
 Property 2, matched bottom-up is enhanced: partly holds. Layer 6 is enhanced (+1.2% in V1, +3.7% in V2) and layer 2/3 z rises by 0.3%. Layer 4 y falls by 3.4%. The enhancement reaches the output only weakly. The sources read do not state that layer 4 must rise on a matched input. The 2021 account makes the on-centre a balance of excitation and inhibition, so the fall in y is a result to explain, not by itself a failure. Under eq 18 the prime raises Q (the inhibition through m and W+) more than it raises P (the excitation eta+ x), so the net effect on y is negative.
 
-Property 3, unmatched bottom-up is suppressed: not tested. Bar B under a prime on bar A is equal to bottom-up alone to the six printed decimals in y, z and x1. That is a null result at a geometry that cannot test suppression. In the seed records the bars sit about 23 columns apart (seed 0: columns 3 and 35). The W+ kernel for r = 1 to k = 1 is 13 by 13 (its header in `src/main/resources/com/hellblazer/lamina/cortical/laminart/kernels/w-plus-r1-k1.txt`), with nonzero entries out to six pixels from the centre. Bar B lies outside that reach in every seed. An unchanged B is the expected outcome, so the off-surround is untested at a separation the kernel can reach.
+Property 3, unmatched bottom-up is suppressed: not tested. The sources give the suppression through the 6-to-4 off-surround, so it needs an unmatched input inside the W+ reach. Bar B under a prime on bar A is equal to bottom-up alone to the six printed decimals in y, z and x1. That is a null result at a geometry that cannot test suppression. In the seed records the bars sit about 23 columns apart (seed 0: columns 3 and 35). The W+ kernel for r = 1 to k = 1 is 13 by 13 (its header in `src/main/resources/com/hellblazer/lamina/cortical/laminart/kernels/w-plus-r1-k1.txt`), with nonzero entries out to six pixels from the centre. Bar B lies outside that reach in every seed. An unchanged B is the expected outcome, so the off-surround is untested at a separation the kernel can reach.
 
 ## What it would take
 
 The rule has the right ingredients on paper: the top-down term enters layer 6 (eq 14 V21), layer 6 gates layer 4 through eta+ x (eq 18), and layer 4 interneurons m are driven by layer 6 (eq 19). What the probes show is that the layer 4 readout is dominated by the inhibitory path, and that the suppression of unmatched input is not reached. Two candidate causes follow from the equations and need a check before a circuit change is proposed: the spatial extent of the m inhibition on y, and whether the printed eq 18 gating needs a multiplicative match term that the additive P in eq 18 does not give.
 
 A capability bar for the matching rule would need, on one setting: Property 1 with layer 4 below a stated threshold under the prime alone; Property 2 with layer 4 y higher on the matched bar than on bottom-up alone, at a stated significance; Property 3 with a measured reduction of an unmatched input placed a few pixels from the primed centre, inside the reach of the off-surround kernel, with the geometry stated per seed. The circuit change, if the checks support one, belongs in a draft RDR. None is drafted in this note.
+
+## Theory seat's answers
+
+The lamina-grossberg seat answered three questions from the T3 store on 2026-12-12. Its report is not re-read here; the passages it cites are in T3 under the chunk ids it gave. The answers, in short:
+
+- Property 1: met under the 2001 criterion. The seat finds no numeric layer 4 threshold in the sources; the test is layer 2/3 against Gamma (0.2 in that paper).
+- Property 2: the sources state layer 4 enhancement in words ("enhance existing activity"), and the simulated case is enhancement against a competing distractor, not against a lone target. No source in the seat's reading requires layer 4 to rise on an isolated matched bar. The seat reads the 3.4% fall as the off-surround term growing faster than the excitation when the prime is at least as wide as W+. That is a hypothesis. The check it proposes is a prime narrower than the W+ width, or the Reynolds pair configuration.
+- Property 3: the sources give no separation in pixels. The seat puts the unmatched bar within about 6 px of the primed location, and says 23 columns apart can show only independence.
+
+These answers change two things. Property 3 has a test named: an unmatched bar within 6 px. Property 2's explanation has a check to run before it is treated as more than a hypothesis.
 
 ## Relation to RDR-101
 
