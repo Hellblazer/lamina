@@ -1,35 +1,19 @@
-# lamina docs
+# Scoreboard
 
-Records of the work on the capabilities of the laminar kit. Each circuit has a directory with the declared bar it is expected to meet, the test and perf runs and finally a verdict on the circuit. We track design decisions and research direction as RDRs in [`rdr/`](rdr/) (index in [`rdr/README.md`](rdr/README.md)); the [repository README](../README.md) covers the library itself.
+Where each circuit stands. Every circuit is built from the paper's printed equations and tested against what the paper says it can do, with the tests written down before the runs. Where we had to change the paper's model to make something work, the change is optional and the paper's version stays the default. Each circuit's own page has the full record; the design decisions are in the [RDRs](rdr/README.md).
 
-Since [RDR-100](rdr/RDR-100-printed-equations-as-the-spec.md) a circuit is judged on its printed equations and on the paper's qualitative claims, not on whether it reproduces a figure. A departure from print is recorded where the code departs, and print stays the default of every constructor.
+| Circuit | Verdict | What it does | What it does not do | Next |
+| --- | --- | --- | --- | --- |
+| [cARTWORD](cartword/README.md) | Partly met | Recognizes a word from its sounds, restores a sound masked by noise, and lets a later sound change how an earlier one is heard. | Restoration only works with the paper's noise if we add a threshold on the item signal. It also loses the word over a long silence, and noise alone can produce a word. | none |
+| [LIST PARSE](list-parse/README.md) | Partly met | Holds a list of up to four items and recalls it in order, with no repeats. Its timing between recalled items matches the paper's Figure 15. | Lists that repeat an item fail unless we add a front end that the paper does not have. | none |
+| [List-chunk learning](masking-field/rdr-099/capability/README.md) | Met | Starting from untrained weights, learns one chunk for each of 205 lists, with a teacher naming the list. | It needs the teacher. | lamina-0la |
+| [List store and recall](list-store-recall/README.md) | Met | Stores each learned list under its chunk; cueing the chunk alone replays the list in order (300 of 300). | Working memory does not yet feed back to the chunks, and storing only works with the paper's top-down term left out. | Close that loop ([RDR-103](rdr/RDR-103-laminar-resonance-between-list-chunks-and-working-memory.md)) |
+| [LAMINART](laminart/README.md) | Met, with five settings changed | Groups dots into lines, completes a line across a gap, lets attention boost a target, and prefers a smooth contour to a sharp one. | It runs at two orientations; the twelve-orientation version is on hold. With the paper's own settings it does not reproduce two of its figures. | none |
+| [KG14 masking field](masking-field/README.md) | Partly met | Picks the right list chunk among hundreds; after the commitment fix, learned weights are exact at up to 1,099 chunks. | At 2,080 chunks and more, a chunk for a longer list can win, unless the masking pool is normalized for size, which the paper does not do. | Learned runs at 8 and 9 items (lamina-8t0) |
+| [Filling-in](fillingin/README.md) | Met | Brightness spreads inside a closed boundary and stops at it (24 of 24 shapes), leaks through a gap, and matches the lightness model. | It uses LAMINART's boundary, which is slow on large images (minutes to hours). | none |
+| [Lightness](lightness/README.md) | Partly met | Ignores the overall light level, makes the lightest patch white, and shows simultaneous contrast. | It misses four anchoring effects, among them the effect of a black frame. | none |
 
-### Words used in these records
-
-- Print, printed: the equations and constants exactly as the paper publishes them. Each paper's print is the spec the kit implements, term by term ([RDR-100](rdr/RDR-100-printed-equations-as-the-spec.md)).
-- Reading: the kit's choice where print is silent or ambiguous (an unprinted constant, a garbled table, prose that disagrees with an equation). Each reading is recorded, often as an open reading `OR-n` in the RDR.
-- Departure, off print: a place where the code differs from print on purpose. It is recorded where the code departs, and the printed reading stays the constructor's default.
-- Engineered: a departure that adds something the paper does not have (a threshold, a normalization, a front end), chosen to make a capability work.
-- Lever: one setting moved off print, such as a gain or a scale. A named setting like `core5-cg4` is a bundle of levers.
-- Calibrated: a constant set by a stated rule on held-out data, not read from print.
-- Bar: the test a circuit is held to, declared from the paper's text before the runs; Met means the bar holds, Partly met means some of its tests hold.
-
-## Capability scoreboard, 2026-12-12
-
-Each verdict is the newest one in the circuit's own README. "Partly met" means some of the declared tests hold and some do not; the details below say which.
-
-| Circuit (RDR) | Verdict | What the circuit does and does not do | Next |
-| --- | --- | --- | --- |
-| [cARTWORD](cartword/README.md) ([093](rdr/RDR-093-laminar-cortical-module.md)) | Partly met | Learns and picks the word; fills in a phoneme masked by noise and lets later sound revise an earlier percept, but only with the one-fifth deterministic noise, which passes because the two rival chunks see bit-identical input; it is not the paper's noise. With the paper's random noise (one random feature at a time) those two need an engineered fix (an item signal with a threshold). Fails to hold a word across a long silence, and noise alone wrongly produces a word. | none |
-| [LIST PARSE](list-parse/README.md) ([094](rdr/RDR-094-list-parse-on-the-laminar-kit-and-selectivity-at-scale.md)) | Partly met | Recalls lists of up to four items in order, with the right error pattern and no repeats. Lists with a repeated item fail as printed and work only through an engineered front end. All five timing intervals of Figure 15 are within .5 units under the performance readout of lamina-0la. | none |
-| [List-chunk learning](masking-field/rdr-099/capability/README.md) ([099](rdr/RDR-099-list-chunk-learning-from-naive-weights-on-the-kit.md)) | Met | Learns a chunk for every one of 205 lists, in the right order, from untrained weights, with a teacher. | lamina-0la |
-| [List store and recall](list-store-recall/README.md) ([102](rdr/RDR-102-list-store-and-recall.md)) | Met | After KG14 has learned a chunk for each list (every ordered list of 1 to 5 of 6 items, 1,236 chunks) and an outstar has stored each list's row from its chunk into LIST PARSE layer 6, cueing one chunk cell with working memory empty replays that list in order: 300 of 300 lists exact (30 draws of 10 lists, Wilson [.959, 1.000]), the same under held noise; with the store zeroed, or an unlearned chunk cued, nothing is performed. The frozen field recognizes 269 of 300 lists. Layer 6 does not feed back to the chunks, and the outstar is taught with eq 3's top-down term left out: with the term on, replay falls to 0 of 80. | [RDR-103](rdr/RDR-103-laminar-resonance-between-list-chunks-and-working-memory.md), draft: close the loop from layer 6 to the chunks (lamina-uii) |
-| [LAMINART](laminart/README.md) ([095](rdr/RDR-095-laminart-on-the-laminar-kit.md) to [098](rdr/RDR-098-laminart-combined-levers-w-minus-and-stable-states.md), [100](rdr/RDR-100-printed-equations-as-the-spec.md)) | Met at 2 orientations, five levers off print | Groups dots into lines, completes a line across a gap, lets attention enhance a target, and prefers a smooth contour (bend of 30 degrees) over a sharper one (60 degrees) on the redesigned contour stimulus c2b4. The first stimulus, c2b3, was not matched in drive or tuned at the plane spacing; the 6-orientation build had code defects. The 12-orientation version ([RDR-101](rdr/RDR-101-laminart-at-twelve-orientations-with-cross-orientation-controls.md)) is deferred: K = 2 meets the bar and twelve orientations are an extension nothing depends on. | none |
-| [KG14 masking field at scale](masking-field/README.md) | Partly met | With hand-set weights, picks the exact list chunk among 205. At 2,080 and 3,609 chunks (8 and 9 items) a chunk for a longer list steals the win on some list lengths, and no single value of the masking gain H is exact from 64 to 3,609 chunks; a size-normalized masking pool is exact there and is an engineered departure. With learned weights it confused item order at 6 and 7 items until the commitment fix (lamina-nao); after it, every list is exact at 516 and 1,099 chunks (cause below). | n = 8 and 9 learned runs are under way, on the learner before the commitment fix (lamina-8t0) |
-| [Filling-in](fillingin/README.md) | Met | Brightness stays inside a closed boundary (24 of 24 shapes), leaks through a gap, and matches the lightness model (121 of 138 patches within 0.10 of white, and the order of patches). The boundary is LAMINART's by default, with its setting and two gains engineered. The simpler boundary from the lightness contrast is an option and leaks out of 3 of 24 closed shapes. | none |
-| [Lightness](lightness/README.md) | Partly met | Ignores the overall illumination level, anchors the lightest patch to white, and shows simultaneous contrast. Misses four anchoring effects, among them the effect of a black frame and a configuration effect, which comes out as no effect. | none |
-
-### Details
+## Details
 
 #### [cARTWORD](cartword/README.md) ([093](rdr/RDR-093-laminar-cortical-module.md))
 
