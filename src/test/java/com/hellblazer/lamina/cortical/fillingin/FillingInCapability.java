@@ -62,8 +62,8 @@ final class FillingInCapability {
 
         Models(int n) {
             fe = new LightnessFrontEnd(LP, n, n);
-            gated = new SurfaceLightness(LP, PRINTED, n, n);
-            ungated = new SurfaceLightness(LP, PRINTED.ungated(), n, n);
+            gated = SurfaceLightness.lightnessContrast(LP, PRINTED, n, n); // D1: the first scored run's boundary, named since LAMINART became the default
+            ungated = SurfaceLightness.lightnessContrast(LP, PRINTED.ungated(), n, n);
         }
     }
 

@@ -2,12 +2,14 @@
 package com.hellblazer.lamina.cortical.fillingin;
 
 import com.hellblazer.lamina.cortical.laminart.LaminartCircuit;
+import com.hellblazer.lamina.cortical.laminart.LaminartCore5Cg4;
 import com.hellblazer.lamina.cortical.laminart.LaminartLattice;
+import com.hellblazer.lamina.cortical.laminart.LaminartOrientations;
 
 import java.util.Arrays;
 
 /**
- * The boundary of the surface stage from LAMINART (departure D1 of docs/fillingin/README.md, lifted): Y of eq 6 is the
+ * The boundary of the surface stage from LAMINART (departure D1 of docs/fillingin/README.md, lifted; the default boundary of {@link SurfaceLightness}): Y of eq 6 is the
  * layer 2/3 output of V2 summed over orientation, {@code Y_ab = gain * mean over the 2 x 2 cells around the corner of
  * sum_k [z_V2,k - Gamma]+}.
  *
@@ -20,11 +22,33 @@ import java.util.Arrays;
  *
  * <p>The circuit is driven to rest on one image at a time: it is zeroed, loaded with {@code image} (no attention), and
  * stepped at {@code dt} until the largest per-step |dz|/dt over both areas is at most {@code rateTol}, or {@code capT}
- * (the stop rule of the LAMINART capability runs, {@code LaminartCapabilityKit.drive}, including its five-step minimum). The circuit is built by the
- * caller (its kernels are data owned by the LAMINART tests) with batch 1 on a lattice of {@code rows x cols} cells.
+ * (the stop rule of the LAMINART capability runs, {@code LaminartCapabilityKit.drive}, including its five-step minimum). The circuit has batch 1 on a lattice of {@code rows x cols} cells; {@link #core5Cg4}
+ * builds the default one, and a caller may pass its own.
  * Not thread safe: one instance per thread.
  */
 public final class LaminartBoundary {
+
+    /**
+     * The input gain of the default boundary: the circuit's input is the front end's S times this. Set on four held-out squares
+     * (seeds 9000 to 9003; docs/fillingin/README.md, "The wiring"): below 6 a weak square forms no wall, 6 to 10 close all four.
+     */
+    public static final float INPUT_GAIN = 10f; // engineering: held-out squares, g_in
+
+    /** The output gain of the default boundary: Y = this times the mean of F over the four cells around a corner (README, L5). */
+    public static final float OUTPUT_GAIN = 5.6f; // engineering: held-out squares, g_out (1.5 / median weakest link 0.267)
+
+    /** The cap on settle time of the default boundary, in time units at dt 0.1 (the F3 rerun of 2026-12-10, lamina-y7q). */
+    public static final float CAP_T = 10000f; // engineering: the cap under which F3a held, 121 of 138
+
+    /**
+     * The default boundary on a {@code rows x cols} lattice: the {@code core5-cg4} kit circuit ({@link LaminartCore5Cg4}) with
+     * its own Gamma, dt and stop rule, {@link #OUTPUT_GAIN} and the cap {@link #CAP_T}. The input gain {@link #INPUT_GAIN}
+     * belongs to the caller of {@link #compute}.
+     */
+    public static LaminartBoundary core5Cg4(int rows, int cols) {
+        return new LaminartBoundary(LaminartCore5Cg4.circuit(rows, cols), new LaminartLattice(rows, cols, LaminartOrientations.PRINT_ORIENTATIONS),
+                                    LaminartCore5Cg4.GAMMA, OUTPUT_GAIN, LaminartCore5Cg4.DT, LaminartCore5Cg4.RATE_TOL, CAP_T);
+    }
 
     private final LaminartCircuit circuit;
     private final int rows, cols, nk, z1, z2;
@@ -129,6 +153,12 @@ public final class LaminartBoundary {
 
     /** The F plane, sum over orientation, before the lattice shift (zero-copy; valid after {@link #read}). */
     public float[] outputPlane() { return f; }
+
+    /** The scale from sum_k F to Y. */
+    public float gain() { return gain; }
+
+    /** The cap on settle time. */
+    public float capT() { return capT; }
 
     /** Time at which the last {@link #settle} stopped. */
     public float lastT() { return lastT; }

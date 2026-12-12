@@ -11,9 +11,17 @@ import com.hellblazer.lamina.cortical.lightness.LightnessParams;
  * (eq 4), gated by a boundary signal (eqs 6, 7), and the filled-in activity is anchored to white by the BHLAW
  * shortcut (A27-A31) to give the surface lightness.
  *
+ * <p>The boundary is LAMINART's by default: V2 layer 2/3 of the {@code core5-cg4} circuit, driven by S times
+ * {@link LaminartBoundary#INPUT_GAIN}, read at {@link LaminartBoundary#OUTPUT_GAIN} and settled to the cap
+ * {@link LaminartBoundary#CAP_T} ({@link LaminartBoundary#core5Cg4}); that is the setting, gain set and cap that held F1 to
+ * F3 in docs/fillingin/README.md. It is engineered (the setting moves levers off print, the gains were fitted on held-out
+ * squares). It costs thousands of circuit steps per display, and a circuit's memory per stage (1.4 GB at 200 x 200).
+ * {@link #lightnessContrast} is the explicit option for the lightness stage's own edge signal (departure D1), which costs
+ * one conjugate-gradient solve and does not close low-contrast walls.
+ *
  * <pre>
  *   S, M    from the front end (A4, A18)
- *   Y       the boundary, from S by {@link LightnessBoundary} (interim) or supplied by the caller (a LAMINART boundary)
+ *   Y       the boundary: LAMINART V2 from S x gain (the default), {@link LightnessBoundary} from S (the option), or supplied by the caller
  *   r       {@link BoundaryGate}(Y)                      (eqs 6, 7)
  *   F       equilibrium of eq 4 with X = M                {@link SurfaceFillIn}
  *   lightness = anchor(F)                                 (A27-A31 on F in place of M)
@@ -21,18 +29,39 @@ import com.hellblazer.lamina.cortical.lightness.LightnessParams;
  *
  * <p>The anchoring is the front end's own class on the filled-in activity, so the lightness of this stage and the
  * lightness of the front end ({@link LightnessFrontEnd#lightness}) differ only by the filling-in. Buffers
- * preallocated; no call allocates.
+ * preallocated; with the lightness-contrast boundary no call allocates, and with the LAMINART boundary only the
+ * circuit's settle allocates (a scratch of two planes per call of {@link LaminartBoundary#advance}). Not thread safe.
  */
 public final class SurfaceLightness {
 
-    private final LightnessBoundary edges;
+    private final LightnessBoundary edges; // null when the boundary is LAMINART's
+    private final LaminartBoundary laminart; // null when the boundary is the lightness contrast
+    private final float inputGain;
+    private final float[] laminartInput;
     private final BoundaryGate gate;
     private final SurfaceFillIn fill;
     private final BhlawAnchoring anchoring;
     private final float[] boundary, lightness;
 
+    /** The stage with the default boundary: LAMINART at {@code core5-cg4}, gains and cap as recorded ({@link LaminartBoundary#core5Cg4}). */
     public SurfaceLightness(LightnessParams lp, FillingInParams fp, int rows, int cols) {
-        this.edges = new LightnessBoundary(lp, rows, cols);
+        this(lp, fp, rows, cols, LaminartBoundary.core5Cg4(rows, cols), LaminartBoundary.INPUT_GAIN);
+    }
+
+    /** The stage with the lightness stage's own edge signal as the boundary (departure D1): no circuit, one solve per display. */
+    public static SurfaceLightness lightnessContrast(LightnessParams lp, FillingInParams fp, int rows, int cols) {
+        return new SurfaceLightness(lp, fp, rows, cols, null, 0f);
+    }
+
+    /**
+     * The stage with {@code source} as its boundary, driven by S times {@code inputGain}; {@code source} null is the lightness
+     * contrast.
+     */
+    public SurfaceLightness(LightnessParams lp, FillingInParams fp, int rows, int cols, LaminartBoundary source, float inputGain) {
+        this.edges = source == null ? new LightnessBoundary(lp, rows, cols) : null;
+        this.laminart = source;
+        this.inputGain = inputGain;
+        this.laminartInput = source == null ? null : new float[rows * cols];
         this.gate = new BoundaryGate(fp, rows, cols);
         this.fill = new SurfaceFillIn(gate);
         this.anchoring = new BhlawAnchoring(lp, rows, cols);
@@ -43,12 +72,28 @@ public final class SurfaceLightness {
     /** The boundary lattice (zero-copy): the caller may edit it between {@link #computeBoundary} and {@link #fill}. */
     public float[] boundary() { return boundary; }
 
-    /** The interim boundary from the front end's retinal signal S. */
-    public void computeBoundary(float[] s) { edges.compute(s, boundary); }
+    /** True when the boundary of this stage is LAMINART's, false for the lightness contrast. */
+    public boolean usesLaminartBoundary() { return laminart != null; }
+
+    /** The LAMINART boundary of this stage, null for the lightness contrast. */
+    public LaminartBoundary laminartBoundary() { return laminart; }
+
+    /** The input gain of the LAMINART boundary (S is multiplied by it), 0 for the lightness contrast. */
+    public float inputGain() { return inputGain; }
+
+    /** The boundary of this stage from the front end's retinal signal S: LAMINART's from S x gain, or the lightness contrast. */
+    public void computeBoundary(float[] s) {
+        if (laminart == null) {
+            edges.compute(s, boundary);
+            return;
+        }
+        for (int i = 0; i < laminartInput.length; i++) laminartInput[i] = s[i] * inputGain;
+        laminart.compute(laminartInput, boundary);
+    }
 
     /**
-     * The LAMINART boundary (V2 layer 2/3, departure D1 lifted) from {@code image}, the input of the kit circuit that
-     * {@code source} drives; replaces {@link #computeBoundary}'s interim boundary.
+     * The boundary from {@code source} and {@code image}, the input of the kit circuit that {@code source} drives, with no
+     * input gain applied; replaces {@link #computeBoundary(float[])}'s boundary for one call.
      */
     public void computeBoundary(LaminartBoundary source, float[] image) { source.compute(image, boundary); }
 
@@ -62,15 +107,15 @@ public final class SurfaceLightness {
         return it;
     }
 
-    /** The whole stage on a processed front end: interim boundary from S, fill-in of M, anchoring. */
+    /** The whole stage on a processed front end: the stage's boundary from S, fill-in of M, anchoring. */
     public int process(LightnessFrontEnd frontEnd) {
         computeBoundary(frontEnd.retinal());
         return fill(frontEnd.pooled());
     }
 
-    /** The whole stage with the LAMINART boundary, driven by {@code laminartInput} (the same size as the front end's image). */
-    public int process(LightnessFrontEnd frontEnd, LaminartBoundary source, float[] laminartInput) {
-        computeBoundary(source, laminartInput);
+    /** The whole stage with {@code source} driven by {@code input} (the same size as the front end's image). */
+    public int process(LightnessFrontEnd frontEnd, LaminartBoundary source, float[] input) {
+        computeBoundary(source, input);
         return fill(frontEnd.pooled());
     }
 

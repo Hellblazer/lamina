@@ -17,7 +17,7 @@ Each verdict is the newest one in the circuit's own README. "Partly met" means s
 | List-chunk learning (099) | Met | Learns a chunk for every one of 205 lists, in the right order, from untrained weights, with a teacher. | lamina-0la |
 | LAMINART (095 to 098, 100) | Not met | Groups dots into lines, completes a line across a gap, and lets attention enhance a target. Fails to prefer a smooth contour (bend of 30 degrees) over a sharper one (60 degrees) with 2 or 6 orientations; the 12-orientation version is being calibrated. | RDR-101 Phase 2 calibration (lamina-82r) |
 | KG14 masking field at scale | Partly met | With hand-set weights, picks the exact list chunk among 205; with 516 or more, a chunk for a longer list steals the win unless an engineered normalization is added. With learned weights it confuses item order at 6 and 7 items. | n = 8 and 9 learned runs wait on a decision (lamina-8t0) |
-| Filling-in | Met with the LAMINART boundary | With LAMINART supplying the boundary, brightness stays inside a closed boundary, leaks through a gap, and matches the lightness model. With the simpler default boundary it leaks out of 4 of 24 closed shapes. | choice of default boundary |
+| Filling-in | Met | Brightness stays inside a closed boundary (24 of 24 shapes), leaks through a gap, and matches the lightness model (121 of 138 patches within 0.10 of white, and the order of patches). The boundary is LAMINART's by default, with its setting and two gains engineered. The simpler boundary from the lightness contrast is an option and leaks out of 4 of 24 closed shapes. | none |
 | Lightness | Partly met | Ignores the overall illumination level, anchors the lightest patch to white, and shows simultaneous contrast. Misses four anchoring effects, among them the effect of a black frame and one configuration effect, which comes out with the wrong sign. | none |
 
 ### Details
@@ -76,11 +76,11 @@ Commits: e210759, f01e6ee, 9443e0a, e7d897e, 2d430d4, 486e91a. Open beads: lamin
 
 Bar: F1 to F3 of [fillingin](fillingin/README.md): F1 stays inside a closed boundary, F2 leaks through a gap, F3 lightness against the lightness front end (port 1), with F3a the patch levels and F3b the order of patches
 
-Verdict: Default boundary (the edge map from the lightness contrast): F1 misses (20 of 24), F2, F3a (patch lightness within 0.10 of white of port 1's) and F3b hold. With the boundary from LAMINART at `core5-cg4` (the LAMINART setting with five levers moved off print): F1 (24 of 24), F2 and F3b (17 of 17) hold, and F3a holds at a settle cap of t = 10000 (the longest simulated run before a display is scored; 121 of 138, Wilson [.812, .922]); at the earlier cap of t = 2500 it missed (105 of 138) on displays that had not settled.
+Verdict: The default boundary is LAMINART's, at `core5-cg4` (the LAMINART setting with five levers moved off print) with an input gain of 10, an output gain of 5.6 and a settle cap of t = 10000. With it F1 (24 of 24), F2 and F3b (17 of 17) hold, and F3a holds (patch lightness within 0.10 of white of port 1's: 121 of 138, Wilson [.812, .922]); at the earlier cap of t = 2500 F3a missed (105 of 138) on displays that had not settled. With the boundary from the lightness contrast, which is now the explicit option, F1 misses (20 of 24), and F2, F3a (122 of 138) and F3b hold. Cost: the LAMINART boundary takes 2 to 3 minutes for a 96 x 96 display and 10 minutes to over 2 hours for a 200 x 200 display (one thread, 8 cores), against under a second for the lightness-contrast boundary.
 
-Departures: The default boundary is engineered. The LAMINART boundary has an input and an output gain set on held-out squares. The integrators are engineered.
+Departures: The default boundary is engineered: the LAMINART setting moves levers off print, and the input and output gains were set on held-out squares. The lightness-contrast boundary is engineered too. The integrators are engineered.
 
-Commits: a15d929, 254d774, 3003f37. Open beads: none (whether LAMINART becomes the default boundary is open).
+Commits: a15d929, 254d774, 3003f37; the change of default is lamina-zlz. Open beads: none.
 
 #### Lightness
 

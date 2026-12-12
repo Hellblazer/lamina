@@ -1,0 +1,6 @@
+96 x 96 square, seed 5000: front end 0.71 s
+96 x 96 square, seed 5000: lightness contrast, process 0.114 s (mean of 5, warm)
+96 x 96 square, seed 5000: LAMINART default, process 129 s, settle t 713.3 (7133 steps, 0.0181 s per step), converged true, last rate 9.98e-06
+200 x 200 Fig 7: front end 9.12 s
+200 x 200 Fig 7: lightness contrast, process 0.473 s (mean of 5, warm)
+200 x 200 Fig 7: LAMINART default, process 581 s, settle t 736.0 (7360 steps, 0.0789 s per step), converged true, last rate 9.98e-06

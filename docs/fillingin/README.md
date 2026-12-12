@@ -2,10 +2,13 @@
 
 Port 2 of `docs/research/art-vision-audit.md`. Package `com.hellblazer.lamina.cortical.fillingin`, on the lightness front end
 of lamina-8cv (`docs/lightness/README.md`). Verdict first: the stage is built from the printed equations and its solver tests
-pass; F2 (leak through a gap) holds, F1 (stays inside a closed boundary) does not meet its bar, and F3 (lightness against
-port 1, the lightness front end) is below. The boundary is the interim one, not LAMINART (departure D1, the boundary from the lightness contrast). With the boundary from LAMINART at `core5-cg4`
-(the LAMINART setting with five levers moved off print; last section, 2026-12-10), F1 holds (24 of 24), F2 holds, F3b holds and F3a misses by three patches (105 of 138, Wilson lower bound
-0.683); D1 stays selectable and is the default.
+pass. Since 2026-12-11 (lamina-zlz) the default boundary is LAMINART's: V2 layer 2/3 of the circuit at `core5-cg4` (the LAMINART
+setting with five levers moved off print), input gain 10, output gain 5.6, settle cap t = 10000. With it F1 holds (24 of 24), F2 holds,
+F3b holds (17 of 17) and F3a holds (121 of 138, Wilson [0.812, 0.922]); the last section and "2026-12-10, second run" give the
+runs. The boundary from the lightness contrast (departure D1) is the explicit option `SurfaceLightness.lightnessContrast`: with it F2, F3a
+(122 of 138) and F3b hold and F1 misses (20 of 24 closed shapes keep their brightness). The default is engineered: the setting
+moves levers off print, and the two gains were fitted on held-out squares (seeds 9000 to 9003). The sections below up to
+"2026-12-10: the boundary from LAMINART" describe the first scored run, made with the lightness-contrast boundary, then the default.
 
 ## Tests in plain words
 
@@ -108,7 +111,7 @@ F3 compares against port 1, not against the paper's data.
 
 ## Departures from print
 
-D1 (boundary input, E; lifted on 2026-12-10 as an option, see the last section: `LaminartBoundary` supplies the printed source, and the interim input below remains the default). The printed boundary is the V2 layer 2/3 output of LAMINART (eq 6's Y), summed over orientation. It
+D1 (boundary input, E; lifted on 2026-12-10 as an option, and made the default on 2026-12-11, see the last section: `LaminartBoundary` supplies the printed source; the interim input below is the explicit option `SurfaceLightness.lightnessContrast`). The printed boundary is the V2 layer 2/3 output of LAMINART (eq 6's Y), summed over orientation. It
 is not used. The kit's `LaminartCircuit` is built and validated on sparse bar displays of 12 x 52 to 20 x 48 cells with two
 orientations, and its capability setting meets C1, C2a and C3 but not C2b and C4 (`docs/laminart/capability/README.md`);
 nothing in it has been run on a natural 200 x 200 display, and the kit's lattice and the surface lattice are the same grid, so
@@ -363,3 +366,50 @@ included, and read 0.00 wherever a corner of four tiles is open.
 Verdict: under the cap declared here (t = 10000, the longest simulated run before a display is scored) F3a holds (121 of 138, lower bound 0.812 against 0.70) and F3b holds (17 of 17). The t = 2500 verdict of the first
 run (F3a misses) stays on record as declared; its cause was the cap, with display 7's patch 6 as the one wall that was open at the cap and closed later.
 The LAMINART boundary is at D1's F3a level (121 against 122) and a little better on order (17 against 16).
+
+## 2026-12-11: the LAMINART boundary is the default (lamina-zlz)
+
+The owner chose it. `new SurfaceLightness(lp, fp, rows, cols)` now takes its boundary from LAMINART: the `core5-cg4` kit circuit
+(`LaminartCore5Cg4`, new in main; wp 0.5254, cg 4, lam 0.9897, tp1 0.7801, gam 0.2582), the front end's S times the input gain 10
+(`LaminartBoundary.INPUT_GAIN`), the output gain 5.6 (`OUTPUT_GAIN`) and the settle cap t = 10000 (`CAP_T`), the setting, gain set and cap
+of the second F3 run above, which also covers the F1 and F2 squares (all 24 settled before t = 1000, so their cap does not matter).
+`SurfaceLightness.process(frontEnd)` and `computeBoundary(S)` run that boundary; `SurfaceLightness.lightnessContrast(lp, fp, rows, cols)`
+builds the stage with the lightness contrast instead. The explicit forms `computeBoundary(source, image)` and `process(frontEnd, source,
+input)` are unchanged and apply no input gain.
+
+The default is engineered, not printed (D9, D10 above): the setting moves levers off print, the gains were fitted on held-out
+squares, and the 2 x 2 mean, the rectification and the settle rule are this build's. Eq 6's Y is the printed source; its scale is not.
+
+The kernel data of the circuit (eight files under `kernels/`) moved from the test resources to the main resources of package `laminart`,
+so that the library can build the circuit; `LaminartData` and the capability tests read them from the same classpath path as before.
+`LaminartCore5Cg4` reads the bin-centre values itself. This is not a new scored run: the claim that the default is the recorded
+configuration rests on two pins, which compare the library circuit with the capability harness's circuit of the same spec bit for bit
+(`LaminartCore5Cg4Test`, 14 x 18 lattice, 1500 steps, both areas non-zero) and the default stage's boundary with the harness
+`LaminartBoundary` built from literal gains 10, 5.6 and cap 10000 (`DefaultBoundaryTest`, 12 x 14 two-level display, settled).
+Nothing was run at 96 x 96 or 200 x 200 through the new constructor beyond the cost run below.
+
+Tests that assumed the old default now name the option: `SurfaceLightnessTest` (2), `FillingInCapability` (the first scored run's
+gated and ungated stages) and `FillingInLaminartCapability` (its D1 arm). None was loosened. `DefaultBoundaryTest` (3) pins the default.
+The fillingin package has 20 default tests (`DefaultBoundaryTest` 3, `LaminartBoundaryTest` 2, `SurfaceLightnessTest` 2, `SurfaceFillInTest` 6,
+`BoundaryGateTest` 4, `LightnessBoundaryTest` 3), and `LaminartCore5Cg4Test` (2) and `CorticalStructureTest` (5) pass. The default build
+(`./mvnw clean install` on qwent, `lab-m`): 2022 tests, 0 failures, 10 skipped. `FillingInCapabilityTest` (slow) passes with the
+lightness-contrast stages (73.9 s), so the D1 verdict above is unchanged.
+
+### Cost per display
+
+One display, one thread, wall clock of `SurfaceLightness.process` after the front end, on `lab-m` (8 cores) through
+`DefaultBoundaryCost` (`docs/fillingin/run-cost.sh`; output `cost-run.txt`):
+
+| Display | Lightness contrast | LAMINART default |
+|---|---|---|
+| 96 x 96 square, seed 5000 (F1, F2 size) | 0.11 s | 129 s: settled at t 713.3 (7133 steps, 0.018 s per step) |
+| 200 x 200 Fig 7 (F3 size) | 0.47 s | 581 s: settled at t 736.0 (7360 steps, 0.079 s per step) |
+
+The LAMINART cost is the steps to settle times the cost of a step: 0.018 s at 96 x 96 and 0.079 s at 200 x 200 on this host. With the
+settle times of the scored runs, a 96 x 96 square (t 713 to 987) takes 2 to 3 minutes. A 200 x 200 display takes 10 to 13 minutes if it settles by
+t 1000 (Fig 7 and the simultaneous-contrast displays), 38 to 59 minutes at t 2900 to 4500 (most articulation seeds), 98 to 108 minutes
+at t 7433 and 8218, and 2.2 hours (100000 steps) when it reaches the cap, as two of the 17 did. The lightness contrast is one conjugate-gradient
+solve: 1100 times cheaper at 96 x 96 and 1200 times at 200 x 200. The circuit also holds 1.4 GB per stage at 200 x 200, so a parallel run
+needs one per thread. The settle times of the two displays equal the recorded ones (Fig 7 at t 736.0, last rate 9.98e-6, as in the second
+run), which agrees with the default being the recorded configuration; it does not check the scored numbers. The host was shared with
+other jobs, so the seconds are indicative.

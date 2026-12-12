@@ -28,7 +28,7 @@ class SurfaceLightnessTest {
     void theFilledSurfaceKeepsEachSidesMeanAndIsAnchoredToWhite() {
         var fe = new LightnessFrontEnd(LP, ROWS, COLS);
         fe.process(twoLevel(0.1f, 0.6f), 1e-5f);
-        var stage = new SurfaceLightness(LP, FillingInParams.printed(), ROWS, COLS);
+        var stage = SurfaceLightness.lightnessContrast(LP, FillingInParams.printed(), ROWS, COLS); // the contrast boundary: wall conductance 0.05 is its scale
         assertTrue(stage.process(fe) > 0);
         int edge = COLS / 2 - 1; // the step is between columns 23 and 24: corner column 23
         float[] y = stage.boundary();
@@ -69,7 +69,7 @@ class SurfaceLightnessTest {
     void fillAllocatesNothing() {
         var fe = new LightnessFrontEnd(LP, ROWS, COLS);
         fe.process(twoLevel(0.2f, 0.9f), 1e-5f);
-        var stage = new SurfaceLightness(LP, FillingInParams.printed(), ROWS, COLS);
+        var stage = SurfaceLightness.lightnessContrast(LP, FillingInParams.printed(), ROWS, COLS); // the allocation bound is the contrast boundary's; a LAMINART settle allocates
         stage.process(fe);
         var bean = (com.sun.management.ThreadMXBean) ManagementFactory.getThreadMXBean();
         long id = Thread.currentThread().threadId();

@@ -52,8 +52,8 @@ final class FillingInLaminartCapability {
 
         Models(int n) {
             fe = new LightnessFrontEnd(LP, n, n);
-            d1 = new SurfaceLightness(LP, PRINTED, n, n);
-            lam = new SurfaceLightness(LP, PRINTED, n, n);
+            d1 = SurfaceLightness.lightnessContrast(LP, PRINTED, n, n); // D1, named since LAMINART became the default
+            lam = SurfaceLightness.lightnessContrast(LP, PRINTED, n, n); // its boundary comes from this harness's own LaminartBoundary and gains, through computeBoundary(source, image)
             boundary = new LaminartBoundary(LaminartKitSetting.circuit(SPEC, n, n), new LaminartLattice(n, n, 2), // engineering: two orientations, the kit's lattice
                                             LaminartKitSetting.gamma(SPEC), outGain, LaminartKitSetting.dt(), LaminartKitSetting.rateTol(), capT);
             input = new float[n * n];
