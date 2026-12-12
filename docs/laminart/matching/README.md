@@ -84,6 +84,14 @@ A capability bar for the matching rule would need, on one setting: Property 1 wi
 
 Layer 4 y of A falls 4.0% at gap 1 and 3.7% at gap 3, the same direction as the single-bar probe's 3.4%. The unmatched bar's values move by 0.4% or less. Per-seed values are in the file; no interval is computed. Run through `lab-remote` on chas, lab-m, as a `slow` test.
 
+## Algebra check on the layer 4 fall
+
+The theory seat's first check: whether the fall in layer 4 y is what the equation predicts at the published balance, from values already logged. Eq 18 is the equilibrium of the layer 4 equation (1)dy/dt = -y + (1 - y)P - (1 + y)Q, with P = C + eta+ x and Q = f(sum W+ m). Its derivative gives (1 - y) dP - (1 + y) dQ = dy at equilibrium. The prime changes P only through eta+ x, since C is bottom-up and fixed, so dP = eta+ dx.
+
+At A's centre, gap 1 (means over 12 seeds, from `probe-near-core5-cg4-k2.txt`): y 0.442158 to 0.424571, so dy = -0.017587. Layer 6 x1 0.450280 to 0.455517, so dx = 0.005237 and dP = 2.1 dx = 0.010998. Solving the linearised balance for dQ at y = 0.442158 gives dQ = 0.016449. The ratio dP / dQ is 0.67. A rise in y needs a ratio above (1 + y)/(1 - y) = 2.59, so the ratio is below the threshold and the fall is what eq 18 predicts at this balance.
+
+Caveats. The check uses bar means, while eq 18 applies per pixel, so it is a linear estimate at the mean, not a per-pixel result. dQ is derived from dy and dP; it was not logged. The seat's predicted order (narrow prime second, V21 = 0 third) still holds for the causes that the algebra does not decide.
+
 ## Theory seat's answers
 
 The lamina-grossberg seat answered three questions from the T3 store on 2026-12-12. Its report is not re-read here; the passages it cites are in T3 under the chunk ids it gave. The answers, in short:
