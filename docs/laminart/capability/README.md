@@ -590,6 +590,9 @@ Cost: chas, lab-l, 16 threads. isolated-element diagnostic 621 s, C2b measure 17
 - `LaminartOrientations` (main, lamina-jho, additive): `kernels(twoPlaneKernels, K)` and `tMatrix` for K planes (K even, >= 2; K = 2 returns the printed objects), `massScale(K)` = 2/K (used by `LaminartFrontEnd.feedback` for eqs 6 and 7 and by the kernels).
   `LaminartCircuit` takes the T tables per instance. Test side: `Setting` has a sixth component `orientations` and a spec key `K`; `Snap` has `planes()` and `horizontal()`; `LaminartC2bRedraw` takes the larger over all planes and prints per-plane traces. `jho.sh` is the launcher of the K = 6 run.
 - `run.sh` runs one measure set, `confirm.sh` the confirmation (copy, then kit), `followup.sh` the short samples, the print comparison and the tests.
+- `out/jho-tests.txt` (76,644 bytes): the Maven output of the lamina-jho test run in the Tests section below (851 run, 0 failures), on qwent from a scratch clone, with the lab-remote header lines.
+- `rdr101-heap.sh` (from 2d4e940, lamina-82r.22): runs `Rdr101Heap`, the heap of one K = 12 calibration circuit by lattice, under `-Xmx12g`; 2d4e940's message records the sizes it measured (703 MB on 12 x 52, 4,880 MB on 40 x 96). No other document cites the script.
+- `out/rdr101-hscale-footprint.txt` (4,925 bytes): the output of `HScaleProbe` (lamina-c24): the R11 support contrast C30/C0 and C60/C0 under five readings of RGM eq 22's (m, n) scale, each read by pixel coverage and by element footprint, seed 2001, 36 stimuli, and r with distractors. No document cites the file by name; the RDR-101 section below (lamina-c24) reports the support ratios of the production kernel.
 
 ## Tests
 
