@@ -1,0 +1,36 @@
+cap 4000, production tolerance 1e-05; columns: tolerance, iterations, max|z - z*| / max|z*| against a double solve
+square 5000 (96 x 96)
+  tolerance 1e-06: 4000 iterations (the cap), error 1.60e-06
+  tolerance 1e-05:  692 iterations, error 2.63e-06
+  tolerance 3e-05:  590 iterations, error 6.17e-06
+  tolerance 1e-04:  496 iterations, error 2.03e-05
+  tolerance 3e-04:  402 iterations, error 7.25e-05
+  tolerance 1e-03:  353 iterations, error 1.41e-04
+square 5006 (96 x 96)
+  tolerance 1e-06: 4000 iterations (the cap), error 1.58e-06
+  tolerance 1e-05:  773 iterations, error 2.55e-06
+  tolerance 3e-05:  648 iterations, error 5.81e-06
+  tolerance 1e-04:  503 iterations, error 2.72e-05
+  tolerance 3e-04:  402 iterations, error 8.99e-05
+  tolerance 1e-03:  353 iterations, error 1.70e-04
+square 5016 (96 x 96)
+  tolerance 1e-06: 4000 iterations (the cap), error 1.21e-06
+  tolerance 1e-05:  746 iterations, error 2.02e-06
+  tolerance 3e-05:  639 iterations, error 4.41e-06
+  tolerance 1e-04:  538 iterations, error 1.37e-05
+  tolerance 3e-04:  442 iterations, error 4.63e-05
+  tolerance 1e-03:  345 iterations, error 1.57e-04
+fig7 (200 x 200)
+  tolerance 1e-06: 4000 iterations (the cap), error 6.01e-07
+  tolerance 1e-05:  798 iterations, error 1.28e-06
+  tolerance 3e-05:  689 iterations, error 2.90e-06
+  tolerance 1e-04:  599 iterations, error 8.70e-06
+  tolerance 3e-04:  511 iterations, error 2.76e-05
+  tolerance 1e-03:  419 iterations, error 9.57e-05
+articulation10 seed 3004 (200 x 200)
+  tolerance 1e-06: 4000 iterations (the cap), error 1.59e-06
+  tolerance 1e-05:  916 iterations, error 2.91e-06
+  tolerance 3e-05:  805 iterations, error 9.39e-06
+  tolerance 1e-04:  703 iterations, error 3.20e-05
+  tolerance 3e-04:  628 iterations, error 8.04e-05
+  tolerance 1e-03:  528 iterations, error 2.83e-04

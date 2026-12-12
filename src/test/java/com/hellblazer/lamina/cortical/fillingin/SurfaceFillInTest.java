@@ -23,11 +23,11 @@ class SurfaceFillInTest {
         return y;
     }
 
-    /** A 2 x 2 surface has one boundary point, and every link of the four-cycle reads it, so r = mu / (1 + nu Y) on all four. */
+    /** A 2 x 2 surface has one boundary point; every link of the four-cycle has it for both gating points (the other is off the canvas), so r = mu / (1 + 2 nu Y) on all four. */
     @Test
     void theFourCycleEquilibriumByHand() {
-        // mu = 3, nu = 1, Y = 2: r = 3 / (1 + 2) = 1
-        var gate = new BoundaryGate(new FillingInParams(1f, 3f, 1f), 2, 2);
+        // mu = 5, nu = 1, Y = 2: r = 5 / (1 + 4) = 1
+        var gate = new BoundaryGate(new FillingInParams(1f, 5f, 1f), 2, 2);
         gate.gate(new float[] {2f});
         var cells = new SurfaceFillIn(gate);
         cells.load(new float[] {1f, 0f, 0f, 0f});
@@ -197,5 +197,160 @@ class SurfaceFillInTest {
         long used = bean.getThreadAllocatedBytes(id) - before;
         assertTrue(it > 0);
         assertTrue(used < 4096, "the solves allocated " + used + " bytes");
+    }
+
+    /**
+     * The stop rule is one the float solver can meet. On a 96 x 96 square with a closed wall (conductance 1000 inside, the gated wall near
+     * 0.05 across it) the solve ends well below the cap, and its answer is within 4e-6 of the largest activity of a double-precision
+     * conjugate gradient solve to 1e-13. With the first tolerance, 1e-6, the residual never got there and every solve ran to the cap of
+     * 4000 iterations (README, D2).
+     */
+    @Test
+    void theSolveStopsBeforeTheCapAndMatchesADoublePrecisionSolve() {
+        int n = 96;
+        var gate = new BoundaryGate(FillingInParams.printed(), n, n);
+        float[] y = new float[gate.boundaryCells()];
+        int bc = n - 1;
+        for (int a = 30; a < 66; a++) { // a wall two points thick around the square [32, 64)^2 (boundary lattice offset by one half)
+            for (int b = 30; b < 66; b++) {
+                boolean ring = (a == 31 || a == 63 || b == 31 || b == 63) && a >= 31 && a <= 63 && b >= 31 && b <= 63;
+                if (ring) y[a * bc + b] = 1f;
+            }
+        }
+        gate.gate(y);
+        float[] x = new float[n * n];
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) x[i * n + j] = (i >= 32 && i < 64 && j >= 32 && j < 64) ? 0.5f : 0.2f;
+        }
+        var cells = new SurfaceFillIn(gate);
+        cells.load(x);
+        cells.reset();
+        int it = cells.equilibrium();
+        assertTrue(it < SurfaceFillIn.MAX_ITERATIONS / 2, "iterations " + it);
+        assertEquals(it, cells.lastIterations());
+        double[] ref = doubleSolve(gate, x, n);
+        double err = 0, max = 0;
+        for (int k = 0; k < ref.length; k++) {
+            err = Math.max(err, Math.abs(cells.activity()[k] - ref[k]));
+            max = Math.max(max, Math.abs(ref[k]));
+        }
+        assertTrue(err / max < 4e-6, "relative error " + err / max);
+    }
+
+    /**
+     * The same on the displays the capability gate runs: three of its 96 x 96 squares (seeds 5000, 5006, 5016), the lightness stage's own
+     * pooled signal and gate (the lightness-contrast boundary). The solve ends before the cap and is within 4e-6 of the largest
+     * activity of the double solve (measured 2.0e-6 to 2.6e-6 at 692 to 773 iterations, docs/fillingin/cg-solver-probe.txt).
+     */
+    @Test
+    void theSolveOnCapabilitySquaresStopsBeforeTheCapAndMatchesADoublePrecisionSolve() {
+        var lp = com.hellblazer.lamina.cortical.lightness.LightnessParams.paper();
+        for (long seed : new long[] {5000, 5006, 5016}) {
+            int n = 96;
+            var fe = new com.hellblazer.lamina.cortical.lightness.LightnessFrontEnd(lp, n, n);
+            fe.process(FillingInStimuli.square(seed).image(), 1e-4f);
+            var stage = SurfaceLightness.lightnessContrast(lp, FillingInParams.printed(), n, n);
+            stage.process(fe);
+            float[] m = fe.pooled();
+            var cells = new SurfaceFillIn(stage.gate());
+            cells.load(m);
+            cells.reset();
+            int it = cells.equilibrium();
+            assertTrue(it < SurfaceFillIn.MAX_ITERATIONS / 2, "seed " + seed + " iterations " + it);
+            double[] ref = doubleSolve(stage.gate(), m, n);
+            double err = 0, max = 0;
+            for (int k = 0; k < ref.length; k++) {
+                err = Math.max(err, Math.abs(cells.activity()[k] - ref[k]));
+                max = Math.max(max, Math.abs(ref[k]));
+            }
+            assertTrue(err / max < 4e-6, "seed " + seed + " relative error " + err / max);
+        }
+    }
+
+    /**
+     * Grid refinement. With no boundary signal every link has conductance mu, and a step input X = 0 | 1 on a two-row strip has the
+     * continuum solution z = 1 - 0.5 exp(-x / lambda) on the bright side with lambda^2 = mu (lattice units). Halving the spacing at a fixed
+     * physical lambda (mu 16 on 160 columns, 64 on 320, 256 on 640: lambda 4, 8 and 16 cells, the step at the same physical place) must
+     * cut the error against that solution by four, the order of the five-point stencil. Measured: errors 3.3e-3, 9.0e-4 and 2.3e-4, ratios 3.65 and 3.84,
+     * approaching four from below. The solver's own error (4e-6 of the largest activity) is far under all three.
+     */
+    @Test
+    void halvingTheSpacingCutsTheErrorAgainstTheContinuumStepByFour() {
+        double coarse = stepError(160, 16f), fine = stepError(320, 64f), finer = stepError(640, 256f);
+        assertTrue(coarse > 1e-3 && coarse < 5e-3, "coarse error " + coarse);
+        double first = coarse / fine, second = fine / finer;
+        assertTrue(first > 3.4 && first < 4.4, "error ratio " + first + " (" + coarse + ", " + fine + ")");
+        assertTrue(second > first && second < 4.4, "error ratio " + second + " (" + fine + ", " + finer + ")");
+    }
+
+    /** Largest difference, over the bright half's cell centres, between the solved step and z = 1 - 0.5 exp(-x / lambda), x in cells. */
+    private static double stepError(int cols, float mu) {
+        var gate = new BoundaryGate(new FillingInParams(1f, mu, 1f), 2, cols);
+        gate.gate(new float[gate.boundaryCells()]);
+        float[] x = new float[2 * cols];
+        for (int i = 0; i < 2; i++) {
+            for (int j = cols / 2; j < cols; j++) x[i * cols + j] = 1f;
+        }
+        var cells = new SurfaceFillIn(gate);
+        cells.load(x);
+        cells.reset();
+        assertTrue(cells.equilibrium() < SurfaceFillIn.MAX_ITERATIONS);
+        double lambda = Math.sqrt(mu), err = 0;
+        for (int j = cols / 2; j < cols; j++) {
+            double xx = j - cols / 2 + 0.5;
+            err = Math.max(err, Math.abs(cells.activity()[j] - (1 - 0.5 * Math.exp(-xx / lambda))));
+        }
+        return err;
+    }
+
+    /** {@code (I + L) z = x} by conjugate gradient in double with the Jacobi preconditioner, to a relative residual of 1e-13. */
+    static double[] doubleSolve(BoundaryGate g, float[] x, int n) {
+        int cells = n * n;
+        double[] z = new double[cells], r = new double[cells], p = new double[cells], ap = new double[cells], inv = new double[cells];
+        double bn = 0;
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                double d = 1;
+                if (j > 0) d += g.east(i, j - 1);
+                if (j < n - 1) d += g.east(i, j);
+                if (i > 0) d += g.south(i - 1, j);
+                if (i < n - 1) d += g.south(i, j);
+                inv[i * n + j] = 1 / d;
+                r[i * n + j] = x[i * n + j];
+                bn += (double) x[i * n + j] * x[i * n + j];
+            }
+        }
+        double rz = 0;
+        for (int k = 0; k < cells; k++) {
+            p[k] = inv[k] * r[k];
+            rz += r[k] * p[k];
+        }
+        for (int it = 0; it < 20000; it++) {
+            double dap = 0;
+            for (int i = 0; i < n; i++) {
+                for (int j = 0; j < n; j++) {
+                    int at = i * n + j;
+                    double acc = p[at];
+                    if (j > 0) acc += g.east(i, j - 1) * (p[at] - p[at - 1]);
+                    if (j < n - 1) acc += g.east(i, j) * (p[at] - p[at + 1]);
+                    if (i > 0) acc += g.south(i - 1, j) * (p[at] - p[at - n]);
+                    if (i < n - 1) acc += g.south(i, j) * (p[at] - p[at + n]);
+                    ap[at] = acc;
+                    dap += p[at] * acc;
+                }
+            }
+            double alpha = rz / dap, rn = 0, next = 0;
+            for (int k = 0; k < cells; k++) {
+                z[k] += alpha * p[k];
+                r[k] -= alpha * ap[k];
+                rn += r[k] * r[k];
+            }
+            if (Math.sqrt(rn) < 1e-13 * Math.sqrt(bn)) break;
+            for (int k = 0; k < cells; k++) next += r[k] * inv[k] * r[k];
+            double beta = next / rz;
+            rz = next;
+            for (int k = 0; k < cells; k++) p[k] = inv[k] * r[k] + beta * p[k];
+        }
+        return z;
     }
 }

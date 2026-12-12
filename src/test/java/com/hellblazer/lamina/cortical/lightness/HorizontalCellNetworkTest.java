@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package com.hellblazer.lamina.cortical.lightness;
 
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -116,7 +117,8 @@ class HorizontalCellNetworkTest {
         var params = P.withEpsH(3);
         float[] light = twoRegions(rows, cols, 0.2f, 2.0f);
         var implicit = new HorizontalCellNetwork(params, rows, cols);
-        assertTrue(implicit.settle(light, 400, 1e-7f) > 0);
+        // 1e-5: the right side of A6 is read at the returned state; the FP32 floor of this 12 x 16 grid is about 1e-6 (measured: 1e-6 is reached, 3e-7 is not), so 1e-5 is a decade above it
+        assertTrue(implicit.settle(light, 400, 1e-5f) > 0);
         float[] want = new float[rows * cols];
         implicit.copyHc(want);
 
@@ -206,10 +208,153 @@ class HorizontalCellNetworkTest {
         int rows = 12, cols = 16;
         var hc = new HorizontalCellNetwork(P.withEpsH(3), rows, cols);
         float[] light = twoRegions(rows, cols, 0.2f, 2.0f);
-        assertTrue(hc.settle(light, 400, 1e-7f) > 0);
+        assertTrue(hc.settle(light, 400, 1e-5f) > 0);
         float[] s = hc.modulated();
         float dark = s[6 * cols + 2] / light[6 * cols + 2], bright = s[6 * cols + 13] / light[6 * cols + 13];
         assertTrue(bright < dark, "bright " + bright + " dark " + dark);
         assertTrue(bright < 1f && dark <= 1f);
+    }
+
+    /** The 60 x 60 mosaic of ten random grays (the 2 x 5 display of the capability harness at a third of its size), light-adapted. */
+    private static float[] mosaic(int n, long seed) {
+        java.util.Random rnd = new java.util.Random(seed);
+        float[] rho = LightnessStimuli.shuffled(LightnessStimuli.ladder(10), rnd);
+        float[] img = new float[n * n];
+        java.util.Arrays.fill(img, LightnessStimuli.SURROUND_RHO);
+        int h = n * 4 / 5 / 2, w = n * 4 / 5 / 5, r0 = n / 10, c0 = n / 10;
+        for (int r = 0; r < 2; r++) {
+            for (int c = 0; c < 5; c++) {
+                for (int i = r0 + r * h; i < r0 + (r + 1) * h; i++) {
+                    for (int j = c0 + c * w; j < c0 + (c + 1) * w; j++) img[i * n + j] = rho[r * 5 + c] * LightnessStimuli.FIELD_E;
+                }
+            }
+        }
+        var pr = new PhotoreceptorAdaptation(P, n * n);
+        pr.load(img);
+        pr.settle();
+        float[] light = new float[n * n];
+        pr.outerSegment(light);
+        return light;
+    }
+
+    /**
+     * The flag. The earlier solver stopped on the size of its own last step and solved each step to a residual relative to h / dt, which is
+     * 1000 at the smallest step: on this display (seed 5) the conjugate gradient left the step at zero, the loop reported convergence, and
+     * the right side of A6 was 8e-2 against a tolerance of 1e-4 (12 of 12 seeds of this family ended above 9e-4). The flag now reads the right
+     * side of A6 at the returned state.
+     */
+    @Test
+    void settleReportsConvergenceOnlyWhenTheRightSideOfA6IsBelowTolerance() {
+        int n = 60;
+        float[] light = mosaic(n, 5);
+        var hc = new HorizontalCellNetwork(P, n, n);
+        int steps = hc.settle(light, 400, 1e-4f);
+        assertTrue(steps > 0, "steps " + steps);
+        float fresh = hc.residual(light);
+        assertTrue(fresh < 1e-4f, "right side of A6 " + fresh);
+        assertEquals(fresh, hc.lastResidual(), 1e-7f);
+        // a budget that is too short is reported as not reached, with the residual still above the tolerance
+        var cut = new HorizontalCellNetwork(P, n, n);
+        assertEquals(-5, cut.settle(light, 5, 1e-4f));
+        assertTrue(cut.lastResidual() >= 1e-4f && cut.residual(light) >= 1e-4f, "residual " + cut.lastResidual());
+    }
+
+    /** The neighbour count and the explicit stability bound of the class note: 528 lattice points in the radius-13 disc, 2 / (1 + 2 d_max) = 1.89e-3 on a uniform field. */
+    @Test
+    void theNeighbourCountAndTheStableStepAreThoseOfTheNote() {
+        var hc = new HorizontalCellNetwork(P, 200, 200);
+        assertEquals(528, hc.neighbours());
+        float[] light = new float[200 * 200];
+        java.util.Arrays.fill(light, 1f);
+        hc.residual(light);
+        assertEquals(1.89e-3f, hc.stableDt(), 1e-5f);
+    }
+
+    /**
+     * The stop is on the right side of A6 and not on how far one step moved h. With the pseudo-time step held at 1e-3 a step
+     * moves h by at most 1e-3 of F, far under any tolerance, while F itself is still large: the first stop rule, which read
+     * the change, declared this converged after the first step (probe p3 of the tests audit, a stop rule 100 times looser, was
+     * caught by no other test).
+     */
+    @Test
+    void aTinyStepDoesNotMakeASettleLookConverged() {
+        int n = 60;
+        float[] light = mosaic(n, 5);
+        var hc = new HorizontalCellNetwork(P, n, n);
+        hc.pseudoTimeStep(1e-3f);
+        int steps = hc.settle(light, 3, 1e-4f);
+        assertEquals(-3, steps);
+        float fresh = hc.residual(light);
+        assertTrue(fresh > 1e-2f, "F is still " + fresh + " after three steps of 1e-3");
+        assertEquals(fresh, hc.lastResidual(), 1e-6f);
+    }
+
+    /**
+     * The 1e-4 stop is at the solution to the accuracy of the measures. The comparison state is the best the solver can reach, not a
+     * tighter tolerance: the right side of A6 has an FP32 floor on these grids (it wanders between 1.4e-5 and 3.3e-5 on seeds 5 to 7
+     * over 300, 600 and 1200 steps, about 1e-6 on the 12 x 16 grid of the explicit-integrator test, and 3.9e-5 to 6.0e-5 on the 200 x
+     * 200 displays at the cap of 400 steps), so a tolerance of 1e-5 is never reached and one of 3e-5 is reached on some seeds and not on others. A tolerance of
+     * 1e-7 is under every floor: the run goes to its cap and returns minus the cap, with the state at the floor.
+     */
+    @Test
+    void theStateAtTheToleranceIsTheStateAtTheFloorToTheAccuracyOfTheMeasuresOnTheMosaic() {
+        int n = 60;
+        for (long seed : new long[] {5, 6, 7}) {
+            float[] light = mosaic(n, seed);
+            var loose = new HorizontalCellNetwork(P, n, n);
+            var floor = new HorizontalCellNetwork(P, n, n);
+            assertTrue(loose.settle(light, 600, 1e-4f) > 0, "seed " + seed);
+            assertEquals(-600, floor.settle(light, 600, 1e-7f), "1e-7 is under the FP32 floor, so the run ends at its cap (seed " + seed + ")");
+            // the floor state is at a solution, to the measured floor of this grid
+            assertTrue(floor.lastResidual() > 1e-6f && floor.lastResidual() < 5e-5f, "seed " + seed + " residual at the cap " + floor.lastResidual());
+            float[] a = new float[n * n], b = new float[n * n];
+            loose.copyHc(a);
+            floor.copyHc(b);
+            float h = 0f, s = 0f;
+            for (int k = 0; k < a.length; k++) h = Math.max(h, Math.abs(a[k] - b[k]));
+            for (int k = 0; k < a.length; k++) s = Math.max(s, Math.abs(loose.modulated()[k] - floor.modulated()[k]));
+            assertTrue(s < 2e-3f, "seed " + seed + " max |dS| " + s + ", max |dh| " + h);
+        }
+    }
+
+    /**
+     * Seed 3004 with ten patches, the display on which the first stop rule declared convergence at a residual of 1.3e-2 against
+     * a tolerance of 1e-4 (tests audit; docs/lightness/README.md D2). 200 x 200, about 20 seconds, so slow: run it with
+     * {@code -Dsurefire.excludedGroups=none -Dtest=HorizontalCellNetworkTest}. The residual at the returned state, read fresh, is
+     * under the tolerance, and the state at the floor (a run to the cap) gives the same lightness to 1e-3 of white.
+     */
+    @Test
+    @Tag("slow")
+    void theSeed3004DisplayIsAtASolutionWhenSettleSaysSo() {
+        float[] img = LightnessStimuli.articulation(10, 3004).image();
+        var loose = new LightnessFrontEnd(P, 200, 200);
+        int steps = loose.process(img, 1e-4f);
+        assertTrue(steps > 0, "steps " + steps);
+        float fresh = loose.horizontal().residual(loose.lightAdapted());
+        assertTrue(fresh < 1e-4f, "right side of A6 at the returned state " + fresh);
+        assertEquals(fresh, loose.horizontal().lastResidual(), 1e-7f);
+        // 1e-7 is under the FP32 floor of this grid (3.9e-5 to 6.0e-5 on three of the capability displays): the run goes to its cap of 400 steps
+        var tight = new LightnessFrontEnd(P, 200, 200);
+        assertEquals(-400, tight.process(img, 1e-7f, 400));
+        assertTrue(tight.horizontal().lastResidual() < 1e-4f, "residual at the cap " + tight.horizontal().lastResidual());
+        float worst = 0f;
+        for (int k = 0; k < img.length; k++) worst = Math.max(worst, Math.abs(loose.lightness()[k] - tight.lightness()[k]) / P.white());
+        assertTrue(worst < 1e-3f, "lightness differs by " + worst + " of white");
+    }
+
+    /**
+     * The harness display that needed the most steps: seed 3000, black frame (the insulation measure). Its solve takes 407 steps, so at the
+     * front end's old cap of 400 it returned a state whose right side of A6 was 0.88 and the capability harness did not say so. The solve
+     * now ends under the tolerance within the front end's cap.
+     */
+    @Test
+    @Tag("slow")
+    void theSlowestHarnessDisplayReachesTheToleranceWithinTheFrontEndCap() {
+        float[] img = LightnessStimuli.insulated(3000, LightnessStimuli.BLACK).image();
+        var fe = new LightnessFrontEnd(P, 200, 200);
+        int steps = fe.process(img, 1e-4f);
+        assertTrue(steps > 0, "steps " + steps);
+        assertTrue(fe.horizontal().lastResidual() < 1e-4f, "right side of A6 " + fe.horizontal().lastResidual());
+        assertTrue(steps > 400, "this display is the one that did not fit in 400 steps (" + steps + ")");
     }
 }

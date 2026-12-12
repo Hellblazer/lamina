@@ -6,7 +6,9 @@ pass. Since 2026-12-11 (lamina-zlz) the default boundary is LAMINART's: V2 layer
 setting with five levers moved off print), input gain 10, output gain 5.6, settle cap t = 10000. With it F1 holds (24 of 24), F2 holds,
 F3b holds (17 of 17) and F3a holds (121 of 138, Wilson [0.812, 0.922]); the last section and "2026-12-10, second run" give the
 runs. The boundary from the lightness contrast (departure D1) is the explicit option `SurfaceLightness.lightnessContrast`: with it F2, F3a
-(122 of 138) and F3b hold and F1 misses (20 of 24 closed shapes keep their brightness). The default is engineered: the setting
+(127 of 138, Wilson [0.863, 0.955]) and F3b (17 of 17) hold and F1 misses (21 of 24 closed shapes keep their brightness, Wilson lower bound 0.690
+against 0.70); these are the numbers of the rerun of 2026-12-12 (section "2026-12-12: rerun") with the boundary strength corrected (D1) and the
+conjugate gradient stop corrected (D2). The default is engineered: the setting
 moves levers off print, and the two gains were fitted on held-out squares (seeds 9000 to 9003). The sections below up to
 "2026-12-10: the boundary from LAMINART" describe the first scored run, made with the lightness-contrast boundary, then the default.
 
@@ -50,9 +52,9 @@ P marks an equation as printed, E a place where the code is engineered.
 | 4 | phi_z dz/dt = -z + sum_{n(i,j)} (z_pq - z_ij) r_pqij + X_ij | `SurfaceFillIn` | P; the integrators are E (D2) |
 | 5 | n(i,j) = the four nearest neighbours | `SurfaceFillIn`, `BoundaryGate` | P |
 | 6 | r_pqij = mu / (1 + nu sum_omega sum_k Y_lmk), mu 1000, nu 10000 | `BoundaryGate` | P; the sum over k is taken before the gate (D4) |
-| 7 | omega: the two boundary points at the ends of the segment that crosses the link; boundary lattice offset by 0.5 | `BoundaryGate` | P; a point outside the image counts as zero (E) |
+| 7 | omega: the two boundary points at the ends of the segment that crosses the link; boundary lattice offset by 0.5 | `BoundaryGate` | P; a point outside the image takes the value of the other point of its pair (E) |
 | (input) | X = M, the pooled output of the front end (A18) | `SurfaceLightness` | P in kind (Grossberg and Hong 2006); not checked against the equation |
-| (boundary) | Y = [(1 - A7(max neighbour difference of S)) - f]+ / (1 - f), f = 0.05 | `LightnessBoundary` | E (D1) |
+| (boundary) | Y = (E(d) - E(0)) / (1 - E(0)), E = 1 - A7 of the max neighbour difference d of S | `LightnessBoundary` | E (D1) |
 | (anchor) | BHLAW shortcut A27-A31 on F in place of M | `SurfaceLightness`, `BhlawAnchoring` | the front end's printed shortcut; Grossberg and Hong's own anchoring equations were not read (D6) |
 | (decay) | phi_z "much smaller than one", no value printed | `FillingInParams` | E, 0.001; it moves only the time scale of `step` |
 
@@ -71,16 +73,20 @@ Eq 4 summed over a region gives C = 1 for a wall that does not conduct.
 | F3b order | the same displays | a display passes iff every pair of patches that port 1 separates by more than 0.05 of white keeps its order; Wilson lower bound over displays at least 0.70 (16 of 17) |
 | ablation | nu = 0 | must fail F1; its F3 is reported |
 
-Two things changed before the scored run, both told here. A smoke run of 2 squares and 2 articulation seeds found that the
-boundary strength 1 - A7 is 3e-4 for equal cells (beta_p / lambda_p is 8), which nu = 10000 turns into an eight-fold cut of
-every link; the floor f was added, and that smoke run is the only reason for it. The first F2 bar, C <= 0.5, was dropped
+Two things changed before the first scored run, both told here. A smoke run of 2 squares and 2 articulation seeds found that the
+boundary strength 1 - A7 is 3.35e-4 for equal cells (beta_p / lambda_p is 8), which nu = 10000 turns into an eight-fold cut of
+every link; a floor f = 0.05 was added, and that smoke run is the only reason for it. The floor had no derivation (it is 1 - A7 at about
+beta_p - 3 lambda_p) and cut every difference below 0.05 to nothing. On 2026-12-12 it was replaced by subtracting the one value that is the
+defect, E(0) = 1 - A7(0), and rescaling: Y = (E(d) - E(0)) / (1 - E(0)). Equal cells still have Y = 0, a step still reaches 1, and a weak edge
+(S differing by 0.054 to 0.065 across the wall) keeps the strength A7 gives it. The recorded results below this paragraph through "Where F3a
+misses" are those of the first scored run, with the floor; the rerun with the baseline is in "2026-12-12: rerun". The first F2 bar, C <= 0.5, was dropped
 after a probe of the stage on a synthetic square (X = 1 inside, 0 outside, the same wall and gap) gave C(g = 3) of 0.56,
 0.74 and 0.82 at sides 24, 36 and 48: the cells' own decay limits what a three-pixel gap passes. The probe did not touch a
 display of the harness. The smoke run's F3 numbers were seen and set nothing.
 
 ## Results
 
-One scored run of `FillingInCapabilityTest` (`capability-run.txt`; reproduce with `lab-remote -c lab-m --fetch
+The first scored run of `FillingInCapabilityTest`, with the floor of 0.05 (superseded by the rerun below, whose report is `capability-run.txt`; reproduce with `lab-remote -c lab-m --fetch
 docs/fillingin/capability-run.txt -- ./mvnw test -Dtest=FillingInCapabilityTest -Dsurefire.excludedGroups=none
 -Dfillingin.out=docs/fillingin/capability-run.txt`, about 2 minutes on 8 cores). A second run after the assertions were written
 gave the same report line for line. The Wilson intervals treat displays, and patches within a display, as independent, so they
@@ -106,8 +112,30 @@ Where F3a misses. The 16 patches over 0.10 are at the light end of their display
 0.980; display 1, 0.829 and 0.967): port 1 reads the lightest patches at 0.83 to 0.89 of white and the filled-in lightness at
 0.96 to 0.99. The filled-in surface has no edge cusp, and BHLAW anchors the blurred maximum at white, so the lightest plateau
 reads nearer white than in port 1, where the maximum sits on a cusp (docs/lightness/README.md, "The four unmet L3 claims", the
-articulation top patch). This reading is from the numbers and the cusp account there; it was not tested by removing the cusp.
+articulation top patch). The probe of 2026-12-12 tested this reading; its result is under D6 and in the rerun section below.
 F3 compares against port 1, not against the paper's data.
+
+## 2026-12-12: rerun with the baseline boundary and the corrected solver
+
+Three changes since the first scored run, each made because an audit found a defect: the boundary strength subtracts E(0) and not a floor of 0.05 (D1,
+"Two things changed"), the conjugate gradient stops at a tolerance the float solver can meet (D2), and a gating point off the canvas takes the value of the other
+point of its link (D4). The horizontal-cell solver of the lightness stage was also corrected (`docs/lightness/README.md`, D2), which changes S and so every boundary and every
+port 1 value here. One run of `FillingInCapabilityTest` with all of them (`capability-run.txt`, about 100 s on 8 cores; runs made before the gate change and before the cap below printed the same figures in every digit shown). The report now ends with a census of the horizontal-cell solves of the run: 41 solves, none short of the tolerance 1e-4 (the front end's step cap was 400 until 2026-12-12 and one lightness display needed 407, so a harness that does not count could have scored an unsettled display; it is now 2000, `docs/lightness/README.md`, D2, and `FillingInCapabilityTest` asserts the count is zero). The LAMINART runs below were not rerun: they used the cap of 400 and no census. A control run with the floor of 0.05 and the corrected solvers reproduced the recorded F1 20 of 24, F2 24 of 24, F3a 122 of 138 and F3b 16 of 17, so the solver
+changes moved nothing and the differences below are the baseline's.
+
+| Test | Floor 0.05 (first run) | Baseline subtraction (rerun) | Verdict |
+|---|---|---|---|
+| F1 stays inside a closed boundary | C at g = 0 mean 0.972; 20 of 24, Wilson [0.641, 0.933] | C mean 0.981 [0.972, 0.990], least 0.916; 21 of 24, Wilson [0.690, 0.957] | misses (lower bound 0.690 against 0.70) |
+| F2 leaks through a gap | 24 of 24, Wilson [0.862, 1.000]; C at g = 0, 1, 3, 6: 0.972, 0.782, 0.708, 0.652 | 24 of 24, Wilson [0.862, 1.000]; C: 0.981, 0.794, 0.722, 0.666, falling on 24 of 24 | holds |
+| F3a lightness against port 1 | 122 of 138, Wilson [0.820, 0.927]; mean absolute difference 0.053, largest 0.138 | 127 of 138, Wilson [0.863, 0.955]; mean 0.048 [0.042, 0.053], largest 0.125 | holds |
+| F3b order of patches | 16 of 17, Wilson [0.730, 0.990] | 17 of 17, Wilson [0.816, 1.000] | holds |
+| ablation, nu = 0 | F1 0 of 24; F3a 31 of 138; F3b 1 of 17 | F1 0 of 24 (contrast kept 0.104); F3a 31 of 138; F3b 1 of 17 | fails F1 as declared |
+
+F1 still misses, by 0.01 on the lower bound. The baseline moved one square over the bar (20 to 21 of 24; square 5006 went from 0.787 to 0.916 and is still under 0.95) and did not
+change the count of displays whose weakest wall link has a boundary sum above 1 (16 of 24): the eight low-contrast walls remain weak, because S across them differs by 0.054 to 0.065, only
+just below beta_p = 0.08, where 1 - A7 is 0.08 to 0.18 at a point, so a wall link's boundary sum (two points) is 0.16 to 0.36 against 2 for a strong wall; the first run measured
+the weakest link's sum at 0.045 to 0.70 on those eight displays. An audit probe on the first run's boundary changed nu and nothing else: nu = 1e5 held F1 on 24 of 24, nu = 1e3
+gave 0 of 24, and F2 held at both. That is the scale of Y (D5) and not a result of the stage; it is a probe, not a scored run, and nu stays at the printed 10000.
 
 ## Departures from print
 
@@ -117,23 +145,37 @@ orientations, and its capability setting meets C1, C2a and C3 but not C2b and C4
 nothing in it has been run on a natural 200 x 200 display, and the kit's lattice and the surface lattice are the same grid, so
 an adapter would have to average its z over 2 x 2 cells to reach the half-offset boundary lattice of eq 7. Not tried. The interim
 input, `LightnessBoundary`, is the lightness stage's own edge signal: 1 - A7 of the largest difference of S across the four
-pairs around each corner, with a floor f = 0.05 below which Y is 0 (see "Two things changed"). A7 is the permeability by which
+pairs around each corner, with the value at zero difference subtracted so that equal cells have Y = 0 (see "Two things changed"; the first version used a floor of 0.05). A7 is the permeability by which
 the horizontal cells already cut the retinal diffusion at an edge, so the surface stage and the retina use one notion of edge, but
 it is a contrast edge from S alone: it has no orientation, no completion across a gap and no attention. The hook for the printed
 boundary is `SurfaceLightness.boundary()`, a `(rows - 1) x (cols - 1)` array the caller can fill, with `fill(pooled)` taking it as is.
 
 D2 (integrators, E). Eq 4 is stiff (mu 1000 against a decay of 1). `equilibrium()` solves phi_z z' = 0, `(I + L) z = X`, by
-Jacobi-preconditioned conjugate gradient (240 to 270 iterations at 96 x 96 and 200 x 200, tolerance 1e-6 of the residual with a
-refresh of the true residual every 50 iterations); `step(dt)` is one backward-Euler step by the same solver. Forward Euler
-(`stepExplicit`) is kept as the reference and is stable only below `stableExplicitStep()`. The solver test checks the equilibrium
-against an independent Gauss-Seidel solve of the printed equation, and both integrators against the closed-form relaxation of a
-uniform input. The equilibrium does not depend on phi_z.
+Jacobi-preconditioned conjugate gradient; `step(dt)` is one backward-Euler step by the same solver, written for the change of z so that
+the solver's relative tolerance applies to eq 4's rate of change and not to `X + (phi/dt) z`, which is 1000 times larger at dt = 1e-3.
+Forward Euler (`stepExplicit`) is kept as the reference and is stable only below `stableExplicitStep()`. The solver test checks the equilibrium
+against an independent Gauss-Seidel solve of the printed equation, both integrators against the closed-form relaxation of a uniform input, and
+a 96 x 96 gated square against a double-precision conjugate gradient solve to 1e-13.
+
+Iterations and the stop rule (corrected 2026-12-12, lamina-184). An earlier version of this section said 240 to 270 iterations; that was
+never measured on the production solver. The recorded solver stopped at a relative residual of 1e-6 with a cap of 4000 iterations, and it hit
+the cap on every solve (24 of 24 closed squares at 96 x 96, and the 200 x 200 displays): the float residual of this system does not go below about 1e-4 of the right
+side (the links reach mu = 1000, so a cell's terms are 1000 times its value and the rounding of their sum is 1e-4 of it), so 1e-6 was never reachable and the
+loop ran its 4000 iterations. The answer at the cap was not wrong: against a double-precision solve to 1e-13 the largest error was 0.6e-6 to 1.6e-6 of the largest activity. The tolerance is now 1e-5, which the float
+solver reaches in 692 to 916 iterations on squares 5000, 5006 and 5016, Fig 7 and the seed 3004 articulation display, with an error against the double solve of 1.3e-6 to 2.9e-6 of the largest activity (tolerances 1e-4 and 1e-3 give 1e-5 to 3e-5 and 1e-4 to 3e-4; `SurfaceFillInProbe`, output `cg-solver-probe.txt`). The cap of 4000 stays as a guard. Three tests hold it:
+`SurfaceFillInTest.theSolveStopsBeforeTheCapAndMatchesADoublePrecisionSolve` (a synthetic gated square), `theSolveOnCapabilitySquaresStopsBeforeTheCapAndMatchesADoublePrecisionSolve` (squares 5000, 5006 and 5016 with the lightness-contrast boundary: fails at half the cap or at an error of 4e-6),
+and `halvingTheSpacingCutsTheErrorAgainstTheContinuumStepByFour` (a step on a two-row strip against 1 - 0.5 exp(-x / lambda), lambda^2 = mu: the error falls by 3.65 and then 3.84 as the spacing halves twice, toward the stencil's four,
+at errors 3.3e-3, 9.0e-4 and 2.3e-4, so the discretization, not the solver, is what the number measures). The scored LAMINART runs below used the old stop: their solves ran to the cap, and the answer differs from the new one
+by under 4e-6 of the largest activity, far under any bar of F1 to F3 (C at 0.95, patches at 0.10 of white); they were not rerun, because one F3 display takes up to 2.2 hours.
 
 D3 (channels, E). One non-negative channel. The ON and OFF cells of the cited model with their opponent interaction, the left
 and right eyes and the depth planes are not built; M is non-negative by A18.
 
 D4 (boundary sum, E). Eq 6 sums Y over the orientations k. The class takes the boundary already summed, one plane. A gating
-point outside the image counts as zero.
+point outside the image takes the value of the other gating point of its link (corrected 2026-12-12: it was taken as zero, which gave the end
+links of a wall that reaches the canvas edge a conductance of 0.1 against 0.05 inside it at Y = 1; `BoundaryGateTest` checks the end links now).
+The lightness-contrast run, the solver probe and the anchoring probe were rerun with the corrected gate and printed the same figures; the LAMINART runs of the sections below
+were made with the zero and were not rerun (the kernel audit puts the difference at about 1% of the conductance on the simultaneous display).
 
 D5 (scale of Y, E). The values mu = 1000 and nu = 10000 are printed for a boundary signal whose scale this build does not
 know. Y here is in [0, 1]; at Y = 1 on both ends of a link, r = 1000 / 20001 = 0.05, against 1000 with no boundary. The F1
@@ -143,6 +185,16 @@ C = 0.82).
 D6 (anchoring, E). The filled-in activity is anchored with the front end's printed shortcut (A27-A31). Grossberg and Hong's
 BHCAW equations (their A45-A53) were not read, and their filling-in conductance (an image in T3) was not either.
 
+The F3a light-end excess is made by this anchoring, not by the fill (`FillingInAnchoringProbe`, output `f3-anchoring-probe.txt`; rerun 2026-12-12 with the baseline boundary
+and the corrected solver). The probe anchors port 1's pooled M and the filled-in F with the same A27-A31 and swaps one ingredient at a time. In all 17 displays the anchored lightness of the
+lightest patch is 0.829 to 0.936 of white in port 1 and 0.951 to 0.998 filled; the ratio of the lightest patch's interior mean to the blurred maximum is 0.82 to 0.93 for M and 0.95 to 1.00 for F. The
+blurred maximum of M sits 3 pixels inside an edge of the lightest patch (the cusp of `docs/lightness/README.md`, "The four unmet L3 claims"), and that of F 4 pixels inside it, where F has no
+cusp to stand on: its plateau is flat, so BHLAW, which sets the blurred maximum to white, sets the whole plateau near white. The 11 patches over 0.10 (of 138) are all among the 84 light ones (port 1 above 0.40);
+none of the 54 dark ones is over. On the 13 light patches of displays 0 and 1 the filled value exceeds port 1's by 0.069 of white on average; giving M the gain and normalizing maximum of F accounts for 0.051 of it,
+giving F those of M for 0.016 (the two do not add exactly), so about three quarters of the excess is the normalization and one quarter is the difference between M and F themselves. This is the reading the first run only
+suspected, now tested: it is a property of anchoring a smooth plateau against a cusped one, so F3 against port 1 cannot be made exact by any boundary. The probe's self-check (anchor(M) against port 1, anchor(F) against the
+stage's own lightness) agrees to 6e-8.
+
 D7 (displays, E). The F3 displays are the geometry of `LightnessStimuli`, copied into `FillingInStimuli` because that class is
 package private to the lightness tests; they are this harness's reading of the paper's displays (D5 of the lightness README).
 The F1 and F2 squares, the 3-pixel gap and the bars are this build's.
@@ -151,13 +203,13 @@ D8 (pages, E). The pages in the `eq N p. PP` tags are inferred; the equation num
 
 ## Tests
 
-Solver tests drive the production classes: `BoundaryGateTest` (4: the coefficients of a 3 x 3 surface by hand, eq 7 transcribed
-in half-integer coordinates against the gate from both ends, no boundary, zero allocation), `SurfaceFillInTest` (6: the four-cell
+Solver tests drive the production classes: `BoundaryGateTest` (5: the coefficients of a 3 x 3 surface by hand, eq 7 transcribed
+in half-integer coordinates against the gate from both ends, a wall that touches the canvas edge against an interior one, no boundary, zero allocation), `SurfaceFillInTest` (9: the four-cell
 cycle by hand, the equilibrium against Gauss-Seidel, the closed-form relaxation in both integrators, both integrators reaching
 the equilibrium and the explicit step diverging past its bound, a wall that holds each side at its input and conserves its sum,
-zero allocation), `LightnessBoundaryTest` (3: hand values of 1 - A7, the corner geometry, zero allocation),
+zero allocation, the double-precision solve on a synthetic square and on three capability squares, the grid refinement), `LightnessBoundaryTest` (3: hand values of 1 - A7 less its value at zero, the corner geometry, zero allocation),
 `SurfaceLightnessTest` (2: the boundary falls on the step and the balance of eq 4 over each side holds, anchoring puts the blurred
-maximum at white; zero allocation) - 15 in all. `FillingInCapabilityTest` (1, tag `slow`, excluded from the default run) is the
+maximum at white; zero allocation) - 19 in all. `FillingInCapabilityTest` (1, tag `slow`, excluded from the default run) is the
 scored gate: it asserts F2, F3a, F3b and the ablation, and leaves F1 unasserted. `CorticalStructureTest` passes with the new
 package (5 of 5).
 

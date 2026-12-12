@@ -17,7 +17,9 @@ package com.hellblazer.lamina.cortical.fillingin;
  * class is the point (a + 0.5, b + 0.5), so an {@code rows x cols} surface has a {@code (rows-1) x (cols-1)}
  * boundary. A link between two surface cells is gated by the two boundary points at the ends of the segment that
  * crosses it. The class takes the boundary already summed over orientation (the sum over k of eq 6). A link whose
- * gating point lies outside the image has that point's boundary taken as zero. The coefficient of a link is the same
+ * gating point lies outside the image takes that point's boundary equal to the other gating point of the link (every link has at
+ * least one inside, as the surface is at least 2 x 2): taking it as zero would give the end links of a wall at the canvas edge twice the
+ * conductance of the links inside it (r = 0.1 against 0.05 at Y = 1, nu = 1e4). The coefficient of a link is the same
  * from either end (omega is the same set), so the diffusion operator is symmetric.
  *
  * <p>Buffers preallocated; {@link #gate} allocates nothing.
@@ -60,15 +62,16 @@ public final class BoundaryGate {
         for (int i = 0; i < rows; i++) {
             for (int j = 0; j < bc; j++) {
                 int corner = i * bc + j; // (i + 0.5, j + 0.5); the one above it is corner - bc
-                float sum = (i > 0 ? y[corner - bc] : 0f) + (i < rows - 1 ? y[corner] : 0f);
-                east[corner] = mu / (1f + nu * sum);
+                // a point off the canvas takes the value of the other point of the pair, so a wall that reaches the edge is as strong there as inside
+                float above = i > 0 ? y[corner - bc] : y[corner], below = i < rows - 1 ? y[corner] : y[corner - bc];
+                east[corner] = mu / (1f + nu * (above + below));
             }
         }
         for (int i = 0; i < rows - 1; i++) {
             for (int j = 0; j < cols; j++) {
                 int corner = i * bc + j; // (i + 0.5, j + 0.5); the one to its left is corner - 1
-                float sum = (j > 0 ? y[corner - 1] : 0f) + (j < bc ? y[corner] : 0f);
-                south[i * cols + j] = mu / (1f + nu * sum);
+                float left = j > 0 ? y[corner - 1] : y[corner], right = j < bc ? y[corner] : y[corner - 1];
+                south[i * cols + j] = mu / (1f + nu * (left + right));
             }
         }
     }

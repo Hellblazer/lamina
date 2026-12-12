@@ -182,13 +182,38 @@ final class LightnessStimuli {
         return out;
     }
 
-    /** The articulation display of {@code count} patches (1 x 2, 1 x 5 or 2 x 5), in a random order. */
+    /** Cell size of the articulation displays: every count uses it, so a display differs from the next only in how many patches it has. */
+    static final int CELL_H = 80, CELL_W = 32;
+
+    /**
+     * A rows x cols tiling of cells of {@code h} x {@code w} pixels centred in the image, the given reflectances in row-major order, each
+     * under E = 30 over the ambient surround.
+     */
+    static Display tiledCells(int rows, int cols, int h, int w, float[] rho) {
+        float[] img = fieldOnSurround();
+        Rect[] regions = new Rect[rows * cols];
+        int r0 = (N - rows * h) / 2, c0 = (N - cols * w) / 2;
+        for (int r = 0; r < rows; r++) {
+            for (int c = 0; c < cols; c++) {
+                Rect cell = new Rect(r0 + r * h, r0 + (r + 1) * h, c0 + c * w, c0 + (c + 1) * w);
+                regions[r * cols + c] = cell;
+                paint(img, cell, rho[r * cols + c] * FIELD_E);
+            }
+        }
+        return new Display(img, regions, rho.clone());
+    }
+
+    /**
+     * The articulation display of {@code count} patches (1 x 2, 1 x 5 or 2 x 5 cells of {@link #CELL_H} x {@link #CELL_W}), in a random
+     * order. The cell is the same at every count: with the field fixed instead, a patch is 160 x 80 at two patches and 80 x 32 at ten, and
+     * patch size alone moves the black patch's lightness by 0.16 of white (2 patches, 160 x 80 against 80 x 32, seeds 3000 to 3005).
+     */
     static Display articulation(int count, long seed) {
         float[] order = shuffled(ladder(count), new Random(seed));
         return switch (count) {
-            case 2 -> tiled(1, 2, order);
-            case 5 -> tiled(1, 5, order);
-            case 10 -> tiled(2, 5, order);
+            case 2 -> tiledCells(1, 2, CELL_H, CELL_W, order);
+            case 5 -> tiledCells(1, 5, CELL_H, CELL_W, order);
+            case 10 -> tiledCells(2, 5, CELL_H, CELL_W, order);
             default -> throw new IllegalArgumentException("count " + count);
         };
     }
@@ -196,6 +221,11 @@ final class LightnessStimuli {
     /** The 10-patch luminance staircase: ten strips in order of reflectance, black to white (Fig 10). */
     static Display staircase10() {
         return tiled(1, 10, ladder(10));
+    }
+
+    /** The ten strips of {@link #staircase10} in a random order: the same patches, widths and field, arranged by chance and not by reflectance. */
+    static Display shuffledStrips10(long seed) {
+        return tiled(1, 10, shuffled(ladder(10), new Random(seed)));
     }
 
     /** A 5-patch staircase of random intermediate grays between the black and the white, optionally insulated by a 16-pixel frame of reflectance {@code frameRho} (0 for none). */

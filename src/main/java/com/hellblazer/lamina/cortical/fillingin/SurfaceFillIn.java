@@ -24,21 +24,33 @@ package com.hellblazer.lamina.cortical.fillingin;
  */
 public final class SurfaceFillIn {
 
-    /** Relative residual at which the conjugate gradient stops. */
-    static final float TOLERANCE = 1e-6f; // engineering: the FP32 floor of a residual recurrence
-    /** Iteration cap of one solve. */
-    static final int MAX_ITERATIONS = 4000; // engineering: cap; the solves take a few hundred at mu = 1000
+    /**
+     * Relative residual at which the conjugate gradient stops. The float residual of this system cannot be pushed below about 1e-4
+     * of the right side (the links reach mu = 1000, so a cell's terms are 1000 times its value and FP32 rounding of their sum is
+     * 1e-4 of it); the first value, 1e-6, was never reached, and every solve ran to the cap. At 1e-5 a solve takes 700 to 930
+     * iterations on the 96 x 96 and 200 x 200 displays, and its answer is within 4e-6 of the largest activity of a
+     * double-precision solve to 1e-13 (the answer at the cap was within 1.2e-6; docs/fillingin/README.md, D2).
+     */
+    static final float TOLERANCE = 1e-5f; // engineering: reached in FP32; the error against a double solve is then under 4e-6 of max z
+    /** Iteration cap of one solve; a solve that reaches it has not met {@link #TOLERANCE}, and {@link #lastIterations} says so. */
+    static final int MAX_ITERATIONS = 4000; // engineering: cap, five times the iterations the solves take
     /** The true residual replaces the recurrence residual every this many iterations. */
     static final int REFRESH = 50; // engineering: keeps the FP32 recurrence from drifting
 
     private final BoundaryGate gate;
     private final int rows, cols, cells;
-    private final float phi;
+    private final float phi, tolerance;
     private final float[] z, x;
-    private final float[] res, dir, ap, pre, invDiag, rhs;
+    private final float[] res, dir, ap, pre, invDiag, rhs, dz;
     private int lastIterations;
 
     public SurfaceFillIn(BoundaryGate gate) {
+        this(gate, TOLERANCE);
+    }
+
+    /** The cells with another stop rule, for the solver probe ({@code SurfaceFillInProbe}); {@link #TOLERANCE} is the production value. */
+    SurfaceFillIn(BoundaryGate gate, float tolerance) {
+        this.tolerance = tolerance;
         this.gate = gate;
         this.rows = gate.rows();
         this.cols = gate.cols();
@@ -52,6 +64,7 @@ public final class SurfaceFillIn {
         this.pre = new float[cells];
         this.invDiag = new float[cells];
         this.rhs = new float[cells];
+        this.dz = new float[cells];
     }
 
     public BoundaryGate gate() { return gate; }
@@ -65,22 +78,33 @@ public final class SurfaceFillIn {
     /** z = 0. */
     public void reset() { java.util.Arrays.fill(z, 0f); }
 
-    /** Conjugate gradient iterations of the last solve. */
+    /** Conjugate gradient iterations of the last solve; {@link #MAX_ITERATIONS} means the tolerance was not met. */
     public int lastIterations() { return lastIterations; }
 
     /** Run eq 4 to its equilibrium for the loaded input and gate: {@code (I + L) z = X}; returns the iterations. */
     public int equilibrium() {
         System.arraycopy(x, 0, rhs, 0, cells);
-        return solve(1f);
+        return solve(1f, z);
     }
 
-    /** One backward-Euler step of eq 4, unconditionally stable: {@code (1 + phi/dt) I + L) z' = X + (phi/dt) z}. */
+    /**
+     * One backward-Euler step of eq 4, unconditionally stable: {@code ((1 + phi/dt) I + L) dz = X - (I + L) z}, then {@code z += dz}. The
+     * system is written for the change, so its right side is the rate of change of eq 4 and the solver's relative tolerance applies to
+     * that; written for z' the right side is {@code X + (phi/dt) z}, 1000 times larger at dt = 1e-3, and a relative residual of 1e-5 of it
+     * moved z by 2e-4 over 2000 steps.
+     */
     public int step(float dt) {
         float k = phi / dt;
+        apply(z, ap, 1f);
         for (int i = 0; i < cells; i++) {
-            rhs[i] = x[i] + k * z[i];
+            rhs[i] = x[i] - ap[i];
         }
-        return solve(1f + k);
+        java.util.Arrays.fill(dz, 0f);
+        int it = solve(1f + k, dz);
+        for (int i = 0; i < cells; i++) {
+            z[i] += dz[i];
+        }
+        return it;
     }
 
     /** One forward-Euler step of eq 4: {@code z += (dt / phi_z) (X - (I + L) z)}. Stable only below the bound in the class note. */
@@ -129,8 +153,8 @@ public final class SurfaceFillIn {
         }
     }
 
-    /** Solve {@code (shift I + L) z = rhs} from the current z by preconditioned conjugate gradient. */
-    private int solve(float shift) {
+    /** Solve {@code (shift I + L) u = rhs} from the current {@code u} by preconditioned conjugate gradient. */
+    private int solve(float shift, float[] u) {
         for (int i = 0; i < rows; i++) {
             for (int j = 0; j < cols; j++) {
                 invDiag[i * cols + j] = 1f / (diagonal(i, j) + shift - 1f);
@@ -140,13 +164,13 @@ public final class SurfaceFillIn {
         for (int i = 0; i < cells; i++) {
             rhsNorm += (double) rhs[i] * rhs[i];
         }
-        double stop = TOLERANCE * Math.sqrt(rhsNorm);
+        double stop = tolerance * Math.sqrt(rhsNorm);
         if (rhsNorm == 0) {
-            reset();
+            java.util.Arrays.fill(u, 0f);
             lastIterations = 0;
             return 0;
         }
-        double rz = refresh(shift);
+        double rz = refresh(shift, u);
         int it = 0;
         while (it < MAX_ITERATIONS && residualNorm() > stop) {
             apply(dir, ap, shift);
@@ -156,12 +180,12 @@ public final class SurfaceFillIn {
             }
             float alpha = (float) (rz / dap);
             for (int i = 0; i < cells; i++) {
-                z[i] += alpha * dir[i];
+                u[i] += alpha * dir[i];
                 res[i] -= alpha * ap[i];
             }
             it++;
             if (it % REFRESH == 0) {
-                rz = refresh(shift);
+                rz = refresh(shift, u);
                 continue;
             }
             double next = 0;
@@ -180,8 +204,8 @@ public final class SurfaceFillIn {
     }
 
     /** True residual, preconditioned residual and direction restarted; returns {@code res . pre}. */
-    private double refresh(float shift) {
-        apply(z, ap, shift);
+    private double refresh(float shift, float[] u) {
+        apply(u, ap, shift);
         double rz = 0;
         for (int i = 0; i < cells; i++) {
             res[i] = rhs[i] - ap[i];

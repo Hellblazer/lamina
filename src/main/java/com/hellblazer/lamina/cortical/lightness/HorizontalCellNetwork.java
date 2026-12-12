@@ -19,17 +19,17 @@ import com.hellblazer.lamina.cortical.kernel.Kernels;
  * The output the model uses is the steady state (Fig 2F, "steady-state activities of HCs"), where A6's right side
  * is zero; both entry points reach it.
  *
- * <p><b>Stiffness and the integrator.</b> A6's diffusion term has up to {@code |N|} = 540 neighbours at
- * eps_H = 13, each with permeability up to 1, so the explicit-Euler stability bound is
- * {@code dt < 2 / (1 + 2 d_max)} with {@code d_max = max_i sum_q P_iq} (Gershgorin: the eigenvalues of
- * {@code -(1 + d) I + P} lie in {@code [-(1 + 2 d_max), 0]}); about 4e-3 at the printed constants, and the paper's
- * "about 100 iterations" for eps_H = 13 (section 4.1, p. 799) is that step size. {@link #explicitStep} is that
- * integrator, refuses a step past {@link #stableDt}, and is what the solver tests use on small grids.
- * {@link #settle} is the production solver (departure D2): backward Euler in pseudo-time with S and P taken from the
- * previous step, each step's linear system solved by Jacobi-preconditioned conjugate gradients (the system
- * {@code (1/dt + 1 + d_i) h_i - sum_q P_iq h_q = h_i^n / dt + S_i} is symmetric positive definite because P is
- * symmetric). At a fixed point of the iteration {@code h^{n+1} = h^n}, so the printed A6 holds exactly; the
- * residual of A6 is reported by {@link #residual}.
+ * <p><b>Stiffness and the integrator.</b> A6's diffusion term has {@code |N|} = 528 neighbours at eps_H = 13 (the
+ * lattice points of the radius-13 disc without its centre; {@link #neighbours}), each with permeability up to 1, so
+ * the explicit-Euler stability bound is {@code dt < 2 / (1 + 2 d_max)} with {@code d_max = max_i sum_q P_iq}
+ * (Gershgorin: the eigenvalues of {@code -(1 + d) I + P} lie in {@code [-(1 + 2 d_max), 0]}): 1.89e-3 on a uniform
+ * 200 x 200 field, where every permeability is nearly 1 and d_max is 527.9 (measured); a field with closed junctions
+ * has smaller degrees and a larger bound. {@link #explicitStep} is that integrator, refuses a step past {@link #stableDt}, and is what
+ * the solver tests use on small grids. {@link #settle} is the production solver (departure D2): backward Euler in
+ * pseudo-time with S and P taken from the previous step, each step's linear system solved by Jacobi-preconditioned
+ * conjugate gradients (the system {@code (1/dt + 1 + d_i) x_i - sum_q P_iq x_q = F_i}, for the change x of h, is
+ * symmetric positive definite because P is symmetric). A fixed point of the iteration has {@code F = 0}, the
+ * printed A6; {@link #residual} and {@link #lastResidual} report {@code max |F|}.
  *
  * <p>State, permeabilities and conjugate-gradient vectors are preallocated; no allocation after construction.
  * Cells are padded by eps_H on each side so the neighbour read is one offset with no bounds test; the permeability
@@ -45,8 +45,11 @@ public final class HorizontalCellNetwork {
     private final float[] hp;            // h, padded
     private final float[] s;             // light-adapted input (A1), copy
     private final float[] mod;           // S (A4)
-    private final float[] rhs, res, dir, ap, pre, hOld, tmp, delta; // padded work vectors of the solver
+    private final float[] res, dir, ap, pre, tmp, delta, increment; // padded work vectors of the solver
     private float dtPseudo = 1f; // engineering: largest pseudo-time step of the backward-Euler solve
+    private static final float CG_RELATIVE = 1e-3f; // engineering: relative size of the conjugate-gradient residual; the fixed point does not depend on it
+    private static final int CG_LIMIT = 500; // engineering: conjugate-gradient iteration cap
+    private float lastResidual;
     private static final float TABLE_STEP = 1e-4f; // engineering: spacing of the permeability table, 1% of lambda_p
     private static final float TABLE_SPAN = 40f; // engineering: the table ends 40 lambda_p above beta_p, where P < 5e-18
     private final float[] table;     // P at multiples of TABLE_STEP, last entry 0
@@ -92,14 +95,13 @@ public final class HorizontalCellNetwork {
         this.hp = new float[psize];
         this.s = new float[cells];
         this.mod = new float[cells];
-        this.rhs = new float[psize];
         this.res = new float[psize];
         this.dir = new float[psize];
         this.ap = new float[psize];
         this.pre = new float[psize];
-        this.hOld = new float[psize];
         this.tmp = new float[psize];
         this.delta = new float[psize];
+        this.increment = new float[psize];
         int m = (int) Math.ceil((p.betaP() + TABLE_SPAN * p.lambdaP()) / TABLE_STEP) + 1;
         this.table = new float[m + 1];
         for (int i = 0; i < m; i++) {
@@ -279,41 +281,45 @@ public final class HorizontalCellNetwork {
 
     /**
      * Drive h to the steady state of A6 for the light-adapted input {@code light} (A1, row-major): backward-Euler
-     * pseudo-time steps until {@code max |h^{n+1} - h^n| / dt}, the size of A6's right side, is below {@code tol}.
+     * pseudo-time steps until the size of A6's right side, {@code max |F(h)|} with S and P recomputed from h, is below
+     * {@code tol}. The test reads the right side itself, at the state about to be returned, so a step that moves
+     * nothing because its linear solve stopped early cannot pass it.
      *
      * <p>S and P enter each step from the previous one, and P is a steep function of S (lambda_p = 0.01) while S is
      * a steep function of h (exp H), so a large step overruns the lag and the iteration chatters between two states
      * (the solver test {@code aLargePseudoTimeStepOverrunsTheLaggedFeedback}). The step is therefore controlled: it
-     * halves when the rate of change fails to fall by a tenth, and otherwise grows by a quarter, between
+     * halves when two consecutive changes point opposite ways, and otherwise grows by a quarter, between
      * {@link #MIN_STEP} and the maximum set by {@link #pseudoTimeStep}. The fixed point does not depend on it.
      *
-     * @return the number of steps taken, or {@code -maxSteps} if {@code tol} was not reached
+     * @return the number of steps taken, or {@code -maxSteps} if {@code tol} was not reached; {@link #residual} of
+     *         the returned state is {@link #lastResidual}
      */
     public int settle(float[] light, int maxSteps, float tol) {
         System.arraycopy(light, 0, s, 0, cells);
         float dt = Math.min(dtPseudo, 0.05f); // engineering: first step, the scale at which the lag is safe
         boolean havePrev = false;
-        for (int step = 1; step <= maxSteps; step++) {
+        java.util.Arrays.fill(delta, 0f);
+        for (int step = 0; step < maxSteps; step++) {
             computeModulated();
             computePermeability();
-            System.arraycopy(hp, 0, hOld, 0, psize);
+            applyRhs(tmp); // F(h): the right side of A6 at h, with S and P of h
+            lastResidual = maxAbs(tmp);
+            if (lastResidual < tol) {
+                lastStep = dt;
+                return step + 1;
+            }
             implicitStep(dt);
-            float change = 0f, dot = 0f, now = 0f, before = 0f;
+            float dot = 0f, now = 0f, before = 0f;
             for (int r = 0; r < rows; r++) {
                 int base = at(r, 0);
                 for (int c = 0; c < cols; c++) {
-                    float d = hp[base + c] - hOld[base + c];
-                    change = Math.max(change, Math.abs(d));
+                    float d = increment[base + c];
+                    hp[base + c] += d;
                     dot += d * delta[base + c];
                     now += d * d;
                     before += delta[base + c] * delta[base + c];
                     delta[base + c] = d;
                 }
-            }
-            if (change / dt < tol) {
-                computeModulated();
-                lastStep = dt;
-                return step;
             }
             // consecutive changes that point opposite ways are the lagged feedback overshooting: shorten the step
             boolean reversing = havePrev && dot < 0f && now > 0f && before > 0f;
@@ -321,41 +327,54 @@ public final class HorizontalCellNetwork {
             havePrev = true;
         }
         computeModulated();
+        computePermeability();
+        applyRhs(tmp);
+        lastResidual = maxAbs(tmp);
         lastStep = dt;
-        return -maxSteps;
+        return lastResidual < tol ? maxSteps : -maxSteps;
     }
+
+    private float maxAbs(float[] padded) {
+        float m = 0f;
+        for (int r = 0; r < rows; r++) {
+            int base = at(r, 0);
+            for (int c = 0; c < cols; c++) {
+                m = Math.max(m, Math.abs(padded[base + c]));
+            }
+        }
+        return m;
+    }
+
+    /** {@code max |dh/dt|} of A6 at the state {@link #settle} last returned, S and P recomputed from it. */
+    public float lastResidual() { return lastResidual; }
 
     /** The pseudo-time step in force when {@link #settle} last returned. */
     public float lastPseudoTimeStep() { return lastStep; }
 
-    /** Solve {@code (1/dt + 1 + d_i) h_i - sum_q P_iq h_q = hOld_i / dt + S_i} for h, warm-started from hOld. */
+    /**
+     * Solve {@code (1/dt + 1 + d_i) x_i - sum_q P_iq x_q = F_i} for the step {@code x = h^{n+1} - h^n}, where F is
+     * A6's right side at h held in {@code tmp}: backward Euler of A6 with S and P of h, written for the change. The
+     * right side is a rate of order one, so the relative tolerance of the solve is the same at every step size (in
+     * the form for h the right side is h/dt + S, which is 1000 at the smallest step and hides a residual of 1e-2 below
+     * a relative 1e-6).
+     */
     private void implicitStep(float dt) {
         float inv = 1f / dt;
+        float rz = 0f;
         for (int r = 0; r < rows; r++) {
             int base = at(r, 0);
             for (int c = 0; c < cols; c++) {
                 int cell = r * cols + c;
-                rhs[base + c] = inv * hOld[base + c] + mod[cell];
                 pre[base + c] = 1f / (inv + 1f + deg[cell]); // Jacobi preconditioner
+                increment[base + c] = 0f;
+                res[base + c] = tmp[base + c];
+                dir[base + c] = pre[base + c] * res[base + c];
+                rz += res[base + c] * dir[base + c];
             }
         }
-        // r = rhs - A h
-        matvec(hp, inv, ap);
-        float rz = 0f, rhsNorm = 0f;
-        for (int r = 0; r < rows; r++) {
-            int base = at(r, 0);
-            for (int c = 0; c < cols; c++) {
-                res[base + c] = rhs[base + c] - ap[base + c];
-                tmp[base + c] = pre[base + c] * res[base + c];
-                dir[base + c] = tmp[base + c];
-                rz += res[base + c] * tmp[base + c];
-                rhsNorm += rhs[base + c] * rhs[base + c];
-            }
-        }
-        float stop = 1e-6f * 1e-6f * Math.max(rhsNorm, 1e-30f); // engineering: relative residual 1e-6, the FP32 floor
-        int limit = 500; // engineering: conjugate-gradient iteration cap
+        float stop = CG_RELATIVE * CG_RELATIVE * rz;
         cgIterations = 0;
-        for (int it = 0; it < limit && rz > stop; it++) {
+        for (int it = 0; it < CG_LIMIT && rz > stop; it++) {
             cgIterations++;
             matvec(dir, inv, ap);
             float dap = 0f;
@@ -370,17 +389,16 @@ public final class HorizontalCellNetwork {
             for (int r = 0; r < rows; r++) {
                 int base = at(r, 0);
                 for (int c = 0; c < cols; c++) {
-                    hp[base + c] += alpha * dir[base + c];
+                    increment[base + c] += alpha * dir[base + c];
                     res[base + c] -= alpha * ap[base + c];
-                    tmp[base + c] = pre[base + c] * res[base + c];
-                    rzNew += res[base + c] * tmp[base + c];
+                    rzNew += res[base + c] * pre[base + c] * res[base + c];
                 }
             }
             float beta = rzNew / rz;
             for (int r = 0; r < rows; r++) {
                 int base = at(r, 0);
                 for (int c = 0; c < cols; c++) {
-                    dir[base + c] = tmp[base + c] + beta * dir[base + c];
+                    dir[base + c] = pre[base + c] * res[base + c] + beta * dir[base + c];
                 }
             }
             rz = rzNew;

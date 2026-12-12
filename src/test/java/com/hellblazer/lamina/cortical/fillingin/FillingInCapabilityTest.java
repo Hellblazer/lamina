@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Test;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -29,9 +30,10 @@ class FillingInCapabilityTest {
         Path out = Path.of(System.getProperty("fillingin.out", "target/fillingin-capability.txt"));
         Files.createDirectories(out.toAbsolutePath().getParent());
         Files.write(out, v.report());
-        // Met and asserted: F2, F3a, F3b, and the no-gate ablation failing F1. F1 is declared and not met (20 of 24, Wilson lower bound
-        // 0.641 against 0.70): the four misses are squares whose edge is weak in the lightness stage's own boundary (docs/fillingin/README.md).
+        // Met and asserted: F2, F3a, F3b, and the no-gate ablation failing F1. F1 is declared and not met (21 of 24, Wilson lower bound
+        // 0.690 against 0.70): the three misses are squares whose edge is weak in the lightness stage's own boundary (docs/fillingin/README.md).
         // It is left unasserted, so a better boundary input is not blocked by a gate that encodes the gap.
+        assertEquals(0, FillingInCapability.HC_UNSETTLED.get(), "horizontal-cell solves that did not reach the tolerance, of " + FillingInCapability.HC_SOLVES.get());
         assertTrue(v.f12().f2(), "F2 filling-in leaks through a gap");
         assertTrue(v.f3().f3a(), "F3a lightness within 0.10 of white of port 1");
         assertTrue(v.f3().f3b(), "F3b order of port 1 kept");

@@ -39,9 +39,10 @@ import java.util.stream.IntStream;
  * <li><b>L3 anchoring</b>, scored on the paper's printed claims in pairs (what must happen, what must not).
  * The lightness of a patch is the mean of A over the central half of the patch, in units of white (varpi).
  * <i>BHLAW</i>: in the 10-patch Mondrian the lightest patch is the lightest region and reads 0.8 to 1.2 of white.
- * <i>Articulation</i> (section 3.4): the darkest patch's lightness falls as patches are added, 2 to 5 to 10;
- * must not: the lightest patch leaves 0.8 to 1.2 of white. <i>Configuration</i>: the darkest patch is darker in a
- * 2 x 5 Mondrian than in the 10-strip staircase. <i>Insulation</i>: a white frame darkens the darkest patch of a
+ * <i>Articulation</i> (section 3.4): the darkest patch's lightness falls as patches are added, 2 to 5 to 10, at a fixed cell of 80 x 32 pixels;
+ * must not: the lightest patch leaves 0.8 to 1.2 of white. <i>Configuration</i>: the darkest patch is darker in the ten
+ * strips in random order than in the 10-strip staircase (the same strips, the same widths, only the arrangement differs;
+ * the first version compared 16-pixel strips with 32 x 80 cells and so confounded arrangement with patch size). <i>Insulation</i>: a white frame darkens the darkest patch of a
  * 5-strip staircase; must not: a black frame changes it by more than 10%. <i>Area effect</i> (Figs 4, 12, with the
  * area-rule blur): in a two-field ganzfeld the lower field's lightness rises with its area fraction, f = 0.1 to 0.9,
  * and is at least 0.9 of white at f = 0.9, where the highest field is above white; must not: at f = 0.1 the highest
@@ -86,10 +87,28 @@ final class LightnessCapability {
 
     static final float HC_TOL = 1e-4f;
 
+    /**
+     * The census of the horizontal-cell solves of a run: how many reached {@link #HC_TOL} at the state they returned, and the largest
+     * right side of A6 among all of them. A solve that does not reach it is counted, not hidden: the first solver declared convergence at
+     * residuals of 1e-2 to 0.2 and no measure said so.
+     */
+    static final java.util.concurrent.atomic.AtomicInteger HC_SOLVES = new java.util.concurrent.atomic.AtomicInteger(),
+            HC_UNSETTLED = new java.util.concurrent.atomic.AtomicInteger();
+    static final java.util.concurrent.atomic.AtomicLong HC_WORST_BITS = new java.util.concurrent.atomic.AtomicLong();
+
+    private static void census(LightnessFrontEnd fe, int steps) {
+        HC_SOLVES.incrementAndGet();
+        if (steps <= 0) HC_UNSETTLED.incrementAndGet();
+        long bits = Float.floatToIntBits(fe.horizontal().lastResidual()); // non-negative floats order as their bits
+        HC_WORST_BITS.accumulateAndGet(bits, Math::max);
+    }
+
+    static float hcWorstResidual() { return Float.intBitsToFloat((int) HC_WORST_BITS.get()); }
+
     static Model full(LightnessParams p) {
         var fe = new LightnessFrontEnd(p, LightnessStimuli.N, LightnessStimuli.N);
         return image -> {
-            fe.process(image, HC_TOL);
+            census(fe, fe.process(image, HC_TOL));
             return copy(fe);
         };
     }
@@ -106,7 +125,7 @@ final class LightnessCapability {
     static Model noSurround(LightnessParams p) {
         var fe = new LightnessFrontEnd(p, LightnessStimuli.N, LightnessStimuli.N);
         return image -> {
-            fe.process(image, HC_TOL);
+            census(fe, fe.process(image, HC_TOL));
             Out o = copy(fe);
             for (int i = 0; i < o.xs().length; i++) {
                 float x = Kernels.shuntEquilibrium(p.a(), p.b(), p.d(), 1f, p.wE() * o.retinal()[i], 0f);
@@ -121,7 +140,7 @@ final class LightnessCapability {
     static Model noAnchoring(LightnessParams p) {
         var fe = new LightnessFrontEnd(p, LightnessStimuli.N, LightnessStimuli.N);
         return image -> {
-            fe.process(image, HC_TOL);
+            census(fe, fe.process(image, HC_TOL));
             Out o = copy(fe);
             return new Out(o.retinal(), o.xs(), o.xm(), o.pooled(), o.pooled().clone(), o.psiPrime());
         };
@@ -301,6 +320,8 @@ final class LightnessCapability {
             Display stair = LightnessStimuli.staircase10();
             Out so = model.run(stair.image());
             r[6] = inWhite(so, stair.regions()[stair.indexOf(LightnessStimuli.BLACK)], p);
+            Display strips = LightnessStimuli.shuffledStrips10(seed);
+            r[11] = inWhite(model.run(strips.image()), strips.regions()[strips.indexOf(LightnessStimuli.BLACK)], p);
             Display none = LightnessStimuli.insulated(seed, 0f), white = LightnessStimuli.insulated(seed, LightnessStimuli.WHITE),
                     black = LightnessStimuli.insulated(seed, LightnessStimuli.BLACK);
             r[7] = inWhite(model.run(none.image()), none.regions()[0], p);
@@ -316,7 +337,7 @@ final class LightnessCapability {
         for (int s = 0; s < samples; s++) {
             a25[s] = c[0][s] - c[1][s];
             a510[s] = c[1][s] - c[2][s];
-            conf[s] = c[6][s] - c[2][s]; // staircase minus the Mondrian of the same ten grays
+            conf[s] = c[6][s] - c[11][s]; // staircase minus the same ten strips in random order
             insW[s] = c[7][s] - c[8][s];
             insB[s] = Math.abs(c[10][s] - c[7][s]) / c[7][s];
             for (int k = 0; k < 3; k++) top[3 * s + k] = c[3 + k][s];
@@ -368,7 +389,7 @@ final class LightnessCapability {
         boolean hAreaEnd = areaModel != null && areaEnd;
         line(String.format("L3 [%s] BHLAW: lightest patch of the 10-patch Mondrian reads %s of white (n=%d)", model.name, sBh, samples));
         line(String.format("   articulation: darkest patch, 2 minus 5 patches %s; 5 minus 10 patches %s; lightest patch over all %.3f..%.3f of white", sA25, sA510, topRange[0], topRange[1]));
-        line(String.format("   configuration: staircase minus Mondrian, darkest patch %s", sConf));
+        line(String.format("   configuration: staircase minus the same strips in random order, darkest patch %s", sConf));
         line(String.format("   insulation: no frame minus white frame %s; black frame relative change %s", sW, sB));
         if (areaModel == null) {
             line("   area effect: not run for this model");
@@ -432,6 +453,9 @@ final class LightnessCapability {
 
     static Verdicts run(int samples, int threads) {
         var h = new LightnessCapability(threads);
+        HC_SOLVES.set(0);
+        HC_UNSETTLED.set(0);
+        HC_WORST_BITS.set(0);
         Pool full = new Pool("full", () -> full(PAPER));
         Pool area = new Pool("full, area-rule blur", () -> full(AREA));
         Pool noRetina = new Pool("noRetina", () -> noRetina(PAPER));
@@ -460,6 +484,8 @@ final class LightnessCapability {
         luminanceOnly.release();
         L4 a4 = h.l4(flat, samples, 4000);
         flat.release();
+        h.line(String.format("== horizontal-cell solves: %d, of which %d did not reach the tolerance %.0e; largest right side of A6 at a returned state %.1e",
+                             HC_SOLVES.get(), HC_UNSETTLED.get(), HC_TOL, hcWorstResidual()));
         h.line(String.format("== done in %.0f s", (System.nanoTime() - t0) / 1e9));
         return new Verdicts(l1, l2, f7, l3, l4, a1, a2, a3, a3b, a4, h.report());
     }

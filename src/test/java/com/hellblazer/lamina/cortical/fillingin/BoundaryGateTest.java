@@ -9,7 +9,7 @@ import java.util.Random;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** Eqs 6 and 7: the coefficients by hand on a 3 x 3 surface, against a literal transcription of the printed omega, and no allocation. */
+/** Eqs 6 and 7: the coefficients by hand on a 3 x 3 surface, against a literal transcription of the printed omega, a wall at the canvas edge, and no allocation. */
 class BoundaryGateTest {
 
     /** mu = 1000, nu = 10: the boundary strengths below give 500, 250 and 1000 by hand. */
@@ -20,18 +20,18 @@ class BoundaryGateTest {
         var gate = new BoundaryGate(P, 3, 3);
         // boundary lattice 2 x 2: corners (0.5, 0.5), (0.5, 1.5), (1.5, 0.5), (1.5, 1.5)
         gate.gate(new float[] {0.1f, 0f, 0f, 0.3f});
-        assertEquals(500f, gate.east(0, 0), 1e-3f);   // omega: (0.5, 0.5) only (row -0.5 is outside): 1 + 10 * 0.1
+        assertEquals(1000f / 3f, gate.east(0, 0), 1e-3f);   // omega: (0.5, 0.5) and (-0.5, 0.5), outside, taken equal to it: 1 + 10 * 0.2
         assertEquals(1000f, gate.east(0, 1), 1e-3f);  // (0.5, 1.5) = 0
         assertEquals(500f, gate.east(1, 0), 1e-3f);   // (0.5, 0.5) + (1.5, 0.5) = 0.1
         assertEquals(250f, gate.east(1, 1), 1e-3f);   // (0.5, 1.5) + (1.5, 1.5) = 0.3
         assertEquals(1000f, gate.east(2, 0), 1e-3f);  // (1.5, 0.5) = 0
-        assertEquals(250f, gate.east(2, 1), 1e-3f);   // (1.5, 1.5) = 0.3
-        assertEquals(500f, gate.south(0, 0), 1e-3f);  // (0.5, 0.5)
+        assertEquals(1000f / 7f, gate.east(2, 1), 1e-3f);   // (1.5, 1.5) twice = 0.6
+        assertEquals(1000f / 3f, gate.south(0, 0), 1e-3f);  // (0.5, 0.5) twice = 0.2
         assertEquals(500f, gate.south(0, 1), 1e-3f);  // (0.5, 0.5) + (0.5, 1.5)
         assertEquals(1000f, gate.south(0, 2), 1e-3f); // (0.5, 1.5)
-        assertEquals(1000f, gate.south(1, 0), 1e-3f); // (1.5, 0.5)
+        assertEquals(1000f, gate.south(1, 0), 1e-3f); // (1.5, 0.5) = 0
         assertEquals(250f, gate.south(1, 1), 1e-3f);  // (1.5, 0.5) + (1.5, 1.5)
-        assertEquals(250f, gate.south(1, 2), 1e-3f);  // (1.5, 1.5)
+        assertEquals(1000f / 7f, gate.south(1, 2), 1e-3f);  // (1.5, 1.5) twice = 0.6
     }
 
     /** Eq 7 as printed, in half-integer coordinates: omega for (p, q) a neighbour of (i, j), each of the four directions, from both ends. */
@@ -63,9 +63,27 @@ class BoundaryGateTest {
         }
     }
 
+    /** A wall that reaches the canvas edge has the same conductance at its end links as inside: Y = 1 on both sides, r = mu / (1 + 2 nu) everywhere along it. */
+    @Test
+    void aWallThatTouchesTheEdgeHasTheSameEndLinkConductanceAsAnInteriorOne() {
+        int rows = 6, cols = 7;
+        var gate = new BoundaryGate(P, rows, cols);
+        float[] y = new float[gate.boundaryCells()];
+        int bc = cols - 1;
+        for (int a = 0; a < rows - 1; a++) y[a * bc + 2] = 1f; // a vertical wall between columns 2 and 3, top to bottom
+        gate.gate(y);
+        float wall = 1000f / (1f + 2f * 10f);
+        for (int i = 0; i < rows; i++) assertEquals(wall, gate.east(i, 2), 1e-3f, "row " + i); // rows 0 and rows - 1 are the edge links
+        float[] x = new float[(rows - 1) * bc];
+        for (int b = 0; b < bc; b++) x[2 * bc + b] = 1f; // a horizontal wall between rows 2 and 3, left to right
+        gate.gate(x);
+        for (int j = 0; j < cols; j++) assertEquals(wall, gate.south(2, j), 1e-3f, "column " + j);
+    }
+
     private static double at(float[] y, int rows, int cols, double a, double b) {
         int ia = (int) Math.floor(a), ib = (int) Math.floor(b); // corner (ia, ib) is the point (ia + 0.5, ib + 0.5)
-        if (ia < 0 || ia >= rows - 1 || ib < 0 || ib >= cols - 1) return 0; // outside the image
+        ia = Math.max(0, Math.min(rows - 2, ia)); // a point outside the image takes the value of the other point of its pair:
+        ib = Math.max(0, Math.min(cols - 2, ib)); // the same corner row (or column), clamped
         return y[ia * (cols - 1) + ib];
     }
 

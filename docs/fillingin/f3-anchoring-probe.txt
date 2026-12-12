@@ -1,0 +1,106 @@
+display 0 (articulation10): self-check max|anchor(M)-port1| 5.96e-08, max|anchor(F)-filled| 2.98e-08
+  port 1 blurred max of M 0.19434 at region 1 (96,80), 3 px inside its edge
+  filled blurred max of F 0.18045 at region 1 (95,79), 4 px inside its edge
+  top patch = region 1: port 1 0.8803, filled 0.9767; interior/top ratio M 0.8741, F 0.9755
+  patches over 0.10: 0 of 10; light (port 1 > 0.40): 7, over among them 0
+  patch  0 port1 0.527 filled 0.587 excess +0.060 | ratio M 0.514 F 0.574 | input-only +0.020 max-only +0.039
+  patch  1 port1 0.880 filled 0.977 excess +0.096 | ratio M 0.874 F 0.976 | input-only +0.030 max-only +0.064
+  patch  2 port1 0.538 filled 0.587 excess +0.049 | ratio M 0.525 F 0.574 | input-only +0.008 max-only +0.040
+  patch  3 port1 0.774 filled 0.860 excess +0.086 | ratio M 0.764 F 0.854 | input-only +0.028 max-only +0.056
+  patch  4 port1 0.419 filled 0.459 excess +0.039 | ratio M 0.407 F 0.446 | input-only +0.008 max-only +0.031
+  patch  5 port1 0.342 filled 0.371 excess +0.028 | ratio M 0.331 F 0.359 | input-only +0.003 max-only +0.026
+  patch  6 port1 0.143 filled 0.138 excess -0.005 | ratio M 0.137 F 0.132 | input-only -0.015 max-only +0.011
+  patch  7 port1 0.410 filled 0.445 excess +0.035 | ratio M 0.398 F 0.433 | input-only +0.004 max-only +0.031
+  patch  8 port1 0.185 filled 0.183 excess -0.002 | ratio M 0.177 F 0.176 | input-only -0.015 max-only +0.014
+  patch  9 port1 0.556 filled 0.623 excess +0.067 | ratio M 0.543 F 0.611 | input-only +0.024 max-only +0.041
+display 1 (articulation10): self-check max|anchor(M)-port1| 5.96e-08, max|anchor(F)-filled| 0.00e+00
+  port 1 blurred max of M 0.20372 at region 2 (96,87), 3 px inside its edge
+  filled blurred max of F 0.18408 at region 2 (95,88), 4 px inside its edge
+  top patch = region 2: port 1 0.8287, filled 0.9513; interior/top ratio M 0.8207, F 0.9489
+  patches over 0.10: 2 of 10; light (port 1 > 0.40): 6, over among them 2
+  patch  0 port1 0.330 filled 0.357 excess +0.027 | ratio M 0.319 F 0.345 | input-only -0.007 max-only +0.034
+  patch  1 port1 0.206 filled 0.231 excess +0.025 | ratio M 0.198 F 0.222 | input-only +0.003 max-only +0.022
+  patch  2 port1 0.829 filled 0.951 excess +0.123 | ratio M 0.821 F 0.949 | input-only +0.035 max-only +0.084 OVER
+  patch  3 port1 0.452 filled 0.497 excess +0.045 | ratio M 0.439 F 0.484 | input-only -0.002 max-only +0.047
+  patch  4 port1 0.161 filled 0.157 excess -0.004 | ratio M 0.155 F 0.151 | input-only -0.019 max-only +0.017
+  patch  5 port1 0.354 filled 0.409 excess +0.055 | ratio M 0.342 F 0.397 | input-only +0.017 max-only +0.037
+  patch  6 port1 0.415 filled 0.465 excess +0.049 | ratio M 0.403 F 0.452 | input-only +0.006 max-only +0.043
+  patch  7 port1 0.675 filled 0.756 excess +0.081 | ratio M 0.663 F 0.747 | input-only +0.011 max-only +0.069
+  patch  8 port1 0.445 filled 0.496 excess +0.051 | ratio M 0.432 F 0.484 | input-only +0.005 max-only +0.046
+  patch  9 port1 0.739 filled 0.848 excess +0.110 | ratio M 0.728 F 0.842 | input-only +0.032 max-only +0.075 OVER
+display 2 (articulation10): self-check max|anchor(M)-port1| 5.96e-08, max|anchor(F)-filled| 2.98e-08
+  port 1 blurred max of M 0.18669 at region 6 (103,55), 3 px inside its edge
+  filled blurred max of F 0.17484 at region 6 (104,56), 4 px inside its edge
+  top patch = region 6: port 1 0.8882, filled 0.9803; interior/top ratio M 0.8826, F 0.9792
+  patches over 0.10: 0 of 10; light (port 1 > 0.40): 6, over among them 0
+display 3 (articulation10): self-check max|anchor(M)-port1| 5.96e-08, max|anchor(F)-filled| 0.00e+00
+  port 1 blurred max of M 0.19418 at region 6 (103,80), 3 px inside its edge
+  filled blurred max of F 0.18270 at region 6 (104,79), 4 px inside its edge
+  top patch = region 6: port 1 0.9019, filled 0.9850; interior/top ratio M 0.8969, F 0.9842
+  patches over 0.10: 0 of 10; light (port 1 > 0.40): 7, over among them 0
+display 4 (articulation10): self-check max|anchor(M)-port1| 5.96e-08, max|anchor(F)-filled| 2.98e-08
+  port 1 blurred max of M 0.18916 at region 6 (103,55), 3 px inside its edge
+  filled blurred max of F 0.17584 at region 6 (104,56), 4 px inside its edge
+  top patch = region 6: port 1 0.8780, filled 0.9769; interior/top ratio M 0.8720, F 0.9757
+  patches over 0.10: 0 of 10; light (port 1 > 0.40): 6, over among them 0
+display 5 (articulation10): self-check max|anchor(M)-port1| 5.96e-08, max|anchor(F)-filled| 0.00e+00
+  port 1 blurred max of M 0.19021 at region 5 (103,48), 3 px inside its edge
+  filled blurred max of F 0.17830 at region 5 (104,47), 4 px inside its edge
+  top patch = region 5: port 1 0.8944, filled 0.9871; interior/top ratio M 0.8888, F 0.9864
+  patches over 0.10: 0 of 10; light (port 1 > 0.40): 6, over among them 0
+display 6 (articulation10): self-check max|anchor(M)-port1| 5.96e-08, max|anchor(F)-filled| 0.00e+00
+  port 1 blurred max of M 0.18161 at region 2 (96,87), 3 px inside its edge
+  filled blurred max of F 0.16379 at region 2 (95,88), 4 px inside its edge
+  top patch = region 6: port 1 0.8625, filled 0.9820; interior/top ratio M 0.8554, F 0.9811
+  patches over 0.10: 3 of 10; light (port 1 > 0.40): 6, over among them 3
+display 7 (articulation10): self-check max|anchor(M)-port1| 5.96e-08, max|anchor(F)-filled| 0.00e+00
+  port 1 blurred max of M 0.19151 at region 7 (176,112), 3 px inside its edge
+  filled blurred max of F 0.17967 at region 7 (175,111), 4 px inside its edge
+  top patch = region 7: port 1 0.8973, filled 0.9873; interior/top ratio M 0.8918, F 0.9866
+  patches over 0.10: 0 of 10; light (port 1 > 0.40): 5, over among them 0
+display 8 (articulation10): self-check max|anchor(M)-port1| 5.96e-08, max|anchor(F)-filled| 2.98e-08
+  port 1 blurred max of M 0.18745 at region 1 (96,55), 3 px inside its edge
+  filled blurred max of F 0.17295 at region 1 (95,79), 4 px inside its edge
+  top patch = region 1: port 1 0.8746, filled 0.9770; interior/top ratio M 0.8679, F 0.9758
+  patches over 0.10: 1 of 10; light (port 1 > 0.40): 7, over among them 1
+display 9 (articulation10): self-check max|anchor(M)-port1| 5.96e-08, max|anchor(F)-filled| 0.00e+00
+  port 1 blurred max of M 0.18965 at region 0 (96,48), 3 px inside its edge
+  filled blurred max of F 0.17558 at region 0 (95,47), 4 px inside its edge
+  top patch = region 0: port 1 0.8726, filled 0.9756; interior/top ratio M 0.8663, F 0.9744
+  patches over 0.10: 1 of 10; light (port 1 > 0.40): 6, over among them 1
+display 10 (articulation10): self-check max|anchor(M)-port1| 5.96e-08, max|anchor(F)-filled| 2.98e-08
+  port 1 blurred max of M 0.18972 at region 6 (103,55), 3 px inside its edge
+  filled blurred max of F 0.17646 at region 6 (104,56), 4 px inside its edge
+  top patch = region 6: port 1 0.8799, filled 0.9757; interior/top ratio M 0.8741, F 0.9744
+  patches over 0.10: 0 of 10; light (port 1 > 0.40): 6, over among them 0
+display 11 (articulation10): self-check max|anchor(M)-port1| 5.96e-08, max|anchor(F)-filled| 2.98e-08
+  port 1 blurred max of M 0.18506 at region 4 (96,176), 3 px inside its edge
+  filled blurred max of F 0.16932 at region 4 (95,175), 4 px inside its edge
+  top patch = region 4: port 1 0.8456, filled 0.9619; interior/top ratio M 0.8381, F 0.9600
+  patches over 0.10: 2 of 10; light (port 1 > 0.40): 6, over among them 2
+display 12 (staircase10): self-check max|anchor(M)-port1| 5.96e-08, max|anchor(F)-filled| 0.00e+00
+  port 1 blurred max of M 0.23413 at region 9 (23,175), 3 px inside its edge
+  filled blurred max of F 0.22548 at region 9 (24,175), 4 px inside its edge
+  top patch = region 9: port 1 0.9355, filled 0.9846; interior/top ratio M 0.9317, F 0.9838
+  patches over 0.10: 0 of 10; light (port 1 > 0.40): 4, over among them 0
+display 13 (fig7): self-check max|anchor(M)-port1| 5.96e-08, max|anchor(F)-filled| 0.00e+00
+  port 1 blurred max of M 0.16920 at region 1 (156,89), 3 px inside its edge
+  filled blurred max of F 0.16240 at region 1 (155,90), 4 px inside its edge
+  top patch = region 1: port 1 0.9320, filled 0.9951; interior/top ratio M 0.9282, F 0.9949
+  patches over 0.10: 0 of 2; light (port 1 > 0.40): 2, over among them 0
+display 14 (simultaneous): self-check max|anchor(M)-port1| 5.96e-08, max|anchor(F)-filled| 0.00e+00
+  port 1 blurred max of M 0.11736 at region 0 (116,33), 3 px inside its edge
+  filled blurred max of F 0.11072 at region 0 (84,34), 4 px inside its edge
+  top patch = region 0: port 1 0.8911, filled 0.9942; interior/top ratio M 0.8851, F 0.9939
+  patches over 0.10: 1 of 2; light (port 1 > 0.40): 1, over among them 1
+display 15 (simultaneous): self-check max|anchor(M)-port1| 5.96e-08, max|anchor(F)-filled| 0.00e+00
+  port 1 blurred max of M 0.11680 at region 0 (111,38), 3 px inside its edge
+  filled blurred max of F 0.11308 at region 0 (89,39), 4 px inside its edge
+  top patch = region 0: port 1 0.9248, filled 0.9977; interior/top ratio M 0.9202, F 0.9976
+  patches over 0.10: 0 of 2; light (port 1 > 0.40): 1, over among them 0
+display 16 (simultaneous): self-check max|anchor(M)-port1| 5.96e-08, max|anchor(F)-filled| 0.00e+00
+  port 1 blurred max of M 0.11876 at region 0 (78,28), 3 px inside its edge
+  filled blurred max of F 0.11025 at region 0 (79,29), 4 px inside its edge
+  top patch = region 0: port 1 0.8755, filled 0.9897; interior/top ratio M 0.8690, F 0.9891
+  patches over 0.10: 1 of 2; light (port 1 > 0.40): 2, over among them 1
+ALL: patches over 0.10 11 of 138; light patches over 11 of 84

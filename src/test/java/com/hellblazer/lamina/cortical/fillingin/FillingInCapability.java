@@ -49,6 +49,15 @@ import java.util.stream.IntStream;
 final class FillingInCapability {
 
     static final float HC_TOL = 1e-4f;
+
+    /** Horizontal-cell solves of a run, and how many did not reach {@link #HC_TOL} at the state they returned (a solve that does not is counted, not hidden). */
+    static final java.util.concurrent.atomic.AtomicInteger HC_SOLVES = new java.util.concurrent.atomic.AtomicInteger(),
+            HC_UNSETTLED = new java.util.concurrent.atomic.AtomicInteger();
+
+    private static void census(int steps, com.hellblazer.lamina.cortical.lightness.LightnessFrontEnd fe) {
+        HC_SOLVES.incrementAndGet();
+        if (steps <= 0) HC_UNSETTLED.incrementAndGet();
+    }
     static final LightnessParams LP = LightnessParams.paper();
     static final FillingInParams PRINTED = FillingInParams.printed();
     static final float F1_BAR = 0.95f, F2_BAR = 0.90f, F3A_BAR = 0.10f, F3B_SEPARATION = 0.05f, WILSON_BAR = 0.70f;
@@ -176,7 +185,7 @@ final class FillingInCapability {
         int n = FillingInStimuli.SMALL;
         Display d = FillingInStimuli.square(seed);
         Rect sq = d.regions()[0];
-        m.fe.process(d.image(), HC_TOL);
+        census(m.fe.process(d.image(), HC_TOL), m.fe);
         float[] pooled = m.fe.pooled();
         m.gated.computeBoundary(m.fe.retinal());
         float[] closed = m.gated.boundary().clone();
@@ -254,7 +263,7 @@ final class FillingInCapability {
 
     F3Result f3(Display d) {
         Models m = large.get();
-        m.fe.process(d.image(), HC_TOL);
+        census(m.fe.process(d.image(), HC_TOL), m.fe);
         float white = LP.white();
         int it = m.gated.process(m.fe);
         m.ungated.process(m.fe);
@@ -324,12 +333,16 @@ final class FillingInCapability {
 
     static Verdict run(int squares, int articulationSeeds, int threads) {
         var h = new FillingInCapability(threads);
+        HC_SOLVES.set(0);
+        HC_UNSETTLED.set(0);
         h.line("filling-in capability, lamina-y7q: " + squares + " square displays, " + articulationSeeds + " articulation seeds, mu "
                + PRINTED.mu() + " nu " + PRINTED.nu());
         h.line("Wilson intervals treat patches and displays of one kind as independent; they are narrower than the sampling warrants.");
         F12 a = h.f1f2(squares, 5000L);
         F3Verdict b = h.f3(articulationSeeds);
         h.pool.shutdown();
+        h.line("");
+        h.line("horizontal-cell solves: " + HC_SOLVES.get() + ", of which " + HC_UNSETTLED.get() + " did not reach the tolerance " + HC_TOL);
         return new Verdict(a, b, h.report());
     }
 }

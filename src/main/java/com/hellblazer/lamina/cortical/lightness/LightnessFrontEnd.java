@@ -51,11 +51,16 @@ public final class LightnessFrontEnd {
     /**
      * Run the stages on {@code image} to their steady states and anchor with the shortcut (A27-A31).
      *
-     * @param hcTol  the horizontal-cell steady-state tolerance (largest change of h per pseudo-time step)
+     * @param hcTol  the horizontal-cell steady-state tolerance: the largest absolute value of A6's right side at the returned state
      * @return the horizontal-cell pseudo-time steps taken, negative if {@code hcTol} was not reached
      */
     public int process(float[] image, float hcTol) {
-        retina(image, hcTol);
+        return process(image, hcTol, HC_STEP_CAP);
+    }
+
+    /** {@link #process(float[], float)} with the horizontal-cell solve capped at {@code maxSteps} pseudo-time steps (the tests run a solve to its cap). */
+    int process(float[] image, float hcTol, int maxSteps) {
+        retina(image, hcTol, maxSteps);
         pool();
         anchoring.shortcut(pooled, anchored);
         return hcSteps;
@@ -63,7 +68,7 @@ public final class LightnessFrontEnd {
 
     /** The stages up to the pool, then the printed anchoring ODE (A19-A21) for {@code steps} steps of {@code dt}. */
     public int processIntegrated(float[] image, float hcTol, int steps, float dt) {
-        retina(image, hcTol);
+        retina(image, hcTol, HC_STEP_CAP);
         pool();
         java.util.Arrays.fill(anchored, 0f);
         anchoring.reset();
@@ -92,15 +97,18 @@ public final class LightnessFrontEnd {
         retinalOverride = true;
     }
 
+    /** Cap on the pseudo-time steps of one horizontal-cell solve. The slowest of the 37 harness displays needed 407 (seed 3000, black frame), the others 42 to 276; at the old cap of 400 that display returned a state with a right side of 0.88. */
+    static final int HC_STEP_CAP = 2000; // engineering: five times the slowest solve measured
+
     private boolean retinalOverride;
 
-    private void retina(float[] image, float hcTol) {
+    private void retina(float[] image, float hcTol, int maxSteps) {
         retinalOverride = false;
         photoreceptor.load(image);
         photoreceptor.settle();
         photoreceptor.outerSegment(outer);
         horizontal.reset();
-        hcSteps = horizontal.settle(outer, 400, hcTol); // engineering: cap on pseudo-time steps
+        hcSteps = horizontal.settle(outer, maxSteps, hcTol);
         float[] s = horizontal.modulated();
         small.load(s);
         small.equilibrium(xSmall);
