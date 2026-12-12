@@ -8,7 +8,9 @@
  * <ul>
  * <li>eqs 4, 5 the filling-in cells: {@link com.hellblazer.lamina.cortical.fillingin.SurfaceFillIn} (the integrators are engineered);</li>
  * <li>eqs 6, 7 the boundary-gated coefficients: {@link com.hellblazer.lamina.cortical.fillingin.BoundaryGate};</li>
- * <li>the boundary input from the lightness stage's contrast (engineered, interim):
+ * <li>the default boundary, V2 layer 2/3 of LAMINART at {@code core5-cg4} (engineered setting and gains, slow):
+ * {@link com.hellblazer.lamina.cortical.fillingin.LaminartBoundary};</li>
+ * <li>the explicit option, the boundary from the lightness stage's contrast (engineered, interim):
  * {@link com.hellblazer.lamina.cortical.fillingin.LightnessBoundary};</li>
  * <li>the stage on the front end, with BHLAW anchoring of the filled-in activity:
  * {@link com.hellblazer.lamina.cortical.fillingin.SurfaceLightness}.</li>
