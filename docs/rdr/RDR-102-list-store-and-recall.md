@@ -607,3 +607,7 @@ RDR says so rather than adding fields beyond it.
 `docs/list-store-recall/README.md` and its run and sweep records; `docs/research/cortical-stack/ROADMAP.md`, roadmap item 2; T2
 `lamina/design-list-store-recall`; RDR-093, RDR-094, RDR-095, RDR-099 (the learner, Q1 of its Decisions), RDR-100; Grossberg and Pearson 2008
 (TR-06-002 in T3, G08); Kazerounian and Grossberg 2014 (KG14, in T3); `docs/masking-field/listparse-2008-port.md`.
+
+## Revision History
+
+- 2026-12-12: Gate round 1 — PASSED (0 Critical, 8 Significant, 0 ship-blocker(s)); blob `f4d8f2e1addc`; critique `dyad_rdr/102-gate-critique-2026-12-12-r1`.
