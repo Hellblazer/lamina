@@ -82,8 +82,8 @@ class CartwordFigs567Test {
     @Test
     void g51SilentItemStaysExactlyZero() {
         assertEquals(0, ups(tr("5"), 2), "item 2 never perceived");
-        CartwordProtocol p = CartwordProtocol.fig5();
-        CartwordCircuit c = new CartwordCircuit(1);
+        CartwordProtocol p = CartwordProbeTest.protocol("5");
+        CartwordCircuit c = CartwordRuns.readingA(1);
         float[] s = new float[CartwordCircuit.MEMBER_STATE];
         int y1 = CartwordCircuit.LOWER_STATE + CartwordCircuit.Y, y2 = y1 + 1, x2 = CartwordCircuit.LOWER_STATE + CartwordCircuit.X + 1;
         float y1Max = 0f;
@@ -161,7 +161,7 @@ class CartwordFigs567Test {
      */
     @Test
     void g67FigSevenMirrorsFigSix() {
-        CartwordProtocol p = CartwordProtocol.fig6();
+        CartwordProtocol p = CartwordProbeTest.protocol("6");
         double[][] mirrored = relabel(tr("7"));
         double shift = largestEventShift("6", mirrored, tr("6"));
         assertTrue(shift < 1.0 / p.stepsPerMs(), "largest event shift " + shift + " ms is under one step");
@@ -331,7 +331,7 @@ class CartwordFigs567Test {
      */
     static double[][] recordRandomNoise(CartwordProtocol p, long seed) {
         SplittableRandom rng = new SplittableRandom(seed);
-        CartwordCircuit c = new CartwordCircuit(1);
+        CartwordCircuit c = CartwordRuns.readingA(1);
         int per = p.stepsPerMs();
         double[][] out = new double[601][COLS];
         float[] s = new float[CartwordCircuit.MEMBER_STATE];
@@ -397,8 +397,8 @@ class CartwordFigs567Test {
         int ok6 = 0, ok7 = 0, item3InFig7 = 0, sameChunk = 0;
         StringBuilder detail = new StringBuilder();
         for (long seed = 1; seed <= SEEDS; seed++) {
-            double[][] t6 = recordRandomNoise(CartwordProtocol.fig6(), seed);
-            double[][] t7 = recordRandomNoise(CartwordProtocol.fig7(), seed);
+            double[][] t6 = recordRandomNoise(CartwordProbeTest.protocol("6"), seed);
+            double[][] t7 = recordRandomNoise(CartwordProbeTest.protocol("7"), seed);
             String w6 = perceived(t6), w7 = perceived(t7);
             detail.append(String.format("seed %d: Fig 6 %s c%d, Fig 7 %s c%d%n", seed, w6, argmax(t6[600]) + 1, w7,
                                         argmax(t7[600]) + 1));
@@ -418,7 +418,7 @@ class CartwordFigs567Test {
     /** The random-noise harness reproduces {@link CartwordProbeTest#record} on a protocol without noise. */
     @Test
     void randomNoiseHarnessMatchesRecordWithoutNoise() {
-        double[][] a = recordRandomNoise(CartwordProtocol.fig5(), 1), b = tr("5");
+        double[][] a = recordRandomNoise(CartwordProbeTest.protocol("5"), 1), b = tr("5");
         for (int t = 0; t <= 600; t++) for (int k = 0; k < COLS; k++) assertEquals(b[t][k], a[t][k], 0.0, t + " ms col " + k);
     }
 

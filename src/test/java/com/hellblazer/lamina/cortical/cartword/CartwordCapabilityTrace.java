@@ -50,7 +50,8 @@ public final class CartwordCapabilityTrace {
 
     public static void main(String[] args) {
         CartwordCapability.Setting s = switch (args[0]) {
-            case "A" -> CartwordCapability.production();
+            case "A" -> CartwordCapability.readingA();
+            case "D" -> CartwordCapability.production();
             case "P" -> CartwordCapability.printed();
             default -> throw new IllegalArgumentException(args[0]);
         };

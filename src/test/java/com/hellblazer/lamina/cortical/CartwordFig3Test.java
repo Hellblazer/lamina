@@ -27,7 +27,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * RDR-093 Phase 3: the closed loop on Fig 3's protocol ("1-2-3"), and Fig 4, which replots the same run with
- * its feedback signals. Production FP32 at the default readings (10 ms per unit, input amplitude 0.05, rectified
+ * its feedback signals. Production FP32 at reading A (10 ms per unit, input amplitude 0.05, rectified
  * chunk signals, masking over K != J, eq 17's self term {@code |J| f2([C]+) Z^L}, Z^L depleted by
  * {@code [C - gamma_L]+}), sampled on the probe's 1 ms grid ({@link CartwordProbeTest#record}).
  *
@@ -425,7 +425,7 @@ class CartwordFig3Test {
     @Test
     void flippedChunkReadingsPerceiveNothing() {
         for (boolean[] f : new boolean[][] {{true, true}, {false, false}}) {
-            double[][] t = recordWith(flip(UpperParams.published(), f[0], f[1]), CartwordProtocol.fig3());
+            double[][] t = recordWith(flip(UpperParams.readingA(), f[0], f[1]), CartwordProbeTest.protocol("3"));
             String reading = f[0] ? "self-included masking" : "even chunk signals";
             for (int i = 1; i <= 5; i++) {
                 assertNull(quantity(t, "percept_onset_ms", "" + i), reading + ": item " + i + " never perceived");
@@ -445,8 +445,8 @@ class CartwordFig3Test {
     /** OR-1 flipped alone from reading A: every percept over by 129 ms (against 381.8 ms at 10 ms per unit). */
     @Test
     void oneMsPerUnitEndsEveryPerceptEarly() {
-        CartwordProtocol p = CartwordProtocol.fig3();
-        double[][] t = recordWith(UpperParams.published(), new CartwordProtocol(p.segments(), p.amplitude(), 1f, p.dt()));
+        CartwordProtocol p = CartwordProbeTest.protocol("3");
+        double[][] t = recordWith(UpperParams.readingA(), new CartwordProtocol(p.segments(), p.amplitude(), 1f, p.dt()));
         assertEquals(129, lastPerceptOffset(t), 1, "1 ms per unit: every percept over by 129 ms");
     }
 
@@ -472,7 +472,7 @@ class CartwordFig3Test {
      */
     @Test
     void halfStepAgreesWithinATenthOfTheGates() {
-        CartwordProtocol p = CartwordProtocol.fig3();
+        CartwordProtocol p = CartwordProbeTest.protocol("3");
         double[][] half = recordHalfStep(new CartwordProtocol(p.segments(), p.amplitude(), p.msPerUnit(), p.dt() / 2));
         double shift = CartwordFigs567Test.largestEventShift("3", tr, half);
         assertTrue(shift < GATE_MS / 10, "Fig 3: largest dt/2 event shift " + shift + " ms");
@@ -483,7 +483,7 @@ class CartwordFig3Test {
     /** The dt-halving test on every gate quantity (Stepping scheme and stability): within a tenth of each tolerance. */
     @Test
     void everyGateQuantityAgreesAtHalfStep() throws IOException {
-        CartwordProtocol p = CartwordProtocol.fig3();
+        CartwordProtocol p = CartwordProbeTest.protocol("3");
         double[][] half = recordHalfStep(new CartwordProtocol(p.segments(), p.amplitude(), p.msPerUnit(), p.dt() / 2));
         int n = 0;
         for (String[] r : rows("expected.tsv")) {
@@ -508,7 +508,7 @@ class CartwordFig3Test {
      * the full-step sample at t ms follows 40 t + 1 steps (t + 0.025 ms), so this one follows 80 t + 2.
      */
     static double[][] recordHalfStep(CartwordProtocol p) {
-        CartwordCircuit c = new CartwordCircuit(1);
+        CartwordCircuit c = CartwordRuns.readingA(1);
         int per = p.stepsPerMs();
         double[][] out = new double[601][COLS];
         float[] s = new float[CartwordCircuit.MEMBER_STATE];

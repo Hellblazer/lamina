@@ -35,10 +35,12 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * extracted by the same code from both traces, on the probe's 1 ms grid: the state after the step with
  * 0-based index 40 t (that is, after 40 t + 1 steps) is the sample at t ms, as the probe records it.
  *
- * <p>The traces in {@code out/} are the probe at the default reading A (input amplitude 0.05, OR-8 self term
+ * <p>The traces in {@code out/} are the probe at reading A (input amplitude 0.05, OR-8 self term
  * {@code |J| f2([C]+) Z^L}, OR-18 Z^L depleted by {@code [C - gamma_L]+}); {@code out/printed/} holds the
- * printed readings (amplitude 0.1, {@code |J| f2([C Z]+)}, Z^L depleted by C^L), which production still selects
- * with {@link UpperParams#printed()} and {@link CartwordProtocol#PRINTED_AMPLITUDE}.
+ * printed readings (amplitude 0.1, {@code |J| f2([C Z]+)}, Z^L depleted by C^L), which production selects
+ * with {@link UpperParams#printed()} and {@link CartwordProtocol#PRINTED_AMPLITUDE}. Reading A is not the default
+ * since 2026-12-12 (lamina-50b): {@link #circuit} and {@link #protocol} build it explicitly, with {@link UpperParams#readingA()}
+ * and {@link CartwordProtocol#READING_A_AMPLITUDE}.
  */
 class CartwordProbeTest {
 
@@ -58,10 +60,10 @@ class CartwordProbeTest {
 
     static CartwordProtocol protocol(String fig) {
         return switch (fig) {
-            case "3" -> CartwordProtocol.fig3();
-            case "5" -> CartwordProtocol.fig5();
-            case "6" -> CartwordProtocol.fig6();
-            default -> CartwordProtocol.fig7();
+            case "3" -> CartwordRuns.readingA(CartwordProtocol.fig3());
+            case "5" -> CartwordRuns.readingA(CartwordProtocol.fig5());
+            case "6" -> CartwordRuns.readingA(CartwordProtocol.fig6());
+            default -> CartwordRuns.readingA(CartwordProtocol.fig7());
         };
     }
 
@@ -71,7 +73,7 @@ class CartwordProbeTest {
             p = new LowerParams(p.decay(), p.ceiling(), p.b(), p.e(), p.gammaI(), p.gammaY(), p.gammaF(), 0f,
                                 p.surroundF(), p.driveCI(), p.psi(), p.f1Half2(), p.f2Half2(), p.hillExponent());
         }
-        return new CartwordCircuit(1, p, UpperParams.published(), GateParams.published());
+        return new CartwordCircuit(1, p, UpperParams.readingA(), GateParams.published());
     }
 
     /** The printed readings of OR-8 and OR-18 on the printed amplitude of OR-2. */

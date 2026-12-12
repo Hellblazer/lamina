@@ -31,11 +31,11 @@ class CartwordStepTest {
         CartwordProtocol p = CartwordProtocol.fig6();
         float[] in = new float[5];
         p.write(75f, in, 0, 1);
-        for (float v : in) assertEquals(0.01f, v, 0f);
+        for (float v : in) assertEquals(CartwordProtocol.AMPLITUDE / 5, v, 0f);
         p.write(49.95f, in, 0, 1);
-        assertArrayEquals(new float[] {0.05f, 0, 0, 0, 0}, in, 0f);
+        assertArrayEquals(new float[] {CartwordProtocol.AMPLITUDE, 0, 0, 0, 0}, in, 0f);
         p.write(50f, in, 0, 1);
-        for (float v : in) assertEquals(0.01f, v, 0f);
+        for (float v : in) assertEquals(CartwordProtocol.AMPLITUDE / 5, v, 0f);
         assertEquals(2000, CartwordRuns.steps(p, 50f));
         assertEquals(50f, p.ms(2000), 0f);
     }

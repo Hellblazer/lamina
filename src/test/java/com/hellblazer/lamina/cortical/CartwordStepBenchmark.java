@@ -56,10 +56,10 @@ public class CartwordStepBenchmark {
         boolean printed = "printed".equals(reading);
         circuit = printed
                   ? new CartwordCircuit(batch, LowerParams.published(), UpperParams.printed(), GateParams.published())
-                  : new CartwordCircuit(batch);
+                  : new CartwordCircuit(batch, LowerParams.published(), UpperParams.readingA(), GateParams.published());
         oracle = new CartwordOracle(batch, printed);
         protocol = printed ? CartwordProtocol.fig3().withAmplitude(CartwordProtocol.PRINTED_AMPLITUDE)
-                           : CartwordProtocol.fig3();
+                           : CartwordProtocol.fig3().withAmplitude(CartwordProtocol.READING_A_AMPLITUDE);
         runSteps = 600L * protocol.stepsPerMs(); // Fig 3 p. 448: 600 ms trace
     }
 

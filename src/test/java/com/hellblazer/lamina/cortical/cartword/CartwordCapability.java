@@ -42,8 +42,15 @@ public final class CartwordCapability {
     /** One scored setting: how to build the circuit and what input amplitude to drive it with. */
     public record Setting(String name, IntFunction<CartwordCircuit> circuit, float amplitude, float gammaL) {}
 
+    /** The default reading (lamina-50b): the print with OR-8's prose self term, input amplitude 0.1. Named "D". */
     public static Setting production() {
-        return new Setting("A", CartwordCircuit::new, CartwordProtocol.AMPLITUDE, 0.2f);
+        return new Setting("D", CartwordCircuit::new, CartwordProtocol.AMPLITUDE, 0.2f);
+    }
+
+    /** Reading A, the figure-fitted reading of RDR-093 and the production default until 2026-12-12: OR-18 thresholded, input amplitude 0.05. Named "A". */
+    public static Setting readingA() {
+        return new Setting("A", b -> new CartwordCircuit(b, LowerParams.published(), UpperParams.readingA(), GateParams.published()),
+                           CartwordProtocol.READING_A_AMPLITUDE, 0.2f);
     }
 
     public static Setting printed() {
@@ -54,9 +61,9 @@ public final class CartwordCapability {
 
     /** A setting with a departure (RDR-100), at the production reading A or the printed readings P. */
     public static Setting departed(String name, boolean printedReading, Departures d) {
-        UpperParams up = printedReading ? UpperParams.printed() : UpperParams.published();
+        UpperParams up = printedReading ? UpperParams.printed() : UpperParams.readingA();
         return new Setting(name, b -> new CartwordCircuit(b, LowerParams.published(), up, GateParams.published(), d),
-                           printedReading ? CartwordProtocol.PRINTED_AMPLITUDE : CartwordProtocol.AMPLITUDE, 0.2f);
+                           printedReading ? CartwordProtocol.PRINTED_AMPLITUDE : CartwordProtocol.READING_A_AMPLITUDE, 0.2f);
     }
 
     static Setting named(String n) {
@@ -70,16 +77,17 @@ public final class CartwordCapability {
             return departed(n, n.startsWith("P"), d3);
         }
         if (n.equals("A+OR7")) { // probe only: eq 17's masking sum over all K, self included (print), against OR-7's K != J
-            UpperParams u = UpperParams.published();
+            UpperParams u = UpperParams.readingA();
             UpperParams self = new UpperParams(u.decay(), u.ceiling(), u.e(), u.driveIY(), u.d(), u.eta(), u.surroundX(),
                                                u.gammaL(), u.buGain(), u.chunkFloor(), u.chunkTimeScale(), u.f2Half2(),
                                                u.gHalf2(), u.diagonalWeight(), u.hillExponent(), u.rectifyChunkSignals(),
                                                true, u.chunkSelfGateOutside(), u.chunkGateThresholded());
             return new Setting(n, b -> new CartwordCircuit(b, LowerParams.published(), self, GateParams.published()),
-                               CartwordProtocol.AMPLITUDE, 0.2f);
+                               CartwordProtocol.READING_A_AMPLITUDE, 0.2f);
         }
         return switch (n) {
-            case "A" -> production();
+            case "D" -> production();
+            case "A" -> readingA();
             case "P" -> printed();
             case "A+D1" -> departed(n, false, Departures.D1);
             case "P+D1" -> departed(n, true, Departures.D1);

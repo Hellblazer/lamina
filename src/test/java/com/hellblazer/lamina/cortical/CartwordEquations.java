@@ -11,7 +11,7 @@ import com.hellblazer.lamina.dynamics.fidelity.OdeFidelityChecker;
  *
  * <p>State layout (per member, 69 values): lower F, E, C^I, Z^YF, Z^FE, Z^EI (5 each); upper Y, X, Z^IY,
  * Z^IX, Z^XL (5 each), C^L, Z^L (7 each). Input: I_1..I_5. Readings: OR-6 rectified chunk signals, OR-7
- * masking sum over K != J, and by default reading A: OR-8 eq 17's self term {@code |J| f2([C]+) Z} (the prose,
+ * masking sum over K != J, and by default reading A (the constructors; the production default is {@link #printPlusOr8()}): OR-8 eq 17's self term {@code |J| f2([C]+) Z} (the prose,
  * p. 455) and OR-18 eq 19's Z^L depleted by {@code [C - gamma_L]+}. {@link #printed()} writes the printed
  * alternatives: {@code |J| f2([C Z]+)} and Z^L depleted by C^L.
  */
@@ -40,20 +40,24 @@ public final class CartwordEquations implements OdeFidelityChecker.Reference {
     }
 
     private final Mutation mutation;
-    private final boolean printed;
+    private final boolean selfInside, rawDrive;
 
     /** Reading A. */
     public CartwordEquations() { this(Mutation.NONE); }
 
-    public CartwordEquations(Mutation mutation) { this(mutation, false); }
+    public CartwordEquations(Mutation mutation) { this(mutation, false, false); }
 
-    private CartwordEquations(Mutation mutation, boolean printed) {
+    private CartwordEquations(Mutation mutation, boolean selfInside, boolean rawDrive) {
         this.mutation = mutation;
-        this.printed = printed;
+        this.selfInside = selfInside;
+        this.rawDrive = rawDrive;
     }
 
     /** The printed alternatives of OR-8 and OR-18 (no mutation). */
-    public static CartwordEquations printed() { return new CartwordEquations(Mutation.NONE, true); }
+    public static CartwordEquations printed() { return new CartwordEquations(Mutation.NONE, true, true); }
+
+    /** The default reading (lamina-50b): the print with OR-8's prose self term, Z^L depleted by the raw C^L as printed. */
+    public static CartwordEquations printPlusOr8() { return new CartwordEquations(Mutation.NONE, false, true); }
 
     static double pos(double w) { return w > 0 ? w : 0; }
 
@@ -138,7 +142,7 @@ public final class CartwordEquations implements OdeFidelityChecker.Reference {
         }
         double c = s[CL + j];
         double z = s[ZL + j];
-        boolean inside = printed || mutation == Mutation.SELF_GATE_INSIDE;
+        boolean inside = selfInside || mutation == Mutation.SELF_GATE_INSIDE;
         double self = inside ? J * f2(pos(c * z))
                              : J * (mutation == Mutation.CL_SELF_UNRECTIFIED ? f2(c) : f2(pos(c))) * z;
         return (-.1 * c + (1 - c) * (bu + self) - (c + 1) * num / den) / .5;
@@ -152,7 +156,7 @@ public final class CartwordEquations implements OdeFidelityChecker.Reference {
 
     /** What depletes Z^L in eq 19: [C - gamma_L]+ (OR-18, reading A) or the raw C as printed. */
     double zlDrive(double c) {
-        if (printed || mutation == Mutation.ZL_DRIVED_BY_RAW_C) return c;
+        if (rawDrive || mutation == Mutation.ZL_DRIVED_BY_RAW_C) return c;
         return pos(c - (mutation == Mutation.ZL_THRESHOLD_ZERO ? 0 : gL));
     }
 

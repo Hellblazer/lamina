@@ -5,10 +5,10 @@ different question: does the circuit do what the paper says it does, over random
 only at the figures' fixed protocol. The tests below were written from the paper's text and RDR-093 before the first scoring
 run. Two amendments after that run are listed under Amendments.
 
-Result at the production setting (reading A, the production default): word chunking (W1), restoration under the paper's deterministic one-fifth noise
+Result at the default reading (the print with OR-8's prose self term, since 2026-12-12; reading A was the default before, see "The default reading" below). Word chunking (W1), restoration under the paper's deterministic one-fifth noise
 (W2a-D), no restoration under silence (W2b), the backward effect under deterministic noise (W3-D) and boundedness and rest (W4a, W4c; W4c means zero input gives no activity)
 hold. Restoration and the backward effect under the paper's own random noise (W2a-R, W3-R; one random feature at a time, each draw held for 0.0025 units since 2026-12-12) do not: 17 of 50
-and 0 of 25 pairs. The word chunk does not survive a silence much longer than the figure's (W2c, the word chunk still wins under silence: 9 of 50). Noise alone makes a
+and 0 of 25 pairs at A, 31 of 50 and 0 of 25 at the default. The word chunk does not survive a silence much longer than the figure's (W2c, the word chunk still wins under silence: 9 of 50 at A, 366 of 400 at the default, undecided). Noise alone makes a
 chunk and a percept (W4b, the claim that noise alone makes no chunk: met in 0 of 50 trials). One engineered departure (D1, an item signal into the chunks) was tried against the first two;
 it did not repair them and it is not the default. Print stays the default of every constructor. That is the first pass. Its counts are the first record's; the corrected record of 2026-12-12 ("Corrections of 2026-12-12" below) gives every verdict again with more trials where the sequential rule asks for them (the 50 of 50 passes stand at 150 of 150), and the first pass's W2c at P, 39 of 50, is 257 of 300 there.
 
@@ -33,14 +33,15 @@ readings. D3 is an option at each reading; print is still the default, and print
 
 ## What was scored
 
-Two settings, both from print:
+Three settings (the first two were scored before 2026-12-12, when A was the default and D was not a setting):
 
 | Name | Circuit | Input amplitude |
 |---|---|---|
-| A | production default, reading A: `UpperParams.published()` (OR-8 prose self term, OR-18 thresholded Z^L drive) | 0.05 (OR-2, fitted at reading A) |
+| D | the default since 2026-12-12: `UpperParams.published()` (OR-8 prose self term, Z^L depleted by the raw C^L as eq 19 prints it) | 0.1 (the figures' input axes, as printed) |
+| A | reading A, the default before 2026-12-12: `UpperParams.readingA()` (OR-8 prose self term, OR-18 thresholded Z^L drive) | 0.05 (OR-2, fitted at reading A) |
 | P | the printed readings: `UpperParams.printed()` | 0.1 (the figures' input axes) |
 
-A is the circuit `new CartwordCircuit(batch)` builds. P is the literal print. Everything else is as printed: time unit 10 ms (OR-1),
+D is the circuit `new CartwordCircuit(batch)` builds. A is selected explicitly (`CartwordCapability.readingA()`, the setting name "A"; "D" is the default). P is the literal print. Everything else is as printed: time unit 10 ms (OR-1),
 Euler step 0.0025 units (OR-4), gates start at 1 (OR-3), the five-item, seven-chunk code of G&K (items 1 to 5; singletons plus
 "1-2-3" and "1-4-5").
 
@@ -103,7 +104,7 @@ This section is the first rule's record: z = 1.96 at every look, W2c at 600 ms, 
 
 `out/verdicts.tsv` holds every row, with the diagnostics. Proportion k/n and Wilson 95% interval.
 
-| Test | A, production | P, printed | A + D1 (D1 added to A) | P + D1 (D1 added to P) |
+| Test | A (the default then) | P, printed | A + D1 (D1 added to A) | P + D1 (D1 added to P) |
 |---|---|---|---|---|
 | W1 word chunk wins | 50/50 [0.93, 1.00] PASS | 50/50 [0.93, 1.00] PASS | 50/50 PASS | 50/50 PASS |
 | W2a restoration, noise DET | 50/50 [0.93, 1.00] PASS | 50/50 PASS | 50/50 PASS | 50/50 PASS |
@@ -250,14 +251,55 @@ the new rule asks for. All 70 verdicts of the first record come out the same, PA
 
 The kit's older rules in `docs/laminart/capability` had the same defect and are corrected alike; see its README.
 
+## The default reading (2026-12-12, lamina-50b)
+
+The default moved from reading A to the print with OR-8's prose self term (D). Reading A is `UpperParams.readingA()` with
+`CartwordProtocol.READING_A_AMPLITUDE`, selectable and bit-identical to what it was.
+
+Why. Reading A took three readings off the print: OR-2 (pulse amplitude 0.05, where the figures' axes plot 0.1), OR-8 (the prose's self term
+|J| f2(C) Z, where the equation on p. 454 prints f2(C Z)) and OR-18 (Z^L depleted by [C - gamma_L]+, where eq 19 prints the raw C). OR-2 and OR-18 were
+chosen because the digitized figure quantities want them (163 gated quantities, selected on the same figures they are judged by), and a
+reading fitted to digitized figures is not a way to choose a default (RDR-100, decision 3). OR-8 rests on the paper's own prose and stays.
+Scored against the paper's claims instead of its figures, the two fitted readings do worse than the print:
+restoration under the paper's random noise (W2a-R) 17 of 50 at A against 31 of 50 at D and P, and the word chunk under silence (W2c) 9 of 50 at A
+against 257 of 300 at P and 366 of 400 at D. Nothing that passes at A fails at D. The audit's 100-trial probe (first 100 trials of the declared stream) gave W2a-R 51 of 100 at D
+and P and 28 of 100 at A, and W2c 42 of 50 at D, 39 of 50 at P and 9 of 50 at A.
+
+D is `new CartwordCircuit(batch)` at amplitude 0.1: the print's constants and input, OR-6 and OR-7 as before (flipping either to its printed form
+gives W1 0 of 50), OR-8's prose self term, and eq 19's raw drive. The digitized-figure tests (`CartwordProbeTest`, `CartwordFig3Test`,
+`CartwordFigs567Test`, `CartwordFidelityTest`) still run at reading A, the reading they were fitted to; the oracle and the equations of
+`CartwordFidelityTest` check D as well (`defaultReadingMatchesItsEquations`, `oracleMatchesProductionAtTheDefaultReading`), and
+`CartwordBitIdentityTest` pins D's trajectory next to A's and the print's.
+
+Scored at the default under the corrected harness, the declared stream (`out/verdicts-default.tsv`; A and P rows are `out/verdicts-corrected.tsv`):
+
+| Test | D, the default | A | P |
+|---|---|---|---|
+| W1 word chunk wins | 150/150 PASS | 150/150 PASS | 150/150 PASS |
+| W2a restoration, noise DET | 150/150 PASS | 150/150 PASS | 150/150 PASS |
+| W2a restoration, noise RANDOM | 31/50 FAIL | 17/50 FAIL | 31/50 FAIL |
+| W2b silence, no restoration | 150/150 PASS | 150/150 PASS | 150/150 PASS |
+| W2c silence, word chunk wins (outside the bar) | 366/400 [0.881, 0.940] undecided at the cap | 9/50 FAIL | 257/300 FAIL |
+| W3 backward effect, noise DET | 125/125 pairs PASS | 125/125 PASS | 125/125 PASS |
+| W3 backward effect, noise RANDOM | 0/25 pairs FAIL | 0/25 FAIL | 0/25 FAIL |
+| W4a bounded | 149/150 PASS | 150/150 PASS | 149/150 PASS |
+| W4b noise alone, no chunk (outside the bar) | 0/50 FAIL | 0/50 FAIL | 0/50 FAIL |
+| W4c rest | 35/35 exact PASS | 35/35 PASS | 35/35 PASS |
+
+The default meets the deterministic-noise claims and fails the random-noise ones, as A did. The random-noise failures are the symmetric lock-in of the
+second pass's diagnosis and are not a property of the readings: W3-R at 0 of 25 pairs is the same at all three, and W2a-R at D is P's count. W2c at D is a
+silence-length effect (the final item's onset decides: latest win and earliest loss are both at 121 to 123 ms in the rounds' diagnostics) and the cap of 400 trials ends it undecided, with its interval
+straddling the 0.90 bar. W4b fails for the same reason it did at A and P: a noise burst on its own makes a chunk and a percept. The D3 and D1 departures were scored at A and P and
+are not rerun at D.
+
 ## Files and reproduction
 
 - `src/test/java/com/hellblazer/lamina/cortical/cartword/CartwordCapability.java`: the harness (declarations as code, sequential Wilson scoring, one `main`).
 - `CartwordCapabilityTrace.java` (same package): per-20-ms traces for the diagnoses above.
-- `CartwordCapabilityTest.java` (same package): the instrument, print as default, D1 not vacuous, one round of W1/W2a-D/W2b/W4c, the recorded verdicts re-derived from their counts, and (lamina-x0u) the W3 seeds, the W2c and W2b readouts, the looks' boundaries, the false-verdict rates by simulation, and the corrected record.
+- `CartwordCapabilityTest.java` (same package): the instrument, D1 not vacuous, one round of W1/W2a-D/W2b/W4c at the default and at reading A, the recorded verdicts re-derived from their counts, and (lamina-x0u) the W3 seeds, the W2c and W2b readouts, the looks' boundaries, the false-verdict rates by simulation, and the corrected record.
 - `CartwordCapabilityRescore.java` (same package): the first rule's rows rescored from their counts, `out/rescored-counts.tsv`.
 - `src/main/java/com/hellblazer/lamina/cortical/cartword/Departures.java`, and the departure constructor of `CartwordCircuit`.
-- `run.sh`, `out/baseline.tsv` (first run, A and P), `out/verdicts.tsv` (second run: A, P, A+D1, P+D1), `out/verdicts-d3.tsv` (second pass: A+D3:0.03, P+D3:0.03), `out/verdicts-d3p.tsv` (P+D3:0.04:h0.005), and under the corrected harness `out/verdicts-corrected.tsv`, `out/verdicts-d3-corrected.tsv` and `out/rescored-counts.tsv`.
+- `run.sh` (settings D, A, P, ...), `out/verdicts-default.tsv` (the default reading D under the corrected harness), `out/baseline.tsv` (first run, A and P), `out/verdicts.tsv` (second run: A, P, A+D1, P+D1), `out/verdicts-d3.tsv` (second pass: A+D3:0.03, P+D3:0.03), `out/verdicts-d3p.tsv` (P+D3:0.04:h0.005), and under the corrected harness `out/verdicts-corrected.tsv`, `out/verdicts-d3-corrected.tsv` and `out/rescored-counts.tsv`.
 - `CartwordCapabilityLockin.java` (same package): the lock-in diagnosis of the second pass; `-Dcw.salt=cal` draws the calibration stream, `-Dcw.only=W1,W2a` restricts the tests run.
 
 ```

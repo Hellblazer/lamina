@@ -38,11 +38,11 @@ import static com.hellblazer.lamina.cortical.pathway.Source.scratch;
  * a lower area (F, E, C^I: layers 6, 4, 2/3) and an upper area (Y, X, C^L: layers 6, 4, 2/3) joined by a
  * {@link Projection}. Every term of every equation is a pathway record; no equation is written here.
  *
- * <p>The production readings are A ({@link UpperParams#published()}, {@link CartwordProtocol#AMPLITUDE}): input
- * amplitude 0.05 (OR-2), eq 17's self term {@code |J| f2([C^L]+) Z^L} with the transmitter outside f2 (OR-8),
- * and Z^L (eq 19) depleted by {@code [C^L - gamma_L]+} (OR-18). {@link UpperParams#printed()} and
- * {@link CartwordProtocol#PRINTED_AMPLITUDE} select the printed alternatives: {@code |J| f2([C^L Z^L]+)}, Z^L
- * depleted by raw {@code C^L}, amplitude 0.1.
+ * <p>The default readings are the print with one reading of the text ({@link UpperParams#published()},
+ * {@link CartwordProtocol#AMPLITUDE}): input amplitude 0.1 (OR-2), eq 17's self term {@code |J| f2([C^L]+) Z^L} with the
+ * transmitter outside f2 (OR-8), and Z^L (eq 19) depleted by the raw {@code C^L} (OR-18). {@link UpperParams#readingA()} with
+ * {@link CartwordProtocol#READING_A_AMPLITUDE} select reading A, the figure-fitted reading of RDR-093 (amplitude 0.05, Z^L depleted by
+ * {@code [C^L - gamma_L]+}); {@link UpperParams#printed()} the literal print, {@code |J| f2([C^L Z^L]+)}.
  *
  * <p>Per-member state ({@link #MEMBER_STATE} values) is the lower slab then the upper slab, each laid out
  * {@code [variable][cell]}; the slabs themselves are {@code [variable][cell][batch]}.

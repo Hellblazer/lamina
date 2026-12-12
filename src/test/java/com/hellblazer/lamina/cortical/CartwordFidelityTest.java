@@ -22,7 +22,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /**
  * RDR-093 Phase 1: the production circuit's step against the analytic RHS of eqs 4-20 at 1e-3, over seeded
  * random states (thresholds on both sides, negative chunk activity, partly depleted gates) and states the
- * circuit reaches under Figs 3 and 6, at the default reading A (OR-8 self term {@code |J| f2([C]+) Z^L}, OR-18
+ * circuit reaches under Figs 3 and 6, at reading A (OR-8 self term {@code |J| f2([C]+) Z^L}, OR-18
  * Z^L depleted by {@code [C - gamma_L]+}) and, against its own equations, at the printed alternatives; and
  * deliberately wrong terms the check must catch.
  */
@@ -86,10 +86,10 @@ class CartwordFidelityTest {
             for (int j = 0; j < 7; j++) s[62 + j] = 0.2f + 0.8f * r.nextFloat();
             out.add(new Sample("g-closed-" + k, s, new float[5], slots));
         }
-        CartwordProtocol[][] protos = {{CartwordProtocol.fig3()}, {CartwordProtocol.fig5()}, {CartwordProtocol.fig6()}};
+        CartwordProtocol[][] protos = {{CartwordProbeTest.protocol("3")}, {CartwordProbeTest.protocol("5")}, {CartwordProbeTest.protocol("6")}};
         String[] names = {"fig3", "fig5", "fig6"};
         for (int p = 0; p < protos.length; p++) {
-            CartwordCircuit c = new CartwordCircuit(1);
+            CartwordCircuit c = CartwordRuns.readingA(1);
             float at = 0;
             for (float t : new float[] {30, 75, 120, 200, 300, 600}) {
                 CartwordRuns.run(c, protos[p], at, t);
@@ -106,14 +106,14 @@ class CartwordFidelityTest {
 
     @Test
     void everyComponentMatchesTheEquations() {
-        var report = OdeFidelityChecker.check(subject(new CartwordCircuit(1)), new CartwordEquations(), samples(), DT);
+        var report = OdeFidelityChecker.check(subject(CartwordRuns.readingA(1)), new CartwordEquations(), samples(), DT);
         assertTrue(report.passed(), report.summary());
         assertEquals(CartwordCircuit.MEMBER_STATE * report.samples(), report.components());
     }
 
     @Test
     void selfInclusiveXSurroundIsCaught() {
-        var report = OdeFidelityChecker.check(subject(new CartwordCircuit(1)),
+        var report = OdeFidelityChecker.check(subject(CartwordRuns.readingA(1)),
                                               new CartwordEquations(CartwordEquations.Mutation.X_SURROUND_INCLUDES_SELF),
                                               samples(), DT);
         assertFalse(report.passed());
@@ -124,7 +124,7 @@ class CartwordFidelityTest {
 
     @Test
     void primingWithoutHeavisideIsCaught() {
-        var report = OdeFidelityChecker.check(subject(new CartwordCircuit(1)),
+        var report = OdeFidelityChecker.check(subject(CartwordRuns.readingA(1)),
                                               new CartwordEquations(CartwordEquations.Mutation.Y_PRIMING_WITHOUT_H),
                                               samples(), DT);
         assertFalse(report.passed());
@@ -136,12 +136,12 @@ class CartwordFidelityTest {
     /** OR-13 / Gap 2: an item never presented stays exactly 0 in every item population, at every step. */
     @Test
     void neverDrivenItemsStayExactlyZero() {
-        CartwordProtocol[] protos = {CartwordProtocol.fig3(), CartwordProtocol.fig5()};
+        CartwordProtocol[] protos = {CartwordProbeTest.protocol("3"), CartwordProbeTest.protocol("5")};
         int[][] silent = {{3, 4}, {1, 3, 4}};
         int[] lowerVars = {CartwordCircuit.F, CartwordCircuit.E, CartwordCircuit.CI};
         int[] upperVars = {CartwordCircuit.Y, CartwordCircuit.X};
         for (int p = 0; p < protos.length; p++) {
-            CartwordCircuit c = new CartwordCircuit(1);
+            CartwordCircuit c = CartwordRuns.readingA(1);
             long n = CartwordRuns.steps(protos[p], 600);
             for (long s = 0; s < n; s++) {
                 protos[p].write(protos[p].ms(s), c.input(), 0, 1);
@@ -158,7 +158,7 @@ class CartwordFidelityTest {
     void ungatedTopDownIsCaught() {
         for (var m : new CartwordEquations.Mutation[] {CartwordEquations.Mutation.G_ALWAYS_OPEN,
                                                         CartwordEquations.Mutation.G_THRESHOLD_ZERO}) {
-            var report = OdeFidelityChecker.check(subject(new CartwordCircuit(1)), new CartwordEquations(m), samples(), DT);
+            var report = OdeFidelityChecker.check(subject(CartwordRuns.readingA(1)), new CartwordEquations(m), samples(), DT);
             assertFalse(report.passed(), m.toString());
             assertTrue(report.violations().stream().allMatch(v -> v.component() >= CartwordEquations.F
                                                                   && v.component() < CartwordEquations.F + 5),
@@ -168,7 +168,7 @@ class CartwordFidelityTest {
 
     @Test
     void unrectifiedChunkSelfSignalIsCaught() {
-        var report = OdeFidelityChecker.check(subject(new CartwordCircuit(1)),
+        var report = OdeFidelityChecker.check(subject(CartwordRuns.readingA(1)),
                                               new CartwordEquations(CartwordEquations.Mutation.CL_SELF_UNRECTIFIED),
                                               samples(), DT);
         assertFalse(report.passed());
@@ -195,7 +195,7 @@ class CartwordFidelityTest {
     /** OR-8: the printed self term f2([C Z]+) in place of A's |J| f2([C]+) Z is caught, in C^L only. */
     @Test
     void transmitterInsideTheSelfSignalIsCaught() {
-        var report = OdeFidelityChecker.check(subject(new CartwordCircuit(1)),
+        var report = OdeFidelityChecker.check(subject(CartwordRuns.readingA(1)),
                                               new CartwordEquations(CartwordEquations.Mutation.SELF_GATE_INSIDE),
                                               samples(), DT);
         assertFalse(report.passed());
@@ -209,7 +209,7 @@ class CartwordFidelityTest {
     void unthresholdedChunkGateDriveIsCaught() {
         for (var m : new CartwordEquations.Mutation[] {CartwordEquations.Mutation.ZL_DRIVED_BY_RAW_C,
                                                         CartwordEquations.Mutation.ZL_THRESHOLD_ZERO}) {
-            var report = OdeFidelityChecker.check(subject(new CartwordCircuit(1)), new CartwordEquations(m), samples(), DT);
+            var report = OdeFidelityChecker.check(subject(CartwordRuns.readingA(1)), new CartwordEquations(m), samples(), DT);
             assertFalse(report.passed(), m.toString());
             assertTrue(report.violations().stream().allMatch(v -> v.component() >= CartwordEquations.ZL),
                        m + ": " + report.summary());

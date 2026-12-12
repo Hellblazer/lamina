@@ -456,6 +456,9 @@ selects: OR-1 to OR-8 and OR-18. The rest are fixed interpretations written in t
 - **OR-2 Input amplitude.** 0.05 (default, reading A). Measured: research 7 fitted the input pulse by pulse
   (0.0475-0.05, grid ±0.0025), conditional on the time unit, which the three traces put at 9.5-10.75 ms per
   unit. The figure axes read 0.1; that value stays selectable.
+  Amended 2026-12-12 (lamina-50b): 0.05 is no longer the default. It was fitted to the digitized figures, a fit RDR-100 decision 3 rules out as the
+  way to choose a default, and under the declared capability tests it does worse than the print (restoration under random noise 17 of 50 at 0.05 against 31 of 50 at
+  0.1). The default is the printed 0.1 (`CartwordProtocol.AMPLITUDE`); 0.05 is `READING_A_AMPLITUDE`, selectable.
 - **OR-3 Initial values.** Activities 0, gates 1 (their recovered level).
 - **OR-4 Integration.** Simultaneous explicit Euler, dt 0.0025 units (decided 2026-12-06; 0.005 before). Under reading A
   the late events of Figs 6 and 7 carry first-order Euler error of about 2 ms at 0.005 (dt, dt/2, dt/4 offsets
@@ -490,6 +493,9 @@ selects: OR-1 to OR-8 and OR-18. The rest are fixed interpretations written in t
   research 8). Inferred: no sentence states the threshold for eq 19, which prints raw C^L. Of the paper's other
   gates only eqs 7 and 9 print a thresholded drive; eqs 11, 14, 16 and 18 print raw drives. Raw C^L as printed
   stays selectable.
+  Amended 2026-12-12 (lamina-50b): the thresholded drive is no longer the default. It was inferred from the digitized figures, which is a fit, and the
+  paper's claims score it below the print (restoration under random noise 17 of 50 with it and OR-2's 0.05, 31 of 50 with raw C^L at 0.1; W2c 9 of 50
+  against 366 of 400 undecided). The default is eq 19's raw C^L (`UpperParams.published()`); the thresholded drive is `UpperParams.readingA()`, selectable.
 
 ### Key Discoveries
 
@@ -1297,6 +1303,11 @@ one-fifth noise.
 
 ### Reading A as built (2026-12-06)
 
+Amended 2026-12-12 (lamina-50b). Reading A is no longer the production default. The default is the print with OR-8's prose self term (OR-2 at the printed
+0.1, OR-18 not applied); reading A is `UpperParams.readingA()` with `CartwordProtocol.READING_A_AMPLITUDE`, bit-identical to what it was, and the
+digitized-figure gates of this RDR run at it. What was decided is below as it was written; "production default" in it means reading A at that date. The reason for the
+move is in `docs/cartword/capability/README.md`, "The default reading".
+
 Reading A (OR-2 input 0.05, OR-8 prose self term f2([C]+) Z^L, OR-18 Z^L depleted by [C^L − γ_L]+) is the
 production default; `UpperParams.printed()` with `CartwordProtocol.PRINTED_AMPLITUDE` selects the printed
 readings, and tests hold the printed form to the printed probe (`out/printed/`). The self term is the new
@@ -1565,4 +1576,5 @@ and the batched layout, because adding the batch axis later would change every k
   missed targets are recorded and, decided the same day, accepted as recorded (P2 owns further speed). The rate check was aligned with what was built and its
   throw path tested (`RateCheckTest`); the allocation test now runs the Fig 3, 5 and 6 inputs; the never-driven
   claim about H(Y_i) was dropped; the two rows failing at two sigma are named.
+- 2026-12-12: the default reading moved from reading A to the print with OR-8's prose self term (lamina-50b). OR-2 (0.05) and OR-18 (thresholded Z^L drive) were fitted to the digitized figures, which RDR-100 decision 3 rules out as the basis of a default, and the capability tests score them below the print (W2a-R 17 of 50 at A, 31 of 50 at the new default and at the print; W2c 9 of 50 against 366 of 400 undecided at the default and 257 of 300 at the print). OR-8 stays: the paper's prose writes it. Reading A is selectable (`UpperParams.readingA()`, `CartwordProtocol.READING_A_AMPLITUDE`) and bit-identical to the one recorded here (digest pinned in `CartwordBitIdentityTest`); the 163-quantity figure agreement of "Reading A as built" is an agreement of reading A and is not claimed for the default. The history above is not rewritten.
 - 2026-12-12: the deterministic one-fifth noise named "the equivalent" of the paper's random noise above is not its equivalent in outcome. It passes the Fig 6 and 7 gates and W2a-D because chunks 6 and 7 see bit-identical arithmetic and the final item breaks an exact tie; a relative bias of 1e-6 toward the rival word's middle item takes restoration at reading A from 50 of 50 to 43 of 50, and 1e-4 to 2 of 50 (`docs/cartword/capability/README.md`, model properties). "Equivalent" in this record names the paper's statement, not a checked equivalence.

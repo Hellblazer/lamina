@@ -39,14 +39,20 @@ public final class CartwordOracle {
     final float[] input;
     private final float[] fsur, esur, xsur, G, td, bj, m;
 
-    final boolean printed;
+    final boolean selfInside, rawDrive;
 
     public CartwordOracle(int batch) {
         this(batch, false);
     }
 
     public CartwordOracle(int batch, boolean printed) {
-        this.printed = printed;
+        this(batch, printed, printed);
+    }
+
+    /** {@code selfInside}: eq 17's printed {@code f2([C Z]+)}; {@code rawDrive}: eq 19's printed raw C^L drive of Z^L. The default reading is (false, true). */
+    public CartwordOracle(int batch, boolean selfInside, boolean rawDrive) {
+        this.selfInside = selfInside;
+        this.rawDrive = rawDrive;
         B = batch;
         lo = new float[30 * B]; up = new float[39 * B]; loN = new float[30 * B]; upN = new float[39 * B];
         input = new float[N * B];
@@ -131,10 +137,10 @@ public final class CartwordOracle {
         for (int j = 0; j < C; j++) {
             for (int bb = 0; bb < B; bb++) {
                 float c = up[U(25 + j, bb)], zl = up[U(32 + j, bb)];
-                float self = printed ? SIZE[j] * hill(pos(c * zl), 1f) : SIZE[j] * hill(pos(c), 1f) * zl;
+                float self = selfInside ? SIZE[j] * hill(pos(c * zl), 1f) : SIZE[j] * hill(pos(c), 1f) * zl;
                 float dC = (-.1f * c + (1 - c) * (bj[j * B + bb] + self) - (c + 1) * m[j * B + bb]) / .5f;
                 upN[U(25 + j, bb)] = c + dt * dC;
-                upN[U(32 + j, bb)] = zl + dt * hab(zl, printed ? c : pos(c - gL));
+                upN[U(32 + j, bb)] = zl + dt * hab(zl, rawDrive ? c : pos(c - gL));
             }
         }
         float[] t = lo; lo = loN; loN = t;

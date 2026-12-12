@@ -177,10 +177,10 @@ class CartwordCapabilityTest {
             t.segments.add(new CartwordProtocol.Segment(52, 93, CartwordProtocol.NOISE));
             t.noiseSeed = 1L;
             t.begin();
-            CartwordCircuit c = new CartwordCircuit(1, LowerParams.published(), UpperParams.published(), GateParams.published(), d[k]);
+            CartwordCircuit c = new CartwordCircuit(1, LowerParams.published(), UpperParams.readingA(), GateParams.published(), d[k]);
             int spm = Math.round(1f / (CartwordProtocol.DT * CartwordProtocol.MS_PER_UNIT));
             for (long s = 0; s < 110L * spm; s++) {
-                t.write((float) ((double) s / spm), CartwordProtocol.AMPLITUDE, c.input(), 0, 1);
+                t.write((float) ((double) s / spm), CartwordProtocol.READING_A_AMPLITUDE, c.input(), 0, 1);
                 c.step(CartwordProtocol.DT);
             }
             gap[k] = Math.abs(c.upperAt(CartwordCircuit.CL + 5, 0) - c.upperAt(CartwordCircuit.CL + 6, 0));
@@ -192,8 +192,8 @@ class CartwordCapabilityTest {
     /** D3 at A is unchanged by the half-saturation overload: the chunk activities after 150 ms of Fig 3 match the second pass's bits. */
     @Test
     void departureD3AtReadingAIsBitIdenticalToTheSecondPass() {
-        CartwordProtocol p = CartwordProtocol.fig3();
-        CartwordCircuit c = new CartwordCircuit(1, LowerParams.published(), UpperParams.published(), GateParams.published(),
+        CartwordProtocol p = CartwordProtocol.fig3().withAmplitude(CartwordProtocol.READING_A_AMPLITUDE);
+        CartwordCircuit c = new CartwordCircuit(1, LowerParams.published(), UpperParams.readingA(), GateParams.published(),
                                                 Departures.thresholdedItems(0.03f));
         for (long s = 0; s < 150L * p.stepsPerMs(); s++) {
             p.write(p.ms(s), c.input(), 0, 1);

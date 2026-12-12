@@ -4,9 +4,9 @@ package com.hellblazer.lamina.cortical.cartword;
 import java.util.List;
 
 /**
- * An input protocol and the run readings: item segments in milliseconds, the input amplitude (OR-2: 0.05 at
- * the default reading A, {@link #AMPLITUDE}; 0.1 as read off the figures' input axes,
- * {@link #PRINTED_AMPLITUDE}), the time unit (OR-1), the step (OR-4), and the noise form (OR-5: deterministic,
+ * An input protocol and the run readings: item segments in milliseconds, the input amplitude (OR-2: 0.1 as read off the
+ * figures' input axes, the default {@link #AMPLITUDE}; 0.05 at the historical reading A,
+ * {@link #READING_A_AMPLITUDE}), the time unit (OR-1), the step (OR-4), and the noise form (OR-5: deterministic,
  * amplitude/5 to every item).
  * This is the record that holds protocol values (ART-j50p); onsets are read from the figures' input panels.
  */
@@ -31,8 +31,9 @@ public record CartwordProtocol(List<Segment> segments, float amplitude, float ms
     /** Item (0-based) or {@link #NOISE} on [fromMs, toMs). */
     public record Segment(float fromMs, float toMs, int item) {}
 
-    public static final float AMPLITUDE = 0.05f; // OR-2, reading A: fitted pulse by pulse to the digitized F traces at 10 ms per unit, 0.0475-0.05 (RDR-093 research 7)
     public static final float PRINTED_AMPLITUDE = 0.1f; // OR-2, printed reading: read off the figures' input axes
+    public static final float AMPLITUDE = PRINTED_AMPLITUDE; // OR-2, the default: the print's amplitude (reading A's 0.05 was fitted to digitized traces, RDR-100)
+    public static final float READING_A_AMPLITUDE = 0.05f; // OR-2, reading A: fitted pulse by pulse to the digitized F traces at 10 ms per unit, 0.0475-0.05 (RDR-093 research 7)
     public static final float MS_PER_UNIT = 10f; // OR-1: Phase 0 fit, docs/cartword/probe/time_unit_fit.tsv
     public static final float DT = 0.0025f; // OR-4: explicit Euler step in model units; halved from 0.005, whose first-order error was about 2 ms on late events
 
@@ -56,7 +57,7 @@ public record CartwordProtocol(List<Segment> segments, float amplitude, float ms
         return new CartwordProtocol(List.of(s), AMPLITUDE, MS_PER_UNIT, DT);
     }
 
-    /** The same protocol at another input amplitude, e.g. {@link #PRINTED_AMPLITUDE}. */
+    /** The same protocol at another input amplitude, e.g. {@link #READING_A_AMPLITUDE}. */
     public CartwordProtocol withAmplitude(float a) {
         return new CartwordProtocol(segments, a, msPerUnit, dt);
     }
