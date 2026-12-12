@@ -259,10 +259,12 @@ class ListParseMotorCircuitTest {
     }
 
     @Test
-    void competitionFloorKeepsNearTiedPlansFromBeingSelectedTogether() {
+    void competitionFloorSuppressesTheSmallerOfTwoNearTiedSelectionCells() {
         // two plan cells within 1% of each other (F_0 .400, F_1 .404 held) and the rehearsal wave on. The printed
         // off-surround (above .5) lets both cross .5 together; at the engineered floor .4 the larger suppresses the
-        // other before either crosses: S_1 ends above .5, S_0 below, and the two are never above .5 together
+        // other before either crosses: S_1 ends above .5, S_0 below, and the two are never above .5 together.
+        // This pins the floor's effect on S. It is not what keeps a tie from being performed twice: a performance is
+        // counted from the target trace T, and the loser's S blip leaves T near 0 (lamina-0la, performance README)
         for (boolean engineered : new boolean[] {false, true}) {
             var mp = engineered ? MotorParams.engineered() : MotorParams.printed();
             var c = new ListParseMotorCircuit(N, 1, mp);

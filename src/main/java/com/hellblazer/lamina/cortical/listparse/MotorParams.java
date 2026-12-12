@@ -46,8 +46,8 @@ public record MotorParams(float rateDecay, int gateExponent, float iorGain, floa
     public static final int ENGINEERED_GATE_EXPONENT = 8; // engineering: closes the gate at G = 1
     /** Engineered departure: the trace gain of the extended inhibition of return. */
     public static final float ENGINEERED_IOR_TRACE = 20f; // engineering: trace inhibition of return
-    /** Engineered departure: lateral inhibition in eq 14 from the whole selection activity, not only above .5. */
-    public static final float ENGINEERED_COMPETITION_FLOOR = 0.4f; // engineering: separates near ties in eq 14
+    /** Engineered departure: the floor of the lateral inhibition in eq 14, .4 in place of the selection threshold .5. */
+    public static final float ENGINEERED_COMPETITION_FLOOR = 0.4f; // engineering: paces Figure 15 and adds 1.6 to 2.5 points of exact order at L = 5 to 7
 
     // eq 9 (A.6): 2 dF/dt = -.1F + (1-F)[...] - F[...]
     public static final float F_DECAY = 0.1f; // engineering: printed value, eq 9 (A.6; page not in the indexed text)

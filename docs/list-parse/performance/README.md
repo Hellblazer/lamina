@@ -172,7 +172,9 @@ with one cell per (item, rank), `ListParseKitCircuit` unchanged, because P1 to P
 Grossberg and Pearson account puts rank cells into it. The 7a transient cells (lisTELOS eqs 5 to 8) are not used; the SpaN
 detector stands in for them, one printed mechanism for both the count and the item's pulse. At reset the map is at its rest
 state for a count of zero, so the rank-1 cell is active before the first item. The count step (.01535), the gain and the
-thresholds depend on the Euler step (1/500); they were measured at it.
+thresholds do not depend on the Euler step: a float64 probe at 500 and at 20,000 steps per unit gave a count after k onsets of .9997 and .9999 of
+k times the step, and an item's diagonal drive mass of .1007 to .1021 at every step size. They were set at 1/500 and at input amplitude .1
+(the next paragraph says why the amplitude matters).
 
 The printed count integrates x z, whose mass over an item goes as about a^.27 in the input amplitude a. With the thresholds set at
 a = .1 (T_r = (r - .1) .01535) the count at the seventh item is short of node 7's threshold at a = .09 and .095 (ratio to the
