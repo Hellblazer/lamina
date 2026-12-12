@@ -54,6 +54,8 @@ def on_page_markdown(markdown, page, config, files, **_):
 
 def _home(markdown):
     # the README's links are relative to the repository root; on the site they are relative to docs/
+    # the "Documentation site:" line points at this page; drop it here
+    markdown = re.sub(r"^Documentation site: .*\n\n?", "", markdown, flags=re.M)
     return re.sub(r"(\]\(<?)docs/", r"\1", markdown)
 
 
