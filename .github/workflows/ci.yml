@@ -7,8 +7,9 @@ on:
     branches: [develop]
 
 concurrency:
+  # develop takes direct commits from several sessions; a run finishes, and only the newest push waits behind it
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 permissions:
   contents: read
