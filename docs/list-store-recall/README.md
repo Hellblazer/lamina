@@ -62,6 +62,16 @@ b = .7 (A.3 prose) is kept over Table 3's .2: at t = 35 Fig 12b's Y bars are mat
 (`docs/masking-field/listparse-2008-port.md`); Table 3's .2 stores recency below the motor threshold (`ListParseSerialRecallSolverTest`); and with b = .2 the
 read-back replays 44 of 80 lists.
 
+## Result
+
+Run 1 (`run1/`, rev f459fc2, chas, 2026-12-12), the declared protocol unchanged. The rule stopped at block 3: 300 of 300 lists exact, Wilson interval [.959, 1.000] at z 3.582
+(`KitSequential.zAtLooks` for 10 looks), lower bound at least .95: MET. 30 of 30 draws had every list exact. Blocks 1 and 2 had not decided (100 of 100, lower bound .722;
+200 of 200, .912).
+
+Controls, over all 30 draws: the M = 0 cue performed nothing in every cue; the unlearned chunk performed nothing in all 30 draws. Unsettled draws: 0.
+The held-noise reading (harsher) also replayed 300 of 300. The frozen field, with no teacher, recognized 269 of 300 lists (a chunk carrying the list's identity); recall does not depend on
+that, and the gap is the learner's (bead lamina-kz3 open on it).
+
 ## Engineered departures
 
 1. The gate of the outstar is KG14's commitment, not `f2(C_j)`. At the printed gate (C near 1e-7, f2 near 1e-6) eq 9 needs 1e6 to 3.5e6 presentations at a2 = 1

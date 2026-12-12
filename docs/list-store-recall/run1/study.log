@@ -1,0 +1,4 @@
+n 6 items, 10 lists per draw, 10 draws per block, 10 blocks, seeds from 100, cue gain 2.00 held 15, noise 0.015
+block 1: 100 of 100 lists exact, interval 100/100 [0.722, 1.000] at z 6.198 -> CONTINUE; draws all exact 10 of 10; held noise 100 of 100; recognized by the frozen field 85 of 100; cues with M = 0 that performed 0; unlearned-chunk cues that performed 0 (one per draw); unsettled draws 0
+block 2: 200 of 200 lists exact, interval 200/200 [0.912, 1.000] at z 4.383 -> CONTINUE; draws all exact 20 of 20; held noise 200 of 200; recognized by the frozen field 176 of 200; cues with M = 0 that performed 0; unlearned-chunk cues that performed 0 (one per draw); unsettled draws 0
+block 3: 300 of 300 lists exact, interval 300/300 [0.959, 1.000] at z 3.582 -> MET; draws all exact 30 of 30; held noise 300 of 300; recognized by the frozen field 269 of 300; cues with M = 0 that performed 0; unlearned-chunk cues that performed 0 (one per draw); unsettled draws 0
