@@ -237,7 +237,8 @@ class KitLearningLawSweepTest {
 
     // ------------------------------------------------------------------ KG14 eq 12
 
-    static final float KG_DT = 0.5f;
+    /** One step of .1, the same as DT: the loaded state gives decay rates up to 9.37 (a shunting cell under input), so .5 and .25 put dt times that rate past the Euler bound of 2 that RateCheck enforces. */
+    static final float KG_DT = 0.1f;
     /** L = H = 0 takes the lateral inhibition out of the c layer so the step at KG_DT passes the Euler guard; eq 12 does not read E, F, L or H. */
     static final Kg14Params GAINS = new Kg14Params(1f, 10f, 0f, 0f);
 
