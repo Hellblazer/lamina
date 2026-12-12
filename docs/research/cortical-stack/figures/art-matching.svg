@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 660" width="1000" height="660" role="img" aria-labelledby="title desc">
+  <title id="title">ART matching across two laminar areas: bottom-up, top-down, off-surround and reset paths</title>
+  <desc id="desc">Two areas, each with layers 6, 4 and 2/3. A bottom-up path runs from lower layer 2/3 up to higher layer 4. A top-down path runs from higher layer 6 to lower layer 6. In the lower area, layer 6 drives layer 4 through a modulatory on-centre and an inhibitory off-surround; matching happens at lower layer 4. A dash-dot reset path runs from lower layer 2/3 through an orienting node back to higher layer 2/3. The orienting node and the reset path are a proposal: lamina does not build them between laminar areas.</desc>
+  <style>
+    text { font-family: -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif; fill: #1f2933; }
+    .t { font-size: 20px; font-weight: 600; }
+    .s { font-size: 13px; fill: #52606d; }
+    .lab { font-size: 14px; font-weight: 600; }
+    .small { font-size: 12.5px; fill: #3e4c59; }
+    .exc { stroke: #1f5fa8; stroke-width: 1.8; fill: none; }
+    .inh { stroke: #c0392b; stroke-width: 1.8; fill: none; }
+    .mod { stroke: #7b5ea7; stroke-width: 1.8; fill: none; stroke-dasharray: 6 4; }
+    .reset { stroke: #b9770e; stroke-width: 1.8; fill: none; stroke-dasharray: 7 3 2 3; }
+    .dashbox { fill: #ffffff; stroke: #9aa5b1; stroke-width: 1.2; stroke-dasharray: 5 4; }
+    .cell { fill: #ffffff; stroke: #52606d; stroke-width: 1.2; }
+    .node { fill: #ffffff; stroke: #b9770e; stroke-width: 1.4; stroke-dasharray: 5 4; }
+  </style>
+  <defs>
+    <marker id="ae" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+    <marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7b5ea7"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b9770e"/></marker>
+    <marker id="ai" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M5,0 L5,10" stroke="#c0392b" stroke-width="2.6"/></marker>
+  </defs>
+  <rect width="1000" height="660" fill="#ffffff"/>
+
+  <text class="t" x="40" y="34">ART matching across two laminar areas</text>
+  <text class="s" x="40" y="56">Matching happens at layer 4 of the lower area. The reset path is a proposal: lamina has no reset between laminar areas.</text>
+
+  <!-- higher area -->
+  <rect class="dashbox" x="60" y="84" width="800" height="176" rx="8"/>
+  <text class="lab" x="76" y="106">Higher area</text>
+  <rect class="cell" x="150" y="124" width="150" height="60" rx="6"/>
+  <text class="lab" x="225" y="149" text-anchor="middle">Layer 6</text>
+  <text class="small" x="225" y="168" text-anchor="middle">expectation</text>
+  <rect class="cell" x="380" y="124" width="150" height="60" rx="6"/>
+  <text class="lab" x="455" y="149" text-anchor="middle">Layer 4</text>
+  <text class="small" x="455" y="168" text-anchor="middle">driven from below</text>
+  <rect class="cell" x="610" y="124" width="150" height="60" rx="6"/>
+  <text class="lab" x="685" y="149" text-anchor="middle">Layer 2/3</text>
+  <text class="small" x="685" y="168" text-anchor="middle">output</text>
+
+  <!-- lower area -->
+  <rect class="dashbox" x="60" y="300" width="800" height="236" rx="8"/>
+  <text class="lab" x="76" y="322">Lower area</text>
+  <rect class="cell" x="150" y="340" width="150" height="60" rx="6"/>
+  <text class="lab" x="225" y="365" text-anchor="middle">Layer 6</text>
+  <text class="small" x="225" y="384" text-anchor="middle">top-down input</text>
+  <rect class="cell" x="380" y="340" width="150" height="60" rx="6"/>
+  <text class="lab" x="455" y="365" text-anchor="middle">Layer 4</text>
+  <text class="small" x="455" y="384" text-anchor="middle">match site</text>
+  <rect class="cell" x="610" y="340" width="150" height="60" rx="6"/>
+  <text class="lab" x="685" y="365" text-anchor="middle">Layer 2/3</text>
+  <text class="small" x="685" y="384" text-anchor="middle">output</text>
+
+  <!-- top-down: higher layer 6 to lower layer 6 -->
+  <path class="exc" d="M225,184 V338" marker-end="url(#ae)"/>
+  <text class="small" x="238" y="268">top-down: layer 6 to layer 6</text>
+  <text class="small" x="238" y="284">route via layer 1 and layer 5</text>
+
+  <!-- bottom-up: lower layer 2/3 to higher layer 4 -->
+  <path class="exc" d="M685,340 V270 H500 V186" marker-end="url(#ae)"/>
+  <text class="small" x="698" y="288">bottom-up: layer 2/3 to layer 4</text>
+
+  <!-- input into lower layer 4 -->
+  <path class="exc" d="M455,556 V402" marker-end="url(#ae)"/>
+  <text class="small" x="468" y="478">input</text>
+
+  <!-- layer 6 to layer 4 of the lower area: modulatory on-centre and off-surround -->
+  <path class="mod" d="M300,358 H378" marker-end="url(#am)"/>
+  <path class="inh" d="M300,382 H378" marker-end="url(#ai)"/>
+  <text class="small" x="340" y="426" text-anchor="middle" fill="#7b5ea7">on-centre (modulatory)</text>
+  <text class="small" x="340" y="446" text-anchor="middle" fill="#c0392b">off-surround (inhibitory)</text>
+
+  <!-- layer 4 to layer 2/3 in the lower area -->
+  <path class="exc" d="M530,370 H608" marker-end="url(#ae)"/>
+
+  <!-- reset path: lower layer 2/3 through the orienting node to higher layer 2/3 -->
+  <path class="reset" d="M760,370 H928 V266" marker-end="url(#ar)"/>
+  <text class="small" x="772" y="356" fill="#8a5a0b">mismatch</text>
+  <rect class="node" x="872" y="196" width="112" height="70" rx="6"/>
+  <text class="lab" x="928" y="220" text-anchor="middle">orienting node</text>
+  <text class="small" x="928" y="238" text-anchor="middle">not built</text>
+  <text class="small" x="928" y="254" text-anchor="middle">between areas</text>
+  <path class="reset" d="M872,226 L764,166" marker-end="url(#ar)"/>
+  <text class="small" x="800" y="214" fill="#8a5a0b">reset</text>
+
+  <!-- legend -->
+  <path class="exc" d="M60,606 H100" marker-end="url(#ae)"/>
+  <text class="small" x="110" y="610">excitatory path</text>
+  <path class="mod" d="M330,606 H370" marker-end="url(#am)"/>
+  <text class="small" x="380" y="610">modulatory on-centre</text>
+  <path class="inh" d="M60,636 H100" marker-end="url(#ai)"/>
+  <text class="small" x="110" y="640">inhibitory off-surround</text>
+  <path class="reset" d="M330,636 H370" marker-end="url(#ar)"/>
+  <text class="small" x="380" y="640">reset path (proposed, not built between areas)</text>
+</svg>
