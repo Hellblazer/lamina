@@ -233,6 +233,8 @@ divided by the printed model's absolute value of that measure, and the rest are 
 combinations are out of scope; if only a larger combination could work, the result is reported as inconclusive, not
 negative.
 
+Correction (2026-12-12): the Fig 1 floor measure above is written as the model's mean [z]+. The ledger's section on Fig 1 low ([Background z on Fig 1 low: timing and variants (2026-12-12)](../laminart/rdr-096/ledger.md#background-z-on-fig-1-low-timing-and-variants-2026-12-12), commit a8293b6) records that the Fig 1b caption ties non-zero activity to above-threshold groupings, so the plotted quantity may be F(z, Gamma) rather than [z]+. The ledger states this as a possibility and does not settle it.
+
 ### Pass rule (decided before any candidate is scored)
 
 Figures are scored one at a time and never pooled. A figure passes when every shape criterion for it passes and its
@@ -674,3 +676,4 @@ LAMINART on the kit, which needs the figures reproduced; no RDR yet names that d
   4c and 5c; 1c and 3e are plain narrow envelopes. Erratum: the mechanism statements in Context and Research Findings were drawn from single from-rest
   runs and describe one attractor among several. Successor question: ART-7l1h.16. Post-mortem
   `post-mortem/096-laminart-v2-bifurcation-and-the-unprinted-difference.md`.
+- 2026-12-12: correction note on the Fig 1 floor measure ([z]+ or F(z, Gamma)), linked to the ledger section (lamina-uii); no original text changed.
