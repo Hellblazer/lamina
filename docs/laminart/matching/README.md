@@ -63,13 +63,26 @@ Property 1, top-down alone is only modulatory: holds. The test is the 2001 one: 
 
 Property 2, matched bottom-up is enhanced: partly holds. Layer 6 is enhanced (+1.2% in V1, +3.7% in V2) and layer 2/3 z rises by 0.3%. Layer 4 y falls by 3.4%. The enhancement reaches the output only weakly. The sources read do not state that layer 4 must rise on a matched input. The 2021 account makes the on-centre a balance of excitation and inhibition, so the fall in y is a result to explain, not by itself a failure. Under eq 18 the prime raises Q (the inhibition through m and W+) more than it raises P (the excitation eta+ x), so the net effect on y is negative.
 
-Property 3, unmatched bottom-up is suppressed: not tested. The sources give the suppression through the 6-to-4 off-surround, so it needs an unmatched input inside the W+ reach. Bar B under a prime on bar A is equal to bottom-up alone to the six printed decimals in y, z and x1. That is a null result at a geometry that cannot test suppression. In the seed records the bars sit about 23 columns apart (seed 0: columns 3 and 35). The W+ kernel for r = 1 to k = 1 is 13 by 13 (its header in `src/main/resources/com/hellblazer/lamina/cortical/laminart/kernels/w-plus-r1-k1.txt`), with nonzero entries out to six pixels from the centre. Bar B lies outside that reach in every seed. An unchanged B is the expected outcome, so the off-surround is untested at a separation the kernel can reach.
+Property 3, unmatched bottom-up is suppressed: weak support at 6.5 px, none at 8.5 px. With the prime on A, bar B's layer 2/3 z falls 0.4% and its V2 layer 6 x falls 0.4% when B lies 6.5 px from the prime centre. B's layer 4 y is unchanged. At 8.5 px every B value is within 0.1% of its bottom-up value. No interval is computed, so the 0.4% is not established as an effect. Bar B under a prime on bar A is equal to bottom-up alone to the six printed decimals in y, z and x1. That is a null result at a geometry that cannot test suppression. In the seed records the bars sit about 23 columns apart (seed 0: columns 3 and 35). The W+ kernel for r = 1 to k = 1 is 13 by 13 (its header in `src/main/resources/com/hellblazer/lamina/cortical/laminart/kernels/w-plus-r1-k1.txt`), with nonzero entries out to six pixels from the centre. Bar B lies outside that reach in every seed. An unchanged B is the expected outcome, so the off-surround is untested at a separation the kernel can reach.
 
 ## What it would take
 
 The rule has the right ingredients on paper: the top-down term enters layer 6 (eq 14 V21), layer 6 gates layer 4 through eta+ x (eq 18), and layer 4 interneurons m are driven by layer 6 (eq 19). What the probes show is that the layer 4 readout is dominated by the inhibitory path, and that the suppression of unmatched input is not reached. Two candidate causes follow from the equations and need a check before a circuit change is proposed: the spatial extent of the m inhibition on y, and whether the printed eq 18 gating needs a multiplicative match term that the additive P in eq 18 does not give.
 
 A capability bar for the matching rule would need, on one setting: Property 1 with layer 4 below a stated threshold under the prime alone; Property 2 with layer 4 y higher on the matched bar than on bottom-up alone, at a stated significance; Property 3 with a measured reduction of an unmatched input placed a few pixels from the primed centre, inside the reach of the off-surround kernel, with the geometry stated per seed. The circuit change, if the checks support one, belongs in a draft RDR. None is drafted in this note.
+
+## Near nonmatch
+
+`LaminartMatchingNearProbeTest` (bead lamina-0v8, output `probe-near-core5-cg4-k2.txt`): two bars in one row, primed bar A and unmatched bar B to its right, with a gap of 1 or 3 pixels. The prime sits at A's centre column, so B's nearest pixel is 6.5 px (gap 1) or 8.5 px (gap 3) from the prime centre. Means over 12 seeds, bottom-up (BU) against the prime on A:
+
+| Gap | Bar | y | z | x1 | x2 |
+|---|---|---|---|---|---|
+| 1 (6.5 px) | B | 0.441989 to 0.441883 | 0.339081 to 0.337720 | 0.450116 to 0.449469 | 0.275465 to 0.274494 |
+| 1 (6.5 px) | A | 0.442158 to 0.424571 | 0.339220 to 0.339130 | 0.450280 to 0.455517 | 0.275721 to 0.285530 |
+| 3 (8.5 px) | B | 0.441112 to 0.441538 | 0.346503 to 0.346422 | 0.449695 to 0.449605 | 0.296707 to 0.296640 |
+| 3 (8.5 px) | A | 0.441171 to 0.424877 | 0.346539 to 0.347188 | 0.449722 to 0.453943 | 0.296737 to 0.304729 |
+
+Layer 4 y of A falls 4.0% at gap 1 and 3.7% at gap 3, the same direction as the single-bar probe's 3.4%. The unmatched bar's values move by 0.4% or less. Per-seed values are in the file; no interval is computed. Run through `lab-remote` on chas, lab-m, as a `slow` test.
 
 ## Theory seat's answers
 
@@ -89,4 +102,4 @@ The probes run on `core5-cg4` at K = 2 only. RDR-101 (bead lamina-82r, an open P
 
 No RDR drafted. The multiplicative-gating check is not run. The kernel-reach check covers the W+ kernel for r = 1 to k = 1 only; the W- and r = 2 kernels are not read. No test asserts these results; the probes write files and make no comparison with a threshold.
 
-Open follow-ups: lamina-0v8 (nearer nonmatch, V21 = 0 and direct-attention controls, per-pixel profile), lamina-xf8 (print setting and engineered levers), lamina-1qb (unused leads from the full-read ledger).
+Open follow-ups: lamina-0v8 (V21 = 0 and direct-attention controls, per-pixel profile; the near-nonmatch run is done), lamina-xf8 (print setting and engineered levers), lamina-1qb (unused leads from the full-read ledger).
