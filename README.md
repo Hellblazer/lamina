@@ -15,7 +15,7 @@ The API is not yet stable.
 
 | Capability | Circuit | Verdict | Record |
 | --- | --- | --- | --- |
-| Groups dots into contours, completes a line across a gap, lets attention enhance a target | LAMINART (Raizada and Grossberg 2001) | Met at two orientations, five levers off print | [`docs/laminart`](docs/laminart) |
+| Groups dots into contours, completes a line across a gap, lets attention enhance a target | LAMINART (Raizada and Grossberg 2001) | Met (two orientations, five settings changed from the paper) | [`docs/laminart`](docs/laminart) |
 | Fills brightness in up to a boundary and stops at it | Surface filling-in (Fang and Grossberg 2009) on LAMINART's boundary | Met | [`docs/fillingin`](docs/fillingin) |
 | Discounts the illuminant, anchors white, shows simultaneous contrast | Lightness front end (Hong and Grossberg 2004) | Partly met | [`docs/lightness`](docs/lightness) |
 | Holds a list in working memory and recalls it in order | LIST PARSE (Grossberg and Pearson 2008) | Partly met | [`docs/list-parse`](docs/list-parse) |
@@ -24,15 +24,14 @@ The API is not yet stable.
 | Stores a list under its chunk and replays it from the chunk alone | KG14 into LIST PARSE layer 6, motor replay | Met (300 of 300 lists) | [`docs/list-store-recall`](docs/list-store-recall) |
 | Recognizes words and restores a phoneme masked by noise | cARTWORD (Grossberg and Kazerounian 2011) | Partly met | [`docs/cartword`](docs/cartword) |
 
-"Partly met" means some declared tests hold and some do not. The [capability scoreboard](docs/README.md)
-says which, with the bar each circuit was held to and its departures from print. Laminar resonance between
-list chunks and working memory is the work in progress ([RDR-103](docs/rdr/RDR-103-laminar-resonance-between-list-chunks-and-working-memory.md)).
+"Partly met" means some of the circuit's tests pass and some do not; the [scoreboard](docs/README.md) says
+which. Current work: resonance between the list chunks and working memory
+([RDR-103](docs/rdr/RDR-103-laminar-resonance-between-list-chunks-and-working-memory.md)).
 
 ## The circuit
 
 Each cortical area has three layer roles. One class implements each role, and every layer integrates the
-same shunting equation; what differs between layers, and between circuits, is the set of terms a layer
-receives.
+same shunting equation. Layers and circuits differ only in the terms each layer receives.
 
 ![One cortical area: layers 6, 4 and 2/3 and the pathways between them](docs/figures/laminar-column.svg)
 
@@ -51,8 +50,8 @@ area, a stored row lets one cued chunk replay its list in order (RDR-102).
 
 LAMINART stacks two areas for vision. Each layer is a lattice of positions and orientations; layers 2/3
 group contours through a bipole kernel, V1 drives V2 bottom-up, and V2's layer 6 returns to V1's layer 6,
-which reaches layer 4 only through its on-centre and off-surround: the laminar form of the ART matching
-rule.
+which reaches layer 4 only through its on-centre and off-surround. That is the ART matching rule in laminar
+form.
 
 ![LAMINART assembled from the kit](docs/figures/laminart-circuit.svg)
 
@@ -80,20 +79,20 @@ step allocates nothing and several runs can share one step through the batch dim
 
 ## Performance, SIMD and GPU
 
-The current kernels are scalar, and the data layout is already the one SIMD and GPU code need. Each area's
+The kernels are scalar today, but the data is already laid out the way SIMD and GPU code need it. Each area's
 state is one `float[]` laid out [variable][cell][batch] with batch innermost, every kernel takes (array,
 offset, cells, batch), and each area owns two slabs that it ping-pongs: a step writes
 next = cur + dt · f(cur) in the loop that computes f, with no derivative buffer and no allocation. Batch
 members are separate networks that step in lockstep; reductions such as off-surround totals are per member
-and never sum across the batch. The batch path is tested from the start: a batch of three different inputs
-must match three single runs exactly.
+and never sum across the batch. A test checks that a batch of three different inputs
+matches three single runs exactly.
 
-What the generality costs is measured. Against a hand-fused scalar step of the same circuit on the same
-layout, the role-kernel step takes about 4.0x as long at batch 1 and 3.8x at batch 3 (JMH, logs in
+The general kernels are slower than hand-written code. Against a hand-fused scalar step of the same circuit
+on the same layout, the role-kernel step takes about 4.0x as long at batch 1 and 3.8x at batch 3 (JMH, logs in
 `docs/cartword/bench`). At cARTWORD's size that is about 20 ms for a 600 ms simulation. The hand-fused step
-stays in the test suite as the oracle every faster path is checked against.
+stays in the test suite, and every faster path is checked against it.
 
-The speed work is in three steps, each recorded in RDR-093 with its own measured target:
+Speeding it up is planned in three steps, each with a measured target in RDR-093:
 
 1. Done. The masking-field sum is factored so it costs O(chunks × items per chunk) instead of O(chunks²),
    still scalar: at 3,609 list chunks about 38,000 operations per step instead of 13 million, measured
@@ -143,8 +142,8 @@ Running cARTWORD on the Fig 3 input:
     }
     c.read(0, state);
 
-`CartwordCircuit` is also the worked example of an assembly: it shows how areas, layers and
-projections are put together for a new circuit.
+To build a new circuit, start from `CartwordCircuit`: it shows how areas, layers and projections are put
+together.
 
 ## How the models are checked
 
@@ -178,11 +177,10 @@ it was built and measured.
 
 ## Provenance
 
-This repository was called dyad until it became a library; older records use that name. The code was
-first written in a companion repository, ART, which is not public. Design records cite ART commits and
-issue ids (`ART-...`), research notes kept outside the repository (cited as T2 or T3 entries), and the lab
-machine benchmarks ran on (chas); those references are kept as written for provenance but cannot be
-followed from here. Everything needed to build, test and check the models is in this repository.
+This repository was called dyad until it became a library, and older records use that name. The code was
+first written in a companion repository, ART, which is not public. Older design records cite ART
+commits and issues, research notes kept elsewhere, and a lab machine; those references cannot be followed
+from here. Everything needed to build, test and check the models is in this repository.
 
 ## License
 
