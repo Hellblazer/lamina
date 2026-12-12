@@ -109,6 +109,18 @@ Controls, over all 30 draws: the M = 0 cue performed nothing in every cue; the u
 The held-noise reading (harsher) also replayed 300 of 300. The frozen field, with no teacher, recognized 269 of 300 lists (a chunk carrying the list's identity); recall does not depend on
 that, and the gap is the learner's (bead lamina-kz3 open on it).
 
+## Eq 3's top-down term during learning (RDR-102 critical assumption 14)
+
+Declared 2026-12-12, before the run. The store omits eq 3's term `Σ_j f1(c_j) M_ji` (as G08's simulations of novel sequences do); RDR-102 assumes that leaving it out does not change the learned rows materially. The check
+is a study lever, off by default (`ListStore.learnTopDown`, fed by `ListRecall.cuedF1`; no kit code): the term is added to layer 6 by operator splitting at the step, as recall adds it, from the committed chunk's cell
+(f1 of its activity c_j in KG14's field, cued as recall cues it, so f1 is at its saturated value from the first step on) and the chunk's current row M_j, held for a presentation and replaced by the fixed point of that
+presentation, starting from the A.5 initial weight (.001), for presentations until no tap changes by more than 1e-6 (at most 60). Seeds 11 to 18 (the calibration seeds; 80 lists), the lever off and on over the same trained draws.
+
+Declared tolerance: for every list, the largest absolute difference between the rows with the term on and off, over the list's committed chunks, at most 1e-2 of the largest tap of the row with it off, and exact replay on the
+80 lists unchanged. The falsifier: any list over the tolerance, or exact replay below 80 of 80. Recorded per list: the absolute and relative differences (also the difference after the first presentation, and per tap), exact replay, held
+noise, the M = 0 cues that performed, and per draw the unlearned-chunk control. The lever off must leave the default path bit for bit: the first 3 draws of the bar (seeds 100 to 102) are rerun on the revision and compared with
+`run3/draws.tsv`. Run: `docs/list-store-recall/run.sh topdown 8 topdown` under `lab-remote`.
+
 ## Engineered departures
 
 1. The gate of the outstar is KG14's commitment, not `f2(C_j)`. At the printed gate (C near 1e-7, f2 near 1e-6) eq 9 needs 1e6 to 3.5e6 presentations at a2 = 1
@@ -127,3 +139,19 @@ that, and the gap is the learner's (bead lamina-kz3 open on it).
 `lab-remote -c lab-m --fetch target/list-store-recall/<tag> -- bash docs/list-store-recall/run.sh <tag> 8 > lab-out/list-store-recall-<tag>.log 2>&1`, or the
 slow test `ListRecallStudyTest#theBar` under `-Dsurefire.excludedGroups=none`. Default suite: `ListRecallStudyTest` (3 draws of 6 lists over 5 items),
 `ListStoreTest`, `Kg14ListCapTest`.
+
+## Review of the design (2026-12-12)
+
+A review of the first design (T2 `lamina/design-list-store-recall`) ran probes in `RecallProbe.java` (q1, q1b, q2, q2b, q2perm). The cue was applied by splitting, and dt 5e-4 and 5e-5 agree.
+
+Read-back. With M at eq 9's fixed point, a cue held 15 units and V_m at 10 gives Y = .82 .79 .75 .63 for L = 4, compressed from M* = .38 .32 .25 .15 but monotone. The motor performs exactly for L = 3, 4 and 5, 30 of 30 per length under after-cue noise .015. f1 is not a step in practice: self-inclusive masking pins the cued C_j at the knee, and the read-back is graded in the cue up to about 2 m_J, saturating above. A 1-unit cue performs only the first two or three items. The controls M = 0 and an unlearned chunk perform nothing.
+
+Gate. At a2 = 1 the gate f2(C ~ 1e-7) ~ 1e-6 gives 1e6 to 3.5e6 presentations to learn n = 99; after 100 presentations M ~ .001 and no cue performs anything. This is the blocker behind departure 1.
+
+Chunk formation. The G08 field has one prewired chunk per item set. With uniform W, a list's own chunk wins 8 of 11 overlapping lists; the three misses are supersets ([1,2] to {0,1,2}, [3,4], and [2,4,0] to {0..4}). At the eq 7 fixed point of W, own chunks win 4 of 11 and one two-item chunk captures 7. Lists with the same item set are twins: identical gate and M*, and [1,0] reads back as [0,1]. Departure 1 and the D4 rule must therefore exclude same-item-set lists.
+
+Perseveration. The cued chunk falls off the knee when the cue ends (self-excitation .001 J is well below 2 m_J), and the read-back list is then held by the X-Y loop, so the order holds to V_m at 60. The motor gate is shut during performance because IOR sits in F (eqs 9 and 14), so nothing is re-instated. Releasing V_m reopens the gate and reloads F from Y, which gives an extra performance whether or not the chunk is on. With W at its fixed point, a prefix chunk resonates after the cue and holds item 0 high. The printed equations say nothing about chunk activity during recall.
+
+Which Y. Eq 9 learns the f2-weighted time average of Y while the gate is open. The own chunk opens mainly in its own window, so M* is steeper than Y at the end of the window (.38 .32 .25 .15 against .39 .34 .29 .23). All variants perform the same. Eq 9 is not competitive: the own list is only 16 to 81 percent of a chunk's gate integral over the training set, and 3 of 11 chunks' M* read back a wrong order (4 of 13 counting twins).
+
+Open items from the review: f2 is printed (eq 8, half-saturation 1e-5) and not open; a2 needs 1e5 to 1e6 or another remedy; W stays frozen at the printed rate, and W* collapses selection; the cue must be held until Y crosses .165 and scaled to 2 m_J; V_m must be held through scoring; prefix completion cannot work at W = .001; b = .7 (A.3) against Table 3's .2 sets the X-Y loop; rest between learning presentations (finding 10).
