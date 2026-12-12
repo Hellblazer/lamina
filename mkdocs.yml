@@ -1,0 +1,92 @@
+site_name: lamina
+site_description: A modular implementation of Grossberg's laminar cortex in Java
+site_url: https://hellblazer.github.io/lamina/
+repo_url: https://github.com/Hellblazer/lamina
+repo_name: Hellblazer/lamina
+edit_uri: edit/develop/docs/
+copyright: AGPL-3.0-or-later
+
+docs_dir: docs
+site_dir: target/site
+
+# Run records (txt, tsv, gz, logs, scripts) stay out of the site; docs-site/repo_links.py points links to them at GitHub.
+exclude_docs: |
+  *
+  !*/
+  !*.md
+  !*.svg
+  !*.png
+  !*.jpg
+  !assets/**
+  !search/**
+  rdr/TEMPLATE.md
+  rdr/post-mortem/TEMPLATE.md
+  masking-field/kg14-scale-study/trace/
+  masking-field/kg14-scale-study/trace-cfn/
+
+hooks:
+  - docs-site/repo_links.py
+
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.top
+    - navigation.indexes
+    - search.highlight
+    - content.code.copy
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: blue grey
+      accent: blue
+      toggle:
+        icon: material/weather-night
+        name: Dark theme
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: blue grey
+      accent: blue
+      toggle:
+        icon: material/weather-sunny
+        name: Light theme
+
+markdown_extensions:
+  - tables
+  - toc:
+      permalink: true
+  - admonition
+  - attr_list
+  - md_in_html
+  - pymdownx.superfences
+
+validation:
+  nav:
+    omitted_files: ignore
+  links:
+    unrecognized_links: ignore
+
+nav:
+  - Home: README.md
+  - Circuits:
+      - LAMINART: laminart/README.md
+      - Filling-in: fillingin/README.md
+      - Lightness: lightness/README.md
+      - LIST PARSE: list-parse/README.md
+      - KG14 masking field: masking-field/README.md
+      - List store and recall: list-store-recall/README.md
+      - cARTWORD: cartword/README.md
+  - Design records:
+      - rdr/README.md
+      - RDR-093 Laminar cortical module: rdr/RDR-093-laminar-cortical-module.md
+      - RDR-094 LIST PARSE and selectivity at scale: rdr/RDR-094-list-parse-on-the-laminar-kit-and-selectivity-at-scale.md
+      - RDR-095 LAMINART on the kit: rdr/RDR-095-laminart-on-the-laminar-kit.md
+      - RDR-096 LAMINART V2 bifurcation: rdr/RDR-096-laminart-v2-bifurcation-and-the-unprinted-difference.md
+      - RDR-097 LAMINART circuit defects: rdr/RDR-097-laminart-circuit-defects-behind-the-shape-misses.md
+      - RDR-098 LAMINART combined levers: rdr/RDR-098-laminart-combined-levers-w-minus-and-stable-states.md
+      - RDR-099 List-chunk learning: rdr/RDR-099-list-chunk-learning-from-naive-weights-on-the-kit.md
+      - RDR-100 Printed equations as the spec: rdr/RDR-100-printed-equations-as-the-spec.md
+      - RDR-101 LAMINART at twelve orientations: rdr/RDR-101-laminart-at-twelve-orientations-with-cross-orientation-controls.md
+      - RDR-102 List store and recall: rdr/RDR-102-list-store-and-recall.md
+      - RDR-103 Laminar resonance: rdr/RDR-103-laminar-resonance-between-list-chunks-and-working-memory.md
+  - Research: research/README.md

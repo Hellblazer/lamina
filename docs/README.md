@@ -1,10 +1,43 @@
-# lamina docs
+# lamina
 
-Records of the capability work on the laminar kit. Each circuit has a directory with the declared bar, the runs and a verdict. The design
-decisions are the RDRs in `rdr/` (index in `rdr/README.md`); the repository README covers the library itself.
+lamina is a modular Java implementation of Stephen Grossberg's laminar cortex. It builds the six-layered cortical circuit
+once, as reusable parts (one class per layer role, typed pathway terms, cortical areas and the projections between them),
+and assembles published circuits from those parts with each paper's parameters. The same layer classes run vision, working
+memory and list learning. Source, build and usage are in the [repository](https://github.com/Hellblazer/lamina).
 
-Since RDR-100 a circuit is judged on its printed equations and on the paper's qualitative claims, not on whether it reproduces a figure. A departure from
-print is recorded where the code departs, and print stays the default of every constructor.
+Every model integrates the published equations term by term. Since RDR-100 a circuit is judged on its printed equations and
+on the paper's qualitative claims, not on whether it reproduces a figure. A departure from print is recorded where the code
+departs, and print stays the default of every constructor.
+
+## What it does
+
+| Capability | Circuit | Verdict |
+| --- | --- | --- |
+| Groups dots into contours, completes a line across a gap, lets attention enhance a target | [LAMINART](laminart/README.md) | Met at two orientations, five levers off print |
+| Fills brightness in up to a boundary and stops at it | [Filling-in](fillingin/README.md) on LAMINART's boundary | Met |
+| Discounts the illuminant, anchors white, shows simultaneous contrast | [Lightness](lightness/README.md) | Partly met |
+| Holds a list in working memory and recalls it in order | [LIST PARSE](list-parse/README.md) | Partly met |
+| Picks the chunk for a list among thousands | [KG14 masking field](masking-field/README.md) | Partly met |
+| Learns a chunk for each list from untrained weights | KG14 with ART search ([RDR-099](rdr/RDR-099-list-chunk-learning-from-naive-weights-on-the-kit.md)) | Met (205 lists) |
+| Stores a list under its chunk and replays it from the chunk alone | [List store and recall](list-store-recall/README.md) | Met (300 of 300 lists) |
+| Recognizes words and restores a phoneme masked by noise | [cARTWORD](cartword/README.md) | Partly met |
+
+Laminar resonance between list chunks and working memory is the work in progress
+([RDR-103](rdr/RDR-103-laminar-resonance-between-list-chunks-and-working-memory.md)).
+
+## The circuits
+
+![One cortical area: layers 6, 4 and 2/3 and the pathways between them](figures/laminar-column.svg)
+
+![LAMINART assembled from the kit](figures/laminart-circuit.svg)
+
+![LIST PARSE assembled from the kit](figures/listparse-circuit.svg)
+
+![cARTWORD assembled from the kit](figures/cartword-circuit.svg)
+
+Each circuit has a directory with the declared bar, the runs and a verdict. The design decisions are the RDRs in `rdr/`
+(index in [rdr/README.md](rdr/README.md)). Run records (logs, tables, traces) are committed beside the documents that cite
+them; on this site their links open the file in the repository.
 
 ## Capability scoreboard, 2026-12-12
 
