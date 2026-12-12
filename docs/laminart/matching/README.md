@@ -8,7 +8,15 @@ Does the LAMINART circuit on the kit produce the ART matching rule through the f
 
 Raizada & Grossberg (2001, technical report on the cerebral cortex, T3 record RaizadaGrossberg-TR-2001-CerCor) state the matching rule as three properties of the top-down feedback. First, top-down feedback should enhance the bottom-up input it matches. Second, nonmatching bottom-up inputs that receive no excitatory top-down feedback should be suppressed. Third, top-down feedback on its own should be only modulatory: it primes the cells but cannot fire them to a supraliminal output. Grossberg's 1999 account of the same circuit (T3, "How does the cerebral cortex work?") states the third property as the top-down prime sensitizing cells without generating supraliminal output signals.
 
-The page numbers of the report were not read for this note; the wording above is from the T3 text, not from a quotation of the printed page.
+The three-property wording above is from search snippets of the report, not from the full text. The report's full text (T3 record `RaizadaGrossberg-TR-2001-CerCor`) was read in part for the layer 6 to layer 4 passage; its page numbers were not checked.
+
+Primary passages read for this note, by section number (the page numbers in the source were not checked):
+
+- Raizada & Grossberg (2001), in the T3 record above. It names the route "folded feedback (Grossberg, 1999a)": signals pass down into V1 layer 6 and are folded back up through the layer 6 to layer 4 on-center off-surround path, giving attention an on-center off-surround form. It predicts that the on-center of that path is modulatory, not driving, and it cites weaker layer 4 EPSPs from layer 6 stimulation as support.
+- Grossberg, *Adaptive Resonance Theory* (2012), section 21, "ART Matching Rule in laminar cortex: folded feedback". It predicts that feedback from layer 6 of V2 can drive V1 layer 6 supraliminally but not V1 layer 4. It cites Hupé et al. (1997), that feedback from V2 "modulate[s] but do[es] not create center-surround interactions" in V1, and it gives the weak layer 6 to layer 4 circuit in ferret cortex (Wittmer et al., 1997) as support.
+- Grossberg, *Attention: Multiple types, brain resonances...* (2021), section 3.4 and figure 24, and section 3.5. The rule gives excitatory priming of critical features in the on-center and driving inhibition of irrelevant features in the off-surround. The on-center is modulatory because it emerges from a balance of top-down excitation and inhibition.
+
+Two consequences for the probes. The 2012 prediction is narrower than my property 1: feedback may fire layer 6 but must not fire layer 4. The 2021 account makes the on-center's sign depend on a balance, which fits the finding that layer 4 y falls under the prime (property 2 below).
 
 ## Kit terms
 
