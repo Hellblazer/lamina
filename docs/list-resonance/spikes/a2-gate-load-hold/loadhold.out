@@ -1,0 +1,15 @@
+seed 11: exact (first committed chunk's performance, all of a list's chunks) [10, 0, 2, 0, 8, 10]; control equals ListRecall.run: true
+seed 12: exact (first committed chunk's performance, all of a list's chunks) [10, 0, 1, 0, 4, 10]; control equals ListRecall.run: true
+seed 13: exact (first committed chunk's performance, all of a list's chunks) [10, 0, 3, 0, 4, 10]; control equals ListRecall.run: true
+seed 14: exact (first committed chunk's performance, all of a list's chunks) [10, 0, 2, 0, 4, 10]; control equals ListRecall.run: true
+seed 15: exact (first committed chunk's performance, all of a list's chunks) [10, 0, 3, 0, 6, 10]; control equals ListRecall.run: true
+seed 16: exact (first committed chunk's performance, all of a list's chunks) [10, 0, 3, 0, 5, 10]; control equals ListRecall.run: true
+seed 17: exact (first committed chunk's performance, all of a list's chunks) [10, 0, 2, 0, 8, 10]; control equals ListRecall.run: true
+seed 18: exact (first committed chunk's performance, all of a list's chunks) [10, 0, 2, 0, 5, 10]; control equals ListRecall.run: true
+arm CONTROL  exact 80 of 80
+arm GATED    exact 0 of 80
+arm CUT_Z01  exact 18 of 80
+arm CUT_1    exact 0 of 80
+arm CUT_5    exact 44 of 80
+arm CUT_10   exact 80 of 80
+control equals ListRecall.run in 8 of 8 draws
