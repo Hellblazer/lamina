@@ -39,7 +39,12 @@ class Kg14ScaleStudyTest {
         gate.lines().forEach(l -> System.out.println("   " + l));
     }
 
+    /** Gates evaluated in this JVM: a gate behind a failed {@code assumeTrue} is skipped and does not count. */
+    private static final java.util.concurrent.atomic.AtomicInteger GATES_RUN = new java.util.concurrent.atomic.AtomicInteger();
+    static final int GATES = 5; // D0, R0, R1, R2, R3
+
     private static void passes(Kg14ScaleStudy.Gate gate) {
+        GATES_RUN.incrementAndGet();
         report(gate);
         assertTrue(gate.passed(), gate.tag + " gate failed, see " + Kg14ScaleStudy.gateFile(OUT, gate.tag) + ":\n" + String.join("\n", gate.lines()));
     }
@@ -92,5 +97,19 @@ class Kg14ScaleStudyTest {
     void summary() {
         var lines = Kg14ScaleStudy.summary(TRIALS, OUT, DT);
         lines.forEach(l -> System.out.println("   " + l));
+    }
+
+    /**
+     * Non-vacuity of the assume chain: each run after D0 starts only if the gate before it passed in the output directory, and a run
+     * that does not start is reported as skipped, so a build whose D0 file is missing, or whose filter selected one late run, is
+     * green with the study unrun. This test fails unless all {@link #GATES} gates were evaluated in this JVM; a deliberate partial run
+     * (one run by name) sets {@code -Dkg14.scale.partial=true}.
+     */
+    @Test
+    @Order(6)
+    void noGateWasSkipped() {
+        assumeTrue(!Boolean.getBoolean("kg14.scale.partial"), "a partial run was declared");
+        org.junit.jupiter.api.Assertions.assertEquals(GATES, GATES_RUN.get(),
+                                                      "gates evaluated in this run: the assume chain skipped the rest");
     }
 }
