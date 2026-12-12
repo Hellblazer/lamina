@@ -74,6 +74,29 @@ b = .7 (A.3 prose) is kept over Table 3's .2: at t = 35 Fig 12b's Y bars are mat
 (`docs/masking-field/listparse-2008-port.md`); Table 3's .2 stores recency below the motor threshold (`ListParseSerialRecallSolverTest`); and with b = .2 the
 read-back replays 44 of 80 lists, as in the first design.
 
+## Result
+
+Run 2 (`run2/`, rev 92ee7eb, chas, 2026-12-12), the declared protocol unchanged, the revised circuit (KG14's cued chunk cell drives the read-back). The rule stopped at block 3:
+300 of 300 lists exact, Wilson interval [.959, 1.000] at z 3.582 (`KitSequential.zAtLooks` for 10 looks), lower bound at least .95: MET. 30 of 30 draws had every list exact.
+Controls over all 30 draws: the M = 0 cue performed nothing in every cue; the cued unlearned KG14 chunk performed nothing in all 30 draws. Unsettled draws: 0. The held-noise reading also
+replayed 300 of 300. The frozen field recognized 269 of 300 lists (the learner's gap, lamina-kz3).
+
+Old and new, same 30 draws:
+
+| | first design (run 1) | revised (run 2) |
+| --- | --- | --- |
+| read-back cell | LIST PARSE eq 5 cell over the committed chunk's item set, cued 2 x 2 m_J | KG14's committed chunk cell, its c_j through f1, cued I = 1 |
+| exact lists | 300 of 300 | 300 of 300 |
+| interval, z | [.959, 1.000], 3.582 | [.959, 1.000], 3.582 |
+| stopped at | block 3 | block 3 |
+| draws all exact | 30 of 30 | 30 of 30 |
+| held noise | 300 of 300 | 300 of 300 |
+| M = 0 cues performing | 0 | 0 |
+| unlearned chunk performing | 0 of 30 | 0 of 30 |
+| cue plateau | 2 m_J gain .75 to 4 (.5: 44 of 80) | I from 1e-5 to 100 (1e-9: 0) |
+
+The two runs score the same lists on the same trained fields, so the equal counts are expected where the read-back saturates; what differs is the circuit and the plateau.
+
 ## Result of the first design (superseded; run 1)
 
 The chunk layer was LIST PARSE's eq 5 cell over the item set of the committed KG14 chunk, cued with 2 x 2 m_J (departure 5 of the first design). Run 1 (`run1/`, rev f459fc2, chas, 2026-12-12), the declared protocol unchanged. The rule stopped at block 3: 300 of 300 lists exact, Wilson interval [.959, 1.000] at z 3.582

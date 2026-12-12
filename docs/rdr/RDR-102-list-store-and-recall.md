@@ -66,15 +66,17 @@ Code: `ListStore` and `ListRecall` (`cortical.listparse`), `ListRecallStudy` (kg
 | --- | --- | --- |
 | `SearchLearner`, `IdentityTags`, `WmEligibility` | Yes | A chunk carrying the presented identity is the list's chunk; eligibility from working memory forces the chunk's item set to equal the list's set. |
 | `CorticalModule.state()` | Yes | The module ping-pongs two arrays; a reference held across steps goes stale. The review's probe held one, so its cue acted on alternate steps, about half the amplitude it nominally had. The cue here is written to the live array each step. |
-| `ListParsePerformanceCircuit` | Yes | Unchanged. Y goes one way into the motor input. |
+| `ListParsePerformanceCircuit` | Yes | Unchanged. Y goes one way into the motor input; built over one inert chunk cell in recall. |
 
 ### Key Discoveries
 
 - Verified. The learner commits one or more chunks of the right item set to each list. Training settles in 6 to 19 passes at 6 items (1,236 chunks); a list has 1 to 4 committed chunks because an untagged sibling of the same item set can win a later trial and take the same identity.
 - Verified. The frozen field, with no teacher, picks a chunk carrying the list's identity for 7 to 10 of 10 lists. The misses (15 of 100 to 31 of 300 at the study scale) are an untagged same-set sibling winning the plain readout. This is a property of the learner on a partly trained field, outside this RDR's path (bead lamina-kz3).
-- Verified. The cue has a plateau: cue gain .75 to 4 times 2 m_J replays every list of 80; .5 replays 44, .25 replays 18. A cue held 10 to 40 units replays all; 5 replays 63. The gate window (presentation, presentation plus rest, the five units after) does not matter. Noise (none, .015 after the cue, .015 held, .03) does not matter. dt 1/1000, 1/2000, 1/4000 does not matter.
+- Verified. In the first design the cue had a plateau of .75 to 4 times 2 m_J of LIST PARSE's cell (.5 replayed 44 of 80, .25 replayed 18); the gate window, the noise (none, .015 after the cue, .015 held, .03) and dt (1/1000 to 1/4000) did not matter. The revised design's plateau is below.
 - Verified. b = .7 against Table 3's .2: with .2 the read-back replays 44 of 80. b = .7 also matches Fig 12b at t = 35 to .018 (`listparse-2008-port.md`). b = .7 stays.
-- Verified. The bar. n = 6 items, 10 lists per draw (2 to 5 items, overlapping, no repeats, no twins), the learner settled in every draw. 300 of 300 lists replayed in exact order, Wilson interval [.959, 1.000] at the sequential z of 3.582, stopping at block 3 of at most 10 (`docs/list-store-recall/run1/`). The M = 0 control performed nothing; the cued unlearned chunk performed nothing in all 30 draws. Frozen-field recognition was 269 of 300.
+- Verified. The bar, first design (the read-back cell was LIST PARSE's eq 5 cell over the committed chunk's item set): 300 of 300 lists, Wilson [.959, 1.000], stopped at block 3 (`docs/list-store-recall/run1/`).
+- Verified. The bar, revised design (KG14's committed chunk cell drives the read-back; the design below), same draws and protocol: n = 6 items, 10 lists per draw (2 to 5 items, overlapping, no repeats, no twins), the learner settled in every draw. 300 of 300 lists replayed in exact order, Wilson [.959, 1.000] at the sequential z of 3.582, stopping at block 3 of at most 10 (`docs/list-store-recall/run2/`). The M = 0 control performed nothing; the cued unlearned chunk performed nothing in all 30 draws. Held-noise reading 300 of 300. Frozen-field recognition 269 of 300.
+- Verified. The cue plateau of the revised design (calibration on seeds 11 to 18, `sweep3/sweep.out`): a cue input from 1e-5 to 100, held 2 to 40 units, replays all 80 lists; 1e-9 replays none. KG14's chunk cell is bistable, so a cued cell goes to .958 and holds; f1 of eq 4 is half at 1e-6, a step for any c the field produces. b = .2 replays 44 of 80.
 
 ### Critical Assumptions
 
@@ -88,8 +90,8 @@ Code: `ListStore` and `ListRecall` (`cortical.listparse`), `ListRecallStudy` (kg
 Three parts, each a class or an existing circuit.
 
 1. Chunking. KG14's field over every ordered list of 1 to 5 of n items with RDR-099's learner. A chunk that carries a list's committed identity is that list's chunk.
-2. Read-back. `ListStore`: one LIST PARSE eq 5 cell per committed chunk, over the chunk's item set, and an outstar row M for it. The row is learned by eq 9 with the gate equal to the chunk's commitment to the presented list, set to eq 9's fixed point over a presentation of the list (eqs 2 and 3, the top-down term omitted as in G08's novel-sequence simulations). A chunk that does not carry the presented identity is not touched.
-3. Replay. `ListRecall` cues a cell with an external input of twice its 2 m_J, held 15 units, with the item input zero; V_m rises at 10 and is held; the performance circuit's motor side performs what layer 6 holds.
+2. Read-back. `ListStore`: an outstar row M per committed KG14 chunk, indexed by the chunk's id. The row is learned by eq 9 with the gate equal to the chunk's commitment to the presented list, set to eq 9's fixed point over a presentation of the list (eqs 2 and 3, the top-down term omitted as in G08's novel-sequence simulations). A chunk that does not carry the presented identity is not touched.
+3. Recall. `ListRecall` runs KG14's field with no item input and cues one chunk cell with an external input I = 1 to its eq 6, held 15 units. The cell's own activity c_j, through f1 (eq 4), drives eq 3's term `Σ_j f1(c_j) M_ji` into layer 6 with the rows of `ListStore`, indexed by KG14 chunk id; no item set is mapped to a cell. V_m rises at 10 and is held; the performance circuit's motor side, unchanged, performs what layer 6 holds.
 
 ### Existing Infrastructure Audit
 
@@ -98,7 +100,8 @@ Three parts, each a class or an existing circuit.
 | Chunk and commitment | `SearchLearner`, `IdentityTags` | Reuse. |
 | Field of lists of 5 | `Kg14Description` | Extend: validation limit `Kg14Params.LIST_CAP` and `of`/`seeded` overloads; the default field is bit for bit unchanged. |
 | Outstar row | `OutstarLaw` | Not used: its gate is `f2` of the cell's own C, and a2 is unprinted. `ListStore` computes the law's fixed point. |
-| Read-back and replay | `ListParseKitCircuit` with top-down on, `ListParsePerformanceCircuit` | Reuse, no kit change. |
+| Recall field | `Kg14Circuit` (frozen) | Reuse, no kit change. |
+| Replay | `ListParsePerformanceCircuit` | Reuse, motor side unchanged; eq 3's term added by splitting. |
 
 No kit change, so no K-record and no step-cost measurement: nothing in a pathway, layer or term changed, and `Kg14Description`'s change is outside the integration loop.
 
@@ -108,7 +111,7 @@ No kit change, so no K-record and no step-cost measurement: nothing in a pathway
 2. M is the fixed point of eq 9 from one presentation. The fixed point is the gate-weighted time average of Y; it does not depend on a2.
 3. The learning presentation omits the top-down term, so earlier rows do not enter a later list's Y. Every presentation starts from rest.
 4. The cue is an external input applied by splitting; eq 5 has no input slot.
-5. In recall the chunk cell is LIST PARSE's cell over the committed chunk's item set; KG14's field is not run (the working memory is empty and nothing is selected).
+5. Eq 3's term is added to layer 6 by operator splitting, with the KG14 chunk cell's activity as the argument of f1; LIST PARSE's own chunk layer is not used in recall (the performance circuit's storage side is built over one inert cell and no top-down term). The cell that learned a row is the cell that reads it. Layer 6 does not feed KG14's field back here, so one run of the field serves every readout.
 6. KG14's field is extended to lists of 5. The print has none; the chosen gains were calibrated on lists of up to 4.
 
 ## Alternatives Considered
