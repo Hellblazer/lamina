@@ -818,14 +818,15 @@ runs need. Nothing is measured yet, so the findings are short.
 Each is a choice that the sources do not settle. The recommendation is the design above.
 
 1. Where the per-chunk gate goes. (A) Top-down output and self-excitation, with the bottom-up path gated per item, as printed. (B) The roadmap's form,
-   also gating the bottom-up path per chunk. Recommended: A, and amend roadmap item 3's wording.
+   also gating the bottom-up path per chunk. Recommended: A, and amend roadmap item 3's wording. Open: spike A (docs/list-resonance/spikes/a-gate-readback) gives 0 of 80 with the
+   read-back gated during the recall cue; spike A2 decides whether the gradient fails to load or working memory fails to hold it, before this is decided.
 2. The level of the transfer bar. (A) Wilson lower bound at least .90. (B) .95, as RDR-102's bar. (C) Existence only: one transfer with every absent count
-   zero. Recommended: A. Transfer is a mechanism claim on varied pairs, and .95 asks for more pairs than the effect needs to be shown.
+   zero. Recommended: A. Transfer is a mechanism claim on varied pairs, and .95 asks for more pairs than the effect needs to be shown. Decided 2026-12-12: A.
 3. The read-back signal. (A) G08's f1, so recall stays comparable with run 3. (B) GK11's thresholded `f2([c − γ]⁺)`. Recommended: A, with B as the
-   first lever if (c) is T3.
+   first lever if (c) is T3. Decided 2026-12-12: A.
 4. The read-back in recall. (A) The drive form during the cue, as the matching rule's volitional exception. (B) The H form throughout, with a separate
    volitional gain. Recommended: A.
-5. cARTWORD. (A) Out of scope; a follow-on bead tests Key Discovery 8 on cARTWORD's port. (B) In scope, as a fourth criterion. Recommended: A.
+5. cARTWORD. (A) Out of scope; a follow-on bead tests Key Discovery 8 on cARTWORD's port. (B) In scope, as a fourth criterion. Recommended: A. Decided 2026-12-12: A.
 
 ## References
 
