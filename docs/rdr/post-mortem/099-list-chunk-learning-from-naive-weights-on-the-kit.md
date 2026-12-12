@@ -10,6 +10,8 @@ Implemented, supervised, with engineered departures. The record is the section "
 
 Learning meets the bar on seeds 5, 6 and 7 (205 of 205, order 1.000, noise level with the structured field) from KG14's printed calibrated start (eq 8), with the printed identity reset driven by a teacher, fast commit, and an item-set eligibility rule read from working memory (f141f78). From the uniform random start the RDR first used, nothing met the bar: best 80 of 205. Without the eligibility rule, nothing met it from the calibrated start either: best 120 of 205. The later ablation (e7a2b8b) showed the start does not matter once the rule is in: the random start with the rule passes on all three seeds. It also reported that alpha 1.0 and fast commit are needed; the alpha half of that was a confound and is withdrawn (lamina-j3c): the printed-alpha arms held A = 1000, so fast commit's rate alpha A fell from 1000 to 1 along with alpha. With alpha A held at 1000 the printed alpha, .001, meets the bar on seeds 5, 6 and 7 in 4 passes. Fast commit is still needed for the bar and for speed (A = 0 learns 201 of 205 in 38 passes at alpha 1.0).
 
+Correction (2026-12-12): the alpha claim in this paragraph ("alpha 1.0 and fast commit are needed") is withdrawn. The printed alpha with fast commit's rate held at A = 1000 meets the bar on seeds 5, 6 and 7 in 4 passes. Sources: `docs/masking-field/rdr-099/capability/calibrated-start/printed-rate/README.md` (commit d87068f) and the correction at the top of `docs/masking-field/rdr-099/capability/calibrated-start/ablation/README.md` (commit 4c217b9).
+
 U0-U4 and GL0-GL3 were not scored; fs7.12 to fs7.18 close unrun.
 
 ## What Diverged from the Plan
