@@ -640,8 +640,8 @@ final class Rdr096Step0Scorer {
             out.append('\n');
         }
 
-        // ---- the ledger's to-do list
-        out.append("## TODO: what the ledger gets (ledger.md, \"Tries\" and a Step 0 results section; not written by this scorer)\n");
+        // ---- what the ledger takes from this report
+        out.append("## What the ledger gets from this report (ledger.md, \"Tries\" and a Step 0 results section; not written by this scorer)\n");
         out.append("- Tries rows: step0/printed 44 runs, step0/printed-pad8 16 runs, step0/positive-tplus-1.0 88 runs, step0/draw-1 to draw-8 88 runs; for each, the outcome counts above and the reruns past t 10000.\n");
         out.append("- Null control: each figure's printed pass fraction (both columns) and whether it holds (all below 80%).\n");
         out.append("- Positive control: variant against itself, printed against variant, the amount shift, converged and bistable counts.\n");

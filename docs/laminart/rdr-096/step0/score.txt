@@ -141,7 +141,7 @@ Readout difference above 1e-6 is marked DIFFERS; platform rounding between hosts
   ZERO_AT_HALF FIG4                 max readout difference 0.00e+00, t 5356.6 (RDR-095 5356.6)
   ZERO_AT_HALF FIG5                 max readout difference 0.00e+00, t 2984.0 (RDR-095 2984.0)
 
-## TODO: what the ledger gets (ledger.md, "Tries" and a Step 0 results section; not written by this scorer)
+## What the ledger gets from this report (ledger.md, "Tries" and a Step 0 results section; not written by this scorer)
 - Tries rows: step0/printed 44 runs, step0/printed-pad8 16 runs, step0/positive-tplus-1.0 88 runs, step0/draw-1 to draw-8 88 runs; for each, the outcome counts above and the reruns past t 10000.
 - Null control: each figure's printed pass fraction (both columns) and whether it holds (all below 80%).
 - Positive control: variant against itself, printed against variant, the amount shift, converged and bistable counts.
