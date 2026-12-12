@@ -4,6 +4,7 @@ on:
   push:
     branches: [develop]
     paths:
+      - 'README.md'
       - 'docs/**'
       - 'mkdocs.yml'
       - 'docs-site/**'

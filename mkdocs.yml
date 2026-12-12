@@ -67,7 +67,8 @@ validation:
     unrecognized_links: ignore
 
 nav:
-  - Home: README.md
+  - Home: index.md
+  - Scoreboard: README.md
   - Circuits:
       - LAMINART: laminart/README.md
       - Filling-in: fillingin/README.md
