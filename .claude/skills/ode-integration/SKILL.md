@@ -66,13 +66,64 @@ its drive, kit record K51). It is a multiplier, never a branch. The rate itself 
   time lies in its half-open interval.
 - `RateCheck` (on in tests through `-Dlamina.cortical.rateCheck=true`, bound 1.5) bounds how far one step
   moves an activity. It is not a stability bound; check the self-derivative times dt separately.
+- The self-derivative bound, as a number. With its inputs held over a step the shunting form is linear in x:
+  dx/dt = -k x + c with k = (decay + e P + Q) / timeScale. The Euler step is then a convex combination of the
+  old state and the equilibrium c / k when dt k <= 1, so the activity stays inside [-floor, ceiling]
+  exactly; it oscillates for 1 < dt k < 2 and diverges above 2. Check dt k against these, per population,
+  at the largest drive a run reaches.
 
 ## Integration order
 
 The kit integrates by simultaneous explicit Euler (RDR-093 OR-4), and the fidelity checks treat a step as
 first order. When Euler error matters, halve dt by the rule above. A higher-order method (RK4 with
-pre-allocated stage slabs) or a convergence test would be a kit change with its own K record; neither
-exists.
+pre-allocated stage slabs) would be a kit change with its own K record.
+
+- Observed order, test side. dt against dt/2 shows a readout is stable, not that the method is first order.
+  Run the production step at dt, dt/2, dt/4 and dt/8 on a smooth problem, take the error against an FP64
+  run at a much finer step, and fit the slope of log error on log dt: about 1 for Euler. Use two problems
+  with different time scales (one can hide an error by cancellation), and assert the FP32 round-off floor
+  exists so a plateau is not read as a failure. No such test exists yet.
+- Manufactured solution. Pick a smooth x(t) inside the bounds, solve the shunting form for the drive P(t)
+  that produces it, feed that drive through a production layer, and compare. It tests `Kernels.shuntRate`
+  and the step together against an exact answer.
+- Exponential step. The same linearity gives x_next = c/k + (x - c/k) exp(-k dt): exact for inputs held
+  over the step and inside the bounds at any dt. It is the candidate for stiff layers, as an option with
+  its own K record (existing circuits stay bit-identical), its own order test, and a test that it agrees
+  with Euler to first order.
+- Events. Event times are scored within one step. Linear interpolation of a crossing between the two
+  samples that bracket it moves the error from order dt to order dt squared at no simulation cost (a
+  recorder change). Near-step signal functions (high Hill exponents, Heaviside gates) lower the observed
+  order near the switch: measure it, record the drop.
+
+## Noise
+
+- The cARTWORD harness holds each random draw for a fixed model time (OR-19), so the integrated noise does
+  not depend on dt while the hold is longer than the step.
+- Noise added as a Wiener increment scales as sigma times sqrt(dt) per step (Euler-Maruyama: strong order
+  1/2, weak order 1; Higham 2001). A dt-halving test with such noise must share the path: draw the finest
+  increments once and sum pairs for the coarser run. Weak-error claims need many seeds and an interval.
+
+## Experiments
+
+Stochastic gates are statistics; the helpers are in `com.hellblazer.lamina.stats` (test tree).
+
+- Write the gate before the run, and choose the run count by power: the target rate, the rate it must be
+  told from, alpha and power (`TestStats.requiredRuns`). A fixed count such as 18 of 20 passes a true rate
+  of 0.90 only 68% of the time; telling 0.9 from 0.7 at two-sided .05 and power .8 takes 31 runs.
+- Gate a rate on the one-sided Wilson lower bound (`TestStats.wilsonLower95`), not a raw count.
+- Derive every trial seed from names (`SeedStreams.seed`), in a calibration, test or held-out stream.
+  Calibrate on one stream, score on another, and report both. Never build seeds by arithmetic on another
+  seed; adding a condition must not move any other condition's numbers.
+- Compare variants on the same seeds and score per-seed differences (`TestStats.pairedDifference`).
+  Resample seeds, never trials within a seed; percentile intervals need about ten seeds or more.
+- When one harness scores many configs, control the family: Holm for gates that must all hold,
+  Benjamini-Hochberg for exploratory sweeps. Record the number of comparisons with the result.
+- A "no difference" claim needs a margin fixed in advance; `TestStats.equivalent` checks that the 90%
+  interval of the paired difference lies inside it.
+- For calibration over several constants, a Latin hypercube or Sobol design covers the space better than a
+  grid at the same budget.
+- Existing harnesses keep their own Wilson code and seeds until their owners move them: changing a z value
+  or a seed can flip a recorded verdict, so a move re-runs the gate and records the result.
 
 ## Tests
 

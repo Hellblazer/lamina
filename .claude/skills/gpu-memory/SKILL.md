@@ -22,8 +22,18 @@ lamina has no GPU code yet.
   reads back only results (event times, peaks, recorder samples a test asks for).
 - First kernel: the fused batch cell pass for the chunk layer with the factored masking sum.
 - Equivalence as for SIMD, per lane, plus the never-driven invariant on every lane. Fast-math stays off
-  (Metal `fastMathEnabled` false, no `-cl-fast-relaxed-math`): it changes rounding and can create or erase
-  a zero.
+  (no `-cl-fast-relaxed-math`): it changes rounding and can create or erase a zero.
+- Turning fast-math off is not enough for bit equivalence on Metal. `mathMode` supersedes
+  `fastMathEnabled`; set `mathMode` to safe and `mathFloatingPointFunctions` to precise explicitly. Safe
+  still allows contraction (a multiply and an add may fuse) and lets FP32 flush denormals (Metal Shading
+  Language sections 8.1 and 8.2, as quoted on Apple's developer forum, thread 844598). Build the
+  equivalence variant with contraction off (`#pragma METAL fp contract(off)` or `-ffp-contract=off`) and
+  test denormal inputs against a stated expectation.
+- OpenCL builtins have ULP bounds, not exact results (single-precision exp is 3 ULP by Intel's comparison
+  table; take each bound from the spec). A kernel that calls exp, divide or pow is held to that bound, not
+  to bit identity, and the bound is written in the test.
+- Cross-precision and GPU comparisons use one shared helper: an absolute tolerance first, then a ULP bound
+  (ULP alone fails near zero, infinity and subnormals).
 - The pom gains the gpu-support dependency and `--enable-native-access=ALL-UNNAMED`.
 
 ## Panama FFM habits
@@ -39,3 +49,5 @@ lamina has no GPU code yet.
 - Never hand a heap `MemorySegment.ofArray` to a device: the GC moves heap memory.
 - Create downcall `MethodHandle`s once at init and reuse them.
 - OpenCL zero-copy over an existing aligned allocation: `CL_MEM_USE_HOST_PTR`.
+- After an `Arena` closes, access to its segments throws `IllegalStateException`; test that use after close
+  fails. Wrap native allocations in a counting registry in tests and assert it is zero after each test.

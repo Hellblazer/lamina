@@ -38,9 +38,27 @@ that section before starting; this skill is a checklist over it.
 
 - `FloatVector.SPECIES_PREFERRED` in a `static final` field only.
 - `SPECIES.loopBound(n)` plus a scalar tail, or pad so there is none; the size list above covers tails.
+  Measure masked tails against scalar tails before choosing: a hotspot-dev fix (January 2026) replaced
+  masked stores with scalar tails after they stalled.
 - Broadcast constants once, outside the loop; keep values in registers across all terms of the rate.
 - Crossover figures (scalar below about 64 elements, SIMD to about 65,000) are ART measurements;
   re-measure with JMH.
+- The API is still incubating: JEP 508 is its tenth incubator in JDK 25, and JEP 529 re-incubates it for
+  JDK 26. Expect it to move.
+- Speed is all or nothing. Intrinsified code is fast; a shape the JIT does not intrinsify runs as ordinary
+  Java, slower than scalar. Every vectorized kernel therefore gets a JMH number against the scalar step on
+  the target machine and a `-prof gc` run (a vector that escapes is boxed and allocates).
+- JMH hygiene: return the result or consume it in a `Blackhole`, read inputs from `@State` fields rather
+  than literals, use five or more warmup iterations and several forks, and confirm a surprising number with
+  `-prof perfasm`.
+
+## Property tests
+
+Equivalence is checked on generated inputs as well as on the fixed size list. A jqwik suite (not yet a
+dependency) generates sizes 0 to 2 times lanes, zero and extreme drives and never-driven lanes, and asserts
+bit identity with the scalar oracle for each. jqwik leaves NaN, infinity and subnormals out of float
+generators unless they are added (`withStandardSpecialValues`), and its fixed-seed setting should fail the
+build (`whenFixedSeed = FAIL`) so no seed is committed by accident.
 
 ## Build
 
