@@ -576,3 +576,15 @@ P with the milder signal and fails with the sharper one, a trade this record doe
 
 D3 now has one form per reading: A, `thresholdedItems(0.03f)`; P, `thresholdedItems(0.04f, 0.005f)`. Both are options; print is the default. The theta and half-saturation at P were chosen on the
 calibration stream and the signal's shape is the change the diagnosis pointed to; neither is claimed to be the paper's.
+
+## Transfer probe: no resonant transfer in 36 conditions
+
+Question: can the word chunk overtake a rival that leads at the final onset, by habituation in the chunk's own pathways? The published ARTWORD transfer (GM00 Fig 12) is the reference. The probe is in the cARTWORD scratch area of 2026-12-12 and its measurements are as recorded there (measured, not re-run for this page).
+
+Protocol: item 1 at 0 to 50 ms, random noise from 50 to 100 ms, silence, then the final item at onset for 50 ms. 100 trials per condition, words alternating, horizon 600 ms. Conditions are three readings (D, A, P), four scalings of the Z^L constants (eps, lambda, mu at 0.5, 1, 2, 4), and three final-item onsets (100, 130, 160 ms): 36 in all.
+
+Result: in all 36 the word chunk never overtakes a rival that leads at the final onset, and never becomes largest. The restored count is exactly 100 minus the rival-lead count (D 55, A 54, P 55 to 56). The closest word-minus-rival margin after onset is -0.010 to -0.048 at onset 100 and -0.43 to -0.65 at 130 and 160 ms.
+
+What holds the rival: its self term runs down on schedule (D median 0.86 at 90 ms, 0.57 at 100, 0.07 at 120, 0.012 at 150), yet its chunk value stays near 0.52 to 0.59 to 400 ms. Its bottom-up support comes from items it restored itself by top-down (its middle and final items at 0.12 to 0.13, against 0.06 to 0.07 for the presented final item). The word chunk is negative, so it masks nothing, while the rival masks the word chunk. By 400 ms the word chunk's bottom-up value exceeds the rival's, but the negative word chunk still cannot climb.
+
+Reading: the print has no route for transfer. cARTWORD's only chunk-specific habituation is the self term Z^L (eq 19). The item gate Z^XL (eq 18) is shared by every chunk that reads the same item, and no top-down path from a chunk is gated per chunk. Running Z^L down removes the self term only. This is a property of the print, not of lamina's port. The design that would add the route is laminar resonance in lamina-uii (see [laminar resonance](../../research/laminar/resonance.md#what-holds-list-chunk-competition-open)).
