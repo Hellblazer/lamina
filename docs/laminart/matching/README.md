@@ -55,15 +55,15 @@ Single bar, prime on the bar against bottom-up only (means over 12 seeds): y 0.4
 
 Prime alone, on a blank scene: y 0.027429, z 0.042743, x1 0.013760, x2 0.007015, and the largest off-bar z 0.070088. C3's subthreshold line is z = 0.2 (`LaminartCapability.THRESH`).
 
-The z gain of +0.3% matches the 0.2% in V1 that the capability record reports for C3. The V2 gain here is +3.7% on the bar mean, against the 1.8% in the record; the record's figure is a different ratio, so the two are not compared directly.
+The capability record gives two attention gains for `core5-cg4` that disagree. Its C3 section gives 1.3% (V1) and 2.1% (V2) as an attended-to-unattended ratio (`docs/laminart/capability/README.md:107`). Lines 199 and 579 give 0.2% (V1) and 1.8% (V2). The record does not reconcile them. This note's V1 layer 6 gain, +1.2%, is near the first pair; its V2 layer 6 gain, +3.7%, is above both. The measures differ: this note uses the bar-pixel mean, and the record uses the ratio. The record does not say which layer its V1 figure is taken from, so the +0.3% in layer 2/3 is not compared with it.
 
 ## Verdicts
 
 Property 1, top-down alone is only modulatory: holds in z and is incomplete in y. The prime alone gives z well under the threshold of 0.2 and layer 4 y of 0.027, about 6% of the bottom-up y. Layer 4 is not silent under the prime, but it does not fire the output stage above threshold.
 
-Property 2, matched bottom-up is enhanced: partly holds. Layer 6 is enhanced (+1.2% in V1, +3.7% in V2) and layer 2/3 z rises by 0.3%. Layer 4 y falls by 3.4%. The enhancement reaches the output only weakly, and the layer 4 response that the rule names as enhanced is lowered. Under eq 18 the prime raises Q (the inhibition through m and W+) more than it raises P (the excitation eta+ x), so the net effect on y is negative.
+Property 2, matched bottom-up is enhanced: partly holds. Layer 6 is enhanced (+1.2% in V1, +3.7% in V2) and layer 2/3 z rises by 0.3%. Layer 4 y falls by 3.4%. The enhancement reaches the output only weakly. The sources read do not state that layer 4 must rise on a matched input. The 2021 account makes the on-centre a balance of excitation and inhibition, so the fall in y is a result to explain, not by itself a failure. Under eq 18 the prime raises Q (the inhibition through m and W+) more than it raises P (the excitation eta+ x), so the net effect on y is negative.
 
-Property 3, unmatched bottom-up is suppressed: not tested. Bar B under a prime on bar A is equal to bottom-up alone to the six printed decimals in y, z and x1. That is a null result at a geometry that cannot test suppression. In the seed records the bars sit about 23 columns apart (seed 0: columns 3 and 35). The W kernels are 13 by 13 according to the critique, not confirmed in this note, so they reach about six pixels, and bar B lies outside any local off-surround in every seed. An unchanged B is the expected outcome, so the off-surround is untested at a separation the kernel can reach.
+Property 3, unmatched bottom-up is suppressed: not tested. Bar B under a prime on bar A is equal to bottom-up alone to the six printed decimals in y, z and x1. That is a null result at a geometry that cannot test suppression. In the seed records the bars sit about 23 columns apart (seed 0: columns 3 and 35). The W+ kernel for r = 1 to k = 1 is 13 by 13 (its header in `src/main/resources/com/hellblazer/lamina/cortical/laminart/kernels/w-plus-r1-k1.txt`), with nonzero entries out to six pixels from the centre. Bar B lies outside that reach in every seed. An unchanged B is the expected outcome, so the off-surround is untested at a separation the kernel can reach.
 
 ## What it would take
 
@@ -71,6 +71,12 @@ The rule has the right ingredients on paper: the top-down term enters layer 6 (e
 
 A capability bar for the matching rule would need, on one setting: Property 1 with layer 4 below a stated threshold under the prime alone; Property 2 with layer 4 y higher on the matched bar than on bottom-up alone, at a stated significance; Property 3 with a measured reduction of an unmatched input placed a few pixels from the primed centre, inside the reach of the off-surround kernel, with the geometry stated per seed. The circuit change, if the checks support one, belongs in a draft RDR. None is drafted in this note.
 
+## Relation to RDR-101
+
+The probes run on `core5-cg4` at K = 2 only. RDR-101 (bead lamina-82r, an open P1 epic) changes the same circuit to K = 12 with cross-orientation controls. A matching-rule verdict here does not carry to K = 12; the RDR-101 runs would have to repeat the probes.
+
 ## Not done
 
-No RDR drafted. The kernel-reach check and the multiplicative-gating check are not run. No test asserts these results; the probes write files and make no comparison with a threshold.
+No RDR drafted. The multiplicative-gating check is not run. The kernel-reach check covers the W+ kernel for r = 1 to k = 1 only; the W- and r = 2 kernels are not read. No test asserts these results; the probes write files and make no comparison with a threshold.
+
+Open follow-ups: lamina-0v8 (nearer nonmatch, V21 = 0 and direct-attention controls, per-pixel profile), lamina-xf8 (print setting and engineered levers), lamina-1qb (unused leads from the full-read ledger).
