@@ -833,6 +833,15 @@ Right-sized for two circuit ports and a measurement; the equation tables carry t
 - Source reviewed: `src/main/java/com/hellblazer/lamina/cortical/**`, `src/main/java/com/hellblazer/lamina/dynamics/**`.
 - Beads: ART-q1c2, ART-q1c2.1, ART-q1c2.6, ART-tvzs.15, `lamina-8jf`.
 
+## Amendment 2026-12-12 (lamina-778): serial recall under the printed noise
+
+The LIST PARSE performance study (docs/list-parse/performance/README.md) scores the circuit's serial recall against the paper's Figure 15 study. Its interface noise was, until
+this amendment, one draw per item held as an offset on the working memory from t = 0, the harness's own choice; the print applies SD .015 once, five time units after the recall cue.
+The harness default is now the print's timing, and the held reading stays as a named option for error studies. Under the print's timing the printed model recalls every list of 2 to 7 items
+in exact order (2000 lists per length, with and without noise .015: 1.000 [.998, 1.000], no perseveration, intrusion or over-length), and so it does not reproduce the serial-recall errors of Figure 15's study. The
+P2 error profile is empty under the default; that is a finding about the model and not a failed test. The study's tables that show errors at L = 5 to 7 (exact order .896, .711, .403 at L = 5, 6, 7) were made under the held reading and stay
+labelled as held. Nothing above in this RDR changes: its gates concern the kit port and the selectivity probes, not this study.
+
 ## Revision History
 
 [One dated line per gate round, as the gate prints it. The findings themselves are
@@ -849,3 +858,4 @@ not copied here: they live in the T2 gate records, which keeps the design sectio
 - 2026-12-06: Close critique round 2 findings fixed in the text (`dyad_rdr/094-close-critique-2026-12-06-r2`): Gap 1 no longer says deletion of the legacy classes stops waiting on the learning RDR; the RDR-031 row states the figure clause is not met; discovery 17 records the Fig 13 gaps; Failure Modes states the slow gates are outside CI and names ART-q1c2.2.13 for the run; the by-reason counts give their order.
 - 2026-12-06: Fix-check residuals corrected: 24 weight-free legacy-only tests, not 26 (two integrate learning-on state); the RDR-031 figure clause is met in part; discovery 17 names shape, sign and chunk 5; Failure Modes names which oracle comparisons are slow; rule order matches the split test.
 - 2026-12-09: Step 2 table and rule amended to the moved tests (lamina-s3h, ART-q1c2.7): 19 of the 24 weight-free legacy-only tests moved, 3 are legacy-free and 2 stay (their reasons in Step 2), and `feedbackOption`'s size-mismatch assertion is the new kept test `circuitRefusesMismatchedCapacity`; the probe asserts trajectory agreement and stays slow-tagged; `frozen` has an allowlist of three tests and the working-memory chunk is checked at 0 on both circuits; the recall and motor-memory classes are not a rule since `ListParseSerialRecall` takes a `Memory`; the subject gains `load`, `workingMemory` and `frozen`; 40 moved, 30 run on both, 10 disabled on both; 41 legacy-only.
+- 2026-12-12: amendment (lamina-778): the LIST PARSE performance study's default interface noise is the print's timing (SD .015, once, five units after the cue); under it the printed model recalls every list of 2 to 7 items perfectly and does not reproduce Figure 15's serial-recall errors; held noise stays a named option and the held tables stay labelled. Earlier text is not rewritten.

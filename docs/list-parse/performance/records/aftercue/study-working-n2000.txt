@@ -1,0 +1,22 @@
+# lamina-eka study working seed 20261212 lists/cell 2000 dt 1/500 rev c3134cc (base; working tree as copied by lab-remote) motor MotorParams[rateDecay=1.0, gateExponent=8, iorGain=100.0, iorTraceGain=20.0, competitionFloor=0.4]
+working-L2-n0                  L=2 noise=0.0000 lists=2000 | exact 1.000 [0.998, 1.000] | first pass in order 1.000 [0.998, 1.000] | perseverated 0 (95% upper bound 0.0015) | did-not-stop 0 | intrusions 0 | over-length 0
+working-L3-n0                  L=3 noise=0.0000 lists=2000 | exact 1.000 [0.998, 1.000] | first pass in order 1.000 [0.998, 1.000] | perseverated 0 (95% upper bound 0.0015) | did-not-stop 0 | intrusions 0 | over-length 0
+working-L4-n0                  L=4 noise=0.0000 lists=2000 | exact 1.000 [0.998, 1.000] | first pass in order 1.000 [0.998, 1.000] | perseverated 0 (95% upper bound 0.0015) | did-not-stop 0 | intrusions 0 | over-length 0
+working-L5-n0                  L=5 noise=0.0000 lists=2000 | exact 1.000 [0.998, 1.000] | first pass in order 1.000 [0.998, 1.000] | perseverated 0 (95% upper bound 0.0015) | did-not-stop 0 | intrusions 0 | over-length 0
+working-L6-n0                  L=6 noise=0.0000 lists=2000 | exact 1.000 [0.998, 1.000] | first pass in order 1.000 [0.998, 1.000] | perseverated 0 (95% upper bound 0.0015) | did-not-stop 0 | intrusions 0 | over-length 0
+working-L7-n0                  L=7 noise=0.0000 lists=2000 | exact 1.000 [0.998, 1.000] | first pass in order 1.000 [0.998, 1.000] | perseverated 0 (95% upper bound 0.0015) | did-not-stop 0 | intrusions 0 | over-length 0
+working-L2-n0.0150             L=2 noise=0.0150 lists=2000 | exact 1.000 [0.998, 1.000] | first pass in order 1.000 [0.998, 1.000] | perseverated 0 (95% upper bound 0.0015) | did-not-stop 0 | intrusions 0 | over-length 0
+working-L3-n0.0150             L=3 noise=0.0150 lists=2000 | exact 1.000 [0.998, 1.000] | first pass in order 1.000 [0.998, 1.000] | perseverated 0 (95% upper bound 0.0015) | did-not-stop 0 | intrusions 0 | over-length 0
+working-L4-n0.0150             L=4 noise=0.0150 lists=2000 | exact 1.000 [0.998, 1.000] | first pass in order 1.000 [0.998, 1.000] | perseverated 0 (95% upper bound 0.0015) | did-not-stop 0 | intrusions 0 | over-length 0
+working-L5-n0.0150             L=5 noise=0.0150 lists=2000 | exact 1.000 [0.998, 1.000] | first pass in order 1.000 [0.998, 1.000] | perseverated 0 (95% upper bound 0.0015) | did-not-stop 0 | intrusions 0 | over-length 0
+  position accuracy: 1.000 [0.998, 1.000] 1.000 [0.998, 1.000] 1.000 [0.998, 1.000] 1.000 [0.998, 1.000] 1.000 [0.998, 1.000]  bowed=false
+  displaced share of item errors NaN [NaN, NaN] ; share of displacements within one place NaN [NaN, NaN], within two NaN [NaN, NaN] (random-permutation null for two: 0.701)
+  item errors: omitted 0, displaced 0, repeated 0
+working-L6-n0.0150             L=6 noise=0.0150 lists=2000 | exact 1.000 [0.998, 1.000] | first pass in order 1.000 [0.998, 1.000] | perseverated 0 (95% upper bound 0.0015) | did-not-stop 0 | intrusions 0 | over-length 0
+  position accuracy: 1.000 [0.998, 1.000] 1.000 [0.998, 1.000] 1.000 [0.998, 1.000] 1.000 [0.998, 1.000] 1.000 [0.998, 1.000] 1.000 [0.998, 1.000]  bowed=false
+  displaced share of item errors NaN [NaN, NaN] ; share of displacements within one place NaN [NaN, NaN], within two NaN [NaN, NaN] (random-permutation null for two: 0.600)
+  item errors: omitted 0, displaced 0, repeated 0
+working-L7-n0.0150             L=7 noise=0.0150 lists=2000 | exact 1.000 [0.998, 1.000] | first pass in order 1.000 [0.998, 1.000] | perseverated 0 (95% upper bound 0.0015) | did-not-stop 0 | intrusions 0 | over-length 0
+  position accuracy: 1.000 [0.998, 1.000] 1.000 [0.998, 1.000] 1.000 [0.998, 1.000] 1.000 [0.998, 1.000] 1.000 [0.998, 1.000] 1.000 [0.998, 1.000] 1.000 [0.998, 1.000]  bowed=false
+  displaced share of item errors NaN [NaN, NaN] ; share of displacements within one place NaN [NaN, NaN], within two NaN [NaN, NaN] (random-permutation null for two: 0.523)
+  item errors: omitted 0, displaced 0, repeated 0

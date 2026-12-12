@@ -223,8 +223,24 @@ class ListParsePerformanceHarnessTest {
     @Test
     void controlHugeNoiseFailsP1() {
         var c = new Condition("ctl-noise", MotorParams.engineered(), 4, 0.25f, 16);
+        long exact = Arrays.stream(ListParsePerformanceHarness.runBatch(c, 16, 2L, "held")).filter(ListParsePerformanceHarness::exact).count();
+        assertTrue(exact <= 4, "with held noise 17 times the interface noise, recall in exact order is rare: " + exact + "/16");
+    }
+
+    @Test
+    void theDefaultNoiseIsThePrintsTimingAndItLeavesNoErrorsAtSevenItems() {
+        assertEquals("aftercue", ListParsePerformanceHarness.NOISE_READING, "the default reading (lamina-778)");
+        var c = new Condition("print-noise", MotorParams.working(), 7, 0.015f, 16);
         long exact = Arrays.stream(ListParsePerformanceHarness.runBatch(c, 16, 2L)).filter(ListParsePerformanceHarness::exact).count();
-        assertTrue(exact <= 4, "with noise 17 times the interface noise, recall in exact order is rare: " + exact + "/16");
+        assertEquals(16, exact, "noise applied five units after the cue reaches nothing the performance reads: 16 of 16 lists of seven in order");
+    }
+
+    @Test
+    void heldNoiseGivesErrorsAtSevenItemsWhereTheDefaultGivesNone() {
+        // non-vacuity of the test above, and the reason held stays a named option: the same lists and draws, noise held from t = 0
+        var c = new Condition("held-noise", MotorParams.working(), 7, 0.015f, 16);
+        long exact = Arrays.stream(ListParsePerformanceHarness.runBatch(c, 16, 2L, "held")).filter(ListParsePerformanceHarness::exact).count();
+        assertTrue(exact < 16, "held noise makes errors at L = 7: " + exact + "/16 in order");
     }
 
     @Test

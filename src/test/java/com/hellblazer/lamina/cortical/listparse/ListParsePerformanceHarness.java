@@ -27,12 +27,15 @@ import java.util.concurrent.Future;
  * during which perseveration would show. Interface noise: zero-mean Gaussian, standard deviation .015 (A.2), drawn once
  * per trial and item. Euler, 500 steps per unit, seeded.
  *
- * <p>Four readings of when the noise acts, selected by the system property {@code eka.noiseReading} (lamina-a5r; the
- * record is docs/list-parse/performance/README.md, "Interface noise: the readings"). {@code held}, the reading of every
- * record before lamina-a5r: the draw is a fixed offset on each Y_i from t = 0. {@code aftercue}: the print's own timing,
- * the same draw as an offset from five time units after the recall cue ("at five simulation time units after the time of
- * the recall cue", A.2). {@code continuous}: the print's alternative ("similar results would be expected if the noise
- * were applied continuously during pattern storage"), read as the offset of A.2 drawn afresh every {@code eka.noiseKickUnits}
+ * <p>Four readings of when the noise acts, selected by the system property {@code eka.noiseReading} (lamina-a5r, lamina-778; the
+ * record is docs/list-parse/performance/README.md, "Interface noise: the readings"). The default is {@code aftercue}, the print's own
+ * timing: the draw is an offset on each Y_i from five time units after the recall cue ("at five simulation time units after the time of
+ * the recall cue", A.2). Under it the printed model recalls every list of 3 to 7 items in exact order (2000 lists per length, noise .015,
+ * zero errors), so it does not reproduce the serial-recall errors of Figure 15's study: the P2 error profile is empty, and that is a
+ * finding about the model and not a fault of the harness. {@code held}, the reading of every record made before lamina-778 (and kept as the
+ * option for error studies): the draw is a fixed offset on each Y_i from t = 0 for the whole run, which is harsher than the print and the
+ * only reading that gives errors at L = 5 to 7. {@code continuous}: the print's alternative ("similar results would be expected if the
+ * noise were applied continuously during pattern storage"), read as the offset of A.2 drawn afresh every {@code eka.noiseKickUnits}
  * time units (default 1, the print's own unit) for the whole run, so that at every instant it is zero-mean Gaussian with SD .015.
  * {@code continuous-state}: the same draws added to the stored activity Y_i itself, from t = 1 to the cue, none after it, Y held at or
  * above 0; they accumulate in the store. The print gives the rate of continuous noise nowhere, so the rate is this harness's.
@@ -46,8 +49,8 @@ final class ListParsePerformanceHarness {
     static final int QUIET_UNITS = 40;
     static final float NOISE_SD = 0.015f;
     static final int MAX_SELECTIONS = 40;
-    /** When the interface noise acts: {@code held} (default), {@code aftercue}, {@code continuous} or {@code continuous-state}; see the class comment. */
-    static final String NOISE_READING = System.getProperty("eka.noiseReading", "held");
+    /** When the interface noise acts: {@code aftercue} (default, the print's timing), {@code held}, {@code continuous} or {@code continuous-state}; see the class comment. */
+    static final String NOISE_READING = System.getProperty("eka.noiseReading", "aftercue");
     /** The interval, in time units, between the draws of {@code continuous} noise. */
     static final float NOISE_KICK_UNITS = Float.parseFloat(System.getProperty("eka.noiseKickUnits", "1"));
 
@@ -135,6 +138,11 @@ final class ListParsePerformanceHarness {
 
     /** Run {@code lists} trials of the condition on one thread's circuit, in one batch; deterministic in {@code seed}. */
     static Trial[] runBatch(Condition c, int count, long seed) {
+        return runBatch(c, count, seed, NOISE_READING);
+    }
+
+    /** {@link #runBatch(Condition, int, long)} under the named noise reading ({@code aftercue}, {@code held}, {@code continuous}, {@code continuous-state}). */
+    static Trial[] runBatch(Condition c, int count, long seed, String reading) {
         SplittableRandom rng = new SplittableRandom(seed);
         SplittableRandom noiseRng = new SplittableRandom(seed ^ NOISE_STREAM); // lists and noise draw from separate streams
         int cells = c.cells();
@@ -145,9 +153,9 @@ final class ListParsePerformanceHarness {
         int rows = front == null ? cells : c.pool(); // the item input has one row per cell, or per item with a front end
         int[][] lists = new int[count][];
         ListParseProtocol[] protocols = new ListParseProtocol[count];
-        boolean held = NOISE_READING.equals("held"), afterCue = NOISE_READING.equals("aftercue"),
-                continuous = NOISE_READING.equals("continuous"), inState = NOISE_READING.equals("continuous-state");
-        if (!held && !afterCue && !continuous && !inState) throw new IllegalArgumentException("eka.noiseReading " + NOISE_READING);
+        boolean held = reading.equals("held"), afterCue = reading.equals("aftercue"),
+                continuous = reading.equals("continuous"), inState = reading.equals("continuous-state");
+        if (!held && !afterCue && !continuous && !inState) throw new IllegalArgumentException("eka.noiseReading " + reading);
         float[] drawn = new float[cells * count]; // the {@code held} and {@code aftercue} draws, [cell][member]
         for (int b = 0; b < count; b++) {
             lists[b] = sampleList(rng, c.length(), c.pool(), c.repeats());

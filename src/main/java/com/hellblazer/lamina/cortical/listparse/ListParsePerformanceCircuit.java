@@ -26,9 +26,11 @@ package com.hellblazer.lamina.cortical.listparse;
  * rank) and the front end writes its input each step from the plain item input; the performed item is the selected cell
  * modulo the item count. Without one nothing here changes.
  *
- * <p>The interface noise is the one reading the paper's noise trials leave to this circuit (A.2 adds zero-mean
- * Gaussian noise to Y once, in a surrogate read-out): {@link #setNoise} adds a fixed offset to each Y_i on its way to
- * the motor circuit for the whole run. See the performance README.
+ * <p>The interface noise (A.2 adds zero-mean Gaussian noise to Y once, five time units after the recall cue, in a surrogate
+ * read-out): {@link #setNoise} sets an offset added to each Y_i on its way to the motor circuit, from the step it is set
+ * onward. The harness sets it five units after the cue by default (the print's timing; the printed model then recalls every
+ * list of 2 to 7 items in exact order) or at t = 0 for the whole run ({@code held}, the harsher reading that gives errors at
+ * L = 5 to 7). See the performance README, "Interface noise: the readings".
  */
 public final class ListParsePerformanceCircuit {
 

@@ -1,6 +1,26 @@
 # LIST PARSE performance: rehearsal and ordered recall (lamina-eka)
 
-Status, from the held-out run (seed 20261212, `MotorParams.working()`, 2000 lists per cell): P1 (exact order) and P3 (no perseveration) hold. P2(a), that errors
+Default noise reading (lamina-778, 2026-12-12). The harness's default is now the print's timing: SD .015 Gaussian noise applied once, five time units after the recall cue
+(`aftercue`). Under it the printed model recalls every list of 2 to 7 items in exact order: 2000 lists per length, noise .015, seed 20261212, exact order 1.000 [.998, 1.000]
+at every length, and no perseveration, intrusion, omission or over-length (`records/aftercue/`). It does not reproduce the serial-recall errors of the paper's Figure 15 study. The P2
+error profile (the shape of the errors at L = 5 to 7) is therefore empty under the default: there are no errors to shape, and that is a finding about the model, not a failed test.
+Every table and record below this paragraph was made under the `held` reading (one draw per item held as an offset on Y_i from t = 0, the harness's own choice before lamina-778; it
+errs at L = 5 to 7 and is kept as a named option for error studies, `-Deka.noiseReading=held`) unless it says otherwise; they stay labelled as held and were not rerun.
+Re-scored at the default (`run-performance.sh aftercue`, `records/aftercue/`; seed 20261212, `working()`, 2000 lists per cell, noise 0 and .015; the P4 cells at 500 lists and, for the learned arm, by the sequential rule of the declaration):
+
+| Test | Result under `aftercue` |
+|------|-------------------------|
+| P1 exact order | holds, and at every length: exact order 1.000 [.998, 1.000] at L = 2 to 7, with and without noise (12 cells, 24000 lists, none out of order) |
+| P2(a) error shape, L = 5 to 7 | empty: no errors, so no displaced share and no near-neighbour share to score (the record prints NaN). This is a result about the model, not a failed test |
+| P2(b) bow | empty for the same reason: accuracy 1.000 at every position |
+| P3 no perseveration | holds: 0 perseverated, 0 intrusions, 0 did-not-stop, 0 over-length in all 12 cells; the 5 of 2000 late selections at L = 7 of the held run do not occur |
+| P4 repeated item | not met on plain input by the printed storage (0.000 [0.000, .008] at L = 4 and 5, both noise levels, 500 lists). Met through the front end: the hand-coded rank code and the learned front end are both 1.000 [.992, 1.000] at L = 4 and 5, noise 0 and .015 (500 lists); the sequential run stops at 96 lists per cell (half-width .019) at 1.000 [.962, 1.000] in all four learned cells |
+| P1 to P3 through the learned front end | 1.000 [.998, 1.000] at L = 2 to 7, both noise levels, 0 perseverated, 0 intrusions, 0 over-length |
+| Figure 15 intervals | unchanged: the figure has no noise (all five within .5, below) |
+
+The default makes the printed model recall every list of 2 to 7 items perfectly, with the front end as without it. It does not reproduce the paper's serial-recall errors at those lengths; reproducing them
+takes the held reading, which is not the print's. The comparison of the two on the same lists is in "Interface noise: the readings"; the tables under "Results: held-out run", "P4" and "Floor and lambda" were made under `held` and stay as they were.
+Status, from the held-out run under held noise (seed 20261212, `MotorParams.working()`, 2000 lists per cell): P1 (exact order) and P3 (no perseveration) hold. P2(a), that errors
 are near-neighbour displacements (items moved a place or two), holds. P2(b), a bowed serial position curve (accuracy higher at both ends), is met as scored and is not evidence of recency:
 the stored gradient has primacy only, and a null that makes nothing but adjacent swaps bows the same way. P4 is not met with plain
 input by the printed storage; with the item-order-rank front end of lamina-gq5 (a front end that gives each item a cell for each of its positions in the list) it is met (see P4 below).
@@ -11,7 +31,7 @@ and then performs it again and again (perseverates); it meets none of the tests.
 of lamina-0la, and its section below says what changed. The first study (seed 20261209) is kept in `records/first-study-seed-20261209/` and is not the basis of
 any claim below except where marked.
 
-| Test | Result on the held-out run | Notes |
+| Test | Result on the held-out run (held noise) | Notes |
 |------|----------------------------|-------|
 | P1 exact order, L <= 4 | holds. Exact order 1.000 [.998, 1.000] at L = 2 to 7 without noise. With noise .015: L = 2 1.000, L = 3 .999 [.996, .999], L = 4 .985 [.979, .989] | every L <= 4 cell above .95, lower bounds .979 or higher |
 | P2(a) error shape, L = 5 to 7 | holds. Displaced share of item errors 1.000, .999 or better; displacements within two places 1.000 with lower bounds .991, .997, .999 against nulls .70, .60, .52 | within one place: 1.000, .987, .959 |
@@ -211,7 +231,7 @@ Each is a parameter of `MotorParams` or a stated choice of the harness. `MotorPa
 | Lateral threshold of eq 14 | .5 | .4: the off-surround is `20 sum_k [S_k-.4]+` | The winner's inhibition of the others lasts until S falls to .4 and not to .5, which paces the performance. It is a pace knob fitted together with lambda to Figure 15 (below, "Floor and lambda: two knobs, one figure"); it was first set as a fix for co-selection of near ties, which was the old readout counting a loser's blip (lamina-0la). It is kept because it holds P3 where .5 does not and adds 3 to 6 points of exact order at L >= 5. At 0 nothing is selected |
 | lambda in eqs 19, 20 | .1 | 1 | The printed lambda omits the seventh item at L = 7 even without noise (P1 needs it) and gives Figure 15 intervals of 6.7 to 9.4 units against the figure's 4.1 to 4.4, so a departure is required; the value is the second pace knob, fitted jointly with the floor to Figure 15. Floor .5 with lambda .5 fits as well. Lambda 1 costs accuracy at L = 6 (359 of 600 exact at .1, 407 at 1) |
 | E_i, the attentional boost of eq 9 | present in the paper's form | omitted | The paper uses it only in the monkey copying task (A.6); nothing tested here needs it. It is not implemented, so its effect is unmeasured |
-| Interface noise, A.2 | SD .015 zero-mean Gaussian added to every cognitive working memory Y_i five time units after the recall cue; continuous noise during storage is said to give similar results | one Gaussian draw per trial and item, held as a fixed offset on each Y_i from t = 0 for the whole run (`-Deka.noiseReading=held`, the default) | The printed gate closes about .02 units after the cue (f4's half point), so noise applied five units after the cue reaches nothing and the list is performed without error at every length tested; continuous redrawn noise is averaged out by the plan field. Held from t = 0 is the one reading that gives errors at L = 5 to 7, which P2(a) needs. The readings and their results are in "Interface noise: the readings" below |
+| Interface noise, A.2 | SD .015 zero-mean Gaussian added to every cognitive working memory Y_i five time units after the recall cue; continuous noise during storage is said to give similar results | the print's timing since lamina-778 (`aftercue`, the default): the same draw, once per trial and item, as an offset from five units after the cue. Every record before lamina-778 holds one draw per trial and item as a fixed offset on each Y_i from t = 0 for the whole run (`-Deka.noiseReading=held`, kept as an option) | The printed gate closes about .02 units after the cue (f4's half point), so noise applied five units after the cue reaches nothing and the list is performed without error at every length tested; continuous redrawn noise is averaged out by the plan field. Held from t = 0 is the one reading that gives errors at L = 5 to 7, which P2(a) needs; it is the harness's, not the print's. The readings and their results are in "Interface noise: the readings" below |
 | Interface noise, SD or variance | SD .015 (the print says "standard deviation .015") | SD .015 | The print gives the SD. If .015 were a variance the SD would be .1225 and P1 fails (below); that is a sensitivity run, not a reading |
 | Item-order-rank input (P4 only) | one cell per item | one cell per (item, presentation rank); performed item is the cell mod ten | A repeated item has one cell in the printed storage, so its two presentations merge; a stretch measure of the bead. The hand-supplied form is the control arm; `ListParseRankCircuit` (lamina-gq5) produces the rank from a count of onsets and replaces it |
 
@@ -319,7 +339,7 @@ more than the other a result of the print: they are a fit of two pace knobs to o
 lambda .1 the seventh item of a noise-free list of seven is omitted at both floors, so P1 forces some departure from the printed lambda; the Figure 15 intervals
 (6.7 to 9.4 units against 4.1 to 4.4) force a faster one.
 
-What separates the two combinations is P3 and accuracy, 2000 lists per cell, noise .015, seed 20261212 (`records/floor-lambda/study-*-floor.txt`):
+What separates the two combinations is P3 and accuracy, 2000 lists per cell, noise .015 held (the `held` reading; under `aftercue` both are 1.000 with no over-length), seed 20261212 (`records/floor-lambda/study-*-floor.txt`):
 
 | | L = 4 | L = 5 | L = 6 | L = 7 |
 |---|---|---|---|---|
@@ -336,7 +356,7 @@ The audit's own 2000-list probe (a separate implementation, same seed) gives .90
 
 ### The trace gain and the rate decay
 
-Two values of `working()` that look like fits and were measured for what they are worth (600 lists per cell, noise .015, seed 20261212, `run-performance.sh trace`, `records/trace-lambda/`), exact order:
+Two values of `working()` that look like fits and were measured for what they are worth (600 lists per cell, noise .015 held, seed 20261212, `run-performance.sh trace`, `records/trace-lambda/`), exact order:
 
 | | L = 4 | L = 5 | L = 6 | L = 7 | over-length |
 |---|---|---|---|---|---|
@@ -357,17 +377,17 @@ Rate decay. Lambda 1 is worth 8 points at L = 6 (.678 against .598, 407 against 
 The print (Appendix A.2, T3 chunk 84925d3a): "at five simulation time units after the time of the recall cue, zero mean Gaussian noise with standard deviation .015
 was applied to all cognitive working memory item activities Y_i ... Similar results would be expected if the noise were applied continuously during pattern storage."
 So the SD is .015 (the earlier rows that called it "SD or variance" were wrong), the noise is applied once, five units after the cue, and continuous noise during storage is an
-alternative the paper says gives similar results. The harness holds one Gaussian draw per item and trial as a fixed offset on each Y_i from t = 0 for the whole run. That
+alternative the paper says gives similar results. The harness held one Gaussian draw per item and trial as a fixed offset on each Y_i from t = 0 for the whole run until lamina-778. That
 is neither of the paper's readings. It is the harsh end: the plan field loads from f5(Y + noise) continuously before the cue, with a time constant of about 20 units, so a held offset
 acts at full strength, while noise redrawn during storage averages out.
 
-The harness (`-Deka.noiseReading=<r>`, default `held`; `noise` mode of `run-performance.sh`) takes four readings, 2000 lists per cell, noise .015, seed 20261212, `working()`
-(`records/noise-readings/`). `held` is bit-identical to the recorded study.
+These tables were made under the readings they name; the harness (`-Deka.noiseReading=<r>`, default `aftercue` since lamina-778, `held` before; `noise` mode of `run-performance.sh`) takes four readings, 2000 lists per cell, noise .015, seed 20261212, `working()`
+(`records/noise-readings/`). `held` is bit-identical to the recorded study, and was the default when these were made.
 
 | reading | what is applied |
 |---|---|
-| `held` | one draw per item and trial as a fixed offset on Y_i from t = 0 (the study's reading) |
-| `aftercue` | the same draw as an offset from five units after the cue: the printed protocol |
+| `held` | one draw per item and trial as a fixed offset on Y_i from t = 0 (the reading of every record before lamina-778) |
+| `aftercue` | the same draw as an offset from five units after the cue: the printed protocol, the default since lamina-778 |
 | `continuous` | a fresh draw added to the read-out every unit, from t = 0 to the end of the run |
 | `continuous-state` | a fresh draw added to the stored Y state every unit, from t = 1 to the cue, so the draws accumulate in Y |
 
@@ -386,10 +406,10 @@ Continuous noise read at the read-out makes errors only at L = 6 and 7 and few o
 destroys the stored gradient at every length, and gives intrusions: P1 fails at L = 3. Neither is the paper's, which gives no rate or form for continuous noise, and the
 L = 5 to 7 error rate the paper reports is not recoverable from the indexed text.
 
-Default: `held`. A reading replaces it only if it does as well on the paper's claims, and the claims the study tests that noise decides are P2(a) and P2(b) at L = 5 to 7, which need
-errors. The printed reading gives none, `continuous` gives 5 percent at L = 7 and none below L = 6, and `continuous-state` fails P1. The held offset is the one reading under which
-the circuit makes errors at L = 5 to 7 that P2 can score (P2(a) as in the results below), so it stays the study's reading. It is the harness's choice and a departure
-from the printed protocol, and the table of departures says so. Whether the circuit errs at L = 5 to 7 is decided here by how the noise is read and not by its size: under the
+Default: `aftercue`, since lamina-778. Until then the default was `held`, on the argument that a reading should replace the harness's only if it did as well on the paper's claims, and that P2 needs
+errors. The print states its timing, and the circuit under that timing makes no error at lengths 2 to 7. The model
+as printed recalls every list perfectly and does not reproduce the serial-recall errors of Figure 15's study; the P2 error profile is empty under the default and is reported as empty. `held` is the
+harsher reading that produces errors at L = 5 to 7 (the results below were made under it) and stays a named option for error studies. Whether the circuit errs at L = 5 to 7 is decided here by how the noise is read and not by its size: under the
 printed protocol and under redrawn noise this circuit makes almost no errors, and the paper's error rates at those lengths are not in the indexed text to say which reading it ran.
 
 ## Results: held-out run
@@ -556,7 +576,7 @@ P1 holds through the front end (every L <= 4 cell above .95, lower bound .981), 
 over-length in 12 cells; 4 of 2000 lists at L = 7 with noise did not stop, against 5 on the plain path). Through the front end accuracy under noise equals the plain path's at every L.
 Before lamina-s07 it was lower at L = 6 (.656 against .711, intervals not overlapping) and L = 7 (.387 against .403). The cause was the rank map's leak, which put about one percent of each item's
 pulse into every earlier rank's cell (above), and the arms' noise: the plain arm drew one value per item and the learned arm one per (item, rank) cell, so the two were not scored on the same noise. Paired
-(`records/rank-leak-s07/paired-n2000.txt`, 2000 lists per cell, the same lists and the same per-item noise in every arm):
+(`records/rank-leak-s07/paired-n2000.txt`, 2000 lists per cell, noise .015 held, the same lists and the same per-item noise in every arm):
 
 | | plain | hand rank code | learned | learned lost / gained against plain |
 |---|---|---|---|---|
