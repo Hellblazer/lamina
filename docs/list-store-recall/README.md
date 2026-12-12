@@ -1,0 +1,82 @@
+# lamina-qio: the circuit learns lists and replays each from its chunk
+
+Declared 2026-12-12, before any scored run of the bar. Bead `lamina-qio`. Design of record: T2 `lamina/design-list-store-recall` (draft 3).
+The RDR is `docs/rdr/RDR-102-list-store-and-recall.md`.
+
+## Question
+
+The circuit sees a set of lists. Later, with working memory empty and only a list's chunk cued, does it perform that list, in order, through
+its own pathways? Lists have 2 to 5 items, no repeated item, overlap in their items, and no two have the same item set.
+
+## Circuit
+
+- Chunking. KG14's field (`Kg14Params.CHOSEN`, printed pool) over every ordered list of 1 to 5 of 6 items (1,236 chunks), with RDR-099's learner
+  `resetfastwm` (`SearchLearner`: identity reset, fast commit at alpha A = 1000 with the printed alpha, eligibility read from working memory, calibrated start
+  per chunk, horizon 300). The field of 1 to 5 is an extension: KG14 prints chunks of 1 to 4 items (section 7.1), `Kg14Description` accepted no more
+  (`Kg14Params.LIST_CAP`, validation only; the field of 1 to 4 is bit for bit what it was).
+- Read-back. `ListStore`: the outstar M from a committed chunk into LIST PARSE layer 6, eq 3's term `Σ_j f1(C_j) M_ji`, learned by eq 9 with the gate taken from
+  KG14's commitment (a chunk carrying the presented list's identity) in place of `f2(C_j)`, set to eq 9's fixed point (the gate-weighted time average of Y over the
+  window), not integrated at an unprinted a2.
+- Replay. `ListParsePerformanceCircuit`'s motor side, unchanged (`MotorParams.working()`).
+- Cue. `ListRecall`: external input to the chunk cell with the item input zero.
+
+## Fixed for the study
+
+| Item | Value |
+| --- | --- |
+| Draw | n = 6 items; 10 lists, length uniform on 2 to 5, items without repeats, each list sharing an item with another, no two lists with one item set (`ListRecallStudy.lists`) |
+| Learner | pass = each list once, in index order, the teacher naming the list by its index; settled when for 3 passes in a row every trial's winner carries the presented identity and no chunk gained an identity; at most 40 passes |
+| List's chunks | every chunk that carries its identity at the end of training |
+| Rows | for each of the list's chunks, M is the fixed point of eq 9 over a presentation of the list (eqs 2 and 3, top-down omitted as G08 omits it for novel sequences), window 0 to 5L time units from the first onset, dt 5e-5, from rest; b = .7 |
+| Cue | an excitatory input `I (1 - C_j)` of 2 x 2 m_J (m_J the cell's own masking weight, eq 5) held 15 time units from 0; V_m rises at 10 and is held to the end of the run (10 + 12 L + 40 units); dt 5e-4 |
+| Noise | A.2's interface noise, sd .015, one draw per item, entering 5 units after V_m rises (the performance study's `aftercue`) |
+| Score | a list is exact when each of its committed chunks, cued alone, performs exactly the list: same items, same order, nothing else |
+| Controls | M = 0 (every tap 1e-12): no cue performs anything. One unlearned chunk per draw (an untagged chunk of an item set none of the lists has), cued the same way: performs nothing. Both counted over every draw; a nonzero count fails the study |
+| Stopping | blocks of 10 draws (100 lists), at most 10 blocks (1,000 lists); looks at each block end with the critical value of `KitSequential.zAtLooks` for those looks; Wilson interval at the look's z; stop MET when the lower bound is at least .95, NOT MET when the upper bound is below .95, UNDECIDED at the cap otherwise |
+| Seeds | draws 100, 101, ... in block order; the field's weights, the learner's start and the lists all come from the draw's seed |
+
+The unit of the bar is a list. Lists of one draw share one field, so the Wilson interval over lists is narrower than the draw-to-draw spread
+supports (the convention of `kg14-scale-learned`); the draws with every list exact are counted beside it.
+
+Not part of the verdict, reported beside it: the held-noise reading (noise on from step 0, the harsher one); how many lists the frozen field recognizes
+(presented with no teacher and no search, it picks a chunk carrying the list's identity), which is the KG14 learner's question and not recall's.
+
+## Before the study: the levers
+
+Eight draws (seeds 11 to 18, not among the study's), trained once, 80 lists, recall rerun with one lever changed (`ListRecallStudy sweep`). Exact lists of 80:
+
+| lever | values |
+| --- | --- |
+| cue gain, in units of 2 m_J (cue held 15) | .25: 18, .5: 44, .75: 80, 1: 80, 1.5: 80, 2: 80, 3: 80, 4: 80 |
+| cue held, units (gain 2) | 5: 63, 10: 80, 15: 80, 25: 80, 40: 80 |
+| gate window | presentation 0 to 5L: 80; presentation and 5 of rest: 80; the 5 units after the presentation: 80 |
+| noise | none 80; .015 aftercue 80; .015 held 80; .03 aftercue 80 |
+| b | .7: 80; .2 (Table 3): 44 |
+| step of the recall run | 1000, 2000, 4000 per unit: 80 each |
+
+Controls held in every row (no M = 0 cue and no unlearned chunk performed anything). The declared cue gain 2 and hold 15 are the middle of the
+plateau (gain .75 to 4, hold 10 to 40); the window is the presentation. The cue gain is a lever of the read-back, not a tuned constant of the bar:
+below .75 the cued chunk does not reach f1's knee and nothing is read back.
+
+b = .7 (A.3 prose) is kept over Table 3's .2: at t = 35 Fig 12b's Y bars are matched to .018 at .7 and miss by more than .3 at .2
+(`docs/masking-field/listparse-2008-port.md`); Table 3's .2 stores recency below the motor threshold (`ListParseSerialRecallSolverTest`); and with b = .2 the
+read-back replays 44 of 80 lists.
+
+## Engineered departures
+
+1. The gate of the outstar is KG14's commitment, not `f2(C_j)`. At the printed gate (C near 1e-7, f2 near 1e-6) eq 9 needs 1e6 to 3.5e6 presentations at a2 = 1
+   and learns nothing in 100 (review of the design, finding 2), and LIST PARSE's own field mixes overlapping lists (findings 3 and 4).
+2. M is set to eq 9's fixed point under the gate over the window, `∫ g Y dt / ∫ g dt`, from one presentation. a2 is not printed; the fixed point does not depend on it
+   (`ListStoreTest.theRowIsTheFixedPointOfEq9`: eq 9 integrated at two small a2 over many presentations reaches it to 4e-3).
+3. The presentation that teaches M omits the top-down term, as G08's simulations of novel sequences do (A.3), so a row learned earlier does not enter a later list's Y.
+4. The cue is an external input applied at the step by splitting; eq 5 has no input slot.
+5. The chunk cell in recall is LIST PARSE's eq 5 cell over the item set of the committed KG14 chunk; KG14's field is not run in recall (the working memory is empty, nothing
+   is selected). KG14's part is the learner's commitment: which chunk carries which list.
+6. The field of KG14 is extended to lists of 5.
+7. Presentations start from rest: the rest between learning presentations the review asks for (finding 10).
+
+## Reproduce
+
+`lab-remote -c lab-m --fetch target/list-store-recall/<tag> -- bash docs/list-store-recall/run.sh <tag> 8 > lab-out/list-store-recall-<tag>.log 2>&1`, or the
+slow test `ListRecallStudyTest#theBar` under `-Dsurefire.excludedGroups=none`. Default suite: `ListRecallStudyTest` (3 draws of 6 lists over 5 items),
+`ListStoreTest`, `Kg14ListCapTest`.

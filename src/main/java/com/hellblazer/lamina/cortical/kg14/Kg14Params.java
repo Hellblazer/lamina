@@ -35,6 +35,8 @@ public record Kg14Params(float e, float f, float l, float h) {
     public static final int SIGNAL_EXPONENT = 2; // eq 9 p. 011: f and g are w^2 / (w^2 + half^2)
     public static final float THRESHOLD = 0.2f; // eq 11 p. 012: a chunk above it is selected
     public static final int MAX_LIST = 4; // eq 8 p. 011: chunks for lists of 1 to 4 items (section 7.1)
+    /** The longest list a {@link Kg14Description} accepts: KG14 prints chunks of 1 to {@link #MAX_LIST} items; lamina-qio's recall bar has lists of 5. */
+    public static final int LIST_CAP = 5; // engineering: lamina-qio, the print simulates no list of 5 (section 7.1)
     public static final double T_END = 30; // engineering: the probe's horizon; no crossing by then is no winner
 
     /** E = 1, F = 10, H = 562.341, L = 17.7828 (RDR-094 discovery 13). */

@@ -36,7 +36,7 @@ public record Kg14Description(int items, int[][] sets, int[][] orders, float[] w
         int nc = sets.length;
         for (int j = 0; j < nc; j++) {
             int[] set = sets[j];
-            if (set.length == 0 || set.length > Kg14Params.MAX_LIST) {
+            if (set.length == 0 || set.length > Kg14Params.LIST_CAP) {
                 throw new IllegalArgumentException("set " + j + " has " + set.length + " items");
             }
             for (int q = 0; q < set.length; q++) {
@@ -76,15 +76,26 @@ public record Kg14Description(int items, int[][] sets, int[][] orders, float[] w
      * {@code r[0]} and {@code r[1]} are unused. W is computed in double and stored as float.
      */
     public static Kg14Description of(int items, double[][] r, Kg14Params params) {
-        if (items < Kg14Params.MAX_LIST) {
-            throw new IllegalArgumentException("items " + items + " < " + Kg14Params.MAX_LIST);
+        return of(items, r, params, Kg14Params.MAX_LIST);
+    }
+
+    /**
+     * The field of every ordered list of 1 to {@code maxList} items, {@code maxList} at most {@link Kg14Params#LIST_CAP}; {@code r[s]} for
+     * s = 2..maxList. With {@code maxList = }{@link Kg14Params#MAX_LIST} it is {@link #of(int, double[][], Kg14Params)}, bit for bit.
+     */
+    public static Kg14Description of(int items, double[][] r, Kg14Params params, int maxList) {
+        if (maxList < 1 || maxList > Kg14Params.LIST_CAP) {
+            throw new IllegalArgumentException("maxList " + maxList);
         }
-        if (r == null || r.length <= Kg14Params.MAX_LIST) {
-            throw new IllegalArgumentException("r needs rows 2.." + Kg14Params.MAX_LIST);
+        if (items < maxList) {
+            throw new IllegalArgumentException("items " + items + " < " + maxList);
+        }
+        if (r == null || r.length <= maxList) {
+            throw new IllegalArgumentException("r needs rows 2.." + maxList);
         }
         List<int[]> sets = new ArrayList<>(), orders = new ArrayList<>();
         List<double[]> weights = new ArrayList<>();
-        for (int s = 1; s <= Kg14Params.MAX_LIST; s++) {
+        for (int s = 1; s <= maxList; s++) {
             if (s > 1 && !onSimplex(r[s], s)) {
                 throw new IllegalArgumentException("r[" + s + "] is not on the " + s + "-simplex: " + Arrays.toString(r[s]));
             }
@@ -119,9 +130,14 @@ public record Kg14Description(int items, int[][] sets, int[][] orders, float[] w
 
     /** The field with r drawn uniformly on each simplex from {@code seed} (normalized exponentials). */
     public static Kg14Description seeded(int items, long seed, Kg14Params params) {
+        return seeded(items, seed, params, Kg14Params.MAX_LIST);
+    }
+
+    /** {@link #seeded(int, long, Kg14Params)} over lists of 1 to {@code maxList} items; the r of sizes up to 4 are the same draws. */
+    public static Kg14Description seeded(int items, long seed, Kg14Params params, int maxList) {
         Random rng = new Random(seed);
-        double[][] r = new double[Kg14Params.MAX_LIST + 1][];
-        for (int s = 2; s <= Kg14Params.MAX_LIST; s++) { // eq 8 p. 011: one r per size above 1
+        double[][] r = new double[maxList + 1][];
+        for (int s = 2; s <= maxList; s++) { // eq 8 p. 011: one r per size above 1
             r[s] = new double[s];
             double sum = 0;
             for (int q = 0; q < s; q++) {
@@ -132,7 +148,7 @@ public record Kg14Description(int items, int[][] sets, int[][] orders, float[] w
                 r[s][q] /= sum;
             }
         }
-        return of(items, r, params);
+        return of(items, r, params, maxList);
     }
 
     public int chunkCount() { return sets.length; }
