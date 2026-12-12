@@ -44,6 +44,20 @@ area back to the item area's layer 6.
 
 ![cARTWORD assembled from the kit](docs/figures/cartword-circuit.svg)
 
+LIST PARSE uses the same split: a working memory of items (layer 4 X and layer 6 Y) and a list-chunk area
+above it. X drives the chunks through weights W, and the chunks read back into layer 6 through weights M;
+both are learned on the kit by the instar and outstar laws. With KG14's learned chunks in that upper
+area, a stored row lets one cued chunk replay its list in order (RDR-102).
+
+![LIST PARSE assembled from the kit](docs/figures/listparse-circuit.svg)
+
+LAMINART stacks two areas for vision. Each layer is a lattice of positions and orientations; layers 2/3
+group contours through a bipole kernel, V1 drives V2 bottom-up, and V2's layer 6 returns to V1's layer 6,
+which reaches layer 4 only through its on-centre and off-surround: the laminar form of the ART matching
+rule.
+
+![LAMINART assembled from the kit](docs/figures/laminart-circuit.svg)
+
 ## Packages
 
 ![Package structure and the integration step](docs/figures/library-structure.svg)

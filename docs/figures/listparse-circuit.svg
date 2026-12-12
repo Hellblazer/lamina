@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700" width="900" height="700" role="img" aria-labelledby="title desc">
   <title id="title">LIST PARSE assembled from the laminar kit</title>
-  <desc id="desc">LIST PARSE's working memory (layer 4 X and layer 6 Y) and its list chunks (layers 2/3 C) built from the kit's layer classes. X drives the chunks bottom-up through frozen weights W; the chunks feed back to layer 6 through frozen weights M. The learning laws for W and M stay in the legacy classes.</desc>
+  <desc id="desc">LIST PARSE's working memory (layer 4 X and layer 6 Y) and its list chunks (layers 2/3 C) built from the kit's layer classes. X drives the chunks bottom-up through weights W; the chunks feed back to layer 6 through weights M. W and M are learned by the instar and outstar laws of eqs 6 and 8, or held frozen.</desc>
   <style>
     text { font-family: -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif; fill: #1f2933; }
     .t { font-size: 20px; font-weight: 600; }
@@ -27,7 +27,7 @@
   <rect width="900" height="700" fill="#ffffff"/>
 
   <text class="t" x="40" y="42">LIST PARSE from the kit</text>
-  <text class="s" x="40" y="64">Working memory and list chunks are the kit's layer classes; W and M are frozen on the kit, and their learning laws stay legacy.</text>
+  <text class="s" x="40" y="64">Working memory and list chunks are the kit's layer classes; W and M are learned on the kit (eqs 6 and 8) or held frozen.</text>
 
   <!-- upper area: list chunks -->
   <rect class="area" x="60" y="88" width="500" height="186" rx="8"/>
@@ -74,31 +74,30 @@
   <path class="exc" d="M200 370 V212" marker-end="url(#ae)"/>
   <rect x="166" y="282" width="68" height="24" rx="4" fill="#ffffff" stroke="#1f5fa8" stroke-width="1.4"/>
   <text x="200" y="299" text-anchor="middle" class="lab">W</text>
-  <text class="small" x="244" y="290">bottom-up, frozen on the kit</text>
+  <text class="small" x="244" y="290">bottom-up, instar eq 6 or frozen</text>
   <text class="small" x="244" y="306">run in the lower module, read by C</text>
 
   <!-- top-down C -> Y through M -->
   <path class="exc" d="M500 192 H600 V546 H504" marker-end="url(#ae)"/>
   <rect x="566" y="362" width="68" height="24" rx="4" fill="#ffffff" stroke="#1f5fa8" stroke-width="1.4"/>
   <text x="600" y="379" text-anchor="middle" class="lab">M</text>
-  <text class="small" x="644" y="370">top-down, frozen on the kit</text>
+  <text class="small" x="644" y="370">top-down, outstar eq 8 or frozen</text>
   <text class="small" x="644" y="386">run in the upper module, read by Y</text>
 
-  <!-- legacy learning -->
-  <rect class="legacy" x="640" y="96" width="230" height="112" rx="6"/>
-  <text class="lab" x="656" y="118">Stays legacy</text>
-  <text class="small" x="656" y="138">learning laws for W (eq 6)</text>
-  <text class="small" x="656" y="155">and M (eq 8), serial recall,</text>
-  <text class="small" x="656" y="172">motor memory; the learning</text>
-  <text class="small" x="656" y="189">RDR (ART-q1c2.6) moves them</text>
+  <!-- the rest of LIST PARSE on the kit -->
+  <rect class="area" x="640" y="96" width="230" height="112" rx="6"/>
+  <text class="lab" x="656" y="118">Also on the kit</text>
+  <text class="small" x="656" y="138">learning laws for W (eq 6) and</text>
+  <text class="small" x="656" y="155">M (eq 8), kit record K60;</text>
+  <text class="small" x="656" y="172">performance and motor circuits,</text>
+  <text class="small" x="656" y="189">list store and recall (RDR-102)</text>
 
   <!-- legend -->
   <text class="lab" x="660" y="470">Key</text>
   <path class="exc" d="M660 492 H696" marker-end="url(#ae)"/><text class="small" x="708" y="496">excitatory term</text>
   <path class="inh" d="M660 518 H696" marker-end="url(#ai)"/><text class="small" x="708" y="522">inhibitory term</text>
   <rect x="660" y="534" width="36" height="16" rx="3" fill="#ffffff" stroke="#1f5fa8" stroke-width="1.4"/><text class="small" x="708" y="546">adaptive weights</text>
-  <rect class="legacy" x="660" y="562" width="36" height="16" rx="3"/><text class="small" x="708" y="574">not ported (legacy)</text>
   <text class="small" x="660" y="600">f1(C) = [C]⁺³ / (1e-6³ + [C]⁺³)</text>
 
-  <text class="small" x="40" y="682">Equation numbers follow Grossberg and Pearson (2008), Psychological Review, Appendix A. Design: RDR-094 Step 2.</text>
+  <text class="small" x="40" y="682">Equation numbers follow Grossberg and Pearson (2008), Psychological Review, Appendix A. Design: RDR-094 Step 2; learning: RDR-099.</text>
 </svg>
