@@ -156,6 +156,53 @@ class ListStoreTest {
         }
     }
 
+    /**
+     * The open loop (RDR-102, Scope Verification): KG14's field does not read layer 6, so its trajectory is the cue's alone and one run of it serves
+     * every readout. Two runs of the same cue, the same field and the same noise differ only in M, so in the state layer 6 reaches: the learned rows,
+     * and a matrix of ones that drives every item to near 1. The cued cell's c and the sum of c over every chunk must agree bit for bit at every
+     * step. They differ if layer 6 reaches the field by any route (the item input, a chunk cell's state, the cue). The two runs must also perform
+     * differently, so the comparison is not between two runs of the same layer 6.
+     */
+    @Test
+    void theFieldDoesNotDependOnLayer6() {
+        var field = Kg14Description.seeded(ITEMS, 3, Kg14Params.CHOSEN, Kg14Params.LIST_CAP);
+        var s = new ListStore(ITEMS);
+        int nc = field.chunkCount(), cell = chunkOf(field, LISTS[2]);
+        s.learn(cell, LISTS[2], new ListStore.Window(0, 5.0 * LISTS[2].length), SPU);
+        float[] ones = new float[nc * ITEMS];
+        Arrays.fill(ones, 1f);
+        var r = ListRecall.standard(MotorParams.working()).withSteps(1000);
+        var learnedTrace = new ListRecall.FieldTrace();
+        var onesTrace = new ListRecall.FieldTrace();
+        int[] withRows = r.run(field, new int[] {cell}, new ListRecall.Readout[] {new ListRecall.Readout(s.rows(nc, false), false)}, 7, learnedTrace)[0][0];
+        int[] withOnes = r.run(field, new int[] {cell}, new ListRecall.Readout[] {new ListRecall.Readout(ones, false)}, 7, onesTrace)[0][0];
+        assertArrayEquals(LISTS[2], withRows, "the learned rows replay the list");
+        assertTrue(!Arrays.equals(withRows, withOnes), "a matrix of ones performs something else: " + Arrays.toString(withOnes));
+        assertArrayEquals(learnedTrace.cued[0], onesTrace.cued[0], 0f, "the cued cell's c does not depend on layer 6");
+        assertArrayEquals(learnedTrace.sum[0], onesTrace.sum[0], 0f, "the field's total c does not depend on layer 6");
+    }
+
+    /**
+     * KG14's chunk cell is bistable (eq 6's self-excitation): a cue held 15 units takes the cued cell high, and it stays high after the cue is
+     * released, which is why the read-back lasts past the cue and the cue need not be held to the end (README, "Before the study: the levers").
+     * The cell's c at the last step of the run (95 units after the cue is released) is above .9.
+     */
+    @Test
+    void theCuedChunkCellHoldsAfterTheCueIsReleased() {
+        var field = Kg14Description.seeded(ITEMS, 3, Kg14Params.CHOSEN, Kg14Params.LIST_CAP);
+        int cell = chunkOf(field, LISTS[2]);
+        var s = new ListStore(ITEMS);
+        s.learn(cell, LISTS[2], new ListStore.Window(0, 5.0 * LISTS[2].length), SPU);
+        var r = ListRecall.standard(MotorParams.working()).withSteps(1000);
+        var trace = new ListRecall.FieldTrace();
+        r.run(field, new int[] {cell}, new ListRecall.Readout[] {new ListRecall.Readout(s.rows(field.chunkCount(), false), false)}, 7, trace);
+        float[] c = trace.cued[0];
+        int released = (int) (r.cueUnits() * 1000);
+        assertTrue(c[released - 1] > .9f, "high at the release: " + c[released - 1]);
+        assertTrue(c[c.length - 1] > .9f, "still high 95 units after the release: " + c[c.length - 1]);
+        System.out.println("cued cell c at release " + c[released - 1] + ", at the end " + c[c.length - 1]);
+    }
+
     /** A cue that leaves c below f1's half-activation point (1e-6) reads nothing back. */
     @Test
     void aWeakCueReadsNothingBack() {

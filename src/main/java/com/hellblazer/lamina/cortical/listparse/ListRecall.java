@@ -22,7 +22,9 @@ import java.util.SplittableRandom;
  * term is added to layer 6 here, by operator splitting at the step: {@code Y_i += dt (1 - Y_i) Σ_j f1(c_j) M_ji}, the term's place in eq 3's
  * shunting drive. Layer 6 does not feed KG14's field back (the print's bottom-up filter from layer 6 to the chunks is not used here), so the
  * field's trajectory depends on the cue alone; several readouts of one field's trajectory (M and M = 0; the two noise readings) share one run
- * of it.
+ * of it. That open loop is a premise of every record of the bar, and {@code ListStoreTest#theFieldDoesNotDependOnLayer6} fails if layer 6
+ * reaches the field by any route. Closing the loop is lamina-uii (docs/research/cortical-stack/ROADMAP.md, item 3), and the bar has to be rerun
+ * when it is closed.
  *
  * <p>The cue is an external excitatory input {@code I} to the cell's eq 6, inside the factor {@code (1 - c)} with the bottom-up and
  * self-excitation drives: {@code 4 dc_J/dt += (1 - c_J) I}, added by operator splitting before the circuit steps. It is written to the
@@ -80,6 +82,20 @@ public record ListRecall(float cueGain, float cueUnits, float volitionOn, float 
      * @param seed     the noise stream; member b draws its item noise from {@code seed + b}
      */
     public int[][][] run(Kg14Description field, int[] chunks, Readout[] readouts, long seed) {
+        return run(field, chunks, readouts, seed, null);
+    }
+
+    /**
+     * The field's trajectory as {@link #run} drives it, kept for the open-loop guard ({@code ListStoreTest#theFieldDoesNotDependOnLayer6}): per
+     * member, the cued cell's {@code c} and the sum of {@code c} over every chunk, at the state before each step (after the cue is written).
+     * Allocated by {@code run} when one is passed; {@code run} writes it and reads nothing back.
+     */
+    static final class FieldTrace {
+        float[][] cued, sum;
+    }
+
+    /** {@link #run} that also records the field's trajectory into {@code trace} when it is not null (off in every study; the allocation test runs it null). */
+    int[][][] run(Kg14Description field, int[] chunks, Readout[] readouts, long seed, FieldTrace trace) {
         int batch = chunks.length, n = field.items(), nc = field.chunkCount(), nr = readouts.length;
         var kg = new Kg14Circuit(field, batch, Kg14Selection.PRINTED);
         kg.reset();
@@ -109,6 +125,10 @@ public record ListRecall(float cueGain, float cueUnits, float volitionOn, float 
                 }
             }
         }
+        if (trace != null) {
+            trace.cued = new float[batch][(int) end];
+            trace.sum = new float[batch][(int) end];
+        }
         int[][] act = new int[batch][nc];
         float[][] f1 = new float[batch][nc]; // every buffer of the step is allocated here, before the loop
         int[] actCount = new int[batch];
@@ -119,6 +139,16 @@ public record ListRecall(float cueGain, float cueUnits, float volitionOn, float 
                 for (int b = 0; b < batch; b++) {
                     int at = chunks[b] * batch + b;
                     c[at] += dt * cue * (1f - c[at]);
+                }
+            }
+            if (trace != null) {
+                for (int b = 0; b < batch; b++) {
+                    float sumC = 0f;
+                    for (int j = 0; j < nc; j++) {
+                        sumC += c[j * batch + b];
+                    }
+                    trace.cued[b][(int) s] = c[chunks[b] * batch + b];
+                    trace.sum[b][(int) s] = sumC;
                 }
             }
             for (int b = 0; b < batch; b++) {
