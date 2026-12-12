@@ -7,17 +7,17 @@ run. Two amendments after that run are listed under Amendments.
 
 Result at the production setting (reading A, the production default): word chunking (W1), restoration under the paper's deterministic one-fifth noise
 (W2a-D), no restoration under silence (W2b), the backward effect under deterministic noise (W3-D) and boundedness and rest (W4a, W4c; W4c means zero input gives no activity)
-hold. Restoration and the backward effect under the paper's own random per-step noise (W2a-R, W3-R) do not: 17 of 50
+hold. Restoration and the backward effect under the paper's own random noise (W2a-R, W3-R; one random feature at a time, each draw held for 0.0025 units since 2026-12-12) do not: 17 of 50
 and 0 of 25 pairs. The word chunk does not survive a silence much longer than the figure's (W2c, the word chunk still wins under silence: 9 of 50). Noise alone makes a
 chunk and a percept (W4b, the claim that noise alone makes no chunk: met in 0 of 50 trials). One engineered departure (D1, an item signal into the chunks) was tried against the first two;
-it did not repair them and it is not the default. Print stays the default of every constructor. That is the first pass.
+it did not repair them and it is not the default. Print stays the default of every constructor. That is the first pass. Its counts are the first record's; the corrected record of 2026-12-12 ("Corrections of 2026-12-12" below) gives every verdict again with more trials where the sequential rule asks for them (the 50 of 50 passes stand at 150 of 150), and the first pass's W2c at P, 39 of 50, is 257 of 300 there.
 
 A second pass (2026-12-10, 915712a) diagnoses the random-noise failures and scores a second departure, D3, a thresholded item signal (item activity counts only above a noise floor). At reading A it meets
 the bar under the paper's random noise: restoration 50 of 50 trials and the backward effect 50 of 50 pairs, nothing that passed before failing. At reading P (the parameters exactly as printed) the same D3
 fails (restoration 30 of 50 under deterministic noise).
 
 A third pass (2026-12-10, e93615c) gives D3 a sharper signal at reading P (theta 0.04, the threshold, and half-saturation 0.005, chosen on the calibration stream after the whole grid had been seen). At P
-it meets the random-noise bar for restoration and the backward effect, both noises, 50 of 50, and reading A is bit-identical. W2c (the word chunk still wins under silence; outside the bar) fails at P (32 of 50), and W4b (noise alone makes no chunk) fails at both
+it meets the random-noise bar for restoration and the backward effect, both noises, 50 of 50, and reading A is bit-identical. W2c (the word chunk still wins under silence; outside the bar) fails at P with that D3 (32 of 50), and W4b (noise alone makes no chunk) fails at both
 readings. D3 is an option at each reading; print is still the default, and print itself does not meet the random-noise claim.
 
 ## Tests in plain words

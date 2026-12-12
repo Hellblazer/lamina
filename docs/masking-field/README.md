@@ -4,7 +4,7 @@ Verdict (2d430d4, 2026-12-10). The KG14-shaped masking field (`Kg14Params.CHOSEN
 (no miss in 5 draws at each of four list lengths; 1025 lists, which are replicas of those 20 outcomes). At 516 to 3,609 chunks a chunk one item longer wins late on short lists: the baseline has no miss in 5 draws at n = 6 and 7 and fails at n = 8 and 9 (length 3 in 2 of 5 draws, length 1 in 1 of 5; scored per draw, because every list of one
 length in a draw has the same outcome). A size-normalized masking pool has no miss in 2 draws at 3,609 chunks but is an engineered departure and not
 the default. RDR-099's learner meets the capability bar at 205 chunks (seeds 5 to 7, supervised) and does not meet it at 516 chunks or, after 6 passes, at 1,099 chunks. The gains were re-fit against Fig 6A and no gain set
-meets it together with selection under the printed model. The n = 7 learned arm run to the plateau rule is running (lamina-8t0). The scoreboard row is in `../README.md`.
+meets it together with selection under the printed model. The n = 7 learned arm run to the plateau rule ended at pass 18 (a host reboot); the n = 8 and 9 learned runs are under way on the learner before the commitment fix (lamina-8t0). The scoreboard row is in `../README.md`.
 
 ## Subdirectories
 

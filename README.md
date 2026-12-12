@@ -40,7 +40,14 @@ area back to the item area's layer 6.
 | `com.hellblazer.lamina.cortical.layer` | Layer 6, layer 4 and layers 2/3 as role kernels, configured by data and free of per-circuit branches. |
 | `com.hellblazer.lamina.cortical.module` | A cortical area (one state slab, ping-pong buffers) and the projections that join two areas. |
 | `com.hellblazer.lamina.cortical.cartword` | The cARTWORD assembly, its published parameters and the stimulus protocols of Figs 3-7. |
-| `com.hellblazer.lamina.dynamics` | Ports of published working-memory and masking-field models: the Kazerounian and Grossberg (2014) item working memory and masking field, and the LIST PARSE circuit of Grossberg and Pearson (2008). |
+| `com.hellblazer.lamina.cortical.kg14` | The Kazerounian and Grossberg (2014) item working memory and masking field assembled from the kit, with its parameters, protocols and the masking pools. |
+| `com.hellblazer.lamina.cortical.listparse` | The LIST PARSE circuit of Grossberg and Pearson (2008): the masking field and working memory, the performance circuit and the item-order-rank front end. |
+| `com.hellblazer.lamina.cortical.laminart` | LAMINART (Raizada and Grossberg 2001): the front end and V1 and V2 layers 6, 4 and 2/3 on a lattice of positions and orientations. |
+| `com.hellblazer.lamina.cortical.lightness` | The retina-to-lightness front end of Hong and Grossberg (2004). |
+| `com.hellblazer.lamina.cortical.fillingin` | Boundary-gated surface filling-in (Fang and Grossberg 2009) on the lightness front end. |
+| `com.hellblazer.lamina.cortical.match` | ART search for the KG14 chunk field: match and reset, commitment, and the learning trial. |
+| `com.hellblazer.lamina.cortical.learning` | The record files of a learning run. |
+| `com.hellblazer.lamina.dynamics` | Three earlier hand-written solvers (the habituative transmitter, shunting competition and the LIST PARSE serial recall), kept for their tests; no circuit uses them. |
 
 State is single precision (FP32) and laid out as one slab per area, variable by cell by batch, so a
 step allocates nothing and several runs can share one step through the batch dimension.
@@ -134,7 +141,7 @@ The Java tests check the assembly at four levels:
 - Source scans: every number in the code cites its source, the shunting equation has one owner, and
   the layer kernels branch on nothing.
 
-The `dynamics` ports have replication reports in `docs/masking-field`, including where a published
+The masking-field and LIST PARSE replication reports in `docs/masking-field` record where a published
 figure does not follow from the printed equations.
 
 ## Design records

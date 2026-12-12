@@ -49,8 +49,8 @@
   <path class="thin" d="M440 226 V214" marker-end="url(#at)"/>
   <path class="thin" d="M440 294 V282" marker-end="url(#at)"/>
   <path class="thin" d="M440 362 V350" marker-end="url(#at)"/>
-  <text class="small" x="40" y="440">The <tspan class="mono">dynamics</tspan> package holds the standalone working-memory</text>
-  <text class="small" x="40" y="457">and masking-field ports.</text>
+  <text class="small" x="40" y="440">The <tspan class="mono">dynamics</tspan> package holds three earlier standalone solvers</text>
+  <text class="small" x="40" y="457">(habituative transmitter, shunting competition, serial recall).</text>
 
   <!-- one step -->
   <text class="lab" x="520" y="108">One integration step</text>
