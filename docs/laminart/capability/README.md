@@ -52,8 +52,46 @@ fixed for every setting. "Met" for a pass proportion (the share of stimuli that 
 | C3 attention | two equal bars, attention (an extra input with peak 0.02 on one bar; R&G Fig 4), against none | attended/none ratio (response with attention over response without) above 1, with a 95% bootstrap interval (a range from resampling the stimuli) in V1 and V2; attention alone on a blank field leaves every z at or below 0.2 (8 positions) |
 | C4 keep what works | Fig 1b flankers (extra bars beside the target) above no flankers at readout cells 17 and 18 (the two cells whose output is read); Fig 3e iso below cross below bar alone (iso and cross are the iso-oriented and cross-oriented flanker arrangements) | both orderings |
 
-Sampling is sequential: 12 stimuli (one generated input each), then 12 more where an interval straddled its bar, to 36. Stimuli are drawn by index from a
+Sampling is sequential: 12 stimuli (one generated input each), then 12 more where an interval straddled its bar, to 36 (C1's offset and decay families add 6 at a time). Since 2026-12-12 each look spends alpha (see Corrections below); the records made before that used a fixed 95% interval at every look. Stimuli are drawn by index from a
 fixed seed (1, a starting value for the random draws, so a run repeats), so an extended run contains the earlier samples. U[a, b] is a uniform random draw between a and b. All FP64 runs are speed 1 (the multiplier on the m and z step sizes, delta_m and delta_z, which the search set to 10; no confirmation uses 10).
+
+## Corrections of 2026-12-12: the older rules' looks (lamina-x0u)
+
+The kit's sampling rule for C1, C2a and C2b (12 stimuli, then 12 more while undecided, to 36; C1's offset and decay families 6 at a time) read a fixed
+exact or t 95% interval at every look. Repeated looks inflate the error rate. Simulated at the bar, with seeded draws (`LaminartSequentialRulesTest`):
+
+| Rule | Declared | Fixed interval at every look | Alpha spent |
+|---|---|---|---|
+| pass proportion, looks at 12, 24, 36, chance of MET at a true 0.70 | 0.025 | 0.036 | 0.022 |
+| the same, looks every 6 (C1 offset, decay) | 0.025 | 0.042 | 0.013 |
+| C2b contrast at mean 0, chance it is declared above zero (the redraw `c2b2`, `c2b3` and the old `c2b` alike) | 0.025 (0.050 two-sided) | 0.054 (0.109) | 0.0250 (0.0500) |
+
+The looks now take their boundaries from `KitSequential` (RDR-101 R12), the same spending function and Lan-DeMets recursion that Phase 3 uses
+(`KitSequential.zAtLooks`; no second recursion). The information fraction of a look is n / 36, so the two-sided z is 3.39, 2.41 and 2.02 at 12, 24 and 36
+(4.80, 3.40, 2.79, 2.45, 2.23 and 2.08 every 6). A pass proportion is met when the exact lower bound at the one-sided level of that z (3.4e-4, 8.0e-3 and 2.2e-2) is
+at least 0.70, and clearly failed when the exact upper bound is below it: met from 23 of 24 and 31 of 36 (the 31 of KitSequential's curtailment), never at 12; clearly failed
+up to 2 of 12, 10 of 24, 19 of 36. For C2b the paired t multipliers are 4.666, 2.598 and 2.100: the first two the t quantiles at the nominal p of the z at 11 and 23 df,
+the last raised from 2.091 so that the two-sided rate over 10^6 null runs is 0.0500, as KitSequential raises its own last multiplier to 2.107.
+The cap is unchanged: a measure still undecided at 36 is not met. `LaminartCapabilityKit.zLooks`, `proportionVerdict`, `tBound`.
+
+The rule of Phase 3 (`KitSequentialRun`, the K = 12 and later runs) already spent alpha and is unchanged. C3's percentile bootstrap at 12, 24 and 36 has the same
+repeated-look inflation and is not corrected here; C4 has fixed stimuli.
+
+Rescored from the recorded SAMPLE lines, no circuit run (`LaminartRuleRescore`, `out/rescored-older-rules.tsv`): 35 blocks in the eight record files below, each old verdict re-derived
+from its own samples first (all equal the recorded one).
+
+| Recorded | Under the spent rule | Blocks |
+|---|---|---|
+| MET | MET (C2a at n = 24 or 36) | 4 |
+| MET | undecided at the recorded n (13 C2a, 2 C1) | 15 |
+| NOT MET | NOT MET | 14 |
+| NOT MET | undecided at the recorded n (a C2a at 4 of 12; the C2b redraw at n = 12) | 2 |
+
+No MET became NOT MET and no NOT MET became MET. The 15 MET blocks that became undecided stopped at 12 of 12 (or 22 of 24) passes, which met the bar at the first
+look under the fixed interval and does not under the spent one; they need more stimuli, which the files do not hold. The claims they carry (C1 and C2a at core5-cg4, g11n125 and the lever drops) are
+evidence at the level of 12 of 12 (chance 0.014 at a true 0.70), not the 0.025 the rule declared across its looks. Files: `c2b-redraw-core5-cg4.txt`, `c2b3-core5-cg4.txt`,
+`confirm-g11n125.txt`, `core5-cg4.txt`, `core5-sweep-and-scramble.txt`, `jho-c1c4-k6.txt`, `jho-c2b3-k6.txt`, `lever-drop-and-c2b-diag.txt`. The C2b blocks are NOT MET in every file, so the
+audit's expectation that no C2b verdict moves holds; the C1 and C2a MET blocks are where the rule matters.
 
 ## The setting
 
@@ -979,3 +1017,33 @@ Start family (K = 2, seven starts, both scenes). Blank scene: every start settle
 All 14 settles reached their stop (none at the cap), none diverged, and K = 2 meets every start on both scenes: no start is dropped from the K = 12 target or the verification, and part 2 stands in full. s0 ends 3.9e-4 from the rest, as it did in the diagnostic and in no other start; it is under the bar. The line-scene settles took t 2070 to 3100 against 1556 to 2037 at the rate stop; the run took 382 s against 325 s.
 
 The first run's other readings stand: blank sanity -0.0125078 at 1e-4. `Rdr101CalibrationTest` now fails on a rate-only stop of the line scene (start s1 would end at 1.89e-3) and on a gated 3e-3 value.
+
+
+### Phase 2 step 1 recomputed: eigenvalue and settle rule (lamina-82r.22, 2026-12-12)
+
+The third run's eigenvalues were read from a power iteration on the difference of two FP32 trajectories, which cannot see a perturbation a float state rounds away. The eigenvalue read +3.0e-6 at amplitude 1e-4, -0.0019436 at 1e-3, -0.0024251 at 3e-3 and -0.0029 at 3e-2: it depended on the amplitude, and the recorded reference was a point on that slope. The harness now takes the leading eigenvalue of the circuit's linearization (a direction kept in double, J v a finite difference of the circuit's own FP32 rate, eps 2e-2, check 1e-2; RDR-101 Calibration, A4) and calls a scene or start settled only when its end state is a stable equilibrium (largest rate at most 1e-4, leading Re mu decided and negative). The third run's file is kept as `out/rdr101-k2-reference-fp32bias.txt`; `out/rdr101-k2-reference.txt` is the recomputed reference (`rdr101-calibrate.sh reference - 8`, `lab-remote -c lab-m`, qwent, the Euler guard on, -Xmx12g, 328 s). The tables above are the old reading and stand as the record of it.
+
+Re mu at the fixed point (seed 101001, 40 rounds, every estimate decided; the base state is settled at t 2430.0 and its rate residual is 2.4e-7):
+
+| scene, circuit | eps | Re mu | the third run |
+|---|---|---|---|
+| line, whole | 2e-2 | **-0.0029118** | -0.0019436 (the target's reference) |
+| line, whole | 1e-2 | -0.0029096 | check, +0.08% of the 2e-2 value, not gated; the third run's 3e-3 check was -0.0024251 |
+| line, V2 alone, V1 held | 2e-2 | -0.0124647 | -0.0019522 |
+| blank, whole | 2e-2 | -0.0125078 | -0.0125078 |
+
+The part 1 bar for K = 12 is mu12 <= mu2 / 2 = -0.0014559 (it was -0.0009718 on the old value). On the same state, outside the reference run: eps 3e-2 reads -0.0029094 and 5e-2 -0.003085 (the nonlinearity), and 1e-3 reads -0.002742, 6% low, because the Euler guard limits the probe step to 0.25 on this scene (s's decay rate bound delta_s (1 + 2 sum T- s) is above 2 at a step of 1) and the rounding of the rate difference, the state's rounding step over that step, is then a few per cent of this slow mode at that eps. V2 alone, with V1 held, reads the z leak of eq 20 (-0.0125) which suggests the slow mode lives in the V1 and V2 loop (inferred).
+
+Start family (K = 2, seven starts, both scenes). The times to the stop and the states are the third run's to every digit the file holds (K = 2 is unchanged), and all 14 end states are stable equilibria. The rate residual on the line scene is 2.4e-7 for every start, one rounding step of the probe, and 9.97e-6 to 9.99e-6 on the blank scene, where the rate rule stops at 1e-5. The leading Re mu of each end state:
+
+| start | blank | line | line, maxDev against rest |
+|---|---|---|---|
+| u0.4 | -0.0125078 stable | -0.0029117 stable | 4.9e-7 |
+| u0.67 | -0.0125079 stable | -0.0029121 stable | 3.9e-7 |
+| u0.9 | -0.0125078 stable | -0.0029121 stable | 6.1e-7 |
+| s0 | -0.0125078 stable | -0.0029293 stable | 3.9e-4 |
+| s1 | -0.0125079 stable | -0.0029121 stable | 3.3e-5 |
+| s2 | -0.0125078 stable | -0.0029118 stable | 2.9e-5 |
+| s3 | -0.0125077 stable | -0.0029117 stable | 4.5e-6 |
+
+s0's line end state is 3.9e-4 from the rest state. By this measure it is stable (Re mu -0.0029293, 0.6% from the rest's) with its rate at the probe's floor, so it is not a saddle; whether it is a second equilibrium or a point the float state cannot leave, the rate at it being under the floor, this measure cannot say. No start is unstable, unresolved or moving, so no start is dropped from the K = 12 target and part 2 stands in full.

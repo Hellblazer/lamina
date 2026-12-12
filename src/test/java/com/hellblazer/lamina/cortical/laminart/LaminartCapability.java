@@ -44,7 +44,7 @@ import java.util.function.Supplier;
  * above 0.2 in V2 plane 1 (gap stimuli), and no cell of V1 or V2 in either plane at Chebyshev distance 3 or more from the line's
  * bounding box is above 0.2. Met when the exact 95% lower bound on the pass probability is at least 0.70.
  * <li>C2b, path among distractors (the association-field design of Boutin et al. 2021 and of Field, Hayes and Hess, on a
- * two-orientation lattice). 20 x 48 lattice, a horizontal path of 5 bars (4 cells long, 2 thick, spacing 8) among 24
+ * two-orientation lattice). 20 x 48 lattice, a horizontal path of 5 bars (4 cells long, 2 thick, spacing 8) among 18
  * distractor bars of random angle. Path jitter beta turns each path bar by plus or minus beta (random sign); distractors are
  * identical across beta. Element response: mean over the element's pixels of the larger V2 [z]+ of the two planes. Delta(beta) =
  * mean path response minus mean distractor response per stimulus. Met when the 95% t interval of Delta(0) is above 0 and the
@@ -472,13 +472,16 @@ final class LaminartCapability {
     }
 
     /** Mean with a two-sided 95% t interval. */
-    static Ci tCi(double[] x) {
+    static Ci tCi(double[] x) { return tCi(x, Double.NaN); }
+
+    /** Mean with the interval {@code mean +- multiplier x se}; a NaN multiplier is the 95% t quantile (the fixed-n interval). */
+    static Ci tCi(double[] x, double multiplier) {
         int n = x.length;
         double m = Arrays.stream(x).average().orElse(Double.NaN);
         if (n < 2) return new Ci(m, Double.NaN, Double.NaN, n);
         double ss = 0;
         for (double v : x) ss += (v - m) * (v - m);
-        double se = Math.sqrt(ss / (n - 1) / n), h = t975(n - 1) * se;
+        double se = Math.sqrt(ss / (n - 1) / n), h = (Double.isNaN(multiplier) ? t975(n - 1) : multiplier) * se;
         return new Ci(m, m - h, m + h, n);
     }
 
@@ -502,12 +505,15 @@ final class LaminartCapability {
     }
 
     /** Exact (Clopper-Pearson) lower end of a two-sided 95% interval for k passes of n. */
-    static double cpLower(int k, int n) {
+    static double cpLower(int k, int n) { return cpLower(k, n, .025); }
+
+    /** The exact lower end at one-sided level {@code alpha}: the p at which P(X >= k) equals alpha. */
+    static double cpLower(int k, int n, double alpha) {
         if (k <= 0) return 0;
         double lo = 0, hi = 1;
         for (int i = 0; i < 60; i++) {
             double p = (lo + hi) / 2;
-            if (binomUpperTail(k, n, p) < .025) lo = p;
+            if (binomUpperTail(k, n, p) < alpha) lo = p;
             else hi = p;
         }
         return (lo + hi) / 2;
@@ -669,6 +675,14 @@ final class LaminartCapability {
             double lo = cpLower(pass, n);
             boolean ok = lo >= P_LOWER;
             line("  %-9s pass %d/%d, exact 95%% lower bound %.3f -> %s", name, pass, n, lo, ok ? "met" : "NOT met");
+            met &= ok;
+        }
+
+        /** A family of a sequential run: the exact lower bound at the one-sided level {@code alpha} its last look spent. */
+        void family(String name, int pass, int n, double alpha) {
+            double lo = cpLower(pass, n, alpha);
+            boolean ok = lo >= P_LOWER;
+            line("  %-9s pass %d/%d, exact lower bound at one-sided level %.4f: %.3f -> %s", name, pass, n, alpha, lo, ok ? "met" : "NOT met");
             met &= ok;
         }
     }

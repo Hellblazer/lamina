@@ -24,8 +24,8 @@ readings. D3 is an option at each reading; print is still the default, and print
 
 - W1 (word chunking): a presented word, "1-2-3" or "1-4-5", activates its own chunk over the single-item chunks and over the rival word that shares item 1.
 - W2a (restoration): the middle item is replaced by noise, and the missing item is perceived and the word's chunk wins. W2a-D uses the paper's deterministic one-fifth noise; W2a-R uses the paper's random per-step noise.
-- W2b (no restoration under silence): the middle item is replaced by silence, and that item is never perceived.
-- W2c (the word chunk survives silence): the middle item is replaced by silence, and the word's chunk still wins. Outside the bar.
+- W2b (no restoration under silence): the middle item is replaced by silence, that item is never perceived, and the items on either side of it are (items 1 and 3; the present half was added 2026-12-12).
+- W2c (the word chunk drives the resonance under silence): the middle item is replaced by silence, and the word's chunk is the most active cell while the final item resonates. Outside the bar. (Until 2026-12-12 W2c read the largest chunk at 600 ms.)
 - W3 (backward effect): two words share a prefix and a noise draw and differ only in the final item, and each restores its own word. W3-D and W3-R are the deterministic and random noise versions.
 - W4a (bounded): activity stays within its limits under long random input, including amplified input.
 - W4b (noise alone makes no chunk): a 50 ms burst of noise on its own raises no chunk above the chunk threshold. Outside the bar.
@@ -61,17 +61,25 @@ draws afresh, as the first scoring did, and at a smaller step the integrated var
 (`CartwordCapabilityTest.randomNoiseIntegratedVarianceDoesNotDependOnTheStep`). The first scoring and every record below were made
 at dt = 0.0025 and stand. OR-19 is recorded here; the OR list in RDR-093 is not amended.
 
-Statistic. Wilson 95% interval of the pass proportion k/n. Bar: 0.90. PASS when the interval's lower end is at least 0.90, FAIL when
-its upper end is below 0.90. Otherwise another round of 50 trials is drawn (25 pairs for W3), up to 400. Looks are at most eight; every
-decision here was made at one or two looks and far from the bar, so the repeated looks do not change a verdict.
+Statistic. Wilson interval of the pass proportion k/n. Bar: 0.90. PASS when the interval's lower end is at least 0.90, FAIL when
+its upper end is below 0.90. Otherwise another round of 50 trials is drawn (25 pairs for W3), up to 400. Looks are at most eight (sixteen
+for W3). The first rule used z = 1.96 at every look; that makes the chance of a PASS at a true proportion of 0.90 equal to 0.062 with
+rounds of 50 and 0.075 with rounds of 25 pairs, against the 0.025 a 95% interval promises at each side, and the chance of a FAIL 0.096 and 0.127.
+Since 2026-12-12 (lamina-x0u) the looks spend alpha by the spending function of `KitSequential` (RDR-101 R12): look k of K takes the
+two-sided boundary z_k of the Lan-DeMets recursion at information fraction k/K, which is 5.54 at the first of eight looks, 3.21 at the
+third and 2.10 at the last (7.84 at the first of sixteen). The chance of a PASS at 0.90 is then 0.019 and 0.020 and of a FAIL 0.031 and
+0.032 (`CartwordCapabilityTest.spendingKeepsTheChanceOfAFalsePassNearItsNominalRate`, 200,000 seeded replicates). A PASS therefore
+needs more trials than before: 50 of 50 no longer decides at the first look (the interval at z = 5.54 reaches 0.62), 150 of 150 decides
+at the third, and 125 of 125 pairs at the fifth look of W3. W4c is one deterministic run repeated and keeps its fixed interval; the
+repeats only show that it held.
 
 | Id | Claim | Citation | Trial and pass rule |
 |---|---|---|---|
 | W1 | A presented word activates the chunk for that list over its sub-lists (the singletons) and over the rival list that shares item 1. | Sec. IV, Fig 3 p. 448: the singleton chunk for item 1 is most active at first and is masked by the 1-2-3 chunk as items 2 and 3 arrive | "1-2-3" or "1-4-5", jittered. Pass: the word's chunk wins. |
 | W2a | With the middle item replaced by noise, the missing item is restored in working memory and the word chunk wins. | Sec. IV D 1, Fig 6 p. 450: "1-*-3" gives resonant activity 1-2-3, including the excised item 2; Sec. IV D 2, Fig 7 p. 451, the same for "1-*-5" and item 4 | "1-*-3" and "1-*-5", noise DET or RANDOM. Pass: the word's chunk wins, its middle item is perceived, and neither of the rival word's items is perceived (RDR-093's restoration criterion). |
-| W2b | With silence in place of the item, there is no restoration. | Sec. IV C, Fig 5 p. 450: "1-_-3" leaves a break in the resonant activity, the silence gap listeners perceive | "1-_-3" and "1-_-5". Pass: the middle item is never perceived. |
-| W2c | Under silence the word chunk still wins. | Sec. IV C: the 1-2-3 chunk, by its larger masking coefficients, still inhibits the singletons despite the missing item | Same trials as W2b. Pass: the word's chunk wins. |
-| W3 | The final item decides which word is restored for the same prefix and the same noise. | Sec. IV D 2: the correct item is restored entirely by the future context the final item provides; introduction summary: restoration appears only after the final portion of the input has been presented | A pair shares timings and the noise draw and differs in the final item (3 or 5). Pass: both members of the pair restore their own word. Reported: restored item first perceived after the final item's onset. |
+| W2b | With silence in place of the item, there is no restoration. | Sec. IV C, Fig 5 p. 450: "1-_-3" leaves a break in the resonant activity of items 1 and 3, the silence gap listeners perceive | "1-_-3" and "1-_-5". Pass: the middle item is never perceived and items 1 and 3 (or 5) are. |
+| W2c | Under silence the word chunk becomes the most active cell and its feedback drives the resonance of items 1 and 3. | Sec. IV C: the 1-2-3 chunk "becomes the most active cell" and, by its larger masking coefficients, still inhibits the singletons despite the missing item; its feedback gives a resonant wave of items 1 and 3 with a break | Same trials as W2b. Pass: at some whole ms the word's chunk is the largest C^L and above gamma_L while C^I of the final item is above 0.5, and the middle item is never perceived. |
+| W3 | The final item decides which word is restored for the same prefix and the same noise. | Sec. IV D 2: the correct item is restored entirely by the future context the final item provides; introduction summary: restoration appears only after the final portion of the input has been presented | A pair shares timings and the noise draw and differs in the final item (3 or 5); pair i of the test is drawn from the seed of index i. Pass: both members of the pair restore their own word. Reported: restored item first perceived after the final item's onset. |
 | W4a | Activity stays bounded. | Not a printed claim; the shunting form's ceilings, and Sec. IV B (habituation stops perseveration) | 1500 ms of random items, noise segments and amplitude 1, 2, 4 or 10 times the setting's; sometimes all five items at once. Pass: every value finite, activities in [0, 1], C^L in [-1, 1], gates in [0, 1], to 1e-3. |
 | W4b | Noise alone makes no chunk. | Ours, not the paper's. Sec. IV D 1 says only that noise gives a small response in the item layer | A 50 ms noise burst, DET or RANDOM, nothing else. Pass: every C^L stays at or below gamma_L. |
 | W4c | No input, no activity. | Ours | 1500 ms of zero input. Pass: every state value is bit-identical to its start. A single deterministic run: the stopping rule repeats it to n = 35 and the interval says nothing beyond "it held". |
@@ -90,6 +98,8 @@ gained the count of trials with a perceived item. Neither changed a pass or fail
 run, whose A and P rows reproduce the first run's counts.
 
 ## Results
+
+This section is the first rule's record: z = 1.96 at every look, W2c at 600 ms, W3's pairs seeded from `from / 2 + p`. The corrected record is under "Corrections of 2026-12-12".
 
 `out/verdicts.tsv` holds every row, with the diagnostics. Proportion k/n and Wilson 95% interval.
 
@@ -202,13 +212,52 @@ On the kit at the printed setting, cARTWORD chunks words reliably, restores a ma
 the competing chunks exactly tied (the paper's one-fifth equivalent), does not restore under silence, and stays bounded. Under the paper's
 own random noise the final item does not decide the word. That claim is not met at either setting, with or without D1.
 
+## Corrections of 2026-12-12 (lamina-x0u)
+
+A readout audit found three defects in this harness. Each is corrected in the code. The first record above is kept as it was made; the
+corrected record is `out/verdicts-corrected.tsv` (A, P, A+D1, P+D1) and `out/verdicts-d3-corrected.tsv` (A+D3:0.03, P+D3:0.03, P+D3:0.04:h0.005),
+the declared stream rerun under the corrected harness (about 20 s per file on the laptop).
+
+W3 pair seeds. Pair p of a round was drawn from `seedFor("W3" + noise, from / 2 + p)`, but a round of 25 pairs advances `from` by 25, so round 2 drew
+seeds 12 to 36 and repeated 13 of round 1's 25 pairs. The recorded 50 of 50 W3 PASS rows rested on 37 different pairs (Wilson lower end 0.906, not
+0.929). Pairs are now drawn from `from + p`; `CartwordCapabilityTest.w3RoundsHoldDifferentPairs` checks that two rounds hold 50 different pairs. Round 1 is
+unchanged, so every W3 row that stopped at 25 pairs stands.
+
+W2c and W2b readouts. The paper (Sec. IV C) has the 1-2-3 chunk become the most active cell, and its feedback drives a resonance of items 1 and 3 with a
+break. W2c read the largest C^L at 600 ms instead, which measures how long the chunk's lead lasts and so depends on the stop time. It now passes a trial
+when the word's chunk is the largest C^L and above gamma_L at some whole ms at which C^I of the final item is above 0.5, and the middle item is never
+perceived. W2b gained its present half beside the absent one: items 1 and 3 (5) are perceived. Counts on the first 50 trials of the declared stream:
+
+| W2c, first 50 trials | A | P | A+D1 | P+D1 | A+D3:0.03 | P+D3:0.03 | P+D3:0.04:h0.005 |
+|---|---|---|---|---|---|---|---|
+| old reading (largest C^L at 600 ms) | 9 | 39 | 19 | 50 | 50 | 50 | 32 |
+| new reading | 9 | 39 | 20 | 50 | 50 | 50 | 32 |
+
+Only A+D1 moves, 19 to 20 of 50, still FAIL. W2b's present half holds in 50 of 50 at every setting. In the trials the chunk loses (A, P, A+D1) it wins and
+re-excites item 1, then is spent before the final item resonates, which is what the old count also saw.
+
+Looks that spend alpha. See Statistic above for the rule and its error rates. Rescored from the recorded counts alone (`CartwordCapabilityRescore`, `out/rescored-counts.tsv`,
+108 rows): 33 PASS rows recorded at 50 of 50 (W1, W2a, W4a) are not decided at their first look and need the third; the two P+D3:0.03 W3 FAIL rows
+at 14 and 15 of 25 pairs are undecided at that look (their intervals at z = 7.84 reach above 0.90); the 29 FAIL rows decided at a single look stand; the 11 W4c rows
+are unchanged; 33 rows are left to the corrected run (32 of W2b, W2c and W3, which changed their measure, and one W4a row of 99 of 100 whose per-round counts are not kept). The corrected run then draws the further rounds
+the new rule asks for. All 70 verdicts of the first record come out the same, PASS or FAIL; the counts differ because more trials were drawn:
+
+- every PASS row that stopped at 50 of 50 now stops at 150 of 150 (W1, W2a-D, W2b, W4a at A) or 125 of 125 pairs (W3-D) at an interval of [0.936, 1.000] or [0.910, 1.000];
+- W2c at P is 257 of 300 [0.803, 0.898] FAIL, decided at the sixth look, where the first rule decided 39 of 50 FAIL at the first;
+- W4a is no longer 50 of 50 at the printed readings: 149 of 150 at P, 147 of 150 [0.902, 0.996] at P+D1, 149 of 150 at P+D3:0.03 and 148 of 150 at P+D3:0.04:h0.005 (the excursion bound is 1e-3,
+  and the first rule's 50 trials at P+D1 had a worst excursion of 9.6e-4). All PASS, the P+D1 lower end only just above the bar;
+- W2a-D under P+D3:0.03 is 30 of 50 FAIL as before; W3 under P+D3:0.03 is 32 and 30 of 50 pairs FAIL (14 and 15 of 25 before).
+
+The kit's older rules in `docs/laminart/capability` had the same defect and are corrected alike; see its README.
+
 ## Files and reproduction
 
 - `src/test/java/com/hellblazer/lamina/cortical/cartword/CartwordCapability.java`: the harness (declarations as code, sequential Wilson scoring, one `main`).
 - `CartwordCapabilityTrace.java` (same package): per-20-ms traces for the diagnoses above.
-- `CartwordCapabilityTest.java` (same package): the instrument, print as default, D1 not vacuous, one round of W1/W2a-D/W2b/W4c, and the recorded verdicts re-derived from their counts.
+- `CartwordCapabilityTest.java` (same package): the instrument, print as default, D1 not vacuous, one round of W1/W2a-D/W2b/W4c, the recorded verdicts re-derived from their counts, and (lamina-x0u) the W3 seeds, the W2c and W2b readouts, the looks' boundaries, the false-verdict rates by simulation, and the corrected record.
+- `CartwordCapabilityRescore.java` (same package): the first rule's rows rescored from their counts, `out/rescored-counts.tsv`.
 - `src/main/java/com/hellblazer/lamina/cortical/cartword/Departures.java`, and the departure constructor of `CartwordCircuit`.
-- `run.sh`, `out/baseline.tsv` (first run, A and P), `out/verdicts.tsv` (second run: A, P, A+D1, P+D1), `out/verdicts-d3.tsv` (second pass: A+D3:0.03, P+D3:0.03).
+- `run.sh`, `out/baseline.tsv` (first run, A and P), `out/verdicts.tsv` (second run: A, P, A+D1, P+D1), `out/verdicts-d3.tsv` (second pass: A+D3:0.03, P+D3:0.03), `out/verdicts-d3p.tsv` (P+D3:0.04:h0.005), and under the corrected harness `out/verdicts-corrected.tsv`, `out/verdicts-d3-corrected.tsv` and `out/rescored-counts.tsv`.
 - `CartwordCapabilityLockin.java` (same package): the lock-in diagnosis of the second pass; `-Dcw.salt=cal` draws the calibration stream, `-Dcw.only=W1,W2a` restricts the tests run.
 
 ```

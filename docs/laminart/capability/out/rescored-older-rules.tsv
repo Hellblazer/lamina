@@ -1,0 +1,36 @@
+file	line	measure	setting	n	old	new	detail
+c2b-redraw-core5-cg4.txt	11	c2b-redraw	core5-cg4	36	NOT MET	NOT MET	straddles at the cap
+c2b3-core5-cg4.txt	11	c2b-redraw	core5-cg4	12	NOT MET	UNDECIDED	undecided at n = 12
+confirm-g11n125.txt	159	c2a	g11n125	24	MET	UNDECIDED	joint undecided at n = 24 (22 passes);
+confirm-g11n125.txt	216	c1	g11n125	12/12/12/18	MET	UNDECIDED	speckle undecided at n = 12 (12 passes); strip undecided at n = 12 (12 passes); offset undecided at n = 12 (12 passes); decay undecided at n = 18 (17 passes);
+confirm-g11n125.txt	277	c2b	g11n125	12	NOT MET	NOT MET	a contrast reversed at n = 12
+core5-cg4.txt	40	c2a	core5-cg4-drop-wp	12	NOT MET	NOT MET	joint not met at 12 (0 of 12);
+core5-cg4.txt	93	c1	core5-cg4	12/12/12/12	MET	UNDECIDED	speckle undecided at n = 12 (12 passes); strip undecided at n = 12 (12 passes); offset undecided at n = 12 (12 passes); decay undecided at n = 12 (12 passes);
+core5-cg4.txt	149	c2a	core5-cg4-drop-tp1	12	MET	UNDECIDED	joint undecided at n = 12 (12 passes);
+core5-cg4.txt	169	c2a	core5-cg4-drop-gam	12	NOT MET	NOT MET	joint not met at 12 (0 of 12);
+core5-cg4.txt	211	c2a	core5-cg2	12	MET	UNDECIDED	joint undecided at n = 12 (12 passes);
+core5-cg4.txt	231	c2a	core5-cg4-drop-lam	12	NOT MET	NOT MET	joint not met at 12 (0 of 12);
+core5-cg4.txt	251	c2a	core5-cg3	12	MET	UNDECIDED	joint undecided at n = 12 (12 passes);
+core5-cg4.txt	271	c2b	core5-cg4	36	NOT MET	NOT MET	straddles at the cap
+core5-sweep-and-scramble.txt	13	c2a	core5	12	MET	UNDECIDED	joint undecided at n = 12 (12 passes);
+core5-sweep-and-scramble.txt	82	c2a	core5-cg4	12	MET	UNDECIDED	joint undecided at n = 12 (12 passes);
+core5-sweep-and-scramble.txt	124	c2a	core5-cg6	36	MET	MET	joint met at 36;
+core5-sweep-and-scramble.txt	168	c2a	core5-cg11	24	MET	MET	joint met at 24;
+core5-sweep-and-scramble.txt	200	c2a	core5-cg8	36	MET	MET	joint met at 36;
+core5-sweep-and-scramble.txt	255	c2a	core5-cg14	24	MET	MET	joint met at 24;
+jho-c1c4-k6.txt	1	c1	core5-cg4	12/12/6/12	NOT MET	NOT MET	speckle not met at 12 (0 of 12); strip not met at 12 (0 of 12); offset undecided at n = 6 (0 passes); decay undecided at n = 12 (12 passes);
+jho-c1c4-k6.txt	50	c2a	core5-cg4	12	NOT MET	NOT MET	joint not met at 12 (0 of 12);
+jho-c2b3-k6.txt	11	c2b-redraw	core5-cg4	24	NOT MET	NOT MET	a contrast reversed at n = 24
+lever-drop-and-c2b-diag.txt	12	c2a	drop-wp	12	NOT MET	UNDECIDED	joint undecided at n = 12 (4 passes);
+lever-drop-and-c2b-diag.txt	68	c2a	drop-H	12	MET	UNDECIDED	joint undecided at n = 12 (12 passes);
+lever-drop-and-c2b-diag.txt	124	c2a	drop-lam	24	NOT MET	NOT MET	joint not met at 24 (9 of 24);
+lever-drop-and-c2b-diag.txt	192	c2a	drop-cg	24	NOT MET	NOT MET	joint not met at 24 (9 of 24);
+lever-drop-and-c2b-diag.txt	260	c2a	drop-wm	24	MET	UNDECIDED	joint undecided at n = 24 (22 passes);
+lever-drop-and-c2b-diag.txt	328	c2a	g11n125	24	MET	UNDECIDED	joint undecided at n = 24 (22 passes);
+lever-drop-and-c2b-diag.txt	396	c2a	drop-tp1	36	NOT MET	NOT MET	joint not met at 36 (19 of 36);
+lever-drop-and-c2b-diag.txt	476	c2a	drop-psi	12	MET	UNDECIDED	joint undecided at n = 12 (12 passes);
+lever-drop-and-c2b-diag.txt	532	c2a	drop-tp2	24	MET	UNDECIDED	joint undecided at n = 24 (22 passes);
+lever-drop-and-c2b-diag.txt	600	c2a	drop-tm	24	MET	UNDECIDED	joint undecided at n = 24 (22 passes);
+lever-drop-and-c2b-diag.txt	668	c2a	drop-phi	24	MET	UNDECIDED	joint undecided at n = 24 (22 passes);
+lever-drop-and-c2b-diag.txt	736	c2a	print	12	NOT MET	NOT MET	joint not met at 12 (0 of 12);
+lever-drop-and-c2b-diag.txt	792	c2a	drop-gam	12	NOT MET	NOT MET	joint not met at 12 (0 of 12);

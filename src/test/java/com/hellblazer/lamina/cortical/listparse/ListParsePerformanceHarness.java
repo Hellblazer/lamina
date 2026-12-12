@@ -200,8 +200,10 @@ final class ListParsePerformanceHarness {
     }
 
     /**
-     * The seed of a cell: a function of (base seed, list length, noise, repeats) only, so two variants of the circuit on
-     * the same cell see the same lists and the same noise.
+     * The seed of a cell: a function of (base seed, list length, noise, repeats) only. Two motor variants of the same circuit
+     * on the same cell see the same lists and the same noise. Circuits with another number of cells do not: the noise is one
+     * Gaussian per cell per list, drawn from one stream, so the plain circuit (10 cells), the rank circuits (40 to 50) and
+     * the learned circuit (80) see different noise from the same seed. No paired comparison across those arms relies on shared noise.
      */
     static long cellSeed(long baseSeed, Condition c) {
         return mix(baseSeed, c.length() * 1_000_003L + Float.floatToIntBits(c.noiseSd()), c.repeats() + 1L);

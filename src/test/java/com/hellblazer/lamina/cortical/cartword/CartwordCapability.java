@@ -13,12 +13,16 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.function.IntFunction;
 
+import com.hellblazer.lamina.cortical.laminart.KitSequential;
+
 /**
  * cARTWORD capability harness (lamina-1eg). The declarations are in docs/cartword/capability/README.md and were
  * written before any run. Each test draws randomized trials in rounds of {@link #ROUND} members of one batch,
- * scores them, and stops as soon as the Wilson 95% interval of the pass proportion lies wholly on one side of
- * the bar {@link #BAR} (sequential stopping), or at {@link #MAX} trials. Trial i of test T is drawn from a seed
- * mixed from T and i alone, so a longer run contains the shorter one.
+ * scores them, and stops as soon as the Wilson interval of the pass proportion lies wholly on one side of
+ * the bar {@link #BAR} (sequential stopping), or at {@link #MAX} trials. The interval's z is not 1.96 at every look:
+ * the looks spend alpha by the spending function of {@link KitSequential} (lamina-x0u; with a fixed 1.96 the chance of
+ * a PASS at a true proportion of the bar was 0.062 with rounds of 50 and 0.075 with rounds of 25 pairs, against 0.025).
+ * Trial i of test T is drawn from a seed mixed from T and i alone, so a longer run contains the shorter one.
  *
  * <p>Run: {@code CartwordCapability SETTINGS OUTFILE [THREADS]} where SETTINGS is a comma list of setting names.
  */
@@ -153,6 +157,8 @@ public final class CartwordCapability {
         float driveAtFinal; // 0.1 (X2 - X4) + 0.05 (X3 - X5) when the final item starts: positive favours chunk 6
         float maxExceed; // largest excursion outside the declared bounds
         boolean nonFinite;
+        /** W2c's reading: at some whole ms the word's chunk was the largest C^L and above gamma_L while C^I of the final item was above the percept threshold. */
+        boolean wordLeadsWithFinal;
         Obs() {
             java.util.Arrays.fill(firstCross, -1f);
         }
@@ -272,6 +278,15 @@ public final class CartwordCapability {
                     for (int j = 0; j < C; j++) {
                         o.clMax[j] = Math.max(o.clMax[j], c.upperAt(CartwordCircuit.CL + j, b));
                     }
+                    Trial tr = trials[b];
+                    if (!o.wordLeadsWithFinal && !Float.isNaN(tr.finalOnset)
+                            && c.lowerAt(CartwordCircuit.CI + WORDS[tr.word][2], b) > PERCEPT) {
+                        int word = chunkOf(tr.word), arg = 0;
+                        for (int j = 1; j < C; j++) {
+                            if (c.upperAt(CartwordCircuit.CL + j, b) > c.upperAt(CartwordCircuit.CL + arg, b)) arg = j;
+                        }
+                        o.wordLeadsWithFinal = arg == word && c.upperAt(CartwordCircuit.CL + word, b) > s.gammaL();
+                    }
                 }
             }
             if (checkBounds && step % 4 == 0) checkBounds(c.lower().state(), c.upper().state(), m, obs); // the buffers swap every step
@@ -318,10 +333,12 @@ public final class CartwordCapability {
 
     // ------------------------------------------------------------------ statistics
 
-    static double[] wilson(int k, int n) {
-        double p = (double) k / n, z2 = Z * Z;
+    static double[] wilson(int k, int n) { return wilson(k, n, Z); }
+
+    static double[] wilson(int k, int n, double z) {
+        double p = (double) k / n, z2 = z * z;
         double d = 1 + z2 / n, c = (p + z2 / (2 * n)) / d;
-        double h = Z * Math.sqrt(p * (1 - p) / n + z2 / (4.0 * n * n)) / d;
+        double h = z * Math.sqrt(p * (1 - p) / n + z2 / (4.0 * n * n)) / d;
         return new double[] {Math.max(0, c - h), Math.min(1, c + h)};
     }
 
@@ -331,27 +348,63 @@ public final class CartwordCapability {
         int[] round(Setting s, int from, StringBuilder diag);
     }
 
-    record Verdict(String test, String setting, int k, int n, double lo, double hi, String verdict, String diag) {
+    record Verdict(String test, String setting, int k, int n, double lo, double hi, String verdict, double z, String diag) {
         String line() {
-            return String.format("%s\t%s\t%d\t%d\t%.3f\t%.3f\t%.3f\t%s\t%s", test, setting, k, n, (double) k / n, lo,
-                                 hi, verdict, diag);
+            return String.format("%s\t%s\t%d\t%d\t%.3f\t%.3f\t%.3f\t%s\t%.3f\t%s", test, setting, k, n, (double) k / n, lo,
+                                 hi, verdict, z, diag);
         }
     }
 
+    static final String HEADER = "test\tsetting\tk\tn\trate\twilson_lo\twilson_hi\tverdict\tz\tdiagnostics";
+
+    /**
+     * The z of each look of a rule that adds {@code size} trials a round up to {@link #MAX}: KitSequential's boundaries at the information
+     * fractions size / MAX, 2 size / MAX, ..., 1. Eight looks for rounds of 50, sixteen for 25 pairs.
+     */
+    static double[] looksZ(int size) {
+        if (size < 1 || MAX % size != 0) throw new IllegalArgumentException("a round of " + size + " does not divide " + MAX);
+        int[] n = new int[MAX / size];
+        for (int k = 0; k < n.length; k++) n[k] = size * (k + 1);
+        return KitSequential.zAtLooks(n, MAX);
+    }
+
+    private static final java.util.Map<Integer, double[]> LOOKS = new java.util.concurrent.ConcurrentHashMap<>();
+
+    static double[] looks(int size) { return LOOKS.computeIfAbsent(size, CartwordCapability::looksZ); }
+
+    /** The verdict of the counts at look {@code look} (1-based) of a rule with rounds of {@code size}: PASS, FAIL or inconclusive. */
+    static String decide(int k, int n, int size, int look) {
+        double[] w = wilson(k, n, looks(size)[look - 1]);
+        return w[0] >= BAR ? "PASS" : w[1] < BAR ? "FAIL" : "inconclusive";
+    }
+
+    /** Scores a claim under the rule that spends alpha across the looks. */
     static Verdict score(String test, Setting s, Claim claim) {
-        int k = 0, n = 0;
+        return score(test, s, claim, true);
+    }
+
+    /**
+     * {@code spending} false is for a claim that is one deterministic run repeated (W4c): there is no sampling error to spend alpha on, and
+     * the fixed 1.96 interval only sets how many repeats the record shows.
+     */
+    static Verdict score(String test, Setting s, Claim claim, boolean spending) {
+        int k = 0, n = 0, look = 0;
         StringBuilder diag = new StringBuilder();
         double[] w;
+        double z = Z;
         String v;
-        int[] extra = null;
+        double[] zs = null;
         do {
             int[] r = claim.round(s, n, diag);
+            if (spending && zs == null) zs = looks(r[1]);
+            if (spending) z = zs[look];
+            look++;
             k += r[0];
             n += r[1];
-            w = wilson(k, n);
+            w = wilson(k, n, z);
             v = w[0] >= BAR ? "PASS" : w[1] < BAR ? "FAIL" : "inconclusive";
         } while (v.equals("inconclusive") && n < MAX);
-        return new Verdict(test, s.name(), k, n, w[0], w[1], v, diag.toString().replace('\n', ' '));
+        return new Verdict(test, s.name(), k, n, w[0], w[1], v, z, diag.toString().replace('\n', ' '));
     }
 
     // ------------------------------------------------------------------ the claims
@@ -422,20 +475,35 @@ public final class CartwordCapability {
         };
     }
 
-    /** W2b: silence replaces the middle item; the middle item is never perceived (no restoration). */
+    /**
+     * W2b: silence replaces the middle item. Its absent half: the middle item is never perceived (no restoration). Its present half: items 1
+     * and 3 are perceived (the silence breaks the percept, not the items on either side of it; Sec. IV C, Fig 5 p. 450: "1-_-3" leaves a
+     * break in the resonant activity of items 1 and 3).
+     */
     static Claim w2Silence() {
         return (s, from, diag) -> {
             Trial[] tr = draw("W2S", from, ROUND, (r, i) -> word(r, i % 2, Noise.NONE, true, 0));
             Obs[] o = run(s, tr, HORIZON_MS, false);
-            int k = 0;
+            int k = 0, absent = 0, present = 0;
             for (int i = 0; i < ROUND; i++) {
-                if (o[i].firstCross[WORDS[tr[i].word][1]] < 0f) k++;
+                int[] w = WORDS[tr[i].word];
+                boolean gap = o[i].firstCross[w[1]] < 0f, ends = o[i].firstCross[w[0]] >= 0f && o[i].firstCross[w[2]] >= 0f;
+                if (gap) absent++;
+                if (ends) present++;
+                if (gap && ends) k++;
             }
+            diag.append(String.format("middleNeverPerceived %d/%d, items1and3Perceived %d/%d; ", absent, ROUND, present, ROUND));
             return new int[] {k, ROUND};
         };
     }
 
-    /** W2c: silence replaces the middle item; the word chunk is still the largest at 600 ms (Sec. IV C, Fig 5). */
+    /**
+     * W2c: silence replaces the middle item and the word's chunk drives the resonance of the items on either side of it (Sec. IV C: the 1-2-3
+     * chunk "becomes the most active cell" and its feedback gives a resonance of items 1 and 3 with a break). Pass: at some whole ms the word's
+     * chunk is the largest C^L and above gamma_L while C^I of the final item is above the percept threshold, and the middle item is never
+     * perceived. Until lamina-x0u W2c read the largest C^L at 600 ms, which measures how long the chunk's lead lasts and so depends on the
+     * stop time.
+     */
     static Claim w2SilenceChunk() {
         return (s, from, diag) -> {
             Trial[] tr = draw("W2S", from, ROUND, (r, i) -> word(r, i % 2, Noise.NONE, true, 0));
@@ -443,7 +511,7 @@ public final class CartwordCapability {
             int k = 0;
             float latestWin = 0f, earliestLoss = 1e9f;
             for (int i = 0; i < ROUND; i++) {
-                if (largestIs(o[i], chunkOf(tr[i].word), s.gammaL())) {
+                if (o[i].wordLeadsWithFinal && o[i].firstCross[WORDS[tr[i].word][1]] < 0f) {
                     k++;
                     latestWin = Math.max(latestWin, tr[i].finalOnset);
                 } else {
@@ -457,19 +525,27 @@ public final class CartwordCapability {
     }
 
     /**
+     * The trials of W3 for pairs {@code from} to {@code from + pairs - 1}: members 2p and 2p+1 share timings and the noise stream and differ in
+     * the final item only. Pair p is drawn from the seed of its own index, so two rounds hold different pairs (until lamina-x0u the index was
+     * from / 2 + p, and a round of 25 pairs advances from by 25, so round 2 repeated 13 of round 1's 25 pairs).
+     */
+    static Trial[] w3Trials(Noise noise, int from, int pairs) {
+        Trial[] tr = new Trial[2 * pairs];
+        for (int p = 0; p < pairs; p++) {
+            tr[2 * p] = word(new SplittableRandom(seedFor("W3" + noise, from + p)), WORD_A, noise, false, 0);
+            tr[2 * p + 1] = word(new SplittableRandom(seedFor("W3" + noise, from + p)), WORD_B, noise, false, 0);
+        }
+        return tr;
+    }
+
+    /**
      * W3: the same prefix and the same noise draw followed by 3 and by 5; each restores its own word. Members 2i and
      * 2i+1 share timings and the noise stream; they differ in the final item only.
      */
     static Claim w3(Noise noise) {
         return (s, from, diag) -> {
             int pairs = ROUND / 2;
-            Trial[] tr = new Trial[ROUND];
-            for (int p = 0; p < pairs; p++) {
-                Trial a = word(new SplittableRandom(seedFor("W3" + noise, from / 2 + p)), WORD_A, noise, false, 0);
-                Trial b = word(new SplittableRandom(seedFor("W3" + noise, from / 2 + p)), WORD_B, noise, false, 0);
-                tr[2 * p] = a;
-                tr[2 * p + 1] = b;
-            }
+            Trial[] tr = w3Trials(noise, from, pairs);
             Obs[] o = run(s, tr, HORIZON_MS, false);
             int k = 0, same = 0, late = 0, lateOf = 0;
             for (int p = 0; p < pairs; p++) {
@@ -552,15 +628,19 @@ public final class CartwordCapability {
             add(t, "W3 backward effect, noise random per step", s, w3(Noise.RANDOM));
             add(t, "W4a bounded and finite", s, w4Bounded());
             add(t, "W4b noise alone makes no chunk", s, w4NoChunkFromNoise());
-            add(t, "W4c rest stays exactly at rest", s, w4Rest());
+            add(t, "W4c rest stays exactly at rest", s, w4Rest(), false);
         }
         return t;
     }
 
     private static void add(List<java.util.concurrent.Callable<Verdict>> t, String test, Setting s, Claim claim) {
+        add(t, test, s, claim, true);
+    }
+
+    private static void add(List<java.util.concurrent.Callable<Verdict>> t, String test, Setting s, Claim claim, boolean spending) {
         boolean wanted = ONLY.isEmpty();
         for (String prefix : ONLY.split(",")) wanted |= !prefix.isEmpty() && test.startsWith(prefix);
-        if (wanted) t.add(() -> score(test, s, claim));
+        if (wanted) t.add(() -> score(test, s, claim, spending));
     }
 
     public static void main(String[] args) throws Exception {
@@ -571,7 +651,7 @@ public final class CartwordCapability {
         int threads = args.length > 2 ? Integer.parseInt(args[2]) : Runtime.getRuntime().availableProcessors();
         ExecutorService ex = Executors.newFixedThreadPool(threads);
         List<String> lines = new ArrayList<>();
-        lines.add("test\tsetting\tk\tn\trate\twilson_lo\twilson_hi\tverdict\tdiagnostics");
+        lines.add(HEADER);
         try {
             List<Future<Verdict>> fs = new ArrayList<>();
             for (var t : tasks(settings, false)) fs.add(ex.submit(t));

@@ -12,7 +12,9 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Random;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.BiPredicate;
 import java.util.function.Supplier;
 
@@ -23,7 +25,8 @@ import static com.hellblazer.lamina.cortical.laminart.LaminartCapability.*;
  * V2, built with {@link LaminartCircuit.Options}), the same scenes, the same scoring and the same pass rules as the FP64
  * copy; only the driver differs. A run steps the kit at dt 0.1 (K = 12: its first 40 steps at 0.0125, {@link KitSchedule}) until the largest per-step |dz|/dt over both areas is at
  * most the tolerance, a stop rule holds, or the cap (t 2500; 1500 for the C1 starts). Sampling is sequential: 12 samples,
- * then 12 more while a verdict straddles its bar, to 36.
+ * then 12 more while a verdict straddles its bar, to 36; C1, C2a and C2b spend alpha across those looks by {@link KitSequential}'s
+ * function (lamina-x0u), C3's bootstrap rule does not.
  *
  * <p>Run: {@code LaminartCapabilityKit SETTING MEASURES SEED THREADS [OUTFILE]}, MEASURES a comma list of c1, c2a, c2b, c2b2 (the redraw of 2026-12-10, {@link LaminartC2bRedraw}), c2b3 (the same redraw at the old 20 x 48 scale), c3,
  * c4. The setting is a {@link LaminartCapability#parse} spec; levers the kit has no option for (wrap, attention gains)
@@ -248,11 +251,49 @@ final class LaminartCapabilityKit {
         out.addAll(pmap(idx, f::at, threads));
     }
 
-    /** 1 verdict met, -1 clearly failed, 0 straddling: a proportion against the 0.70 bar. */
-    static int proportionVerdict(int pass, int n) {
-        if (cpLower(pass, n) >= P_LOWER) return 1;
-        double upper = 1 - cpLower(n - pass, n);
-        return upper < P_LOWER ? -1 : 0;
+    // The older rules look at 12, 24 and 36 samples (C1's offset and decay families every 6). Until lamina-x0u each look used a fixed 95% interval, which
+    // made the chance of a false verdict 0.036 against 0.022 for the proportions and 0.054 against 0.025 for each C2b contrast. Each look now spends alpha
+    // by the spending function of KitSequential (the O'Brien-Fleming type of RDR-101 R12), the information fraction of a look being n / MAX.
+
+    private static final Map<Integer, double[]> Z_LOOKS = new ConcurrentHashMap<>();
+    private static final Map<Long, Integer> PROPORTION = new ConcurrentHashMap<>();
+
+    /** The looks of a rule that adds {@code step} samples at a time: 12, 24, 36 or 6, 12, ..., 36. */
+    static int[] looks(int step) {
+        if (step != 12 && step != 6) throw new IllegalArgumentException("step " + step);
+        int[] n = new int[MAX / step];
+        for (int k = 0; k < n.length; k++) n[k] = step * (k + 1);
+        return n;
+    }
+
+    /** The z boundary at each look of the rule with this step (KitSequential's spending). */
+    static double[] zLooks(int step) { return Z_LOOKS.computeIfAbsent(step, st -> KitSequential.zAtLooks(looks(st), MAX)); }
+
+    /** The one-sided level an exact bound uses at the look with {@code n} samples: the normal tail of that look's z. */
+    static double alphaAt(int n, int step) {
+        if (n % step != 0 || n < step || n > MAX) throw new IllegalArgumentException("n = " + n + " is not a look of step " + step);
+        return KitSequential.normalSf(zLooks(step)[n / step - 1]);
+    }
+
+    /** 1 verdict met, -1 clearly failed, 0 straddling: a proportion against the 0.70 bar, at the exact bound of the look with {@code n} samples. */
+    static int proportionVerdict(int pass, int n, int step) {
+        return PROPORTION.computeIfAbsent((long) step * 1_000_000 + n * 1_000L + pass, key -> {
+            double alpha = alphaAt(n, step);
+            if (cpLower(pass, n, alpha) >= P_LOWER) return 1;
+            return 1 - cpLower(n - pass, n, alpha) < P_LOWER ? -1 : 0;
+        });
+    }
+
+    /**
+     * The t multipliers of the C2b rules at 12, 24 and 36 samples (df 11, 23, 35). The first two are the t quantiles of the nominal p of
+     * {@link #zLooks} at their df, the last raised from 2.0907 to 2.100 so that the two-sided chance of a crossing at any look is 0.0500 over
+     * 10^6 null runs (as KitSequential's last multiplier, R12). The test {@code LaminartSequentialRulesTest} checks both.
+     */
+    static final double[] T_BOUND = {4.666, 2.598, 2.100};
+
+    static double tBound(int n) {
+        if (n % FIRST != 0 || n < FIRST || n > MAX) throw new IllegalArgumentException("n = " + n + " is not a look of the C2b rule");
+        return T_BOUND[n / FIRST - 1];
     }
 
     static int intervalVerdict(Ci c, double bar) { return c.lo() > bar ? 1 : c.hi() < bar ? -1 : 0; }
@@ -275,14 +316,15 @@ final class LaminartCapabilityKit {
             };
             int n = f < 2 ? FIRST : 6;
             grow(res.get(fam), n, s, threads);
-            while (n < MAX && proportionVerdict((int) res.get(fam).stream().filter(C1Sample::pass).count(), res.get(fam).size()) == 0) {
-                n += f < 2 ? 12 : 6;
+            int step = f < 2 ? 12 : 6;
+            while (n < MAX && proportionVerdict((int) res.get(fam).stream().filter(C1Sample::pass).count(), res.get(fam).size(), step) == 0) {
+                n += step;
                 grow(res.get(fam), n, s, threads);
             }
         }
         for (int f = 0; f < 4; f++) {
             for (var r : res.get(f)) rep.line("SAMPLE c1 %s %d pass=%b endMax=%.4f t=%.1f conv=%b", r.family(), r.idx(), r.pass(), r.endMax(), r.t(), r.converged());
-            rep.family(fams[f], (int) res.get(f).stream().filter(C1Sample::pass).count(), res.get(f).size());
+            rep.family(fams[f], (int) res.get(f).stream().filter(C1Sample::pass).count(), res.get(f).size(), alphaAt(res.get(f).size(), f < 2 ? 12 : 6));
         }
         rep.line("C1 %s", rep.met ? "MET" : "NOT MET");
         return rep;
@@ -301,7 +343,7 @@ final class LaminartCapabilityKit {
         Sampler<C2a> f = i -> c2aSample(st, seed, i);
         int n = FIRST;
         grow(res, n, f, threads);
-        while (n < MAX && proportionVerdict((int) res.stream().filter(C2a::pass).count(), res.size()) == 0) grow(res, n += 12, f, threads);
+        while (n < MAX && proportionVerdict((int) res.stream().filter(C2a::pass).count(), res.size(), 12) == 0) grow(res, n += 12, f, threads);
         int i = 0;
         for (var r : res) {
             rep.line("SAMPLE c2a %d gap=%b g=%d I=%.3f lineV2=%.3f gapV2=%.3f gapV1=%.3f outV1=%.3f outV2=%.3f pass=%b", i++, r.gap(), r.gapLen(), r.strength(),
@@ -311,7 +353,7 @@ final class LaminartCapabilityKit {
         rep.line("  gap middle V2 plane 1:    %s", tCi(res.stream().filter(C2a::gap).mapToDouble(C2a::gapV2).toArray()));
         rep.line("  parts: present %d/%d, filled %d/%d, no spread %d/%d", res.stream().filter(C2a::present).count(), res.size(),
                  res.stream().filter(C2a::filled).count(), res.stream().filter(C2a::gap).count(), res.stream().filter(C2a::noSpread).count(), res.size());
-        rep.family("joint", (int) res.stream().filter(C2a::pass).count(), res.size());
+        rep.family("joint", (int) res.stream().filter(C2a::pass).count(), res.size(), alphaAt(res.size(), 12));
         rep.line("C2a %s", rep.met ? "MET" : "NOT MET");
         return rep;
     }
@@ -349,15 +391,17 @@ final class LaminartCapabilityKit {
         return rep;
     }
 
+    /** The three contrasts' intervals at the multiplier of the look with {@code res.size()} samples. */
     static Ci[] c2bIntervals(List<double[]> res) {
         int n = res.size();
+        double mult = tBound(n);
         double[] a = new double[n], p01 = new double[n], p12 = new double[n];
         for (int i = 0; i < n; i++) {
             a[i] = res.get(i)[0];
             p01[i] = res.get(i)[0] - res.get(i)[1];
             p12[i] = res.get(i)[1] - res.get(i)[2];
         }
-        return new Ci[] {tCi(a), tCi(p01), tCi(p12)};
+        return new Ci[] {tCi(a, mult), tCi(p01, mult), tCi(p12, mult)};
     }
 
     /** All three met: 1; any clearly failed: -1; otherwise 0. */

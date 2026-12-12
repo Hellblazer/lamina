@@ -330,7 +330,12 @@ final class LaminartC2bRedraw {
     }
 
     /** gain(0); gain(0) - gain(30); gain(30) - gain(60), from columns {a, b, c} of the per-stimulus results. */
-    static Ci[] intervals(List<double[]> res, int c0) {
+    static Ci[] intervals(List<double[]> res, int c0) { return intervals(res, c0, Double.NaN); }
+
+    /** The same at the multiplier of the look with {@code res.size()} samples ({@link LaminartCapabilityKit#tBound}), the rule that spends alpha. */
+    static Ci[] spentIntervals(List<double[]> res, int c0) { return intervals(res, c0, LaminartCapabilityKit.tBound(res.size())); }
+
+    private static Ci[] intervals(List<double[]> res, int c0, double mult) {
         int n = res.size();
         double[] a = new double[n], p01 = new double[n], p12 = new double[n];
         for (int i = 0; i < n; i++) {
@@ -338,7 +343,7 @@ final class LaminartC2bRedraw {
             p01[i] = res.get(i)[c0] - res.get(i)[c0 + 1];
             p12[i] = res.get(i)[c0 + 1] - res.get(i)[c0 + 2];
         }
-        return new Ci[] {tCi(a), tCi(p01), tCi(p12)};
+        return new Ci[] {tCi(a, mult), tCi(p01, mult), tCi(p12, mult)};
     }
 
     /** All three above zero: 1; any whose upper end is below zero: -1; otherwise 0. */
@@ -360,21 +365,22 @@ final class LaminartC2bRedraw {
         var res = new ArrayList<double[]>();
         int n = FIRST;
         grow(g, res, n, st, seed, threads);
-        while (verdict(intervals(res, 0)) == 0 && n < MAX) grow(g, res, n += 12, st, seed, threads);
+        while (verdict(spentIntervals(res, 0)) == 0 && n < MAX) grow(g, res, n += 12, st, seed, threads);
         for (int i = 0; i < res.size(); i++) {
             var r = res.get(i);
             rep.line("SAMPLE %s %d gainV2 %.4f %.4f %.4f deltaV2 %.4f %.4f %.4f gainV1 %.4f %.4f %.4f", g == DOUBLED ? "c2b2" : "c2b3", i, r[0], r[1], r[2], r[3], r[4], r[5], r[6], r[7], r[8]);
         }
         for (int j = 0; j < BETAS.length; j++) rep.line("  beta %2.0f  contour gain V2 %s", BETAS[j], tCi(col(res, j)));
-        var c = intervals(res, 0);
+        var c = spentIntervals(res, 0);
+        rep.line("  intervals at look %d (n = %d), t multiplier %.3f:", res.size() / FIRST, res.size(), LaminartCapabilityKit.tBound(res.size()));
         rep.line("  gain(0) %s; gain(0)-gain(30) %s; gain(30)-gain(60) %s", c[0], c[1], c[2]);
         rep.met = c[0].lo() > 0 && c[1].lo() > 0 && c[2].lo() > 0;
         rep.line("C2b redraw (%s) %s", g.name(), rep.met ? "MET" : "NOT MET");
-        var d = intervals(res, 3);
+        var d = spentIntervals(res, 3);
         for (int j = 0; j < BETAS.length; j++) rep.line("  diagnostic, old Delta on the new rendering, beta %2.0f: %s", BETAS[j], tCi(col(res, 3 + j)));
         rep.line("  diagnostic, old Delta intervals: Delta(0) %s; paired 0-30 %s; paired 30-60 %s (would be %s)", d[0], d[1], d[2],
                  d[0].lo() > 0 && d[1].lo() > 0 && d[2].lo() > 0 ? "met" : "not met");
-        var g1 = intervals(res, 6);
+        var g1 = spentIntervals(res, 6);
         rep.line("  diagnostic, V1 contour gain: gain(0) %s; gain(0)-gain(30) %s; gain(30)-gain(60) %s", g1[0], g1[1], g1[2]);
         int planes = (res.get(0).length - 9) / (2 * BETAS.length);
         if (planes > 0) {

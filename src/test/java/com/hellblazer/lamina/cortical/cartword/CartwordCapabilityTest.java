@@ -253,4 +253,158 @@ class CartwordCapabilityTest {
             assertTrue(rows >= (file.equals("verdicts.tsv") ? 18 : file.equals("verdicts-d3.tsv") ? 20 : 10), "non-vacuity: " + rows + " verdict rows were checked in " + file);
         }
     }
+
+    // ------------------------------------------------------------------ lamina-x0u: seeds, readouts and the looks
+
+    /** Two rounds of W3 hold 50 different pairs; members of a pair share their noise draw. */
+    @Test
+    void w3RoundsHoldDifferentPairs() {
+        for (CartwordCapability.Noise noise : new CartwordCapability.Noise[] {CartwordCapability.Noise.DET, CartwordCapability.Noise.RANDOM}) {
+            java.util.Set<Long> seeds = new java.util.HashSet<>();
+            int pairs = CartwordCapability.ROUND / 2;
+            for (int from : new int[] {0, pairs}) {
+                CartwordCapability.Trial[] tr = CartwordCapability.w3Trials(noise, from, pairs);
+                for (int p = 0; p < pairs; p++) {
+                    assertEquals(tr[2 * p].noiseSeed, tr[2 * p + 1].noiseSeed, "a pair shares its noise stream");
+                    assertEquals(tr[2 * p].segments.get(0), tr[2 * p + 1].segments.get(0), "and its timings");
+                    seeds.add(tr[2 * p].noiseSeed);
+                }
+            }
+            assertEquals(2 * pairs, seeds.size(), "two rounds of " + pairs + " pairs are " + 2 * pairs + " different pairs");
+        }
+    }
+
+    /**
+     * W2c reads the word chunk's lead while the final item resonates, not the largest C^L at 600 ms. First 50 trials of the declared stream:
+     * the old reading counted 9, 39 and 19 at A, P and A+D1; the new one counts 9, 39 and 20. W2b's present half (items 1 and 3 perceived)
+     * holds in all 50 beside its absent half.
+     */
+    @Test
+    void w2cReadsTheChunkLeadWhileTheFinalItemResonatesAndW2bHasItsPresentHalf() {
+        int[][] expected = {{9, 9}, {39, 39}, {19, 20}}; // old reading, new reading
+        String[] names = {"A", "P", "A+D1"};
+        for (int k = 0; k < names.length; k++) {
+            CartwordCapability.Setting s = CartwordCapability.named(names[k]);
+            CartwordCapability.Trial[] tr = CartwordCapability.draw("W2S", 0, CartwordCapability.ROUND,
+                    (r, i) -> CartwordCapability.word(r, i % 2, CartwordCapability.Noise.NONE, true, 0));
+            CartwordCapability.Obs[] o = CartwordCapability.run(s, tr, CartwordCapability.HORIZON_MS, false);
+            int oldReading = 0;
+            for (int i = 0; i < tr.length; i++) {
+                if (CartwordCapability.largestIs(o[i], CartwordCapability.chunkOf(tr[i].word), s.gammaL())) oldReading++;
+            }
+            assertEquals(expected[k][0], oldReading, names[k] + ": the old reading");
+            int[] c = CartwordCapability.w2SilenceChunk().round(s, 0, new StringBuilder());
+            assertEquals(expected[k][1], c[0], names[k] + ": the new reading");
+            int[] b = CartwordCapability.w2Silence().round(s, 0, new StringBuilder());
+            assertEquals(CartwordCapability.ROUND, b[0], names[k] + ": W2b, both halves");
+        }
+    }
+
+    @Test
+    void theLooksSpendAlphaByKitSequentialsFunction() {
+        double[] z = CartwordCapability.looks(CartwordCapability.ROUND);
+        assertEquals(8, z.length, "rounds of 50 to 400 are eight looks");
+        assertEquals(16, CartwordCapability.looks(CartwordCapability.ROUND / 2).length, "rounds of 25 pairs are sixteen");
+        assertEquals(5.54, z[0], 0.01);
+        assertEquals(2.10, z[7], 0.01);
+        for (int k = 1; k < z.length; k++) assertTrue(z[k] < z[k - 1], "the boundary falls with the information");
+        // a round of 50 passes does not decide at its first look (the interval at z = 5.5 reaches 0.62); the third look does
+        assertEquals("inconclusive", CartwordCapability.decide(50, 50, 50, 1));
+        assertEquals("inconclusive", CartwordCapability.decide(100, 100, 50, 2));
+        assertEquals("PASS", CartwordCapability.decide(150, 150, 50, 3));
+        assertEquals("FAIL", CartwordCapability.decide(17, 50, 50, 1));
+        assertEquals("FAIL", CartwordCapability.decide(0, 25, 25, 1));
+    }
+
+    private static double[] falseVerdictRates(int size, double[] z, int reps, long seed) {
+        java.util.SplittableRandom r = new java.util.SplittableRandom(seed);
+        int pass = 0, fail = 0;
+        for (int rep = 0; rep < reps; rep++) {
+            int k = 0;
+            for (int look = 0; look < z.length; look++) {
+                for (int i = 0; i < size; i++) if (r.nextDouble() < CartwordCapability.BAR) k++;
+                double[] w = CartwordCapability.wilson(k, size * (look + 1), z[look]);
+                if (w[0] >= CartwordCapability.BAR) { pass++; break; }
+                if (w[1] < CartwordCapability.BAR) { fail++; break; }
+            }
+        }
+        return new double[] {(double) pass / reps, (double) fail / reps};
+    }
+
+    /**
+     * At a true proportion equal to the bar the chance of a PASS is the rule's type I error, nominally 0.025 at each side. The Wilson 95%
+     * interval at every look gave 0.062 (rounds of 50) and 0.075 (25 pairs); with the looks' alpha spent it is 0.019 and 0.020 (200,000
+     * seeded replicates, standard error 0.0003). The FAIL side, where the Wilson upper end is the liberal one, was 0.096 and 0.127 and is 0.031 and 0.032.
+     */
+    @Test
+    void spendingKeepsTheChanceOfAFalsePassNearItsNominalRate() {
+        int reps = 200_000;
+        for (int size : new int[] {50, 25}) {
+            int looks = CartwordCapability.MAX / size;
+            double[] fixed = new double[looks];
+            java.util.Arrays.fill(fixed, CartwordCapability.Z);
+            double[] before = falseVerdictRates(size, fixed, reps, 41), after = falseVerdictRates(size, CartwordCapability.looks(size), reps, 42);
+            assertTrue(before[0] > 0.055, "the test can fail: a fixed 1.96 at every look gives a PASS rate of " + before[0] + " at rounds of " + size);
+            assertTrue(before[1] > 0.08, "and a FAIL rate of " + before[1]);
+            assertTrue(after[0] < 0.025 + 0.003 && after[0] > 0.012, "PASS rate with spending, rounds of " + size + ": " + after[0]);
+            assertTrue(after[1] < 0.035, "FAIL rate with spending, rounds of " + size + ": " + after[1]);
+        }
+    }
+
+    /** The corrected record: every row's interval is recomputed at its own z, and its z is the boundary of the look its n ends on. */
+    @Test
+    void correctedVerdictsFollowFromTheirCountsAtTheirLookZ() throws IOException {
+        for (String file : List.of("verdicts-corrected.tsv", "verdicts-d3-corrected.tsv")) {
+            Path out = Path.of("docs/cartword/capability/out/" + file);
+            assertTrue(Files.exists(out), "the corrected verdicts are recorded in " + out);
+            List<String> lines = Files.readAllLines(out);
+            assertEquals(CartwordCapability.HEADER, lines.get(0));
+            int rows = 0, spent = 0;
+            for (String line : lines.subList(1, lines.size())) {
+                String[] f = line.split("\t");
+                int k = Integer.parseInt(f[2]), n = Integer.parseInt(f[3]);
+                double z = Double.parseDouble(f[8]);
+                double[] w = CartwordCapability.wilson(k, n, z);
+                assertEquals(Double.parseDouble(f[5]), w[0], 0.0006, line);
+                assertEquals(Double.parseDouble(f[6]), w[1], 0.0006, line);
+                assertEquals(w[0] >= CartwordCapability.BAR ? "PASS" : w[1] < CartwordCapability.BAR ? "FAIL" : "inconclusive", f[7], line);
+                if (f[0].startsWith("W4c")) {
+                    assertEquals(CartwordCapability.Z, z, 1e-9, "W4c is one deterministic run and keeps its fixed interval");
+                } else {
+                    int size = f[0].startsWith("W3") ? CartwordCapability.ROUND / 2 : CartwordCapability.ROUND;
+                    assertEquals(0, n % size, line);
+                    assertEquals(CartwordCapability.looks(size)[n / size - 1], z, 0.0006, line);
+                    spent++;
+                }
+                assertFalse(n > CartwordCapability.MAX, line);
+                rows++;
+            }
+            assertTrue(rows >= (file.equals("verdicts-corrected.tsv") ? 40 : 30), "non-vacuity: " + rows + " verdict rows were checked in " + file);
+            assertTrue(spent >= rows - 4, "non-vacuity: " + spent + " rows were checked against a spent z in " + file);
+        }
+    }
+
+    /** The count rescoring of the first rule's rows: it examines every row, covers each unchanged measure and leaves the changed ones to the corrected run. */
+    @Test
+    void rescoringTheRecordedCountsExaminesEveryRowAndSkipsOnlyTheChangedMeasures() throws IOException {
+        int rows = 0, rescored = 0, rerun = 0, deterministic = 0;
+        for (String file : List.of("baseline.tsv", "recheck-ap.tsv", "verdicts.tsv", "verdicts-d3.tsv", "verdicts-d3p.tsv")) {
+            Path in = Path.of("docs/cartword/capability/out/" + file);
+            int recorded = Files.readAllLines(in).size() - 1;
+            List<String> out = CartwordCapabilityRescore.rescore(in);
+            assertEquals(recorded, out.size(), file + ": a row for every recorded row");
+            for (String r : out) {
+                String[] f = r.split("\t");
+                rows++;
+                if (f[7].equals("rerun")) rerun++;
+                else if (f[1].startsWith("W4c")) deterministic++;
+                else rescored++;
+                // a PASS recorded at 50 of 50 is not decided at the first look any more
+                if (f[5].equals("PASS") && f[3].equals(f[4]) && f[4].equals("50") && f[1].startsWith("W1")) assertEquals("inconclusive", f[7], r);
+                // a verdict that stands at a single look stands: the FAIL of 17 of 50 at z = 5.54
+                if (f[5].equals("FAIL") && f[1].startsWith("W2a restoration, noise random") && f[2].equals("A")) assertEquals("FAIL", f[7], r);
+            }
+        }
+        assertTrue(rows >= 100 && rescored >= 40 && rerun >= 20 && deterministic >= 4, rows + " rows, " + rescored + " rescored, " + rerun + " to rerun, " + deterministic + " deterministic");
+    }
 }

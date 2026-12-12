@@ -27,7 +27,7 @@ import java.util.function.Supplier;
  *       arms, the reversal check, and the go/no-go on E = r g0 against MDE_1 = 0.488 s_hat.</li>
  * </ul>
  */
-final class KitSequential {
+public final class KitSequential {
 
     private KitSequential() {}
 
@@ -355,7 +355,7 @@ final class KitSequential {
     // ------------------------------------------------------------------ boundaries
 
     /** The spending function: the type I error (two-sided) used by information fraction t. */
-    static double spend(double t) { return 2 * normalSf(SPEND_Z / Math.sqrt(t)); }
+    public static double spend(double t) { return 2 * normalSf(SPEND_Z / Math.sqrt(t)); }
 
     /**
      * Two-sided symmetric z boundaries at the information fractions {@code info} (increasing, the last 1) for the spending function
@@ -363,7 +363,7 @@ final class KitSequential {
      * of {@code panels} panels over (-b_k, b_k); each look's boundary is the b whose crossing probability, from the previous look's
      * density, equals the spending increment.
      */
-    static double[] zBoundaries(double[] info, int panels) {
+    public static double[] zBoundaries(double[] info, int panels) {
         int m = info.length;
         double[] z = new double[m];
         double[] u = null, mass = null; // previous look's nodes and Simpson-weighted density
@@ -407,8 +407,26 @@ final class KitSequential {
         return z;
     }
 
+    /** The Simpson panels of {@link #zAtLooks}; the boundaries of the older rules are stable to 1e-6 from 500. */
+    public static final int PANELS = 1000;
+
+    /**
+     * The z boundaries (two-sided, the spending function above) of a rule that looks after {@code n[0] < n[1] < ... = max} samples, the information
+     * fraction of a look being n / max. The older capability rules (the cARTWORD Wilson rounds, the kit's 12-24-36 proportion and t rules, the C2b
+     * redraw's t rule) take their per-look critical values from these; none of them writes a second spending recursion.
+     */
+    public static double[] zAtLooks(int[] n, int max) {
+        if (n[n.length - 1] != max) throw new IllegalArgumentException("the last look is the cap: " + n[n.length - 1] + " against " + max);
+        double[] info = new double[n.length];
+        for (int k = 0; k < n.length; k++) {
+            info[k] = (double) n[k] / max;
+            if (k > 0 && n[k] <= n[k - 1]) throw new IllegalArgumentException("looks must increase");
+        }
+        return zBoundaries(info, PANELS);
+    }
+
     /** The t quantile at the two-sided nominal p of the z boundary {@code z}, on {@code df} degrees of freedom. */
-    static double tMultiplier(double z, int df) {
+    public static double tMultiplier(double z, int df) {
         double p = 2 * normalSf(z);
         return tTwoSidedQuantile(p, df);
     }
@@ -418,7 +436,7 @@ final class KitSequential {
     static double normalPdf(double x) { return Math.exp(-.5 * x * x) / Math.sqrt(2 * Math.PI); }
 
     /** P(Z > x) for a standard normal. */
-    static double normalSf(double x) { return .5 * erfc(x / Math.sqrt(2)); }
+    public static double normalSf(double x) { return .5 * erfc(x / Math.sqrt(2)); }
 
     static double normalCdf(double x) { return .5 * erfc(-x / Math.sqrt(2)); }
 
