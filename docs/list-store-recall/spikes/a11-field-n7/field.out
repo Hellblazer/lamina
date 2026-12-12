@@ -1,0 +1,3 @@
+assumption 11: the bar's protocol at n = 7 items, 10 lists of 2 to 5 per draw, seeds [11, 12, 13, 14, 15, 16, 17, 18]
+n = 7: 80 of 80 lists exact (80/80 [0.954, 1.000] at z 1.96), held noise 80 of 80; 3 draws of 8 at the cap of 40 passes (unsettled), most passes 40; committed chunks 343 (42.9 per draw); M = 0 cues performing 0; unlearned-chunk cues performing 0
+falsifier (exact below 95% of lists, or more than 1 draw unsettled): FIRED
