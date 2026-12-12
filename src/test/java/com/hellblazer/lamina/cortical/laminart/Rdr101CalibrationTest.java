@@ -682,8 +682,8 @@ class Rdr101CalibrationTest {
 
     /**
      * lamina-82r.10: a K = 12 point from the first line to DONE with RateCheck on (surefire sets it). The uniform and speckle starts of
-     * its family tripped the guard at the first Euler step at dt 0.1; the warm-up of {@link KitSchedule} (40 steps at 0.0125) is what
-     * lets the run reach its end.
+     * its family tripped the guard at the first Euler step at dt 0.1 until the guard took the Euler stability condition of each population
+     * (lamina-82r.22); the run now takes dt 0.1 from its first step.
      */
     @Test
     void aTwelvePlanePointRunWithTheGuardOnWritesEveryResult(@TempDir Path dir) throws IOException {
@@ -899,7 +899,7 @@ class Rdr101CalibrationTest {
         assertFalse(run.run().converged(), "not at the fixed point by t = 5");
         assertEquals(Rdr101Calibration.Why.CAP, run.verdict().kind());
         assertFalse(run.settled());
-        assertEquals(KitSchedule.time(KitSchedule.steps(5, 2), 2), run.run().t(), 1e-9, "ran to the cap");
+        assertEquals(Math.round(5 / LaminartGateRuns.DT) * (double) LaminartGateRuns.DT, run.run().t(), 1e-9, "ran to the cap");
         var r = new Rdr101Calibration.StartResult("s0", "line", false, false, run.run().t(), .1, .1, 0);
         assertFalse(Rdr101Calibration.meets(r), "a start that did not settle is a miss whatever its maxDev");
         assertTrue(Rdr101Calibration.header(K2, Mode.REFERENCE, tiny).contains("lineCap=5.0,lineStop=fixed1.0E-7/100"), Rdr101Calibration.header(K2, Mode.REFERENCE, tiny));

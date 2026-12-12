@@ -470,19 +470,18 @@ final class Rdr101Calibration {
 
     /**
      * Steps as {@link LaminartCapabilityKit#drive} does (same schedule, same divergence test, the cap in time units mapped to steps by
-     * {@link KitSchedule#steps}) until the state is at its FP32 fixed point: over {@link #FIXED_WINDOW} consecutive steps no value of the
+     * {@code round(capT / DT)}) until the state is at its FP32 fixed point: over {@link #FIXED_WINDOW} consecutive steps no value of the
      * whole state of either area changes by more than {@link #FIXED_TOL}, or the cap. {@code converged} is true only for the fixed
      * point; a run that reaches the cap is not settled. The window is tested at its end against its start, windows end to end.
      */
     static KitRun driveToFixedPoint(Kit k, double capT) {
-        int planes = k.lat.orientations();
-        long cap = KitSchedule.steps(capT, planes);
+        long cap = Math.round(capT / LaminartGateRuns.DT);
         int len = k.nk;
         float[] a1 = k.s1().clone(), a2 = k.s2().clone();
         long steps = 0;
         boolean conv = false, div = false;
         while (steps < cap) {
-            k.circ.step((float) KitSchedule.dt(steps, planes));
+            k.circ.step(LaminartGateRuns.DT);
             steps++;
             if (steps % FIXED_WINDOW != 0) continue;
             double change = 0, mx = 0;
@@ -508,7 +507,7 @@ final class Rdr101Calibration {
                 break;
             }
         }
-        return new KitRun(k, KitSchedule.time(steps, planes), conv, div);
+        return new KitRun(k, steps * (double) LaminartGateRuns.DT, conv, div);
     }
 
     private static String list(double[] v) {

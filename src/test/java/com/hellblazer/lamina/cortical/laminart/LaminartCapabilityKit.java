@@ -23,7 +23,7 @@ import static com.hellblazer.lamina.cortical.laminart.LaminartCapability.*;
 /**
  * lamina-n9v: C1 to C4 of {@link LaminartCapability} on the production kit circuit ({@link LaminartCircuit}, FP32, V1 and
  * V2, built with {@link LaminartCircuit.Options}), the same scenes, the same scoring and the same pass rules as the FP64
- * copy; only the driver differs. A run steps the kit at dt 0.1 (K = 12: its first 40 steps at 0.0125, {@link KitSchedule}) until the largest per-step |dz|/dt over both areas is at
+ * copy; only the driver differs. A run steps the kit at dt 0.1 (at every K, from the first step) until the largest per-step |dz|/dt over both areas is at
  * most the tolerance, a stop rule holds, or the cap (t 2500; 1500 for the C1 starts). Sampling is sequential: 12 samples,
  * then 12 more while a verdict straddles its bar, to 36; C1, C2a and C2b spend alpha across those looks by {@link KitSequential}'s
  * function (lamina-x0u), C3's bootstrap rule does not.
@@ -118,12 +118,12 @@ final class LaminartCapabilityKit {
 
     /**
      * Steps until the rate is at most {@code tol}, {@code stop} holds (tested every 20 steps), or the cap, which is in time units. The
-     * steps are {@link KitSchedule}'s: dt 0.1, and at K = 12 the first 40 at 0.0125 (lamina-82r.10); the rate is per unit time, over the
-     * dt of the step. A run from a set state is a settle, so each call at K = 12 begins with the warm-up, a changed stimulus included.
+     * steps are all {@link LaminartGateRuns#DT}, 0.1, at every K (the K = 12 warm-up of lamina-82r.10 was removed in lamina-82r.22: the corrected
+     * RateCheck accepts the first steps at 0.1); the rate is per unit time, over the dt of the step. The time reported is {@code steps * (double) DT},
+     * the float widened, which is what a K = 2 record has always read (25000 steps: 2500.0000373).
      */
     static KitRun drive(Kit k, double capT, double tol, BiPredicate<Kit, Double> stop) {
-        int planes = k.lat.orientations();
-        long cap = KitSchedule.steps(capT, planes);
+        long cap = Math.round(capT / LaminartGateRuns.DT);
         int len = k.nk;
         float[] prev = new float[2 * len];
         long steps = 0;
@@ -133,7 +133,7 @@ final class LaminartCapabilityKit {
                 prev[i] = k.s1()[k.z1 + i];
                 prev[len + i] = k.s2()[k.z2 + i];
             }
-            float dt = (float) KitSchedule.dt(steps, planes);
+            float dt = LaminartGateRuns.DT;
             k.circ.step(dt);
             steps++;
             double rate = 0, mx = 0;
@@ -156,7 +156,7 @@ final class LaminartCapabilityKit {
             }
             if (stop != null && steps % 20 == 0 && stop.test(k, rate)) break;
         }
-        return new KitRun(k, KitSchedule.time(steps, planes), conv, div);
+        return new KitRun(k, steps * (double) LaminartGateRuns.DT, conv, div);
     }
 
     static KitRun settle(Setting st, Scene.Raster sc, double peak, double row, double col) {
@@ -222,7 +222,7 @@ final class LaminartCapabilityKit {
             }
         }
         double d0 = zDiff(base.kit(), pert);
-        int steps = (int) Math.round(1000 / DT); // dt 0.1, no warm-up: a 1e-3 perturbation of a settled state, like the power iteration (KitSchedule)
+        int steps = (int) Math.round(1000 / DT); // dt 0.1: a 1e-3 perturbation of a settled state, like the power iteration
         for (int i = 0; i < steps; i++) {
             base.kit().circ.step((float) DT);
             pert.circ.step((float) DT);
