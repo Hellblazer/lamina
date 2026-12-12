@@ -14,7 +14,8 @@ import com.hellblazer.lamina.cortical.pathway.Term;
  *
  * <p>Printed (eq 6 with eq 10's g): {@code m_J = Σ_K g(c_K) |K| (1 + |K∩J|) / D_J}, {@code D_J = Σ_K |K| (1 +
  * |K∩J|)}, the sum over every chunk K of the field including K = J. D_J grows with the field (1,214 at 205 chunks
- * for a one-item chunk, 19,674 at 3,609), so one active chunk's inhibition of J falls with the candidate count.
+ * for a one-item chunk, 19,674 at 3,609), so one active chunk's inhibition of J falls with the candidate count. That is arithmetic, not the cause of a superset's steal: the numerator sums
+ * over the field too, and no single gain H is exact from 64 to 3,609 chunks (docs/masking-field/kg14-scale-learned/README.md).
  *
  * <p>{@link SizeNormalized}: {@code m_J = Σ_K g(c_K) |K| (1 + |K∩J|) / D_J(n0)}, with {@code D_J(n0) = S(n0) +
  * |J| T(n0)}, {@code S(n) = Σ_s s P(n, s)}, {@code T(n) = Σ_s s² P(n, s) / n}, {@code P(n, s) = n!/(n-s)!} the
