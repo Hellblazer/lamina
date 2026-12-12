@@ -238,7 +238,16 @@ public final class SearchLearner {
             over = now;
         }
         if (tags != null && winner >= 0) {
-            tags.commit(winner); // the chunk that learned the list for the trial's last five time units takes its identity if it had none
+            if (tags.commit(winner) && commit != null) { // the chunk that learned the list for the trial's last five time units takes its identity if it had none
+                commit.complete(winner); // and its commitment is complete: a chunk holding a tag is a committed category, so fast commit is over (lamina-nao)
+            }
+        }
+        if (tags != null && commit != null) { // with the tag the commitment is one state: k = 1 for a chunk that holds an identity, 0 for one that does not (lamina-nao)
+            for (int j = 0; j < chunks; j++) {
+                if (tags.tag(j) == IdentityTags.NONE && commit.k(j) != 0f) {
+                    commit.withdraw(j); // a chunk the search passed over did not resonate: what it charged while it led is withdrawn
+                }
+            }
         }
         return new Trial(number, chunk, winner, cross, step, match.shut(tags == null ? SHUT : RESET), match.match());
     }

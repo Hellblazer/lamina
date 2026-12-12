@@ -125,6 +125,40 @@ class IdentityTagsTest {
         }
     }
 
+    /**
+     * lamina-ym2: a gate is charged by its own chunk's mismatch, {@code dt kappa psi s mu_j h(c_j)}, whoever the winner is; a chunk that holds
+     * the presented list, or no list, is never charged, even beside a winner that is committed to another list. The earlier form charged every
+     * chunk through one arousal driven by the winner's mismatch: the collateral gate of the second case, and no gate for the committed chunk in
+     * the first (its winner held the list, so the node stayed at rest).
+     */
+    @Test
+    void eachGateIsChargedByItsOwnMismatch() {
+        var params = MatchParams.kg14(1f, MatchKind.IDENTITY);
+        float[] x = {.1f, .1f, .6f};
+        float s = .8f / (.8f + params.inputHalf());
+        var tags = new IdentityTags(2);
+        tags.set(0, 5); // committed to another list: mu 1
+        tags.set(1, 3); // holds the list presented: mu 0
+        tags.present(3);
+        var a = new MatchReset(rows(), params, null, tags);
+        a.step(x, 0, new float[] {.5f, 1f}, 0, DT); // the winner holds the list; the committed chunk beside it is charged by its own mismatch
+        assertEquals(DT * params.kappa() * params.psi() * s * h(.5), a.gate(0), 1e-6f);
+        assertEquals(0f, a.gate(1), 0f);
+        assertEquals(0f, a.arousal(), 0f, "no orienting node");
+
+        var b = new MatchReset(rows(), params, null, tags);
+        b.step(x, 0, new float[] {1f, .9f}, 0, DT); // the winner is committed to another list; the chunk beside it holds this one and is not charged
+        assertEquals(DT * params.kappa() * params.psi() * s * h(1), b.gate(0), 1e-6f);
+        assertEquals(0f, b.gate(1), 0f, "no collateral gate");
+
+        var u = new IdentityTags(2);
+        u.set(0, 5); // chunk 1 is uncommitted
+        u.present(3);
+        var c = new MatchReset(rows(), params, null, u);
+        c.step(x, 0, new float[] {1f, .9f}, 0, DT);
+        assertEquals(0f, c.gate(1), 0f, "an uncommitted chunk is not charged");
+    }
+
     @Test
     void stepAllocatesNothingWithATeacher() {
         var tags = new IdentityTags(2);
@@ -310,15 +344,20 @@ class IdentityTagsTest {
         return h;
     }
 
-    // taken on a clean clone of a39d644 (the identity reset before any eligibility rule existed), by this method
-    static final long DIGEST_IDENTITY = -7542947145978011079L; // a39d644
-    static final long DIGEST_IDENTITY_FAST = 5442686694048349401L; // a39d644
+    // lamina-ym2 and lamina-nao changed the identity trial (a gate is charged by its own chunk's mismatch; a tag completes the commitment and a chunk without one holds none), so the
+    // digests of a39d644 below no longer hold. Taken on this code, by the same method; the a39d644 values are kept to show the change is not nil.
+    static final long DIGEST_IDENTITY = -8801674558516685502L;
+    static final long DIGEST_IDENTITY_FAST = 8857324262848245847L;
+    static final long DIGEST_IDENTITY_A39D644 = -7542947145978011079L;
+    static final long DIGEST_IDENTITY_FAST_A39D644 = 5442686694048349401L;
 
-    /** IDENTITY with no key and no working-memory rule is the identity reset of a39d644, bit for bit, without and with fast commit. */
+    /** IDENTITY with no key and no working-memory rule, without and with fast commit, is the trial of lamina-ym2 and lamina-nao, bit for bit; and it is not a39d644's. */
     @Test
-    void identityWithNoKeyIsTheEarlierRoundBitForBit() {
+    void identityWithNoKeyIsPinned() {
         assertEquals(DIGEST_IDENTITY, digest(null));
         assertEquals(DIGEST_IDENTITY_FAST, digest(FAST));
+        assertNotEquals(DIGEST_IDENTITY_A39D644, DIGEST_IDENTITY);
+        assertNotEquals(DIGEST_IDENTITY_FAST_A39D644, DIGEST_IDENTITY_FAST);
     }
 
     // ------------------------------------------------------------------------------------------------ the search
@@ -393,6 +432,45 @@ class IdentityTagsTest {
             }
         }
         assertEquals(0, Arrays.stream(seen).filter(c -> c > 1).count(), "no list is held by two chunks after one pass");
+    }
+
+    static SearchLearner fastLearner() {
+        return new SearchLearner(START, Precision.COMPENSATED, DTD, 1f, Kg14Selection.PRINTED, MatchParams.kg14(1f, MatchKind.IDENTITY), 60, FAST, true);
+    }
+
+    /**
+     * lamina-nao: the tag and the commitment are one state. A trial that tags its winner completes the winner's commitment (k = 1, where the
+     * winner's f(c) near .5 had left it near .9 at the trial's end), and no other chunk's commitment is set by the tag. Without a teacher no
+     * chunk is tagged and none is completed. That k = 1 writes nothing at any A is {@code FastCommitTest.offAndCommittedWriteNothing}.
+     */
+    @Test
+    void aTagIsTheCommitmentAndNothingElseIs() {
+        var s = fastLearner();
+        int tagged = 0;
+        for (int t = 1; t <= 12; t++) {
+            var tr = s.present(t);
+            if (tr.winner() >= 0) {
+                tagged++;
+                assertEquals(1f, s.match().commitment().k(tr.winner()), 0f, "trial " + t + ": the chunk that took the identity is committed");
+            }
+        }
+        assertTrue(tagged > 0, "winners: " + tagged);
+        var k = s.match().commitment();
+        for (int j = 0; j < START.chunkCount(); j++) {
+            if (s.tags().tag(j) < 0) {
+                assertEquals(0f, k.k(j), 0f, "chunk " + j + " holds no tag, so it holds no commitment: what a lost trial charged is withdrawn");
+            } else {
+                assertEquals(1f, k.k(j), 0f, "chunk " + j + " holds a tag");
+            }
+        }
+        var free = new SearchLearner(START, Precision.COMPENSATED, DTD, 1f, Kg14Selection.PRINTED, MatchParams.kg14(1f, MatchKind.IDENTITY), 60, FAST, true);
+        for (int t = 1; t <= 6; t++) {
+            free.presentList(t, START.orders()[t - 1]); // no identity named: the teacher is off, nothing is tagged
+        }
+        assertEquals(0, free.tags().committed());
+        for (int j = 0; j < START.chunkCount(); j++) {
+            assertTrue(free.match().commitment().k(j) < 1f, "chunk " + j + ": no tag, no completed commitment");
+        }
     }
 
     @Test

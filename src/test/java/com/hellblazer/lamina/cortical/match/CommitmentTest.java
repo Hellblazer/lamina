@@ -37,6 +37,37 @@ class CommitmentTest {
         assertEquals(0f, m.k(1), "no activity, no commitment");
     }
 
+    /**
+     * The law at the signal a trial's winner has, not at c = 1. The winner's f(c) is about .5 (c = F0 = .75), so the five time units of a trial
+     * leave k near .92 at gamma 1, not near 1 as the law at c = 1 (f .64 to .96) suggests (lamina-nao: gamma 1 was chosen for f near .9). The
+     * tag is what completes the commitment, not the trial's length.
+     */
+    @Test
+    void aTrialsWinnerLeavesKNearNinetyTwo() {
+        Commitment m = new Commitment(1, new CommitParams(1f, 0f));
+        float[] c = {.75f};
+        assertEquals(.5, f(.75), 1e-12, "the winner's signal");
+        for (int i = 0; i < 5 * 256; i++) {
+            m.charge(c, 0, DT);
+        }
+        assertEquals(1 - Math.exp(-2.5), m.k(0), .005, "five time units at f .5");
+        assertTrue(m.k(0) < .93f && m.k(0) > .91f, "k " + m.k(0));
+    }
+
+    /** The two ends of the commitment state: a completed chunk is 1 and a withdrawn one 0, and neither touches the other chunks. */
+    @Test
+    void completeAndWithdrawSetTheEnds() {
+        Commitment m = new Commitment(3, new CommitParams(1f, 1f));
+        m.set(0, .4f);
+        m.set(1, .92f);
+        m.set(2, .7f);
+        m.complete(1);
+        m.withdraw(0);
+        assertEquals(0f, m.k(0));
+        assertEquals(1f, m.k(1));
+        assertEquals(.7f, m.k(2));
+    }
+
     /** At a constant signal the law is linear: k(t) = 1 - exp(-gamma f t). One time unit of Euler steps is within .2 percent. */
     @Test
     void chargeFollowsTheClosedForm() {

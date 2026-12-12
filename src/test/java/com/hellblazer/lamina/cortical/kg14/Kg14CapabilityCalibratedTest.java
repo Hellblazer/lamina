@@ -81,4 +81,21 @@ class Kg14CapabilityCalibratedTest {
         }
         assertEquals(0.001f, Kg14Params.LEARNING_RATE, "the printed alpha");
     }
+
+    /**
+     * lamina-j3c: fast commit's rate is alpha A (Commitment.learn), so the gain follows the arm's alpha. At alpha 1.0 it is the A = 1000 of every
+     * earlier record, so those arms are reproduced; at the printed alpha it is 1e6, and the product is the same.
+     */
+    @Test
+    void fastGainHoldsTheFastCommitRate() {
+        assertEquals(1000f, Kg14CapabilityCalibrated.fastGain(1.0f), 0f, "alpha 1.0: the recorded A");
+        assertEquals(1_000_000f, Kg14CapabilityCalibrated.fastGain(Kg14Params.LEARNING_RATE), 0f, "the printed alpha");
+        for (float alpha : new float[] {1.0f, .1f, Kg14Params.LEARNING_RATE}) {
+            assertEquals(Kg14CapabilityCalibrated.FAST_RATE, alpha * Kg14CapabilityCalibrated.fastGain(alpha), 1e-3f * Kg14CapabilityCalibrated.FAST_RATE);
+        }
+        assertEquals(Kg14Params.LEARNING_RATE, Kg14CapabilityCalibrated.parseAlpha("printed"), 0f);
+        assertEquals(1.0f, Kg14CapabilityCalibrated.parseAlpha("1.0"), 0f);
+        assertEquals(Kg14Params.LEARNING_RATE, Kg14ScaleLearned.ALPHA, 0f, "the scale study trains at the printed rate");
+        assertEquals(Kg14CapabilityCalibrated.fastGain(Kg14ScaleLearned.ALPHA), Kg14ScaleLearned.FAST, 0f);
+    }
 }

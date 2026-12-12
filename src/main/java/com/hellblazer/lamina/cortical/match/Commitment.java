@@ -39,6 +39,16 @@ import java.util.Objects;
  *       ({@code W <- x/X + (W - x/X) exp(-dt alpha A (1 - k) f X)}), the first-order equal of the Euler step, so it is stable at any A.</li>
  * </ol>
  *
+ * <p><b>The tag is the commitment's end.</b> With the supervised identity match, a trial that gives its winner a tag ({@link IdentityTags#commit})
+ * completes that chunk's commitment ({@link #complete}, {@code k = 1}): the continuous state and the discrete record are one state, so a chunk
+ * that holds an identity does not fast-commit again. Without it the winner's {@code k} is near .92 at the trial's end and the chunk keeps
+ * {@code alpha A (1 - k)}, about 80 {@code alpha}, which rewrites it toward any list it is co-active with in a later trial (lamina-nao). A
+ * committed ART category learns slowly; the tag is how the supervised rule says a category is committed. The other half is a chunk that
+ * holds no tag: ART commits a node only when it resonates, and a chunk a trial reset did not, so {@link #withdraw} returns its {@code k} to 0
+ * at the trial's end. Without it a chunk reset in two sibling trials reaches {@code k} near 1 untagged, has no fast commit left in the trial
+ * that tags it, and keeps the template a sibling trial wrote (n = 7: 29 of 1,099 tagged chunks held another order than their list; none
+ * after the withdrawal).
+ *
  * <p>With no {@code Commitment} the {@link MatchReset} and {@link SearchLearner} run exactly as before (option C: no commitment).
  * No allocation in {@link #bias} and {@link #charge}; the state is made in the constructor.
  */
@@ -76,6 +86,24 @@ public final class Commitment {
 
     /** Set a commitment (tests). */
     void set(int j, float v) { k[j] = v; }
+
+    /**
+     * Chunk j is committed: its commitment is complete, {@code k_J = 1}. Piece 1's charge reaches 1 only in the limit, and at the winner's
+     * {@code f(c)} near .5 the five time units of a trial leave {@code k} near .92, so a chunk that took a list's identity would keep
+     * {@code alpha A (1 - k)}, about 80 {@code alpha}, of fast commit and be rewritten toward any list it is co-active with in a later trial
+     * (lamina-nao). The supervised tag ({@link IdentityTags#commit}) is the commitment's end: a chunk that holds an identity is a committed
+     * ART category, which learns at {@code alpha} only. Called by {@link SearchLearner} when a trial tags its winner.
+     */
+    public void complete(int j) { k[j] = 1f; }
+
+    /**
+     * Chunk j is not committed: its commitment goes back to 0. A chunk that a trial reset took no list, and ART commits a node only when it
+     * resonates; the charge a reset chunk drew in the trial it lost would leave {@code k} near .9 after one lost trial and near 1 after
+     * two, and the chunk would then keep no fast commit for the trial that does tag it and keep the template an earlier, sibling trial
+     * wrote there (lamina-nao: at n = 7, 29 chunks of 1,099 tagged with a template in another order than the list). Called by
+     * {@link SearchLearner} at the end of a trial for every chunk without a tag.
+     */
+    public void withdraw(int j) { k[j] = 0f; }
 
     /** Zero every commitment. */
     public void clear() { Arrays.fill(k, 0f); }

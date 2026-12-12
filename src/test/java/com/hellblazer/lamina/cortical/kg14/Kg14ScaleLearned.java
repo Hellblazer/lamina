@@ -47,9 +47,9 @@ import java.util.stream.Collectors;
  * the identity the teacher gave it in training. A miss is classed by the item set of the identity the picked chunk stands for: the list's
  * set plus one item ({@link Miss#SUPER1}), plus two or more, a proper subset, the same items in another order, any other set, or no pick.
  *
- * <p>The trained arm is {@code resetfastwm} of {@link Kg14CapabilityCalibrated} (identity reset, fast commit A = 1000, eligibility read
- * from working memory, instar eq 12 at alpha 1.0, calibrated start per chunk, horizon 300, plateau of 3 unchanged checkpoints, at most 100
- * passes) with one difference declared in the README: the masking pool is the printed one at every field size, where the RDR-099 harness
+ * <p>The trained arm is {@code resetfastwm} of {@link Kg14CapabilityCalibrated} (identity reset, fast commit at rate alpha A = 1000, eligibility
+ * read from working memory, instar eq 12 at the printed alpha and so A = 1e6, calibrated start per chunk, horizon 300, plateau of 3 unchanged
+ * checkpoints, at most 100 passes; the records before lamina-j3c are at alpha 1.0 and A = 1000) with one difference declared in the README: the masking pool is the printed one at every field size, where the RDR-099 harness
  * holds {@link Kg14Selection#sizeNormalized()} (the printed rule bit for bit at 205 chunks, the CF-N lesion above it).
  */
 public final class Kg14ScaleLearned {
@@ -60,8 +60,8 @@ public final class Kg14ScaleLearned {
     static final int[] CONTINUITY_SEEDS = {0, 1, 2, 3, 4};
     static final int SAMPLE4 = 500;
     static final int BATCH = 512; // engineering: members per batched readout, bounds memory at 3,609 chunks
-    static final float ALPHA = 1.0f; // engineering: RDR-099 departure, 1,000 times the printed rate
-    static final float FAST = 1000f; // engineering: RDR-099 fast-commit gain A
+    static final float ALPHA = Kg14Params.LEARNING_RATE; // eq 12 p. 011, the printed rate (lamina-j3c; RDR-099 had held 1.0 on a confounded ablation)
+    static final float FAST = Kg14CapabilityCalibrated.fastGain(ALPHA); // engineering: fast-commit rate alpha A = 1000 (Kg14CapabilityCalibrated.FAST_RATE), so A = 1e6 at the printed alpha
     static final double HORIZON = 300; // engineering: RDR-099 trial horizon
     static final int QUIET = 3, MAX_PASSES = 100; // RDR-099 plateau rule
     static final double BAR_LOWER = 0.95;

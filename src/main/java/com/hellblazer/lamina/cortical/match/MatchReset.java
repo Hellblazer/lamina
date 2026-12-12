@@ -10,9 +10,10 @@ import java.util.Objects;
 /**
  * ART's orienting subsystem for the KG14 chunk field (lamina-63u): the chunk that wins reads its learned template down onto the
  * items, the template is matched against the item pattern, a match below vigilance excites a nonspecific orienting node, and the
- * node's activity charges a reset gate on the chunk that read out the template; the gate shuts the chunk for the rest of the trial and
- * the list goes on to another chunk. Learning needs no gate of its own: the weights learn through eq 12's {@code f(c_j)}, and a shut
- * chunk has {@code f(c_j) = 0}.
+ * node's activity charges the reset gates of the active chunks, each in proportion to its own signal; a gate shuts its chunk for the rest
+ * of the trial and the list goes on to another chunk. Learning needs no gate of its own: the weights learn through eq 12's
+ * {@code f(c_j)}, and a shut chunk has {@code f(c_j) = 0}. (The identity match has no orienting node: each chunk's gate is charged by its
+ * own mismatch, see below.)
  *
  * <p>Every term is marked <b>printed</b> or <b>engineered</b> (RDR-100). Here {@code x} is the item working memory of KG14 eq 2,
  * {@code c} the chunk activity of eq 6, {@code W_iJ} the weights of eq 12 (the live {@link SparseRows} the instar law writes), all read
@@ -39,11 +40,13 @@ import java.util.Objects;
  *       while F2 is inactive and the input is not present).</li>
  *   <li>{@code dR_J/dt = kappa a h(c_J) (1 - R_J) - lambda R_J}. Engineered. The print gives the reset as an event (ART 1: "STM reset
  *       is initiated when rho > |X| / |I|", persisting by F2's habituating gates; Grossberg and Myers 2000, "a nonspecific arousal burst ...
- *       quickly drives chunk activity in the masking field to zero"). The gate charges only on a chunk that is active while the node
- *       fires, saturates at 1, and lasts the trial ({@code lambda = 0}); trial start releases it, as Z returns to 1 (OR-1).</li>
+ *       quickly drives chunk activity in the masking field to zero"). The arousal is nonspecific, as printed, so the gate of every chunk that
+ *       is active while the node fires charges in proportion to its own signal {@code h(c_J)}, not only the chunk that read out the template;
+ *       a gate saturates at 1 and lasts the trial ({@code lambda = 0}); trial start releases it, as Z returns to 1 (OR-1).
+ *       (The identity match charges each gate from its own mismatch instead, below.)</li>
  *   <li>{@code dc_J/dt = (eq 6) - iota R_J c_J}. Printed in form: Boardman et al. 1997 eq 14 subtracts the arousal from the node's
- *       activity as an added decay, {@code u (delta + a)}. Engineered: the decay is {@code iota R_J}, the chunk's own gate, so only the
- *       chunk that read out the failed template is shut. Applied after each Euler step of eq 6 (Lie splitting; both are explicit Euler).</li>
+ *       activity as an added decay, {@code u (delta + a)}. Engineered: the decay is {@code iota R_J}, the chunk's own gate, so a chunk is
+ *       shut by its own gate. Applied after each Euler step of eq 6 (Lie splitting; both are explicit Euler).</li>
  * </ol>
  *
  * <p><b>The shape match</b> ({@link MatchKind#SHAPE}) replaces term 3's {@code m}; terms 1, 2 and 4 to 6 are unchanged. Engineered, an
@@ -77,13 +80,26 @@ import java.util.Objects;
  * comparison of the winner's committed identity with the presented one is the input {@code mu_J*} in {0, 1} and the match is
  * {@code m = 1 - H mu_J*}: with vigilance 1 the orienting node's drive {@code psi s [1 - m]^+ = psi s H mu_J*} is the winner's top-down
  * gain when it is committed to another list and 0 otherwise. No overlap or shape is read, and no commitment blend is applied (the tag is
- * the commitment). The orienting node, the reset gates and the shunting inhibition are the same ODEs as for the pattern matches, with one
- * change of signal: the winner's gain {@code H} and the gates' charging signal are the selection signal
- * {@code h(c) = c^8 / (c^8 + 0.2^8)} (half-maximum at the selection level of KG14 eq 11, {@link Kg14Params#THRESHOLD}; the exponent is
- * engineered), not the half-maximum-{@code .1}, exponent-2 Hill of the pattern matches. KG14 resets a chunk that has won, that is, one
- * that has crossed the level. A drive and a charge that grow as {@code c^2} at a chunk still a few hundredths below the level start a
- * partial reset on a chunk that is merely rising, which the shunting inhibition holds there: in a trial the chunk neither crosses nor is
- * shut (measured before this signal was chosen: chunk 40 held at {@code c = .005} for the 12 time units run, its gate {@code .003}).
+ * the commitment, {@link Commitment#complete}).
+ *
+ * <p>The identity match has no nonspecific node (lamina-ym2). Each chunk's gate is charged by that chunk's own mismatch,
+ * {@code dR_J/dt = kappa psi s mu_J h(c_J) (1 - R_J) - lambda R_J}, {@code s = sum x / (sum x + u0)} the input-on signal of term 4, and the
+ * shunting inhibition of term 6 is unchanged. The earlier form charged every chunk's gate through one arousal driven by the winner's mismatch,
+ * {@code kappa a h(c_J)}: a winner committed to another list charged the gates of the chunks active beside it, siblings of its item set that
+ * hold no tag or hold the list presented (77 gates in pass 1 at the 205-chunk field and exponent 2, every one on an uncommitted chunk of the
+ * presented list's own item set), and the exponent 8 below hid it: at exponent 2 that form left 181 of 205 lists with a chunk, and charging
+ * the winner only gave 205. With the charge on the chunk's own mismatch a chunk that holds the presented list, or none, is never charged.
+ *
+ * <p>The charging signal is the selection signal {@code h(c) = c^8 / (c^8 + 0.2^8)} (half-maximum at the selection level of KG14 eq 11,
+ * {@link Kg14Params#THRESHOLD}; the exponent is engineered), not the half-maximum-{@code .1}, exponent-2 Hill of the pattern matches. KG14
+ * resets a chunk that has won, that is, one that has crossed the level. A charge that grows as {@code c^2} at a chunk still a few hundredths
+ * below the level shuts a chunk that is merely rising (a committed sibling): the gates above .01 are then 3,080 a pass at the 205-chunk
+ * field when every list has its own chunk and nothing is searched, where at exponents 4 and 8 they are 0. Swept on the 516-chunk field
+ * (n = 6, seed 5, pass 1, alpha 1, A = 1000): exponent 2, 4, 8, 16, 32 give 514, 515, 516, 516, 516 of 516 lists picked by the chunk that
+ * holds them, and 508, 509, 510, 510, 510 of 510 multi-item chunks ordered like their tag; at 205 chunks all of 2, 4 and 8 reach the same
+ * field (205 of 205, order 1.000, noise .968, .827). The exponent is not what made the run work, as the earlier form's exponent was, but it
+ * is not free: the limit of a sharper signal is the printed event, a step at the level a chunk exceeds when it wins, and 8 is the smallest
+ * exponent at that limit's plateau.
  *
  * <p>No allocation in {@link #step}; every array is made in the constructor. One member (batch 1), as the instar law allows.
  */
@@ -100,7 +116,8 @@ public final class MatchReset {
     /** The variance of a normalized pattern below which it counts as flat (engineered). */
     static final double FLAT = 1e-10; // engineering: flat-variance cut for the shape match (RDR-100, lamina-63u)
     private final float theta2;
-    private final float selected8;
+    private float selected = 0f; // the half-maximum of the identity signal, .2 to the power of the exponent
+    private int exponent = 8; // engineering: the identity signal's exponent (lamina-ym2)
     private final Commitment commit;
     private final IdentityTags tags;
     private float a;
@@ -146,7 +163,24 @@ public final class MatchReset {
         this.expect = new float[items];
         this.theta2 = params.readout() * params.readout();
         float t2 = Kg14Params.THRESHOLD * Kg14Params.THRESHOLD, t4 = t2 * t2;
-        this.selected8 = t4 * t4; // engineering: the identity signal's exponent 8 (.2^8), one observation at exponent 2 (RDR-100, lamina-63u)
+        this.selected = t4 * t4; // engineering: the identity signal's exponent 8 (.2^8), swept at 2, 4, 8, 16 and 32 in lamina-ym2 (RDR-100, lamina-63u)
+    }
+
+    /**
+     * The exponent of the identity match's selection signal {@code c^e / (c^e + .2^e)}: 8 (the default), 4 or 2. The sweep of lamina-ym2 ran
+     * these; a test holds that the learning outcome does not depend on it now that each gate is charged by its own chunk. Set before the first trial.
+     */
+    public void selectionExponent(int e) {
+        if (e != 2 && e != 4 && e != 8) { // engineering: the exponents the sweep of lamina-ym2 ran
+            throw new IllegalArgumentException("exponent " + e);
+        }
+        float t = Kg14Params.THRESHOLD;
+        float h = t;
+        for (int i = 1; i < e; i++) {
+            h *= t; // engineering: the half-maximum is the selection level to the same power
+        }
+        this.exponent = e;
+        this.selected = h;
     }
 
     public MatchParams params() { return p; }
@@ -208,6 +242,19 @@ public final class MatchReset {
         }
         float m = matchOf(x, xAt, total, c, cAt);
         float s = total / (total + p.inputHalf());
+        if (tags != null) { // the identity match: each chunk's gate is charged by its own mismatch, no nonspecific node
+            float g = dt * p.kappa() * p.psi() * s;
+            for (int j = 0; j < chunks; j++) {
+                float cj = c[cAt + j];
+                float rj = gate[j];
+                gate[j] = rj + g * tags.mismatch(j) * signal(cj) * (1f - rj) - dt * p.lambda() * rj;
+                c[cAt + j] = cj * (1f - dt * p.iota() * rj);
+            }
+            if (commit != null) {
+                commit.charge(c, cAt, dt);
+            }
+            return;
+        }
         drive = p.psi() * s * Math.max(0f, p.vigilance() - m);
         float aOld = a;
         a = aOld + dt / p.tauA() * (drive - aOld);
@@ -306,8 +353,8 @@ public final class MatchReset {
             return 0f;
         }
         if (tags != null) { // the identity match: the selection signal, chosen at construction
-            float q = cj * cj, o = q * q, e = o * o; // engineering: c^8 by three squarings; exponent 8 rests on one observation at exponent 2, no sweep (RDR-100, lamina-63u)
-            return e / (e + selected8);
+            float q = cj * cj, o = q * q, e = exponent == 8 ? o * o : exponent == 4 ? o : q; // engineering: c^8 by three squarings, c^4 or c^2 for the sweep of lamina-ym2, see the class comment
+            return e / (e + selected);
         }
         float sq = cj * cj;
         return sq / (sq + theta2);
@@ -316,10 +363,10 @@ public final class MatchReset {
     /** The match of the last step: {@code 1} when no chunk is active. */
     public float match() { return match; }
 
-    /** The orienting node. */
+    /** The orienting node; 0 with the identity match, which has none. */
     public float arousal() { return a; }
 
-    /** The drive of the orienting node at the last step. */
+    /** The drive of the orienting node at the last step; 0 with the identity match. */
     public float drive() { return drive; }
 
     /** The chunk that read out the template at the last step, or -1 before any step. */

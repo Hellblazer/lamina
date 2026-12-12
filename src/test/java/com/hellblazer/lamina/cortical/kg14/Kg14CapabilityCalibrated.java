@@ -30,7 +30,8 @@ import java.util.concurrent.Future;
  * <li>resetfastset, resetset: the same with the eligibility rule: a list may be learned only by a chunk of its own item set (the teacher's key);
  * <li>resetfastwm: the same rule with the item set read from working memory at the end of the presentation;
  * <li>the ablation arms of lamina-0la, each {@code resetfastwm} with one piece put back: {@code resetfastwmpa} the printed alpha
- * ({@link Kg14Params#LEARNING_RATE}) in place of the alpha argument, {@code resetwm} no fast commit (A = 0), {@code resetwmpa} both,
+ * ({@link Kg14Params#LEARNING_RATE}) in place of the alpha argument (fast commit's rate {@code alpha A} held since lamina-j3c: A is {@link #fastGain} of the
+ * arm's alpha; the arm as run in e7a2b8b held A = 1000, a rate 1000 times lower, and is the confounded one), {@code resetwm} no fast commit (A = 0), {@code resetwmpa} both,
  * {@code resetfastwmrs} the random start U[0, 2 m_j] ({@link Kg14CapabilityLearned#randomField}) in place of the calibrated start.
  * </ol>
  * Bar after learning: recognized at least 99 percent with a Wilson lower bound at least 95 percent; order at least 99 percent; noise
@@ -41,8 +42,25 @@ public final class Kg14CapabilityCalibrated {
 
     static final double DT = Kg14Capability.DT;
     static final double HORIZON = 300;
-    /** The fast-commit gain A of arm {@code resetfast} (2dcbc0e, the fourth round's law; gamma 1, beta 0). */
-    static final float FAST_COMMIT = 1000f;
+    /**
+     * The fast-commit rate {@code alpha A} of arm {@code resetfast} (2dcbc0e, the fourth round's law; gamma 1, beta 0): fast commit's rate is the
+     * product of eq 12's alpha and the gain A ({@code Commitment.learn}), so A is set from the rate and the arm's alpha, {@link #fastGain}.
+     * Derivation: the template of an uncommitted chunk closes on {@code x / X} in log by {@code alpha A X k / gamma}, where X is the list's total
+     * item activity (about .006 for a one-item list, the smallest) and k the commitment at the trial's end (.92 at gamma 1, a winner's f(c) near .5);
+     * one trial must close it to under 1 percent, {@code alpha A >= ln(100) gamma / (X k)}, about 830; 1000 is the next round number. RDR-099 held
+     * A = 1000 at alpha 1.0, the same rate (lamina-j3c).
+     */
+    static final float FAST_RATE = 1000f; // engineering: RDR-099 fast-commit rate alpha A, derived above
+
+    /** The gain A that gives fast commit {@link #FAST_RATE} at eq 12's {@code alpha}: 1000 at alpha 1.0, 1e6 at the printed 0.001. */
+    static float fastGain(float alpha) {
+        return (float) Math.rint(FAST_RATE / (double) alpha);
+    }
+
+    /** The learning rate of the declared run: the printed {@link Kg14Params#LEARNING_RATE}; an argument of the word {@code printed} or a number. */
+    static float parseAlpha(String s) {
+        return s.equals("printed") ? Kg14Params.LEARNING_RATE : Float.parseFloat(s);
+    }
 
     private Kg14CapabilityCalibrated() {}
 
@@ -165,8 +183,8 @@ public final class Kg14CapabilityCalibrated {
                                 fromScore = Kg14CapabilityLearned.score(from, seeds[k], DT);
                                 label = "random start U[0, 2 m_j]";
                             }
-                            a = reset(arm, cf.fast() ? FAST_COMMIT : 0f, cf.sameSet(), cf.wm(), from, seeds[k], cf.printedAlpha() ? Kg14Params.LEARNING_RATE : alpha, maxPasses, every, quiet, structured[k],
-                                      fromScore);
+                            float armAlpha = cf.printedAlpha() ? Kg14Params.LEARNING_RATE : alpha;
+                            a = reset(arm, cf.fast() ? fastGain(armAlpha) : 0f, cf.sameSet(), cf.wm(), from, seeds[k], armAlpha, maxPasses, every, quiet, structured[k], fromScore);
                             a = new Arm(a.name(), a.seed(), a.run(), a.score(), a.millis(), a.extra(), a.frozen(), a.tag(), from, fromScore, label);
                         }
                         write(out, a, structured[k], quiet, maxPasses);
@@ -285,13 +303,13 @@ public final class Kg14CapabilityCalibrated {
         System.out.print(b);
     }
 
-    /** {@code <out> <alpha> <maxPasses> <every> <quiet> <arms: plain, reset, resetfast, resetset, resetfastset, resetfastwm, resetfastwmpa, resetwm, resetwmpa, resetfastwmrs> <seed>...}; the seeds run in parallel threads. */
+    /** {@code <out> <alpha: printed, or a number; 1.0 reproduces the rounds before lamina-j3c> <maxPasses> <every> <quiet> <arms: plain, reset, resetfast, resetset, resetfastset, resetfastwm, resetfastwmpa, resetwm, resetwmpa, resetfastwmrs> <seed>...}; the seeds run in parallel threads. */
     public static void main(String[] args) throws Exception {
         if (args.length < 7) {
             System.err.println("usage: <out> <alpha> <maxPasses> <every> <quiet> <plain|reset|resetfast|...> <seed>...");
             System.exit(2);
         }
         int[] seeds = Arrays.stream(args, 6, args.length).mapToInt(Integer::parseInt).toArray();
-        run(Path.of(args[0]), Float.parseFloat(args[1]), Integer.parseInt(args[2]), Integer.parseInt(args[3]), Integer.parseInt(args[4]), List.of(args[5].split(",")), seeds);
+        run(Path.of(args[0]), parseAlpha(args[1]), Integer.parseInt(args[2]), Integer.parseInt(args[3]), Integer.parseInt(args[4]), List.of(args[5].split(",")), seeds);
     }
 }

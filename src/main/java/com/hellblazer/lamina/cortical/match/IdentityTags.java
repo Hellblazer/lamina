@@ -19,7 +19,9 @@ import java.util.Arrays;
  *       ends with an untagged chunk as its winner (the chunk "is allowed to learn for five simulation time units, at which point the
  *       trial ends": the learning is the trial's last five time units, so the tag is set at its end). A tagged chunk is never
  *       re-tagged. The print says nothing of a chunk selected again for the sequence it already holds: it learns, as the later
- *       presentations of 4-3-2-1 show (no resets from the 6th, e085cae0), so it is not reset.</li>
+ *       presentations of 4-3-2-1 show (no resets from the 6th, e085cae0), so it is not reset. The tag is also the end of the chunk's
+ *       commitment: with a {@link Commitment}, {@link SearchLearner} completes it ({@link Commitment#complete}) when {@link #commit}
+ *       tags a chunk, so a chunk that holds an identity does not fast-commit again, and withdraws the commitment ({@link Commitment#withdraw}) of every chunk that holds none at the trial's end (lamina-nao).</li>
  *   <li>{@code mu_J = [tag_J set and tag_J != presented]}, 1 or 0: the teacher's comparison of the chunk's committed identity with the
  *       identity of the list now presented. <b>Printed</b> as the test "previously associated with a different sequence";
  *       <b>engineered</b> as a 0/1 input held for the trial (it is filled by {@link #present} at the trial's start, outside the
@@ -107,11 +109,18 @@ public final class IdentityTags {
         present(NONE);
     }
 
-    /** The trial ended with chunk {@code j} as its winner: an untagged chunk learned the presented list and takes its identity. */
-    public void commit(int j) {
+    /**
+     * The trial ended with chunk {@code j} as its winner: an untagged chunk learned the presented list and takes its identity.
+     *
+     * @return true when the chunk was tagged now, so the caller completes its commitment ({@link Commitment#complete}); false for a chunk
+     *         that already held a tag and with no teacher
+     */
+    public boolean commit(int j) {
         if (presented >= 0 && tag[j] < 0) {
             tag[j] = presented;
+            return true;
         }
+        return false;
     }
 
     /** True when an eligibility rule is set and chunk j is outside the presented list's family: it starts the trial shut. */
