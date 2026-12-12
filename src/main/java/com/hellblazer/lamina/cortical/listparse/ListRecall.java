@@ -5,6 +5,7 @@ import com.hellblazer.lamina.cortical.kg14.Kg14Circuit;
 import com.hellblazer.lamina.cortical.kg14.Kg14Description;
 import com.hellblazer.lamina.cortical.kg14.Kg14Params;
 import com.hellblazer.lamina.cortical.kg14.Kg14Selection;
+import com.hellblazer.lamina.cortical.kernel.Kernels;
 
 import java.util.Arrays;
 import java.util.SplittableRandom;
@@ -97,8 +98,8 @@ public record ListRecall(float cueGain, float cueUnits, float volitionOn, float 
         float h3 = params.f1Cube();
         float cue = cueGain / Kg14Params.TIME_SCALE; // 4 dc/dt = ... + (1 - c) I
         float total = volitionOn + (runUnits > 0 ? runUnits : 12f * 5 + 40f); // engineering: a list of 5 performs in about 8 units per item; 12 per item and 40 more is a wide margin
-        long end = Math.round(total * stepsPerUnit), cueEnd = Math.round(cueUnits * stepsPerUnit);
-        long von = Math.round(volitionOn * stepsPerUnit), noiseOn = von + (long) NOISE_DELAY * stepsPerUnit;
+        long end = Math.round((double) total * stepsPerUnit), cueEnd = Math.round((double) cueUnits * stepsPerUnit); // times are double; the step state is float
+        long von = Math.round((double) volitionOn * stepsPerUnit), noiseOn = von + (long) NOISE_DELAY * stepsPerUnit;
         float[][] noise = new float[batch][n];
         if (noiseSd > 0f) {
             for (int b = 0; b < batch; b++) {
@@ -109,7 +110,7 @@ public record ListRecall(float cueGain, float cueUnits, float volitionOn, float 
             }
         }
         int[][] act = new int[batch][nc];
-        double[][] f1 = new double[batch][nc];
+        float[][] f1 = new float[batch][nc]; // every buffer of the step is allocated here, before the loop
         int[] actCount = new int[batch];
         int yAt = n * batch; // Y follows X in the lower slab: [variable][cell][batch]
         for (long s = 0; s < end; s++) {
@@ -125,9 +126,8 @@ public record ListRecall(float cueGain, float cueUnits, float volitionOn, float 
                 for (int j = 0; j < nc; j++) {
                     float cj = c[j * batch + b];
                     if (cj > 0f) { // f1 acts on [c]+
-                        double c3 = (double) cj * cj * cj; // eq 4 p. 096: C^3 / (1e-6^3 + C^3)
-                        act[b][k] = j;
-                        f1[b][k++] = c3 / (h3 + c3);
+                        act[b][k] = j; // the kit's Hill in float; h3 = 1e-18 is a normal float, and c^3 underflows only where f1 is below 1e-20
+                        f1[b][k++] = Kernels.hill(cj, 3, h3); // eq 4 p. 096: C^3 / (1e-6^3 + C^3)
                     }
                 }
                 actCount[b] = k;
@@ -145,12 +145,12 @@ public record ListRecall(float cueGain, float cueUnits, float volitionOn, float 
                         }
                     }
                     for (int i = 0; i < n; i++) { // eq 3's drive Σ_j f1(c_j) M_ji, in its place in the shunting drive (1 - Y) (...)
-                        double td = 0;
+                        float td = 0f;
                         for (int q = 0; q < actCount[b]; q++) {
                             td += f1[b][q] * m[act[b][q] * n + i];
                         }
                         int at = yAt + i * batch + b;
-                        y[at] += dt * (1f - y[at]) * (float) td;
+                        y[at] += dt * (1f - y[at]) * td;
                     }
                 }
             }

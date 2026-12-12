@@ -45,7 +45,7 @@ public final class ListStore {
     }
 
     /** A tap of M is nonzero throughout ({@link com.hellblazer.lamina.cortical.pathway.SparseRows}): this is the floor, and the value of the zeroed control. */
-    static final double TAP_FLOOR = 1e-12; // engineering: nonzero tap, five orders below any read-back that matters
+    static final float TAP_FLOOR = 1e-12f; // engineering: nonzero tap, five orders below any read-back that matters
 
     private record Entry(int chunk, int[] set, float[] m, int[] list) {}
 
@@ -80,7 +80,7 @@ public final class ListStore {
         if (k >= 0) {
             return entries.get(k).m.clone();
         }
-        float[] m = new float[items];
+        float[] m = new float[items], lo = new float[items];
         Arrays.fill(m, params.initialWeight());
         return m;
     }
@@ -119,6 +119,12 @@ public final class ListStore {
     /**
      * Y of the stored list over the window, as the gate-weighted time average {@code ∫ g Y dt / ∫ g dt} with g = 1 on the window: the fixed
      * point of eq 9 for this list and gate. Floored at 1e-12 where a tap must be nonzero.
+     *
+     * <p>In vector form: eq 9 over the item axis is {@code M += rate (Y - M)}, one outstar row, and the time average is that law at the
+     * rate {@code 1/k} on the k-th open step ({@link #outstar}), a float running mean. Its increments (about 1e-7 at 200,000 open steps) are a few
+     * ulps of the row, and rounding them one way each step drifts the mean (3e-5 of the row measured), so the update carries a Kahan
+     * compensation, as the kit's outstar does in COMPENSATED mode (K60). The row, its compensation, the circuit and the protocol buffer are
+     * the only state; the step allocates nothing.
      */
     float[] fixedPoint(int[] list, Window window, int stepsPerUnit) {
         var d = ListParseDescription.of(items, new int[][] {sorted(list)}, params.withTopDown(false));
@@ -127,9 +133,9 @@ public final class ListStore {
         var protocol = new ListParseProtocol(list, ListParseProtocol.AMPLITUDE, ListParseProtocol.DURATION,
                                              ListParseProtocol.IOI, stepsPerUnit);
         float dt = protocol.dt();
-        long from = Math.round(window.from() * stepsPerUnit), to = Math.round(window.to() * stepsPerUnit);
+        long from = Math.round(window.from() * stepsPerUnit), to = Math.round(window.to() * stepsPerUnit); // times are double; the state is float
         long presented = protocol.steps();
-        double[] sum = new double[items];
+        float[] m = new float[items], lo = new float[items];
         long open = 0;
         for (long s = 0; s < to; s++) {
             if (s < presented) {
@@ -138,16 +144,13 @@ public final class ListStore {
                 Arrays.fill(circuit.input(), 0f);
             }
             if (s >= from) { // the gate g_j = 1 of the committed chunk, read at the state before the step
-                for (int i = 0; i < items; i++) {
-                    sum[i] += circuit.y(i, 0);
-                }
                 open++;
+                outstar(m, lo, circuit, 1f / open);
             }
             circuit.step(dt);
         }
-        float[] m = new float[items];
         for (int i = 0; i < items; i++) {
-            m[i] = (float) Math.max(sum[i] / open, TAP_FLOOR);
+            m[i] = Math.max(m[i], TAP_FLOOR);
         }
         return m;
     }
@@ -156,15 +159,16 @@ public final class ListStore {
      * Eq 9 integrated explicitly, {@code dM/dt = a2 g (Y - M)}, over {@code presentations} identical presentations: the check that
      * {@link #fixedPoint} is its limit. Returns M after the last presentation, started from the initial weight.
      */
-    float[] fixedPointIsEq9sLimit(int[] list, Window window, int stepsPerUnit, double a2, int presentations) {
+    float[] fixedPointIsEq9sLimit(int[] list, Window window, int stepsPerUnit, float a2, int presentations) {
         var d = ListParseDescription.of(items, new int[][] {sorted(list)}, params.withTopDown(false));
         var circuit = new ListParseKitCircuit(d, 1);
         var protocol = new ListParseProtocol(list, ListParseProtocol.AMPLITUDE, ListParseProtocol.DURATION,
                                              ListParseProtocol.IOI, stepsPerUnit);
-        double dt = protocol.dt();
+        float dt = protocol.dt();
+        float rate = dt * a2; // g = 1
         long from = Math.round(window.from() * stepsPerUnit), to = Math.round(window.to() * stepsPerUnit);
         long presented = protocol.steps();
-        double[] m = new double[items];
+        float[] m = new float[items], lo = new float[items];
         Arrays.fill(m, params.initialWeight());
         for (int p = 0; p < presentations; p++) {
             circuit.reset();
@@ -175,18 +179,25 @@ public final class ListStore {
                     Arrays.fill(circuit.input(), 0f);
                 }
                 if (s >= from) {
-                    for (int i = 0; i < items; i++) {
-                        m[i] += dt * a2 * (circuit.y(i, 0) - m[i]);
-                    }
+                    outstar(m, lo, circuit, rate);
                 }
-                circuit.step((float) dt);
+                circuit.step(dt);
             }
         }
-        float[] out = new float[items];
+        return m;
+    }
+
+    /**
+     * One step of eq 9 for a row at a gate of 1, over the item axis: {@code M_i += rate (Y_i - M_i)}, in place, in float, the increment added
+     * with a Kahan compensation {@code lo} (the error of the last add, carried into the next).
+     */
+    private void outstar(float[] m, float[] lo, ListParseKitCircuit circuit, float rate) {
         for (int i = 0; i < items; i++) {
-            out[i] = (float) m[i];
+            float inc = rate * (circuit.y(i, 0) - m[i]) - lo[i];
+            float t = m[i] + inc;
+            lo[i] = (t - m[i]) - inc;
+            m[i] = t;
         }
-        return out;
     }
 
     /**
@@ -198,7 +209,7 @@ public final class ListStore {
         for (int j = 0; j < chunks; j++) {
             float[] r = zeroM ? null : row(j);
             for (int i = 0; i < items; i++) {
-                m[j * items + i] = zeroM ? (float) TAP_FLOOR : r[i];
+                m[j * items + i] = zeroM ? TAP_FLOOR : r[i];
             }
         }
         return m;

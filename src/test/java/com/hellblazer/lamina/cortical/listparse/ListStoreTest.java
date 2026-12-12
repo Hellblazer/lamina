@@ -5,6 +5,7 @@ import com.hellblazer.lamina.cortical.kg14.Kg14Description;
 import com.hellblazer.lamina.cortical.kg14.Kg14Params;
 import org.junit.jupiter.api.Test;
 
+import java.lang.management.ManagementFactory;
 import java.util.Arrays;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
@@ -41,12 +42,12 @@ class ListStoreTest {
         int[] list = {0, 1};
         var w = new ListStore.Window(0, 10);
         float[] fixed = s.fixedPoint(list, w, 1000);
-        float[] limit = s.fixedPointIsEq9sLimit(list, w, 1000, 5e-3, 160); // a2 g T = .05 per presentation: (1 - .05)^160 = 3e-4
+        float[] limit = s.fixedPointIsEq9sLimit(list, w, 1000, 5e-3f, 160); // a2 g T = .05 per presentation: (1 - .05)^160 = 3e-4
         for (int i = 0; i < ITEMS; i++) {
             assertEquals(fixed[i], limit[i], 4e-3f, "item " + i);
         }
         assertTrue(fixed[0] > fixed[1] && fixed[1] > .05f, "the primacy gradient: " + Arrays.toString(fixed));
-        float[] other = s.fixedPointIsEq9sLimit(list, w, 1000, 1e-2, 120); // a different a2 gives the same row
+        float[] other = s.fixedPointIsEq9sLimit(list, w, 1000, 1e-2f, 120); // a different a2 gives the same row
         for (int i = 0; i < ITEMS; i++) {
             assertEquals(fixed[i], other[i], 4e-3f, "item " + i);
         }
@@ -77,7 +78,7 @@ class ListStoreTest {
         float[] m = s.rows(30, false);
         assertArrayEquals(r10, Arrays.copyOfRange(m, 10 * ITEMS, 11 * ITEMS), "the matrix carries the row at its chunk");
         assertEquals(0.001f, m[5 * ITEMS], 0f);
-        assertEquals((float) ListStore.TAP_FLOOR, s.rows(30, true)[10 * ITEMS], 0f);
+        assertEquals(ListStore.TAP_FLOOR, s.rows(30, true)[10 * ITEMS], 0f);
     }
 
     @Test
@@ -141,5 +142,69 @@ class ListStoreTest {
         var weak = ListRecall.standard(MotorParams.working()).withCue(1e-9f, 15f);
         var rd = new ListRecall.Readout[] {new ListRecall.Readout(s.rows(field.chunkCount(), false), false)};
         assertEquals(0, weak.run(field, new int[] {cell}, rd, 1)[0][0].length);
+    }
+    /**
+     * The float running mean {@code M += (Y - M)/k} is the time average {@code ∫ Y dt / ∫ dt}: against the same average summed in double
+     * over the same circuit trajectory, at the study's step (dt 5e-5, 200,000 open steps), the row agrees to 1e-5 of its largest tap.
+     */
+    @Test
+    void theFloatRunningMeanIsTheDoubleTimeAverage() {
+        int[] list = {0, 1};
+        int spu = ListParseProtocol.STEPS_PER_UNIT;
+        var w = new ListStore.Window(0, 10);
+        var params = ListParseParams.published();
+        var s = new ListStore(ITEMS);
+        float[] fixed = s.fixedPoint(list, w, spu);
+        var circuit = new ListParseKitCircuit(ListParseDescription.of(ITEMS, new int[][] {{0, 1}}, params.withTopDown(false)), 1);
+        circuit.reset();
+        var protocol = new ListParseProtocol(list, ListParseProtocol.AMPLITUDE, ListParseProtocol.DURATION, ListParseProtocol.IOI, spu);
+        double[] sum = new double[ITEMS];
+        long to = Math.round(w.to() * spu);
+        for (long k = 0; k < to; k++) {
+            protocol.write(k, circuit.input(), ITEMS, 0, 1);
+            for (int i = 0; i < ITEMS; i++) {
+                sum[i] += circuit.y(i, 0);
+            }
+            circuit.step(protocol.dt());
+        }
+        double top = 0;
+        for (double v : sum) {
+            top = Math.max(top, v / to);
+        }
+        for (int i = 0; i < ITEMS; i++) {
+            assertEquals(Math.max(sum[i] / to, ListStore.TAP_FLOOR), fixed[i], 1e-5 * top, "item " + i);
+        }
+    }
+
+    /** Bytes the calling thread has allocated; the step loops of the store and of recall must not add to it as steps are added. */
+    private static long allocated() {
+        return ((com.sun.management.ThreadMXBean) ManagementFactory.getThreadMXBean()).getCurrentThreadAllocatedBytes();
+    }
+
+    /** More steps allocate no more: the allocation of a run is its construction, not its steps (CLAUDE.md, numerical computing first). */
+    @Test
+    void theStepsOfStoreAndRecallAllocateNothing() {
+        var s = new ListStore(ITEMS);
+        var w = new ListStore.Window(0, 10);
+        s.fixedPoint(LISTS[0], w, 1000); // warm the classes and the JIT before measuring
+        long a0 = allocated();
+        s.fixedPoint(LISTS[0], w, 1000);
+        long a1 = allocated();
+        s.fixedPoint(LISTS[0], w, 4000); // 30,000 more open steps
+        long a2 = allocated();
+        assertEquals(a1 - a0, a2 - a1, 4096, "ListStore.fixedPoint: bytes at 1000 steps per unit " + (a1 - a0) + ", at 4000 " + (a2 - a1));
+
+        var field = Kg14Description.seeded(ITEMS, 3, Kg14Params.CHOSEN, Kg14Params.LIST_CAP);
+        int cell = chunkOf(field, LISTS[1]);
+        s.learn(cell, LISTS[1], new ListStore.Window(0, 15), SPU);
+        var rd = new ListRecall.Readout[] {new ListRecall.Readout(s.rows(field.chunkCount(), false), false)};
+        var r = ListRecall.standard(MotorParams.working());
+        r.withSteps(500).run(field, new int[] {cell}, rd, 1);
+        long b0 = allocated();
+        r.withSteps(500).run(field, new int[] {cell}, rd, 1);
+        long b1 = allocated();
+        r.withSteps(1000).run(field, new int[] {cell}, rd, 1); // 55,000 more steps
+        long b2 = allocated();
+        assertEquals(b1 - b0, b2 - b1, 65536, "ListRecall.run: bytes at 500 steps per unit " + (b1 - b0) + ", at 1000 " + (b2 - b1));
     }
 }
