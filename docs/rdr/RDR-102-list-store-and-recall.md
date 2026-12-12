@@ -103,7 +103,31 @@ Three parts, each a class or an existing circuit.
 | Recall field | `Kg14Circuit` (frozen) | Reuse, no kit change. |
 | Replay | `ListParsePerformanceCircuit` | Reuse, motor side unchanged; eq 3's term added by splitting. |
 
-No kit change, so no K-record and no step-cost measurement: nothing in a pathway, layer or term changed, and `Kg14Description`'s change is outside the integration loop.
+No kit change, so no K-record and no step-cost measurement: nothing in a pathway, layer or term changed, and `Kg14Description`'s change is outside the integration loop. The FP32 change below stays inside `cortical.listparse` and is no K-record either (see "State in FP32").
+
+### State in FP32 (roadmap item 2 of `docs/research/cortical-stack/README.md`)
+
+Until 2026-12-12 the store and recall kept double arithmetic in their loops: `ListRecall`'s f1 buffer and the `c^3` of eq 4, the accumulator of
+`Σ_j f1(c_j) M_ji`, `ListStore`'s time-average sum, and the explicit eq 9 check. CLAUDE.md puts state in float. What changed, all in `cortical.listparse`:
+
+- f1 is `Kernels.hill(c, 3, f1Cube)`, the kit's Hill in float, the same call `ListParseKitCircuit`'s signal makes. No special handling was needed for the
+  small half-saturation: `f1Cube` is 1e-18, a normal float (the float range is normal down to 1.2e-38); `c^3` underflows only for `c` below about
+  2e-13, where f1 is below 1e-20, and `h2 + c^3` is never zero, so f1 is 0 there and never NaN.
+- The read-back drive `Σ_j f1(c_j) M_ji` accumulates in float and enters layer 6 as before, by splitting at the step.
+- The outstar fixed point is the vector law over the item axis, `M_i += rate (Y_i - M_i)`, one private method of `ListStore` (`outstar`). The time average
+  `∫ g Y dt / ∫ g dt` is that law at the rate `1/k` on the k-th open step, a running mean that needs no sum; the explicit eq 9 check is the same law at
+  the rate `dt a2`. A plain float update drifts: its increments are a few ulps of the row at the study's step (dt 5e-5), rounded one way each step, and
+  the mean landed 3e-5 of its value from the double average over 200,000 open steps. The update carries a Kahan compensation, as the kit's
+  outstar does in COMPENSATED mode (K60), and agrees with the double average to 1e-5 of the largest tap (`ListStoreTest.theFloatRunningMeanIsTheDoubleTimeAverage`).
+- Time stays double where it is a time: the window bounds, the cue and run lengths, converted to step counts in double. No state variable integrates time;
+  the step index is a long.
+- Nothing allocates in a step. `ListStoreTest.theStepsOfStoreAndRecallAllocateNothing` measures the bytes the thread allocates in `fixedPoint` and in
+  `ListRecall.run` at two step sizes (more steps, same bytes), and fails on an injected allocation in either loop. `Kg14Circuit.step` and
+  `ListParsePerformanceCircuit.step` pass it too. The buffers of a run (the active-chunk lists, f1, the noise, the performance circuits) are allocated once per call, before the loop.
+
+The vector outstar stays in listparse. `OutstarLaw` (K60) binds a law to a circuit's slabs and a Hill gate of the chunk's own activity; this store's gate is
+1 over a window and its Y is another circuit's, so the kit class does not fit without a kit change, and no second circuit needs the form yet. A K-record
+for it waits for one. The Gaussian of the interface noise is drawn in double (`Math.log`, `Math.cos`) before the loop and stored as float; it is setup, not a state update.
 
 ### Engineered departures
 
@@ -150,7 +174,7 @@ Done: `ListStore`, `ListRecall`, `Kg14Params.LIST_CAP`, `ListRecallStudy`, tests
 
 ### Test Plan
 
-Default suite: reduced bar (3 draws of 6 lists over 5 items) with both controls, the eq 9 fixed-point check, the cue plateau. Full bar: `ListRecallStudyTest#theBar` (`@Tag("slow")`) or `docs/list-store-recall/run.sh` under `lab-remote`; the full bar is outside CI.
+Default suite: reduced bar (3 draws of 6 lists over 5 items) with both controls, the eq 9 fixed-point check, the cue plateau, the float running mean against a double average, and the allocation check of the step loops. Full bar: `ListRecallStudyTest#theBar` (`@Tag("slow")`) or `docs/list-store-recall/run.sh` under `lab-remote`; the full bar is outside CI.
 
 ## References
 
