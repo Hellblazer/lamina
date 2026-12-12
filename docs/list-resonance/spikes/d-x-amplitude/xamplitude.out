@@ -1,0 +1,27 @@
+baseline with x, open loop, read where the loop's readouts are read: the largest chunk above .2 at the end of the presentation (1.5 L units) 0, 10 units later 61, at 30 units 61 of 80 lists
+trained 8 draws, 0 unsettled; frozen field with x recognizes 71 of 80 lists (RDR-102's measure on these seeds)
+LIST PARSE X at the end of the window, over 80 lists: item values 0.06620 to 0.1040, peak over time 0.1040, mean sum 0.2928
+KG14 STORE 2 x at the end of the last pulse, over 80 lists: item values 0.005769 to 0.01043, peak over time 0.01043, mean sum 0.02475
+g_X by RDR-103's rule (mean sum x over mean sum X) = 0.084519
+baseline (x, open loop, first crossing): 71 of 80
+feed	multiple	g	first crossing	at window end	10 after	without a winner	first crossing before the last onset
+replace	0.01563	0.0013206	0	0	0	80	0
+replace	0.03125	0.0026412	0	0	0	80	0
+replace	0.06250	0.0052824	0	0	0	80	0
+replace	0.1250	0.010565	72	0	36	0	0
+replace	0.2500	0.021130	59	23	53	0	7
+replace	0.5000	0.042259	28	15	20	0	36
+replace	1.000	0.084519	5	3	4	0	62
+replace	2.000	0.16904	4	4	4	0	62
+replace	4.000	0.33808	0	0	7	0	80
+replace	8.000	0.67615	0	7	32	0	80
+loop	0.01563	0.0013206	0	0	0	80	0
+loop	0.03125	0.0026412	0	0	0	80	0
+loop	0.06250	0.0052824	0	0	0	80	0
+loop	0.1250	0.010565	47	0	0	4	0
+loop	0.2500	0.021130	21	0	17	0	15
+loop	0.5000	0.042259	9	1	7	0	36
+loop	1.000	0.084519	0	0	0	0	62
+loop	2.000	0.16904	0	0	0	0	62
+loop	4.000	0.33808	0	0	0	0	80
+loop	8.000	0.67615	0	0	0	0	80

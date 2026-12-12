@@ -22,7 +22,7 @@ Method details fixed after a one-seed trial of the harness and before the scored
 
 ## Result
 
-Run on chas or qwent as `host.txt` says (`lab-m`, 3.5 minutes after the grant). Seeds 11 to 18, 8 draws, 40 pairs, all draws settled, every pair had a committed chunk for both P and L. Delays: 14 (RDR-103's eight and the six added), 40 pairs each, plus 40 P-alone runs. `transfer.tsv` has every pair, delay and reading; `transfer.out` has the two summary tables. The delays of RDR-103's grid are 0, .5, 1, 2, 4, 8, 16 and 32.
+Run on chas (`lab-m`, 3.5 minutes after the grant; `host.txt`). Seeds 11 to 18, 8 draws, 40 pairs, all draws settled, every pair had a committed chunk for both P and L. Delays: 14 (RDR-103's eight and the six added), 40 pairs each, plus 40 P-alone runs. `transfer.tsv` has every pair, delay and reading; `transfer.out` has the two summary tables. The delays of RDR-103's grid are 0, .5, 1, 2, 4, 8, 16 and 32.
 
 The expectation failed and the falsifier held: no pair at any delay goes from P leading at the final onset to L leading 10 units later.
 
@@ -42,12 +42,12 @@ By committed chunks (tie-tolerant), counts of 40 pairs:
 | 6, 8, 16, 32 | 29 | 0 | 29 | 0 | 11 | 0 |
 | P alone | 0 | 0 | 29 | 0 | 11 | 0 |
 
-By the leader's item set the picture is the same (Pset = P's items, Lset = L's, Psup = a larger set containing P that is not L's; the leaders of Psup are untagged chunks): at 6 units and beyond, 29 pairs have Pset leading at onset and 11 have Psup, and every one of the 40 holds its leader through +10. No leader present at the onset (Pset or Psup, any delay) is displaced by L's chunk, in 0 of 600 reads. L's chunk leads at +10 only where nothing had crossed .2 at the onset, and only at delays up to 4: 38 of 40 at 0 to 1, 27 at 2 to 2.5, 22 at 3, 15 at 3.5 and 4, 0 from 5.
+By the leader's item set the picture is the same (Pset = P's items, Lset = L's, Psup = a larger set containing P that is not L's; the leaders of Psup are untagged chunks): at 6 units and beyond, 29 pairs have Pset leading at onset and 11 have Psup, and every one of the 40 holds its leader through +10. No leader present at the onset (Pset or Psup, any delay) is displaced by L's chunk, in 0 of 560 pair-and-delay reads. L's chunk leads at +10 only where nothing had crossed .2 at the onset, and only at delays up to 4: 38 of 40 at 0 to 1, 27 at 2 to 2.5, 22 at 3, 15 at 3.5 and 4, 0 from 5.
 
 - The race is decided by the time the final item arrives. The median c of the leader at the onset is .018 at d = 2, .045 at 3, .179 at 3.5, .85 at 4 and .92 from 6 on. Once the prefix chunk has captured (c near .85 to .92, the bistable state of eq 6) it holds. L's chunk at that point sits deep below zero and stays there: for the pairs with Pset leading at d = 8, L's best chunk is at c = -2.05 (median; -5.74 to -.87) at the onset and -3.23 (median, at most -2.11) 10 units later. The final item does not lift it, which is the masking hysteresis the cARTWORD probe found.
 - d = 0 is L presented in the ordinary way: L's chunk leads at +10 in 38 of 40 pairs (the two others are Psup leaders). That is KG14's own regime of Figs 6 and 7, in which the longer chunk wins by being complete before any chunk has captured. Key Discovery 14 is true there and nowhere else.
 - The early-winner rate is capped. P alone, read where the final item would have come, leads with its own set in 29 of 40 pairs (72.5%; 12 of 16 at |P| = 2, 8 of 13 at 3, 9 of 11 at 4) and a superset chunk that no list was committed to leads in the other 11. That is the frozen field's recognition gap (RDR-102: 269 of 300) made worse for a prefix, whose superset is a trained list.
-- Time to the first lead of L over P above .2 (for the pairs where it occurs), `cross_time` in the tsv: 1.5 to 3.7 units after the onset.
+- Time to the first lead of L over P above .2 (264 pair-and-delay reads where it occurs, all in cases that had no leader at the onset), `cross_time` in the tsv: 1.1 to 5.1 units after the onset.
 
 ## What it means for RDR-103
 
