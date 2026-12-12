@@ -102,9 +102,13 @@ final class ListParsePerformanceHarness {
 
         int cells() { return pool * Math.max(cellsPerItem, learnedRanks); }
 
-        long cueSteps() { return (long) (length * IOI + READ_DELAY) * STEPS_PER_UNIT; }
+        long cueSteps() { return cueSteps(STEPS_PER_UNIT); }
 
-        long endSteps() { return cueSteps() + (long) (12 * length + QUIET_UNITS) * STEPS_PER_UNIT; }
+        long cueSteps(int stepsPerUnit) { return (long) (length * IOI + READ_DELAY) * stepsPerUnit; }
+
+        long endSteps() { return endSteps(STEPS_PER_UNIT); }
+
+        long endSteps(int stepsPerUnit) { return cueSteps(stepsPerUnit) + (long) (12 * length + QUIET_UNITS) * stepsPerUnit; }
     }
 
     /** One sampled list and what the circuit performed: items in selection order, and the unit time of each. */
@@ -145,38 +149,52 @@ final class ListParsePerformanceHarness {
     static Trial[] runBatch(Condition c, int count, long seed, String reading) {
         SplittableRandom rng = new SplittableRandom(seed);
         SplittableRandom noiseRng = new SplittableRandom(seed ^ NOISE_STREAM); // lists and noise draw from separate streams
+        int[][] lists = new int[count][];
+        float[][] itemNoise = new float[count][c.pool()]; // the {@code held} and {@code aftercue} draws, one per item per list
+        for (int b = 0; b < count; b++) {
+            lists[b] = sampleList(rng, c.length(), c.pool(), c.repeats());
+            if (reading.equals("held") || reading.equals("aftercue")) {
+                for (int i = 0; i < c.pool(); i++) {
+                    itemNoise[b][i] = c.noiseSd() == 0f ? 0f : c.noiseSd() * (float) gaussian(noiseRng);
+                }
+            }
+        }
+        return runLists(c, lists, itemNoise, reading, STEPS_PER_UNIT, noiseRng);
+    }
+
+    /**
+     * The given lists as one batch, one member each, at {@code stepsPerUnit} Euler steps per time unit. {@code itemNoise[b][i]} is the
+     * draw of item i in member b under {@code held} and {@code aftercue}; {@code noiseRng} supplies the draws of the two continuous
+     * readings. A member's trial does not depend on the other members (a test checks it against the same list run alone).
+     */
+    static Trial[] runLists(Condition c, int[][] lists, float[][] itemNoise, String reading, int stepsPerUnit, SplittableRandom noiseRng) {
+        int count = lists.length;
         int cells = c.cells();
         var d = new ListParseDescription(cells, new int[][] {{0}}, new float[cells], new float[cells],
                                          ListParseParams.published());
         var front = c.learnedRanks() > 0 ? new ListParseRankCircuit(c.pool(), c.learnedRanks(), count, c.rank()) : null;
         var pc = new ListParsePerformanceCircuit(d, c.motor(), count, MAX_SELECTIONS, front);
         int rows = front == null ? cells : c.pool(); // the item input has one row per cell, or per item with a front end
-        int[][] lists = new int[count][];
         ListParseProtocol[] protocols = new ListParseProtocol[count];
         boolean held = reading.equals("held"), afterCue = reading.equals("aftercue"),
                 continuous = reading.equals("continuous"), inState = reading.equals("continuous-state");
         if (!held && !afterCue && !continuous && !inState) throw new IllegalArgumentException("eka.noiseReading " + reading);
         float[] drawn = new float[cells * count]; // the {@code held} and {@code aftercue} draws, [cell][member]
         for (int b = 0; b < count; b++) {
-            lists[b] = sampleList(rng, c.length(), c.pool(), c.repeats());
             int[] routed = new int[c.length()];
             for (int k = 0; k < c.length(); k++) routed[k] = lists[b][k] + c.pool() * (c.cellsPerItem() > 1 ? k : 0);
-            protocols[b] = new ListParseProtocol(routed, c.itemAmplitude(), 1, IOI, STEPS_PER_UNIT);
+            protocols[b] = new ListParseProtocol(routed, c.itemAmplitude(), 1, IOI, stepsPerUnit);
             if (held || afterCue) { // one draw per item, shared by all its rank cells, so arms with more cells see the plain arm's noise (lamina-gq5 paired)
-                float[] itemNoise = new float[c.pool()];
-                for (int i = 0; i < itemNoise.length; i++) {
-                    itemNoise[i] = c.noiseSd() == 0f ? 0f : c.noiseSd() * (float) gaussian(noiseRng);
-                }
                 for (int i = 0; i < cells; i++) {
-                    drawn[i * count + b] = itemNoise[i % c.pool()];
+                    drawn[i * count + b] = itemNoise[b][i % c.pool()];
                     if (held) pc.setNoise(i, b, drawn[i * count + b]);
                 }
             }
         }
-        float dt = 1f / STEPS_PER_UNIT;
-        long cue = c.cueSteps(), end = c.endSteps();
-        long afterCueStep = cue + (long) READ_DELAY * STEPS_PER_UNIT; // A.2: five time units after the cue
-        long kick = Math.max(1L, Math.round(NOISE_KICK_UNITS * STEPS_PER_UNIT));
+        float dt = 1f / stepsPerUnit;
+        long cue = c.cueSteps(stepsPerUnit), end = c.endSteps(stepsPerUnit);
+        long afterCueStep = cue + (long) READ_DELAY * stepsPerUnit; // A.2: five time units after the cue
+        long kick = Math.max(1L, Math.round(NOISE_KICK_UNITS * stepsPerUnit));
         int yOff = cells * count; // Y follows X in the lower slab, [cell][member]
         for (long s = 0; s < end; s++) {
             for (int b = 0; b < count; b++) {
@@ -206,7 +224,7 @@ final class ListParsePerformanceHarness {
             float[] times = new float[n];
             for (int k = 0; k < n; k++) {
                 performed[k] = pc.selectedItem(b, k) % c.pool();
-                times[k] = (float) (pc.selectedStep(b, k) - cue) / STEPS_PER_UNIT;
+                times[k] = (float) (pc.selectedStep(b, k) - cue) / stepsPerUnit;
             }
             out[b] = new Trial(lists[b], performed, times);
         }
@@ -751,6 +769,12 @@ final class ListParsePerformanceHarness {
     /** The sequential P4 study stops a cell when the half-width of its 95% Wilson interval for the exact-order rate is at most this. */
     static final double STOP_HALF_WIDTH = 0.02;
 
+    /** Lists per block of the sequential P4 study. */
+    static final int BLOCK = 32 * BLOCK_BATCHES;
+
+    /** The declared stopping rule (README, "Rules, fixed here"): stop at the end of a block when the interval is narrow enough or the cap is reached. */
+    static boolean stops(Ci w, int n, int cap) { return (w.hi() - w.lo()) / 2 <= STOP_HALF_WIDTH || n >= cap; }
+
     /**
      * P4 with sequential stopping (lamina-gq5), declared in README.md before the run. For each of the four cells (L = 4, 5;
      * noise 0 and .015) the learned arm adds blocks of {@code 32 * BLOCK_BATCHES} lists until the Wilson interval of its
@@ -759,7 +783,7 @@ final class ListParsePerformanceHarness {
      */
     static String p4Sequential(Path out, int cap, long seed, int threads, MotorParams motor, String label) throws Exception {
         StringBuilder rec = new StringBuilder(header("p4seq", label, seed, cap, motor));
-        rec.append("# blocks of ").append(32 * BLOCK_BATCHES).append(" lists; a cell stops when the Wilson half-width of its learned-arm exact rate is at most ")
+        rec.append("# blocks of ").append(BLOCK).append(" lists; a cell stops when the Wilson half-width of its learned-arm exact rate is at most ")
            .append(STOP_HALF_WIDTH).append(" or at the cap of ").append(cap).append(" lists\n");
         for (float noise : new float[] {0f, NOISE_SD}) {
             for (int len : new int[] {4, 5}) {
@@ -774,7 +798,7 @@ final class ListParsePerformanceHarness {
                     Ci w = wilson(k, all.size());
                     rec.append(String.format(Locale.ROOT, "  L=%d noise=%.4f block %d n=%d exact %d %s half-width %.4f%n", len, noise, block, all.size(), k, w,
                                              (w.hi() - w.lo()) / 2));
-                    if ((w.hi() - w.lo()) / 2 <= STOP_HALF_WIDTH || all.size() >= cap) break;
+                    if (stops(w, all.size(), cap)) break;
                 }
                 int n = all.size();
                 rec.append(describe(learned, all.toArray(new Trial[0]))).append('\n');
