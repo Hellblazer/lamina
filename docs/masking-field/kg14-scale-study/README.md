@@ -11,4 +11,6 @@ appears twice (100 rows a run: the 80 trials and the 20 partners at n = 5).
 
 Reading the 9 misses by draw and length: n 6, 7, 8 and 9 at seed 0 lose the 2-item list; n 9 at seed 1 loses the 2-item list; n 9 at seed 2 loses the
 3-item list; n 7, 8 and 9 at seed 4 lose the 1-item list. Every miss is a chunk for the list plus one extra item. The `trace` and `trace-cfn`
-directories are large and not tracked.
+directories (100 files each, about 30 MB unpacked) are kept as `trace.tar.gz` (8.7 MB) and `trace-cfn.tar.gz` (9.1 MB). Unpack both here with
+`tar -xzf trace.tar.gz && tar -xzf trace-cfn.tar.gz`, from this directory; each archive unpacks to its own directory name. `Kg14ScaleStudy` and its
+harness test read and write `trace-cfn` as a directory, so unpack before a run that reads it. The unpacked directories are not tracked.

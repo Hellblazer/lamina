@@ -354,7 +354,7 @@ Output, in `docs/masking-field/kg14-scale-study/`, or in `-Dkg14.scale.dir`:
   equivalence; CF-N identity.
 - `trials.tsv`: one row per trial and run. Columns: n, seed, list, pick, P, A, J, J*, the twin count, t_pick,
   G(t_pick), c_J and c_J* at the pick, argmax at t = 30, minimum Z, largest self-rate × dt.
-- `trace/n<n>-s<seed>-l<len>.tsv` (R1) and `trace-cfn/...` (R3): the recorded rows of section 5.
+- `trace/n<n>-s<seed>-l<len>.tsv` (R1) and `trace-cfn/...` (R3): the recorded rows of section 5. Committed as `trace.tar.gz` and `trace-cfn.tar.gz`; unpack with `tar -xzf` from this directory (see README.md).
 - `gap.tsv`: Γ_term at the pick and at t = 30 per trial, with the closure residual.
 - `scaling.tsv`: the scaling table.
 - `cf-n.tsv`: R3 per trial, P, A, and resolved, new miss or no-pick.
