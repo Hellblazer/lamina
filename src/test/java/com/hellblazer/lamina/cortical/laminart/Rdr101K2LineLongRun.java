@@ -19,7 +19,8 @@ import java.util.Locale;
  * and the state settled from rest are driven on past their stop, with no convergence test, to t = 5000, and the largest |z - z_rest|
  * over both areas is written at the original stop and at every multiple of 250 after it, two ways: against the rest state at its own
  * original stop (what the reference records) and against the rest state driven to the same t. Below 1e-3 by 5000 means the misses
- * are early convergence stops; not below and flat means a second end state. K = 2 only (a K = 12 settle restarts its warm-up on every
+ * are early convergence stops. A flat value is FP32 stagnation, not a second end state: s0's flat 3.89e-4 against the rest state driven to the
+ * same t is a state whose every true rate points back to rest and whose increments are at most half an ulp. K = 2 only (a K = 12 settle restarts its warm-up on every
  * drive call). Nothing here changes a calibration number; the output is {@code Rdr101K2LineLongRun SETTING OUTFILE}.
  */
 final class Rdr101K2LineLongRun {
