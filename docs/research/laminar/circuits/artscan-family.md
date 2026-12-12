@@ -10,7 +10,7 @@ Cao, Grossberg and Markowitz 2011, "How does the brain rapidly learn and reorgan
 
 Grossberg 2021, "Attention: Multiple types, brain resonances, psychological functions, and conscious states", Journal of Integrative Neuroscience, doi [10.31083/j.jin.2021.01.406](https://doi.org/10.31083/j.jin.2021.01.406). 162 chunks, indexed 2026-10-27. This is the review that the survey calls the Grossberg 2021 review. Its Fig. 21 describes dARTSCAN in prose, and it is the source for the dARTSCAN summary below. A second 2021 Grossberg paper (the Frontiers canonical circuit) is a different document and is covered in its own file.
 
-Other documents that cite the family are in T3 and were seen in search output: Grossberg 2012 (Neural Networks, ART review), Grossberg and Zajac 2017 (paintings), [Grossberg 2018 (desirability and credit assignment)](https://doi.org/10.1177/2398212818772179), and Grossberg 2025 (the spiking review). They were not read in full here.
+Other documents that cite the family are in T3 and were seen in search output: [Grossberg 2013](https://doi.org/10.1016/j.neunet.2012.09.017) (Neural Networks, ART review), [Grossberg and Zajac 2017](https://doi.org/10.1163/22134913-00002059) (paintings), [Grossberg 2018 (desirability and credit assignment)](https://doi.org/10.1177/2398212818772179), and Grossberg 2025 (the spiking review). They were not read in full here.
 
 ## Capability
 
@@ -56,7 +56,7 @@ Not in T3: numeric parameter tables for the [Grossberg 2021 review](https://doi.
 
 ## Authors' code
 
-None in the [lab's local code mirror](https://sites.bu.edu/steveg/software). The mirror holds telos and hong-grossberg-2004-lightness only (measured with ls).
+None in the lab's local code mirror. The mirror holds telos and hong-grossberg-2004-lightness only (measured with ls).
 
 ## lamina status and records
 

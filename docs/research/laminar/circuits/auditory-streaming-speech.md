@@ -36,7 +36,7 @@ Not extracted for any of these papers.
 
 ## Authors' code
 
-None found for these papers. The corpus-fill note ([corpus-fill note](../sources.md#corpus-gaps-still-open)) records no model source on the archived lab pages, and the [local mirror](https://sites.bu.edu/steveg/software) holds TELOS and [Hong and Grossberg 2004](https://doi.org/10.1016/j.neunet.2004.02.007) only, per the [survey](../README.md). Not checked further.
+None found for these papers. The corpus-fill note ([corpus-fill note](../sources.md#corpus-gaps-still-open)) records no model source on the archived lab pages, and the local mirror holds TELOS and [Hong and Grossberg 2004](https://doi.org/10.1016/j.neunet.2004.02.007) only, per the [survey](../README.md). Not checked further.
 
 ## lamina status and records
 

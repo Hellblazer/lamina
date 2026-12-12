@@ -22,9 +22,9 @@ Populations, in Bastos's terms: superficial (supragranular) pyramidal cells in l
 
 Connections, in Bastos's terms:
 
-1. Feedforward connections originate largely from superficial pyramidal cells and target layer 4 (citing Felleman and van Essen 1991). Feedforward connections carry prediction errors.
+1. Feedforward connections originate largely from superficial pyramidal cells and target layer 4 (citing [Felleman and van Essen 1991](https://doi.org/10.1093/cercor/1.1.1)). Feedforward connections carry prediction errors.
 2. Feedback connections originate largely from deep pyramidal cells and end outside layer 4. Feedback connections carry predictions.
-3. Thalamic input enters primarily layer 4 and then passes to superficial layers. The review calls this a disynaptic route between thalamus and secondary areas (citing Callaway 1998). The review says forward input is split by intrinsic connections into a superficial forward stream and a deep backward stream.
+3. Thalamic input enters primarily layer 4 and then passes to superficial layers. The review calls this a disynaptic route between thalamus and secondary areas (citing [Callaway 1998](https://doi.org/10.1146/annurev.neuro.21.1.47)). The review says forward input is split by intrinsic connections into a superficial forward stream and a deep backward stream.
 4. Layer 4 to supragranular layer 2/3 inhibition is listed as a general interlaminar motif, as is inhibition from infragranular layers onto layer 4 (the review's summary of intrinsic circuitry, drawn from granular cortex data).
 5. Feedback to layer 1 is discussed in its own section (Feedback connections and layer 1). Its details were not read beyond the section heading.
 

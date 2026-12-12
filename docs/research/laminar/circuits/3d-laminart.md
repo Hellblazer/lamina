@@ -63,7 +63,7 @@ Not printed in the sections read: the full table of constants, the kernel widths
 
 ## Authors' code
 
-None in the [lab's local code mirror](https://sites.bu.edu/steveg/software). The mirror holds `telos/` and `hong-grossberg-2004-lightness/` only. Those are for other circuits.
+None in the lab's local code mirror. The mirror holds `telos/` and `hong-grossberg-2004-lightness/` only. Those are for other circuits.
 
 ## lamina status and records
 

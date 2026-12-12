@@ -22,7 +22,7 @@ The layers the paper names are layer 1 (which receives apical dendrites), layer 
 
 Layer roles, in the paper's terms:
 
-- Layer 6 receives bottom-up LGN input and top-down attentional input from layer 6 of the next higher area (V2 to V1). It sends a modulatory on-center off-surround network to layer 4 ("folded feedback", Section 4.3). It also sends a top-down on-center off-surround projection to the LGN (Section 4.3, citing Sillito et al. 1994 and Dubin and Cleland 1977).
+- Layer 6 receives bottom-up LGN input and top-down attentional input from layer 6 of the next higher area (V2 to V1). It sends a modulatory on-center off-surround network to layer 4 ("folded feedback", Section 4.3). It also sends a top-down on-center off-surround projection to the LGN (Section 4.3, citing [Sillito et al. 1994](https://doi.org/10.1038/369479a0) and [Dubin and Cleland 1977](https://doi.org/10.1152/jn.1977.40.2.410)).
 - Layer 5 relays top-down signals. The paper says that a top-down signal from layer 6 of V2 reaches layer 5 of V1 through apical dendrites in layer 1, and that the layer 5 cell then activates layer 6 of V1 (Section 3.1 and Section 4.3). In the 3D circuit (Section 5.1 to 5.3), layer 5 also carries feedback from layer 2/3A upward and sends horizontal axons to layer 6 cells.
 - Layer 4 is driven directly by the LGN and is modulated, not driven, by layer 6. Section 4.4 says that the direct LGN input to layer 4 "can, by itself, drive layer 4 cells to fire at suprathreshold values", and that the layer 6 to layer 4 path "can only modulate the activities of cells in layer 4".
 - Layer 3B holds binocular disparity-selective cells, fed by layer 4 (Section 5.2).
@@ -55,7 +55,7 @@ Mapping to the lamina layer roles (from the record of the code, not from a test)
 
 The T3 text of this paper has no display equations and no numbered equations (the search for `$$` and tagged equations returned none). The paper describes the circuit in words and refers to figures for the wiring. The equations for these pathways come from the papers that the 2021 paper summarizes: the layer 6 to layer 4 path is written in the LAMINART papers ([Raizada and Grossberg 2001](https://doi.org/10.1080/13506280143000070); the T3 text of the 2000 and 2001 technical reports is indexed) and in cARTWORD ([Grossberg and Kazerounian 2011](https://doi.org/10.1121/1.3589258)).
 
-The printed form of the layer 6 to layer 4 term is a point of record. [RDR-095](../../../rdr/RDR-095-laminart-on-the-laminar-kit.md), Gap 5 (line 79), says that Fig 4's caption calls this path modulatory, while eq 17 of the LAMINART equations writes it as a driving term, (1 - y)(C + eta+ x), with no gate on the target. lamina builds the printed driving term. The 2021 paper calls the same path modulatory (Section 4.3, citing Hupé et al. 1997 and Bullier et al. 1996). Those readings are not reconciled in the records; RDR-095 holds the question open and bead lamina-ehg holds the decision. The [matching study](../../../laminart/matching/README.md) measured the driving circuit and found the prime alone modulatory at the output.
+The printed form of the layer 6 to layer 4 term is a point of record. [RDR-095](../../../rdr/RDR-095-laminart-on-the-laminar-kit.md), Gap 5 (line 79), says that Fig 4's caption calls this path modulatory, while eq 17 of the LAMINART equations writes it as a driving term, (1 - y)(C + eta+ x), with no gate on the target. lamina builds the printed driving term. The 2021 paper calls the same path modulatory (Section 4.3, citing [Hupé et al. 1998](https://doi.org/10.1038/29537) and [Bullier et al. 1996](https://doi.org/10.1016/s0928-4257(97)81426-x)). Those readings are not reconciled in the records; RDR-095 holds the question open and bead lamina-ehg holds the decision. The [matching study](../../../laminart/matching/README.md) measured the driving circuit and found the prime alone modulatory at the output.
 
 ## Parameters
 
@@ -63,7 +63,7 @@ The paper gives no parameter values. Parameter values for the circuit come from 
 
 ## Authors' code
 
-No code is linked from this paper. The corpus-fill note ([corpus-fill note](../sources.md#corpus-gaps-still-open)) records that the lab software page is not archived and that no model source was found for this circuit. The [local mirror](https://sites.bu.edu/steveg/software) holds the TELOS and [Hong and Grossberg 2004](https://doi.org/10.1016/j.neunet.2004.02.007) code only, per the [survey](../README.md). Not checked further.
+No code is linked from this paper. The corpus-fill note ([corpus-fill note](../sources.md#corpus-gaps-still-open)) records that the lab software page is not archived and that no model source was found for this circuit. The local mirror holds the TELOS and [Hong and Grossberg 2004](https://doi.org/10.1016/j.neunet.2004.02.007) code only, per the [survey](../README.md). Not checked further.
 
 ## lamina status and records
 

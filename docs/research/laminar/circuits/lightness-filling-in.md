@@ -77,13 +77,13 @@ I saw the heading "Equations of Model Processing Stages" in [Fang and Grossberg 
 
 ## Authors' code
 
-[The lightness model source](https://simonhong.org/uploads/VisionModel.zip) is Windows (MFC) source. No licence is stated (the survey). I read its file list and function names only, to see where the filling-in and diffusion code lives:
+[The lightness model source](https://web.archive.org/web/20160403063041/http://simonhong.org/uploads/VisionModel.zip) is Windows (MFC) source. No licence is stated (the survey). I read its file list and function names only, to see where the filling-in and diffusion code lives:
 
-- [`FillingIns.cpp`](https://simonhong.org/uploads/VisionModel.zip) (161 lines): `CAnalysisView::RetinalFillingInII`.
-- [`DiffusionNn.cpp`](https://simonhong.org/uploads/VisionModel.zip) (49 lines): classes `CDiffusionNn` and `CDiffusionCn`.
-- [`FCS.cpp`](https://simonhong.org/uploads/VisionModel.zip) (87 lines): `CAnalysisView::FCS_TECH_PointCenter`.
+- [`FillingIns.cpp`](https://web.archive.org/web/20160403063041/http://simonhong.org/uploads/VisionModel.zip) (161 lines): `CAnalysisView::RetinalFillingInII`.
+- [`DiffusionNn.cpp`](https://web.archive.org/web/20160403063041/http://simonhong.org/uploads/VisionModel.zip) (49 lines): classes `CDiffusionNn` and `CDiffusionCn`.
+- [`FCS.cpp`](https://web.archive.org/web/20160403063041/http://simonhong.org/uploads/VisionModel.zip) (87 lines): `CAnalysisView::FCS_TECH_PointCenter`.
 
-I did not read the bodies, so nothing in this file's method comparison comes from the code. The lamina README says the same for [`FillingIns.cpp`](https://simonhong.org/uploads/VisionModel.zip). Any comparison of the lightness results (the top patch, the area end, the black frame) would need the bodies read, for method only. No code from the mirror is in lamina.
+I did not read the bodies, so nothing in this file's method comparison comes from the code. The lamina README says the same for [`FillingIns.cpp`](https://web.archive.org/web/20160403063041/http://simonhong.org/uploads/VisionModel.zip). Any comparison of the lightness results (the top patch, the area end, the black frame) would need the bodies read, for method only. No code from the mirror is in lamina.
 
 ## lamina status and records
 
@@ -108,6 +108,6 @@ Chromatic stages (A32 to A47) are not built. The lightness README says they have
 
 1. The [Fang and Grossberg 2009](https://doi.org/10.1163/156856809786618484) equations were not reread here. The mu and nu values and the sums in eqs 6 and 7 come from the lamina record. A reread of the printed equations would confirm them.
 2. The [Grossberg and Hong 2006](https://doi.org/10.1163/156856806776923399) conductance formula is an image in T3. It cannot be checked from the text.
-3. The authors' code ([`FillingIns.cpp`](https://simonhong.org/uploads/VisionModel.zip), [`DiffusionNn.cpp`](https://simonhong.org/uploads/VisionModel.zip)) has not been read for method. The lamina README names this as open.
+3. The authors' code ([`FillingIns.cpp`](https://web.archive.org/web/20160403063041/http://simonhong.org/uploads/VisionModel.zip), [`DiffusionNn.cpp`](https://web.archive.org/web/20160403063041/http://simonhong.org/uploads/VisionModel.zip)) has not been read for method. The lamina README names this as open.
 4. Table 1 of [Hong and Grossberg 2004](https://doi.org/10.1016/j.neunet.2004.02.007) is garbled in T3. The code's reading of it is the record's, not a check against the paper's figure.
 5. The chromatic stages are not built. Whether any chromatic result depends on them is not recorded in lamina.

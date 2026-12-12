@@ -8,7 +8,7 @@ Grossberg, Mingolla and Viswanathan 2001, "Neural dynamics of motion integration
 
 Grossberg and Pilly 2008, "Temporal dynamics of decision-making during motion perception in the visual cortex", Vision Research, doi [10.1016/j.visres.2008.02.019](https://doi.org/10.1016/j.visres.2008.02.019). Indexed 2026-10-26, 144 chunks. It is a motion and decision model (V1, MT and MST, then probabilistic decisions in LIP gated by the basal ganglia). It is not a form and motion laminar model, and the survey lists it as a decision paper that FORMOTION builds on. The laminar content of the 2008 paper is limited to the motion stages, and the decision stage is area-level.
 
-Other documents in T3 that use FORMOTION were seen in search output: Grossberg 2000 (The complementary brain), [Grossberg 2021 (the canonical circuit, which cites Berzhanskaya et al. 2007 for form and motion interactions)](https://doi.org/10.3389/fnsys.2021.650263), and [Grossberg 2021 (Attention)](https://doi.org/10.31083/j.jin.2021.01.406). The catalog's source file for the 2007 paper is a Boston University technical report dated January 2007 (BerGroMinTechRep011507.pdf). The technical report and the journal article were not compared here.
+Other documents in T3 that use FORMOTION were seen in search output: [Grossberg 2000](https://doi.org/10.1016/s1364-6613(00)01464-9) (The complementary brain), [Grossberg 2021 (the canonical circuit, which cites Berzhanskaya et al. 2007 for form and motion interactions)](https://doi.org/10.3389/fnsys.2021.650263), and [Grossberg 2021 (Attention)](https://doi.org/10.31083/j.jin.2021.01.406). The catalog's source file for the 2007 paper is a Boston University technical report dated January 2007 (BerGroMinTechRep011507.pdf). The technical report and the journal article were not compared here.
 
 ## Capability
 
@@ -56,7 +56,7 @@ Not in T3: a single table of parameter values for 3D FORMOTION that a reimplemen
 
 ## Authors' code
 
-None in the [lab's local code mirror](https://sites.bu.edu/steveg/software). The mirror holds telos and hong-grossberg-2004-lightness only (measured with ls).
+None in the lab's local code mirror. The mirror holds telos and hong-grossberg-2004-lightness only (measured with ls).
 
 ## lamina status and records
 

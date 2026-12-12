@@ -12,7 +12,7 @@ Claim tags: [printed] the statement or equation appears in an indexed source (T3
 | [Ross, Grossberg and Mingolla 2000](https://doi.org/10.1016/s0893-6080(00)00040-x) | Neural Networks; doi 10.1016/s0893-6080(00)00040-x | "Visual cortical mechanisms of perceptual grouping: interacting layers, networks, columns, and maps." Indexed 2026-12-08. Equations not read. |
 | [Kelly and Grossberg 2000](https://doi.org/10.3758/bf03212158) | Perception and Psychophysics 62:1596-1618; doi 10.3758/bf03212158 | Not in T3. No catalog title match, and no content match in T3 for the terms neon color spreading, boundary contour system or contrast-sensitive grouping in 2000. Missing. The brief lists it; it is not in the survey's corpus gaps list either. |
 | [Grossberg and Mingolla 1985](https://doi.org/10.3758/bf03198851) | Perception and Psychophysics 38:141-171; doi 10.3758/bf03198851 | "Neural dynamics of perceptual grouping: textures, boundaries, and emergent segmentations." Indexed. Equations not read. |
-| Grossberg and Mingolla 1987 | Boundary webs, illuminants and shape-from-shading (1987; DOI not resolved here) | Indexed 2026-12-11. Contains "Appendix: Boundary Contour System Equations". |
+| [Grossberg and Mingolla 1987](https://doi.org/10.1016/s0734-189x(87)80015-4) | Boundary webs, illuminants and shape-from-shading (1987; DOI not resolved here) | Indexed 2026-12-11. Contains "Appendix: Boundary Contour System Equations". |
 | [Grossberg and Pessoa 1998](https://doi.org/10.1016/s0042-6989(97)00180-6) | Vision Research 38:2657-2684; doi 10.1016/s0042-6989(97)00180-6 | Texture segregation, surface representation, and figure-ground separation. Indexed 2026-12-11. T3 metadata gives the year 1998 and no venue; the venue is from Crossref. |
 | [Grossberg 1994](https://doi.org/10.3758/bf03206880) | 3-D vision and figure-ground separation by visual cortex; Perception and Psychophysics 55:48-120 | The page range is from the reference list of [Cao and Grossberg 2005](https://doi.org/10.1163/156856805774406756) in T3, not from the 1994 record. |
 
@@ -36,7 +36,7 @@ The 1987 appendix names the BCS stages in its equations. The stage names and the
 
 | Source | Status |
 | --- | --- |
-| Grossberg and Mingolla 1987, "Appendix: Boundary Contour System Equations" | Present in T3. The stages are defined "below" in the appendix. The equations were not read in this survey. |
+| [Grossberg and Mingolla 1987](https://doi.org/10.1016/s0734-189x(87)80015-4), "Appendix: Boundary Contour System Equations" | Present in T3. The stages are defined "below" in the appendix. The equations were not read in this survey. |
 | [Grossberg and Mingolla 1985](https://doi.org/10.3758/bf03198851) | Indexed, equations not read. |
 | [Ross, Grossberg and Mingolla 2000](https://doi.org/10.1016/s0893-6080(00)00040-x) | Indexed, equations not read. The survey says they are numbered in the text. Not confirmed. |
 | [Kelly and Grossberg 2000](https://doi.org/10.3758/bf03212158) | Missing from T3. Equations unknown. |
@@ -52,7 +52,7 @@ Not read. The BCS parameters are in the 1985 and 1987 papers' appendices or text
 
 ## Authors' code
 
-None in the [lab's local code mirror](https://sites.bu.edu/steveg/software) for FACADE or the BCS. The mirror holds `telos/` and `hong-grossberg-2004-lightness/`. The second has a filling-in source file, covered in [lightness-filling-in.md](lightness-filling-in.md), not the boundary contour system.
+None in the lab's local code mirror for FACADE or the BCS. The mirror holds `telos/` and `hong-grossberg-2004-lightness/`. The second has a filling-in source file, covered in [lightness-filling-in.md](lightness-filling-in.md), not the boundary contour system.
 
 ## lamina status and records
 
