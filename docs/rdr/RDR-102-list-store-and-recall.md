@@ -743,3 +743,4 @@ RDR says so rather than adding fields beyond it.
 ## Revision History
 
 - 2026-12-12: Gate round 1 — PASSED (0 Critical, 8 Significant, 0 ship-blocker(s)); blob `f4d8f2e1addc`; critique `dyad_rdr/102-gate-critique-2026-12-12-r1`.
+- 2026-12-12: Gate round 2 — PASSED (0 Critical, 3 Significant, 0 ship-blocker(s)); blob `e77cd86c259a`; critique `dyad_rdr/102-gate-critique-2026-12-12-r2`.
