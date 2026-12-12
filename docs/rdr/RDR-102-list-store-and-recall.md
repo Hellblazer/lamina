@@ -143,6 +143,16 @@ record says it. Assumed means no measurement or source settles it yet.
     the readout term off in every simulation. The two readings differ in scope. This RDR uses the narrower one, and states that the difference
     is unsettled (Critical Assumptions).
 
+13. Verified (spike, `docs/list-store-recall/topdown/`, rev 5fa195e plus the study lever of `ListStore.learnTopDown`, seeds 11 to 18, 80 lists).
+    With eq 3's top-down term on during the store, fed by the committed chunk cell's f1 and the chunk's current row, the learned rows are
+    not those of the default path. The declared tolerance was a difference of at most 1e-2 of the largest tap and replay unchanged. The largest tap
+    difference was .80 to .87 against a largest tap of .23 to .32, 2.7 to 3.5 times the largest tap, in all 80 lists; after the first presentation alone it was
+    1.98e-2 to 4.13e-2 of the largest tap. Taps of items not on the list rose from the 1e-12 floor to about .86. Exact replay fell from 80 of 80 to
+    0 of 80, and held noise from 80 of 80 to 0 of 80. The M = 0 control and the unlearned chunk performed nothing in either reading. The default
+    path is unchanged: the bar's first three draws on this revision match `run3/draws.tsv`. The feed was f1 at its saturated value (at least
+    .999999) from the first step, so the term was at full strength; KG14's own trajectory during a presentation and the print's gate (f1 near 1e-3)
+    were not run.
+
 ### Critical Assumptions
 
 Each assumption is one of two kinds. A verified assumption is confirmed by a run, a test or a source reading named in its line. An assumed one is
@@ -166,9 +176,10 @@ not measured here. It is stated so that a reader can see the limit of the result
 - [ ] Eq 3's read-back term enters layer 6's shunting drive as `Y_i += dt (1 - Y_i) Σ_j f1(c_j) M_ji`, by splitting at each step. **Status**:
   Assumed. The print's drive form is documented. The split is not checked against a continuous integration of the same drive. **Method**:
   Docs Only.
-- [ ] Omitting the top-down term while a list is learned (G08 A.3's reading for novel sequences) leaves the learned rows unchanged for the
-  lists here. **Status**: Assumed. The source's scope is unsettled (Key Discovery 12), and no run tests a learning presentation with the term
-  on. **Method**: Docs Only.
+- [x] Omitting the top-down term while a list is learned (G08 A.3's reading for novel sequences) leaves the learned rows unchanged for the
+  lists here. **Status**: Refuted (Key Discovery 13). With the term on, the rows differ by 2.7 to 3.5 times the largest tap in all 80 lists and replay
+  is 0 of 80; the omission changes the rows and is what keeps them selective. The design stands on the omission, as an engineered departure
+  (Engineered departures, 3), not as a neutral reading. **Method**: Spike (`docs/list-store-recall/topdown/`).
 - [ ] Rest between learning presentations, from rest, is needed for this circuit. **Status**: Assumed. RDR-099 measured the phantom-item failure
   with carry-over on another field (P4), not on this circuit. **Method**: Docs Only.
 - [ ] The result holds beyond the field of 6 items and 10 lists per draw, and for lists of 5 on fields larger than n = 6. **Status**: Assumed.
@@ -265,7 +276,8 @@ Each departure is a reading or a choice the printed model does not give. Each is
    presentations and learns nothing in 100, and LIST PARSE's own field mixes overlapping lists.
 2. M is set to eq 9's fixed point under the gate over the window, from one presentation. a2 is not printed, and the fixed point does not depend on it.
 3. The presentation that teaches M omits the top-down term, as G08's simulations of novel sequences do (Key Discovery 12). Every presentation
-   starts from rest. This keeps a row learned earlier from entering a later list's Y.
+   starts from rest. This keeps a row learned earlier from entering a later list's Y. The omission is not neutral: with the term on the rows
+   differ by 2.7 to 3.5 times the largest tap and replay is 0 of 80 (Key Discovery 13).
 4. The cue is an external input applied by splitting, because eq 5 has no input slot. The form of the input is Critical Assumption 7.
 5. Eq 3's term is added to layer 6 by operator splitting, with the KG14 chunk cell's activity as the argument of f1. LIST PARSE's own chunk layer
    is not used in recall. The cell that learned a row is the cell that reads it. The first design used the other route and is in Alternatives
@@ -432,8 +444,8 @@ has no item-set lookup and a cue plateau from 1e-5 to 100 (Key Discovery 4). Run
 ### Prerequisites
 
 - [x] The verified Critical Assumptions above are confirmed by the run, test or source reading named in each line.
-- [ ] The assumed Critical Assumptions (the cue's form, the splitting, the top-down omission, rest between presentations, scope beyond n = 6) remain
-  open. They are named and are not required for the bar to stand. Each is a limit on the claim, not a step in the build.
+- [ ] The assumed Critical Assumptions (the cue's form, the splitting, rest between presentations, scope beyond n = 6) remain
+  open. The top-down omission is refuted as a neutral reading (Key Discovery 13). They are named and are not required for the bar to stand. Each is a limit on the claim, not a step in the build.
 
 ### Minimum Viable Validation
 
@@ -543,8 +555,8 @@ contradiction is found.
 ### Assumption Verification
 
 Each verified assumption rests on the run, test or source reading named in its line. The bar's three records are the full-bar evidence. The
-assumed readings (the input's form, the splitting, the top-down omission, rest between presentations, and scope beyond n = 6) are not measured
-here. They limit the claim to the declared protocol, and the RDR does not extend the claim past it.
+assumed readings (the input's form, the splitting, rest between presentations, and scope beyond n = 6) are not measured
+here. The top-down omission was measured and refuted as neutral: the design needs the term off during learning (Key Discovery 13). They limit the claim to the declared protocol, and the RDR does not extend the claim past it.
 
 #### API Verification
 

@@ -1,0 +1,2 @@
+n 6 items, 10 lists per draw, 3 draws per block, 1 blocks, seeds from 100, cue gain 1.00 held 15, noise 0.015
+block 1: 30 of 30 lists exact, interval 30/30 [0.886, 1.000] at z 1.960 -> UNDECIDED_AT_CAP; draws all exact 3 of 3; held noise 30 of 30; recognized by the frozen field 26 of 30; cues with M = 0 that performed 0; unlearned-chunk cues that performed 0 (one per draw); unsettled draws 0

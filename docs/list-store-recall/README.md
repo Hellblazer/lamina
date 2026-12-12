@@ -121,13 +121,38 @@ Declared tolerance: for every list, the largest absolute difference between the 
 noise, the M = 0 cues that performed, and per draw the unlearned-chunk control. The lever off must leave the default path bit for bit: the first 3 draws of the bar (seeds 100 to 102) are rerun on the revision and compared with
 `run3/draws.tsv`. Run: `docs/list-store-recall/run.sh topdown 8 topdown` under `lab-remote`.
 
+### Result of the check
+
+Run `topdown/` (rev 5fa195e plus the lever, qwent, 2026-12-12, 11 minutes), seeds 11 to 18, 80 lists in 8 draws, all 8 draws settled. The falsifier fired on both counts.
+
+| | term off (default) | term on during store |
+| --- | --- | --- |
+| exact replay | 80 of 80 | 0 of 80 |
+| held noise | 80 of 80 | 0 of 80 |
+| M = 0 cues that performed | 0 | 0 |
+| unlearned-chunk cue performed | 0 of 8 draws | 0 of 8 draws |
+
+Row difference, on against off, per list over the list's committed chunks (`topdown/topdown.tsv`):
+
+- The largest absolute difference of a tap is .80 to .87 in every list; the largest tap with the term off is .23 to .32. Relative to the largest tap, the difference is 2.73 to 3.50 (declared tolerance .01): all 80 lists are over it, none within.
+- After the first presentation only, from the A.5 initial weight, the difference is 1.98e-2 to 4.13e-2 of the largest tap, so the first presentation is already over the tolerance, before the rows are iterated.
+- The rows settle (the last presentation changed no tap by more than 5e-7; 11 to 15 presentations, no unsettled row), and they settle somewhere else: a tap that the default path leaves at the 1e-12 floor (an item not on the list) is about .86 afterwards. The per-tap relative difference is 8e11 and carries no more than that.
+- f1 of the cued cell was at least .999999 over the whole window, so the term was at full strength throughout; with a gain of 1 and eq 3's passive decay of .1, a nonzero M raises Y, and Y raises the next M, so the rows grow from the initial weight until every item is stored at about the same level. That reading of the mechanism is not isolated by a separate run.
+
+With the term on, the read-back no longer carries the list: the cued chunk does not perform it in any of the 80 lists, with or without noise.
+
+The lever off is the default path: the first 3 draws of the bar (seeds 100 to 102) rerun on this revision give `topdown/offcheck/draws.tsv` identical to the first three draws of `run3/draws.tsv` (30 of 30 exact, held noise 30 of 30, recognized 26 of 30).
+
+Limits. The feed is the cued cell's f1, held at its saturated value from the first step; KG14's own trajectory during a presentation (the chunk cell rising as the items load) was not run, so the term is at its largest here. The term at the print's own gate (C near 1e-7, f1 near 1e-3) was not run either. What is established is that this circuit, with the committed chunk cell active, does not learn the same rows with the term on, and that the default path's omission of the term is what lets the rows stay selective.
+
 ## Engineered departures
 
 1. The gate of the outstar is KG14's commitment, not `f2(C_j)`. At the printed gate (C near 1e-7, f2 near 1e-6) eq 9 needs 1e6 to 3.5e6 presentations at a2 = 1
    and learns nothing in 100 (review of the design, finding 2), and LIST PARSE's own field mixes overlapping lists (findings 3 and 4).
 2. M is set to eq 9's fixed point under the gate over the window, `∫ g Y dt / ∫ g dt`, from one presentation. a2 is not printed; the fixed point does not depend on it
    (`ListStoreTest.theRowIsTheFixedPointOfEq9`: eq 9 integrated at two small a2 over many presentations reaches it to 4e-3).
-3. The presentation that teaches M omits the top-down term, as G08's simulations of novel sequences do (A.3), so a row learned earlier does not enter a later list's Y.
+3. The presentation that teaches M omits the top-down term, as G08's simulations of novel sequences do (A.3), so a row learned earlier does not enter a later list's Y. Measured (seeds 11 to 18,
+   "Eq 3's top-down term during learning"): with the term on during store the rows differ by 3 times the largest tap and replay falls to 0 of 80, so the omission is load-bearing.
 4. The cue is an external input applied at the step by splitting; eq 5 has no input slot.
 5. Eq 3's term is added to layer 6 by operator splitting, with c_j of KG14's chunk cell as the signal's argument; LIST PARSE's own chunk layer is not used in recall. KG14's cell has no
    bottom-up filter from layer 6 here (working memory is empty), so the field does not depend on layer 6.
