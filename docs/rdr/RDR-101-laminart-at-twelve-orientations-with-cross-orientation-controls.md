@@ -1034,12 +1034,21 @@ contrasts and the footprint readout, and changes the elements:
 300 random angles and phases, with the luminance sum varying by more than 20% at equal drive; random phases (deciles); no shared footprint
 cell over 120 seeds, 3 betas, 2 arms; the staggered arm the collinear arm moved by whole rows; the retina equal at K = 2 and 12.
 
-Cost. A `c2b4` picture is 3.3 times the cells of `c2b3`'s, so each settle costs at least that much more at any K. At K = 12 the step is 117 ms
-at 20 x 48 (Step 8), so about 0.39 s at 36 x 88 on one thread, and the C2b figures of Performance Expectations (1.4 to 2.1 h per stimulus at
-20 x 48, 52 to 74 h to n = 36) become about 4.6 to 7 h per stimulus and 170 to 245 h to n = 36 (inferred, not measured). The K = 2 run
-(lamina-88e) is the first measurement of the c2b4 settle cost; its record is in the README. The ratio r of this step was computed on
-`c2b3` elements and must be recomputed on `c2b4` before a K = 12 c2b4 run (Rdr101Support, no circuit loop); the E0 pre-check and the go/no-go use it.
-`c2b3` and its records stand as recorded.
+Result at K = 2 (lamina-88e, 2026-12-12; README, "Result, K = 2"; `out/c2b4-core5-cg4-k2.txt`): `core5-cg4`, kit, seed 2001, the sequential rule with r = 1 (so the
+go/no-go does not stop a K = 2 measurement: E 0.0152 against 0.488 s_hat 0.00092). Stopped at look 3 (n = 24), all three contrasts met:
+gain(0) 0.0152 [0.0046, 0.0258] (n = 8, look 1), gain(0) - gain(30) 0.0144 [0.0027, 0.0262] (n = 8, look 1), gain(30) - gain(60) 0.0016
+[0.0005, 0.0027] (n = 24, t 3.81 against 2.625); gain(30) 0.0013, gain(60) -0.0003 (n = 24). At c2b3 the same setting gave gain(0) 0.0183,
+gain(30) -0.0067, gain(0) - gain(30) 0.0251 and a reversed 30-60 (-0.0127). The contrasts' SD is 0.0019 to 0.0035 against c2b3's 0.0085 to 0.0105. One seed, one run;
+c2b4 differs from c2b3 in length, spacing, canvas, phase and drive together, so the run does not isolate which change moved the 30-60 sign. A K = 2
+circuit that meets C2b on c2b4 changes what the K = 12 work (this RDR) is for: R1's failure at K = 2 was a property of the c2b3 stimulus at least in part.
+K = 12 on c2b4 is not run.
+
+Cost, measured at K = 2: 112 settles in 3,442 s wall on 6 cores (hellmini `lab-mac-m`), 30.7 s per settle (about 185 core-seconds), 3.7 times c2b3's
+8.3 s per settle, the 3.3 times of the cell count. At K = 12 (117 ms a step against 3.5 ms at K = 2 on 20 x 48, a factor 33; Step 8) a settle at the same step
+count is about 6,100 core-seconds, and a run that stops at look 3 as the K = 2 run did (112 settles) about 190 core-hours, 24 hours at 8 cores, up to four times that
+if K = 12 settles run to the cap of t 2500. The Performance Expectations figure for a run to n = 36 with every arm (1.4 to 2.1 h per stimulus at 20 x 48, 52 to 74 h)
+becomes about 4.6 to 7 h per stimulus and 170 to 245 h (inferred from the cell count). The ratio r of this step was computed on `c2b3` elements and must be recomputed on
+`c2b4` before a K = 12 c2b4 run (Rdr101Support, no circuit loop); the E0 pre-check and the go/no-go use it. `c2b3` and its records stand as recorded.
 
 #### Step 5: Orientation competition in eq 20
 
@@ -1547,3 +1556,4 @@ edge of detectability, so the C2b result can be read either way.
 - 2026-12-12: Revision (Step 4, readouts, lamina-c24): the C2b redraw, minimal, isolated-element and support readouts are the mean of [z]+ over an element's pixels and their 8-neighbour ring (a 4 x 2 bar's boundary response lies on the rows beside it: 93% of plane 6's response in the footprint, 15% in the pixels, in the continuum), shared ring cells assigned to neither. The support diagnostic now orders C0 > C30 > C60 in all four rows (V2 with distractors C0 0.3537, C30 0.1100, C60 0.0571, r 0.1498; 0.1841 before), the H index scale of lattice cells is recorded as an engineered departure whose C2b ordering is no evidence about the printed circuit, and a 4 x 2 bar cannot separate 0 from 15 degrees on a unit lattice.
 - 2026-12-12: Revision (Step 4, R2, R3, Context, Risks, Phase 3, lamina-ucl, lamina-c6e): C2b measure redesigned as `c2b4` (12 x 1 bars, random sub-pixel phase, equal retinal drive, disjoint footprints, 36 x 88; tuning at K = 2 and K = 12 and the cost in Step 4) because `c2b3`'s elements were not drive-matched, were not tuned at the plane spacing, and shared footprint cells; Phase 3's C2b is `c2b4`. R2 corrected: the K = 6 build had point-sampled DOOG, a turned H, and the 2/K factor on same-plane T and W, so its results are confounded and are no evidence that more planes fail; R3's two unmeasured readings are replaced by the measurement and a withdrawal. The fallback pool's normalization row now says a constant 1/13 per cell (the mean over the 13 grid points within distance 2), where it was the in-lattice count (9 at a border row, 6 at a corner); no recorded run used it (lamina-dph). No declared bar, rule, seed or setting of K = 12 changed; `c2b3`'s records stand as recorded.
 - 2026-12-12: Revision (Euler schedule row, Step 8, Phase 2 budget, lamina-82r.22): the K = 12 warm-up (first 40 steps of a settle at dt 0.0125) is removed; a settle takes dt 0.1 from its first step at every K, and a cap is round(cap / 0.1) steps (25,000 for t 2500, 50,000 for the line scene's 5000, where it was 25,035 and 50,035). The reason is the corrected RateCheck of 2026-12-12: with it the first steps at dt 0.1 pass on all 14 starts (s's bound dt delta_s (1 + 2 sum T- s) 0.33 to 0.63 over the first 40 steps, the largest move of s in a first step 0.945 from u0.9). `KitSchedule` and `KitScheduleTest` are deleted; `KitStepGuardTest` keeps the first-40-steps proof and the 640-step run of the 14 starts. No pinned K = 12 value moved (Rdr101SupportTest unchanged: C0 0.3537, C30 0.1100, C60 0.0571, r 0.1498 in V2 with distractors); K = 2 records are unchanged. No declared target, bar, seed or rule changed.
+- 2026-12-12: Result (Step 4, lamina-88e): c2b4 at K = 2, `core5-cg4`, seed 2001, sequential rule with r = 1: all three C2b contrasts met by look 3 (n = 24): gain(0) 0.0152, gain(0) - gain(30) 0.0144, gain(30) - gain(60) 0.0016 [0.0005, 0.0027] (c2b3 gave a reversed 30-60 at -0.0127). Measured cost 30.7 s per settle at 36 x 88 (3.7 times c2b3's). K = 12 on c2b4 not run. No declared K = 12 bar, rule or setting changed.

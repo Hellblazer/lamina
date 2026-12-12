@@ -21,6 +21,8 @@ the C2b measure of record. gain(0) is above zero (0.0183 [0.0129, 0.0238], n = 1
 the reach of the bipole (the layer 2/3 cell that fires for a boundary only when both of its flanks get support). gain(0) - gain(30) is above zero (0.0251 [0.0190, 0.0312]). gain(30) - gain(60) is below zero (-0.0127 [-0.0194, -0.0061]): 60 degrees
 gains more than 30. The run stopped at n = 12 on the declared early-stop rule.
 
+Result of c2b4 at K = 2 (below, 2026-12-12): on the redesigned C2b stimulus (12 x 1 bars at random sub-pixel phases, retinal drive equal, disjoint footprints) `core5-cg4` at two planes meets all three C2b contrasts by n = 24: gain(0) 0.0152, gain(0) - gain(30) 0.0144, gain(30) - gain(60) 0.0016 [0.0005, 0.0027]. The C2b measure of record is now c2b4. One seed, one run; the other results of this record are unchanged.
+
 Result of lamina-jho (below, 2026-12-10; an issue-tracker item): `core5-cg4` on six orientation planes (K = 6; a plane is the sheet of cells that prefers one edge orientation) does not meet C2b, C1, C2a, C3 or C4. gain(0) is below zero (-0.0089 [-0.0156, -0.0023], n = 24); the six-plane
 circuit sits on a saturated stored state (V2 about 0.67 everywhere, a ceiling the cells hold whatever the input), so contour gain has no room, and C1 to C4 fail with it. The two-plane circuit is unchanged and keeps its results above.
 Correction (2026-12-12): the K = 6 build had point-sampled oriented filters (inverted axis tuning), a turned H and a 2/K factor on same-plane T and W. Its results are confounded and are not evidence that more planes fail (Corrections of 2026-12-12 below).
@@ -612,7 +614,7 @@ errors, 0 skipped (`LaminartCircuitOptionsTest` 4, `LaminartCapabilityTest` 12).
 ## Open
 
 - lamina-jho: K = 6 at `core5-cg4` saturated (C1 and C2a fail), on a build with three code defects (Corrections of 2026-12-12); the 30-versus-60 question is open at K > 2, and the K = 6 failure is not evidence about it. Not done and not declared: K = 6 with the corrected kernels, a different source blend.
-- c2b4 (lamina-ucl, lamina-88e): the C2b measure replaced by `c2b4` (below). The K = 12 run on it is not made; its cost is in the c2b4 record.
+- c2b4 (lamina-ucl, lamina-88e): C2b is met at K = 2 on `c2b4` (one seed, n = 24). Not done: a second seed, the other bars read with c2b4 as the C2b measure of record (C1 to C4 are unaffected by the stimulus), K = 12 on c2b4 (about 24 hours at 8 cores if its settles stop as K = 2's did), the ratio r recomputed on c2b4 elements for K = 12's go/no-go.
 - C2b: at the original scale the redraw reads contour gain 0.0183 [0.0129, 0.0238] at 0 degrees and a reversed 30-versus-60 pairing (-0.0127 [-0.0194, -0.0061]); the doubled picture's zero fits the
   kernel's reach (not tested separately). Not met; no further variants were approved.
 - Done in lamina-79q: the minimal set (five levers) and C4. Not done: C2b, which fails on the 30-60 pairing; the gain's window for
@@ -686,8 +688,27 @@ Seed 2001, 36 stimuli, beta 0, 30, 60, both arms: 216 pictures, 3,522 elements. 
 
 - The go/no-go at look 1 compares E = r gain(0) with 0.488 s_hat; r is required. RDR-101's r (0.1498, K = 12 V2 support) describes the K = 12 circuit and would stop this run at look 1 (E about 0.0027 against 0.488 s_hat about 0.0041 to 0.0051). The K = 2 run is a measurement of the stimulus, not a power decision for K = 12, so r = 1 is given, which keeps the go/no-go from stopping it unless gain(0) falls under 0.488 s_hat. The file records E and 0.488 s_hat at look 1.
 - No bar is declared for this run. gain(0), gain(30) and gain(0) - gain(30) are reported against c2b3's record at K = 2 (seed 2001, n = 12): gain(0) 0.0183 [0.0129, 0.0238], gain(30) -0.0067, gain(60) 0.0060, gain(0) - gain(30) 0.0251 [0.0190, 0.0312], gain(30) - gain(60) -0.0127 [-0.0194, -0.0061]. The run ends by the sequential rule.
-- The isolated-element diagnostic (a 12 x 1 element at strength 0.2 at 0 to 90 degrees, V1 and V2 by plane) and the V1 diagnostics are in the same record.
+- The V1 gains and the per-plane means of each sample are in the same record. (The declaration named an isolated-element diagnostic as well; it was not run, and the kit's launcher has no entry for it at c2b4.)
 - K = 12 is not run here.
+
+### Result, K = 2, `core5-cg4`, kit, seed 2001, one run (2026-12-12)
+
+Run on hellmini (`lab-mac-m`, 6 cores granted, 8 threads) through `lab-remote` from `c2b4.sh 2 8 1`; file `out/c2b4-core5-cg4-k2.txt`. The sequential rule stopped at look 3 (n = 24) with all three contrasts met. C2b on c2b4 is met at K = 2.
+
+| Contrast (V2) | c2b4, K = 2 | c2b3, K = 2 (n = 12) |
+|---|---|---|
+| gain(0) | 0.0152 [0.0046, 0.0258], n = 8 (t 13.49 against 9.399, met at look 1) | 0.0183 [0.0129, 0.0238] |
+| gain(30) | 0.0013 (n = 24; 0.0008 over the first 8) | -0.0067 |
+| gain(60) | -0.0003 (n = 24) | 0.0060 |
+| gain(0) - gain(30) | 0.0144 [0.0027, 0.0262], n = 8 (t 11.55, met at look 1) | 0.0251 [0.0190, 0.0312] |
+| gain(30) - gain(60) | 0.0016 [0.0005, 0.0027], n = 24 (t 3.81 against 2.625, met at look 3) | -0.0127 [-0.0194, -0.0061] |
+| V1 gain(0), gain(30), gain(60) (diagnostic) | 0.0020 (n = 8), 0.0001, 0.0001 (n = 24) | |
+
+The intervals are the sequential ones of the look that decided each contrast (the multiplier is the boundary of that look, not t(0.975)). gain(0) and gain(0) - gain(30) were decided at look 1 and their arms dropped, so their means are over the first 8 stimuli; the 30 and 60 arms ran to 24. The go/no-go at look 1: E = 0.0152 (r = 1), 0.488 s_hat = 0.00092, result GO. s_hat, the SD of the 30-60 differences, is 0.0019 at look 1 and 0.0021 at n = 24, where c2b3's equivalent was 0.0085 to 0.0105 (R1): the contrasts are five times quieter, which is what drive matching and disjoint footprints buy. The minimum detectable effect of the 30-60 contrast at n = 24 is 0.0010 and its mean is 0.0016.
+
+What this says and does not. The 30-versus-60 ordering that c2b3 reversed at K = 2 (-0.0127) is positive on c2b4 (+0.0016), and gain(0) - gain(30) is positive in both. c2b4 differs from c2b3 in element length, spacing, canvas, phase and drive at once, so the run does not say which change moved the sign; the drive-matched probe on c2b3's elements (above) left gain(0) - gain(30) positive and did not test 30 against 60. One seed, one run. The 30-60 effect is small in absolute terms (0.0016 against a gain(0) of 0.0152) and its interval's lower end is 0.0005. K = 12 on c2b4 is not run, so whether twelve planes order the contrasts more strongly is untested; K = 2 already meets all three declared bounds.
+
+Cost, measured: 112 settles (look 1: 8 stimuli at 6 settles each; looks 2 and 3: 16 stimuli at 4 each, arm 0 dropped) in 3,442 s wall on 6 cores, 30.7 s per settle, about 185 core-seconds. c2b3's K = 2 run took 598 s for 72 settles (8.3 s per settle, hellmini, the same grant): 3.7 times per settle, the 3.3 times of the cell count. At the RDR's measured step cost (K = 12 117 ms against K = 2 3.5 ms at 20 x 48, a factor 33) a c2b4 K = 12 settle at the same step count as these K = 2 settles costs about 33 times as much: about 6,100 core-seconds, and the same 112-settle run (stopping at look 3, as K = 2 did) about 190 core-hours, 24 hours at 8 cores; if K = 12 settles run to the cap of t 2500 (25,000 steps) instead of stopping early, up to four times that. The RDR's earlier figure for a run to n = 36 with every arm (170 to 245 hours) stands as the upper end.
 
 ## RDR-101: K = 12 declaration, support ratio and E0 pre-check (lamina-82r.20; recorded before any Phase 2 run)
 
