@@ -532,7 +532,10 @@ Assumption 1), so only the larger misses (Fig 3, the G1 cells without flankers, 
 The Fig 1 stimulus is mirror-symmetric, and the CENTRE readout is not: with flankers, cell 12 reads 0.141 against
 0.301 at its mirror cell 23, and the gated centre cells 17 and 18 read 0.224 and 0.306; under FLOOR they read 0.287
 and 0.287. The likely cause is the digitized W+ and W- asymmetry under reflection; it is untested, and a lattice-index
-or kernel-assembly error would look the same. RDR-096 checks it (candidate A3).
+or kernel-assembly error would look the same. RDR-096 checks it (candidate A3). Revision 2026-12-12 (lamina-8p5): the
+printed W kernels and T+ are not mirror-symmetric, and that is the print's (see the revision note below); the kit's own
+reflection is exact (6e-7 with W symmetrised, `LaminartSymmetryTest`). Whether the Fig 1 factor of two is that asymmetry
+amplified by V2 was not re-measured.
 
 G4 and G5 under research 3's pre-declared criteria (sign and shape before any amount; `dyad_rdr/095-research-3`). The
 readout record (`dyad_rdr/095-gate-readout`) dropped these criteria and gated amounts only, a change to pre-declared
@@ -824,3 +827,15 @@ may be trimmed at accept, with the detail kept in the co-design record.
   research 3 acknowledgement; line 28 citation (Raizada & Grossberg 2001); Grossberg & Williamson year (2001, Cerebral
   Cortex 11, 37-58); sigma2 belongs to eq 10; the front end split between kit terms and circuit-level code in Closure
   of Gap 4; R1 read from the Fig 7 colour bars, not fitted; Phase 0 step bound measured (dt = 0.1).
+- 2026-12-12: the K = 2 circuit's mirror asymmetry traced (lamina-8p5). The W+ and W- kernels (Figs 7a and 7b) differ from
+  their mirror images by one grey level in 12 to 35 of 78 pairs, never more; T+'s off-diagonals print as .1282 and .1384
+  and its diagonal as .9032 and .8443. This is the print's, not digitization noise: the figures are 13 x 13 indexed rasters
+  read losslessly, a symmetric matrix quantises to symmetric levels (the H kernels, 136 of 136 and 210 of 210 pairs equal,
+  show the figures do), and the W asymmetry has a structure (the both-axes-odd component keeps one sign over 15 of 15 and
+  18 of 18 nonzero cells in the r = 2 kernels, and the W+ and W- figures agree on it, permutation p .005 to .02). The
+  kernels are self-organised in Grossberg and Williamson (2000), and neither paper says they are symmetric. The values are
+  left as printed. With the asymmetric part of W scaled by lambda, the left-right gap after 600 steps is 3e-7, 4.3e-3,
+  8.6e-3 and 1.7e-2 at lambda 0, .25, .5 and 1: the code reflects exactly, and the gap is the data's, linearly. Removing
+  the asymmetry by the mean of the four mirror images would change an entry by at most .75 grey level and the kernel by 1
+  to 5% of its 2-norm. `LaminartSymmetryTest` tests the mirror invariant on the symmetrised circuit and the printed
+  circuit's gap as linear in the asymmetry; `docs/laminart/audit/w-kernel-asymmetry.py` prints the measures.

@@ -22,12 +22,20 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * cell. A test that reads one stimulus's readout against a pinned value takes the defect with it: the pin is the
  * defect's own output.
  *
- * <p>The premise. The printed W kernels are not mirror-symmetric (digitized to one grey level, RDR-097 research-4;
- * {@code LaminartAuditKitTest.hKernelsAreMirrorSymmetricAndWKernelsAreNot}), and T's off-diagonal entries differ
+ * <p>The premise (lamina-8p5). The printed W kernels are not mirror-symmetric and T's off-diagonal entries differ
  * (.1282 against .1384), so the printed circuit is not mirror-symmetric and a transposition is not even approximately
- * so (the first test below measures the printed circuit's gap). The invariant is therefore of the circuit with W
- * replaced by the mean of itself and its three mirror images, which is what the FP64 copy's {@code symmetrisedW} does;
- * H is symmetric as printed and T does not enter a reflection that keeps each plane. Transposition, which swaps the planes, is not tested for that reason.
+ * so. This is a property of the print, not of the digitization: the figures are 13 x 13 indexed rasters read losslessly,
+ * a symmetric matrix quantises to symmetric levels (the H kernels do, in every one of their pairs), and the W kernels'
+ * mirror pairs differ by one grey level in 12 to 35 of 78 pairs, in a pattern the W+ and W- figures share
+ * ({@code docs/laminart/audit/w-kernel-asymmetry.py}); the kernels are self-organised (Grossberg and Williamson 2000),
+ * so the print has no reason to be exactly symmetric. The values stay as printed. The invariant is therefore of the
+ * circuit with W replaced by the mean of itself and its three mirror images, which is what the FP64 copy's
+ * {@code symmetrisedW} does: it separates the code from the data. H is symmetric as printed and T does not enter a
+ * reflection that keeps each plane. Transposition, which swaps the planes, is not tested for that reason.
+ *
+ * <p>The shipped kernels are tested for what they are: asymmetric by at most one grey level (the first test of the
+ * printed circuit), and with a left-right gap that is exactly proportional to that asymmetry (the second), so the whole
+ * of the printed circuit's gap is the data's and none is amplified by the code.
  *
  * <p>Tolerance: the reflected run sums in another order; measured worst gap over 10,000 steps (t = 1000) is 7e-7 and
  * does not grow, the bound is 1e-5.
@@ -152,15 +160,78 @@ class LaminartSymmetryTest {
         check(false);
     }
 
+    /** W with the asymmetric part of each kernel scaled by {@code lambda}: 0 is the symmetrised kernel, 1 the printed. */
+    static LaminartKernels blended(LaminartKernels k, double lambda) {
+        var s = symmetrised(k);
+        LaminartLattice.OrientedWeight[] p = {k.wPlus(), k.wMinus()}, q = {s.wPlus(), s.wMinus()},
+                out = new LaminartLattice.OrientedWeight[2];
+        for (int i = 0; i < 2; i++) {
+            final var printed = p[i];
+            final var mean = q[i];
+            out[i] = (r, kk, dr, dc) -> (float) (mean.at(r, kk, dr, dc)
+                                                 + lambda * (printed.at(r, kk, dr, dc) - mean.at(r, kk, dr, dc)));
+        }
+        return new LaminartKernels(k.wRadius(), out[0], out[1], k.hRadius(), k.h());
+    }
+
+    private static double blendedGap(double lambda, int steps) {
+        float peak = .3f, row = 2f, col = 3.5f;
+        var k1 = blended(LaminartGateRuns.kernels(Bin.CENTRE, false), lambda);
+        var k2 = blended(LaminartGateRuns.kernels(Bin.CENTRE, true), lambda);
+        var runs = new LaminartCircuit[2];
+        for (int m = 0; m < 2; m++) {
+            runs[m] = new LaminartCircuit(new LaminartLattice(ROWS, COLS, 2), 1, k1, k2);
+            runs[m].stimulus(m == 0 ? image() : reflected(image(), true), 0, peak, row, m == 0 ? col : COLS - 1 - col);
+            for (int s = 0; s < steps; s++) {
+                runs[m].step(DT);
+            }
+        }
+        return gap(runs[0], runs[1], true, new String[1]);
+    }
+
     /**
-     * Control, so the test can see an asymmetry: with the printed W kernels, which are not mirror-symmetric, the same reflected
-     * run is far from the mirror image once W has acted. This is the data's asymmetry, not a defect.
+     * The printed kernels' mirror asymmetry, as the kit reads them (CENTRE: 0 for grey level 0, else the bin's centre): the
+     * largest difference between mirror pairs is one grey level's step (colormap gray(64) over 0 to .6 for W+ and 0 to 4
+     * for W-; measured 1.00 for both), and it is not zero.
      */
     @Test
-    void theControlPrintedKernelsAreNotMirrorSymmetric() {
-        String[] worst = new String[1];
-        double g = reflectionGap(true, 600, false, worst);
-        System.out.printf("== LAMINART printed-kernel left-right gap after 600 steps %.2e at %s%n", g, worst[0]);
-        assertTrue(g > 1e-3, "the printed kernels' asymmetry shows in the reflected run: " + g);
+    void thePrintedWKernelsAreAsymmetricByAtMostOneGreyLevel() {
+        var k = LaminartGateRuns.kernels(Bin.CENTRE, false);
+        int n = k.wRadius();
+        var w = new LaminartLattice.OrientedWeight[] {k.wPlus(), k.wMinus()};
+        double[] step = {.6 / 64, 4. / 64};
+        for (int i = 0; i < 2; i++) {
+            double worst = 0;
+            for (int r = 0; r < 2; r++) {
+                for (int kk = 0; kk < 2; kk++) {
+                    for (int dr = -n; dr <= n; dr++) {
+                        for (int dc = -n; dc <= n; dc++) {
+                            worst = Math.max(worst, Math.abs(w[i].at(r, kk, dr, dc) - w[i].at(r, kk, dr, -dc)));
+                            worst = Math.max(worst, Math.abs(w[i].at(r, kk, dr, dc) - w[i].at(r, kk, -dr, dc)));
+                        }
+                    }
+                }
+            }
+            System.out.printf("== LAMINART %s largest mirror-pair difference %.5f = %.2f grey levels%n", i == 0 ? "W+" : "W-",
+                              worst, worst / step[i]);
+            assertTrue(worst > .5 * step[i], "the print's W is not mirror-symmetric: " + worst);
+            assertTrue(worst <= step[i] * (1 + 1e-6), "no mirror pair differs by more than one grey level: " + worst);
+        }
+    }
+
+    /**
+     * The printed circuit's left-right gap after 600 steps is the kernel asymmetry's linear response: with the asymmetric
+     * part of W scaled by lambda the gap doubles when lambda does (measured 2.145e-3, 4.290e-3, 8.579e-3, 1.716e-2 at lambda .125 to
+     * 1), and it is at the rounding floor at 0. A code asymmetry would show at lambda 0, an amplification as a gap that grows
+     * faster than lambda.
+     */
+    @Test
+    void theGapOfThePrintedCircuitIsLinearInTheKernelAsymmetry() {
+        double g0 = blendedGap(0, 600), g25 = blendedGap(.25, 600), g50 = blendedGap(.5, 600), g100 = blendedGap(1, 600);
+        System.out.printf("== LAMINART left-right gap after 600 steps by lambda 0, .25, .5, 1: %.2e %.2e %.2e %.2e%n", g0, g25, g50, g100);
+        assertTrue(g0 <= BOUND, "symmetrised kernels: " + g0);
+        assertTrue(g100 > 1e-3, "the printed kernels' asymmetry shows in the reflected run: " + g100);
+        assertTrue(Math.abs(g100 / g50 - 2) < .1, "gap(1) / gap(.5) = " + g100 / g50);
+        assertTrue(Math.abs(g50 / g25 - 2) < .1, "gap(.5) / gap(.25) = " + g50 / g25);
     }
 }

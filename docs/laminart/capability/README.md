@@ -1011,8 +1011,8 @@ Further statistical measures, declared with the stopping rule:
   distractor field, so each contrast is within stimulus.
 
 Considered and not used: stratified or Latin-hypercube stimulus draws (they would replace the seed-2001 stimuli and lose the
-pairing with K = 2 and K = 6); antithetic mirrored stimuli (the circuit is mirror-symmetric, so a mirror gives no new
-information); coarser integration as a multilevel control variate (it changes the measure's settled state); a Bayesian
+pairing with K = 2 and K = 6); antithetic mirrored stimuli (revised 2026-12-12: the printed circuit is not mirror-symmetric, see the note
+below, so a mirror is a different draw, though one whose difference is the kernel asymmetry's small linear response); coarser integration as a multilevel control variate (it changes the measure's settled state); a Bayesian
 sequential rule (no cheaper than the group-sequential one at equal error rates, and harder to state before the run); reuse
 of the distractor-only settled state across arms (it assumes a unique equilibrium, which C1 tests and does not guarantee).
 
@@ -1152,3 +1152,7 @@ Start family (K = 2, seven starts, both scenes). The times to the stop and the s
 | s3 | -0.0125077 stable | -0.0029117 stable | 4.5e-6 |
 
 s0's line end state is 3.9e-4 from the rest state. By this measure it is stable (Re mu -0.0029293, 0.6% from the rest's) with its rate at the probe's floor, so it is not a saddle; whether it is a second equilibrium or a point the float state cannot leave, the rate at it being under the floor, this measure cannot say. No start is unstable, unresolved or moving, so no start is dropped from the K = 12 target and part 2 stands in full.
+
+## Correction of 2026-12-12: the K = 2 circuit is not mirror-symmetric as printed (lamina-8p5)
+
+The printed K = 2 circuit gives different states for a display and its left-right mirror image: the largest gap is 1.7e-2 after 600 steps on the invariant test's display (`LaminartSymmetryTest`), and a transposition fails by step 10. It is the data's. The W+ and W- kernels (Figs 7a and 7b) differ from their mirror images by one grey level of 64 in 12 to 35 of 78 pairs, and by no more; T+ prints as .9032, .1282, .1384, .8443. The H kernels are exactly symmetric. The asymmetry is not digitization noise: the figures are 13 x 13 indexed rasters read losslessly, so a symmetric matrix would give symmetric levels, as H does. The W asymmetry has a pattern the two figures share (both-axes-odd component, one sign over 15 of 15 and 18 of 18 nonzero cells in the r = 2 kernels; W+ against W- permutation p .005 to .02), and the kernels are self-organised (Grossberg and Williamson 2000), which the sources do not call symmetric. The values are left as printed, and no verdict above changes: the kernels, T+ and the runs of C1 to C4 on `core5-cg4` are the printed ones, and none of them assumed mirror symmetry. With the asymmetric part of W scaled by lambda, the gap is 3e-7, 4.3e-3, 8.6e-3 and 1.7e-2 at lambda 0, .25, .5 and 1, so the code's reflection is exact and the gap is the data's, linear. Measures: `docs/laminart/audit/w-kernel-asymmetry.py`.
