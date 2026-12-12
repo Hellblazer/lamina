@@ -409,3 +409,10 @@ other rule holds the outcome is O3. The summary reports both counts.
 3. The answer's scope. With no paper-derived arm, the study can answer "yes, a fixed-gain field holds to 3,609"
    only through a defect fix (O1). Otherwise it ends in O2 or O3. Scaling the gains with field size, a
    different normalizer, or active gates would each be a new design outside KG14's print, needing its own RDR.
+
+## 12. Revision notes after the study
+
+Added 2026-12-12 (lamina-yc7, lamina-mi8); the protocol above is as declared and is not rewritten.
+
+1. Trials are draws. The field is unchanged by relabeling the items, so every list of one length in one draw has one outcome. The counts "1025 of 1025" and "320 of 320" in the Question and in section 7 are lists, and each is 5 draws at 4 lengths: 20 outcomes, all exact, which gives a Wilson lower bound of .566 and cannot meet a .95 bar. The 80 hold-out trials are one list per length in each draw, so 71 of 80 and its 9 misses are counts of draws and lengths. They stand as declared, and `README.md` and `summary.txt` say so.
+2. The protocol runs the field with learning off. The learned arm at 516 to 3,609 chunks is a separate study (`docs/masking-field/kg14-scale-learned`); its order confusion at n = 6 and 7 was a commitment defect, fixed in f3d3aab, and after the fix the learned arm is exact at both sizes (d990be9). Nothing in this protocol's bars, readings or outcome changes.
