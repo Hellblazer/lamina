@@ -48,13 +48,7 @@ class Rdr101CalibrationTest {
 
     // ---------------------------------------------------------------- the target check, part 1
 
-    static Estimate est(double reMu, boolean decided) { return new Estimate(reMu, decided, new double[0], new double[0], new double[0], decided ? "" : "scripted"); }
-
-    /** A decided estimate at or under the marginal band. */
-    static Estimate marginal(double reMu) {
-        assertTrue(Math.abs(reMu) <= Rdr101Spectrum.MARGINAL);
-        return est(reMu, true);
-    }
+    static Estimate est(double reMu, boolean decided) { return new Estimate(reMu, decided, new double[0], new double[0], decided ? "" : "scripted"); }
 
     /** Every start met on both scenes. */
     static List<StartResult> allMet(String... ids) {
@@ -88,27 +82,20 @@ class Rdr101CalibrationTest {
 
     @Test
     void part1WithANonNegativeReferenceIsNoGreaterThanIt() {
-        var mu2 = est(0.002, true); // a slow unstable mode: decided, not marginal
-        assertFalse(mu2.marginal());
+        var mu2 = est(0.002, true); // a slow unstable mode
         assertTrue(part1(est(0.002, true), mu2).part1(), "equal");
         assertTrue(part1(est(-0.3, true), mu2).part1());
         assertFalse(part1(est(0.0021, true), mu2).part1(), "past it");
     }
 
+    /** There is no marginal verdict: a value near 0 is compared as it is, and a frozen perturbation is undecided, not 0. */
     @Test
-    void aMarginalEstimateComparesAsZero() {
-        // mu2 marginal: the target is mu12 <= 0
-        assertTrue(part1(marginal(9e-6), marginal(-9e-6)).part1(), "both marginal");
-        assertTrue(part1(est(-0.001, true), marginal(5e-6)).part1(), "a decided negative mu12 against a marginal mu2");
-        assertFalse(part1(est(0.002, true), marginal(5e-6)).part1(), "a decided positive mu12 against a marginal mu2");
-        // mu12 marginal against a decided negative mu2: 0 is not at or below mu2 / 2
-        assertFalse(part1(marginal(0), est(-0.01, true)).part1(), "mu12 marginal, mu2 decided negative");
-        assertFalse(part1(marginal(-9e-6), est(-0.01, true)).part1());
-        // mu2 >= 0 and mu12 marginal: 0 <= mu2
-        assertTrue(part1(marginal(2e-6), est(0.002, true)).part1(), "mu12 marginal, mu2 decided positive");
-        // 2e-5 is decided and not marginal: it is a slow unstable mode
-        assertFalse(est(2e-5, true).marginal());
-        assertFalse(part1(est(2e-5, true), marginal(0)).part1(), "above the marginal band it compares as itself");
+    void aValueNearZeroIsComparedAsItIs() {
+        assertFalse(part1(est(2e-6, true), est(-1e-6, true)).part1(), "+2e-6 is not at or below -5e-7");
+        assertTrue(part1(est(-9e-6, true), est(-1e-6, true)).part1());
+        assertTrue(part1(est(-1e-3, true), est(2e-6, true)).part1(), "mu2 >= 0: mu12 <= mu2");
+        assertFalse(part1(est(0.002, true), est(5e-6, true)).part1());
+        assertFalse(part1(est(2e-5, true), est(0, true)).part1(), "0 is 0 and 2e-5 is above it");
     }
 
     @Test
@@ -268,8 +255,8 @@ class Rdr101CalibrationTest {
         assertFalse(Rdr101Calibration.agree(est(-0.01120, true), ref), "10.4% under");
         assertFalse(Rdr101Calibration.agree(est(-0.0125, false), ref), "undecided");
         assertFalse(Rdr101Calibration.agree(est(-0.0125, true), est(-0.0125, false)));
-        assertTrue(Rdr101Calibration.agree(marginal(8e-6), marginal(-8e-6)), "two marginal estimates are both 0");
-        assertFalse(Rdr101Calibration.agree(est(0.002, true), marginal(0)), "a slow unstable mode is not 0");
+        assertFalse(Rdr101Calibration.agree(est(8e-6, true), est(-8e-6, true)), "no marginal band: two values 1.6e-5 apart do not agree to 10% of 8e-6");
+        assertFalse(Rdr101Calibration.agree(est(0.002, true), est(0, true)), "a slow unstable mode is not 0");
     }
 
     // ---------------------------------------------------------------- the A_m search
@@ -383,7 +370,7 @@ class Rdr101CalibrationTest {
         assertEquals(12, blank.rows());
         assertEquals(36, blank.cols());
         assertTrue(Arrays.stream(blank.image()).allMatch(v -> v == 0));
-        assertEquals("line=12x52@5/8,blank=12x36,cap=2500.0,lineCap=5000.0,lineStop=fixed1.0E-7/100,rounds=40,tMax=100.0,iso=doubled_40x96", c.text());
+        assertEquals("line=12x52@5/8,blank=12x36,cap=2500.0,lineCap=5000.0,lineStop=fixed1.0E-7/100,settled=stable(residual<=1.0E-4;mu<0),eig=linearized(eps=0.02;check=0.01),rounds=40,tMax=100.0,iso=doubled_40x96", c.text());
     }
 
     @Test
@@ -505,62 +492,11 @@ class Rdr101CalibrationTest {
         return f;
     }
 
-    // ---------------------------------------------------------------- V2 alone, V1 clamped (audit residual 4)
-
-    @Test
-    void withV1ClampedItsWholeStateStaysBitIdenticalWhileV2Moves() {
-        var c = Rdr101SpectrumTest.kitCircuit();
-        for (int s = 0; s < 300; s++) c.step(.1f); // not settled: an unclamped V1 would still be moving
-        var st = KitStepper.v2Only(c, Rdr101SpectrumTest::kitCircuit, Rdr101SpectrumTest.MEMBER);
-        int nk = c.stateOffsets()[3] - c.stateOffsets()[2];
-        assertEquals(3 * nk, st.size(), "m, z and s of V2 only");
-        assertTrue(st.lower(nk + 1) < 0 && st.upper(nk + 1) == 1, "z is bounded as the whole stepper's is");
-        assertEquals(0, st.lower(0));
-        float[] v1 = Rdr101SpectrumTest.member(c, false), v2 = Rdr101SpectrumTest.member(c, true);
-        double[] v = st.get();
-        for (int i = 0; i < v.length; i++) v[i] += 1e-2 * (1 + i % 5);
-        st.set(v);
-        assertBits(v1, Rdr101SpectrumTest.member(c, false), "V1 after the push");
-        for (int s = 0; s < 60; s++) st.step(.1);
-        assertBits(v1, Rdr101SpectrumTest.member(c, false), "V1 after 60 steps: LGN, m, z, s, x, y and C");
-        assertFalse(Arrays.equals(v2, Rdr101SpectrumTest.member(c, true)), "V2 moved");
-        // control: the whole-circuit stepper's V1 does move from the same state in the same time
-        var free = Rdr101SpectrumTest.kitCircuit();
-        for (int s = 0; s < 300; s++) free.step(.1f);
-        var whole = new KitStepper(free, Rdr101SpectrumTest::kitCircuit, Rdr101SpectrumTest.MEMBER);
-        double[] w = whole.get();
-        for (int i = 0; i < w.length; i++) w[i] += 1e-2 * (1 + i % 5);
-        whole.set(w);
-        float[] freeBefore = Rdr101SpectrumTest.member(free, false);
-        for (int s = 0; s < 60; s++) whole.step(.1);
-        assertFalse(Arrays.equals(freeBefore, Rdr101SpectrumTest.member(free, false)), "without the clamp V1 moves, so the clamp test is not vacuous");
-    }
+    // ---------------------------------------------------------------- V2 alone, V1 held (audit residual 4)
 
     static void assertBits(float[] want, float[] got, String what) {
         assertEquals(want.length, got.length);
         for (int i = 0; i < want.length; i++) assertEquals(Float.floatToIntBits(want[i]), Float.floatToIntBits(got[i]), what + " cell " + i);
-    }
-
-    @Test
-    void aClampedCopyIsIndependentAndClampsToo() {
-        var c = Rdr101SpectrumTest.kitCircuit();
-        for (int s = 0; s < 300; s++) c.step(.1f);
-        var st = KitStepper.v2Only(c, Rdr101SpectrumTest::kitCircuit, Rdr101SpectrumTest.MEMBER);
-        double[] start = st.get();
-        float[] v1 = Rdr101SpectrumTest.member(c, false);
-        var a = st.copy();
-        var b = st.copy();
-        for (int s = 0; s < 30; s++) {
-            a.step(.1);
-            b.step(.1);
-        }
-        assertArrayEquals(start, st.get(), 0, "stepping a copy never touches the original");
-        assertBits(v1, Rdr101SpectrumTest.member(c, false), "the original's V1");
-        assertArrayEquals(a.get(), b.get(), 0, "two copies agree bit for bit");
-        assertFalse(Arrays.equals(start, a.get()));
-        assertEquals(start.length, a.size());
-        for (int s = 0; s < 30; s++) st.step(.1);
-        assertArrayEquals(a.get(), st.get(), 0, "a copy steps as the original does");
     }
 
     /** Eq 20's leak: z' = delta_z (-z + ...), at rest the other terms have zero derivative, so the Euler rate is ln(1 - dt delta_z) / dt. */
@@ -571,10 +507,10 @@ class Rdr101CalibrationTest {
         var rest = blank.get();
         for (int s = 0; s < 6; s++) rest.step(.1f);
         double want = Rdr101SpectrumTest.euler(-LaminartCircuit.DELTA_Z); // eq 20 p. 25: the slowest of the leaks 0.01875 (eq 19), 0.0125 (eq 20), 2.5 (eq 21)
-        var only = Rdr101Spectrum.leading(KitStepper.v2Only(rest, blank, 0), 100, 16, Rdr101Calibration.SEED_POINT);
-        Rdr101SpectrumTest.assertWithin(want, only, 0.05, "V2 alone at rest");
-        var whole = Rdr101Spectrum.leading(new KitStepper(rest, blank, 0), 100, 16, Rdr101Calibration.SEED_POINT);
-        Rdr101SpectrumTest.assertWithin(want, whole, 0.05, "the whole circuit at rest");
+        var only = Rdr101Spectrum.leading(new KitRateField(rest, blank, 0, true), 100, 16, Rdr101Calibration.SEED_POINT);
+        Rdr101SpectrumTest.assertWithin(want, only, 0.01, "V2 alone at rest");
+        var whole = Rdr101Spectrum.leading(new KitRateField(rest, blank, 0, false), 100, 16, Rdr101Calibration.SEED_POINT);
+        Rdr101SpectrumTest.assertWithin(want, whole, 0.01, "the whole circuit at rest");
         assertTrue(Rdr101Calibration.agree(only, whole));
     }
 
@@ -582,8 +518,8 @@ class Rdr101CalibrationTest {
     void v2AloneAndTheWholeCircuitGiveDifferentEstimatesWhereV1FeedsBack() {
         var c = Rdr101SpectrumTest.kitCircuit();
         for (int s = 0; s < 3000; s++) c.step(.1f);
-        var whole = Rdr101Spectrum.leading(new KitStepper(c, Rdr101SpectrumTest::kitCircuit, Rdr101SpectrumTest.MEMBER), 100, 12, Rdr101Calibration.SEED_POINT);
-        var only = Rdr101Spectrum.leading(KitStepper.v2Only(c, Rdr101SpectrumTest::kitCircuit, Rdr101SpectrumTest.MEMBER), 100, 12, Rdr101Calibration.SEED_POINT);
+        var whole = Rdr101Spectrum.leading(new KitRateField(c, Rdr101SpectrumTest::kitCircuit, Rdr101SpectrumTest.MEMBER, false), 100, 12, Rdr101Calibration.SEED_POINT);
+        var only = Rdr101Spectrum.leading(new KitRateField(c, Rdr101SpectrumTest::kitCircuit, Rdr101SpectrumTest.MEMBER, true), 100, 12, Rdr101Calibration.SEED_POINT);
         assertNotEquals(whole.reMu(), only.reMu(), 1e-6, "whole " + whole.reMu() + ", V2 alone " + only.reMu());
         assertNotEquals(whole.history()[3], only.history()[3], 0);
     }
@@ -620,7 +556,7 @@ class Rdr101CalibrationTest {
     @Test
     void theKeysOfEachModeAreTheDeclaredResultsInOrder() {
         var point = Rdr101Calibration.keys(Mode.POINT);
-        assertEquals(List.of("REST line", "EIG line", "EIG blank", "EIG line30", "EIG line3e-3", "EIG v2line"), point.subList(0, 6), "five eigenvalues");
+        assertEquals(List.of("REST line", "EIG line", "EIG blank", "EIG line30", "EIG linecheck", "EIG v2line"), point.subList(0, 6), "five eigenvalues");
         assertEquals(1 + 5 + 10 + 7 + 1, point.size());
         assertEquals("START u0.4 blank", point.get(6));
         assertEquals("START s1 line", point.get(15));
@@ -630,8 +566,8 @@ class Rdr101CalibrationTest {
         assertEquals(1 + 1 + 10 + 1, verify.size(), "no isolated element, one eigenvalue");
         assertTrue(verify.contains("START s2 line") && verify.contains("START s3 blank") && !verify.contains("START s0 blank"));
         var ref = Rdr101Calibration.keys(Mode.REFERENCE);
-        assertEquals(List.of("REST line", "EIG line", "EIG blank", "EIG v2line", "EIG line3e-3", "EIG line1e-4"), ref.subList(0, 6));
-        assertEquals(1 + 5 + 14 + 1, ref.size());
+        assertEquals(List.of("REST line", "EIG line", "EIG blank", "EIG v2line", "EIG linecheck"), ref.subList(0, 5));
+        assertEquals(1 + 4 + 14 + 1, ref.size());
         assertEquals("DONE", ref.get(ref.size() - 1));
         assertEquals(Mode.POINT.seed, 101001);
         assertEquals(Mode.VERIFY.seed, 101002);
@@ -647,15 +583,15 @@ class Rdr101CalibrationTest {
         assertEquals(1 + keys.size(), ls.size());
         assertEquals(Rdr101Calibration.header(K2, Mode.REFERENCE, SMALL), ls.get(0));
         for (int i = 0; i < keys.size(); i++) assertTrue(ls.get(1 + i).equals(keys.get(i)) || ls.get(1 + i).startsWith(keys.get(i) + " "), ls.get(1 + i));
-        assertEquals(5, ls.stream().filter(l -> l.startsWith("EIG ")).count());
+        assertEquals(4, ls.stream().filter(l -> l.startsWith("EIG ")).count(), "line, blank, v2line and the line check");
         assertEquals(14, ls.stream().filter(l -> l.startsWith("START ")).count());
         var eigen = ls.stream().filter(l -> l.startsWith("EIG line ")).findFirst().orElseThrow();
-        assertTrue(eigen.contains("seed=101001") && eigen.contains("amp=") && eigen.contains("circuit=whole") && eigen.contains("history=") && eigen.contains("roundT="), eigen);
+        assertTrue(eigen.contains("seed=101001") && eigen.contains("eps=") && eigen.contains("circuit=whole") && eigen.contains("history=") && eigen.contains("roundT=") && eigen.contains("settled="), eigen);
+        assertFalse(eigen.contains("marginal=") || eigen.contains("amp="), "no marginal verdict, no amplitude: " + eigen);
         assertTrue(ls.stream().anyMatch(l -> l.startsWith("EIG v2line ") && l.contains("circuit=v2only")));
-        assertTrue(eigen.contains("amp=0.00100000"), "the line eigenvalue is taken at 1e-3 (A4, owner-approved 2026-12-11): " + eigen);
-        assertTrue(ls.stream().anyMatch(l -> l.startsWith("EIG line3e-3 ") && l.contains("amp=0.00300000")), "its amplitude check is at 3e-3");
-        assertTrue(ls.stream().anyMatch(l -> l.startsWith("EIG line1e-4 ") && l.contains("amp=0.00010000")), "the 1e-4 estimate stays recorded");
-        assertTrue(ls.stream().anyMatch(l -> l.startsWith("EIG blank ") && l.contains("amp=0.00010000")), "the blank sanity check stays at 1e-4");
+        assertTrue(eigen.contains("eps=0.02000000"), "the line eigenvalue is taken at eps 2e-2 (lamina-82r.22): " + eigen);
+        assertTrue(ls.stream().anyMatch(l -> l.startsWith("EIG linecheck ") && l.contains("eps=0.01000000")), "its check is at 1e-2");
+        assertTrue(ls.stream().anyMatch(l -> l.startsWith("EIG blank ") && l.contains("eps=0.02000000")), "the blank sanity check is at the main eps");
         var blankStart = ls.stream().filter(l -> l.startsWith("START u0.67 blank ")).findFirst().orElseThrow();
         assertTrue(blankStart.contains("maxDev=NA") && blankStart.contains("settled=") && blankStart.contains("diverged=") && blankStart.contains("maxZ1=") && blankStart.contains("t="), blankStart);
         assertFalse(ls.stream().filter(l -> l.startsWith("START u0.67 line ")).findFirst().orElseThrow().contains("maxDev=NA"));
@@ -831,13 +767,13 @@ class Rdr101CalibrationTest {
         Rdr101Calibration.run(K2, Mode.POINT, point, SMALL, 2);
         var r = Rdr101Calibration.read(ref);
         var p = Rdr101Calibration.read(point);
-        assertEquals(List.of("line", "blank", "v2line", "line3e-3", "line1e-4"), List.copyOf(r.eig().keySet()));
+        assertEquals(List.of("line", "blank", "v2line", "linecheck"), List.copyOf(r.eig().keySet()));
         assertEquals(5, p.eig().size());
         assertEquals(10, p.starts().size());
         assertEquals(14, r.starts().size());
         for (var s : p.starts()) assertEquals(s.scene().equals("blank"), Double.isNaN(s.maxDev()), s.start() + " " + s.scene());
         String report = Rdr101Calibration.report(p, r);
-        assertTrue(report.contains("PART1 ") && report.contains("TARGET ") && report.contains("SANITY blank") && report.contains("NONLINEARITY"), report);
+        assertTrue(report.contains("PART1 ") && report.contains("TARGET ") && report.contains("SANITY blank") && report.contains("EPS Re mu"), report);
         assertTrue(report.contains("PART2 "), report);
         var half = dir.resolve("half.txt");
         Files.writeString(half, String.join("\n", lines(point).subList(0, 5)) + "\n", StandardCharsets.UTF_8);
@@ -849,23 +785,23 @@ class Rdr101CalibrationTest {
         var eig = new java.util.LinkedHashMap<String, Estimate>();
         eig.put("line", line);
         eig.put("blank", blank);
-        if (amp != null) eig.put("line3e-3", amp);
+        if (amp != null) eig.put("linecheck", amp);
         return new Rdr101Calibration.Recorded(header, eig, allMet(FIVE));
     }
 
-    /** A target met while the blank sanity check says NO is not printed as plainly met. The 3e-3 line value is a reading: it gates nothing, whatever its size. */
+    /** A target met while the blank sanity check says NO is not printed as plainly met. The line value at the other eps is a reading: it gates nothing, whatever its size. */
     @Test
-    void theTargetLineSaysMetOnlyWhenTheSanityCheckAgreesAndTheThreeEMinusThreeReadingGatesNothing() {
+    void theTargetLineSaysMetOnlyWhenTheSanityCheckAgreesAndTheEpsReadingGatesNothing() {
         var ref = recorded("ref", GOOD2, est(-0.04, true), est(-0.04, true));
         var clean = Rdr101Calibration.report(recorded("k12", GOOD12, est(-0.04, true), est(-0.1, true)), ref);
-        assertTrue(clean.contains("SANITY blank mu12 = mu2 to 10%: yes") && clean.contains("NONLINEARITY Re mu at 3e-3 against 1e-3 (this file)"), clean);
+        assertTrue(clean.contains("SANITY blank mu12 = mu2 to 10%: yes") && clean.contains("EPS Re mu at 1e-2 against 2e-2 (this file)"), clean);
         assertTrue(clean.endsWith("TARGET met\n"), clean);
         var sanity = Rdr101Calibration.report(recorded("k12", GOOD12, est(-0.1, true), est(-0.1, true)), ref);
         assertTrue(sanity.contains("SANITY blank mu12 = mu2 to 10%: NO"), sanity);
         assertTrue(sanity.endsWith("TARGET met (sanity NO)\n"), sanity);
         var far = Rdr101Calibration.report(recorded("k12", GOOD12, est(-0.04, true), est(-0.5, true)), ref);
-        assertTrue(far.contains("NONLINEARITY") && far.contains("not gated"), far);
-        assertTrue(far.endsWith("TARGET met\n"), "a 3e-3 value far from the 1e-3 one does not change the verdict: " + far);
+        assertTrue(far.contains("EPS Re mu") && far.contains("not gated"), far);
+        assertTrue(far.endsWith("TARGET met\n"), "a check value far from the main one does not change the verdict: " + far);
         var refFar = Rdr101Calibration.report(recorded("k12", GOOD12, est(-0.04, true), est(-0.1, true)), recorded("ref", GOOD2, est(-0.04, true), est(-0.5, true)));
         assertTrue(refFar.endsWith("TARGET met\n"), "nor does the reference's: " + refFar);
         var undecided = Rdr101Calibration.report(recorded("k12", GOOD12, est(-0.04, true), est(-0.5, false)), ref);
@@ -877,34 +813,94 @@ class Rdr101CalibrationTest {
     /**
      * The line scene stops at the FP32 fixed point, not at the kit's rate of 1e-5 (lamina-82r.21). K = 2, full size: a rate-only stop leaves
      * speckle start s1 at 1.89e-3 from the rest state, past the 1e-3 bar (the first reference, 2036.6); the fixed point puts it far inside.
+     * The drive only: the verdict on the end state ({@link Rdr101Calibration#endState}) is tested on synthetic systems.
      */
     @Test
     void theLineSceneStopsAtTheFixedPointAndAStartTheRateRuleMissedMeetsTheBar() throws Exception {
         var cfg = Config.DEFAULT;
         var st = LaminartCapability.parse(K2);
         var scene = Rdr101Calibration.lineScene(cfg);
-        var rest = Rdr101Calibration.settle(new Kit(st, scene, 0, 0, 0), "line", cfg);
+        var rest = Rdr101Calibration.drive(new Kit(st, scene, 0, 0, 0), "line", cfg);
         assertTrue(rest.converged() && !rest.diverged(), "rest reaches the fixed point");
         var rateStop = LaminartCapabilityKit.drive(new Kit(st, scene, 0, 0, 0), cfg.capT(), LaminartCapabilityKit.RATE_TOL, null);
         assertTrue(rest.t() > rateStop.t() + 100, "the fixed point is later than the rate stop: " + rest.t() + " against " + rateStop.t());
         var more = Rdr101Calibration.driveToFixedPoint(rest.kit(), 20); // 200 steps on from the fixed point change nothing past FIXED_TOL
         assertTrue(more.converged(), "a state at its fixed point stays there");
-        var line = Rdr101Calibration.compute(K2, Mode.REFERENCE, cfg, "START s1 line");
-        assertTrue(line.contains("settled=true"), line);
-        double t = Double.parseDouble(line.replaceAll(".* t=([^ ]*) .*", "$1"));
-        double dev = Double.parseDouble(line.replaceAll(".*maxDev=([^ ]*).*", "$1"));
-        assertTrue(t > 2036.6 + 50, "s1 stops later than the rate rule stopped it: " + line);
-        assertTrue(dev < Rdr101Calibration.LINE_TOL, "s1 meets the 1e-3 bar at the fixed point: " + line);
+        var s1 = Rdr101Calibration.drive(Rdr101Calibration.startKit(st, scene, Rdr101Calibration.speckle(1)), "line", cfg);
+        assertTrue(s1.converged());
+        assertTrue(s1.t() > 2036.6 + 50, "s1 stops later than the rate rule stopped it: " + s1.t());
+        var a = s1.kit().snap();
+        var b = rest.kit().snap();
+        double dev = 0;
+        for (int i = 0; i < a.v1().length; i++) dev = Math.max(dev, Math.max(Math.abs(a.v1()[i] - b.v1()[i]), Math.abs(a.v2()[i] - b.v2()[i])));
+        assertTrue(dev < Rdr101Calibration.LINE_TOL, "s1 meets the 1e-3 bar at the fixed point: " + dev);
+    }
+
+    /** The rate of a settled state, shifted: the base is moved by {@code offset} off the equilibrium, as a state still on its way would be. */
+    record Shifted(RateField inner, double offset) implements RateField {
+        @Override public int size() { return inner.size(); }
+        @Override public double[] base() { return Arrays.stream(inner.base()).map(v -> v + offset).toArray(); }
+        @Override public double[] rate(double[] x) { return inner.rate(x); }
+        @Override public double[] applied() { return inner.applied(); }
+    }
+
+    /** A system whose rate is exactly 0 wherever the float state is read: a perturbation of any size is rounded away. */
+    record Frozen(RateField inner) implements RateField {
+        @Override public int size() { return inner.size(); }
+        @Override public double[] base() { return inner.base(); }
+        @Override public double[] rate(double[] x) { return new double[inner.size()]; }
+        @Override public double[] applied() { return inner.base(); }
+    }
+
+    /**
+     * Settled means a stable equilibrium (lamina-82r.22). The fixed-point and rate stops cannot tell a stable equilibrium from a saddle: a
+     * +0.002 mode at its equilibrium has rate 0 there, and a state perturbed along it moves less than half a rounding step per Euler step. The
+     * verdict reads the sign of the leading eigenvalue, so the saddle is UNSTABLE and not settled although every stop rule would have
+     * stopped on it, and a state with a rate above the residual tolerance is MOVING whatever its linearization says.
+     */
+    @Test
+    void anEndStateIsSettledOnlyWhenItIsAStableEquilibrium() {
+        var cfg = Config.DEFAULT;
+        long seed = Rdr101Calibration.SEED_POINT;
+        var stable = Rdr101Calibration.endState(Rdr101SpectrumTest.Modes.real(-0.05, -3, -0.5, true), cfg, seed);
+        assertEquals(Rdr101Calibration.Why.STABLE, stable.kind(), stable.toString());
+        assertTrue(stable.settled());
+        assertTrue(stable.residual() <= Rdr101Calibration.RESIDUAL_TOL);
+        assertEquals(-0.05, stable.mu(), 0.05 * 0.1, "the eigenvalue it read");
+
+        var saddleField = Rdr101SpectrumTest.Modes.real(0.002, -3, -0.5, true);
+        double rest = 0;
+        for (double r : saddleField.rate(saddleField.base())) rest = Math.max(rest, Math.abs(r));
+        assertEquals(0, rest, 0, "the saddle's equilibrium has rate 0: every stop rule would end the run on it");
+        var saddle = Rdr101Calibration.endState(saddleField, cfg, seed);
+        assertEquals(Rdr101Calibration.Why.UNSTABLE, saddle.kind(), saddle.toString());
+        assertFalse(saddle.settled());
+        assertTrue(saddle.mu() > 0 && saddle.mu() < 0.0025, "the +0.002 mode, positive: " + saddle.mu());
+        assertEquals("unstable", saddle.text());
+
+        var moving = Rdr101Calibration.endState(new Shifted(Rdr101SpectrumTest.Modes.real(-0.05, -3, -0.5, true), 1e-2), cfg, seed);
+        assertEquals(Rdr101Calibration.Why.MOVING, moving.kind(), "a state 1e-2 off its equilibrium has rates far above the tolerance");
+        assertTrue(moving.residual() > Rdr101Calibration.RESIDUAL_TOL);
+        assertFalse(moving.settled());
+        assertTrue(Double.isNaN(moving.mu()), "no eigenvalue is read for a state that is not at an equilibrium");
+
+        var frozen = Rdr101Calibration.endState(new Frozen(Rdr101SpectrumTest.Modes.real(-0.05, -3, -0.5, true)), cfg, seed);
+        assertEquals(Rdr101Calibration.Why.UNRESOLVED, frozen.kind(), "a rate that does not respond to the perturbation is a measurement failure, not an eigenvalue");
+        assertFalse(frozen.settled());
+        assertFalse(frozen.est().decided());
     }
 
     @Test
     void aLineStartThatHitsTheCapBeforeTheFixedPointIsNotSettledAndIsAMiss() {
         var tiny = new Config(SMALL.lineRows(), SMALL.lineCols(), SMALL.lineRow(), SMALL.lineMargin(), SMALL.blankRows(), SMALL.blankCols(), SMALL.capT(), 5, SMALL.rounds(), SMALL.tMax(), SMALL.iso());
         var st = LaminartCapability.parse(K2);
-        var run = Rdr101Calibration.settle(new Kit(st, Rdr101Calibration.lineScene(tiny), 0, 0, 0), "line", tiny);
-        assertFalse(run.converged(), "not at the fixed point by t = 5");
-        assertEquals(KitSchedule.time(KitSchedule.steps(5, 2), 2), run.t(), 1e-9, "ran to the cap");
-        var r = new Rdr101Calibration.StartResult("s0", "line", false, false, run.t(), .1, .1, 0);
+        var raster = Rdr101Calibration.lineScene(tiny);
+        var run = Rdr101Calibration.settle(st, raster, new Kit(st, raster, 0, 0, 0), "line", tiny, Rdr101Calibration.SEED_POINT);
+        assertFalse(run.run().converged(), "not at the fixed point by t = 5");
+        assertEquals(Rdr101Calibration.Why.CAP, run.verdict().kind());
+        assertFalse(run.settled());
+        assertEquals(KitSchedule.time(KitSchedule.steps(5, 2), 2), run.run().t(), 1e-9, "ran to the cap");
+        var r = new Rdr101Calibration.StartResult("s0", "line", false, false, run.run().t(), .1, .1, 0);
         assertFalse(Rdr101Calibration.meets(r), "a start that did not settle is a miss whatever its maxDev");
         assertTrue(Rdr101Calibration.header(K2, Mode.REFERENCE, tiny).contains("lineCap=5.0,lineStop=fixed1.0E-7/100"), Rdr101Calibration.header(K2, Mode.REFERENCE, tiny));
     }
@@ -913,22 +909,22 @@ class Rdr101CalibrationTest {
     void theBlankSceneKeepsTheRateRule() {
         var cfg = SMALL;
         var st = LaminartCapability.parse(K2);
-        var blank = Rdr101Calibration.settle(new Kit(st, Rdr101Calibration.blankScene(cfg), 0, 0, 0), "blank", cfg);
+        var blank = Rdr101Calibration.drive(new Kit(st, Rdr101Calibration.blankScene(cfg), 0, 0, 0), "blank", cfg);
         var direct = LaminartCapabilityKit.drive(new Kit(st, Rdr101Calibration.blankScene(cfg), 0, 0, 0), cfg.capT(), LaminartCapabilityKit.RATE_TOL, null);
         assertEquals(direct.t(), blank.t(), 0, "the blank scene stops where the kit's rate rule stops it");
     }
 
     @Test
-    void theEstimateAFileHoldsIsTheOneTheSpectrumGaveAndMarginalFollowsFromIt(@TempDir Path dir) throws IOException {
+    void theEstimateAFileHoldsIsTheOneTheSpectrumGave(@TempDir Path dir) throws IOException {
         var f = dir.resolve("one.txt");
         Rdr101Calibration.run(K2, Mode.VERIFY, f, SMALL, 1);
         var e = Rdr101Calibration.read(f).eig().get("line");
-        // the same measurement made directly: settle, stepper, power iteration at seed 101002
+        // the same measurement made directly: settle, rate field, linearized iteration at seed 101002
         var st = LaminartCapability.parse(K2);
         var raster = Rdr101Calibration.lineScene(SMALL);
-        var run = Rdr101Calibration.settle(new Kit(st, raster, 0, 0, 0), "line", SMALL); // the line scene's settle, as the run takes it
-        var direct = Rdr101Spectrum.leading(Rdr101Calibration.stepper(st, raster, run.kit(), false), SMALL.tMax(), SMALL.rounds(), Rdr101Calibration.SEED_VERIFY,
-                                           Rdr101Spectrum.Config.DEFAULT.withAmplitude(Rdr101Calibration.AMP_LINE));
+        var run = Rdr101Calibration.settle(st, raster, new Kit(st, raster, 0, 0, 0), "line", SMALL, Rdr101Calibration.SEED_VERIFY); // the line scene's settle, as the run takes it
+        var direct = Rdr101Spectrum.leading(Rdr101Calibration.field(st, raster, run.kit(), false), SMALL.tMax(), SMALL.rounds(), Rdr101Calibration.SEED_VERIFY,
+                                           Rdr101Spectrum.Config.DEFAULT.withEps(Rdr101Calibration.EPS));
         assertEquals(direct.reMu(), e.reMu(), Math.abs(direct.reMu()) * 1e-8 + 1e-12, "to the nine digits the file holds");
         assertArrayEquals(direct.history(), e.history(), 1e-7);
         assertArrayEquals(direct.roundT(), e.roundT(), 1e-7);

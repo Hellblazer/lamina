@@ -12,7 +12,7 @@ import java.util.Locale;
  * The heap of one K = 12 circuit of the calibration harness, by lattice (lamina-82r.22): used heap after a full GC with the kit
  * held minus before it was built (the settled kit's retained size), the thread's allocation over the constructor (transient), the
  * largest used heap seen while it was built, ms per step, and the retained size of the same kit after a settle's steps and with
- * two {@code KitStepper} copies held (an eigenvalue round's circuits). {@code Rdr101CalibrationBudget} takes its per-cell figures from this.
+ * the {@link KitRateField}'s work circuit held (an eigenvalue's or a settle verdict's one extra circuit). {@code Rdr101CalibrationBudget} takes its per-cell figures from this.
  *
  * <p>Run: {@code java -Xmx12g -cp <test classpath> com.hellblazer.lamina.cortical.laminart.Rdr101Heap [ROWSxCOLS ...]}
  */
@@ -61,9 +61,8 @@ final class Rdr101Heap {
                               g, rows * cols, retained / 1e6, alloc / 1e6, buildS, (peak[0] - before) / 1e6, ms, steps, afterSteps / 1e6);
             var copies = new ArrayList<Object>();
             try {
-                copies.add(Rdr101Calibration.stepper(st, scene, kit, false).copy());
-                copies.add(Rdr101Calibration.stepper(st, scene, kit, false).copy());
-                System.out.printf(Locale.ROOT, "  kit + 2 copies %.0f MB%n", (used() - before) / 1e6);
+                copies.add(Rdr101Calibration.field(st, scene, kit, false));
+                System.out.printf(Locale.ROOT, "  kit + rate field %.0f MB%n", (used() - before) / 1e6);
             } catch (OutOfMemoryError e) {
                 copies.clear();
                 System.out.printf(Locale.ROOT, "  kit + copies: OutOfMemoryError after %d copies%n", copies.size());

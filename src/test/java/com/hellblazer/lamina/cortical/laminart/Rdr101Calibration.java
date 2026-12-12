@@ -45,9 +45,16 @@ import static com.hellblazer.lamina.cortical.laminart.KitSequentialRun.parse;
  * ({@link #lineAt}) is the 30-degree diagnostic. Every scene is settled by the kit's {@link LaminartCapabilityKit#drive}: largest
  * per-step |dz|/dt at most 1e-5, cap t 2500, dt 0.1.
  *
- * <p>Eigenvalues. {@link Rdr101Spectrum#leading} over a {@link KitStepper} on the settled state: seed 101001 for a point and the
- * reference, 101002 for a verification; amplitude 1e-3 for the line (3e-3 recorded beside it as a nonlinearity reading, not gated, and the 1e-4 estimate recorded in the reference), 1e-4 for the others; the whole circuit, or V2 alone with V1
- * clamped ({@link KitStepper#v2Only}). A scene that did not settle by the cap is recorded undecided.
+ * <p>Eigenvalues. {@link Rdr101Spectrum#leading}, the linearized power iteration, over a {@link KitRateField} on the settled state: seed 101001 for a
+ * point and the reference, 101002 for a verification; the finite difference's perturbation {@link #EPS} (the line also at {@link #EPS_CHECK}, recorded
+ * beside it as a reading of the method's own consistency, not gated); the whole circuit, or V2 alone with V1 held ({@code v2only}). A scene that
+ * did not settle is recorded undecided.
+ *
+ * <p>Settled. A scene or start is settled when its end state is a stable equilibrium ({@link #judge}): the drive reached its stop rule (the FP32
+ * fixed point on the line scene, rate 1e-5 on the others), the rate of every integrated variable at the end state is at most {@link #RESIDUAL_TOL}
+ * (one probe step, so a rate below the state's rounding step still shows), and the leading eigenvalue at the end state is decided and negative. The
+ * stop rule alone declared FP32 stagnation points settled, saddles included: an unstable mode of +0.002 freezes within 5e-5 of its equilibrium
+ * because its increment is below half a rounding step. A start whose end state is unstable, unresolved or still moving is reported as that.
  *
  * <p>Start family. Five starts, each settled on the blank scene and on the line scene: m, z and s of V1 and V2 all at 0.4, 0.67 and
  * 0.9, and two speckle starts, which are {@link LaminartCapabilityKit#startKit}'s (C1's stream, seed 1, type 0), indices 0 and 1 for a
@@ -72,8 +79,10 @@ final class Rdr101Calibration {
     static final double GAMMA = 0.2582;
     /** The line scene's settled z must be within this of the state settled from rest. */
     static final double LINE_TOL = 1e-3;
-    /** AMP_LOW: the blank sanity check and the 30-degree and V2-only diagnostics, and the line's recorded 1e-4 estimate. AMP_LINE: the line eigenvalue (the target). AMP_CHECK: recorded beside it as a nonlinearity reading, not gated (A4). */
-    static final double AMP_LOW = 1e-4, AMP_LINE = 1e-3, AMP_CHECK = 3e-3;
+    /** The finite difference's perturbation of every eigenvalue ({@link Rdr101Spectrum.Config#eps}); EPS_CHECK is the line's second reading, recorded beside it and not gated. */
+    static final double EPS = 2e-2, EPS_CHECK = 1e-2;
+    /** The largest rate of any integrated variable, per time unit, at a settled end state. */
+    static final double RESIDUAL_TOL = 1e-4; // engineering: ten times the kit's rate stop (LaminartCapabilityKit.RATE_TOL 1e-5), over every integrated variable: the blank scene stops at 9.98e-6, which a tolerance of 1e-5 clears by 0.2% only
     /** The blank sanity check agrees to this share of the reference. */
     static final double AGREE = 0.1;
     static final double STRENGTH = .2;
@@ -109,8 +118,9 @@ final class Rdr101Calibration {
                                                  LaminartCapability.C1_ROWS, LaminartCapability.C1_COLS, 2500, LINE_CAP_T, 40, 100, LaminartC2bRedraw.DOUBLED);
 
         String text() {
-            return String.format(Locale.ROOT, "line=%dx%d@%d/%d,blank=%dx%d,cap=%s,lineCap=%s,lineStop=fixed%s/%d,rounds=%d,tMax=%s,iso=%s", lineRows, lineCols, lineRow, lineMargin,
-                                 blankRows, blankCols, capT, lineCapT, FIXED_TOL, FIXED_WINDOW, rounds, tMax, iso.name().replace(' ', '_'));
+            return String.format(Locale.ROOT, "line=%dx%d@%d/%d,blank=%dx%d,cap=%s,lineCap=%s,lineStop=fixed%s/%d,settled=stable(residual<=%s;mu<0),eig=linearized(eps=%s;check=%s),rounds=%d,tMax=%s,iso=%s",
+                                 lineRows, lineCols, lineRow, lineMargin, blankRows, blankCols, capT, lineCapT, FIXED_TOL, FIXED_WINDOW, RESIDUAL_TOL, EPS, EPS_CHECK, rounds, tMax,
+                                 iso.name().replace(' ', '_'));
         }
     }
 
@@ -225,7 +235,7 @@ final class Rdr101Calibration {
      * Target part 1 and part 2 (Calibration, "Target"). {@code k12} holds the K = 12 results of the family under test, both scenes of
      * each start; {@code k2} the K = 2 reference's, which must hold every start of {@code k12} on both scenes (a start it lacks is
      * an error, not a pass). A start K = 2 misses on a scene is dropped from the target on that scene alone; when that is every start on both scenes, part 2 is
-     * dropped. The blank sanity check is separate ({@link #agree}); the 3e-3 line value is a reading and enters no verdict.
+     * dropped. The blank sanity check is separate ({@link #agree}); the line value at the check eps is a reading and enters no verdict.
      */
     static Outcome check(Estimate mu12, Estimate mu2, List<StartResult> k12, List<StartResult> k2) {
         boolean part1 = Rdr101Spectrum.meetsPart1(mu12, mu2);
@@ -263,12 +273,11 @@ final class Rdr101Calibration {
 
     /**
      * Two estimates agree to 10% of the reference {@code b} (the blank sanity check mu12 = mu2).
-     * Both must be decided; two marginal estimates are both 0 and agree, and a difference under {@link Rdr101Spectrum#MARGINAL} agrees too, since below that an estimate is rounding.
+     * Both must be decided.
      */
     static boolean agree(Estimate a, Estimate b) {
         if (!a.decided() || !b.decided()) return false;
-        if (a.marginal() && b.marginal()) return true; // both are 0
-        return Math.abs(a.reMu() - b.reMu()) <= Math.max(AGREE * Math.abs(b.reMu()), Rdr101Spectrum.MARGINAL);
+        return Math.abs(a.reMu() - b.reMu()) <= AGREE * Math.abs(b.reMu());
     }
 
     // ------------------------------------------------------------------ the A_m search (pure)
@@ -398,15 +407,65 @@ final class Rdr101Calibration {
             };
         }
 
-        /** The scene settled from rest. */
-        KitRun settled(String scene) {
-            return memo("settled " + scene, () -> settle(Rdr101Budget.construct(() -> new Kit(st, raster(scene), 0, 0, 0)), scene, cfg));
+        /** The scene settled from rest, and judged. */
+        Settled settled(String scene) {
+            return memo("settled " + scene, () -> settle(st, raster(scene), Rdr101Budget.construct(() -> new Kit(st, raster(scene), 0, 0, 0)), scene, cfg, mode.seed));
         }
     }
 
-    /** The settle of a scene: the line scene to the FP32 fixed point ({@link #driveToFixedPoint}), every other scene by the kit's rate rule. */
-    static KitRun settle(Kit kit, String scene, Config cfg) {
+    /** The drive of a scene to its stop rule: the line scene to the FP32 fixed point ({@link #driveToFixedPoint}), every other scene by the kit's rate rule. */
+    static KitRun drive(Kit kit, String scene, Config cfg) {
         return scene.equals("line") ? driveToFixedPoint(kit, cfg.lineCapT()) : LaminartCapabilityKit.drive(kit, cfg.capT(), LaminartCapabilityKit.RATE_TOL, null);
+    }
+
+    /** Why a drive's end state is or is not settled. */
+    enum Why { STABLE, UNSTABLE, UNRESOLVED, MOVING, CAP, DIVERGED }
+
+    /**
+     * What {@link #judge} found: {@code residual} the largest rate of any integrated variable at the end state (NaN when not measured),
+     * {@code mu} the leading eigenvalue there (NaN when not measured), {@code est} the estimate it came from (null when not measured).
+     */
+    record Verdict(Why kind, double residual, double mu, Estimate est) {
+        boolean settled() { return kind == Why.STABLE; }
+
+        String text() { return kind.name().toLowerCase(Locale.ROOT); }
+    }
+
+    /** A drive, and the verdict on its end state. */
+    record Settled(KitRun run, Verdict verdict) {
+        Kit kit() { return run.kit(); }
+
+        boolean settled() { return verdict.settled(); }
+    }
+
+    /**
+     * The settle of a scene: the drive, then the verdict on its end state. Settled means a stable equilibrium: the drive reached its stop rule,
+     * the rate of every integrated variable at the end state is at most {@link #RESIDUAL_TOL}, and the linearized leading eigenvalue
+     * there ({@link Rdr101Spectrum}, whole circuit, {@link #EPS}) is decided and negative. A drive that hit the cap, or diverged, is not
+     * measured; a state still moving, unstable (mu >= 0) or whose eigenvalue is not resolved is not settled and is said so.
+     */
+    static Settled settle(Setting st, Scene.Raster raster, Kit kit, String scene, Config cfg, long seed) {
+        return judge(st, raster, drive(kit, scene, cfg), cfg, seed);
+    }
+
+    static Settled judge(Setting st, Scene.Raster raster, KitRun run, Config cfg, long seed) {
+        if (run.diverged()) return new Settled(run, new Verdict(Why.DIVERGED, Double.NaN, Double.NaN, null));
+        if (!run.converged()) return new Settled(run, new Verdict(Why.CAP, Double.NaN, Double.NaN, null));
+        return new Settled(run, endState(field(st, raster, run.kit(), false), cfg, seed));
+    }
+
+    /**
+     * The verdict on an end state, over the rate field of the circuit at it: MOVING when some rate is above {@link #RESIDUAL_TOL} (not at an
+     * equilibrium, so the linearization says nothing), otherwise the linearized leading eigenvalue at {@link #EPS}: UNRESOLVED when it is not
+     * decided (a measurement failure, whatever its value), UNSTABLE when it is not negative, STABLE when it is.
+     */
+    static Verdict endState(RateField field, Config cfg, long seed) {
+        double residual = 0;
+        for (double r : field.rate(field.base())) residual = Math.max(residual, Math.abs(r));
+        if (!(residual <= RESIDUAL_TOL)) return new Verdict(Why.MOVING, residual, Double.NaN, null);
+        var est = Rdr101Spectrum.leading(field, cfg.tMax(), cfg.rounds(), seed, Rdr101Spectrum.Config.DEFAULT.withEps(EPS));
+        Why kind = !est.decided() ? Why.UNRESOLVED : est.reMu() < 0 ? Why.STABLE : Why.UNSTABLE;
+        return new Verdict(kind, residual, est.reMu(), est);
     }
 
     /**
@@ -463,24 +522,22 @@ final class Rdr101Calibration {
         return s.equals("-") ? new double[0] : Arrays.stream(s.split(",")).mapToDouble(KitSequentialRun::parse).toArray();
     }
 
-    /** The stepper of a settled kit: whole circuit, or V2 alone with V1 clamped. */
-    static KitStepper stepper(Setting st, Scene.Raster raster, Kit settled, boolean v2Only) {
-        Supplier<com.hellblazer.lamina.cortical.laminart.LaminartCircuit> blank = () -> Rdr101Budget.construct(() -> new Kit(st, raster, 0, 0, 0).circ);
-        return v2Only ? KitStepper.v2Only(settled.circ, blank, 0) : new KitStepper(settled.circ, blank, 0);
+    /** The rate field of a settled kit: whole circuit, or V2 alone with V1 held. The settled circuit is only read; one work circuit is built. */
+    static KitRateField field(Setting st, Scene.Raster raster, Kit settled, boolean v2Only) {
+        Supplier<LaminartCircuit> blank = () -> Rdr101Budget.construct(() -> new Kit(st, raster, 0, 0, 0).circ);
+        return new KitRateField(settled.circ, blank, 0, v2Only);
     }
 
-    /** The plan of an eigenvalue result: its name, scene, whether V2 alone, and the amplitude. */
-    private record Eig(String name, String scene, boolean v2Only, double amp) {}
+    /** The plan of an eigenvalue result: its name, scene, whether V2 alone, and the finite difference's perturbation. */
+    private record Eig(String name, String scene, boolean v2Only, double eps) {}
 
     private static List<Eig> eigenvalues(Mode mode) {
-        var line = new Eig("line", "line", false, AMP_LINE);
-        var check = new Eig("line3e-3", "line", false, AMP_CHECK);
+        var line = new Eig("line", "line", false, EPS);
+        var check = new Eig("linecheck", "line", false, EPS_CHECK);
         return switch (mode) {
-            case POINT -> List.of(line, new Eig("blank", "blank", false, AMP_LOW), new Eig("line30", "line30", false, AMP_LOW), check,
-                                  new Eig("v2line", "line", true, AMP_LOW));
+            case POINT -> List.of(line, new Eig("blank", "blank", false, EPS), new Eig("line30", "line30", false, EPS), check, new Eig("v2line", "line", true, EPS));
             case VERIFY -> List.of(line);
-            case REFERENCE -> List.of(line, new Eig("blank", "blank", false, AMP_LOW), new Eig("v2line", "line", true, AMP_LOW), check,
-                                      new Eig("line1e-4", "line", false, AMP_LOW));
+            case REFERENCE -> List.of(line, new Eig("blank", "blank", false, EPS), new Eig("v2line", "line", true, EPS), check);
         };
     }
 
@@ -512,40 +569,43 @@ final class Rdr101Calibration {
     private static List<Task> tasks(Ctx c) {
         var out = new ArrayList<Task>();
         out.add(new Task("REST line", () -> {
-            var run = c.settled("line");
-            var z = run.kit().snap();
-            return String.format(Locale.ROOT, "settled=%b diverged=%b t=%s maxZ=%s", run.converged(), run.diverged(), fmt(run.t()), fmt(z.max()));
-        }, 0)); // the settled state is the kept one, held from the start
-        // an eigenvalue holds three circuits besides the settled one: the base, and the base and the perturbed copy stepped in a round
-        for (var e : eigenvalues(c.mode)) out.add(new Task("EIG " + e.name(), () -> eigenvalue(c, e), 3 * c.circuit(e.scene())));
+            var st = c.settled("line");
+            var z = st.kit().snap();
+            return String.format(Locale.ROOT, "settled=%b diverged=%b t=%s maxZ=%s verdict=%s residual=%s mu=%s", st.settled(), st.run().diverged(), fmt(st.run().t()), fmt(z.max()),
+                                 st.verdict().text(), fmt(st.verdict().residual()), fmt(st.verdict().mu()));
+        }, c.circuit("line"))); // the settled state is the kept one, held from the start; the verdict builds one work circuit
+        // an eigenvalue holds one work circuit besides the settled one it reads, and the settle it may have to make builds one more
+        for (var e : eigenvalues(c.mode)) out.add(new Task("EIG " + e.name(), () -> eigenvalue(c, e), 2 * c.circuit(e.scene())));
         for (var s : family(c.mode)) {
-            for (String scene : List.of("blank", "line")) out.add(new Task("START " + s.id() + " " + scene, () -> startResult(c, s, scene), c.circuit(scene)));
+            for (String scene : List.of("blank", "line")) out.add(new Task("START " + s.id() + " " + scene, () -> startResult(c, s, scene), 2 * c.circuit(scene)));
         }
         for (String a : isolatedAngles(c.mode)) out.add(new Task("ISO " + a, () -> isolated(c, Double.parseDouble(a)), c.isoCircuit()));
         return out;
     }
 
     private static String eigenvalue(Ctx c, Eig e) {
-        var run = c.settled(e.scene());
-        var step = stepper(c.st, c.raster(e.scene()), run.kit(), e.v2Only());
-        var est = Rdr101Spectrum.leading(step, c.cfg.tMax(), c.cfg.rounds(), c.mode.seed, Rdr101Spectrum.Config.DEFAULT.withAmplitude(e.amp()));
-        boolean settled = run.converged() && !run.diverged();
+        var st = c.settled(e.scene());
+        boolean settled = st.settled();
+        // the settle already took the whole-circuit estimate at EPS on this state and seed
+        var est = settled && !e.v2Only() && e.eps() == EPS ? st.verdict().est()
+                  : Rdr101Spectrum.leading(field(c.st, c.raster(e.scene()), st.kit(), e.v2Only()), c.cfg.tMax(), c.cfg.rounds(), c.mode.seed,
+                                           Rdr101Spectrum.Config.DEFAULT.withEps(e.eps()));
         boolean decided = est.decided() && settled;
-        String reason = !settled ? "not_settled" : est.reason().isEmpty() ? "none" : est.reason().replace(' ', '_');
-        return String.format(Locale.ROOT, "seed=%d amp=%s circuit=%s scene=%s settled=%b settleT=%s reMu=%s decided=%b marginal=%b rounds=%d history=%s roundT=%s discardedT=%s reason=%s",
-                             c.mode.seed, fmt(e.amp()), e.v2Only() ? "v2only" : "whole", e.scene(), settled, fmt(run.t()), fmt(est.reMu()), decided,
-                             decided && Math.abs(est.reMu()) <= Rdr101Spectrum.MARGINAL, est.history().length, list(est.history()), list(est.roundT()),
-                             list(est.discardedT()), reason);
+        String reason = !settled ? "not_settled_" + st.verdict().text() : est.reason().isEmpty() ? "none" : est.reason().replace(' ', '_');
+        return String.format(Locale.ROOT, "seed=%d eps=%s circuit=%s scene=%s settled=%b settleT=%s reMu=%s decided=%b rounds=%d history=%s roundT=%s reason=%s",
+                             c.mode.seed, fmt(e.eps()), e.v2Only() ? "v2only" : "whole", e.scene(), settled, fmt(st.run().t()), fmt(est.reMu()), decided, est.history().length,
+                             list(est.history()), list(est.roundT()), reason);
     }
 
     private static String startResult(Ctx c, Start s, String scene) {
-        var run = settle(Rdr101Budget.construct(() -> startKit(c.st, c.raster(scene), s)), scene, c.cfg);
+        var raster = c.raster(scene);
+        var run = settle(c.st, raster, Rdr101Budget.construct(() -> startKit(c.st, raster, s)), scene, c.cfg, c.mode.seed);
         Snap z = run.kit().snap();
         double dev = Double.NaN;
-        boolean settled = run.converged();
+        boolean settled = run.settled();
         if (scene.equals("line")) {
             var rest = c.settled("line");
-            settled &= rest.converged();
+            settled &= rest.settled();
             Snap r = rest.kit().snap();
             dev = 0;
             for (int i = 0; i < z.v1().length; i++) dev = Math.max(dev, Math.max(Math.abs(z.v1()[i] - r.v1()[i]), Math.abs(z.v2()[i] - r.v2()[i])));
@@ -553,11 +613,18 @@ final class Rdr101Calibration {
         double m1 = Double.NEGATIVE_INFINITY, m2 = m1;
         for (double v : z.v1()) m1 = Math.max(m1, v);
         for (double v : z.v2()) m2 = Math.max(m2, v);
-        return String.format(Locale.ROOT, "settled=%b diverged=%b t=%s maxZ1=%s maxZ2=%s maxDev=%s", settled, run.diverged(), fmt(run.t()), fmt(m1), fmt(m2),
-                             scene.equals("line") ? fmt(dev) : "NA");
+        var v = run.verdict();
+        return String.format(Locale.ROOT, "settled=%b diverged=%b t=%s maxZ1=%s maxZ2=%s maxDev=%s verdict=%s residual=%s mu=%s", settled, run.run().diverged(), fmt(run.run().t()), fmt(m1),
+                             fmt(m2), scene.equals("line") ? fmt(dev) : "NA", v.text(), fmt(v.residual()), fmt(v.mu()));
     }
 
-    /** The isolated element at {@code deg}: its luminance-weighted mean [z]+ over its pixels, by plane, in V1 and in V2. */
+    /**
+     * The isolated element at {@code deg}: the unweighted mean [z]+ over its pixels and their 8-neighbour ring, by plane, in V1 and in V2.
+     * The ring is part of the readout because a 2-pixel-thick bar's boundary response, which is where the aligned plane answers, lies on the rows
+     * beside the bar and not inside it: with the front end's lobes integrated against the lattice hat (7f8dc31) a readout over the bar's own pixels
+     * reads the interior, where the aligned plane is silent. The continuum check (eqs 8 to 12 in double on a grid of 1/16 of a cell) puts the
+     * aligned plane's response beside the bar.
+     */
     static double[][] isolatedResponse(Setting st, Config cfg, double deg, double[] outT) {
         Geo g = cfg.iso();
         var patch = LaminartC2bRedraw.patch(g, new El(g.rows() / 2, g.cols() / 2, deg), STRENGTH);
@@ -567,13 +634,30 @@ final class Rdr101Calibration {
         var snap = run.kit().snap();
         int planes = st.orientations();
         double[][] out = new double[2][planes];
-        for (int a = 0; a < 2; a++) for (int k = 0; k < planes; k++) out[a][k] = LaminartC2bRedraw.plane(snap, a == 1, k, patch);
+        for (int a = 0; a < 2; a++) for (int k = 0; k < planes; k++) out[a][k] = ringPlane(snap, a == 1, k, patch);
         if (outT != null) {
             outT[0] = run.t();
             outT[1] = run.converged() && !run.diverged() ? 1 : 0;
             outT[2] = patch.px().length;
         }
         return out;
+    }
+
+    /** The unweighted mean of [z]+ over the patch's pixels and the cells within one of them (the 8-neighbour ring), each cell once. */
+    static double ringPlane(Snap snap, boolean area2, int plane, LaminartC2bRedraw.Patch patch) {
+        var cells = new java.util.TreeSet<Integer>();
+        for (int px : patch.px()) {
+            int r = px / snap.cols(), c = px % snap.cols();
+            for (int dr = -1; dr <= 1; dr++) {
+                for (int dc = -1; dc <= 1; dc++) {
+                    int rr = r + dr, cc = c + dc;
+                    if (rr >= 0 && rr < snap.rows() && cc >= 0 && cc < snap.cols()) cells.add(rr * snap.cols() + cc);
+                }
+            }
+        }
+        double sum = 0;
+        for (int cell : cells) sum += Math.max(0, snap.z(area2, plane, cell / snap.cols(), cell % snap.cols()));
+        return sum / cells.size();
     }
 
     private static String isolated(Ctx c, double deg) {
@@ -738,7 +822,7 @@ final class Rdr101Calibration {
                 case "EIG" -> {
                     var m = kv(t, 2);
                     eig.put(t[1], new Estimate(parse(m.get("reMu")), Boolean.parseBoolean(m.get("decided")), unlist(m.get("history")), unlist(m.get("roundT")),
-                                               unlist(m.get("discardedT")), m.get("reason").equals("none") ? "" : m.get("reason")));
+                                               m.get("reason").equals("none") ? "" : m.get("reason")));
                 }
                 case "START" -> {
                     var m = kv(t, 3);
@@ -776,10 +860,10 @@ final class Rdr101Calibration {
         }
         for (var r : List.of(k12, k2)) { // a reading of nonlinearity, in no verdict
             var lo = r.eig().get("line");
-            var hi = r.eig().get("line3e-3");
+            var hi = r.eig().get("linecheck");
             if (lo != null && hi != null) {
-                String share = lo.decided() && hi.decided() && Math.abs(lo.reMu()) > 0 ? String.format(Locale.ROOT, "%+.1f%% of |Re mu(1e-3)|", 100 * (hi.reMu() - lo.reMu()) / Math.abs(lo.reMu())) : "not both decided";
-                sb.append(String.format(Locale.ROOT, "NONLINEARITY Re mu at 3e-3 against 1e-3 (%s): %s (recorded, not gated)%n", r == k12 ? "this file" : "reference", share));
+                String share = lo.decided() && hi.decided() && Math.abs(lo.reMu()) > 0 ? String.format(Locale.ROOT, "%+.2f%% of |Re mu(2e-2)|", 100 * (hi.reMu() - lo.reMu()) / Math.abs(lo.reMu())) : "not both decided";
+                sb.append(String.format(Locale.ROOT, "EPS Re mu at 1e-2 against 2e-2 (%s): %s (recorded, not gated)%n", r == k12 ? "this file" : "reference", share));
             }
         }
         sb.append(String.format(Locale.ROOT, "TARGET %s%n", !o.meets() ? "MISSED" : caveats.isEmpty() ? "met" : "met (" + String.join(", ", caveats) + ")"));

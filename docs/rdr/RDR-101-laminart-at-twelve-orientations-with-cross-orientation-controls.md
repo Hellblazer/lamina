@@ -398,11 +398,7 @@ critic's figures. Power was simulated on normal paired differences at the R1 SDs
   that the kernel is symmetric under the half turn — **Status**: Reading recorded — **Method**: Source Search (eq 22's sum over
   V^3_{k+o} with Z carrying (o, k), ee7db3b4; MRG eqs 22-24, 078f16a9). The print is ambiguous on both; the Step 4 test asserts
   the mirror and half-turn symmetries this reading implies. R11 gives the literal reading's numbers for comparison.
-- [ ] A4. Power iteration on the kit's FP32 integrator resolves the leading growth rate to 10% at perturbations of 1e-4 when
-  the per-round decay is kept above the FP32 floor (Calibration) — **Status**: Unverified, and false for a slow mode: at 1e-4 a float step
-  of dt x 0.002 x 1e-4 is below the rounding step of a state near 0.4, and the +0.002 synthetic test reads about 30% high there (Step 7 runs it at 1e-3). A mode that slow
-  on the circuit would be misread at 1e-4. Phase 2's K = 2 reference found it: the line eigenvalue at 1e-4 was marginal (0.0, flat) and at 1e-3 was -0.0019135, so the line eigenvalue is taken at 1e-3 (owner-approved 2026-12-11).
-  The 3e-3 value was then -0.0024251 (26.7% from the 1e-3 value) on the first base state, which was not at its fixed point; 3e-3 is computed and recorded for both circuits as a nonlinearity reading and gates nothing, and the 1e-4 estimate stays recorded as marginal (a slow mode under the FP32 rounding step) — **Method**: Spike (Phase 1 Step 7 on FP32 and FP64 synthetic systems; Phase 2 compares two amplitudes)
+- [ ] A4. The leading growth rate of the kit's FP32 integrator can be measured to 10% (Calibration) — **Status**: Unverified. The first method, a power iteration on the difference of two FP32 trajectories, was wrong, and the amplitude checks written for it could not rescue it (Revision History, 2026-12-12, lamina-82r.22). A float state moves only when a step reaches half its rounding step, so a perturbation component below about ulp / (2 dt |mu|) does not move, and the iteration read the part of the perturbation that was large enough to move. On the K = 2 12 x 52 line state it read +2.98e-6 at amplitude 1e-4, +9.93e-7 at 3e-4, -0.0019436 at 1e-3 (the value the RDR took as its reference), -0.0024251 at 3e-3, -0.0027914 at 1e-2 and -0.0028703 at 3e-2: the eigenvalue depended on the amplitude. The method is now a power iteration on the circuit's linearization: the direction is kept in double and J v is a finite difference of the circuit's own FP32 rate, so nothing is differenced across a run. On the same state it reads -0.0029118 at eps 2e-2, -0.0029096 at 1e-2 and -0.0029094 at 3e-2, and -0.003085 at 5e-2, where the nonlinearity shows. At 1e-3 it reads -0.002742, 6% low: the Euler guard limits the probe step to 0.25 and the rounding of the rate difference is then a few per cent of a mode this slow at that eps. The run's eps is 2e-2 and its check 1e-2 — **Method**: Spike (Phase 1 Step 7 on FP32 and FP64 synthetic systems; Phase 2 compares two perturbation sizes)
 - [x] A5. A K = 12 circuit on a 20 x 48 C2b canvas fits 8 threads in 16 GB, `lab-m` on chas or qwent — **Status**: Verified (Step 8, 1be3004): one circuit
   retains 1.17 GB on 20 x 48 (0.67 GB on 12 x 52), eight at 8 threads retain 9.3 GB, under the -Xmx12g of Phase 3; construction fits in -Xmx2g (the 6.4 GB it allocates is transient) —
   **Method**: Spike (hellmini's 6-core, 10 GB `lab-mac-m` is not used)
@@ -463,7 +459,7 @@ the print's centre column only |
 | Orientation competition | absent | in eq 20: inhibition (z + psi)(sum_r T+_rk s_r + m_k), m_k = A_m sum_r,pq w_m'(r, k) G_1(p - i, q - j) F(z_pqr) | Borrowed: Bhatt A.28 with A.19's L (omega_m 2.5, all r including r = k, orientation part summing to 1) and spatial SD 1 (his smallest scale), G_1 his A.3 Gaussian with unit sum (A7), cut at radius 3 and normalised to unit sum over the cut window, with taps that fall outside the lattice dropped and not renormalised; reading: the signal is R&G's F(z) (eq 13, threshold Gamma) in place of Bhatt's [z - 0.005]+, because every layer 2/3 output in R&G passes through F; reading: m joins eq 20's existing shunting inhibition, the place Bhatt's A.21 puts it |
 | A_m | absent | 2.5 printed, raised only by the calibration rule | Borrowed value, calibration-adjusted (Calibration below) |
 | Fallback: pooled normalization | absent | in eq 20's inhibition: N = 2.0 (mean over the in-lattice cells within Euclidean distance 2 of sum_r F(z))^2 | Borrowed from Li 1998 eq A.6; reading: shunting (z + psi) N rather than Li's additive input, to keep eq 20's bounds. Built only if Phase 4 runs |
-| Euler schedule of a settle (dt) | dt 0.1 throughout | the first 40 steps of every settle from a set state at dt 0.0125 (half a time unit), then dt 0.1; RateCheck stays on for every step | Engineering, in the integration schedule only: the equations, parameters and bounds are as printed. After the H rescale per plane (d991bf8) the first Euler step at dt 0.1 from the uniform starts and some speckle starts moved a cell by more than RateCheck's bound of 1.5. The largest dt at which the first step stays within the bound is 0.0771 (u0.4), 0.0260 (u0.67) and 0.0166 (u0.9) on both the 12 x 36 and 12 x 52 lattices; 0.0125 clears all 14 starts. The power iteration steps small perturbations of a settled state and keeps dt 0.1. Caps stay in time units, and the step count of a cap is 40 + round((cap - 40 x 0.0125) / 0.1): 25,035 for t 2500, 20,035 for 2000, 15,035 for 1500, 50,035 for 5000 (the line scene's cap) (the code rounds to the nearest step; these caps fall on the grid, so rounding up gives the same). Euler margin at dt 0.1 after the warm-up: the s equation's step bound dt delta_s (1 + 2 sum T- s), with the sum read from the circuit's scratch, must stay under 2. Measured on this kernel over the 14 probe starts of `KitScheduleTest` (the 12 x 36 blank and 12 x 52 line scenes, 640 steps each, the guard on): the largest Euler step RateCheck sees is 1.22 (u0.9), 0.78 (u0.67), 0.26 (u0.4) and 0.18 to 0.21 (the speckle starts), under its 1.5; the s bound is 1.62 in V1 and 1.66 in V2 right after the warm-up from u0.9, 1.34 and 1.38 from u0.67, at most 0.98 (V1) and 1.32 (V2) over the speckle starts, and 1.32 at t 60.5 on every start (under d991bf8's rescale the reviewer read 1.58 in V1 from u0.9 on the 12 x 52 line). A test asserts it stays under 1.8 there. A period-2 Euler cycle (the bound above 2) does not trip RateCheck's 1.5 as a growing step; it shows as a start that does not settle by the cap, which Phase 2 records as a miss, not as a rest (lamina-82r.10) |
+| Euler schedule of a settle (dt) | dt 0.1 throughout | the first 40 steps of every settle from a set state at dt 0.0125 (half a time unit), then dt 0.1; RateCheck stays on for every step | Engineering, in the integration schedule only: the equations, parameters and bounds are as printed. After the H rescale per plane (d991bf8) the first Euler step at dt 0.1 from the uniform starts and some speckle starts moved a cell by more than RateCheck's bound of 1.5. The largest dt at which the first step stays within the bound is 0.0771 (u0.4), 0.0260 (u0.67) and 0.0166 (u0.9) on both the 12 x 36 and 12 x 52 lattices; 0.0125 clears all 14 starts. The power iteration steps small perturbations of a settled state and keeps dt 0.1. Caps stay in time units, and the step count of a cap is 40 + round((cap - 40 x 0.0125) / 0.1): 25,035 for t 2500, 20,035 for 2000, 15,035 for 1500, 50,035 for 5000 (the line scene's cap) (the code rounds to the nearest step; these caps fall on the grid, so rounding up gives the same). Revision, 2026-12-12 (lamina-82r.22): RateCheck's premise, that a step past 1.5 leaves [-1, 1], holds for the shunting populations only. For the additive m and s (e = 0; s reaches about 7) it was false, and RateCheck now checks the Euler stability condition of every population, dt times its decay rate under 2, with the full lambda including the self-inhibition and cross terms, and keeps the 1.5 bound on the increment of the shunting populations. With the corrected guard, 600 steps at dt 0.1 from step 0, with no warm-up, throw nowhere on the 14 starts (on the kernel of 7f8dc31 the largest dt delta_s (1 + 2 sum T- s) over the first 30 steps is 0.369 from u0.4, 0.528 from u0.67, 0.632 from u0.9 and 0.33 to 0.35 from the speckle starts, against 2; before the correction of H's mass it was 0.667, 1.033, 1.300 and 0.51 to 0.55; `KitScheduleTest` asserts the first 40 steps), so the guard does not require the warm-up. The warm-up code stays until it is decided whether to remove it: the first-step overshoot that motivated it was driven by H's mass over the source planes, which 7f8dc31 corrects (u0.9's first step moves s by 0.945 in V1 and 0.804 in V2, it moved 4.38 and 5.19). Euler margin at dt 0.1 after the warm-up: the s equation's step bound dt delta_s (1 + 2 sum T- s), with the sum read from the circuit's scratch, must stay under 2. Measured on this kernel over the 14 probe starts of `KitScheduleTest` (the 12 x 36 blank and 12 x 52 line scenes, 640 steps each, the guard on): the largest Euler step RateCheck sees is 1.22 (u0.9), 0.78 (u0.67), 0.26 (u0.4) and 0.18 to 0.21 (the speckle starts), under its 1.5; the s bound is 1.62 in V1 and 1.66 in V2 right after the warm-up from u0.9, 1.34 and 1.38 from u0.67, at most 0.98 (V1) and 1.32 (V2) over the speckle starts, and 1.32 at t 60.5 on every start (under d991bf8's rescale the reviewer read 1.58 in V1 from u0.9 on the 12 x 52 line). A test asserts it stays under 1.8 there. A period-2 Euler cycle (the bound above 2) does not trip RateCheck's 1.5 as a growing step; it shows as a start that does not settle by the cap, which Phase 2 records as a miss, not as a rest (lamina-82r.10) |
 
 What is not changed: every printed constant of R&G; the five `core5-cg4` levers at their values (wp 0.5254, cg 4, lambda
 0.9897, tp1 0.7801, Gamma 0.2582); the stimuli, readouts and pass criteria of C1 to C4 and `c2b3` (the sampling rule and
@@ -483,42 +479,31 @@ point is not settled. Why: at a rate of 1e-5 the line scene's slowest mode, abou
 up to 1e-5 / 0.002 = 5e-3 from its fixed point, five times the start family's bar, and the K = 2 long-run diagnostic
 (lamina-82r.21) found three K = 2 speckle starts at 1.5e-3 to 1.9e-3 from the rest state at that stop and at 5.5e-4 to
 9.7e-4 at t 5000. The rule applies to the line scene alone (rest, the start family and the eigenvalue's base state); the blank
-scene and the 30-degree and isolated-element diagnostics keep the rate rule. The leading eigenvalue mu is the eigenvalue with the largest real part of the circuit's linearization about that
+scene and the 30-degree and isolated-element diagnostics keep the rate rule. A stop rule does not make a state settled. Both rules stop on any state whose increments are below
+the float state's rounding step, and a saddle (an equilibrium with an unstable direction) is such a state: in the Step 7 FP32 synthetic test a +0.002 mode freezes within 5e-5 of its
+equilibrium however long the run goes, because its increment is below half a rounding step. A scene or start is settled only when its end state is a stable equilibrium: the stop rule was
+reached, the largest rate of any integrated variable at the end state is at most 1e-4 (read as one probe step of the circuit, so a rate below the rounding step of a run step still shows;
+the rate rule stops the K = 2 blank scenes at 9.98e-6, and the line scene's fixed point has residual 2.4e-7), and the leading eigenvalue there, measured as below, is decided and negative. A start whose
+end state is unstable (Re mu not negative), unresolved (the eigenvalue not decided) or still moving (residual above 1e-4) is reported as that, is not settled, and is a miss in part 2.
+The leading eigenvalue mu is the eigenvalue with the largest real part of the circuit's linearization about that
 state: a small push along its direction grows or shrinks like e^(Re mu t). Re mu < 0 means pushes die away. Li's lambda^1 < 2
 is this condition for her two-variable cell pair (R8, inferred); our cells have five state variables in each of two areas plus
 the LGN, so her number does not carry over and the general form, Re mu < 0, does.
 
-Measurement, by power iteration on the production circuit (the only method; no Krylov or Arnoldi variant). From the settled
-state, add a perturbation of largest entry 1e-3 for the line scene's eigenvalue (the target and its reference; 1e-4 for the blank sanity
-check and the 30-degree and V2-only diagnostics) to m, z and s of V1 and V2 (RDR-098's perturbable set and bounds rule),
-drawn from a seeded random start (seed 101001); continue it and an unperturbed copy for T time units; take the difference,
-record its growth factor g and ln(g)/T, rescale it to the starting largest entry, and repeat for 40 rounds. The line eigenvalue of K = 12 is compared with K = 2's at the same 1e-3. The 3e-3
-value is computed and recorded for both circuits as a nonlinearity reading, in no verdict; the line's 1e-4 estimate is recorded as marginal (a slow mode under the FP32 rounding step) and is not the target. The running sum of ln(g)
-is the log of the largest entry of the unrescaled difference. Re mu is the slope of the least-squares line of that log against
-time over the last 10 rounds (eleven points: the start of the window and the end of each of its rounds). The FP32 kit carries state near 0.4 with a rounding step near 3e-8, so a difference that
-decays below about 1e-5 is mostly rounding (inferred). The round length therefore adapts. A pilot round of T = 1 (10 Euler
-steps) comes first and is not counted; its rate sets the first counted round's length, so a fast-decaying start cannot be
-run for 100 time units and lost below the floor. A round is a whole number of Euler steps, n = max(1, round(T / dt)), and its
-rate is ln(g) / (n dt). After each round, T for the next is min(100, 2.3 / |rate|), floored at 1.
-Once the rate has settled this shrinks the difference by about e^-2.3, a tenth, per round; a round whose rate is faster than
-the previous one's, or one at the floor T = 1 with |rate| above 2.3, shrinks it more. Guard: a round whose difference ends
-with largest entry below 1e-6 (about 30 rounding steps), or exactly zero, is discarded and repeated from the same direction
-and the same start with half its T. Halving may go below the floor of 1, down to one Euler step (T = 1 is 10 steps, then 5,
-then 3). Three discards in a row, at any T, end the estimate undecided; a discard run counts from the last accepted round.
-A system whose Euler rate is fast (lambda = -5 at dt 0.1 contracts by 0.5 a step, so a T = 1 round ends at 1e-7) is
-therefore measured at its shorter rounds, and what it reports is the rate of the Euler step, ln|1 + dt lambda| / dt =
--6.93, which is the rate the circuit's own integration has. The estimate is accepted when the fit's standard error (the
-residual standard deviation on n - 2 degrees, over the root of the sum of squared time deviations) is under 10% of |slope|
-or under 1e-5 in absolute terms (the second clause is what lets a flat, marginal estimate through); otherwise it is undecided,
-and undecided counts as a miss. An accepted estimate with |slope| at or below 1e-5 is marginal, and only that: a slow mode such as +0.002 is a slow unstable
-mode, not marginal. A marginal estimate is compared with the target as Re mu = 0
-(it meets part 1 when mu2 >= 0 or mu2 is marginal too, and misses it when mu2 < 0 is decided). A complex pair (an
-oscillation, Li's case) does not stop the method: the norm grows at e^(Re mu T) whatever the phase, though the largest
-entry of a rotating difference is not a smooth function of the phase, so single rounds scatter (about 10% in the
-rotating-pair test of Step 7). The earlier rule, on the spread of the last 10 per-round rates, left such an estimate undecided
-(26% to 29% of |mean| in that test) although its mean followed Re mu. The scatter of the log about the line is bounded and
-does not grow with the window, so the fitted rule decides the pair (its standard error is under 1% of the slope there). Measured over the whole circuit (V1,
-V2 and the LGN coupled), with V2 alone (V1 clamped) as a diagnostic.
+Measurement, by power iteration on the circuit's linearization (the only method; no Krylov or Arnoldi variant). The first version differenced two FP32 trajectories and is withdrawn (A4, Revision History 2026-12-12).
+The state is x, the integrated variables of the circuit: V1's v+, v-, m, z and s (the LGN populations and eqs 19 to 21) and V2's m, z and s, 8,736 of them on the K = 2 12 x 52 lattice. The
+circuit's x, y and C are equilibrium populations of the staged step and are rebuilt from x. The rate f(x) is the circuit's own: write x into a circuit, rebuild the equilibrium populations, take one Euler step of a probe dt D, and read
+(after - before) / D. The rate's resolution is the state's rounding step over D, so a rate far below the rounding step of a run step still shows. D is the largest of 1, 1/2, 1/4 and so on that the Euler guard (on in every run) accepts
+from the settled state and from a state one 1e-2 away, and it is halved for the rest of the run if the guard refuses a later state. On the K = 2 line scene it is 0.25, because s's decay rate bound delta_s (1 + 2 sum T- s) is above 2 at D = 1.
+From the settled state x0, a direction v is kept in double, drawn from a seeded uniform start (seed 101001, or 101002 for a verification) and scaled to largest entry 1. J v is the finite difference (f(x0 + eps v) - f(x0)) / eps, and the iteration is
+v <- v + h J v with h = 0.1, the run's dt, renormalised to largest entry 1 each step: the Euler map of the run's own integration, so what is read is ln|1 + h mu| / h, within 0.15% of mu for a slow mode and 1.4 times it at mu = -5. A round is T / h = 1,000
+such steps (T = 100). The log of each step's growth is summed, and Re mu is the slope of the least-squares line of that running sum against time over the last 10 of 40 rounds (eleven points: the start of the window and the end of each of its rounds). The estimate is
+decided when the fit's standard error (the residual standard deviation on n - 2 degrees, over the root of the sum of squared time deviations) is under 10% of |slope| or under 1e-6 in absolute terms (which lets a flat slope through); otherwise it is undecided, and undecided
+counts as a miss. A rate that does not respond to the perturbation (J v exactly 0, every component rounded away) ends the estimate undecided, as a failure of the measurement; it is never an eigenvalue. There is no marginal verdict: an estimate
+near 0 is compared with the target as the number it is. A complex pair (an oscillation, Li's case) does not stop the method: the norm grows at e^(Re mu T) whatever the phase, the largest entry of a rotating difference is not a smooth function of the phase so single rounds scatter, and the scatter of the log about the line is bounded and does
+not grow with the window. The perturbation size eps is 2e-2 for every eigenvalue, and the line is also read at 1e-2, recorded beside it and gating nothing. Why 2e-2: on the K = 2 line state the estimate is flat from 1e-2 to 3e-2 (-0.0029096, -0.0029118, -0.0029094), 6% low
+at 1e-3 (-0.002742, the rounding of the difference at D = 0.25, which falls as 1 / eps) and 6% high at 5e-2 (-0.003085, the nonlinearity). The FP32 synthetic systems of Step 7, at D = 1, agree across 1e-3 and 1e-2 to 1%. Measured over the whole circuit (V1,
+V2 and the LGN coupled), with V2 alone (V1 held at the settled state, its variables not in the field) as a diagnostic.
 
 Scenes. The line scene is the target: the C2a lattice, 12 x 52, one horizontal line of strength 0.2 on rows 5 and 6 in columns 8 to 43, the 8-column margin of C2a's own line scenes, no gap.
 The blank scene (the C1 lattice, 12 x 36, no input, from rest) is a sanity check, not a target. Blank rest is the all-zero
@@ -539,7 +524,7 @@ Target, declared now, two parts.
    to 0.67 (the K = 6 stored level) and to 0.9, and the first two C1 speckle starts of the kit (`c1Start` streams seed 1,
    indices 0 and 1, `perturbStart` type 0 at K = 12; `LaminartCapabilityKit.java:158-172`). On the blank scene every z must
    end at or below Gamma (0.2582, eq 13's threshold; C1's own bar is max z at or below 0.2) by t = 2500. On the line scene the settled state, both it and the rest state at the FP32 fixed point (Definitions), must match the state settled from rest to 1e-3 in
-   every z. A start that does not settle by the cap (t = 2500; on the line scene t = 5000) is a miss. The family is run at K = 2 first (Phase 2 step 1). If K = 2
+   every z. A start that does not settle by the cap (t = 2500; on the line scene t = 5000) is a miss, and so is a start whose end state is not a stable equilibrium (Definitions). The family is run at K = 2 first (Phase 2 step 1). If K = 2
    misses any start on a scene, the family as declared is not passable by the circuit whose C1 to C4 results stand there, and the start that
    K = 2 misses is dropped from the K = 12 target on that scene only (its other scene stays if K = 2 meets it), recorded with the K = 2 end state; the starts and scenes K = 2 meets stay. If K = 2
    misses every start on both scenes, part 2 is dropped and the calibration rests on part 1 alone, recorded as such.
@@ -567,8 +552,8 @@ Harness readings (lamina-82r.10; the code is the reference, and none of these ha
 - The reference mode runs seven K = 2 starts, the three uniform ones and speckle 0 to 3, so the point's starts (speckle 0 and 1) and the verification's (2 and 3) each have a K = 2 result to be compared with.
 - The K = 2 drop is per scene, as part 2 above says. The first reading dropped the whole start when K = 2 missed either scene; that changed before any run.
 - The line scene keeps C2a's 8-column margin (columns 8 to 43 of 52). The first reading was full width (columns 0 to 51, margin 0); that changed before any run.
-- The blank sanity check agrees when the two estimates are both decided and differ by at most 10% of the reference's |Re mu|, with an absolute floor of 1e-5 (the marginal threshold: below it an estimate is rounding); two marginal estimates agree.
-  The report's TARGET line says `met` only when the sanity check agrees, and otherwise `met (sanity NO)`; the check does not enter the target. The report also prints a NONLINEARITY line, the 3e-3 Re mu against the 1e-3 one as a share of |Re mu(1e-3)|, for each file; it is not gated and adds no caveat.
+- The blank sanity check agrees when the two estimates are both decided and differ by at most 10% of the reference's |Re mu|; there is no absolute floor and no marginal case.
+  The report's TARGET line says `met` only when the sanity check agrees, and otherwise `met (sanity NO)`; the check does not enter the target. The report also prints an EPS line, the line's Re mu at 1e-2 against 2e-2 as a share of |Re mu(2e-2)|, for each file; it is not gated and adds no caveat.
 - The line scene's stop is the fixed point of Definitions (a window of 100 steps ends against its start; the change is the largest absolute difference over every value of the state of V1 and V2); `driveToFixedPoint` takes the cap in time units and maps it to steps with `KitSchedule.steps`, as the rate rule does.
 - The bisection takes the lower middle of the grid indices when their sum is odd, so its first point between 2.5 and 10 is 6.25.
 - The K = 2 report's simulated time stays n times the double of the float dt of 0.1 (2500.0000373 at the cap), as the kit's records have always had it; a K = 12 time is the double sum of the schedule.
@@ -589,11 +574,11 @@ LaminartFrontEnd(LaminartLattice lattice, int batch, float cGain)  // k == 12 bu
 LaminartCircuit(..., Options options, CrossOrientation cross) // cross == null at K = 2; non-null at K = 2 throws
 record CrossOrientation(float competitionGain, float normalizationGain)  // A_m; 0 or 2.0 (fallback)
 // test side
-Rdr101Spectrum.leading(Stepper settled, double tMax, int rounds, long seed) -> Estimate(double reMu, boolean decided, double[] history, double[] roundT)  // adaptive T
+Rdr101Spectrum.leading(RateField settled, double tMax, int rounds, long seed) -> Estimate(double reMu, boolean decided, double[] history, double[] roundT, String reason)  // linearized power iteration
 Rdr101Support.contrast(Geo g, long seed, int stimuli, OrientedWeight h, float[][] planeSpread) -> C0, C30, C60  // Step 4 diagnostic, no circuit
 KitSequential  // Phase 3 stopping rule: looks, curtailment, t boundaries, design-alternative futility, per-look append and resume
 KitSequential.lookOne(...)  // Step 10: gain(0) first, then the 30/60 arms, reversal check, go/no-go on E against 0.488 s_hat
-KitStepper implements Rdr098Stability.Stepper                // over LaminartCircuit (FP32)
+KitRateField implements RateField                            // the circuit's own FP32 rate over V1's v+, v-, m, z, s and V2's m, z, s (lamina-82r.22)
 setting keys: K=12, am=<A_m>, ln=<0|2.0>
 ```
 
@@ -604,7 +589,7 @@ setting keys: K=12, am=<A_m>, ln=<0|2.0>
 | K = 12 kernels | `LaminartOrientations` | Replace the blend and mass rule; keep `turned` for W+ and W-; add the H construction and the cross profiles. |
 | Elongated filter | `LaminartFrontEnd.doog` | Extend: a second kernel function used at K = 12. |
 | Orientation competition | `LaminartCircuit.sums`, `layers` | Extend: one more `WeightedSum` per area and one more inhibitory `Term` on eq 20, built only at K = 12. |
-| Stability measurement | `Rdr098Stability` | Reuse the `Stepper` interface and perturbation rules; add a kit stepper and the power iteration. |
+| Stability measurement | `Rdr098Stability` | Reuse the perturbation set (m, z and s of V1 and V2); the kit's rate field and the linearized power iteration are new (`KitRateField`, `Rdr101Spectrum`). |
 | Capability runs | `LaminartCapabilityKit`, `LaminartC2bRedraw`, `LaminartMinimal` | Reuse; add the setting keys `am` and `ln`, the selectable sequential rule (`KitSequential`, Step 9) and the C2b go/no-go. |
 | Support diagnostic | `LaminartC2bRedraw.recipe`, `patch` | Reuse the generator and renderer; add `Rdr101Support` (Step 4). |
 | Step cost and heap | `LaminartStepBenchmark` | Reuse at K = 12. |
@@ -772,7 +757,7 @@ competition term.
 Visible: a calibration miss, a bar not met, a NaN or divergence (the kit's `drive` reports divergence), an exception for an
 unsupported K. Silent: a K = 2 change (caught by the two pinned state hashes), a kernel that is empty off the axis (caught by
 the Step 4 weight assertions), a power iteration that converges to a wrong rate or to the FP32 rounding floor (caught by the
-FP64 and FP32 synthetic tests, the adaptive round length and the two-amplitude check). Diagnosis: the per-plane traces of the
+FP64 and FP32 synthetic tests, the freeze test and the two-eps check). Diagnosis: the per-plane traces of the
 isolated element and of the path elements, the spectrum history with its round lengths, and the start-family end states.
 
 ## Implementation Plan
@@ -797,6 +782,21 @@ on lab-m.
 
 Tests: `LaminartCircuitOptionsTest`'s pinned state hash passes through the new constructor with `cross == null`. That hash is a
 400-step run at strength 0.25 (`LaminartCircuitOptionsTest.java:17`, `:26`), where V2's z probably never passes Gamma, so it may
+not exercise the H F(z), rectified-signal and eq 20 inhibition paths this RDR edits; the same test needs strength 1 and 1500
+steps for every lever to act (`:58`). A second hash is therefore pinned before any code changes, from the current HEAD: strength
+1, 1500 steps, attention on, with an assert that some V1 and some V2 z exceed Gamma during the run, and it must pass unchanged
+through the new constructor too. Also: a non-null
+`CrossOrientation` at K = 2 throws; `LaminartOrientations` throws for K not in {2, 12}; `kernels(two, 2)` and `tMatrix(t, 2)`
+return the same objects (`assertSame`). The front end at K = 2 builds filters equal, value for value, to eq 10.
+
+#### Step 2: Elongated filter at K = 12
+
+Tests on `LaminartFrontEnd`: at plane k the filter's second moments along and across the axis are in ratio 9 to within 2%
+(SDs 1.5 and 0.5); each lobe, [D]+ and [-D]+, sums to the continuum's mass 0.3829 (taken by quadrature in the test) to 0.3% on every plane, and the planes agree to 0.5%; on a straight step edge of unit contrast
+filling a 31 x 31 lattice, the complex-cell response of a plane 30 degrees off is at most 0.6 of the aligned plane's (R7 gives
+0.50 for a continuous edge; today's filter gives about 0.87). The measured ratios at 15, 30, 45 and 60 degrees are written to
+the test report.
+
 Revision (2026-12-12, integrated lobes). Measured on a 41 x 41 lattice with unit-contrast step edges at each plane (8 x 8 coverage per cell, v from eq 4
 at equilibrium with no feedback, the production simple cells), the response of the edge's own plane summed along the edge
 (per unit length, mean over 16 offsets across a cell) was 0.7005, 0.6207, 0.6290 and 0.8060 on planes 0, 1, 2 and 3 with the point-sampled
@@ -812,21 +812,6 @@ to 5%, and on an edge ramped over an SD of one cell, which the lattice resolves,
 and would equalize this one edge's rendering only, so none is applied. Eight-by-eight area means of D taken before the rectifier, the first
 alternative tried, left the lobe mass at 0.24 on the axis planes and 0.32 at the oblique ones. The R7 bound holds: a plane 30 degrees off
 the aligned one answers 0.536 of it (the test's bound is 0.6).
-
-not exercise the H F(z), rectified-signal and eq 20 inhibition paths this RDR edits; the same test needs strength 1 and 1500
-steps for every lever to act (`:58`). A second hash is therefore pinned before any code changes, from the current HEAD: strength
-1, 1500 steps, attention on, with an assert that some V1 and some V2 z exceed Gamma during the run, and it must pass unchanged
-through the new constructor too. Also: a non-null
-`CrossOrientation` at K = 2 throws; `LaminartOrientations` throws for K not in {2, 12}; `kernels(two, 2)` and `tMatrix(t, 2)`
-return the same objects (`assertSame`). The front end at K = 2 builds filters equal, value for value, to eq 10.
-
-#### Step 2: Elongated filter at K = 12
-
-Tests on `LaminartFrontEnd`: at plane k the filter's second moments along and across the axis are in ratio 9 to within 2%
-(SDs 1.5 and 0.5); each lobe, [D]+ and [-D]+, sums to the continuum's mass 0.3829 (taken by quadrature in the test) to 0.3% on every plane, and the planes agree to 0.5%; on a straight step edge of unit contrast
-filling a 31 x 31 lattice, the complex-cell response of a plane 30 degrees off is at most 0.6 of the aligned plane's (R7 gives
-0.50 for a continuous edge; today's filter gives about 0.87). The measured ratios at 15, 30, 45 and 60 degrees are written to
-the test report.
 
 #### Step 3: Cross-orientation profiles and the mass rule
 
@@ -887,6 +872,21 @@ cos^90, is narrower than a cell at the kernel's reach, so the cells of an obliqu
 axis, lost most of their weight, and the factor of 1.4 to 2.3 that restored the line also inflated every off-axis tap of the oblique
 planes. In c2b3 the 0-degree targets are always on axis planes and the 30- and 60-degree targets never are, so the factor alone moved
 C30 and C60 above where the kernel puts them. Each lattice cell of H is now the mean of the kernel over 8 x 8 points spread over the
+cell (`LaminartOrientations.BIPOLE_SUBSAMPLES`), the target's own cell keeping the m = 0 limit, h(0) times the cosine factor. The
+collinear-line rescale is kept and is now 1.08 to 1.18 in V1 and 1.10 to 1.23 in V2. At seed 2001, 36 stimuli:
+
+| area, sources | C0 | C30 | C60 | r | C0 > C30 > C60 |
+| --- | --- | --- | --- | --- | --- |
+| V1 with distractors | 0.0839 | 0.1441 | 0.2008 | -0.6756 | no |
+| V1 no distractors | 0.9860 | 0.6701 | 0.0568 | 0.6219 | yes |
+| V2 with distractors | 0.2740 | 0.2279 | 0.1407 | 0.3182 | yes |
+| V2 no distractors | 0.9035 | 0.6319 | 0.0555 | 0.6379 | yes |
+
+The V2 ordering holds over the first 360 stimuli too (with distractors C0 0.294, C30 0.243, C60 0.156). V1 with distractors is out
+of order under every kernel computed, the unscaled centre-sampled one included, so it is not a property of the rescale. r in V2 with
+distractors, 0.3182, is above the pre-check's 0.28. The K = 12 point run at A_m 2.5 used the centre-sampled kernel; its partial
+record is docs/laminart/capability/out/rdr101-k12-am2.5-partial.txt and it does not stand for the revised kernel.
+
 Revision (2026-12-12, H at the printed mass). The area-sampled kernel still summed to 26 to 31 per target in V1 and 33 to 40 in V2
 over the twelve source planes, against the printed 7.689 and 7.097, because eq 26's angular factor is narrower than the 15 degrees
 between planes and nothing normalized the total over source planes (the provenance row has the arithmetic). Each target's total is
@@ -915,20 +915,66 @@ aligned plane and 1.45 on the one 15 degrees off before, 1.58 and 1.68 now: the 
 cell centre, answered a bar two cells thick more than the oblique planes did, as they answered a step edge less. K = 12's calibrated settings were
 chosen on the old front end and need their runs repeated.
 
-cell (`LaminartOrientations.BIPOLE_SUBSAMPLES`), the target's own cell keeping the m = 0 limit, h(0) times the cosine factor. The
-collinear-line rescale is kept and is now 1.08 to 1.18 in V1 and 1.10 to 1.23 in V2. At seed 2001, 36 stimuli:
+Revision (2026-12-12, readouts over the element's footprint, lamina-c24). The isolated element's V2 of 0 is a readout defect. The C2b
+redraw's element, path and distractor readouts, the isolated-element diagnostic, `LaminartMinimal` and the support diagnostic averaged
+boundary activity over the element's own pixels. For a bar two cells thick the response of eqs 8 to 12 lies on the cells its edges
+occupy, the rows either side of the bar. `ElementFootprintTest` checks this on the 4 x 2 bar of strength 0.2 on the 10 x 16 lattice
+against eqs 1 to 4 and 8 to 12 evaluated in double at a grid of 1/16 of a cell, with no lattice, sampled at the pixel centres: the
+continuum puts 93.4% of plane 6's response in the bar's pixels plus their 8-neighbour ring and 15.0% in the pixels (0.1447 on the rows
+flanking the bar's centre columns, 0.028 inside); the production K = 12 front end puts 91.1% and 5.0% (0.1549 and 0.002). Every readout is
+now the unweighted mean of [z]+ over the element's pixels and their ring (`ElementFootprint`), and a ring cell that two elements of one
+picture share is assigned to neither. Path elements of a c2b3 or c2b2 picture never share a cell. In c2b3 (200 seeds, three angles, both
+arms) every picture has shared cells, between a distractor and a path element or between two distractors, and a path element gives up
+17.6% of its footprint on average (a distractor 23.3%); in c2b2 it is 1.2% (2.1%). The footprint a path element keeps differs a little
+between the collinear and staggered arms, since the distractors stay and the path elements move. With the readout over the
+footprint the isolated 0-degree element of the K = 12 calibration setting reads V1 0.181 on plane 6 against 0.071 on plane 0 and V2
+0.0041 against 0 at t = 100 (the test's cap), so its assertion that the element drives V2 holds; V2 is not near convergence there (nothing converges by t = 100 or 400).
 
-| area, sources | C0 | C30 | C60 | r | C0 > C30 > C60 |
-| --- | --- | --- | --- | --- | --- |
-| V1 with distractors | 0.0839 | 0.1441 | 0.2008 | -0.6756 | no |
-| V1 no distractors | 0.9860 | 0.6701 | 0.0568 | 0.6219 | yes |
-| V2 with distractors | 0.2740 | 0.2279 | 0.1407 | 0.3182 | yes |
-| V2 no distractors | 0.9035 | 0.6319 | 0.0555 | 0.6379 | yes |
+The support diagnostic's target cells and source cells are the same footprints (a target's support is the mean over its footprint, a
+source's one unit of activity spread evenly over its footprint); `Readout.COVERAGE`, R11's reading by pixel coverage, stays for R11's
+reproduction test. At seed 2001, 36 stimuli, the measured spread, the printed-mass kernel:
 
-The V2 ordering holds over the first 360 stimuli too (with distractors C0 0.294, C30 0.243, C60 0.156). V1 with distractors is out
-of order under every kernel computed, the unscaled centre-sampled one included, so it is not a property of the rescale. r in V2 with
-distractors, 0.3182, is above the pre-check's 0.28. The K = 12 point run at A_m 2.5 used the centre-sampled kernel; its partial
-record is docs/laminart/capability/out/rdr101-k12-am2.5-partial.txt and it does not stand for the revised kernel.
+| area, sources | C0 | C30 | C60 | r | (C0 - C30) / C0 | C0 > C30 > C60 |
+| --- | --- | --- | --- | --- | --- | --- |
+| V1 with distractors | 0.3643 | 0.1317 | 0.0715 | 0.1652 | 0.6385 | yes |
+| V1 no distractors | 0.9255 | 0.3817 | 0.0198 | 0.3910 | 0.5876 | yes |
+| V2 with distractors | 0.3537 | 0.1100 | 0.0571 | 0.1498 | 0.6889 | yes |
+| V2 no distractors | 0.8343 | 0.3333 | 0.0050 | 0.3935 | 0.6005 | yes |
+
+Read over the pixels' coverage the same four rows were r -0.2407, 0.4506, 0.1841 and 0.4973, and V1 with distractors was out of order.
+Reading only the target over its footprint and keeping the sources' coverage weights gives r 0.1463, 0.4153, 0.2117 and 0.4245, with all four orderings holding. r in V2 with distractors, 0.1498, is below the pre-check's 0.28.
+
+The scale of H's indices is an engineered departure. The lattice-cell scale (m and n in lattice cells, h(d) unchanged) was chosen
+in A2 and R11 because RGM eq 22's printed scale, m/5 with n, gives a 30-degree opposite-sign pair no support. RGM's text says the
+index scaling sets the bipole's length and aspect ratio and that other sizes could have been used, and the lattice-cell scale drops the printed aspect
+ratio. Whatever order of C0, C30 and C60 K = 12 gives is a property of this departure and is not evidence about the printed circuit. Probe
+`HScaleProbe` (R11's geometry, the continuous eq 26 weight at integer displacements, h(d) unchanged, eq 26's (m, n) scaled; this is
+not the area-sampled printed-mass kernel of the pins above, so its production row's r over coverage is 0.190 and not the pinned 0.1841), seed 2001, 36 stimuli, the measured spread, r with
+distractors, read over the pixels' coverage and over the footprint:
+
+| reading of (m, n) | V2 C30/C0 one plane, coverage / footprint | V2 r, coverage / footprint | V1 r, coverage / footprint | V2 and V1 order C0 > C30 > C60, footprint |
+| --- | --- | --- | --- | --- |
+| lattice cells (production) | 0.211 / 0.262 | 0.190 / 0.145 | -0.230 / 0.159 | yes, yes |
+| RGM eq 22 as printed (m/5, n) | -0.013 / -0.002 | -0.216 / -0.085 | -0.261 / -0.063 | no, no |
+| isotropic (m/5, n/5) | -0.034 / 0.018 | -0.283 / -0.040 | -0.598 / -0.050 | no, no |
+| aspect 2 (m/2, n) | 0.138 / 0.125 | -0.264 / -0.017 | -0.760 / -0.031 | no, no |
+| RGM eq 21, short range (2m, 10n) | 0.023 / 0.101 | 0.022 / 0.116 | -1.104 / 0.090 | yes, yes |
+
+Read over the pixels the lattice-cell scale was the only one of the five that ordered the three contrasts. Read over the footprint the
+short-range scale of eq 21 orders them too, and V1 with distractors is no longer negative under every reading; the printed, isotropic and aspect-2 readings stay negative in
+both areas, by 0.02 to 0.09.
+
+Revision (2026-12-12, 0 degrees against 15 on a unit lattice, lamina-c24). A bar 4 cells long and 2 thick cannot separate 0 from 15
+degrees at this resolution. Over its footprint the front end's response to the 0-degree bar is larger on the planes 15 degrees off than on
+its own plane, in the continuum sampled at the cell centres and on the lattice: summed over the footprint, 1.620 on plane 6 and 1.822
+on planes 5 and 7 (continuum), 1.436 and 1.560 (lattice); summed over the image, 1.735 and 1.960 (continuum), 1.576 and 1.684 (lattice, as
+before). The settled circuit follows: for the isolated element of the K = 12 setting at t = 400 (not converged) V2's footprint mean is 0.090 on plane 6 and 0.133 on plane 5, so V2's tuning peaks
+at plus and minus 15 degrees, while V1 still peaks on the aligned plane (0.246 against 0.195). This is the static pattern of eqs 8 to 12 on this bar,
+before any competition. K = 12 stimuli that need 15-degree resolution need longer elements; the length is not chosen here. c2b3's
+jitter of 0, 30 and 60 degrees is affected less: the response of the 0-degree bar at the plane 30 degrees off is 1.298 against 1.576 at its own plane (0.82), and
+for a 30- or 60-degree bar the own plane leads the nearer neighbour by 3% on the lattice (1.334 against 1.296 over the footprint) and
+10% in the continuum (2.265 against 2.060), so the three jitter angles are told apart by their own planes but by a thin margin at 30 and 60, and a 0-degree element answers on planes 5 and 7 as much as
+on plane 6, which is the spread the support diagnostic already measures.
 
 #### Step 5: Orientation competition in eq 20
 
@@ -944,23 +990,13 @@ equilibrium (E - psi I) / (1 + E + I), with I including m, to 1e-5. The fallback
 
 #### Step 7: Power iteration
 
-Tests on `Rdr098Stability.Linear` systems (2000 variables, seeded, FP64): leading real eigenvalue -0.01 recovered to 5%; a
-complex pair -0.005 plus or minus 0.05i recovered as Re mu to 5% and decided; an unstable +0.002 recovered to 5% with the right
-sign. The same three spectra on an FP32 linear stepper (float state offset to 0.4, Euler at dt 0.1, the kit's arithmetic):
-recovered to 10% with the adaptive round length, the pair decided too. Re mu and the verdict are checked against a fit
-recomputed in the test from each estimate's own rates and round lengths. Growth that does not settle stays undecided: a pair
-whose blocks all turn at one rate (the largest entry swings by up to sqrt 2) about an Euler rate of -2e-4, FP64 and FP32,
-has a standard error above 10% of its slope (about a quarter in FP64). The +0.002 case is the slow unstable mode: it runs at amplitude 1e-3 (at 1e-4 a float
-step of 0.1 x 0.002 x 1e-4 is below the rounding step of 0.4 and the estimate reads about 30% high) and must come out
-positive and decided to 10%. Stable-mode resolution, FP32: a leading eigenvalue of -0.2 (decay per 100 time units of e^-20, far below the
-rounding floor) is recovered to 10% with the pilot round and the adaptive round length, and with T fixed at 100 and no pilot
-the estimator reports undecided or a value above -0.1, which documents the floor the adaptive rule avoids. Guard: a system
-whose leading eigenvalue is -5 drives a T = 1 round below 1e-6; the test asserts the round is discarded and halved below
-T = 1 (to 5 steps) and the estimate is still decided, to 10% of the Euler rate ln|1 + dt lambda| / dt = -6.93 at dt 0.1, not
-of -5; an FP32 system at an exact fixed point with zero difference after one step (lambda = -8 at dt 0.125) asserts three
-discards in a row, at T = 1, 0.5 and 0.25, end the estimate undecided. Near the floor: spectra of +5e-6 and -5e-6 come out marginal (|mean| at or below 1e-5, and only that) and
-are compared as 0 by the target check, against a hand-set mu2. On the kit stepper: only m, z and s are perturbed and the
-equilibria are rebuilt after a set.
+Tests on synthetic rate fields (`Rdr101SpectrumTest`, 200 variables, seeded; the FP32 fields take the rate as one float Euler step of 1 over 1, as the kit does). FP64: a leading real eigenvalue -0.01 recovered to 0.5%; an unstable +0.002 to 0.5% with the right
+sign; a complex pair -0.005 plus or minus 0.05i recovered as the Euler rate of its slowest block to 5% and decided; a dense 30-variable system (A = Q diag(lambda) Q^T) to 1%. FP32: the slow modes -0.0029 (the K = 2 line state's) and -0.01 recovered to 1% at eps 1e-3 and at 1e-2
+and agreeing across them to 1%; the +0.002 mode positive, decided and within 1%; the pair to 5%. Growth that does not settle stays undecided: a pair whose blocks all turn at one rate (the largest entry swings by up to sqrt 2) about an Euler rate of -2e-4 has a standard error above 10% of its slope.
+The test that a trajectory cannot do this: a float state 2e-5 off its equilibrium under a -0.0029 mode does not move in 10,000 time units (an increment of 5.8e-9 is under half a rounding step at 0.4), and the linearized iteration reads the mode on the same system.
+A rate that does not respond (spectra of +5e-6 and -5e-6 at eps 1e-4, every difference rounded to 0) is undecided with the reason "did not respond", has no rounds, and is not 0. On the kit (`KitRateField`, a small circuit): the field holds V1's v+, v-, m, z, s and V2's m, z, s; the circuit it reads is never written;
+the rate at the base and at a perturbed state is the circuit's own Euler step from the state written, bit for bit; V2 alone has V1's variables out of the field and its rates at the base equal the whole field's V2 rates; eps 1e-2 and 2e-2 agree to 1% on the settled small circuit. Settle verdicts (`Rdr101CalibrationTest`):
+a stable equilibrium is STABLE with its eigenvalue to 10%; a saddle with a +0.002 mode, whose rate is exactly 0 at its equilibrium so that every stop rule would have stopped on it, is UNSTABLE and not settled; a state 1e-2 off its equilibrium is MOVING with no eigenvalue read; a rate that does not respond is UNRESOLVED.
 
 #### Step 8: Cost and heap
 
@@ -1053,10 +1089,10 @@ stimuli 0 to 7:
 All Phase 2 and Phase 3 runs use `lab-remote --host chas` or `--host qwent` with `lab-m` (Technical Environment).
 
 1. K = 2 `core5-cg4`: Re mu on the line scene (target reference) and the blank scene (sanity), and the V2-only diagnostic.
-   The line is taken at perturbation 1e-3 (the 1e-4 estimate is recorded beside it as marginal) and the 3e-3 value recorded as a nonlinearity reading, not gated. Then the start family (five starts, both
+   The line is taken at eps 2e-2 and the 1e-2 value recorded beside it as a check, not gated (Calibration). Then the start family (five starts, both
    scenes) at K = 2 (the reference mode runs seven starts); a start K = 2 misses on a scene is dropped from the K = 12 target on that scene, as declared in Calibration, and recorded.
 2. K = 12 at A_m = 2.5: five eigenvalues (the line; the blank sanity check, mu12 = mu2 to 10%; the 30-degree line diagnostic;
-   the line at 3e-3, the nonlinearity reading; the V2-only line diagnostic), the start family on both scenes, and the
+   the line at 1e-2, the check reading; the V2-only line diagnostic), the start family on both scenes, and the
    isolated-element diagnostic. If 2.5 meets the target, its verification.
 3. If the target or the verification is missed: the paths declared in Calibration (A_m = 10, then bisection, each pass
    verified).
@@ -1279,7 +1315,7 @@ None.
 - **Scenario**: Cross profiles — **Verify**: same-plane weights printed exactly; cross mass equals the print's (1e-6); peak at the perpendicular.
 - **Scenario**: H at the C2b geometry — **Verify**: the continuous weight function at the C2b centre displacements matches R11 (30-degree opposite-sign 0.1803 of collinear to 1e-3; 60-degree and same-sign below 1e-6); half-turn and mirror symmetry; plane masses reported; circuit H sum equals the hand sum; the support diagnostic reproduces R11's interior-pair values.
 - **Scenario**: Competition and fallback in eq 20 — **Verify**: scratch value, one-step dz and analytic equilibrium to 1e-6, 1e-6 and 1e-5.
-- **Scenario**: Power iteration — **Verify**: FP64 synthetic real, complex and unstable spectra to 5%; FP32 to 10% including the +0.002 slow unstable mode (amplitude 1e-3) and a -0.2 stable mode with the pilot round and adaptive round length; the zero-difference guard; marginal estimates compared as 0; the 3e-3 line value recorded and gating nothing; blank-scene sanity mu12 = mu2 to 10%.
+- **Scenario**: Power iteration — **Verify**: synthetic real, complex, unstable and dense spectra in FP64 and FP32 to 5% or better; an FP32 slow mode a float trajectory cannot see (-0.0029) read to 1% at eps 1e-3 and 1e-2, agreeing across them; a rate that does not respond undecided and never 0; the kit's rate field (sizes, the base never written, the circuit's own step bit for bit, eps 1e-2 against 2e-2 to 1%); the settle verdicts (stable, saddle unstable, moving, unresolved); the 1e-2 line value recorded and gating nothing; blank-scene sanity mu12 = mu2 to 10%.
 - **Scenario**: Sequential rule — **Verify**: curtailment against enumeration; z boundaries against the stored fixture to 1e-4 and t multipliers to 1e-3; simulated type I at most 0.0507 with the stored final multiplier 2.107; futility against hand values and applied to undecided contrasts only; the `c2b3` K = 2 record (n = 12) reproduced; per-look append and resume identical to an uninterrupted run.
 - **Scenario**: C2b look 1 and go/no-go — **Verify**: gain(0) judged first (g0 <= 0 reads "gain(0) not above zero at look 1 (n = 8)", a lower crossing is a reversal, and either stops before the 30 and 60 arms, which a settle counter shows; CP0 > 0.5 for every positive mean at n = 8); reversal recorded ahead of the go/no-go; contrasts whose arms never ran recorded "not run"; E0 against 0.005124 and MDE_1 = 0.488 s_hat against hand values to 1e-9; r from the argument; resume from every cut of a file that stops at look 1.
 - **Scenario**: Unsupported K or misplaced options — **Verify**: exceptions, not silent fallbacks.
@@ -1396,7 +1432,6 @@ edge of detectability, so the C2b result can be read either way.
 ## References
 
 - Raizada, R. D. S. and Grossberg, S. (2001), Visual Cognition 8: eqs 1-23, Figs 7-8 (TR-00-008 chunks b43b18e8, 0420d310).
-- 2026-12-12: Revision (Step 2, Step 4, lamina-82r.22): the front end's K = 12 lobes are the rectified kernel integrated against the lattice hat, with no per-plane rescale (own-plane drive per unit edge length 0.70, 0.62, 0.63, 0.81 on planes 0 to 3 before, 0.646, 0.646, 0.644, 0.738 now; tuning symmetric), S_12 is taken along the edge over planes 0 to 5 (3.766 to 3.4996), and each target's H total over the source planes is the printed mass (26 to 40 before, 7.689 in V1 and 7.097 in V2), with the collinear-line support kept equal on every plane. C0 > C30 > C60 holds in V2 with and without distractors, r in V2 with distractors is 0.1841, and the first Euler step from u0.9 moves s by 0.945 (V1) and 0.804 (V2).
 - Ross, W. D., Grossberg, S. and Mingolla, E. (2000), Neural Networks 13:571: eqs 19-26, Table 4 (ee7db3b4, 907636ed,
   f517d459, 382bfe05, 596fa6ff).
 - Mingolla, E., Ross, W. and Grossberg, S. (1999), A neural network for enhancing boundaries and surfaces in synthetic aperture
@@ -1442,3 +1477,6 @@ edge of detectability, so the C2b result can be read either way.
 - 2026-12-11: Decision (owner-approved after the K = 2 reference, lamina-82r.21): the line-scene eigenvalue is taken at amplitude 1e-3, and checked at 3e-3 to 10% (A4's amplitude check), in place of 1e-4 checked at 1e-3. Why: the reference (chas, lab-m, 325 s) read Re mu 0.0, marginal, at 1e-4 (flat 0 from round 13) and -0.0019135, decided, at 1e-3; a slow mode under the FP32 rounding step is read as marginal at 1e-4, as A4 said it could be. The 1e-4 estimate stays recorded. The blank sanity check and the 30-degree and V2-only diagnostics stay at 1e-4. No bar, target, seed, rule, kernel or other declared number changed.
 - 2026-12-11: Decision (owner-approved after the K = 2 long-run diagnostic and the 1e-3 / 3e-3 disagreement, lamina-82r.21): (1) the line scene is settled to the FP32 fixed point, no state value changing by more than 1e-7 over 100 consecutive steps, cap t = 5000, at K = 2 and K = 12 alike, and the start family's 1e-3 bar is compared at that point with the rest state settled the same way; a start that reaches the cap without the fixed point is not settled and is a miss; the blank scene, the 30-degree line and the isolated element keep the rate rule (Calibration Definitions, target part 2, harness readings, the step formula of Step 8: 50,035 steps at K = 12, Phase 2 budget about 1.7 times on the line scene). Why: the K = 2 diagnostic continued speckle starts s0 to s3 and the rest to t 5000; the line starts that missed at the rate stop (1.46e-3, 1.89e-3, 1.55e-3) were 5.5e-4 to 9.7e-4 from rest at t 5000 and 3.9e-4 or less from the rest also driven on, and the rest itself moves about 6e-4 after its rate stop. (2) The line eigenvalue of K = 12 is compared with K = 2's at 1e-3; 3e-3 is recorded for both as a nonlinearity reading, not gated (it replaces the 3e-3 check of the entry above); 1e-4 stays recorded as marginal. No bar, target value, seed, rule or kernel changed.
 - 2026-12-12: Revision (Step 4, lamina-82r.22): H is area-sampled, 8 x 8 points per lattice cell; the centre-sampled kernel's per-plane rescale of 1.4 to 2.3 was a sampling artifact and caused the C30 > C0 result of 2026-12-11. The rescale is now 1.08 to 1.23, and C0 > C30 > C60 holds in V2 with and without distractors and in V1 without them (Step 4). The K = 12 point run at A_m 2.5, stopped on 2026-12-12 after its eigenvalues and one isolated element, used the old kernel and is superseded.
+- 2026-12-12: Revision (Calibration, Step 7, A4, Euler schedule, lamina-82r.22): the eigenvalue harness and the settle rule are replaced, and the K = 2 reference is recomputed. What was wrong: the kit integrates in FP32, and the harness read a quantity below FP32 resolution by differencing two FP32 trajectories. A float state moves only when a step reaches half its rounding step, so a perturbation component below about ulp / (2 dt |mu|) did not move, and the eigenvalue depended on the amplitude: on the K = 2 line state +2.98e-6 at 1e-4, +9.93e-7 at 3e-4, -0.0019436 at 1e-3 (the recorded reference), -0.0024251 at 3e-3, -0.0027914 at 1e-2 and -0.0028703 at 3e-2. The choice of 1e-3 with a check at 3e-3 (2026-12-11) picked a point on that slope. The same resolution limit made 'settled' mean a stagnation point: the rate rule and the fixed-point rule stop on a saddle as readily as on a stable equilibrium. What replaced it: (1) the eigenvalue is the leading one of the circuit's linearization, by power iteration on a direction kept in double with J v a finite difference of the circuit's own FP32 rate (eps 2e-2, check 1e-2, h 0.1); there is no marginal verdict, and a perturbation the float state rounds away is a failure of the measurement; (2) a scene or start is settled only when its end state is a stable equilibrium (largest rate at most 1e-4, leading Re mu decided and negative); an unstable, unresolved or moving end state is reported as that; (3) RateCheck takes the Euler stability condition of each population (dt times its decay rate under 2, the full lambda including the self-inhibition and cross terms) in place of the premise that a step past 1.5 leaves [-1, 1], which holds for the shunting populations only (their increment bound is kept) and is false for the additive m and s. The target and its bar are unchanged: mu12 <= mu2 / 2 on the line scene; only its measurement changed. K = 2: the line Re mu is -0.0029118 (it was -0.0019436), so the bar is mu12 <= -0.0014559 (it was -0.0009718); the blank, -0.0125078, is unchanged; the V2-alone line is -0.0124647, near eq 20's z leak, where it was -0.0019522; the 14 start settles reach the same times and states as before (K = 2 is unchanged) and all 14 are stable equilibria. The Euler schedule's warm-up is kept (the corrected guard does not require it; Euler schedule row). The K = 12 point run's eigenvalues must be read against the new reference. The listparse layers do not call RateCheck and are not covered (lamina-dm9). The isolated-element diagnostic reads each plane as the unweighted mean of [z]+ over the element's pixels and their 8-neighbour ring: a 2-pixel-thick bar's aligned-plane response lies on the rows beside it (a continuum check of eqs 8 to 12 on a grid of 1/16 of a cell), and the front end of 7f8dc31 no longer puts it inside the bar, where the earlier readout looked.
+- 2026-12-12: Revision (Step 2, Step 4, lamina-82r.22): the front end's K = 12 lobes are the rectified kernel integrated against the lattice hat, with no per-plane rescale (own-plane drive per unit edge length 0.70, 0.62, 0.63, 0.81 on planes 0 to 3 before, 0.646, 0.646, 0.644, 0.738 now; tuning symmetric), S_12 is taken along the edge over planes 0 to 5 (3.766 to 3.4996), and each target's H total over the source planes is the printed mass (26 to 40 before, 7.689 in V1 and 7.097 in V2), with the collinear-line support kept equal on every plane. C0 > C30 > C60 holds in V2 with and without distractors, r in V2 with distractors is 0.1841, and the first Euler step from u0.9 moves s by 0.945 (V1) and 0.804 (V2).
+- 2026-12-12: Revision (Step 4, readouts, lamina-c24): the C2b redraw, minimal, isolated-element and support readouts are the mean of [z]+ over an element's pixels and their 8-neighbour ring (a 4 x 2 bar's boundary response lies on the rows beside it: 93% of plane 6's response in the footprint, 15% in the pixels, in the continuum), shared ring cells assigned to neither. The support diagnostic now orders C0 > C30 > C60 in all four rows (V2 with distractors C0 0.3537, C30 0.1100, C60 0.0571, r 0.1498; 0.1841 before), the H index scale of lattice cells is recorded as an engineered departure whose C2b ordering is no evidence about the printed circuit, and a 4 x 2 bar cannot separate 0 from 15 degrees on a unit lattice.

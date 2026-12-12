@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package com.hellblazer.lamina.cortical.laminart;
 
-import com.hellblazer.lamina.cortical.laminart.Rdr098Stability.Stepper;
 import com.hellblazer.lamina.cortical.laminart.Rdr101Spectrum.Config;
 import com.hellblazer.lamina.cortical.laminart.Rdr101Spectrum.Estimate;
 import org.junit.jupiter.api.Test;
@@ -16,19 +15,16 @@ import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * RDR-101 Step 7: the power iteration of {@link Rdr101Spectrum} on linear systems with known spectra (FP64 and the kit's
- * FP32 arithmetic), its discard guard, and {@link KitStepper} over the production {@link LaminartCircuit}.
+ * RDR-101 Step 7 (lamina-82r.22): the linearized power iteration of {@link Rdr101Spectrum} on linear systems with known spectra (FP64 and
+ * the kit's FP32 arithmetic), its failure verdicts, and {@link KitRateField} over the production {@link LaminartCircuit}.
  *
- * <p>The linear systems have 2000 variables and a sparse A (a diagonal, or 2 x 2 rotation blocks on the diagonal): the
- * dense {@link Rdr098Stability.Linear} costs 4 million multiplies a step and a 40-round estimate runs up to 80,000 steps,
- * so the 2000-variable cases use {@link Modes}; {@code Linear} itself is used at 30 variables in
- * {@link #denseLinearSystemIsRecovered}. Euler at dt 0.1 contracts a mode lambda by 1 + dt lambda a step, so the rate it
- * can measure is ln|1 + dt lambda| / dt, within 0.1% of lambda for the small modes and 1.4 times it for lambda = -5; the
- * tests compare with lambda where the two agree to the tolerance and with the Euler rate where they do not.
+ * <p>Euler at h 0.1 contracts a mode lambda by 1 + h lambda a step, so the rate the iteration reads is ln|1 + h lambda| / h, within 0.15% of
+ * lambda for the slow modes and 1.4 times it for lambda = -5; the tests compare with lambda where the two agree to the tolerance and with
+ * the Euler rate where they do not.
  */
 class Rdr101SpectrumTest {
 
-    static final int N = 2000;
+    static final int N = 200;
     static final long SEED = 101001;
     static final double DT = Rdr098Stability.RUN_DT;
     /** The settled level the FP32 systems sit at: the kit's m, z and s are near it, where a float step is about 3e-8. */
@@ -37,36 +33,26 @@ class Rdr101SpectrumTest {
     // ---------------------------------------------------------------- the linear systems
 
     /**
-     * x' = A (x - x*) with x* = 0.4 everywhere and A sparse: {@code pairs} 2 x 2 blocks [[re, -im], [im, re]] on the first
-     * 2 pairs variables, then a diagonal. The perturbable variables are all of them, with no bounds. In FP32 the state is a
-     * float array and the step is the kit's: the rate in float, x += dt f in float. It starts at the fixed point.
+     * x' = A (x - x*) with x* = 0.4 everywhere and A sparse: {@code pairs} 2 x 2 blocks [[re, -im], [im, re]] on the first 2 pairs variables,
+     * then a diagonal. In FP32 the state is a float array and a rate is what the kit's is: one float Euler step of {@code PROBE} from the
+     * state, {@code (after - before) / PROBE}, so it carries the float state's rounding as the kit's does.
      */
-    static final class Modes implements Stepper {
+    static final class Modes implements RateField {
+        static final float PROBE = 1f;
         private final boolean fp32;
         private final int pairs;
         private final double re;
-        private final double[] im; // one rotation rate per block
-        private final double[] diag; // variables 2 pairs ..
-        private final double[] x64;
-        private final float[] x32;
+        private final double[] im, diag;
+        private final int n;
+        private double[] applied;
 
-        private Modes(boolean fp32, int pairs, double re, double[] im, double[] diag, double[] x64, float[] x32) {
+        private Modes(boolean fp32, int pairs, double re, double[] im, double[] diag) {
             this.fp32 = fp32;
             this.pairs = pairs;
             this.re = re;
             this.im = im;
             this.diag = diag;
-            this.x64 = x64;
-            this.x32 = x32;
-        }
-
-        private static Modes at(boolean fp32, int pairs, double re, double[] im, double[] diag) {
-            int n = 2 * pairs + diag.length;
-            double[] x64 = new double[n];
-            float[] x32 = new float[n];
-            Arrays.fill(x64, LEVEL);
-            Arrays.fill(x32, (float) LEVEL);
-            return new Modes(fp32, pairs, re, im, diag, fp32 ? null : x64, fp32 ? x32 : null);
+            this.n = 2 * pairs + diag.length;
         }
 
         /** The slowest mode lambda at variable 0 and the rest drawn (seeded) from [lo, hi], every one below lambda. */
@@ -75,118 +61,126 @@ class Rdr101SpectrumTest {
             double[] d = new double[N];
             d[0] = lambda;
             for (int i = 1; i < N; i++) d[i] = lo + (hi - lo) * rng.nextDouble();
-            return at(fp32, 0, 0, new double[0], d);
+            return new Modes(fp32, 0, 0, new double[0], d);
         }
 
         /**
-         * 700 blocks with the eigenvalues re plus or minus i w, w drawn (seeded) from [0.8 im, 1.2 im], and 600 real modes
-         * drawn from [-3, -0.5]. One rotation rate for every block would turn the whole start the same way, and the largest
-         * entry of a box-shaped start swings by up to sqrt 2 with the angle (the support function of a square); the spread
-         * of rates scrambles the angles, so the largest entry follows e^(re t) as it does in a system where many
-         * variables carry the pair.
+         * 70 blocks with the eigenvalues re plus or minus i w, w drawn (seeded) from [0.8 im, 1.2 im], and 60 real modes drawn from [-3, -0.5].
+         * One rotation rate for every block would turn the whole start the same way, and the largest entry of a box-shaped start swings by up
+         * to sqrt 2 with the angle; the spread of rates scrambles the angles, so the largest entry follows e^(re t) as it does in a system
+         * where many variables carry the pair.
          */
         static Modes pair(double re, double im, boolean fp32) {
             var rng = new Random(SEED + 11);
-            double[] w = new double[700];
+            double[] w = new double[70];
             for (int i = 0; i < w.length; i++) w[i] = im * (0.8 + 0.4 * rng.nextDouble());
-            double[] d = new double[N - 1400];
+            double[] d = new double[N - 140];
             for (int i = 0; i < d.length; i++) d[i] = -3 + 2.5 * rng.nextDouble();
-            return at(fp32, 700, re, w, d);
+            return new Modes(fp32, 70, re, w, d);
         }
 
-        /**
-         * 700 blocks with the eigenvalues re plus or minus i w, one w for all of them, and 600 real modes as in {@link #pair}. The whole
-         * start turns together, so the largest entry swings by up to sqrt 2 (ln 0.35) about e^(re t) with the phase of the rotation.
-         */
+        /** 70 blocks with the eigenvalues re plus or minus i w, one w for all of them, and 60 real modes as in {@link #pair}. */
         static Modes uniformPair(double re, double w, boolean fp32) {
             var rng = new Random(SEED + 11);
-            double[] ws = new double[700];
+            double[] ws = new double[70];
             Arrays.fill(ws, w);
-            double[] d = new double[N - 1400];
+            double[] d = new double[N - 140];
             for (int i = 0; i < d.length; i++) d[i] = -3 + 2.5 * rng.nextDouble();
-            return at(fp32, 700, re, ws, d);
+            return new Modes(fp32, 70, re, ws, d);
         }
 
         /** Every mode lambda. */
         static Modes all(double lambda, boolean fp32) {
             double[] d = new double[N];
             Arrays.fill(d, lambda);
-            return at(fp32, 0, 0, new double[0], d);
+            return new Modes(fp32, 0, 0, new double[0], d);
         }
 
-        @Override public int size() { return fp32 ? x32.length : x64.length; }
+        @Override public int size() { return n; }
 
-        @Override public double[] get() {
-            if (!fp32) return x64.clone();
-            double[] out = new double[x32.length];
-            for (int i = 0; i < out.length; i++) out[i] = x32[i];
-            return out;
+        @Override public double[] base() {
+            double[] x = new double[n];
+            Arrays.fill(x, fp32 ? (double) (float) LEVEL : LEVEL);
+            return x;
         }
 
-        @Override public void set(double[] v) {
-            for (int i = 0; i < v.length; i++) {
-                if (fp32) x32[i] = (float) v[i]; else x64[i] = v[i];
+        @Override public double[] applied() { return applied.clone(); }
+
+        private double[] f(double[] x) {
+            double[] f = new double[n];
+            double star = fp32 ? (float) LEVEL : LEVEL;
+            for (int p = 0; p < pairs; p++) {
+                double u = x[2 * p] - star, v = x[2 * p + 1] - star;
+                f[2 * p] = re * u - im[p] * v;
+                f[2 * p + 1] = im[p] * u + re * v;
             }
+            for (int i = 2 * pairs; i < n; i++) f[i] = diag[i - 2 * pairs] * (x[i] - star);
+            return f;
         }
 
-        @Override public double lower(int i) { return Double.NEGATIVE_INFINITY; }
-
-        @Override public double upper(int i) { return Double.POSITIVE_INFINITY; }
-
-        @Override public boolean mirrored() { return false; }
-
-        @Override public int mirror(int i) { throw new UnsupportedOperationException(); }
-
-        @Override public double step(double dt) {
-            int n = size();
-            double rate = 0;
-            if (fp32) {
-                float d = (float) dt, star = (float) LEVEL, a = (float) re;
-                float[] f = new float[n];
-                for (int p = 0; p < pairs; p++) {
-                    float b = (float) im[p], u = x32[2 * p] - star, v = x32[2 * p + 1] - star;
-                    f[2 * p] = a * u - b * v;
-                    f[2 * p + 1] = b * u + a * v;
-                }
-                for (int i = 2 * pairs; i < n; i++) f[i] = (float) diag[i - 2 * pairs] * (x32[i] - star);
-                for (int i = 0; i < n; i++) {
-                    rate = Math.max(rate, Math.abs(f[i]));
-                    x32[i] += d * f[i];
-                }
-            } else {
-                double[] f = new double[n];
-                for (int p = 0; p < pairs; p++) {
-                    double u = x64[2 * p] - LEVEL, v = x64[2 * p + 1] - LEVEL;
-                    f[2 * p] = re * u - im[p] * v;
-                    f[2 * p + 1] = im[p] * u + re * v;
-                }
-                for (int i = 2 * pairs; i < n; i++) f[i] = diag[i - 2 * pairs] * (x64[i] - LEVEL);
-                for (int i = 0; i < n; i++) {
-                    rate = Math.max(rate, Math.abs(f[i]));
-                    x64[i] += dt * f[i];
-                }
+        @Override public double[] rate(double[] x) {
+            double[] r = new double[n];
+            if (!fp32) {
+                applied = x.clone();
+                return f(x);
             }
-            return rate;
+            float[] before = new float[n];
+            applied = new double[n];
+            double[] xs = new double[n];
+            for (int i = 0; i < n; i++) {
+                before[i] = (float) x[i];
+                xs[i] = before[i];
+                applied[i] = before[i];
+            }
+            double[] f = f(xs);
+            for (int i = 0; i < n; i++) {
+                float after = before[i] + PROBE * (float) f[i]; // the kit's step: x + dt rate in float
+                r[i] = (after - before[i]) / PROBE;
+            }
+            return r;
+        }
+    }
+
+    /** A dense A (x - xStar), FP64, for a system with a known spectrum. */
+    static final class Dense implements RateField {
+        private final double[][] a;
+        private final double[] star;
+        private double[] applied;
+
+        Dense(double[][] a, double[] star) {
+            this.a = a;
+            this.star = star;
         }
 
-        @Override public Stepper copy() {
-            return new Modes(fp32, pairs, re, im, diag, fp32 ? null : x64.clone(), fp32 ? x32.clone() : null);
+        @Override public int size() { return star.length; }
+
+        @Override public double[] base() { return star.clone(); }
+
+        @Override public double[] applied() { return applied.clone(); }
+
+        @Override public double[] rate(double[] x) {
+            applied = x.clone();
+            double[] r = new double[x.length];
+            for (int i = 0; i < r.length; i++) {
+                for (int j = 0; j < r.length; j++) r[i] += a[i][j] * (x[j] - star[j]);
+            }
+            return r;
         }
     }
 
     static double euler(double lambda) { return Math.log(Math.abs(1 + DT * lambda)) / DT; }
 
     /**
-     * The estimate's rule recomputed from its own record: the log of the largest entry is the running sum of rate x length, the line
-     * is fitted by least squares over the window's start and the end of each of the last 10 rounds, and the verdict is the standard
-     * error against 10% of |slope| (or the marginal floor). Returns {slope, standard error}.
+     * The estimate's rule recomputed from its own record: the log of the largest entry is the running sum of rate x length, the line is fitted
+     * by least squares over the window's start and the end of each of the last 10 rounds, and the verdict is the standard error against 10% of
+     * |slope| (or the floor). Returns {slope, standard error}.
      */
     static double[] refit(Estimate e) {
         double[] rate = e.history(), len = e.roundT();
         int rounds = Math.min(10, rate.length), first = rate.length - rounds;
         double[] x = new double[rounds + 1], y = new double[rounds + 1];
         double t = 0, log = 0;
-        for (int i = 0; i < first; i++) { // the window starts where the earlier rounds end
+        for (int i = 0; i < first; i++) {
             t += len[i];
             log += rate[i] * len[i];
         }
@@ -209,18 +203,18 @@ class Rdr101SpectrumTest {
         return new double[] {slope, Math.sqrt(ssr / (n - 2) / sxx)};
     }
 
-    /** Re mu is the fitted slope and the verdict is the rule on its standard error, for every estimate with two or more counted rounds. */
+    /** Re mu is the fitted slope and the verdict is the rule on its standard error. */
     static void assertIsTheFit(Estimate e) {
         double[] f = refit(e);
         assertEquals(f[0], e.reMu(), 1e-9 * Math.max(1e-3, Math.abs(f[0])), "Re mu is the fitted slope");
         if (e.reason().isEmpty() || e.reason().contains("standard error")) {
-            assertEquals(f[1] < 0.1 * Math.abs(f[0]) || f[1] < Rdr101Spectrum.MARGINAL, e.decided(), "the verdict: slope " + f[0] + " se " + f[1]);
+            assertEquals(f[1] < 0.1 * Math.abs(f[0]) || f[1] < Rdr101Spectrum.SE_FLOOR, e.decided(), "the verdict: slope " + f[0] + " se " + f[1]);
         }
     }
 
     static void assertWithin(double expected, Estimate e, double relative, String what) {
         assertIsTheFit(e);
-        assertTrue(e.decided(), what + " is decided: " + e.reason() + " " + Arrays.toString(e.history()) + " T " + Arrays.toString(e.roundT()));
+        assertTrue(e.decided(), what + " is decided: " + e.reason() + " " + Arrays.toString(e.history()));
         assertEquals(expected, e.reMu(), relative * Math.abs(expected), what + ": " + e.reMu());
     }
 
@@ -229,72 +223,44 @@ class Rdr101SpectrumTest {
     @Test
     void fp64SlowStableMode() {
         var e = Rdr101Spectrum.leading(Modes.real(-0.01, -3, -0.5, false), 100, 40, SEED);
-        assertWithin(-0.01, e, 0.05, "-0.01");
-        assertEquals(40, e.history().length, "the pilot round is not counted");
+        assertWithin(euler(-0.01), e, 0.005, "-0.01");
+        assertEquals(40, e.history().length);
         assertEquals(40, e.roundT().length);
-    }
-
-    @Test
-    void fp64ComplexPairIsRecoveredAsItsRealPart() {
-        var e = Rdr101Spectrum.leading(Modes.pair(-0.005, 0.05, false), 100, 40, SEED);
-        assertPairRecovered(e, 0.05);
-    }
-
-    /**
-     * The pair's Re mu is the slope fitted to the log of the largest entry over the last 10 rounds, and it is decided, within the
-     * tolerance. The largest entry of a rotating difference is not a smooth function of the phase, so single rounds scatter by
-     * about 10% (ln g by 0.05 over T = 100) and the spread of the last 10 rates was too wide for a decided verdict; the scatter
-     * about the line is bounded and does not grow with the window, so the fit's standard error is a small share of the slope. The
-     * growth over all 40 rounds (the rates weighted by their lengths) still follows e^(Re mu t).
-     */
-    static void assertPairRecovered(Estimate e, double relative) {
-        double[] h = e.history();
-        double lo = Double.POSITIVE_INFINITY, hi = Double.NEGATIVE_INFINITY, mean = 0;
-        for (int i = h.length - 10; i < h.length; i++) {
-            lo = Math.min(lo, h[i]);
-            hi = Math.max(hi, h[i]);
-            mean += h[i] / 10;
-        }
-        System.out.printf(java.util.Locale.ROOT, "pair: fitted rate %.6f decided %b; the last 10 rates' mean %.6f, spread %.6f (%.0f%% of |mean|; the old rule needed under 10%%)%n",
-                          e.reMu(), e.decided(), mean, hi - lo, 100 * (hi - lo) / Math.abs(mean));
-        assertIsTheFit(e);
-        assertTrue(e.decided(), "the pair is decided: " + e.reason());
-        assertEquals(-0.005, e.reMu(), relative * 0.005, "fitted rate over the last 10 rounds " + Arrays.toString(e.history()));
-        double growth = 0, time = 0;
-        for (int i = 0; i < e.history().length; i++) {
-            growth += e.history()[i] * e.roundT()[i];
-            time += e.roundT()[i];
-        }
-        // Euler at dt 0.1 decays the slowest block (w = 1.2 x 0.05) at ln|1 + dt (-0.005 + 0.06i)| / dt = -0.00482
-        assertEquals(-0.00482, growth / time, 0.02 * 0.00482, "growth over all 40 rounds");
-    }
-
-    /**
-     * Growth that does not settle stays undecided: one rotation rate for every block (the whole start turns together), so the largest
-     * entry swings by ln sqrt 2 about a decay of 2e-4 a time unit (the integrator's rate), and the standard error of the fitted slope (about 1e-4 over a
-     * window of about 1000 time units) is as large as the slope. The fit is not wrong by much, it is not resolved.
-     */
-    @Test
-    void growthThatDoesNotSettleStaysUndecided() {
-        for (boolean fp32 : new boolean[] {false, true}) {
-            // Euler at dt 0.1 grows a pure rotation (|1 + i dt w| > 1), so re is set to leave the integrator's own rate at -2e-4
-            double w = 0.3, re = (Math.sqrt(Math.exp(2 * DT * -2e-4) - DT * DT * w * w) - 1) / DT;
-            var e = Rdr101Spectrum.leading(Modes.uniformPair(re, w, fp32), 100, 40, SEED);
-            assertIsTheFit(e);
-            assertFalse(e.decided(), (fp32 ? "FP32 " : "FP64 ") + "is undecided: " + e);
-            assertTrue(e.reason().contains("standard error"), e.reason());
-            assertEquals(40, e.history().length);
-        }
     }
 
     @Test
     void fp64UnstableModeKeepsItsSign() {
         var e = Rdr101Spectrum.leading(Modes.real(0.002, -3, -0.5, false), 100, 40, SEED);
-        assertWithin(0.002, e, 0.05, "+0.002");
+        assertWithin(euler(0.002), e, 0.005, "+0.002");
         assertTrue(e.reMu() > 0);
     }
 
-    /** The dense {@link Rdr098Stability.Linear} the RDR names, at 30 variables: A = Q diag(lambda) Q^T, Q orthogonal and seeded. */
+    /** A complex pair's Re mu is the Euler rate of the slowest block, read as the slope over the last 10 rounds. */
+    @Test
+    void fp64ComplexPairIsRecoveredAsItsEulerRate() {
+        var e = Rdr101Spectrum.leading(Modes.pair(-0.005, 0.05, false), 100, 40, SEED);
+        assertIsTheFit(e);
+        assertTrue(e.decided(), e.reason());
+        // Euler at dt 0.1 decays the slowest block (w = 1.2 x 0.05) at ln|1 + dt (-0.005 + 0.06i)| / dt = -0.00482
+        assertEquals(-0.00482, e.reMu(), 0.05 * 0.00482, "fitted rate " + Arrays.toString(e.history()));
+    }
+
+    /**
+     * Growth that does not settle stays undecided: one rotation rate for every block (the whole start turns together), so the largest entry
+     * swings by ln sqrt 2 about a decay of 2e-4 a time unit, and the standard error of the fitted slope is as large as the slope.
+     */
+    @Test
+    void growthThatDoesNotSettleStaysUndecided() {
+        // Euler at dt 0.1 grows a pure rotation (|1 + i dt w| > 1), so re is set to leave the integrator's own rate at -2e-4
+        double w = 0.3, re = (Math.sqrt(Math.exp(2 * DT * -2e-4) - DT * DT * w * w) - 1) / DT;
+        var e = Rdr101Spectrum.leading(Modes.uniformPair(re, w, false), 100, 40, SEED);
+        assertIsTheFit(e);
+        assertFalse(e.decided(), "undecided: " + e);
+        assertTrue(e.reason().contains("standard error"), e.reason());
+        assertEquals(40, e.history().length);
+    }
+
+    /** The dense system at 30 variables: A = Q diag(lambda) Q^T, Q orthogonal and seeded; the slowest mode -0.05. */
     @Test
     void denseLinearSystemIsRecovered() {
         int n = 30;
@@ -325,115 +291,96 @@ class Rdr101SpectrumTest {
         }
         double[] star = new double[n];
         Arrays.fill(star, LEVEL);
-        var e = Rdr101Spectrum.leading(Rdr098Stability.Linear.of(a, star, star), 100, 40, SEED);
-        assertWithin(euler(-0.05), e, 0.05, "-0.05 on the dense Linear");
+        var e = Rdr101Spectrum.leading(new Dense(a, star), 100, 40, SEED);
+        assertWithin(euler(-0.05), e, 0.01, "-0.05 on the dense system");
     }
 
     // ---------------------------------------------------------------- FP32
 
+    /** The slow modes the K = 2 line state has (-0.0029) and the K = 12's (about -0.002): read to 1% from FP32 rates, at either eps. */
     @Test
-    void fp32SlowStableMode() {
-        assertWithin(-0.01, Rdr101Spectrum.leading(Modes.real(-0.01, -3, -0.5, true), 100, 40, SEED), 0.10, "-0.01");
+    void fp32SlowStableModeIsReadWhateverTheEps() {
+        for (double lambda : new double[] {-0.0029, -0.01}) {
+            var a = Rdr101Spectrum.leading(Modes.real(lambda, -3, -0.5, true), 100, 40, SEED, Config.DEFAULT.withEps(1e-3));
+            var b = Rdr101Spectrum.leading(Modes.real(lambda, -3, -0.5, true), 100, 40, SEED, Config.DEFAULT.withEps(1e-2));
+            assertWithin(euler(lambda), a, 0.01, lambda + " at eps 1e-3");
+            assertWithin(euler(lambda), b, 0.01, lambda + " at eps 1e-2");
+            assertEquals(a.reMu(), b.reMu(), 0.01 * Math.abs(b.reMu()), "agree across eps to 1%");
+        }
     }
 
-    @Test
-    void fp32ComplexPairIsRecoveredAsItsRealPart() {
-        assertPairRecovered(Rdr101Spectrum.leading(Modes.pair(-0.005, 0.05, true), 100, 40, SEED), 0.10);
-    }
-
-    /** The slow unstable mode: amplitude 1e-3 (at 1e-4 one float step of 0.002 x 1e-4 x 0.1 is below half a rounding step, and it reads about 30% high). */
     @Test
     void fp32SlowUnstableModeIsPositiveAndDecided() {
-        var e = Rdr101Spectrum.leading(Modes.real(0.002, -3, -0.5, true), 100, 40, SEED,
-                                       Config.DEFAULT.withAmplitude(1e-3));
-        assertWithin(0.002, e, 0.10, "+0.002");
+        var e = Rdr101Spectrum.leading(Modes.real(0.002, -3, -0.5, true), 100, 40, SEED);
+        assertWithin(euler(0.002), e, 0.01, "+0.002");
         assertTrue(e.reMu() > 0);
     }
 
-    /** -0.2 decays e^-20 in 100 time units, far below the rounding floor: the pilot and the adaptive length are what resolve it. */
     @Test
-    void fp32FastStableModeNeedsThePilotAndTheAdaptiveLength() {
-        var e = Rdr101Spectrum.leading(Modes.real(-0.2, -3, -0.5, true), 100, 40, SEED);
-        assertWithin(-0.2, e, 0.10, "-0.2");
-        assertEquals(40, e.history().length);
-        // the pilot reads the start's mixture of modes (the faster ones lead the largest entry), so the first counted round is
-        // short; once the slowest mode leads, the rounds settle at 2.3 / 0.2 = 11.5 time units
-        assertTrue(e.roundT()[0] < 11, "first counted round " + e.roundT()[0]);
-        assertEquals(11.4, e.roundT()[39], 1.0, "last counted round");
-        assertEquals(0, e.discardedT().length, "nothing fell below the floor");
-
-        var fixed = Rdr101Spectrum.leading(Modes.real(-0.2, -3, -0.5, true), 100, 40, SEED,
-                                           Config.DEFAULT.withPilot(false).withAdaptive(false));
-        assertTrue(!fixed.decided() || fixed.reMu() > -0.1,
-                   "T fixed at 100 with no pilot reads undecided or above -0.1, not -0.2: " + fixed);
-        assertTrue(fixed.discardedT().length > 0, "the 100-unit round ended below the rounding floor");
+    void fp32ComplexPairIsRecoveredAsItsEulerRate() {
+        var e = Rdr101Spectrum.leading(Modes.pair(-0.005, 0.05, true), 100, 40, SEED);
+        assertIsTheFit(e);
+        assertTrue(e.decided(), e.reason());
+        assertEquals(-0.00482, e.reMu(), 0.05 * 0.00482, "fitted rate " + Arrays.toString(e.history()));
     }
 
-    /** Euler at dt 0.1 on lambda = -5 contracts 0.5 a step: 10 steps leave 1e-4 x 2^-10 = 1e-7, below the guard's 1e-6. */
+    /**
+     * A trajectory of float Euler steps cannot see this mode: at lambda -0.0029 and dt 0.1 a state 2e-5 off its equilibrium moves by 5.8e-9 a
+     * step, under half a rounding step at 0.4 (1.5e-8), so it never moves and a power iteration over such trajectories reads 0 (and a
+     * larger offset reads a lower magnitude than the mode has). The linearized iteration reads the mode.
+     */
     @Test
-    void fp32GuardDiscardsAndHalvesBelowTheFloor() {
-        var e = Rdr101Spectrum.leading(Modes.real(-5, -9, -6, true), 100, 40, SEED);
-        assertWithin(euler(-5), e, 0.10, "-5 as the Euler rate");
-        assertEquals(-6.93, e.reMu(), 0.1);
-        assertTrue(e.discardedT().length > 0, "a T = 1 round was discarded");
-        assertEquals(1.0, e.discardedT()[0], 1e-6, "the pilot at T = 1 is the first discard");
-        double min = Arrays.stream(e.roundT()).min().getAsDouble();
-        assertTrue(min < 1, "the accepted rounds are shorter than the floor of 1: " + min);
-        assertEquals(0.5, min, 1e-6, "one halving: 5 steps");
+    void aPerturbationAFloatTrajectoryFreezesIsStillReadAtItsEigenvalue() {
+        double lambda = -0.0029;
+        float star = (float) LEVEL, x = star + 2e-5f;
+        float start = x;
+        for (int s = 0; s < 100_000; s++) x += (float) DT * (float) (lambda * (x - star)); // the kit's step: x + dt rate, in float
+        assertEquals(start, x, 0f, "the float trajectory did not move in 10,000 time units");
+        var e = Rdr101Spectrum.leading(Modes.real(lambda, -3, -0.5, true), 100, 40, SEED);
+        assertWithin(euler(lambda), e, 0.01, "the same mode through the linearized iteration");
     }
 
-    /** dt 0.125 and lambda = -8: 1 + dt lambda = 0, so the difference is exactly zero after one float step. */
+    /**
+     * A field that does not respond is a failure of the measurement, not a marginal eigenvalue: a rate of 5e-6 x (1e-4 perturbation) is
+     * 5e-10, far below half a float rounding step over a probe step of 1, so every difference rounds to 0.
+     */
     @Test
-    void fp32ExactFixedPointEndsUndecidedAfterThreeDiscards() {
-        var e = Rdr101Spectrum.leading(Modes.all(-8, true), 100, 40, SEED, Config.DEFAULT.withDt(0.125));
-        assertFalse(e.decided());
-        assertEquals(3, e.discardedT().length, "three discards in a row, at any T");
-        assertEquals(0, e.history().length);
-        assertTrue(Double.isNaN(e.reMu()));
-        assertArrayEquals(new double[] {1.0, 0.5, 0.25}, e.discardedT(), 1e-9, "T = 1, then halved twice (8, 4, 2 steps of 0.125)");
-    }
-
-    @Test
-    void fp32SpectraNearZeroAreMarginalAndCompareAsZero() {
-        // a float step of 5e-6 x 1e-4 x 0.1 is 5e-11, far below 0.4's rounding step 3e-8: the state does not move
-        var plus = Rdr101Spectrum.leading(Modes.all(5e-6, true), 100, 40, SEED);
-        var minus = Rdr101Spectrum.leading(Modes.all(-5e-6, true), 100, 40, SEED);
-        assertTrue(plus.decided() && plus.marginal(), "+5e-6: " + plus);
-        assertTrue(minus.decided() && minus.marginal(), "-5e-6: " + minus);
-        assertEquals(0, plus.comparable());
-        assertEquals(0, minus.comparable());
-        // against a hand-set mu2
-        var mu2Marginal = new Estimate(-5e-6, true, new double[0], new double[0], new double[0], "");
-        var mu2Positive = new Estimate(0.002, true, new double[0], new double[0], new double[0], "");
-        var mu2Negative = new Estimate(-0.01, true, new double[0], new double[0], new double[0], "");
-        for (var mu12 : new Estimate[] {plus, minus}) {
-            assertTrue(Rdr101Spectrum.meetsPart1(mu12, mu2Marginal), "0 <= 0: marginal against marginal meets");
-            assertTrue(Rdr101Spectrum.meetsPart1(mu12, mu2Positive), "0 <= mu2 meets when mu2 >= 0");
-            assertFalse(Rdr101Spectrum.meetsPart1(mu12, mu2Negative), "0 > mu2 / 2 misses when mu2 < 0 is decided");
+    void aFrozenPerturbationIsAMeasurementFailureNotAnEigenvalue() {
+        for (double lambda : new double[] {5e-6, -5e-6}) {
+            var e = Rdr101Spectrum.leading(Modes.all(lambda, true), 100, 40, SEED, Config.DEFAULT.withEps(1e-4));
+            assertFalse(e.decided(), "lambda " + lambda + ": " + e);
+            assertTrue(e.reason().contains("did not respond"), e.reason());
+            assertEquals(0, e.history().length, "no round was counted");
         }
-        var undecided = new Estimate(Double.NaN, false, new double[0], new double[0], new double[0], "x");
-        assertFalse(Rdr101Spectrum.meetsPart1(undecided, mu2Positive), "undecided counts as a miss");
-        assertFalse(Rdr101Spectrum.meetsPart1(plus, undecided));
-        // outside the marginal band the value is compared as it is
-        var decidedNeg = new Estimate(-0.02, true, new double[0], new double[0], new double[0], "");
-        assertTrue(Rdr101Spectrum.meetsPart1(decidedNeg, mu2Negative), "-0.02 <= -0.01 / 2");
-        assertFalse(Rdr101Spectrum.meetsPart1(new Estimate(-0.004, true, new double[0], new double[0], new double[0], ""), mu2Negative));
     }
 
     @Test
-    void theStartIsSeededAndTheSettledStepperIsNeverStepped() {
-        var settled = Modes.real(-0.01, -3, -0.5, false);
-        double[] before = settled.get();
-        var a = Rdr101Spectrum.leading(settled, 100, 12, SEED);
-        var b = Rdr101Spectrum.leading(settled, 100, 12, SEED);
-        assertArrayEquals(before, settled.get(), 0, "the settled state is only copied");
+    void anUndecidedEstimateOnEitherSideOfTheTargetIsAMiss() {
+        var neg = new Estimate(-0.01, true, new double[0], new double[0], "");
+        var undecided = new Estimate(Double.NaN, false, new double[0], new double[0], "x");
+        var fast = new Estimate(-0.02, true, new double[0], new double[0], "");
+        assertTrue(Rdr101Spectrum.meetsPart1(fast, neg), "-0.02 <= -0.01 / 2");
+        assertFalse(Rdr101Spectrum.meetsPart1(new Estimate(-0.004, true, new double[0], new double[0], ""), neg));
+        assertFalse(Rdr101Spectrum.meetsPart1(undecided, neg));
+        assertFalse(Rdr101Spectrum.meetsPart1(fast, undecided));
+        var pos = new Estimate(0.002, true, new double[0], new double[0], "");
+        assertTrue(Rdr101Spectrum.meetsPart1(new Estimate(0.002, true, new double[0], new double[0], ""), pos), "mu2 >= 0: mu12 <= mu2");
+        assertFalse(Rdr101Spectrum.meetsPart1(new Estimate(0.0021, true, new double[0], new double[0], ""), pos));
+    }
+
+    @Test
+    void theStartIsSeededAndTheBaseIsNeverWritten() {
+        var field = Modes.real(-0.01, -3, -0.5, false);
+        double[] before = field.base();
+        var a = Rdr101Spectrum.leading(field, 100, 12, SEED);
+        var b = Rdr101Spectrum.leading(field, 100, 12, SEED);
+        assertArrayEquals(before, field.base(), 0, "the base is only read");
         assertArrayEquals(a.history(), b.history(), 0, "same seed, same rates");
         var pair = Modes.pair(-0.005, 0.05, false);
-        assertFalse(Arrays.equals(Rdr101Spectrum.leading(pair, 100, 12, SEED).history(),
-                                  Rdr101Spectrum.leading(pair, 100, 12, SEED + 1).history()), "another seed draws another start");
+        assertFalse(Arrays.equals(Rdr101Spectrum.leading(pair, 100, 12, SEED).history(), Rdr101Spectrum.leading(pair, 100, 12, SEED + 1).history()), "another seed draws another start");
     }
 
-    // ---------------------------------------------------------------- KitStepper over the production circuit
+    // ---------------------------------------------------------------- KitRateField over the production circuit
 
     static final int ROWS = 6, COLS = 10, BATCH = 2, MEMBER = 1;
 
@@ -451,10 +398,10 @@ class Rdr101SpectrumTest {
         return c;
     }
 
-    static KitStepper kitStepper(int steps) {
+    static LaminartCircuit stepped(int steps) {
         var c = kitCircuit();
         for (int s = 0; s < steps; s++) c.step(.1f);
-        return new KitStepper(c, Rdr101SpectrumTest::kitCircuit, MEMBER);
+        return c;
     }
 
     static float[] member(LaminartCircuit c, boolean v2) {
@@ -471,118 +418,134 @@ class Rdr101SpectrumTest {
         return out;
     }
 
-    @Test
-    void kitStepperPerturbsOnlyMZAndSOfBothAreas() {
-        var st = kitStepper(300);
-        var c = st.circuit();
-        int nk = c.stateOffsets()[3] - c.stateOffsets()[2];
-        assertEquals(6 * nk, st.size(), "m, z, s of V1 and V2");
-        int[] o1 = c.stateOffsets(), o2 = c.v2StateOffsets();
-        float[] v1Before = member(c, false), v2Before = member(c, true), otherBefore = otherMember(c);
-
-        double[] v = st.get();
-        for (int i = 0; i < v.length; i++) v[i] += 1e-3 * (1 + i % 5); // positive pushes: m and s stay at or above 0
-        st.set(v);
-
-        float[] v1 = member(c, false), v2 = member(c, true);
-        // V1's v+ and v- (the LGN) are untouched, bit for bit
-        for (int i = o1[0]; i < o1[2]; i++) assertEquals(Float.floatToIntBits(v1Before[i]), Float.floatToIntBits(v1[i]), "LGN " + i);
-        // m, z, s are what was written, as floats
-        for (int j = 0; j < 3; j++) {
-            for (int i = 0; i < nk; i++) {
-                assertEquals((float) v[j * nk + i], v1[o1[2 + j] + i], 0, "V1 var " + j + " cell " + i);
-                assertEquals((float) v[(3 + j) * nk + i], v2[o2[j] + i], 0, "V2 var " + j + " cell " + i);
-            }
-        }
-        // the other member of the batch is untouched
-        assertArrayEquals(otherBefore, otherMember(c), 0f, "member 0");
-        assertTrue(st.lower(nk + 1) < 0 && st.upper(nk + 1) == 1, "z is bounded by -psi and 1");
-        assertEquals(0, st.lower(0));
-        assertTrue(Double.isInfinite(st.upper(0)) && Double.isInfinite(st.upper(2 * nk)), "m and s have no upper bound");
-        assertFalse(Arrays.equals(v1Before, v1) && Arrays.equals(v2Before, v2), "something was written");
-    }
-
-    @Test
-    void kitStepperRebuildsTheEquilibriaAfterASet() {
-        var st = kitStepper(300);
-        var c = st.circuit();
+    /** Writes the member's m, z and s of V1 then V2 (the old stepper's layout) and rebuilds x, y and C. */
+    static void push(LaminartCircuit c, double[] v) {
         int[] o1 = c.stateOffsets(), o2 = c.v2StateOffsets();
         int nk = o1[3] - o1[2];
-        float[] v1Before = member(c, false), v2Before = member(c, true);
-
-        double[] v = st.get();
-        for (int i = 0; i < v.length; i++) v[i] += 1e-2 * (1 + i % 5);
-        st.set(v);
-
-        // a reference: the same state with the new m, z, s written straight in, then the equilibria solved
-        var ref = kitCircuit();
-        ref.v1().load(MEMBER, v1Before, 0);
-        ref.v2().load(MEMBER, v2Before, 0);
-        float[] r1 = ref.v1().state(), r2 = ref.v2().state();
         for (int j = 0; j < 3; j++) {
             for (int i = 0; i < nk; i++) {
-                r1[(o1[2 + j] + i) * BATCH + MEMBER] = (float) v[j * nk + i];
-                r2[(o2[j] + i) * BATCH + MEMBER] = (float) v[(3 + j) * nk + i];
+                c.v1().state()[(o1[2 + j] + i) * BATCH + MEMBER] = (float) v[j * nk + i];
+                c.v2().state()[(o2[j] + i) * BATCH + MEMBER] = (float) v[(3 + j) * nk + i];
             }
         }
-        ref.solve();
-        float[] want1 = member(ref, false), want2 = member(ref, true), got1 = member(c, false), got2 = member(c, true);
-        int[] eq1 = {o1[5], o1[6], o1[7]}, eq2 = {o2[3], o2[4]}; // x, y, C of V1; x, y of V2
-        double moved = 0;
-        for (int e = 0; e < eq1.length; e++) {
+        c.solve();
+    }
+
+    static double[] mzs(LaminartCircuit c) {
+        int[] o1 = c.stateOffsets(), o2 = c.v2StateOffsets();
+        int nk = o1[3] - o1[2];
+        double[] v = new double[6 * nk];
+        for (int j = 0; j < 3; j++) {
             for (int i = 0; i < nk; i++) {
-                assertEquals(want1[eq1[e] + i], got1[eq1[e] + i], 0, "V1 equilibrium " + e + " cell " + i + " rebuilt");
-                moved = Math.max(moved, Math.abs(got1[eq1[e] + i] - v1Before[eq1[e] + i]));
+                v[j * nk + i] = c.v1().state()[(o1[2 + j] + i) * BATCH + MEMBER];
+                v[(3 + j) * nk + i] = c.v2().state()[(o2[j] + i) * BATCH + MEMBER];
             }
         }
-        for (int e = 0; e < eq2.length; e++) {
-            for (int i = 0; i < nk; i++) {
-                assertEquals(want2[eq2[e] + i], got2[eq2[e] + i], 0, "V2 equilibrium " + e + " cell " + i + " rebuilt");
-                moved = Math.max(moved, Math.abs(got2[eq2[e] + i] - v2Before[eq2[e] + i]));
-            }
-        }
-        assertTrue(moved > 1e-6, "the push moved an equilibrium, so the rebuild is not vacuous: " + moved);
+        return v;
     }
 
     @Test
-    void kitStepperCopiesAreIndependentAndFollowTheSameTrajectory() {
-        var st = kitStepper(300);
-        double[] start = st.get();
-        float[] v1 = member(st.circuit(), false), v2 = member(st.circuit(), true);
-        var a = st.copy();
-        var b = st.copy();
-        assertArrayEquals(start, a.get(), 0, "a copy holds the state");
-        for (int s = 0; s < 25; s++) a.step(DT);
-        for (int s = 0; s < 25; s++) b.step(DT);
-        assertArrayEquals(start, st.get(), 0, "stepping copies never touches the original");
-        assertArrayEquals(v1, member(st.circuit(), false), 0f);
-        assertArrayEquals(v2, member(st.circuit(), true), 0f);
-        assertFalse(Arrays.equals(start, a.get()), "the copy moved");
-        assertArrayEquals(a.get(), b.get(), 0, "two copies agree bit for bit");
-        for (int s = 0; s < 25; s++) st.step(DT);
-        assertArrayEquals(a.get(), st.get(), 0, "a copy steps as the original does");
+    void theRateFieldHoldsV1sLgnMZSAndV2sMZSAndNeverWritesTheCircuitItReads() {
+        var c = stepped(300);
+        int[] o1 = c.stateOffsets(), o2 = c.v2StateOffsets();
+        int nk = o1[3] - o1[2];
+        var field = new KitRateField(c, Rdr101SpectrumTest::kitCircuit, MEMBER, false);
+        assertEquals((o1[5] - o1[0]) + (o2[3] - o2[0]), field.size(), "v+, v-, m, z, s of V1 and m, z, s of V2");
+        assertEquals(3 * nk + (o1[2] - o1[0]) + 3 * nk, field.size());
+        float[] v1 = member(c, false), v2 = member(c, true), other = otherMember(c);
+        double[] x = field.base();
+        for (int i = 0; i < x.length; i++) x[i] += 1e-2 * (1 + i % 5);
+        field.rate(x);
+        field.rate(field.base());
+        assertArrayEquals(v1, member(c, false), 0f, "member 1 of V1");
+        assertArrayEquals(v2, member(c, true), 0f, "member 1 of V2");
+        assertArrayEquals(other, otherMember(c), 0f, "member 0");
     }
 
     /**
-     * RDR-101 and CLAUDE.md "ODE fidelity": the stepper drives the production circuit, and one Euler step of m, z and s
+     * The rate is the circuit's own: write the state into a fresh circuit, solve, take one Euler step of the probe dt, and (after - before) / dt
+     * is it, bit for bit, at the base and at a perturbed state (whose x, y and C are rebuilt from the new m and z).
+     */
+    @Test
+    void theRateIsOneEulerStepOfTheCircuitFromTheStateWritten() {
+        var c = stepped(300);
+        var field = new KitRateField(c, Rdr101SpectrumTest::kitCircuit, MEMBER, false);
+        int[] o1 = c.stateOffsets(), o2 = c.v2StateOffsets();
+        double[] x = field.base();
+        for (int i = 0; i < x.length; i++) x[i] += 1e-2 * (1 + i % 5);
+        for (double[] at : new double[][] {field.base(), x}) {
+            double[] got = field.rate(at);
+            float dt = (float) field.probeDt();
+            var ref = kitCircuit();
+            ref.v1().load(MEMBER, member(c, false), 0);
+            ref.v2().load(MEMBER, member(c, true), 0);
+            int p = 0;
+            int[][] groups = {{0, o1[0], o1[1] - o1[0]}, {0, o1[1], o1[2] - o1[1]}, {0, o1[2], o1[3] - o1[2]}, {0, o1[3], o1[4] - o1[3]}, {0, o1[4], o1[5] - o1[4]},
+                              {1, o2[0], o2[1] - o2[0]}, {1, o2[1], o2[2] - o2[1]}, {1, o2[2], o2[3] - o2[2]}};
+            for (int[] g : groups) {
+                float[] st = g[0] == 0 ? ref.v1().state() : ref.v2().state();
+                for (int i = 0; i < g[2]; i++) st[(g[1] + i) * BATCH + MEMBER] = (float) at[p++];
+            }
+            ref.solve();
+            float[] before = new float[field.size()], after = new float[field.size()];
+            p = 0;
+            for (int[] g : groups) {
+                float[] st = g[0] == 0 ? ref.v1().state() : ref.v2().state();
+                for (int i = 0; i < g[2]; i++) before[p++] = st[(g[1] + i) * BATCH + MEMBER];
+            }
+            ref.step(dt);
+            p = 0;
+            for (int[] g : groups) {
+                float[] st = g[0] == 0 ? ref.v1().state() : ref.v2().state();
+                for (int i = 0; i < g[2]; i++) after[p++] = st[(g[1] + i) * BATCH + MEMBER];
+            }
+            double moved = 0;
+            for (int i = 0; i < got.length; i++) {
+                assertEquals(((double) after[i] - (double) before[i]) / dt, got[i], 0, "variable " + i);
+                moved = Math.max(moved, Math.abs(got[i]));
+            }
+            assertTrue(moved > 1e-6, "the state moves, so the check is not vacuous: " + moved);
+        }
+    }
+
+    @Test
+    void v2AloneIsTheWholeFieldsV2RatesWithV1HeldAtTheBase() {
+        var c = stepped(300);
+        int nk = c.stateOffsets()[3] - c.stateOffsets()[2];
+        var whole = new KitRateField(c, Rdr101SpectrumTest::kitCircuit, MEMBER, false);
+        var only = new KitRateField(c, Rdr101SpectrumTest::kitCircuit, MEMBER, true, whole.probeDt());
+        assertEquals(3 * nk, only.size(), "m, z and s of V2 only");
+        double[] rw = whole.rate(whole.base()), ro = only.rate(only.base());
+        for (int i = 0; i < 3 * nk; i++) assertEquals(rw[rw.length - 3 * nk + i], ro[i], 0, "V2 rate " + i + " at the base, V1 where it is");
+        // the same push of V2's variables gives the same V2 rates in both, V1 being at the base in each
+        double[] x = only.base();
+        for (int i = 0; i < x.length; i++) x[i] += 1e-2;
+        double[] moved = only.rate(x);
+        double[] xw = whole.base();
+        for (int i = xw.length - 3 * nk; i < xw.length; i++) xw[i] += 1e-2;
+        double[] rw2 = whole.rate(xw);
+        for (int i = 0; i < 3 * nk; i++) assertEquals(rw2[rw2.length - 3 * nk + i], moved[i], 0, "the same V2 rate with V1 at the base in both");
+    }
+
+    /**
+     * RDR-101 and CLAUDE.md "ODE fidelity": the rate field steps the production circuit, and one Euler step of m, z and s
      * is the printed term-by-term update, evaluated here from the circuit's own reductions: eq 19 (m, additive), eq 20
      * (z, shunting with floor psi) and eq 21 (s, additive), each in both areas, on a perturbed state. Attention is off.
      */
     @Test
-    void kitStepperStepIsEquations19To21TermByTerm() {
-        var st = kitStepper(300);
-        var c = st.circuit();
+    void theCircuitsStepIsEquations19To21TermByTerm() {
+        var c = stepped(300);
         int[] o1 = c.stateOffsets(), o2 = c.v2StateOffsets(), s1 = c.scratchOffsets(), s2 = c.v2ScratchOffsets();
         int nk = o1[3] - o1[2];
-        double[] v = st.get();
+        double[] v = mzs(c);
         for (int i = 0; i < v.length; i++) v[i] += 1e-3 * (1 + i % 7);
-        st.set(v);
+        push(c, v);
         float dt = .1f;
         double[][] want = new double[2][3 * nk];
         // V1: scratch is [A, B, sum W- m, sum W+ m, sum H F(z), T+ s, T- s]; V2: [sum W- m, sum W+ m, sum H F(z), T+ s, T- s]
         want[0] = predicted(c, c.v1().state(), c.v1().scratch(), o1[2], o1[3], o1[4], o1[5], o1[6], s1[2], s1[4], s1[5], s1[6], nk, dt);
         want[1] = predicted(c, c.v2().state(), c.v2().scratch(), o2[0], o2[1], o2[2], o2[3], o2[4], s2[0], s2[2], s2[3], s2[4], nk, dt);
-        st.step(dt);
+        c.step(dt);
         double worst = 0;
         for (int j = 0; j < 3; j++) {
             for (int i = 0; i < nk; i++) {
@@ -612,15 +575,32 @@ class Rdr101SpectrumTest {
         return out;
     }
 
-    /** The estimator on the production circuit, small and short: it runs, copies, and stays inside its own rules. */
+    /** The estimator on the production circuit, small and short: it runs, reads the base, and stays inside its own rules. */
     @Test
     void leadingRunsOnTheKit() {
-        var st = kitStepper(600);
-        var e = Rdr101Spectrum.leading(st, 20, 12, SEED);
+        var c = stepped(600);
+        var field = new KitRateField(c, Rdr101SpectrumTest::kitCircuit, MEMBER, false);
+        var e = Rdr101Spectrum.leading(field, 20, 12, SEED);
         System.out.println("kit leading: " + e);
         assertEquals(12, e.history().length);
-        for (double t : e.roundT()) assertTrue(t >= DT - 1e-6 && t <= 20 + 1e-6, "round T " + t);
+        for (double t : e.roundT()) assertEquals(20, t, 1e-6, "round T");
         assertFalse(Double.isNaN(e.reMu()));
         assertNotEquals(0, e.history().length);
+    }
+
+    /**
+     * The eigenvalue of the production circuit does not depend on the perturbation over the range the run uses: eps 1e-2 and 2e-2 agree to 1%
+     * on a settled small kit circuit, the guard on (the probe dt is then below 1 and the difference's rounding is ulp / D). At 1e-3 the same
+     * rounding is a few per cent of a slow mode, which is why the run's main eps is 2e-2 and 1e-3 is not its check (Calibration).
+     */
+    @Test
+    void theKitEigenvalueAgreesAcrossTheEpsOfTheRun() {
+        var c = stepped(3000);
+        var field = new KitRateField(c, Rdr101SpectrumTest::kitCircuit, MEMBER, false);
+        var lo = Rdr101Spectrum.leading(field, 50, 14, SEED, Rdr101Spectrum.Config.DEFAULT.withEps(1e-2));
+        var hi = Rdr101Spectrum.leading(field, 50, 14, SEED, Rdr101Spectrum.Config.DEFAULT.withEps(2e-2));
+        System.out.printf("kit eigenvalue: eps 1e-2 %.7g, eps 2e-2 %.7g, probe dt %.4f%n", lo.reMu(), hi.reMu(), field.probeDt());
+        assertTrue(lo.decided() && hi.decided(), lo.reason() + " / " + hi.reason());
+        assertEquals(lo.reMu(), hi.reMu(), 0.01 * Math.abs(hi.reMu()), "to 1% of the larger-eps value");
     }
 }

@@ -318,8 +318,8 @@ class KitChangesTest {
     @Test
     void rateCheckRefusesANonFiniteStep() {
         assertTrue(RateCheck.ON, "-Dlamina.cortical.rateCheck=true (pom surefire)");
-        assertThrows(IllegalStateException.class, () -> RateCheck.check(Float.NaN, DT, 0, 0, 0));
-        assertThrows(IllegalStateException.class, () -> RateCheck.check(Float.POSITIVE_INFINITY, DT, 0, 0, 0));
+        assertThrows(IllegalStateException.class, () -> RateCheck.check(Float.NaN, 1f, DT, 1f, 0, 0, 0));
+        assertThrows(IllegalStateException.class, () -> RateCheck.check(Float.POSITIVE_INFINITY, 1f, DT, 1f, 0, 0, 0));
         // a NaN in the cell RateGate.none reads makes the factor NaN: the step refuses it rather than spread it
         float[][] t = table(32, 0f, 0f);
         t[Source.CUR][1] = Float.NaN; // cell 0, member 1

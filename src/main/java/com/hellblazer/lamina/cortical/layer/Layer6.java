@@ -77,7 +77,7 @@ public final class Layer6 implements Layer {
                 float g = gateBias + gateSlope * gateTotal[gateOff + b]; // K5: exactly 1 under RateGate.none
                 float rate = g * (Kernels.shuntRate(x, decay, ceiling, floor, e, p, q) / scale);
                 if (RateCheck.ON) {
-                    RateCheck.check(rate, dt, offset, i, b);
+                    RateCheck.check(rate, RateCheck.lambda(g, decay, e, p, q, scale), dt, e, offset, i, b);
                 }
                 next[k] = x + dt * rate;
                 gateSet.update(table, next, base, dt);

@@ -158,6 +158,45 @@ class KitScheduleTest {
     }
 
     /**
+     * lamina-82r.22: the guard's premise is the Euler stability condition of each population, dt times its decay rate under 2, and not that a
+     * step stays within 1.5 (false for the additive s, which reaches about 7). K = 12, 12 x 52 line, the uniform starts and speckle 0, the
+     * first 40 steps at dt 0.1 from step 0, no warm-up, the guard on: none throws. s's bound dt delta_s (1 + 2 sum T- s) is read from the
+     * circuit and printed with the first step's largest move of s. Before the H mass and front-end drive corrections (7f8dc31) the first step
+     * from u0.9 moved s by 4.4 to 5.2, past the old premise's 1.5 and well inside the Euler condition; it now moves it by 0.945 (V1).
+     */
+    @Test
+    void theCorrectedGuardAcceptsTheFirstStepsWithoutTheWarmUp() {
+        assertTrue(Boolean.getBoolean("lamina.cortical.rateCheck"), "-Dlamina.cortical.rateCheck=true (pom surefire)");
+        var cfg = Rdr101Calibration.Config.DEFAULT;
+        var line = Rdr101Calibration.lineScene(cfg);
+        var starts = new java.util.ArrayList<Rdr101Calibration.Start>();
+        for (double level : Rdr101Calibration.LEVELS) starts.add(Rdr101Calibration.uniform(level));
+        starts.add(Rdr101Calibration.speckle(0));
+        double widest = 0, firstStep = 0, bound = 0;
+        for (var s : starts) {
+            Kit k = Rdr101Calibration.startKit(LaminartCapability.parse(K12), line, s);
+            int os = k.circ.stateOffsets()[4], t1 = k.circ.scratchOffsets()[6], t2 = k.circ.v2ScratchOffsets()[4];
+            float[] before = java.util.Arrays.copyOfRange(k.s1(), os, os + k.nk);
+            for (int n = 0; n < 40; n++) {
+                k.circ.step((float) KitSchedule.RUN_DT);
+                if (n == 0) {
+                    double moved = 0;
+                    for (int i = 0; i < k.nk; i++) moved = Math.max(moved, Math.abs(k.s1()[os + i] - before[i]));
+                    System.out.printf("%s: first step moves s by %.3f%n", s.id(), moved);
+                    widest = Math.max(widest, moved);
+                    if (s.id().equals("u0.9")) firstStep = moved;
+                }
+                for (int i = 0; i < k.nk; i++) {
+                    bound = Math.max(bound, KitSchedule.RUN_DT * LaminartCircuit.DELTA_S * (1 + 2 * Math.max(k.circ.v1().scratch()[t1 + i], k.circ.v2().scratch()[t2 + i])));
+                }
+            }
+        }
+        System.out.printf("no warm-up, 40 steps at dt 0.1, guard on: no trip; s's dt delta_s (1 + 2 sum T- s) at most %.3f (limit 2)%n", bound);
+        assertTrue(firstStep > 0, "the first step moves s: " + firstStep);
+        assertTrue(bound > 0.5 && bound < 2, "s is Euler-stable with margin: " + bound);
+    }
+
+    /**
      * The probe set that tripped: the uniform starts and C1's speckle starts, on the 12 x 36 blank and 12 x 52 line lattices, at K = 12
      * with the guard on, 640 steps each (the 40 of the warm-up and 600 past it). A trip throws out of the step, so reaching the end is the check.
      */
