@@ -30,7 +30,7 @@ Revised 2026-12-12 (the first design is in "Superseded design" below). The chunk
 
 | Item | Value |
 | --- | --- |
-| Draw | n = 6 items; 10 lists, length uniform on 2 to 5, items without repeats, each list sharing an item with another, no two lists with one item set (`ListRecallStudy.lists`); the 300 lists of the 30 draws are 76 distinct ordered lists over 38 item sets (see below the table) |
+| Draw | n = 6 items; 10 lists, length uniform on 2 to 5, items without repeats, each list sharing an item with another, no two lists with one item set (`ListRecallStudy.lists`); the 300 lists of the 30 draws of runs 1 to 3 are 76 distinct ordered lists over 38 item sets (see below the table); from run 4 the list stream is hashed and the 300 are 221 distinct ordered lists over 55 item sets |
 | Learner | pass = each list once, in index order, the teacher naming the list by its index; settled when for 3 passes in a row every trial's winner carries the presented identity and no chunk gained an identity; at most 40 passes |
 | List's chunks | every chunk that carries its identity at the end of training |
 | Rows | for each of the list's chunks (row at its KG14 chunk id), M is the fixed point of eq 8 over a presentation of the list (eqs 2 and 3, top-down omitted, as G08 omits it in Figs 6 to 9, see "Eq 3's top-down term during learning" below), window 0 to 5L time units from the first onset, dt 5e-5, from rest; b = .7 |
@@ -39,7 +39,7 @@ Revised 2026-12-12 (the first design is in "Superseded design" below). The chunk
 | Score | a list is exact when each of its committed chunks, cued alone, performs exactly the list: same items, same order, nothing else |
 | Controls | M = 0 (every tap 1e-12): no cue performs anything. One unlearned chunk per draw (an untagged KG14 chunk of an item set none of the lists has, its row at the initial weight), cued the same way: performs nothing. Both counted over every draw; a nonzero count fails the study |
 | Stopping | blocks of 10 draws (100 lists), at most 10 blocks (1,000 lists); looks at each block end with the critical value of `KitSequential.zAtLooks` for those looks; Wilson interval at the look's z; stop MET when the lower bound is at least .95, NOT MET when the upper bound is below .95, UNDECIDED at the cap otherwise |
-| Seeds | draws 100, 101, ... in block order; the field's weights, the learner's start and the lists all come from the draw's seed; the list stream is `new SplittableRandom(seed * 0x9E3779B97F4A7C15L + 17)` (`ListRecallStudy.java` 52-53), and adjacent seeds repeat lists (bead lamina-lja) |
+| Seeds | draws 100, 101, ... in block order; the field's weights, the learner's start and the lists all come from the draw's seed; the list stream of runs 1 to 3, the sweep and the top-down record is `new SplittableRandom(seed * 0x9E3779B97F4A7C15L + 17)`, and adjacent seeds repeat lists (bead lamina-lja); from run 4 it is `new SplittableRandom(new SplittableRandom(seed).nextLong())`, the splitmix64 finalizer of the seed, so rerunning a record made before run 4 needs the revision it was made at |
 
 The unit of the bar is a list instance. Lists of one draw share one field, so the Wilson interval over lists is narrower than the draw-to-draw spread
 supports (the convention of `kg14-scale-learned`); the draws with every list exact are counted beside it.
@@ -52,7 +52,7 @@ same lists column, `diff <(cut -f1,2 run1/draws.tsv) <(cut -f1,2 run3/draws.tsv)
     awk -F'\t' 'NR>1{s=$2; while(match(s,/\[[0-9][0-9, ]*\]/)){c[substr(s,RSTART,RLENGTH)]++; s=substr(s,RSTART+RLENGTH)}} END{for(l in c){d++; if(c[l]>1)r+=c[l]}; print d, r}' run3/draws.tsv    # 76 290
     tail -n +2 run3/draws.tsv | cut -f2 | grep -o '\[[0-9][0-9, ]*\]' | sed 's/[^0-9]//g' | while read s; do echo $s | fold -w1 | sort | tr -d '\n'; echo; done | sort -u | wc -l    # 38
 
-Bead lamina-lja carries the rerun with hashed list seeds, as a new run directory; the bar and every result here are unchanged.
+Bead lamina-lja is the rerun with hashed list seeds, as the new run directory `run4/`; the bar and every result of runs 1 to 3 are unchanged. The hashed seeding gives 221 distinct ordered lists over 55 item sets in the same 300 (127 instances recur, against 290), counted with the commands above on the lists of seeds 100 to 129. 221 is close to what independent draws allow: 75 draws of each length from the 30, 120, 360 and 720 ordered lists of length 2 to 5 give 222.6 distinct on average, because only 30 ordered lists of 2 items exist.
 
 Not part of the verdict, reported beside it: the held-noise reading (noise on from step 0, the harsher one); how many lists the frozen field recognizes
 (presented with no teacher and no search, it picks a chunk carrying the list's identity), which is the KG14 learner's question and not recall's.

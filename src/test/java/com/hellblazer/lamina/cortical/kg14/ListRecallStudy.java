@@ -48,9 +48,15 @@ public final class ListRecallStudy {
      */
     public record Trained(int items, int seed, int[][] lists, int passes, boolean settled, int[][] committed, boolean[] recognized, int[] tagOf, int chunks, int[][] sets, Kg14Description frozen) {}
 
-    /** A seeded draw of k lists over n items. */
+    /**
+     * A seeded draw of k lists over n items. The draw's seed is hashed before it seeds the stream: {@code SplittableRandom(seed).nextLong()} is
+     * the splitmix64 finalizer of the seed, so adjacent seeds give unrelated streams. Runs 1 to 3 of the bar, and the sweep and top-down records
+     * made before lamina-lja, seeded the stream with {@code seed * 0x9E3779B97F4A7C15L + 17}, the generator's own gamma, which made adjacent seeds
+     * shifted copies of one stream (76 distinct ordered lists in the bar's 300); run 4 and everything after draws lists with the hash. Rerunning
+     * an earlier record needs the revision it was run at.
+     */
     public static int[][] lists(int n, int k, long seed) {
-        SplittableRandom rng = new SplittableRandom(seed * 0x9E3779B97F4A7C15L + 17);
+        SplittableRandom rng = new SplittableRandom(new SplittableRandom(seed).nextLong());
         while (true) {
             List<int[]> out = new ArrayList<>();
             List<Integer> seen = new ArrayList<>();

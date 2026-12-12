@@ -39,6 +39,30 @@ class ListRecallStudyTest {
         }
     }
 
+    /**
+     * lamina-lja: the lists of the bar's 30 draws (seeds 100 to 129) were 76 distinct ordered lists with the stream seeded by {@code seed * gamma + 17},
+     * because adjacent seeds gave shifted copies of one stream. Hashed, they are 221 (counted when the hash was written). Independent uniform draws
+     * of 75 lists per length from the 30, 120, 360 and 720 ordered lists of length 2 to 5 would give 222.6 distinct on average, so 221 is the
+     * expected count and not a shortfall: the 30 ordered lists of length 2 cannot be more than 30. The bound here sits between the two.
+     */
+    @Test
+    void theBarsListsAreNotShiftedCopiesOfOneStream() {
+        java.util.Set<String> ordered = new java.util.HashSet<>(), sets = new java.util.HashSet<>();
+        int total = 0;
+        for (int seed = 100; seed < 130; seed++) {
+            for (int[] l : ListRecallStudy.lists(6, 10, seed)) {
+                total++;
+                ordered.add(Arrays.toString(l));
+                int[] sorted = l.clone();
+                Arrays.sort(sorted);
+                sets.add(Arrays.toString(sorted));
+            }
+        }
+        assertEquals(300, total);
+        assertTrue(ordered.size() >= 200, ordered.size() + " distinct ordered lists in 300 (221 hashed, 76 before)");
+        assertTrue(sets.size() >= 50, sets.size() + " distinct item sets of the 56 possible (55 hashed, 38 before)");
+    }
+
     /** Learn, then cue each committed chunk with working memory empty: exact order, and both controls perform nothing. */
     @Test
     void reducedBar() {
