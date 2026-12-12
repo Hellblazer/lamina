@@ -17,18 +17,20 @@ related_issues: [lamina-qio]
 
 The circuit holds a list in working memory while it is shown and performs it after a cue. It has never learned a list and later replayed it from
 memory alone. Working memory is the layer that holds the items of the list while they are presented, and a cue is an input that starts the
-replay. The printed model (Grossberg and Pearson 2008, "G08" below) describes the path: list chunk cells (cells that each stand for one whole
+replay. The printed model (Grossberg and Pearson 2008, "G08" below; equation numbers are those of its TR-08-002 manuscript, as in `ListParseParams.java` line 51,
+`ListParseKitCircuit.java` lines 63 and 171, and RDR-099; T3 chunks 9841c6e5, 4d683652 and dbdeedd2 give eq 3 as the layer 6 equation with the read-back
+term, eq 4 as f1, eq 6 as the instar, eq 7 as f2 and eq 8 as the outstar) describes the path: list chunk cells (cells that each stand for one whole
 list) name a list, an outstar (a learning law that trains the weights leaving one cell, here from a chunk into layer 6) stores the list's item
 pattern, and cueing the chunk reads the pattern back into layer 6 so that the motor side can perform it. Layer 6 is the layer that holds the
 target pattern for the motor side. G08 does not simulate the read-back in its performance simulations (Figs 6 to 9), which use novel sequences
 and omit the read-back term; whether the omission reaches its other simulations is unsettled (Key Discovery 12). In this RDR the store is an
-offline write: it runs once, after the learner has settled, and is not an online gate on the learner (Scope Verification).
+offline write: it runs once, after training stops (settled, or the 40-pass cap), and is not an online gate on the learner (Scope Verification).
 
 ### Enumerated gaps to close
 
 #### Gap 1: the printed read-back cannot learn
 
-The outstar (G08 eq 9) is gated by `f2(C_j)` (G08 eq 8, a sigmoid of the chunk's own activity C_j), and while a list is shown the chunk field holds C near
+The outstar (G08 eq 8) is gated by `f2(C_j)` (G08 eq 7, a sigmoid of the chunk's own activity C_j), and while a list is shown the chunk field holds C near
 1e-7, so the gate is about 1e-6. At a2 = 1 the weights need 1e6 to 3.5e6 presentations; after 100 nothing replays. a2 is the outstar's rate
 constant, and it is not printed. Separately, G08's own chunk field mixes overlapping lists: with eleven overlapping lists the list's own chunk
 wins eight times, and the outstar is not competitive, so a chunk's row collects other lists' items.
@@ -39,7 +41,7 @@ KG14 (Kazerounian and Grossberg 2014, a second masking-field model; a masking fi
 compete through a shared pool) has a chunk field with a learner (RDR-099) that commits a chunk to a list, which means it gives the chunk the list's
 identity tag (a label, here the list's index). The field was built and scored for lists of 1 to 4 items and has never been the gate of a read-back.
 The bar (the pass criterion this RDR declared before any scored run: the lower end of a Wilson confidence interval for the fraction of lists replayed
-exactly is at least .95; the rule is under Scoring) asks for lists of 2 to 5.
+exactly is at least .95; the rule is in the table "Fixed for the study" of `docs/list-store-recall/README.md`, rows Score and Stopping) asks for lists of 2 to 5.
 
 #### Gap 3: no test of replay from a cue
 
@@ -52,7 +54,7 @@ No test cues a chunk with working memory empty and scores the performed order, w
 | RDR-093 | Origin of the kit | Built the laminar kit (reusable layer kernels and pathway terms) that every circuit here is assembled from. Cited through RDR-099, not read here. |
 | RDR-094 | Origin | Ported LIST PARSE (the G08 list model) with learning frozen; its performance side is reused unchanged. |
 | RDR-095 | Adjacent | Shares the kit. Its LAMINART kit records are its own. This RDR adds no kit record (see Technical Environment). |
-| RDR-099 | Precedent | The learner that commits chunks to lists. Its commitment fix (lamina-nao; a bead, the project's tracked work item) is what makes one identity per list stable. It also records the phantom-item failure from eq 3's term (Gap 4; discovery 7; OR-6), which Key Discovery 13 meets again. |
+| RDR-099 | Precedent | The learner that commits chunks to lists. Its commitment fix (lamina-nao; a bead, the project's tracked work item) is what makes one identity per list stable. It also records the phantom-item failure from eq 3's term (Gap 4; discovery 7; OR-6), with which Key Discovery 13 is consistent. |
 | RDR-100 | Precedent | Printed equations as the spec; departures are named and derived here in the same way. |
 
 Searched `docs/rdr` for list, chunk, outstar, read-back, store and recall. RDR-099 was read in full. RDR-093, RDR-094, RDR-095 and RDR-100 are
@@ -62,7 +64,7 @@ cited here as RDR-099 and the design record cite them, and were not read for thi
 
 ### Background
 
-Review of the design (T2 `lamina/design-list-store-recall`, draft 3) measured the printed read-back with a probe: with M set to its eq 9 fixed point
+Review of the design (T2 `lamina/design-list-store-recall`, draft 3) measured the printed read-back with a probe: with M set to its eq 8 fixed point
 and the chunk cued, lists of 3 to 5 items replay in exact order, and with M zeroed or an unlearned chunk cued nothing is performed. The blocker is
 only that M cannot be learned at the printed gate and that G08's chunk field is not selective among overlapping lists. The design therefore takes
 the chunk and its commitment from KG14 and the read-back and motor side from LIST PARSE (G08's list model, as ported to the kit).
@@ -89,9 +91,9 @@ the chunk and its commitment from KG14 and the read-back and motor side from LIS
   is RDR-099's learner variant (identity reset, fast commit, eligibility read from working memory). `f1`, `f2` and `a2` are G08's signal functions
   (eqs 4 and 8) and the outstar's rate. A.2, A.3 and A.5 are sections of G08's appendix: the interface noise, the item layers' constants including the
   coupling b, and the initial weights. Fig 12b is G08's figure of the stored pattern Y at t = 35. COMPENSATED is the kit's precision mode that keeps a
-  second float per weight for the rounding error, and K60 is the kit record of the outstar law that uses it. A slab is one module's state array.
+  second float per weight for the rounding error, and K60 is the kit record of the outstar law that uses it. A slab is one module's state array. The identifiers `theRowIsTheFixedPointOfEq9` and `fixedPointIsEq9sLimit` keep the number 9 in their names, from before the equation numbers were fixed to the TR-08 edition; they test eq 8.
   "The review" is the probe study of the first design (T2 `lamina/design-list-store-recall`, repeated in `docs/list-store-recall/README.md`); its
-  numbered findings are cited by number.
+  findings are numbered in that T2 record ("Review findings", 1 to 10) and are cited by number.
 - The full bar is run on the lab hosts through `lab-remote` (the laptop's heavy-work wrapper, project CLAUDE.md), on the `lab-m` class (8 cores,
   16 GB). The record runs were on chas, a shared CI host, with 8 threads and Java 25.0.5 (`host.txt` in each run directory).
 
@@ -109,7 +111,7 @@ Code: `ListStore` and `ListRecall` (`cortical.listparse`), `ListRecallStudy` (kg
 | `SearchLearner`, `IdentityTags`, `WmEligibility` | Yes | A chunk carrying the presented identity is the list's chunk; eligibility from working memory forces the chunk's item set to equal the list's set. |
 | `CorticalModule.state()` | Yes | The module ping-pongs (alternates between) two arrays; a reference held across steps goes stale. The review's probe held one, so its cue acted on alternate steps, about half the amplitude it nominally had. The cue here is written to the live array each step. |
 | `ListParsePerformanceCircuit` | Yes | Unchanged. Y goes one way into the motor input; built over one inert chunk cell in recall. |
-| `Kg14Params.LIST_CAP`, `Kg14Description` | Yes | The field accepts lists of up to 5 items; the default field's description (weights, sets, orders) is unchanged (`Kg14ListCapTest`). Nothing here tests the learner's behaviour on the extended field (Key Discovery 9). |
+| `Kg14Params.LIST_CAP`, `Kg14Description` | Yes | The field accepts lists of up to 5 items; the default field's description (weights, sets, orders) is unchanged (`Kg14ListCapTest`). Not tested: that the learner commits the same chunks for lists of 1 to 4 when the field also holds the chunks of 5 (Key Discovery 9). |
 | `Kernels.hill` in float | Yes | f1's half-point is 1e-6, so its cube is 1e-18, a normal float. `c^3` underflows only for c below about 2e-13, where f1 is below 1e-20; the sum never divides by zero. |
 
 ### Key Discoveries
@@ -137,10 +139,10 @@ record says it. Assumed means no measurement or source settles it yet.
 5. Verified (spike, `sweep3/sweep.out`). b, the coupling that holds the read-back in the X-Y loop, at .7 (the A.3 prose) replays 80 of 80 lists. At .2 (Table
    3) it replays 44 of 80. The choice of .7 is also supported by Fig 12b: at t = 35, Y matches the figure to .018 at .7 and misses it by more than
    .3 at .2 (`docs/masking-field/listparse-2008-port.md`).
-6. Verified (spike, `ListStoreTest.theRowIsTheFixedPointOfEq9`). Eq 9 integrated explicitly over many presentations at two small values of a2
+6. Verified (spike, `ListStoreTest.theRowIsTheFixedPointOfEq9`). Eq 8 integrated explicitly over many presentations at two small values of a2
    reaches the row that `ListStore` sets directly, to within 4e-3. So the fixed point does not depend on a2, and the direct setting is a valid
-   stand-in for the integration. Both runs have eq 3's term off, so Y does not depend on M; with the term on the stand-in does not hold (Key
-   Discovery 13).
+   stand-in for the integration. Both runs have eq 3's term off, so Y does not depend on M. With the term on at full f1 the stand-in does not hold (Key
+   Discovery 13); at the print's gate (f1 near 1e-3) it was not run.
 7. Verified (spike, `ListStoreTest.theFloatRunningMeanIsTheDoubleTimeAverage`, commit 823144f). A plain float running mean of Y drifted: its
    increments were a few ulps of the row (an ulp is the gap between adjacent floats), rounded one way at each step, and the mean landed 3e-5
    of its value from the double average over 200,000 open steps. The Kahan-compensated update agrees with the double average to 1e-5 of the
@@ -167,7 +169,7 @@ record says it. Assumed means no measurement or source settles it yet.
 12. Documented (source search, T3 `9841c6e5` as quoted in RDR-099). G08 says, of its simulations, that "in all simulated tasks (Figures 6-9),
     the sequences are novel ... and the term is omitted". Figs 6 to 9 are performance simulations, not a store. A later T3 report (`882a5116`,
     dated 2026-11-01) reads the printed text as switching the readout term off in every simulation. The two readings differ in scope. This RDR
-    uses the narrower one, and states that the difference is unsettled (Critical Assumption 9, Engineered departure 3). RDR-099 (OR-6, lines 334-340)
+    uses the narrower one, and states that the difference is unsettled (Critical Assumption 9, Engineered departure 3). RDR-099 (OR-6, lines 334-342)
     makes the same distinction.
 13. Verified (spike, `docs/list-store-recall/topdown/`, rev 5fa195e plus the study lever of `ListStore.learnTopDown`, seeds 11 to 18, 80 lists).
     With eq 3's top-down term on during the store, fed by the committed chunk cell's f1 and the chunk's current row, the learned rows are
@@ -181,7 +183,7 @@ record says it. Assumed means no measurement or source settles it yet.
     differ by 1.98e-2 to 4.13e-2 of the largest tap) was not scored. The optional checks that would cover these were not run. The mechanism is
     not isolated by a separate run (README, "Result of the check"); RDR-099 records a related failure, a phantom item written into layer 6 by
     uniform M through eq 3's term ([RDR-099](RDR-099-list-chunk-learning-from-naive-weights-on-the-kit.md), Gap 4, lines 95-103; discovery 7,
-    lines 255-258; OR-6, lines 334-340).
+    lines 254-257; OR-6, lines 334-342).
 
 ### Critical Assumptions
 
@@ -190,7 +192,7 @@ assumed one (`[ ]`) is not measured here; it is stated so that a reader can see 
 found false. The assumptions are numbered 1 to 12 in the order below, and every other part of this RDR, the README and the code comments cite
 them by that number.
 
-- [x] 1. The row is the fixed point of eq 9 under the gate, with eq 3's term off so that Y does not depend on M, and the direct setting in
+- [x] 1. The row is the fixed point of eq 8 under the gate, with eq 3's term off so that Y does not depend on M, and the direct setting in
   `ListStore` is that fixed point. **Status**: Verified (Key Discovery 6). **Method**: Spike (`ListStoreTest.theRowIsTheFixedPointOfEq9`).
 - [x] 2. The change that extends KG14's field to lists of 5 leaves the default field's description as it was, and the first 205 chunks of the field
   of 5 at n = 5 have the weights of the field of 1 to 4. **Status**: Verified (Key Discovery 9). That the learner's commitments for lists of 1
@@ -221,8 +223,8 @@ them by that number.
   with carry-over on another field (P4), not on this circuit. **Method**: Docs Only.
 - [ ] 11. The result holds beyond the field of 6 items and 10 lists per draw, and for lists of 5 on fields larger than n = 6. **Status**: Assumed.
   Only n = 6 was run. **Method**: Docs Only.
-- [ ] 12. The field's gains, calibrated on lists of up to 4 items, serve lists of 5 at n = 6. **Status**: Verified at n = 6 (the bar's lists of 5
-  are exact in runs 2 and 3), and assumed for any other n. **Method**: Spike.
+- [x] 12. The field's gains, calibrated on lists of up to 4 items, serve lists of 5 at n = 6. **Status**: Verified (the bar's lists of 5 are exact in
+  runs 2 and 3). Any other n is assumption 11. **Method**: Spike.
 
 ## Proposed Solution
 
@@ -232,8 +234,8 @@ Three parts, each a class or an existing circuit.
 
 1. Chunking. KG14's field over every ordered list of 1 to 5 of n items with RDR-099's learner. A chunk that carries a list's committed identity
    is that list's chunk.
-2. Read-back. `ListStore`: an outstar row M per committed KG14 chunk, indexed by the chunk's id. Rows are written once, after the learner has settled,
-   from its final tag table: for each list, each chunk that carries the list's identity gets a row, set to eq 9's fixed point over a presentation of
+2. Read-back. `ListStore`: an outstar row M per committed KG14 chunk, indexed by the chunk's id. Rows are written once, after training stops (settled, or the 40-pass cap),
+   from its final tag table: for each list, each chunk that carries the list's identity gets a row, set to eq 8's fixed point over a presentation of
    the list with that chunk's gate (its commitment) open. A chunk that does not carry the identity is not touched. The store is not an online
    gate: it does not run while the learner runs, and a row is not updated if the learner later moves a tag (Scope Verification).
 3. Recall. `ListRecall` runs KG14's field with no item input and cues one chunk cell with an external input. The cell's own activity, through f1
@@ -249,19 +251,20 @@ gives 1,236 chunks. The learner (`SearchLearner`, resetfastwm variant) gives eac
 that list's identity tag, and the tag is what `IdentityTags` records. The learner's trial rules are RDR-099's (OR-1 and OR-2 there).
 
 The read-back store. For a list L presented alone, with the top-down term of G08 eq 3 omitted, the item layers run G08 eqs 2 and 3, and the
-outstar of G08 eq 9 is
+outstar of G08 eq 8 is
 
     dM_ji/dt = a2 · g_j · (Y_i − M_ji)
 
-where j is the committed chunk, i the item, and g_j the gate. G08 prints g_j = f2(C_j), with f2 a Hill-type function of half-point 1e-5 (G08 eq 8). Here
+where j is the committed chunk, i the item, and g_j the gate. G08 prints g_j = f2(C_j), with f2 a Hill-type function of half-point 1e-5 (G08 eq 7). Here
 g_j is 1 while the presentation's window W is open and 0 otherwise, and the gate is the chunk's commitment instead of f2 (departure 1). Over the
-window, the repeated-presentation limit of eq 9 is the time average
+window, the repeated-presentation limit of eq 8 is the time average
 
     M*_ji = ∫_W g_j Y_i dt / ∫_W g_j dt
 
-which does not depend on a2 (departure 2 and Key Discovery 6). This holds because Y does not depend on M, which is true only with eq 3's term
-off at store time (departure 3). With the term on, Y depends on M, the time average is no longer the limit of eq 9, and the row has to be
-iterated, as `ListStore.learnTopDown` does (Key Discovery 13). `ListStore` sets the row to M* from one presentation. The vector form is one
+which does not depend on a2 (departure 2 and Key Discovery 6). This holds because Y does not depend on M, which is the case while eq 3's term
+is off at store time (departure 3). With the term on, Y depends on M, the time average is no longer the limit of eq 8, and the row has to be
+iterated, as `ListStore.learnTopDown` does. At full f1 the iterated rows move by 2.7 to 3.5 times the largest tap (Key Discovery 13); at the print's gate
+(f1 near 1e-3) this was not run. `ListStore` sets the row to M* from one presentation. The vector form is one
 update per item, `M_i += rate (Y_i − M_i)`, with rate 1/k on the k-th open step, which is a running mean. A row is replaced when its chunk is
 learned again: `ListStore.put` (lines 145-159) replaces silently when the item set is the same, whatever the order, and refuses another item set.
 Rows are indexed by KG14 chunk id, so an unlearned chunk's row stays at its initial weight, .001 (A.5).
@@ -311,7 +314,7 @@ circuit needs the form yet, so no K-record is written for it.
 | Outstar row | `OutstarLaw` (K60) | Not used. Its gate is f2 of the cell's own activity, and a2 is unprinted. `ListStore` computes the fixed point in its own loop. |
 | Recall field | `Kg14Circuit` (frozen) | Reuse, no kit change. |
 | Replay | `ListParsePerformanceCircuit` | Reuse, motor side unchanged; eq 3's term is added by splitting. |
-| Study lever: eq 3's term on during store | `ListStore.learnTopDown`, `ListRecall.cuedF1` | New, off by default, no kit change. Used by `ListRecallStudy topdown` (`run.sh topdown`). `ListStoreTest.theTopDownLeverIsTheDefaultPathAtZeroAndChangesTheRowAtOne` is its test. |
+| Study lever: eq 3's term on during store | `ListStore.learnTopDown`, `ListRecall.cuedF1` | New, off by default, no kit change. Used by `ListRecallStudy topdown` (`run.sh <tag> 8 topdown`). `ListStoreTest.theTopDownLeverIsTheDefaultPathAtZeroAndChangesTheRowAtOne` is its test. |
 | Open-loop guard | `ListRecall.run` (package-private overload with a `FieldTrace`) | New, null in every study. `ListStoreTest.theFieldDoesNotDependOnLayer6`. |
 
 No kit change, so no K-record and no step-cost measurement. The FP32 change stays inside `cortical.listparse` and is no K-record either.
@@ -320,10 +323,11 @@ No kit change, so no K-record and no step-cost measurement. The FP32 change stay
 
 Each departure is a reading or a choice the printed model does not give. Each is stated so that a reader can check it against the code.
 
-1. The outstar's gate is KG14's commitment, not `f2(C_j)` (Gap 1). At the printed gate, C near 1e-7 and f2 near 1e-6, eq 9 needs 1e6 to 3.5e6
+1. The outstar's gate is KG14's commitment, not `f2(C_j)` (Gap 1). At the printed gate, C near 1e-7 and f2 near 1e-6, eq 8 needs 1e6 to 3.5e6
    presentations and learns nothing in 100, and LIST PARSE's own field mixes overlapping lists.
-2. M is set to eq 9's fixed point under the gate over the window, from one presentation. a2 is not printed, and the fixed point does not depend on it.
-   The one-shot setting holds only with eq 3's term off, because only then does Y not depend on M (Technical Design; departure 3).
+2. M is set to eq 8's fixed point under the gate over the window, from one presentation. a2 is not printed, and the fixed point does not depend on it.
+   The one-shot setting is eq 8's fixed point while Y does not depend on M, which is the case with eq 3's term off (Technical Design; departure 3). With the
+   term on at full f1 it fails (Key Discovery 13); at the print's gate it was not run.
 3. The presentation that teaches M omits the top-down term. G08 omits it in Figs 6 to 9, which are performance simulations on novel sequences and
    not a store; whether it omits it elsewhere is unsettled (Key Discovery 12), so G08 is no authority for a store here and the omission is this design's
    choice. Every presentation starts from rest. This keeps a row learned earlier from entering a later list's Y. The omission is not neutral: with the
@@ -332,7 +336,8 @@ Each departure is a reading or a choice the printed model does not give. Each is
    replay from first-pass rows (which differ by 1.98e-2 to 4.13e-2 of the largest tap); the optional checks were not run. RDR-099 records a related
    failure ([Gap 4](RDR-099-list-chunk-learning-from-naive-weights-on-the-kit.md#gap-4-when-learning-does-move-a-wrong-superset-wins), discovery
    7, OR-6). Departures 1 to 3 depend on one another: departure 1 holds the chunk's gate fully open over the window, and departure 2's one-shot fixed
-   point holds only because Y does not depend on M, which is true only with the term off.
+   point holds because Y does not depend on M, which is the case with the term off; with the term on at full f1 it fails (Key Discovery 13), and at the print's
+   gate it was not run.
 4. The cue is an external input applied by splitting, because eq 5 has no input slot. The form of the input is Critical Assumption 7.
 5. Eq 3's term is added to layer 6 by operator splitting, with the KG14 chunk cell's activity as the argument of f1. LIST PARSE's own chunk layer
    is not used in recall. The cell that learned a row is the cell that reads it. The first design used the other route and is in Alternatives
@@ -353,7 +358,7 @@ The compensated float is an implementation choice under "State in FP32", not a d
 
 ### Alternative 1: G08's chunk field and printed gate
 
-**Description**: Keep G08's chunk field and eq 9 with the printed gate f2(C_j), and learn the read-back on that field.
+**Description**: Keep G08's chunk field and eq 8 with the printed gate f2(C_j), and learn the read-back on that field.
 
 **Pros**:
 
@@ -369,9 +374,9 @@ The compensated float is an implementation choice under "State in FP32", not a d
 **Reason for rejection**: The printed gate does not learn at the activity G08's own circuit reaches, and the field does not select one chunk
 per list. Both are measured in the review of the design (T2 `lamina/design-list-store-recall`, findings 2 to 4).
 
-### Alternative 2: integrate eq 9 explicitly at a large a2
+### Alternative 2: integrate eq 8 explicitly at a large a2
 
-**Description**: Keep eq 9 with the printed gate and integrate it over many presentations at a large a2, so that M reaches its limit by
+**Description**: Keep eq 8 with the printed gate and integrate it over many presentations at a large a2, so that M reaches its limit by
 integration instead of by the direct fixed point.
 
 **Pros**:
@@ -381,7 +386,7 @@ integration instead of by the direct fixed point.
 
 **Cons**:
 
-- The limit is the same fixed point while eq 3's term is off, so that Y does not depend on M (with the term on it is not; Key Discovery 13), and
+- The limit is the same fixed point while eq 3's term is off, so that Y does not depend on M (with the term on at full f1 it is not; Key Discovery 13), and
   the integration needs 1e5 to 1e6 times the steps (review of the design, finding 2).
 - a2 is unprinted, so the choice of its value is free, and the result would depend on it through the transient.
 
@@ -471,9 +476,9 @@ has no item-set lookup and a cue plateau from 1e-5 to 100 (Key Discovery 4). Run
   than replay on a partly trained field.
 - A list can have several committed chunks, and the score requires every one to replay it.
 - A row is replaced when its chunk is learned again, so one chunk holds one list. Relearning a chunk with another item set is refused; with the same
-  item set in another order it is replaced without notice (`ListStore.put`), which cannot arise among the bar's lists because no two share an item set.
-- The rows are valid only while eq 3's term is off at store time (Key Discovery 13). Turning the term on during the store, at full f1, gave rows under which
-  0 of 80 lists replay.
+  item set in another order it is replaced without notice (`ListStore.put`), which the study cannot reach: a chunk carries one tag, and `learnStore` learns each chunk once (`ListRecallStudy.java` lines 206-229).
+- The rows were learned with eq 3's term off. Turning the term on during the store, at full f1, gave rows under which 0 of 80 lists replay exactly (Key
+  Discovery 13); at the print's gate it was not run.
 - The bar is measured on n = 6 items. Other field sizes are not measured (Critical Assumption 11).
 - The store and recall run in float with no measured change in result (Key Discovery 3), and the step loops allocate nothing (Key Discovery 8).
 - The store's gate is the learner's commitment. Any change to the learner changes which chunk learns a list, and so changes the bar. The bar must be
@@ -487,10 +492,12 @@ has no item-set lookup and a cue plateau from 1e-5 to 100 (Key Discovery 4). Run
   draws with every list exact are reported beside the interval (30 of 30 in runs 2 and 3).
 - **Risk**: The bar's result depends on the teacher naming each list by its index, and recognition without a teacher is weaker. **Mitigation**: The
   frozen-field recognition (269 of 300) is reported beside the bar, not counted in it, and its gap is tracked as lamina-kz3.
-- **Risk**: The rows are valid only while eq 3's term is off at store time. **Mitigation**: `ListStore` builds its circuit with the top-down term off
-  (`withTopDown(false)`, `ListStore.java` line 177), the lever that turns it on (`learnTopDown`) is off by default, and the default path matches
-  `run3/draws.tsv` on the bar's first 3 draws (`topdown/offcheck`). Learning-time top-down in the modulatory ART-matching form is lamina-uii, and
-  its rows would need their own bar (Scope Verification).
+- **Risk**: The rows were learned with eq 3's term off, and with the term on at full f1 they replay no list exactly (Key Discovery 13). **Mitigation**: The term that matters is the one `learnTopDown` adds to layer 6 at each step, and `learn` never adds it: it
+  passes a null feed (`ListStore.java` line 172, `fixedPoint(list, window, stepsPerUnit, null, null)`). `withTopDown(false)` (line 177) only switches off
+  the circuit's own chunk term, which is negligible here (C near 1e-7, Gap 1). The reduced bar in the default suite (`ListRecallStudyTest.reducedBar`) scores
+  replay from `learn`'s rows; that it would fail if the term were turned on is inferred, not mutation-tested. The default path matched `run3/draws.tsv` on the
+  bar's first 3 draws at the revision of the top-down run (`topdown/offcheck`). Learning-time top-down in the modulatory ART-matching form is lamina-uii,
+  and its rows would need their own bar (Scope Verification).
 - **Risk**: The bar is outside CI, so a change can break it without a failing build. **Mitigation**: Day 2 Operations names the default-suite tests
   that protect the bar's parts, and the run that protects the full bar.
 
@@ -498,10 +505,10 @@ has no item-set lookup and a cue plateau from 1e-5 to 100 (Key Discovery 4). Run
 
 - A cue too weak to bring the cued cell's c to about 1e-6 (f1's half-point) reads nothing back: a cue of I = 1e-9 held 15 units replays 0 of 80
   lists, and I = 1e-5 replays all 80 (`docs/list-store-recall/README.md`, lever table and the paragraph after it;
-  `ListStoreTest.aWeakCueReadsNothingBack`). The edge is on the cue's size, not its duration: once c is past about 1e-3 the cell holds after release
-  (Technical Design), and holding the cue 2 units replays 80 of 80.
-- A store written with eq 3's term on at full f1 reads back nothing: 0 of 80 exact in the top-down run, with or without noise (Key Discovery 13). The
-  bar catches it, because it scores replay.
+  `ListStoreTest.aWeakCueReadsNothingBack`). The edge is c reaching 1e-6 within the hold. Once c is past about 1e-3 the cell holds after release
+  (Technical Design), and holding the cue 2 units (I = 1) replays 80 of 80.
+- A store written with eq 3's term on at full f1 replays no list exactly (0 of 80 in the top-down run, with or without noise; Key Discovery 13). The bar
+  would show it, because it scores replay (inferred: the bar was not run on such rows).
 - A draw that does not settle within 40 passes (`ListRecallStudy.MAX_PASSES`, line 42) is trained to the cap and still scored: its lists with a
   committed chunk are cued, a list with none counts as a miss, and the draw is reported (`settled` in `draws.tsv`, "unsettled draws" in `study.log`).
   It is not excluded and not rerun, and the verdict counts every list of every draw (`ListRecallStudy.bar`). Runs 1 to 3 had none in 30 draws, and the
@@ -514,9 +521,9 @@ has no item-set lookup and a cue plateau from 1e-5 to 100 (Key Discovery 4). Run
 
 ### Prerequisites
 
-- [x] The verified Critical Assumptions (1 to 6) are confirmed by the run, test or source reading named in each line.
-- [ ] The assumed Critical Assumptions (7 the cue's form, 8 the splitting, 10 rest between presentations, 11 scope beyond n = 6, and 12 gains beyond
-  n = 6) remain open. They are named and are not required for the bar to stand. Each is a limit on the claim, not a step in the build.
+- [x] The verified Critical Assumptions (1 to 6 and 12) are confirmed by the run, test or source reading named in each line.
+- [ ] The assumed Critical Assumptions (7 the cue's form, 8 the splitting, 10 rest between presentations, and 11 scope beyond n = 6) remain
+  open. They are named and are not required for the bar to stand. Each is a limit on the claim, not a step in the build.
 - [!] Critical Assumption 9, that omitting eq 3's term during the store leaves the rows unchanged, is refuted (Key Discovery 13). The bar stands on the
   omission as a departure (Engineered departures, 3), with the limits Key Discovery 13 states, and not on its neutrality.
 
@@ -576,7 +583,7 @@ The same bar on the float code, rev 639fe00 (which contains 823144f). Result in 
 #### Step 1: the lever
 
 `ListStore.learnTopDown` and `ListRecall.cuedF1` keep eq 3's term on during a presentation, fed by the committed chunk cell's f1. `ListRecallStudy topdown` and
-`run.sh topdown` run it. It is off by default and the default path is unchanged. Its test is
+`run.sh <tag> 8 topdown` run it. It is off by default and the default path is unchanged. Its test is
 `ListStoreTest.theTopDownLeverIsTheDefaultPathAtZeroAndChangesTheRowAtOne`. Commit e8956af.
 
 #### Step 2: the run
@@ -597,7 +604,7 @@ Rerunning the bar. From the repository root, under `lab-remote`, in the backgrou
 
     lab-remote -c lab-m --fetch target/list-store-recall/<tag> -- bash docs/list-store-recall/run.sh <tag> 8 > lab-out/list-store-recall-<tag>.log 2>&1
 
-`run.sh` with the mode `sweep` reruns the lever sweep (`ListRecallStudy sweep`). The mode `topdown` reruns the check of Critical Assumption 9: seeds 11
+The form is `run.sh <tag> [threads] [mode]`. The mode `sweep` reruns the lever sweep (`ListRecallStudy sweep`). The mode `topdown` reruns the check of Critical Assumption 9: seeds 11
 to 18 with eq 3's term on and off during the store (`ListRecallStudy topdown`), then the bar's first 3 draws on the revision, to compare with
 `run3/draws.tsv`. The mode `bar` is the default and runs the declared protocol. The
 rev of the run is written to `host.txt`, and the per-draw records to `draws.tsv`. A new run is a new directory under `docs/list-store-recall/`.
@@ -606,8 +613,9 @@ What protects the bar outside CI. The full bar is slow-tagged (`ListRecallStudyT
 it runs only by hand. The default suite protects its parts: `ListRecallStudyTest` (a reduced bar of 3 draws of 6 lists over 5 items, with both
 controls), `ListStoreTest` (the fixed point, the single-chunk rule, the cue plateau, the float mean, the allocation check, the top-down lever, the open-loop guard and
 the cell's hold after release) and `Kg14ListCapTest` (the default field's description is unchanged). A change to the learner, the field, the store or the
-recall, including any change that lets layer 6 reach the field, reruns `run.sh bar` before it lands, and the new run
-is recorded in `docs/list-store-recall/`. The sweep protects the cue and the other levers; a change to any lever reruns the sweep.
+recall, including any change that lets layer 6 reach the field, reruns `run.sh <tag> 8 bar` before it lands, and the new run
+is recorded in `docs/list-store-recall/`. The sweep protects the cue and the other levers; a change to any lever reruns the sweep. Run 3 (rev 639fe00) predates b8abbbe, which changed
+`ListRecall.run`, and the bar has not been rerun since; the guard and the reduced bar are the coverage since.
 
 ### Day 2 Operations table
 
@@ -619,15 +627,18 @@ is recorded in `docs/list-store-recall/`. The sweep protects the cue and the oth
 ### Test Plan
 
 Default suite (runs in CI): `ListRecallStudyTest` (the reduced bar, with the M = 0 and unlearned-chunk controls, and the bar's draw and stopping
-tests), `ListStoreTest` (the eq 9 fixed point, the one-chunk rule, the weak-cue case, the float mean against the double average, the allocation
+tests), `ListStoreTest` (the eq 8 fixed point, the one-chunk rule, the weak-cue case, the float mean against the double average, the allocation
 check on both step loops, the top-down lever `ListStore.learnTopDown` fed by `ListRecall.cuedF1`, the open-loop guard
 `theFieldDoesNotDependOnLayer6`, and the cell's hold after release), and `Kg14ListCapTest` (the default field's description unchanged; the field of 5; six items
-in a chunk refused). The default-suite tests do not run the top-down check of Critical Assumption 9, which is `run.sh topdown`, by hand.
+in a chunk refused). The default-suite tests do not run the top-down check of Critical Assumption 9, which is `run.sh <tag> 8 topdown`, by hand.
 
 Slow, by hand (outside CI): `ListRecallStudyTest#theBar`, run with `-Dsurefire.excludedGroups=none` on a lab host. The record is the run directory.
-The sweep is `run.sh sweep`.
+The sweep is `run.sh <tag> 8 sweep`.
 
-The run that protects the bar outside CI is `docs/list-store-recall/run3` at rev 639fe00, with the commands above.
+The run that protects the bar outside CI is `docs/list-store-recall/run3` at rev 639fe00, with the commands above. Run 3 predates b8abbbe, which changed
+`ListRecall.run` (an overload with a null-checked field trace); the bar has not been rerun since. The coverage since is the open-loop guard and the reduced bar
+in the default suite. From the diff, the null path writes nothing to the field or to layer 6, so no change in the bar's result is expected; that is inferred,
+not measured.
 
 ## Validation
 
@@ -654,7 +665,7 @@ differ by 2.7 to 3.5 times the largest tap, replay 0 of 80, in the regime that d
 the Decision Rationale's list of fixes, departure 3's authority, the fixed-point conditions in Technical Design, departure 2 and Alternative 2, the
 Risks, the Failure Modes, the Prerequisites and the Assumption Verification. Key Discovery 11 gave a pass range that `run3/draws.tsv` contradicts (the
 census of its 30 rows gives 5 to 33), and a count of committed chunks per list that no record shows; both are replaced by the census. No other
-contradiction is found.
+contradiction was found among the sites this revision touched; the rest of the document was not re-audited for contradictions.
 
 ### Assumption Verification
 
@@ -679,12 +690,13 @@ The bar is the Minimum Viable Validation and is in scope. It is measured for n =
 no twins (lists that share one item set). Repeats, twins and other field sizes are not in this RDR. Prefix completion is not built (Briefly Rejected).
 The frozen-field recognition gap is the learner's (lamina-kz3) and is not in this RDR's scope.
 
-Rows are written once, after the learner has settled, from its final tag table (`ListRecallStudy.java` line 200 and `learnStore`, lines 206-229). There is
+Rows are written once, after training stops (settled, or the 40-pass cap), from its final tag table (`ListRecallStudy.java` line 200 and `learnStore`, lines 206-229). There is
 no online interleaving of the learner and the store, and no handling of a row made stale if the learner later moves a tag. `ListStore.put` (lines
-145-159) replaces a chunk's row without notice when the new list has the same item set in a different order, and refuses another item set; the bar's
-lists cannot reach the first case, because no two share an item set. The store is an offline write from the learner's final state, not a gate on learning.
+145-159) replaces a chunk's row without notice when the new list has the same item set in a different order, and refuses another item set; the study
+cannot reach the first case, because a chunk carries one tag and `learnStore` learns each chunk once. The store is an offline write from the learner's final state, not a gate on learning. A draw that hit the cap is written from its tags at the cap.
 
-Deferred to lamina-uii ([roadmap item 3](../research/cortical-stack/ROADMAP.md#item-3), lines 57-71 of `ROADMAP.md`): learning-time top-down in the
+Deferred to lamina-uii ([roadmap item 3](../research/cortical-stack/ROADMAP.md#item-3), lines 57-73 of `ROADMAP.md`, whose "Ownership" paragraph records it,
+and the notes of the bead lamina-uii, appended 2026-12-12 with the same statement): learning-time top-down in the
 modulatory ART-matching form, a top-down term that primes a cell and does not drive it alone ([art-matching.md](../research/cortical-stack/art-matching.md),
 sections 1 and 3), and the loop from layer 6 back to the chunk cells. Refuted here and not deferred: eq 3's non-modulatory term at full f1 during the
 store (Key Discovery 13). The recall run treats KG14's field as open loop, so that one run of the field serves every readout.
@@ -715,7 +727,7 @@ RDR says so rather than adding fields beyond it.
 
 - The chunks come from KG14's field, with the learner's commitment as the outstar's gate (departure 1).
 - The read-back cell is KG14's committed chunk cell, not LIST PARSE's (departure 5; Alternative 6 for the superseded route).
-- The rows are set to the fixed point of eq 9 over the window, not integrated at an unprinted a2 (departure 2).
+- The rows are set to the fixed point of eq 8 over the window, not integrated at an unprinted a2 (departure 2).
 - The store and recall run in FP32, with a Kahan-compensated outstar and no kit change (State in FP32).
 - The declared cue is I = 1 held 15 units, and b = .7 (Key Discoveries 4 and 5).
 - Eq 3's term is off while a list is stored (departure 3). It is a departure whose neutrality is refuted (Key Discovery 13), not a reading of G08.
@@ -726,7 +738,7 @@ RDR says so rather than adding fields beyond it.
 `docs/list-store-recall/README.md` and its run and sweep records; `docs/research/cortical-stack/ROADMAP.md`, roadmap items 2 and 3, and
 `docs/research/cortical-stack/art-matching.md`; T2
 `lamina/design-list-store-recall`; RDR-093, RDR-094, RDR-095, RDR-099 (the learner, Q1 of its Decisions), RDR-100; Grossberg and Pearson 2008
-(TR-06-002 in T3, G08); Kazerounian and Grossberg 2014 (KG14, in T3); `docs/masking-field/listparse-2008-port.md`.
+(in T3, G08; equation numbers as in the chunks named at the definition of G08); Kazerounian and Grossberg 2014 (KG14, in T3); `docs/masking-field/listparse-2008-port.md`.
 
 ## Revision History
 

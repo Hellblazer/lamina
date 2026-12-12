@@ -58,6 +58,8 @@ Status: done. The FP32 change is in commit 823144f. Run 3 is in commit cb3b372. 
 
 Laminar resonance between list chunks and working memory (lamina-uii). Give each KG14 chunk habituative gates on its own bottom-up and top-down pathways. These are the gate-on-state form of cARTWORD eq 18 and 19, which ARTWORD uses for resonant transfer ([resonance note](../laminar/resonance.md#what-holds-list-chunk-competition-open)). Close the loop through the recall read-back of [item 2](#item-2). A chunk that resonates with working memory then stays active while the input fits. It is transferred when a later item favours a longer chunk.
 
+Ownership: this item owns learning-time top-down in the modulatory ART-matching form ([art-matching.md](art-matching.md)), and the loop from layer 6 back to the chunk cells. RDR-102 (Key Discovery 13, critical assumption 9) refuted eq 3's non-modulatory term at full f1 during the store: the learned rows differ from the default rows by 2.7 to 3.5 times the largest tap and replay falls from 80 of 80 to 0 of 80 (seeds 11 to 18; the print's gate and replay from first-pass rows were not run). `ListStoreTest.theFieldDoesNotDependOnLayer6` fails when layer 6 reaches the field, and closing the loop reruns the bar. The bead's notes record the same ownership.
+
 Capability: the laminar resonance that the direction asks for, on the circuit that stores and recalls lists.
 
 Dependencies: [item 2](#item-2). A K-record for the per-chunk gate. The transfer probe's negative result is the baseline ([transfer probe](../../cartword/capability/README.md#transfer-probe-no-resonant-transfer-in-36-conditions): cARTWORD's print has no transfer route in 36 conditions).

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # lamina-qio, the list store and recall bar (ListRecallStudy). Run from the repository root under lab-remote, in the background:
-#   lab-remote -c lab-m --fetch target/list-store-recall/<tag> -- bash docs/list-store-recall/run.sh <tag> [threads] [bar|sweep] > lab-out/list-store-recall-<tag>.log 2>&1
+#   lab-remote -c lab-m --fetch target/list-store-recall/<tag> -- bash docs/list-store-recall/run.sh <tag> [threads] [bar|sweep|topdown] > lab-out/list-store-recall-<tag>.log 2>&1
 set -euo pipefail
 ROOT=$(pwd)
 TAG=$1

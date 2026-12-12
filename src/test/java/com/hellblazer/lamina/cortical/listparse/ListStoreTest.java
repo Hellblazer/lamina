@@ -13,7 +13,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * The read-back store and cued recall (lamina-qio): the outstar row is the fixed point of eq 9 under the commitment gate, a row changes only
+ * The read-back store and cued recall (lamina-qio): the outstar row is the fixed point of eq 8 under the commitment gate, a row changes only
  * for the committed chunk, and a cued chunk replays its list through the unchanged motor side, with M zeroed and with an unlearned chunk
  * replaying nothing.
  */
@@ -57,7 +57,7 @@ class ListStoreTest {
     }
 
     /**
-     * Eq 9, {@code dM/dt = a2 g (Y - M)}, integrated over many presentations at a small a2 reaches the gate-weighted time average
+     * Eq 8, {@code dM/dt = a2 g (Y - M)}, integrated over many presentations at a small a2 reaches the gate-weighted time average
      * {@code ∫ g Y dt / ∫ g dt}, which is what {@code learn} sets in one presentation; a2 is not what the row depends on.
      */
     @Test

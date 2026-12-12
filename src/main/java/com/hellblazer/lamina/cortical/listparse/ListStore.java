@@ -8,7 +8,7 @@ import java.util.function.DoubleUnaryOperator;
 
 /**
  * The read-back store of list recall (lamina-qio, RDR-102): the outstar {@code M} from list chunks into LIST PARSE layer 6
- * (Grossberg &amp; Pearson 2008, eq 3's term {@code Σ_j f1(C_j) M_ji}, learned by eq 9, {@code dM_ji/dt = a2 g_j [Y_i - M_ji]}), with
+ * (Grossberg &amp; Pearson 2008, equation numbers of the TR-08-002 manuscript, as in {@code ListParseParams}: eq 3's term {@code Σ_j f1(C_j) M_ji}, learned by eq 8, {@code dM_ji/dt = a2 g_j [Y_i - M_ji]}), with
  * the gate {@code g_j} taken from KG14's commitment instead of {@code f2(C_j)}.
  *
  * <p>Why the gate changes. The printed gate is {@code f2(C_j)} of LIST PARSE's own chunk field. That field holds {@code C} near
@@ -17,10 +17,10 @@ import java.util.function.DoubleUnaryOperator;
  * it ({@link com.hellblazer.lamina.cortical.match.IdentityTags}); {@code g_j} is 1 for that chunk while the list's presentation
  * runs, over the {@link Window}, and 0 for every other chunk. The row of any other chunk is not touched.
  *
- * <p>Why the fixed point. Under repeated presentations of one list with the gate open over the window, eq 9 converges to
+ * <p>Why the fixed point. Under repeated presentations of one list with the gate open over the window, eq 8 converges to
  * {@code M*_ji = ∫ g Y_i dt / ∫ g dt}, whatever {@code a2} is; {@code a2} is not printed, and at a gate of 1e-6 it would have to be
  * 1e5 to 1e6. The row is set to that fixed point from one presentation (an engineered departure; {@link #fixedPointIsEq9sLimit} is the
- * check that eq 9 integrated explicitly reaches it). A later presentation of the same chunk's list replaces the row: a chunk holds one
+ * check that eq 8 integrated explicitly reaches it). A later presentation of the same chunk's list replaces the row: a chunk holds one
  * list.
  *
  * <p>The presentation is the store of eq 2 and eq 3 with {@code Σ f1 M} omitted, as G08's simulations of novel sequences omit it
@@ -97,7 +97,7 @@ public final class ListStore {
 
     /**
      * Learn {@code list} into KG14 chunk {@code chunk}'s row: present it to the store (eqs 2 and 3, no top-down) at
-     * {@code stepsPerUnit}, with the gate of chunk {@code chunk} open over {@code window}, and set the row to the fixed point of eq 9.
+     * {@code stepsPerUnit}, with the gate of chunk {@code chunk} open over {@code window}, and set the row to the fixed point of eq 8.
      * A chunk that already has a row has it replaced.
      */
     public void learn(int chunk, int[] list, Window window, int stepsPerUnit) {
@@ -114,7 +114,7 @@ public final class ListStore {
      * Study lever (lamina-qio, RDR-102 critical assumption 9), off unless this is called: learn {@code list} into KG14 chunk {@code chunk}'s row
      * with eq 3's top-down term {@code Σ_j f1(c_j) M_ji} on during the presentation, fed from the row as it is learned. Only the committed chunk's
      * cell is read (the others are not the list's): {@code f1At} gives its f1 at a time in units from the first onset, and {@code M_j} is the
-     * chunk's current row, held for a presentation (eq 9's rate is slow against a presentation) and replaced by the fixed point of that
+     * chunk's current row, held for a presentation (eq 8's rate is slow against a presentation) and replaced by the fixed point of that
      * presentation, from the A.5 initial weight; presentations repeat until no tap changes by more than {@code tolerance} or {@code maxPasses}
      * is reached. The term enters layer 6 by operator splitting at the step, as {@link ListRecall} adds it. The row stored is the last one.
      */
@@ -160,9 +160,9 @@ public final class ListStore {
 
     /**
      * Y of the stored list over the window, as the gate-weighted time average {@code ∫ g Y dt / ∫ g dt} with g = 1 on the window: the fixed
-     * point of eq 9 for this list and gate. Floored at 1e-12 where a tap must be nonzero.
+     * point of eq 8 for this list and gate. Floored at 1e-12 where a tap must be nonzero.
      *
-     * <p>In vector form: eq 9 over the item axis is {@code M += rate (Y - M)}, one outstar row, and the time average is that law at the
+     * <p>In vector form: eq 8 over the item axis is {@code M += rate (Y - M)}, one outstar row, and the time average is that law at the
      * rate {@code 1/k} on the k-th open step ({@link #outstar}), a float running mean. Its increments (about 1e-7 at 200,000 open steps) are a few
      * ulps of the row, and rounding them one way each step drifts the mean (3e-5 of the row measured), so the update carries a Kahan
      * compensation, as the kit's outstar does in COMPENSATED mode (K60). The row, its compensation, the circuit and the protocol buffer are
@@ -210,7 +210,7 @@ public final class ListStore {
     }
 
     /**
-     * Eq 9 integrated explicitly, {@code dM/dt = a2 g (Y - M)}, over {@code presentations} identical presentations: the check that
+     * Eq 8 integrated explicitly, {@code dM/dt = a2 g (Y - M)}, over {@code presentations} identical presentations: the check that
      * {@link #fixedPoint} is its limit. Returns M after the last presentation, started from the initial weight.
      */
     float[] fixedPointIsEq9sLimit(int[] list, Window window, int stepsPerUnit, float a2, int presentations) {
@@ -242,7 +242,7 @@ public final class ListStore {
     }
 
     /**
-     * One step of eq 9 for a row at a gate of 1, over the item axis: {@code M_i += rate (Y_i - M_i)}, in place, in float, the increment added
+     * One step of eq 8 for a row at a gate of 1, over the item axis: {@code M_i += rate (Y_i - M_i)}, in place, in float, the increment added
      * with a Kahan compensation {@code lo} (the error of the last add, carried into the next).
      */
     private void outstar(float[] m, float[] lo, ListParseKitCircuit circuit, float rate) {
