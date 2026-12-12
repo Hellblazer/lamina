@@ -474,7 +474,7 @@ Eight draws on seeds 11 to 18, not among the bar's seeds, trained once, with one
 The bar on the revised design, same draws and protocol. Result in Key Discovery 2. Commit bbbf529 records run 2 and the old and new results side
 by side.
 
-### Phase 3: FP32 (roadmap item 2 of `docs/research/cortical-stack/README.md`)
+### Phase 3: FP32 (roadmap item 2 of `docs/research/cortical-stack/ROADMAP.md`)
 
 #### Step 1: the float store and recall
 
@@ -484,7 +484,7 @@ check. Commit 823144f. The RDR records the change and its reasons in "State in F
 #### Step 2: run 3
 
 The same bar on the float code, rev 639fe00 (which contains 823144f). Result in Key Discovery 3. Commit cb3b372 records run 3. The roadmap item
-2 in `docs/research/cortical-stack/README.md` cites this run as its falsifier test.
+2 in `docs/research/cortical-stack/ROADMAP.md` cites this run as its falsifier test.
 
 ### Day 2 Operations
 
@@ -592,6 +592,6 @@ RDR says so rather than adding fields beyond it.
 
 ## References
 
-`docs/list-store-recall/README.md` and its run and sweep records; `docs/research/cortical-stack/README.md`, roadmap item 2; T2
+`docs/list-store-recall/README.md` and its run and sweep records; `docs/research/cortical-stack/ROADMAP.md`, roadmap item 2; T2
 `lamina/design-list-store-recall`; RDR-093, RDR-094, RDR-095, RDR-099 (the learner, Q1 of its Decisions), RDR-100; Grossberg and Pearson 2008
 (TR-06-002 in T3, G08); Kazerounian and Grossberg 2014 (KG14, in T3); `docs/masking-field/listparse-2008-port.md`.
