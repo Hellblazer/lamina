@@ -18,3 +18,5 @@ __pycache__/
 
 # lab-remote output
 lab-out/
+lab-out-*.log
+.serena/
