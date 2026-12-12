@@ -53,8 +53,13 @@ its C^L is the largest of the seven at 600 ms (the figures' horizon) and above g
 Trials. Item durations are drawn uniformly from 40 to 60 ms and the gaps between items from 0 to 10 ms (the figures use 50 and 0).
 Trial i of a test is drawn from a seed mixed from the test name and i, so a longer run contains the shorter. Words alternate by
 trial. Noise is one of two forms, both the paper's: DET, every item at one fifth of the amplitude (the paper's stated equivalent,
-OR-5); RANDOM, one randomly chosen feature at full amplitude on every integration step, which is the paper's own noise
-(Sec. IV D 1: at each integration time step one randomly chosen acoustic feature is stimulated).
+OR-5); RANDOM, one randomly chosen feature at full amplitude, which is the paper's own noise (Sec. IV D 1: at each
+integration time step one randomly chosen acoustic feature is stimulated). The paper gives no step, and one draw per Euler step
+makes the noise intensity a function of dt (the asymmetry it leaves between the chunks has a standard deviation that scales as the
+square root of dt). Open reading OR-19: each draw is held for 0.0025 model units, OR-4's step, so at the production dt every step
+draws afresh, as the first scoring did, and at a smaller step the integrated variance of the noise is unchanged
+(`CartwordCapabilityTest.randomNoiseIntegratedVarianceDoesNotDependOnTheStep`). The first scoring and every record below were made
+at dt = 0.0025 and stand. OR-19 is recorded here; the OR list in RDR-093 is not amended.
 
 Statistic. Wilson 95% interval of the pass proportion k/n. Bar: 0.90. PASS when the interval's lower end is at least 0.90, FAIL when
 its upper end is below 0.90. Otherwise another round of 50 trials is drawn (25 pairs for W3), up to 400. Looks are at most eight; every
@@ -108,7 +113,10 @@ decides. Restored items are first perceived after the final item's onset in 50 o
 
 The chunk that leads when the final item starts wins. Among RANDOM-noise W2a trials at A, the leader of chunks 6 and 7 at the final
 item's onset is the winner at 600 ms in 38 of 50; at P in 50 of 50. The count of noise draws on items 2 against 4 does not predict
-the winner (22 of 50 at A, 30 of 50 at P), so the lead is not the visible noise bias on the middle item. Under DET noise the two chunks
+the winner (22 of 50 at A, 30 of 50 at P, the first scoring's diagnostic, which compared the wrong quantity). The lead is a noise bias, but it is the drive the
+working memory sends the two chunks that carries it: the sign of 0.1 (X2 - X4) + 0.05 (X3 - X5) at the final item's onset (X the working-memory
+activities of items 2 to 5) names the winner in 35 of the 38 trials at A that chunk 6 or 7 wins and in 44 of 50 at P (the harness now reports it;
+over the 100 declared trials 0 to 99, 74 of the 80 at A and 88 of 100 at P). Under DET noise the two chunks
 are exactly tied at the final onset and the final item breaks the tie. In the trace of one RANDOM trial at A (seed 1) chunk 7 leads
 0.184 to 0.142 at 100 ms, the final item "3" starts at 98 ms, and chunk 7 reaches 0.72 at 120 ms while item 3 (X_3) has reached only
 0.0095: the chunks lock in within about 20 ms of a small lead, the item cells integrate over about 100 ms, so the final item arrives
@@ -129,6 +137,45 @@ broader draw than the paper's evidence; it is recorded as a failure of the decla
 A 50 ms noise burst alone raises chunks 6 and 7 to 0.84 at A and 0.76 at P, and at A some item reaches the percept threshold in 50 of 50
 trials (item 1, 0.57 at 340 ms, in a DET trace), because chunks 6 and 7 both contain item 1 and feed it back. Whether a noise burst should
 leave the chunks silent is not a claim the paper makes; the zero-input case (W4c) is exact.
+
+### Model properties (audit of 2026-12-12)
+
+W2a-R and W3-R, W2c and W4b were traced to their mechanisms. Each is a property of the printed model and its readings, not of the port:
+the kit's eq 17 (the chunk drive, at readings A and P), eq 19 (the habituative gate Z^L) and eq 13 (the item top-down term)
+were compared with a hand evaluation of the printed forms in double precision, and the largest difference in dC/dt, dZ^L/dt and dY/dt
+is 1.2e-5, 2.4e-5 and 1.2e-5. No scored verdict changes with the account below.
+
+W2a-R and W3-R. Chunks 6 and 7 start from a symmetric state, and the shared item 1 and the competition between them amplify any
+asymmetry in what the items send them, down to a relative 1e-6; the first chunk to lead keeps the lead. Under DET noise the two chunks
+see bit-identical arithmetic, so the final item breaks an exact tie, which is why DET passes. Give the DET noise a relative bias of
+1e-6 toward the rival word's middle item and restoration at A falls to 43 of 50 (P 47 of 50); at 1e-4 it falls to 2 of 50 (P 0 of 50), the rival
+winning 48 of 50 (P 50 of 50). The random noise leaves an asymmetry in the chunk drive with a standard deviation of 3.2e-4 at the production step. The winners over the 100 declared
+trials at A are the word's chunk 28, the rival's chunk 52 and a singleton 20: the singleton of the final item masks its own word's chunk with
+coefficient 1 + |K n J| = 2 and the rival chunk with 1. Printing eq 17's masking sum over every K (the print, in place of OR-7's K != J) is
+worse: 0 of 100 restored at A and at P. The step of the harness's noise was not the cause. With one draw per Euler step the count restored
+at A over 100 trials ran 28, 35, 33, 38 and 37 across dt from 0.0025 down to dt/16, as the asymmetry's standard deviation fell from
+3.22e-4 to 0.96e-4; with each draw held for OR-19's 0.0025 units it is 28, 27 and 28 at dt, dt/2 and dt/4 (P 51, 50, 50), and W3-R is 0 of 25 pairs at every step.
+
+W2c. The word chunk wins under silence only when the final item starts early enough. Deterministic, at fixed 50 ms items, the word chunk wins
+for a final onset up to 102 ms at A and the final item's singleton 1 from 104 ms; at P the word chunk wins up to 120 ms and singleton 3
+from 122. The word chunk takes off near 140 ms. At a C^L_6 of about 0.7 eq 19's mu C^2 term depletes the chunk's gate Z^L_6 from 1 to 0.05 in about 50 ms,
+and a second race at 320 to 400 ms decides (chunk 6 with b 0.16 and self term 0.02 against singleton 3 with b 0.46). At A with the onset at 102 ms,
+chunk 6 is 0.257 and singleton 3 is 0.143 at 360 ms; with the onset at 104 ms they are 0.143 and 0.327. The singleton then habituates and singleton 1, whose gate has
+recovered to 0.33, wins at 600 ms. Holding Z^L of chunks 6 and 7 at 1 makes the word chunk win at every onset from 60 to 150 ms at both
+readings; holding Z^L_3 at 1 gives singleton 3 the win, and holding Z^XL at 1 gives singleton 1.
+
+W4b. A burst of noise with no item makes a chunk and a percept. In the deterministic burst at A every item activity X becomes equal, about 0.1 by 300 ms,
+through the loop between Y and X and the item input C^I. Chunks 6 and 7 rise to 0.356, because a size-3 chunk gets the same bottom-up sum as a singleton
+(7 X) and three times the self term, and their top-down signal through the shared item 1 is three times that of the other items, which opens the percept
+there (C^I_1 0.567). With the top-down of chunks 6 and 7 both cut, C^I peaks at 0.182 and the chunks still rise to 0.344: the percept comes from the
+feedback, the chunks from the bottom-up. Cutting only chunk 6's top-down splits the chunks 0.69 and 0.39 and no item is perceived. In the random burst
+(seed 1, A) one chunk locks in: C^L_6 reaches 0.834 and items 1, 2 and 3 are perceived (0.51), the whole word of the chunk that won; cutting chunk 6's top-down leaves no percept.
+So the deterministic burst opens the percept through the shared item 1, and the random burst restores the whole word of the chunk that locked in.
+
+The harness changes of the same audit. The random noise is held for OR-19 (above); the W2a diagnostic compares the weighted drive in place of the draw
+counts; and the W4a bounds check reads the current buffer of each module, where it had read the buffer captured before the run, which the integrator
+swaps every step. The scores were run again at A and P on the changed harness (`out/recheck-ap.tsv`): every k, n, interval and verdict of `out/verdicts.tsv` at A and P is reproduced,
+including W4a's worst excursions (0 at A, 7.85e-4 at P). Only the diagnostic column of the W2a random rows differs, as above.
 
 ## Departures (RDR-100)
 

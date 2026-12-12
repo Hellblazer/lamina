@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package com.hellblazer.lamina.cortical;
 
+import com.hellblazer.lamina.cortical.cartword.CartwordCapability;
 import com.hellblazer.lamina.cortical.cartword.CartwordCircuit;
 import com.hellblazer.lamina.cortical.cartword.CartwordProtocol;
 import com.hellblazer.lamina.cortical.cartword.ChunkCode;
@@ -324,8 +325,9 @@ class CartwordFigs567Test {
     static final int SEEDS = 20;
 
     /**
-     * Fig 6 or 7 with random noise: at each step of the noise segment one feature, drawn uniformly, gets the full
-     * amplitude (p. 449), instead of every feature getting a fifth. Seeded per run.
+     * Fig 6 or 7 with random noise: during the noise segment one feature, drawn uniformly, gets the full amplitude
+     * (p. 449), instead of every feature getting a fifth. The draw is held for {@code CartwordCapability.NOISE_HOLD}
+     * (OR-19), which is one step at OR-4's dt, so the intensity does not depend on the step. Seeded per run.
      */
     static double[][] recordRandomNoise(CartwordProtocol p, long seed) {
         SplittableRandom rng = new SplittableRandom(seed);
@@ -334,12 +336,26 @@ class CartwordFigs567Test {
         double[][] out = new double[601][COLS];
         float[] s = new float[CartwordCircuit.MEMBER_STATE];
         float[] in = c.input();
+        double holdMs = (double) CartwordCapability.NOISE_HOLD * p.msPerUnit();
+        long[] slotOf = new long[p.segments().size()];
+        int[] feature = new int[slotOf.length];
+        java.util.Arrays.fill(slotOf, Long.MIN_VALUE);
         for (long step = 0; step <= 600L * per; step++) {
             float ms = p.ms(step);
             for (int i = 0; i < ChunkCode.ITEMS; i++) in[i] = 0f;
-            for (CartwordProtocol.Segment g : p.segments()) {
+            for (int k = 0; k < slotOf.length; k++) {
+                CartwordProtocol.Segment g = p.segments().get(k);
                 if (g.fromMs() <= ms && ms < g.toMs()) {
-                    in[g.item() == CartwordProtocol.NOISE ? rng.nextInt(ChunkCode.ITEMS) : g.item()] += p.amplitude();
+                    if (g.item() == CartwordProtocol.NOISE) {
+                        long slot = (long) Math.floor(ms / holdMs + CartwordCapability.SLOT_GUARD);
+                        if (slot != slotOf[k]) {
+                            slotOf[k] = slot;
+                            feature[k] = rng.nextInt(ChunkCode.ITEMS);
+                        }
+                        in[feature[k]] += p.amplitude();
+                    } else {
+                        in[g.item()] += p.amplitude();
+                    }
                 }
             }
             c.step(p.dt());

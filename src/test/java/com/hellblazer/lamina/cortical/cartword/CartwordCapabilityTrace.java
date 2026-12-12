@@ -59,7 +59,7 @@ public final class CartwordCapabilityTrace {
         CartwordCircuit c = s.circuit().apply(1);
         t.begin();
         int spm = Math.round(1f / (CartwordProtocol.DT * CartwordProtocol.MS_PER_UNIT));
-        System.out.println("segments " + t.segments + " noiseCounts(2,4) at end below");
+        System.out.println("segments " + t.segments);
         System.out.println("ms\tC^L 1..7\tC^I 1..5\tX 1..5");
         for (long step = 0; step < 600L * spm; step++) {
             float ms = (float) ((double) step / spm);
@@ -76,6 +76,5 @@ public final class CartwordCapabilityTrace {
                 System.out.println(b);
             }
         }
-        System.out.println("noise draws on item 2: " + t.noiseCount2 + ", item 4: " + t.noiseCount4);
     }
 }

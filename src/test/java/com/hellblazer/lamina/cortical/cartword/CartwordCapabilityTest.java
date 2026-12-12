@@ -43,6 +43,66 @@ class CartwordCapabilityTest {
         }
     }
 
+    /** The integral over a 50 ms noise segment of the input to item 0, for one seed, at steps per ms {@code spm}. */
+    private static double noiseIntegral(long seed, int spm, boolean perStep) {
+        CartwordCapability.Trial t = new CartwordCapability.Trial();
+        t.noise = CartwordCapability.Noise.RANDOM;
+        t.segments.add(new CartwordProtocol.Segment(0, 50, CartwordProtocol.NOISE));
+        t.noiseSeed = seed;
+        t.begin();
+        java.util.SplittableRandom old = new java.util.SplittableRandom(seed);
+        float[] in = new float[ChunkCode.ITEMS];
+        double dtUnits = 1.0 / (spm * CartwordProtocol.MS_PER_UNIT), sum = 0;
+        for (long step = 0; step < 50L * spm; step++) {
+            if (perStep) {
+                in[0] = old.nextInt(ChunkCode.ITEMS) == 0 ? 1f : 0f;
+            } else {
+                t.write((float) ((double) step / spm), 1f, in, 0, 1);
+            }
+            sum += in[0] * dtUnits;
+        }
+        return sum;
+    }
+
+    private static double variance(int spm, boolean perStep) {
+        int n = 400;
+        double m = 0, m2 = 0;
+        for (int i = 0; i < n; i++) {
+            double v = noiseIntegral(1000L + i, spm, perStep);
+            m += v;
+            m2 += v * v;
+        }
+        m /= n;
+        return m2 / n - m * m;
+    }
+
+    /**
+     * OR-19: the random noise is held for a fixed time, so the variance of its integrated input is the same at dt and
+     * at dt/2 (and, with the same draws held, so is the integral itself). Control: one draw per step, the form the
+     * harness had, halves the variance when the step halves.
+     */
+    @Test
+    void randomNoiseIntegratedVarianceDoesNotDependOnTheStep() {
+        int spm = Math.round(1f / (CartwordProtocol.DT * CartwordProtocol.MS_PER_UNIT));
+        for (long seed = 1; seed <= 20; seed++) {
+            assertEquals(noiseIntegral(seed, spm, false), noiseIntegral(seed, 2 * spm, false), 1e-6, "seed " + seed);
+        }
+        double v1 = variance(spm, false), v2 = variance(2 * spm, false);
+        assertTrue(v1 > 0, "non-vacuity: the noise integral varies, variance " + v1);
+        assertEquals(1.0, v2 / v1, 0.01, "variance at dt/2 over variance at dt");
+        double p1 = variance(spm, true), p2 = variance(2 * spm, true);
+        assertEquals(0.5, p2 / p1, 0.15, "control: a draw per step halves the variance when the step halves");
+    }
+
+    /** At the production dt the held draw is a new draw every step, so every result of the per-step form stands. */
+    @Test
+    void atTheProductionStepEveryStepDrawsAFreshFeature() {
+        int spm = Math.round(1f / (CartwordProtocol.DT * CartwordProtocol.MS_PER_UNIT));
+        for (long seed = 1; seed <= 5; seed++) {
+            assertEquals(noiseIntegral(seed, spm, true), noiseIntegral(seed, spm, false), 1e-12, "seed " + seed);
+        }
+    }
+
     /** Print is the default: the four-argument constructor and the departure constructor at PRINT agree to the bit. */
     @Test
     void printIsTheDefaultDeparture() {

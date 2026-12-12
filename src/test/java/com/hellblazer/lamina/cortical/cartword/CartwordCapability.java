@@ -87,6 +87,18 @@ public final class CartwordCapability {
 
     enum Noise {NONE, DET, RANDOM}
 
+    /**
+     * OR-19, an open reading: how long one random-noise draw is held, in model units. The paper stimulates one randomly
+     * chosen feature "at each integration time step" (Sec. IV D 1) and gives no step, so the intensity of that noise
+     * would be set by the step. The harness holds each draw for this time instead, so the integrated variance of the
+     * noise input does not depend on dt. The value is OR-4's step, which leaves every result at the production dt as
+     * it was.
+     */
+    public static final float NOISE_HOLD = 0.0025f;
+    /** The hold in ms, and the guard that keeps a slot boundary from landing a float rounding below its step. */
+    public static final double HOLD_MS = (double) NOISE_HOLD * CartwordProtocol.MS_PER_UNIT;
+    public static final double SLOT_GUARD = 0.02;
+
     /** One member's input schedule: segments, noise form, amplitude multiplier and its own noise stream. */
     static final class Trial {
         final List<CartwordProtocol.Segment> segments = new ArrayList<>();
@@ -95,24 +107,32 @@ public final class CartwordCapability {
         long noiseSeed;
         SplittableRandom rng;
         float finalOnset = Float.NaN, noiseFrom = Float.NaN, noiseTo = Float.NaN;
-        int word, noiseCount2, noiseCount4; // the word targeted, noise draws on items 2 and 4
+        int word; // the word targeted
+        private long[] slotOf; // per noise segment: the hold interval of its last draw
+        private int[] feature; // per noise segment: the feature that draw chose
 
         void begin() {
             rng = new SplittableRandom(noiseSeed);
+            slotOf = new long[segments.size()];
+            feature = new int[segments.size()];
+            java.util.Arrays.fill(slotOf, Long.MIN_VALUE);
         }
 
         void write(float tMs, float amplitude, float[] in, int b, int batch) {
             for (int i = 0; i < N; i++) in[i * batch + b] = 0f;
-            for (CartwordProtocol.Segment s : segments) {
+            for (int k = 0; k < segments.size(); k++) {
+                CartwordProtocol.Segment s = segments.get(k);
                 if (s.fromMs() <= tMs && tMs < s.toMs()) {
                     if (s.item() == CartwordProtocol.NOISE) {
                         if (noise == Noise.DET) {
                             for (int i = 0; i < N; i++) in[i * batch + b] += gain * amplitude / N;
                         } else if (noise == Noise.RANDOM) {
-                            int i = rng.nextInt(N);
-                            in[i * batch + b] += gain * amplitude;
-                            if (i == 1) noiseCount2++;
-                            if (i == 3) noiseCount4++;
+                            long slot = (long) Math.floor(tMs / HOLD_MS + SLOT_GUARD);
+                            if (slot != slotOf[k]) { // a new hold interval: draw once, keep it until the next
+                                slotOf[k] = slot;
+                                feature[k] = rng.nextInt(N);
+                            }
+                            in[feature[k] * batch + b] += gain * amplitude;
                         }
                     } else {
                         in[s.item() * batch + b] += gain * amplitude;
@@ -130,6 +150,7 @@ public final class CartwordCapability {
         final float[] firstCross = new float[N]; // ms of the first C^I_i > 0.5, or -1
         int leadAtFinal = -1; // chunk (5 or 6) with the larger C^L when the final item starts
         float leadMargin;
+        float driveAtFinal; // 0.1 (X2 - X4) + 0.05 (X3 - X5) when the final item starts: positive favours chunk 6
         float maxExceed; // largest excursion outside the declared bounds
         boolean nonFinite;
         Obs() {
@@ -223,7 +244,6 @@ public final class CartwordCapability {
         float dt = CartwordProtocol.DT;
         int spm = Math.round(1f / (dt * CartwordProtocol.MS_PER_UNIT));
         long steps = (long) (horizonMs * spm);
-        float[] lo = c.lower().state(), up = c.upper().state();
         boolean[] atFinal = new boolean[m];
         for (long step = 0; step < steps; step++) {
             float t = (float) ((double) step / spm);
@@ -235,6 +255,7 @@ public final class CartwordCapability {
                     float c7 = c.upperAt(CartwordCircuit.CL + CHUNK_OF_WORD_B, b);
                     obs[b].leadAtFinal = c6 >= c7 ? CHUNK_OF_WORD_A : CHUNK_OF_WORD_B;
                     obs[b].leadMargin = Math.abs(c6 - c7);
+                    obs[b].driveAtFinal = weightedDrive(c, b);
                 }
                 tr.write(t, s.amplitude(), c.input(), b, m);
             }
@@ -253,12 +274,24 @@ public final class CartwordCapability {
                     }
                 }
             }
-            if (checkBounds && step % 4 == 0) checkBounds(lo, up, m, obs);
+            if (checkBounds && step % 4 == 0) checkBounds(c.lower().state(), c.upper().state(), m, obs); // the buffers swap every step
         }
         for (int b = 0; b < m; b++) {
             for (int j = 0; j < C; j++) obs[b].clEnd[j] = c.upperAt(CartwordCircuit.CL + j, b);
         }
         return obs;
+    }
+
+    /**
+     * The bottom-up drive that separates chunk 6 (items 1-2-3) from chunk 7 (1-4-5): the working-memory activities
+     * X of the items they do not share, weighted by the position each holds in its word, 0.1 (X2 - X4) + 0.05 (X3 - X5)
+     * (1-based items). Its sign at the final item's onset predicts the winner in 88 to 93 of 100 random-noise trials;
+     * the draws on item 2 against item 4 do not.
+     */
+    static float weightedDrive(CartwordCircuit c, int b) {
+        float[] x = new float[N];
+        for (int i = 0; i < N; i++) x[i] = c.upperAt(CartwordCircuit.X + i, b);
+        return 0.1f * (x[1] - x[3]) + 0.05f * (x[2] - x[4]);
     }
 
     /** Declared bounds: every activity in [0, 1], C^L in [-1, 1] (inhibitory saturation 1), every gate in [0, 1]. */
@@ -368,7 +401,7 @@ public final class CartwordCapability {
         return (s, from, diag) -> {
             Trial[] tr = draw("W2" + noise, from, ROUND, (r, i) -> word(r, i % 2, noise, false, 0));
             Obs[] o = run(s, tr, HORIZON_MS, false);
-            int k = 0, chunk = 0, mid = 0, rivalFree = 0, lead = 0, leadWon = 0, noiseWon = 0;
+            int k = 0, chunk = 0, mid = 0, rivalFree = 0, lead = 0, leadWon = 0, pairWon = 0, driveWon = 0;
             for (int i = 0; i < ROUND; i++) {
                 if (restored(o[i], tr[i], s.gammaL())) k++;
                 int[] w = WORDS[tr[i].word], rv = WORDS[1 - tr[i].word];
@@ -377,11 +410,14 @@ public final class CartwordCapability {
                 if (o[i].firstCross[rv[1]] < 0f && o[i].firstCross[rv[2]] < 0f) rivalFree++;
                 if (o[i].leadAtFinal == chunkOf(tr[i].word)) lead++;
                 if (o[i].leadAtFinal == o[i].winner()) leadWon++;
-                int noiseLead = tr[i].noiseCount2 >= tr[i].noiseCount4 ? CHUNK_OF_WORD_A : CHUNK_OF_WORD_B;
-                if (o[i].winner() == noiseLead) noiseWon++;
+                int driveLead = o[i].driveAtFinal >= 0f ? CHUNK_OF_WORD_A : CHUNK_OF_WORD_B;
+                if (o[i].winner() == CHUNK_OF_WORD_A || o[i].winner() == CHUNK_OF_WORD_B) { // a singleton winner is no list chunk's
+                    pairWon++;
+                    if (o[i].winner() == driveLead) driveWon++;
+                }
             }
-            diag.append(String.format("chunkWins %d/%d, midPerceived %d, rivalSilent %d, chunkLeadingAtFinalOnset %d, winnerWasLeadAtFinalOnset %d, winnerWasNoiseLead(n2>=n4) %d; ",
-                                      chunk, ROUND, mid, rivalFree, lead, leadWon, noiseWon));
+            diag.append(String.format("chunkWins %d/%d, midPerceived %d, rivalSilent %d, chunkLeadingAtFinalOnset %d, winnerWasLeadAtFinalOnset %d, winnerIsChunk6or7 %d, ofThoseWinnerWasWeightedDriveLead %d; ",
+                                      chunk, ROUND, mid, rivalFree, lead, leadWon, pairWon, driveWon));
             return new int[] {k, ROUND};
         };
     }

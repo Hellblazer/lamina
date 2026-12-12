@@ -1,0 +1,21 @@
+test	setting	k	n	rate	wilson_lo	wilson_hi	verdict	diagnostics
+W1 word chunk wins	A	50	50	1.000	0.929	1.000	PASS	
+W2a restoration, noise deterministic 1/5	A	50	50	1.000	0.929	1.000	PASS	chunkWins 50/50, midPerceived 50, rivalSilent 50, chunkLeadingAtFinalOnset 25, winnerWasLeadAtFinalOnset 25, winnerWasWeightedDriveLead 25; 
+W2a restoration, noise random per step	A	17	50	0.340	0.224	0.478	FAIL	chunkWins 17/50, midPerceived 29, rivalSilent 29, chunkLeadingAtFinalOnset 29, winnerWasLeadAtFinalOnset 38, winnerWasWeightedDriveLead 35; 
+W2b silence, middle item never perceived	A	50	50	1.000	0.929	1.000	PASS	
+W2c silence, word chunk still wins	A	9	50	0.180	0.098	0.308	FAIL	final item onset (ms): latest win 100, earliest loss 101; 
+W3 backward effect, noise deterministic 1/5	A	50	50	1.000	0.929	1.000	PASS	pairsWithSameWinner 0/25, restoredItemFirstPerceivedAfterFinalOnset 50/50; pairsWithSameWinner 0/25, restoredItemFirstPerceivedAfterFinalOnset 50/50; 
+W3 backward effect, noise random per step	A	0	25	0.000	0.000	0.133	FAIL	pairsWithSameWinner 16/25, restoredItemFirstPerceivedAfterFinalOnset 16/16; 
+W4a bounded and finite	A	50	50	1.000	0.929	1.000	PASS	worstExcursion 0.00e+00; 
+W4b noise alone makes no chunk	A	0	50	0.000	0.000	0.071	FAIL	maxChunkActivity 0.843, trials with an item perceived 50/50; 
+W4c rest stays exactly at rest	A	35	35	1.000	0.901	1.000	PASS	
+W1 word chunk wins	P	50	50	1.000	0.929	1.000	PASS	
+W2a restoration, noise deterministic 1/5	P	50	50	1.000	0.929	1.000	PASS	chunkWins 50/50, midPerceived 50, rivalSilent 50, chunkLeadingAtFinalOnset 25, winnerWasLeadAtFinalOnset 25, winnerWasWeightedDriveLead 25; 
+W2a restoration, noise random per step	P	31	50	0.620	0.482	0.741	FAIL	chunkWins 31/50, midPerceived 31, rivalSilent 31, chunkLeadingAtFinalOnset 31, winnerWasLeadAtFinalOnset 50, winnerWasWeightedDriveLead 44; 
+W2b silence, middle item never perceived	P	50	50	1.000	0.929	1.000	PASS	
+W2c silence, word chunk still wins	P	39	50	0.780	0.648	0.872	FAIL	final item onset (ms): latest win 120, earliest loss 119; 
+W3 backward effect, noise deterministic 1/5	P	50	50	1.000	0.929	1.000	PASS	pairsWithSameWinner 0/25, restoredItemFirstPerceivedAfterFinalOnset 50/50; pairsWithSameWinner 0/25, restoredItemFirstPerceivedAfterFinalOnset 50/50; 
+W3 backward effect, noise random per step	P	0	25	0.000	0.000	0.133	FAIL	pairsWithSameWinner 25/25, restoredItemFirstPerceivedAfterFinalOnset 25/25; 
+W4a bounded and finite	P	50	50	1.000	0.929	1.000	PASS	worstExcursion 7.85e-04; 
+W4b noise alone makes no chunk	P	0	50	0.000	0.000	0.071	FAIL	maxChunkActivity 0.758, trials with an item perceived 25/50; 
+W4c rest stays exactly at rest	P	35	35	1.000	0.901	1.000	PASS	
