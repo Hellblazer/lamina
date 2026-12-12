@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 680" width="920" height="680" role="img" aria-labelledby="title desc">
+  <title id="title">Resonance and transfer: cARTWORD's print and the planned per-chunk gates</title>
+  <desc id="desc">Two panels. The top panel shows cARTWORD as printed and measured: one shared item gate feeds two list chunks, each with a self gate, and their top-down paths to working memory Y carry no gate per chunk, so the probe found no transfer. The bottom panel shows the planned design, not built: working memory X in layer 4 feeds two list chunks in layer 2/3 through a gate on each bottom-up path, and each chunk feeds Y through a gate on each top-down path. A recall read-back loop returns from the committed chunk to Y. Two phases are shown: hold while the input fits, and transfer to the longer chunk when a later item favours it. A falsifier line closes the figure.</desc>
+  <style>
+    text { font-family: -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif; fill: #1f2933; }
+    .t { font-size: 20px; font-weight: 600; }
+    .s { font-size: 13px; fill: #52606d; }
+    .lab { font-size: 13px; font-weight: 600; }
+    .small { font-size: 12px; fill: #3e4c59; }
+    .mono { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 11px; fill: #52606d; }
+    .exc { stroke: #1f5fa8; stroke-width: 1.8; fill: none; }
+    .excd { stroke: #1f5fa8; stroke-width: 1.8; fill: none; stroke-dasharray: 6 4; }
+    .mod { stroke: #7b5ea7; stroke-width: 1.8; fill: none; stroke-dasharray: 6 4; }
+    .gate { fill: #e8a33d; stroke: #9c6b1e; stroke-width: 1; }
+    .gated { fill: #fff8e6; stroke: #9c6b1e; stroke-width: 1.2; stroke-dasharray: 3 2; }
+    .cell { fill: #ffffff; stroke: #52606d; stroke-width: 1.4; }
+    .panel { fill: #fafbfc; stroke: #cbd2d9; stroke-width: 1.2; }
+    .plan { fill: #ffffff; stroke: #9aa5b1; stroke-width: 1.2; stroke-dasharray: 5 4; }
+  </style>
+  <defs>
+    <marker id="ae" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+    <marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7b5ea7"/></marker>
+  </defs>
+  <rect width="920" height="680" fill="#ffffff"/>
+
+  <text x="40" y="34" class="t">Resonance and transfer: cARTWORD's print and the planned per-chunk gates</text>
+  <text x="40" y="56" class="s">Top: built and measured. Bottom: planned (roadmap item 3, lamina-uii), drawn dashed because nothing is built.</text>
+
+  <!-- ===== panel 1: cARTWORD as printed ===== -->
+  <rect class="panel" x="40" y="72" width="840" height="248" rx="8"/>
+  <text x="60" y="96" class="lab">cARTWORD as printed (built and measured)</text>
+
+  <rect x="70" y="150" width="110" height="56" rx="6" fill="#fbf1e6" stroke="#dfc6a6"/>
+  <text x="125" y="183" text-anchor="middle" class="lab">Items</text>
+  <path class="exc" d="M180 176 H244" marker-end="url(#ae)"/>
+  <rect class="gate" x="244" y="170" width="12" height="12"/>
+  <text x="250" y="200" text-anchor="middle" class="mono">Z(XL), shared</text>
+
+  <path class="exc" d="M256 176 H320 V160 H380" marker-end="url(#ae)"/>
+  <path class="exc" d="M320 176 V230 H380" marker-end="url(#ae)"/>
+
+  <rect class="cell" x="380" y="140" width="140" height="40" rx="20"/>
+  <text x="450" y="165" text-anchor="middle" class="small">short chunk</text>
+  <rect class="cell" x="380" y="210" width="140" height="40" rx="20"/>
+  <text x="450" y="235" text-anchor="middle" class="small">longer chunk</text>
+
+  <path class="exc" d="M410 140 C410 124 490 124 490 140" marker-end="url(#ae)"/>
+  <rect class="gate" x="444" y="117" width="12" height="12"/>
+  <text x="462" y="130" class="mono">Z(L)</text>
+  <path class="exc" d="M410 250 C410 266 490 266 490 250" marker-end="url(#ae)"/>
+  <rect class="gate" x="444" y="260" width="12" height="12"/>
+  <text x="498" y="272" class="mono">Z(L)</text>
+
+  <path class="mod" d="M520 160 H620" marker-end="url(#am)"/>
+  <path class="mod" d="M520 230 H700 V180" marker-end="url(#am)"/>
+  <rect x="620" y="140" width="160" height="40" rx="6" fill="#fbf1e6" stroke="#dfc6a6"/>
+  <text x="700" y="165" text-anchor="middle" class="small">Y, working memory</text>
+  <text x="530" y="208" class="mono">no gate per chunk</text>
+
+  <text x="60" y="284" class="small">Z(XL) is shared by every chunk that reads the item.</text>
+  <text x="60" y="300" class="small">The top-down paths carry no gate per chunk.</text>
+  <text x="60" y="316" class="small">Probe (84cef179): no transfer route in 36 conditions.</text>
+
+  <!-- ===== panel 2: planned per-chunk gates ===== -->
+  <rect class="plan" x="40" y="324" width="840" height="326" rx="8"/>
+  <text x="60" y="348" class="lab">Planned: per-chunk habituative gates (roadmap item 3, not built)</text>
+
+  <rect x="80" y="392" width="120" height="44" rx="6" fill="#edf6ee" stroke="#b9d3bc"/>
+  <text x="140" y="418" text-anchor="middle" class="lab">X, layer 4</text>
+  <rect x="720" y="392" width="120" height="44" rx="6" fill="#fbf1e6" stroke="#dfc6a6"/>
+  <text x="780" y="418" text-anchor="middle" class="lab">Y, layer 6</text>
+
+  <rect x="380" y="380" width="160" height="36" rx="18" fill="#eaf1fb" stroke="#b6c6dc"/>
+  <text x="460" y="403" text-anchor="middle" class="small">short chunk</text>
+  <rect x="380" y="452" width="160" height="36" rx="18" fill="#eaf1fb" stroke="#b6c6dc"/>
+  <text x="460" y="475" text-anchor="middle" class="small">longer chunk</text>
+
+  <!-- bottom-up, each chunk gated (planned) -->
+  <path class="excd" d="M200 414 H290 V398 H380" marker-end="url(#ae)"/>
+  <path class="excd" d="M290 414 V470 H380" marker-end="url(#ae)"/>
+  <rect class="gated" x="320" y="392" width="12" height="12"/>
+  <rect class="gated" x="320" y="464" width="12" height="12"/>
+
+  <!-- top-down, each chunk gated (planned) -->
+  <path class="mod" d="M540 398 H620 V412 H720" marker-end="url(#am)"/>
+  <path class="mod" d="M540 470 H640 V430 H720" marker-end="url(#am)"/>
+  <rect class="gated" x="566" y="392" width="12" height="12"/>
+  <rect class="gated" x="580" y="464" width="12" height="12"/>
+
+  <!-- recall read-back loop from the committed chunk to Y -->
+  <path class="mod" d="M460 488 V522 H780 V436" marker-end="url(#am)"/>
+  <text x="460" y="540" class="small">recall read-back (item 2) closes the loop to Y</text>
+
+  <!-- two phases -->
+  <rect x="60" y="552" width="380" height="88" rx="6" fill="#ffffff" stroke="#9aa5b1"/>
+  <text x="72" y="572" class="lab">Hold</text>
+  <text x="72" y="590" class="small">The input still fits. The chunk that resonates with</text>
+  <text x="72" y="606" class="small">working memory is held.</text>
+
+  <rect x="480" y="552" width="380" height="88" rx="6" fill="#ffffff" stroke="#9aa5b1"/>
+  <text x="492" y="572" class="lab">Transfer</text>
+  <text x="492" y="590" class="small">A later item favours the longer chunk. The short chunk's</text>
+  <text x="492" y="606" class="small">form is cARTWORD eq 18 and 19, the form ARTWORD uses</text>
+  <text x="492" y="622" class="small">for resonant transfer.</text>
+
+  <text x="40" y="668" class="small">Falsifier (item 3): no transfer under the probe's conditions with the gates in place, or the recall bar of item 2 drops beyond its measured envelope.</text>
+</svg>

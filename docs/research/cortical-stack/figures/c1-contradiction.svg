@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 694" width="920" height="694" role="img" aria-labelledby="title desc">
+  <title id="title">The 6-to-4 contradiction (C1): two readings and the sign test</title>
+  <desc id="desc">The printed layer 4 equation, with its on-centre term driven by layer 6 input x and its off-surround term driven by the top-down signal m. Setting C to zero and solving the steady state gives y(1 + η⁺x + S) = η⁺x − S. The sign of η⁺x − S over the reachable states decides between a modulatory reading, where layer 4 stays at zero without LGN drive, and a driving reading, where it does not. The two readings and their sources are shown, with the state sweep that decides between them.</desc>
+  <style>
+    text { font-family: -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif; fill: #1f2933; }
+    .t { font-size: 20px; font-weight: 600; }
+    .s { font-size: 13px; fill: #52606d; }
+    .lab { font-size: 13px; font-weight: 600; }
+    .mono { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 11.5px; fill: #52606d; }
+    .small { font-size: 12px; fill: #3e4c59; }
+    .eq { font-family: "Times New Roman", Times, serif; font-style: italic; font-size: 20px; }
+    .eqs { font-family: "Times New Roman", Times, serif; font-style: italic; font-size: 18px; }
+    .exc { stroke: #1f5fa8; stroke-width: 1.8; fill: none; }
+    .inh { stroke: #c0392b; stroke-width: 1.8; fill: none; }
+    .neu { stroke: #52606d; stroke-width: 1.4; fill: none; }
+  </style>
+  <defs>
+    <marker id="ae" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+    <marker id="an" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#52606d"/></marker>
+  </defs>
+  <rect width="920" height="694" fill="#ffffff"/>
+
+  <text class="t" x="40" y="34">The 6-to-4 contradiction (C1): two readings and the sign test</text>
+  <text class="s" x="40" y="56">The printed equation fits both readings. The sign of η⁺x − S at a given state decides which one holds there.</text>
+
+  <!-- printed equation -->
+  <rect x="40" y="76" width="840" height="104" rx="8" fill="#fafbfc" stroke="#cbd2d9" stroke-width="1.2"/>
+  <text x="60" y="100" class="lab">Printed form of the layer 4 equation (Grossberg and Raizada 2000)</text>
+  <text x="60" y="134" class="eq"><tspan style="font-style:normal">(1/δ) dy/dt = −y + </tspan><tspan fill="#1f5fa8">(1 − y)(C + η⁺x)</tspan><tspan style="font-style:normal"> − </tspan><tspan fill="#c0392b">(y + 1) Σ W⁺m</tspan></text>
+  <text x="60" y="160" class="small">x is the layer 6 on-centre input. m is the top-down layer 6 signal, summed through W⁺.</text>
+  <text x="60" y="174" class="small">The off-surround enters as (y + 1) times a weighted sum, not as a separate additive term.</text>
+
+  <path class="neu" d="M480 180 V206" marker-end="url(#an)"/>
+
+  <!-- derived algebra, dashed: derived, not printed -->
+  <rect x="40" y="208" width="840" height="70" rx="8" fill="#ffffff" stroke="#9aa5b1" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <text x="60" y="230" class="lab">Derived from the printed form, not printed: set C = 0 and solve the steady state</text>
+  <text x="60" y="262" class="eqs">y (1 + η⁺x + S) = η⁺x − S,     where S = Σ W⁺m</text>
+
+  <path class="neu" d="M480 278 V306" marker-end="url(#an)"/>
+
+  <!-- decision -->
+  <rect x="220" y="306" width="520" height="40" rx="20" fill="#fff8e6" stroke="#e8a33d" stroke-width="1.2"/>
+  <text x="480" y="331" text-anchor="middle" class="lab">Sign of η⁺x − S over the states the circuit reaches</text>
+
+  <path class="neu" d="M360 346 V362 H240 V384" marker-end="url(#an)"/>
+  <path class="neu" d="M600 346 V362 H720 V384" marker-end="url(#an)"/>
+  <text x="300" y="358" text-anchor="middle" class="small">η⁺x ≤ S</text>
+  <text x="640" y="358" text-anchor="middle" class="small">η⁺x &gt; S</text>
+
+  <!-- modulatory reading -->
+  <rect x="40" y="384" width="400" height="214" rx="8" fill="#f4f0fa" stroke="#7b5ea7" stroke-width="1.4"/>
+  <text x="58" y="408" class="lab" fill="#5b3f8a">Modulatory reading</text>
+  <text x="58" y="430" class="small">Layer 4 stays at zero without LGN drive. The</text>
+  <text x="58" y="446" class="small">6-to-4 path modulates only the cells that LGN</text>
+  <text x="58" y="462" class="small">already drives.</text>
+  <text x="58" y="488" class="small">Sources: 2021 text, Sections 4.3 and 4.4, and</text>
+  <text x="58" y="504" class="small">the LAMINART Figure 4 caption.</text>
+  <text x="58" y="530" class="small">Holds where η⁺x ≤ S, where the net input</text>
+  <text x="58" y="546" class="small">from layer 6 is not positive.</text>
+  <text x="58" y="572" class="small">Needs a Modulatory term on Layer4, which the</text>
+  <text x="58" y="588" class="small">kit lacks (Gap 1, Layer4.java:33).</text>
+
+  <!-- driving reading -->
+  <rect x="480" y="384" width="400" height="214" rx="8" fill="#eaf1fb" stroke="#1f5fa8" stroke-width="1.4"/>
+  <text x="498" y="408" class="lab" fill="#1f4f8a">Driving reading</text>
+  <text x="498" y="430" class="small">Layer 4 is active at zero LGN drive: with C = 0</text>
+  <text x="498" y="446" class="small">the steady state y is positive when η⁺x &gt; S.</text>
+  <text x="498" y="472" class="small">Sources: LAMINART eq 17 as built in lamina, with</text>
+  <text x="498" y="488" class="small">layer 4 an EquilibriumLayer and a Hill off-surround</text>
+  <text x="498" y="504" class="small">(LaminartCircuit.java:276-277).</text>
+  <text x="498" y="530" class="small">Holds where η⁺x &gt; S. The kit's Layer4 is driven,</text>
+  <text x="498" y="546" class="small">not primed (Layer4.java:16), so this reading is</text>
+  <text x="498" y="562" class="small">the one its role kernel already expresses.</text>
+
+  <!-- state sweep and status -->
+  <rect x="40" y="614" width="840" height="66" rx="8" fill="#fafbfc" stroke="#cbd2d9" stroke-width="1.2"/>
+  <text x="58" y="634" class="lab">How the test is run</text>
+  <text x="58" y="652" class="small">State set: the layer 6 and layer 4 states the LAMINART build reaches from random starts, start protocol recorded.</text>
+  <text x="58" y="668" class="small">Status: open, decided by roadmap item 1 (bead lamina-ehg). 36 of 41 converged starts were off rest (RDR-096, measured).</text>
+</svg>

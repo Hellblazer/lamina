@@ -16,6 +16,8 @@ Known gaps. The full texts of Bastos et al. 2012 (85dad269, 2e1c8f02, 7d1a78d1) 
 
 ## 1. The canonical laminar module as a parameterised unit
 
+![The canonical laminar module with fixed pathways and per-instance parameters](figures/canonical-module.svg)
+
 ### 1.1 Fixed across the corpus
 
 Layer 4 is driven by LGN input; the 2021 text says direct LGN input "can, by itself, drive layer 4 cells" (printed; `canonical-laminar-circuit.md` Section 4.4). The chunk that carries this wording was not recovered by search in this pass, so the quote itself is not confirmed (Printed, source text not re-checked). Layer 2/3 is a bipole grouping stage with long-range collinear excitation and short-range disynaptic inhibition (printed; a779c8cb, 98886637, c0c03aca). Top-down attention is modulatory (printed; 2021 Section 3.8, 123dfd28; be6dab74, 2003). Top-down expectation must match bottom-up input for resonance, and the top-down match is an on-centre off-surround modulatory term (printed; 54db660c, 3f2cb1d4). Bottom-up input must match before it fires LGN cells above threshold while top-down is active; top-down alone only primes (printed; 5af065d1, 1999). Shunting cell dynamics appear in every model with a layer role (inferred; checked against `layer-roles.md`, not term by term across papers).
@@ -42,6 +44,8 @@ Layer 3B is binocular: layer 4 to 3B to 2/3A (46883760; 2021 Section 5.3). The 3
 Layer 1 is the apical landing zone for V2 feedback (printed; 3e169ee2, 4c8fed08). No indexed model gives it a cell model, so it is a route only.
 
 ### 1.3 The layer 6 to layer 4 term (contradiction C1)
+
+![The layer 6 to layer 4 term C1: two readings and the sign test](figures/c1-contradiction.svg)
 
 The printed form of the layer 4 equation in Grossberg and Raizada 2000 (9246d85a; bbd51336) is
 
@@ -107,6 +111,8 @@ Gap for this table. No cross-paper constants table exists. The layer-6 to layer-
 
 ## 2. The stack's architecture
 
+![The kit as layers, with the gaps marked](figures/kit-layers.svg)
+
 ### 2.1 Kit layers (read from code; inferred unless noted)
 
 Kernels (`cortical/kernel/Kernels.java`). shuntRate at :29-31 is Grossberg and Kazerounian 2011 eq 3 as the code cites it (printed, per the code's citation). It is used by the integrated layers (`layer/Layer4.java:67`, `Layer6.java:78`, `Layer23.java:67`) and by non-kit loops in listparse and lightness. shuntEquilibrium at :38-40 is the zero of shuntRate (K55). habituativeRate at :46-48 has no caller checked; habituated gates go through `pathway/GateSet`.
@@ -144,6 +150,8 @@ Three learning paths sit outside the laws. ListStore.java:167 holds `double[] m`
 The match package (cortical/match/) holds Commitment (commitment k_J and the weight law), MatchReset (chunk gate and reset, :246-266), SearchLearner (279 lines, not read in full), IdentityTags and WmEligibility (not read). MatchReset cites Boardman et al. 1997 for eqs 13 and 14; the paper is dated 1999 in the lamina record (open as lamina-cna). ART search is not laminar in the printed ART papers; placing it on the cortical mapping is inferred.
 
 ## 3. Composition map
+
+![Composition map of target circuits against kit parts](figures/composition-map.svg)
 
 Built laminar circuits.
 
@@ -186,6 +194,8 @@ TELOS and lisTELOS: needs opponent channels, transmitter-gated dipoles and a gat
 Not checked by any reader: auditory-streaming-speech, 3d-laminart, artscan-family and store, beyond the notes above.
 
 ## 4. Non-laminar parts and where they attach
+
+![Non-laminar parts and their attachments to a laminar module](figures/nonlaminar-attachments.svg)
 
 Gated dipole with tonic arousal (highest-ranked non-laminar part by unlocks). Printed: a dipole with tonic arousal I and an off-output O2 = [x6]* (cdec5a3e, Grossberg 1988, eqs 4 to 17); push-pull c' = −eps c + (1 − c)(1 + a) − c(1 − a) (173db195 eq 113, SOVEREIGN 2007); the transmitter form dz/dt = A(B − z) − cs z in the mirror's dipole.c (read for method). Lamina has the habituated gate, dZ/dt = eps(1 − Z) − Z(lambda s + mu s²) (pathway/Habituated.java:12, GateSet.java:41), which is the GK11 eq 18 and 19 form (T1 30777f67). Missing: the opponent pair with tonic arousal as one part. Attachment: as a pathway property on any layer's on and off channels (inferred). It feeds CogEM, MOTIVATOR, reset after arousal, spectral timing and the chunk gates in cARTWORD and LIST PARSE.
 
@@ -289,11 +299,15 @@ Licensing. Reusing any mirror code would breach its licence. The rule is method 
 
 Each item names the capability it delivers, its dependencies and a falsifier. Costs are not estimated; no bar has been measured for any item.
 
+![Roadmap items as a dependency graph, grouped into records, kit parts and circuits, with falsifiers](figures/roadmap-graph.svg)
+
 1. Run the C1 sweep. Over the layer 6 and layer 4 states the LAMINART build reaches from a stated set of random starts, at zero LGN drive, compute the sign of η⁺x − S from the printed form (section 1.3). Capability: decides whether the 6-to-4 pair is balanced (modulatory alone) or driving over the reachable states. Dependencies: none; a state-set record before the run. Falsifier: the sign of η⁺x − S is positive on a substantial fraction of reachable states, so the driving reading holds and item 4 is not needed.
 
 2. List store and recall at FP32, batch 1, on the current kit. Replace the double hand loops (ListStore.java:167, :179; ListRecall.java:112, :147-150) with float arithmetic and a vector outstar form as a K-record. Capability: the first end-to-end assembled circuit on the kit with no batch change, which tests the stack on a working task. Dependencies: a K-record for the vector outstar law. Falsifier: the 300 of 300 replay (docs/list-store-recall/run1) or the 269 of 300 frozen-field recognition drops under FP32 beyond the measured envelope.
 
 3. Laminar resonance between list chunks and working memory (lamina-uii). Give each KG14 chunk habituative gates on its own bottom-up and top-down pathways, the gate-on-state form of cARTWORD eq 18 and 19 that ARTWORD uses for resonant transfer (T1 30777f67), and close the loop through the recall read-back of item 2, so that a chunk resonating with working memory is held while the input fits and is transferred when a later item favours a longer chunk. Capability: the laminar resonance the direction asks for, on the circuit that stores and recalls lists. Dependencies: item 2; a K-record for the per-chunk gate; the transfer probe's negative result as the baseline (T1 84cef179: cARTWORD's print has no transfer route in 36 conditions). Falsifier: with the gates in place, no transfer to the longer chunk under the probe's conditions, or the recall bar of item 2 drops beyond its measured envelope.
+
+![Laminar resonance with per-chunk habituative gates, planned, beside the cARTWORD print as built](figures/resonance-transfer.svg)
 
 4. Add a Modulatory list to Layer4, only if item 1 says the pair is balanced over the reachable states. Capability: the 6-to-4 modulatory term in the role kernel. Dependencies: item 1; a K-record. Falsifier: cARTWORD or LAMINART output changes beyond the bit-identity tests the K rules require, or the zero-drive sweep in item 1 shows a driving sign.
 

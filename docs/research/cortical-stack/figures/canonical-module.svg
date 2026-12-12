@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 610" width="920" height="610" role="img" aria-labelledby="title desc">
+  <title id="title">Canonical laminar module: fixed pathways and per-area parameters</title>
+  <desc id="desc">One cortical area with layers 1, 2/3, 4, 5 and 6. Fixed pathways: LGN drive into layer 4 and a modulatory LGN input to layer 6, layer 4 to 2/3, long-range excitation and short-range inhibition in layer 2/3, layer 2/3 to layer 6, folded feedback from layer 1 through layer 5 to layer 6, top-down input into layer 1 and layer 6 from a higher area, layer 6 to LGN, and the on-centre off-surround from layer 6 to layer 4 whose sign is open. A panel lists the parameters that vary between module instances.</desc>
+  <style>
+    text { font-family: -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif; fill: #1f2933; }
+    .t { font-size: 20px; font-weight: 600; }
+    .s { font-size: 13px; fill: #52606d; }
+    .lab { font-size: 13px; font-weight: 600; }
+    .mono { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 11.5px; fill: #52606d; }
+    .small { font-size: 12px; fill: #3e4c59; }
+    .exc { stroke: #1f5fa8; stroke-width: 1.8; fill: none; }
+    .inh { stroke: #c0392b; stroke-width: 1.8; fill: none; }
+    .mod { stroke: #7b5ea7; stroke-width: 1.8; fill: none; stroke-dasharray: 6 4; }
+    .open { stroke: #8a96a3; stroke-width: 1.8; fill: none; stroke-dasharray: 6 4; }
+    .neu { stroke: #52606d; stroke-width: 1.4; fill: none; }
+    .dashbox { fill: #ffffff; stroke: #9aa5b1; stroke-width: 1.2; stroke-dasharray: 5 4; }
+    .cell { fill: #ffffff; stroke: #52606d; stroke-width: 1.2; }
+  </style>
+  <defs>
+    <marker id="ae" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+    <marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7b5ea7"/></marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8a96a3"/></marker>
+    <marker id="an" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#52606d"/></marker>
+    <marker id="ai" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M5,0 L5,10" stroke="#c0392b" stroke-width="2.6"/></marker>
+  </defs>
+  <rect width="920" height="610" fill="#ffffff"/>
+
+  <text class="t" x="40" y="34">Canonical laminar module: fixed pathways and per-area parameters</text>
+  <text class="s" x="40" y="56">One area. The pathways at left are fixed across the corpus; the panel at right lists what varies between module instances.</text>
+
+  <!-- higher area -->
+  <rect x="200" y="70" width="390" height="24" rx="4" fill="#f5f7fa" stroke="#9aa5b1" stroke-width="1.2"/>
+  <text x="395" y="86" text-anchor="middle" class="small">Higher area, layer 6</text>
+
+  <!-- column -->
+  <rect x="150" y="108" width="440" height="374" rx="8" fill="#fafbfc" stroke="#cbd2d9" stroke-width="1.2"/>
+
+  <!-- layer 1 -->
+  <rect class="dashbox" x="162" y="122" width="416" height="24"/>
+  <text x="172" y="139" class="lab">Layer 1</text>
+  <text x="262" y="139" class="small">apical landing zone, route only</text>
+
+  <!-- layer 2/3 -->
+  <rect x="162" y="160" width="416" height="80" fill="#eaf1fb" stroke="#b6c6dc"/>
+  <text x="172" y="204" class="lab">Layer 2/3</text>
+  <text x="262" y="174" class="small">long-range excitation</text>
+  <path class="exc" d="M262 184 H500" marker-end="url(#ae)"/>
+  <path class="exc" d="M500 198 H262" marker-end="url(#ae)"/>
+  <text x="310" y="226" class="small">short-range inhibition</text>
+  <path class="inh" d="M262 222 H300" marker-end="url(#ai)"/>
+
+  <!-- layer 4 -->
+  <rect x="162" y="268" width="416" height="44" fill="#edf6ee" stroke="#b9d3bc"/>
+  <text x="172" y="294" class="lab">Layer 4</text>
+
+  <!-- layer 5 -->
+  <rect x="162" y="342" width="416" height="34" fill="#f5f7fa" stroke="#cbd2d9"/>
+  <text x="172" y="363" class="lab">Layer 5</text>
+
+  <!-- layer 6 -->
+  <rect x="162" y="406" width="416" height="60" fill="#fbf1e6" stroke="#dfc6a6"/>
+  <text x="172" y="440" class="lab">Layer 6</text>
+
+  <!-- interlaminar and interareal paths -->
+  <!-- apical top-down into layer 1 -->
+  <path class="mod" d="M250 94 V122" marker-end="url(#am)"/>
+  <text x="258" y="116" class="mono">apical</text>
+
+  <!-- top-down into layer 6, p10 -->
+  <path class="mod" d="M560 94 V406" marker-end="url(#am)"/>
+  <text x="568" y="116" class="mono">p10</text>
+
+  <!-- folded feedback p11 through layer 5 -->
+  <path class="exc" d="M520 146 V342" marker-end="url(#ae)"/>
+  <path class="exc" d="M520 376 V406" marker-end="url(#ae)"/>
+  <text x="528" y="362" class="mono">p11</text>
+
+  <!-- layer 2/3 to layer 6, p6 -->
+  <path class="exc" d="M430 240 V406" marker-end="url(#ae)"/>
+  <text x="438" y="300" class="mono">p6</text>
+
+  <!-- layer 6 to layer 4, on-centre off-surround, sign open -->
+  <path class="open" d="M250 406 V312" marker-end="url(#ao)"/>
+  <text x="258" y="362" class="mono">p8</text>
+  <text x="258" y="394" class="mono">C1, open</text>
+
+  <!-- layer 4 to layer 2/3 -->
+  <path class="exc" d="M300 268 V240" marker-end="url(#ae)"/>
+  <text x="308" y="258" class="mono">to 2/3</text>
+
+  <!-- LGN and its pathways -->
+  <rect x="16" y="274" width="80" height="52" rx="6" fill="#f5f7fa" stroke="#9aa5b1" stroke-width="1.2"/>
+  <text x="56" y="305" text-anchor="middle" class="lab">LGN</text>
+  <path class="exc" d="M96 294 H162" marker-end="url(#ae)"/>
+  <path class="mod" d="M40 326 V436 H162" marker-end="url(#am)"/>
+  <text x="46" y="386" class="mono">p2</text>
+  <path class="neu" d="M162 422 H80 V326" marker-end="url(#an)"/>
+  <text x="86" y="380" class="mono">p12</text>
+
+  <!-- right panel -->
+  <text x="630" y="150" class="lab">Varies per module instance</text>
+  <text x="630" y="168" class="small">Set per area or per circuit (section 1.7).</text>
+
+  <text x="630" y="196" class="lab">Layer set</text>
+  <text x="630" y="213" class="small">Layer 5 in 2021 and SMART, not in</text>
+  <text x="630" y="229" class="small">LIST PARSE or the kit. Layer 3B in 3D only.</text>
+
+  <text x="630" y="255" class="lab">6-to-4 term (C1)</text>
+  <text x="630" y="272" class="small">Driving (LAMINART eq 17 as built) or</text>
+  <text x="630" y="288" class="small">modulatory (2021 text). The sign of</text>
+  <text x="630" y="304" class="small">η⁺x − S decides which (section 1.3).</text>
+
+  <text x="630" y="330" class="lab">Horizontal reach of layer 2/3</text>
+  <text x="630" y="347" class="small">Short in V1, long in V2.</text>
+
+  <text x="630" y="373" class="lab">Orientation count K</text>
+  <text x="630" y="390" class="small">2 in the LAMINART build; 12 in the</text>
+  <text x="630" y="406" class="small">deferred RDR-101 build.</text>
+
+  <text x="630" y="432" class="lab">Depth planes D and binocular flag</text>
+  <text x="630" y="449" class="small">3D LAMINART only.</text>
+
+  <text x="630" y="475" class="lab">Cell model</text>
+  <text x="630" y="492" class="small">Rate-coded in the kit; spiking in SMART.</text>
+
+  <text x="630" y="518" class="lab">Chunk inhibition and self-excitation</text>
+  <text x="630" y="535" class="small">Inhibition g (cARTWORD, KG14) or f1 (LIST</text>
+  <text x="630" y="551" class="small">PARSE). Self-excitation and gains differ</text>
+  <text x="630" y="567" class="small">by circuit.</text>
+
+  <!-- legend -->
+  <text x="40" y="522" class="lab">Key</text>
+  <path class="exc" d="M40 540 H72" marker-end="url(#ae)"/><text x="80" y="544" class="small">excitatory</text>
+  <path class="inh" d="M190 540 H222" marker-end="url(#ai)"/><text x="232" y="544" class="small">off-surround, inhibitory</text>
+  <path class="mod" d="M400 540 H432" marker-end="url(#am)"/><text x="440" y="544" class="small">top-down, modulatory</text>
+  <path class="open" d="M40 562 H72" marker-end="url(#ao)"/><text x="80" y="566" class="small">open or inferred (C1 for the 6-to-4 path)</text>
+  <path class="neu" d="M400 562 H432" marker-end="url(#an)"/><text x="440" y="566" class="small">connection, sign not stated here</text>
+  <rect class="dashbox" x="40" y="578" width="32" height="14"/><text x="80" y="590" class="small">route only, no cell model</text>
+  <text x="400" y="590" class="small">Pathway numbers follow the 2021 review.</text>
+</svg>

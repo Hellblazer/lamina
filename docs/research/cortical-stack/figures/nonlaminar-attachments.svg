@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 740" width="920" height="740" role="img" aria-labelledby="title desc">
+  <title id="title">Non-laminar parts and where they attach to a laminar module</title>
+  <desc id="desc">Seven unbuilt non-laminar parts at left: the gated dipole with tonic arousal, CogEM and MOTIVATOR, the ARTSCAN attention shroud, spectral timing, VITE and DIRECT, TELOS and lisTELOS gating, and GridPlaceMap. At right, one laminar area with layers 2/3, 4 and 6. Solid lines are attachments that section 4 states; dashed lines are attachments it infers. The gated dipole reaches the chunk gates in layer 2/3 by an inferred pathway. CogEM, the shroud, VITE and DIRECT and TELOS attach to layer 6 through a modulatory projection, an attention term, a target input and opponent channels. GridPlaceMap has no attachment to the laminar stack.</desc>
+  <style>
+    text { font-family: -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif; fill: #1f2933; }
+    .t { font-size: 20px; font-weight: 600; }
+    .s { font-size: 13px; fill: #52606d; }
+    .lab { font-size: 13px; font-weight: 600; }
+    .small { font-size: 12px; fill: #3e4c59; }
+    .mono { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 11.5px; fill: #52606d; }
+    .exc { stroke: #1f5fa8; stroke-width: 1.8; fill: none; }
+    .excd { stroke: #1f5fa8; stroke-width: 1.8; fill: none; stroke-dasharray: 6 4; }
+    .mod { stroke: #7b5ea7; stroke-width: 1.8; fill: none; }
+    .modd { stroke: #7b5ea7; stroke-width: 1.8; fill: none; stroke-dasharray: 6 4; }
+    .open { stroke: #8a96a3; stroke-width: 1.8; fill: none; stroke-dasharray: 6 4; }
+    .part { fill: #ffffff; stroke: #9aa5b1; stroke-width: 1.2; stroke-dasharray: 5 4; }
+    .mod-box { fill: #fafbfc; stroke: #cbd2d9; stroke-width: 1.2; }
+    .l23 { fill: #eaf1fb; stroke: #b6c6dc; }
+    .l4 { fill: #edf6ee; stroke: #b9d3bc; }
+    .l6 { fill: #fbf1e6; stroke: #dfc6a6; }
+    .port { fill: #52606d; }
+  </style>
+  <defs>
+    <marker id="ae" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+    <marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7b5ea7"/></marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8a96a3"/></marker>
+  </defs>
+  <rect width="920" height="740" fill="#ffffff"/>
+
+  <text x="40" y="34" class="t">Non-laminar parts and where they attach to a laminar module</text>
+  <text x="40" y="56" class="s">Section 4. Solid lines are attachments the document states; dashed lines are inferred there. None of these parts is built.</text>
+
+  <!-- left: non-laminar parts -->
+  <rect class="part" x="40" y="100" width="300" height="68" rx="6"/>
+  <text x="56" y="120" class="lab">Gated dipole with tonic arousal</text>
+  <text x="56" y="138" class="small">Opponent on and off channels. Feeds CogEM,</text>
+  <text x="56" y="154" class="small">MOTIVATOR, reset, spectral timing, chunks.</text>
+
+  <rect class="part" x="40" y="188" width="300" height="68" rx="6"/>
+  <text x="56" y="208" class="lab">CogEM and MOTIVATOR</text>
+  <text x="56" y="226" class="small">Reinforcement circuit. Attaches to layer</text>
+  <text x="56" y="242" class="small">6 or 2/3 by a modulatory projection (inferred).</text>
+
+  <rect class="part" x="40" y="276" width="300" height="68" rx="6"/>
+  <text x="56" y="296" class="lab">ARTSCAN attention shroud</text>
+  <text x="56" y="314" class="small">Gated dipole and the attention term.</text>
+  <text x="56" y="330" class="small">Not built (section 3).</text>
+
+  <rect class="part" x="40" y="364" width="300" height="68" rx="6"/>
+  <text x="56" y="384" class="lab">Spectral timing</text>
+  <text x="56" y="402" class="small">Gates the VITE GO or outflow path</text>
+  <text x="56" y="418" class="small">(inferred, section 4).</text>
+
+  <rect class="part" x="40" y="452" width="300" height="68" rx="6"/>
+  <text x="56" y="472" class="lab">VITE and DIRECT</text>
+  <text x="56" y="490" class="small">Motor part, driven by LIST PARSE.</text>
+  <text x="56" y="506" class="small">Layer 6 target input, eq 16 (23716e87).</text>
+
+  <rect class="part" x="40" y="540" width="300" height="68" rx="6"/>
+  <text x="56" y="560" class="lab">TELOS and lisTELOS gating</text>
+  <text x="56" y="578" class="small">Opponent channels and gated dipoles.</text>
+  <text x="56" y="594" class="small">Gate at the target layer (inferred).</text>
+
+  <rect class="part" x="40" y="628" width="300" height="68" rx="6"/>
+  <text x="56" y="648" class="lab">GridPlaceMap</text>
+  <text x="56" y="666" class="small">Place maps; no printed attachment.</text>
+  <text x="56" y="682" class="small">Not laminar; no attachment to the stack.</text>
+
+  <!-- internal links among the parts -->
+  <path class="exc" d="M190 168 V188" marker-end="url(#ae)"/>
+  <path class="open" d="M190 432 V452" marker-end="url(#ao)"/>
+
+  <!-- laminar module -->
+  <rect class="mod-box" x="600" y="100" width="280" height="420" rx="8"/>
+  <text x="614" y="124" class="lab">Laminar module, one area</text>
+
+  <rect class="l23" x="614" y="140" width="252" height="72"/>
+  <text x="626" y="162" class="lab">Layer 2/3</text>
+  <circle class="port" cx="614" cy="186" r="4"/>
+  <text x="626" y="190" class="small">chunk gates (cARTWORD, LIST PARSE)</text>
+
+  <rect class="l4" x="614" y="232" width="252" height="44"/>
+  <text x="626" y="259" class="lab">Layer 4</text>
+
+  <rect class="l6" x="614" y="296" width="252" height="190"/>
+  <text x="626" y="318" class="lab">Layer 6</text>
+  <circle class="port" cx="614" cy="346" r="4"/><text x="626" y="350" class="small">modulatory projection (CogEM)</text>
+  <circle class="port" cx="614" cy="374" r="4"/><text x="626" y="378" class="small">attention term (ARTSCAN shroud)</text>
+  <circle class="port" cx="614" cy="402" r="4"/><text x="626" y="406" class="small">target input (VITE, DIRECT)</text>
+  <circle class="port" cx="614" cy="430" r="4"/><text x="626" y="434" class="small">opponent channels (TELOS)</text>
+
+  <!-- attachments: stated (solid) and inferred (dashed) -->
+  <path class="excd" d="M340 134 L614 186" marker-end="url(#ae)"/>
+  <path class="modd" d="M340 220 L614 346" marker-end="url(#am)"/>
+  <path class="mod" d="M340 306 L614 374" marker-end="url(#am)"/>
+  <path class="exc" d="M340 478 L614 402" marker-end="url(#ae)"/>
+  <path class="open" d="M340 564 L614 430" marker-end="url(#ao)"/>
+
+  <!-- key -->
+  <text x="600" y="552" class="lab">Key</text>
+  <path class="exc" d="M600 570 H632" marker-end="url(#ae)"/><text x="640" y="574" class="small">excitatory, stated</text>
+  <path class="mod" d="M600 592 H632" marker-end="url(#am)"/><text x="640" y="596" class="small">modulatory, stated</text>
+  <path class="modd" d="M600 614 H632" marker-end="url(#am)"/><text x="640" y="618" class="small">modulatory, inferred</text>
+  <path class="open" d="M600 636 H632" marker-end="url(#ao)"/><text x="640" y="640" class="small">sign not stated; inferred</text>
+
+  <text x="40" y="726" class="small">GridPlaceMap does not attach to the laminar stack. It can take a stripe input as a self-organising map (inferred).</text>
+</svg>

@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 752" width="940" height="752" role="img" aria-labelledby="title desc">
+  <title id="title">Roadmap as a dependency graph: 16 items and their falsifiers</title>
+  <desc id="desc">The sixteen roadmap items of section 9, grouped into records and decisions, kit parts and assembled circuits, and placed in columns by how many steps they follow. Arrows run from each stated dependency to the item that needs it. The C1 sweep, the gate-form decision and the layer 5 and C3 records start the graph. The shared shunt step body and the per-member weights start the kit items. List store and laminar resonance are circuit items on the list store and recall work. Each item carries its falsifier. Item 16 has no falsifier stated in the roadmap, and its box is dashed.</desc>
+  <style>
+    text { font-family: -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif; fill: #1f2933; }
+    .t { font-size: 20px; font-weight: 600; }
+    .s { font-size: 13px; fill: #52606d; }
+    .lab { font-size: 13px; font-weight: 600; }
+    .head { font-size: 12px; font-weight: 600; fill: #52606d; }
+    .ttl { font-size: 12px; font-weight: 600; fill: #1f2933; }
+    .fal { font-size: 10px; fill: #3e4c59; }
+    .small { font-size: 12px; fill: #3e4c59; }
+    .exc { stroke: #1f5fa8; stroke-width: 1.6; fill: none; }
+    .open { stroke: #8a96a3; stroke-width: 1.6; fill: none; stroke-dasharray: 6 4; }
+    .item { fill: #ffffff; stroke-width: 1.3; }
+    .ik { stroke: #1f5fa8; }
+    .ir { stroke: #9c6b1e; }
+    .ic { stroke: #2e7d4f; }
+    .idash { stroke-dasharray: 5 4; }
+    .lane-r { fill: #fbf1e6; }
+    .lane-k { fill: #eaf1fb; }
+    .lane-c { fill: #edf6ee; }
+  </style>
+  <defs>
+    <marker id="ae" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8a96a3"/></marker>
+  </defs>
+  <rect width="940" height="752" fill="#ffffff"/>
+
+  <text x="40" y="34" class="t">Roadmap as a dependency graph: 16 items and their falsifiers</text>
+  <text x="40" y="56" class="s">Arrows run from each stated dependency to the item that needs it (section 9). Each item carries its falsifier.</text>
+
+  <text x="120" y="84" class="head">No prerequisite item</text>
+  <text x="400" y="84" class="head">One step after</text>
+  <text x="680" y="84" class="head">Two steps after</text>
+
+  <!-- lanes -->
+  <rect class="lane-r" x="10" y="96" width="920" height="196" rx="8"/>
+  <text x="24" y="122" class="lab">Records and</text>
+  <text x="24" y="138" class="lab">decisions</text>
+  <rect class="lane-k" x="10" y="300" width="920" height="312" rx="8"/>
+  <text x="24" y="326" class="lab">Kit parts</text>
+  <rect class="lane-c" x="10" y="620" width="920" height="102" rx="8"/>
+  <text x="24" y="652" class="lab">Assembled</text>
+  <text x="24" y="668" class="lab">circuits</text>
+
+  <!-- edges (drawn first so boxes sit above them) -->
+  <path class="exc" d="M340 193 L400 403" marker-end="url(#ae)"/>
+  <path class="exc" d="M340 135 L400 345" marker-end="url(#ae)"/>
+  <path class="exc" d="M340 135 L680 345" marker-end="url(#ae)"/>
+  <path class="exc" d="M340 135 H915 V685 H900" marker-end="url(#ae)"/>
+  <path class="exc" d="M340 345 H400" marker-end="url(#ae)"/>
+  <path class="exc" d="M340 345 L400 461" marker-end="url(#ae)"/>
+  <path class="exc" d="M340 345 L400 519" marker-end="url(#ae)"/>
+  <path class="open" d="M340 461 L400 577" marker-end="url(#ao)"/>
+  <path class="exc" d="M620 345 H680" marker-end="url(#ae)"/>
+  <path class="exc" d="M620 461 H680" marker-end="url(#ae)"/>
+  <path class="exc" d="M620 461 L680 685" marker-end="url(#ae)"/>
+  <path class="exc" d="M340 685 H400" marker-end="url(#ae)"/>
+
+  <!-- records items -->
+  <rect class="item ir" x="120" y="110" width="220" height="50" rx="6"/>
+  <text x="130" y="129" class="ttl">6  Gate-form decision</text>
+  <text x="130" y="147" class="fal">Falsifier: gate-on-activity case shown</text>
+
+  <rect class="item ir" x="120" y="168" width="220" height="50" rx="6"/>
+  <text x="130" y="187" class="ttl">1  Run the C1 sweep</text>
+  <text x="130" y="205" class="fal">Falsifier: driving sign on reachable states</text>
+
+  <rect class="item ir" x="120" y="226" width="220" height="50" rx="6"/>
+  <text x="130" y="245" class="ttl">14  Layer 5 and C3 records</text>
+  <text x="130" y="263" class="fal">Falsifier: none until a role is named</text>
+
+  <!-- kit items -->
+  <rect class="item ik" x="120" y="320" width="220" height="50" rx="6"/>
+  <text x="130" y="339" class="ttl">5  Shared shunt step body</text>
+  <text x="130" y="357" class="fal">Falsifier: outputs change or cost rises</text>
+
+  <rect class="item ik" x="120" y="378" width="220" height="50" rx="6"/>
+  <text x="130" y="397" class="ttl">15  Lightness as layers</text>
+  <text x="130" y="415" class="fal">Falsifier: output off existing run</text>
+
+  <rect class="item ik" x="120" y="436" width="220" height="50" rx="6"/>
+  <text x="130" y="455" class="ttl">9  Per-member weights (K4)</text>
+  <text x="130" y="473" class="fal">Falsifier: batch differs from singles</text>
+
+  <rect class="item ik" x="400" y="320" width="220" height="50" rx="6"/>
+  <text x="410" y="339" class="ttl">7  Gated dipole pathway</text>
+  <text x="410" y="357" class="fal">Falsifier: misses printed equilibrium</text>
+
+  <rect class="item ik" x="400" y="378" width="220" height="50" rx="6"/>
+  <text x="410" y="397" class="ttl">4  Layer 4 modulatory term</text>
+  <text x="410" y="415" class="fal">Falsifier: output change or driving</text>
+
+  <rect class="item ik" x="400" y="436" width="220" height="50" rx="6"/>
+  <text x="410" y="455" class="ttl">10  VITE and DIRECT part</text>
+  <text x="410" y="473" class="fal">Falsifier: eq 109 trajectory off</text>
+
+  <rect class="item ik" x="400" y="494" width="220" height="50" rx="6"/>
+  <text x="410" y="513" class="ttl">12  Lattice filling-in</text>
+  <text x="410" y="531" class="fal">Falsifier: fails A16 or pairwise gate</text>
+
+  <rect class="item ik" x="400" y="552" width="220" height="50" rx="6"/>
+  <text x="410" y="571" class="ttl">13  Commitment as InstarLaw</text>
+  <text x="410" y="589" class="fal">Falsifier: committed sets change</text>
+
+  <rect class="item ik" x="680" y="320" width="220" height="50" rx="6"/>
+  <text x="690" y="339" class="ttl">8  Gate-on-activity reset</text>
+  <text x="690" y="357" class="fal">Falsifier: gate and decay sequence off</text>
+
+  <rect class="item ik" x="680" y="436" width="220" height="50" rx="6"/>
+  <text x="690" y="455" class="ttl">11  Spectral timing</text>
+  <text x="690" y="473" class="fal">Falsifier: interval curve missed</text>
+
+  <!-- circuit items -->
+  <rect class="item ic" x="120" y="660" width="220" height="50" rx="6"/>
+  <text x="130" y="679" class="ttl">2  List store at FP32</text>
+  <text x="130" y="697" class="fal">Falsifier: 300/300 or 269/300 drops</text>
+
+  <rect class="item ic" x="400" y="660" width="220" height="50" rx="6"/>
+  <text x="410" y="679" class="ttl">3  Laminar resonance</text>
+  <text x="410" y="697" class="fal">Falsifier: no transfer under probe</text>
+
+  <rect class="item ic idash" x="680" y="660" width="220" height="50" rx="6"/>
+  <text x="690" y="679" class="ttl">16  CogEM and MOTIVATOR</text>
+  <text x="690" y="697" class="fal">Falsifier: not stated (open)</text>
+
+  <text x="40" y="742" class="small">Dashed arrow: a trigger, not a dependency (item 13: when item 9 or a circuit needs it). Dashed box: no falsifier stated.</text>
+</svg>

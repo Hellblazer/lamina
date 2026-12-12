@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 670" width="920" height="670" role="img" aria-labelledby="title desc">
+  <title id="title">Composition map: target circuits as assemblies of kit parts</title>
+  <desc id="desc">A matrix with one row for each circuit in section 3, built and unbuilt, laminar and not, and one column for each kind of kit part. A blue dot marks a part the circuit uses. A red tag marks a part it lacks, a gap from section 5, or a stand-in. Built laminar circuits: cARTWORD, LIST PARSE in its kit, motor and rank forms, KG14 masking field and LAMINART. Built but not laminar or partly kit: lightness front end, filling-in and list store and recall. Unbuilt: CogEM and MOTIVATOR, VITE, AVITE and DIRECT, spectral timing, ART search, ARTSCAN shroud, GridPlaceMap and TELOS.</desc>
+  <style>
+    text { font-family: -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif; fill: #1f2933; }
+    .t { font-size: 20px; font-weight: 600; }
+    .s { font-size: 13px; fill: #52606d; }
+    .lab { font-size: 13px; font-weight: 600; }
+    .grp { font-size: 12px; font-weight: 600; fill: #52606d; }
+    .row { font-size: 12.5px; fill: #1f2933; }
+    .hdr { font-size: 10.5px; fill: #3e4c59; }
+    .small { font-size: 12px; fill: #3e4c59; }
+    .tag { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 10.5px; font-weight: 600; fill: #a93226; }
+    .ttag { font-size: 10px; fill: #a93226; }
+    .nm { font-size: 10px; fill: #8a96a3; }
+    .gbox { fill: #fdecea; stroke: #c0392b; stroke-width: 1; }
+    .band { fill: #fafbfc; }
+    .rule { stroke: #e4e8ec; stroke-width: 1; }
+  </style>
+  <rect width="920" height="670" fill="#ffffff"/>
+
+  <text x="40" y="34" class="t">Composition map: target circuits as assemblies of kit parts</text>
+  <text x="40" y="56" class="s">Each row is a circuit from section 3. Blue dots mark kit parts it uses; red tags mark parts it lacks, gaps from section 5, or stand-ins.</text>
+
+  <!-- column headers -->
+  <text x="40" y="84" class="lab">Circuit</text>
+  <g class="hdr" text-anchor="middle">
+    <text x="330" y="80">Kernel,</text><text x="330" y="93">terms</text>
+    <text x="390" y="80">Role</text><text x="390" y="93">kernels</text>
+    <text x="450" y="80">Modules,</text><text x="450" y="93">joins</text>
+    <text x="510" y="80">Learning</text><text x="510" y="93">laws</text>
+    <text x="570" y="80">Match,</text><text x="570" y="93">reset</text>
+    <text x="630" y="80">Motor</text><text x="630" y="93">VITE, DIRECT</text>
+    <text x="690" y="80">Timing</text><text x="690" y="93">spectral</text>
+    <text x="750" y="80">Dipole,</text><text x="750" y="93">opponent</text>
+    <text x="810" y="80">LGN, BG</text><text x="810" y="93">thalamic, basal</text>
+    <text x="870" y="80">Layer 5</text><text x="870" y="93">role</text>
+  </g>
+
+  <!-- group 1 -->
+  <text x="40" y="120" class="grp">Built, laminar</text>
+  <rect class="band" x="40" y="124" width="860" height="24"/>
+  <rect class="band" x="40" y="172" width="860" height="24"/>
+  <rect class="band" x="40" y="220" width="860" height="24"/>
+  <text x="48" y="140" class="row">cARTWORD</text>
+  <text x="48" y="164" class="row">LIST PARSE, kit circuit</text>
+  <text x="48" y="188" class="row">LIST PARSE, motor</text>
+  <text x="48" y="212" class="row">LIST PARSE, rank (RankMap loop)</text>
+  <text x="48" y="236" class="row">KG14 masking field</text>
+  <text x="48" y="260" class="row">LAMINART</text>
+
+  <!-- group 2 -->
+  <text x="40" y="290" class="grp">Built, not laminar or partly kit</text>
+  <rect class="band" x="40" y="294" width="860" height="24"/>
+  <text x="48" y="310" class="row">Lightness front end</text>
+  <text x="48" y="334" class="row">Filling-in</text>
+  <text x="48" y="358" class="row">List store and recall</text>
+
+  <!-- group 3 -->
+  <text x="40" y="390" class="grp">Unbuilt, non-laminar (section 3)</text>
+  <rect class="band" x="40" y="394" width="860" height="24"/>
+  <rect class="band" x="40" y="442" width="860" height="24"/>
+  <rect class="band" x="40" y="490" width="860" height="24"/>
+  <text x="48" y="410" class="row">CogEM and MOTIVATOR</text>
+  <text x="48" y="434" class="row">VITE, AVITE, DIRECT</text>
+  <text x="48" y="458" class="row">Spectral timing</text>
+  <text x="48" y="482" class="row">ART search, match and reset</text>
+  <text x="48" y="506" class="row">ARTSCAN attention shroud</text>
+  <text x="48" y="530" class="row">GridPlaceMap (not laminar)</text>
+  <text x="48" y="554" class="row">TELOS and lisTELOS</text>
+
+  <!-- column guides -->
+  <g class="rule">
+    <line x1="300" y1="100" x2="300" y2="562"/>
+    <line x1="360" y1="100" x2="360" y2="562"/>
+    <line x1="420" y1="100" x2="420" y2="562"/>
+    <line x1="480" y1="100" x2="480" y2="562"/>
+    <line x1="540" y1="100" x2="540" y2="562"/>
+    <line x1="600" y1="100" x2="600" y2="562"/>
+    <line x1="660" y1="100" x2="660" y2="562"/>
+    <line x1="720" y1="100" x2="720" y2="562"/>
+    <line x1="780" y1="100" x2="780" y2="562"/>
+    <line x1="840" y1="100" x2="840" y2="562"/>
+  </g>
+
+  <!-- cells: U = used (blue dot) -->
+  <!-- cARTWORD: row top 124 -->
+  <circle cx="330" cy="136" r="5" fill="#1f5fa8"/><circle cx="390" cy="136" r="5" fill="#1f5fa8"/><circle cx="450" cy="136" r="5" fill="#1f5fa8"/>
+
+  <!-- LIST PARSE kit: row top 148 (dot y 160) -->
+  <circle cx="330" cy="160" r="5" fill="#1f5fa8"/><circle cx="390" cy="160" r="5" fill="#1f5fa8"/><circle cx="450" cy="160" r="5" fill="#1f5fa8"/><circle cx="510" cy="160" r="5" fill="#1f5fa8"/>
+  <rect class="gbox" x="850" y="152" width="40" height="16" rx="3"/><text x="870" y="164" text-anchor="middle" class="tag">G13</text>
+
+  <!-- LIST PARSE motor: row top 172 (dot y 184) -->
+  <circle cx="330" cy="184" r="5" fill="#1f5fa8"/><circle cx="390" cy="184" r="5" fill="#1f5fa8"/><circle cx="450" cy="184" r="5" fill="#1f5fa8"/>
+  <rect class="gbox" x="604" y="176" width="52" height="16" rx="3"/><text x="630" y="188" text-anchor="middle" class="ttag">no part</text>
+
+  <!-- LIST PARSE rank: row top 196 (dot y 208) -->
+  <circle cx="330" cy="208" r="5" fill="#1f5fa8"/><circle cx="390" cy="208" r="5" fill="#1f5fa8"/>
+
+  <!-- KG14: row top 220 (dot y 232) -->
+  <circle cx="330" cy="232" r="5" fill="#1f5fa8"/><circle cx="390" cy="232" r="5" fill="#1f5fa8"/><circle cx="450" cy="232" r="5" fill="#1f5fa8"/><circle cx="510" cy="232" r="5" fill="#1f5fa8"/>
+  <rect class="gbox" x="550" y="224" width="40" height="16" rx="3"/><text x="570" y="236" text-anchor="middle" class="tag">G8</text>
+
+  <!-- LAMINART: row top 244 (dot y 256) -->
+  <circle cx="330" cy="256" r="5" fill="#1f5fa8"/><circle cx="450" cy="256" r="5" fill="#1f5fa8"/>
+  <rect class="gbox" x="370" y="248" width="40" height="16" rx="3"/><text x="390" y="260" text-anchor="middle" class="tag">G1</text>
+  <rect class="gbox" x="784" y="248" width="52" height="16" rx="3"/><text x="810" y="260" text-anchor="middle" class="ttag">stand-in</text>
+
+  <!-- Lightness: row top 292 (dot y 304) -->
+  <circle cx="330" cy="304" r="5" fill="#1f5fa8"/>
+  <rect class="gbox" x="364" y="296" width="52" height="16" rx="3"/><text x="390" y="308" text-anchor="middle" class="ttag">outside</text>
+  <rect class="gbox" x="424" y="296" width="52" height="16" rx="3"/><text x="450" y="308" text-anchor="middle" class="ttag">no module</text>
+
+  <!-- Filling-in: row top 316 (y 328) -->
+  <rect class="gbox" x="310" y="320" width="40" height="16" rx="3"/><text x="330" y="332" text-anchor="middle" class="tag">G4</text>
+  <rect class="gbox" x="364" y="320" width="52" height="16" rx="3"/><text x="390" y="332" text-anchor="middle" class="ttag">outside</text>
+  <rect class="gbox" x="424" y="320" width="52" height="16" rx="3"/><text x="450" y="332" text-anchor="middle" class="ttag">no batch</text>
+
+  <!-- List store: row top 340 (y 352) -->
+  <circle cx="330" cy="352" r="5" fill="#1f5fa8"/><circle cx="390" cy="352" r="5" fill="#1f5fa8"/><circle cx="450" cy="352" r="5" fill="#1f5fa8"/><circle cx="570" cy="352" r="5" fill="#1f5fa8"/>
+  <rect class="gbox" x="490" y="344" width="40" height="16" rx="3"/><text x="510" y="356" text-anchor="middle" class="tag">G5</text>
+
+  <!-- CogEM: row top 394 (y 406) -->
+  <circle cx="330" cy="406" r="5" fill="#1f5fa8"/>
+  <rect class="gbox" x="730" y="398" width="40" height="16" rx="3"/><text x="750" y="410" text-anchor="middle" class="tag">G2</text>
+
+  <!-- VITE: row top 418 (y 430) -->
+  <rect class="gbox" x="604" y="422" width="52" height="16" rx="3"/><text x="630" y="434" text-anchor="middle" class="ttag">no part</text>
+
+  <!-- Spectral: row top 442 (y 454) -->
+  <circle cx="330" cy="454" r="5" fill="#1f5fa8"/>
+  <rect class="gbox" x="664" y="446" width="52" height="16" rx="3"/><text x="690" y="458" text-anchor="middle" class="ttag">no part</text>
+
+  <!-- ART search: row top 466 (y 478) -->
+  <rect class="gbox" x="550" y="470" width="40" height="16" rx="3"/><text x="570" y="482" text-anchor="middle" class="tag">G3</text>
+
+  <!-- ARTSCAN: row top 490 (y 502) -->
+  <circle cx="330" cy="502" r="5" fill="#1f5fa8"/>
+  <rect class="gbox" x="730" y="494" width="40" height="16" rx="3"/><text x="750" y="506" text-anchor="middle" class="tag">G2</text>
+
+  <!-- GridPlaceMap: row top 514 (y 526) -->
+  <text x="330" y="530" text-anchor="middle" class="nm">not mapped</text>
+
+  <!-- TELOS: row top 538 (y 550) -->
+  <rect class="gbox" x="730" y="542" width="40" height="16" rx="3"/><text x="750" y="554" text-anchor="middle" class="tag">G2</text>
+  <rect class="gbox" x="790" y="542" width="40" height="16" rx="3"/><text x="810" y="554" text-anchor="middle" class="tag">G10</text>
+
+  <!-- notes and legend -->
+  <text x="40" y="590" class="small">Not checked by any reader: auditory-streaming-speech, 3D LAMINART, the ARTSCAN family and STORE, beyond the notes in section 3.</text>
+  <text x="40" y="606" class="small">GridPlaceMap: the document maps none of its parts to the kit. BG: basal ganglia. Gap numbers follow section 5.</text>
+
+  <circle cx="48" cy="634" r="5" fill="#1f5fa8"/><text x="62" y="638" class="small">uses the part</text>
+  <rect class="gbox" x="170" y="626" width="40" height="16" rx="3"/><text x="190" y="638" text-anchor="middle" class="tag">G#</text><text x="218" y="638" class="small">gap in section 5, or a part missing or outside the kit</text>
+  <text x="560" y="638" class="nm">not mapped in the document</text>
+</svg>

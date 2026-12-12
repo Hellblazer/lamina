@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 700" width="920" height="700" role="img" aria-labelledby="title desc">
+  <title id="title">The kit as layers, with today's gaps</title>
+  <desc id="desc">Six layers of the cortical kit, each built from the one below: the kernel, pathway terms, role kernels, modules and joins, learning and search parts, and the assemblies of published circuits on top. Red tags mark the gaps that sit on a layer (G1, G3, G5, G6, G8, G9). Dashed boxes at right list the parts outside the kit (G2, G4, G7, G10 to G13), and a numbered list gives each gap in one line.</desc>
+  <style>
+    text { font-family: -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif; fill: #1f2933; }
+    .t { font-size: 20px; font-weight: 600; }
+    .s { font-size: 13px; fill: #52606d; }
+    .lab { font-size: 13px; font-weight: 600; }
+    .mono { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 11.5px; fill: #52606d; }
+    .small { font-size: 12px; fill: #3e4c59; }
+    .gaptxt { font-size: 11.5px; fill: #3e4c59; }
+    .gtag { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 11px; font-weight: 600; fill: #a93226; }
+    .exc { stroke: #1f5fa8; stroke-width: 1.8; fill: none; }
+    .thin { stroke: #9aa5b1; stroke-width: 1.4; fill: none; }
+    .asm { fill: #eaf1fb; stroke: #b6c6dc; stroke-width: 1.2; }
+    .box { fill: #f5f7fa; stroke: #cbd2d9; stroke-width: 1.2; }
+    .out { fill: #ffffff; stroke: #9aa5b1; stroke-width: 1.2; stroke-dasharray: 5 4; }
+    .badge { fill: #fdecea; stroke: #c0392b; stroke-width: 1; }
+  </style>
+  <defs>
+    <marker id="ae" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+    <marker id="at" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9aa5b1"/></marker>
+  </defs>
+  <rect width="920" height="700" fill="#ffffff"/>
+
+  <text class="t" x="40" y="34">The kit as layers, with today's gaps</text>
+  <text class="s" x="40" y="56">Each package is built from the one below it. A circuit is an assembly: role kernels given terms, inside modules, joined by projections.</text>
+
+  <!-- stack, top to bottom -->
+  <rect class="asm" x="40" y="92" width="500" height="76" rx="6"/>
+  <text x="56" y="114" class="lab">Assemblies</text>
+  <text x="56" y="134" class="small">Published circuits: cartword, listparse, kg14, laminart</text>
+  <text x="56" y="152" class="small">Each is roles, modules, projections, parameters and protocols.</text>
+
+  <rect class="box" x="40" y="186" width="500" height="76" rx="6"/>
+  <text x="56" y="208" class="lab">Learning and search</text>
+  <text x="56" y="228" class="small">InstarLaw and OutstarLaw (cortical.pathway), stepped by AreaPair</text>
+  <text x="56" y="246" class="small">cortical.match: Commitment, MatchReset, SearchLearner</text>
+  <rect class="badge" x="440" y="196" width="30" height="18" rx="3"/><text x="455" y="209" text-anchor="middle" class="gtag">G3</text>
+  <rect class="badge" x="476" y="196" width="30" height="18" rx="3"/><text x="491" y="209" text-anchor="middle" class="gtag">G5</text>
+  <rect class="badge" x="440" y="222" width="30" height="18" rx="3"/><text x="455" y="235" text-anchor="middle" class="gtag">G8</text>
+
+  <rect class="box" x="40" y="280" width="500" height="76" rx="6"/>
+  <text x="56" y="302" class="lab">Modules and joins</text>
+  <text x="56" y="322" class="small">CorticalModule: one state slab [variable][cell][batch], ping-pong cur and next</text>
+  <text x="56" y="340" class="small">Projection (terms and gates); AreaPair (staged Euler step, StagePlan)</text>
+  <rect class="badge" x="476" y="290" width="30" height="18" rx="3"/><text x="491" y="303" text-anchor="middle" class="gtag">G9</text>
+
+  <rect class="box" x="40" y="374" width="500" height="76" rx="6"/>
+  <text x="56" y="396" class="lab">Role kernels</text>
+  <text x="56" y="416" class="small">Layer6 (Modulatory term), Layer4 (one OffSurround), Layer23</text>
+  <text x="56" y="434" class="small">EquilibriumLayer: closed form, no gates (used in LAMINART)</text>
+  <rect class="badge" x="440" y="384" width="30" height="18" rx="3"/><text x="455" y="397" text-anchor="middle" class="gtag">G1</text>
+  <rect class="badge" x="476" y="384" width="30" height="18" rx="3"/><text x="491" y="397" text-anchor="middle" class="gtag">G6</text>
+
+  <rect class="box" x="40" y="468" width="500" height="76" rx="6"/>
+  <text x="56" y="490" class="lab">Pathway terms (cortical.pathway)</text>
+  <text x="56" y="510" class="small">Linear, Gated, Rectified, Hill, GatedHill, HillOfGated, Product</text>
+  <text x="56" y="528" class="small">OffSurround, Masking, WeightedSum, Modulatory, Habituated, RateGate</text>
+
+  <rect class="box" x="40" y="562" width="500" height="76" rx="6"/>
+  <text x="56" y="584" class="lab">Kernel (cortical.kernel)</text>
+  <text x="56" y="604" class="small">shuntRate, the one shunting update; shuntEquilibrium</text>
+  <text x="56" y="622" class="small">Hill and threshold signals. Used by the role kernels and some loops.</text>
+
+  <!-- arrows between layers -->
+  <path class="thin" d="M290 562 V548" marker-end="url(#at)"/>
+  <path class="thin" d="M290 468 V450" marker-end="url(#at)"/>
+  <path class="thin" d="M290 374 V356" marker-end="url(#at)"/>
+  <path class="thin" d="M290 280 V262" marker-end="url(#at)"/>
+  <path class="thin" d="M290 186 V168" marker-end="url(#at)"/>
+
+  <!-- outside the kit -->
+  <text x="580" y="98" class="lab">Outside the kit</text>
+
+  <rect class="out" x="580" y="108" width="320" height="50" rx="6"/>
+  <text x="596" y="128" class="lab">Gated dipole, opponent channels</text>
+  <text x="596" y="146" class="small">Needed by CogEM, ARTSCAN and TELOS.</text>
+  <rect class="badge" x="864" y="116" width="32" height="18" rx="3"/><text x="880" y="129" text-anchor="middle" class="gtag">G2</text>
+
+  <rect class="out" x="580" y="168" width="320" height="50" rx="6"/>
+  <text x="596" y="188" class="lab">Thalamic and basal ganglia parts</text>
+  <text x="596" y="206" class="small">None in cortical/ (inferred from absence).</text>
+  <rect class="badge" x="864" y="176" width="32" height="18" rx="3"/><text x="880" y="189" text-anchor="middle" class="gtag">G10</text>
+
+  <rect class="out" x="580" y="228" width="320" height="50" rx="6"/>
+  <text x="596" y="248" class="lab">Spiking cell models</text>
+  <text x="596" y="266" class="small">No spiking classes; out of scope.</text>
+  <rect class="badge" x="864" y="236" width="32" height="18" rx="3"/><text x="880" y="249" text-anchor="middle" class="gtag">G12</text>
+
+  <rect class="out" x="580" y="288" width="320" height="80" rx="6"/>
+  <text x="596" y="308" class="lab">Filling-in and lightness</text>
+  <text x="596" y="326" class="small">Lattice filling-in: no kit use (G4).</text>
+  <text x="596" y="342" class="small">Kernel builders in four places (G7).</text>
+  <text x="596" y="358" class="small">Lightness front end outside the kit (G11).</text>
+  <rect class="badge" x="864" y="296" width="32" height="18" rx="3"/><text x="880" y="309" text-anchor="middle" class="gtag">G4</text>
+
+  <rect class="out" x="580" y="378" width="320" height="50" rx="6"/>
+  <text x="596" y="398" class="lab">Layer 5 role</text>
+  <text x="596" y="416" class="small">No kit role. The four printed roles differ.</text>
+  <rect class="badge" x="864" y="386" width="32" height="18" rx="3"/><text x="880" y="399" text-anchor="middle" class="gtag">G13</text>
+
+  <!-- gap index -->
+  <text x="580" y="458" class="lab">Gaps, section 5</text>
+  <text x="580" y="478" class="gaptxt"><tspan class="gtag">G1</tspan>   Layer4 has no modulatory slot</text>
+  <text x="580" y="494" class="gaptxt"><tspan class="gtag">G2</tspan>   No gated dipole or opponent part</text>
+  <text x="580" y="510" class="gaptxt"><tspan class="gtag">G3</tspan>   Gate-on-activity: MatchReset loop</text>
+  <text x="580" y="526" class="gaptxt"><tspan class="gtag">G4</tspan>   Lattice filling-in: no kit use, no batch</text>
+  <text x="580" y="542" class="gaptxt"><tspan class="gtag">G5</tspan>   FP32 vector law: double hand loops</text>
+  <text x="580" y="558" class="gaptxt"><tspan class="gtag">G6</tspan>   Shunt step body repeated three times</text>
+  <text x="580" y="574" class="gaptxt"><tspan class="gtag">G7</tspan>   Kernel builders in four places</text>
+  <text x="580" y="590" class="gaptxt"><tspan class="gtag">G8</tspan>   Commitment law outside InstarLaw</text>
+  <text x="580" y="606" class="gaptxt"><tspan class="gtag">G9</tspan>   Per-member weights (K4) not built</text>
+  <text x="580" y="622" class="gaptxt"><tspan class="gtag">G10</tspan>  No thalamic or basal ganglia part</text>
+  <text x="580" y="638" class="gaptxt"><tspan class="gtag">G11</tspan>  Lightness and filling-in outside the kit</text>
+  <text x="580" y="654" class="gaptxt"><tspan class="gtag">G12</tspan>  No spiking classes (out of scope)</text>
+  <text x="580" y="670" class="gaptxt"><tspan class="gtag">G13</tspan>  No layer 5 role</text>
+
+  <text x="40" y="672" class="small">Dashed boxes sit outside the kit. Red tags on the stack mark the gaps that sit in that layer.</text>
+  <text x="40" y="688" class="small">Gaps are listed from section 5; G2, G4, G7, G10 to G13 are outside the kit and are not tagged on the stack.</text>
+</svg>
