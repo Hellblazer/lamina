@@ -1,0 +1,37 @@
+# lamina-eka study working seed 20261212 lists/cell 2000 dt 1/500 rev <SHA> motor MotorParams[rateDecay=1.0, gateExponent=8, iorGain=100.0, iorTraceGain=20.0, competitionFloor=0.4]
+working-L2-n0.0150             L=2 noise=0.0150 lists=2000 | exact 0.987 [0.980, 0.991] | first pass in order 0.997 [0.993, 0.999] | perseverated 0 (95% upper bound 0.0015) | did-not-stop 3 | intrusions 21 | over-length 21
+  stall: list [6, 0] performed [6, 0, 5] at [2.616, 6.334, 34.202] omitted 0 repeated 0
+  stall: list [4, 8] performed [4, 8, 7] at [2.52, 6.292, 24.154] omitted 0 repeated 0
+  stall: list [9, 6] performed [9, 6, 8] at [2.64, 6.354, 40.376] omitted 0 repeated 0
+working-L3-n0.0150             L=3 noise=0.0150 lists=2000 | exact 0.807 [0.789, 0.824] | first pass in order 0.870 [0.854, 0.884] | perseverated 0 (95% upper bound 0.0015) | did-not-stop 51 | intrusions 148 | over-length 148
+  stall: list [2, 1, 6] performed [2, 1, 6, 4] at [3.106, 7.2, 10.962, 73.548] omitted 0 repeated 0
+  stall: list [2, 9, 8] performed [2, 9, 8, 1] at [3.362, 7.36, 11.14, 46.788] omitted 0 repeated 0
+  stall: list [2, 1, 3] performed [2, 1, 3, 5] at [3.182, 7.17, 10.992, 51.398] omitted 0 repeated 0
+working-L4-n0.0150             L=4 noise=0.0150 lists=2000 | exact 0.439 [0.417, 0.461] | first pass in order 0.503 [0.481, 0.525] | perseverated 0 (95% upper bound 0.0015) | did-not-stop 97 | intrusions 256 | over-length 256
+  stall: list [3, 5, 2, 8] performed [2, 3, 5, 8, 6] at [3.942, 7.91, 11.83, 16.068, 48.346] omitted 0 repeated 0
+  stall: list [9, 0, 7, 3] performed [9, 0, 3, 7, 4] at [3.178, 7.112, 11.074, 15.794, 62.104] omitted 0 repeated 0
+  stall: list [4, 3, 8, 9] performed [4, 3, 9, 8, 0] at [3.718, 7.894, 12.414, 16.198, 69.458] omitted 0 repeated 0
+working-L5-n0.0150             L=5 noise=0.0150 lists=2000 | exact 0.135 [0.120, 0.150] | first pass in order 0.160 [0.145, 0.177] | perseverated 0 (95% upper bound 0.0015) | did-not-stop 101 | intrusions 307 | over-length 307
+  stall: list [1, 8, 0, 3, 7] performed [1, 8, 3, 0, 7, 4] at [3.706, 8.32, 12.43, 16.442, 20.528, 61.886] omitted 0 repeated 0
+  stall: list [3, 6, 5, 7, 9] performed [5, 3, 6, 7, 9, 8] at [5.402, 9.89, 14.0, 17.93, 22.078, 84.066] omitted 0 repeated 0
+  stall: list [1, 0, 7, 4, 5] performed [1, 0, 4, 7, 5, 6] at [4.588, 8.774, 12.856, 16.702, 22.088, 87.158] omitted 0 repeated 0
+  position accuracy: 0.695 [0.674, 0.715] 0.440 [0.418, 0.461] 0.382 [0.360, 0.403] 0.403 [0.382, 0.425] 0.601 [0.579, 0.622]  bowed=true
+  displaced share of item errors 0.940 [0.934, 0.946] ; share of displacements within one place 0.765 [0.752, 0.778], within two 0.963 [0.957, 0.968] (random-permutation null for two: 0.701)
+  item errors: omitted 1, displaced 4960, repeated 0
+  adjacent-swap null at the same exact rate (swap 0.3944 per pair): bowed=true, bowed in 200 of 200 replicates; position accuracy: 0.609 [0.587, 0.630] 0.356 [0.335, 0.377] 0.450 [0.428, 0.471] 0.421 [0.400, 0.443] 0.719 [0.698, 0.738]
+working-L6-n0.0150             L=6 noise=0.0150 lists=2000 | exact 0.034 [0.026, 0.042] | first pass in order 0.037 [0.030, 0.046] | perseverated 0 (95% upper bound 0.0015) | did-not-stop 74 | intrusions 232 | over-length 225
+  stall: list [4, 3, 0, 6, 2, 8] performed [4, 3, 6, 8, 0, 2, 7] at [5.178, 10.084, 14.346, 18.584, 22.402, 27.23, 89.036] omitted 0 repeated 0
+  stall: list [5, 9, 4, 6, 3, 1] performed [5, 9, 6, 1, 3, 4, 2] at [4.914, 9.292, 13.324, 17.732, 22.096, 25.916, 85.81] omitted 0 repeated 0
+  stall: list [2, 6, 3, 9, 0, 7] performed [6, 9, 2, 3, 7, 0] at [5.246, 9.974, 14.31, 18.312, 22.176, 93.566] omitted 0 repeated 0
+  position accuracy: 0.578 [0.556, 0.599] 0.333 [0.313, 0.354] 0.258 [0.239, 0.278] 0.258 [0.239, 0.277] 0.285 [0.266, 0.305] 0.451 [0.429, 0.473]  bowed=true
+  displaced share of item errors 0.966 [0.962, 0.970] ; share of displacements within one place 0.595 [0.583, 0.607], within two 0.866 [0.858, 0.874] (random-permutation null for two: 0.600)
+  item errors: omitted 30, displaced 7646, repeated 0
+  adjacent-swap null at the same exact rate (swap 0.4930 per pair): bowed=true, bowed in 200 of 200 replicates; position accuracy: 0.510 [0.488, 0.531] 0.270 [0.251, 0.290] 0.377 [0.356, 0.398] 0.313 [0.293, 0.334] 0.347 [0.326, 0.368] 0.651 [0.629, 0.671]
+working-L7-n0.0150             L=7 noise=0.0150 lists=2000 | exact 0.005 [0.003, 0.009] | first pass in order 0.005 [0.003, 0.009] | perseverated 0 (95% upper bound 0.0015) | did-not-stop 93 | intrusions 180 | over-length 148
+  stall: list [5, 6, 9, 4, 3, 2, 1] performed [9, 6, 3, 5, 1, 4, 2, 7] at [6.79, 11.69, 16.184, 20.358, 24.56, 28.392, 41.89, 110.192] omitted 0 repeated 0
+  stall: list [8, 4, 0, 3, 9, 2, 6] performed [4, 8, 9, 6, 0, 3, 2] at [6.248, 11.13, 15.54, 20.092, 24.08, 27.984, 110.162] omitted 0 repeated 0
+  stall: list [2, 0, 7, 1, 8, 4, 5] performed [2, 4, 7, 0, 8, 1, 5, 9] at [6.216, 11.21, 15.83, 19.888, 23.894, 28.648, 32.484, 119.306] omitted 0 repeated 0
+  position accuracy: 0.478 [0.456, 0.499] 0.256 [0.237, 0.275] 0.219 [0.201, 0.237] 0.183 [0.167, 0.201] 0.199 [0.182, 0.217] 0.217 [0.199, 0.235] 0.242 [0.224, 0.261]  bowed=true
+  displaced share of item errors 0.953 [0.949, 0.957] ; share of displacements within one place 0.467 [0.456, 0.478], within two 0.745 [0.735, 0.754] (random-permutation null for two: 0.523)
+  item errors: omitted 312, displaced 10104, repeated 0
+  adjacent-swap null at the same exact rate (swap 0.5865 per pair): bowed=true, bowed in 200 of 200 replicates; position accuracy: 0.410 [0.388, 0.431] 0.167 [0.151, 0.184] 0.315 [0.295, 0.335] 0.237 [0.218, 0.256] 0.278 [0.258, 0.298] 0.241 [0.222, 0.260] 0.643 [0.621, 0.663]

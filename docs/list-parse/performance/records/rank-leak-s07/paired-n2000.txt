@@ -1,0 +1,16 @@
+# lamina-eka paired plain-hand-learned seed 20261212 lists/cell 2000 dt 1/500 rev c3134cc (base; working tree as copied by lab-remote) motor MotorParams[rateDecay=1.0, gateExponent=8, iorGain=100.0, iorTraceGain=20.0, competitionFloor=0.4]
+plain-L3     L=3 noise=0.0150 lists=2000 | exact 0.999 [0.996, 0.999] | vs plain: lost 0 gained 0
+hand-L3      L=3 noise=0.0150 lists=2000 | exact 0.999 [0.996, 0.999] | vs plain: lost 0 gained 0
+learned-L3   L=3 noise=0.0150 lists=2000 | exact 0.999 [0.996, 0.999] | vs plain: lost 0 gained 0
+plain-L4     L=4 noise=0.0150 lists=2000 | exact 0.985 [0.979, 0.989] | vs plain: lost 0 gained 0
+hand-L4      L=4 noise=0.0150 lists=2000 | exact 0.985 [0.979, 0.989] | vs plain: lost 0 gained 0
+learned-L4   L=4 noise=0.0150 lists=2000 | exact 0.987 [0.981, 0.991] | vs plain: lost 1 gained 5
+plain-L5     L=5 noise=0.0150 lists=2000 | exact 0.896 [0.882, 0.909] | vs plain: lost 0 gained 0
+hand-L5      L=5 noise=0.0150 lists=2000 | exact 0.896 [0.882, 0.909] | vs plain: lost 0 gained 0
+learned-L5   L=5 noise=0.0150 lists=2000 | exact 0.899 [0.884, 0.911] | vs plain: lost 3 gained 8
+plain-L6     L=6 noise=0.0150 lists=2000 | exact 0.711 [0.690, 0.730] | vs plain: lost 0 gained 0
+hand-L6      L=6 noise=0.0150 lists=2000 | exact 0.711 [0.690, 0.730] | vs plain: lost 0 gained 0
+learned-L6   L=6 noise=0.0150 lists=2000 | exact 0.714 [0.693, 0.733] | vs plain: lost 6 gained 12
+plain-L7     L=7 noise=0.0150 lists=2000 | exact 0.403 [0.381, 0.424] | vs plain: lost 0 gained 0
+hand-L7      L=7 noise=0.0150 lists=2000 | exact 0.403 [0.381, 0.424] | vs plain: lost 0 gained 0
+learned-L7   L=7 noise=0.0150 lists=2000 | exact 0.404 [0.382, 0.425] | vs plain: lost 11 gained 13

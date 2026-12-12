@@ -47,7 +47,8 @@ package com.hellblazer.lamina.cortical.listparse;
  * @param mapDecay      D of eq A6
  * @param mapOnCenter   F of eq A6, one-cell on-center
  * @param mapOffSurround G of eq A6, one-cell off-surround
- * @param mapFloor      E of eq A6
+ * @param mapFloor      E of eq A6. It must exceed F / G: a node quenched by its successor then rests below 0 and the drive, which reads
+ *                      {@code [p_r]+}, sends nothing into its rank (at E = 0 it rests at F / (D + F + G), about 1 percent, and every item leaks into every earlier rank)
  * @param driveGain     gain of the product {@code [x_i z_i - Y]+ p_r} into the working-memory input cell (i, r)
  */
 public record RankParams(float onsetDecay, float onsetGain, float recovery, float depletion, float onsetHalf,
@@ -67,8 +68,8 @@ public record RankParams(float onsetDecay, float onsetGain, float recovery, floa
     public static final float MAP_DECAY = 0.05f; // engineering: D of SpaN eq A6, slow so a rank cell holds between items
     public static final float MAP_ON_CENTER = 1f;
     public static final float MAP_OFF_SURROUND = 100f; // engineering: G of SpaN eq A6, the next node quenches a rank cell
-    public static final float MAP_FLOOR = 0f;
-    public static final float DRIVE_GAIN = 7.05f; // engineering: the transient carries a mass of .0144 into its cell, the plain pulse .1 (7.4 and .0135 before the count saturated, lamina-0la)
+    public static final float MAP_FLOOR = 2f * MAP_ON_CENTER / MAP_OFF_SURROUND; // engineering: E above F / G, the value at which a quenched node's equilibrium (F - E G) / (D + F + G) reaches 0; twice it, so the node is below 0 and [p]+ in the drive is exactly 0 (with E = 0 it rests at F / (D + F + G) = .0099 and leaks 1 percent of every item into every earlier rank)
+    public static final float DRIVE_GAIN = 7f; // engineering: the transient carries a mass of .0999 to .1014 into the cell of each rank 1 to 7, the plain pulse .1, with the map's quenched nodes at or below 0 (7.05 was set on the leaky map, mass .1007; 7.4 before the count saturated, lamina-0la)
 
     /** The engineered constants. */
     public static RankParams engineered() {

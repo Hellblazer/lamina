@@ -43,7 +43,7 @@ import static com.hellblazer.lamina.cortical.pathway.Source.scratch;
  * </ul>
  *
  * <p>The cue enters the working memory through {@link #drive}: the input to the cell (i, r) is
- * {@code g [x_i z_i - Y]+ p_r}, the item's onset transient times the rank cell (lisTELOS eq 12's bottom-up term
+ * {@code g [x_i z_i - Y]+ [p_r]+}, the item's onset transient times the rank cell (lisTELOS eq 12's bottom-up term
  * {@code 2 mu W_i P_r f5(P_i)}, with the onset cell and the counting cell each replaced by their SpaN equations; see
  * {@link RankParams}). Cell (i, r) is {@code i + items * r}, the layout of the hand-coded rank input it replaces.
  *
@@ -150,7 +150,7 @@ public final class ListParseRankCircuit {
         for (int r = 0; r < ranks; r++) {
             for (int i = 0; i < items; i++) {
                 for (int b = 0; b < batch; b++) {
-                    out[(r * items + i) * batch + b] = g * pulse(onset, i, b) * p[r * batch + b];
+                    out[(r * items + i) * batch + b] = g * pulse(onset, i, b) * Kernels.rectified(p[r * batch + b], 0f, 0f);
                 }
             }
         }

@@ -13,8 +13,12 @@ package com.hellblazer.lamina.cortical.listparse;
  * that stop perseveration, and {@link #working()} adds the engineered rate-estimator decay.
  *
  * @param rateDecay     eqs 19 and 20 decay of the rate estimators A and B. Printed .1 ({@link #PRINTED_RATE_DECAY}).
- *                      Engineered 1 ({@link #ENGINEERED_RATE_DECAY}): the legacy fig-15 check found items selected 6 to 9
- *                      units apart at .1 against the stated "approximately 500ms each", and 4.15 to 4.55 apart at 1.
+ *                      Engineered 1 ({@link #ENGINEERED_RATE_DECAY}), a pace knob fitted together with the competition floor:
+ *                      the printed .1 gives Figure 15 intervals of 6.7 to 9.4 units against the figure's 4.1 to 4.4 and omits the
+ *                      seventh item of a noise-free list of seven, which P1 needs, so a departure is required; which one is a
+ *                      fit to Figure 15. Floor .5 (printed) with lambda .5 fits as well as floor .4 with lambda 1 (all five
+ *                      intervals within .5 at both); lambda 1 was chosen with the floor, and it costs accuracy at L = 6
+ *                      (lambda .1 gives 359 of 600 exact against 407 at 1, on the same lists).
  * @param gateExponent  Hill exponent of f4 (eq 11). Printed 2. At 2 the gate 1 - f4(G) is still 4e-4 at G = 1, and that
  *                      leak, through eq 9's self-excitation f3 (which regenerates any plan cell above about 8e-8),
  *                      reloads the plan field from the cognitive working memory after the list has been performed.
@@ -25,19 +29,25 @@ package com.hellblazer.lamina.cortical.listparse;
  * @param iorTraceGain  engineered, printed 0: extra inhibition {@code iorTraceGain [T_i]+} on the plan cell F_i. T_i
  *                      (eq 15) is the target trace the selection leaves, decaying at rate .5, so this carries
  *                      inhibition of return past the moment S_i falls under .5, which the printed form does not
- *                      (a briefly selected item keeps a residual plan activity that regrows).
+ *                      (a briefly selected item keeps a residual plan activity that regrows). The term is structurally
+ *                      required (at 0 none of 600 lists of any length 2 to 7 is performed in order, every one over-length) and its
+ *                      value is arbitrary within 10 to 20 (identical lists at every L); at 40 it costs 1.6 points at L = 6 and 16 at L = 7
+ *                      (600 lists each, noise .015). 20 is not a fit.
  * @param competitionFloor the activity above which a selection cell inhibits the others in eq 14: the off-surround
  *                      is {@code 20 sum_k [S_k - competitionFloor]+}. Printed .5, the selection threshold. A lower floor
  *                      is engineered (.4; at 0 nothing is selected): the winner then inhibits the others until its S falls
- *                      to .4, not .5, which paces the performance (Figure 15 intervals 1.3 to 1.8 units shorter at .5)
- *                      and gives 1.6 to 2.5 points more exact order at L = 5 to 7. It is not what stops a near tie
- *                      being performed twice: that was the old selection readout counting a loser's blip of S past .5
- *                      (lamina-0la), which {@link #PERFORMANCE_LEVEL} no longer does.
+ *                      to .4, not .5, which paces the performance. It is one of two pace knobs, with {@code rateDecay},
+ *                      fitted jointly to Figure 15 (floor .5 with lambda .5 fits as well), and it is kept at .4 because the
+ *                      floor holds P3 where .5 does not (floor .5 gives over-length performances, 3, 6 and 15 of 2000 lists at
+ *                      L = 5, 6 and 7, floor .4 none) and gives 3.1, 5.4 and 5.8 points more exact order at L = 5, 6 and 7 (.896, .711,
+ *                      .403 against .865, .657, .345 with floor .5 and lambda .5; 2000 lists, noise .015, seed 20261212). It is not what stops a near tie being performed twice:
+ *                      that was the old selection readout counting a loser's blip of S past .5 (lamina-0la), which
+ *                      {@link #PERFORMANCE_LEVEL} no longer does.
  */
 public record MotorParams(float rateDecay, int gateExponent, float iorGain, float iorTraceGain, float competitionFloor) {
 
     public static final float PRINTED_RATE_DECAY = 0.1f; // engineering: printed value, eqs 19, 20 (A.9; page not in the indexed text)
-    public static final float ENGINEERED_RATE_DECAY = 1f; // engineering: legacy fig-15 check, intervals of 4.15 to 4.55
+    public static final float ENGINEERED_RATE_DECAY = 1f; // engineering: pace knob fitted to Figure 15 jointly with the competition floor (floor .4 with lambda 1: intervals within .42 of the figure's)
     public static final int PRINTED_GATE_EXPONENT = 2; // engineering: printed value, eq 11 (A.6; page not in the indexed text)
     public static final float PRINTED_IOR_GAIN = 100f; // engineering: printed value, eq 9 (A.6; page not in the indexed text)
     /** Engineered departure: the exponent of f4 that closes the gate. */
@@ -45,9 +55,9 @@ public record MotorParams(float rateDecay, int gateExponent, float iorGain, floa
     public static final int MAX_GATE_EXPONENT = 16; // engineering: float range of F4_HALF^n
     public static final int ENGINEERED_GATE_EXPONENT = 8; // engineering: closes the gate at G = 1
     /** Engineered departure: the trace gain of the extended inhibition of return. */
-    public static final float ENGINEERED_IOR_TRACE = 20f; // engineering: trace inhibition of return
+    public static final float ENGINEERED_IOR_TRACE = 20f; // engineering: structurally required; 10 to 20 give the same lists, 40 loses accuracy at L = 6 and 7
     /** Engineered departure: the floor of the lateral inhibition in eq 14, .4 in place of the selection threshold .5. */
-    public static final float ENGINEERED_COMPETITION_FLOOR = 0.4f; // engineering: paces Figure 15 and adds 1.6 to 2.5 points of exact order at L = 5 to 7
+    public static final float ENGINEERED_COMPETITION_FLOOR = 0.4f; // engineering: pace knob fitted to Figure 15 with lambda, kept for P3 and 3 to 6 points of exact order at L = 5 to 7
 
     // eq 9 (A.6): 2 dF/dt = -.1F + (1-F)[...] - F[...]
     public static final float F_DECAY = 0.1f; // engineering: printed value, eq 9 (A.6; page not in the indexed text)

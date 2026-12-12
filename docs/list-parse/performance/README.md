@@ -163,9 +163,9 @@ no values for SpaN's symbols, so every value is engineered (`RankParams`).
 | A3 | SpaN A.1 | y = sum over time of [x z - Y]+, Y = x(0) z(0) | `Total` of `HillOfGated`, `Layer6` integrator | printed form read in continuous time and summed over the item cells, with the integrand w = x z saturated: dy/dt = kappa sum_i w_i/(e + w_i), e = .001, kappa = .01465 (engineered, lamina-0la); Y = 0 at alpha = 0 |
 | A4 | SpaN A.2 | s_r = ([y - T_r]+)^n / (beta^n + ([y - T_r]+)^n) | `RankMap` | form printed, T_r linear in r as printed; beta constant (printed hyperbolic), n = 4, T_r = (r - .1) count step engineered; the count step is one onset's contribution, .01535 |
 | A5 | SpaN A.2 | S_r = s_r / sum_k s_k | none | omitted |
-| A6 | SpaN A.2 | dp_r/dt = -D p_r + (1 - p_r) sum_k F_rk S_k - (p_r + E) sum_k G_rk S_k | `RankMap`, `Kernels.shuntRate` | form printed; on-center only its own sigmoid, off-surround only the next node's (engineered); D = .05, F = 1, G = 100, E = 0 |
+| A6 | SpaN A.2 | dp_r/dt = -D p_r + (1 - p_r) sum_k F_rk S_k - (p_r + E) sum_k G_rk S_k | `RankMap`, `Kernels.shuntRate` | form printed; on-center only its own sigmoid, off-surround only the next node's (engineered); D = .05, F = 1, G = 100, E = .02 (above F/G = .01, so a quenched node rests below 0; lamina-s07) |
 | A7 | SpaN A.2 | Gaussian F_ik, G_ik | none | replaced by the one-cell kernels of A6 |
-| 12 (term) | lisTELOS 4.6 | 2 mu W_i P_r f5(P_i) into M_ir | `ListParseRankCircuit.drive` | product printed; P_r is the analog map cell p_r (print: binary, algorithmic, no equation), P_i the item transient [x_i z_i - Y]+ (print: 7a cell, eqs 5 to 8); mu = W = 1; gain 7.4 engineered |
+| 12 (term) | lisTELOS 4.6 | 2 mu W_i P_r f5(P_i) into M_ir | `ListParseRankCircuit.drive` | product printed; P_r is the analog map cell p_r (print: binary, algorithmic, no equation), P_i the item transient [x_i z_i - Y]+ (print: 7a cell, eqs 5 to 8); mu = W = 1; the product reads [p_r]+ (the map cell below 0 sends nothing; lamina-s07); gain 7 engineered |
 
 The working memory itself is not lisTELOS's eq 12 (M_ir and its interneurons, eqs 12, 16, 17): it is LIST PARSE's eqs 2 and 3
 with one cell per (item, rank), `ListParseKitCircuit` unchanged, because P1 to P3 are measured on that circuit and the
@@ -186,7 +186,12 @@ count after k onsets is within .3% of k times the step for a = .09, .095, .1, .1
 `ListParseRankCircuitTest.everyItemGetsItsRankCellAtEveryAmplitudeAroundOneTenth` drives .09 to .11 and asserts every item its cell with
 diagonal mass above .7 a and off-diagonal below .03 a; `theUnsaturatedCountLosesARankCellAtAnAmplitudeOffByFivePercent` (the old linear count, e and kappa large) shows
 it would fail. At a = .1 the change moves the item's drive mass into its cell from .101 to .102 up to .106 to .107 (the switch to the next rank comes later), so `DRIVE_GAIN` went from 7.4 to 7.05 to
-put it back at .100 to .102; what changed at .1 is measured below.
+put it back at .100 to .102; what changed at .1 is measured below. lamina-s07 then moved the map's floor E and the drive's rectification (next paragraph) and `DRIVE_GAIN` to 7, where the item's mass in its own cell is .0999 to .1014 at ranks 1 to 7 (`ListParseRankCircuitTest`).
+
+The leak (lamina-s07). With E = 0 a node that its successor quenches rests at F/(D + F + G) = .0099, and the drive multiplied by p_r itself, so every item sent about one
+percent of its pulse into every earlier rank's cell: off-diagonal drive mass of .0011 per cell at .1 (`everyItemIsInstatedInTheCellOfItsRankAndNowhereElse` allowed .003). With E above F/G the quenched
+node's equilibrium (F - E G)/(D + F + G) is at or below 0 and [p_r]+ in the drive makes it exactly 0 (E = .02, twice F/G, derived from the two printed constants and not fitted;
+off-diagonal mass now .00003). The gain was mass-matched on the leaky map and is 7 now. The test of the map's equilibrium reads the rank-2 node at -.0093 after two onsets.
 
 A step of the front end is checked against `RankEquations`, an independent double transcription (`ListParseRankCircuitTest`):
 gap under 2e-6 over 40 random states at batch 3 for four parameter settings, eight mutated transcriptions each differ by more
@@ -203,16 +208,14 @@ Each is a parameter of `MotorParams` or a stated choice of the harness. `MotorPa
 |-----------|---------|------|-----|
 | f4 exponent, eq 11 | 2 | 8 (half point .02 kept) | The printed gate leaks 4e-4 at G = 1 and the regenerative f3 reloads the plan field; mechanism 1 below |
 | Extra inhibition of return in eq 9 | none | `20 [T_i]+` added to the inhibition of F_i | T (eq 15) is the trace a selection leaves, decaying at .5; it holds the plan cell down after S_i falls under .5; mechanism 2 |
-| Lateral threshold of eq 14 | .5 | .4: the off-surround is `20 sum_k [S_k-.4]+` | The winner's inhibition of the others lasts until S falls to .4 and not to .5, which paces the performance; mechanism 3. It was set as a fix for co-selection of near ties; that co-selection was the old readout counting a loser's blip (lamina-0la), and the floor is kept for its pace and for 2 points of accuracy at L >= 5. At 0 nothing is selected |
-| lambda in eqs 19, 20 | .1 | 1 | The printed lambda omits the seventh item at L = 7 even without noise, and its Figure 15 intervals are 6.7 to 9.6 units against the figure's 4.1 to 4.4; the legacy circuit's Figure 15 check also needed 1 |
+| Lateral threshold of eq 14 | .5 | .4: the off-surround is `20 sum_k [S_k-.4]+` | The winner's inhibition of the others lasts until S falls to .4 and not to .5, which paces the performance. It is a pace knob fitted together with lambda to Figure 15 (below, "Floor and lambda: two knobs, one figure"); it was first set as a fix for co-selection of near ties, which was the old readout counting a loser's blip (lamina-0la). It is kept because it holds P3 where .5 does not and adds 3 to 6 points of exact order at L >= 5. At 0 nothing is selected |
+| lambda in eqs 19, 20 | .1 | 1 | The printed lambda omits the seventh item at L = 7 even without noise (P1 needs it) and gives Figure 15 intervals of 6.7 to 9.4 units against the figure's 4.1 to 4.4, so a departure is required; the value is the second pace knob, fitted jointly with the floor to Figure 15. Floor .5 with lambda .5 fits as well. Lambda 1 costs accuracy at L = 6 (359 of 600 exact at .1, 407 at 1) |
 | E_i, the attentional boost of eq 9 | present in the paper's form | omitted | The paper uses it only in the monkey copying task (A.6); nothing tested here needs it. It is not implemented, so its effect is unmeasured |
-| Interface noise, A.2 | zero-mean Gaussian, SD .015, added to Y once, in a surrogate read-out | the same Gaussian drawn once per trial and item and held as a fixed offset on each Y_i from t = 0 for the whole run | The printed gate closes about .02 units after the cue (f4's half point), so a read-out at one instant leaves no window to read; a fixed offset is the reading that lets noise reach the plan field. The paper's own protocol is not recoverable from the indexed text |
-| Interface noise, SD or variance | ".015" | SD .015 | The text does not say whether .015 is an SD or a variance. If it is a variance the SD is .1225 and P1 fails (below), so the reading decides the result |
+| Interface noise, A.2 | SD .015 zero-mean Gaussian added to every cognitive working memory Y_i five time units after the recall cue; continuous noise during storage is said to give similar results | one Gaussian draw per trial and item, held as a fixed offset on each Y_i from t = 0 for the whole run (`-Deka.noiseReading=held`, the default) | The printed gate closes about .02 units after the cue (f4's half point), so noise applied five units after the cue reaches nothing and the list is performed without error at every length tested; continuous redrawn noise is averaged out by the plan field. Held from t = 0 is the one reading that gives errors at L = 5 to 7, which P2(a) needs. The readings and their results are in "Interface noise: the readings" below |
+| Interface noise, SD or variance | SD .015 (the print says "standard deviation .015") | SD .015 | The print gives the SD. If .015 were a variance the SD would be .1225 and P1 fails (below); that is a sensitivity run, not a reading |
 | Item-order-rank input (P4 only) | one cell per item | one cell per (item, presentation rank); performed item is the cell mod ten | A repeated item has one cell in the printed storage, so its two presentations merge; a stretch measure of the bead. The hand-supplied form is the control arm; `ListParseRankCircuit` (lamina-gq5) produces the rank from a count of onsets and replaces it |
 
-The gate exponent, trace gain (20) and floor (.4) were set from the exploratory runs of 16 to 200 lists, not fitted to a
-figure. Lambda 1 was chosen from the legacy Figure 15 check and the first study's lambda .1 result; the held-out run fixed it
-beforehand. The performance circuit also adds, outside the equations: the performance log (a performance is the target trace `T`
+The gate exponent (8) was set from the exploratory runs of 16 to 200 lists to close the gate, and the trace gain (20) is structurally required with an arbitrary value (below, "The trace gain"). The floor (.4) and lambda (1) are two pace knobs fitted jointly to Figure 15 (below, "Floor and lambda: two knobs, one figure"); they are fitted to a figure, and the MotorParams comments say so. The performance circuit also adds, outside the equations: the performance log (a performance is the target trace `T`
 rising past `MotorParams.PERFORMANCE_LEVEL`, .45, re-armed when it falls to .45 or below; section "The performance readout" below) and the cue.
 
 ## What the printed equations do
@@ -289,7 +292,105 @@ The no-trace and no-gate ablations are unchanged (300 of 300 perseverated, the s
 
 Floor decision: kept at .4. The recorded reason (perseveration) is gone. What remains is measured: with the readout fixed, floor .5 gives Figure 15 intervals 1.0 to 2.1 units short in all five, 1.6, 2.3 and 2.5 points
 less exact order at L = 5, 6, 7 (the Wilson intervals overlap; the lists are the same), and one perseverated list of 2000 where floor .4 has none; P1 holds at both (L <= 4 above .95) and P3 misses by that one list at .5. The floor is a calibration of the pace of the
-performance, as the lambda is, and the table of departures says so.
+performance, as the lambda is, and the table of departures says so. "Floor and lambda: two knobs, one figure" below gives the joint grid and why .4 is kept.
+
+## Floor and lambda: two knobs, one figure (lamina-9t6)
+
+The floor of eq 14 (.4, printed .5) and lambda of eqs 19 and 20 (1, printed .1) were set together, and Figure 15 is what they were set against. Both change the
+pace of the performance; neither is read from the print. A grid of floor {.5, .4} against lambda {.1, .25, .5, .75, 1}, six noise-free items, cue at 35, the
+performance readout of lamina-0la (`records/floor-lambda/floor-lambda.txt`, `run-performance.sh floor`), gives the intervals between successive performances:
+
+| floor, lambda | interval 1 | 2 | 3 | 4 | 5 | all within .5 of the figure |
+|---------------|-----------|---|---|---|---|-----------------------------|
+| figure | 4.11 | 4.09 | 4.27 | 4.42 | 4.13 | |
+| .5, .1 | 8.92 | 7.89 | 7.20 | 6.69 | 7.19 | no |
+| .5, .25 | 5.56 | 5.24 | 5.01 | 4.86 | 4.84 | no |
+| .5, .5 | 4.24 (+.13) | 4.15 (+.06) | 4.07 (-.20) | 4.04 (-.38) | 4.12 (-.01) | yes |
+| .5, .75 | 3.61 | 3.55 | 3.47 | 3.40 | 3.53 | no |
+| .5, 1 | 3.14 | 2.95 | 2.69 | 2.28 | 2.52 | no |
+| .4, .1 | 9.41 | 8.28 | 7.46 | 6.81 | 8.38 | no |
+| .4, .25 | 6.19 | 5.68 | 5.31 | 5.09 | 5.21 | no |
+| .4, .5 | 5.07 | 4.73 | 4.56 | 4.50 | 4.68 | no |
+| .4, .75 | 4.69 | 4.43 | 4.28 | 4.22 | 4.42 | no |
+| .4, 1 (`working()`) | 4.53 (+.42) | 4.28 (+.19) | 4.13 (-.14) | 4.04 (-.38) | 4.25 (+.12) | yes |
+
+Two combinations fit, the printed floor with lambda .5 (residuals +.13 +.06 -.20 -.38 -.01) and the working one (+.42 +.19 -.14 -.38 +.12). Neither is
+more than the other a result of the print: they are a fit of two pace knobs to one figure, and the floor at .4 with lambda 1 is one point on the ridge that fits. At
+lambda .1 the seventh item of a noise-free list of seven is omitted at both floors, so P1 forces some departure from the printed lambda; the Figure 15 intervals
+(6.7 to 9.4 units against 4.1 to 4.4) force a faster one.
+
+What separates the two combinations is P3 and accuracy, 2000 lists per cell, noise .015, seed 20261212 (`records/floor-lambda/study-*-floor.txt`):
+
+| | L = 4 | L = 5 | L = 6 | L = 7 |
+|---|---|---|---|---|
+| floor .4, lambda 1 (`working()`), exact order | .985 | .896 | .711 | .403 |
+| floor .5, lambda .5, exact order | .977 | .865 | .657 | .345 |
+| floor .4, lambda 1, over-length performances | 0 | 0 | 0 | 0 |
+| floor .5, lambda .5, over-length performances | 1 | 3 | 6 | 15 |
+
+Over-length performances are lists performed longer than they were presented, which P3 forbids. P1 (exact order above .95 for L <= 4) holds at both. The floor stays at .4 because it holds P3 and gives 3 to 6 points more exact order at L = 5 to 7;
+that is a reason of this record's own tests and not a printed value. The text above this section said before 2026-12-12 that the floor was "not fitted to a figure" and that lambda 1 was "chosen from the
+legacy Figure 15 check"; both set the pace Figure 15 reads, and they were chosen with it in view, so both are fits to that figure.
+The audit's own 2000-list probe (a separate implementation, same seed) gives .903, .710, .389 against .871, .658, .348 at L = 5, 6, 7 for the same two settings, and over-length performances
+0 against 2, 4, 13: the same ordering and gaps of 3 to 6 points.
+
+### The trace gain and the rate decay
+
+Two values of `working()` that look like fits and were measured for what they are worth (600 lists per cell, noise .015, seed 20261212, `run-performance.sh trace`, `records/trace-lambda/`), exact order:
+
+| | L = 4 | L = 5 | L = 6 | L = 7 | over-length |
+|---|---|---|---|---|---|
+| `working()` (trace 20, lambda 1) | .990 | .910 | .678 | .407 | 0 |
+| trace 10 | .990 | .910 | .678 | .407 | 0 |
+| trace 40 | .990 | .910 | .662 | .248 | 0 |
+| trace 0 (`working-no-trace`) | .000 | .000 | .000 | .000 | 600 of 600 at every L |
+| lambda .1 (the printed decay, rest `working()`) | .990 | .910 | .598 | .142 | 0 |
+
+Trace gain. The trace term of the extension is structurally required: without it every list at every length is over-length and none is performed in order. Its value is arbitrary
+between 10 and 20, which give the same lists at every length, and 40 costs 1.6 points at L = 6 and 16 at L = 7. Twenty is not a fit.
+
+Rate decay. Lambda 1 is worth 8 points at L = 6 (.678 against .598, 407 against 359 of 600 lists) and about 26 at L = 7 against the printed .1. It was fitted to the paced figure, not to accuracy
+(the Figure 15 grid above), and the legacy circuit's Figure 15 check that the code comment used to cite was a fit of the same pace on a circuit that no longer exists. Accuracy at L <= 5 does not depend on it.
+
+## Interface noise: the readings (lamina-a5r)
+
+The print (Appendix A.2, T3 chunk 84925d3a): "at five simulation time units after the time of the recall cue, zero mean Gaussian noise with standard deviation .015
+was applied to all cognitive working memory item activities Y_i ... Similar results would be expected if the noise were applied continuously during pattern storage."
+So the SD is .015 (the earlier rows that called it "SD or variance" were wrong), the noise is applied once, five units after the cue, and continuous noise during storage is an
+alternative the paper says gives similar results. The harness holds one Gaussian draw per item and trial as a fixed offset on each Y_i from t = 0 for the whole run. That
+is neither of the paper's readings. It is the harsh end: the plan field loads from f5(Y + noise) continuously before the cue, with a time constant of about 20 units, so a held offset
+acts at full strength, while noise redrawn during storage averages out.
+
+The harness (`-Deka.noiseReading=<r>`, default `held`; `noise` mode of `run-performance.sh`) takes four readings, 2000 lists per cell, noise .015, seed 20261212, `working()`
+(`records/noise-readings/`). `held` is bit-identical to the recorded study.
+
+| reading | what is applied |
+|---|---|
+| `held` | one draw per item and trial as a fixed offset on Y_i from t = 0 (the study's reading) |
+| `aftercue` | the same draw as an offset from five units after the cue: the printed protocol |
+| `continuous` | a fresh draw added to the read-out every unit, from t = 0 to the end of the run |
+| `continuous-state` | a fresh draw added to the stored Y state every unit, from t = 1 to the cue, so the draws accumulate in Y |
+
+Exact order (first pass in order is the same except where noted); over-length performances in brackets where not 0:
+
+| reading | L = 3 | L = 4 | L = 5 | L = 6 | L = 7 |
+|---|---|---|---|---|---|
+| `held` | .999 | .985 | .896 | .711 | .403 |
+| `aftercue` | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 |
+| `continuous` | 1.000 | 1.000 | 1.000 | .998 | .948 |
+| `continuous-state` | .807 (148) | .439 (256) | .135 (307) | .034 (225) | .005 (148) |
+
+The printed reading, `aftercue`, makes no error at any length. The likely reason is that the gate closes about .02 units after the cue (f4's half point), so a perturbation of Y five
+units later reaches nothing the performance reads. P1 and P3 hold trivially, and P2(a), the shape of the errors at L = 5 to 7, has no errors to score (the harness reports NaN for the displaced share).
+Continuous noise read at the read-out makes errors only at L = 6 and 7 and few of them. Continuous noise added to the stored state accumulates as a random walk in Y,
+destroys the stored gradient at every length, and gives intrusions: P1 fails at L = 3. Neither is the paper's, which gives no rate or form for continuous noise, and the
+L = 5 to 7 error rate the paper reports is not recoverable from the indexed text.
+
+Default: `held`. A reading replaces it only if it does as well on the paper's claims, and the claims the study tests that noise decides are P2(a) and P2(b) at L = 5 to 7, which need
+errors. The printed reading gives none, `continuous` gives 5 percent at L = 7 and none below L = 6, and `continuous-state` fails P1. The held offset is the one reading under which
+the circuit makes errors at L = 5 to 7 that P2 can score (P2(a) as in the results below), so it stays the study's reading. It is the harness's choice and a departure
+from the printed protocol, and the table of departures says so. Whether the circuit errs at L = 5 to 7 is decided here by how the noise is read and not by its size: under the
+printed protocol and under redrawn noise this circuit makes almost no errors, and the paper's error rates at those lengths are not in the indexed text to say which reading it ran.
 
 ## Results: held-out run
 
@@ -404,7 +505,7 @@ P1 and P3 do not depend on lambda. Lambda matters at L = 6 and 7, and at lambda 
 (`records/last-item.txt`): the plan cell of the seventh item, F7, is .0069, .0002, .0000 at 20, 30, 40 units after the cue at .1 against
 .0251, .2306, .0000 at lambda 1; the sixth selection comes at 44.4 and the seventh never. At .25, .5, 1 and 2 the last selection is at
 43.7, 35.2, 32.0, 31.5. The mechanism is the pace of selection against the competitive decay of the weakest plan cell: at the slow pace that cell has
-decayed before its turn. It is not a threshold miss: at the cue Y_7 = .2457 against f5's .165, so f5 = .0807, and F7 starts at .063 (checked in lamina-0la). No lambda was tuned between .25 and 2. Ablations at lambda 1 are in the mechanism list above.
+decayed before its turn. It is not a threshold miss: at the cue Y_7 = .2457 against f5's .165, so f5 = .0807, and F7 starts at .063 (checked in lamina-0la). Within .25 to 2 lambda was set against Figure 15 together with the floor ("Floor and lambda: two knobs, one figure"). Ablations at lambda 1 are in the mechanism list above.
 
 ### P4: a repeated item
 
@@ -424,38 +525,48 @@ length: .985 and .896), which says only that the performance circuit is indiffer
 #### With the item-order-rank front end (lamina-gq5)
 
 Rules declared above, held-out seed 20261212, `working()`, one nonadjacent repeat, sequential stopping at a Wilson half-width of
-.02 (`records/readout-0la/p4-seq-learned-working-cap2016.txt`, made after lamina-0la; the first run's is `records/p4-seq-learned-working-cap2016.txt`; the plain and rank arms are scored on the same first n lists as the learned
+.02 (`records/rank-leak-s07/p4seq-learned-working-cap2016.txt`, made after the rank map's leak was closed (lamina-s07); the runs before it are `records/readout-0la/p4-seq-learned-working-cap2016.txt` and `records/p4-seq-learned-working-cap2016.txt`; the noise of the arms is paired from lamina-s07 on, one draw per item shared by its rank cells; the plain and rank arms are scored on the same first n lists as the learned
 arm):
 
 | cell | n | learned (plain input, rank from the circuit) | hand rank code | plain input, no front end | distinct items, same L (first table) |
 |---|---|---|---|---|---|
 | L = 4, noise 0 | 96 | 1.000 [.962, 1.000] | 1.000 [.962, 1.000] | 0.000 [.000, .038] | 1.000 [.998, 1.000] |
 | L = 5, noise 0 | 96 | 1.000 [.962, 1.000] | 1.000 [.962, 1.000] | 0.000 [.000, .038] | 1.000 [.998, 1.000] |
-| L = 4, noise .015 | 192 | .990 [.963, .997] | .995 [.971, .999] | 0.000 [.000, .020] | .985 [.979, .989] |
-| L = 5, noise .015 | 1056 | .885 [.865, .903] | .900 [.880, .916] | 0.000 [.000, .004] | .896 [.882, .909] |
+| L = 4, noise .015 | 192 | .990 [.963, .997] | .990 [.963, .997] | 0.000 [.000, .020] | .985 [.979, .989] |
+| L = 5, noise .015 | 864 | .900 [.879, .919] | .903 [.881, .921] | 0.000 [.000, .004] | .896 [.882, .909] |
 
 No perseverated, intruded, did-not-stop or over-length trial in any cell. Every learned cell meets the declared rule: the noise 0
 cells are at 1.000 against a bar of .95, the noise cells' intervals overlap the same-length distinct-item intervals. The L = 5
-noise cell stopped at 1056 lists after 11 blocks; its half-width passed .02 at block 11 (.0192). The point estimate sits .011 under
-the distinct-item rate and the hand code's .900 sits .015 above it; the intervals do not separate any two of the three. The first run (before
-the saturated count and the T readout of lamina-0la) had the same cells but for 3 lists: .883 at L = 5 with noise (932 of 1056 against 935 now), 1.000 at noise 0 and .990 at L = 4 with noise as now, and the same 11 blocks.
+noise cell stopped at 864 lists after 9 blocks (half-width .0200). The learned arm sits .004 above the distinct-item rate and the hand code .007 above it. Before the leak was closed
+(lamina-s07) the cell was .885 [.865, .903] at 1056 lists with the hand code at .900, the learned arm .011 under the distinct-item rate.
 
-P1 to P3 through the front end (12 cells, 2000 lists each, `records/readout-0la/study-learned-working-n2000.txt`; the figures are after lamina-0la, and the first run's differ by at most .007, at L = 3 to 7), against the plain path of
+P1 to P3 through the front end (12 cells, 2000 lists each, `records/rank-leak-s07/study-learned-working-n2000.txt`; the figures are after lamina-s07. The runs before it, `records/readout-0la/study-learned-working-n2000.txt` and the first, differ by .000 to .064, most at L = 6), against the plain path of
 the first table:
 
 | | noise 0 | noise .015, learned | noise .015, plain path |
 |---|---|---|---|
 | L = 2 | 1.000 [.998, 1.000] | 1.000 [.998, 1.000] | 1.000 |
-| L = 3 | 1.000 [.998, 1.000] | 1.000 [.997, 1.000] | .999 [.996, .999] |
-| L = 4 | 1.000 [.998, 1.000] | .985 [.978, .989] | .985 [.979, .989] |
-| L = 5 | 1.000 [.998, 1.000] | .893 [.878, .905] | .896 [.882, .909] |
-| L = 6 | 1.000 [.998, 1.000] | .656 [.635, .677] | .711 [.690, .730] |
-| L = 7 | 1.000 [.998, 1.000] | .387 [.366, .409] | .403 [.381, .424] |
+| L = 3 | 1.000 [.998, 1.000] | .999 [.996, .999] | .999 [.996, .999] |
+| L = 4 | 1.000 [.998, 1.000] | .987 [.981, .991] | .985 [.979, .989] |
+| L = 5 | 1.000 [.998, 1.000] | .899 [.884, .911] | .896 [.882, .909] |
+| L = 6 | 1.000 [.998, 1.000] | .714 [.693, .733] | .711 [.690, .730] |
+| L = 7 | 1.000 [.998, 1.000] | .404 [.382, .425] | .403 [.381, .424] |
 
-P1 holds through the front end (every L <= 4 cell above .95, lower bound .978), and P3 holds (0 perseverated, 0 intrusions, 0
-over-length in 12 cells; 6 of 2000 lists at L = 7 with noise did not stop, against 5 on the plain path). The front end costs
-accuracy under noise at L = 6: .656 against .711, with intervals that do not overlap, and at L = 7 the difference is inside the
-intervals. The errors keep their shape (displaced share 1.000; within two places 1.000 at L = 5 to 7). The cause is not examined here. Below L = 5 the front end gives the plain path's accuracies within their intervals.
+P1 holds through the front end (every L <= 4 cell above .95, lower bound .981), and P3 holds (0 perseverated, 0 intrusions, 0
+over-length in 12 cells; 4 of 2000 lists at L = 7 with noise did not stop, against 5 on the plain path). Through the front end accuracy under noise equals the plain path's at every L.
+Before lamina-s07 it was lower at L = 6 (.656 against .711, intervals not overlapping) and L = 7 (.387 against .403). The cause was the rank map's leak, which put about one percent of each item's
+pulse into every earlier rank's cell (above), and the arms' noise: the plain arm drew one value per item and the learned arm one per (item, rank) cell, so the two were not scored on the same noise. Paired
+(`records/rank-leak-s07/paired-n2000.txt`, 2000 lists per cell, the same lists and the same per-item noise in every arm):
+
+| | plain | hand rank code | learned | learned lost / gained against plain |
+|---|---|---|---|---|
+| L = 4 | .985 | .985 | .987 | 1 / 5 |
+| L = 5 | .896 | .896 | .899 | 3 / 8 |
+| L = 6 | .711 | .711 | .714 | 6 / 12 |
+| L = 7 | .403 | .403 | .404 | 11 / 13 |
+
+The hand-coded rank arm is the plain path to the list (lost 0, gained 0 at every L). The learned arm differs from it on 6 to 24 of 2000 lists, a few more gained than lost. The audit's probe of the leaky map (a separate paired implementation,
+L = 6, seed 20261213) had plain 1360, learned 1335 and learned with the fix 1358 of 2000, so the leak was worth about 1.3 points at L = 6 and the rest of the recorded gap (about 4 points) came from the arms' unpaired noise. The errors keep their shape: displaced share 1.000, 1.000 and .999, and displacements within two places 1.000 at L = 5, 6, 7.
 
 Controls (seed 5, 32 lists, L = 4, noise 0; not held-out; not recorded in `records/`; re-run after the saturated count of lamina-0la): engineered 1.000; no
 off-surround in the map (G = 0) exact 0.000, every list perseverated; drive gain halved or doubled still 1.000; gain 0 exact 0.000. The
@@ -477,11 +588,11 @@ item pulse's decay in the unmasked circuit, is not examined.
     Seed 5 control arms were looked at after that look and changed nothing. A fresh seed would be the clean check.
   - Eight ranks per item (`LEARNED_RANKS`); the front end is checked up to L = 7 with noise only.
   - The map and count depend on the Euler step 1/500; the step-size check (1/1000) was not repeated through the front end.
-  - The learned arm is lower than the plain path at L = 6 with noise (.656 against .711); cause untested.
+  - The learned arm was lower than the plain path at L = 6 with noise (.656 against .711) before lamina-s07; it is not now (.714, paired lost 6, gained 12). The rank map's leak and unpaired noise were the cause (see above).
 - A recency mechanism in storage, if the paper's bow is to be reproduced for the right reason, is not built; the present circuit
   is primacy-only and its bow is a neighbour-swap end effect.
 - Figure 15 interval 1 was .08 over the tolerance under the readout of the held-out run; with the performance readout of lamina-0la `working()` is within .5 on all five. The readout level (.45 of T) is ours, not the print's.
-- The noise protocol and the SD-or-variance reading of .015 are not settled by the indexed text. If it is a variance, P1 fails.
+- The print gives the SD (.015), applied once five units after the cue; the study holds one draw per item as an offset from t = 0, which differs from it. Under the printed timing and under continuous noise the circuit makes almost no errors ("Interface noise: the readings"). The held offset is the harness's reading. If .015 were a variance (SD .1225), P1 fails.
 - E_i is not implemented, so its effect is unknown.
 - The exploratory runs that set the three departures (16 to 200 lists, seeds 5, 7 and 11 to 17) were not recorded.
 - Each departure was checked by removal, not by a grid; other values of the gate exponent, trace gain and floor may work as well.

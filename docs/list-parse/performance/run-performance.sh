@@ -5,7 +5,7 @@
 #   lab-remote -c lab-m --fetch target/eka-performance -- bash docs/list-parse/performance/run-performance.sh confirm
 #   lab-remote -c lab-m --fetch target/eka-performance -- bash docs/list-parse/performance/run-performance.sh rest
 # Modes: readout (lamina-0la: the performance readout counts T past the performance level; P1 to P3 and Figure 15 at floor .4 and .5) | gq5 (the learned item-order-rank front end: sequential P4, then P1 to P3 through it) | confirm (README: held-out confirmation, stored gradient, Figure 15) | rest (last-item trace, lambda sweep, ablations at lambda 1, noise
-# sweep, P4, step size) | one <variant> <lists> [noise,noise...] | all. Every record's name carries its variant and its lists per
+# sweep, P4, step size) | floor, trace (lamina-9t6) | noise (lamina-a5r) | one <variant> <lists> [noise,noise...] | all. Every record's name carries its variant and its lists per
 # cell (and its step size where it is not 1/500), so no run overwrites another. Records land in target/eka-performance.
 # The seed is the held-out seed declared in README.md. The revision in each record is the placeholder c3134cc.
 set -euo pipefail
@@ -41,6 +41,7 @@ rest() {
 gq5() {
   java -cp "$CP" $H p4seq 2016 "$SEED" "$OUT/p4seq-learned-working-cap2016.txt" working "$NT" > /dev/null
   study learned-working 2000
+  java -cp "$CP" $H paired 2000 "$SEED" "$OUT/paired-n2000.txt" "$NT" > /dev/null
 }
 # lamina-0la: the readout counts a performance when T_i passes MotorParams.PERFORMANCE_LEVEL, not S_i past .5. Floor .4 is `working`,
 # floor .5 is `working-no-floor`; both on the held-out seed, 2000 lists per cell, and the 300-list no-floor run of the first table.
@@ -52,14 +53,36 @@ readout() {
   study working-no-trace 300
   study working-no-gate 300
 }
+# lamina-9t6: the floor and lambda as one pace choice. Figure 15 and the noise-free list of seven across floor x lambda, then exact order,
+# perseveration and over-length at noise .015 for the working circuit (floor .4, lambda 1) against the printed floor with lambda .5, 2000 lists per cell.
+floor() {
+  java -cp "$CP" $H floorlambda "$OUT/floor-lambda.txt" > /dev/null
+  study working 2000 0.015 -floor
+  study floor-0.5-lambda-0.5 2000 0.015 -floor
+}
+# lamina-9t6: what the trace gain's value and the rate decay are worth at L = 2 to 7 with noise .015, 600 lists per cell: trace 10, 20 (working), 40 and 0
+# (working-no-trace), and lambda .1 (the printed decay) against working's 1.
+trace() {
+  for v in working trace-10 trace-40 working-no-trace lambda-0.1; do study $v 600 0.015 -trace; done
+}
+# lamina-a5r: when the interface noise acts. P1 to P3 and P2 at noise .015, 2000 lists per cell, once per reading of the harness's
+# eka.noiseReading (README, "Interface noise: the readings"). The held reading is the default; the others are the print's.
+noise() {
+  for r in held aftercue continuous continuous-state; do
+    study working 2000 0.015 "-noise-$r" "-Deka.noiseReading=$r"
+  done
+}
 case "${1:-all}" in
+  trace) trace ;;
+  floor) floor ;;
+  noise) noise ;;
   readout) readout ;;
   confirm) confirm ;;
   rest) rest ;;
   gq5) gq5 ;;
   one) study "$2" "$3" "${4:-0,0.015}" ;;
   all) confirm; rest ;;
-  *) echo "usage: confirm | rest | gq5 | readout | one <variant> <lists> [noises] | all" >&2; exit 2 ;;
+  *) echo "usage: confirm | rest | gq5 | readout | floor | trace | noise | one <variant> <lists> [noises] | all" >&2; exit 2 ;;
 esac
 { echo "rev c3134cc"; uname -a; lscpu 2>/dev/null | grep 'Model name' || true; nproc 2>/dev/null || true; java -version 2>&1; } > "$OUT/host-${1:-all}.txt"
 echo done

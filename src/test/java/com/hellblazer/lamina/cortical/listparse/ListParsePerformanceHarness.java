@@ -26,6 +26,16 @@ import java.util.concurrent.Future;
  * run goes {@code 12 L + 40} units past the cue, so a list that is performed has at least 40 quiet units after it
  * during which perseveration would show. Interface noise: zero-mean Gaussian, standard deviation .015 (A.2), drawn once
  * per trial and item. Euler, 500 steps per unit, seeded.
+ *
+ * <p>Four readings of when the noise acts, selected by the system property {@code eka.noiseReading} (lamina-a5r; the
+ * record is docs/list-parse/performance/README.md, "Interface noise: the readings"). {@code held}, the reading of every
+ * record before lamina-a5r: the draw is a fixed offset on each Y_i from t = 0. {@code aftercue}: the print's own timing,
+ * the same draw as an offset from five time units after the recall cue ("at five simulation time units after the time of
+ * the recall cue", A.2). {@code continuous}: the print's alternative ("similar results would be expected if the noise
+ * were applied continuously during pattern storage"), read as the offset of A.2 drawn afresh every {@code eka.noiseKickUnits}
+ * time units (default 1, the print's own unit) for the whole run, so that at every instant it is zero-mean Gaussian with SD .015.
+ * {@code continuous-state}: the same draws added to the stored activity Y_i itself, from t = 1 to the cue, none after it, Y held at or
+ * above 0; they accumulate in the store. The print gives the rate of continuous noise nowhere, so the rate is this harness's.
  */
 final class ListParsePerformanceHarness {
 
@@ -36,6 +46,10 @@ final class ListParsePerformanceHarness {
     static final int QUIET_UNITS = 40;
     static final float NOISE_SD = 0.015f;
     static final int MAX_SELECTIONS = 40;
+    /** When the interface noise acts: {@code held} (default), {@code aftercue}, {@code continuous} or {@code continuous-state}; see the class comment. */
+    static final String NOISE_READING = System.getProperty("eka.noiseReading", "held");
+    /** The interval, in time units, between the draws of {@code continuous} noise. */
+    static final float NOISE_KICK_UNITS = Float.parseFloat(System.getProperty("eka.noiseKickUnits", "1"));
 
     private ListParsePerformanceHarness() {}
 
@@ -131,21 +145,49 @@ final class ListParsePerformanceHarness {
         int rows = front == null ? cells : c.pool(); // the item input has one row per cell, or per item with a front end
         int[][] lists = new int[count][];
         ListParseProtocol[] protocols = new ListParseProtocol[count];
+        boolean held = NOISE_READING.equals("held"), afterCue = NOISE_READING.equals("aftercue"),
+                continuous = NOISE_READING.equals("continuous"), inState = NOISE_READING.equals("continuous-state");
+        if (!held && !afterCue && !continuous && !inState) throw new IllegalArgumentException("eka.noiseReading " + NOISE_READING);
+        float[] drawn = new float[cells * count]; // the {@code held} and {@code aftercue} draws, [cell][member]
         for (int b = 0; b < count; b++) {
             lists[b] = sampleList(rng, c.length(), c.pool(), c.repeats());
             int[] routed = new int[c.length()];
             for (int k = 0; k < c.length(); k++) routed[k] = lists[b][k] + c.pool() * (c.cellsPerItem() > 1 ? k : 0);
             protocols[b] = new ListParseProtocol(routed, c.itemAmplitude(), 1, IOI, STEPS_PER_UNIT);
-            for (int i = 0; i < cells; i++) {
-                pc.setNoise(i, b, c.noiseSd() == 0f ? 0f : c.noiseSd() * (float) gaussian(noiseRng));
+            if (held || afterCue) { // one draw per item, shared by all its rank cells, so arms with more cells see the plain arm's noise (lamina-gq5 paired)
+                float[] itemNoise = new float[c.pool()];
+                for (int i = 0; i < itemNoise.length; i++) {
+                    itemNoise[i] = c.noiseSd() == 0f ? 0f : c.noiseSd() * (float) gaussian(noiseRng);
+                }
+                for (int i = 0; i < cells; i++) {
+                    drawn[i * count + b] = itemNoise[i % c.pool()];
+                    if (held) pc.setNoise(i, b, drawn[i * count + b]);
+                }
             }
         }
         float dt = 1f / STEPS_PER_UNIT;
         long cue = c.cueSteps(), end = c.endSteps();
+        long afterCueStep = cue + (long) READ_DELAY * STEPS_PER_UNIT; // A.2: five time units after the cue
+        long kick = Math.max(1L, Math.round(NOISE_KICK_UNITS * STEPS_PER_UNIT));
+        int yOff = cells * count; // Y follows X in the lower slab, [cell][member]
         for (long s = 0; s < end; s++) {
             for (int b = 0; b < count; b++) {
                 protocols[b].write(s, pc.input(), rows, b, count);
                 pc.setVolition(b, c.volition() && s >= cue ? 1f : 0f);
+            }
+            if (afterCue && s == afterCueStep) {
+                for (int i = 0; i < cells; i++) for (int b = 0; b < count; b++) pc.setNoise(i, b, drawn[i * count + b]);
+            }
+            if (continuous && c.noiseSd() != 0f && s % kick == 0) {
+                for (int i = 0; i < cells; i++) {
+                    for (int b = 0; b < count; b++) pc.setNoise(i, b, c.noiseSd() * (float) gaussian(noiseRng));
+                }
+            }
+            if (inState && c.noiseSd() != 0f && s > 0 && s < cue && s % kick == 0) {
+                float[] y = pc.storage().lower().state();
+                for (int k = 0; k < cells * count; k++) {
+                    y[yOff + k] = Math.max(0f, y[yOff + k] + c.noiseSd() * (float) gaussian(noiseRng));
+                }
             }
             pc.step(dt);
         }
@@ -613,6 +655,36 @@ final class ListParsePerformanceHarness {
         return s;
     }
 
+    /**
+     * The plain circuit, the hand-supplied rank code and the learned front end on the same lists and the same noise per item
+     * (lamina-gq5): the cell seed does not depend on the arm, lists come from their own stream, and the noise is one draw per item
+     * shared by the item's rank cells. Each line is an arm's exact order and its trials lost and gained against the plain arm, so a
+     * difference between arms is read on identical trials.
+     */
+    static String paired(Path out, int lists, long seed, int threads, MotorParams motor, float noise) throws Exception {
+        StringBuilder rec = new StringBuilder(header("paired", "plain-hand-learned", seed, lists, motor));
+        for (int len = 3; len <= 7; len++) {
+            Condition plain = new Condition("plain-L" + len, motor, len, noise, lists);
+            Trial[] ref = run(plain, seed, threads, 64);
+            for (Condition c : new Condition[] {plain, plain.rankCoded(LEARNED_RANKS).withName("hand-L" + len),
+                                                plain.learned(LEARNED_RANKS).withName("learned-L" + len)}) {
+                Trial[] t = c == plain ? ref : run(c, seed, threads, 64);
+                int k = 0, lost = 0, gained = 0;
+                for (int i = 0; i < t.length; i++) {
+                    boolean a = exact(ref[i]), b = exact(t[i]);
+                    if (b) k++;
+                    if (a && !b) lost++;
+                    if (!a && b) gained++;
+                }
+                rec.append(String.format(Locale.ROOT, "%-12s L=%d noise=%.4f lists=%d | exact %s | vs plain: lost %d gained %d%n",
+                                         c.name(), len, noise, t.length, wilson(k, t.length), lost, gained));
+            }
+        }
+        String s = rec.toString();
+        if (out != null) Files.writeString(out, s);
+        return s;
+    }
+
     private static String noiseLabel(float noise) { return noise == 0f ? "0" : String.format(Locale.ROOT, "%.4f", noise); }
 
     /** Rank cells per item of the learned front end in a study. */
@@ -625,6 +697,11 @@ final class ListParsePerformanceHarness {
         if (learned(which)) return variant(which.substring(8));
         if (which.startsWith("printed-lambda-")) return MotorParams.printed().withRateDecay(Float.parseFloat(which.substring(15)));
         if (which.startsWith("lambda-")) return MotorParams.engineered().withRateDecay(Float.parseFloat(which.substring(7)));
+        if (which.startsWith("trace-")) return MotorParams.working().withIorTraceGain(Float.parseFloat(which.substring(6))); // lamina-9t6: the trace gain's value
+        if (which.startsWith("floor-")) { // floor-<f>-lambda-<l>: engineered() at that lateral threshold and rate decay (lamina-9t6)
+            String[] part = which.substring(6).split("-lambda-");
+            return MotorParams.engineered().withCompetitionFloor(Float.parseFloat(part[0])).withRateDecay(Float.parseFloat(part[1]));
+        }
         MotorParams w = MotorParams.working();
         return switch (which) {
             case "printed" -> MotorParams.printed();
@@ -706,9 +783,10 @@ final class ListParsePerformanceHarness {
     }
 
     /**
-     * {@code study <lists> <seed> <out> <variant> <threads> [noise,noise...]}, {@code p4 <lists> <seed> <out> <variant> <threads>},
+     * {@code study <lists> <seed> <out> <variant> <threads> [noise,noise...]}, {@code paired <lists> <seed> <out> <threads>}, {@code p4 <lists> <seed> <out> <variant> <threads>},
      * {@code p4seq <cap> <seed> <out> <variant> <threads>} (sequential stopping, learned arm), 
-     * {@code gradient <out>}, {@code lastitem <out>}, {@code stalls <out> <variant>}, {@code fig15 <out> <variant>...}.
+     * {@code gradient <out>}, {@code lastitem <out>}, {@code stalls <out> <variant>}, {@code fig15 <out> <variant>...},
+     * {@code floorlambda <out>}. A variant {@code floor-<f>-lambda-<l>} is {@code engineered()} at that floor and lambda.
      */
     public static void main(String[] args) throws Exception {
         String mode = args[0];
@@ -724,6 +802,8 @@ final class ListParsePerformanceHarness {
                 System.out.print(study(Path.of(args[3]), Integer.parseInt(args[1]), Long.parseLong(args[2]),
                                        Integer.parseInt(args[5]), variant(which), which, noises));
             }
+            case "paired" -> System.out.print(paired(Path.of(args[3]), Integer.parseInt(args[1]), Long.parseLong(args[2]),
+                                                     Integer.parseInt(args[4]), MotorParams.working(), NOISE_SD));
             case "p4" -> System.out.print(p4Study(Path.of(args[3]), Integer.parseInt(args[1]), Long.parseLong(args[2]),
                                                   Integer.parseInt(args[5]), variant(args[4]), args[4]));
             case "p4seq" -> System.out.print(p4Sequential(Path.of(args[3]), Integer.parseInt(args[1]), Long.parseLong(args[2]),
@@ -742,6 +822,19 @@ final class ListParsePerformanceHarness {
                 String g = stallReport(variant(args[2]));
                 Files.writeString(Path.of(args[1]), g);
                 System.out.print(g);
+            }
+            case "floorlambda" -> { // lamina-9t6: Figure 15 and the noise-free list of seven at floor .5 (print) and .4, across lambda
+                StringBuilder sb = new StringBuilder("# lamina-9t6 Figure 15 intervals and the noise-free list of seven, floor x lambda, cue at 35, dt 1/" + STEPS_PER_UNIT + " rev <SHA>\n");
+                for (float floor : new float[] {0.5f, 0.4f}) {
+                    for (float lam : new float[] {0.1f, 0.25f, 0.5f, 0.75f, 1f}) {
+                        MotorParams m = MotorParams.engineered().withCompetitionFloor(floor).withRateDecay(lam);
+                        String line = fig15(m, String.format(Locale.ROOT, "floor %.1f lam %.2f", floor, lam));
+                        Trial t = runBatch(new Condition("L7", m, 7, 0f, 1), 1, 1L)[0];
+                        sb.append(line).append(" || L7 noise0 performed ").append(Arrays.toString(t.performed())).append('\n');
+                    }
+                }
+                Files.writeString(Path.of(args[1]), sb.toString());
+                System.out.print(sb);
             }
             case "fig15" -> {
                 StringBuilder sb = new StringBuilder("# lamina-eka Figure 15 intervals, six noise-free items, cue at 35, dt 1/" + STEPS_PER_UNIT + " rev <SHA>\n");

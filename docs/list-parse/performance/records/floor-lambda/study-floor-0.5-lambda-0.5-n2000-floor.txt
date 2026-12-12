@@ -1,0 +1,30 @@
+# lamina-eka study floor-0.5-lambda-0.5 seed 20261212 lists/cell 2000 dt 1/500 rev <SHA> motor MotorParams[rateDecay=0.5, gateExponent=8, iorGain=100.0, iorTraceGain=20.0, competitionFloor=0.5]
+floor-0.5-lambda-0.5-L2-n0.0150 L=2 noise=0.0150 lists=2000 | exact 1.000 [0.998, 1.000] | first pass in order 1.000 [0.998, 1.000] | perseverated 0 (95% upper bound 0.0015) | did-not-stop 0 | intrusions 0 | over-length 0
+floor-0.5-lambda-0.5-L3-n0.0150 L=3 noise=0.0150 lists=2000 | exact 0.999 [0.996, 0.999] | first pass in order 0.999 [0.996, 0.999] | perseverated 0 (95% upper bound 0.0015) | did-not-stop 0 | intrusions 0 | over-length 0
+floor-0.5-lambda-0.5-L4-n0.0150 L=4 noise=0.0150 lists=2000 | exact 0.977 [0.969, 0.983] | first pass in order 0.977 [0.969, 0.983] | perseverated 1 | did-not-stop 2 | intrusions 0 | over-length 1
+  stall: list [4, 3, 5, 8] performed [5, 8, 3, 4] at [7.844, 11.89, 24.032, 51.994] omitted 0 repeated 0
+  stall: list [9, 3, 6, 7] performed [9, 3, 7, 6, 6] at [3.83, 7.984, 12.358, 12.37, 68.586] omitted 0 repeated 1
+floor-0.5-lambda-0.5-L5-n0.0150 L=5 noise=0.0150 lists=2000 | exact 0.865 [0.849, 0.879] | first pass in order 0.866 [0.850, 0.880] | perseverated 3 | did-not-stop 3 | intrusions 0 | over-length 3
+  stall: list [3, 0, 6, 4, 2] performed [3, 0, 6, 2, 4, 4] at [4.66, 8.922, 12.976, 17.276, 17.298, 68.868] omitted 0 repeated 1
+  stall: list [2, 8, 3, 6, 5] performed [2, 8, 3, 6, 5, 6] at [4.018, 8.272, 12.642, 12.684, 16.866, 62.278] omitted 0 repeated 1
+  stall: list [6, 0, 7, 9, 4] performed [6, 0, 9, 7, 4, 7] at [4.312, 8.412, 12.754, 17.116, 17.222, 83.28] omitted 0 repeated 1
+  position accuracy: 0.979 [0.972, 0.984] 0.953 [0.942, 0.961] 0.927 [0.914, 0.937] 0.895 [0.881, 0.908] 0.924 [0.912, 0.935]  bowed=true
+  displaced share of item errors 0.995 [0.990, 1.000] ; share of displacements within one place 0.893 [0.874, 0.911], within two 0.961 [0.947, 0.975] (random-permutation null for two: 0.701)
+  item errors: omitted 0, displaced 644, repeated 3
+  adjacent-swap null at the same exact rate (swap 0.0356 per pair): bowed=true, bowed in 200 of 200 replicates; position accuracy: 0.960 [0.950, 0.967] 0.921 [0.908, 0.932] 0.922 [0.909, 0.933] 0.921 [0.908, 0.932] 0.960 [0.950, 0.967]
+floor-0.5-lambda-0.5-L6-n0.0150 L=6 noise=0.0150 lists=2000 | exact 0.657 [0.635, 0.677] | first pass in order 0.659 [0.637, 0.679] | perseverated 6 | did-not-stop 4 | intrusions 0 | over-length 6
+  stall: list [2, 4, 0, 3, 7, 1] performed [2, 4, 3, 1, 0, 7, 7] at [5.176, 9.432, 13.626, 17.938, 22.318, 22.368, 72.298] omitted 0 repeated 1
+  stall: list [0, 7, 6, 5, 3, 2] performed [0, 7, 6, 5, 3, 2, 3] at [5.506, 9.824, 13.902, 18.084, 18.104, 22.914, 73.844] omitted 0 repeated 1
+  stall: list [7, 3, 6, 9, 8, 4] performed [7, 3, 6, 9, 8, 4, 8] at [4.914, 9.174, 13.492, 17.61, 22.272, 22.412, 80.066] omitted 0 repeated 1
+  position accuracy: 0.946 [0.935, 0.955] 0.892 [0.877, 0.904] 0.868 [0.852, 0.882] 0.808 [0.790, 0.824] 0.779 [0.760, 0.797] 0.853 [0.836, 0.867]  bowed=true
+  displaced share of item errors 0.992 [0.988, 0.996] ; share of displacements within one place 0.873 [0.853, 0.891], within two 0.954 [0.945, 0.964] (random-permutation null for two: 0.600)
+  item errors: omitted 7, displaced 1703, repeated 6
+  adjacent-swap null at the same exact rate (swap 0.0807 per pair): bowed=true, bowed in 200 of 200 replicates; position accuracy: 0.921 [0.908, 0.932] 0.839 [0.822, 0.854] 0.835 [0.818, 0.850] 0.832 [0.815, 0.848] 0.835 [0.818, 0.850] 0.920 [0.907, 0.931]
+floor-0.5-lambda-0.5-L7-n0.0150 L=7 noise=0.0150 lists=2000 | exact 0.345 [0.324, 0.366] | first pass in order 0.347 [0.326, 0.368] | perseverated 15 | did-not-stop 8 | intrusions 0 | over-length 15
+  stall: list [7, 5, 6, 8, 3, 4, 2] performed [5, 7, 6, 8, 3, 4, 2] at [5.796, 9.808, 14.11, 18.246, 22.266, 26.128, 95.6] omitted 0 repeated 0
+  stall: list [5, 0, 4, 6, 3, 2, 9] performed [5, 0, 4, 6, 2, 3, 9, 2, 3] at [5.622, 9.85, 14.106, 18.146, 22.566, 22.566, 26.08, 115.676, 121.194] omitted 0 repeated 2
+  stall: list [0, 7, 2, 9, 5, 8, 6] performed [0, 7, 2, 9, 5, 8, 6, 6] at [5.48, 9.556, 13.596, 17.834, 22.122, 26.508, 26.51, 110.536] omitted 0 repeated 1
+  position accuracy: 0.892 [0.877, 0.904] 0.801 [0.783, 0.818] 0.767 [0.748, 0.785] 0.693 [0.672, 0.713] 0.602 [0.580, 0.623] 0.590 [0.568, 0.611] 0.763 [0.743, 0.781]  bowed=true
+  displaced share of item errors 0.992 [0.989, 0.995] ; share of displacements within one place 0.855 [0.842, 0.869], within two 0.949 [0.942, 0.955] (random-permutation null for two: 0.523)
+  item errors: omitted 13, displaced 3763, repeated 16
+  adjacent-swap null at the same exact rate (swap 0.1625 per pair): bowed=true, bowed in 200 of 200 replicates; position accuracy: 0.847 [0.830, 0.862] 0.712 [0.692, 0.731] 0.717 [0.696, 0.736] 0.709 [0.689, 0.728] 0.711 [0.690, 0.730] 0.700 [0.680, 0.720] 0.848 [0.831, 0.863]

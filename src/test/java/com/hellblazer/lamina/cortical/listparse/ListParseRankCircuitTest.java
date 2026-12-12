@@ -139,7 +139,7 @@ class ListParseRankCircuitTest {
 
     @Test
     void mapRestsAtItsEquilibriumForTheCount() {
-        // hand computation of eq A6 at the zero of its rate, F = 1, G = 100, D = .05, E = 0, n = 4, beta = .05 step,
+        // hand computation of eq A6 at the zero of its rate, F = 1, G = 100, D = .05, E = .02, n = 4, beta = .05 step,
         // lead = .1 step: a node whose threshold is a tenth of a step below y has u / beta = 2 and s = 16/17
         double s = 16.0 / 17.0, d = .05, g = 100;
         var c = new ListParseRankCircuit(N, R, 1, RP);
@@ -151,7 +151,9 @@ class ListParseRankCircuitTest {
         }
         double s1 = Math.pow(22, 4) / (1 + Math.pow(22, 4)); // node 1: u = 1.1 step, u / beta = 22
         assertEquals(s / (d + s), c.p(2, 0), 1e-4, "rank 3 after two onsets");
-        assertEquals(s1 / (d + s1 + g * s), c.p(1, 0), 1e-4, "rank 2 is quenched by node 3: .0105");
+        assertEquals((s1 - RP.mapFloor() * g * s) / (d + s1 + g * s), c.p(1, 0), 1e-4,
+                     "rank 2 is quenched by node 3 and rests at (F s1 - E G s2) / (D + F s1 + G s2), below 0 because E exceeds F / G: -.0093");
+        assertTrue(RP.mapFloor() > RP.mapOnCenter() / RP.mapOffSurround(), "E above F / G");
         assertEquals(0.0, c.p(3, 0), 1e-9, "node 4 has not reached its threshold");
     }
 

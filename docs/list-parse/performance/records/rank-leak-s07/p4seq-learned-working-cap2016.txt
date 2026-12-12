@@ -1,0 +1,27 @@
+# lamina-eka p4seq working seed 20261212 lists/cell 2016 dt 1/500 rev c3134cc (base; working tree as copied by lab-remote) motor MotorParams[rateDecay=1.0, gateExponent=8, iorGain=100.0, iorTraceGain=20.0, competitionFloor=0.4]
+# blocks of 96 lists; a cell stops when the Wilson half-width of its learned-arm exact rate is at most 0.02 or at the cap of 2016 lists
+  L=4 noise=0.0000 block 1 n=96 exact 96 1.000 [0.962, 1.000] half-width 0.0192
+working-L4-rep1-learned-n0     L=4 noise=0.0000 lists=96 | exact 1.000 [0.962, 1.000] | first pass in order 1.000 [0.962, 1.000] | perseverated 0 (95% upper bound 0.0313) | did-not-stop 0 | intrusions 0 | over-length 0
+working-L4-rep1-plain-n0       L=4 noise=0.0000 lists=96 | exact 0.000 [0.000, 0.038] | first pass in order 0.000 [0.000, 0.038] | perseverated 0 (95% upper bound 0.0313) | did-not-stop 0 | intrusions 0 | over-length 0
+working-L4-rep1-rank-n0        L=4 noise=0.0000 lists=96 | exact 1.000 [0.962, 1.000] | first pass in order 1.000 [0.962, 1.000] | perseverated 0 (95% upper bound 0.0313) | did-not-stop 0 | intrusions 0 | over-length 0
+  L=5 noise=0.0000 block 1 n=96 exact 96 1.000 [0.962, 1.000] half-width 0.0192
+working-L5-rep1-learned-n0     L=5 noise=0.0000 lists=96 | exact 1.000 [0.962, 1.000] | first pass in order 1.000 [0.962, 1.000] | perseverated 0 (95% upper bound 0.0313) | did-not-stop 0 | intrusions 0 | over-length 0
+working-L5-rep1-plain-n0       L=5 noise=0.0000 lists=96 | exact 0.000 [0.000, 0.038] | first pass in order 0.000 [0.000, 0.038] | perseverated 0 (95% upper bound 0.0313) | did-not-stop 0 | intrusions 0 | over-length 0
+working-L5-rep1-rank-n0        L=5 noise=0.0000 lists=96 | exact 1.000 [0.962, 1.000] | first pass in order 1.000 [0.962, 1.000] | perseverated 0 (95% upper bound 0.0313) | did-not-stop 0 | intrusions 0 | over-length 0
+  L=4 noise=0.0150 block 1 n=96 exact 95 0.990 [0.943, 0.998] half-width 0.0274
+  L=4 noise=0.0150 block 2 n=192 exact 190 0.990 [0.963, 0.997] half-width 0.0172
+working-L4-rep1-learned-n0.0150 L=4 noise=0.0150 lists=192 | exact 0.990 [0.963, 0.997] | first pass in order 0.990 [0.963, 0.997] | perseverated 0 (95% upper bound 0.0156) | did-not-stop 0 | intrusions 0 | over-length 0
+working-L4-rep1-plain-n0.0150  L=4 noise=0.0150 lists=192 | exact 0.000 [0.000, 0.020] | first pass in order 0.000 [0.000, 0.020] | perseverated 0 (95% upper bound 0.0156) | did-not-stop 0 | intrusions 0 | over-length 0
+working-L4-rep1-rank-n0.0150   L=4 noise=0.0150 lists=192 | exact 0.990 [0.963, 0.997] | first pass in order 0.990 [0.963, 0.997] | perseverated 0 (95% upper bound 0.0156) | did-not-stop 0 | intrusions 0 | over-length 0
+  L=5 noise=0.0150 block 1 n=96 exact 82 0.854 [0.770, 0.911] half-width 0.0706
+  L=5 noise=0.0150 block 2 n=192 exact 167 0.870 [0.815, 0.910] half-width 0.0477
+  L=5 noise=0.0150 block 3 n=288 exact 259 0.899 [0.859, 0.929] half-width 0.0349
+  L=5 noise=0.0150 block 4 n=384 exact 349 0.909 [0.876, 0.934] half-width 0.0289
+  L=5 noise=0.0150 block 5 n=480 exact 433 0.902 [0.872, 0.926] half-width 0.0267
+  L=5 noise=0.0150 block 6 n=576 exact 521 0.905 [0.878, 0.926] half-width 0.0241
+  L=5 noise=0.0150 block 7 n=672 exact 608 0.905 [0.880, 0.925] half-width 0.0223
+  L=5 noise=0.0150 block 8 n=768 exact 695 0.905 [0.882, 0.924] half-width 0.0208
+  L=5 noise=0.0150 block 9 n=864 exact 778 0.900 [0.879, 0.919] half-width 0.0200
+working-L5-rep1-learned-n0.0150 L=5 noise=0.0150 lists=864 | exact 0.900 [0.879, 0.919] | first pass in order 0.900 [0.879, 0.919] | perseverated 0 (95% upper bound 0.0035) | did-not-stop 0 | intrusions 0 | over-length 0
+working-L5-rep1-plain-n0.0150  L=5 noise=0.0150 lists=864 | exact 0.000 [0.000, 0.004] | first pass in order 0.000 [0.000, 0.004] | perseverated 0 (95% upper bound 0.0035) | did-not-stop 0 | intrusions 0 | over-length 0
+working-L5-rep1-rank-n0.0150   L=5 noise=0.0150 lists=864 | exact 0.903 [0.881, 0.921] | first pass in order 0.903 [0.881, 0.921] | perseverated 0 (95% upper bound 0.0035) | did-not-stop 0 | intrusions 0 | over-length 0
