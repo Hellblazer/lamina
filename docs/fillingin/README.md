@@ -27,8 +27,8 @@ A test holds when the 95 percent lower confidence bound on its pass rate is at l
 ## Sources
 
 The printed equations are eqs 4-7 of Fang and Grossberg, "From stereogram to surface: how the brain sees the world in depth",
-Spatial Vision 22 (2009), T3 `knowledge__art-papers` chunks 25cd6e72 and 026bc0a7. They state that the stage follows
-Grossberg and Todorovic (1988), Perception & Psychophysics 43:241-277 (DOI 10.3758/BF03207869). Its text was added to T3 on
+Spatial Vision 22 (2009), catalog 1.12.437, T3 `knowledge__art-papers` chunks 25cd6e72 and 026bc0a7. They state that the stage follows
+Grossberg and Todorovic (1988), Perception & Psychophysics 43:241-277 (DOI 10.3758/BF03207869). The 1988 text, not the 2009 one, was added to T3 on
 2026-12-10 (catalog 1.12.469) and the stage was checked against its appendix (pp. 276-277, read from page renders).
 The filling-in equation matches A22-A25 term by term: decay M = 1, four-neighbour diffusion, no flux at the image edge, and
 the equilibrium solve of A25. The differences are in the gate and its inputs: the constants mu = 1000 and nu = 10000 (G&T 300
