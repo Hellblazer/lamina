@@ -8,11 +8,13 @@ An item is one planned unit of work on the kit or on a circuit.
 
 The capability of an item is what the stack can do after the item is done.
 
-The dependencies of an item are the other items or records that must exist first. "None" means that no item is required first.
+The dependencies of an item are the items or records that must exist first.
+
+"None" means nothing is required first.
 
 The falsifier of an item is the result that would show the item wrong. If a run gives the falsifier result, the item's claim fails.
 
-The bead of an item is its id in the bd issue tracker. "No bead" means that no bead was found for the item.
+The bead of an item is its id in the bd issue tracker. If the item has no bead, the entry says "No bead". That means no bead was found for the item.
 
 The status line gives the state of the item from its bead, or from the commits named in the item.
 
@@ -24,13 +26,15 @@ A threshold is a pass or fail value that is set before a test. Costs are not est
 
 ### Item 1
 
-Run the C1 sweep. Over the layer 6 and layer 4 states that the LAMINART build reaches from a stated set of random starts, at zero LGN drive, compute the sign of η⁺x − S from the printed form (section 1.3 of the README).
+Run the C1 sweep. Take the layer 6 and layer 4 states that the LAMINART build reaches from a stated set of random starts. Set the LGN drive to zero. Compute the sign of η⁺x − f(S), with S = Σ W⁺m. The form is eq 18 ([:231](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/laminart/LaminartCircuit.java#L231)). Section 1.3 of the README gives the test.
 
 Capability: decides whether the 6-to-4 pair is balanced (modulatory alone) or driving over the reachable states.
 
+See [art-matching.md section 5](art-matching.md#5-what-a-two-area-stack-does-not-have-yet) for the missing inter-area reset and laminar vigilance.
+
 Dependencies: none. A state-set record must exist before the run.
 
-Falsifier: the sign of η⁺x − S is positive on a substantial fraction of reachable states. Then the driving reading is valid, and [item 4](#item-4) is not needed.
+Falsifier: the sign of η⁺x − f(S) is positive on a substantial fraction of reachable states. Then the driving reading is valid, and [item 4](#item-4) is not needed.
 
 Bead: lamina-ehg (P3, open).
 
@@ -44,7 +48,7 @@ Capability: the first end-to-end assembled circuit on the kit with no batch chan
 
 Dependencies: none open.
 
-Falsifier: the 300 of 300 replay ([`docs/list-store-recall/run1`](../../list-store-recall/run1)) or the 269 of 300 frozen-field recognition drops under FP32 beyond the measured envelope.
+Falsifier: the replay falls below 300 of 300 ([`docs/list-store-recall/run1`](../../list-store-recall/run1)). A drop of the 269 of 300 frozen-field recognition under FP32, beyond the measured envelope, is also a falsifier.
 
 Bead: lamina-qio (P1, closed).
 
@@ -71,6 +75,8 @@ Status: next, after the gate of RDR-102.
 Add a Modulatory list to Layer4, only if [item 1](#item-1) says the pair is balanced over the reachable states.
 
 Capability: the 6-to-4 modulatory term in the role kernel.
+
+See [art-matching.md section 5](art-matching.md#5-what-a-two-area-stack-does-not-have-yet) for the missing inter-area reset and laminar vigilance.
 
 Dependencies: [item 1](#item-1). A K-record.
 
@@ -100,6 +106,8 @@ Choose the gate form for the match and dipole work. Gap 3 says that the dipole a
 
 Capability: a decided gate design.
 
+See [art-matching.md section 5](art-matching.md#5-what-a-two-area-stack-does-not-have-yet) for the missing inter-area reset and laminar vigilance.
+
 Dependencies: none.
 
 Falsifier: a gate-on-activity case that the Habituated form cannot express, shown by a run.
@@ -114,9 +122,11 @@ Gated dipole with tonic arousal, as one kit pathway composition on Layer23 chann
 
 Capability: opponent on and off channels for CogEM, MOTIVATOR, the shroud, TELOS gating and reset after arousal.
 
+See [art-matching.md section 5](art-matching.md#5-what-a-two-area-stack-does-not-have-yet) for the missing inter-area reset and laminar vigilance.
+
 Dependencies: [item 5](#item-5). A K-record.
 
-Falsifier: the dipole does not reproduce the printed transmitter equilibrium. Or it does not reproduce the onset and offset of [Grossberg and Levine 1988](https://doi.org/10.7551/mitpress/4934.003.0011) eqs 4 to 17 under printed constants.
+Falsifier: the dipole does not reproduce the printed transmitter equilibrium. Or it does not reproduce the onset and offset of [Grossberg and Levine 1988](https://doi.org/10.7551/mitpress/4934.003.0011) eqs 4 to 17. The check uses printed constants.
 
 Bead: No bead.
 
@@ -127,6 +137,8 @@ Status: not tracked in bd.
 Gate-on-activity reset term that replaces MatchReset's hand loop ([MatchReset.java:246-266](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/match/MatchReset.java#L246-L266)).
 
 Capability: a kit reset term for ART search and the synchronous match ([`smart.md`](../laminar/circuits/smart.md)).
+
+See [art-matching.md section 5](art-matching.md#5-what-a-two-area-stack-does-not-have-yet) for the missing inter-area reset and laminar vigilance.
 
 Dependencies: [items 6](#item-6) and [7](#item-7). SearchLearner read in full.
 
@@ -210,7 +222,7 @@ Status: not tracked in bd.
 
 ### Item 14
 
-Records decisions, not builds: the layer 5 role and the PULV mapping (section 1.2 of the README), and the feedback sign C3 (section 1.5 of the README).
+Records decisions, not builds. The decisions are the layer 5 role and the PULV mapping (section 1.2 of the README). The record also covers the feedback sign C3 (section 1.5 of the README).
 
 Capability: not stated in the original item. The item makes decisions, not builds.
 
@@ -252,7 +264,7 @@ Status: not tracked in bd.
 
 ## Renumbering note
 
-Item numbers in the revision record of the README refer to the roadmap before laminar resonance (lamina-uii) was inserted as item 3. Items 3 to 15 of that roadmap are items 4 to 16 now. The record's own references are linked to the items that they describe.
+Item numbers in the revision record of the README refer to the roadmap before laminar resonance was inserted. That insertion is lamina-uii, item 3. Items 3 to 15 of that roadmap are items 4 to 16 now. The record's own references are linked to the items that they describe.
 
 ## Ranked list in brief
 
