@@ -54,6 +54,7 @@ final class LaminartMinimal {
                 case "c2b" -> LaminartCapabilityKit.c2b(st, seed, inner);
                 case "c2b2" -> LaminartC2bRedraw.c2b(st, seed, inner);
                 case "c2b3" -> LaminartC2bRedraw.c2b(LaminartC2bRedraw.ORIGINAL, st, seed, inner);
+                case "c2b4" -> LaminartC2bRedraw.c2b(LaminartC2b4.GEO, st, seed, inner);
                 case "c3" -> LaminartCapabilityKit.c3(st, seed, inner);
                 case "c4" -> LaminartCapabilityKit.c4(st);
                 default -> throw new IllegalArgumentException(m);
@@ -274,6 +275,7 @@ final class LaminartMinimal {
             }
             case "c2b2check" -> emit(LaminartC2bRedraw.renderCheck(Long.parseLong(args[1]), Integer.parseInt(args[2])), args.length > 3 ? Path.of(args[3]) : null);
             case "c2b3check" -> emit(LaminartC2bRedraw.renderCheck(LaminartC2bRedraw.ORIGINAL, Long.parseLong(args[1]), Integer.parseInt(args[2])), args.length > 3 ? Path.of(args[3]) : null);
+            case "c2b4check" -> emit(LaminartC2b4.renderCheck(Long.parseLong(args[1]), Integer.parseInt(args[2])), args.length > 3 ? Path.of(args[3]) : null);
             case "c2b3run" -> {
                 var st = parse(args[1]);
                 long seed = Long.parseLong(args[2]);

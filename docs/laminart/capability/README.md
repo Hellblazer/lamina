@@ -23,6 +23,7 @@ gains more than 30. The run stopped at n = 12 on the declared early-stop rule.
 
 Result of lamina-jho (below, 2026-12-10; an issue-tracker item): `core5-cg4` on six orientation planes (K = 6; a plane is the sheet of cells that prefers one edge orientation) does not meet C2b, C1, C2a, C3 or C4. gain(0) is below zero (-0.0089 [-0.0156, -0.0023], n = 24); the six-plane
 circuit sits on a saturated stored state (V2 about 0.67 everywhere, a ceiling the cells hold whatever the input), so contour gain has no room, and C1 to C4 fail with it. The two-plane circuit is unchanged and keeps its results above.
+Correction (2026-12-12): the K = 6 build had point-sampled oriented filters (inverted axis tuning), a turned H and a 2/K factor on same-plane T and W. Its results are confounded and are not evidence that more planes fail (Corrections of 2026-12-12 below).
 
 ## Tests in plain words
 
@@ -35,7 +36,7 @@ circuit sits on a saturated stored state (V2 about 0.67 everywhere, a ceiling th
 - g11n125 (setting): the earlier setting, with its levers moved off print. It holds C1, C2a and C3, and does not hold C2b or C4.
 - core5-cg4 (setting): five levers moved off print, complex-cell gain 4. It holds C1, C2a, C3 and C4 on the kit, and does not hold C2b.
 - K = 2 (setting): two orientation planes, vertical and horizontal, as printed.
-- K = 6 (setting): core5-cg4 with six orientation planes. C2b, C1, C2a, C3 and C4 all fail on it.
+- K = 6 (setting): core5-cg4 with six orientation planes. C2b, C1, C2a, C3 and C4 all fail on it, on a build with three code defects (Corrections of 2026-12-12), so the failure is no evidence about six planes.
 - K = 12 (setting): twelve orientation planes, the design in the last section. It was declared before any K = 12 run; the K = 2 reference is done and no K = 12 run is recorded yet.
 
 ## Tests
@@ -235,7 +236,7 @@ four levers were dropped again one at a time (`out/core5-cg4.txt`): W+, lambda, 
 (C2a and C4 are from `out/core5-sweep-and-scramble.txt`, C1, C2b and C3 from `out/core5-cg4.txt`; one spec, one seed, the kit's
 own sequential sampling.) The effects are small. The Fig 1b flanker effect is 3% (the print's is 43% at cell 17), the Fig 3e margin
 is 0.0005, and attention raises the attended bar by 0.2% in V1 and 1.8% in V2. C3 passes as declared (ratio interval above 1) with
-an effect this size. No lever on attention was searched.
+an effect this size. No lever on attention was searched. Correction (2026-12-12): this margin is the third digit of a latched state, not a measured enhancement (Corrections of 2026-12-12 below).
 
 Departures from print, five levers (the other seven of `g11n125` are at print):
 
@@ -566,7 +567,7 @@ What the traces show.
 - C3: attended over none is below 1 because in 3 of 36 samples (2, 11, 33) attention takes the stored state down (V1 0.13, 0.06, 0.08 against 0.59 unattended). In the other 33 attended and unattended agree to the third digit. Attention alone stays subthreshold (0.113). The effect has the wrong sign here, which is not an enhancement.
 - C4: FIG3B and FIG3C did not converge by t = 2500. With every cell at 0.63 the flanker effect at cells 17 and 18 is 0.0002 and the Fig 3e margins are the third digit.
 
-Reading. The 2/K mass normalization (the scaling in the choices table) makes the sum over source orientation of a uniform input equal to the two-plane total, but a coherent pattern in one plane now feeds the neighbouring planes at cos^2 30 = 0.75 and the self-gain through them is larger than at two planes, where the second plane is a quarter turn away. The loop gain (how strongly a pattern feeds back on itself) of an iso-oriented pattern is therefore higher at K = 6, and `core5-cg4`, which sits next to the stability edge (where the rest stops being stable) at two planes (lambda 0.9897), is past it. This is a reading of the resting state's saturation, not a measured eigenvalue. The result is: `core5-cg4` is a setting of the two-plane circuit; at six planes with these kernels, C2b is not testable at that setting because C1 and C2a already fail. Re-tuning the levers at K = 6 (or changing the blend or the normalization) would be a different, separately declared experiment; none was run here.
+Reading (withdrawn 2026-12-12: the build had three code defects, listed in Corrections of 2026-12-12 below; the measured cause of the saturated level was the 2/K factor on same-plane T and W, and this paragraph's reading of the blend is not supported). The 2/K mass normalization (the scaling in the choices table) makes the sum over source orientation of a uniform input equal to the two-plane total, but a coherent pattern in one plane now feeds the neighbouring planes at cos^2 30 = 0.75 and the self-gain through them is larger than at two planes, where the second plane is a quarter turn away. The loop gain (how strongly a pattern feeds back on itself) of an iso-oriented pattern is therefore higher at K = 6, and `core5-cg4`, which sits next to the stability edge (where the rest stops being stable) at two planes (lambda 0.9897), is past it. This is a reading of the resting state's saturation, not a measured eigenvalue. The result is: `core5-cg4` is a setting of the two-plane circuit; at six planes with these kernels, C2b is not testable at that setting because C1 and C2a already fail. Re-tuning the levers at K = 6 (or changing the blend or the normalization) would be a different, separately declared experiment; none was run here.
 
 Cost: chas, lab-l, 16 threads. isolated-element diagnostic 621 s, C2b measure 17,219 s, C1 2,895 s, C2a 460 s, C3 4,797 s, C4 2,900 s; 28,892 s (8.0 h) in all, with chas loaded by other jobs for most of it. The same measures at two planes took minutes each (C3 145 s, C4 213 s).
 
@@ -584,6 +585,7 @@ Cost: chas, lab-l, 16 threads. isolated-element diagnostic 621 s, C2b measure 17
   The class takes a `Geo` (picture scale): `DOUBLED` (40 x 96, `c2b2`) and `ORIGINAL` (20 x 48, `c2b3`; distractors also kept off every path pixel). `c2b3check SEED N [OUT]` and `c2b3run SPEC SEED THREADS [OUT]`
   are the original-scale render check and run; `eval` and the kit's `main` take `c2b3` as a measure. The 40 x 96 stimulus draws the same random numbers as before.
   The old `c2b` of the kit and of the FP64 copy is unchanged.
+- `LaminartC2b4` (test side, lamina-ucl, 2026-12-12): the c2b4 stimulus (12 x 1 bars at random sub-pixel phases, retinal drive equal by construction, disjoint footprints, 36 x 88; `LaminartC2b4.GEO`), its render check (`LaminartMinimal c2b4check SEED N [OUT]`) and the measure; `LaminartC2bRedraw.Geo` gained a `phased` flag (a compat constructor leaves `ORIGINAL` and `DOUBLED` bit for bit as they were) and `measure()`. `ContinuumFrontEnd` (test side) evaluates eqs 1 to 4 and 8 to 12 in the continuum for a straight bar, the check on the lattice front end's tuning. `c2b4.sh` is the launcher of the c2b4 run under the sequential rule. `LaminartC2b4Test` pins the design's properties.
 - `LaminartOrientations` (main, lamina-jho, additive): `kernels(twoPlaneKernels, K)` and `tMatrix` for K planes (K even, >= 2; K = 2 returns the printed objects), `massScale(K)` = 2/K (used by `LaminartFrontEnd.feedback` for eqs 6 and 7 and by the kernels).
   `LaminartCircuit` takes the T tables per instance. Test side: `Setting` has a sixth component `orientations` and a spec key `K`; `Snap` has `planes()` and `horizontal()`; `LaminartC2bRedraw` takes the larger over all planes and prints per-plane traces. `jho.sh` is the launcher of the K = 6 run.
 - `run.sh` runs one measure set, `confirm.sh` the confirmation (copy, then kit), `followup.sh` the short samples, the print comparison and the tests.
@@ -609,7 +611,8 @@ errors, 0 skipped (`LaminartCircuitOptionsTest` 4, `LaminartCapabilityTest` 12).
 
 ## Open
 
-- lamina-jho: K = 6 at `core5-cg4` is past the stability edge (saturated stored state, C1 and C2a fail), so the 30-versus-60 question is open at K > 2. Not done and not declared: re-searching the levers at K = 6, a different source blend, K = 12.
+- lamina-jho: K = 6 at `core5-cg4` saturated (C1 and C2a fail), on a build with three code defects (Corrections of 2026-12-12); the 30-versus-60 question is open at K > 2, and the K = 6 failure is not evidence about it. Not done and not declared: K = 6 with the corrected kernels, a different source blend.
+- c2b4 (lamina-ucl, lamina-88e): the C2b measure replaced by `c2b4` (below). The K = 12 run on it is not made; its cost is in the c2b4 record.
 - C2b: at the original scale the redraw reads contour gain 0.0183 [0.0129, 0.0238] at 0 degrees and a reversed 30-versus-60 pairing (-0.0127 [-0.0194, -0.0061]); the doubled picture's zero fits the
   kernel's reach (not tested separately). Not met; no further variants were approved.
 - Done in lamina-79q: the minimal set (five levers) and C4. Not done: C2b, which fails on the 30-60 pairing; the gain's window for
@@ -617,6 +620,74 @@ errors, 0 skipped (`LaminartCircuitOptionsTest` 4, `LaminartCapabilityTest` 12).
 - No attention lever exists in `Options`; attention enhancement is 0.2% (V1) and 1.8% (V2) at `core5-cg4`.
 - The kit's C1 decay is looser than the copy's at `g11n125`; at `core5-cg4` it is 12/12.
 - `core5` at gain 17.7 had its C1 started and stopped unfinished (no result).
+
+## Corrections of 2026-12-12: the K = 6 build, the C3 margin, and the c2b3 element (lamina-c6e, lamina-ucl)
+
+A code audit of the kernels and stimuli (lamina-c6e, lamina-ucl) found three things that change how earlier results here are read. No recorded number changed; what each result is evidence for did.
+
+The K = 6 build is confounded (lamina-jho, 38a5b80; `out/jho-c2b3-k6.txt`, `out/jho-c1c4-k6.txt`). It had three defects, each a code defect and not a property of six planes.
+
+- The front end's oriented filter (eq 10) was point-sampled at 30-degree steps. Its positive lobe sums to 0.229 on the axis planes and 0.275 on the oblique ones (0.383 in the continuum), so the tuning was inverted on the axis planes: an aligned 0-degree edge drives the planes 30 degrees off at 0.763, above its own plane's 0.659, and oblique edges drive their own plane 38% harder than axis edges (own plane 0.909).
+- H, the vertical plane's kernel turned by bilinear interpolation, kept 0.91 of its mass on the line through the source along the axis planes and 0.75 along the 30 and 60 degree planes.
+- Every sum over source orientation was scaled by 2/K, including the same-plane T and W terms, which have one source plane. At K = 6 that is a third of the print's same-plane T+ and W. Restoring the print's T and W takes the isolated 0.2-strength element's V2 from 0.6717 to 0.3759 (0.3889 with H divided by 3 instead). The K = 12 construction already drops the 2/K factor.
+
+So the K = 6 failure (gain(0) -0.0089, C1 to C4 lost, the saturated state at 0.67) says what that build did and is not evidence that more orientation planes fail. The reading at "Reading." under the K = 6 result, that the 2/K normalization raised the loop gain, names a real defect and is replaced by this one: the isolated-element level was the 2/K factor on T and W, a measured effect (above).
+
+C3's margin at `core5-cg4` measures the latch, not an enhancement. The 0.2% (V1) and 1.8% (V2) attended-over-none gains are the z/H loop's upper stable state at complex-cell gain 4, a value the search chose. A probe over C3's own scenes (`twoBars`, seed 1, six scenes, bar strength 0.175 to 0.291, the other `core5-cg4` levers fixed, gain varied; a scratch probe, `C3GainProbe`, not committed) gives:
+
+| cGain | mean unattended z, V1 / V2 | mean attended over unattended, V1 / V2 | what the bars do |
+|---|---|---|---|
+| 1 | 0.295 / 0.209 | 1.278 / infinite (unattended V2 is 0 on 3 of 6 bars) | bistable: the three weakest bars (strength 0.175 to 0.228) settle at V1 0.22 to 0.25 and V2 0 unattended and at V1 0.34 to 0.36 and V2 0.38 to 0.42 attended; the other three latch both ways |
+| 2 | 0.368 / 0.420 | 1.0025 / 1.0163 | every bar at V1 0.367 to 0.370, V2 0.419 to 0.421 |
+| 4 | 0.365 / 0.418 | 1.0024 / 1.0178 | every bar at V1 0.361 to 0.369, V2 0.415 to 0.420 |
+| 8 | 0.362 / 0.416 | 1.0101 / 1.0210 | every bar at V1 0.360 to 0.364, V2 0.414 to 0.416 |
+
+At gains 2 to 8 the bar's response does not depend on its strength (a 1.7-fold range) and attention moves it by 0.2 to 1%. At gain 1 attention lifts weak bars from nothing to the latch, which is an enhancement in the sense of the test and a different circuit from the one that holds C1. C3 as declared (ratio interval above 1) is met at gain 4, and what it measures there is the third digit of a latched state. The same holds in `docs/laminart/matching/README.md`, whose 0.2% and 1.8% are the same numbers.
+
+The c2b3 element is not drive-matched and is not tuned. The audit measured, on the feed-forward front end (strength 0.2):
+
+- At equal luminance the 0-degree element renders as a sharp pixel-aligned block and the 30 and 60 degree ones as anti-aliased: retinal drive (sum of |u|, eqs 1 to 3) is 1.522 at 0 and 90 degrees, 1.238 at 15 and 75, 1.158 at 30 and 60, 1.247 at 45, so the 0-degree path element gets 31% more drive than a 30 or 60 element. The K = 12 complex-cell total is 12.29 at 0 degrees and 9.84 at 30 and 60 (K = 2: 2.74 and 2.39). The 30 and 60 degree elements are drive-equal, so C30 against C60 is not confounded and C0 against C30 is. A drive-matched probe at K = 2 (seed 1001, 8 of 12 stimuli) read gain(0) 0.0130 as rendered and 0.0217 with the 0-degree path elements scaled by 0.761; gain(0) - gain(30) stayed positive in 8 of 8 (0.0113 and 0.0201). At K = 2 the confound understated gain(0) and did not make the met difference. At K = 12 it is untested.
+- A 4 x 2 element has no orientation tuning at K = 2 at 30 and 60 degrees (the planes are equal or inverted), and at K = 12 its own plane leads in 11 of 24 sub-pixel phases at 0 degrees and 14 of 24 at 45. What separates the three jitter angles in c2b3 is the footprint, not the plane.
+- The dilated footprints (pixels and 8-neighbour ring) of path and distractor elements share cells: 17.6% of the path elements' footprint cells in c2b3.
+
+## C2b stimulus c2b4 (lamina-ucl; declared 2026-12-12, before any run of it)
+
+`LaminartC2b4` (test side) replaces c2b3 as the C2b measure at every K. c2b3, c2b2 and their records stand as recorded; the records of this README that name `c2b3` are results on that stimulus.
+
+### Design
+
+The contour measure is c2b3's: five path elements among distractors, turned by beta 0, 30 or 60 degrees (random sign per element), gain = the response with the path collinear minus the same elements staggered, readout the mean of [z]+ over each element's footprint (pixels and 8-neighbour ring, a shared cell assigned to neither), three paired contrasts (gain(0), gain(0) - gain(30), gain(30) - gain(60)). Three things about the element change.
+
+- Length: a 12 x 1 bar (half length 6, half thickness 0.5) in place of 4 x 2. A 12 x 1 bar is tuned at the plane spacing of K = 2 (own plane the maximum of the two in 24 of 24 sub-pixel phases at every angle; own plane over the other: 8.3 at 0 degrees, 9.5 at 90, 2.3 at 15, and 1.37 on average (smallest 1.29) at 30 and 60), and at K = 12 (table below).
+- Phase and drive: every element at every angle is rendered at a random sub-pixel phase in each axis (centre row and column plus U[0, 1)), with the pixel coverage (16 x 16 sub-samples) scaled so that the retinal drive, sum of u+ and u- over the image, equals strength times a unit. The unit is the drive of a pixel-aligned horizontal 12 x 1 bar of luminance 1, 15.005857. Strength is U[0.10, 0.30] per stimulus, the range of c2b3. The retina is linear and positively homogeneous (eqs 1 to 3 with zero padding), so the scale is exact, and it does not depend on K. The luminance sum of an element at 0 or 90 degrees varies from 2.44 to 3.93 across phases at equal drive.
+- Geometry: spacing 16 columns (end-to-end gap 4, inside the W+ reach of 6, as in c2b3), staggered twin the same column and phase 3 rows up (even elements) or down (odd), canvas 36 x 88 (3168 cells; c2b3's is 960). The canvas is larger because the footprints of the elements must be disjoint: the path band (a 60-degree element's half height, the 3-row stagger, the phase and the footprint ring) is 22 rows, and a distractor is accepted only if its footprint shares no cell with any path rendering (every beta, both arms) or any earlier distractor and lies at least one pixel inside the border. Up to 18 distractors are drawn (an angle U[0, 180) each, as in c2b3) and 10 to 13 are placed.
+
+K = 12, the lattice front end against eqs 1 to 4 and 8 to 12 evaluated in the continuum (double precision, a sub-grid of 1/16 cell, no lattice; `ContinuumFrontEnd`), footprint-summed C by plane, 12 random sub-pixel phases per angle on a 24 x 24 canvas (`LaminartC2b4Test`):
+
+| Angle (degrees) | Own plane | Lattice front end: own plane the maximum in | Lattice: own plane over the best other (worst of 12 phases) | Continuum: worst margin, 3 phases |
+|---|---|---|---|---|
+| 0 | 6 | 12 of 12 | 1.085 | 1.164 (6 phases; 0.917 over 24 phases, own plane the maximum in 18 of 24) |
+| 15 | 7 | 12 of 12 | 1.223 | 1.303 |
+| 30 | 8 | 12 of 12 | 1.231 | 1.320 |
+| 45 | 9 | 12 of 12 | 1.145 | not run |
+| 60 | 10 | 12 of 12 | 1.228 | 1.316 |
+| 75 | 11 | 12 of 12 | 1.219 | 1.318 |
+| 90 | 0 | 12 of 12 | 1.093 | 0.988 (6 phases; 0.988 over 19 of 24 own-plane maxima) |
+
+The own plane is the maximum on the lattice front end for every angle and phase tried. The margin at 0 and 90 degrees is thin (1.09, against 1.2 to 1.26 at the others), and the continuum agrees on average there (mean margin 1.36 at 0 degrees, 1.43 at 90) and not at every phase. The lattice front end's total C is 0.52 to 0.76 of the continuum's over a footprint (the lattice's known sub-cell shortfall: 0.59 to 0.63 at 15 to 75 degrees). The c2b3 4 x 2 element on the same front end: own plane the maximum in 11 of 24 phases at 0 degrees, 15 of 24 at 15, 24 of 24 at 30, 14 of 24 at 45, 24 of 24 at 60, 15 of 24 at 75, 14 of 24 at 90. Longer bars tune better at 0 and 90 degrees (16 x 1: 23 and 24 of 24 in the continuum) at the cost of canvas (about 112 columns); 12 x 1 is the design.
+
+### Render check (no circuit; `out/c2b4-render-check.txt`, `LaminartMinimal c2b4check 2001 36`)
+
+Seed 2001, 36 stimuli, beta 0, 30, 60, both arms: 216 pictures, 3,522 elements. Largest relative error of sum |u| against strength times the unit: 1.7e-7. Pictures in which two elements share a footprint cell: 0 of 216. The staggered path elements equal their collinear twins shifted by 3 rows (largest difference 0), and the distractor rasters are identical in the two arms. Distractors per stimulus: 10 to 13 (mean 11.3). Mean |angle - 90| of a distractor 55.5 degrees (45 for U[0, 180)): the generator's rejection of footprint clashes prefers elements that fit, so near-horizontal and near-vertical distractors are under-represented. Path element phases: mean row phase 0.492, mean column phase 0.522 (0.5 expected).
+
+### Declared run (lamina-88e): K = 2, `core5-cg4`
+
+`LaminartCapabilityKit "core5-cg4:wp=0.5254,cg=4,lam=0.9897,tp1=0.7801,gam=0.2582,K=2" c2b4 2001 THREADS OUT sequential R`, kit, speed 1, seed 2001, the sequential rule of RDR-101 Phase 3 (`KitSequentialRun.c2b`: looks at n = 8, 16, 24, 36, each contrast its own boundary and futility, arms dropped once no undecided contrast needs them). Launcher `c2b4.sh`.
+
+- The go/no-go at look 1 compares E = r gain(0) with 0.488 s_hat; r is required. RDR-101's r (0.1498, K = 12 V2 support) describes the K = 12 circuit and would stop this run at look 1 (E about 0.0027 against 0.488 s_hat about 0.0041 to 0.0051). The K = 2 run is a measurement of the stimulus, not a power decision for K = 12, so r = 1 is given, which keeps the go/no-go from stopping it unless gain(0) falls under 0.488 s_hat. The file records E and 0.488 s_hat at look 1.
+- No bar is declared for this run. gain(0), gain(30) and gain(0) - gain(30) are reported against c2b3's record at K = 2 (seed 2001, n = 12): gain(0) 0.0183 [0.0129, 0.0238], gain(30) -0.0067, gain(60) 0.0060, gain(0) - gain(30) 0.0251 [0.0190, 0.0312], gain(30) - gain(60) -0.0127 [-0.0194, -0.0061]. The run ends by the sequential rule.
+- The isolated-element diagnostic (a 12 x 1 element at strength 0.2 at 0 to 90 degrees, V1 and V2 by plane) and the V1 diagnostics are in the same record.
+- K = 12 is not run here.
 
 ## RDR-101: K = 12 declaration, support ratio and E0 pre-check (lamina-82r.20; recorded before any Phase 2 run)
 

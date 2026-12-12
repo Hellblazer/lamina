@@ -40,8 +40,17 @@ final class LaminartC2bRedraw {
      * gap of 0.53 between two bars; added 2026-12-10 before any circuit run on {@link #ORIGINAL}, after the render check showed the sharing).
      */
     record Geo(String name, int rows, int cols, int spacing, int distN, double halfLen, double halfThick, double minDist, double shift,
-               int r0Base, int r0Step, int r0N, int c0Base, int c0Step, int c0N, int dRowBase, int dRowN, int dColBase, int dColN, boolean pixelApart) {
+               int r0Base, int r0Step, int r0N, int c0Base, int c0Step, int c0N, int dRowBase, int dRowN, int dColBase, int dColN, boolean pixelApart, boolean phased) {
+        /** The c2b2 and c2b3 pictures: centres on pixel edges and integers, luminance-matched elements ({@link LaminartC2b4} is the other kind). */
+        Geo(String name, int rows, int cols, int spacing, int distN, double halfLen, double halfThick, double minDist, double shift,
+            int r0Base, int r0Step, int r0N, int c0Base, int c0Step, int c0N, int dRowBase, int dRowN, int dColBase, int dColN, boolean pixelApart) {
+            this(name, rows, cols, spacing, distN, halfLen, halfThick, minDist, shift, r0Base, r0Step, r0N, c0Base, c0Step, c0N, dRowBase, dRowN, dColBase, dColN, pixelApart, false);
+        }
+
         double area() { return 4 * halfLen * halfThick; }
+
+        /** The measure's name in records: c2b2, c2b3 or (phased, drive-equalized, {@link LaminartC2b4}) c2b4. */
+        String measure() { return phased ? "c2b4" : this == DOUBLED ? "c2b2" : "c2b3"; }
     }
 
     static final Geo DOUBLED = new Geo("doubled 40x96", 40, 96, 16, 36, 4, 2, 10, 6, 12, 2, 9, 12, 2, 6, 5, 31, 5, 87, false);
@@ -78,6 +87,7 @@ final class LaminartC2bRedraw {
     static Recipe recipe(Random rng) { return recipe(DOUBLED, rng); }
 
     static Recipe recipe(Geo g, Random rng) {
+        if (g.phased()) return LaminartC2b4.recipe(g, rng);
         double strength = .10 + .20 * rng.nextDouble();
         double r0 = g.r0Base() + g.r0Step() * rng.nextInt(g.r0N()), c0 = g.c0Base() + g.c0Step() * rng.nextInt(g.c0N());
         El[] path = new El[PATH_N], stag = new El[PATH_N];
@@ -119,6 +129,7 @@ final class LaminartC2bRedraw {
     static Patch patch(El e, double strength) { return patch(DOUBLED, e, strength); }
 
     static Patch patch(Geo g, El e, double strength) {
+        if (g.phased()) return LaminartC2b4.patch(g, e, strength);
         double th = Math.toRadians(e.deg()), ct = Math.cos(th), st = Math.sin(th);
         double ext = Math.hypot(g.halfLen(), g.halfThick());
         int r0 = (int) Math.floor(e.row() - ext), r1 = (int) Math.ceil(e.row() + ext), c0 = (int) Math.floor(e.col() - ext), c1 = (int) Math.ceil(e.col() + ext);
@@ -376,7 +387,7 @@ final class LaminartC2bRedraw {
         while (verdict(spentIntervals(res, 0)) == 0 && n < MAX) grow(g, res, n += 12, st, seed, threads);
         for (int i = 0; i < res.size(); i++) {
             var r = res.get(i);
-            rep.line("SAMPLE %s %d gainV2 %.4f %.4f %.4f deltaV2 %.4f %.4f %.4f gainV1 %.4f %.4f %.4f", g == DOUBLED ? "c2b2" : "c2b3", i, r[0], r[1], r[2], r[3], r[4], r[5], r[6], r[7], r[8]);
+            rep.line("SAMPLE %s %d gainV2 %.4f %.4f %.4f deltaV2 %.4f %.4f %.4f gainV1 %.4f %.4f %.4f", g.measure(), i, r[0], r[1], r[2], r[3], r[4], r[5], r[6], r[7], r[8]);
         }
         for (int j = 0; j < BETAS.length; j++) rep.line("  beta %2.0f  contour gain V2 %s", BETAS[j], tCi(col(res, j)));
         var c = spentIntervals(res, 0);
@@ -421,7 +432,7 @@ final class LaminartC2bRedraw {
     static String isolated(Setting st, int threads) { return isolated(DOUBLED, st, threads); }
 
     static String isolated(Geo g, Setting st, int threads) {
-        final double cy = g.rows() / 2, cx = g.cols() / 2;
+        final double cy = g.rows() / 2 + (g.phased() ? .31 : 0), cx = g.cols() / 2 + (g.phased() ? .57 : 0); // a phased element is drawn off the pixel grid, at the same fixed sub-pixel offset at every angle
         var sb = new StringBuilder(String.format(Locale.ROOT, "C2b redraw diagnostic, %s: isolated element (strength 0.2, centre (%.0f, %.0f)), mean z over its footprint (pixels and 8-neighbour ring)%n", g.name(), cy, cx));
         int planes = st.orientations();
         var hdr = new StringBuilder("angle  pixels");

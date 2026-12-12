@@ -814,9 +814,9 @@ class KitSequentialTest {
 
     @Test
     void measureRoutesEachSequentialMeasureToItsOwnDriverAndTheKitsRuleToTheKitsMeasures() throws IOException {
-        // under the sequential rule c1, c2a, c2b2 and c2b3 reach their drivers: the stale header (or the absent r) refuses before any circuit runs.
+        // under the sequential rule c1, c2a, c2b2, c2b3 and c2b4 reach their drivers: the stale header (or the absent r) refuses before any circuit runs.
         // The timeout fails the test fast if a mutation sends them to the kit's circuit instead.
-        for (String m : new String[] {"c1", "c2a", "c2b2", "c2b3"}) {
+        for (String m : new String[] {"c1", "c2a", "c2b2", "c2b3", "c2b4"}) {
             var f = staleFor(m, K2);
             var err = org.junit.jupiter.api.Assertions.assertTimeoutPreemptively(java.time.Duration.ofSeconds(20),
                     () -> assertThrows(Refused.class, () -> LaminartCapabilityKit.measure(m, K2, 2001, 2, LaminartCapabilityKit.RULE_SEQUENTIAL, 2.0, f)), m);
@@ -920,7 +920,7 @@ class KitSequentialTest {
     void theDefaultRuleIsTheKitsAndTheSequentialRuleIsSelectable() {
         assertFalse(LaminartCapabilityKit.sequential("c2b3", "kit"));
         assertFalse(LaminartCapabilityKit.sequential("c2b3", null));
-        for (String m : new String[] {"c1", "c2a", "c2b2", "c2b3"}) assertTrue(LaminartCapabilityKit.sequential(m, "sequential"), m);
+        for (String m : new String[] {"c1", "c2a", "c2b2", "c2b3", "c2b4"}) assertTrue(LaminartCapabilityKit.sequential(m, "sequential"), m);
         for (String m : new String[] {"c3", "c4", "c2b"}) assertFalse(LaminartCapabilityKit.sequential(m, "sequential"), m + " keeps the kit's rule");
         assertThrows(IllegalArgumentException.class, () -> LaminartCapabilityKit.measure("c3", K2, 1, 1, "bogus", Double.NaN, null));
     }

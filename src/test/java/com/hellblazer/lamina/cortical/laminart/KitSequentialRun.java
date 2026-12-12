@@ -560,7 +560,7 @@ final class KitSequentialRun {
 
     /** The production C2b: the circuit settles of {@link LaminartC2bRedraw#one} and the recipe's covariates (ANCOVA only at the original scale, where the count's mean is stored). */
     static Report c2b(Geo g, Setting st, long seed, double r, int threads, Path out) {
-        String measure = g == LaminartC2bRedraw.DOUBLED ? "c2b2" : "c2b3";
+        String measure = g.measure();
         boolean original = g == LaminartC2bRedraw.ORIGINAL;
         return c2b(out, measure, g.name(), st, seed, r, threads, (i, b, s) -> LaminartC2bRedraw.one(g, st, seed, i, b, s),
                    original ? i -> covariates(g, seed, i) : null, KitSequential.DISTRACTOR_COUNT_MEAN_ORIGINAL);

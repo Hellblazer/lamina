@@ -28,7 +28,7 @@ import static com.hellblazer.lamina.cortical.laminart.LaminartCapability.*;
  * then 12 more while a verdict straddles its bar, to 36; C1, C2a and C2b spend alpha across those looks by {@link KitSequential}'s
  * function (lamina-x0u), C3's bootstrap rule does not.
  *
- * <p>Run: {@code LaminartCapabilityKit SETTING MEASURES SEED THREADS [OUTFILE]}, MEASURES a comma list of c1, c2a, c2b, c2b2 (the redraw of 2026-12-10, {@link LaminartC2bRedraw}), c2b3 (the same redraw at the old 20 x 48 scale), c3,
+ * <p>Run: {@code LaminartCapabilityKit SETTING MEASURES SEED THREADS [OUTFILE]}, MEASURES a comma list of c1, c2a, c2b, c2b2 (the redraw of 2026-12-10, {@link LaminartC2bRedraw}), c2b3 (the same redraw at the old 20 x 48 scale), c2b4 ({@link LaminartC2b4}: 12 x 1 bars at random sub-pixel phases, equal retinal drive, disjoint footprints, 36 x 88), c3,
  * c4. The setting is a {@link LaminartCapability#parse} spec; levers the kit has no option for (wrap, attention gains)
  * must be at the print, and speed must be 1.
  */
@@ -502,7 +502,7 @@ final class LaminartCapabilityKit {
 
     /** The measures the sequential rule covers; C3 and C4 keep the kit's rule. */
     static boolean sequential(String measure, String rule) {
-        return RULE_SEQUENTIAL.equals(rule) && java.util.Set.of("c1", "c2a", "c2b2", "c2b3").contains(measure);
+        return RULE_SEQUENTIAL.equals(rule) && java.util.Set.of("c1", "c2a", "c2b2", "c2b3", "c2b4").contains(measure);
     }
 
     /**
@@ -516,6 +516,7 @@ final class LaminartCapabilityKit {
                 case "c1" -> KitSequentialRun.c1(st, seed, threads, out);
                 case "c2a" -> KitSequentialRun.c2a(st, seed, threads, out);
                 case "c2b2" -> KitSequentialRun.c2b(LaminartC2bRedraw.DOUBLED, st, seed, r, threads, out);
+                case "c2b4" -> KitSequentialRun.c2b(LaminartC2b4.GEO, st, seed, r, threads, out);
                 default -> KitSequentialRun.c2b(LaminartC2bRedraw.ORIGINAL, st, seed, r, threads, out);
             };
         }
@@ -525,6 +526,7 @@ final class LaminartCapabilityKit {
             case "c2b" -> c2b(st, seed, threads);
             case "c2b2" -> LaminartC2bRedraw.c2b(st, seed, threads);
             case "c2b3" -> LaminartC2bRedraw.c2b(LaminartC2bRedraw.ORIGINAL, st, seed, threads);
+            case "c2b4" -> LaminartC2bRedraw.c2b(LaminartC2b4.GEO, st, seed, threads);
             case "c3" -> c3(st, seed, threads);
             case "c4" -> c4(st);
             default -> throw new IllegalArgumentException(m);
@@ -532,7 +534,7 @@ final class LaminartCapabilityKit {
     }
 
     /**
-     * {@code SETTING MEASURES SEED THREADS [OUTFILE [RULE [R]]]}: RULE is {@code kit} (default) or {@code sequential} (c1, c2a, c2b2, c2b3; the
+     * {@code SETTING MEASURES SEED THREADS [OUTFILE [RULE [R]]]}: RULE is {@code kit} (default) or {@code sequential} (c1, c2a, c2b2, c2b3, c2b4; the
      * others keep the kit's rule); R is C2b's V2 ratio, recorded in the sequential header.
      */
     public static void main(String[] args) throws java.io.IOException {

@@ -128,8 +128,11 @@ Scanned: RDR-093 to RDR-100 by title, and the capability record. lamina-jho has 
 
 The capability programme (lamina-n9v, lamina-79q) replaced figure reproduction with five capability bars declared before
 any run, under RDR-100. `core5-cg4` holds C1, C2a, C3 and C4 on the kit (the production FP32 circuit, `LaminartCircuit`).
-C2b went through three stimulus revisions; the measure of record is `c2b3`, the original-scale redraw (20 x 48 pixels, bars
-4 x 2, path spacing 8, staggered arm shifted 3 rows, seed 2001). At K = 2 it fails on the 30-60 pairing (R1).
+C2b went through three stimulus revisions; the measure of record was `c2b3`, the original-scale redraw (20 x 48 pixels, bars
+4 x 2, path spacing 8, staggered arm shifted 3 rows, seed 2001). At K = 2 it fails on the 30-60 pairing (R1). A fourth,
+`c2b4` (Step 4, 2026-12-12), replaces it for every run from then on: c2b3's elements were not matched in retinal drive,
+the 4 x 2 bar has no orientation tuning at the plane spacing, and its footprints overlap. R1, R2 and the Step 4 pins
+that name `c2b3` are results on that stimulus.
 
 lamina-jho then ran the same setting at K = 6 with kernels built by `LaminartOrientations`. Its own declared reading said
 that re-tuning, a different blend or K = 12 would each be a separately declared experiment. This is that declaration, with
@@ -177,6 +180,16 @@ outside the line 0.673). C3 attended over none 0.93 in V1 and V2. C4 both orderi
 chas lab-l, 16 threads, under load: isolated diagnostic 621 s, C2b 17,219 s, C1 2,895 s, C2a 460 s, C3 4,797 s, C4 2,900 s,
 28,892 s in all. At K = 2 the same C3 took 145 s and C4 213 s.
 
+Correction (2026-12-12, lamina-c6e). The K = 6 build (38a5b80) had three code defects, found in an audit of the kernels, so R2's
+results are confounded and are not evidence that more planes fail. (1) The front end's oriented filter was point-sampled at 30-degree
+steps: the positive lobe sums to 0.229 on the axis planes and 0.275 on the oblique ones (0.383 in the continuum), which inverts the
+tuning on the axis planes. An aligned 0-degree edge drives the planes 30 degrees off at 0.763, above its own plane's 0.659, and
+oblique edges drive their own plane 38% harder than axis edges (0.909). (2) The turned H kept 0.91 of its mass on the line
+through the source along the axis planes and 0.75 along the 30 and 60 degree planes. (3) The 2/K factor sat on the same-plane
+T and W terms, which have one source plane: the isolated 0.2-strength element's V2 goes from 0.6717 to 0.3759 with T and W at their
+printed values and to 0.3889 with H divided by 3 (the K = 2 value is 0.23). K = 12 already drops the 2/K factor, takes the DOOG
+as lobes integrated over the lattice hat, and rescales H per plane (Step 4).
+
 R3. What the jho construction does, from the code:
 
 - `LaminartOrientations.massScale` returns 2/K (`LaminartOrientations.java:44`). `tMatrix` multiplies every T entry by it
@@ -194,7 +207,9 @@ R3. What the jho construction does, from the code:
   dendrites (c414c014): the interneuron's inhibition is built to match the excitation. With T+ at 2/K and H whole, a
   pattern in one plane gets its full excitation and a third of its matched inhibition at K = 6. The README's own reading of
   the saturation (neighbouring planes fed at cos^2 30 = 0.75 raise the loop gain) names the blend; the blend acts only on
-  inhibitory paths, so the mass rule is the more direct suspect. Both readings are inferences; neither was measured.
+  inhibitory paths, so the mass rule is the more direct suspect. Both readings were inferences when this was written. The mass
+  rule has since been measured (R2, Correction, defect 3): restoring the print's same-plane T and W takes the isolated element
+  from 0.6717 to 0.3759. The blend reading was not measured and the README's reading of it is withdrawn.
 
 R4. Kernel sizes, from the digitized files under `src/test/resources/com/hellblazer/lamina/cortical/laminart/kernels/`:
 H in V1 is 17 x 17 and nonzero along the centre column to distance 7, with side taps of index 1 to 3 at distances 0 to 4
@@ -458,7 +473,7 @@ here from `h-v2-r1-k1.txt` and `h-v1-r1-k1.txt` with R11's value rule), so the s
 the print's centre column only |
 | Orientation competition | absent | in eq 20: inhibition (z + psi)(sum_r T+_rk s_r + m_k), m_k = A_m sum_r,pq w_m'(r, k) G_1(p - i, q - j) F(z_pqr) | Borrowed: Bhatt A.28 with A.19's L (omega_m 2.5, all r including r = k, orientation part summing to 1) and spatial SD 1 (his smallest scale), G_1 his A.3 Gaussian with unit sum (A7), cut at radius 3 and normalised to unit sum over the cut window, with taps that fall outside the lattice dropped and not renormalised; reading: the signal is R&G's F(z) (eq 13, threshold Gamma) in place of Bhatt's [z - 0.005]+, because every layer 2/3 output in R&G passes through F; reading: m joins eq 20's existing shunting inhibition, the place Bhatt's A.21 puts it |
 | A_m | absent | 2.5 printed, raised only by the calibration rule | Borrowed value, calibration-adjusted (Calibration below) |
-| Fallback: pooled normalization | absent | in eq 20's inhibition: N = 2.0 (mean over the in-lattice cells within Euclidean distance 2 of sum_r F(z))^2 | Borrowed from Li 1998 eq A.6; reading: shunting (z + psi) N rather than Li's additive input, to keep eq 20's bounds. Built only if Phase 4 runs |
+| Fallback: pooled normalization | absent | in eq 20's inhibition: N = 2.0 (mean over the 13 grid points within Euclidean distance 2 of sum_r F(z))^2 | Borrowed from Li 1998 eq A.6; reading: shunting (z + psi) N rather than Li's additive input, to keep eq 20's bounds. The divisor is 13 at every cell: the stimuli are on black, so a grid point beyond the lattice's border holds F = 0 and still counts (lamina-dph; it was the in-lattice count, 9 at the border row and 6 at a corner, and no recorded run used it). Built only if Phase 4 runs |
 | Euler schedule of a settle (dt) | dt 0.1 throughout | the first 40 steps of every settle from a set state at dt 0.0125 (half a time unit), then dt 0.1; RateCheck stays on for every step | Engineering, in the integration schedule only: the equations, parameters and bounds are as printed. After the H rescale per plane (d991bf8) the first Euler step at dt 0.1 from the uniform starts and some speckle starts moved a cell by more than RateCheck's bound of 1.5. The largest dt at which the first step stays within the bound is 0.0771 (u0.4), 0.0260 (u0.67) and 0.0166 (u0.9) on both the 12 x 36 and 12 x 52 lattices; 0.0125 clears all 14 starts. The power iteration steps small perturbations of a settled state and keeps dt 0.1. Caps stay in time units, and the step count of a cap is 40 + round((cap - 40 x 0.0125) / 0.1): 25,035 for t 2500, 20,035 for 2000, 15,035 for 1500, 50,035 for 5000 (the line scene's cap) (the code rounds to the nearest step; these caps fall on the grid, so rounding up gives the same). Revision, 2026-12-12 (lamina-82r.22): RateCheck's premise, that a step past 1.5 leaves [-1, 1], holds for the shunting populations only. For the additive m and s (e = 0; s reaches about 7) it was false, and RateCheck now checks the Euler stability condition of every population, dt times its decay rate under 2, with the full lambda including the self-inhibition and cross terms, and keeps the 1.5 bound on the increment of the shunting populations. With the corrected guard, 600 steps at dt 0.1 from step 0, with no warm-up, throw nowhere on the 14 starts (on the kernel of 7f8dc31 the largest dt delta_s (1 + 2 sum T- s) over the first 30 steps is 0.369 from u0.4, 0.528 from u0.67, 0.632 from u0.9 and 0.33 to 0.35 from the speckle starts, against 2; before the correction of H's mass it was 0.667, 1.033, 1.300 and 0.51 to 0.55; `KitScheduleTest` asserts the first 40 steps), so the guard does not require the warm-up. The warm-up code stays until it is decided whether to remove it: the first-step overshoot that motivated it was driven by H's mass over the source planes, which 7f8dc31 corrects (u0.9's first step moves s by 0.945 in V1 and 0.804 in V2, it moved 4.38 and 5.19). Euler margin at dt 0.1 after the warm-up: the s equation's step bound dt delta_s (1 + 2 sum T- s), with the sum read from the circuit's scratch, must stay under 2. Measured on this kernel over the 14 probe starts of `KitScheduleTest` (the 12 x 36 blank and 12 x 52 line scenes, 640 steps each, the guard on): the largest Euler step RateCheck sees is 1.22 (u0.9), 0.78 (u0.67), 0.26 (u0.4) and 0.18 to 0.21 (the speckle starts), under its 1.5; the s bound is 1.62 in V1 and 1.66 in V2 right after the warm-up from u0.9, 1.34 and 1.38 from u0.67, at most 0.98 (V1) and 1.32 (V2) over the speckle starts, and 1.32 at t 60.5 on every start (under d991bf8's rescale the reviewer read 1.58 in V1 from u0.9 on the 12 x 52 line). A test asserts it stays under 1.8 there. A period-2 Euler cycle (the bound above 2) does not trip RateCheck's 1.5 as a growing step; it shows as a start that does not settle by the cap, which Phase 2 records as a miss, not as a rest (lamina-82r.10) |
 
 What is not changed: every printed constant of R&G; the five `core5-cg4` levers at their values (wp 0.5254, cg 4, lambda
@@ -741,7 +756,8 @@ competition term.
   depends on most, and it was chosen knowing which reading grades.
   **Mitigation**: It is declared now, on geometry alone (R11), with no circuit run; the README records it beside any C2b
   result; no other scale is tried after a run (Failure readings).
-- **Risk**: The 4 x 2 bars of `c2b3` are too small for the elongated filter to tell 30 from 60 degrees.
+- **Risk**: The 4 x 2 bars of `c2b3` are too small for the elongated filter to tell 30 from 60 degrees. (Realised, and answered by
+  `c2b4`'s 12 x 1 bars, Step 4, 2026-12-12.)
   **Mitigation**: The isolated-element diagnostic (by plane, V1 and V2, 0 to 90 degrees) runs in Phase 2, before the bars.
   Plane k holds edge direction 15k - 90 degrees (mod 180; plane 6 horizontal), so a 30-degree element should peak in plane 8
   or 4 and a 60-degree element in plane 10 or 2, by the sign of its turn. If they do not, it is recorded, and the run continues
@@ -976,6 +992,55 @@ for a 30- or 60-degree bar the own plane leads the nearer neighbour by 3% on the
 10% in the continuum (2.265 against 2.060), so the three jitter angles are told apart by their own planes but by a thin margin at 30 and 60, and a 0-degree element answers on planes 5 and 7 as much as
 on plane 6, which is the spread the support diagnostic already measures.
 
+Revision (2026-12-12, the c2b4 stimulus, lamina-ucl). An audit of the elements found three defects in `c2b3` beyond its length, and the
+C2b measure is redesigned before any further run.
+
+- The elements are matched in luminance and not in retinal drive. The 0-degree element sits on pixel edges and renders as a sharp
+  block, the 30 and 60 degree ones are anti-aliased: sum of |u| (eqs 1 to 3) at strength 0.2 is 1.522 at 0 and 90 degrees, 1.238
+  at 15 and 75, 1.158 at 30 and 60, 1.247 at 45, and the K = 12 complex-cell total 12.29 at 0 degrees against 9.84 at 30 and 60
+  (K = 2: 2.74 and 2.39). C30 against C60 is not confounded (the two are drive-equal); C0 against C30 is, and so is gain(0). At K = 2 a
+  drive-matched probe (seed 1001, 8 of 12 stimuli, the 0-degree path elements scaled by 0.761) read gain(0) 0.0130 as rendered and 0.0217
+  matched, and gain(0) - gain(30) positive in 8 of 8 either way (0.0113 and 0.0201); the confound there understated gain(0) and
+  did not make the met difference. At K = 12 it is untested.
+- A 4 x 2 bar has no orientation tuning at K = 2 at 30 and 60 degrees (the two planes are equal or inverted), and at K = 12 its own plane is
+  the maximum in 11 of 24 sub-pixel phases at 0 degrees, 15 of 24 at 15, 14 of 24 at 45, 14 of 24 at 90 (24 of 24 at 30 and 60), so what
+  separated the jitter angles in `c2b3` was the footprint.
+- The dilated footprints of path and distractor elements share cells: path elements lost 17.6% of their footprint cells in `c2b3`.
+
+`c2b4` (`LaminartC2b4`, test side) keeps the contour measure, the stagger (3 rows), the path of five elements, the three paired
+contrasts and the footprint readout, and changes the elements:
+
+- A 12 x 1 bar (half length 6, half thickness 0.5). At K = 2 its own plane is the maximum in 24 of 24 sub-pixel phases at every angle
+  (own over other 8.3 at 0 degrees, 9.5 at 90, 2.3 at 15, 1.37 on average and 1.29 at worst at 30 and 60). At K = 12 on the lattice
+  front end its own plane is the maximum at every angle in steps of 15 degrees (both signs) at every phase tried (12 phases per angle on a
+  24 x 24 canvas), with a worst margin over the best other plane of 1.085 at 0 degrees, 1.223 at 15, 1.231 at 30, 1.145 at 45,
+  1.228 at 60, 1.219 at 75 and 1.093 at 90. Against the continuum evaluation of eqs 1 to 4 and 8 to 12 (double precision, 1/16-cell
+  sub-grid, no lattice, `ContinuumFrontEnd`) the own plane is the maximum at every phase at 15 to 75 degrees (worst margin
+  1.30 to 1.32). At 0 and 90 degrees the continuum's own-plane margin is 1.36 and 1.43 on average and falls below 1 at some phases (18
+  of 24 phases at 0 degrees, 19 of 24 at 90), so the margin at the two axis angles is the thin one (the lattice front end's total C is 0.52 to
+  0.76 of the continuum's over a footprint, 0.59 to 0.63 at 15 to 75 degrees). Longer bars tune better at the axes (16 x 1: 23 and 24 of 24 in the
+  continuum) and need about 112 columns; 12 x 1 is the design.
+- Every element at every angle is rendered at a random sub-pixel phase (centre row and column plus U[0, 1)), 16 x 16 coverage, and
+  scaled so that the retinal drive equals strength times a unit: the drive of a pixel-aligned horizontal 12 x 1 bar of luminance 1
+  (15.005857). The retina is linear and positively homogeneous with zero padding, and does not depend on K, so the scale is exact (largest
+  relative error over 3,522 rendered elements 1.7e-7).
+- Spacing 16 (end-to-end gap 4, inside the W+ reach of 6), canvas 36 x 88 (3,168 cells, c2b3's 960): a distractor is placed only if its
+  footprint shares no cell with a path rendering (every beta, both arms) or an earlier distractor and lies one pixel inside the border.
+  The check over 36 stimuli at seed 2001 (216 pictures) finds 0 pictures with a shared cell, 10 to 13 distractors placed per
+  stimulus out of 18 drawn, and the staggered and collinear arms identical off the path.
+
+`LaminartC2b4Test` pins each property: the element's shape; own-plane tuning at K = 2 (margin 1.2 or more at every angle and phase) and K = 12
+(1.05 or more), the continuum's own-plane peak at 15 to 75 degrees, the 4 x 2 bar's lack of it; drive equal to 1e-5 relative over
+300 random angles and phases, with the luminance sum varying by more than 20% at equal drive; random phases (deciles); no shared footprint
+cell over 120 seeds, 3 betas, 2 arms; the staggered arm the collinear arm moved by whole rows; the retina equal at K = 2 and 12.
+
+Cost. A `c2b4` picture is 3.3 times the cells of `c2b3`'s, so each settle costs at least that much more at any K. At K = 12 the step is 117 ms
+at 20 x 48 (Step 8), so about 0.39 s at 36 x 88 on one thread, and the C2b figures of Performance Expectations (1.4 to 2.1 h per stimulus at
+20 x 48, 52 to 74 h to n = 36) become about 4.6 to 7 h per stimulus and 170 to 245 h to n = 36 (inferred, not measured). The K = 2 run
+(lamina-88e) is the first measurement of the c2b4 settle cost; its record is in the README. The ratio r of this step was computed on
+`c2b3` elements and must be recomputed on `c2b4` before a K = 12 c2b4 run (Rdr101Support, no circuit loop); the E0 pre-check and the go/no-go use it.
+`c2b3` and its records stand as recorded.
+
 #### Step 5: Orientation competition in eq 20
 
 Tests driving `LaminartCircuit` at K = 12: with z set at one position in plane 0 only, the competition scratch at plane 6 equals
@@ -1114,8 +1179,8 @@ the true difference at which a contrast's sequential test has 80% power (without
 
 Setting `core5-cg4:wp=0.5254,cg=4,lam=0.9897,tp1=0.7801,gam=0.2582,K=12,am=<calibrated>`. The bars' criteria are the kit's,
 unchanged: C1 to C4 seed 1, cap 36 stimuli, exact 95% lower bound at least 0.70 for pass proportions; C3 the attended-over-none
-ratio with the kit's bootstrap interval; C2b `c2b3` seed 2001 (the stimuli of the K = 2 and K = 6 runs, so the three are
-paired), response the larger [z]+ over the 12 V2 planes, met when all three paired t intervals on the unadjusted differences
+ratio with the kit's bootstrap interval; C2b `c2b4` seed 2001 (Step 4, 2026-12-12; the K = 2 `c2b4` run of lamina-88e is the paired
+comparison, the K = 2 and K = 6 runs of `c2b3` are not the same stimuli), response the larger [z]+ over the 12 V2 planes, met when all three paired t intervals on the unadjusted differences
 lie above zero. Readouts as jho: C2a and C3 read plane K/2 = 6, C4 planes 0 and 6. C1 starts are drawn as the kit draws them at
 K planes, with speckle in every plane (Key Discoveries). Two things change for this RDR's runs and are declared here: the
 sampling rule (below, in place of the kit's 12, then 12 more while undecided, cap 36) for C1, C2a and C2b, and, for C2b only,
@@ -1480,3 +1545,4 @@ edge of detectability, so the C2b result can be read either way.
 - 2026-12-12: Revision (Calibration, Step 7, A4, Euler schedule, lamina-82r.22): the eigenvalue harness and the settle rule are replaced, and the K = 2 reference is recomputed. What was wrong: the kit integrates in FP32, and the harness read a quantity below FP32 resolution by differencing two FP32 trajectories. A float state moves only when a step reaches half its rounding step, so a perturbation component below about ulp / (2 dt |mu|) did not move, and the eigenvalue depended on the amplitude: on the K = 2 line state +2.98e-6 at 1e-4, +9.93e-7 at 3e-4, -0.0019436 at 1e-3 (the recorded reference), -0.0024251 at 3e-3, -0.0027914 at 1e-2 and -0.0028703 at 3e-2. The choice of 1e-3 with a check at 3e-3 (2026-12-11) picked a point on that slope. The same resolution limit made 'settled' mean a stagnation point: the rate rule and the fixed-point rule stop on a saddle as readily as on a stable equilibrium. What replaced it: (1) the eigenvalue is the leading one of the circuit's linearization, by power iteration on a direction kept in double with J v a finite difference of the circuit's own FP32 rate (eps 2e-2, check 1e-2, h 0.1); there is no marginal verdict, and a perturbation the float state rounds away is a failure of the measurement; (2) a scene or start is settled only when its end state is a stable equilibrium (largest rate at most 1e-4, leading Re mu decided and negative); an unstable, unresolved or moving end state is reported as that; (3) RateCheck takes the Euler stability condition of each population (dt times its decay rate under 2, the full lambda including the self-inhibition and cross terms) in place of the premise that a step past 1.5 leaves [-1, 1], which holds for the shunting populations only (their increment bound is kept) and is false for the additive m and s. The target and its bar are unchanged: mu12 <= mu2 / 2 on the line scene; only its measurement changed. K = 2: the line Re mu is -0.0029118 (it was -0.0019436), so the bar is mu12 <= -0.0014559 (it was -0.0009718); the blank, -0.0125078, is unchanged; the V2-alone line is -0.0124647, near eq 20's z leak, where it was -0.0019522; the 14 start settles reach the same times and states as before (K = 2 is unchanged) and all 14 are stable equilibria. The Euler schedule's warm-up is kept (the corrected guard does not require it; Euler schedule row). The K = 12 point run's eigenvalues must be read against the new reference. The listparse layers do not call RateCheck and are not covered (lamina-dm9). The isolated-element diagnostic reads each plane as the unweighted mean of [z]+ over the element's pixels and their 8-neighbour ring: a 2-pixel-thick bar's aligned-plane response lies on the rows beside it (a continuum check of eqs 8 to 12 on a grid of 1/16 of a cell), and the front end of 7f8dc31 no longer puts it inside the bar, where the earlier readout looked.
 - 2026-12-12: Revision (Step 2, Step 4, lamina-82r.22): the front end's K = 12 lobes are the rectified kernel integrated against the lattice hat, with no per-plane rescale (own-plane drive per unit edge length 0.70, 0.62, 0.63, 0.81 on planes 0 to 3 before, 0.646, 0.646, 0.644, 0.738 now; tuning symmetric), S_12 is taken along the edge over planes 0 to 5 (3.766 to 3.4996), and each target's H total over the source planes is the printed mass (26 to 40 before, 7.689 in V1 and 7.097 in V2), with the collinear-line support kept equal on every plane. C0 > C30 > C60 holds in V2 with and without distractors, r in V2 with distractors is 0.1841, and the first Euler step from u0.9 moves s by 0.945 (V1) and 0.804 (V2).
 - 2026-12-12: Revision (Step 4, readouts, lamina-c24): the C2b redraw, minimal, isolated-element and support readouts are the mean of [z]+ over an element's pixels and their 8-neighbour ring (a 4 x 2 bar's boundary response lies on the rows beside it: 93% of plane 6's response in the footprint, 15% in the pixels, in the continuum), shared ring cells assigned to neither. The support diagnostic now orders C0 > C30 > C60 in all four rows (V2 with distractors C0 0.3537, C30 0.1100, C60 0.0571, r 0.1498; 0.1841 before), the H index scale of lattice cells is recorded as an engineered departure whose C2b ordering is no evidence about the printed circuit, and a 4 x 2 bar cannot separate 0 from 15 degrees on a unit lattice.
+- 2026-12-12: Revision (Step 4, R2, R3, Context, Risks, Phase 3, lamina-ucl, lamina-c6e): C2b measure redesigned as `c2b4` (12 x 1 bars, random sub-pixel phase, equal retinal drive, disjoint footprints, 36 x 88; tuning at K = 2 and K = 12 and the cost in Step 4) because `c2b3`'s elements were not drive-matched, were not tuned at the plane spacing, and shared footprint cells; Phase 3's C2b is `c2b4`. R2 corrected: the K = 6 build had point-sampled DOOG, a turned H, and the 2/K factor on same-plane T and W, so its results are confounded and are no evidence that more planes fail; R3's two unmeasured readings are replaced by the measurement and a withdrawal. The fallback pool's normalization row now says a constant 1/13 per cell (the mean over the 13 grid points within distance 2), where it was the in-lattice count (9 at a border row, 6 at a corner); no recorded run used it (lamina-dph). No declared bar, rule, seed or setting of K = 12 changed; `c2b3`'s records stand as recorded.

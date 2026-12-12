@@ -1,0 +1,18 @@
+C2b4 render check, c2b4 36x88
+Unit of strength: sum |u| of a pixel-aligned 12 x 1 bar at luminance 1 = 15.005857 (strength s means the drive s x this)
+One element, strength 0.2, at U[0, 1) phases (seed 2001, 24 phases per angle): sum |u| against strength x unit = 3.001171; luminance sum and peak range
+   0 deg: luminance sum 2.4390 to 3.9293, peak luminance 0.1637 to 0.2303
+  15 deg: luminance sum 3.2777 to 3.4028, peak luminance 0.2551 to 0.2692
+  30 deg: luminance sum 3.2704 to 3.3960, peak luminance 0.2512 to 0.2609
+  45 deg: luminance sum 3.0319 to 3.8099, peak luminance 0.1804 to 0.2886
+  60 deg: luminance sum 3.2701 to 3.3720, peak luminance 0.2512 to 0.2590
+  75 deg: luminance sum 3.2683 to 3.4172, peak luminance 0.2521 to 0.2704
+  90 deg: luminance sum 2.4390 to 3.9293, peak luminance 0.1587 to 0.2308
+  largest relative drive error over those elements: 1.25e-07
+Over 36 stimuli (seed 2001), each at beta 0, 30, 60, both arms (216 pictures, 3522 elements rendered):
+  largest relative error of sum |u| against strength x unit over every element: 1.69e-07
+  pictures in which two elements share a footprint cell: 0 of 216; recipes with an unplaceable path element: 0
+  staggered path elements against their collinear twin (pixel indices shifted by 3 rows, luminance): largest difference 0.0
+  distractor rasters collinear arm against staggered arm: largest difference 0.0
+  distractors per stimulus (attempted 18): min 10, mean 11.3, max 13; mean |angle - 90| of a distractor 55.5 degrees (45 for U[0, 180))
+  path element phases: mean row phase 0.492, mean column phase 0.522 (0.5 for U[0, 1))
