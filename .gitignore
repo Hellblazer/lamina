@@ -20,3 +20,7 @@ __pycache__/
 lab-out/
 lab-out-*.log
 .serena/
+
+# kg14 scale-study traces: committed as trace.tar.gz and trace-cfn.tar.gz; unpacked copies stay local
+docs/masking-field/kg14-scale-study/trace/
+docs/masking-field/kg14-scale-study/trace-cfn/
