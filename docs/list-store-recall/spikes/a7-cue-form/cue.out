@@ -1,0 +1,32 @@
+assumption 7: the form of the cue's input to eq 6, 80 lists (seeds 11 to 18), the cue held 15 units
+form       cue I      exact of 80   held of 80 M = 0 performing unlearned performing (of 8 draws)
+SHUNT      1.00000e-09            0            0                0                    0
+SHUNT      1.00000e-08            0            0                0                    0
+SHUNT      1.00000e-07            0            0                0                    0
+SHUNT      3.00000e-07            0            0                0                    0
+SHUNT      1.00000e-06           44           30                0                    0
+SHUNT      3.00000e-06           80           79                0                    0
+SHUNT      1.00000e-05           80           80                0                    0
+SHUNT      0.00100000           80           80                0                    0
+SHUNT      1.00000             80           80                0                    0
+SHUNT      100.000             80           80                0                    0
+ADDITIVE   1.00000e-09            0            0                0                    0
+ADDITIVE   1.00000e-08            0            0                0                    0
+ADDITIVE   1.00000e-07            0            0                0                    0
+ADDITIVE   3.00000e-07            0            0                0                    0
+ADDITIVE   1.00000e-06           44           30                0                    0
+ADDITIVE   3.00000e-06           80           79                0                    0
+ADDITIVE   1.00000e-05           80           80                0                    0
+ADDITIVE   0.00100000           80           80                0                    0
+ADDITIVE   1.00000             80           80                0                    0
+ADDITIVE   100.000             80           80                0                    0
+SURROUND   1.00000e-09            0            0                0                    0
+SURROUND   1.00000e-08            0            0                0                    0
+SURROUND   1.00000e-07            0            0                0                    0
+SURROUND   3.00000e-07            0            0                0                    0
+SURROUND   1.00000e-06           44           30                0                    0
+SURROUND   3.00000e-06           80           79                0                    0
+SURROUND   1.00000e-05           80           80                0                    0
+SURROUND   0.00100000           80           80                0                    0
+SURROUND   1.00000             80           80                0                    0
+SURROUND   100.000             80           80                0                    0

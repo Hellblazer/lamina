@@ -1,0 +1,8 @@
+assumption 7: what each form does to c (largest c of the cued cell, smallest c of any other cell, over the run, mean over the committed chunks cued)
+form       cue I         max c cued    min c of others  exact of 80
+SHUNT      1.00000e-06    1.69449e-06       -1.46864e-11           44
+SHUNT      1.00000         0.956910           -2.80927           80
+ADDITIVE   1.00000e-06    1.69449e-06       -1.46864e-11           44
+ADDITIVE   1.00000         0.973322           -2.80927           80
+SURROUND   1.00000e-06    1.69449e-06       -0.000301170           44
+SURROUND   1.00000         0.956910           -9.72995           80
