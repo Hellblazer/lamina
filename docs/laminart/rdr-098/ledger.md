@@ -96,8 +96,8 @@ does not meet S1 or S2 under either reading.
 ## Phase 1 summary (ART-3kvd.2.5 to 2.7, 2.9, 2.11)
 
 Code: lamina c8f97b8 (runner, report and switch at 4590198). Runs: lamina 8c50528 (W- x0.2, with its Stage B) and 14c3d3b
-(the rest of the screen, Stage R and the diagnostic). Run on lab-remote; local logs `lab-out/rdr098-p1-repro.log`
-(W- x0.2, chas lab-m) and `lab-out/rdr098-p1-screen.log` (hellmini lab-mac-m), not committed. Outputs: `phase1/runs/<setting>/`
+(the rest of the screen, Stage R and the diagnostic). Run on lab-remote; logs [`logs/rdr098-p1-repro.log`](logs/rdr098-p1-repro.log)
+(W- x0.2, chas lab-m) and [`logs/rdr098-p1-screen.log`](logs/rdr098-p1-screen.log) (hellmini lab-mac-m), now committed in `logs/` (2026-12-12). Outputs: `phase1/runs/<setting>/`
 (`screen.txt`, `stage-r.txt`, the run, check and state files) and `phase1/scores/<setting>.txt`. Every run uses the CENTRE
 kernel reading and the printed attention peak 0.02 (0 for the attention-off runs of Stage B).
 
@@ -132,7 +132,7 @@ converged end states with a STABLE check. R1 and R2 are RDR-097's (below 0.02). 
 | W- x0.25 + symmetrised W | outside | none | none | none | gated out | none | none | no | no |
 | W- x0.5 + symmetrised W | outside | none | none | none | gated out | none | none | no | no |
 
-Gated out, nothing made (`lab-out/rdr098-p1-screen.log`): step 3 runs the symmetrised form only for a scale that meets S1
+Gated out, nothing made ([`logs/rdr098-p1-screen.log`](logs/rdr098-p1-screen.log)): step 3 runs the symmetrised form only for a scale that meets S1
 and S2 and misses R1, R2 or both. The x0.2 parent opened Stage B (it meets R1 and R2), and the x0.25 and x0.5 parents
 miss S1 and S2.
 

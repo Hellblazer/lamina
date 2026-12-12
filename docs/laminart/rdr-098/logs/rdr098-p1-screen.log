@@ -1,0 +1,98 @@
+lab-remote: auto: hellmini (chas 12/60 threads 21G free warm; hellmini 12/12 threads 14G free warm; qwent 8/20 threads 5G free warm; lab-m runs as lab-mac-m there)
+lab-remote: 1778 files, 0 of them untracked
+lab-remote: hellmini lab-mac-m in lab-remote/dyad-7dc0d3b4: ./mvnw -q test -Dtest=Rdr098Phase1Runs,Rdr098Phase1ReportTest -Dsurefire.excludedGroups=none
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/Volumes/Bulk/caches/hhildebrand/mvnhome/wrapper/dists/apache-maven-3.9.10/e5402a93/lib/guice-5.1.0-classes.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner
+WARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release
+RDR-098 Phase 1 step 4: layer-6-only diagnostic (G&R 2000 Fig 4b), FIG4_ATT_OFF from rest, V1 bottom-up term c removed from eq 18 and kept in eq 15
+setting p1-l6only-wminus-1.0-v21-0.0: W- scale 1.0, V21 0.0 (V2 feedback into V1 off)
+support class: OUTSIDE
+run: CONVERGED at t 686.9, dt 0.10000000149011612, halvings 0
+V1 layer 4 y at cells 47 to 51: largest 0.0 (row 0, plane vertical, cell 49), largest |y| 2.1838436230122255E-8
+V1 layer 4 y over the line cells 6 to 43: largest |y| 0.09127954102193152
+V1 layer 2/3 z at cells 47 to 51: largest 0.0 (row 0, plane vertical, cell 47)
+V1 layer 2/3 z over the line cells 6 to 43: largest 0.12042315055132584
+reference: G&R 2000 reports layer 4 'only slightly above zero' (a simulation, no numeric bar); the layer 2/3 bar 0.2 is R&G 2001's output threshold
+report only; the per-cell table is FIG4_ATT_OFF.l6only.table.tsv
+RDR-098 Phase 1 step 4: layer-6-only diagnostic (G&R 2000 Fig 4b), FIG4_ATT_OFF from rest, V1 bottom-up term c removed from eq 18 and kept in eq 15
+setting p1-l6only-wminus-0.25-v21-0.0: W- scale 0.25, V21 0.0 (V2 feedback into V1 off)
+support class: OUTSIDE
+run: CONVERGED at t 684.7, dt 0.10000000149011612, halvings 0
+V1 layer 4 y at cells 47 to 51: largest 0.0 (row 0, plane vertical, cell 49), largest |y| 1.237963332342471E-6
+V1 layer 4 y over the line cells 6 to 43: largest |y| 0.08775211667741671
+V1 layer 2/3 z at cells 47 to 51: largest 0.0 (row 0, plane vertical, cell 47)
+V1 layer 2/3 z over the line cells 6 to 43: largest 0.11631092529876419
+reference: G&R 2000 reports layer 4 'only slightly above zero' (a simulation, no numeric bar); the layer 2/3 bar 0.2 is R&G 2001's output threshold
+report only; the per-cell table is FIG4_ATT_OFF.l6only.table.tsv
+RDR-098 Phase 1 step 4: layer-6-only diagnostic (G&R 2000 Fig 4b), FIG4_ATT_OFF from rest, V1 bottom-up term c removed from eq 18 and kept in eq 15
+setting p1-l6only-wminus-0.2-v21-0.0: W- scale 0.2, V21 0.0 (V2 feedback into V1 off)
+support class: OUTSIDE
+run: CONVERGED at t 684.6, dt 0.10000000149011612, halvings 0
+V1 layer 4 y at cells 47 to 51: largest 0.0 (row 0, plane vertical, cell 49), largest |y| 1.5860905296791303E-6
+V1 layer 4 y over the line cells 6 to 43: largest |y| 0.08561556034415962
+V1 layer 2/3 z at cells 47 to 51: largest 0.0 (row 0, plane vertical, cell 47)
+V1 layer 2/3 z over the line cells 6 to 43: largest 0.11380210470339541
+reference: G&R 2000 reports layer 4 'only slightly above zero' (a simulation, no numeric bar); the layer 2/3 bar 0.2 is R&G 2001's output threshold
+report only; the per-cell table is FIG4_ATT_OFF.l6only.table.tsv
+[1/2] p1-wminus-0.15 stage A FIG4/rest CONVERGED t 1093.9, check STABLE
+[2/2] p1-wminus-0.15 stage A FIG5/rest CONVERGED t 4888.1, check STABLE
+[1/4] p1-wminus-0.15 stage R FIG4/start2 CONVERGED t 1503.2, check STABLE
+[2/4] p1-wminus-0.15 stage R FIG5/start1 CONVERGED t 3266.7, check STABLE
+[3/4] p1-wminus-0.15 stage R FIG4/start1 CONVERGED t 3579.2, check STABLE
+[4/4] p1-wminus-0.15 stage R FIG4/start3 CONVERGED t 6051.3, check STABLE
+p1-wminus-0.15: stages [A, R], routed to STAGE_R
+[1/2] p1-wminus-0.2 stage A FIG4/rest CONVERGED t 865.5 (run on disk), check STABLE (on disk)
+[2/2] p1-wminus-0.2 stage A FIG5/rest CONVERGED t 1696.9 (run on disk), check STABLE (on disk)
+[1/14] p1-wminus-0.2 stage B FIG4/start1 CONVERGED t 2237.0 (run on disk), check STABLE (on disk)
+[2/14] p1-wminus-0.2 stage B FIG5_ATT_OFF/rest CONVERGED t 1406.4 (run on disk), check STABLE (on disk)
+[3/14] p1-wminus-0.2 stage B FIG4_ATT_OFF/rest CONVERGED t 682.5 (run on disk), check STABLE (on disk)
+[4/14] p1-wminus-0.2 stage B FIG5/start2 CONVERGED t 1966.0 (run on disk), check STABLE (on disk)
+[5/14] p1-wminus-0.2 stage B FIG4/start2 CONVERGED t 2656.4 (run on disk), check STABLE (on disk)
+[6/14] p1-wminus-0.2 stage B FIG4_ATT_OFF/start1 CONVERGED t 1499.7 (run on disk), check STABLE (on disk)
+[7/14] p1-wminus-0.2 stage B FIG5/start1 CONVERGED t 2973.7 (run on disk), check STABLE (on disk)
+[8/14] p1-wminus-0.2 stage B FIG4/start3 CONVERGED t 3236.4 (run on disk), check STABLE (on disk)
+[9/14] p1-wminus-0.2 stage B FIG5/start3 NOT_CONVERGED t 40000.0 (run on disk), check NOT_CONVERGED (on disk)
+[10/14] p1-wminus-0.2 stage B FIG4_ATT_OFF/start2 CONVERGED t 1395.8 (run on disk), check STABLE (on disk)
+[11/14] p1-wminus-0.2 stage B FIG4_ATT_OFF/start3 CONVERGED t 2512.2 (run on disk), check STABLE (on disk)
+[12/14] p1-wminus-0.2 stage B FIG5_ATT_OFF/start2 CONVERGED t 3050.2 (run on disk), check STABLE (on disk)
+[13/14] p1-wminus-0.2 stage B FIG5_ATT_OFF/start1 CONVERGED t 3955.0 (run on disk), check STABLE (on disk)
+[14/14] p1-wminus-0.2 stage B FIG5_ATT_OFF/start3 CONVERGED t 1924.9 (run on disk), check STABLE (on disk)
+p1-wminus-0.2: stages [A, B], routed to STAGE_B
+[1/2] p1-wminus-0.25 stage A FIG5/rest CONVERGED t 3490.8, check STABLE
+[2/2] p1-wminus-0.25 stage A FIG4/rest CONVERGED t 4979.6, check STABLE
+p1-wminus-0.25: stages [A], routed to NONE
+[1/2] p1-wminus-0.5 stage A FIG5/rest CONVERGED t 2722.1, check STABLE
+[2/2] p1-wminus-0.5 stage A FIG4/rest CONVERGED t 3205.1, check STABLE
+p1-wminus-0.5: stages [A], routed to NONE
+[1/2] p1-a-v1tplus-1.25 stage A FIG5/rest CONVERGED t 2765.5, check STABLE
+[2/2] p1-a-v1tplus-1.25 stage A FIG4/rest CONVERGED t 3289.5, check STABLE
+[1/4] p1-a-v1tplus-1.25 stage R FIG4/start2 CONVERGED t 1362.3, check STABLE
+[2/4] p1-a-v1tplus-1.25 stage R FIG4/start1 CONVERGED t 2648.8, check STABLE
+[3/4] p1-a-v1tplus-1.25 stage R FIG4/start3 CONVERGED t 6144.6, check STABLE
+[4/4] p1-a-v1tplus-1.25 stage R FIG5/start1 CONVERGED t 7179.8, check STABLE
+p1-a-v1tplus-1.25: stages [A, R], routed to STAGE_R
+[1/2] p1-b-hv1-0.7 stage A FIG4/rest CONVERGED t 1762.9, check STABLE
+[2/2] p1-b-hv1-0.7 stage A FIG5/rest CONVERGED t 3210.3, check STABLE
+[1/4] p1-b-hv1-0.7 stage R FIG5/start1 CONVERGED t 1422.2, check STABLE
+[2/4] p1-b-hv1-0.7 stage R FIG4/start2 CONVERGED t 2477.0, check STABLE
+[3/4] p1-b-hv1-0.7 stage R FIG4/start1 CONVERGED t 2681.6, check STABLE
+[4/4] p1-b-hv1-0.7 stage R FIG4/start3 CONVERGED t 4752.1, check STABLE
+p1-b-hv1-0.7: stages [A, R], routed to STAGE_R
+[1/2] p1-c-v1tplus-1.25-symw stage A FIG5/rest CONVERGED t 3175.3, check UNSTABLE
+[2/2] p1-c-v1tplus-1.25-symw stage A FIG4/rest CONVERGED t 4609.5, check STABLE
+p1-c-v1tplus-1.25-symw: stages [A], routed to NONE
+[1/2] p1-d-hv1-0.7-symw stage A FIG4/rest CONVERGED t 2508.7, check STABLE
+[2/2] p1-d-hv1-0.7-symw stage A FIG5/rest CONVERGED t 12302.6, check STABLE
+[1/4] p1-d-hv1-0.7-symw stage R FIG5/start1 CONVERGED t 1302.5, check STABLE
+[2/4] p1-d-hv1-0.7-symw stage R FIG4/start2 CONVERGED t 1490.6, check STABLE
+[3/4] p1-d-hv1-0.7-symw stage R FIG4/start1 CONVERGED t 2709.8, check STABLE
+[4/4] p1-d-hv1-0.7-symw stage R FIG4/start3 CONVERGED t 4773.4, check STABLE
+p1-d-hv1-0.7-symw: stages [A, R], routed to STAGE_R
+[1/2] p1-symw-wminus-0.15 stage A FIG4/rest CONVERGED t 1090.0, check STABLE
+[2/2] p1-symw-wminus-0.15 stage A FIG5/rest CONVERGED t 1548.2, check UNSTABLE
+p1-symw-wminus-0.15: stages [A], routed to NONE
+p1-symw-wminus-0.2: gated out (nothing made): parent p1-wminus-0.2 ran and did not open the gate (PARENT_MEETS_S1_S2_MISSES_R)
+p1-symw-wminus-0.25: gated out (nothing made): parent p1-wminus-0.25 ran and did not open the gate (PARENT_MEETS_S1_S2_MISSES_R)
+p1-symw-wminus-0.5: gated out (nothing made): parent p1-wminus-0.5 ran and did not open the gate (PARENT_MEETS_S1_S2_MISSES_R)
+exit 0

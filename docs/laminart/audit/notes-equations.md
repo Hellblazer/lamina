@@ -4,7 +4,7 @@ Scope: the FP64 reference copy `src/test/java/com/hellblazer/lamina/cortical/lam
 RDR-097 run uses it) against Raizada & Grossberg (2001), "R&G 2001", with Grossberg & Raizada (2000), "G&R 2000", for
 comparison. Paper text was read from T3 (collection art-papers); chunk ids are given as `t3:<id>`. Tests are in
 `src/test/java/com/hellblazer/lamina/cortical/laminart/LaminartAuditEquationsTest.java`; the slow runs' output is
-`lab-out/audit-equations-runs.txt` (lab host, lamina develop working tree of 2026-12-08). Nothing in the copy, the kit or
+[`logs/audit-equations-runs.txt`](logs/audit-equations-runs.txt) (lab host, lamina develop working tree of 2026-12-08). Nothing in the copy, the kit or
 the RDR-097 files was changed.
 
 The short answer: every ODE and algebraic equation in the copy matches the printed equations term by term, with signs,
