@@ -48,6 +48,10 @@ That fit is not a parameter set:
   correct in 10 of 30 settings. The paper says selectivity held with
   parameters unchanged from 4 to 9 items.
 
+## Finding 3: the selectivity protocol used balanced weights
+
+Section 7.2 of the paper says: "In the selectivity simulations in Section 7.1, the initial weights for the bottom-up filter were chosen in a balanced way to prevent random growth from biasing the competition." The selectivity claim of Section 7.1 (4 to 9 items, parameters unchanged) therefore used balanced weights. The port's selectivity runs above used the Eq 8 random weights, so the held-out 5-item check in Finding 2 does not follow the paper's protocol. Re-running the selectivity check with balanced weights is open.
+
 ## Status
 
 The port stays faithful to the printed equations. `figure8_gate` stays

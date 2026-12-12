@@ -45,7 +45,7 @@ Our own evidence: the calibrated KG14-shaped field gets 71 of 80 right on 6 to 9
 4. Raizada and Grossberg 2003 (Cerebral Cortex) argue that top-down attention must not produce above-threshold activity in an unstimulated region. That gives a direct test: attentional enhancement with no stimulus should be zero. The PDF is hosted at rajeevraizada.github.io. [web; unread]
 5. Grossberg lab software page (sites.bu.edu/steveg). Two archives are linked and were not downloaded: a TELOS simulation archive (GPL v3, Indiana University; the page says it will most likely not compile without rework) and a VisionModel zip credited to Hong and Grossberg 2004. The 2004 Hong and Grossberg paper (Neural Networks 17, 787 to 808) is a lightness and surface model, not a contour model, so the contents of the zip are unknown. Downloading either needs your permission. [page]
 6. Cao and Grossberg 2012, spiking 3D LAMINART. No code found. [web, from a 2014 review snippet]
-7. HBP LaminartSegmentationNRP (Python 2, 2017, one star). Already recorded in T2 hbp-laminart-params-2026-12-09. [API, T2]
+7. HBP LaminartSegmentationNRP (Python 2, 2017, one star). Already recorded in T2 hbp-laminart-params-2026-12-09. No license file in the repository, so the code is reference reading only. [API, T2]
 8. For stable rest in a spiking setting, the Potjans-Diesmann model is a canonical stable asynchronous network. The INM-6 PyNEST version has mixed licences (GPL-2.0-or-later for PyNEST, CC BY-NC-SA 4.0 elsewhere; no root LICENSE file shown), and 2,877 commits. Its use as a runaway check is my suggestion, not verified. [API, page]
 
 ## Capability 4: working memory, ordered recall, rehearsal

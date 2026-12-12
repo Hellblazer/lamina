@@ -85,6 +85,10 @@ Not given in the paper: A, B and C in eq 3 (sign constraints only); C_m, E_excit
 
 lamina's readings fill the gaps. The time unit is 10 ms per unit (OR-1), chosen by lamina's probe, which fits the six percept events of Fig 3 with a mean absolute error of 0.60 ms. The Euler step is 0.0025 units (OR-4). The input amplitude is 0.1 at D, from the figure axes (OR-2), and 0.05 at A, which was fitted to the digitized figures.
 
+## Literature check on the Z^L gate (2026-12-06)
+
+The companion's body was read, not only its title block. Magnuson (2015, JASA 137(3):1481) does not reimplement cARTWORD. He runs TRACE in jTRACE (Strauss et al. 2007), says cARTWORD has only been implemented with small phoneme and lexical inventories, and asks Grossberg and Kazerounian to run a scaled-up cARTWORD. He gives no Z^L equation, rate constant or input amplitude for it. The 2016 reply (JASA, doi 10.1121/1.4946760) recreates TRACE Figs 4 and 12 and gives no cARTWORD equations, Z law, input amplitude or code. Grossberg, Boardman and Cohen (1997, T3 e520244e) write the gates as dz/dt = zeta(1 - z) - h(x) z with h = lambda x + mu x^2, Fig 10 values zeta 0.1, lambda 0.1, mu 2, RK4 step 0.1, and an input of "fixed amplitude and duration" with no number. Across the 2011 text, the 2014 Frontiers paper (whose list-chunk self term carries no habituative gate) and the 1997 paper, no source gives a Z^L that depletes about five times slower than eq 19 prints, or a drive of f2([C]+). The dissertation's full text is restricted. No code was found on GitHub, ModelDB or OSF.
+
 ## Authors' code
 
 None found. T3 has no code for cARTWORD. The lab software page is not archived ([corpus-fill note](../sources.md#corpus-gaps-still-open)). The authors' TELOS and Hong and Grossberg mirrors in the local mirror are other models.
@@ -104,3 +108,16 @@ Records in [`docs/cartword`](../../../cartword/README.md): [`README.md`](../../.
 3. Eq 17's self term: the print and the prose differ. The default uses the prose.
 4. The paper prints no time unit and no input amplitude in text. lamina's 10 ms and its 0.05 at A are lamina's fits.
 5. The companion's catalog entry: title and file disagreed, and author and year were blank. It is relabelled to the paper its file holds ([`sources.md`](../sources.md#catalog-defects)).
+
+## Same-lab sources on the gate and the input amplitude
+
+A literature pass in T3 (2026-12-06) read the lab's other models for the gate law, the input amplitude and the step. The sources and what each prints:
+
+- ARTWORD (T3 f8122e46): gate dz/dt = eps(1 - z) - z(lambda w+ + mu w+^2), with eps .01 in Sec 6 and .05 in Sec 7, lambda .10, mu 3.0, threshold Gamma .7, adaptive RK2.
+- GBC 1997 (T3 e520244e): dz/dt = zeta(1 - z) - h(x)z, zeta .1, lambda .1, mu 2 (Fig 10), RK4 with step 0.1.
+- LIST PARSE 2008, Appendix A.2 (T3 3767adee): input pulse magnitude 0.1, one simulation unit equal to 100 ms, RK4.
+- Frontiers 2014 (PMC4186345), eq 7: eps .01, lambda .1, mu 3, unit pulse, alpha = beta = 0.75, layer-1 gain 0.1; no integration method or step.
+
+Not reached: the 2014 CogSci paper (timeouts), the dissertation (record restricted), Grossberg 2017 (not in T3), Boardman 1999 (no full text), and the Grossberg and Kazerounian reply (a proof with no cARTWORD equations; T3 b3e0825e holds the same text). No cARTWORD code was found on Google Scholar's cited-by list, GitHub, ModelDB or OSF.
+
+No source fixes the Z^L law, the input amplitude or the step for cARTWORD. The gate form matches eq 19 and the values lambda .1 and mu 3 agree with the printed ones. eps differs between ARTWORD's two sections. eps sets recovery, not the depletion that the Z^L fit needs, so eps .05 does not by itself explain a fivefold slower depletion. Time units differ across the lab: milliseconds in ARTWORD and the 1997 paper, 100 ms per unit in LIST PARSE 2008. The LIST PARSE pulse of 0.1 is a candidate for cARTWORD's amplitude; lamina's reading uses 0.05 (see the readings above). It is a hypothesis, not a statement in any cARTWORD source.
