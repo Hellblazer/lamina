@@ -68,7 +68,6 @@ validation:
 
 nav:
   - Home: index.md
-  - Scoreboard: README.md
   - Circuits:
       - LAMINART: laminart/README.md
       - Filling-in: fillingin/README.md
