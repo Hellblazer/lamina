@@ -87,7 +87,10 @@ class Rdr101SupportTest {
      * ordering of C0, C30 and C60 (no assertion on the ordering). Pinned (RDR-101 Step 4, H rescaled so a collinear line of a plane's
      * own sources supports its target as the axis planes' does): [V1 with, V1 without, V2 with, V2 without] C0, C30, C60. For the
      * record, r with / without distractors was V1 -0.6373 / 0.5208 and V2 0.2454 / 0.5222 before any rescale, and V2 with distractors
-     * gave C0 0.3028, C30 0.3655, C60 0.2277 after the same-plane-mass rescale of d991bf8.
+     * gave C0 0.3028, C30 0.3655, C60 0.2277 after the same-plane-mass rescale of d991bf8 and C0 0.3028, C30 0.3908, C60 0.2434 after
+     * the collinear-line rescale on centre-sampled H (d7864b2). With H area-sampled (RDR-101 Step 4 revision) V2 with and without
+     * distractors and V1 without them order C0 > C30 > C60, asserted; V1 with distractors does not, under any kernel tried, the
+     * unscaled one included.
      */
     @Test
     void theDiagnosticPrintsTheContrastsInV1AndV2AtTheSeedOfRecord() {
@@ -108,7 +111,8 @@ class Rdr101SupportTest {
         }
         String[] name = {"V1 with distractors", "V1 without distractors", "V2 with distractors", "V2 without distractors"};
         for (int i = 0; i < 4; i++) for (int j = 0; j < 3; j++) assertEquals(want[i][j], got[i][j], 5e-4, name[i] + " C" + new String[] {"0", "30", "60"}[j]);
+        for (int i = 1; i < 4; i++) assertTrue(got[i][0] > got[i][1] && got[i][1] > got[i][2], name[i] + ": C0 > C30 > C60");
     }
 
-    static final double[] PIN_V1_WITH = {.0948, .2554, .3861}, PIN_V1_WITHOUT = {.9878, 1.2128, .0992}, PIN_V2_WITH = {.3028, .3908, .2434}, PIN_V2_WITHOUT = {.9157, 1.0445, .0961};
+    static final double[] PIN_V1_WITH = {.0839, .1441, .2008}, PIN_V1_WITHOUT = {.9860, .6701, .0568}, PIN_V2_WITH = {.2740, .2279, .1407}, PIN_V2_WITHOUT = {.9035, .6319, .0555};
 }

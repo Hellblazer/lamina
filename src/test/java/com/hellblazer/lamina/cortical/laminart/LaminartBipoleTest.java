@@ -21,21 +21,45 @@ class LaminartBipoleTest {
         return r;
     }
 
+    /** The larger of h at the two ends of a cell along the axis: a bound on the cell mean, since eq 26's angular factor is at most 1. */
+    static double radialCentreBound(double[] radial, int d) {
+        return Math.max(LaminartOrientations.radialAt(radial, d - .5), LaminartOrientations.radialAt(radial, Math.hypot(d + .5, .5)));
+    }
+
     /** The plane of an edge at {@code deg} degrees from the column axis towards the row axis (plane 0 is a vertical edge). */
     static int plane(double deg) { return Rdr101Support.plane(deg); }
 
+    /** The cell mean of eq 26 times h(d) over 8 x 8 sub-samples, computed here apart from the production table. */
+    static double cellMean(double[] radial, int r, int t, int dr, int dc) {
+        double w = 0;
+        for (int a = 0; a < 8; a++) for (int b = 0; b < 8; b++) w += LaminartOrientations.bipoleWeight(radial, 12, r, t, dr - .5 + (a + .5) / 8, dc - .5 + (b + .5) / 8);
+        return w / 64;
+    }
+
+    /**
+     * The target's own cell is the printed h(0); every other on-axis same-plane tap is the cell mean of the kernel (area sampling,
+     * RDR-101 Step 4 revision), at most h(d) at the cell centre because eq 26's angular factor falls off the axis.
+     */
     @Test
-    void onAxisSamePlaneTapsAreThePrintedRadialProfile() {
+    void onAxisSamePlaneTapsAreTheCellMeanOfThePrintedRadialProfile() {
         for (boolean v2 : new boolean[] {false, true}) {
             double[] radial = radial(v2);
             var h = LaminartOrientations.bipole(radial, 12);
+            double peak = 0;
+            for (double v : radial) peak = Math.max(peak, v);
             int last = 0;
+            assertEquals(radial[0], h.at(0, 0, 0, 0), 1e-12, "plane 0, own cell" + (v2 ? " V2" : " V1"));
+            assertEquals(radial[0], h.at(6, 6, 0, 0), 1e-12, "plane 6, own cell");
             for (int d = 0; d < radial.length; d++) {
                 if (radial[d] > 0) last = d;
+                if (d == 0) continue;
                 // plane 0 is a vertical edge: its axis is the row axis; plane 6 is horizontal: the column axis (h(d), eq 20's radial factor)
-                assertEquals(radial[d], h.at(0, 0, d, 0), 1e-12, "plane 0, d " + d + (v2 ? " V2" : " V1"));
-                assertEquals(radial[d], h.at(0, 0, -d, 0), 1e-12);
-                assertEquals(radial[d], h.at(6, 6, 0, d), 1e-12, "plane 6, d " + d);
+                double want = cellMean(radial, 0, 0, d, 0);
+                want = want < LaminartOrientations.BIPOLE_DROP * peak ? 0 : want;
+                assertEquals(want, h.at(0, 0, d, 0), 1e-12, "plane 0, d " + d + (v2 ? " V2" : " V1"));
+                assertEquals(want, h.at(0, 0, -d, 0), 1e-12);
+                assertEquals(want, h.at(6, 6, 0, d), 1e-12, "plane 6, d " + d);
+                assertTrue(want <= radialCentreBound(radial, d), "plane 0, d " + d + ": the cell mean is at most the larger of h at the cell's ends");
             }
             assertEquals(v2 ? 9 : 7, last, "the last nonzero entry of the radial profile");
             assertEquals((v2 ? 62 : 60) + .5, radial[0] * 64 / (v2 ? .6503 : .9005), 1e-9, "the value rule at d = 0");
@@ -159,7 +183,7 @@ class LaminartBipoleTest {
             assertEquals(1.0, scale[6], 1e-9, "plane 6 is plane 0's transpose");
             for (int t = 0; t < 12; t++) {
                 assertEquals(LaminartOrientations.lineSupport(raw, rad, 12, 0) / LaminartOrientations.lineSupport(raw, rad, 12, t), scale[t], 1e-12, "plane " + t);
-                assertTrue(t == 0 || t == 6 ? Math.abs(scale[t] - 1) < 1e-9 : scale[t] > 1.2 && scale[t] < 3, "plane " + t + ": " + scale[t]); // the lattice line at an oblique angle carries less of the kernel
+                assertTrue(t == 0 || t == 6 ? Math.abs(scale[t] - 1) < 1e-9 : scale[t] > 1 && scale[t] < 1.4, "plane " + t + ": " + scale[t]); // area sampling leaves the oblique lattice line a little short of the axis line
                 for (int r = 0; r < 12; r++) {
                     for (int dr = -rad; dr <= rad; dr++) {
                         for (int dc = -rad; dc <= rad; dc++) {

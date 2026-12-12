@@ -866,6 +866,26 @@ the ordering the unscaled kernel gave in V2 is lost under it: the production ker
 mass is 1.4 to 2.2 times the axis planes' (provenance row), and the cross-plane taps, which the line rule does not look at, carry most of it. r in V2 with distractors, 0.4867, is above the pre-check's 0.28 (Phase 3), as it was after
 d991bf8 (0.4553) and not before the rescale (0.2454); the rule and the 0.28 are not changed. No Phase 2 or Phase 3 run has used H at K = 12.
 
+Revision (2026-12-12, area-sampled H). The rescale above was large because H was read at cell centres. eq 26's angular factor,
+cos^90, is narrower than a cell at the kernel's reach, so the cells of an oblique plane's line, which sit up to half a cell off its
+axis, lost most of their weight, and the factor of 1.4 to 2.3 that restored the line also inflated every off-axis tap of the oblique
+planes. In c2b3 the 0-degree targets are always on axis planes and the 30- and 60-degree targets never are, so the factor alone moved
+C30 and C60 above where the kernel puts them. Each lattice cell of H is now the mean of the kernel over 8 x 8 points spread over the
+cell (`LaminartOrientations.BIPOLE_SUBSAMPLES`), the target's own cell keeping the m = 0 limit, h(0) times the cosine factor. The
+collinear-line rescale is kept and is now 1.08 to 1.18 in V1 and 1.10 to 1.23 in V2. At seed 2001, 36 stimuli:
+
+| area, sources | C0 | C30 | C60 | r | C0 > C30 > C60 |
+| --- | --- | --- | --- | --- | --- |
+| V1 with distractors | 0.0839 | 0.1441 | 0.2008 | -0.6756 | no |
+| V1 no distractors | 0.9860 | 0.6701 | 0.0568 | 0.6219 | yes |
+| V2 with distractors | 0.2740 | 0.2279 | 0.1407 | 0.3182 | yes |
+| V2 no distractors | 0.9035 | 0.6319 | 0.0555 | 0.6379 | yes |
+
+The V2 ordering holds over the first 360 stimuli too (with distractors C0 0.294, C30 0.243, C60 0.156). V1 with distractors is out
+of order under every kernel computed, the unscaled centre-sampled one included, so it is not a property of the rescale. r in V2 with
+distractors, 0.3182, is above the pre-check's 0.28. The K = 12 point run at A_m 2.5 used the centre-sampled kernel; its partial
+record is docs/laminart/capability/out/rdr101-k12-am2.5-partial.txt and it does not stand for the revised kernel.
+
 #### Step 5: Orientation competition in eq 20
 
 Tests driving `LaminartCircuit` at K = 12: with z set at one position in plane 0 only, the competition scratch at plane 6 equals
@@ -1376,3 +1396,4 @@ edge of detectability, so the C2b result can be read either way.
 - 2026-12-11: Batch B review fixes (lamina-82r.12, lamina-82r.13), recorded before any Phase 2 data: the Euler guard (`-Dlamina.cortical.rateCheck=true`, with `-Xmx12g` on the calibration and capability scripts) is on in every script and the entry points refuse to start without it, the K = 2 reference run included; the K = 12 step count of a cap is 40 + round((cap - 0.5) / 0.1) (the code rounds; 2500, 2000 and 1500 give 25,035, 20,035, 15,035); the harness readings are in Calibration (seven K = 2 reference starts; a start K = 2 misses is dropped on that scene only; the line scene keeps C2a's 8-column margin; agree() is 10% of the reference with a 1e-5 floor; the bisection takes the lower middle; the TARGET line carries the sanity and amplitude caveats), the last two readings changed from the first draft's (the whole-start drop and the full-width line) before any run; the K = 2 time is the double of the float dt again (2500.0000373 at the cap, as the old drive had it), so the K = 2 record is unchanged in t as well; the s-equation Euler margin is in the Euler-schedule row. No declared number, bar, target or rule changed.
 - 2026-12-11: Decision (owner-approved after the K = 2 reference, lamina-82r.21): the line-scene eigenvalue is taken at amplitude 1e-3, and checked at 3e-3 to 10% (A4's amplitude check), in place of 1e-4 checked at 1e-3. Why: the reference (chas, lab-m, 325 s) read Re mu 0.0, marginal, at 1e-4 (flat 0 from round 13) and -0.0019135, decided, at 1e-3; a slow mode under the FP32 rounding step is read as marginal at 1e-4, as A4 said it could be. The 1e-4 estimate stays recorded. The blank sanity check and the 30-degree and V2-only diagnostics stay at 1e-4. No bar, target, seed, rule, kernel or other declared number changed.
 - 2026-12-11: Decision (owner-approved after the K = 2 long-run diagnostic and the 1e-3 / 3e-3 disagreement, lamina-82r.21): (1) the line scene is settled to the FP32 fixed point, no state value changing by more than 1e-7 over 100 consecutive steps, cap t = 5000, at K = 2 and K = 12 alike, and the start family's 1e-3 bar is compared at that point with the rest state settled the same way; a start that reaches the cap without the fixed point is not settled and is a miss; the blank scene, the 30-degree line and the isolated element keep the rate rule (Calibration Definitions, target part 2, harness readings, the step formula of Step 8: 50,035 steps at K = 12, Phase 2 budget about 1.7 times on the line scene). Why: the K = 2 diagnostic continued speckle starts s0 to s3 and the rest to t 5000; the line starts that missed at the rate stop (1.46e-3, 1.89e-3, 1.55e-3) were 5.5e-4 to 9.7e-4 from rest at t 5000 and 3.9e-4 or less from the rest also driven on, and the rest itself moves about 6e-4 after its rate stop. (2) The line eigenvalue of K = 12 is compared with K = 2's at 1e-3; 3e-3 is recorded for both as a nonlinearity reading, not gated (it replaces the 3e-3 check of the entry above); 1e-4 stays recorded as marginal. No bar, target value, seed, rule or kernel changed.
+- 2026-12-12: Revision (Step 4, lamina-82r.22): H is area-sampled, 8 x 8 points per lattice cell; the centre-sampled kernel's per-plane rescale of 1.4 to 2.3 was a sampling artifact and caused the C30 > C0 result of 2026-12-11. The rescale is now 1.08 to 1.23, and C0 > C30 > C60 holds in V2 with and without distractors and in V1 without them (Step 4). The K = 12 point run at A_m 2.5, stopped on 2026-12-12 after its eigenvalues and one isolated element, used the old kernel and is superseded.

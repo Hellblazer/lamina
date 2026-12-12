@@ -237,9 +237,22 @@ public final class LaminartOrientations {
         return (r, t, dr, dc) -> Math.abs(dr) > radius || Math.abs(dc) > radius ? 0 : table[r][t][side * (dr + radius) + dc + radius];
     }
 
-    /** H before the per-plane rescale: the dropped lattice table [source][target][(dr + radius) side + dc + radius]. */
+    /**
+     * Sub-samples per cell side when H is sampled on the lattice. eq 26's angular factor (cos^90) is narrower than a cell at the
+     * kernel's reach, so a weight read at the cell centre depends on where the lattice happens to fall: an oblique plane's line
+     * of cells sits off its axis by up to half a cell and loses most of its weight, which the per-plane rescale then had to make
+     * up with factors of 1.4 to 2.3 that also inflated every off-line tap. The cell's mean over a grid of sub-samples removes
+     * most of that; the rescale left is 1.08 to 1.23.
+     */
+    static final int BIPOLE_SUBSAMPLES = 8; // engineering: RDR-101 Step 4 revision, area-sampled H, 8 x 8 per cell
+
+    /**
+     * H before the per-plane rescale: the dropped lattice table [source][target][(dr + radius) side + dc + radius]. Each cell is
+     * the mean of {@link #bipoleWeight} over {@link #BIPOLE_SUBSAMPLES} squared points spread evenly over the cell.
+     */
     static double[][][] bipoleTable(double[] radial, int planes) {
         int radius = radial.length, side = 2 * radius + 1; // engineering: h(d) is 0 from d = radial.length
+        int ss = BIPOLE_SUBSAMPLES;
         double peak = 0;
         for (double v : radial) peak = Math.max(peak, v);
         double[][][] table = new double[planes][planes][side * side];
@@ -247,7 +260,19 @@ public final class LaminartOrientations {
             for (int r = 0; r < planes; r++) {
                 for (int dr = -radius; dr <= radius; dr++) {
                     for (int dc = -radius; dc <= radius; dc++) {
-                        double w = bipoleWeight(radial, planes, r, t, dr, dc);
+                        double w = 0;
+                        if (dr == 0 && dc == 0) { // the target's own cell keeps bipoleWeight's m = 0 limit, the printed h(0) times the cosine factor
+                            w = bipoleWeight(radial, planes, r, t, 0, 0);
+                            table[r][t][side * radius + radius] = w < BIPOLE_DROP * peak ? 0 : w;
+                            continue;
+                        }
+                        for (int a = 0; a < ss; a++) {
+                            for (int b = 0; b < ss; b++) {
+                                double y = dr - .5 + (a + .5) / ss, x = dc - .5 + (b + .5) / ss; // engineering: the sub-sample's centre within the cell
+                                w += bipoleWeight(radial, planes, r, t, y, x);
+                            }
+                        }
+                        w /= ss * ss;
                         table[r][t][side * (dr + radius) + dc + radius] = w < BIPOLE_DROP * peak ? 0 : w;
                     }
                 }
