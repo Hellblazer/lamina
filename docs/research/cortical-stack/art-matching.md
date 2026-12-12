@@ -102,20 +102,19 @@ The kit has no modulatory term on layer 4. The LAMINART build does not use the k
 
 ## 4. The open contradiction C1
 
-C1 asks whether layer 6 drives layer 4 or only modulates it. The full record is in [README section 1.3](README.md#13-the-layer-6-to-layer-4-term-contradiction-c1), with the reading of the sources in [resonance.md](../laminar/resonance.md#laminart-attention) and [layer-roles.md](../laminar/layer-roles.md). The bead is lamina-ehg.
+C1 asks whether layer 6 drives layer 4 or only modulates it. The full record is in [README section 1.3](README.md#13-the-layer-6-to-layer-4-term-contradiction-c1). The sweep that would settle it is [ROADMAP item 1](ROADMAP.md#item-1). The bead is lamina-ehg. The equation source is [Raizada and Grossberg 2001](https://doi.org/10.1080/13506280143000070), as the README now states. [layer-roles.md](../laminar/layer-roles.md) and [sources.md](../laminar/sources.md) agree.
 
-The sign test is short. Set the LGN drive `C` to zero. The steady state of the printed form is
+The form. The code gives the layer 4 equation as eq 18 ([`LaminartCircuit.java#L231`](https://github.com/Hellblazer/lamina/blob/3b991a6bcbf84e1dd2cacf2c29c7aed1006a68e2/src/main/java/com/hellblazer/lamina/cortical/laminart/LaminartCircuit.java#L231)). With `P = C + eta+ x` and `Q = f(S)`:
 
-y = (eta+ x - S) / (1 + eta+ x + S)
+y = (P - Q) / (1 + P + Q)
 
-where `S` is the off-surround input. If `eta+ x` is at most `S`, layer 4 stays at or below zero. That is the modulatory reading. If `eta+ x` is larger than `S`, layer 4 rises. That is the driving reading. (Printed form, derived algebra; inferred that the test is decisive.)
+The terms are these. `x` is the layer 6 on-centre input. `C` is the LGN drive. `eta+` is 2.1 (eq 17, p. 24). `S = sum W+ m` runs over `m`, the layer 4 interneuron. `m` is driven by layer 6 through `eta-` (eq 19; [`#L264-L266`](https://github.com/Hellblazer/lamina/blob/3b991a6bcbf84e1dd2cacf2c29c7aed1006a68e2/src/main/java/com/hellblazer/lamina/cortical/laminart/LaminartCircuit.java#L264-L266)). The function `f` is a Hill term, `f(S) = MU S^n / (nu^n + S^n)`, with MU = 2, n = 6 and nu = 1.1 (eq 16, p. 23; [`#L47-L49`](https://github.com/Hellblazer/lamina/blob/3b991a6bcbf84e1dd2cacf2c29c7aed1006a68e2/src/main/java/com/hellblazer/lamina/cortical/laminart/LaminartCircuit.java#L47-L49) and [`#L206`](https://github.com/Hellblazer/lamina/blob/3b991a6bcbf84e1dd2cacf2c29c7aed1006a68e2/src/main/java/com/hellblazer/lamina/cortical/laminart/LaminartCircuit.java#L206)). So f(1.1) = 1, and f never exceeds 2.
 
-Two corrections to the README's version of the test. We did not edit README.md, which another agent is rewriting.
+The sign test. Set `C` to zero. Then
 
-1. README section 1.3 calls `m` the top-down layer 6 signal. At HEAD, `m` is the layer 4 interneuron. Layer 6 drives it through `eta-` (see [`LaminartCircuit.java#L52`](https://github.com/Hellblazer/lamina/blob/3b991a6bcbf84e1dd2cacf2c29c7aed1006a68e2/src/main/java/com/hellblazer/lamina/cortical/laminart/LaminartCircuit.java#L52) and [`#L264-L266`](https://github.com/Hellblazer/lamina/blob/3b991a6bcbf84e1dd2cacf2c29c7aed1006a68e2/src/main/java/com/hellblazer/lamina/cortical/laminart/LaminartCircuit.java#L264-L266)). So the off-surround in the code is layer 6, then interneuron `m`, then `W+`. (Read at HEAD.)
-2. The code's off-surround is `Q = f(sum W+ m)`, a Hill term, not the plain sum `S`. So the test the code can run is `eta+ x` against `f(S)`. The README algebra uses the plain sum. The two tests differ unless `f` is the identity. Which form the printed model intends needs a check. (Inferred from the code at HEAD; not run.)
+y = (eta+ x - f(S)) / (1 + eta+ x + f(S))
 
-The eq 17 source also differs. README section 1.3 credits the printed form to Grossberg and Raizada 2000. The code cites eq 17 at p. 24 and eq 18 for `y`. [layer-roles.md](../laminar/layer-roles.md) credits eqs 17 and 18 to the 2001 LAMINART paper. [sources.md](../laminar/sources.md) gives eqs 1 to 23 for the 2001 paper. We read the code and the 2001 attribution as the better match. README section 1.3 should be checked.
+The sign of y is the sign of `eta+ x - f(S)`. If `eta+ x` is at most `f(S)`, layer 4 stays at or below zero. That is the modulatory reading. If `eta+ x` is larger than `f(S)`, layer 4 rises. That is the driving reading. Because `x` and `S` are state variables, the test is a sweep over the states the circuit reaches, as ROADMAP item 1 states. (Printed form and derived algebra. That the sweep decides C1 is inferred.)
 
 ## 5. What a two-area stack does not have yet
 
@@ -127,18 +126,19 @@ The second is vigilance in the laminar form. Vigilance is a parameter only in th
 
 ## 6. A worked example
 
-We use the printed form with `C` as the bottom-up input, `eta+ = 2.1` (eq 17, p. 24, as the code states it), and the steady state from section 4. The numbers below are our arithmetic from that equation. They show the shape of the rule. They are not a simulation (inferred).
+We use the form in section 4, with `C` as the bottom-up input, `eta+ = 2.1`, and `f(S) = 2 S^6 / (1.1^6 + S^6)`. The values of `f` are our arithmetic (inferred). The numbers show the shape of the rule. They are not a simulation.
 
-| Cell | Bottom-up C | Top-down x | Off-surround S | Steady state y |
-| --- | --- | --- | --- | --- |
-| A: matched, input and expectation agree | 1.0 | 0.5 | 0.2 | 0.57 |
-| N: input only, no expectation (control) | 1.0 | 0 | 0.2 | 0.36 |
-| B: mismatched, input the expectation does not cover | 1.0 | 0 | 1.0 | 0 |
-| T: expectation only, no bottom-up input | 0 | 0.5 | 0.2 | 0.38 |
+| Cell | C | x | S | f(S) | y |
+| --- | --- | --- | --- | --- | --- |
+| A: matched, input and expectation agree | 1.0 | 0.5 | 0.5 | 0.017 | 0.66 |
+| N: input only, no expectation (control) | 1.0 | 0 | 0.5 | 0.017 | 0.49 |
+| B: mismatched, input the expectation does not cover | 1.0 | 0 | 1.2 | 1.255 | -0.08 |
+| T: expectation only, weak off-surround | 0 | 0.5 | 0.5 | 0.017 | 0.50 |
+| T2: expectation only, strong off-surround | 0 | 0.5 | 1.2 | 1.255 | -0.06 |
 
-The arithmetic for each row uses `y = (C + eta+ x - S) / (1 + C + eta+ x + S)`. Row A gives 1.85 over 3.25, which is 0.57. Row N gives 0.80 over 2.20, which is 0.36. Row B gives 0 over 3, which is 0. Row T gives 0.85 over 2.25, which is 0.38.
+The arithmetic uses `P = C + eta+ x` and `y = (P - f(S)) / (1 + P + f(S))`. Row A: P = 2.05, so y = 2.033 / 3.067 = 0.66. Row N: P = 1, so y = 0.983 / 2.017 = 0.49. Row B: P = 1, so y = -0.255 / 3.255 = -0.08. Row T: P = 1.05, so y = 1.033 / 2.067 = 0.50. Row T2: P = 1.05, so y = -0.205 / 3.305 = -0.06.
 
-Read the rows this way. The matched cell A rises above the control N. The top-down expectation adds to the on-centre. The mismatched cell B falls to zero. Its bottom-up input is present, but the off-surround from neighbouring matched cells cancels it. Row T shows the C1 question. With no bottom-up input, the expectation alone gives a positive level, because `S` is smaller than `eta+ x`. That is the driving reading of section 4 at this setting.
+Read the rows this way. The matched cell A rises above the control N. The expectation adds through the on-centre. The mismatched cell B goes negative, because its off-surround is strong and it has no expectation. We did not check whether the code clips layer 4 at zero, so a negative value here is the equation's value only. Rows T and T2 use the same expectation with two off-surround strengths. In row T, `eta+ x = 1.05` is larger than `f(0.5) = 0.017`, so the expectation alone drives layer 4 above zero. That is the driving reading. In row T2, `f(1.2) = 1.255` is larger than `1.05`, so the sign is negative. That is the modulatory reading. The two rows show the C1 sign test on one expectation.
 
 The reset uses the ART 1 rule as the match package states it (`MatchReset.java#L36-L37`). Take `rho = 0.8` and `|I| = 10`. A matched input has `|X| = 9`. Then `rho|I| - |X| = 8 - 9 = -1`, so there is no reset and learning goes on. A mismatched input has `|X| = 5`. Then `8 - 5 = 3`, which is above zero, so the orienting node fires and the search begins (inferred arithmetic from the printed rule).
 
@@ -196,6 +196,8 @@ Template: the learned top-down pattern of one category.
 2/3 rule: a cell in F1 fires only when it gets input from two of three sources.
 
 Folded feedback: layer 6 of a lower area sends its signal to layer 4 through the on-centre off-surround, so feedback enters the feed-forward flow.
+
+Hill term: a term `h(w) = w^n / (h2 + w^n)`. It rises from zero and levels off. Lamina's off-surround uses n = 6 and h2 = 1.1^6.
 
 Chunk: in lamina, a learned unit that stands for a group of items in a list.
 
