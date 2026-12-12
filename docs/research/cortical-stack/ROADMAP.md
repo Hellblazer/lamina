@@ -1,6 +1,6 @@
 # Roadmap for the cortical stack
 
-This file holds the sixteen roadmap items of the [cortical stack README](README.md), section 9. The items are ranked, and their numbers are used by other documents. Keep the numbers stable.
+This file holds the seventeen roadmap items of the [cortical stack README](README.md), section 9. The items are ranked, and their numbers are used by other documents. Keep the numbers stable.
 
 ## How to read this file
 
@@ -252,7 +252,7 @@ Status: deferred.
 
 ### Item 16
 
-CogEM and MOTIVATOR. First, read the CogEM drive equations ([SOVEREIGN2](https://doi.org/10.3389/fncom.2019.00036); [Franklin and Grossberg 2016](https://doi.org/10.3758/s13415-016-0463-y)) and write a capability statement. Then build one circuit at a time, after [items 6](#item-6) and [10](#item-10). Each circuit has its own falsifier. ARTSCAN shroud and GridPlaceMap come after these.
+CogEM and MOTIVATOR. First, read the CogEM drive equations ([SOVEREIGN2](https://doi.org/10.3389/fncom.2019.00036); [Franklin and Grossberg 2016](https://doi.org/10.3758/s13415-016-0463-y)) and write a capability statement. Then build one circuit at a time, after [items 6](#item-6) and [10](#item-10). Each circuit has its own falsifier. GridPlaceMap comes after these; the ARTSCAN shroud is [item 17](#item-17).
 
 Capability: not stated in the original item. The item covers CogEM and MOTIVATOR, one circuit at a time.
 
@@ -263,6 +263,20 @@ Falsifier: each circuit has its own falsifier.
 Bead: No bead.
 
 Status: not tracked in bd.
+
+### Item 17
+
+Attentional shroud on the filled-in surface, from the ARTSCAN family ([Fazl, Grossberg and Mingolla](https://doi.org/10.1016/j.cogpsych.2008.05.001); [dARTSCAN, Foley, Grossberg and Mingolla 2012](https://doi.org/10.1016/j.cogpsych.2012.02.001)). A shroud is spatial attention that takes the shape of one object's surface. It forms by resonance between the surface and a spatial attention map, holds while the eyes move over that object, and gates which view categories are learned. Build the surface-to-attention map and the shroud from the printed equations, on the surface that [docs/fillingin](../../fillingin/README.md) already produces. Leave the reset that moves the shroud to the next object for after [item 7](#item-7). The equations and stages are collected in [artscan-family.md](../laminar/circuits/artscan-family.md).
+
+Capability: attention that covers one whole object and stops at its boundary, ready to gate object learning.
+
+Dependencies: the filling-in surface (built). [Item 7](#item-7) for the reset.
+
+Falsifier: on a display of two separate surfaces, the printed equations do not give one shroud that fills one surface and leaves the other unattended. Or the shroud spreads past the attended surface's boundary.
+
+Bead: No bead.
+
+Status: not started. The papers are indexed in T3; nothing is built.
 
 ## Renumbering note
 
@@ -286,3 +300,4 @@ Item numbers in the revision record of the README refer to the roadmap before la
 14. Records: layer 5 role, C3.
 15. Lightness as layers, deferred.
 16. CogEM read, then one circuit.
+17. Attentional shroud on the filled-in surface.

@@ -686,7 +686,7 @@ Licensing. Reusing any mirror code would breach its licence. The rule is method 
 
 ## 9. Roadmap
 
-The roadmap has 16 items, ranked. Each item names the capability it delivers, its dependencies and a falsifier. A falsifier is the result that would show the item wrong.
+The roadmap has 17 items, ranked. Each item names the capability it delivers, its dependencies and a falsifier. A falsifier is the result that would show the item wrong.
 
 Costs are not estimated. No threshold has been measured for any item. Item 2 is done. Item 3 is next, after the gate of RDR-102.
 
