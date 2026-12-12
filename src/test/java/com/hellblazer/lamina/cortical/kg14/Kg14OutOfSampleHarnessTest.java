@@ -92,8 +92,41 @@ class Kg14OutOfSampleHarnessTest {
         assertEquals(7, rows.get(1).split("\t", -1).length);
         String summary = Files.readString(dir.resolve("summary.txt"));
         assertTrue(summary.contains("seed 5: exact " + r.exact() + " of 3 lists (bar 205 of 205)"), summary);
-        assertTrue(summary.contains("total: exact " + r.exact() + " of 3 lists over 1 draw sets (bar 1025 of 1025): INCOMPLETE"), summary);
+        assertTrue(summary.contains("total: exact " + r.exact() + " of 3 lists over 1 draw sets (bar 1025 of 1025, as declared, counted in lists): INCOMPLETE"), summary);
         assertEquals(r.misses().size(), summary.lines().filter(l -> l.startsWith("seed 5 list")).count(), summary);
+        assertTrue(summary.contains("| n 5, length 4 | 1 | 1 | 0 | 0 | 1.000 [0.207, 1.000] | 2 |"), summary); // chunks 100 and 204 are 4-item lists, chunk 0 a 1-item list
+    }
+
+    /** The recorded files scored per draw: five draws, four lengths, twenty cells, every one exact and none mixed; the 1025 lists are those 20 outcomes. */
+    @Test
+    void theRecordedSeedsAreFiveDrawsAtFourLengths() {
+        var runs = Kg14OutOfSample.read(Path.of("docs/masking-field/kg14-out-of-sample"));
+        assertEquals(5, runs.size());
+        assertEquals(1025, runs.stream().mapToInt(r -> r.trials().size()).sum());
+        var cells = Kg14DrawOutcomes.cells(Kg14OutOfSample.rows(runs));
+        assertEquals(20, cells.size());
+        for (var c : cells) {
+            assertEquals(Kg14DrawOutcomes.Outcome.EXACT, c.outcome(), "seed " + c.seed() + " length " + c.length());
+            assertEquals(switch (c.length()) { case 1 -> 5; case 2 -> 20; case 3 -> 60; default -> 120; }, c.lists());
+        }
+        String t = Kg14OutOfSample.perDraw(runs);
+        assertTrue(t.contains("| n 5, length 4 | 5 | 5 | 0 | 0 | 1.000 [0.566, 1.000] | 600 | no miss in 5 draws, underpowered (all exact gives lower 0.566) |"), t);
+        assertTrue(t.contains("No cell is mixed"), t);
+    }
+
+    /** A miss in one draw is one draw missing at its length, whatever the number of lists it holds. */
+    @Test
+    void aMissIsCountedAsOneDrawNotAsManyLists() {
+        var lost = new java.util.ArrayList<Kg14OutOfSample.Trial>();
+        for (int i = 0; i < 60; i++) {
+            lost.add(new Kg14OutOfSample.Trial(6, i, new int[] {i % 5, (i + 1) % 5, (i + 2) % 5}, 99, new int[] {0, 1, 2, 3}, false, 2560));
+        }
+        var good = new java.util.ArrayList<Kg14OutOfSample.Trial>();
+        for (int i = 0; i < 60; i++) {
+            good.add(new Kg14OutOfSample.Trial(5, i, new int[] {i % 5, (i + 1) % 5, (i + 2) % 5}, 7, new int[] {i % 5, (i + 1) % 5, (i + 2) % 5}, true, 2560));
+        }
+        String t = Kg14OutOfSample.perDraw(List.of(new Kg14OutOfSample.SeedRun(5, good, 0L), new Kg14OutOfSample.SeedRun(6, lost, 0L)));
+        assertTrue(t.contains("| n 5, length 3 | 2 | 1 | 1 | 0 | 0.500 [0.095, 0.905] | 120 | FAIL (1 of 2 draws miss) |"), t);
     }
 
     /** A miss is listed with its list, winner and crossing time (forced: a record scored not exact). */

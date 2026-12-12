@@ -28,7 +28,7 @@ The full verdict, with the departures and caveats, is under "Verdict" below.
 ## Question
 
 The KG14-shaped field (`Kg14Params.CHOSEN`: E = 1, F = 10, L = 17.7828, H = 562.341, off-surround reading, step 2^-8) picks the exact list at 205
-chunks (1025 of 1025 on fresh draws, `docs/masking-field/kg14-out-of-sample`). On the lamina-8jf hold-out at n = 6 to 9 items (516 to 3,609
+chunks (no miss in 5 fresh draws at each of four list lengths, 1025 lists, `docs/masking-field/kg14-out-of-sample`). On the lamina-8jf hold-out at n = 6 to 9 items (516 to 3,609
 chunks) a chunk one item longer wins late on short lists, 71 of 80 (`docs/masking-field/kg14-scale-study`), and that hold-out scored only four
 prefix lists. This study scores every list of length 1 to 3 and a seeded sample of length 4, for the current field and for RDR-099's learned
 setup trained at the field size.

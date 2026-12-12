@@ -8,6 +8,39 @@ seed 6: exact 205 of 205 lists (bar 205 of 205); misses 0; 6.5 s
 seed 7: exact 205 of 205 lists (bar 205 of 205); misses 0; 6.3 s
 seed 8: exact 205 of 205 lists (bar 205 of 205); misses 0; 6.4 s
 seed 9: exact 205 of 205 lists (bar 205 of 205); misses 0; 6.5 s
-total: exact 1025 of 1025 lists over 5 draw sets (bar 1025 of 1025): MET
+total: exact 1025 of 1025 lists over 5 draw sets (bar 1025 of 1025, as declared, counted in lists): MET
+
+The lists of one draw and one list length have one outcome (the field and the working memory are unchanged by relabeling the items,
+Kg14DrawOutcomes), so the 1025 lists are 5 draws at 4 list lengths, 20 outcomes. A bar of .95 on the Wilson lower bound
+over draws needs 73 draws, all exact: 5 draws can show a miss and cannot show a pass.
+
+### Per draw (n = 5, 205 chunks)
+
+Scored per draw: the lists of one draw and one length share one outcome (see `Kg14DrawOutcomes`), so the unit is the draw.
+
+| n, length | draws | draws all exact | draws all missed | draws mixed | exact rate over draws, Wilson 95% | lists in those draws | bar (Wilson lower of exact over draws >= .95) |
+|---|---|---|---|---|---|---|---|
+| n 5, length 1 | 5 | 5 | 0 | 0 | 1.000 [0.566, 1.000] | 25 | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
+| n 5, length 2 | 5 | 5 | 0 | 0 | 1.000 [0.566, 1.000] | 100 | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
+| n 5, length 3 | 5 | 5 | 0 | 0 | 1.000 [0.566, 1.000] | 300 | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
+| n 5, length 4 | 5 | 5 | 0 | 0 | 1.000 [0.566, 1.000] | 600 | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
+
+Per field size, every length at once:
+
+| n | draws | draws with every list exact | draws with a miss | exact rate over draws, Wilson 95% | bar (Wilson lower of exact over draws >= .95) |
+|---|---|---|---|---|---|
+| n 5 | 5 | 5 | 0 | 1.000 [0.566, 1.000] | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
+
+Outcome of each draw at each length (`exact`, or the class every list was read as):
+
+| n, seed | length 1 | length 2 | length 3 | length 4 |
+|---|---|---|---|---|
+| 5, seed 5 | exact (5) | exact (20) | exact (60) | exact (120) |
+| 5, seed 6 | exact (5) | exact (20) | exact (60) | exact (120) |
+| 5, seed 7 | exact (5) | exact (20) | exact (60) | exact (120) |
+| 5, seed 8 | exact (5) | exact (20) | exact (60) | exact (120) |
+| 5, seed 9 | exact (5) | exact (20) | exact (60) | exact (120) |
+
+No cell is mixed: every list of a draw and length has the outcome of the others (20 cells, 1025 lists).
 
 misses: none

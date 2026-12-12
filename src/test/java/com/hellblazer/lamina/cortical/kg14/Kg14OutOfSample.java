@@ -24,6 +24,11 @@ import java.util.stream.IntStream;
  * r for both ranges to {@code r-vectors.txt} and {@link Kg14Fixture#field} builds the field from it by
  * {@link Kg14Description#of}, as it does for seeds 0-4. Nothing here is fitted: the bar and the gains were
  * declared before the run.
+ *
+ * <p>The bar counts lists (1025 = 5 draws x 205) and that count stays as declared. The unit of evidence is the draw: the field and the
+ * working memory are unchanged by relabeling the items, so every list of one length in a draw has one outcome ({@link Kg14DrawOutcomes}).
+ * The 1025 lists are 5 draws at each of 4 list lengths, 20 outcomes; {@link #perDraw} scores them so, and {@link #writeSummary} carries
+ * that beside the list counts.
  */
 final class Kg14OutOfSample {
 
@@ -88,9 +93,55 @@ final class Kg14OutOfSample {
         write(dir.resolve("seed-" + r.seed() + ".tsv"), lines);
     }
 
+    /** The trials as rows in the layout of {@link Kg14DrawOutcomes#cells}: n at 1, seed at 2, list length at 5, exact at 11, class at 12. */
+    static List<String[]> rows(List<SeedRun> runs) {
+        List<String[]> rows = new ArrayList<>();
+        for (SeedRun r : runs) {
+            for (Trial t : r.trials()) {
+                String[] row = new String[13];
+                Arrays.fill(row, "");
+                row[1] = Integer.toString(ITEMS);
+                row[2] = Integer.toString(t.seed());
+                row[5] = Integer.toString(t.list().length);
+                row[11] = t.exact() ? "1" : "0";
+                row[12] = t.exact() ? "exact" : t.winner() < 0 ? "none" : "steal";
+                rows.add(row);
+            }
+        }
+        return rows;
+    }
+
+    /** The runs scored per draw: draws exact at each list length with Wilson intervals over draws, and every cell's outcome. */
+    static String perDraw(List<SeedRun> runs) {
+        return Kg14DrawOutcomes.table(rows(runs), "Per draw (n = " + ITEMS + ", " + LISTS + " chunks)");
+    }
+
+    /** The runs of {@code seed-<n>.tsv} files in {@code dir}, in seed order; no chunk index and no timing are kept in the files. */
+    static List<SeedRun> read(Path dir) {
+        List<SeedRun> runs = new ArrayList<>();
+        for (int seed = FIRST_SEED; seed <= LAST_SEED; seed++) {
+            Path f = dir.resolve("seed-" + seed + ".tsv");
+            if (!Files.exists(f)) continue;
+            try {
+                List<Trial> trials = new ArrayList<>();
+                List<String> lines = Files.readAllLines(f);
+                for (String line : lines.subList(1, lines.size())) {
+                    String[] c = line.split("\t", -1);
+                    int[] list = c[1].isEmpty() ? new int[0] : Arrays.stream(c[1].split(" ")).mapToInt(Integer::parseInt).toArray();
+                    int[] won = c[3].isEmpty() ? new int[0] : Arrays.stream(c[3].split(" ")).mapToInt(Integer::parseInt).toArray();
+                    trials.add(new Trial(Integer.parseInt(c[0]), -1, list, Integer.parseInt(c[2]), won, c[4].equals("1"), Integer.parseInt(c[5])));
+                }
+                runs.add(new SeedRun(seed, trials, 0L));
+            } catch (IOException e) {
+                throw new UncheckedIOException(e);
+            }
+        }
+        return runs;
+    }
+
     /**
      * The summary of the runs so far: exact count per seed against the seed's lists, the total against the bar,
-     * and every miss with its list, winner and crossing time.
+     * the same runs scored per draw, and every miss with its list, winner and crossing time.
      */
     static void writeSummary(Path dir, List<SeedRun> runs) {
         List<String> out = new ArrayList<>();
@@ -115,13 +166,25 @@ final class Kg14OutOfSample {
                                          t.step(), t.t()));
             }
         }
-        out.add(String.format("total: exact %d of %d lists over %d draw sets (bar %d of %d): %s", exact, lists, runs.size(),
+        out.add(String.format("total: exact %d of %d lists over %d draw sets (bar %d of %d, as declared, counted in lists): %s", exact, lists, runs.size(),
                               BAR_TOTAL, BAR_TOTAL, exact == BAR_TOTAL && lists == BAR_TOTAL ? "MET"
                                       : lists < BAR_TOTAL ? "INCOMPLETE" : "MISSED"));
+        out.add("");
+        out.add("The lists of one draw and one list length have one outcome (the field and the working memory are unchanged by relabeling the items,");
+        out.add("Kg14DrawOutcomes), so the " + lists + " lists are " + runs.size() + " draws at 4 list lengths, " + 4 * runs.size() + " outcomes. A bar of .95 on the Wilson lower bound");
+        out.add("over draws needs " + Kg14DrawOutcomes.DRAWS_FOR_BAR + " draws, all exact: " + runs.size() + " draws can show a miss and cannot show a pass.");
+        out.add("");
+        out.addAll(perDraw(runs).lines().toList());
         out.add("");
         out.add(misses.isEmpty() ? "misses: none" : "misses (" + misses.size() + "):");
         out.addAll(misses);
         write(dir.resolve("summary.txt"), out);
+    }
+
+    /** {@code Kg14OutOfSample [dir]}: the recorded seed files of {@code dir} (default the records directory) scored per draw. */
+    public static void main(String[] args) {
+        Path dir = Path.of(args.length > 0 ? args[0] : "docs/masking-field/kg14-out-of-sample");
+        System.out.print(perDraw(read(dir)));
     }
 
     private static String join(int[] a) {
