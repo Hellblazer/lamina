@@ -478,3 +478,14 @@ result per figure, and the number of fitted parameters.
 | 2026-12-07 | Step 0 | positive control T+ 1.0 (0 fitted) | 4 readings x 11 stimuli x 2 starts; 88 | 88 converged; control OK; 43 of 44 bistable | step0/positive-tplus-1.0 |
 | 2026-12-07 | Step 0 | power control, kernel draws 1 to 8 (0 fitted) | 8 draws x 11 stimuli, rest; 88 | 85 converged; 0 of 5 figures powered; STOP | step0/draw-1 to draw-8 |
 | 2026-12-07 | probe | printed-model multistability (0 fitted) | CENTRE x 11 stimuli: 11 variant + 44 printed starts; 55 | 36 of 41 converged starts off the rest branch; 11 of 11 stimuli multistable | probes/bistability |
+
+## Background z on Fig 1 low: timing and variants (2026-12-12)
+
+Debugger trace on an FP64 copy, CENTRE, dt 0.1, Fig 1 low, along column 7 of plane 0. The probe (BgProbe) is not committed.
+
+- V1 alone converges at t of about 1180 with no lattice-end activity. Its tails beside the bar fall from 0.126 to 0.014 over seven cells and stay below Gamma. The claim that V1's own bipole fails is refuted as stated.
+- V1 alone never facilitates: the flankers value is below the alone value (0.339 against 0.353) in every V1-alone variant. Facilitation in the full circuit appears only after V2 engages, from about t = 750.
+- V2's layer 2/3 activity starts at the bar ends at about t = 300 and fills the 34-row column by t = 2000 (z2 0.37 to 0.50, x2 0.26 to 0.44). Through V21 (eq 14), eq 18 and lambda[y]+ in eq 20, V2's x lifts V1's z to 0.17 to 0.38 everywhere, most at the lattice ends.
+- Without the runaway, eq 20 with psi 0.5 still leaves one-sided subthreshold tails of 0.12 to 0.19 beside the bars. The paper's floors are 0.
+- Variants on the same stimulus: gamma 0.1 gives bars at 0 and ends at 0.34, which is pathological. hscale 0.5 has no runaway (0.398 against 0.415 with and without flankers). Swapping T+ and T- runs V1 alone away (ends 0.535, centre 0.669).
+- Raizada and Grossberg (2001) p. 26 gives V2's T+ as 0.625 times V1's. Grossberg and Williamson's pyramidal equation (eq 26) is subtractive and rectified, with Gamma 0.1. The text says one-sided cells are not activated enough to exceed Gamma (T3 c414c014, db97e586, cd2a82ef, 72ca1e3f). The Fig 1b caption ties non-zero activity to above-threshold groupings, so the plotted quantity may be F(z, Gamma) rather than [z]+. The readout decision is recorded in dyad_rdr/095-gate-readout.
