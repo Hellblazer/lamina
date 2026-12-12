@@ -4,6 +4,7 @@ package com.hellblazer.lamina.cortical.listparse;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.function.DoubleUnaryOperator;
 
 /**
  * The read-back store of list recall (lamina-qio, RDR-102): the outstar {@code M} from list chunks into LIST PARSE layer 6
@@ -100,9 +101,50 @@ public final class ListStore {
      * A chunk that already has a row has it replaced.
      */
     public void learn(int chunk, int[] list, Window window, int stepsPerUnit) {
+        put(chunk, list, fixedPoint(list, window, stepsPerUnit));
+    }
+
+    /**
+     * The result of {@link #learnTopDown}: the row after the first presentation (from the A.5 initial weight), the row the passes settled at,
+     * the passes run, and the largest tap change of the last pass.
+     */
+    public record TopDownRow(float[] first, float[] last, int passes, float change) {}
+
+    /**
+     * Study lever (lamina-qio, RDR-102 critical assumption 14), off unless this is called: learn {@code list} into KG14 chunk {@code chunk}'s row
+     * with eq 3's top-down term {@code Σ_j f1(c_j) M_ji} on during the presentation, fed from the row as it is learned. Only the committed chunk's
+     * cell is read (the others are not the list's): {@code f1At} gives its f1 at a time in units from the first onset, and {@code M_j} is the
+     * chunk's current row, held for a presentation (eq 9's rate is slow against a presentation) and replaced by the fixed point of that
+     * presentation, from the A.5 initial weight; presentations repeat until no tap changes by more than {@code tolerance} or {@code maxPasses}
+     * is reached. The term enters layer 6 by operator splitting at the step, as {@link ListRecall} adds it. The row stored is the last one.
+     */
+    public TopDownRow learnTopDown(int chunk, int[] list, Window window, int stepsPerUnit, DoubleUnaryOperator f1At, int maxPasses, float tolerance) {
+        float[] first = null, m = new float[items];
+        Arrays.fill(m, params.initialWeight());
+        float change = 0f;
+        int passes = 0;
+        while (passes < maxPasses) {
+            float[] next = fixedPoint(list, window, stepsPerUnit, f1At, m);
+            passes++;
+            change = 0f;
+            for (int i = 0; i < items; i++) {
+                change = Math.max(change, Math.abs(next[i] - m[i]));
+            }
+            m = next;
+            if (first == null) {
+                first = m.clone();
+            }
+            if (change <= tolerance) {
+                break;
+            }
+        }
+        put(chunk, list, m);
+        return new TopDownRow(first, m.clone(), passes, change);
+    }
+
+    private void put(int chunk, int[] list, float[] m) {
         int[] set = list.clone();
         Arrays.sort(set);
-        float[] m = fixedPoint(list, window, stepsPerUnit);
         int k = find(chunk);
         Entry e = new Entry(chunk, set, m, list.clone());
         if (k < 0) {
@@ -127,6 +169,11 @@ public final class ListStore {
      * the only state; the step allocates nothing.
      */
     float[] fixedPoint(int[] list, Window window, int stepsPerUnit) {
+        return fixedPoint(list, window, stepsPerUnit, null, null);
+    }
+
+    /** {@link #fixedPoint} with, when {@code f1At} is given, eq 3's term {@code f1(c) row_i} added to Y_i at the step: the study lever of {@link #learnTopDown}. */
+    private float[] fixedPoint(int[] list, Window window, int stepsPerUnit, DoubleUnaryOperator f1At, float[] row) {
         var d = ListParseDescription.of(items, new int[][] {sorted(list)}, params.withTopDown(false));
         var circuit = new ListParseKitCircuit(d, 1);
         circuit.reset();
@@ -146,6 +193,13 @@ public final class ListStore {
             if (s >= from) { // the gate g_j = 1 of the committed chunk, read at the state before the step
                 open++;
                 outstar(m, lo, circuit, 1f / open);
+            }
+            if (f1At != null) { // eq 3's drive in its place in the shunting drive (1 - Y) (...), as ListRecall adds it; Y_i lies at [items + i] of the lower slab, batch 1
+                float f1 = (float) f1At.applyAsDouble((double) s / stepsPerUnit); // times are double; the state is float
+                float[] y = circuit.lower().state(); // re-read each step, the module may swap its buffers
+                for (int i = 0; i < items; i++) {
+                    y[items + i] += dt * (1f - y[items + i]) * f1 * row[i];
+                }
             }
             circuit.step(dt);
         }

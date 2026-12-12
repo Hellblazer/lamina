@@ -33,6 +33,30 @@ class ListStoreTest {
     }
 
     /**
+     * The study lever of RDR-102 assumption 14: with eq 3's term fed a zero f1 the row is the default path's, bit for bit, and settles in one
+     * pass; fed f1 = 1 it adds drive to layer 6, so a row changes and the passes settle.
+     */
+    @Test
+    void theTopDownLeverIsTheDefaultPathAtZeroAndChangesTheRowAtOne() {
+        var w = new ListStore.Window(0, 10);
+        var plain = new ListStore(ITEMS);
+        plain.learn(10, LISTS[0], w, SPU);
+        var off = new ListStore(ITEMS);
+        var r0 = off.learnTopDown(10, LISTS[0], w, SPU, time -> 0.0, 5, 1e-6f);
+        assertArrayEquals(plain.row(10), off.row(10), 0f);
+        assertEquals(2, r0.passes(), "the second presentation reproduces the first and stops");
+        var on = new ListStore(ITEMS);
+        var r1 = on.learnTopDown(10, LISTS[0], w, SPU, time -> 1.0, 60, 1e-6f);
+        assertTrue(r1.change() <= 1e-6f, "settled after " + r1.passes() + " passes, last change " + r1.change());
+        float[] a = plain.row(10), b = on.row(10);
+        float most = 0f;
+        for (int i = 0; i < ITEMS; i++) {
+            most = Math.max(most, Math.abs(a[i] - b[i]));
+        }
+        assertTrue(most > 0f, "eq 3's term moves the row");
+    }
+
+    /**
      * Eq 9, {@code dM/dt = a2 g (Y - M)}, integrated over many presentations at a small a2 reaches the gate-weighted time average
      * {@code ∫ g Y dt / ∫ g dt}, which is what {@code learn} sets in one presentation; a2 is not what the row depends on.
      */

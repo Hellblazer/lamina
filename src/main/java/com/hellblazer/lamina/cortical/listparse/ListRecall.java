@@ -172,6 +172,35 @@ public record ListRecall(float cueGain, float cueUnits, float volitionOn, float 
         return out;
     }
 
+    /**
+     * The f1 (eq 4) of each cued chunk cell over {@code units} time units, as {@link #run} drives it: KG14's field with no item input, member b's
+     * chunk {@code chunks[b]} cued as in {@code run}. {@code [member][step]}, f1 of {@code c} at the state before each step, 0 where {@code c <= 0}.
+     * The feed of eq 3's term for the study of the term during learning ({@link ListStore#learnTopDown}); {@code run} is not changed.
+     */
+    public float[][] cuedF1(Kg14Description field, int[] chunks, float units) {
+        int batch = chunks.length;
+        var kg = new Kg14Circuit(field, batch, Kg14Selection.PRINTED);
+        kg.reset();
+        float dt = 1f / stepsPerUnit, h3 = params.f1Cube(), cue = cueGain / Kg14Params.TIME_SCALE;
+        long end = Math.round((double) units * stepsPerUnit), cueEnd = Math.round((double) cueUnits * stepsPerUnit);
+        float[][] out = new float[batch][(int) end];
+        for (long s = 0; s < end; s++) {
+            float[] c = kg.upper().state();
+            if (s < cueEnd) {
+                for (int b = 0; b < batch; b++) {
+                    int at = chunks[b] * batch + b;
+                    c[at] += dt * cue * (1f - c[at]);
+                }
+            }
+            for (int b = 0; b < batch; b++) {
+                float cj = c[chunks[b] * batch + b];
+                out[b][(int) s] = cj > 0f ? Kernels.hill(cj, 3, h3) : 0f; // eq 4 p. 096, as run() reads it
+            }
+            kg.step(dt);
+        }
+        return out;
+    }
+
     private static double gaussian(SplittableRandom r) {
         double u1 = 1 - r.nextDouble(), u2 = r.nextDouble();
         return Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2); // engineering: Box-Muller

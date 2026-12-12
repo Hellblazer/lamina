@@ -197,6 +197,18 @@ public final class ListRecallStudy {
      * performs the list, in order and nothing else. One run of the field serves the readout with M, with M = 0, and with the noise held from the start.
      */
     static Scored score(Trained t, ListRecall r, java.util.function.IntFunction<ListStore.Window> win, ListParseParams params) {
+        return score(t, r, learnStore(t, win, params, null, null));
+    }
+
+    /** What the lever of {@link ListStore#learnTopDown} did to one chunk's row: the chunk, its list, and the result. */
+    record TopDownLog(int chunk, int list, ListStore.TopDownRow row) {}
+
+    /**
+     * The store of a draw: a row for every committed chunk. With {@code f1ByChunk} null, the default path ({@link ListStore#learn}). Given, the
+     * lever of RDR-102 assumption 14: eq 3's term on during the presentation, fed by that chunk's f1 trace; each chunk's result is added to {@code log}.
+     */
+    static ListStore learnStore(Trained t, java.util.function.IntFunction<ListStore.Window> win, ListParseParams params,
+                                java.util.function.IntFunction<java.util.function.DoubleUnaryOperator> f1ByChunk, List<TopDownLog> log) {
         int k = t.lists().length;
         var s = new ListStore(t.items(), params);
         for (int i = 0; i < k; i++) {
@@ -206,9 +218,22 @@ public final class ListRecallStudy {
                 if (!Arrays.equals(t.sets()[j], sorted)) {
                     throw new IllegalStateException("chunk " + j + " " + Arrays.toString(t.sets()[j]) + " carries the identity of " + Arrays.toString(t.lists()[i]));
                 }
-                s.learn(j, t.lists()[i], win.apply(t.lists()[i].length), STORE_STEPS);
+                if (f1ByChunk == null) {
+                    s.learn(j, t.lists()[i], win.apply(t.lists()[i].length), STORE_STEPS);
+                } else {
+                    log.add(new TopDownLog(j, i, s.learnTopDown(j, t.lists()[i], win.apply(t.lists()[i].length), STORE_STEPS, f1ByChunk.apply(j), TD_PASSES, TD_TOLERANCE)));
+                }
             }
         }
+        return s;
+    }
+
+    static final int TD_PASSES = 60; // engineering: presentations of the list with the term on, to settle the row; reported when not settled
+    static final float TD_TOLERANCE = 1e-6f; // engineering: a tap's change between presentations, about ten float ulps of a tap near 1
+    static final double TD_UNITS = 25; // engineering: the longest window, 5 time units for each of 5 items
+
+    static Scored score(Trained t, ListRecall r, ListStore s) {
+        int k = t.lists().length;
         int control = controlChunk(t);
         int total = 0;
         for (int[] c : t.committed()) {
@@ -416,11 +441,118 @@ public final class ListRecallStudy {
         report("step 1000 per unit", exactCount(draws, base.withSteps(1000), pres, pub));
     }
 
+    /**
+     * {@code topdown <out> <n> <k> <threads> <seed>...}: RDR-102 critical assumption 14. The draws trained once; per draw the rows learned without
+     * eq 3's top-down term (the default path) and with it ({@link ListStore#learnTopDown}, fed by the committed chunk cell's f1 from the cued field),
+     * both read back by the unchanged recall. Per list: the largest absolute and relative row difference over its committed chunks, exact replay,
+     * held noise, and the M = 0 cues that performed; per draw: the unlearned-chunk control. Nothing is tuned: the tolerance is declared in the README.
+     */
+    static void topDown(String[] a) throws Exception {
+        Path out = Path.of(a[1]);
+        int n = Integer.parseInt(a[2]), k = Integer.parseInt(a[3]), threads = Integer.parseInt(a[4]);
+        int[] seeds = Arrays.stream(a, 5, a.length).mapToInt(Integer::parseInt).toArray();
+        Files.createDirectories(out);
+        List<Trained> draws = trainAll(n, k, seeds, threads);
+        System.out.printf(Locale.ROOT, "trained %d draws, %d unsettled%n", draws.size(), draws.stream().filter(t -> !t.settled()).count());
+        ListRecall r = ListRecall.standard(MotorParams.working());
+        var pub = ListParseParams.published();
+        String[][] lines = draws.parallelStream().map(t -> topDownDraw(t, r, pub)).toArray(String[][]::new);
+        StringBuilder tsv = new StringBuilder("seed\tlist\tlength\tchunks\tabs_max\trel_largest_tap\trel_per_tap\trel_largest_first_pass\tpasses\tlast_change\texact_off\texact_on\theld_off\theld_on\tzeroM_cues_performing_on\tlist_items\n");
+        for (var d : lines) {
+            tsv.append(d[0]);
+            System.out.print(d[1]);
+        }
+        Files.writeString(out.resolve("topdown.tsv"), tsv.toString());
+    }
+
+    private static String[] topDownDraw(Trained t, ListRecall r, ListParseParams pub) {
+        int k = t.lists().length;
+        ListStore off = learnStore(t, ListRecallStudy::window, pub, null, null);
+        int total = 0;
+        for (int[] c : t.committed()) {
+            total += c.length;
+        }
+        int[] members = new int[total];
+        java.util.Map<Integer, Integer> at = new java.util.HashMap<>();
+        for (int i = 0, q = 0; i < k; i++) {
+            for (int j : t.committed()[i]) {
+                at.put(j, q);
+                members[q++] = j;
+            }
+        }
+        float[][] trace = r.cuedF1(t.frozen(), members, (float) TD_UNITS);
+        float spu = r.stepsPerUnit();
+        List<TopDownLog> log = new ArrayList<>();
+        ListStore on = learnStore(t, ListRecallStudy::window, pub, j -> {
+            float[] f = trace[at.get(j)];
+            return time -> f[(int) Math.min(f.length - 1, Math.floor(time * spu))]; // piecewise constant at the field's step; f1 is saturated for a cued cell
+        }, log);
+        Scored sOff = score(t, r, off), sOn = score(t, r, on);
+        StringBuilder tsv = new StringBuilder(), txt = new StringBuilder();
+        int exOff = 0, exOn = 0, heldOff = 0, heldOn = 0, zeroOn = 0, unsettledRows = 0;
+        double worstRel = 0, worstRelTap = 0, worstAbs = 0, worstFirst = 0, minF1 = 1;
+        for (float[] f : trace) {
+            for (float v : f) {
+                minF1 = Math.min(minF1, v);
+            }
+        }
+        for (int i = 0; i < k; i++) {
+            double abs = 0, rel = 0, relTap = 0, first = 0, change = 0;
+            int passes = 0;
+            for (var e : log) {
+                if (e.list() != i) {
+                    continue;
+                }
+                float[] a = off.row(e.chunk()), b = on.row(e.chunk());
+                float top = 0;
+                for (float v : a) {
+                    top = Math.max(top, v);
+                }
+                double chunkAbs = 0;
+                for (int q = 0; q < a.length; q++) {
+                    chunkAbs = Math.max(chunkAbs, Math.abs(b[q] - a[q]));
+                    relTap = Math.max(relTap, Math.abs(b[q] - a[q]) / a[q]);
+                    first = Math.max(first, Math.abs(e.row().first()[q] - a[q]) / top);
+                }
+                abs = Math.max(abs, chunkAbs);
+                rel = Math.max(rel, chunkAbs / top);
+                passes = Math.max(passes, e.row().passes());
+                change = Math.max(change, e.row().change());
+                if (e.row().change() > TD_TOLERANCE) {
+                    unsettledRows++;
+                }
+            }
+            int zb = 0;
+            for (int[] z : sOn.zeroM()[i]) {
+                zb += z.length > 0 ? 1 : 0;
+            }
+            exOff += sOff.exact()[i] ? 1 : 0;
+            exOn += sOn.exact()[i] ? 1 : 0;
+            heldOff += sOff.exactHeld()[i] ? 1 : 0;
+            heldOn += sOn.exactHeld()[i] ? 1 : 0;
+            zeroOn += zb;
+            worstRel = Math.max(worstRel, rel);
+            worstRelTap = Math.max(worstRelTap, relTap);
+            worstAbs = Math.max(worstAbs, abs);
+            worstFirst = Math.max(worstFirst, first);
+            tsv.append(String.format(Locale.ROOT, "%d\t%d\t%d\t%d\t%.3e\t%.3e\t%.3e\t%.3e\t%d\t%.2e\t%b\t%b\t%b\t%b\t%d\t%s%n", t.seed(), i, t.lists()[i].length, t.committed()[i].length, abs, rel,
+                                    relTap, first, passes, change, sOff.exact()[i], sOn.exact()[i], sOff.exactHeld()[i], sOn.exactHeld()[i], zb, Arrays.toString(t.lists()[i])));
+        }
+        txt.append(String.format(Locale.ROOT, "seed %d: exact off %d on %d of %d; held off %d on %d; M = 0 cues performing (on) %d; unlearned chunk performed off %d on %d; rows not settled %d; "
+                                              + "row difference worst: abs %.3e, relative to the largest tap %.3e (first presentation %.3e), per tap %.3e; smallest f1 of a cued cell over the window %.6f%n", t.seed(), exOff, exOn, k, heldOff, heldOn, zeroOn,
+                                 sOff.unlearned()[0].length, sOn.unlearned()[0].length, unsettledRows, worstAbs, worstRel, worstFirst, worstRelTap, minF1));
+        return new String[] {tsv.toString(), txt.toString()};
+    }
+
     private static void report(String label, int[] c) {
         System.out.printf(Locale.ROOT, "%-34s exact %d of %d; M = 0 performed something in %d cues; unlearned chunk performed something in %d draws%n", label, c[0], c[1], c[2], c[3]);
     }
 
     public static void main(String[] a) throws Exception {
+        if (a[0].equals("topdown")) {
+            topDown(a);
+            return;
+        }
         if (a[0].equals("sweep")) {
             sweep(a);
             return;
