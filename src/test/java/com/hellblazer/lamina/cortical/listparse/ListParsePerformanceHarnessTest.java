@@ -11,6 +11,7 @@ import java.util.Arrays;
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
@@ -277,13 +278,21 @@ class ListParsePerformanceHarnessTest {
     }
 
     @Test
-    void theStoppingRuleStopsAtNinetySixListsWhenEveryListIsRight() {
-        // 96 of 96: the Wilson 95% interval is [.9617, 1], half-width .019, under the .02 the study stops at
-        var w = ListParsePerformanceHarness.wilson(96, 96);
-        assertTrue((w.hi() - w.lo()) / 2 <= ListParsePerformanceHarness.STOP_HALF_WIDTH, w.toString());
-        var fewer = ListParsePerformanceHarness.wilson(64, 64);
-        assertTrue((fewer.hi() - fewer.lo()) / 2 > ListParsePerformanceHarness.STOP_HALF_WIDTH, "64 of 64 is not yet narrow enough: " + fewer);
-        var half = ListParsePerformanceHarness.wilson(48, 96);
-        assertTrue((half.hi() - half.lo()) / 2 > ListParsePerformanceHarness.STOP_HALF_WIDTH, "a rate of .5 at 96 lists is not: " + half);
+    void theStoppingRuleStopsAtTheBlockWhereTheSpendingIntervalIsNarrowEnough() {
+        // lamina-026: the interval of block j is Wilson at that block's critical value, not 1.96. 96 of 96 at the first block has half-width
+        // .05 or more, so a study of all-exact lists no longer stops there; a rate of .5 never stops before the cap
+        double[] z = ListParsePerformanceHarness.lookZ(2016);
+        assertTrue(z[0] > 3.5 && z[z.length - 1] < 2.25, z[0] + " ... " + z[z.length - 1]);
+        var first = ListParsePerformanceHarness.sequentialInterval(96, 96, 2016);
+        assertTrue((first.hi() - first.lo()) / 2 > ListParsePerformanceHarness.STOP_HALF_WIDTH, "96 of 96 is not narrow enough at the first look: " + first);
+        assertFalse(ListParsePerformanceHarness.stops(96, 96, 2016));
+        int stop = 0;
+        for (int n = 96; n <= 2016 && stop == 0; n += 96) if (ListParsePerformanceHarness.stops(n, n, 2016)) stop = n;
+        assertTrue(stop > 96 && stop < 600, "all-exact stops at block " + stop);
+        assertFalse(ListParsePerformanceHarness.stops(48, 96, 2016));
+        assertFalse(ListParsePerformanceHarness.stops(1008, 2016 - 96, 2016), "a rate of .5 stops only at the cap");
+        assertTrue(ListParsePerformanceHarness.stops(1008, 2016, 2016));
+        assertThrows(IllegalArgumentException.class, () -> ListParsePerformanceHarness.sequentialInterval(50, 100, 2016));
+        assertThrows(IllegalArgumentException.class, () -> ListParsePerformanceHarness.lookZ(2000));
     }
 }

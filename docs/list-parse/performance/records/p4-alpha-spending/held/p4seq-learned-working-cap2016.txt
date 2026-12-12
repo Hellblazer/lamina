@@ -1,0 +1,46 @@
+# lamina-eka p4seq working seed 20261212 lists/cell 2016 dt 1/500 rev 6551453 (base; working tree as copied by lab-remote) motor MotorParams[rateDecay=1.0, gateExponent=8, iorGain=100.0, iorTraceGain=20.0, competitionFloor=0.4]
+# blocks of 96 lists; a cell stops when the half-width of its learned-arm exact rate's Wilson interval, at the critical value of the look (alpha spent by KitSequential.zAtLooks, lamina-026), is at most 0.02 or at the cap of 2016 lists
+  L=4 noise=0.0000 block 1 n=96 exact 96 1.000 [0.543, 1.000] at z 8.982 half-width 0.2283
+  L=4 noise=0.0000 block 2 n=192 exact 192 1.000 [0.826, 1.000] at z 6.351 half-width 0.0868
+  L=4 noise=0.0000 block 3 n=288 exact 288 1.000 [0.915, 1.000] at z 5.186 half-width 0.0427
+  L=4 noise=0.0000 block 4 n=384 exact 384 1.000 [0.950, 1.000] at z 4.493 half-width 0.0250
+  L=4 noise=0.0000 block 5 n=480 exact 480 1.000 [0.967, 1.000] at z 4.027 half-width 0.0163
+working-L4-rep1-learned-n0     L=4 noise=0.0000 lists=480 | exact 1.000 [0.992, 1.000] | first pass in order 1.000 [0.992, 1.000] | perseverated 0 (95% upper bound 0.0063) | did-not-stop 0 | intrusions 0 | over-length 0
+working-L4-rep1-plain-n0       L=4 noise=0.0000 lists=480 | exact 0.000 [0.000, 0.008] | first pass in order 0.000 [0.000, 0.008] | perseverated 0 (95% upper bound 0.0063) | did-not-stop 0 | intrusions 0 | over-length 0
+working-L4-rep1-rank-n0        L=4 noise=0.0000 lists=480 | exact 1.000 [0.992, 1.000] | first pass in order 1.000 [0.992, 1.000] | perseverated 0 (95% upper bound 0.0063) | did-not-stop 0 | intrusions 0 | over-length 0
+  L=5 noise=0.0000 block 1 n=96 exact 96 1.000 [0.543, 1.000] at z 8.982 half-width 0.2283
+  L=5 noise=0.0000 block 2 n=192 exact 192 1.000 [0.826, 1.000] at z 6.351 half-width 0.0868
+  L=5 noise=0.0000 block 3 n=288 exact 288 1.000 [0.915, 1.000] at z 5.186 half-width 0.0427
+  L=5 noise=0.0000 block 4 n=384 exact 384 1.000 [0.950, 1.000] at z 4.493 half-width 0.0250
+  L=5 noise=0.0000 block 5 n=480 exact 480 1.000 [0.967, 1.000] at z 4.027 half-width 0.0163
+working-L5-rep1-learned-n0     L=5 noise=0.0000 lists=480 | exact 1.000 [0.992, 1.000] | first pass in order 1.000 [0.992, 1.000] | perseverated 0 (95% upper bound 0.0063) | did-not-stop 0 | intrusions 0 | over-length 0
+working-L5-rep1-plain-n0       L=5 noise=0.0000 lists=480 | exact 0.000 [0.000, 0.008] | first pass in order 0.000 [0.000, 0.008] | perseverated 0 (95% upper bound 0.0063) | did-not-stop 0 | intrusions 0 | over-length 0
+working-L5-rep1-rank-n0        L=5 noise=0.0000 lists=480 | exact 1.000 [0.992, 1.000] | first pass in order 1.000 [0.992, 1.000] | perseverated 0 (95% upper bound 0.0063) | did-not-stop 0 | intrusions 0 | over-length 0
+  L=4 noise=0.0150 block 1 n=96 exact 95 0.990 [0.532, 1.000] at z 8.982 half-width 0.2338
+  L=4 noise=0.0150 block 2 n=192 exact 190 0.990 [0.810, 1.000] at z 6.351 half-width 0.0949
+  L=4 noise=0.0150 block 3 n=288 exact 283 0.983 [0.885, 0.998] at z 5.186 half-width 0.0562
+  L=4 noise=0.0150 block 4 n=384 exact 376 0.979 [0.915, 0.995] at z 4.493 half-width 0.0399
+  L=4 noise=0.0150 block 5 n=480 exact 471 0.981 [0.936, 0.995] at z 4.027 half-width 0.0291
+  L=4 noise=0.0150 block 6 n=576 exact 565 0.981 [0.946, 0.993] at z 3.690 half-width 0.0236
+  L=4 noise=0.0150 block 7 n=672 exact 660 0.982 [0.955, 0.993] at z 3.432 half-width 0.0193
+working-L4-rep1-learned-n0.0150 L=4 noise=0.0150 lists=672 | exact 0.982 [0.969, 0.990] | first pass in order 0.982 [0.969, 0.990] | perseverated 0 (95% upper bound 0.0045) | did-not-stop 0 | intrusions 0 | over-length 0
+working-L4-rep1-plain-n0.0150  L=4 noise=0.0150 lists=672 | exact 0.000 [0.000, 0.006] | first pass in order 0.000 [0.000, 0.006] | perseverated 0 (95% upper bound 0.0045) | did-not-stop 0 | intrusions 0 | over-length 0
+working-L4-rep1-rank-n0.0150   L=4 noise=0.0150 lists=672 | exact 0.982 [0.969, 0.990] | first pass in order 0.982 [0.969, 0.990] | perseverated 0 (95% upper bound 0.0045) | did-not-stop 0 | intrusions 0 | over-length 0
+  L=5 noise=0.0150 block 1 n=96 exact 82 0.854 [0.404, 0.981] at z 8.982 half-width 0.2882
+  L=5 noise=0.0150 block 2 n=192 exact 167 0.870 [0.651, 0.960] at z 6.351 half-width 0.1542
+  L=5 noise=0.0150 block 3 n=288 exact 259 0.899 [0.771, 0.960] at z 5.186 half-width 0.0943
+  L=5 noise=0.0150 block 4 n=384 exact 349 0.909 [0.821, 0.956] at z 4.493 half-width 0.0675
+  L=5 noise=0.0150 block 5 n=480 exact 433 0.902 [0.834, 0.944] at z 4.027 half-width 0.0553
+  L=5 noise=0.0150 block 6 n=576 exact 521 0.905 [0.850, 0.941] at z 3.690 half-width 0.0456
+  L=5 noise=0.0150 block 7 n=672 exact 608 0.905 [0.859, 0.937] at z 3.432 half-width 0.0392
+  L=5 noise=0.0150 block 8 n=768 exact 695 0.905 [0.865, 0.934] at z 3.228 half-width 0.0344
+  L=5 noise=0.0150 block 9 n=864 exact 778 0.900 [0.865, 0.927] at z 3.062 half-width 0.0313
+  L=5 noise=0.0150 block 10 n=960 exact 862 0.898 [0.866, 0.923] at z 2.923 half-width 0.0286
+  L=5 noise=0.0150 block 11 n=1056 exact 945 0.895 [0.865, 0.919] at z 2.805 half-width 0.0265
+  L=5 noise=0.0150 block 12 n=1152 exact 1032 0.896 [0.869, 0.918] at z 2.703 half-width 0.0244
+  L=5 noise=0.0150 block 13 n=1248 exact 1117 0.895 [0.870, 0.916] at z 2.614 half-width 0.0227
+  L=5 noise=0.0150 block 14 n=1344 exact 1207 0.898 [0.875, 0.917] at z 2.536 half-width 0.0210
+  L=5 noise=0.0150 block 15 n=1440 exact 1293 0.898 [0.877, 0.916] at z 2.467 half-width 0.0197
+working-L5-rep1-learned-n0.0150 L=5 noise=0.0150 lists=1440 | exact 0.898 [0.881, 0.913] | first pass in order 0.898 [0.881, 0.913] | perseverated 0 (95% upper bound 0.0021) | did-not-stop 0 | intrusions 0 | over-length 0
+working-L5-rep1-plain-n0.0150  L=5 noise=0.0150 lists=1440 | exact 0.000 [0.000, 0.003] | first pass in order 0.000 [0.000, 0.003] | perseverated 0 (95% upper bound 0.0021) | did-not-stop 0 | intrusions 0 | over-length 0
+working-L5-rep1-rank-n0.0150   L=5 noise=0.0150 lists=1440 | exact 0.899 [0.883, 0.914] | first pass in order 0.899 [0.883, 0.914] | perseverated 0 (95% upper bound 0.0021) | did-not-stop 0 | intrusions 0 | over-length 0

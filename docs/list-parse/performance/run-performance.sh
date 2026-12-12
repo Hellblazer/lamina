@@ -5,7 +5,7 @@
 #   lab-remote -c lab-m --fetch target/eka-performance -- bash docs/list-parse/performance/run-performance.sh confirm
 #   lab-remote -c lab-m --fetch target/eka-performance -- bash docs/list-parse/performance/run-performance.sh rest
 # Modes: readout (lamina-0la: the performance readout counts T past the performance level; P1 to P3 and Figure 15 at floor .4 and .5) | gq5 (the learned item-order-rank front end: sequential P4, then P1 to P3 through it) | confirm (README: held-out confirmation, stored gradient, Figure 15) | rest (last-item trace, lambda sweep, ablations at lambda 1, noise
-# sweep, P4, step size) | floor, trace (lamina-9t6) | noise (lamina-a5r) | aftercue (lamina-778: P1 to P4 at the default reading) | one <variant> <lists> [noise,noise...] | all. Every record's name carries its variant and its lists per
+# sweep, P4, step size) | p4alpha (lamina-026: sequential P4 with alpha spent, held and aftercue) | floor, trace (lamina-9t6) | noise (lamina-a5r) | aftercue (lamina-778: P1 to P4 at the default reading) | one <variant> <lists> [noise,noise...] | all. Every record's name carries its variant and its lists per
 # cell (and its step size where it is not 1/500), so no run overwrites another. Records land in target/eka-performance.
 # The seed is the held-out seed declared in README.md. The revision in each record is the placeholder c3134cc.
 set -euo pipefail
@@ -87,7 +87,20 @@ aftercue() {
   java -cp "$CP" $H p4seq 2016 "$SEED" "$OUT/p4seq-learned-working-cap2016.txt" working "$NT" > /dev/null
   study learned-working 2000
 }
+# lamina-026: P4 with sequential stopping and alpha spent across the blocks (the interval of block j at KitSequential.zAtLooks' critical value),
+# at both noise readings, same seed and cap as the records it re-scores. Records go to target/eka-performance/p4-alpha-spending/<reading>/.
+p4alpha() {
+  local base="$OUT"
+  for r in held aftercue; do
+    READING=$r
+    OUT="$base/p4-alpha-spending/$r"
+    mkdir -p "$OUT"
+    java -cp "$CP" $H p4seq 2016 "$SEED" "$OUT/p4seq-learned-working-cap2016.txt" working "$NT" > /dev/null
+  done
+  OUT="$base"
+}
 case "${1:-all}" in
+  p4alpha) p4alpha ;;
   aftercue) aftercue ;;
   trace) trace ;;
   floor) floor ;;
@@ -98,7 +111,7 @@ case "${1:-all}" in
   gq5) gq5 ;;
   one) study "$2" "$3" "${4:-0,0.015}" ;;
   all) confirm; rest ;;
-  *) echo "usage: confirm | rest | gq5 | readout | floor | trace | noise | aftercue | one <variant> <lists> [noises] | all" >&2; exit 2 ;;
+  *) echo "usage: confirm | rest | gq5 | readout | floor | trace | noise | aftercue | p4alpha | one <variant> <lists> [noises] | all" >&2; exit 2 ;;
 esac
 { echo "rev c3134cc"; uname -a; lscpu 2>/dev/null | grep 'Model name' || true; nproc 2>/dev/null || true; java -version 2>&1; } > "$OUT/host-${1:-all}.txt"
 echo done

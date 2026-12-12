@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package com.hellblazer.lamina.cortical.listparse;
 
+import com.hellblazer.lamina.cortical.laminart.KitSequential;
+
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.nio.file.Files;
@@ -292,9 +294,12 @@ final class ListParsePerformanceHarness {
     }
 
     /** Wilson 95% interval for k successes in n. */
-    static Ci wilson(long k, long n) {
+    static Ci wilson(long k, long n) { return wilson(k, n, 1.959964); }
+
+    /** Wilson interval at critical value {@code z}. */
+    static Ci wilson(long k, long n, double z) {
         if (n == 0) return new Ci(Double.NaN, Double.NaN, Double.NaN);
-        double z = 1.959964, p = (double) k / n, z2 = z * z;
+        double p = (double) k / n, z2 = z * z;
         double centre = (p + z2 / (2 * n)) / (1 + z2 / n);
         double half = z * Math.sqrt(p * (1 - p) / n + z2 / (4.0 * n * n)) / (1 + z2 / n);
         return new Ci(p, Math.max(0, centre - half), Math.min(1, centre + half));
@@ -772,18 +777,44 @@ final class ListParsePerformanceHarness {
     /** Lists per block of the sequential P4 study. */
     static final int BLOCK = 32 * BLOCK_BATCHES;
 
-    /** The declared stopping rule (README, "Rules, fixed here"): stop at the end of a block when the interval is narrow enough or the cap is reached. */
-    static boolean stops(Ci w, int n, int cap) { return (w.hi() - w.lo()) / 2 <= STOP_HALF_WIDTH || n >= cap; }
+    /**
+     * The critical value of each look of the sequential P4 study (lamina-026): looks at the end of each block, up to {@code cap}, spend alpha by
+     * {@link KitSequential#zAtLooks}, the Lan-DeMets function of the capability harnesses (lamina-x0u), so that the interval at the look where
+     * the study stops misses the true rate in at most .05 of studies. With the fixed 1.96 at every block the miss rate was .069 at a rate
+     * of .95. {@code cap} must be a whole number of blocks.
+     */
+    static double[] lookZ(int cap) {
+        if (cap < BLOCK || cap % BLOCK != 0) throw new IllegalArgumentException("the cap is a whole number of blocks of " + BLOCK + ": " + cap);
+        return LOOKS.computeIfAbsent(cap, c -> {
+            int[] n = new int[c / BLOCK];
+            for (int j = 0; j < n.length; j++) n[j] = BLOCK * (j + 1);
+            return KitSequential.zAtLooks(n, c);
+        });
+    }
+
+    private static final java.util.Map<Integer, double[]> LOOKS = new java.util.concurrent.ConcurrentHashMap<>();
+
+    /** The interval of the sequential study after {@code n} lists (a whole number of blocks, at most {@code cap}) with {@code k} exact. */
+    static Ci sequentialInterval(long k, int n, int cap) {
+        if (n % BLOCK != 0 || n > cap) throw new IllegalArgumentException("n = " + n + " is not a look of a study capped at " + cap);
+        return wilson(k, n, lookZ(cap)[n / BLOCK - 1]);
+    }
+
+    /** The declared stopping rule (README, "Rules, fixed here"): stop at the end of a block when the sequential interval is narrow enough or the cap is reached. */
+    static boolean stops(long k, int n, int cap) {
+        Ci w = sequentialInterval(k, n, cap);
+        return (w.hi() - w.lo()) / 2 <= STOP_HALF_WIDTH || n >= cap;
+    }
 
     /**
      * P4 with sequential stopping (lamina-gq5), declared in README.md before the run. For each of the four cells (L = 4, 5;
-     * noise 0 and .015) the learned arm adds blocks of {@code 32 * BLOCK_BATCHES} lists until the Wilson interval of its
-     * exact-order rate has half-width {@link #STOP_HALF_WIDTH} or less, or the cap is reached; the plain and rank-coded arms
+     * noise 0 and .015) the learned arm adds blocks of {@code 32 * BLOCK_BATCHES} lists until the sequential Wilson interval of its
+     * exact-order rate ({@link #sequentialInterval}, alpha spent across the blocks) has half-width {@link #STOP_HALF_WIDTH} or less, or the cap is reached; the plain and rank-coded arms
      * are then scored on the same first n lists. The trajectory of the interval is recorded.
      */
     static String p4Sequential(Path out, int cap, long seed, int threads, MotorParams motor, String label) throws Exception {
         StringBuilder rec = new StringBuilder(header("p4seq", label, seed, cap, motor));
-        rec.append("# blocks of ").append(BLOCK).append(" lists; a cell stops when the Wilson half-width of its learned-arm exact rate is at most ")
+        rec.append("# blocks of ").append(BLOCK).append(" lists; a cell stops when the half-width of its learned-arm exact rate's Wilson interval, at the critical value of the look (alpha spent by KitSequential.zAtLooks, lamina-026), is at most ")
            .append(STOP_HALF_WIDTH).append(" or at the cap of ").append(cap).append(" lists\n");
         for (float noise : new float[] {0f, NOISE_SD}) {
             for (int len : new int[] {4, 5}) {
@@ -795,10 +826,10 @@ final class ListParsePerformanceHarness {
                     all.addAll(Arrays.asList(runBatches(learned, cap, seed, threads, 32, block * BLOCK_BATCHES, BLOCK_BATCHES)));
                     block++;
                     long k = all.stream().filter(ListParsePerformanceHarness::exact).count();
-                    Ci w = wilson(k, all.size());
-                    rec.append(String.format(Locale.ROOT, "  L=%d noise=%.4f block %d n=%d exact %d %s half-width %.4f%n", len, noise, block, all.size(), k, w,
-                                             (w.hi() - w.lo()) / 2));
-                    if (stops(w, all.size(), cap)) break;
+                    Ci w = sequentialInterval(k, all.size(), cap);
+                    rec.append(String.format(Locale.ROOT, "  L=%d noise=%.4f block %d n=%d exact %d %s at z %.3f half-width %.4f%n", len, noise, block, all.size(), k, w,
+                                             lookZ(cap)[block - 1], (w.hi() - w.lo()) / 2));
+                    if (stops(k, all.size(), cap)) break;
                 }
                 int n = all.size();
                 rec.append(describe(learned, all.toArray(new Trial[0]))).append('\n');
@@ -812,6 +843,71 @@ final class ListParsePerformanceHarness {
         String s = rec.toString();
         if (out != null) Files.writeString(out, s);
         return s;
+    }
+
+    /** The held-out interval a noise .015 P4 cell must overlap (README, "Rules, fixed here"), by list length. */
+    static final double[][] P4_REFERENCE = {{4, .979, .989}, {5, .882, .909}};
+
+    /**
+     * The interval a noise .015 P4 cell must overlap under the {@code aftercue} reading: the distinct-item rate at every length, 1.000 [.998, 1.000]
+     * (README, "Default noise reading": 2000 lists per length, no list out of order).
+     */
+    static final double[] P4_REFERENCE_AFTERCUE = {.998, 1.0};
+
+    /**
+     * The P4 verdict of a cell at its stop, README's rule: noise 0 needs a point estimate of at least .95; noise .015 an interval that overlaps the
+     * distinct-item interval of the same length under the same noise reading.
+     */
+    static boolean p4Meets(String reading, int length, float noise, Ci w) {
+        if (noise == 0f) return w.estimate() >= .95;
+        if (reading.equals("aftercue")) return !(w.hi() < P4_REFERENCE_AFTERCUE[0] || w.lo() > P4_REFERENCE_AFTERCUE[1]);
+        for (double[] r : P4_REFERENCE) if ((int) r[0] == length) return !(w.hi() < r[1] || w.lo() > r[2]);
+        throw new IllegalArgumentException("no held-out interval for L = " + length);
+    }
+
+    /**
+     * Re-scores the trajectories of recorded {@code p4seq} files made under {@code reading} ({@code held} or {@code aftercue}; it picks the interval
+     * a noise .015 cell must overlap) (lamina-026): for each cell, the rule of the record (fixed 1.96 at every block,
+     * stopping when the half-width is at most {@link #STOP_HALF_WIDTH}) and the rule with alpha spent ({@link #stops}) are both applied to the
+     * recorded blocks. Where the recorded trajectory ends before the corrected rule would have stopped, the cell is marked {@code not reached}
+     * and scored at its last recorded block, which is not a verdict of the corrected rule.
+     */
+    static String p4Rescore(int cap, String reading, String... records) throws IOException {
+        var line = java.util.regex.Pattern.compile("^\\s+L=(\\d+) noise=([0-9.]+) block (\\d+) n=(\\d+) exact (\\d+) ");
+        StringBuilder out = new StringBuilder("record\tL\tnoise\told_n\told_exact\told_interval\told_meets\tnew_rule\tnew_n\tnew_exact\tnew_z\tnew_interval\tnew_meets\n");
+        for (String rec : records) {
+            java.util.Map<String, List<int[]>> cells = new java.util.LinkedHashMap<>();
+            for (String l : Files.readAllLines(Path.of(rec))) {
+                var m = line.matcher(l);
+                if (m.find()) {
+                    cells.computeIfAbsent(m.group(1) + " " + m.group(2), x -> new ArrayList<>())
+                         .add(new int[] {Integer.parseInt(m.group(4)), Integer.parseInt(m.group(5))});
+                }
+            }
+            for (var cell : cells.entrySet()) {
+                String[] key = cell.getKey().split(" ");
+                int length = Integer.parseInt(key[0]);
+                float noise = Float.parseFloat(key[1]);
+                List<int[]> blocks = cell.getValue();
+                int[] last = blocks.get(blocks.size() - 1);
+                Ci old = wilson(last[1], last[0]);
+                String rule = "not reached";
+                int[] at = last;
+                Ci neu = sequentialInterval(last[1], last[0], cap);
+                for (int[] b : blocks) {
+                    if (stops(b[1], b[0], cap)) {
+                        rule = "stopped";
+                        at = b;
+                        neu = sequentialInterval(b[1], b[0], cap);
+                        break;
+                    }
+                }
+                out.append(String.format(Locale.ROOT, "%s\t%d\t%.3f\t%d\t%d\t%s\t%s\t%s\t%d\t%d\t%.3f\t%s\t%s%n", Path.of(rec).getParent().getFileName() + "/"
+                                         + Path.of(rec).getFileName(), length, noise, last[0], last[1], old, p4Meets(reading, length, noise, old), rule, at[0], at[1],
+                                         lookZ(cap)[at[0] / BLOCK - 1], neu, p4Meets(reading, length, noise, neu)));
+            }
+        }
+        return out.toString();
     }
 
     /**
@@ -840,6 +936,7 @@ final class ListParsePerformanceHarness {
                                                   Integer.parseInt(args[5]), variant(args[4]), args[4]));
             case "p4seq" -> System.out.print(p4Sequential(Path.of(args[3]), Integer.parseInt(args[1]), Long.parseLong(args[2]),
                                                           Integer.parseInt(args[5]), variant(args[4]), args[4]));
+            case "p4rescore" -> System.out.print(p4Rescore(Integer.parseInt(args[1]), args[2], Arrays.copyOfRange(args, 3, args.length)));
             case "gradient" -> {
                 String g = gradientReport();
                 Files.writeString(Path.of(args[1]), g);

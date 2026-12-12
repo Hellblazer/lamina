@@ -1,0 +1,25 @@
+record	L	noise	old_n	old_exact	old_interval	old_meets	new_rule	new_n	new_exact	new_z	new_interval	new_meets
+records/p4-seq-learned-working-cap2016.txt	4	0.000	96	96	1.000 [0.962, 1.000]	true	not reached	96	96	8.982	1.000 [0.543, 1.000]	true
+records/p4-seq-learned-working-cap2016.txt	5	0.000	96	96	1.000 [0.962, 1.000]	true	not reached	96	96	8.982	1.000 [0.543, 1.000]	true
+records/p4-seq-learned-working-cap2016.txt	4	0.015	192	190	0.990 [0.963, 0.997]	true	not reached	192	190	6.351	0.990 [0.810, 1.000]	true
+records/p4-seq-learned-working-cap2016.txt	5	0.015	1056	932	0.883 [0.862, 0.901]	true	not reached	1056	932	2.805	0.883 [0.852, 0.908]	true
+readout-0la/p4-seq-learned-working-cap2016.txt	4	0.000	96	96	1.000 [0.962, 1.000]	true	not reached	96	96	8.982	1.000 [0.543, 1.000]	true
+readout-0la/p4-seq-learned-working-cap2016.txt	5	0.000	96	96	1.000 [0.962, 1.000]	true	not reached	96	96	8.982	1.000 [0.543, 1.000]	true
+readout-0la/p4-seq-learned-working-cap2016.txt	4	0.015	192	190	0.990 [0.963, 0.997]	true	not reached	192	190	6.351	0.990 [0.810, 1.000]	true
+readout-0la/p4-seq-learned-working-cap2016.txt	5	0.015	1056	935	0.885 [0.865, 0.903]	true	not reached	1056	935	2.805	0.885 [0.855, 0.910]	true
+rank-leak-s07/p4seq-learned-working-cap2016.txt	4	0.000	96	96	1.000 [0.962, 1.000]	true	not reached	96	96	8.982	1.000 [0.543, 1.000]	true
+rank-leak-s07/p4seq-learned-working-cap2016.txt	5	0.000	96	96	1.000 [0.962, 1.000]	true	not reached	96	96	8.982	1.000 [0.543, 1.000]	true
+rank-leak-s07/p4seq-learned-working-cap2016.txt	4	0.015	192	190	0.990 [0.963, 0.997]	true	not reached	192	190	6.351	0.990 [0.810, 1.000]	true
+rank-leak-s07/p4seq-learned-working-cap2016.txt	5	0.015	864	778	0.900 [0.879, 0.919]	true	not reached	864	778	3.062	0.900 [0.865, 0.927]	true
+held/p4seq-learned-working-cap2016.txt	4	0.000	480	480	1.000 [0.992, 1.000]	true	stopped	480	480	4.027	1.000 [0.967, 1.000]	true
+held/p4seq-learned-working-cap2016.txt	5	0.000	480	480	1.000 [0.992, 1.000]	true	stopped	480	480	4.027	1.000 [0.967, 1.000]	true
+held/p4seq-learned-working-cap2016.txt	4	0.015	672	660	0.982 [0.969, 0.990]	true	stopped	672	660	3.432	0.982 [0.955, 0.993]	true
+held/p4seq-learned-working-cap2016.txt	5	0.015	1440	1293	0.898 [0.881, 0.913]	true	stopped	1440	1293	2.467	0.898 [0.877, 0.916]	true
+aftercue/p4seq-learned-working-cap2016.txt	4	0.000	96	96	1.000 [0.962, 1.000]	true	not reached	96	96	8.982	1.000 [0.543, 1.000]	true
+aftercue/p4seq-learned-working-cap2016.txt	5	0.000	96	96	1.000 [0.962, 1.000]	true	not reached	96	96	8.982	1.000 [0.543, 1.000]	true
+aftercue/p4seq-learned-working-cap2016.txt	4	0.015	96	96	1.000 [0.962, 1.000]	true	not reached	96	96	8.982	1.000 [0.543, 1.000]	true
+aftercue/p4seq-learned-working-cap2016.txt	5	0.015	96	96	1.000 [0.962, 1.000]	true	not reached	96	96	8.982	1.000 [0.543, 1.000]	true
+aftercue/p4seq-learned-working-cap2016.txt	4	0.000	480	480	1.000 [0.992, 1.000]	true	stopped	480	480	4.027	1.000 [0.967, 1.000]	true
+aftercue/p4seq-learned-working-cap2016.txt	5	0.000	480	480	1.000 [0.992, 1.000]	true	stopped	480	480	4.027	1.000 [0.967, 1.000]	true
+aftercue/p4seq-learned-working-cap2016.txt	4	0.015	480	480	1.000 [0.992, 1.000]	true	stopped	480	480	4.027	1.000 [0.967, 1.000]	true
+aftercue/p4seq-learned-working-cap2016.txt	5	0.015	480	480	1.000 [0.992, 1.000]	true	stopped	480	480	4.027	1.000 [0.967, 1.000]	true

@@ -14,7 +14,7 @@ Re-scored at the default (`run-performance.sh aftercue`, `records/aftercue/`; se
 | P2(a) error shape, L = 5 to 7 | empty: no errors, so no displaced share and no near-neighbour share to score (the record prints NaN). This is a result about the model, not a failed test |
 | P2(b) bow | empty for the same reason: accuracy 1.000 at every position |
 | P3 no perseveration | holds: 0 perseverated, 0 intrusions, 0 did-not-stop, 0 over-length in all 12 cells; the 5 of 2000 late selections at L = 7 of the held run do not occur |
-| P4 repeated item | not met on plain input by the printed storage (0.000 [0.000, .008] at L = 4 and 5, both noise levels, 500 lists). Met through the front end: the hand-coded rank code and the learned front end are both 1.000 [.992, 1.000] at L = 4 and 5, noise 0 and .015 (500 lists); the sequential run stops at 96 lists per cell (half-width .019) at 1.000 [.962, 1.000] in all four learned cells |
+| P4 repeated item | not met on plain input by the printed storage (0.000 [0.000, .008] at L = 4 and 5, both noise levels, 500 lists). Met through the front end: the hand-coded rank code and the learned front end are both 1.000 [.992, 1.000] at L = 4 and 5, noise 0 and .015 (500 lists); the sequential run, with alpha spent across its blocks (lamina-026, below), stops at 480 lists per cell at 1.000 [.967, 1.000] in all four learned cells (it stopped at 96, 1.000 [.962, 1.000], under the fixed-1.96 rule) |
 | P1 to P3 through the learned front end | 1.000 [.998, 1.000] at L = 2 to 7, both noise levels, 0 perseverated, 0 intrusions, 0 over-length |
 | Figure 15 intervals | unchanged: the figure has no noise (all five within .5, below) |
 
@@ -37,7 +37,7 @@ any claim below except where marked.
 | P2(a) error shape, L = 5 to 7 | holds. Displaced share of item errors 1.000, .999 or better; displacements within two places 1.000 with lower bounds .991, .997, .999 against nulls .70, .60, .52 | within one place: 1.000, .987, .959 |
 | P2(b) bow (accuracy by position is higher at both ends) | met as scored at L = 5, 6, 7; not diagnostic | adjacent-swap null bowed in 200 of 200 replicates at every L; stored Y strictly decreasing; at 300 lists the curve is not bowed at L = 5 and 6 |
 | P3 no perseveration | holds. 0 perseverated, 0 intrusions, 0 over-length in 12 cells of 2000 lists (95% upper bound .0015 each) | 5 of 2000 lists at L = 7 with noise select the last item late (89 to 121 units); see P3 |
-| P4 repeated item | not met by the printed storage on plain input: exact 0.000 [0.000, 0.008] at L = 4, 5, with and without noise. Met through the learned front end (lamina-gq5): noise 0 1.000 [.962, 1.000] at L = 4 and 5 (96 lists each); noise .015 .990 [.963, .997] at L = 4 (192 lists) and .885 [.865, .903] at L = 5 (1056 lists; .883 [.862, .901] before lamina-0la) | a hand-supplied rank code gives 1.000 / .995 (L = 4), 1.000 / .900 (L = 5) on the same lists; distinct items give .985 and .896 |
+| P4 repeated item | not met by the printed storage on plain input: exact 0.000 [0.000, 0.008] at L = 4, 5, with and without noise. Met through the learned front end (lamina-gq5): noise 0 1.000 [.962, 1.000] at L = 4 and 5 (96 lists each); noise .015 .990 [.963, .997] at L = 4 (192 lists) and .885 [.865, .903] at L = 5 (1056 lists; .883 [.862, .901] before lamina-0la); under alpha spending (lamina-026) the same cells stop at 480, 480, 672 and 1440 lists and are all met, .898 [.877, .916] at L = 5 | a hand-supplied rank code gives 1.000 / .995 (L = 4), 1.000 / .900 (L = 5) on the same lists; distinct items give .985 and .896 |
 
 ## Tests in plain words
 
@@ -114,7 +114,8 @@ Rules, fixed here:
 - P4: lists of four and five with one nonadjacent repeat; noise 0 and .015; plain input through the front end ("learned"), with
   the plain and the hand rank-coded arms scored on the same lists. Sequential stopping: lists are added to a learned-arm cell in
   blocks of 96 until the half-width of the Wilson 95% interval of its exact-order rate is .02 or less, or 2016 lists (the
-  cap). The plain and rank arms are then run on the same first n lists.
+  cap). Corrected 2026-12-12 (lamina-026, "P4's stopping rule spends alpha", below): the interval at block j is taken at that block's
+  critical value, not at 1.96. The plain and rank arms are then run on the same first n lists.
 - P4 is met when, in all four learned cells: no performed item is perseverated, intruded or over-length; with noise 0 the
   exact-order point estimate is at least .95; with noise .015 the interval overlaps the held-out interval for a list of the same
   length without a repeat ([.979, .989] at L = 4 and [.882, .909] at L = 5). It is not met if any cell fails.
@@ -122,6 +123,55 @@ Rules, fixed here:
   estimate at least .95 for L <= 4 at both noise levels, zero perseverated and zero over-length trials in every cell). The plain
   path is not changed (`ListParseBitIdentityTest.DIGEST`, and the storage-side test with the performance path on).
 - 8 rank cells per item (`LEARNED_RANKS`), so a list of up to eight items; nothing is tuned between cells.
+
+## P4's stopping rule spends alpha (lamina-026, 2026-12-12)
+
+The rule above looked at the Wilson 95% interval at every block of 96 lists, up to 21 looks, and stopped at the first one narrow enough. Looking that often
+without paying for it makes the interval at the stop miss the true rate more than 5% of the time. The invariant tests of lamina-1zr measured it on Bernoulli
+streams (`ListParsePerformanceInvariantTest`, 4,000 studies per rate): the final interval missed the true rate in .062 [.055, .070] of studies at a rate of
+.95 (.050, .047 and .051 at .885, .8 and .5), and the overlap verdict against the held-out interval accepted a true rate of .85 in 428 of 4,000 studies
+(.107 [.098, .117]; it rejected a true .895 in 0).
+
+The correction is the one the capability harnesses took (lamina-x0u, e92600b): the interval at block j is Wilson at the critical value `KitSequential.zAtLooks`
+gives for looks at 96, 192, ..., 2016 lists. They come from the Lan-DeMets recursion for the spending function alpha(t) = 2 - 2 Phi(1.95996 / sqrt(t)), t = n / 2016
+(no second recursion is written for P4). The values run from 8.982 at 96 lists, 4.027 at 480, 3.432 at 672, 2.467 at 1440, to 2.170 at the cap. The study stops
+when the half-width of that interval is .02 or less, or at 2016 lists, and the interval that is reported is the one at the stop. Nothing else in the rule changes:
+the block, the half-width, the cap, the verdict (noise 0: point estimate at least .95; noise .015: the interval overlaps the held-out interval of the same length).
+`ListParsePerformanceHarness.stops`, `sequentialInterval` and `lookZ` carry it; the `p4seq` record prints each block's z.
+
+Error rates after the correction (same streams, 4,000 studies per rate): the final interval misses in .004 [.002, .006], .005 [.003, .007], .019 [.015, .023], .027 [.022, .032]
+and .030 [.025, .035] at rates .99, .95, .885, .8 and .5, all under .05 (the spending function is conservative). The verdict against [.882, .909]
+at L = 5 rejects a true .895 in 0 of 4,000 [0, .001] and still accepts a true .85 in 309 [.069, .086]. That last rate is the rule's, not the stopping's: an interval of half-width
+.02 around an estimate .012 high reaches .882, so a rate .032 under the held-out interval is accepted about one study in thirteen. Alpha spending lowers it from one in nine and does
+not remove it. Whether to tighten the overlap verdict is a change to a declared criterion and is not made here.
+
+The cost is lists. All-exact cells stop at 480 lists (block 5) instead of 96, a rate near .98 at 672, a rate near .9 at 1440 instead of 864.
+
+Re-scored (`records/p4-alpha-spending/rescored.tsv`; `ListParsePerformanceHarness p4rescore`). The current code reproduces the recorded held run exactly where they overlap
+(the counts of exact lists at each block of the L = 4 noise .015 cell, 95 of 96 and 190 of 192, and of the L = 5 noise .015 cell, 82, 167, 259, 349, 433, 521, 608, 695 and 778 at blocks 1 to 9, equal
+`records/rank-leak-s07/`), so the corrected runs are those lists continued: `run-performance.sh p4alpha` made `records/p4-alpha-spending/held/` and `records/p4-alpha-spending/aftercue/`.
+
+| reading | cell | before: stop, interval at z = 1.96, verdict | after: stop, interval at the look's z, verdict |
+|---|---|---|---|
+| held | L = 4, noise 0 | 96, 1.000 [.962, 1.000], met | 480, 1.000 [.967, 1.000] at z 4.027, met |
+| held | L = 5, noise 0 | 96, 1.000 [.962, 1.000], met | 480, 1.000 [.967, 1.000] at z 4.027, met |
+| held | L = 4, noise .015 | 192, .990 [.963, .997], met | 672, .982 [.955, .993] at z 3.432, met (overlaps [.979, .989]) |
+| held | L = 5, noise .015 | 864, .900 [.879, .919], met | 1440, .898 [.877, .916] at z 2.467, met (overlaps [.882, .909]) |
+| aftercue | L = 4, noise 0 | 96, 1.000 [.962, 1.000], met | 480, 1.000 [.967, 1.000] at z 4.027, met |
+| aftercue | L = 5, noise 0 | 96, 1.000 [.962, 1.000], met | 480, 1.000 [.967, 1.000] at z 4.027, met |
+| aftercue | L = 4, noise .015 | 96, 1.000 [.962, 1.000], met | 480, 1.000 [.967, 1.000] at z 4.027, met (overlaps the distinct-item 1.000 [.998, 1.000]) |
+| aftercue | L = 5, noise .015 | 96, 1.000 [.962, 1.000], met | 480, 1.000 [.967, 1.000] at z 4.027, met (same) |
+
+P4 stays met in every cell under both readings; what changes is the number of lists and the width of the interval. The plain arm scores 0.000 on the same first n lists in every cell (upper
+bounds .008, .008, .006 and .003 held; .008 aftercue) and the hand rank code is within .001 of the learned arm (.982 and .899 against .982 and .898 at noise .015 under held); no perseverated, intruded, did-not-stop or
+over-length trial in any cell. The aftercue noise .015 cells are scored against the aftercue distinct-item rate, 1.000 [.998, 1.000] at every length, not the held-out [.979, .989] and
+[.882, .909].
+
+The two older runs, `records/p4-seq-learned-working-cap2016.txt` and `records/readout-0la/p4-seq-learned-working-cap2016.txt`, were made by earlier code (their first blocks
+differ from the current ones: L = 5 noise .015 had 87 of 96 exact in both, against 82 now), so they cannot be continued. Under the corrected rule their trajectories end before it
+would stop (96, 96, 192 and 1056 lists), and their cells are not re-scored; at their last block the interval at that block's z (.883 [.852, .908] at 1056 lists, and .885 [.855, .910] in
+the readout-0la run) overlaps [.882, .909], which is not a verdict of the corrected rule. They stand as records of what those runs were. The figures quoted from them above and
+below as P4 results are superseded by the rows of this table, which were made under the current code.
 
 ## Equations
 
@@ -543,6 +593,8 @@ the cell. With it a repeated item performs like distinct items (the accuracies w
 length: .985 and .896), which says only that the performance circuit is indifferent to what the cells mean.
 
 #### With the item-order-rank front end (lamina-gq5)
+
+Stopping lists and intervals in this table are those of the fixed-1.96 rule; the corrected rule (lamina-026, "P4's stopping rule spends alpha") stops these cells at 480, 480, 672 and 1440 lists with the same verdicts.
 
 Rules declared above, held-out seed 20261212, `working()`, one nonadjacent repeat, sequential stopping at a Wilson half-width of
 .02 (`records/rank-leak-s07/p4seq-learned-working-cap2016.txt`, made after the rank map's leak was closed (lamina-s07); the runs before it are `records/readout-0la/p4-seq-learned-working-cap2016.txt` and `records/p4-seq-learned-working-cap2016.txt`; the noise of the arms is paired from lamina-s07 on, one draw per item shared by its rank cells; the plain and rank arms are scored on the same first n lists as the learned
