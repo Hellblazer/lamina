@@ -97,6 +97,8 @@ Old and new, same 30 draws:
 
 The two runs score the same lists on the same trained fields, so the equal counts are expected where the read-back saturates; what differs is the circuit and the plateau.
 
+Run 3 (`run3/`, rev 639fe00, which contains the FP32 change 823144f, chas, 2026-12-12) repeats run 2 on the same seeds and protocol with the store and recall in float (RDR-102, "State in FP32"). The rule stopped at block 3 with the same result: 300 of 300 exact, [.959, 1.000] at z 3.582, MET; held noise 300 of 300; frozen-field recognition 269 of 300; no control performed; no unsettled draw. `run3/draws.tsv` is identical to `run2/draws.tsv` in every column, every draw, so the move from double to float changed no committed chunk, no recognition and no replay.
+
 ## Result of the first design (superseded; run 1)
 
 The chunk layer was LIST PARSE's eq 5 cell over the item set of the committed KG14 chunk, cued with 2 x 2 m_J (departure 5 of the first design). Run 1 (`run1/`, rev f459fc2, chas, 2026-12-12), the declared protocol unchanged. The rule stopped at block 3: 300 of 300 lists exact, Wilson interval [.959, 1.000] at z 3.582

@@ -129,6 +129,8 @@ The vector outstar stays in listparse. `OutstarLaw` (K60) binds a law to a circu
 1 over a window and its Y is another circuit's, so the kit class does not fit without a kit change, and no second circuit needs the form yet. A K-record
 for it waits for one. The Gaussian of the interface noise is drawn in double (`Math.log`, `Math.cos`) before the loop and stored as float; it is setup, not a state update.
 
+The declared bar, rerun on the float code as run 3 (`docs/list-store-recall/run3/`, rev 639fe00 containing 823144f), gives the run 2 result exactly: 300 of 300, Wilson [.959, 1.000] at z 3.582, stopped at block 3, recognition 269 of 300, controls silent. Its `draws.tsv` matches run 2 in every column of every draw.
+
 ### Engineered departures
 
 1. The outstar's gate is KG14's commitment, not `f2(C_j)` (Gap 1).
