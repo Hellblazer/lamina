@@ -1,0 +1,37 @@
+test	setting	readout	k	n	rate	wilson_lo	wilson_hi	verdict	z
+W1 word chunk wins	D	END	150	150	1.000	0.936	1.000	PASS	3.208
+W3 backward effect, noise deterministic 1/5	D	END	125	125	1.000	0.910	1.000	PASS	3.525
+W3 backward effect, noise random per step	D	END	0	25	0.000	0.000	0.711	FAIL	7.840
+W2a restoration, noise deterministic 1/5	D	END	150	150	1.000	0.936	1.000	PASS	3.208
+W2a restoration, noise random per step	D	END	31	50	0.620	0.271	0.877	FAIL	5.544
+W1 word chunk wins	D	LEAD	150	150	1.000	0.936	1.000	PASS	3.208
+W3 backward effect, noise deterministic 1/5	D	LEAD	125	125	1.000	0.910	1.000	PASS	3.525
+W3 backward effect, noise random per step	D	LEAD	0	25	0.000	0.000	0.711	FAIL	7.840
+W2a restoration, noise deterministic 1/5	D	LEAD	150	150	1.000	0.936	1.000	PASS	3.208
+W2a restoration, noise random per step	D	LEAD	31	50	0.620	0.271	0.877	FAIL	5.544
+W2a restoration, noise deterministic 1/5	D	LEAD+order	150	150	1.000	0.936	1.000	PASS	3.208
+W2a restoration, noise random per step	D	LEAD+order	31	50	0.620	0.271	0.877	FAIL	5.544
+W1 word chunk wins	A	END	150	150	1.000	0.936	1.000	PASS	3.208
+W3 backward effect, noise deterministic 1/5	A	END	125	125	1.000	0.910	1.000	PASS	3.525
+W3 backward effect, noise random per step	A	END	0	25	0.000	0.000	0.711	FAIL	7.840
+W2a restoration, noise deterministic 1/5	A	END	150	150	1.000	0.936	1.000	PASS	3.208
+W2a restoration, noise random per step	A	END	17	50	0.340	0.102	0.699	FAIL	5.544
+W1 word chunk wins	A	LEAD	150	150	1.000	0.936	1.000	PASS	3.208
+W3 backward effect, noise deterministic 1/5	A	LEAD	194	200	0.970	0.913	0.990	PASS	2.845
+W3 backward effect, noise random per step	A	LEAD	0	25	0.000	0.000	0.711	FAIL	7.840
+W2a restoration, noise deterministic 1/5	A	LEAD	331	350	0.946	0.912	0.967	PASS	2.213
+W2a restoration, noise random per step	A	LEAD	29	50	0.580	0.244	0.856	FAIL	5.544
+W2a restoration, noise deterministic 1/5	A	LEAD+order	331	350	0.946	0.912	0.967	PASS	2.213
+W2a restoration, noise random per step	A	LEAD+order	29	50	0.580	0.244	0.856	FAIL	5.544
+W1 word chunk wins	P	END	150	150	1.000	0.936	1.000	PASS	3.208
+W3 backward effect, noise deterministic 1/5	P	END	125	125	1.000	0.910	1.000	PASS	3.525
+W3 backward effect, noise random per step	P	END	0	25	0.000	0.000	0.711	FAIL	7.840
+W2a restoration, noise deterministic 1/5	P	END	150	150	1.000	0.936	1.000	PASS	3.208
+W2a restoration, noise random per step	P	END	31	50	0.620	0.271	0.877	FAIL	5.544
+W1 word chunk wins	P	LEAD	150	150	1.000	0.936	1.000	PASS	3.208
+W3 backward effect, noise deterministic 1/5	P	LEAD	125	125	1.000	0.910	1.000	PASS	3.525
+W3 backward effect, noise random per step	P	LEAD	0	25	0.000	0.000	0.711	FAIL	7.840
+W2a restoration, noise deterministic 1/5	P	LEAD	150	150	1.000	0.936	1.000	PASS	3.208
+W2a restoration, noise random per step	P	LEAD	31	50	0.620	0.271	0.877	FAIL	5.544
+W2a restoration, noise deterministic 1/5	P	LEAD+order	150	150	1.000	0.936	1.000	PASS	3.208
+W2a restoration, noise random per step	P	LEAD+order	31	50	0.620	0.271	0.877	FAIL	5.544

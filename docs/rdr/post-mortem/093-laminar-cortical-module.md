@@ -6,8 +6,8 @@ RDR-093 proposed a laminar cortical library: role kernels per layer, pathway rec
 porting cARTWORD (Grossberg & Kazerounian 2011, eqs 4-20) term by term. The port was to be held to Figs 3-7.
 Quantitative misses were to be recorded as findings, not tuned away. The port is faithful at the printed
 readings; reading A, the production default from 2026-12-06 to 2026-12-12, is a fit. Since 970b471 (2026-12-12) the default is
-the print with OR-8's prose self term, which does better than reading A on the capability tests; reading A stays selectable,
-bit-identical, for the figure tests.
+the print with OR-8's prose self term, on RDR-100 decision 3 (a reading fitted to figures is not a ground for a default); reading A stays selectable,
+bit-identical, for the figure tests. The first reason, that the print does better than reading A on the capability tests, did not survive the second audit (lamina-d21, 2026-12-12): it rested on an end-of-run readout and on a pass proportion over harness jitter, and read as the claims read them the two readings have the same verdict on every claim.
 
 ## Implementation Status
 
@@ -50,9 +50,9 @@ follow-on's first circuit.
 - One by-eye target was wrong. Y_4 = Y_5 = 0.35 at 300 ms in Fig 6 digitizes to 0.286.
 - Random noise. The gates use the deterministic one-fifth-per-feature noise the paper calls equivalent to its per-step random
   noise (OR-5). Correction, 2026-12-12: it is not equivalent in outcome; it passes only on exact symmetry between the two rival chunks, and a relative bias of 1e-6 takes restoration at reading A from 50 of 50 to 43 of 50 (`docs/cartword/capability/README.md`, model properties). Under random noise at reading A, Fig 6 restores the word on 11 of 20 seeds and Fig 7 on 8 of 20;
-  19 seeds pick the same word in both figures, so the noise draw decides, not the final item; item 3 is
+  19 seeds pick the same word in both figures, so the noise draw decides, not the final item (the stimulus is not ambiguous: the circuit commits by 90 to 110 ms, before the final item has risen, see the 2026-12-12 revision of RDR-093); item 3 is
   perceived in Fig 7 on 12 of 20 seeds although only noise drives it. The paper's headline claim, restoration
-  from subsequent context, is not reproduced under its own stated noise protocol. It is an open miss.
+  from subsequent context, is not reproduced under its own stated noise protocol. It is an open miss. Revised 2026-12-12 (lamina-d21): it is a property of the printed circuit and of the figures, not of the port: the winner flips at a 1e-5 to 1e-4 relative excess in the rival's noise input at every reading, the paper's random noise differs by 6e-2 between the two middle items, and the figures hold the chunks level to 125 to 135 ms, which only symmetric noise does.
 - Eq 17's self term. The page images of the published PDF (checked 2026-12-06) show the equation on p. 454
   printing |J| f2(C Z) and the prose on p. 455 writing |J| f2(C) Z twice, so the paper disagrees with itself.
   The independent transcription had the equation right; the 2026-12-05 T2 page check misread it. Reading A

@@ -1,0 +1,36 @@
+source	setting	pair	max_abs_gap	peak_of_the_pair	gap_over_peak
+digitized Figs 6 and 7	-	X2 against X4	2.68e-03	0.143	0.019
+digitized Figs 6 and 7	-	X3 against X5	1.37e-03	0.104	0.013
+digitized Figs 6 and 7	-	X45 against X23	1.28e-03	0.078	0.016
+digitized Figs 6 and 7	-	CI2 against CI4	8.18e-03	0.578	0.014
+digitized Figs 6 and 7	-	CI3 against CI5	5.45e-03	0.596	0.009
+kit, independent random runs, median of 200	A	X2 against X4	9.32e-02	0.147	0.633
+kit, independent random runs in which each run's own word won, median of 45	A	X2 against X4	4.25e-03	0.147	0.029
+kit, one stream mapped onto the mirror features, median of 200	A	X2 against X4	3.73e-08	0.147	0.000
+kit, independent random runs, median of 200	A	X3 against X5	4.22e-02	0.113	0.373
+kit, independent random runs in which each run's own word won, median of 45	A	X3 against X5	2.62e-03	0.113	0.023
+kit, one stream mapped onto the mirror features, median of 200	A	X3 against X5	2.24e-08	0.113	0.000
+kit, independent random runs, median of 200	A	X45 against X23	6.72e-02	0.131	0.515
+kit, independent random runs in which each run's own word won, median of 45	A	X45 against X23	1.21e-03	0.131	0.009
+kit, one stream mapped onto the mirror features, median of 200	A	X45 against X23	3.17e-08	0.131	0.000
+kit, independent random runs, median of 200	A	CI2 against CI4	4.72e-01	0.568	0.832
+kit, independent random runs in which each run's own word won, median of 45	A	CI2 against CI4	2.23e-02	0.568	0.039
+kit, one stream mapped onto the mirror features, median of 200	A	CI2 against CI4	1.19e-07	0.568	0.000
+kit, independent random runs, median of 200	A	CI3 against CI5	3.79e-01	0.581	0.652
+kit, independent random runs in which each run's own word won, median of 45	A	CI3 against CI5	1.48e-02	0.581	0.026
+kit, one stream mapped onto the mirror features, median of 200	A	CI3 against CI5	1.79e-07	0.581	0.000
+kit, independent random runs, median of 200	D	X2 against X4	7.25e-02	0.140	0.516
+kit, independent random runs in which each run's own word won, median of 45	D	X2 against X4	3.57e-03	0.140	0.025
+kit, one stream mapped onto the mirror features, median of 200	D	X2 against X4	5.59e-08	0.140	0.000
+kit, independent random runs, median of 200	D	X3 against X5	4.58e-02	0.107	0.429
+kit, independent random runs in which each run's own word won, median of 45	D	X3 against X5	2.15e-03	0.107	0.020
+kit, one stream mapped onto the mirror features, median of 200	D	X3 against X5	3.73e-08	0.107	0.000
+kit, independent random runs, median of 200	D	X45 against X23	5.49e-02	0.128	0.429
+kit, independent random runs in which each run's own word won, median of 45	D	X45 against X23	1.40e-03	0.128	0.011
+kit, one stream mapped onto the mirror features, median of 200	D	X45 against X23	4.47e-08	0.128	0.000
+kit, independent random runs, median of 200	D	CI2 against CI4	4.55e-01	0.577	0.789
+kit, independent random runs in which each run's own word won, median of 45	D	CI2 against CI4	2.08e-02	0.577	0.036
+kit, one stream mapped onto the mirror features, median of 200	D	CI2 against CI4	2.38e-07	0.577	0.000
+kit, independent random runs, median of 200	D	CI3 against CI5	3.73e-01	0.562	0.664
+kit, independent random runs in which each run's own word won, median of 45	D	CI3 against CI5	3.10e-02	0.562	0.055
+kit, one stream mapped onto the mirror features, median of 200	D	CI3 against CI5	4.47e-07	0.562	0.000

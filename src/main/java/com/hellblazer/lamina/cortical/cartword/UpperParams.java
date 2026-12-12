@@ -12,14 +12,14 @@ package com.hellblazer.lamina.cortical.cartword;
  *     transmitter outside f2 ({@code chunkSelfGateOutside} true); the printed alternative is
  *     {@code |J| f2([C^L_J Z^L_J]+)}, the transmitter inside. The text supports the first. Measured on the capability
  *     tests (docs/cartword/capability/README.md, "The default reading") it is the one open reading that helps
- *     the paper's own claims (W2c 42 of 50 against 39 for the literal print).
+ *     the paper's own claims (W2c 42 of 50 against 39 for the literal print; as revised 2026-12-12 the W2c comparison was a pass proportion over harness jitter, and the boundary holds past the paper's 100 ms at all three readings).
  * <li>OR-18, eq 19's habituative gate Z^L depleted by the raw {@code C^L_J} as printed ({@code chunkGateThresholded} false).
  * </ul>
  * {@link #readingA()} is the reading RDR-093 selected, fitted to the digitized figure traces: the same circuit with
  * OR-18 thresholded, Z^L depleted by {@code [C^L_J - gamma_L]+}, the pattern eqs 7 and 9 use, and the input amplitude
  * {@link CartwordProtocol#READING_A_AMPLITUDE} (OR-2, 0.05, fitted pulse by pulse to the digitized F traces). Both
- * were chosen to fit figures, which RDR-100 forbids as a ground for a default, and each does worse than the print on the
- * paper's own claims; A stays selectable as the recorded historical reading and is bit for bit what it was
+ * were chosen to fit figures, which RDR-100 forbids as a ground for a default; the claim that each does worse than the print on the
+ * paper's own claims did not survive the audit of 2026-12-12 (capability README, "The default reading"). A stays selectable as the recorded historical reading and is bit for bit what it was
  * (CartwordBitIdentityTest). {@link #printed()} is the literal print, OR-8's alternative included. OR-6 ({@code rectifyChunkSignals}) and
  * OR-7 ({@code maskingIncludesSelf}) are the same in all three: they were selected at the printed readings, and the flips that
  * perceive nothing (rectification off, or K = J included) are recorded from A and from the print.

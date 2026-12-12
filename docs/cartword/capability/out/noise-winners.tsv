@@ -1,0 +1,4 @@
+setting	n	end_winner_word_chunk	end_winner_rival_chunk	end_winner_singleton_of_word_items	end_winner_singleton_of_rival_items	event_word_leads_with_final	event_and_not_end_winner	mean_ms_singleton_takes_over
+D	100	51	49	0	0	51	0	NaN
+A	100	28	52	0	20	48	20	485
+P	100	51	49	0	0	51	0	NaN

@@ -30,7 +30,7 @@ amplitude 0.05 and OR-18's Z^L depleted by [C^L - gamma_L]+. It was fitted to th
 figure-fitted reading: the digitized-figure tests (`CartwordProbeTest`, `CartwordFig3Test`, `CartwordFigs567Test`, `CartwordFidelityTest`) run at it, and
 its trajectory is bit-identical to the one it always had (`CartwordBitIdentityTest`). The literal print (amplitude 0.1, |J| f2([C^L Z^L]+),
 Z^L depleted by C^L) is `UpperParams.printed()` with `CartwordProtocol.PRINTED_AMPLITUDE`, and a run parameter of the probe (`export.py <dir> printed`).
-Why the default moved is in `capability/README.md` ("The default reading") and in RDR-093's amendment of 2026-12-12.
+Why the default moved is in `capability/README.md` ("The default reading") and in RDR-093's amendment of 2026-12-12, as revised the same day: the first reason, that the fitted readings do worse on the paper's claims, rested on a readout and a jittered W2c that the second audit replaced; the default stays on RDR-100 decision 3.
 
 Digitizing notes. Colours: items and singleton chunks 1, 2, 3 blue, green, red (Figs 3, 5, 6); Fig 7 items
 1, 4, 5 blue, cyan, magenta; chunk 6 ("1-2-3") yellow, chunk 7 ("1-4-5") dark grey. Percept onsets and

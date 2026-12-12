@@ -407,4 +407,101 @@ class CartwordCapabilityTest {
         }
         assertTrue(rows >= 100 && rescored >= 40 && rerun >= 20 && deterministic >= 4, rows + " rows, " + rescored + " rescored, " + rerun + " to rerun, " + deterministic + " deterministic");
     }
+
+    // ------------------------------------------------------------------ lamina-d21: the event readout, the percept order, the new records
+
+    /** A percept order of item 1, then the middle item, then the final item; a missing percept (first crossing -1) or a tie fails. */
+    @Test
+    void perceivedInOrderNeedsItem1ThenTheMiddleItemThenTheFinalItem() {
+        CartwordCapability.Trial t = new CartwordCapability.Trial();
+        t.word = CartwordCapability.WORD_A;
+        float[][] cases = {{5f, 20f, 40f}, {5f, 40f, 20f}, {20f, 5f, 40f}, {5f, -1f, 40f}, {5f, 20f, -1f}, {-1f, 20f, 40f}, {5f, 20f, 20f}};
+        boolean[] expected = {true, false, false, false, false, false, false};
+        for (int k = 0; k < cases.length; k++) {
+            CartwordCapability.Obs o = new CartwordCapability.Obs();
+            o.firstCross[0] = cases[k][0];
+            o.firstCross[1] = cases[k][1];
+            o.firstCross[2] = cases[k][2];
+            assertEquals(expected[k], CartwordCapability.perceivedInOrder(o, t), "first crossings " + java.util.Arrays.toString(cases[k]));
+        }
+    }
+
+    /** Every restoration of the first 100 trials of the declared streams, both noises, at D, A and P, perceives items in order (the audit found it so; the check is for a future change). */
+    @Test
+    void everyRestoredTrialPerceivesItem1ThenTheMiddleThenTheFinalItem() {
+        int restored = 0;
+        for (String name : new String[] {"D", "A", "P"}) {
+            CartwordCapability.Setting s = CartwordCapability.named(name);
+            for (CartwordCapability.Noise noise : new CartwordCapability.Noise[] {CartwordCapability.Noise.DET, CartwordCapability.Noise.RANDOM}) {
+                CartwordCapability.Trial[] tr = CartwordCapability.draw("W2" + noise, 0, 100, (r, i) -> CartwordCapability.word(r, i % 2, noise, false, 0));
+                CartwordCapability.Obs[] o = CartwordCapability.run(s, tr, CartwordCapability.HORIZON_MS, false);
+                for (int i = 0; i < tr.length; i++) {
+                    if (!CartwordCapability.restored(o[i], tr[i], s.gammaL())) continue;
+                    restored++;
+                    assertTrue(CartwordCapability.perceivedInOrder(o[i], tr[i]), name + " " + noise + " trial " + i);
+                }
+            }
+        }
+        assertTrue(restored > 400, "non-vacuity: " + restored + " restorations were checked");
+    }
+
+    private static List<String[]> rows(String file) throws IOException {
+        Path out = Path.of("docs/cartword/capability/out/" + file);
+        assertTrue(Files.exists(out), "recorded in " + out);
+        List<String> lines = Files.readAllLines(out);
+        return lines.subList(1, lines.size()).stream().map(l -> l.split("\t")).toList();
+    }
+
+    /** The readout rescoring: every row follows from its counts at the z of its look, and the end-of-run rows are the earlier records' rows. */
+    @Test
+    void theReadoutRescoreFollowsFromItsCountsAndItsEndRowsAreTheEarlierRecords() throws IOException {
+        java.util.Map<String, String> earlier = new java.util.HashMap<>();
+        for (String file : List.of("verdicts-default.tsv", "verdicts-corrected.tsv")) {
+            for (String[] f : rows(file)) earlier.put(f[0] + "|" + f[1], f[2] + "/" + f[3]);
+        }
+        int n = 0, ends = 0, matched = 0;
+        java.util.Set<String> readouts = new java.util.HashSet<>();
+        for (String[] f : rows("readout-rescore.tsv")) {
+            int k = Integer.parseInt(f[3]), m = Integer.parseInt(f[4]);
+            double z = Double.parseDouble(f[9]);
+            double[] w = CartwordCapability.wilson(k, m, z);
+            assertEquals(Double.parseDouble(f[6]), w[0], 0.0006, String.join("\t", f));
+            assertEquals(Double.parseDouble(f[7]), w[1], 0.0006, String.join("\t", f));
+            assertEquals(w[0] >= CartwordCapability.BAR ? "PASS" : w[1] < CartwordCapability.BAR ? "FAIL" : "inconclusive", f[8], String.join("\t", f));
+            int size = f[0].startsWith("W3") ? CartwordCapability.ROUND / 2 : CartwordCapability.ROUND;
+            assertEquals(CartwordCapability.looks(size)[m / size - 1], z, 0.0006, String.join("\t", f));
+            readouts.add(f[2]);
+            n++;
+            if (f[2].equals("END")) {
+                ends++;
+                String old = earlier.get(f[0] + "|" + f[1]);
+                if (old != null) {
+                    matched++;
+                    assertEquals(old, k + "/" + m, "the end-of-run reading reproduces the earlier record: " + f[0] + " " + f[1]);
+                }
+            }
+        }
+        assertEquals(java.util.Set.of("END", "LEAD", "LEAD+order"), readouts);
+        assertEquals(3 * (5 + 5 + 2), n, "five claims at two readouts, and W2a twice more with the order, at three settings");
+        assertEquals(15, ends);
+        assertEquals(15, matched, "every end-of-run row is also in an earlier record");
+    }
+
+    /** The harness as it is since lamina-d21 (no W2c row): every row follows from its counts at its look's z. */
+    @Test
+    void verdictsOfTheEventReadoutFollowFromTheirCounts() throws IOException {
+        int n = 0, w2c = 0;
+        for (String[] f : rows("verdicts-readout.tsv")) {
+            int k = Integer.parseInt(f[2]), m = Integer.parseInt(f[3]);
+            double z = Double.parseDouble(f[8]);
+            double[] w = CartwordCapability.wilson(k, m, z);
+            assertEquals(Double.parseDouble(f[5]), w[0], 0.0006, String.join("\t", f));
+            assertEquals(Double.parseDouble(f[6]), w[1], 0.0006, String.join("\t", f));
+            assertEquals(w[0] >= CartwordCapability.BAR ? "PASS" : w[1] < CartwordCapability.BAR ? "FAIL" : "inconclusive", f[7], String.join("\t", f));
+            if (f[0].startsWith("W2c")) w2c++;
+            n++;
+        }
+        assertEquals(27, n, "nine tests at three settings");
+        assertEquals(0, w2c, "W2c is scored by its boundary");
+    }
 }

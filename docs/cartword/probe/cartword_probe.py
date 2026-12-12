@@ -24,6 +24,7 @@ def kern(selfinc):
             if k==j and not selfinc: continue
             K[j,k]=J[k]*(1+len(masks[j]&masks[k]))
     return K/K.sum(1,keepdims=True)
+BIAS=[0.0]
 def hab(Z,s): return eps*(1-Z)-Z*(lam*s+mu*s*s)
 def run(protocol, ms_per_unit=20., rect=True, selfinc=True, selfarg='C', zlrect=False, noise='mean', dt=.0025, T=600., seed=1, topdown=1., amp=.05, zldrive='gL'):
     rng=np.random.default_rng(seed); Kn=kern(selfinc)
@@ -35,7 +36,7 @@ def run(protocol, ms_per_unit=20., rect=True, selfinc=True, selfarg='C', zlrect=
         for (lo,hi,item) in protocol:
             if lo<=tms<hi:
                 if item=='*':
-                    if noise=='mean': I+=amp/5
+                    if noise=='mean': I+=amp/5; I[3]+=amp/5*BIAS[0]  # BIAS[0] is the relative excess of item 4's noise input (lamina-d21); 0 adds exactly nothing
                     else: I[rng.integers(5)]+=amp
                 else: I[item]+=amp
         G=1. if pos(CL-gL).sum()>0 else 0.

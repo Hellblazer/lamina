@@ -24,6 +24,22 @@ import com.hellblazer.lamina.cortical.laminart.KitSequential;
  * a PASS at a true proportion of the bar was 0.062 with rounds of 50 and 0.075 with rounds of 25 pairs, against 0.025).
  * Trial i of test T is drawn from a seed mixed from T and i alone, so a longer run contains the shorter one.
  *
+ * <p>Readout (lamina-d21). A chunk "wins" when the word's chunk leads while the final item resonates ({@link Readout#LEAD}): at some whole ms it is
+ * the largest C^L and above gamma_L while C^I of the final item is above the percept threshold. W1, W2a and W3 read the largest C^L at the end of the
+ * run ({@link Readout#END}) until lamina-d21, which measures how long the lead lasts and so depends on the stop time; W2c had been moved to the lead
+ * reading in lamina-x0u and is now scored by its deterministic onset boundary ({@link CartwordOnsetBoundary}) instead of a pass proportion over
+ * this harness's jittered timing, whose score is the distribution function of the jitter at the model's boundary. W2a also needs the percept order
+ * (item 1, then the middle item, then the final item).
+ *
+ * <p>The print does not reproduce its own figures under its own random noise (lamina-d21). W2a-R and W3-R fail at D, A and P and at half the step as a
+ * property of the printed circuit: chunks 6 and 7 start from a symmetric state, the antisymmetric mode grows tenfold every 7 to 8 ms from 70 ms, and
+ * the circuit commits by 90 to 110 ms, before the final item's working-memory activity can decide. The winner flips at a 1e-5 to 1e-4 relative excess
+ * in the rival's noise input, and the paper's random noise differs by 6e-2 between the two middle items. The deterministic noise passes because chunks
+ * 6 and 7 do bit-identical arithmetic, and the paper's Figs 6 and 7, whose chunks are level to 125 to 135 ms, were run with symmetric noise.
+ * {@link CartwordNoiseAsymmetry} measures it; docs/cartword/capability/README.md has the records. Following the rule that where the printed model does
+ * not reproduce its figure the class and the RDR say so, these two rows are expected FAIL and are recorded as properties of the print, not as defects of
+ * the port. W4b is outside the paper's claims; W4c holds by construction and pins the code.
+ *
  * <p>Run: {@code CartwordCapability SETTINGS OUTFILE [THREADS]} where SETTINGS is a comma list of setting names.
  */
 public final class CartwordCapability {
@@ -165,7 +181,7 @@ public final class CartwordCapability {
         float driveAtFinal; // 0.1 (X2 - X4) + 0.05 (X3 - X5) when the final item starts: positive favours chunk 6
         float maxExceed; // largest excursion outside the declared bounds
         boolean nonFinite;
-        /** W2c's reading: at some whole ms the word's chunk was the largest C^L and above gamma_L while C^I of the final item was above the percept threshold. */
+        /** The lead reading: at some whole ms the word's chunk was the largest C^L and above gamma_L while C^I of the final item was above the percept threshold. */
         boolean wordLeadsWithFinal;
         Obs() {
             java.util.Arrays.fill(firstCross, -1f);
@@ -427,21 +443,38 @@ public final class CartwordCapability {
         return o.winner() == chunk && o.clEnd[chunk] > gammaL;
     }
 
+    /**
+     * What counts as the word's chunk winning. END is the first record's reading, the largest C^L when the run stops; LEAD is the paper's
+     * claim, the chunk most active while the final item resonates, which is an event of the first few hundred ms and does not move with the stop time.
+     */
+    enum Readout {END, LEAD}
+
+    /** The readout every scored claim uses since lamina-d21. */
+    static final Readout READOUT = Readout.LEAD;
+
+    static boolean wins(Obs o, Trial t, float gammaL, Readout r) {
+        return r == Readout.END ? largestIs(o, chunkOf(t.word), gammaL) : o.wordLeadsWithFinal;
+    }
+
     static int chunkOf(int word) {
         return word == WORD_A ? CHUNK_OF_WORD_A : CHUNK_OF_WORD_B;
     }
 
-    /** W1: the presented word's chunk is the largest of the seven at 600 ms; both words, jittered timing. */
+    /** W1: the presented word's chunk leads while the final item resonates; both words, jittered timing. */
     static Claim w1() {
+        return w1(READOUT);
+    }
+
+    static Claim w1(Readout readout) {
         return (s, from, diag) -> {
             Trial[] tr = draw("W1", from, ROUND, (r, i) -> {
                 Trial t = word(r, i % 2, Noise.NONE, false, 0);
                 return t;
             });
             Obs[] o = run(s, tr, HORIZON_MS, false);
-            int k = 0, a = 0, bw = 0;
+            int k = 0;
             for (int i = 0; i < ROUND; i++) {
-                boolean ok = largestIs(o[i], chunkOf(tr[i].word), s.gammaL());
+                boolean ok = wins(o[i], tr[i], s.gammaL(), readout);
                 if (ok) k++;
                 else diag.append("w").append(tr[i].word).append("->c").append(o[i].winner() + 1).append(' ');
             }
@@ -449,24 +482,41 @@ public final class CartwordCapability {
         };
     }
 
-    /** True when the trial restored its word: chunk largest, middle item perceived, the rival word's items not. */
+    /** True when the trial restored its word: the chunk wins, the middle item is perceived, the rival word's items are not. */
     static boolean restored(Obs o, Trial t, float gammaL) {
+        return restored(o, t, gammaL, READOUT);
+    }
+
+    static boolean restored(Obs o, Trial t, float gammaL, Readout readout) {
         int[] w = WORDS[t.word], rival = WORDS[1 - t.word];
-        if (!largestIs(o, chunkOf(t.word), gammaL)) return false;
+        if (!wins(o, t, gammaL, readout)) return false;
         if (o.firstCross[w[1]] < 0f) return false;
         return o.firstCross[rival[1]] < 0f && o.firstCross[rival[2]] < 0f;
     }
 
-    /** W2a: noise replaces the middle item; the word is restored. */
+    /** The percept order of a restoration: item 1 is perceived, then the middle item, then the final item. */
+    static boolean perceivedInOrder(Obs o, Trial t) {
+        int[] w = WORDS[t.word];
+        float f1 = o.firstCross[w[0]], f2 = o.firstCross[w[1]], f3 = o.firstCross[w[2]];
+        return f1 >= 0f && f1 < f2 && f2 < f3; // a missing percept is -1, so it fails one of the three
+    }
+
+    /** W2a: noise replaces the middle item; the word is restored, and perceived in order (items 1, middle, final). */
     static Claim w2(Noise noise) {
+        return w2(noise, READOUT, true);
+    }
+
+    static Claim w2(Noise noise, Readout readout, boolean ordered) {
         return (s, from, diag) -> {
             Trial[] tr = draw("W2" + noise, from, ROUND, (r, i) -> word(r, i % 2, noise, false, 0));
             Obs[] o = run(s, tr, HORIZON_MS, false);
-            int k = 0, chunk = 0, mid = 0, rivalFree = 0, lead = 0, leadWon = 0, pairWon = 0, driveWon = 0;
+            int k = 0, chunk = 0, mid = 0, rivalFree = 0, inOrder = 0, lead = 0, leadWon = 0, pairWon = 0, driveWon = 0;
             for (int i = 0; i < ROUND; i++) {
-                if (restored(o[i], tr[i], s.gammaL())) k++;
+                boolean ok = restored(o[i], tr[i], s.gammaL(), readout);
+                if (ok && perceivedInOrder(o[i], tr[i])) inOrder++;
+                if (ok && (!ordered || perceivedInOrder(o[i], tr[i]))) k++;
                 int[] w = WORDS[tr[i].word], rv = WORDS[1 - tr[i].word];
-                if (largestIs(o[i], chunkOf(tr[i].word), s.gammaL())) chunk++;
+                if (wins(o[i], tr[i], s.gammaL(), readout)) chunk++;
                 if (o[i].firstCross[w[1]] >= 0f) mid++;
                 if (o[i].firstCross[rv[1]] < 0f && o[i].firstCross[rv[2]] < 0f) rivalFree++;
                 if (o[i].leadAtFinal == chunkOf(tr[i].word)) lead++;
@@ -477,8 +527,8 @@ public final class CartwordCapability {
                     if (o[i].winner() == driveLead) driveWon++;
                 }
             }
-            diag.append(String.format("chunkWins %d/%d, midPerceived %d, rivalSilent %d, chunkLeadingAtFinalOnset %d, winnerWasLeadAtFinalOnset %d, winnerIsChunk6or7 %d, ofThoseWinnerWasWeightedDriveLead %d; ",
-                                      chunk, ROUND, mid, rivalFree, lead, leadWon, pairWon, driveWon));
+            diag.append(String.format("chunkWins %d/%d, midPerceived %d, rivalSilent %d, restoredInOrder %d, chunkLeadingAtFinalOnset %d, winnerWasLeadAtFinalOnset %d, winnerIsChunk6or7 %d, ofThoseWinnerWasWeightedDriveLead %d; ",
+                                      chunk, ROUND, mid, rivalFree, inOrder, lead, leadWon, pairWon, driveWon));
             return new int[] {k, ROUND};
         };
     }
@@ -506,7 +556,10 @@ public final class CartwordCapability {
     }
 
     /**
-     * W2c: silence replaces the middle item and the word's chunk drives the resonance of the items on either side of it (Sec. IV C: the 1-2-3
+     * W2c over this harness's jittered timing: a diagnostic, not a scored claim since lamina-d21. Its pass proportion is the distribution
+     * function of the jitter (final onset d1 + g1 + d2 + g2, d in 40-60 ms, g in 0-10 ms) at the model's deterministic boundary, so it says how
+     * often the draw lands before the boundary and nothing about the claim; {@link CartwordOnsetBoundary} measures the boundary and sets it against
+     * the paper's 100 ms. The claim: silence replaces the middle item and the word's chunk drives the resonance of the items on either side of it (Sec. IV C: the 1-2-3
      * chunk "becomes the most active cell" and its feedback gives a resonance of items 1 and 3 with a break). Pass: at some whole ms the word's
      * chunk is the largest C^L and above gamma_L while C^I of the final item is above the percept threshold, and the middle item is never
      * perceived. Until lamina-x0u W2c read the largest C^L at 600 ms, which measures how long the chunk's lead lasts and so depends on the
@@ -551,6 +604,10 @@ public final class CartwordCapability {
      * 2i+1 share timings and the noise stream; they differ in the final item only.
      */
     static Claim w3(Noise noise) {
+        return w3(noise, READOUT);
+    }
+
+    static Claim w3(Noise noise, Readout readout) {
         return (s, from, diag) -> {
             int pairs = ROUND / 2;
             Trial[] tr = w3Trials(noise, from, pairs);
@@ -558,12 +615,12 @@ public final class CartwordCapability {
             int k = 0, same = 0, late = 0, lateOf = 0;
             for (int p = 0; p < pairs; p++) {
                 Obs a = o[2 * p], b = o[2 * p + 1];
-                boolean ra = restored(a, tr[2 * p], s.gammaL()), rb = restored(b, tr[2 * p + 1], s.gammaL());
+                boolean ra = restored(a, tr[2 * p], s.gammaL(), readout), rb = restored(b, tr[2 * p + 1], s.gammaL(), readout);
                 if (ra && rb) k++;
                 if (a.winner() == b.winner()) same++;
                 for (int q : new int[] {2 * p, 2 * p + 1}) {
                     int mid = WORDS[tr[q].word][1];
-                    if (restored(o[q], tr[q], s.gammaL())) {
+                    if (restored(o[q], tr[q], s.gammaL(), readout)) {
                         lateOf++;
                         if (o[q].firstCross[mid] >= tr[q].finalOnset) late++;
                     }
@@ -591,7 +648,10 @@ public final class CartwordCapability {
         };
     }
 
-    /** W4b: a noise burst alone (50 ms, random or deterministic) leaves every chunk at or below gamma_L. */
+    /**
+     * W4b: a noise burst alone (50 ms, random or deterministic) leaves every chunk at or below gamma_L. Outside the paper's claims (lamina-d21): the paper says
+     * only that noise gives a small response in the item layer (Sec. IV D 1), so this is a measurement of the circuit and not a miss; the row is kept as a record.
+     */
     static Claim w4NoChunkFromNoise() {
         return (s, from, diag) -> {
             Trial[] tr = draw("W4N", from, ROUND, (r, i) -> noiseOnly(r, i % 2 == 0 ? Noise.RANDOM : Noise.DET));
@@ -610,7 +670,11 @@ public final class CartwordCapability {
         };
     }
 
-    /** W4c: with no input every state stays exactly at its start for 1500 ms (one deterministic run, reported as n = 1). */
+    /**
+     * W4c: with no input every state stays exactly at its start for 1500 ms (one deterministic run, reported as n = 1). A regression pin and not a claim
+     * about the model: zero activities with unit gates are a fixed point of every printed term, so a correct circuit passes by construction and the
+     * test can only fail on a term with a constant source (a bias or a floor that is not zero at rest).
+     */
     static Claim w4Rest() {
         return (s, from, diag) -> {
             CartwordCircuit c = s.circuit().apply(1);
@@ -631,7 +695,7 @@ public final class CartwordCapability {
             add(t, "W2a restoration, noise deterministic 1/5", s, w2(Noise.DET));
             add(t, "W2a restoration, noise random per step", s, w2(Noise.RANDOM));
             add(t, "W2b silence, middle item never perceived", s, w2Silence());
-            add(t, "W2c silence, word chunk still wins", s, w2SilenceChunk());
+            // W2c is scored by its onset boundary (CartwordOnsetBoundary), not by a pass proportion over this harness's jitter
             add(t, "W3 backward effect, noise deterministic 1/5", s, w3(Noise.DET));
             add(t, "W3 backward effect, noise random per step", s, w3(Noise.RANDOM));
             add(t, "W4a bounded and finite", s, w4Bounded());
