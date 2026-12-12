@@ -32,8 +32,9 @@ import com.hellblazer.lamina.cortical.pathway.Term;
  * a modern Hopfield retrieval (Ramsauer et al. 2020, ICLR 2021, "Hopfield Networks is All You Need", master
  * inequality (302): a pattern at separation Δ is retrieved when {@code Δ ≥ (1/β) ln(2 N² β M²) + 2/(β N)}, so
  * {@code β ≈ 2 ln N / Δ}; here Δ is g's ceiling {@code g(1) = 1/2}, c being held below 1 by eq 6's shunt). At
- * {@code κ = 0} the pool is the printed arithmetic mean over K ≠ J. K = J is excluded: a sharp pool would make a
- * chunk's own g the pool and the chunk would inhibit itself. The gains are the field's own {@link Kg14Params}.
+ * {@code κ = 0} the pool is the arithmetic mean over K ≠ J. That is the printed rule with K = J left out:
+ * {@link Printed} (eq 6) sums over every K including J, so the pool at κ = 0 is a departure from the print in that one term. K = J is
+ * excluded here because a sharp pool would make a chunk's own g the pool and the chunk would inhibit itself. The gains are the field's own {@link Kg14Params}.
  * Krotov and Hopfield 2016 (dense associative memory) is the same family of retrieval rule.
  */
 public sealed interface Kg14Selection {

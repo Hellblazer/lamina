@@ -38,7 +38,7 @@ public final class LaminartBoundary {
     public static final float OUTPUT_GAIN = 5.6f; // engineering: held-out squares, g_out (1.5 / median weakest link 0.267)
 
     /** The cap on settle time of the default boundary, in time units at dt 0.1 (the F3 rerun of 2026-12-10, lamina-y7q). */
-    public static final float CAP_T = 10000f; // engineering: the cap under which F3a held, 121 of 138
+    public static final float CAP_T = 10000f; // engineering: declared before the F3 rerun of 2026-12-10, at which 15 of 17 displays settle by it (F3a then scored 121 of 138)
 
     /**
      * The default boundary on a {@code rows x cols} lattice: the {@code core5-cg4} kit circuit ({@link LaminartCore5Cg4}) with
