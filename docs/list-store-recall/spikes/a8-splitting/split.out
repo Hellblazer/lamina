@@ -1,0 +1,10 @@
+assumption 8: operator splitting of eq 3's term against the same term inside layer 6's step
+2000 steps per unit: 139 members cued (8 draws, the committed chunks and one unlearned control each); the shipped recall and the SPLIT variant performed differently in 0;
+  SPLIT and FUSED performed differently in 0 (over the M, M = 0 and held-noise readouts); exact lists of 80: split 80, fused 80; held noise: split 80, fused 80;
+  M = 0 cues performing: split 0, fused 0; unlearned chunk performing: split 0, fused 0;
+  largest |Y split - Y fused| over every sampled quarter unit, item and member: 3.201e-05 (M), 3.201e-05 (held noise)
+4000 steps per unit: 139 members cued (8 draws, the committed chunks and one unlearned control each); the shipped recall and the SPLIT variant performed differently in 0;
+  SPLIT and FUSED performed differently in 0 (over the M, M = 0 and held-noise readouts); exact lists of 80: split 80, fused 80; held noise: split 80, fused 80;
+  M = 0 cues performing: split 0, fused 0; unlearned chunk performing: split 0, fused 0;
+  largest |Y split - Y fused| over every sampled quarter unit, item and member: 1.597e-05 (M), 1.597e-05 (held noise)
+dt halved (2000 against 4000 steps per unit), M readout: largest |Y(2000) - Y(4000)| split 9.559e-04, fused 9.506e-04; split at 2000 against fused at 4000 9.506e-04; members whose performed sequence changed with the step: 0
