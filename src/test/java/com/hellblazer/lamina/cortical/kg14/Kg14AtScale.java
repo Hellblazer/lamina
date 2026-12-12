@@ -156,7 +156,14 @@ public final class Kg14AtScale {
 
     // ------------------------------------------------------------------------------------------ a random sample of lists
 
-    /** The 95% Wilson score interval of {@code k} successes in {@code n}: {lower, upper}. */
+    /**
+     * The 95% Wilson score interval of {@code k} successes in {@code n}: {lower, upper}.
+     *
+     * <p>Over lists it is only as good as the lists are independent, and in this harness they are not: the field is unchanged by relabeling the
+     * items, so every list of one length in one draw has one outcome ({@link Kg14DrawOutcomes}). The sample and strata rows below carry it for
+     * the record; read a bound over {@code n} lists as a bound over the draws that hold them (one draw per row and length), and take
+     * intervals over draws from {@code summarize.py} (section DRAWS).
+     */
     static double[] wilson(int k, int n) {
         double z = 1.959963984540054; // engineering: the 97.5th percentile of the standard normal
         double p = (double) k / n, z2 = z * z;
@@ -166,7 +173,8 @@ public final class Kg14AtScale {
     }
 
     /**
-     * The one-sided 95% (Clopper-Pearson) upper bound of a failure rate with {@code failures} observed in {@code n}: the p
+     * The one-sided 95% (Clopper-Pearson) upper bound of a failure rate with {@code failures} observed in {@code n} (lists of one draw are replicas,
+     * see {@link #wilson}): the p
      * at which {@code P(X <= failures) = .05}, found by bisection on the binomial tail. {@code 1 - .05^(1/n)} when none.
      */
     static double failureUpperBound(int failures, int n) {

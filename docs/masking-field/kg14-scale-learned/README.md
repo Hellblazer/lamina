@@ -19,8 +19,7 @@ Phase B (the competition arms) is not part of this study.
 
 ## Verdict (2d430d4)
 
-Bar: exact pick on every scored list, Wilson lower bound of at least .95 per list length and field size. The structured baseline field (`base`) is exact on every scored list at n = 6 and 7
-(2,580 of 2,580 and 3,795 of 3,795) and fails at n = 8 and 9 at length 3 (40% of lists, every miss a superset: a chunk for the list plus one extra item) and at length 1 (20%); the failures are all-or-nothing by draw (two of five draws lose every length-3 list).
+Bar: exact pick on every scored list, Wilson lower bound of at least .95 per list length and field size. The structured baseline field (`base`) is scored per draw (see "The structured arms are scored per draw"): every list of one length in a draw has the same outcome, so its five draws are five trials at each length, not thousands. It has no miss in any draw at n = 6 and 7 (five draws cannot reach the bar; 5 of 5 gives a Wilson lower bound of .566), and at n = 8 and 9 it misses at length 3 in 2 of 5 draws (every list of the length, each a superset: a chunk for the list plus one extra item) and at length 1 in 1 of 5 draws (Wilson 95% for the exact rate over draws: .231 to .882 and .376 to .964).
 RDR-099's learner, trained at the field size, does not reach the bar: at n = 6 it picks 2,491 of 2,580 exactly and fails at length 3 (6.7% miss); at n = 7, after 6 passes and not settled,
 it fails at lengths 2, 3 and 4 and does worse than the baseline. Most of its misses are the same items in another order (886 of 971 at n = 6 and 7); the superset steal is nearly gone, and order confusion replaces it.
 n = 8 and 9 were not run for the learned arm (the cost rule: stop before runs that would take more than about 8 hours). A further n = 7 run to the plateau rule reached pass 18 before a host reboot ended it; its result is under "n = 7 to the plateau" below (2,902 of 3,795 exact).
@@ -48,7 +47,8 @@ Per field size n = 6, 7, 8, 9 (n items, one chunk per ordered list of 1 to 4 ite
 Per cell the lists are pooled over the five draws: at length 1 that is 30, 35, 40, 45 lists at n = 6 to 9; at length 4, 1,800 at n = 6 and 2,500 at
 n = 7 to 9. The draws are independent weight fields; the lists inside a draw are not independent trials (they share one field), so a Wilson
 interval over the pooled lists is narrower than the draw-to-draw spread supports. Reported as a convention, with the per-draw counts in the trial
-files.
+files. For the structured arms (`base`, `base-sn` and the continuity rows) the lists of one draw and length are replicas of one trial, not just
+dependent ones, and those arms are scored per draw (2026-12-12, below).
 
 The old hold-out's draws (seeds 0 to 4, the same four prefix lists at n = 6 to 9: 80 trials) are rescored for the baseline field as a second
 continuity row; it must reproduce 71 of 80 (`docs/masking-field/kg14-scale-study/summary.txt`).
@@ -94,7 +94,8 @@ Seeds: the start draw and the trial order are those of `Kg14CapabilityCalibrated
 Exact pick on every scored list, reported per list length and field size. A pass at a length and size is a Wilson 95% lower bound of at least .95
 on the exact rate, pooled over the five draws. A cell that has no miss but too few lists to reach .95 even when every pick is exact (length 1:
 30 to 45 lists, all exact gives .886 to .921) is reported as "no miss, underpowered", not as a pass. The count of misses is reported with every
-cell whatever the bar says.
+cell whatever the bar says. This is the declared rule for lists. For the structured arms it is applied to draws (2026-12-12, below): five draws
+can never reach .95, so a cell of those arms with no miss is "no miss in 5 draws, underpowered" at every length.
 
 ## Cost rule
 
@@ -161,45 +162,137 @@ owner's decision.
   chunks committed out of 1,099, 170 to 210 trials per pass ending with no winner).
 - Run on qwent (lab-m grant, `nxtest@qwent-test`); the first attempt on lab-l was not placed within 12 minutes because two other agents held lab-l.
 
+## 2026-12-12: the structured arms are scored per draw
+
+The structured field (`Kg14Fixture.field`: eq 8 with one Dirichlet r vector per list size, one chunk for every ordered list of 1 to 4 items over
+n items) and the working memory are unchanged by relabeling the items. A relabeling maps any list to any other list of the same length, and the
+field to itself. So within one draw every list of one length has the same outcome, the same class at the same step, and the lists are replicas
+of one trial. The first version of this record pooled them as independent lists; that was an evaluation defect, found in the kg14 audit
+(lamina-mi8).
+
+- Observed: at n = 8, seed 6, six different 3-item lists (0 1 2; 5 2 7; 7 6 0; 3 4 1; 6 0 5; 2 7 4) are each taken by a chunk of the list plus
+  one item at step 2177, and three different 1-item lists are each exact at step 2598. `Kg14DrawOutcomesTest.everyListOfOneLengthInADrawHasTheSameOutcome`
+  pins this.
+- Recorded: the 16,308 trial rows of `base` hold 80 cells (n, seed, length) and none has two outcomes; the same for `base-sn`, `base-c` and `base-sn-c`
+  (`tables.md` states it under each table). The `start` arm, whose weights are per chunk, has two outcomes in every one of its 80 cells, and `learn` is
+  trained per chunk: those arms are scored as lists, as before.
+- Scoring: `Kg14DrawOutcomes` takes the draw at one length as the unit and reports a Wilson interval over draws; `Kg14ScaleLearned report` uses it for
+  `base`, `base-sn`, `base-c` and `base-sn-c` and is unchanged for `start`, `learn` and `learn-sn` (their sections of `tables.md` are byte for byte
+  those of the committed `tables.md`, checked by diff). Five draws can show a miss and cannot show a pass: 5 of 5 gives a lower bound of .566, and 73 draws all exact are the fewest
+  that reach .95.
+- Effect on this record: the `base` rows of 2026-12-10 counted 16,300 lists where there are 80 draw-level cells; no result of a draw changed, and
+  the draws that fail are the same draws. What changed is how much they say:
+
+| row (n, length) | list-pooled, 2026-12-10 | per draw, 2026-12-12 |
+|---|---|---|
+| n 7, length 3 | 1,050 of 1,050 exact, miss rate [0, .0036], PASS | 5 of 5 draws exact, Wilson [.566, 1.000], no miss in 5 draws, underpowered |
+| n 6 and 7, all lists | 2,580 of 2,580 and 3,795 of 3,795, PASS | 5 of 5 draws exact at every length, [.566, 1.000], underpowered |
+| n 8, length 3 | 1,008 of 1,680 exact, 40.0% miss [.377, .424], FAIL | 3 of 5 draws exact, .600 [.231, .882], FAIL (draws 6 and 8) |
+| n 9, length 3 | 1,512 of 2,520 exact, 40.0% miss [.381, .419], FAIL | 3 of 5 draws exact, .600 [.231, .882], FAIL (draws 6 and 8) |
+| n 8, length 1 | 32 of 40 exact, 20.0% miss [.105, .348], FAIL | 4 of 5 draws exact, .800 [.376, .964], FAIL (draw 9) |
+| n 9, length 1 | 36 of 45 exact, 20.0% miss [.109, .338], FAIL | 4 of 5 draws exact, .800 [.376, .964], FAIL (draw 9) |
+| n 8 and 9, all lists | 3,820 of 4,500 and 4,408 of 5,425, FAIL | 2 of 5 draws exact at every length, .400 [.118, .769], FAIL (3 of 5 draws miss at some length) |
+| n 8 and 9, lengths 2 and 4 | exact, PASS | 5 of 5 draws exact, [.566, 1.000], underpowered |
+
+The old hold-out and the continuity rows (seeds 0 to 4 and 5 to 9, four prefix lists, one list per length and draw) were already draw-level: their
+counts (71 of 80, 74 of 80, CF-N 80 of 80 on both) stand. `base-sn` (CF-N): 5 of 5 draws exact at every length and size.
+
 ## Results
 
 Wilson 95% over lists pooled across the five draws (a convention; see Test set). `tables.md` has every arm, the per-draw counts and the miss classes;
 the trial files in `results/` have every list.
 
-### Baseline: the structured field, no learning (`base`, printed pool)
+### Baseline: the structured field, no learning (`base`, printed pool), scored per draw
 
-### base: the structured field (the lamina-8jf field), printed pool, no learning
+Wilson 95% over the five draws (seeds 5 to 9), one trial per draw and length; "lists" is the number of lists those draws hold, for the record.
+Misses are all +1 supersets. `tables.md` has the same tables for every structured arm.
 
-| n, length | lists | exact | misses | miss rate, Wilson 95% | superset +1 | other | bar (Wilson lower of exact >= .95) |
+| n, length | draws | draws all exact | draws all missed | draws mixed | exact rate over draws, Wilson 95% | lists in those draws | bar (Wilson lower of exact over draws >= .95) |
 |---|---|---|---|---|---|---|---|
-| n 6, length 1 | 30 | 30 | 0 | 0.0000 [0.0000, 0.1135] | 0 | 0 | no miss, underpowered (all exact gives lower 0.886) |
-| n 6, length 2 | 150 | 150 | 0 | 0.0000 [0.0000, 0.0250] | 0 | 0 | PASS |
-| n 6, length 3 | 600 | 600 | 0 | 0.0000 [0.0000, 0.0064] | 0 | 0 | PASS |
-| n 6, length 4 | 1800 | 1800 | 0 | 0.0000 [0.0000, 0.0021] | 0 | 0 | PASS |
-| n 6, all scored lists | 2580 | 2580 | 0 | 0.0000 [0.0000, 0.0015] | 0 | 0 | PASS |
-| n 7, length 1 | 35 | 35 | 0 | 0.0000 [0.0000, 0.0989] | 0 | 0 | no miss, underpowered (all exact gives lower 0.901) |
-| n 7, length 2 | 210 | 210 | 0 | 0.0000 [0.0000, 0.0180] | 0 | 0 | PASS |
-| n 7, length 3 | 1050 | 1050 | 0 | 0.0000 [0.0000, 0.0036] | 0 | 0 | PASS |
-| n 7, length 4 | 2500 | 2500 | 0 | 0.0000 [0.0000, 0.0015] | 0 | 0 | PASS |
-| n 7, all scored lists | 3795 | 3795 | 0 | 0.0000 [0.0000, 0.0010] | 0 | 0 | PASS |
-| n 8, length 1 | 40 | 32 | 8 | 0.2000 [0.1050, 0.3476] | 8 | 0 | FAIL |
-| n 8, length 2 | 280 | 280 | 0 | 0.0000 [0.0000, 0.0135] | 0 | 0 | PASS |
-| n 8, length 3 | 1680 | 1008 | 672 | 0.4000 [0.3768, 0.4236] | 672 | 0 | FAIL |
-| n 8, length 4 | 2500 | 2500 | 0 | 0.0000 [0.0000, 0.0015] | 0 | 0 | PASS |
-| n 8, all scored lists | 4500 | 3820 | 680 | 0.1511 [0.1409, 0.1619] | 680 | 0 | FAIL |
-| n 9, length 1 | 45 | 36 | 9 | 0.2000 [0.1090, 0.3382] | 9 | 0 | FAIL |
-| n 9, length 2 | 360 | 360 | 0 | 0.0000 [0.0000, 0.0106] | 0 | 0 | PASS |
-| n 9, length 3 | 2520 | 1512 | 1008 | 0.4000 [0.3810, 0.4193] | 1008 | 0 | FAIL |
-| n 9, length 4 | 2500 | 2500 | 0 | 0.0000 [0.0000, 0.0015] | 0 | 0 | PASS |
-| n 9, all scored lists | 5425 | 4408 | 1017 | 0.1875 [0.1773, 0.1981] | 1017 | 0 | FAIL |
+| n 6, length 1 | 5 | 5 | 0 | 0 | 1.000 [0.566, 1.000] | 30 | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
+| n 6, length 2 | 5 | 5 | 0 | 0 | 1.000 [0.566, 1.000] | 150 | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
+| n 6, length 3 | 5 | 5 | 0 | 0 | 1.000 [0.566, 1.000] | 600 | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
+| n 6, length 4 | 5 | 5 | 0 | 0 | 1.000 [0.566, 1.000] | 1800 | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
+| n 7, length 1 | 5 | 5 | 0 | 0 | 1.000 [0.566, 1.000] | 35 | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
+| n 7, length 2 | 5 | 5 | 0 | 0 | 1.000 [0.566, 1.000] | 210 | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
+| n 7, length 3 | 5 | 5 | 0 | 0 | 1.000 [0.566, 1.000] | 1050 | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
+| n 7, length 4 | 5 | 5 | 0 | 0 | 1.000 [0.566, 1.000] | 2500 | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
+| n 8, length 1 | 5 | 4 | 1 | 0 | 0.800 [0.376, 0.964] | 40 | FAIL (1 of 5 draws miss) |
+| n 8, length 2 | 5 | 5 | 0 | 0 | 1.000 [0.566, 1.000] | 280 | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
+| n 8, length 3 | 5 | 3 | 2 | 0 | 0.600 [0.231, 0.882] | 1680 | FAIL (2 of 5 draws miss) |
+| n 8, length 4 | 5 | 5 | 0 | 0 | 1.000 [0.566, 1.000] | 2500 | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
+| n 9, length 1 | 5 | 4 | 1 | 0 | 0.800 [0.376, 0.964] | 45 | FAIL (1 of 5 draws miss) |
+| n 9, length 2 | 5 | 5 | 0 | 0 | 1.000 [0.566, 1.000] | 360 | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
+| n 9, length 3 | 5 | 3 | 2 | 0 | 0.600 [0.231, 0.882] | 2520 | FAIL (2 of 5 draws miss) |
+| n 9, length 4 | 5 | 5 | 0 | 0 | 1.000 [0.566, 1.000] | 2500 | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
 
-Per draw, the misses at n = 8 and 9 are all-or-nothing: draws 6 and 8 miss every length-3 list (0 of 336, 0 of 504), the other three draws
-miss none; length 1 misses all in draw 9. Every miss is a superset with one extra item. The pooled rate is therefore the share of draws, not a
-per-list rate. Lengths 2 and 4 are exact everywhere. Length 4 has no one-longer chunk to steal.
+Per field size, every length at once:
 
-Continuity rows. The old hold-out's draws (seeds 0 to 4) with the four prefix lists: `base` gives 71 of 80 (9 misses at n = 6 to 9: 1, 2, 2, 4;
-all superset +1), the number lamina-8jf reported. On the new draws (seeds 5 to 9) the same four lists give 74 of 80 (0, 0, 3, 3 misses). The
-CF-N pool (the size-normalized pool) gives 80 of 80 on both sets.
+| n | draws | draws with every list exact | draws with a miss | exact rate over draws, Wilson 95% | bar (Wilson lower of exact over draws >= .95) |
+|---|---|---|---|---|---|
+| n 6 | 5 | 5 | 0 | 1.000 [0.566, 1.000] | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
+| n 7 | 5 | 5 | 0 | 1.000 [0.566, 1.000] | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
+| n 8 | 5 | 2 | 3 | 0.400 [0.118, 0.769] | FAIL (3 of 5 draws miss) |
+| n 9 | 5 | 2 | 3 | 0.400 [0.118, 0.769] | FAIL (3 of 5 draws miss) |
+
+Outcome of each draw at each length (the number of lists in brackets; every list of a draw and length has the outcome shown):
+
+| n, seed | length 1 | length 2 | length 3 | length 4 |
+|---|---|---|---|---|
+| 6, seed 5 | exact (6) | exact (30) | exact (120) | exact (360) |
+| 6, seed 6 | exact (6) | exact (30) | exact (120) | exact (360) |
+| 6, seed 7 | exact (6) | exact (30) | exact (120) | exact (360) |
+| 6, seed 8 | exact (6) | exact (30) | exact (120) | exact (360) |
+| 6, seed 9 | exact (6) | exact (30) | exact (120) | exact (360) |
+| 7, seed 5 | exact (7) | exact (42) | exact (210) | exact (500) |
+| 7, seed 6 | exact (7) | exact (42) | exact (210) | exact (500) |
+| 7, seed 7 | exact (7) | exact (42) | exact (210) | exact (500) |
+| 7, seed 8 | exact (7) | exact (42) | exact (210) | exact (500) |
+| 7, seed 9 | exact (7) | exact (42) | exact (210) | exact (500) |
+| 8, seed 5 | exact (8) | exact (56) | exact (336) | exact (500) |
+| 8, seed 6 | exact (8) | exact (56) | SUPER1 (336) | exact (500) |
+| 8, seed 7 | exact (8) | exact (56) | exact (336) | exact (500) |
+| 8, seed 8 | exact (8) | exact (56) | SUPER1 (336) | exact (500) |
+| 8, seed 9 | SUPER1 (8) | exact (56) | exact (336) | exact (500) |
+| 9, seed 5 | exact (9) | exact (72) | exact (504) | exact (500) |
+| 9, seed 6 | exact (9) | exact (72) | SUPER1 (504) | exact (500) |
+| 9, seed 7 | exact (9) | exact (72) | exact (504) | exact (500) |
+| 9, seed 8 | exact (9) | exact (72) | SUPER1 (504) | exact (500) |
+| 9, seed 9 | SUPER1 (9) | exact (72) | exact (504) | exact (500) |
+
+No draw and length has two outcomes (80 cells, 16,300 lists). Lengths 2 and 4 are exact in every draw. Length 4 has no one-longer chunk to steal.
+
+The old hold-out's draws (seeds 0 to 4) with the four prefix lists: `base` gives 71 of 80 (9 misses at n = 6 to 9: 1, 2, 2, 4; all superset +1), the
+number lamina-8jf reported, with one list per length and draw. On the new draws (seeds 5 to 9) the same four lists give 74 of 80 (0, 0, 3, 3 misses),
+which are the draw-level cells above. The CF-N pool (the size-normalized pool) gives 80 of 80 on both sets.
+
+### Baseline: no one H spans 64 to 3,609 chunks (audit, 2026-12-12)
+
+The audit that found the symmetry also asked whether a different gain H would make the structured field exact at every size, with E = 1, F = 10 and
+L = 17.7828 as chosen. It does not. The probe (`audit/HorizonProbe.java.txt`; outputs `audit/hwindow.out`, `audit/hwindow-extra.out`,
+`audit/horizon200.out`) scales H = 562.341 by a multiplier, reads the pick rule with the horizon lifted from t = 30 to t = 200, and scores the four
+prefix lists in the five draws of seeds 5 to 9 at n = 4 to 9 (20 trials a size, one list per length and draw). The H = 1x row is the base arm of this
+README. "Fails" counts the 20 trials that miss or do not pick by t = 200.
+
+| H multiplier | 64 chunks (n 4) | 205 (n 5) | 516 (n 6) | 1,099 (n 7) | 2,080 (n 8) | 3,609 (n 9) |
+|---|---|---|---|---|---|---|
+| 1.00 | 0 | 0 | 0 | 0 | 3 | 3 |
+| 1.19 | 0 | 0 | 0 | 0 | 3 | 3 |
+| 1.30 | 20, no pick (c at most .16) | not run | not run | not run | not run | not run |
+| 1.41 | 20, no pick (c at most .10) | 0 | 0 | 0 | 0 | 2 |
+| 1.50 | 20, no pick | 0 | 0 | 0 | 0 | 2 |
+| 1.60 to 1.80 | 20, no pick | 0 | 0 | 0 | 0 | 1 (draw 6, length 3, at each) |
+| 1.90 | not run | not run | not run | not run | not run | 0 |
+| 2.00 | 20, no pick | 0 | 0 | 0 | 0 | 0 |
+| 4.00 | 20, no pick | 10, no pick | 0 | 0 | 0 | 0 |
+| 5.66 and 8.00 | 20, no pick | 20, no pick | 0 | 0 | 0 | 0 |
+
+At 64 chunks the field picks only for H up to about 1.19x (every trial picks at t = 17 to 29); at 1.30x and above it settles below the .2 threshold and no
+pick comes by t = 200. At 3,609 chunks the +1 steals persist until H is about 1.9x (one failing trial at 1.8x, none at 1.9x). The two windows do not
+overlap: no single H is exact at both ends. Multipliers between those listed were not run, so "about 1.19x" and "about 1.9x" are the last point
+that picks at 64 chunks and the first clean point at 3,609, not fitted edges. In the same audit the printed masking normalizer, summed over every chunk,
+grew 14 times from 205 to 3,609 chunks (it needs a gain that grows about twofold, not 14 times); the size-normalized pool (A) holds it at its 205-chunk
+value and is exact at 3,609. The result is a property of the calibrated gains under the printed pool, from five draws scored per draw like the rows above.
 
 ### Calibrated start, no learning (`start`)
 
@@ -233,9 +326,10 @@ n = 7, and it removes the 61 superset steals. So in the trained field the +1 sup
 
 Bar: exact pick on every scored list, Wilson lower bound of at least .95 per length and size.
 
-- Baseline, n = 6 and 7: every scored list exact (2,580 of 2,580 and 3,795 of 3,795; Wilson upper miss .0015 and .0010). Length 1 cannot reach the
-  bar for lack of lists. Baseline, n = 8 and 9: fails at length 3 (40% of lists, every miss a +1 superset) and at length 1 (20%), exact at
-  lengths 2 and 4. The failure is a property of the draw as much as of the length: two of five draws at n = 8 and 9 lose every length-3 list.
+- Baseline, n = 6 and 7: no miss in any of 5 draws at any length (every list exact: 2,580 of 2,580 and 3,795 of 3,795, which are 5 draws a size). Five
+  draws cannot reach the bar at any length (5 of 5 gives a Wilson lower bound of .566). Baseline, n = 8 and 9: fails at length 3 in 2 of 5 draws (draws
+  6 and 8 lose every length-3 list, each a +1 superset) and at length 1 in 1 of 5 (draw 9), exact at lengths 2 and 4 in all five. The 40% and 20% of
+  lists of the first version of this verdict are those draw shares, counted over replicas.
   The 71 of 80 on the old hold-out understated the n = 6 and 7 behaviour on new draws and matched n = 8 and 9 only in part (74 of 80).
 - Learned arm, n = 6: fails at length 3 (6.7% miss), passes at lengths 2 and 4, overall 2,491 of 2,580 (Wilson lower bound for exact: .958).
   No superset steals.
@@ -253,7 +347,7 @@ tested.
 - n = 7 trained 6 passes instead of to a plateau.
 - Seeds 5 to 9 were used for every size, so the draws share seeds across sizes but not weights.
 - Length 4 at n = 7 to 9 is a sample of 500 of 840, 1,680, 3,024 lists, the same sample for every arm in a draw.
-- The Wilson intervals pool lists that share a field; they are narrower than the draw-to-draw spread supports.
+- The Wilson intervals of `start`, `learn` and `learn-sn` pool lists that share a field; they are narrower than the draw-to-draw spread supports. The structured arms are scored per draw, with five draws a cell.
 - Main code was not changed. Test-side files only: `Kg14ScaleLearned`, `Kg14ScaleLearnedTest`.
 
 ## n = 7 to the plateau

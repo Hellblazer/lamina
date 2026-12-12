@@ -1,8 +1,8 @@
 # Masking field records
 
 Verdict (2d430d4, 2026-12-10). The KG14-shaped masking field (`Kg14Params.CHOSEN`, calibrated gains) picks the exact list at 64 and 205 chunks, and on fresh weight draws at 205 chunks
-(1025 of 1025). At 516 to 3,609 chunks a chunk one item longer wins late on short lists: the baseline is exact on every scored list at n = 6 and 7 and fails at n = 8 and 9 (40 percent of
-the length-3 lists and 20 percent of the length-1 lists), and the failure is by draw. A size-normalized masking pool is exact on the 3,609-chunk samples but is an engineered departure and not
+(1025 of 1025). At 516 to 3,609 chunks a chunk one item longer wins late on short lists: the baseline has no miss in 5 draws at n = 6 and 7 and fails at n = 8 and 9 (length 3 in 2 of 5 draws, length 1 in 1 of 5; scored per draw, because every list of one
+length in a draw has the same outcome). A size-normalized masking pool has no miss in 2 draws at 3,609 chunks but is an engineered departure and not
 the default. RDR-099's learner meets the capability bar at 205 chunks (seeds 5 to 7, supervised) and does not meet it at 516 chunks or, after 6 passes, at 1,099 chunks. The gains were re-fit against Fig 6A and no gain set
 meets it together with selection under the printed model. The n = 7 learned arm run to the plateau rule is running (lamina-8t0). The scoreboard row is in `../README.md`.
 
@@ -11,7 +11,7 @@ meets it together with selection under the printed model. The n = 7 learned arm 
 - `cg87-probe/`: double-precision probe of the Cohen & Grossberg 1986 and 1987 masking field; the printed sigmoid constants fail the papers' figures, and a 205-chunk spike falsifies selection at that size for the printed field. Start with `README.md`.
 - `kg14-probe/`: double-precision KG14 field and STORE 2 model, the pre-declared gain calibration, and the fixtures the kit's tests read (RDR-094 measures 4 and 5). Start with `README.md`.
 - `kg14-out-of-sample/`: the 205-chunk check on fresh draws, seeds 5 to 9, every ordered list of 1 to 4 items: 1025 of 1025 exact (`summary.txt`).
-- `kg14-scale-study/`: lamina-8jf, the hold-out at 516 to 3,609 chunks (9 of 80 trials pick a superset), with diagnostics and the size-normalized lesion. Start with `PROTOCOL.md` (declared before the run) and `summary.txt`. The `trace*` directories are large and not tracked.
+- `kg14-scale-study/`: lamina-8jf, the hold-out at 516 to 3,609 chunks (9 of 80 trials pick a superset), with diagnostics and the size-normalized lesion. Start with `README.md`, then `PROTOCOL.md` (declared before the run) and `summary.txt`. The `trace*` directories are large and not tracked.
 - `kg14-at-scale/`: lamina-377, three masking pools side by side up to 3,609 chunks (the printed pool, the size-normalized pool, a softmax pool). Start with `README.md`.
 - `kg14-gain-refit/`: lamina-mh4, the re-fit of the four unprinted gains against Fig 6A and selection; outcome O4a, nothing meets both. Start with `PROTOCOL.md` and `summary.txt`.
 - `kg14-scale-learned/`: lamina-8t0 Phase A, the baseline and RDR-099's learned arm scored on every list at 516 to 3,609 chunks. Start with `README.md`.

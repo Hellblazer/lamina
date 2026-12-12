@@ -1,0 +1,2 @@
+H x 1.30 n 4 chunks 64 fails 20: s5:none(max 0.159),none(max 0.160),none(max 0.156),none(max 0.153) s6:none(max 0.159),none(max 0.160),none(max 0.156),none(max 0.153) s7:none(max 0.159),none(max 0.160),none(max 0.156),none(max 0.153) s8:none(max 0.159),none(max 0.160),none(max 0.156),none(max 0.153) s9:none(max 0.159),none(max 0.160),none(max 0.156),none(max 0.153)
+H x 1.90 n 9 chunks 3609 fails 0: s5:ok@10.5,ok@8.8,ok@7.7,ok@7.1 s6:ok@10.3,ok@8.5,ok@9.3,ok@7.2 s7:ok@10.3,ok@9.0,ok@8.3,ok@7.1 s8:ok@10.8,ok@9.1,ok@8.4,ok@6.9 s9:ok@10.4,ok@8.3,ok@9.0,ok@7.3

@@ -1,64 +1,61 @@
 ### base: the structured field (the lamina-8jf field), printed pool, no learning
 
-| n, length | lists | exact | misses | miss rate, Wilson 95% | superset +1 | other | bar (Wilson lower of exact >= .95) |
+Scored per draw: the lists of one draw and one length share one outcome (see `Kg14DrawOutcomes`), so the unit is the draw.
+
+| n, length | draws | draws all exact | draws all missed | draws mixed | exact rate over draws, Wilson 95% | lists in those draws | bar (Wilson lower of exact over draws >= .95) |
 |---|---|---|---|---|---|---|---|
-| n 6, length 1 | 30 | 30 | 0 | 0.0000 [0.0000, 0.1135] | 0 | 0 | no miss, underpowered (all exact gives lower 0.886) |
-| n 6, length 2 | 150 | 150 | 0 | 0.0000 [0.0000, 0.0250] | 0 | 0 | PASS |
-| n 6, length 3 | 600 | 600 | 0 | 0.0000 [0.0000, 0.0064] | 0 | 0 | PASS |
-| n 6, length 4 | 1800 | 1800 | 0 | 0.0000 [0.0000, 0.0021] | 0 | 0 | PASS |
-| n 6, all scored lists | 2580 | 2580 | 0 | 0.0000 [0.0000, 0.0015] | 0 | 0 | PASS |
-| n 7, length 1 | 35 | 35 | 0 | 0.0000 [0.0000, 0.0989] | 0 | 0 | no miss, underpowered (all exact gives lower 0.901) |
-| n 7, length 2 | 210 | 210 | 0 | 0.0000 [0.0000, 0.0180] | 0 | 0 | PASS |
-| n 7, length 3 | 1050 | 1050 | 0 | 0.0000 [0.0000, 0.0036] | 0 | 0 | PASS |
-| n 7, length 4 | 2500 | 2500 | 0 | 0.0000 [0.0000, 0.0015] | 0 | 0 | PASS |
-| n 7, all scored lists | 3795 | 3795 | 0 | 0.0000 [0.0000, 0.0010] | 0 | 0 | PASS |
-| n 8, length 1 | 40 | 32 | 8 | 0.2000 [0.1050, 0.3476] | 8 | 0 | FAIL |
-| n 8, length 2 | 280 | 280 | 0 | 0.0000 [0.0000, 0.0135] | 0 | 0 | PASS |
-| n 8, length 3 | 1680 | 1008 | 672 | 0.4000 [0.3768, 0.4236] | 672 | 0 | FAIL |
-| n 8, length 4 | 2500 | 2500 | 0 | 0.0000 [0.0000, 0.0015] | 0 | 0 | PASS |
-| n 8, all scored lists | 4500 | 3820 | 680 | 0.1511 [0.1409, 0.1619] | 680 | 0 | FAIL |
-| n 9, length 1 | 45 | 36 | 9 | 0.2000 [0.1090, 0.3382] | 9 | 0 | FAIL |
-| n 9, length 2 | 360 | 360 | 0 | 0.0000 [0.0000, 0.0106] | 0 | 0 | PASS |
-| n 9, length 3 | 2520 | 1512 | 1008 | 0.4000 [0.3810, 0.4193] | 1008 | 0 | FAIL |
-| n 9, length 4 | 2500 | 2500 | 0 | 0.0000 [0.0000, 0.0015] | 0 | 0 | PASS |
-| n 9, all scored lists | 5425 | 4408 | 1017 | 0.1875 [0.1773, 0.1981] | 1017 | 0 | FAIL |
+| n 6, length 1 | 5 | 5 | 0 | 0 | 1.000 [0.566, 1.000] | 30 | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
+| n 6, length 2 | 5 | 5 | 0 | 0 | 1.000 [0.566, 1.000] | 150 | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
+| n 6, length 3 | 5 | 5 | 0 | 0 | 1.000 [0.566, 1.000] | 600 | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
+| n 6, length 4 | 5 | 5 | 0 | 0 | 1.000 [0.566, 1.000] | 1800 | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
+| n 7, length 1 | 5 | 5 | 0 | 0 | 1.000 [0.566, 1.000] | 35 | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
+| n 7, length 2 | 5 | 5 | 0 | 0 | 1.000 [0.566, 1.000] | 210 | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
+| n 7, length 3 | 5 | 5 | 0 | 0 | 1.000 [0.566, 1.000] | 1050 | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
+| n 7, length 4 | 5 | 5 | 0 | 0 | 1.000 [0.566, 1.000] | 2500 | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
+| n 8, length 1 | 5 | 4 | 1 | 0 | 0.800 [0.376, 0.964] | 40 | FAIL (1 of 5 draws miss) |
+| n 8, length 2 | 5 | 5 | 0 | 0 | 1.000 [0.566, 1.000] | 280 | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
+| n 8, length 3 | 5 | 3 | 2 | 0 | 0.600 [0.231, 0.882] | 1680 | FAIL (2 of 5 draws miss) |
+| n 8, length 4 | 5 | 5 | 0 | 0 | 1.000 [0.566, 1.000] | 2500 | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
+| n 9, length 1 | 5 | 4 | 1 | 0 | 0.800 [0.376, 0.964] | 45 | FAIL (1 of 5 draws miss) |
+| n 9, length 2 | 5 | 5 | 0 | 0 | 1.000 [0.566, 1.000] | 360 | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
+| n 9, length 3 | 5 | 3 | 2 | 0 | 0.600 [0.231, 0.882] | 2520 | FAIL (2 of 5 draws miss) |
+| n 9, length 4 | 5 | 5 | 0 | 0 | 1.000 [0.566, 1.000] | 2500 | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
 
-Prefix lists 0 / 0 1 / 0 1 2 / 0 1 2 3 (continuity row), seeds as scored:
+Per field size, every length at once:
 
-| n, length | lists | exact | misses | miss rate, Wilson 95% | superset +1 | other | bar (Wilson lower of exact >= .95) |
-|---|---|---|---|---|---|---|---|
-| n 6, prefixes | 20 | 20 | 0 | 0.0000 [0.0000, 0.1611] | 0 | 0 | no miss, underpowered (all exact gives lower 0.839) |
-| n 7, prefixes | 20 | 20 | 0 | 0.0000 [0.0000, 0.1611] | 0 | 0 | no miss, underpowered (all exact gives lower 0.839) |
-| n 8, prefixes | 20 | 17 | 3 | 0.1500 [0.0524, 0.3604] | 3 | 0 | FAIL |
-| n 9, prefixes | 20 | 17 | 3 | 0.1500 [0.0524, 0.3604] | 3 | 0 | FAIL |
-| n 6 to 9, all prefixes | 80 | 74 | 6 | 0.0750 [0.0348, 0.1541] | 6 | 0 | FAIL |
+| n | draws | draws with every list exact | draws with a miss | exact rate over draws, Wilson 95% | bar (Wilson lower of exact over draws >= .95) |
+|---|---|---|---|---|---|
+| n 6 | 5 | 5 | 0 | 1.000 [0.566, 1.000] | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
+| n 7 | 5 | 5 | 0 | 1.000 [0.566, 1.000] | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
+| n 8 | 5 | 2 | 3 | 0.400 [0.118, 0.769] | FAIL (3 of 5 draws miss) |
+| n 9 | 5 | 2 | 3 | 0.400 [0.118, 0.769] | FAIL (3 of 5 draws miss) |
 
-Per draw, exact over lists by length (misses are not spread evenly over draws):
+Outcome of each draw at each length (`exact`, or the class every list was read as):
 
 | n, seed | length 1 | length 2 | length 3 | length 4 |
 |---|---|---|---|---|
-| 6, seed 5 | 6/6 | 30/30 | 120/120 | 360/360 |
-| 6, seed 6 | 6/6 | 30/30 | 120/120 | 360/360 |
-| 6, seed 7 | 6/6 | 30/30 | 120/120 | 360/360 |
-| 6, seed 8 | 6/6 | 30/30 | 120/120 | 360/360 |
-| 6, seed 9 | 6/6 | 30/30 | 120/120 | 360/360 |
-| 7, seed 5 | 7/7 | 42/42 | 210/210 | 500/500 |
-| 7, seed 6 | 7/7 | 42/42 | 210/210 | 500/500 |
-| 7, seed 7 | 7/7 | 42/42 | 210/210 | 500/500 |
-| 7, seed 8 | 7/7 | 42/42 | 210/210 | 500/500 |
-| 7, seed 9 | 7/7 | 42/42 | 210/210 | 500/500 |
-| 8, seed 5 | 8/8 | 56/56 | 336/336 | 500/500 |
-| 8, seed 6 | 8/8 | 56/56 | 0/336 | 500/500 |
-| 8, seed 7 | 8/8 | 56/56 | 336/336 | 500/500 |
-| 8, seed 8 | 8/8 | 56/56 | 0/336 | 500/500 |
-| 8, seed 9 | 0/8 | 56/56 | 336/336 | 500/500 |
-| 9, seed 5 | 9/9 | 72/72 | 504/504 | 500/500 |
-| 9, seed 6 | 9/9 | 72/72 | 0/504 | 500/500 |
-| 9, seed 7 | 9/9 | 72/72 | 504/504 | 500/500 |
-| 9, seed 8 | 9/9 | 72/72 | 0/504 | 500/500 |
-| 9, seed 9 | 0/9 | 72/72 | 504/504 | 500/500 |
+| 6, seed 5 | exact (6) | exact (30) | exact (120) | exact (360) |
+| 6, seed 6 | exact (6) | exact (30) | exact (120) | exact (360) |
+| 6, seed 7 | exact (6) | exact (30) | exact (120) | exact (360) |
+| 6, seed 8 | exact (6) | exact (30) | exact (120) | exact (360) |
+| 6, seed 9 | exact (6) | exact (30) | exact (120) | exact (360) |
+| 7, seed 5 | exact (7) | exact (42) | exact (210) | exact (500) |
+| 7, seed 6 | exact (7) | exact (42) | exact (210) | exact (500) |
+| 7, seed 7 | exact (7) | exact (42) | exact (210) | exact (500) |
+| 7, seed 8 | exact (7) | exact (42) | exact (210) | exact (500) |
+| 7, seed 9 | exact (7) | exact (42) | exact (210) | exact (500) |
+| 8, seed 5 | exact (8) | exact (56) | exact (336) | exact (500) |
+| 8, seed 6 | exact (8) | exact (56) | SUPER1 (336) | exact (500) |
+| 8, seed 7 | exact (8) | exact (56) | exact (336) | exact (500) |
+| 8, seed 8 | exact (8) | exact (56) | SUPER1 (336) | exact (500) |
+| 8, seed 9 | SUPER1 (8) | exact (56) | exact (336) | exact (500) |
+| 9, seed 5 | exact (9) | exact (72) | exact (504) | exact (500) |
+| 9, seed 6 | exact (9) | exact (72) | SUPER1 (504) | exact (500) |
+| 9, seed 7 | exact (9) | exact (72) | exact (504) | exact (500) |
+| 9, seed 8 | exact (9) | exact (72) | SUPER1 (504) | exact (500) |
+| 9, seed 9 | SUPER1 (9) | exact (72) | exact (504) | exact (500) |
 
-Miss classes, all scored lists (count): super1 1697; super2plus 0; subset 0; same_set 0; other 0; no_pick 0; 
+No cell is mixed: every list of a draw and length has the outcome of the others (80 cells, 16300 lists).
 
 ### start: the calibrated start (KG14 eq 8, per chunk), printed pool, no learning
 
@@ -164,65 +161,62 @@ Miss classes, all scored lists (count): super1 61; super2plus 0; subset 0; same_
 
 ### reference base-sn: the structured field read through the pool held at 205 chunks (CF-N), diagnostic
 
-| n, length | lists | exact | misses | miss rate, Wilson 95% | superset +1 | other | bar (Wilson lower of exact >= .95) |
+Scored per draw: the lists of one draw and one length share one outcome (see `Kg14DrawOutcomes`), so the unit is the draw.
+
+| n, length | draws | draws all exact | draws all missed | draws mixed | exact rate over draws, Wilson 95% | lists in those draws | bar (Wilson lower of exact over draws >= .95) |
 |---|---|---|---|---|---|---|---|
-| n 6, length 1 | 30 | 30 | 0 | 0.0000 [0.0000, 0.1135] | 0 | 0 | no miss, underpowered (all exact gives lower 0.886) |
-| n 6, length 2 | 150 | 150 | 0 | 0.0000 [0.0000, 0.0250] | 0 | 0 | PASS |
-| n 6, length 3 | 600 | 600 | 0 | 0.0000 [0.0000, 0.0064] | 0 | 0 | PASS |
-| n 6, length 4 | 1800 | 1800 | 0 | 0.0000 [0.0000, 0.0021] | 0 | 0 | PASS |
-| n 6, all scored lists | 2580 | 2580 | 0 | 0.0000 [0.0000, 0.0015] | 0 | 0 | PASS |
-| n 7, length 1 | 35 | 35 | 0 | 0.0000 [0.0000, 0.0989] | 0 | 0 | no miss, underpowered (all exact gives lower 0.901) |
-| n 7, length 2 | 210 | 210 | 0 | 0.0000 [0.0000, 0.0180] | 0 | 0 | PASS |
-| n 7, length 3 | 1050 | 1050 | 0 | 0.0000 [0.0000, 0.0036] | 0 | 0 | PASS |
-| n 7, length 4 | 2500 | 2500 | 0 | 0.0000 [0.0000, 0.0015] | 0 | 0 | PASS |
-| n 7, all scored lists | 3795 | 3795 | 0 | 0.0000 [0.0000, 0.0010] | 0 | 0 | PASS |
-| n 8, length 1 | 40 | 40 | 0 | 0.0000 [0.0000, 0.0876] | 0 | 0 | no miss, underpowered (all exact gives lower 0.912) |
-| n 8, length 2 | 280 | 280 | 0 | 0.0000 [0.0000, 0.0135] | 0 | 0 | PASS |
-| n 8, length 3 | 1680 | 1680 | 0 | 0.0000 [0.0000, 0.0023] | 0 | 0 | PASS |
-| n 8, length 4 | 2500 | 2500 | 0 | 0.0000 [0.0000, 0.0015] | 0 | 0 | PASS |
-| n 8, all scored lists | 4500 | 4500 | 0 | 0.0000 [0.0000, 0.0009] | 0 | 0 | PASS |
-| n 9, length 1 | 45 | 45 | 0 | 0.0000 [0.0000, 0.0787] | 0 | 0 | no miss, underpowered (all exact gives lower 0.921) |
-| n 9, length 2 | 360 | 360 | 0 | 0.0000 [0.0000, 0.0106] | 0 | 0 | PASS |
-| n 9, length 3 | 2520 | 2520 | 0 | 0.0000 [0.0000, 0.0015] | 0 | 0 | PASS |
-| n 9, length 4 | 2500 | 2500 | 0 | 0.0000 [0.0000, 0.0015] | 0 | 0 | PASS |
-| n 9, all scored lists | 5425 | 5425 | 0 | 0.0000 [0.0000, 0.0007] | 0 | 0 | PASS |
+| n 6, length 1 | 5 | 5 | 0 | 0 | 1.000 [0.566, 1.000] | 30 | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
+| n 6, length 2 | 5 | 5 | 0 | 0 | 1.000 [0.566, 1.000] | 150 | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
+| n 6, length 3 | 5 | 5 | 0 | 0 | 1.000 [0.566, 1.000] | 600 | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
+| n 6, length 4 | 5 | 5 | 0 | 0 | 1.000 [0.566, 1.000] | 1800 | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
+| n 7, length 1 | 5 | 5 | 0 | 0 | 1.000 [0.566, 1.000] | 35 | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
+| n 7, length 2 | 5 | 5 | 0 | 0 | 1.000 [0.566, 1.000] | 210 | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
+| n 7, length 3 | 5 | 5 | 0 | 0 | 1.000 [0.566, 1.000] | 1050 | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
+| n 7, length 4 | 5 | 5 | 0 | 0 | 1.000 [0.566, 1.000] | 2500 | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
+| n 8, length 1 | 5 | 5 | 0 | 0 | 1.000 [0.566, 1.000] | 40 | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
+| n 8, length 2 | 5 | 5 | 0 | 0 | 1.000 [0.566, 1.000] | 280 | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
+| n 8, length 3 | 5 | 5 | 0 | 0 | 1.000 [0.566, 1.000] | 1680 | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
+| n 8, length 4 | 5 | 5 | 0 | 0 | 1.000 [0.566, 1.000] | 2500 | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
+| n 9, length 1 | 5 | 5 | 0 | 0 | 1.000 [0.566, 1.000] | 45 | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
+| n 9, length 2 | 5 | 5 | 0 | 0 | 1.000 [0.566, 1.000] | 360 | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
+| n 9, length 3 | 5 | 5 | 0 | 0 | 1.000 [0.566, 1.000] | 2520 | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
+| n 9, length 4 | 5 | 5 | 0 | 0 | 1.000 [0.566, 1.000] | 2500 | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
 
-Prefix lists 0 / 0 1 / 0 1 2 / 0 1 2 3 (continuity row), seeds as scored:
+Per field size, every length at once:
 
-| n, length | lists | exact | misses | miss rate, Wilson 95% | superset +1 | other | bar (Wilson lower of exact >= .95) |
-|---|---|---|---|---|---|---|---|
-| n 6, prefixes | 20 | 20 | 0 | 0.0000 [0.0000, 0.1611] | 0 | 0 | no miss, underpowered (all exact gives lower 0.839) |
-| n 7, prefixes | 20 | 20 | 0 | 0.0000 [0.0000, 0.1611] | 0 | 0 | no miss, underpowered (all exact gives lower 0.839) |
-| n 8, prefixes | 20 | 20 | 0 | 0.0000 [0.0000, 0.1611] | 0 | 0 | no miss, underpowered (all exact gives lower 0.839) |
-| n 9, prefixes | 20 | 20 | 0 | 0.0000 [0.0000, 0.1611] | 0 | 0 | no miss, underpowered (all exact gives lower 0.839) |
-| n 6 to 9, all prefixes | 80 | 80 | 0 | 0.0000 [0.0000, 0.0458] | 0 | 0 | PASS |
+| n | draws | draws with every list exact | draws with a miss | exact rate over draws, Wilson 95% | bar (Wilson lower of exact over draws >= .95) |
+|---|---|---|---|---|---|
+| n 6 | 5 | 5 | 0 | 1.000 [0.566, 1.000] | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
+| n 7 | 5 | 5 | 0 | 1.000 [0.566, 1.000] | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
+| n 8 | 5 | 5 | 0 | 1.000 [0.566, 1.000] | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
+| n 9 | 5 | 5 | 0 | 1.000 [0.566, 1.000] | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
 
-Per draw, exact over lists by length (misses are not spread evenly over draws):
+Outcome of each draw at each length (`exact`, or the class every list was read as):
 
 | n, seed | length 1 | length 2 | length 3 | length 4 |
 |---|---|---|---|---|
-| 6, seed 5 | 6/6 | 30/30 | 120/120 | 360/360 |
-| 6, seed 6 | 6/6 | 30/30 | 120/120 | 360/360 |
-| 6, seed 7 | 6/6 | 30/30 | 120/120 | 360/360 |
-| 6, seed 8 | 6/6 | 30/30 | 120/120 | 360/360 |
-| 6, seed 9 | 6/6 | 30/30 | 120/120 | 360/360 |
-| 7, seed 5 | 7/7 | 42/42 | 210/210 | 500/500 |
-| 7, seed 6 | 7/7 | 42/42 | 210/210 | 500/500 |
-| 7, seed 7 | 7/7 | 42/42 | 210/210 | 500/500 |
-| 7, seed 8 | 7/7 | 42/42 | 210/210 | 500/500 |
-| 7, seed 9 | 7/7 | 42/42 | 210/210 | 500/500 |
-| 8, seed 5 | 8/8 | 56/56 | 336/336 | 500/500 |
-| 8, seed 6 | 8/8 | 56/56 | 336/336 | 500/500 |
-| 8, seed 7 | 8/8 | 56/56 | 336/336 | 500/500 |
-| 8, seed 8 | 8/8 | 56/56 | 336/336 | 500/500 |
-| 8, seed 9 | 8/8 | 56/56 | 336/336 | 500/500 |
-| 9, seed 5 | 9/9 | 72/72 | 504/504 | 500/500 |
-| 9, seed 6 | 9/9 | 72/72 | 504/504 | 500/500 |
-| 9, seed 7 | 9/9 | 72/72 | 504/504 | 500/500 |
-| 9, seed 8 | 9/9 | 72/72 | 504/504 | 500/500 |
-| 9, seed 9 | 9/9 | 72/72 | 504/504 | 500/500 |
+| 6, seed 5 | exact (6) | exact (30) | exact (120) | exact (360) |
+| 6, seed 6 | exact (6) | exact (30) | exact (120) | exact (360) |
+| 6, seed 7 | exact (6) | exact (30) | exact (120) | exact (360) |
+| 6, seed 8 | exact (6) | exact (30) | exact (120) | exact (360) |
+| 6, seed 9 | exact (6) | exact (30) | exact (120) | exact (360) |
+| 7, seed 5 | exact (7) | exact (42) | exact (210) | exact (500) |
+| 7, seed 6 | exact (7) | exact (42) | exact (210) | exact (500) |
+| 7, seed 7 | exact (7) | exact (42) | exact (210) | exact (500) |
+| 7, seed 8 | exact (7) | exact (42) | exact (210) | exact (500) |
+| 7, seed 9 | exact (7) | exact (42) | exact (210) | exact (500) |
+| 8, seed 5 | exact (8) | exact (56) | exact (336) | exact (500) |
+| 8, seed 6 | exact (8) | exact (56) | exact (336) | exact (500) |
+| 8, seed 7 | exact (8) | exact (56) | exact (336) | exact (500) |
+| 8, seed 8 | exact (8) | exact (56) | exact (336) | exact (500) |
+| 8, seed 9 | exact (8) | exact (56) | exact (336) | exact (500) |
+| 9, seed 5 | exact (9) | exact (72) | exact (504) | exact (500) |
+| 9, seed 6 | exact (9) | exact (72) | exact (504) | exact (500) |
+| 9, seed 7 | exact (9) | exact (72) | exact (504) | exact (500) |
+| 9, seed 8 | exact (9) | exact (72) | exact (504) | exact (500) |
+| 9, seed 9 | exact (9) | exact (72) | exact (504) | exact (500) |
 
-Miss classes, all scored lists (count): super1 0; super2plus 0; subset 0; same_set 0; other 0; no_pick 0; 
+No cell is mixed: every list of a draw and length has the outcome of the others (80 cells, 16300 lists).
 
 ### reference learn-sn: the trained weights read through the pool held at 205 chunks, diagnostic
 
@@ -266,31 +260,119 @@ Miss classes, all scored lists (count): super1 0; super2plus 0; subset 0; same_s
 
 ### continuity base-c: the lamina-8jf hold-out's own draws (seeds 0 to 4), four prefix lists
 
+Scored per draw: the lists of one draw and one length share one outcome (see `Kg14DrawOutcomes`), so the unit is the draw.
 
-Prefix lists 0 / 0 1 / 0 1 2 / 0 1 2 3 (continuity row), seeds as scored:
-
-| n, length | lists | exact | misses | miss rate, Wilson 95% | superset +1 | other | bar (Wilson lower of exact >= .95) |
+| n, length | draws | draws all exact | draws all missed | draws mixed | exact rate over draws, Wilson 95% | lists in those draws | bar (Wilson lower of exact over draws >= .95) |
 |---|---|---|---|---|---|---|---|
-| n 6, prefixes | 20 | 19 | 1 | 0.0500 [0.0089, 0.2361] | 1 | 0 | FAIL |
-| n 7, prefixes | 20 | 18 | 2 | 0.1000 [0.0279, 0.3010] | 2 | 0 | FAIL |
-| n 8, prefixes | 20 | 18 | 2 | 0.1000 [0.0279, 0.3010] | 2 | 0 | FAIL |
-| n 9, prefixes | 20 | 16 | 4 | 0.2000 [0.0807, 0.4160] | 4 | 0 | FAIL |
-| n 6 to 9, all prefixes | 80 | 71 | 9 | 0.1125 [0.0603, 0.2002] | 9 | 0 | FAIL |
+| n 6, length 1 | 5 | 5 | 0 | 0 | 1.000 [0.566, 1.000] | 5 | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
+| n 6, length 2 | 5 | 4 | 1 | 0 | 0.800 [0.376, 0.964] | 5 | FAIL (1 of 5 draws miss) |
+| n 6, length 3 | 5 | 5 | 0 | 0 | 1.000 [0.566, 1.000] | 5 | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
+| n 6, length 4 | 5 | 5 | 0 | 0 | 1.000 [0.566, 1.000] | 5 | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
+| n 7, length 1 | 5 | 4 | 1 | 0 | 0.800 [0.376, 0.964] | 5 | FAIL (1 of 5 draws miss) |
+| n 7, length 2 | 5 | 4 | 1 | 0 | 0.800 [0.376, 0.964] | 5 | FAIL (1 of 5 draws miss) |
+| n 7, length 3 | 5 | 5 | 0 | 0 | 1.000 [0.566, 1.000] | 5 | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
+| n 7, length 4 | 5 | 5 | 0 | 0 | 1.000 [0.566, 1.000] | 5 | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
+| n 8, length 1 | 5 | 4 | 1 | 0 | 0.800 [0.376, 0.964] | 5 | FAIL (1 of 5 draws miss) |
+| n 8, length 2 | 5 | 4 | 1 | 0 | 0.800 [0.376, 0.964] | 5 | FAIL (1 of 5 draws miss) |
+| n 8, length 3 | 5 | 5 | 0 | 0 | 1.000 [0.566, 1.000] | 5 | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
+| n 8, length 4 | 5 | 5 | 0 | 0 | 1.000 [0.566, 1.000] | 5 | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
+| n 9, length 1 | 5 | 4 | 1 | 0 | 0.800 [0.376, 0.964] | 5 | FAIL (1 of 5 draws miss) |
+| n 9, length 2 | 5 | 3 | 2 | 0 | 0.600 [0.231, 0.882] | 5 | FAIL (2 of 5 draws miss) |
+| n 9, length 3 | 5 | 4 | 1 | 0 | 0.800 [0.376, 0.964] | 5 | FAIL (1 of 5 draws miss) |
+| n 9, length 4 | 5 | 5 | 0 | 0 | 1.000 [0.566, 1.000] | 5 | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
 
-Miss classes, all scored lists (count): super1 0; super2plus 0; subset 0; same_set 0; other 0; no_pick 0; 
+Per field size, every length at once:
+
+| n | draws | draws with every list exact | draws with a miss | exact rate over draws, Wilson 95% | bar (Wilson lower of exact over draws >= .95) |
+|---|---|---|---|---|---|
+| n 6 | 5 | 4 | 1 | 0.800 [0.376, 0.964] | FAIL (1 of 5 draws miss) |
+| n 7 | 5 | 3 | 2 | 0.600 [0.231, 0.882] | FAIL (2 of 5 draws miss) |
+| n 8 | 5 | 3 | 2 | 0.600 [0.231, 0.882] | FAIL (2 of 5 draws miss) |
+| n 9 | 5 | 1 | 4 | 0.200 [0.036, 0.624] | FAIL (4 of 5 draws miss) |
+
+Outcome of each draw at each length (`exact`, or the class every list was read as):
+
+| n, seed | length 1 | length 2 | length 3 | length 4 |
+|---|---|---|---|---|
+| 6, seed 0 | exact (1) | SUPER1 (1) | exact (1) | exact (1) |
+| 6, seed 1 | exact (1) | exact (1) | exact (1) | exact (1) |
+| 6, seed 2 | exact (1) | exact (1) | exact (1) | exact (1) |
+| 6, seed 3 | exact (1) | exact (1) | exact (1) | exact (1) |
+| 6, seed 4 | exact (1) | exact (1) | exact (1) | exact (1) |
+| 7, seed 0 | exact (1) | SUPER1 (1) | exact (1) | exact (1) |
+| 7, seed 1 | exact (1) | exact (1) | exact (1) | exact (1) |
+| 7, seed 2 | exact (1) | exact (1) | exact (1) | exact (1) |
+| 7, seed 3 | exact (1) | exact (1) | exact (1) | exact (1) |
+| 7, seed 4 | SUPER1 (1) | exact (1) | exact (1) | exact (1) |
+| 8, seed 0 | exact (1) | SUPER1 (1) | exact (1) | exact (1) |
+| 8, seed 1 | exact (1) | exact (1) | exact (1) | exact (1) |
+| 8, seed 2 | exact (1) | exact (1) | exact (1) | exact (1) |
+| 8, seed 3 | exact (1) | exact (1) | exact (1) | exact (1) |
+| 8, seed 4 | SUPER1 (1) | exact (1) | exact (1) | exact (1) |
+| 9, seed 0 | exact (1) | SUPER1 (1) | exact (1) | exact (1) |
+| 9, seed 1 | exact (1) | SUPER1 (1) | exact (1) | exact (1) |
+| 9, seed 2 | exact (1) | exact (1) | SUPER1 (1) | exact (1) |
+| 9, seed 3 | exact (1) | exact (1) | exact (1) | exact (1) |
+| 9, seed 4 | SUPER1 (1) | exact (1) | exact (1) | exact (1) |
+
+No cell is mixed: every list of a draw and length has the outcome of the others (80 cells, 80 lists).
 
 ### continuity base-sn-c: the same under the pool held at 205 chunks
 
+Scored per draw: the lists of one draw and one length share one outcome (see `Kg14DrawOutcomes`), so the unit is the draw.
 
-Prefix lists 0 / 0 1 / 0 1 2 / 0 1 2 3 (continuity row), seeds as scored:
-
-| n, length | lists | exact | misses | miss rate, Wilson 95% | superset +1 | other | bar (Wilson lower of exact >= .95) |
+| n, length | draws | draws all exact | draws all missed | draws mixed | exact rate over draws, Wilson 95% | lists in those draws | bar (Wilson lower of exact over draws >= .95) |
 |---|---|---|---|---|---|---|---|
-| n 6, prefixes | 20 | 20 | 0 | 0.0000 [0.0000, 0.1611] | 0 | 0 | no miss, underpowered (all exact gives lower 0.839) |
-| n 7, prefixes | 20 | 20 | 0 | 0.0000 [0.0000, 0.1611] | 0 | 0 | no miss, underpowered (all exact gives lower 0.839) |
-| n 8, prefixes | 20 | 20 | 0 | 0.0000 [0.0000, 0.1611] | 0 | 0 | no miss, underpowered (all exact gives lower 0.839) |
-| n 9, prefixes | 20 | 20 | 0 | 0.0000 [0.0000, 0.1611] | 0 | 0 | no miss, underpowered (all exact gives lower 0.839) |
-| n 6 to 9, all prefixes | 80 | 80 | 0 | 0.0000 [0.0000, 0.0458] | 0 | 0 | PASS |
+| n 6, length 1 | 5 | 5 | 0 | 0 | 1.000 [0.566, 1.000] | 5 | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
+| n 6, length 2 | 5 | 5 | 0 | 0 | 1.000 [0.566, 1.000] | 5 | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
+| n 6, length 3 | 5 | 5 | 0 | 0 | 1.000 [0.566, 1.000] | 5 | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
+| n 6, length 4 | 5 | 5 | 0 | 0 | 1.000 [0.566, 1.000] | 5 | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
+| n 7, length 1 | 5 | 5 | 0 | 0 | 1.000 [0.566, 1.000] | 5 | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
+| n 7, length 2 | 5 | 5 | 0 | 0 | 1.000 [0.566, 1.000] | 5 | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
+| n 7, length 3 | 5 | 5 | 0 | 0 | 1.000 [0.566, 1.000] | 5 | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
+| n 7, length 4 | 5 | 5 | 0 | 0 | 1.000 [0.566, 1.000] | 5 | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
+| n 8, length 1 | 5 | 5 | 0 | 0 | 1.000 [0.566, 1.000] | 5 | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
+| n 8, length 2 | 5 | 5 | 0 | 0 | 1.000 [0.566, 1.000] | 5 | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
+| n 8, length 3 | 5 | 5 | 0 | 0 | 1.000 [0.566, 1.000] | 5 | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
+| n 8, length 4 | 5 | 5 | 0 | 0 | 1.000 [0.566, 1.000] | 5 | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
+| n 9, length 1 | 5 | 5 | 0 | 0 | 1.000 [0.566, 1.000] | 5 | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
+| n 9, length 2 | 5 | 5 | 0 | 0 | 1.000 [0.566, 1.000] | 5 | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
+| n 9, length 3 | 5 | 5 | 0 | 0 | 1.000 [0.566, 1.000] | 5 | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
+| n 9, length 4 | 5 | 5 | 0 | 0 | 1.000 [0.566, 1.000] | 5 | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
 
-Miss classes, all scored lists (count): super1 0; super2plus 0; subset 0; same_set 0; other 0; no_pick 0; 
+Per field size, every length at once:
+
+| n | draws | draws with every list exact | draws with a miss | exact rate over draws, Wilson 95% | bar (Wilson lower of exact over draws >= .95) |
+|---|---|---|---|---|---|
+| n 6 | 5 | 5 | 0 | 1.000 [0.566, 1.000] | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
+| n 7 | 5 | 5 | 0 | 1.000 [0.566, 1.000] | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
+| n 8 | 5 | 5 | 0 | 1.000 [0.566, 1.000] | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
+| n 9 | 5 | 5 | 0 | 1.000 [0.566, 1.000] | no miss in 5 draws, underpowered (all exact gives lower 0.566) |
+
+Outcome of each draw at each length (`exact`, or the class every list was read as):
+
+| n, seed | length 1 | length 2 | length 3 | length 4 |
+|---|---|---|---|---|
+| 6, seed 0 | exact (1) | exact (1) | exact (1) | exact (1) |
+| 6, seed 1 | exact (1) | exact (1) | exact (1) | exact (1) |
+| 6, seed 2 | exact (1) | exact (1) | exact (1) | exact (1) |
+| 6, seed 3 | exact (1) | exact (1) | exact (1) | exact (1) |
+| 6, seed 4 | exact (1) | exact (1) | exact (1) | exact (1) |
+| 7, seed 0 | exact (1) | exact (1) | exact (1) | exact (1) |
+| 7, seed 1 | exact (1) | exact (1) | exact (1) | exact (1) |
+| 7, seed 2 | exact (1) | exact (1) | exact (1) | exact (1) |
+| 7, seed 3 | exact (1) | exact (1) | exact (1) | exact (1) |
+| 7, seed 4 | exact (1) | exact (1) | exact (1) | exact (1) |
+| 8, seed 0 | exact (1) | exact (1) | exact (1) | exact (1) |
+| 8, seed 1 | exact (1) | exact (1) | exact (1) | exact (1) |
+| 8, seed 2 | exact (1) | exact (1) | exact (1) | exact (1) |
+| 8, seed 3 | exact (1) | exact (1) | exact (1) | exact (1) |
+| 8, seed 4 | exact (1) | exact (1) | exact (1) | exact (1) |
+| 9, seed 0 | exact (1) | exact (1) | exact (1) | exact (1) |
+| 9, seed 1 | exact (1) | exact (1) | exact (1) | exact (1) |
+| 9, seed 2 | exact (1) | exact (1) | exact (1) | exact (1) |
+| 9, seed 3 | exact (1) | exact (1) | exact (1) | exact (1) |
+| 9, seed 4 | exact (1) | exact (1) | exact (1) | exact (1) |
+
+No cell is mixed: every list of a draw and length has the outcome of the others (80 cells, 80 lists).
 

@@ -1,0 +1,49 @@
+// Probe of 2026-12-12 (lamina-mi8): Kg14Readout's pick rule with a horizon other than T_END = 30, and the masking gain H scaled.
+// Run from the test classpath as com.hellblazer.lamina.cortical.kg14.HorizonProbe: HorizonProbe <horizon> <nLo> <nHi> <H multipliers, comma separated>
+// hwindow.out: horizon 200, n 4 to 9, multipliers 1.19, 1.41 (2^(1/2)), 1.5 to 1.8; hwindow-extra.out: n 4 at 1.30, n 9 at 1.90. horizon200.out: horizon 200, n 4 to 9, multipliers 1 to 8. Seeds 5 to 9, lists 0 / 0 1 / 0 1 2 / 0 1 2 3.
+package com.hellblazer.lamina.cortical.kg14;
+
+import java.util.Arrays;
+
+/** Kg14Readout's rule with a horizon other than T_END = 30 (the print runs each trial until a choice is made). */
+public class HorizonProbe {
+    static final double DT = Math.scalb(1.0, -8);
+    public static void main(String[] a) {
+        double horizon = Double.parseDouble(a[0]);
+        int nLo = Integer.parseInt(a[1]), nHi = Integer.parseInt(a[2]);
+        double[] mults = Arrays.stream(a[3].split(",")).mapToDouble(Double::parseDouble).toArray();
+        int[][] lists = {{0}, {0, 1}, {0, 1, 2}, {0, 1, 2, 3}};
+        for (double m : mults) for (int n = nLo; n <= nHi; n++) {
+            StringBuilder line = new StringBuilder(); int fails = 0;
+            for (int seed = 5; seed <= 9; seed++) {
+                Kg14Params p = Kg14Params.CHOSEN;
+                Kg14Description d = Kg14Description.of(n, Kg14Fixture.r(seed, n), new Kg14Params(p.e(), p.f(), p.l(), (float) (p.h() * m)));
+                Kg14Circuit c = new Kg14Circuit(d, lists.length);
+                int nc = d.chunkCount(); int[] win = new int[4]; Arrays.fill(win, -1); int[] at = new int[4]; float[] best = new float[4];
+                long steps = Math.round(horizon / DT); int open = 4;
+                for (long s = 0; s < steps && open > 0; s++) {
+                    for (int b = 0; b < 4; b++) if (win[b] < 0) Kg14Protocol.write(lists[b], s, DT, c.input(), n, b, 4);
+                    c.step((float) DT);
+                    float[] st = c.upper().state();
+                    for (int b = 0; b < 4; b++) {
+                        if (win[b] >= 0) continue;
+                        int arg = 0; float mx = st[b];
+                        for (int j = 1; j < nc; j++) { float v = st[j * 4 + b]; if (v > mx) { mx = v; arg = j; } }
+                        best[b] = Math.max(best[b], mx);
+                        if (mx > Kg14Params.THRESHOLD) { win[b] = arg; at[b] = (int) (s + 1); open--; }
+                    }
+                }
+                line.append(" s").append(seed).append(':');
+                for (int b = 0; b < 4; b++) {
+                    String k;
+                    if (win[b] < 0) k = String.format("none(max %.3f)", best[b]);
+                    else if (d.exact(win[b], lists[b])) k = String.format("ok@%.1f", at[b] * DT);
+                    else k = (d.chunkSize(win[b]) == lists[b].length + 1 ? "SUP@" : "OTH@") + String.format("%.1f", at[b] * DT);
+                    if (!k.startsWith("ok")) fails++;
+                    line.append(b == 0 ? "" : ",").append(k);
+                }
+            }
+            System.out.printf("H x %.2f n %d chunks %d fails %d:%s%n", m, n, Kg14Description.of(n, Kg14Fixture.r(5, n), Kg14Params.CHOSEN).chunkCount(), fails, line);
+        }
+    }
+}

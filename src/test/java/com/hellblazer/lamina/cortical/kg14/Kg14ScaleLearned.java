@@ -565,7 +565,7 @@ public final class Kg14ScaleLearned {
         return rows;
     }
 
-    /** The per-length, per-n tables of one arm, from its trial records; and the continuity row. */
+    /** The per-length, per-n tables of one arm, from its trial records; and the continuity row. Counts lists: for the arms of {@link #SYMMETRIC_ARMS} use {@link #drawTable}. */
     static String table(Path dir, String arm, String title) throws IOException {
         List<String[]> rows = read(dir, arm);
         StringBuilder b = new StringBuilder("### " + title + "\n\n");
@@ -615,6 +615,19 @@ public final class Kg14ScaleLearned {
             }
         }
         return b.append("\n\n").toString();
+    }
+
+    /**
+     * The arms whose lists in one draw are replicas of one trial (the field is unchanged by relabeling the items; see {@link Kg14DrawOutcomes}):
+     * the structured field under either pool and the continuity rows. {@code start} and {@code learn} have weights of their own per chunk and are
+     * scored as lists by {@link #table}.
+     */
+    static final java.util.Set<String> SYMMETRIC_ARMS = java.util.Set.of("base", "base-sn", "base-c", "base-sn-c");
+
+    /** The per-draw tables of a symmetric arm: the scored set, or for a continuity arm its prefix lists (one per length and draw). */
+    static String drawTable(Path dir, String arm, String title) throws IOException {
+        boolean continuity = arm.endsWith("-c");
+        return Kg14DrawOutcomes.table(read(dir, arm).stream().filter(r -> continuity ? r[7].equals("1") : r[6].equals("1")).toList(), title);
     }
 
     // ------------------------------------------------------------------------------------------ drivers
@@ -1029,7 +1042,7 @@ public final class Kg14ScaleLearned {
                 titles.put("base-sn-c", "continuity base-sn-c: the same under the pool held at 205 chunks");
                 for (var e : titles.entrySet()) {
                     if (!read(dir, e.getKey()).isEmpty()) {
-                        b.append(table(dir, e.getKey(), e.getValue()));
+                        b.append(SYMMETRIC_ARMS.contains(e.getKey()) ? drawTable(dir, e.getKey(), e.getValue()) : table(dir, e.getKey(), e.getValue()));
                     }
                 }
                 Files.writeString(dir.resolve("tables.md"), b.toString());
