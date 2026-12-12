@@ -1,0 +1,5 @@
+n 7 seed 5 pass 1: resets 3281 in 895 trials, no winner 0, committed 1099, steps 4321376, churn 796, 556.0 s; field lists exact 1099, same set 0, super1 0, super2plus 0, subset 0, other 0, no pick 0
+n 7 seed 5 pass 2: resets 1092 in 1092 trials, no winner 0, committed 1099, steps 3431127, churn 0, 452.5 s; field lists exact 1099, same set 0, super1 0, super2plus 0, subset 0, other 0, no pick 0
+n 7 seed 5 pass 3: resets 1092 in 1092 trials, no winner 0, committed 1099, steps 3431127, churn 0, 484.4 s; field lists exact 1099, same set 0, super1 0, super2plus 0, subset 0, other 0, no pick 0
+n 7 seed 5 pass 4: resets 1092 in 1092 trials, no winner 0, committed 1099, steps 3431127, churn 0, 478.2 s; field lists exact 1099, same set 0, super1 0, super2plus 0, subset 0, other 0, no pick 0
+n 7 seed 5: 4 passes, settled, 2347 s

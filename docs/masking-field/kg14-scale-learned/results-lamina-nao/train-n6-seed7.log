@@ -1,0 +1,5 @@
+n 6 seed 7 pass 1: resets 1313 in 375 trials, no winner 0, committed 516, steps 2656626, churn 333, 211.8 s; field lists exact 516, same set 0, super1 0, super2plus 0, subset 0, other 0, no pick 0
+n 6 seed 7 pass 2: resets 30 in 30 trials, no winner 0, committed 516, steps 1695258, churn 0, 170.1 s; field lists exact 516, same set 0, super1 0, super2plus 0, subset 0, other 0, no pick 0
+n 6 seed 7 pass 3: resets 30 in 30 trials, no winner 0, committed 516, steps 1695258, churn 0, 165.4 s; field lists exact 516, same set 0, super1 0, super2plus 0, subset 0, other 0, no pick 0
+n 6 seed 7 pass 4: resets 30 in 30 trials, no winner 0, committed 516, steps 1695258, churn 0, 167.0 s; field lists exact 516, same set 0, super1 0, super2plus 0, subset 0, other 0, no pick 0
+n 6 seed 7: 4 passes, settled, 801 s

@@ -1,0 +1,10 @@
+learn n 6 seed 5: scored lists exact 516 of 516; prefixes exact 4 of 4
+learn n 6 seed 6: scored lists exact 516 of 516; prefixes exact 4 of 4
+learn n 6 seed 7: scored lists exact 516 of 516; prefixes exact 4 of 4
+learn n 6 seed 8: scored lists exact 516 of 516; prefixes exact 4 of 4
+learn n 6 seed 9: scored lists exact 516 of 516; prefixes exact 4 of 4
+learn-sn n 6 seed 5: scored lists exact 516 of 516; prefixes exact 4 of 4
+learn-sn n 6 seed 6: scored lists exact 516 of 516; prefixes exact 4 of 4
+learn-sn n 6 seed 7: scored lists exact 516 of 516; prefixes exact 4 of 4
+learn-sn n 6 seed 8: scored lists exact 516 of 516; prefixes exact 4 of 4
+learn-sn n 6 seed 9: scored lists exact 516 of 516; prefixes exact 4 of 4
