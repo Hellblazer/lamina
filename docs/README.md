@@ -48,7 +48,7 @@ Bar: Recognized (the exact pick) at least .99 with a Wilson 95% lower bound (a c
 
 Verdict: Met on seeds 5, 6 and 7 (205 of 205 lists, order 1.000, noise level with the structured field), supervised (a teacher supplies each list's chunk identity during training). From the random start used first nothing met the bar (best 80 of 205). The scored span runs the RDR first planned were not run.
 
-Departures: A teacher drives the printed identity reset; alpha 1.0 (the learning rate, 1,000 times the printed rate), fast commit, an item-set eligibility rule read from working memory, and the reset's constants are engineered. The calibrated start is not needed once the eligibility rule is in.
+Departures: A teacher drives the printed identity reset; fast commit (rate alpha A = 1000), an item-set eligibility rule read from working memory, and the reset's constants are engineered. The learning rate is the printed .001: the ablation's finding that alpha 1.0 is needed was a confound and is corrected (lamina-j3c). The calibrated start is not needed once the eligibility rule is in.
 
 Commits: f141f78, 68445cc, e7a2b8b, 4c1747b, b99fd8e. Open beads: lamina-0la.
 

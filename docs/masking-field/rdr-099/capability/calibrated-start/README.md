@@ -10,7 +10,7 @@ This README records the first round from the calibrated start, and its two arms.
 and the supervised identity reset to 120 of 205 (.585, Wilson [.517, .651]), against .99 with a lower bound of .95. Seeds 6 and 7 were not run for these two arms (the brief runs them only if seed 5 passes).
 
 The later rounds on the same start: reset plus fast commit, 114 of 205, not met (`reset-fast/`); then the item-set rule on top of that arm, 205 of 205 and the bar met on seeds 5, 6 and 7, with the set
-given by the teacher's key (`eligibility/`) and read from working memory (`eligibility-wm/`). Seeds 6 and 7 were run for those arms. The rule is an engineered departure from print and the pass is supervised; see the RDR-099 outcome section.
+given by the teacher's key (`eligibility/`) and read from working memory (`eligibility-wm/`). Seeds 6 and 7 were run for those arms. The rule is an engineered departure from print and the pass is supervised; see the RDR-099 outcome section. The ablation (`ablation/`) put one piece back to print at a time; its alpha finding was a confound and is corrected by `printed-rate/`: at the printed alpha, with fast commit's rate alpha A held, the bar is met on seeds 5, 6 and 7.
 
 ## The printed passage
 

@@ -7,7 +7,7 @@ Records for RDR-099 (list-chunk learning from naive weights on the kit). Design 
 
 RDR-099 closed on 2026-12-10 (b99fd8e): list-chunk learning meets the capability bar on seeds 5, 6 and 7 (205 of 205 lists, order 1.000, noise level with the structured field),
 supervised, with engineered departures recorded in the RDR. The learner starts from KG14's printed calibrated start (eq 8) and uses the printed identity reset driven by a teacher, fast commit and an item-set
-eligibility rule read from working memory (f141f78). The ablation (e7a2b8b) showed that the start does not matter once the eligibility rule is in, and that alpha 1.0 and fast commit are needed.
+eligibility rule read from working memory (f141f78). The ablation (e7a2b8b) showed that the start does not matter once the eligibility rule is in, and that fast commit is needed. It also reported that alpha 1.0 is needed; that was a confound (the arm held A while alpha fell, so fast commit's rate alpha A fell a thousandfold), and with alpha A held the printed alpha meets the bar on seeds 5, 6 and 7 (lamina-j3c, `capability/calibrated-start/printed-rate/`).
 The scored span runs and scorer the RDR first planned (U0 to U4, GL0 to GL3) were not run.
 
 This directory holds the Phase 0 and Step 1 to 5 records that came before the capability work: the G08 gate, the eq 12 probe, the learning runners and their record format, controls (b), (c), (d) and (f)
