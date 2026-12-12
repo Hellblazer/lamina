@@ -17,6 +17,11 @@ import static com.hellblazer.lamina.cortical.laminart.LaminartCapability.rng;
  * the neighbour's activity is spread over planes by {@code planeSpread[its plane][plane]}, and the target is in its own plane.
  * {@code C_beta} is the collinear arm's support minus the staggered arm's, in the units of the collinear arm's support at 0
  * degrees. With {@code distractors} the picture's distractors are further sources of every target, spread over planes by {@code planeSpread} like the path neighbours.
+ *
+ * <p>Readout (lamina-c24). {@link Readout#COVERAGE} weights cells by the element's pixel coverage, as R11 did, and is kept for R11's
+ * reproduction test. {@link Readout#FOOTPRINT} is the diagnostic of record: an element's boundary response is on the cells its edges
+ * occupy, so the target's support is the mean over its footprint ({@link ElementFootprint}: pixels and their 8-neighbour ring, a cell two
+ * footprints of the picture share assigned to neither), and a source's activity, one unit per element, is spread evenly over its footprint.
  */
 final class Rdr101Support {
 
@@ -34,28 +39,27 @@ final class Rdr101Support {
         double r() { return (c30() - c60()) / c0(); }
     }
 
+    /** Which cells an element's activity and a target's support are read on. */
+    enum Readout { COVERAGE, FOOTPRINT }
+
     /** The plane (of 12) of an element at {@code deg} degrees: its offset axis is a quarter turn from its edge. */
     static int plane(double deg) { return Math.floorMod((int) Math.round(deg / 15) - 6, 12); }
 
-    /** The first {@code stimuli} c2b3 stimuli of {@code seed}, distractors included. */
-    static Contrast contrast(Geo g, long seed, int stimuli, LaminartLattice.OrientedWeight h, float[][] planeSpread) {
-        return contrast(g, seed, stimuli, h, planeSpread, true);
-    }
-
+    /** The first {@code stimuli} c2b3 stimuli of {@code seed}, distractors included or not, read over the elements' footprints. */
     static Contrast contrast(Geo g, long seed, int stimuli, LaminartLattice.OrientedWeight h, float[][] planeSpread, boolean distractors) {
         List<Recipe> recipes = new ArrayList<>();
         for (int i = 0; i < stimuli; i++) recipes.add(LaminartC2bRedraw.recipe(g, rng(seed, i)));
-        return contrast(g, recipes, h, planeSpread, distractors);
+        return contrast(g, recipes, h, planeSpread, distractors, Readout.FOOTPRINT);
     }
 
     /** The same over the given pictures; every interior element (1 to 3) of every picture counts once. */
-    static Contrast contrast(Geo g, List<Recipe> recipes, LaminartLattice.OrientedWeight h, float[][] planeSpread, boolean distractors) {
+    static Contrast contrast(Geo g, List<Recipe> recipes, LaminartLattice.OrientedWeight h, float[][] planeSpread, boolean distractors, Readout readout) {
         double[][] sum = new double[3][2]; // [beta][collinear, staggered]
         int count = 0;
         for (Recipe rc : recipes) {
             for (int i = 1; i <= 3; i++) {
                 for (int b = 0; b < 3; b++) {
-                    for (int arm = 0; arm < 2; arm++) sum[b][arm] += support(g, rc, i, LaminartC2bRedraw.BETAS[b], arm == 1, h, planeSpread, distractors);
+                    for (int arm = 0; arm < 2; arm++) sum[b][arm] += support(g, rc, i, LaminartC2bRedraw.BETAS[b], arm == 1, h, planeSpread, distractors, readout);
                 }
                 count++;
             }
@@ -67,20 +71,25 @@ final class Rdr101Support {
 
     /** The H support of path element {@code i} from its neighbours (and the distractors) in one arm at one angle. */
     static double support(Geo g, Recipe rc, int i, double beta, boolean staggered, LaminartLattice.OrientedWeight h, float[][] spread,
-                          boolean distractors) {
+                          boolean distractors, Readout readout) {
         El[] arm = staggered ? rc.staggered() : rc.path();
-        El target = new El(arm[i].row(), arm[i].col(), rc.sign()[i] * beta);
+        List<El> picture = new ArrayList<>();
+        for (int j = 0; j < arm.length; j++) picture.add(new El(arm[j].row(), arm[j].col(), rc.sign()[j] * beta));
+        if (distractors) picture.addAll(List.of(rc.distractors()));
+        double[][] cover = new double[picture.size()][];
+        for (int e = 0; e < cover.length; e++) cover[e] = coverage(g, picture.get(e));
+        double[][] weight = readout == Readout.COVERAGE ? cover : footprintWeights(g, cover);
+        El target = picture.get(i);
         int pt = plane(target.deg());
-        double[] tc = coverage(g, target);
+        double[] tc = weight[i];
         double tcTotal = 0;
         for (double f : tc) tcTotal += f;
-        List<El> sources = new ArrayList<>();
-        for (int d : new int[] {-1, 1}) sources.add(new El(arm[i + d].row(), arm[i + d].col(), rc.sign()[i + d] * beta));
-        if (distractors) sources.addAll(List.of(rc.distractors()));
+        List<Integer> sources = new ArrayList<>(List.of(i - 1, i + 1));
+        for (int e = arm.length; e < picture.size(); e++) sources.add(e);
         double total = 0;
-        for (El s : sources) {
-            int ps = plane(s.deg());
-            double[] sc = coverage(g, s);
+        for (int e : sources) {
+            int ps = plane(picture.get(e).deg());
+            double[] sc = weight[e];
             for (int a = 0; a < tc.length; a++) {
                 if (tc[a] == 0) continue;
                 int ta = a / g.cols(), tb = a % g.cols();
@@ -94,6 +103,25 @@ final class Rdr101Support {
             }
         }
         return total / tcTotal;
+    }
+
+    /**
+     * Each element's weight on the cells of its footprint ({@link ElementFootprint#exclusive}): one unit of mass spread evenly, so a
+     * target's total weight is 1 and its support is the mean over its footprint.
+     */
+    private static double[][] footprintWeights(Geo g, double[][] cover) {
+        int[][] px = new int[cover.length][];
+        for (int e = 0; e < px.length; e++) {
+            int n = 0;
+            for (double f : cover[e]) if (f > 0) n++;
+            px[e] = new int[n];
+            n = 0;
+            for (int a = 0; a < cover[e].length; a++) if (cover[e][a] > 0) px[e][n++] = a;
+        }
+        int[][] fp = ElementFootprint.exclusive(g.rows(), g.cols(), px);
+        double[][] w = new double[cover.length][g.rows() * g.cols()];
+        for (int e = 0; e < w.length; e++) for (int cell : fp[e]) w[e][cell] = 1. / fp[e].length;
+        return w;
     }
 
     /** Pixel coverage of an element, 8 x 8 subsamples per pixel as {@link LaminartC2bRedraw#patch}, indexed by row * cols + col. */

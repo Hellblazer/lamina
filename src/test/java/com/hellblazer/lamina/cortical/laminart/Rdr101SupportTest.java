@@ -40,7 +40,7 @@ class Rdr101SupportTest {
     /** R11's interior-pair values, V2, one plane, no distractors, to 1e-3: col30 0.257, stag30 0.046, col60 0, stag60 0, C30/C0 0.211, C60/C0 0. */
     @Test
     void reproducesR11sInteriorPairValuesInV2() {
-        var c = Rdr101Support.contrast(G, allSigns(), continuous(true), Rdr101Support.onePlane(), false);
+        var c = Rdr101Support.contrast(G, allSigns(), continuous(true), Rdr101Support.onePlane(), false, Rdr101Support.Readout.COVERAGE);
         System.out.printf(Locale.ROOT, "R11 V2 one plane: col0 %.4f stag0 %.4f col30 %.4f stag30 %.4f col60 %.4f stag60 %.4f C30/C0 %.4f C60/C0 %.4f%n",
                           c.col0(), c.stag0(), c.col30(), c.stag30(), c.col60(), c.stag60(), c.c30() / c.c0(), c.c60() / c.c0());
         assertEquals(.257, c.col30(), 1e-3, "collinear arm at 30");
@@ -54,7 +54,7 @@ class Rdr101SupportTest {
     /** R11: V1 gives 0.21 for C30/C0 with one plane. */
     @Test
     void reproducesR11sInteriorPairRatioInV1() {
-        var c = Rdr101Support.contrast(G, allSigns(), continuous(false), Rdr101Support.onePlane(), false);
+        var c = Rdr101Support.contrast(G, allSigns(), continuous(false), Rdr101Support.onePlane(), false, Rdr101Support.Readout.COVERAGE);
         assertEquals(.21, c.c30() / c.c0(), 1e-2, "V1 C30/C0");
         assertEquals(0, c.c60() / c.c0(), 1e-3, "V1 C60/C0");
     }
@@ -82,17 +82,15 @@ class Rdr101SupportTest {
     static final long SEED_OF_RECORD = 2001;
 
     /**
-     * The diagnostic itself: the first 36 c2b3 stimuli of seed 2001, V1 and V2, the measured spread, the production K = 12 kernel.
-     * Prints C0, C30, C60, r = (C30 - C60)/C0 and (C0 - C30)/C0 with the picture's distractors as sources and without, then the
-     * ordering of C0, C30 and C60. Pinned (RDR-101 Step 4, H's total over the source planes the printed mass, a collinear line of a
-     * plane's own sources supporting it as the axis planes' does): [V1 with, V1 without, V2 with, V2 without] C0, C30, C60. V2 with and
-     * without distractors and V1 without them order C0 > C30 > C60, asserted. V1 with distractors does not, under any kernel tried, the
-     * unscaled one included: C0 is the largest of the three but C60 exceeds C30. For the record, with H's mass at 3.4 to 5.6 times the
-     * printed (area-sampled, collinear-line rescale only) the pins were V1 with .0839 .1441 .2008, V1 without .9860 .6701 .0568, V2 with
-     * .2740 .2279 .1407, V2 without .9035 .6319 .0555, so r = (C30 - C60)/C0 was -.676, .622, .318 and .638; it is now -.2407, .4506,
-     * .1841 and .4973. Before the area sampling r with / without distractors was V1 -0.6373 / 0.5208 and V2 0.2454 / 0.5222 before any
-     * rescale, and V2 with distractors gave C0 0.3028, C30 0.3655, C60 0.2277 after the same-plane-mass rescale of d991bf8 and C0 0.3028,
-     * C30 0.3908, C60 0.2434 after the collinear-line rescale on centre-sampled H (d7864b2).
+     * The diagnostic itself: the first 36 c2b3 stimuli of seed 2001, V1 and V2, the measured spread, the production K = 12 kernel, read over
+     * each element's footprint (lamina-c24: pixels plus their 8-neighbour ring, {@link Rdr101Support.Readout#FOOTPRINT}). Prints C0, C30, C60,
+     * r = (C30 - C60)/C0 and (C0 - C30)/C0 with the picture's distractors as sources and without, then the ordering of C0, C30 and C60.
+     * Pinned [V1 with, V1 without, V2 with, V2 without] C0, C30, C60; all four order C0 > C30 > C60, asserted. For the record, read over
+     * the bars' own coverage (R11's reading, the readout before lamina-c24) the pins were V1 with .2526 .1171 .1779, V1 without .9821 .4640
+     * .0215, V2 with .3648 .1801 .1130, V2 without .8774 .4465 .0103, so r = (C30 - C60)/C0 was -.2407, .4506, .1841 and .4973, and V1 with
+     * distractors was out of order (C60 above C30) under every kernel tried. Before that, with H's mass at 3.4 to 5.6 times the printed
+     * (area-sampled, collinear-line rescale only) the pins were V1 with .0839 .1441 .2008, V1 without .9860 .6701 .0568, V2 with
+     * .2740 .2279 .1407, V2 without .9035 .6319 .0555.
      */
     @Test
     void theDiagnosticPrintsTheContrastsInV1AndV2AtTheSeedOfRecord() {
@@ -113,8 +111,8 @@ class Rdr101SupportTest {
         }
         String[] name = {"V1 with distractors", "V1 without distractors", "V2 with distractors", "V2 without distractors"};
         for (int i = 0; i < 4; i++) for (int j = 0; j < 3; j++) assertEquals(want[i][j], got[i][j], 5e-4, name[i] + " C" + new String[] {"0", "30", "60"}[j]);
-        for (int i = 1; i < 4; i++) assertTrue(got[i][0] > got[i][1] && got[i][1] > got[i][2], name[i] + ": C0 > C30 > C60");
+        for (int i = 0; i < 4; i++) assertTrue(got[i][0] > got[i][1] && got[i][1] > got[i][2], name[i] + ": C0 > C30 > C60");
     }
 
-    static final double[] PIN_V1_WITH = {.2526, .1171, .1779}, PIN_V1_WITHOUT = {.9821, .4640, .0215}, PIN_V2_WITH = {.3648, .1801, .1130}, PIN_V2_WITHOUT = {.8774, .4465, .0103};
+    static final double[] PIN_V1_WITH = {.3643, .1317, .0715}, PIN_V1_WITHOUT = {.9255, .3817, .0198}, PIN_V2_WITH = {.3537, .1100, .0571}, PIN_V2_WITHOUT = {.8343, .3333, .0050};
 }

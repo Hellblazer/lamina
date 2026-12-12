@@ -657,6 +657,19 @@ at K = 2's gain and spread C2b is expected to stop at its go/no-go, applies only
 sentence is not added, and nothing follows from the pre-check. K = 12's gain(0) and spread are unmeasured (A8, the linear proxy for E, and A9, the assumption that the spreads match K = 2's; both are in the RDR's Critical Assumptions), so E0 does not
 predict the go/no-go at K = 12.
 
+Revision (2026-12-12, lamina-c24). The rows above are from the first kernel and are superseded; the RDR's Step 4 has the intermediate tables. The support diagnostic now reads each element over its pixels and their 8-neighbour ring, because a 4 x 2 bar's boundary response lies on the rows beside it (RDR Step 4), on the area-sampled printed-mass kernel with the front end's integrated lobes (`Rdr101SupportTest` pins, first 36 `c2b3` stimuli of seed 2001):
+
+| area, sources | C0 | C30 | C60 | r = (C30 - C60) / C0 | (C0 - C30) / C0 | C0 > C30 > C60 |
+|---|---|---|---|---|---|---|
+| V1 with distractors | 0.3643 | 0.1317 | 0.0715 | 0.1652 | 0.6385 | yes |
+| V1 no distractors | 0.9255 | 0.3817 | 0.0198 | 0.3910 | 0.5876 | yes |
+| V2 with distractors | 0.3537 | 0.1100 | 0.0571 | 0.1498 | 0.6889 | yes |
+| V2 no distractors | 0.8343 | 0.3333 | 0.0050 | 0.3935 | 0.6005 | yes |
+
+Read over the pixels' coverage the V2-with-distractors r was 0.1841 (0.4867 in the table above). E0 = 0.1498 x 0.0183 = 0.002741, below 0.005124 (r 0.1498 against the 0.28 that 0.005124 stands for), so the RDR's declared sentence applies: at K = 2's gain and spread C2b is expected to stop at its go/no-go. K = 12's gain(0) and spread are still unmeasured (A8, A9), so this is a statement about the pre-check and not a prediction of the run. The H index scale behind these numbers is an engineered departure from RGM's printed scale (RDR Step 4, table of five readings); the ordering above is a property of that departure. `out/rdr101-hscale-footprint.txt` is the probe's output.
+
+The c2b2 and c2b3 declarations above, and every run recorded under them, read an element's response as the luminance-weighted mean over its own pixels. From lamina-c24 `LaminartC2bRedraw` and `LaminartMinimal` read the unweighted mean of [z]+ over the pixels and their 8-neighbour ring, a ring cell that two elements of a picture share going to neither. Recorded verdicts were scored under the old readout and stand as recorded.
+
 ### The declaration
 
 ##### Calibration of the loop

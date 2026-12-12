@@ -112,19 +112,6 @@ class LaminartC2bRedrawTest {
     }
 
     @Test
-    void theResponseWeightsPixelsByLuminance() {
-        var p = LaminartC2bRedraw.patch(new El(20, 48, 30), .2);
-        int n = LaminartC2bRedraw.ROWS * LaminartC2bRedraw.COLS;
-        var v2 = new double[2 * n];
-        var s = new Snap(LaminartC2bRedraw.ROWS, LaminartC2bRedraw.COLS, new double[2 * n], v2);
-        for (int px : p.px()) v2[px] = .3;
-        assertEquals(.3, LaminartC2bRedraw.response(s, true, p), 1e-12);
-        assertEquals(0, LaminartC2bRedraw.response(s, false, p), 1e-12);
-        for (int px : p.px()) v2[n + px] = .5; // plane 1 larger
-        assertEquals(.5, LaminartC2bRedraw.response(s, true, p), 1e-12);
-    }
-
-    @Test
     void theVerdictNeedsAllThreeIntervalsAboveZero() {
         var up = new Ci(1, .5, 1.5, 12);
         var straddle = new Ci(0, -.5, .5, 12);

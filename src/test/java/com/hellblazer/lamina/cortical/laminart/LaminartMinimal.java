@@ -99,18 +99,28 @@ final class LaminartMinimal {
 
     // ------------------------------------------------------------------ C2b diagnosis
 
-    private static double plane(Snap s, boolean area2, int plane, int[] px) {
-        double sum = 0;
-        for (int p : px) sum += Math.max(0, s.z(area2, plane, p / s.cols(), p % s.cols()));
-        return px.length == 0 ? 0 : sum / px.length;
+    /**
+     * Every readout here is over the element's footprint, its pixels and their 8-neighbour ring ({@link ElementFootprint}, lamina-c24),
+     * the cells a shared ring cell excepted. Path elements first, then distractors.
+     */
+    private static int[][] footprints(PathScene sc, Snap s) {
+        int[][] px = new int[sc.path().length + sc.distractors().length][];
+        System.arraycopy(sc.path(), 0, px, 0, sc.path().length);
+        System.arraycopy(sc.distractors(), 0, px, sc.path().length, sc.distractors().length);
+        return ElementFootprint.exclusive(s.rows(), s.cols(), px);
     }
 
     /** Mean path response minus mean distractor response, taking one plane ({@code plane} 0 or 1) or the larger of both (-1). */
     private static double delta(PathScene sc, Snap s, boolean area2, int plane) {
         double p = 0, d = 0;
-        for (int[] px : sc.path()) p += plane < 0 ? elemResponse(s, area2, px) : plane(s, area2, plane, px);
-        for (int[] px : sc.distractors()) d += plane < 0 ? elemResponse(s, area2, px) : plane(s, area2, plane, px);
-        return p / sc.path().length - d / sc.distractors().length;
+        int[][] fp = footprints(sc, s);
+        int np = sc.path().length;
+        for (int i = 0; i < fp.length; i++) {
+            double v = ElementFootprint.mean(s, area2, plane, fp[i]);
+            if (i < np) p += v;
+            else d += v;
+        }
+        return p / np - d / sc.distractors().length;
     }
 
     static String diag(Setting st, int n, long seed, int threads) throws Exception {
@@ -141,7 +151,9 @@ final class LaminartMinimal {
                 double[] im = new double[PATH_ROWS * PATH_COLS];
                 for (int p : px) im[p] = .2;
                 var s = LaminartCapabilityKit.settle(st, new Scene.Raster(PATH_ROWS, PATH_COLS, im), 0, 0, 0).kit().snap();
-                return new double[] {plane(s, false, 0, px), plane(s, false, 1, px), plane(s, true, 0, px), plane(s, true, 1, px), px.length};
+                int[] cells = ElementFootprint.of(PATH_ROWS, PATH_COLS, px);
+                return new double[] {ElementFootprint.mean(s, false, 0, cells), ElementFootprint.mean(s, false, 1, cells), ElementFootprint.mean(s, true, 0, cells),
+                                     ElementFootprint.mean(s, true, 1, cells), px.length};
             }));
         }
         double[][][] r = new double[n][SWEEP.length][];
@@ -167,7 +179,7 @@ final class LaminartMinimal {
         double[] mirror = new double[n];
         for (int i = 0; i < n; i++) mirror[i] = r[i][2][0] - r[i][4][0];
         line.accept("Mirror pair Delta(30) - Delta(60), V2 larger-of-planes: %s", new Object[] {tCi(mirror)});
-        line.accept("Isolated bar (strength 0.2), mean z over its pixels: angle, V1 p0, V1 p1, V2 p0, V2 p1, pixels", new Object[0]);
+        line.accept("Isolated bar (strength 0.2), mean z over its footprint (pixels and 8-neighbour ring): angle, V1 p0, V1 p1, V2 p0, V2 p1, pixels", new Object[0]);
         for (int j = 0; j < SWEEP.length; j++) {
             line.accept("  %3.0f  %.4f %.4f %.4f %.4f  %d", new Object[] {SWEEP[j], b[j][0], b[j][1], b[j][2], b[j][3], (int) b[j][4]});
         }
@@ -237,7 +249,8 @@ final class LaminartMinimal {
 
     private static double pathMean(PathScene sc, Snap s, boolean area2) {
         double p = 0;
-        for (int[] px : sc.path()) p += elemResponse(s, area2, px);
+        int[][] fp = footprints(sc, s);
+        for (int i = 0; i < sc.path().length; i++) p += ElementFootprint.mean(s, area2, -1, fp[i]);
         return p / sc.path().length;
     }
 

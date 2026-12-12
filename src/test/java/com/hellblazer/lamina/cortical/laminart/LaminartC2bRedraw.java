@@ -23,6 +23,9 @@ import static com.hellblazer.lamina.cortical.laminart.LaminartCapability.*;
  * <p>Geometry is in continuous coordinates: pixel (r, c) covers [r, r+1) x [c, c+1). A bar is a rectangle of half length 4 and half
  * thickness 2 turned by an angle (positive turns the right end toward larger rows). It is drawn at 8x8 subsamples per pixel, the
  * coverage is box-filtered to the pixel, and each element is scaled so that its summed luminance is strength x 32 at every angle.
+ *
+ * <p>Readout (lamina-c24): an element's response is the unweighted mean of [z]+ over its footprint, its pixels and their 8-neighbour ring
+ * ({@link ElementFootprint}), because a bar two cells thick has its boundary response on the rows beside it.
  */
 final class LaminartC2bRedraw {
 
@@ -62,7 +65,15 @@ final class LaminartC2bRedraw {
         double sum() { return Arrays.stream(lum).sum(); }
     }
 
-    record Stim(Scene.Raster raster, Patch[] path, Patch[] distractors) {}
+    record Stim(Scene.Raster raster, Patch[] path, Patch[] distractors) {
+        /** The readout cells of the path elements then the distractors ({@link ElementFootprint#exclusive}: a cell two footprints share belongs to neither). */
+        int[][] footprints() {
+            int[][] px = new int[path.length + distractors.length][];
+            for (int i = 0; i < path.length; i++) px[i] = path[i].px();
+            for (int i = 0; i < distractors.length; i++) px[path.length + i] = distractors[i].px();
+            return ElementFootprint.exclusive(raster.rows(), raster.cols(), px);
+        }
+    }
 
     static Recipe recipe(Random rng) { return recipe(DOUBLED, rng); }
 
@@ -154,23 +165,19 @@ final class LaminartC2bRedraw {
         return new Stim(new Scene.Raster(g.rows(), g.cols(), im), path, dist);
     }
 
-    /** Luminance-weighted mean over the element's pixels of the largest [z]+ over the planes (two, or K with lamina-jho's planes). */
+    /**
+     * Mean over the element's footprint (its pixels and their 8-neighbour ring, {@link ElementFootprint}) of the largest [z]+ over the planes
+     * (two, or K with lamina-jho's planes). Alone in its picture: for an element among others use {@link Stim#footprints}.
+     */
     static double response(Snap s, boolean area2, Patch p) {
-        double sum = 0, w = 0;
-        for (int i = 0; i < p.px().length; i++) {
-            int r = p.px()[i] / s.cols(), c = p.px()[i] % s.cols();
-            double best = Double.NEGATIVE_INFINITY;
-            for (int k = 0; k < s.planes(); k++) best = Math.max(best, s.z(area2, k, r, c));
-            sum += p.lum()[i] * Math.max(0, best);
-            w += p.lum()[i];
-        }
-        return sum / w;
+        return ElementFootprint.mean(s, area2, -1, ElementFootprint.of(s.rows(), s.cols(), p.px()));
     }
 
-    static double mean(Snap s, boolean area2, Patch[] ps) {
+    /** The same over each element's own readout cells, averaged over the elements. */
+    static double mean(Snap s, boolean area2, int[][] cells) {
         double t = 0;
-        for (var p : ps) t += response(s, area2, p);
-        return t / ps.length;
+        for (int[] c : cells) t += ElementFootprint.mean(s, area2, -1, c);
+        return t / cells.length;
     }
 
     // ------------------------------------------------------------------ the render check (no circuit)
@@ -309,15 +316,16 @@ final class LaminartC2bRedraw {
         var rc = recipe(g, rng(seed, stim));
         var sc = render(g, rc, BETAS[j], staggered);
         var s = LaminartCapabilityKit.settle(st, sc.raster(), 0, 0, 0).kit().snap();
+        int[][] fp = sc.footprints(), onPath = Arrays.copyOfRange(fp, 0, sc.path().length), onDist = Arrays.copyOfRange(fp, sc.path().length, fp.length);
         double[] out = new double[4 + s.planes()];
-        out[0] = mean(s, true, sc.path());
-        out[1] = mean(s, false, sc.path());
-        out[2] = mean(s, true, sc.distractors());
-        out[3] = mean(s, false, sc.distractors());
+        out[0] = mean(s, true, onPath);
+        out[1] = mean(s, false, onPath);
+        out[2] = mean(s, true, onDist);
+        out[3] = mean(s, false, onDist);
         for (int k = 0; k < s.planes(); k++) {
             double t = 0;
-            for (var p : sc.path()) t += plane(s, true, k, p);
-            out[4 + k] = t / sc.path().length;
+            for (int[] cells : onPath) t += ElementFootprint.mean(s, true, k, cells);
+            out[4 + k] = t / onPath.length;
         }
         return out;
     }
@@ -414,7 +422,7 @@ final class LaminartC2bRedraw {
 
     static String isolated(Geo g, Setting st, int threads) {
         final double cy = g.rows() / 2, cx = g.cols() / 2;
-        var sb = new StringBuilder(String.format(Locale.ROOT, "C2b redraw diagnostic, %s: isolated element (strength 0.2, centre (%.0f, %.0f)), luminance-weighted mean z over its pixels%n", g.name(), cy, cx));
+        var sb = new StringBuilder(String.format(Locale.ROOT, "C2b redraw diagnostic, %s: isolated element (strength 0.2, centre (%.0f, %.0f)), mean z over its footprint (pixels and 8-neighbour ring)%n", g.name(), cy, cx));
         int planes = st.orientations();
         var hdr = new StringBuilder("angle  pixels");
         for (var area : new String[] {"V1", "V2"}) {
@@ -438,12 +446,8 @@ final class LaminartC2bRedraw {
         return sb.toString();
     }
 
+    /** Mean [z]+ in one plane over the element's footprint. */
     static double plane(Snap s, boolean area2, int plane, Patch p) {
-        double sum = 0, w = 0;
-        for (int i = 0; i < p.px().length; i++) {
-            sum += p.lum()[i] * Math.max(0, s.z(area2, plane, p.px()[i] / s.cols(), p.px()[i] % s.cols()));
-            w += p.lum()[i];
-        }
-        return sum / w;
+        return ElementFootprint.mean(s, area2, plane, ElementFootprint.of(s.rows(), s.cols(), p.px()));
     }
 }
