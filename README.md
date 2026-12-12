@@ -148,6 +148,9 @@ figure does not follow from the printed equations.
 `docs/rdr` holds the design records (RDRs). RDR-093 is the design of the cortical library and the
 record of how it was built and measured.
 
+The capability scoreboard, with each circuit's verdict, the bar it was held to and the departures from print, is in
+[`docs/README.md`](docs/README.md).
+
 ## Provenance
 
 This repository was called dyad until it became a library; older records use that name. The code was
