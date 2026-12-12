@@ -27,7 +27,7 @@ What decides between the cases, stated before the run:
 
 ## Result
 
-Run on qwent (`lab-m`, `host.txt`; about 40 minutes; the rev in `host.txt` is the checkout's HEAD, the spike code was in the working tree and is in the commit that adds this record). Seeds 11 to 18, 80 lists (2 to 5 items: 18, 26, 19 and 17 lists), all draws settled, the control equals `ListRecall.run` sequence for sequence in 8 of 8 draws. Adjacent seeds repeat lists (bead lamina-lja). The z crossings are those of spike A: .5 at .70 to .99, .01 at 2.21 to 2.53 units.
+Run on qwent (`lab-m`, `host.txt`; 22 minutes; the rev in `host.txt` is the checkout's HEAD, the spike code was in the working tree and is in the commit that adds this record). Seeds 11 to 18, 80 lists (2 to 5 items: 18, 26, 19 and 17 lists), all draws settled, the control equals `ListRecall.run` sequence for sequence in 8 of 8 draws. Adjacent seeds repeat lists (bead lamina-lja). The z crossings are those of spike A: .5 at .70 to .99, .01 at 2.21 to 2.53 units.
 
 | arm | exact | mean items performed in order (of 3.44) | exact by length 2 / 3 / 4 / 5 |
 | --- | --- | --- | --- |
