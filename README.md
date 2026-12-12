@@ -1,5 +1,3 @@
-# lamina
-
 [![CI](https://github.com/Hellblazer/lamina/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/Hellblazer/lamina/actions/workflows/ci.yml)
 
 ![lamina: a modular implementation of Grossberg's laminar cortex](docs/figures/social-card/social-card.png)
