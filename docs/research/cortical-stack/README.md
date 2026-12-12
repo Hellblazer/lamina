@@ -20,50 +20,48 @@ This section defines the terms and abbreviations used in the document. Most of t
 | --- | --- |
 | ABLATION | A run in which one part is removed, to test what that part does. |
 | AGPL | GNU Affero General Public Licence. lamina's licence. |
-| ALGEBRAIC CHAIN | A Java class that composes algebraic steps. Not read in this revision. |
+| ALGEBRAIC CHAIN (AlgebraicChain) | Circuit-level algebraic code run inside the staged step, after the integrated populations and phase A prime and before the equilibrium populations. It computes LAMINART simple and complex cells (AlgebraicChain.java). |
 | AREA | A cortical area, such as V1 or V2. |
-| ARTMAP, FUZZY ARTMAP, ART-EMAP, FASART, ART 3, ART1 | Named variants of adaptive resonance theory (ART), a family of models that classify patterns with matching and reset. |
+| ARTMAP, FUZZY ARTMAP, ART-EMAP, FASART, ART 3, ART1 | Named variants of adaptive resonance theory (ART), a family of models that classify patterns with matching and reset. ARTMAP, Fuzzy ARTMAP and ART1 are confirmed in T3; ART-EMAP, FasArt and ART 3 are (inferred). |
 | ART MATCHING RULE | The rule that compares an input with a learned template and resets the search when the match is below vigilance. Full treatment in [art-matching.md](art-matching.md). |
 | ART | Adaptive resonance theory. |
-| ARTSCAN | A model of visual attention with a shroud. |
-| ATTENTION SHROUD | The attention pattern in ARTSCAN. It gates which cells can respond. |
-| AVITE | Adaptive VITE, a version of the VITE model with adaptive weights. |
+| ARTSCAN | A model in which an attentional shroud regulates object learning (T3; the 2002 laminar architecture paper). |
+| ATTENTION SHROUD | The attentional shroud that persists across a scene and regulates object learning in ARTSCAN (T3). |
+| AVITE | (inferred) Adaptive VITE, a version of the VITE model with adaptive weights. |
 | BATCH, B | The number of separate networks that run together in one state array. Batch members have separate state. |
 | BEAD | A work item in the bd issue tracker. Bead ids have the form lamina-xxx. |
-| BEYOND READER | The reading pass that wrote the notes based on T3 snippets for the unbuilt circuits in section 3. |
+| BEYOND READER | (inferred) The label for the reading pass that drew on T3 snippets for the unbuilt circuits in section 3. The label is not defined elsewhere in the repo. |
 | BINOCULAR | Using input from both eyes. |
-| BIPOLE | A grouping cell that fires only when input arrives from two sides. |
+| BIPOLE | A grouping cell whose body fires only when both of its two oriented branches receive input (BipoleCell.java; T3). |
 | BIT-IDENTICAL | Equal bit for bit in every output value. |
-| BOUNDARY GATE | The class that passes boundary signals to the filling-in solver. |
+| BOUNDARY GATE (BoundaryGate) | The boundary-gated diffusion coefficients of the filling-in stage (Fang and Grossberg 2009, eqs 6 and 7; BoundaryGate.java). |
 | BUILD | One version of a circuit as coded in lamina. |
 | CIRCUIT | An assembly of layers, terms and modules that models a published network. |
-| CARTWORD | A laminar model of word perception (Grossberg and Kazerounian 2011). |
-| COGEM | A cognitive-emotional circuit for drive, emotion and dopamine, from the cited papers. |
-| COMMITMENT | A state variable of the match stage. It is in Commitment.java. |
-| CONTRAST NORMALISATION | Dividing a cell's input by the total input, so that relative differences are kept. |
-| CORPUS | The set of papers that the stack is built from. |
+| CARTWORD | A laminar model of speech and word perception (Grossberg and Kazerounian 2011; T3). |
+| COGEM | A cognitive-emotional circuit for drive, emotion and dopamine. T3 names a CogEM modulator and a dopamine gate. |
+| COMMITMENT | ART's uncommitted-node state as a continuous state on the KG14 chunk field (Commitment.java; RDR-100). The three pieces are engineered: the print has the discrete rule. |
+| CONTRAST NORMALISATION | (inferred) Dividing a cell's input by the total input, so that relative differences are kept. |
+| CORPUS | The set of papers that this document draws on. |
 | CORTICALMODULE | The class that holds the state array of one area, with two buffers. |
 | DEPARTURE | A change from the printed model that lamina makes on purpose and records. |
 | DIPOLE, GATED DIPOLE | Two opponent channels whose outputs are gated by a transmitter. A gated dipole responds to onsets and offsets of input. |
-| DIRECT | A model of arm reaching that learns a mapping to motor commands (Bullock, Grossberg and Guenther 1993). The DIVA speech model is an adaptation of it (T3). The expansion of the name is inferred. |
+| DIRECT | A model of arm reaching that learns a mapping to motor commands (Bullock, Grossberg and Guenther 1993; T3 holds the 1992 technical report). The expansion of the name is inferred. |
 | DISYNAPTIC | Passing through two synapses in a row. |
 | ENVELOPE, MEASURED ENVELOPE | The range of values seen across a set of readings or runs. |
 | EQUILIBRIUMLAYER | A layer class that computes its steady state in closed form, with no time steps. |
 | EULER STEP | A first-order time step: the new state equals the old state plus dt times the rate. |
 | FALSIFIER | A result that would show a roadmap item wrong. |
 | FASART | A variant of ART. Named in section 3. |
-| FOLDED FEEDBACK | The feedback loop from layer 1 apical dendrites through layer 5 to layer 6, as the cited papers name it. |
+| FOLDED FEEDBACK | Feedback from layer 1 apical dendrites to layer 6, relayed through layer 5 (section 1.2; 2021 text, pathway 11). |
 | FP32 | 32-bit floating-point numbers. |
 | GAP | A part of the architecture that the kit does not have. Gaps are numbered 1 to 13 in section 5. |
 | GATE | A factor that multiplies a pathway or a cell's rate and changes over time. |
 | GATE-ON-ACTIVITY | A gate whose strength depends on the cell's current rate. |
-| GATE-ON-STATE | A gate whose strength depends on a slow state variable. |
 | GK11 | Grossberg and Kazerounian 2011, the source of the chunk gate equations. |
-| GRIDPLACEMAP | A model of grid and place cells (Pilly and Grossberg). |
-| HABITUATIVE GATE | A gate whose strength falls with use and recovers slowly. |
+| GRIDPLACEMAP | (inferred) A model of grid and place cells (Pilly and Grossberg). T3 chapter 16 describes a self-organizing map that learns place cells from grid cells. |
+| HABITUATIVE GATE | A gate Z with dZ/dt = eps (1 − Z) − Z (lambda s + mu s²). It recovers at rate eps and falls with the signal s (Habituated.java). |
 | HEAVISIDE | A step function. It is 1 when its input is above zero, and 0 otherwise (`Kernels.heaviside`, checked in code). |
 | HILL TERM | A saturating function of input u with exponent n and half-saturation h2: u^n / (h2 + u^n) (`Kernels.hill`, checked in code). |
-| HOT PATH | Code that runs on every step. |
 | INSTAR | A learning law that updates the weights into one active target cell. |
 | JMH | Java Microbenchmark Harness, the tool that times Java code. |
 | K (ORIENTATION COUNT) | The number of orientations in a LAMINART build. Not the same as a K-number. |
@@ -76,13 +74,13 @@ This section defines the terms and abbreviations used in the document. Most of t
 | ETA PLUS, ETA MINUS (η⁺, η⁻) | LAMINART gains: layer 6 input to layer 4 (η⁺, code eq 17) and to the layer 4 interneuron m (η⁻, code eq 19). |
 | INTERNEURON m | The layer 4 inhibitory cell in LAMINART. It is driven by η⁻x. |
 | LGN | Lateral geniculate nucleus, the thalamic relay for vision. |
-| LIST PARSE | A model of how lists are parsed and recalled. |
+| LIST PARSE | A laminar model of list parsing, serial and free recall (Grossberg and Pearson 2008; T3). |
 | LISTELOS | A model that unifies item-order-rank working memories for lists with TELOS. Its name comes from that unification (T3, Grossberg 2012). |
 | LATTICE | A grid of cells over positions and orientations. |
 | MASKING FIELD | A field of cells that compete to represent list chunks. |
 | MATCH PACKAGE | The cortical/match package of match and reset parts. |
 | MIRROR | The archived copies of the original model code, linked in section 7. |
-| MODULATORY TERM | A term that scales a cell's response and does not drive the cell alone. |
+| MODULATORY TERM | A term inside a target's excitation, coef times H(x_i) times source_i, where H is the Heaviside step (Modulatory.java; printed eq 13). |
 | MOTIVATOR | A model of cognitive-emotional resonance between sensory cortices and emotional centres (T3, Grossberg 2012). |
 | OFF-SURROUND, ON-CENTRE OFF-SURROUND | Inhibition from neighbouring cells, paired with excitation from the cell's own location. |
 | ORACLE | A reference answer used to check code. |
@@ -97,18 +95,18 @@ This section defines the terms and abbreviations used in the document. Most of t
 | POWER CONTROL | A run that shows the test can detect an effect when that effect is present. |
 | PROJECTION | A record of terms and gates that sends signal from one module to another. It has no step. |
 | PULV | The pulvinar, a thalamic nucleus. |
-| RATE CHECK | A check run on each cell's rate in every layer step. See the layer code. |
+| RATE CHECK | An optional explicit-Euler stability guard, off unless `-Dlamina.cortical.rateCheck=true`. It throws when a rate is not finite or when dt times lambda is at least 2 (RateCheck.java). |
 | RDR | A numbered research-design-review document, kept in docs/rdr/. |
 | RECORD | A dated, numbered decision or measurement entry in lamina's documents. |
-| RESET | An event that ends the current chunk choice, so that search can continue. |
+| RESET | The reset shuts the current chunk for the rest of the trial, so the list moves on to another chunk (MatchReset.java). |
 | RESONANCE | A stable state in which bottom-up and top-down signals agree and reinforce each other. |
 | ROLE KERNEL | The code that gives one layer its role. Layer4, Layer6 and Layer23 are role kernels. |
 | SEALED | A Java type whose subtypes are fixed at compile time. |
-| SHUNTING | A rate form in which inputs scale the terms that drive activity. |
+| SHUNTING | A rate form in which excitation is scaled by the room below a ceiling, (ceiling − x), and inhibition by (x + floor) (Shunt.java). |
 | SMART | A model of synchronous matching ART (Grossberg and Versace 2008). |
 | SPARSE ROWS | A storage form that keeps only nonzero weights. |
 | SPECTRAL TIMING | A timing model that uses a bank of spectral channels. |
-| STAGE, STAGED PAIR | An ordered step in which two modules update in a fixed order, set by StagePlan. |
+| STAGE, STAGED PAIR | A staged step orders the equilibrium populations of two areas by their dependencies (StagePlan.java; K57). |
 | STRUCT-OF-ARRAYS | A layout that keeps each field in its own array. |
 | STUB | A replacement function that returns a fixed value. |
 | SURROUND | The inhibition of a cell by its neighbours. |
@@ -119,9 +117,9 @@ This section defines the terms and abbreviations used in the document. Most of t
 | TERMSET | A class that stores the terms of each kind in flat arrays. |
 | TOP-DOWN, BOTTOM-UP | Signals that travel from higher areas to lower ones, and from lower areas to higher ones. |
 | VIGILANCE | The threshold for how close a match must be in ART. |
-| VITE | A model of planned arm-movement trajectory formation (Grossberg 1988 and related T3 papers). The expansion "Vector Integration To Endpoint" is inferred; T3 does not show it. |
-| WMELIGIBILITY | A class that gives eligibility from working memory. Not read in this revision. |
-| SCOREBOARD | The results table in docs/README.md. |
+| VITE | A model of planned arm-movement trajectory formation (Grossberg 1988 and related T3 papers). Its expansion, Vector Integration To Endpoint, is in VITETrajectoryPlanner.java. |
+| WM ELIGIBILITY (WmEligibility) | Eligibility read from the circuit's own working memory, not from a teacher (WmEligibility.java; lamina-63u). |
+| SCOREBOARD | The capability table in docs/README.md, headed "Capability scoreboard". |
 | SPIKING | Firing discrete action potentials, as opposed to rate coding. |
 | Z, S, W, C, Q, D, A, B | Symbols in the equations. Each is defined where its equation appears. |
 
