@@ -33,7 +33,7 @@ class ListStoreTest {
     }
 
     /**
-     * The study lever of RDR-102 assumption 14: with eq 3's term fed a zero f1 the row is the default path's, bit for bit, and settles in one
+     * The study lever of RDR-102 critical assumption 9: with eq 3's term fed a zero f1 the row is the default path's, bit for bit, and settles in one
      * pass; fed f1 = 1 it adds drive to layer 6, so a row changes and the passes settle.
      */
     @Test

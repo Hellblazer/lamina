@@ -205,7 +205,7 @@ public final class ListRecallStudy {
 
     /**
      * The store of a draw: a row for every committed chunk. With {@code f1ByChunk} null, the default path ({@link ListStore#learn}). Given, the
-     * lever of RDR-102 assumption 14: eq 3's term on during the presentation, fed by that chunk's f1 trace; each chunk's result is added to {@code log}.
+     * lever of RDR-102 critical assumption 9: eq 3's term on during the presentation, fed by that chunk's f1 trace; each chunk's result is added to {@code log}.
      */
     static ListStore learnStore(Trained t, java.util.function.IntFunction<ListStore.Window> win, ListParseParams params,
                                 java.util.function.IntFunction<java.util.function.DoubleUnaryOperator> f1ByChunk, List<TopDownLog> log) {
@@ -442,7 +442,7 @@ public final class ListRecallStudy {
     }
 
     /**
-     * {@code topdown <out> <n> <k> <threads> <seed>...}: RDR-102 critical assumption 14. The draws trained once; per draw the rows learned without
+     * {@code topdown <out> <n> <k> <threads> <seed>...}: RDR-102 critical assumption 9. The draws trained once; per draw the rows learned without
      * eq 3's top-down term (the default path) and with it ({@link ListStore#learnTopDown}, fed by the committed chunk cell's f1 from the cued field),
      * both read back by the unchanged recall. Per list: the largest absolute and relative row difference over its committed chunks, exact replay,
      * held noise, and the M = 0 cues that performed; per draw: the unlearned-chunk control. Nothing is tuned: the tolerance is declared in the README.

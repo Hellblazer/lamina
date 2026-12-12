@@ -111,7 +111,7 @@ public final class ListStore {
     public record TopDownRow(float[] first, float[] last, int passes, float change) {}
 
     /**
-     * Study lever (lamina-qio, RDR-102 critical assumption 14), off unless this is called: learn {@code list} into KG14 chunk {@code chunk}'s row
+     * Study lever (lamina-qio, RDR-102 critical assumption 9), off unless this is called: learn {@code list} into KG14 chunk {@code chunk}'s row
      * with eq 3's top-down term {@code Σ_j f1(c_j) M_ji} on during the presentation, fed from the row as it is learned. Only the committed chunk's
      * cell is read (the others are not the list's): {@code f1At} gives its f1 at a time in units from the first onset, and {@code M_j} is the
      * chunk's current row, held for a presentation (eq 9's rate is slow against a presentation) and replaced by the fixed point of that

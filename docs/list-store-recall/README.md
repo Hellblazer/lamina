@@ -15,7 +15,7 @@ Revised 2026-12-12 (the first design is in "Superseded design" below). The chunk
 - Chunking. KG14's field (`Kg14Params.CHOSEN`, printed pool) over every ordered list of 1 to 5 of 6 items (1,236 chunks), with RDR-099's learner
   `resetfastwm` (`SearchLearner`: identity reset, fast commit at alpha A = 1000 with the printed alpha, eligibility read from working memory, calibrated start
   per chunk, horizon 300). The field of 1 to 5 is an extension: KG14 prints chunks of 1 to 4 items (section 7.1), `Kg14Description` accepted no more
-  (`Kg14Params.LIST_CAP`, validation only; the field of 1 to 4 is bit for bit what it was).
+  (`Kg14Params.LIST_CAP`, validation only; the description of the default field is unchanged, `Kg14ListCapTest`; whether the learner commits the same chunks for lists of 1 to 4 on the extended field is not tested).
 - Read-back. `ListStore`: the outstar M from KG14 chunk j into LIST PARSE layer 6, row j, learned by eq 9 with the gate taken from KG14's commitment
   (chunk j carries the presented list's identity) in place of `f2(C_j)`, set to eq 9's fixed point (the gate-weighted time average of Y over the
   window), not integrated at an unprinted a2. Rows are indexed by KG14 chunk id.
@@ -23,7 +23,7 @@ Revised 2026-12-12 (the first design is in "Superseded design" below). The chunk
   through f1 (eq 4), drives eq 3's term `Σ_j f1(c_j) M_ji` into layer 6, with the rows of the store. Nothing in recall maps an item set to a cell.
   The motor side is `ListParsePerformanceCircuit`'s, unchanged (`MotorParams.working()`); its storage side is built over one inert chunk cell and no
   top-down term, and eq 3's term is added to Y by operator splitting at the step. Layer 6 does not feed KG14's field back, so one run of the field
-  serves every reading (M, M = 0, held noise).
+  serves every reading (M, M = 0, held noise). `ListStoreTest.theFieldDoesNotDependOnLayer6` fails if layer 6 reaches the field by any route; closing the loop is lamina-uii (ROADMAP item 3) and reruns the bar.
 - Cue. An excitatory input I to the chunk cell's eq 6, `4 dc/dt += (1 - c) I`, held for 15 time units.
 
 ## Fixed for the study
@@ -33,7 +33,7 @@ Revised 2026-12-12 (the first design is in "Superseded design" below). The chunk
 | Draw | n = 6 items; 10 lists, length uniform on 2 to 5, items without repeats, each list sharing an item with another, no two lists with one item set (`ListRecallStudy.lists`) |
 | Learner | pass = each list once, in index order, the teacher naming the list by its index; settled when for 3 passes in a row every trial's winner carries the presented identity and no chunk gained an identity; at most 40 passes |
 | List's chunks | every chunk that carries its identity at the end of training |
-| Rows | for each of the list's chunks (row at its KG14 chunk id), M is the fixed point of eq 9 over a presentation of the list (eqs 2 and 3, top-down omitted as G08 omits it for novel sequences), window 0 to 5L time units from the first onset, dt 5e-5, from rest; b = .7 |
+| Rows | for each of the list's chunks (row at its KG14 chunk id), M is the fixed point of eq 9 over a presentation of the list (eqs 2 and 3, top-down omitted, as G08 omits it in Figs 6 to 9, see "Eq 3's top-down term during learning" below), window 0 to 5L time units from the first onset, dt 5e-5, from rest; b = .7 |
 | Cue | input I = 1 (eq 6's units) to the committed chunk's cell, held 15 time units from 0; V_m rises at 10 and is held to the end of the run (10 + 100 units); both circuits step at dt 5e-4 |
 | Noise | A.2's interface noise, sd .015, one draw per item, entering 5 units after V_m rises (the performance study's `aftercue`) |
 | Score | a list is exact when each of its committed chunks, cued alone, performs exactly the list: same items, same order, nothing else |
@@ -64,7 +64,7 @@ Eight draws (seeds 11 to 18, not among the study's), trained once, 80 lists; rec
 The controls held in every row: no M = 0 cue and no unlearned chunk performed anything. The held-noise reading is scored beside every row of the study, not swept.
 
 The plateau is wide because of two things in the print. KG14's chunk cell is bistable (eq 6's self-excitation `30 |J| f(c)`, f half at .75): a cue that gets c past about
-1e-3 takes it to .958 within 10 units and it stays there after the cue is released (the other chunks go negative, to about -1.35, and stay out of f1's reach).
+1e-3 takes it to .958 within 10 units and it stays there after the cue is released (the other chunks go negative, to about -1.35, and stay out of f1's reach). `ListStoreTest.theCuedChunkCellHoldsAfterTheCueIsReleased` measures the hold on one field (n = 6, seed 3, 1000 steps per unit): c is .9583 at the release and .9577 95 units later.
 And f1 of eq 4 is half at 1e-6, a step for any c the field produces: the lower edge of the plateau is c reaching 1e-6 within the hold, which a cue of
 1e-9 does not and 1e-5 does. The declared cue, I = 1 held 15, is 5 decades above the lower edge and inside the range tried; it is not tuned within it.
 The calibration that moved from the first design: the earlier plateau was in units of 2 m_J of LIST PARSE's cell and had a lower edge at .75 and a failure below it;
@@ -109,9 +109,9 @@ Controls, over all 30 draws: the M = 0 cue performed nothing in every cue; the u
 The held-noise reading (harsher) also replayed 300 of 300. The frozen field, with no teacher, recognized 269 of 300 lists (a chunk carrying the list's identity); recall does not depend on
 that, and the gap is the learner's (bead lamina-kz3 open on it).
 
-## Eq 3's top-down term during learning (RDR-102 critical assumption 14)
+## Eq 3's top-down term during learning (RDR-102 critical assumption 9)
 
-Declared 2026-12-12, before the run. The store omits eq 3's term `Σ_j f1(c_j) M_ji` (as G08's simulations of novel sequences do); RDR-102 assumes that leaving it out does not change the learned rows materially. The check
+Declared 2026-12-12, before the run. The store omits eq 3's term `Σ_j f1(c_j) M_ji` (as G08 does in Figs 6 to 9, its performance simulations on novel sequences); RDR-102 assumed (critical assumption 9) that leaving it out does not change the learned rows materially. The check
 is a study lever, off by default (`ListStore.learnTopDown`, fed by `ListRecall.cuedF1`; no kit code): the term is added to layer 6 by operator splitting at the step, as recall adds it, from the committed chunk's cell
 (f1 of its activity c_j in KG14's field, cued as recall cues it, so f1 is at its saturated value from the first step on) and the chunk's current row M_j, held for a presentation and replaced by the fixed point of that
 presentation, starting from the A.5 initial weight (.001), for presentations until no tap changes by more than 1e-6 (at most 60). Seeds 11 to 18 (the calibration seeds; 80 lists), the lever off and on over the same trained draws.
@@ -143,7 +143,7 @@ With the term on, the read-back no longer carries the list: the cued chunk does 
 
 The lever off is the default path: the first 3 draws of the bar (seeds 100 to 102) rerun on this revision give `topdown/offcheck/draws.tsv` identical to the first three draws of `run3/draws.tsv` (30 of 30 exact, held noise 30 of 30, recognized 26 of 30).
 
-Limits. The feed is the cued cell's f1, held at its saturated value from the first step; KG14's own trajectory during a presentation (the chunk cell rising as the items load) was not run, so the term is at its largest here. The term at the print's own gate (C near 1e-7, f1 near 1e-3) was not run either. What is established is that this circuit, with the committed chunk cell active, does not learn the same rows with the term on, and that the default path's omission of the term is what lets the rows stay selective.
+Limits. The feed is the cued cell's f1, held at its saturated value from the first step, and the rows were iterated over 11 to 15 presentations; KG14's own trajectory during a presentation (the chunk cell rising as the items load) was not run, so the term is at its largest here. The term at the print's own gate (C near 1e-7, f1 near 1e-3) was not run either. Replay from the first-pass rows (which differ from the default rows by 1.98e-2 to 4.13e-2 of the largest tap) was not scored. The optional checks for these were not run. RDR-099 records a related failure, a phantom item written into layer 6 by uniform M through eq 3's term (RDR-099 Gap 4, discovery 7, OR-6); this run is consistent with it and does not isolate the mechanism. What is established is that this circuit, with the committed chunk cell active, does not learn the same rows with the term on, and that the default path's omission of the term is what lets the rows stay selective.
 
 ## Engineered departures
 
@@ -151,8 +151,8 @@ Limits. The feed is the cued cell's f1, held at its saturated value from the fir
    and learns nothing in 100 (review of the design, finding 2), and LIST PARSE's own field mixes overlapping lists (findings 3 and 4).
 2. M is set to eq 9's fixed point under the gate over the window, `∫ g Y dt / ∫ g dt`, from one presentation. a2 is not printed; the fixed point does not depend on it
    (`ListStoreTest.theRowIsTheFixedPointOfEq9`: eq 9 integrated at two small a2 over many presentations reaches it to 4e-3).
-3. The presentation that teaches M omits the top-down term, as G08's simulations of novel sequences do (A.3), so a row learned earlier does not enter a later list's Y. Measured (seeds 11 to 18,
-   "Eq 3's top-down term during learning"): with the term on during store the rows differ by 3 times the largest tap and replay falls to 0 of 80, so the omission is load-bearing.
+3. The presentation that teaches M omits the top-down term. G08 omits it in Figs 6 to 9 (A.3), performance simulations on novel sequences; whether it omits it elsewhere is unsettled. So a row learned earlier does not enter a later list's Y. Measured (seeds 11 to 18,
+   "Eq 3's top-down term during learning"): with the term on during store (f1 at least .999999 from the first step, rows iterated over 11 to 15 presentations) the rows differ by 2.7 to 3.5 times the largest tap and replay falls to 0 of 80, so the omission is load-bearing; the print's gate and first-pass replay were not run.
 4. The cue is an external input applied at the step by splitting; eq 5 has no input slot.
 5. Eq 3's term is added to layer 6 by operator splitting, with c_j of KG14's chunk cell as the signal's argument; LIST PARSE's own chunk layer is not used in recall. KG14's cell has no
    bottom-up filter from layer 6 here (working memory is empty), so the field does not depend on layer 6.
@@ -175,7 +175,7 @@ Gate. At a2 = 1 the gate f2(C ~ 1e-7) ~ 1e-6 gives 1e6 to 3.5e6 presentations to
 
 Chunk formation. The G08 field has one prewired chunk per item set. With uniform W, a list's own chunk wins 8 of 11 overlapping lists; the three misses are supersets ([1,2] to {0,1,2}, [3,4], and [2,4,0] to {0..4}). At the eq 7 fixed point of W, own chunks win 4 of 11 and one two-item chunk captures 7. Lists with the same item set are twins: identical gate and M*, and [1,0] reads back as [0,1]. Departure 1 and the D4 rule must therefore exclude same-item-set lists.
 
-Perseveration. The cued chunk falls off the knee when the cue ends (self-excitation .001 J is well below 2 m_J), and the read-back list is then held by the X-Y loop, so the order holds to V_m at 60. The motor gate is shut during performance because IOR sits in F (eqs 9 and 14), so nothing is re-instated. Releasing V_m reopens the gate and reloads F from Y, which gives an extra performance whether or not the chunk is on. With W at its fixed point, a prefix chunk resonates after the cue and holds item 0 high. The printed equations say nothing about chunk activity during recall.
+Perseveration (first design; in the revised design KG14's chunk cell holds after the cue is released, see "Before the study: the levers"). The cued chunk falls off the knee when the cue ends (self-excitation .001 J is well below 2 m_J), and the read-back list is then held by the X-Y loop, so the order holds to V_m at 60. The motor gate is shut during performance because IOR sits in F (eqs 9 and 14), so nothing is re-instated. Releasing V_m reopens the gate and reloads F from Y, which gives an extra performance whether or not the chunk is on. With W at its fixed point, a prefix chunk resonates after the cue and holds item 0 high. The printed equations say nothing about chunk activity during recall.
 
 Which Y. Eq 9 learns the f2-weighted time average of Y while the gate is open. The own chunk opens mainly in its own window, so M* is steeper than Y at the end of the window (.38 .32 .25 .15 against .39 .34 .29 .23). All variants perform the same. Eq 9 is not competitive: the own list is only 16 to 81 percent of a chunk's gate integral over the training set, and 3 of 11 chunks' M* read back a wrong order (4 of 13 counting twins).
 

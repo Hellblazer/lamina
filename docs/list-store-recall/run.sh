@@ -18,7 +18,7 @@ RUN="java -Xmx${HEAP:-8g} -XX:+UseParallelGC -cp $CP com.hellblazer.lamina.corti
 case "$MODE" in
   bar) $RUN bar "$OUT" 6 10 10 10 100 "$THREADS" ;;
   sweep) $RUN sweep 6 10 "$THREADS" 11 12 13 14 15 16 17 18 | tee "$OUT/sweep.out" ;;
-  topdown) # RDR-102 assumption 14: the sweep seeds with eq 3's term on and off during store, then the bar's first 3 draws on this revision (compare with run3/draws.tsv)
+  topdown) # RDR-102 critical assumption 9: the sweep seeds with eq 3's term on and off during store, then the bar's first 3 draws on this revision (compare with run3/draws.tsv)
     $RUN topdown "$OUT" 6 10 "$THREADS" 11 12 13 14 15 16 17 18 | tee "$OUT/topdown.out"
     $RUN bar "$OUT/offcheck" 6 10 3 1 100 3 ;;
   *) echo "unknown mode $MODE"; exit 2 ;;
