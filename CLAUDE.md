@@ -81,7 +81,8 @@ output redirected to a file. A single test class runs locally.
 JMH benchmarks are test-classpath classes; `CartwordStepBenchmark`, `MaskingBenchmark` and
 `Kg14StepBenchmark` have a `main`, and `BottomUpBenchmark` has none: run it
 through `org.openjdk.jmh.Main BottomUpBenchmark` on the test classpath. cARTWORD's logs are in `docs/cartword/bench/`;
-the KG14 results are recorded in RDR-094 (discovery 15).
+the KG14 readout step costs at 205, 1,099 and 3,609 chunks are in `docs/masking-field/kg14-at-scale/README.md`, the learner's
+cost per step at n = 6 to 9 is in `docs/masking-field/kg14-scale-learned/README.md`, and the JMH records of `Kg14StepBenchmark` across the RDR-095 kit changes are in `docs/laminart/bench/kit-costs/kg14-*.json`.
 
 ## Architecture Overview
 
@@ -95,7 +96,12 @@ models from them. The README has the full picture and figures.
 | `cortical.layer` | `Layer6`, `Layer4` and `Layer23` role kernels, the `Shunt` constants and `RateCheck`. |
 | `cortical.module` | `CorticalModule` (one state slab per area, ping-pong buffers) and the `Projection`s that join areas. |
 | `cortical.cartword`, `cortical.listparse`, `cortical.kg14` | Assemblies of published circuits on the kit, with their parameters and protocols. |
-| `dynamics` | Earlier hand-written ports still in use: competitive queuing, the habituative transmitter, the LIST PARSE motor memory and serial recall, and shunting competition. The legacy working memory, masking field and LIST PARSE circuit were replaced by the kit ports and deleted in RDR-099 Phase 4 (749fa6c). |
+| `cortical.laminart` | LAMINART (Raizada & Grossberg 2001) on the kit: front end, V1 and V2 layers 6, 4 and 2/3 on a lattice of positions and orientations. `LaminartCircuit.Options` holds the levers off print; print is the default. |
+| `cortical.lightness` | The retina-to-lightness front end of Hong & Grossberg 2004 (Appendix A, eqs A1 to A31). Plain solver classes, not `CorticalModule` layers; the chromatic stages are not built. |
+| `cortical.fillingin` | Boundary-gated surface filling-in (Fang & Grossberg 2009, eqs 4 to 7) on the lightness front end. The boundary comes from LAMINART (the default since eee06c3) or from the lightness contrast. |
+| `cortical.match` | ART search for the KG14 chunk field: match and reset against a learned template, a commitment state, the committed-identity tags of the supervised rule, eligibility read from working memory, and the learning trial that runs them. |
+| `cortical.learning` | The record files and manifest of an RDR-099 learning run. The instar and outstar laws are in `cortical.pathway`. |
+| `dynamics` | Three earlier hand-written ports, called only by tests: `HabituativeTransmitter`, `ListParseSerialRecall` and `ShuntingCompetition`. Competitive queuing and the LIST PARSE motor memory were deleted in e895ded. The legacy working memory, masking field and LIST PARSE circuit were replaced by the kit ports and deleted in RDR-099 Phase 4 (749fa6c). |
 
 A circuit is an assembly: role kernels given sets of terms, inside modules, joined by projections. Role
 kernels never branch on a circuit; a paper's reading options are description data.
