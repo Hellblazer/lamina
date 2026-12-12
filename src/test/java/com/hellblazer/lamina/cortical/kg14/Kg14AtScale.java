@@ -157,42 +157,14 @@ public final class Kg14AtScale {
     // ------------------------------------------------------------------------------------------ a random sample of lists
 
     /**
-     * The 95% Wilson score interval of {@code k} successes in {@code n}: {lower, upper}.
+     * The outcome of one draw at one list length: {@code exact} when every scored list is, {@code miss} when none is, {@code mixed} when both occur.
      *
-     * <p>Over lists it is only as good as the lists are independent, and in this harness they are not: the field is unchanged by relabeling the
-     * items, so every list of one length in one draw has one outcome ({@link Kg14DrawOutcomes}). The sample and strata rows below carry it for
-     * the record; read a bound over {@code n} lists as a bound over the draws that hold them (one draw per row and length), and take
-     * intervals over draws from {@code summarize.py} (section DRAWS).
+     * <p>The field is unchanged by relabeling the items, so every list of one length in one draw has one outcome, and a bound taken over the lists
+     * describes the draws that hold them, not that many trials ({@link Kg14DrawOutcomes}). The records carry this outcome per draw and length;
+     * intervals over draws come from {@code summarize.py} (section DRAWS).
      */
-    static double[] wilson(int k, int n) {
-        double z = 1.959963984540054; // engineering: the 97.5th percentile of the standard normal
-        double p = (double) k / n, z2 = z * z;
-        double centre = (p + z2 / (2 * n)) / (1 + z2 / n);
-        double half = z * Math.sqrt(p * (1 - p) / n + z2 / (4.0 * n * n)) / (1 + z2 / n);
-        return new double[] {Math.max(0, centre - half), Math.min(1, centre + half)};
-    }
-
-    /**
-     * The one-sided 95% (Clopper-Pearson) upper bound of a failure rate with {@code failures} observed in {@code n} (lists of one draw are replicas,
-     * see {@link #wilson}): the p
-     * at which {@code P(X <= failures) = .05}, found by bisection on the binomial tail. {@code 1 - .05^(1/n)} when none.
-     */
-    static double failureUpperBound(int failures, int n) {
-        double lo = (double) failures / n, hi = 1;
-        for (int i = 0; i < 100; i++) {
-            double mid = 0.5 * (lo + hi);
-            double tail = 0, term = Math.pow(1 - mid, n);
-            for (int k = 0; k <= failures; k++) {
-                tail += term;
-                term *= (double) (n - k) / (k + 1) * mid / (1 - mid);
-            }
-            if (tail > 0.05) {
-                lo = mid;
-            } else {
-                hi = mid;
-            }
-        }
-        return hi;
+    static String cell(int lists, int exact) {
+        return new Kg14DrawOutcomes.Cell(0, 0, 0, lists, exact, java.util.Map.of()).outcome().name().toLowerCase(Locale.ROOT);
     }
 
     /** {@code count} distinct chunk indices of {@code chunks}, drawn without replacement from a stream fixed by (seed, items). */
@@ -296,7 +268,7 @@ public final class Kg14AtScale {
         return out;
     }
 
-    static final String STRATA_HEADER = "candidate\titems\tchunks\tseed\tlistSize\tlists\texact\twilsonLo\twilsonHi\tfailureUpper95\tnone\tsuperset\tsubset\tpermutation\tother";
+    static final String STRATA_HEADER = "candidate\titems\tchunks\tseed\tlistSize\tlists\texact\tcell\tnone\tsuperset\tsubset\tpermutation\tother";
 
     /** Every list of up to 3 items and {@code top} random 4-item lists of each (candidate, items, seed), one field per task. */
     static void runStrata(Path out, List<Candidate> cands, int[] items, int[] seeds, int top, int threads, double dt) throws IOException {
@@ -319,11 +291,9 @@ public final class Kg14AtScale {
                                                      m[1] < 0 ? "-" : Arrays.toString(orders[m[1]]).replace(" ", ""), KINDS[m[2]], m[3]));
                             }
                             for (Stratum st : strata) {
-                                double[] w = wilson(st.exact(), st.lists());
-                                String line = String.format(Locale.ROOT, "%s\t%d\t%d\t%d\t%d\t%d\t%d\t%.6f\t%.6f\t%.6f\t%d\t%d\t%d\t%d\t%d", cand.spec(), n,
-                                                            d.chunkCount(), seed, st.size(), st.lists(), st.exact(), w[0], w[1],
-                                                            failureUpperBound(st.lists() - st.exact(), st.lists()), st.counts()[1], st.counts()[2],
-                                                            st.counts()[3], st.counts()[4], st.counts()[5]);
+                                String line = String.format(Locale.ROOT, "%s\t%d\t%d\t%d\t%d\t%d\t%d\t%s\t%d\t%d\t%d\t%d\t%d", cand.spec(), n,
+                                                            d.chunkCount(), seed, st.size(), st.lists(), st.exact(), cell(st.lists(), st.exact()),
+                                                            st.counts()[1], st.counts()[2], st.counts()[3], st.counts()[4], st.counts()[5]);
                                 append(out.resolve("strata.tsv"), STRATA_HEADER, line);
                                 System.out.println(line);
                             }
@@ -563,7 +533,7 @@ public final class Kg14AtScale {
         await(done, pool);
     }
 
-    static final String SAMPLE_HEADER = "candidate\titems\tchunks\tseed\tlists\texact\twilsonLo\twilsonHi\tfailureUpper95\tnone\tsuperset\tsubset\tpermutation\tother\tmedianStep\tlongestStep\tseconds";
+    static final String SAMPLE_HEADER = "candidate\titems\tchunks\tseed\tlists\texact\tdrawAllExact\tnone\tsuperset\tsubset\tpermutation\tother\tmedianStep\tlongestStep\tseconds";
 
     /** Run {@code lists} random lists of every (candidate, items, seed), {@code threads} at a time. */
     static void runSample(Path out, List<Candidate> cands, int[] items, int[] seeds, int lists, int threads, double dt) throws IOException {
@@ -577,9 +547,8 @@ public final class Kg14AtScale {
                         Kg14Description d = cand.field(seed, n);
                         Scale s = sample(cand, d, seed, lists, dt);
                         int[][] orders = d.orders();
-                        double[] w = wilson(s.exact(), lists);
-                        String line = String.format(Locale.ROOT, "%s\t%d\t%d\t%d\t%d\t%d\t%.6f\t%.6f\t%.6f\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%.1f", cand.spec(), n,
-                                                    d.chunkCount(), seed, lists, s.exact(), w[0], w[1], failureUpperBound(lists - s.exact(), lists),
+                        String line = String.format(Locale.ROOT, "%s\t%d\t%d\t%d\t%d\t%d\t%b\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%.1f", cand.spec(), n,
+                                                    d.chunkCount(), seed, lists, s.exact(), s.exact() == lists,
                                                     s.counts()[1], s.counts()[2], s.counts()[3], s.counts()[4], s.counts()[5], s.medianStep(), s.steps(),
                                                     s.seconds());
                         try {

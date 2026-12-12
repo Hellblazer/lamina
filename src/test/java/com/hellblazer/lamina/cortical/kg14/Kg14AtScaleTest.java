@@ -60,13 +60,10 @@ class Kg14AtScaleTest {
     }
 
     @Test
-    void wilsonAndExactBoundsMatchKnownValues() {
-        double[] w = Kg14AtScale.wilson(300, 300);
-        assertEquals(0.98741, w[0], 1e-4); // n / (n + z^2)
-        assertEquals(1.0, w[1], 1e-9);
-        assertEquals(1 - Math.pow(0.05, 1.0 / 460), Kg14AtScale.failureUpperBound(0, 460), 1e-9);
-        assertTrue(Kg14AtScale.failureUpperBound(0, 300) < 0.01 && Kg14AtScale.failureUpperBound(0, 300) > 0.0099);
-        assertEquals(0.1486, Kg14AtScale.failureUpperBound(1, 30), 5e-4); // one failure in 30: exact 95% one-sided bound
+    void cellNamesTheOutcomeOfADrawAtOneLength() {
+        assertEquals("exact", Kg14AtScale.cell(72, 72));
+        assertEquals("miss", Kg14AtScale.cell(72, 0));
+        assertEquals("mixed", Kg14AtScale.cell(72, 71)); // the symmetry would be broken
     }
 
     @Test

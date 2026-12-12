@@ -35,7 +35,7 @@ Borrowable: the KG14 exact-size selection criterion, the balanced initial weight
 3. Krotov and Hopfield 2016, dense associative memory. No code found. The capacity result depends on the interaction function, which the web summary gives as F(x) = x^n. Read about. [web]
 4. The masking-field patent (US 5040214, 1991) gives design principles, not code. [web]
 
-Our own evidence: the calibrated KG14-shaped field gets 71 of 80 right on 6 to 9 items, and superset steals run about 11 percent at 3,609 chunks (T2 094-measure-5 result). Fitting the gain does not hold at scale. That supports looking for a scale-free normalization rule, but it does not prove the Hopfield rule works here.
+Our own evidence: the calibrated KG14-shaped field gets 71 of 80 right on 6 to 9 items, and 9 of the 80 draws and lengths at 516 to 3,609 chunks pick a superset (at 3,609 chunks, 4 of 20; `docs/masking-field/kg14-scale-study/README.md`). Each draw at one length is one trial, so 80 is not a count of lists. Fitting the gain does not hold at scale. That supports looking for a scale-free normalization rule, but it does not prove the Hopfield rule works here.
 
 ## Capability 3: laminar grouping, illusory contours, attention, stable rest
 

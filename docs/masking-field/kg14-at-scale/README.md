@@ -80,7 +80,7 @@ The sample is not the declared bar; seeds 7-9 at 3,609 chunks were not run.
 
 Every stored list of 1 to 3 items (585 a field: 9, 72 and 504; the coordinator's count of 594 is a miscount) and 300 random 4-item lists, seeds 5 and 6, all as one batch.
 The lists of a draw and length share one outcome, so the evidence is 2 draws at each of four lengths, all exact. Wilson 95% over the 2 draws is .342 to 1.000 at every length; the
-list columns are the recorded counts and bounds, which are bounds for these two draws only:
+list columns are the recorded counts and bounds, which are bounds for these two draws only. The records were written with the columns `wilsonLo`, `wilsonHi` and `failureUpper95`; the harness now writes one `cell` column (exact, miss or mixed) per draw and length in `strata.tsv`, and `drawAllExact` in `sample.tsv`, and leaves intervals to `summarize.py`:
 
 | list length | lists per seed | seed 5 | seed 6 | draws exact | Wilson 95% over lists (recorded) | failure upper bound 95% over lists (recorded, per seed) |
 | --- | --- | --- | --- | --- | --- | --- |
