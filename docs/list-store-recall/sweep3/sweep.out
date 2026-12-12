@@ -1,0 +1,15 @@
+trained 8 draws, 0 unsettled
+cue input 1.0E-5                   exact 80 of 80; M = 0 performed something in 0 cues; unlearned chunk performed something in 0 draws
+cue input 0.001                    exact 80 of 80; M = 0 performed something in 0 cues; unlearned chunk performed something in 0 draws
+cue input 0.01                     exact 80 of 80; M = 0 performed something in 0 cues; unlearned chunk performed something in 0 draws
+cue input 0.1                      exact 80 of 80; M = 0 performed something in 0 cues; unlearned chunk performed something in 0 draws
+cue input 1.0                      exact 80 of 80; M = 0 performed something in 0 cues; unlearned chunk performed something in 0 draws
+cue input 10.0                     exact 80 of 80; M = 0 performed something in 0 cues; unlearned chunk performed something in 0 draws
+cue input 100.0                    exact 80 of 80; M = 0 performed something in 0 cues; unlearned chunk performed something in 0 draws
+cue held 2.0                       exact 80 of 80; M = 0 performed something in 0 cues; unlearned chunk performed something in 0 draws
+cue held 5.0                       exact 80 of 80; M = 0 performed something in 0 cues; unlearned chunk performed something in 0 draws
+cue held 40.0                      exact 80 of 80; M = 0 performed something in 0 cues; unlearned chunk performed something in 0 draws
+window presentation + 5 rest       exact 80 of 80; M = 0 performed something in 0 cues; unlearned chunk performed something in 0 draws
+noise .03                          exact 80 of 80; M = 0 performed something in 0 cues; unlearned chunk performed something in 0 draws
+b = .2 (Table 3)                   exact 44 of 80; M = 0 performed something in 0 cues; unlearned chunk performed something in 0 draws
+step 1000 per unit                 exact 80 of 80; M = 0 performed something in 0 cues; unlearned chunk performed something in 0 draws

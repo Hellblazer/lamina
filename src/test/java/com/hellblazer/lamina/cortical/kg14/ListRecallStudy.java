@@ -41,13 +41,12 @@ public final class ListRecallStudy {
     static final double HORIZON = 300; // engineering: RDR-099 trial horizon
     static final int QUIET = 3, MAX_PASSES = 40; // engineering: RDR-099's plateau rule (3 quiet checkpoints), a checkpoint every pass; the cap bounds the cost
     static final int STORE_STEPS = 20_000; // engineering: dt 5e-5 for the presentation, as the performance study's store
-    static final ListStore.Window PRESENTATION = new ListStore.Window(0, 5.0 * 5); // set per list: see window()
 
     /**
      * One draw after KG14's learner: the lists, the pass count, per list the chunks that carry its committed identity (the cue targets), and, as
      * a diagnostic that is not part of the bar, whether the frozen field with no teacher picks one of them when the list is presented.
      */
-    record Trained(int items, int seed, int[][] lists, int passes, boolean settled, int[][] committed, boolean[] recognized, int[] tagOf, int chunks, int[][] sets) {}
+    record Trained(int items, int seed, int[][] lists, int passes, boolean settled, int[][] committed, boolean[] recognized, int[] tagOf, int chunks, int[][] sets, Kg14Description frozen) {}
 
     /** A seeded draw of k lists over n items. */
     static int[][] lists(int n, int k, long seed) {
@@ -163,11 +162,11 @@ public final class ListRecallStudy {
         for (int i = 0; i < k; i++) {
             rec[i] = picks[i].winner() >= 0 && tagOf[picks[i].winner()] == i;
         }
-        return new Trained(n, seed, lists, pass, settled, committed, rec, tagOf, nc, start.sets());
+        return new Trained(n, seed, lists, pass, settled, committed, rec, tagOf, nc, start.sets(), l.frozenDescription());
     }
 
-    /** What recall scored on one draw: per list, what each of its committed chunks performed, and the controls. */
-    record Scored(int[][][] performed, boolean[] exact, int[][][] zeroM, int[][] unlearned) {}
+    /** What recall scored on one draw: per list, what each of its committed chunks performed (and under the held-noise reading), and the controls. */
+    record Scored(int[][][] performed, boolean[] exact, int[][][] held, boolean[] exactHeld, int[][][] zeroM, int[][] unlearned) {}
 
     /** An untagged chunk whose item set is none of the lists' sets, for the unlearned-chunk control; the first one in index order after a seeded start. */
     static int controlChunk(Trained t) {
@@ -193,56 +192,55 @@ public final class ListRecallStudy {
     }
 
     /**
-     * Learn a row for every committed chunk (the gate of chunk j is its commitment to the list presented: tag = identity), add one unlearned
-     * chunk, then cue every committed chunk with the working memory empty. A list is exact when it has a committed chunk and each one performs
-     * the list, in order and nothing else.
+     * Learn a row for every committed chunk (the gate of chunk j is its commitment to the list presented: tag = identity), then run KG14's field
+     * with working memory empty and cue every committed chunk, and one unlearned chunk. A list is exact when it has a committed chunk and each one
+     * performs the list, in order and nothing else. One run of the field serves the readout with M, with M = 0, and with the noise held from the start.
      */
     static Scored score(Trained t, ListRecall r, java.util.function.IntFunction<ListStore.Window> win, ListParseParams params) {
         int k = t.lists().length;
         var s = new ListStore(t.items(), params);
-        int[][] cell = new int[k][];
         for (int i = 0; i < k; i++) {
-            cell[i] = new int[t.committed()[i].length];
             int[] sorted = t.lists()[i].clone();
             Arrays.sort(sorted);
-            for (int q = 0; q < cell[i].length; q++) {
-                int j = t.committed()[i][q];
+            for (int j : t.committed()[i]) {
                 if (!Arrays.equals(t.sets()[j], sorted)) {
                     throw new IllegalStateException("chunk " + j + " " + Arrays.toString(t.sets()[j]) + " carries the identity of " + Arrays.toString(t.lists()[i]));
                 }
-                cell[i][q] = s.learn(j, t.lists()[i], win.apply(t.lists()[i].length), STORE_STEPS);
+                s.learn(j, t.lists()[i], win.apply(t.lists()[i].length), STORE_STEPS);
             }
         }
         int control = controlChunk(t);
-        int controlCell = s.addUnlearned(control, t.sets()[control]);
-        ListParseDescription d = s.description(false), z = s.description(true);
         int total = 0;
-        for (int[] c : cell) {
+        for (int[] c : t.committed()) {
             total += c.length;
         }
-        int[] members = new int[total];
+        int[] members = new int[total + 1];
         for (int i = 0, q = 0; i < k; i++) {
-            for (int c : cell[i]) {
-                members[q++] = c;
+            for (int j : t.committed()[i]) {
+                members[q++] = j;
             }
         }
-        long seed = 1000L * t.seed();
-        int[][] out = total == 0 ? new int[0][] : r.run(d, members, seed);
-        int[][] zero = total == 0 ? new int[0][] : r.run(z, members, seed);
-        int[][] unl = r.run(d, new int[] {controlCell}, seed);
-        int[][][] performed = new int[k][][], zeroM = new int[k][][];
-        boolean[] exact = new boolean[k];
+        members[total] = control;
+        var out = r.run(t.frozen(), members, new ListRecall.Readout[] {new ListRecall.Readout(s.rows(t.chunks(), false), false), new ListRecall.Readout(s.rows(t.chunks(), true), false),
+                                                                      new ListRecall.Readout(s.rows(t.chunks(), false), true)}, 1000L * t.seed());
+        int[][][] performed = new int[k][][], zeroM = new int[k][][], held = new int[k][][];
+        boolean[] exact = new boolean[k], exactHeld = new boolean[k];
         for (int i = 0, q = 0; i < k; i++) {
-            performed[i] = new int[cell[i].length][];
-            zeroM[i] = new int[cell[i].length][];
-            exact[i] = cell[i].length > 0;
-            for (int c = 0; c < cell[i].length; c++, q++) {
-                performed[i][c] = out[q];
-                zeroM[i][c] = zero[q];
-                exact[i] &= Arrays.equals(out[q], t.lists()[i]);
+            int m = t.committed()[i].length;
+            performed[i] = new int[m][];
+            zeroM[i] = new int[m][];
+            held[i] = new int[m][];
+            exact[i] = m > 0;
+            exactHeld[i] = m > 0;
+            for (int c = 0; c < m; c++, q++) {
+                performed[i][c] = out[0][q];
+                zeroM[i][c] = out[1][q];
+                held[i][c] = out[2][q];
+                exact[i] &= Arrays.equals(out[0][q], t.lists()[i]);
+                exactHeld[i] &= Arrays.equals(out[2][q], t.lists()[i]);
             }
         }
-        return new Scored(performed, exact, zeroM, unl);
+        return new Scored(performed, exact, held, exactHeld, zeroM, new int[][] {out[0][total]});
     }
 
     static ListStore.Window window(int length) { return new ListStore.Window(0, 5.0 * length); }
@@ -330,7 +328,6 @@ public final class ListRecallStudy {
         Files.writeString(tsv, "seed\tlists\tpasses\tsettled\tcommitted_chunks\trecognized\texact\texact_held\tzero_cues_performing\tunlearned_performing\tmisses\n");
         Files.writeString(log, String.format(Locale.ROOT, "n %d items, %d lists per draw, %d draws per block, %d blocks, seeds from %d, cue gain %.2f held %.0f, noise %.3f%n", n, k, draws, blocks, seed0, r.cueGain(),
                                              r.cueUnits(), r.noiseSd()));
-        var held = r.withHeldNoise(true);
         int per = draws * k;
         long exact = 0, exactHeld = 0, lists = 0, recognized = 0, zeroBad = 0, unlearnedBad = 0, unsettled = 0, drawsDone = 0, drawsAllExact = 0;
         Decision verdict = Decision.CONTINUE;
@@ -348,12 +345,11 @@ public final class ListRecallStudy {
                         int[][] ls = lists(n, k, seed);
                         Trained t = train(n, seed, ls);
                         Scored s = score(t, r, ListRecallStudy::window, ListParseParams.published());
-                        Scored h = score(t, held, ListRecallStudy::window, ListParseParams.published());
                         int ex = 0, exh = 0, rec = 0, chunks = 0, zb = 0;
                         StringBuilder miss = new StringBuilder();
                         for (int i = 0; i < k; i++) {
                             ex += s.exact()[i] ? 1 : 0;
-                            exh += h.exact()[i] ? 1 : 0;
+                            exh += s.exactHeld()[i] ? 1 : 0;
                             rec += t.recognized()[i] ? 1 : 0;
                             chunks += t.committed()[i].length;
                             for (int[] z : s.zeroM()[i]) {
@@ -408,21 +404,16 @@ public final class ListRecallStudy {
         java.util.function.IntFunction<ListStore.Window> presRest = len -> new ListStore.Window(0, 5.0 * len + 5);
         java.util.function.IntFunction<ListStore.Window> last = len -> new ListStore.Window(5.0 * len, 5.0 * len + 5);
         var pub = ListParseParams.published();
-        for (float gain : new float[] {.25f, .5f, .75f, 1f, 1.5f, 2f, 3f, 4f}) {
-            report("cue gain " + gain, exactCount(draws, base.withCue(gain, 15f), pres, pub));
+        for (float gain : new float[] {1e-5f, .001f, .01f, .1f, 1f, 10f, 100f}) {
+            report("cue input " + gain, exactCount(draws, base.withCue(gain, 15f), pres, pub));
         }
-        for (float units : new float[] {5f, 10f, 15f, 25f, 40f}) {
-            report("cue held " + units, exactCount(draws, base.withCue(2f, units), pres, pub));
+        for (float units : new float[] {2f, 5f, 40f}) {
+            report("cue held " + units, exactCount(draws, base.withCue(ListRecall.CUE, units), pres, pub));
         }
-        report("window presentation", exactCount(draws, base, pres, pub));
         report("window presentation + 5 rest", exactCount(draws, base, presRest, pub));
-        report("window 5 after the presentation", exactCount(draws, base, last, pub));
-        report("noise held", exactCount(draws, base.withHeldNoise(true), pres, pub));
-        report("noise 0", exactCount(draws, base.withNoise(0f), pres, pub));
         report("noise .03", exactCount(draws, base.withNoise(.03f), pres, pub));
-        report("b = .2 (Table 3)", exactCount(draws, base, pres, pub.withB(ListParseParams.TABLE3_B)));
+        report("b = .2 (Table 3)", exactCount(draws, base.withParams(pub.withB(ListParseParams.TABLE3_B)), pres, pub.withB(ListParseParams.TABLE3_B)));
         report("step 1000 per unit", exactCount(draws, base.withSteps(1000), pres, pub));
-        report("step 4000 per unit", exactCount(draws, base.withSteps(4000), pres, pub));
     }
 
     private static void report(String label, int[] c) {

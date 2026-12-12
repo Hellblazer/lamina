@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package com.hellblazer.lamina.cortical.listparse;
 
+import com.hellblazer.lamina.cortical.kg14.Kg14Description;
+import com.hellblazer.lamina.cortical.kg14.Kg14Params;
 import org.junit.jupiter.api.Test;
 
 import java.util.Arrays;
@@ -63,17 +65,19 @@ class ListStoreTest {
     @Test
     void onlyTheCommittedChunkLearns() {
         var s = new ListStore(ITEMS);
-        s.addUnlearned(99, new int[] {2, 3});
-        float[] before = s.row(0);
+        float[] before = s.row(99);
         s.learn(10, LISTS[0], new ListStore.Window(0, 10), SPU);
         s.learn(20, LISTS[1], new ListStore.Window(0, 15), SPU);
-        assertArrayEquals(before, s.row(s.cell(99)), "an uncommitted chunk's row is untouched");
-        assertEquals(0, s.cell(10) < 0 ? 1 : 0);
-        assertTrue(s.learned(s.cell(10)) && s.learned(s.cell(20)) && !s.learned(s.cell(99)));
-        float[] r10 = s.row(s.cell(10));
+        assertArrayEquals(before, s.row(99), "an uncommitted chunk's row is untouched");
+        assertTrue(s.learned(10) && s.learned(20) && !s.learned(99));
+        float[] r10 = s.row(10);
         s.learn(20, LISTS[1], new ListStore.Window(0, 15), SPU); // the same list again replaces its row and leaves chunk 10's alone
-        assertArrayEquals(r10, s.row(s.cell(10)));
-        assertEquals(0.001f, s.row(s.cell(99))[0], 0f);
+        assertArrayEquals(r10, s.row(10));
+        assertEquals(0.001f, s.row(99)[0], 0f);
+        float[] m = s.rows(30, false);
+        assertArrayEquals(r10, Arrays.copyOfRange(m, 10 * ITEMS, 11 * ITEMS), "the matrix carries the row at its chunk");
+        assertEquals(0.001f, m[5 * ITEMS], 0f);
+        assertEquals((float) ListStore.TAP_FLOOR, s.rows(30, true)[10 * ITEMS], 0f);
     }
 
     @Test
@@ -88,52 +92,54 @@ class ListStoreTest {
         }
     }
 
+    /** The chunk of KG14's field with these items, in this order (the first one of that set). */
+    static int chunkOf(Kg14Description d, int[] list) {
+        int[] set = list.clone();
+        Arrays.sort(set);
+        for (int j = 0; j < d.chunkCount(); j++) {
+            if (Arrays.equals(d.sets()[j], set)) {
+                return j;
+            }
+        }
+        throw new IllegalArgumentException(Arrays.toString(list));
+    }
+
+    /**
+     * KG14's chunk cell, cued with working memory empty, drives eq 3's term through its own activity and f1; the rows learned under the
+     * chunk's commitment replay the list, and M = 0 and a cued chunk that learned nothing replay nothing.
+     */
     @Test
     void aCuedChunkReplaysItsListAndTheControlsReplayNothing() {
-        var s = learned();
-        int control = s.addUnlearned(50, new int[] {2, 3});
+        var field = Kg14Description.seeded(ITEMS, 3, Kg14Params.CHOSEN, Kg14Params.LIST_CAP);
+        var s = new ListStore(ITEMS);
         int k = LISTS.length;
         int[] cells = new int[k + 1];
         for (int i = 0; i < k; i++) {
-            cells[i] = s.cell(CHUNK[i]);
+            cells[i] = chunkOf(field, LISTS[i]);
+            s.learn(cells[i], LISTS[i], new ListStore.Window(0, 5.0 * LISTS[i].length), SPU);
         }
-        cells[k] = control;
+        cells[k] = chunkOf(field, new int[] {2, 3});
         var r = ListRecall.standard(MotorParams.working());
-        int[][] out = r.run(s.description(false), cells, 7);
+        int nc = field.chunkCount();
+        int[][][] out = r.run(field, cells, new ListRecall.Readout[] {new ListRecall.Readout(s.rows(nc, false), false), new ListRecall.Readout(s.rows(nc, true), false)}, 7);
         for (int i = 0; i < k; i++) {
-            assertArrayEquals(LISTS[i], out[i], "list " + Arrays.toString(LISTS[i]));
+            assertArrayEquals(LISTS[i], out[0][i], "list " + Arrays.toString(LISTS[i]));
         }
-        assertEquals(0, out[k].length, "an unlearned chunk replays nothing");
-        int[][] zero = r.run(s.description(true), cells, 7);
-        for (int[] z : zero) {
+        assertEquals(0, out[0][k].length, "an unlearned chunk replays nothing");
+        for (int[] z : out[1]) {
             assertEquals(0, z.length, "M = 0 replays nothing");
         }
-        int[][] quiet = r.withNoise(0f).run(s.description(false), cells, 7);
-        for (int i = 0; i < k; i++) {
-            assertArrayEquals(LISTS[i], quiet[i]);
-        }
     }
 
-    /** A cue that does not reach the live buffer does nothing: the module ping-pongs its state arrays, so the cue is written to the current one each step. */
+    /** A cue that leaves c below f1's half-activation point (1e-6) reads nothing back. */
     @Test
-    void theCueActsOnTheLiveStateEveryStep() {
-        var s = learned();
-        var d = s.description(false);
-        int cell = s.cell(CHUNK[2]);
-        var weak = ListRecall.standard(MotorParams.working()).withCue(0.05f, 15f);
-        assertEquals(0, weak.run(d, new int[] {cell}, 1)[0].length, "a cue below the knee reads nothing back");
-        var strong = ListRecall.standard(MotorParams.working());
-        assertArrayEquals(LISTS[2], strong.run(d, new int[] {cell}, 1)[0]);
-    }
-
-    @Test
-    void theReplayHoldsAcrossTheCuePlateau() {
-        var s = learned();
-        var d = s.description(false);
-        int cell = s.cell(CHUNK[3]);
-        for (float gain : new float[] {1.5f, 2f, 3f, 4f}) {
-            var r = ListRecall.standard(MotorParams.working()).withCue(gain, 15f);
-            assertArrayEquals(LISTS[3], r.run(d, new int[] {cell}, 3)[0], "cue gain " + gain);
-        }
+    void aWeakCueReadsNothingBack() {
+        var field = Kg14Description.seeded(ITEMS, 3, Kg14Params.CHOSEN, Kg14Params.LIST_CAP);
+        var s = new ListStore(ITEMS);
+        int cell = chunkOf(field, LISTS[2]);
+        s.learn(cell, LISTS[2], new ListStore.Window(0, 5.0 * LISTS[2].length), SPU);
+        var weak = ListRecall.standard(MotorParams.working()).withCue(1e-9f, 15f);
+        var rd = new ListRecall.Readout[] {new ListRecall.Readout(s.rows(field.chunkCount(), false), false)};
+        assertEquals(0, weak.run(field, new int[] {cell}, rd, 1)[0][0].length);
     }
 }

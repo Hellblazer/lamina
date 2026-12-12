@@ -26,9 +26,9 @@ import java.util.List;
  * (A.3), so a row learned earlier does not enter a later list's Y. Every presentation starts from rest (the rest between
  * presentations the review's finding 10 asks for).
  *
- * <p>Chunks. A chunk of this store is a LIST PARSE eq 5 cell over the item set of a KG14 chunk; the store keeps the KG14 chunk id
- * with it. {@link #description} gives the field the recall circuit runs: one cell per entry, the learned rows as M, every other M at
- * {@link ListParseParams#initialWeight()}.
+ * <p>Chunks. A row belongs to a KG14 chunk, by the chunk's id: the chunk whose commitment gated the row's learning is the cell whose
+ * activity reads it back ({@link ListRecall}). {@link #rows} is M for a field of {@code chunks} cells, the learned rows in place and every
+ * other row at {@link ListParseParams#initialWeight()} (A.5), which is what an unlearned chunk reads back.
  */
 public final class ListStore {
 
@@ -47,7 +47,7 @@ public final class ListStore {
     /** A tap of M is nonzero throughout ({@link com.hellblazer.lamina.cortical.pathway.SparseRows}): this is the floor, and the value of the zeroed control. */
     static final double TAP_FLOOR = 1e-12; // engineering: nonzero tap, five orders below any read-back that matters
 
-    private record Entry(int chunk, int[] set, float[] m, boolean learned, int[] list) {}
+    private record Entry(int chunk, int[] set, float[] m, int[] list) {}
 
     private final int items;
     private final ListParseParams params;
@@ -68,11 +68,24 @@ public final class ListStore {
 
     public int items() { return items; }
 
-    /** Number of chunk cells. */
-    public int cells() { return entries.size(); }
+    /** Number of chunks with a learned row. */
+    public int learnedChunks() { return entries.size(); }
 
-    /** The cell of KG14 chunk {@code chunk}, or -1. */
-    public int cell(int chunk) {
+    /** Whether chunk {@code chunk} has a learned row. */
+    public boolean learned(int chunk) { return find(chunk) >= 0; }
+
+    /** A copy of chunk {@code chunk}'s learned row of M, or the initial weight for a chunk that has none. */
+    public float[] row(int chunk) {
+        int k = find(chunk);
+        if (k >= 0) {
+            return entries.get(k).m.clone();
+        }
+        float[] m = new float[items];
+        Arrays.fill(m, params.initialWeight());
+        return m;
+    }
+
+    private int find(int chunk) {
         for (int k = 0; k < entries.size(); k++) {
             if (entries.get(k).chunk == chunk) {
                 return k;
@@ -81,64 +94,26 @@ public final class ListStore {
         return -1;
     }
 
-    /** The item set (ascending) of cell k. */
-    public int[] set(int k) { return entries.get(k).set.clone(); }
-
-    /** The list cell k learned, or null for an unlearned cell. */
-    public int[] list(int k) {
-        int[] l = entries.get(k).list;
-        return l == null ? null : l.clone();
-    }
-
-    /** Whether cell k's row was learned. */
-    public boolean learned(int k) { return entries.get(k).learned; }
-
-    /** A copy of cell k's row of M. */
-    public float[] row(int k) { return entries.get(k).m.clone(); }
-
-    /** The KG14 chunk id of cell k. */
-    public int chunk(int k) { return entries.get(k).chunk; }
-
-    /** A cell for a KG14 chunk that has learned no list: its row stays at the initial weight. */
-    public int addUnlearned(int chunk, int[] set) {
-        checkNew(chunk);
-        int[] s = set.clone();
-        Arrays.sort(s);
-        float[] m = new float[items];
-        Arrays.fill(m, params.initialWeight());
-        entries.add(new Entry(chunk, s, m, false, null));
-        return entries.size() - 1;
-    }
-
-    private void checkNew(int chunk) {
-        if (cell(chunk) >= 0) {
-            throw new IllegalArgumentException("chunk " + chunk + " already has a cell");
-        }
-    }
-
     /**
      * Learn {@code list} into KG14 chunk {@code chunk}'s row: present it to the store (eqs 2 and 3, no top-down) at
      * {@code stepsPerUnit}, with the gate of chunk {@code chunk} open over {@code window}, and set the row to the fixed point of eq 9.
-     * A chunk that already has a cell has its row replaced.
-     *
-     * @return the cell
+     * A chunk that already has a row has it replaced.
      */
-    public int learn(int chunk, int[] list, Window window, int stepsPerUnit) {
+    public void learn(int chunk, int[] list, Window window, int stepsPerUnit) {
         int[] set = list.clone();
         Arrays.sort(set);
         float[] m = fixedPoint(list, window, stepsPerUnit);
-        int k = cell(chunk);
-        Entry e = new Entry(chunk, set, m, true, list.clone());
+        int k = find(chunk);
+        Entry e = new Entry(chunk, set, m, list.clone());
         if (k < 0) {
             entries.add(e);
-            return entries.size() - 1;
+            return;
         }
         if (!Arrays.equals(entries.get(k).set, set)) {
             throw new IllegalArgumentException("chunk " + chunk + " has the item set " + Arrays.toString(entries.get(k).set)
                                                + ", not " + Arrays.toString(set));
         }
         entries.set(k, e);
-        return k;
     }
 
     /**
@@ -215,26 +190,18 @@ public final class ListStore {
     }
 
     /**
-     * The field of the recall circuit: one chunk per cell over its item set, W at the initial weight, M the learned rows (or the
-     * initial weight), the top-down term on. {@code zeroM} sets every M to 1e-12, the control that reads nothing back.
+     * M for a field of {@code chunks} cells, {@code [chunk][item]}: the learned rows at their chunks, every other row at the initial weight.
+     * {@code zeroM} sets every tap to {@link #TAP_FLOOR}, the control that reads nothing back.
      */
-    public ListParseDescription description(boolean zeroM) {
-        if (entries.isEmpty()) {
-            throw new IllegalStateException("no cells");
-        }
-        int nc = entries.size();
-        int[][] chunks = new int[nc][];
-        for (int k = 0; k < nc; k++) {
-            chunks[k] = entries.get(k).set;
-        }
-        var d = ListParseDescription.of(items, chunks, params.withTopDown(true));
-        float[] m = new float[nc * items];
-        for (int k = 0; k < nc; k++) {
+    public float[] rows(int chunks, boolean zeroM) {
+        float[] m = new float[chunks * items];
+        for (int j = 0; j < chunks; j++) {
+            float[] r = zeroM ? null : row(j);
             for (int i = 0; i < items; i++) {
-                m[k * items + i] = zeroM ? (float) TAP_FLOOR : entries.get(k).m[i];
+                m[j * items + i] = zeroM ? (float) TAP_FLOOR : r[i];
             }
         }
-        return new ListParseDescription(items, chunks, d.w(), m, d.params());
+        return m;
     }
 
     private static int[] sorted(int[] list) {
