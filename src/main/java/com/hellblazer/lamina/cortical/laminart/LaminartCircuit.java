@@ -64,6 +64,8 @@ public final class LaminartCircuit {
     static final float T_PLUS_V2_SCALE = .625f; // eq 20 p. 26: V2's T+ is V1's times 0.625, stated in the text under the T table
     static final float A_M = 2.5f; // engineering: RDR-101, Bhatt 2007 A.28's A_m: the competition gain of a K = 12 circuit built with no CrossOrientation
     static final int POOL_RADIUS = 2; // engineering: RDR-101, Li 1998 A.6's "within distance 2"
+    /** The grid points within POOL_RADIUS of a cell on an unbounded lattice: the divisor of Li 1998 A.6's mean. */
+    static final int POOL_CELLS = poolCells();
     static final float ATT_SD = 1.5f; // Fig 4 p. 26: sd 1.5 for every attentional simulation (Figs 4, 5)
     static final float ATT_TWO_VAR = 2f * ATT_SD * ATT_SD; // Fig 4 p. 26: the Gaussian exp(-d^2 / (2 sd^2))
     // T[r][k], r the source orientation, k the target
@@ -322,11 +324,15 @@ public final class LaminartCircuit {
         int r2 = POOL_RADIUS * POOL_RADIUS;
         SparseRows reach = lattice.orientedRows(POOL_RADIUS, (r, k, dr, dc) -> dr * dr + dc * dc <= r2 ? 1.0 : 0.0);
         float[] mean = new float[reach.rows()];
-        for (int j = 0; j < mean.length; j++) { // the in-lattice cells within the distance, counted once per source plane
-            mean[j] = (float) lattice.orientations() / (reach.start()[j + 1] - reach.start()[j]);
-        }
+        java.util.Arrays.fill(mean, 1f / POOL_CELLS); // a constant: the stimuli are on black, so a cell beyond the lattice's border holds F(z) = 0 and still counts in the mean (lamina-dph)
         WeightedSum pool = new WeightedSum(new Rectified(1f, cur(ar.z()), o.gamma()), reach, mean, ar.pool() * batch);
         return concat(five, new WeightedSum[] {comp, pool});
+    }
+
+    private static int poolCells() {
+        int count = 0;
+        for (int dr = -POOL_RADIUS; dr <= POOL_RADIUS; dr++) for (int dc = -POOL_RADIUS; dc <= POOL_RADIUS; dc++) if (dr * dr + dc * dc <= POOL_RADIUS * POOL_RADIUS) count++;
+        return count;
     }
 
     private static <T> T[] concat(T[] p, T[] q) {

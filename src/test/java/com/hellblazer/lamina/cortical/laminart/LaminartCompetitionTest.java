@@ -83,18 +83,29 @@ class LaminartCompetitionTest {
         circ.solve();
         for (int r = 0; r < 5; r++) {
             for (int c = 0; c < 5; c++) {
-                int count = 0;
-                boolean reaches = false;
-                for (int p = 0; p < 5; p++) for (int q = 0; q < 5; q++) {
-                    if ((p - r) * (p - r) + (q - c) * (q - c) <= 4) {
-                        count++;
-                        if (p == 2 && q == 2) reaches = true;
-                    }
-                }
-                double want = reaches ? (f(.8f) + f(.6f)) / count : 0; // Li A.6: the mean over the in-lattice cells within distance 2
+                boolean reaches = (2 - r) * (2 - r) + (2 - c) * (2 - c) <= 4;
+                double want = reaches ? (f(.8f) + f(.6f)) / 13 : 0; // Li A.6: the mean over the 13 grid points within distance 2, a cell beyond the border counting with F = 0 (lamina-dph)
                 for (int t : new int[] {0, 6, 9}) assertEquals(want, circ.v1().scratch()[pool + lat.index(r, c, t)], 1e-6, "pool at " + r + "," + c + " plane " + t);
             }
         }
+    }
+
+    /** lamina-dph: on a black canvas a cell beyond the border holds F(z) = 0, so the mean divides by 13 at the border row (it was 9) and the corner (it was 6). */
+    @Test
+    void thePoolDividesByThirteenAtTheBorderAndTheCorner() {
+        assertEquals(13, LaminartCircuit.POOL_CELLS);
+        var circ = circuit(5, 5, LaminartCircuit.Options.PRINT, new CrossOrientation(2.5f, 2f));
+        var lat = new LaminartLattice(5, 5, 12);
+        int z = circ.stateOffsets()[3], pool = circ.competitionScratchOffsets()[2];
+        circ.v1().state()[z + lat.index(0, 0, 4)] = .8f; // the corner cell
+        circ.v1().state()[z + lat.index(4, 2, 7)] = .5f; // a border-row cell
+        circ.solve();
+        double corner = f(.8f), edge = f(.5f);
+        assertEquals(corner / 13, circ.v1().scratch()[pool + lat.index(0, 0, 0)], 1e-7, "the corner's own pool: 6 in-lattice cells in its disc, divisor 13");
+        assertEquals(corner / 13, circ.v1().scratch()[pool + lat.index(1, 1, 9)], 1e-7, "an interior cell the corner's activity reaches");
+        assertEquals(edge / 13, circ.v1().scratch()[pool + lat.index(4, 2, 3)], 1e-7, "the border row's own pool: 9 in-lattice cells in its disc, divisor 13");
+        assertEquals(edge / 13, circ.v1().scratch()[pool + lat.index(2, 2, 3)], 1e-7, "an interior cell the border cell reaches");
+        assertEquals(0, circ.v1().scratch()[pool + lat.index(0, 4, 3)], 0, "out of reach of both");
     }
 
     @Test
@@ -196,6 +207,7 @@ class LaminartCompetitionTest {
                     double[] next = new double[12];
                     double pool = 0;
                     for (int r = 0; r < 12; r++) pool += f(z[r]);
+                    pool /= 13; // Li A.6's mean over the 13 grid points within distance 2: the other 12 lie beyond the 1 x 1 lattice and hold F = 0 (lamina-dph)
                     for (int k = 0; k < 12; k++) {
                         double m = 0;
                         for (int r = 0; r < 12; r++) m += am * profile[r][k] * g00 * f(z[r]); // A.28 on one position: G_1(0, 0) only
