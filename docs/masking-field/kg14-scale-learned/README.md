@@ -21,8 +21,8 @@ Phase B (the competition arms) is not part of this study.
 
 Bar: exact pick on every scored list, Wilson lower bound of at least .95 per list length and field size. The structured baseline field (`base`) is scored per draw (see "The structured arms are scored per draw"): every list of one length in a draw has the same outcome, so its five draws are five trials at each length, not thousands. It has no miss in any draw at n = 6 and 7 (five draws cannot reach the bar; 5 of 5 gives a Wilson lower bound of .566), and at n = 8 and 9 it misses at length 3 in 2 of 5 draws (every list of the length, each a superset: a chunk for the list plus one extra item) and at length 1 in 1 of 5 draws (Wilson 95% for the exact rate over draws: .231 to .882 and .376 to .964).
 RDR-099's learner, trained at the field size, does not reach the bar: at n = 6 it picks 2,491 of 2,580 exactly and fails at length 3 (6.7% miss); at n = 7, after 6 passes and not settled,
-it fails at lengths 2, 3 and 4 and does worse than the baseline. Most of its misses are the same items in another order (886 of 971 at n = 6 and 7); the superset steal is nearly gone, and order confusion replaces it.
-n = 8 and 9 were not run for the learned arm (the cost rule: stop before runs that would take more than about 8 hours). A further n = 7 run to the plateau rule reached pass 18 before a host reboot ended it; its result is under "n = 7 to the plateau" below (2,902 of 3,795 exact).
+it fails at lengths 2, 3 and 4 and does worse than the baseline. Most of its misses are the same items in another order (886 of 971 at n = 6 and 7); the superset steal is nearly gone, and order confusion replaces it. The cause at n = 6 is the commit rate ("Cause of the order confusion" below): chunks already tagged with a list's order are rewritten in trials of other orders of the same items. The fix is in progress in `cortical/match` and every learned row here is before it; the rerun is pending.
+n = 8 and 9 were not run for the learned arm under the cost rule (stop before runs that would take more than about 8 hours); the override of 2026-12-11 started both runs, which are under way on the learner before that fix (last section). A further n = 7 run to the plateau rule reached pass 18 before a host reboot ended it; its result is under "n = 7 to the plateau" below (2,902 of 3,795 exact).
 The full verdict, with the departures and caveats, is under "Verdict" below.
 
 ## Question
@@ -148,7 +148,7 @@ about 15 to 19 M steps, 14 to 16 minutes per pass with the assignment checkpoint
 chunk count from n = 7 (x3.6 at n = 8, x10.8 at n = 9) and taking six passes, with five draws in parallel on a grant with at least five free
 cores: n = 8 about 5 h, n = 9 about 15 h. If n = 8 and n = 9 also need more than six passes, as n = 7 does, these are floors. n = 9 is over the
 8 h line, so the cost rule applies: n = 6 and n = 7 were run, n = 8 and n = 9 for the learned arm were not, and the study stops here for the
-owner's decision.
+owner's decision (overridden on 2026-12-11; last section).
 
 ## Run record
 
@@ -334,12 +334,12 @@ Bar: exact pick on every scored list, Wilson lower bound of at least .95 per len
 - Learned arm, n = 6: fails at length 3 (6.7% miss), passes at lengths 2 and 4, overall 2,491 of 2,580 (Wilson lower bound for exact: .958).
   No superset steals.
 - Learned arm, n = 7 (6 passes, not settled): fails at lengths 2, 3, 4 (7.6%, 41.8%, 17.1%). It is worse than the baseline at the same size.
-- Learned arm, n = 8 and 9: not run (cost rule).
+- Learned arm, n = 8 and 9: not in this verdict; started 2026-12-11 and under way (last section).
 
 RDR-099's learner does not reach the bar at 516 chunks and does worse at 1,099 within the passes it was given. About one trial in six at n = 7
 (170 to 210 of 1,099 per pass) still ends with no winner at pass 6, and churn (the count of chunks whose committed identity changed) was 6 to 11 per pass, so the plateau rule that stopped it at n = 5
-after four passes has not been met. Which cause dominates (too few passes, the commit gain, the horizon of 300, the printed pool) was not
-tested.
+after four passes has not been met. The cause found at n = 6 is the commit rate (see "Cause of the order confusion" below). Whether it is also the cause at n = 7, and how much of the n = 7 failure
+(too few passes, the horizon of 300, the printed pool) is separate from it, is not tested.
 
 ## Departures and caveats
 
@@ -418,10 +418,18 @@ to another order of the same items: median .9785 (n = 2,861), learned, and .9805
 resolved ones and learning moved them closer still: the two chunks hold near-identical templates, and the order information left in the weights is
 small: 1 minus the cosine is about .003. The learner does not separate them; the pass-to-pass tables show it is not on the way to doing so.
 
-A reading of the result, not tested separately: at 1,099 chunks, with 6 orderings of each three-item set and 24 of each four-item set, the weights of chunks that share
-items converge to nearly the same vector, so the readout cannot tell which of them the presented order belongs to, and the pick falls to the one
-that wins by a small margin. More passes (18 against 6) do not change that. Whether a different commit rule, a longer horizon or training with
-the held pool would is not tested here.
+### Cause of the order confusion
+
+The weights of the learned field are not short of order in a way the readout cannot use. In 62 of 79 (n = 6) and 433 of 640 (n = 7) confused misses the chunk committed to
+the presented list holds a template that is not ordered like the list, and in 67 of 79 and 611 of 640 the winner has the higher static bottom-up input. The structured field resolves order with
+smaller bottom-up margins than the instar fixed point does, so the working memory's shallow gradient is not what fails.
+
+At n = 6 the cause is the commit rate. `Commitment` charges a chunk's commitment k toward 1 at the rate gamma f(c), with gamma = 1 chosen for a winner whose f(c) is near .9; the winner's f(c) is about .5
+(c about .73), so k is about .92 when the chunk's identity tag is set, and a tagged chunk keeps fast-committing at alpha A (1 - k), about 80 times alpha. In a trial of another
+order of the same items it is strongly active and its template is rewritten toward that order. On seed 5 at n = 6 (printed pool, 516 chunks), pass 1 leaves 477 of 504
+multi-item chunks ordered like their tag and 491 of 516 exact picks (483 of 508 and 495 after pass 2 and again after pass 3), with 27 chunks scrambled in pass 1 by trials of their own item set's other orders. With gamma 3, k is .999 or more
+for 498 of 505 chunks at tag time, no chunk is scrambled, and the three passes leave 493, 494 and 495 of 505, 507 and 508 chunks ordered and 504, 504 and 505 exact picks. Twelve chunks are
+still misordered at tag time with gamma 3; that is not explained. The tag (discrete) and the commitment (continuous) disagree, and the fix, in progress in `cortical/match`, makes them agree. The learned arm is not rerun yet, so the rows and the cosines above describe the learner before the fix.
 
 ## 2026-12-11: n = 8 and n = 9, learned arm, declared before any run
 
