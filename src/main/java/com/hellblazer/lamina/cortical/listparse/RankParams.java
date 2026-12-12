@@ -66,7 +66,7 @@ public record RankParams(float onsetDecay, float onsetGain, float recovery, floa
     public static final int SIGMOID_N = 4; // engineering: n of SpaN eq A4
     public static final float SIGMOID_HALF = 0.05f; // engineering: beta of SpaN eq A4
     public static final float MAP_DECAY = 0.05f; // engineering: D of SpaN eq A6, slow so a rank cell holds between items
-    public static final float MAP_ON_CENTER = 1f;
+    public static final float MAP_ON_CENTER = 1f; // engineering: F of SpaN eq A6, one-cell on-center; the print gives no value, 1 sets the unit that G and E are set against
     public static final float MAP_OFF_SURROUND = 100f; // engineering: G of SpaN eq A6, the next node quenches a rank cell
     public static final float MAP_FLOOR = 2f * MAP_ON_CENTER / MAP_OFF_SURROUND; // engineering: E above F / G, the value at which a quenched node's equilibrium (F - E G) / (D + F + G) reaches 0; twice it, so the node is below 0 and [p]+ in the drive is exactly 0 (with E = 0 it rests at F / (D + F + G) = .0099 and leaks 1 percent of every item into every earlier rank)
     public static final float DRIVE_GAIN = 7f; // engineering: the transient carries a mass of .0999 to .1014 into the cell of each rank 1 to 7, the plain pulse .1, with the map's quenched nodes at or below 0 (7.05 was set on the leaky map, mass .1007; 7.4 before the count saturated, lamina-0la)

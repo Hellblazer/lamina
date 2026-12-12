@@ -90,7 +90,7 @@ public record MotorParams(float rateDecay, int gateExponent, float iorGain, floa
     // eq 18: dG/dt = -G + V_m
     // eqs 19, 20: dA/dt = phi[-lambda A + G sum[D]+], dB/dt = theta[-lambda B + G sum[D]+]; phi = 3, theta = 1
     public static final float PHI = 3f; // engineering: printed value, eq 19 (A.9; page not in the indexed text)
-    public static final float THETA = 1f;
+    public static final float THETA = 1f; // engineering: printed value, theta = 1 of eq 20 (A.9; the print gives phi = 3, theta = 1 for all tasks, page not in the indexed text)
     // eq 21: dR/dt = -R + V_m + 10 (B - A)
     public static final float REHEARSAL_GAIN = 10f; // engineering: printed value, eq 21 (A.9; page not in the indexed text)
 

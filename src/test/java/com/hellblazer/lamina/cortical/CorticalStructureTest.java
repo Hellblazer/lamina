@@ -152,6 +152,68 @@ class CorticalStructureTest {
         assertTrue(bare.isEmpty(), "untagged literals:\n" + String.join("\n", bare));
     }
 
+    /** A named parameter constant: {@code static final float|double NAME = <initializer>;} on one line. */
+    static final Pattern PARAM_CONSTANT = Pattern.compile("\\bstatic\\s+final\\s+(?:float|double)\\s+\\w+\\s*=\\s*([^;]*);");
+
+    /**
+     * The literals 0 and 1 are exempt from {@link #everyLiteralCarriesItsProvenance}, which let a printed term
+     * drop out unnoticed (RankParams' floor E = 0 stood for the printed E of SpaN eq A6). A 0 or 1 that
+     * initializes a named parameter constant of a class named for parameters or constants is a choice of value,
+     * so it carries a tag like any other.
+     */
+    @Test
+    void zeroAndOneAsParameterValuesCarryTheirProvenance() throws IOException {
+        List<String> bare = new ArrayList<>();
+        int constants = 0, zeroOrOne = 0;
+        for (Path p : sources()) {
+            String name = p.getFileName().toString();
+            if (!name.contains("Params") && !name.contains("Constants")) continue;
+            List<String> lines = Files.readAllLines(p);
+            boolean inJavadoc = false;
+            for (int i = 0; i < lines.size(); i++) {
+                String raw = lines.get(i).strip();
+                if (raw.startsWith("/*")) inJavadoc = true;
+                if (inJavadoc) {
+                    if (raw.contains("*/")) inJavadoc = false;
+                    continue;
+                }
+                if (raw.startsWith("//")) continue;
+                int cmt = raw.indexOf("//");
+                String code = (cmt >= 0 ? raw.substring(0, cmt) : raw).replaceAll("\"[^\"]*\"", "\"\"");
+                var d = PARAM_CONSTANT.matcher(code);
+                if (!d.find()) continue;
+                constants++;
+                if (!hasZeroOrOne(d.group(1))) continue;
+                zeroOrOne++;
+                if (!TAG.matcher(raw).find()) bare.add(name + ":" + (i + 1) + "  " + raw);
+            }
+        }
+        assertTrue(constants >= 50, "the rule examined only " + constants + " parameter constants");
+        assertTrue(zeroOrOne >= 5, "the rule met only " + zeroOrOne + " parameter constants set to 0 or 1");
+        assertTrue(bare.isEmpty(), "0 or 1 parameter constants without provenance:\n" + String.join("\n", bare));
+    }
+
+    @Test
+    void theParameterConstantRuleSeesAZeroAndAnUntaggedOne() {
+        var m = PARAM_CONSTANT.matcher("public static final float MAP_FLOOR = 0f;");
+        assertTrue(m.find() && hasZeroOrOne(m.group(1)));
+        m = PARAM_CONSTANT.matcher("static final double SIGMA = 1;");
+        assertTrue(m.find() && hasZeroOrOne(m.group(1)));
+        m = PARAM_CONSTANT.matcher("public static final float RATE = .05f;");
+        assertTrue(m.find() && !hasZeroOrOne(m.group(1)));
+        assertFalse(TAG.matcher("public static final float MAP_FLOOR = 0f;").find());
+        assertTrue(TAG.matcher("public static final float R = 1f; // eq 6 p. 011: R_j = 1").find());
+    }
+
+    static boolean hasZeroOrOne(String initializer) {
+        var m = LITERAL.matcher(initializer);
+        while (m.find()) {
+            double v = Double.parseDouble(m.group(1) + (m.group(2) == null ? "" : m.group(2)));
+            if (v == 0.0 || v == 1.0) return true;
+        }
+        return false;
+    }
+
     static List<Path> sources() throws IOException {
         try (Stream<Path> s = Files.walk(MAIN)) {
             return s.filter(p -> p.toString().endsWith(".java")).sorted().toList();
