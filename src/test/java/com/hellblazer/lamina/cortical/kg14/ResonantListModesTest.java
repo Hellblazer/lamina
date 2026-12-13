@@ -4,6 +4,7 @@ package com.hellblazer.lamina.cortical.kg14;
 import com.hellblazer.lamina.cortical.kg14.ResonantListModes.ControlFailure;
 import com.hellblazer.lamina.cortical.listparse.ListRecall;
 import com.hellblazer.lamina.cortical.listparse.MotorParams;
+import com.hellblazer.lamina.cortical.listparse.ResonantList;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
@@ -180,7 +181,7 @@ class ResonantListModesTest {
         ResonantListModes.probe(out, 5, 2, 1, 1, 200, 1, r, GX, SPU, 1, 2);
         List<String> rows = Files.readAllLines(out.resolve("draws.tsv"));
         assertEquals(2, rows.size());
-        assertEquals(ResonantListModes.PROBE_HEADER.split("\t").length, rows.get(1).split("\t", -1).length);
+        assertEquals(ResonantListModes.probeHeaderFull().split("\t").length, rows.get(1).split("\t", -1).length);
         String[] c = rows.get(1).split("\t", -1);
         assertEquals(2, Integer.parseInt(c[1]), "two pairs drawn");
         assertEquals(Integer.parseInt(c[1]), Integer.parseInt(c[2]) + Integer.parseInt(c[3]) + Integer.parseInt(c[4]), "every drawn pair is a miss, screened out or passed");
@@ -196,7 +197,7 @@ class ResonantListModesTest {
         var text = ResonantListModes.probeGrid(out, 5, new int[] {1}, 2, 1, recall(), GX, SPU);
         assertTrue(text.contains("passed the screen"), text);
         assertEquals(2, Files.readAllLines(out.resolve("draws.tsv")).size());
-        assertEquals(ResonantListModes.gridHeader().split("\t").length, Files.readAllLines(out.resolve("draws.tsv")).get(1).split("\t", -1).length);
+        assertEquals(ResonantListModes.gridHeaderFull().split("\t").length, Files.readAllLines(out.resolve("draws.tsv")).get(1).split("\t", -1).length);
         assertTrue(Files.exists(out.resolve("grid.txt")));
     }
 
@@ -336,7 +337,7 @@ class ResonantListModesTest {
             assertTrue(cf.getMessage().contains("never differs"), "only the C1 non-vacuity control may stop a tiny run: " + cf.getMessage());
         }
         String header = Files.readAllLines(out.resolve("draws.tsv")).get(0);
-        assertTrue(header.endsWith("transfer_c0\tg_differs_c1"), header);
+        assertTrue(header.startsWith(ResonantListModes.PROBE_HEADER) && header.contains("transfer_c0\tg_differs_c1\t"), header);
         String line = Files.readString(out.resolve("study.log"));
         assertTrue(line.contains("C0 transfers") && line.contains("differs from C1's"), line);
     }
@@ -519,7 +520,7 @@ class ResonantListModesTest {
         ResonantListModes.probeGrid(out, 5, new int[] {1}, 2, 1, recall(), GX, SPU);
         assertTrue(Files.readString(out.resolve("config.txt")).contains("pairs-stream spikeC"), Files.readString(out.resolve("config.txt")));
         String[] row = Files.readAllLines(out.resolve("draws.tsv")).get(1).split("\t", -1);
-        assertEquals(java.util.Arrays.deepToString(ResonantListStudy.spikeCPairs(5, 2, 1).lists()), row[row.length - 2], "probe-grid draws spike C's pairs on a calibration seed");
+        assertEquals(java.util.Arrays.deepToString(ResonantListStudy.spikeCPairs(5, 2, 1).lists()), row[java.util.Arrays.asList(Files.readAllLines(out.resolve("draws.tsv")).get(0).split("\t")).indexOf("lists")], "probe-grid draws spike C's pairs on a calibration seed");
     }
 
     // ------------------------------------------------------------------ lamina-gxc: the settled chunk and the first crossing, side by side
@@ -613,7 +614,7 @@ class ResonantListModesTest {
     void aTinyProbeGridReportsC1AndC0BesideG(@TempDir Path out) throws Exception {
         var text = ResonantListModes.probeGrid(out, 5, new int[] {1}, 2, 1, recall(), GX, SPU);
         assertTrue(text.contains("transfer G ") && text.contains(", C1 ") && text.contains(", C0 "), text);
-        assertEquals(ResonantListModes.gridHeader().split("\t").length, Files.readAllLines(out.resolve("draws.tsv")).get(1).split("\t", -1).length);
+        assertEquals(ResonantListModes.gridHeaderFull().split("\t").length, Files.readAllLines(out.resolve("draws.tsv")).get(1).split("\t", -1).length);
     }
 
     /** The grid runs G, C1 and C0 in that column order, each on its own options (C0 is the open loop, the RDR-102 field). */
@@ -623,5 +624,307 @@ class ResonantListModesTest {
         assertEquals(ResonantListModes.C1, ResonantListModes.GRID_ARMS[1]);
         assertEquals(com.hellblazer.lamina.cortical.listparse.ResonantList.Options.OPEN, ResonantListModes.GRID_ARMS[2]);
         assertTrue(!ResonantListModes.G.equals(ResonantListModes.C1) && !ResonantListModes.C1.equals(ResonantListModes.GRID_ARMS[2]));
+    }
+
+    // ------------------------------------------------------------------ lamina-tud: the strict reading on the grid
+
+    private static final int[] P0 = {0}, L0 = {1};
+
+    private static float[] vec(float p, float l, float o) { return new float[] {p, l, o}; }
+
+    private static ResonantListStrict.PairRun gRun(int pair, String cond, double delay, boolean earlyP, boolean finalL) {
+        var early = ResonantListStudy.Snap.of(earlyP ? vec(.8f, .1f, 0f) : vec(.1f, .1f, 0f), P0, L0);
+        var readout = ResonantListStudy.Snap.of(finalL ? vec(.1f, .8f, 0f) : vec(.8f, .1f, 0f), P0, L0);
+        return new ResonantListStrict.PairRun(11, pair, cond, delay, early, readout, new int[] {2, 1});
+    }
+
+    private static String strictRow(int[] legacyG, java.util.List<ResonantListStrict.PairRun> runs, int misses, int passed) {
+        int n = ResonantListModes.GRID.length;
+        StringBuilder b = new StringBuilder(gridRowOf("11", 5, misses, 5 - misses - passed, passed, legacyG, new int[n], new int[n], "2:P 3:P 4:P 2:M 3:S"));
+        for (int i = 0; i < 6 * n; i++) {
+            b.append("\t0");
+        }
+        return b.append('\t').append(ResonantListStrict.encodeAll(runs)).toString();
+    }
+
+    private static java.util.List<ResonantListStrict.PairRun> scenario() {
+        java.util.List<ResonantListStrict.PairRun> runs = new java.util.ArrayList<>();
+        int[] finalLs = {3, 3, 3, 3, 1, 0, 0, 0};
+        for (int q = 0; q < ResonantListModes.GRID.length; q++) {
+            double d = ResonantListModes.GRID[q];
+            for (int k = 0; k < 3; k++) {
+                boolean earlyP = q <= 3, finalL = k < finalLs[q];
+                runs.add(gRun(k, "G", d, earlyP, finalL));
+                runs.add(gRun(k, "C1", d, true, false));               // C1 keeps P: captured, never released
+                runs.add(gRun(k, "C0", d, true, true));
+                runs.add(gRun(k, "SELF", d, k == 0, k == 0));
+                runs.add(gRun(k, "NORB", d, false, false));
+            }
+        }
+        return runs;
+    }
+
+    /** The full header is the legacy header, the strict transfers of five conditions over the grid, G's late measure over the grid, then the detail. */
+    @Test
+    void theGridRecordHasTheStrictColumnsAfterTheLegacyOnes() {
+        int n = ResonantListModes.GRID.length;
+        String[] h = ResonantListModes.gridHeaderFull().split("\t"), legacy = ResonantListModes.gridHeader().split("\t");
+        assertEquals(legacy.length + 6 * n + 1, h.length);
+        assertArrayEquals(legacy, java.util.Arrays.copyOf(h, legacy.length), "the legacy columns come first and unchanged");
+        assertEquals("s_G_transfer_d0.0", h[legacy.length]);
+        assertEquals("s_C1_transfer_d0.0", h[legacy.length + n]);
+        assertEquals("s_NORB_transfer_d0.0", h[legacy.length + 4 * n]);
+        assertEquals("s_G_final_L_d0.0", h[legacy.length + 5 * n]);
+        assertEquals("detail", h[h.length - 1]);
+    }
+
+    /** The strict report reads d_in and d_late from G's strict counts alone, says whether they agree with the legacy ones, and tabulates switches, capture and the late table. */
+    @Test
+    void theStrictGridReportDecidesFromGAndSaysWhetherTheLegacyDelaysAgree() {
+        int n = ResonantListModes.GRID.length;
+        var rows = java.util.Collections.singletonList(strictRow(new int[] {3, 3, 3, 3, 3, 3, 0, 0}, scenario(), 0, 3).split("\t", -1));
+        String t = ResonantListModes.gridReportStrict(rows);
+        assertTrue(t.contains("delay 0.0: strict transfer G 3, C1 0, C0 3, self-only 1, read-back removed 0 of 3 scored; L strictly leads at readout under G in 3 of 3 scored"), t);
+        assertTrue(t.contains("delay 4.0: strict transfer G 0, C1 0, C0 3, self-only 1, read-back removed 0 of 3 scored; L strictly leads at readout under G in 1 of 3 scored"), t);
+        assertTrue(t.contains("d_in (strict) 0.0, d_late (strict) 8.0"), t);
+        assertTrue(t.contains("legacy d_in 0.0, d_late 16.0"), t);
+        assertTrue(t.contains("DIFFER"), t);
+        assertTrue(t.contains("delay 0.0: pairs switching from G (gained, lost); C1 +0 -3; C0 +0 -0; SELF +0 -2; NORB +0 -3"), t);
+        assertTrue(t.contains("C1 early-P by final-L: both 0, P only 3, L only 0, neither 0 (G: 3, 0, 0, 0)"), t);
+        assertTrue(t.contains("G at delay 8.0, onset class by readout class (3 pairs run)"), t);
+        var agree = ResonantListModes.gridReportStrict(java.util.Collections.singletonList(strictRow(new int[] {3, 3, 3, 3, 3, 0, 0, 0}, scenario(), 0, 3).split("\t", -1)));
+        assertTrue(agree.contains("the strict and legacy delays agree"), agree);
+    }
+
+    /** d_in and d_late are G's: a condition that transfers everywhere does not make a d_in. */
+    @Test
+    void theStrictDInIgnoresTheOtherConditions() {
+        java.util.List<ResonantListStrict.PairRun> runs = new java.util.ArrayList<>();
+        for (double d : ResonantListModes.GRID) {
+            for (int k = 0; k < 3; k++) {
+                runs.add(gRun(k, "G", d, false, false));
+                runs.add(gRun(k, "C1", d, true, true));
+                runs.add(gRun(k, "C0", d, true, true));
+            }
+        }
+        String t = ResonantListModes.gridReportStrict(java.util.Collections.singletonList(strictRow(new int[8], runs, 0, 3).split("\t", -1)));
+        assertTrue(t.contains("no d_in (strict)"), t);
+    }
+
+    /** No d_late in the grid is said as that, apart from a zero count at a d_late. */
+    @Test
+    void aGridWhereLNeverLosesHasNoStrictDLate() {
+        java.util.List<ResonantListStrict.PairRun> runs = new java.util.ArrayList<>();
+        for (double d : ResonantListModes.GRID) {
+            for (int k = 0; k < 3; k++) {
+                runs.add(gRun(k, "G", d, true, true));
+            }
+        }
+        String t = ResonantListModes.gridReportStrict(java.util.Collections.singletonList(strictRow(new int[] {3, 3, 3, 3, 3, 3, 3, 3}, runs, 0, 3).split("\t", -1)));
+        assertTrue(t.contains("d_in (strict) 0.0, no d_late in the grid (strict)"), t);
+    }
+
+    /** The grid's row on a tiny draw: the legacy columns are what the tie-counting probes read, the strict columns are the counts of the per-pair records. */
+    @Test
+    void aGridRowsLegacyColumnsAreTheTieCountingProbesAndItsStrictColumnsCountItsRecords() {
+        var r = recall();
+        var p = ResonantListModes.prepare(13, 5, 2, r, GX, SPU, true);
+        String[] row = ResonantListModes.gridRow(p, r, GX).split("\t", -1);
+        int n = ResonantListModes.GRID.length, legacy = ResonantListModes.gridHeader().split("\t").length;
+        assertEquals(ResonantListModes.gridHeaderFull().split("\t").length, row.length);
+        var arms = new ResonantList[] {new ResonantList(r, GX, ResonantListModes.G), new ResonantList(r, GX, ResonantListModes.C1), new ResonantList(r, 0f, ResonantList.Options.OPEN)};
+        for (int a = 0; a < 3; a++) {
+            for (int q = 0; q < n; q++) {
+                int t = 0;
+                for (int k = 0; k < p.fates().length; k++) {
+                    if (p.fates()[k] != ResonantListStudy.Fate.PASSED) {
+                        continue;
+                    }
+                    var pr = arms[a].probe(p.t().frozen(), p.rows(), p.draw().prefixes()[k], p.finalItem(k), ResonantListModes.GRID[q], p.spu());
+                    t += ResonantListStudy.leads(pr.atOnset().c(), p.chunksOfP(k)) && ResonantListStudy.leads(pr.atReadout().c(), p.chunksOfL(k)) ? 1 : 0;
+                }
+                assertEquals(t, Integer.parseInt(row[5 + a * n + q]), "legacy arm " + a + " delay " + ResonantListModes.GRID[q]);
+            }
+        }
+        var runs = ResonantListStrict.decodeAll(row[row.length - 1]);
+        int passed = Integer.parseInt(row[4]);
+        assertEquals(passed * n * ResonantListStrict.CONDS.length, runs.size(), "every passed pair is run under five conditions at every delay");
+        for (int c = 0; c < ResonantListStrict.CONDS.length; c++) {
+            for (int q = 0; q < n; q++) {
+                assertEquals(ResonantListStrict.transfers(runs, ResonantListStrict.CONDS[c], ResonantListModes.GRID[q]), Integer.parseInt(row[legacy + c * n + q]), "strict " + ResonantListStrict.CONDS[c] + " delay " + q);
+            }
+        }
+        for (int q = 0; q < n; q++) {
+            assertEquals(ResonantListStrict.finalL(runs, "G", ResonantListModes.GRID[q]), Integer.parseInt(row[legacy + 5 * n + q]));
+        }
+        // each record is the named condition's own probe of that pair at that delay: snapshots and motor order
+        var g = arms[0];
+        var explicit = new ResonantList[] {g, arms[1], arms[2], g.withReadBackGate(1f), g.withReadBackGate(0f)};
+        int k = java.util.stream.IntStream.range(0, p.fates().length).filter(i -> p.fates()[i] == ResonantListStudy.Fate.PASSED).findFirst().orElse(-1);
+        org.junit.jupiter.api.Assumptions.assumeTrue(k >= 0, "a tiny draw with a pair that passed the screen");
+        for (int a = 0; a < 5; a++) {
+            var pp = explicit[a].probePerformed(p.t().frozen(), p.rows(), p.draw().prefixes()[k], p.finalItem(k), 1, p.spu());
+            var want = ResonantListModes.pairRun(p, k, ResonantListStrict.CONDS[a], 1, pp);
+            var got = ResonantListStrict.at(runs, ResonantListStrict.CONDS[a], 1).stream().filter(x -> x.pair() == want.pair()).findFirst().orElseThrow();
+            assertEquals(want.onset(), got.onset(), ResonantListStrict.CONDS[a] + " onset");
+            assertEquals(want.readout(), got.readout(), ResonantListStrict.CONDS[a] + " readout");
+            assertArrayEquals(want.performed(), got.performed(), ResonantListStrict.CONDS[a] + " motor order");
+        }
+    }
+
+    /** The five conditions are G, C1, C0 and G with the read-back's gate forced to 1 and to 0: they read differently from G on a tiny draw's probes. */
+    @Test
+    void theFiveConditionsAreDistinctAndOrdered() {
+        var r = recall();
+        var c = ResonantListModes.conditions(r, GX);
+        assertEquals(5, c.length);
+        assertEquals(5, ResonantListStrict.CONDS.length);
+        assertEquals("G", ResonantListStrict.CONDS[0]);
+        assertEquals("SELF", ResonantListStrict.CONDS[3]);
+        assertEquals("NORB", ResonantListStrict.CONDS[4]);
+        var p = ResonantListModes.prepare(13, 5, 2, r, GX, SPU, true);
+        int k = java.util.stream.IntStream.range(0, p.fates().length).filter(i -> p.fates()[i] == ResonantListStudy.Fate.PASSED).findFirst().orElse(-1);
+        org.junit.jupiter.api.Assumptions.assumeTrue(k >= 0, "a tiny draw with a pair that passed the screen");
+        float[][] read = new float[5][];
+        for (int a = 0; a < 5; a++) {
+            read[a] = c[a].probe(p.t().frozen(), p.rows(), p.draw().prefixes()[k], p.finalItem(k), 1, p.spu()).atReadout().c();
+        }
+        assertTrue(!java.util.Arrays.equals(read[0], read[4]), "removing the read-back changes the readout under G");
+        assertTrue(!java.util.Arrays.equals(read[0], read[2]), "G differs from C0");
+        var g = new ResonantList(r, GX, ResonantListModes.G);
+        var explicit = new ResonantList[] {g, new ResonantList(r, GX, ResonantListModes.C1), new ResonantList(r, 0f, ResonantList.Options.OPEN), g.withReadBackGate(1f), g.withReadBackGate(0f)};
+        for (int a = 0; a < 5; a++) {
+            assertArrayEquals(explicit[a].probe(p.t().frozen(), p.rows(), p.draw().prefixes()[k], p.finalItem(k), 1, p.spu()).atReadout().c(), read[a], 0f, "condition " + ResonantListStrict.CONDS[a]);
+        }
+    }
+
+    /** probe-grid on one tiny draw writes pairs.tsv, one line per pair, condition and delay, and the strict reading beside the legacy one. */
+    @Test
+    void aTinyProbeGridWritesThePerPairRecordAndTheStrictReading(@TempDir Path out) throws Exception {
+        var text = ResonantListModes.probeGrid(out, 5, new int[] {1}, 2, 1, recall(), GX, SPU);
+        assertTrue(text.contains("strict reading (decides d_in, d_late and criterion (c)"), text);
+        var lines = Files.readAllLines(out.resolve("pairs.tsv"));
+        assertEquals(ResonantListStrict.PairRun.TSV_HEADER, lines.get(0));
+        String[] draw = Files.readAllLines(out.resolve("draws.tsv")).get(1).split("\t", -1);
+        assertEquals(1 + Integer.parseInt(draw[4]) * 5 * ResonantListModes.GRID.length, lines.size());
+        for (String l : lines.subList(1, lines.size())) {
+            assertEquals(ResonantListStrict.PairRun.TSV_HEADER.split("\t").length, l.split("\t", -1).length);
+        }
+    }
+
+    // ------------------------------------------------------------------ lamina-tud: the scored run under both readings
+
+    /** A probe row: the legacy columns (transfer {@code lt} among them), then the strict ones (transfer {@code st}, C1 {@code sc1}, final-L at d_late {@code civ}). */
+    private static String probeRowOf(int seed, int drawn, int misses, int screened, int passed, int lt, int st, int sc1, int civ, int run, String legacyDelays) {
+        String legacy = String.join("\t", Integer.toString(seed), Integer.toString(drawn), Integer.toString(misses), Integer.toString(screened), Integer.toString(passed), "0", Integer.toString(lt), "0", "0", "0",
+                                    "0", "0", "0", Integer.toString(Math.max(civ, 0)), "-", "0", Integer.toString(passed));
+        String strict = String.join("\t", "0", Integer.toString(st), Integer.toString(sc1), "0", "0", "0", "0", "0", "0", "0", "0", Integer.toString(passed), civ < 0 ? "NA" : Integer.toString(civ), Integer.toString(passed),
+                                    Integer.toString(run), legacyDelays, "-");
+        return legacy + "\t" + strict;
+    }
+
+    static final int N = 500;
+
+    private static ListRecallStudy.Decision judged(Path out, double sLate, double lIn, int lt, int st, int sc1, int civ, int run, String[] text) throws Exception {
+        var judge = ResonantListModes.probeJudgeBoth(out, N, 1, 1, 1.0, sLate, lIn, 8.0);
+        var look = judge.judge(java.util.Collections.singletonList(probeRowOf(200, N, 0, 0, N, lt, st, sc1, civ, run, "same").split("\t", -1)), 1);
+        text[0] = look.text();
+        return look.decision();
+    }
+
+    /** The strict transfers decide: the legacy reading says MET on its tie-counted transfers and the strict reading, with none, says NOT MET and T4; the legacy look is beside it. */
+    @Test
+    void theStrictTransfersDecideTheScoredRunAndTheLegacyLookIsBesideIt(@TempDir Path out) throws Exception {
+        String[] text = new String[1];
+        assertEquals(NOT_MET, judged(out.resolve("a"), 8.0, 1.0, N, 0, 0, 0, N, text));
+        assertTrue(text[0].contains("strict transfer under G 0") && text[0].contains("outcome T4"), text[0]);
+        assertTrue(text[0].contains("legacy reading beside it: ") && text[0].contains("transfer under G " + N) && text[0].contains("-> MET"), text[0]);
+        assertEquals(MET, judged(out.resolve("b"), 8.0, 1.0, 0, N, 0, 0, N, text));
+        assertTrue(text[0].contains("outcome T1") && text[0].contains("-> NOT_MET"), text[0]);
+        assertTrue(Files.exists(out.resolve("b").resolve("strict-report.txt")) && Files.exists(out.resolve("b").resolve("pairs.tsv")));
+    }
+
+    /** T5w: undecided at the cap with the absent counts zero and (c-iv) nonzero; with (c-iv) zero it is T5; the legacy outcome for the same counts is UNCLASSIFIED. */
+    @Test
+    void anUndecidedCapWithALateLeadingLIsT5wAndTheLegacyOutcomeIsUnclassified(@TempDir Path out) throws Exception {
+        String[] text = new String[1];
+        assertEquals(UNDECIDED_AT_CAP, judged(out.resolve("a"), 8.0, 1.0, 450, 450, 0, 2, N, text));
+        assertTrue(text[0].contains("outcome T5w"), text[0]);
+        assertTrue(text[0].contains("UNCLASSIFIED"), "the legacy reading beside it keeps its own text for the same counts: " + text[0]);
+        assertEquals(UNDECIDED_AT_CAP, judged(out.resolve("b"), 8.0, 1.0, 450, 450, 0, 0, N, text));
+        assertTrue(text[0].contains("outcome T5;"), text[0]);
+        assertEquals("T5w", ResonantListModes.outcomeStrict(UNDECIDED_AT_CAP, 0, 0, 0, 1, true));
+        assertEquals("T5", ResonantListModes.outcomeStrict(UNDECIDED_AT_CAP, 0, 0, 0, 0, true));
+        assertEquals("T2", ResonantListModes.outcomeStrict(UNDECIDED_AT_CAP, 1, 0, 0, 1, true), "T0 to T5 keep their order: (c-i) first");
+        assertEquals("T4", ResonantListModes.outcomeStrict(NOT_MET, 5, 5, 5, 5, true));
+        assertEquals("T1w", ResonantListModes.outcomeStrict(MET, 0, 0, 0, 0, false));
+        assertEquals("T1", ResonantListModes.outcomeStrict(MET, 0, 0, 0, 0, true));
+        assertEquals("UNCLASSIFIED", ResonantListModes.outcome(UNDECIDED_AT_CAP, 0, 0, 0, 1, true), "the legacy outcome is as it was");
+    }
+
+    /** (c-i) is C1's strict transfers, and an absent d_late with the rule MET is T1w, not T1. */
+    @Test
+    void theStrictCountsOfC1AndTheAbsenceOfADLateReachTheOutcome(@TempDir Path out) throws Exception {
+        String[] text = new String[1];
+        assertEquals(MET, judged(out.resolve("a"), 8.0, 1.0, 0, N, 3, 0, N, text));
+        assertTrue(text[0].contains("(c-i) C1 strict transfers 3") && text[0].contains("outcome T2"), text[0]);
+        assertEquals(MET, judged(out.resolve("b"), -1, 1.0, 0, N, 0, -1, 0, text));
+        assertTrue(text[0].contains("outcome T1w"), text[0]);
+        assertEquals(MET, judged(out.resolve("c"), 8.0, 1.0, 0, N, 0, 0, N, text));
+        assertTrue(text[0].contains("outcome T1;"), text[0]);
+    }
+
+    /** No d_late in the grid is not an observed zero; a late count over no run is no evidence. */
+    @Test
+    void theLateCountSaysNoDLateApartFromAnObservedZeroAndFromNoneRun(@TempDir Path out) throws Exception {
+        String[] text = new String[1];
+        judged(out.resolve("a"), -1, 1.0, N, N, 0, -1, 0, text);
+        assertTrue(text[0].contains("(c-iv) not run: no d_late in the grid, no evidence"), text[0]);
+        judged(out.resolve("b"), 8.0, 1.0, N, N, 0, 0, N, text);
+        assertTrue(text[0].contains("(c-iv) pairs with L strictly leading at readout at d_late 8.0: 0 of " + N + " run (eligible " + N + ")") && !text[0].contains("none run"), text[0]);
+        judged(out.resolve("c"), 8.0, 1.0, N, N, 0, 0, 0, text);
+        assertTrue(text[0].contains("0 of 0 run (eligible " + N + "), none run: no evidence"), text[0]);
+        var rep = ResonantListModes.probeReportStrict(java.util.Collections.singletonList(probeRowOf(200, N, 0, 0, N, N, N, 0, -1, 0, "same").split("\t", -1)), 1.0, -1);
+        assertTrue(rep.contains("no d_late in the grid: (c-iv) was not run; eligible pairs " + N + ", run 0: no evidence"), rep);
+    }
+
+    /** A missing legacy evaluation is said so in the look. */
+    @Test
+    void aMissingLegacyEvaluationIsMarkedMissing(@TempDir Path out) throws Exception {
+        String[] text = new String[1];
+        judged(out.resolve("a"), 8.0, Double.NaN, N, N, 0, 0, N, text);
+        assertTrue(text[0].contains("legacy evaluation missing: no legacy delays were given"), text[0]);
+        assertTrue(text[0].contains("strict reading, outcomes v2"), text[0]);
+    }
+
+    /** The tiny scored run records both readings: the strict columns after the legacy ones, the legacy delays, and pairs.tsv. */
+    @Test
+    void aTinyScoredRunRecordsBothReadingsAtTheirOwnDelays(@TempDir Path out) throws Exception {
+        var r = recall();
+        ResonantListModes.probe(out.resolve("a"), 5, 2, 1, 1, 200, 1, r, GX, SPU, 1, 2, 2, 4);
+        String[] row = Files.readAllLines(out.resolve("a").resolve("draws.tsv")).get(1).split("\t", -1);
+        assertEquals(ResonantListModes.probeHeaderFull().split("\t").length, row.length);
+        assertEquals("2.0/4.0", row[ResonantListModes.PS + 15], "the legacy delays are named when they differ");
+        var p = ResonantListModes.prepare(200, 5, 2, r, GX, SPU, false);
+        assertEquals(ResonantListModes.probeRow(p, r, GX, 2, 4), String.join("\t", java.util.Arrays.copyOf(row, ResonantListModes.PS)), "the legacy columns are the tie-counting probe at the legacy delays");
+        var runs = ResonantListStrict.decodeAll(row[row.length - 1]);
+        int passed = Integer.parseInt(row[4]);
+        assertEquals(passed * 5 + passed, runs.size(), "five conditions at d_in and G at d_late for every pair that passed");
+        assertEquals(ResonantListStrict.transfers(runs, "G", 1), Integer.parseInt(row[ResonantListModes.PS + 1]));
+        assertEquals(ResonantListStrict.finalL(runs, "G", 4), Integer.parseInt(row[ResonantListModes.PS + 12]));
+        assertEquals(passed, Integer.parseInt(row[ResonantListModes.PS + 14]), "late runs");
+        assertTrue(Files.exists(out.resolve("a").resolve("study.log")));
+    }
+
+    /** With the legacy delays missing the legacy columns are NA and the strict ones are read. */
+    @Test
+    void aTinyScoredRunWithNoLegacyDelaysHasNAInTheLegacyColumns(@TempDir Path out) throws Exception {
+        ResonantListModes.probe(out, 5, 2, 1, 1, 200, 1, recall(), GX, SPU, 1, -1, Double.NaN, Double.NaN);
+        String[] row = Files.readAllLines(out.resolve("draws.tsv")).get(1).split("\t", -1);
+        assertEquals("200", row[0]);
+        assertEquals("NA", row[ResonantListModes.PS - 1]);
+        assertEquals("missing", row[ResonantListModes.PS + 15]);
+        assertEquals("NA", row[ResonantListModes.PS + 12], "no d_late: no late count");
+        assertTrue(Files.readString(out.resolve("study.log")).contains("legacy evaluation missing"));
     }
 }

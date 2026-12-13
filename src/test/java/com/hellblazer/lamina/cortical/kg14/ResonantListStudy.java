@@ -219,6 +219,134 @@ public final class ResonantListStudy {
         return new FoilReadout(w.length > 0, w.length > 0 && !subset);
     }
 
+    // ------------------------------------------------------------------ the strict winner (lamina-tud, README "Readings fixed after acceptance", 2026-12-13)
+
+    /** A target leads strictly by more than this, in double (README: strict winner). */
+    static final double STRICT_MARGIN = 1e-5;
+
+    /** A chunk vector that has a missing, NaN or infinite value is not read: the run is T0. */
+    static void requireFinite(float[] c) {
+        if (c == null || c.length == 0) {
+            throw new ResonantListModes.ControlFailure("a chunk vector is missing or empty: no outcome is read");
+        }
+        for (float v : c) {
+            if (!Float.isFinite(v)) {
+                throw new ResonantListModes.ControlFailure("a chunk value is not finite (" + v + "): no outcome is read");
+            }
+        }
+    }
+
+    private static float maxOver(float[] c, int[] chunks) {
+        float m = Float.NEGATIVE_INFINITY;
+        for (int j : chunks) {
+            m = Math.max(m, c[j]);
+        }
+        return m;
+    }
+
+    /**
+     * The strict winner: with m_T the largest value among the target's committed chunks (the chunks carrying its label, twins of the same label pooled into
+     * the target) and m_other the largest among every other chunk, the target leads strictly when m_T is above {@link #FLOOR} and
+     * {@code (double) m_T - (double) m_other} is above 1e-5. A vector with a missing, NaN or infinite value is T0. The legacy reading, {@link #leads}, counts
+     * a tie within 1e-5 as leading and stays, reported beside this one.
+     */
+    public static boolean strictLead(float[] c, int[] target) {
+        requireFinite(c);
+        if (target.length == 0) {
+            return false;
+        }
+        float mT = maxOver(c, target);
+        double other = 0;
+        boolean[] in = new boolean[c.length];
+        for (int j : target) {
+            in[j] = true;
+        }
+        boolean any = false;
+        double mO = Double.NEGATIVE_INFINITY;
+        for (int j = 0; j < c.length; j++) {
+            if (!in[j]) {
+                mO = Math.max(mO, c[j]);
+                any = true;
+            }
+        }
+        other = any ? mO : 0.0;
+        return mT > FLOOR && (double) mT - other > STRICT_MARGIN;
+    }
+
+    /** What the largest chunk of a snapshot is, strictly: P's, L's, any other chunk's, a tie between groups above the floor, or no chunk above the floor. */
+    public enum ReadoutClass { P, L, OTHER, TIE, NONE }
+
+    /** Where P stands at the onset of the final item: leading strictly, above the floor without leading, or at or below the floor. */
+    public enum OnsetClass { LEADS, ABOVE_NOT_LEADING, AT_OR_BELOW_FLOOR }
+
+    /**
+     * One snapshot of the chunk vector, as the largest value in P's committed chunks, in L's, and in every other chunk. Every strict reading derives from these
+     * three numbers, so a record that holds them can be read again.
+     */
+    public record Snap(double mP, double mL, double mOther) {
+        private static final double NONE = 0.0; // a snapshot with no other chunk has its other maximum at the activity floor
+
+        /** From a chunk vector; a missing, NaN or infinite value is T0. */
+        public static Snap of(float[] c, int[] p, int[] l) {
+            requireFinite(c);
+            boolean[] in = new boolean[c.length];
+            for (int j : p) {
+                in[j] = true;
+            }
+            for (int j : l) {
+                in[j] = true;
+            }
+            double mO = Double.NEGATIVE_INFINITY;
+            for (int j = 0; j < c.length; j++) {
+                if (!in[j]) {
+                    mO = Math.max(mO, c[j]);
+                }
+            }
+            return new Snap(p.length == 0 ? NONE : maxOver(c, p), l.length == 0 ? NONE : maxOver(c, l), mO == Double.NEGATIVE_INFINITY ? NONE : mO);
+        }
+
+        private boolean leads(double m, double a, double b) { return m > FLOOR && m - Math.max(a, b) > STRICT_MARGIN; }
+
+        /** P leads strictly. */
+        public boolean pLeads() { return leads(mP, mL, mOther); }
+
+        /** L leads strictly. */
+        public boolean lLeads() { return leads(mL, mP, mOther); }
+
+        /** Another chunk leads strictly. */
+        public boolean otherLeads() { return leads(mOther, mP, mL); }
+
+        public double best() { return Math.max(mP, Math.max(mL, mOther)); }
+
+        /** The class of the snapshot's largest chunk. */
+        public ReadoutClass cls() {
+            if (pLeads()) {
+                return ReadoutClass.P;
+            }
+            if (lLeads()) {
+                return ReadoutClass.L;
+            }
+            if (otherLeads()) {
+                return ReadoutClass.OTHER;
+            }
+            return best() > FLOOR ? ReadoutClass.TIE : ReadoutClass.NONE;
+        }
+
+        public OnsetClass onset() { return pLeads() ? OnsetClass.LEADS : mP > FLOOR ? OnsetClass.ABOVE_NOT_LEADING : OnsetClass.AT_OR_BELOW_FLOOR; }
+
+        /** L is above the floor, does not lead strictly, and is within the margin of the largest: tied at the top. */
+        public boolean lTiedAtTop() { return mL > FLOOR && !lLeads() && best() - mL <= STRICT_MARGIN; }
+
+        /** L is above the floor, does not lead strictly, and is not tied at the top. */
+        public boolean lAboveNotLeading() { return mL > FLOOR && !lLeads() && !lTiedAtTop(); }
+
+        /** P's margin over the others, in double. */
+        public double marginP() { return mP - Math.max(mL, mOther); }
+
+        /** L's margin over the others, in double. */
+        public double marginL() { return mL - Math.max(mP, mOther); }
+    }
+
     // ------------------------------------------------------------------ the fate of a pair
 
     /**

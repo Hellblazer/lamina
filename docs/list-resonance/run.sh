@@ -9,6 +9,7 @@
 #   bar-a1, bar-a2   criterion (a), arm a1 or a2, seeds 100 and on, blocks of 10 draws; needs GX (runs offcheck first)
 #   probe-grid   criterion (c): the screen and condition G over the grid on the calibration pairs; needs GX
 #   probe        criterion (c) scored, seeds 200 and on; needs GX, DIN and DLATE (a grid delay, or none for DLATE)
+# DIN and DLATE are the strict reading's delays (the decision); LEGACY_DIN and LEGACY_DLATE are the tie-counting reading's own, when they differ (absent: the legacy evaluation is marked missing).
 # GX, DIN and DLATE are the calibrated values Phase 3 writes into docs/list-resonance/README.md; the harness refuses to run without them (outcome T0).
 set -euo pipefail
 ROOT=$(pwd)
@@ -24,6 +25,8 @@ PROPS=""
 [ -n "${GX:-}" ] && PROPS="$PROPS -Dresonance.gx=$GX"
 [ -n "${DIN:-}" ] && PROPS="$PROPS -Dresonance.din=$DIN"
 [ -n "${DLATE:-}" ] && PROPS="$PROPS -Dresonance.dlate=$DLATE"
+[ -n "${LEGACY_DIN:-}" ] && PROPS="$PROPS -Dresonance.legacy.din=$LEGACY_DIN"
+[ -n "${LEGACY_DLATE:-}" ] && PROPS="$PROPS -Dresonance.legacy.dlate=$LEGACY_DLATE"
 RUN="java -Xmx${HEAP:-8g} -XX:+UseParallelGC $PROPS -cp $CP com.hellblazer.lamina.cortical.kg14.ResonantListStudy"
 case "$MODE" in
   offcheck) $RUN offcheck "$OUT" "$THREADS" | tee "$OUT/offcheck.out" ;;
