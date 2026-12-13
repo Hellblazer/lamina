@@ -78,6 +78,25 @@ public final class ResonantListStudy {
     }
 
     /**
+     * The pairs of RDR-103's d_in and d_late calibration (seeds 11 to 18; README "List streams and harness settings", lamina-usq): the ten lists of spike C's stream
+     * ({@code TransferSpike.pairs}, seed * 1,000,003 + 12,345), so the window compares with spike C pair for pair, and then the foil of each pair from the same
+     * stream, last, one draw per pair, as {@link #prefixPairs}.
+     */
+    public static PrefixDraw spikeCPairs(int n, int pairs, int seed) {
+        var rng = new SplittableRandom(seed * 1_000_003L + 12_345L); // the stream of TransferSpike.pairs
+        int[][] lists = com.hellblazer.lamina.cortical.kg14.spike.TransferSpike.pairs(n, pairs, rng);
+        int[][] prefixes = new int[pairs][];
+        int[] foils = new int[pairs];
+        for (int k = 0; k < pairs; k++) {
+            prefixes[k] = lists[2 * k];
+            double u = rng.nextDouble();
+            int[] eligible = eligibleFoils(n, prefixes[k], lists);
+            foils[k] = eligible.length == 0 ? -1 : eligible[(int) (u * eligible.length)];
+        }
+        return new PrefixDraw(seed, prefixes, lists, foils);
+    }
+
+    /**
      * {@code pairs} prefix pairs from {@code rng}, as P0, L0, P1, L1, ...: P of 2 to 4 distinct items, L = P followed by one item not in P, and the item
      * sets of all the lists different (RDR-103 lines 458 to 463). A pair that repeats an item set is drawn again.
      */

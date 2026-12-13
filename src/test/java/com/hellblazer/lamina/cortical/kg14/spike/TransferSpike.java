@@ -38,13 +38,17 @@ public final class TransferSpike {
     static final double PERIOD = Kg14Params.ALPHA + Kg14Params.BETA;
 
     /** Ten lists, P1 L1 P2 L2 ...: all item sets distinct, so that no two lists share a chunk identity. */
-    static int[][] pairs(int n, int seed) {
-        var rng = new SplittableRandom(seed * 1_000_003L + 12_345L); // engineering: a hashed stream, adjacent seeds do not shift each other (lamina-lja)
+    public static int[][] pairs(int n, int seed) {
+        return pairs(n, PAIRS, new SplittableRandom(seed * 1_000_003L + 12_345L)); // engineering: a hashed stream, adjacent seeds do not shift each other (lamina-lja)
+    }
+
+    /** {@link #pairs(int, int)} from the given stream, which the caller can go on drawing from (RDR-103's calibration draws the foils from it). */
+    public static int[][] pairs(int n, int pairs, SplittableRandom rng) {
         while (true) {
             List<int[]> out = new ArrayList<>();
             Set<Integer> seen = new HashSet<>();
             int guard = 0;
-            while (out.size() < 2 * PAIRS && guard++ < 1000) {
+            while (out.size() < 2 * pairs && guard++ < 1000) {
                 int lp = 2 + rng.nextInt(3);
                 int[] all = new int[n];
                 Arrays.setAll(all, i -> i);
@@ -64,7 +68,7 @@ public final class TransferSpike {
                 out.add(p);
                 out.add(l);
             }
-            if (out.size() == 2 * PAIRS) {
+            if (out.size() == 2 * pairs) {
                 return out.toArray(int[][]::new);
             }
         }

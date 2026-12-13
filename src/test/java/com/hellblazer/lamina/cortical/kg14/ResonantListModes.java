@@ -650,9 +650,14 @@ final class ResonantListModes {
         int finalItem(int k) { return draw.lists()[2 * k + 1][draw.prefixes()[k].length]; }
     }
 
+    /** The prefix pairs of a draw: spike C's stream for the d_in and d_late calibration (seeds 11 to 18), the hashed stream for criterion (c) (seeds 200 and on); README, lamina-usq. */
+    static ResonantListStudy.PrefixDraw pairsOf(boolean calibration, int n, int pairs, int seed) {
+        return calibration ? ResonantListStudy.spikeCPairs(n, pairs, seed) : ResonantListStudy.prefixPairs(n, pairs, seed);
+    }
+
     /** Draw, train, store the rows by b1 under G and read the screen of every pair that has both chunks (P alone under C1, at delay 0, the second reading). */
-    static Pairs prepare(int seed, int n, int pairs, ListRecall r, float gx, int b1Spu) {
-        var draw = ResonantListStudy.prefixPairs(n, pairs, seed);
+    static Pairs prepare(int seed, int n, int pairs, ListRecall r, float gx, int b1Spu, boolean calibration) {
+        var draw = pairsOf(calibration, n, pairs, seed);
         var t = ListRecallStudy.train(n, seed, draw.lists());
         var store = b1Store(t, r, gx, b1Spu, new ArrayList<>());
         float[] rows = store.rows(t.chunks(), false);
@@ -714,7 +719,7 @@ final class ResonantListModes {
         for (double d : GRID) {
             h.append("\ttransfer_d").append(d);
         }
-        return h.toString();
+        return h.append("\tlists").toString(); // the draw's ten lists, so the record shows which pair stream was drawn
     }
 
     static String gridRow(Pairs p, ListRecall r, float gx) {
@@ -735,7 +740,7 @@ final class ResonantListModes {
         for (int t : transfers) {
             row.append('\t').append(t);
         }
-        return row.toString();
+        return row.append('\t').append(Arrays.deepToString(p.draw().lists())).toString();
     }
 
     /** d_in and d_late by their rules (README "d_in", "d_late") from per-delay transfers over {@code scored} pairs (the misses are non-transfers in the denominator). -1 when none. */
@@ -763,7 +768,7 @@ final class ResonantListModes {
     static String probeGrid(Path out, int n, int[] seeds, int pairs, int threads, ListRecall r, float gx, int b1Spu) throws Exception {
         requireGx(gx);
         Files.createDirectories(out);
-        String config = String.format(Locale.ROOT, "probe-grid n %d seeds %s pairs %d gx %s spu %d %s", n, Arrays.toString(seeds), pairs, gx, r.stepsPerUnit(), b1Config(b1Spu));
+        String config = String.format(Locale.ROOT, "probe-grid n %d seeds %s pairs %d pairs-stream spikeC gx %s spu %d %s", n, Arrays.toString(seeds), pairs, gx, r.stepsPerUnit(), b1Config(b1Spu));
         var log = new DrawLog(out, config, gridHeader());
         var control = new C1Control(out);
         var pool = Executors.newFixedThreadPool(threads);
@@ -771,7 +776,7 @@ final class ResonantListModes {
             List<Future<String>> fs = new ArrayList<>();
             for (int s : seeds) {
                 fs.add(log.has(s) ? null : pool.submit(() -> {
-                    var p = prepare(s, n, pairs, r, gx, b1Spu);
+                    var p = prepare(s, n, pairs, r, gx, b1Spu, true);
                     control.check(p, r, gx);
                     return gridRow(p, r, gx);
                 }));
@@ -906,7 +911,7 @@ final class ResonantListModes {
         var control = new C1Control(out);
         return blocks(out, log, draws, blocks, seed0, threads, seed -> {
             try {
-                var p = prepare(seed, n, pairs, r, gx, b1Spu);
+                var p = prepare(seed, n, pairs, r, gx, b1Spu, false);
                 control.check(p, r, gx);
                 return probeRow(p, r, gx, dIn, dLate);
             } catch (IOException e) {

@@ -478,4 +478,47 @@ class ResonantListModesTest {
         assertEquals(1.0, Double.parseDouble(g[2].replace("[", "").replace("]", "").split(",")[1]), 1e-6);
         assertEquals(2.0, Double.parseDouble(g[3].replace("[", "").replace("]", "").split(",")[1]), 1e-6);
     }
+
+    // ------------------------------------------------------------------ lamina-usq: the pairs of the d_in and d_late calibration are spike C's
+
+    /**
+     * README "List streams and harness settings": the prefix pairs of probe-grid on seeds 11 to 18 are those of {@code TransferSpike.pairs} (seed * 1,000,003 + 12,345),
+     * pair for pair; the pairs of criterion (c) on seeds 200 and on keep the hashed stream. The foil is drawn last from the same stream on both, one draw per pair.
+     */
+    @Test
+    void theCalibrationPairsAreSpikeCsAndCriterionCsAreTheHashedOnes() {
+        boolean differs = false;
+        for (int seed : ResonantListModes.CALIBRATION_SEEDS) {
+            var d = ResonantListModes.pairsOf(true, 6, 5, seed);
+            assertTrue(java.util.Arrays.deepEquals(com.hellblazer.lamina.cortical.kg14.spike.TransferSpike.pairs(6, seed), d.lists()), "seed " + seed + ": spike C's ten lists");
+            differs |= !java.util.Arrays.deepEquals(ResonantListStudy.prefixPairs(6, 5, seed).lists(), d.lists());
+            for (int k = 0; k < 5; k++) {
+                assertTrue(java.util.Arrays.equals(d.lists()[2 * k], d.prefixes()[k]), "P_k is the list before L_k");
+                assertTrue(java.util.Arrays.equals(d.prefixes()[k], java.util.Arrays.copyOf(d.lists()[2 * k + 1], d.prefixes()[k].length)), "L_k is P_k followed by one item");
+            }
+            // the foil: drawn last on spike C's stream, one nextDouble per pair, over the items eligible by the item-set test
+            var rng = new java.util.SplittableRandom(seed * 1_000_003L + 12_345L);
+            com.hellblazer.lamina.cortical.kg14.spike.TransferSpike.pairs(6, 5, rng);
+            for (int k = 0; k < 5; k++) {
+                double u = rng.nextDouble();
+                int[] eligible = ResonantListStudy.eligibleFoils(6, d.prefixes()[k], d.lists());
+                assertEquals(eligible.length == 0 ? -1 : eligible[(int) (u * eligible.length)], d.foils()[k], "seed " + seed + " foil of pair " + k);
+            }
+        }
+        assertTrue(differs, "the hashed draw gives other lists on some calibration seed");
+        for (int seed : new int[] {200, 201}) {
+            var d = ResonantListModes.pairsOf(false, 6, 5, seed);
+            var h = ResonantListStudy.prefixPairs(6, 5, seed);
+            assertTrue(java.util.Arrays.deepEquals(h.lists(), d.lists()) && java.util.Arrays.equals(h.foils(), d.foils()), "seed " + seed + " keeps the hashed pairs and foils");
+        }
+    }
+
+    /** probe-grid's record names its pair stream, so a record made on the hashed pairs is not resumed. */
+    @Test
+    void theProbeGridConfigNamesTheSpikeCPairStream(@TempDir Path out) throws Exception {
+        ResonantListModes.probeGrid(out, 5, new int[] {1}, 2, 1, recall(), GX, SPU);
+        assertTrue(Files.readString(out.resolve("config.txt")).contains("pairs-stream spikeC"), Files.readString(out.resolve("config.txt")));
+        String[] row = Files.readAllLines(out.resolve("draws.tsv")).get(1).split("\t", -1);
+        assertEquals(java.util.Arrays.deepToString(ResonantListStudy.spikeCPairs(5, 2, 1).lists()), row[row.length - 1], "probe-grid draws spike C's pairs on a calibration seed");
+    }
 }
