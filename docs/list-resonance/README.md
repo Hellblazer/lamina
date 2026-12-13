@@ -123,4 +123,6 @@ Fixed on 2026-12-13:
 
 - List streams and harness settings (lamina-usq, lamina-uii.1.4.8), fixed on 2026-12-13. Seeds 11 to 18 (calibration and criterion (b)) use the unhashed stream of the records the RDR cites, so b2 compares with Key Discovery 13 list for list; lists repeat across adjacent seeds, and every rate on these seeds is reported with its count of distinct lists. The g_X held-out check on seeds 100 to 102 uses run 3's unhashed stream, the stream of criterion (a)'s draws. The g_X sweep runs the loop feed only, with the per-chunk gates and the H form off. The b1 store settles rows at 20,000 steps per time unit (dt 5e-5), the step of RDR-102's store, so that (b)'s tap difference against RDR-102's rows carries no step-size difference.
 
+- The prefix pairs of the d_in and d_late calibration on seeds 11 to 18 (lamina-usq), fixed on 2026-12-13: they are drawn by spike C's stream (`TransferSpike.pairs`, seed × 1,000,003 + 12,345), so the measured window compares with spike C pair for pair. The pairs of criterion (c) on seeds 200 and on keep the hashed stream.
+
 Open: none.
