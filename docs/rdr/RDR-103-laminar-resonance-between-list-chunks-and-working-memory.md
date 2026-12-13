@@ -2,12 +2,12 @@
 title: "Laminar resonance between list chunks and working memory"
 id: RDR-103
 type: Architecture
-status: draft
+status: accepted
 priority: high
 author: lamina
 reviewed-by: self
 created: 2026-12-12
-accepted_date:
+accepted_date: 2026-12-13
 related_issues: [lamina-uii]
 ---
 
@@ -1008,4 +1008,5 @@ Each is a choice that the sources do not settle. The recommendation is the desig
   condition C1 defined. Criterion (c) readout stated (tie tolerance, committed chunks, row store, miss and screen order, delay clock). The calibration target
   for d_in raised to .95. The Decision Rationale on the read-back gate corrected against Key Discovery 25. Proportionality rewritten.
 - 2026-12-12: Gate round 2 — PASSED (0 Critical, 8 Significant, 0 ship-blocker(s)); blob `5f039df6dd05`; critique `dyad_rdr/103-gate-critique-2026-12-12-r2`.
-- 2026-12-13: Gate round 4 — PASSED (0 Critical, 7 Significant, 0 ship-blocker(s)); blob `6c72fdff8903`; critique `dyad_rdr/103-gate-critique-2026-12-12-r3`.
+- 2026-12-13: Gate round 3 — PASSED (0 Critical, 7 Significant, 0 ship-blocker(s)); blob `6c72fdff8903`; critique `dyad_rdr/103-gate-critique-2026-12-12-r3`.
+- 2026-12-13: Accepted. Round-3 residuals dispositioned: scored pairs to lamina-slm; foil to lamina-8tb; off-surround test pin to lamina-2gc; recognition measure to lamina-gxc; KD 24 to lamina-4ns; phase order to lamina-5ih; b1 store to lamina-chd.
