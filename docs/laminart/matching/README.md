@@ -172,6 +172,37 @@ Layer 2/3 is different. The matched-minus-unmatched contrast at z is +0.9% with 
 
 What the control does and does not settle. It attributes about 43% of the unmatched layer 4 fall to V2 feedback, with an interval. It does not identify the remaining fall. Two things remain open: the direct-attention control, which would show whether the prime's own input to V1 layer 2/3 is the source of the z contrast, and the per-pixel profile.
 
+## Verdict on property 3 (V21 = 0 control)
+
+At 2.5 px, V2 to V1 feedback accounts for about 43% of the unmatched bar's layer 4 fall (-0.90% of -2.11%, interval [-1.10, -0.70]). The larger part, -1.21% [-1.52, -0.90], does not depend on V21 in this circuit and geometry. The layer 2/3 matched-minus-unmatched contrast is larger without V2 feedback (+1.9% [+1.4, +2.5], against +0.9% with it), so in this circuit and geometry the z selection is not produced by the folded feedback.
+
+Property 3 as "the V2 to V1 feedback is the matching rule" is supported for a part of the layer 4 effect and not supported for the layer 2/3 selection.
+
+## What carries the residual with V2 absent (reading, before the next control)
+
+With no V2 kernels the circuit has no V12 and no V21, so the prime reaches V1 by three paths.
+
+1. The attention term. Eq 14 gives layer 6 x the term att, a Gaussian of the prime's position with sd 1.5 and peak 0.02 times the setting's scale (`LaminartCircuit.attention`). It reaches every cell, so the unmatched bar's cells receive some of it. At the 2.5 px geometry the mean attention input over B's 20 pixels is 0.17 of its mean over A's 20 pixels (computed from the Gaussian, same peak and sd).
+2. The off-surround. Layer 6 x feeds the interneuron m through the W+ kernel, which reaches six pixels (`w-plus-r1-k1.txt`), and m feeds Q in eq 18 at every cell within reach. A rise in A's layer 6 therefore raises Q at B, which is 2.5 px away.
+3. The layer 2/3 horizontal connections (the T+ and H sums on z). A's layer 2/3 response spreads to B through them, and layer 6 takes back that z through phi F(z1).
+
+Path 2 and path 3 both carry A's response to B, so only the attention term is local to the prime itself. The one switch that separates path 1 from paths 2 and 3 is to remove the attention input at B's pixels only, keeping A's attention and everything else. The control is run on the same 12 seeds and draws as the V21 = 0 probe, with no V2.
+
+Expectation, written before the run. If the residual is carried by the attention term at B, masking B's attention shrinks B's layer 4 fall to a value whose interval includes zero. If the residual is carried by the off-surround or the horizontal connections from A, masking B's attention leaves B's layer 4 fall at about -1.2% with an interval that excludes zero. A's own fall is expected to be unchanged, since its attention is kept.
+
+## Why the matched bar's fall halves with V21 = 0
+
+Eq 18 gives dy = (1 - y) dP - (1 + y) dQ at equilibrium, with dP = eta+ dx. Using the means of the V21 = 0 and V21 = 1 runs for bar A:
+
+| | dx (layer 6) | dP | dQ | dP / dQ | dy (measured) | -2y dP |
+|---|---|---|---|---|---|---|
+| V21 = 1 | +0.0120 | +0.0252 | +0.0245 | 1.03 | -0.0199 | -0.0209 |
+| V21 = 0 | +0.0062 | +0.0131 | +0.0123 | 1.06 | -0.0106 | -0.0118 |
+
+Both settings have dQ about equal to dP. The threshold for a rise in y is dP / dQ above (1 + y) / (1 - y), about 2.4 to 2.6. So the balance is far on the falling side: the off-surround term Q grows about as fast as the on-centre excitation eta+ x. At this gain the prime lowers layer 4 on the bar it matches. The fall is linear in the layer 6 rise, so it halves when the rise halves. The layer 6 rise halves because V21 is removed; the balance itself is unchanged.
+
+This bears on whether the prime is modulatory here. For layer 4 it is not facilitatory on the matched bar at this gain: the net effect is a fall, because the inhibition it drives matches its excitation. The modulatory claim the sources make is about layer 2/3 and V2 (property 1 and the z and V2 contrast), not layer 4.
+
 ## Relation to RDR-101
 
 The probes run on `core5-cg4` at K = 2 only. RDR-101 (bead lamina-82r, an open P1 epic) changes the same circuit to K = 12 with cross-orientation controls. A matching-rule verdict here does not carry to K = 12; the RDR-101 runs would have to repeat the probes.
