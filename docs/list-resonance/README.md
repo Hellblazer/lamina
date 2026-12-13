@@ -126,3 +126,22 @@ Fixed on 2026-12-13:
 - The prefix pairs of the d_in and d_late calibration on seeds 11 to 18 (lamina-usq), fixed on 2026-12-13: they are drawn by spike C's stream (`TransferSpike.pairs`, seed × 1,000,003 + 12,345), so the measured window compares with spike C pair for pair. The pairs of criterion (c) on seeds 200 and on keep the hashed stream.
 
 Open: none.
+
+## Results
+
+Phase 3. Every run directory cited here is committed beside it.
+
+### Criterion (b), b2 against Key Discovery 13 (lamina-uii.1.5.1)
+
+Run 2026-12-13 on chas (`lab-remote -c lab-m`), rev f7696c7, `docs/list-resonance/b2/` (`b2.txt` the verdict, `modulatory.tsv` the per-list table, `modulatory.out` the per-seed lines and controls, `host.txt`).
+Seeds 11 to 18 on the unhashed stream of KD 13 and spike B: the 80 lists equal the list column of `docs/list-store-recall/topdown/topdown.tsv` and of spike B's `modulatory.tsv` row for row. The 80 lists are 56 distinct ordered lists and 38 distinct item sets.
+
+| Requirement | Declared | Measured | Result |
+| --- | --- | --- | --- |
+| Present: exact replay from the b2 rows | 80 of 80 (KD 13: 0 of 80) | 80 of 80 | met |
+| Absent: no off-list tap above 1e-2 of the row's largest | 0 lists over | 0 lists over (worst 1.2e-12) | met |
+| Present: on-list taps in the default row's order | every list | 80 of 80 | met |
+
+Controls: the H-off copy equals `ListStore.learnTopDown` on every checked chunk; no M = 0 cue performed; no row unsettled at the cap.
+Reported, not scored: the largest tap difference between b2 and the default rows as a fraction of the largest tap, 1.77 to 2.60 (KD 13: 2.73 to 3.50; spike B: 1.77 to 2.60); passes to settle 14 to 17 (KD 13: 11 to 15; spike B: 14 to 17); held-noise replay 76 of 80 (spike B: 76 of 80). Each rate is over the 80 lists, 56 of them distinct ordered lists.
+

@@ -1,0 +1,1 @@
+b2 on seeds [11, 12, 13, 14, 15, 16, 17, 18] (80 lists, 56 distinct ordered, 38 distinct item sets): exact replay 80 of 80 lists; lists with an off-list tap over 1e-2 of the row's largest 0; lists whose on-list taps are in the default row's order 80 of 80 -> present and absent hold
