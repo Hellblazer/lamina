@@ -128,69 +128,115 @@ Fixed on 2026-12-13:
 
 - C1 and C0 over the delay grid (lamina-uii.1.5.7, lamina-5ih), fixed on 2026-12-13: the delay grid runs conditions C1 (z_J held at 1) and C0 (loop open, gates off) over the same delays and the same scored pairs as G, and reports their transfer rates per delay beside G's. They are reported only. d_in and d_late are chosen from G's transfers alone, by the rules above.
 
-- The strict reading of criterion (c) (lamina-tud), fixed on 2026-12-13 and extended before any grid or scored run. This is not a revision made before any data existed. One probe-grid run was launched under the declared scoring and stopped before it was scored: the local log `lab-out/list-resonance-probe-grid.log` was created at 09:11:18 PST, was last written at 11:04:04 PST and ends "interrupted (exit 130)"; the first launch refused (GX was not forwarded) and the second ran. That log and any partial rows on the host are the unread output; neither has been read or fetched. No grid result and no scored (c) result of either reading has been seen at the time of writing. One fixture draw (seed 11, spike C's pair stream, one pair) is read in the harness's tests to check that a pair passes the screen; it is not a grid or scored result. An independent audit found that the declared winner counts ties as leading, so a pair in which P and L are level within 1e-5 can pass as a transfer, and P can count as leading below the threshold only when it is within 1e-5 of a largest chunk that is above .2, that is, when P is below .2 by less than 1e-5; and that the late window counts the transfer of P to L, which is not the closure the paper describes.
+- The strict reading of criterion (c) (lamina-tud), fixed on 2026-12-13 and extended before any grid or scored result had been seen. This is not a revision made before any data existed. One probe-grid run was launched under the declared scoring and stopped before it was scored: the local log `lab-out/list-resonance-probe-grid.log` was created at 09:11:18 PST, was last written at 11:04:04 PST and ends "interrupted (exit 130)"; the first launch refused (GX was not forwarded) and the second ran. That log and any partial rows on the host are the unread output; neither has been read or fetched. No grid result and no scored (c) result of either reading has been seen at the time of writing. One fixture draw (seed 11, spike C's pair stream, one pair) is read in the harness's tests to check that a pair passes the screen; it is not a grid or scored result. An independent audit found that the declared winner counts ties as leading, so a pair in which P and L are level within 1e-5 can pass as a transfer, and P can count as leading below the threshold only when it is within 1e-5 of a largest chunk that is above .2, that is, when P is below .2 by less than 1e-5; and that the late window counts the transfer of P to L, which is not the closure the paper describes.
   - Strict winner. For a snapshot c and a list T, m_T is the largest c over T's committed chunks (the chunks tagged with the list, twins included, are pooled) and m_other the largest c over every other chunk. T strictly leads when m_T is above .2 and m_T − m_other, subtracted in double from the float values, exceeds 1e-5. A snapshot with a missing or nonfinite value is T0, wherever it is read: the screen, the strict and tie-counting probes, and the foil. The strict transfer is: P strictly leads at the snapshot taken at the final item's onset, and L strictly leads at readout. The cohort is the declared one: pairs that pass the screen, with misses counted as non-transfers in the denominator. The screen, (c-ii) and (c-iii) use the tie-counting winner under both readings. The declared tie-counting reading is computed from the same runs and reported beside the strict one, column for column as before.
   - Which reading decides. The strict reading decides d_in, d_late, criterion (c) and its outcome. The declared reading's d_in and d_late are computed independently on the same grid.
   - The scored run. Both readings run to their own stop. Blocks continue until both have stopped or the cap is reached; each reading's first decision is recorded and frozen, and later blocks report it as frozen. The strict decision is the run's. The delays of both are given explicitly: `DIN`, `DLATE`, `LEGACY_DIN` and `LEGACY_DLATE` are each a grid delay or `none`, and the legacy two may be `same`; an absent value is refused, so a missing evaluation cannot be chosen by omission. A d_late that is not after its d_in is refused under either reading, at the command line and in the probe. A reading with no d_in reports T4 for that reading and the scored run is made for the other; with neither, the run is not made. A refusal raised by the declared reading (the control that G differs from C1 at its delays) is reported beside the strict line, never instead of it. A row whose per-pair records are fewer than its passed pairs times the conditions and delays run is refused on resume and in the grid report, and every count handed to a Wilson interval is checked to nest (transfers within passed within scored, late within run within eligible). The probe and grid records carry a scoring tag, so a record from another build is not resumed.
-  - Late window. Closure means that L loses. d_late is the smallest grid delay above d_in at which L strictly leads at readout in at most 5% of the scored pairs. (c-iv) counts the pairs in which L strictly leads at readout at d_late, over the pairs run late; eligible pairs are the pairs that passed the screen, which are the pairs run late. The window is closed when the upper 95% Wilson bound on that rate is below .10; it is violated when the lower bound is above .10; with .10 inside the interval it is undecided. It is not tested when no d_late is in the grid or no pair was run at it. The exact-zero form is computed and reported beside the interval. What (c-iv) shows is the loss of a decisive L at d_late: it does not separate the gate's closing from the decay of P's working-memory trace, and no rule reads C1's late readout. A count over no run is no evidence and is said so; "no d_late in the grid" is reported apart from an observed zero.
+  - Late window. Closure means that L loses. d_late is the smallest grid delay above d_in at which L strictly leads at readout in at most 5% of the scored pairs. (c-iv) counts the pairs in which L strictly leads at readout at d_late, over the pairs run late; eligible pairs are the pairs that passed the screen, which are the pairs run late. The window is closed when the upper 95% Wilson bound on that rate is below .10; it is violated when the lower bound is above .10; with .10 inside the interval it is undecided. It is not tested when no d_late is in the grid or no pair was run at it. The exact-zero form is computed and reported beside the interval. The .10 bar is an engineering choice that mirrors the .90 transfer bar; it is not derived. What (c-iv) shows is the loss of a decisive L at d_late: it does not separate the gate's closing from the decay of P's working-memory trace, and no rule reads C1's late readout. A count over no run is no evidence and is said so; "no d_late in the grid" is reported apart from an observed zero.
   - Late table. G only, at d_in and at d_late (the grid report gives it at every delay). Rows are the class of P at the final item's onset: "P strictly leads", "P above .2, not leading (contested)", "P at or below .2" (below the selection threshold proves neither silence nor absence of P). Columns are the class of the readout: final P, L, other, tie, none. L tied at the top and L above .2 without leading are counted apart. "P leads at both snapshots" and "P gained the lead between snapshots" are read from the table's cells. Two snapshots do not show a trajectory, so nothing here is called retention through the interval, a return, or "gives way after a delay".
   - Per pair and condition the record carries strict early P, strict final L, the readout class, the largest P and L and the margin at both snapshots, and the order the motor side performs (`pairs.tsv`). The margins are the onset margin of P over the larger of L and every other chunk, and the readout margin of L over the larger of P and every other chunk, in double.
-  - Outcomes, version 3. T0 and T4 as declared; then T2 when (c-i) is nonzero and T3 when (c-ii) or (c-iii) is nonzero. With the rule MET: T1 when the closure holds, T1w when it is not shown. With the rule undecided at the cap: T5 when the closure holds, T5w when it is violated, T5n when it is not tested or undecided. T5n reads "undecided, closure not tested or not decided"; no outcome line asserts a zero that was not measured. The declared outcome function is kept and reports the undecided case with a late count as unclassified. The table below gives every combination, and a test walks it against the code.
+  - Outcomes, version 3. T0 and T4 as declared; then T2 when (c-i) is nonzero and T3 when (c-ii) or (c-iii) is nonzero. With the rule MET: T1 when the closure holds and at least one foil run was made, T1w when the closure is not shown or no foil run was made (with no foil run (c-iii) was not measured, and the line says "no foil run, no evidence" where it would otherwise print a count; the cap outcomes assert no (c-iii) zero and are not changed by the foil count). With the rule undecided at the cap: T5 when the closure holds, T5w when it is violated, T5n when it is not tested or undecided. T5n reads "undecided, closure not tested or not decided"; no outcome line asserts a zero that was not measured: over no foil run (c-iii) is "no foil run, no evidence", with no d_late (c-iv) is "not run, no evidence" under both readings, and a test greps such looks for an unmeasured zero. The declared outcome function is kept and reports the undecided case with a late count as unclassified. The table below gives every combination, and a test walks it against the code.
+  - Third revision, 2026-12-13, made after the same stopped and unread run and before any grid or scored result had been seen: T1 requires at least one foil run; the (c-iii) text over no foil run, and the declared (c-iv) text with no declared d_late, say there is no evidence; the foil counts must nest (wrong within above .2 within the runs, and the runs plus the pairs without an eligible foil equal the passed pairs) or the run is T0. The declared outcome function is unchanged.
   - Two conditions beside G, C1 and C0 on the same pairs, descriptive and read by no outcome rule or claim: self-only (z_J gates the self-excitation, the read-back's gate is held at 1) and read-back removed (the read-back's gate is held at 0, the self-excitation gate stays on). T1's claim is a joint dependence on z_J, on the self term and the read-back together. The report gives the pairs that switch between G and each other condition, and for C1 the cross-tab of strict early P by strict final L.
   - The b1 control, in bar arm a2 only. A second b1 store is learned with the read-back forced to zero and the same lists, order and steps. For each committed chunk, on the finished b1 rows, the list is presented once with the read-back and once without: the largest change of Y over the window and the items, and the largest change of the tap. Every row is counted once: row changed, else Y delivered with the row unchanged, else no Y delivered. "Changed" is a bitwise comparison with the matched store's row; the largest tap difference between the two rows is reported beside the counts. Rows measured and none changed is not T0: it is a finding for criterion (b), "the read-back does not reach the stored rows", reported in the a2 record and verdict. No per-list threshold decides; the selectivity of the rows is scored as declared. This triples the cost of an a2 bar draw.
   - Calibration record. The sweep record gets a g = 0 row with its measured counts and a `control.txt` with the draws and lists examined; the sweep and held-out records get per-list rows (`sweep-lists.tsv`, `heldout-lists.tsv`: multiple, g, seed, list, X settled, X first crossing, x settled, x first crossing); a failed held-out check exits nonzero after writing its record; a `gx.txt` from an earlier run is removed at the start of the run. The calibration is to be rerun for these records, and the rerun is expected to reproduce 56 of 80 and 19 of 30 with g_X unchanged; a difference stops Phase 3.
   - Text of this README fixed with it: the sweep's recognition measure is the settled chunk, with RDR-102's first crossing beside it; the step-cost table reads 33,656; the sweep and held-out sections say that the two readings choose different gains and what is read before what.
 
-Outcomes of (c), version 3: every combination of the rule's present state, whether a d_late is in the grid, the closure, and the counts (c-i) to (c-iii). "(c-ii) or (c-iii) nonzero, (c-i) zero" and "(c-i) nonzero" are given apart because T2 comes before T3; with the rule NOT MET the outcome is T4 whatever the counts.
+Outcomes of (c), version 3: every combination of the rule's present state, whether a d_late is in the grid, the closure, the counts (c-i) to (c-iii), and whether at least one foil run was made. "(c-ii) or (c-iii) nonzero, (c-i) zero" and "(c-i) nonzero" are given apart because T2 comes before T3; with the rule NOT MET the outcome is T4 whatever the counts.
 
 <!-- outcome-table:begin -->
-| Present | d_late in the grid | Closure | (c-i) to (c-iii) | Outcome |
-| --- | --- | --- | --- | --- |
-| MET | no | not tested | all zero | T1w |
-| MET | no | not tested | (c-i) nonzero | T2 |
-| MET | no | not tested | (c-ii) or (c-iii) nonzero, (c-i) zero | T3 |
-| MET | yes | holds | all zero | T1 |
-| MET | yes | holds | (c-i) nonzero | T2 |
-| MET | yes | holds | (c-ii) or (c-iii) nonzero, (c-i) zero | T3 |
-| MET | yes | violated | all zero | T1w |
-| MET | yes | violated | (c-i) nonzero | T2 |
-| MET | yes | violated | (c-ii) or (c-iii) nonzero, (c-i) zero | T3 |
-| MET | yes | undecided | all zero | T1w |
-| MET | yes | undecided | (c-i) nonzero | T2 |
-| MET | yes | undecided | (c-ii) or (c-iii) nonzero, (c-i) zero | T3 |
-| MET | yes | not tested | all zero | T1w |
-| MET | yes | not tested | (c-i) nonzero | T2 |
-| MET | yes | not tested | (c-ii) or (c-iii) nonzero, (c-i) zero | T3 |
-| NOT MET | no | not tested | all zero | T4 |
-| NOT MET | no | not tested | (c-i) nonzero | T4 |
-| NOT MET | no | not tested | (c-ii) or (c-iii) nonzero, (c-i) zero | T4 |
-| NOT MET | yes | holds | all zero | T4 |
-| NOT MET | yes | holds | (c-i) nonzero | T4 |
-| NOT MET | yes | holds | (c-ii) or (c-iii) nonzero, (c-i) zero | T4 |
-| NOT MET | yes | violated | all zero | T4 |
-| NOT MET | yes | violated | (c-i) nonzero | T4 |
-| NOT MET | yes | violated | (c-ii) or (c-iii) nonzero, (c-i) zero | T4 |
-| NOT MET | yes | undecided | all zero | T4 |
-| NOT MET | yes | undecided | (c-i) nonzero | T4 |
-| NOT MET | yes | undecided | (c-ii) or (c-iii) nonzero, (c-i) zero | T4 |
-| NOT MET | yes | not tested | all zero | T4 |
-| NOT MET | yes | not tested | (c-i) nonzero | T4 |
-| NOT MET | yes | not tested | (c-ii) or (c-iii) nonzero, (c-i) zero | T4 |
-| undecided at the cap | no | not tested | all zero | T5n |
-| undecided at the cap | no | not tested | (c-i) nonzero | T2 |
-| undecided at the cap | no | not tested | (c-ii) or (c-iii) nonzero, (c-i) zero | T3 |
-| undecided at the cap | yes | holds | all zero | T5 |
-| undecided at the cap | yes | holds | (c-i) nonzero | T2 |
-| undecided at the cap | yes | holds | (c-ii) or (c-iii) nonzero, (c-i) zero | T3 |
-| undecided at the cap | yes | violated | all zero | T5w |
-| undecided at the cap | yes | violated | (c-i) nonzero | T2 |
-| undecided at the cap | yes | violated | (c-ii) or (c-iii) nonzero, (c-i) zero | T3 |
-| undecided at the cap | yes | undecided | all zero | T5n |
-| undecided at the cap | yes | undecided | (c-i) nonzero | T2 |
-| undecided at the cap | yes | undecided | (c-ii) or (c-iii) nonzero, (c-i) zero | T3 |
-| undecided at the cap | yes | not tested | all zero | T5n |
-| undecided at the cap | yes | not tested | (c-i) nonzero | T2 |
-| undecided at the cap | yes | not tested | (c-ii) or (c-iii) nonzero, (c-i) zero | T3 |
+| Present | d_late in the grid | Closure | (c-i) to (c-iii) | Foil runs | Outcome |
+| --- | --- | --- | --- | --- | --- |
+| MET | no | not tested | all zero | at least one | T1w |
+| MET | no | not tested | all zero | none | T1w |
+| MET | no | not tested | (c-i) nonzero | at least one | T2 |
+| MET | no | not tested | (c-i) nonzero | none | T2 |
+| MET | no | not tested | (c-ii) or (c-iii) nonzero, (c-i) zero | at least one | T3 |
+| MET | no | not tested | (c-ii) or (c-iii) nonzero, (c-i) zero | none | T3 |
+| MET | yes | holds | all zero | at least one | T1 |
+| MET | yes | holds | all zero | none | T1w |
+| MET | yes | holds | (c-i) nonzero | at least one | T2 |
+| MET | yes | holds | (c-i) nonzero | none | T2 |
+| MET | yes | holds | (c-ii) or (c-iii) nonzero, (c-i) zero | at least one | T3 |
+| MET | yes | holds | (c-ii) or (c-iii) nonzero, (c-i) zero | none | T3 |
+| MET | yes | violated | all zero | at least one | T1w |
+| MET | yes | violated | all zero | none | T1w |
+| MET | yes | violated | (c-i) nonzero | at least one | T2 |
+| MET | yes | violated | (c-i) nonzero | none | T2 |
+| MET | yes | violated | (c-ii) or (c-iii) nonzero, (c-i) zero | at least one | T3 |
+| MET | yes | violated | (c-ii) or (c-iii) nonzero, (c-i) zero | none | T3 |
+| MET | yes | undecided | all zero | at least one | T1w |
+| MET | yes | undecided | all zero | none | T1w |
+| MET | yes | undecided | (c-i) nonzero | at least one | T2 |
+| MET | yes | undecided | (c-i) nonzero | none | T2 |
+| MET | yes | undecided | (c-ii) or (c-iii) nonzero, (c-i) zero | at least one | T3 |
+| MET | yes | undecided | (c-ii) or (c-iii) nonzero, (c-i) zero | none | T3 |
+| MET | yes | not tested | all zero | at least one | T1w |
+| MET | yes | not tested | all zero | none | T1w |
+| MET | yes | not tested | (c-i) nonzero | at least one | T2 |
+| MET | yes | not tested | (c-i) nonzero | none | T2 |
+| MET | yes | not tested | (c-ii) or (c-iii) nonzero, (c-i) zero | at least one | T3 |
+| MET | yes | not tested | (c-ii) or (c-iii) nonzero, (c-i) zero | none | T3 |
+| NOT MET | no | not tested | all zero | at least one | T4 |
+| NOT MET | no | not tested | all zero | none | T4 |
+| NOT MET | no | not tested | (c-i) nonzero | at least one | T4 |
+| NOT MET | no | not tested | (c-i) nonzero | none | T4 |
+| NOT MET | no | not tested | (c-ii) or (c-iii) nonzero, (c-i) zero | at least one | T4 |
+| NOT MET | no | not tested | (c-ii) or (c-iii) nonzero, (c-i) zero | none | T4 |
+| NOT MET | yes | holds | all zero | at least one | T4 |
+| NOT MET | yes | holds | all zero | none | T4 |
+| NOT MET | yes | holds | (c-i) nonzero | at least one | T4 |
+| NOT MET | yes | holds | (c-i) nonzero | none | T4 |
+| NOT MET | yes | holds | (c-ii) or (c-iii) nonzero, (c-i) zero | at least one | T4 |
+| NOT MET | yes | holds | (c-ii) or (c-iii) nonzero, (c-i) zero | none | T4 |
+| NOT MET | yes | violated | all zero | at least one | T4 |
+| NOT MET | yes | violated | all zero | none | T4 |
+| NOT MET | yes | violated | (c-i) nonzero | at least one | T4 |
+| NOT MET | yes | violated | (c-i) nonzero | none | T4 |
+| NOT MET | yes | violated | (c-ii) or (c-iii) nonzero, (c-i) zero | at least one | T4 |
+| NOT MET | yes | violated | (c-ii) or (c-iii) nonzero, (c-i) zero | none | T4 |
+| NOT MET | yes | undecided | all zero | at least one | T4 |
+| NOT MET | yes | undecided | all zero | none | T4 |
+| NOT MET | yes | undecided | (c-i) nonzero | at least one | T4 |
+| NOT MET | yes | undecided | (c-i) nonzero | none | T4 |
+| NOT MET | yes | undecided | (c-ii) or (c-iii) nonzero, (c-i) zero | at least one | T4 |
+| NOT MET | yes | undecided | (c-ii) or (c-iii) nonzero, (c-i) zero | none | T4 |
+| NOT MET | yes | not tested | all zero | at least one | T4 |
+| NOT MET | yes | not tested | all zero | none | T4 |
+| NOT MET | yes | not tested | (c-i) nonzero | at least one | T4 |
+| NOT MET | yes | not tested | (c-i) nonzero | none | T4 |
+| NOT MET | yes | not tested | (c-ii) or (c-iii) nonzero, (c-i) zero | at least one | T4 |
+| NOT MET | yes | not tested | (c-ii) or (c-iii) nonzero, (c-i) zero | none | T4 |
+| undecided at the cap | no | not tested | all zero | at least one | T5n |
+| undecided at the cap | no | not tested | all zero | none | T5n |
+| undecided at the cap | no | not tested | (c-i) nonzero | at least one | T2 |
+| undecided at the cap | no | not tested | (c-i) nonzero | none | T2 |
+| undecided at the cap | no | not tested | (c-ii) or (c-iii) nonzero, (c-i) zero | at least one | T3 |
+| undecided at the cap | no | not tested | (c-ii) or (c-iii) nonzero, (c-i) zero | none | T3 |
+| undecided at the cap | yes | holds | all zero | at least one | T5 |
+| undecided at the cap | yes | holds | all zero | none | T5 |
+| undecided at the cap | yes | holds | (c-i) nonzero | at least one | T2 |
+| undecided at the cap | yes | holds | (c-i) nonzero | none | T2 |
+| undecided at the cap | yes | holds | (c-ii) or (c-iii) nonzero, (c-i) zero | at least one | T3 |
+| undecided at the cap | yes | holds | (c-ii) or (c-iii) nonzero, (c-i) zero | none | T3 |
+| undecided at the cap | yes | violated | all zero | at least one | T5w |
+| undecided at the cap | yes | violated | all zero | none | T5w |
+| undecided at the cap | yes | violated | (c-i) nonzero | at least one | T2 |
+| undecided at the cap | yes | violated | (c-i) nonzero | none | T2 |
+| undecided at the cap | yes | violated | (c-ii) or (c-iii) nonzero, (c-i) zero | at least one | T3 |
+| undecided at the cap | yes | violated | (c-ii) or (c-iii) nonzero, (c-i) zero | none | T3 |
+| undecided at the cap | yes | undecided | all zero | at least one | T5n |
+| undecided at the cap | yes | undecided | all zero | none | T5n |
+| undecided at the cap | yes | undecided | (c-i) nonzero | at least one | T2 |
+| undecided at the cap | yes | undecided | (c-i) nonzero | none | T2 |
+| undecided at the cap | yes | undecided | (c-ii) or (c-iii) nonzero, (c-i) zero | at least one | T3 |
+| undecided at the cap | yes | undecided | (c-ii) or (c-iii) nonzero, (c-i) zero | none | T3 |
+| undecided at the cap | yes | not tested | all zero | at least one | T5n |
+| undecided at the cap | yes | not tested | all zero | none | T5n |
+| undecided at the cap | yes | not tested | (c-i) nonzero | at least one | T2 |
+| undecided at the cap | yes | not tested | (c-i) nonzero | none | T2 |
+| undecided at the cap | yes | not tested | (c-ii) or (c-iii) nonzero, (c-i) zero | at least one | T3 |
+| undecided at the cap | yes | not tested | (c-ii) or (c-iii) nonzero, (c-i) zero | none | T3 |
 <!-- outcome-table:end -->
 
 Open: none.

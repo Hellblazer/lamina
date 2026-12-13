@@ -59,8 +59,8 @@ import static com.hellblazer.lamina.cortical.pathway.Source.scratch;
  * <p>Readings where the print is silent, fixed here (RDR-094 discoveries 12 and 13): the feedforward
  * off-surround is printed {@code L Σ_{k≠i} x_k Z_k W_kJ} and glossed "which arrives from all working memory cells". Its i
  * is the index of the bottom-up sum, used outside that sum, so the print does not say which item is left out or whether the
- * weight W applies to an item outside J. It admits an all-cells reading weighted by W_kJ and RDR-094's drop-out reading, which
- * is the one built: every item outside J inhibiting with weight 1 (the probe's {@code out1}); f and g take {@code [c]+}; the
+ * weight W applies to an item outside J. It admits an all-cells reading weighted by W_kJ and RDR-094's reading as inhibition
+ * from the items outside a chunk's set, which is the one built: every item outside J inhibiting with weight 1 (the probe's {@code out1}); f and g take {@code [c]+}; the
  * gains E, F, L, H, printed nowhere, are {@link Kg14Params#CHOSEN}, calibrated on the probe. The paper's
  * Figure 6A is not reproduced.
  *

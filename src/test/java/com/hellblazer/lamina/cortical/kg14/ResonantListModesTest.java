@@ -835,12 +835,17 @@ class ResonantListModesTest {
         return passed == 0 ? "-" : ResonantListStrict.encodeAll(runs);
     }
 
-    /** A probe row: the legacy columns (transfer {@code lt} among them), then the strict ones (transfer {@code st}, C1 {@code sc1}, final-L at d_late {@code civ}). */
+    /** A probe row: the legacy columns (transfer {@code lt} among them), then the strict ones (transfer {@code st}, C1 {@code sc1}, final-L at d_late {@code civ}); every passed pair has a foil run. */
     private static String probeRowOf(int seed, int drawn, int misses, int screened, int passed, int lt, int st, int sc1, int civ, int run, String legacyDelays) {
-        String legacy = String.join("\t", Integer.toString(seed), Integer.toString(drawn), Integer.toString(misses), Integer.toString(screened), Integer.toString(passed), "0", Integer.toString(lt), "0", "0", "0",
-                                    "0", "0", "0", Integer.toString(Math.max(civ, 0)), "-", "0", Integer.toString(passed));
-        String strict = String.join("\t", "0", Integer.toString(st), Integer.toString(sc1), "0", "0", "0", "0", "0", "0", "0", "0", Integer.toString(passed), civ < 0 ? "NA" : Integer.toString(civ), Integer.toString(passed),
-                                    Integer.toString(run), legacyDelays, detailOf(passed, civ >= 0));
+        return probeRowOf(seed, drawn, misses, screened, passed, lt, st, sc1, civ, run, legacyDelays, passed, 0);
+    }
+
+    /** The same with {@code foilRuns} foil runs and {@code noFoil} pairs without an eligible foil (they sum to the passed pairs). */
+    private static String probeRowOf(int seed, int drawn, int misses, int screened, int passed, int lt, int st, int sc1, int civ, int run, String legacyDelays, int foilRuns, int noFoil) {
+        String legacy = String.join("\t", Integer.toString(seed), Integer.toString(drawn), Integer.toString(misses), Integer.toString(screened), Integer.toString(passed), "0", Integer.toString(lt), "0", "0",
+                                    Integer.toString(foilRuns), Integer.toString(noFoil), "0", "0", Integer.toString(Math.max(civ, 0)), "-", "0", Integer.toString(passed));
+        String strict = String.join("\t", "0", Integer.toString(st), Integer.toString(sc1), "0", "0", "0", "0", Integer.toString(foilRuns), Integer.toString(noFoil), "0", "0", Integer.toString(passed),
+                                    civ < 0 ? "NA" : Integer.toString(civ), Integer.toString(passed), Integer.toString(run), legacyDelays, detailOf(passed, civ >= 0));
         return legacy + "\t" + strict;
     }
 
@@ -908,6 +913,78 @@ class ResonantListModesTest {
         assertTrue(text[0].contains("none run (eligible " + N + "), closure not tested, no evidence"), text[0]);
         var rep = ResonantListModes.probeReportStrict(java.util.Collections.singletonList(probeRowOf(200, N, 0, 0, N, N, N, 0, -1, 0, "same").split("\t", -1)), 1.0, -1);
         assertTrue(rep.contains("no d_late in the grid: (c-iv) was not run; eligible pairs " + N + ", run 0: closure not tested, no evidence about the late window"), rep);
+    }
+
+    // ---- third revision: T1 needs a foil run, and no line prints a zero that was not measured
+
+    /** The strict and declared looks of one block of N pairs that all passed, MET under both, with {@code foilRuns} foil runs and the rest without an eligible foil. */
+    private static String look(Path out, double sLate, double lLate, int civ, int run, int foilRuns) throws Exception {
+        var judge = ResonantListModes.probeJudgeBoth(out, N, 1, 1, 1.0, sLate, 1.0, lLate);
+        return judge.judge(java.util.Collections.singletonList(probeRowOf(200, N, 0, 0, N, N, N, 0, civ, run, "same", foilRuns, N - foilRuns).split("\t", -1)), 1).text();
+    }
+
+    /** T1 needs at least one foil run: with none, (c-iii) was not measured, the outcome is T1w and the line says "no foil run, no evidence", never "0 of 0". */
+    @Test
+    void aMetRuleWithAClosedWindowAndNoFoilRunIsT1wAndSaysNoEvidence(@TempDir Path out) throws Exception {
+        String none = look(out.resolve("a"), 8.0, 8.0, 0, N, 0);
+        assertTrue(none.contains("strict reading, outcomes v3") && none.contains("closure HOLDS"), none);
+        assertTrue(none.contains("outcome T1w") && !none.contains("outcome T1;"), "no foil run is T1w: " + none);
+        assertTrue(none.contains("(c-iii) no foil run, no evidence (" + N + " pairs without an eligible foil)"), none);
+        String some = look(out.resolve("b"), 8.0, 8.0, 0, N, 1);
+        assertTrue(some.contains("outcome T1;") && some.contains("(c-iii) foil readouts wrong 0 of 1 runs"), "one foil run measured a zero: " + some);
+        assertEquals("T1w", ResonantListModes.outcomeStrict(MET, 0, 0, 0, ResonantListModes.Closure.HOLDS, 0));
+        assertEquals("T1", ResonantListModes.outcomeStrict(MET, 0, 0, 0, ResonantListModes.Closure.HOLDS, 1));
+        assertEquals("T5", ResonantListModes.outcomeStrict(UNDECIDED_AT_CAP, 0, 0, 0, ResonantListModes.Closure.HOLDS, 0), "the cap outcomes assert no (c-iii) zero and do not read the foil count");
+    }
+
+    /** With no declared d_late the declared line says (c-iv) was not run, not "transfers at d_late 0"; the declared outcome function is as it was. */
+    @Test
+    void theDeclaredLineWithNoDLateSaysNotRunAndItsOutcomeIsUnchanged(@TempDir Path out) throws Exception {
+        String t = look(out.resolve("a"), -1, -1, -1, 0, N);
+        assertTrue(t.contains("declared reading") && t.contains("(c-iv) not run, no evidence"), t);
+        assertTrue(!t.contains("transfers at d_late"), t);
+        String late = look(out.resolve("b"), 8.0, 8.0, 0, N, N);
+        assertTrue(late.contains("(c-iv) transfers at d_late 0"), "a d_late that was run still reports its count: " + late);
+        assertEquals("T1w", ResonantListModes.outcome(MET, 0, 0, 0, 0, false));
+        assertEquals("T1", ResonantListModes.outcome(MET, 0, 0, 0, 0, true));
+        assertEquals("UNCLASSIFIED", ResonantListModes.outcome(UNDECIDED_AT_CAP, 0, 0, 0, 1, true));
+    }
+
+    /** No look prints a zero over nothing: a no-foil look and a no-d_late look, under both readings, carry none of the phrasings of an unmeasured zero (a zero measured over pairs run is still printed). */
+    @Test
+    void noLookAssertsAZeroThatWasNotMeasured(@TempDir Path out) throws Exception {
+        var anyZeroOverNothing = java.util.regex.Pattern.compile("\\b0 of 0\\b");
+        String noFoil = look(out.resolve("a"), 8.0, 8.0, 0, N, 0);
+        String noLate = look(out.resolve("b"), -1, -1, -1, 0, N);
+        String neither = look(out.resolve("c"), -1, -1, -1, 0, 0);
+        for (String t : new String[] {noFoil, noLate, neither}) {
+            assertTrue(!anyZeroOverNothing.matcher(t).find(), "a zero over nothing is printed: " + t);
+        }
+        assertTrue(!noFoil.contains("foil readouts wrong") && noFoil.contains("0 of " + N + " run"), "no foil run: no count, while the late zero over run pairs is printed: " + noFoil);
+        for (String t : new String[] {noLate, neither}) {
+            assertTrue(!t.contains("transfers at d_late") && !t.contains("zero observed") && !t.contains("L strictly leading at readout at d_late"), "no d_late: no late count: " + t);
+        }
+        assertTrue(!neither.contains("foil readouts wrong"), neither);
+        assertTrue(neither.contains("(c-iii) no foil run, no evidence") && neither.contains("(c-iv) not run, no evidence"), neither);
+        assertTrue(neither.contains("outcome T1w"), neither);
+    }
+
+    /** The foil counts nest and the runs plus the pairs without an eligible foil are the passed pairs, in both readings; a row that breaks it is T0. */
+    @Test
+    void theFoilCountsMustNestInBothReadings(@TempDir Path out) throws Exception {
+        ResonantListModes.requireFoil("t", 10, 6, 4, 3, 2);
+        assertThrows(ControlFailure.class, () -> ResonantListModes.requireFoil("t", 10, 6, 3, 3, 2), "runs and no-foil pairs do not make the passed pairs");
+        assertThrows(ControlFailure.class, () -> ResonantListModes.requireFoil("t", 10, 6, 4, 3, 4), "wrong above the readouts with a chunk above .2");
+        assertThrows(ControlFailure.class, () -> ResonantListModes.requireFoil("t", 10, 6, 4, 7, 2), "readouts above .2 beyond the runs");
+        assertThrows(ControlFailure.class, () -> ResonantListModes.requireFoil("t", 10, 12, -2, 0, 0), "a negative count");
+        String[] strict = probeRowOf(200, N, 0, 0, N, N, N, 0, 0, N, "same", N - 1, 0).split("\t", -1);
+        var judge = ResonantListModes.probeJudgeBoth(out.resolve("a"), N, 1, 1, 1.0, 8.0, 1.0, 8.0);
+        assertThrows(ControlFailure.class, () -> judge.judge(java.util.Collections.singletonList(strict), 1), "strict foil runs plus no-foil pairs short of passed");
+        String[] declared = probeRowOf(200, N, 0, 0, N, N, N, 0, -1, 0, "same").split("\t", -1);
+        declared[11] = "0";
+        declared[12] = "1"; // declared columns: wrong 1 above .2 0
+        var judge2 = ResonantListModes.probeJudgeBoth(out.resolve("b"), N, 1, 1, -1, -1, 1.0, -1);
+        assertThrows(ControlFailure.class, () -> judge2.judge(java.util.Collections.singletonList(declared), 1), "declared foil wrong above the readouts with a chunk above .2");
     }
 
     // ---- B1: the late delay must be after d_in, and every count handed to a Wilson interval is a count
@@ -1112,13 +1189,13 @@ class ResonantListModesTest {
         };
     }
 
-    /** Every combination of present x late state x (c-i) to (c-iii) is in the table once, and each row's outcome is the function's; the closure column is what {@code closure} gives for counts that produce it. */
+    /** Every combination of present x late state x (c-i) to (c-iii) x foil evidence is in the table once, and each row's outcome is the function's; the closure column is what {@code closure} gives for counts that produce it. */
     @Test
     void theReadmeOutcomeTableHasEveryCombinationAndTheFunctionAgreesWithEveryRow() {
         var seen = new java.util.HashSet<String>();
         for (String[] row : TABLE) {
-            assertEquals(5, row.length, java.util.Arrays.toString(row));
-            assertTrue(seen.add(row[0] + "|" + row[1] + "|" + row[2] + "|" + row[3]), "a combination appears twice: " + java.util.Arrays.toString(row));
+            assertEquals(6, row.length, java.util.Arrays.toString(row));
+            assertTrue(seen.add(row[0] + "|" + row[1] + "|" + row[2] + "|" + row[3] + "|" + row[4]), "a combination appears twice: " + java.util.Arrays.toString(row));
             boolean exists = row[1].equals("yes");
             ResonantListModes.Closure cl = switch (row[2]) {
                 case "holds" -> ResonantListModes.closure(true, 0, 100);
@@ -1131,19 +1208,26 @@ class ResonantListModesTest {
                          : row[2].equals("undecided") ? ResonantListModes.Closure.UNDECIDED : ResonantListModes.Closure.NOT_TESTED, cl, java.util.Arrays.toString(row));
             assertTrue(exists || row[2].equals("not tested"), "no d_late means closure was not tested: " + java.util.Arrays.toString(row));
             int ci = row[3].equals("(c-i) nonzero") ? 2 : 0, c2 = row[3].equals("(c-ii) or (c-iii) nonzero, (c-i) zero") ? 1 : 0;
-            assertEquals(row[4], ResonantListModes.outcomeStrict(presentOf(row[0]), ci, c2, 0, cl), java.util.Arrays.toString(row));
+            int foil = switch (row[4]) {
+                case "at least one" -> 7;
+                case "none" -> 0;
+                default -> throw new IllegalArgumentException(row[4]);
+            };
+            assertEquals(row[5], ResonantListModes.outcomeStrict(presentOf(row[0]), ci, c2, 0, cl, foil), java.util.Arrays.toString(row));
         }
         int expected = 0;
         for (String pr : new String[] {"MET", "NOT MET", "undecided at the cap"}) {
             for (String[] late : new String[][] {{"no", "not tested"}, {"yes", "holds"}, {"yes", "violated"}, {"yes", "undecided"}, {"yes", "not tested"}}) {
                 for (String c : new String[] {"all zero", "(c-i) nonzero", "(c-ii) or (c-iii) nonzero, (c-i) zero"}) {
-                    expected++;
-                    assertTrue(seen.contains(pr + "|" + late[0] + "|" + late[1] + "|" + c), "missing: " + pr + " " + late[0] + " " + late[1] + " " + c);
+                    for (String f : new String[] {"at least one", "none"}) {
+                        expected++;
+                        assertTrue(seen.contains(pr + "|" + late[0] + "|" + late[1] + "|" + c + "|" + f), "missing: " + pr + " " + late[0] + " " + late[1] + " " + c + " " + f);
+                    }
                 }
             }
         }
         assertEquals(expected, TABLE.size(), "no row beyond the combinations");
-        assertEquals(45, expected);
+        assertEquals(90, expected);
     }
 
     /** The closure rule: the 95% Wilson upper bound below .10 holds it, the lower bound above .10 violates it, and an interval with .10 inside is undecided; no d_late or no pair run is not tested. */

@@ -31,7 +31,7 @@ layer 6 holds. RDR-102 met its bar (the pass criterion it declared before any sc
 That circuit is a one-way read-out. Resonance, in Grossberg's sense, is a state in which a bottom-up pattern and a top-down expectation agree and
 reinforce each other, so that the match is held and can be learned ([resonance note](../research/laminar/resonance.md)). The RDR-102 circuit has
 no such state. It also has no way to end a resonance, and none to hand control from an early chunk to a longer one that later input supports. This
-RDR designs the three missing parts on the RDR-102 circuit and declares, before any run, the tests that would show each part wrong.
+RDR designs the three missing parts on the RDR-102 circuit and declares, before any run, the tests that would show each part wrong. Criterion (c) was revised on 2026-12-13, after one probe-grid run had been launched and stopped unread; the revision sits beside the declared forms in "Pre-declared criteria".
 
 ### Enumerated gaps to close
 
@@ -374,7 +374,7 @@ by operator splitting, the same placement as RDR-102's cue: the first term insid
 second inside eq 6's inhibitory factor `(c + F)`. R B is eq 6's bottom-up coefficient; E, F and L are `Kg14Params.CHOSEN` (E 1, F 10, L 17.7828). The
 second term is the feedforward off-surround of eq 6. Eq 6 prints it as `L Σ_{k≠i} x_k Z_k W_kj` and glosses it as the term "which arrives from all working memory cells". Its i is the index of the bottom-up
 sum, used outside that sum, so the print does not say which item is left out or whether the weight W applies to an item outside J. Two readings are admitted: all
-cells, weighted by W_kJ, and RDR-094's drop-out reading, the total minus the inside of J, with unit weights: `−E (c + F) L Σ_{k∉J} x_k Z_k`, which
+cells, weighted by W_kJ, and RDR-094's reading as inhibition from the items outside a chunk's set (its probe's `out1`), the total minus the inside of J, with unit weights: `−E (c + F) L Σ_{k∉J} x_k Z_k`, which
 `Kg14Circuit` builds as a `WeightedSum` of the gated signal `x Z` over every item outside J and enters through the chunk layer's inhibition terms
 (`Linear(e·l, otherScratch(sFf))`). That reading is copied here (103-research-31); it is one of the two readings the print admits, not the print. Putting this term in
 the feed was decided 2026-12-12 (open question 6); it is untested: spike D tested the loop feed without it (Key Discovery 23). The splitting form of the
@@ -547,14 +547,14 @@ declared forms, and both are reported. The strict reading decides; the declared 
   scored run is still made for the other; with none, the run is not made. A refusal raised by the declared reading (the control that G differs from C1) is
   reported beside the strict line, never instead of it.
 - (c-iv), closure by a rate bound. (c-iv) holds, and the window is closed, when the upper 95% Wilson bound on the rate at which L strictly leads at readout
-  under G at d_late, over the scored pairs run late, is below .10. The exact-zero form is computed and reported beside it. The window is violated when the lower
+  under G at d_late, over the scored pairs run late, is below .10. The exact-zero form is computed and reported beside it. The .10 bar is an engineering choice that mirrors the .90 transfer bar; it is not derived. The window is violated when the lower
   bound is above .10, and undecided when the interval holds .10. Closure is not tested when there is no d_late in the grid or no pair was run at it. What (c-iv)
   shows is the loss of a decisive L at d_late. It does not separate the gate's closing from the decay of P's working-memory trace, and no rule reads C1's late
   readout.
 - Outcomes, version 3. The first that applies, with the table of every combination in the README. T0 and T4 as declared; then T2 when (c-i) is nonzero and T3
-  when (c-ii) or (c-iii) is nonzero. Present MET: T1 when the closure holds, T1w when it is not shown (no d_late, none run, violated or undecided). Present
+  when (c-ii) or (c-iii) is nonzero. Present MET: T1 when the closure holds and at least one foil run was made, T1w when the closure is not shown (no d_late, none run, violated or undecided) or no foil run was made, because (c-iii) was then not measured and its line says "no foil run, no evidence". Present
   undecided at the cap: T5 when the closure holds, T5w when it is violated, T5n when it is not tested or undecided. T5n reads "undecided, closure not tested or
-  not decided": the outcome line never asserts a zero that was not measured. The declared forms leave these cases unclassified.
+  not decided": the outcome line never asserts a zero that was not measured (over no foil run (c-iii) is "no foil run, no evidence"; with no declared d_late the declared (c-iv) is "not run, no evidence"). The declared forms leave these cases unclassified.
 - The late table. Pairs by the class of P at the final item's onset (P strictly leads; P above .2, not leading; P at or below .2) and by the class of the
   readout, with L tied at the top and L above .2 without leading counted apart, for G at d_in and d_late. Two snapshots do not show a trajectory: "P leads at both
   snapshots" and "P gained the lead between snapshots" are the only readings made of them.
@@ -831,7 +831,7 @@ Criterion (c) on the scored seeds, with criterion (a) arm a2 on RDR-102's bar se
 ### Phase 0: records before code
 
 Write `docs/list-resonance/README.md` with the table "Fixed for the study": every criterion, seed set, grid, threshold and outcome of this RDR's
-"Pre-declared criteria", copied before any run. The run directories go under the same path.
+"Pre-declared criteria", copied before any run; the 2026-12-13 revision of criterion (c) was added to both after one probe-grid run had been launched and stopped unread. The run directories go under the same path.
 
 ### Phase 1: the per-chunk gate on KG14's field
 
@@ -1069,5 +1069,6 @@ Each is a choice that the sources do not settle. The recommendation is the desig
 - 2026-12-12: Gate round 2 — PASSED (0 Critical, 8 Significant, 0 ship-blocker(s)); blob `5f039df6dd05`; critique `dyad_rdr/103-gate-critique-2026-12-12-r2`.
 - 2026-12-13: Gate round 3 — PASSED (0 Critical, 7 Significant, 0 ship-blocker(s)); blob `6c72fdff8903`; critique `dyad_rdr/103-gate-critique-2026-12-12-r3`.
 - 2026-12-13: Accepted. Round-3 residuals dispositioned: scored pairs to lamina-slm; foil to lamina-8tb; off-surround test pin to lamina-2gc; recognition measure to lamina-gxc; KD 24 to lamina-4ns; phase order to lamina-5ih; b1 store to lamina-chd.
-- 2026-12-13: Criterion (c) revised after an independent audit of its scoring, as an addition beside the declared forms (both reported): strict winner, a d_late of closure by L losing, the self-only and read-back-removed conditions, the b1 control, and the narrowing of T1's claim to a joint dependence; the off-surround of eq 6 quoted as printed with both readings the print admits named, the cue-phase bypass labelled engineered at every site, and the GK11 eq 17 gate placement noted. The revision followed one launched and stopped, unread run scored under the declared forms (log 09:11:18 to 11:04:04 PST); it is not described as made before data (lamina-tud). Status unchanged.
-- 2026-12-13 (second revision, before any grid or scored run): closure by a rate bound (the upper 95% Wilson bound below .10) in place of a zero count, outcomes of version 3 (T5n added, every combination tabulated in the README), both readings run to their own stop with their delays given explicitly, a d_late not after d_in refused, a nonfinite value in any readout T0, and a b1 control that finds without failing (lamina-tud). The declared scoring in the criteria above is marked as the declared form. Status unchanged.
+- 2026-12-13: Criterion (c) revised after an independent audit of its scoring, as an addition beside the declared forms (both reported): strict winner, a d_late of closure by L losing, the self-only and read-back-removed conditions, the b1 control, and the narrowing of T1's claim to a joint dependence; the off-surround of eq 6 quoted as printed with both readings the print admits named, the cue-phase bypass labelled engineered at every site, and the GK11 eq 17 gate placement noted. The revision followed one probe-grid run that was launched under the declared scoring, stopped, and never scored or read (log 09:11:18 to 11:04:04 PST); it is not described as made before data (lamina-tud). Status unchanged.
+- 2026-12-13 (second revision, before any grid or scored result had been seen; one probe-grid run had been launched and stopped unread (log 09:11:18 to 11:04:04 PST)): closure by a rate bound (the upper 95% Wilson bound below .10) in place of a zero count, outcomes of version 3 (T5n added, every combination tabulated in the README), both readings run to their own stop with their delays given explicitly, a d_late not after d_in refused, a nonfinite value in any readout T0, and a b1 control that finds without failing (lamina-tud). The declared scoring in the criteria above is marked as the declared form. Status unchanged.
+- 2026-12-13 (third revision, before any grid or scored result had been seen; the same stopped and unread probe-grid run, log 09:11:18 to 11:04:04 PST): T1 requires at least one foil run, so with the rule MET, (c-i) to (c-iii) zero, the closure holding and no foil run the outcome is T1w and (c-iii) reads "no foil run, no evidence"; the same no-evidence text wherever a count would be over no run, under both readings; the .10 closure bar marked as an engineering choice mirroring the .90 bar (lamina-tud). The README table gains a foil-evidence column (90 combinations). Status unchanged.

@@ -1296,6 +1296,7 @@ final class ResonantListModes {
         UNDECIDED
     }
 
+    /** The closure bar .10 is an engineering choice that mirrors the .90 transfer bar ({@link #PRESENT_BAR}): the window is closed when L leads in under a tenth of the pairs run late. It is not derived. */
     static final double CLOSURE_BAR = .10, Z95 = 1.959964;
 
     /** The late test from the count of pairs in which L strictly leads at readout at d_late, over the pairs run there. */
@@ -1310,10 +1311,11 @@ final class ResonantListModes {
     /**
      * The outcomes of (c), version 3 (README "Readings fixed after acceptance", the table of every combination): the first that applies. T4: the rule stops NOT MET.
      * T2: (c-i) is nonzero. T3: (c-ii) or (c-iii) is nonzero. With present MET: T1 when closure holds, T1w when it is not shown (not tested, violated or
-     * undecided). With present undecided at the cap: T5 when closure holds, T5w when it is violated, T5n otherwise (not tested or undecided). T0, a control
-     * failure, never reaches here. {@code d} is never CONTINUE.
+     * undecided). T1 also needs at least one foil run: with none, (c-iii) was not measured and the outcome is T1w. With present undecided at the cap: T5 when
+     * closure holds, T5w when it is violated, T5n otherwise (not tested or undecided); the foil count does not change these. T0, a control failure, never
+     * reaches here. {@code d} is never CONTINUE.
      */
-    static String outcomeStrict(ListRecallStudy.Decision d, int ci, int cii, int ciii, Closure closure) {
+    static String outcomeStrict(ListRecallStudy.Decision d, int ci, int cii, int ciii, Closure closure, int foilRuns) {
         if (d == ListRecallStudy.Decision.CONTINUE) {
             throw new IllegalArgumentException("no outcome while the rule continues");
         }
@@ -1327,7 +1329,7 @@ final class ResonantListModes {
             return "T3";
         }
         if (d == ListRecallStudy.Decision.MET) {
-            return closure == Closure.HOLDS ? "T1" : "T1w";
+            return closure == Closure.HOLDS && foilRuns > 0 ? "T1" : "T1w";
         }
         return switch (closure) {
             case HOLDS -> "T5";
@@ -1417,6 +1419,21 @@ final class ResonantListModes {
         int have = detail.equals("-") ? 0 : detail.split(";", -1).length;
         if (have != passed * expectedPerPass) {
             throw new ControlFailure("seed " + row[0] + ": its detail holds " + have + " pair records, not the " + passed * expectedPerPass + " that " + passed + " passed pairs make; the row is truncated or edited, no outcome is read");
+        }
+    }
+
+    /** The (c-iii) count as printed: over no foil run it is no evidence, never "0 of 0". */
+    static String foilText(int foilWrong, int foilRuns, int noFoil, int foilAbove) {
+        if (foilRuns == 0) {
+            return String.format(Locale.ROOT, "(c-iii) no foil run, no evidence (%d pairs without an eligible foil)", noFoil);
+        }
+        return String.format(Locale.ROOT, "(c-iii) foil readouts wrong %d of %d runs (%d pairs without an eligible foil, %d foil readouts with a chunk above .2)", foilWrong, foilRuns, noFoil, foilAbove);
+    }
+
+    /** The foil counts nest: wrong within above within the runs, and the runs plus the pairs with no eligible foil are the passed pairs. Else T0. */
+    static void requireFoil(String what, int passed, int foilRuns, int noFoil, int foilAbove, int foilWrong) {
+        if (foilWrong < 0 || foilWrong > foilAbove || foilAbove > foilRuns || noFoil < 0 || foilRuns + noFoil != passed) {
+            throw new ControlFailure(what + ": foil counts do not nest (wrong " + foilWrong + ", above .2 " + foilAbove + ", runs " + foilRuns + ", no eligible foil " + noFoil + ", passed " + passed + "); no outcome is read");
         }
     }
 
@@ -1589,7 +1606,7 @@ final class ResonantListModes {
             eligible = (int) v[PS + 13], run = (int) v[PS + 14];
         int scored = misses + passed;
         requireCounts("strict reading", scored, passed, new int[] {early, transfer, c1, c0, self, norb, wrong, differs, foilRuns, run}, civ, run, eligible);
-        requireCounts("strict reading, foil", foilRuns, foilRuns, new int[] {foilWrong, foilAbove}, 0, 0, 0);
+        requireFoil("strict reading", passed, foilRuns, noFoil, foilAbove, foilWrong);
         var w = scored == 0 ? null : TestStats.wilson(transfer, scored, ListRecallStudy.lookZ(draws * pairs, blocks)[block - 1]);
         var d = w == null ? (block == blocks ? ListRecallStudy.Decision.UNDECIDED_AT_CAP : ListRecallStudy.Decision.CONTINUE)
                           : w.lo() >= PRESENT_BAR ? ListRecallStudy.Decision.MET
@@ -1606,9 +1623,8 @@ final class ResonantListModes {
                                    TestStats.wilson(civ, run, Z95), cl, civ == 0 ? "zero observed" : "nonzero");
         }
         String line = String.format(Locale.ROOT, "strict reading, outcomes v3: block %d: drawn pairs %d, misses %d, screened out %d (screen pass rate %.3f of drawn), scored %d; strict transfer under G %d (interval %s) -> %s; "
-                                                 + "early winner (strict) %d of %d scored; (c-i) C1 strict transfers %d; (c-ii) wrong winners %d; (c-iii) foil readouts wrong %d of %d runs (%d pairs without an eligible foil, "
-                                                 + "%d foil readouts with a chunk above .2); %s; C0 %d, self-only %d, read-back removed %d strict transfers (reported only); pairs on which G's c differs from C1's %d",
-                                    block, drawn, misses, screened, drawn == 0 ? 0.0 : (double) passed / drawn, scored, transfer, w, d, early, scored, c1, wrong, foilWrong, foilRuns, noFoil, foilAbove, fourth, c0, self, norb, differs);
+                                                 + "early winner (strict) %d of %d scored; (c-i) C1 strict transfers %d; (c-ii) wrong winners %d; %s; %s; C0 %d, self-only %d, read-back removed %d strict transfers (reported only); pairs on which G's c differs from C1's %d",
+                                    block, drawn, misses, screened, drawn == 0 ? 0.0 : (double) passed / drawn, scored, transfer, w, d, early, scored, c1, wrong, foilText(foilWrong, foilRuns, noFoil, foilAbove), fourth, c0, self, norb, differs);
         if (d == ListRecallStudy.Decision.CONTINUE) {
             return line;
         }
@@ -1618,7 +1634,7 @@ final class ResonantListModes {
             note(out, line + "; T0: " + cf.getMessage());
             throw cf;
         }
-        line += "; outcome " + outcomeStrict(d, c1, wrong, foilWrong, cl);
+        line += "; outcome " + outcomeStrict(d, c1, wrong, foilWrong, cl, foilRuns);
         Files.createDirectories(out);
         Files.writeString(out.resolve("strict-report.txt"), probeReportStrict(rows, sIn, sLate));
         writePairs(out, rows);
@@ -1653,15 +1669,16 @@ final class ResonantListModes {
             }
             int scored = misses + passed;
             requireCounts("declared reading", scored, passed, new int[] {early, transfer, c1, wrong, c0, differs, foilRuns}, late, passed, passed);
+            requireFoil("declared reading", passed, foilRuns, noFoil, foilAbove, foilWrong);
             var w = scored == 0 ? null : TestStats.wilson(transfer, scored, ListRecallStudy.lookZ(per, blocks)[block - 1]);
             var d = w == null ? (block == blocks ? ListRecallStudy.Decision.UNDECIDED_AT_CAP : ListRecallStudy.Decision.CONTINUE)
                               : w.lo() >= PRESENT_BAR ? ListRecallStudy.Decision.MET
                               : w.hi() < PRESENT_BAR ? ListRecallStudy.Decision.NOT_MET
                               : block == blocks ? ListRecallStudy.Decision.UNDECIDED_AT_CAP : ListRecallStudy.Decision.CONTINUE;
             String line = String.format(Locale.ROOT, "block %d: drawn pairs %d, misses %d, screened out %d (screen pass rate %.3f of drawn), scored %d; transfer under G %d (interval %s) -> %s; "
-                                                     + "early winner %d of %d scored; (c-i) C1 transfers %d; (c-ii) wrong winners %d; (c-iii) foil readouts wrong %d of %d runs (%d pairs without an eligible foil, "
-                                                     + "%d foil readouts with a chunk above .2); (c-iv) transfers at d_late %d; C0 transfers %d (reported only); pairs on which G's c differs from C1's %d",
-                                        block, drawn, misses, screened, drawn == 0 ? 0.0 : (double) passed / drawn, scored, transfer, w, d, early, scored, c1, wrong, foilWrong, foilRuns, noFoil, foilAbove, late, c0, differs);
+                                                     + "early winner %d of %d scored; (c-i) C1 transfers %d; (c-ii) wrong winners %d; %s; %s; C0 transfers %d (reported only); pairs on which G's c differs from C1's %d",
+                                        block, drawn, misses, screened, drawn == 0 ? 0.0 : (double) passed / drawn, scored, transfer, w, d, early, scored, c1, wrong, foilText(foilWrong, foilRuns, noFoil, foilAbove),
+                                        dLate < 0 ? "(c-iv) not run, no evidence" : passed == 0 ? "(c-iv) none run, no evidence" : "(c-iv) transfers at d_late " + late, c0, differs);
             if (d != ListRecallStudy.Decision.CONTINUE) {
                 try {
                     requireGDiffers(passed, differs);
