@@ -391,9 +391,9 @@ class ResonantListStudyTest {
     void theBarArmsRunOnTheCalibratedGainOrRefuse() throws Exception {
         for (String arm : new String[] {"a1", "a2"}) {
             if (System.getProperty("resonance.gx") == null) {
-                assertThrows(ResonantListModes.ControlFailure.class, () -> ResonantListModes.bar(runDir("bar-" + arm), arm, 6, 10, 10, 10, 100, 8, ListRecall.standard(MotorParams.working()), 0f, true));
+                assertThrows(ResonantListModes.ControlFailure.class, () -> ResonantListModes.bar(runDir("bar-" + arm), arm, 6, 10, 10, 10, 100, 8, ListRecall.standard(MotorParams.working()), 0f, ResonantListModes.B1_STEPS, true));
             } else {
-                var d = ResonantListModes.bar(runDir("bar-" + arm), arm, 6, 10, 10, 10, 100, 8, ListRecall.standard(MotorParams.working()), ResonantListModes.gxFromProperty(), true);
+                var d = ResonantListModes.bar(runDir("bar-" + arm), arm, 6, 10, 10, 10, 100, 8, ListRecall.standard(MotorParams.working()), ResonantListModes.gxFromProperty(), ResonantListModes.B1_STEPS, true);
                 assertEquals(ListRecallStudy.Decision.MET, d, "arm " + arm);
             }
         }
@@ -408,13 +408,13 @@ class ResonantListStudyTest {
     void theProbeRunsOnTheCalibratedValuesOrRefuses() throws Exception {
         var r = ListRecall.standard(MotorParams.working());
         if (System.getProperty("resonance.gx") == null) {
-            assertThrows(ResonantListModes.ControlFailure.class, () -> ResonantListModes.probeGrid(runDir("probe-grid"), 6, ResonantListModes.CALIBRATION_SEEDS, ResonantListModes.PAIRS, 8, r, 0f));
-            assertThrows(ResonantListModes.ControlFailure.class, () -> ResonantListModes.probe(runDir("probe"), 6, ResonantListModes.PAIRS, 10, 10, 200, 8, r, 0.02f, -1, -1));
+            assertThrows(ResonantListModes.ControlFailure.class, () -> ResonantListModes.probeGrid(runDir("probe-grid"), 6, ResonantListModes.CALIBRATION_SEEDS, ResonantListModes.PAIRS, 8, r, 0f, ResonantListModes.B1_STEPS));
+            assertThrows(ResonantListModes.ControlFailure.class, () -> ResonantListModes.probe(runDir("probe"), 6, ResonantListModes.PAIRS, 10, 10, 200, 8, r, 0.02f, ResonantListModes.B1_STEPS, -1, -1));
             return;
         }
         float gx = ResonantListModes.gxFromProperty();
-        ResonantListModes.probeGrid(runDir("probe-grid"), 6, ResonantListModes.CALIBRATION_SEEDS, ResonantListModes.PAIRS, 8, r, gx);
-        ResonantListModes.probe(runDir("probe"), 6, ResonantListModes.PAIRS, 10, 10, 200, 8, r, gx, ResonantListModes.delayFromProperty("resonance.din", false),
+        ResonantListModes.probeGrid(runDir("probe-grid"), 6, ResonantListModes.CALIBRATION_SEEDS, ResonantListModes.PAIRS, 8, r, gx, ResonantListModes.B1_STEPS);
+        ResonantListModes.probe(runDir("probe"), 6, ResonantListModes.PAIRS, 10, 10, 200, 8, r, gx, ResonantListModes.B1_STEPS, ResonantListModes.delayFromProperty("resonance.din", false),
                                 ResonantListModes.delayFromProperty("resonance.dlate", true));
         assertTrue(Files.exists(runDir("probe").resolve("draws.tsv")));
     }

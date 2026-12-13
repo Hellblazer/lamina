@@ -39,10 +39,10 @@ class ResonantListModesTest {
 
     @Test
     void aScoredModeWithoutACalibratedValueRefusesAndReadsNothing(@TempDir Path out) {
-        assertThrows(ControlFailure.class, () -> ResonantListModes.bar(out.resolve("a"), "a2", 5, 2, 1, 1, 100, 1, recall(), 0f, false), "no g_X: bar refuses");
-        assertThrows(ControlFailure.class, () -> ResonantListModes.probeGrid(out.resolve("g"), 5, new int[] {1}, 2, 1, recall(), 0f), "no g_X: probe-grid refuses");
-        assertThrows(ControlFailure.class, () -> ResonantListModes.probe(out.resolve("p"), 5, 2, 1, 1, 200, 1, recall(), GX, -1, -1), "no d_in: probe refuses");
-        assertThrows(ControlFailure.class, () -> ResonantListModes.probe(out.resolve("q"), 5, 2, 1, 1, 200, 1, recall(), 0f, 1, -1), "no g_X: probe refuses");
+        assertThrows(ControlFailure.class, () -> ResonantListModes.bar(out.resolve("a"), "a2", 5, 2, 1, 1, 100, 1, recall(), 0f, SPU, false), "no g_X: bar refuses");
+        assertThrows(ControlFailure.class, () -> ResonantListModes.probeGrid(out.resolve("g"), 5, new int[] {1}, 2, 1, recall(), 0f, SPU), "no g_X: probe-grid refuses");
+        assertThrows(ControlFailure.class, () -> ResonantListModes.probe(out.resolve("p"), 5, 2, 1, 1, 200, 1, recall(), GX, SPU, -1, -1), "no d_in: probe refuses");
+        assertThrows(ControlFailure.class, () -> ResonantListModes.probe(out.resolve("q"), 5, 2, 1, 1, 200, 1, recall(), 0f, SPU, 1, -1), "no g_X: probe refuses");
         for (String d : List.of("a", "g", "p", "q")) {
             assertTrue(!Files.exists(out.resolve(d).resolve("draws.tsv")), "nothing was recorded in " + d);
         }
@@ -137,7 +137,7 @@ class ResonantListModesTest {
         var r = recall();
         StringBuilder ref = new StringBuilder("header\n");
         for (int seed : ResonantListModes.HELD_OUT_SEEDS) {
-            ref.append(ResonantListModes.barRow(seed, "off", 5, 2, r, 0f, false)).append('\n');
+            ref.append(ResonantListModes.barRow(seed, "off", 5, 2, r, 0f, SPU, false)).append('\n');
         }
         Path good = dir.resolve("good.tsv"), bad = dir.resolve("bad.tsv");
         Files.writeString(good, ref.toString());
@@ -153,7 +153,7 @@ class ResonantListModesTest {
     @Test
     void aTinyBarOfArmA2WritesItsRecordAndResumes(@TempDir Path out) throws Exception {
         var r = recall();
-        var d = ResonantListModes.bar(out, "a2", 5, 2, 1, 1, 100, 1, r, GX, false);
+        var d = ResonantListModes.bar(out, "a2", 5, 2, 1, 1, 100, 1, r, GX, SPU, false);
         List<String> rows = Files.readAllLines(out.resolve("draws.tsv"));
         assertEquals(2, rows.size());
         assertEquals((ResonantListModes.BAR_HEADER + ResonantListModes.BAR_EXTRA).split("\t").length, rows.get(1).split("\t", -1).length);
@@ -161,16 +161,16 @@ class ResonantListModesTest {
         assertTrue(Files.readString(out.resolve("study.log")).contains("block 1:"));
         assertTrue(Files.readString(out.resolve("host.txt")).contains("first block"));
         assertTrue(d == MET || d == NOT_MET || d == CONTINUE || d == UNDECIDED_AT_CAP);
-        ResonantListModes.bar(out, "a2", 5, 2, 1, 1, 100, 1, r, GX, false); // same parameters: the row is kept
+        ResonantListModes.bar(out, "a2", 5, 2, 1, 1, 100, 1, r, GX, SPU, false); // same parameters: the row is kept
         assertEquals(rows, Files.readAllLines(out.resolve("draws.tsv")));
-        assertThrows(ControlFailure.class, () -> ResonantListModes.bar(out, "a2", 5, 2, 1, 1, 100, 1, r, GX * 2, false), "another gain in this directory");
+        assertThrows(ControlFailure.class, () -> ResonantListModes.bar(out, "a2", 5, 2, 1, 1, 100, 1, r, GX * 2, SPU, false), "another gain in this directory");
     }
 
     /** The scored probe on one draw of 2 pairs: the record has the counts and the motor order, the C1 control is written first and holds. */
     @Test
     void aTinyProbeWritesItsRecordAndItsControl(@TempDir Path out) throws Exception {
         var r = recall();
-        ResonantListModes.probe(out, 5, 2, 1, 1, 200, 1, r, GX, 1, 2);
+        ResonantListModes.probe(out, 5, 2, 1, 1, 200, 1, r, GX, SPU, 1, 2);
         List<String> rows = Files.readAllLines(out.resolve("draws.tsv"));
         assertEquals(2, rows.size());
         assertEquals(ResonantListModes.PROBE_HEADER.split("\t").length, rows.get(1).split("\t", -1).length);
@@ -186,7 +186,7 @@ class ResonantListModesTest {
     /** probe-grid on one calibration draw: the grid's record and the d_in rule's report, with the screen's pass count. */
     @Test
     void aTinyProbeGridWritesTheScreenCountAndTheGrid(@TempDir Path out) throws Exception {
-        var text = ResonantListModes.probeGrid(out, 5, new int[] {1}, 2, 1, recall(), GX);
+        var text = ResonantListModes.probeGrid(out, 5, new int[] {1}, 2, 1, recall(), GX, SPU);
         assertTrue(text.contains("passed the screen"), text);
         assertEquals(2, Files.readAllLines(out.resolve("draws.tsv")).size());
         assertEquals(ResonantListModes.gridHeader().split("\t").length, Files.readAllLines(out.resolve("draws.tsv")).get(1).split("\t", -1).length);
@@ -200,5 +200,46 @@ class ResonantListModesTest {
         assertTrue(text.contains("held-out seeds"), text);
         assertEquals(3, Files.readAllLines(out.resolve("sweep.tsv")).size(), "a header and a row for each multiple");
         assertTrue(Files.exists(out.resolve("calibrate.txt")));
+    }
+
+    // ------------------------------------------------------------------ Sam's readings (lamina-usq, README "Readings fixed after acceptance")
+
+    /** Seeds 11 to 18 draw the unhashed lists of the records the RDR cites: Key Discovery 13's topdown.tsv lists them list for list; the hashed stream draws others. */
+    @Test
+    void theCalibrationSeedsDrawTheListsOfKeyDiscovery13() throws Exception {
+        List<String> rows = Files.readAllLines(Path.of("docs/list-store-recall/topdown/topdown.tsv"));
+        int checked = 0;
+        for (String row : rows.subList(1, rows.size())) {
+            String[] c = row.split("\t");
+            int seed = Integer.parseInt(c[0]), list = Integer.parseInt(c[1]);
+            assertEquals(c[c.length - 1], java.util.Arrays.toString(ResonantListModes.calibrationLists(6, 10, seed)[list]), "seed " + seed + " list " + list);
+            checked++;
+        }
+        assertEquals(80, checked, "seeds 11 to 18, 10 lists each");
+        assertTrue(!java.util.Arrays.deepToString(ResonantListModes.calibrationLists(6, 10, 11)).equals(java.util.Arrays.deepToString(ListRecallStudy.lists(6, 10, 11))), "the hashed stream draws other lists");
+    }
+
+    /** Every rate on seeds 11 to 18 is reported beside the count of distinct lists; adjacent seeds repeat lists in this stream, so the count is below 80. */
+    @Test
+    void theDistinctListCountIsReportedAndBelowTheListCountOnSeeds11To18() {
+        assertEquals("3 lists, 2 distinct ordered, 1 distinct item sets", ResonantListModes.distinct(List.of(new int[][] {{0, 1}, {1, 0}}, new int[][] {{0, 1}})));
+        List<int[][]> draws = new java.util.ArrayList<>();
+        for (int seed : ResonantListModes.CALIBRATION_SEEDS) {
+            draws.add(ResonantListModes.calibrationLists(6, 10, seed));
+        }
+        String d = ResonantListModes.distinct(draws);
+        assertTrue(d.startsWith("80 lists, "), d);
+        int ordered = Integer.parseInt(d.split(" ")[2]);
+        assertTrue(ordered < 80, "adjacent seeds repeat lists: " + d);
+    }
+
+    /** The b1 store settles rows at RDR-102's step, and the step is in the record of every run that makes rows. */
+    @Test
+    void theB1StoreStepIsTheStoreStepAndIsInTheRecord(@TempDir Path out) throws Exception {
+        assertEquals(20_000, ResonantListModes.B1_STEPS);
+        assertEquals(ListRecallStudy.STORE_STEPS, ResonantListModes.B1_STEPS);
+        assertEquals("b1spu 20000", ResonantListModes.b1Config(ResonantListModes.B1_STEPS));
+        ResonantListModes.probeGrid(out, 5, new int[] {1}, 2, 1, recall(), GX, SPU);
+        assertTrue(Files.readString(out.resolve("config.txt")).contains("b1spu " + SPU), Files.readString(out.resolve("config.txt")));
     }
 }

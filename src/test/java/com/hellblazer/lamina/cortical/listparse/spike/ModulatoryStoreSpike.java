@@ -289,6 +289,11 @@ public final class ModulatoryStoreSpike {
 
     /** {@code <out> <threads> <seed>...}: seeds 11 to 18 only. */
     public static void main(String[] a) throws Exception {
+        run(a, seed -> ListRecallStudy.lists(6, 10, seed));
+    }
+
+    /** {@link #main} with the lists of a draw drawn by {@code lists}: RDR-103 (lamina-usq) draws seeds 11 to 18 from the unhashed stream of the records it cites. */
+    public static void run(String[] a, java.util.function.IntFunction<int[][]> lists) throws Exception {
         Path out = Path.of(a[0]);
         int threads = Integer.parseInt(a[1]);
         int[] seeds = Arrays.stream(a, 2, a.length).mapToInt(Integer::parseInt).toArray();
@@ -303,7 +308,7 @@ public final class ModulatoryStoreSpike {
         try {
             List<java.util.concurrent.Future<DrawOut>> fs = new ArrayList<>();
             for (int seed : seeds) {
-                fs.add(pool.submit(() -> draw(ListRecallStudy.train(6, seed, ListRecallStudy.lists(6, 10, seed)), rec)));
+                fs.add(pool.submit(() -> draw(ListRecallStudy.train(6, seed, lists.apply(seed)), rec)));
             }
             StringBuilder tsv = new StringBuilder("seed\tlist\tlength\tchunks\tabs_max\trel_largest_tap\trel_largest_first_pass\tpasses\tlast_change\texact_off\texact_on\theld_off\theld_on\t"
                                                   + "zeroM_cues_performing_on\toff_list_rel_largest\toff_list_abs_max\tlist_items\trows\tperformed_on\n");
