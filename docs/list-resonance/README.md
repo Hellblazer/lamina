@@ -1,0 +1,101 @@
+# lamina-uii: KG14 chunks resonate with laminar working memory
+
+Declared before any run of this study. Bead `lamina-uii.1` (tracking bead `lamina-uii`). The RDR is
+`docs/rdr/RDR-103-laminar-resonance-between-list-chunks-and-working-memory.md`, accepted; the section "Pre-declared criteria" (lines 420 to 514) is
+copied below. This file decides nothing the RDR does not: where the RDR leaves a reading open, the open reading is listed under "Readings fixed after
+acceptance" and left empty. A criterion that changes after data are in is reported under both forms and needs a revision of the RDR (lines 422 to 423).
+
+## Question
+
+RDR-102 closed the store and recall of lists with the loop open: layer 6 does not feed KG14's field back. This study closes it. Each KG14 chunk gets a
+habituative gate z_J on its self-excitation and on its read-back into LIST PARSE's layer 6. The study asks three things. Does recall of RDR-102's bar
+still hold with the loop closed (criterion a)? Does the modulatory top-down keep the stored rows selective (criterion b)? When a list is presented as a
+prefix P and then a final item, does the chunk of P give way to the chunk of the longer list L after a delay, and only in the window the gate opens
+(criterion c)?
+
+## Fixed for the study
+
+The third column cites lines of the RDR. A value that a later phase chooses by a declared rule appears here as the rule, with no value.
+
+| Item | Value | RDR lines |
+| --- | --- | --- |
+| Criteria declared first | Declared before any run. A criterion that changes after data are in is reported under both the old and the new form, and the change needs a revision of the RDR. Each criterion states what must be present and what must be absent. | 422-423 |
+| Gate | For every chunk J, dz_J/dt = ε (1 − z_J) − z_J (λ [c_J]⁺ + μ [c_J]⁺²), ε = .01, λ = .1, μ = 3, z_J(0) = 1: `Kg14Params.EPS`, `LAMBDA`, `MU` (eq 7 p. 010). No change to ε, λ or μ follows any outcome. | 343-346, 513 |
+| Seeds, calibration | 11 to 18 (RDR-102's sweep seeds) and nothing else. Seeds 100 and on are used by the held-out recognition check only for 3 draws, recognition only. | 425, 389-390 |
+| Seeds, criterion (a) | 100, 101, and on, RDR-102's bar seeds, so that (a) compares draw for draw with RDR-102's run 3. The list stream is run 3's unhashed form (see "List streams" below). | 425-426 |
+| Seeds, criterion (c) | 200, 201, and on, with the list stream seeded by the hashed form of lamina-lja (see "List streams" below), so that adjacent seeds do not repeat lists. | 426-427 |
+| Seeds, criterion (b) | 11 to 18, because Key Discovery 13 used them; (b)'s comparison calibrates nothing and runs before Phase 3's calibration. | 427-428 |
+| g_X | One gain from LIST PARSE's layer 4 X onto the range KG14's gains were calibrated in, chosen once, before any scored run, by the recognition sweep in the next row and nowhere earlier. No value is given here. Marked as calibrated in the code with the rule. | 384-392 |
+| g_X sweep | Seeds 11 to 18; g = .0845 × {1/64, 1/32, 1/16, 1/8, 1/4, 1/2, 1, 2, 4, 8}; the loop feed with the bottom-up sum and the feedforward off-surround. Recognition is the largest chunk above .2 (`Kg14Params.THRESHOLD`), read 10 time units after the presentation ends, as RDR-102's recognition measure on the same draws. g_X is the gain with the most lists recognized; ties go to the smaller gain. | 386-388 |
+| g_X held-out check | The chosen gain is checked on seeds 100 and on, 3 draws, recognition only, no replay scored. It must recognize at least half of the lists that STORE 2's x recognizes on the same draws, read the same way. If it does not, Phase 3 stops and the RDR is revised before any scored run. The half is a declared choice, not a derived threshold. The 61 of 80 for x on seeds 11 to 18 is a spike measurement (spike D), not the bar. | 388-392 |
+| Clock | One time unit serves both circuits. LIST PARSE presents an item every 5 units; KG14's chunk dynamics (eq 6's time scale 4) run on that clock. The delay d is the silence added after the last prefix item's interval. Spike C's delays were on KG14's 1.5-unit item clock and are not carried over by value. | 392-396 |
+| Store, reading b1 | For each list of a draw, in the draw's list order, the list is presented with the loop closed and the gates on; the rows learned so far in the draw are in place; the committed chunk's row is set by the presentation and the presentation is repeated with the new row until no tap changes by more than 1e-6, at most 60 times. The outstar's gate stays the commitment. Reading b2 is the comparison with Key Discovery 13: the feed is the committed chunk's f1, cued and saturated from step 0, as `learnTopDown` with `cuedF1`, with H(Y_i) added and the loop open; it differs from Key Discovery 13 in the H factor alone. | 413-418 |
+| Criterion (a), arms | The protocol is RDR-102's table "Fixed for the study" (`docs/list-store-recall/README.md`), unchanged, on two arms. a1: gates on (self-excitation gated, cue-phase read-back ungated) and loop closed, rows from RDR-102's default store. a2: the same, rows from the b1 store. a2 is the RDR's recall claim; a1 separates the recall-side change from the learning-side change. Spike A's gated cue read-back (0 of 80) is not an arm. | 430-433 |
+| Criterion (a), present | Every list exact. The stopping rule is RDR-102's: blocks of 10 draws, at most 10 blocks, Wilson at the look's z (`KitSequential.zAtLooks`), MET at a lower bound of at least .95. An arm holds when the rule stops MET at block 3 with 300 of 300 exact. Any miss among the first 300 is the falsifier, even if the rule would later stop MET. | 435-437 |
+| Criterion (a), absent | The M = 0 cue performs nothing in any cue, and the unlearned chunk performs nothing in any draw. A nonzero count fails the arm. | 438 |
+| Criterion (a), control | With every option off, the first 3 bar draws give a `draws.tsv` equal to the first three draws of RDR-102's `docs/list-store-recall/run3/draws.tsv`, as the top-down off-check did. Run 3 was made at rev 639fe00, with `Kg14Params.LIST_CAP` = 5. | 439-440 |
+| Criterion (a), reported only | The held-noise reading and frozen-field recognition, beside the score. | 442 |
+| Criterion (b), b2 against Key Discovery 13 | Seeds 11 to 18, 80 lists. Present: exact replay from the b2 rows in 80 of 80 lists (Key Discovery 13: 0 of 80). Absent: no tap of an item not on the list exceeds 1e-2 of the row's largest tap (Key Discovery 13: about .86, against a largest tap of .23 to .32). Either failure is the falsifier. | 446-447 |
+| Criterion (b), b1 on the bar | b1's present and absent requirements are criterion (a)'s arm a2, plus the same off-list tap bound on every stored row of the 300 lists. | 448 |
+| Criterion (b), on-list gradient | Present, on b2 and on b1: in every list, the on-list taps of the stored row are in the same order as the default row's (the earlier item stored higher). The largest tap of each stored row is reported against the default row's. | 449-451 |
+| Criterion (b), reported only | The largest tap difference between the b1 rows and RDR-102's default rows, as a fraction of the largest tap, per list; the passes to settle; held-noise replay beside exact replay. | 452-454 |
+| Criterion (c), draw | n = 6 items; 5 prefix pairs per draw. A prefix pair is a list P of 2 to 4 items and the list L that is P followed by one more item, the final item. Item sets differ between pairs. The draw's 10 lists are trained by RDR-099's learner as in RDR-102, and rows are stored for every committed chunk. A pair counts only if both P and L have a committed chunk; a pair without one is a miss, not dropped, and is not screened. Drawn pairs are all pairs drawn; screened-out pairs are those that fail the screen; scored pairs are the misses plus the pairs that pass the screen. Every rate, bound and denominator of (c) is over scored pairs. | 458-463 |
+| Criterion (c), screen | P alone is presented under condition C1, with no final item, and read 10 time units after the time the final item would have come at d = 0. The pair is scored only if one of P's committed chunks is the largest chunk and above .2 at that reading (ties within 1e-5 count as the largest). Other pairs are screened out: counted and reported per draw, neither a transfer nor a miss. The screen is applied once per pair, and the same pairs are scored under G, C1, the foil and d_late. | 464-470 |
+| Criterion (c), presentation | With working memory at rest, P's items are presented to LIST PARSE at the store's item timing, then silence for a delay d, then the final item for one item duration. Loop closed. No noise. Rows are the b1 store's; the screen, C1, the foil and d_late runs use the same rows. | 471-472 |
+| Criterion (c), readout | "P's committed chunk" means any one of P's committed chunks, and likewise for L. Ties within 1e-5 count as the largest chunk. The early winner holds if at the final item's onset one of P's committed chunks is the largest chunk and above .2. The takeover holds if, 10 time units after the final item's onset, one of L's committed chunks is the largest chunk and above .2. A transfer is a pair in which both hold. The order the motor side performs after V_m rises is recorded, not scored. | 473-477 |
+| Criterion (c), conditions | G: gates on. C1: the per-chunk gates z_J, on the self-excitation and on the read-back, held at 1 (λ = μ = 0 for z_J); the per-item gates Z^X and eq 7's Z stay on as in G, so C1 differs from G in z_J alone. A condition that holds z_J on the self term alone, on the read-back alone, or Z^X alone is not declared. C0: loop open, gates off (the RDR-102 field), reported only. | 478-481 |
+| Criterion (c), delay grid | d ∈ {0, .5, 1, 2, 4, 8, 16, 32} time units on the declared clock. | 482-483 |
+| d_in | The rule, with no value: on the calibration seeds (5 pairs per seed, 40 drawn pairs), the smallest grid delay at which condition G gives a transfer in at least 95% of the scored pairs. The value is written into this file in Phase 3, before Phase 4. Nothing else is chosen on the calibration seeds. | 483-486, 832-836 |
+| d_late | The rule, with no value: the smallest grid delay above d_in at which G gives a transfer in at most 5% of the scored pairs. The value is written into this file in Phase 3, before Phase 4. | 485-486, 832-836 |
+| Criterion (c), present | Scored at d_in on seeds 200 and on: transfer under G among the scored pairs. Blocks of 10 draws (50 drawn pairs), at most 10 blocks (500 drawn pairs), Wilson at `KitSequential.zAtLooks` for 10 looks, taken on the scored pairs of the blocks so far. MET when the lower bound is at least .90, NOT MET when the upper bound is below .90, UNDECIDED at the cap. | 487-488 |
+| (c-i) | Absent: a transfer under C1 at d_in, so the takeover is credited to z_J. The count must be zero over every scored pair. | 489-490 |
+| (c-ii) | Absent: under G at d_in, at readout (10 time units after the final item's onset), a wrong winner. The largest chunk above .2, with ties within 1e-5 counted as the largest, is a chunk of which neither it nor any chunk tied with it is one of P's or L's committed chunks. No chunk above .2 is no winner and does not count; a tie that includes one of P's or L's committed chunks does not count. | 490-493 |
+| (c-iii) | Absent: a foil run, under G at d_in, in which the final item is one item, drawn from the draw's seeded stream, that makes no stored list with P (a pair with no such item has no foil run and is not counted). At readout the largest chunk above .2, with the same tie rule, is a chunk whose item set is not a subset of the presented items (P's items and the foil item), no tied chunk being such a subset. | 493-495 |
+| (c-iv) | Absent: a transfer under G at d_late, the closed window of GM00's 75 ms case. | 496 |
+| Criterion (c), controls | Before any outcome is read: C1 is bit-identical to the same run with the gate option off. The early-winner rate under G and the number of screened-out pairs per draw are reported, because a low rate empties the test. | 498-499 |
+| Outcomes of (c) | In order; the first that applies is the outcome. T0, no outcome: a control fails, or the harness refuses a missing record; fix the harness, never the model, and rerun. T4, not found: no grid delay gives a transfer in at least 95% of scored calibration pairs under G (no d_in exists and the scored run is not made), or the rule stops NOT MET. T2, not credited to z_J: (c-i) is nonzero. T3, wrong winner: (c-ii) or (c-iii) is nonzero. T1w, transfer without a closing window: present MET, (c-i) to (c-iii) zero, and either no d_late exists in the grid or (c-iv) is nonzero. T1, found: present MET and (c-i) to (c-iv) all zero. T5, undecided: the rule reaches the cap undecided with (c-i) to (c-iv) zero. | 501-510 |
+| After an outcome | T5 is reported as undecided, not as a failure. Every outcome closes the transfer question for this RDR. No change to ε, λ, μ, g_X or the grid follows an outcome; a further lever (a reset, a threshold on the read-back signal) is a new RDR. If no d_in exists, the outcome is T4 and Phase 4 runs criterion (a) only. | 512-514, 834-836 |
+| Run command | `lab-remote -c lab-m --fetch target/list-resonance/<tag> -- bash docs/list-resonance/run.sh <tag> 8 <mode> > lab-out/list-resonance-<tag>.log 2>&1`. `docs/list-resonance/run.sh` does not exist yet; it is the declared command and is written in Phase 2. | 849-850 |
+
+## List streams
+
+Three list streams occur in the study, and they are not the same.
+
+Criterion (a), seeds 100 and on. The list stream of RDR-102's runs 1 to 3 is `new SplittableRandom(seed * 0x9E3779B97F4A7C15L + 17)`
+(`docs/list-store-recall/README.md` line 42), the form at `ListRecallStudy.java` line 53 up to commit 7ab218d^. Adjacent seeds give shifted copies of one
+stream, so the 300 lists of the bar are 76 distinct ordered lists over 38 item sets (Key Discovery 16, RDR lines 221 to 223). Commit 7ab218d (lamina-lja)
+changed `ListRecallStudy.lists` to the hashed form, so a harness that calls it today does not reproduce run 3's lists. Criterion (a) compares draw for draw
+with run 3 and needs the unhashed form: the Phase 2 harness carries that stream for (a), or runs at run 3's revision 639fe00. The off-check in
+criterion (a)'s control compares with `run3/draws.tsv` and holds only on the unhashed form.
+
+Criterion (c), seeds 200 and on. The hashed form, which is what `ListRecallStudy.lists` draws today (`ListRecallStudy.java` lines 51 to 59):
+`new SplittableRandom(new SplittableRandom(seed).nextLong())`, the splitmix64 finalizer of the seed. It is not the form of `TransferSpike`
+(`kg14/spike/TransferSpike.java` line 42, `seed * 1_000_003L + 12_345L`). This is stated before any seed from 200 is drawn.
+
+Calibration and criterion (b), seeds 11 to 18. The RDR names the seeds and not a stream. The records it cites for these seeds were made before 7ab218d, on
+the unhashed stream: spikes A to D (revs 8a5cec4, 230084e, bca69e0, 8011685, 4d69d00, each before 7ab218d, and each draws its lists with
+`ListRecallStudy.lists(6, 10, seed)`), Key Discovery 13's 0 of 80, and STORE 2's x recognizing 61 of 80. A rerun of those today draws different lists for
+seeds 11 to 18, so the figures 61 of 80, 17 of 80 and 0 of 80 are properties of the older 80 lists and are not expected to carry over to the new ones. The
+held-out check and the half-of-x rule are relative to STORE 2's x on the same draws, so they are well posed on either stream. Which stream Phase 3 draws
+for 11 to 18 is a harness reading the RDR does not fix; it is listed below and not decided here.
+
+## Spikes
+
+The records the RDR's key discoveries rest on, each with a README and the host and revision it ran at. They ran before this file, on seeds 11 to 18,
+with the harness `docs/list-resonance/spikes/run.sh`.
+
+- [a-gate-readback](spikes/a-gate-readback/README.md): the gated cue read-back (0 of 80), the reason the cue read-back is ungated.
+- [a2-gate-load-hold](spikes/a2-gate-load-hold/README.md): the gated read-back leaves the gradient under-loaded; exact replay by cut time.
+- [b-modulatory-store](spikes/b-modulatory-store/README.md): the modulatory store, reading b2 (Key Discovery 13's comparison).
+- [c-takeover-no-gates](spikes/c-takeover-no-gates/README.md): the takeover window with no gates; the 29 of 40 pairs that pass the screen.
+- [d-x-amplitude](spikes/d-x-amplitude/README.md): X is about 10 times STORE 2's x; recognition through x, the replace feed and the loop feed.
+- [run.sh](spikes/run.sh): the spike runner.
+
+## Readings fixed after acceptance
+
+Empty. Each reading below is recorded here, with the decision bead that made it, before the first run that uses it. Open now, each with no answer:
+
+- The b1 store for twin chunks and unsettled rows (lamina-uii.1.4.3, resolving lamina-chd): the order of twin rows, and the treatment of a row still changing after 60 passes.
+- The scored-pair terms of criterion (c): which runs a miss gets, and what the screen pass rate and the screened-out count are taken over (lamina-uii.1.4.5, resolving the harness half of lamina-slm).
+- The foil of (c-iii): the eligibility predicate, the draw position of the foil item in the seeded stream, and the report that the foil is not vacuous (lamina-uii.1.4.6, resolving the harness half of lamina-8tb).
+- The list stream of seeds 11 to 18 in Phase 3 (see "List streams"): not yet assigned to a bead.
