@@ -32,6 +32,14 @@ import java.util.concurrent.TimeUnit;
  * {@code toCrossing} restarts at the list's crossing step, the steps a hold-out pass counts. Each benchmark
  * writes its own input, the same work on every arm. Not run by surefire; run with
  * {@code java -cp <test classpath> com.hellblazer.lamina.cortical.kg14.Kg14StepBenchmark}.
+ *
+ * <p>RDR-103 Phase 1 Step 3: {@code maxList} 4 builds the field with {@link Kg14Fixture#field} (the probe's weights,
+ * lists to 4: {@code items} 6 is 516 chunks); {@code maxList} 5 builds it with {@link Kg14Description#seeded} at seed 0,
+ * {@link Kg14Params#CHOSEN} and lists to {@link Kg14Params#LIST_CAP}, the route of {@code ListRecallStudy.field}
+ * ({@code items} 6 is 1,236 chunks). The oracle arms run at {@code maxList} 4 only. {@code roleKernelGated} is {@code roleKernel} with {@link Kg14Gates#ON}; the
+ * two are the same step apart from the chunk gate. The lines between the GATES markers are the only ones that name
+ * {@code Kg14Gates}, so a revision before the option can be benchmarked by deleting them
+ * ({@code docs/list-resonance/bench/run.sh}).
  */
 @State(Scope.Thread)
 @BenchmarkMode(Mode.AverageTime)
@@ -49,10 +57,17 @@ public class Kg14StepBenchmark {
     @Param({"1", "3"})
     int batch;
 
+    @Param({"4", "5"})
+    int maxList;
+
     @Param({"full", "toCrossing"})
     String window;
 
     Kg14Circuit circuit;
+    // GATES-BEGIN
+    Kg14Circuit gated;
+    long gatedStep;
+    // GATES-END
     Kg14Circuit learning; // batch 1 only: a law refuses batch above 1 (K60)
     Kg14Oracle oracle;
     Kg14Oracle complement;
@@ -65,11 +80,16 @@ public class Kg14StepBenchmark {
 
     @Setup
     public void setup() {
-        Kg14Description d = Kg14Fixture.field(0, items);
+        Kg14Description d = maxList == Kg14Params.MAX_LIST ? Kg14Fixture.field(0, items)
+                                                           : Kg14Description.seeded(items, 0, Kg14Params.CHOSEN, maxList);
         circuit = new Kg14Circuit(d, batch);
+        // GATES-BEGIN
+        gated = new Kg14Circuit(d, batch, Kg14Gates.ON);
+        // GATES-END
         learning = batch == 1 ? new Kg14Circuit(d, 1, Precision.COMPENSATED) : null;
-        oracle = new Kg14Oracle(d, batch);
-        complement = new Kg14Oracle(d, batch, true);
+        // the oracle does not model lists of 5, so the oracle arms run at maxList 4 only
+        oracle = maxList == Kg14Params.MAX_LIST ? new Kg14Oracle(d, batch) : null;
+        complement = maxList == Kg14Params.MAX_LIST ? new Kg14Oracle(d, batch, true) : null;
         dt = Kg14KitTest.STEP;
         if ("full".equals(window)) {
             runSteps = Kg14Protocol.steps(dt);
@@ -97,6 +117,25 @@ public class Kg14StepBenchmark {
         circuit.step((float) dt);
         return circuit.c(0, 0);
     }
+
+    // GATES-BEGIN
+    /** {@link #roleKernel} with the chunk gates on (RDR-103). */
+    @Benchmark
+    public float roleKernelGated() {
+        if (gatedStep == runSteps) {
+            gated.reset();
+            gatedStep = 0;
+        }
+        float[] in = gated.input();
+        Arrays.fill(in, 0f);
+        for (int b = 0; b < batch; b++) {
+            Kg14Protocol.write(LIST, gatedStep, dt, in, items, b, batch);
+        }
+        gatedStep++;
+        gated.step((float) dt);
+        return gated.c(0, 0);
+    }
+    // GATES-END
 
     /**
      * K60: the same step with eq 12 attached (COMPENSATED), batch 1 only; run with
