@@ -171,3 +171,17 @@ Rule outcome: the maximum settled count is 56 at 1/4, no tie. Nothing is frozen 
 
 The settled reading is this RDR's measure. RDR-102's recognition measure is the first crossing (71 of 80); the RDR's calling the settled reading RDR-102's was the gap lamina-gxc names. The two readings agree at the chosen gain (56 and 59) and part at the extremes: at 1/8 the first crossing counts 72 where the settled chunk counts 36, and at 4 and 8 the first crossing counts none while the settled chunk counts 7 and 32.
 
+### The g_X held-out check (lamina-uii.1.5.3)
+
+Same run as the sweep (the gain was chosen before the held-out draws were read), `docs/list-resonance/calibrate/` (`heldout.tsv`, `calibrate.txt`, `calibrate.out`, `gx.txt`).
+Chosen gain .021125 on seeds 100, 101 and 102 (run 3's unhashed stream, 3 draws of 10 lists; each draw's 10 lists are distinct), recognition only, no replay scored. Rule: at least half of the lists STORE 2's x recognizes on the same draws, both read at the settled chunk.
+
+| seed | lists | X settled | x settled | X first crossing | x first crossing |
+| --- | --- | --- | --- | --- | --- |
+| 100 | 10 | 6 | 8 | 6 | 8 |
+| 101 | 10 | 9 | 8 | 9 | 10 |
+| 102 | 10 | 4 | 6 | 4 | 8 |
+| total | 30 | 19 | 22 | 19 | 26 |
+
+Declared: X settled at least 11 (half of 22). Measured: 19 of 30, against x's 22 settled (86% of x). The check passes. Control: x recognizes 22 held-out lists, so the half is not vacuous. `gx.txt` records the chosen gain as written by the run; it is not the frozen constant, which is lamina-uii.1.5.4. No scored run was made.
+
