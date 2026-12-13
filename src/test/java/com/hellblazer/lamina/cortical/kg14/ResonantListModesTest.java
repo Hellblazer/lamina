@@ -560,4 +560,68 @@ class ResonantListModesTest {
         assertArrayEquals(new int[] {0, 0}, zero, "no gain, no recognition by either reading");
         assertTrue(strong[0] >= 0 && strong[0] <= 2 && strong[1] >= 0 && strong[1] <= 2, "counts are of two lists: " + java.util.Arrays.toString(strong));
     }
+
+    // ------------------------------------------------------------------ lamina-uii.1.5.7: C1 and C0 over the grid, reported only (README, lamina-5ih)
+
+    private static String gridRowOf(String seed, int drawn, int misses, int out, int passed, int[] g, int[] c1, int[] c0, String fates) {
+        StringBuilder b = new StringBuilder(seed + "\t" + drawn + "\t" + misses + "\t" + out + "\t" + passed);
+        for (int[] arm : new int[][] {g, c1, c0}) {
+            for (int v : arm) {
+                b.append('\t').append(v);
+            }
+        }
+        return b.append("\t[[0]]\t").append(fates).toString();
+    }
+
+    /** The grid's header has G's, C1's and C0's transfer columns over the grid, then the lists and the fate of each pair with its prefix length. */
+    @Test
+    void theGridRecordHasConditionsC1AndC0BesideG() {
+        String[] h = ResonantListModes.gridHeader().split("\t");
+        int n = ResonantListModes.GRID.length;
+        assertEquals(5 + 3 * n + 2, h.length);
+        assertEquals("transfer_d0.0", h[5]);
+        assertEquals("c1_transfer_d0.0", h[5 + n]);
+        assertEquals("c0_transfer_d0.0", h[5 + 2 * n]);
+        assertEquals("lists", h[5 + 3 * n]);
+        assertEquals("pair_fates", h[5 + 3 * n + 1]);
+    }
+
+    /**
+     * The report gives each delay's G, C1 and C0 transfers over the scored pairs, and chooses d_in and d_late from G alone: here C1 reaches 95% at delay 0 and
+     * G never does, so there is no d_in. The screen is split by prefix length (spike C's 12/16, 8/13, 9/11 for 2, 3, 4).
+     */
+    @Test
+    void theGridReportChoosesDInFromGAloneAndSplitsTheScreenByPrefixLength() {
+        int n = ResonantListModes.GRID.length;
+        int[] none = new int[n], all = new int[n];
+        java.util.Arrays.fill(all, 4);
+        int[] some = new int[n];
+        java.util.Arrays.fill(some, 2);
+        var rows = java.util.Collections.singletonList(gridRowOf("11", 5, 1, 1, 3, none, all, some, "2:P 3:P 4:S 2:M 3:P").split("\t", -1));
+        String text = ResonantListModes.gridReport(rows);
+        assertTrue(text.contains("delay 0.0: transfer G 0, C1 4, C0 2 of 4 scored"), text);
+        assertTrue(text.contains("no d_in"), "d_in is chosen from G alone: " + text);
+        assertTrue(text.contains("|P| = 2: 1 of 2 drawn passed") && text.contains("|P| = 3: 2 of 2 drawn passed") && text.contains("|P| = 4: 0 of 1 drawn passed"), text);
+        int[] g = new int[n];
+        java.util.Arrays.fill(g, 4);
+        String withD = ResonantListModes.gridReport(java.util.Collections.singletonList(gridRowOf("11", 5, 1, 1, 3, g, none, none, "2:P 3:P 4:S 2:M 3:P").split("\t", -1)));
+        assertTrue(withD.contains("d_in 0.0"), withD);
+    }
+
+    /** probe-grid on one tiny draw runs G, C1 and C0 over the grid and says so. */
+    @Test
+    void aTinyProbeGridReportsC1AndC0BesideG(@TempDir Path out) throws Exception {
+        var text = ResonantListModes.probeGrid(out, 5, new int[] {1}, 2, 1, recall(), GX, SPU);
+        assertTrue(text.contains("transfer G ") && text.contains(", C1 ") && text.contains(", C0 "), text);
+        assertEquals(ResonantListModes.gridHeader().split("\t").length, Files.readAllLines(out.resolve("draws.tsv")).get(1).split("\t", -1).length);
+    }
+
+    /** The grid runs G, C1 and C0 in that column order, each on its own options (C0 is the open loop, the RDR-102 field). */
+    @Test
+    void theGridRunsConditionsGC1AndC0() {
+        assertEquals(ResonantListModes.G, ResonantListModes.GRID_ARMS[0]);
+        assertEquals(ResonantListModes.C1, ResonantListModes.GRID_ARMS[1]);
+        assertEquals(com.hellblazer.lamina.cortical.listparse.ResonantList.Options.OPEN, ResonantListModes.GRID_ARMS[2]);
+        assertTrue(!ResonantListModes.G.equals(ResonantListModes.C1) && !ResonantListModes.C1.equals(ResonantListModes.GRID_ARMS[2]));
+    }
 }

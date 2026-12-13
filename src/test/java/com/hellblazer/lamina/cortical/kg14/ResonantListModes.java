@@ -760,33 +760,91 @@ final class ResonantListModes {
 
     static final String GRID_HEADER_HEAD = "seed\tdrawn\tmisses\tscreened_out\tpassed";
 
+    /** The conditions the grid runs, in column order: G, C1 (z_J held at 1) and C0 (loop open, gates off; its gain is 0, as the probe's C0). */
+    static final ResonantList.Options[] GRID_ARMS = {G, C1, ResonantList.Options.OPEN};
+
     static String gridHeader() {
         StringBuilder h = new StringBuilder(GRID_HEADER_HEAD);
-        for (double d : GRID) {
-            h.append("\ttransfer_d").append(d);
+        for (String arm : new String[] {"", "c1_", "c0_"}) {
+            for (double d : GRID) {
+                h.append('\t').append(arm).append("transfer_d").append(d);
+            }
         }
-        return h.append("\tlists").toString(); // the draw's ten lists, so the record shows which pair stream was drawn
+        return h.append("\tlists\tpair_fates").toString(); // the draw's lists (which pair stream was drawn) and the fate of each pair with its prefix length
     }
 
+    /** {@code leads} at the onset and the readout of a probe: the transfer of (c). */
+    private static boolean transfer(ResonantList.Probed pr, Pairs p, int k) {
+        return ResonantListStudy.leads(pr.atOnset().c(), p.chunksOfP(k)) && ResonantListStudy.leads(pr.atReadout().c(), p.chunksOfL(k));
+    }
+
+    /**
+     * One draw's row: the screen counts, then the transfers of the scored pairs that passed at each grid delay under G (which chooses d_in and d_late), under C1 (z_J held at 1)
+     * and under C0 (loop open, gates off, the RDR-102 field), the last two reported only (README, lamina-uii.1.5.7), then the lists and "len:fate" of each pair (P passed,
+     * S screened out, M miss).
+     */
     static String gridRow(Pairs p, ListRecall r, float gx) {
-        var g = new ResonantList(r, gx, G);
+        var arms = new ResonantList[] {new ResonantList(r, gx, GRID_ARMS[0]), new ResonantList(r, gx, GRID_ARMS[1]), new ResonantList(r, 0f, GRID_ARMS[2])};
         var tally = new ResonantListStudy.Tally();
-        int[] transfers = new int[GRID.length];
+        int[][] transfers = new int[3][GRID.length];
+        StringBuilder fates = new StringBuilder();
         for (int k = 0; k < p.fates().length; k++) {
             tally.pair(p.fates()[k]);
+            fates.append(k == 0 ? "" : " ").append(p.draw().prefixes()[k].length).append(':').append(p.fates()[k] == Fate.PASSED ? 'P' : p.fates()[k] == Fate.SCREENED_OUT ? 'S' : 'M');
             if (p.fates()[k] != Fate.PASSED) {
                 continue;
             }
-            for (int q = 0; q < GRID.length; q++) {
-                var pr = g.probe(p.t().frozen(), p.rows(), p.draw().prefixes()[k], p.finalItem(k), GRID[q], p.spu());
-                transfers[q] += ResonantListStudy.leads(pr.atOnset().c(), p.chunksOfP(k)) && ResonantListStudy.leads(pr.atReadout().c(), p.chunksOfL(k)) ? 1 : 0;
+            for (int a = 0; a < arms.length; a++) {
+                for (int q = 0; q < GRID.length; q++) {
+                    transfers[a][q] += transfer(arms[a].probe(p.t().frozen(), p.rows(), p.draw().prefixes()[k], p.finalItem(k), GRID[q], p.spu()), p, k) ? 1 : 0;
+                }
             }
         }
         StringBuilder row = new StringBuilder(String.format(Locale.ROOT, "%d\t%d\t%d\t%d\t%d", p.draw().seed(), tally.drawn(), tally.misses(), tally.screenedOut(), tally.passed()));
-        for (int t : transfers) {
-            row.append('\t').append(t);
+        for (int[] arm : transfers) {
+            for (int t : arm) {
+                row.append('\t').append(t);
+            }
         }
-        return row.append('\t').append(Arrays.deepToString(p.draw().lists())).toString();
+        return row.append('\t').append(Arrays.deepToString(p.draw().lists())).append('\t').append(fates).toString();
+    }
+
+    /**
+     * The report of the grid from its rows: the screen counts with the split by prefix length, G's transfers per delay with C1's and C0's beside them (reported only), and
+     * d_in and d_late from G's alone.
+     */
+    static String gridReport(List<String[]> rows) {
+        int n = GRID.length, drawn = 0, misses = 0, out_ = 0, passed = 0;
+        int[][] transfers = new int[3][n];
+        int[] byLen = new int[5], passedByLen = new int[5];
+        for (String[] c : rows) {
+            drawn += Integer.parseInt(c[1]);
+            misses += Integer.parseInt(c[2]);
+            out_ += Integer.parseInt(c[3]);
+            passed += Integer.parseInt(c[4]);
+            for (int a = 0; a < 3; a++) {
+                for (int q = 0; q < n; q++) {
+                    transfers[a][q] += Integer.parseInt(c[5 + a * n + q]);
+                }
+            }
+            for (String f : c[5 + 3 * n + 1].split(" ")) {
+                String[] lf = f.split(":");
+                byLen[Integer.parseInt(lf[0])]++;
+                passedByLen[Integer.parseInt(lf[0])] += lf[1].equals("P") ? 1 : 0;
+            }
+        }
+        int scored = misses + passed;
+        double[] d = dInDLate(transfers[0], scored); // d_in and d_late are chosen from G alone
+        StringBuilder text = new StringBuilder(String.format(Locale.ROOT, "drawn pairs %d, misses %d, screened out %d, passed the screen %d (pass rate %.3f of drawn), scored %d%n", drawn, misses, out_, passed,
+                                                             drawn == 0 ? 0.0 : (double) passed / drawn, scored));
+        for (int len = 2; len <= 4; len++) {
+            text.append(String.format(Locale.ROOT, "|P| = %d: %d of %d drawn passed the screen%n", len, passedByLen[len], byLen[len]));
+        }
+        for (int q = 0; q < n; q++) {
+            text.append(String.format(Locale.ROOT, "delay %s: transfer G %d, C1 %d, C0 %d of %d scored%n", GRID[q], transfers[0][q], transfers[1][q], transfers[2][q], scored));
+        }
+        text.append(d[0] < 0 ? "no d_in: outcome T4, the scored run is not made\n" : String.format(Locale.ROOT, "d_in %s, d_late %s%n", d[0], d[1] < 0 ? "none" : d[1]));
+        return text.toString();
     }
 
     /** d_in and d_late by their rules (README "d_in", "d_late") from per-delay transfers over {@code scored} pairs (the misses are non-transfers in the denominator). -1 when none. */
@@ -842,27 +900,9 @@ final class ResonantListModes {
         } finally {
             pool.shutdown();
         }
-        int drawn = 0, misses = 0, out_ = 0, passed = 0;
-        int[] transfers = new int[GRID.length];
-        for (String[] c : log.table()) {
-            drawn += Integer.parseInt(c[1]);
-            misses += Integer.parseInt(c[2]);
-            out_ += Integer.parseInt(c[3]);
-            passed += Integer.parseInt(c[4]);
-            for (int q = 0; q < GRID.length; q++) {
-                transfers[q] += Integer.parseInt(c[5 + q]);
-            }
-        }
-        int scored = misses + passed;
-        double[] d = dInDLate(transfers, scored);
-        StringBuilder text = new StringBuilder(String.format(Locale.ROOT, "drawn pairs %d, misses %d, screened out %d, passed the screen %d (pass rate %.3f of drawn), scored %d%n", drawn, misses, out_, passed,
-                                                             drawn == 0 ? 0.0 : (double) passed / drawn, scored));
-        for (int q = 0; q < GRID.length; q++) {
-            text.append(String.format(Locale.ROOT, "delay %s: transfer %d of %d scored%n", GRID[q], transfers[q], scored));
-        }
-        text.append(d[0] < 0 ? "no d_in: outcome T4, the scored run is not made\n" : String.format(Locale.ROOT, "d_in %s, d_late %s%n", d[0], d[1] < 0 ? "none" : d[1]));
-        Files.writeString(out.resolve("grid.txt"), text.toString());
-        return text.toString();
+        String text = gridReport(log.table());
+        Files.writeString(out.resolve("grid.txt"), text);
+        return text;
     }
 
     // ------------------------------------------------------------------ probe: the scored run

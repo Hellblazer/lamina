@@ -125,6 +125,8 @@ Fixed on 2026-12-13:
 
 - The prefix pairs of the d_in and d_late calibration on seeds 11 to 18 (lamina-usq), fixed on 2026-12-13: they are drawn by spike C's stream (`TransferSpike.pairs`, seed × 1,000,003 + 12,345), so the measured window compares with spike C pair for pair. The pairs of criterion (c) on seeds 200 and on keep the hashed stream.
 
+- C1 and C0 over the delay grid (lamina-uii.1.5.7, lamina-5ih), fixed on 2026-12-13: the delay grid runs conditions C1 (z_J held at 1) and C0 (loop open, gates off) over the same delays and the same scored pairs as G, and reports their transfer rates per delay beside G's. They are reported only. d_in and d_late are chosen from G's transfers alone, by the rules above.
+
 Open: none.
 
 ## Results
