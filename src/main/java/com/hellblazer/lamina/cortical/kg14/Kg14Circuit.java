@@ -14,6 +14,7 @@ import com.hellblazer.lamina.cortical.pathway.FactoredMasking;
 import com.hellblazer.lamina.cortical.pathway.Gated;
 import com.hellblazer.lamina.cortical.pathway.Habituated;
 import com.hellblazer.lamina.cortical.pathway.Hill;
+import com.hellblazer.lamina.cortical.pathway.HillTimesGate;
 import com.hellblazer.lamina.cortical.pathway.InstarLaw;
 import com.hellblazer.lamina.cortical.pathway.LearningLaw;
 import com.hellblazer.lamina.cortical.pathway.Linear;
@@ -65,8 +66,16 @@ import static com.hellblazer.lamina.cortical.pathway.Source.scratch;
  * printed field is the default of every constructor without one, and its trajectory is bit-identical to what it was
  * before the option existed ({@code Kg14BitIdentityTest}).
  *
- * <p>Per-member state is the lower slab {@code [x][y][Z]} then the upper slab {@code [c]}, each laid out
- * {@code [variable][cell]}; the slabs are {@code [variable][cell][batch]}.
+ * <p>The chunk gates ({@link Kg14Gates}, RDR-103 Phase 1) are off in every constructor without one, and the field is
+ * then the print, bit for bit. On, each chunk J carries a habituative gate {@code z_J} of its own activity, {@code
+ * dz_J/dt = eps (1 - z_J) - z_J (lambda [c_J]+ + mu [c_J]+^2)} (GM00 eq A5, constants of eq 7, unscaled by eq 6's
+ * factor 4), and the self-excitation of eq 6 becomes {@code R D |J| f(c_J) z_J}. Departure 1: KG14 prints the self
+ * term ungated, GM00 eq A2 and GK11 eq 17 gate it. Departure 2: the gate's signal is {@code [c]+}. The chunk layer is
+ * z's only writer. A learning law with the gates on is refused (RDR-103 Key Discovery 20).
+ *
+ * <p>Per-member state is the lower slab {@code [x][y][Z]} then the upper slab {@code [c]}, or {@code [c][z]} with the
+ * gates on, each laid out {@code [variable][cell]}; the slabs are {@code [variable][cell][batch]}. c is at offset 0 of
+ * the upper slab either way.
  */
 public final class Kg14Circuit {
 
@@ -90,6 +99,7 @@ public final class Kg14Circuit {
     private final int sFf;
     // upper slab and scratch
     private final int cAt = 0;
+    private final int zcAt; // the chunk gates' first cell when they are on (the upper slab is [c][z]), else unused
     private static final int S_M = 0; // engineering: scratch layout
 
     /** The frozen field: learning off, as before K60. */
@@ -147,6 +157,9 @@ public final class Kg14Circuit {
     public Kg14Circuit(Kg14Description d, int batch, Precision learning, Kg14Selection selection, float alpha,
                        Kg14Gates gates) {
         java.util.Objects.requireNonNull(gates, "gates");
+        if (gates.on() && learning != null) {
+            throw new IllegalArgumentException("the chunk gates are refused with a learning law (RDR-103 Key Discovery 20)");
+        }
         this.gates = gates;
         if (!(alpha > 0f) || Float.isInfinite(alpha)) {
             throw new IllegalArgumentException("alpha " + alpha);
@@ -165,6 +178,7 @@ public final class Kg14Circuit {
         this.zAt = 2 * items; // engineering: slab layout, x then y then Z
         this.lowerState = 3 * items; // engineering: slab layout, x then y then Z
         this.sFf = S_BU + chunks;
+        this.zcAt = chunks; // engineering: slab layout, c then z
         int B = batch, n = items, nc = chunks;
         Kg14Params p = d.params();
 
@@ -195,13 +209,19 @@ public final class Kg14Circuit {
         for (int j = 0; j < nc; j++) {
             selfCoef[j] = Kg14Params.R * Kg14Params.D * d.chunkSize(j); // R D |J|
         }
+        // gates on: the self term R D |J| f(c_J) times z_J (departure 1) and dz_J/dt = eps (1 - z_J) - z_J (lambda [c_J]+ + mu [c_J]+^2), GM00 eq A5, unscaled by eq 6's factor 4
+        boolean gated = gates.on();
+        Term self = gated ? new HillTimesGate(selfCoef, cur(cAt * B), f, zcAt * B) : new Hill(selfCoef, cur(cAt * B), f);
+        Habituated[] chunkGates = gated ? new Habituated[] {new Habituated(gates.eps(), gates.lambda(), gates.mu(), zcAt * B,
+                                                                           cur(cAt * B), Signal.thresholdLinear(0f))}
+                                        : new Habituated[0];
         Layer23 cLayer = new Layer23(cAt * B, nc, new Shunt(Kg14Params.A, 1f, p.f(), Kg14Params.TIME_SCALE, 1f),
-                                     new Term[] {new Linear(Kg14Params.R * Kg14Params.B, otherScratch(S_BU * B)),
-                                                 new Hill(selfCoef, cur(cAt * B), f)},
+                                     new Term[] {new Linear(Kg14Params.R * Kg14Params.B, otherScratch(S_BU * B)), self},
                                      new Term[] {new Linear(p.e() * p.l(), otherScratch(sFf * B)),
                                                  new Linear(p.e() * p.h(), scratch(S_M * B))},
-                                     new Habituated[0], RateGate.none(cur(cAt * B)));
-        CorticalModule upper = new CorticalModule(nc, nc, batch, new Total[0], new WeightedSum[0],
+                                     chunkGates, RateGate.none(cur(cAt * B)));
+        CorticalModule upper = new CorticalModule(gated ? 2 * nc : nc, nc, batch, new Total[0], new WeightedSum[0], // engineering: slab layout, c then z
+
                                                   new Masking[] {selection.masking(new Hill(1f, cur(cAt * B), g), d,
                                                                                    S_M * B)},
                                                   new Layer[] {cLayer});
@@ -229,14 +249,14 @@ public final class Kg14Circuit {
 
     public int chunks() { return chunks; }
 
-    /** Per-member state size: {@code [x][y][Z]} then {@code [c]}. */
-    public int memberState() { return lowerState + chunks; }
+    /** Per-member state size: {@code [x][y][Z]} then {@code [c]}, or {@code [c][z]} with the gates on. */
+    public int memberState() { return lowerState + (gates.on() ? 2 : 1) * chunks; } // engineering: slab layout, c then z
 
     /** The gate option this field was built with. */
     public Kg14Gates gates() { return gates; }
 
-    /** The chunk gate z_J of member b; 1 when the gates are off. */
-    public float chunkGate(int j, int b) { return 1f; }
+    /** The chunk gate z_J of member b (RDR-103); 1 when the gates are off. Z_i of the items is {@link #z}. */
+    public float chunkGate(int j, int b) { return gates.on() ? areas.upper().state()[zcAt * batch + j * batch + b] : 1f; }
 
     public CorticalModule lower() { return areas.lower(); }
 
@@ -250,6 +270,9 @@ public final class Kg14Circuit {
         Arrays.fill(areas.lower().state(), 0f);
         Arrays.fill(areas.upper().state(), 0f);
         areas.lower().fill(zAt * batch, items, 1f);
+        if (gates.on()) {
+            areas.upper().fill(zcAt * batch, chunks, 1f);
+        }
     }
 
     /** One simultaneous explicit Euler step of both areas. */
