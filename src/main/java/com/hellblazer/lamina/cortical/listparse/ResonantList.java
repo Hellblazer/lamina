@@ -84,14 +84,27 @@ public final class ResonantList {
 
     private static final int CAPACITY = 40; // engineering: performances kept per cue, as ListRecall
 
+    /**
+     * g_X, the gain that maps LIST PARSE's layer 4 onto KG14's range (Critical Assumption 9), a calibrated constant: the gain with the most lists recognized on
+     * seeds 11 to 18 over g = .0845 x {1/64 ... 8} (the loop feed with the bottom-up sum and the feedforward off-surround), recognition at the settled chunk (the largest
+     * chunk above .2, 10 time units after the presentation ends), ties to the smaller gain, chosen at .0845 x 1/4 with 56 of 80 lists; it recognized 19 of 30 lists on the held-out
+     * seeds 100 to 102 against STORE 2's x at 22. The records are in docs/list-resonance/calibrate/. The first-crossing reading of RDR-102 is reported beside it, not the rule.
+     */
+    public static final float G_X = 0.021125f; // engineering: calibrated, RDR-103 Phase 3 recognition sweep at the settled chunk, seeds 11 to 18, held-out check seeds 100 to 102
+
     private final ListRecall recall;
     private final float gX;
     private final Options options;
     private final float readBackGate;
 
+    /** The circuit at the calibrated gain {@link #G_X}. */
+    public ResonantList(ListRecall recall, Options options) {
+        this(recall, G_X, options);
+    }
+
     /**
      * @param recall  the cue, the motor side and the item layers' constants, as {@link ListRecall} holds them
-     * @param gX      the gain that maps LIST PARSE's layer 4 onto KG14's range (Critical Assumption 9); no default
+     * @param gX      the gain that maps LIST PARSE's layer 4 onto KG14's range (Critical Assumption 9); tests and the sweep choose their own, the calibrated value is {@link #G_X}
      * @param options the loop, gate and H options
      */
     public ResonantList(ListRecall recall, float gX, Options options) {

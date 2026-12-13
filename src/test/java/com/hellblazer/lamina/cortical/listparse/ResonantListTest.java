@@ -251,6 +251,43 @@ class ResonantListTest {
         assertTrue(strong.first()[0] >= 0 && strong.first()[0] != strong.settled()[0].chunk(), "list 0 crosses on chunk " + strong.first()[0] + " and settles on " + strong.settled()[0].chunk());
     }
 
+    /** lamina-uii.1.5.4: g_X is frozen at the sweep's choice (.0845 x 1/4), equal to the committed record and to the README, and the constructor without a gain uses it. */
+    @Test
+    void theFrozenGainIsTheSweepsChoiceAndTheDefaultConstructorUsesIt() throws Exception {
+        assertEquals((float) (0.0845 * 0.25), ResonantList.G_X, 0f, "the grid value .0845 x 1/4");
+        float recorded = Float.parseFloat(java.nio.file.Files.readString(java.nio.file.Path.of("docs/list-resonance/calibrate/gx.txt")).trim());
+        assertEquals(recorded, ResonantList.G_X, 0f, "gx.txt, the run's record of the chosen gain");
+        String readme = java.nio.file.Files.readString(java.nio.file.Path.of("docs/list-resonance/README.md"));
+        assertTrue(readme.contains("g_X = 0.021125"), "the README states the frozen value");
+        var field = field();
+        int cell = ListStoreTest.chunkOf(field, LISTS[1]);
+        var rows = new ListRecall.Readout[] {new ListRecall.Readout(learned(field, LISTS.length).rows(field.chunkCount(), false), false)};
+        var explicit = new ResonantList(recall(500), ResonantList.G_X, FULL).recall(field, new int[] {cell}, rows, 3, null);
+        var byDefault = new ResonantList(recall(500), FULL).recall(field, new int[] {cell}, rows, 3, null);
+        assertTrue(Arrays.deepEquals(explicit, byDefault), "the default constructor is the frozen gain");
+        // the gain acts on the settle and probe paths (X into the chunk cells); the readings of the default constructor are those of G_X, bit for bit
+        var viaDefault = new ResonantList(recall(500), CLOSED_ONLY).settleBoth(field, LISTS, 500);
+        var viaGain = new ResonantList(recall(500), ResonantList.G_X, CLOSED_ONLY).settleBoth(field, LISTS, 500);
+        for (int b = 0; b < LISTS.length; b++) {
+            assertArrayEquals(viaGain.settled()[b].c(), viaDefault.settled()[b].c(), 0f, "settled c, list " + b);
+        }
+        assertTrue(!Arrays.equals(viaGain.settled()[0].c(), new ResonantList(recall(500), 0.5f, CLOSED_ONLY).settleBoth(field, LISTS, 500).settled()[0].c()), "another gain reads differently, so the comparison discriminates");
+        assertTrue(explicit[0][0].length > 0, "and the cue performs something, so the comparison is not between two silences");
+    }
+
+    /** The first crossing of a list does not depend on the other members of the batch: the same list alone settles and crosses as it does in the batch. */
+    @Test
+    void settleBothReadsEachMemberOnItsOwn() {
+        var field = field();
+        var rl = new ResonantList(recall(500), 10f, CLOSED_ONLY);
+        var batch = rl.settleBoth(field, LISTS, 500);
+        for (int b = 0; b < LISTS.length; b++) {
+            var alone = rl.settleBoth(field, new int[][] {LISTS[b]}, 500);
+            assertEquals(batch.first()[b], alone.first()[0], "first crossing of list " + b);
+            assertEquals(batch.settled()[b].chunk(), alone.settled()[0].chunk(), "settled chunk of list " + b);
+        }
+    }
+
     /**
      * Test 6, RDR lines 394 to 397 and 808 (the sweep) and Test Plan line 878: the scorer reads each list at the settled chunk, the largest chunk
      * above .2 at 10 time units after the presentation ends. It reads at that step, reads the largest chunk and no other, and reads no chunk when

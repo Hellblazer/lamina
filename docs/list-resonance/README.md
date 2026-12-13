@@ -185,3 +185,9 @@ Chosen gain .021125 on seeds 100, 101 and 102 (run 3's unhashed stream, 3 draws 
 
 Declared: X settled at least 11 (half of 22). Measured: 19 of 30, against x's 22 settled (86% of x). The check passes. Control: x recognizes 22 held-out lists, so the half is not vacuous. `gx.txt` records the chosen gain as written by the run; it is not the frozen constant, which is lamina-uii.1.5.4. No scored run was made.
 
+### g_X frozen (lamina-uii.1.5.4)
+
+g_X = 0.021125 (.0845 x 1/4), the gain chosen by the sweep above and passed by the held-out check. It is `ResonantList.G_X`, a calibrated constant marked with its rule (recognition at the settled chunk, seeds 11 to 18, held-out check seeds 100 to 102); `ResonantList(ListRecall, Options)` uses it and the constructor with a gain stays for tests and the sweep.
+Rule: g = .0845 x {1/64 ... 8}, the loop feed with the bottom-up sum and the feedforward off-surround, the largest chunk above .2 at 10 time units after the presentation ends, ties to the smaller gain. Recognition through X at g_X: 56 of 80 settled on seeds 11 to 18 (56 distinct ordered lists, 38 distinct item sets), beside STORE 2's x at 61; 19 of 30 on the held-out seeds 100 to 102, beside x at 22. Records: `docs/list-resonance/calibrate/`.
+Harness runs of the bar and the probe take it as `GX=0.021125` (`-Dresonance.gx`); the harness still refuses to run without it.
+
