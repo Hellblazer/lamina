@@ -11,7 +11,8 @@ RDR-102 closed the store and recall of lists with the loop open: layer 6 does no
 habituative gate z_J on its self-excitation and on its read-back into LIST PARSE's layer 6. The study asks three things. Does recall of RDR-102's bar
 still hold with the loop closed (criterion a)? Does the modulatory top-down keep the stored rows selective (criterion b)? When a list is presented as a
 prefix P and then a final item, does the chunk of P give way to the chunk of the longer list L after a delay, and only in the window the gate opens
-(criterion c)?
+(criterion c)? The scoring reads two snapshots of the chunk field, at the final item's onset and at readout. They show whether P led at the first and L at the second;
+they do not show a trajectory, so a transfer is not by itself a finding that P "gives way after a delay".
 
 ## Fixed for the study
 
