@@ -192,6 +192,37 @@ record says it. Assumed means no measurement or source settles it yet.
     334-342) did not expect the term's reading "to decide the outcome" there. Those runs are at the print's own gate (peak C under 2.5e-7,
     `docs/masking-field/listparse-selectivity.md`, "Repeated presentation, naive weights"), the case not run here. So the failure measured here is
     a different mechanism from RDR-099's, and RDR-099's reset result bears on the unrun print-gate case, where it found no takeoff.
+14. Verified (spike, `docs/list-store-recall/spikes/a7-cue-form/`, commit 9765792, seeds 11 to 18, 80 lists). The form of the cue's input does
+    not decide the result. Three forms were run: the shunted cue of the design, `4 dc/dt += (1 - c) I`; an additive cue, `4 dc/dt += I`; and the
+    shunted cue together with eq 6's off-surround term `E (c_K + F) L I` applied to every other chunk. All three give the same exact count in every
+    draw at every cue size: 0 of 80 up to I = 3e-7, 44 of 80 at 1e-6, 80 of 80 from 3e-6 to 100 (held noise 30, 79 and 80 of 80 at the last three
+    sizes). The forms do change c: at I = 1 the additive cue lifts the cued cell to .973 against .957, and the off-surround form drives the other
+    chunks to -9.7 against -2.8. Replay does not see this, because f1 of eq 4 is saturated for any c above 1e-5. A form that divides the cue's own
+    drive by the cell's off-surround was not run.
+15. Verified (spike, `docs/list-store-recall/spikes/a8-splitting/`, commit 7bb6360, seeds 11 to 18, 139 chunks cued per readout). Adding eq 3's
+    read-back term to layer 6 by splitting, as recall does, and adding it inside layer 6's own Euler step give the same performed sequence for
+    every chunk, in the M, M = 0 and held-noise readouts, at 2000 and at 4000 steps per unit. Layer 6 differs by at most 3.2e-5 at the declared
+    step and 1.6e-5 at half the step, so the difference is first order in dt. The circuit's own step error is larger: 9.5e-4 between dt and dt/2 in
+    either variant. A reference integration at a much finer step was not run.
+16. Verified (spike, `docs/list-store-recall/spikes/a10-carry-over/`, commit 4fed004, seeds 11 to 18, 80 lists). Each store presentation must
+    start from rest. With working memory and the chunk layer carried over from the previous presentation, 8 of 80 lists replay exactly: the first
+    list of each draw, which starts from rest either way. The other 72 rows differ from the from-rest rows by 1.03 to 2.17 times the largest tap;
+    71 of them perform an item that is not on the list, as when `[5, 2, 0]` performs `[2, 5, 3, 0, 4]`. The X-Y loop at b = .7 keeps earlier items,
+    so the time average of Y includes them. This is the failure of RDR-099's Gap 4, here with eq 3's term off. The learner with carry-over and the
+    print's gate with the term on were not run.
+17. Refuted in part (spike, `docs/list-store-recall/spikes/a11-field-n7/`, commit 9abd46c, seeds 11 to 18, 80 lists). At n = 7 items (3,619 chunks)
+    replay holds and the learner's settling does not. All 80 lists replay exactly, with held noise too, and neither control performs. But 3 of 8
+    draws reach the cap of 40 passes without settling, against a declared limit of 1; they commit 59 to 79 chunks, against 21 to 35 in the five
+    draws that settle in 8 to 16 passes, and every committed chunk replays its list. Why the learner does not settle is not examined: the settling
+    rule may be too strict for the larger field, or the learner may commit sibling chunks without end. The declared bar was not run at n = 7. At
+    n = 8 (8,800 chunks) no draw finished in 2 h 14 min on 8 threads; the run was stopped and there is no record (`a11-field-n8/`, commit 36cfcb8).
+18. Verified (spike, `docs/list-store-recall/run4/`, commits a6d61b3 and 69ffc76, rev d88fdbd). Run 4 repeats the bar after bead lamina-lja hashed
+    the list seed (commit 7ab218d, `new SplittableRandom(new SplittableRandom(seed).nextLong())`). The protocol, circuit and seeds 100 to 129 are
+    unchanged. 300 of 300 lists replay exactly, [.959, 1.000] at z 3.582, met at block 3; held noise 300 of 300; neither control performs; no draw
+    is unsettled, with 5 to 37 passes of 40. The 300 lists are now 221 distinct ordered lists over 55 item sets, about the 223 that independent
+    draws give on average (only 30 ordered lists of 2 items exist). This closes the repeated-list caveat of Key Discoveries 1 to 3. Runs 1 to 3,
+    the sweep, the top-down record and the spikes of Key Discoveries 14 to 17 were made on the earlier seeding, so reproducing them needs the
+    revision each was made at.
 
 ### Critical Assumptions
 
@@ -213,12 +244,12 @@ them by that number.
   (`sweep3/sweep.out`, seeds 11 to 18, not among the bar's seeds).
 - [x] 6. b = .7 is the coupling that holds the read-back. **Status**: Verified (Key Discovery 5). **Method**: Spike (sweep; Fig 12b check in
   `listparse-2008-port.md`).
-- [ ] 7. The cue enters KG14's eq 6 as an external input, `4 dc/dt += (1 - c) I`, added by operator splitting. **Status**: Assumed. The print
-  has no input slot in eq 5 and none that this design adds to eq 6 (the code comment cites eq 6's `4 dc/dt`). The plateau is measured, the form
-  of the input is an engineered reading. **Method**: Docs Only.
-- [ ] 8. Eq 3's read-back term enters layer 6's shunting drive as `Y_i += dt (1 - Y_i) Σ_j f1(c_j) M_ji`, by splitting at each step. **Status**:
-  Assumed. The print's drive form is documented. The split is not checked against a continuous integration of the same drive. **Method**:
-  Docs Only.
+- [x] 7. The cue enters KG14's eq 6 as an external input, `4 dc/dt += (1 - c) I`, added by operator splitting. **Status**: Verified (Key
+  Discovery 14). The print has no input slot in eq 5 and none that this design adds to eq 6, so the form is an engineered reading; an additive
+  cue and an off-surround-gated cue give the same replay and the same weak-cue edge. **Method**: Spike (`spikes/a7-cue-form/`).
+- [x] 8. Eq 3's read-back term enters layer 6's shunting drive as `Y_i += dt (1 - Y_i) Σ_j f1(c_j) M_ji`, by splitting at each step. **Status**:
+  Verified (Key Discovery 15) against the same drive inside layer 6's Euler step; a finer reference integration was not run. **Method**: Spike
+  (`spikes/a8-splitting/`).
 - [!] 9. Omitting eq 3's top-down term while a list is learned (the reading of G08's "novel sequences" sentence, Key Discovery 12) leaves the learned
   rows unchanged for the lists here. **Status**: Refuted (Key Discovery 13), in this regime: the feed was f1 of at least .999999 from step 0,
   the rows were iterated over 11 to 15 presentations until they settled, and with the term on the rows differ by 2.7 to 3.5 times the largest tap in
@@ -228,10 +259,11 @@ them by that number.
   measured here is a different mechanism, which the run does not isolate. The design stands on
   the omission as an engineered departure (Engineered departures, 3), not as a neutral reading. **Method**: Spike
   (`docs/list-store-recall/topdown/`).
-- [ ] 10. Rest between learning presentations, from rest, is needed for this circuit. **Status**: Assumed. RDR-099 measured the phantom-item failure
-  with carry-over on another field (P4), not on this circuit. **Method**: Docs Only.
-- [ ] 11. The result holds beyond the field of 6 items and 10 lists per draw, and for lists of 5 on fields larger than n = 6. **Status**: Assumed.
-  Only n = 6 was run. **Method**: Docs Only.
+- [x] 10. Rest between learning presentations, from rest, is needed for this circuit. **Status**: Verified (Key Discovery 16): with carry-over,
+  8 of 80 lists replay. **Method**: Spike (`spikes/a10-carry-over/`).
+- [!] 11. The result holds beyond the field of 6 items and 10 lists per draw, and for lists of 5 on fields larger than n = 6. **Status**: Refuted
+  in part (Key Discovery 17). At n = 7 every list replays, but 3 of 8 draws do not settle within the cap; n = 8 did not finish. The bar's claim
+  stays at n = 6. **Method**: Spike (`spikes/a11-field-n7/`, `spikes/a11-field-n8/`).
 - [x] 12. The field's gains, calibrated on lists of up to 4 items, serve lists of 5 at n = 6. **Status**: Verified (the bar's lists of 5 are exact in
   runs 2 and 3). Any other n is assumption 11. **Method**: Spike.
 
@@ -339,7 +371,7 @@ Each departure is a reading or a choice the printed model does not give. Each is
    term on at full f1 it fails (Key Discovery 13); at the print's gate it was not run.
 3. The presentation that teaches M omits the top-down term. G08 omits it in Figs 6 to 9, which are performance simulations on novel sequences and
    not a store; whether it omits it elsewhere is unsettled (Key Discovery 12), so G08 is no authority for a store here and the omission is this design's
-   choice. Every presentation starts from rest, which keeps working-memory carry-over out of the next presentation (Critical Assumption 10). With the
+   choice. Every presentation starts from rest, which keeps working-memory carry-over out of the next presentation (Critical Assumption 10, verified in Key Discovery 16). With the
    term off no learned row can enter Y: `ListStore.fixedPoint` builds a fresh circuit and calls `circuit.reset()` on each call
    (`ListStore.java` lines 177-179), and the route by which a row enters Y, `y[items + i] += dt * (1f - y[items + i]) * f1 * row[i]` (line 201),
    exists only under `learnTopDown`. The omission is not neutral: with the
@@ -351,7 +383,7 @@ Each departure is a reading or a choice the printed model does not give. Each is
    measured here is a different mechanism, and the print-gate case is unrun. Departures 1 to 3 depend on one another: departure 1 holds the chunk's gate fully open over the window, and departure 2's one-shot fixed
    point holds because Y does not depend on M, which is the case with the term off; with the term on at full f1 it fails (Key Discovery 13), and at the print's
    gate it was not run.
-4. The cue is an external input applied by splitting, because eq 5 has no input slot. The form of the input is Critical Assumption 7.
+4. The cue is an external input applied by splitting, because eq 5 has no input slot. The form of the input is Critical Assumption 7; three forms give the same replay (Key Discovery 14).
 5. Eq 3's term is added to layer 6 by operator splitting, with the KG14 chunk cell's activity as the argument of f1. LIST PARSE's own chunk layer
    is not used in recall. The cell that learned a row is the cell that reads it. The first design used the other route and is in Alternatives
    Considered (Alternative 6).
@@ -493,7 +525,8 @@ has no item-set lookup and a cue plateau from 1e-5 to 100 (Key Discovery 4). Run
   item set in another order it is replaced without notice (`ListStore.put`), which the study cannot reach: a chunk carries one tag, and `learnStore` learns each chunk once (`ListRecallStudy.java` lines 206-229).
 - The rows were learned with eq 3's term off. Turning the term on during the store, at full f1, gave rows under which 0 of 80 lists replay exactly (Key
   Discovery 13); at the print's gate it was not run.
-- The bar is measured on n = 6 items. Other field sizes are not measured (Critical Assumption 11).
+- The bar is measured on n = 6 items. At n = 7 replay holds on the calibration seeds, but the learner does not settle in 3 of 8 draws, and n = 8
+  did not finish (Critical Assumption 11, Key Discovery 17).
 - The store and recall run in float with no measured change in result (Key Discovery 3), and the step loops allocate nothing (Key Discovery 8).
 - The store's gate is the learner's commitment. Any change to the learner changes which chunk learns a list, and so changes the bar. The bar must be
   rerun after such a change (Day 2 Operations).
@@ -686,8 +719,8 @@ contradiction was found among the sites this revision touched; the rest of the d
 ### Assumption Verification
 
 Each verified assumption rests on the run, test or source reading named in its line. The bar's three records are the full-bar evidence. The
-assumed readings (the input's form, the splitting, rest between presentations, and scope beyond n = 6) are not measured
-here, and they limit the claim to the declared protocol; the RDR does not extend the claim past it. The top-down omission was measured and refuted as a
+input's form, the splitting and rest between presentations were assumed at acceptance and were verified afterwards by spikes (Key Discoveries 14
+to 16). Scope beyond n = 6 was refuted in part (Key Discovery 17), so the claim stays at the declared protocol at n = 6. The top-down omission was measured and refuted as a
 neutral reading: the design needs the term off during learning (Key Discovery 13), within the limits that discovery states.
 
 #### API Verification
@@ -761,3 +794,4 @@ RDR says so rather than adding fields beyond it.
 - 2026-12-12: Gate round 1 — PASSED (0 Critical, 8 Significant, 0 ship-blocker(s)); blob `f4d8f2e1addc`; critique `dyad_rdr/102-gate-critique-2026-12-12-r1`.
 - 2026-12-12: Gate round 2 — PASSED (0 Critical, 3 Significant, 0 ship-blocker(s)); blob `e77cd86c259a`; critique `dyad_rdr/102-gate-critique-2026-12-12-r2`.
 - 2026-12-12: post-accept wording fixes for gate round 2 Issues 1-3 and fix-check observations (lamina-qio, lamina-lja); no decision changed.
+- 2026-12-13: spike results on Critical Assumptions 7, 8, 10 and 11 and run 4 added as Key Discoveries 14 to 18 (T2 `dyad_rdr/102-research-12`, -13, -15, -16, -17; lamina-qio, lamina-lja). Assumptions 7, 8 and 10 verified; assumption 11 refuted in part, since at n = 7 the learner does not settle in 3 of 8 draws. No decision changed.
