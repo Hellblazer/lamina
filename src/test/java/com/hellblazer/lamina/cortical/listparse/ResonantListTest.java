@@ -226,6 +226,32 @@ class ResonantListTest {
     }
 
     /**
+     * lamina-gxc: the first crossing (RDR-102's recognition measure) is read from the same run as the settled chunk. The settled readings are those of
+     * {@code settle}; a weak gain crosses nothing; a list whose settled reading is a chunk has crossed by then; and the crossing chunk is the largest chunk at the
+     * first step above .2, which need not be the settled chunk.
+     */
+    @Test
+    void settleBothReadsTheFirstCrossingBesideTheSettledChunk() {
+        var field = field();
+        var base = recall(500);
+        var weak = new ResonantList(base, 1e-9f, CLOSED_ONLY).settleBoth(field, LISTS, 500);
+        var rl = new ResonantList(base, 10f, CLOSED_ONLY);
+        var strong = rl.settleBoth(field, LISTS, 500);
+        var plain = rl.settle(field, LISTS, 500);
+        for (int b = 0; b < LISTS.length; b++) {
+            assertEquals(-1, weak.first()[b], "a weak gain crosses nothing, list " + b);
+            assertEquals(plain[b].chunk(), strong.settled()[b].chunk(), "the settled reading is settle's, list " + b);
+            assertArrayEquals(plain[b].c(), strong.settled()[b].c(), 0f, "the settled c is settle's, list " + b);
+            if (strong.settled()[b].chunk() >= 0) {
+                assertTrue(strong.first()[b] >= 0, "a list settled on a chunk crossed .2 on the way, list " + b);
+            }
+        }
+        // at this gain the field commits to a chunk early on lists 1 to 3 that it has left by the settled reading, and list 0 crosses on another chunk than it settles on
+        assertTrue(strong.first()[1] >= 0 && strong.settled()[1].chunk() == -1, "list 1 crossed and then left: first " + strong.first()[1]);
+        assertTrue(strong.first()[0] >= 0 && strong.first()[0] != strong.settled()[0].chunk(), "list 0 crosses on chunk " + strong.first()[0] + " and settles on " + strong.settled()[0].chunk());
+    }
+
+    /**
      * Test 6, RDR lines 394 to 397 and 808 (the sweep) and Test Plan line 878: the scorer reads each list at the settled chunk, the largest chunk
      * above .2 at 10 time units after the presentation ends. It reads at that step, reads the largest chunk and no other, and reads no chunk when
      * none is above .2. A weak gain leaves every chunk below .2 and a strong one puts some above; that pins the reading, not the recognition rate.

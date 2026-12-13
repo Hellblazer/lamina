@@ -225,7 +225,7 @@ public final class XAmplitudeSpike {
     }
 
     /** x, open loop, the readings of the loop's runs on KG14's own clock: argmax above .2 at 1.5 L, 1.5 L + 10 and 30 units, counted when it carries the list's identity. */
-    static int[] settledBaseline(ListRecallStudy.Trained t) {
+    public static int[] settledBaseline(ListRecallStudy.Trained t) {
         int n = t.items(), k = t.lists().length;
         var kg = new Kg14Circuit(t.frozen(), k, Kg14Selection.PRINTED);
         kg.reset();

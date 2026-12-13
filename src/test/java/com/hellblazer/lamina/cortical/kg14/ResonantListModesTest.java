@@ -521,4 +521,43 @@ class ResonantListModesTest {
         String[] row = Files.readAllLines(out.resolve("draws.tsv")).get(1).split("\t", -1);
         assertEquals(java.util.Arrays.deepToString(ResonantListStudy.spikeCPairs(5, 2, 1).lists()), row[row.length - 1], "probe-grid draws spike C's pairs on a calibration seed");
     }
+
+    // ------------------------------------------------------------------ lamina-gxc: the settled chunk and the first crossing, side by side
+
+    /** The sweep reports both readings for X and for STORE 2's x, and the held-out check reads x the way X is read: the settled chunk, not the first crossing that train counts. */
+    @Test
+    void calibrateReadsXAndXSettledAndByFirstCrossingAndChecksTheHeldOutOnTheSettledReading(@TempDir Path out) throws Exception {
+        var text = ResonantListModes.calibrate(out, 6, 3, new int[] {1}, new int[] {13}, new double[] {.25, 1}, 1, recall());
+        var t = ListRecallStudy.train(6, 13, ResonantListModes.calibrationLists(6, 3, 13));
+        int[] x = ResonantListModes.xRecognized(t);
+        assertEquals(com.hellblazer.lamina.cortical.listparse.spike.XAmplitudeSpike.settledBaseline(t)[1], x[0], "x settled is spike D's settled baseline");
+        assertEquals(java.util.stream.IntStream.range(0, 3).map(i -> t.recognized()[i] ? 1 : 0).sum(), x[1], "x first crossing is what train counts");
+        assertEquals(2, x[0], "on this draw (6 items, 3 lists, seed 13) x settles on 2 lists and crosses on 3: the two readings differ");
+        assertEquals(3, x[1]);
+        assertTrue(text.contains(x[0] + " through x settled (" + x[1] + " first crossing)"), text);
+        String[] header = Files.readAllLines(out.resolve("sweep.tsv")).get(0).split("\t");
+        assertEquals("recognized_settled", header[2]);
+        assertEquals("recognized_first_crossing", header[3]);
+        String[] held = Files.readAllLines(out.resolve("heldout.tsv")).get(1).split("\t");
+        assertEquals(x[0], Integer.parseInt(held[4]), "heldout.tsv: x settled");
+        assertEquals(x[1], Integer.parseInt(held[5]), "heldout.tsv: x first crossing");
+        assertTrue(Files.readAllLines(out.resolve("x.tsv")).stream().anyMatch(l -> l.startsWith("sweep\t1\t")), "x.tsv has the sweep draws");
+    }
+
+    /** The held-out check reads the settled counts: X at 1 of x's 2 passes by settled (half of 2), and fails against x's 3 first crossings. */
+    @Test
+    void theHeldOutCheckComparesTheSettledCounts() {
+        assertTrue(ResonantListModes.heldPass(new int[] {1, 3}, new int[] {2, 3}));
+        assertTrue(!ResonantListModes.heldPass(new int[] {1, 3}, new int[] {4, 1}), "1 of x's 4 settled is under half, whatever the first crossings say");
+    }
+
+    /** X, read both ways on one run: the settled count never exceeds the lists, and a list counted settled has crossed. */
+    @Test
+    void recognizedReadsTheSettledChunkAndTheFirstCrossingOfOneRun() {
+        var t = ListRecallStudy.train(5, 1, ResonantListModes.calibrationLists(5, 2, 1));
+        int[] strong = ResonantListModes.recognized(t, new com.hellblazer.lamina.cortical.listparse.ResonantList(recall(), 10f, new com.hellblazer.lamina.cortical.listparse.ResonantList.Options(true, com.hellblazer.lamina.cortical.kg14.Kg14Gates.OFF, false)), SPU);
+        int[] zero = ResonantListModes.recognized(t, new com.hellblazer.lamina.cortical.listparse.ResonantList(recall(), 0f, new com.hellblazer.lamina.cortical.listparse.ResonantList.Options(true, com.hellblazer.lamina.cortical.kg14.Kg14Gates.OFF, false)), SPU);
+        assertArrayEquals(new int[] {0, 0}, zero, "no gain, no recognition by either reading");
+        assertTrue(strong[0] >= 0 && strong[0] <= 2 && strong[1] >= 0 && strong[1] <= 2, "counts are of two lists: " + java.util.Arrays.toString(strong));
+    }
 }

@@ -517,14 +517,37 @@ final class ResonantListModes {
 
     // ------------------------------------------------------------------ calibrate
 
-    /** Lists recognized: the largest chunk above .2, 10 time units after the presentation ends, carries the list's identity (README "g_X sweep"). */
-    static int recognized(ListRecallStudy.Trained t, ResonantList rl, int spu) {
-        var rd = rl.settle(t.frozen(), t.lists(), spu);
-        int c = 0;
-        for (int i = 0; i < rd.length; i++) {
-            c += rd[i].chunk() >= 0 && t.tagOf()[rd[i].chunk()] == i ? 1 : 0;
+    /**
+     * Lists recognized through the loop feed, read two ways on one run: {@code [0]} the settled chunk, the largest chunk above .2 ten time units after the presentation
+     * ends and carrying the list's identity (this RDR's measure, README "g_X sweep"); {@code [1]} the first crossing, the largest chunk at the first step above .2
+     * (RDR-102's measure, 71 of 80 for STORE 2's x; lamina-gxc).
+     */
+    static int[] recognized(ListRecallStudy.Trained t, ResonantList rl, int spu) {
+        var both = rl.settleBoth(t.frozen(), t.lists(), spu);
+        int settled = 0, first = 0;
+        for (int i = 0; i < t.lists().length; i++) {
+            var rd = both.settled()[i];
+            settled += rd.chunk() >= 0 && t.tagOf()[rd.chunk()] == i ? 1 : 0;
+            first += both.first()[i] >= 0 && t.tagOf()[both.first()[i]] == i ? 1 : 0;
         }
-        return c;
+        return new int[] {settled, first};
+    }
+
+    /**
+     * STORE 2's x on a draw, read the two ways of {@link #recognized}: {@code [0]} the settled chunk, as {@code XAmplitudeSpike.settledBaseline} reads it (the largest chunk
+     * above .2 at 1.5 L + 10 units on KG14's own clock, 61 of 80 on seeds 11 to 18 in spike D), {@code [1]} the first crossing that {@code train} counts as {@code recognized}.
+     */
+    static int[] xRecognized(ListRecallStudy.Trained t) {
+        int first = 0;
+        for (boolean b : t.recognized()) {
+            first += b ? 1 : 0;
+        }
+        return new int[] {com.hellblazer.lamina.cortical.listparse.spike.XAmplitudeSpike.settledBaseline(t)[1], first};
+    }
+
+    /** The held-out check on the {settled, first crossing} counts of X and of x: it reads the settled chunk of both, the reading the sweep chose the gain on. */
+    static boolean heldPass(int[] throughX, int[] throughx) {
+        return heldOutPasses(throughX[0], throughx[0]);
     }
 
     /** The gain with the most lists recognized; a tie goes to the smaller gain (README "g_X sweep"). */
@@ -579,19 +602,31 @@ final class ResonantListModes {
             var loopOnly = new ResonantList.Options(true, Kg14Gates.OFF, false);
             int zero = 0;
             for (var t : draws) {
-                zero += recognized(t, new ResonantList(r, 0f, loopOnly), r.stepsPerUnit());
+                int[] z = recognized(t, new ResonantList(r, 0f, loopOnly), r.stepsPerUnit());
+                zero += z[0] + z[1];
             }
             if (zero != 0) {
-                throw new ControlFailure("calibrate control: " + zero + " lists recognized at g_X = 0; the recognition reading is not read from the field's response to X, no outcome is read");
+                throw new ControlFailure("calibrate control: " + zero + " lists recognized at g_X = 0 (settled plus first crossing); the recognition reading is not read from the field's response to X, no outcome is read");
             }
-            int xRecognized = 0, heldLists = 0;
+            int[] xHeld = new int[2];
+            int heldLists = 0;
+            StringBuilder xrows = new StringBuilder("set\tseed\tlists\tx_settled\tx_first_crossing\n");
+            int[] xSweep = new int[2];
+            for (var t : draws) {
+                int[] x = xRecognized(t);
+                xSweep[0] += x[0];
+                xSweep[1] += x[1];
+                xrows.append(String.format(Locale.ROOT, "sweep\t%d\t%d\t%d\t%d%n", t.seed(), t.lists().length, x[0], x[1]));
+            }
             for (var t : heldDraws) {
-                for (boolean b : t.recognized()) {
-                    xRecognized += b ? 1 : 0;
-                }
+                int[] x = xRecognized(t);
+                xHeld[0] += x[0];
+                xHeld[1] += x[1];
                 heldLists += t.lists().length;
+                xrows.append(String.format(Locale.ROOT, "held-out\t%d\t%d\t%d\t%d%n", t.seed(), t.lists().length, x[0], x[1]));
             }
-            if (xRecognized == 0) {
+            Files.writeString(out.resolve("x.tsv"), xrows.toString());
+            if (xHeld[0] == 0) {
                 heldOutPasses(0, 0); // T0 before the sweep is read
             }
             List<int[][]> drawnLists = new ArrayList<>();
@@ -599,36 +634,47 @@ final class ResonantListModes {
                 drawnLists.add(t.lists());
             }
             String distinctLists = distinct(drawnLists); // every rate on seeds 11 to 18 is reported beside it
-            StringBuilder tsv = new StringBuilder("multiple\tg\trecognized\tper_seed\tdistinct_lists\n");
+            int sweepLists = draws.stream().mapToInt(t -> t.lists().length).sum();
+            StringBuilder tsv = new StringBuilder("multiple\tg\trecognized_settled\trecognized_first_crossing\tper_seed_settled\tper_seed_first_crossing\tlists\tdistinct_lists\n");
             double[] gains = new double[multiples.length];
-            int[] totals = new int[multiples.length];
+            int[] totals = new int[multiples.length], firsts = new int[multiples.length];
             int at = 0;
             for (double mult : multiples) {
                 float g = (float) (X_RULE * mult);
-                List<Future<Integer>> fs = new ArrayList<>();
+                List<Future<int[]>> fs = new ArrayList<>();
                 for (var t : draws) {
                     fs.add(pool.submit(() -> recognized(t, new ResonantList(r, g, loopOnly), r.stepsPerUnit())));
                 }
-                int total = 0;
-                StringBuilder per = new StringBuilder();
+                int total = 0, first = 0;
+                StringBuilder per = new StringBuilder(), perFirst = new StringBuilder();
                 for (var f : fs) {
-                    total += f.get();
-                    per.append(f.get()).append(' ');
+                    total += f.get()[0];
+                    first += f.get()[1];
+                    per.append(f.get()[0]).append(' ');
+                    perFirst.append(f.get()[1]).append(' ');
                 }
-                tsv.append(String.format(Locale.ROOT, "%s\t%.6g\t%d\t%s\t%s%n", mult, g, total, per.toString().trim(), distinctLists));
+                tsv.append(String.format(Locale.ROOT, "%s\t%.6g\t%d\t%d\t%s\t%s\t%d\t%s%n", mult, g, total, first, per.toString().trim(), perFirst.toString().trim(), sweepLists, distinctLists));
                 gains[at] = g;
-                totals[at++] = total;
+                firsts[at] = first;
+                totals[at++] = total; // the gain is chosen on the settled count, this RDR's measure; the first crossing is reported beside it
             }
             double bestG = chooseGain(gains, totals);
             int best = Arrays.stream(totals).max().orElse(-1);
             Files.writeString(out.resolve("sweep.tsv"), tsv.toString());
-            int heldTotal = 0;
+            int[] heldX = new int[2];
+            StringBuilder hrows = new StringBuilder("seed\tlists\tX_settled\tX_first_crossing\tx_settled\tx_first_crossing\tdistinct_lists\n");
             for (var t : heldDraws) {
-                heldTotal += recognized(t, new ResonantList(r, (float) bestG, loopOnly), r.stepsPerUnit());
+                int[] rx = recognized(t, new ResonantList(r, (float) bestG, loopOnly), r.stepsPerUnit()), xx = xRecognized(t);
+                heldX[0] += rx[0];
+                heldX[1] += rx[1];
+                hrows.append(String.format(Locale.ROOT, "%d\t%d\t%d\t%d\t%d\t%d\t%s%n", t.seed(), t.lists().length, rx[0], rx[1], xx[0], xx[1], distinct(java.util.Collections.singletonList(t.lists()))));
             }
-            boolean pass = heldOutPasses(heldTotal, xRecognized); // "at least half of the lists that STORE 2's x recognizes"
-            String text = String.format(Locale.ROOT, "swept %s (%s); chosen g_X %.6g with %d recognized; held-out seeds %s: %d of %d lists recognized through X, %d through x; at least half: %s",
-                                        Arrays.toString(seeds), distinctLists, bestG, best, Arrays.toString(held), heldTotal, heldLists, xRecognized, pass ? "yes" : "NO, Phase 3 stops and the RDR is revised");
+            Files.writeString(out.resolve("heldout.tsv"), hrows.toString());
+            boolean pass = heldPass(heldX, xHeld); // "at least half of the lists that STORE 2's x recognizes", read the same way: the settled chunk
+            String text = String.format(Locale.ROOT, "swept %s (%s); STORE 2's x on the sweep draws recognizes %d of %d settled, %d first crossing; chosen g_X %.6g with %d recognized settled (%d first crossing); "
+                                                     + "held-out seeds %s: %d of %d lists recognized through X settled (%d first crossing), %d through x settled (%d first crossing); at least half of x settled: %s",
+                                        Arrays.toString(seeds), distinctLists, xSweep[0], sweepLists, xSweep[1], bestG, best, firsts[java.util.stream.IntStream.range(0, gains.length).filter(q -> gains[q] == bestG).findFirst().getAsInt()],
+                                        Arrays.toString(held), heldX[0], heldLists, heldX[1], xHeld[0], xHeld[1], pass ? "yes" : "NO, Phase 3 stops and the RDR is revised");
             Files.writeString(out.resolve("calibrate.txt"), text + "\n");
             if (pass) {
                 Files.writeString(out.resolve("gx.txt"), String.format(Locale.ROOT, "%.6g%n", bestG));

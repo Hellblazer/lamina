@@ -478,6 +478,14 @@ public final class ResonantList {
      * first onset).
      */
     public Reading[] settle(Kg14Description field, int[][] lists, int stepsPerUnit) {
+        return settleBoth(field, lists, stepsPerUnit).settled();
+    }
+
+    /**
+     * The readings of {@link #settle} and, from the same run, the first crossing of each list (RDR-102's recognition measure, lamina-gxc): the largest chunk at the
+     * first step at which any chunk of the list's member is above {@link Kg14Params#THRESHOLD}, scanned over the whole run, or -1 when none crosses.
+     */
+    public Settled settleBoth(Kg14Description field, int[][] lists, int stepsPerUnit) {
         int k = lists.length, n = field.items();
         var lp = new ListParseKitCircuit(ListParseDescription.of(n, new int[][] {allItems(n)}, recall.params().withTopDown(false)), k);
         lp.reset();
@@ -492,6 +500,9 @@ public final class ResonantList {
         }
         float dt = 1f / stepsPerUnit;
         Reading[] out = new Reading[k];
+        int[] first = new int[k];
+        Arrays.fill(first, -1);
+        float[] cc;
         for (long s = 0; s < last; s++) {
             for (int b = 0; b < k; b++) {
                 protocols[b].write(s, lp.input(), n, b, k);
@@ -499,13 +510,21 @@ public final class ResonantList {
             e.loopStep(lp.lower().state(), dt);
             e.kg.step(dt);
             lp.step(dt);
+            cc = e.kg.upper().state();
             for (int b = 0; b < k; b++) {
+                if (first[b] < 0) {
+                    int arg = 0;
+                    for (int j = 1; j < e.nc; j++) {
+                        arg = cc[j * e.batch + b] > cc[arg * e.batch + b] ? j : arg;
+                    }
+                    first[b] = cc[arg * e.batch + b] > Kg14Params.THRESHOLD ? arg : -1;
+                }
                 if (s + 1 == at[b]) {
                     out[b] = reading(e, b, s + 1);
                 }
             }
         }
-        return out;
+        return new Settled(out, first);
     }
 
     /**
@@ -549,6 +568,9 @@ public final class ResonantList {
         second = reading(e, 0, readout);
         return new Probed(first, second);
     }
+
+    /** The settled readings of {@link #settle} and the first crossing of each list. */
+    public record Settled(Reading[] settled, int[] first) {}
 
     /** The readings of {@link #probe} and the items the motor side performed after its volition rose at the second reading, in order. */
     public record PerformedProbe(Probed probed, int[] performed) {}
