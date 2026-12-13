@@ -20,7 +20,7 @@ this stream; every count below is reported with the number of distinct lists.
 
 g = .0845 x {1/64, 1/32, 1/16, 1/8, 1/4, 1/2, 1, 2, 4, 8}. A list is recognized when the largest chunk above .2 (`Kg14Params.THRESHOLD`), ten time
 units after the presentation ends, carries the list's identity (the settled chunk: this RDR's measure). g_X is the gain with the most lists
-recognized; ties go to the smaller gain (RDR-103 lines 384 to 392).
+recognized; ties go to the smaller gain (RDR-103 lines 386 to 394).
 
 The first-crossing reading (RDR-102's measure, the first step at which any chunk is above .2) is read from the same runs for X, and for STORE 2's x on the same
 draws, and reported beside the settled reading (lamina-gxc). It does not choose the gain.
@@ -38,6 +38,13 @@ At g = 0 no list is recognized by either reading. STORE 2's x must recognize at 
 
 ## Files
 
-`sweep.tsv` (a row per gain: settled and first-crossing counts, per seed, distinct lists), `x.tsv` (STORE 2's x per draw, both readings),
-`heldout.tsv` (per held-out seed: X and x, both readings), `calibrate.txt` (the verdict), `gx.txt` (only if the held-out check passes; a record, not the
+`sweep.tsv` (a row per gain, with a g = 0 row: settled and first-crossing counts, per seed, distinct lists), `sweep-lists.tsv` and `heldout-lists.tsv` (a row per
+gain, seed and list: X settled, X first crossing, x settled, x first crossing; the per-list rows that sum to the sweep and held-out counts), `control.txt` (the g = 0 control's measured counts, with the draws and
+lists examined), `x.tsv` (STORE 2's x per draw, both readings), `heldout.tsv` (per held-out seed: X and x, both readings), `calibrate.txt` (the verdict), `gx.txt` (only if the held-out check passes; a record, not the
 frozen constant, which is lamina-uii.1.5.4), `host.txt`, `calibrate.out`.
+
+## The rerun
+
+The committed record predates `sweep-lists.tsv`, `heldout-lists.tsv`, `control.txt` and the g = 0 row. The calibration is to be rerun for them. Expected: 56 of 80 settled
+and 59 first crossing at .021125 on seeds 11 to 18, 19 of 30 settled on the held-out seeds, and g_X unchanged. A difference in any of these stops Phase 3: the
+frozen g_X is not changed to follow it, and the RDR is revised before any scored run.
