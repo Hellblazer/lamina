@@ -90,6 +90,26 @@ with the harness `docs/list-resonance/spikes/run.sh`.
 - [d-x-amplitude](spikes/d-x-amplitude/README.md): X is about 10 times STORE 2's x; recognition through x, the replace feed and the loop feed.
 - [run.sh](spikes/run.sh): the spike runner.
 
+## Step cost (Phase 1 Step 3)
+
+Run on chas (AMD Threadripper PRO 3975WX, OpenJDK 25.0.5.1) under `lab-remote -c lab-m`, 2026-12-13, with `bench/run.sh`: `Kg14StepBenchmark.roleKernel`
+at the commit before Phase 1 (487e27c) and after it (c5c13d8), `roleKernelGated` after it, and `GateSetBenchmark.update` alone; JMH 2 forks, items 6,
+maxList 4 (516 chunks) and 5 (1,236 chunks). Records: `bench/kg14-before-487e27c.json`, `bench/kg14-after.json`, `bench/gateset.json`, `bench/host.txt`,
+`bench/revisions.txt`. Nanoseconds per step, with JMH's error.
+
+| chunks | batch | default before | default after | gates on | gates on over default after | `GateSet.update` alone |
+| --- | --- | --- | --- | --- | --- | --- |
+| 516 | 1 | 34,088 ± 529 | 33,657 ± 283 | 37,791 ± 280 | +12.3% | 6,128 ± 26 |
+| 1,236 | 1 | 77,243 ± 300 | 76,784 ± 1,276 | 89,625 ± 579 | +16.7% | 14,829 ± 352 |
+| 516 | 3 | 86,804 ± 2,675 | 88,007 ± 2,559 | 101,035 ± 4,804 | +14.8% | 17,963 ± 542 |
+| 1,236 | 3 | 203,185 ± 1,381 | 205,334 ± 5,339 | 238,309 ± 8,254 | +16.1% | 43,082 ± 615 |
+
+The default path before and after the change agrees within the benchmark's error at every size and batch (the largest difference, 2,149 ns at
+1,236 chunks and batch 3, is inside the after run's error of 5,339), which is the rule of Phase 1 Step 3. The reference "before" is the run at 487e27c on
+the same host in the same session, not the records in `docs/laminart/bench/kit-costs/`, which are of other field sizes. The gates add 12% to 17% to a
+step. `GateSet.update` timed alone costs more than the difference between the gated and the default step (6,128 ns against 4,135 ns at 516 chunks,
+batch 1); the isolated benchmark does not share the step's warm cache, so it bounds the gate's cost from above rather than splitting the step.
+
 ## Readings fixed after acceptance
 
 Empty. Each reading below is recorded here, with the decision bead that made it, before the first run that uses it. Open now, each with no answer:
