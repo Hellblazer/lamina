@@ -519,7 +519,7 @@ class ResonantListModesTest {
         ResonantListModes.probeGrid(out, 5, new int[] {1}, 2, 1, recall(), GX, SPU);
         assertTrue(Files.readString(out.resolve("config.txt")).contains("pairs-stream spikeC"), Files.readString(out.resolve("config.txt")));
         String[] row = Files.readAllLines(out.resolve("draws.tsv")).get(1).split("\t", -1);
-        assertEquals(java.util.Arrays.deepToString(ResonantListStudy.spikeCPairs(5, 2, 1).lists()), row[row.length - 1], "probe-grid draws spike C's pairs on a calibration seed");
+        assertEquals(java.util.Arrays.deepToString(ResonantListStudy.spikeCPairs(5, 2, 1).lists()), row[row.length - 2], "probe-grid draws spike C's pairs on a calibration seed");
     }
 
     // ------------------------------------------------------------------ lamina-gxc: the settled chunk and the first crossing, side by side

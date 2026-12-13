@@ -358,6 +358,94 @@ class ResonantListStudyTest {
         assertEquals(t.passed(), t.foilRuns() + t.noEligibleFoil(), "each pair that passes the screen has a foil run or no eligible foil");
     }
 
+    // ------------------------------------------------------------------ reduced runs on the calibrated gain (lamina-uii.1.5.5), in the default suite
+
+    /** Steps per time unit of the reduced runs' recall, screen and probe: {@code ResonantListModesTest}'s 500, a fortieth of the study's. */
+    static final int REDUCED_SPU = 500;
+    private static final ListRecall RECALL = ListRecall.standard(MotorParams.working()).withSteps(REDUCED_SPU);
+    /** The b1 store's steps per unit in the reduced runs: 500, a fortieth of the study's {@code B1_STEPS} (20,000), so that a draw settles in seconds. */
+    static final int REDUCED_B1 = REDUCED_SPU;
+
+    /**
+     * Reduced (a) (RDR Test Plan line 873): arm a2 (gates, loop, the b1 store, g_X frozen) on 3 draws of 6 lists over 5 items, run 3's stream, seeds 100 to 102: every
+     * list exact, and both controls silent (no M = 0 cue and no unlearned chunk performs). A failure here is a finding, recorded on the epic; the assertion is not weakened.
+     */
+    @Test
+    void reducedABarArmA2OnTheFrozenGain() {
+        int lists = 0, exact = 0, zeroPerforming = 0, unlearnedPerforming = 0;
+        for (int seed = 100; seed <= 102; seed++) {
+            String[] c = ResonantListModes.barRow(seed, "a2", 5, 6, RECALL, com.hellblazer.lamina.cortical.listparse.ResonantList.G_X, REDUCED_B1, false).split("\t", -1);
+            assertEquals("true", c[3], "seed " + seed + ": the draw's training settled");
+            lists += 6;
+            exact += Integer.parseInt(c[6]);
+            zeroPerforming += Integer.parseInt(c[8]);
+            unlearnedPerforming += Integer.parseInt(c[9]);
+            assertEquals(6, Integer.parseInt(c[6]), "seed " + seed + ": every list exact, missed: " + c[10]);
+        }
+        assertEquals(18, lists);
+        assertEquals(lists, exact, "every list replayed exactly");
+        assertEquals(0, zeroPerforming, "an M = 0 cue performs nothing");
+        assertEquals(0, unlearnedPerforming, "an unlearned chunk performs nothing");
+    }
+
+    /**
+     * Reduced (c) (line 878): one draw, one pair, conditions G and C1 at a fixed delay: the run completes and records both, with no outcome asserted. The pair is
+     * the first of seed {@value #REDUCED_C_SEED}'s calibration stream on 5 items.
+     */
+    static final int REDUCED_C_SEED = 11;
+
+    @Test
+    void reducedCOnePairUnderGAndC1AtAFixedDelay() {
+        float gx = com.hellblazer.lamina.cortical.listparse.ResonantList.G_X;
+        var p = ResonantListModes.prepare(REDUCED_C_SEED, 5, 1, RECALL, gx, REDUCED_B1, true);
+        String[] c = ResonantListModes.probeRow(p, RECALL, gx, 1.0, -1).split("\t", -1);
+        assertEquals(ResonantListModes.PROBE_HEADER.split("\t").length, c.length, "every column of the scored run is recorded");
+        assertEquals(1, Integer.parseInt(c[1]), "one pair drawn");
+            }
+
+    /**
+     * The screen on a fixed draw (RDR line 876; committed check first, screen second): seed 11's calibration stream (spike C's pairs) on 5 items, 5 pairs, on the
+     * closed loop at g_X with the b1 store at the reduced step. Pair 1 (|P| = 4) is screened out, the prefix alone under C1 leading with a chunk that is not one of P's
+     * committed chunks (here the chunk of its first three items, a subset, not a superset); pairs 0, 2, 3 and 4 pass, P's committed chunk leading. Each is read here from the probe itself, then the counts are those of the draw's tally:
+     * 5 drawn, no misses, 1 screened out, 4 passed, so 4 scored. Spike C's open-loop screen at 6 items was the starting point; the pairs of this draw are read on the closed loop, at 5 items.
+     */
+    static final int SCREEN_SEED = 11, SCREEN_OUT_PAIR = 1;
+
+    @Test
+    void theScreenOnAFixedDrawExcludesAPairLedByAnotherChunkAndScoresTheRest() {
+        float gx = com.hellblazer.lamina.cortical.listparse.ResonantList.G_X;
+        var p = ResonantListModes.prepare(SCREEN_SEED, 5, 5, RECALL, gx, REDUCED_SPU, true);
+        var c1 = new com.hellblazer.lamina.cortical.listparse.ResonantList(RECALL, gx, ResonantListModes.C1);
+        var tally = new ResonantListStudy.Tally();
+        for (int k = 0; k < 5; k++) {
+            tally.pair(p.fates()[k]);
+            boolean outPair = k == SCREEN_OUT_PAIR;
+            assertEquals(outPair ? SCREENED_OUT : PASSED, p.fates()[k], "pair " + k);
+            assertTrue(p.chunksOfP(k).length > 0 && p.chunksOfL(k).length > 0, "pair " + k + " has both committed chunks, so the committed check does not decide it");
+            float[] c = c1.probe(p.t().frozen(), p.rows(), p.draw().prefixes()[k], -1, 0, p.spu()).atReadout().c();
+            assertEquals(!outPair, ResonantListStudy.leads(c, p.chunksOfP(k)), "pair " + k + ": P's committed chunk leads exactly when it passes");
+            if (outPair) {
+                int top = 0;
+                for (int j = 1; j < c.length; j++) {
+                    top = c[j] > c[top] ? j : top;
+                }
+                final int lead = top;
+                assertTrue(c[lead] > Kg14Params.THRESHOLD, "a chunk above .2 leads");
+                assertTrue(Arrays.stream(p.chunksOfP(k)).noneMatch(j -> j == lead), "and it is not P's committed chunk");
+                var items = new HashSet<Integer>();
+                for (int i : p.t().sets()[lead]) {
+                    items.add(i);
+                }
+                assertEquals(Set.of(0, 1, 3), items, "the chunk of the prefix's first three items {0, 1, 3}, a subset of P = [3, 0, 1, 4], not P's committed chunk {0, 1, 3, 4}");
+            }
+        }
+        assertEquals(5, tally.drawn());
+        assertEquals(0, tally.misses());
+        assertEquals(1, tally.screenedOut());
+        assertEquals(4, tally.passed());
+        assertEquals(4, tally.misses() + tally.passed(), "scored pairs");
+    }
+
     // ------------------------------------------------------------------ the full runs (slow; by hand on a lab host, with -Dsurefire.excludedGroups=none)
 
     private static Path runDir(String name) {
