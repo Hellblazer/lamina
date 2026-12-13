@@ -1,0 +1,368 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+package com.hellblazer.lamina.cortical.listparse;
+
+import com.hellblazer.lamina.cortical.kernel.Kernels;
+import com.hellblazer.lamina.cortical.kg14.Kg14Circuit;
+import com.hellblazer.lamina.cortical.kg14.Kg14Description;
+import com.hellblazer.lamina.cortical.kg14.Kg14Gates;
+import com.hellblazer.lamina.cortical.kg14.Kg14Params;
+import org.junit.jupiter.api.Test;
+
+import java.lang.management.ManagementFactory;
+import java.util.Arrays;
+
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+/**
+ * RDR-103 Phase 2 Step 1 (lamina-uii.1.4.1): the closed loop between KG14's chunk field and LIST PARSE ({@link ResonantList}), written before the
+ * class. Every test uses {@link #G_X}, a gain chosen here for the test alone; the calibrated g_X does not exist before Phase 3.
+ *
+ * <p>Tests 1 to 7 are RDR lines 801 to 807 and the Test Plan; 8 to 10 are the pins that resolve lamina-2gc (RDR lines 370 to 383 and 755).
+ */
+class ResonantListTest {
+
+    static final int ITEMS = ListStoreTest.ITEMS;
+    static final int[][] LISTS = ListStoreTest.LISTS;
+    static final int SPU = ListStoreTest.SPU;
+
+    /** Test-local gain, inside the band spike D found usable (.0845 times 1/8 to 1/4, Key Discovery 23); not the calibrated g_X. */
+    static final float G_X = 0.02f;
+
+    static final ResonantList.Options CLOSED_ONLY = new ResonantList.Options(true, Kg14Gates.OFF, false);
+    static final ResonantList.Options FULL = new ResonantList.Options(true, Kg14Gates.ON, true);
+
+    static Kg14Description field() {
+        return Kg14Description.seeded(ITEMS, 3, Kg14Params.CHOSEN, Kg14Params.LIST_CAP);
+    }
+
+    static ListRecall recall(int stepsPerUnit) {
+        return ListRecall.standard(MotorParams.working()).withSteps(stepsPerUnit);
+    }
+
+    /** The store with LISTS[0..k) learned into the chunks of {@code field} that carry their item sets. */
+    static ListStore learned(Kg14Description field, int k) {
+        var s = new ListStore(ITEMS);
+        for (int i = 0; i < k; i++) {
+            s.learn(ListStoreTest.chunkOf(field, LISTS[i]), LISTS[i], new ListStore.Window(0, 5.0 * LISTS[i].length), SPU);
+        }
+        return s;
+    }
+
+    /** Test 1, RDR line 803 and Test Plan line 868: every option off, {@code recall} is {@code ListRecall.run}, bit for bit. */
+    @Test
+    void withEveryOptionOffRecallIsListRecallRunBitForBit() {
+        var field = field();
+        int nc = field.chunkCount(), k = LISTS.length;
+        var s = learned(field, k);
+        int[] cells = new int[k + 1];
+        for (int i = 0; i < k; i++) {
+            cells[i] = ListStoreTest.chunkOf(field, LISTS[i]);
+        }
+        cells[k] = ListStoreTest.chunkOf(field, new int[] {2, 3});
+        var readouts = new ListRecall.Readout[] {new ListRecall.Readout(s.rows(nc, false), false),
+                                                 new ListRecall.Readout(s.rows(nc, false), true),
+                                                 new ListRecall.Readout(s.rows(nc, true), false)};
+        var base = recall(1000);
+        var expectedTrace = new ListRecall.FieldTrace();
+        int[][][] expected = base.run(field, cells, readouts, 7, expectedTrace);
+        var trace = new ResonantList.Trace(false);
+        int[][][] got = new ResonantList(base, G_X, ResonantList.Options.OPEN).recall(field, cells, readouts, 7, trace);
+        assertTrue(expected[0][0].length > 0, "the reference run replays a list, so the comparison is not between two silences");
+        assertTrue(Arrays.deepEquals(expected, got), "performed items, every readout and member");
+        for (int b = 0; b <= k; b++) {
+            assertArrayEquals(expectedTrace.cued[b], trace.cued[b], 0f, "the cued cell's c, member " + b);
+            assertArrayEquals(expectedTrace.sum[b], trace.sum[b], 0f, "the field's total c, member " + b);
+        }
+    }
+
+    /**
+     * Test 2, RDR line 804 and Test Plan line 871: the converse of {@code ListStoreTest#theFieldDoesNotDependOnLayer6}. With the loop closed the cued
+     * chunk's trace differs between the learned rows and a matrix of ones, and the two runs perform differently. Read with the loop closed alone
+     * (the narrowest option set that closes it) and with the gates and the H form on.
+     */
+    @Test
+    void theFieldDependsOnLayer6WhenTheLoopIsClosed() {
+        var field = field();
+        int nc = field.chunkCount(), cell = ListStoreTest.chunkOf(field, LISTS[2]);
+        var s = learned(field, LISTS.length);
+        float[] ones = new float[nc * ITEMS];
+        Arrays.fill(ones, 1f);
+        for (var options : new ResonantList.Options[] {CLOSED_ONLY, FULL}) {
+            var rl = new ResonantList(recall(1000), G_X, options);
+            var learnedTrace = new ResonantList.Trace(false);
+            var onesTrace = new ResonantList.Trace(false);
+            int[] withRows = rl.recall(field, new int[] {cell}, new ListRecall.Readout[] {new ListRecall.Readout(s.rows(nc, false), false)}, 7, learnedTrace)[0][0];
+            int[] withOnes = rl.recall(field, new int[] {cell}, new ListRecall.Readout[] {new ListRecall.Readout(ones, false)}, 7, onesTrace)[0][0];
+            assertTrue(!Arrays.equals(learnedTrace.cued[0], onesTrace.cued[0]), options + ": the cued chunk's c depends on M");
+            assertTrue(!Arrays.equals(withRows, withOnes), options + ": a matrix of ones performs something else: " + Arrays.toString(withOnes));
+        }
+    }
+
+    /**
+     * Test 3, RDR line 805 and Test Plan line 873 (Key Discovery 22): with the H form an item that is not presented keeps Y exactly 0 at every step
+     * of a store presentation, though every chunk's row is a row of ones. Controls: a presented item's Y rises, and without the H form an
+     * unpresented item's Y does not stay 0, so the read-back does reach layer 6 and only H(Y_i) holds it off.
+     */
+    @Test
+    void anUnpresentedItemsYStaysExactlyZeroWithTheHForm() {
+        var field = field();
+        int nc = field.chunkCount(), cell = ListStoreTest.chunkOf(field, new int[] {0, 1});
+        int[] list = {0, 1};
+        float[] ones = new float[nc * ITEMS];
+        Arrays.fill(ones, 1f);
+        var window = new ListStore.Window(0, 5.0 * list.length);
+        var h = new ResonantList.Trace(true);
+        new ResonantList(recall(1000), G_X, FULL).store(field, cell, list, ones, window, SPU, h);
+        float presented = 0f;
+        for (int s = 0; s < h.y[0].length; s++) {
+            for (int i = 0; i < ITEMS; i++) {
+                if (i >= list.length) {
+                    assertEquals(0f, h.y[0][s][i], "item " + i + " is not presented, step " + s);
+                } else {
+                    presented = Math.max(presented, h.y[0][s][i]);
+                }
+            }
+        }
+        assertTrue(presented > 0f, "a presented item's Y rises: " + presented);
+        var plain = new ResonantList.Trace(true);
+        new ResonantList(recall(1000), G_X, new ResonantList.Options(true, Kg14Gates.ON, false)).store(field, cell, list, ones, window, SPU, plain);
+        float unpresented = 0f;
+        for (float[] y : plain.y[0]) {
+            for (int i = list.length; i < ITEMS; i++) {
+                unpresented = Math.max(unpresented, y[i]);
+            }
+        }
+        assertTrue(unpresented > 0f, "without the H form the read-back raises an unpresented item: " + unpresented);
+    }
+
+    /** Bytes the calling thread has allocated. */
+    private static long allocated() {
+        return ((com.sun.management.ThreadMXBean) ManagementFactory.getThreadMXBean()).getCurrentThreadAllocatedBytes();
+    }
+
+    /**
+     * Test 4, RDR line 806, Failure Modes line 760 and Test Plan line 874: the step loops of store and recall, every option on, allocate nothing;
+     * more steps allocate no more (the pattern of {@code ListStoreTest#theStepsOfStoreAndRecallAllocateNothing}).
+     */
+    @Test
+    void theStepLoopsAllocateNothing() {
+        var field = field();
+        int nc = field.chunkCount(), cell = ListStoreTest.chunkOf(field, LISTS[1]);
+        var s = learned(field, LISTS.length);
+        float[] rows = s.rows(nc, false);
+        var window = new ListStore.Window(0, 5.0 * LISTS[1].length);
+        var rl = new ResonantList(recall(500), G_X, FULL);
+        rl.store(field, cell, LISTS[1], rows, window, 500, null); // warm the classes and the JIT before measuring
+        long a0 = allocated();
+        rl.store(field, cell, LISTS[1], rows, window, 500, null);
+        long a1 = allocated();
+        rl.store(field, cell, LISTS[1], rows, window, 1000, null);
+        long a2 = allocated();
+        assertEquals(a1 - a0, a2 - a1, 4096, "ResonantList.store: bytes at 500 steps per unit " + (a1 - a0) + ", at 1000 " + (a2 - a1));
+        var rd = new ListRecall.Readout[] {new ListRecall.Readout(rows, false)};
+        rl.recall(field, new int[] {cell}, rd, 1, null);
+        long b0 = allocated();
+        rl.recall(field, new int[] {cell}, rd, 1, null);
+        long b1 = allocated();
+        new ResonantList(recall(1000), G_X, FULL).recall(field, new int[] {cell}, rd, 1, null);
+        long b2 = allocated();
+        assertEquals(b1 - b0, b2 - b1, 65536, "ResonantList.recall: bytes at 500 steps per unit " + (b1 - b0) + ", at 1000 " + (b2 - b1));
+    }
+
+    /**
+     * Test 5, RDR line 806 and Test Plan lines 876 to 877: the cue-phase read-back carries no gate. With the z of the read-back forced to 0 on every
+     * chunk the layer 6 trajectory over the cue (15 units) equals the one with z at 1, bit for bit. Control: after the cue, where the read-back is
+     * gated, the two differ, so the lever reaches the read-back. The other half of the Test Plan's sentence, that the chunk's self-excitation is the
+     * gated term, is {@code Kg14GatesTest#theSelfTermIsTheOneTheGateMultiplies}.
+     */
+    @Test
+    void theCuePhaseReadBackCarriesNoGate() {
+        var field = field();
+        int nc = field.chunkCount(), cell = ListStoreTest.chunkOf(field, LISTS[2]);
+        var s = learned(field, LISTS.length);
+        var rd = new ListRecall.Readout[] {new ListRecall.Readout(s.rows(nc, false), false)};
+        var base = recall(500);
+        var open = new ResonantList.Trace(true);
+        var shut = new ResonantList.Trace(true);
+        var rl = new ResonantList(base, G_X, FULL);
+        rl.withReadBackGate(1f).recall(field, new int[] {cell}, rd, 7, open);
+        rl.withReadBackGate(0f).recall(field, new int[] {cell}, rd, 7, shut);
+        int cueSteps = Math.round(base.cueUnits() * base.stepsPerUnit());
+        for (int step = 0; step < cueSteps; step++) {
+            assertArrayEquals(open.y[0][step], shut.y[0][step], 0f, "layer 6 during the cue, step " + step);
+        }
+        boolean differs = false;
+        for (int step = cueSteps; step < open.y[0].length && !differs; step++) {
+            differs = !Arrays.equals(open.y[0][step], shut.y[0][step]);
+        }
+        assertTrue(differs, "after the cue the gated read-back moves layer 6 with z");
+    }
+
+    /**
+     * Test 6, RDR lines 394 to 397 and 808 (the sweep) and Test Plan line 878: the scorer reads each list at the settled chunk, the largest chunk
+     * above .2 at 10 time units after the presentation ends. It reads at that step, reads the largest chunk and no other, and reads no chunk when
+     * none is above .2. A weak gain leaves every chunk below .2 and a strong one puts some above; that pins the reading, not the recognition rate.
+     */
+    @Test
+    void theSweepScorerReadsTheSettledChunk() {
+        var field = field();
+        var base = recall(1000);
+        var weak = new ResonantList(base, 1e-9f, CLOSED_ONLY).settle(field, LISTS, SPU);
+        var strong = new ResonantList(base, 10f, CLOSED_ONLY).settle(field, LISTS, SPU);
+        assertEquals(LISTS.length, strong.length);
+        boolean some = false;
+        for (int b = 0; b < LISTS.length; b++) {
+            long ends = new ListParseProtocol(LISTS[b], ListParseProtocol.AMPLITUDE, ListParseProtocol.DURATION, ListParseProtocol.IOI, SPU).steps();
+            assertEquals(-1, weak[b].chunk(), "a weak gain leaves every chunk below .2, list " + b);
+            for (var r : new ResonantList.Reading[] {weak[b], strong[b]}) {
+                assertEquals(ends + 10L * SPU, r.step(), "read 10 time units after the presentation ends, list " + b);
+                int arg = 0;
+                for (int j = 1; j < r.c().length; j++) {
+                    arg = r.c()[j] > r.c()[arg] ? j : arg;
+                }
+                assertEquals(r.c()[arg] > Kg14Params.THRESHOLD ? arg : -1, r.chunk(), "the largest chunk above .2, list " + b);
+            }
+            some |= strong[b].chunk() >= 0;
+        }
+        assertTrue(some, "a strong gain puts a chunk above .2 for some list");
+    }
+
+    /**
+     * Test 7, RDR line 807 and criterion (c)'s control (line 498): C1, the chunk gate held at 1 (lambda = mu = 0 for z_J) with Z^X and eq 7's Z on,
+     * is bit-identical to the same run with the gate option off. The run is a store presentation with the loop closed and the H form on.
+     */
+    @Test
+    void theHeldGateControlIsBitIdenticalToTheGateOptionOff() {
+        var field = field();
+        int nc = field.chunkCount(), cell = ListStoreTest.chunkOf(field, LISTS[0]);
+        float[] rows = learned(field, LISTS.length).rows(nc, false);
+        var window = new ListStore.Window(0, 5.0 * LISTS[0].length);
+        var off = new ResonantList.Trace(true);
+        var c1 = new ResonantList.Trace(true);
+        float[] rowOff = new ResonantList(recall(1000), G_X, new ResonantList.Options(true, Kg14Gates.OFF, true)).store(field, cell, LISTS[0], rows, window, SPU, off);
+        float[] rowC1 = new ResonantList(recall(1000), G_X, new ResonantList.Options(true, Kg14Gates.of(Kg14Params.EPS, 0f, 0f), true)).store(field, cell, LISTS[0], rows, window, SPU, c1);
+        float peak = 0f;
+        for (float v : off.sum[0]) {
+            peak = Math.max(peak, v);
+        }
+        assertTrue(peak > 0f, "the loop moved the field, so the comparison is not between two silences");
+        assertArrayEquals(rowOff, rowC1, 0f, "the stored row");
+        assertArrayEquals(off.cued[0], c1.cued[0], 0f, "the committed chunk's c");
+        assertArrayEquals(off.sum[0], c1.sum[0], 0f, "the field's total c");
+        for (int s = 0; s < off.y[0].length; s++) {
+            assertArrayEquals(off.y[0][s], c1.y[0][s], 0f, "layer 6, step " + s);
+        }
+    }
+
+    /**
+     * Test 8, lamina-2gc pin 1 (RDR lines 370 to 383, 755): one split step of the loop's chunk terms against {@code Kg14Circuit}'s own eq 6. KG14 is
+     * loaded with x = g_X [X]+ and Z = Z^X and stepped with its own sums; a second KG14 is loaded at rest (x = 0, Z = 1, so its own sums are zero),
+     * given {@link ResonantList#splitLoop} on the same c and stepped. The chunk increments agree to first order: the one-step difference is zero or falls
+     * by a factor between 3.5 and 4.5 when dt halves.
+     *
+     * <p>That comparison is dominated by the coupling through KG14's masking pool (H is 562), so each term is pinned alone as well, from c = 0 where
+     * the pool, the self-excitation and the other chunks' rectified signals are all 0: with only item 0 active the chunks that contain it differ by
+     * the second-order size (the bottom-up sum), and with only item 5 active the chunks that do not contain it differ by the second-order size (the
+     * off-surround, a hundred times the bottom-up sum). A coefficient wrong by a factor of 2 shows at the first-order size, 10 to 100 times these bounds.
+     */
+    @Test
+    void oneSplitStepOfTheLoopAgreesWithKg14sOwnEq6ToFirstOrder() {
+        var field = field();
+        float[] x = {0.03f, 0.11f, 0f, 0.2f, 0.07f, 0.02f}; // LIST PARSE's layer 4, scaled down so that one step stays inside c > 0
+        float[] zx = {1f, 0.8f, 0.6f, 1f, 0.9f, 0.5f};
+        float dt = (float) Math.scalb(1.0, -7);
+        double big = oneStepDifference(field, x, zx, dt, j -> true, true), small = oneStepDifference(field, x, zx, dt / 2f, j -> true, true);
+        assertTrue(big < 1e-2, "the two arms agree to the step's own size: " + big);
+        if (big != 0.0) {
+            double ratio = big / small;
+            assertTrue(ratio >= 3.5 && ratio <= 4.5, "the difference falls by " + ratio + " when dt halves (" + big + " to " + small + ")");
+        }
+        float[] one = new float[ITEMS], gate = new float[ITEMS];
+        Arrays.fill(gate, 0.8f);
+        float step = (float) Math.scalb(1.0, -8);
+        one[0] = 1f;
+        double bottomUp = oneStepDifference(field, one, gate, step, j -> Arrays.stream(field.sets()[j]).anyMatch(i -> i == 0), false);
+        assertTrue(bottomUp < 1e-6, "the bottom-up sum alone, chunks containing item 0: " + bottomUp);
+        one[0] = 0f;
+        one[5] = 1f;
+        double offSurround = oneStepDifference(field, one, gate, step, j -> Arrays.stream(field.sets()[j]).noneMatch(i -> i == 5), false);
+        assertTrue(offSurround < 1e-5, "the off-surround alone, chunks not containing item 5: " + offSurround);
+    }
+
+    /** The largest difference in c over the chunks {@code kept} selects after one step of the two arms of test 8; c starts at 0, or varied in (0, .2] when {@code varied}. */
+    private static double oneStepDifference(Kg14Description field, float[] x, float[] zx, float dt, java.util.function.IntPredicate kept, boolean varied) {
+        int n = field.items(), nc = field.chunkCount();
+        var own = new Kg14Circuit(field, 1);
+        var split = new Kg14Circuit(field, 1);
+        float[] a = new float[own.memberState()], b = new float[split.memberState()];
+        int zAt = 2 * n, cAt = 3 * n; // [x][y][Z] then [c]
+        for (int i = 0; i < n; i++) {
+            a[i] = G_X * Math.max(x[i], 0f);
+            a[zAt + i] = zx[i];
+            b[zAt + i] = 1f; // Z at rest, x at rest: KG14's own sums are zero
+        }
+        for (int j = 0; j < nc; j++) {
+            a[cAt + j] = b[cAt + j] = varied ? 0.1f + 0.05f * (j % 3) : 0f;
+        }
+        own.load(0, a);
+        split.load(0, b);
+        own.step(dt);
+        ResonantList.splitLoop(field, G_X, x, zx, split.upper().state(), 1, dt);
+        split.step(dt);
+        double most = 0.0;
+        for (int j = 0; j < nc; j++) {
+            if (kept.test(j)) {
+                most = Math.max(most, Math.abs(own.c(j, 0) - split.c(j, 0)));
+            }
+        }
+        return most;
+    }
+
+    /**
+     * Test 9, lamina-2gc pin 2 (RDR lines 392 to 393): Z^X with X held at a constant reaches {@code eps / (eps + lambda g_X X + mu (g_X X)^2)}, eq 7's
+     * form on the signal g_X [X]+, within 1e-4. An item at X = 0 and one below 0 keep Z^X = 1.
+     */
+    @Test
+    void zxHeldAtAConstantReachesEq7sEquilibrium() {
+        float[] x = {0f, -1f, 10f, 20f};
+        float[] zx = new float[x.length];
+        Arrays.fill(zx, 1f);
+        float dt = (float) Math.scalb(1.0, -6);
+        int steps = (int) Math.round(120 / dt); // 120 time units, eighteen time constants of the slowest item here (X = 10, rate .15)
+        for (int s = 0; s < steps; s++) {
+            ResonantList.splitGate(G_X, x, zx, 1, dt);
+        }
+        for (int i = 0; i < x.length; i++) {
+            double sig = G_X * Math.max(x[i], 0f);
+            double eq = Kg14Params.EPS / (Kg14Params.EPS + Kg14Params.LAMBDA * sig + Kg14Params.MU * sig * sig);
+            assertEquals(eq, zx[i], 1e-4, "Z^X at X = " + x[i]);
+        }
+        assertTrue(zx[3] < 0.5f, "a held item is depleted: " + zx[3]);
+    }
+
+    /**
+     * Test 10, lamina-2gc pin 3 (RDR lines 370 to 383; line 755 overclaims the converse guard for this): the off-surround's sign. With only an item
+     * outside chunk J active the loop's increment to c_J is negative; with only an item inside J active it is positive.
+     */
+    @Test
+    void theOffSurroundIsNegativeForAnItemOutsideAndTheBottomUpPositiveForAnItemInside() {
+        var field = field();
+        int nc = field.chunkCount(), j = ListStoreTest.chunkOf(field, new int[] {0, 1});
+        int inside = 0, outside = 5;
+        assertTrue(field.w()[inside * nc + j] > 0f, "the item inside J has a bottom-up weight");
+        float dt = (float) Math.scalb(1.0, -8);
+        assertTrue(increment(field, outside, j, dt) < 0f, "an item outside J inhibits c_J");
+        assertTrue(increment(field, inside, j, dt) > 0f, "an item inside J excites c_J");
+    }
+
+    /** The loop's increment to chunk j from one active item (X = .1, Z^X = 1), every c at 0. */
+    private static float increment(Kg14Description field, int item, int j, float dt) {
+        float[] x = new float[field.items()], zx = new float[field.items()], c = new float[field.chunkCount()];
+        x[item] = 0.1f;
+        Arrays.fill(zx, 1f);
+        ResonantList.splitLoop(field, G_X, x, zx, c, 1, dt);
+        return c[j];
+    }
+}
