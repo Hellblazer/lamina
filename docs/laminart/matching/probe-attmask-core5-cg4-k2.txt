@@ -1,0 +1,102 @@
+# LAMINART attention-mask control for the below-bar probe (lamina-0v8), core5-cg4 K=2, V2 absent, seeds=12
+# Same geometry and seed stream as probe-v21-core5-cg4-k2.txt. The masked run zeroes the attention input at B's
+# pixels only; A keeps its attention. Per bar: y z x1 (own pixels); offMaxZ the largest z off both bars.
+SEED 0 strength=0.2156 colA=7 rowA=7 rowB=10
+  A BU               y=0.437290 z=0.342800 x1=0.426677 offMaxZ=0.177862
+  A PRIME            y=0.425302 z=0.347714 x1=0.432823 offMaxZ=0.176743
+  A PRIME, B masked  y=0.425857 z=0.348050 x1=0.433045 offMaxZ=0.176925
+  B BU               y=0.436919 z=0.342640 x1=0.426628 offMaxZ=0.177862
+  B PRIME            y=0.429994 z=0.339962 x1=0.425010 offMaxZ=0.176743
+  B PRIME, B masked  y=0.431278 z=0.338704 x1=0.424015 offMaxZ=0.176925
+SEED 1 strength=0.2074 colA=7 rowA=9 rowB=12
+  A BU               y=0.477946 z=0.365895 x1=0.433981 offMaxZ=0.185911
+  A PRIME            y=0.466583 z=0.369423 x1=0.438938 offMaxZ=0.185706
+  A PRIME, B masked  y=0.467124 z=0.369668 x1=0.439098 offMaxZ=0.184746
+  B BU               y=0.359511 z=0.252497 x1=0.264087 offMaxZ=0.185911
+  B PRIME            y=0.356946 z=0.252937 x1=0.264504 offMaxZ=0.185706
+  B PRIME, B masked  y=0.356734 z=0.251603 x1=0.263607 offMaxZ=0.184746
+SEED 2 strength=0.2466 colA=5 rowA=3 rowB=6
+  A BU               y=0.430185 z=0.335375 x1=0.449862 offMaxZ=0.187776
+  A PRIME            y=0.419732 z=0.341561 x1=0.456591 offMaxZ=0.186386
+  A PRIME, B masked  y=0.420204 z=0.341895 x1=0.456816 offMaxZ=0.186622
+  B BU               y=0.429837 z=0.335200 x1=0.449829 offMaxZ=0.187776
+  B PRIME            y=0.423831 z=0.332537 x1=0.448056 offMaxZ=0.186386
+  B PRIME, B masked  y=0.424950 z=0.331069 x1=0.447036 offMaxZ=0.186622
+SEED 3 strength=0.2566 colA=3 rowA=7 rowB=10
+  A BU               y=0.429097 z=0.333262 x1=0.456930 offMaxZ=0.190397
+  A PRIME            y=0.418877 z=0.339939 x1=0.463879 offMaxZ=0.188850
+  A PRIME, B masked  y=0.419338 z=0.340279 x1=0.464105 offMaxZ=0.189106
+  B BU               y=0.428754 z=0.333096 x1=0.456904 offMaxZ=0.190397
+  B PRIME            y=0.422899 z=0.330343 x1=0.455073 offMaxZ=0.188850
+  B PRIME, B masked  y=0.423988 z=0.328807 x1=0.454042 offMaxZ=0.189106
+SEED 4 strength=0.2547 colA=3 rowA=6 rowB=9
+  A BU               y=0.429281 z=0.333653 x1=0.455615 offMaxZ=0.189924
+  A PRIME            y=0.419014 z=0.340233 x1=0.462520 offMaxZ=0.188443
+  A PRIME, B masked  y=0.419477 z=0.340572 x1=0.462746 offMaxZ=0.188695
+  B BU               y=0.428932 z=0.333481 x1=0.455587 offMaxZ=0.189924
+  B PRIME            y=0.423049 z=0.330745 x1=0.453766 offMaxZ=0.188443
+  B PRIME, B masked  y=0.424143 z=0.329221 x1=0.452738 offMaxZ=0.188695
+SEED 5 strength=0.2523 colA=5 rowA=5 rowB=8
+  A BU               y=0.429537 z=0.334170 x1=0.453885 offMaxZ=0.189291
+  A PRIME            y=0.419209 z=0.340625 x1=0.460734 offMaxZ=0.187839
+  A PRIME, B masked  y=0.419674 z=0.340963 x1=0.460959 offMaxZ=0.188086
+  B BU               y=0.429189 z=0.333996 x1=0.453855 offMaxZ=0.189291
+  B PRIME            y=0.423268 z=0.331283 x1=0.452050 offMaxZ=0.187839
+  B PRIME, B masked  y=0.424370 z=0.329777 x1=0.451024 offMaxZ=0.188086
+SEED 6 strength=0.2291 colA=4 rowA=6 rowB=9
+  A BU               y=0.433604 z=0.339236 x1=0.436961 offMaxZ=0.182497
+  A PRIME            y=0.421858 z=0.344638 x1=0.443331 offMaxZ=0.181288
+  A PRIME, B masked  y=0.422349 z=0.344959 x1=0.443554 offMaxZ=0.181493
+  B BU               y=0.433220 z=0.339058 x1=0.436919 offMaxZ=0.182497
+  B PRIME            y=0.426426 z=0.336546 x1=0.435238 offMaxZ=0.181288
+  B PRIME, B masked  y=0.427685 z=0.335195 x1=0.434235 offMaxZ=0.181493
+SEED 7 strength=0.2402 colA=4 rowA=8 rowB=11
+  A BU               y=0.434171 z=0.339145 x1=0.446827 offMaxZ=0.186778
+  A PRIME            y=0.423561 z=0.344753 x1=0.453182 offMaxZ=0.185026
+  A PRIME, B masked  y=0.424010 z=0.345051 x1=0.453384 offMaxZ=0.185130
+  B BU               y=0.452224 z=0.351307 x1=0.448103 offMaxZ=0.186778
+  B PRIME            y=0.445209 z=0.348963 x1=0.446804 offMaxZ=0.185026
+  B PRIME, B masked  y=0.446332 z=0.347764 x1=0.445933 offMaxZ=0.185130
+SEED 8 strength=0.1384 colA=3 rowA=3 rowB=6
+  A BU               y=0.464066 z=0.363130 x1=0.358235 offMaxZ=0.158730
+  A PRIME            y=0.452864 z=0.366906 x1=0.364071 offMaxZ=0.161778
+  A PRIME, B masked  y=0.453443 z=0.367158 x1=0.364272 offMaxZ=0.162044
+  B BU               y=0.463791 z=0.363018 x1=0.358174 offMaxZ=0.158730
+  B PRIME            y=0.456841 z=0.361191 x1=0.356988 offMaxZ=0.161778
+  B PRIME, B masked  y=0.458058 z=0.360251 x1=0.355940 offMaxZ=0.162044
+SEED 9 strength=0.1236 colA=7 rowA=9 rowB=12
+  A BU               y=0.493190 z=0.376072 x1=0.351024 offMaxZ=0.178493
+  A PRIME            y=0.484249 z=0.379970 x1=0.356816 offMaxZ=0.178960
+  A PRIME, B masked  y=0.484764 z=0.380159 x1=0.356972 offMaxZ=0.177754
+  B BU               y=0.325998 z=0.240091 x1=0.208073 offMaxZ=0.178493
+  B PRIME            y=0.324973 z=0.241038 x1=0.208788 offMaxZ=0.178960
+  B PRIME, B masked  y=0.324482 z=0.239557 x1=0.207664 offMaxZ=0.177754
+SEED 10 strength=0.1148 colA=7 rowA=9 rowB=12
+  A BU               y=0.490824 z=0.375220 x1=0.339138 offMaxZ=0.176310
+  A PRIME            y=0.482695 z=0.379434 x1=0.345270 offMaxZ=0.176883
+  A PRIME, B masked  y=0.483199 z=0.379621 x1=0.345433 offMaxZ=0.175749
+  B BU               y=0.318189 z=0.236741 x1=0.198834 offMaxZ=0.176310
+  B PRIME            y=0.317349 z=0.237762 x1=0.199603 offMaxZ=0.176883
+  B PRIME, B masked  y=0.316813 z=0.236242 x1=0.198433 offMaxZ=0.175749
+SEED 11 strength=0.1715 colA=3 rowA=8 rowB=11
+  A BU               y=0.454211 z=0.356266 x1=0.390673 offMaxZ=0.160706
+  A PRIME            y=0.441836 z=0.360065 x1=0.396314 offMaxZ=0.163308
+  A PRIME, B masked  y=0.442415 z=0.360344 x1=0.396519 offMaxZ=0.163505
+  B BU               y=0.467306 z=0.363124 x1=0.392700 offMaxZ=0.160706
+  B PRIME            y=0.460055 z=0.361173 x1=0.391541 offMaxZ=0.163308
+  B PRIME, B masked  y=0.461287 z=0.360203 x1=0.390602 offMaxZ=0.163505
+# paired relative changes, prime over bottom-up minus 1, 12 seeds
+bar A
+  y, unmasked mean=-0.023739 sd=0.003318 95% [-0.025847, -0.021631] negative in 12 of 12 seeds
+  y, B's attention masked mean=-0.022614 sd=0.003259 95% [-0.024685, -0.020544] negative in 12 of 12 seeds
+  z, unmasked mean=0.014717 sd=0.004104 95% [0.012110, 0.017325] negative in 0 of 12 seeds
+  z, B's attention masked mean=0.015550 sd=0.004276 95% [0.012833, 0.018267] negative in 0 of 12 seeds
+  x1 absolute, unmasked mean=0.006222 sd=0.000601 95% [0.005840, 0.006603] negative in 0 of 12 seeds
+  x1 absolute, B's attention masked mean=0.006424 sd=0.000622 95% [0.006029, 0.006819] negative in 0 of 12 seeds
+bar B
+  y, unmasked mean=-0.012134 sd=0.004901 95% [-0.015248, -0.009020] negative in 12 of 12 seeds
+  y, B's attention masked mean=-0.010462 sd=0.003143 95% [-0.012458, -0.008465] negative in 12 of 12 seeds
+  z, unmasked mean=-0.004570 sd=0.004918 95% [-0.007695, -0.001446] negative in 9 of 12 seeds
+  z, B's attention masked mean=-0.008926 sd=0.004184 95% [-0.011585, -0.006268] negative in 12 of 12 seeds
+  x1 absolute, unmasked mean=-0.001023 sd=0.001030 95% [-0.001677, -0.000368] negative in 9 of 12 seeds
+  x1 absolute, B's attention masked mean=-0.002035 sd=0.001005 95% [-0.002674, -0.001397] negative in 12 of 12 seeds

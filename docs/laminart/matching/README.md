@@ -190,6 +190,21 @@ Path 2 and path 3 both carry A's response to B, so only the attention term is lo
 
 Expectation, written before the run. If the residual is carried by the attention term at B, masking B's attention shrinks B's layer 4 fall to a value whose interval includes zero. If the residual is carried by the off-surround or the horizontal connections from A, masking B's attention leaves B's layer 4 fall at about -1.2% with an interval that excludes zero. A's own fall is expected to be unchanged, since its attention is kept.
 
+## Result of the attention-mask control (V2 absent)
+
+Run: `LaminartMatchingAttMaskTest` on lab-remote (chas, lab-m), 12 seeds, the same draws as the V21 = 0 probe. The unmatched bar's attention input is zeroed; the primed bar keeps its attention. Output `probe-attmask-core5-cg4-k2.txt`. Relative change is prime over bottom-up minus 1.
+
+| Quantity | Unmasked | B's attention masked |
+|---|---|---|
+| B layer 4 y | -1.21% [-1.52, -0.90], 12 of 12 | -1.05% [-1.25, -0.85], 12 of 12 |
+| B layer 2/3 z | -0.46% [-0.77, -0.14], 9 of 12 | -0.89% [-1.16, -0.63], 12 of 12 |
+| B layer 6 x1, absolute | -0.10% [-0.17, -0.04], 9 of 12 | -0.20% [-0.27, -0.14], 12 of 12 |
+| A layer 4 y | -2.37% [-2.58, -2.16], 12 of 12 | -2.26% [-2.47, -2.05], 12 of 12 |
+
+The expectation, written before the run, was that the unmatched fall would shrink to an interval including zero if the attention term carries it, and would stay near -1.2% with an interval excluding zero if it does not. The second held. The unmatched layer 4 fall is unchanged to within 0.2 percentage points, and its interval still excludes zero. So the direct attention reaching B's cells does not carry the residual. The primed bar's fall moves by 0.1 point, which is the lateral effect of B's attention on A.
+
+The control separates the attention term from the lateral paths, and rules out the first. It does not separate the off-surround through m and W+ from the horizontal connections in layer 2/3, and the remaining -1.05% is carried by one of those two, as seen from the primed bar. Which one is not decided here.
+
 ## Why the matched bar's fall halves with V21 = 0
 
 Eq 18 gives dy = (1 - y) dP - (1 + y) dQ at equilibrium, with dP = eta+ dx. Using the means of the V21 = 0 and V21 = 1 runs for bar A:
