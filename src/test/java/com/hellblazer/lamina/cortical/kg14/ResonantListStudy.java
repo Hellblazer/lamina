@@ -25,11 +25,25 @@ public final class ResonantListStudy {
      * exit status is 1, and no outcome has been read.
      */
     public static void main(String[] a) throws Exception {
+        int code = exitCode(() -> ResonantListModes.run(a));
+        if (code != 0) {
+            System.exit(code);
+        }
+    }
+
+    /** What a mode does. */
+    interface Body {
+        void run() throws Exception;
+    }
+
+    /** 0, or 1 after a control failure (T0) or a failed held-out check (STOP), with the reason on stderr: {@code main} exits with it. */
+    static int exitCode(Body body) throws Exception {
         try {
-            ResonantListModes.run(a);
+            body.run();
+            return 0;
         } catch (ResonantListModes.ControlFailure e) {
             System.err.println((e instanceof ResonantListModes.HeldOutFailed ? "STOP: " : "T0: ") + e.getMessage());
-            System.exit(1);
+            return 1;
         }
     }
 
@@ -78,7 +92,7 @@ public final class ResonantListStudy {
     }
 
     /**
-     * The pairs of RDR-103's d_in and d_late calibration (seeds 11 to 18; README "List streams and harness settings", lamina-usq): the ten lists of spike C's stream
+     * The pairs of RDR-103's d_in and d_late calibration (seeds 11 to 18; README "List streams", lamina-usq): the ten lists of spike C's stream
      * ({@code TransferSpike.pairs}, seed * 1,000,003 + 12,345), so the window compares with spike C pair for pair, and then the foil of each pair from the same
      * stream, last, one draw per pair, as {@link #prefixPairs}.
      */
@@ -98,7 +112,7 @@ public final class ResonantListStudy {
 
     /**
      * {@code pairs} prefix pairs from {@code rng}, as P0, L0, P1, L1, ...: P of 2 to 4 distinct items, L = P followed by one item not in P, and the item
-     * sets of all the lists different (RDR-103 lines 458 to 463). A pair that repeats an item set is drawn again.
+     * sets of all the lists different (RDR-103 lines 463 to 468). A pair that repeats an item set is drawn again.
      */
     static int[][] drawPairs(int n, int pairs, SplittableRandom rng) {
         List<int[]> out = new ArrayList<>();
@@ -164,6 +178,7 @@ public final class ResonantListStudy {
      * .2 is no winner).
      */
     public static int[] largest(float[] c) {
+        requireFinite(c); // a missing or nonfinite value is T0 in every reading: the screen, the foil, the legacy delays and the strict ones
         float max = Float.NEGATIVE_INFINITY;
         for (float v : c) {
             max = Math.max(max, v);

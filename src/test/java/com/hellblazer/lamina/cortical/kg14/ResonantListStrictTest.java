@@ -151,9 +151,25 @@ class ResonantListStrictTest {
 
     @Test
     void theMarginsAreDoubleDifferences() {
-        var s = Snap.of(v(.8f, .3f, .1f), P, L);
-        assertEquals((double) .8f - (double) .3f, s.marginP(), 0.0);
-        assertEquals((double) .3f - (double) .8f, s.marginL(), 0.0);
+        // values whose float difference and double difference differ: .7f - .2f is .5 in float and 0.4999999850988388 in double
+        float a = .7f, b = .2f;
+        assertTrue((double) (a - b) != (double) a - (double) b, "the choice of values separates the float and the double difference");
+        var s = Snap.of(v(a, b, .05f), P, L);
+        assertEquals((double) a - (double) b, s.marginP(), 0.0);
+        assertEquals((double) b - (double) a, s.marginL(), 0.0);
+        assertTrue(s.marginP() != (double) (a - b), "the margin is not the float difference");
+    }
+
+    /** {@code strictLead} and the {@code Snap} readings are one rule: over a battery of vectors, including ties at, above and below 1e-5 and at the floor, they agree for both targets. */
+    @Test
+    void strictLeadAndTheSnapAgreeOnABatteryOfVectors() {
+        float[][] battery = {v(.8f, .1f, 0f), v(.1f, .8f, 0f), v(.8f, .799995f, 0f), v(.8f, .79998f, 0f), v(.2f, .1f, 0f), v(.200001f, .1f, 0f), v(.199999f, .200004f, 0f), v(.5f, .5f, .5f),
+                             v(.3f, .1f, .29999f), v(.3f, .1f, .3f), v(.1f, .1f, .1f), v(.9f, .9f, .1f), v(.30001f, .3f, 0f), v(.3f, .30002f, 0f)};
+        for (float[] c : battery) {
+            var s = Snap.of(c, P, L);
+            assertEquals(ResonantListStudy.strictLead(c, P), s.pLeads(), java.util.Arrays.toString(c));
+            assertEquals(ResonantListStudy.strictLead(c, L), s.lLeads(), java.util.Arrays.toString(c));
+        }
     }
 
     // ------------------------------------------------------------------ the per-pair record

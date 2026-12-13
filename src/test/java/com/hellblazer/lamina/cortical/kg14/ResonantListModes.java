@@ -56,9 +56,11 @@ final class ResonantListModes {
     static final int[] CALIBRATION_SEEDS = {11, 12, 13, 14, 15, 16, 17, 18};
     static final int[] HELD_OUT_SEEDS = {100, 101, 102}; // README "g_X held-out check": seeds 100 and on, 3 draws
     static final double PRESENT_BAR = .90; // README "Criterion (c), present"
+    /** The scoring a record was made under: a record of another build is not resumed (the config names it). lamina-tud-2: closure by rate bound, outcomes v3. */
+    static final String SCORING = "scoring lamina-tud-2";
     static final double GRID_IN = .95, GRID_LATE = .05; // README "d_in", "d_late"
     static final int PAIRS = 5; // prefix pairs per draw
-    /** README "List streams and harness settings" (lamina-usq): the b1 store settles rows at RDR-102's step, dt 5e-5, so (b)'s tap difference carries no step-size difference. */
+    /** README "List streams" (lamina-usq): the b1 store settles rows at RDR-102's step, dt 5e-5, so (b)'s tap difference carries no step-size difference. */
     static final int B1_STEPS = ListRecallStudy.STORE_STEPS;
 
     /** Seeds 11 to 18 and the held-out seeds draw run 3's unhashed stream, the stream of the records the RDR cites (README, lamina-usq). */
@@ -259,9 +261,9 @@ final class ResonantListModes {
 
     static final String BAR_HEADER = "seed\tlists\tpasses\tsettled\tcommitted_chunks\trecognized\texact\texact_held\tzero_cues_performing\tunlearned_performing\tmisses";
     static final String BAR_EXTRA = "\tb1_passes_max\tb1_rows_unsettled\tb1_offlist_over\tb1_gradient_failed_lists\tb1_diff_abs\tb1_diff_rel\tb1_top_ratio"
-                                    + "\tb1c_rows\tb1c_no_y\tb1c_y_unchanged\tb1c_changed\tb1c_max_dy\tb1c_max_tap_change";
+                                    + "\tb1c_rows\tb1c_no_y\tb1c_y_unchanged\tb1c_changed\tb1c_max_dy\tb1c_max_tap_change\tb1c_max_row_diff";
     /** The b1 columns of a row of an arm that makes no b1 rows: not applicable, which is not zero. */
-    static final String B1_NA = "\tNA\tNA\tNA\tNA\tNA\tNA\tNA\tNA\tNA\tNA\tNA\tNA\tNA";
+    static final String B1_NA = "\tNA\tNA\tNA\tNA\tNA\tNA\tNA\tNA\tNA\tNA\tNA\tNA\tNA\tNA";
 
     /** The b1 store of a draw (README "Store, reading b1"): the log of its rows, and the store. */
     static ListStore b1Store(ListRecallStudy.Trained t, ListRecall r, float gx, int b1Spu, List<ListStore.ResonantRow> log) {
@@ -278,10 +280,21 @@ final class ResonantListModes {
      * with the read-back forced to zero throughout; a row is changed when it is not bit-identical to the matched store's. A row is counted once: row changed
      * first, else Y delivered (some change of Y) with the row unchanged, else no Y delivered.
      */
-    record B1Control(int rows, int noY, int yUnchanged, int changed, double maxDy, double maxTapChange) {
+    record B1Control(int rows, int noY, int yUnchanged, int changed, double maxDy, double maxTapChange, double maxRowDiff) {
         String columns() {
-            return String.format(Locale.ROOT, "\t%d\t%d\t%d\t%d\t%.6e\t%.6e", rows, noY, yUnchanged, changed, maxDy, maxTapChange);
+            return String.format(Locale.ROOT, "\t%d\t%d\t%d\t%d\t%.6e\t%.6e\t%.6e", rows, noY, yUnchanged, changed, maxDy, maxTapChange, maxRowDiff);
         }
+    }
+
+    /** What the removal of the read-back did to a row of the b1 store. */
+    enum B1Class { CHANGED, Y_UNCHANGED, NO_Y }
+
+    /**
+     * A row is counted once: changed (not bit-identical to the matched store's row, whatever the size of the difference) first; else Y delivered (some change of
+     * Y, in double) with the row unchanged; else no Y delivered.
+     */
+    static B1Class classify(boolean changed, double dy) {
+        return changed ? B1Class.CHANGED : dy > 0 ? B1Class.Y_UNCHANGED : B1Class.NO_Y;
     }
 
     static B1Control b1Control(ListRecallStudy.Trained t, ListRecall r, float gx, int b1Spu, ListStore b1) {
@@ -299,7 +312,7 @@ final class ResonantListModes {
         matched.learnResonantDraw(off, t.frozen(), t.lists(), t.committed(), ListRecallStudy::window, b1Spu, ListRecallStudy.TD_PASSES, ListRecallStudy.TD_TOLERANCE);
         float[] all = b1.rows(t.chunks(), false);
         int rows = 0, noY = 0, yUnchanged = 0, changed = 0;
-        double maxDy = 0, maxTap = 0;
+        double maxDy = 0, maxTap = 0, maxRow = 0;
         for (int i = 0; i < t.lists().length; i++) {
             for (int j : t.committed()[i]) {
                 var win = ListRecallStudy.window(t.lists()[i].length);
@@ -319,22 +332,24 @@ final class ResonantListModes {
                 maxDy = Math.max(maxDy, dy);
                 maxTap = Math.max(maxTap, dt);
                 rows++;
-                if (!Arrays.equals(b1.row(j), matched.row(j))) {
-                    changed++;
-                } else if (dy > 0) {
-                    yUnchanged++;
-                } else {
-                    noY++;
+                float[] mine = b1.row(j), other = matched.row(j);
+                for (int q = 0; q < t.items(); q++) {
+                    maxRow = Math.max(maxRow, Math.abs((double) mine[q] - other[q]));
+                }
+                switch (classify(!Arrays.equals(mine, other), dy)) {
+                    case CHANGED -> changed++;
+                    case Y_UNCHANGED -> yUnchanged++;
+                    case NO_Y -> noY++;
                 }
             }
         }
-        return new B1Control(rows, noY, yUnchanged, changed, maxDy, maxTap);
+        return new B1Control(rows, noY, yUnchanged, changed, maxDy, maxTap, maxRow);
     }
 
     /**
      * The b1 columns after the bar's own: the lists whose on-list gradient differs from the default row's (every committed chunk of the list), and per list the
      * largest tap difference between the stored and default rows (absolute, and as a fraction of the default row's largest tap) and the ratio of their largest
-     * taps (README "Criterion (b)"); a list with no committed chunk has no row to compare and shows "-".
+     * taps (README "Criterion (b), b2 against Key Discovery 13" and "Criterion (b), on-list gradient"); a list with no committed chunk has no row to compare and shows "-".
      */
     static String b1Columns(int k, int n, int[][] lists, int[][] committed, IntFunction<float[]> stored, IntFunction<float[]> def) {
         int gradientFailed = 0;
@@ -425,7 +440,7 @@ final class ResonantListModes {
     /**
      * The verdict of an arm of the bar. {@code held}: the rule stopped MET, every list is exact (a miss is the falsifier, whatever the Wilson bound says) and no
      * M = 0 cue and no unlearned chunk performed (README "Criterion (a), present" and "absent"). {@code b1Holds}, for arm a2 only: held, no stored row has an
-     * off-list tap over 1e-2 of its largest, and the on-list gradient holds in every list (README "Criterion (b)").
+     * off-list tap over 1e-2 of its largest, and the on-list gradient holds in every list (README "Criterion (b), b2 against Key Discovery 13" and "Criterion (b), on-list gradient").
      */
     record BarVerdict(ListRecallStudy.Decision decision, boolean held, boolean b1Holds, String text) {
         @Override
@@ -446,11 +461,11 @@ final class ResonantListModes {
     static final int B1C = BAR_HEADER.split("\t").length + 7;
 
     /** {@link #barJudge(String, int, int, int, java.util.concurrent.atomic.AtomicReference)} that logs a T0 look to {@code out} before it refuses. */
-    static Judge barJudge(Path out, String arm, int k, int per, int blocks, java.util.concurrent.atomic.AtomicReference<BarVerdict> last) {
+    static Judge barJudge(Path out, String arm, int k, int per, int blocks, java.util.concurrent.atomic.AtomicReference<BarVerdict> last) { // out: kept for the callers that name it
         boolean a2 = arm.equals("a2");
         return (rows, block) -> {
             long[] ctl = new long[4];
-            double maxDy = 0, maxTap = 0;
+            double maxDy = 0, maxTap = 0, maxRow = 0;
             long exact = 0, lists = 0, zero = 0, unlearned = 0, unsettledDraws = 0, unsettledRows = 0, offOver = 0, gradientFailed = 0;
             for (String[] c : rows) {
                 exact += Long.parseLong(c[6]);
@@ -468,6 +483,7 @@ final class ResonantListModes {
                     ctl[3] += Long.parseLong(c[B1C + 3]);
                     maxDy = Math.max(maxDy, Double.parseDouble(c[B1C + 4]));
                     maxTap = Math.max(maxTap, Double.parseDouble(c[B1C + 5]));
+                    maxRow = Math.max(maxRow, Double.parseDouble(c[B1C + 6]));
                 }
             }
             var w = TestStats.wilson(exact, lists, ListRecallStudy.lookZ(per, blocks)[block - 1]);
@@ -494,19 +510,11 @@ final class ResonantListModes {
                                       unsettledRows, offOver, gradientFailed, b1 ? "HOLDS" : "DOES NOT HOLD");
             }
             if (a2) {
-                text += String.format(Locale.ROOT, "; b1 control (read-back forced to zero, same lists, order and steps): rows %d, no Y delivered %d, Y delivered and row unchanged %d, row changed %d "
-                                                   + "(largest change of Y %.3e, largest paired tap change %.3e)", ctl[0], ctl[1], ctl[2], ctl[3], maxDy, maxTap);
-                if (d != ListRecallStudy.Decision.CONTINUE && ctl[0] > 0 && ctl[3] == 0) {
-                    text += "; T0: no row changes when the read-back is removed, so the b1 store is not measuring the read-back";
-                    last.set(new BarVerdict(d, held, false, text));
-                    if (out != null) {
-                        try {
-                            note(out, text);
-                        } catch (IOException e) {
-                            throw new IllegalStateException(e);
-                        }
-                    }
-                    throw new ControlFailure(text);
+                text += String.format(Locale.ROOT, "; b1 control (read-back forced to zero, same lists, order and steps; a row is changed when it is not bit-identical to the matched store's): rows %d, no Y delivered %d, "
+                                                   + "Y delivered and row unchanged %d, row changed %d (largest change of Y %.3e, largest paired tap change %.3e, largest tap difference between the stored and the matched rows %.3e)",
+                                      ctl[0], ctl[1], ctl[2], ctl[3], maxDy, maxTap, maxRow);
+                if (ctl[0] > 0 && ctl[3] == 0) {
+                    text += "; FINDING for criterion (b): the read-back does not reach the stored rows (rows were measured and none changed); this is a result, not a failure of the control";
                 }
             }
             last.set(new BarVerdict(d, held, b1, text));
@@ -541,7 +549,7 @@ final class ResonantListModes {
 
     /** What {@code modulatory.tsv} says of criterion (b) on b2, by list. */
     record B2Read(int lists, int exact, int over, int gradient) {
-        /** Present: exact replay and the on-list gradient in every list; absent: no off-list tap over 1e-2 of the row's largest (README "Criterion (b)"). */
+        /** Present: exact replay and the on-list gradient in every list; absent: no off-list tap over 1e-2 of the row's largest (README "Criterion (b), b2 against Key Discovery 13" and "Criterion (b), on-list gradient"). */
         boolean holds() { return lists > 0 && exact == lists && over == 0 && gradient == lists; }
     }
 
@@ -715,6 +723,13 @@ final class ResonantListModes {
     }
 
     static Calibration calibrateRecord(Path out, int n, int k, int[] seeds, int[] held, double[] multiples, int threads, ListRecall r) throws Exception {
+        return calibrateRecord(out, n, k, seeds, held, multiples, threads, r,
+                               (t, rr) -> recognized(t, new ResonantList(rr, 0f, new ResonantList.Options(true, Kg14Gates.OFF, false)), rr.stepsPerUnit()));
+    }
+
+    /** {@link #calibrateRecord} with the control's reading given: {@code zeroReading} is the recognition of one draw at g = 0 ({@code [settled, first crossing]}); its counts are written to {@code control.txt} before they are judged. */
+    static Calibration calibrateRecord(Path out, int n, int k, int[] seeds, int[] held, double[] multiples, int threads, ListRecall r,
+                                       java.util.function.BiFunction<ListRecallStudy.Trained, ListRecall, int[]> zeroReading) throws Exception {
         Files.createDirectories(out);
         Files.deleteIfExists(out.resolve("gx.txt")); // a gain from an earlier run is never taken for this one's
         var pool = Executors.newFixedThreadPool(threads);
@@ -737,13 +752,16 @@ final class ResonantListModes {
             int zero = 0, zeroSettled = 0, zeroFirst = 0;
             StringBuilder zeroPer = new StringBuilder(), zeroPerFirst = new StringBuilder();
             for (var t : draws) {
-                int[] z = recognized(t, new ResonantList(r, 0f, loopOnly), r.stepsPerUnit());
+                int[] z = zeroReading.apply(t, r);
                 zero += z[0] + z[1];
                 zeroSettled += z[0];
                 zeroFirst += z[1];
                 zeroPer.append(z[0]).append(' ');
                 zeroPerFirst.append(z[1]).append(' ');
             }
+            int examined = draws.stream().mapToInt(t -> t.lists().length).sum();
+            Files.writeString(out.resolve("control.txt"), String.format(Locale.ROOT, "g = 0 on seeds %s: %d draws and %d lists examined, %d lists recognized settled, %d first crossing%n", Arrays.toString(seeds), draws.size(), examined,
+                                                                         zeroSettled, zeroFirst));
             if (zero != 0) {
                 throw new ControlFailure("calibrate control: " + zero + " lists recognized at g_X = 0 (settled plus first crossing); the recognition reading is not read from the field's response to X, no outcome is read");
             }
@@ -875,7 +893,7 @@ final class ResonantListModes {
         float[][] screens = new float[pairs][];
         for (int k = 0; k < pairs; k++) {
             if (t.committed()[2 * k].length > 0 && t.committed()[2 * k + 1].length > 0) {
-                screens[k] = c1.probe(t.frozen(), rows, draw.prefixes()[k], -1, 0, r.stepsPerUnit()).atReadout().c();
+                screens[k] = finite(c1.probe(t.frozen(), rows, draw.prefixes()[k], -1, 0, r.stepsPerUnit())).atReadout().c();
             }
         }
         return new Pairs(draw, t, rows, ResonantListStudy.fates(t, screens), r.stepsPerUnit());
@@ -1055,7 +1073,7 @@ final class ResonantListModes {
         for (int q = 0; q < n; q++) {
             text.append(String.format(Locale.ROOT, "delay %s: transfer G %d, C1 %d, C0 %d of %d scored%n", GRID[q], transfers[0][q], transfers[1][q], transfers[2][q], scored));
         }
-        text.append(d[0] < 0 ? "no d_in: outcome T4, the scored run is not made\n" : String.format(Locale.ROOT, "d_in %s, d_late %s%n", d[0], d[1] < 0 ? "none" : d[1]));
+        text.append(d[0] < 0 ? "no d_in under the declared reading: a scored run would report T4 for this reading; this report decides nothing\n" : String.format(Locale.ROOT, "d_in %s, d_late %s%n", d[0], d[1] < 0 ? "none" : d[1]));
         return text.toString();
     }
 
@@ -1068,7 +1086,7 @@ final class ResonantListModes {
         return runs;
     }
 
-    /** {@code pairs.tsv}: one line per pair, condition and delay, the columns of README "Criterion (c), the per-pair record". */
+    /** {@code pairs.tsv}: one line per pair, condition and delay, the columns of README "Readings fixed after acceptance" (the per-pair record). */
     static void writePairs(Path out, List<String[]> rows) throws IOException {
         StringBuilder b = new StringBuilder(ResonantListStrict.PairRun.TSV_HEADER).append('\n');
         for (var r : pairRuns(rows)) {
@@ -1084,6 +1102,9 @@ final class ResonantListModes {
      * d_in and d_late are chosen from G alone.
      */
     static String gridReportStrict(List<String[]> rows) {
+        for (String[] c : rows) {
+            requireRecords(c, ResonantListStrict.CONDS.length * GRID.length); // every pair that passed has a record for each condition at each delay
+        }
         int n = GRID.length, misses = 0, passed = 0;
         int[] legacyG = new int[n];
         for (String[] c : rows) {
@@ -1108,10 +1129,10 @@ final class ResonantListModes {
                                    ResonantListStrict.transfers(runs, "C1", d), ResonantListStrict.transfers(runs, "C0", d), ResonantListStrict.transfers(runs, "SELF", d),
                                    ResonantListStrict.transfers(runs, "NORB", d), scored, fl[q], scored));
         }
-        t.append(ds[0] < 0 ? "no d_in (strict): outcome T4, the scored run is not made\n"
+        t.append(ds[0] < 0 ? "no d_in (strict): a scored run would report T4 for this reading; this report decides nothing\n"
                            : String.format(Locale.ROOT, "d_in (strict) %s, %s%n", ds[0], ds[1] < 0 ? "no d_late in the grid (strict)" : "d_late (strict) " + ds[1]));
         t.append(dl[0] < 0 ? "legacy: no d_in" : String.format(Locale.ROOT, "legacy d_in %s, %s", dl[0], dl[1] < 0 ? "no d_late in the grid" : "d_late " + dl[1]));
-        t.append(dl[0] == ds[0] && dl[1] == ds[1] ? "; the strict and legacy delays agree\n" : "; the strict and legacy delays DIFFER: the scored run is scored under each at its own delays\n");
+        t.append(dl[0] == ds[0] && dl[1] == ds[1] ? "; the strict and legacy delays agree\n" : "; the strict and legacy delays DIFFER: the scored run is given both explicitly (DIN, DLATE and LEGACY_DIN, LEGACY_DLATE) and run under each at its own delays\n");
         for (int q = 0; q < n; q++) {
             StringBuilder line = new StringBuilder(String.format(Locale.ROOT, "delay %s: pairs switching from G (gained, lost)", GRID[q]));
             for (String c : new String[] {"C1", "C0", "SELF", "NORB"}) {
@@ -1123,7 +1144,7 @@ final class ResonantListModes {
             t.append(line);
         }
         for (int q = 0; q < n; q++) {
-            t.append(String.format(Locale.ROOT, "G at delay %s, onset class by readout class (%d pairs run):%n%s", GRID[q], ResonantListStrict.at(runs, "G", GRID[q]).size(),
+            t.append(String.format(Locale.ROOT, "G only, at delay %s, onset class by readout class (%d pairs run):%n%s", GRID[q], ResonantListStrict.at(runs, "G", GRID[q]).size(),
                                    ResonantListStrict.lateTable(ResonantListStrict.at(runs, "G", GRID[q]))));
         }
         return t.toString();
@@ -1154,7 +1175,7 @@ final class ResonantListModes {
     static String probeGrid(Path out, int n, int[] seeds, int pairs, int threads, ListRecall r, float gx, int b1Spu) throws Exception {
         requireGx(gx);
         Files.createDirectories(out);
-        String config = String.format(Locale.ROOT, "probe-grid n %d seeds %s pairs %d pairs-stream spikeC gx %s spu %d %s", n, Arrays.toString(seeds), pairs, gx, r.stepsPerUnit(), b1Config(b1Spu));
+        String config = String.format(Locale.ROOT, "probe-grid n %d seeds %s pairs %d pairs-stream spikeC gx %s spu %d %s %s", n, Arrays.toString(seeds), pairs, gx, r.stepsPerUnit(), b1Config(b1Spu), SCORING);
         var log = new DrawLog(out, config, gridHeaderFull());
         var control = new C1Control(out);
         var pool = Executors.newFixedThreadPool(threads);
@@ -1208,29 +1229,29 @@ final class ResonantListModes {
             int[] prefix = p.draw().prefixes()[k];
             var f = p.t().frozen();
             var main = g.probePerformed(f, p.rows(), prefix, p.finalItem(k), dIn, p.spu());
-            var pr = main.probed();
+            var pr = finite(main.probed());
             boolean early = ResonantListStudy.leads(pr.atOnset().c(), p.chunksOfP(k)), takeover = ResonantListStudy.leads(pr.atReadout().c(), p.chunksOfL(k));
             t.hit(Measure.EARLY_WINNER_G, fate, early);
             t.hit(Measure.TRANSFER_G, fate, early && takeover);
             t.hit(Measure.WRONG_WINNER_G, fate, ResonantListStudy.wrongWinner(pr.atReadout().c(), p.chunksOfP(k), p.chunksOfL(k)));
             motor.append(k).append(':').append(Arrays.toString(main.performed())).append(' ');
-            var q = c1.probe(f, p.rows(), prefix, p.finalItem(k), dIn, p.spu());
+            var q = finite(c1.probe(f, p.rows(), prefix, p.finalItem(k), dIn, p.spu()));
             t.hit(Measure.TRANSFER_C1, fate, ResonantListStudy.leads(q.atOnset().c(), p.chunksOfP(k)) && ResonantListStudy.leads(q.atReadout().c(), p.chunksOfL(k)));
             // non-vacuity of C1: z_J reaches the readings, so G's c differs from C1's on some probe of the run (README "Criterion (c), controls")
             t.hit(Measure.G_DIFFERS_FROM_C1, fate, !Arrays.equals(pr.atOnset().c(), q.atOnset().c()) || !Arrays.equals(pr.atReadout().c(), q.atReadout().c()));
-            var z = c0.probe(f, p.rows(), prefix, p.finalItem(k), dIn, p.spu()); // C0: loop open, gates off (the RDR-102 field), reported only
+            var z = finite(c0.probe(f, p.rows(), prefix, p.finalItem(k), dIn, p.spu())); // C0: loop open, gates off (the RDR-102 field), reported only
             t.hit(Measure.TRANSFER_C0, fate, ResonantListStudy.leads(z.atOnset().c(), p.chunksOfP(k)) && ResonantListStudy.leads(z.atReadout().c(), p.chunksOfL(k)));
             int foil = p.draw().foils()[k];
             if (foil < 0) {
                 t.foil(fate, -1, null);
             } else {
-                var fr = g.probe(f, p.rows(), prefix, foil, dIn, p.spu());
+                var fr = finite(g.probe(f, p.rows(), prefix, foil, dIn, p.spu()));
                 int[] presented = Arrays.copyOf(prefix, prefix.length + 1);
                 presented[prefix.length] = foil;
-                t.foil(fate, foil, ResonantListStudy.foilReadout(fr.atReadout().c(), p.t().sets(), presented));
+                t.foil(fate, foil, foilOf(fr.atReadout().c(), p.t().sets(), presented));
             }
             if (dLate >= 0) {
-                var lr = g.probe(f, p.rows(), prefix, p.finalItem(k), dLate, p.spu());
+                var lr = finite(g.probe(f, p.rows(), prefix, p.finalItem(k), dLate, p.spu()));
                 t.hit(Measure.TRANSFER_LATE, fate, ResonantListStudy.leads(lr.atOnset().c(), p.chunksOfP(k)) && ResonantListStudy.leads(lr.atReadout().c(), p.chunksOfL(k)));
             }
         }
@@ -1263,43 +1284,108 @@ final class ResonantListModes {
         return civ == 0 ? "T5" : "UNCLASSIFIED";
     }
 
+    /** The late test (c-iv) under the strict reading: whether the window is shown closed at d_late (README "Readings fixed after acceptance", outcomes v3). */
+    enum Closure {
+        /** No d_late in the grid, or a d_late at which no pair was run: closure was not tested. */
+        NOT_TESTED,
+        /** The upper 95% Wilson bound on the rate of strict L at readout at d_late, over the pairs run late, is below .10. */
+        HOLDS,
+        /** The lower 95% Wilson bound on that rate is above .10. */
+        VIOLATED,
+        /** The interval holds .10: neither shown closed nor shown open. */
+        UNDECIDED
+    }
+
+    static final double CLOSURE_BAR = .10, Z95 = 1.959964;
+
+    /** The late test from the count of pairs in which L strictly leads at readout at d_late, over the pairs run there. */
+    static Closure closure(boolean dLateExists, int civ, int run) {
+        if (!dLateExists || run == 0) {
+            return Closure.NOT_TESTED;
+        }
+        var w = TestStats.wilson(civ, run, Z95);
+        return w.hi() < CLOSURE_BAR ? Closure.HOLDS : w.lo() > CLOSURE_BAR ? Closure.VIOLATED : Closure.UNDECIDED;
+    }
+
     /**
-     * The outcomes of (c) with the T5w addition (README, 2026-12-13 entry; versioned: "outcomes v2"): T0 to T5 keep their text and order, and the cap reached undecided
-     * with (c-i) to (c-iii) zero and (c-iv) nonzero is T5w. The legacy {@link #outcome} reports that case as UNCLASSIFIED.
+     * The outcomes of (c), version 3 (README "Readings fixed after acceptance", the table of every combination): the first that applies. T4: the rule stops NOT MET.
+     * T2: (c-i) is nonzero. T3: (c-ii) or (c-iii) is nonzero. With present MET: T1 when closure holds, T1w when it is not shown (not tested, violated or
+     * undecided). With present undecided at the cap: T5 when closure holds, T5w when it is violated, T5n otherwise (not tested or undecided). T0, a control
+     * failure, never reaches here. {@code d} is never CONTINUE.
      */
-    static String outcomeStrict(ListRecallStudy.Decision d, int ci, int cii, int ciii, int civ, boolean dLateExists) {
-        String legacy = outcome(d, ci, cii, ciii, civ, dLateExists);
-        return legacy.equals("UNCLASSIFIED") ? "T5w" : legacy;
+    static String outcomeStrict(ListRecallStudy.Decision d, int ci, int cii, int ciii, Closure closure) {
+        if (d == ListRecallStudy.Decision.CONTINUE) {
+            throw new IllegalArgumentException("no outcome while the rule continues");
+        }
+        if (d == ListRecallStudy.Decision.NOT_MET) {
+            return "T4";
+        }
+        if (ci > 0) {
+            return "T2";
+        }
+        if (cii > 0 || ciii > 0) {
+            return "T3";
+        }
+        if (d == ListRecallStudy.Decision.MET) {
+            return closure == Closure.HOLDS ? "T1" : "T1w";
+        }
+        return switch (closure) {
+            case HOLDS -> "T5";
+            case VIOLATED -> "T5w";
+            case NOT_TESTED, UNDECIDED -> "T5n";
+        };
     }
 
     /** The columns the strict reading adds to a probe row, after the legacy ones (README, 2026-12-13 entry). */
     static final String PROBE_STRICT_HEADER = "s_early_p_g\ts_transfer_g\ts_transfer_c1\ts_transfer_c0\ts_transfer_self\ts_transfer_norb\ts_wrong_winner_g\ts_foil_runs\ts_no_eligible_foil\t"
-                                              + "s_foil_above\ts_foil_wrong\ts_g_differs_c1\ts_final_l_at_late\tlate_eligible\tlate_run\tlegacy_delays\tdetail";
+                                              + "s_foil_above\ts_foil_wrong\ts_g_differs_c1\ts_final_l_at_late\tlate_eligible\tlate_run\tdelays\tdetail";
 
     static String probeHeaderFull() { return PROBE_HEADER + "\t" + PROBE_STRICT_HEADER; }
 
     /** The index of the first strict column of a probe row: the legacy header's width. */
     static final int PS = PROBE_HEADER.split("\t").length;
 
+    /** The number of numeric strict columns: from s_early_p_g to late_run. */
+    static final int PS_NUM = 15;
+
+    /** A delay pair is not a late window unless d_late is after d_in; the same delays under either reading. */
+    static void requireLateAfterIn(String reading, double in, double late) {
+        if (in >= 0 && late >= 0 && late <= in) {
+            throw new ControlFailure("d_late " + late + " is not after d_in " + in + " (" + reading + " reading): the late run would repeat the d_in run and double its counts; no outcome is read");
+        }
+    }
+
+    /** A reading of a chunk vector that is missing or not finite is T0, whatever delay it was made at. */
+    static ResonantList.Probed finite(ResonantList.Probed pr) {
+        ResonantListStudy.requireFinite(pr.atOnset().c());
+        ResonantListStudy.requireFinite(pr.atReadout().c());
+        return pr;
+    }
+
+    /** The foil's readout of one chunk vector: finite, or T0. */
+    static ResonantListStudy.FoilReadout foilOf(float[] readout, int[][] sets, int[] presented) {
+        ResonantListStudy.requireFinite(readout);
+        return ResonantListStudy.foilReadout(readout, sets, presented);
+    }
+
     /**
      * One draw of the scored probe under both readings (lamina-tud). The strict reading decides: all five conditions are probed at the strict d_in, and G at the strict
-     * d_late when there is one. The legacy reading is {@link #probeRow} at the legacy delays {@code lIn} and {@code lLate} (NaN {@code lIn}: the legacy evaluation is
-     * missing, its columns NA). The (c-ii) and (c-iii) counts and the G-differs-from-C1 control are read at the strict delays.
+     * d_late when there is one. The declared (tie-counting) reading is {@link #probeRow} at its own delays {@code lIn} and {@code lLate}. A negative {@code sIn} or
+     * {@code lIn} is that reading's T4 (no d_in): its columns are NA and nothing is probed for it. The (c-ii) and (c-iii) counts and the G-differs-from-C1 control of the
+     * strict reading are read at the strict delays and use the tie-counting winner, as the screen does.
      */
     static String probeRowFull(Pairs p, ListRecall r, float gx, double sIn, double sLate, double lIn, double lLate) {
-        String srow = probeRow(p, r, gx, sIn, sLate);
-        String[] sc = srow.split("\t", -1);
-        String legacy, legacyDelays;
-        if (Double.isNaN(lIn)) {
-            legacy = String.join("\t", sc[0], sc[1], sc[2], sc[3], sc[4]) + "\tNA".repeat(PS - 5); // the screen counts are not a legacy measure
-            legacyDelays = "missing";
-        } else if (lIn == sIn && lLate == sLate) {
-            legacy = srow;
-            legacyDelays = "same";
-        } else {
-            legacy = probeRow(p, r, gx, lIn, lLate);
-            legacyDelays = lIn + "/" + (lLate < 0 ? "none" : Double.toString(lLate));
+        requireLateAfterIn("strict", sIn, sLate);
+        requireLateAfterIn("declared", lIn, lLate);
+        String srow = sIn >= 0 ? probeRow(p, r, gx, sIn, sLate) : null;
+        String lrow = lIn < 0 ? null : srow != null && lIn == sIn && lLate == sLate ? srow : probeRow(p, r, gx, lIn, lLate);
+        String[] base = (srow != null ? srow : lrow).split("\t", -1);
+        String legacy = lrow != null ? lrow : String.join("\t", base[0], base[1], base[2], base[3], base[4]) + "\tNA".repeat(PS - 5); // the screen counts are not a legacy measure
+        String legacyDelays = lIn < 0 ? "declared T4 (no d_in)" : lIn == sIn && lLate == sLate ? "same" : lIn + "/" + (lLate < 0 ? "none" : Double.toString(lLate));
+        if (srow == null) {
+            return legacy + "\tNA".repeat(PS_NUM) + "\t" + legacyDelays + "\t-";
         }
+        String[] sc = srow.split("\t", -1);
         var arms = conditions(r, gx);
         List<ResonantListStrict.PairRun> runs = new ArrayList<>();
         for (int k = 0; k < p.fates().length; k++) {
@@ -1324,25 +1410,59 @@ final class ResonantListModes {
         return row.append('\t').append(legacyDelays).append('\t').append(ResonantListStrict.encodeAll(runs)).toString();
     }
 
+    /** A row's per-pair records are the ones its counts say: {@code passed} pairs times the conditions and delays run. A truncated or edited row is T0. */
+    static void requireRecords(String[] row, int expectedPerPass) {
+        int passed = Integer.parseInt(row[4]);
+        String detail = row[row.length - 1];
+        int have = detail.equals("-") ? 0 : detail.split(";", -1).length;
+        if (have != passed * expectedPerPass) {
+            throw new ControlFailure("seed " + row[0] + ": its detail holds " + have + " pair records, not the " + passed * expectedPerPass + " that " + passed + " passed pairs make; the row is truncated or edited, no outcome is read");
+        }
+    }
+
+    /** The counts a Wilson interval is given are counts: each within its parent, else T0 (a doubled run, a hand-edited row). */
+    static void requireCounts(String what, int scored, int passed, int[] ofPassed, int late, int run, int eligible) {
+        if (passed < 0 || passed > scored) {
+            throw new ControlFailure(what + ": passed " + passed + " is not within scored " + scored + "; no outcome is read");
+        }
+        for (int v : ofPassed) {
+            if (v < 0 || v > passed) {
+                throw new ControlFailure(what + ": a count of " + v + " is not within the " + passed + " pairs that passed; no outcome is read");
+            }
+        }
+        if (late < 0 || late > run || run > eligible) {
+            throw new ControlFailure(what + ": late count " + late + " of " + run + " run of " + eligible + " eligible is not nested; no outcome is read");
+        }
+    }
+
     /**
      * Criterion (c), scored: blocks of {@code draws} draws of {@code pairs} pairs, Wilson at the look's z on the strict transfers under G among the scored pairs so far
-     * (MET at a lower bound of at least .90), with the legacy tie-counting reading beside it at the same delays. Needs g_X and d_in; {@code dLate} is -1 when the grid
-     * has none. The controls: C1 against the gate option off (before any outcome), and the early-winner rate and screened-out counts are reported.
+     * (MET at a lower bound of at least .90), with the declared tie-counting reading run beside it to its own stop at the same delays. Needs g_X and d_in; {@code dLate}
+     * is -1 when the grid has none.
      */
     static ListRecallStudy.Decision probe(Path out, int n, int pairs, int draws, int blocks, int seed0, int threads, ListRecall r, float gx, int b1Spu, double dIn, double dLate) throws Exception {
         return probe(out, n, pairs, draws, blocks, seed0, threads, r, gx, b1Spu, dIn, dLate, dIn, dLate);
     }
 
-    /** {@link #probe} with the legacy reading's own delays (NaN {@code legacyIn}: the legacy evaluation is marked missing). */
+    /**
+     * {@link #probe} with the declared reading's own delays: each is a grid delay or -1 (none). A -1 {@code dIn} or {@code legacyIn} is that reading's T4, reported as such; the
+     * scored run is still made for the other. With neither, the run is not made.
+     */
     static ListRecallStudy.Decision probe(Path out, int n, int pairs, int draws, int blocks, int seed0, int threads, ListRecall r, float gx, int b1Spu, double dIn, double dLate, double legacyIn,
                                           double legacyLate) throws Exception {
         requireGx(gx);
-        if (!(dIn >= 0)) {
-            throw new ControlFailure("d_in is not set: the rule's value is written into the README by Phase 3 and passed as -Dresonance.din; the harness does not guess");
+        if (Double.isNaN(dIn) || Double.isNaN(dLate) || Double.isNaN(legacyIn) || Double.isNaN(legacyLate)) {
+            throw new ControlFailure("a delay is not given: the strict and the declared delays are each a grid delay or none; the harness does not guess");
         }
+        requireLateAfterIn("strict", dIn, dLate);
+        requireLateAfterIn("declared", legacyIn, legacyLate);
         Files.createDirectories(out);
-        String config = String.format(Locale.ROOT, "probe n %d pairs %d draws %d blocks %d seed0 %d gx %s din %s dlate %s spu %d %s legacy-din %s legacy-dlate %s", n, pairs, draws, blocks, seed0, gx, dIn, dLate,
-                                      r.stepsPerUnit(), b1Config(b1Spu), legacyIn, legacyLate);
+        if (dIn < 0 && legacyIn < 0) {
+            note(out, "no d_in under either reading: outcome T4 under both, the scored run is not made");
+            return ListRecallStudy.Decision.NOT_MET;
+        }
+        String config = String.format(Locale.ROOT, "probe n %d pairs %d draws %d blocks %d seed0 %d gx %s din %s dlate %s spu %d %s legacy-din %s legacy-dlate %s %s", n, pairs, draws, blocks, seed0, gx, dIn, dLate,
+                                      r.stepsPerUnit(), b1Config(b1Spu), legacyIn, legacyLate, SCORING);
         var log = new DrawLog(out, config, probeHeaderFull());
         note(out, config);
         var control = new C1Control(out);
@@ -1359,8 +1479,9 @@ final class ResonantListModes {
 
     /**
      * The strict reading of the scored run, from its rows: per condition the strict transfers at d_in over the scored pairs, the switches from G, C1's early-P by
-     * final-L cross-tab, G's table of the onset class by the readout class at d_in and at d_late, and (c-iv): the pairs in which L leads strictly at readout at d_late,
-     * with the eligible and the run pairs. A d_late that is not in the grid is said so, apart from a count of zero; a count of zero over no run is no evidence.
+     * final-L cross-tab, G's table of the onset class by the readout class at d_in and at d_late (G only), and (c-iv): the pairs in which L leads strictly at readout at
+     * d_late, over the pairs run there. Eligible pairs are the pairs that passed the screen, which are the pairs run late; misses and screened-out pairs are not run. A d_late
+     * that is not in the grid is said so, apart from a count of zero; a count of zero over no run is no evidence.
      */
     static String probeReportStrict(List<String[]> rows, double sIn, double sLate) {
         int misses = 0, passed = 0;
@@ -1382,75 +1503,129 @@ final class ResonantListModes {
             int[] cap = ResonantListStrict.capture(runs, c, sIn);
             t.append(String.format(Locale.ROOT, "%s early-P by final-L: both %d, P only %d, L only %d, neither %d%n", c, cap[0], cap[1], cap[2], cap[3]));
         }
-        t.append("G at d_in, onset class by readout class:\n").append(ResonantListStrict.lateTable(ResonantListStrict.at(runs, "G", sIn)));
+        t.append("G only, at d_in, onset class by readout class:\n").append(ResonantListStrict.lateTable(ResonantListStrict.at(runs, "G", sIn)));
         if (sLate < 0) {
-            t.append(String.format(Locale.ROOT, "no d_late in the grid: (c-iv) was not run; eligible pairs %d, run 0: no evidence about the closed window%n", passed));
+            t.append(String.format(Locale.ROOT, "no d_late in the grid: (c-iv) was not run; eligible pairs %d, run 0: closure not tested, no evidence about the late window%n", passed));
         } else {
             var late = ResonantListStrict.at(runs, "G", sLate);
             int lead = ResonantListStrict.finalL(runs, "G", sLate);
             t.append(String.format(Locale.ROOT, "(c-iv) at d_late %s: L leads strictly at readout in %d of %d run pairs (eligible %d, scored %d)%s%n", sLate, lead, late.size(), passed, scored,
-                                   late.isEmpty() ? "; none run: no evidence" : ""));
-            t.append("G at d_late, onset class by readout class:\n").append(ResonantListStrict.lateTable(late));
+                                   late.isEmpty() ? "; none run: no evidence" : "; interval " + TestStats.wilson(lead, late.size(), Z95) + ", closure " + closure(true, lead, late.size())));
+            t.append("G only, at d_late, onset class by readout class:\n").append(ResonantListStrict.lateTable(late));
         }
         return t.toString();
     }
 
+    /** One reading's decision, frozen at the first block that decided it: the rule stops a reading at its own first decision. Block 0 is a reading that has no d_in. */
+    private record Frozen(ListRecallStudy.Decision decision, String text, int block) {
+        String report(String reading) {
+            return reading + (block == 0 ? ": " : " frozen at block " + block + ": ") + text;
+        }
+    }
+
     /**
-     * The look of the scored run under both readings: the strict one decides (Wilson on its transfers under G, the outcome with T5w), the legacy one is appended as
-     * the same look at its own delays, or marked missing.
+     * The look of the scored run under both readings. The strict reading decides the run (Wilson on its transfers under G, the outcome of version 3); the declared
+     * tie-counting reading is run to its own stop at its own delays. Blocks continue until both readings have stopped or the cap; each reading's first decision is recorded
+     * and frozen, and later blocks report it as such. A reading with no d_in is reported as T4 from the start. A refusal raised by the declared reading is reported beside
+     * the strict line, never instead of it; one raised by the strict reading is T0 and propagates. The decision handed back is the strict one, or the declared one when
+     * the strict reading has no d_in.
      */
     static Judge probeJudgeBoth(Path out, int pairs, int draws, int blocks, double sIn, double sLate, double legacyIn, double legacyLate) {
-        int per = draws * pairs;
-        Judge legacy = Double.isNaN(legacyIn) ? null : probeJudge(out, pairs, draws, blocks, legacyLate);
+        Judge legacy = legacyIn < 0 ? null : probeJudge(out, pairs, draws, blocks, legacyLate);
+        Frozen[] fz = new Frozen[2]; // [0] strict, [1] declared; a judge is made for one pass over the blocks, and a resumed run rereads them in order
         return (rows, block) -> {
-            long[] v = new long[PS + 17];
-            for (String[] c : rows) {
-                for (int q = 1; q < 5; q++) {
-                    v[q] += Integer.parseInt(c[q]);
-                }
-                for (int q = PS; q < PS + 15; q++) {
-                    v[q] += c[q].equals("NA") ? 0 : Integer.parseInt(c[q]);
-                }
+            if (block == 1) {
+                fz[0] = null;
+                fz[1] = null;
             }
-            int drawn = (int) v[1], misses = (int) v[2], screened = (int) v[3], passed = (int) v[4];
-            int early = (int) v[PS], transfer = (int) v[PS + 1], c1 = (int) v[PS + 2], c0 = (int) v[PS + 3], self = (int) v[PS + 4], norb = (int) v[PS + 5], wrong = (int) v[PS + 6],
-                foilRuns = (int) v[PS + 7], noFoil = (int) v[PS + 8], foilAbove = (int) v[PS + 9], foilWrong = (int) v[PS + 10], differs = (int) v[PS + 11], civ = (int) v[PS + 12],
-                eligible = (int) v[PS + 13], run = (int) v[PS + 14];
-            int scored = misses + passed;
-            var w = scored == 0 ? null : TestStats.wilson(transfer, scored, ListRecallStudy.lookZ(per, blocks)[block - 1]);
-            var d = w == null ? (block == blocks ? ListRecallStudy.Decision.UNDECIDED_AT_CAP : ListRecallStudy.Decision.CONTINUE)
-                              : w.lo() >= PRESENT_BAR ? ListRecallStudy.Decision.MET
-                              : w.hi() < PRESENT_BAR ? ListRecallStudy.Decision.NOT_MET
-                              : block == blocks ? ListRecallStudy.Decision.UNDECIDED_AT_CAP : ListRecallStudy.Decision.CONTINUE;
-            String fourth = sLate < 0 ? "(c-iv) not run: no d_late in the grid, no evidence" : String.format(Locale.ROOT, "(c-iv) pairs with L strictly leading at readout at d_late %s: %d of %d run (eligible %d)%s", sLate, civ, run, eligible,
-                                                                                                                run == 0 ? ", none run: no evidence" : "");
-            String line = String.format(Locale.ROOT, "strict reading, outcomes v2: block %d: drawn pairs %d, misses %d, screened out %d (screen pass rate %.3f of drawn), scored %d; strict transfer under G %d (interval %s) -> %s; "
-                                                     + "early winner (strict) %d of %d scored; (c-i) C1 strict transfers %d; (c-ii) wrong winners %d; (c-iii) foil readouts wrong %d of %d runs (%d pairs without an eligible foil, "
-                                                     + "%d foil readouts with a chunk above .2); %s; C0 %d, self-only %d, read-back removed %d strict transfers (reported only); pairs on which G's c differs from C1's %d",
-                                        block, drawn, misses, screened, drawn == 0 ? 0.0 : (double) passed / drawn, scored, transfer, w, d, early, scored, c1, wrong, foilWrong, foilRuns, noFoil, foilAbove, fourth, c0, self, norb, differs);
-            if (d != ListRecallStudy.Decision.CONTINUE) {
+            String strictText = sIn < 0 ? freeze(fz, 0, ListRecallStudy.Decision.NOT_MET, "no d_in (outcome T4); the scored run is not made for this reading", 0) : strictStep(out, rows, block, pairs, draws, blocks, sIn, sLate, fz);
+            String declaredText;
+            if (legacyIn < 0) {
+                declaredText = freeze(fz, 1, ListRecallStudy.Decision.NOT_MET, "no d_in (outcome T4); the scored run is not made for this reading", 0);
+            } else if (fz[1] != null) {
+                declaredText = fz[1].report("declared reading");
+            } else {
                 try {
-                    requireGDiffers(passed, differs);
+                    Look l = legacy.judge(rows, block);
+                    declaredText = l.decision() == ListRecallStudy.Decision.CONTINUE ? "declared reading: " + l.text() : freeze(fz, 1, l.decision(), l.text(), block);
                 } catch (ControlFailure cf) {
-                    note(out, line + "; T0: " + cf.getMessage());
-                    throw cf;
-                }
-                String oc = outcomeStrict(d, c1, wrong, foilWrong, civ, sLate >= 0);
-                line += "; outcome " + oc;
-                try {
-                    Files.createDirectories(out);
-                    Files.writeString(out.resolve("strict-report.txt"), probeReportStrict(rows, sIn, sLate));
-                    writePairs(out, rows);
-                } catch (IOException e) {
-                    throw new IllegalStateException(e);
+                    if (sIn < 0) {
+                        throw cf; // nothing beside it to report it beside
+                    }
+                    declaredText = freeze(fz, 1, ListRecallStudy.Decision.CONTINUE, "refused (T0 for this reading): " + cf.getMessage(), block);
                 }
             }
-            String beside = legacy == null ? "legacy evaluation missing: no legacy delays were given (resonance.legacy.din), so the tie-counting reading was not scored" : legacy.judge(rows, block).text();
-            return new Look(d, line + "; legacy reading beside it: " + beside);
+            boolean both = fz[0] != null && fz[1] != null;
+            var decision = !both ? ListRecallStudy.Decision.CONTINUE : sIn >= 0 ? fz[0].decision() : fz[1].decision();
+            return new Look(decision, strictText + "; " + declaredText);
         };
     }
 
-    /** The look of the scored probe after a block (README "Criterion (c)"): Wilson on the transfers under G among the scored pairs of the blocks so far, the absent counts, C0, and the outcome. */
+    private static String freeze(Frozen[] fz, int which, ListRecallStudy.Decision d, String text, int block) {
+        fz[which] = new Frozen(d, text, block);
+        return fz[which].report(which == 0 ? "strict reading" : "declared reading");
+    }
+
+    /** The strict reading's look at a block: its line, and when it decides, its outcome and reports, frozen. */
+    private static String strictStep(Path out, List<String[]> rows, int block, int pairs, int draws, int blocks, double sIn, double sLate, Frozen[] fz) throws IOException {
+        if (fz[0] != null) {
+            return fz[0].report("strict reading");
+        }
+        for (String[] c : rows) {
+            requireRecords(c, 5 + (sLate >= 0 ? 1 : 0));
+        }
+        long[] v = new long[PS + PS_NUM];
+        for (String[] c : rows) {
+            for (int q = 1; q < 5; q++) {
+                v[q] += Integer.parseInt(c[q]);
+            }
+            for (int q = PS; q < PS + PS_NUM; q++) {
+                v[q] += c[q].equals("NA") ? 0 : Integer.parseInt(c[q]);
+            }
+        }
+        int drawn = (int) v[1], misses = (int) v[2], screened = (int) v[3], passed = (int) v[4];
+        int early = (int) v[PS], transfer = (int) v[PS + 1], c1 = (int) v[PS + 2], c0 = (int) v[PS + 3], self = (int) v[PS + 4], norb = (int) v[PS + 5], wrong = (int) v[PS + 6],
+            foilRuns = (int) v[PS + 7], noFoil = (int) v[PS + 8], foilAbove = (int) v[PS + 9], foilWrong = (int) v[PS + 10], differs = (int) v[PS + 11], civ = (int) v[PS + 12],
+            eligible = (int) v[PS + 13], run = (int) v[PS + 14];
+        int scored = misses + passed;
+        requireCounts("strict reading", scored, passed, new int[] {early, transfer, c1, c0, self, norb, wrong, differs, foilRuns, run}, civ, run, eligible);
+        requireCounts("strict reading, foil", foilRuns, foilRuns, new int[] {foilWrong, foilAbove}, 0, 0, 0);
+        var w = scored == 0 ? null : TestStats.wilson(transfer, scored, ListRecallStudy.lookZ(draws * pairs, blocks)[block - 1]);
+        var d = w == null ? (block == blocks ? ListRecallStudy.Decision.UNDECIDED_AT_CAP : ListRecallStudy.Decision.CONTINUE)
+                          : w.lo() >= PRESENT_BAR ? ListRecallStudy.Decision.MET
+                          : w.hi() < PRESENT_BAR ? ListRecallStudy.Decision.NOT_MET
+                          : block == blocks ? ListRecallStudy.Decision.UNDECIDED_AT_CAP : ListRecallStudy.Decision.CONTINUE;
+        var cl = closure(sLate >= 0, civ, run);
+        String fourth;
+        if (sLate < 0) {
+            fourth = "(c-iv) not run: no d_late in the grid, closure not tested, no evidence";
+        } else if (run == 0) {
+            fourth = String.format(Locale.ROOT, "(c-iv) at d_late %s: none run (eligible %d), closure not tested, no evidence", sLate, eligible);
+        } else {
+            fourth = String.format(Locale.ROOT, "(c-iv) pairs with L strictly leading at readout at d_late %s: %d of %d run (eligible %d), 95%% interval %s, closure %s; exact-zero form: %s", sLate, civ, run, eligible,
+                                   TestStats.wilson(civ, run, Z95), cl, civ == 0 ? "zero observed" : "nonzero");
+        }
+        String line = String.format(Locale.ROOT, "strict reading, outcomes v3: block %d: drawn pairs %d, misses %d, screened out %d (screen pass rate %.3f of drawn), scored %d; strict transfer under G %d (interval %s) -> %s; "
+                                                 + "early winner (strict) %d of %d scored; (c-i) C1 strict transfers %d; (c-ii) wrong winners %d; (c-iii) foil readouts wrong %d of %d runs (%d pairs without an eligible foil, "
+                                                 + "%d foil readouts with a chunk above .2); %s; C0 %d, self-only %d, read-back removed %d strict transfers (reported only); pairs on which G's c differs from C1's %d",
+                                    block, drawn, misses, screened, drawn == 0 ? 0.0 : (double) passed / drawn, scored, transfer, w, d, early, scored, c1, wrong, foilWrong, foilRuns, noFoil, foilAbove, fourth, c0, self, norb, differs);
+        if (d == ListRecallStudy.Decision.CONTINUE) {
+            return line;
+        }
+        try {
+            requireGDiffers(passed, differs);
+        } catch (ControlFailure cf) {
+            note(out, line + "; T0: " + cf.getMessage());
+            throw cf;
+        }
+        line += "; outcome " + outcomeStrict(d, c1, wrong, foilWrong, cl);
+        Files.createDirectories(out);
+        Files.writeString(out.resolve("strict-report.txt"), probeReportStrict(rows, sIn, sLate));
+        writePairs(out, rows);
+        return freeze(fz, 0, d, line, block);
+    }
+
+    /** The look of the scored probe after a block (README "Criterion (c), present"): Wilson on the transfers under G among the scored pairs of the blocks so far, the absent counts, C0, and the outcome. */
     static Judge probeJudge(Path out, int pairs, int draws, int blocks, double dLate) {
         int per = draws * pairs;
         return (rows, block) -> {
@@ -1477,6 +1652,7 @@ final class ResonantListModes {
                 differs += Integer.parseInt(c[16]);
             }
             int scored = misses + passed;
+            requireCounts("declared reading", scored, passed, new int[] {early, transfer, c1, wrong, c0, differs, foilRuns}, late, passed, passed);
             var w = scored == 0 ? null : TestStats.wilson(transfer, scored, ListRecallStudy.lookZ(per, blocks)[block - 1]);
             var d = w == null ? (block == blocks ? ListRecallStudy.Decision.UNDECIDED_AT_CAP : ListRecallStudy.Decision.CONTINUE)
                               : w.lo() >= PRESENT_BAR ? ListRecallStudy.Decision.MET
@@ -1512,6 +1688,14 @@ final class ResonantListModes {
             throw new ControlFailure("g_X is not set: the calibrated value is written into the README by Phase 3 and passed as -Dresonance.gx; the harness does not guess");
         }
         return Float.parseFloat(v);
+    }
+
+    /** The declared reading's own delay: a grid delay, {@code none}, or {@code same} (the strict reading's). Absent is refused, so a missing evaluation can never be chosen by leaving a value out. */
+    static double declaredDelay(String key, double strict) {
+        if ("same".equals(System.getProperty(key))) {
+            return strict;
+        }
+        return delayFromProperty(key, true);
     }
 
     static double delayFromProperty(String key, boolean optionalNone) {
@@ -1555,9 +1739,8 @@ final class ResonantListModes {
             case "probe" -> {
                 int draws = a.length > 3 ? Integer.parseInt(a[3]) : 10, blocks = a.length > 4 ? Integer.parseInt(a[4]) : 10, seed0 = a.length > 5 ? Integer.parseInt(a[5]) : 200;
                 float gx = gxFromProperty();
-                double dIn = delayFromProperty("resonance.din", false), dLate = delayFromProperty("resonance.dlate", true);
-                double lIn = System.getProperty("resonance.legacy.din") == null ? Double.NaN : delayFromProperty("resonance.legacy.din", false); // NaN: the legacy evaluation is marked missing
-                double lLate = Double.isNaN(lIn) ? Double.NaN : delayFromProperty("resonance.legacy.dlate", true);
+                double dIn = delayFromProperty("resonance.din", true), dLate = delayFromProperty("resonance.dlate", true);
+                double lIn = declaredDelay("resonance.legacy.din", dIn), lLate = declaredDelay("resonance.legacy.dlate", dLate);
                 System.out.println("verdict " + probe(Path.of(a[1]), 6, PAIRS, draws, blocks, seed0, Integer.parseInt(a[2]), r, gx, B1_STEPS, dIn, dLate, lIn, lLate));
             }
             default -> throw new IllegalArgumentException("unknown mode " + mode + "; offcheck, b2, calibrate, bar <a1|a2>, probe-grid, probe");

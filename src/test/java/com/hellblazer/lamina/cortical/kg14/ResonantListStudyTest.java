@@ -85,7 +85,7 @@ class ResonantListStudyTest {
         return s;
     }
 
-    /** RDR lines 458 to 463: 5 pairs; P of 2 to 4 distinct items; L is P followed by one item not in P; the 10 item sets differ; the order is P0, L0, P1, L1, ... */
+    /** RDR lines 463 to 468: 5 pairs; P of 2 to 4 distinct items; L is P followed by one item not in P; the 10 item sets differ; the order is P0, L0, P1, L1, ... */
     @Test
     void aDrawIsFivePrefixPairsOfTenDistinctItemSets() {
         for (long seed = 1; seed <= 200; seed++) {
@@ -412,12 +412,22 @@ class ResonantListStudyTest {
             assertEquals(p.t().chunks(), read.atReadout().c().length, "every chunk is read");
             ResonantListStudy.Snap.of(read.atOnset().c(), p.chunksOfP(0), p.chunksOfL(0));
             var at = ResonantListStudy.Snap.of(read.atReadout().c(), p.chunksOfP(0), p.chunksOfL(0));
-            assertTrue(at.mP() > -10 && at.mL() > -10, "P's and L's committed chunks have values at readout");
+            float[] ro = read.atReadout().c();
+            double wantP = Double.NEGATIVE_INFINITY, wantL = Double.NEGATIVE_INFINITY;
+            for (int j : p.chunksOfP(0)) {
+                wantP = Math.max(wantP, ro[j]);
+            }
+            for (int j : p.chunksOfL(0)) {
+                wantL = Math.max(wantL, ro[j]);
+            }
+            assertEquals(wantP, at.mP(), 0.0, "m_P is the largest value over P's committed chunks");
+            assertEquals(wantL, at.mL(), 0.0, "m_L is the largest value over L's committed chunks");
+            assertTrue(Double.isFinite(at.mP()) && Double.isFinite(at.mL()), "both are read");
         }
     }
 
     /**
-     * The screen on a fixed draw (RDR line 876; committed check first, screen second): seed 11's calibration stream (spike C's pairs) on 5 items, 5 pairs, on the
+     * The screen on a fixed draw (RDR line 935; committed check first, screen second): seed 11's calibration stream (spike C's pairs) on 5 items, 5 pairs, on the
      * closed loop at g_X with the b1 store at the reduced step. Pair 1 (|P| = 4) is screened out, the prefix alone under C1 leading with a chunk that is not one of P's
      * committed chunks (here the chunk of its first three items, a subset, not a superset); pairs 0, 2, 3 and 4 pass, P's committed chunk leading. Each is read here from the probe itself, then the counts are those of the draw's tally:
      * 5 drawn, no misses, 1 screened out, 4 passed, so 4 scored. Spike C's open-loop screen at 6 items was the starting point; the pairs of this draw are read on the closed loop, at 5 items.

@@ -49,7 +49,7 @@ final class ResonantListStrict {
         static final String TSV_HEADER = "seed\tpair\tcond\tdelay\tstrict_early_P\tstrict_final_L\tonset_class\treadout_class\tonset_max_P\tonset_max_L\tonset_max_other\tonset_margin_P\t"
                                          + "readout_max_P\treadout_max_L\treadout_max_other\treadout_margin_L\tmotor_order";
 
-        /** One line of {@code pairs.tsv}: the columns of README "Criterion (c), the per-pair record". */
+        /** One line of {@code pairs.tsv}: the columns of README "Readings fixed after acceptance" (the per-pair record). */
         String tsv() {
             return String.format(Locale.ROOT, "%d\t%d\t%s\t%s\t%b\t%b\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s", seed, pair, cond, delay, strictEarlyP(), strictFinalL(), onset.onset(), readout.cls(),
                                  onset.mP(), onset.mL(), onset.mOther(), onset.marginP(), readout.mP(), readout.mL(), readout.mOther(), readout.marginL(), motor(performed));
