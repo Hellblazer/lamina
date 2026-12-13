@@ -338,6 +338,21 @@ public final class ListRecallStudy {
 
     enum Decision { MET, NOT_MET, UNDECIDED_AT_CAP, CONTINUE }
 
+    /**
+     * README "Criterion (b), on-list gradient": the on-list taps of a stored row are in the order of the default row's. For every two items of the list
+     * whose taps differ in the default row, the stored row orders them the same way (the earlier item stored higher, as in the default row).
+     */
+    public static boolean gradientHolds(float[] stored, float[] def, int[] list) {
+        for (int p : list) {
+            for (int q : list) {
+                if (def[p] > def[q] && !(stored[p] > stored[q])) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
     /** The critical value of each look of a study of {@code blocks} blocks of {@code per} lists: alpha spent across the looks by {@link KitSequential#zAtLooks}. */
     static double[] lookZ(int per, int blocks) {
         int[] n = new int[blocks];

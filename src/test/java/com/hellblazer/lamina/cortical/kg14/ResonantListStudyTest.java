@@ -394,7 +394,9 @@ class ResonantListStudyTest {
                 assertThrows(ResonantListModes.ControlFailure.class, () -> ResonantListModes.bar(runDir("bar-" + arm), arm, 6, 10, 10, 10, 100, 8, ListRecall.standard(MotorParams.working()), 0f, ResonantListModes.B1_STEPS, true));
             } else {
                 var d = ResonantListModes.bar(runDir("bar-" + arm), arm, 6, 10, 10, 10, 100, 8, ListRecall.standard(MotorParams.working()), ResonantListModes.gxFromProperty(), ResonantListModes.B1_STEPS, true);
-                assertEquals(ListRecallStudy.Decision.MET, d, "arm " + arm);
+                assertEquals(ListRecallStudy.Decision.MET, d.decision(), "arm " + arm);
+                assertTrue(d.held(), "arm " + arm + " holds only with every list exact and no M = 0 or unlearned cue performing: " + d);
+                assertTrue(arm.equals("a1") || d.b1Holds(), "criterion (b) on b1 (off-list bound and on-list gradient on every stored row): " + d);
             }
         }
     }

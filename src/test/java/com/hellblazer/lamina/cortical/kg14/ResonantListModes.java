@@ -130,6 +130,17 @@ final class ResonantListModes {
             Files.writeString(tsv, row + "\n", StandardOpenOption.APPEND);
         }
 
+        /** The rows of seeds below {@code toSeed}, in seed order: a block's look reads the rows up to its own block, never the later blocks of a record a rerun finds. */
+        List<String[]> table(int toSeed) {
+            List<String[]> out = new ArrayList<>();
+            for (var e : rows.entrySet()) {
+                if (e.getKey() < toSeed) {
+                    out.add(e.getValue().split("\t", -1));
+                }
+            }
+            return out;
+        }
+
         /** Every row so far, in seed order, split into columns. */
         List<String[]> table() {
             List<String[]> out = new ArrayList<>();
@@ -161,7 +172,7 @@ final class ResonantListModes {
     record Look(ListRecallStudy.Decision decision, String text) {}
 
     interface Judge {
-        Look judge(List<String[]> rows, int block);
+        Look judge(List<String[]> rows, int block) throws Exception;
     }
 
     /**
@@ -197,7 +208,7 @@ final class ResonantListModes {
             if (block == 1) {
                 firstBlock(out, (System.nanoTime() - t0) / 1e9);
             }
-            Look look = judge.judge(log.table(), block);
+            Look look = judge.judge(log.table(seed0 + block * draws), block);
             verdict = look.decision();
             note(out, look.text());
         }
@@ -247,7 +258,9 @@ final class ResonantListModes {
     // ------------------------------------------------------------------ the bar, criterion (a)
 
     static final String BAR_HEADER = "seed\tlists\tpasses\tsettled\tcommitted_chunks\trecognized\texact\texact_held\tzero_cues_performing\tunlearned_performing\tmisses";
-    static final String BAR_EXTRA = "\tb1_passes_max\tb1_rows_unsettled\tb1_offlist_over";
+    static final String BAR_EXTRA = "\tb1_passes_max\tb1_rows_unsettled\tb1_offlist_over\tb1_gradient_failed_lists\tb1_diff_abs\tb1_diff_rel\tb1_top_ratio";
+    /** The b1 columns of a row of an arm that makes no b1 rows: not applicable, which is not zero. */
+    static final String B1_NA = "\tNA\tNA\tNA\tNA\tNA\tNA\tNA";
 
     /** The b1 store of a draw (README "Store, reading b1"): the log of its rows, and the store. */
     static ListStore b1Store(ListRecallStudy.Trained t, ListRecall r, float gx, int b1Spu, List<ListStore.ResonantRow> log) {
@@ -255,6 +268,40 @@ final class ResonantListModes {
         log.addAll(s.learnResonantDraw(new ResonantList(r, gx, G), t.frozen(), t.lists(), t.committed(), ListRecallStudy::window, b1Spu,
                                        ListRecallStudy.TD_PASSES, ListRecallStudy.TD_TOLERANCE));
         return s;
+    }
+
+    /**
+     * The b1 columns after the bar's own: the lists whose on-list gradient differs from the default row's (every committed chunk of the list), and per list the
+     * largest tap difference between the stored and default rows (absolute, and as a fraction of the default row's largest tap) and the ratio of their largest
+     * taps (README "Criterion (b)"); a list with no committed chunk has no row to compare and shows "-".
+     */
+    static String b1Columns(int k, int n, int[][] lists, int[][] committed, IntFunction<float[]> stored, IntFunction<float[]> def) {
+        int gradientFailed = 0;
+        StringBuilder diffAbs = new StringBuilder("["), diffRel = new StringBuilder("["), topRatio = new StringBuilder("[");
+        for (int i = 0; i < k; i++) {
+            boolean gradient = true;
+            double abs = 0, rel = 0, ratio = 0;
+            for (int j : committed[i]) {
+                float[] a = def.apply(j), b = stored.apply(j);
+                gradient &= ListRecallStudy.gradientHolds(b, a, lists[i]);
+                float topA = 0f, topB = 0f, d = 0f;
+                for (int q = 0; q < n; q++) {
+                    topA = Math.max(topA, a[q]);
+                    topB = Math.max(topB, b[q]);
+                    d = Math.max(d, Math.abs(b[q] - a[q]));
+                }
+                abs = Math.max(abs, d);
+                rel = Math.max(rel, d / topA);
+                ratio = Math.max(ratio, topB / topA);
+            }
+            gradientFailed += gradient ? 0 : 1;
+            boolean none = committed[i].length == 0;
+            String sep = i == 0 ? "" : ",";
+            diffAbs.append(sep).append(none ? "-" : String.format(Locale.ROOT, "%.3e", abs));
+            diffRel.append(sep).append(none ? "-" : String.format(Locale.ROOT, "%.3e", rel));
+            topRatio.append(sep).append(none ? "-" : String.format(Locale.ROOT, "%.3e", ratio));
+        }
+        return "\t" + gradientFailed + "\t" + diffAbs + "]\t" + diffRel + "]\t" + topRatio + "]";
     }
 
     /**
@@ -289,6 +336,11 @@ final class ResonantListModes {
         if (!extras) {
             return row;
         }
+        if (!arm.equals("a2")) {
+            return row + B1_NA;
+        }
+        var def = ListRecallStudy.learnStore(t, ListRecallStudy::window, pub, null, null); // RDR-102's default rows, the reference of the on-list gradient and of the tap difference
+        String vectors = b1Columns(k, n, ls, t.committed(), store::row, def::row);
         int passes = 0, unsettled = 0, over = 0;
         for (var e : log) {
             passes = Math.max(passes, e.row().passes());
@@ -306,11 +358,71 @@ final class ResonantListModes {
             }
             over += bad ? 1 : 0;
         }
-        return row + "\t" + passes + "\t" + unsettled + "\t" + over;
+        return row + "\t" + passes + "\t" + unsettled + "\t" + over + vectors;
     }
 
-    /** README "Criterion (a), present": every list exact; the arm holds when the rule stops MET at block 3 with 300 of 300 exact. */
-    static ListRecallStudy.Decision bar(Path out, String arm, int n, int k, int draws, int blocks, int seed0, int threads, ListRecall r, float gx, int b1Spu, boolean control) throws Exception {
+    /**
+     * The verdict of an arm of the bar. {@code held}: the rule stopped MET, every list is exact (a miss is the falsifier, whatever the Wilson bound says) and no
+     * M = 0 cue and no unlearned chunk performed (README "Criterion (a), present" and "absent"). {@code b1Holds}, for arm a2 only: held, no stored row has an
+     * off-list tap over 1e-2 of its largest, and the on-list gradient holds in every list (README "Criterion (b)").
+     */
+    record BarVerdict(ListRecallStudy.Decision decision, boolean held, boolean b1Holds, String text) {
+        @Override
+        public String toString() { return text; }
+    }
+
+    /** An arm holds when the rule stopped MET and every list is exact, with no M = 0 cue and no unlearned chunk performing: one miss fails it, whatever the interval says. */
+    static boolean armHolds(ListRecallStudy.Decision d, long exact, long lists, long zeroMPerformed, long unlearnedPerformed) {
+        return d == ListRecallStudy.Decision.MET && lists > 0 && exact == lists && zeroMPerformed == 0 && unlearnedPerformed == 0;
+    }
+
+    /** The look of the bar after a block: the interval, the counts, and whether the arm holds (and, for a2, whether criterion (b) holds on b1); the last look is left in {@code last}. */
+    static Judge barJudge(String arm, int k, int per, int blocks, java.util.concurrent.atomic.AtomicReference<BarVerdict> last) {
+        boolean a2 = arm.equals("a2");
+        return (rows, block) -> {
+            long exact = 0, lists = 0, zero = 0, unlearned = 0, unsettledDraws = 0, unsettledRows = 0, offOver = 0, gradientFailed = 0;
+            for (String[] c : rows) {
+                exact += Long.parseLong(c[6]);
+                lists += k;
+                zero += Long.parseLong(c[8]);
+                unlearned += Long.parseLong(c[9]);
+                unsettledDraws += c[3].equals("true") ? 0 : 1;
+                if (a2) {
+                    unsettledRows += Long.parseLong(c[12]);
+                    offOver += Long.parseLong(c[13]);
+                    gradientFailed += Long.parseLong(c[14]);
+                }
+            }
+            var w = TestStats.wilson(exact, lists, ListRecallStudy.lookZ(per, blocks)[block - 1]);
+            var d = ListRecallStudy.decide(exact, per, blocks, block);
+            boolean held = armHolds(d, exact, lists, zero, unlearned);
+            boolean b1 = a2 && held && offOver == 0 && gradientFailed == 0;
+            StringBuilder why = new StringBuilder();
+            if (d != ListRecallStudy.Decision.MET) {
+                why.append("the rule stops ").append(d).append("; ");
+            }
+            if (exact < lists) {
+                why.append(lists - exact).append(" lists not exact (a miss is the falsifier, whatever the interval says); ");
+            }
+            if (zero > 0) {
+                why.append(zero).append(" M = 0 cues performed; ");
+            }
+            if (unlearned > 0) {
+                why.append(unlearned).append(" unlearned-chunk cues performed; ");
+            }
+            String text = String.format(Locale.ROOT, "block %d: %d of %d lists exact, interval %s at z %.3f -> %s; M = 0 cues that performed %d; unlearned-chunk cues that performed %d; unsettled draws %d; arm %s %s",
+                                        block, exact, lists, w, ListRecallStudy.lookZ(per, blocks)[block - 1], d, zero, unlearned, unsettledDraws, arm, held ? "HOLDS" : "DOES NOT HOLD: " + why.toString().trim());
+            if (a2) {
+                text += String.format(Locale.ROOT, "; b1 rows unsettled at the cap %d; b1 rows with an off-list tap over 1e-2 %d; lists whose on-list gradient differs from the default row's %d -> criterion (b) on b1 %s",
+                                      unsettledRows, offOver, gradientFailed, b1 ? "HOLDS" : "DOES NOT HOLD");
+            }
+            last.set(new BarVerdict(d, held, b1, text));
+            return new Look(d, text);
+        };
+    }
+
+    /** README "Criterion (a), present": every list exact; the arm holds when the rule stops MET with every list exact, 300 of 300 at block 3. */
+    static BarVerdict bar(Path out, String arm, int n, int k, int draws, int blocks, int seed0, int threads, ListRecall r, float gx, int b1Spu, boolean control) throws Exception {
         if (!arm.equals("a1") && !arm.equals("a2")) {
             throw new IllegalArgumentException("arm a1 or a2, got " + arm);
         }
@@ -325,27 +437,33 @@ final class ResonantListModes {
         var log = new DrawLog(out, config, BAR_HEADER + BAR_EXTRA);
         note(out, config);
         int per = draws * k;
-        return blocks(out, log, draws, blocks, seed0, threads, seed -> barRow(seed, arm, n, k, r, gx, b1Spu, true), (rows, block) -> {
-            long exact = 0, lists = 0, zero = 0, unlearned = 0, unsettledDraws = 0, unsettledRows = 0, offOver = 0;
-            for (String[] c : rows) {
-                exact += Long.parseLong(c[6]);
-                lists += k;
-                zero += Long.parseLong(c[8]);
-                unlearned += Long.parseLong(c[9]);
-                unsettledDraws += c[3].equals("true") ? 0 : 1;
-                unsettledRows += Long.parseLong(c[12]);
-                offOver += Long.parseLong(c[13]);
-            }
-            var w = TestStats.wilson(exact, lists, ListRecallStudy.lookZ(per, blocks)[block - 1]);
-            var d = ListRecallStudy.decide(exact, per, blocks, block);
-            boolean falsified = exact < lists; // any miss among the lists so far is the falsifier, even if the rule would later stop MET
-            return new Look(d, String.format(Locale.ROOT, "block %d: %d of %d lists exact, interval %s at z %.3f -> %s%s; M = 0 cues that performed %d; unlearned-chunk cues that performed %d; "
-                                                         + "unsettled draws %d; b1 rows unsettled at the cap %d; b1 rows with an off-list tap over 1e-2 %d", block, exact, lists, w,
-                                             ListRecallStudy.lookZ(per, blocks)[block - 1], d, falsified ? " (a miss: the falsifier)" : "", zero, unlearned, unsettledDraws, unsettledRows, offOver));
-        });
+        var last = new java.util.concurrent.atomic.AtomicReference<BarVerdict>();
+        blocks(out, log, draws, blocks, seed0, threads, seed -> barRow(seed, arm, n, k, r, gx, b1Spu, true), barJudge(arm, k, per, blocks, last));
+        var v = last.get();
+        Files.writeString(out.resolve("verdict.txt"), v.text() + "\n");
+        return v;
     }
 
     // ------------------------------------------------------------------ b2
+
+    /** What {@code modulatory.tsv} says of criterion (b) on b2, by list. */
+    record B2Read(int lists, int exact, int over, int gradient) {
+        /** Present: exact replay and the on-list gradient in every list; absent: no off-list tap over 1e-2 of the row's largest (README "Criterion (b)"). */
+        boolean holds() { return lists > 0 && exact == lists && over == 0 && gradient == lists; }
+    }
+
+    /** Reads the lines of {@code modulatory.tsv} (header first): columns 10 exact_on, 14 off_list_rel_largest, 19 gradient_on_list. */
+    static B2Read readModulatory(List<String> lines) {
+        int lists = 0, exact = 0, over = 0, gradient = 0;
+        for (String line : lines.subList(1, lines.size())) {
+            String[] c = line.split("\t", -1);
+            lists++;
+            exact += c[10].equals("true") ? 1 : 0;
+            over += Double.parseDouble(c[14]) > 1e-2 ? 1 : 0;
+            gradient += c[19].equals("true") ? 1 : 0; // README "Criterion (b), on-list gradient": the on-list taps in the order of the default row's
+        }
+        return new B2Read(lists, exact, over, gradient);
+    }
 
     /**
      * Criterion (b), b2 against Key Discovery 13 on seeds 11 to 18: {@code ModulatoryStoreSpike} (the b2 store, loop open, H(Y_i) added to {@code learnTopDown}'s
@@ -384,19 +502,15 @@ final class ResonantListModes {
         if (copies != seeds.length || copyBad > 0 || zero > 0) {
             throw new ControlFailure("b2 controls: " + copies + " draw lines, " + copyBad + " with the H-off copy unequal to learnTopDown, " + zero + " M = 0 cues that performed; no outcome is read");
         }
-        int lists = 0, exact = 0, over = 0;
-        for (String line : Files.readAllLines(out.resolve("modulatory.tsv")).subList(1, Files.readAllLines(out.resolve("modulatory.tsv")).size())) {
-            String[] c = line.split("\t", -1);
-            lists++;
-            exact += c[10].equals("true") ? 1 : 0;
-            over += Double.parseDouble(c[14]) > 1e-2 ? 1 : 0;
-        }
+        var read = readModulatory(Files.readAllLines(out.resolve("modulatory.tsv")));
+        int lists = read.lists(), exact = read.exact(), over = read.over(), gradient = read.gradient();
         List<int[][]> drawn = new ArrayList<>();
         for (int seed : seeds) {
             drawn.add(calibrationLists(6, 10, seed));
         }
-        String verdict = String.format(Locale.ROOT, "b2 on seeds %s (%s): exact replay %d of %d lists; lists with an off-list tap over 1e-2 of the row's largest %d -> %s", Arrays.toString(seeds),
-                                       distinct(drawn), exact, lists, over, exact == lists && over == 0 && lists > 0 ? "present and absent hold" : "FALSIFIED");
+        String verdict = String.format(Locale.ROOT, "b2 on seeds %s (%s): exact replay %d of %d lists; lists with an off-list tap over 1e-2 of the row's largest %d; "
+                                       + "lists whose on-list taps are in the default row's order %d of %d -> %s", Arrays.toString(seeds), distinct(drawn), exact, lists, over, gradient, lists,
+                                       read.holds() ? "present and absent hold" : "FALSIFIED");
         Files.writeString(out.resolve("b2.txt"), verdict + "\n");
         return verdict;
     }
@@ -411,6 +525,30 @@ final class ResonantListModes {
             c += rd[i].chunk() >= 0 && t.tagOf()[rd[i].chunk()] == i ? 1 : 0;
         }
         return c;
+    }
+
+    /** The gain with the most lists recognized; a tie goes to the smaller gain (README "g_X sweep"). */
+    static double chooseGain(double[] gains, int[] recognized) {
+        double best = Double.NaN;
+        int most = -1;
+        for (int q = 0; q < gains.length; q++) {
+            if (recognized[q] > most || recognized[q] == most && gains[q] < best) {
+                most = recognized[q];
+                best = gains[q];
+            }
+        }
+        return best;
+    }
+
+    /**
+     * README "g_X held-out check": the chosen gain passes when it recognizes at least half of the lists that STORE 2's x recognizes on the same draws. When x
+     * recognizes none the check is vacuous and is T0, not a pass.
+     */
+    static boolean heldOutPasses(int throughGain, int throughX) {
+        if (throughX <= 0) {
+            throw new ControlFailure("calibrate control: STORE 2's x recognizes no list of the held-out draws, so \"at least half of them\" is vacuous; no outcome is read");
+        }
+        return 2 * throughGain >= throughX;
     }
 
     /**
@@ -446,14 +584,25 @@ final class ResonantListModes {
             if (zero != 0) {
                 throw new ControlFailure("calibrate control: " + zero + " lists recognized at g_X = 0; the recognition reading is not read from the field's response to X, no outcome is read");
             }
+            int xRecognized = 0, heldLists = 0;
+            for (var t : heldDraws) {
+                for (boolean b : t.recognized()) {
+                    xRecognized += b ? 1 : 0;
+                }
+                heldLists += t.lists().length;
+            }
+            if (xRecognized == 0) {
+                heldOutPasses(0, 0); // T0 before the sweep is read
+            }
             List<int[][]> drawnLists = new ArrayList<>();
             for (var t : draws) {
                 drawnLists.add(t.lists());
             }
             String distinctLists = distinct(drawnLists); // every rate on seeds 11 to 18 is reported beside it
             StringBuilder tsv = new StringBuilder("multiple\tg\trecognized\tper_seed\tdistinct_lists\n");
-            double bestG = -1;
-            int best = -1;
+            double[] gains = new double[multiples.length];
+            int[] totals = new int[multiples.length];
+            int at = 0;
             for (double mult : multiples) {
                 float g = (float) (X_RULE * mult);
                 List<Future<Integer>> fs = new ArrayList<>();
@@ -467,21 +616,17 @@ final class ResonantListModes {
                     per.append(f.get()).append(' ');
                 }
                 tsv.append(String.format(Locale.ROOT, "%s\t%.6g\t%d\t%s\t%s%n", mult, g, total, per.toString().trim(), distinctLists));
-                if (total > best) { // ties go to the smaller gain: the multiples ascend and only a strictly larger count replaces
-                    best = total;
-                    bestG = g;
-                }
+                gains[at] = g;
+                totals[at++] = total;
             }
+            double bestG = chooseGain(gains, totals);
+            int best = Arrays.stream(totals).max().orElse(-1);
             Files.writeString(out.resolve("sweep.tsv"), tsv.toString());
-            int xRecognized = 0, heldTotal = 0, heldLists = 0;
+            int heldTotal = 0;
             for (var t : heldDraws) {
-                for (boolean b : t.recognized()) {
-                    xRecognized += b ? 1 : 0;
-                }
-                heldLists += t.lists().length;
                 heldTotal += recognized(t, new ResonantList(r, (float) bestG, loopOnly), r.stepsPerUnit());
             }
-            boolean pass = 2 * heldTotal >= xRecognized; // "at least half of the lists that STORE 2's x recognizes"
+            boolean pass = heldOutPasses(heldTotal, xRecognized); // "at least half of the lists that STORE 2's x recognizes"
             String text = String.format(Locale.ROOT, "swept %s (%s); chosen g_X %.6g with %d recognized; held-out seeds %s: %d of %d lists recognized through X, %d through x; at least half: %s",
                                         Arrays.toString(seeds), distinctLists, bestG, best, Arrays.toString(held), heldTotal, heldLists, xRecognized, pass ? "yes" : "NO, Phase 3 stops and the RDR is revised");
             Files.writeString(out.resolve("calibrate.txt"), text + "\n");
@@ -671,12 +816,13 @@ final class ResonantListModes {
 
     // ------------------------------------------------------------------ probe: the scored run
 
-    static final String PROBE_HEADER = "seed\tdrawn\tmisses\tscreened_out\tpassed\tearly_g\ttransfer_g\ttransfer_c1\twrong_winner_g\tfoil_runs\tno_eligible_foil\tfoil_above\tfoil_wrong\ttransfer_late\tmotor_order_g";
+    static final String PROBE_HEADER = "seed\tdrawn\tmisses\tscreened_out\tpassed\tearly_g\ttransfer_g\ttransfer_c1\twrong_winner_g\tfoil_runs\tno_eligible_foil\tfoil_above\tfoil_wrong\ttransfer_late\tmotor_order_g\ttransfer_c0\tg_differs_c1";
 
     /** One draw of the scored probe at {@code dIn} (and {@code dLate}, or -1 for none): the counts of (c) and, per pair run, the order the motor side performed under G. */
     static String probeRow(Pairs p, ListRecall r, float gx, double dIn, double dLate) {
         var g = new ResonantList(r, gx, G);
         var c1 = new ResonantList(r, gx, C1);
+        var c0 = new ResonantList(r, 0f, ResonantList.Options.OPEN);
         var t = new ResonantListStudy.Tally();
         StringBuilder motor = new StringBuilder();
         for (int k = 0; k < p.fates().length; k++) {
@@ -696,6 +842,10 @@ final class ResonantListModes {
             motor.append(k).append(':').append(Arrays.toString(main.performed())).append(' ');
             var q = c1.probe(f, p.rows(), prefix, p.finalItem(k), dIn, p.spu());
             t.hit(Measure.TRANSFER_C1, fate, ResonantListStudy.leads(q.atOnset().c(), p.chunksOfP(k)) && ResonantListStudy.leads(q.atReadout().c(), p.chunksOfL(k)));
+            // non-vacuity of C1: z_J reaches the readings, so G's c differs from C1's on some probe of the run (README "Criterion (c), controls")
+            t.hit(Measure.G_DIFFERS_FROM_C1, fate, !Arrays.equals(pr.atOnset().c(), q.atOnset().c()) || !Arrays.equals(pr.atReadout().c(), q.atReadout().c()));
+            var z = c0.probe(f, p.rows(), prefix, p.finalItem(k), dIn, p.spu()); // C0: loop open, gates off (the RDR-102 field), reported only
+            t.hit(Measure.TRANSFER_C0, fate, ResonantListStudy.leads(z.atOnset().c(), p.chunksOfP(k)) && ResonantListStudy.leads(z.atReadout().c(), p.chunksOfL(k)));
             int foil = p.draw().foils()[k];
             if (foil < 0) {
                 t.foil(fate, -1, null);
@@ -710,9 +860,16 @@ final class ResonantListModes {
                 t.hit(Measure.TRANSFER_LATE, fate, ResonantListStudy.leads(lr.atOnset().c(), p.chunksOfP(k)) && ResonantListStudy.leads(lr.atReadout().c(), p.chunksOfL(k)));
             }
         }
-        return String.format(Locale.ROOT, "%d\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%s", p.draw().seed(), t.drawn(), t.misses(), t.screenedOut(), t.passed(),
+        return String.format(Locale.ROOT, "%d\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%s\t%d\t%d", p.draw().seed(), t.drawn(), t.misses(), t.screenedOut(), t.passed(),
                              t.hits(Measure.EARLY_WINNER_G), t.hits(Measure.TRANSFER_G), t.hits(Measure.TRANSFER_C1), t.hits(Measure.WRONG_WINNER_G), t.foilRuns(), t.noEligibleFoil(), t.foilAbove(),
-                             t.hits(Measure.FOIL_WRONG), t.hits(Measure.TRANSFER_LATE), motor.toString().trim().replace("\t", " "));
+                             t.hits(Measure.FOIL_WRONG), t.hits(Measure.TRANSFER_LATE), motor.toString().trim().replace("\t", " "), t.hits(Measure.TRANSFER_C0), t.hits(Measure.G_DIFFERS_FROM_C1));
+    }
+
+    /** README "Criterion (c), controls": z_J must reach the readings, so G's c differs from C1's on some probe of the run; with none, (c-i) = 0 says nothing and the run is T0. */
+    static void requireGDiffers(int probes, int differing) {
+        if (probes > 0 && differing == 0) {
+            throw new ControlFailure("control: G's c never differs from C1's on any of " + probes + " probes of the run, so (c-i) is not read from z_J; no outcome is read");
+        }
     }
 
     /** README "Outcomes of (c)", in order; T0 is a control failure and never reaches here. */
@@ -747,7 +904,6 @@ final class ResonantListModes {
         var log = new DrawLog(out, config, PROBE_HEADER);
         note(out, config);
         var control = new C1Control(out);
-        int per = draws * pairs;
         return blocks(out, log, draws, blocks, seed0, threads, seed -> {
             try {
                 var p = prepare(seed, n, pairs, r, gx, b1Spu);
@@ -756,8 +912,15 @@ final class ResonantListModes {
             } catch (IOException e) {
                 throw new IllegalStateException(e);
             }
-        }, (rows, block) -> {
-            int drawn = 0, misses = 0, screened = 0, passed = 0, early = 0, transfer = 0, c1 = 0, wrong = 0, foilRuns = 0, noFoil = 0, foilAbove = 0, foilWrong = 0, late = 0;
+        }, probeJudge(out, pairs, draws, blocks, dLate));
+    }
+
+
+    /** The look of the scored probe after a block (README "Criterion (c)"): Wilson on the transfers under G among the scored pairs of the blocks so far, the absent counts, C0, and the outcome. */
+    static Judge probeJudge(Path out, int pairs, int draws, int blocks, double dLate) {
+        int per = draws * pairs;
+        return (rows, block) -> {
+            int drawn = 0, misses = 0, screened = 0, passed = 0, early = 0, transfer = 0, c1 = 0, wrong = 0, foilRuns = 0, noFoil = 0, foilAbove = 0, foilWrong = 0, late = 0, c0 = 0, differs = 0;
             for (String[] c : rows) {
                 int[] v = new int[14];
                 for (int q = 1; q < 14; q++) {
@@ -776,6 +939,8 @@ final class ResonantListModes {
                 foilAbove += v[11];
                 foilWrong += v[12];
                 late += v[13];
+                c0 += Integer.parseInt(c[15]);
+                differs += Integer.parseInt(c[16]);
             }
             int scored = misses + passed;
             var w = scored == 0 ? null : TestStats.wilson(transfer, scored, ListRecallStudy.lookZ(per, blocks)[block - 1]);
@@ -785,13 +950,20 @@ final class ResonantListModes {
                               : block == blocks ? ListRecallStudy.Decision.UNDECIDED_AT_CAP : ListRecallStudy.Decision.CONTINUE;
             String line = String.format(Locale.ROOT, "block %d: drawn pairs %d, misses %d, screened out %d (screen pass rate %.3f of drawn), scored %d; transfer under G %d (interval %s) -> %s; "
                                                      + "early winner %d of %d scored; (c-i) C1 transfers %d; (c-ii) wrong winners %d; (c-iii) foil readouts wrong %d of %d runs (%d pairs without an eligible foil, "
-                                                     + "%d foil readouts with a chunk above .2); (c-iv) transfers at d_late %d",
-                                        block, drawn, misses, screened, drawn == 0 ? 0.0 : (double) passed / drawn, scored, transfer, w, d, early, scored, c1, wrong, foilWrong, foilRuns, noFoil, foilAbove, late);
+                                                     + "%d foil readouts with a chunk above .2); (c-iv) transfers at d_late %d; C0 transfers %d (reported only); pairs on which G's c differs from C1's %d",
+                                        block, drawn, misses, screened, drawn == 0 ? 0.0 : (double) passed / drawn, scored, transfer, w, d, early, scored, c1, wrong, foilWrong, foilRuns, noFoil, foilAbove, late, c0, differs);
             if (d != ListRecallStudy.Decision.CONTINUE) {
-                line += "; outcome " + outcome(d, c1, wrong, foilWrong, late, dLate >= 0);
+                try {
+                    requireGDiffers(passed, differs);
+                } catch (ControlFailure cf) {
+                    note(out, line + "; T0: " + cf.getMessage());
+                    throw cf;
+                }
+                String oc = outcome(d, c1, wrong, foilWrong, late, dLate >= 0);
+                line += "; outcome " + oc + (oc.equals("UNCLASSIFIED") ? " (undecided at the cap with (c-iv) nonzero: in none of the declared outcomes)" : "");
             }
             return new Look(d, line);
-        });
+        };
     }
 
     static void requireGx(float gx) {

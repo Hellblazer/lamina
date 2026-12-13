@@ -160,7 +160,14 @@ class ResonantListModesTest {
         assertTrue(rows.get(1).startsWith("100\t"));
         assertTrue(Files.readString(out.resolve("study.log")).contains("block 1:"));
         assertTrue(Files.readString(out.resolve("host.txt")).contains("first block"));
-        assertTrue(d == MET || d == NOT_MET || d == CONTINUE || d == UNDECIDED_AT_CAP);
+        assertTrue(d.decision() == NOT_MET || d.decision() == UNDECIDED_AT_CAP, "one draw of 2 lists ends the rule at its cap: " + d);
+        assertTrue(!d.held() && !d.b1Holds(), "an arm does not hold on 2 lists, whatever the draws: " + d);
+        String[] row = rows.get(1).split("\t", -1);
+        int cols = ResonantListModes.BAR_HEADER.split("\t").length;
+        assertEquals(2, row[cols + 4].split(",").length, "b1_diff_abs has one entry per list: " + row[cols + 4]);
+        assertEquals(2, row[cols + 6].split(",").length, "b1_top_ratio has one entry per list: " + row[cols + 6]);
+        assertTrue(Integer.parseInt(row[cols + 3]) >= 0 && Integer.parseInt(row[cols + 3]) <= 2, "the gradient-failed count is a number of lists: " + row[cols + 3]);
+        assertTrue(Files.readString(out.resolve("verdict.txt")).contains("arm a2 DOES NOT HOLD"), Files.readString(out.resolve("verdict.txt")));
         ResonantListModes.bar(out, "a2", 5, 2, 1, 1, 100, 1, r, GX, SPU, false); // same parameters: the row is kept
         assertEquals(rows, Files.readAllLines(out.resolve("draws.tsv")));
         assertThrows(ControlFailure.class, () -> ResonantListModes.bar(out, "a2", 5, 2, 1, 1, 100, 1, r, GX * 2, SPU, false), "another gain in this directory");
@@ -241,5 +248,234 @@ class ResonantListModesTest {
         assertEquals("b1spu 20000", ResonantListModes.b1Config(ResonantListModes.B1_STEPS));
         ResonantListModes.probeGrid(out, 5, new int[] {1}, 2, 1, recall(), GX, SPU);
         assertTrue(Files.readString(out.resolve("config.txt")).contains("b1spu " + SPU), Files.readString(out.resolve("config.txt")));
+    }
+
+    // ------------------------------------------------------------------ review fixes (lamina-uii.1.4.9 and .1.4.10, round 1)
+
+    /** README "Criterion (b), on-list gradient": the on-list taps of a stored row are in the default row's order; off-list taps do not enter. */
+    @Test
+    void theOnListGradientIsTheDefaultRowsOrderOnTheListItems() {
+        int[] list = {2, 3, 0};
+        float[] def = {.145f, 1e-12f, .316f, .223f};
+        assertTrue(ListRecallStudy.gradientHolds(new float[] {.455f, 1e-12f, .876f, .668f}, def, list), "the same order, taps 2 to 3 times larger");
+        assertTrue(!ListRecallStudy.gradientHolds(new float[] {.9f, 1e-12f, .876f, .668f}, def, list), "item 0, the last of the list, stored above the first two");
+        assertTrue(!ListRecallStudy.gradientHolds(new float[] {.455f, 1e-12f, .668f, .668f}, def, list), "a tie where the default row separates the items");
+        assertTrue(ListRecallStudy.gradientHolds(new float[] {.455f, 5f, .876f, .668f}, def, list), "an off-list tap is not in the order");
+    }
+
+    /** b2's verdict reads the gradient: exact replay and no off-list tap are not enough when one list has the gradient reversed. */
+    @Test
+    void b2IsFalsifiedByAListWhoseGradientDiffersFromTheDefaultRow() {
+        String head = "seed\tlist\tlength\tchunks\tabs_max\trel\tfirst\tpasses\tchange\toff\ton\theld_off\theld_on\tzero\toff_rel\toff_abs\titems\trows\tperformed\tgradient";
+        String ok = "11\t0\t5\t1\t0\t0\t0\t9\t0\ttrue\ttrue\ttrue\ttrue\t0\t1e-12\t1e-12\t[1]\tr\t[]\ttrue";
+        var good = ResonantListModes.readModulatory(List.of(head, ok, ok));
+        assertTrue(good.holds(), good.toString());
+        var bad = ResonantListModes.readModulatory(List.of(head, ok, ok.replaceFirst("true$", "false")));
+        assertEquals(1, bad.gradient(), bad.toString());
+        assertTrue(!bad.holds(), "one list with the gradient reversed falsifies b2: " + bad);
+        assertTrue(!ResonantListModes.readModulatory(List.of(head, ok, ok.replace("\ttrue\ttrue\ttrue\ttrue\t0", "\ttrue\tfalse\ttrue\ttrue\t0"))).holds(), "one list that does not replay exactly");
+        assertTrue(!ResonantListModes.readModulatory(List.of(head, ok, ok.replace("1e-12\t1e-12", "2e-2\t1e-12"))).holds(), "an off-list tap over 1e-2");
+        assertTrue(!ResonantListModes.readModulatory(List.of(head)).holds(), "no list is not a pass");
+    }
+
+    /** An arm holds only with every list exact: 299 of 300 stops MET by the interval and is still a falsifier (README "Criterion (a), present"). */
+    @Test
+    void anArmHoldsOnlyWithEveryListExactAndNoMZeroOrUnlearnedCue() {
+        var d299 = ListRecallStudy.decide(299, 100, 3, 3);
+        assertEquals(MET, d299, "the interval alone would stop MET on 299 of 300");
+        assertTrue(!ResonantListModes.armHolds(d299, 299, 300, 0, 0), "one miss: not held");
+        assertTrue(ResonantListModes.armHolds(ListRecallStudy.decide(300, 100, 3, 3), 300, 300, 0, 0));
+        assertTrue(!ResonantListModes.armHolds(MET, 300, 300, 1, 0), "an M = 0 cue that performed");
+        assertTrue(!ResonantListModes.armHolds(MET, 300, 300, 0, 1), "an unlearned chunk that performed");
+        assertTrue(!ResonantListModes.armHolds(UNDECIDED_AT_CAP, 300, 300, 0, 0), "the rule did not stop MET");
+        assertTrue(!ResonantListModes.armHolds(MET, 0, 0, 0, 0), "no list is not a pass");
+    }
+
+    /** A rerun past block 1 judges each block on the rows up to that block, never on the later blocks a record already holds. */
+    @Test
+    void aLookReadsOnlyTheRowsUpToItsBlock(@TempDir Path out) throws Exception {
+        var log = new ResonantListModes.DrawLog(out, "cfg", "seed\tx");
+        for (int seed = 100; seed < 120; seed++) { // two blocks of 10 draws are already recorded
+            log.append(seed, seed + "\tx");
+        }
+        List<Integer> seen = new java.util.ArrayList<>();
+        ResonantListModes.blocks(out, log, 10, 3, 100, 1, seed -> seed + "\tx", (rows, block) -> {
+            seen.add(rows.size());
+            return new ResonantListModes.Look(CONTINUE, "block " + block);
+        });
+        assertEquals(List.of(10, 20, 30), seen, "rows seen at blocks 1, 2 and 3");
+    }
+
+    /** The slice holds through a bar's judge: a record of 3 blocks, rerun, gives block 1's look on block 1's rows (an exact count over the rows of 3 blocks would exceed the lists of block 1). */
+    @Test
+    void aRerunOfABarPastBlockOneLooksAtEachBlockOnItsOwnRows(@TempDir Path out) throws Exception {
+        var r = recall();
+        ResonantListModes.bar(out, "a1", 5, 2, 1, 3, 100, 1, r, GX, SPU, false);
+        ResonantListModes.bar(out, "a1", 5, 2, 1, 3, 100, 1, r, GX, SPU, false);
+        List<String> log = Files.readAllLines(out.resolve("study.log"));
+        long block1 = log.stream().filter(l -> l.startsWith("block 1:")).count();
+        assertEquals(2, block1, "block 1 was looked at in both runs");
+        assertTrue(log.stream().filter(l -> l.startsWith("block 1:")).allMatch(l -> l.matches("block 1: \\d+ of 2 lists exact.*")), log.toString());
+    }
+
+    /** README "Criterion (c), controls": G's c must differ from C1's on some probe of the run, or (c-i) = 0 reads nothing. */
+    @Test
+    void aRunWhereGNeverDiffersFromC1IsT0() {
+        assertThrows(ControlFailure.class, () -> ResonantListModes.requireGDiffers(7, 0));
+        ResonantListModes.requireGDiffers(7, 1);
+        ResonantListModes.requireGDiffers(0, 0); // no probe was run: nothing to differ
+    }
+
+    /** The probe record carries C0 (loop open, gates off), reported only, and the count of pairs on which G differs from C1. */
+    @Test
+    void theProbeRecordCarriesConditionC0AndTheGDiffersFromC1Count(@TempDir Path out) throws Exception {
+        var r = recall();
+        try {
+            ResonantListModes.probe(out, 5, 2, 1, 1, 200, 1, r, GX, SPU, 1, 2);
+        } catch (ControlFailure cf) {
+            assertTrue(cf.getMessage().contains("never differs"), "only the C1 non-vacuity control may stop a tiny run: " + cf.getMessage());
+        }
+        String header = Files.readAllLines(out.resolve("draws.tsv")).get(0);
+        assertTrue(header.endsWith("transfer_c0\tg_differs_c1"), header);
+        String line = Files.readString(out.resolve("study.log"));
+        assertTrue(line.contains("C0 transfers") && line.contains("differs from C1's"), line);
+    }
+
+    /** A tie in the sweep goes to the smaller gain, whatever the order the multiples are given in. */
+    @Test
+    void aTieInTheSweepGoesToTheSmallerGain() {
+        assertEquals(.2, ResonantListModes.chooseGain(new double[] {.1, .2, .4}, new int[] {5, 7, 7}), 0.0, "the smaller of the two gains with 7");
+        assertEquals(.2, ResonantListModes.chooseGain(new double[] {.4, .2, .1}, new int[] {7, 7, 5}), 0.0, "descending multiples: still the smaller");
+        assertEquals(.4, ResonantListModes.chooseGain(new double[] {.1, .2, .4}, new int[] {5, 7, 8}), 0.0, "a strictly larger count wins");
+    }
+
+    /** README "g_X held-out check": at least half of what x recognizes; none recognized by x is T0, not a pass. */
+    @Test
+    void theHeldOutCheckIsAtLeastHalfOfXAndRefusesWhenXRecognizesNone() {
+        assertTrue(ResonantListModes.heldOutPasses(5, 10), "exactly half passes");
+        assertTrue(!ResonantListModes.heldOutPasses(4, 10), "under half fails");
+        assertTrue(ResonantListModes.heldOutPasses(9, 10));
+        assertThrows(ControlFailure.class, () -> ResonantListModes.heldOutPasses(0, 0), "x recognizes nothing: vacuous");
+    }
+
+    /** Arm a1 makes no b1 rows: its b1 columns say so (NA), they are not zero, and its look does not report them. */
+    @Test
+    void anA1RowMarksTheB1ColumnsNotApplicable(@TempDir Path out) throws Exception {
+        ResonantListModes.bar(out, "a1", 5, 2, 1, 1, 100, 1, recall(), GX, SPU, false);
+        String[] row = Files.readAllLines(out.resolve("draws.tsv")).get(1).split("\t", -1);
+        int cols = ResonantListModes.BAR_HEADER.split("\t").length;
+        for (int q = cols; q < row.length; q++) {
+            assertEquals("NA", row[q], "column " + q);
+        }
+        assertTrue(!Files.readString(out.resolve("study.log")).contains("b1 rows"), Files.readString(out.resolve("study.log")));
+    }
+
+    /** The bar's look on synthetic rows (10 draws of 10 lists, all exact, one look): the columns it reads are the ones the record writes, and each count has its effect. */
+    @Test
+    void theBarLookReadsTheRecordsColumnsAndEachCountHasItsEffect() throws Exception {
+        for (String arm : new String[] {"a1", "a2"}) {
+            java.util.function.Function<String[], ResonantListModes.BarVerdict> look = over -> {
+                var last = new java.util.concurrent.atomic.AtomicReference<ResonantListModes.BarVerdict>();
+                var judge = ResonantListModes.barJudge(arm, 10, 100, 1, last);
+                java.util.List<String[]> rows = new java.util.ArrayList<>();
+                for (int d = 0; d < 10; d++) {
+                    String[] c = ("%d\t10\t3\ttrue\t10\t10\t10\t10\t0\t0\t-\t" + (arm.equals("a1") ? "NA\tNA\tNA\tNA\tNA\tNA\tNA" : "9\t0\t0\t0\t[0]\t[0]\t[1]")).formatted(100 + d).split("\t", -1);
+                    if (d == 0) {
+                        for (int q = 0; q < over.length; q += 2) {
+                            c[Integer.parseInt(over[q])] = over[q + 1];
+                        }
+                    }
+                    rows.add(c);
+                }
+                try {
+                    judge.judge(rows, 1);
+                } catch (Exception e) {
+                    throw new IllegalStateException(e);
+                }
+                return last.get();
+            };
+            var clean = look.apply(new String[0]);
+            assertTrue(clean.held(), arm + ": " + clean);
+            assertEquals(arm.equals("a2"), clean.b1Holds(), arm + ": b1 holds only on a2: " + clean);
+            assertTrue(!look.apply(new String[] {"6", "9"}).held(), arm + ": a miss (exact 9 of 10 in one draw)");
+            assertTrue(!look.apply(new String[] {"8", "1"}).held(), arm + ": an M = 0 cue performed");
+            assertTrue(!look.apply(new String[] {"9", "1"}).held(), arm + ": an unlearned chunk performed");
+            if (arm.equals("a2")) {
+                var offList = look.apply(new String[] {"13", "1"});
+                assertTrue(offList.held() && !offList.b1Holds(), "an off-list tap over 1e-2 in a stored row: the arm still holds, b (b1) does not: " + offList);
+                var gradient = look.apply(new String[] {"14", "1"});
+                assertTrue(gradient.held() && !gradient.b1Holds(), "a list whose on-list gradient differs from the default row's: " + gradient);
+                assertTrue(gradient.text().contains("lists whose on-list gradient differs from the default row's 1"), gradient.text());
+            }
+        }
+    }
+
+    /** The probe's look on synthetic rows: pairs passed and G never differs from C1 is T0, written to the log first; C0 is reported. */
+    @Test
+    void theProbeLookRefusesAnRunWhereGNeverDiffersFromC1(@TempDir Path out) throws Exception {
+        String row = "%d\t10\t0\t0\t10\t10\t10\t0\t0\t10\t0\t0\t0\t0\t\t3\t%d";
+        var judge = ResonantListModes.probeJudge(out, 10, 1, 1, 8);
+        java.util.List<String[]> same = java.util.Collections.singletonList(row.formatted(200, 0).split("\t", -1));
+        var e = assertThrows(ControlFailure.class, () -> judge.judge(same, 1));
+        assertTrue(e.getMessage().contains("never differs"), e.getMessage());
+        assertTrue(Files.readString(out.resolve("study.log")).contains("T0"), "the look is logged before the refusal");
+        var look = judge.judge(java.util.Collections.singletonList(row.formatted(200, 4).split("\t", -1)), 1);
+        assertTrue(look.text().contains("C0 transfers 3 (reported only)") && look.text().contains("differs from C1's 4"), look.text());
+    }
+
+    /** A tiny a2 draw's b1 columns are the ones recomputed here from the b1 store and RDR-102's default rows. */
+    @Test
+    void theB1ColumnsOfAnA2RowAreTheGradientAndTapDifferenceOfItsStoredRows() {
+        var r = recall();
+        String[] row = ResonantListModes.barRow(100, "a2", 5, 2, r, GX, SPU, true).split("\t", -1);
+        int cols = ResonantListModes.BAR_HEADER.split("\t").length;
+        var ls = ResonantListStudy.listsOfRun3(5, 2, 100);
+        var t = ListRecallStudy.train(5, 100, ls);
+        var b1 = ResonantListModes.b1Store(t, r, GX, SPU, new java.util.ArrayList<>());
+        var def = ListRecallStudy.learnStore(t, ListRecallStudy::window, com.hellblazer.lamina.cortical.listparse.ListParseParams.published(), null, null);
+        int failed = 0;
+        double[] ratio = new double[2];
+        for (int i = 0; i < 2; i++) {
+            boolean ok = true;
+            for (int j : t.committed()[i]) {
+                ok &= ListRecallStudy.gradientHolds(b1.row(j), def.row(j), ls[i]);
+                float tb = 0, td = 0;
+                for (int q = 0; q < 5; q++) {
+                    tb = Math.max(tb, b1.row(j)[q]);
+                    td = Math.max(td, def.row(j)[q]);
+                }
+                ratio[i] = Math.max(ratio[i], (double) tb / td);
+            }
+            failed += ok ? 0 : 1;
+        }
+        assertEquals(failed, Integer.parseInt(row[cols + 3]), "lists whose gradient fails: " + String.join(" ", row));
+        String[] ratios = row[cols + 6].replace("[", "").replace("]", "").split(",");
+        for (int i = 0; i < 2; i++) {
+            if (t.committed()[i].length > 0) {
+                assertEquals(ratio[i], Double.parseDouble(ratios[i]), 1e-3 * ratio[i], "list " + i + " top ratio");
+            } else {
+                assertEquals("-", ratios[i]);
+            }
+        }
+    }
+
+    /** A stored row with the order of the list's taps reversed fails the gradient of its list, and the columns carry the tap difference and the ratio of the largest taps. */
+    @Test
+    void theB1ColumnsCountAListWhoseStoredRowReversesTheDefaultsOrder() {
+        int[][] lists = {{2, 3, 0}, {1, 4}, {0}};
+        int[][] committed = {{0}, {1}, {}}; // list 2 has no committed chunk
+        float[][] def = {{.145f, 0f, .316f, .223f, 0f}, {0f, .5f, 0f, 0f, .2f}};
+        float[][] ok = {{.3f, 0f, .8f, .6f, 0f}, {0f, 1f, 0f, 0f, .4f}};
+        float[][] reversed = {{.9f, 0f, .3f, .6f, 0f}, {0f, 1f, 0f, 0f, .4f}};
+        String good = ResonantListModes.b1Columns(3, 5, lists, committed, j -> ok[j], j -> def[j]);
+        String bad = ResonantListModes.b1Columns(3, 5, lists, committed, j -> reversed[j], j -> def[j]);
+        String[] g = good.substring(1).split("\t"), b = bad.substring(1).split("\t");
+        assertEquals("0", g[0]);
+        assertEquals("1", b[0], "list 0 stores item 0 above items 2 and 3: " + bad);
+        assertTrue(g[1].endsWith(",-]") && g[2].endsWith(",-]") && g[3].endsWith(",-]"), "a list with no committed chunk shows -: " + good);
+        // list 1: the stored row is twice the default row, so the difference is .5 (the largest tap), which is 1.0 of the default's largest tap, and the ratio of largest taps is 2
+        assertEquals(.5, Double.parseDouble(g[1].replace("[", "").replace("]", "").split(",")[1]), 1e-6);
+        assertEquals(1.0, Double.parseDouble(g[2].replace("[", "").replace("]", "").split(",")[1]), 1e-6);
+        assertEquals(2.0, Double.parseDouble(g[3].replace("[", "").replace("]", "").split(",")[1]), 1e-6);
     }
 }

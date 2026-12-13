@@ -209,7 +209,7 @@ public final class ModulatoryStoreSpike {
         var sOff = ListRecallStudy.score(t, r, off);
         var sOn = scoreRows(t, r, mOn, mZero);
         StringBuilder tsv = new StringBuilder();
-        int exOff = 0, exOn = 0, heldOff = 0, heldOn = 0, zeroOn = 0, unsettledRows = 0, offListOver = 0, offListNotFloor = 0;
+        int gradientLists = 0, exOff = 0, exOn = 0, heldOff = 0, heldOn = 0, zeroOn = 0, unsettledRows = 0, offListOver = 0, offListNotFloor = 0;
         double worstRel = 0, worstAbs = 0, worstFirst = 0, worstOffRel = 0, worstOffAbs = 0;
         for (int i = 0; i < k; i++) {
             double abs = 0, rel = 0, first = 0, change = 0, offRel = 0, offAbs = 0;
@@ -219,8 +219,10 @@ public final class ModulatoryStoreSpike {
                 onList[it] = true;
             }
             StringBuilder rowTxt = new StringBuilder();
+            boolean gradient = true; // README "Criterion (b), on-list gradient": every committed chunk's stored row orders the on-list taps as the default row does
             for (int j : t.committed()[i]) {
                 float[] a = off.row(j), b = onRows.get(j);
+                gradient &= ListRecallStudy.gradientHolds(b, a, t.lists()[i]);
                 Row e = onLog.get(j);
                 float topOff = 0, topOn = 0;
                 for (float v : a) {
@@ -262,20 +264,21 @@ public final class ModulatoryStoreSpike {
             heldOff += sOff.exactHeld()[i] ? 1 : 0;
             heldOn += sOn.exactHeld()[i] ? 1 : 0;
             zeroOn += zb;
+            gradientLists += gradient ? 1 : 0;
             worstRel = Math.max(worstRel, rel);
             worstAbs = Math.max(worstAbs, abs);
             worstFirst = Math.max(worstFirst, first);
             worstOffRel = Math.max(worstOffRel, offRel);
             worstOffAbs = Math.max(worstOffAbs, offAbs);
-            tsv.append(String.format(Locale.ROOT, "%d\t%d\t%d\t%d\t%.3e\t%.3e\t%.3e\t%d\t%.2e\t%b\t%b\t%b\t%b\t%d\t%.3e\t%.3e\t%s\t%s\t%s%n", t.seed(), i, t.lists()[i].length, t.committed()[i].length, abs, rel, first,
+            tsv.append(String.format(Locale.ROOT, "%d\t%d\t%d\t%d\t%.3e\t%.3e\t%.3e\t%d\t%.2e\t%b\t%b\t%b\t%b\t%d\t%.3e\t%.3e\t%s\t%s\t%s\t%b%n", t.seed(), i, t.lists()[i].length, t.committed()[i].length, abs, rel, first,
                                     passes, change, sOff.exact()[i], sOn.exact()[i], sOff.exactHeld()[i], sOn.exactHeld()[i], zb, offRel, offAbs, Arrays.toString(t.lists()[i]), rowTxt.toString().trim(),
-                                    sOn.performed()[i].length == 0 ? "[]" : Arrays.deepToString(sOn.performed()[i])));
+                                    sOn.performed()[i].length == 0 ? "[]" : Arrays.deepToString(sOn.performed()[i]), gradient));
         }
         String line = String.format(Locale.ROOT, "seed %d: exact off %d on %d of %d; held off %d on %d; M = 0 cues performing (on) %d; unlearned chunk performed off %d on %d; rows not settled %d; "
                                                  + "row difference worst: abs %.3e, relative to the largest tap %.3e (first presentation %.3e); off-list tap worst: relative to the row's largest %.3e, absolute %.3e, "
-                                                 + "lists over 1e-2 %d, off-list taps neither at the floor nor at the initial weight %d; H-off copy equals ListStore.learnTopDown on %d chunks: %b%n", t.seed(), exOff, exOn,
+                                                 + "lists over 1e-2 %d, off-list taps neither at the floor nor at the initial weight %d; on-list gradient as the default row in %d of %d lists; H-off copy equals ListStore.learnTopDown on %d chunks: %b%n", t.seed(), exOff, exOn,
                                     k, heldOff, heldOn, zeroOn, sOff.unlearned()[0].length, sOn.unlearned()[0].length, unsettledRows, worstAbs, worstRel, worstFirst, worstOffRel, worstOffAbs,
-                                    offListOver, offListNotFloor, checks, copyChecked);
+                                    offListOver, offListNotFloor, gradientLists, k, checks, copyChecked);
         return new DrawOut(t.seed(), tsv.toString(), line);
     }
 
@@ -311,7 +314,7 @@ public final class ModulatoryStoreSpike {
                 fs.add(pool.submit(() -> draw(ListRecallStudy.train(6, seed, lists.apply(seed)), rec)));
             }
             StringBuilder tsv = new StringBuilder("seed\tlist\tlength\tchunks\tabs_max\trel_largest_tap\trel_largest_first_pass\tpasses\tlast_change\texact_off\texact_on\theld_off\theld_on\t"
-                                                  + "zeroM_cues_performing_on\toff_list_rel_largest\toff_list_abs_max\tlist_items\trows\tperformed_on\n");
+                                                  + "zeroM_cues_performing_on\toff_list_rel_largest\toff_list_abs_max\tlist_items\trows\tperformed_on\tgradient_on_list\n");
             for (var f : fs) {
                 DrawOut d = f.get();
                 tsv.append(d.tsv());

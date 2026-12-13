@@ -169,6 +169,31 @@ class ResonantListTest {
         new ResonantList(recall(1000), G_X, FULL).recall(field, new int[] {cell}, rd, 1, null);
         long b2 = allocated();
         assertEquals(b1 - b0, b2 - b1, 65536, "ResonantList.recall: bytes at 500 steps per unit " + (b1 - b0) + ", at 1000 " + (b2 - b1));
+        // settle, probe and probePerformed (the scorers of the g_X sweep and of criterion (c)): doubling the steps per unit doubles the steps and adds no bytes per step
+        int[][] two = {LISTS[0], LISTS[1]};
+        rl.settle(field, two, 250);
+        long c0 = allocated();
+        rl.settle(field, two, 250);
+        long c1 = allocated();
+        rl.settle(field, two, 500);
+        long c2 = allocated();
+        assertEquals(c1 - c0, c2 - c1, 65536, "ResonantList.settle: bytes at 250 steps per unit " + (c1 - c0) + ", at 500 " + (c2 - c1));
+        int[] prefix = Arrays.copyOf(LISTS[1], 2);
+        int fin = LISTS[1][2];
+        rl.probe(field, rows, prefix, fin, 1, 250);
+        long d0 = allocated();
+        rl.probe(field, rows, prefix, fin, 1, 250);
+        long d1 = allocated();
+        rl.probe(field, rows, prefix, fin, 1, 500);
+        long d2 = allocated();
+        assertEquals(d1 - d0, d2 - d1, 65536, "ResonantList.probe: bytes at 250 steps per unit " + (d1 - d0) + ", at 500 " + (d2 - d1));
+        rl.probePerformed(field, rows, prefix, fin, 1, 250);
+        long e0 = allocated();
+        rl.probePerformed(field, rows, prefix, fin, 1, 250);
+        long e1 = allocated();
+        rl.probePerformed(field, rows, prefix, fin, 1, 500);
+        long e2 = allocated();
+        assertEquals(e1 - e0, e2 - e1, 65536, "ResonantList.probePerformed: bytes at 250 steps per unit " + (e1 - e0) + ", at 500 " + (e2 - e1));
     }
 
     /**

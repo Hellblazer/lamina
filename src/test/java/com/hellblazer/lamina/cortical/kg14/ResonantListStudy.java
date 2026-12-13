@@ -229,7 +229,7 @@ public final class ResonantListStudy {
     // ------------------------------------------------------------------ the counts of a draw
 
     /** What the rates of (c) count: each is over scored pairs, a miss in the denominator and never in the numerator. */
-    public enum Measure { EARLY_WINNER_G, TRANSFER_G, TRANSFER_C1, WRONG_WINNER_G, FOIL_WRONG, TRANSFER_LATE }
+    public enum Measure { EARLY_WINNER_G, TRANSFER_G, TRANSFER_C1, WRONG_WINNER_G, FOIL_WRONG, TRANSFER_LATE, TRANSFER_C0, G_DIFFERS_FROM_C1 }
 
     /**
      * The counts of one draw (or of draws added into one tally): drawn, missed, screened-out and passed pairs; the hits of each {@link Measure}; and the
