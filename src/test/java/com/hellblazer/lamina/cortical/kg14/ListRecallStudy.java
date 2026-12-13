@@ -56,7 +56,11 @@ public final class ListRecallStudy {
      * an earlier record needs the revision it was run at.
      */
     public static int[][] lists(int n, int k, long seed) {
-        SplittableRandom rng = new SplittableRandom(new SplittableRandom(seed).nextLong());
+        return lists(n, k, new SplittableRandom(new SplittableRandom(seed).nextLong()));
+    }
+
+    /** The draw of {@link #lists(int, int, long)} from a stream the caller seeds: criterion (a) of RDR-103 seeds it as runs 1 to 3 did. */
+    static int[][] lists(int n, int k, SplittableRandom rng) {
         while (true) {
             List<int[]> out = new ArrayList<>();
             List<Integer> seen = new ArrayList<>();
@@ -83,7 +87,7 @@ public final class ListRecallStudy {
         }
     }
 
-    private static int[] shuffle(int n, int len, SplittableRandom rng) {
+    static int[] shuffle(int n, int len, SplittableRandom rng) {
         int[] all = new int[n];
         Arrays.setAll(all, i -> i);
         for (int i = n - 1; i > 0; i--) {
