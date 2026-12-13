@@ -221,7 +221,6 @@ public final class Kg14Circuit {
                                                  new Linear(p.e() * p.h(), scratch(S_M * B))},
                                      chunkGates, RateGate.none(cur(cAt * B)));
         CorticalModule upper = new CorticalModule(gated ? 2 * nc : nc, nc, batch, new Total[0], new WeightedSum[0], // engineering: slab layout, c then z
-
                                                   new Masking[] {selection.masking(new Hill(1f, cur(cAt * B), g), d,
                                                                                    S_M * B)},
                                                   new Layer[] {cLayer});

@@ -35,8 +35,9 @@ import java.util.concurrent.TimeUnit;
  *
  * <p>RDR-103 Phase 1 Step 3: {@code maxList} 4 builds the field with {@link Kg14Fixture#field} (the probe's weights,
  * lists to 4: {@code items} 6 is 516 chunks); {@code maxList} 5 builds it with {@link Kg14Description#seeded} at seed 0,
- * {@link Kg14Params#CHOSEN} and lists to {@link Kg14Params#LIST_CAP}, the route of {@code ListRecallStudy.field}
- * ({@code items} 6 is 1,236 chunks). The oracle arms run at {@code maxList} 4 only. {@code roleKernelGated} is {@code roleKernel} with {@link Kg14Gates#ON}; the
+ * {@link Kg14Params#CHOSEN} and lists to {@link Kg14Params#LIST_CAP}: the uncalibrated seeded field ({@code
+ * ListRecallStudy.field} passes the same description through {@code Kg14CapabilityLearned.calibratedField}, which the
+ * step cost does not need; {@code items} 6 is 1,236 chunks). The oracle arms run at {@code maxList} 4 only. {@code roleKernelGated} is {@code roleKernel} with {@link Kg14Gates#ON}; the
  * two are the same step apart from the chunk gate. The lines between the GATES markers are the only ones that name
  * {@code Kg14Gates}, so a revision before the option can be benchmarked by deleting them
  * ({@code docs/list-resonance/bench/run.sh}).
@@ -189,6 +190,7 @@ public class Kg14StepBenchmark {
     }
 
     public static void main(String[] args) throws RunnerException {
-        new Runner(new OptionsBuilder().include(Kg14StepBenchmark.class.getSimpleName()).build()).run();
+        // maxList 4 only: the oracle arms do not model lists of 5
+        new Runner(new OptionsBuilder().include(Kg14StepBenchmark.class.getSimpleName()).param("maxList", "4").build()).run();
     }
 }
