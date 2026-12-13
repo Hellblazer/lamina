@@ -121,7 +121,6 @@ Fixed on 2026-12-13:
 - The foil of (c-iii) (lamina-uii.1.4.6, resolving the harness half of lamina-8tb). A foil f is eligible when P's items plus f are not the item set of any stored list (the item-set test, not the ordered one, because a KG14 chunk answers to an item set, so a reordering of a stored list is not a foil). The foil item is drawn last in the draw's seeded stream, so it shifts no pair or training list. Every draw reports the foil runs made, the pairs with no eligible foil, and the foil readouts with a chunk above .2.
 - Foil details (lamina-uii.1.4.6, lamina-8tb), fixed later on 2026-12-13: "any stored list" means all ten lists the draw trained, committed or not; the foil is uniform over the eligible items, index floor(u × count), with exactly one random number taken per pair in pair order whether or not the pair has an eligible foil; a pair that passes the screen with no eligible foil stays among the passed pairs and is reported as such, so foil runs plus pairs with no eligible foil equal the passed pairs.
 
-Open:
+- List streams and harness settings (lamina-usq, lamina-uii.1.4.8), fixed on 2026-12-13. Seeds 11 to 18 (calibration and criterion (b)) use the unhashed stream of the records the RDR cites, so b2 compares with Key Discovery 13 list for list; lists repeat across adjacent seeds, and every rate on these seeds is reported with its count of distinct lists. The g_X held-out check on seeds 100 to 102 uses run 3's unhashed stream, the stream of criterion (a)'s draws. The g_X sweep runs the loop feed only, with the per-chunk gates and the H form off. The b1 store settles rows at 20,000 steps per time unit (dt 5e-5), the step of RDR-102's store, so that (b)'s tap difference against RDR-102's rows carries no step-size difference.
 
-- The list stream of seeds 11 to 18 in Phase 3 (see "List streams"), lamina-usq.
-- The list stream of the g_X held-out check on seeds 100 and on (see "List streams"), lamina-usq.
+Open: none.
