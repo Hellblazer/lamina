@@ -97,6 +97,26 @@ Layer 4 y of A falls 4.0% at gap 1 and 3.7% at gap 3, the same direction as the 
 
 B's layer 4 y fell under the prime in 12 of 12 seeds. This is the direction property 3 predicts, and the largest unmatched-bar effect in the probes so far. The size has no interval, and A's V2 layer 6 change (+24.6%) is far larger than in the single-bar or side-by-side runs, so the geometry changes the V2 response a great deal. That is not checked here.
 
+## Accounting for the V2 x figures
+
+The two V2 layer 6 numbers in the table above are not one quantity with two signs. Each is the mean of x2 over the pixels of one named bar (20 pixels, two rows of ten), with the prime on A, compared with bottom-up (BU) on that bar, over 12 seeds.
+
+A is the primed bar: x2 0.165251 to 0.205857, a rise of 0.040606, which is +24.6% of its BU value. B is the unmatched bar 2.5 px below: x2 0.154824 to 0.146546, a fall of 0.008278, which is -5.3% of its BU value.
+
+The percentages differ in size for two reasons that the record shows. Their bases differ, and A's base is low at this geometry: its BU x2 is 0.165 here, against 0.300 for the same bar alone (single-bar probe) and 0.276 at gap 1 (near probe). A's absolute rise, +0.041, is about four times its single-bar rise of +0.011, and the probe output does not say why. The below-bar geometry puts B one empty row beneath A in the same columns, which is the likely cause of the lower base, but no run here tests it. The 24.6% therefore reads as a large change of a small base on the primed bar, not as an effect of the unmatched bar.
+
+## V21 = 0 control (expectation, written before the run)
+
+Question: does the 2.1% fall in B's layer 4 y come from V2 to V1 feedback (V21 times x2 in eq 14)?
+
+Control. The circuit is built with no V2 kernels. Then eq 14 has no V21 term, and the V1 equations are exactly those with V21 = 0, because V12 feeds only V2 and V2 feeds V1 only through V21. V2 layer 6 is not measured in this control, so the comparison is on V1 layer 6 (x1), layer 2/3 (z) and layer 4 (y), on the same 12 seeds and the same geometry as the below-bar probe, paired by seed.
+
+Expected. If the fall comes from V2 to V1 feedback, it vanishes or shrinks to noise with V21 = 0: the paired 95% interval on B's relative change in y covers zero.
+
+Counter-expected. If the fall persists at about its present size, with an interval that excludes zero, the fall has a feedforward or lateral cause (the attention prime reaching V1 directly, or V1 lateral interaction). The V21 = 0 result would then not attribute the fall to V2 feedback.
+
+Reading rule. V21 = 0 also removes the V2 term from layer 6 for every cell, so total drive to V1 layer 6 changes. Each y result is read beside the x1 change for both bars under V21 = 0 and under V21 = 1. A fall in y with no change in x1 would be a different result from a fall that comes with a drop in layer 6 input.
+
 ## Algebra check on the layer 4 fall
 
 The theory seat's first check: whether the fall in layer 4 y is what the equation predicts at the published balance, from values already logged. Eq 18 is the equilibrium of the layer 4 equation (1)dy/dt = -y + (1 - y)P - (1 + y)Q, with P = C + eta+ x and Q = f(sum W+ m). Its derivative gives (1 - y) dP - (1 + y) dQ = dy at equilibrium. The prime changes P only through eta+ x, since C is bottom-up and fixed, so dP = eta+ dx.
