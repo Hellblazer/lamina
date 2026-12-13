@@ -203,6 +203,10 @@ Both settings have dQ about equal to dP. The threshold for a rise in y is dP / d
 
 This bears on whether the prime is modulatory here. For layer 4 it is not facilitatory on the matched bar at this gain: the net effect is a fall, because the inhibition it drives matches its excitation. The modulatory claim the sources make is about layer 2/3 and V2 (property 1 and the z and V2 contrast), not layer 4.
 
+## Open follow-up: the layer 2/3 rise with V2 absent
+
+With V21 = 0 the matched bar's layer 2/3 z rises 1.5% while its layer 4 y falls 2.4%. Layer 4 drives layer 2/3, so the rise has a source other than the layer 4 input. The logged records do not decompose it: they hold y, z, x1 and offMaxZ, not layer 2/3's inhibitory input or its horizontal input. Two candidates remain, both from the theory seat: less inhibition at layer 2/3, since the prime's off-surround lowers the flanking layer 4 that feeds layer 2/3's inhibition; or bipole and horizontal support within V1. The check is to write those inputs at A's centre, primed and unprimed, with V21 = 0. It is not run here.
+
 ## Relation to RDR-101
 
 The probes run on `core5-cg4` at K = 2 only. RDR-101 (bead lamina-82r, an open P1 epic) changes the same circuit to K = 12 with cross-orientation controls. A matching-rule verdict here does not carry to K = 12; the RDR-101 runs would have to repeat the probes.
