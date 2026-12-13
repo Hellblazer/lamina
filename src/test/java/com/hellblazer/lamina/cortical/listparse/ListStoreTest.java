@@ -2,6 +2,7 @@
 package com.hellblazer.lamina.cortical.listparse;
 
 import com.hellblazer.lamina.cortical.kg14.Kg14Description;
+import com.hellblazer.lamina.cortical.kg14.Kg14Gates;
 import com.hellblazer.lamina.cortical.kg14.Kg14Params;
 import org.junit.jupiter.api.Test;
 
@@ -10,6 +11,7 @@ import java.util.Arrays;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
@@ -277,5 +279,177 @@ class ListStoreTest {
         r.withSteps(1000).run(field, new int[] {cell}, rd, 1); // 55,000 more steps
         long b2 = allocated();
         assertEquals(b1 - b0, b2 - b1, 65536, "ListRecall.run: bytes at 500 steps per unit " + (b1 - b0) + ", at 1000 " + (b2 - b1));
+    }
+
+    // ------------------------------------------------------------------ the b1 store (lamina-uii.1.4.4, RDR-103 reading b1)
+
+    private static final int B1_SPU = 500; // engineering: the step size of ResonantListTest's store tests, a quarter of the study's
+    private static final float B1_TOLERANCE = 1e-6f; // RDR-103 line 417, as RDR-102's TD_TOLERANCE
+    private static final int B1_PASSES = 60; // RDR-103 line 417
+    private static final java.util.function.IntFunction<ListStore.Window> B1_WINDOW = len -> new ListStore.Window(0, 5.0 * len);
+
+    private static ResonantList b1Loop() {
+        return new ResonantList(ResonantListTest.recall(B1_SPU), ResonantListTest.G_X, ResonantListTest.FULL);
+    }
+
+    private static boolean onList(int[] list, int item) {
+        return Arrays.stream(list).anyMatch(x -> x == item);
+    }
+
+    /** The chunks of the field that carry this item set, in index order: one for each order of the set, the twins of {@code list}. */
+    private static int[] twinsOf(Kg14Description field, int[] list) {
+        int[] set = list.clone();
+        Arrays.sort(set);
+        return java.util.stream.IntStream.range(0, field.chunkCount()).filter(j -> Arrays.equals(field.sets()[j], set)).toArray();
+    }
+
+    /**
+     * Key Discovery 22, by construction of the H form: an item not on the list has Y exactly 0 through the presentation, so its tap is the floor
+     * and no more. A tap above the floor off the list is the fault. Controls: the on-list taps are well above the floor, and the same draw without
+     * the H form puts a tap above the floor on an item not on the list (the assertion has something to catch).
+     */
+    @Test
+    void everyOffListTapOfAB1RowIsExactlyTheFloor() {
+        var field = ResonantListTest.field();
+        int[][] lists = {LISTS[0], LISTS[1]};
+        int[][] committed = {{chunkOf(field, lists[0])}, {chunkOf(field, lists[1])}};
+        var s = new ListStore(ITEMS);
+        s.learnResonantDraw(b1Loop(), field, lists, committed, B1_WINDOW, B1_SPU, B1_PASSES, B1_TOLERANCE);
+        for (int i = 0; i < lists.length; i++) {
+            float[] row = s.row(committed[i][0]);
+            for (int item = 0; item < ITEMS; item++) {
+                boolean on = onList(lists[i], item);
+                if (on) {
+                    assertTrue(row[item] > 1e-3f, "list " + i + " item " + item + " is on the list: " + row[item]);
+                } else {
+                    assertEquals(ListStore.TAP_FLOOR, row[item], 0f, "list " + i + " item " + item + " is not on the list");
+                }
+            }
+        }
+        var plain = new ListStore(ITEMS);
+        var noH = new ResonantList(ResonantListTest.recall(B1_SPU), ResonantListTest.G_X, new ResonantList.Options(true, Kg14Gates.ON, false));
+        plain.learnResonantDraw(noH, field, lists, committed, B1_WINDOW, B1_SPU, B1_PASSES, B1_TOLERANCE);
+        float off = 0f;
+        for (int i = 0; i < lists.length; i++) {
+            float[] row = plain.row(committed[i][0]);
+            for (int item = 0; item < ITEMS; item++) {
+                if (!onList(lists[i], item)) {
+                    off = Math.max(off, row[item]);
+                }
+            }
+        }
+        assertTrue(off > ListStore.TAP_FLOOR, "without the H form an off-list tap is above the floor: " + off);
+    }
+
+    /**
+     * The passes and the last change are reported for every row, as {@code TopDownRow} does: the list index, the chunk, passes in 2 to 59 (it stops when it settles, short of the cap), a last
+     * change within the tolerance when the row settled, the row stored equal to the row reported last, and the first presentation's row (from the
+     * A.5 initial weight) different from it.
+     */
+    @Test
+    void passesAndChangeAreReportedForEveryRow() {
+        var field = ResonantListTest.field();
+        int[][] lists = {LISTS[0], LISTS[1]};
+        int[][] committed = {{chunkOf(field, lists[0])}, {chunkOf(field, lists[1])}};
+        var s = new ListStore(ITEMS);
+        var log = s.learnResonantDraw(b1Loop(), field, lists, committed, B1_WINDOW, B1_SPU, B1_PASSES, B1_TOLERANCE);
+        assertEquals(2, log.size(), "one row for each committed chunk");
+        for (int k = 0; k < log.size(); k++) {
+            var r = log.get(k);
+            assertEquals(k, r.list());
+            assertEquals(committed[k][0], r.chunk());
+            assertTrue(r.row().passes() >= 2 && r.row().passes() < B1_PASSES, "list " + k + " passes " + r.row().passes());
+            assertTrue(r.row().change() <= B1_TOLERANCE, "list " + k + " settled after " + r.row().passes() + " passes, last change " + r.row().change());
+            assertArrayEquals(r.row().last(), s.row(r.chunk()), 0f);
+            assertFalse(Arrays.equals(r.row().first(), r.row().last()), "list " + k + ": the loop changes the row after the first presentation");
+        }
+    }
+
+    /**
+     * A row still changing at the pass cap is used as it stands, with its passes and last change reported; it is not a failure (the reading of
+     * lamina-uii.1.4.3). At one pass the row is the first presentation's, its change from the initial weight is far above the tolerance, and the
+     * rows of the lists after it are still learned.
+     */
+    @Test
+    void anUnsettledRowIsUsedAsItStandsAndReported() {
+        var field = ResonantListTest.field();
+        int[][] lists = {LISTS[0], LISTS[1]};
+        int[][] committed = {{chunkOf(field, lists[0])}, {chunkOf(field, lists[1])}};
+        var s = new ListStore(ITEMS);
+        var log = s.learnResonantDraw(b1Loop(), field, lists, committed, B1_WINDOW, B1_SPU, 1, B1_TOLERANCE);
+        assertEquals(2, log.size(), "an unsettled row does not stop the draw");
+        for (var r : log) {
+            assertEquals(1, r.row().passes());
+            assertTrue(r.row().change() > B1_TOLERANCE, "unsettled: last change " + r.row().change());
+            assertArrayEquals(r.row().first(), r.row().last(), 0f);
+            assertArrayEquals(r.row().last(), s.row(r.chunk()), 0f, "the row is used as it stands");
+        }
+    }
+
+    /**
+     * Twins are the chunks of one item set that differ in order ({0,1} and {1,0}), both committed to one list. They settle one at a time in chunk-index
+     * order whatever order the draw names them in, each with the rows already learned in place: the log lists the lower index first, naming them
+     * either way gives the same rows bit for bit, and the second twin's row is the row a single call makes with the first twin's row in the store.
+     * Control: settled the other way round the first twin's row is not the same (the order is observable).
+     */
+    @Test
+    void twinsSettleOneAtATimeInChunkIndexOrderWhateverOrderTheyAreNamedIn() {
+        var field = ResonantListTest.field();
+        int[] tw = twinsOf(field, LISTS[0]);
+        assertEquals(2, tw.length, "the field has two chunks of the item set {0,1}");
+        int[][] one = {LISTS[0]};
+        var a = new ListStore(ITEMS);
+        var logA = a.learnResonantDraw(b1Loop(), field, one, new int[][] {{tw[1], tw[0]}}, B1_WINDOW, B1_SPU, B1_PASSES, B1_TOLERANCE);
+        var b = new ListStore(ITEMS);
+        b.learnResonantDraw(b1Loop(), field, one, new int[][] {{tw[0], tw[1]}}, B1_WINDOW, B1_SPU, B1_PASSES, B1_TOLERANCE);
+        assertEquals(tw[0], logA.get(0).chunk(), "the lower chunk index settles first");
+        assertEquals(tw[1], logA.get(1).chunk());
+        assertArrayEquals(a.row(tw[0]), b.row(tw[0]), 0f);
+        assertArrayEquals(a.row(tw[1]), b.row(tw[1]), 0f);
+        var seq = new ListStore(ITEMS);
+        seq.learnResonant(b1Loop(), field, tw[0], LISTS[0], B1_WINDOW.apply(2), B1_SPU, B1_PASSES, B1_TOLERANCE);
+        assertArrayEquals(a.row(tw[0]), seq.row(tw[0]), 0f);
+        seq.learnResonant(b1Loop(), field, tw[1], LISTS[0], B1_WINDOW.apply(2), B1_SPU, B1_PASSES, B1_TOLERANCE);
+        assertArrayEquals(a.row(tw[1]), seq.row(tw[1]), 0f, "the second twin settles with the first twin's row in place");
+        var rev = new ListStore(ITEMS);
+        rev.learnResonant(b1Loop(), field, tw[1], LISTS[0], B1_WINDOW.apply(2), B1_SPU, B1_PASSES, B1_TOLERANCE);
+        rev.learnResonant(b1Loop(), field, tw[0], LISTS[0], B1_WINDOW.apply(2), B1_SPU, B1_PASSES, B1_TOLERANCE);
+        assertFalse(Arrays.equals(a.row(tw[0]), rev.row(tw[0])), "settled second, the lower twin's row is not the one it gets settled first");
+    }
+
+    /**
+     * The lists of a draw settle in the draw's order with the rows learned so far in place: the second list's row is the row of a single call made
+     * on a store that holds the first list's row, and not the row of the same call on an empty store.
+     */
+    @Test
+    void theListsOfADrawSettleInOrderWithTheEarlierRowsInPlace() {
+        var field = ResonantListTest.field();
+        int[][] lists = {LISTS[0], LISTS[1]};
+        int c0 = chunkOf(field, lists[0]), c1 = chunkOf(field, lists[1]);
+        var draw = new ListStore(ITEMS);
+        draw.learnResonantDraw(b1Loop(), field, lists, new int[][] {{c0}, {c1}}, B1_WINDOW, B1_SPU, B1_PASSES, B1_TOLERANCE);
+        var inPlace = new ListStore(ITEMS);
+        inPlace.learnResonant(b1Loop(), field, c0, lists[0], B1_WINDOW.apply(2), B1_SPU, B1_PASSES, B1_TOLERANCE);
+        inPlace.learnResonant(b1Loop(), field, c1, lists[1], B1_WINDOW.apply(3), B1_SPU, B1_PASSES, B1_TOLERANCE);
+        assertArrayEquals(draw.row(c0), inPlace.row(c0), 0f);
+        assertArrayEquals(draw.row(c1), inPlace.row(c1), 0f, "the second row is the one made with the first row in place");
+        var alone = new ListStore(ITEMS);
+        alone.learnResonant(b1Loop(), field, c1, lists[1], B1_WINDOW.apply(3), B1_SPU, B1_PASSES, B1_TOLERANCE);
+        assertFalse(Arrays.equals(draw.row(c1), alone.row(c1)), "an empty store gives the second list another row: the rows in place are read");
+    }
+
+    /** A chunk's row is its item set's: a list of another item set is refused before any presentation, as {@code learn} refuses it. */
+    @Test
+    void aChunkOfAnotherItemSetIsRefusedByTheB1Store() {
+        var field = ResonantListTest.field();
+        var s = new ListStore(ITEMS);
+        int c = chunkOf(field, LISTS[0]);
+        try {
+            s.learnResonant(b1Loop(), field, c, LISTS[1], B1_WINDOW.apply(3), B1_SPU, B1_PASSES, B1_TOLERANCE);
+            throw new AssertionError("expected a refusal");
+        } catch (IllegalArgumentException expected) {
+            assertTrue(expected.getMessage().contains("item set"), expected.getMessage());
+        }
+        assertEquals(0, s.learnedChunks());
     }
 }

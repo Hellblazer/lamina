@@ -5,6 +5,9 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.function.DoubleUnaryOperator;
+import java.util.function.IntFunction;
+
+import com.hellblazer.lamina.cortical.kg14.Kg14Description;
 
 /**
  * The read-back store of list recall (lamina-qio, RDR-102): the outstar {@code M} from list chunks into LIST PARSE layer 6
@@ -140,6 +143,74 @@ public final class ListStore {
         }
         put(chunk, list, m);
         return new TopDownRow(first, m.clone(), passes, change);
+    }
+
+    /** One row of {@link #learnResonantDraw}: the chunk, the index of its list in the draw, and what the passes did. */
+    public record ResonantRow(int chunk, int list, TopDownRow row) {}
+
+    /**
+     * Reading b1 of RDR-103 (lamina-uii.1.4.4): learn {@code list} into KG14 chunk {@code chunk}'s row from {@link ResonantList#store}. The list is
+     * presented from rest with the loop closed and the gates on, as {@code loop}'s options say, with every row learned so far in place and this
+     * chunk's own row at the A.5 initial weight (as {@link #learnTopDown} starts); the row is eq 8's fixed point over {@code window} under the
+     * commitment gate, and the presentation is repeated with the new row in place until no tap changes by more than {@code tolerance} or
+     * {@code maxPasses} is reached. A row still changing at the cap is used as it stands; its passes and last change are in the result, and it is
+     * not a failure. The row stored is the last one.
+     */
+    public TopDownRow learnResonant(ResonantList loop, Kg14Description field, int chunk, int[] list, Window window, int stepsPerUnit,
+                                    int maxPasses, float tolerance) {
+        int nc = field.chunkCount();
+        int[] set = sorted(list);
+        if (!Arrays.equals(field.sets()[chunk], set)) { // the refusal of put(), before the presentations that would precede it
+            throw new IllegalArgumentException("chunk " + chunk + " has the item set " + Arrays.toString(field.sets()[chunk])
+                                               + ", not " + Arrays.toString(set));
+        }
+        float[] all = rows(nc, false);
+        float[] m = new float[items];
+        Arrays.fill(m, params.initialWeight());
+        float[] first = null;
+        float change = 0f;
+        int passes = 0;
+        while (passes < maxPasses) {
+            System.arraycopy(m, 0, all, chunk * items, items);
+            float[] next = loop.store(field, chunk, list, all, window, stepsPerUnit, null);
+            passes++;
+            change = 0f;
+            for (int i = 0; i < items; i++) {
+                change = Math.max(change, Math.abs(next[i] - m[i]));
+            }
+            m = next;
+            if (first == null) {
+                first = m.clone();
+            }
+            if (change <= tolerance) {
+                break;
+            }
+        }
+        put(chunk, list, m);
+        return new TopDownRow(first, m.clone(), passes, change);
+    }
+
+    /**
+     * {@link #learnResonant} for a draw: the lists in the draw's order, and for each list its committed chunks (the twins, chunks of one item set that
+     * differ in order) one at a time in chunk-index order, whatever order {@code committed[i]} names them in, each with the rows already learned in
+     * the draw in place (lamina-uii.1.4.3). Returns a record for every row in the order they settled.
+     *
+     * @param committed the chunks that carry each list's committed identity, as {@code ListRecallStudy.Trained.committed()}
+     * @param window    the gate's window for a list of the given length
+     */
+    public List<ResonantRow> learnResonantDraw(ResonantList loop, Kg14Description field, int[][] lists, int[][] committed,
+                                               IntFunction<Window> window, int stepsPerUnit, int maxPasses, float tolerance) {
+        if (lists.length != committed.length) {
+            throw new IllegalArgumentException(lists.length + " lists, " + committed.length + " committed sets");
+        }
+        var out = new ArrayList<ResonantRow>();
+        for (int i = 0; i < lists.length; i++) {
+            for (int chunk : sorted(committed[i])) {
+                out.add(new ResonantRow(chunk, i, learnResonant(loop, field, chunk, lists[i], window.apply(lists[i].length), stepsPerUnit,
+                                                                maxPasses, tolerance)));
+            }
+        }
+        return out;
     }
 
     private void put(int chunk, int[] list, float[] m) {
