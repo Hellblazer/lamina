@@ -72,8 +72,7 @@ Criterion (c), seeds 200 and on. The hashed form, which is what `ListRecallStudy
 `new SplittableRandom(new SplittableRandom(seed).nextLong())`, the splitmix64 finalizer of the seed. It is not the form of `TransferSpike`
 (`kg14/spike/TransferSpike.java` line 42, `seed * 1_000_003L + 12_345L`). This is stated before any seed from 200 is drawn.
 
-Calibration and criterion (b), seeds 11 to 18. The RDR names the seeds and not a stream. The records it cites for these seeds were made before 7ab218d, on
-the unhashed stream: spikes A, A2, B and D (revs before 7ab218d, each drawing its lists with `ListRecallStudy.lists(6, 10, seed)`), spike C (its prefix pairs come
+Calibration and criterion (b), seeds 11 to 18. The RDR names the seeds and not a stream. The records it cites for these seeds were made before 7ab218d: spikes A, A2, B and D (revs before 7ab218d, each drawing its lists with `ListRecallStudy.lists(6, 10, seed)`), spike C (its prefix pairs come
 from `TransferSpike.pairs`, `seed * 1_000_003L + 12_345L`, `TransferSpike.java` line 42, which 7ab218d did not change, so its 29 of 40 reproduce), Key Discovery 13's 0 of 80, and STORE 2's x recognizing 61 of 80. A rerun of those today draws different lists for
 seeds 11 to 18 in spikes A, A2, B and D, so the figures 61 of 80, 17 of 80 and 0 of 80 are properties of the older 80 lists and are not expected to carry over to the new ones. The
 held-out check and the half-of-x rule are relative to STORE 2's x on the same draws, so they are well posed on either stream. Which stream Phase 3 draws
