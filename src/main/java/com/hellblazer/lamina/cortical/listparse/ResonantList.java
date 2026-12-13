@@ -1,32 +1,44 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package com.hellblazer.lamina.cortical.listparse;
 
+import com.hellblazer.lamina.cortical.kernel.Kernels;
+import com.hellblazer.lamina.cortical.kg14.Kg14Circuit;
 import com.hellblazer.lamina.cortical.kg14.Kg14Description;
 import com.hellblazer.lamina.cortical.kg14.Kg14Gates;
+import com.hellblazer.lamina.cortical.kg14.Kg14Params;
+import com.hellblazer.lamina.cortical.kg14.Kg14Selection;
 
+import java.util.Arrays;
 import java.util.Objects;
+import java.util.SplittableRandom;
 
 /**
- * STUB (lamina-uii.1.4.1): signatures only, every body throws {@link UnsupportedOperationException}, so that
- * {@code ResonantListTest} compiles and fails on the missing behaviour. lamina-uii.1.4.2 replaces it.
+ * The closed loop between KG14's chunk field and LIST PARSE's item layers (RDR-103). LIST PARSE's layer 4 {@code X} excites the chunks through
+ * KG14's learned bottom-up weights and inhibits them through the feedforward off-surround of KG14's eq 6, and the chunk's read-back
+ * ({@code Σ_J f1(c_J) z_J M_Ji}) enters layer 6: chunk, layer 6, layer 4 and chunk are one positive loop, which is the resonance; the chunk gates end it.
  *
- * <p>RDR-103's closed loop between KG14's chunk field and LIST PARSE's item layers: each step, before KG14's own step, chunk J
- * receives eq 6's bottom-up sum and feedforward off-surround of the gated signal {@code g_X [X]+ Z^X} by operator splitting; with the
- * gates on the chunk's read-back into layer 6 carries z_J; with the H form on the read-back is multiplied by {@code H(Y_i)}. The
- * runs are {@link #store}, {@link #recall}, the scorer {@link #settle} and the probe, whose signature is lamina-uii.1.4.2's. With every option off {@link #recall} is
- * {@link ListRecall#run}.
+ * <p>The loop. Each step, before KG14's own step, chunk J receives by operator splitting (the placement of RDR-102's cue)
+ * <pre>
+ *   c_J += (dt / 4) [ (1 - c_J) R B g_X Σ_{i∈J} [X_i]+ Z^X_i W_iJ  -  (c_J + F) E L g_X Σ_{k∉J} [X_k]+ Z^X_k ]
+ *   dZ^X_i/dt = eps (1 - Z^X_i) - Z^X_i (lambda g_X [X_i]+ + mu (g_X [X_i]+)^2)
+ * </pre>
+ * the first term inside eq 6's excitatory factor {@code (1 - c)}, the second inside its inhibitory factor {@code (c + F)}. R B is eq 6's
+ * bottom-up coefficient; E, F and L are the field's {@link Kg14Params}; every item outside J inhibits with weight 1, as {@link Kg14Circuit} reads
+ * the print. Z^X is eq 7's gate on the signal {@code g_X [X]+}, one per item, serving both sums. KG14's own item layers get no input, so its own sums are
+ * zero and these two terms replace them. g_X maps LIST PARSE's layer 4 onto the range KG14's gains were calibrated in; it is a constructor parameter with
+ * no default (calibrated in Phase 3).
  *
- * <p>g_X is a constructor parameter with no default: its value is calibrated in Phase 3.
+ * <p>The read-back into layer 6, by operator splitting at the step as {@link ListRecall} adds it. In {@link #store}, {@link #probe} and, after the
+ * cue, {@link #recall}: {@code Y_i += dt (1 - Y_i) H(Y_i) Σ_J f1(c_J) z_J M_Ji}, with z_J the chunk gate when the gates are on and H the Heaviside of
+ * the live Y of the step when the H form is on. During the recall cue it is {@code Y_i += dt (1 - Y_i) Σ_J f1(c_J) M_Ji}, ungated and without H: the
+ * volitional read-out of the cue (RDR-103 Key Discoveries 21 and 25). With every option off {@link #recall} is {@link ListRecall#run}, bit for bit.
+ *
+ * <p>The clock is LIST PARSE's: an item every {@link ListParseProtocol#IOI} units, KG14's chunk dynamics (eq 6's time scale 4) on that clock.
+ * With the loop closed one run of the field cannot serve several readouts, so {@link #recall} runs the field once per readout.
  */
 public final class ResonantList {
 
-    /**
-     * The three options, each off in {@link #OPEN}.
-     *
-     * @param loopClosed whether the chunk field reads LIST PARSE's layer 4 (the loop's two terms and Z^X)
-     * @param gates      the per-chunk gate option of the field ({@link Kg14Gates#OFF} or on)
-     * @param hForm      whether the read-back into layer 6 is multiplied by H(Y_i) (after the recall cue; in store and probe throughout)
-     */
+    /** The three options, each off in {@link #OPEN}. */
     public record Options(boolean loopClosed, Kg14Gates gates, boolean hForm) {
         public static final Options OPEN = new Options(false, Kg14Gates.OFF, false);
 
@@ -37,7 +49,7 @@ public final class ResonantList {
 
     /**
      * What a run records when one is passed (null records nothing and allocates nothing in the step loop). All at the state before each
-     * step, after the cue and the read-back of that step are written, as {@code ListRecall.FieldTrace} reads it.
+     * step, after the cue of that step is written, as {@code ListRecall.FieldTrace} reads it; {@link #y} after the read-back of that step.
      */
     public static final class Trace {
         /** Whether {@link #y} is recorded. */
@@ -53,13 +65,24 @@ public final class ResonantList {
     }
 
     /**
-     * What {@link #settle} reads for one list: the chunk and the field's c at the settled step.
+     * What {@link #settle} and {@link #probe} read: the chunk and the field's c at the reading.
      *
-     * @param chunk the largest chunk when it is above KG14's threshold {@code .2} (eq 11), else -1
+     * @param chunk the largest chunk when it is above KG14's threshold ({@link Kg14Params#THRESHOLD}, eq 11), else -1; the first of equals
      * @param c     c of every chunk at {@code step}
-     * @param step  the step the reading was taken at, counted from the first onset
+     * @param step  the step the reading was taken at: the number of steps taken since the first onset
      */
     public record Reading(int chunk, float[] c, long step) {}
+
+    /**
+     * A probe's two readings: at the final item's onset (the early winner) and {@link #SETTLE_UNITS} after it (the takeover). With no final item, the
+     * onset is the time the item would have come after the delay, and the second reading is the screen's.
+     */
+    public record Probed(Reading atOnset, Reading atReadout) {}
+
+    /** Time units after the presentation ends (or the final item's onset) at which the settled chunk is read. */
+    public static final int SETTLE_UNITS = 10; // engineering: RDR-103's settled reading, 10 time units after the presentation ends, as RDR-102's recognition measure
+
+    private static final int CAPACITY = 40; // engineering: performances kept per cue, as ListRecall
 
     private final ListRecall recall;
     private final float gX;
@@ -76,9 +99,12 @@ public final class ResonantList {
     }
 
     private ResonantList(ListRecall recall, float gX, Options options, float readBackGate) {
-        this.recall = recall;
+        this.recall = Objects.requireNonNull(recall, "recall");
+        if (!(gX >= 0f) || Float.isInfinite(gX)) {
+            throw new IllegalArgumentException("g_X " + gX);
+        }
         this.gX = gX;
-        this.options = options;
+        this.options = Objects.requireNonNull(options, "options");
         this.readBackGate = readBackGate;
     }
 
@@ -90,46 +116,462 @@ public final class ResonantList {
         return new ResonantList(recall, gX, options, z);
     }
 
-    /**
-     * Cue KG14 chunk {@code chunks[b]} in member b, working memory empty, once per readout (the field runs once per readout with the loop
-     * closed), and return per readout the items each member performed, as {@link ListRecall#run}.
-     *
-     * @param trace the field's trajectory of readout 0, or null
-     */
-    public int[][][] recall(Kg14Description field, int[] chunks, ListRecall.Readout[] readouts, long seed, Trace trace) {
-        throw new UnsupportedOperationException("lamina-uii.1.4.2");
-    }
+    // ------------------------------------------------------------------ the loop
 
-    /**
-     * Present {@code list} from rest to LIST PARSE with the options of this run and the rows {@code m} in place ({@code [chunk][item]}), and
-     * return the row of chunk {@code chunk}: the gate-weighted time average of Y over {@code window}, as {@link ListStore#learn} sets it.
-     */
-    public float[] store(Kg14Description field, int chunk, int[] list, float[] m, ListStore.Window window, int stepsPerUnit, Trace trace) {
-        throw new UnsupportedOperationException("lamina-uii.1.4.2");
-    }
+    /** The loop's chunk terms over a field's sets and weights, built once so that a step allocates nothing. */
+    private static final class Loop {
+        private final int items, nc;
+        private final int[][] sets;
+        private final float[][] w; // W_iJ of each chunk's items, in the order of sets
+        private final float riseCoef, fall, floor; // R B; E L; F
+        private float[] v = new float[0];
 
-    /**
-     * The scorer of the g_X sweep: present each list (one member each) to LIST PARSE with the loop closed and no read-back, and read, per list,
-     * the largest chunk above {@code .2} at 10 time units after the presentation ends ({@code L * IOI} units from the first onset).
-     */
-    public Reading[] settle(Kg14Description field, int[][] lists, int stepsPerUnit) {
-        throw new UnsupportedOperationException("lamina-uii.1.4.2");
+        Loop(Kg14Description field) {
+            items = field.items();
+            nc = field.chunkCount();
+            sets = field.sets();
+            float[] dense = field.w();
+            w = new float[nc][];
+            for (int j = 0; j < nc; j++) {
+                w[j] = new float[sets[j].length];
+                for (int k = 0; k < sets[j].length; k++) {
+                    w[j][k] = dense[sets[j][k] * nc + j]; // [item][chunk]
+                }
+            }
+            Kg14Params p = field.params();
+            riseCoef = Kg14Params.R * Kg14Params.B;
+            fall = p.e() * p.l();
+            floor = p.f();
+        }
+
+        void apply(float gX, float[] x, float[] zx, float[] c, int batch, float dt) {
+            if (v.length != items * batch) {
+                v = new float[items * batch];
+            }
+            float step = dt / Kg14Params.TIME_SCALE;
+            for (int b = 0; b < batch; b++) {
+                float total = 0f;
+                for (int i = 0; i < items; i++) {
+                    float s = gX * Math.max(x[i * batch + b], 0f) * zx[i * batch + b]; // the gated signal g_X [X]+ Z^X
+                    v[i * batch + b] = s;
+                    total += s;
+                }
+                for (int j = 0; j < nc; j++) {
+                    float in = 0f, inside = 0f;
+                    int[] set = sets[j];
+                    float[] wj = w[j];
+                    for (int k = 0; k < set.length; k++) {
+                        float s = v[set[k] * batch + b];
+                        in += s * wj[k];
+                        inside += s;
+                    }
+                    int at = j * batch + b;
+                    c[at] += step * ((1f - c[at]) * riseCoef * in - (c[at] + floor) * fall * (total - inside));
+                }
+            }
+        }
     }
 
     /**
      * One split step of the loop's chunk terms on {@code c} ({@code [chunk][batch]}, in place) from LIST PARSE's layer 4 {@code x}
-     * ({@code [item][batch]}) and the item gates {@code zx} ({@code [item][batch]}, not changed):
-     * {@code c_J += dt/4 [(1 - c_J) R B g_X Σ_{i∈J} [X_i]+ Z^X_i W_iJ - (c_J + F) E L g_X Σ_{k∉J} [X_k]+ Z^X_k]}.
+     * ({@code [item][batch]}) and the item gates {@code zx} ({@code [item][batch]}, not changed). Builds its tables on each call: for tests.
      */
     static void splitLoop(Kg14Description field, float gX, float[] x, float[] zx, float[] c, int batch, float dt) {
-        throw new UnsupportedOperationException("lamina-uii.1.4.2");
+        new Loop(field).apply(gX, x, zx, c, batch, dt);
     }
 
     /**
      * One Euler step of Z^X ({@code [item][batch]}, in place) from layer 4 {@code x}: {@code dZ/dt = eps (1 - Z) - Z (lambda s + mu s^2)}
-     * with {@code s = g_X [X]+}, eq 7's constants.
+     * with {@code s = g_X [X]+}.
      */
     static void splitGate(float gX, float[] x, float[] zx, int batch, float dt) {
-        throw new UnsupportedOperationException("lamina-uii.1.4.2");
+        for (int q = 0; q < zx.length; q++) {
+            float s = gX * Math.max(x[q], 0f); // eq 7 p. 010, signal g_X X
+            zx[q] += dt * Kernels.habituativeRate(zx[q], s, Kg14Params.EPS, Kg14Params.LAMBDA, Kg14Params.MU);
+        }
+    }
+
+    /** KG14's field with the loop's gates Z^X and the lists of active chunks, for {@code batch} members. */
+    private final class Engine {
+        final Kg14Circuit kg;
+        final int batch, items, nc;
+        private final Loop loop;
+        private final float[] zx;
+        private final int[][] act;
+        private final float[][] f1;
+        private final int[] actCount;
+        private final float h3;
+
+        Engine(Kg14Description field, int batch) {
+            this.batch = batch;
+            this.items = field.items();
+            this.nc = field.chunkCount();
+            this.kg = new Kg14Circuit(field, batch, null, Kg14Selection.PRINTED, Kg14Params.LEARNING_RATE, options.gates());
+            kg.reset();
+            this.loop = options.loopClosed() ? new Loop(field) : null;
+            this.zx = new float[items * batch];
+            Arrays.fill(zx, 1f);
+            this.act = new int[batch][nc];
+            this.f1 = new float[batch][nc];
+            this.actCount = new int[batch];
+            this.h3 = recall.params().f1Cube();
+        }
+
+        /** The chunk cells above 0 and their f1 (eq 4), as {@code ListRecall.run} builds them. */
+        void computeF1() {
+            float[] c = kg.upper().state();
+            for (int b = 0; b < batch; b++) {
+                int k = 0;
+                for (int j = 0; j < nc; j++) {
+                    float cj = c[j * batch + b];
+                    if (cj > 0f) { // f1 acts on [c]+
+                        act[b][k] = j;
+                        f1[b][k++] = Kernels.hill(cj, 3, h3); // eq 4 p. 096: C^3 / (1e-6^3 + C^3)
+                    }
+                }
+                actCount[b] = k;
+            }
+        }
+
+        /**
+         * Member b's read-back into layer 6 ({@code lower} is LIST PARSE's lower slab, Y after X): {@code Y_i += dt (1 - Y_i) [H(Y_i)] Σ_J f1 [z_J] M_Ji}.
+         * Plain (neither gate nor H) is {@code ListRecall.run}'s term, operation for operation.
+         */
+        void readBack(float[] lower, float[] m, float dt, boolean useGate, boolean useH, int b) {
+            int yAt = items * batch;
+            for (int i = 0; i < items; i++) {
+                float td = 0f;
+                for (int q = 0; q < actCount[b]; q++) {
+                    int j = act[b][q];
+                    td += useGate ? f1[b][q] * gateOf(j, b) * m[j * items + i] : f1[b][q] * m[j * items + i];
+                }
+                int at = yAt + i * batch + b;
+                lower[at] += useH ? dt * (1f - lower[at]) * Kernels.heaviside(lower[at]) * td : dt * (1f - lower[at]) * td;
+            }
+        }
+
+        private float gateOf(int j, int b) {
+            return Float.isNaN(readBackGate) ? kg.chunkGate(j, b) : readBackGate;
+        }
+
+        boolean readBackGated() { return options.gates().on() || !Float.isNaN(readBackGate); }
+
+        /** The loop's two split updates from LIST PARSE's layer 4 (the first block of {@code lower}), before KG14's own step; nothing with the loop open. */
+        void loopStep(float[] lower, float dt) {
+            if (loop != null) {
+                loop.apply(gX, lower, zx, kg.upper().state(), batch, dt);
+                splitGate(gX, lower, zx, batch, dt);
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------ recall
+
+    /**
+     * Cue KG14 chunk {@code chunks[b]} in member b, working memory empty, once per readout when the loop is closed (one run of the field serves every
+     * readout when it is open), and return per readout the items each member performed, as {@link ListRecall#run}.
+     *
+     * @param trace the field's trajectory of readout 0, or null
+     */
+    public int[][][] recall(Kg14Description field, int[] chunks, ListRecall.Readout[] readouts, long seed, Trace trace) {
+        int batch = chunks.length, n = field.items(), nc = field.chunkCount(), nr = readouts.length;
+        int[] all = new int[n];
+        Arrays.setAll(all, i -> i);
+        var d = ListParseDescription.of(n, new int[][] {all}, recall.params().withTopDown(false)); // one inert cell, no top-down term: the read-back is added below
+        var pcs = new ListParsePerformanceCircuit[nr];
+        for (int r = 0; r < nr; r++) {
+            pcs[r] = new ListParsePerformanceCircuit(d, recall.motor(), batch, CAPACITY);
+            pcs[r].reset();
+            if (readouts[r].m().length != nc * n) {
+                throw new IllegalArgumentException("readout " + r + " has " + readouts[r].m().length + " weights, not " + nc * n);
+            }
+        }
+        float noiseSd = recall.noiseSd();
+        int spu = recall.stepsPerUnit();
+        float[][] noise = new float[batch][n];
+        if (noiseSd > 0f) {
+            for (int b = 0; b < batch; b++) {
+                var rng = new SplittableRandom(seed + b);
+                for (int i = 0; i < n; i++) {
+                    noise[b][i] = noiseSd * (float) gaussian(rng);
+                }
+            }
+        }
+        float total = recall.volitionOn() + (recall.runUnits() > 0 ? recall.runUnits() : 12f * 5 + 40f); // engineering: as ListRecall.run, a wide margin for a list of 5
+        long end = Math.round((double) total * spu);
+        if (trace != null) {
+            trace.cued = new float[batch][(int) end];
+            trace.sum = new float[batch][(int) end];
+            if (trace.withY) {
+                trace.y = new float[batch][(int) end][n];
+            }
+        }
+        if (options.loopClosed()) {
+            for (int r = 0; r < nr; r++) { // the loop closed: the field is read by layer 4, so each readout has its own run of it
+                runLane(new Engine(field, batch), new int[] {r}, pcs, readouts, chunks, noise, end, r == 0 ? trace : null);
+            }
+        } else {
+            int[] every = new int[nr];
+            Arrays.setAll(every, r -> r);
+            runLane(new Engine(field, batch), every, pcs, readouts, chunks, noise, end, trace);
+        }
+        int[][][] out = new int[nr][batch][];
+        for (int r = 0; r < nr; r++) {
+            for (int b = 0; b < batch; b++) {
+                int k = Math.min(pcs[r].selections(b), CAPACITY);
+                out[r][b] = new int[k];
+                for (int q = 0; q < k; q++) {
+                    out[r][b][q] = pcs[r].selectedItem(b, q);
+                }
+            }
+        }
+        return out;
+    }
+
+    /** One run of one field against the readouts {@code rs}: the step loop of {@link ListRecall#run} with the loop and the gated read-back added. */
+    private void runLane(Engine e, int[] rs, ListParsePerformanceCircuit[] pcs, ListRecall.Readout[] readouts, int[] chunks, float[][] noise, long end,
+                         Trace trace) {
+        int batch = chunks.length, n = e.items, spu = recall.stepsPerUnit();
+        float dt = 1f / spu;
+        float cue = recall.cueGain() / Kg14Params.TIME_SCALE; // 4 dc/dt = ... + (1 - c) I
+        long cueEnd = Math.round((double) recall.cueUnits() * spu);
+        long von = Math.round((double) recall.volitionOn() * spu), noiseOn = von + (long) ListRecall.NOISE_DELAY * spu;
+        float noiseSd = recall.noiseSd();
+        boolean useGate = e.readBackGated(), useH = options.hForm();
+        for (long s = 0; s < end; s++) {
+            float[] c = e.kg.upper().state(); // [chunk][batch]; re-read each step, the module may swap its buffers
+            if (s < cueEnd) {
+                for (int b = 0; b < batch; b++) {
+                    int at = chunks[b] * batch + b;
+                    c[at] += dt * cue * (1f - c[at]);
+                }
+            }
+            if (trace != null) {
+                for (int b = 0; b < batch; b++) {
+                    float sumC = 0f;
+                    for (int j = 0; j < e.nc; j++) {
+                        sumC += c[j * batch + b];
+                    }
+                    trace.cued[b][(int) s] = c[chunks[b] * batch + b];
+                    trace.sum[b][(int) s] = sumC;
+                }
+            }
+            e.computeF1();
+            boolean cuePhase = s < cueEnd; // the cue's read-back is the volitional one: ungated, without H
+            for (int r : rs) {
+                var pc = pcs[r];
+                float[] m = readouts[r].m();
+                float[] lower = pc.storage().lower().state();
+                Arrays.fill(pc.input(), 0f);
+                for (int b = 0; b < batch; b++) {
+                    pc.setVolition(b, s >= von ? 1f : 0f);
+                    if (noiseSd > 0f && s == (readouts[r].noiseHeld() ? 0L : noiseOn)) {
+                        for (int i = 0; i < n; i++) {
+                            pc.setNoise(i, b, noise[b][i]);
+                        }
+                    }
+                    e.readBack(lower, m, dt, !cuePhase && useGate, !cuePhase && useH, b);
+                }
+                if (trace != null && trace.withY && r == 0) {
+                    for (int b = 0; b < batch; b++) {
+                        for (int i = 0; i < n; i++) {
+                            trace.y[b][(int) s][i] = lower[n * batch + i * batch + b];
+                        }
+                    }
+                }
+                e.loopStep(lower, dt); // one readout per lane when the loop is closed; with it open this does nothing
+            }
+            e.kg.step(dt);
+            for (int r : rs) {
+                pcs[r].step(dt);
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------ store
+
+    /**
+     * Present {@code list} from rest to LIST PARSE with the options of this run and the rows {@code m} in place ({@code [chunk][item]}, as
+     * {@link ListStore#rows}), and return the row of the committed chunk {@code chunk}: the gate-weighted time average of Y over {@code window}, the fixed
+     * point of eq 8 under the commitment gate, as {@link ListStore#learn} sets it, floored at {@link ListStore#TAP_FLOOR}. The loop runs through the
+     * presentation, KG14's own item layers get no input, and the read-back of every chunk enters layer 6 as the options say. One presentation: the passes
+     * to a settled row belong to the caller.
+     *
+     * @param trace the committed chunk's c, the field's total c and layer 6 of the presentation, or null
+     */
+    public float[] store(Kg14Description field, int chunk, int[] list, float[] m, ListStore.Window window, int stepsPerUnit, Trace trace) {
+        int n = field.items(), nc = field.chunkCount();
+        if (m.length != nc * n) {
+            throw new IllegalArgumentException(m.length + " weights, not " + nc * n);
+        }
+        int[] set = list.clone();
+        Arrays.sort(set);
+        var lp = new ListParseKitCircuit(ListParseDescription.of(n, new int[][] {set}, recall.params().withTopDown(false)), 1);
+        lp.reset();
+        var e = new Engine(field, 1);
+        var protocol = new ListParseProtocol(list, ListParseProtocol.AMPLITUDE, ListParseProtocol.DURATION, ListParseProtocol.IOI, stepsPerUnit);
+        float dt = protocol.dt();
+        long from = Math.round(window.from() * stepsPerUnit), to = Math.round(window.to() * stepsPerUnit);
+        long presented = protocol.steps();
+        float[] row = new float[n], lo = new float[n];
+        long open = 0;
+        if (trace != null) {
+            trace.cued = new float[1][(int) to];
+            trace.sum = new float[1][(int) to];
+            if (trace.withY) {
+                trace.y = new float[1][(int) to][n];
+            }
+        }
+        boolean useGate = e.readBackGated(), useH = options.hForm();
+        for (long s = 0; s < to; s++) {
+            if (s < presented) {
+                protocol.write(s, lp.input(), n, 0, 1);
+            } else {
+                Arrays.fill(lp.input(), 0f);
+            }
+            if (s >= from) { // the commitment gate g = 1 of the committed chunk, at the state before the step
+                open++;
+                outstar(row, lo, lp, 1f / open);
+            }
+            if (trace != null) {
+                float[] c = e.kg.upper().state();
+                float sumC = 0f;
+                for (int j = 0; j < nc; j++) {
+                    sumC += c[j];
+                }
+                trace.cued[0][(int) s] = c[chunk];
+                trace.sum[0][(int) s] = sumC;
+            }
+            e.computeF1();
+            float[] lower = lp.lower().state();
+            e.readBack(lower, m, dt, useGate, useH, 0);
+            if (trace != null && trace.withY) {
+                for (int i = 0; i < n; i++) {
+                    trace.y[0][(int) s][i] = lower[n + i];
+                }
+            }
+            e.loopStep(lower, dt);
+            e.kg.step(dt);
+            lp.step(dt);
+        }
+        for (int i = 0; i < n; i++) {
+            row[i] = Math.max(row[i], ListStore.TAP_FLOOR);
+        }
+        return row;
+    }
+
+    /** {@code M_i += rate (Y_i - M_i)} with a Kahan compensation: {@code ListStore}'s outstar, which is private there. */
+    private static void outstar(float[] m, float[] lo, ListParseKitCircuit circuit, float rate) {
+        for (int i = 0; i < m.length; i++) {
+            float inc = rate * (circuit.y(i, 0) - m[i]) - lo[i];
+            float t = m[i] + inc;
+            lo[i] = (t - m[i]) - inc;
+            m[i] = t;
+        }
+    }
+
+    // ------------------------------------------------------------------ settle and probe
+
+    /**
+     * The scorer of the g_X sweep: present each list (one member each) to LIST PARSE with the options of this run and no read-back, and read, per list,
+     * the largest chunk above {@link Kg14Params#THRESHOLD} {@link #SETTLE_UNITS} time units after the presentation ends ({@code L * IOI} units from the
+     * first onset).
+     */
+    public Reading[] settle(Kg14Description field, int[][] lists, int stepsPerUnit) {
+        int k = lists.length, n = field.items();
+        var lp = new ListParseKitCircuit(ListParseDescription.of(n, new int[][] {allItems(n)}, recall.params().withTopDown(false)), k);
+        lp.reset();
+        var e = new Engine(field, k);
+        var protocols = new ListParseProtocol[k];
+        long[] at = new long[k];
+        long last = 0;
+        for (int b = 0; b < k; b++) {
+            protocols[b] = new ListParseProtocol(lists[b], ListParseProtocol.AMPLITUDE, ListParseProtocol.DURATION, ListParseProtocol.IOI, stepsPerUnit);
+            at[b] = protocols[b].steps() + (long) SETTLE_UNITS * stepsPerUnit;
+            last = Math.max(last, at[b]);
+        }
+        float dt = 1f / stepsPerUnit;
+        Reading[] out = new Reading[k];
+        for (long s = 0; s < last; s++) {
+            for (int b = 0; b < k; b++) {
+                protocols[b].write(s, lp.input(), n, b, k);
+            }
+            e.loopStep(lp.lower().state(), dt);
+            e.kg.step(dt);
+            lp.step(dt);
+            for (int b = 0; b < k; b++) {
+                if (s + 1 == at[b]) {
+                    out[b] = reading(e, b, s + 1);
+                }
+            }
+        }
+        return out;
+    }
+
+    /**
+     * The transfer probe of criterion (c) (RDR-103 lines 459 to 514): with working memory at rest, the items of {@code prefix} are presented at the store's
+     * item timing, then silence for {@code delay} time units, then {@code finalItem} for one item duration, with the loop and the read-back of the rows
+     * {@code m} as the options say. The readings are of the field's c at the final item's onset ({@code L_P * IOI + delay} units from the first onset) and
+     * {@link #SETTLE_UNITS} units after it. With {@code finalItem} -1 no final item is presented and the same two instants are read: the screen of
+     * (c) reads P alone, at {@code delay} 0, at the second.
+     */
+    public Probed probe(Kg14Description field, float[] m, int[] prefix, int finalItem, double delay, int stepsPerUnit) {
+        int n = field.items(), nc = field.chunkCount();
+        if (m.length != nc * n) {
+            throw new IllegalArgumentException(m.length + " weights, not " + nc * n);
+        }
+        var lp = new ListParseKitCircuit(ListParseDescription.of(n, new int[][] {allItems(n)}, recall.params().withTopDown(false)), 1);
+        lp.reset();
+        var e = new Engine(field, 1);
+        var protocol = new ListParseProtocol(prefix, ListParseProtocol.AMPLITUDE, ListParseProtocol.DURATION, ListParseProtocol.IOI, stepsPerUnit);
+        long onset = protocol.steps() + Math.round(delay * stepsPerUnit), readout = onset + (long) SETTLE_UNITS * stepsPerUnit;
+        long pulse = (long) ListParseProtocol.DURATION * stepsPerUnit;
+        float dt = protocol.dt();
+        boolean useGate = e.readBackGated(), useH = options.hForm();
+        Reading first = null, second = null;
+        for (long s = 0; s < readout; s++) {
+            protocol.write(s, lp.input(), n, 0, 1);
+            if (finalItem >= 0 && s >= onset && s < onset + pulse) {
+                lp.input()[finalItem] = ListParseProtocol.AMPLITUDE;
+            }
+            e.computeF1();
+            e.readBack(lp.lower().state(), m, dt, useGate, useH, 0);
+            e.loopStep(lp.lower().state(), dt);
+            e.kg.step(dt);
+            lp.step(dt);
+            if (s + 1 == onset) {
+                first = reading(e, 0, s + 1);
+            }
+        }
+        if (first == null) { // onset 0 would be a presentation with no prefix
+            throw new IllegalArgumentException("no prefix");
+        }
+        second = reading(e, 0, readout);
+        return new Probed(first, second);
+    }
+
+    private static int[] allItems(int n) {
+        int[] all = new int[n];
+        Arrays.setAll(all, i -> i);
+        return all;
+    }
+
+    /** The largest chunk of member b above the selection threshold, and the field's c, at {@code step}. */
+    private static Reading reading(Engine e, int b, long step) {
+        float[] c = e.kg.upper().state();
+        float[] mine = new float[e.nc];
+        int arg = 0;
+        for (int j = 0; j < e.nc; j++) {
+            mine[j] = c[j * e.batch + b];
+            if (mine[j] > mine[arg]) {
+                arg = j;
+            }
+        }
+        return new Reading(mine[arg] > Kg14Params.THRESHOLD ? arg : -1, mine, step);
+    }
+
+    private static double gaussian(SplittableRandom r) {
+        double u1 = 1 - r.nextDouble(), u2 = r.nextDouble();
+        return Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2); // engineering: Box-Muller, as ListRecall
     }
 }

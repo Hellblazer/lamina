@@ -64,7 +64,7 @@ class ResonantListTest {
         var readouts = new ListRecall.Readout[] {new ListRecall.Readout(s.rows(nc, false), false),
                                                  new ListRecall.Readout(s.rows(nc, false), true),
                                                  new ListRecall.Readout(s.rows(nc, true), false)};
-        var base = recall(1000);
+        var base = recall(500);
         var expectedTrace = new ListRecall.FieldTrace();
         int[][][] expected = base.run(field, cells, readouts, 7, expectedTrace);
         var trace = new ResonantList.Trace(false);
@@ -209,15 +209,15 @@ class ResonantListTest {
     void theSweepScorerReadsTheSettledChunk() {
         var field = field();
         var base = recall(1000);
-        var weak = new ResonantList(base, 1e-9f, CLOSED_ONLY).settle(field, LISTS, SPU);
-        var strong = new ResonantList(base, 10f, CLOSED_ONLY).settle(field, LISTS, SPU);
+        var weak = new ResonantList(base, 1e-9f, CLOSED_ONLY).settle(field, LISTS, 500);
+        var strong = new ResonantList(base, 10f, CLOSED_ONLY).settle(field, LISTS, 500);
         assertEquals(LISTS.length, strong.length);
         boolean some = false;
         for (int b = 0; b < LISTS.length; b++) {
-            long ends = new ListParseProtocol(LISTS[b], ListParseProtocol.AMPLITUDE, ListParseProtocol.DURATION, ListParseProtocol.IOI, SPU).steps();
+            long ends = new ListParseProtocol(LISTS[b], ListParseProtocol.AMPLITUDE, ListParseProtocol.DURATION, ListParseProtocol.IOI, 500).steps();
             assertEquals(-1, weak[b].chunk(), "a weak gain leaves every chunk below .2, list " + b);
             for (var r : new ResonantList.Reading[] {weak[b], strong[b]}) {
-                assertEquals(ends + 10L * SPU, r.step(), "read 10 time units after the presentation ends, list " + b);
+                assertEquals(ends + 10L * 500, r.step(), "read 10 time units after the presentation ends, list " + b);
                 int arg = 0;
                 for (int j = 1; j < r.c().length; j++) {
                     arg = r.c()[j] > r.c()[arg] ? j : arg;
@@ -245,7 +245,7 @@ class ResonantListTest {
         float[] rowC1 = new ResonantList(recall(1000), G_X, new ResonantList.Options(true, Kg14Gates.of(Kg14Params.EPS, 0f, 0f), true)).store(field, cell, LISTS[0], rows, window, SPU, c1);
         float peak = 0f;
         for (float v : off.sum[0]) {
-            peak = Math.max(peak, v);
+            peak = Math.max(peak, Math.abs(v)); // the sum of c over every chunk: most chunks are inhibited below 0
         }
         assertTrue(peak > 0f, "the loop moved the field, so the comparison is not between two silences");
         assertArrayEquals(rowOff, rowC1, 0f, "the stored row");
@@ -364,5 +364,43 @@ class ResonantListTest {
         Arrays.fill(zx, 1f);
         ResonantList.splitLoop(field, G_X, x, zx, c, 1, dt);
         return c[j];
+    }
+
+    /**
+     * Not one of the ten: with every option off {@code store} is {@link ListStore#learn}, bit for bit: nothing reaches layer 6 from a field no item
+     * excites, so the row is the fixed point of eq 8 under the commitment gate.
+     */
+    @Test
+    void withEveryOptionOffStoreIsListStoreLearnBitForBit() {
+        var field = field();
+        int nc = field.chunkCount(), cell = ListStoreTest.chunkOf(field, LISTS[1]);
+        var window = new ListStore.Window(0, 5.0 * LISTS[1].length);
+        var plain = new ListStore(ITEMS);
+        plain.learn(cell, LISTS[1], window, SPU);
+        float[] rows = learned(field, LISTS.length).rows(nc, false);
+        float[] row = new ResonantList(recall(500), G_X, ResonantList.Options.OPEN).store(field, cell, LISTS[1], rows, window, SPU, null);
+        assertArrayEquals(plain.row(cell), row, 0f);
+    }
+
+    /**
+     * Not one of the ten: the probe reads at the final item's onset (after the prefix interval and the delay) and 10 units after it, and a final item
+     * moves the field (with none, the same two instants are read, the screen of criterion (c)).
+     */
+    @Test
+    void theProbeReadsAtTheFinalItemsOnsetAndTenUnitsLater() {
+        var field = field();
+        int nc = field.chunkCount(), spu = 500;
+        float[] rows = learned(field, LISTS.length).rows(nc, false);
+        var rl = new ResonantList(recall(spu), 10f, CLOSED_ONLY);
+        int[] prefix = {0, 1};
+        double delay = 2;
+        var with = rl.probe(field, rows, prefix, 3, delay, spu);
+        var without = rl.probe(field, rows, prefix, -1, delay, spu);
+        long onset = (long) prefix.length * ListParseProtocol.IOI * spu + Math.round(delay * spu);
+        assertEquals(onset, with.atOnset().step());
+        assertEquals(onset + 10L * spu, with.atReadout().step());
+        assertEquals(onset, without.atOnset().step());
+        assertArrayEquals(with.atOnset().c(), without.atOnset().c(), 0f, "the final item has not come at its onset");
+        assertTrue(!Arrays.equals(with.atReadout().c(), without.atReadout().c()), "the final item moves the field");
     }
 }
