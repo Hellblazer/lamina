@@ -401,7 +401,20 @@ class ResonantListStudyTest {
         String[] c = ResonantListModes.probeRow(p, RECALL, gx, 1.0, -1).split("\t", -1);
         assertEquals(ResonantListModes.PROBE_HEADER.split("\t").length, c.length, "every column of the scored run is recorded");
         assertEquals(1, Integer.parseInt(c[1]), "one pair drawn");
-            }
+        assertEquals(ResonantListStudy.Fate.PASSED, p.fates()[0], "the pair of this draw passes the screen: the run below has a pair to read");
+        assertEquals(1, Integer.parseInt(c[4]), "passed");
+        assertEquals(0, Integer.parseInt(c[2]) + Integer.parseInt(c[3]), "no miss, none screened out");
+        // the readouts of G and of C1 at the fixed delay are read, whole and finite: no outcome is asserted, the reduced step is not the calibrated one
+        var g = new com.hellblazer.lamina.cortical.listparse.ResonantList(RECALL, gx, ResonantListModes.G);
+        var c1 = new com.hellblazer.lamina.cortical.listparse.ResonantList(RECALL, gx, ResonantListModes.C1);
+        for (var l : new com.hellblazer.lamina.cortical.listparse.ResonantList[] {g, c1}) {
+            var read = l.probe(p.t().frozen(), p.rows(), p.draw().prefixes()[0], p.finalItem(0), 1.0, p.spu());
+            assertEquals(p.t().chunks(), read.atReadout().c().length, "every chunk is read");
+            ResonantListStudy.Snap.of(read.atOnset().c(), p.chunksOfP(0), p.chunksOfL(0));
+            var at = ResonantListStudy.Snap.of(read.atReadout().c(), p.chunksOfP(0), p.chunksOfL(0));
+            assertTrue(at.mP() > -10 && at.mL() > -10, "P's and L's committed chunks have values at readout");
+        }
+    }
 
     /**
      * The screen on a fixed draw (RDR line 876; committed check first, screen second): seed 11's calibration stream (spike C's pairs) on 5 items, 5 pairs, on the

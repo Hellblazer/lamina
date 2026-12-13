@@ -226,6 +226,17 @@ public final class XAmplitudeSpike {
 
     /** x, open loop, the readings of the loop's runs on KG14's own clock: argmax above .2 at 1.5 L, 1.5 L + 10 and 30 units, counted when it carries the list's identity. */
     public static int[] settledBaseline(ListRecallStudy.Trained t) {
+        int[] hit = new int[3];
+        for (int[] h : settledHits(t)) {
+            for (int q = 0; q < 3; q++) {
+                hit[q] += h[q];
+            }
+        }
+        return hit;
+    }
+
+    /** {@link #settledBaseline} per list: {@code [list][reading]}, 1 when that list's largest chunk above .2 carries its identity at that reading. */
+    public static int[][] settledHits(ListRecallStudy.Trained t) {
         int n = t.items(), k = t.lists().length;
         var kg = new Kg14Circuit(t.frozen(), k, Kg14Selection.PRINTED);
         kg.reset();
@@ -236,7 +247,7 @@ public final class XAmplitudeSpike {
             r1[b] = Math.round((1.5 * t.lists()[b].length + AFTER) / dt);
         }
         long last = Kg14Protocol.steps(dt);
-        int[] hit = new int[3];
+        int[][] hit = new int[k][3];
         int nc = t.chunks();
         for (long s = 0; s < last; s++) {
             Arrays.fill(kg.input(), 0f);
@@ -259,7 +270,7 @@ public final class XAmplitudeSpike {
                         arg = j;
                     }
                 }
-                hit[at] += max > Kg14Params.THRESHOLD && t.tagOf()[arg] == b ? 1 : 0;
+                hit[b][at] += max > Kg14Params.THRESHOLD && t.tagOf()[arg] == b ? 1 : 0;
             }
         }
         return hit;

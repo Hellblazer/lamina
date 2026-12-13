@@ -28,7 +28,7 @@ public final class ResonantListStudy {
         try {
             ResonantListModes.run(a);
         } catch (ResonantListModes.ControlFailure e) {
-            System.err.println("T0: " + e.getMessage());
+            System.err.println((e instanceof ResonantListModes.HeldOutFailed ? "STOP: " : "T0: ") + e.getMessage());
             System.exit(1);
         }
     }

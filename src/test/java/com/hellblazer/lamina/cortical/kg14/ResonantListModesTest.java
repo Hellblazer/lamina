@@ -204,9 +204,9 @@ class ResonantListModesTest {
     /** calibrate on one tiny draw: the control (no list recognized at g = 0) holds, the sweep record has a row for the multiple, and calibrate.txt names the check. */
     @Test
     void aTinyCalibrateWritesItsSweepAndTheHeldOutCheck(@TempDir Path out) throws Exception {
-        var text = ResonantListModes.calibrate(out, 5, 2, new int[] {1}, new int[] {100}, new double[] {.25, 1}, 1, recall());
+        var text = ResonantListModes.calibrateRecord(out, 5, 2, new int[] {1}, new int[] {100}, new double[] {.25, 1}, 1, recall()).text();
         assertTrue(text.contains("held-out seeds"), text);
-        assertEquals(3, Files.readAllLines(out.resolve("sweep.tsv")).size(), "a header and a row for each multiple");
+        assertEquals(4, Files.readAllLines(out.resolve("sweep.tsv")).size(), "a header, the g = 0 control row and a row for each multiple");
         assertTrue(Files.exists(out.resolve("calibrate.txt")));
     }
 
@@ -528,7 +528,7 @@ class ResonantListModesTest {
     /** The sweep reports both readings for X and for STORE 2's x, and the held-out check reads x the way X is read: the settled chunk, not the first crossing that train counts. */
     @Test
     void calibrateReadsXAndXSettledAndByFirstCrossingAndChecksTheHeldOutOnTheSettledReading(@TempDir Path out) throws Exception {
-        var text = ResonantListModes.calibrate(out, 6, 3, new int[] {1}, new int[] {13}, new double[] {.25, 1}, 1, recall());
+        var text = ResonantListModes.calibrateRecord(out, 6, 3, new int[] {1}, new int[] {13}, new double[] {.25, 1}, 1, recall()).text();
         var t = ListRecallStudy.train(6, 13, ResonantListModes.calibrationLists(6, 3, 13));
         int[] x = ResonantListModes.xRecognized(t);
         assertEquals(com.hellblazer.lamina.cortical.listparse.spike.XAmplitudeSpike.settledBaseline(t)[1], x[0], "x settled is spike D's settled baseline");
@@ -1011,5 +1011,70 @@ class ResonantListModesTest {
         assertEquals((ResonantListModes.BAR_HEADER + ResonantListModes.BAR_EXTRA).split("\t").length, row.length);
         assertTrue(Integer.parseInt(row[ResonantListModes.B1C]) > 0, "the control's row count");
         assertTrue(Integer.parseInt(row[ResonantListModes.B1C]) == Integer.parseInt(row[ResonantListModes.B1C + 1]) + Integer.parseInt(row[ResonantListModes.B1C + 2]) + Integer.parseInt(row[ResonantListModes.B1C + 3]));
+    }
+
+    // ------------------------------------------------------------------ lamina-tud: the calibration record
+
+    /** The sweep record carries the g = 0 control with its measured counts, and per-list rows that sum to the sweep's and the held-out record's counts. */
+    @Test
+    void theCalibrationRecordHasTheGZeroRowAndPerListRowsThatSumToItsCounts(@TempDir Path out) throws Exception {
+        var res = ResonantListModes.calibrateRecord(out, 6, 3, new int[] {1}, new int[] {13}, new double[] {.25, 1}, 1, recall());
+        var sweep = Files.readAllLines(out.resolve("sweep.tsv"));
+        String[] zero = sweep.get(1).split("\t");
+        assertEquals("0", zero[0]);
+        assertEquals("0", zero[2], "g = 0: no list recognized, settled");
+        assertEquals("0", zero[3], "g = 0: no list recognized, first crossing");
+        assertEquals("3", zero[6], "the row names the lists it counted");
+        var lists = Files.readAllLines(out.resolve("sweep-lists.tsv"));
+        assertEquals(ResonantListModes.LIST_ROWS_HEADER, lists.get(0));
+        assertEquals(1 + 2 * 3, lists.size(), "a row per multiple and list");
+        var t = ListRecallStudy.train(6, 1, ResonantListModes.calibrationLists(6, 3, 1));
+        int[] x = ResonantListModes.xRecognized(t);
+        for (int m = 0; m < 2; m++) {
+            int sx = 0, sf = 0, xs = 0, xf = 0;
+            for (var l : lists.subList(1, lists.size())) {
+                String[] c = l.split("\t");
+                if (Double.parseDouble(c[0]) == (m == 0 ? .25 : 1.0)) {
+                    sx += Integer.parseInt(c[4]);
+                    sf += Integer.parseInt(c[5]);
+                    xs += Integer.parseInt(c[6]);
+                    xf += Integer.parseInt(c[7]);
+                }
+            }
+            String[] row = sweep.get(2 + m).split("\t");
+            assertEquals(Integer.parseInt(row[2]), sx, "per-list settled counts sum to the sweep row");
+            assertEquals(Integer.parseInt(row[3]), sf, "per-list first-crossing counts sum to the sweep row");
+            assertEquals(x[0], xs, "x settled per list sums to x's count");
+            assertEquals(x[1], xf, "x first crossing per list sums to x's count");
+        }
+        var held = Files.readAllLines(out.resolve("heldout.tsv")).get(1).split("\t");
+        int hx = 0, hf = 0, hxs = 0, hxf = 0, rows = 0;
+        for (var l : Files.readAllLines(out.resolve("heldout-lists.tsv")).subList(1, 4)) {
+            String[] c = l.split("\t");
+            assertEquals("13", c[2]);
+            hx += Integer.parseInt(c[4]);
+            hf += Integer.parseInt(c[5]);
+            hxs += Integer.parseInt(c[6]);
+            hxf += Integer.parseInt(c[7]);
+            rows++;
+        }
+        assertEquals(3, rows);
+        assertEquals(Integer.parseInt(held[2]), hx);
+        assertEquals(Integer.parseInt(held[3]), hf);
+        assertEquals(Integer.parseInt(held[4]), hxs);
+        assertEquals(Integer.parseInt(held[5]), hxf);
+        assertEquals(res.passed(), Files.exists(out.resolve("gx.txt")), "gx.txt exists exactly when the held-out check passed");
+    }
+
+    /** A failed held-out check throws (the process exits nonzero), after writing the record; a gx.txt left by an earlier run is removed, never read as this run's. */
+    @Test
+    void aFailedHeldOutCheckStopsPhase3AndNoStaleGainIsLeftBehind(@TempDir Path out) throws Exception {
+        Files.writeString(out.resolve("gx.txt"), "0.5\n");
+        var e = assertThrows(ResonantListModes.HeldOutFailed.class,
+                             () -> ResonantListModes.calibrate(out, 6, 3, new int[] {1}, new int[] {13}, new double[] {1e-9}, 1, recall()));
+        assertTrue(e.getMessage().contains("Phase 3 stops"), e.getMessage());
+        assertTrue(!Files.exists(out.resolve("gx.txt")), "the stale gx.txt is gone");
+        assertTrue(Files.exists(out.resolve("calibrate.txt")) && Files.exists(out.resolve("heldout-lists.tsv")), "the record is written before the stop");
+        assertTrue(Files.readString(out.resolve("calibrate.txt")).contains("NO, Phase 3 stops"));
     }
 }
