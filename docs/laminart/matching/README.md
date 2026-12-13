@@ -151,6 +151,27 @@ The lamina-grossberg seat answered three questions from the T3 store on 2026-12-
 
 These answers change two things. Property 3 has a test named: an unmatched bar within 6 px. Property 2's explanation has a check to run before it is treated as more than a hypothesis.
 
+## V21 = 0 result
+
+Run: `LaminartMatchingV21Test` on lab-remote (chas, lab-m), 12 seeds, the below-bar geometry, paired by seed. Output `probe-v21-core5-cg4-k2.txt`. The V21 = 1 values recomputed in that run reproduce `probe-below-core5-cg4-k2.txt` exactly (seed 0 to six decimals). Relative change is prime over bottom-up minus 1, within each V21 setting. Intervals are 95% over 12 seeds.
+
+| Quantity | V21 = 1 | V21 = 0 | Removed by V21 (V21 = 1 minus V21 = 0) |
+|---|---|---|---|
+| B layer 4 y | -2.11% [-2.38, -1.84], 12 of 12 | -1.21% [-1.52, -0.90], 12 of 12 | -0.90% [-1.10, -0.70], 12 of 12 |
+| A layer 4 y | -4.78% [-5.42, -4.15], 12 of 12 | -2.37% [-2.58, -2.16], 12 of 12 | -2.41% [-3.09, -1.73], 12 of 12 |
+| B layer 2/3 z | -1.26% [-1.66, -0.86], 12 of 12 | -0.46% [-0.77, -0.14], 9 of 12 | |
+| A layer 2/3 z | -0.32% [-0.80, +0.15], 7 of 12 | +1.47% [+1.21, +1.73], 0 of 12 | |
+| B layer 6 x1, absolute | -0.43% [-0.65, -0.22] | -0.10% [-0.17, -0.04] | |
+| A layer 6 x1, absolute | +1.20% [+0.97, +1.43] | +0.62% [+0.58, +0.66] | |
+
+The expectation was that the B fall would vanish or shrink to noise with V21 = 0. It does not vanish. It shrinks to about 57% of its V21 = 1 size, and its interval excludes zero in all 12 seeds. The counter-expectation was a fall of similar size, pointing at a feedforward or lateral cause. The fall is not of similar size either. Taken as stated, the result is that about 43% of B's layer 4 fall (-0.90 of -2.11) goes with V2 to V1 feedback, and the remaining -1.21% does not depend on V21 in this circuit. The cause of that remainder is not established here.
+
+Read against layer 6 input, as the reading rule requires. V21 = 0 halves the rise in layer 6 for the matched bar (+1.20% to +0.62%) and nearly removes the drop for the unmatched bar (-0.43% to -0.10%). The unmatched bar's residual layer 4 fall of -1.21% comes with a layer 6 change of only -0.24% relative, so it is not a fall in layer 6 input. The matched bar's layer 4 fall also halves, from -4.78% to -2.37%, when V21 is removed.
+
+Layer 2/3 is different. The matched-minus-unmatched contrast at z is +0.9% with V21 = 1 (above) and +1.9% [+1.4, +2.5], 12 of 12 seeds, with V21 = 0. Without feedback from V2, the matched bar's z rises 1.5% and the unmatched bar's z falls 0.5%. So the layer 2/3 selection in this circuit does not depend on folded feedback from V2. The published placement of the gain in folded feedback is not what carries the z contrast here. The contrast at V2 x has no V21 = 0 counterpart, because V2 is absent in that control.
+
+What the control does and does not settle. It attributes about 43% of the unmatched layer 4 fall to V2 feedback, with an interval. It does not identify the remaining fall. Two things remain open: the direct-attention control, which would show whether the prime's own input to V1 layer 2/3 is the source of the z contrast, and the per-pixel profile.
+
 ## Relation to RDR-101
 
 The probes run on `core5-cg4` at K = 2 only. RDR-101 (bead lamina-82r, an open P1 epic) changes the same circuit to K = 12 with cross-orientation controls. A matching-rule verdict here does not carry to K = 12; the RDR-101 runs would have to repeat the probes.
