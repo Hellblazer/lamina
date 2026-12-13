@@ -117,6 +117,22 @@ Counter-expected. If the fall persists at about its present size, with an interv
 
 Reading rule. V21 = 0 also removes the V2 term from layer 6 for every cell, so total drive to V1 layer 6 changes. Each y result is read beside the x1 change for both bars under V21 = 0 and under V21 = 1. A fall in y with no change in x1 would be a different result from a fall that comes with a drop in layer 6 input.
 
+## Paired matched-minus-unmatched contrast (2.5 px)
+
+Property 3 is a relative claim: under the same prime, the matched bar's change should exceed the unmatched bar's. The per-seed contrast is A's change minus B's, from the values logged in `probe-below-core5-cg4-k2.txt` (12 seeds, no new run). Relative change is prime over bottom-up minus 1. Intervals are the 95% Student interval on the mean over seeds, t = 2.201 at 11 degrees of freedom.
+
+| Layer | A (matched) | B (unmatched) | A minus B, relative | A minus B, absolute |
+|---|---|---|---|---|
+| y (layer 4) | -4.7% [-5.4, -4.1] | -2.1% [-2.4, -1.9] | -2.6% [-3.3, -2.0], 12 of 12 negative | -0.011 [-0.014, -0.008] |
+| z (layer 2/3) | -0.4% [-0.8, +0.1] | -1.3% [-1.7, -0.9] | +0.9% [+0.4, +1.4], 9 of 12 positive | +0.003 [+0.001, +0.004] |
+| x2 (V2 layer 6) | +30.9% [+20.7, +41.1] | -5.3% [-7.7, -2.9] | +36.3% [+24.0, +48.5], 12 of 12 positive | +0.050 [+0.037, +0.063] |
+
+The matched bar's layer 4 y falls 4.7% at 2.5 px. The near probe's 4.0% and 3.7% are the gap 1 and gap 3 values. At layer 4 the unmatched bar falls less than the matched one, so layer 4 shows no selection, as the theory seat's reading of the sources expects.
+
+At z and V2 x the contrast has the sign the published selection predicts. At z the matched bar holds (its interval includes zero) while the unmatched bar falls, and the contrast is +0.9% with an interval above zero. At V2 x the matched bar rises and the unmatched bar falls. The unmatched fall at V2 is not a general fall under the prime, because the matched bar moves the other way. The V2 contrast is in relative terms on a small bottom-up base for A (see the accounting above), so the absolute contrast, +0.050 [+0.037, +0.063], is the cleaner measure of its size. The z contrast is small, and its interval is close to zero.
+
+Caveat. This is the paired contrast on one geometry, 2.5 px, and on the relative change of V2 x whose base is small. It does not give the selection's size at other separations, and the V21 = 0 control has not yet been read against it.
+
 ## Algebra check on the layer 4 fall
 
 The theory seat's first check: whether the fall in layer 4 y is what the equation predicts at the published balance, from values already logged. Eq 18 is the equilibrium of the layer 4 equation (1)dy/dt = -y + (1 - y)P - (1 + y)Q, with P = C + eta+ x and Q = f(sum W+ m). Its derivative gives (1 - y) dP - (1 + y) dQ = dy at equilibrium. The prime changes P only through eta+ x, since C is bottom-up and fixed, so dP = eta+ dx.
