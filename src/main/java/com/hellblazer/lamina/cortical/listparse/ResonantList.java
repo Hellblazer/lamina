@@ -550,6 +550,64 @@ public final class ResonantList {
         return new Probed(first, second);
     }
 
+    /** The readings of {@link #probe} and the items the motor side performed after its volition rose at the second reading, in order. */
+    public record PerformedProbe(Probed probed, int[] performed) {}
+
+    /**
+     * {@link #probe} with the motor side: LIST PARSE's layer 6 is the storage of a {@link ListParsePerformanceCircuit}, and its volition rises at the second reading
+     * ({@link #SETTLE_UNITS} after the final item's onset), after which the items it performs are recorded (RDR-103 line 477: recorded, not scored). No noise, as
+     * the presentation of (c) has none. The two readings are those of {@link #probe}: the motor side reads layer 6 and writes nothing into it before the volition
+     * rises, and nothing after the second reading is read back into the readings.
+     */
+    public PerformedProbe probePerformed(Kg14Description field, float[] m, int[] prefix, int finalItem, double delay, int stepsPerUnit) {
+        int n = field.items(), nc = field.chunkCount();
+        if (m.length != nc * n) {
+            throw new IllegalArgumentException(m.length + " weights, not " + nc * n);
+        }
+        var pc = new ListParsePerformanceCircuit(ListParseDescription.of(n, new int[][] {allItems(n)}, recall.params().withTopDown(false)), recall.motor(), 1, CAPACITY);
+        pc.reset();
+        var e = new Engine(field, 1);
+        var protocol = new ListParseProtocol(prefix, ListParseProtocol.AMPLITUDE, ListParseProtocol.DURATION, ListParseProtocol.IOI, stepsPerUnit);
+        long onset = protocol.steps() + Math.round(delay * stepsPerUnit), readout = onset + (long) SETTLE_UNITS * stepsPerUnit;
+        float performUnits = recall.runUnits() > 0 ? recall.runUnits() : 12f * 5 + 40f; // engineering: ListRecall.run's margin for a list of 5
+        long end = readout + Math.round((double) performUnits * stepsPerUnit);
+        long pulse = (long) ListParseProtocol.DURATION * stepsPerUnit;
+        float dt = protocol.dt();
+        boolean useGate = e.readBackGated(), useH = options.hForm();
+        Reading first = null, second = null;
+        for (long s = 0; s < end; s++) {
+            Arrays.fill(pc.input(), 0f);
+            if (s < readout) {
+                protocol.write(s, pc.input(), n, 0, 1);
+                if (finalItem >= 0 && s >= onset && s < onset + pulse) {
+                    pc.input()[finalItem] = ListParseProtocol.AMPLITUDE;
+                }
+            }
+            pc.setVolition(0, s >= readout ? 1f : 0f);
+            e.computeF1();
+            float[] lower = pc.storage().lower().state();
+            e.readBack(lower, m, dt, useGate, useH, 0);
+            e.loopStep(lower, dt);
+            e.kg.step(dt);
+            pc.step(dt);
+            if (s + 1 == onset) {
+                first = reading(e, 0, s + 1);
+            }
+            if (s + 1 == readout) {
+                second = reading(e, 0, s + 1);
+            }
+        }
+        if (first == null) {
+            throw new IllegalArgumentException("no prefix");
+        }
+        int k = Math.min(pc.selections(0), CAPACITY);
+        int[] performed = new int[k];
+        for (int q = 0; q < k; q++) {
+            performed[q] = pc.selectedItem(0, q);
+        }
+        return new PerformedProbe(new Probed(first, second), performed);
+    }
+
     private static int[] allItems(int n) {
         int[] all = new int[n];
         Arrays.setAll(all, i -> i);

@@ -403,4 +403,26 @@ class ResonantListTest {
         assertArrayEquals(with.atOnset().c(), without.atOnset().c(), 0f, "the final item has not come at its onset");
         assertTrue(!Arrays.equals(with.atReadout().c(), without.atReadout().c()), "the final item moves the field");
     }
+
+    /**
+     * Criterion (c) records the order the motor side performs after V_m rises, and does not score it (RDR-103 line 477). The two readings of the probe with
+     * the motor side are those of the probe without it, bit for bit (the motor side reads layer 6 and writes nothing into it before the volition rises), and
+     * the performance is a list of items within the item range (what it is, is recorded by the study and not asserted).
+     */
+    @Test
+    void theProbeWithTheMotorSideReadsAsTheProbeDoesAndRecordsWhatIsPerformed() {
+        var field = field();
+        int nc = field.chunkCount(), spu = 500;
+        float[] rows = learned(field, LISTS.length).rows(nc, false);
+        var rl = new ResonantList(recall(spu), G_X, FULL);
+        int[] prefix = {0, 1};
+        var plain = rl.probe(field, rows, prefix, 3, 1, spu);
+        var motor = rl.probePerformed(field, rows, prefix, 3, 1, spu);
+        assertArrayEquals(plain.atOnset().c(), motor.probed().atOnset().c(), 0f);
+        assertArrayEquals(plain.atReadout().c(), motor.probed().atReadout().c(), 0f);
+        assertEquals(plain.atReadout().chunk(), motor.probed().atReadout().chunk());
+        for (int item : motor.performed()) {
+            assertTrue(item >= 0 && item < ITEMS, "performed item " + item);
+        }
+    }
 }

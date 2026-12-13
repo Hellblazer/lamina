@@ -3,6 +3,9 @@ package com.hellblazer.lamina.cortical.kg14;
 
 import org.junit.jupiter.api.Test;
 
+import com.hellblazer.lamina.cortical.listparse.ListRecall;
+import com.hellblazer.lamina.cortical.listparse.MotorParams;
+
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Arrays;
@@ -18,6 +21,7 @@ import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
@@ -352,5 +356,66 @@ class ResonantListStudyTest {
         assertEquals(1, t.hits(ResonantListStudy.Measure.FOIL_WRONG));
         assertEquals(1 / 4.0, t.rate(ResonantListStudy.Measure.FOIL_WRONG), 1e-12, "over scored pairs, the miss in the denominator");
         assertEquals(t.passed(), t.foilRuns() + t.noEligibleFoil(), "each pair that passes the screen has a foil run or no eligible foil");
+    }
+
+    // ------------------------------------------------------------------ the full runs (slow; by hand on a lab host, with -Dsurefire.excludedGroups=none)
+
+    private static Path runDir(String name) {
+        return Path.of("target/list-resonance/slow-" + name);
+    }
+
+    /**
+     * Criterion (b), b2 against Key Discovery 13, seeds 11 to 18 (README): exact replay in every list and no off-list tap above 1e-2 of the row's largest. About 9
+     * minutes on qwent. Needs no g_X (the loop is open).
+     */
+    @Test
+    @org.junit.jupiter.api.Tag("slow")
+    void b2HoldsOnSeeds11To18() throws Exception {
+        String verdict = ResonantListModes.b2(runDir("b2"), ResonantListModes.CALIBRATION_SEEDS, 8);
+        assertTrue(verdict.endsWith("present and absent hold"), verdict);
+    }
+
+    /** Criterion (a)'s control: the first three bar draws with every option off equal run 3's, at the real sizes. */
+    @Test
+    @org.junit.jupiter.api.Tag("slow")
+    void withEveryOptionOffTheBarsFirstThreeDrawsAreRun3s() throws Exception {
+        ResonantListModes.offcheck(runDir("offcheck"), ResonantListModes.RUN3, 6, 10, 3, ListRecall.standard(MotorParams.working()));
+    }
+
+    /**
+     * Criterion (a), arms a1 and a2: with {@code -Dresonance.gx} set (Phase 3's calibrated value) the arm is run in full and must stop MET; without it the
+     * harness refuses, which is what this entry then asserts (a slow entry that skipped would pass without reading anything).
+     */
+    @Test
+    @org.junit.jupiter.api.Tag("slow")
+    void theBarArmsRunOnTheCalibratedGainOrRefuse() throws Exception {
+        for (String arm : new String[] {"a1", "a2"}) {
+            if (System.getProperty("resonance.gx") == null) {
+                assertThrows(ResonantListModes.ControlFailure.class, () -> ResonantListModes.bar(runDir("bar-" + arm), arm, 6, 10, 10, 10, 100, 8, ListRecall.standard(MotorParams.working()), 0f, true));
+            } else {
+                var d = ResonantListModes.bar(runDir("bar-" + arm), arm, 6, 10, 10, 10, 100, 8, ListRecall.standard(MotorParams.working()), ResonantListModes.gxFromProperty(), true);
+                assertEquals(ListRecallStudy.Decision.MET, d, "arm " + arm);
+            }
+        }
+    }
+
+    /**
+     * Criterion (c): with the calibrated g_X, d_in and d_late ({@code -Dresonance.gx}, {@code .din}, {@code .dlate}) the grid and the scored run are made and their
+     * records written (no outcome is asserted: the outcome is the study's); without them the harness refuses.
+     */
+    @Test
+    @org.junit.jupiter.api.Tag("slow")
+    void theProbeRunsOnTheCalibratedValuesOrRefuses() throws Exception {
+        var r = ListRecall.standard(MotorParams.working());
+        if (System.getProperty("resonance.gx") == null) {
+            assertThrows(ResonantListModes.ControlFailure.class, () -> ResonantListModes.probeGrid(runDir("probe-grid"), 6, ResonantListModes.CALIBRATION_SEEDS, ResonantListModes.PAIRS, 8, r, 0f));
+            assertThrows(ResonantListModes.ControlFailure.class, () -> ResonantListModes.probe(runDir("probe"), 6, ResonantListModes.PAIRS, 10, 10, 200, 8, r, 0.02f, -1, -1));
+            return;
+        }
+        float gx = ResonantListModes.gxFromProperty();
+        ResonantListModes.probeGrid(runDir("probe-grid"), 6, ResonantListModes.CALIBRATION_SEEDS, ResonantListModes.PAIRS, 8, r, gx);
+        ResonantListModes.probe(runDir("probe"), 6, ResonantListModes.PAIRS, 10, 10, 200, 8, r, gx, ResonantListModes.delayFromProperty("resonance.din", false),
+                                ResonantListModes.delayFromProperty("resonance.dlate", true));
+        assertTrue(Files.exists(runDir("probe").resolve("draws.tsv")));
     }
 }

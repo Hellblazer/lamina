@@ -1,0 +1,822 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+package com.hellblazer.lamina.cortical.kg14;
+
+import com.hellblazer.lamina.cortical.listparse.ListParseParams;
+import com.hellblazer.lamina.cortical.listparse.ListRecall;
+import com.hellblazer.lamina.cortical.listparse.ListStore;
+import com.hellblazer.lamina.cortical.listparse.ResonantList;
+import com.hellblazer.lamina.cortical.listparse.spike.ModulatoryStoreSpike;
+import com.hellblazer.lamina.stats.TestStats;
+
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.PrintStream;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardOpenOption;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.TreeMap;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.function.IntFunction;
+
+import static com.hellblazer.lamina.cortical.kg14.ResonantListStudy.Fate;
+import static com.hellblazer.lamina.cortical.kg14.ResonantListStudy.Measure;
+
+/**
+ * The runs of RDR-103 (lamina-uii.1.4.8): offcheck, b2, calibrate, bar (arms a1 and a2), probe-grid and probe, as {@code docs/list-resonance/run.sh} starts
+ * them through {@link ResonantListStudy#main}. Each mode writes its controls before any outcome and refuses to read an outcome when a control fails or a
+ * record or a calibrated value is missing: it throws {@link ControlFailure}, which {@code main} turns into a nonzero exit with the outcome T0 (README,
+ * "Outcomes of (c)"): the harness is fixed and the run repeated, the model is not changed.
+ *
+ * <p>The calibrated values are inputs, not defaults: g_X ({@code -Dresonance.gx}), and for the scored probe d_in and d_late ({@code -Dresonance.din},
+ * {@code -Dresonance.dlate}, a delay of the grid or {@code none}). Phase 3 chooses them by the declared rules and writes them into the README; no value is
+ * carried here.
+ *
+ * <p>A record is {@code <out>/config.txt} (the parameters of the run), {@code <out>/draws.tsv} (a header and a row per draw, appended in seed order; a
+ * rerun with the same directory keeps the rows it has and refuses a directory whose config or header differs) and {@code <out>/study.log}.
+ */
+final class ResonantListModes {
+
+    private ResonantListModes() {}
+
+    /** A control failed, or a record or a calibrated value the mode needs is missing: outcome T0, nothing is read. */
+    static final class ControlFailure extends RuntimeException {
+        ControlFailure(String m) { super(m); }
+    }
+
+    static final float X_RULE = .0845f; // engineering: spike D's amplitude-matching rule (mean sum x over mean sum X), the unit of the g_X sweep (README, "g_X sweep")
+    static final double[] SWEEP = {1. / 64, 1. / 32, 1. / 16, 1. / 8, 1. / 4, 1. / 2, 1, 2, 4, 8}; // the declared multiples of X_RULE
+    static final double[] GRID = {0, .5, 1, 2, 4, 8, 16, 32}; // README "Criterion (c), delay grid"
+    static final int[] CALIBRATION_SEEDS = {11, 12, 13, 14, 15, 16, 17, 18};
+    static final int[] HELD_OUT_SEEDS = {100, 101, 102}; // README "g_X held-out check": seeds 100 and on, 3 draws
+    static final double PRESENT_BAR = .90; // README "Criterion (c), present"
+    static final double GRID_IN = .95, GRID_LATE = .05; // README "d_in", "d_late"
+    static final int PAIRS = 5; // prefix pairs per draw
+    static final int B1_TRIES = ListRecallStudy.TD_PASSES;
+
+    static final ResonantList.Options G = new ResonantList.Options(true, Kg14Gates.ON, true);
+    /** C1: z_J held at 1 (lambda = mu = 0 for z_J); Z^X and eq 7's Z stay on (README "Criterion (c), conditions"). */
+    static final ResonantList.Options C1 = new ResonantList.Options(true, Kg14Gates.of(Kg14Params.EPS, 0f, 0f), true);
+    static final ResonantList.Options C1_GATES_OFF = new ResonantList.Options(true, Kg14Gates.OFF, true);
+
+    // ------------------------------------------------------------------ the record of a run
+
+    /** The rows of a run's draws.tsv by seed, with the config and header that must match on a rerun. */
+    static final class DrawLog {
+        private final Path tsv;
+        private final Map<Integer, String> rows = new TreeMap<>();
+
+        DrawLog(Path out, String config, String header) throws IOException {
+            Files.createDirectories(out);
+            Path cfg = out.resolve("config.txt");
+            tsv = out.resolve("draws.tsv");
+            if (Files.exists(cfg) && !Files.readString(cfg).equals(config + "\n")) {
+                throw new ControlFailure("the record in " + out + " was made with other parameters: " + Files.readString(cfg).trim() + " against " + config);
+            }
+            Files.writeString(cfg, config + "\n");
+            if (Files.exists(tsv)) {
+                List<String> lines = Files.readAllLines(tsv);
+                if (lines.isEmpty() || !lines.get(0).equals(header)) {
+                    throw new ControlFailure("the header of " + tsv + " differs from this run's");
+                }
+                for (String line : lines.subList(1, lines.size())) {
+                    rows.put(Integer.parseInt(line.substring(0, line.indexOf('\t'))), line);
+                }
+            } else {
+                Files.writeString(tsv, header + "\n");
+            }
+        }
+
+        boolean has(int seed) { return rows.containsKey(seed); }
+
+        void append(int seed, String row) throws IOException {
+            if (row.indexOf('\n') >= 0) {
+                throw new IllegalArgumentException("a row is one line");
+            }
+            rows.put(seed, row);
+            Files.writeString(tsv, row + "\n", StandardOpenOption.APPEND);
+        }
+
+        /** Every row so far, in seed order, split into columns. */
+        List<String[]> table() {
+            List<String[]> out = new ArrayList<>();
+            for (String r : rows.values()) {
+                out.add(r.split("\t", -1));
+            }
+            return out;
+        }
+    }
+
+    static void note(Path out, String text) throws IOException {
+        Files.writeString(out.resolve("study.log"), text + "\n", StandardOpenOption.CREATE, StandardOpenOption.APPEND);
+    }
+
+    /** The first block's wall time, which RDR-103 line 890 asks host.txt to carry. */
+    static void firstBlock(Path out, double seconds) throws IOException {
+        Files.writeString(out.resolve("host.txt"), String.format(Locale.ROOT, "first block %.1f s%n", seconds), StandardOpenOption.CREATE, StandardOpenOption.APPEND);
+    }
+
+    static void requireRecord(Path file, String what) {
+        if (!Files.isRegularFile(file)) {
+            throw new ControlFailure("missing record " + file + " (" + what + "): the harness refuses, it does not guess");
+        }
+    }
+
+    // ------------------------------------------------------------------ blocks and the stopping rule
+
+    /** What a look at a block says: the decision and the line for study.log. */
+    record Look(ListRecallStudy.Decision decision, String text) {}
+
+    interface Judge {
+        Look judge(List<String[]> rows, int block);
+    }
+
+    /**
+     * Blocks of {@code draws} draws (seeds {@code seed0 + index}), each trained and scored in parallel and appended in seed order, until the judge stops
+     * the run or {@code blocks} blocks are done. A draw already in the record is not run again.
+     */
+    static ListRecallStudy.Decision blocks(Path out, DrawLog log, int draws, int blocks, int seed0, int threads, IntFunction<String> draw, Judge judge) throws Exception {
+        var verdict = ListRecallStudy.Decision.CONTINUE;
+        for (int block = 1; block <= blocks && verdict == ListRecallStudy.Decision.CONTINUE; block++) {
+            long t0 = System.nanoTime();
+            var pool = Executors.newFixedThreadPool(threads);
+            try {
+                List<Future<String>> fs = new ArrayList<>();
+                int[] seeds = new int[draws];
+                for (int q = 0; q < draws; q++) {
+                    seeds[q] = seed0 + (block - 1) * draws + q;
+                    int seed = seeds[q];
+                    fs.add(log.has(seed) ? null : pool.submit(() -> draw.apply(seed)));
+                }
+                for (int q = 0; q < draws; q++) {
+                    if (fs.get(q) != null) {
+                        log.append(seeds[q], fs.get(q).get());
+                    }
+                }
+            } catch (java.util.concurrent.ExecutionException e) {
+                if (e.getCause() instanceof ControlFailure cf) {
+                    throw cf;
+                }
+                throw e;
+            } finally {
+                pool.shutdown();
+            }
+            if (block == 1) {
+                firstBlock(out, (System.nanoTime() - t0) / 1e9);
+            }
+            Look look = judge.judge(log.table(), block);
+            verdict = look.decision();
+            note(out, look.text());
+        }
+        return verdict;
+    }
+
+    // ------------------------------------------------------------------ offcheck
+
+    static final Path RUN3 = Path.of("docs/list-store-recall/run3/draws.tsv");
+
+    /**
+     * Criterion (a)'s control: the first 3 bar draws with every option off give rows equal to the first three of RDR-102's run 3 (seeds 100 to 102, run 3's
+     * list stream, the default store, the field run by {@code ResonantList} with {@link ResonantList.Options#OPEN}). Throws {@link ControlFailure} on a mismatch
+     * or a missing record, and writes {@code offcheck.txt} either way.
+     */
+    static void offcheck(Path out, Path run3, int n, int k, int threads, ListRecall r) throws Exception {
+        requireRecord(run3, "RDR-102 run 3, the reference of criterion (a)'s control");
+        Map<Integer, String> ref = new TreeMap<>();
+        for (String line : Files.readAllLines(run3).subList(1, Files.readAllLines(run3).size())) {
+            ref.put(Integer.parseInt(line.substring(0, line.indexOf('\t'))), line);
+        }
+        Files.createDirectories(out);
+        var pool = Executors.newFixedThreadPool(threads);
+        StringBuilder text = new StringBuilder();
+        boolean same = true;
+        try {
+            List<Future<String>> fs = new ArrayList<>();
+            for (int seed : HELD_OUT_SEEDS) { // seeds 100 to 102: the bar's first three
+                fs.add(pool.submit(() -> barRow(seed, "off", n, k, r, 0f, false)));
+            }
+            for (int q = 0; q < HELD_OUT_SEEDS.length; q++) {
+                int seed = HELD_OUT_SEEDS[q];
+                String mine = fs.get(q).get(), theirs = ref.get(seed);
+                boolean eq = mine.equals(theirs);
+                same &= eq;
+                text.append(String.format(Locale.ROOT, "seed %d: %s%n", seed, eq ? "equal" : "DIFFERENT\n  mine   " + mine + "\n  run 3  " + theirs));
+            }
+        } finally {
+            pool.shutdown();
+        }
+        Files.writeString(out.resolve("offcheck.txt"), text.toString());
+        if (!same) {
+            throw new ControlFailure("offcheck: the first three draws with every option off differ from run 3 (see " + out.resolve("offcheck.txt") + "); a mismatch is a finding to root-cause");
+        }
+    }
+
+    // ------------------------------------------------------------------ the bar, criterion (a)
+
+    static final String BAR_HEADER = "seed\tlists\tpasses\tsettled\tcommitted_chunks\trecognized\texact\texact_held\tzero_cues_performing\tunlearned_performing\tmisses";
+    static final String BAR_EXTRA = "\tb1_passes_max\tb1_rows_unsettled\tb1_offlist_over";
+
+    /** The b1 store of a draw (README "Store, reading b1"): the log of its rows, and the store. */
+    static ListStore b1Store(ListRecallStudy.Trained t, ListRecall r, float gx, List<ListStore.ResonantRow> log) {
+        var s = new ListStore(t.items(), ListParseParams.published());
+        log.addAll(s.learnResonantDraw(new ResonantList(r, gx, G), t.frozen(), t.lists(), t.committed(), ListRecallStudy::window, r.stepsPerUnit(),
+                                       ListRecallStudy.TD_PASSES, ListRecallStudy.TD_TOLERANCE));
+        return s;
+    }
+
+    /**
+     * One draw of the bar on run 3's list stream, as the row of {@code ListRecallStudy.bar} (its eleven columns, byte for byte) and, when {@code extras}, the b1
+     * store's three: the most passes of a row, the rows still changing at the cap, and the rows with an off-list tap above 1e-2 of the largest (criterion (b),
+     * b1 on the bar). Arm {@code off}: every option off, the default store. {@code a1}: gates and loop, the default store. {@code a2}: gates and loop, the b1 store.
+     */
+    static String barRow(int seed, String arm, int n, int k, ListRecall r, float gx, boolean extras) {
+        int[][] ls = ResonantListStudy.listsOfRun3(n, k, seed);
+        var t = ListRecallStudy.train(n, seed, ls);
+        var pub = ListParseParams.published();
+        List<ListStore.ResonantRow> log = new ArrayList<>();
+        ListStore store = arm.equals("a2") ? b1Store(t, r, gx, log) : ListRecallStudy.learnStore(t, ListRecallStudy::window, pub, null, null);
+        var rl = new ResonantList(r, arm.equals("off") ? 0f : gx, arm.equals("off") ? ResonantList.Options.OPEN : G);
+        var s = ListRecallStudy.score(t, store, (f, c, ro, sd) -> rl.recall(f, c, ro, sd, null));
+        int ex = 0, exh = 0, rec = 0, chunks = 0, zb = 0;
+        StringBuilder miss = new StringBuilder();
+        for (int i = 0; i < k; i++) {
+            ex += s.exact()[i] ? 1 : 0;
+            exh += s.exactHeld()[i] ? 1 : 0;
+            rec += t.recognized()[i] ? 1 : 0;
+            chunks += t.committed()[i].length;
+            for (int[] z : s.zeroM()[i]) {
+                zb += z.length > 0 ? 1 : 0;
+            }
+            if (!s.exact()[i]) {
+                miss.append(Arrays.toString(ls[i])).append("->").append(Arrays.deepToString(s.performed()[i])).append(' ');
+            }
+        }
+        int ub = s.unlearned()[0].length > 0 ? 1 : 0;
+        String row = String.format(Locale.ROOT, "%d\t%s\t%d\t%b\t%d\t%d\t%d\t%d\t%d\t%d\t%s", seed, Arrays.deepToString(ls).replace("\t", ""), t.passes(), t.settled(), chunks, rec, ex, exh, zb, ub, miss);
+        if (!extras) {
+            return row;
+        }
+        int passes = 0, unsettled = 0, over = 0;
+        for (var e : log) {
+            passes = Math.max(passes, e.row().passes());
+            unsettled += e.row().change() > ListRecallStudy.TD_TOLERANCE ? 1 : 0;
+            float[] m = store.row(e.chunk());
+            float top = 0f;
+            for (float v : m) {
+                top = Math.max(top, v);
+            }
+            boolean bad = false;
+            for (int i = 0; i < n; i++) {
+                final int item = i;
+                boolean on = Arrays.stream(t.sets()[e.chunk()]).anyMatch(x -> x == item);
+                bad |= !on && m[i] > 1e-2f * top; // criterion (b): no off-list tap above 1e-2 of the row's largest tap
+            }
+            over += bad ? 1 : 0;
+        }
+        return row + "\t" + passes + "\t" + unsettled + "\t" + over;
+    }
+
+    /** README "Criterion (a), present": every list exact; the arm holds when the rule stops MET at block 3 with 300 of 300 exact. */
+    static ListRecallStudy.Decision bar(Path out, String arm, int n, int k, int draws, int blocks, int seed0, int threads, ListRecall r, float gx, boolean control) throws Exception {
+        if (!arm.equals("a1") && !arm.equals("a2")) {
+            throw new IllegalArgumentException("arm a1 or a2, got " + arm);
+        }
+        if (!(gx > 0f)) {
+            throw new ControlFailure("g_X is not set: the calibrated value is written into the README by Phase 3 and passed as -Dresonance.gx; the harness does not guess");
+        }
+        Files.createDirectories(out);
+        if (control) {
+            offcheck(out.resolve("offcheck"), RUN3, n, k, 3, r); // the control before any reading
+        }
+        String config = String.format(Locale.ROOT, "bar %s n %d k %d draws %d blocks %d seed0 %d gx %s spu %d", arm, n, k, draws, blocks, seed0, gx, r.stepsPerUnit());
+        var log = new DrawLog(out, config, BAR_HEADER + BAR_EXTRA);
+        note(out, config);
+        int per = draws * k;
+        return blocks(out, log, draws, blocks, seed0, threads, seed -> barRow(seed, arm, n, k, r, gx, true), (rows, block) -> {
+            long exact = 0, lists = 0, zero = 0, unlearned = 0, unsettledDraws = 0, unsettledRows = 0, offOver = 0;
+            for (String[] c : rows) {
+                exact += Long.parseLong(c[6]);
+                lists += k;
+                zero += Long.parseLong(c[8]);
+                unlearned += Long.parseLong(c[9]);
+                unsettledDraws += c[3].equals("true") ? 0 : 1;
+                unsettledRows += Long.parseLong(c[12]);
+                offOver += Long.parseLong(c[13]);
+            }
+            var w = TestStats.wilson(exact, lists, ListRecallStudy.lookZ(per, blocks)[block - 1]);
+            var d = ListRecallStudy.decide(exact, per, blocks, block);
+            boolean falsified = exact < lists; // any miss among the lists so far is the falsifier, even if the rule would later stop MET
+            return new Look(d, String.format(Locale.ROOT, "block %d: %d of %d lists exact, interval %s at z %.3f -> %s%s; M = 0 cues that performed %d; unlearned-chunk cues that performed %d; "
+                                                         + "unsettled draws %d; b1 rows unsettled at the cap %d; b1 rows with an off-list tap over 1e-2 %d", block, exact, lists, w,
+                                             ListRecallStudy.lookZ(per, blocks)[block - 1], d, falsified ? " (a miss: the falsifier)" : "", zero, unlearned, unsettledDraws, unsettledRows, offOver));
+        });
+    }
+
+    // ------------------------------------------------------------------ b2
+
+    /**
+     * Criterion (b), b2 against Key Discovery 13 on seeds 11 to 18: {@code ModulatoryStoreSpike} (the b2 store, loop open, H(Y_i) added to {@code learnTopDown}'s
+     * form) is run on {@code seeds}, and its record is read: present, exact replay in every list; absent, no tap of an item not on the list above 1e-2 of the
+     * row's largest tap. Controls, from the same run: the H-off copy equals {@code ListStore.learnTopDown} on the chunks it was checked on, and no M = 0 cue
+     * performed. Returns the number of lists exact, and throws when a control fails; the verdict is in {@code b2.txt}.
+     */
+    static String b2(Path out, int[] seeds, int threads) throws Exception {
+        Files.createDirectories(out);
+        var bytes = new ByteArrayOutputStream();
+        PrintStream old = System.out;
+        System.setOut(new PrintStream(bytes, true, StandardCharsets.UTF_8));
+        try {
+            String[] args = new String[2 + seeds.length];
+            args[0] = out.toString();
+            args[1] = Integer.toString(threads);
+            for (int q = 0; q < seeds.length; q++) {
+                args[2 + q] = Integer.toString(seeds[q]);
+            }
+            ModulatoryStoreSpike.main(args);
+        } finally {
+            System.setOut(old);
+        }
+        String lines = bytes.toString(StandardCharsets.UTF_8);
+        Files.writeString(out.resolve("modulatory.out"), lines);
+        int copies = 0, copyBad = 0, zero = 0;
+        for (String line : lines.split("\n")) {
+            if (!line.startsWith("seed ")) {
+                continue;
+            }
+            copies++;
+            copyBad += line.endsWith(": true") ? 0 : 1;
+            var m = java.util.regex.Pattern.compile("M = 0 cues performing \\(on\\) (\\d+)").matcher(line);
+            zero += m.find() ? Integer.parseInt(m.group(1)) : 1000;
+        }
+        if (copies != seeds.length || copyBad > 0 || zero > 0) {
+            throw new ControlFailure("b2 controls: " + copies + " draw lines, " + copyBad + " with the H-off copy unequal to learnTopDown, " + zero + " M = 0 cues that performed; no outcome is read");
+        }
+        int lists = 0, exact = 0, over = 0;
+        for (String line : Files.readAllLines(out.resolve("modulatory.tsv")).subList(1, Files.readAllLines(out.resolve("modulatory.tsv")).size())) {
+            String[] c = line.split("\t", -1);
+            lists++;
+            exact += c[10].equals("true") ? 1 : 0;
+            over += Double.parseDouble(c[14]) > 1e-2 ? 1 : 0;
+        }
+        String verdict = String.format(Locale.ROOT, "b2 on seeds %s: exact replay %d of %d lists; lists with an off-list tap over 1e-2 of the row's largest %d -> %s", Arrays.toString(seeds), exact, lists,
+                                       over, exact == lists && over == 0 && lists > 0 ? "present and absent hold" : "FALSIFIED");
+        Files.writeString(out.resolve("b2.txt"), verdict + "\n");
+        return verdict;
+    }
+
+    // ------------------------------------------------------------------ calibrate
+
+    /** Lists recognized: the largest chunk above .2, 10 time units after the presentation ends, carries the list's identity (README "g_X sweep"). */
+    static int recognized(ListRecallStudy.Trained t, ResonantList rl, int spu) {
+        var rd = rl.settle(t.frozen(), t.lists(), spu);
+        int c = 0;
+        for (int i = 0; i < rd.length; i++) {
+            c += rd[i].chunk() >= 0 && t.tagOf()[rd[i].chunk()] == i ? 1 : 0;
+        }
+        return c;
+    }
+
+    /**
+     * The g_X sweep and its held-out check (README rows "g_X sweep" and "g_X held-out check"): seeds 11 to 18 (lists from the hashed stream, the one the spikes
+     * drew, the stream the README leaves open), g = .0845 x {1/64 ... 8} with the loop feed (bottom-up sum and feedforward off-surround, gates off), the g with
+     * the most lists recognized (ties to the smaller); then {@code held} draws recognition only against STORE 2's x on the same draws. Control, before the sweep: at
+     * g = 0 no list is recognized (the reading is not vacuous). Writes {@code sweep.tsv} and {@code calibrate.txt}; the chosen gain is in {@code gx.txt} only when the
+     * check passes, and the run is then the Phase 3 calibration, not this bead's.
+     */
+    static String calibrate(Path out, int n, int k, int[] seeds, int[] held, double[] multiples, int threads, ListRecall r) throws Exception {
+        Files.createDirectories(out);
+        var pool = Executors.newFixedThreadPool(threads);
+        try {
+            List<Future<ListRecallStudy.Trained>> train = new ArrayList<>(), heldTrain = new ArrayList<>();
+            for (int s : seeds) {
+                train.add(pool.submit(() -> ListRecallStudy.train(n, s, ListRecallStudy.lists(n, k, s))));
+            }
+            for (int s : held) {
+                heldTrain.add(pool.submit(() -> ListRecallStudy.train(n, s, ResonantListStudy.listsOfRun3(n, k, s))));
+            }
+            List<ListRecallStudy.Trained> draws = new ArrayList<>(), heldDraws = new ArrayList<>();
+            for (var f : train) {
+                draws.add(f.get());
+            }
+            for (var f : heldTrain) {
+                heldDraws.add(f.get());
+            }
+            var loopOnly = new ResonantList.Options(true, Kg14Gates.OFF, false);
+            int zero = 0;
+            for (var t : draws) {
+                zero += recognized(t, new ResonantList(r, 0f, loopOnly), r.stepsPerUnit());
+            }
+            if (zero != 0) {
+                throw new ControlFailure("calibrate control: " + zero + " lists recognized at g_X = 0; the recognition reading is not read from the field's response to X, no outcome is read");
+            }
+            StringBuilder tsv = new StringBuilder("multiple\tg\trecognized\tper_seed\n");
+            double bestG = -1;
+            int best = -1;
+            for (double mult : multiples) {
+                float g = (float) (X_RULE * mult);
+                List<Future<Integer>> fs = new ArrayList<>();
+                for (var t : draws) {
+                    fs.add(pool.submit(() -> recognized(t, new ResonantList(r, g, loopOnly), r.stepsPerUnit())));
+                }
+                int total = 0;
+                StringBuilder per = new StringBuilder();
+                for (var f : fs) {
+                    total += f.get();
+                    per.append(f.get()).append(' ');
+                }
+                tsv.append(String.format(Locale.ROOT, "%s\t%.6g\t%d\t%s%n", mult, g, total, per.toString().trim()));
+                if (total > best) { // ties go to the smaller gain: the multiples ascend and only a strictly larger count replaces
+                    best = total;
+                    bestG = g;
+                }
+            }
+            Files.writeString(out.resolve("sweep.tsv"), tsv.toString());
+            int xRecognized = 0, heldTotal = 0, heldLists = 0;
+            for (var t : heldDraws) {
+                for (boolean b : t.recognized()) {
+                    xRecognized += b ? 1 : 0;
+                }
+                heldLists += t.lists().length;
+                heldTotal += recognized(t, new ResonantList(r, (float) bestG, loopOnly), r.stepsPerUnit());
+            }
+            boolean pass = 2 * heldTotal >= xRecognized; // "at least half of the lists that STORE 2's x recognizes"
+            String text = String.format(Locale.ROOT, "swept %s; chosen g_X %.6g with %d recognized; held-out seeds %s: %d of %d lists recognized through X, %d through x; at least half: %s",
+                                        Arrays.toString(seeds), bestG, best, Arrays.toString(held), heldTotal, heldLists, xRecognized, pass ? "yes" : "NO, Phase 3 stops and the RDR is revised");
+            Files.writeString(out.resolve("calibrate.txt"), text + "\n");
+            if (pass) {
+                Files.writeString(out.resolve("gx.txt"), String.format(Locale.ROOT, "%.6g%n", bestG));
+            }
+            return text;
+        } finally {
+            pool.shutdown();
+        }
+    }
+
+    // ------------------------------------------------------------------ the pairs of criterion (c)
+
+    /** A trained prefix-pair draw with its b1 rows and the screen of each pair. */
+    record Pairs(ResonantListStudy.PrefixDraw draw, ListRecallStudy.Trained t, float[] rows, Fate[] fates, int spu) {
+        int[] chunksOfP(int k) { return t.committed()[2 * k]; }
+
+        int[] chunksOfL(int k) { return t.committed()[2 * k + 1]; }
+
+        int finalItem(int k) { return draw.lists()[2 * k + 1][draw.prefixes()[k].length]; }
+    }
+
+    /** Draw, train, store the rows by b1 under G and read the screen of every pair that has both chunks (P alone under C1, at delay 0, the second reading). */
+    static Pairs prepare(int seed, int n, int pairs, ListRecall r, float gx) {
+        var draw = ResonantListStudy.prefixPairs(n, pairs, seed);
+        var t = ListRecallStudy.train(n, seed, draw.lists());
+        var store = b1Store(t, r, gx, new ArrayList<>());
+        float[] rows = store.rows(t.chunks(), false);
+        var c1 = new ResonantList(r, gx, C1);
+        float[][] screens = new float[pairs][];
+        for (int k = 0; k < pairs; k++) {
+            if (t.committed()[2 * k].length > 0 && t.committed()[2 * k + 1].length > 0) {
+                screens[k] = c1.probe(t.frozen(), rows, draw.prefixes()[k], -1, 0, r.stepsPerUnit()).atReadout().c();
+            }
+        }
+        return new Pairs(draw, t, rows, ResonantListStudy.fates(t, screens), r.stepsPerUnit());
+    }
+
+    /**
+     * README "Criterion (c), controls": C1 is bit-identical to the same run with the gate option off. Run once, on the first pair that has both chunks of a
+     * draw, before any outcome of the run is read; a difference is T0.
+     */
+    static final class C1Control {
+        private final Path out;
+        private boolean done;
+
+        C1Control(Path out) { this.out = out; }
+
+        void check(Pairs p, ListRecall r, float gx) throws IOException {
+            lock.lock();
+            try {
+                if (done) {
+                    return;
+                }
+                for (int k = 0; k < p.draw().prefixes().length; k++) {
+                    if (p.fates()[k] == Fate.MISS) {
+                        continue;
+                    }
+                    var a = new ResonantList(r, gx, C1).probe(p.t().frozen(), p.rows(), p.draw().prefixes()[k], p.finalItem(k), 1, p.spu());
+                    var b = new ResonantList(r, gx, C1_GATES_OFF).probe(p.t().frozen(), p.rows(), p.draw().prefixes()[k], p.finalItem(k), 1, p.spu());
+                    boolean same = Arrays.equals(a.atOnset().c(), b.atOnset().c()) && Arrays.equals(a.atReadout().c(), b.atReadout().c());
+                    Files.writeString(out.resolve("controls.txt"), "C1 equals the same run with the gate option off: " + same + " (seed " + p.draw().seed() + " pair " + k + ")\n",
+                                      StandardOpenOption.CREATE, StandardOpenOption.APPEND);
+                    done = true;
+                    if (!same) {
+                        throw new ControlFailure("control: C1 is not bit-identical to the same run with the gate option off; no outcome is read");
+                    }
+                    return;
+                }
+            } finally {
+                lock.unlock();
+            }
+        }
+
+        private final java.util.concurrent.locks.ReentrantLock lock = new java.util.concurrent.locks.ReentrantLock();
+    }
+
+    // ------------------------------------------------------------------ probe-grid: the screen and G over the grid on the calibration pairs
+
+    static final String GRID_HEADER_HEAD = "seed\tdrawn\tmisses\tscreened_out\tpassed";
+
+    static String gridHeader() {
+        StringBuilder h = new StringBuilder(GRID_HEADER_HEAD);
+        for (double d : GRID) {
+            h.append("\ttransfer_d").append(d);
+        }
+        return h.toString();
+    }
+
+    static String gridRow(Pairs p, ListRecall r, float gx) {
+        var g = new ResonantList(r, gx, G);
+        var tally = new ResonantListStudy.Tally();
+        int[] transfers = new int[GRID.length];
+        for (int k = 0; k < p.fates().length; k++) {
+            tally.pair(p.fates()[k]);
+            if (p.fates()[k] != Fate.PASSED) {
+                continue;
+            }
+            for (int q = 0; q < GRID.length; q++) {
+                var pr = g.probe(p.t().frozen(), p.rows(), p.draw().prefixes()[k], p.finalItem(k), GRID[q], p.spu());
+                transfers[q] += ResonantListStudy.leads(pr.atOnset().c(), p.chunksOfP(k)) && ResonantListStudy.leads(pr.atReadout().c(), p.chunksOfL(k)) ? 1 : 0;
+            }
+        }
+        StringBuilder row = new StringBuilder(String.format(Locale.ROOT, "%d\t%d\t%d\t%d\t%d", p.draw().seed(), tally.drawn(), tally.misses(), tally.screenedOut(), tally.passed()));
+        for (int t : transfers) {
+            row.append('\t').append(t);
+        }
+        return row.toString();
+    }
+
+    /** d_in and d_late by their rules (README "d_in", "d_late") from per-delay transfers over {@code scored} pairs (the misses are non-transfers in the denominator). -1 when none. */
+    static double[] dInDLate(int[] transfers, int scored) {
+        double in = -1, late = -1;
+        for (int q = 0; q < GRID.length && in < 0; q++) {
+            if (scored > 0 && transfers[q] >= GRID_IN * scored) {
+                in = GRID[q];
+            }
+        }
+        if (in >= 0) {
+            for (int q = 0; q < GRID.length && late < 0; q++) {
+                if (GRID[q] > in && scored > 0 && transfers[q] <= GRID_LATE * scored) {
+                    late = GRID[q];
+                }
+            }
+        }
+        return new double[] {in, late};
+    }
+
+    /**
+     * The screen with its pass count and condition G over the grid on the calibration pairs (seeds 11 to 18, 5 pairs each), then d_in and d_late by their rules;
+     * writes {@code grid.txt}. T4 (no d_in) is reported, not an error.
+     */
+    static String probeGrid(Path out, int n, int[] seeds, int pairs, int threads, ListRecall r, float gx) throws Exception {
+        requireGx(gx);
+        Files.createDirectories(out);
+        String config = String.format(Locale.ROOT, "probe-grid n %d seeds %s pairs %d gx %s spu %d", n, Arrays.toString(seeds), pairs, gx, r.stepsPerUnit());
+        var log = new DrawLog(out, config, gridHeader());
+        var control = new C1Control(out);
+        var pool = Executors.newFixedThreadPool(threads);
+        try {
+            List<Future<String>> fs = new ArrayList<>();
+            for (int s : seeds) {
+                fs.add(log.has(s) ? null : pool.submit(() -> {
+                    var p = prepare(s, n, pairs, r, gx);
+                    control.check(p, r, gx);
+                    return gridRow(p, r, gx);
+                }));
+            }
+            for (int q = 0; q < seeds.length; q++) {
+                if (fs.get(q) != null) {
+                    try {
+                        log.append(seeds[q], fs.get(q).get());
+                    } catch (java.util.concurrent.ExecutionException e) {
+                        if (e.getCause() instanceof ControlFailure cf) {
+                            throw cf;
+                        }
+                        throw e;
+                    }
+                }
+            }
+        } finally {
+            pool.shutdown();
+        }
+        int drawn = 0, misses = 0, out_ = 0, passed = 0;
+        int[] transfers = new int[GRID.length];
+        for (String[] c : log.table()) {
+            drawn += Integer.parseInt(c[1]);
+            misses += Integer.parseInt(c[2]);
+            out_ += Integer.parseInt(c[3]);
+            passed += Integer.parseInt(c[4]);
+            for (int q = 0; q < GRID.length; q++) {
+                transfers[q] += Integer.parseInt(c[5 + q]);
+            }
+        }
+        int scored = misses + passed;
+        double[] d = dInDLate(transfers, scored);
+        StringBuilder text = new StringBuilder(String.format(Locale.ROOT, "drawn pairs %d, misses %d, screened out %d, passed the screen %d (pass rate %.3f of drawn), scored %d%n", drawn, misses, out_, passed,
+                                                             drawn == 0 ? 0.0 : (double) passed / drawn, scored));
+        for (int q = 0; q < GRID.length; q++) {
+            text.append(String.format(Locale.ROOT, "delay %s: transfer %d of %d scored%n", GRID[q], transfers[q], scored));
+        }
+        text.append(d[0] < 0 ? "no d_in: outcome T4, the scored run is not made\n" : String.format(Locale.ROOT, "d_in %s, d_late %s%n", d[0], d[1] < 0 ? "none" : d[1]));
+        Files.writeString(out.resolve("grid.txt"), text.toString());
+        return text.toString();
+    }
+
+    // ------------------------------------------------------------------ probe: the scored run
+
+    static final String PROBE_HEADER = "seed\tdrawn\tmisses\tscreened_out\tpassed\tearly_g\ttransfer_g\ttransfer_c1\twrong_winner_g\tfoil_runs\tno_eligible_foil\tfoil_above\tfoil_wrong\ttransfer_late\tmotor_order_g";
+
+    /** One draw of the scored probe at {@code dIn} (and {@code dLate}, or -1 for none): the counts of (c) and, per pair run, the order the motor side performed under G. */
+    static String probeRow(Pairs p, ListRecall r, float gx, double dIn, double dLate) {
+        var g = new ResonantList(r, gx, G);
+        var c1 = new ResonantList(r, gx, C1);
+        var t = new ResonantListStudy.Tally();
+        StringBuilder motor = new StringBuilder();
+        for (int k = 0; k < p.fates().length; k++) {
+            var fate = p.fates()[k];
+            t.pair(fate);
+            if (fate != Fate.PASSED) {
+                continue;
+            }
+            int[] prefix = p.draw().prefixes()[k];
+            var f = p.t().frozen();
+            var main = g.probePerformed(f, p.rows(), prefix, p.finalItem(k), dIn, p.spu());
+            var pr = main.probed();
+            boolean early = ResonantListStudy.leads(pr.atOnset().c(), p.chunksOfP(k)), takeover = ResonantListStudy.leads(pr.atReadout().c(), p.chunksOfL(k));
+            t.hit(Measure.EARLY_WINNER_G, fate, early);
+            t.hit(Measure.TRANSFER_G, fate, early && takeover);
+            t.hit(Measure.WRONG_WINNER_G, fate, ResonantListStudy.wrongWinner(pr.atReadout().c(), p.chunksOfP(k), p.chunksOfL(k)));
+            motor.append(k).append(':').append(Arrays.toString(main.performed())).append(' ');
+            var q = c1.probe(f, p.rows(), prefix, p.finalItem(k), dIn, p.spu());
+            t.hit(Measure.TRANSFER_C1, fate, ResonantListStudy.leads(q.atOnset().c(), p.chunksOfP(k)) && ResonantListStudy.leads(q.atReadout().c(), p.chunksOfL(k)));
+            int foil = p.draw().foils()[k];
+            if (foil < 0) {
+                t.foil(fate, -1, null);
+            } else {
+                var fr = g.probe(f, p.rows(), prefix, foil, dIn, p.spu());
+                int[] presented = Arrays.copyOf(prefix, prefix.length + 1);
+                presented[prefix.length] = foil;
+                t.foil(fate, foil, ResonantListStudy.foilReadout(fr.atReadout().c(), p.t().sets(), presented));
+            }
+            if (dLate >= 0) {
+                var lr = g.probe(f, p.rows(), prefix, p.finalItem(k), dLate, p.spu());
+                t.hit(Measure.TRANSFER_LATE, fate, ResonantListStudy.leads(lr.atOnset().c(), p.chunksOfP(k)) && ResonantListStudy.leads(lr.atReadout().c(), p.chunksOfL(k)));
+            }
+        }
+        return String.format(Locale.ROOT, "%d\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%s", p.draw().seed(), t.drawn(), t.misses(), t.screenedOut(), t.passed(),
+                             t.hits(Measure.EARLY_WINNER_G), t.hits(Measure.TRANSFER_G), t.hits(Measure.TRANSFER_C1), t.hits(Measure.WRONG_WINNER_G), t.foilRuns(), t.noEligibleFoil(), t.foilAbove(),
+                             t.hits(Measure.FOIL_WRONG), t.hits(Measure.TRANSFER_LATE), motor.toString().trim().replace("\t", " "));
+    }
+
+    /** README "Outcomes of (c)", in order; T0 is a control failure and never reaches here. */
+    static String outcome(ListRecallStudy.Decision d, int ci, int cii, int ciii, int civ, boolean dLateExists) {
+        if (d == ListRecallStudy.Decision.NOT_MET) {
+            return "T4";
+        }
+        if (ci > 0) {
+            return "T2";
+        }
+        if (cii > 0 || ciii > 0) {
+            return "T3";
+        }
+        if (d == ListRecallStudy.Decision.MET) {
+            return !dLateExists || civ > 0 ? "T1w" : "T1";
+        }
+        return civ == 0 ? "T5" : "UNCLASSIFIED";
+    }
+
+    /**
+     * Criterion (c), scored: blocks of {@code draws} draws of {@code pairs} pairs, Wilson at the look's z on the transfers under G among the scored pairs so far
+     * (MET at a lower bound of at least .90). Needs g_X and d_in; {@code dLate} is -1 when the grid has none. The controls: C1 against the gate option off (before any
+     * outcome), and the early-winner rate and screened-out counts are reported.
+     */
+    static ListRecallStudy.Decision probe(Path out, int n, int pairs, int draws, int blocks, int seed0, int threads, ListRecall r, float gx, double dIn, double dLate) throws Exception {
+        requireGx(gx);
+        if (!(dIn >= 0)) {
+            throw new ControlFailure("d_in is not set: the rule's value is written into the README by Phase 3 and passed as -Dresonance.din; the harness does not guess");
+        }
+        Files.createDirectories(out);
+        String config = String.format(Locale.ROOT, "probe n %d pairs %d draws %d blocks %d seed0 %d gx %s din %s dlate %s spu %d", n, pairs, draws, blocks, seed0, gx, dIn, dLate, r.stepsPerUnit());
+        var log = new DrawLog(out, config, PROBE_HEADER);
+        note(out, config);
+        var control = new C1Control(out);
+        int per = draws * pairs;
+        return blocks(out, log, draws, blocks, seed0, threads, seed -> {
+            try {
+                var p = prepare(seed, n, pairs, r, gx);
+                control.check(p, r, gx);
+                return probeRow(p, r, gx, dIn, dLate);
+            } catch (IOException e) {
+                throw new IllegalStateException(e);
+            }
+        }, (rows, block) -> {
+            int drawn = 0, misses = 0, screened = 0, passed = 0, early = 0, transfer = 0, c1 = 0, wrong = 0, foilRuns = 0, noFoil = 0, foilAbove = 0, foilWrong = 0, late = 0;
+            for (String[] c : rows) {
+                int[] v = new int[14];
+                for (int q = 1; q < 14; q++) {
+                    v[q] = Integer.parseInt(c[q]);
+                }
+                drawn += v[1];
+                misses += v[2];
+                screened += v[3];
+                passed += v[4];
+                early += v[5];
+                transfer += v[6];
+                c1 += v[7];
+                wrong += v[8];
+                foilRuns += v[9];
+                noFoil += v[10];
+                foilAbove += v[11];
+                foilWrong += v[12];
+                late += v[13];
+            }
+            int scored = misses + passed;
+            var w = scored == 0 ? null : TestStats.wilson(transfer, scored, ListRecallStudy.lookZ(per, blocks)[block - 1]);
+            var d = w == null ? (block == blocks ? ListRecallStudy.Decision.UNDECIDED_AT_CAP : ListRecallStudy.Decision.CONTINUE)
+                              : w.lo() >= PRESENT_BAR ? ListRecallStudy.Decision.MET
+                              : w.hi() < PRESENT_BAR ? ListRecallStudy.Decision.NOT_MET
+                              : block == blocks ? ListRecallStudy.Decision.UNDECIDED_AT_CAP : ListRecallStudy.Decision.CONTINUE;
+            String line = String.format(Locale.ROOT, "block %d: drawn pairs %d, misses %d, screened out %d (screen pass rate %.3f of drawn), scored %d; transfer under G %d (interval %s) -> %s; "
+                                                     + "early winner %d of %d scored; (c-i) C1 transfers %d; (c-ii) wrong winners %d; (c-iii) foil readouts wrong %d of %d runs (%d pairs without an eligible foil, "
+                                                     + "%d foil readouts with a chunk above .2); (c-iv) transfers at d_late %d",
+                                        block, drawn, misses, screened, drawn == 0 ? 0.0 : (double) passed / drawn, scored, transfer, w, d, early, scored, c1, wrong, foilWrong, foilRuns, noFoil, foilAbove, late);
+            if (d != ListRecallStudy.Decision.CONTINUE) {
+                line += "; outcome " + outcome(d, c1, wrong, foilWrong, late, dLate >= 0);
+            }
+            return new Look(d, line);
+        });
+    }
+
+    static void requireGx(float gx) {
+        if (!(gx > 0f) || Float.isInfinite(gx)) {
+            throw new ControlFailure("g_X is not set: the calibrated value is written into the README by Phase 3 and passed as -Dresonance.gx; the harness does not guess");
+        }
+    }
+
+    static float gxFromProperty() {
+        String v = System.getProperty("resonance.gx");
+        if (v == null || v.isBlank()) {
+            throw new ControlFailure("g_X is not set: the calibrated value is written into the README by Phase 3 and passed as -Dresonance.gx; the harness does not guess");
+        }
+        return Float.parseFloat(v);
+    }
+
+    static double delayFromProperty(String key, boolean optionalNone) {
+        String v = System.getProperty(key);
+        if (v == null || v.isBlank()) {
+            throw new ControlFailure(key + " is not set: the rule's value is written into the README by Phase 3; the harness does not guess");
+        }
+        if (v.equals("none")) {
+            if (!optionalNone) {
+                throw new ControlFailure(key + " cannot be none");
+            }
+            return -1;
+        }
+        double d = Double.parseDouble(v);
+        if (Arrays.stream(GRID).noneMatch(x -> x == d)) {
+            throw new ControlFailure(key + " " + v + " is not a delay of the grid " + Arrays.toString(GRID));
+        }
+        return d;
+    }
+
+    // ------------------------------------------------------------------ the entry
+
+    static void run(String[] a) throws Exception {
+        ListRecall r = ListRecall.standard(com.hellblazer.lamina.cortical.listparse.MotorParams.working());
+        String mode = a[0];
+        switch (mode) {
+            case "offcheck" -> {
+                offcheck(Path.of(a[1]), RUN3, 6, 10, Integer.parseInt(a[2]), r);
+                System.out.println("offcheck: the first three draws equal run 3's");
+            }
+            case "b2" -> {
+                int[] seeds = a.length > 3 ? Arrays.stream(a, 3, a.length).mapToInt(Integer::parseInt).toArray() : CALIBRATION_SEEDS;
+                System.out.println(b2(Path.of(a[1]), seeds, Integer.parseInt(a[2])));
+            }
+            case "calibrate" -> System.out.println(calibrate(Path.of(a[1]), 6, 10, CALIBRATION_SEEDS, HELD_OUT_SEEDS, SWEEP, Integer.parseInt(a[2]), r));
+            case "bar" -> {
+                int draws = a.length > 4 ? Integer.parseInt(a[4]) : 10, blocks = a.length > 5 ? Integer.parseInt(a[5]) : 10, seed0 = a.length > 6 ? Integer.parseInt(a[6]) : 100;
+                System.out.println("verdict " + bar(Path.of(a[2]), a[1], 6, 10, draws, blocks, seed0, Integer.parseInt(a[3]), r, gxFromProperty(), true));
+            }
+            case "probe-grid" -> System.out.println(probeGrid(Path.of(a[1]), 6, CALIBRATION_SEEDS, PAIRS, Integer.parseInt(a[2]), r, gxFromProperty()));
+            case "probe" -> {
+                int draws = a.length > 3 ? Integer.parseInt(a[3]) : 10, blocks = a.length > 4 ? Integer.parseInt(a[4]) : 10, seed0 = a.length > 5 ? Integer.parseInt(a[5]) : 200;
+                float gx = gxFromProperty();
+                double dIn = delayFromProperty("resonance.din", false), dLate = delayFromProperty("resonance.dlate", true);
+                System.out.println("verdict " + probe(Path.of(a[1]), 6, PAIRS, draws, blocks, seed0, Integer.parseInt(a[2]), r, gx, dIn, dLate));
+            }
+            default -> throw new IllegalArgumentException("unknown mode " + mode + "; offcheck, b2, calibrate, bar <a1|a2>, probe-grid, probe");
+        }
+    }
+}

@@ -242,7 +242,18 @@ public final class ListRecallStudy {
     public static final float TD_TOLERANCE = 1e-6f; // engineering: a tap's change between presentations, about ten float ulps of a tap near 1
     public static final double TD_UNITS = 25; // engineering: the longest window, 5 time units for each of 5 items
 
+    /** What runs the field against readouts: {@link ListRecall#run}, or {@code ResonantList.recall} in RDR-103's study. */
+    @FunctionalInterface
+    interface Run {
+        int[][][] run(Kg14Description field, int[] chunks, ListRecall.Readout[] readouts, long seed);
+    }
+
     public static Scored score(Trained t, ListRecall r, ListStore s) {
+        return score(t, s, r::run);
+    }
+
+    /** {@link #score(Trained, ListRecall, ListStore)} with the field run by {@code runner}; the control and the readouts are the same. */
+    static Scored score(Trained t, ListStore s, Run runner) {
         int k = t.lists().length;
         int control = controlChunk(t);
         int total = 0;
@@ -256,7 +267,7 @@ public final class ListRecallStudy {
             }
         }
         members[total] = control;
-        var out = r.run(t.frozen(), members, new ListRecall.Readout[] {new ListRecall.Readout(s.rows(t.chunks(), false), false), new ListRecall.Readout(s.rows(t.chunks(), true), false),
+        var out = runner.run(t.frozen(), members, new ListRecall.Readout[] {new ListRecall.Readout(s.rows(t.chunks(), false), false), new ListRecall.Readout(s.rows(t.chunks(), true), false),
                                                                       new ListRecall.Readout(s.rows(t.chunks(), false), true)}, 1000L * t.seed());
         int[][][] performed = new int[k][][], zeroM = new int[k][][], held = new int[k][][];
         boolean[] exact = new boolean[k], exactHeld = new boolean[k];

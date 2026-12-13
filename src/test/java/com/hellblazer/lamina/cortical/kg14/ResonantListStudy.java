@@ -11,12 +11,27 @@ import java.util.SplittableRandom;
  * (lamina-uii.1.4.7). The readings are those of {@code docs/list-resonance/README.md}, "Readings fixed after acceptance": lamina-uii.1.4.5
  * (scored pairs), lamina-uii.1.4.6 (the foil).
  *
- * <p>This class depends on chunk-activity arrays and on {@link ListRecallStudy.Trained}'s data ({@code committed}, {@code sets}) alone. It does not
- * use {@code ResonantList}, and none of it runs the field: the runs that make the vectors are the harness of lamina-uii.1.4.8.
+ * <p>Apart from {@link #main}, this class depends on chunk-activity arrays and on {@link ListRecallStudy.Trained}'s data ({@code committed}, {@code sets})
+ * alone. It does not use {@code ResonantList}, and none of it runs the field: the runs that make the vectors are the modes of {@link ResonantListModes}
+ * (lamina-uii.1.4.8).
  */
 public final class ResonantListStudy {
 
     private ResonantListStudy() {}
+
+    /**
+     * {@code <mode> <out> <threads> ...}, as {@code docs/list-resonance/run.sh} starts it: offcheck, b2, calibrate, bar a1|a2, probe-grid, probe
+     * ({@link ResonantListModes}). A control that fails, or a record or calibrated value that is missing, is outcome T0: the message is printed and the
+     * exit status is 1, and no outcome has been read.
+     */
+    public static void main(String[] a) throws Exception {
+        try {
+            ResonantListModes.run(a);
+        } catch (ResonantListModes.ControlFailure e) {
+            System.err.println("T0: " + e.getMessage());
+            System.exit(1);
+        }
+    }
 
     /** Ties within this count as the largest chunk (README, "Criterion (c), readout"). */
     static final float TIE = 1e-5f;

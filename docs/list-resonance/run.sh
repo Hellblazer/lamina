@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# lamina-uii, RDR-103: the runs of the resonant list circuit (ResonantListStudy). Run from the repository root under lab-remote, in the background:
+#   lab-remote -c lab-m --fetch target/list-resonance/<tag> -- bash docs/list-resonance/run.sh <tag> 8 <mode> > lab-out/list-resonance-<tag>.log 2>&1
+# Modes:
+#   offcheck     criterion (a)'s control: the first 3 bar draws with every option off against run 3's draws.tsv
+#   b2           criterion (b), b2 against Key Discovery 13 on seeds 11 to 18 (B2_SEEDS="11" for one seed); loop open, needs no g_X
+#   calibrate    the g_X sweep on seeds 11 to 18 and its held-out check (Phase 3); writes gx.txt only when the check passes
+#   bar-a1, bar-a2   criterion (a), arm a1 or a2, seeds 100 and on, blocks of 10 draws; needs GX (runs offcheck first)
+#   probe-grid   criterion (c): the screen and condition G over the grid on the calibration pairs; needs GX
+#   probe        criterion (c) scored, seeds 200 and on; needs GX, DIN and DLATE (a grid delay, or none for DLATE)
+# GX, DIN and DLATE are the calibrated values Phase 3 writes into docs/list-resonance/README.md; the harness refuses to run without them (outcome T0).
+set -euo pipefail
+ROOT=$(pwd)
+TAG=$1
+THREADS=${2:-8}
+MODE=${3:?mode offcheck, b2, calibrate, bar-a1, bar-a2, probe-grid or probe}
+OUT="$ROOT/target/list-resonance/$TAG"
+mkdir -p "$OUT"
+"$ROOT/mvnw" -q -DskipTests test-compile dependency:build-classpath -Dmdep.outputFile="$ROOT/target/list-resonance-cp.txt" -Dmdep.includeScope=test
+CP="$ROOT/target/test-classes:$ROOT/target/classes:$(cat "$ROOT/target/list-resonance-cp.txt")"
+{ echo "rev $(git -C "$ROOT" rev-parse --short HEAD 2>/dev/null || echo unknown)"; uname -a; nproc 2>/dev/null || true; java -version 2>&1; date +"start %F %T"; } > "$OUT/host.txt"
+PROPS=""
+[ -n "${GX:-}" ] && PROPS="$PROPS -Dresonance.gx=$GX"
+[ -n "${DIN:-}" ] && PROPS="$PROPS -Dresonance.din=$DIN"
+[ -n "${DLATE:-}" ] && PROPS="$PROPS -Dresonance.dlate=$DLATE"
+RUN="java -Xmx${HEAP:-8g} -XX:+UseParallelGC $PROPS -cp $CP com.hellblazer.lamina.cortical.kg14.ResonantListStudy"
+case "$MODE" in
+  offcheck) $RUN offcheck "$OUT" "$THREADS" | tee "$OUT/offcheck.out" ;;
+  b2) $RUN b2 "$OUT" "$THREADS" ${B2_SEEDS:-} | tee "$OUT/b2.out" ;;
+  calibrate) $RUN calibrate "$OUT" "$THREADS" | tee "$OUT/calibrate.out" ;;
+  bar-a1) $RUN bar a1 "$OUT" "$THREADS" 10 10 100 | tee "$OUT/bar.out" ;;
+  bar-a2) $RUN bar a2 "$OUT" "$THREADS" 10 10 100 | tee "$OUT/bar.out" ;;
+  probe-grid) $RUN probe-grid "$OUT" "$THREADS" | tee "$OUT/probe-grid.out" ;;
+  probe) $RUN probe "$OUT" "$THREADS" 10 10 200 | tee "$OUT/probe.out" ;;
+  *) echo "unknown mode $MODE"; exit 2 ;;
+esac
+date +"end %F %T" >> "$OUT/host.txt"
+echo done
