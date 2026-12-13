@@ -24,7 +24,9 @@ list) name a list, an outstar (a learning law that trains the weights leaving on
 pattern, and cueing the chunk reads the pattern back into layer 6 so that the motor side can perform it. Layer 6 is the layer that holds the
 target pattern for the motor side. G08 does not simulate the read-back in its performance simulations (Figs 6 to 9), which use novel sequences
 and omit the read-back term; whether the omission reaches its other simulations is unsettled (Key Discovery 12). In this RDR the store is an
-offline write: it runs once, after training stops (settled, or the 40-pass cap), and is not an online gate on the learner (Scope Verification).
+offline write: it runs once, after training stops (settled, or the 40-pass cap), and is not an online gate on the learner (Scope Verification). The item pattern is written as the outstar's fixed point under the commitment
+gate (Key Discovery 6), with eq 3's term off during the store (Key Discovery 13) and layer 6 not fed back to the field; the outstar integrating at the
+print's gate and the closed loop from layer 6 to the field are not built here (lamina-uii).
 
 ### Enumerated gaps to close
 
@@ -33,13 +35,17 @@ offline write: it runs once, after training stops (settled, or the 40-pass cap),
 The outstar (G08 eq 8) is gated by `f2(C_j)` (G08 eq 7, a sigmoid of the chunk's own activity C_j), and while a list is shown the chunk field holds C near
 1e-7, so the gate is about 1e-6. At a2 = 1 the weights need 1e6 to 3.5e6 presentations; after 100 nothing replays. a2 is the outstar's rate
 constant, and it is not printed. Separately, G08's own chunk field mixes overlapping lists: with eleven overlapping lists the list's own chunk
-wins eight times, and the outstar is not competitive, so a chunk's row collects other lists' items.
+wins eight times, and the outstar is not competitive, so a chunk's row collects other lists' items. This RDR closes the gap by computing the
+outstar's fixed point under the commitment gate instead of integrating eq 8 at the printed gate (Engineered departures 1 to 3).
 
 #### Gap 2: nothing names one chunk per list among overlapping lists
 
 KG14 (Kazerounian and Grossberg 2014, a second masking-field model; a masking field is a layer of cells, each standing for a group of items, that
 compete through a shared pool) has a chunk field with a learner (RDR-099) that commits a chunk to a list, which means it gives the chunk the list's
-identity tag (a label, here the list's index). The field was built and scored for lists of 1 to 4 items and has never been the gate of a read-back.
+identity tag (a label, here the list's index). The field was built and scored for lists of 1 to 4 items and has never been the gate of a read-back. What this RDR delivers is narrower than one
+chunk per list: the learner commits at least one chunk with the list's item set to each list (1.9 to 2.2 per list on average, Key Discoveries 11
+and 18), the bar cues every such chunk from the learner's tag table, and each must replay the list. Choosing among a list's chunks without the
+teacher (lamina-kz3) and twins, two lists over one item set, which the draw rule excludes, are out of scope.
 The bar (the pass criterion this RDR declared before any scored run: the lower end of a Wilson confidence interval for the fraction of lists replayed
 exactly is at least .95; the rule is in the table "Fixed for the study" of `docs/list-store-recall/README.md`, rows Score and Stopping) asks for lists of 2 to 5.
 
@@ -95,7 +101,7 @@ the chunk and its commitment from KG14 and the read-back and motor side from LIS
   "The review" is the probe study of the first design (T2 `lamina/design-list-store-recall`, repeated in `docs/list-store-recall/README.md`); its
   findings are numbered in that T2 record ("Review findings", 1 to 10) and are cited by number.
 - The full bar is run on the lab hosts through `lab-remote` (the laptop's heavy-work wrapper, project CLAUDE.md), on the `lab-m` class (8 cores,
-  16 GB). The record runs were on chas, a shared CI host, with 8 threads and Java 25.0.5, except the topdown run, which was on qwent (`topdown/host.txt`: "Linux Qwentescence ... WSL2"). `host.txt` is in `run1/` to `run3/` and `topdown/`; `sweep3/` has none.
+  16 GB). The record runs were on chas, a shared CI host, with 8 threads and Java 25.0.5, except the topdown run and run 4, which were on qwent (`topdown/host.txt`, `run4/host.txt`: "Linux Qwentescence ... WSL2"). `host.txt` is in `run1/` to `run4/` and `topdown/`; `sweep3/` has none.
 
 ## Research Findings
 
@@ -125,7 +131,7 @@ record says it. Assumed means no measurement or source settles it yet.
    whose lists column runs 1 and 2 share; commands in the README, "Fixed for the study"). The cause is the seeding at `ListRecallStudy.java` 52-53,
    `new SplittableRandom(seed * 0x9E3779B97F4A7C15L + 17)`, so that adjacent seeds give overlapping list streams (the shift mechanism is inferred, not
    read here). The field and the learner also come from the draw's seed, so each repeat is a new trial on a new field, and the Wilson interval treats list
-   instances on distinct fields as independent. Bead lamina-lja carries the rerun with hashed list seeds as a new run. The Wilson interval (a confidence
+   instances on distinct fields as independent. Bead lamina-lja reran the bar on hashed list seeds as run 4, which met it on 221 distinct lists (Key Discovery 18). The Wilson interval (a confidence
    interval for a proportion) is [.959, 1.000] at the sequential z of 3.582, and the rule stopped at block 3 of at most 10. Blocks 1 and 2 had
    not decided. Both controls performed nothing.
 2. Verified (spike, `docs/list-store-recall/run2/`, rev 92ee7eb). In the revised design, KG14's committed chunk cell drives the read-back.
@@ -161,7 +167,7 @@ record says it. Assumed means no measurement or source settles it yet.
    before the change). Not tested: that the learner commits the same chunks for lists of 1 to 4 when the field also holds the chunks of 5. Every
    draw of the bar runs on the field of 1 to 5.
 10. Verified (spike, runs 1 to 3). Recognition is a separate question from replay:
-    with no teacher and no search, the frozen field picks a chunk that carries the list's identity for 269 of 300 lists. The misses are an
+    with no teacher and no search, the frozen field picks a chunk that carries the list's identity for 269 of 300 lists (run 4, on other lists: 250 of 300). The misses are an
     untagged same-set sibling winning the plain readout, a property of the learner on a partly trained field (bead lamina-kz3). Recall does
     not depend on this recognition, because the cue names the chunk.
 11. Verified (census of all 30 rows of `docs/list-store-recall/run3/draws.tsv`; runs 1 and 2 give the same ranges). The learner commits one or
@@ -237,7 +243,7 @@ them by that number.
   of 5 at n = 5 have the weights of the field of 1 to 4. **Status**: Verified (Key Discovery 9). That the learner's commitments for lists of 1
   to 4 are unchanged on the extended field is not tested. **Method**: Source Search (`Kg14ListCapTest`, `Kg14BitIdentityTest`).
 - [x] 3. The bar's result holds on the field of 6 items, with 10 lists per draw, lists of 2 to 5, and the declared learner. **Status**: Verified
-  (Key Discoveries 1 to 3). **Method**: Spike (run 1 to run 3).
+  (Key Discoveries 1 to 3 and 18). **Method**: Spike (runs 1 to 4).
 - [x] 4. The float store and recall give the double store's result. **Status**: Verified (Key Discoveries 3, 7 and 8). **Method**: Spike (run 3;
   `theFloatRunningMeanIsTheDoubleTimeAverage`; the allocation test).
 - [x] 5. The cue's plateau is wide enough to be declared without tuning inside it. **Status**: Verified (Key Discovery 4). **Method**: Spike
@@ -509,7 +515,7 @@ has no item-set lookup and a cue plateau from 1e-5 to 100 (Key Discovery 4). Run
 
 ### Briefly Rejected
 
-- **Cueing the chunk the frozen field picks**: not every list is recognized by the frozen field on a partly trained field (269 of 300, Key
+- **Cueing the chunk the frozen field picks**: not every list is recognized by the frozen field on a partly trained field (269 of 300 in runs 1 to 3, 250 of 300 in run 4, Key
   Discovery 10). That is a question about recognition, not replay, and the bar cues the committed chunk.
 - **Prefix completion (cue with a prefix of the list)**: the second test in design decision D3 of the T2 record (D3: a direct chunk cue is the bar, prefix completion second). It is not built and is not part
   of this bar.
@@ -537,10 +543,12 @@ has no item-set lookup and a cue plateau from 1e-5 to 100 (Key Discovery 4). Run
   lists of 5 are exact (Critical Assumption 12).
 - **Risk**: Lists of one draw share a field, so the interval over lists is narrower than the draw-to-draw spread supports. The 300 scored lists are also
   76 distinct ordered lists over 38 item sets, 290 of them recurring in another draw, from the list seeding at `ListRecallStudy.java` 52-53; the Wilson
-  interval treats list instances on distinct fields as independent. **Mitigation**: The draws with every list exact are reported beside the interval
-  (30 of 30 in runs 2 and 3). Bead lamina-lja carries the rerun with hashed list seeds as run 4. The bar and the results recorded here are unchanged.
+  interval treats list instances on distinct fields as independent. **Mitigation**: none that narrows the interval. The bar is declared over lists, so it is a
+  within-field bar. The draws with every list exact are reported beside it (30 of 30 in runs 2 to 4); taken as 30 independent trials, 30 of 30 gives
+  a Wilson lower bound of .70 at the same z of 3.582, under the .95 the bar asks of lists. The repeated lists were removed by run 4 (Key Discovery 18),
+  which met the bar on 221 distinct lists.
 - **Risk**: The bar's result depends on the teacher naming each list by its index, and recognition without a teacher is weaker. **Mitigation**: The
-  frozen-field recognition (269 of 300) is reported beside the bar, not counted in it, and its gap is tracked as lamina-kz3.
+  frozen-field recognition (269 of 300 in runs 1 to 3, 250 of 300 in run 4) is reported beside the bar, not counted in it, and its gap is tracked as lamina-kz3.
 - **Risk**: The rows were learned with eq 3's term off, and with the term on at full f1 they replay no list exactly (Key Discovery 13). **Mitigation**: The term that matters is the one `learnTopDown` adds to layer 6 at each step, and `learn` never adds it: it
   passes a null feed (`ListStore.java` line 172, `fixedPoint(list, window, stepsPerUnit, null, null)`). `withTopDown(false)` (line 177) only switches off
   the circuit's own chunk term, which is negligible here (C near 1e-7, Gap 1; inferred, not measured for the store circuit). The reduced bar in the default suite (`ListRecallStudyTest.reducedBar`) scores
@@ -560,8 +568,8 @@ has no item-set lookup and a cue plateau from 1e-5 to 100 (Key Discovery 4). Run
   would show it, because it scores replay (inferred: the bar was not run on such rows).
 - A draw that does not settle within 40 passes (`ListRecallStudy.MAX_PASSES`, line 42) is trained to the cap and still scored: its lists with a
   committed chunk are cued, a list with none counts as a miss, and the draw is reported (`settled` in `draws.tsv`, "unsettled draws" in `study.log`).
-  It is not excluded and not rerun, and the verdict counts every list of every draw (`ListRecallStudy.bar`). Runs 1 to 3 had none in 30 draws, and the
-  slowest took 33 passes of 40, so the headroom is thin at larger n (Key Discovery 11).
+  It is not excluded and not rerun, and the verdict counts every list of every draw (`ListRecallStudy.bar`). Runs 1 to 4 had none in 30 draws each; the
+  slowest took 33 passes of 40 in runs 1 to 3 and 37 in run 4, so the headroom is thin, and at n = 7 3 of 8 draws reach the cap (Key Discoveries 11, 17 and 18).
 - A chunk relearned with another item set is refused by `ListStore.learn` with an exception, not written silently.
 - A list with no committed chunk is a miss in the bar, counted as not exact.
 - A drift in the store shows as a change in the fixed point against the double average, which `theFloatRunningMeanIsTheDoubleTimeAverage` tests.
@@ -571,15 +579,16 @@ has no item-set lookup and a cue plateau from 1e-5 to 100 (Key Discovery 4). Run
 ### Prerequisites
 
 - [x] The verified Critical Assumptions (1 to 6 and 12) are confirmed by the run, test or source reading named in each line.
-- [ ] The assumed Critical Assumptions (7 the cue's form, 8 the splitting, 10 rest between presentations, and 11 scope beyond n = 6) remain
-  open. They are named and are not required for the bar to stand. Each is a limit on the claim, not a step in the build.
+- [x] The assumed Critical Assumptions (7 the cue's form, 8 the splitting, 10 rest between presentations, and 11 scope beyond n = 6) were
+  open at acceptance and not required for the bar to stand. Spikes after acceptance verified 7, 8 and 10 and refuted 11 in part (Key Discoveries
+  14 to 17; the settling question is lamina-ufx).
 - [!] Critical Assumption 9, that omitting eq 3's term during the store leaves the rows unchanged, is refuted (Key Discovery 13). The bar stands on the
   omission as a departure (Engineered departures, 3), with the limits Key Discovery 13 states, and not on its neutrality.
 
 ### Minimum Viable Validation
 
 The full bar: the declared protocol of `docs/list-store-recall/README.md` on the 1,000-list cap, with both controls and the held-noise reading,
-run on the lab host. It stops at block 3 in runs 1 to 3. This is in scope and has been run three times. The reduced bar in the default suite is
+run on the lab host. It stops at block 3 in runs 1 to 4. This is in scope and has been run four times. The reduced bar in the default suite is
 the cheap version of the same check.
 
 ### Phase 1: store and recall on the KG14 field (run 1)
@@ -663,15 +672,15 @@ it runs only by hand. The default suite protects its parts: `ListRecallStudyTest
 controls), `ListStoreTest` (the fixed point, the single-chunk rule, the cue plateau, the float mean, the allocation check, the top-down lever, the open-loop guard and
 the cell's hold after release) and `Kg14ListCapTest` (the default field's description is unchanged). A change to the learner, the field, the store or the
 recall, including any change that lets layer 6 reach the field, reruns `run.sh <tag> 8 bar` before it lands, and the new run
-is recorded in `docs/list-store-recall/`. The sweep protects the cue and the other levers; a change to any lever reruns the sweep. Run 3 (rev 639fe00) predates b8abbbe, which changed
-`ListRecall.run`, and the bar has not been rerun since; the guard and the reduced bar are the coverage since.
+is recorded in `docs/list-store-recall/`. The sweep protects the cue and the other levers; a change to any lever reruns the sweep. Run 4 (rev d88fdbd) is the latest run of the bar, made after b8abbbe changed
+`ListRecall.run`.
 
 ### Day 2 Operations table
 
 | Resource | List | Info | Delete | Verify | Backup |
 | --- | --- | --- | --- | --- | --- |
 | Learned rows (`ListStore`, in memory) | N/A, rebuilt by training | N/A | N/A, lost at exit | `theRowIsTheFixedPointOfEq9`, the reduced bar | N/A, rebuilt from the seed |
-| Run and sweep records (`docs/list-store-recall/`) | `git ls-files docs/list-store-recall` | `host.txt`, `draws.tsv` and `study.log` in `run1/` to `run3/`; `sweep.out` in `sweep3/`; `host.txt`, `topdown.out`, `topdown.tsv` and `offcheck/` in `topdown/`; the one `README.md` is `docs/list-store-recall/README.md` | Deferred: a superseded run stays as a record | rerun `run.sh` with the same tag and compare `draws.tsv` | git |
+| Run and sweep records (`docs/list-store-recall/`) | `git ls-files docs/list-store-recall` | `host.txt`, `draws.tsv` and `study.log` in `run1/` to `run4/`; `sweep.out` in `sweep3/`; `host.txt`, `topdown.out`, `topdown.tsv` and `offcheck/` in `topdown/`; the one `README.md` is `docs/list-store-recall/README.md` | Deferred: a superseded run stays as a record | rerun `run.sh` with the same tag and compare `draws.tsv` | git |
 
 ### Test Plan
 
@@ -684,10 +693,8 @@ in a chunk refused). The default-suite tests do not run the top-down check of Cr
 Slow, by hand (outside CI): `ListRecallStudyTest#theBar`, run with `-Dsurefire.excludedGroups=none` on a lab host. The record is the run directory.
 The sweep is `run.sh <tag> 8 sweep`.
 
-The run that protects the bar outside CI is `docs/list-store-recall/run3` at rev 639fe00, with the commands above. Run 3 predates b8abbbe, which changed
-`ListRecall.run` (an overload with a null-checked field trace); the bar has not been rerun since. The coverage since is the open-loop guard and the reduced bar
-in the default suite. From the diff, the null path writes nothing to the field or to layer 6, so no change in the bar's result is expected; that is inferred,
-not measured.
+The run that protects the bar outside CI is `docs/list-store-recall/run4` at rev d88fdbd, with the commands above. It was made after b8abbbe changed
+`ListRecall.run` (an overload with a null-checked field trace), and it met the bar, so that change is covered by a measured run.
 
 ## Validation
 
@@ -795,3 +802,4 @@ RDR says so rather than adding fields beyond it.
 - 2026-12-12: Gate round 2 — PASSED (0 Critical, 3 Significant, 0 ship-blocker(s)); blob `e77cd86c259a`; critique `dyad_rdr/102-gate-critique-2026-12-12-r2`.
 - 2026-12-12: post-accept wording fixes for gate round 2 Issues 1-3 and fix-check observations (lamina-qio, lamina-lja); no decision changed.
 - 2026-12-13: spike results on Critical Assumptions 7, 8, 10 and 11 and run 4 added as Key Discoveries 14 to 18 (T2 `dyad_rdr/102-research-12`, -13, -15, -16, -17; lamina-qio, lamina-lja). Assumptions 7, 8 and 10 verified; assumption 11 refuted in part, since at n = 7 the learner does not settle in 3 of 8 draws. No decision changed.
+- 2026-12-13: close critique (partial, 5 Significant, then justified on confirmation) fixed: run 4 named as the run that protects the bar, run 4's host and recognition (250 of 300), Gap 2 narrowed to at least one chunk per list, the draw-level interval stated, and the Problem Statement and Gap 1 say the row is the outstar's fixed point; post-mortem added. No decision changed.
