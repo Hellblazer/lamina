@@ -1,4 +1,5 @@
 multiple	g	recognized_settled	recognized_first_crossing	per_seed_settled	per_seed_first_crossing	lists	distinct_lists
+0	0	0	0	0 0 0 0 0 0 0 0	0 0 0 0 0 0 0 0	80	80 lists, 56 distinct ordered, 38 distinct item sets
 0.015625	0.00132031	0	0	0 0 0 0 0 0 0 0	0 0 0 0 0 0 0 0	80	80 lists, 56 distinct ordered, 38 distinct item sets
 0.03125	0.00264062	0	0	0 0 0 0 0 0 0 0	0 0 0 0 0 0 0 0	80	80 lists, 56 distinct ordered, 38 distinct item sets
 0.0625	0.00528125	0	0	0 0 0 0 0 0 0 0	0 0 0 0 0 0 0 0	80	80 lists, 56 distinct ordered, 38 distinct item sets

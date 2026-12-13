@@ -45,6 +45,7 @@ frozen constant, which is lamina-uii.1.5.4), `host.txt`, `calibrate.out`.
 
 ## The rerun
 
-The committed record predates `sweep-lists.tsv`, `heldout-lists.tsv`, `control.txt` and the g = 0 row. The calibration is to be rerun for them. Expected: 56 of 80 settled
-and 59 first crossing at .021125 on seeds 11 to 18, 19 of 30 settled on the held-out seeds, and g_X unchanged. A difference in any of these stops Phase 3: the
-frozen g_X is not changed to follow it, and the RDR is revised before any scored run.
+The first record (c43874c) predated `sweep-lists.tsv`, `heldout-lists.tsv`, `control.txt` and the g = 0 row, and the calibration was rerun for them at 1b78270 on
+2026-12-13. The expectation stated before the rerun was 56 of 80 settled and 59 first crossing at .021125 on seeds 11 to 18, 19 of 30 settled on the held-out
+seeds, and g_X unchanged, with a difference in any of these stopping Phase 3. All of them reproduced. `sweep.tsv` differs from the first record only by the added
+g = 0 row (0 of 80 under both readings), and `heldout.tsv` and `x.tsv` are identical to it. The files here are the rerun's.
