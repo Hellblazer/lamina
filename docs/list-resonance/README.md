@@ -145,3 +145,29 @@ Seeds 11 to 18 on the unhashed stream of KD 13 and spike B: the 80 lists equal t
 Controls: the H-off copy equals `ListStore.learnTopDown` on every checked chunk; no M = 0 cue performed; no row unsettled at the cap.
 Reported, not scored: the largest tap difference between b2 and the default rows as a fraction of the largest tap, 1.77 to 2.60 (KD 13: 2.73 to 3.50; spike B: 1.77 to 2.60); passes to settle 14 to 17 (KD 13: 11 to 15; spike B: 14 to 17); held-noise replay 76 of 80 (spike B: 76 of 80). Each rate is over the 80 lists, 56 of them distinct ordered lists.
 
+### The g_X recognition sweep (lamina-uii.1.5.2)
+
+Run 2026-12-13, rev c43874c, `lab-remote -c lab-m` (it ran on qwent), `docs/list-resonance/calibrate/` (`README.md` declares the rows, stream and rule before the run; `sweep.tsv`, `x.tsv`, `host.txt`).
+Declared before the run: no rows are in place (recognition on the frozen field, no read-back); seeds 11 to 18 on run 3's unhashed stream; the loop feed (bottom-up sum, feedforward off-surround, Z^X on g_X [X]+), gates and H form off; g = .0845 x {1/64 ... 8}; g_X is the gain with the most lists recognized by the settled chunk, ties to the smaller gain (RDR 384 to 392).
+The 80 lists are 56 distinct ordered lists and 38 distinct item sets; each count is over the 80.
+
+Lists recognized through X, by gain, in the two readings. The settled chunk (the largest chunk above .2, 10 units after the presentation ends) is this RDR's measure and chose the gain. The first crossing (the largest chunk at the first step above .2) is RDR-102's measure and is reported beside it (lamina-gxc).
+
+| multiple of .0845 | g | settled | first crossing |
+| --- | --- | --- | --- |
+| 1/64 | .00132 | 0 | 0 |
+| 1/32 | .00264 | 0 | 0 |
+| 1/16 | .00528 | 0 | 0 |
+| 1/8 | .01056 | 36 | 72 |
+| **1/4** | **.02113** | **56** | 59 |
+| 1/2 | .04225 | 23 | 28 |
+| 1 | .0845 | 4 | 5 |
+| 2 | .169 | 4 | 4 |
+| 4 | .338 | 7 | 0 |
+| 8 | .676 | 32 | 0 |
+
+STORE 2's x on the same 80 lists: 61 settled and 71 first crossing, the figures of spike D and RDR-102, reproduced on this stream. The chosen gain, .0845 x 1/4 = .021125, recognizes 56 of 80 settled (x: 61) and 59 of 80 first crossing (x: 71). Control: at g = 0 neither reading recognizes any list.
+Rule outcome: the maximum settled count is 56 at 1/4, no tie. Nothing is frozen here: g_X goes into the code and this README under lamina-uii.1.5.4.
+
+The settled reading is this RDR's measure. RDR-102's recognition measure is the first crossing (71 of 80); the RDR's calling the settled reading RDR-102's was the gap lamina-gxc names. The two readings agree at the chosen gain (56 and 59) and part at the extremes: at 1/8 the first crossing counts 72 where the settled chunk counts 36, and at 4 and 8 the first crossing counts none while the settled chunk counts 7 and 32.
+

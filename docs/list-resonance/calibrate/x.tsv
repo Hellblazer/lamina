@@ -1,0 +1,12 @@
+set	seed	lists	x_settled	x_first_crossing
+sweep	11	10	7	9
+sweep	12	10	10	10
+sweep	13	10	6	9
+sweep	14	10	10	8
+sweep	15	10	6	6
+sweep	16	10	7	10
+sweep	17	10	5	9
+sweep	18	10	10	10
+held-out	100	10	8	8
+held-out	101	10	8	10
+held-out	102	10	6	8
