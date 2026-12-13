@@ -2,7 +2,8 @@
 title: "List store and recall: KG14 commits a chunk to each list, an outstar reads it back into layer 6, and the motor side replays it"
 id: RDR-102
 type: Architecture
-status: accepted
+status: closed
+closed_date: 2026-12-13
 priority: high
 author: lamina
 reviewed-by: self
