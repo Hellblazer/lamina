@@ -65,7 +65,7 @@ Criterion (a), seeds 100 and on. The list stream of RDR-102's runs 1 to 3 is `ne
 (`docs/list-store-recall/README.md` line 42), the form at `ListRecallStudy.java` line 53 up to commit 7ab218d^. Adjacent seeds give shifted copies of one
 stream, so the 300 lists of the bar are 76 distinct ordered lists over 38 item sets (Key Discovery 16, RDR lines 221 to 223). Commit 7ab218d (lamina-lja)
 changed `ListRecallStudy.lists` to the hashed form, so a harness that calls it today does not reproduce run 3's lists. Criterion (a) compares draw for draw
-with run 3 and needs the unhashed form: the Phase 2 harness carries that stream for (a); the gates and `ResonantList` do not exist at run 3's revision 639fe00, so running there is not an option. Which stream the g_X held-out check on seeds 100 and on draws is not fixed by the RDR; it is listed below. The off-check in
+with run 3 and needs the unhashed form: the Phase 2 harness carries that stream for (a); the gates and `ResonantList` do not exist at run 3's revision 639fe00, so running there is not an option. Which stream the g_X held-out check on seeds 100 and on draws is not fixed by the RDR; it is run 3's unhashed stream, fixed under "Readings fixed after acceptance" (lamina-usq). The off-check in
 criterion (a)'s control compares with `run3/draws.tsv` and holds only on the unhashed form.
 
 Criterion (c), seeds 200 and on. The hashed form, which is what `ListRecallStudy.lists` draws today (`ListRecallStudy.java` lines 51 to 59):
@@ -76,7 +76,7 @@ Calibration and criterion (b), seeds 11 to 18. The RDR names the seeds and not a
 from `TransferSpike.pairs`, `seed * 1_000_003L + 12_345L`, `TransferSpike.java` line 42, which 7ab218d did not change, so its 29 of 40 reproduce), Key Discovery 13's 0 of 80, and STORE 2's x recognizing 61 of 80. A rerun of those today draws different lists for
 seeds 11 to 18 in spikes A, A2, B and D, so the figures 61 of 80, 17 of 80 and 0 of 80 are properties of the older 80 lists and are not expected to carry over to the new ones. The
 held-out check and the half-of-x rule are relative to STORE 2's x on the same draws, so they are well posed on either stream. Which stream Phase 3 draws
-for 11 to 18 is a harness reading the RDR does not fix; it is listed below and not decided here.
+for 11 to 18 is a harness reading the RDR does not fix; it is the unhashed stream, fixed under "Readings fixed after acceptance" (lamina-usq).
 
 ## Spikes
 
