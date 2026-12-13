@@ -112,10 +112,15 @@ batch 1); the isolated benchmark does not share the step's warm cache, so it bou
 
 ## Readings fixed after acceptance
 
-Empty. Each reading below is recorded here, with the decision bead that made it, before the first run that uses it. Open now, each with no answer:
+Each reading is recorded here, with the decision bead that made it, before the first run that uses it.
 
-- The b1 store for twin chunks and unsettled rows (lamina-uii.1.4.3, resolving lamina-chd): the order of twin rows, and the treatment of a row still changing after 60 passes.
-- The scored-pair terms of criterion (c): which runs a miss gets, and what the screen pass rate and the screened-out count are taken over (lamina-uii.1.4.5, resolving the harness half of lamina-slm).
-- The foil of (c-iii): the eligibility predicate, the draw position of the foil item in the seeded stream, and the report that the foil is not vacuous (lamina-uii.1.4.6, resolving the harness half of lamina-8tb).
+Fixed on 2026-12-13:
+
+- The b1 store for twin chunks and unsettled rows (lamina-uii.1.4.3, resolving lamina-chd). Twin rows settle one at a time in chunk-index order, each with the rows already learned in the draw in place (RDR line 414). A row still changing by more than 1e-6 after 60 passes is used as it stands, and its pass count and last change are recorded, as `learnTopDown`'s `TopDownRow` does; it is not counted as a failure of (b).
+- The scored-pair terms of criterion (c) (lamina-uii.1.4.5, resolving the harness half of lamina-slm). A miss, a pair with no committed chunk, gets no G, C1, foil or d_late run: it counts as a non-transfer under G and as zero in each absent count. The screen pass rate and the screened-out count are taken over drawn pairs. The early-winner rate reported under the controls is taken over scored pairs.
+- The foil of (c-iii) (lamina-uii.1.4.6, resolving the harness half of lamina-8tb). A foil f is eligible when P's items plus f are not the item set of any stored list (the item-set test, not the ordered one, because a KG14 chunk answers to an item set, so a reordering of a stored list is not a foil). The foil item is drawn last in the draw's seeded stream, so it shifts no pair or training list. Every draw reports the foil runs made, the pairs with no eligible foil, and the foil readouts with a chunk above .2.
+
+Open:
+
 - The list stream of seeds 11 to 18 in Phase 3 (see "List streams"), lamina-usq.
 - The list stream of the g_X held-out check on seeds 100 and on (see "List streams"), lamina-usq.
