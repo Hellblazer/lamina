@@ -258,9 +258,10 @@ final class ResonantListModes {
     // ------------------------------------------------------------------ the bar, criterion (a)
 
     static final String BAR_HEADER = "seed\tlists\tpasses\tsettled\tcommitted_chunks\trecognized\texact\texact_held\tzero_cues_performing\tunlearned_performing\tmisses";
-    static final String BAR_EXTRA = "\tb1_passes_max\tb1_rows_unsettled\tb1_offlist_over\tb1_gradient_failed_lists\tb1_diff_abs\tb1_diff_rel\tb1_top_ratio";
+    static final String BAR_EXTRA = "\tb1_passes_max\tb1_rows_unsettled\tb1_offlist_over\tb1_gradient_failed_lists\tb1_diff_abs\tb1_diff_rel\tb1_top_ratio"
+                                    + "\tb1c_rows\tb1c_no_y\tb1c_y_unchanged\tb1c_changed\tb1c_max_dy\tb1c_max_tap_change";
     /** The b1 columns of a row of an arm that makes no b1 rows: not applicable, which is not zero. */
-    static final String B1_NA = "\tNA\tNA\tNA\tNA\tNA\tNA\tNA";
+    static final String B1_NA = "\tNA\tNA\tNA\tNA\tNA\tNA\tNA\tNA\tNA\tNA\tNA\tNA\tNA";
 
     /** The b1 store of a draw (README "Store, reading b1"): the log of its rows, and the store. */
     static ListStore b1Store(ListRecallStudy.Trained t, ListRecall r, float gx, int b1Spu, List<ListStore.ResonantRow> log) {
@@ -268,6 +269,66 @@ final class ResonantListModes {
         log.addAll(s.learnResonantDraw(new ResonantList(r, gx, G), t.frozen(), t.lists(), t.committed(), ListRecallStudy::window, b1Spu,
                                        ListRecallStudy.TD_PASSES, ListRecallStudy.TD_TOLERANCE));
         return s;
+    }
+
+    /**
+     * The b1 control of RDR-103 (lamina-tud): what the read-back does to the b1 store. For every committed chunk of every list, on the finished b1 store's rows
+     * (every row in place, the chunk's own included), the list is presented once with the read-back on and once with it forced to zero ({@code off}), the same
+     * lists, order and steps: the largest change of Y over the window and the items, and of the tap that results. The matched store is learned the same way as b1
+     * with the read-back forced to zero throughout; a row is changed when it is not bit-identical to the matched store's. A row is counted once: row changed
+     * first, else Y delivered (some change of Y) with the row unchanged, else no Y delivered.
+     */
+    record B1Control(int rows, int noY, int yUnchanged, int changed, double maxDy, double maxTapChange) {
+        String columns() {
+            return String.format(Locale.ROOT, "\t%d\t%d\t%d\t%d\t%.6e\t%.6e", rows, noY, yUnchanged, changed, maxDy, maxTapChange);
+        }
+    }
+
+    static B1Control b1Control(ListRecallStudy.Trained t, ListRecall r, float gx, int b1Spu, ListStore b1) {
+        return b1Control(t, new ResonantList(r, gx, G), readBackOff(r, gx), b1Spu, b1);
+    }
+
+    /** The control loop of the b1 control: b1's loop with the read-back forced to zero and the chunk's self-excitation as it is. */
+    static ResonantList readBackOff(ListRecall r, float gx) {
+        return new ResonantList(r, gx, G).withReadBackGate(0f);
+    }
+
+    /** {@link #b1Control(ListRecallStudy.Trained, ListRecall, float, int, ListStore)} with the two loops given: {@code on} made the store {@code b1}, {@code off} is the matched one. */
+    static B1Control b1Control(ListRecallStudy.Trained t, ResonantList on, ResonantList off, int b1Spu, ListStore b1) {
+        var matched = new ListStore(t.items(), ListParseParams.published());
+        matched.learnResonantDraw(off, t.frozen(), t.lists(), t.committed(), ListRecallStudy::window, b1Spu, ListRecallStudy.TD_PASSES, ListRecallStudy.TD_TOLERANCE);
+        float[] all = b1.rows(t.chunks(), false);
+        int rows = 0, noY = 0, yUnchanged = 0, changed = 0;
+        double maxDy = 0, maxTap = 0;
+        for (int i = 0; i < t.lists().length; i++) {
+            for (int j : t.committed()[i]) {
+                var win = ListRecallStudy.window(t.lists()[i].length);
+                var yOn = new ResonantList.Trace(true);
+                var yOff = new ResonantList.Trace(true);
+                float[] tapOn = on.store(t.frozen(), j, t.lists()[i], all, win, b1Spu, yOn);
+                float[] tapOff = off.store(t.frozen(), j, t.lists()[i], all, win, b1Spu, yOff);
+                double dy = 0, dt = 0;
+                for (int s = 0; s < yOn.y[0].length; s++) {
+                    for (int q = 0; q < t.items(); q++) {
+                        dy = Math.max(dy, Math.abs((double) yOn.y[0][s][q] - yOff.y[0][s][q]));
+                    }
+                }
+                for (int q = 0; q < t.items(); q++) {
+                    dt = Math.max(dt, Math.abs((double) tapOn[q] - tapOff[q]));
+                }
+                maxDy = Math.max(maxDy, dy);
+                maxTap = Math.max(maxTap, dt);
+                rows++;
+                if (!Arrays.equals(b1.row(j), matched.row(j))) {
+                    changed++;
+                } else if (dy > 0) {
+                    yUnchanged++;
+                } else {
+                    noY++;
+                }
+            }
+        }
+        return new B1Control(rows, noY, yUnchanged, changed, maxDy, maxTap);
     }
 
     /**
@@ -358,7 +419,7 @@ final class ResonantListModes {
             }
             over += bad ? 1 : 0;
         }
-        return row + "\t" + passes + "\t" + unsettled + "\t" + over + vectors;
+        return row + "\t" + passes + "\t" + unsettled + "\t" + over + vectors + b1Control(t, r, gx, b1Spu, store).columns();
     }
 
     /**
@@ -378,8 +439,18 @@ final class ResonantListModes {
 
     /** The look of the bar after a block: the interval, the counts, and whether the arm holds (and, for a2, whether criterion (b) holds on b1); the last look is left in {@code last}. */
     static Judge barJudge(String arm, int k, int per, int blocks, java.util.concurrent.atomic.AtomicReference<BarVerdict> last) {
+        return barJudge(null, arm, k, per, blocks, last);
+    }
+
+    /** The index of the first b1 control column of a bar row: the bar's columns and the seven b1 columns. */
+    static final int B1C = BAR_HEADER.split("\t").length + 7;
+
+    /** {@link #barJudge(String, int, int, int, java.util.concurrent.atomic.AtomicReference)} that logs a T0 look to {@code out} before it refuses. */
+    static Judge barJudge(Path out, String arm, int k, int per, int blocks, java.util.concurrent.atomic.AtomicReference<BarVerdict> last) {
         boolean a2 = arm.equals("a2");
         return (rows, block) -> {
+            long[] ctl = new long[4];
+            double maxDy = 0, maxTap = 0;
             long exact = 0, lists = 0, zero = 0, unlearned = 0, unsettledDraws = 0, unsettledRows = 0, offOver = 0, gradientFailed = 0;
             for (String[] c : rows) {
                 exact += Long.parseLong(c[6]);
@@ -391,6 +462,12 @@ final class ResonantListModes {
                     unsettledRows += Long.parseLong(c[12]);
                     offOver += Long.parseLong(c[13]);
                     gradientFailed += Long.parseLong(c[14]);
+                    ctl[0] += Long.parseLong(c[B1C]);
+                    ctl[1] += Long.parseLong(c[B1C + 1]);
+                    ctl[2] += Long.parseLong(c[B1C + 2]);
+                    ctl[3] += Long.parseLong(c[B1C + 3]);
+                    maxDy = Math.max(maxDy, Double.parseDouble(c[B1C + 4]));
+                    maxTap = Math.max(maxTap, Double.parseDouble(c[B1C + 5]));
                 }
             }
             var w = TestStats.wilson(exact, lists, ListRecallStudy.lookZ(per, blocks)[block - 1]);
@@ -416,6 +493,22 @@ final class ResonantListModes {
                 text += String.format(Locale.ROOT, "; b1 rows unsettled at the cap %d; b1 rows with an off-list tap over 1e-2 %d; lists whose on-list gradient differs from the default row's %d -> criterion (b) on b1 %s",
                                       unsettledRows, offOver, gradientFailed, b1 ? "HOLDS" : "DOES NOT HOLD");
             }
+            if (a2) {
+                text += String.format(Locale.ROOT, "; b1 control (read-back forced to zero, same lists, order and steps): rows %d, no Y delivered %d, Y delivered and row unchanged %d, row changed %d "
+                                                   + "(largest change of Y %.3e, largest paired tap change %.3e)", ctl[0], ctl[1], ctl[2], ctl[3], maxDy, maxTap);
+                if (d != ListRecallStudy.Decision.CONTINUE && ctl[0] > 0 && ctl[3] == 0) {
+                    text += "; T0: no row changes when the read-back is removed, so the b1 store is not measuring the read-back";
+                    last.set(new BarVerdict(d, held, false, text));
+                    if (out != null) {
+                        try {
+                            note(out, text);
+                        } catch (IOException e) {
+                            throw new IllegalStateException(e);
+                        }
+                    }
+                    throw new ControlFailure(text);
+                }
+            }
             last.set(new BarVerdict(d, held, b1, text));
             return new Look(d, text);
         };
@@ -438,7 +531,7 @@ final class ResonantListModes {
         note(out, config);
         int per = draws * k;
         var last = new java.util.concurrent.atomic.AtomicReference<BarVerdict>();
-        blocks(out, log, draws, blocks, seed0, threads, seed -> barRow(seed, arm, n, k, r, gx, b1Spu, true), barJudge(arm, k, per, blocks, last));
+        blocks(out, log, draws, blocks, seed0, threads, seed -> barRow(seed, arm, n, k, r, gx, b1Spu, true), barJudge(out, arm, k, per, blocks, last));
         var v = last.get();
         Files.writeString(out.resolve("verdict.txt"), v.text() + "\n");
         return v;

@@ -380,7 +380,7 @@ class ResonantListModesTest {
                 var judge = ResonantListModes.barJudge(arm, 10, 100, 1, last);
                 java.util.List<String[]> rows = new java.util.ArrayList<>();
                 for (int d = 0; d < 10; d++) {
-                    String[] c = ("%d\t10\t3\ttrue\t10\t10\t10\t10\t0\t0\t-\t" + (arm.equals("a1") ? "NA\tNA\tNA\tNA\tNA\tNA\tNA" : "9\t0\t0\t0\t[0]\t[0]\t[1]")).formatted(100 + d).split("\t", -1);
+                    String[] c = ("%d\t10\t3\ttrue\t10\t10\t10\t10\t0\t0\t-\t" + (arm.equals("a1") ? ResonantListModes.B1_NA.substring(1) : "9\t0\t0\t0\t[0]\t[0]\t[1]\t0\t0\t0\t0\t0\t0")).formatted(100 + d).split("\t", -1);
                     if (d == 0) {
                         for (int q = 0; q < over.length; q += 2) {
                             c[Integer.parseInt(over[q])] = over[q + 1];
@@ -926,5 +926,90 @@ class ResonantListModesTest {
         assertEquals("missing", row[ResonantListModes.PS + 15]);
         assertEquals("NA", row[ResonantListModes.PS + 12], "no d_late: no late count");
         assertTrue(Files.readString(out.resolve("study.log")).contains("legacy evaluation missing"));
+    }
+
+    // ------------------------------------------------------------------ lamina-tud: the b1 control
+
+    private static String barRowOf(String ctl) {
+        return "100\t10\t3\ttrue\t10\t10\t10\t10\t0\t0\t-\t9\t0\t0\t0\t[0]\t[0]\t[1]" + ctl;
+    }
+
+    private static ResonantListModes.BarVerdict barLook(String ctl, int rowsOfControl) throws Exception {
+        var last = new java.util.concurrent.atomic.AtomicReference<ResonantListModes.BarVerdict>();
+        var judge = ResonantListModes.barJudge(null, "a2", 10, 10, 1, last);
+        try {
+            judge.judge(java.util.Collections.singletonList(barRowOf(ctl).split("\t", -1)), 1);
+        } catch (ControlFailure cf) {
+            assertTrue(rowsOfControl > 0);
+            throw cf;
+        }
+        return last.get();
+    }
+
+    /** The control's three counts partition the rows; with the read-back on in both loops nothing is delivered and no row changes, with it forced to zero some are. */
+    @Test
+    void theB1ControlCountsEveryRowOnceAndSeparatesYDeliveredFromTheRowChanging() {
+        var r = recall();
+        var ls = ResonantListStudy.listsOfRun3(5, 2, 100);
+        var t = ListRecallStudy.train(5, 100, ls);
+        var b1 = ResonantListModes.b1Store(t, r, GX, SPU, new java.util.ArrayList<>());
+        int chunks = java.util.Arrays.stream(t.committed()).mapToInt(c -> c.length).sum();
+        var on = new ResonantList(r, GX, ResonantListModes.G);
+        var same = ResonantListModes.b1Control(t, on, on, SPU, b1);
+        assertEquals(chunks, same.rows());
+        assertEquals(chunks, same.noY(), "the same loop twice delivers no difference of Y: " + same);
+        assertEquals(0, same.yUnchanged() + same.changed());
+        assertEquals(0.0, same.maxDy());
+        assertEquals(0.0, same.maxTapChange());
+        var ctl = ResonantListModes.b1Control(t, r, GX, SPU, b1);
+        // the forced-zero loop delivers no read-back: its presentation on the finished rows equals the presentation on rows of the tap floor, where the read-back is nil
+        float[] floor = new float[t.chunks() * t.items()];
+        java.util.Arrays.fill(floor, 1e-12f);
+        int j0 = t.committed()[0].length > 0 ? t.committed()[0][0] : t.committed()[1][0];
+        int l0 = t.committed()[0].length > 0 ? 0 : 1;
+        var win = ListRecallStudy.window(t.lists()[l0].length);
+        float[] rows = b1.rows(t.chunks(), false);
+        float[] withZero = ResonantListModes.readBackOff(r, GX).store(t.frozen(), j0, t.lists()[l0], rows, win, SPU, null);
+        float[] noRows = on.store(t.frozen(), j0, t.lists()[l0], floor, win, SPU, null);
+        float[] withRows = on.store(t.frozen(), j0, t.lists()[l0], rows, win, SPU, null);
+        double zeroGap = 0, rowsGap = 0;
+        for (int q = 0; q < t.items(); q++) {
+            zeroGap = Math.max(zeroGap, Math.abs(withZero[q] - noRows[q]));
+            rowsGap = Math.max(rowsGap, Math.abs(withRows[q] - noRows[q]));
+        }
+        assertTrue(zeroGap < 1e-6 && rowsGap > 10 * zeroGap, "forced-zero read-back is the read-back of nil rows (" + zeroGap + "), and the read-back of the b1 rows is not (" + rowsGap + ")");
+        assertEquals(chunks, ctl.rows());
+        assertEquals(chunks, ctl.noY() + ctl.yUnchanged() + ctl.changed(), "each row is counted once: " + ctl);
+        assertTrue(ctl.maxDy() > 0 && ctl.maxTapChange() > 0, "removing the read-back changes Y and the tap: " + ctl);
+        assertTrue(ctl.changed() > 0, "removing the read-back changes some row of the store: " + ctl);
+        var matched = new com.hellblazer.lamina.cortical.listparse.ListStore(t.items(), com.hellblazer.lamina.cortical.listparse.ListParseParams.published());
+        matched.learnResonantDraw(on.withReadBackGate(0f), t.frozen(), t.lists(), t.committed(), ListRecallStudy::window, SPU, ListRecallStudy.TD_PASSES, ListRecallStudy.TD_TOLERANCE);
+        int differ = 0;
+        for (int i = 0; i < t.lists().length; i++) {
+            for (int j : t.committed()[i]) {
+                differ += java.util.Arrays.equals(b1.row(j), matched.row(j)) ? 0 : 1;
+            }
+        }
+        assertEquals(differ, ctl.changed(), "changed rows are the rows that differ from the matched store's");
+        assertTrue(ctl.columns().startsWith("\t" + chunks + "\t"), ctl.columns());
+    }
+
+    /** The a2 row carries the control after the b1 columns, and the bar's look reports the three counts; T0 only when rows were measured and none changed. */
+    @Test
+    void theBarLookReportsTheB1ControlCountsAndOnlyAnUnchangedStoreIsT0(@TempDir Path out) throws Exception {
+        var look = barLook("\t7\t1\t2\t4\t1.5e-03\t2.5e-04", 7);
+        assertTrue(look.text().contains("rows 7, no Y delivered 1, Y delivered and row unchanged 2, row changed 4"), look.text());
+        assertTrue(look.text().contains("largest change of Y 1.500e-03") && look.text().contains("largest paired tap change 2.500e-04"), look.text());
+        var e = assertThrows(ControlFailure.class, () -> barLook("\t7\t3\t4\t0\t0.0e+00\t0.0e+00", 7));
+        assertTrue(e.getMessage().contains("T0") && e.getMessage().contains("row changed 0"), e.getMessage());
+        var none = barLook("\t0\t0\t0\t0\t0.0e+00\t0.0e+00", 0);
+        assertTrue(!none.text().contains("T0"), "no rows measured is not a T0: " + none.text());
+        var judge = ResonantListModes.barJudge(out, "a2", 10, 10, 1, new java.util.concurrent.atomic.AtomicReference<>());
+        assertThrows(ControlFailure.class, () -> judge.judge(java.util.Collections.singletonList(barRowOf("\t7\t3\t4\t0\t0\t0").split("\t", -1)), 1));
+        assertTrue(Files.readString(out.resolve("study.log")).contains("T0"), "the look is logged before the refusal");
+        String[] row = ResonantListModes.barRow(100, "a2", 5, 2, recall(), GX, SPU, true).split("\t", -1);
+        assertEquals((ResonantListModes.BAR_HEADER + ResonantListModes.BAR_EXTRA).split("\t").length, row.length);
+        assertTrue(Integer.parseInt(row[ResonantListModes.B1C]) > 0, "the control's row count");
+        assertTrue(Integer.parseInt(row[ResonantListModes.B1C]) == Integer.parseInt(row[ResonantListModes.B1C + 1]) + Integer.parseInt(row[ResonantListModes.B1C + 2]) + Integer.parseInt(row[ResonantListModes.B1C + 3]));
     }
 }
