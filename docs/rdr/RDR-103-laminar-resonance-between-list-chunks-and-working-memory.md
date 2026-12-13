@@ -357,8 +357,8 @@ The gated read-back. The term that enters layer 6 from all chunks is
     learning and probe:  Y_i += dt (1 − Y_i) H(Y_i) Σ_J f1(c_J) z_J M_Ji
     recall, cue phase:   Y_i += dt (1 − Y_i)         Σ_J f1(c_J)     M_Ji      (no gate: Decided 2026-12-12, open question 1)
 
-by operator splitting at the step, as RDR-102 adds it. The gate on the cue-phase read-back is left out because spike A measured 0 of 80 exact replay with
-it, and A2 measured why: z closes at 2.2 to 2.5 units, and lists of 4 and 5 items need 5 to 10 units of full read-back to load (Key Discoveries 21 and 25).
+by operator splitting at the step, as RDR-102 adds it. The gate on the cue-phase read-back is left out, for the 15 units of the cue phase, because spike A measured 0 of 80 exact replay with
+it; this bypass is engineered, a departure chosen for that measurement and not a reading of GM00 or GK11 (departure 3), and A2 measured why: z closes at 2.2 to 2.5 units, and lists of 4 and 5 items need 5 to 10 units of full read-back to load (Key Discoveries 21 and 25).
 The chunk's self-excitation is gated in recall as in every other run (spike A: 80 of 80 with the self-term gate alone). Criteria (a) and (c) therefore use
 different read-back forms, which this RDR states and which spike A and A2 explain: (a) scores the volitional read-out of the recall cue, and (c) scores the
 resonance of a presented list, where the read-back is modulatory and gated. The signal stays G08's f1 (eq 4); GK11's thresholded `f2([C − γ_L]⁺)` is Alternative 3 and open
@@ -372,9 +372,10 @@ The closed loop. Each step, before KG14's own step, chunk J receives
 
 by operator splitting, the same placement as RDR-102's cue: the first term inside eq 6's excitatory factor `(1 − c)` and divided by eq 6's time scale 4, the
 second inside eq 6's inhibitory factor `(c + F)`. R B is eq 6's bottom-up coefficient; E, F and L are `Kg14Params.CHOSEN` (E 1, F 10, L 17.7828). The
-second term is the feedforward off-surround of eq 6, `−E (c + F) L Σ_{k∉J} x_k Z_k`, which `Kg14Circuit` builds as a `WeightedSum` of the gated signal
-`x Z` over every item outside J and enters through the chunk layer's inhibition terms (`Linear(e·l, otherScratch(sFf))`); the print names no item and no
-weight for it, and `Kg14Circuit` reads it as every item outside J inhibiting with weight 1, which is copied here (103-research-31). Putting this term in
+second term is the feedforward off-surround of eq 6. Eq 6 prints it as `L Σ_{k≠i} x_k Z_k W_kj`, with i bound by no sum or index of the chunk equation, so the
+print does not say which item is excluded. RDR-094 reads it as the total minus the inside of J, with unit weights: `−E (c + F) L Σ_{k∉J} x_k Z_k`, which
+`Kg14Circuit` builds as a `WeightedSum` of the gated signal `x Z` over every item outside J and enters through the chunk layer's inhibition terms
+(`Linear(e·l, otherScratch(sFf))`). That reading is copied here (103-research-31); it is a reading of an unbound index, not the print. Putting this term in
 the feed was decided 2026-12-12 (open question 6); it is untested: spike D tested the loop feed without it (Key Discovery 23). The splitting form of the
 off-surround (Euler, dt / 4, the factor `(c + F)` read from the step's state) is inferred, not read. KG14's masking term `E (c + F) H m_J` stays in
 KG14's own step. Z^X is a per-item gate in KG14's eq 7 form on the new path, used up by the signal the path carries, g_X [X_i]⁺, the amplitude KG14's own eq 7
@@ -478,7 +479,7 @@ Criterion (c), resonant transfer. The probe follows GM00's Figs 12 and 13 on KG1
 - Conditions. G: gates on. C1: the per-chunk gates z_J, on the self-excitation and on the read-back, held at 1 (λ = μ = 0 for z_J); the per-item gates Z^X
   and eq 7's Z stay on as in G. C1 differs from G in z_J alone, so T1 and T2 credit z_J, on the self term and the read-back together. A condition that
   holds z_J on the self term alone, on the read-back alone, or Z^X alone is not declared: it needs a new condition and is left; spike A2 and the cARTWORD
-  probe leave open which of the two z_J uses does the work (Decision Rationale). C0: loop open, gates off (the RDR-102 field), reported only.
+  probe leave open which of the two z_J uses does the work (Decision Rationale); the revision of 2026-12-13 below runs two such conditions, reported only. C0: loop open, gates off (the RDR-102 field), reported only.
 - Delays. The grid is d ∈ {0, .5, 1, 2, 4, 8, 16, 32} time units on the declared clock (Technical Design: LIST PARSE's 5-unit item timing); spike C's
   delays are on KG14's 1.5-unit clock and are not comparable by value. On the calibration seeds (5 pairs per seed, 40 drawn pairs), d_in is the smallest grid delay at
   which condition G gives a transfer in at least 95% of the scored pairs (in-sample, above the scored bar of .90 because a first delay to reach a rate
@@ -513,6 +514,34 @@ A true transfer rate just above .90 is likely to end at T5, because the lower Wi
 and not as a failure. Every outcome closes the transfer question for this RDR. No change to ε, λ, μ, g_X or the grid follows an outcome; a further lever (a reset, a
 threshold on the read-back signal) is a new RDR.
 
+Revision of criterion (c), 2026-12-13. An independent audit of the scoring found that the declared winner counts ties as leading, so a pair in which P and L are
+level within 1e-5, or in which P sits below the selection threshold, can score as a transfer, and that the late window counts the transfer of P to L where the
+paper's closure is that L loses. This revision was made after one probe-grid run scored under the declared forms had been launched (2026-12-13 09:23 PST) and
+stopped (about 11:10 PST, exit 130) with its output unread and unfetched. It is not a revision made before any data existed. No grid or scored result of
+any reading had been seen when it was written. Under the rule above (a criterion that changes after data are in is reported under both forms) it is an addition
+beside the declared forms, and both are reported. The strict reading decides; the declared reading is reported beside it. Details and the harness are in
+`docs/list-resonance/README.md`, "Readings fixed after acceptance", lamina-tud.
+
+- Strict winner. A list T strictly leads a snapshot when its largest committed chunk (the chunks tagged with it, twins included, pooled) is above .2 and
+  exceeds the largest of every other chunk by more than 1e-5. A strict transfer is: P strictly leads at the final item's onset and L strictly leads at
+  readout. The cohort and the miss denominator are the declared ones. A missing or nonfinite value is T0.
+- d_in and d_late. d_in is the smallest grid delay at which the strict transfer holds in at least 95% of the scored calibration pairs under G. d_late is the
+  smallest grid delay above d_in at which L strictly leads at readout under G in at most 5% of the scored pairs: closure means that L loses. (c-iv) counts the
+  pairs in which L strictly leads at readout at d_late. The declared d_in and d_late are computed independently on the same grid; where they differ the scored
+  run is scored under each at its own delays, or the declared evaluation is marked missing. A late count over no run, and a grid with no d_late, are reported
+  as no evidence and as no d_late, apart from an observed zero.
+- T5w. T0 to T5 keep their text and order. T5w, undecided with a late leader: the rule reaches the cap undecided with (c-i) to (c-iii) zero and (c-iv)
+  nonzero. The declared forms leave this case unclassified.
+- The late table. Pairs by the class of P at the final item's onset (P strictly leads; P above .2, not leading; P at or below .2) and by the class of the
+  readout, with L tied at the top and L above .2 without leading counted apart. Two snapshots do not show a trajectory: "P leads at both snapshots" and "P gained
+  the lead between snapshots" are the only readings made of them.
+- Two more conditions, reported only and read by no outcome rule: self-only (z_J gates the self-excitation, the read-back's gate held at 1) and read-back removed
+  (the read-back's gate held at 0). With C1 and C0 they give the pairs that switch between conditions and C1's cross-tab of early P by final L.
+  T1's claim is narrowed accordingly: it credits a joint dependence on z_J, on the self term and on the read-back together, unless these two conditions separate them.
+- The b1 control. A matched store with the read-back forced to zero, learned on the same lists in the same order and steps, and per row the change of Y and of the
+  tap when the read-back is removed from one presentation on the finished rows. Every row is counted once: row changed, Y delivered with the row unchanged, no Y
+  delivered. T0 only if rows were measured and no row changed. No per-list threshold decides; selectivity is scored as declared in criterion (b).
+
 ### Existing Infrastructure Audit
 
 | Proposed Component | Existing Module | Decision |
@@ -532,7 +561,8 @@ dependency; the measurement is not owed by the rule.
 
 ### Engineered departures
 
-1. KG14's self-excitation is gated by z_J. KG14 prints it ungated; GM00 (eq A2) and GK11 (eq 17) gate it.
+1. KG14's self-excitation is gated by z_J. KG14 prints it ungated; GM00 (eq A2) and GK11 (eq 17) gate it. GK11 eq 17 prints the gate inside the signal
+   function, `f2(CZ)`, while its prose and GM00 eq A2 put the gate outside it; the kit follows the prose and GM00.
 2. z_J is used up by `[c_J]⁺`. GM00 uses the thresholded `u_j⁺`; GK11 eq 19 prints the raw C. KG14's c is negative for most chunks most of the time
    (about −1.35 in recall), where the raw form gives a negative depletion.
 3. The read-back is multiplied by H(Y_i) and the gate during learning and the probe, and drives layer 6 ungated during the recall cue. G08 prints the drive
@@ -1010,3 +1040,4 @@ Each is a choice that the sources do not settle. The recommendation is the desig
 - 2026-12-12: Gate round 2 — PASSED (0 Critical, 8 Significant, 0 ship-blocker(s)); blob `5f039df6dd05`; critique `dyad_rdr/103-gate-critique-2026-12-12-r2`.
 - 2026-12-13: Gate round 3 — PASSED (0 Critical, 7 Significant, 0 ship-blocker(s)); blob `6c72fdff8903`; critique `dyad_rdr/103-gate-critique-2026-12-12-r3`.
 - 2026-12-13: Accepted. Round-3 residuals dispositioned: scored pairs to lamina-slm; foil to lamina-8tb; off-surround test pin to lamina-2gc; recognition measure to lamina-gxc; KD 24 to lamina-4ns; phase order to lamina-5ih; b1 store to lamina-chd.
+- 2026-12-13: Criterion (c) revised after an independent audit of its scoring, as an addition beside the declared forms (both reported): strict winner, a d_late of closure by L losing, outcome T5w, the self-only and read-back-removed conditions, the b1 control, and the narrowing of T1's claim; the off-surround of eq 6 quoted as printed, the cue-phase bypass labelled engineered, and the GK11 eq 17 gate placement noted. The revision followed one launched and stopped, unread run scored under the declared forms; it is not described as made before data (lamina-tud). Status unchanged.
