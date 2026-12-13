@@ -77,6 +77,7 @@ public final class Kg14Circuit {
     private final AreaPair areas;
     private final InstarLaw law;
     private final float[] input;
+    private final Kg14Gates gates;
 
     // lower slab and scratch: per-member slot of each variable's first cell
     private final int xAt = 0;
@@ -130,6 +131,23 @@ public final class Kg14Circuit {
 
     /** {@link #Kg14Circuit(Kg14Description, int, Precision, float)} with a masking pool other than the printed one. */
     public Kg14Circuit(Kg14Description d, int batch, Precision learning, Kg14Selection selection, float alpha) {
+        this(d, batch, learning, selection, alpha, Kg14Gates.OFF);
+    }
+
+    /** The frozen printed field with the per-chunk gate option (RDR-103 Phase 1). */
+    public Kg14Circuit(Kg14Description d, int batch, Kg14Gates gates) {
+        this(d, batch, null, Kg14Selection.PRINTED, Kg14Params.LEARNING_RATE, gates);
+    }
+
+    /**
+     * The canonical constructor.
+     *
+     * @param gates the per-chunk gate option; on with a learning law is refused (RDR-103 Key Discovery 20)
+     */
+    public Kg14Circuit(Kg14Description d, int batch, Precision learning, Kg14Selection selection, float alpha,
+                       Kg14Gates gates) {
+        java.util.Objects.requireNonNull(gates, "gates");
+        this.gates = gates;
         if (!(alpha > 0f) || Float.isInfinite(alpha)) {
             throw new IllegalArgumentException("alpha " + alpha);
         }
@@ -213,6 +231,12 @@ public final class Kg14Circuit {
 
     /** Per-member state size: {@code [x][y][Z]} then {@code [c]}. */
     public int memberState() { return lowerState + chunks; }
+
+    /** The gate option this field was built with. */
+    public Kg14Gates gates() { return gates; }
+
+    /** The chunk gate z_J of member b; 1 when the gates are off. */
+    public float chunkGate(int j, int b) { return 1f; }
 
     public CorticalModule lower() { return areas.lower(); }
 
