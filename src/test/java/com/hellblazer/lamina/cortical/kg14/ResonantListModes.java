@@ -56,8 +56,8 @@ final class ResonantListModes {
     static final int[] CALIBRATION_SEEDS = {11, 12, 13, 14, 15, 16, 17, 18};
     static final int[] HELD_OUT_SEEDS = {100, 101, 102}; // README "g_X held-out check": seeds 100 and on, 3 draws
     static final double PRESENT_BAR = .90; // README "Criterion (c), present"
-    /** The scoring a record was made under: a record of another build is not resumed (the config names it). lamina-tud-2: closure by rate bound, outcomes v3. */
-    static final String SCORING = "scoring lamina-tud-2";
+    /** The scoring a record was made under: a record of another build is not resumed (the config names it). lamina-tud-2: closure by rate bound, outcomes v3. lamina-tud-3: the three reported-only controls of lamina-c5b and the read-back split in the per-pair record. */
+    static final String SCORING = "scoring lamina-tud-3";
     static final double GRID_IN = .95, GRID_LATE = .05; // README "d_in", "d_late"
     static final int PAIRS = 5; // prefix pairs per draw
     /** README "List streams" (lamina-usq): the b1 store settles rows at RDR-102's step, dt 5e-5, so (b)'s tap difference carries no step-size difference. */
@@ -876,6 +876,57 @@ final class ResonantListModes {
         int[] chunksOfL(int k) { return t.committed()[2 * k + 1]; }
 
         int finalItem(int k) { return draw.lists()[2 * k + 1][draw.prefixes()[k].length]; }
+
+        /** Which chunks have a committed row: the chunks the learner tagged with some list of the draw, as the b1 store learned one row for each. */
+        boolean[] learned() {
+            var learned = new boolean[t.chunks()];
+            for (int[] chunks : t.committed()) {
+                for (int c : chunks) {
+                    learned[c] = true;
+                }
+            }
+            return learned;
+        }
+
+        /**
+         * The rows with the read-back of every learned row delivered in reverse item order over the same item cells (control REV of lamina-c5b): the row of a chunk
+         * learned from the list {@code (a_1 ... a_L)} has its tap at cell {@code a_k} replaced by its tap at cell {@code a_(L+1-k)}. The support, the multiset of
+         * taps, the norm, the off-list cells and every row that was not learned are as they were. A chunk tagged with two lists takes the later one, as the store does.
+         */
+        float[] reversedRows() {
+            float[] m = rows.clone();
+            int n = t.items();
+            int[] listOf = new int[t.chunks()];
+            Arrays.fill(listOf, -1);
+            for (int i = 0; i < t.committed().length; i++) {
+                for (int c : t.committed()[i]) {
+                    listOf[c] = i;
+                }
+            }
+            for (int c = 0; c < listOf.length; c++) {
+                if (listOf[c] >= 0) {
+                    int[] list = t.lists()[listOf[c]];
+                    for (int k = 0; k < list.length; k++) {
+                        m[c * n + list[k]] = rows[c * n + list[list.length - 1 - k]];
+                    }
+                }
+            }
+            return m;
+        }
+
+        /** The rows with every chunk that has no committed row forced to the floor, the value of the zeroed control (control NOUNL of lamina-c5b); the learned rows are as they were. */
+        float[] unlearnedSilenced() {
+            float[] m = rows.clone();
+            int n = t.items();
+            boolean[] learned = learned();
+            float floor = new ListStore(n).rows(1, true)[0];
+            for (int c = 0; c < learned.length; c++) {
+                if (!learned[c]) {
+                    Arrays.fill(m, c * n, (c + 1) * n, floor);
+                }
+            }
+            return m;
+        }
     }
 
     /** The prefix pairs of a draw: spike C's stream for the d_in and d_late calibration (seeds 11 to 18), the hashed stream for criterion (c) (seeds 200 and on); README, lamina-usq. */
@@ -989,9 +1040,40 @@ final class ResonantListModes {
 
     /** The per-pair record of a probe of pair {@code k} under condition {@code cond}: the strict snapshots of P, L and every other chunk, and the motor order. */
     static ResonantListStrict.PairRun pairRun(Pairs p, int k, String cond, double delay, ResonantList.PerformedProbe pp) {
+        return pairRun(p, k, cond, delay, pp, null);
+    }
+
+    /** {@link #pairRun} with the read-back split the probe recorded (null for none). */
+    static ResonantListStrict.PairRun pairRun(Pairs p, int k, String cond, double delay, ResonantList.PerformedProbe pp, ResonantList.ReadBackSplit split) {
         int[] cp = p.chunksOfP(k), cl = p.chunksOfL(k);
+        double[] sp = split == null ? null : new double[] {split.committedBefore(), split.restBefore(), split.committedAfter(), split.restAfter()};
         return new ResonantListStrict.PairRun(Math.toIntExact(p.draw().seed()), k, cond, delay, ResonantListStudy.Snap.of(pp.probed().atOnset().c(), cp, cl),
-                                              ResonantListStudy.Snap.of(pp.probed().atReadout().c(), cp, cl), pp.performed());
+                                              ResonantListStudy.Snap.of(pp.probed().atReadout().c(), cp, cl), pp.performed(), sp);
+    }
+
+    /**
+     * The probe of pair {@code k} under condition {@code cond} at {@code delay} on {@code arms} ({@link #conditions}): the five conditions on their own arm, and the three
+     * controls of lamina-c5b on G's: NOFINAL presents no final item, REV reads the rows of {@link Pairs#reversedRows}, NOUNL the rows of {@link Pairs#unlearnedSilenced}.
+     * Everything else (the prefix, the delay, the clock, the frozen field and weights) is G's.
+     */
+    static ResonantList.PerformedProbe probeCond(ResonantList[] arms, Pairs p, int k, String cond, double delay, ResonantList.ReadBackSplit split) {
+        int a = Arrays.asList(ResonantListStrict.CONDS).indexOf(cond);
+        float[] rows = switch (cond) {
+            case "REV" -> p.reversedRows();
+            case "NOUNL" -> p.unlearnedSilenced();
+            default -> p.rows();
+        };
+        if (a < 0 && !Arrays.asList(ResonantListStrict.CONTROLS).contains(cond)) {
+            throw new IllegalArgumentException("condition " + cond);
+        }
+        int finalItem = cond.equals("NOFINAL") ? -1 : p.finalItem(k);
+        return arms[Math.max(a, 0)].probePerformed(p.t().frozen(), rows, p.draw().prefixes()[k], finalItem, delay, p.spu(), split);
+    }
+
+    /** The per-pair record of one probe of pair {@code k} under {@code cond}: {@link #probeCond} with the read-back split recorded. */
+    static ResonantListStrict.PairRun probeRun(ResonantList[] arms, Pairs p, int k, String cond, double delay) {
+        var split = new ResonantList.ReadBackSplit(p.learned());
+        return pairRun(p, k, cond, delay, probeCond(arms, p, k, cond, delay, split), split);
     }
 
     /**
@@ -1011,13 +1093,14 @@ final class ResonantListModes {
             if (p.fates()[k] != Fate.PASSED) {
                 continue;
             }
-            for (int a = 0; a < arms.length; a++) {
+            for (int a = 0; a < ResonantListStrict.ALL.length; a++) {
                 for (int q = 0; q < GRID.length; q++) {
-                    var pp = arms[a].probePerformed(p.t().frozen(), p.rows(), p.draw().prefixes()[k], p.finalItem(k), GRID[q], p.spu());
+                    var split = new ResonantList.ReadBackSplit(p.learned());
+                    var pp = probeCond(arms, p, k, ResonantListStrict.ALL[a], GRID[q], split);
                     if (a < 3) {
                         transfers[a][q] += transfer(pp.probed(), p, k) ? 1 : 0;
                     }
-                    runs.add(pairRun(p, k, ResonantListStrict.CONDS[a], GRID[q], pp));
+                    runs.add(pairRun(p, k, ResonantListStrict.ALL[a], GRID[q], pp, split));
                 }
             }
         }
@@ -1103,7 +1186,7 @@ final class ResonantListModes {
      */
     static String gridReportStrict(List<String[]> rows) {
         for (String[] c : rows) {
-            requireRecords(c, ResonantListStrict.CONDS.length * GRID.length); // every pair that passed has a record for each condition at each delay
+            requireRecords(c, ResonantListStrict.ALL.length * GRID.length); // every pair that passed has a record for each condition and control at each delay
         }
         int n = GRID.length, misses = 0, passed = 0;
         int[] legacyG = new int[n];
@@ -1146,6 +1229,10 @@ final class ResonantListModes {
         for (int q = 0; q < n; q++) {
             t.append(String.format(Locale.ROOT, "G only, at delay %s, onset class by readout class (%d pairs run):%n%s", GRID[q], ResonantListStrict.at(runs, "G", GRID[q]).size(),
                                    ResonantListStrict.lateTable(ResonantListStrict.at(runs, "G", GRID[q]))));
+        }
+        t.append("the three controls of lamina-c5b (reported only; no outcome, claim, d_in or d_late reads them; declared on 2026-12-13 after this grid's draws were launched and before its output was read)\n");
+        for (int q = 0; q < n; q++) {
+            t.append(ResonantListStrict.controlsText(runs, GRID[q]));
         }
         return t.toString();
     }
@@ -1394,11 +1481,11 @@ final class ResonantListModes {
             if (p.fates()[k] != Fate.PASSED) {
                 continue;
             }
-            for (int a = 0; a < arms.length; a++) {
-                runs.add(pairRun(p, k, ResonantListStrict.CONDS[a], sIn, arms[a].probePerformed(p.t().frozen(), p.rows(), p.draw().prefixes()[k], p.finalItem(k), sIn, p.spu())));
+            for (String cond : ResonantListStrict.ALL) {
+                runs.add(probeRun(arms, p, k, cond, sIn));
             }
             if (sLate >= 0) {
-                runs.add(pairRun(p, k, "G", sLate, arms[0].probePerformed(p.t().frozen(), p.rows(), p.draw().prefixes()[k], p.finalItem(k), sLate, p.spu())));
+                runs.add(probeRun(arms, p, k, "G", sLate));
             }
         }
         int early = (int) ResonantListStrict.at(runs, "G", sIn).stream().filter(ResonantListStrict.PairRun::strictEarlyP).count();
@@ -1521,6 +1608,8 @@ final class ResonantListModes {
             t.append(String.format(Locale.ROOT, "%s early-P by final-L: both %d, P only %d, L only %d, neither %d%n", c, cap[0], cap[1], cap[2], cap[3]));
         }
         t.append("G only, at d_in, onset class by readout class:\n").append(ResonantListStrict.lateTable(ResonantListStrict.at(runs, "G", sIn)));
+        t.append("the three controls of lamina-c5b (reported only; no outcome, claim, d_in or d_late reads them; declared on 2026-12-13 after the strict grid was launched and before its output was read)\n");
+        t.append(ResonantListStrict.controlsText(runs, sIn));
         if (sLate < 0) {
             t.append(String.format(Locale.ROOT, "no d_late in the grid: (c-iv) was not run; eligible pairs %d, run 0: closure not tested, no evidence about the late window%n", passed));
         } else {
@@ -1589,7 +1678,7 @@ final class ResonantListModes {
             return fz[0].report("strict reading");
         }
         for (String[] c : rows) {
-            requireRecords(c, 5 + (sLate >= 0 ? 1 : 0));
+            requireRecords(c, ResonantListStrict.ALL.length + (sLate >= 0 ? 1 : 0));
         }
         long[] v = new long[PS + PS_NUM];
         for (String[] c : rows) {

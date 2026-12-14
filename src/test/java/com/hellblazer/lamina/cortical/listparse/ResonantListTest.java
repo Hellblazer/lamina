@@ -13,6 +13,7 @@ import java.util.Arrays;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
@@ -194,6 +195,14 @@ class ResonantListTest {
         rl.probePerformed(field, rows, prefix, fin, 1, 500);
         long e2 = allocated();
         assertEquals(e1 - e0, e2 - e1, 65536, "ResonantList.probePerformed: bytes at 250 steps per unit " + (e1 - e0) + ", at 500 " + (e2 - e1));
+        var sp = new ResonantList.ReadBackSplit(learnedMask(field, LISTS.length)); // lamina-c5b: the recorder adds nothing per step
+        rl.probePerformed(field, rows, prefix, fin, 1, 250, sp);
+        long f0 = allocated();
+        rl.probePerformed(field, rows, prefix, fin, 1, 250, sp);
+        long f1 = allocated();
+        rl.probePerformed(field, rows, prefix, fin, 1, 500, sp);
+        long f2 = allocated();
+        assertEquals(f1 - f0, f2 - f1, 65536, "ResonantList.probePerformed with the read-back split: bytes at 250 steps per unit " + (f1 - f0) + ", at 500 " + (f2 - f1));
     }
 
     /**
@@ -512,5 +521,109 @@ class ResonantListTest {
         for (int item : motor.performed()) {
             assertTrue(item >= 0 && item < ITEMS, "performed item " + item);
         }
+    }
+
+    private static boolean[] learnedMask(Kg14Description field, int k) {
+        var mask = new boolean[field.chunkCount()];
+        for (int i = 0; i < k; i++) {
+            mask[ListStoreTest.chunkOf(field, LISTS[i])] = true;
+        }
+        return mask;
+    }
+
+    /** lamina-c5b: the read-back split only reads. The readings and the performed order are those of the run without it, bit for bit. */
+    @Test
+    void theReadBackSplitObservesAndChangesNothing() {
+        var field = field();
+        int nc = field.chunkCount(), spu = 500;
+        float[] rows = learned(field, LISTS.length).rows(nc, false);
+        var rl = new ResonantList(recall(spu), G_X, FULL);
+        int[] prefix = {0, 1};
+        var plain = rl.probePerformed(field, rows, prefix, 3, 1, spu);
+        var split = new ResonantList.ReadBackSplit(learnedMask(field, LISTS.length));
+        var seen = rl.probePerformed(field, rows, prefix, 3, 1, spu, split);
+        assertArrayEquals(plain.probed().atOnset().c(), seen.probed().atOnset().c(), 0f);
+        assertArrayEquals(plain.probed().atReadout().c(), seen.probed().atReadout().c(), 0f);
+        assertArrayEquals(plain.performed(), seen.performed());
+        assertTrue(split.committedBefore() + split.committedAfter() > 0.0, "the committed rows read back something");
+        assertThrows(IllegalArgumentException.class, () -> rl.probePerformed(field, rows, prefix, 3, 1, spu, new ResonantList.ReadBackSplit(new boolean[nc + 1])));
+    }
+
+    /**
+     * lamina-c5b: the current is split by the source chunk. The same run read with every chunk called committed and with every chunk called other has the same
+     * total, in the one part or the other; the split by the learned chunks adds to it. With the committed rows at the floor their part is nil and the rest's is
+     * not; with the rest at the floor the rest's part is nil and the committed rows' is not.
+     */
+    @Test
+    void theReadBackSplitSeparatesTheCommittedRowsFromTheRest() {
+        var field = field();
+        int nc = field.chunkCount(), spu = 500, k = LISTS.length;
+        float[] rows = learned(field, k).rows(nc, false);
+        boolean[] mask = learnedMask(field, k), all = new boolean[nc], none = new boolean[nc];
+        Arrays.fill(all, true);
+        var rl = new ResonantList(recall(spu), G_X, FULL);
+        int[] prefix = {0, 1};
+        var split = new ResonantList.ReadBackSplit(mask);
+        var every = new ResonantList.ReadBackSplit(all);
+        var nobody = new ResonantList.ReadBackSplit(none);
+        rl.probePerformed(field, rows, prefix, 3, 1, spu, split);
+        rl.probePerformed(field, rows, prefix, 3, 1, spu, every);
+        rl.probePerformed(field, rows, prefix, 3, 1, spu, nobody);
+        assertEquals(every.committedBefore(), nobody.restBefore(), 0.0);
+        assertEquals(every.committedAfter(), nobody.restAfter(), 0.0);
+        assertEquals(0.0, every.restBefore() + every.restAfter() + nobody.committedBefore() + nobody.committedAfter(), 0.0);
+        assertEquals(every.committedBefore(), split.committedBefore() + split.restBefore(), 1e-9 * every.committedBefore(), "the two sources make the whole, before");
+        assertEquals(every.committedAfter(), split.committedAfter() + split.restAfter(), 1e-9 * every.committedAfter(), "the two sources make the whole, after");
+        assertTrue(split.committedBefore() > 0 && split.restBefore() > 0 && split.committedAfter() > 0 && split.restAfter() > 0,
+                   "every part is read: " + split.committedBefore() + " " + split.restBefore() + " " + split.committedAfter() + " " + split.restAfter());
+        float[] floor = new ListStore(ITEMS).rows(1, true);
+        float[] noCommitted = rows.clone(), noRest = rows.clone();
+        for (int j = 0; j < nc; j++) {
+            for (int i = 0; i < ITEMS; i++) {
+                (mask[j] ? noCommitted : noRest)[j * ITEMS + i] = floor[0];
+            }
+        }
+        var a = new ResonantList.ReadBackSplit(mask);
+        var b = new ResonantList.ReadBackSplit(mask);
+        rl.probePerformed(field, noCommitted, prefix, 3, 1, spu, a);
+        rl.probePerformed(field, noRest, prefix, 3, 1, spu, b);
+        assertTrue(a.restBefore() > 0 && a.restAfter() > 0, "the rest still reads back");
+        assertTrue(a.committedBefore() < 1e-6 * a.restBefore() && a.committedAfter() < 1e-6 * a.restAfter(), "committed rows at the floor read back nothing");
+        assertTrue(b.committedBefore() > 0 && b.committedAfter() > 0, "the committed rows still read back");
+        assertTrue(b.restBefore() < 1e-6 * b.committedBefore() && b.restAfter() < 1e-6 * b.committedAfter(), "the rest at the floor reads back nothing");
+    }
+
+    /** lamina-c5b: the split is an integral over time units, not a sum over steps: halving the step leaves it within a few percent. */
+    @Test
+    void theReadBackSplitIsAnIntegralInTimeUnits() {
+        var field = field();
+        int nc = field.chunkCount();
+        float[] rows = learned(field, LISTS.length).rows(nc, false);
+        boolean[] mask = learnedMask(field, LISTS.length);
+        var coarse = new ResonantList.ReadBackSplit(mask);
+        var fine = new ResonantList.ReadBackSplit(mask);
+        new ResonantList(recall(250), G_X, FULL).probePerformed(field, rows, new int[] {0, 1}, 3, 1, 250, coarse);
+        new ResonantList(recall(500), G_X, FULL).probePerformed(field, rows, new int[] {0, 1}, 3, 1, 500, fine);
+        assertEquals(1.0, coarse.committedBefore() / fine.committedBefore(), .1);
+        assertEquals(1.0, coarse.restBefore() / fine.restBefore(), .1);
+        assertEquals(1.0, coarse.committedAfter() / fine.committedAfter(), .1);
+    }
+
+    /** lamina-c5b: the first phase is the time before the final item's onset, so it cannot depend on the final item; the second can. */
+    @Test
+    void theReadBackSplitsFirstPhaseEndsAtTheFinalItemsOnset() {
+        var field = field();
+        int nc = field.chunkCount(), spu = 500;
+        float[] rows = learned(field, LISTS.length).rows(nc, false);
+        boolean[] mask = learnedMask(field, LISTS.length);
+        var rl = new ResonantList(recall(spu), G_X, FULL);
+        int[] prefix = {0, 1};
+        var with = new ResonantList.ReadBackSplit(mask);
+        var without = new ResonantList.ReadBackSplit(mask);
+        rl.probePerformed(field, rows, prefix, 3, 1, spu, with);
+        rl.probePerformed(field, rows, prefix, -1, 1, spu, without);
+        assertEquals(without.committedBefore(), with.committedBefore(), 0.0);
+        assertEquals(without.restBefore(), with.restBefore(), 0.0);
+        assertTrue(with.committedAfter() != without.committedAfter() || with.restAfter() != without.restAfter(), "the final item changes the current after its onset");
     }
 }

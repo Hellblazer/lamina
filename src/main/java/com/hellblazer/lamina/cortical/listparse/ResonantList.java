@@ -79,6 +79,46 @@ public final class ResonantList {
      */
     public record Probed(Reading atOnset, Reading atReadout) {}
 
+    /**
+     * Study lever (lamina-c5b, RDR-103's reported-only controls), off unless passed to {@link #probePerformed}: the read-back current into layer 6,
+     * {@code sum_i sum_J f1(c_J) z_J M_Ji} (the term of eq 3 before the shunt and the H factor), integrated over time with {@code dt}, split by the source
+     * chunk J into the chunks that {@code committed} names (those with a committed row) and every other chunk, and in two phases: before the final item's onset
+     * (the prefix and the delay) and from the onset to the second reading. It only reads: the run is the run without it, bit for bit.
+     */
+    public static final class ReadBackSplit {
+        private final boolean[] committed;
+        private double committedBefore, restBefore, committedAfter, restAfter;
+
+        /** @param committed for each chunk of the field, whether it has a committed row */
+        public ReadBackSplit(boolean[] committed) {
+            this.committed = committed.clone();
+        }
+
+        public double committedBefore() { return committedBefore; }
+
+        public double restBefore() { return restBefore; }
+
+        public double committedAfter() { return committedAfter; }
+
+        public double restAfter() { return restAfter; }
+
+        int chunks() { return committed.length; }
+
+        void add(int chunk, boolean after, double current) {
+            if (committed[chunk]) {
+                if (after) {
+                    committedAfter += current;
+                } else {
+                    committedBefore += current;
+                }
+            } else if (after) {
+                restAfter += current;
+            } else {
+                restBefore += current;
+            }
+        }
+    }
+
     /** Time units after the presentation ends (or the final item's onset) at which the settled chunk is read. */
     public static final int SETTLE_UNITS = 10; // engineering: RDR-103's settled reading, 10 time units after the presentation ends, as RDR-102's recognition measure
 
@@ -260,6 +300,19 @@ public final class ResonantList {
                 }
                 int at = yAt + i * batch + b;
                 lower[at] += useH ? dt * (1f - lower[at]) * Kernels.heaviside(lower[at]) * td : dt * (1f - lower[at]) * td;
+            }
+        }
+
+        /** {@link ReadBackSplit}: member 0's read-back current of this step, by source chunk, from the chunk cells and f1 of {@link #computeF1} (reads only). */
+        void splitReadBack(ReadBackSplit split, float[] m, float dt, boolean useGate, boolean after) {
+            for (int q = 0; q < actCount[0]; q++) {
+                int j = act[0][q];
+                float w = useGate ? f1[0][q] * gateOf(j, 0) : f1[0][q];
+                float sum = 0f;
+                for (int i = 0; i < items; i++) {
+                    sum += m[j * items + i];
+                }
+                split.add(j, after, (double) dt * w * sum);
             }
         }
 
@@ -595,7 +648,15 @@ public final class ResonantList {
      * rises, and nothing after the second reading is read back into the readings.
      */
     public PerformedProbe probePerformed(Kg14Description field, float[] m, int[] prefix, int finalItem, double delay, int stepsPerUnit) {
+        return probePerformed(field, m, prefix, finalItem, delay, stepsPerUnit, null);
+    }
+
+    /** {@link #probePerformed} with the read-back current of the steps up to the second reading recorded in {@code split} (null records nothing and adds no work to the step). */
+    public PerformedProbe probePerformed(Kg14Description field, float[] m, int[] prefix, int finalItem, double delay, int stepsPerUnit, ReadBackSplit split) {
         int n = field.items(), nc = field.chunkCount();
+        if (split != null && split.chunks() != nc) {
+            throw new IllegalArgumentException(split.chunks() + " committed flags, not " + nc);
+        }
         if (m.length != nc * n) {
             throw new IllegalArgumentException(m.length + " weights, not " + nc * n);
         }
@@ -621,6 +682,9 @@ public final class ResonantList {
             pc.setVolition(0, s >= readout ? 1f : 0f);
             e.computeF1();
             float[] lower = pc.storage().lower().state();
+            if (split != null && s < readout) {
+                e.splitReadBack(split, m, dt, useGate, s >= onset);
+            }
             e.readBack(lower, m, dt, useGate, useH, 0);
             e.loopStep(lower, dt);
             e.kg.step(dt);

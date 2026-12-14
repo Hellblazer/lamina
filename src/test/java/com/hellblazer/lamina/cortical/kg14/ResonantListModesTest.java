@@ -3,6 +3,7 @@ package com.hellblazer.lamina.cortical.kg14;
 
 import com.hellblazer.lamina.cortical.kg14.ResonantListModes.ControlFailure;
 import com.hellblazer.lamina.cortical.listparse.ListRecall;
+import com.hellblazer.lamina.cortical.listparse.ListStore;
 import com.hellblazer.lamina.cortical.listparse.MotorParams;
 import com.hellblazer.lamina.cortical.listparse.ResonantList;
 import org.junit.jupiter.api.Test;
@@ -645,7 +646,7 @@ class ResonantListModesTest {
             b.append("\t0");
         }
         var all = new java.util.ArrayList<>(runs);
-        while (all.size() < passed * 5 * n) {
+        while (all.size() < passed * ResonantListStrict.ALL.length * n) {
             all.add(gRun(99, "G", 1000.0, false, false)); // a record at no grid delay: it makes the row complete and is read by no count
         }
         return b.append('\t').append(ResonantListStrict.encodeAll(all)).toString();
@@ -752,7 +753,7 @@ class ResonantListModesTest {
         }
         var runs = ResonantListStrict.decodeAll(row[row.length - 1]);
         int passed = Integer.parseInt(row[4]);
-        assertEquals(passed * n * ResonantListStrict.CONDS.length, runs.size(), "every passed pair is run under five conditions at every delay");
+        assertEquals(passed * n * ResonantListStrict.ALL.length, runs.size(), "every passed pair is run under five conditions and three controls at every delay");
         for (int c = 0; c < ResonantListStrict.CONDS.length; c++) {
             for (int q = 0; q < n; q++) {
                 assertEquals(ResonantListStrict.transfers(runs, ResonantListStrict.CONDS[c], ResonantListModes.GRID[q]), Integer.parseInt(row[legacy + c * n + q]), "strict " + ResonantListStrict.CONDS[c] + " delay " + q);
@@ -810,7 +811,7 @@ class ResonantListModesTest {
         var lines = Files.readAllLines(out.resolve("pairs.tsv"));
         assertEquals(ResonantListStrict.PairRun.TSV_HEADER, lines.get(0));
         String[] draw = Files.readAllLines(out.resolve("draws.tsv")).get(1).split("\t", -1);
-        assertEquals(1 + Integer.parseInt(draw[4]) * 5 * ResonantListModes.GRID.length, lines.size());
+        assertEquals(1 + Integer.parseInt(draw[4]) * ResonantListStrict.ALL.length * ResonantListModes.GRID.length, lines.size());
         for (String l : lines.subList(1, lines.size())) {
             assertEquals(ResonantListStrict.PairRun.TSV_HEADER.split("\t").length, l.split("\t", -1).length);
         }
@@ -820,12 +821,12 @@ class ResonantListModesTest {
 
     private static final int[] PP = {0}, LL = {1};
 
-    /** The per-pair records a row of {@code passed} pairs holds: five conditions at d_in and, with a late run, G at d_late. */
+    /** The per-pair records a row of {@code passed} pairs holds: five conditions and three controls at d_in and, with a late run, G at d_late. */
     private static String detailOf(int passed, boolean late) {
         var snap = ResonantListStudy.Snap.of(new float[] {.1f, .1f, 0f}, PP, LL);
         var runs = new java.util.ArrayList<ResonantListStrict.PairRun>();
         for (int k = 0; k < passed; k++) {
-            for (String c : ResonantListStrict.CONDS) {
+            for (String c : ResonantListStrict.ALL) {
                 runs.add(new ResonantListStrict.PairRun(200, k, c, 1.0, snap, snap, new int[] {0}));
             }
             if (late) {
@@ -1142,7 +1143,7 @@ class ResonantListModesTest {
         assertEquals(ResonantListModes.probeRow(p, r, GX, 2, 4), String.join("\t", java.util.Arrays.copyOf(row, ResonantListModes.PS)), "the legacy columns are the tie-counting probe at the legacy delays");
         var runs = ResonantListStrict.decodeAll(row[row.length - 1]);
         int passed = Integer.parseInt(row[4]);
-        assertEquals(passed * 5 + passed, runs.size(), "five conditions at d_in and G at d_late for every pair that passed");
+        assertEquals(passed * ResonantListStrict.ALL.length + passed, runs.size(), "five conditions and three controls at d_in and G at d_late for every pair that passed");
         assertEquals(ResonantListStrict.transfers(runs, "G", 1), Integer.parseInt(row[ResonantListModes.PS + 1]));
         assertEquals(ResonantListStrict.finalL(runs, "G", 4), Integer.parseInt(row[ResonantListModes.PS + 12]));
         assertEquals(passed, Integer.parseInt(row[ResonantListModes.PS + 14]), "late runs");
@@ -1434,5 +1435,262 @@ class ResonantListModesTest {
         assertTrue(!Files.exists(out.resolve("gx.txt")), "the stale gx.txt is gone");
         assertTrue(Files.exists(out.resolve("calibrate.txt")) && Files.exists(out.resolve("heldout-lists.tsv")), "the record is written before the stop");
         assertTrue(Files.readString(out.resolve("calibrate.txt")).contains("NO, Phase 3 stops"));
+    }
+
+    // ------------------------------------------------------------------ lamina-c5b: three reported-only controls
+
+    private static ResonantListModes.Pairs tinyPairs() {
+        return ResonantListModes.prepare(13, 5, 2, recall(), GX, SPU, true);
+    }
+
+    private static int firstPassed(ResonantListModes.Pairs p) {
+        return java.util.stream.IntStream.range(0, p.fates().length).filter(i -> p.fates()[i] == ResonantListStudy.Fate.PASSED).findFirst().orElse(-1);
+    }
+
+    /** The scoring tag names this revision, so a record of the strict grid (lamina-tud-2) is not resumed by code that reads three more conditions per pair. */
+    @Test
+    void theScoringTagNamesTheControlsRevision() {
+        assertEquals("scoring lamina-tud-3", ResonantListModes.SCORING);
+    }
+
+    /** REV: a learned row's taps on its list's cells are reversed in list order, and the support, the tap multiset, the norm, the off-list cells and the rows not learned are as they were. */
+    @Test
+    void theReversedRowsReverseTheOnListTapsOfEveryLearnedRowAndNothingElse() {
+        var p = tinyPairs();
+        float[] rev = p.reversedRows(), rows = p.rows();
+        int n = p.t().items(), changed = 0, learnedRows = 0;
+        assertEquals(rows.length, rev.length);
+        boolean[] done = new boolean[p.t().chunks()];
+        for (int i = 0; i < p.t().committed().length; i++) {
+            int[] list = p.t().lists()[i];
+            for (int c : p.t().committed()[i]) {
+                done[c] = true;
+                learnedRows++;
+                java.util.Set<Integer> onList = new java.util.HashSet<>();
+                for (int item : list) {
+                    onList.add(item);
+                }
+                for (int k = 0; k < list.length; k++) {
+                    assertEquals(rows[c * n + list[list.length - 1 - k]], rev[c * n + list[k]], 0f, "chunk " + c + " list position " + k);
+                }
+                for (int item = 0; item < n; item++) {
+                    if (!onList.contains(item)) {
+                        assertEquals(rows[c * n + item], rev[c * n + item], 0f, "off-list cell " + item + " of chunk " + c);
+                    }
+                }
+                float[] a = java.util.Arrays.copyOfRange(rows, c * n, (c + 1) * n), b = java.util.Arrays.copyOfRange(rev, c * n, (c + 1) * n);
+                float sa = 0f, sb = 0f;
+                for (int item = 0; item < n; item++) {
+                    sa += a[item];
+                    sb += b[item];
+                }
+                java.util.Arrays.sort(a);
+                java.util.Arrays.sort(b);
+                assertArrayEquals(a, b, 0f, "the multiset of taps of chunk " + c);
+                assertEquals(sa, sb, 1e-6f * Math.max(1f, sa), "the norm of chunk " + c);
+                changed += !java.util.Arrays.equals(java.util.Arrays.copyOfRange(rows, c * n, (c + 1) * n), java.util.Arrays.copyOfRange(rev, c * n, (c + 1) * n)) ? 1 : 0;
+            }
+        }
+        for (int c = 0; c < done.length; c++) {
+            if (!done[c]) {
+                assertArrayEquals(java.util.Arrays.copyOfRange(rows, c * n, (c + 1) * n), java.util.Arrays.copyOfRange(rev, c * n, (c + 1) * n), 0f, "unlearned chunk " + c);
+            }
+        }
+        assertTrue(learnedRows > 0 && changed > 0, "the control changes something: " + changed + " of " + learnedRows + " learned rows");
+    }
+
+    /** NOUNL: every chunk with no committed row reads the floor, every learned row is as stored. */
+    @Test
+    void theSilencedRowsFloorTheChunksWithNoCommittedRowAndKeepTheLearnedOnes() {
+        var p = tinyPairs();
+        float[] sil = p.unlearnedSilenced(), rows = p.rows();
+        int n = p.t().items(), unlearned = 0;
+        boolean[] learned = p.learned();
+        float floor = new ListStore(n).rows(1, true)[0];
+        for (int c = 0; c < learned.length; c++) {
+            for (int i = 0; i < n; i++) {
+                if (learned[c]) {
+                    assertEquals(rows[c * n + i], sil[c * n + i], 0f);
+                } else {
+                    assertEquals(floor, sil[c * n + i], 0f);
+                    assertTrue(rows[c * n + i] > 100 * floor, "an unlearned row starts at the initial weight, not at the floor: " + rows[c * n + i]);
+                }
+            }
+            unlearned += learned[c] ? 0 : 1;
+        }
+        assertTrue(unlearned > 0 && unlearned < learned.length, "some rows are learned and some are not");
+        int committed = 0;
+        for (int[] cs : p.t().committed()) {
+            committed += cs.length;
+        }
+        int count = 0;
+        for (boolean b : learned) {
+            count += b ? 1 : 0;
+        }
+        assertEquals(committed, count, "a chunk is learned if and only if the learner tagged it with a list of the draw");
+    }
+
+    /** Each control's record is that control's own probe: NOFINAL with no final item, REV on the reversed rows, NOUNL on the silenced rows, all on G at the same clock; the split is the probe's own. */
+    @Test
+    void eachControlsRecordIsItsOwnProbeOnG() {
+        var r = recall();
+        var p = tinyPairs();
+        int k = firstPassed(p);
+        org.junit.jupiter.api.Assumptions.assumeTrue(k >= 0, "a tiny draw with a pair that passed the screen");
+        var arms = ResonantListModes.conditions(r, GX);
+        var g = arms[0];
+        var f = p.t().frozen();
+        int[] prefix = p.draw().prefixes()[k];
+        var want = new java.util.LinkedHashMap<String, ResonantList.PerformedProbe>();
+        want.put("NOFINAL", g.probePerformed(f, p.rows(), prefix, -1, 1, p.spu()));
+        want.put("REV", g.probePerformed(f, p.reversedRows(), prefix, p.finalItem(k), 1, p.spu()));
+        want.put("NOUNL", g.probePerformed(f, p.unlearnedSilenced(), prefix, p.finalItem(k), 1, p.spu()));
+        var base = ResonantListModes.probeRun(arms, p, k, "G", 1);
+        boolean[] differs = new boolean[1];
+        for (var e : want.entrySet()) {
+            var got = ResonantListModes.probeRun(arms, p, k, e.getKey(), 1);
+            var expect = ResonantListModes.pairRun(p, k, e.getKey(), 1, e.getValue());
+            assertEquals(expect.onset(), got.onset(), e.getKey() + " onset");
+            assertEquals(expect.readout(), got.readout(), e.getKey() + " readout");
+            assertArrayEquals(expect.performed(), got.performed(), e.getKey() + " motor order");
+            assertEquals(e.getKey(), got.cond());
+            assertEquals(1.0, got.delay(), 0.0);
+            assertTrue(got.split() != null && got.split().length == 4, e.getKey() + " carries the read-back split");
+            differs[0] |= !got.readout().equals(base.readout()) || !got.onset().equals(base.onset()) || !java.util.Arrays.equals(got.split(), base.split());
+        }
+        assertTrue(differs[0], "at least one control reads differently from G on this pair");
+        var noFinal = ResonantListModes.probeRun(arms, p, k, "NOFINAL", 1);
+        assertEquals(base.onset(), noFinal.onset(), "the final item has not come at its onset");
+        assertEquals(base.split()[0], noFinal.split()[0], 0.0, "nor in the current before it");
+        assertEquals(base.split()[1], noFinal.split()[1], 0.0);
+        var noUnlearned = ResonantListModes.probeRun(arms, p, k, "NOUNL", 1);
+        assertTrue(noUnlearned.split()[1] < 1e-6 * Math.max(1e-300, base.split()[1]) + 1e-12 && noUnlearned.split()[3] < 1e-6 * Math.max(1e-300, base.split()[3]) + 1e-12,
+                   "the rest's current is nil under NOUNL: " + java.util.Arrays.toString(noUnlearned.split()) + " against " + java.util.Arrays.toString(base.split()));
+        assertTrue(base.split()[1] > 0 || base.split()[3] > 0, "and the rest's current under G is not nil: " + java.util.Arrays.toString(base.split()));
+        assertThrows(IllegalArgumentException.class, () -> ResonantListModes.probeCond(arms, p, k, "NOSUCH", 1, null));
+    }
+
+    /** The grid's and the probe's rows hold the three controls' records beside the five conditions', each the control's own probe. */
+    @Test
+    void theGridRowsAndTheProbeRowsHoldTheControlRecords() {
+        var r = recall();
+        var p = tinyPairs();
+        int k = firstPassed(p);
+        org.junit.jupiter.api.Assumptions.assumeTrue(k >= 0, "a tiny draw with a pair that passed the screen");
+        var arms = ResonantListModes.conditions(r, GX);
+        var grid = ResonantListStrict.decodeAll(ResonantListModes.gridRow(p, r, GX).split("\t", -1)[ResonantListModes.gridHeaderFull().split("\t").length - 1]);
+        for (String c : ResonantListStrict.CONTROLS) {
+            for (double d : ResonantListModes.GRID) {
+                assertEquals(ResonantListStrict.at(grid, "G", d).size(), ResonantListStrict.at(grid, c, d).size(), c + " is run on every pair G is run on, at delay " + d);
+            }
+            var got = ResonantListStrict.at(grid, c, 2).stream().filter(x -> x.pair() == k).findFirst().orElseThrow();
+            var want = ResonantListModes.probeRun(arms, p, k, c, 2);
+            assertEquals(want.onset(), got.onset(), c);
+            assertEquals(want.readout(), got.readout(), c);
+            assertArrayEquals(want.split(), got.split(), 0.0, c + " split");
+        }
+        String probe = ResonantListModes.probeRowFull(p, r, GX, 1, 4, 1, 4);
+        var runs = ResonantListStrict.decodeAll(probe.split("\t", -1)[probe.split("\t", -1).length - 1]);
+        int passed = Integer.parseInt(probe.split("\t", -1)[4]);
+        assertEquals(passed * ResonantListStrict.ALL.length + passed, runs.size());
+        for (String c : ResonantListStrict.CONTROLS) {
+            assertEquals(passed, ResonantListStrict.at(runs, c, 1).size(), c + " at d_in");
+            assertEquals(0, ResonantListStrict.at(runs, c, 4).size(), c + " is not run at d_late: it is read at d_in only");
+        }
+        assertEquals(passed, ResonantListStrict.at(runs, "G", 4).size());
+    }
+
+    /** A probe row's detail with {@code passed} pairs, with the controls' records transferring everywhere or nowhere and carrying the given split. */
+    private static String detailWithControls(int passed, boolean late, boolean controlsTransfer, double split) {
+        var none = ResonantListStudy.Snap.of(new float[] {.1f, .1f, 0f}, PP, LL);
+        var good = ResonantListStudy.Snap.of(new float[] {.8f, .1f, 0f}, PP, LL);
+        var win = ResonantListStudy.Snap.of(new float[] {.1f, .8f, 0f}, PP, LL);
+        var runs = new java.util.ArrayList<ResonantListStrict.PairRun>();
+        for (int k = 0; k < passed; k++) {
+            for (String c : ResonantListStrict.ALL) {
+                boolean control = java.util.Arrays.asList(ResonantListStrict.CONTROLS).contains(c);
+                runs.add(control ? new ResonantListStrict.PairRun(200, k, c, 1.0, controlsTransfer ? good : none, controlsTransfer ? win : none, new int[] {0}, new double[] {split, split, split, split})
+                                 : new ResonantListStrict.PairRun(200, k, c, 1.0, none, none, new int[] {0}));
+            }
+            if (late) {
+                runs.add(new ResonantListStrict.PairRun(200, k, "G", 8.0, none, none, new int[] {0}));
+            }
+        }
+        return passed == 0 ? "-" : ResonantListStrict.encodeAll(runs);
+    }
+
+    private static String withDetail(String row, String detail) {
+        int at = row.lastIndexOf('\t');
+        return row.substring(0, at + 1) + detail;
+    }
+
+    /** No outcome, count, interval, closure or decision reads a control: the scored look is the same text whatever the three controls recorded. */
+    @Test
+    void theOutcomeAndTheLookAreUnchangedByAnyValueOfTheThreeControls(@TempDir Path out) throws Exception {
+        String base = probeRowOf(200, N, 0, 0, N, 0, N, 0, 0, N, "same");
+        double[][] cases = {{0, 0}, {1, 1}, {1, 1e6}};
+        String ref = null;
+        for (int c = 0; c < cases.length; c++) {
+            String row = withDetail(base, detailWithControls(N, true, cases[c][0] == 1, cases[c][1]));
+            var judge = ResonantListModes.probeJudgeBoth(out.resolve("c" + c), N, 1, 1, 1.0, 8.0, 1.0, 8.0);
+            var look = judge.judge(java.util.Collections.singletonList(row.split("\t", -1)), 1);
+            if (ref == null) {
+                ref = look.text() + "|" + look.decision();
+            } else {
+                assertEquals(ref, look.text() + "|" + look.decision(), "controls case " + c);
+            }
+        }
+        assertTrue(ref.contains("outcome T1"), ref);
+        // the strict counts the reports and the numeric columns read are those of the five conditions: a control that transfers everywhere changes none of them
+        var rowsA = java.util.Collections.singletonList(withDetail(base, detailWithControls(N, true, false, 0)).split("\t", -1));
+        var rowsB = java.util.Collections.singletonList(withDetail(base, detailWithControls(N, true, true, 5)).split("\t", -1));
+        String a = ResonantListModes.probeReportStrict(rowsA, 1.0, 8.0), b = ResonantListModes.probeReportStrict(rowsB, 1.0, 8.0);
+        String marker = "the three controls of lamina-c5b";
+        assertTrue(a.contains(marker) && b.contains(marker), "the report carries the controls");
+        assertEquals(a.substring(0, a.indexOf(marker)), b.substring(0, b.indexOf(marker)), "everything before the controls is the five conditions' and is the same");
+        assertTrue(!a.equals(b), "the controls text itself differs");
+        assertTrue(b.contains("NOFINAL (run " + N + ") early-P " + N + ", final-L " + N + ", transfer " + N), b);
+        assertTrue(a.contains("NOFINAL (run " + N + ") early-P 0, final-L 0, transfer 0"), a);
+    }
+
+    /** A row with the five conditions' records and none of the controls' is refused, as a truncated row is: the detail holds the records the passed pairs make, controls included. */
+    @Test
+    void aRowWithoutTheControlRecordsIsRefused(@TempDir Path out) {
+        String base = probeRowOf(200, N, 0, 0, N, 0, N, 0, 0, N, "same");
+        var snap = ResonantListStudy.Snap.of(new float[] {.1f, .1f, 0f}, PP, LL);
+        var runs = new java.util.ArrayList<ResonantListStrict.PairRun>();
+        for (int k = 0; k < N; k++) {
+            for (String c : ResonantListStrict.CONDS) {
+                runs.add(new ResonantListStrict.PairRun(200, k, c, 1.0, snap, snap, new int[] {0}));
+            }
+            runs.add(new ResonantListStrict.PairRun(200, k, "G", 8.0, snap, snap, new int[] {0}));
+        }
+        String[] row = withDetail(base, ResonantListStrict.encodeAll(runs)).split("\t", -1);
+        var judge = ResonantListModes.probeJudgeBoth(out, N, 1, 1, 1.0, 8.0, 1.0, 8.0);
+        var e = assertThrows(ControlFailure.class, () -> judge.judge(java.util.Collections.singletonList(row), 1));
+        assertTrue(e.getMessage().contains("pair records"), e.getMessage());
+        String[] gridRow = strictRow(new int[8], java.util.List.of(), 0, 1).split("\t", -1);
+        gridRow[gridRow.length - 1] = ResonantListStrict.encodeAll(java.util.stream.IntStream.range(0, 5 * ResonantListModes.GRID.length).mapToObj(i -> gRun(0, ResonantListStrict.CONDS[i % 5], 1000.0, false, false)).toList());
+        assertThrows(ControlFailure.class, () -> ResonantListModes.gridReportStrict(java.util.Collections.singletonList(gridRow)));
+    }
+
+    /** The grid report and the scored run's strict-report.txt print the controls, with what they cannot show, and the grid's decisions are those of G alone. */
+    @Test
+    void theGridReportAndTheStrictReportPrintTheControls() {
+        java.util.List<ResonantListStrict.PairRun> runs = new java.util.ArrayList<>(scenario());
+        for (double d : ResonantListModes.GRID) {
+            for (int k = 0; k < 3; k++) {
+                for (String c : ResonantListStrict.CONTROLS) {
+                    runs.add(gRun(k, c, d, true, false));
+                }
+            }
+        }
+        String withControls = ResonantListModes.gridReportStrict(java.util.Collections.singletonList(strictRow(new int[] {3, 3, 3, 3, 1, 0, 0, 0}, runs, 0, 3).split("\t", -1)));
+        String without = ResonantListModes.gridReportStrict(java.util.Collections.singletonList(strictRow(new int[] {3, 3, 3, 3, 1, 0, 0, 0}, scenario(), 0, 3).split("\t", -1)));
+        String marker = "the three controls of lamina-c5b";
+        assertTrue(withControls.contains(marker) && withControls.contains("declared on 2026-12-13 after this grid's draws were launched and before its output was read"), withControls);
+        assertEquals(without.substring(0, without.indexOf(marker)), withControls.substring(0, withControls.indexOf(marker)), "d_in, d_late and every other line are the same with or without the controls' records");
+        assertTrue(withControls.contains("controls at delay 0.0, reported only, of 3 pairs run") && withControls.contains("NOFINAL (run 3) early-P 3, final-L 0, transfer 0"), withControls);
+        assertTrue(without.contains("NOFINAL not run") && without.contains("REV not run") && without.contains("NOUNL not run") && !without.contains("NOFINAL (run 0)"), "no control record is not run, not a zero: " + without);
     }
 }
