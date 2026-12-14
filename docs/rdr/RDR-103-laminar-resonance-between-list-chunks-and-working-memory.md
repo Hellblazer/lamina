@@ -421,7 +421,7 @@ thing from KD 13, the H factor.
 
 ### Pre-declared criteria
 
-Declared before any run, except for the revision of criterion (c) of 2026-12-13 below, which was made after one run had been launched and stopped unread. A
+Declared before any run, except for the revision of criterion (c) of 2026-12-13 below, which was made after one run had been launched and stopped unread, and the three reported-only controls below, declared on 2026-12-13 after a second grid (tag lamina-tud-2) was launched and before its output was read. A
 criterion that changes after data are in is reported under both the old and the new form, and the change needs a revision of this RDR. Each criterion states
 what must be present and what must be absent. The passages of criterion (c) that state its scoring (the readout, the delays, the present and absent
 counts, the outcomes) are the declared form: the strict form decides, see the revision below. The screen, (c-ii) and (c-iii) use the tie-counting winner
@@ -527,7 +527,7 @@ closure is that L loses.
 When it was made. One probe-grid run was launched under the declared scoring and stopped before it was scored. The local log
 `lab-out/list-resonance-probe-grid.log` was created at 09:11:18 PST on 2026-12-13, was last written at 11:04:04 PST, and ends "interrupted (exit 130)". The first
 launch refused (GX was not forwarded); the second ran. Its output is unread and unfetched: that log, and any partial rows on the host it ran on, are the unread
-output. This revision is therefore not one made before any data existed. No grid result and no scored (c) result of either reading had been seen when it was
+output. This revision is therefore not one made before any data existed. The three reported-only controls (lamina-c5b) are a later addition of the same day: they were declared after a second strict grid (tag lamina-tud-2) was launched and before its output was read, and that grid does not contain them. No grid result and no scored (c) result of either reading had been seen when it was
 written. One fixture draw, seed 11 on spike C's pairs with one pair, is read in the harness's tests to check that a pair passes the screen; it is not a grid
 or scored result. Under the rule above (a criterion that changes after data are in is reported under both forms) the revision is an addition beside the
 declared forms, and both are reported. The strict reading decides; the declared reading is reported beside it. Details and the harness are in
@@ -562,17 +562,22 @@ declared forms, and both are reported. The strict reading decides; the declared 
   (the read-back's gate held at 0). With C1 and C0 they give the pairs that switch between conditions and C1's cross-tab of early P by final L. T1's claim is
   that the takeover depends jointly on z_J, on the self term and on the read-back together; self-only and read-back removed are descriptive and are read by no
   rule or claim.
-- Three controls beside G (lamina-c5b), reported only and read by no outcome rule, claim, count, d_in or d_late; declared on 2026-12-13, after the strict grid (scoring
-  tag lamina-tud-2) was launched and before its output was read. That grid does not contain them; they run in the scored probe (tag lamina-tud-3) and in a later grid
-  pass only if one is made, on the same pairs, at the same delays and clock as G. NOFINAL: G with no final item presented, so a readout attributed to L without its
-  distinguishing item is visible; it cannot show which final item is required, nor separate stimulation from content. REV: G with the read-back of every learned row
-  delivered in reverse item order over the same item cells (support, tap multiset, norm, off-list cells, unlearned rows, gates, initial state and W as in G); it asks
-  whether the stored gradient matters, through the whole loop, and cannot separate expectation from changed loop dynamics. NOUNL: G with the rows of chunks that have no
-  committed row forced to the floor of a tap, beside the read-back current into layer 6 split by source (committed rows and the rest) before and after the final item's
-  onset, for every condition; the split is the current before the shunt, not the drive that reaches Y, and a drop under NOUNL does not by itself show a role for
-  unlearned feedback because the total current also falls. Each pair has a record per control (`pairs.tsv`, the detail column), and the scoring tag is bumped. The
-  results are conditional on the supervised chunk assignment of training. No kernel, term or layer changes, so no K-record: the split is a recorder
-  (`ResonantList.ReadBackSplit`, null by default and bit-identical to the default path when null).
+- Three controls beside G (lamina-c5b), reported only and read by no outcome rule, claim, count, d_in or d_late; declared on 2026-12-13, after the grid under tag
+  lamina-tud-2 was launched and before its output was read. That grid does not contain them; they run in the scored probe (tag lamina-tud-3) and in a later grid
+  pass only if one is made, on the same pairs, at the same delays and clock as G, from the same frozen field and weights; the rows are G's except where the control
+  changes them. NOFINAL: G with no final item presented, so a readout attributed to L without its distinguishing item is visible; it cannot show which final item is
+  required, nor separate stimulation from content. REV: G with the read-back of every learned row delivered in reverse item order over the same item cells (support,
+  tap multiset, norm, off-list cells, unlearned rows, gates, initial state and W as in G); a chunk tagged with two lists is reversed under the later list, as the store
+  holds the later list's row. It asks whether the stored gradient matters, through the whole loop, and cannot separate expectation from changed loop dynamics. NOUNL:
+  G with the rows of chunks that have no committed row forced to `ListStore.TAP_FLOOR` = 1e-12, against the .001 of an untrained tap. Beside them, for every condition
+  and recorded per pair, the read-back into layer 6 split by source (committed rows and the rest) and by phase (before and after the final item's onset), in two forms
+  that are not the same quantity: the current before the shunt and the H factor, `sum dt f1 z M`, which overstates what reaches Y, and the drive the step applies,
+  `sum dt f1 z (1 - Y) H(Y) M`, which is what the read-back adds to Y. z is the chunk's gate under G, C1 and the controls, the forced read-back gate under SELF and
+  NORB, and absent under C0, where the gate is off. The report prints both forms, labelled, for G and the three controls. A drop under NOUNL does not by itself show a
+  role for unlearned feedback because the total current also falls. A readout in a control that is missing or not finite is T0 like any readout, which is the one way
+  a control can end a run. Each pair has a record per control (`pairs.tsv`, the detail column), and the scoring tag is bumped. The results are conditional on the
+  supervised chunk assignment of training. No kernel, term or layer changes, so no K-record: the split is a recorder (`ResonantList.ReadBackSplit`, null by default
+  and bit-identical to the default path when null).
 - The b1 control. It runs in bar arm a2 only. A matched store with the read-back forced to zero, learned on the same lists in the same order and steps, and per
   row the change of Y and of the tap when the read-back is removed from one presentation on the finished rows. Every row is counted once: row changed, Y
   delivered with the row unchanged, no Y delivered. "Changed" is a bitwise comparison with the matched store's row; the largest tap difference between the
@@ -1085,3 +1090,4 @@ Each is a choice that the sources do not settle. The recommendation is the desig
 - 2026-12-13 (third revision, before any grid or scored result had been seen; the same stopped and unread probe-grid run, log 09:11:18 to 11:04:04 PST): T1 requires at least one foil run, so with the rule MET, (c-i) to (c-iii) zero, the closure holding and no foil run the outcome is T1w and (c-iii) reads "no foil run, no evidence"; the same no-evidence text wherever a count would be over no run, under both readings; the .10 closure bar marked as an engineering choice mirroring the .90 bar (lamina-tud). The README table gains a foil-evidence column (90 combinations). Status unchanged.
 - 2026-12-13: the b1 store text names the stored row as the time mean of Y, eq 8's limit as a2 goes to 0, and not its endpoint at the printed a2 = 1 (lamina-i8p; the erratum of RDR-102 has the figures). No decision and no criterion changed; every result here is on mean rows.
 - 2026-12-13: three reported-only controls added beside G (lamina-c5b): final item omitted, read-back in reverse item order, rows with no committed row silenced with the read-back current split by source; declared after the strict grid was launched and before its output was read; the grid under tag lamina-tud-2 does not contain them. No criterion, outcome or count reads them.
+- 2026-12-14: controls text revised after review (lamina-c5b): the read-back split is recorded in two forms, the current before the shunt and the H factor and the drive applied to Y; the controls' declaration is placed after the grid under tag lamina-tud-2 and named beside the stopped run as an exception to "declared before any run"; the nonfinite readout, the floor of NOUNL, REV on a chunk with two lists and the z of the split are stated. No criterion, outcome or count reads the controls.

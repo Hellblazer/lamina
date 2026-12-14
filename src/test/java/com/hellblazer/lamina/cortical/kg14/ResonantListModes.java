@@ -1046,7 +1046,8 @@ final class ResonantListModes {
     /** {@link #pairRun} with the read-back split the probe recorded (null for none). */
     static ResonantListStrict.PairRun pairRun(Pairs p, int k, String cond, double delay, ResonantList.PerformedProbe pp, ResonantList.ReadBackSplit split) {
         int[] cp = p.chunksOfP(k), cl = p.chunksOfL(k);
-        double[] sp = split == null ? null : new double[] {split.committedBefore(), split.restBefore(), split.committedAfter(), split.restAfter()};
+        double[] sp = split == null ? null : new double[] {split.committedBefore(), split.restBefore(), split.committedAfter(), split.restAfter(),
+                                                          split.appliedCommittedBefore(), split.appliedRestBefore(), split.appliedCommittedAfter(), split.appliedRestAfter()};
         return new ResonantListStrict.PairRun(Math.toIntExact(p.draw().seed()), k, cond, delay, ResonantListStudy.Snap.of(pp.probed().atOnset().c(), cp, cl),
                                               ResonantListStudy.Snap.of(pp.probed().atReadout().c(), cp, cl), pp.performed(), sp);
     }
@@ -1230,7 +1231,7 @@ final class ResonantListModes {
             t.append(String.format(Locale.ROOT, "G only, at delay %s, onset class by readout class (%d pairs run):%n%s", GRID[q], ResonantListStrict.at(runs, "G", GRID[q]).size(),
                                    ResonantListStrict.lateTable(ResonantListStrict.at(runs, "G", GRID[q]))));
         }
-        t.append("the three controls of lamina-c5b (reported only; no outcome, claim, d_in or d_late reads them; declared on 2026-12-13 after this grid's draws were launched and before its output was read)\n");
+        t.append("the three controls of lamina-c5b (reported only; no outcome, claim, d_in or d_late reads them; declared on 2026-12-13 after the grid under tag lamina-tud-2 was launched and before its output was read; that grid does not contain them)\n");
         for (int q = 0; q < n; q++) {
             t.append(ResonantListStrict.controlsText(runs, GRID[q]));
         }
@@ -1608,7 +1609,7 @@ final class ResonantListModes {
             t.append(String.format(Locale.ROOT, "%s early-P by final-L: both %d, P only %d, L only %d, neither %d%n", c, cap[0], cap[1], cap[2], cap[3]));
         }
         t.append("G only, at d_in, onset class by readout class:\n").append(ResonantListStrict.lateTable(ResonantListStrict.at(runs, "G", sIn)));
-        t.append("the three controls of lamina-c5b (reported only; no outcome, claim, d_in or d_late reads them; declared on 2026-12-13 after the strict grid was launched and before its output was read)\n");
+        t.append("the three controls of lamina-c5b (reported only; no outcome, claim, d_in or d_late reads them; declared on 2026-12-13 after the grid under tag lamina-tud-2 was launched and before its output was read; that grid does not contain them)\n");
         t.append(ResonantListStrict.controlsText(runs, sIn));
         if (sLate < 0) {
             t.append(String.format(Locale.ROOT, "no d_late in the grid: (c-iv) was not run; eligible pairs %d, run 0: closure not tested, no evidence about the late window%n", passed));

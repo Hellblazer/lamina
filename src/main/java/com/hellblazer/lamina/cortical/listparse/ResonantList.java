@@ -83,11 +83,16 @@ public final class ResonantList {
      * Study lever (lamina-c5b, RDR-103's reported-only controls), off unless passed to {@link #probePerformed}: the read-back current into layer 6,
      * {@code sum_i sum_J f1(c_J) z_J M_Ji} (the term of eq 3 before the shunt and the H factor), integrated over time with {@code dt}, split by the source
      * chunk J into the chunks that {@code committed} names (those with a committed row) and every other chunk, and in two phases: before the final item's onset
-     * (the prefix and the delay) and from the onset to the second reading. It only reads: the run is the run without it, bit for bit.
+     * (the prefix and the delay) and from the onset to the second reading. Beside it, the same split of the drive the step applies: the current after
+     * the shunt {@code (1 - Y_i)} and the H factor {@code H(Y_i)}, which is what the step adds to {@code Y_i}, summed over the items. The first four are the
+     * current before the shunt and H; the applied four are exactly the sum over the items of the increment of Y that the read-back makes. The steps counted
+     * in each phase are kept. It only reads: the run is the run without it, bit for bit.
      */
     public static final class ReadBackSplit {
         private final boolean[] committed;
         private double committedBefore, restBefore, committedAfter, restAfter;
+        private double appliedCommittedBefore, appliedRestBefore, appliedCommittedAfter, appliedRestAfter;
+        private long stepsBefore, stepsAfter;
 
         /** @param committed for each chunk of the field, whether it has a committed row */
         public ReadBackSplit(boolean[] committed) {
@@ -102,19 +107,45 @@ public final class ResonantList {
 
         public double restAfter() { return restAfter; }
 
+        /** The drive after the shunt and H, by the same sources and phases ({@code Σ_i dt (1 - Y_i) H(Y_i) f1 z M_Ji}); what the step adds to Y. */
+        public double appliedCommittedBefore() { return appliedCommittedBefore; }
+
+        public double appliedRestBefore() { return appliedRestBefore; }
+
+        public double appliedCommittedAfter() { return appliedCommittedAfter; }
+
+        public double appliedRestAfter() { return appliedRestAfter; }
+
+        /** The steps recorded before the final item's onset and from it to the second reading. */
+        public long stepsBefore() { return stepsBefore; }
+
+        public long stepsAfter() { return stepsAfter; }
+
         int chunks() { return committed.length; }
 
-        void add(int chunk, boolean after, double current) {
+        void countStep(boolean after) {
+            if (after) {
+                stepsAfter++;
+            } else {
+                stepsBefore++;
+            }
+        }
+
+        void add(int chunk, boolean after, double current, double applied) {
             if (committed[chunk]) {
                 if (after) {
                     committedAfter += current;
+                    appliedCommittedAfter += applied;
                 } else {
                     committedBefore += current;
+                    appliedCommittedBefore += applied;
                 }
             } else if (after) {
                 restAfter += current;
+                appliedRestAfter += applied;
             } else {
                 restBefore += current;
+                appliedRestBefore += applied;
             }
         }
     }
@@ -245,7 +276,7 @@ public final class ResonantList {
     }
 
     /** KG14's field with the loop's gates Z^X and the lists of active chunks, for {@code batch} members. */
-    private final class Engine {
+    final class Engine { // package-private for the tests of the read-back split (lamina-c5b)
         final Kg14Circuit kg;
         final int batch, items, nc;
         private final Loop loop;
@@ -303,16 +334,26 @@ public final class ResonantList {
             }
         }
 
-        /** {@link ReadBackSplit}: member 0's read-back current of this step, by source chunk, from the chunk cells and f1 of {@link #computeF1} (reads only). */
-        void splitReadBack(ReadBackSplit split, float[] m, float dt, boolean useGate, boolean after) {
+        /**
+         * {@link ReadBackSplit}: member 0's read-back of this step, by source chunk, from the chunk cells and f1 of {@link #computeF1} and the Y that
+         * {@link #readBack} is about to update (reads only; call it before {@code readBack}). The current is {@code dt f1 z Σ_i M_Ji}; the applied drive is
+         * {@code dt f1 z Σ_i (1 - Y_i) [H(Y_i)] M_Ji}, the form of {@code readBack}, so that summed over the sources it is the sum of the increments of Y.
+         */
+        void splitReadBack(ReadBackSplit split, float[] lower, float[] m, float dt, boolean useGate, boolean useH, boolean after) {
+            int yAt = items * batch;
+            split.countStep(after);
             for (int q = 0; q < actCount[0]; q++) {
                 int j = act[0][q];
                 float w = useGate ? f1[0][q] * gateOf(j, 0) : f1[0][q];
-                float sum = 0f;
+                double sum = 0.0, applied = 0.0;
                 for (int i = 0; i < items; i++) {
-                    sum += m[j * items + i];
+                    float mji = m[j * items + i];
+                    float y = lower[yAt + i * batch];
+                    sum += mji;
+                    float room = 1f - y;
+                    applied += (useH ? room * Kernels.heaviside(y) : room) * (double) mji;
                 }
-                split.add(j, after, (double) dt * w * sum);
+                split.add(j, after, (double) dt * w * sum, (double) dt * w * applied);
             }
         }
 
@@ -458,8 +499,8 @@ public final class ResonantList {
 
     /**
      * Present {@code list} from rest to LIST PARSE with the options of this run and the rows {@code m} in place ({@code [chunk][item]}, as
-     * {@link ListStore#rows}), and return the row of the committed chunk {@code chunk}: the gate-weighted time average of Y over {@code window}, the fixed
-     * point of eq 8 under the commitment gate, as {@link ListStore#learn} sets it, floored at {@link ListStore#TAP_FLOOR}. The loop runs through the
+     * {@link ListStore#rows}), and return the row of the committed chunk {@code chunk}: the gate-weighted time average of Y over {@code window}, eq 8's
+     * limit as {@code a2} goes to 0 under the commitment gate (RDR-102 erratum), as {@link ListStore#learn} sets it, floored at {@link ListStore#TAP_FLOOR}. The loop runs through the
      * presentation, KG14's own item layers get no input, and the read-back of every chunk enters layer 6 as the options say. One presentation: the passes
      * to a settled row belong to the caller.
      *
@@ -653,6 +694,17 @@ public final class ResonantList {
 
     /** {@link #probePerformed} with the read-back current of the steps up to the second reading recorded in {@code split} (null records nothing and adds no work to the step). */
     public PerformedProbe probePerformed(Kg14Description field, float[] m, int[] prefix, int finalItem, double delay, int stepsPerUnit, ReadBackSplit split) {
+        return probePerformed(field, m, prefix, finalItem, delay, stepsPerUnit, split, SETTLE_UNITS, null);
+    }
+
+    /** A per-step observer of a probe (lamina-4bx): the step just taken, KG14's chunk-layer state (c, then the chunk gates when they are on), the loop's gates Z^X and layer 4's state. Null by default; it reads and changes nothing. */
+    public interface StepTrace {
+        void at(long step, float[] chunkState, float[] zx, float[] lower);
+    }
+
+    /** {@link #probePerformed(Kg14Description, float[], int[], int, double, int, ReadBackSplit)} with the readout {@code settleUnits} after the final item's onset and an observer of each step. */
+    public PerformedProbe probePerformed(Kg14Description field, float[] m, int[] prefix, int finalItem, double delay, int stepsPerUnit, ReadBackSplit split, int settleUnits,
+                                         StepTrace trace) {
         int n = field.items(), nc = field.chunkCount();
         if (split != null && split.chunks() != nc) {
             throw new IllegalArgumentException(split.chunks() + " committed flags, not " + nc);
@@ -664,7 +716,7 @@ public final class ResonantList {
         pc.reset();
         var e = new Engine(field, 1);
         var protocol = new ListParseProtocol(prefix, ListParseProtocol.AMPLITUDE, ListParseProtocol.DURATION, ListParseProtocol.IOI, stepsPerUnit);
-        long onset = protocol.steps() + Math.round(delay * stepsPerUnit), readout = onset + (long) SETTLE_UNITS * stepsPerUnit;
+        long onset = protocol.steps() + Math.round(delay * stepsPerUnit), readout = onset + (long) settleUnits * stepsPerUnit;
         float performUnits = recall.runUnits() > 0 ? recall.runUnits() : 12f * 5 + 40f; // engineering: ListRecall.run's margin for a list of 5
         long end = readout + Math.round((double) performUnits * stepsPerUnit);
         long pulse = (long) ListParseProtocol.DURATION * stepsPerUnit;
@@ -683,12 +735,15 @@ public final class ResonantList {
             e.computeF1();
             float[] lower = pc.storage().lower().state();
             if (split != null && s < readout) {
-                e.splitReadBack(split, m, dt, useGate, s >= onset);
+                e.splitReadBack(split, lower, m, dt, useGate, useH, s >= onset);
             }
             e.readBack(lower, m, dt, useGate, useH, 0);
             e.loopStep(lower, dt);
             e.kg.step(dt);
             pc.step(dt);
+            if (trace != null) {
+                trace.at(s + 1, e.kg.upper().state(), e.zx, pc.storage().lower().state());
+            }
             if (s + 1 == onset) {
                 first = reading(e, 0, s + 1);
             }

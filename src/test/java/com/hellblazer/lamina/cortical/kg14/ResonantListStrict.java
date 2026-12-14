@@ -32,13 +32,20 @@ final class ResonantListStrict {
     /** Every condition a pair is run under, in record order: the five, then the three controls. */
     static final String[] ALL = {"G", "C1", "C0", "SELF", "NORB", "NOFINAL", "REV", "NOUNL"};
 
-    /** The number of values of a read-back split: committed rows and the rest, before the final item's onset and from it to the readout. */
-    static final int SPLIT = 4;
+    /** The number of values of one read-back split: committed rows and the rest, before the final item's onset and from it to the readout. */
+    static final int PART = 4;
+
+    /**
+     * The values of a record's read-back: the {@link #PART} of the current before the shunt and the H factor, then the {@link #PART} of the drive the step applies (after
+     * them: what is added to Y). The two are not the same quantity.
+     */
+    static final int SPLIT = 2 * PART;
 
     /**
      * What one probe of one pair under one condition read: the two snapshots, the order the motor side performed, and the read-back current into layer 6 integrated over
-     * time units by source ({@code split}: committed rows then the rest before the final item's onset, then committed rows then the rest from the onset to the readout;
-     * null when it was not recorded). The split is a reported number: no rule reads it.
+     * time units by source ({@code split}: committed rows then the rest before the final item's onset, then committed rows then the rest from the onset to the readout,
+     * first as the current before the shunt and the H factor, then the same four as the drive applied to Y after them; null when it was not recorded). The split is a
+     * reported number: no rule reads it.
      */
     record PairRun(int seed, int pair, String cond, double delay, Snap onset, Snap readout, int[] performed, double[] split) {
 
@@ -67,15 +74,22 @@ final class ResonantListStrict {
                                Double.toString(readout.mP()), Double.toString(readout.mL()), Double.toString(readout.mOther()), motor(performed), splitText(split));
         }
 
+        /** The fields of a record: the eleven of a record made before the split existed, or those and the split. */
+        static final int OLD_FIELDS = 11, FIELDS = 12;
+
         static PairRun decode(String s) {
             String[] f = s.split(",", -1);
+            if (f.length != OLD_FIELDS && f.length != FIELDS) {
+                throw new IllegalArgumentException("a record of " + f.length + " fields, not " + OLD_FIELDS + " or " + FIELDS + ": " + s);
+            }
             return new PairRun(Integer.parseInt(f[0]), Integer.parseInt(f[1]), f[2], Double.parseDouble(f[3]), new Snap(Double.parseDouble(f[4]), Double.parseDouble(f[5]), Double.parseDouble(f[6])),
-                               new Snap(Double.parseDouble(f[7]), Double.parseDouble(f[8]), Double.parseDouble(f[9])), parseMotor(f[10]), f.length > 11 ? parseSplit(f[11]) : null);
+                               new Snap(Double.parseDouble(f[7]), Double.parseDouble(f[8]), Double.parseDouble(f[9])), parseMotor(f[10]), f.length == FIELDS ? parseSplit(f[11]) : null);
         }
 
         static final String TSV_HEADER = "seed\tpair\tcond\tdelay\tstrict_early_P\tstrict_final_L\tonset_class\treadout_class\tonset_max_P\tonset_max_L\tonset_max_other\tonset_margin_P\t"
                                          + "readout_max_P\treadout_max_L\treadout_max_other\treadout_margin_L\tmotor_order\t"
-                                         + "readback_committed_before\treadback_rest_before\treadback_committed_after\treadback_rest_after";
+                                         + "current_before_shunt_committed_before\tcurrent_before_shunt_rest_before\tcurrent_before_shunt_committed_after\tcurrent_before_shunt_rest_after\t"
+                                         + "applied_to_Y_committed_before\tapplied_to_Y_rest_before\tapplied_to_Y_committed_after\tapplied_to_Y_rest_after";
 
         /** One line of {@code pairs.tsv}: the columns of README "Readings fixed after acceptance" (the per-pair record). */
         String tsv() {
@@ -84,7 +98,7 @@ final class ResonantListStrict {
         }
     }
 
-    /** The text form of a split inside a record: four values joined by a vertical bar, or "-" for none. */
+    /** The text form of a split inside a record: its {@link #SPLIT} values joined by a vertical bar, or "-" for none. */
     static String splitText(double[] split) {
         if (split == null) {
             return "-";
@@ -100,9 +114,13 @@ final class ResonantListStrict {
         return s.equals("-") ? null : Arrays.stream(s.split("\\|")).mapToDouble(Double::parseDouble).toArray();
     }
 
-    /** The four split columns of a line of pairs.tsv: the values, or NA where the split was not recorded. */
+    /** The split columns of a line of pairs.tsv, {@link #SPLIT} of them: the values, or NA where the split was not recorded. */
     static String splitTsv(double[] split) {
-        return split == null ? String.join("\t", "NA", "NA", "NA", "NA") : String.format(Locale.ROOT, "%s\t%s\t%s\t%s", split[0], split[1], split[2], split[3]);
+        String[] cells = new String[SPLIT];
+        for (int i = 0; i < SPLIT; i++) {
+            cells[i] = split == null ? "NA" : Double.toString(split[i]);
+        }
+        return String.join("\t", cells);
     }
 
     static String motor(int[] performed) {
@@ -266,7 +284,10 @@ final class ResonantListStrict {
         return new int[] {(int) at.stream().filter(PairRun::strictEarlyP).count(), (int) at.stream().filter(PairRun::strictFinalL).count(), (int) at.stream().filter(PairRun::transfer).count(), at.size()};
     }
 
-    /** The sums of the read-back split of a condition at a delay over the pairs that carry one, and their number last: {c before, rest before, c after, rest after, pairs}. */
+    /**
+     * The sums of the read-back split of a condition at a delay over the pairs that carry one, and their number last: {c before, rest before, c after, rest after} of the current
+     * before the shunt and H, the same four of the drive applied to Y, then the number of pairs.
+     */
     static double[] splitSums(List<PairRun> runs, String cond, double delay) {
         double[] sum = new double[SPLIT + 1];
         for (var r : at(runs, cond, delay)) {
@@ -300,13 +321,17 @@ final class ResonantListStrict {
             int[] sw = switches(runs, c, delay);
             b.append(String.format(Locale.ROOT, "; %s (run %d) early-P %d, final-L %d, transfer %d, against G +%d -%d", c, k[3], k[0], k[1], k[2], sw[0], sw[1]));
         }
-        b.append('\n').append(String.format(Locale.ROOT, "read-back current at delay %s, mean per pair (committed rows, rest: before the final item's onset; committed rows, rest: onset to readout)", delay));
-        for (String c : new String[] {"G", "NOFINAL", "REV", "NOUNL"}) {
-            double[] sum = splitSums(runs, c, delay);
-            if (sum[SPLIT] == 0) {
-                b.append(String.format(Locale.ROOT, "; %s not recorded", c));
-            } else {
-                b.append(String.format(Locale.ROOT, "; %s %.4g, %.4g; %.4g, %.4g (%d pairs)", c, sum[0] / sum[SPLIT], sum[1] / sum[SPLIT], sum[2] / sum[SPLIT], sum[3] / sum[SPLIT], (int) sum[SPLIT]));
+        for (int part = 0; part < 2; part++) {
+            b.append('\n').append(String.format(Locale.ROOT, part == 0 ? "read-back current before the shunt and the H factor at delay %s" : "read-back drive applied to Y, after the shunt and the H factor, at delay %s", delay))
+             .append(", mean per pair (committed rows, rest: before the final item's onset; committed rows, rest: onset to readout)");
+            for (String c : new String[] {"G", "NOFINAL", "REV", "NOUNL"}) {
+                double[] sum = splitSums(runs, c, delay);
+                if (sum[SPLIT] == 0) {
+                    b.append(String.format(Locale.ROOT, "; %s not recorded", c));
+                } else {
+                    int at = part * PART;
+                    b.append(String.format(Locale.ROOT, "; %s %.4g, %.4g; %.4g, %.4g (%d pairs)", c, sum[at] / sum[SPLIT], sum[at + 1] / sum[SPLIT], sum[at + 2] / sum[SPLIT], sum[at + 3] / sum[SPLIT], (int) sum[SPLIT]));
+                }
             }
         }
         return b.append('\n').toString();

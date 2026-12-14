@@ -766,7 +766,7 @@ class ResonantListModesTest {
         var g = arms[0];
         var explicit = new ResonantList[] {g, arms[1], arms[2], g.withReadBackGate(1f), g.withReadBackGate(0f)};
         int k = java.util.stream.IntStream.range(0, p.fates().length).filter(i -> p.fates()[i] == ResonantListStudy.Fate.PASSED).findFirst().orElse(-1);
-        org.junit.jupiter.api.Assumptions.assumeTrue(k >= 0, "a tiny draw with a pair that passed the screen");
+        assertTrue(k >= 0, "the tiny draw (seed 13, 5 lists, 2 pairs) has a pair that passed the screen; with none this test would check nothing");
         for (int a = 0; a < 5; a++) {
             var pp = explicit[a].probePerformed(p.t().frozen(), p.rows(), p.draw().prefixes()[k], p.finalItem(k), 1, p.spu());
             var want = ResonantListModes.pairRun(p, k, ResonantListStrict.CONDS[a], 1, pp);
@@ -789,7 +789,7 @@ class ResonantListModesTest {
         assertEquals("NORB", ResonantListStrict.CONDS[4]);
         var p = ResonantListModes.prepare(13, 5, 2, r, GX, SPU, true);
         int k = java.util.stream.IntStream.range(0, p.fates().length).filter(i -> p.fates()[i] == ResonantListStudy.Fate.PASSED).findFirst().orElse(-1);
-        org.junit.jupiter.api.Assumptions.assumeTrue(k >= 0, "a tiny draw with a pair that passed the screen");
+        assertTrue(k >= 0, "the tiny draw (seed 13, 5 lists, 2 pairs) has a pair that passed the screen; with none this test would check nothing");
         float[][] read = new float[5][];
         for (int a = 0; a < 5; a++) {
             read[a] = c[a].probe(p.t().frozen(), p.rows(), p.draw().prefixes()[k], p.finalItem(k), 1, p.spu()).atReadout().c();
@@ -1536,7 +1536,7 @@ class ResonantListModesTest {
         var r = recall();
         var p = tinyPairs();
         int k = firstPassed(p);
-        org.junit.jupiter.api.Assumptions.assumeTrue(k >= 0, "a tiny draw with a pair that passed the screen");
+        assertTrue(k >= 0, "the tiny draw (seed 13, 5 lists, 2 pairs) has a pair that passed the screen; with none this test would check nothing");
         var arms = ResonantListModes.conditions(r, GX);
         var g = arms[0];
         var f = p.t().frozen();
@@ -1555,7 +1555,7 @@ class ResonantListModesTest {
             assertArrayEquals(expect.performed(), got.performed(), e.getKey() + " motor order");
             assertEquals(e.getKey(), got.cond());
             assertEquals(1.0, got.delay(), 0.0);
-            assertTrue(got.split() != null && got.split().length == 4, e.getKey() + " carries the read-back split");
+            assertTrue(got.split() != null && got.split().length == ResonantListStrict.SPLIT, e.getKey() + " carries the read-back split: the current before the shunt and the drive applied to Y");
             differs[0] |= !got.readout().equals(base.readout()) || !got.onset().equals(base.onset()) || !java.util.Arrays.equals(got.split(), base.split());
         }
         assertTrue(differs[0], "at least one control reads differently from G on this pair");
@@ -1563,10 +1563,15 @@ class ResonantListModesTest {
         assertEquals(base.onset(), noFinal.onset(), "the final item has not come at its onset");
         assertEquals(base.split()[0], noFinal.split()[0], 0.0, "nor in the current before it");
         assertEquals(base.split()[1], noFinal.split()[1], 0.0);
+        assertEquals(base.split()[4], noFinal.split()[4], 0.0, "nor in the drive applied before it");
+        assertEquals(base.split()[5], noFinal.split()[5], 0.0);
         var noUnlearned = ResonantListModes.probeRun(arms, p, k, "NOUNL", 1);
         assertTrue(noUnlearned.split()[1] < 1e-6 * Math.max(1e-300, base.split()[1]) + 1e-12 && noUnlearned.split()[3] < 1e-6 * Math.max(1e-300, base.split()[3]) + 1e-12,
                    "the rest's current is nil under NOUNL: " + java.util.Arrays.toString(noUnlearned.split()) + " against " + java.util.Arrays.toString(base.split()));
         assertTrue(base.split()[1] > 0 || base.split()[3] > 0, "and the rest's current under G is not nil: " + java.util.Arrays.toString(base.split()));
+        assertTrue(noUnlearned.split()[5] < 1e-6 * Math.max(1e-300, base.split()[5]) + 1e-12 && noUnlearned.split()[7] < 1e-6 * Math.max(1e-300, base.split()[7]) + 1e-12,
+                   "the rest's applied drive is nil under NOUNL too: " + java.util.Arrays.toString(noUnlearned.split()));
+        assertTrue(base.split()[4] != base.split()[0] && base.split()[6] != base.split()[2], "the drive applied to Y is not the current before the shunt and H: " + java.util.Arrays.toString(base.split()));
         assertThrows(IllegalArgumentException.class, () -> ResonantListModes.probeCond(arms, p, k, "NOSUCH", 1, null));
     }
 
@@ -1576,7 +1581,7 @@ class ResonantListModesTest {
         var r = recall();
         var p = tinyPairs();
         int k = firstPassed(p);
-        org.junit.jupiter.api.Assumptions.assumeTrue(k >= 0, "a tiny draw with a pair that passed the screen");
+        assertTrue(k >= 0, "the tiny draw (seed 13, 5 lists, 2 pairs) has a pair that passed the screen; with none this test would check nothing");
         var arms = ResonantListModes.conditions(r, GX);
         var grid = ResonantListStrict.decodeAll(ResonantListModes.gridRow(p, r, GX).split("\t", -1)[ResonantListModes.gridHeaderFull().split("\t").length - 1]);
         for (String c : ResonantListStrict.CONTROLS) {
@@ -1609,7 +1614,7 @@ class ResonantListModesTest {
         for (int k = 0; k < passed; k++) {
             for (String c : ResonantListStrict.ALL) {
                 boolean control = java.util.Arrays.asList(ResonantListStrict.CONTROLS).contains(c);
-                runs.add(control ? new ResonantListStrict.PairRun(200, k, c, 1.0, controlsTransfer ? good : none, controlsTransfer ? win : none, new int[] {0}, new double[] {split, split, split, split})
+                runs.add(control ? new ResonantListStrict.PairRun(200, k, c, 1.0, controlsTransfer ? good : none, controlsTransfer ? win : none, new int[] {0}, new double[] {split, split, split, split, 2 * split, 2 * split, 2 * split, 2 * split})
                                  : new ResonantListStrict.PairRun(200, k, c, 1.0, none, none, new int[] {0}));
             }
             if (late) {
@@ -1647,6 +1652,8 @@ class ResonantListModesTest {
         String a = ResonantListModes.probeReportStrict(rowsA, 1.0, 8.0), b = ResonantListModes.probeReportStrict(rowsB, 1.0, 8.0);
         String marker = "the three controls of lamina-c5b";
         assertTrue(a.contains(marker) && b.contains(marker), "the report carries the controls");
+        String declared = "declared on 2026-12-13 after the grid under tag lamina-tud-2 was launched and before its output was read; that grid does not contain them";
+        assertTrue(a.contains(declared) && b.contains(declared), "the probe report says when the controls were declared, as the grid report does");
         assertEquals(a.substring(0, a.indexOf(marker)), b.substring(0, b.indexOf(marker)), "everything before the controls is the five conditions' and is the same");
         assertTrue(!a.equals(b), "the controls text itself differs");
         assertTrue(b.contains("NOFINAL (run " + N + ") early-P " + N + ", final-L " + N + ", transfer " + N), b);
@@ -1688,7 +1695,8 @@ class ResonantListModesTest {
         String withControls = ResonantListModes.gridReportStrict(java.util.Collections.singletonList(strictRow(new int[] {3, 3, 3, 3, 1, 0, 0, 0}, runs, 0, 3).split("\t", -1)));
         String without = ResonantListModes.gridReportStrict(java.util.Collections.singletonList(strictRow(new int[] {3, 3, 3, 3, 1, 0, 0, 0}, scenario(), 0, 3).split("\t", -1)));
         String marker = "the three controls of lamina-c5b";
-        assertTrue(withControls.contains(marker) && withControls.contains("declared on 2026-12-13 after this grid's draws were launched and before its output was read"), withControls);
+        assertTrue(withControls.contains(marker) && withControls.contains("declared on 2026-12-13 after the grid under tag lamina-tud-2 was launched and before its output was read; that grid does not contain them"), withControls);
+        assertTrue(!withControls.contains("this grid's draws"), "the sentence names the earlier grid, and is true of any grid that prints it: " + withControls);
         assertEquals(without.substring(0, without.indexOf(marker)), withControls.substring(0, withControls.indexOf(marker)), "d_in, d_late and every other line are the same with or without the controls' records");
         assertTrue(withControls.contains("controls at delay 0.0, reported only, of 3 pairs run") && withControls.contains("NOFINAL (run 3) early-P 3, final-L 0, transfer 0"), withControls);
         assertTrue(without.contains("NOFINAL not run") && without.contains("REV not run") && without.contains("NOUNL not run") && !without.contains("NOFINAL (run 0)"), "no control record is not run, not a zero: " + without);

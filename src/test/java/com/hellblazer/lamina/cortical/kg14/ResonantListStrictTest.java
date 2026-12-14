@@ -207,26 +207,30 @@ class ResonantListStrictTest {
         assertEquals("true", l[5]);
         assertEquals("readout_class", h[7]);
         assertEquals("L", l[7]);
-        assertEquals("motor_order", h[h.length - 5]);
-        assertEquals("2_1", l[l.length - 5]);
-        assertEquals("readback_committed_before", h[h.length - 4]);
-        assertEquals("NA", l[l.length - 4], "a record with no split says NA, not zero");
-        var withSplit = new PairRun(11, 3, "G", 1.0, r.onset(), r.readout(), new int[] {2, 1}, new double[] {1.5, .25, 3.5, .125}).tsv().split("\t");
-        assertEquals("readback_rest_before", h[h.length - 3]);
-        assertEquals("0.25", withSplit[withSplit.length - 3]);
-        assertEquals("readback_committed_after", h[h.length - 2]);
-        assertEquals("3.5", withSplit[withSplit.length - 2]);
-        assertEquals("readback_rest_after", h[h.length - 1]);
-        assertEquals("0.125", withSplit[withSplit.length - 1]);
-        assertEquals("1.5", withSplit[withSplit.length - 4]);
+        assertEquals("motor_order", h[h.length - 9]);
+        assertEquals("2_1", l[l.length - 9]);
+        assertEquals("current_before_shunt_committed_before", h[h.length - 8]);
+        for (int q = 1; q <= 8; q++) {
+            assertEquals("NA", l[l.length - q], "a record with no split says NA, not zero, in every one of its eight columns");
+        }
+        var withSplit = new PairRun(11, 3, "G", 1.0, r.onset(), r.readout(), new int[] {2, 1}, new double[] {1.5, .25, 3.5, .125, 15, 2.5, 35, 1.25}).tsv().split("\t");
+        assertEquals(h.length, withSplit.length);
+        String[] names = {"current_before_shunt_committed_before", "current_before_shunt_rest_before", "current_before_shunt_committed_after", "current_before_shunt_rest_after",
+                          "applied_to_Y_committed_before", "applied_to_Y_rest_before", "applied_to_Y_committed_after", "applied_to_Y_rest_after"};
+        String[] values = {"1.5", "0.25", "3.5", "0.125", "15.0", "2.5", "35.0", "1.25"};
+        for (int q = 0; q < 8; q++) {
+            assertEquals(names[q], h[h.length - 8 + q], "column " + q);
+            assertEquals(values[q], withSplit[withSplit.length - 8 + q], names[q]);
+        }
     }
 
     /** lamina-c5b: the read-back split rides in the record's text, an older record without it still reads, and a split of the wrong length is refused. */
     @Test
     void theReadBackSplitRoundTripsAndAnOlderRecordWithoutItStillDecodes() {
         var base = run(11, 3, "REV", 0.5, v(.8f, .1f, .05f), v(.1f, .9f, .3f), 2, 1);
-        var r = new PairRun(11, 3, "REV", 0.5, base.onset(), base.readout(), new int[] {2, 1}, new double[] {1.5, .25, 3.5, .125});
-        assertArrayEquals(new double[] {1.5, .25, 3.5, .125}, PairRun.decode(r.encode()).split(), 0.0);
+        double[] eight = {1.5, .25, 3.5, .125, 15, 2.5, 35, 1.25};
+        var r = new PairRun(11, 3, "REV", 0.5, base.onset(), base.readout(), new int[] {2, 1}, eight);
+        assertArrayEquals(eight, PairRun.decode(r.encode()).split(), 0.0);
         assertEquals(null, PairRun.decode(base.encode()).split(), "no split is no split");
         String old = String.join(",", java.util.Arrays.copyOf(base.encode().split(",", -1), 11));
         assertEquals(null, PairRun.decode(old).split());
@@ -234,6 +238,25 @@ class ResonantListStrictTest {
         assertEquals(1, ResonantListStrict.decodeAll(ResonantListStrict.encodeAll(List.of(r))).size());
         assertEquals(-1, ResonantListStrict.encodeAll(List.of(r)).indexOf(';'), "a split adds no record separator");
         assertThrows(IllegalArgumentException.class, () -> new PairRun(1, 1, "G", 0, base.onset(), base.readout(), new int[0], new double[] {1, 2, 3}));
+        assertThrows(IllegalArgumentException.class, () -> new PairRun(1, 1, "G", 0, base.onset(), base.readout(), new int[0], new double[] {1, 2, 3, 4}), "four values are the first design's split, not this one's");
+    }
+
+    /** lamina-c5b: a record whose field count is neither the older nor the present one is refused, not read as a shorter or longer record. */
+    @Test
+    void aRecordOfAnyOtherFieldCountIsRefused() {
+        var base = run(11, 3, "REV", 0.5, v(.8f, .1f, .05f), v(.1f, .9f, .3f), 2, 1);
+        String[] f = base.encode().split(",", -1);
+        assertEquals(12, f.length, "a record carries the eleven fields and the split, which is '-' when none was recorded");
+        for (int n : new int[] {1, 5, 10}) {
+            String shorter = String.join(",", java.util.Arrays.copyOf(f, n));
+            assertThrows(IllegalArgumentException.class, () -> PairRun.decode(shorter), n + " fields");
+        }
+        assertEquals(11, PairRun.OLD_FIELDS);
+        assertEquals(12, PairRun.FIELDS);
+        assertEquals("REV", PairRun.decode(String.join(",", java.util.Arrays.copyOf(f, 11))).cond(), "the older length reads");
+        assertEquals("REV", PairRun.decode(base.encode()).cond(), "the present length reads");
+        assertThrows(IllegalArgumentException.class, () -> PairRun.decode(base.encode() + ",-"), "thirteen fields");
+        assertThrows(IllegalArgumentException.class, () -> PairRun.decode(base.encode() + ",-,-"), "fourteen fields");
     }
 
     /** lamina-c5b: the conditions of the records are the five and then the three controls, which are named and ordered. */
@@ -249,9 +272,18 @@ class ResonantListStrictTest {
         }
     }
 
-    private static PairRun withSplit(int pair, String cond, double delay, boolean earlyP, boolean finalL, double... split) {
+    /** A record whose current before the shunt is the four values given and whose applied drive is ten times them, so the two cannot be taken for each other. */
+    private static PairRun withSplit(int pair, String cond, double delay, boolean earlyP, boolean finalL, double... current) {
         var r = run(1, pair, cond, delay, earlyP ? v(.8f, .1f, 0f) : v(.1f, .1f, 0f), finalL ? v(.1f, .9f, 0f) : v(.9f, .1f, 0f));
-        return new PairRun(1, pair, cond, delay, r.onset(), r.readout(), r.performed(), split.length == 0 ? null : split);
+        double[] split = null;
+        if (current.length > 0) {
+            split = new double[2 * current.length];
+            for (int q = 0; q < current.length; q++) {
+                split[q] = current[q];
+                split[current.length + q] = 10 * current[q];
+            }
+        }
+        return new PairRun(1, pair, cond, delay, r.onset(), r.readout(), r.performed(), split);
     }
 
     /** lamina-c5b: the controls' counts at a delay are over the pairs each control was run on, beside G's, with the pairs each gains and loses against G; the split is the mean per pair. */
@@ -263,17 +295,21 @@ class ResonantListStrictTest {
                            withSplit(0, "NOUNL", 1, false, false, 2, 0, 4, 0), withSplit(1, "NOUNL", 1, true, false, 4, 0, 8, 0));
         assertArrayEquals(new int[] {2, 1, 1, 2}, ResonantListStrict.counts(runs, "G", 1));
         assertArrayEquals(new int[] {2, 0, 0, 2}, ResonantListStrict.counts(runs, "NOFINAL", 1));
-        assertArrayEquals(new double[] {6, 4, 12, 8, 2}, ResonantListStrict.splitSums(runs, "G", 1), 0.0);
-        assertEquals(0.0, ResonantListStrict.splitSums(runs, "NOFINAL", 1)[4], 0.0, "no split recorded for NOFINAL");
+        assertArrayEquals(new double[] {6, 4, 12, 8, 60, 40, 120, 80, 2}, ResonantListStrict.splitSums(runs, "G", 1), 0.0);
+        assertEquals(0.0, ResonantListStrict.splitSums(runs, "NOFINAL", 1)[8], 0.0, "no split recorded for NOFINAL");
         String t = ResonantListStrict.controlsText(runs, 1);
         assertTrue(t.contains("of 2 pairs run: G early-P 2, final-L 1, transfer 1"), t);
         assertTrue(t.contains("NOFINAL (run 2) early-P 2, final-L 0, transfer 0, against G +0 -1"), t);
         assertTrue(t.contains("REV (run 2) early-P 2, final-L 2, transfer 2, against G +1 -0"), t);
         assertTrue(t.contains("NOUNL (run 2) early-P 1, final-L 0, transfer 0, against G +0 -1"), t);
-        assertTrue(t.contains("G 3.000, 2.000; 6.000, 4.000 (2 pairs)"), t);
-        assertTrue(t.contains("NOFINAL not recorded"), t);
-        assertTrue(t.contains("REV 2.000, 2.000; 2.000, 2.000 (2 pairs)"), t);
-        assertTrue(t.contains("NOUNL 3.000, 0.000; 6.000, 0.000 (2 pairs)"), t);
+        String[] lines = t.split("\n");
+        assertEquals(3, lines.length, t);
+        assertTrue(lines[1].startsWith("read-back current before the shunt and the H factor at delay 1.0"), lines[1]);
+        assertTrue(lines[2].startsWith("read-back drive applied to Y, after the shunt and the H factor, at delay 1.0"), lines[2]);
+        assertTrue(lines[1].contains("; G 3.000, 2.000; 6.000, 4.000 (2 pairs)") && lines[2].contains("; G 30.00, 20.00; 60.00, 40.00 (2 pairs)"), t);
+        assertTrue(lines[1].contains("NOFINAL not recorded") && lines[2].contains("NOFINAL not recorded"), t);
+        assertTrue(lines[1].contains("REV 2.000, 2.000; 2.000, 2.000 (2 pairs)") && lines[2].contains("REV 20.00, 20.00; 20.00, 20.00 (2 pairs)"), t);
+        assertTrue(lines[1].contains("NOUNL 3.000, 0.000; 6.000, 0.000 (2 pairs)") && lines[2].contains("NOUNL 30.00, 0.000; 60.00, 0.000 (2 pairs)"), t);
         assertTrue(t.contains("reported only"), t);
         assertTrue(ResonantListStrict.controlsText(runs, 8).contains("no pair run"), "a delay with no pair run is said so");
         var onlyG = List.of(withSplit(0, "G", 1, true, true, 1, 1, 1, 1));

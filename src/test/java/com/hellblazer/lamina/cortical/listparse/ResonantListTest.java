@@ -465,7 +465,7 @@ class ResonantListTest {
 
     /**
      * Not one of the ten: with every option off {@code store} is {@link ListStore#learn}, bit for bit: nothing reaches layer 6 from a field no item
-     * excites, so the row is the fixed point of eq 8 under the commitment gate.
+     * excites, so the row is the time mean of Y under the commitment gate (eq 8's limit as a2 goes to 0; RDR-102 erratum).
      */
     @Test
     void withEveryOptionOffStoreIsListStoreLearnBitForBit() {
@@ -625,5 +625,189 @@ class ResonantListTest {
         assertEquals(without.committedBefore(), with.committedBefore(), 0.0);
         assertEquals(without.restBefore(), with.restBefore(), 0.0);
         assertTrue(with.committedAfter() != without.committedAfter() || with.restAfter() != without.restAfter(), "the final item changes the current after its onset");
+    }
+
+    // ------------------------------------------------------------------ lamina-c5b fix round: the split's values, recomputed independently
+
+    /** The three ways the read-back is taken: G's (gates on, H form), a forced z of .5 beside H, and neither gate nor H. */
+    private static ResonantList[] splitVariants(int spu) {
+        var g = new ResonantList(recall(spu), G_X, FULL);
+        return new ResonantList[] {g, g.withReadBackGate(.5f), new ResonantList(recall(spu), G_X, CLOSED_ONLY)};
+    }
+
+    private static final String[] VARIANT_NAMES = {"G (gates on, H)", "forced z .5 with H", "no gate, no H"};
+
+    /**
+     * The split a step makes, from the state it reads and written out again here: {@code dt f1(c_J) z_J Σ_i M_Ji} and {@code dt f1 z Σ_i (1 - Y_i) H(Y_i) M_Ji} by the
+     * source's class, as {committed current, rest current, committed applied, rest applied}. {@code z} is the chunk's gate when the read-back is gated, 1 when it is not.
+     */
+    private static double[] expectedStep(float[] c, float[] y, float[] rows, boolean[] mask, double h3, double dt, Double forcedZ, boolean useGate, boolean useH, ResonantList.Engine e) {
+        double[] out = new double[4];
+        for (int j = 0; j < mask.length; j++) {
+            if (!(c[j] > 0f)) {
+                continue;
+            }
+            double cj = c[j], f1 = cj * cj * cj / (h3 + cj * cj * cj);
+            double z = !useGate ? 1.0 : forcedZ != null ? forcedZ : e.kg.chunkGate(j, 0);
+            double sum = 0.0, applied = 0.0;
+            for (int i = 0; i < ITEMS; i++) {
+                double m = rows[j * ITEMS + i], yi = y[i];
+                sum += m;
+                applied += (1.0 - yi) * (useH ? (yi > 0.0 ? 1.0 : 0.0) : 1.0) * m;
+            }
+            int at = mask[j] ? 0 : 1;
+            out[at] += dt * f1 * z * sum;
+            out[2 + at] += dt * f1 * z * applied;
+        }
+        return out;
+    }
+
+    private static void assertClose(double want, double got, double rel, String what) {
+        assertEquals(want, got, rel * Math.abs(want) + 1e-12, what);
+    }
+
+    /**
+     * lamina-c5b: one step on a state set by hand. Chunk cells at 1e-6 (f1 .5), 3e-6, .4, 1e-9 (f1 1e-9) and a negative one, committed and other, a Y with a negative item, a zero item and
+     * items near 1, rows that differ by item: the current and the applied drive are written out here, and the recorder agrees to float rounding. A constant factor, a sum over
+     * item 0 only, a missing dt, f1, gate, shunt or H would each show. The applied drive summed over the sources is the sum over the items of the increment the read-back makes in Y.
+     */
+    @Test
+    void theReadBackSplitOfOneStepIsDtF1ZSumOfTheRowAndItsAppliedDriveIsWhatYGains() {
+        var field = field();
+        int nc = field.chunkCount(), spu = 100;
+        float[] rows = learned(field, LISTS.length).rows(nc, false);
+        boolean[] mask = learnedMask(field, LISTS.length);
+        int[] committed = new int[LISTS.length];
+        for (int i = 0; i < LISTS.length; i++) {
+            committed[i] = ListStoreTest.chunkOf(field, LISTS[i]);
+        }
+        int[] others = java.util.stream.IntStream.range(0, nc).filter(j -> !mask[j]).limit(3).toArray();
+        double h3 = recall(spu).params().f1Cube();
+        float dt = .01f, dtAfter = .02f;
+        var variants = splitVariants(spu);
+        for (int v = 0; v < variants.length; v++) {
+            var e = variants[v].new Engine(field, 1);
+            float[] c = e.kg.upper().state(); // [chunk][batch] then the chunk gates, which are left at their start
+            Arrays.fill(c, 0, nc, 0f);
+            c[committed[0]] = 1e-6f;
+            c[committed[1]] = .4f;
+            c[committed[2]] = -.3f;
+            c[committed[3]] = 3e-6f;
+            c[others[0]] = .2f;
+            c[others[1]] = 1e-9f;
+            c[others[2]] = 5e-6f;
+            e.computeF1();
+            boolean useGate = e.readBackGated(), useH = v < 2;
+            Double forced = v == 1 ? Double.valueOf(.5) : null;
+            float[] lower = new float[2 * ITEMS];
+            float[] yStart = {.3f, -.2f, 0f, .6f, .9f, .05f};
+            System.arraycopy(yStart, 0, lower, ITEMS, ITEMS);
+            var split = new ResonantList.ReadBackSplit(mask);
+            double[] before = expectedStep(c, yStart, rows, mask, h3, dt, forced, useGate, useH, e);
+            double[] after = expectedStep(c, yStart, rows, mask, h3, dtAfter, forced, useGate, useH, e);
+            e.splitReadBack(split, lower, rows, dt, useGate, useH, false);
+            e.splitReadBack(split, lower, rows, dtAfter, useGate, useH, true);
+            String n = VARIANT_NAMES[v];
+            assertClose(before[0], split.committedBefore(), 1e-4, n + " committed current before");
+            assertClose(before[1], split.restBefore(), 1e-4, n + " rest current before");
+            assertClose(after[0], split.committedAfter(), 1e-4, n + " committed current after");
+            assertClose(after[1], split.restAfter(), 1e-4, n + " rest current after");
+            assertClose(before[2], split.appliedCommittedBefore(), 1e-4, n + " committed applied before");
+            assertClose(before[3], split.appliedRestBefore(), 1e-4, n + " rest applied before");
+            assertClose(after[2], split.appliedCommittedAfter(), 1e-4, n + " committed applied after");
+            assertClose(after[3], split.appliedRestAfter(), 1e-4, n + " rest applied after");
+            assertTrue(before[0] > 0 && before[1] > 0 && before[2] > 0 && before[3] > 0, n + ": every part of the step is nonzero, so the check is not vacuous");
+            assertEquals(1, split.stepsBefore());
+            assertEquals(1, split.stepsAfter());
+            assertTrue(Math.abs(before[0] - before[2]) > 1e-3 * before[0], n + ": the shunt makes the applied drive differ from the current");
+            // what the step adds to Y
+            float[] pre = lower.clone();
+            e.readBack(lower, rows, dt, useGate, useH, 0);
+            double gained = 0.0;
+            for (int i = 0; i < ITEMS; i++) {
+                gained += lower[ITEMS + i] - pre[ITEMS + i];
+            }
+            assertClose(gained, split.appliedCommittedBefore() + split.appliedRestBefore(), 1e-3, n + ": the applied drive is the increment of Y");
+        }
+    }
+
+    /**
+     * lamina-c5b: a short run of the engine's own steps (the loop held by a layer 4 pattern, the read-back, KG14's step), with the expected split accumulated here from the state
+     * each step reads. The two phases are switched at a step set here; the recorder agrees in all eight values and counts the steps of each phase. The applied drive, summed over
+     * the sources and phases, is the total the read-back added to Y over the run.
+     */
+    @Test
+    void theReadBackSplitOfAShortRunIsTheSumOfItsStepsAndItsAppliedDriveIsTheTotalGainOfY() {
+        var field = field();
+        int nc = field.chunkCount(), spu = 100, steps = 300, boundary = 120;
+        float[] rows = learned(field, LISTS.length).rows(nc, false);
+        boolean[] mask = learnedMask(field, LISTS.length);
+        double h3 = recall(spu).params().f1Cube();
+        float dt = 1f / spu;
+        var variants = splitVariants(spu);
+        for (int v = 0; v < variants.length; v++) {
+            var e = variants[v].new Engine(field, 1);
+            boolean useGate = e.readBackGated(), useH = v < 2;
+            Double forced = v == 1 ? Double.valueOf(.5) : null;
+            float[] lower = new float[2 * ITEMS];
+            for (int i : LISTS[1]) {
+                lower[i] = 1f; // layer 4 holds the items of the second list
+            }
+            float[] yStart = {.3f, .2f, 0f, .6f, -.1f, .05f};
+            System.arraycopy(yStart, 0, lower, ITEMS, ITEMS);
+            var split = new ResonantList.ReadBackSplit(mask);
+            double[] want = new double[8];
+            double gained = 0.0;
+            for (int s = 0; s < steps; s++) {
+                boolean after = s >= boundary;
+                e.computeF1();
+                float[] y = Arrays.copyOfRange(lower, ITEMS, 2 * ITEMS);
+                double[] step = expectedStep(e.kg.upper().state(), y, rows, mask, h3, dt, forced, useGate, useH, e);
+                for (int q = 0; q < 2; q++) {
+                    want[(after ? 2 : 0) + q] += step[q];
+                    want[4 + (after ? 2 : 0) + q] += step[2 + q];
+                }
+                e.splitReadBack(split, lower, rows, dt, useGate, useH, after);
+                e.readBack(lower, rows, dt, useGate, useH, 0);
+                for (int i = 0; i < ITEMS; i++) {
+                    gained += lower[ITEMS + i] - y[i];
+                }
+                e.loopStep(lower, dt);
+                e.kg.step(dt);
+            }
+            String n = VARIANT_NAMES[v];
+            double[] got = {split.committedBefore(), split.restBefore(), split.committedAfter(), split.restAfter(),
+                            split.appliedCommittedBefore(), split.appliedRestBefore(), split.appliedCommittedAfter(), split.appliedRestAfter()};
+            for (int q = 0; q < 8; q++) {
+                assertTrue(want[q] > 0, n + ": part " + q + " is read, so the check is not vacuous: " + Arrays.toString(want));
+                assertClose(want[q], got[q], 1e-3, n + " part " + q);
+            }
+            assertEquals(boundary, split.stepsBefore(), n);
+            assertEquals(steps - boundary, split.stepsAfter(), n);
+            assertClose(gained, got[4] + got[5] + got[6] + got[7], 1e-2, n + ": the applied drive is the total gain of Y");
+        }
+    }
+
+    /**
+     * lamina-c5b: the phases of a probe, counted: the first is every step up to the final item's onset (the prefix and the delay), the second every step from the onset to the second
+     * reading, ten time units later, and the run is recorded no further. The boundary is pinned from both sides, with and without the final item.
+     */
+    @Test
+    void theReadBackSplitCountsTheStepsBeforeTheFinalItemsOnsetAndFromItToTheSecondReading() {
+        var field = field();
+        int nc = field.chunkCount(), spu = 100;
+        float[] rows = learned(field, LISTS.length).rows(nc, false);
+        boolean[] mask = learnedMask(field, LISTS.length);
+        var rl = new ResonantList(recall(spu), G_X, FULL);
+        int[] prefix = {0, 1, 2};
+        for (double delay : new double[] {0, 1, 2.5}) {
+            for (int finalItem : new int[] {3, -1}) {
+                var split = new ResonantList.ReadBackSplit(mask);
+                rl.probePerformed(field, rows, prefix, finalItem, delay, spu, split);
+                long onset = new ListParseProtocol(prefix, ListParseProtocol.AMPLITUDE, ListParseProtocol.DURATION, ListParseProtocol.IOI, spu).steps() + Math.round(delay * spu);
+                assertEquals(onset, split.stepsBefore(), "steps before the onset, delay " + delay + " final " + finalItem);
+                assertEquals((long) ResonantList.SETTLE_UNITS * spu, split.stepsAfter(), "steps from the onset to the second reading, delay " + delay + " final " + finalItem);
+            }
+        }
     }
 }
