@@ -15,7 +15,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * The read-back store and cued recall (lamina-qio): the outstar row is the fixed point of eq 8 under the commitment gate, a row changes only
+ * The read-back store and cued recall (lamina-qio): the outstar row is the time mean of Y under the commitment gate (eq 8's limit as a2 goes to 0; at the printed a2 = 1 the endpoint differs, RDR-102 erratum), a row changes only
  * for the committed chunk, and a cued chunk replays its list through the unchanged motor side, with M zeroed and with an unlearned chunk
  * replaying nothing.
  */
@@ -60,7 +60,7 @@ class ListStoreTest {
 
     /**
      * Eq 8, {@code dM/dt = a2 g (Y - M)}, integrated over many presentations at a small a2 reaches the gate-weighted time average
-     * {@code ∫ g Y dt / ∫ g dt}, which is what {@code learn} sets in one presentation; a2 is not what the row depends on.
+     * {@code ∫ g Y dt / ∫ g dt}, which is what {@code learn} sets in one presentation. This is the small-a2 limit only: at the printed a2 = 1 the endpoint of M differs from it (the erratum tests below).
      */
     @Test
     void theRowIsTheFixedPointOfEq9() {
@@ -103,7 +103,7 @@ class ListStoreTest {
         return y;
     }
 
-    /** The time mean of the trace, per item (the slow-learning limit and the cycle mean of M). */
+    /** The time mean of the trace, per item (the slow-learning limit, and the mean of M over the presentation window at periodic state). */
     private static double[] meanOf(float[][] y) {
         double[] m = new double[ITEMS];
         for (float[] row : y) {
@@ -164,7 +164,7 @@ class ListStoreTest {
             }
         }
         for (int i = 0; i < 2; i++) {
-            assertEquals(mean[i], cycle[i], 1e-5, "the cycle mean of the periodic M is the mean of Y, item " + i);
+            assertEquals(mean[i], cycle[i], 1e-5, "the window mean of the periodic M is the mean of Y, item " + i);
             assertEquals(end[i], m[i], 1e-5, "and M returns to the endpoint after the presentation, item " + i);
         }
         assertTrue(mean[0] > mean[1] && end[0] > end[1], "same order");
@@ -174,7 +174,7 @@ class ListStoreTest {
 
     /**
      * The rows of lists of two to five items, in list order, as the mean the store writes and as the periodic endpoint at a2 = 1 (recomputed
-     * here from the production Y; the tolerance is 5e-4 of the row). The order of every row is the same in both; the gradient flattens, the
+     * here from the production Y; the tolerance is 5e-4 of the row; the stored row, {@code ListStore.fixedPoint}, is checked against the mean for every length). The order of every row is the same in both; the gradient flattens, the
      * first-to-last ratio of the five-item row from 10.2 to 2.0.
      */
     @Test
@@ -188,7 +188,10 @@ class ListStoreTest {
             var w = new ListStore.Window(0, 5.0 * list.length);
             float[][] y = yTrace(list, w, SPU);
             double[] m = meanOf(y), e = endpointOf(y, ListParseParams.OUTSTAR_RATE, SPU);
+            float[] stored = new ListStore(ITEMS).fixedPoint(list, w, SPU); // what the store writes, for every length
             for (int n = 0; n < list.length; n++) {
+                assertEquals(mean[k][n], stored[list[n]], 5e-4, "the stored row is the mean, length " + list.length + " item " + n);
+                assertEquals(m[list[n]], stored[list[n]], 2e-4, "the stored row is the mean of the production Y, length " + list.length + " item " + n);
                 assertEquals(mean[k][n], m[list[n]], 5e-4, "mean, length " + list.length + " item " + n);
                 assertEquals(end[k][n], e[list[n]], 5e-4, "endpoint, length " + list.length + " item " + n);
                 if (n > 0) {

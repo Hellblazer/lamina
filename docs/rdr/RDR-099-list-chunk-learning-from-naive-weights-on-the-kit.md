@@ -331,6 +331,9 @@ the field was already validated under, not because it helps learning.
 - OR-4: KG14's input amplitude is .01 (discovery 6).
 - OR-5: G08 eq 8's a2 = 1, as in the legacy class (not retrieved from the paper). With top-down off, M does
   not feed back, and a2 affects no G08 outcome. Under OR-6's second reading it does, and the record says so.
+  Marked 2026-12-13, see RDR-102's erratum: Appendix A.5 (p. 98) prints a2 = 1. The first sentence stands as written
+  (it was not retrieved when this was recorded). The second holds for Y, which M does not enter; the row M settles at
+  does depend on a2.
 - OR-6: G08's top-down term (eq 3's Σ_j f1(C_j) M_ji) is off in the G08 check. The source's omission covers
   Figs 6 to 9 only ("In all simulated tasks (Figures 6-9), the sequences are novel ... and the term is
   omitted", T3 9841c6e5); nothing retrieved states it for the learning simulation of Figs 12 and 13. Off is

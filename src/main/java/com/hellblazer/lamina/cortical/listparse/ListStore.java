@@ -23,7 +23,7 @@ import com.hellblazer.lamina.cortical.kg14.Kg14Description;
  * <p>What the row is. Eq 8 prints {@code a2 = 1} (Appendix A.5, p. 98; {@link ListParseParams#OUTSTAR_RATE}). With the gate open over the
  * whole presentation and the same Y repeated from rest, M carried across presentations, the end-of-presentation value eq 8 settles at is
  * {@code a ∫ exp(-a (T - t)) Y dt / (1 - exp(-aT))}, which weights late Y more than early Y. The row written here is the time mean
- * {@code ∫ g Y_i dt / ∫ g dt}: the limit of that value as {@code a2} goes to 0, and at any {@code a2} the mean of M over a cycle, but not the
+ * {@code ∫ g Y_i dt / ∫ g dt}: the limit of that value as {@code a2} goes to 0, and at any {@code a2} the mean of M over the presentation window at periodic state, but not the
  * endpoint at a2 = 1. The two keep the order of the items and differ in ratios (a list of five: first to last 10.2 in the mean, 2.0 at the
  * endpoint; RDR-102 erratum, {@code ListStoreTest.theMeanAndTheEndpointOfListsOfTwoToFiveItems}). The mean is an engineered rule written in one presentation
  * ({@link #fixedPointIsEq9sLimit} integrates eq 8 explicitly and agrees with it only at small {@code a2}). A later presentation of the
@@ -233,8 +233,8 @@ public final class ListStore {
     }
 
     /**
-     * Y of the stored list over the window, as the gate-weighted time average {@code ∫ g Y dt / ∫ g dt} with g = 1 on the window: the fixed
-     * point of eq 8 for this list and gate. Floored at 1e-12 where a tap must be nonzero.
+     * Y of the stored list over the window, as the gate-weighted time average {@code ∫ g Y dt / ∫ g dt} with g = 1 on the window: eq 8's
+     * limit as {@code a2} goes to 0 for this list and gate, not its endpoint at the printed a2 = 1 (see the class comment). Floored at 1e-12 where a tap must be nonzero.
      *
      * <p>In vector form: eq 8 over the item axis is {@code M += rate (Y - M)}, one outstar row, and the time average is that law at the
      * rate {@code 1/k} on the k-th open step ({@link #outstar}), a float running mean. Its increments (about 1e-7 at 200,000 open steps) are a few
