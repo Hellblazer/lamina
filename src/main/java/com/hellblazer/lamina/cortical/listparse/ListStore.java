@@ -20,11 +20,14 @@ import com.hellblazer.lamina.cortical.kg14.Kg14Description;
  * it ({@link com.hellblazer.lamina.cortical.match.IdentityTags}); {@code g_j} is 1 for that chunk while the list's presentation
  * runs, over the {@link Window}, and 0 for every other chunk. The row of any other chunk is not touched.
  *
- * <p>Why the fixed point. Under repeated presentations of one list with the gate open over the window, eq 8 converges to
- * {@code M*_ji = ∫ g Y_i dt / ∫ g dt}, whatever {@code a2} is; {@code a2} is not printed, and at a gate of 1e-6 it would have to be
- * 1e5 to 1e6. The row is set to that fixed point from one presentation (an engineered departure; {@link #fixedPointIsEq9sLimit} is the
- * check that eq 8 integrated explicitly reaches it). A later presentation of the same chunk's list replaces the row: a chunk holds one
- * list.
+ * <p>What the row is. Eq 8 prints {@code a2 = 1} (Appendix A.5, p. 98; {@link ListParseParams#OUTSTAR_RATE}). With the gate open over the
+ * whole presentation and the same Y repeated from rest, M carried across presentations, the end-of-presentation value eq 8 settles at is
+ * {@code a ∫ exp(-a (T - t)) Y dt / (1 - exp(-aT))}, which weights late Y more than early Y. The row written here is the time mean
+ * {@code ∫ g Y_i dt / ∫ g dt}: the limit of that value as {@code a2} goes to 0, and at any {@code a2} the mean of M over a cycle, but not the
+ * endpoint at a2 = 1. The two keep the order of the items and differ in ratios (a list of five: first to last 10.2 in the mean, 2.0 at the
+ * endpoint; RDR-102 erratum, {@code ListStoreTest.theMeanAndTheEndpointOfListsOfTwoToFiveItems}). The mean is an engineered rule written in one presentation
+ * ({@link #fixedPointIsEq9sLimit} integrates eq 8 explicitly and agrees with it only at small {@code a2}). A later presentation of the
+ * same chunk's list replaces the row: a chunk holds one list.
  *
  * <p>The presentation is the store of eq 2 and eq 3 with {@code Σ f1 M} omitted, as G08's simulations of novel sequences omit it
  * (A.3), so a row learned earlier does not enter a later list's Y. Every presentation starts from rest (the rest between
@@ -100,7 +103,7 @@ public final class ListStore {
 
     /**
      * Learn {@code list} into KG14 chunk {@code chunk}'s row: present it to the store (eqs 2 and 3, no top-down) at
-     * {@code stepsPerUnit}, with the gate of chunk {@code chunk} open over {@code window}, and set the row to the fixed point of eq 8.
+     * {@code stepsPerUnit}, with the gate of chunk {@code chunk} open over {@code window}, and set the row to the time mean of Y over the window (the class note says how that differs from eq 8's endpoint at a2 = 1).
      * A chunk that already has a row has it replaced.
      */
     public void learn(int chunk, int[] list, Window window, int stepsPerUnit) {
@@ -117,7 +120,7 @@ public final class ListStore {
      * Study lever (lamina-qio, RDR-102 critical assumption 9), off unless this is called: learn {@code list} into KG14 chunk {@code chunk}'s row
      * with eq 3's top-down term {@code Σ_j f1(c_j) M_ji} on during the presentation, fed from the row as it is learned. Only the committed chunk's
      * cell is read (the others are not the list's): {@code f1At} gives its f1 at a time in units from the first onset, and {@code M_j} is the
-     * chunk's current row, held for a presentation (eq 8's rate is slow against a presentation) and replaced by the fixed point of that
+     * chunk's current row, held for a presentation (eq 8's rate is slow against a presentation) and replaced by the time mean of that
      * presentation, from the A.5 initial weight; presentations repeat until no tap changes by more than {@code tolerance} or {@code maxPasses}
      * is reached. The term enters layer 6 by operator splitting at the step, as {@link ListRecall} adds it. The row stored is the last one.
      */
@@ -151,7 +154,7 @@ public final class ListStore {
     /**
      * Reading b1 of RDR-103 (lamina-uii.1.4.4): learn {@code list} into KG14 chunk {@code chunk}'s row from {@link ResonantList#store}. The list is
      * presented from rest with the loop closed and the gates on, as {@code loop}'s options say, with every row learned so far in place and this
-     * chunk's own row at the A.5 initial weight (as {@link #learnTopDown} starts); the row is eq 8's fixed point over {@code window} under the
+     * chunk's own row at the A.5 initial weight (as {@link #learnTopDown} starts); the row is the time mean of Y over {@code window} (eq 8's slow-learning limit) under the
      * commitment gate, and the presentation is repeated with the new row in place until no tap changes by more than {@code tolerance} or
      * {@code maxPasses} is reached. A row still changing at the cap is used as it stands; its passes and last change are in the result, and it is
      * not a failure. The row stored is the last one.
@@ -282,7 +285,7 @@ public final class ListStore {
 
     /**
      * Eq 8 integrated explicitly, {@code dM/dt = a2 g (Y - M)}, over {@code presentations} identical presentations: the check that
-     * {@link #fixedPoint} is its limit. Returns M after the last presentation, started from the initial weight.
+     * {@link #fixedPoint} is its limit as {@code a2} goes to 0 (at a2 = 1 it is the periodic endpoint, not the mean). Returns M after the last presentation, started from the initial weight.
      */
     float[] fixedPointIsEq9sLimit(int[] list, Window window, int stepsPerUnit, float a2, int presentations) {
         var d = ListParseDescription.of(items, new int[][] {sorted(list)}, params.withTopDown(false));

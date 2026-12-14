@@ -35,7 +35,7 @@ print's gate and the closed loop from layer 6 to the field are not built here (l
 
 The outstar (G08 eq 8) is gated by `f2(C_j)` (G08 eq 7, a sigmoid of the chunk's own activity C_j), and while a list is shown the chunk field holds C near
 1e-7, so the gate is about 1e-6. At a2 = 1 the weights need 1e6 to 3.5e6 presentations; after 100 nothing replays. a2 is the outstar's rate
-constant, and it is not printed. Separately, G08's own chunk field mixes overlapping lists: with eleven overlapping lists the list's own chunk
+constant, and it is not printed (wrong, see the erratum). Separately, G08's own chunk field mixes overlapping lists: with eleven overlapping lists the list's own chunk
 wins eight times, and the outstar is not competitive, so a chunk's row collects other lists' items. This RDR closes the gap by computing the
 outstar's fixed point under the commitment gate instead of integrating eq 8 at the printed gate (Engineered departures 1 to 3).
 
@@ -153,7 +153,7 @@ record says it. Assumed means no measurement or source settles it yet.
    .3 at .2 (`docs/masking-field/listparse-2008-port.md`).
 6. Verified (spike, `ListStoreTest.theRowIsTheFixedPointOfEq9`). Eq 8 integrated explicitly over many presentations at two small values of a2
    reaches the row that `ListStore` sets directly, to within 4e-3. So the fixed point does not depend on a2, and the direct setting is a valid
-   stand-in for the integration. Both runs have eq 3's term off, so Y does not depend on M. With the term on at full f1 the stand-in does not hold (Key
+   stand-in for the integration (wrong, see the erratum). Both runs have eq 3's term off, so Y does not depend on M. With the term on at full f1 the stand-in does not hold (Key
    Discovery 13); at the print's gate (f1 near 1e-3) it was not run.
 7. Verified (spike, `ListStoreTest.theFloatRunningMeanIsTheDoubleTimeAverage`, commit 823144f). A plain float running mean of Y drifted: its
    increments were a few ulps of the row (an ulp is the gap between adjacent floats), rounded one way at each step, and the mean landed 3e-5
@@ -239,7 +239,7 @@ found false. The assumptions are numbered 1 to 12 in the order below, and every 
 them by that number.
 
 - [x] 1. The row is the fixed point of eq 8 under the gate, with eq 3's term off so that Y does not depend on M, and the direct setting in
-  `ListStore` is that fixed point. **Status**: Verified (Key Discovery 6). **Method**: Spike (`ListStoreTest.theRowIsTheFixedPointOfEq9`).
+  `ListStore` is that fixed point (see the erratum: at a2 = 1 it is not). **Status**: Verified (Key Discovery 6). **Method**: Spike (`ListStoreTest.theRowIsTheFixedPointOfEq9`).
 - [x] 2. The change that extends KG14's field to lists of 5 leaves the default field's description as it was, and the first 205 chunks of the field
   of 5 at n = 5 have the weights of the field of 1 to 4. **Status**: Verified (Key Discovery 9). That the learner's commitments for lists of 1
   to 4 are unchanged on the extended field is not tested. **Method**: Source Search (`Kg14ListCapTest`, `Kg14BitIdentityTest`).
@@ -305,11 +305,11 @@ outstar of G08 eq 8 is
 
 where j is the committed chunk, i the item, and g_j the gate. G08 prints g_j = f2(C_j), with f2 a Hill-type function of half-point 1e-5 (G08 eq 7). Here
 g_j is 1 while the presentation's window W is open and 0 otherwise, and the gate is the chunk's commitment instead of f2 (departure 1). Over the
-window, the repeated-presentation limit of eq 8 is the time average
+window, the repeated-presentation limit of eq 8 is the time average (wrong at a2 = 1, see the erratum)
 
     M*_ji = ∫_W g_j Y_i dt / ∫_W g_j dt
 
-which does not depend on a2 (departure 2 and Key Discovery 6). This holds because Y does not depend on M, which is the case while eq 3's term
+which does not depend on a2 (departure 2 and Key Discovery 6) (wrong, see the erratum). This holds because Y does not depend on M, which is the case while eq 3's term
 is off at store time (departure 3). With the term on, Y depends on M, the time average is no longer the limit of eq 8, and the row has to be
 iterated, as `ListStore.learnTopDown` does. At full f1 the iterated rows move by 2.7 to 3.5 times the largest tap (Key Discovery 13); at the print's gate
 (f1 near 1e-3) this was not run. `ListStore` sets the row to M* from one presentation. The vector form is one
@@ -359,7 +359,7 @@ circuit needs the form yet, so no K-record is written for it.
 | --- | --- | --- |
 | Chunk and commitment | `SearchLearner`, `IdentityTags` | Reuse. |
 | Field of lists of 5 | `Kg14Description` | Extend: validation limit `Kg14Params.LIST_CAP` and `of`/`seeded` overloads; the default field is unchanged. |
-| Outstar row | `OutstarLaw` (K60) | Not used. Its gate is f2 of the cell's own activity, and a2 is unprinted. `ListStore` computes the fixed point in its own loop. |
+| Outstar row | `OutstarLaw` (K60) | Not used. Its gate is f2 of the cell's own activity, and a2 is unprinted (wrong, see the erratum). `ListStore` computes the fixed point in its own loop. |
 | Recall field | `Kg14Circuit` (frozen) | Reuse, no kit change. |
 | Replay | `ListParsePerformanceCircuit` | Reuse, motor side unchanged; eq 3's term is added by splitting. |
 | Study lever: eq 3's term on during store | `ListStore.learnTopDown`, `ListRecall.cuedF1` | New, off by default, no kit change. Used by `ListRecallStudy topdown` (`run.sh <tag> 8 topdown`). `ListStoreTest.theTopDownLeverIsTheDefaultPathAtZeroAndChangesTheRowAtOne` is its test. |
@@ -373,7 +373,7 @@ Each departure is a reading or a choice the printed model does not give. Each is
 
 1. The outstar's gate is KG14's commitment, not `f2(C_j)` (Gap 1). At the printed gate, C near 1e-7 and f2 near 1e-6, eq 8 needs 1e6 to 3.5e6
    presentations and learns nothing in 100, and LIST PARSE's own field mixes overlapping lists.
-2. M is set to eq 8's fixed point under the gate over the window, from one presentation. a2 is not printed, and the fixed point does not depend on it.
+2. M is set to eq 8's fixed point under the gate over the window, from one presentation. a2 is not printed, and the fixed point does not depend on it (wrong, see the erratum).
    The one-shot setting is eq 8's fixed point while Y does not depend on M, which is the case with eq 3's term off (Technical Design; departure 3). With the
    term on at full f1 it fails (Key Discovery 13); at the print's gate it was not run.
 3. The presentation that teaches M omits the top-down term. G08 omits it in Figs 6 to 9, which are performance simulations on novel sequences and
@@ -441,9 +441,9 @@ integration instead of by the direct fixed point.
 
 - The limit is the same fixed point while eq 3's term is off, so that Y does not depend on M (with the term on at full f1 it is not; Key Discovery 13), and
   the integration needs 1e5 to 1e6 times the steps (review of the design, finding 2).
-- a2 is unprinted, so the choice of its value is free, and the result would depend on it through the transient.
+- a2 is unprinted, so the choice of its value is free, and the result would depend on it through the transient (wrong, see the erratum: a2 = 1 is printed, and the result depends on it through more than the transient).
 
-**Reason for rejection**: With the term off, the fixed point does not depend on a2 (Key Discovery 6), so integration buys the same M at a large cost, and the
+**Reason for rejection**: With the term off, the fixed point does not depend on a2 (Key Discovery 6) (wrong, see the erratum), so integration buys the same M at a large cost, and the
 choice of a2 would be a fitted number. The explicit integration is kept as a check (`ListStore.fixedPointIsEq9sLimit`).
 
 ### Alternative 3: the kit's OutstarLaw for the read-back
@@ -784,7 +784,7 @@ RDR says so rather than adding fields beyond it.
 
 - The chunks come from KG14's field, with the learner's commitment as the outstar's gate (departure 1).
 - The read-back cell is KG14's committed chunk cell, not LIST PARSE's (departure 5; Alternative 6 for the superseded route).
-- The rows are set to the fixed point of eq 8 over the window, not integrated at an unprinted a2 (departure 2).
+- The rows are set to the fixed point of eq 8 over the window, not integrated at an unprinted a2 (departure 2; see the erratum).
 - The store and recall run in FP32, with a Kahan-compensated outstar and no kit change (State in FP32).
 - The declared cue is I = 1 held 15 units, and b = .7 (Key Discoveries 4 and 5).
 - Eq 3's term is off while a list is stored (departure 3). It is a departure, load-bearing at full f1 (f1 of at least .999999 from step 0, 11 to 15 presentations, the print's gate not run; Key Discovery 13), and not a reading of G08.
@@ -797,6 +797,33 @@ RDR says so rather than adding fields beyond it.
 `lamina/design-list-store-recall`; RDR-093, RDR-094, RDR-095, RDR-099 (the learner, Q1 of its Decisions), RDR-100; Grossberg and Pearson 2008
 (in T3, G08; equation numbers as in the chunks named at the definition of G08); Kazerounian and Grossberg 2014 (KG14, in T3); `docs/masking-field/listparse-2008-port.md`.
 
+## Erratum, 2026-12-13: the printed rate and the stored row
+
+This section corrects statements above. The sentences it corrects are left as they were and each is marked "see the erratum". No decision of the RDR is changed by this section, and no measured result is retracted: what changes is what the stored row is called, and which results rest on it. Wherever the RDR calls the stored row the fixed point of eq 8 or the repeated-presentation limit, read the time mean of Y over the window, which is that limit only as a2 goes to 0.
+
+What was wrong. Gap 1, Key Discovery 6, Critical Assumption 1, the Technical Design, departure 2, Alternative 2 and the Decisions say that a2 is not printed and that the row is the fixed point of eq 8 whatever a2 is. Both halves are wrong. Appendix A.5 of Grossberg and Pearson 2008 (TR-08-002 manuscript, p. 98) gives eq 8 as dM_ji/dt = a2 f2(C_j) [Y_i − M_ji] and states "In all simulations, a2 = 1"; `ListParseParams.OUTSTAR_RATE` already held 1 (OR-5). And with the gate g = 1 over the presentation, the value that repeated presentations settle at depends on a2.
+
+What is true. Let Y(t) be the same on every presentation, each presentation start from rest, g = 1 on [0, T], and M carried from one presentation to the next. Then M(T) = e^(−aT) M(0) + a ∫ e^(−a(T−t)) Y(t) dt over [0, T], and M settles at
+
+    M* = a ∫ e^(−a(T−t)) Y(t) dt / (1 − e^(−aT))
+
+which weights late Y more than early Y. The time mean (1/T) ∫ Y dt that `ListStore` writes is the limit of M* as a goes to 0, and at every a it is the mean of M over a cycle (the integral of g (Y − M) is zero over a periodic cycle), but it is not M* at a = 1. Two intervals of one time unit with Y = 0 and then Y = 1 give M* = 1 / (1 + e^(−a)), .731 at a = 1, against the mean .5. For the lists stored here T = 5 L, so a T is 10 to 25 at a = 1 and the start M(0) has no effect on M*.
+
+Why the check did not see it. Key Discovery 6 integrated eq 8 at a2 = .005 and .01, where a T is .05 and .1 per presentation, and found the row within 4e-3 of the mean. At those rates M* is within that tolerance of the mean, so the check could not tell the two apart, and the step from "agrees at two small rates" to "does not depend on a2" was not supported.
+
+What the difference is. The rows below are computed from the production Y of `ListParseKitCircuit` (eq 3 without the top-down term, as stored), over the window 0 to 5 L at 2000 steps per time unit, in the order of the list's items. `ListStoreTest.theMeanAndTheEndpointOfListsOfTwoToFiveItems` asserts them to 5e-4.
+
+| Length | Mean, as stored | M* at a2 = 1 | First to last, mean | First to last, M* |
+| --- | --- | --- | --- | --- |
+| 2 | .227, .081 | .312, .216 | 2.8 | 1.4 |
+| 3 | .268, .147, .053 | .362, .296, .211 | 5.0 | 1.7 |
+| 4 | .296, .191, .106, .039 | .389, .335, .280, .206 | 7.5 | 1.9 |
+| 5 | .317, .223, .145, .082, .031 | .400, .354, .309, .265, .202 | 10.2 | 2.0 |
+
+The order of the items in a row is the same in both, and the gradient is flatter at a2 = 1: the last item of a list of two stands 2.7 times higher, and of a list of five 6.5 times higher. `ListStoreTest.theEndpointTendsToTheMeanAsA2GoesToZero` shows the distance falling with a2.
+
+Consequence. Every result of this RDR and of RDR-103 so far is on mean rows: the cued replay of runs 3 and 4, the recognition and transfer counts, the b1 rows, the scored probe and grid. What rows at the printed a2 = 1 would do to recall and to resonance has not been measured, and is the subject of a later study. The mean row stays the engineered rule of the store, a departure from the print and now named as one: the printed a2 is 1, the print's gate is f2(C_j), and the store replaces the gate with the commitment and the endpoint with the mean. Rows at the endpoint would also need a reading of what a2 f2 is when f2 is not 1, which the commitment gate does not supply. The b1 rows of RDR-103 are an iteration with the earlier rows held fixed, which is neither the endpoint nor a simultaneous solution for the whole matrix; that is a separate distinction from this one.
+
 ## Revision History
 
 - 2026-12-12: Gate round 1 — PASSED (0 Critical, 8 Significant, 0 ship-blocker(s)); blob `f4d8f2e1addc`; critique `dyad_rdr/102-gate-critique-2026-12-12-r1`.
@@ -804,3 +831,4 @@ RDR says so rather than adding fields beyond it.
 - 2026-12-12: post-accept wording fixes for gate round 2 Issues 1-3 and fix-check observations (lamina-qio, lamina-lja); no decision changed.
 - 2026-12-13: spike results on Critical Assumptions 7, 8, 10 and 11 and run 4 added as Key Discoveries 14 to 18 (T2 `dyad_rdr/102-research-12`, -13, -15, -16, -17; lamina-qio, lamina-lja). Assumptions 7, 8 and 10 verified; assumption 11 refuted in part, since at n = 7 the learner does not settle in 3 of 8 draws. No decision changed.
 - 2026-12-13: close critique (partial, 5 Significant, then justified on confirmation) fixed: run 4 named as the run that protects the bar, run 4's host and recognition (250 of 300), Gap 2 narrowed to at least one chunk per list, the draw-level interval stated, and the Problem Statement and Gap 1 say the row is the outstar's fixed point; post-mortem added. No decision changed.
+- 2026-12-13: erratum added (lamina-i8p): a2 = 1 is printed (A.5, p. 98) and the stored row is the time mean, not the endpoint of eq 8 at a2 = 1; the corrected sentences are marked in place. No decision changed.

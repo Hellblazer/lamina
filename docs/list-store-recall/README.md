@@ -17,8 +17,8 @@ Revised 2026-12-12 (the first design is in "Superseded design" below). The chunk
   per chunk, horizon 300). The field of 1 to 5 is an extension: KG14 prints chunks of 1 to 4 items (section 7.1), `Kg14Description` accepted no more
   (`Kg14Params.LIST_CAP`, validation only; the description of the default field is unchanged, `Kg14ListCapTest`; whether the learner commits the same chunks for lists of 1 to 4 on the extended field is not tested).
 - Read-back. `ListStore`: the outstar M from KG14 chunk j into LIST PARSE layer 6, row j, learned by eq 8 with the gate taken from KG14's commitment
-  (chunk j carries the presented list's identity) in place of `f2(C_j)`, set to eq 8's fixed point (the gate-weighted time average of Y over the
-  window), not integrated at an unprinted a2. Rows are indexed by KG14 chunk id.
+  (chunk j carries the presented list's identity) in place of `f2(C_j)`, set to the gate-weighted time average of Y over the
+  window, not integrated at a2 = 1 (eq 8 prints a2 = 1, A.5 p. 98, and the endpoint of eq 8 at a2 = 1 differs from the mean in its ratios, not its order; see the erratum of RDR-102). Rows are indexed by KG14 chunk id.
 - Recall. `ListRecall` runs KG14's field (`Kg14Circuit`, the learner's frozen weights, no item input) and cues one chunk cell. The cell's own activity c_j,
   through f1 (eq 4), drives eq 3's term `Σ_j f1(c_j) M_ji` into layer 6, with the rows of the store. Nothing in recall maps an item set to a cell.
   The motor side is `ListParsePerformanceCircuit`'s, unchanged (`MotorParams.working()`); its storage side is built over one inert chunk cell and no
@@ -161,8 +161,8 @@ Limits. The feed is the cued cell's f1, held at its saturated value from the fir
 
 1. The gate of the outstar is KG14's commitment, not `f2(C_j)`. At the printed gate (C near 1e-7, f2 near 1e-6) eq 8 needs 1e6 to 3.5e6 presentations at a2 = 1
    and learns nothing in 100 (review of the design, finding 2), and LIST PARSE's own field mixes overlapping lists (findings 3 and 4).
-2. M is set to eq 8's fixed point under the gate over the window, `∫ g Y dt / ∫ g dt`, from one presentation. a2 is not printed; the fixed point does not depend on it
-   (`ListStoreTest.theRowIsTheFixedPointOfEq9`: eq 8 integrated at two small a2 over many presentations reaches it to 4e-3).
+2. M is set to eq 8's fixed point under the gate over the window, `∫ g Y dt / ∫ g dt`, from one presentation. a2 = 1 is printed, and the time average is eq 8's limit as a2 goes to 0, not its endpoint at a2 = 1
+   (`ListStoreTest.theRowIsTheFixedPointOfEq9` integrated eq 8 at two small a2 and reaches it to 4e-3; RDR-102's erratum and `ListStoreTest.theMeanAndTheEndpointOfListsOfTwoToFiveItems` give the difference).
 3. The presentation that teaches M omits the top-down term. G08 omits it in Figs 6 to 9 (A.3), performance simulations on novel sequences; whether it omits it elsewhere is unsettled. Every presentation starts from rest, which keeps working-memory carry-over out of the next presentation (RDR-102 critical assumption 10). With the term off no learned row can enter Y: `ListStore.fixedPoint` builds a fresh circuit and calls `circuit.reset()` on each call (`ListStore.java` 177-179), and the route by which a row enters Y, the `f1 * row[i]` feed (line 201), exists only under `learnTopDown`. Measured (seeds 11 to 18,
    "Eq 3's top-down term during learning"): with the term on during store (f1 at least .999999 from the first step, rows iterated over 11 to 15 presentations) the rows differ by 2.7 to 3.5 times the largest tap and replay falls to 0 of 80, so the omission is load-bearing at full f1; the print's gate and first-pass replay were not run.
 4. The cue is an external input applied at the step by splitting; eq 5 has no input slot.

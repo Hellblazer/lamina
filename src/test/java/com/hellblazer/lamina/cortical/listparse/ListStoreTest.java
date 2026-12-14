@@ -79,6 +79,148 @@ class ListStoreTest {
         }
     }
 
+    /** Y of the stored list, before each step, at the open steps of {@code w}: {@code [step][item]}, as {@code fixedPoint} reads it (eq 3, no top-down). */
+    private static float[][] yTrace(int[] list, ListStore.Window w, int spu) {
+        var d = ListParseDescription.of(ITEMS, new int[][] {list.clone()}, ListParseParams.published().withTopDown(false));
+        var circuit = new ListParseKitCircuit(d, 1);
+        circuit.reset();
+        var protocol = new ListParseProtocol(list, ListParseProtocol.AMPLITUDE, ListParseProtocol.DURATION, ListParseProtocol.IOI, spu);
+        long from = Math.round(w.from() * spu), to = Math.round(w.to() * spu);
+        var y = new float[(int) (to - from)][ITEMS];
+        for (long s = 0; s < to; s++) {
+            if (s < protocol.steps()) {
+                protocol.write(s, circuit.input(), ITEMS, 0, 1);
+            } else {
+                Arrays.fill(circuit.input(), 0f);
+            }
+            if (s >= from) {
+                for (int i = 0; i < ITEMS; i++) {
+                    y[(int) (s - from)][i] = circuit.y(i, 0);
+                }
+            }
+            circuit.step(protocol.dt());
+        }
+        return y;
+    }
+
+    /** The time mean of the trace, per item (the slow-learning limit and the cycle mean of M). */
+    private static double[] meanOf(float[][] y) {
+        double[] m = new double[ITEMS];
+        for (float[] row : y) {
+            for (int i = 0; i < ITEMS; i++) {
+                m[i] += row[i];
+            }
+        }
+        for (int i = 0; i < ITEMS; i++) {
+            m[i] /= y.length;
+        }
+        return m;
+    }
+
+    /**
+     * The periodic endpoint of the Euler recursion of eq 8 at g = 1, {@code M += a dt (Y - M)} over the trace repeated with M carried:
+     * {@code M* = r sum_n (1-r)^(N-1-n) Y_n / (1 - (1-r)^N)}, r = a dt. In closed form from the trace, not by iterating.
+     */
+    private static double[] endpointOf(float[][] y, double a, int spu) {
+        double r = a / spu, keep = 1.0;
+        double[] acc = new double[ITEMS];
+        for (float[] row : y) { // Horner: acc = (1 - r) acc + r Y_n, so the last step has weight r and the first (1-r)^(N-1) r
+            for (int i = 0; i < ITEMS; i++) {
+                acc[i] = (1 - r) * acc[i] + r * row[i];
+            }
+            keep *= 1 - r;
+        }
+        for (int i = 0; i < ITEMS; i++) {
+            acc[i] /= 1 - keep;
+        }
+        return acc;
+    }
+
+    /**
+     * lamina-i8p, RDR-102 erratum. Eq 8 prints a2 = 1 (p. 098), and at a2 = 1 over a presentation of ten units the row that repeated
+     * presentations settle at is the periodic endpoint, which weights recent Y more than early Y. The stored row is the time mean, the
+     * slow-learning limit. Same order of the list's items, different ratios: the first item stands 2.8 times the second in the mean and 1.4 times
+     * in the endpoint. The production Y of {@code ListParseKitCircuit} is the input of both, and the explicit eq 8 of
+     * {@code fixedPointIsEq9sLimit} at a2 = 1 agrees with the closed form.
+     */
+    @Test
+    void theRowIsTheTimeMeanAndNotTheEndpointAtTheA2ThatEq8Prints() {
+        var s = new ListStore(ITEMS);
+        int[] list = {0, 1};
+        var w = new ListStore.Window(0, 10);
+        float[] stored = s.fixedPoint(list, w, SPU);
+        float[][] y = yTrace(list, w, SPU);
+        double[] mean = meanOf(y), end = endpointOf(y, ListParseParams.OUTSTAR_RATE, SPU);
+        float[] explicit = s.fixedPointIsEq9sLimit(list, w, SPU, ListParseParams.OUTSTAR_RATE, 5); // exp(-10) per presentation: settled
+        for (int i = 0; i < 2; i++) {
+            assertEquals(mean[i], stored[i], 2e-4, "the stored row is the mean of Y, item " + i);
+            assertEquals(end[i], explicit[i], 2e-4, "explicit eq 8 at a2 = 1 is the closed-form endpoint, item " + i);
+        }
+        double[] m = end.clone(), cycle = new double[ITEMS]; // M started at the endpoint, carried through one presentation at a2 = 1: its mean is the mean of Y
+        for (float[] row : y) {
+            for (int i = 0; i < ITEMS; i++) {
+                cycle[i] += m[i] / y.length;
+                m[i] += ListParseParams.OUTSTAR_RATE / SPU * (row[i] - m[i]);
+            }
+        }
+        for (int i = 0; i < 2; i++) {
+            assertEquals(mean[i], cycle[i], 1e-5, "the cycle mean of the periodic M is the mean of Y, item " + i);
+            assertEquals(end[i], m[i], 1e-5, "and M returns to the endpoint after the presentation, item " + i);
+        }
+        assertTrue(mean[0] > mean[1] && end[0] > end[1], "same order");
+        assertTrue(end[0] / end[1] < .6 * (mean[0] / mean[1]), "ratios differ: " + mean[0] / mean[1] + " against " + end[0] / end[1]);
+        assertTrue(end[1] > 1.5 * mean[1], "the later item gains the most: " + mean[1] + " to " + end[1]);
+    }
+
+    /**
+     * The rows of lists of two to five items, in list order, as the mean the store writes and as the periodic endpoint at a2 = 1 (recomputed
+     * here from the production Y; the tolerance is 5e-4 of the row). The order of every row is the same in both; the gradient flattens, the
+     * first-to-last ratio of the five-item row from 10.2 to 2.0.
+     */
+    @Test
+    void theMeanAndTheEndpointOfListsOfTwoToFiveItems() {
+        double[][] mean = {{.226928, .080990}, {.267577, .146645, .053192}, {.296293, .191328, .106228, .039291},
+                           {.316563, .222916, .145408, .082114, .030986}};
+        double[][] end = {{.311897, .216013}, {.361713, .296465, .211120}, {.389208, .334925, .280406, .206262},
+                          {.399619, .353686, .308894, .265474, .201807}};
+        for (int k = 0; k < LISTS.length; k++) {
+            int[] list = LISTS[k];
+            var w = new ListStore.Window(0, 5.0 * list.length);
+            float[][] y = yTrace(list, w, SPU);
+            double[] m = meanOf(y), e = endpointOf(y, ListParseParams.OUTSTAR_RATE, SPU);
+            for (int n = 0; n < list.length; n++) {
+                assertEquals(mean[k][n], m[list[n]], 5e-4, "mean, length " + list.length + " item " + n);
+                assertEquals(end[k][n], e[list[n]], 5e-4, "endpoint, length " + list.length + " item " + n);
+                if (n > 0) {
+                    assertTrue(m[list[n - 1]] > m[list[n]] && e[list[n - 1]] > e[list[n]], "same order, length " + list.length + " at " + n);
+                }
+            }
+            double rm = m[list[0]] / m[list[list.length - 1]], re = e[list[0]] / e[list[list.length - 1]];
+            assertTrue(re < rm / 1.9, "the ratio of first to last falls, length " + list.length + ": " + rm + " to " + re);
+            if (list.length == 5) {
+                assertEquals(10.2, rm, .1);
+                assertEquals(2.0, re, .05);
+            }
+        }
+    }
+
+    /** The endpoint tends to the mean as a2 goes to 0: the distance falls with a2 and is small where the existing check ran (a2 = 5e-3). */
+    @Test
+    void theEndpointTendsToTheMeanAsA2GoesToZero() {
+        int[] list = {0, 1};
+        var w = new ListStore.Window(0, 10);
+        float[][] y = yTrace(list, w, SPU);
+        double[] mean = meanOf(y);
+        double last = Double.MAX_VALUE;
+        for (double a : new double[] {1, 1e-1, 1e-2, 1e-3, 1e-4}) {
+            double[] end = endpointOf(y, a, SPU);
+            double d = Math.max(Math.abs(end[0] - mean[0]), Math.abs(end[1] - mean[1]));
+            assertTrue(d < last, "a2 " + a + ": distance " + d + " after " + last);
+            last = d;
+        }
+        assertTrue(last < 1e-3 * mean[0], "at a2 = 1e-4 the endpoint is within 1e-3 of the mean, relative: " + last);
+    }
+
     @Test
     void aRowDoesNotDependOnTheStep() {
         var s = new ListStore(ITEMS);
