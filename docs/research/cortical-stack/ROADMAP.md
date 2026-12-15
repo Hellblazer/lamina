@@ -2,6 +2,8 @@
 
 This file holds the seventeen roadmap items of the [cortical stack README](README.md), section 9. The items are ranked, and their numbers are used by other documents. Keep the numbers stable.
 
+The ranked list here governs the order in which work is taken up; [specification sec 7](../stack-spec/specification.md) governs the dependency order of the build, what must exist before what, and each item's Dependencies line names the sec 7 prerequisites it still lacks. The G and I numbers on those lines are the kit gaps of [P5 sec 1](../stack-spec/spec-parts/P5-kit-coverage-and-build-order.md) and the interfaces of [P2](../stack-spec/spec-parts/P2-projections-and-interfaces.md).
+
 ## How to read this file
 
 An item is one planned unit of work on the kit or on a circuit.
@@ -32,7 +34,7 @@ Capability: decides whether the 6-to-4 pair is balanced (modulatory alone) or dr
 
 See [art-matching.md section 5](art-matching.md#5-what-a-two-area-stack-does-not-have-yet) for the missing inter-area reset and laminar vigilance.
 
-Dependencies: none. A state-set record must exist before the run.
+Dependencies: none. A state-set record must exist before the run. Specification sec 7 places this at step 2. Its interface I05, the W+ and W- kernels, exists only as lamina's digitisation of RG01 Figs 7 and 8, so the sweep runs on that digitisation. It needs G3 only if it uses an inhibitory coefficient other than 1.
 
 Falsifier: the sign of η⁺x − f(S) is positive on a substantial fraction of reachable states. Then the driving reading is valid, and [item 4](#item-4) is not needed.
 
@@ -46,7 +48,7 @@ List store and recall at FP32, batch 1, on the current kit. The FP32 change land
 
 Capability: the first end-to-end assembled circuit on the kit with no batch change. It tests the stack on a working task.
 
-Dependencies: none open.
+Dependencies: none open. Specification sec 7 step 5 lists G1, the linear outstar gate, for the LIST PARSE outstar. G1 is not built, and this item was done without it.
 
 Falsifier: the replay falls below 300 of 300 ([`docs/list-store-recall/run1`](../../list-store-recall/run1)). A drop of the 269 of 300 frozen-field recognition under FP32, beyond the measured envelope, is also a falsifier.
 
@@ -62,7 +64,7 @@ Ownership: this item owns learning-time top-down in the modulatory ART-matching 
 
 Capability: the laminar resonance that the direction asks for, on the circuit that stores and recalls lists.
 
-Dependencies: [item 2](#item-2). A K-record for the per-chunk gate. The transfer probe's negative result is the baseline ([transfer probe](../../cartword/capability/README.md#transfer-probe-no-resonant-transfer-in-36-conditions): cARTWORD's print has no transfer route in 36 conditions).
+Dependencies: [item 2](#item-2). A K-record for the per-chunk gate. The transfer probe's negative result is the baseline ([transfer probe](../../cartword/capability/README.md#transfer-probe-no-resonant-transfer-in-36-conditions): cARTWORD's print has no transfer route in 36 conditions). Specification sec 7 step 6 needs no kit term beyond the built pieces. Its interface I19, the KG14 item-to-chunk feedback, is printed only in words (1.12.330 sec 7 and 8.6 to 8.7) and is not defined; this item's top-down path defines it.
 
 Falsifier: with the gates in place, there is no transfer to the longer chunk under the probe's conditions. Or the recall threshold of [item 2](#item-2) drops beyond its measured envelope.
 
@@ -80,7 +82,7 @@ Capability: the 6-to-4 modulatory term in the role kernel.
 
 See [art-matching.md section 5](art-matching.md#5-what-a-two-area-stack-does-not-have-yet) for the missing inter-area reset and laminar vigilance.
 
-Dependencies: [item 1](#item-1). A K-record.
+Dependencies: [item 1](#item-1). A K-record. Specification sec 7 places the slot, G16, at step 14, after the step 2 sweep that is item 1.
 
 Falsifier: cARTWORD or LAMINART output changes beyond the bit-identity tests that the K rules require. Or the zero-drive sweep in [item 1](#item-1) shows a driving sign.
 
@@ -94,7 +96,7 @@ Shared shunt step body with a precompute pass. Compute p and q in a pass over cu
 
 Capability: removes three copies of the step loop.
 
-Dependencies: a K-record. A JMH threshold set from a measurement before the change.
+Dependencies: a K-record. A JMH threshold set from a measurement before the change. This item is not a step of specification sec 7. Step 10 names it as a prerequisite, and P5 sec 5 names it for items 7, 10 and 12.
 
 Falsifier: cARTWORD and LIST PARSE step outputs change bit for bit. Or the JMH step cost rises above the prior step by more than the threshold.
 
@@ -110,7 +112,7 @@ Capability: a decided gate design.
 
 See [art-matching.md section 5](art-matching.md#5-what-a-two-area-stack-does-not-have-yet) for the missing inter-area reset and laminar vigilance.
 
-Dependencies: none.
+Dependencies: none. Specification sec 7 step 8 takes this decision and needs no earlier step for it.
 
 Falsifier: a gate-on-activity case that the Habituated form cannot express, shown by a run.
 
@@ -126,7 +128,7 @@ Capability: opponent on and off channels for CogEM, MOTIVATOR, the shroud, TELOS
 
 See [art-matching.md section 5](art-matching.md#5-what-a-two-area-stack-does-not-have-yet) for the missing inter-area reset and laminar vigilance.
 
-Dependencies: [item 5](#item-5). A K-record.
+Dependencies: [item 5](#item-5). A K-record. The dipole is G15; specification sec 6 (rank 9) takes its gate from [item 6](#item-6), and sec 7 uses it at steps 3, 4 and 11.
 
 Falsifier: the dipole does not reproduce the printed transmitter equilibrium. Or it does not reproduce the onset and offset of [Grossberg and Levine 1988](https://doi.org/10.7551/mitpress/4934.003.0011) eqs 4 to 17. The check uses printed constants.
 
@@ -142,7 +144,7 @@ Capability: a kit reset term for ART search and the synchronous match ([`smart.m
 
 See [art-matching.md section 5](art-matching.md#5-what-a-two-area-stack-does-not-have-yet) for the missing inter-area reset and laminar vigilance.
 
-Dependencies: [items 6](#item-6) and [7](#item-7). SearchLearner read in full.
+Dependencies: [items 6](#item-6) and [7](#item-7). SearchLearner read in full. The term is G14. Specification sec 7 step 8 pairs it with G9, match tracking and the map field, which no ROADMAP item builds; this item does not need G9.
 
 Falsifier: the kit term does not reproduce the gate and decay sequence within a tolerance from the measured envelope. The test uses the existing learner tests (lamina-nao, lamina-kz3).
 
@@ -156,7 +158,7 @@ Per-member weights (K4).
 
 Capability: batch above 1 with learning.
 
-Dependencies: a K-record and a JMH threshold.
+Dependencies: a K-record and a JMH threshold. This is G25, deferred by record; no step of specification sec 7 needs it.
 
 Falsifier: a batch of different inputs does not match the same runs made singly (the batch rule in [CLAUDE.md](../../../CLAUDE.md)). Or the per-step cost exceeds the threshold.
 
@@ -172,7 +174,7 @@ VITE and DIRECT as a kit motor part, driven by the layer 6 target input of LIST 
 
 Capability: reaching and saccade release as reusable parts.
 
-Dependencies: [item 5](#item-5) for the step body. The VITE equations of record (Bullock and Grossberg 1988, held as 1.12.363, eqs 2 to 9; [Grossberg 1988](https://doi.org/10.1016/0893-6080(88)90021-4) gives VITE only in prose, at its eqs 109 and 110) and the DIRECT forms (Bullock, Grossberg and Guenther; the held technical report 1.89.2 has a 1992 header, and the [1993 article](https://doi.org/10.1162/jocn.1993.5.4.408) year is not checked). [Grossberg and Pearson 2008](https://doi.org/10.1037/a0012618) eq 16.
+Dependencies: [item 5](#item-5) for the step body. The VITE equations of record (Bullock and Grossberg 1988, held as 1.12.363, eqs 2 to 9; [Grossberg 1988](https://doi.org/10.1016/0893-6080(88)90021-4) gives VITE only in prose, at its eqs 109 and 110) and the DIRECT forms (Bullock, Grossberg and Guenther; the held technical report 1.89.2 has a 1992 header, and the [1993 article](https://doi.org/10.1162/jocn.1993.5.4.408) year is not checked). [Grossberg and Pearson 2008](https://doi.org/10.1037/a0012618) eq 16. Specification sec 7 step 10 also needs G1, the linear outstar gate, for DIRECT's outstar decay; G1 is not built and no ROADMAP item builds it. The same step needs interface I17 defined: the VITE GO chain of 1.12.363 eqs 5 and 6 is printed and not implemented.
 
 Falsifier: the part does not reproduce the trajectory of the VITE equations of record (1.12.363, eqs 2 to 9) within a tolerance from the measured envelope. Or the LIST PARSE motor trace moves beyond that envelope.
 
@@ -186,7 +188,7 @@ Spectral timing on the VITE GO path, after [item 10](#item-10).
 
 Capability: interval-dependent gains.
 
-Dependencies: [item 10](#item-10). The printed [Paine, Grossberg and Van Gemmert 2004](https://doi.org/10.1016/j.humov.2004.08.024) eq 2.
+Dependencies: [item 10](#item-10). The printed [Paine, Grossberg and Van Gemmert 2004](https://doi.org/10.1016/j.humov.2004.08.024) eq 2, which is a power law, not the Gaussian of the S11 report (interface I23; 1.12.319). Specification sec 7 step 12 (START and nSTART) needs G6, G7 and G8 and the unit and channel decisions O37 and O38; none is built or decided. This item as written needs at least O37, one time unit across the models it joins (README sec 2.7).
 
 Falsifier: the timed gain does not reproduce the printed interval curve. Or it needs a calibration that the printed text does not give.
 
@@ -200,7 +202,7 @@ Lattice filling-in as a batched pathway term with boundary gating (Gap 4 of the 
 
 Capability: filling-in on the kit, with batch.
 
-Dependencies: [item 5](#item-5). The 1D shunt equilibrium and the 2D pairwise gate as oracles (method only, section 7 of the README).
+Dependencies: [item 5](#item-5). The 1D shunt equilibrium and the 2D pairwise gate as oracles (method only, section 7 of the README). The term is G26. Specification sec 7 runs it at step 3, against the boundary of step 2, so acceptance against the 1.12.437 targets waits on step 2, the sweep of [item 1](#item-1).
 
 Falsifier: the batched solver fails the closed-form 1D equilibrium A16. Or it fails the 2D pairwise gate test.
 
@@ -214,7 +216,7 @@ Commitment law as InstarLaw with a commitment gain argument ([Commitment.java:14
 
 Capability: the commitment law written as InstarLaw, with a commitment gain argument.
 
-Dependencies: not stated in the original item.
+Dependencies: not stated in the original item. No step of specification sec 7 needs it. Specification sec 6 (rank 10, G27) states both changes, keeping the wrapper as a named departure (no K-record) or folding the law into `InstarLaw`, and leaves the choice open as O63 in its sec 8.2; this item takes the larger change if O63 is decided that way.
 
 Falsifier: the committed chunk sets on the existing 205-list run differ from the current output of Commitment.
 
@@ -228,7 +230,7 @@ Records decisions, not builds. The decisions are the layer 5 role and the PULV m
 
 Capability: not stated in the original item. The item makes decisions, not builds.
 
-Dependencies: not stated in the original item.
+Dependencies: not stated in the original item. Specification sec 7 step 14 needs this record before G17 (layer 5) and the C3 decision before G18 (the subtractive top-down term).
 
 Falsifier: none can be set until the role is named by a record.
 
@@ -242,7 +244,7 @@ Lightness front end as kit layers (Gap 11 of the README). Defer this until a cir
 
 Capability: not stated in the original item. The item is the move of lightness into kit layers.
 
-Dependencies: the beta_p question.
+Dependencies: the beta_p question. The deferral covers the layer form only. Specification sec 7 step 1 tests the lightness solver as built against 1.12.306 Figs 7 and 9; that test is not part of this item, and its batched runs need G26.
 
 Falsifier: the lightness output differs from the solver's output on the existing [docs/lightness](../../lightness/README.md) run, beyond the measured envelope.
 
@@ -252,11 +254,11 @@ Status: deferred.
 
 ### Item 16
 
-CogEM and MOTIVATOR. First, read the CogEM drive equations ([SOVEREIGN2](https://doi.org/10.3389/fncom.2019.00036); [Franklin and Grossberg 2016](https://doi.org/10.3758/s13415-016-0463-y)) and write a capability statement. Then build one circuit at a time, after [items 6](#item-6) and [10](#item-10). Each circuit has its own falsifier. GridPlaceMap comes after these; the ARTSCAN shroud is [item 17](#item-17).
+CogEM and MOTIVATOR. First, write a capability statement from the drive equations that are held and read: MOTIVATOR (1.12.395) and nSTART ([Franklin and Grossberg 2017](https://doi.org/10.3758/s13415-016-0463-y), 1.12.381), as [S10](../stack-spec/subsystems/S10-cognitive-emotional.md) reads them. [SOVEREIGN2](https://doi.org/10.3389/fncom.2019.00036) (1.12.341) prints no equations, and the CogEM originals are not held (S10 sec 10 item 1). Then build one circuit at a time, after [items 6](#item-6) and [10](#item-10). Each circuit has its own falsifier. GridPlaceMap comes after these; the ARTSCAN shroud is [item 17](#item-17).
 
 Capability: not stated in the original item. The item covers CogEM and MOTIVATOR, one circuit at a time.
 
-Dependencies: [items 6](#item-6) and [10](#item-10).
+Dependencies: [items 6](#item-6) and [10](#item-10). Specification sec 7 step 11 also needs G6 (dopamine-gated LTM), G7 (the Ca2+ spike) and G15 ([item 7](#item-7)), and sec 6 (rank 1) names G1 for MOTIVATOR eqs 6 and 7. None of the four is built.
 
 Falsifier: each circuit has its own falsifier.
 
@@ -270,7 +272,7 @@ Attentional shroud on the filled-in surface, from the ARTSCAN family ([Fazl, Gro
 
 Capability: attention that covers one whole object and stops at its boundary, ready to gate object learning.
 
-Dependencies: the filling-in surface (built). [Item 7](#item-7) for the reset.
+Dependencies: the filling-in surface (built). [Item 7](#item-7) for the reset. Specification sec 7 step 3 needs G13, the shroud-gated integrator, whose rate unit is decided first (P4 Timing decision 18); G13 is not built. Step 3 lists G15 ([item 7](#item-7)) only for the shroud reset, as this item does: the shroud cell of 1.12.392 eq 29 is shunting with a habituative gate and has no opponent pair (inferred from the extract's equations 29 to 32).
 
 Falsifier: on a display of two separate surfaces, the printed equations do not give one shroud that fills one surface and leaves the other unattended. Or the shroud spreads past the attended surface's boundary.
 

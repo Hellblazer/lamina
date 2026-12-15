@@ -25,12 +25,12 @@ This section defines the terms and abbreviations used in the document. Most of t
 | ARTMAP, FUZZY ARTMAP, ART-EMAP, FASART, ART 3, ART1 | Named variants of adaptive resonance theory (ART), a family of models that classify patterns with matching and reset. ARTMAP, Fuzzy ARTMAP and ART1 are confirmed in T3; ART-EMAP and FasArt are (inferred). ART 3 is held as 1.89.22 and read ([S06 sec 2 row 3](../stack-spec/subsystems/S06-object-scene.md)). |
 | ART MATCHING RULE | The rule that compares an input with a learned template and resets the search when the match is below vigilance. Full treatment in [art-matching.md](art-matching.md). |
 | ART | Adaptive resonance theory. |
-| ARTSCAN | A model in which an attentional shroud regulates object learning (T3; held as 1.12.392, Fazl 2009). No 2002 laminar architecture paper is held ([P6 sec 3](../stack-spec/spec-parts/P6-lineage-and-traceability.md)). |
+| ARTSCAN | A model in which an attentional shroud regulates object learning (T3; held as 1.12.392, Fazl, Grossberg and Mingolla 2009). No 2002 laminar architecture paper is held ([P6 sec 3](../stack-spec/spec-parts/P6-lineage-and-traceability.md)). |
 | ATTENTION SHROUD | The attentional shroud that persists across a scene and regulates object learning in ARTSCAN (T3). |
 | AVITE | (inferred) Adaptive VITE, a version of the VITE model with adaptive weights. |
 | BATCH, B | The number of separate networks that run together in one state array. Batch members have separate state. |
 | BEAD | A work item in the bd issue tracker. Bead ids have the form lamina-xxx. |
-| BEYOND READER | (inferred) The label for the reading pass that drew on T3 snippets for the unbuilt circuits in section 3. The label is not defined elsewhere in the repo. |
+| BEYOND READER | (inferred) The label for the reading pass that drew on T3 snippets for the unbuilt circuits in section 3. The label is not defined elsewhere in the repo. Section 3 rows that name a held extract in `stack-spec/papers/` rest on that extract, not on the snippets. |
 | BINOCULAR | Using input from both eyes. |
 | BIPOLE | A grouping cell whose body fires only when both of its two oriented branches receive input (BipoleCell.java; T3). |
 | BIT-IDENTICAL | Equal bit for bit in every output value. |
@@ -54,11 +54,11 @@ This section defines the terms and abbreviations used in the document. Most of t
 | FASART | A variant of ART. Named in section 3. |
 | FOLDED FEEDBACK | Feedback from layer 1 apical dendrites to layer 6, relayed through layer 5 (section 1.2; 2021 text). |
 | FP32 | 32-bit floating-point numbers. |
-| GAP | A part of the architecture that the kit does not have. Gaps are numbered 1 to 13 in section 5. |
+| GAP | A part of the architecture that the kit does not have. Gaps are numbered 1 to 13 in section 5. The specification numbers its kit gaps G1 to G27 ([P5 sec 1](../stack-spec/spec-parts/P5-kit-coverage-and-build-order.md); [specification sec 6](../stack-spec/specification.md)); section 5 gives the G-number of each gap here, or the reason it has none. |
 | GATE | A factor that multiplies a pathway or a cell's rate and changes over time. |
 | GATE-ON-ACTIVITY | A gate whose strength depends on the cell's current rate. |
 | GK11 | The chunk gate equations of Grossberg and Kazerounian 2011, held as 1.12.302 (the cARTWORD paper). Its habituative gate is eqs 18 and 19. The KG14 gate (eq 7 of 1.12.330, 2014) is a different form. Which one the design of record means by the chunk gate is open ([spec DR32](../stack-spec/specification.md)). |
-| GRIDPLACEMAP | (inferred) A model of grid and place cells (Pilly and Grossberg). T3 chapter 16 describes a self-organizing map that learns place cells from grid cells. |
+| GRIDPLACEMAP | A model of grid and place cells (Pilly and Grossberg 2012, held as 1.12.357). T3 chapter 16 describes a self-organizing map that learns place cells from grid cells. |
 | HABITUATIVE GATE | A gate Z with dZ/dt = eps (1 − Z) − Z (lambda s + mu s²). It recovers at rate eps and falls with the signal s (Habituated.java). |
 | HEAVISIDE | A step function. It is 1 when its input is above zero, and 0 otherwise (`Kernels.heaviside`, checked in code). |
 | HILL TERM | A saturating function of input u with exponent n and half-saturation h2: u^n / (h2 + u^n) (`Kernels.hill`, checked in code). |
@@ -105,7 +105,7 @@ This section defines the terms and abbreviations used in the document. Most of t
 | SHUNTING | A rate form in which excitation is scaled by the room below a ceiling, (ceiling − x), and inhibition by (x + floor) (Shunt.java). |
 | SMART | A model of synchronous matching ART (Grossberg and Versace 2008). |
 | SPARSE ROWS | A storage form that keeps only nonzero weights. |
-| SPECTRAL TIMING | A timing model that uses a bank of spectral channels. |
+| SPECTRAL TIMING | A timing model that uses a bank of spectral channels: START (Grossberg and Merrill 1992, held as 1.12.349) and nSTART (Franklin and Grossberg 2017, held as 1.12.381). Section 2.7. |
 | STAGE, STAGED PAIR | A staged step orders the equilibrium populations of two areas by their dependencies (StagePlan.java; K57). |
 | STRUCT-OF-ARRAYS | A layout that keeps each field in its own array. |
 | STUB | A replacement function that returns a fixed value. |
@@ -123,7 +123,7 @@ This section defines the terms and abbreviations used in the document. Most of t
 | SPIKING | Firing discrete action potentials, as opposed to rate coding. |
 | Z, S, W, C, Q, D, A, B | Symbols in the equations. Each is defined where its equation appears. |
 
-Known gaps. The full texts of [Bastos et al. 2012](https://doi.org/10.1016/j.neuron.2012.10.038) and [Douglas and Martin 2004](https://doi.org/10.1146/annurev.neuro.27.070203.144152) are both held as extracts: Bastos et al. 2012 as 1.12.504 and Douglas and Martin 2004 as 1.12.503. The physiology subsystem read 1.12.504 and prints its eq (1) ([S16 sec 1 and sec 4.2](../stack-spec/subsystems/S16-physiology-rivals.md)). The layer claims of 1.12.503 are not checked here. Figures are not indexed. No table of constants exists across the 2001 to 2007 LAMINART and 3D papers ([`3d-laminart.md:56`](../laminar/circuits/3d-laminart.md)). SMART's Table 3 was not recovered ([`smart.md:53`](../laminar/circuits/smart.md)). [RDR-093](../../rdr/RDR-093-laminar-cortical-module.md) and [RDR-101](../../rdr/RDR-101-laminart-at-twelve-orientations-with-cross-orientation-controls.md) were read through headings, grep hits and post-mortems. The CogEM drive equations ([Grossberg 2019, SOVEREIGN2](https://doi.org/10.3389/fncom.2019.00036); [Franklin and Grossberg 2016](https://doi.org/10.3758/s13415-016-0463-y)) were not read. The committed synthesis has no rows for these models. They are VITE, AVITE, DIRECT, CogEM, MOTIVATOR, spectral timing, GridPlaceMap, and the ART and ARTMAP family.
+Known gaps. The full texts of [Bastos et al. 2012](https://doi.org/10.1016/j.neuron.2012.10.038) and [Douglas and Martin 2004](https://doi.org/10.1146/annurev.neuro.27.070203.144152) are both held as extracts: Bastos et al. 2012 as 1.12.504 and Douglas and Martin 2004 as 1.12.503. The physiology subsystem read 1.12.504 and prints its eq (1) ([S16 sec 1 and sec 4.2](../stack-spec/subsystems/S16-physiology-rivals.md)). The layer claims of 1.12.503 are not checked here. Figures are not indexed. No table of constants exists across the 2001 to 2007 LAMINART and 3D papers ([`3d-laminart.md:56`](../laminar/circuits/3d-laminart.md)). SMART's Table 3 was not recovered ([`smart.md:53`](../laminar/circuits/smart.md)). [RDR-093](../../rdr/RDR-093-laminar-cortical-module.md) and [RDR-101](../../rdr/RDR-101-laminart-at-twelve-orientations-with-cross-orientation-controls.md) were read through headings, grep hits and post-mortems. The models outside the laminar map are covered from held extracts in the stack specification, and sections 2.7 and 3 cite those extracts: VITE, AVITE and DIRECT in [S13](../stack-spec/subsystems/S13-eye-motor.md) (1.12.363, 1.12.319, 1.89.2); CogEM and MOTIVATOR in [S10](../stack-spec/subsystems/S10-cognitive-emotional.md) (1.12.395, 1.12.381); spectral timing in [S11](../stack-spec/subsystems/S11-timing.md) (1.12.349, 1.12.381); GridPlaceMap in [S12](../stack-spec/subsystems/S12-navigation.md) (1.12.357); and the ART and ARTMAP family in [S06](../stack-spec/subsystems/S06-object-scene.md) and [S07](../stack-spec/subsystems/S07-matching-search.md). For CogEM, [Grossberg 2019, SOVEREIGN2](https://doi.org/10.3389/fncom.2019.00036) is held as 1.12.341 and prints no equations (S10 sec 2 row 9). The drive and amygdala equations that are held are those of MOTIVATOR (1.12.395) and of nSTART ([Franklin and Grossberg 2017](https://doi.org/10.3758/s13415-016-0463-y), 1.12.381). The CogEM originals (Grossberg 1971 to 1975; Grossberg and Schmajuk 1987) are not held (S10 sec 10 item 1).
 
 ## 1. The canonical laminar module as a parameterised unit
 
@@ -131,7 +131,7 @@ Known gaps. The full texts of [Bastos et al. 2012](https://doi.org/10.1016/j.neu
 
 ### 1.1 Common to the printed models
 
-Layer 4 in V1 is driven by LGN input. The [2021 text](https://doi.org/10.3389/fnsys.2021.650263) says that direct LGN input "can, by itself, drive layer 4 cells". The source is printed, in [`canonical-laminar-circuit.md`](../laminar/circuits/canonical-laminar-circuit.md) Section 4.4. The chunk that contains this wording was not recovered by search in this pass. The quote itself is therefore not confirmed (Printed, source text not re-checked). In V2, layer 4 is driven by V1 layer 2/3 in RG01 (Raizada and Grossberg 2001, held as 1.12.354, eq 23) and by the pulvinar in SMART ([S14 sec 3.1, sec 3.2](../stack-spec/subsystems/S14-laminar-thalamocortical.md)). Which driver the V2 build uses is open (decision O8 in [specification sec 8.2](../stack-spec/specification.md)).
+Layer 4 in V1 is driven by LGN input. The [2021 text](https://doi.org/10.3389/fnsys.2021.650263) says that direct LGN input "can, by itself, drive layer 4 cells". The source is printed, in [`canonical-laminar-circuit.md`](../laminar/circuits/canonical-laminar-circuit.md) Section 4.4. The chunk that contains this wording was not recovered by search in this pass. The quote itself is therefore not confirmed (Printed, source text not re-checked). In V2, layer 4 is driven by V1 layer 2/3 in RG01 (Raizada and Grossberg 2001, held as 1.12.354, eq 23) and by the pulvinar in SMART ([S14 sec 3.1, sec 3.2](../stack-spec/subsystems/S14-laminar-thalamocortical.md)). Which driver the V2 build uses is decision O8 in [specification sec 8.2](../stack-spec/specification.md), which records whether it is settled, adopted or open.
 
 Layer 2/3 is a bipole grouping stage. It has long-range collinear excitation. Collinear means lying along one line. It also has short-range disynaptic inhibition. The cited sources are these. [Grossberg 2007](https://doi.org/10.1016/s0079-6123(06)65006-1), Fig 11 caption part a. [Grossberg 2008](https://doi.org/10.1163/156856808784532608), Fig 11 caption. [Raizada and Grossberg 2003](https://doi.org/10.1093/cercor/13.1.100), Fig 6 caption, is cited but not held. Article 1.12.344 is absent from the store, and the 2001 technical report (1.12.500) has Figs 1 to 4 only ([S14 sec 9 item 11](../stack-spec/subsystems/S14-laminar-thalamocortical.md); [S02 sec 9.5](../stack-spec/subsystems/S02-boundary.md)). The Grossberg 2007 and 2008 captions are cited and are not checked in this revision.
 
@@ -214,7 +214,7 @@ Layer4 itself has no Modulatory slot ([`Layer4.java:33`](https://github.com/Hell
 
 ### 1.4 Layer 2/3 to layer 6 wiring (C2)
 
-The [2021 paper](https://doi.org/10.3389/fnsys.2021.650263) gives a direct route (Section 4.3). Its route through layer 5 is the horizontal projection from layer 5 to layer 6 (Section 5.3). RG01 has one route from layer 2/3 to layer 6. SMART has two driving routes from layer 2/3, to layer 5 and to layer 6II ([S14 sec 3.1](../stack-spec/subsystems/S14-laminar-thalamocortical.md)). No reconciliation of the 2021 routes was found in the held set. Which route the build takes is open (decision O5 in [specification sec 8.2](../stack-spec/specification.md)).
+The [2021 paper](https://doi.org/10.3389/fnsys.2021.650263) gives a direct route (Section 4.3). Its route through layer 5 is the horizontal projection from layer 5 to layer 6 (Section 5.3). RG01 has one route from layer 2/3 to layer 6. SMART has two driving routes from layer 2/3, to layer 5 and to layer 6II ([S14 sec 3.1](../stack-spec/subsystems/S14-laminar-thalamocortical.md)). No reconciliation of the 2021 routes was found in the held set. Which route the build takes is decision O5 in [specification sec 8.2](../stack-spec/specification.md), which records whether it is settled, adopted or open.
 
 ### 1.5 Feedback sign (C3)
 
@@ -224,7 +224,7 @@ The [2021 paper](https://doi.org/10.3389/fnsys.2021.650263) says that top-down A
 
 Rao's top-down term is subtractive and sign-mixed ([Rao and Ballard 1999](https://doi.org/10.1038/4580), eq 7; [S16 sec 6](../stack-spec/subsystems/S16-physiology-rivals.md)). The contrast with LAMINART's excitatory layer 6 is a difference in model class ([P1 sec 1.5, row C3](../stack-spec/spec-parts/P1-canonical-module.md)).
 
-Both are printed. The physiology subsystem reads the Bastos side from held extract 1.12.504 and prints its eq (1) ([S16 sec 1 and sec 4.2](../stack-spec/subsystems/S16-physiology-rivals.md)). P1 records the contrast with LAMINART as one of model class ([P1 sec 1.5, row C3](../stack-spec/spec-parts/P1-canonical-module.md)). LAMINART builds the ART side. Which feedback model the build uses is open (decision O9 in [specification sec 8.2](../stack-spec/specification.md)).
+Both are printed. The physiology subsystem reads the Bastos side from held extract 1.12.504 and prints its eq (1) ([S16 sec 1 and sec 4.2](../stack-spec/subsystems/S16-physiology-rivals.md)). P1 records the contrast with LAMINART as one of model class ([P1 sec 1.5, row C3](../stack-spec/spec-parts/P1-canonical-module.md)). LAMINART builds the ART side. Which feedback model the build uses is decision O9 in [specification sec 8.2](../stack-spec/specification.md), which records whether it is settled, adopted or open.
 
 ### 1.6 Other contradictions
 
@@ -376,7 +376,7 @@ The kit has no LGN or PULV part (inferred from absence in cortical/). The LAMINA
 
 `LaminartFrontEnd.lgn` is defined at [`laminart/LaminartFrontEnd.java:249`](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/laminart/LaminartFrontEnd.java#L249). It is called at [`laminart/LaminartCircuit.java:222-223`](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/laminart/LaminartCircuit.java#L222-L223) (read).
 
-Basal ganglia loops. TELOS and lisTELOS use opponent on-off channels and transmitter-gated dipoles. The listelos eqs 33-48 are printed, per the beyond reader's reading of T3 snippets.
+Basal ganglia loops. TELOS and lisTELOS use opponent on-off channels and transmitter-gated dipoles. The lisTELOS basal ganglia blocks are eqs 33 to 48 of Silver, Grossberg, Bullock, Histed and Miller 2011 (held as 1.12.404). The extract reads them from machine-extracted T3 text, and its eq 33 shows no striatal drive term, which it infers was lost in extraction and has not checked against the PDF ([`papers/1.12.404.md`](../stack-spec/papers/1.12.404.md)).
 
 The kit has no part for these (inferred; a grep for dipole in cortical/ is empty).
 
@@ -438,7 +438,7 @@ No lamina circuit has a printed stability result for its parameter set. The timi
 
 Habituative gates take their constants from the printed rule by a fixed mapping. The kit's lambda is the rate times the printed constant, and a rate that multiplies both terms of a printed gate scales eps, lambda and mu together ([P4 "Timing decisions", item 17](../stack-spec/spec-parts/P4-timing-dynamics-stability.md); P4, transmitter gates).
 
-Five of the open timing decisions are these: O31 (the dopamine decay in MOTIVATOR), O32 (the driver of the Now Print), O33 (ART 1 L > 1 and the split of d and h), O37 (the time unit for spectra and rates) and O38 (START's channel count and rate formula). O37 sets the unit that the conversions in the first paragraph depend on. The full set of open decisions is in [specification sec 8.2](../stack-spec/specification.md).
+Five of the timing decisions in specification sec 8.2 are these, and their status (settled, adopted or open) is kept there: O31 (the dopamine decay in MOTIVATOR), O32 (the driver of the Now Print), O33 (ART 1 L > 1 and the split of d and h), O37 (the time unit for spectra and rates) and O38 (START's channel count and rate formula). O37 sets the unit that the conversions in the first paragraph depend on. The full set of decisions is in [specification sec 8.2](../stack-spec/specification.md).
 
 ## 3. Composition map
 
@@ -482,11 +482,11 @@ List store and recall ([ListStore.java](https://github.com/Hellblazer/lamina/blo
 
 Evidence: 300 of 300 on one draw ([`docs/list-store-recall/run1`](../../list-store-recall/run1), measured). Frozen-field recognition is 269 of 300 (measured). The draft is not accepted. The hand loops are FP32 since [823144f](https://github.com/Hellblazer/lamina/commit/823144fba75fa09c40b3c8c3d43a8d8e6b5fac17) (section 2.4).
 
-Unbuilt non-laminar circuits, with the parts they need (beyond reader, from T3 snippets; equations not read in full unless noted).
+Unbuilt non-laminar circuits, with the parts they need. A row that names a held extract rests on it; the rest come from the beyond reader's T3 snippets.
 
-CogEM and MOTIVATOR (drive, emotion, dopamine) need a gated dipole, an arousal source and a modulatory projection. Printed: the dopamine baseline S2 is a time average of dopamine cell activity. The source is MOTIVATOR eq 28, titled "Cognitive-emotional interactions: MOTIVATOR". No DOI is confirmed.
+CogEM and MOTIVATOR (drive, emotion, dopamine) need a gated dipole, an arousal source and a modulatory projection. MOTIVATOR is held as 1.12.395, the technical report of Dranias, Grossberg and Bullock 2007 (CAS/CNS TR-2007-020), which has no DOI. The catalog title of 1.12.395, "Cognitive-emotional interactions: MOTIVATOR", does not match the PDF, whose title is "Dopaminergic and Non-Dopaminergic Value Systems in Conditioning and Outcome-Specific Revaluation" ([`papers/1.12.395.md`](../stack-spec/papers/1.12.395.md), line 3 and sec 9). The 2008 journal version is not held ([specification sec 8.2, O31](../stack-spec/specification.md)). Printed: the phasic dopamine cell S1 is eq 28, and the tonic baseline S2 is its time average, (1/5) dS2/dt = S1 − S2 (eq 29, p. 60).
 
-The same paper gives D1 and D2 with (1/3) dD/dt = −D + 20N (eqs 32 and 33). LTM decays during a dopamine dip (the same paper, section 4.5.2). The CogEM drive equations were not read.
+The same paper gives D1 and D2 with (1/3) dD/dt = −D + 20N (eqs 32 and 33, p. 61). LTM decays during a dopamine dip: eqs 36, 38, 39 and 41 (pp. 62 and 63) decay the weights by 2 D2 W, while eqs 8 and 9 (p. 52) write (B + D2) W with B unprinted (decision O31). The held CogEM sources are listed in the known-gaps paragraph of section 0.1.
 
 VITE, AVITE and DIRECT (reaching, handwriting, saccade release) need a difference vector, a GO signal and a target input. Printed: VITE dV/dt = alpha(−V + T − P) (the equations of record are eqs 2 to 9 of Bullock and Grossberg 1988, held as 1.12.363; [S13 sec 2](../stack-spec/subsystems/S13-eye-motor.md)). The 1988 survey, [Grossberg 1988](https://doi.org/10.1016/0893-6080(88)90021-4), states VITE only in prose at its eqs 109 and 110, and prints neither alpha nor G(t) (1.12.367; [S13 sec 2 row 2](../stack-spec/subsystems/S13-eye-motor.md)).
 
@@ -498,7 +498,7 @@ The target input in LIST PARSE is [Grossberg and Pearson 2008](https://doi.org/1
 
 Spectral timing needs a spectral component bank and a habituative transmitter in each channel. Printed: g_i = gamma((t − (i−1)dt)²)(B − (t − (i−1)dt)²·⁹), with dt = .06. The source is [Paine, Grossberg and Van Gemmert 2004](https://doi.org/10.1016/j.humov.2004.08.024), eq 2, AVITEWRITE (held as 1.12.319, whose full reference gives the three authors; the title line abbreviates them to Paine 2004).
 
-Habituation runs at a different rate in each channel ([Franklin and Grossberg 2016](https://doi.org/10.3758/s13415-016-0463-y), text citing eq 23). Lamina has none.
+In nSTART ([Franklin and Grossberg 2017](https://doi.org/10.3758/s13415-016-0463-y), held as 1.12.381) the channels differ in their activation rate r_j, which runs from 0.171 to 0.016 over 20 channels (eqs 20 and 21, p. 67). The habituative transmitter of eq 22 has the same constants, eps 0.5 and lambda 10, in every channel, and eq 23 is the gated sampling signal ([`papers/1.12.381.md`](../stack-spec/papers/1.12.381.md)). START and nSTART, and the time unit their rates need, are in section 2.7. Lamina has none.
 
 ART search, match and reset need a match and reset term and a vigilance parameter. The models are ART1, ARTMAP, Fuzzy ARTMAP, ART-EMAP, FasArt and ART 3. Printed: the [Fuzzy ARTMAP](https://doi.org/10.1109/72.159059) reset (eqs 5 to 7 and eq 34).
 
@@ -506,7 +506,7 @@ The [ART-EMAP](https://doi.org/10.1109/72.392245) vigilance (eqs 7 and 12). The 
 
 FasArt T_J and RESET use A_T = .5, B_T = 1, A_R = 5 and B_R = 1. The source is [dFasArt](https://doi.org/10.1016/j.neunet.2008.09.018), Cano-Izquierdo, Almonacid and Pinzolas 2009. Lamina's match package is the cortical counterpart (inferred).
 
-ARTSCAN attention shroud needs a gated dipole and the attention modulatory term. Printed: (1/2000) dQ/dt = −.01Q + 400[O − .5]⁺ y^o − (.1 + Q)(R_WHAT + R_WHER). The source is [Fazl, Grossberg and Mingolla 2009](https://doi.org/10.1016/j.cogpsych.2008.05.001), eq 41.
+ARTSCAN attention shroud needs a gated dipole and the attention modulatory term. The source is [Fazl, Grossberg and Mingolla 2009](https://doi.org/10.1016/j.cogpsych.2008.05.001), held as 1.12.392. Printed: the shroud is the spatial attention cell A_ij of eq 29, shunting, with its kernels in eqs 30 and 31 and its habituative gate y^A in eq 32. No opponent pair appears in eqs 29 to 32, so the need for a gated dipole rests on the reset that moves the shroud, which this document has not traced (inferred). Eq 41 is the object integrator that the shroud keeps active, (1/2000) dQ/dt = −.01Q + 400[O − .5]⁺ y^O − (.1 + Q)(R_WHAT + R_WHERE), and eq 35 is the reset R_WHERE that the shroud's collapse releases ([`papers/1.12.392.md`](../stack-spec/papers/1.12.392.md), sec 2 and the equation table).
 
 GridPlaceMap ([Pilly and Grossberg 2012](https://doi.org/10.1162/jocn_a_00200), and 2013) has place output P_k and lateral inhibition beta (eqs 12 and 13). Stripe cells appear in the 2012 model description.
 
@@ -514,7 +514,7 @@ The 2013 code in the mirror is MATLAB without a licence. It was read for method 
 
 TELOS and lisTELOS need opponent channels, transmitter-gated dipoles and a gating stage. They are already described in [`circuits/telos.md`](../laminar/circuits/telos.md) and [`circuits/listelos.md`](../laminar/circuits/listelos.md). Lamina has no build of them.
 
-Not checked by any reader: auditory-streaming-speech, 3d-laminart, artscan-family and store, beyond the notes above.
+The circuit notes auditory-streaming-speech, 3d-laminart, artscan-family and store were not checked by the readers of this document. The stack specification reads their models from extracts: 3D LAMINART in [S04](../stack-spec/subsystems/S04-depth.md), the ARTSCAN family in [S06](../stack-spec/subsystems/S06-object-scene.md), ARTSTREAM (1.12.324) in [S09](../stack-spec/subsystems/S09-chunking-language.md) and STORE in [S08](../stack-spec/subsystems/S08-working-memory.md). This section has not been rewritten from those readings.
 
 ## 4. Non-laminar parts and where they attach
 
@@ -546,11 +546,13 @@ TELOS basal ganglia gating attaches at the target layer through opponent channel
 
 ## 5. The kit against the architecture, gap by gap
 
-Gap 1, no modulatory slot on layer 4 ([Layer4.java:33](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/layer/Layer4.java#L33)). It blocks the modulatory reading of 6-to-4 (C1). It is needed only after C1 is decided (inferred).
+Each gap carries, in parentheses, its number in the specification's gap catalogue, G1 to G27 ([P5 sec 1](../stack-spec/spec-parts/P5-kit-coverage-and-build-order.md); ranked in [specification sec 6](../stack-spec/specification.md)), or the reason it has none. The specification's catalogue is wider: G1 to G7, G9 to G13 and G18 to G24 have no counterpart here, and of those G2 is a parameter note, not a gap (specification sec 6).
 
-Gap 2, no gated dipole or opponent-channel part. A grep for "dipole" in cortical/ is empty (read). CogEM, MOTIVATOR, the shroud and TELOS need this part (section 4).
+Gap 1 (G16), no modulatory slot on layer 4 ([Layer4.java:33](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/layer/Layer4.java#L33)). It blocks the modulatory reading of 6-to-4 (C1). It is needed only after C1 is decided (inferred).
 
-Gap 3, no gate-on-activity term. [MatchReset.java:246-266](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/match/MatchReset.java#L246-L266) is a hand-written chunk gate.
+Gap 2 (G15), no gated dipole or opponent-channel part. A grep for "dipole" in cortical/ is empty (read). CogEM, MOTIVATOR, the shroud and TELOS need this part (section 4).
+
+Gap 3 (G14), no gate-on-activity term. [MatchReset.java:246-266](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/match/MatchReset.java#L246-L266) is a hand-written chunk gate.
 
 It updates gate[j] += dt·(kappa·a·h·(1 − R) − lambda·R). It applies a multiplicative decay, c *= 1 − dt·iota·R.
 
@@ -562,37 +564,37 @@ Habituated gates a state, not an activity. RateGate scales the whole rate ([Rate
 
 Chunk habituation (cARTWORD eq 18 and 19, [GK11](https://doi.org/10.1121/1.3589258)) and the match gate are different forms. [Roadmap item 6](ROADMAP.md#item-6) decides which form the dipole uses.
 
-Gap 4, lattice filling-in with boundary gating and batch. [SurfaceFillIn.java:47-226](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/fillingin/SurfaceFillIn.java#L47-L226) has no kit use and no batch dimension.
+Gap 4 (G26), lattice filling-in with boundary gating and batch. [SurfaceFillIn.java:47-226](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/fillingin/SurfaceFillIn.java#L47-L226) has no kit use and no batch dimension.
 
 The lattice coupling in [LaminartLattice](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/laminart/LaminartLattice.java#L81-L106) is a precomputed SparseRows. It is set up at construction only.
 
 A gated-Laplacian pathway term is needed, or a batched SurfaceFillIn (inferred).
 
-Gap 5, per-item vector learning law. The list store and recall have been FP32 since [823144f](https://github.com/Hellblazer/lamina/commit/823144fba75fa09c40b3c8c3d43a8d8e6b5fac17). So the earlier double-precision claim no longer holds (section 2.4).
+Gap 5 (no G-number: P5 sec 1 has no row for it; P3 sec 1 records the store's outstar as a departure of the store, a time mean of Y in place of the eq 8 endpoint, and specification sec 7 step 5 cites this gap only for the FP32 change), per-item vector learning law. The list store and recall have been FP32 since [823144f](https://github.com/Hellblazer/lamina/commit/823144fba75fa09c40b3c8c3d43a8d8e6b5fac17). So the earlier double-precision claim no longer holds (section 2.4).
 
 OutstarLaw has a SparseRows shape. The vector-per-item form has no kit home. [ListStore](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/listparse/ListStore.java#L194-L200) runs that form as a Kahan-compensated outstar (read).
 
 [RDR-102](../../rdr/RDR-102-list-store-and-recall.md) records no K-record for it, at [2f7457b](https://github.com/Hellblazer/lamina/commit/2f7457b293c113109bf180e8cd4b8221011f3da7).
 
-Gap 6, duplicated shunt step body. [Layer4](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/layer/Layer4.java#L59-L75) (:59-75), [Layer23](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/layer/Layer23.java#L56-L74) (:56-74) and [Layer6](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/layer/Layer6.java#L66-L85) (:66-85). Section 2.2 explains what a shared body needs.
+Gap 6 (no G-number: engineering debt, not a missing printed law; P5 sec 1 and specification sec 6 list it after the catalogue), duplicated shunt step body. [Layer4](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/layer/Layer4.java#L59-L75) (:59-75), [Layer23](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/layer/Layer23.java#L56-L74) (:56-74) and [Layer6](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/layer/Layer6.java#L66-L85) (:66-85). Section 2.2 explains what a shared body needs.
 
-Gap 7, duplicated kernel builders. Gaussian and bipole kernels are built in four places. They are [LaminartOrientations.java](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/laminart/LaminartOrientations.java), [LaminartFrontEnd.java](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/laminart/LaminartFrontEnd.java), [lightness/BorderNormalizedGaussian.java](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/lightness/BorderNormalizedGaussian.java), and [LaminartLattice](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/laminart/LaminartLattice.java). The files were read. Line numbers were not re-checked in this revision.
+Gap 7 (no G-number, for the same reason as gap 6), duplicated kernel builders. Gaussian and bipole kernels are built in four places. They are [LaminartOrientations.java](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/laminart/LaminartOrientations.java), [LaminartFrontEnd.java](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/laminart/LaminartFrontEnd.java), [lightness/BorderNormalizedGaussian.java](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/lightness/BorderNormalizedGaussian.java), and [LaminartLattice](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/laminart/LaminartLattice.java). The files were read. Line numbers were not re-checked in this revision.
 
-Gap 8, Commitment law outside InstarLaw. [Commitment.java:149-179](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/match/Commitment.java#L149-L179), with the blend at [:121-124](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/match/Commitment.java#L121-L124) and exact relaxation at [:172](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/match/Commitment.java#L172).
+Gap 8 (G27), Commitment law outside InstarLaw. [Commitment.java:149-179](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/match/Commitment.java#L149-L179), with the blend at [:121-124](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/match/Commitment.java#L121-L124) and exact relaxation at [:172](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/match/Commitment.java#L172).
 
 This is InstarLaw's form plus a commitment factor, as read from the law at :149-179 (not traced further). The javadoc is not used for it ([spec DR21](../stack-spec/specification.md)).
 
-Gap 9, per-member weights (K4). Not built (K60; [RDR-093](../../rdr/RDR-093-laminar-cortical-module.md) and [RDR-094](../../rdr/RDR-094-list-parse-on-the-laminar-kit-and-selectivity-at-scale.md) records). A batch above 1 with a learning law is refused ([AreaPair.java:76-78](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/module/AreaPair.java#L76-L78)).
+Gap 9 (G25), per-member weights (K4). Not built (K60; [RDR-093](../../rdr/RDR-093-laminar-cortical-module.md) and [RDR-094](../../rdr/RDR-094-list-parse-on-the-laminar-kit-and-selectivity-at-scale.md) records). A batch above 1 with a learning law is refused ([AreaPair.java:76-78](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/module/AreaPair.java#L76-L78)).
 
 No circuit in the table above is built to learn at batch above 1. So the gap blocks no current circuit (read from the table). The records name none either.
 
-Gap 10, thalamic and basal ganglia parts. None in cortical/ (inferred from absence; not searched by name).
+Gap 10 (G17 for the thalamic populations; the basal ganglia part has no G-number, because the specification carries the basal ganglia gate as handoff H12 of build step 11 and the dipole it needs as G15), thalamic and basal ganglia parts. None in cortical/. S14 searched for the thalamic populations, and the grep returns comments only ([S14 sec 8.3](../stack-spec/subsystems/S14-laminar-thalamocortical.md); P5 G17).
 
-Gap 11, lightness and filling-in outside the kit. Two of eight scoreboard circuits are outside the stack. The count is not traced to a line of the [lightness README](../../lightness/README.md) (read).
+Gap 11 (G26 for filling-in; lightness as kit layers has no G-number, because it is a move of a built solver, deferred as [roadmap item 15](ROADMAP.md#item-15), and specification sec 7 step 1 tests the solver as built), lightness and filling-in outside the kit. Two of eight scoreboard circuits are outside the stack. The count is not traced to a line of the [lightness README](../../lightness/README.md) (read).
 
-Gap 12, spiking. No spiking classes in cortical/ (read; [`spiking-laminar.md`](../laminar/circuits/spiking-laminar.md) agrees). Spiking is out of kit scope by design (record).
+Gap 12 (G8), spiking. No spiking classes in cortical/ (read; [`spiking-laminar.md`](../laminar/circuits/spiking-laminar.md) agrees). Spiking is out of kit scope by design (record).
 
-Gap 13, the layer 5 role. It is not in the kit. The printed roles differ (section 1.2 lists four). No kit role can be assigned until a record decides the layer 5 role ([roadmap item 14](ROADMAP.md#item-14), in section 9).
+Gap 13 (G17, its layer 5 part), the layer 5 role. It is not in the kit. The printed roles differ (section 1.2 lists four). No kit role can be assigned until a record decides the layer 5 role ([roadmap item 14](ROADMAP.md#item-14), in section 9).
 
 Hot-path allocation. [ListRecall.java:103](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/listparse/ListRecall.java#L103) allocates a noise array once per call, not once per step (read). The kit's step paths were checked for allocation, and none was found (read).
 
@@ -702,6 +704,8 @@ The roadmap has 17 items, ranked. Each item names the capability it delivers, it
 
 Costs are not estimated. No threshold has been measured for any item. Item 2 is done. Item 3 is next, after the gate of RDR-102.
 
+The ranked list in ROADMAP.md governs the order in which work is taken up; [specification sec 7](../stack-spec/specification.md) governs the dependency order of the build, what must exist before what, and each ROADMAP item names the sec 7 prerequisites it still lacks.
+
 Read the full roadmap, with statuses and the figure, in [ROADMAP.md](ROADMAP.md).
 
 ## 10. Revision record
@@ -745,6 +749,8 @@ Direction critic.
 Rejected points: none fully. The partial rejections are code 3, code 5 and direction 3, each with the reason above.
 
 2026-12-14, against stack-spec commit 45387e5. Applied the revision rows in stack-spec section 9 for DR1 to DR36, DR38 and DR39. The edits fall in sections 0.1, 1.1 to 1.5, 1.7, 2.1, 2.3, 2.4, 2.5, 2.7 (new), 3, 5 (gap 8) and 8, and in ROADMAP items 10 and 13; section 1.6 has no edit. DR39 added the timing subsection 2.7. Left DR37, the LIST PARSE gain (C5), because the stack-spec marks it unsettled. Where a row left a question open, the text states it open and points to its decision in stack-spec section 8.2, or to its row in the lineage table in spec-part P6, section 3. This entry supersedes two statements in the records above. Sources critic entry 2 gave the layer 4 equation without f; RG01 eq 17 (1.12.354, p. 24) prints f(sum W+ m), with f the Hill term of eq 16 (DR1). Code critic entry 5 said the on-centre was not read; it is read at `LaminartCircuit.java:232` (DR12). The same pass checked each author statement against line 3 (the full reference) of its extract. The title line abbreviates the authors, so the earlier single-author statements were wrong. The README statements for Grossberg and Raizada 2000, Grossberg, Boardman and Cohen 1997, Grossberg and Kazerounian 2011 and Paine, Grossberg and Van Gemmert 2004 now give the full lists (sections 0.1, 1.2, 1.7, 2.5 and 3). In spec section 9, DR25, DR30, DR34 and DR38 already matched the DoR; only their evidence column was corrected, and DR22's co-author claim was corrected.
+
+2026-12-15, after the critique of the 67a1bbc revision. Removed passages that the 2026-12-14 entry left contradicting its own edits. The section 0.1 known-gaps paragraph no longer says the committed synthesis has no rows for VITE, DIRECT, CogEM, MOTIVATOR, spectral timing, GridPlaceMap and ART; it names the subsystem and extracts that cover each, and records that SOVEREIGN2 (1.12.341) prints no equations and that the nSTART paper is Franklin and Grossberg 2017 (1.12.381). In section 3, MOTIVATOR is the 2007 technical report held as 1.12.395, whose catalog title does not match the PDF; S2 is eq 29, not eq 28; and the dip decay is eqs 36, 38, 39 and 41 against eqs 8 and 9 (O31), not section 4.5.2. The nSTART channels differ in activation rate (eqs 20 and 21), not in habituation. ARTSCAN eq 41 is the object integrator, not the shroud, which is eq 29. The lisTELOS and unread-circuit-note sentences now cite the extracts and subsystems that cover them. Gap 10 now cites the S14 search. Glossary rows for ARTSCAN, BEYOND READER, GAP, GRIDPLACEMAP and SPECTRAL TIMING were brought into line. Section 5 gives each gap its G-number from P5 sec 1, or the reason it has none. Sections 1.1, 1.4, 1.5 and 2.7 now point to decisions O5, O8, O9 and O31 to O38 without asserting that they are open, because specification sec 8.2 now carries their status. Section 9 and the top of ROADMAP.md state that the ROADMAP ranks the order of work and specification sec 7 the dependency order of the build, and each ROADMAP item's Dependencies line names the sec 7 prerequisites it lacks. Items 13 and 17 record where they differ from specification sec 6 and sec 7. The extract fixes for Fang and Grossberg 2009 eq 14 and GMV01 A17 needed no edit here, because neither document restates those equations.
 
 ## 11. Ranked roadmap in brief
 

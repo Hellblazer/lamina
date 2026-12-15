@@ -155,7 +155,7 @@ The transcriptions below come from `papers/1.12.437.md`. The extract gives the p
 | Boundary gate | 6 (p. 23, render) | r_pqijd = mu / (1 + nu sum over (l,m) in omega(p,q,i,j) sum over k of Y_lmkd); mu = 1000, nu = 10000 | gated |
 | Filling-in steady state | 8 (p. 23) | z^on/off_ijd = (X^on/off_ij + sum z_pqd r_pqijd) / (1 + sum r_pqijd) | shunting |
 | Gabor kernel | 12 (p. 23) | b^s/l_pqk = phi_b sin(2 pi xi_k / tau) exp[-(1/2)(p^2/sigma_p^2 + q^2/sigma_q^2)] | linear kernel |
-| LGN ON cell | 13, 14 (p. 24) | dx^on/dt = -eps x + (alpha - x) I_ij - x sum over (p,q) != (i,j) of g_pqij I_pq; g_pqij = phi_g exp[-((p-i)^2 + (q-j)^2)/(2 sigma_g^2)] | shunting, off-surround |
+| LGN ON cell | 13, 14 (p. 24) | dx^on/dt = -eps x + (alpha - x) I_ij - x sum over p != i, q != j (as printed) of g_pqij I_pq; g_pqij = phi_g exp[-((p-i)^2 + (q-j)^2)/(2 sigma_g)] as printed; 2 sigma_g^2 and (p,q) != (i,j) are the likely intended forms [inferred], extract 1.12.437 sec 9 item 12 | shunting, off-surround |
 | Monocular simple cell | 18 (p. 25) | S^L/R,s/l,+ = [ [sum b X^on]+ + [sum -b X^off]+ - theta_s ]+ | rectified |
 | Binocular obligate cell | 21 (p. 25, render) | B^B,s/l,+/-_ijkd = (1/gamma_1)[S^L,s/l,+/-_(i+e)jk + S^R,s/l,+/-_(i-e)jk - rho_1([Q^L,s/l,+/-_ijkd]+ + [Q^L,s/l,-/+]+ + [Q^R,s/l,+/-]+ + [Q^R,s/l,-/+]+)] | shunting-like linear sum |
 | Layer 3B interneurons | 22, 23 (p. 26, render) | Q^L,s/l,+/-_ijkd = (1/gamma_2)[S^L_(i+e)jk - rho_2([Q^R,+/-]+ + [Q^L,-/+]+ + [Q^R,-/+]+)]; Q^R likewise with S^R_(i-e)jk | rectified |

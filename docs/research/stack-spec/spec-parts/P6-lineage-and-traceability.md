@@ -445,6 +445,8 @@ Missing-papers also records that Kuperstein 1986 and Raizada and Grossberg 2003 
 
 ### 5.2 Open decisions the build must still take
 
+Specification sec 8.2 carries the current status of each row below. Since the repair round of 2026-12-15 several are settled or adopted there: the LGN gain owner (O16), the LIST PARSE motor side (O55), the dopamine owner (O56), ACh (O57, adopted), the place-cell area (O58), the spectral-spacing gate (O59) and the LIST PARSE top-down term (O53).
+
 | Decision | Options named | Locator |
 | --- | --- | --- |
 | Retina front end: HG04 (photoreceptor and horizontal cells, ON only) or Gove et al. 1995 (ON and OFF, no gain control). No held paper maps one onto the other. | Pick one, or build both as separate stages | S01 §10 item 1 |
