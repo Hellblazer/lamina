@@ -242,8 +242,10 @@ stage; Piech has local recurrence with a top-down gain envelope; Bastos and Ship
 with corticogeniculate and layer 1 routes.
 
 Illusory contours. LAMINART and G&W 2001 complete contours without input, measured by G&W's ICC with a support-ratio
-floor of 0.5. Hansen and Neumann ("no illusory activity can be generated") and Li 1998 (Fig 9B) cannot. The other
-rivals do not claim it. So completion separates LAMINART from the contour-integration models, and the separating data
+floor of 0.5. Hansen and Neumann ("no illusory activity can be generated") and Li 1998 (Fig 9B) cannot. Williams and Jacobs
+1997 do complete gaps between inducers (Fig 9, p. 853), but as a feedforward product of source and sink fields from a
+random-walk prior (pp. 845-847; sigma^2 0.005, tau 20, p. 850), with no dynamics, feedback or attention and no fit to
+data. The other rivals do not claim completion. So completion separates LAMINART from the contour-integration models, and the separating data
 are illusory-contour clarity (Shipley and Kellman 1992; Lesher and Mingolla 1993, as used by G&W).
 
 Analog sensitivity. Polat et al. 1998 report a switch from facilitation at or below twice threshold to suppression
@@ -262,6 +264,16 @@ Kapadia finds a loss of facilitation at 10 arcmin orthogonal offset, not inhibit
 suppression at 25.3 percent. Cocircular cross-orientation excitation is excluded by Hansen as unsupported and included
 by Piech. Ernst 2012 prints sigma_alpha = 0.25 and sigma_beta = 0.57 with no units; read as radians they are 14.3 and
 32.7 degrees, and the round 1 synthesis (`laminart-c2b-synthesis-2026-12-11`) states the radian reading as printed.
+
+Rivals added in round 3 (round 3 comparator reports, T3 art-architecture research-laminart-r3-comparators-surface and -grouping-2026-12-15). Geisler, Perry, Super and Gallogly 2001 measure edge co-occurrence in natural
+images (8 px and 10 degree bins) and predict path detection from it with r = 0.87 (absolute model, tolerance 20
+degrees) and 0.89 (Bayesian model, lambda 0.38) over 216 conditions and two observers (pp. 712-718). Their model is
+pairwise and non-recurrent; it is the nearest thing in the KB to a measured target for a bipole kernel. Zhaoping 2005
+and Craft, Schütze, Niebur and von der Heydt 2007 are border-ownership models, not grouping models, and disagree on
+timing: Zhaoping argues for intracortical V2 connections at 8 to 10 ms per connection, Craft for feedback from grouping
+cells, and Craft's own estimate of 70 to 90 ms over 21 to 27 mm of horizontal travel against about 30 ms observed is
+the argument against a horizontal account. Desimone and Duncan 1995 (pp. 214-215) name Grossberg, Mingolla and Ross
+1994 as the grouping model of their review.
 
 ## 9. The 3-D and surface family
 
@@ -330,15 +342,19 @@ shunting cell and the masking field, not a common layer 6 to 4 circuit [inferred
 
 ## 11. Related technology
 
-Normalization. Heeger 1992, Carandini and Heeger 2012 and Reynolds and Heeger 2009 put divisive normalization at the
-centre of V1 and attention. Grossberg's papers say recurrent shunting networks give divisive normalization and that
+Normalization. Heeger 1992 puts divisive normalization at the centre of V1 responses (eq 4, with sigma squared
+in the denominator; no attention content, and no parameter fit, p. 184); Carandini and Heeger 2012 generalize it, and
+Reynolds and Heeger 2009 extend it to attention. Grossberg's papers say recurrent shunting networks give divisive normalization and that
 the Reynolds and Heeger form was used earlier in Bhatt et al. 2007 (Foley, Grossberg and Mingolla 2012, chunk ddb458e5).
 LAMINART's layer 4 equilibrium (eq 18) is a divisive form [printed]. Normalization models fit contrast-response and
 attention data with a handful of parameters; LAMINART does not fit those data at all [inferred, from section 12 and
 the absence of such fits in the family].
 
-Predictive coding. Rao and Ballard 1999, Friston 2005, Bastos et al. 2012, Keller and Mrsic-Flogel 2018 and Shipp 2016
-put prediction error in superficial layers and predictions in deep layers, with feedback suppressive. Grossberg's
+Predictive coding. Friston 2005, Bastos et al. 2012, Keller and Mrsic-Flogel 2018 and Shipp 2016 put prediction error
+in superficial layers and predictions in deep layers, with feedback suppressive; that placement is posited, not
+measured. Rao and Ballard 1999, the model they start from, assigns no layers: its feedback (eq 7) is additive, drives
+the estimate units and subtracts from the error units (k1 0.5, sigma^2 1, sigma_td^2 10, lambda 0.02), and removing
+feedback removes end-stopping in 27 of 28 end-stopped units (Fig 5b). Grossberg's
 2021 review argues against suppression and for modulation (section 3.8). Bastos 2012 predicts gamma in superficial
 and beta in deep layers, with feedforward above feedback in frequency; van Kerkoerle 2014 and Bastos 2020 report data
 of that kind. LAMINART makes no frequency prediction; its spiking descendants (Léveillé 2010; SMART) do, and SMART
@@ -353,9 +369,18 @@ report, web check). PredNet and capsules (Sabour 2017) are the predictive and pa
 Associative memory. Ramsauer et al. 2021 and Millidge et al. 2022 give softmax retrieval as a one-step energy descent.
 They are not rivals on grouping, and no laminar content is in either.
 
-Engineering descendants of BCS and FCS. Perona and Malik 1990 anisotropic diffusion and Mumford and Shah 1989 are the
-computer-vision forms of boundary-gated filling-in; Land and McCann's Retinex is the lightness counterpart Hong and
-Grossberg 2004 compares itself to (Fig 14). These were captured on 2026-12-14 and not read for this document.
+Engineering relatives of BCS and FCS. Perona and Malik 1990 (anisotropic diffusion) and Mumford and Shah 1989
+(piecewise-smooth approximation) resemble boundary-gated filling-in only by analogy: neither has a separate boundary
+stage that gates a diffusion, as FCS does; Perona and Malik's conductance is a function of the diffusing image's own
+gradient, and Mumford and Shah's edge set is a free variable of one energy. Land and McCann's Retinex is the lightness
+counterpart Hong and Grossberg 2004 compares itself to (Fig 14; not re-read in round 3). Riesenhuber and Poggio 1999
+(HMAX) is feedforward with MAX pooling over position and scale in C1 (p. 1021), a second pooling operator beside
+divisive normalization; its single units tolerate 30.9 degrees of rotation, 2.1 octaves of scale and 4.6 degrees of
+translation on average over 21 units (round 3 comparator reports, T3 art-architecture research-laminart-r3-comparators-surface and -grouping-2026-12-15).
+
+Anchoring. Gilchrist et al. 1999 make the highest-luminance anchoring rule central, with an area rule (eq 2) and the
+staircase Gelb compression. lamina's `cortical.lightness.BhlawAnchoring` implements the blurred highest-luminance
+anchor of Hong and Grossberg 2004 (eqs A19 to A31); no test compares it with Gilchrist's two-region area rule.
 
 ## 12. Physiology
 
@@ -394,7 +419,13 @@ Carandini and Heeger note that a GABA-A antagonist does not block V1 cross-orien
 purely shunting-inhibition origin for it.
 
 The timing target is ambiguous. Roelfsema 1998's attention modulation at 235 ms and Poort 2016's figure enhancement at
-82 ms are both V1 numbers; a LAMINART timing fit has to name which it targets.
+82 ms are both V1 numbers; a LAMINART timing fit has to name which it targets. Roelfsema and de Lange 2016 add a
+third kind: boundary detection in superficial layers at 65 ms and region filling through feedback to layers 1 and 5 at
+95 ms (Fig 1c), and curve-tracing selection in V1 at 166 ms against 158 ms in FEF (Fig 2d), about 50 ms per receptive
+field of propagation (p. 136). Region filling at 95 ms and Poort's figure enhancement at 82 ms are different
+processes and are not one number. Their review says higher areas "activate or enhance" features (p. 132), which does
+not test the subthreshold claim of section 5 either way. Desimone and Duncan 1995 report, second-hand from Luck et al.
+1993, a sustained prestimulus rise in V4 when attention is directed into the field (p. 204), with no threshold given.
 
 The physiology report's test list has 19 items with sources; section 18 takes the main ones. Further quantities for
 testing a LAMINART build, from the rivals-kb report (part 4) and the 3-D report:
@@ -416,7 +447,12 @@ testing a LAMINART build, from the rivals-kb report (part 4) and the 3-D report:
 ## 13. Third-party use: crowding
 
 LAMINART is used outside the Grossberg school mainly in crowding. Francis, Manassi and Herzog 2017 (Psychological
-Review 124:483) build a LAMINART-based grouping and segmentation model of uncrowding. Doerig et al. 2019 (PLoS
+Review 124:483) build a LAMINART-based grouping and segmentation model of crowding and uncrowding; they cite both Raizada
+and Grossberg 2001 and Cao and Grossberg 2005 as its base (pp. 487-488). Read in round 3: it keeps the two-flank
+bipole with interneuron balance, adds three segmentation layers and a selection stage, and has no 6-to-4 path, no V2
+to V1 feedback and no attention gain. It reports no fit statistic and calls a qualitative match the best available;
+for equal-length flankers the data show a six-fold threshold elevation and the model three-fold, and the model
+predicts long flankers crowd more than short ones, which the data do not show. Doerig et al. 2019 (PLoS
 Computational Biology) test twelve models of crowding including LAMINART and find that only models with a grouping
 stage reproduce uncrowding. Bornet et al. 2019 and 2021 put LAMINART into the Neurorobotics Platform and test it on
 crowding. Morea et al. 2025 (Journal of Vision) continue the line. The only third-party LAMINART code found is the HBP
@@ -602,6 +638,10 @@ Each test below has a printed number and a stimulus lamina can build at K = 2 or
    (70, 95, 100 and 190 ms).
 9. Poort 2016: figure enhancement about 55 ms before ground suppression in V1.
 10. Illusory contour clarity against support ratio (Shipley and Kellman 1992), with G&W's ICC and its 0.5 floor.
+11. Path detection against element angle and spacing, predicted from natural-image edge co-occurrence: Geisler et al.
+    2001 reach r = 0.87 to 0.89 over 216 conditions; a LAMINART bipole kernel can be scored on the same conditions.
+12. Anchoring of a two-region display against Gilchrist et al. 1999's area rule (eq 2), run through
+    `BhlawAnchoring`.
 
 ## 19. Gaps
 
@@ -609,11 +649,15 @@ Papers still missing, not yet searched, failed in capture or stored badly are li
 [`missing-papers.md`](missing-papers.md), which is kept current. Of the papers this section first listed as not
 acquired, Cohen and Grossberg 1987 was already in the store (1.12.322).
 
-Acquired and not yet read for this document: Perona and Malik (1.12.563), Mumford and Shah (1.12.565), Heeger 1992
-(1.12.556, indexed with a page gap), Land and McCann, Gilchrist 1999, Williams and Jacobs, Geisler 2001, Roelfsema and
-de Lange 2016, Craft 2007, Zhaoping 2005, Desimone and Duncan 1995, Rao and Ballard 1999, Riesenhuber and Poggio 1999,
-Francis, Manassi and Herzog 2017, and Grossberg and Kelly 1999 (1.12.566 to 1.12.577). Grossberg, Mingolla and Ross
-1997 and McLoughlin and Grossberg's disparity report failed in capture twice.
+Read in round 3 (2026-12-15) and folded into sections 8, 11, 12 and 13: Heeger 1992 (1.12.556), Perona and Malik
+(1.12.563), Mumford and Shah (1.12.565), Land and McCann (1.12.566), Gilchrist 1999 (1.12.567), Williams and Jacobs
+(1.12.568), Geisler 2001 (1.12.569), Roelfsema and de Lange 2016 (1.12.570), Craft 2007 (1.12.571), Zhaoping 2005
+(1.12.572), Desimone and Duncan 1995 (1.12.573), Rao and Ballard 1999 (1.12.574), Riesenhuber and Poggio 1999
+(1.12.575), Francis, Manassi and Herzog 2017 (1.12.576) and Grossberg and Kelly 1999 (1.12.577). Heeger 1992 has no
+page gap: printed pages 181 to 197 are present and the gap is one blank PDF page. Grossberg and Kelly 1999 prints no
+filling-in diffusion equation and omits the binocular boundary stage (p. 8). Papers 4 to 7 of the grouping set were
+read by delegated readers whose locators were not rechecked. Grossberg, Mingolla and Ross 1997 and McLoughlin and
+Grossberg's disparity report failed in capture twice.
 
 Read only in part: the 2021 book chapters 4 and 5 beyond their LAMINART passages; LIST PARSE sections 3 and 4.2 to
 4.4; SMART Results 2.1 to 2.5; Berzhanskaya et al. 2007 equations by role only; duplicates listed in section 16.
