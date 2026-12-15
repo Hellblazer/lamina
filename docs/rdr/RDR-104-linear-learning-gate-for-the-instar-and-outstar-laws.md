@@ -228,3 +228,7 @@ their ratio in K61. Write the T2 kit record.
 - The default build passes, including `CorticalStructureTest`.
 - K61 records the measured cost before and after the change.
 - No circuit class changes. A circuit that uses the linear gate gets its own RDR.
+
+## Revision History
+
+- 2026-12-15: Gate round 1 — PASSED (0 Critical, 3 Significant, 0 ship-blocker(s)); blob `766f225ae7c5`; critique `dyad_rdr/104-gate-critique-2026-12-15-r1`.
