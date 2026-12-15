@@ -605,17 +605,15 @@ Each test below has a printed number and a stimulus lamina can build at K = 2 or
 
 ## 19. Gaps
 
-Not acquired: Hupé et al. 1998; Lamme and Roelfsema 2000; Self et al. 2013; Kok et al. 2016 (a repository copy was
-found and not captured); Cohen and Grossberg 1987 masking fields; Grossberg and McLoughlin 1997; Neumann and Sepp
-1999; Li 1999 (both papers); Yen, Menschik and Finkel 1999; Douglas, Martin and Whitteridge 1989; Carpenter 2001 TICS;
-ARTSTREAM 2004; Grossberg and Myers 2000 as a standalone record; Grossberg 2017; ARTPHONE. The search for open copies
-stopped before De Weerd et al. 1999, Sillito et al. 1994, Stratford et al. 1996, Mély et al. 2018, Angelucci et al.
-2002, Stettler et al. 2002, Li et al. 2006, Binzegger et al. 2004, Thomson and Bannister 2003, Markov et al. 2014,
-Briggs and Usrey, Lee et al. 1998, Boardman et al. 1999 and the Palma, Versace and Grossberg 2012 companion.
+Papers still missing, not yet searched, failed in capture or stored badly are listed in
+[`missing-papers.md`](missing-papers.md), which is kept current. Of the papers this section first listed as not
+acquired, Cohen and Grossberg 1987 was already in the store (1.12.322).
 
-Acquired and not yet read for this document: Perona and Malik, Mumford and Shah, Land and McCann, Gilchrist 1999,
-Williams and Jacobs, Geisler 2001, Craft 2007, Zhaoping 2005, Riesenhuber and Poggio 1999, Grossberg, Mingolla and Ross
-1997, Grossberg and Kelly 1999, McLoughlin and Grossberg's disparity report, and Heeger 1992 (indexed with a page gap).
+Acquired and not yet read for this document: Perona and Malik (1.12.563), Mumford and Shah (1.12.565), Heeger 1992
+(1.12.556, indexed with a page gap). The other comparators first listed here (Land and McCann, Gilchrist 1999, Williams
+and Jacobs, Geisler 2001, Craft 2007, Zhaoping 2005, Riesenhuber and Poggio 1999, Grossberg, Mingolla and Ross 1997,
+Grossberg and Kelly 1999, McLoughlin and Grossberg's disparity report) failed in capture and are in section 3 of the
+inventory.
 
 Read only in part: the 2021 book chapters 4 and 5 beyond their LAMINART passages; LIST PARSE sections 3 and 4.2 to
 4.4; SMART Results 2.1 to 2.5; Berzhanskaya et al. 2007 equations by role only; duplicates listed in section 16.
