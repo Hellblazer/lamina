@@ -51,12 +51,17 @@ gate is threshold-linear. The linear gate is the one kit change all of them shar
 some (104-research-4). `OutstarLaw` reads its target raw from a slab (`OutstarLaw.java:107`), and `InstarLaw`'s
 competitive sum runs over every item of its slab (`InstarLaw.java:113-115`). So:
 
-- The gate alone unlocks 1976 Part I eq 6, MOTIVATOR eqs 6 and 7, and navigation eq 13. Navigation eq 8 sums over
-  the stripe cells of one scale s, so it needs one `InstarLaw` per scale. DIRECT eqs 14 and 21 need the circuit to
-  carry `r / delta` and `m / kappa` as slabs the law reads as its target.
-- 1976 Part II eq 11 (target `[x_1i]+`), pARTSCAN eq 22 (computed target `f(O_j)`, index roles transposed, "not
-  hosted" in P3) and READ eqs 14 and 15 (target `(L/K)[x5]+`) also need a target other than a slab's raw value, kit
-  gap G12 (P5 row G12).
+Every law also needs its target, and for an instar its items, in a slab the law reads (`OutstarLaw.java:107`).
+Where a target is computed from an activity, the circuit computes it into a slab; whether the kit hosts that
+computation as a term is kit gap G12 (104-research-7).
+
+- Navigation eqs 8 and 13 and MOTIVATOR eqs 6 and 7 have the kit's bracket. Navigation eq 8 sums over the stripe
+  cells of one scale s, so it needs one `InstarLaw` per scale.
+- 1976 Part I eq 6 (target `Theta_i = I_i / I`, `papers/1.12.278.md:16`) and DIRECT eqs 14 and 21 (targets `r / delta` and `m / kappa`) need the
+  circuit to carry those targets as slabs.
+- P5 row G12 files pARTSCAN eq 22 (computed target `f(O_j)`, index roles transposed, "not hosted" in P3) and READ
+  eqs 14 and 15 (target `(L/K)[x5]+`) under G12. 1976 Part II eq 11 (target `[x_1i]+`) has the same kind of target;
+  P5 row G12 does not list it (inferred, not read).
 - Grossberg 1980 eq A2 (1.12.380) and 1978 eq 19 (1.12.326), listed in P5 row G1, have the 1976 eq 6 shape with
   target `S_i` or `theta_i` (P3 sec 1). They need only the gate if the circuit carries that target as a slab
   (inferred, not read).
@@ -110,12 +115,13 @@ No external library is involved. The change is to lamina's own classes.
 - The gate is computed in one line in each law. A branch on a final field selects `u` or `hill(u)`, and the JIT
   can hoist it out of the chunk loop.
 - For n of 1 or more the branch runs the same operations in the same order as today, so every current result
-  stays bit-identical. No test in the tree checks this for a run with a law (104-research-5); Step 1 adds one.
+  stays bit-identical. `CommitmentTest`, `FastCommitTest` and `IdentityTagsTest` pin KG14 runs with the instar to
+  pre-change digests; no test pins an outstar run (104-research-7). Step 1 adds one.
 - The `g == 0` skip still holds at n = 0: a threshold-linear gate below threshold is exactly 0, and the chunk's
   weights are left untouched.
 - The DIRECT and navigation forms need no new term. DIRECT is an outstar after an exact rescaling of the rate and
   the target; the rescaled target `r / delta` is a slab the circuit computes. Navigation eq 7's divisor folds into the
-  rate, and eq 8 runs as one instar per scale (104-research-4).
+  rate (P3 sec 1, inferred there), and eq 8 runs as one instar per scale (104-research-4).
 
 ### Critical Assumptions
 
@@ -156,7 +162,8 @@ added, so `CorticalStructureTest` needs no new provenance comment.
   or `c - gamma` (identity) as the gate.
 - Bit-identity: for every current circuit (cARTWORD, LAMINART, LIST PARSE, KG14, with and without a law) the
   outputs are bit-identical to the step before the change. The cARTWORD, KG14 and LIST PARSE digest tests construct
-  no law (104-research-5), so they check the runs without one. For a run with both laws, Step 1 pins a new FNV-1a
+  no law (104-research-5), so they check the runs without one. `CommitmentTest`, `FastCommitTest` and
+  `IdentityTagsTest` pin KG14 runs with the instar (104-research-7). For a run with both laws, Step 1 pins a new FNV-1a
   digest, taken before the change, of the instar's and the outstar's hi and lo and of both areas' state over one
   presentation of the LIST PARSE learning protocol (`ListParseLearningProtocol.Learner`, `COMPENSATED`).
 - Fidelity tests, in `OutstarLawTest` and `InstarLawTest`:
@@ -200,9 +207,9 @@ every circuit gains a branch, to serve two learning laws. Rejected: the branch b
 
 ### Consequences
 
-The outstar and instar laws can transcribe 1976 Part I eq 6, MOTIVATOR eqs 6 and 7 and navigation eqs 8 and 13, and
-DIRECT eqs 14 and 21 once a circuit carries their rescaled targets. 1976 Part II eq 11, pARTSCAN eq 22 and READ eqs
-14 and 15 still wait on G12. G6 (the dopamine-gated law) can start once this lands. No current circuit changes.
+The outstar and instar laws can transcribe MOTIVATOR eqs 6 and 7 and navigation eqs 8 (one law per scale) and 13,
+and 1976 Part I eq 6 and DIRECT eqs 14 and 21 once a circuit carries their targets as slabs. pARTSCAN eq 22 and READ
+eqs 14 and 15 still wait on G12, and 1976 Part II eq 11 has the same kind of target. G6 (the dopamine-gated law) can start once this lands. No current circuit changes.
 
 ### Risks and Mitigations
 
@@ -237,7 +244,8 @@ identity or Hill signal") and the class javadoc (the printed laws of Gap 1, and 
 
 Run the default build through `lab-remote`. The digest tests must pass unchanged: `CartwordBitIdentityTest`,
 `Kg14BitIdentityTest` and `ListParseBitIdentityTest` without a law, and `ListParseLearningBitIdentityTest` from
-Step 1 with both laws. `KitLearningLawSweepTest` and `ListParseLearningProtocolTest` must also pass; they check the
+Step 1 with both laws, and `CommitmentTest`, `FastCommitTest` and `IdentityTagsTest` with the KG14 instar.
+`KitLearningLawSweepTest` and `ListParseLearningProtocolTest` must also pass; they check the
 laws against a tolerance and within one run, not against pre-change bits. `CorticalStructureTest` must pass with no new
 provenance comment.
 
