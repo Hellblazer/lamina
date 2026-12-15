@@ -2,12 +2,12 @@
 title: "Linear learning gate for the instar and outstar laws"
 id: RDR-104
 type: Feature
-status: draft
+status: accepted
 priority: high
 author: lamina
 reviewed-by: self
 created: 2026-12-15
-accepted_date:
+accepted_date: 2026-12-15
 related_issues: [lamina-vk5]
 ---
 
