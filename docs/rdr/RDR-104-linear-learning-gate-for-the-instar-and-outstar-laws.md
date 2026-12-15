@@ -171,16 +171,29 @@ added, so `CorticalStructureTest` needs no new provenance comment.
   presentation of the LIST PARSE learning protocol (`ListParseLearningProtocol.Learner`, `COMPENSATED`).
 - Fidelity tests, in `OutstarLawTest` and `InstarLawTest`:
   - Outstar with a constant gate `g = [c - gamma]+` and a constant target Y. Explicit Euler gives
-    `M_n = Y + (M_0 - Y)(1 - dt a2 g)^n` exactly. The test asserts this to within the compensated pair's error, for
-    a gate above threshold. It also asserts that a gate below threshold leaves M bit-unchanged.
-  - Instar with a constant gate and constant items. The weight approaches the eq 13 equilibrium
-    `d x_i / (d x_i + h sum_{k != i} x_k)` at a rate proportional to g, with no Hill saturation. A gate of twice
-    the size halves the time to a fixed fraction of the distance.
+    `M_n = Y + (M_0 - Y)(1 - dt a2 g)^n` exactly. The test asserts this to within n float epsilons, for
+    gates above threshold at g = .5 and .25. It also asserts that a gate below threshold leaves M bit-unchanged.
+  - Instar with a constant gate and constant items. With `r_i = d x_i + h (T - x_i)`, explicit Euler gives
+    `W_n - W* = (W_0 - W*)(1 - dt a g r_i)^n` exactly, with `W* = d x_i / r_i` the eq 13 equilibrium: a rate
+    proportional to g, with no Hill saturation. The test asserts this to within n float epsilons at g = .5 and .25,
+    with d differing from h so that r_i differs per tap, and that a chunk below threshold leaves its weights
+    bit-unchanged.
   - An n = 0 gate gives the same values as a hand-computed linear gate. A deliberately wrong `u / (h2 + u)` value
     fails the test.
 - Cost: `Kg14StepBenchmark` (eq 12 attached, 205 chunks, batch 1) before and after the change, on chas under
   `lab-m`, recorded here as measured. The Hill path gains one predictable branch per chunk. No bar is set.
 - T2 record `dyad_rdr/kit-K61-linear-learning-gate`, written when the change lands.
+- As built (lamina-3sc). The three tests above are five test methods: the outstar closed form, the instar closed
+  form, the n = 0 hand value with `h2 > 0` for each law, and an outstar test that an unrectified negative gate moves
+  M away from Y. The wrong-value control misses each closed form by more than ten tolerances. Line numbers cited in
+  this RDR are as of fa78627. `ListParseLearningBitIdentityTest` pins `0x43153571738ece38`, taken on fa78627 and
+  reproduced on a clean fa78627 extract by the code review. The default build on chas (`lab-l`, one grant for build
+  and benchmark, script `docs/laminart/bench/run-k61-cost.sh`) ran 2,334 tests with 0 failures and 10 skipped, every
+  digest test unchanged; the copied tree also held another session's uncommitted `ResonantList` edit and untracked
+  test classes, none on a law's path. Cost, two JMH runs of two forks each per side, alternating, on the Threadripper
+  PRO 3975WX: `roleKernelEq12` 14,641 and 14,721 ns/op before, 14,736 and 14,726 after (+0.3% in the mean); the
+  no-law `roleKernel` 14,149 and 14,109 before, 13,988 and 14,145 after. The difference is inside the run-to-run
+  spread of either side. JSON in `docs/laminart/bench/kit-costs/k61-*.json`.
 
 ### Existing Infrastructure Audit
 

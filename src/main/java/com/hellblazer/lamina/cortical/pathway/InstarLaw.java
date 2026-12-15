@@ -14,12 +14,13 @@ import java.util.Objects;
  *   dW_ij/dt = a g(C_j) [(1 - W_ij) d x_i - h W_ij sum_{k != i} x_k]
  * </pre>
  *
- * with {@code g} a Hill signal of the chunk's activity (KG14's f, eq 9; G08's f2, eq 7), {@code x} the item
- * activities of the lower slab, and the sum over every item {@code k != i} of the slab, as printed (KG14 eq 12, whose
- * equilibrium eq 13 is {@code x_i / sum_k x_k}; G08 eq 6). It is not restricted to the chunk's own taps: an active
- * item outside the chunk still lowers W_ij (owner decision 2026-12-09, replacing RDR-099 OR-3's own-items sum).
- * Eq 12 is {@code a = .001, d = h = 1}; eq 6 is {@code a = d = 1, h = 2}. The constants are description data:
- * nothing here names a circuit. The items are the first {@code w.cols()} cells at {@code itemAt} of the lower slab.
+ * with {@code g} the gate signal of the chunk's activity (KG14's f, eq 9, and G08's f2, eq 7, are Hill signals),
+ * {@code x} the item activities of the lower slab, and the sum over every item {@code k != i} of the slab, as printed
+ * (KG14 eq 12, whose equilibrium eq 13 is {@code x_i / sum_k x_k}; G08 eq 6). It is not restricted to the chunk's own
+ * taps: an active item outside the chunk still lowers W_ij (owner decision 2026-12-09, replacing RDR-099 OR-3's
+ * own-items sum). Eq 12 is {@code a = .001, d = h = 1}; eq 6 is {@code a = d = 1, h = 2}. The constants are description
+ * data: nothing here names a circuit. The items are the first {@code w.cols()} cells at {@code itemAt} of the lower
+ * slab.
  *
  * <p>The weights are the {@link SparseRows} the circuit's weighted sum reads. {@code SparseRows.value} is hi, the float
  * the kernel reads; {@code lo} is a second float array of the same layout. In {@link Precision#COMPENSATED} mode each
@@ -28,6 +29,18 @@ import java.util.Objects;
  * step (controls, d_j, records) read {@link #exact}; the increment itself reads hi, since lo is at most half an ulp
  * of hi and the increment's own rounding is of that order. The step allocates nothing: the all-items sum is one total
  * per step, and {@code sum_{k != i} x_k} is that total minus {@code x_i}.
+ *
+ * <p>The gate (kit record K61, RDR-104) is any {@link Signal}: {@code u = rectified(c, gamma, lowerBound)}, then
+ * {@code g = u} when the exponent n is 0 and {@code g = hill(u, n, h2)} when n is 1 or more. The printed instar laws
+ * gated by a threshold-linear signal that this law then hosts are the navigation laws' eqs 8 (one law per scale) and 13
+ * (RDR-104 Gap 1). At n = 0 {@link Kernels#hill} is never called and {@code h2} is not read: {@code Signal} admits n =
+ * 0 with h2 above 0, and the gate is u either way. Two hazards of the linear gate are the circuit's to keep, since
+ * nothing here checks them. An unrectified gate ({@code rectify} false) is negative below threshold, and the weight
+ * then moves away from its equilibrium, as the printed law does. A linear gate does not saturate: one step multiplies
+ * the distance of tap i from its equilibrium {@code d x_i / (d x_i + h (T - x_i))} by
+ * {@code 1 - dt a g (d x_i + h (T - x_i))}, with T the sum of every item; the approach is monotone while that factor is
+ * in [0, 1) and diverges when it is below -1. A circuit that uses the linear gate states its largest gate and this
+ * bound in its own RDR.
  *
  * <p>The compensated add is correct only if the compiler keeps {@code (t - hi) - y}: Java evaluates float
  * arithmetic strictly and does not reassociate. A back end that does (fast-math) must compile this add without
@@ -45,6 +58,7 @@ public final class InstarLaw implements LearningLaw {
     private final float lowerBound;
     private final float h2;
     private final int n;
+    private final boolean linearGate;
     private final int items;
     private final int gateAt;
     private final int itemAt;
@@ -60,7 +74,7 @@ public final class InstarLaw implements LearningLaw {
      * @param a      rate (eq 12: .001; eq 6: 1)
      * @param d      item gain (1; 1)
      * @param h      competition gain (1; 2)
-     * @param gate   the Hill signal of the chunk activity, exponent 1 or more
+     * @param gate   the gate signal of the chunk activity: threshold-linear, identity (n = 0) or Hill (n 1 or more)
      * @param gateAt cell offset of the chunk activities in the upper slab (C or c)
      * @param itemAt cell offset of the item activities in the lower slab (X or x)
      * @param w      the weights, target chunk j's taps over item columns; the law writes {@code w.value()} in place
@@ -76,9 +90,6 @@ public final class InstarLaw implements LearningLaw {
         if (!Float.isFinite(a) || !Float.isFinite(d) || !Float.isFinite(h)) {
             throw new IllegalArgumentException("a " + a + ", d " + d + ", h " + h);
         }
-        if (gate.n() < 1) {
-            throw new IllegalArgumentException("the gate needs a Hill exponent of 1 or more: " + gate.n());
-        }
         if (wLo.length != w.value().length) {
             throw new IllegalArgumentException("wLo " + wLo.length + " != taps " + w.value().length);
         }
@@ -92,6 +103,7 @@ public final class InstarLaw implements LearningLaw {
         this.lowerBound = gate.lowerBound();
         this.h2 = gate.h2();
         this.n = gate.n();
+        this.linearGate = n == 0;
         this.items = w.cols();
         this.gateAt = gateAt;
         this.itemAt = itemAt;
@@ -115,7 +127,8 @@ public final class InstarLaw implements LearningLaw {
             total += lowerCur[itemAt + i];
         }
         for (int j = 0; j < w.rows(); j++) {
-            float g = Kernels.hill(Kernels.rectified(upperCur[gateAt + j], gamma, lowerBound), n, h2);
+            float u = Kernels.rectified(upperCur[gateAt + j], gamma, lowerBound);
+            float g = linearGate ? u : Kernels.hill(u, n, h2);
             if (g == 0f) {
                 continue; // a shut gate adds exactly 0: leave hi and lo as they are
             }

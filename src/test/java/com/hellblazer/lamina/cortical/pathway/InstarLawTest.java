@@ -343,4 +343,91 @@ class InstarLawTest {
         assertThrows(IllegalArgumentException.class,
                      () -> law(1f, 1f, 1f, F_KG14, w, new float[1], Precision.COMPENSATED));
     }
+
+    // ---------------------------------------------------------------- K61: the linear gate (RDR-104)
+
+    /**
+     * K61, the eq 12 form with a threshold-linear gate {@code g = [c - gamma]+} (Signal n = 0, gamma = .1), gate and
+     * items held. With {@code s = dt a g} and {@code r_i = d x_i + h (T - x_i)}, one explicit Euler step is
+     * {@code W' - W* = (W - W*)(1 - s r_i)} with {@code W* = d x_i / r_i}, so {@code W_n - W* = (W_0 - W*)(1 - s r_i)^n}
+     * exactly. x = (.1, .15, .25, .5); chunk 0 over items 0 to 2 at c = .6 or .35 (g = .5 or .25); alpha = .001, d = 1
+     * and h = 2 (G08 eq 6's gains, so r_i differs per tap), dt = 4. Asserted at three n to within n float epsilons: the
+     * rate is proportional to g, with no Hill saturation. The Hill value {@code u / (h2 + u)} (h2 = .25) misses by more
+     * than ten tolerances. Chunk 1, over the same items at c = .05, is below threshold and stays bit-unchanged, hi and lo.
+     */
+    @Test
+    void k61LinearGateMatchesTheEq12EulerClosedForm() {
+        float[] x = {.1f, .15f, .25f, .5f};
+        float a = .001f, d = 1f, h = 2f, dt = 4f, h2 = .25f, gamma = .1f;
+        float total = 0f;
+        for (float v : x) total += v; // in the law's order
+        float[] w0 = {.4f, .3f, .9f}; // far enough from W* for the wrong-value control to show
+        for (float cOpen : new float[] {.6f, .35f}) {
+            var w = rows(4, new int[][] {{0, 1, 2}, {0, 1, 2}}, new float[][] {w0.clone(), w0.clone()});
+            float[] lo = new float[6];
+            var law = law(a, d, h, Signal.thresholdLinear(gamma), w, lo, Precision.COMPENSATED);
+            float[] c = {cOpen, .05f};
+            float u = cOpen - gamma; // the gate the law computes, in float
+            double s = (double) (dt * a * u);
+            double sWrong = (double) dt * a * (u / (h2 + u));
+            for (int n = 1; n <= 1000; n++) {
+                law.update(x, c, dt);
+                if (n == 100 || n == 500 || n == 1000) {
+                    double tol = n * Math.ulp(1f);
+                    for (int i = 0; i < 3; i++) {
+                        double r = (double) d * x[i] + (double) h * (total - x[i]);
+                        double star = d * x[i] / r;
+                        double expected = star + (w0[i] - star) * Math.pow(1 - s * r, n);
+                        double wrong = star + (w0[i] - star) * Math.pow(1 - sWrong * r, n);
+                        assertEquals(expected, law.exact(i), tol, "g " + u + " n " + n + " tap " + i);
+                        assertTrue(Math.abs(wrong - law.exact(i)) > 10 * tol,
+                                   "the Hill value u/(h2+u) must miss: g " + u + " n " + n + " tap " + i);
+                    }
+                }
+            }
+            for (int i = 3; i < 6; i++) {
+                assertEquals(Float.floatToRawIntBits(w0[i - 3]), Float.floatToRawIntBits(w.value()[i]), "shut hi " + i);
+                assertEquals(0, Float.floatToRawIntBits(lo[i]), "shut lo " + i);
+            }
+        }
+    }
+
+    /**
+     * K61: an n = 0 gate is the rectified value whatever {@code h2}: the gate {@code Signal(0, 0, .25, true)} gives
+     * the threshold-linear gate's weights bit for bit over 200 steps at c = .5, and one step equals the hand value
+     * {@code W + (dt a u)(d x (1 - W) - h W (T - x))}; a Hill gate {@code u / (h2 + u)} gives different weights.
+     */
+    @Test
+    void k61AnNZeroGateIsTheRectifiedValueWhateverH2() {
+        float[] x = {.1f, .15f, .25f, .5f};
+        float a = .001f, d = 1f, h = 1f, dt = 4f;
+        float[] c = {.5f};
+        float[] w0 = {.4f, .3f, .9f}; // far enough from W* = (.1, .15, .25) for the wrong-value control to show
+        var wA = rows(4, new int[][] {{0, 1, 2}}, new float[][] {w0.clone()});
+        var wB = rows(4, new int[][] {{0, 1, 2}}, new float[][] {w0.clone()});
+        var wH = rows(4, new int[][] {{0, 1, 2}}, new float[][] {w0.clone()});
+        var lA = law(a, d, h, new Signal(0f, 0, .25f, true), wA, new float[3], Precision.COMPENSATED);
+        var lB = law(a, d, h, Signal.thresholdLinear(0f), wB, new float[3], Precision.COMPENSATED);
+        var lH = law(a, d, h, Signal.hill(0f, 1, .25f, true), wH, new float[3], Precision.COMPENSATED);
+        lA.update(x, c, dt);
+        float total = 0f;
+        for (float v : x) total += v;
+        float scale = dt * a * c[0];
+        for (int i = 0; i < 3; i++) {
+            float hand = w0[i] + scale * (d * x[i] * (1f - w0[i]) - h * w0[i] * (total - x[i]));
+            assertEquals(Float.floatToRawIntBits(hand), Float.floatToRawIntBits(wA.value()[i]), "one step, tap " + i);
+        }
+        lB.update(x, c, dt);
+        lH.update(x, c, dt);
+        for (int n = 1; n < 200; n++) {
+            lA.update(x, c, dt);
+            lB.update(x, c, dt);
+            lH.update(x, c, dt);
+        }
+        for (int i = 0; i < 3; i++) {
+            assertEquals(Float.floatToRawIntBits(wB.value()[i]), Float.floatToRawIntBits(wA.value()[i]), "hi " + i);
+            assertEquals(Float.floatToRawIntBits(lB.lo(i)), Float.floatToRawIntBits(lA.lo(i)), "lo " + i);
+            assertTrue(wH.value()[i] != wA.value()[i], "the Hill gate must differ: tap " + i);
+        }
+    }
 }

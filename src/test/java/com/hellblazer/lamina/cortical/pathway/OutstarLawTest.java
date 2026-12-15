@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package com.hellblazer.lamina.cortical.pathway;
 
+import com.hellblazer.lamina.cortical.kernel.Signal;
 import org.junit.jupiter.api.Test;
 
 import static com.hellblazer.lamina.cortical.pathway.InstarLawTest.F2_G08;
@@ -140,5 +141,95 @@ class OutstarLawTest {
                      () -> law(1f, 2, 3, new float[6], new float[5], Precision.COMPENSATED));
         assertThrows(IllegalArgumentException.class,
                      () -> law(1f, 2, 3, new float[5], new float[5], Precision.COMPENSATED));
+    }
+
+    // ---------------------------------------------------------------- K61: the linear gate (RDR-104)
+
+    /**
+     * K61, G08 eq 8 with a threshold-linear gate {@code g = [c - gamma]+} (Signal n = 0), gate and Y held. Explicit
+     * Euler gives {@code M_n - Y = (M_0 - Y)(1 - dt a2 g)^n} exactly; the test asserts it at three n to within n float
+     * epsilons of the largest |Y|, for g = .5 and for g = .25 (the rate is proportional to g: no Hill saturation). A gate
+     * computed as the Hill value {@code u / (h2 + u)} (h2 = .25) misses the closed form by far more than the tolerance.
+     * A chunk below threshold leaves its row bit-unchanged, hi and lo.
+     */
+    @Test
+    void k61LinearGateMatchesTheEulerClosedFormAndShutsBelowThreshold() {
+        float gamma = .2f, a2 = 1f, dt = .01f, h2 = .25f;
+        float[] y = {.7f, .2f, .4f};
+        for (float cOpen : new float[] {.7f, .45f}) {
+            float[] c = {cOpen, .1f}; // chunk 1 is below threshold
+            float[] m = {.001f, .001f, .001f, .001f, .001f, .001f};
+            float[] lo = new float[6];
+            var law = new OutstarLaw(a2, Signal.thresholdLinear(gamma), 0, 0, 2,
+                                     3, m, lo, Precision.COMPENSATED);
+            float u = cOpen - gamma; // the gate the law computes, in float
+            double k = (double) (dt * a2 * u);
+            double kWrong = (double) dt * a2 * (u / (h2 + u));
+            for (int n = 1; n <= 400; n++) {
+                law.update(y, c, dt);
+                if (n == 50 || n == 200 || n == 400) {
+                    double tol = n * Math.ulp(1f) * .7;
+                    for (int i = 0; i < 3; i++) {
+                        double expected = y[i] + (.001f - y[i]) * Math.pow(1 - k, n);
+                        double wrong = y[i] + (.001f - y[i]) * Math.pow(1 - kWrong, n);
+                        assertEquals(expected, law.exact(i), tol, "g " + u + " n " + n + " item " + i);
+                        assertTrue(Math.abs(wrong - law.exact(i)) > 10 * tol,
+                                   "the Hill value u/(h2+u) must miss: g " + u + " n " + n + " item " + i);
+                    }
+                }
+            }
+            for (int i = 3; i < 6; i++) {
+                assertEquals(Float.floatToRawIntBits(.001f), Float.floatToRawIntBits(m[i]), "shut row hi " + i);
+                assertEquals(0, Float.floatToRawIntBits(lo[i]), "shut row lo " + i);
+            }
+        }
+    }
+
+    /**
+     * K61: an n = 0 gate is the rectified value itself, and {@code h2} is not read at n = 0 ({@code Signal} admits
+     * n = 0 with h2 > 0). One step from lo = 0 with u = .5 (not 1, where u and u/(h2+u) could be confused) equals the
+     * hand value {@code M + (dt a2 u)(Y - M)} bit for bit, for the gate {@code Signal(gamma, 0, .25, true)}; the hand
+     * value with the gate {@code u / (h2 + u)} differs.
+     */
+    @Test
+    void k61AnNZeroGateIsTheRectifiedValueWhateverH2() {
+        float gamma = .2f, a2 = .8f, dt = .5f, h2 = .25f;
+        float[] y = {.3f, .05f, .2f};
+        float[] c = {.7f};
+        float[] m = {.1f, .05f, .4f};
+        float[] m0 = m.clone();
+        var law = new OutstarLaw(a2, new Signal(gamma, 0, h2, true), 0, 0, 1, 3,
+                                 m, new float[3], Precision.COMPENSATED);
+        law.update(y, c, dt);
+        float u = c[0] - gamma;
+        assertTrue(u != 1f, "precondition: u " + u);
+        float scale = dt * a2 * u;
+        float scaleWrong = dt * a2 * (u / (h2 + u));
+        for (int i = 0; i < 3; i++) {
+            float hand = m0[i] + scale * (y[i] - m0[i]);
+            float wrong = m0[i] + scaleWrong * (y[i] - m0[i]);
+            assertEquals(Float.floatToRawIntBits(hand), Float.floatToRawIntBits(m[i]), "entry " + i);
+            if (y[i] != m0[i]) {
+                assertTrue(wrong != m[i], "the Hill value must differ: entry " + i);
+            }
+        }
+    }
+
+    /**
+     * K61 hazard: an unrectified n = 0 gate below threshold is negative, and the step moves M away from Y by the
+     * factor {@code 1 - dt a2 g > 1}, as the printed law does. The javadoc of {@link OutstarLaw} states it.
+     */
+    @Test
+    void k61ANegativeUnrectifiedGateMovesTheWeightAwayFromItsTarget() {
+        float gamma = .2f, dt = .1f;
+        float[] y = {.5f};
+        float[] c = {.1f}; // u = -.1
+        float[] m = {.3f};
+        var law = new OutstarLaw(1f, new Signal(gamma, 0, 0f, false), 0, 0, 1, 1,
+                                 m, new float[1], Precision.COMPENSATED);
+        law.update(y, c, dt);
+        double factor = 1 - (double) (dt * (c[0] - gamma));
+        assertTrue(factor > 1, "precondition: factor " + factor);
+        assertEquals((.3f - .5f) * factor, law.exact(0) - y[0], 1e-7);
     }
 }
