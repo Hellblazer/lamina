@@ -10,7 +10,7 @@ Every claim carries one tag.
 - Measured: a run, benchmark or post-mortem record says it.
 - Inferred: a reading of code or text, including code that was read but not run.
 
-Citations work as follows. Papers link to their DOI or stable URL. Lamina source lines link to the GitHub blob at commit `2f7457b`. The line numbers were checked against that commit, which was HEAD at the time. Repo documents link to their files. RDR numbers link to their files. Bead ids are plain text. Nothing was run for this revision. No file, T2 entry or T3 entry was changed.
+Citations work as follows. Papers link to their DOI or stable URL. Lamina source lines link to the GitHub blob at commit `2f7457b`. The line numbers were checked against that commit, which was HEAD at the time. Repo documents link to their files. RDR numbers link to their files. Bead ids are plain text. A paper id such as 1.12.422 is the catalog tumbler of a paper held as an extract in `stack-spec/papers/`. Nothing was run for this revision. No file, T2 entry or T3 entry was changed.
 
 ### 0.1 Glossary
 
@@ -22,10 +22,10 @@ This section defines the terms and abbreviations used in the document. Most of t
 | AGPL | GNU Affero General Public Licence. lamina's licence. |
 | ALGEBRAIC CHAIN (AlgebraicChain) | Circuit-level algebraic code run inside the staged step, after the integrated populations and phase A prime and before the equilibrium populations. It computes LAMINART simple and complex cells (AlgebraicChain.java). |
 | AREA | A cortical area, such as V1 or V2. |
-| ARTMAP, FUZZY ARTMAP, ART-EMAP, FASART, ART 3, ART1 | Named variants of adaptive resonance theory (ART), a family of models that classify patterns with matching and reset. ARTMAP, Fuzzy ARTMAP and ART1 are confirmed in T3; ART-EMAP, FasArt and ART 3 are (inferred). |
+| ARTMAP, FUZZY ARTMAP, ART-EMAP, FASART, ART 3, ART1 | Named variants of adaptive resonance theory (ART), a family of models that classify patterns with matching and reset. ARTMAP, Fuzzy ARTMAP and ART1 are confirmed in T3; ART-EMAP and FasArt are (inferred). ART 3 is held as 1.89.22 and read ([S06 sec 2 row 3](../stack-spec/subsystems/S06-object-scene.md)). |
 | ART MATCHING RULE | The rule that compares an input with a learned template and resets the search when the match is below vigilance. Full treatment in [art-matching.md](art-matching.md). |
 | ART | Adaptive resonance theory. |
-| ARTSCAN | A model in which an attentional shroud regulates object learning (T3; the 2002 laminar architecture paper). |
+| ARTSCAN | A model in which an attentional shroud regulates object learning (T3; held as 1.12.392, Fazl 2009). No 2002 laminar architecture paper is held ([P6 sec 3](../stack-spec/spec-parts/P6-lineage-and-traceability.md)). |
 | ATTENTION SHROUD | The attentional shroud that persists across a scene and regulates object learning in ARTSCAN (T3). |
 | AVITE | (inferred) Adaptive VITE, a version of the VITE model with adaptive weights. |
 | BATCH, B | The number of separate networks that run together in one state array. Batch members have separate state. |
@@ -37,7 +37,7 @@ This section defines the terms and abbreviations used in the document. Most of t
 | BOUNDARY GATE (BoundaryGate) | The boundary-gated diffusion coefficients of the filling-in stage (Fang and Grossberg 2009, eqs 6 and 7; BoundaryGate.java). |
 | BUILD | One version of a circuit as coded in lamina. |
 | CIRCUIT | An assembly of layers, terms and modules that models a published network. |
-| CARTWORD | A laminar model of speech and word perception (Grossberg and Kazerounian 2011; T3). |
+| CARTWORD | A laminar model of speech and word perception (Grossberg and Kazerounian 2011, held as 1.12.302). |
 | COGEM | A cognitive-emotional circuit for drive, emotion and dopamine. T3 names a CogEM modulator and a dopamine gate. |
 | COMMITMENT | ART's uncommitted-node state as a continuous state on the KG14 chunk field (Commitment.java; RDR-100). The three pieces are engineered: the print has the discrete rule. |
 | CONTRAST NORMALISATION | (inferred) Dividing a cell's input by the total input, so that relative differences are kept. |
@@ -45,19 +45,19 @@ This section defines the terms and abbreviations used in the document. Most of t
 | CORTICALMODULE | The class that holds the state array of one area, with two buffers. |
 | DEPARTURE | A change from the printed model that lamina makes on purpose and records. |
 | DIPOLE, GATED DIPOLE | Two opponent channels whose outputs are gated by a transmitter. A gated dipole responds to onsets and offsets of input. |
-| DIRECT | A model of arm reaching that learns a mapping to motor commands (Bullock, Grossberg and Guenther 1993; T3 holds the 1992 technical report). The expansion of the name is inferred. |
+| DIRECT | A model of arm reaching that learns a mapping to motor commands (Bullock, Grossberg and Guenther; the held technical report, 1.89.2, has a 1992 header. The published year, cited as 1993, is not checked, [P6 sec 3](../stack-spec/spec-parts/P6-lineage-and-traceability.md)). The expansion of the name is inferred. |
 | DISYNAPTIC | Passing through two synapses in a row. |
 | ENVELOPE, MEASURED ENVELOPE | The range of values seen across a set of readings or runs. |
 | EQUILIBRIUMLAYER | A layer class that computes its steady state in closed form, with no time steps. |
 | EULER STEP | A first-order time step: the new state equals the old state plus dt times the rate. |
 | FALSIFIER | A result that would show a roadmap item wrong. |
 | FASART | A variant of ART. Named in section 3. |
-| FOLDED FEEDBACK | Feedback from layer 1 apical dendrites to layer 6, relayed through layer 5 (section 1.2; 2021 text, pathway 11). |
+| FOLDED FEEDBACK | Feedback from layer 1 apical dendrites to layer 6, relayed through layer 5 (section 1.2; 2021 text). |
 | FP32 | 32-bit floating-point numbers. |
 | GAP | A part of the architecture that the kit does not have. Gaps are numbered 1 to 13 in section 5. |
 | GATE | A factor that multiplies a pathway or a cell's rate and changes over time. |
 | GATE-ON-ACTIVITY | A gate whose strength depends on the cell's current rate. |
-| GK11 | Grossberg and Kazerounian 2011, the source of the chunk gate equations. |
+| GK11 | The chunk gate equations of Grossberg and Kazerounian 2011, held as 1.12.302 (the cARTWORD paper). Its habituative gate is eqs 18 and 19. The KG14 gate (eq 7 of 1.12.330, 2014) is a different form. Which one the design of record means by the chunk gate is open ([spec DR32](../stack-spec/specification.md)). |
 | GRIDPLACEMAP | (inferred) A model of grid and place cells (Pilly and Grossberg). T3 chapter 16 describes a self-organizing map that learns place cells from grid cells. |
 | HABITUATIVE GATE | A gate Z with dZ/dt = eps (1 − Z) − Z (lambda s + mu s²). It recovers at rate eps and falls with the signal s (Habituated.java). |
 | HEAVISIDE | A step function. It is 1 when its input is above zero, and 0 otherwise (`Kernels.heaviside`, checked in code). |
@@ -75,13 +75,13 @@ This section defines the terms and abbreviations used in the document. Most of t
 | INTERNEURON m | The layer 4 inhibitory cell in LAMINART. It is driven by η⁻x. |
 | LGN | Lateral geniculate nucleus, the thalamic relay for vision. |
 | LIST PARSE | A laminar model of list parsing, serial and free recall (Grossberg and Pearson 2008; T3). |
-| LISTELOS | A model that unifies item-order-rank working memories for lists with TELOS. Its name comes from that unification (T3, Grossberg 2012). |
+| LISTELOS | A model that unifies item-order-rank working memories for lists with TELOS. Its name comes from that unification (Silver, Grossberg, Bullock, Histed and Miller 2011, held as 1.12.404). |
 | LATTICE | A grid of cells over positions and orientations. |
 | MASKING FIELD | A field of cells that compete to represent list chunks. |
 | MATCH PACKAGE | The cortical/match package of match and reset parts. |
 | MIRROR | The archived copies of the original model code, linked in section 7. |
 | MODULATORY TERM | A term inside a target's excitation, coef times H(x_i) times source_i, where H is the Heaviside step (Modulatory.java; printed eq 13). |
-| MOTIVATOR | A model of cognitive-emotional resonance between sensory cortices and emotional centres (T3, Grossberg 2012). |
+| MOTIVATOR | A model of cognitive-emotional resonance between sensory cortices and emotional centres (Dranias, Grossberg and Bullock 2007, held as 1.12.395). |
 | OFF-SURROUND, ON-CENTRE OFF-SURROUND | Inhibition from neighbouring cells, paired with excitation from the cell's own location. |
 | ORACLE | A reference answer used to check code. |
 | OUTSTAR | A learning law that updates the weights out of one active source cell. |
@@ -112,28 +112,28 @@ This section defines the terms and abbreviations used in the document. Most of t
 | SURROUND | The inhibition of a cell by its neighbours. |
 | T2 | The project memory store, which holds memory entries. |
 | T3 | The knowledge store of indexed papers and text, which the research agents search. |
-| TELOS | The Telencephalic Laminar Objective Selector, a laminar model of basal ganglia and cortex interaction (T3, Fig 41 of Grossberg 2021). Its role in saccade target selection is inferred from T3 snippets. |
+| TELOS | The Telencephalic Laminar Objective Selector, a laminar model of basal ganglia and cortex interaction (Brown, Bullock and Grossberg 2003, held as 1.12.388 and read in full, [P6 sec 3](../stack-spec/spec-parts/P6-lineage-and-traceability.md)). |
 | TERM | One pathway function that adds a signal to a cell's rate. |
 | TERMSET | A class that stores the terms of each kind in flat arrays. |
 | TOP-DOWN, BOTTOM-UP | Signals that travel from higher areas to lower ones, and from lower areas to higher ones. |
 | VIGILANCE | The threshold for how close a match must be in ART. |
-| VITE | A model of planned arm-movement trajectory formation (Grossberg 1988 and related T3 papers). Its expansion, Vector Integration To Endpoint, is in VITETrajectoryPlanner.java. |
+| VITE | A model of planned arm-movement trajectory formation (Bullock and Grossberg 1988, held as 1.12.363). Its expansion, Vector Integration To Endpoint, is in VITETrajectoryPlanner.java. |
 | WM ELIGIBILITY (WmEligibility) | Eligibility read from the circuit's own working memory, not from a teacher (WmEligibility.java; lamina-63u). |
 | SCOREBOARD | The capability table in docs/README.md, headed "Capability scoreboard". |
 | SPIKING | Firing discrete action potentials, as opposed to rate coding. |
 | Z, S, W, C, Q, D, A, B | Symbols in the equations. Each is defined where its equation appears. |
 
-Known gaps. The full texts of [Bastos et al. 2012](https://doi.org/10.1016/j.neuron.2012.10.038) and [Douglas and Martin 2004](https://doi.org/10.1146/annurev.neuro.27.070203.144152) were not read. Their layer claims are therefore unchecked. Figures are not indexed. No table of constants exists across the 2001 to 2007 LAMINART and 3D papers ([`3d-laminart.md:56`](../laminar/circuits/3d-laminart.md)). SMART's Table 3 was not recovered ([`smart.md:53`](../laminar/circuits/smart.md)). [RDR-093](../../rdr/RDR-093-laminar-cortical-module.md) and [RDR-101](../../rdr/RDR-101-laminart-at-twelve-orientations-with-cross-orientation-controls.md) were read through headings, grep hits and post-mortems. The CogEM drive equations ([Grossberg 2019, SOVEREIGN2](https://doi.org/10.3389/fncom.2019.00036); [Franklin and Grossberg 2016](https://doi.org/10.3758/s13415-016-0463-y)) were not read. The committed synthesis has no rows for these models. They are VITE, AVITE, DIRECT, CogEM, MOTIVATOR, spectral timing, GridPlaceMap, and the ART and ARTMAP family.
+Known gaps. The full texts of [Bastos et al. 2012](https://doi.org/10.1016/j.neuron.2012.10.038) and [Douglas and Martin 2004](https://doi.org/10.1146/annurev.neuro.27.070203.144152) are both held as extracts: Bastos et al. 2012 as 1.12.504 and Douglas and Martin 2004 as 1.12.503. The physiology subsystem read 1.12.504 and prints its eq (1) ([S16 sec 1 and sec 4.2](../stack-spec/subsystems/S16-physiology-rivals.md)). The layer claims of 1.12.503 are not checked here. Figures are not indexed. No table of constants exists across the 2001 to 2007 LAMINART and 3D papers ([`3d-laminart.md:56`](../laminar/circuits/3d-laminart.md)). SMART's Table 3 was not recovered ([`smart.md:53`](../laminar/circuits/smart.md)). [RDR-093](../../rdr/RDR-093-laminar-cortical-module.md) and [RDR-101](../../rdr/RDR-101-laminart-at-twelve-orientations-with-cross-orientation-controls.md) were read through headings, grep hits and post-mortems. The CogEM drive equations ([Grossberg 2019, SOVEREIGN2](https://doi.org/10.3389/fncom.2019.00036); [Franklin and Grossberg 2016](https://doi.org/10.3758/s13415-016-0463-y)) were not read. The committed synthesis has no rows for these models. They are VITE, AVITE, DIRECT, CogEM, MOTIVATOR, spectral timing, GridPlaceMap, and the ART and ARTMAP family.
 
 ## 1. The canonical laminar module as a parameterised unit
 
 ![The canonical laminar module with fixed pathways and per-instance parameters](figures/canonical-module.svg)
 
-### 1.1 Fixed across the corpus
+### 1.1 Common to the printed models
 
-Layer 4 is driven by LGN input. The [2021 text](https://doi.org/10.3389/fnsys.2021.650263) says that direct LGN input "can, by itself, drive layer 4 cells". The source is printed, in [`canonical-laminar-circuit.md`](../laminar/circuits/canonical-laminar-circuit.md) Section 4.4. The chunk that contains this wording was not recovered by search in this pass. The quote itself is therefore not confirmed (Printed, source text not re-checked).
+Layer 4 in V1 is driven by LGN input. The [2021 text](https://doi.org/10.3389/fnsys.2021.650263) says that direct LGN input "can, by itself, drive layer 4 cells". The source is printed, in [`canonical-laminar-circuit.md`](../laminar/circuits/canonical-laminar-circuit.md) Section 4.4. The chunk that contains this wording was not recovered by search in this pass. The quote itself is therefore not confirmed (Printed, source text not re-checked). In V2, layer 4 is driven by V1 layer 2/3 in RG01 (Raizada and Grossberg 2001, held as 1.12.354, eq 23) and by the pulvinar in SMART ([S14 sec 3.1, sec 3.2](../stack-spec/subsystems/S14-laminar-thalamocortical.md)). Which driver the V2 build uses is open (decision O8 in [specification sec 8.2](../stack-spec/specification.md)).
 
-Layer 2/3 is a bipole grouping stage. It has long-range collinear excitation. Collinear means lying along one line. It also has short-range disynaptic inhibition. The printed sources are these. [Grossberg 2007](https://doi.org/10.1016/s0079-6123(06)65006-1), Fig 11 caption part a. [Grossberg 2008](https://doi.org/10.1163/156856808784532608), Fig 11 caption. [Raizada and Grossberg 2003](https://doi.org/10.1093/cercor/13.1.100), Fig 6 caption. All three are printed.
+Layer 2/3 is a bipole grouping stage. It has long-range collinear excitation. Collinear means lying along one line. It also has short-range disynaptic inhibition. The cited sources are these. [Grossberg 2007](https://doi.org/10.1016/s0079-6123(06)65006-1), Fig 11 caption part a. [Grossberg 2008](https://doi.org/10.1163/156856808784532608), Fig 11 caption. [Raizada and Grossberg 2003](https://doi.org/10.1093/cercor/13.1.100), Fig 6 caption, is cited but not held. Article 1.12.344 is absent from the store, and the 2001 technical report (1.12.500) has Figs 1 to 4 only ([S14 sec 9 item 11](../stack-spec/subsystems/S14-laminar-thalamocortical.md); [S02 sec 9.5](../stack-spec/subsystems/S02-boundary.md)). The Grossberg 2007 and 2008 captions are cited and are not checked in this revision.
 
 Top-down attention is modulatory (printed; [2021 Section 3.8](https://doi.org/10.3389/fnsys.2021.650263); [Grossberg 2003](https://doi.org/10.1177/1534582303002001003)).
 
@@ -141,36 +141,36 @@ Top-down expectation must match bottom-up input for resonance. The top-down matc
 
 Bottom-up input must match before it fires LGN cells above threshold. This holds while top-down is active. Top-down input alone only primes the cells (printed; [Grossberg 1999](https://doi.org/10.1163/156856899x00102), Design 6).
 
-Shunting cell dynamics appear in every model with a layer role. This is inferred. It was checked against [`layer-roles.md`](../laminar/layer-roles.md), not term by term across papers.
+Not every model with a layer role uses the shunting form. SMART is a conductance Hodgkin-Huxley model ([S14 sec 4.8](../stack-spec/subsystems/S14-laminar-thalamocortical.md)), sLAMINART is spiking ([S14 sec 5.6](../stack-spec/subsystems/S14-laminar-thalamocortical.md)), and Potjans and Diesmann is a leaky integrate-and-fire network ([S16 sec 3](../stack-spec/subsystems/S16-physiology-rivals.md)). Shunting cell dynamics appear in the rate-coded models with a layer role. This is inferred. It was checked against [`layer-roles.md`](../laminar/layer-roles.md), not term by term across papers.
 
 ### 1.2 Layers and their printed roles
 
 Layer 4 is the working-memory layer X in LIST PARSE and cARTWORD ([`layer-roles.md`](../laminar/layer-roles.md)).
 
-Layer 6 has four printed inputs. LGN input acts as a modulator (pathway 2). Top-down attention comes from layer 6 of the higher area (pathway 10). An on-centre off-surround goes to layer 4 (pathway 8). A top-down projection goes to LGN (pathway 12) (printed; [`canonical-laminar-circuit.md`](../laminar/circuits/canonical-laminar-circuit.md)).
+Layer 6 has four inputs in the 2021 review (printed; [`canonical-laminar-circuit.md`](../laminar/circuits/canonical-laminar-circuit.md)). The review prints no pathway numbers, so the numbers used in this document are reader labels ([S14 sec 9 item 2](../stack-spec/subsystems/S14-laminar-thalamocortical.md)). The held prints do not show LGN input acting on layer 6 as a modulator. SMART's LGN core drives layer 4 and layer 6I (Table 2, p. 8). RG01 gives layer 6 a gain on LGN (eqs 4 to 7; [S02 sec 4.1](../stack-spec/subsystems/S02-boundary.md)). Attention enters RG01 as a Gaussian input (eq 14), not as layer 6 of a higher area, and [S02 sec 3](../stack-spec/subsystems/S02-boundary.md) records the higher-area route as not explicitly implemented. SMART prints V2 layer 6II to V1 layer 1 (Table 2). An on-centre off-surround goes to layer 4. Whether that input is driving or modulatory is open (decision O1 in [specification sec 8.2](../stack-spec/specification.md)).
 
-Layer 6 is also working-memory layer Y in LIST PARSE. It has the outstar read-back ([`circuits/list-parse.md`](../laminar/circuits/list-parse.md), [Grossberg and Pearson 2008](https://doi.org/10.1037/a0012618), eq 3).
+Layer 6 is also working-memory layer Y in LIST PARSE. It has the outstar read-back. The outstar is eq 8 (M_ji) and eq 3 reads it ([`circuits/list-parse.md`](../laminar/circuits/list-parse.md), [Grossberg and Pearson 2008](https://doi.org/10.1037/a0012618), eqs 3 and 8; [S08 sec 4.2](../stack-spec/subsystems/S08-working-memory.md)).
 
-In SMART, layer 6I contrast-normalises layer 4. Layer 6II sends the top-down match signal (printed; [`smart.md:27`](../laminar/circuits/smart.md); [Grossberg and Versace 2008](https://doi.org/10.1016/j.brainres.2008.04.024), Fig 2).
+In SMART, layer 6I sends a habituative on-centre to layer 4, which Table 2 labels modulatory, and a driving off-surround to layer 4 interneurons. No contrast normalisation is printed ([`smart.md:27`](../laminar/circuits/smart.md); [S14 sec 3.1](../stack-spec/subsystems/S14-laminar-thalamocortical.md)). Layer 6II sends modulatory input to the relay cells and driving input to the thalamic reticular nucleus (Table 2, p. 8). Table 2 gives layer 6II no match role, and the held text prints no SMART match equation ([S07 sec 2, SMART row](../stack-spec/subsystems/S07-matching-search.md)). The match reading is cited to [Grossberg and Versace 2008](https://doi.org/10.1016/j.brainres.2008.04.024), Fig 2; that figure is not checked here, so the reading is open.
 
-Layer 2/3 feeds layer 6 directly (pathway 6). In cARTWORD and LIST PARSE, layer 2/3 is the list-chunk masking field. This is printed, plus how lamina uses it.
+Layer 2/3 feeds layer 6 directly (2021 review, Section 4.3). In cARTWORD and LIST PARSE, layer 2/3 is the list-chunk masking field. This is printed, plus how lamina uses it.
 
 The horizontal connections in V2 reach farther than those in V1. The printed sources are [Grossberg, Adaptive Resonance Theory, Encyclopedia of Cognitive Science](https://doi.org/10.1002/0470018860.s00067) and the [2021 Figure 5 caption](https://doi.org/10.3389/fnsys.2021.650263).
 
 Layer 5 has at least four printed roles across models. The draft listed three roles, one short of the printed count.
 
-1. Relays the folded feedback from apical dendrites in layer 1 to layer 6. The sources are the [2021 text](https://doi.org/10.3389/fnsys.2021.650263), pathway 11, [Grossberg and Raizada 1999, technical report TR-1999-008](https://open.bu.edu/handle/2144/23146), and [Grossberg and Raizada 2000](https://doi.org/10.1016/s0042-6989(99)00229-1).
+1. Relays the folded feedback from apical dendrites in layer 1 to layer 6. The sources are the [2021 text](https://doi.org/10.3389/fnsys.2021.650263), [Grossberg and Raizada 1999, technical report TR-1999-008](https://open.bu.edu/handle/2144/23146), and [Grossberg and Raizada 2000](https://doi.org/10.1016/s0042-6989(99)00229-1) (held as 1.12.422).
 2. Sends horizontal signals to layer 6. These signals close the 3D grouping loop. The sources are the [2021 text](https://doi.org/10.3389/fnsys.2021.650263) and [Grossberg 2007](https://doi.org/10.1016/s0079-6123(06)65006-1).
-3. In SMART, layer 5 of V1 drives the PULV. It is matched against layer 6II of V2 ([Grossberg and Versace 2008](https://doi.org/10.1016/j.brainres.2008.04.024), Fig 2). Layer 5 cells burst during mismatch. A burst is a fast group of spikes. The source is the paper's section 2.6 ([Grossberg and Versace 2008](https://doi.org/10.1016/j.brainres.2008.04.024)).
-4. In LIST PARSE, layer 5 interneurons relay from layer 2/3 to layer 6. The simulations omit them ([`circuits/list-parse.md`](../laminar/circuits/list-parse.md), appendix A.5; printed).
+3. In SMART, layer 5 pyramids drive the pulvinar, layer 6I and layer 6II (Table 2, p. 8). Mismatch sends a nonspecific burst that drives layer 5 bursts, which act on layer 6I and layer 4. A burst is a fast group of spikes. The source is the paper's section 2.6 ([Grossberg and Versace 2008](https://doi.org/10.1016/j.brainres.2008.04.024)). The paper prints no match equation, so layer 5 is not shown to be matched against layer 6II.
+4. In LIST PARSE, the text names layer 5 interneurons that relay from layer 2/3 to layer 6. The simulations omit them (appendix A.5, p. 98), and the figures label cells "5/6" with no layer 5 population ([`circuits/list-parse.md`](../laminar/circuits/list-parse.md); [S14 sec 9 item 17](../stack-spec/subsystems/S14-laminar-thalamocortical.md)).
 
 These are probably different cell roles under one name (inferred). They should not be mapped to one kit role. The kit has no layer 5 (Gap 13).
 
-Layer 3B is binocular. The route runs from layer 4 to 3B to 2/3A ([2021 text](https://doi.org/10.3389/fnsys.2021.650263), Section 5.3). The 3D LAMINART places boundaries in 3B and 2/3A. These boundaries are displaced from the monocular inputs to layers 6 and 4 (printed; [Grossberg and Howe 2003](https://doi.org/10.1016/s0042-6989(03)00011-7), Fig 17c).
+Layer 3B is the binocular stage of the 3D LAMINART. Fang and Grossberg 2009 also has a monocular layer 3B stage, and sLAMINART has layer 3B interneurons (eqs 18 and 19; eq 17 is its obligate cell) ([S04 sec 3.1, sec 3.2](../stack-spec/subsystems/S04-depth.md)). The route runs from layer 4 to 3B to 2/3A ([2021 text](https://doi.org/10.3389/fnsys.2021.650263), Section 5.3). The 3D LAMINART places boundaries in 3B and 2/3A. These boundaries are displaced from the monocular inputs to layers 6 and 4 (printed; [Grossberg and Howe 2003](https://doi.org/10.1016/s0042-6989(03)00011-7), Fig 17c).
 
 The printed text says that this loop selects winning 3D groupings. The loop is 2/3A to 6 to 4 to 3B to 2/3A ([2021 text](https://doi.org/10.3389/fnsys.2021.650263)).
 
-Layer 1 is where apical dendrites receive V2 feedback. This is printed. The sources are [Grossberg and Raizada 1999, technical report TR-1999-008](https://open.bu.edu/handle/2144/23146) and [Grossberg and Raizada 2000](https://doi.org/10.1016/s0042-6989(99)00229-1). No indexed model gives layer 1 a cell model, so it is a route only.
+Layer 1 is where apical dendrites receive V2 feedback. This is printed. The sources are [Grossberg and Raizada 1999, technical report TR-1999-008](https://open.bu.edu/handle/2144/23146) and [Grossberg and Raizada 2000](https://doi.org/10.1016/s0042-6989(99)00229-1) (held as 1.12.422). No indexed model gives layer 1 a cell model, so it is a route only.
 
 ### 1.3 The layer 6 to layer 4 term (contradiction C1)
 
@@ -180,13 +180,13 @@ The full treatment of the matching rule across two areas is in [art-matching.md]
 
 The layer 4 equation is below. The source is [Raizada and Grossberg 2001](https://doi.org/10.1080/13506280143000070). The code cites the η⁺ term to its eq 17 (p. 24) and the equilibrium of y to its eq 18.
 
-(1/δ) dy/dt = −y + (1 − y)(C + η⁺x) − (y + 1) Σ W⁺m
+(1/δ) dy/dt = −y + (1 − y)(C + η⁺x) − (y + 1) f(Σ W⁺m)
 
 Printed. Here x is the layer 6 on-centre input. The variable m is the layer 4 inhibitory interneuron. It is not the top-down layer 6 signal. In the code, m is driven by η⁻x (eq 19, [:263-266](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/laminart/LaminartCircuit.java#L263-L266)). The sum S = Σ W⁺m runs over m through the weights W⁺.
 
-The off-surround enters as (y + 1) times a weighted sum. It does not enter as a separate additive term. In the code, the off-surround is a Hill term, Q = f(S). It is not the plain sum S. The code cites eq 18 at [:231](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/laminart/LaminartCircuit.java#L231). The layer 4y Hill term is at [:278](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/laminart/LaminartCircuit.java#L278). The draft's form "(1 − y)(C + ηx) with no gate on the target" was wrong. This revision corrects it.
+The off-surround enters as (y + 1) times f(S), where S = Σ W⁺m and f is the Hill term of RG01 eq 16 (p. 23). It does not enter as a separate additive term ([S02 sec 4.1](../stack-spec/subsystems/S02-boundary.md)). In the code, the off-surround is a Hill term, Q = f(S). It is not the plain sum S. The code cites eq 18 at [:231](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/laminart/LaminartCircuit.java#L231). The layer 4y Hill term is at [:278](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/laminart/LaminartCircuit.java#L278).
 
-The readings in the literature disagree. The [2021 text](https://doi.org/10.3389/fnsys.2021.650263) (Sections 4.3 and 4.4) and the LAMINART Figure 4 caption call the 6-to-4 path modulatory. The 2021 text also says that an off-surround of about the same size reduces the on-centre to modulatory level. That is pathway 8.
+The readings in the literature disagree. The [2021 text](https://doi.org/10.3389/fnsys.2021.650263) (Sections 4.3 and 4.4) and the LAMINART Figure 4 caption call the 6-to-4 path modulatory. The 2021 text also says that an off-surround of about the same size reduces the on-centre to modulatory level.
 
 [Grossberg and Williamson 2001](https://doi.org/10.1093/cercor/11.1.37), in its discussion, says the on-centre is inhibited down until it is modulatory. The [Laminar Computing chapter (2021)](https://doi.org/10.1093/oso/9780190070557.003.0010) asks whether the indirect 6-to-4 pathway can fully activate layer 4. It also asks whether that pathway keeps layer 4 analog. The chapter answers yes (printed).
 
@@ -202,7 +202,7 @@ Because x and m are state variables, the test is a sweep, not a single point. Th
 
 Code site. In [`laminart/LaminartCircuit.java`](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/laminart/LaminartCircuit.java#L276-L277), the layer 4 populations are EquilibriumLayer instances. The lines are layers(), [:276-277](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/laminart/LaminartCircuit.java#L276-L277).
 
-Layer 4y has a Hill term on its W⁺ sum (`ar.wPlusM()`, [:278](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/laminart/LaminartCircuit.java#L278)). This Hill term is the off-surround, f(S) in the test above. Its on-centre drive is passed in as yDrives. The on-centre construction was not read in this pass, so it is unresolved.
+Layer 4y has a Hill term on its W⁺ sum (`ar.wPlusM()`, [:278](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/laminart/LaminartCircuit.java#L278)). This Hill term is the off-surround, f(S) in the test above. Its on-centre drive is passed in as yDrives. That drive is built at [`LaminartCircuit.java:232`](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/laminart/LaminartCircuit.java#L232) as a C term and a `Linear(ETA_PLUS, x)` term, so the on-centre is η⁺x (read; [S14 sec 8.2](../stack-spec/subsystems/S14-laminar-thalamocortical.md)).
 
 Layer6 in the LAMINART build is an EquilibriumLayer with no surround ([:276](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/laminart/LaminartCircuit.java#L276)).
 
@@ -214,7 +214,7 @@ Layer4 itself has no Modulatory slot ([`Layer4.java:33`](https://github.com/Hell
 
 ### 1.4 Layer 2/3 to layer 6 wiring (C2)
 
-The [2021 paper](https://doi.org/10.3389/fnsys.2021.650263) gives a direct route (Section 4.3, pathway 6). It also gives a route through layer 5 (Section 5.2). No reconciliation of the two routes was found (printed on both sides).
+The [2021 paper](https://doi.org/10.3389/fnsys.2021.650263) gives a direct route (Section 4.3). Its route through layer 5 is the horizontal projection from layer 5 to layer 6 (Section 5.3). RG01 has one route from layer 2/3 to layer 6. SMART has two driving routes from layer 2/3, to layer 5 and to layer 6II ([S14 sec 3.1](../stack-spec/subsystems/S14-laminar-thalamocortical.md)). No reconciliation of the 2021 routes was found in the held set. Which route the build takes is open (decision O5 in [specification sec 8.2](../stack-spec/specification.md)).
 
 ### 1.5 Feedback sign (C3)
 
@@ -222,9 +222,9 @@ Predictive coding ([Bastos et al. 2012](https://doi.org/10.1016/j.neuron.2012.10
 
 The [2021 paper](https://doi.org/10.3389/fnsys.2021.650263) says that top-down ART circuits fit the data. It says that predictive coding with explaining-away does not.
 
-[Grossberg and Raizada 2000](https://doi.org/10.1016/s0042-6989(99)00229-1) cite Rao and Ballard (1999). The claim is that top-down matches cause suppression ([Rao and Ballard 1999](https://doi.org/10.1038/4580)).
+Rao's top-down term is subtractive and sign-mixed ([Rao and Ballard 1999](https://doi.org/10.1038/4580), eq 7; [S16 sec 6](../stack-spec/subsystems/S16-physiology-rivals.md)). The contrast with LAMINART's excitatory layer 6 is a difference in model class ([P1 sec 1.5, row C3](../stack-spec/spec-parts/P1-canonical-module.md)).
 
-The two sources disagree on the sign of feedback. Both are printed. The Bastos side was not read in full. LAMINART builds the ART side.
+Both are printed. The physiology subsystem reads the Bastos side from held extract 1.12.504 and prints its eq (1) ([S16 sec 1 and sec 4.2](../stack-spec/subsystems/S16-physiology-rivals.md)). P1 records the contrast with LAMINART as one of model class ([P1 sec 1.5, row C3](../stack-spec/spec-parts/P1-canonical-module.md)). LAMINART builds the ART side. Which feedback model the build uses is open (decision O9 in [specification sec 8.2](../stack-spec/specification.md)).
 
 ### 1.6 Other contradictions
 
@@ -244,7 +244,7 @@ The winner flip at a 1e-5 to 1e-4 relative excess is in [`docs/cartword/capabili
 
 ## 1.7 Parameters that vary by module instance
 
-Layer set. Layer 5 is present in the 2021 model and in SMART. It is absent in LIST PARSE and in the kit. Layer 3B is present only in the binocular 3D LAMINART. Layer 1 is a route only.
+Layer set. Layer 5 is present in the 2021 model and in SMART. It is absent in RG01 V1 and V2, in cARTWORD, sLAMINART, LIST PARSE and the kit ([S14 sec 3.2](../stack-spec/subsystems/S14-laminar-thalamocortical.md)). Layer 3B is present in the binocular 3D LAMINART, in the monocular stage of Fang and Grossberg 2009 (eq 20, held as a 2007 preprint), and in the layer 3B interneurons of sLAMINART (eqs 18 and 19; eq 17 is its obligate cell) ([S04 sec 3.1, sec 3.2](../stack-spec/subsystems/S04-depth.md)). Layer 1 is a route only.
 
 6-to-4 term. The term is either driving (LAMINART eq 17 as built) or modulatory (2021 text). The sign of η⁺x − f(S) decides which (C1).
 
@@ -252,9 +252,9 @@ Horizontal reach of layer 2/3. The reach is short in V1 and long in V2 (printed;
 
 Orientation count K. K is 2 in the LAMINART build. K is 12 in the deferred [RDR-101](../../rdr/RDR-101-laminart-at-twelve-orientations-with-cross-orientation-controls.md) build. This is inferred from RDR-101's status. It is an engineering choice, not a theory parameter.
 
-Depth planes D and binocular flag. Both are used only in 3D LAMINART. The number of planes per simulation is not printed ([`3d-laminart.md:62`](../laminar/circuits/3d-laminart.md)).
+Depth planes D and binocular flag. Both are used only in 3D LAMINART. The plane count is read per paper from the prints: two in 1.12.353, three in 1.12.437, and five in 1.12.438, 1.12.436 and 1.12.387 ([S04 sec 2.1](../stack-spec/subsystems/S04-depth.md)).
 
-Chunk inhibition form. The form is divisive g with half-saturation .2 ([cARTWORD](https://doi.org/10.1121/1.3589258) eq 20; [KG14](https://doi.org/10.3389/fpsyg.2014.01053) eq 6). Alternatively it is f1 with half-point 1e-6 ([LIST PARSE](https://doi.org/10.1037/a0012618) eq 4).
+Chunk inhibition form. The form is divisive g. In cARTWORD it has half-saturation .2 ([cARTWORD](https://doi.org/10.1121/1.3589258) eq 20). KG14 eq 6 uses G0 = 1 (1.12.330 eq 10, p. 11; [S09 sec 4.5](../stack-spec/subsystems/S09-chunking-language.md)), and the .2 that KG14 prints is the reset threshold of eq 11 ([KG14](https://doi.org/10.3389/fpsyg.2014.01053), p. 12). Alternatively it is f1 with half-point 1e-6 ([LIST PARSE](https://doi.org/10.1037/a0012618) eq 4).
 
 Chunk self-excitation. In KG14 it is 30 |J| (D = 30). In LIST PARSE it is .001 J with f1 (eq 5). In cARTWORD it is f2 (eq 17).
 
@@ -268,7 +268,7 @@ Habituation. cARTWORD eq 18 and 19 use eps .01, lambda .1 and mu 3. The paper st
 
 [GK11](https://doi.org/10.1121/1.3589258) runs no case in which a gate reverses a chunk choice (printed, as a reading of GK11's simulations). No lamina measurement shows the role. KG14 Z_i appears in eq 7.
 
-Time scale. The resonance timescale is 100 to 200 ms (printed; [Grossberg and Myers 2000](https://doi.org/10.1037/0033-295X.107.4.735), Figure 11A). Chunks are slower than items (printed; [Grossberg, Boardman and Cohen 1997](https://doi.org/10.1037/0096-1523.23.2.481), delta less than alpha).
+Time scale. The resonance timescale is 100 to 200 ms, as cited to [Grossberg and Myers 2000](https://doi.org/10.1037/0033-295X.107.4.735), Figure 11A. The held copy, 1.12.389, is a technical report, and Figure 11A is not checked against it ([S09 sec 10 item 12](../stack-spec/subsystems/S09-chunking-language.md)). Chunks are slower than items (cited to [Grossberg, Boardman and Cohen 1997](https://doi.org/10.1037/0096-1523.23.2.481), delta less than alpha; the held copy is 1.12.311).
 
 Cell model. The kit is rate-coded. SMART and the spiking LAMINART are spiking ([`spiking-laminar.md`](../laminar/circuits/spiking-laminar.md)). The kit has no spiking classes.
 
@@ -292,7 +292,7 @@ Non-kit loops in listparse and lightness also use it.
 
 shuntEquilibrium at [:38-40](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/kernel/Kernels.java#L38-L40) is the zero of shuntRate (K55).
 
-habituativeRate at [:46-48](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/kernel/Kernels.java#L46-L48) has no caller checked.
+habituativeRate at [:46-48](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/kernel/Kernels.java#L46-L48) is called from [`pathway/GateSet.java:41`](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/pathway/GateSet.java#L41) ([S15 sec 4.5](../stack-spec/subsystems/S15-foundations.md)).
 
 Habituated gates go through [`pathway/GateSet`](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/pathway/GateSet.java).
 
@@ -370,7 +370,7 @@ Interareal routes. LAMINART joins V1 and V2 through a Projection ([LaminartCircu
 
 The kit has Projection terms for the printed feedforward and feedback routes. It was not checked whether all printed routes are present.
 
-Thalamic loops. The printed circuit has layer 6 to LGN (pathway 12). In SMART, the PULV is driven by layer 5 (printed).
+Thalamic loops. RG01 prints layer 6 gains A and B on LGN (eqs 4 to 7); the pathway number 12 is a reader label. In SMART, the PULV is driven by layer 5 (printed).
 
 The kit has no LGN or PULV part (inferred from absence in cortical/). The LAMINART front end replaces LGN.
 
@@ -382,7 +382,7 @@ The kit has no part for these (inferred; a grep for dipole in cortical/ is empty
 
 TELOS constants mostly reconcile. The printed SC factor 800 is wt_tau_sc times wt_snr_sc, which is 10 times 80, in the code. The striatal 30 and 50 are two channels. The SNr coefficients 54 and 80 are not traced.
 
-The printed values are in [`listelos.md`](../laminar/circuits/listelos.md) and [`telos.md`](../laminar/circuits/telos.md). The paper is [Brown, Bullock and Grossberg 2004](https://doi.org/10.1016/j.neunet.2003.08.006). The code is in the [TELOS mirror](http://ccsrv1.psych.indiana.edu/cclab/images/cclab_files/telos_gpl.tar.gz).
+The printed values are in [`listelos.md`](../laminar/circuits/listelos.md) and [`telos.md`](../laminar/circuits/telos.md). The paper is [Brown, Bullock and Grossberg](https://doi.org/10.1016/j.neunet.2003.08.006), held as 1.12.388. Its title page gives 14 August 2003 as the final revision. The journal year, cited elsewhere as 2004, is not checked ([P6 sec 3](../stack-spec/spec-parts/P6-lineage-and-traceability.md)). The code is in the [TELOS mirror](http://ccsrv1.psych.indiana.edu/cclab/images/cclab_files/telos_gpl.tar.gz).
 
 ### 2.4 Learning as parts
 
@@ -404,7 +404,7 @@ In [ListRecall.java](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109
 
 So are f1 (`float[][] f1`, [:113](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/listparse/ListRecall.java#L113)) and the td accumulator ([:147-150](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/listparse/ListRecall.java#L147-L150)) (read at 2f7457b).
 
-[Commitment.java:19-45](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/match/Commitment.java#L19-L45) implements the instar-shaped commitment law with gain A ([:30](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/match/Commitment.java#L30)). Its exact exponential relaxation is at [:172](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/match/Commitment.java#L172). It is outside InstarLaw (inferred from javadoc).
+[Commitment.java:149-179](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/match/Commitment.java#L149-L179) implements the instar-shaped commitment law. Its exact exponential relaxation is at [:172](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/match/Commitment.java#L172), and the blend at [:121-124](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/match/Commitment.java#L121-L124). The class javadoc (lines 10 to 54, with gain A at :30) is not the law, so this section does not use it as evidence ([spec DR21](../stack-spec/specification.md)). Whether the law sits outside InstarLaw is inferred from the file layout and not traced further.
 
 ### 2.5 Search as parts
 
@@ -412,7 +412,7 @@ The match package (cortical/match/) holds Commitment (commitment k_J and the wei
 
 It holds SearchLearner (279 lines, not read in full), IdentityTags and WmEligibility (not read).
 
-MatchReset cites [Boardman et al. 1997](https://doi.org/10.3758/bf03213112) for eqs 13 and 14. The lamina record dates the paper to 1999. That discrepancy is recorded as unresolved in lamina-cna.
+MatchReset cites [Boardman et al. 1997](https://doi.org/10.3758/bf03213112) for eqs 13 and 14. Those equations are printed in Grossberg, Boardman and Cohen 1997 (held as 1.12.311, p. 497; DOI 10.1037/0096-1523.23.2.481). The DOI the code cites, 10.3758/BF03213112, belongs to the 1999 paper: the full reference in 1.12.585 is Boardman, Grossberg, Myers and Cohen 1999 (Perception & Psychophysics). That paper has none of the equations, so the citation pairs the 1997 authors and year with the 1999 DOI ([P3 sec 7](../stack-spec/spec-parts/P3-learning-and-search.md); [P6 sec 3](../stack-spec/spec-parts/P6-lineage-and-traceability.md)). lamina-cna records the year as unresolved.
 
 ART search is not laminar in the printed ART papers. Placing it on the cortical mapping is inferred.
 
@@ -427,6 +427,18 @@ Phase A was at parity (about 205 and 216 ns). Phase B was about 40% slower in th
 With TermSet.eval stubbed to zero, the step still cost 486 ns (2.7x the oracle). The rest is per-kind loop overhead, about 0.4 to 0.7 ns per loop. There are six loops and 44 evaluations per step. The gates cost about 100 ns.
 
 Option b did not reach the 1.2x threshold. The [RDR-093 post-mortem](../../rdr/post-mortem/093-laminar-cortical-module.md) records that threshold as replaced by the measured cost.
+
+### 2.7 Timing
+
+The printed rates and constants do not share one time axis. The spectral timing models START (Grossberg and Merrill 1992, held as 1.12.349) and nSTART (Franklin and Grossberg 2017, held as 1.12.381) differ in unit: START's spectrum reads in an implied 1000 ms unit, and nSTART's rates are in milliseconds. LIST PARSE uses 100 ms units, and the motion, grid, ARTPHONE and pARTSCAN constants each use their own. A build that puts two of these models on one clock needs a conversion that no paper prints ([specification sec 5.1](../stack-spec/specification.md); [P4 Table 2](../stack-spec/spec-parts/P4-timing-dynamics-stability.md)).
+
+The kit integrates by forward Euler. Its guard against an unstable step, `layer/RateCheck.java`, is off unless it is switched on. The printed methods differ. YG04 (Yazdanbakhsh and Grossberg 2004, held as 1.12.298) uses forward Euler at 0.0002 s, the motion model 332 uses forward Euler at 0.001 s, the grid model uses forward Euler at 2 ms, START uses LSODA (a solver that switches between stiff and non-stiff methods), nSTART and the cerebellar model use fourth-order Runge-Kutta, and Potjans and Diesmann step at 0.1 ms. SMART, BBG (Brown, Bullock and Grossberg 1999, held as 1.12.412), MOTIVATOR and TELOS print no step ([specification sec 5.2](../stack-spec/specification.md); [P4 Table 3](../stack-spec/spec-parts/P4-timing-dynamics-stability.md)).
+
+No lamina circuit has a printed stability result for its parameter set. The timing circuits START, nSTART, MOTIVATOR and BBG have no printed Liapunov function (a Liapunov function is a scalar that decreases along every trajectory of the system, and its existence shows stability). The printed ART 1 condition L > 1 for the instar asymptote is not met by the kit's printed sets, which use L = 1 and 1/2. A build that claims stability states its own argument ([specification sec 5.3](../stack-spec/specification.md)).
+
+Habituative gates take their constants from the printed rule by a fixed mapping. The kit's lambda is the rate times the printed constant, and a rate that multiplies both terms of a printed gate scales eps, lambda and mu together ([P4 "Timing decisions", item 17](../stack-spec/spec-parts/P4-timing-dynamics-stability.md); P4, transmitter gates).
+
+Five of the open timing decisions are these: O31 (the dopamine decay in MOTIVATOR), O32 (the driver of the Now Print), O33 (ART 1 L > 1 and the split of d and h), O37 (the time unit for spectra and rates) and O38 (START's channel count and rate formula). O37 sets the unit that the conversions in the first paragraph depend on. The full set of open decisions is in [specification sec 8.2](../stack-spec/specification.md).
 
 ## 3. Composition map
 
@@ -476,15 +488,15 @@ CogEM and MOTIVATOR (drive, emotion, dopamine) need a gated dipole, an arousal s
 
 The same paper gives D1 and D2 with (1/3) dD/dt = −D + 20N (eqs 32 and 33). LTM decays during a dopamine dip (the same paper, section 4.5.2). The CogEM drive equations were not read.
 
-VITE, AVITE and DIRECT (reaching, handwriting, saccade release) need a difference vector, a GO signal and a target input. Printed: VITE dV/dt = alpha(−V + T − P) ([Grossberg 1988](https://doi.org/10.1016/0893-6080(88)90021-4), eq 109).
+VITE, AVITE and DIRECT (reaching, handwriting, saccade release) need a difference vector, a GO signal and a target input. Printed: VITE dV/dt = alpha(−V + T − P) (the equations of record are eqs 2 to 9 of Bullock and Grossberg 1988, held as 1.12.363; [S13 sec 2](../stack-spec/subsystems/S13-eye-motor.md)). The 1988 survey, [Grossberg 1988](https://doi.org/10.1016/0893-6080(88)90021-4), states VITE only in prose at its eqs 109 and 110, and prints neither alpha nor G(t) (1.12.367; [S13 sec 2 row 2](../stack-spec/subsystems/S13-eye-motor.md)).
 
 The difference vector D and the GO signal G appear in Grossberg 2020 (manuscript, no DOI found). They also appear in [Grossberg and Pearson 2006](https://doi.org/10.1037/a0012618) technical report TR-06-002.
 
-DIRECT TR is in [Bullock, Grossberg and Guenther 1993](https://doi.org/10.1162/jocn.1993.5.4.408). That is the 1992 technical report, published in 1993.
+The DIRECT technical report is held as 1.89.2, with a 1992 header ([P6 sec 3](../stack-spec/spec-parts/P6-lineage-and-traceability.md)). The published article is cited as [Bullock, Grossberg and Guenther 1993](https://doi.org/10.1162/jocn.1993.5.4.408). That year is not checked.
 
 The target input in LIST PARSE is [Grossberg and Pearson 2008](https://doi.org/10.1037/a0012618), eq 16. Lamina has VITE-shaped trajectory stages in the motor files. It has no named VITE part (inferred).
 
-Spectral timing needs a spectral component bank and a habituative transmitter in each channel. Printed: g_i = gamma((t − (i−1)dt)²)(B − (t − (i−1)dt)²·⁹), with dt = .06. The source is [Paine, Grossberg and Van Gemmert 2004](https://doi.org/10.1016/j.humov.2004.08.024), eq 2, AVITEWRITE.
+Spectral timing needs a spectral component bank and a habituative transmitter in each channel. Printed: g_i = gamma((t − (i−1)dt)²)(B − (t − (i−1)dt)²·⁹), with dt = .06. The source is [Paine, Grossberg and Van Gemmert 2004](https://doi.org/10.1016/j.humov.2004.08.024), eq 2, AVITEWRITE (held as 1.12.319, whose full reference gives the three authors; the title line abbreviates them to Paine 2004).
 
 Habituation runs at a different rate in each channel ([Franklin and Grossberg 2016](https://doi.org/10.3758/s13415-016-0463-y), text citing eq 23). Lamina has none.
 
@@ -518,7 +530,7 @@ The transmitter form dz/dt = A(B − z) − cs z is in the mirror's [dipole.c](h
 
 Lamina has the habituated gate, dZ/dt = eps(1 − Z) − Z(lambda s + mu s²) ([`pathway/Habituated.java:12`](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/pathway/Habituated.java#L12), [`GateSet.java:41`](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/pathway/GateSet.java#L41)).
 
-That is the [GK11](https://doi.org/10.1121/1.3589258) eq 18 and 19 form ([resonance note](../laminar/resonance.md#what-holds-list-chunk-competition-open)).
+That is the cARTWORD eq 18 and 19 form ([GK11](https://doi.org/10.1121/1.3589258), held as 1.12.302; [resonance note](../laminar/resonance.md#what-holds-list-chunk-competition-open)).
 
 Missing: the opponent pair with tonic arousal as one part. Attachment: as a pathway property on any layer's on and off channels (inferred).
 
@@ -548,7 +560,7 @@ Habituated gates a state, not an activity. RateGate scales the whole rate ([Rate
 
 [smart.md](../laminar/circuits/smart.md) needs the synchronous match with reset gate. That gate has this shape (printed; `smart.md`).
 
-Chunk habituation ([GK11](https://doi.org/10.1121/1.3589258) eq 18 and 19) and the match gate are different forms. [Roadmap item 6](ROADMAP.md#item-6) decides which form the dipole uses.
+Chunk habituation (cARTWORD eq 18 and 19, [GK11](https://doi.org/10.1121/1.3589258)) and the match gate are different forms. [Roadmap item 6](ROADMAP.md#item-6) decides which form the dipole uses.
 
 Gap 4, lattice filling-in with boundary gating and batch. [SurfaceFillIn.java:47-226](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/fillingin/SurfaceFillIn.java#L47-L226) has no kit use and no batch dimension.
 
@@ -566,9 +578,9 @@ Gap 6, duplicated shunt step body. [Layer4](https://github.com/Hellblazer/lamina
 
 Gap 7, duplicated kernel builders. Gaussian and bipole kernels are built in four places. They are [LaminartOrientations.java](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/laminart/LaminartOrientations.java), [LaminartFrontEnd.java](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/laminart/LaminartFrontEnd.java), [lightness/BorderNormalizedGaussian.java](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/lightness/BorderNormalizedGaussian.java), and [LaminartLattice](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/laminart/LaminartLattice.java). The files were read. Line numbers were not re-checked in this revision.
 
-Gap 8, Commitment law outside InstarLaw. [Commitment.java:19-45](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/match/Commitment.java#L19-L45), with gain A at [:30](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/match/Commitment.java#L30) and exact relaxation at [:172](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/match/Commitment.java#L172).
+Gap 8, Commitment law outside InstarLaw. [Commitment.java:149-179](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/match/Commitment.java#L149-L179), with the blend at [:121-124](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/match/Commitment.java#L121-L124) and exact relaxation at [:172](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/match/Commitment.java#L172).
 
-This is InstarLaw's form plus a commitment factor (inferred from javadoc; not traced further).
+This is InstarLaw's form plus a commitment factor, as read from the law at :149-179 (not traced further). The javadoc is not used for it ([spec DR21](../stack-spec/specification.md)).
 
 Gap 9, per-member weights (K4). Not built (K60; [RDR-093](../../rdr/RDR-093-laminar-cortical-module.md) and [RDR-094](../../rdr/RDR-094-list-parse-on-the-laminar-kit-and-selectivity-at-scale.md) records). A batch above 1 with a learning law is refused ([AreaPair.java:76-78](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/module/AreaPair.java#L76-L78)).
 
@@ -642,7 +654,7 @@ The instar in the [1976 code](http://techlab.bu.edu/files/resources/software/Ins
 
 C1 decides whether layer 4 can have a modulatory term. Until the sweep in section 1.3 is run, the sign of the 6-to-4 net input is unknown. This holds over the states the circuit reaches. This is derived from the printed form.
 
-C3 (feedback sign) is open between predictive coding and top-down ART readings. The LAMINART build uses the ART side (printed on both sides; Bastos was not read in full).
+C3 (feedback sign) is open between predictive coding and top-down ART readings. The LAMINART build uses the ART side (printed on both sides; the Bastos extract, 1.12.504, is read by S16, [S16 sec 1](../stack-spec/subsystems/S16-physiology-rivals.md)).
 
 C5 (LIST PARSE b) is .7 in lamina. Table 3 gives .2 and is flagged suspect.
 
@@ -731,6 +743,8 @@ Direction critic.
 11. Accepted. K4 is no longer described as unblocking every learning circuit, because no current circuit needs it.
 
 Rejected points: none fully. The partial rejections are code 3, code 5 and direction 3, each with the reason above.
+
+2026-12-14, against stack-spec commit 45387e5. Applied the revision rows in stack-spec section 9 for DR1 to DR36, DR38 and DR39. The edits fall in sections 0.1, 1.1 to 1.5, 1.7, 2.1, 2.3, 2.4, 2.5, 2.7 (new), 3, 5 (gap 8) and 8, and in ROADMAP items 10 and 13; section 1.6 has no edit. DR39 added the timing subsection 2.7. Left DR37, the LIST PARSE gain (C5), because the stack-spec marks it unsettled. Where a row left a question open, the text states it open and points to its decision in stack-spec section 8.2, or to its row in the lineage table in spec-part P6, section 3. This entry supersedes two statements in the records above. Sources critic entry 2 gave the layer 4 equation without f; RG01 eq 17 (1.12.354, p. 24) prints f(sum W+ m), with f the Hill term of eq 16 (DR1). Code critic entry 5 said the on-centre was not read; it is read at `LaminartCircuit.java:232` (DR12). The same pass checked each author statement against line 3 (the full reference) of its extract. The title line abbreviates the authors, so the earlier single-author statements were wrong. The README statements for Grossberg and Raizada 2000, Grossberg, Boardman and Cohen 1997, Grossberg and Kazerounian 2011 and Paine, Grossberg and Van Gemmert 2004 now give the full lists (sections 0.1, 1.2, 1.7, 2.5 and 3). In spec section 9, DR25, DR30, DR34 and DR38 already matched the DoR; only their evidence column was corrected, and DR22's co-author claim was corrected.
 
 ## 11. Ranked roadmap in brief
 

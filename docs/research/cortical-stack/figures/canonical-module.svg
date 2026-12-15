@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 610" width="920" height="610" role="img" aria-labelledby="title desc">
   <title id="title">Canonical laminar module: fixed pathways and per-area parameters</title>
-  <desc id="desc">One cortical area with layers 1, 2/3, 4, 5 and 6. Fixed pathways: LGN drive into layer 4 and a modulatory LGN input to layer 6, layer 4 to 2/3, long-range excitation and short-range inhibition in layer 2/3, layer 2/3 to layer 6, folded feedback from layer 1 through layer 5 to layer 6, top-down input into layer 1 and layer 6 from a higher area, layer 6 to LGN, and the on-centre off-surround from layer 6 to layer 4 whose sign is open. A panel lists the parameters that vary between module instances.</desc>
+  <desc id="desc">One cortical area with layers 1, 2/3, 4, 5 and 6. Fixed pathways: LGN drive into layer 4, and a drawn LGN to layer 6 path (p2) that no held print shows as modulatory, layer 4 to 2/3, long-range excitation and short-range inhibition in layer 2/3, layer 2/3 to layer 6, folded feedback from layer 1 through layer 5 to layer 6, top-down input from a higher area into layer 1 and into layer 6 (p10; the held prints do not show a higher area's layer 6, section 1.2), layer 6 to LGN, and the on-centre off-surround from layer 6 to layer 4 whose sign is open. A panel lists the parameters that vary between module instances.</desc>
   <style>
     text { font-family: -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif; fill: #1f2933; }
     .t { font-size: 20px; font-weight: 600; }
@@ -30,7 +30,7 @@
 
   <!-- higher area -->
   <rect x="200" y="70" width="390" height="24" rx="4" fill="#f5f7fa" stroke="#9aa5b1" stroke-width="1.2"/>
-  <text x="395" y="86" text-anchor="middle" class="small">Higher area, layer 6</text>
+  <text x="395" y="86" text-anchor="middle" class="small">Higher area</text>
 
   <!-- column -->
   <rect x="150" y="108" width="440" height="374" rx="8" fill="#fafbfc" stroke="#cbd2d9" stroke-width="1.2"/>
@@ -93,7 +93,7 @@
   <text x="56" y="305" text-anchor="middle" class="lab">LGN</text>
   <path class="exc" d="M96 294 H162" marker-end="url(#ae)"/>
   <path class="mod" d="M40 326 V436 H162" marker-end="url(#am)"/>
-  <text x="46" y="386" class="mono">p2</text>
+  <text x="46" y="386" class="mono">p2, unprinted</text>
   <path class="neu" d="M162 422 H80 V326" marker-end="url(#an)"/>
   <text x="86" y="380" class="mono">p12</text>
 
@@ -102,8 +102,8 @@
   <text x="630" y="168" class="small">Set per area or per circuit (section 1.7).</text>
 
   <text x="630" y="196" class="lab">Layer set</text>
-  <text x="630" y="213" class="small">Layer 5 in 2021 and SMART, not in</text>
-  <text x="630" y="229" class="small">LIST PARSE or the kit. Layer 3B in 3D only.</text>
+  <text x="630" y="213" class="small">Layer 5 in 2021 and SMART. Absent in RG01,</text>
+  <text x="630" y="229" class="small">cARTWORD, sLAMINART, LIST PARSE and the kit.</text>
 
   <text x="630" y="255" class="lab">6-to-4 term (C1)</text>
   <text x="630" y="272" class="small">Driving (LAMINART eq 17 as built) or</text>
@@ -117,8 +117,8 @@
   <text x="630" y="390" class="small">2 in the LAMINART build; 12 in the</text>
   <text x="630" y="406" class="small">deferred RDR-101 build.</text>
 
-  <text x="630" y="432" class="lab">Depth planes D and binocular flag</text>
-  <text x="630" y="449" class="small">3D LAMINART only.</text>
+  <text x="630" y="432" class="lab">Depth planes, binocular, layer 3B</text>
+  <text x="630" y="449" class="small">3D models only (section 1.7).</text>
 
   <text x="630" y="475" class="lab">Cell model</text>
   <text x="630" y="492" class="small">Rate-coded in the kit; spiking in SMART.</text>
@@ -136,5 +136,5 @@
   <path class="open" d="M40 562 H72" marker-end="url(#ao)"/><text x="80" y="566" class="small">open or inferred (C1 for the 6-to-4 path)</text>
   <path class="neu" d="M400 562 H432" marker-end="url(#an)"/><text x="440" y="566" class="small">connection, sign not stated here</text>
   <rect class="dashbox" x="40" y="578" width="32" height="14"/><text x="80" y="590" class="small">route only, no cell model</text>
-  <text x="400" y="590" class="small">Pathway numbers follow the 2021 review.</text>
+  <text x="400" y="590" class="small">Pathway numbers (p2 to p12) are reader labels; the 2021 review prints none.</text>
 </svg>

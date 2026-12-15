@@ -59,7 +59,7 @@ The instar and outstar laws come from 1.12.278 and 1.12.286. The ART family foll
 | Grossberg, adaptive pattern classification II | 1976 | 1.12.286 | Outstar law eq (11); eq numbers repeat (S15 §9 item 9) | Part I is 1.12.278, not 1.12.286 (S15 §9 item 8) | Not in lamina | S15 §2 |
 | Carpenter and Grossberg, ART 1 | 1987 | 1.89.21 | Binary F1 with the 2/3 rule (eq 47); orienting node A; vigilance rho = P/Q; reset when the ratio falls (eq 23); instar eq 22 with L > 1 | Fuzzy ART replaces the binary choice for analog input (S06 §2 row 1; S07 §2 row 1) | Eq 22 satisfied only at L = d/h, below L > 1 (S15 §9 item 18) | S06 §2; S07 §2; S15 §2 |
 | Carpenter and Grossberg, ART 2 | 1987 | 1.89.25 | Analog F1 with three L2 normalisations (eqs 5, 6, 9); analog match r (eq 20); orienting reset (eq 21); outstar eq 16; instar eq 17 | STM equations reused by ART 3 (S07 §2 row 2) | Normalisation mis-cited in lamina (S07 §9 item 2) | S06 §2 row 2; S07 §2 row 2 |
-| Carpenter, ART 3 | 1990 | 1.89.22 | Chemical transmitter search; homologous fields; one reset node r^b (eq 44) | No successor in the set (S06 §2 row 3; S07 §2 row 3 says none in store) | Not in lamina | S06 §2 row 3; S07 §2 row 3 |
+| Carpenter and Grossberg, ART 3 | 1990 | 1.89.22 | Chemical transmitter search; homologous fields; one reset node r^b (eq 44) | No successor in the set (S06 §2 row 3; S07 §2 row 3 says none in store) | Not in lamina | S06 §2 row 3; S07 §2 row 3 |
 | Carpenter, Grossberg and Rosen, fuzzy ART | 1991 | 1.12.275 | MIN replaces intersection; complement coding; box size bound (eq 36) | Identical to ART 1 for binary inputs with fast learning (S07 §2 row 4) | Fuzzy ART match: see S07 §8 | S06 §2 row 4; S07 §2 row 4 |
 | Carpenter, ARTMAP | 1991 | 1.12.315 | Two ART 1 modules joined by a map field; inter-ART reset (eq 36); match tracking (eqs 37 to 40) | Fuzzy ARTMAP (S06 §2 row 5) | Not built | S06 §2 row 5; S07 §2 row 5 |
 | Carpenter et al., fuzzy ARTMAP (journal 1.89.35; IJCNN 1.12.254, header Carpenter 1992) | 1992 | 1.89.35 (journal); 1.12.254 (IJCNN) | Fuzzy ART modules joined by a map field; match tracking raises rho_a to slightly above the match (eq 36, p. 704); Minimax rule | IJCNN version prints map field and match tracking in words only; journal eqs 34 to 39 (S06 §2 row 6) | Not built | S06 §2 row 6; S07 §2 |
@@ -119,7 +119,7 @@ The instar and outstar laws come from 1.12.278 and 1.12.286. The ART family foll
 | Grossberg, 2020 (Frontiers in Neurorobotics) | 2020 | 1.12.327 | VITE in prose: D = T - P, P integrated by [D]+ G (p. 18) | No equations or constants (S13 §2 row 4) | Not in lamina | S13 §2 row 4 |
 | Grossberg, chapter 12 | 2021 | 1.12.394 | VITE in prose with [D]+ = max(D, 0); Fig 12.5 traces [excerpt] | No VITE equation printed (S13 §2 row 5) | Not in lamina | S13 §2 row 5 |
 | Bullock, Grossberg and Guenther, DIRECT | 1992 | 1.89.2 | Target-to-motor learning by outstars; GO signal proposed, not modelled | Outstar with separate decay (eqs 14, 21) (S15 §2) | No decay term in lamina (S13 §10 item 3) | S13 §2 row 8; S15 §2 |
-| Paine, AVITEWRITE | 2004 | 1.12.319 | Handwriting trajectories with spectral gain g_i = gamma tau^2 (B - tau^2.9) (eq 2); GO signal; alpha 0.08 (eq 3) | Base model Grossberg and Paine 2000 not held (S13 §2 row 9); eq 2 is a power law, not Gaussian (S13 §9 item 8) | Not in lamina | S13 §2 row 9; S11 §2 row 9 |
+| Paine, Grossberg and Van Gemmert, AVITEWRITE | 2004 | 1.12.319 | Handwriting trajectories with spectral gain g_i = gamma tau^2 (B - tau^2.9) (eq 2); GO signal; alpha 0.08 (eq 3) | Base model Grossberg and Paine 2000 not held (S13 §2 row 9); eq 2 is a power law, not Gaussian (S13 §9 item 8) | Not in lamina | S13 §2 row 9; S11 §2 row 9 |
 | Saccade generator, SC and FEF (Kuperstein 1986 as cited) | 1986 | not held | Saccade generator and FEF output layers | No held extract prints its equations; SACCART is in prose only (S13 §10 items 1 and 2) | Not in lamina | S13 §10 items 1, 2 |
 
 The LIST PARSE motor side (TR 2008, eqs 15 to 21) is in section 1.3, and lisTELOS is there too. Its boundary with S13 is in section 3.
@@ -173,14 +173,14 @@ Every extract in `papers/`, sorted by tumbler, with the subsystem documents that
 | 1.12.292 | Georgiopoulos, Fernlund, Bebis, Heileman 1996, Order of Search in Fuzzy ART and ... | S06 (4) |
 | 1.12.298 | Yazdanbakhsh and Grossberg 2004, Fast synchronization of perceptual grouping in ... | S02 (4), S14 (16), S16 (1) |
 | 1.12.301 | Grossberg 2021, a canonical laminar neocortical circuit | S01 (5), S02 (2), S05 (6), S14 (19) |
-| 1.12.302 | Grossberg 2011, cARTWORD | S08 (5), S09 (23), S14 (19), S15 (18), S16 (2) |
+| 1.12.302 | Grossberg and Kazerounian 2011, cARTWORD | S08 (5), S09 (23), S14 (19), S15 (18), S16 (2) |
 | 1.12.303 | Cohen & Grossberg 1986, speech and language coding (masking field precursor) | S08 (16), S09 (12) |
 | 1.12.304 | Grossberg and Williamson 2001, horizontal and interlaminar development | S02 (10) |
 | 1.12.306 | Hong and Grossberg 2004, achromatic and chromatic surface representation | S01 (46), S03 (5), S08 (1) |
 | 1.12.310 | Gorchetchnikov and Grossberg 2007, Space, time and learning in the hippocampus | S11 (7), S12 (19) |
-| 1.12.311 | Grossberg 1997, Neural dynamics of variable-rate speech categorization | S06 (2), S07 (6), S09 (17), S10 (2), S15 (9) |
+| 1.12.311 | Grossberg, Boardman and Cohen 1997, Neural dynamics of variable-rate speech categorization | S06 (2), S07 (6), S09 (17), S10 (2), S15 (9) |
 | 1.12.315 | Carpenter 1991, ARTMAP | S06 (2), S07 (5) |
-| 1.12.319 | Paine 2004, AVITEWRITE quantitative evaluation | S11 (12), S13 (8), S15 (1) |
+| 1.12.319 | Paine, Grossberg and Van Gemmert 2004, AVITEWRITE quantitative evaluation | S11 (12), S13 (8), S15 (1) |
 | 1.12.320 | Grossberg 2007, Consciousness CLEARS the Mind | S14 (14) |
 | 1.12.322 | Cohen 1987, Masking fields | S08 (7), S09 (23), S15 (8) |
 | 1.12.324 | Grossberg, Govindarajan, Wyse and Cohen 2004, ARTSTREAM | S09 (11) |
@@ -232,7 +232,7 @@ Every extract in `papers/`, sorted by tumbler, with the subsystem documents that
 | 1.12.412 | Brown, Bullock and Grossberg 1999, basal ganglia and unexpected rewarding cues | S08 (1), S10 (8), S11 (15) |
 | 1.12.413 | Cohen, Grossberg and Wyse 1995, SPINET pitch | S09 (12) |
 | 1.12.414 | Grossberg 2007, Towards a unified theory of neocortex | S14 (12) |
-| 1.12.422 | Grossberg 2000, contrast-sensitive grouping and object-based attention in V1 | S02 (9), S14 (4) |
+| 1.12.422 | Grossberg and Raizada 2000, contrast-sensitive grouping and object-based attention in V1 | S02 (9), S14 (4) |
 | 1.12.436 | Grossberg, Howe 2003, A laminar cortical model of stereopsis and three-dimension... | S04 (8) |
 | 1.12.437 | Fang 2009, From stereogram to surface | S03 (5), S04 (23) |
 | 1.12.438 | Cao and Grossberg 2012, spiking 3D LAMINART (sLAMINART) | S04 (10) |
@@ -271,7 +271,7 @@ Every extract in `papers/`, sorted by tumbler, with the subsystem documents that
 | 1.12.589 | McLoughlin and Grossberg 1996, Cortical computation of stereo disparity | S04 (6) |
 | 1.89.2 | Bullock, Grossberg and Guenther 1992, DIRECT | S13 (7), S15 (7) |
 | 1.89.21 | Carpenter and Grossberg 1987, ART 1 | S06 (10), S07 (10), S15 (12) |
-| 1.89.22 | Carpenter 1990, ART 3 hierarchical search | S06 (13), S07 (7), S15 (10) |
+| 1.89.22 | Carpenter and Grossberg 1990, ART 3 hierarchical search | S06 (13), S07 (7), S15 (10) |
 | 1.89.23 | Carpenter 1997, distributed ART (dART) | S06 (17), S15 (8) |
 | 1.89.25 | Carpenter and Grossberg 1987, ART 2 | S06 (17), S07 (5), S09 (3), S15 (11) |
 | 1.89.34 | Bullock and Grossberg 1991, FLETE and VITE, speed and force rescaling | S13 (9) |
@@ -315,16 +315,16 @@ Each row gives the two statements, with locators, and whether an extract settles
 | MOTIVATOR author and year | README §0.1: "(T3, Grossberg 2012)". | 1.12.395 header: Dranias, Grossberg and Bullock 2007. S10 §9 item 3 says the PDF title is "Dopaminergic and Non-Dopaminergic Value Systems", not the catalog's. | Settled by the header for authors and year; the title conflict is S10's. |
 | TELOS source | README §0.1: "Fig 41 of Grossberg 2021; its role in saccade selection is inferred from T3 snippets". | 1.12.388 header: Brown, Bullock and Grossberg 2003, TELOS, read in full (S10 §2 row 4; S13 §5.5). | The README reads TELOS second-hand; the stack holds the paper. |
 | DIRECT year | README §0.1: "Bullock, Grossberg and Guenther 1993; T3 holds the 1992 technical report". | 1.89.2 header: Bullock, Grossberg and Guenther 1992, DIRECT. | Settled for the extract as 1992. The 1993 published year is not checked. |
-| cARTWORD authors | README §0.1: "Grossberg and Kazerounian 2011". | 1.12.302 header: Grossberg 2011, cARTWORD. | Header gives Grossberg alone; the co-author is not settled by the extract. |
+| cARTWORD authors | README §0.1: "Grossberg and Kazerounian 2011". | 1.12.302 full reference: Grossberg and Kazerounian 2011, cARTWORD (the title line reads Grossberg 2011). | Settled by the full reference: the README's two authors are right. |
 | ARTSCAN source | README §0.1: "the 2002 laminar architecture paper". | 1.12.392 header: Fazl 2009, ARTSCAN; no 2002 extract is held. | Unsettled: the stack's ARTSCAN paper is 2009 and the README's 2002 paper is not in the store. |
 | Chunk gate source | README §0.1 (GK11): "Grossberg and Kazerounian 2011, the source of the chunk gate equations". | 1.12.330 (KG14, 2014) eq 7 holds the habituative gate Z_i (S07 §2 row 21; S09 §2). 1.12.302 (2011) holds the cARTWORD gate (S09 §2 row 8). | Unsettled which paper the README means. |
-| ART 3 status | README §0.1: ART 3 "(inferred)". | 1.89.22 is held: Carpenter 1990, ART 3 hierarchical search. | Settled: held and read (S06 §2 row 3). |
+| ART 3 status | README §0.1: ART 3 "(inferred)". | 1.89.22 is held: Carpenter and Grossberg 1990, ART 3 hierarchical search (the title line reads Carpenter 1990). | Settled: held and read (S06 §2 row 3). |
 | Bastos 2012 and Douglas and Martin 2004 | README known gaps: "not read". | Extracts 1.12.504 and 1.12.503 are held; S14 and S16 cite them. | Settled that extracts exist; whether they were read in full is not checked here. |
 | Layer 2/3 bipole source | README §1.1 cites "Raizada and Grossberg 2003" as a printed source. | No extract (1.12.344 is absent; S02 §10 and S14 §10 item 7 ask for it). | Unsettled: the README's source is not in the store. |
 | Planes per simulation | README §1.7: "The number of planes per simulation is not printed". | S04 §2.1 reads the plane counts from the prints: 1.12.353 two, 1.12.437 three, 1.12.438 five. | Conflicting: the README says not printed; the stack reads a count per paper. |
-| Grossberg and Raizada 2000 | README §1.2 and §1.1 cite "Grossberg and Raizada 2000" for layers 5 and 1. | 1.12.422 header: Grossberg 2000, contrast-sensitive grouping. The 1999 technical report is not held. | Header settles 1.12.422 as Grossberg alone. |
+| Grossberg and Raizada 2000 | README §1.2 and §1.1 cite "Grossberg and Raizada 2000" for layers 5 and 1. | 1.12.422 full reference: Grossberg and Raizada 2000, contrast-sensitive grouping (the title line reads Grossberg 2000). The 1999 technical report is not held. | Settled by the full reference: the README's two authors are right. |
 | Grossberg and Myers 2000 | README §1.7 cites Figure 11A of Grossberg and Myers 2000 for the 100 to 200 ms timescale. | 1.12.389 header: Grossberg and Myers 2000, ARTWORD; S09 §10 item 12 says only the technical report is held. | Header gives the year; the timescale figure is not checked. |
-| Grossberg, Boardman and Cohen 1997 | README §1.7 cites this with an APA doi for the chunk-versus-item timescale. | 1.12.311 header: Grossberg 1997, variable-rate speech categorization. | Header lists Grossberg alone; the co-authors are not settled by the extract. |
+| Grossberg, Boardman and Cohen 1997 | README §1.7 cites this with an APA doi for the chunk-versus-item timescale. | 1.12.311 full reference: Grossberg, Boardman and Cohen 1997, variable-rate speech categorization (DOI 10.1037/0096-1523.23.2.481); the title line reads Grossberg 1997. | Settled by the full reference: the three authors and the README's DOI match. |
 | LIST PARSE gain | README C5: "b .7 or .2". | S16 §2.3 table: LIST PARSE eq 2 gives "e" as 0.05 human and 0.2 monkey. | Unsettled: the two documents name different parameters; not checked against the print. |
 
 ## 4. Papers the specification needs and does not hold

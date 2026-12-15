@@ -172,9 +172,9 @@ VITE and DIRECT as a kit motor part, driven by the layer 6 target input of LIST 
 
 Capability: reaching and saccade release as reusable parts.
 
-Dependencies: [item 5](#item-5) for the step body. The printed VITE eq 109 ([Grossberg 1988](https://doi.org/10.1016/0893-6080(88)90021-4)) and the DIRECT forms ([Bullock, Grossberg and Guenther 1993](https://doi.org/10.1162/jocn.1993.5.4.408)). [Grossberg and Pearson 2008](https://doi.org/10.1037/a0012618) eq 16.
+Dependencies: [item 5](#item-5) for the step body. The VITE equations of record (Bullock and Grossberg 1988, held as 1.12.363, eqs 2 to 9; [Grossberg 1988](https://doi.org/10.1016/0893-6080(88)90021-4) gives VITE only in prose, at its eqs 109 and 110) and the DIRECT forms (Bullock, Grossberg and Guenther; the held technical report 1.89.2 has a 1992 header, and the [1993 article](https://doi.org/10.1162/jocn.1993.5.4.408) year is not checked). [Grossberg and Pearson 2008](https://doi.org/10.1037/a0012618) eq 16.
 
-Falsifier: the part does not reproduce the printed trajectory for eq 109 within a tolerance from the measured envelope. Or the LIST PARSE motor trace moves beyond that envelope.
+Falsifier: the part does not reproduce the trajectory of the VITE equations of record (1.12.363, eqs 2 to 9) within a tolerance from the measured envelope. Or the LIST PARSE motor trace moves beyond that envelope.
 
 Bead: No bead.
 
@@ -210,7 +210,7 @@ Status: not tracked in bd.
 
 ### Item 13
 
-Commitment law as InstarLaw with a commitment gain argument ([Commitment.java:30](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/match/Commitment.java#L30)). Low value. Do it when [item 9](#item-9) or a circuit needs it.
+Commitment law as InstarLaw with a commitment gain argument ([Commitment.java:149-179](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/match/Commitment.java#L149-L179)). Low value. Do it when [item 9](#item-9) or a circuit needs it.
 
 Capability: the commitment law written as InstarLaw, with a commitment gain argument.
 
