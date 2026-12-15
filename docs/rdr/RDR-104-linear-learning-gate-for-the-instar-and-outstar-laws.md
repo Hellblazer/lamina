@@ -193,3 +193,38 @@ navigation. G6 (the dopamine-gated law) can start once this lands. No current ci
 - A linear gate does not saturate, so a large activity times a large rate can make explicit Euler overshoot when
   `dt a g` exceeds 1. The fidelity test's closed form shows the bound. A circuit's description must keep
   `dt a g_max < 1`, and its own RDR records `g_max`.
+
+## Implementation Plan
+
+### Step 1: Tests first
+
+Add the three fidelity tests of K61 to `OutstarLawTest` and `InstarLawTest`: the outstar closed form, the instar
+rate test, and the n = 0 gate against a hand-computed linear gate. Each test drives the production class, so all
+three fail against the current constructors, which refuse n = 0.
+
+### Step 2: The change
+
+In `InstarLaw` and `OutstarLaw`, remove the `gate.n() < 1` guard, add the final field `linearGate = gate.n() == 0`,
+and compute the gate as in Technical Design. Update the constructor javadoc (`@param gate`, now "a threshold-linear,
+identity or Hill signal") and the class javadoc (the printed laws of Gap 1, and that n = 0 never reaches
+`Kernels.hill`).
+
+### Step 3: Bit-identity and the default build
+
+Run the default build through `lab-remote`. The bit-identity tests already in the tree must pass unchanged:
+`CartwordBitIdentityTest`, `Kg14BitIdentityTest` and `ListParseBitIdentityTest` without a law, and
+`KitLearningLawSweepTest` and `ListParseLearningProtocolTest` with one. `CorticalStructureTest` must pass with no new
+provenance comment.
+
+### Step 4: Cost
+
+Run `Kg14StepBenchmark` on the step before the change and after it (chas, `lab-m`), and record both numbers and
+their ratio in K61. Write the T2 kit record.
+
+## Success Criteria
+
+- The three new fidelity tests pass, and the wrong-value control (a gate computed as `u / (h2 + u)`) fails them.
+- Every bit-identity test listed in Step 3 passes with no change to its expected values.
+- The default build passes, including `CorticalStructureTest`.
+- K61 records the measured cost before and after the change.
+- No circuit class changes. A circuit that uses the linear gate gets its own RDR.
