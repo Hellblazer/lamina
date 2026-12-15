@@ -47,7 +47,19 @@ These printed laws have a linear or threshold-linear gate. Each is hosted by the
   into the rate.
 
 Each of these is an outstar (`OutstarLaw`'s bracket, `Y_i - M_ji`) or an instar (`InstarLaw`'s bracket) whose
-gate is threshold-linear. The gate is the only part the kit is missing.
+gate is threshold-linear. The linear gate is the one kit change all of them share, but it is enough on its own only for
+some (104-research-4). `OutstarLaw` reads its target raw from a slab (`OutstarLaw.java:107`), and `InstarLaw`'s
+competitive sum runs over every item of its slab (`InstarLaw.java:113-115`). So:
+
+- The gate alone unlocks 1976 Part I eq 6, MOTIVATOR eqs 6 and 7, and navigation eq 13. Navigation eq 8 sums over
+  the stripe cells of one scale s, so it needs one `InstarLaw` per scale. DIRECT eqs 14 and 21 need the circuit to
+  carry `r / delta` and `m / kappa` as slabs the law reads as its target.
+- 1976 Part II eq 11 (target `[x_1i]+`), pARTSCAN eq 22 (computed target `f(O_j)`, index roles transposed, "not
+  hosted" in P3) and READ eqs 14 and 15 (target `(L/K)[x5]+`) also need a target other than a slab's raw value, kit
+  gap G12 (P5 row G12).
+- Grossberg 1980 eq A2 (1.12.380) and 1978 eq 19 (1.12.326), listed in P5 row G1, have the 1976 eq 6 shape with
+  target `S_i` or `theta_i` (P3 sec 1). They need only the gate if the circuit carries that target as a slab
+  (inferred, not read).
 
 #### Gap 2: `Kernels.hill` gives a wrong value at n = 0
 
@@ -70,7 +82,7 @@ learning laws must not reach it either.
 
 The specification (`docs/research/stack-spec/specification.md`, sec 7 and the ROADMAP's ranked list) orders the
 kit gaps. G1 is first: it is small, and three later pieces need it. These are the dopamine-gated LTM law (G6),
-DIRECT and VITE's outstar (S13), and the pARTSCAN invariant-category law (S06).
+DIRECT and VITE's outstar (S13), and the pARTSCAN invariant-category law (S06), which also needs G12.
 
 ### Technical Environment
 
@@ -98,19 +110,23 @@ No external library is involved. The change is to lamina's own classes.
 - The gate is computed in one line in each law. A branch on a final field selects `u` or `hill(u)`, and the JIT
   can hoist it out of the chunk loop.
 - For n of 1 or more the branch runs the same operations in the same order as today, so every current result
-  stays bit-identical.
+  stays bit-identical. No test in the tree checks this for a run with a law (104-research-5); Step 1 adds one.
 - The `g == 0` skip still holds at n = 0: a threshold-linear gate below threshold is exactly 0, and the chunk's
   weights are left untouched.
-- The DIRECT and navigation forms need no new term. Each is an outstar or instar after an exact rescaling of the
-  rate or the target, which belongs to the circuit's description data.
+- The DIRECT and navigation forms need no new term. DIRECT is an outstar after an exact rescaling of the rate and
+  the target; the rescaled target `r / delta` is a slab the circuit computes. Navigation eq 7's divisor folds into the
+  rate, and eq 8 runs as one instar per scale (104-research-4).
 
 ### Critical Assumptions
 
 - Every printed law in Gap 1 multiplies the whole bracket by the gate, with no other gate-dependent factor. This
   holds for every row of P3's hosting table cited in Gap 1. A law that gates with the product of a pre- and a
-  postsynaptic signal (ARTSCAN eqs 46 to 48) is a different gap and stays out of scope.
-- An unrectified linear gate (`Signal.IDENTITY`) can be negative, and then learning runs backwards. The printed
-  laws allow this whenever their gate activity can go negative. The kit transcribes the print and does not clamp.
+  postsynaptic signal (ARTSCAN eqs 46 to 48) is a different gap and stays out of scope. The target is a separate
+  question: Gap 1 says which rows also need G12.
+- An unrectified linear gate (`Signal.IDENTITY`) can be negative. Then each Euler step multiplies the distance
+  from the target by more than 1, so the weight diverges from the target; it does not learn in reverse
+  (104-research-6). The continuous printed law does the same (inferred, not read). The kit transcribes the print
+  and does not clamp; a circuit whose gate activity can go negative uses `Signal.thresholdLinear`.
 
 ## Proposed Solution
 
@@ -139,8 +155,10 @@ added, so `CorticalStructureTest` needs no new provenance comment.
 - What: `InstarLaw` and `OutstarLaw` accept a gate `Signal` with n = 0, which applies `[c - gamma]+` (rectified)
   or `c - gamma` (identity) as the gate.
 - Bit-identity: for every current circuit (cARTWORD, LAMINART, LIST PARSE, KG14, with and without a law) the
-  outputs are bit-identical to the step before the change. The cARTWORD tests and the KG14 and LIST PARSE golden
-  outputs check this.
+  outputs are bit-identical to the step before the change. The cARTWORD, KG14 and LIST PARSE digest tests construct
+  no law (104-research-5), so they check the runs without one. For a run with both laws, Step 1 pins a new FNV-1a
+  digest, taken before the change, of the instar's and the outstar's hi and lo and of both areas' state over one
+  presentation of the LIST PARSE learning protocol (`ListParseLearningProtocol.Learner`, `COMPENSATED`).
 - Fidelity tests, in `OutstarLawTest` and `InstarLawTest`:
   - Outstar with a constant gate `g = [c - gamma]+` and a constant target Y. Explicit Euler gives
     `M_n = Y + (M_0 - Y)(1 - dt a2 g)^n` exactly. The test asserts this to within the compensated pair's error, for
@@ -161,8 +179,7 @@ is added.
 
 ### Decision Rationale
 
-The gate is the only missing piece in all six printed families of Gap 1, and the kit already has the signal
-kind. Widening the two laws costs one branch. A separate `LinearOutstarLaw` class would copy the precision
+The linear gate is the kit change every row of Gap 1 needs, and the kit already has the signal kind. Widening the two laws costs one branch. A separate `LinearOutstarLaw` class would copy the precision
 handling and the layout options for no gain.
 
 ## Alternatives Considered
@@ -183,16 +200,20 @@ every circuit gains a branch, to serve two learning laws. Rejected: the branch b
 
 ### Consequences
 
-The outstar and instar laws can transcribe the linear-gate laws of 1976, DIRECT, MOTIVATOR, pARTSCAN and
-navigation. G6 (the dopamine-gated law) can start once this lands. No current circuit changes.
+The outstar and instar laws can transcribe 1976 Part I eq 6, MOTIVATOR eqs 6 and 7 and navigation eqs 8 and 13, and
+DIRECT eqs 14 and 21 once a circuit carries their rescaled targets. 1976 Part II eq 11, pARTSCAN eq 22 and READ eqs
+14 and 15 still wait on G12. G6 (the dopamine-gated law) can start once this lands. No current circuit changes.
 
 ### Risks and Mitigations
 
-- An identity gate on an activity that can go negative reverses learning. That is the printed law's behaviour.
-  The law javadoc says so, and a circuit that wants a floor uses `Signal.thresholdLinear`.
-- A linear gate does not saturate, so a large activity times a large rate can make explicit Euler overshoot when
-  `dt a g` exceeds 1. The fidelity test's closed form shows the bound. A circuit's description must keep
-  `dt a g_max < 1`, and its own RDR records `g_max`.
+- An identity gate on an activity that can go negative makes the weight diverge from its target. That is the
+  printed law's behaviour. The law javadoc says so, and a circuit that wants a floor uses `Signal.thresholdLinear`.
+- A linear gate does not saturate, so a large activity times a large rate can make explicit Euler overshoot. Per
+  step the outstar multiplies `M - Y` by `1 - dt a2 g` (`OutstarLaw.java:107`), and the instar multiplies the weight's
+  distance to its equilibrium by `1 - dt a g (d x_i + h (total - x_i))` (`InstarLaw.java:127`; 104-research-6). Each
+  factor must stay in [0, 1) for a monotone approach; below -1 (for the outstar, `dt a2 g` above 2) the step diverges. The fidelity test's
+  closed form shows the outstar case. Nothing in the laws checks the bound: a circuit's description must keep it at
+  the largest gate `g_max`, and its own RDR records `g_max` and the bound for its law.
 
 ## Implementation Plan
 
@@ -201,6 +222,9 @@ navigation. G6 (the dopamine-gated law) can start once this lands. No current ci
 Add the three fidelity tests of K61 to `OutstarLawTest` and `InstarLawTest`: the outstar closed form, the instar
 rate test, and the n = 0 gate against a hand-computed linear gate. Each test drives the production class, so all
 three fail against the current constructors, which refuse n = 0.
+
+Add the with-law digest test of K61, `ListParseLearningBitIdentityTest`, and pin its digest on the tree before the
+change. It passes before the change and must pass unchanged after it.
 
 ### Step 2: The change
 
@@ -211,9 +235,10 @@ identity or Hill signal") and the class javadoc (the printed laws of Gap 1, and 
 
 ### Step 3: Bit-identity and the default build
 
-Run the default build through `lab-remote`. The bit-identity tests already in the tree must pass unchanged:
-`CartwordBitIdentityTest`, `Kg14BitIdentityTest` and `ListParseBitIdentityTest` without a law, and
-`KitLearningLawSweepTest` and `ListParseLearningProtocolTest` with one. `CorticalStructureTest` must pass with no new
+Run the default build through `lab-remote`. The digest tests must pass unchanged: `CartwordBitIdentityTest`,
+`Kg14BitIdentityTest` and `ListParseBitIdentityTest` without a law, and `ListParseLearningBitIdentityTest` from
+Step 1 with both laws. `KitLearningLawSweepTest` and `ListParseLearningProtocolTest` must also pass; they check the
+laws against a tolerance and within one run, not against pre-change bits. `CorticalStructureTest` must pass with no new
 provenance comment.
 
 ### Step 4: Cost
@@ -224,7 +249,8 @@ their ratio in K61. Write the T2 kit record.
 ## Success Criteria
 
 - The three new fidelity tests pass, and the wrong-value control (a gate computed as `u / (h2 + u)`) fails them.
-- Every bit-identity test listed in Step 3 passes with no change to its expected values.
+- Every digest test listed in Step 3, the with-law digest pinned in Step 1 included, passes with no change to its
+  expected value.
 - The default build passes, including `CorticalStructureTest`.
 - K61 records the measured cost before and after the change.
 - No circuit class changes. A circuit that uses the linear gate gets its own RDR.
