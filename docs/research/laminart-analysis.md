@@ -610,10 +610,10 @@ Papers still missing, not yet searched, failed in capture or stored badly are li
 acquired, Cohen and Grossberg 1987 was already in the store (1.12.322).
 
 Acquired and not yet read for this document: Perona and Malik (1.12.563), Mumford and Shah (1.12.565), Heeger 1992
-(1.12.556, indexed with a page gap). The other comparators first listed here (Land and McCann, Gilchrist 1999, Williams
-and Jacobs, Geisler 2001, Craft 2007, Zhaoping 2005, Riesenhuber and Poggio 1999, Grossberg, Mingolla and Ross 1997,
-Grossberg and Kelly 1999, McLoughlin and Grossberg's disparity report) failed in capture and are in section 3 of the
-inventory.
+(1.12.556, indexed with a page gap), Land and McCann, Gilchrist 1999, Williams and Jacobs, Geisler 2001, Roelfsema and
+de Lange 2016, Craft 2007, Zhaoping 2005, Desimone and Duncan 1995, Rao and Ballard 1999, Riesenhuber and Poggio 1999,
+Francis, Manassi and Herzog 2017, and Grossberg and Kelly 1999 (1.12.566 to 1.12.577). Grossberg, Mingolla and Ross
+1997 and McLoughlin and Grossberg's disparity report failed in capture twice.
 
 Read only in part: the 2021 book chapters 4 and 5 beyond their LAMINART passages; LIST PARSE sections 3 and 4.2 to
 4.4; SMART Results 2.1 to 2.5; Berzhanskaya et al. 2007 equations by role only; duplicates listed in section 16.

@@ -59,41 +59,30 @@ The Safari search for open copies stopped on 2026-12-14 before reaching these.
 | The companion paper to Palma, Versace and Grossberg 2012 | not recorded | spiking LAMINART, section 13 |
 | Dynamic coding of border-ownership in visual cortex, Journal of Vision 2012 (open access journal) | 10.1167/12.13.8 | border ownership, section 9 |
 | A feedback model of figure-ground assignment, Journal of Vision 2008 (open access journal) | 10.1167/8.7.10 | border ownership, section 9 |
+| Roelfsema 2006, Cortical algorithms for perceptual grouping, Annual Review of Neuroscience 29 | 10.1146/annurev.neuro.29.051605.112939 | the copy tried (allpsych.uni-giessen.de) returned a 404 page |
+| von der Heydt, Peterhans and Baumgartner 1984, Illusory contours and cortical neuron responses, Science 224 | 10.1126/science.6539501 | the copy tried (cns.nyu.edu course page) served a textbook chapter |
 | Kok, Bains, van Mourik, Norris and de Lange 2016, Selective activation of the deep layers of the human primary visual cortex by top-down feedback, Current Biology 26 | 10.1016/j.cub.2015.12.038 | copy found in a repository and not captured |
 
 ## 3. Capture failed
 
-These have open copies. The first round of captures timed out in DEVONthink's capture call on 2026-12-15 (no record
-was made); a rerun after a DEVONthink restart is in progress and its results go here.
+These have open copies and failed twice: the first capture timed out in DEVONthink's capture call on 2026-12-15, and the
+rerun after a DEVONthink restart made no record (96.018: "No records found"; 96.022: "1 skipped"). The BU repository
+URLs may serve a landing page and not the PDF; try the bitstream's direct download link or a copy from sites.bu.edu/steveg.
 
 | Paper | DOI | URL |
 | --- | --- | --- |
-| Land and McCann 1971, Lightness and Retinex theory, JOSA 61 | 10.1364/JOSA.61.000001 | https://mccannimaging.com/Retinex/Retinex_files/L&M1971.pdf |
-| Gilchrist et al. 1999, An anchoring theory of lightness perception, Psychological Review 106 | 10.1037/0033-295X.106.4.795 | https://www2.psy.unsw.edu.au/users/bspehar/download/spehar_anchoring_1999.pdf |
-| Williams and Jacobs 1997, Stochastic completion fields, Neural Computation 9 | 10.1162/neco.1997.9.4.837 | https://www.cs.unm.edu/~williams/lance-1997-1.pdf |
-| Geisler, Perry, Super and Gallogly 2001, Edge co-occurrence in natural images predicts contour grouping performance, Vision Research 41 | 10.1016/S0042-6989(00)00277-7 | https://natural-scenes.cps.utexas.edu/Geisler_et_al_VR_2001.pdf |
-| Roelfsema and de Lange 2016, Early visual cortex as a multiscale cognitive blackboard, Annual Review of Vision Science 2 | 10.1146/annurev-vision-111815-114443 | https://pure.knaw.nl/ws/files/2702020/Roelfsema2016AnnRevVisSci.pdf |
-| Craft, Schütze, Niebur and von der Heydt 2007, A neural model of figure-ground organization, J Neurophysiology 97 | 10.1152/jn.00203.2007 | https://neuroscience.jhu.edu/files2/publications_Von_Der_Heydt_R_Craft-Schutze_Niebur-vonderHeydt_Model_Figure_Ground_Organization_jnp2007.pdf |
-| Zhaoping 2005, Border ownership from intracortical interactions in visual area V2, Neuron 47 | 10.1016/j.neuron.2005.04.005 | https://www.lizhaoping.org/zhaoping/prints/ZhaopingNEURON2005JournalVersion.pdf |
-| Desimone and Duncan 1995, Neural mechanisms of selective visual attention, Annual Review of Neuroscience 18 | 10.1146/annurev.ne.18.030195.001205 | https://pages.ucsd.edu/~msereno/107B/readings/04.09-VisAttnRev.pdf |
-| Rao and Ballard 1999, Predictive coding in the visual cortex, Nature Neuroscience 2 | 10.1038/4580 | https://homes.cs.washington.edu/~rao/Rao-Ballard-NN-1999.pdf |
-| Riesenhuber and Poggio 1999, Hierarchical models of object recognition in cortex, Nature Neuroscience 2 | 10.1038/14819 | https://www.hms.harvard.edu/bss/neuro/bornlab/nb204/papers/riesenhuber-poggio-hierarchical-nn1999.pdf |
-| Francis, Manassi and Herzog 2017, Neural dynamics of grouping and segmentation explain properties of visual crowding, Psychological Review 124 | 10.1037/rev0000070 | https://whitneylab.berkeley.edu/PDFs/Francis_Manassi_2017.pdf |
 | Grossberg, Mingolla and Ross 1997, technical report CAS/CNS-96-018 | not recorded | https://open.bu.edu/bitstream/handle/2144/2317/96.018.pdf |
-| Grossberg and Kelly 1999 | not recorded | https://sites.bu.edu/steveg/files/2016/06/GroKel99.pdf |
 | McLoughlin and Grossberg, disparity technical report CAS/CNS-96-022 | not recorded | https://open.bu.edu/bitstream/handle/2144/2321/96.022.pdf |
 
 ## 4. Bad records
 
-Records captured on 2026-12-14 that need repair. Deleting a record from DEVONthink and T3 waits for approval.
+Records captured on 2026-12-14 that need repair. Three were removed on 2026-12-15: 1.12.559 (an error page saved for Roelfsema 2006), 1.12.561 (a textbook chapter saved for von der Heydt 1984) and 1.12.564 (a partial duplicate of Mumford and Shah, whose full record is 1.12.565). Their catalog entries are soft-deleted (`nx catalog restore` undoes it) and their DEVONthink records are in the DEVONthink trash.
 
 | Record | Problem | Repair |
 | --- | --- | --- |
-| 1.12.559 "404 Not Found" | The capture of Roelfsema 2006, Cortical algorithms for perceptual grouping (Annual Review of Neuroscience 29, 10.1146/annurev.neuro.29.051605.112939), saved an error page. One chunk. | Delete; Roelfsema 2006 goes back to section 2. |
-| 1.12.561 "Snowden, Thompson and Troscianko: Basic Vision" | The URL captured for von der Heydt, Peterhans and Baumgartner 1984, Illusory contours and cortical neuron responses (Science 224, 10.1126/science.6539501), served a textbook chapter. One chunk. | Delete; von der Heydt 1984 goes back to section 2. |
-| 1.12.564 "Optimal Approximations by Piecewise Smooth" | Partial index of Mumford and Shah 1989 (10.1002/cpa.3160420503), cut at page 58 of 109 when its run was stopped. 1.12.565 is the full record. | Delete 1.12.564. |
 | 1.12.557 "letters to nature" | Captured from a course copy labelled Roelfsema. Its content is unconfirmed; if it is Roelfsema, Lamme and Spekreijse 1998 (Nature 395) it duplicates 1.12.444. | Read the first chunk; delete if duplicate, retitle if not. |
 | 1.12.554 Jiang 2025, Breaking and restoring ocular balance | DOI 10.1167/jov.25.12.5 was taken as the 2025 Journal of Vision crowding paper (PMC12517368); it resolves to a binocular rivalry paper. The crowding paper is still missing. | Keep or delete as a stray; find the crowding paper's DOI and add it to section 2. |
+| 1.12.566 to 1.12.576 | Captured 2026-12-15 under journal-header titles ("Psychological Review", "Annual Reviews", "1999 Nature America Inc." twice, and others). Section 5 names each record's paper; 1.12.574 and 1.12.575 are Rao and Ballard and Riesenhuber and Poggio by capture order, unconfirmed. | Retitle in DEVONthink and re-index. |
 | 1.12.556, 1.12.558, 1.12.560, 1.12.562, 1.12.563 | Author copies indexed under file or journal-header titles: "Heeger-VisNeurosci1992a" (Heeger 1992, Normalization of cell responses in cat striate cortex), "Annu. Rev. Neurosci. 1998.21:47-74..." (Callaway 1998, Local circuits in primary visual cortex), "Neuron" (Chen et al. 2014, Incremental integration of global contours), "Cerebral Cortex Advance Access..." (Haeusler and Maass, A statistical analysis of information-processing properties of lamina-specific cortical microcircuit models, published online 2006), "MP-aniso" (Perona and Malik 1990). Content is right; titles hide them from title search. | Retitle in DEVONthink and re-index. |
 | Heeger 1992 (1.12.556) | Indexed with a page gap. | Re-index with the formula-aware extractor. |
 
@@ -107,3 +96,21 @@ the analysis ([`laminart-analysis.md`](laminart-analysis.md), section 1). Papers
 their tumbler.
 
 Cohen and Grossberg 1987, Masking fields (Applied Optics 26), is in the store as 1.12.322 (98 chunks), indexed before this round; laminart-analysis section 19 listed it as not acquired, which is wrong.
+
+Acquired 2026-12-15, after a DEVONthink restart:
+
+| Paper | Tumbler |
+| --- | --- |
+| Land and McCann 1971, Lightness and Retinex theory, JOSA 61 | 1.12.566 |
+| Gilchrist et al. 1999, An anchoring theory of lightness perception, Psychological Review 106 | 1.12.567 |
+| Williams and Jacobs 1997, Stochastic completion fields, Neural Computation 9 | 1.12.568 |
+| Geisler, Perry, Super and Gallogly 2001, Edge co-occurrence in natural images predicts contour grouping performance, Vision Research 41 | 1.12.569 |
+| Roelfsema and de Lange 2016, Early visual cortex as a multiscale cognitive blackboard, Annual Review of Vision Science 2 | 1.12.570 |
+| Craft, Schütze, Niebur and von der Heydt 2007, A neural model of figure-ground organization, J Neurophysiology 97 | 1.12.571 |
+| Zhaoping 2005, Border ownership from intracortical interactions in visual area V2, Neuron 47 | 1.12.572 |
+| Desimone and Duncan 1995, Neural mechanisms of selective visual attention, Annual Review of Neuroscience 18 | 1.12.573 |
+| Rao and Ballard 1999, Predictive coding in the visual cortex, Nature Neuroscience 2 | 1.12.574 |
+| Riesenhuber and Poggio 1999, Hierarchical models of object recognition in cortex, Nature Neuroscience 2 | 1.12.575 |
+| Francis, Manassi and Herzog 2017, Neural dynamics of grouping and segmentation explain properties of visual crowding, Psychological Review 124 | 1.12.576 |
+| Grossberg and Kelly 1999, Neural dynamics of binocular brightness perception | 1.12.577 |
+| Mumford and Shah 1989, Optimal approximations by piecewise smooth functions, CPAM 42 | 1.12.565 |
