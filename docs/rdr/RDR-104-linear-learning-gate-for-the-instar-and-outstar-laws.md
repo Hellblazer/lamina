@@ -153,7 +153,10 @@ float g = linearGate ? u : Kernels.hill(u, n, h2);
 ```
 
 Here `linearGate` is a final field set to `n == 0` in the constructor. The javadoc of each law states the
-printed laws the linear gate serves (Gap 1) and that n = 0 never reaches `Kernels.hill`. No numeric literal is
+printed laws the linear gate serves (Gap 1) and that n = 0 never reaches `Kernels.hill`. It also states the two
+hazards of Risks and Mitigations: an unrectified n = 0 gate can be negative, and the weight then diverges from its
+target; and the per-step Euler factor of that law, which nothing in the law checks. It states that `h2` is not read
+at n = 0, since `Signal` admits an n = 0 gate with `h2 > 0` (`Signal.java:18`; 104-research-8). No numeric literal is
 added, so `CorticalStructureTest` needs no new provenance comment.
 
 #### Kit record K61: linear gate for the learning laws
@@ -237,8 +240,9 @@ change. It passes before the change and must pass unchanged after it.
 
 In `InstarLaw` and `OutstarLaw`, remove the `gate.n() < 1` guard, add the final field `linearGate = gate.n() == 0`,
 and compute the gate as in Technical Design. Update the constructor javadoc (`@param gate`, now "a threshold-linear,
-identity or Hill signal") and the class javadoc (the printed laws of Gap 1, and that n = 0 never reaches
-`Kernels.hill`).
+identity or Hill signal") and the class javadoc (the printed laws of Gap 1; that n = 0 never reaches
+`Kernels.hill`; that a negative unrectified gate makes the weight diverge; the law's per-step Euler factor; and that
+`h2` is not read at n = 0).
 
 ### Step 3: Bit-identity and the default build
 
