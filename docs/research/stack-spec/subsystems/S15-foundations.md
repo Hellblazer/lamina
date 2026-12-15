@@ -46,9 +46,12 @@ The table gives each paper that states a form S15 uses, with the tumbler, the eq
 | Habituative transmitter, ART 3 | Carpenter and Grossberg 1990 (1.89.22) | Eqs 1, 2, 9, 10, 38, 39 | whole |
 | Threshold-linear output, grid cells | Pilly and Grossberg 2012 (1.12.357) | Eq 7 | whole |
 | Stability, Cohen-Grossberg | Grossberg 1988 (1.12.367) | Eqs 13 to 18 | whole |
+| Stability, Cohen-Grossberg source | Cohen and Grossberg 1983, IEEE SMC 13:815-826 (1.12.272) | Eq (1) p.815; eq (21) p.818; Theorem 1 p.820; eqs (28) to (32) p.819 | whole |
+| Shunting cell, recurrent; signal-function table | Grossberg 1978, Communication, memory, and development (1.12.326) | Eqs 3, 5; Table I p.193; eq 19 | whole |
+| Shunting cell with floor; gated instar; transmitter gate | Grossberg 1980, How does a brain build a cognitive code? (1.12.380) | A10 to A18; A2; A25 | whole |
 | Stability, ART 1 | ART 1 (1.89.21) | Theorem 5, eq (101), p.95 | whole |
 
-The Cohen and Grossberg 1983 paper, which is the source the round 1 report names for the Liapunov function, is not held as an extract. Its form is known here only from the printed description in 1.12.367 (section 4.9).
+The Cohen and Grossberg 1983 paper, which is the source the round 1 report names for the Liapunov function, is held and extracted as 1.12.272 (section 4.9).
 
 ## 3. Circuit
 
@@ -236,7 +239,7 @@ Grossberg 1988 Eq 13 (1.12.367) prints the Cohen-Grossberg system:
 
 with the Liapunov function V of Eq 14, the symmetry and positivity conditions of Eqs 15 and 16, the monotonicity condition of Eq 17, and dV/dt <= 0 in Eq 18 [excerpt]. Eq 22 uses an undefined T_ij [excerpt]; the reader should not use Eq 22 without checking.
 
-Kit: no Cohen-Grossberg class exists. A grep of the cortical package for Liapunov, Lyapunov and cohen returns only a comment in MatchReset.java:37 that cites a 1997 Boardman et al. paper. The shunting cell in section 4.1 is a special case of Eq 13 with a_i(x) = -A_i x_i + ... only under a symmetry the kit does not check [inferred].
+Kit: no Cohen-Grossberg class exists. A grep of the cortical package for Liapunov, Lyapunov and cohen returns only a comment in MatchReset.java:37 that cites a 1997 Boardman et al. paper. The shunting cell in section 4.1 is a special case of the system under the change of variables of Cohen and Grossberg 1983 eqs (28) to (32) (x_i = y_i + C_i, a_i(x_i) = x_i), when its excitatory drive is the cell's own input and feedback and its inhibitory drive is a fixed input plus a symmetric, nonnegative sum of nondecreasing signals; a drive that sums other cells in the same layer is the eq (84) case, for which no Liapunov function is known (1.12.272 §11) [inferred].
 
 ### 4.8 ART 1 Theorem 5
 
@@ -244,7 +247,9 @@ ART 1 (1.89.21) Theorem 5 is at eq (101), p.95 [excerpt]. It states finite-trial
 
 ### 4.9 Cohen-Grossberg 1983 source
 
-The 1983 Cohen and Grossberg paper is not held. Its equation 21 (the Liapunov function the round 1 report cites) cannot be checked here. Section 10 lists it as open.
+The 1983 Cohen and Grossberg paper is held and extracted (1.12.272; IEEE Transactions on Systems, Man, and Cybernetics 13(5):815-826). Eq (1) on p.815 is the system, with C = ||c_ik|| symmetric. Eq (21) on p.818 is the Liapunov function the round 1 report cites, V(x) = -sum_i int_0^{x_i} b_i(xi) d_i'(xi) dxi + 1/2 sum_{j,k} c_jk d_j(x_j) d_k(x_k), and eq (22) is its derivative; the form agrees with 1.12.367 eq 13. Theorem 1 (p.820) needs: C symmetric with c_ij >= 0; a_i continuous and positive for xi > 0, b_i continuous for xi > 0; d_i >= 0, differentiable and nondecreasing; the boundedness condition (33); and positivity by (34), or (35) with (36). Corollary 1 (p.820) gives convergence to equilibria when every d_i is strictly increasing; with a threshold in d_i (eq 48) the conclusion holds for almost every parameter set (Corollary 3, p.822). Eqs (28) to (32) (p.819) print the change of variables that puts the shunting network (27) in the form (1): x_i = y_i + C_i, a_i(x_i) = x_i, c_ik = F_ik, d_k(x_k) = g_k(x_k - C_k), and b_i as printed.
+
+Reach over lamina [inferred from the code; `papers/1.12.272.md` §11]. No class is written as a Cohen-Grossberg system, but three fields meet the hypotheses when everything outside them is frozen. KG14 STORE 2 eq 2 with an item on is the system with c = 1 and d(x) = x, so Corollary 1 applies within each presentation interval. The KG14 chunk field (eq 6) and the LIST PARSE chunk field (eq 5) are the system when the item activities, habituative gates, weights W, reset gates R_J, chunk gates and the `ResonantList` loop are frozen: the pool weight 1 + abs(K cap J) is symmetric, abs(K) goes into d_K and 1/N_J into a_J, and (34) holds because A F > 0. Their d_K has a threshold, so the result is Corollary 3, almost every parameter set. LIST PARSE layers 4 and 6 are the slow-interneuron case (eqs 12 to 14). LAMINART layer 2/3 is outside the theorem: its horizontal H spreads excitation between cells (the eq (84) case) and its T+ matrix is not symmetric. No lamina test checks dV/dt <= 0.
 
 ## 5. Parameters
 
@@ -300,7 +305,7 @@ The 1983 Cohen and Grossberg paper is not held. Its equation 21 (the Liapunov fu
 The following are needed by a build and are not printed in the held extracts:
 
 - The shunt constants of 1976 Part I, Part II and of ART 1 (no values printed in the extracts).
-- The Cohen-Grossberg a_i, b_i, c_ij and d_j functions (not printed in 1.12.367).
+- The Cohen-Grossberg a_i, b_i, c_ij and d_j functions for a lamina circuit. 1.12.367 does not print them; 1.12.272 eqs (28) to (32) print them for the shunting network (27) only.
 - The ART 1 vigilance rho and L > 1 choice (Table 1 gives the constraint only; 1.89.21 p.89).
 - The ART 3 Eq 22 constants beyond Table 4 (1.89.22).
 - The KG14 chunk constants E, F, H, L (1.12.330 Eq 6 says "unprinted" in the extract).
@@ -357,7 +362,7 @@ Each entry gives the kit class, its location, the paper it cites, whether the fo
 | `LaminartFrontEnd.lgnShunt` (laminart/LaminartFrontEnd.java:237 to 238) | Raizada and Grossberg 2001, LGN eqs 4 and 5, p.21 (1.12.354) | Shunt(1, 1, 1, 1/DELTA_V), e = 1 | Form match: P = [u]+ (1 + A), Q = B, with the LGN shunt of eq 4 | DELTA_V |
 | `Kg14Circuit` constants (kg14/Kg14Circuit.java:208 to 220) | KG14 | Hill with F0 and G0; Shunt(A, 1, p.f(), TIME_SCALE, 1) | Form match | calibrated per RDR-094: L = 17.7828, F to inhibitory floor 10, H = 562.341, E = 1 [KG14 printed constants: 1.12.330; the calibration comparison: 1.12.322 §11] |
 
-Classes not read in this pass and so not assessed: `Layer6`, `Layer4`, `Layer23`, `EquilibriumLayer`, `RateCheck` (its Euler bound dt lambda >= 2 and shunt step bound 1.5 are from round 1 and are not checked), `Masking`, `Modulatory`, `MatchReset`, `MatchParams`, `Kg14Params`, `Kg14Selection`, `Kg14Gates` and the cartword classes. `Kg14Gates.java:7` cites Gorchetnikov 2000, which is not held.
+Classes not read in this pass and so not assessed: `Layer6`, `Layer4`, `Layer23`, `EquilibriumLayer`, `RateCheck` (its Euler bound dt lambda >= 2 and shunt step bound 1.5 are from round 1 and are not checked), `Masking`, `Modulatory`, `MatchReset`, `MatchParams`, `Kg14Params`, `Kg14Selection`, `Kg14Gates` and the cartword classes. `Kg14Gates.java:7` cites Gorchetchnikov 2000, which is not held.
 
 ## 9. Corrections and inconsistencies
 
@@ -367,7 +372,7 @@ Each line gives the claim, where it is found, and what the extract shows.
 2. Round 1 S15: the habituative contradiction (a), constant lambda in KG14 Eq 7. Closed: KG14 Eq 7 (1.12.330 p.10) prints lambda x + mu x^2, which matches the kit.
 3. Round 1 S15: ARTPHONE "eq A5". Wrong: the printed gate is Eqs 4 to 6 (1.12.311 §9 item 7).
 4. Round 1 S15: 1.12.373 is the 2012 book. Wrong: it is the 2013 Neural Networks review (1.12.373 §10).
-5. Round 1 S15: Cohen-Grossberg 1983 eq 21 as the Liapunov function. Not checkable: 1.12.272 is not held. 1.12.367 Eq 14 is the printed Liapunov function.
+5. Round 1 S15: Cohen-Grossberg 1983 eq 21 as the Liapunov function. Confirmed: 1.12.272 eq (21), p.818, is the Liapunov function (`papers/1.12.272.md` §10). 1.12.367 Eq 14 restates it.
 6. Round 1 S15: ART 1 Theorem 5 as a stability result. Wrong: eq (101), p.95 states finite-trial convergence and the Subset Recoding Property (1.89.21).
 7. Round 1 S15: 1.12.278 stage C is shunting. Wrong: stage C is additive (1.12.278 p.128).
 8. Round 1 S15: "1.12.286 Part I". Wrong: 1.12.286 is Part II; Part I is 1.12.278.
@@ -395,16 +400,16 @@ Each open item names the missing paper or print that would settle it.
 
 1. nSTART equations. Missing: Franklin and Grossberg 2017 (the 2016 online-first article, cited as 1.12.381 or the year may be wrong). Held extracts 1.12.343 (§4(g), Fig 15.2) and 1.12.379 (§2.5) name nSTART and state that no equation is printed there.
 2. Whether the ART 1 Eq (22) form can be satisfied with L > 1 in any kit circuit. Needs the matching of d and h to the 1987 print of ART 1 (1.89.21). KG14's L is a different, unprinted symbol. Also needs Kg14Params.java read.
-3. Cohen and Grossberg 1983 (the Liapunov paper, eq 21 in round 1). Missing: the 1983 article as an extract.
+3. Cohen and Grossberg 1983 (the Liapunov paper, eq 21 in round 1). Closed: held and extracted as 1.12.272 (section 4.9).
 4. Grossberg 1973 quenching-threshold paper. Missing: the 1973 article.
 5. Ellias and Grossberg 1975 and Hirsch 1982, 1985. Missing: those papers.
 6. Gaudiano and Grossberg 1991 (habituation mass-action term). Missing: that paper.
-7. Gorchetnikov 2000 (cited in Kg14Gates.java:7). Missing: that paper.
+7. Gorchetchnikov and Grossberg 2000 (cited in Kg14Gates.java:7). Missing: that paper. The held 1.12.262 is Gorchetchnikov, Versace and Hasselmo 2005, a different paper.
 8. Whether any kit circuit sets the 1/(1 - Gamma) coefficient of Pilly and Grossberg Eq 7. Needs `Rectified` call sites read in the grid code (S12).
 9. Grossberg and Kazerounian 2011 learning equations: the extract records W fixed and M = W^T; a learning extract would settle the instar form there.
-10. Cohen and Grossberg 1987 learning Eq (2) and the change of variables. Missing: the printed transformation (the extract says it is asserted but not printed).
+10. Cohen and Grossberg 1987 learning Eq (2) and the change of variables. The masking-field transformation is not printed in 1.12.322. Cohen and Grossberg 1983 prints the change of variables for the shunting network (1.12.272 eqs (28) to (32), p.819), and the masking-field case follows from it with inputs frozen [inferred, section 4.9]. Open for the learning Eq (2) only.
 11. The RateCheck Euler bound (round 1 gives dt lambda >= 2 and shunt step bound 1.5). Needs `RateCheck.java` read; not done in this pass.
 
 ## Summary of extracts used
 
-Thirteen S15 paper extracts were read whole: 1.12.278, 1.12.286, 1.12.322, 1.12.302, 1.12.311, 1.12.330, 1.12.389, 1.12.354, 1.12.367, 1.12.373, 1.89.21, 1.89.25, 1.89.22. Three more were read whole for the S15 asks: 1.12.357, 1.89.23 and 1.89.2. Targeted reads of 1.12.398 (LIST PARSE), 1.12.351 (2021 review) and 1.12.343, 1.12.379, 1.12.319 and 1.12.349 (nSTART and timing mentions) supplement the lineage. In all, sixteen extracts carry an S15 claim, and five more were checked by grep only.
+Thirteen S15 paper extracts were read whole: 1.12.278, 1.12.286, 1.12.322, 1.12.302, 1.12.311, 1.12.330, 1.12.389, 1.12.354, 1.12.367, 1.12.373, 1.89.21, 1.89.25, 1.89.22. Three more were read whole for the S15 asks: 1.12.357, 1.89.23 and 1.89.2. Targeted reads of 1.12.398 (LIST PARSE), 1.12.351 (2021 review) and 1.12.343, 1.12.379, 1.12.319 and 1.12.349 (nSTART and timing mentions) supplement the lineage. In all, sixteen extracts carry an S15 claim, and five more were checked by grep only. Three were added on 2026-12-15 and read whole: 1.12.272 (Cohen and Grossberg 1983), 1.12.326 (Grossberg 1978, Communication, memory, and development) and 1.12.380 (Grossberg 1980).

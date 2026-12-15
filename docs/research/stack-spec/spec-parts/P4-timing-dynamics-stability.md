@@ -136,9 +136,9 @@ The lamina kit integrates by forward Euler. Each term writes next = cur + dt f(c
 
 ## Stability results
 
-Cohen-Grossberg. Grossberg 1988 (1.12.367 eqs 13 to 18) states the Cohen-Grossberg system d/dt x_i = a_i(x_i)[b_i(x_i) - sum_j c_ij d_j(x_j)], with a Liapunov function V (eq 14), symmetry and positivity conditions (eqs 15, 16), a monotonicity condition (eq 17), and dV/dt <= 0 (eq 18) (S15 sec 4.7). The 1983 source is not held, so its eq 21 cannot be checked (S15 sec 10 item 3). Two printed faults limit its use. Eq 22 uses an undefined T_ij, and eq 49 has a sign suspected to be an error (S15 sec 9 items 24, 25). The a_i, b_i, c_ij and d_j functions are not printed in any held paper (S15 sec 5.2).
+Cohen-Grossberg. Grossberg 1988 (1.12.367 eqs 13 to 18) states the Cohen-Grossberg system d/dt x_i = a_i(x_i)[b_i(x_i) - sum_j c_ij d_j(x_j)], with a Liapunov function V (eq 14), symmetry and positivity conditions (eqs 15, 16), a monotonicity condition (eq 17), and dV/dt <= 0 (eq 18) (S15 sec 4.7). The 1983 source is held (1.12.272): eq 21 on p.818 is the Liapunov function and Theorem 1 on p.820 gives its conditions (S15 sec 4.9). Two printed faults limit the use of the 1988 restatement. Eq 22 uses an undefined T_ij, and eq 49 has a sign suspected to be an error (S15 sec 9 items 24, 25). The a_i, b_i, c_ij and d_j functions are printed for the shunting network only, by the change of variables of 1.12.272 eqs 28 to 32 (p.819); no held paper prints them for a lamina circuit (S15 sec 5.2).
 
-No lamina class is a Cohen-Grossberg system. A search of the cortical package for Liapunov, Lyapunov and cohen finds a comment only (S15 sec 4.7). The shunting cell of Kernels.shuntRate is a special case of the Cohen-Grossberg form only under a symmetry that the kit does not check [inferred] (S15 sec 4.7). No timing circuit (START, nSTART, MOTIVATOR, BBG) has a printed Liapunov function, and none is built.
+No lamina class is written as a Cohen-Grossberg system. A search of the cortical package for Liapunov, Lyapunov and cohen finds a comment only (S15 sec 4.7). The shunting cell of Kernels.shuntRate is a special case of the Cohen-Grossberg form only under a symmetry that the kit does not check [inferred] (S15 sec 4.7). With everything outside them frozen, three fields meet the theorem's hypotheses [inferred from the code, `papers/1.12.272.md` §11]: KG14 STORE 2 eq 2 during one item (Corollary 1), and the KG14 eq 6 and LIST PARSE eq 5 chunk fields (Corollary 3, almost every parameter set, because the chunk signal has a threshold). LAMINART layer 2/3 is outside it: H spreads excitation between cells (the 1983 eq 84 case) and T+ is not symmetric. No lamina test checks dV/dt <= 0. No timing circuit (START, nSTART, MOTIVATOR, BBG) has a printed Liapunov function, and none is built.
 
 ART 1 Theorem 5. Carpenter and Grossberg 1987 (1.89.21 eq 101, p.95) states finite-trial convergence and the Subset Recoding Property. It is not a Liapunov result. Corollary 1 at the same page states the stability-plasticity result (S15 sec 4.8). The round 1 claim that Theorem 5 is a Liapunov result is wrong (S15 sec 9 item 6).
 
@@ -218,7 +218,7 @@ The gamma band is consistent at 20 to 70 Hz across SMART, CLEARS and the ART rev
 
 1. The unit for the spectrum and every rate. The START spectrum is read in implied 1000 ms units and nSTART in ms, and LIST PARSE is in 100 ms units. A build must choose one unit and convert the rate formula of each model to it. Locators: S11 sec 9.1 item 7, sec 10 item 2; S08 sec 5 (time-unit row).
 
-2. The channel count and rate formula. START prints 80 channels with the caption formula, nSTART prints 20 with eq 21, and the Grossberg and Schmajuk 1989 parameter source is not held. Settling it needs that paper or a calibration decision. Locators: S11 sec 5.1, sec 5.2, sec 10 item 1.
+2. The channel count and rate formula. START prints 80 channels with the caption formula, nSTART prints 20 with eq 21, and the Grossberg and Schmajuk 1989 parameter source is not held (the held 1.12.369 is their 1987 READ paper, which cites the timing work as in preparation, p.232 [inferred to be the 1989 paper]). Settling it needs that paper or a calibration decision. Locators: S11 sec 5.1, sec 5.2, sec 10 item 1.
 
 3. The half-saturation delta of f(x). The START caption gives delta = 0.0, which makes eq 6 a step and not the printed sigmoid. Settling it needs GS1989 or a fit to Fig 1. Locators: S11 sec 9.2 item 3, sec 10 item 3.
 
@@ -242,7 +242,7 @@ The gamma band is consistent at 20 to 70 Hz across SMART, CLEARS and the ART rev
 
 13. The beta band for any test. SMART prints four beta readings (4 to 20, 12 to 30, 8 to 20, and 8 to 10 Hz). A test names which one it uses. Locator: S14 sec 3.3.
 
-14. The mu term of the transmitter gate. MOTIVATOR's eq 5 has mu 0, KG14's eq 7 has mu 3. Which form a circuit uses is a build decision, and printed-equation fidelity (design README sec 6 rule 7) governs the choice of constants, not the choice of gate. Locators: S10 sec 4 (transmitter lineage); S15 sec 4.5.
+14. The mu term of the transmitter gate. MOTIVATOR's eq 5 has mu 0, KG14's eq 7 has mu 3. The READ dipole of Grossberg and Schmajuk 1987 is a further mu 0 gate, dy/dt = B(1 - y) - C S y with B = .005, C = .00125 (1.12.369 eq 2, p.200; S10 sec 4). Which form a circuit uses is a build decision, and printed-equation fidelity (design README sec 6 rule 7) governs the choice of constants, not the choice of gate. Locators: S10 sec 4 (transmitter lineage), sec 10 item 1; S15 sec 4.5.
 
 15. Fidelity tests for timing. A timing circuit's fidelity test is slow, so it is tagged and its run is named in its RDR (design README sec 6 rule 17; the dyad CLAUDE.md rule on @Tag("slow")). A rate that multiplies both terms of a gate is ablated with the rate held fixed (design README sec 6 rule 14).
 

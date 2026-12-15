@@ -12,6 +12,7 @@ The category choice, the template and weight learning, and the ART learning gate
 
 | Model | Tumbler | Year and venue | What it adds to the match and reset | Replaced or absorbed by |
 | --- | --- | --- | --- | --- |
+| Grossberg 1980 | 1.12.380 | 1980, Psych Review 87:1-51 | Learned top-down template matched at F(1); mismatch suppresses F(1) and triggers nonspecific arousal; arousal resets F(2) by antagonistic rebound in gated dipoles, with a rebound when I* > I + A (A36, p.51); learning only during resonance (p.28). No vigilance rho and no 2/3 Rule `papers/1.12.380.md §1, §3, §10` | ART 1 (1.89.21), which gives the first full system of equations for the design |
 | ART 1 | 1.89.21 | 1987, CVGIP 37:54-115 | Binary F1 with the 2/3 rule; orienting node A; vigilance rho = P/Q; reset as an event | Fuzzy ART (1.12.275 p.762: identical to ART 1 for binary inputs and fast learning); ART 2 for analog input |
 | ART 2 | 1.89.25 | 1987, Applied Optics 26:4919-4930 | Analog F1 with three L2 normalisations (eqs 5, 6, 9); orienting pattern r (eq 20); reset test (eq 21) | Its STM equations are reused by ART 3 (1.89.22 p.150); not extended in the store |
 | ART 3 | 1.89.22 | 1990, Neural Networks 3:129-152 | Chemical-transmitter search; one reset node r^b (eq 44) that zeroes the field | None in the store [inferred] |
@@ -82,6 +83,7 @@ Recommended form [inferred]. For analog input the stack should build the Fuzzy A
 | SMART | Nonspecific burst from mismatch; no equation, and the paper does not say how it is graded | Layer 5 burst, then the habituated 6I to layer 4 transmitter favours weakly active cells (§2.6, §2.7, pp.21-22; words and simulation) | 1.12.348 pp.21-22 |
 | KG14 | Binary gate R_j | Gates off the chunk's bottom-up and self input | eq 11 (p.12) |
 | iSTART | Nonspecific arousal burst from mismatch (Fig 2c, p.18; no equation); a mismatch burst above A rebounds a dipole (A29, A30, p.57) | Reset of F2 categories (Fig 2c) | 1.12.396 table p.18; A29, A30 p.57 |
+| Grossberg 1980 | Nonspecific arousal from suppressed F(1) activity (§6, p.12; no equation) | Off rebound in the F(2) gated dipoles when arousal steps from I to I* > I + A (A36, A37, p.51) | 1.12.380 A23 to A37, pp.50-51 |
 | LAMINART | No reset or orienting term | None | 1.12.354 eqs 1 to 23 (no reset or vigilance term) |
 | Lamina | psi s max(0, rho - m) with a first-order node | Gate R_j charged by kappa a h(c_j), decay of c by iota R_j | MatchReset.java:258, 265, 266 |
 
@@ -299,12 +301,12 @@ Not built, by grep [grep]. Match tracking; the map field and inter-ART reset; th
 
 ## 10. Open items
 
-Extracts used: papers/1.89.21 (ART 1), 1.89.22 (ART 3), 1.89.25 (ART 2), 1.89.35 (Fuzzy ARTMAP), 1.12.275 (Fuzzy ART), 1.12.315 (ARTMAP), 1.12.311 (ARTPHONE), 1.12.585 (PHONET), 1.12.330 (KG14), 1.12.389 (ARTWORD), 1.12.396 (iSTART), 1.12.354 (LAMINART), 1.12.348 (SMART). That is thirteen extracts. Five are the S07 list; eight are read for the locators and findings this document cites. SMART (1.12.348) is extracted and read whole; its content here rests on that extract.
+Extracts used: papers/1.89.21 (ART 1), 1.89.22 (ART 3), 1.89.25 (ART 2), 1.89.35 (Fuzzy ARTMAP), 1.12.275 (Fuzzy ART), 1.12.315 (ARTMAP), 1.12.311 (ARTPHONE), 1.12.585 (PHONET), 1.12.330 (KG14), 1.12.389 (ARTWORD), 1.12.396 (iSTART), 1.12.354 (LAMINART), 1.12.348 (SMART). That is thirteen extracts. Five are the S07 list; eight are read for the locators and findings this document cites. Two more were added on 2026-12-15 for section 10 items 1 and 2: 1.12.380 (Grossberg 1980) and 1.12.262 (Gorchetchnikov, Versace and Hasselmo 2005). SMART (1.12.348) is extracted and read whole; its content here rests on that extract.
 
 Open:
 
-1. Grossberg 1980 (Psych Review 87), which the SMART extract cites in its ART lineage (p.7). Not held.
-2. Gorchetnikov, Versace and Hasselmo 2005a, which SMART cites for the STDP window of eq 6 (p.28). SMART prints the window and D, so this item is only the derivation. Not held.
+1. Grossberg 1980 (Psych Review 87), which the SMART extract cites in its ART lineage (p.7). Held and extracted as 1.12.380; answered. What SMART cites it for is printed: learned top-down expectancies (§4, p.7), matching at F(1) (§5, p.10; Appendix C, p.48), mismatch-triggered nonspecific arousal (§6, p.12), reset by gated-dipole rebound (A36, A37, p.51) and learning only in resonance (§15, p.28). It prints no vigilance and no 2/3 Rule; those are in 1.89.21 (`papers/1.12.380.md §10`). Lamina has no gated dipole: `MatchReset`'s reset gate R_J is engineered and is not this print's reset (`papers/1.12.380.md §11`).
+2. Gorchetchnikov, Versace and Hasselmo 2005a, which SMART cites for the STDP window of eq 6 (p.28). Held and extracted as 1.12.262 (Neural Networks 18:458-466); answered. SMART eq 6, as the SMART extract transcribes it, is this paper's eq 14 with A = -10 per ms and C = -D/25 per ms, and SMART's D = (w_low - w0)/(w_high - w_low) is this paper's D = B - 1 with B from eq 19 [computed in `papers/1.12.262.md §10`]. The derivation is eqs 4 to 9, 14, 17 to 20 and the gated law eq 22, dw/dt = lambda(X_pre X_post (w_high - w_low) + w0 - w) f_G. Open in its place: the SMART extract writes eq 5 with (w_low - w_high), the opposite sign, and labels the window f_G with f_N undefined, where this paper's window is X_post and f_G is the gate [inferred from the SMART extract; the SMART print was not checked against it]. A build takes eq 22's form and checks the SMART print before it does.
 3. Grossberg and Stone 1986, Carpenter and Grossberg 1991 (match tracking), Carpenter et al. 1992 as cited by SMART, Carpenter and Grossberg 1993, Banquet and Grossberg 1987: not extracted. The round 1 report lists them as missing in its §11.
 4. ART 1 vigilance values for Figs 7 to 9: transcribed only by reference in the extract. A render of pp.70 to 72 would give them.
 5. ARTMAP zbar, wbar, beta, gamma and the map-field rho, and Fuzzy ARTMAP epsilon: no held paper prints numbers for these. A build sets them by calibration, and the record of that calibration belongs with the RDR for the build.

@@ -1,6 +1,6 @@
 # P6. Lineage, traceability, conflicts, missing papers and decisions of record
 
-This part is built from sections 1, 2, 9 and 10 of the sixteen subsystem documents (S01 to S16), the stack README, `corpus-map.tsv` (catalog title, year and first author for each tumbler), the first heading line of each of the 116 extracts in `papers/`, and `docs/research/missing-papers.md`. Citations take the form subsystem, section, locator: (S14 §4.1; 1.12.354 eq 17). "S01 §2" means `subsystems/S01-front-end.md`, section 2. Where a subsystem document or an extract settles a conflict, the part says which one. Where none does, the conflict is listed in section 3 or section 5.2 with both locators.
+This part is built from sections 1, 2, 9 and 10 of the sixteen subsystem documents (S01 to S16), the stack README, `corpus-map.tsv` (catalog title, year and first author for each tumbler), the first heading line of each of the 127 extracts in `papers/`, and `docs/research/missing-papers.md`. Citations take the form subsystem, section, locator: (S14 §4.1; 1.12.354 eq 17). "S01 §2" means `subsystems/S01-front-end.md`, section 2. Where a subsystem document or an extract settles a conflict, the part says which one. Where none does, the conflict is listed in section 3 or section 5.2 with both locators.
 
 Not read for this part: the design of record `docs/research/cortical-stack/README.md`. Sections 3 to 8 of the subsystem documents are cited for some locators (S10 sec 4, S03 sec 4.5 and S12 sec 4.4, among others) but were not read through for this part. Those locators are taken from the citing sections and are not checked here. The check that the design of record agrees with these lineage statements is still to be run.
 
@@ -29,7 +29,7 @@ The spine runs from the boundary contour and feature contour systems to FACADE, 
 | Grossberg, filling-in review | 2003 (text 2000) | 1.12.493 | Filling-in of forms with boundary gating; the boundary output pools opposite polarities | Words only | Not built | S02 §2 row 25; S03 §2 row 19 |
 | Ross, visual cortical mechanisms of perceptual grouping (laminar BCS) | 2000 | 1.12.440 | First closed-form laminar BCS: layers 4C, 2/3 and 6; disynaptic inhibition D (eq 24); bipole kernel Z (eq 26) | Layer 6 feedback to layer 4 (eqs 17, 18); replaces the non-laminar stage | Eq 26 angle and curvature factors used; layer 2/3 eqs 19 to 25 and Table 4 not built (S02 §2 row 16) | S02 §2 row 16 |
 | Grossberg, contrast-sensitive grouping and object-based attention in V1 | 2000 | 1.12.422 | Layer 6 to 4 on-centre with a W+ off-surround; attention to layer 6 only; no sigmoid on the 6-to-4 path | Superseded for the circuit by RG01; four constants differ from the 2001 print (S02 §9.3) | Not the circuit built | S02 §2 row 18; S14 §2 row 15 |
-| Grossberg and Williamson, developmental model | 2001 | 1.12.304 | H, T+, T-, W+, W- learned from zero (eqs 29 to 40); adult circuit eqs 20 to 26, Gamma 0.1 | Source of the kernels and T matrices that RG01 cites (S02 §2 row 17) | Learning laws not built | S02 §2 row 17 |
+| Grossberg and Williamson, developmental model (TR 1998, 1.12.459; article 2001, 1.12.304) | 2001 | 1.12.304 | H, T+, T-, W+, W- learned from zero (eqs 29 to 40); adult circuit eqs 20 to 26, Gamma 0.1 | Source of the kernels and T matrices that RG01 cites (S02 §2 row 17) | Learning laws not built | S02 §2 row 17 |
 | Raizada and Grossberg, LAMINART | 2001 | 1.12.354 | Attention to layer 2/3 (eqs 20, 21); Hill sigmoid on the layer 6 to 4 path (eq 16); V2 layers 6 and 4 (eqs 22, 23); printed T matrices | Adds attention and the sigmoid to 1.12.422; eq 22 replaces the alpha C term that the text calls "identical" (S02 §9.1; S14 §9 item 5) | Circuit built; V2 layer 2/3 not built (S02 §2 row 19; S14 §10 item 8) | S01 §2 row 6; S02 §2 row 19; S14 §2 row 16 |
 | Yazdanbakhsh and Grossberg, LAMINART with delays | 2004 | 1.12.298 | Synaptic delay 1 ms and axonal 2 ms per unit; eqs 1 to 6 with interneurons; eta+ 0.15, gamma 0.6 | Places layer 6 behind layer 4 interneurons, so the term acts modulatorily (S14 §2 row 18) | Delays and the layer 2/3 interneuron pair not built (S02 §2 row 20) | S02 §2 row 20; S14 §2 row 18 |
 | Hong and Grossberg, BHLAW lightness front end | 2004 | 1.12.306 | Photoreceptor gain A1 to A3; horizontal cells A4 to A8; two-scale contrast A9 to A18; BHLAW anchoring A19 to A31; ON channel only | Simplifies 1.12.383 (S03 §2, paragraph "Direction"); no OFF channel and no LGN stage (S01 §2 row 7) | Lightness package, constants match print (S03 §9.3) | S01 §2 row 7; S03 §2 row 4 |
@@ -83,6 +83,7 @@ The instar and outstar laws come from 1.12.278 and 1.12.286. The ART family foll
 | --- | --- | --- | --- | --- | --- | --- |
 | Cohen and Grossberg, masking field | 1986 | 1.12.303 | Poisson random growth from item set to chunk (eq 1); self-similar growth with conservation of sites (eqs 12, 13); masking field eq 10; g0 = 0.16 | First form of the masking field (S09 §2 row 1) | Not in lamina as such | S09 §2 row 1; S08 §2 row 2 |
 | Cohen, masking fields (appendix form) | 1987 | 1.12.322 | Mass-action appendix A2 to A25; LTM adaptive sharpening (eq 2); structurally stabilized design (figs 14 to 16, no analysis) | g0 = 16 here, against 0.16 in 1986 (S08 §9 item 14); KG14 keeps the growth rule (S09 §2 row 2) | See S09 §8 | S09 §2 row 2; S08 §2 row 4 |
+| Bradski, Carpenter and Grossberg, STORE with decay and repeats (IJCNN) | 1992 | 1.12.256 | STORE with decay B (eq 1); closed-form stored totals and invariance (eqs 3 to 5); WTA repeat selector (eq 6, alpha .01, beta 2.0, gamma 10, theta 50); A = .01 and B = .7 printed together (Fig 5 caption p. 5; sec 4 p. 6) | Eq 1 is the 1994 STORE 2 eq 7; the 1994 paper replaces eq 6 by its eq 24 (S08 §2 row 2a) | Eqs 3 to 5 are a test target for `Kg14Circuit`'s x layer [inferred] (S08 §10 item 8) | S08 §2 row 2a; S09 §10 item 18 |
 | Bradski, Carpenter and Grossberg, STORE | 1994 | 1.12.271 | STORE 0 and 1 (eqs 2, 4, 6); STORE 2 with decay B (eq 7); STORE 3 repeats by winner-take-all (eqs 24 to 26) or position gradient shift (eqs 27 to 32) | STORE 2 is the working memory under KG14 (S08 §2 row 3; S09 §2) | Item store of LIST PARSE; STORE 2 not read (S09 §10 item 18) | S08 §2 row 3; S09 §2 |
 | Grossberg and Pearson, LIST PARSE (TR 2006) | 2006 | 1.12.455 | First full report; motor equations 16 to 22; prints f1 twice (eqs 4, 6) | Numbering runs one higher from eq 6 on than TR 2008 (S08 §9 item 9; S13 §2 row 6) | See S08 §8 | S08 §2 row 5; S13 §2 row 6 |
 | Grossberg and Pearson, LIST PARSE (TR 2008) | 2008 (manuscript; catalog Psych Rev) | 1.12.398 | 21 equations with Table 3; cognitive side eqs 1 to 14; motor equations 15 to 21 (S13) | The reference version for the code (S08 §2 para. after table; S13 §2 row 7) | Built with departures (S08 §8) | S08 §2; S13 §2 row 7 |
@@ -98,7 +99,8 @@ The instar and outstar laws come from 1.12.278 and 1.12.286. The ART family foll
 | Model | Year | Tumbler | What it added | Change from predecessor | Lamina | Document |
 | --- | --- | --- | --- | --- | --- | --- |
 | Grossberg, processing of expected and unexpected events | 1982 | 1.12.366 | Gated dipole with transmitter gates; expectation E = S Z; rebound threshold; drive representation; sigmoid signal | Its transmitter gate is in words only; later printed gates replace it (S10 §2 row 2) | Not built | S10 §2 row 2 |
-| CogEM originals (Grossberg 1971 to 1975; Grossberg and Schmajuk 1987) | 1971 to 1987 | not held | Conditioned reinforcer; incentive; gated dipole | Basis of 1.12.366 and 1.12.395 (S10 §2 row 1) | Not in store | S10 §2 row 1; S10 §10 item 1 |
+| CogEM originals (Grossberg 1971 to 1975; Grossberg and Levine 1987) | 1971 to 1987 | not held | Conditioned reinforcer; incentive; gated dipole | Basis of 1.12.366 and 1.12.395 (S10 §2 row 1) | Not in store | S10 §2 row 1; S10 §10 item 1 |
+| Grossberg and Schmajuk, the READ circuit | 1987 | 1.12.369 (1.12.370 a second scan) | Recurrent gated dipole with printed constants (eqs 4 to 17); transmitter dy/dt = B(1 - y) - C S y, mu = 0 (eq 2); conditioned reinforcer LTM gated by S_k (eqs 14, 15) | The dipole and transmitter forms that 1.12.366 and 1.12.395 restate | Not built; every term is a kit term, the assembly is G15 | S10 §2 row 1a; S10 §10 item 1 |
 | Brown, Bullock and Grossberg, basal ganglia and unexpected rewarding cues | 1999 | 1.12.412 | Striosomal spectral timing with D and D-bar; N+ and N- as reward signals; PPTN and SNc | Incorporated in words into MOTIVATOR (S10 §2 row 3); eq 13 gives LTP and LTD, not LTP alone (S11 §9.2 item 13) | Not built | S10 §2 row 3; S11 §2 row 5 |
 | Brown, Bullock and Grossberg, TELOS | 2003 (title page); 2004 in other extracts | 1.12.388 | Direct and indirect SPN gating of the FEF plan layer and the thalamus; N and N-bar; learning rules eqs 52 to 56 | Revision of TR 2000-023 with a short version (S10 §2 row 4) | Not built | S10 §2 row 4; S13 §5.5 |
 | Dranias, Grossberg and Bullock, MOTIVATOR | 2007 | 1.12.395 | Habituative transmitters; D1 and D2 gated LTM; PPTN and SNc; adaptively timed SD cells; LH gated dipole; FEF race | No held paper replaces it; the companion article of 2008 is not held (S10 §10 item 2) | Not built | S10 §2 row 5 |
@@ -140,21 +142,20 @@ The LIST PARSE motor side (TR 2008, eqs 15 to 21) is in section 1.3, and lisTELO
 
 ### 2.1 Counts
 
-There are 116 extracts in `papers/`. Each one is cited by at least one subsystem document, and each is cited in sections 1 to 8 of at least one document, so none is cited only from sections 9 and 10. The count is the number of lines of the document that contain the tumbler string (grep -c), including the lineage tables and the correction lists. A line with two occurrences counts once: for 1.12.398 in S14 there are 15 such lines and 17 occurrences. The subsystem list for each extract is in section 2.2.
+There are 127 extracts in `papers/`: the 116 of the first pass and eleven added on 2026-12-15 (1.12.256, 1.12.262, 1.12.272, 1.12.316, 1.12.326, 1.12.344, 1.12.369, 1.12.380, 1.12.459, 1.89.4, 1.89.38). Each one is cited by at least one subsystem document. Each of the first 116 is cited in sections 1 to 8 of at least one document; three of the eleven are cited only from sections 9 and 10, because they answer open items and add no model to a lineage: 1.12.262 (S07 §10 item 2, S12 §10 item 11, S15 §10 item 7), 1.12.316 and 1.89.38 (S09 §10 item 15). The count is the number of lines of the document that contain the tumbler string (grep -c), including the lineage tables and the correction lists. A line with two occurrences counts once: for 1.12.398 in S14 there are 15 such lines and 17 occurrences. The subsystem list for each extract is in section 2.2.
 
-Forty-seven extracts are cited by one subsystem document only. They are 1.12.244, 1.12.246, 1.12.254, 1.12.281, 1.12.285, 1.12.286, 1.12.287, 1.12.292, 1.12.304, 1.12.320, 1.12.324, 1.12.327, 1.12.329, 1.12.340, 1.12.359, 1.12.363, 1.12.366, 1.12.371, 1.12.376, 1.12.382, 1.12.384, 1.12.387, 1.12.392, 1.12.397, 1.12.403, 1.12.408, 1.12.413, 1.12.414, 1.12.436, 1.12.438, 1.12.440, 1.12.476, 1.12.501, 1.12.509, 1.12.513, 1.12.515, 1.12.516, 1.12.518, 1.12.520, 1.12.531, 1.12.532, 1.12.548, 1.12.556, 1.12.571, 1.12.574, 1.12.589 and 1.89.34. Thirty-six are cited by two documents, 18 by three, and the rest by four or more.
+Forty-eight extracts are cited by one subsystem document only. They are 1.12.244, 1.12.246, 1.12.254, 1.12.281, 1.12.285, 1.12.286, 1.12.287, 1.12.292, 1.12.304, 1.12.316, 1.12.320, 1.12.324, 1.12.327, 1.12.329, 1.12.340, 1.12.359, 1.12.363, 1.12.366, 1.12.371, 1.12.376, 1.12.382, 1.12.384, 1.12.387, 1.12.392, 1.12.397, 1.12.403, 1.12.408, 1.12.413, 1.12.436, 1.12.438, 1.12.440, 1.12.476, 1.12.501, 1.12.509, 1.12.513, 1.12.515, 1.12.516, 1.12.518, 1.12.520, 1.12.531, 1.12.532, 1.12.548, 1.12.556, 1.12.571, 1.12.574, 1.12.589, 1.89.34 and 1.89.38. Forty-five are cited by two documents, 18 by three, and the remaining 16 by four or more. The counts were regenerated on 2026-12-15 with the same line count, which reproduces the first pass's 47, 36 and 18 on the committed subsystem documents.
 
 Tumblers that the subsystem documents cite but that have no extract in `papers/`:
 
 | Tumbler | Cited in | What the documents say |
 | --- | --- | --- |
-| 1.12.272 | S09 §10 item 16; S15 §9 item 5 | Cohen and Grossberg 1983, the Liapunov source; not held (S15 §2) |
 | 1.12.297 | S08 §9 item 15 | Cohen and Grossberg 1984a, as given by 1.12.303 §8; not held, tumbler unresolved |
-| 1.12.316 | S09 §10 item 15 | Grossberg and Kazerounian 2016, the TRACE reply; not held |
-| 1.12.344 | S02 §9.5; S14 §2 row 17, §9 item 22, §10 item 5 | Catalog copy of the Raizada and Grossberg 2003 Cerebral Cortex article; no extract. S02 calls it a possible duplicate of 1.12.500 |
+| 1.12.370 | S10 §2 row 1a, §10 item 1 | A second scan of Grossberg and Schmajuk 1987, held as 1.12.369 (`papers/1.12.369.md` §9) |
 | 1.12.372 | S14 §9 item 22 | Ames and Grossberg 2008, speaker normalisation; not relevant to the stack |
 | 1.12.461 | S02 §9.5; S14 §9 item 10 | Alias of 1.12.500 |
 | 1.12.462 | S01 §9 item 28; S03 §9.3 item 3 | Wrong tumbler for HG04; correct is 1.12.306 |
+| 1.12.528 | S02 §9; S14 §2 (Raizada and Grossberg 2003 row) | A second copy of the 2001 technical report held as 1.12.500 |
 
 ### 2.2 Extract index
 
@@ -163,7 +164,10 @@ Every extract in `papers/`, sorted by tumbler, with the subsystem documents that
 | 1.12.244 | Carpenter 2003, Distributed Prediction and Hierarchical Knowledge Discovery by A... | S06 (5) |
 | 1.12.246 | Melton, Brito da Silva, Petrenko and Wunsch 2025, Deep ARTMAP | S06 (3) |
 | 1.12.254 | Carpenter 1992, Fuzzy ARTMAP for incremental learning of analog maps | S06 (13) |
+| 1.12.256 | Bradski, Carpenter and Grossberg 1992, Working memories for storage and recall of arbitrary temporal sequences (IJCNN; STORE with decay and repeats) | S08 (3), S09 (1) |
+| 1.12.262 | Gorchetchnikov, Versace and Hasselmo 2005, a model of STDP based on spatially and temporally local information | S07 (2), S12 (1), S15 (1) |
 | 1.12.271 | G. Bradski, G. A. Carpenter, S. Grossberg 1994, STORE working memory networks | S08 (19), S09 (2) |
+| 1.12.272 | Cohen and Grossberg 1983, Absolute stability of global pattern formation and parallel memory storage by competitive neural networks | S09 (2), S15 (10) |
 | 1.12.275 | Carpenter, Grossberg and Rosen 1991, Fuzzy ART | S06 (15), S07 (7) |
 | 1.12.278 | Grossberg 1976, adaptive pattern classification and universal recoding I | S01 (6), S08 (2), S09 (1), S10 (1), S14 (1), S15 (9) |
 | 1.12.281 | Pinna and Grossberg 2005, watercolor illusion and neon color spreading | S03 (1) |
@@ -173,17 +177,19 @@ Every extract in `papers/`, sorted by tumbler, with the subsystem documents that
 | 1.12.292 | Georgiopoulos, Fernlund, Bebis, Heileman 1996, Order of Search in Fuzzy ART and ... | S06 (4) |
 | 1.12.298 | Yazdanbakhsh and Grossberg 2004, Fast synchronization of perceptual grouping in ... | S02 (4), S14 (16), S16 (1) |
 | 1.12.301 | Grossberg 2021, a canonical laminar neocortical circuit | S01 (5), S02 (2), S05 (6), S14 (19) |
-| 1.12.302 | Grossberg and Kazerounian 2011, cARTWORD | S08 (5), S09 (23), S14 (19), S15 (18), S16 (2) |
+| 1.12.302 | Grossberg and Kazerounian 2011, cARTWORD | S08 (5), S09 (24), S14 (19), S15 (18), S16 (2) |
 | 1.12.303 | Cohen & Grossberg 1986, speech and language coding (masking field precursor) | S08 (16), S09 (12) |
 | 1.12.304 | Grossberg and Williamson 2001, horizontal and interlaminar development | S02 (10) |
 | 1.12.306 | Hong and Grossberg 2004, achromatic and chromatic surface representation | S01 (46), S03 (5), S08 (1) |
 | 1.12.310 | Gorchetchnikov and Grossberg 2007, Space, time and learning in the hippocampus | S11 (7), S12 (19) |
 | 1.12.311 | Grossberg, Boardman and Cohen 1997, Neural dynamics of variable-rate speech categorization | S06 (2), S07 (6), S09 (17), S10 (2), S15 (9) |
 | 1.12.315 | Carpenter 1991, ARTMAP | S06 (2), S07 (5) |
+| 1.12.316 | Grossberg and Kazerounian 2016, Phoneme restoration and empirical coverage of IA and ART models (reply to Magnuson) | S09 (1) |
 | 1.12.319 | Paine, Grossberg and Van Gemmert 2004, AVITEWRITE quantitative evaluation | S11 (12), S13 (8), S15 (1) |
 | 1.12.320 | Grossberg 2007, Consciousness CLEARS the Mind | S14 (14) |
-| 1.12.322 | Cohen 1987, Masking fields | S08 (7), S09 (23), S15 (8) |
+| 1.12.322 | Cohen 1987, Masking fields | S08 (7), S09 (23), S15 (9) |
 | 1.12.324 | Grossberg, Govindarajan, Wyse and Cohen 2004, ARTSTREAM | S09 (11) |
+| 1.12.326 | Grossberg 1978, Communication, memory, and development | S08 (2), S15 (2) |
 | 1.12.327 | Grossberg 2020, A Path Toward Explainable AI | S13 (4) |
 | 1.12.329 | Grossberg 2009, ARTSCENE natural scene classification | S06 (19) |
 | 1.12.330 | Kazerounian & Grossberg 2014, real-time learning of list chunks | S07 (6), S08 (30), S09 (32), S10 (1), S14 (2), S15 (25) |
@@ -194,7 +200,8 @@ Every extract in `papers/`, sorted by tumbler, with the subsystem documents that
 | 1.12.340 | Pack 2001, smooth pursuit and motion perception in MST | S05 (14) |
 | 1.12.341 | Grossberg 2019, The Embodied Brain of SOVEREIGN2 | S10 (9), S12 (11), S13 (2) |
 | 1.12.343 | Grossberg 2021, Adaptively Timed Learning | S11 (14), S15 (2) |
-| 1.12.348 | Grossberg and Versace 2008, SMART | S07 (9), S14 (45), S16 (1) |
+| 1.12.344 | Grossberg 2007, Towards a unified theory of neocortex (TR CAS/CNS-2006-008; catalogued as Raizada and Grossberg 2003) | S02 (2), S14 (7) |
+| 1.12.348 | Grossberg and Versace 2008, SMART | S07 (9), S10 (1), S14 (45), S16 (1) |
 | 1.12.349 | Grossberg and Merrill 1992, adaptively timed reinforcement learning | S10 (1), S11 (49), S12 (1), S15 (1) |
 | 1.12.351 | Grossberg 2021, Attention: multiple types, brain resonances, psychological funct... | S06 (9), S09 (1), S10 (10), S13 (4), S14 (8), S15 (3), S16 (1) |
 | 1.12.353 | Grossberg, Yazdanbakhsh 2005, laminar cortical dynamics of 3D surface perception | S03 (2), S04 (12) |
@@ -204,14 +211,16 @@ Every extract in `papers/`, sorted by tumbler, with the subsystem documents that
 | 1.12.360 | Grossberg and Mingolla 1985, boundary completion and neon colour spreading | S02 (5), S03 (2) |
 | 1.12.363 | Bullock and Grossberg 1988, VITE | S13 (25) |
 | 1.12.364 | Grossberg 1987, Binocular theory of 3-D form, color and brightness | S02 (1), S03 (2), S04 (4) |
-| 1.12.366 | Grossberg 1982, Processing of expected and unexpected events during conditioning... | S10 (8) |
+| 1.12.366 | Grossberg 1982, Processing of expected and unexpected events during conditioning... | S10 (9) |
 | 1.12.367 | Grossberg 1988, Nonlinear Neural Networks | S13 (10), S15 (18) |
 | 1.12.368 | Grossberg 2021, Learning Maps to Navigate Space | S11 (7), S12 (31), S13 (2) |
+| 1.12.369 | Grossberg and Schmajuk 1987, Neural dynamics of attentionally modulated Pavlovian conditioning (READ; catalogued as Grossberg and Levine) | S10 (5), S11 (1) |
 | 1.12.371 | Grossberg 2002, Thalamocortical dynamics of the McCollough effect | S14 (2) |
 | 1.12.373 | Grossberg 2013, Adaptive Resonance Theory | S01 (4), S08 (13), S09 (1), S10 (16), S11 (8), S12 (15), S13 (2), S14 (12), S15 (8), S16 (1) |
 | 1.12.376 | Grossberg 2021, How We See and Recognize Object Motion | S05 (14) |
 | 1.12.379 | Grossberg 2018, desirability, availability, credit assignment, category learning... | S08 (7), S10 (12), S13 (2), S15 (2) |
-| 1.12.381 | Franklin and Grossberg 2016, nSTART | S10 (12), S11 (34), S15 (1) |
+| 1.12.380 | Grossberg 1980, How does a brain build a cognitive code? | S07 (4), S15 (2) |
+| 1.12.381 | Franklin and Grossberg 2017, nSTART | S10 (12), S11 (34), S15 (1) |
 | 1.12.382 | Grossberg, Mingolla and Viswanathan 2001, motion integration and segmentation wi... | S05 (52) |
 | 1.12.383 | Grossberg 2006, surface lightness, anchoring and filling-in | S01 (20), S03 (7) |
 | 1.12.384 | Berzhanskaya 2007, 3D FORMOTION laminar form and motion | S05 (62) |
@@ -220,7 +229,7 @@ Every extract in `papers/`, sorted by tumbler, with the subsystem documents that
 | 1.12.389 | Grossberg and Myers 2000, ARTWORD | S07 (3), S09 (17), S15 (10) |
 | 1.12.392 | Fazl 2009, ARTSCAN, view-invariant object category learning with attentional shr... | S06 (21) |
 | 1.12.394 | Grossberg 2021, From Seeing and Reaching to Hearing and Speaking | S08 (5), S13 (5) |
-| 1.12.395 | Dranias, Grossberg and Bullock 2007, MOTIVATOR value systems | S08 (1), S10 (20) |
+| 1.12.395 | Dranias, Grossberg and Bullock 2007, MOTIVATOR value systems | S08 (1), S10 (21) |
 | 1.12.396 | Grossberg and Seidman 2006, Neural dynamics of autistic behaviors | S07 (8), S11 (10) |
 | 1.12.397 | Grossberg, Swaminathan 2004, slanted and curved 3D surfaces and 2D images | S04 (8) |
 | 1.12.398 | Grossberg and Pearson 2008, LIST PARSE | S08 (51), S13 (21), S14 (15), S15 (6), S16 (1) |
@@ -231,13 +240,14 @@ Every extract in `papers/`, sorted by tumbler, with the subsystem documents that
 | 1.12.409 | Fiala, Grossberg and Bullock 1996, mGluR timing in Purkinje cells | S11 (19), S12 (1) |
 | 1.12.412 | Brown, Bullock and Grossberg 1999, basal ganglia and unexpected rewarding cues | S08 (1), S10 (8), S11 (15) |
 | 1.12.413 | Cohen, Grossberg and Wyse 1995, SPINET pitch | S09 (12) |
-| 1.12.414 | Grossberg 2007, Towards a unified theory of neocortex | S14 (12) |
+| 1.12.414 | Grossberg 2007, Towards a unified theory of neocortex | S02 (1), S14 (13) |
 | 1.12.422 | Grossberg and Raizada 2000, contrast-sensitive grouping and object-based attention in V1 | S02 (9), S14 (4) |
 | 1.12.436 | Grossberg, Howe 2003, A laminar cortical model of stereopsis and three-dimension... | S04 (8) |
-| 1.12.437 | Fang 2009, From stereogram to surface | S03 (5), S04 (23) |
+| 1.12.437 | Fang 2009, From stereogram to surface | S03 (5), S04 (24) |
 | 1.12.438 | Cao and Grossberg 2012, spiking 3D LAMINART (sLAMINART) | S04 (10) |
 | 1.12.440 | Ross 2000, Visual cortical mechanisms of perceptual grouping | S02 (8) |
 | 1.12.455 | Grossberg and Pearson 2006, LIST PARSE laminar working memory and motor sequenci... | S08 (14), S13 (9) |
+| 1.12.459 | Grossberg and Williamson 1998, horizontal and interlaminar development (technical report) | S02 (3), S14 (1) |
 | 1.12.469 | Grossberg and Todorovic 1988, 1-D and 2-D brightness | S01 (16), S03 (4) |
 | 1.12.472 | Gove, Grossberg & Mingolla 1995, Brightness perception, illusory contours and co... | S01 (28), S02 (4), S03 (2) |
 | 1.12.476 | Léveillé, Versace and Grossberg 2010, spiking laminar bipole grouping | S14 (13) |
@@ -270,12 +280,14 @@ Every extract in `papers/`, sorted by tumbler, with the subsystem documents that
 | 1.12.585 | Boardman 1999, PHONET | S06 (1), S07 (5), S09 (13), S10 (1) |
 | 1.12.589 | McLoughlin and Grossberg 1996, Cortical computation of stereo disparity | S04 (6) |
 | 1.89.2 | Bullock, Grossberg and Guenther 1992, DIRECT | S13 (7), S15 (7) |
-| 1.89.21 | Carpenter and Grossberg 1987, ART 1 | S06 (10), S07 (10), S15 (12) |
+| 1.89.4 | Averbeck, Chafee, Crowe and Georgopoulos 2002, Parallel processing of serial movements in prefrontal cortex | S08 (2), S10 (1) |
+| 1.89.21 | Carpenter and Grossberg 1987, ART 1 | S06 (10), S07 (12), S15 (12) |
 | 1.89.22 | Carpenter and Grossberg 1990, ART 3 hierarchical search | S06 (13), S07 (7), S15 (10) |
 | 1.89.23 | Carpenter 1997, distributed ART (dART) | S06 (17), S15 (8) |
 | 1.89.25 | Carpenter and Grossberg 1987, ART 2 | S06 (17), S07 (5), S09 (3), S15 (11) |
 | 1.89.34 | Bullock and Grossberg 1991, FLETE and VITE, speed and force rescaling | S13 (9) |
 | 1.89.35 | Carpenter, Grossberg, Markuzon, Reynolds, Rosen 1992, Fuzzy ARTMAP | S06 (7), S07 (5) |
+| 1.89.38 | Magnuson 2015, Phoneme restoration and empirical coverage of interactive activation and adaptive resonance models | S09 (1) |
 
 ## 3. Lineage statements that differ between subsystem documents
 
@@ -304,7 +316,7 @@ Each row gives the two statements, with locators, and whether an extract settles
 | Layer 6 to layer 4 form in YG04 and RG01 | S14 §9 item 12: YG04 puts the layer 6 term inside the layer 4 bracket with the LGN term; RG01 puts it in a bracket with C and uses the m path as inhibition. | S16 §2.3 table: both are "modulatory by statement"; RG01's regime rests on unprinted off-surround values. | Both claims hold for their own papers; the two forms are not the same term. |
 | 3D ARTSCAN obligate constants | S04 §2.2 row 22: 1.12.527 reuses the obligate constants of 1.12.387. | S04 §9 item 9: 1.12.527 eq 33 prints its own constants and does not cite 1.12.387. | Internal to S04. The printed values agree; the citation does not. |
 | Cohen and Grossberg 1984a tumbler | S08 §9 item 15: the tumbler is 1.12.297, as 1.12.303 §8 gives it. | S01 §9 item 36 and S03 §9.4 item 6: the 1.12.339 extract names 1.12.306, which is HG04. | 1.12.297 is the only candidate that is not HG04; 1.12.306 is wrong. Not held. |
-| Identity of 1.12.344 | S02 §9.5: possibly a second copy of the 1.12.500 title. | S14 §2 row 17 and §9 item 22: the catalog copy of the Raizada and Grossberg 2003 article. | Unsettled: papers/1.12.344.md does not exist, so no header settles it. Both S02 and S14 rest on the catalog entry, which is not in this store. |
+| Identity of 1.12.344 | S02 §9.5: possibly a second copy of the 1.12.500 title. | S14 §2 row 17 and §9 item 22: the catalog copy of the Raizada and Grossberg 2003 article. | Settled by the extract: 1.12.344 is Grossberg 2007, "Towards a unified theory of neocortex" (TR CAS/CNS-2006-008), a revision of 1.12.414; the catalog title is wrong and the 2003 article is not held (`papers/1.12.344.md` §1; S02 §9; S14 §9 item 22). |
 | Catalog title of 1.89.34 | S13 §2 row 3 and §9 item 3: the PDF is Bullock and Grossberg 1991. | Catalog title "Grossberg and Kuperstein 1986". | Catalog error; the PDF governs. |
 | Corticogeniculate feedback sign | S01 §10 item 2: Gove et al. call the streams excitatory (p. 1031); RG01 has an excitatory on-centre and an inhibitory off-surround. | Sillito et al. 1994 is the held-out data source. | Open. S01 §10 item 2 records the sign as unsettled. |
 | Pooled signal M and the rectifier | S01 §9 item 16: the rectifier in HG04 A18 is present in LightnessFrontEnd. | S03 §9.2 item 1: the code has Math.max at lines 94 and 123. | Settled in favour of the code. |
@@ -320,7 +332,7 @@ Each row gives the two statements, with locators, and whether an extract settles
 | Chunk gate source | README §0.1 (GK11): "Grossberg and Kazerounian 2011, the source of the chunk gate equations". | 1.12.330 (KG14, 2014) eq 7 holds the habituative gate Z_i (S07 §2 row 21; S09 §2). 1.12.302 (2011) holds the cARTWORD gate (S09 §2 row 8). | Unsettled which paper the README means. |
 | ART 3 status | README §0.1: ART 3 "(inferred)". | 1.89.22 is held: Carpenter and Grossberg 1990, ART 3 hierarchical search (the title line reads Carpenter 1990). | Settled: held and read (S06 §2 row 3). |
 | Bastos 2012 and Douglas and Martin 2004 | README known gaps: "not read". | Extracts 1.12.504 and 1.12.503 are held; S14 and S16 cite them. | Settled that extracts exist; whether they were read in full is not checked here. |
-| Layer 2/3 bipole source | README §1.1 cites "Raizada and Grossberg 2003" as a printed source. | No extract (1.12.344 is absent; S02 §10 and S14 §10 item 7 ask for it). | Unsettled: the README's source is not in the store. |
+| Layer 2/3 bipole source | README §1.1 cites "Raizada and Grossberg 2003" as a printed source. | The 2003 article is not held. 1.12.344 (Grossberg 2007) Fig 6 caption, p. 19, states the bipole rule in words, reprinted from Grossberg and Raizada 2000, with no equation (`papers/1.12.344.md` §6). | Partly settled: the rule in words is printed in the held set; the 2003 caption the README cites is unchecked (O11). |
 | Planes per simulation | README §1.7: "The number of planes per simulation is not printed". | S04 §2.1 reads the plane counts from the prints: 1.12.353 two, 1.12.437 three, 1.12.438 five. | Conflicting: the README says not printed; the stack reads a count per paper. |
 | Grossberg and Raizada 2000 | README §1.2 and §1.1 cite "Grossberg and Raizada 2000" for layers 5 and 1. | 1.12.422 full reference: Grossberg and Raizada 2000, contrast-sensitive grouping (the title line reads Grossberg 2000). The 1999 technical report is not held. | Settled by the full reference: the README's two authors are right. |
 | Grossberg and Myers 2000 | README §1.7 cites Figure 11A of Grossberg and Myers 2000 for the 100 to 200 ms timescale. | 1.12.389 header: Grossberg and Myers 2000, ARTWORD; S09 §10 item 12 says only the technical report is held. | Header gives the year; the timescale figure is not checked. |
@@ -336,7 +348,6 @@ Each row lists one paper (deduplicated across the subsystem section 10 lists and
 | Sillito, Jones, Gerstein and West 1994, Nature 369 | No open copy (missing-papers §1) | S01, S14 | Sign and layer of corticogeniculate feedback; S01 decision 2 | S01 §10 item 2; S14 §10 item 9 |
 | Montero 1990 | No T3 presence check | S01 | Excitatory sign of the corticogeniculate feedback | S01 §10 item 9 |
 | Cohen and Grossberg 1984 (Percept Psychophys 36) | Not held; tumbler unresolved | S03, S01, S08 | Chromatic FIDO equation; origin of the feature contour and diffusion filling-in; 1984a tumbler | S03 §10 item 5; S01 §10 item 9; S08 §9 item 15 |
-| Cohen and Grossberg 1983 (1.12.272) | Not held | S09, S15 | Lyapunov function for the masking field's stability | S09 §10 item 16; S15 §9 item 5; S15 §10 item 3 |
 | Grossberg and McLoughlin 1997 (in press) and Francis and Grossberg 1996 | Not held; Grossberg and McLoughlin is "not recorded" in missing-papers §1 | S03, S04, S05 | FACADE mathematics; the depth-indexed equations of 1.12.491 | S03 §10 item 9; S05 §10 item 3 |
 | Grossberg and Hong 2006 journal print of 1.12.383 | Not held | S01, S03 | tau_H (A47); phi_z; A27 to A32 layout; BHCAW anchoring | S01 §10 item 5; S03 §10 items 1 and 3 |
 | Fang and Grossberg 2009 print of 1.12.437 | Only the 2007 preprint is held | S03, S04 | phi_z; integration method (Euler against steady state); the time scale | S03 §10 items 1, 2, 7; S04 §10 item 5 |
@@ -346,8 +357,7 @@ Each row lists one paper (deduplicated across the subsystem section 10 lists and
 | Grossberg, Srinivasan and Yazdanbakhsh 2011, V1 to V2 absolute-to-relative transform | No tumbler; not in the store as far as checked | S04 | The side signal of the 3D LAMINART ownership account | S04 §10 item 4 |
 | Smallman and McKee 1995 | Not held | S04 | Acceptance target for the first build test | S04 §10 items 9, 10 |
 | Thomas et al. 2002; Zhou et al. 2000; Ohzawa, DeAngelis and Freeman 1990; Poggio and Fischer 1977; Fleet, Wagner and Heeger 1996 | Not held | S04 | Acceptance targets for border ownership and disparity tuning | S04 §10 item 9 |
-| Raizada and Grossberg 2003 (Cerebral Cortex 13) | 1.12.344 is the catalog copy; no extract | S02, S14 | Attention Gaussian formula and normalisation; Fig 6 data; V2 layer 2/3 equations | S02 §10 item 3 (attention); S14 §10 items 5, 7 |
-| Grossberg and Williamson 1998 technical report (or the 2000 developmental model) | Not held | S02 | H at K = 2 across orientations; cross-orientation kernels | S02 §10 item 1 |
+| Raizada and Grossberg 2003 (Cerebral Cortex 13) | Not held; 1.12.344, catalogued under this title, is Grossberg 2007 | S02, S14 | Attention Gaussian formula and normalisation; Fig 6 data; V2 layer 2/3 equations | S02 §10 item 3 (attention); S14 §10 items 5, 7 |
 | Grossberg and Huang 2009 and Li 1998 | Not held; 1.12.329 (ARTSCENE, Journal of Vision 2009) may be the Grossberg and Huang paper [inferred] | S02 | ALONG_RATIO = 3 and POOL_RADIUS = 2 | S02 §10 item 5 |
 | Raw kernel or digitised data for RG01 Figs 7 and 8 | Images only | S02, S14 | W+, W- and H values; sign of the layer 6 to 4 net | S02 §10 item 4; S14 §10 item 1 |
 | Chey, Grossberg and Mingolla 1997 and 1998 | Not held; 1.12.384 and 1.12.382 cite them | S05 | Transient stage; multi-scale short-range threshold; speed tuning | S05 §10 item 2 |
@@ -359,17 +369,14 @@ Each row lists one paper (deduplicated across the subsystem section 10 lists and
 | Amis and Carpenter 2007 (Default ARTMAP 2) | Not held as a document | S06 | ARTSCENE classifier; journal version may differ | S06 §10 item 4 |
 | Chang, Grossberg and Cao 2014 (ARTSCENE Search); Huang and Grossberg 2010; Brown and Denney 2007 | Not held | S06 | ARTSCENE Search; reaction-time data behind the ARTSCAN family | S06 §10 item 5 |
 | Carpenter, Milenova and Noeske 1998 (dARTMAP); Carpenter 1994a, 1994b | Not held | S06 | dARTMAP map-field parameters; distributed instar and outstar laws of dART | S06 §10 item 3; S15 §2 |
-| Grossberg 1980, Psych Review 87 | Not held | S06, S07 | The ART lineage claim that SMART cites | S06 §10 item 1 (noted as in S06 list); S07 §10 item 1 |
-| Gorchetnikov, Versace and Hasselmo 2005a | Not held | S07 | Derivation of the STDP window of SMART eq 6 | S07 §10 item 2 |
 | Grossberg and Stone 1986; Carpenter and Grossberg 1991, 1993; Carpenter et al. 1992; Banquet and Grossberg 1987 | Not held | S07 | Match tracking and the ART lineage in S07 | S07 §10 item 3 |
 | Proof that layer 4 reset favours weakly active cells (cited to Grossberg and Seidman 2006) | Not in either held text | S07 | Whether SMART's selective reset has a proof | S07 §9 item 20 |
 | Grossberg and Repin 2003 (SpaN) | No tumbler | S08, S12 | Onset and count equations (A1 to A6) of RankMap and lisTELOS counting | S08 §2 row 12; S08 §10 item 7; S12 §1 |
-| Grossberg 1978a, 1978b | Not held | S08 | Item-level STM dynamics and the LTM invariance principle | S08 §10 item 8 |
-| Bradski, Carpenter and Grossberg 1992 (STORE 1, Neural Computation 4) | Not held | S08 | STORE 1 item dynamics | S08 §10 item 8 |
+| Grossberg 1978, "A theory of human memory" (Progress in Theoretical Biology 5:233-374), and the other 1978 item-and-order work cited with it (title not recorded in the held extracts) | Not held. 1.12.326, catalogued under the first title, is the companion chapter "Communication, memory, and development" | S08 | Item-level STM dynamics and the LTM invariance principle | S08 §10 item 8 |
+| Bradski, Carpenter and Grossberg 1992 (STORE 1, Neural Computation 4:270-286) | Not held. 1.12.256 is the authors' 1992 IJCNN paper (STORE 2 with a repeat selector), not STORE 1 | S08 | STORE 1 item dynamics | S08 §10 item 8 |
 | Grossberg 2022 music chunk (chunk dabc72b0) | No tumbler in S08; 1.12.403 is held and extracted by S11 | S08 | Sequence statements; whether 1.12.403 is the same chunk [inferred] | S08 §2 row 13; S08 §10 item 14; S11 §2 row 13 |
-| Averbeck et al. 2002, 2003a, 2003b; Histed and Miller 2006; Henson et al. 1996; Tan and Ward 2000; Murdock 1961, 1962; Page and Norris 1998; Cowan 1999 | Not held | S08 | Data behind LIST PARSE Figs 6 to 10 and the Silver Figs 12 to 16 | S08 §10 item 17 |
+| Averbeck et al. 2003a, 2003b; Histed and Miller 2006; Henson et al. 1996; Tan and Ward 2000; Murdock 1961, 1962; Page and Norris 1998; Cowan 1999 | Not held | S08 | Data behind LIST PARSE Figs 6 to 9 and the Silver Figs 12 to 16 (Averbeck et al. 2002, behind Fig 10, is held as 1.89.4) | S08 §10 item 17 |
 | Grossberg and Pearson 2008, the published Psych Review article | Not held; TR 2008 is held | S08, S14 | Journal pagination (code cites pages 096 to 098); the human and monkey b and the noise reading | S08 §10 items 1, 2; S14 §10 item 12 |
-| Magnuson 2015 (JASA 137) and Grossberg and Kazerounian 2016 (1.12.316) | Not held | S09 | KG14's section 8.13 answer to TRACE | S09 §10 item 15 |
 | KG14 supplement or the RDR-094 calibration record | Not held | S08, S09 | E, F, H and L of KG14 (calibrated in Kg14Params.CHOSEN) | S08 §10 item 10; S09 §10 item 1 |
 | KG14 authors' code | Not held | S08, S09 | Eq 8 at abs(J) = 1; the eq 11 branch for c_j <= 0.2 with commitment to J; the feedforward off-surround | S08 §9 items 17 to 18; S09 §10 items 2, 3 |
 | cARTWORD authors' code | Not held | S09 | Eq 14 and eq 17 placement of the self-excitation gate; the input amplitude (0.1 or 0.05) | S09 §10 items 6 to 8 |
@@ -377,8 +384,8 @@ Each row lists one paper (deduplicated across the subsystem section 10 lists and
 | Grossberg and Myers 2000 (ARTWORD, journal) | Only the 1999 TR is held (1.12.389) | S09 | theta_1 to theta_8 of the response map | S09 §10 item 12 |
 | Grossberg 1973 (quenching threshold); Ellias and Grossberg 1975; Hirsch 1982, 1985 | Not held | S15 | Stability and instar derivations | S15 §10 items 4, 5 |
 | Gaudiano and Grossberg 1991, 1992 | Not held | S10, S15 | Mass-action transmitter term of the gate; whether mu s^2 or a more complex term is printed | S10 §10 item 4; S15 §10 item 6 |
-| Gorchetnikov 2000 (eq A5 cited by kg14/Kg14Gates.java:7) | Not held; 1.12.310 is the 2007 paper | S11, S12, S15 | The habituative gate citation in code | S11 §9.3 item 1; S12 §9 item 21; S15 §10 item 7 |
-| CogEM originals: Grossberg 1971, 1972a, 1972b, 1975; Grossberg and Schmajuk 1987; Grossberg and Levine 1987 | Not held | S10 | Gated dipole transmitter form cited by MOTIVATOR; origin of the habituative law | S10 §10 item 1 |
+| Gorchetchnikov 2000 (eq A5 cited by kg14/Kg14Gates.java:7) | Not held; 1.12.310 is the 2007 paper | S11, S12, S15 | The habituative gate citation in code | S11 §9.3 item 1; S12 §9 item 21; S15 §10 item 7 |
+| CogEM originals: Grossberg 1968, 1971, 1972a, 1972b, 1975; Grossberg and Levine 1987 (Grossberg and Schmajuk 1987 is held as 1.12.369) | Not held | S10 | Gated dipole transmitter form cited by MOTIVATOR; origin of the habituative law | S10 §10 item 1 |
 | Dranias, Grossberg and Bullock 2008 (companion to MOTIVATOR) | Not held | S10 | Base rate B and the decay conflict of MOTIVATOR eqs 8, 9 against 36 to 41 | S10 §10 item 2; S10 §9 item 5 |
 | TELOS on-line appendix (1.12.388, pp. 43 to 45); Brown, Bullock and Grossberg 2000 (short TELOS) and TR 2000-023 | Not held | S10 | Integration step, normalising constant n, learning rate | S10 §10 items 3, 8 |
 | Grossberg and Schmajuk 1989 | Not in T3 (round 1) | S10, S11 | START channel count (80 or 20), unit of time, half-saturation of f(x) | S11 §10 items 1, 3; S10 §10 item 5 |
@@ -388,7 +395,7 @@ Each row lists one paper (deduplicated across the subsystem section 10 lists and
 | Grossberg and Paine 2000 (AVITEWRITE base model) | Not in T3 | S11, S13 | Whether eq 2 of 1.12.319 is a START form; second source of the gain | S11 §10 item 10; S13 §10 item 5 |
 | Grossberg and Pilly (in press), chapter 16 source | Not held | S11, S12 | Constants A, B, C, gamma, eta_m, lambda, mu_m of Fig 16.25; f and g | S11 §10 item 12; S12 §10 items 3, 10 |
 | Pilly and Grossberg 2013 (spiking GridPlaceMap); Grossberg and Pilly 2012 (PLoS Comput Biol) | Not held | S12 | Place-cell area (CA1 or CA3); habituative gate in the population dynamics; dorsoventral gradient | S12 §10 items 1, 2, 3 |
-| Mhatre, Gorchetnikov and Grossberg (GRIDSmap) | Not held | S12 | Its equations; its year | S12 §10 item 7 |
+| Mhatre, Gorchetchnikov and Grossberg (GRIDSmap) | Not held | S12 | Its equations; its year | S12 §10 item 7 |
 | Sargolini et al. 2006; Skaggs et al. 1993, 1996; Langston and Wills supplements; Hafting et al. 2005; Langston et al. 2010; Wills et al. 2010; Barry et al. 2007 | Not held | S12 | Gridness, spatial-information and autocorrelation definitions; rat trajectories | S12 §10 items 5, 13 |
 | ModelDB 148035 (authors' code mirror cited in the design of record) | Not in T3 | S12 | Units and constants A, alpha, beta, lambda_w of 1.12.357 | S12 §10 item 4 |
 | Data mining with ART (2021) | No tumbler; no extract | S12 | Not in this subsystem's list | S12 §10 item 11 |
@@ -413,7 +420,9 @@ Each row lists one paper (deduplicated across the subsystem section 10 lists and
 | Douglas and Martin layer 6 subtypes (eight in area 17) | Not in the held extracts beyond 1.12.503 §6 | S14 | Layer 6 cell classes | S14 §10 item 10 |
 | Missing-papers.md items named by no subsystem section 10 | See missing-papers.md §1 and §2a | none | Stratford et al. 1996; Thomson and Bannister 2003; Palma, Grossberg and Versace 2011; Hupé et al. 1998; Lamme and Roelfsema 2000; Self et al. 2013; Neumann and Sepp 1999; Li 1999; Yen et al. 1999; Carpenter 2001; Markov et al. 2014; Stettler et al. 2002; Angelucci et al. 2002; Li, Piëch and Gilbert 2006; Lee et al. 1998; De Weerd et al. 1998; Kok et al. 2016; Roelfsema 2006; von der Heydt et al. 1984; Briggs and Usrey 2009 (also S01 §9 item 9) | Settles no decision named in a subsystem document; the physiology rows in S14 and S16 are the nearest users |
 
-Missing-papers also records that Kuperstein 1986 and Raizada and Grossberg 2003 (1.12.344) need entries; neither is in the inventory now. S13 §10 item 1 asks for the first. S14 §10 item 5 asks for the second to be acquired.
+Eight rows left this table on 2026-12-15 because their papers are now held and extracted. Cohen and Grossberg 1983 is `papers/1.12.272.md` (eq 21 on p. 818 is the Liapunov function; S15 §4.9). The Grossberg and Williamson 1998 technical report is `papers/1.12.459.md` (Fig 4 settles H at K = 2; S02 §10). Grossberg 1980, "How does a brain build a cognitive code?", is `papers/1.12.380.md` (S07 §10 item 1; the earlier locator to S06 §10 item 1 was wrong, since S06 lists no such item). Gorchetchnikov, Versace and Hasselmo 2005 is `papers/1.12.262.md` (S07 §10 item 2). Magnuson 2015 is `papers/1.89.38.md` and Grossberg and Kazerounian 2016 is `papers/1.12.316.md` (S09 §10 item 15). Averbeck et al. 2002 is `papers/1.89.4.md` (S08 §10 item 17). Grossberg and Schmajuk 1987 is `papers/1.12.369.md` (S10 §10 item 1). Three rows stay with a corrected identity: Grossberg 1978 "A theory of human memory" (1.12.326 is the companion chapter), STORE 1 in Neural Computation (1.12.256 is the IJCNN paper) and Raizada and Grossberg 2003 (1.12.344 is Grossberg 2007).
+
+Missing-papers also records that Kuperstein 1986 and Raizada and Grossberg 2003 need entries; neither is in the inventory now. The 2003 entry named 1.12.344, which is Grossberg 2007 (`papers/1.12.344.md` §1). S13 §10 item 1 asks for the first. S14 §10 item 5 asks for the second to be acquired.
 
 ## 5. Decisions of record
 

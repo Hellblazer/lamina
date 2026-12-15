@@ -6,7 +6,7 @@ Level 2 document. Built from the eleven paper extracts for this subsystem (paper
 
 S11 computes an interval. A population of cells with a spread of response rates learns to peak at the CS-US interval, and the population output gates the learning and attention that follow. The subsystem holds the spectral timing circuit in its START form (Grossberg and Merrill 1992, papers/1.12.349.md), its later extensions nSTART (Franklin and Grossberg 2017, papers/1.12.381.md) and iSTART (Grossberg and Seidman 2006, papers/1.12.396.md), and the biophysical versions of the same population in the cerebellum (Fiala, Grossberg and Bullock 1996, papers/1.12.409.md) and the striosomes of the substantia nigra (Brown, Bullock and Grossberg 1999, papers/1.12.412.md).
 
-The boundary with neighbouring subsystems runs as follows. The drive representation D, the amygdala A and the orbitofrontal stage O are S10. The orienting system that the timing output inhibits is S07, and its reset is S07 too. The cerebellar readout that reaches eye movement is S13. The dopamine signal from the substantia nigra is S16 as a reinforcement signal. The spatial homologue, spectral spacing for grid cells, belongs to S12; it is listed here because the papers present it as the same mechanism. The sensory input S_i comes from S01 or S06 [inferred from papers/1.12.381.md section 7]. The motor model AVITEWRITE (papers/1.12.319.md) carries a spectral component of its own; its equations belong to S13 and appear here only in section 4 to show that they are not the START form.
+The boundary with neighbouring subsystems runs as follows. The drive representation D, the amygdala A and the orbitofrontal stage O are S10. The orienting system that the timing output inhibits is S07, and its reset is S07 too. The cerebellar readout that reaches eye movement is S13. The dopamine signal from the substantia nigra is S10's (specification O56, settled: S10 sec 1 and sec 2 rows 3 and 5); S11 takes it as a learning signal. The spatial homologue, spectral spacing for grid cells, belongs to S12; it is listed here because the papers present it as the same mechanism. The sensory input S_i comes from S01 or S06 [inferred from papers/1.12.381.md section 7]. The motor model AVITEWRITE (papers/1.12.319.md) carries a spectral component of its own; its equations belong to S13 and appear here only in section 4 to show that they are not the START form.
 
 ## 2. Model lineage
 
@@ -14,7 +14,7 @@ The table lists the models in order of publication. The extract column names the
 
 | Order | Model and tumbler | Printed in | What it adds | Later use or replacement | Extract |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Grossberg and Schmajuk 1989, Neural Networks 2:79-102 | not in T3 | one spectrum per CS | START gives one spectrum per drive representation, not per sensory representation (papers/1.12.349.md section 8) | none; round 1 report section 11 |
+| 1 | Grossberg and Schmajuk 1989, Neural Networks 2:79-102 | not in T3; their held 1987 READ paper (1.12.369) cites the timing work as in preparation, p. 232 [inferred to be this paper] | one spectrum per CS | START gives one spectrum per drive representation, not per sensory representation (papers/1.12.349.md section 8) | none; round 1 report section 11 |
 | 2 | START: Grossberg and Merrill 1992, Cognitive Brain Research 1:3-38, tumbler 1.12.349 | 1.12.349 | spectral timing with ART-style reset, drive D, orienting A and the Now Print N | reference version for this build (section 5); nSTART, iSTART, the cerebellar and striosomal papers all restate it | papers/1.12.349.md |
 | 3 | Grossberg and Merrill 1996, J Cognitive Neuroscience 8:257-277 | not in T3 | cerebellar START readout (cited by 1.12.349 and 1.12.381; not read) | none read | none |
 | 4 | Fiala, Grossberg and Bullock 1996, J Neurosci 16:3760-3774, tumbler 1.12.409 | 1.12.409 | mGluR1 to phosphoinositide cascade as the biochemical source of the spectrum; population of 60 cascades differing in B_max | cited by 1.12.412, 1.12.396, 1.12.343 | papers/1.12.409.md |
@@ -239,7 +239,7 @@ Each signal the circuit exchanges with another subsystem. Sign is excitatory (+)
 | Source (subsystem) | Target (subsystem) | Signal | Sign | Type | Time scale | Locator |
 | --- | --- | --- | --- | --- | --- | --- |
 | CS input (S01, S06) | S_i (S11) | I_i(t) | + | driving | 0.05 units pulse | 1.12.349 eq 1; 1.12.381 eq 2 |
-| US input via PPTN (S10, S16) | z_ij and C_0 (S11) | I_US | + | learning signal | 0.05 units | 1.12.349 sec 4.2, eq 3; 1.12.343 Fig 15.11 |
+| US input via PPTN (S10) | z_ij and C_0 (S11) | I_US | + | learning signal | 0.05 units | 1.12.349 sec 4.2, eq 3; 1.12.343 Fig 15.11 |
 | S_i (S11) | D (S10) | f_D(S_i) C_i | + | driving | trial | 1.12.349 eq 3 |
 | D (S10) | C_i (S11) | f_C(D) | + | learning signal | trial | 1.12.349 eq 4 |
 | D (S10) | A, orienting (S07) | D inhibits A | - | gating | unprinted | 1.12.349 sec 1, sec 24 (text only); 1.12.396 Fig 9 |
@@ -254,15 +254,15 @@ Each signal the circuit exchanges with another subsystem. Sign is excitatory (+)
 | Cerebellar Purkinje sum (S11) | interpositus nucleus (S13, S14) | P(t) pause, disinhibition | - then sign flip | gating | 100 ms to 4 s | 1.12.409 eq 22, p. 3768-3769 |
 | CS (S01, S06) | Purkinje cells via parallel fibres (S11) | glu, timed | + | driving | 50 ms to sustained | 1.12.409 eq 1, p. 3768 |
 | climbing fibre (US) | Purkinje cells (S11) | cGMP burst | + | learning signal | tau_1, tau_2 unprinted | 1.12.409 eq 19 |
-| striosomal spectrum (S11) | dopamine cells D (S16) | [G Y - Gamma_S]+ Z | - | driving, timed inhibition | about 2 s, from 100 ms after CS | 1.12.412 eq 5; Fig 5 caption |
-| SNc dopamine N+ and N- (S16) | striosome weights Z (S11) | signed learning gate | + and - | learning | transient | 1.12.412 eq 13 |
+| striosomal spectrum (S11) | dopamine cells D (S10) | [G Y - Gamma_S]+ Z | - | driving, timed inhibition | about 2 s, from 100 ms after CS | 1.12.412 eq 5; Fig 5 caption |
+| SNc dopamine N+ and N- (S10) | striosome weights Z (S11) | signed learning gate | + and - | learning | transient | 1.12.412 eq 13 |
 | spectrum (S11) | CA3 (S14, S07) | gated output | + | driving | ms | 1.12.349 sec 21 |
 | dentate-CA3 timing T (S11) | orienting system A (S07) | timed inhibition | - | gating | seconds | 1.12.373 sec 48.1; 1.12.343 p. 548 |
 | spectrum (S11) | orbitofrontal categories (S10) | motivated attention | + | modulatory | adaptively timed | 1.12.343 p. 549 |
 | spectral spacing (S11 homology) | grid cell spectra (S12) | structural homology, no signal | none | structural | not stated | 1.12.310 sec 10; 1.12.368 sec 8 |
 | AVITEWRITE spectral component g_i (S11 form) | cerebellar R (S13) | sum h_i to WM (S08) | + | driving | per trial | 1.12.319 eqs 2 to 5 |
 
-Two interfaces change between papers. In START the Now Print is driven by D, which is S10's drive; in nSTART it is driven by A, which is S10's amygdala. The striosome output reaches S16 directly and not through S10.
+Two interfaces change between papers. In START the Now Print is driven by D, which is S10's drive; in nSTART it is driven by A, which is S10's amygdala. The striosome output reaches the S10 dopamine cells directly and not through S10's value stages.
 
 ## 7. Results the subsystem must reproduce
 

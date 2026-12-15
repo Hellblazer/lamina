@@ -380,11 +380,11 @@ Feedback paths are listed by the function they serve. The sign is the sign on th
 | Corticothalamic | nonspecific thalamus into layers 1 and 5 apical | excitatory, modulatory, reset | arousal, about 50 ms | 1.12.348 sec 2.5, Table 2 (S14 sec 6) | not built (SM11) |
 | Corticothalamic | V1 layer 6 into LGN gain A and off-surround B | A excitatory, B inhibitory | multiplicative gain; additive | RG01 eq 6, 7 (S01 sec 6) | built-at-print (B03) |
 | Corticothalamic | layer 5 into pulvinar | excitatory, driving | driving | 1.12.348 Table 2, Fig 3a (S14 sec 6) | not built (SM06) |
-| Surface and boundary | S03 FIDO F1 into S02 layer 2/3 | excitatory, modulatory, only where boundary input exists | FG09 eq 24, 25 (S03 sec 6) | not built (BS02) |
-| Surface and boundary | S02 boundary Y into S03 gate | inhibitory on diffusion | gate eq 6, 7 (S03 sec 6) | built-with-departures (BS01) |
-| Surface and boundary | S04 nearer depths into farther depths | inhibitory (subtraction, pruning), excitatory (enrichment) | FG09 eq 32, 52, 54 (S04 sec 6) | not built (D06 to D08) |
-| Surface and boundary | S04 across-depth surface contour into S02 boundary at farther depths | inhibitory, falling with depth difference | form unprinted (1.12.408 sec 4.9) | not built (D11) |
-| Surface and boundary | S06 surface contour C into S02 boundary | excitatory and inhibitory | ARTSCAN eq 13, 14 (S06 sec 6) | not built (OS03) |
+| Surface and boundary | S03 FIDO F1 into S02 layer 2/3 | excitatory, modulatory, only where boundary input exists | not recorded | FG09 eq 24, 25 (S03 sec 6) | not built (BS02) |
+| Surface and boundary | S02 boundary Y into S03 gate | inhibitory on diffusion | not recorded | gate eq 6, 7 (S03 sec 6) | built-with-departures (BS01) |
+| Surface and boundary | S04 nearer depths into farther depths | inhibitory (subtraction, pruning), excitatory (enrichment) | not recorded | FG09 eq 32, 52, 54 (S04 sec 6) | not built (D06 to D08) |
+| Surface and boundary | S04 across-depth surface contour into S02 boundary at farther depths | inhibitory, falling with depth difference | not recorded | form unprinted (1.12.408 sec 4.9) | not built (D11) |
+| Surface and boundary | S06 surface contour C into S02 boundary | excitatory and inhibitory | not recorded | ARTSCAN eq 13, 14 (S06 sec 6) | not built (OS03) |
 | Motion | S05 MT to V1 complex cells | excitatory only | M^s through apical dendrites | 1.12.384 A29, p. 43 (S05 sec 6) | not built (MO03) |
 | Motion | S05 MST to MT | inhibitory off-surround | eq 23; A16 | 1.12.332 eq 23; 1.12.384 A16 (S05 sec 6) | not built (MO02) |
 | Predictive coding (rival) | layers 5 and 6 of higher areas into superficial layers of lower areas | inhibitory, subtractive | prediction subtraction | 1.12.504 sec 7 (S16 sec 6) | not built (RV06). Sign conflicts with the ART side (C3, DoR sec 1.5) |
