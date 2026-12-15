@@ -37,9 +37,9 @@ Searched on 2026-12-14 (publisher, Unpaywall, then a Kagi search through Safari 
 | Yen, Menschik and Finkel 1999 | not recorded | grouping rivals, section 8 |
 | Douglas, Martin and Whitteridge 1989, A canonical microcircuit for neocortex, Neural Computation 1 | not recorded | laminar computing, section 10 |
 | Carpenter 2001, Neural-network models of learning and memory: leading questions and an emerging framework, TICS 5 | not recorded | ART background |
-| Grossberg, Govindarajan, Wyse and Cohen 2004, ARTSTREAM, Neural Networks 17 | not recorded | auditory streaming relatives |
 | Grossberg and Myers 2000, The resonant dynamics of speech perception, Psychological Review 107, as its own record | not recorded | ARTPHONE line |
-| ARTPHONE (Grossberg, Boardman and Cohen 1997) | not recorded | ARTPHONE line |
+
+Found already held on 2026-12-15 and removed from this table: ARTSTREAM is 1.12.324, and ARTPHONE (Grossberg, Boardman and Cohen 1997, Neural dynamics of variable-rate speech categorization) is 1.12.311. Grossberg and Myers is held only as the 1999 technical report, 1.12.389.
 
 ## 2. Open copy needs a download by hand, or no copy yet found
 

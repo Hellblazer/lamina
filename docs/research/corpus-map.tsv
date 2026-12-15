@@ -1,0 +1,299 @@
+tumbler	primary	secondary	confidence	year	first_author	title	note
+1.12.472	S01	S03,S02	medium	1995	Alan Gove	Brightness perception, illusory contours, and corticogeniculate feedback	corticogeniculate feedback and brightness perception (Gove, Grossberg, Mingolla); decided by title
+1.12.339	S02	S03	high	1985	Stephen Grossberg	Neural dynamics of perceptual grouping: Textures, boundaries, and emergent segmentations	perceptual grouping: textures, boundaries, segmentations
+1.12.360	S02	S03	high	1985	Stephen Grossberg	Neural dynamics of form perception: Boundary completion, illusory figures, and neon color spreading	form perception: boundary completion, illusory figures, neon colour spreading
+1.12.588	S02	S01	high	1996	Stephen Grossberg	Visual brain and visual perception: how does the cortex do perceptual grouping? (CAS/CNS-TR-96-018)	same title as 1.12.442
+1.12.442	S02		high	1997	Stephen Grossberg	Visual brain and visual perception: how does the cortex do perceptual grouping?	visual brain and perceptual grouping (1997); same title as 1.12.447 and 1.12.588
+1.12.447	S02		high	1997	Stephen Grossberg	Visual brain and visual perception: how does the cortex do perceptual grouping?	same title as 1.12.442
+1.12.474	S02	S16	medium	1997	Birgitta Dresp	Contour integration across polarities and spatial gaps: From local contrast filtering to global grouping	contour integration across polarities and gaps (Dresp and Grossberg)
+1.12.494	S02	S16,S14	medium	1997	Stephen Grossberg	Cortical synchronization and perceptual framing	cortical synchronisation and perceptual framing
+1.12.568	S02	S16	high	1997	Lance R. Williams	Stochastic completion fields: a neural model of illusory contour shape and salience	stochastic completion fields (Williams and Jacobs)
+1.12.484	S02	S03	low	1999	Ennio Mingolla	A neural network for enhancing boundaries and surfaces in synthetic aperture radar images	boundary and surface enhancement in synthetic aperture radar images (Mingolla, Ross, Grossberg); engineering
+1.12.304	S02	S14,S15	medium	2000	Stephen Grossberg	A Neural Model of how Horizontal and Interlaminar Connections of Visual Cortex Develop into Adult Circuits that Carry Out Perceptual Grouping and Learning	horizontal and interlaminar connections develop into grouping circuits; near-duplicate of 1.12.502
+1.12.422	S02	S14,S07	high	2000	(none in catalog)	Grossberg & Raizada (2000) Contrast-sensitive perceptual grouping and object-based attention in the laminar circuits of primary visual cortex	contrast-sensitive grouping and object-based attention in V1 laminar circuits
+1.12.440	S02	S14,S01	high	2000	William D. Ross	Visual cortical mechanisms of perceptual grouping: interacting layers, networks, columns, and maps	perceptual grouping in layers, networks, columns, maps
+1.12.354	S02	S14	high	2001	Rajeev D. S. Raizada	Context-Sensitive Binding by the Laminar Circuits of V1 and V2: A Unified Model of Perceptual Grouping, Attention, and Orientation Contrast	context-sensitive binding by laminar V1 and V2 circuits
+1.12.481	S02	S14,S07	high	2001	Stephen Grossberg	Linking the laminar circuits of visual cortex to visual perception: Development, grouping, and attention	linking laminar circuits of visual cortex to visual perception
+1.12.502	S02	S14	medium	2001	Stephen Grossberg	A neural model of how horizontal and interlaminar connections of visual cortex develop into adult circuits that carry out perceptual grouping and learning	horizontal and interlaminar connections develop into grouping circuits (2001); near-duplicate of 1.12.304
+1.12.569	S02	S16	medium	2001	Wilson S. Geisler	Edge co-occurrence in natural images predicts contour grouping performance	edge co-occurrence in natural images and contour grouping (Geisler et al.)
+1.12.371	S02	S03,S04	low	2002	Stephen Grossberg	THALAMOCORTICAL DYNAMICS OF THE McCOLLOUGH EFFECT: BOUNDARY-SURFACE ALIGNMENT THROUGH PERCEPTUAL LEARNING	thalamocortical dynamics of the McCollough effect; boundary-surface alignment
+1.12.298	S02	S14,S16	medium	2004	Arash Yazdanbakhsh	Fast Synchronization of Perceptual Grouping in Laminar Visual Cortical Circuits	fast synchronization of laminar perceptual grouping
+1.12.314	S02		high	2007	Gail A. Carpenter	CONFIGR: A vision-based model for long-range figure completion	CONFIGR long-range figure completion
+1.12.359	S02	S06,S07	high	2007	Rushi Bhatt	Texture segregation by visual cortex: Perceptual grouping, attention, and learning	texture segregation by visual cortex
+1.12.476	S02	S14,S15	medium	2010	Jasmin Leveille	Running as fast as it can: How spiking dynamics form object groupings in the laminar circuits of visual cortex	spiking dynamics and object groupings in laminar circuits
+1.12.352	S02	S03,S04	low	n.d.	(none in catalog)	05_Ch03_How_a_Brain_Sees_Constructing_Reality	book chapter 3, constructing reality; retrieved text on boundary and surface complementarity
+1.12.385	S02	S03,S14	medium	n.d.	(none in catalog)	06_Ch04_How_a_Brain_Sees_Neural_Mechanisms	book chapter 4, neural mechanisms; retrieved text on Boundary Contour System and filling-in
+1.12.401	S02	S03,S04	low	n.d.	(none in catalog)	How the Brain Sees: Fundamentals and Recent Progress in Modeling Vision	How the brain sees: fundamentals; retrieved text is slide notes on bipole grouping
+1.12.456	S02	S14,S01,S16	low	n.d.	(none in catalog)	RaizadaGrossberg-TR-00-008	LAMINART V1 connection table; technical report 2000
+1.12.457	S02	S07,S14	medium	n.d.	(none in catalog)	GrossbergRaizada-TR-1999-008	folded-feedback attention in V1 and V2; technical report 1999
+1.12.458	S02	S14,S15	medium	n.d.	(none in catalog)	GrossbergWilliamson-TR-2000	horizontal and interlaminar connections; technical report 2000
+1.12.459	S02	S01,S15	medium	n.d.	(none in catalog)	GrossbergWilliamson-TR-1998	horizontal and interlaminar connections; technical report 1998
+1.12.566	S03	S16	high	1971	Edwin H. Land	Lightness and Retinex theory	lightness and Retinex theory (Land)
+1.12.337	S03	S02,S04	medium	1987	Stephen Grossberg	Cortical dynamics of three-dimensional form, color, and brightness perception: I. Monocular theory	3-D form, colour and brightness, part I (monocular)
+1.12.483	S03	S04,S02	medium	1987	Stephen Grossberg	Neural dynamics of surface perception: Boundary webs, illuminants, and shape-from-shading	surface perception: boundary webs and illumination
+1.12.469	S03	S01,S04	high	1988	Stephen Grossberg	Neural dynamics of 1-D and 2-D brightness perception: A unified model of classical and recent phenomena	1-D and 2-D brightness perception, unified model (Grossberg and Todorovic)
+1.12.485	S03	S02	medium	1999	Birgitta Dresp	Spatial facilitation by color and luminance edges: Boundary, surface, and attentional factors	spatial facilitation by colour and luminance edges (Dresp and Grossberg)
+1.12.567	S03	S16	medium	1999	Alan Gilchrist	An anchoring theory of lightness perception	anchoring theory of lightness (Gilchrist et al.); rival theory
+1.12.577	S03	S04	medium	1999	Stephen Grossberg	Neural dynamics of binocular brightness perception	neural dynamics of binocular brightness perception
+1.12.493	S03	S04,S02	medium	2003	Stephen Grossberg	Filling-in the forms: Surface and boundary interactions in visual cortex	filling-in the forms: surface and boundary interactions
+1.12.306	S03	S01	high	2004	Simon Hong	A neuromorphic model for achromatic and chromatic surface representation of natural images	neuromorphic achromatic and chromatic surface representation
+1.12.281	S03	S02,S04	medium	2005	Baingio Pinna	The watercolor illusion and neon color spreading: a unified analysis of new case	watercolour illusion and neon colour spreading (Pinna et al.); psychophysics
+1.12.383	S03	S01,S04	high	2006	Stephen Grossberg	A Neural Model of Surface Perception: Lightness, Anchoring, and Filling-In	surface perception: lightness, anchoring, filling-in
+1.12.537	S03	S04,S16	low	2010	(none in catalog)	Surface construction by a 2-D differentiation–integration process: A neurocomputational model for perceived border ownership, depth, and lightness in Kanizsa figures.	2-D differentiation-integration surface construction model; rival model
+1.12.406	S03	S02	medium	n.d.	(none in catalog)	Grossberg 2019 How we see art and how artists make it	how we see art and how artists make it
+1.12.407	S03	S02,S04	medium	n.d.	(none in catalog)	Grossberg 2008 The art of seeing and painting	the art of seeing and painting
+1.12.408	S03	S06,S02	medium	n.d.	(none in catalog)	Grossberg & Zajac 2017 How humans consciously see paintings	how humans consciously see paintings
+1.12.364	S04	S03,S02	high	1987	Stephen Grossberg	Cortical dynamics of three-dimensional form, color, and brightness perception: II. Binocular theory	3-D form, colour and brightness, part II (binocular)
+1.12.487	S04	S03,S02	high	1994	Stephen Grossberg	3-D vision and figure-ground separation by visual cortex	3-D vision and figure-ground separation
+1.12.589	S04	S02	high	1996	Niall McLoughlin	Cortical computation of stereo disparity (CAS/CNS-TR-96-022)	cortical computation of stereo disparity (technical report 1996)
+1.12.491	S04	S02,S03	medium	1997	Stephen Grossberg	Cortical dynamics of three-dimensional figure-ground perception of two-dimensional pictures	cortical dynamics of 3-D figure-ground perception
+1.12.482	S04	S02,S01	medium	1998	Stephen Grossberg	Texture segregation, surface representation, and figure-ground separation	texture segregation, surface representation, figure-ground
+1.12.334	S04	S03	high	2000	Frank Kelly	NEURAL DYNAMICS OF 3-D SURFACE PERCEPTION: FIGURE-GROUND SEPARATION AND LIGHTNESS PERCEPTION	3-D surface perception, figure-ground separation and lightness
+1.12.307	S04		high	2002	Séverine Durand	Depth perception from pairs of overlapping cues in pictorial displays	depth from pairs of overlapping pictorial cues
+1.12.436	S04	S02,S14	high	2003	Stephen Grossberg	A laminar cortical model of stereopsis and three-dimensional surface perception	laminar cortical model of stereopsis and 3-D surface perception
+1.12.477	S04	S14,S02	medium	2003	Stephen Grossberg	How does the cerebral cortex work? Development, learning, attention, and 3D vision by laminar circuits of visual cortex	how does the cerebral cortex work: development, learning, attention, depth
+1.12.397	S04	S02,S01	high	2004	Stephen Grossberg	A LAMINAR CORTICAL MODEL FOR 3D PERCEPTION OF SLANTED AND CURVED SURFACES AND OF 2D IMAGES: DEVELOPMENT, ATTENTION, AND BISTABILITY	laminar model for 3-D perception of slanted and curved surfaces
+1.12.353	S04	S03	medium	2005	Stephen Grossberg	Laminar Cortical Dynamics of 3D Surface Perception: Stratification, Transparency, and Neon Color Spreading	laminar cortical dynamics of 3-D surface perception
+1.12.387	S04		high	2005	Yongqiang Cao	A Laminar Cortical Model of Stereopsis and 3D Surface Perception: Closure and da Vinci Stereopsis	laminar cortical model of stereopsis and 3-D surface closure
+1.12.361	S04	S02,S01	medium	2007	Stephen Grossberg	A neural model of 3D shape-from-texture: Multiple-scale filtering, boundary grouping, and surface filling-in	neural model of 3-D shape-from-texture
+1.12.486	S04	S03,S02	high	2008	Stephen Grossberg	How does binocular rivalry emerge from cortical mechanisms of 3-D vision?	binocular rivalry and cortical mechanisms
+1.12.437	S04	S03,S02	high	2009	Liang Fang	From stereogram to surface: how the brain sees the world in depth	from stereogram to surface
+1.12.438	S04	S03,S02	high	2012	Yongqiang Cao	Stereopsis and 3D surface perception by spiking neurons in laminar cortical circuits: A method for converting neural rate models into spiking models	stereopsis and 3-D surface perception by laminar spiking neurons
+1.12.527	S04	S06,S13	medium	2015	Stephen Grossberg	Binocular fusion and invariant category learning due to predictive remapping during scanning of a depthful scene with eye movements	binocular fusion and invariant category learning via predictive remapping
+1.12.524	S04	S03,S02	high	2016	Stephen Grossberg	Cortical Dynamics of Figure-Ground Separation in Response to 2D Pictures and 3D Scenes: How V2 Combines Border Ownership, Stereoscopic Cues, and Gestalt Grouping Rules	cortical dynamics of figure-ground separation (2016)
+1.12.345	S04		high	n.d.	(none in catalog)	13_Ch11_How_We_See_the_World_in_Depth	book chapter 11, how we see the world in depth
+1.12.554	S04	S16	low	n.d.	(none in catalog)	Breaking and restoring ocular balance: Temporal interactions in binocular rivalry and stereopsis - PMC	breaking and restoring ocular balance in binocular rivalry; psychophysics
+1.12.340	S05	S13	high	2001	Christopher C. Pack	A Neural Model of Smooth Pursuit Control and Motion Perception by Cortical Area MST	smooth pursuit control and motion perception
+1.12.382	S05		high	2001	Stephen Grossberg	NEURAL DYNAMICS OF MOTION INTEGRATION AND SEGMENTATION WITHIN AND ACROSS APERTURES	motion integration and segmentation within and across apertures
+1.12.384	S05	S02,S04	high	2007	Julia Berzhanskaya	Laminar cortical dynamics of visual form and motion interactions during coherent object motion perception	laminar cortical dynamics of visual form and motion interactions
+1.12.332	S05	S13	high	2008	Stephen Grossberg	Temporal dynamics of decision-making during motion perception in the visual cortex	temporal dynamics of decision-making in motion perception
+1.12.264	S05	S04	medium	n.d.	(none in catalog)	09_Ch07_How_Do_We_See_a_Changing_World	book chapter 7 (Conscious Mind, Resonant Brain); query distances weak, decided by title; retrieved text is spatial competition detail
+1.12.285	S05	S12,S13	low	n.d.	(none in catalog)	11_Ch09_Target_Tracking_Navigation_Decision_Making	book chapter 9 (target tracking, navigation, decision making); retrieved text is MSTd heading and aperture problem
+1.12.376	S05		high	n.d.	(none in catalog)	10_Ch08_How_We_See_and_Recognize_Object_Motion	book chapter 8, how we see and recognise object motion
+1.12.278	S06	S15,S01	medium	1976	Stephen Grossberg	Adaptive pattern classification and universal recoding: I. Parallel development and coding of neural feature detectors	Grossberg 1976, part I: pattern classification and universal recoding (ART foundations)
+1.12.275	S06	S07,S15	high	1991	Gail A. Carpenter	Fuzzy ART: Fast stable learning and categorization of analog patterns by an adaptive resonance system	Fuzzy ART
+1.12.315	S06	S07,S15	high	1991	Gail A. Carpenter	ARTMAP: Supervised Real-Time Learning and Classification of Nonstationary Data by a Self-Organizing Neural Network	ARTMAP supervised real-time learning
+1.12.254	S06	S07	high	1992	Gail A. Carpenter	Fuzzy ARTMAP: An adaptive resonance architecture for incremental learning of analog maps	
+1.12.268	S06		high	1995	Ah‐Hwee Tan	Adaptive resonance associative map	adaptive resonance associative map
+1.12.362	S06	S15	high	1995	Gail A. Carpenter	ART-EMAP: A neural network architecture for object recognition by evidence accumulation	ART-EMAP object recognition
+1.12.249	S06	S07	high	1997	Gail A. Carpenter	ARTMAP-DS: Pattern discrimination by discounting similarities	
+1.12.258	S06		low	1997	Jian Wang	Wavelet-based feature-adaptive adaptive resonance theory neural network for texture identification	wavelet-based ART; no retrieved text
+1.12.242	S06	S15	medium	2000	Gail A. Carpenter	Combining distributed and localist computations in real-time neural networks	ART engineering theory paper (Carpenter 2000)
+1.12.250	S06		high	2000	Éric Granger	Classification of Incomplete Data Using the Fuzzy ARTMAP Neural Network	
+1.12.259	S06		medium	2000	Gail A. Carpenter	ART Neural Networks for Medical Data Analysis and Fast Distributed Learning	ART for medical data; engineering
+1.12.299	S06		medium	2001	Marcos M. Campos	S-TREE: self-organizing trees for data clustering and online vector quantization	S-TREE self-organizing trees for clustering
+1.12.347	S06	S05	medium	2001	Éric Granger	A What-and-Where Fusion Neural Network for Recognition and Tracking of Multiple Radar Emitters	what-and-where fusion network (Granger et al.)
+1.12.244	S06		high	2003	Gail A. Carpenter	Distributed Prediction and Hierarchical Knowledge Discovery by ARTMAP Neural Networks	
+1.12.251	S06	S16	medium	2004	Martin V. Butz	Bidirectional ARTMAP: An Artificial Mirror Neuron System	bidirectional ARTMAP with mirror-neuron framing
+1.12.263	S06	S15	medium	2005	Gail A. Carpenter	Self-organizing information fusion and hierarchical knowledge discovery: a new framework using ARTMAP neural networks	
+1.12.309	S06	S07,S14	low	2005	Stephen Grossberg	Adaptive Resonance Theory	Grossberg 2005 entry on ART; retrieved text concerns layer 4 normalization; catalog variant of 1.12.312
+1.12.312	S06	S07	low	2005	Stephen Grossberg	Adaptive Resonance Theory	same title as 1.12.309; no retrieved text
+1.12.247	S06	S07,S14	medium	2006	Stephen Grossberg	Brain Categorization: Learning, Attention, and Consciousness	
+1.12.255	S06		low	2006	Maryam Mahyabadi	Facial Detection based on PCA and Adaptive Resonance Theory 2A Neural Network	face detection with PCA and ART2; engineering
+1.12.276	S06		low	2007	Flávio Henrique Vieira Teles	A Neural Architecture Based on the Adaptive Resonant Theory and Recurrent Neural Networks	neural architecture based on ART; catalog year 2007
+1.12.257	S06	S15	medium	2008	Gail A. Carpenter	Unifying multiple knowledge domains using the ARTMAP information fusion system	
+1.12.261	S06		high	2008	J.M. Izquierdo	dFasArt: Dynamic neural processing in FasArt model	FasArt dynamics
+1.12.392	S06	S07,S04	high	2008	Arash Fazl	View-Invariant Object Category Learning, Recognition, and Search: How Spatial and Object Attention are Coordinated Using Surface-Based Attentional Shrouds	view-invariant object category learning and search with attentional shrouds
+1.12.329	S06	S01,S02	high	2009	Stephen Grossberg	ARTSCENE: A neural system for natural scene classification	ARTSCENE natural scene classification
+1.12.374	S06	S07	high	2009	Gail A. Carpenter	Biased ART: A neural architecture that shifts attention toward previously disregarded features following an incorrect prediction	biased ART
+1.12.375	S06	S07,S15	high	2009	Gregory P. Amis	Self-Supervised ARTMAP	self-supervised ARTMAP
+1.12.269	S06		high	2010	Marko Tscherepanow	TopoART: A Topology Learning Hierarchical ART Network	TopoART
+1.12.265	S06		low	2011	Mario Martínez‐Zarzuela	Fuzzy ARTMAP Based Neural Networks on the GPU for High-Performance Pattern Recognition	ARTMAP on the GPU; implementation, engineering
+1.12.501	S06	S07,S01	high	2011	Yongqiang Cao	How does the brain rapidly learn and reorganize view-invariant and position-invariant object representations in the inferotemporal cortex?	rapid learning and reorganisation of view-invariant pattern categories
+1.12.373	S06	S07,S14	medium	2012	Stephen Grossberg	Adaptive Resonance Theory: How a brain learns to consciously attend, learn, and recognize a changing world	ART: how a brain learns to attend, learn and recognise a changing world
+1.12.270	S06		low	2013	Byron M. Shock	A Neural Network Method for Land Use Change Classification, with Application to the Nile River Delta	land use change classification with ART; not about the brain; flagged
+1.12.291	S06		medium	2013	Maizura Mokhtar	Comparing the online learning capabilities of Gaussian ARTMAP and Fuzzy ARTMAP for building energy management systems	Gaussian ARTMAP online learning; engineering
+1.12.296	S06		low	2016	Chithra D. Gracia	ART2 Clustering of Multiple Web Objects for Qualitative Web Prefetching	ART2 clustering of web objects; not about the brain; flagged
+1.12.274	S06	S07,S15	medium	2017	Ales Mishchenko	FIART: Adaptive resonance model of feature integration, proto-objects formation and coherence theory of visual attention	FIART
+1.12.317	S06	S07	medium	2018	Thomas P. Caudell	LATERAL PRIMING ADAPTIVE RESONANCE THEORY (LAPART)-2: INNOVATION IN ART	LAPART-2 lateral priming ART
+1.12.252	S06		low	2019	A V Gavrilov	Time series prediction using the adaptive resonance theory algorithm ART-2	time-series prediction with ART; engineering
+1.12.295	S06		low	2019	Lei Meng	Salience-aware adaptive resonance theory for large-scale sparse data clustering	salience-aware ART for sparse data; engineering
+1.12.391	S06	S15	high	2019	Leonardo Enzo Brito da Silva	A Survey of Adaptive Resonance Theory Neural Network Models for Engineering Applications	survey of ART models for engineering applications
+1.12.293	S06		low	2020	Taehyeong Kim	Message Passing Adaptive Resonance Theory for Online Active Semi-supervised Learning	message-passing ART for active semi-supervised learning; engineering
+1.12.327	S06	S07,S10	medium	2020	Stephen Grossberg	A Path Toward Explainable AI and Autonomous Adaptive Intelligence: Deep Learning, Adaptive Resonance, and Models of Perception, Emotion, and Action	path toward explainable AI (2020); same work as 1.12.325 in another version
+1.12.290	S06		low	2021	Barbara Łydżba‐Kopczyńska	Data mining with ART	data mining with ART; not about the brain; flagged
+1.12.279	S06	S15	medium	2022	Naoki Masuyama	Adaptive Resonance Theory-based Topological Clustering with a Divisive Hierarchical Structure Capable of Continual Learning	topological clustering with ART
+1.12.277	S06	S15	low	2023	Caixia Zhang	Pretrained back propagation based adaptive resonance theory network for adaptive learning	back-propagation-pretrained ART
+1.12.294	S06	S08	low	2023	Wansen Wu	Self-Organizing Memory Based on Adaptive Resonance Theory for Vision and Language Navigation	self-organizing memory based on ART; engineering
+1.12.402	S06		high	2023	Marco Eckhoff	Lifelong Machine Learning With Adaptive Resonance Theory	lifelong machine learning with ART; engineering
+1.12.336	S06		low	2024	Sasha A. Petrenko	Analyzing Biomedical Datasets with Symbolic Tree Adaptive Resonance Theor	symbolic tree ART on biomedical datasets; not about the brain; flagged
+1.12.246	S06		high	2025	Niklas Max Melton	Deep ARTMAP: Generalized Hierarchical Learning with Adaptive Resonance Theory	Deep ARTMAP engineering
+1.12.283	S06		low	2025	Hewa Majeed Zangana	Advances in Adaptive Resonance Theory for Object Identification and Recognition in Image Processing	review of ART for object identification (2025)
+1.12.288	S06		low	2025	Hewa Majeed Zangana	Adaptive Resonance Theory-Based Approach for Robust and Efficient Face Recognition	ART-based approach; engineering; 2025
+1.12.300	S06		low	2025	Hootan Kamran	Explainable one-class feature extraction by adaptive resonance for anomaly detection in quality assurance	one-class feature extraction with ART; engineering; 2025
+1.12.245	S06		medium	n.d.	(none in catalog)	Self-Organizing Hierarchical Knowledge Discovery by an ARTMAPInformation Fusion System	catalog year missing; ARTMAP information fusion
+1.12.253	S06	S02	low	n.d.	(none in catalog)	iologically Inspired Approaches to Automated Feature Extraction and Target Recognition	catalog title garbled, year missing; retrieved text is a reference list; ART feature extraction for target recognition
+1.12.260	S06	S07	low	n.d.	(none in catalog)	Face Recognition using Gabor features and Adaptive resonance theory (ART)	face recognition with Gabor features and ART; engineering; catalog year missing
+1.12.318	S06		low	n.d.	(none in catalog)	iCVI-ARTMAP: Accelerating and improving clustering using adaptive resonance theory predictive mapping and incremental cluster validity indices	iCVI-ARTMAP clustering; engineering
+1.12.325	S06	S07,S10	medium	n.d.	(none in catalog)	Grossberg-2020-Explainable-AI	explainable AI and autonomous adaptive intelligence; same work as 1.12.327 in another version
+1.12.333	S06	S14	medium	n.d.	(none in catalog)	08_Ch06_Conscious_Seeing_Invariant_Recognition	book chapter 6, conscious seeing and invariant recognition
+1.12.286	S07	S06	medium	1976	Stephen Grossberg	Adaptive pattern classification and universal recoding: II. Feedback, expectation, olfaction, illusions	Grossberg 1976, part II: feedback, expectation, olfaction, illusions
+1.12.380	S07	S06,S15	medium	1988	Stephen Grossberg	Grossberg-1980-How-does-brain-build-cognitive-code	how does a brain build a cognitive code (1980); retrieved text on expectancy mismatch
+1.12.292	S07	S06	high	1996	Michael Georgiopoulos	Order of Search in Fuzzy ART and Fuzzy ARTMAP: Effect of the Choice Parameter	order of search in fuzzy ART and fuzzy ARTMAP
+1.12.365	S07	S14,S06	medium	1999	Stephen Grossberg	The Link between Brain Learning, Attention, and Consciousness	link between brain learning, attention, and consciousness
+1.12.266	S07	S14,S06	high	2005	Stephen Grossberg	Linking Attention to Learning, Expectation, Competition, and Consciousness	
+1.12.499	S07	S06,S02	medium	2012	Nicholas C. Foley	Foley, Grossberg, Mingolla 2012 - Neural dynamics of object-based multifocal visual spatial attention and priming (dARTSCAN)	object-based multifocal visual spatial attention and priming
+1.12.351	S07	S06,S14	medium	2021	Stephen Grossberg	Attention: Multiple types, brain resonances, psychological functions, and conscious states	attention: multiple types, brain resonances
+1.12.378	S07	S15	medium	n.d.	(none in catalog)	03_Ch01_Overview	book chapter 1 overview; retrieved text on predictive mismatch and memory search
+1.12.390	S07	S06,S02	medium	n.d.	(none in catalog)	07_Ch05_Learning_to_Attend_Recognize_Predict	book chapter 5, learning to attend, recognise, predict
+1.12.399	S08	S09,S13	high	1987	Stephen Grossberg	The adaptive self-organization of serial order in behavior: Speech, language, and motor control	adaptive self-organisation of serial order in behaviour
+1.12.256	S08		high	1992	Gary R. Bradski	Working memories for storage and recall of arbitrary temporal sequences	working memories for temporal sequences (Bradski, Carpenter, Grossberg)
+1.12.271	S08	S09	high	1994	Gary R. Bradski	STORE working memory networks for storage and recall of arbitrary temporal sequences	STORE working memory networks
+1.12.346	S08	S09,S11	low	2003	Stephen Grossberg	A neural model of how the brain represents and compares multi-digit numbers: spatial and categorical processes	multi-digit number representation; item and order
+1.12.398	S08	S13,S14	high	2008	Stephen Grossberg	Laminar cortical dynamics of cognitive and motor working memory, sequence learning and performance: Toward a unified theory of how the cerebral cortex works	laminar cortical dynamics of cognitive and motor working memory
+1.12.330	S08	S09,S13	medium	2014	Sohrob Kazerounian	Real-time learning of predictive recognition categories that chunk sequences of items stored in working memory	predictive recognition categories that chunk sequences held in working memory
+1.12.305	S08	S10,S07	low	n.d.	(none in catalog)	16_Ch14_How_Prefrontal_Cortex_Works	book chapter 14, how prefrontal cortex works; query distances favour S10
+1.12.394	S08	S09,S13	low	n.d.	(none in catalog)	14_Ch12_From_Seeing_Reaching_to_Hearing_Speaking	book chapter 12; retrieved text on list chunks and serial recall
+1.12.454	S08		high	n.d.	(none in catalog)	GrossbergPearson-TR-08-002	serial recall technical report (Grossberg and Pearson 2008); catalog title is a file name
+1.12.455	S08	S10,S15	medium	n.d.	(none in catalog)	GrossbergPearson-TR-06-002	serial order, transposition displacement; technical report 2006
+1.12.460	S08	S09,S15	medium	n.d.	(none in catalog)	GrossbergMyers-TR-1999	recency gradient across working memory item representations; technical report
+1.12.303	S09	S08	high	1986	M. Cohen	Neural dynamics of speech and language coding: developmental programs, perceptual grouping, and competition for short-term memory	neural dynamics of speech and language coding (Cohen and Grossberg 1986)
+1.12.335	S09	S08	medium	1986	Stephen Grossberg	Neural Dynamics of Word Recognition and Recall: Attentional Priming, Learning, and Resonance	neural dynamics of word recognition and recall (1986)
+1.12.322	S09	S08	high	1987	Michael A. Cohen	Masking fields: A massively parallel neural architecture for learning, recognizing, and predicting multiple groupings of patterned data	masking fields (Cohen and Grossberg 1987)
+1.12.297	S09	S08,S07	medium	1991	Stephen Grossberg	Unitization, automaticity, temporal order, and word recognition	unitization, automaticity, temporal order, word recognition
+1.12.243	S09	S06	medium	1993	Gail A. Carpenter	Neural network and nearest neighbor comparison of speaker normalization methods for vowel recognition	ART-based speaker normalization for vowel recognition; engineering speech application
+1.12.468	S09	S11,S08	medium	1994	Michael P. A. Page	Modelling the Perception of Musical Sequences with Self-organizing Neural Networks	perception of musical sequences with self-organising networks
+1.12.311	S09		high	1997	Stephen Grossberg	Neural dynamics of variable-rate speech categorization	variable-rate speech categorization
+1.12.585	S09		high	1999	Ian Boardman	Neural dynamics of perceptual order and context effects for variable-rate speech syllables	perceptual order and context effects for variable-rate syllables
+1.12.389	S09		high	2000	Stephen Grossberg	THE RESONANT DYNAMICS OF SPEECH PERCEPTION: INTERWORD INTEGRATION AND DURATION-DEPENDENT BACKWARD EFFECTS	resonant dynamics of speech perception, interword integration
+1.12.324	S09	S07	high	2003	Stephen Grossberg	ARTSTREAM: a neural network model of auditory scene analysis and source segregation	ARTSTREAM auditory scene analysis
+1.12.356	S09		high	2003	Stephen Grossberg	RESONANT NEURAL DYNAMICS OF SPEECH PERCEPTION	resonant neural dynamics of speech perception
+1.12.372	S09	S06,S07	high	2008	Heather Ames	Speaker normalization using cortical strip maps: A neural model for steady state vowel categorization	speaker normalization with cortical strip maps
+1.12.302	S09	S14,S08	medium	2011	Stephen Grossberg	Laminar cortical dynamics of conscious speech perception: A neural model of phonemic restoration using subsequent context in noise	laminar cortical dynamics of conscious speech perception
+1.12.316	S09	S08	high	2016	Stephen Grossberg	Phoneme restoration and empirical coverage of Interactive Activation and Adaptive Resonance models of human speech processing	phoneme restoration and interactive activation with ART
+1.12.403	S09	S11,S08	medium	2022	Stephen Grossberg	Grossberg 2022 Brain Dynamics of Music	brain dynamics of music
+1.12.358	S09	S06	low	2025	Peter Dekker	Learning inflection classes using Adaptive Resonance Theory	learning inflection classes with ART; linguistic application
+1.12.248	S09	S06	medium	n.d.	(none in catalog)	Evaluation of speaker normalization methods for vowel recogntion using fuzzy ARTMAP and K NN	speaker normalization for vowels with fuzzy ARTMAP; catalog title garbled and year missing
+1.12.313	S09	S06,S08	low	n.d.	(none in catalog)	How children learn to understand language meanings: a neural model of adult–child multimodal interactions in real-ti	how children learn language meanings; adult-child multimodal model
+1.12.413	S09	S11	medium	n.d.	(none in catalog)	Cohen Grossberg Wyse 1995 SPINET pitch	spectral network model of pitch perception (Cohen, Grossberg, Wyse)
+1.12.366	S10	S07,S11	medium	1982	Stephen Grossberg	Processing of expected and unexpected events during conditioning and attention: A psychophysiological theory	processing of expected and unexpected events during conditioning and attention
+1.12.369	S10	S07,S11	high	1988	Stephen Grossberg	Neural dynamics of attentionally modulated Pavlovian conditioning: Blocking, inter-stimulus interval, and secondary reinforcement	attentionally modulated Pavlovian conditioning; duplicate of 1.12.370
+1.12.396	S10	S11,S07	medium	2006	Stephen Grossberg	NEURAL DYNAMICS OF AUTISTIC BEHAVIORS: Cognitive, Emotional, and Timing Substrates	neural dynamics of autistic behaviours: cognitive, emotional, timing
+1.12.379	S10	S07,S08	medium	2018	Stephen Grossberg	Desirability, availability, credit assignment, category learning, and attention: cognitive-emotional and working memory dynamics of orbitofrontal, ventrolateral, and dorsolateral prefrontal cortices	desirability, credit assignment, category learning, attention; cognitive-emotional review
+1.12.355	S10		high	n.d.	(none in catalog)	15_Ch13_From_Knowing_to_Feeling	book chapter 13, from knowing to feeling
+1.12.370	S10	S07,S11	high	n.d.	(none in catalog)	Neural dynamic:s of attentionally modulated Pavlovian c()nditioning: Conditioned reinforcement, inhibition, and oppolnent processing	duplicate of 1.12.369 with garbled title
+1.12.395	S10		high	n.d.	(none in catalog)	Cognitive-emotional interactions: MOTIVATOR ‚Äî A neural model of mammalian motivated behavior	MOTIVATOR, mammalian motivated behaviour
+1.12.412	S10	S11,S13	high	n.d.	(none in catalog)	Brown Bullock Grossberg 1999 Basal ganglia unexpected rewarding cues	basal ganglia and unexpected rewarding cues
+1.12.349	S11	S10,S07	high	1992	Stephen Grossberg	A neural network model of adaptively timed reinforcement learning and hippocampal dynamics	adaptively timed reinforcement learning and hippocampal dynamics
+1.12.381	S11	S10,S07	high	2016	Daniel J. Franklin	A neural model of normal and abnormal learning and memory consolidation: Adaptively timed conditioning, hippocampus, amnesia, neurotrophins, and consciousness	normal and abnormal learning and memory consolidation
+1.12.343	S11		high	n.d.	(none in catalog)	17_Ch15_Adaptively_Timed_Learning	book chapter 15, adaptively timed learning
+1.12.409	S11	S13	high	n.d.	(none in catalog)	Fiala Grossberg Bullock 1996 Cerebellar adaptive timing mGluR	cerebellar adaptive timing, mGluR (Fiala, Grossberg, Bullock)
+1.12.310	S12	S11	medium	2007	Anatoli Gorchetchnikov A	Space, Time, and Learning in the Hippocampus: How Fine Spatial and Temporal Scales Are Expanded into Population Codes for Behavioral Control	hippocampal fine spatial and temporal scales
+1.12.400	S12	S10,S13	medium	2007	William Gnadt	SOVEREIGN: An Autonomous Neural System for Incrementally Learning Planned Action Sequences to Navigate Towards a Rewarded Goal	SOVEREIGN; variant of 1.12.328
+1.12.328	S12	S13,S10	medium	2008	William Gnadt	SOVEREIGN: An Autonomous Neural System for Incrementally Learning to Navigate Towards a Rewarded Goal	SOVEREIGN autonomous system; variant of 1.12.400
+1.12.357	S12	S07,S11	high	2012	Praveen K. Pilly	How do spatial learning and memory occur in the brain? Coordinated learning of entorhinal grid cells and hippocampal place cells	coordinated learning of entorhinal grid cells and place cells
+1.12.341	S12	S06,S07	medium	2019	Stephen Grossberg	The Embodied Brain of SOVEREIGN2: From Space-Variant Conscious Percepts During Visual Search and Navigation to Learning Invariant Object Categories and Cognitive-Emotional Plans for Acquiring Valued Goals	embodied brain of SOVEREIGN2
+1.12.267	S12	S13	medium	n.d.	(none in catalog)	A neural model of spatial lookahead planning with reactive obstacle avoidance	spatial lookahead planning; retrieved text is mostly reference list; decided by title
+1.12.368	S12		high	n.d.	(none in catalog)	18_Ch16_Learning_Maps_to_Navigate_Space	book chapter 16, learning maps to navigate space
+1.12.363	S13		high	1988	Daniel H. Bullock	Neural dynamics of planned arm movements: Emergent invariants and speed-accuracy properties during trajectory formation	planned arm movements, emergent invariants
+1.12.331	S13		high	2000	Robert Ajemian	Kinematic Coordinates in which Motor Cortical Cells Encode Movement Direction	kinematic coordinates encoded by motor cortical cells
+1.12.273	S13		high	2001	Robert Ajemian	A Model of Movement Coordinates in the Motor Cortex: Posture-dependent Changes in the Gain and Direction of Single Cell Tuning Curves	movement coordinates in motor cortex
+1.12.388	S13	S10	high	2003	Joshua W. Brown	How Laminar Frontal Cortex and Basal Ganglia Circuits Interact to Control Planned and Reactive Saccades	laminar frontal cortex and basal ganglia control of saccades
+1.12.319	S13	S11	medium	2004	Rainer W. Paine	A Quantitative Evaluation of the AVITEWRITE Model of Handwriting Learning	quantitative evaluation of the AVITEWRITE handwriting model (VITE-based sequences)
+1.12.404	S13	S08	high	2011	Matthew R. Silver	A neural model of sequential movement planning and control of eye movements: Item-Order-Rank working memory and saccade selection by the supplementary eye fields	sequential movement planning and control of saccade sequences
+1.12.410	S13		high	n.d.	(none in catalog)	Pribe Grossberg Cohen 1997 Neural control of interlimb oscillations II gaits	neural control of interlimb oscillations II (gaits)
+1.12.411	S13		high	n.d.	(none in catalog)	Grossberg Pribe Cohen 1997 Neural control of interlimb oscillations I bimanual	neural control of interlimb oscillations I (bimanual)
+1.12.439	S14	S02,S07	high	1999	Stephen Grossberg	How does the cerebral cortex work? Learning, attention, and grouping by the laminar circuits of visual cortex	how does the cerebral cortex work: laminar circuits of visual cortex
+1.12.344	S14	S02	high	2002	R. D. S. Raizada	Towards a theory of the laminar architecture of cerebral cortex: computational clues from the visual system	laminar architecture of cerebral cortex, computational clues from vision
+1.12.441	S14	S02,S01	medium	2003	Stephen Grossberg	Laminar Development of Receptive Fields, Maps and Columns in Visual Cortex: The Coordinating Role of the Subplate	laminar development of receptive fields, subplate; a second copy, 1.12.448, is self-aliased and skipped
+1.12.500	S14	S02	high	2003	Rajeev D. S. Raizada	Towards a theory of the laminar architecture of cerebral cortex: computational clues from the visual system	duplicate of 1.12.344; alias target of 1.12.461
+1.12.320	S14	S07	high	2007	Stephen Grossberg	Consciousness CLEARS the Mind	consciousness clears the mind
+1.12.414	S14	S02,S06	high	2007	Stephen Grossberg	Towards a unified theory of neocortex: laminar cortical circuits for vision and cognition	unified theory of neocortex: laminar circuits for vision and cognition
+1.12.348	S14	S07,S15	high	2008	Stephen Grossberg	Spikes, synchrony, and attentive learning by laminar thalamocortical circuits	spikes, synchrony, and attentive learning by laminar thalamocortical circuits
+1.12.301	S14	S02,S07	high	2021	Stephen Grossberg	A Canonical Laminar Neocortical Circuit Whose Bottom-Up, Horizontal, and Top-Down Pathways Control Attention, Learning, and Prediction	canonical laminar neocortical circuit
+1.12.287	S14	S02	high	n.d.	(none in catalog)	12_Ch10_Laminar_Computing_by_Cerebral_Cortex	book chapter 10, laminar computing by cerebral cortex
+1.12.528	S14	S02	high	n.d.	(none in catalog)	Towards a Theory of the Laminar Architecture of Cerebral Cortex: Computational Clues from the Visual System	towards a theory of the laminar architecture; variant of 1.12.344
+1.12.272	S15		high	1983	Michael A. Cohen	Absolute stability of global pattern formation and parallel memory storage by competitive neural networks	Cohen and Grossberg 1983 global pattern formation and memory stability
+1.12.367	S15		high	1988	Stephen Grossberg	Nonlinear Neural Networks: Principles, Mechanisms, and Architectures	nonlinear neural networks: principles, mechanisms, architectures
+1.12.284	S15	S03,S02	medium	2000	Stephen Grossberg	LINKING MIND TO BRAIN: THE MATHEMATICS OF BIOLOGICAL INTELLIGENCE	general survey of the mathematics of biological intelligence; retrieved text concerns filling-in
+1.12.323	S15	S14,S03	low	2000	Stephen Grossberg	The complementary brain: Unifying brain dynamics and modularity	complementary brain: unifying dynamics and modularity; survey
+1.12.262	S15		medium	2005	Anatoli Gorchetchnikov A	A model of STDP based on spatially and temporally local information: Derivation and combination with gated decay	STDP learning rule in instar and outstar terms; retrieved text is the instar and outstar law
+1.12.530	S15	S07,S16	low	2012	Stephen Grossberg	Persistence and storage of activity patterns in spiking recurrent cortical networks: modulation of sigmoid signals by after-hyperpolarization currents and acetylcholine	persistence and storage of activity in spiking recurrent networks
+1.12.289	S15	S14,S02	low	2023	Birgitta Dresp	The Grossberg Code: Universal Neural Network Signatures of Perceptual Experience	review of the Grossberg code; retrieved text is a reference list
+1.12.321	S15	S06,S08	low	2025	Stephen Grossberg	Neural network models of autonomous adaptive intelligence and artificial general intelligence: how our brains learn large language models and their meanings	general survey, autonomous adaptive intelligence (2025)
+1.12.282	S15		low	n.d.	(none in catalog)	02_Preface	book preface; no subject content
+1.12.308	S15	S13,S14	low	n.d.	(none in catalog)	19_Ch17_Universal_Developmental_Code	book chapter 17, universal developmental code; retrieved text concerns motor synergies
+1.12.326	S15	S13,S08	low	n.d.	(none in catalog)	Grossberg-1978-A-theory-of-human-memory	1978 theory of human memory; no retrieved text; decided by title
+1.12.350	S15	S08,S09	low	n.d.	(none in catalog)	04_Ch02_How_a_Brain_Makes_a_Mind	book chapter 2, how a brain makes a mind; retrieved text concerns working memory and list chunks
+1.12.377	S15	S12,S05	low	n.d.	(none in catalog)	21_References	book reference list; retrieved text is references on path integration and prefrontal memory; subject not identified
+1.12.405	S15	S12,S14	low	n.d.	(none in catalog)	Grossberg 2025 Spiking neural networks review Brain Sciences	spiking neural networks review (2025); retrieved text on grid and place cells
+1.12.565	S16	S02	low	1989	David Mumford	Optimal approximations by piecewise smooth functions and associated variational problems	piecewise smooth approximation (Mumford and Shah); computer vision, not brain; flagged
+1.12.563	S16	S02	low	1990	Pietro Perona	Scale-space and edge detection using anisotropic diffusion	scale-space and edge detection by anisotropic diffusion; computer vision, not brain; flagged
+1.12.445	S16	S02	medium	1992	James J. Knierim	Neuronal responses to static texture patterns in area V1 of the alert macaque monkey	V1 responses to static texture patterns (Knierim and van Essen); physiology
+1.12.556	S16	S01	high	1992	David J. Heeger	Normalization of cell responses in cat striate cortex	normalization of cell responses in cat striate cortex (Heeger)
+1.12.492	S16	S02	medium	1993	Field	Contour Integration by the Human Visual System: Evidence for a Local “Association Field”	contour integration by the human visual system (Field, Hayes, Hess); psychophysics and association field
+1.12.496	S16	S02	medium	1993	Polat	Lateral Interactions Between Spatial Channels: Suppression and Facilitation Revealed by Lateral Masking Experiments	lateral interactions between spatial channels (Polat and Sagi)
+1.12.446	S16	S02	medium	1995	Mitesh K. Kapadia	Improvement in visual sensitivity by changes in local context: Parallel studies in human observers and in V1 of alert monkeys	local context and visual sensitivity in V1 (Kapadia et al.); physiology
+1.12.449	S16	S02	medium	1995	Adam M. Sillito	Visual cortical mechanisms detecting focal orientation discontinuities	focal orientation discontinuities in cortex (Sillito et al.); physiology
+1.12.573	S16	S07,S13	high	1995	Robert Desimone	Neural mechanisms of selective visual attention	neural mechanisms of selective visual attention (Desimone and Duncan)
+1.12.497	S16	S08,S09	low	1996	Hartley	A Linguistically Constrained Model of Short-Term Memory for Nonwords	linguistically constrained short-term memory for nonwords (Hartley and Houghton); rival model
+1.12.480	S16	S02	medium	1997	Shih-Cheng Yen	Salient Contour Extraction by Temporal Binding in a Cortically-Based Network	salient contour extraction by temporal binding (Yen and Finkel); rival model
+1.12.443	S16	S02	medium	1998	Uri Polat	Collinear stimuli regulate visual responses depending on cell's contrast threshold	collinear stimuli and contrast threshold (Polat et al.); non-Grossberg physiology
+1.12.444	S16	S07,S02	medium	1998	Pieter R. Roelfsema	Object-based attention in the primary visual cortex of the macaque monkey	object-based attention in primary visual cortex (Roelfsema et al.); non-Grossberg physiology; alias target of 1.12.557
+1.12.470	S16	S02	medium	1998	Zhaoping Li	A Neural Model of Contour Integration in the Primary Visual Cortex	neural model of contour integration in V1 (Li 1998); rival model
+1.12.473	S16	S02	low	1998	Zhaoping Li	Computational Differences between Asymmetrical and Symmetrical Networks	asymmetrical and symmetrical network computation (Li); rival model
+1.12.495	S16	S02	medium	1998	Yen	Extraction of Perceptually Salient Contours by Striate Cortical Networks	extraction of salient contours by striate cortical networks (Yen and Finkel)
+1.12.498	S16	S08	medium	1998	Henson	Short-Term Memory for Serial Order: The Start-End Model	short-term memory for serial order: the start-end model (Henson); rival model
+1.12.558	S16	S14	high	1998	Edward M. Callaway	Local circuits in primary visual cortex of the macaque monkey	local circuits in primate V1 (Callaway)
+1.12.574	S16	S01	high	1999	Rajesh P. N. Rao	Predictive coding in the visual cortex: a functional interpretation of some extra-classical receptive-field effects	predictive coding in visual cortex (Rao and Ballard)
+1.12.575	S16	S06	high	1999	Maximilian Riesenhuber	Hierarchical models of object recognition in cortex	hierarchical models of object recognition in cortex (Riesenhuber and Poggio)
+1.12.471	S16	S02,S14	medium	2000	Zhaoping Li	Pre-attentive segmentation in the primary visual cortex	pre-attentive segmentation in V1 (Li 2000); rival model
+1.12.512	S16	S04	medium	2003	(none in catalog)	Hierarchical Bayesian inference in the visual cortex	hierarchical Bayesian inference in visual cortex (Lee and Mumford)
+1.12.475	S16	S02	medium	2004	Ohad Ben-Shahar	Geometrical Computations Explain Projection Patterns of Long-Range Horizontal Connections in Visual Cortex	long-range horizontal projection patterns, geometric computation (Ben-Shahar and Zucker)
+1.12.503	S16	S14	high	2004	Rodney J. Douglas and Kevan A.C. Martin	Neuronal circuits of the neocortex	neuronal circuits of the neocortex (Douglas and Martin)
+1.12.488	S16	S02	medium	2005	Mundhenk	Computational modeling and exploration of contour integration for visual saliency	computational modelling of contour integration (Mundhenk and Itti)
+1.12.572	S16	S04	medium	2005	Li Zhaoping	Border ownership from intracortical interactions in visual area V2	border ownership from intracortical interactions in V2 (Zhaoping)
+1.12.562	S16	S14	high	2007	Stefan Haeusler	A statistical analysis of information-processing properties of lamina-specific cortical microcircuit models	lamina-specific cortical microcircuit models
+1.12.571	S16	S04	medium	2007	Edward Craft	A neural model of figure-ground organization	neural model of figure-ground organisation (Craft et al.); rival model
+1.12.490	S16	S02	medium	2008	Hansen	A recurrent model of contour integration in primary visual cortex	recurrent model of contour integration in V1 (Hansen and Neumann)
+1.12.510	S16	S01,S07	medium	2009	(none in catalog)	A Normalization Model of Attentional Modulation of Single Unit Responses	normalisation model of attentional modulation of single-unit responses
+1.12.520	S16	S14	medium	2009	(none in catalog)	Towards a Mathematical Theory of Cortical Micro-circuits	towards a mathematical theory of cortical microcircuits
+1.12.515	S16	S14	medium	2010	basker.t	Neocortical layer 6, a review	neocortical layer 6, a review
+1.12.479	S16	S02	medium	2011	Vadas Gintautas	Model Cortical Association Fields Account for the Time Course and Dependence on Target Complexity of Human Contour Perception	association fields and time course of contour perception (Gintautas et al.)
+1.12.478	S16	S02	medium	2012	Udo A. Ernst	Optimality of Human Contour Integration	optimality of human contour integration (Ernst et al.)
+1.12.504	S16	S14	high	2012	Andre M. Bastos	Canonical microcircuits for predictive coding	canonical microcircuits for predictive coding (Bastos et al.)
+1.12.489	S16	S07	medium	2013	Piëch	Network model of top-down influences on local gain and contextual interactions in visual cortex	top-down influences on local gain and contextual interactions (Piech et al.)
+1.12.560	S16	S02	medium	2014	Minggui Chen	Incremental integration of global contours through interplay between visual cortical areas	incremental integration of global contours across visual areas
+1.12.509	S16	S14,S04	high	2016	Stewart Shipp	Neural Elements for Predictive Coding	neural elements for predictive coding (Shipp)
+1.12.516	S16		high	2016	Jeff Hawkins	Why Neurons Have Thousands of Synapses, a Theory of Sequence Memory in Neocortex	why neurons have thousands of synapses (Hawkins and Ahmad)
+1.12.570	S16	S07,S05	medium	2016	Pieter R. Roelfsema	Early visual cortex as a multiscale cognitive blackboard	early visual cortex as a multiscale cognitive blackboard (Roelfsema)
+1.12.518	S16	S12,S14	medium	2017	Jeff Hawkins	A Theory of How Columns in the Neocortex Enable Learning the Structure of the World	how columns in the neocortex enable learning of world structure (Hawkins et al.)
+1.12.533	S16		high	2017	(none in catalog)	Deep Predictive Coding Networks for Video Prediction and Unsupervised Learning	deep predictive coding networks for video prediction
+1.12.535	S16		medium	2017	(none in catalog)	Dynamic Routing Between Capsules	dynamic routing between capsules; deep network, not a brain model; flagged
+1.12.576	S16	S02	medium	2017	Gregory Francis	Neural dynamics of grouping and segmentation explain properties of visual crowding	grouping and segmentation explain visual crowding (Francis et al.)
+1.12.519	S16	S04	high	2018	Courtney J. Spoerer	Recurrent Convolutional Neural Networks: A Better Model of Biological Object Recognition	recurrent convolutional networks as models of biological object recognition
+1.12.507	S16		high	2019	Adrien Doerig	Beyond Bouma's window: How to explain global aspects of crowding?	crowding and global aspects (Doerig et al.)
+1.12.514	S16	S07,S14	high	2019	Matthew W. Self	Layer-specificity in the effects of attention and working memory on activity in primary visual cortex	layer specificity of attention and working memory in primate visual cortex
+1.12.517	S16		high	2019	(none in catalog)	Recurrence is required to capture the representational dynamics of the human visual system	recurrence and representational dynamics in scene categorisation
+1.12.521	S16		high	2019	(none in catalog)	Brain-Like Object Recognition with High-Performing Shallow Recurrent ANNs	brain-like object recognition with shallow recurrent networks
+1.12.523	S16		high	2019	(none in catalog)	Evidence that recurrent circuits are critical to the ventral stream’s execution of core object recognition behavior	recurrent circuits in the ventral stream
+1.12.532	S16	S02	high	2019	(none in catalog)	Learning long-range spatial dependencies with horizontal gated-recurrent units	horizontal gated recurrent units for long-range spatial dependencies
+1.12.536	S16	S02	low	2019	Alban Bornet	Running Large-Scale Simulations on the Neurorobotics Platform to Understand Vision – The Case of Visual Crowding	neurorobotics platform simulations; simulation infrastructure; flagged
+1.12.513	S16	S14	high	2020	Andre Bastos	Layer and rhythm specificity for predictive routing	layer and rhythm specificity for predictive routing
+1.12.522	S16	S02	high	2020	(none in catalog)	Recurrent neural circuits for contour detection	recurrent neural circuits for contour detection
+1.12.525	S16	S02	medium	2020	(none in catalog)	Disentangling neural mechanisms for perceptual grouping	disentangling neural mechanisms for perceptual grouping
+1.12.529	S16	S02	high	2020	Adrien Doerig	Capsule networks as recurrent models of grouping and segmentation	capsule networks as recurrent models of grouping
+1.12.534	S16		high	2020	R.S. van Bergen  N. Kriegeskorte	Going in circles is the way forward: the role of recurrence in visual inference	role of recurrence in visual inference
+1.12.508	S16	S02	high	2021	Alban Bornet	Shrinking Bouma’s window: How to model crowding in dense displays	crowding in dense displays (Bornet et al.)
+1.12.526	S16	S02	medium	2021	Victor Boutin	Sparse deep predictive coding captures contour integration capabilities of the early visual system	sparse deep predictive coding and contour integration
+1.12.531	S16	S14	high	2021	Tobias C. Potjans	The Cell-Type Specific Cortical Microcircuit: Relating Structure and Activity in a Full-Scale Spiking Network Model	cell-type-specific cortical microcircuit
+1.12.511	S16	S02,S04	medium	2026	(none in catalog)	Texture Segregation Causes Early Figure Enhancement and Later Ground Suppression in Areas V1 and V4 of Visual Cortex	texture segregation and figure enhancement in V1 and V4 (2026)
+1.12.393	S16		high	n.d.	(none in catalog)	Whatever next? Predictive brains,situated agents, and the future ofcognitive science	predictive brains and situated agents (Clark)
+1.12.506	S16	S01	high	n.d.	(none in catalog)	Normalization as a canonical neural computation - PMC	normalization as a canonical neural computation
+1.12.538	S16	S02	high	n.d.	(none in catalog)	Orientation Selectivity and the Arrangement of Horizontal Connections in Tree Shrew Striate Cortex - PMC	horizontal connections in tree shrew striate cortex
+1.12.539	S16	S14	medium	n.d.	(none in catalog)	Translaminar Inhibitory Cells Recruited by Layer 6 Cortico-Thalamic Neurons Suppress Visual Cortex - PMC	translaminar inhibitory cells recruited by layer 6 corticothalamic neurons
+1.12.540	S16	S07,S14	high	n.d.	(none in catalog)	Top-down influences on visual processing - PMC	top-down influences on visual processing (review)
+1.12.541	S16	S01	high	n.d.	(none in catalog)	Circuits and Mechanisms for Surround Modulation in Visual Cortex - PMC	surround modulation circuits (review)
+1.12.542	S16	S14	high	n.d.	(none in catalog)	The neocortical circuit: themes and variations - PMC	the neocortical circuit: themes and variations
+1.12.543	S16	S13	medium	n.d.	(none in catalog)	A Microcircuit Model of the Frontal Eye Fields - PMC	microcircuit model of the frontal eye fields
+1.12.544	S16	S02,S04	medium	n.d.	(none in catalog)	A Century of Gestalt Psychology in Visual Perception I. Perceptual Grouping and Figure-Ground Organization - PMC	century of Gestalt psychology, perceptual grouping (review)
+1.12.545	S16	S07,S01	high	n.d.	(none in catalog)	The Normalization Model of Attention - PMC	normalization model of attention (Reynolds and Heeger)
+1.12.546	S16	S07	high	n.d.	(none in catalog)	Competitive Mechanisms Subserve Attention in Macaque Areas V2 and V4 - PMC	competitive mechanisms subserve attention in V2 and V4 (Reynolds et al.)
+1.12.547	S16	S05	high	n.d.	(none in catalog)	A theory of cortical responses - PMC	a theory of cortical responses (Friston)
+1.12.548	S16	S12	high	n.d.	(none in catalog)	Predictive Processing: A Canonical Cortical Computation - PMC	predictive processing as a canonical cortical computation
+1.12.549	S16	S14	high	n.d.	(none in catalog)	Different glutamate receptors convey feedforward and recurrent processing in macaque V1 - PMC	glutamate receptors and feedforward and recurrent processing in V1
+1.12.550	S16	S14	high	n.d.	(none in catalog)	Alpha and gamma oscillations characterize feedback and feedforward processing in monkey visual cortex - PMC	alpha and gamma oscillations in feedback and feedforward processing
+1.12.551	S16	S07,S14	high	n.d.	(none in catalog)	Laminar organization of attentional modulation in macaque visual area V4 - PMC	laminar organisation of attentional modulation in V4
+1.12.552	S16	S14,S01	high	n.d.	(none in catalog)	Gain control by layer six in cortical circuits of vision - PMC	gain control by layer six in cortical circuits of vision
+1.12.553	S16	S14	high	n.d.	(none in catalog)	Laminar differences in gamma and alpha coherence in the ventral stream - PMC	laminar differences in gamma and alpha coherence, ventral stream
+1.12.555	S16	S02	low	n.d.	(none in catalog)	Dynamics of subjective contour formation in the early visual cortex - PMC	dynamics of subjective contour formation in early visual cortex; no retrieved text
