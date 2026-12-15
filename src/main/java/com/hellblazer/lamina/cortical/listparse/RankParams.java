@@ -55,6 +55,12 @@ public record RankParams(float onsetDecay, float onsetGain, float recovery, floa
                          float countGain, float countStep, float thresholdLead, int sigmoidN, float sigmoidHalf, float mapDecay, float mapOnCenter,
                          float mapOffSurround, float mapFloor, float driveGain) {
 
+    public RankParams {
+        if (sigmoidN < 1) { // RDR-104 Gap 2: Kernels.hill at n = 0 is u / (h2 + u), not a linear signal
+            throw new IllegalArgumentException("sigmoidN " + sigmoidN + " must be at least 1");
+        }
+    }
+
     public static final float ONSET_DECAY = 20f; // engineering: A of SpaN eq A1, transient lasts about .1 unit
     public static final float ONSET_GAIN = 10f; // engineering: item pulses of .1 reach x as 1
     public static final float RECOVERY = 1f; // engineering: B of SpaN eq A2, z recovers over a few units

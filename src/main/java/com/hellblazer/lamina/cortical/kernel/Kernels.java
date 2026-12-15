@@ -62,7 +62,13 @@ public final class Kernels {
         return u < lo ? lo : u;
     }
 
-    /** Hill function {@code u^n / (h2 + u^n)} of the thresholded argument u (f1, f2, g: eqs 5, 12, 20). */
+    /**
+     * Hill function {@code u^n / (h2 + u^n)} of the thresholded argument u (f1, f2, g: eqs 5, 12, 20), for n of 1 or
+     * more. At n = 0 it returns {@code u / (h2 + u)}, not u (RDR-104 Gap 2): a linear gate does not call it, as the
+     * learning laws do not at n = 0 (K61), and the Hill pathway terms, {@code MotorParams} and {@code RankParams} refuse
+     * n below 1. A new caller that passes an exponent from its own parameters must refuse n below 1 too;
+     * {@code HillTimesGateTest} pins the n = 0 value.
+     */
     public static float hill(float u, int n, float h2) {
         if (n == 2) { // engineering: Hill exponent 2 fast path, same value as the loop
             float u2 = u * u;

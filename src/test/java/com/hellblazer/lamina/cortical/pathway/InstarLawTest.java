@@ -430,4 +430,18 @@ class InstarLawTest {
             assertTrue(wH.value()[i] != wA.value()[i], "the Hill gate must differ: tap " + i);
         }
     }
+
+    /**
+     * K61: the linear gate does not saturate. One chunk over one item, x = 1, d = h = a = 1, W = .5 (a tap may not
+     * hold 0), at u = 1.5 (c = 1.75, gamma = .25) and dt = .25: one step adds .375 * .5, giving exactly .6875; a gate
+     * capped at 1 would give .625. The other
+     * K61 tests sample u at most .5, where a cap at 1 is invisible (lamina/astra-reply-k61-rdr104-close-20261215).
+     */
+    @Test
+    void k61TheLinearGateDoesNotSaturateAboveOne() {
+        var w = rows(1, new int[][] {{0}}, new float[][] {{.5f}});
+        var law = law(1f, 1f, 1f, Signal.thresholdLinear(.25f), w, new float[1], Precision.COMPENSATED);
+        law.update(new float[] {1f}, new float[] {1.75f}, .25f);
+        assertEquals(Float.floatToRawIntBits(.6875f), Float.floatToRawIntBits(w.value()[0]), "W " + w.value()[0]);
+    }
 }

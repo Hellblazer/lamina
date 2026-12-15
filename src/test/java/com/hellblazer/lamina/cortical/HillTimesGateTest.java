@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package com.hellblazer.lamina.cortical;
 
+import com.hellblazer.lamina.cortical.kernel.Kernels;
 import com.hellblazer.lamina.cortical.kernel.Signal;
+import com.hellblazer.lamina.cortical.listparse.RankParams;
 import com.hellblazer.lamina.cortical.pathway.HillOfGated;
 import com.hellblazer.lamina.cortical.pathway.HillTimesGate;
 import com.hellblazer.lamina.cortical.pathway.Source;
@@ -10,6 +12,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 /**
  * {@link HillTimesGate} is {@code cellCoef_i f2([C_i]+) Z_i} (the transmitter outside the signal) and
@@ -48,5 +51,19 @@ class HillTimesGateTest {
             }
         }
         assertNotEquals(outFill[0], inFill[0], 1e-3);
+    }
+
+    /**
+     * RDR-104 Gap 2: {@code Kernels.hill} at n = 0 is {@code u / (h2 + u)}, not the linear u, so a parameter record
+     * that feeds it an exponent refuses n below 1. If either half changes, this goes red.
+     */
+    @Test
+    void hillAtNZeroIsNotLinearAndRankParamsRefusesIt() {
+        assertEquals(Float.floatToRawIntBits(.5f / (.25f + .5f)), Float.floatToRawIntBits(Kernels.hill(.5f, 0, .25f)));
+        var p = RankParams.engineered();
+        assertThrows(IllegalArgumentException.class,
+                     () -> new RankParams(p.onsetDecay(), p.onsetGain(), p.recovery(), p.depletion(), p.onsetHalf(), p.countGain(),
+                                          p.countStep(), p.thresholdLead(), 0, p.sigmoidHalf(), p.mapDecay(), p.mapOnCenter(),
+                                          p.mapOffSurround(), p.mapFloor(), p.driveGain()));
     }
 }

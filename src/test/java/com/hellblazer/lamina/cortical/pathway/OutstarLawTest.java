@@ -232,4 +232,17 @@ class OutstarLawTest {
         assertTrue(factor > 1, "precondition: factor " + factor);
         assertEquals((.3f - .5f) * factor, law.exact(0) - y[0], 1e-7);
     }
+
+    /**
+     * K61: the linear gate does not saturate. At u = 1.5 (c = 1.75, gamma = .25), dt = .25, a2 = 1, M = 0 and Y = 1,
+     * one step gives exactly .375; a gate capped at 1 would give .25. The other K61 tests sample u at most .5, where
+     * a cap at 1 is invisible (independent review, lamina/astra-reply-k61-rdr104-close-20261215).
+     */
+    @Test
+    void k61TheLinearGateDoesNotSaturateAboveOne() {
+        float[] m = {0f};
+        var law = new OutstarLaw(1f, Signal.thresholdLinear(.25f), 0, 0, 1, 1, m, new float[1], Precision.COMPENSATED);
+        law.update(new float[] {1f}, new float[] {1.75f}, .25f);
+        assertEquals(Float.floatToRawIntBits(.375f), Float.floatToRawIntBits(m[0]), "M " + m[0]);
+    }
 }

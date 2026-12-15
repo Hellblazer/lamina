@@ -21,15 +21,17 @@ import java.util.Objects;
  *
  * <p>The gate (kit record K61, RDR-104) is any {@link Signal}: {@code u = rectified(c, gamma, lowerBound)}, then
  * {@code g = u} when the exponent n is 0 and {@code g = hill(u, n, h2)} when n is 1 or more. The printed outstar laws
- * gated by a threshold-linear signal (RDR-104 Gap 1) are MOTIVATOR eqs 6 and 7, which this law then hosts; Grossberg
- * 1976 Part I eq 6 and DIRECT eqs 14 and 21, once the circuit carries their computed target as a slab; and pARTSCAN eq
- * 22, which also waits on kit gap G12. At n = 0 {@link Kernels#hill} is never called and {@code h2} is not read:
- * {@code Signal} admits n = 0 with h2 above 0, and the gate is u either way. Two hazards of the linear gate are the
- * circuit's to keep, since nothing here checks them. An unrectified gate ({@code rectify} false) is negative below
- * threshold, and M then moves away from Y, as the printed law does. A linear gate does not saturate: one step
- * multiplies {@code M - Y} by {@code 1 - dt a2 g}; the approach is monotone while that factor is in [0, 1) and diverges
- * when it is below -1, that is when {@code dt a2 g} is above 2. A circuit that uses the linear gate states its largest
- * gate and this bound in its own RDR.
+ * gated by a threshold-linear signal (RDR-104 Gap 1) are MOTIVATOR eq 6, which this law then hosts, and eq 7, a printed
+ * instar whose update this law carries with T_k as the gate, S_j as the target and a2 = 1 / eps (the mapping is
+ * inferred; RDR-104 Gap 1); Grossberg 1976 Part I eq 6 and
+ * DIRECT eqs 14 and 21, once the circuit carries their computed target as a slab; and pARTSCAN eq 22, which also waits
+ * on kit gap G12. At n = 0 {@link Kernels#hill} is never called and {@code h2} is ignored by the update: {@code Signal} admits n = 0
+ * with h2 above 0, and the gate is u either way. Two hazards of the linear gate are the circuit's to keep, since
+ * nothing here checks them. An unrectified gate ({@code rectify} false) is negative below threshold, and M then moves
+ * away from Y, as the printed law does. A linear gate does not saturate: one step multiplies {@code M - Y} by
+ * {@code 1 - dt a2 g}; the approach is monotone while that factor is in [0, 1) and diverges when it is below -1, that
+ * is when {@code dt a2 g} is above 2. A circuit that uses the linear gate states its largest gate and this bound in its
+ * own RDR.
  */
 public final class OutstarLaw implements LearningLaw {
 

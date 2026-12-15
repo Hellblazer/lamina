@@ -21,7 +21,7 @@ related_issues: [lamina-vk5]
 A learning law changes a weight only while a gate signal lets it. In the kit's two learning laws, `InstarLaw` and
 `OutstarLaw` (kit record K60, RDR-099), that gate is always a Hill signal, `u^n / (h2 + u^n)` of the thresholded
 chunk activity `u`, with exponent n of 1 or more. Both constructors refuse anything else
-(`InstarLaw.java:79-80`, `OutstarLaw.java:68-69`).
+(`InstarLaw.java:79-80`, `OutstarLaw.java:68-69`, at fa78627; K61 removed both guards).
 
 Many printed learning laws gate with the activity itself: a linear gate, or a threshold-linear one `[w - gamma]+`.
 The stack specification lists them as kit gap G1 (`docs/research/stack-spec/spec-parts/P5`, row G1; P3 sec 6.2).
@@ -55,7 +55,11 @@ Every law also needs its target, and for an instar its items, in a slab the law 
 Where a target is computed from an activity, the circuit computes it into a slab; whether the kit hosts that
 computation as a term is kit gap G12 (104-research-7).
 
-- Navigation eqs 8 and 13 and MOTIVATOR eqs 6 and 7 have the kit's bracket. Navigation eq 8 sums over the stripe
+- Navigation eqs 8 and 13 and MOTIVATOR eq 6 have the kit's bracket. MOTIVATOR eq 7 is a printed instar (the
+  authors' word, 1.12.395 p. 52: j indexes the source cells carrying `S_j`, k the receiving cells carrying `T_k`)
+  whose update `OutstarLaw` can carry, with `T_k` as the gate, `S_j` as the target and `a2 = 1 / eps`; the Java
+  mapping is inferred (lamina/astra-reply-k61-rdr104-close-20261215). P3 line 37 rejects eq 7 for the competitive
+  `InstarLaw`, before K61. Both eqs 6 and 7 put eps on the derivative, so the rate is its reciprocal. Navigation eq 8 sums over the stripe
   cells of one scale s, so it needs one `InstarLaw` per scale.
 - 1976 Part I eq 6 (target `Theta_i = I_i / I`, `papers/1.12.278.md:16`) and DIRECT eqs 14 and 21 (targets `r / delta` and `m / kappa`) need the
   circuit to carry those targets as slabs.
@@ -70,7 +74,9 @@ computation as a term is kit gap G12 (104-research-7).
 
 Lifting the guard alone is not enough. `Kernels.hill(u, 0, h2)` runs the exponent loop zero times and returns
 `u / (h2 + u)`. That is a Hill of exponent 1, not the linear gate `u`, and for `h2 = 0` it is 1 for every
-positive `u`. No current path reaches `hill` at n = 0, because every Hill term refuses n < 1 (P5 row G1). The
+positive `u`. The Hill terms refuse n < 1 (P5 row G1), but one direct caller did not: `RankMap` passes
+`RankParams.sigmoidN`, which went unvalidated until the close, when `RankParams` refused n below 1 and
+`HillTimesGateTest` pinned the n = 0 value. The
 learning laws must not reach it either.
 
 ## Relationship to Prior RDRs
@@ -167,7 +173,7 @@ added, so `CorticalStructureTest` needs no new provenance comment.
   outputs are bit-identical to the step before the change. The cARTWORD, KG14 and LIST PARSE digest tests construct
   no law (104-research-5), so they check the runs without one. `CommitmentTest`, `FastCommitTest` and
   `IdentityTagsTest` pin KG14 runs with the instar (104-research-7). For a run with both laws, Step 1 pins a new FNV-1a
-  digest, taken before the change, of the instar's and the outstar's hi and lo and of both areas' state over one
+  digest, taken before the change, of the instar's hi and lo, the outstar's exact value (hi - lo, as a double) and lo, and of both areas' state over one
   presentation of the LIST PARSE learning protocol (`ListParseLearningProtocol.Learner`, `COMPENSATED`).
 - Fidelity tests, in `OutstarLawTest` and `InstarLawTest`:
   - Outstar with a constant gate `g = [c - gamma]+` and a constant target Y. Explicit Euler gives
@@ -183,17 +189,22 @@ added, so `CorticalStructureTest` needs no new provenance comment.
 - Cost: `Kg14StepBenchmark` (eq 12 attached, 205 chunks, batch 1) before and after the change, on chas under
   `lab-m`, recorded here as measured. The Hill path gains one predictable branch per chunk. No bar is set.
 - T2 record `dyad_rdr/kit-K61-linear-learning-gate`, written when the change lands.
-- As built (lamina-3sc). The three tests above are five test methods: the outstar closed form, the instar closed
-  form, the n = 0 hand value with `h2 > 0` for each law, and an outstar test that an unrectified negative gate moves
-  M away from Y. The wrong-value control misses each closed form by more than ten tolerances. Line numbers cited in
+- As built (lamina-3sc). The three tests above are seven test methods: the outstar closed form, the instar closed
+  form, the n = 0 hand value with `h2 > 0` for each law, an outstar test that an unrectified negative gate moves
+  M away from Y, and, added at close, one exact case per law at u = 1.5 that a gate capped at 1 fails (the other
+  five sample u at most .5, where a cap is invisible). The wrong-value control misses each closed form by more than ten tolerances. Line numbers cited in
   this RDR are as of fa78627. `ListParseLearningBitIdentityTest` pins `0x43153571738ece38`, taken on fa78627 and
   reproduced on a clean fa78627 extract by the code review. The default build on chas (`lab-l`, one grant for build
   and benchmark, script `docs/laminart/bench/run-k61-cost.sh`) ran 2,334 tests with 0 failures and 10 skipped, every
-  digest test unchanged; the copied tree also held another session's uncommitted `ResonantList` edit and untracked
-  test classes, none on a law's path. Cost, two JMH runs of two forks each per side, alternating, on the Threadripper
-  PRO 3975WX: `roleKernelEq12` 14,641 and 14,721 ns/op before, 14,736 and 14,726 after (+0.3% in the mean); the
-  no-law `roleKernel` 14,149 and 14,109 before, 13,988 and 14,145 after. The difference is inside the run-to-run
-  spread of either side. JSON in `docs/laminart/bench/kit-costs/k61-*.json`.
+  digest test unchanged; that count is of the copied working tree, which also held another session's uncommitted `ResonantList` edit and untracked
+  test classes, none on a law's path. A default build of a `git archive` of bc94d59 on chas (`lab-l`) ran 2,328
+  tests with 0 failures and 10 skipped, every digest test passing; the six fewer are the untracked classes. Both counts predate the two saturation tests and the
+  `RankParams` guard, which land in the closing commit with its own clean build, recorded below. Cost, two JMH runs of two forks each per side, alternating, on the Threadripper
+  PRO 3975WX: `roleKernelEq12` 14,641 and 14,721 ns/op before, 14,736 and 14,726 after; the
+  means are 14,681.2 and 14,731.1 (+49.9 ns/op, +0.34%). The two before runs span 80.3 ns/op, the two after runs 9.5,
+  and both after scores exceed both before scores; two runs per side neither establish nor rule out a cost of this
+  size, and no bar was set. The no-law `roleKernel` 14,149 and 14,109 before, 13,988 and 14,145 after. JSON in
+  `docs/laminart/bench/kit-costs/k61-*.json`.
 
 ### Existing Infrastructure Audit
 
@@ -223,7 +234,7 @@ every circuit gains a branch, to serve two learning laws. Rejected: the branch b
 
 ### Consequences
 
-The outstar and instar laws can transcribe MOTIVATOR eqs 6 and 7 and navigation eqs 8 (one law per scale) and 13,
+The outstar and instar laws can transcribe MOTIVATOR eqs 6 and 7 (eq 7's update through `OutstarLaw`, by the inferred mapping of Gap 1) and navigation eqs 8 (one law per scale) and 13,
 and 1976 Part I eq 6 and DIRECT eqs 14 and 21 once a circuit carries their targets as slabs. pARTSCAN eq 22 and READ
 eqs 14 and 15 still wait on G12, and 1976 Part II eq 11 has the same kind of target. G6 (the dopamine-gated law) can start once this lands. No current circuit changes.
 
@@ -285,3 +296,9 @@ their ratio in K61. Write the T2 kit record.
 - 2026-12-15: Gate round 1 — PASSED (0 Critical, 3 Significant, 0 ship-blocker(s)); blob `766f225ae7c5`; critique `dyad_rdr/104-gate-critique-2026-12-15-r1`.
 - 2026-12-15: Gate round 2 — PASSED (0 Critical, 1 Significant, 0 ship-blocker(s)); blob `eeed25873ec5`; critique `dyad_rdr/104-gate-critique-2026-12-15-r2`.
 - 2026-12-15: Gate round 3 — PASSED (0 Critical, 0 Significant, 0 ship-blocker(s)); blob `0c6bbf4b96b6`; critique `dyad_rdr/104-gate-critique-2026-12-15-r3`.
+- 2026-12-15: After acceptance, K61's test descriptions amended to the reviewed code (bc94d59): the instar test asserts
+  the Euler closed form in place of "halves the time", and both closed-form tolerances are n float epsilons, where
+  the accepted text said "the compensated pair's error"; the As built note added. At close, after an independent review by a
+  second model (lamina/astra-reply-k61-rdr104-close-20261215): MOTIVATOR eq 7 restated as a printed instar whose
+  update `OutstarLaw` carries, the cost and digest descriptions corrected, the saturation tests added, and the
+  clean-build count recorded.
