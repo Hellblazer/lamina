@@ -12,6 +12,8 @@ Two technical reports are indexed under their own titles. "GrossbergPearson-TR-0
 
 The claims the paper makes, as lamina's records describe them. The model reproduces serial recall with a bowed serial position curve and transposition errors (Fig 5 and the error analysis), free recall with rehearsal and inhibition of return (Figs 6 to 9), learned working-memory gradients (Fig 12), a chunk-to-chunk transfer across six items (Fig 13), and motor timing across five intervals (Fig 15). These figure numbers come from the appendix's own references and from lamina's records. I did not re-read the figure captions.
 
+Section 8 claims that the model is the only one to simulate both human cognitive and monkey neurophysiological data quantitatively. No fit statistics are printed for any fit, so that claim cannot be checked from the text.
+
 lamina's record is [`docs/list-parse/README.md`](../../../list-parse/README.md) (verdict [538ed30](https://github.com/Hellblazer/lamina/commit/538ed30), 2026-12-10). On the kit, with the performance circuit `MotorParams.working()`, the record reports:
 
 - Exact order up to four items (P1), and the shape of the errors (P2a). The serial position bow (P2b) is met as scored, but the record says it is not evidence of recency, because the stored gradient has primacy only.
@@ -69,6 +71,8 @@ Parameters, with the source of each value.
 - Eq 8: a2 = 1 is printed (Appendix A.5, p. 98; OR-5). The design note records that the printed rate cannot learn within any reasonable number of presentations at the printed gate (RDR-102's erratum corrects an earlier reading in which a2 was unprinted).
 - Motor: 100 and .5 (eq 15), .8 and 1.2 (f3), .02 (f4), .165 (f5), 10 (eq 21). phi and theta have no value in the extracted text; lamina's `MotorParams` gives values I did not check.
 - Time: one simulation unit is 100 ms (A.2). Input pulses have magnitude .1 and last one unit. Items are 5 units apart for the serial recall tasks (500 ms) and 12.5 units apart for free recall.
+
+Section 2.9 says the human ISR and IFR data are fit with the same model parameters. Section 5.11 uses different b, e and F for the monkey data (b 2.3, e .2, F 15), so the claim holds within the human set only.
 
 ## Authors' code
 
