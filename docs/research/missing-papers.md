@@ -82,11 +82,10 @@ where the handle URLs serve a page.
 
 ## 4. Bad records
 
-Records captured on 2026-12-14 that need repair. Three were removed on 2026-12-15: 1.12.559 (an error page saved for Roelfsema 2006), 1.12.561 (a textbook chapter saved for von der Heydt 1984) and 1.12.564 (a partial duplicate of Mumford and Shah, whose full record is 1.12.565). Their catalog entries are soft-deleted (`nx catalog restore` undoes it) and their DEVONthink records are in the DEVONthink trash.
+Records captured on 2026-12-14 that need repair. Three were removed on 2026-12-15: 1.12.559 (an error page saved for Roelfsema 2006), 1.12.561 (a textbook chapter saved for von der Heydt 1984) and 1.12.564 (a partial duplicate of Mumford and Shah, whose full record is 1.12.565). Ten bot-check pages saved by the section 2a captures (1.12.578 to 584, 586, 587 and 590) were removed the same way. Their catalog entries are soft-deleted (`nx catalog restore` undoes it) and their DEVONthink records are in the DEVONthink trash.
 
 | Record | Problem | Repair |
 | --- | --- | --- |
-| 1.12.578 to 1.12.584, 1.12.586, 1.12.587, 1.12.590 | Bot-check pages (Cloudflare, reCAPTCHA, PMC "Preparing to download") saved by the 2026-12-15 captures listed in section 2a, one chunk each. | Delete; waiting for approval. |
 | 1.12.554 Jiang and Meng 2025, Breaking and restoring ocular balance | Acquired by mistake: the round 2 descendants report gave PMC12517368 for the 2025 Journal of Vision crowding paper, and that PMC record is this binocular rivalry paper. The crowding paper is Morea, Herzog and Francis 2025, Dynamics of vision: grouping takes longer than crowding (10.1167/jov.25.12.16, PMC12517361). | Keep as a stray (not cited); Morea 2025 is captured separately. |
 
 Repaired on 2026-12-15: eighteen records stored under file or journal-header titles (1.12.556, 558, 560, 562, 563 and
