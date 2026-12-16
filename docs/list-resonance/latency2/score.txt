@@ -1,0 +1,74 @@
+draws 40: {'SCREENED_OUT': 23, 'PASSED': 17}; eligible 17 = PASSED 17 + MISS 0 (a MISS fails every arm), over seeds [11, 12, 13, 14, 15, 16, 17, 18]
+NO QUALIFYING INTERVAL: +10 stays. Closest candidates by G success:
+  t=50 d=0.0 G 2/17
+    G 2/17
+    G seed majorities 11:0/1 12:0/3 13:0/2 14:0/2 15:1/3 16:1/3 17:0/1 18:0/2
+    G-C1 full: +0.12 (W2 L0 T15), seeds positive 2/8 FAIL
+    G-C1 L alone: +0.06 (W2 L1 T14), seeds positive 2/8 FAIL
+    G-NORB full: +0.12 (W2 L0 T15), seeds positive 2/8 FAIL
+    G-NORB L alone: -0.29 (W0 L5 T12), seeds positive 0/8 FAIL
+    G-NOFINAL full: +0.12 (W2 L0 T15), seeds positive 2/8 FAIL
+    G-NOFINAL L alone: +0.41 (W7 L0 T10), seeds positive 5/8
+    G L alone d=0.0 minus d=8: +0.41
+  t=49 d=2.0 G 2/17
+    G 2/17
+    G seed majorities 11:0/1 12:0/3 13:0/2 14:0/2 15:1/3 16:1/3 17:0/1 18:0/2
+    G-C1 full: +0.12 (W2 L0 T15), seeds positive 2/8 FAIL
+    G-C1 L alone: +0.12 (W2 L0 T15), seeds positive 2/8 FAIL
+    G-NORB full: +0.12 (W2 L0 T15), seeds positive 2/8 FAIL
+    G-NORB L alone: -0.59 (W0 L10 T7), seeds positive 0/8 FAIL
+    G-NOFINAL full: +0.12 (W2 L0 T15), seeds positive 2/8 FAIL
+    G-NOFINAL L alone: +0.12 (W2 L0 T15), seeds positive 2/8 FAIL
+    G L alone d=2.0 minus d=8: +0.12
+  t=49 d=0.0 G 2/17
+    G 2/17
+    G seed majorities 11:0/1 12:0/3 13:0/2 14:0/2 15:1/3 16:1/3 17:0/1 18:0/2
+    G-C1 full: +0.12 (W2 L0 T15), seeds positive 2/8 FAIL
+    G-C1 L alone: +0.06 (W2 L1 T14), seeds positive 2/8 FAIL
+    G-NORB full: +0.12 (W2 L0 T15), seeds positive 2/8 FAIL
+    G-NORB L alone: -0.29 (W0 L5 T12), seeds positive 0/8 FAIL
+    G-NOFINAL full: +0.12 (W2 L0 T15), seeds positive 2/8 FAIL
+    G-NOFINAL L alone: +0.41 (W7 L0 T10), seeds positive 5/8
+    G L alone d=0.0 minus d=8: +0.41
+
+recovery (medians are over uncensored probes only; the count after ';' is censored): cond delay n onsetP lossP(med) none(mean) firstSustL(med;cens) occP occL occO occN leader@50 leader@10 applComm applRest | onset means cP cL zP zL | among onset P: median firstSustL-lossP (n paired; L censored; P never lost)
+G       0.0   17   8    1.6  30.49   22.2;9   0.02 0.21 0.17 0.61 L8N3O6     N16O1      4.15 0.638 | 0.258 -0.419 0.595 0.996 | 41.7 (2; 6; 0)
+G       2.0   17   8    0.3  43.73   42.5;15  0.04 0.06 0.02 0.87 N15O2      N17        4.55 0.664 | 0.148 -0.516 0.556 0.994 | 41.9 (2; 6; 0)
+G       8.0   17   0      -  45.31   38.2;15  0.00 0.06 0.03 0.91 L2N12O3    N17        4.62 0.653 | 0.153 -0.592 0.067 0.994 | - (0; 0; 0)
+C1      0.0   17   6      -  10.34    3.4;11  0.35 0.33 0.11 0.21 L6N3O2P6   L6N3O2P6   11.2 0.163 | 0.422 -0.566 1.000 1.000 | - (0; 6; 6)
+C1      2.0   17   6      -   8.97      -;17  0.82 0.00 0.00 0.18 N3P14      N3P14      10.6 0.0156 | 0.452 -1.157 1.000 1.000 | - (0; 6; 6)
+C1      8.0   17  14      -   8.82      -;17  0.82 0.00 0.00 0.18 N3P14      N3P14      10.4 0.00855 | 0.899 -2.682 1.000 1.000 | - (0; 14; 14)
+NORB    0.0   17   0      -  21.38   21.6;4   0.00 0.44 0.13 0.43 L12N2O3    L9N7O1     0 0 | 0.007 0.004 0.996 0.998 | - (0; 0; 0)
+NORB    2.0   17   0      -  19.80   20.6;4   0.00 0.47 0.14 0.40 L12N2O3    L7N8O2     0 0 | 0.011 0.005 0.994 0.997 | - (0; 0; 0)
+NORB    8.0   17   5    0.3  44.44   44.2;15  0.04 0.06 0.01 0.89 L6N10O1    N17        0 0 | 0.180 -0.511 0.544 0.994 | 44.0 (2; 3; 0)
+NOFINAL 0.0   17   8    2.4  24.99      -;17  0.50 0.00 0.00 0.50 P17        N17        3.23 0.0107 | 0.258 -0.419 0.595 0.996 | - (0; 8; 0)
+NOFINAL 2.0   17   8    0.4  23.94      -;17  0.52 0.00 0.00 0.48 P17        N16P1      3.07 0.000637 | 0.148 -0.516 0.556 0.994 | - (0; 8; 0)
+NOFINAL 8.0   17   0      -  21.07      -;17  0.58 0.00 0.00 0.42 P17        N11P6      2.84 0.000123 | 0.153 -0.592 0.067 0.994 | - (0; 0; 0)
+
+by seed, G: seed delay n onsetP firstSustL(med;cens) leader@50
+  11 0.0 1 1 -;1 O1
+  11 2.0 1 1 -;1 O1
+  11 8.0 1 0 -;1 N1
+  12 0.0 3 1 20.995;1 L2O1
+  12 2.0 3 1 -;3 N2O1
+  12 8.0 3 0 -;3 N2O1
+  13 0.0 2 1 -;2 L1O1
+  13 2.0 2 1 -;2 N2
+  13 8.0 2 0 -;2 N1O1
+  14 0.0 2 1 25.49;1 L1N1
+  14 2.0 2 1 -;2 N2
+  14 8.0 2 0 -;2 N2
+  15 0.0 3 3 43.65;2 L1N1O1
+  15 2.0 3 3 42.54;2 N3
+  15 8.0 3 0 38.18;2 L1N1O1
+  16 0.0 3 1 32.765;1 L2O1
+  16 2.0 3 1 42.54;2 N3
+  16 8.0 3 0 38.2;2 L1N2
+  17 0.0 1 0 22.25;0 L1
+  17 2.0 1 0 -;1 N1
+  17 8.0 1 0 -;1 N1
+  18 0.0 2 0 16.97;1 N1O1
+  18 2.0 2 0 -;2 N2
+  18 8.0 2 0 -;2 N2
+
+not checked here: the fate map against the reference screen, and leaderAt10 against the registered strict pooled lead per key (both need the probe-grid record)
