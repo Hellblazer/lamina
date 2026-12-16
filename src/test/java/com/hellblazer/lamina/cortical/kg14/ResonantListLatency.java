@@ -22,7 +22,7 @@ import java.util.concurrent.Future;
  * <p>
  * The probe's readout, and with it the motor side's volition, is moved to the horizon, so every arm is compared at the same time and before motor release; the
  * observer stops the probe at the horizon and the motor phase is not run. At each step the strict leader is the largest chunk above {@link Kg14Params#THRESHOLD}
- * by a margin over the next of more than {@link #MARGIN} (the strict reading of lamina-tud), classed P (one of P's committed chunks, twins pooled), L (one of L's),
+ * by a margin of more than {@link #MARGIN} over every chunk outside its set, twins pooled (the strict reading of lamina-tud), classed P (one of P's committed chunks, twins pooled), L (one of L's),
  * O (any other) or N (none). Per probe: the leader at onset; the time P is lost, if P led at onset; the time with no leader; the first L lead held for
  * {@link #SUSTAIN} units (censored at the horizon); occupancy of each class; c and the chunk gate z of P and L at onset; and the applied read-back after onset on
  * committed and remaining rows. Every value is read at the common horizon; no pair's best time is picked. Choices fixed before any data: the arms, delays, horizon,
@@ -116,18 +116,10 @@ final class ResonantListLatency {
                 return;
             }
             boolean gated = cs.length >= 2 * nc;
-            int top = -1, second = -1;
-            for (int j = 0; j < nc; j++) {
-                if (top < 0 || cs[j] > cs[top]) {
-                    second = top;
-                    top = j;
-                } else if (second < 0 || cs[j] > cs[second]) {
-                    second = j;
-                }
-            }
-            char leader = cs[top] > Kg14Params.THRESHOLD && (second < 0 || cs[top] - cs[second] > MARGIN) ? inP[top] ? 'P' : inL[top] ? 'L' : 'O' : 'N';
             int bp = best(cs, cp), bl = best(cs, cl), bo = -1;
             for (int j = 0; j < nc; j++) if (!inP[j] && !inL[j] && (bo < 0 || cs[j] > cs[bo])) bo = j;
+            // strict lead with twins pooled (lamina-tud): a set leads when its best chunk is above threshold and above the best chunk outside the set by MARGIN
+            char leader = leads(cs, bp, inP, nc) ? 'P' : leads(cs, bl, inL, nc) ? 'L' : bo >= 0 && leadsAlone(cs, bo, nc) ? 'O' : 'N';
             double tu = (double) (step - onset) / spu;
             if (step == onset) {
                 acc.onsetLeader = leader;
@@ -177,6 +169,20 @@ final class ResonantListLatency {
 
     static String fmt(double v) {
         return Double.isNaN(v) ? "NA" : String.format(Locale.ROOT, "%.2f", v);
+    }
+
+    /** The set's best chunk {@code b} leads: above threshold and above every chunk outside the set by more than the margin (full precision). */
+    private static boolean leads(float[] c, int b, boolean[] in, int nc) {
+        if (!(c[b] > Kg14Params.THRESHOLD)) return false;
+        for (int j = 0; j < nc; j++) if (!in[j] && !((double) c[b] - c[j] > MARGIN)) return false;
+        return true;
+    }
+
+    /** An outside chunk {@code b} leads: above threshold and above every other chunk by more than the margin. */
+    private static boolean leadsAlone(float[] c, int b, int nc) {
+        if (!(c[b] > Kg14Params.THRESHOLD)) return false;
+        for (int j = 0; j < nc; j++) if (j != b && !((double) c[b] - c[j] > MARGIN)) return false;
+        return true;
     }
 
     private static int best(float[] c, int[] chunks) {
