@@ -110,7 +110,7 @@ def recovery(probes, eligible):
                 continue
 
             def nums(col):
-                return sorted(float(r[col]) for r in rs if r[col] not in ("NaN", "-", ""))
+                return sorted(float(r[col]) for r in rs if r[col] not in ("NA", "NaN", "-", ""))
 
             def med(v):
                 return f"{v[len(v) // 2]:.1f}" if v else "-"
@@ -129,7 +129,7 @@ def main(path):
     draws, probes = load(path)
     eligible, seeds, problems = check(draws, probes)
     fates = collections.Counter(draws.values())
-    print(f"draws {len(draws)}: {dict(fates)}; eligible {len(eligible)} over seeds {seeds}")
+    print(f"draws {len(draws)}: {dict(fates)}; eligible {len(eligible)} = PASSED {fates['PASSED']} + MISS {fates['MISS']} (a MISS fails every arm), over seeds {seeds}")
     if problems:
         print("STOP, coverage:\n  " + "\n  ".join(problems[:20]))
         return 2
