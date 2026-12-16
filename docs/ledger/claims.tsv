@@ -1,0 +1,9 @@
+document	phrase	ids
+README.md	Groups dots into contours	lam-21,lam-22,lam-23,lam-25
+README.md	Fills brightness in up to a boundary	vis-13
+README.md	Learns a chunk for each list	r099-10
+README.md	Stores a list under its chunk	r102-01
+docs/README.md	List-chunk learning	r099-10
+docs/README.md	List store and recall	r102-01
+docs/README.md	[LAMINART]	lam-21,lam-22,lam-23,lam-25
+docs/README.md	[Filling-in]	vis-13,vis-16

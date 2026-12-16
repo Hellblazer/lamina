@@ -1,0 +1,16 @@
+# least-trusted row	primary (author)	primary (independent)	drift element (author)	kind of drift
+1	combination	combination	no	
+2	experiment	experiment	yes	measure switched: floor calibrated with gates off, scoring revised three times
+3	experiment	experiment	no	
+4	statement	experiment	yes	rule chosen with the scoring seed in view; start changed after dead chunks
+5	drift	drift	yes	stimulus, readout and stop rule changed after a miss
+6	statement	statement	yes	headline left behind after its record called the margin a latch
+7	experiment	experiment	yes	stop rule later judged inadequate; statement left behind
+8	drift	drift	yes	bar moved after RDR-097's result
+9	statement	statement	no	
+10	statement	statement	no	
+11	drift	drift	yes	cap raised from 2,500 to 10,000 after a miss
+12	statement	statement	yes	the spec itself was changed (RDR-100)
+13	experiment	experiment	yes	reading chosen from 72 candidates on the scored figures
+14	experiment	drift	yes	measure switched from first crossing to settled
+15	statement	statement	yes	timing held only at the old step size

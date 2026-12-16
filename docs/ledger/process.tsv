@@ -1,0 +1,3 @@
+date	commit	kind	what changed	splits
+2026-12-12	b613446	readout fix	LAMINART contour readouts read an element's footprint (pixels plus 8-neighbour ring) in place of its own pixels	LAMINART contour results: lam-21 to lam-25, lam-27 read before or after
+2026-12-13	none (ledger second readings)	grading standard	an end state counts as stable only if it survives a perturbation and continued run; leaving rest or stopping on |dx/dt| below eps no longer counts	lam-07, lam-11, lam-15, lam-20, r093-05 graded before; every later stability claim after

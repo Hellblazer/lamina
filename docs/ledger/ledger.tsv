@@ -1,0 +1,177 @@
+id	grade	claim	weakest	check	evidence	test
+r092-01	D	Exp 1: the tool prime works only at vigilance .75	Purity noise floor not measured; two bars sit inside seed spread	The random-override null the record asks for		
+r092-02	D	Exp 2: no vigilance gives both engagement and calibration; a readout property	The readout explanation was not tested; one arm exempted after the signal runs	Purity-weighted readout		
+r092-03	C	Exp 3: the prime herds by category size	One world	none		
+r092-04	B	Exp 4: the likelihood prime turns a perfect tool from harmful to helpful	Five seeds; carried by the perfect tool	none		
+r092-05	D	Exp 4 probe: the limit is grain	Inferred by ruling out one alternative; no vigilance sweep at fixed coupling	Vigilance sweep		
+r092-06	C	Exp 5: a teacher right 80% of the time grows 100 to 260 categories and loses to a uniform grain	Cause isolated by manipulation	Reliability-weighted vigilance arm		
+r092-07	B	Exp 5: a perfect teacher's placed grain beats a uniform grain on every seed	Contradicts the synthesis	none		
+r092-08	B	Exp 6: the judge cannot separate pair partners	Leans on the exp 4 probe	none		
+r092-09	B	Exp 7: the judged teacher does not beat the baseline	Fails the strict every-seed bar; one cell is higher on the mean	none		
+r092-10	C	Exp 7: the gate passes 25 to 35 of 48 partner errors	Traced by counts	none		
+r092-11	E	Synthesis: nothing in the coupling shrinks boxes	Contradicted by exp 5	none		
+r092-12	B	Store stage A: primacy break at 15 items	One seed	Seeds 32 to 34		
+r092-13	D	Store stage A cause: gradient compression	Read after the run	none		
+r092-14	B	Store: write-when-idle is optimal, write control trivial	The model has no per-write cost	Add a write cost		
+r092-15	D	Store stage B: the kill bar fires	Argument only, no run	Harness run		
+r092-16	E	Closure	See the list above	A real tool on exp 7's world		
+r093-01	C	Print reproduces 34 of 60 figure rows; three readings account for the misses	Readings chosen by fit to the same quantities	Fit on Figs 3, 5; score 6, 7		
+r093-02	B	Reading A passes 60 rows, 163 quantities	Selected on the same data	As above		
+r093-03	B	Held-out noise items tracked within .0115	Rival readings pass 18 of 18 too	Report rival counts		
+r093-04	C	Random per-step noise fails restoration (31 of 50; 0 of 25)	The per-step noise reading is this build's	Continuous-noise alternative		
+r093-05	B	Deterministic noise restores the word, 150 of 150	A relative bias of 1e-6 gives 43 of 50, 1e-4 gives 2 of 50	Bias 1e-6 at the default		
+r093-06	B	Word chunk wins under silence to 124 ms	2 ms margin at reading A	Item 1 at 45 and 55 ms		
+r093-07	B	Word chunking 150 of 150	Readout changed after first scoring	Fresh stream		
+r093-08	B	Bounded, 149 of 150	One trial out of bound still counted as pass	State the violation		
+r093-09	B	Thresholded item signal meets the random-noise bar	Engineered term; margin .522 against .5	Fresh stream, settings frozen		
+r093-10	E	No resonant transfer in 36 conditions	Probe not committed	Commit and rerun		
+r093-11	B	Role kernel 4.0x the hand-fused step	Shared host; the 1.2x bar was replaced	Unshared grant		
+r093-12	B	Factored masking 288x at 3,609 chunks, 15.6x at 205	One fork on one shared host, no speed assertion; 288x is the Linear term at B = 1, while the Hill term the circuit uses measures 268x (B = 3: 237x). Regraded 2026-12-16 by result-auditor.	none	docs/cartword/bench/p1-factored-masking.txt	
+r093-13	D	Eq 17 self term reads f2(C Z) on p. 454	One reader's page check	Publish the page crops		
+r093-14	B	10 ms per time unit	Fitted on the Fig 3 events the gates reuse	Fit Fig 3, test Fig 5		
+r093-15	B	dt/2 bar 1 ms; G opens before 50 ms; FP32 bound 1e-4	All three changed after the measurement	Keep the first bars		
+r093-16	E	Kit changes cost 3.6 to 7.4%	T2 only	Commit the JMH output		
+r093-17	B	Steady states equal the printed closed forms (1e-6)	Unit level	none		
+r093-18	B	Step allocates 0 bytes	Counter in place of a profiler	none		
+r094-01	B	LIST PARSE eqs 2, 3, 5 on the kit	Compared with the project's own legacy classes	Assert against printed values		
+r094-02	D	Fig 13: order and transfer times match, magnitudes do not	Ten disabled cases; only b = .7 against .2 tried; ratio bar weakened	Sweep b and scale		
+r094-03	D	LIST PARSE field picks the right set only for N >= n-1	Headline set by an FP32 tie on enumeration order	Fixed tie rule, rerun		
+r094-04	B	Working variant: exact order to length 4, Fig 15 within .5	Departures and pace fitted to Fig 15	Refit on one seed, check another		
+r094-05	C	Printed circuit perseverates 300 of 300	Departures chosen from exploratory runs	Printed model under aftercue		
+r094-06	E	Printed model recalls all lists under print timing	No committed record	Run it		
+r094-07	B	Repeated item through the rank front end	Engineered input stage	No-rank control		
+r094-08	B	Fig 15 within .5 under the changed readout	Readout changed after the held-out run	Score both readouts		
+r094-09	B	Floor .4 and lambda 1 reproduce Fig 15; trace gain 20 "not a fit"	Fit, and the "not a fit" wording is contradicted	Fix knobs first; drop the wording		
+r094-10	B	KG14: 1,025 of 1,025 exact at 205 chunks	Gains fitted on the same size and seeds; 20 distinct outcomes	Seeds 10 to 14		
+r094-11	B	KG14 hold-out: 71 of 80; 9 superset steals	Pins the miss set	none		
+r094-12	D	Fixed gains do not carry past 205 chunks	Mechanism untraced; counterfactual scored on the diagnosing seeds; dilution check 0 of 9	Counterfactual on seeds 5 to 9		
+r094-13	B	Size-normalized pool exact at 3,609	Two draws; bar relaxed	Seeds 7 to 9, full bar		
+r094-14	D	Chosen gains fail at 3,609, length 3	One draw	Two more draws		
+r094-15	D	No gain set meets Fig 6A with selection	Finite grid	Refine near passers		
+r094-16	D	Printed equations cannot reproduce Fig 6A ratios	The 12,288-point grid is not committed	Commit it		
+r094-17	C	CG87 field: 3-item 1,200 of 1,200, others low	Two causes isolated; gradient choices are this build's	Sweep the 4-item gradient		
+r094-18	B	CG87 printed constants are misprints	Fit on Fig 3 only	Per-seed residuals		
+lam-01	B	Kit expresses the two-area equations; FP32 within 2.4e-5 of the FP64 copy	Copy and kit share the kernel assembly	Independent kernel build		
+lam-02	B	Flankers raise the centre cells (+.076, +.124)	Readout is mirror-asymmetric by as much as the margin; no assertion	Score on mirror-averaged cells		
+lam-03	D	Amounts miss by .03 to .10; 93 held-out samples miss	Multistable model, only from-rest runs scored	Score the non-rest end states		
+lam-04	B	V2 runaway lifts V1 background through the feedback path	From rest only; convergence rule can stop on a saddle	Repeat from probe starts		
+lam-05	D	Layer 6 to 4 drive is the Fig 1 floor mechanism	Not varied alone	Vary it with V2 off		
+lam-06	B	RDR-096 step 0: null, positive and power controls	Power draws dominated by which stable state the start reaches	Recompute from records		
+lam-07	B	Printed model is multistable (36 of 41 probe starts leave the rest state)	No assertion	Count all 11 stimuli		
+lam-08	E	V2 runaway transition between T+ .7 and .8	Retracted by the RDR-096 erratum; still stated in RDR-095 and 097	none		
+lam-09	D	Two levers "still runaway"	Not recorded whether each ran alone	Run each alone		
+lam-10	A	W kernels are not mirror-symmetric, by one grey level	Digitisation and paper cannot be told apart	none	docs/laminart/audit/w-kernel-asymmetry.py	LaminartAuditKernelsTest#theDigitizedWFilesDifferFromTheirMirrorsByUpToOneBin
+lam-11	C	Fig 4 row split is a property of the printed circuit	Rounding-seeded instability; size depends on run length	Perturb at 0, 1e-6, 1e-3		
+lam-12	D	V2 settings stop the runaway	True only from rest	Probe starts for each		
+lam-13	C	Fig 4's V1 spread is V1's own subthreshold tail	Static lever estimates were wrong	none		
+lam-14	D	Attention gives no net enhancement	Test class has no test methods; no blank run at peak 0	Blank runs at 0, .02, .05		
+lam-15	D	RDR-097 outcome: not found	See the list above	Stability check		
+lam-16	E	W kernels cause the row asymmetry	Retracted	none		
+lam-17	E	W- x0.2 closes the spread	Bar changed after data	Line-presence measure		
+lam-18	A	W- x0.2 breaks flanker facilitation (-.032 against +.076)	none	none		Rdr098OutcomeTest#g1IsRecomputedFromTheSavedFig1bReadoutsNotFromTheScorer
+lam-19	D	No setting meets the attention criteria	Attention never isolated at the printed peak	As above		
+lam-20	B	Every setting holds a stable spread state from probe starts	Three starts per stimulus	More starts		
+lam-21	B	C1 stable rest and C2a completion at core5-cg4, 12 of 12	The search that chose the setting scored these	Fresh seeds, new start family		
+lam-22	E	C3 attention enhancement	Withdrawn in the record, still listed as met	Graded bar		
+lam-23	B	C4 flanker facilitation and Fig 3e order	Gain chosen on this figure; margin .0005	Fresh Fig 1b variant		
+lam-24	D	C2b on c2b3: 60 gains more than 30	Stimulus confound and the readout defect	Re-read with the fixed readout		
+lam-25	B	C2b on c2b4: met	See the list above	Seeds 2002 to 2005		
+lam-26	E	Six orientation planes lose everything	Withdrawn for three code defects; rerun queued; RDR-101 still cites it	Rerun on the fixed build		
+lam-27	D	C2b reversal explained by lattice and footprint	Argument from pixel counts on the defective readout	Rerun on the fixed readout		
+lam-28	A	Older sequential rules over-spent alpha; 15 passes become undecided	none	Collect samples	docs/laminart/capability/out/rescored-older-rules.tsv	
+lam-29	E	K=2 stability eigenvalue "decided"	Reversed: read below FP32 resolution	none		
+lam-30	B	Prime alone stays below threshold	No assertion; at the latched gain	Gains 2 and 8		
+lam-31	B	Unmatched bar's layer 4 falls 2.1%	No assertion; at the latched gain	As above, asserted		
+lam-32	C	V2 feedback carries about 43% of that fall	Residual not attributed	Control at gain 2		
+lam-33	C	Direct attention does not carry the residual	Same	Same		
+lam-34	D	Matched bar's layer 4 falls because the off-surround grows as fast	Algebra on bar means	Log the inhibitory input per pixel		
+lam-35	D	Near nonmatch shows no drop	Measured at 6.5 and 8.5 px; the task asks 3 to 6	Run 3 to 6 px		
+lam-36	B	No transcription defect in copy or kit	Paper check is by reading	Independent kernel build		
+lam-37	D	Printed W- colour bar reads 0 to 4	Page images not committed	Commit the crops		
+lam-38	D	No readout brings the deviation down by .05	Rests on two digitised points the page does not show	Re-digitise		
+lam-39	D	Eqs 20, 21 cannot cancel one-sided horizontal input	Arithmetic, not run	Run it		
+lam-40	D	Fig 1c suppression ten times the paper's	Paper value is a digitisation	Re-digitise		
+lam-41	B	Step cost .86 ms and 2.68 ms	One host	Repeat		
+lam-42	A	Contour readouts read only an element's own pixels (defect)	none	none		ElementFootprintTest
+r099-01	B	Instar law implements KG14 eq 12 and G08 eq 6	Tests check the code against its own formula	none		
+r099-02	A	Plain FP32 moves no tap at the printed rate and step	Says nothing about the papers' own scale	none	docs/masking-field/rdr-099/precision.out	InstarLawTest#plainFp32DropsEverySubHalfUlpIncrementAndCompensatedDoesNot
+r099-03	A	Compensated pair holds the increments	Depends on no reassociation	none	docs/masking-field/rdr-099/precision.out	InstarLawTest#aSubHalfUlpIncrementAccumulatesInTheExactValueOfTheCompensatedPair
+r099-04	A	Learning rate matches its closed form to .03%	One seed	Seed 6	docs/masking-field/rdr-099/capability/seed5-printed-rate/span-seed5.txt	Kg14LearningControlsTest#controlF_oneTrialPerChunkFromW0
+r099-05	C	No chunk reaches the distance bar; 2-item chunks slowest	none	none		
+r099-06	C	Untrained field already recognizes 205 of 205	Bar lines sit inside sampling error	none		
+r099-07	D	Random start leaves dead chunks, so the start was changed	The RDR's own ablation passes the random start	Read the dead-chunk table		
+r099-08	C	Calibrated start: 48, 120, 114 of 205	Cause shown by a diagnostic, not a control	none		
+r099-09	C	Eight captor chunks hold 83 lists	The control is the supervised rule itself	Size-only eligibility		
+r099-10	B	Eligibility rule: 205 of 205 on seeds 5 to 7	See the list above	Held-out lists		
+r099-11	B	Printed alpha meets the bar in 4 passes	The learner is the unprinted fast-commit gain	alpha*A at 100 and 300		
+r099-12	D	Fast commit is needed (201 of 205 without)	Earlier code, confounded arm	Rerun on current code		
+r099-13	E	Alpha 1.0 is needed	Withdrawn: confounded arm	none		
+r099-14	D	Supervised reset does what the print describes	The same record says the counts differ in shape	none		
+r099-15	D	Signal exponent 8 is the smallest on the plateau	Chosen on the scored field; counts predate a fix	Re-sweep		
+r099-16	C	Commitment fix: 1,062 to 1,099 of 1,099	Diagnosed on the field it is scored on	Fresh draw		
+r099-17	B	Scale-learned: 2,580 of 2,580 and 3,795 of 3,795	Test set is the training set; fix chosen on the same draws	Held-out lists at n = 6		
+r099-18	C	Order confusion comes from the commit rate	One sub-observation unexplained	Tag-time trace		
+r099-19	B	G08 gate peaks at 9.6e-7	Analytic	none		
+r099-20	D	G08 learning too slow to show	No run	Run the deferred phase		
+r099-21	B	G08 Fig 13 order with frozen weights	Not learned	none		
+r099-22	B	Non-winner learning under 7.7e-4 of the winner's	Bound set with the value in view	none		
+r099-23	D	Trial-end margin "better": 7.069001 to 7.069806	A fifth-digit change decides a bar line	none		
+r099-24	B	Teacher-forced fixed point separates all 205 orders	Adds nothing to a bar the untrained field meets	none		
+r099-25	B	Chosen gains put some chunks 13,600 times deeper than Fig 6A	Fig 6A value read by eye	Rings-only re-measure		
+r099-26	B	231 of 1,276 gain points match Fig 6A, none with selection	Selection tested on the 231 only	Stages B2, C		
+r099-27	D	No setting of the four gains gives both	See the list above	Stages B2, C		
+r099-28	E	G08's print contradicts itself; LAMINART code matches every printed equation	Cited to T2 only	Commit the ledgers		
+r102-01	B	300 of 300 lists replay exactly, four runs	Rows are the time mean, not the printed endpoint; run 4 has 221 distinct lists; gate is slow-tagged	One draw with endpoint rows		
+r102-02	B	FP32 run equals the earlier run in every cell	Checks the float move only	none		
+r102-03	B	Runs 1 to 3 hold 76 distinct lists; run 4 holds 221	Counting	none		
+r102-04	B	Zero cue and unlearned chunk perform nothing	Cannot fail at this row size	Unlearned row at mean size		
+r102-05	A	Stored row is the time mean, not eq 8's endpoint	The printed a2 = 1 was not re-verified by the reader	Read appendix A.5		ListStoreTest#theRowIsTheTimeMeanAndNotTheEndpointAtTheA2ThatEq8Prints
+r102-06	E	Row does not depend on a2	Withdrawn by the erratum	none		
+r102-07	C	Read-back at full strength during store destroys replay (0 of 80)	Print gate strength not run	Store at f1 near 1e-3		
+r102-08	B	Cue input form does not change replay	Spike script	none		
+r102-09	B	Splitting and in-step addition agree to 3.2e-5	Method check	none		
+r102-10	C	Rest between presentations is needed (8 of 80 without)	none	Trace one list		
+r102-11	B	n = 7: replay 80 of 80; 3 of 8 draws unsettled	Why unsettled is unexamined	Commits per pass		
+r102-12	B	Frozen field recognizes 269 of 300	"Sibling wins" inferred	Trace a missed list		
+r102-13	B	2.17 committed chunks per list	Reason inferred	Read the tags		
+r103-01	C	Gated cue read-back gives 0 of 80	Depends on cue length	Cue held 5 units		
+r103-02	C	Gate closes at 2.2 to 2.5 units	Cut times chosen per arm	Cuts at 3 and 7		
+r103-03	C	Modulatory form replays 80 of 80; drive form 0 of 80	Off-list bound cannot fail	Closed-loop row learned with H		
+r103-04	B	No prefix chunk above .2 is displaced (0 of 560)	1.5-unit clock; mechanism untraced	5-unit clock with items driven		
+r103-05	B	X is about 10 times x; amplitude rule fails	Falsifier read on first crossing, then the measure changed	none		
+r103-06	C	Feedforward off-surround raises recognition 17 to 56	One of two admitted readings; the other never run	W-weighted off-surround		
+r103-07	B	g_X recognizes 56 of 80, held-out 19 of 30	See the list above	Bootstrap		
+r103-08	D	Settled reading is RDR-102's measure	False as written	Correct the RDR		
+r103-09	B	Criterion (b): 80 of 80 replay with the H form	Off-list bound structural	none		
+r103-10	D	Grid under gates: no transfer	See the list above	Trace		
+r103-11	C	Gates held at 1: prefix chunk holds at .91	Not a transfer result	none		
+r103-12	C	Self-term gate alone reproduces the collapse	none	none		
+r103-13	E	C0 control	See the list above	Drive the items		
+r103-14	D	Read-back off: list chunk leads in 35 of 136 rows	Unexplained	Trace read-back current		
+r103-15	B	Screen passes 17 of 40; no four-item prefix	Four-item prefixes never scored	Lower the screen		
+r103-16	B	Gate step cost 12 to 17%	JMH error bars only	none		
+vis-01	A	Illumination invariance (.0061 against .05)	Follows from the printed gain-control form	none	docs/lightness/capability-run.txt	LightnessCapabilityTest#declaredCapabilitiesHoldAndEachAblationFailsItsMeasure
+vis-02	A	Gradient discounting on the contrast channels	Pooled signal and lightness are not discounted	none	docs/lightness/capability-run.txt	LightnessCapabilityTest#declaredCapabilitiesHoldAndEachAblationFailsItsMeasure
+vis-03	B	Fig 7 patch ratio .895 against .94	Background rise .495 against .70 printed, unscored	Score the rise		
+vis-04	B	Lightest patch .854 of white	Not white; the band accepts .8	Report against 1.0		
+vis-05	B	Articulation rise	Sign only; holds without anchoring	none		
+vis-06	C	Top patch .781 against .8	Four seeds	Blur sweep on 12 seeds		
+vis-07	B	White frame darkens the black patch	Sign only	none		
+vis-08	D	Black frame	Undecided at this grid; the scoreboard calls it a miss	Doubled-grid rerun		
+vis-09	D	Configuration effect .003	No committed control	Commit the fixed-width probe		
+vis-10	B	Lower field rises with area	Point means, no interval	Add intervals		
+vis-11	C	Lower field .796 at f = .9 against .9	Rests on a reading of a garbled table	Blur above 100		
+vis-12	B	Simultaneous contrast .458	Direction only	none		
+vis-13	B	Filling-in default: 24 of 24	See the list above	Rerun at HEAD		
+vis-14	C	Filling-in interim boundary: 21 of 24	Probe output not committed	Commit it		
+vis-15	B	Gap of three links leaks	Bar is a 10% loss	none		
+vis-16	B	127 of 138 within .10 (interim), 121 of 138 (default, cap 10,000)	See the list above	Both caps		
+vis-17	C	105 of 138 at the declared cap	Wall open at t = 2,500 on one display	none		
+vis-18	B	Order kept 17 of 17	Pairs over .05 apart only	none		
+vis-19	A	Removing the gate drops 24 of 24 to 0 of 24	none	none	docs/fillingin/capability-run.txt	FillingInCapabilityTest#declaredCapabilitiesAreScoredAndTheUngatedStageFailsF1
+readme-01	B	Role-kernel step 4.0x and 3.8x the fused step	One host; no assertion			
+readme-02	E	About 20 ms for a 600 ms simulation	Logs imply 41 ms or 10 ms			
+readme-03	B	About 290x faster than the dense sum	'About 290x' is the best of four configurations (Linear, B = 1, 287.8x); the circuit's Hill term measures 268x, and 237x to 252x at B = 3. One fork, one host, no speed assertion. Regraded 2026-12-16 by result-auditor (was E: the committed log came with the sentence in 2bfc8e1).		docs/cartword/bench/p1-factored-masking.txt	
+readme-04	E	CI runs the figure tests	They are tagged slow and excluded			
+readme-05	B	A batch of three matches three single runs exactly	One circuit			
+readme-06	B	Every number in the code cites its source	The test checks that a tag is present			

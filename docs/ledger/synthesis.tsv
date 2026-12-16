@@ -1,0 +1,27 @@
+id	kind	statement	grade	rests_on	step	against
+r092-05	row	Exp 4 probe: the limit is grain	D	r092-04@B	infers-cause	
+r092-11	row	Synthesis: nothing in the coupling shrinks boxes	E	r092-01@D,r092-02@D,r092-03@C,r092-06@C,r092-08@B,r092-09@B,r092-10@C	generalises	r092-07,r092-04
+r092-13	row	Store stage A cause: gradient compression	D	r092-12@B	infers-cause	
+r092-16	row	RDR-092 closure	E	r092-11@E,r092-15@D	generalises	r092-07
+r094-12	row	Fixed gains do not carry past 205 chunks	D	r094-14@D,r094-11@B	generalises	
+r094-16	row	Printed equations cannot reproduce Fig 6A ratios	D	r094-15@D,r099-26@B	generalises	
+lam-05	row	Layer 6 to 4 drive is the Fig 1 floor mechanism	D	lam-04@B	infers-cause	
+lam-11	row	Fig 4 row split is a property of the printed circuit	C	lam-36@B,lam-10@A	infers-cause	
+lam-15	row	RDR-097 outcome: not found	D	lam-09@D,lam-12@D,lam-14@D,lam-11@C,lam-13@C	combines	
+lam-16	row	W kernels cause the row asymmetry	E	lam-10@A	infers-cause	
+lam-19	row	No setting meets the attention criteria	D	lam-14@D	generalises	
+lam-27	row	C2b reversal explained by lattice and footprint	D	lam-24@D,lam-25@B,lam-42@A	infers-cause	
+lam-34	row	Matched bar's layer 4 falls because the off-surround grows as fast	D	lam-31@B,lam-32@C,lam-33@C	infers-cause	
+r099-12	row	Fast commit is needed	D	r099-10@B,r099-11@B	generalises	
+r099-18	row	Order confusion comes from the commit rate	C	r099-16@C	infers-cause	
+r099-27	row	No setting of the four gains gives both	D	r099-26@B	generalises	
+r102-06	row	Row does not depend on a2	E	r102-05@A	generalises	r102-05
+r103-12	row	Self-term gate alone reproduces the collapse	C	r103-10@D,r103-11@C	infers-cause	
+h-readme-contours	headline	README.md: Groups dots into contours: Met	Met	lam-21@B,lam-22@E,lam-23@B,lam-25@B	combines	lam-24
+h-readme-filling	headline	README.md: Fills brightness in up to a boundary: Met	Met	vis-13@B	generalises	
+h-readme-learns	headline	README.md: Learns a chunk for each list: Met	Met	r099-10@B	generalises	r099-06
+h-readme-stores	headline	README.md: Stores a list under its chunk: Met	Met	r102-01@B	restates	
+h-docs-learning	headline	docs/README.md: List-chunk learning: Met	Met	r099-10@B	generalises	r099-06
+h-docs-store	headline	docs/README.md: List store and recall: Met	Met	r102-01@B	restates	
+h-docs-laminart	headline	docs/README.md: LAMINART: Met	Met	lam-21@B,lam-22@E,lam-23@B,lam-25@B	combines	lam-24
+h-docs-filling	headline	docs/README.md: Filling-in: Met	Met	vis-13@B,vis-16@B	generalises	vis-17

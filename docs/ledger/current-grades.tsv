@@ -1,0 +1,8 @@
+id	grade	why
+lam-10	B	second reading: one grey level is the digitisation step
+lam-07	D	second reading: leaving rest does not show multistability
+r093-05	E	second reading: a rounding-broken tie
+r103-10	E	second reading: grid record uncommitted, no time course
+r103-08	E	second reading
+r102-04	E	second reading: cannot fail at this row size
+lam-25	E	second reading: E as a criterion result
