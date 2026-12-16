@@ -8,6 +8,7 @@
 #   calibrate    the g_X sweep on seeds 11 to 18 and its held-out check (Phase 3); writes gx.txt only when the check passes
 #   bar-a1, bar-a2   criterion (a), arm a1 or a2, seeds 100 and on, blocks of 10 draws; needs GX (runs offcheck first)
 #   probe-grid   criterion (c): the screen and condition G over the grid on the calibration pairs; needs GX
+#   latency      diagnostic outside the verdict (lamina-uii.1.5.7): the strict leader's time course to +50 on the passed calibration pairs (ResonantListLatency)
 #   probe        criterion (c) scored, seeds 200 and on; needs GX, DIN, DLATE, LEGACY_DIN and LEGACY_DLATE (each a grid delay or none; the legacy two may be same)
 # DIN and DLATE are the strict reading's delays (the decision). LEGACY_DIN and LEGACY_DLATE are the declared tie-counting reading's own and are required: a grid delay, none, or same as the strict one. An absent value is refused (T0). A DLATE that is not after its DIN is refused. A reading with DIN none reports T4 and the run is made for the other.
 # GX, DIN and DLATE are the calibrated values Phase 3 writes into docs/list-resonance/README.md; the harness refuses to run without them (outcome T0).
@@ -15,7 +16,7 @@ set -euo pipefail
 ROOT=$(pwd)
 TAG=$1
 THREADS=${2:-8}
-MODE=${3:?mode offcheck, b2, calibrate, bar-a1, bar-a2, probe-grid or probe}
+MODE=${3:?mode offcheck, b2, calibrate, bar-a1, bar-a2, probe-grid, latency or probe}
 OUT="$ROOT/target/list-resonance/$TAG"
 mkdir -p "$OUT"
 "$ROOT/mvnw" -q -DskipTests test-compile dependency:build-classpath -Dmdep.outputFile="$ROOT/target/list-resonance-cp.txt" -Dmdep.includeScope=test
@@ -35,6 +36,7 @@ case "$MODE" in
   bar-a1) $RUN bar a1 "$OUT" "$THREADS" 10 10 100 | tee "$OUT/bar.out" ;;
   bar-a2) $RUN bar a2 "$OUT" "$THREADS" 10 10 100 | tee "$OUT/bar.out" ;;
   probe-grid) $RUN probe-grid "$OUT" "$THREADS" | tee "$OUT/probe-grid.out" ;;
+  latency) java -Xmx${HEAP:-8g} -XX:+UseParallelGC -cp $CP com.hellblazer.lamina.cortical.kg14.ResonantListLatency "$OUT" "$THREADS" | tee "$OUT/latency.out" ;;
   probe) $RUN probe "$OUT" "$THREADS" 10 10 200 | tee "$OUT/probe.out" ;;
   *) echo "unknown mode $MODE"; exit 2 ;;
 esac
