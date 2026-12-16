@@ -171,7 +171,7 @@ vis-18	B	Order kept 17 of 17	Pairs over .05 apart only	none
 vis-19	A	Removing the gate drops 24 of 24 to 0 of 24	none	none	docs/fillingin/capability-run.txt	FillingInCapabilityTest#declaredCapabilitiesAreScoredAndTheUngatedStageFailsF1
 readme-01	B	Role-kernel step 4.0x and 3.8x the fused step	One host; no assertion			
 readme-02	E	About 20 ms for a 600 ms simulation	Logs imply 41 ms or 10 ms			
-readme-03	B	About 290x faster than the dense sum	'About 290x' is the best of four configurations (Linear, B = 1, 287.8x); the circuit's Hill term measures 268x, and 237x to 252x at B = 3. One fork, one host, no speed assertion. Regraded 2026-12-16 by result-auditor (was E: the committed log came with the sentence in 2bfc8e1).		docs/cartword/bench/p1-factored-masking.txt	
+readme-03	B	About 240x to 290x faster than the dense sum (268x for the Hill term; 14x to 16x at 205 chunks); about 38,000 operations per step at 3,609 chunks	One fork, one shared host, no speed assertion. The 38,000 is an operation count (2 x 13,761 memberships + 3 x 3,609 chunks = 38,349, FactoredMaskPass.run), not a timing. Regraded 2026-12-16 by result-auditor (was E: the committed log came with the sentence in 2bfc8e1); README reworded from 'about 290x' (the best of four configurations) the same day.		docs/cartword/bench/p1-factored-masking.txt	
 readme-04	E	CI runs the figure tests	They are tagged slow and excluded			
 readme-05	B	A batch of three matches three single runs exactly	One circuit			
 readme-06	B	Every number in the code cites its source	The test checks that a tag is present			

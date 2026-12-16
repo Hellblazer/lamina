@@ -96,8 +96,9 @@ Speeding it up is planned in three steps, each with a measured target in RDR-093
 
 1. Done. The masking-field sum is factored so it costs O(chunks × items per chunk) instead of O(chunks²),
    still scalar: at 3,609 list chunks about 38,000 operations per step instead of 13 million, measured
-   about 290x faster than the dense sum (16x at 205 chunks). RDR-093 records the targets and the two it
-   missed.
+   about 240x to 290x faster than the dense sum across the four configurations benchmarked (268x for the
+   Hill term the circuit uses; 14x to 16x at 205 chunks), from one benchmark run on a shared host. RDR-093
+   records the targets and the two it missed.
 2. SIMD through the JDK Vector API (`jdk.incubator.vector`), over chunks in large fields and over the batch
    dimension in small ones. A single cARTWORD network has no loop long enough to benefit; many networks in
    lockstep do.
