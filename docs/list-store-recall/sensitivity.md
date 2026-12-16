@@ -34,7 +34,8 @@ the limiting tap is large.
 ## Pilot on seed 100
 
 On hellmini on 2026-12-16, base `5d7de12`, training settled with
-37 committed chunks across ten lists. Each list contributes once
+37 committed chunks across ten lists. A second run with the summary
+columns on base `a779ae5` reproduced all 154 original records. Each list contributes once
 to the median, regardless of twin count. No arm inverted a pair of
 taps or elicited a response on either absent control.
 
@@ -57,8 +58,14 @@ presentations under the ideal recurrence. This endpoint comparison
 leaves learning time in a coupled system unresolved.
 
 The pilot covers one draw. The 300-list guard and the eight-seed
-transfer study remain to be measured. The runner gained explicit
-gate-status and paired-difference columns after the pilot.
+transfer study remain to be measured. The pilot command below
+reports the median first/last ratio and inversion count in `tapSummary`
+and the two replay counts and controls in `recall`. To extract the
+records used for the table, run
+
+```sh
+awk -F '\t' '$1 == "tapSummary" || $1 == "recall"' target/store-sensitivity/pilot/rows.tsv
+```
 
 ## Reproduction
 
@@ -77,14 +84,16 @@ lab-remote -c lab-m -- ./mvnw -B test -Dsurefire.excludedGroups=none -Dtest=List
 The pilot repeats only seed 100. An exact list requires every committed
 twin to replay it and at least one commitment. Held noise begins at
 step zero. The full mean arm must replay 300/300 under both noise
-schedules. Every draw must settle and all zero-store and unlearned
-controls must stay silent. Failures of those checks give a nonzero
-exit after reporting the draws. Scores on the alternatives are outcomes.
+schedules. Every draw must settle. The mean's zero-store and unlearned
+controls must stay silent. Failures of those checks give a nonzero exit after
+reporting the draws. In the unit and f2 arms, report any control
+responses alongside replay failures and keep the draw.
 
 **Transfer** uses five prefix pairs per calibration seed 11–18.
 `ResonantListModes.prepare` fixes the b1 store and the C1 screen once
-per draw. Each arm probes G at delays 0, 2 and 8 with the original +10
-clock. A hit requires strict prefix leadership at onset and strict
+per draw. The transfer mean comes from `ListRecallStudy.learnStore`.
+Only the screen uses the b1 rows. Each arm probes G at delays 0, 2 and 8
+with the original +10 clock. A hit requires strict prefix leadership at onset and strict
 long-list leadership at readout. `strictLead` pools twins. A missing
 commitment scores zero. Screened-out pairs stay in the file and leave
 the denominator. Only passed pairs receive probes. This diagnostic
@@ -99,6 +108,7 @@ Changes are counts relative to the mean on the same draw and delay.
 |---|---|
 | mass | list index, unit mass, f2 mass, f2 gate status |
 | taps | list index, chunk, arm, list, ordered taps, first/last, adjacent ratios, inverted position pairs |
+| tapSummary | arm, learned list count, median first/last across lists, inverted position pairs across all committed rows |
 | list | list index, arm, exact, held exact, target, ordinary replay by twin |
 | recall | arm, settled, exact count, held exact count, zero-store cues performing, unlearned cue performing |
 | recallDelta | arm, change in exact count, change in held exact count |

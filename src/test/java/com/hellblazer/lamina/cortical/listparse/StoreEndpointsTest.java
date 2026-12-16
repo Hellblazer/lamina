@@ -43,30 +43,41 @@ class StoreEndpointsTest {
 
     @Test
     void timeVaryingGateMatchesThePrintedCubicOnThePreStepState() {
-        int[] list = {1, 0};
+        for (int[] list : ListStoreTest.LISTS) checkGate(list);
+        checkGate(new int[] {1, 0});
+    }
+
+    private static void checkGate(int[] list) {
         int spu = ListStoreTest.SPU;
         var params = ListParseParams.published().withTopDown(false);
-        var circuit = new ListParseKitCircuit(ListParseDescription.of(6, new int[][] {{0, 1}}, params), 1);
+        int[] set = list.clone();
+        java.util.Arrays.sort(set);
+        var circuit = new ListParseKitCircuit(ListParseDescription.of(6, new int[][] {set}, params), 1);
         circuit.reset();
         var p = ListParseProtocol.serial(list).withStepsPerUnit(spu);
         // Independent backward product of the survival factors, retaining the entire Y history.
         int steps = Math.toIntExact(p.steps());
-        double[] rate = new double[steps], y = new double[steps];
+        double[] rate = new double[steps];
+        float[][] y = new float[6][steps];
         for (int s = 0; s < steps; s++) {
             p.write(s, circuit.input(), 6, 0, 1);
             double c = Math.max(0, circuit.c(0, 0));
             rate[s] = p.dt() * Math.pow(c, 3) / (1e-15 + Math.pow(c, 3));
-            y[s] = circuit.y(1, 0);
+            for (int i = 0; i < 6; i++) y[i][s] = circuit.y(i, 0);
             circuit.step(p.dt());
         }
-        double survival = 1, numerator = 0, denominator = 0;
+        double survival = 1, denominator = 0;
+        double[] numerator = new double[6];
         for (int s = steps - 1; s >= 0; s--) {
-            numerator += survival * rate[s] * y[s];
+            for (int i = 0; i < 6; i++) numerator[i] += survival * rate[s] * y[i][s];
             denominator += survival * rate[s];
             survival *= 1 - rate[s];
         }
         var actual = StoreEndpoints.compute(6, list, spu).f2();
         assertEquals(denominator, actual.mass(), 5e-7 * denominator);
-        assertEquals(numerator / denominator, actual.taps()[1], 2e-6);
+        for (int i = 0; i < 6; i++) {
+            double expected = Math.max(ListStore.TAP_FLOOR, numerator[i] / denominator);
+            assertEquals(expected, actual.taps()[i], 2e-6 * expected, "item " + i);
+        }
     }
 }

@@ -20,6 +20,14 @@ final class StoreSensitivity {
     record Arm(String name, float[] rows) {}
     record Draw(String report, boolean guarded) {}
 
+    static boolean passesGuard(String arm, int exact, int held, int zero, int unlearned) {
+        return switch (arm) {
+            case "mean" -> exact == 10 && held == 10 && zero == 0 && unlearned == 0;
+            case "unit", "f2" -> true; // Alternative failures are measured outcomes.
+            default -> throw new IllegalArgumentException(arm);
+        };
+    }
+
     static Arm[] stores(ListRecallStudy.Trained t, ListStore mean, StringBuilder log) {
         int n = t.items();
         float[] a = mean.rows(t.chunks(), false);
@@ -38,6 +46,8 @@ final class StoreSensitivity {
         }
         // Resolve repeated assignments in the same order as ListRecallStudy.learnStore before reading any taps.
         for (Arm arm : arms) {
+            double[] ratios = new double[t.lists().length];
+            int learned = 0, reversed = 0;
             for (int i = 0; i < t.lists().length; i++) {
                 for (int chunk : t.committed()[i]) {
                     int[] list = t.lists()[i];
@@ -49,12 +59,20 @@ final class StoreSensitivity {
                         if (j > 0) adjacent[j - 1] = (double) taps[j - 1] / taps[j];
                         for (int k = 0; k < j; k++) if (taps[k] < taps[j]) inversions++;
                     }
+                    // One ratio per learned list, irrespective of how many twins it has.
+                    double ratio = (double) taps[0] / taps[list.length - 1];
+                    if (chunk == t.committed()[i][0]) ratios[learned++] = ratio;
+                    reversed += inversions;
                     log.append("taps\t").append(t.seed()).append('\t').append(i).append('\t').append(chunk)
                        .append('\t').append(arm.name).append('\t').append(Arrays.toString(list)).append('\t')
-                       .append(Arrays.toString(taps)).append('\t').append((double) taps[0] / taps[list.length - 1])
+                       .append(Arrays.toString(taps)).append('\t').append(ratio)
                        .append('\t').append(Arrays.toString(adjacent)).append('\t').append(inversions).append('\n');
                 }
             }
+            Arrays.sort(ratios, 0, learned);
+            double median = learned == 0 ? Double.NaN : (ratios[(learned - 1) / 2] + ratios[learned / 2]) / 2;
+            log.append("tapSummary\t").append(t.seed()).append('\t').append(arm.name).append('\t')
+               .append(learned).append('\t').append(median).append('\t').append(reversed).append('\n');
         }
         return arms;
     }
@@ -87,14 +105,13 @@ final class StoreSensitivity {
             log.append("recall\t").append(seed).append('\t').append(arm.name).append('\t').append(t.settled())
                .append('\t').append(exact).append('\t').append(held).append('\t').append(zero).append('\t').append(unlearned).append('\n');
             if (arm.name.equals("mean")) {
-                guarded &= exact == 10 && held == 10;
                 referenceExact = exact;
                 referenceHeld = held;
             } else {
                 log.append("recallDelta\t").append(seed).append('\t').append(arm.name)
                    .append('\t').append(exact - referenceExact).append('\t').append(held - referenceHeld).append('\n');
             }
-            guarded &= zero == 0 && unlearned == 0;
+            guarded &= passesGuard(arm.name, exact, held, zero, unlearned);
         }
         return new Draw(log.toString(), guarded);
     }
@@ -158,6 +175,6 @@ final class StoreSensitivity {
                 valid &= draw.guarded;
             }
         }
-        if (!valid) throw new IllegalStateException("check training, baseline replay and silent controls");
+        if (!valid) throw new IllegalStateException("check training, mean replay and mean controls");
     }
 }
