@@ -285,3 +285,4 @@ JMH: `Kg14StepBenchmark` (its chunk field is a `Layer23`) before and after, alte
 - 2026-12-15: Research 1 to 6 recorded; 1.12.527 eq 33 removed from Gap 1 (its inhibition is inside the ceiling
   bracket); Gap 3 rewritten from the KG14 code; design set as K62 with a per-population choice of form.
 - 2026-12-16: Gate round 1 — BLOCKED (2 Critical, 3 Significant, 1 ship-blocker(s)); blob `ed91850836c3`; critique `dyad_rdr/105-gate-critique-2026-12-16-r1`.
+- 2026-12-16: Gate round 2 — BLOCKED (1 Critical, 1 Significant, 1 ship-blocker(s)); blob `db916e9acd08`; critique `dyad_rdr/105-gate-critique-2026-12-16-r2`.
