@@ -38,6 +38,8 @@ final class ResonantListLatency {
     static final double[] DELAYS = {0, 2, 8};
     static final String[] CONDS = {"G", "C1", "NORB", "NOFINAL"};
     static final double SAMPLE = .5;         // engineering: time-course sampling for plots
+    static final int FIRST_END = 16, LAST_END = 50; // candidate interval endpoints of the decision rule (lamina/latency1-decision-rule), each [t - 5, t]
+    static final int SNAPSHOT = 10;          // the registered readout, onset + 10
 
     private ResonantListLatency() {}
 
@@ -59,7 +61,7 @@ final class ResonantListLatency {
         }
         try (var sum = new PrintWriter(Files.newBufferedWriter(out.resolve("latency.tsv")));
              var tc = new PrintWriter(Files.newBufferedWriter(out.resolve("course.tsv")))) {
-            sum.println("seed\tpair\tlenP\tfate\tcond\tdelay\tonsetLeader\tcPonset\tcLonset\tzPonset\tzLonset\tlossP\tnone\tfirstSustainedL\tocc_P\tocc_L\tocc_O\tocc_N\tleaderAtHorizon\tapplCommAfter\tapplRestAfter");
+            sum.println("seed\tpair\tlenP\tfate\tcond\tdelay\tonsetLeader\tcPonset\tcLonset\tzPonset\tzLonset\tlossP\tnone\tfirstSustainedL\tocc_P\tocc_L\tocc_O\tocc_N\tleaderAtHorizon\tapplCommAfter\tapplRestAfter\tleaderAt10\tlHeld16to50");
             tc.println("seed\tpair\tcond\tdelay\tt\tcP\tcL\tcO\tzP\tzL\tleader");
             for (var f : fs) {
                 for (String[] row : f.get()) {
@@ -80,7 +82,7 @@ final class ResonantListLatency {
             var fate = p.fates()[k];
             int lenP = p.draw().prefixes()[k].length;
             if (fate != ResonantListStudy.Fate.PASSED) {
-                rows.add(new String[] {"S", String.format(Locale.ROOT, "%d\t%d\t%d\t%s\t-\t-%s", seed, k, lenP, fate, "\t-".repeat(15))});
+                rows.add(new String[] {"S", String.format(Locale.ROOT, "%d\t%d\t%d\t%s\t-\t-%s", seed, k, lenP, fate, "\t-".repeat(17))});
                 continue;
             }
             for (String cond : CONDS) {
@@ -105,7 +107,8 @@ final class ResonantListLatency {
         long onset = protocolSteps + Math.round(delay * spu), horizon = onset + (long) HORIZON * spu;
         long sampleEvery = Math.round(SAMPLE * spu), sustainSteps = Math.round(SUSTAIN * spu);
         var acc = new Object() {
-            char onsetLeader = '?', last = '?';
+            char onsetLeader = '?', last = '?', at10 = '?';
+            final StringBuilder held = new StringBuilder();
             double cPon, cLon, zPon = 1, zLon = 1, lossP = Double.NaN, firstL = Double.NaN;
             long none, occP, occL, occO, runStart = -1, steps;
         };
@@ -143,6 +146,12 @@ final class ResonantListLatency {
                 acc.runStart = -1;
             }
             acc.last = leader;
+            long since = step - onset;
+            if (since == (long) SNAPSHOT * spu) acc.at10 = leader;
+            if (since % spu == 0 && since >= (long) FIRST_END * spu && since <= (long) LAST_END * spu) {
+                // L led at every step of [t - 5, t]: its current run began at or before the interval's first step
+                acc.held.append(leader == 'L' && acc.runStart >= 0 && acc.runStart <= step - sustainSteps ? '1' : '0');
+            }
             if ((step - onset) % sampleEvery == 0) {
                 rows.add(new String[] {"T", String.format(Locale.ROOT, "%s\t%.2f\t%.5f\t%.5f\t%.5f\t%.4f\t%.4f\t%c", key, tu, cs[bp], cs[bl], bo < 0 ? Double.NaN : cs[bo],
                                                           gated ? cs[nc + bp] : 1f, gated ? cs[nc + bl] : 1f, leader)});
@@ -163,7 +172,8 @@ final class ResonantListLatency {
         double n = acc.steps;
         rows.add(new String[] {"S", String.format(Locale.ROOT, "%d\t%d\t%d\tPASSED\t%s\t%s\t%c\t%.5f\t%.5f\t%.4f\t%.4f\t%s\t%.2f\t%s\t%.3f\t%.3f\t%.3f\t%.3f\t%c\t%.5g\t%.5g", seed, k, lenP, cond,
                                                   delay, acc.onsetLeader, acc.cPon, acc.cLon, acc.zPon, acc.zLon, fmt(acc.lossP), acc.none / (double) spu, fmt(acc.firstL),
-                                                  acc.occP / n, acc.occL / n, acc.occO / n, acc.none / n, acc.last, split.appliedCommittedAfter(), split.appliedRestAfter())});
+                                                  acc.occP / n, acc.occL / n, acc.occO / n, acc.none / n, acc.last, split.appliedCommittedAfter(), split.appliedRestAfter())
+                                                  + "\t" + acc.at10 + "\t" + acc.held});
         return rows;
     }
 
