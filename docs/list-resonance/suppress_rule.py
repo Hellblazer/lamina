@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """Read the suppression diagnostic (ResonantListSuppress, lamina-uii.1.5.7) against predictions fixed before its data.
-Usage: python3 suppress_rule.py <dir with probes.tsv> [spu]   (spu, steps per unit, default 100)
+Usage: python3 suppress_rule.py <dir with probes.tsv> [spu]   (spu, steps per unit, default 2000: ListRecall's clock, 130000 transitions per probe in the smoke run)
 
 The account under test, from latency2 and the one-pair trace: under G, read-back ignites the prefix chunk P, and P's masking pushes the list chunk L
 below zero before and through the final item's one-unit pulse. The pulse, L's only new input, arrives while L is buried and does not lift it; after
@@ -136,4 +136,4 @@ def main(d, spu):
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else 100))
+    sys.exit(main(sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else 2000))
