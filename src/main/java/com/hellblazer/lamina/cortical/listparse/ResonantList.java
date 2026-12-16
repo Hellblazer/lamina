@@ -167,6 +167,7 @@ public final class ResonantList {
     private final float gX;
     private final Options options;
     private final float readBackGate;
+    private final float gateGain;
 
     /** The circuit at the calibrated gain {@link #G_X}. */
     public ResonantList(ListRecall recall, Options options) {
@@ -179,10 +180,10 @@ public final class ResonantList {
      * @param options the loop, gate and H options
      */
     public ResonantList(ListRecall recall, float gX, Options options) {
-        this(recall, gX, options, Float.NaN);
+        this(recall, gX, options, Float.NaN, gX);
     }
 
-    private ResonantList(ListRecall recall, float gX, Options options, float readBackGate) {
+    private ResonantList(ListRecall recall, float gX, Options options, float readBackGate, float gateGain) {
         this.recall = Objects.requireNonNull(recall, "recall");
         if (!(gX >= 0f) || Float.isInfinite(gX)) {
             throw new IllegalArgumentException("g_X " + gX);
@@ -190,6 +191,7 @@ public final class ResonantList {
         this.gX = gX;
         this.options = Objects.requireNonNull(options, "options");
         this.readBackGate = readBackGate;
+        this.gateGain = gateGain;
     }
 
     /**
@@ -197,7 +199,18 @@ public final class ResonantList {
      * its self-excitation, is untouched. Only the read-back reads it.
      */
     public ResonantList withReadBackGate(float z) {
-        return new ResonantList(recall, gX, options, z);
+        return new ResonantList(recall, gX, options, z, gateGain);
+    }
+
+    /**
+     * Test lever: the gain on the signal that depletes the loop's gates Z^X, {@code dZ^X/dt = eps (1 - Z^X) - Z^X (lambda s + mu s^2)} with
+     * {@code s = g [X]+}, in place of g_X. The loop's feed keeps g_X; only the gates' own depletion reads it. The default is g_X.
+     */
+    public ResonantList withGateSignalGain(float g) {
+        if (!(g >= 0f) || Float.isInfinite(g)) {
+            throw new IllegalArgumentException("gate signal gain " + g);
+        }
+        return new ResonantList(recall, gX, options, readBackGate, g);
     }
 
     // ------------------------------------------------------------------ the loop
@@ -367,7 +380,7 @@ public final class ResonantList {
         void loopStep(float[] lower, float dt) {
             if (loop != null) {
                 loop.apply(gX, lower, zx, kg.upper().state(), batch, dt);
-                splitGate(gX, lower, zx, batch, dt);
+                splitGate(gateGain, lower, zx, batch, dt);
             }
         }
     }
