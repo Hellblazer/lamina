@@ -34,7 +34,7 @@ Capability: decides whether the 6-to-4 pair is balanced (modulatory alone) or dr
 
 See [art-matching.md section 5](art-matching.md#5-what-a-two-area-stack-does-not-have-yet) for the missing inter-area reset and laminar vigilance.
 
-Dependencies: none. A state-set record must exist before the run. Specification sec 7 places this at step 2. Its interface I05, the W+ and W- kernels, exists only as lamina's digitisation of RG01 Figs 7 and 8, so the sweep runs on that digitisation. It needs G3 only if it uses an inhibitory coefficient other than 1.
+Dependencies: none. A state-set record must exist before the run. Specification sec 7 places this at step 2. Its interface I05, the W+ and W- kernels, exists only as lamina's digitisation of RG01 Figs 7 and 8, so the sweep runs on that digitisation. An inhibitory coefficient other than 1 folds by Rule F3 (RDR-105) with no kit change.
 
 Falsifier: the sign of η⁺x − f(S) is positive on a substantial fraction of reachable states. Then the driving reading is valid, and [item 4](#item-4) is not needed.
 
