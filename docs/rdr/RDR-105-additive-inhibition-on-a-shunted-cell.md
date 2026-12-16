@@ -60,7 +60,9 @@ its extract prints `-(C + D V) J^-`) and KG14's E for a free inhibitory x coeffi
 `docs/research/stack-spec` that names G3 or G4 (research 10: `specification.md` 362, 363, 401, 403, 406, 415, 442;
 P5 19, 20, 56, 58, 59, 69, 128, 130, 133, 142), the S05 statement of the gap (`S05-motion.md` 309 to 311 and 404),
 P6 line 443 and the extract notes at `1.12.382.md` lines 52 and 64 and `1.12.384.md` line 82 state it as a kit
-change. If the kit already expresses these laws, the specification sends the S05 build to a kernel change it does
+change or a kit limit. A phrase sweep (research 11) finds four more lines that state the same gap without the labels:
+`S05-motion.md` line 113, which rejects the 1.12.382 form as a build form because of its two floors, `1.12.382.md`
+lines 222 and 228, and `1.12.384.md` line 335. If the kit already expresses these laws, the specification sends the S05 build to a kernel change it does
 not need.
 
 ## Relationship to Prior RDRs
@@ -101,7 +103,7 @@ Read: `Kernels.java` lines 29 to 40, `Shunt.java`, `Layer4`, `Layer23`, `Equilib
 `Linear.java`, `Rectified.java`, `WeightedSum.java`, `ListParseMotorCircuit` lines 96 to 112, `Kg14Circuit` lines
 188 to 223, S05 sections 4 and 8, P5 rows G3 and G4, and the equation rows of the 1.12.382, 1.12.384, 1.12.527,
 1.89.25 and 1.12.330 extracts. The laws listed are those S05 and P5 cite; no wider census of the 127 extracts was made.
-T2 records `dyad_rdr/105-research-1` to `-10`; research 6 to 8 concern the withdrawn K62.
+T2 records `dyad_rdr/105-research-1` to `-11`; research 6 and 7 concern the withdrawn K62.
 
 ### Key Discoveries
 
@@ -112,9 +114,11 @@ T2 records `dyad_rdr/105-research-1` to `-10`; research 6 to 8 concern the withd
   expressible as a signed drive with a negative `Linear` coefficient; it is not built. *Source: research 3.*
 - ✅ Verified (source search). 1.12.382 A16, A17 and 1.12.384 A21 subtract additive inhibition; 1.12.382 A10 has two
   floors, 0.1 and 0; 1.12.384 A16 (floor 1) fits the kernel as it is. *Source: research 4.*
-- ⚠️ Documented (algebra, not run). With Q nonnegative, an inhibitory x coefficient d above 0 folds:
-  `-(d x + C) Q = -(x + C/d)(d Q)`. A pool with floor C_k and gain k splits into `x (k Q) + k C_k Q`.
-  *Source: research 5.*
+- ✅ Verified (source search). An inhibitory x coefficient d above 0 folds: `-(d x + C) Q = -(x + C/d)(d Q)`.
+  KG14 eq 6 is a built instance: its `-E (c + F)[...]` has d = E and C = E F, and `Kg14Circuit` sets the floor to F
+  and multiplies E into the inhibitory coefficients (lines 220 to 223). `Layer4` and `Layer6` can carry it too, through
+  `OffSurround.coef` and `Shunt.floor`. A pool with floor C_k and gain k splits into `x (k Q) + k C_k Q`.
+  *Source: research 5, 11.*
 - ✅ Verified (spike). For e = 1, ceiling B and floor C with B + C > 0, a term `-a` that does not read the cell's
   own value equals `(B - x)(-a / (B + C)) - (x + C)(a / (B + C))`, since `(B - x)(-a) - (x + C) a = -a (B + C)`. So
   additive inhibition is a negative drive plus an equal shunted inhibition. In float32 (Euler, dt 0.01), A16 with
@@ -133,8 +137,9 @@ T2 records `dyad_rdr/105-research-1` to `-10`; research 6 to 8 concern the withd
   the cell's own value the `RateCheck` stability bound and the `shuntEquilibrium` formula no longer apply, and
   `StagePlan` refuses an `EquilibriumLayer` that reads itself; such a law is not covered.
 - Rules F1 and F2 need an inhibitory term set, which `Layer23` and `EquilibriumLayer` have. `Layer4` and `Layer6`
-  take Q from an off-surround (research 1), so a law on the build path that needs additive inhibition in a `Layer4`
-  or `Layer6` population is not covered [inferred; the S05 build has not chosen its role kernels].
+  take Q from off-surrounds and have one floor (research 1, 11), so they carry Rule F3 but not F1 or F2. A law that
+  needs additive inhibition, or two floors, in a `Layer4` or `Layer6` population stays an open kit gap; no law cited
+  here is known to need one [inferred; the S05 build has not chosen its role kernels].
 - The additive terms are rectified sums, except A17's `- sum over S < s of n` and A21's C9 sum, which read the
   activity unrectified (research 8). The fold takes a term of either sign.
 
@@ -142,7 +147,8 @@ T2 records `dyad_rdr/105-research-1` to `-10`; research 6 to 8 concern the withd
 
 ### Approach
 
-No kit change. Additive inhibition and a second floor are written on the existing equation by two folding rules,
+No kit change. Additive inhibition, a second floor and an inhibitory x coefficient are written on the existing
+equation by three folding rules,
 stated here and in the stack specification's account of the shunting cell (S15 section 4.1). Fidelity tests build A16 and A10 on the unchanged kit and check
 them against their analytical equilibria. The specification is corrected.
 
@@ -152,14 +158,25 @@ them against their analytical equilibria. The specification is corrected.
 
 In a `Layer23` or `EquilibriumLayer` population with e = 1, ceiling B and floor C, B + C > 0, a printed term `-k T`, where T does not read the
 cell's own value, enters the drive set with coefficient `-k / (B + C)` and the inhibition set with `+k / (B + C)`,
-on the same source term T. In `src/main` the two kit terms carry one provenance comment in the form
-`CorticalStructureTest` accepts, naming the printed equation and the fold.
+on the same source term T. In `src/main` each of the two kit terms is on its own line and carries its own tag of a
+form `CorticalStructureTest` accepts (`eq N p. NN`, `OR-n`, `Fig N p. NN` or `engineering: ...`, checked per line).
+An appendix equation such as A16 has no `eq N` form, so its terms carry `// engineering: <equation> folded by RDR-105
+F1`, or an `OR-n` record.
 
 #### Rule F2: a second floor
 
 A pool with gain k and floor C_k, in a population whose own floor is C, is `-k (x + C) Q - k (C_k - C) Q`. The first
 part is an ordinary shunted term; the second is additive and goes through F1. A10 takes its own floor 0 from the
 `50 h F^DO` pool, so `-10 (h + 0.1) K = -10 h K - K`, and F1 turns `-K` into drive `-K` and inhibition `+K`.
+
+#### Rule F3: an inhibitory x coefficient d above 0
+
+A printed `-(d x + C) Q` with d > 0 is `-(x + C/d)(d Q)`: every inhibitory coefficient of the population is
+multiplied by d and the population's floor is C/d. It holds in every role kernel, through the inhibitory term set
+or `OffSurround.coef`, provided every inhibitory pool of the population then shares the floor C/d; pools with
+different floors go through F2, which needs `Layer23` or `EquilibriumLayer`. `RateCheck`'s 1.5 per-step bound
+assumes a floor of at most 1 (`RateCheck.java` lines 13 to 15), so a law with C/d above 1 states its step size
+against that bound. KG14 eq 6 is built this way (research 11).
 
 #### The mappings
 
@@ -196,7 +213,7 @@ movement, and at the Step 1 step sizes each increment is below 0.03.
 The printed laws are expressible on the existing equation, exactly in the reals and to rounding in float, the way the
 kit already folds KG14's E into term coefficients and already takes signed coefficients (`ListParseMotorCircuit`
 line 100). A kit change would add a kernel form, two role-kernel arrays and a `RateCheck` rule for a result the fold
-gives with two kit terms per printed term.
+gives with two kit terms per additive printed term.
 
 ## Alternatives Considered
 
@@ -209,7 +226,7 @@ overload and a cost on every `Layer23` and `EquilibriumLayer` step, for laws the
 
 ### Alternative 2: An inhibitory x coefficient d, as P5 row G3 proposes
 
-`-(d x + C) Q` with d a parameter. Every d above 0 already folds (research 5), and d = 0 is Rule F1's case.
+`-(d x + C) Q` with d a parameter. Every d above 0 already folds by Rule F3, and d = 0 is Rule F1's case.
 
 ### Alternative 3: Subtract in a separate population
 
@@ -224,15 +241,15 @@ Separate role kernels for additive inhibition: duplicated steps for no gain over
 ### Consequences
 
 The kit does not change. A printed additive term becomes two kit terms, and a reader of a circuit sees the printed
-equation only through the provenance comments. For populations on `Layer23` or `EquilibriumLayer`, the S05 build has
-no kit prerequisite from G3 or G4.
+equation only through the provenance comments. G3 closes by Rule F3 in every role kernel. G4 closes for
+populations on `Layer23` or `EquilibriumLayer`; there the S05 build has no kit prerequisite from G3 or G4.
 
 ### Risks and Mitigations
 
 - A later law applies the fold where it does not hold (e not 1, B + C = 0, or a term reading the cell's own value).
   Mitigation: S15 section 4.1 states the conditions, and each law's fidelity test checks its own equilibrium.
-- A folded term is edited on one side only. Mitigation: both terms carry one provenance comment naming the fold,
-  and the fidelity test fails if they disagree.
+- A folded term is edited on one side only. Mitigation: each term's tag names the fold, and the fidelity test
+  fails if they disagree.
 - The rounding difference grows when the folded pair is large against the rest of the drive. Mitigation: the
   fidelity tests use the printed magnitudes; a law with a large additive term states its tolerance.
 
@@ -250,10 +267,13 @@ no kit prerequisite from G3 or G4.
 
 ### Step 2: The specification
 
-S15 section 4.1 gains Rules F1 and F2 with their conditions. Every site listed in Gap 3 is corrected: G3 and G4
-close by the fold for `Layer23` and `EquilibriumLayer` populations, and S05 has no kit prerequisite from them there.
-A final `grep -nE '\bG3\b|\bG4\b'` over `docs/research/stack-spec` shows no line that still states them as open
-kit changes. No line citation into source moves, since no source file changes.
+S15 section 4.1 gains Rules F1, F2 and F3 with their conditions. Every site listed in Gap 3 is corrected: G3
+closes by Rule F3 in every role kernel, including the S02 and S04 rows; G4 closes by Rules F1 and F2 for `Layer23`
+and `EquilibriumLayer` populations and is recorded as open for a `Layer4` or `Layer6` population that needs it.
+`S05-motion.md` line 113 drops the two floors as a reason against the 1.12.382 form. Lines that state the kit's
+fixed D = 1 as a fact stay, since it is true, and gain no edit. The sweep is the G3/G4 grep and the research 11
+phrase grep over `docs/research/stack-spec`, each hit read by a person; none may still state G3 or G4 as an open
+kit change outside the `Layer4`/`Layer6` case. No line citation into source moves, since no source file changes.
 
 ### Step 3: The default build
 
@@ -263,7 +283,9 @@ Default build through `lab-remote` with the new tests; no digest changes, since 
 
 - [ ] 1.12.382 A16 and A10 built on the unchanged kit, each with a fidelity test against its analytical equilibrium.
 - [ ] No file under `src/main` changes.
-- [ ] Every site listed in Gap 3 corrected, and the Step 2 grep shows none left stating G3 or G4 as open.
+- [ ] Every site listed in Gap 3 corrected, and every hit of the two Step 2 greps read, with none left stating G3
+  or G4 as open outside the `Layer4`/`Layer6` case.
+- [ ] S15 section 4.1 states Rules F1, F2 and F3 with their conditions.
 
 ## Revision History
 
