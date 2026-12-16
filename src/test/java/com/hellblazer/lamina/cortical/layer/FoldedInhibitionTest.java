@@ -27,8 +27,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * {@code -k (x + C) Q - k (C_k - C) Q}, and the remainder goes through F1. Rule F3 (d > 0): {@code -(d x + C) Q} is
  * {@code -(x + C/d)(d Q)}, so every inhibitory coefficient is scaled by d and the floor becomes C/d.
  *
- * <p>Each test compares the built population with the printed equation's analytical equilibrium. The controls drop one
- * side of a folded pair and must miss that equilibrium, so the fold, not the setup, is what the tests check.
+ * <p>Each test compares the built population with the printed equation's analytical equilibrium. The controls build a
+ * population without part of a fold (one side of the A16 pair, or the whole F2 remainder of A10) and must miss that
+ * equilibrium, so the fold, not the setup, is what the tests check.
  */
 class FoldedInhibitionTest {
 
@@ -162,5 +163,63 @@ class FoldedInhibitionTest {
         float x = closed(new Shunt(1f, 1f, F3_C / F3_D, 1f), new Term[] {new Linear(1f, input(0))},
                          new Term[] {new Linear(F3_D, input(1))}, t);
         assertEquals(F3_X, x, TIGHT);
+    }
+
+    /** Steps a one-cell Layer23 from rest at dt .01 for 4000 steps over fixed inputs. */
+    static float stepped(Shunt shunt, Term[] drives, Term[] inhibition, float[][] t) {
+        var layer = new Layer23(0, 1, shunt, drives, inhibition, new Habituated[0], RateGate.none(Source.cur(0)));
+        float[] next = new float[1];
+        for (int s = 0; s < 4000; s++) {
+            layer.step(t, next, 1, .01f);
+            t[Source.CUR][0] = next[0];
+        }
+        return t[Source.CUR][0];
+    }
+
+    static float[][] fixedInputs(float... in) {
+        float[][] t = new float[Source.TABLE_SIZE][];
+        t[Source.INPUT] = in;
+        t[Source.SCRATCH] = new float[0];
+        t[Source.CUR] = new float[1];
+        return t;
+    }
+
+    @Test
+    void f3AtDTwoSteppedThroughTheNonzeroFloorRate() {
+        assertTrue(RateCheck.ON, "RateCheck must be on (-Dlamina.cortical.rateCheck=true, set by surefire)");
+        float x = stepped(new Shunt(1f, 1f, F3_C / F3_D, 1f), new Term[] {new Linear(1f, input(0))},
+                          new Term[] {new Linear(F3_D, input(1))}, fixedInputs(F3_P, F3_Q));
+        assertEquals(F3_X, x, TIGHT);
+    }
+
+    // ---- Rule F1 with B + C other than 1 ----
+
+    /**
+     * dx/dt = -x + (2 - x) P - (x + .5) Q - .5 T at P = .6, Q = .4, T = .3: x = (2 P - .5 Q - .5 T) / (1 + P + Q) = .85 / 2.
+     * B + C = 2.5, so -.5 T folds to drive -.2 T and inhibition +.2 T; a fold that dropped 1 / (B + C) gives .3125.
+     */
+    static final double F1_X = (2 * .6 - .5 * .4 - .5 * .3) / (1 + .6 + .4);
+    static final Shunt F1_SHUNT = new Shunt(1f, 2f, .5f, 1f);
+
+    static Term[] f1Drives(float k) {
+        return new Term[] {new Linear(1f, input(0)), new Linear(-k, input(2))};
+    }
+
+    static Term[] f1Inhibition(float k) {
+        return new Term[] {new Linear(1f, input(1)), new Linear(k, input(2))};
+    }
+
+    @Test
+    void f1WithCeilingTwoAndFloorHalfMatches() {
+        assertTrue(RateCheck.ON, "RateCheck must be on (-Dlamina.cortical.rateCheck=true, set by surefire)");
+        float k = .5f / 2.5f;
+        assertEquals(F1_X, closed(F1_SHUNT, f1Drives(k), f1Inhibition(k), fixedInputs(.6f, .4f, .3f)), TIGHT);
+        assertEquals(F1_X, stepped(F1_SHUNT, f1Drives(k), f1Inhibition(k), fixedInputs(.6f, .4f, .3f)), TIGHT);
+    }
+
+    @Test
+    void f1WithoutTheOneOverBPlusCMisses() {
+        float x = closed(F1_SHUNT, f1Drives(.5f), f1Inhibition(.5f), fixedInputs(.6f, .4f, .3f));
+        assertTrue(Math.abs(x - F1_X) > TIGHT, "unscaled fold x = " + x);
     }
 }
