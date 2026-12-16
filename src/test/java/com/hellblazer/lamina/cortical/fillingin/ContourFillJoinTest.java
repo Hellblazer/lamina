@@ -4,6 +4,7 @@ package com.hellblazer.lamina.cortical.fillingin;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
+import java.util.ArrayList;
 import java.util.Locale;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -89,8 +90,15 @@ class ContourFillJoinTest {
         assertEquals(1, measure(n, z).filling, 1e-6);
         assertEquals(0, measure(n, z).leakage);
         java.util.Arrays.fill(z, 0);
-        z[0] = 1;
-        z[15 * n + 15] = 3;
+        z[7 * n + 12] = .25f;
+        z[24 * n + 12] = .25f;
+        z[12 * n + 7] = .25f;
+        z[12 * n + 24] = .25f;
+        z[8 * n + 12] = .5f;
+        z[23 * n + 12] = .5f;
+        z[12 * n + 8] = .5f;
+        z[12 * n + 23] = .5f;
+        z[15 * n + 15] = 1;
         assertEquals(new Fill(.25, 0), measure(n, z));
     }
 
@@ -98,7 +106,7 @@ class ContourFillJoinTest {
     @Tag("slow")
     void pairedContours() {
         System.out.println("n\tarm\tleakage\tfilling\tpeakY\tsettle\titerations");
-        boolean both = true;
+        var misses = new ArrayList<String>();
         for (int n : new int[] {32, 48}) {
             var boundary = LaminartBoundary.core5Cg4(n, n);
             var params = FillingInParams.printed();
@@ -113,12 +121,14 @@ class ContourFillJoinTest {
             assertArrayEquals(noWall, solve(n, "nu0", wall, params.ungated(), 0));
             Fill none = measure(n, noWall);
             // T2 [59346]. A scientific miss is a result. Numerical failures above invalidate it.
-            boolean pass = closed.leakage + .05 <= open.leakage && open.leakage <= none.leakage + .01
-                           && closed.leakage + .20 <= none.leakage && closed.filling >= .50
-                           && closed.filling >= none.filling + .20;
-            System.out.println("size " + n + " " + (pass ? "PASS" : "MISS"));
-            both &= pass;
+            int before = misses.size();
+            if (closed.leakage + .05 > open.leakage) misses.add(n + " gap minus closed leakage < .05");
+            if (open.leakage > none.leakage + .01) misses.add(n + " gap exceeds zero wall leakage by > .01");
+            if (closed.leakage + .20 > none.leakage) misses.add(n + " zero wall minus closed leakage < .20");
+            if (closed.filling < .50) misses.add(n + " closed filling < .50");
+            if (closed.filling < none.filling + .20) misses.add(n + " closed minus zero wall filling < .20");
+            System.out.println("size " + n + " " + (misses.size() == before ? "PASS" : "MISS"));
         }
-        assertTrue(both, "one or both displays missed the predeclared leakage or filling bar");
+        assertTrue(misses.isEmpty(), misses::toString);
     }
 }

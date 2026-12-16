@@ -10,8 +10,9 @@ The central surface drive was identical in every condition.
 At side length n the square spans [n/4, 3n/4) on both axes. Its two-pixel
 wall has drive 0.12 on zero. For the gap, remove columns [3n/8, 5n/8)
 from the top two wall rows **before** computing the boundary. Run
-`LaminartBoundary.core5Cg4` from rest on each image. A gap introduced
-here allows the circuit to complete the contour. The earlier
+`LaminartBoundary.core5Cg4` from rest on each image. This placement lets
+grouping act on the altered input. We did not measure boundary activity
+inside the gap, so the extent of contour completion is unknown. The earlier
 `FillingInLaminartCapability` experiment cut the computed boundary.
 
 Pass the corner values through `BoundaryGate` with the printed parameters.
