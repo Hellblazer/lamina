@@ -2,7 +2,8 @@
 title: "Additive inhibition on a shunted cell"
 id: RDR-105
 type: Feature
-status: draft
+status: accepted
+accepted_date: 2026-12-16
 priority: high
 author: lamina
 reviewed-by: self
@@ -309,3 +310,4 @@ Default build through `lab-remote` with the new tests; no digest changes, since 
 - 2026-12-16: K62 withdrawn after gate round 2; the RDR now closes Gaps 1 and 2 by folding on the existing equation (research 9).
 - 2026-12-16: Gate round 3 — PASSED (0 Critical, 3 Significant, 0 ship-blocker(s)); blob `883704986b77`; critique `dyad_rdr/105-gate-critique-2026-12-16-r3`.
 - 2026-12-16: Round 3 residuals fixed (Rule F3, phrase sweep, per-line tags); Step 2 scope for the fixed-coefficient lines and the S02 and S04 rows (research 11, 12).
+- 2026-12-16: Accept residual dispositions: all three round 3 residuals fixed by `6250bdc` and `492d26d` (fix check `dyad_rdr/105-fix-check-492d26d75bab`).
