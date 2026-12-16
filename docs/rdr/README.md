@@ -21,4 +21,4 @@ Status and close date are the frontmatter's. For a closed RDR the outcome is the
 | [RDR-102](RDR-102-list-store-and-recall.md) | List store and recall: KG14 commits a chunk to each list, an outstar reads it back into layer 6, and the motor side replays it | Closed | | Accepted 2026-12-12: KG14 commits a chunk to each list, an outstar reads it back into layer 6, and the motor side replays it. | none yet |
 | [RDR-103](RDR-103-laminar-resonance-between-list-chunks-and-working-memory.md) | Laminar resonance between list chunks and working memory | Accepted | | Draft; no decision yet. | none yet |
 | [RDR-104](RDR-104-linear-learning-gate-for-the-instar-and-outstar-laws.md) | Linear learning gate for the instar and outstar laws | Closed | | Draft; no decision yet. | none yet |
-| [RDR-105](RDR-105-additive-inhibition-on-a-shunted-cell.md) | Additive inhibition on a shunted cell | Accepted | | Draft; no decision yet. | none yet |
+| [RDR-105](RDR-105-additive-inhibition-on-a-shunted-cell.md) | Additive inhibition on a shunted cell | Closed | | Draft; no decision yet. | none yet |

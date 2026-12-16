@@ -2,7 +2,8 @@
 title: "Additive inhibition on a shunted cell"
 id: RDR-105
 type: Feature
-status: accepted
+status: closed
+closed_date: 2026-12-16
 accepted_date: 2026-12-16
 priority: high
 author: lamina
@@ -247,7 +248,10 @@ Separate role kernels for additive inhibition: duplicated steps for no gain over
 The kit does not change. A printed additive term becomes two kit terms, and a reader of a circuit sees the printed
 equation only through the provenance comments. G3 closes by Rule F3 for d above 0 in every role kernel whose
 inhibitory pools share one floor. G4 closes for
-populations on `Layer23` or `EquilibriumLayer`; there the S05 build has no kit prerequisite from G3 or G4.
+populations on `Layer23` or `EquilibriumLayer`; there the S05 build has no kit prerequisite from G3 or G4. A16 and
+A10 are built and tested; A17 and A21 are inferred, not built, and their build (lamina-vk5.7) states its step size,
+since `RateCheck`'s bound is conservative only for non-negative inhibitory sums. Whether any S02 or S04 law needs
+the case left open in a `Layer4` or `Layer6` population is a census not yet made (lamina-vk5.8).
 
 ### Risks and Mitigations
 
@@ -294,12 +298,12 @@ Default build through `lab-remote` with the new tests; no digest changes, since 
 
 ## Success Criteria
 
-- [ ] 1.12.382 A16 and A10, and a Rule F3 cell at d = 2, built on the unchanged kit, each with a fidelity test
+- [x] 1.12.382 A16 and A10, and a Rule F3 cell at d = 2, built on the unchanged kit, each with a fidelity test
   against its analytical equilibrium.
-- [ ] No file under `src/main` changes.
-- [ ] Every site listed in Gap 3 and the twelve lines of research 12 handled as Step 2 says, and every hit of the
+- [x] No file under `src/main` changes.
+- [x] Every site listed in Gap 3 and the twelve lines of research 12 handled as Step 2 says, and every hit of the
   three Step 2 greps read, with none left stating G3 or G4 as open outside the cases Step 2 leaves open.
-- [ ] S15 section 4.1 states Rules F1, F2 and F3 with their conditions.
+- [x] S15 section 4.1 states Rules F1, F2 and F3 with their conditions.
 
 ## Revision History
 
@@ -313,3 +317,4 @@ Default build through `lab-remote` with the new tests; no digest changes, since 
 - 2026-12-16: Round 3 residuals fixed (Rule F3, phrase sweep, per-line tags); Step 2 scope for the fixed-coefficient lines and the S02 and S04 rows (research 11, 12).
 - 2026-12-16: Accept residual dispositions: all three round 3 residuals fixed by `6250bdc` and `492d26d` (fix check `dyad_rdr/105-fix-check-492d26d75bab`).
 - 2026-12-16: Wording amended to match the code and fix check `dyad_rdr/105-fix-check-492d26d75bab`: KG14 runs at E = 2 and 0.5 in `Kg14KitTest`; Approach names the F3 test; the `engineering:` tag scope; the S02 and S04 rows at d = 0, with `specification.md` 415 and P5 142 (lamina-vk5.4).
+- 2026-12-16: Closed as Implemented. Close critique `dyad/critique-4fd63a6-lamina-vk5-2026-12-16` (0 Critical, 2 Significant): the A17 and A21 hedge was added to the remaining S05 rows and Consequences, and the open residuals were filed as lamina-vk5.7 and lamina-vk5.8.
