@@ -713,6 +713,11 @@ public final class ResonantList {
     /** A per-step observer of a probe (lamina-4bx): the step just taken, KG14's chunk-layer state (c, then the chunk gates when they are on), the loop's gates Z^X and layer 4's state. Null by default; it reads and changes nothing. */
     public interface StepTrace {
         void at(long step, float[] chunkState, float[] zx, float[] lower);
+
+        /** The same step with KG14's field, whose accessors give eq 6's sums of the state the step read (lamina-uii.1.5.7); by default the chunk-layer state only. */
+        default void at(long step, Kg14Circuit field, float[] zx, float[] lower) {
+            at(step, field.upper().state(), zx, lower);
+        }
     }
 
     /** {@link #probePerformed(Kg14Description, float[], int[], int, double, int, ReadBackSplit)} with the readout {@code settleUnits} after the final item's onset and an observer of each step. */
@@ -755,7 +760,7 @@ public final class ResonantList {
             e.kg.step(dt);
             pc.step(dt);
             if (trace != null) {
-                trace.at(s + 1, e.kg.upper().state(), e.zx, pc.storage().lower().state());
+                trace.at(s + 1, e.kg, e.zx, pc.storage().lower().state());
             }
             if (s + 1 == onset) {
                 first = reading(e, 0, s + 1);
