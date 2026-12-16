@@ -61,8 +61,8 @@ is new. The P5 row must be corrected to say so.
 RDR-093 built `Kernels.shuntRate` as the one owner of the shunting equation after its survey found the floor sign
 drifting across hand-written copies (survey failure 9). RDR-095 added K51, the drive's saturation weight `e`: a
 coefficient that is a number in the kernel, not a branch. RDR-104 (K61) closed the previous kit gap of epic
-lamina-vk5 and set the pattern followed here: the new form is chosen once per population, existing circuits stay
-bit-identical, and the cost is measured with JMH.
+lamina-vk5 and set the pattern followed here: existing circuits stay bit-identical, and the cost is measured with
+JMH.
 
 ## Context
 
@@ -82,7 +82,7 @@ time scale and `e`. Two role kernels sum an array of inhibitory term sets into o
 `gate (decay + e P + 2 Q) / timeScale`, the 2 because Q may sum the cell's own activity, and throws when a shunting
 population moves by more than 1.5 in one step, on the premise that it stays between `-floor` and `ceiling`.
 `CorticalStructureTest` fails the build on a boolean, enum or String field of the four role kernels (lines 42 to
-49; population differences are "(possibly empty) pathway arrays", line 51), and on a second line in `src/main`,
+49; population differences are "(possibly empty) pathway arrays", line 52), and on a second line in `src/main`,
 `Kernels.java` included, that matches `(a + b) *` or `(a - b) *` (lines 91 to 102; research 7). There are 8 constructions of `Layer23` or
 `EquilibriumLayer` in `src/main`.
 
@@ -93,7 +93,7 @@ population moves by more than 1.5 in one step, on the premise that it stays betw
 Read: `Kernels.java` lines 47 to 72, `Shunt.java`, `Layer4`, `Layer23`, `EquilibriumLayer`, `RateCheck.lambda`,
 `Linear.java`, `Kg14Circuit` lines 188 to 223, S05 sections 4 and 8, P5 rows G3 and G4, and the equation rows of the
 1.12.382, 1.12.384, 1.12.527, 1.89.25 and 1.12.330 extracts. The laws listed are those S05 and P5 cite; no wider
-census of the 116 papers was made. T2 records `dyad_rdr/105-research-1` to `-6`.
+census of the 116 papers was made. T2 records `dyad_rdr/105-research-1` to `-8`.
 
 ### Key Discoveries
 
@@ -124,11 +124,14 @@ census of the 116 papers was made. T2 records `dyad_rdr/105-research-1` to `-6`.
 - No law on the build path needs additive or second-floor inhibition in a `Layer4` or `Layer6` population. The
   cited laws are single-population competitions that fit `Layer23` or `EquilibriumLayer` [inferred; the S05 build
   has not chosen its role kernels]. If one does, its RDR extends K62 to that kernel.
-- The additive terms the cited laws use are nonnegative rectified sums, except A17's `- sum over S < s of n`, which
-  reads n unrectified and so excites when n is negative. The print is followed as written.
-- No cited additive term reads the cell's own value: 1.12.382 A16 sums over D not d, and 1.12.384 A21 weights the
-  own direction by `w^dd = 0` (`1.12.384.md` line 82). The kit does not enforce this; a law whose additive term reads
-  the cell's own value states its own stability bound.
+- The additive terms the cited laws use are nonnegative rectified sums, except 1.12.382 A17's `- sum over S < s of
+  n` and 1.12.384 A21's C9 sum of T over s < S, which read the activity unrectified and so excite when it is
+  negative. The print is followed as written (research 8).
+- No cited additive term reads the cell's own value. 1.12.382 A16 sums over D not d (`1.12.382.md` line 64); A17
+  sums over D not d and over smaller scales (line 66); A10's K pool reads F, not h (line 52); 1.12.384 A21 weights
+  the own direction by `w^de = 0` for e = d, defined in A20 (`1.12.384.md` line 80), and its C9 sum is over other
+  scales (line 82). The kit does not enforce this; a law whose additive term reads the cell's own value states its own
+  stability bound (research 8).
 
 ## Proposed Solution
 
@@ -136,7 +139,8 @@ census of the 116 papers was made. T2 records `dyad_rdr/105-research-1` to `-6`.
 
 Add one inhibitory input to the shunting rate, an additive sum `qa`, written as the existing rate minus `qa` so the
 shunting products keep one owner. `Layer23` and `EquilibriumLayer` always compute `qa` from a term array that is
-empty for every existing population. A second floor folds into the same sum. There is no mode flag and no branch.
+empty for every existing population. A second floor folds into the same sum. There is no mode flag, and the role
+kernels' cell loops gain a zero-trip term loop and a subtraction, not a branch.
 
 ### Technical Design
 
@@ -149,18 +153,25 @@ empty for every existing population. A second floor folds into the same sum. The
   `(ceiling p - floor q - qa) / (decay + e p + q)`, the zero of the eight-argument rate. At `qa = 0f` its numerator is
   the existing one minus +0, which is exact (research 7).
 - `Layer23` and `EquilibriumLayer` take one more term array, `additive`, beside `inhibition`, and always sum it into
-  `qa` from `0f`; the step always calls the eight-argument form. The existing constructors pass an empty array, so
+  `qa` from `0f`; `Layer23`'s step always calls the eight-argument rate and `EquilibriumLayer`'s the seven-argument
+  equilibrium. The existing constructors pass an empty array, so
   `qa` is `0f` and the rate and equilibrium are the existing ones bit for bit (research 7). The difference between
-  populations is an array that may be empty, as `CorticalStructureTest` line 51 asks; there is no new field of
-  boolean, enum or String type and no branch in the cell loop.
+  populations is an array that may be empty, as the `CorticalStructureTest` javadoc at line 52 describes; there is
+  no new field of boolean, enum or String type. `EquilibriumLayer` adds the `additive` terms to `reads`, so `terms()`
+  returns drives, inhibition and additive, and `StagePlan` (line 85), which orders the staged step from `terms()`,
+  sees them (research 8).
 - A second floor folds into `additive`: a pool with gain k and floor C enters `inhibition` with coefficient k and
   `additive` with coefficient k C (research 5). The population's own floor is then 0. The printed term becomes two
   kit terms, which is the cost of having one new input instead of two.
 - `RateCheck`: `lambda` is unchanged. It needs no `qa` term when `qa` does not read the cell's own value, which holds
-  for every cited law (Critical Assumptions). `check` takes `qa`, and applies the 1.5 bound on one step's movement
-  only when `qa` is 0: with additive inhibition the cell is not held above `-floor` (the A16 loser settles at
-  -1.9167), so the bound's premise does not hold. `RateCheck` is a debug check that folds away when off; the branch
-  is inside it, not in a role kernel.
+  for every cited law (Critical Assumptions). `check` gains an overload that takes whether the population has
+  additive terms, computed in `Layer23`'s step as `additive.length == 0` inside the existing `if (RateCheck.ON)`;
+  it applies the 1.5 bound on one step's movement only to a population without them. With additive inhibition the
+  cell is not held above `-floor` (the A16 loser settles at -1.9167), so the bound's premise does not hold for that
+  population at any step. The existing seven-argument `check` stays, so `Layer4`, `Layer6`, `RateCheckTest` (17
+  calls) and `KitChangesTest` (2) are unchanged; `EquilibriumLayer` does not call `check` (research 8). The
+  `RateCheck` javadoc states the new rule. `RateCheck` is a debug check that folds away when off; the branch is
+  inside it, not in a role kernel.
 - 1.12.382 A16: `Shunt` floor 0 (unused, no shunted inhibition), `additive` = one `Rectified` term of coefficient 5
   per other direction. 1.12.382 A10: `Shunt` floor 0, `inhibition` = the K pool at 10 and the opponent term at 50,
   `additive` = the K pool at 1, time scale 1/20. 1.12.384 A21 [inferred, not built]: its C9 sum is a `Linear` term
@@ -170,8 +181,8 @@ empty for every existing population. A second floor folds into the same sum. The
 
 ### Existing Infrastructure Audit
 
-`Kernels.shuntRate`, `shuntEquilibrium`, `Shunt`, `Layer23`, `EquilibriumLayer`, `RateCheck`, `TermSet`,
-`CorticalStructureTest`, and the cARTWORD, LIST PARSE, KG14 and LAMINART bit-identity tests. `Shunt` does not
+`Kernels.shuntRate`, `shuntEquilibrium`, `Shunt`, `Layer23`, `EquilibriumLayer` and its `terms()`, `StagePlan`,
+`RateCheck`, `TermSet`, `CorticalStructureTest`, and the cARTWORD, LIST PARSE, KG14 and LAMINART bit-identity tests. `Shunt` does not
 change.
 
 ### Decision Rationale
@@ -216,15 +227,16 @@ A per-cell list of (coefficient, floor) pairs: allocation and an inner loop in t
 
 ### Consequences
 
-`Kernels` holds an eight-argument rate that calls the seven-argument one, and an eight-argument equilibrium.
+`Kernels` holds an eight-argument rate that calls the seven-argument one, and a seven-argument equilibrium beside
+the six-argument one.
 `Layer23` and `EquilibriumLayer` evaluate one more term array per cell, empty in every existing circuit. A printed
 pool with a nonzero floor next to another pool becomes two kit terms.
 
 ### Risks and Mitigations
 
 - The two equilibria drift apart (RDR-093 failure 9). Mitigation: a test that each equilibrium is a zero of its
-  rate, and that both eight-argument forms at `qa = 0f` equal the seven-argument forms bit for bit over a sweep of
-  x, p and q that includes -0.
+  rate, and that the new rate and equilibrium at `qa = 0f` equal the existing ones bit for bit over a sweep of x, p
+  and q that includes -0.
 - A cell with additive inhibition has no lower bound and can run negative without limit. Mitigation: the A16
   fidelity test asserts the printed negative equilibrium of the losing cell, so the unbounded side is exercised.
 - The empty additive array costs a loop test and a subtraction per cell in the two layers. Mitigation: JMH on an
@@ -234,17 +246,22 @@ pool with a nonzero floor next to another pool becomes two kit terms.
 
 ### Step 1: Tests first
 
-- Kernel tests: the eight-argument rate and equilibrium against hand values; bit equality with the seven-argument
-  forms at `qa = 0f`, -0 included; each equilibrium is a zero of its rate.
+- Kernel tests: the new rate and equilibrium against hand values; bit equality with the existing rate and
+  equilibrium at `qa = 0f`, -0 included; each equilibrium is a zero of its rate.
+- `RateCheckTest`: an increment above 1.5 throws for a population without additive terms and does not throw for one
+  with them.
+- `EquilibriumLayer.terms()` includes the `additive` terms.
 - 1.12.382 A16 fidelity: two directions with fixed M = (1, 0.2). The equilibrium is `n_1 = M_1 / (1 + M_1) = 0.5`,
   since `[n_2]+ = 0`, and `n_2 = (0.2 - 5 (0.5)) / 1.2 = -1.9167`. The test drives a `Layer23` population to it from
   rest, with `RateCheck` on.
-- 1.12.382 A10 fidelity: fixed pools P, Q, R give `h = (P - Q) / (1 + P + 10 Q + 50 R)`. An `EquilibriumLayer` and a
+- 1.12.382 A10 fidelity: fixed pools P, K, R give `h = (P - K) / (1 + P + 10 K + 50 R)`. An `EquilibriumLayer` and a
   stepped `Layer23` both reach it, with the K pool folded as the mapping says.
 
 ### Step 2: The change
 
-K62 in `Kernels`; the `additive` array in `Layer23` and `EquilibriumLayer`; `qa` in `RateCheck.check`. Correct P5
+K62 in `Kernels`; the `additive` array in `Layer23` and `EquilibriumLayer`, and in `EquilibriumLayer.terms()`; the
+`RateCheck.check` overload and javadoc; the `EquilibriumLayer` class javadoc, whose "no branch enters its cell loop"
+becomes "no branch; one zero-trip term loop". Correct P5
 rows G3 and G4: the gap is d = 0 (Gap 3), and the second floor folds into the additive input (Gap 2).
 
 ### Step 3: Bit-identity and the default build
