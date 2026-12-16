@@ -119,7 +119,7 @@ T2 records `dyad_rdr/105-research-1` to `-12`; research 6 and 7 concern the with
   above 0 folds: `-(d x + C) Q = -(x + C/d)(d Q)`.
   KG14 eq 6 is a built instance: its `-E (c + F)[...]` has d = E and C = E F, and `Kg14Circuit` sets the floor to F
   and multiplies E into the inhibitory coefficients (lines 220 to 223). `Layer4` and `Layer6` can carry it too, through
-  `OffSurround.coef` and `Shunt.floor`. KG14 runs at E = 1 and F = 10, so no built circuit exercises d other than 1. A pool with floor C_k
+  `OffSurround.coef` and `Shunt.floor`. KG14's chosen parameters are E = 1 and F = 10; `Kg14KitTest.a0AtOtherGains` (line 99) builds it at E = 2 and E = 0.5, so d other than 1 is exercised in a test. A pool with floor C_k
   and gain k splits into `x (k Q) + k C_k Q`. *Source: research 5, 11.*
 - ✅ Verified (spike). For e = 1, ceiling B and floor C with B + C > 0, a term `-a` that does not read the cell's
   own value equals `(B - x)(-a / (B + C)) - (x + C)(a / (B + C))`, since `(B - x)(-a) - (x + C) a = -a (B + C)`. So
@@ -151,7 +151,7 @@ T2 records `dyad_rdr/105-research-1` to `-12`; research 6 and 7 concern the with
 
 No kit change. Additive inhibition, a second floor and an inhibitory x coefficient are written on the existing
 equation by three folding rules,
-stated here and in the stack specification's account of the shunting cell (S15 section 4.1). Fidelity tests build A16 and A10 on the unchanged kit and check
+stated here and in the stack specification's account of the shunting cell (S15 section 4.1). Fidelity tests build A16, A10 and a Rule F3 cell at d = 2 on the unchanged kit and check
 them against their analytical equilibria. The specification is corrected.
 
 ### Technical Design
@@ -253,8 +253,8 @@ populations on `Layer23` or `EquilibriumLayer`; there the S05 build has no kit p
 
 - A later law applies the fold where it does not hold (e not 1, B + C = 0, or a term reading the cell's own value).
   Mitigation: S15 section 4.1 states the conditions, and each law's fidelity test checks its own equilibrium.
-- A folded term is edited on one side only. Mitigation: each term's `engineering:` tag names the fold, and the
-  fidelity test fails if they disagree.
+- A folded term is edited on one side only. Mitigation: for an appendix equation each term's `engineering:` tag names the fold (a term tagged `eq N p. NN`
+  carries no fold name), and the fidelity test fails if the two sides disagree.
 - The rounding difference grows when the folded pair is large against the rest of the drive. Mitigation: the
   fidelity tests use the printed magnitudes; a law with a large additive term states its tolerance.
 
@@ -276,9 +276,10 @@ populations on `Layer23` or `EquilibriumLayer`; there the S05 build has no kit p
 ### Step 2: The specification
 
 S15 section 4.1 gains Rules F1, F2 and F3 with their conditions, and its lines 103 and 105 point to them. Every site
-listed in Gap 3 is corrected: G3 closes by Rule F3 for d above 0; the S02 and S04 rows (`specification.md` 401
-and 403, P5 56, 58, 128 and 130) name no value of d, so they read "closed by Rule F3 if d is above 0; open
-otherwise". G4 closes by Rules F1 and F2 for `Layer23` and `EquilibriumLayer` populations and is recorded as open
+listed in Gap 3 is corrected: G3 closes by Rule F3 for d above 0; the S02 and S04 rows (`specification.md` 401,
+403 and 415, P5 56, 58, 128, 130 and 142) name no value of d, so they read "closed by Rule F3 if d is above 0;
+at d = 0 closed by Rule F1 in a `Layer23` or `EquilibriumLayer` population, open only in a `Layer4` or `Layer6`
+population". G4 closes by Rules F1 and F2 for `Layer23` and `EquilibriumLayer` populations and is recorded as open
 for a `Layer4` or `Layer6` population that needs it. `S05-motion.md` line 113 drops the two floors as a reason
 against the 1.12.382 form. Twelve lines state that the kernel's inhibitory x coefficient is 1 (research 12:
 `specification.md` 442, P6 443, P3 249, S15 103 and 385, S06 386 and 470, S08 230 and 392, S10 359, S16 389,
@@ -311,3 +312,4 @@ Default build through `lab-remote` with the new tests; no digest changes, since 
 - 2026-12-16: Gate round 3 — PASSED (0 Critical, 3 Significant, 0 ship-blocker(s)); blob `883704986b77`; critique `dyad_rdr/105-gate-critique-2026-12-16-r3`.
 - 2026-12-16: Round 3 residuals fixed (Rule F3, phrase sweep, per-line tags); Step 2 scope for the fixed-coefficient lines and the S02 and S04 rows (research 11, 12).
 - 2026-12-16: Accept residual dispositions: all three round 3 residuals fixed by `6250bdc` and `492d26d` (fix check `dyad_rdr/105-fix-check-492d26d75bab`).
+- 2026-12-16: Wording amended to match the code and fix check `dyad_rdr/105-fix-check-492d26d75bab`: KG14 runs at E = 2 and 0.5 in `Kg14KitTest`; Approach names the F3 test; the `engineering:` tag scope; the S02 and S04 rows at d = 0, with `specification.md` 415 and P5 142 (lamina-vk5.4).
