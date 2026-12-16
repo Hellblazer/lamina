@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package com.hellblazer.lamina.cortical.kg14;
 
+import com.hellblazer.lamina.cortical.listparse.ListParseProtocol;
 import com.hellblazer.lamina.cortical.listparse.ListRecall;
 import com.hellblazer.lamina.cortical.listparse.MotorParams;
 import com.hellblazer.lamina.cortical.listparse.ResonantList;
@@ -16,18 +17,29 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 
 /**
- * Suppression diagnostic outside the verdict (lamina-uii.1.5.7): why the list chunk L does not take over under G after the final item. On the screen-passed
- * calibration pairs, under G and NORB at delay 0, it records eq 6's terms on L's best chunk at every step from 5 units before the final item's onset to 60 after,
- * in silence (the readout moved to the horizon, the motor phase not run). Eq 6: 4 dc/dt = -A c + (1 - c)(R B BU + R D |J| f(c) z) - (c + F)(E L FF + E H M).
- * The terms are read from the field's own sums of the state each step read, and every step checks that they reproduce the step's change in c.
- * Predictions and their reading: docs/list-resonance/suppress_rule.py. Arguments: output directory, threads.
+ * Suppression diagnostic outside the verdict (lamina-uii.1.5.7), descriptive: what holds the list chunk L down under G after the final item, against NORB.
+ * On the screen-passed calibration pairs at delay 0, from 5 units before the final item's onset to 60 after, in silence (readout at the horizon, motor
+ * phase not run), every step is reproduced in its two phases and each L twin's change in c is attributed to eq 6's terms:
+ * <pre>
+ *   split (ResonantList's loop, before KG14's step):  c' = c + (dt/4) [ (1 - c) R B Σ_{i∈J} v_i W_iJ  -  (c + F) E L Σ_{k∉J} v_k ],  v = g_X [X]+ Z^X
+ *   field (KG14's step, from c'):                     c'' = c' + (dt/4) [ -A c' + (1 - c') R D |J| f(c') z  -  (c' + F) E H m_J(c') ]
+ * </pre>
+ * with m_J the printed masking, split into P's twins, J itself and the rest. X and Z^X are LIST PARSE's layer 4 and the loop's gates as the step read
+ * them (the previous step's state). Checks every step: the masking recomputed from c' of every chunk matches the circuit's (which also checks the split
+ * on every chunk, since the circuit's masking is computed from c'), c'' matches the circuit's c for every L twin, and KG14's own item sums are zero.
+ * Arguments: output directory, threads, optionally seeds (comma separated; default the calibration seeds) and pairs (comma separated) for a smoke run.
  */
 final class ResonantListSuppress {
 
     static final int HORIZON = 60;             // engineering: units of silence after the final item's onset
     static final int BEFORE = 5;               // engineering: units recorded before the onset
-    static final double SAMPLE = .25;          // engineering: sampling of the written time course
+    static final double SAMPLE = .25;          // engineering: sampling of the written time course (display only)
     static final String[] CONDS = {"G", "NORB"};
+    // the integrated terms, each its change in c: excitation by the loop's bottom-up drive, feedforward inhibition, self-excitation, passive,
+    // masking by P's twins, by J itself, by the rest
+    static final String[] TERMS = {"bu", "ff", "self", "pass", "mP", "mJ", "mO"};
+    // the windows: burial (5 units before onset), the final item's pulse, and recovery (P's threshold loss to the twin's crossing of 0, or +60)
+    static final String[] WINDOWS = {"bur", "pul", "rec"};
 
     private ResonantListSuppress() {}
 
@@ -38,18 +50,20 @@ final class ResonantListSuppress {
     public static void main(String[] a) throws Exception {
         Path out = Path.of(a[0]);
         int threads = Integer.parseInt(a[1]);
+        int[] seeds = a.length > 2 ? Arrays.stream(a[2].split(",")).mapToInt(Integer::parseInt).toArray() : ResonantListModes.CALIBRATION_SEEDS;
+        int[] only = a.length > 3 ? Arrays.stream(a[3].split(",")).mapToInt(Integer::parseInt).toArray() : null;
         Files.createDirectories(out);
         ListRecall r = ListRecall.standard(MotorParams.working());
         float gx = ResonantList.G_X;
         var pool = Executors.newFixedThreadPool(threads);
         List<Future<List<String[]>>> fs = new ArrayList<>();
-        for (int seed : ResonantListModes.CALIBRATION_SEEDS) {
-            fs.add(pool.submit(() -> seedRows(seed, r, gx)));
+        for (int seed : seeds) {
+            fs.add(pool.submit(() -> seedRows(seed, r, gx, only)));
         }
         try (var sum = new PrintWriter(Files.newBufferedWriter(out.resolve("probes.tsv")));
              var tc = new PrintWriter(Files.newBufferedWriter(out.resolve("terms.tsv")))) {
-            sum.println("seed\tpair\tfate\tcond\tonsetLeader\tmaxRateError\tmaxRate\tsteps");
-            tc.println("seed\tpair\tcond\tt\tjL\tcL\tcP\tcO\tBU\tFF\tM\tzL\texc\tinh\tpass\txL\tZL\txOut");
+            sum.println(header());
+            tc.println("seed\tpair\tcond\tt\tjL\tcL\tcP\tcO\tbu\tff\tself\tpass\tmP\tmJ\tmO\tdriveGated\tdriveOpen\tdriveFinal");
             for (var f : fs) {
                 for (String[] row : f.get()) {
                     (row[0].equals("T") ? tc : sum).println(row[1]);
@@ -61,42 +75,88 @@ final class ResonantListSuppress {
         System.out.println("done " + out);
     }
 
-    static List<String[]> seedRows(int seed, ListRecall r, float gx) {
+    static String header() {
+        var h = new StringBuilder("seed\tpair\tfate\tcond\tonsetLeader\ttransitions\tfieldError\tmaskError\tkgOwnSum\tmaxRate\tnTwinsL\tjL\tswitches"
+                                  + "\tcL0\tcLpulMax\tcLmin\tcLend\tcPpeak\ttPpeak\tlossP\tlossPstrict\triseL\triseCensored\ttakeL\tdriveGatedPulse\tdriveOpenPulse\tdriveFinalPulse"
+                                  + "\tdriveGatedRec\tdriveOpenRec\trecUnits");
+        for (String w : WINDOWS) for (String t : TERMS) h.append('\t').append(t).append('_').append(w);
+        h.append("\tresidualAtRise");
+        return h.toString();
+    }
+
+    static List<String[]> seedRows(int seed, ListRecall r, float gx, int[] only) {
         var p = ResonantListModes.prepare(seed, 6, ResonantListModes.PAIRS, r, gx, ResonantListModes.B1_STEPS, true);
         var arms = ResonantListModes.conditions(r, gx);
         List<String[]> rows = new ArrayList<>();
+        int cols = header().split("\t").length;
         for (int k = 0; k < p.fates().length; k++) {
+            int kk = k;
+            if (only != null && Arrays.stream(only).noneMatch(q -> q == kk)) continue;
             var fate = p.fates()[k];
             if (fate != ResonantListStudy.Fate.PASSED) {
-                rows.add(new String[] {"S", String.format(Locale.ROOT, "%d\t%d\t%s\t-\t-\t-\t-\t-", seed, k, fate)});
+                rows.add(new String[] {"S", String.format(Locale.ROOT, "%d\t%d\t%s%s", seed, k, fate, "\t-".repeat(cols - 3))});
                 continue;
             }
             for (String cond : CONDS) {
-                rows.addAll(probe(arms[Arrays.asList(ResonantListStrict.CONDS).indexOf(cond)], p, k, cond, seed));
+                rows.addAll(probe(arms[Arrays.asList(ResonantListStrict.CONDS).indexOf(cond)], p, k, cond, seed, gx));
             }
         }
         return rows;
     }
 
-    static List<String[]> probe(ResonantList arm, ResonantListModes.Pairs p, int k, String cond, int seed) {
+    static List<String[]> probe(ResonantList arm, ResonantListModes.Pairs p, int k, String cond, int seed, float gx) {
         var field = p.t().frozen();
         var g = field.params();
         int n = field.items(), nc = field.chunkCount(), spu = p.spu();
-        int[] cp = p.chunksOfP(k), cl = p.chunksOfL(k), list = p.draw().lists()[2 * k + 1];
-        boolean[] inP = new boolean[nc], inL = new boolean[nc], itemL = new boolean[n];
+        int[][] sets = field.sets(); // one deep copy
+        float[] dense = field.w();
+        int[] size = new int[nc];
+        float[][] w = new float[nc][];
+        for (int j = 0; j < nc; j++) {
+            size[j] = sets[j].length;
+            w[j] = new float[size[j]];
+            for (int q = 0; q < size[j]; q++) w[j][q] = dense[sets[j][q] * nc + j]; // [item][chunk], as ResonantList.Loop reads it
+        }
+        int[] cp = p.chunksOfP(k), cl = p.chunksOfL(k);
+        int finalItem = p.finalItem(k), nt = cl.length;
+        boolean[] inP = new boolean[nc], inL = new boolean[nc];
         for (int j : cp) inP[j] = true;
         for (int j : cl) inL[j] = true;
-        for (int i : list) itemL[i] = true;
-        long protocolSteps = new com.hellblazer.lamina.cortical.listparse.ListParseProtocol(p.draw().prefixes()[k], com.hellblazer.lamina.cortical.listparse.ListParseProtocol.AMPLITUDE,
-                                                                                            com.hellblazer.lamina.cortical.listparse.ListParseProtocol.DURATION,
-                                                                                            com.hellblazer.lamina.cortical.listparse.ListParseProtocol.IOI, spu).steps();
-        long onset = protocolSteps, start = onset - (long) BEFORE * spu, horizon = onset + (long) HORIZON * spu, every = Math.round(SAMPLE * spu);
-        double dt = 1.0 / spu;
+        // printed masking for each L twin: weights |K| (1 + |K∩J|) over every K including J, and D_J their sum
+        double[][] mw = new double[nt][nc];
+        double[] dj = new double[nt];
+        for (int a = 0; a < nt; a++) {
+            boolean[] inJ = new boolean[n];
+            for (int i : sets[cl[a]]) inJ[i] = true;
+            for (int kc = 0; kc < nc; kc++) {
+                int ov = 0;
+                for (int i : sets[kc]) if (inJ[i]) ov++;
+                mw[a][kc] = size[kc] * (1.0 + ov);
+                dj[a] += mw[a][kc];
+            }
+        }
+        long onset = new ListParseProtocol(p.draw().prefixes()[k], ListParseProtocol.AMPLITUDE, ListParseProtocol.DURATION, ListParseProtocol.IOI, spu).steps();
+        long start = onset - (long) BEFORE * spu, horizon = onset + (long) HORIZON * spu, every = Math.round(SAMPLE * spu);
+        long pulseEnd = onset + (long) ListParseProtocol.DURATION * spu;
+        float dt = 1f / spu;
+        double q4 = dt / Kg14Params.TIME_SCALE;
+        // the state the step read (the previous hook's): c and z of every chunk, layer 4 X and the loop's gates Z^X; buffers reused
+        float[] pc = new float[nc], pz = new float[nc], px = new float[n], pZ = new float[n], v = new float[n], cs = new float[nc], cpr = new float[nc];
+        double[][][] integ = new double[nt][WINDOWS.length][TERMS.length];
+        double[] driveG = new double[nt], driveO = new double[nt], driveF = new double[nt], driveGR = new double[nt], driveOR = new double[nt];
+        double[] cL0 = new double[nt], cLmin = new double[nt], cLend = new double[nt], resid = new double[nt], cLpulMax = new double[nt];
+        long[] rise = new long[nt];
+        Arrays.fill(cLmin, Double.POSITIVE_INFINITY);
+        Arrays.fill(rise, -1);
+        Arrays.fill(resid, Double.NaN);
+        Arrays.fill(cL0, Double.NaN);
+        Arrays.fill(cLpulMax, Double.NEGATIVE_INFINITY);
         var acc = new Object() {
-            float[] prev = null;
-            double maxErr, maxRate;
-            long steps;
+            boolean have;
+            long transitions, recSteps, lossP = -1, lossStrict = -1, takeL = -1;
+            double fieldErr, maskErr, kgOwn, maxRate, cPpeak = Double.NEGATIVE_INFINITY, tPpeak = Double.NaN;
             char onsetLeader = '?';
+            int bestPrev = -1, switches;
         };
         List<String[]> rows = new ArrayList<>();
         String key = String.format(Locale.ROOT, "%d\t%d\t%s", seed, k, cond);
@@ -108,75 +168,161 @@ final class ResonantListSuppress {
 
             @Override
             public void at(long step, Kg14Circuit kg, float[] zx, float[] lower) {
-                float[] cs = new float[nc];
+                long read = step - 1;
                 for (int j = 0; j < nc; j++) cs[j] = kg.c(j, 0);
-                if (step > start && acc.prev != null) {
-                    // eq 6 on every chunk of L's set, from the state the step read: the sums are the field's, c and z the previous step's
-                    for (int j : cl) {
-                        double c = acc.prev[j], rate = rate(kg, field, g, j, c, acc.prev[nc + j]);
-                        double err = Math.abs((cs[j] - c) / dt - rate);
-                        acc.maxErr = Math.max(acc.maxErr, err);
-                        acc.maxRate = Math.max(acc.maxRate, Math.abs(rate));
-                    }
-                    acc.steps++;
-                }
-                if (step >= start) {
-                    float[] keep = new float[2 * nc];
-                    System.arraycopy(cs, 0, keep, 0, nc);
-                    for (int j = 0; j < nc; j++) keep[nc + j] = kg.chunkGate(j, 0);
-                    acc.prev = keep;
-                }
-                int bp = best(cs, cp), bl = best(cs, cl), bo = -1;
-                for (int j = 0; j < nc; j++) if (!inP[j] && !inL[j] && (bo < 0 || cs[j] > cs[bo])) bo = j;
-                if (step == onset) {
-                    acc.onsetLeader = leads(cs, bp, inP, nc) ? 'P' : leads(cs, bl, inL, nc) ? 'L' : 'N';
-                }
-                if (step >= start && (step - start) % every == 0 && acc.prev != null) {
-                    double c = cs[bl], z = kg.chunkGate(bl, 0);
-                    double bu = kg.bottomUp(bl, 0), ff = kg.feedforward(bl, 0), m = kg.masking(bl, 0);
-                    double[] parts = parts(field, g, bl, c, z, bu, ff, m);
-                    double xl = 0, zl = 0, xo = 0;
-                    int nl = 0;
+                if (acc.have && read >= start) {
+                    acc.transitions++;
+                    // phase 1, the loop's split, in float as ResonantList.Loop.apply computes it
+                    float total = 0f;
                     for (int i = 0; i < n; i++) {
-                        if (itemL[i]) {
-                            xl += kg.x(i, 0);
-                            zl += kg.z(i, 0);
-                            nl++;
-                        } else {
-                            xo += kg.x(i, 0);
-                        }
+                        v[i] = gx * Math.max(px[i], 0f) * pZ[i];
+                        total += v[i];
                     }
-                    rows.add(new String[] {"T", String.format(Locale.ROOT, "%s\t%.2f\t%d\t%.5f\t%.5f\t%.5f\t%.5g\t%.5g\t%.5g\t%.4f\t%.5g\t%.5g\t%.5g\t%.5g\t%.4f\t%.5g", key,
-                                                              (double) (step - onset) / spu, bl, c, cs[bp], bo < 0 ? Double.NaN : cs[bo], bu, ff, m, z, parts[0], parts[1],
-                                                              parts[2], xl, zl / nl, xo)});
+                    for (int j = 0; j < nc; j++) {
+                        float in = 0f, inside = 0f;
+                        for (int q = 0; q < size[j]; q++) {
+                            float s = v[sets[j][q]];
+                            in += s * w[j][q];
+                            inside += s;
+                        }
+                        float c = pc[j];
+                        cpr[j] = c + (dt / Kg14Params.TIME_SCALE) * ((1f - c) * Kg14Params.R * Kg14Params.B * in - (c + g.f()) * g.e() * g.l() * (total - inside));
+                    }
+                    for (int j = 0; j < nc; j++) acc.kgOwn = Math.max(acc.kgOwn, Math.abs(kg.bottomUp(j, 0)) + Math.abs(kg.feedforward(j, 0)));
+                    double tu = (double) (read - onset) / spu;
+                    int win = read < onset ? 0 : read <= pulseEnd ? 1 : acc.lossP >= 0 ? 2 : -1;
+                    int bestNow = 0;
+                    for (int a = 0; a < nt; a++) {
+                        int j = cl[a];
+                        double c = pc[j], c1 = cpr[j];
+                        double[] m3 = masking(mw[a], dj[a], cpr, inP, j, nc);
+                        double m = m3[0] + m3[1] + m3[2];
+                        acc.maskErr = Math.max(acc.maskErr, Math.abs(m - kg.masking(j, 0)));
+                        double c1p = Math.max(c1, 0), f = c1p * c1p / (c1p * c1p + (double) Kg14Params.F0 * Kg14Params.F0);
+                        double self = (1 - c1) * Kg14Params.R * Kg14Params.D * size[j] * f * pz[j], pass = -Kg14Params.A * c1, h = (c1 + g.f()) * g.e() * g.h();
+                        double fieldRate = pass + self - h * m;
+                        acc.fieldErr = Math.max(acc.fieldErr, Math.abs(cs[j] - (c1 + q4 * fieldRate)));
+                        double in = 0, inside = 0, open = 0, fin = 0;
+                        for (int q = 0; q < size[j]; q++) {
+                            int i = sets[j][q];
+                            in += v[i] * w[j][q];
+                            inside += v[i];
+                            open += gx * Math.max(px[i], 0f) * w[j][q];
+                            if (i == finalItem) fin += v[i] * w[j][q];
+                        }
+                        double bu = (1 - c) * Kg14Params.R * Kg14Params.B * in, ff = (c + g.f()) * g.e() * g.l() * (total - inside);
+                        acc.maxRate = Math.max(acc.maxRate, Math.abs(fieldRate) + Math.abs(bu - ff));
+                        if (win >= 0) {
+                            double[] tw = integ[a][win];
+                            tw[0] += q4 * bu;
+                            tw[1] -= q4 * ff;
+                            tw[2] += q4 * self;
+                            tw[3] += q4 * pass;
+                            tw[4] -= q4 * h * m3[0];
+                            tw[5] -= q4 * h * m3[1];
+                            tw[6] -= q4 * h * m3[2];
+                        }
+                        if (win == 1) {
+                            driveG[a] += in * dt;
+                            driveO[a] += open * dt;
+                            driveF[a] += fin * dt;
+                        }
+                        if (win == 2 && rise[a] < 0) {
+                            driveGR[a] += in * dt;
+                            driveOR[a] += open * dt;
+                        }
+                        if (read >= onset) {
+                            if (read == onset) cL0[a] = c;
+                            cLmin[a] = Math.min(cLmin[a], c);
+                            if (read <= pulseEnd) cLpulMax[a] = Math.max(cLpulMax[a], c);
+                            if (acc.lossP >= 0 && rise[a] < 0 && read >= acc.lossP && c < 0 && cs[j] >= 0) {
+                                rise[a] = read; // an actual crossing of 0 from below at this step
+                                resid[a] = bu - ff + self - h * m; // the drive beyond passive at the crossing, in rate units
+                            }
+                        }
+                        if (c > pc[cl[bestNow]]) bestNow = a;
+                    }
+                    if (read >= onset) {
+                        if (acc.bestPrev >= 0 && bestNow != acc.bestPrev) acc.switches++;
+                        acc.bestPrev = bestNow;
+                        int bp = best(pc, cp);
+                        if (pc[bp] > acc.cPpeak) {
+                            acc.cPpeak = pc[bp];
+                            acc.tPpeak = tu;
+                        }
+                        if (acc.lossP < 0 && read > onset && pc[bp] < Kg14Params.THRESHOLD) acc.lossP = read;
+                        if (acc.lossStrict < 0 && read > onset && !leads(pc, bp, inP, nc)) acc.lossStrict = read;
+                        if (acc.takeL < 0 && leads(pc, best(pc, cl), inL, nc)) acc.takeL = read;
+                        if (win == 2) acc.recSteps++;
+                    }
+                    if ((read - start) % every == 0) {
+                        int j = cl[bestNow], bo = -1;
+                        for (int kc = 0; kc < nc; kc++) if (!inP[kc] && !inL[kc] && (bo < 0 || pc[kc] > pc[bo])) bo = kc;
+                        double c = pc[j], c1 = cpr[j], in = 0, open = 0, fin = 0, inside = 0;
+                        for (int q = 0; q < size[j]; q++) {
+                            int i = sets[j][q];
+                            in += v[i] * w[j][q];
+                            inside += v[i];
+                            open += gx * Math.max(px[i], 0f) * w[j][q];
+                            if (i == finalItem) fin += v[i] * w[j][q];
+                        }
+                        double[] m3 = masking(mw[bestNow], dj[bestNow], cpr, inP, j, nc);
+                        double c1p = Math.max(c1, 0), f = c1p * c1p / (c1p * c1p + (double) Kg14Params.F0 * Kg14Params.F0), h = (c1 + g.f()) * g.e() * g.h();
+                        rows.add(new String[] {"T", String.format(Locale.ROOT, "%s\t%.3f\t%d\t%.6f\t%.6f\t%.6f\t%.5g\t%.5g\t%.5g\t%.5g\t%.5g\t%.5g\t%.5g\t%.5g\t%.5g\t%.5g", key,
+                                                                  tu, j, c, pc[best(pc, cp)], bo < 0 ? Double.NaN : pc[bo], (1 - c) * Kg14Params.R * Kg14Params.B * in,
+                                                                  -(c + g.f()) * g.e() * g.l() * (total - inside), (1 - c1) * Kg14Params.R * Kg14Params.D * size[j] * f * pz[j],
+                                                                  -Kg14Params.A * c1, -h * m3[0], -h * m3[1], -h * m3[2], in, open, fin)});
+                    }
+                }
+                System.arraycopy(cs, 0, pc, 0, nc);
+                for (int j = 0; j < nc; j++) pz[j] = kg.chunkGate(j, 0);
+                System.arraycopy(lower, 0, px, 0, n); // LIST PARSE's layer 4 X, the first block of the lower state
+                System.arraycopy(zx, 0, pZ, 0, n);
+                acc.have = true;
+                if (step == onset) {
+                    acc.onsetLeader = leads(pc, best(pc, cp), inP, nc) ? 'P' : leads(pc, best(pc, cl), inL, nc) ? 'L' : 'N';
                 }
                 if (step >= horizon) {
+                    for (int a = 0; a < nt; a++) cLend[a] = pc[cl[a]]; // the terminal state at +60
                     throw new Horizon();
                 }
             }
         };
         var split = new ResonantList.ReadBackSplit(p.learned());
         try {
-            arm.probePerformed(field, p.rows(), p.draw().prefixes()[k], p.finalItem(k), 0, spu, split, HORIZON, t);
+            arm.probePerformed(field, p.rows(), p.draw().prefixes()[k], finalItem, 0, spu, split, HORIZON, t);
             throw new IllegalStateException("probe ended before the horizon: " + key);
         } catch (Horizon h) {
             // the horizon reached; the motor phase is not run
         }
-        rows.add(new String[] {"S", String.format(Locale.ROOT, "%d\t%d\tPASSED\t%s\t%c\t%.4g\t%.4g\t%d", seed, k, cond, acc.onsetLeader, acc.maxErr, acc.maxRate, acc.steps)});
+        // the designated twin: the L twin highest at +60 (ties to the first); its own trajectory is reported, not the envelope
+        int a = 0;
+        for (int b = 1; b < nt; b++) if (cLend[b] > cLend[a]) a = b;
+        var s = new StringBuilder(String.format(Locale.ROOT, "%d\t%d\tPASSED\t%s\t%c\t%d\t%.3g\t%.3g\t%.3g\t%.4g\t%d\t%d\t%d\t%.6f\t%.6f\t%.6f\t%.6f\t%.6f\t%.3f\t%s\t%s\t%s\t%b\t%s",
+                                                seed, k, cond, acc.onsetLeader, acc.transitions, acc.fieldErr, acc.maskErr, acc.kgOwn, acc.maxRate, nt, cl[a], acc.switches,
+                                                cL0[a], cLpulMax[a], cLmin[a], cLend[a], acc.cPpeak, acc.tPpeak, units(acc.lossP, onset, spu), units(acc.lossStrict, onset, spu),
+                                                units(rise[a], onset, spu), rise[a] < 0, units(acc.takeL, onset, spu)));
+        s.append(String.format(Locale.ROOT, "\t%.6g\t%.6g\t%.6g\t%.6g\t%.6g\t%.3f", driveG[a], driveO[a], driveF[a], driveGR[a], driveOR[a], (double) acc.recSteps / spu));
+        for (int wi = 0; wi < WINDOWS.length; wi++) for (int ti = 0; ti < TERMS.length; ti++) s.append(String.format(Locale.ROOT, "\t%.6g", integ[a][wi][ti]));
+        s.append(String.format(Locale.ROOT, "\t%.6g", resid[a]));
+        rows.add(new String[] {"S", s.toString()});
         return rows;
     }
 
-    /** Eq 6's three parts for chunk j: excitation (1 - c)(R B BU + R D |J| f(c) z), inhibition (c + F)(E L FF + E H M), passive -A c; unscaled by the factor 4. */
-    static double[] parts(Kg14Description field, Kg14Params g, int j, double c, double z, double bu, double ff, double m) {
-        double cp = Math.max(c, 0), f = cp * cp / (cp * cp + (double) Kg14Params.F0 * Kg14Params.F0);
-        double exc = (1 - c) * (Kg14Params.R * Kg14Params.B * bu + Kg14Params.R * Kg14Params.D * field.sets()[j].length * f * z);
-        double inh = (c + g.f()) * (g.e() * g.l() * ff + g.e() * g.h() * m);
-        return new double[] {exc, inh, -Kg14Params.A * c};
+    /** The printed m_J from c' of every chunk, split into P's twins, J itself and the rest: Σ_K g(c_K) |K| (1 + |K∩J|) / D_J, g eq 10's. */
+    private static double[] masking(double[] mw, double dj, float[] c, boolean[] inP, int j, int nc) {
+        double mP = 0, mJ = 0, mO = 0;
+        for (int kc = 0; kc < nc; kc++) {
+            double ck = Math.max(c[kc], 0), term = ck * ck / (ck * ck + (double) Kg14Params.G0 * Kg14Params.G0) * mw[kc] / dj;
+            if (kc == j) mJ += term;
+            else if (inP[kc]) mP += term;
+            else mO += term;
+        }
+        return new double[] {mP, mJ, mO};
     }
 
-    static double rate(Kg14Circuit kg, Kg14Description field, Kg14Params g, int j, double c, double z) {
-        double[] q = parts(field, g, j, c, z, kg.bottomUp(j, 0), kg.feedforward(j, 0), kg.masking(j, 0));
-        return (q[0] - q[1] + q[2]) / Kg14Params.TIME_SCALE;
+    private static String units(long s, long onset, int spu) {
+        return s < 0 ? "NA" : String.format(Locale.ROOT, "%.3f", (double) (s - onset) / spu);
     }
 
     private static boolean leads(float[] c, int b, boolean[] in, int nc) {
