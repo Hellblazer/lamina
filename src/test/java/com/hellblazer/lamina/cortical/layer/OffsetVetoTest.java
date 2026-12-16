@@ -35,7 +35,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class OffsetVetoTest {
 
     static final int SIDE = 5, DIRS = 8, N = DIRS * SIDE * SIDE;
-    static final double TRAJECTORY_TOLERANCE = 2e-5;
+    // engineering: float Euler against double; measured floor 3.7e-5 at the end state (a float stall on the most
+    // vetoed e cell), 4e-7 at the transient checkpoints; the bound is about 2.7 times the larger
+    static final double TOLERANCE = 1e-4;
     // Table A1 eqs 7 and 8, text p.38
     static final float A3 = 5, B3 = 2, C3 = .5f, K3 = 20, A4 = 30, B4 = 1, C4 = .5f, K4 = 20;
     static final float DT = 1e-3f;
@@ -69,8 +71,8 @@ class OffsetVetoTest {
     }
 
     /**
-     * Eq A4's b, the same at every direction: a bar along row j = 2 with a distinct value at each position, zero
-     * elsewhere. Under the inferred map the cardinal directions close into loops over a unit square and the diagonals over
+     * Eq A4's b, a fixture bar along row j = 2 with a distinct value at each position, zero elsewhere, scaled by
+     * 1 + .15 d so that reading the wrong direction D changes the veto (eq A4 has no d; the scale is fixture only). Under the inferred map the cardinal directions close into loops over a unit square and the diagonals over
      * a diamond, each a ring of four rectified vetoes with loop gain (K3 / B3)^4 = 10^4. With every cell in such a ring
      * driven, A7 is unstable along it at rate A3 (K3 - B3) = 90 per unit time and amplifies rounding until float and
      * double settle in different states (measured: the gap grows about 100-fold every 50 steps). A one-row bar drives no
@@ -79,12 +81,12 @@ class OffsetVetoTest {
     static float[] transients() {
         float[] b = new float[N];
         for (int d = 0; d < DIRS; d++)
-            for (int i = 0; i < SIDE; i++) b[cell(d, i, 2)] = .2f + .6f * (float) ((.37 * i) % 1);
+            for (int i = 0; i < SIDE; i++) b[cell(d, i, 2)] = (1f + .15f * d) * (.2f + .6f * (float) ((.37 * i) % 1));
         return b;
     }
 
     /** Both populations stepped on the kit for STEPS; returns {c, e}. */
-    static float[][] kit(float[] w) {
+    static float[][] kit(float[] w, int steps) {
         float[][] tc = new float[Source.TABLE_SIZE][], te = new float[Source.TABLE_SIZE][];
         float[] b = transients(), s = new float[N];
         tc[Source.INPUT] = te[Source.INPUT] = b;
@@ -99,7 +101,7 @@ class OffsetVetoTest {
                             new Term[] {new Linear(C4, input(0)), new Linear(-K4, scratch(0))}, new Term[0],
                             new Habituated[0], RateGate.none(Source.cur(0)));
         float[] tmp = new float[read.tmpSize()], nc = new float[N], ne = new float[N];
-        for (int step = 0; step < STEPS; step++) {
+        for (int step = 0; step < steps; step++) {
             read.run(tc, tmp);
             c.step(tc, nc, 1, DT);
             e.step(te, ne, 1, DT);
@@ -110,10 +112,10 @@ class OffsetVetoTest {
     }
 
     /** The printed equations, term by term, in double, with the offset read written out; returns {c, e, max |dc/dt|}. */
-    static double[][] printed() {
+    static double[][] printed(int steps) {
         float[] b = transients();
         double[] c = new double[N], e = new double[N], rate = new double[N];
-        for (int step = 0; step < STEPS; step++) {
+        for (int step = 0; step < steps; step++) {
             double[] dc = new double[N], de = new double[N];
             for (int d = 0; d < DIRS; d++)
                 for (int i = 0; i < SIDE; i++)
@@ -158,20 +160,29 @@ class OffsetVetoTest {
         assertTrue(inside > total / 2 && inside < total, "edge cells read nothing: " + inside + " of " + total);
     }
 
+    /** Steps compared: t = .05 and .1 mid-transient, where A3 and A4 set the state, and the end state at t = 3. */
+    static final int[] CHECKPOINTS = {50, 100, STEPS};
+
     @Test
     void a7AndA8FollowThePrintedEquations() {
-        double[][] ref = printed();
-        assertTrue(ref[2][0] < 1e-4, "printed equations not at steady state: |dc/dt| " + ref[2][0]);
+        double[][] end = printed(STEPS);
+        assertTrue(end[2][0] < 1e-4, "printed equations not at steady state: |dc/dt| " + end[2][0]);
         boolean vetoed = false;
-        for (int k = 0; k < N; k++) vetoed |= ref[0][k] < 0;
+        for (int k = 0; k < N; k++) vetoed |= end[0][k] < 0;
         assertTrue(vetoed, "no interneuron driven below 0; the veto never bit");
-        double worst = worst(kit(veto(true)), ref);
-        assertTrue(worst <= TRAJECTORY_TOLERANCE, "kit against printed A7 and A8, worst " + worst);
+        float[] w = veto(true);
+        for (int steps : CHECKPOINTS) {
+            double worst = worst(kit(w, steps), printed(steps));
+            assertTrue(worst <= TOLERANCE, "kit against printed A7 and A8 at step " + steps + ", worst " + worst);
+        }
     }
 
     @Test
     void vetoReadAtTheCellsOwnPositionDeparts() {
-        double worst = worst(kit(veto(false)), printed());
-        assertTrue(worst > 100 * TRAJECTORY_TOLERANCE, "unshifted read, worst " + worst);
+        double[][] ref = printed(STEPS);
+        double veto = 0;
+        for (int k = 0; k < N; k++) veto = Math.max(veto, -Math.min(ref[0][k], 0));
+        double worst = worst(kit(veto(false), STEPS), ref);
+        assertTrue(worst > veto / 2, "unshifted read, worst " + worst + " against the largest veto " + veto);
     }
 }
