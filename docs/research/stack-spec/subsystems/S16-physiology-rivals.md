@@ -386,7 +386,7 @@ The table lists the code that implements or approximates a rival law, what it ci
 | Oscillation, coherence, spectral Granger causality | None | Bastos et al. 2012, 2020 | Not built; the laminar rate kernels have no oscillatory state | [1.12.513 §11] |
 | Print-setting constants | `LaminartCircuit.Options.PRINT` (line 90) carries the print settings: T_PLUS_V2_SCALE 0.625, V12 gains 1 and 5, attention SD 1.5 | LAMINART | Matches the constants the extract checked [1.12.354 §11] | The T matrices are stored source by target; the text does not fix that reading [1.12.354 §11]. No engineered constant in S16's rival models is in code; the two-ratio layer 6 build in report p2 §9 is a proposal |
 
-The round 2 notes record that `Kernels.shuntRate` has no slot for the inhibitory coefficient E_i in the review in 1.12.351 eq 1, which is fixed at 1 in the kit [note: r2-notes, 1.12.351]. This is a kit limit, not a defect, unless a circuit needs an E_i other than 1.
+The round 2 notes record that `Kernels.shuntRate` has no slot for the inhibitory coefficient E_i in the review in 1.12.351 eq 1, which is fixed at 1 in the kit [note: r2-notes, 1.12.351]. This is a kit limit, not a defect: an E_i above 0 folds by Rule F3 (S15 §4.1), and KG14 eq 6 is built that way.
 
 ## 9. Corrections and inconsistencies
 

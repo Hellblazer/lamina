@@ -440,7 +440,7 @@ Missing-papers also records that Kuperstein 1986 and Raizada and Grossberg 2003 
 | The motion-only acceptance set is the 1.12.382 figure cases; the build follows 1.12.384 for 3D FORMOTION. | S05 §7.1; S05 §10 item 11 | S05 §7.1 |
 | Match, vigilance, reset and orienting laws belong to S07. Category choice, templates and weight learning belong to S06. Generic shunting, habituative, instar, outstar and signal forms belong to S15. | S06 §1; S07 §1; S15 §1 | S07 §1 |
 | The reset enters S14 as an input; S14 does not compute it. | S14 §1 | S07 §2 row 18 |
-| The shunting kernel fixes D = 1 in Kernels.shuntRate; ART 2's free D is not built. | S15 §9 item 15; S10 §9 item 33 | Kernels.java:29 |
+| The shunting kernel fixes D = 1 in Kernels.shuntRate; ART 2's free D is not built as a kernel slot, and a D above 0 folds by Rule F3 (S15 §4.1). | S15 §9 item 15; S10 §9 item 33 | Kernels.java:29 |
 | LIST PARSE: TR 2008 (1.12.398) is the reference version and its numbering is the code's. | S08 §2 (paragraph after table); S13 §2 row 7 | S08 §2 |
 | VITE: 1.12.363 is the equation of record; alpha 30 and n 1.4 come from its figure captions. | S13 §1; S13 §2 row 1; S13 §9 item 1 | 1.12.363 Fig 19 p. 73 |
 | START: 1.12.349 is the reference version for this build, with 1.12.381 as a separate variant. | S11 §2 row 2; S11 §5.2 | S11 §4.1 |

@@ -227,7 +227,7 @@ Table G, the shunting membrane:
 | LIST PARSE eq 1 (1.12.398, p. 95) | C_m dV/dt = conductance form with E_excit = 1, E_inhib = -1, E_leak = 0 | Runge-Kutta named, step not printed |
 | lisTELOS eq 1 (1.12.404, p. 35) | dx = -A x + (B - x) I^E - x I^I | general form |
 | Grossberg 2013 eq 1 (1.12.373, p. 3) | dx = -A x + (B - C x)[I + sum f y D z] - (E + F x)[J + sum g Y G Z] | C = F = 0 additive; E = 0 silent inhibition |
-| lamina Kernels.java:29-31 | shuntRate = -decay x + (ceiling - e x) P - (x + floor) Q | inhibitory coefficient fixed at 1 (the E of 1.12.373 eq 1 has no slot) |
+| lamina Kernels.java:29-31 | shuntRate = -decay x + (ceiling - e x) P - (x + floor) Q | inhibitory coefficient fixed at 1 (the E of 1.12.373 eq 1 has no slot; an E above 0 folds by Rule F3, S15 §4.1) |
 
 Table H, selection and reset thresholds:
 
@@ -389,7 +389,7 @@ Each row was checked against the code at the location given. Where the print and
 | KG14 departures | Kg14Circuit.java:75-76 | self term gated by Z (print: ungated); gate signal [c]+ | departures named in the code; the code's comment cites GM00 eq A2 and GK11 eq 17 for the gate |
 | KG14 instar locator | pathway/InstarLaw.java:10 | "KG14 eq 12, p. 11" and "G08 eq 6, p. 98" | eq 12 is on p. 12; G08 eq 6 is on p. 97 in TR-08 (section 9) |
 | Masking pathway | pathway/Masking.java:5; DenseMasking.java:5; FactoredMasking.java:5 | "eq 17, p. 455": the normalized sum of the chunk masking | this is cARTWORD eq 17 on pp. 454-455 (1.12.302); KG14 prints eqs 1 to 13 only (section 9) |
-| Shunt | kernel/Kernels.java:29-31 | shuntRate with the inhibitory coefficient fixed at 1 | kit limit: no E of 1.12.373 eq 1; no circuit here needs E != 1 [inferred] |
+| Shunt | kernel/Kernels.java:29-31 | shuntRate with the inhibitory coefficient fixed at 1 | kit limit: no E of 1.12.373 eq 1, though an E above 0 folds by Rule F3 (S15 §4.1); no circuit here needs E != 1 [inferred] |
 | Habituative gate | kernel/Kernels.java:46-47 | eps (1 - z) - z (lambda s + mu s^2) | the KG14 form; not the lisTELOS form (squared and fourth power) |
 | Not built, grep-verified | src/main | no class for STORE 1, 2 or 3 (STORE appears only in comments: ResonantList.java:162, Kg14Circuit.java:43); lisTELOS named only in RankMap, RankParams, ListParseRankCircuit; no VITE, CogEM, SACCART or spectral-timing class; no Poisson growth | the SEF, FEF, superior colliculus and basal ganglia loops of lisTELOS are absent; so are the layer 5 roles, the number-map position code and inter-chunk associations |
 

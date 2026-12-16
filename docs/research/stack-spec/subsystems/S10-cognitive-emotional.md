@@ -356,7 +356,7 @@ Papers, locators in the extract's printed pages.
 30. The 1.12.373 review cites Kazerounian and Grossberg as "2012, submitted" (p.44). The lamina classes cite the same work as 2014 (`1.12.373.md` §9).
 31. Catalog. 1.12.412 author and year empty. 1.12.373 year 2012 against the 2013 journal. 1.12.395 title (item 3). 1.12.388 year (item 15).
 32. Lamina comments. `MatchReset.java:37` cites Boardman, Grossberg, Myers and Cohen 1997 eq 13 and ART 1 eq 2; `MatchReset.java:47` cites Boardman et al. 1997 eq 14. `MatchParams.java` lines 5 to 6 cite Carpenter and Grossberg 1987 ART 1 eq 3 and Boardman et al. 1997 eq 13; line 10 cites Boardman et al. 1997 eq 13 for psi. The Boardman paper is not held (§8). MatchReset also cites ART 2 eq 20 for the L2 norm of u, which is eq 6 (r2 notes; S07 owns this).
-33. Kit limit. The 1.12.351 extract (§11) reads `Kernels.shuntRate` as having no slot for the review's inhibitory coefficient E_i, since the kit fixes the x coefficient of the inhibitory term at 1 (§8). This is a kit limit, not a defect, unless a circuit needs a different coefficient.
+33. Kit limit. The 1.12.351 extract (§11) reads `Kernels.shuntRate` as having no slot for the review's inhibitory coefficient E_i, since the kit fixes the x coefficient of the inhibitory term at 1 (§8). This is a kit limit, not a defect: a coefficient above 0 folds by Rule F3 (S15 §4.1), and KG14 eq 6 is built that way.
 
 ## 10. Open items
 

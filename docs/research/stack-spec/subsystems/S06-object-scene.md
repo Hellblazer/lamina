@@ -467,7 +467,7 @@ Each line gives the source, the locator and what the locator shows. Corrections 
 - `match/MatchReset.java` lines 23 and 33 cite ART 2 eq 20 for the L2 normalization of u. The printed normalization of u is eq (6); eq (20) is the orienting pattern (`papers/1.89.25.md` §3).
 - `match/MatchKind.java` line 11 reads "The 3841212 match.", a stray token in the javadoc.
 - `match/MatchReset.java` and `match/MatchKind.java` cite ART 1 eqs 2 and 4. Those are the orienting-node equations of `papers/1.89.21.md` §3 (eqs 2 to 5). The MatchReset miscitations are recorded at `subsystems/S07-matching-search.md` lines 279 to 281, and this document does not restate them.
-- `kernel/Kernels.java` documents the shunting form as matching ART 2 eq 1 without noting that the printed D is free and fixed at 1 in the kit (`papers/1.89.25.md` §11). This is a kit limit to record, not a defect.
+- `kernel/Kernels.java` documents the shunting form as matching ART 2 eq 1 without noting that the printed D is free and fixed at 1 in the kit (`papers/1.89.25.md` §11). This is a kit limit to record, not a defect; a printed D above 0 folds by Rule F3 (S15 §4.1).
 
 ### 9.4 In the catalog
 

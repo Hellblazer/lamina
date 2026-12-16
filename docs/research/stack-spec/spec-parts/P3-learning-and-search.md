@@ -246,7 +246,7 @@ Each conflict names both locators, what the held print or the code settles, and 
 | ART 2 eqs 16 and 17 | S06 §3.1 and §4.6 (top-down and bottom-up instar-type); S15 §4.3 and §4.4 (instar and outstar, different laws) | Same right-hand side, so one law with two index orders [inferred] | Whether the build labels them as one law |
 | Lamina MatchReset gate | DoR §5 gap 3 (`gate[j] += dt (kappa a h (1 - R) - lambda R)`) and S07 §8 (same gate) | Agree | None |
 | InstarLaw citation | InstarLaw.java:10 ("KG14 eq 12, p. 11"); S08 §9; S09 §9 item 14; S15 §9 item 10 | Eq 12 is on p.12. The comment is wrong | Comment fix |
-| Shunt D | ART 2 eq 1 (free D on the inhibitory x term) against `Kernels.shuntRate` (D = 1) | The kit hardcodes D = 1 (S15 §9 item 15) | Whether any circuit needs free D (S15 §8) |
+| Shunt D | ART 2 eq 1 (free D on the inhibitory x term) against `Kernels.shuntRate` (D = 1) | The kit hardcodes D = 1 (S15 §9 item 15), and a D above 0 folds by Rule F3 (S15 §4.1) | Whether any circuit needs D = 0 on a `Layer4` or `Layer6` population, where neither Rule F3 nor Rule F1 applies (S15 §8) |
 | Commitment placement | DoR §2.4 (commitment is instar-shaped, outside InstarLaw), S06 §8.1 (fast-commit term is instar-type), `Commitment` class comment (a wrapper) | Agree | None |
 | Kahan outstar | DoR §2.4 (ListStore outstar is Kahan-compensated), S08 §8 (time mean rule differs from eq 8 endpoint, RDR-102 erratum) | Both true: the arithmetic is compensated and the rule is engineered | None |
 
