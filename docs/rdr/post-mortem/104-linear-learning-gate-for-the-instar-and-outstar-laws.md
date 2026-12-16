@@ -34,7 +34,9 @@ bar was set. No circuit uses the linear gate yet.
   on one host in one grant, alternating, so the comparison is paired.
 - The default build copied the working tree, which held another session's uncommitted `ResonantList` edit and untracked
   test classes. None of them is on a law's code path, and the benchmark's "before" side was a clean fa78627 archive. A second default build, of a `git archive` of bc94d59,
-  ran 2,328 tests with 0 failures and 10 skipped, every digest test passing.
+  ran 2,328 tests with 0 failures and 10 skipped, every digest test passing. The closing commit b377ab2 added the two
+  saturation tests, the `Kernels.hill` n = 0 test and the `RankParams` guard; a default build of its `git archive` ran
+  2,331 tests with 0 failures and 10 skipped, every digest test passing.
 
 ## What Was Learned
 

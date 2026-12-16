@@ -2,7 +2,8 @@
 title: "Linear learning gate for the instar and outstar laws"
 id: RDR-104
 type: Feature
-status: accepted
+status: closed
+closed_date: 2026-12-16
 priority: high
 author: lamina
 reviewed-by: self
@@ -199,7 +200,7 @@ added, so `CorticalStructureTest` needs no new provenance comment.
   digest test unchanged; that count is of the copied working tree, which also held another session's uncommitted `ResonantList` edit and untracked
   test classes, none on a law's path. A default build of a `git archive` of bc94d59 on chas (`lab-l`) ran 2,328
   tests with 0 failures and 10 skipped, every digest test passing; the six fewer are the untracked classes. Both counts predate the two saturation tests and the
-  `RankParams` guard, which land in the closing commit with its own clean build, recorded below. Cost, two JMH runs of two forks each per side, alternating, on the Threadripper
+  `RankParams` guard, which landed in b377ab2. A default build of a `git archive` of b377ab2 on chas (`lab-l`) ran 2,331 tests with 0 failures and 10 skipped, every digest test passing; the three more are the two saturation tests and the `Kernels.hill` n = 0 test. Cost, two JMH runs of two forks each per side, alternating, on the Threadripper
   PRO 3975WX: `roleKernelEq12` 14,641 and 14,721 ns/op before, 14,736 and 14,726 after; the
   means are 14,681.2 and 14,731.1 (+49.9 ns/op, +0.34%). The two before runs span 80.3 ns/op, the two after runs 9.5,
   and both after scores exceed both before scores; two runs per side neither establish nor rule out a cost of this
@@ -301,4 +302,5 @@ their ratio in K61. Write the T2 kit record.
   the accepted text said "the compensated pair's error"; the As built note added. At close, after an independent review by a
   second model (lamina/astra-reply-k61-rdr104-close-20261215): MOTIVATOR eq 7 restated as a printed instar whose
   update `OutstarLaw` carries, the cost and digest descriptions corrected, the saturation tests added, and the
-  clean-build count recorded.
+  clean-build count recorded. The n-epsilon tolerance, looser than the accepted "compensated pair's error", was
+  accepted as the K61 test criterion at close.
