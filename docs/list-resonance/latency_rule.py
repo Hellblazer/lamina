@@ -57,7 +57,11 @@ def check(draws, probes, problems, rows):
     if len(draws) != DRAWS:
         problems.append(f"{len(draws)} draws, expected {DRAWS}")
     for k, f in draws.items():
+        if f not in ("PASSED", "MISS", "SCREENED_OUT"):
+            problems.append(f"unknown fate {f!r} {k}")
         n = sum(1 for r in rows if (int(r["seed"]), int(r["pair"])) == k)
+        if f != "PASSED" and any(r["cond"] != "-" or r["delay"] != "-" for r in rows if (int(r["seed"]), int(r["pair"])) == k):
+            problems.append(f"{f} {k} placeholder carries a cond or delay")
         if f != "PASSED" and n != 1:
             problems.append(f"{f} {k} has {n} rows, expected one placeholder")
         if f == "PASSED" and n != len(CONDS) * len(DELAYS):
