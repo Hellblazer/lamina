@@ -1,0 +1,25 @@
+control: LOOP equals the sweep's settled recognition on all 560 list-gain cells
+
+multiple   g                    LOOP               NORB                  G   (rec10 / recBy / held, of 80)
+   0.125   0.0106     36/  70/  68       34/  61/  15       12/  46/   4  
+    0.25   0.0211     56/  57/  49       14/  50/   4        0/  42/  10  
+     0.5   0.0423     23/  23/  22        0/  53/   6        0/  47/  18  
+     1.0   0.0845      4/   4/   3        8/  50/  19       15/  51/  21  
+     2.0   0.1690      4/   4/   4       27/  51/  23       27/  43/  20  
+     4.0   0.3380      7/  20/  14       24/  55/  26       26/  49/  22  
+     8.0   0.6760     32/  38/  22       27/  51/  23       25/  53/  21  
+
+held as a share of recBy
+   0.125   LOOP 0.97   NORB 0.25   G 0.09
+    0.25   LOOP 0.86   NORB 0.08   G 0.24
+     0.5   LOOP 0.96   NORB 0.11   G 0.38
+     1.0   LOOP 0.75   NORB 0.38   G 0.41
+     2.0   LOOP 1.00   NORB 0.45   G 0.47
+     4.0   LOOP 0.70   NORB 0.47   G 0.45
+     8.0   LOOP 0.58   NORB 0.45   G 0.40
+
+read-back hold advantage (G held - NORB held): 0.125 -11, 0.25 +6, 0.5 +12, 1.0 +2, 2.0 -3, 4.0 -4, 8.0 -2
+on lists both G and NORB recognize by +40 (n: G held, NORB held): 0.125 46: 4, 6, 0.25 34: 5, 1, 0.5 44: 17, 5, 1.0 45: 21, 19, 2.0 36: 17, 17, 4.0 44: 19, 22, 8.0 42: 18, 18
+
+H1 (at 1/4, |recBy G - NORB| <= 8 and hold advantage <= 4): FAILS
+H2 FAILS: G recognizes at least 40 and holds at least 8 more than NORB at 0.5
