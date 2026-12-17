@@ -118,6 +118,82 @@ class LedgerTest {
         return out;
     }
 
+    /**
+     * The grading of passed rounds (RDR-106 item 8, amended): every round of a registration that passed has its result-auditor grade committed as
+     * {@code docs/ledger/confirmations/<id>/round-<k>-grade.md}, with {@code grader: result-auditor}, the {@code grading-record} the auditor wrote and a
+     * {@code grade}; a ledger row names the registration and carries that grade. A passed round nobody graded fails the build.
+     */
+    static List<String> ungraded(Path root, Map<String, Row> rows) throws IOException {
+        var out = new ArrayList<String>();
+        Path dir = root.resolve("docs/ledger/registrations");
+        if (!Files.isDirectory(dir)) {
+            return out;
+        }
+        List<Path> regs;
+        try (Stream<Path> list = Files.list(dir)) {
+            regs = list.filter(q -> q.getFileName().toString().endsWith(".md") && !q.getFileName().toString().equals("TEMPLATE.md")).sorted().toList();
+        }
+        for (Path reg : regs) {
+            String id = reg.getFileName().toString().replaceFirst("\\.md$", "");
+            var parsed = Registrations.parse(id, Files.readString(reg));
+            for (int i = 1; i <= parsed.rounds(); i++) {
+                if (!parsed.passed(i)) {
+                    continue;
+                }
+                Path g = root.resolve("docs/ledger/confirmations/" + id + "/round-" + i + "-grade.md");
+                if (!Files.isRegularFile(g)) {
+                    out.add("round " + i + " of " + id + " passed and has no result-auditor grade: " + root.relativize(g));
+                    continue;
+                }
+                var fields = new HashMap<String, String>();
+                for (String line : Files.readAllLines(g)) {
+                    var m = Registrations.FIELD.matcher(line);
+                    if (m.matches()) {
+                        fields.putIfAbsent(m.group(1), m.group(2).trim());
+                    }
+                }
+                String grade = fields.get("grade");
+                if (!"result-auditor".equals(fields.get("grader")) || fields.get("grading-record") == null || grade == null || !grade.matches("[A-E]")) {
+                    out.add(root.relativize(g) + " needs grader: result-auditor, a grading-record and a grade A to E");
+                    continue;
+                }
+                var named = rows.values().stream().filter(r -> r.registration().equals(id)).toList();
+                if (named.isEmpty()) {
+                    out.add("no ledger row names registration " + id + ", graded " + grade + " in " + root.relativize(g));
+                }
+                for (Row r : named) {
+                    if (!r.grade().equals(grade)) {
+                        out.add("ledger row " + r.id() + " is graded " + r.grade() + "; the result-auditor graded round " + i + " of " + id + " " + grade);
+                    }
+                }
+            }
+        }
+        return out;
+    }
+
+    @Test
+    void everyPassedRoundIsGradedAndItsRowCarriesTheGrade() throws IOException {
+        var problems = ungraded(Path.of(""), ledger());
+        assertTrue(problems.isEmpty(), String.join("\n", problems));
+    }
+
+    @Test
+    void aPassedRoundWithoutAGradeOrWithADifferentRowGradeFails(@TempDir Path root) throws IOException {
+        registered(root, "c1 pass");
+        Row b = new Row("x-1", "B", "claim", "", "", "count", "r1", "docs/ledger/confirmations/r1/round-1.md", "", "");
+        assertTrue(ungraded(root, Map.of("x-1", b)).get(0).contains("has no result-auditor grade"));
+        Path g = root.resolve("docs/ledger/confirmations/r1/round-1-grade.md");
+        Files.writeString(g, "round: 1\ngrader: someone\ngrading-record: t2 title\ngrade: A\n");
+        assertTrue(ungraded(root, Map.of("x-1", b)).get(0).contains("needs grader: result-auditor"));
+        Files.writeString(g, "round: 1\ngrader: result-auditor\ngrading-record: t2 title\ngrade: A\n");
+        assertTrue(ungraded(root, Map.of("x-1", b)).get(0).contains("is graded B"));
+        assertTrue(ungraded(root, Map.of()).get(0).contains("no ledger row names registration r1"));
+        Row a = new Row("x-1", "A", "claim", "", "", "count", "r1", "docs/ledger/confirmations/r1/round-1.md", "", "");
+        assertEquals(List.of(), ungraded(root, Map.of("x-1", a)));
+        registered(root, "c1 fail");
+        assertEquals(List.of(), ungraded(root, Map.of("x-1", b)), "a failed round needs no grade");
+    }
+
     static Set<String> gaps() throws IOException {
         var rows = ledger();
         var gaps = new TreeSet<String>();

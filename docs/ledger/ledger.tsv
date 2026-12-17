@@ -19,7 +19,7 @@ r093-01	C	Print reproduces 34 of 60 figure rows; three readings account for the 
 r093-02	B	Reading A passes 60 rows, 163 quantities	Selected on the same data	As above								
 r093-03	B	Held-out noise items tracked within .0115	Rival readings pass 18 of 18 too	Report rival counts								
 r093-04	C	Random per-step noise fails restoration (31 of 50; 0 of 25)	The per-step noise reading is this build's	Continuous-noise alternative								
-r093-05	B	Deterministic noise restores the word, 150 of 150	A relative bias of 1e-6 gives 43 of 50, 1e-4 gives 2 of 50	Bias 1e-6 at the default								
+r093-05	A	Deterministic noise restores the word at reading D in more than 90% of trials: 150 of 150 explored, 100 of 100 on reserved draws (registration r093-05-w2a-det round 1, P = 2.7e-05 against p <= 0.90)	The pass rests on bit-identical arithmetic in chunks 6 and 7: a relative bias of 1e-6 gives 43 of 50, 1e-4 gives 2 of 50; a change of summation order (SIMD, batching) is not covered	The registered scorer on 100 reserved draws with a 1e-6 bias, or at another batch size	docs/ledger/confirmations/r093-05-w2a-det/round-1.md, docs/cartword/confirm-w2a-det/round-1.tsv	CartwordConfirmTest	count	r093-05-w2a-det	docs/ledger/confirmations/r093-05-w2a-det/round-1.md			
 r093-06	B	Word chunk wins under silence to 124 ms	2 ms margin at reading A	Item 1 at 45 and 55 ms								
 r093-07	B	Word chunking 150 of 150	Readout changed after first scoring	Fresh stream								
 r093-08	B	Bounded, 149 of 150	One trial out of bound still counted as pass	State the violation								

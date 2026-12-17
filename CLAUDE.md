@@ -165,6 +165,12 @@ change, an algorithm or calibration choice. Bug fixes and small refactors do not
 an RDR's status by hand. RDR prose follows `docs/rdr/REGISTER.md`. Documents are plain prose: no bold
 lead-in bullets, no slogans, and no attribution of decisions to people.
 
+### Results ledger
+
+A passed confirmation round is graded by the result-auditor before the ledger row changes; the build fails until it is
+(`LedgerTest`, RDR-106). The audit role opens the grading bead; `docs/ledger/audit-role.md` step 8 says who applies the grade
+and where it is committed.
+
 ### Git
 
 Routine work commits directly to `develop`. Stage files by path, never `git add -A`; `lab-out/` holds
