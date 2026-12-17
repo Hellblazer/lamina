@@ -1,0 +1,64 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#
+# codex-call: one read-only Codex turn in this repository, as a call-out (reviews, second gradings).
+#
+#   scripts/codex-call -o <out.md> [-m model] [-s schema.json] [-r session-id] [--] [prompt]
+#
+# The prompt is the argument, or stdin when it is absent or "-". The final message goes to <out.md>; the event stream to
+# <out.md>.jsonl; the session id to <out.md>.session, so a follow-up can run with -r "$(cat <out.md>.session)". A new
+# session runs in the read-only sandbox with the repository root as its working root; a resumed one keeps the sandbox and
+# root it started with. Exits non-zero when the CLI is missing, the turn fails, or no final message was written.
+# Not for the RDR-106 audit role: a session dispatched by the producer cannot be the audit role (docs/ledger/audit-role.md).
+set -euo pipefail
+
+CODEX=${CODEX_BIN:-/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex}
+out="" model="" schema="" resume=""
+while [[ $# -gt 0 ]]; do
+    case $1 in
+        -o) out=$2; shift 2 ;;
+        -m) model=$2; shift 2 ;;
+        -s) schema=$2; shift 2 ;;
+        -r) resume=$2; shift 2 ;;
+        --) shift; break ;;
+        -h|--help) sed -n 4,12p "$0"; exit 0 ;;
+        -*) echo "codex-call: unknown option $1" >&2; exit 2 ;;
+        *) break ;;
+    esac
+done
+[[ -n $out ]] || { echo "codex-call: -o <out.md> is required" >&2; exit 2; }
+[[ -x $CODEX ]] || { echo "codex-call: no Codex CLI at $CODEX (set CODEX_BIN)" >&2; exit 3; }
+
+prompt=${1:--}
+if [[ $prompt == - ]]; then
+    prompt=$(cat)
+fi
+[[ -n ${prompt//[[:space:]]/} ]] || { echo "codex-call: empty prompt" >&2; exit 2; }
+prompt="You run non-interactively: approval requests are refused, and the sandbox is read-only. Do not try to write files.
+
+$prompt"
+
+root=$(git -C "$(dirname "$0")" rev-parse --show-toplevel)
+mkdir -p "$(dirname "$out")"
+rm -f "$out"
+opts=(--json -o "$out")
+[[ -n $model ]] && opts+=(-m "$model")
+[[ -n $schema ]] && opts+=(--output-schema "$schema")
+
+set +e
+if [[ -n $resume ]]; then
+    (cd "$root" && "$CODEX" exec resume "${opts[@]}" "$resume" "$prompt" < /dev/null > "$out.jsonl" 2> "$out.err")
+else
+    "$CODEX" exec -C "$root" -s read-only "${opts[@]}" "$prompt" < /dev/null > "$out.jsonl" 2> "$out.err"
+fi
+rc=$?
+set -e
+
+session=$(sed -n 's/.*"type":"thread.started","thread_id":"\([^"]*\)".*/\1/p' "$out.jsonl" | head -1)
+[[ -z $session ]] && session=$resume
+[[ -n $session ]] && printf '%s\n' "$session" > "$out.session"
+if [[ $rc -ne 0 || ! -s $out ]]; then
+    echo "codex-call: turn failed (exit $rc); see $out.err and $out.jsonl" >&2
+    exit $(( rc == 0 ? 1 : rc ))
+fi
+echo "codex-call: $out (session ${session:-unknown})"
