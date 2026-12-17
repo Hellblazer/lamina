@@ -141,6 +141,8 @@ Each item carries its classification and its T2 research record (dyad_rdr/106-re
 
    A circuit that learns through feedback from its own checks cannot also be the evidence that those checks are sound.
 
+8. ✅ Verified, spike (106-research-19). Added 2026-12-16, after acceptance. The worked example of item 4 does not fit a confirmation round at n = 8. At r103-07's held-out rate (19 of 30), one round needs about 85 lists for 80% power at α = .05, but 4 × K × lists per round must fit in the 210 item sets less the explored ones, which caps a round at 52 lists with K = 1 and no exploration. Training the KG14 field at n = 8 also finished no draw in 2 h 14 min on 8 threads (docs/list-store-recall/spikes/a11-field-n8/README.md). cARTWORD's W2a restoration under deterministic noise at the default reading (ledger r093-05, 150 of 150) has no item-set ceiling: trial i is drawn from `CartwordCapability.seedFor("W2DET", i)`, and its sequential runs stop at 400 trials, so positions from 1,000,000 on are unexplored. At K = 2 and 100 draws a round, the exact test of p ≤ .90 at α/K = .025 passes at 96 or more, with power .82 at p = .97 and 1.00 at p = .99.
+
 ### Critical Assumptions
 
 - [x] lamina's held-out checks fail often enough to matter. Status: Verified in a different form (106-research-1). The first-try pass rate cannot be counted, because almost no ledger row has a held-out step: 7 of 176 rows mention one and 5 report one that ran. Of those five, r094-08 changed its readout after the held-out run and lam-03 misses on 93 held-out samples. The finding is that withheld confirmation is mostly absent, not that it often fails.
@@ -179,7 +181,7 @@ Treat every seeded result the ledger may grade A (item 8 names the kinds) as a r
 
    A decision whose bars must all hold is confirmed when each bar passes; it needs no correction across its bars (the intersection-union principle, inferred, not read). The whole ledger is never pooled.
 
-   Worked example. Ledger row r103-07 reports that g_X recognizes 19 of 30 held-out lists. Registered as the claim "recognizes more than half of held-out lists", its null is p ≤ 0.5. The exact binomial probability of 19 or more of 30 at p = 0.5 is 0.100, so the claim is not confirmed at α = .05. The claim also cannot be re-confirmed at n = 6 under item 2: the 30 held-out lists hold 25 distinct item sets, 18 of them also in the sweep, and the exploration and held-out lists together use 45 of the 56 item sets, so too few remain for a confirmation round. It would be registered afresh at n = 8, where 210 item sets exist (106-research-17, 106-research-18).
+   Worked example. Ledger row r103-07 reports that g_X recognizes 19 of 30 held-out lists. Registered as the claim "recognizes more than half of held-out lists", its null is p ≤ 0.5. The exact binomial probability of 19 or more of 30 at p = 0.5 is 0.100, so the claim is not confirmed at α = .05. The claim also cannot be re-confirmed at n = 6 under item 2: the 30 held-out lists hold 25 distinct item sets, 18 of them also in the sweep, and the exploration and held-out lists together use 45 of the 56 item sets, so too few remain for a confirmation round. Registered afresh at n = 8, where 210 item sets exist (106-research-17, 106-research-18), a round still cannot reach useful power (Key Discovery 8).
 
 5. **Minimum-effect nulls.** For a count over seeded draws, a confirmation tests H0: θ ≤ δ, where δ is the effect the claim states, fixed at registration.
 
@@ -293,7 +295,7 @@ Extend the result-auditor's rules with item 8 and the detectable-effect line for
 
 ### Minimum Viable Validation
 
-Run after Phase 2. Take the first decision of a registered kind whose section 1 is committed after Phase 2 Step 1, so the audit role exists to approve it. If none is registered by the end of Phase 2, register the claim of ledger row r103-07 (the worked example in item 4) afresh at n = 8, before any n = 8 run of that readout is in the vault. Carry it through registration, approval, scorer pin, reserved draws and an audit-role confirmation, and check it against criterion (a). It tests the registration test, the vault test, role separation, and the test of item 4. The RDR-103 latency decision cannot serve: latency2 ran on 2026-12-16, before any registration under this RDR existed, and found no qualifying interval, so no latency confirmation will run (106-research-12).
+Run after Phase 2. Take the first decision of a registered kind whose section 1 is committed after Phase 2 Step 1, so the audit role exists to approve it. If none is registered by the end of Phase 2, register the claim of ledger row r093-05, cARTWORD's W2a restoration under deterministic noise at the default reading, on trial positions no run has used. The worked example of item 4 at n = 8 was the first choice; it cannot reach useful power and its field does not train in hours (Key Discovery 8). Carry it through registration, approval, scorer pin, reserved draws and an audit-role confirmation, and check it against criterion (a). It tests the registration test, the vault test, role separation, and the test of item 4. The RDR-103 latency decision cannot serve: latency2 ran on 2026-12-16, before any registration under this RDR existed, and found no qualifying interval, so no latency confirmation will run (106-research-12).
 
 ## References
 
@@ -312,3 +314,4 @@ Run after Phase 2. Take the first decision of a registered kind whose section 1 
 - 2026-12-16: Gate round 1 — BLOCKED (2 Critical, 8 Significant, 2 ship-blocker(s)); blob `7b323327869f`; critique `dyad_rdr/106-gate-critique-2026-12-16-r3`.
 - 2026-12-16: Gate round 2 — PASSED (0 Critical, 1 Significant, 0 ship-blocker(s)); blob `5f4d75270c34`; critique `dyad_rdr/106-gate-critique-2026-12-16-r2-ruled`.
 - 2026-12-16: Accepted on gate round 2 (PASSED, blob `5f4d75270c34`). No residuals in the gate record. Risk 2 (reserved draws run without a record) accepted as an open risk.
+- 2026-12-16: Amended after acceptance: the Minimum Viable Validation registers ledger row r093-05 (cARTWORD W2a, deterministic noise) instead of r103-07 at n = 8, which cannot reach useful power (Key Discovery 8, 106-research-19).
