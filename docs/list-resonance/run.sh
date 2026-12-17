@@ -10,6 +10,8 @@
 #   probe-grid   criterion (c): the screen and condition G over the grid on the calibration pairs; needs GX
 #   latency      diagnostic outside the verdict (lamina-uii.1.5.7): the strict leader's time course to +50 on the passed calibration pairs (ResonantListLatency)
 #   suppress     diagnostic outside the verdict (lamina-uii.1.5.7): eq 6's terms on L's best chunk, G and NORB at delay 0, to +60 (ResonantListSuppress)
+#   spike-gt     spike outside the verdict (lamina-uii.1.5.7): the suppress diagnostic under G, NORB and GT (RDR-103 Alternative 3's read-back threshold
+#                in the probe), one JVM per seed/pair in SPIKE_PAIRS (default 15/0 15/3 15/4 12/2 12/3), merged into probes.tsv
 #   probe        criterion (c) scored, seeds 200 and on; needs GX, DIN, DLATE, LEGACY_DIN and LEGACY_DLATE (each a grid delay or none; the legacy two may be same)
 # DIN and DLATE are the strict reading's delays (the decision). LEGACY_DIN and LEGACY_DLATE are the declared tie-counting reading's own and are required: a grid delay, none, or same as the strict one. An absent value is refused (T0). A DLATE that is not after its DIN is refused. A reading with DIN none reports T4 and the run is made for the other.
 # GX, DIN and DLATE are the calibrated values Phase 3 writes into docs/list-resonance/README.md; the harness refuses to run without them (outcome T0).
@@ -37,6 +39,21 @@ case "$MODE" in
   bar-a1) $RUN bar a1 "$OUT" "$THREADS" 10 10 100 | tee "$OUT/bar.out" ;;
   bar-a2) $RUN bar a2 "$OUT" "$THREADS" 10 10 100 | tee "$OUT/bar.out" ;;
   probe-grid) $RUN probe-grid "$OUT" "$THREADS" | tee "$OUT/probe-grid.out" ;;
+  spike-gt)
+    pids=()
+    for sp in ${SPIKE_PAIRS:-15/0 15/3 15/4 12/2 12/3}; do
+      d="$OUT/s${sp%/*}p${sp#*/}"
+      mkdir -p "$d"
+      java -Xmx${HEAP:-2g} -XX:+UseParallelGC -Dsuppress.conds=G,NORB,GT -cp $CP com.hellblazer.lamina.cortical.kg14.ResonantListSuppress "$d" 1 "${sp%/*}" "${sp#*/}" > "$d/suppress.out" 2>&1 &
+      pids+=($!)
+    done
+    rc=0
+    for p in "${pids[@]}"; do wait "$p" || rc=1; done
+    first=1
+    for d in "$OUT"/s*p*; do
+      if [ $first = 1 ]; then cat "$d/probes.tsv"; first=0; else tail -n +2 "$d/probes.tsv"; fi
+    done > "$OUT/probes.tsv"
+    [ $rc = 0 ] || exit 1 ;;
   suppress) java -Xmx${HEAP:-8g} -XX:+UseParallelGC -cp $CP com.hellblazer.lamina.cortical.kg14.ResonantListSuppress "$OUT" "$THREADS" ${SEEDS:+"$SEEDS"} ${SEEDS:+${PAIRS:+"$PAIRS"}} | tee "$OUT/suppress.out" ;;
   latency) java -Xmx${HEAP:-8g} -XX:+UseParallelGC -cp $CP com.hellblazer.lamina.cortical.kg14.ResonantListLatency "$OUT" "$THREADS" | tee "$OUT/latency.out" ;;
   probe) $RUN probe "$OUT" "$THREADS" 10 10 200 | tee "$OUT/probe.out" ;;

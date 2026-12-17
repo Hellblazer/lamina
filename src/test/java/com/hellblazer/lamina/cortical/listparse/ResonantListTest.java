@@ -13,6 +13,7 @@ import java.util.Arrays;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -625,6 +626,45 @@ class ResonantListTest {
         assertEquals(without.committedBefore(), with.committedBefore(), 0.0);
         assertEquals(without.restBefore(), with.restBefore(), 0.0);
         assertTrue(with.committedAfter() != without.committedAfter() || with.restAfter() != without.restAfter(), "the final item changes the current after its onset");
+    }
+
+    // ------------------------------------------------------------------ lamina-uii.1.5.7 spike: RDR-103 Alternative 3's read-back threshold
+
+    private static void assertSameProbe(ResonantList.PerformedProbe a, ResonantList.PerformedProbe b, String what) {
+        assertArrayEquals(a.probed().atOnset().c(), b.probed().atOnset().c(), 0f, what + ": c at onset");
+        assertArrayEquals(a.probed().atReadout().c(), b.probed().atReadout().c(), 0f, what + ": c at the readout");
+        assertArrayEquals(a.performed(), b.performed(), what + ": the performed order");
+    }
+
+    /** A threshold of 0 is f1([c]+), the default's own signal, bit for bit; a threshold above every c reads nothing back, as a forced z of 0 does. */
+    @Test
+    void theReadBackThresholdAtZeroIsTheDefaultAndAboveEveryChunkIsNoReadBack() {
+        var field = field();
+        int nc = field.chunkCount(), spu = 250;
+        float[] rows = learned(field, LISTS.length).rows(nc, false);
+        var g = new ResonantList(recall(spu), G_X, FULL);
+        int[] prefix = {0, 1};
+        var plain = g.probePerformed(field, rows, prefix, 3, 1, spu);
+        assertSameProbe(plain, g.withReadBackThreshold(0f).probePerformed(field, rows, prefix, 3, 1, spu), "threshold 0");
+        var none = g.withReadBackThreshold(2f).probePerformed(field, rows, prefix, 3, 1, spu);
+        assertSameProbe(g.withReadBackGate(0f).probePerformed(field, rows, prefix, 3, 1, spu), none, "threshold 2 against z 0");
+        assertFalse(Arrays.equals(plain.probed().atReadout().c(), none.probed().atReadout().c()), "the read-back moves the field in G");
+    }
+
+    /** The threshold is the probe's: recall keeps f1(c_J), so a recall with the threshold set is the recall without it. */
+    @Test
+    void theReadBackThresholdLeavesRecallAlone() {
+        var field = field();
+        int nc = field.chunkCount(), cell = ListStoreTest.chunkOf(field, LISTS[2]);
+        var rd = new ListRecall.Readout[] {new ListRecall.Readout(learned(field, LISTS.length).rows(nc, false), false)};
+        var rl = new ResonantList(recall(500), G_X, FULL);
+        var plain = new ResonantList.Trace(true);
+        var thresholded = new ResonantList.Trace(true);
+        rl.recall(field, new int[] {cell}, rd, 7, plain);
+        rl.withReadBackThreshold(.5f).recall(field, new int[] {cell}, rd, 7, thresholded);
+        for (int step = 0; step < plain.y[0].length; step++) {
+            assertArrayEquals(plain.y[0][step], thresholded.y[0][step], 0f, "layer 6, step " + step);
+        }
     }
 
     // ------------------------------------------------------------------ lamina-c5b fix round: the split's values, recomputed independently

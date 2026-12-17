@@ -40,7 +40,9 @@ final class ResonantListSuppress {
     static final int DWELL = 5;                // engineering: a sustained lead's persistence, ResonantListLatency.SUSTAIN's one item duration
     static final int AT = 10;                  // engineering: the registered readout time of RDR-103, reproduced as a descriptive column
     static final double SAMPLE = .25;          // engineering: sampling of the written time course (display only)
-    static final String[] CONDS = {"G", "NORB"};
+    // the arms, G and NORB by default; -Dsuppress.conds=G,NORB,GT adds GT, G with RDR-103 Alternative 3's read-back threshold at KG14's .2 in the probe
+    // (ResonantList#withReadBackThreshold), the spike of lamina-uii.1.5.7
+    static final String[] CONDS = System.getProperty("suppress.conds", "G,NORB").split(",");
     // the integrated terms, each its change in c: excitation by the loop's bottom-up drive, feedforward inhibition, self-excitation, passive,
     // masking by P's twins, by J itself, by the rest
     static final String[] TERMS = {"bu", "ff", "self", "pass", "mP", "mJ", "mO"};
@@ -106,10 +108,22 @@ final class ResonantListSuppress {
                 continue;
             }
             for (String cond : CONDS) {
-                rows.addAll(probe(arms[Arrays.asList(ResonantListStrict.CONDS).indexOf(cond)], p, k, cond, seed, gx));
+                rows.addAll(probe(arm(arms, cond), p, k, cond, seed, gx));
             }
         }
         return rows;
+    }
+
+    /** The arm of {@code cond}: one of {@link ResonantListStrict#CONDS} on its own arm, or GT, G's arm with the read-back threshold. */
+    static ResonantList arm(ResonantList[] arms, String cond) {
+        if (cond.equals("GT")) {
+            return arms[0].withReadBackThreshold(Kg14Params.THRESHOLD);
+        }
+        int a = Arrays.asList(ResonantListStrict.CONDS).indexOf(cond);
+        if (a < 0) {
+            throw new IllegalArgumentException("condition " + cond);
+        }
+        return arms[a];
     }
 
     static List<String[]> probe(ResonantList arm, ResonantListModes.Pairs p, int k, String cond, int seed, float gx) {

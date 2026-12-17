@@ -168,6 +168,7 @@ public final class ResonantList {
     private final Options options;
     private final float readBackGate;
     private final float gateGain;
+    private final float readBackThreshold;
 
     /** The circuit at the calibrated gain {@link #G_X}. */
     public ResonantList(ListRecall recall, Options options) {
@@ -180,10 +181,10 @@ public final class ResonantList {
      * @param options the loop, gate and H options
      */
     public ResonantList(ListRecall recall, float gX, Options options) {
-        this(recall, gX, options, Float.NaN, gX);
+        this(recall, gX, options, Float.NaN, gX, Float.NaN);
     }
 
-    private ResonantList(ListRecall recall, float gX, Options options, float readBackGate, float gateGain) {
+    private ResonantList(ListRecall recall, float gX, Options options, float readBackGate, float gateGain, float readBackThreshold) {
         this.recall = Objects.requireNonNull(recall, "recall");
         if (!(gX >= 0f) || Float.isInfinite(gX)) {
             throw new IllegalArgumentException("g_X " + gX);
@@ -192,6 +193,7 @@ public final class ResonantList {
         this.options = Objects.requireNonNull(options, "options");
         this.readBackGate = readBackGate;
         this.gateGain = gateGain;
+        this.readBackThreshold = readBackThreshold;
     }
 
     /**
@@ -199,7 +201,7 @@ public final class ResonantList {
      * its self-excitation, is untouched. Only the read-back reads it.
      */
     public ResonantList withReadBackGate(float z) {
-        return new ResonantList(recall, gX, options, z, gateGain);
+        return new ResonantList(recall, gX, options, z, gateGain, readBackThreshold);
     }
 
     /**
@@ -210,7 +212,19 @@ public final class ResonantList {
         if (!(g >= 0f) || Float.isInfinite(g)) {
             throw new IllegalArgumentException("gate signal gain " + g);
         }
-        return new ResonantList(recall, gX, options, readBackGate, g);
+        return new ResonantList(recall, gX, options, readBackGate, g, readBackThreshold);
+    }
+
+    /**
+     * Test lever, RDR-103 Alternative 3's threshold alone (lamina-uii.1.5.7 spike): in {@link #probe} and {@link #probePerformed} the read-back
+     * signal is {@code f1([c_J - gamma]+)} in place of {@code f1(c_J)}, so that only a chunk past {@code gamma} reads its row back, as GK11 eq 13 and
+     * GM00's {@code u_j+} threshold it. G08's f1 and its gain stay; GK11's f2 is not taken. {@link #store} and {@link #recall} keep f1(c_J). Off by default.
+     */
+    public ResonantList withReadBackThreshold(float gamma) {
+        if (!(gamma >= 0f) || Float.isInfinite(gamma)) {
+            throw new IllegalArgumentException("read-back threshold " + gamma);
+        }
+        return new ResonantList(recall, gX, options, readBackGate, gateGain, gamma);
     }
 
     // ------------------------------------------------------------------ the loop
@@ -316,14 +330,25 @@ public final class ResonantList {
 
         /** The chunk cells above 0 and their f1 (eq 4), as {@code ListRecall.run} builds them. */
         void computeF1() {
+            computeF1(Float.NaN);
+        }
+
+        /** {@link #computeF1()}, or with {@code gamma} not NaN the chunk cells above {@code gamma} and their {@code f1([c - gamma]+)} (Alternative 3's threshold). */
+        void computeF1(float gamma) {
             float[] c = kg.upper().state();
+            boolean plain = Float.isNaN(gamma);
             for (int b = 0; b < batch; b++) {
                 int k = 0;
                 for (int j = 0; j < nc; j++) {
                     float cj = c[j * batch + b];
-                    if (cj > 0f) { // f1 acts on [c]+
+                    if (plain) {
+                        if (cj > 0f) { // f1 acts on [c]+
+                            act[b][k] = j;
+                            f1[b][k++] = Kernels.hill(cj, 3, h3); // eq 4 p. 096: C^3 / (1e-6^3 + C^3)
+                        }
+                    } else if (cj > gamma) { // RDR-103 Alternative 3: GK11 eq 13 thresholds the read-back signal
                         act[b][k] = j;
-                        f1[b][k++] = Kernels.hill(cj, 3, h3); // eq 4 p. 096: C^3 / (1e-6^3 + C^3)
+                        f1[b][k++] = Kernels.hill(cj - gamma, 3, h3); // eq 4 p. 096 at [c - gamma]+
                     }
                 }
                 actCount[b] = k;
@@ -673,7 +698,7 @@ public final class ResonantList {
             if (finalItem >= 0 && s >= onset && s < onset + pulse) {
                 lp.input()[finalItem] = ListParseProtocol.AMPLITUDE;
             }
-            e.computeF1();
+            e.computeF1(readBackThreshold);
             e.readBack(lp.lower().state(), m, dt, useGate, useH, 0);
             e.loopStep(lp.lower().state(), dt);
             e.kg.step(dt);
@@ -750,7 +775,7 @@ public final class ResonantList {
                 }
             }
             pc.setVolition(0, s >= readout ? 1f : 0f);
-            e.computeF1();
+            e.computeF1(readBackThreshold);
             float[] lower = pc.storage().lower().state();
             if (split != null && s < readout) {
                 e.splitReadBack(split, lower, m, dt, useGate, useH, s >= onset);
