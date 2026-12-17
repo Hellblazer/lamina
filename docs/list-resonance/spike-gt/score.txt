@@ -1,0 +1,32 @@
+rows 15 unique 15
+reproduces prefix1 ('12', '2', 'G')
+reproduces prefix1 ('12', '2', 'NORB')
+reproduces prefix1 ('12', '3', 'G')
+reproduces prefix1 ('12', '3', 'NORB')
+reproduces prefix1 ('15', '0', 'G')
+reproduces prefix1 ('15', '0', 'NORB')
+reproduces prefix1 ('15', '3', 'G')
+reproduces prefix1 ('15', '3', 'NORB')
+reproduces prefix1 ('15', '4', 'G')
+reproduces prefix1 ('15', '4', 'NORB')
+('12', '2', 'G') onsetLeader=N cL0=0.008285 cPpreMax=0.017507 tPignite=NA tLneg=NA leaderAt10=N takeL=3.485 takeLsust=19.888 takeLsust50Step=39775 leadFracAfterTake=0.714368 driveOpenPre=0.0197789 driveGatedPre=0.0197435 lossP=0.001
+('12', '2', 'GT') onsetLeader=N cL0=0.003245 cPpreMax=0.005685 tPignite=NA tLneg=NA leaderAt10=L takeL=8.849 takeLsust=25.200 takeLsust50Step=50400 leadFracAfterTake=0.681544 driveOpenPre=0.00973227 driveGatedPre=0.00972347 lossP=0.001
+('12', '2', 'NORB') onsetLeader=N cL0=0.003245 cPpreMax=0.005685 tPignite=NA tLneg=NA leaderAt10=L takeL=8.849 takeLsust=25.371 takeLsust50Step=50741 leadFracAfterTake=0.671632 driveOpenPre=0.00973227 driveGatedPre=0.00972347 lossP=0.001
+('12', '3', 'G') onsetLeader=N cL0=0.008094 cPpreMax=0.017166 tPignite=NA tLneg=NA leaderAt10=N takeL=3.524 takeLsust=22.101 takeLsust50Step=44201 leadFracAfterTake=0.663232 driveOpenPre=0.0198525 driveGatedPre=0.0198170 lossP=0.001
+('12', '3', 'GT') onsetLeader=N cL0=0.003192 cPpreMax=0.005606 tPignite=NA tLneg=NA leaderAt10=L takeL=8.895 takeLsust=26.614 takeLsust50Step=53228 leadFracAfterTake=0.645045 driveOpenPre=0.00973228 driveGatedPre=0.00972348 lossP=0.001
+('12', '3', 'NORB') onsetLeader=N cL0=0.003192 cPpreMax=0.005606 tPignite=NA tLneg=NA leaderAt10=L takeL=8.895 takeLsust=26.799 takeLsust50Step=53598 leadFracAfterTake=0.635662 driveOpenPre=0.00973228 driveGatedPre=0.00972348 lossP=0.001
+('15', '0', 'G') onsetLeader=P cL0=-1.079472 cPpreMax=0.767428 tPignite=-1.546 tLneg=-1.603 leaderAt10=N takeL=46.638 takeLsust=NA takeLsust50Step=NA leadFracAfterTake=0.029524 driveOpenPre=0.0296717 driveGatedPre=0.0295983 lossP=1.463
+('15', '0', 'GT') onsetLeader=N cL0=0.004521 cPpreMax=0.008392 tPignite=NA tLneg=NA leaderAt10=N takeL=4.956 takeLsust=NA takeLsust50Step=NA leadFracAfterTake=0.007231 driveOpenPre=0.0150682 driveGatedPre=0.0150488 lossP=0.001
+('15', '0', 'NORB') onsetLeader=N cL0=0.004521 cPpreMax=0.008392 tPignite=NA tLneg=NA leaderAt10=N takeL=4.956 takeLsust=NA takeLsust50Step=NA leadFracAfterTake=0.007231 driveOpenPre=0.0150682 driveGatedPre=0.0150488 lossP=0.001
+('15', '3', 'G') onsetLeader=P cL0=-0.697580 cPpreMax=0.851018 tPignite=-1.666 tLneg=-1.601 leaderAt10=N takeL=43.651 takeLsust=43.651 takeLsust50Step=87301 leadFracAfterTake=0.702590 driveOpenPre=0.0297941 driveGatedPre=0.0297200 lossP=1.880
+('15', '3', 'GT') onsetLeader=N cL0=0.004534 cPpreMax=0.008522 tPignite=NA tLneg=NA leaderAt10=L takeL=4.846 takeLsust=4.846 takeLsust50Step=9691 leadFracAfterTake=0.909545 driveOpenPre=0.0150682 driveGatedPre=0.0150488 lossP=0.001
+('15', '3', 'NORB') onsetLeader=N cL0=0.004534 cPpreMax=0.008522 tPignite=NA tLneg=NA leaderAt10=L takeL=4.846 takeLsust=4.846 takeLsust50Step=9691 leadFracAfterTake=0.908502 driveOpenPre=0.0150682 driveGatedPre=0.0150488 lossP=0.001
+('15', '4', 'G') onsetLeader=P cL0=-0.659056 cPpreMax=0.851005 tPignite=-1.518 tLneg=-1.452 leaderAt10=N takeL=43.758 takeLsust=NA takeLsust50Step=NA leadFracAfterTake=0.023457 driveOpenPre=0.0294098 driveGatedPre=0.0293381 lossP=2.011
+('15', '4', 'GT') onsetLeader=N cL0=0.004473 cPpreMax=0.008342 tPignite=NA tLneg=NA leaderAt10=N takeL=4.987 takeLsust=NA takeLsust50Step=NA leadFracAfterTake=0.006771 driveOpenPre=0.0150682 driveGatedPre=0.0150489 lossP=0.001
+('15', '4', 'NORB') onsetLeader=N cL0=0.004473 cPpreMax=0.008342 tPignite=NA tLneg=NA leaderAt10=N takeL=4.987 takeLsust=NA takeLsust50Step=NA leadFracAfterTake=0.006771 driveOpenPre=0.0150682 driveGatedPre=0.0150489 lossP=0.001
+
+15/0 GT: X1a no P ignition before onset True (cPpreMax 0.008392); X1b cL0 >= 0 True (0.004521); X1 HOLDS; X2 takeL<=10 True (takeL 4.956, leaderAt10 N)
+15/3 GT: X1a no P ignition before onset True (cPpreMax 0.008522); X1b cL0 >= 0 True (0.004534); X1 HOLDS; X2 takeL<=10 True (takeL 4.846, leaderAt10 L)
+15/4 GT: X1a no P ignition before onset True (cPpreMax 0.008342); X1b cL0 >= 0 True (0.004473); X1 HOLDS; X2 takeL<=10 True (takeL 4.987, leaderAt10 N)
+12/2: X3 GT takeL 8.849 vs G 3.485 vs NORB 8.849: later; leaderAt10 GT L G N NORB L
+12/3: X3 GT takeL 8.895 vs G 3.524 vs NORB 8.895: later; leaderAt10 GT L G N NORB L
