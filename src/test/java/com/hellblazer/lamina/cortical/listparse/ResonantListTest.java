@@ -686,6 +686,13 @@ class ResonantListTest {
         assertArrayEquals(plain.atReadout().c(), late.atOnset().c(), 0f, "the reading at +10");
         assertEquals(plain.atReadout().step() + 30L * spu, late.atReadout().step());
         assertThrows(IllegalArgumentException.class, () -> g.probe(field, rows, list, -1, 0, spu, 0));
+        var trace = g.probeTrace(field, rows, list, -1, 0, spu, new int[] {0, 5, 10, 25, 40});
+        assertArrayEquals(plain.atOnset().c(), trace[0].c(), 0f, "the trace at 0 is the probe's onset");
+        assertArrayEquals(plain.atReadout().c(), trace[2].c(), 0f, "the trace at +10 is the probe's readout");
+        assertArrayEquals(late.atReadout().c(), trace[4].c(), 0f, "the trace at +40 is the later probe's readout");
+        assertEquals(plain.atOnset().step() + 25L * spu, trace[3].step());
+        assertThrows(IllegalArgumentException.class, () -> g.probeTrace(field, rows, list, -1, 0, spu, new int[] {5, 5}));
+        assertThrows(IllegalArgumentException.class, () -> g.probeTrace(field, rows, list, -1, 0, spu, new int[] {-1}));
     }
 
     // ------------------------------------------------------------------ lamina-c5b fix round: the split's values, recomputed independently

@@ -688,6 +688,23 @@ public final class ResonantList {
         if (settleUnits < 1) {
             throw new IllegalArgumentException("settle units " + settleUnits);
         }
+        Reading[] r = probeTrace(field, m, prefix, finalItem, delay, stepsPerUnit, new int[] {0, settleUnits});
+        return new Probed(r[0], r[1]);
+    }
+
+    /**
+     * The run of {@link #probe}, read at each of {@code unitsAfterOnset} time units after the onset (0 is the onset), strictly increasing and the first not
+     * negative. {@link #probe} is this run read at 0 and {@link #SETTLE_UNITS}.
+     */
+    public Reading[] probeTrace(Kg14Description field, float[] m, int[] prefix, int finalItem, double delay, int stepsPerUnit, int[] unitsAfterOnset) {
+        if (unitsAfterOnset.length == 0 || unitsAfterOnset[0] < 0) {
+            throw new IllegalArgumentException("reading times " + Arrays.toString(unitsAfterOnset));
+        }
+        for (int k = 1; k < unitsAfterOnset.length; k++) {
+            if (unitsAfterOnset[k] <= unitsAfterOnset[k - 1]) {
+                throw new IllegalArgumentException("reading times not increasing " + Arrays.toString(unitsAfterOnset));
+            }
+        }
         int n = field.items(), nc = field.chunkCount();
         if (m.length != nc * n) {
             throw new IllegalArgumentException(m.length + " weights, not " + nc * n);
@@ -696,12 +713,20 @@ public final class ResonantList {
         lp.reset();
         var e = new Engine(field, 1);
         var protocol = new ListParseProtocol(prefix, ListParseProtocol.AMPLITUDE, ListParseProtocol.DURATION, ListParseProtocol.IOI, stepsPerUnit);
-        long onset = protocol.steps() + Math.round(delay * stepsPerUnit), readout = onset + (long) settleUnits * stepsPerUnit;
+        long onset = protocol.steps() + Math.round(delay * stepsPerUnit);
+        if (onset == 0) { // onset 0 would be a presentation with no prefix
+            throw new IllegalArgumentException("no prefix");
+        }
+        long[] at = new long[unitsAfterOnset.length];
+        for (int k = 0; k < at.length; k++) {
+            at[k] = onset + (long) unitsAfterOnset[k] * stepsPerUnit;
+        }
         long pulse = (long) ListParseProtocol.DURATION * stepsPerUnit;
         float dt = protocol.dt();
         boolean useGate = e.readBackGated(), useH = options.hForm();
-        Reading first = null, second = null;
-        for (long s = 0; s < readout; s++) {
+        Reading[] out = new Reading[at.length];
+        int next = 0;
+        for (long s = 0; s < at[at.length - 1]; s++) {
             protocol.write(s, lp.input(), n, 0, 1);
             if (finalItem >= 0 && s >= onset && s < onset + pulse) {
                 lp.input()[finalItem] = ListParseProtocol.AMPLITUDE;
@@ -711,15 +736,12 @@ public final class ResonantList {
             e.loopStep(lp.lower().state(), dt);
             e.kg.step(dt);
             lp.step(dt);
-            if (s + 1 == onset) {
-                first = reading(e, 0, s + 1);
+            if (s + 1 == at[next]) {
+                out[next] = reading(e, 0, s + 1);
+                next++;
             }
         }
-        if (first == null) { // onset 0 would be a presentation with no prefix
-            throw new IllegalArgumentException("no prefix");
-        }
-        second = reading(e, 0, readout);
-        return new Probed(first, second);
+        return out;
     }
 
     /** The settled readings of {@link #settle} and the first crossing of each list. */

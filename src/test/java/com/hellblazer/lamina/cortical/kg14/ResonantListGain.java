@@ -19,23 +19,27 @@ import java.util.concurrent.Future;
 import java.util.concurrent.locks.ReentrantLock;
 
 /**
- * The closed-loop gain test outside the verdict (lamina-uii.1.5.7), descriptive: whether any loop gain g gives both recognition and a winner the read-back
- * holds. The lists, the training and the field are the Phase 3 sweep's (seeds 11 to 18, {@link ResonantListModes#calibrationLists}); the rows are learned
- * once per seed by the b1 store at the calibrated {@link ResonantList#G_X} and held fixed, so only the probe's gain changes. Each list is presented alone with
- * no final item and read at 10 units after the presentation ends (the sweep's settled reading) and at 40.
+ * The closed-loop gain test outside the verdict (lamina-uii.1.5.7, docs/list-resonance/gain2/EXPECT.md), descriptive: whether any loop gain g gives both
+ * recognition and a winner the read-back holds. The lists, the training and the field are the Phase 3 sweep's (seeds 11 to 18,
+ * {@link ResonantListModes#calibrationLists}); the rows are learned once per seed by the b1 store at the calibrated {@link ResonantList#G_X} and held fixed,
+ * so only the probe's gain changes. Each list is presented alone with no final item and read every {@link #EVERY} units from the end of the presentation
+ * to {@link #LAST}.
  *
- * <p>Arms: LOOP, the sweep's options (loop closed, gates and H off) with zero rows, which must reproduce the sweep's per-list settled recognition
- * ({@code docs/list-resonance/calibrate/sweep-lists.tsv}); NORB, G with the read-back gate forced to 0; G, the read-back on. G against NORB at one gain is the
- * read-back's contribution.
+ * <p>Per list: rec10, the sweep's settled recognition (the identity at +10); tRec, the first reading that carries the list's identity; recBy, a first
+ * recognition at or before {@link #REC_BY}; held, recBy and the chunk of the first recognition the largest above .2 at every later reading to
+ * {@link #LAST}. Arms: LOOP, the sweep's options (loop closed, gates and H off) with zero rows, whose rec10 must reproduce
+ * {@code docs/list-resonance/calibrate/sweep-lists.tsv}; NORB, G with the read-back gate forced to 0; G, the read-back on.
  */
 public final class ResonantListGain {
 
     static final double[] MULTIPLES = {1. / 8, 1. / 4, 1. / 2, 1, 2, 4, 8}; // the sweep's multiples of .0845 that recognize any list (calibrate/sweep.tsv)
     static final double X_RULE = .0845;          // engineering: the sweep's base gain, ResonantListModes's rule (calibrate/README.md)
-    static final int AT = ResonantList.SETTLE_UNITS; // the settled reading, as the sweep's
-    static final int LATE = 40;                  // engineering: the hold reading, 30 units after the settled one, inside latency2's +50 horizon
+    static final int EVERY = 5;                  // engineering: the reading interval; a flip between two readings is not seen
+    static final int LAST = 70;                  // engineering: the last reading, so a recognition at REC_BY is watched for 30 units
+    static final int REC_BY = 40;                // engineering: the latest first recognition that leaves a 30-unit hold window before LAST
+    static final int AT = ResonantList.SETTLE_UNITS; // the sweep's settled reading
     static final String[] ARMS = {"LOOP", "NORB", "G"};
-    static final String HEADER = "seed\tlist\tlength\tmultiple\tg\tarm\tchunk10\tc10\ttag10\tchunk40\tc40\ttag40\trec10\trec40\thold";
+    static final String HEADER = "seed\tlist\tlength\tmultiple\tg\tarm\trec10\ttRec\trecBy\theld\tchunkRec\ttrace";
 
     private ResonantListGain() {}
 
@@ -104,29 +108,68 @@ public final class ResonantListGain {
         };
     }
 
+    static int[] readingTimes() {
+        int[] at = new int[LAST / EVERY + 1];
+        for (int k = 0; k < at.length; k++) {
+            at[k] = k * EVERY;
+        }
+        return at;
+    }
+
     static List<String> rows(Seed sd, ListRecall r, double mult, String arm) {
         var t = sd.t();
         float g = (float) (X_RULE * mult);
         float[] m = arm.equals("LOOP") ? new float[sd.rows().length] : sd.rows();
         var rl = arm(r, g, arm);
         int spu = r.stepsPerUnit();
+        int[] at = readingTimes();
         List<String> out = new ArrayList<>();
         for (int i = 0; i < t.lists().length; i++) {
             int[] list = t.lists()[i];
-            var p = rl.probe(t.frozen(), m, list, -1, AT, spu, LATE - AT);
-            var a10 = p.atOnset();
-            var a40 = p.atReadout();
-            int tag10 = a10.chunk() >= 0 ? t.tagOf()[a10.chunk()] : -1, tag40 = a40.chunk() >= 0 ? t.tagOf()[a40.chunk()] : -1;
-            float c10 = a10.chunk() >= 0 ? a10.c()[a10.chunk()] : Float.NaN, c40 = a40.chunk() >= 0 ? a40.c()[a40.chunk()] : Float.NaN;
-            for (float v : a40.c()) {
-                if (!Float.isFinite(v)) {
-                    throw new IllegalStateException("nonfinite c, seed " + t.seed() + " list " + i + " " + arm + " g " + g);
+            var tr = rl.probeTrace(t.frozen(), m, list, -1, 0, spu, at);
+            for (var rd : tr) {
+                for (float v : rd.c()) {
+                    if (!Float.isFinite(v)) {
+                        throw new IllegalStateException("nonfinite c, seed " + t.seed() + " list " + i + " " + arm + " g " + g);
+                    }
                 }
             }
-            int rec10 = tag10 == i ? 1 : 0, rec40 = tag40 == i ? 1 : 0, hold = rec10 == 1 && a40.chunk() == a10.chunk() ? 1 : 0;
-            out.add(String.format(Locale.ROOT, "%d\t%d\t%d\t%s\t%.9g\t%s\t%d\t%.6g\t%d\t%d\t%.6g\t%d\t%d\t%d\t%d", t.seed(), i, list.length, mult, g, arm, a10.chunk(), c10,
-                                  tag10, a40.chunk(), c40, tag40, rec10, rec40, hold));
+            Judged j = judge(tr, at, t.tagOf(), i);
+            StringBuilder trace = new StringBuilder();
+            for (int k = 0; k < tr.length; k++) {
+                int ch = tr[k].chunk();
+                trace.append(k == 0 ? "" : ",").append(ch).append(':').append(ch >= 0 ? t.tagOf()[ch] : -1)
+                     .append(':').append(String.format(Locale.ROOT, "%.4f", ch >= 0 ? tr[k].c()[ch] : 0f));
+            }
+            out.add(String.format(Locale.ROOT, "%d\t%d\t%d\t%s\t%.9g\t%s\t%d\t%d\t%d\t%d\t%d\t%s", t.seed(), i, list.length, mult, g, arm, j.rec10(), j.tRec(),
+                                  j.recBy(), j.held(), j.chunkRec(), trace));
         }
         return out;
+    }
+
+    record Judged(int rec10, int tRec, int recBy, int held, int chunkRec) {}
+
+    /** The scoring of one list's trace, as the class comment states it; tRec and chunkRec are -1 with no recognition by {@link #LAST}. */
+    static Judged judge(ResonantList.Reading[] tr, int[] at, int[] tagOf, int list) {
+        int rec10 = 0, first = -1;
+        for (int k = 0; k < tr.length; k++) {
+            boolean mine = tr[k].chunk() >= 0 && tagOf[tr[k].chunk()] == list;
+            if (at[k] == AT && mine) {
+                rec10 = 1;
+            }
+            if (first < 0 && mine) {
+                first = k;
+            }
+        }
+        if (first < 0) {
+            return new Judged(rec10, -1, 0, 0, -1);
+        }
+        int chunk = tr[first].chunk(), recBy = at[first] <= REC_BY ? 1 : 0, held = recBy;
+        for (int k = first + 1; k < tr.length && held == 1; k++) {
+            if (tr[k].chunk() != chunk) {
+                held = 0;
+            }
+        }
+        return new Judged(rec10, at[first], recBy, held, chunk);
     }
 }

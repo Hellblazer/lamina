@@ -12,7 +12,7 @@
 #   suppress     diagnostic outside the verdict (lamina-uii.1.5.7): eq 6's terms on L's best chunk, G and NORB at delay 0, to +60 (ResonantListSuppress)
 #   spike-gt     spike outside the verdict (lamina-uii.1.5.7): the suppress diagnostic under G, NORB and GT (RDR-103 Alternative 3's read-back threshold
 #                in the probe), one JVM per seed/pair in SPIKE_PAIRS (default 15/0 15/3 15/4 12/2 12/3), merged into probes.tsv
-#   gain         test outside the verdict (lamina-uii.1.5.7): recognition and hold over the loop gain under LOOP, NORB and G on the sweep's lists (ResonantListGain)
+#   gain         test outside the verdict (lamina-uii.1.5.7, gain2/EXPECT.md): first recognition and hold to +70 over the loop gain under LOOP, NORB and G on the sweep's lists (ResonantListGain)
 #   probe        criterion (c) scored, seeds 200 and on; needs GX, DIN, DLATE, LEGACY_DIN and LEGACY_DLATE (each a grid delay or none; the legacy two may be same)
 # DIN and DLATE are the strict reading's delays (the decision). LEGACY_DIN and LEGACY_DLATE are the declared tie-counting reading's own and are required: a grid delay, none, or same as the strict one. An absent value is refused (T0). A DLATE that is not after its DIN is refused. A reading with DIN none reports T4 and the run is made for the other.
 # GX, DIN and DLATE are the calibrated values Phase 3 writes into docs/list-resonance/README.md; the harness refuses to run without them (outcome T0).
