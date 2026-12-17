@@ -14,19 +14,21 @@ Gate, before anything is read (a STOP prints the reason and exits 2):
     first transition the hook can read, step 1, to the burial window); cLpreMax and cPpreMax lie in (-F, 1]; tLpreMax is in [-prefixUnits, 0);
     tLneg, tPignite and tPlead are NA or in [-prefixUnits, 0); the pre_ integrals are finite; leaderAt10 is one of P, L, O, N; takeLsust is NA or in
     [0, 60] and no earlier than takeL; leadFracAfterTake is in (0, 1] when takeL is defined and before +60, and NA when takeL is NA;
-  - agreement with latency2 on the same seed, pair and arm at delay 0: leaderAt10 equals latency2's, and takeLsust equals latency2's
-    firstSustainedL within its two-decimal rounding (both NA, or within .006). The two harnesses classify leaders the same way, so a disagreement
-    means one of them is wrong.
+  - tLnegStep, tPigniteStep and takeLsust50Step are NA or integers (steps from onset); the first two agree with tLneg and tPignite to the
+    printed thousandth; when takeLsust50Step is defined, takeLsust is the same start (a run completed by +50 is also the first one seen by +60);
+  - agreement with latency2 on the same seed, pair and arm at delay 0: leaderAt10 equals latency2's, and takeLsust50Step / spu equals latency2's
+    firstSustainedL within its two-decimal rounding (both NA, or within .006). latency2 ends at +50, so only the +50 column is compared;
+    takeLsust, which sees through +60, is descriptive. The two harnesses classify leaders the same way, so a disagreement means one is wrong.
 Expectations, declared before this data, each tallied over the probes named and reported HOLDS / FAILS (descriptive; no registered verdict moves):
   E1  NORB primes L: on every NORB probe, cLpreMax > 0 and L is never below zero before onset (tLneg NA).
   E2  under G, on the onset-P probes, P ignites on the prefix (tPignite defined) and L first goes below zero no earlier than P's ignition
-      (tLneg NA or tLneg >= tPignite).
+      (tLneg NA or tLnegStep >= tPigniteStep, compared in exact steps).
   E3  under G, on the onset-P probes, P's masking is the largest inhibition on L over the prefix and burial together: |mP| exceeds each of |ff|,
       |mJ| and |mO| summed over pre and bur.
   E4  read-back does not starve L on the prefix: under G, on the onset-P probes, L's gated drive over prefix and burial (driveGatedPre) is within a
       factor 2 of NORB's on the same pair and twin; not evaluable when NORB designates another twin or a drive is zero. A failure supports the
       reading that G's gates cut L's prime (GM00's priming route).
-Reported, not expected: every prefix column for both arms side by side, the leader at +10, the first lead, the sustained lead, the share of the time
+Reported, not expected: whether L is subliminal at the final item's onset (0 < cL0 <= .2), per arm, beside E1's prefix-wide test; every prefix column for both arms side by side, the leader at +10, the first lead, the sustained lead, the share of the time
 after the first lead in which L leads, and over rec the share of L's positive change carried by its self term.
 """
 import contextlib
@@ -115,15 +117,28 @@ def main(argv):
             x = num(frac)
             if x is None or not (0 < x <= 1):
                 stop.append(f"{k}: leadFracAfterTake {frac!r}")
+        steps = {}
+        for c in ("tLnegStep", "tPigniteStep", "takeLsust50Step"):
+            if r[c] != "NA":
+                try:
+                    steps[c] = int(r[c])
+                except ValueError:
+                    stop.append(f"{k}: {c} {r[c]!r} is not an integer step")
+        for c, t in (("tLnegStep", "tLneg"), ("tPigniteStep", "tPignite")):
+            if (c in steps) != (r[t] != "NA") or (c in steps and num(r[t]) is not None and abs(steps[c] / spu - num(r[t])) > 6e-4):
+                stop.append(f"{k}: {c} {r[c]} against {t} {r[t]}")
+        if "takeLsust50Step" in steps and (num(r["takeLsust"]) is None or abs(steps["takeLsust50Step"] / spu - num(r["takeLsust"])) > 6e-4):
+            stop.append(f"{k}: takeLsust {r['takeLsust']} against takeLsust50Step {r['takeLsust50Step']}")
         lat = latency.get(k)
         if lat is None:
             stop.append(f"{k}: no latency2 row at delay 0")
             continue
         if lat["leaderAt10"] != r["leaderAt10"]:
             stop.append(f"{k}: leaderAt10 {r['leaderAt10']} here, {lat['leaderAt10']} in latency2")
-        a, b = num(r["takeLsust"]), num(lat["firstSustainedL"])
-        if (a is None) != (b is None) or (a is not None and abs(a - b) > ROUND):
-            stop.append(f"{k}: takeLsust {r['takeLsust']} here, firstSustainedL {lat['firstSustainedL']} in latency2")
+        a = steps["takeLsust50Step"] / spu if "takeLsust50Step" in steps else None
+        b = num(lat["firstSustainedL"])
+        if (a is None) != (b is None) or (a is not None and b is not None and abs(a - b) > ROUND):
+            stop.append(f"{k}: takeLsust50Step {r['takeLsust50Step']} here, firstSustainedL {lat['firstSustainedL']} in latency2")
     if stop:
         print("STOP:")
         for s in stop:
@@ -139,7 +154,8 @@ def main(argv):
         e["E1"].append(num(r["cLpreMax"]) > 0 and r["tLneg"] == "NA")
     for k in onset_p:
         r = probes[k]
-        ig, neg = num(r["tPignite"]), num(r["tLneg"])
+        ig = int(r["tPigniteStep"]) if r["tPigniteStep"] != "NA" else None
+        neg = int(r["tLnegStep"]) if r["tLnegStep"] != "NA" else None
         e["E2"].append(ig is not None and (neg is None or neg >= ig))
         inh = {t: abs(num(r[f"{t}_pre"]) + num(r[f"{t}_bur"])) for t in ("ff", "mP", "mJ", "mO")}
         e["E3"].append(all(inh["mP"] > inh[t] for t in ("ff", "mJ", "mO")))
@@ -149,7 +165,7 @@ def main(argv):
         e["E4"].append(None if not gg or not ng else .5 <= gg / ng <= 2)
 
     cols = ["onsetLeader", "prefixUnits", "cLpreMax", "tLpreMax", "tLneg", "cPpreMax", "tPignite", "tPlead", "cL0", "leaderAt10", "takeL", "takeLsust",
-            "leadFracAfterTake", "driveGatedPre", "driveOpenPre"]
+            "takeLsust50Step", "leadFracAfterTake", "driveGatedPre", "driveOpenPre"]
     pairs = sorted({(k[0], k[1]) for k in probes})
     for s, pr in pairs:
         print(f"\n{s} pair {pr}:")
@@ -164,6 +180,11 @@ def main(argv):
                 pos = sum(max(num(r[f"{t}_rec"]), 0) for t in TERMS)
                 share = num(r["self_rec"]) / pos if pos > 0 else float("nan")
                 print(f"       rec: self share of positive change {share:.3g} over {r['recUnits']} units")
+    print("\nL subliminal at the final item's onset, 0 < cL0 <= .2 (reported):")
+    for cond in ("G", "NORB"):
+        ks = [k for k in probes if k[2] == cond]
+        sub = sum(0 < num(probes[k]["cL0"]) <= .2 for k in ks)
+        print(f"  {cond}: {sub} of {len(ks)}" + (f"; onset-P probes {sum(0 < num(probes[k]['cL0']) <= .2 for k in onset_p)} of {len(onset_p)}" if cond == "G" else ""))
     print("\nexpectations (true / false / not evaluable):")
     for name, v in e.items():
         if not v:

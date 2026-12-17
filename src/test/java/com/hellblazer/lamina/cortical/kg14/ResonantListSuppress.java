@@ -88,7 +88,7 @@ final class ResonantListSuppress {
                                   + "\tdriveFinalOpenPulse\tdriveGatedRec\tdriveOpenRec\trecUnits");
         for (String w : WINDOWS) for (String t : TERMS) h.append('\t').append(t).append('_').append(w);
         h.append("\tresidualAtRise\ttwinIds\tdriveGatedPulseByTwin\tdriveOpenPulseByTwin");
-        h.append("\tprefixUnits\tpreTransitions\tcLpreMax\ttLpreMax\ttLneg\tcPpreMax\ttPignite\ttPlead\tleaderAt10\ttakeLsust\tleadFracAfterTake\tdriveGatedPre\tdriveOpenPre");
+        h.append("\tprefixUnits\tpreTransitions\tcLpreMax\ttLpreMax\ttLneg\tcPpreMax\ttPignite\ttPlead\tleaderAt10\ttakeLsust\tleadFracAfterTake\tdriveGatedPre\tdriveOpenPre\ttakeLsust50Step\ttLnegStep\ttPigniteStep");
         return h.toString();
     }
 
@@ -167,13 +167,16 @@ final class ResonantListSuppress {
         Arrays.fill(tLneg, -1);
         var acc = new Object() {
             boolean have;
-            long transitions, preTransitions, lossP = -1, lossStrict = -1, takeL = -1, tPignite = -1, tPlead = -1, run = -1, takeSust = -1, postAll, postLead;
+            long transitions, preTransitions, lossP = -1, lossStrict = -1, takeL = -1, tPignite = -1, tPlead = -1, postAll, postLead;
             char leaderAt = '?';
             double cPpreMax = Double.NEGATIVE_INFINITY;
             double fieldErr, maskErr, kgOwn, maxRate, cPpeak = Double.NEGATIVE_INFINITY, tPpeak = Double.NaN;
             char onsetLeader = '?';
             int bestPrev = -1, switches;
         };
+        // L's first lead held DWELL units: through +60 (descriptive), and through latency2's +50 horizon (compared with its firstSustainedL)
+        var sust60 = new Sustain(dwell, horizon);
+        var sust50 = new Sustain(dwell, onset + (long) ResonantListLatency.HORIZON * spu);
         List<String[]> rows = new ArrayList<>();
         String key = String.format(Locale.ROOT, "%d\t%d\t%s", seed, k, cond);
         ResonantList.StepTrace t = new ResonantList.StepTrace() {
@@ -302,10 +305,8 @@ final class ResonantListSuppress {
                         if (acc.takeL < 0 && leads(pc, best(pc, cl), inL, nc)) acc.takeL = read;
                         boolean lLeads = leads(pc, best(pc, cl), inL, nc);
                         if (read == at) acc.leaderAt = leader(pc, bp, best(pc, cl), inP, inL, nc, lLeads);
-                        if (lLeads) {
-                            if (acc.run < 0) acc.run = read;
-                            if (acc.takeSust < 0 && read - acc.run >= dwell) acc.takeSust = acc.run;
-                        } else acc.run = -1;
+                        sust60.at(read, lLeads);
+                        sust50.at(read, lLeads);
                         if (acc.takeL >= 0) {
                             acc.postAll++;
                             if (lLeads) acc.postLead++;
@@ -347,10 +348,9 @@ final class ResonantListSuppress {
                     for (int a = 0; a < nt; a++) cLend[a] = pc[cl[a]]; // the terminal state at +60
                     if (acc.takeL < 0 && leads(pc, best(pc, cl), inL, nc)) acc.takeL = step; // a lead first reached in the terminal state
                     // the sustained lead on the terminal state too, as ResonantListLatency counts it (its last state is the horizon's)
-                    if (leads(pc, best(pc, cl), inL, nc)) {
-                        if (acc.run < 0) acc.run = step;
-                        if (acc.takeSust < 0 && step - acc.run >= dwell) acc.takeSust = acc.run;
-                    }
+                    boolean lEnd = leads(pc, best(pc, cl), inL, nc);
+                    sust60.at(step, lEnd);
+                    sust50.at(step, lEnd);
                     throw new Horizon();
                 }
             }
@@ -389,9 +389,11 @@ final class ResonantListSuppress {
         s.append('\t').append(ids).append('\t').append(dg).append('\t').append(dop);
         s.append(String.format(Locale.ROOT, "\t%.3f\t%d\t%.6f\t%s\t%s\t%.6f\t%s\t%s\t%c\t%s\t%s", (double) onset / spu, acc.preTransitions, cLpreMax[a],
                                units(tLpreMax[a], onset, spu), units(tLneg[a], onset, spu), acc.cPpreMax, units(acc.tPignite, onset, spu),
-                               units(acc.tPlead, onset, spu), acc.leaderAt, units(acc.takeSust, onset, spu),
+                               units(acc.tPlead, onset, spu), acc.leaderAt, units(sust60.start(), onset, spu),
                                acc.postAll == 0 ? "NA" : String.format(Locale.ROOT, "%.6f", (double) acc.postLead / acc.postAll)));
         s.append(String.format(Locale.ROOT, "\t%.6g\t%.6g", driveGPre[a], driveOPre[a]));
+        // exact step offsets from onset, for comparisons the thousandth-unit times cannot make
+        s.append('\t').append(ticks(sust50.start(), onset)).append('\t').append(ticks(tLneg[a], onset)).append('\t').append(ticks(acc.tPignite, onset));
         rows.add(new String[] {"S", s.toString()});
         return rows;
     }
@@ -406,6 +408,36 @@ final class ResonantListSuppress {
             else mO += term;
         }
         return new double[] {mP, mJ, mO};
+    }
+
+    private static String ticks(long s, long onset) {
+        return s < 0 ? "NA" : Long.toString(s - onset);
+    }
+
+    /**
+     * The first lead held for {@code dwell} steps, as ResonantListLatency counts it: a run starting at state {@code start} qualifies once a state
+     * {@code start + dwell} or later in the same run is seen, and states after {@code last} are not seen.
+     */
+    static final class Sustain {
+        private final long dwell, last;
+        private long run = -1, start = -1;
+
+        Sustain(long dwell, long last) {
+            this.dwell = dwell;
+            this.last = last;
+        }
+
+        void at(long step, boolean lead) {
+            if (step > last) return;
+            if (lead) {
+                if (run < 0) run = step;
+                if (start < 0 && step - run >= dwell) start = run;
+            } else run = -1;
+        }
+
+        long start() {
+            return start;
+        }
     }
 
     private static String units(long s, long onset, int spu) {
