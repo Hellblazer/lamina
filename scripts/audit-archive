@@ -100,6 +100,8 @@ def check(a):
         stored[sha] = (reg, rnd, grader)
     bad, seen = [], 0
     for f in sorted((root / "docs/ledger").rglob("*.md")):
+        if f.name == "TEMPLATE.md":
+            continue
         for n, text in enumerate(f.read_text().splitlines(), 1):
             if not text.startswith("transcript:"):
                 continue
