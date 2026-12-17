@@ -88,7 +88,7 @@ final class ResonantListSuppress {
                                   + "\tdriveFinalOpenPulse\tdriveGatedRec\tdriveOpenRec\trecUnits");
         for (String w : WINDOWS) for (String t : TERMS) h.append('\t').append(t).append('_').append(w);
         h.append("\tresidualAtRise\ttwinIds\tdriveGatedPulseByTwin\tdriveOpenPulseByTwin");
-        h.append("\tprefixUnits\tpreTransitions\tcLpreMax\ttLpreMax\ttLneg\tcPpreMax\ttPignite\ttPlead\tleaderAt10\ttakeLsust\tleadFracAfterTake");
+        h.append("\tprefixUnits\tpreTransitions\tcLpreMax\ttLpreMax\ttLneg\tcPpreMax\ttPignite\ttPlead\tleaderAt10\ttakeLsust\tleadFracAfterTake\tdriveGatedPre\tdriveOpenPre");
         return h.toString();
     }
 
@@ -160,7 +160,7 @@ final class ResonantListSuppress {
         Arrays.fill(resid, Double.NaN);
         Arrays.fill(cL0, Double.NaN);
         Arrays.fill(cLpulMax, Double.NEGATIVE_INFINITY);
-        double[] cLpreMax = new double[nt];
+        double[] cLpreMax = new double[nt], driveGPre = new double[nt], driveOPre = new double[nt];
         long[] tLpreMax = new long[nt], tLneg = new long[nt];
         Arrays.fill(cLpreMax, Double.NEGATIVE_INFINITY);
         Arrays.fill(tLpreMax, -1);
@@ -246,6 +246,10 @@ final class ResonantListSuppress {
                             tw[4] -= q4 * h * m3[0];
                             tw[5] -= q4 * h * m3[1];
                             tw[6] -= q4 * h * m3[2];
+                        }
+                        if (win == 3 || win == 0) {
+                            driveGPre[a] += in * dt; // the prefix and burial: L's input through the gates Z^X, and with the gates open
+                            driveOPre[a] += open * dt;
                         }
                         if (win == 1) {
                             driveG[a] += in * dt;
@@ -387,6 +391,7 @@ final class ResonantListSuppress {
                                units(tLpreMax[a], onset, spu), units(tLneg[a], onset, spu), acc.cPpreMax, units(acc.tPignite, onset, spu),
                                units(acc.tPlead, onset, spu), acc.leaderAt, units(acc.takeSust, onset, spu),
                                acc.postAll == 0 ? "NA" : String.format(Locale.ROOT, "%.6f", (double) acc.postLead / acc.postAll)));
+        s.append(String.format(Locale.ROOT, "\t%.6g\t%.6g", driveGPre[a], driveOPre[a]));
         rows.add(new String[] {"S", s.toString()});
         return rows;
     }

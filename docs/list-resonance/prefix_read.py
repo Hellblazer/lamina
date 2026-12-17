@@ -23,6 +23,9 @@ Expectations, declared before this data, each tallied over the probes named and 
       (tLneg NA or tLneg >= tPignite).
   E3  under G, on the onset-P probes, P's masking is the largest inhibition on L over the prefix and burial together: |mP| exceeds each of |ff|,
       |mJ| and |mO| summed over pre and bur.
+  E4  read-back does not starve L on the prefix: under G, on the onset-P probes, L's gated drive over prefix and burial (driveGatedPre) is within a
+      factor 2 of NORB's on the same pair and twin; not evaluable when NORB designates another twin or a drive is zero. A failure supports the
+      reading that G's gates cut L's prime (GM00's priming route).
 Reported, not expected: every prefix column for both arms side by side, the leader at +10, the first lead, the sustained lead, the share of the time
 after the first lead in which L leads, and over rec the share of L's positive change carried by its self term.
 """
@@ -94,6 +97,7 @@ def main(argv):
                 if x is None or not (-u - 1e-3 <= x < 0):
                     stop.append(f"{k}: {c} {r[c]!r}")
         bad = [f"{t}_pre" for t in TERMS if num(r[f"{t}_pre"]) is None]
+        bad += [c for c in ("driveGatedPre", "driveOpenPre") if num(r[c]) is None or num(r[c]) < 0]
         if bad:
             stop.append(f"{k}: not finite: {bad}")
         if r["leaderAt10"] not in ("P", "L", "O", "N"):
@@ -129,7 +133,7 @@ def main(argv):
 
     onset_p = sorted(k for k, r in probes.items() if k[2] == "G" and r["onsetLeader"] == "P")
     norb = sorted(k for k in probes if k[2] == "NORB")
-    e = {"E1": [], "E2": [], "E3": []}
+    e = {"E1": [], "E2": [], "E3": [], "E4": []}
     for k in norb:
         r = probes[k]
         e["E1"].append(num(r["cLpreMax"]) > 0 and r["tLneg"] == "NA")
@@ -139,9 +143,13 @@ def main(argv):
         e["E2"].append(ig is not None and (neg is None or neg >= ig))
         inh = {t: abs(num(r[f"{t}_pre"]) + num(r[f"{t}_bur"])) for t in ("ff", "mP", "mJ", "mO")}
         e["E3"].append(all(inh["mP"] > inh[t] for t in ("ff", "mJ", "mO")))
+        n = probes.get((k[0], k[1], "NORB"))
+        gg = num(r["driveGatedPre"])
+        ng = num(n["driveGatedPre"]) if n is not None and n["jL"] == r["jL"] else None
+        e["E4"].append(None if not gg or not ng else .5 <= gg / ng <= 2)
 
     cols = ["onsetLeader", "prefixUnits", "cLpreMax", "tLpreMax", "tLneg", "cPpreMax", "tPignite", "tPlead", "cL0", "leaderAt10", "takeL", "takeLsust",
-            "leadFracAfterTake"]
+            "leadFracAfterTake", "driveGatedPre", "driveOpenPre"]
     pairs = sorted({(k[0], k[1]) for k in probes})
     for s, pr in pairs:
         print(f"\n{s} pair {pr}:")
@@ -156,13 +164,13 @@ def main(argv):
                 pos = sum(max(num(r[f"{t}_rec"]), 0) for t in TERMS)
                 share = num(r["self_rec"]) / pos if pos > 0 else float("nan")
                 print(f"       rec: self share of positive change {share:.3g} over {r['recUnits']} units")
-    print("\nexpectations (true / false):")
+    print("\nexpectations (true / false / not evaluable):")
     for name, v in e.items():
         if not v:
             print(f"  {name}: no probes")
             continue
-        t, f = v.count(True), v.count(False)
-        print(f"  {name}: {t} / {f} -> {'FAILS' if f else 'HOLDS'}")
+        t, f, u = v.count(True), v.count(False), v.count(None)
+        print(f"  {name}: {t} / {f} / {u} -> {'FAILS' if f else 'UNDECIDED' if u or not t else 'HOLDS'}")
     return 0
 
 
