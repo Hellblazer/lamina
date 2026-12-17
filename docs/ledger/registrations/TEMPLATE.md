@@ -66,4 +66,5 @@ item-sets: <list studies: the item sets of the lists run>
 outcome: <pass or fail per candidate, with the test statistic and p-value>
 (identity, model, run-head and host are absent from records written before 2026-12-17)
 log: docs/ledger/confirmations/<id>/round-<k>-lab-remote.log (a file under this directory may show round k's seed only if its name begins round-<k>-)
+transcript: <the audit role's session transcript as scripts/audit-archive prints it, grader audit-role; required when identity is present>
 -->

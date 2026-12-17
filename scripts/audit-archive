@@ -4,11 +4,15 @@
 
   scripts/audit-archive archive --registration <id> --round <k> --grader <name> --model <family> <transcript file>
   scripts/audit-archive verify <sha256>
+  scripts/audit-archive check
+  scripts/audit-archive show <sha256> [-o <file>]
   scripts/audit-archive list [<registration>]
 
 archive stores the file byte for byte, commits, pushes to every remote of the database, and prints
 "transcript: <sha256> dolt:<commit> <grader> <model>", the line a grade file carries. verify recomputes the stored
-transcript's SHA-256 and exits non-zero unless it matches. The database is $LAMINA_AUDITS_DB, by default
+transcript's SHA-256 and exits non-zero unless it matches. check verifies every transcript line under docs/ledger and
+names each one that is missing or does not match. show writes a stored transcript out, for a grader reading how an
+earlier verdict or run was reached. The database is $LAMINA_AUDITS_DB, by default
 ~/.local/share/lamina-audits/db. It is private: never the beads database, whose data syncs to lamina's public remote.
 """
 import argparse
@@ -84,6 +88,54 @@ def verify(a):
     print(f"ok {a.sha256}")
 
 
+LINE = re.compile(r"^transcript: ([0-9a-f]{64}) dolt:([0-9a-v]{32}) (\S+) (\S+)\s*$")
+
+
+def check(a):
+    root = Path(subprocess.run(["git", "-C", str(Path(__file__).parent), "rev-parse", "--show-toplevel"],
+                               capture_output=True, text=True, check=True).stdout.strip())
+    stored = {}
+    for line in query("select sha256, registration, round_no, grader from transcripts"):
+        sha, reg, rnd, grader = line.split(",")
+        stored[sha] = (reg, rnd, grader)
+    bad, seen = [], 0
+    for f in sorted((root / "docs/ledger").rglob("*.md")):
+        for n, text in enumerate(f.read_text().splitlines(), 1):
+            if not text.startswith("transcript:"):
+                continue
+            seen += 1
+            where = f"{f.relative_to(root)}:{n}"
+            m = LINE.match(text)
+            if not m:
+                bad.append(f"{where}: not in the form audit-archive prints")
+            elif m.group(1) not in stored:
+                bad.append(f"{where}: {m.group(1)} is not archived")
+            elif stored_sha(m.group(1)) != m.group(1):
+                bad.append(f"{where}: {m.group(1)} does not match its stored transcript")
+            elif stored[m.group(1)][2] != m.group(3):
+                bad.append(f"{where}: archived for grader {stored[m.group(1)][2]}, the line says {m.group(3)}")
+    for b in bad:
+        print(b)
+    print(f"{seen} transcript lines, {seen - len(bad)} verified")
+    if bad or not seen:
+        sys.exit(1)
+
+
+def show(a):
+    if not re.fullmatch(r"[0-9a-f]{64}", a.sha256):
+        sys.exit("audit-archive: not a SHA-256")
+    rows = query(f"select hex(transcript) from transcripts where sha256 = '{a.sha256}'")
+    if not rows:
+        sys.exit(f"audit-archive: {a.sha256} is not archived")
+    data = bytes.fromhex(rows[0])
+    if hashlib.sha256(data).hexdigest() != a.sha256:
+        sys.exit(f"audit-archive: {a.sha256} does not match its stored transcript")
+    if a.o:
+        Path(a.o).write_bytes(data)
+    else:
+        sys.stdout.buffer.write(data)
+
+
 def listing(a):
     where = f"where registration = '{a.registration}'" if a.registration else ""
     if a.registration and not NAME.fullmatch(a.registration):
@@ -107,6 +159,12 @@ def main():
     s = sub.add_parser("verify")
     s.add_argument("sha256")
     s.set_defaults(fn=verify)
+    s = sub.add_parser("check")
+    s.set_defaults(fn=check)
+    s = sub.add_parser("show")
+    s.add_argument("sha256")
+    s.add_argument("-o")
+    s.set_defaults(fn=show)
     s = sub.add_parser("list")
     s.add_argument("registration", nargs="?")
     s.set_defaults(fn=listing)

@@ -207,6 +207,55 @@ class LedgerTest {
         assertEquals(List.of(), ungraded(root, Map.of("x-1", b)), "a failed round needs no grade");
     }
 
+    /**
+     * The audit role's own transcript (audit-role.md step 6): a run record that names the audit role's identity, which every record from 2026-12-17 does,
+     * carries a {@code transcript} line for that session as {@code scripts/audit-archive} prints it, grader {@code audit-role}. The build cannot reach
+     * the private audits database; {@code scripts/audit-archive check} verifies the hashes.
+     */
+    static List<String> runRecordsWithoutTranscript(Path root) throws IOException {
+        var out = new ArrayList<String>();
+        Path dir = root.resolve("docs/ledger/confirmations");
+        if (!Files.isDirectory(dir)) {
+            return out;
+        }
+        List<Path> records;
+        try (Stream<Path> walk = Files.walk(dir)) {
+            records = walk.filter(q -> q.getFileName().toString().matches("round-\\d+\\.md")).sorted().toList();
+        }
+        for (Path r : records) {
+            var lines = Files.readAllLines(r);
+            if (lines.stream().noneMatch(l -> l.startsWith("identity:"))) {
+                continue;
+            }
+            if (lines.stream().noneMatch(l -> l.matches("transcript: [0-9a-f]{64} dolt:[0-9a-v]{32} audit-role \\S+"))) {
+                out.add(root.relativize(r) + " names an identity and needs a line transcript: <sha256> dolt:<commit> audit-role <model> from scripts/audit-archive");
+            }
+        }
+        return out;
+    }
+
+    @Test
+    void everyRunRecordWithAnIdentityCarriesTheAuditRolesTranscript() throws IOException {
+        var problems = runRecordsWithoutTranscript(Path.of(""));
+        assertTrue(problems.isEmpty(), String.join("\n", problems));
+    }
+
+    @Test
+    void aRunRecordWithAnIdentityAndNoTranscriptFails(@TempDir Path root) throws IOException {
+        Path r = root.resolve("docs/ledger/confirmations/r1/round-1.md");
+        Files.createDirectories(r.getParent());
+        Files.writeString(r, "round: 1\nsession: s\n");
+        assertEquals(List.of(), runRecordsWithoutTranscript(root), "a record from before 2026-12-17 has no identity and needs no transcript");
+        Files.writeString(r, "round: 1\nsession: s\nidentity: i594\n");
+        assertTrue(runRecordsWithoutTranscript(root).get(0).contains("needs a line transcript"));
+        Files.writeString(r, "round: 1\nsession: s\nidentity: i594\ntranscript: " + "a".repeat(64) + " dolt:" + "b".repeat(32) + " result-auditor codex\n");
+        assertTrue(runRecordsWithoutTranscript(root).get(0).contains("needs a line transcript"), "the transcript must be the audit role's");
+        Files.writeString(r, "round: 1\nsession: s\nidentity: i594\ntranscript: " + "a".repeat(64) + " dolt:" + "b".repeat(32) + " audit-role codex\n");
+        assertEquals(List.of(), runRecordsWithoutTranscript(root));
+        Files.writeString(root.resolve("docs/ledger/confirmations/r1/round-1-grade.md"), "identity: i1\n");
+        assertEquals(List.of(), runRecordsWithoutTranscript(root), "grade files are not run records");
+    }
+
     static Set<String> gaps() throws IOException {
         var rows = ledger();
         var gaps = new TreeSet<String>();

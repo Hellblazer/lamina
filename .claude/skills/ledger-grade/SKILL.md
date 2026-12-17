@@ -24,6 +24,13 @@ record and result file, the vault. It says:
   the vault's confirmation rows; say whether the ledger row's claim wording matches what was confirmed;
 - do not open `round-<k>-grade*.md` or read the ledger row's grade cell before reaching a verdict; read history with
   `git log --format='%h %ad'`, never with commit subjects, since a subject can state an earlier grade;
+- for condition 3, when the run record carries a `transcript:` line (grader `audit-role`), the grading session
+  extracts it beforehand with `scripts/audit-archive show <sha256> -o $S/run.jsonl` and names that file in the brief;
+  the grader reads it for the session id, identity and the commands that ran the round, and compares them with the
+  vault's exploration rows (graders run read-only and cannot reach the database themselves);
+- on a regrade, or when the row is in dispute, the earlier gradings' transcripts are extracted the same way and named
+  in the brief as earlier evidence, after the grader's own verdict: the grader reads them only once its verdict is
+  written, and says where it differs and why;
 - answer as: grade, condition-1..3 PASS or FAIL with file:line or commit evidence, p-value, claim-wording, numbered
   defects each saying whether it changes the grade, least-trusted link and its cheapest check, and a disclosure of
   anything it saw of another verdict.
@@ -77,7 +84,9 @@ transcript: <line from audit-archive, result-auditor>
 transcript: <line from audit-archive, codex>
 ```
 
-Then the result-auditor's verdict in prose. `round-<k>-grade-codex.md` holds Codex's verdict with local absolute
+Then the result-auditor's verdict in prose. When the two graders disagree, the user may ask a third reading: extract
+both grading transcripts with `scripts/audit-archive show` and read how each verdict was reached before putting the
+disagreement to the user. `round-<k>-grade-codex.md` holds Codex's verdict with local absolute
 paths cut to repository paths. When the graders disagree, stop and put both verdicts to the user: the grade held is
 the user's call, and the grade file records the reason in a section of its own.
 
@@ -90,4 +99,6 @@ Set the ledger row's grade, registration and run record to match. Run `./mvnw te
 - Store one digest in T3, collection `lamina-audit-transcripts`, title `<reg> round <k> grading`, under 16 KB:
   both grades, each condition per grader, the defects, the least-trusted links, the grade held and why, and the two
   `transcript:` lines.
+- Run `scripts/audit-archive check`: every `transcript:` line under docs/ledger must verify against the database.
+  It also runs whenever a spot check is wanted; CI cannot reach the private database, so this is the hash check.
 - Close the grading bead with the commit.

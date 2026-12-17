@@ -55,7 +55,13 @@ data before your round has run.
 6. Record. Commit `docs/ledger/confirmations/<registration id>/round-<k>.md` with the fields the template lists:
    round, your session name (as `ListAgents` prints it, not a description), your identity, your model family, code
    commit, the HEAD and host the log shows, scorer commit, round k's seed (and no other round's), the draws, the item
-   sets in a list study, the outcome with the test statistic and p-value at alpha/K, and the log path. Append one
+   sets in a list study, the outcome with the test statistic and p-value at alpha/K, the log path, and the `transcript:`
+   line of your own session. Archive the transcript of this session as it stands after the run, before you commit:
+   `scripts/audit-archive archive --registration <registration id> --round <k> --grader audit-role --model <family>
+   <file>`, where the file is the session's JSONL (Claude Code: `~/.claude/projects/<project dir>/<session id>.jsonl`;
+   Codex: the `rollout-*.jsonl` under `~/.codex/sessions/` for this session). The transcript shows which session ran the
+   round and what it ran, so separation from the producer rests on the record, not on a statement. Never commit the
+   transcript itself: lamina is public. Append one
    vault row per draw (`use` confirmation, the registration id, your session, and in a list study the draw's item
    sets, each set's items in ascending order joined by `.`, the sets joined by `;`). Append the round section to the
    registration, listing the earlier rounds and their outcomes. Run `./mvnw test -Dtest='RegistrationTest,VaultTest'`
