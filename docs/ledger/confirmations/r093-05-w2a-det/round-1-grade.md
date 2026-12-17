@@ -4,6 +4,10 @@ grading-record: T2 lamina/ledger-grade-r093-05-2026-12-17
 grade: A
 model: claude
 date: 2026-12-17
+grader-2: codex
+grade-2: B
+grading-record-2: docs/ledger/confirmations/r093-05-w2a-det/round-1-grade-codex.md
+grade-held: A
 
 The three conditions of RDR-106 item 8 pass on the committed records: the registration passes what RegistrationTest checks
 (seed hash, selection order over 1000000-1000999, commit order, range size), section 2 approved w2a-det at 134e4f6 before any
@@ -11,3 +15,22 @@ confirmation data, and round 1 (3112c0f) passed 100 of 100 with the audit role's
 alpha/K = 0.025). Defects that do not change the grade are in the grading record: the run record's code commit is copied
 text, the vault's producer-session check cannot fail while exploration rows say "unknown", and the run record's session
 field is a label, not the session name.
+
+## Second grading and the grade held
+
+A second grader on another model (Codex, through scripts/codex-call) graded B. It reproduced the count, the p-value,
+the commit order and the seed hash, and failed condition 3 on the committed records alone: every exploration row of
+the study gives its session as unknown, and the run record names the audit session by a label, so VaultTest's
+separation check cannot fail and no committed record shows that the confirmation was run by a session other than the
+producer's. Its verdict is in round-1-grade-codex.md. It disclosed that an early git log showed a commit subject
+stating the first grade; it did not open the first grade file or the ledger cell before its own verdict.
+
+The grade held is A, on this record of the audit session, made on 2026-12-17:
+- The session that ran round 1 is dyad-1c, nexus identity i594, started by the user as the RDR-106 audit role. It is
+  not an agent dispatched by a producer.
+- i594 was created on 2026-12-17; the W2DET exploration rows (positions 0 to 399) were run on 2026-12-10 to 12-12,
+  before that identity existed, so no exploration row can have been run by it.
+- Section 1's producer session is "lamina-grossberg: theory seat", a different session.
+
+Run records from 2026-12-17 on carry the audit role's identity and model (registrations/TEMPLATE.md), and exploration
+rows name their session (audit-role.md), so later rounds do not depend on a record of this kind.

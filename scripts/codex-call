@@ -22,6 +22,7 @@ while [[ $# -gt 0 ]]; do
         -r) resume=$2; shift 2 ;;
         --) shift; break ;;
         -h|--help) sed -n 4,12p "$0"; exit 0 ;;
+        -) break ;;
         -*) echo "codex-call: unknown option $1" >&2; exit 2 ;;
         *) break ;;
     esac
