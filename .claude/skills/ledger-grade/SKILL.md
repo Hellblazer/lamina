@@ -92,6 +92,15 @@ the user's call, and the grade file records the reason in a section of its own.
 
 Set the ledger row's grade, registration and run record to match. Run `./mvnw test -Dtest='LedgerTest'`.
 
+## Citing a point in a transcript
+
+A claim about what a grader or the audit role did cites the transcript line, never a paraphrase alone:
+`audit:<sha>#L<a>` or `audit:<sha>#L<a>-<b>`, with the first 12 hex digits of the transcript's SHA-256 and its JSONL
+line numbers. `scripts/audit-archive find "<text>" [--in <sha prefix>]` prints the URIs of matching lines;
+`scripts/audit-archive ref <uri>` shows what one names (`--raw` for the JSONL record). Put the URIs in the grade file
+and the T3 digest wherever they back a statement: a disclosure, a file a grader opened or left closed, the command
+that ran a round, the verdict itself. `audit-archive check` fails on a URI that no longer resolves.
+
 ## 6. Commit, digest, close
 
 - Commit the two grade files and `docs/ledger/ledger.tsv` by path. The subject must not state the grade (a later

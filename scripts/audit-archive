@@ -7,6 +7,15 @@
   scripts/audit-archive check
   scripts/audit-archive show <sha256> [-o <file>]
   scripts/audit-archive list [<registration>]
+  scripts/audit-archive ref <audit: URI> [--raw]
+  scripts/audit-archive find <text> [--in <sha prefix>] [--kind <kind>] [--limit N]
+  scripts/audit-archive reindex
+
+A point in a transcript is named by an audit: URI, audit:<sha>#L<a> or audit:<sha>#L<a>-<b>, where <sha> is a unique
+prefix (12 hex digits by convention) of the transcript's SHA-256 and the lines are its JSONL records, counted from 1.
+A transcript never changes once archived, so the URI never moves. find searches the line index (table
+transcript_lines: one readable row per record) and prints URIs to cite; ref prints what a URI names; check also
+confirms that every audit: URI under docs/ledger resolves.
 
 archive stores the file byte for byte, commits, pushes to every remote of the database, and prints
 "transcript: <sha256> dolt:<commit> <grader> <model>", the line a grade file carries. verify recomputes the stored
@@ -17,6 +26,7 @@ earlier verdict or run was reached. The database is $LAMINA_AUDITS_DB, by defaul
 """
 import argparse
 import hashlib
+import json
 import os
 import re
 import subprocess
@@ -70,7 +80,8 @@ def archive(a):
     if stored_sha(sha) != sha:
         dolt("checkout", "transcripts")
         sys.exit("audit-archive: stored transcript does not hash to its key; nothing committed")
-    dolt("add", "transcripts")
+    index_lines(sha, data)
+    dolt("add", "transcripts", "transcript_lines")
     dolt("commit", "-m", f"{a.registration} round {a.round}: {a.grader} ({a.model}) transcript {sha[:12]}")
     commit = dolt("log", "-n", "1", "--oneline").split()[0]
     commit = re.sub(r"\x1b\[[0-9;]*m", "", commit)
@@ -86,6 +97,155 @@ def verify(a):
     if got != a.sha256:
         sys.exit(f"audit-archive: {a.sha256} {'is not archived' if got is None else 'does not match its stored transcript'}")
     print(f"ok {a.sha256}")
+
+
+URI = re.compile(r"audit:([0-9a-f]{8,64})(?:#L(\d+)(?:-L?(\d+))?)?")
+TEXT_CAP = 8000
+
+
+def esc(t):
+    return "'" + t.replace("\\", "\\\\").replace("'", "''").replace("\x00", "") + "'"
+
+
+def clip(t, n=TEXT_CAP):
+    return t if len(t) <= n else t[:n] + f" [... {len(t) - n} more characters]"
+
+
+def render(record):
+    """One JSONL record as (kind, tool, text): Claude Code session and agent records, Codex exec events, else raw."""
+    try:
+        d = json.loads(record)
+    except ValueError:
+        return "raw", "", clip(record)
+    t = d.get("type", "")
+    if t in ("user", "assistant") and isinstance(d.get("message"), dict):
+        content = d["message"].get("content")
+        if isinstance(content, str):
+            return t + "-text", "", clip(content)
+        kinds, tools, parts = [], [], []
+        for c in content or []:
+            ct = c.get("type", "")
+            kinds.append(ct)
+            if ct == "text":
+                parts.append(c.get("text", ""))
+            elif ct == "thinking":
+                parts.append("[thinking] " + c.get("thinking", ""))
+            elif ct == "tool_use":
+                tools.append(c.get("name", ""))
+                parts.append(json.dumps(c.get("input", {}), ensure_ascii=False))
+            elif ct == "tool_result":
+                r = c.get("content")
+                if isinstance(r, list):
+                    r = "\n".join(x.get("text", "") for x in r if isinstance(x, dict))
+                parts.append(str(r))
+            else:
+                parts.append(json.dumps(c, ensure_ascii=False))
+        return ",".join(dict.fromkeys(kinds)) or t, ",".join(tools), clip("\n".join(parts))
+    item = d.get("item")
+    if isinstance(item, dict):
+        it = item.get("type", "")
+        stage = "" if t == "item.completed" else t.replace("item.", "") + " "
+        if it == "command_execution":
+            return stage + "command", "shell", clip(item.get("command", "") + "\n" + (item.get("aggregated_output") or ""))
+        if it == "agent_message":
+            return stage + "message", "", clip(item.get("text", ""))
+        if it == "tool_call":
+            return stage + "tool_call", item.get("name", item.get("tool", "")), clip(json.dumps(item, ensure_ascii=False))
+        return stage + it, "", clip(json.dumps(item, ensure_ascii=False))
+    return t or "record", "", clip(json.dumps(d, ensure_ascii=False))
+
+
+def ensure_index():
+    dolt("sql", "-q", "create table if not exists transcript_lines (sha256 char(64) not null, line_no int not null, "
+                      "kind varchar(64) not null, tool varchar(128) not null, text longtext not null, primary key (sha256, line_no))")
+
+
+def index_lines(sha, data):
+    ensure_index()
+    rows = []
+    for n, record in enumerate(data.decode("utf-8", "replace").splitlines(), 1):
+        kind, tool, text = render(record)
+        rows.append(f"('{sha}', {n}, {esc(kind[:64])}, {esc(tool[:128])}, {esc(text)})")
+    sql = [f"delete from transcript_lines where sha256 = '{sha}';"]
+    for i in range(0, len(rows), 50):
+        sql.append("insert into transcript_lines values " + ", ".join(rows[i:i + 50]) + ";")
+    dolt("sql", stdin="\n".join(sql) + "\n")
+
+
+def resolve(prefix):
+    rows = query(f"select sha256 from transcripts where sha256 like '{prefix}%'")
+    if len(rows) != 1:
+        return None, f"{prefix} names {'no' if not rows else len(rows)} archived transcript{'s' if len(rows) != 1 else ''}"
+    return rows[0], None
+
+
+def parse_uri(uri):
+    m = URI.fullmatch(uri.strip())
+    if not m:
+        return None
+    a = int(m.group(2)) if m.group(2) else None
+    b = int(m.group(3)) if m.group(3) else a
+    return m.group(1), a, b
+
+
+def ref(a):
+    parsed = parse_uri(a.uri)
+    if not parsed:
+        sys.exit("audit-archive: not an audit: URI (audit:<sha>#L<a>[-<b>])")
+    prefix, lo, hi = parsed
+    sha, err = resolve(prefix)
+    if err:
+        sys.exit(f"audit-archive: {err}")
+    if a.raw:
+        data = bytes.fromhex(query(f"select hex(transcript) from transcripts where sha256 = '{sha}'")[0]).decode("utf-8", "replace").splitlines()
+        lo, hi = lo or 1, hi or len(data)
+        if not 1 <= lo <= hi <= len(data):
+            sys.exit(f"audit-archive: lines {lo}-{hi} outside 1-{len(data)}")
+        for line in data[lo - 1:hi]:
+            print(line)
+        return
+    where = f"sha256 = '{sha}'" + (f" and line_no between {lo} and {hi}" if lo else "")
+    rows = json.loads(dolt("sql", "-r", "json", "-q", f"select line_no, kind, tool, text from transcript_lines where {where} order by line_no")).get("rows", [])
+    if not rows:
+        sys.exit(f"audit-archive: no lines {lo}-{hi} in {sha[:12]}")
+    for r in rows:
+        print(f"--- audit:{sha[:12]}#L{r['line_no']}  {r['kind']}{'  ' + r['tool'] if r['tool'] else ''}")
+        print(r["text"])
+
+
+def find(a):
+    like = a.text.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_").replace("'", "''")
+    where = [f"l.text like '%{like}%'"]
+    if a.within:
+        if not re.fullmatch(r"[0-9a-f]{4,64}", a.within):
+            sys.exit("audit-archive: --in takes a hex prefix")
+        where.append(f"l.sha256 like '{a.within}%'")
+    if a.kind:
+        where.append(f"l.kind = {esc(a.kind)}")
+    rows = json.loads(dolt("sql", "-r", "json", "-q",
+                           "select l.sha256, l.line_no, l.kind, l.tool, l.text, t.registration, t.round_no, t.grader "
+                           "from transcript_lines l join transcripts t on t.sha256 = l.sha256 where " + " and ".join(where)
+                           + f" order by t.archived_at, l.line_no limit {int(a.limit)}")).get("rows", [])
+    for r in rows:
+        i = r["text"].lower().find(a.text.lower())
+        start = max(0, i - 60)
+        excerpt = r["text"][start:i + len(a.text) + 60].replace("\n", " ")
+        print(f"audit:{r['sha256'][:12]}#L{r['line_no']}\t{r['registration']} r{r['round_no']} {r['grader']}\t{r['kind']}"
+              f"{' ' + r['tool'] if r['tool'] else ''}\t...{excerpt}...")
+    if not rows:
+        sys.exit(1)
+
+
+def reindex(a):
+    ensure_index()
+    for sha in query("select sha256 from transcripts"):
+        index_lines(sha, bytes.fromhex(query(f"select hex(transcript) from transcripts where sha256 = '{sha}'")[0]))
+    if "transcript_lines" in dolt("status"):
+        dolt("add", "transcript_lines")
+        dolt("commit", "-m", "transcript line index rebuilt")
+        for remote in [line.split()[0] for line in dolt("remote", "-v").splitlines() if line.strip()]:
+            dolt("push", remote, "main")
+    print(query("select count(*) from transcript_lines")[0], "lines indexed")
 
 
 LINE = re.compile(r"^transcript: ([0-9a-f]{64}) dolt:([0-9a-v]{32}) (\S+) (\S+)\s*$")
@@ -116,9 +276,28 @@ def check(a):
                 bad.append(f"{where}: {m.group(1)} does not match its stored transcript")
             elif stored[m.group(1)][2] != m.group(3):
                 bad.append(f"{where}: archived for grader {stored[m.group(1)][2]}, the line says {m.group(3)}")
+    uris = 0
+    counts = {}
+    for f in sorted((root / "docs/ledger").rglob("*.md")):
+        if f.name == "TEMPLATE.md":
+            continue
+        for n, text in enumerate(f.read_text().splitlines(), 1):
+            for m in URI.finditer(text):
+                uris += 1
+                where = f"{f.relative_to(root)}:{n}"
+                sha, err = resolve(m.group(1))
+                if err:
+                    bad.append(f"{where}: {m.group(0)}: {err}")
+                    continue
+                if sha not in counts:
+                    counts[sha] = int(query(f"select count(*) from transcript_lines where sha256 = '{sha}'")[0])
+                lo = int(m.group(2)) if m.group(2) else 1
+                hi = int(m.group(3)) if m.group(3) else lo
+                if not 1 <= lo <= hi <= counts[sha]:
+                    bad.append(f"{where}: {m.group(0)}: lines outside 1-{counts[sha]}")
     for b in bad:
         print(b)
-    print(f"{seen} transcript lines, {seen - len(bad)} verified")
+    print(f"{seen} transcript lines and {uris} audit: URIs, {len(bad)} problems")
     if bad or not seen:
         sys.exit(1)
 
@@ -167,6 +346,18 @@ def main():
     s.add_argument("sha256")
     s.add_argument("-o")
     s.set_defaults(fn=show)
+    s = sub.add_parser("ref")
+    s.add_argument("uri")
+    s.add_argument("--raw", action="store_true")
+    s.set_defaults(fn=ref)
+    s = sub.add_parser("find")
+    s.add_argument("text")
+    s.add_argument("--in", dest="within")
+    s.add_argument("--kind")
+    s.add_argument("--limit", type=int, default=20)
+    s.set_defaults(fn=find)
+    s = sub.add_parser("reindex")
+    s.set_defaults(fn=reindex)
     s = sub.add_parser("list")
     s.add_argument("registration", nargs="?")
     s.set_defaults(fn=listing)

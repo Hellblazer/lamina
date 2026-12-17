@@ -25,7 +25,8 @@ the commit order and the seed hash, and failed condition 3 on the committed reco
 the study gives its session as unknown, and the run record names the audit session by a label, so VaultTest's
 separation check cannot fail and no committed record shows that the confirmation was run by a session other than the
 producer's. Its verdict is in round-1-grade-codex.md. It disclosed that an early git log showed a commit subject
-stating the first grade; it did not open the first grade file or the ledger cell before its own verdict.
+stating the first grade (audit:77469a3e1d8f#L8); it did not open the first grade file or the ledger cell before its own
+verdict, and its searches excluded both (audit:77469a3e1d8f#L70-L71). Its verdict is at audit:77469a3e1d8f#L85.
 
 The grade held is A, on this record of the audit session, made on 2026-12-17:
 - The session that ran round 1 is dyad-1c, nexus identity i594, started by the user as the RDR-106 audit role. It is
