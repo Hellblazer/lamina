@@ -78,9 +78,9 @@ final class ResonantListSuppress {
     static String header() {
         var h = new StringBuilder("seed\tpair\tfate\tcond\tonsetLeader\ttransitions\tfieldError\tmaskError\tkgOwnSum\tmaxRate\tnTwinsL\tjL\tswitches"
                                   + "\tcL0\tcLpulMax\tcLmin\tcLend\tcPpeak\ttPpeak\tlossP\tlossPstrict\triseL\triseCensored\ttakeL\tdriveGatedPulse\tdriveOpenPulse\tdriveFinalPulse"
-                                  + "\tdriveGatedRec\tdriveOpenRec\trecUnits");
+                                  + "\tdriveFinalOpenPulse\tdriveGatedRec\tdriveOpenRec\trecUnits");
         for (String w : WINDOWS) for (String t : TERMS) h.append('\t').append(t).append('_').append(w);
-        h.append("\tresidualAtRise");
+        h.append("\tresidualAtRise\ttwinIds\tdriveGatedPulseByTwin\tdriveOpenPulseByTwin");
         return h.toString();
     }
 
@@ -143,7 +143,7 @@ final class ResonantListSuppress {
         // the state the step read (the previous hook's): c and z of every chunk, layer 4 X and the loop's gates Z^X; buffers reused
         float[] pc = new float[nc], pz = new float[nc], px = new float[n], pZ = new float[n], v = new float[n], cs = new float[nc], cpr = new float[nc];
         double[][][] integ = new double[nt][WINDOWS.length][TERMS.length];
-        double[] driveG = new double[nt], driveO = new double[nt], driveF = new double[nt], driveGR = new double[nt], driveOR = new double[nt];
+        double[] driveG = new double[nt], driveO = new double[nt], driveF = new double[nt], driveFO = new double[nt], driveGR = new double[nt], driveOR = new double[nt];
         double[] cL0 = new double[nt], cLmin = new double[nt], cLend = new double[nt], resid = new double[nt], cLpulMax = new double[nt];
         long[] rise = new long[nt], recSteps = new long[nt];
         boolean[] recUndef = new boolean[nt];
@@ -208,13 +208,16 @@ final class ResonantListSuppress {
                         double self = (1 - c1) * Kg14Params.R * Kg14Params.D * size[j] * f * pz[j], pass = -Kg14Params.A * c1, h = (c1 + g.f()) * g.e() * g.h();
                         double fieldRate = pass + self - h * m;
                         acc.fieldErr = Math.max(acc.fieldErr, Math.abs(cs[j] - (c1 + q4 * fieldRate)));
-                        double in = 0, inside = 0, open = 0, fin = 0;
+                        double in = 0, inside = 0, open = 0, fin = 0, finOpen = 0;
                         for (int q = 0; q < size[j]; q++) {
                             int i = sets[j][q];
                             in += v[i] * w[j][q];
                             inside += v[i];
                             open += gx * Math.max(px[i], 0f) * w[j][q];
-                            if (i == finalItem) fin += v[i] * w[j][q];
+                            if (i == finalItem) {
+                                fin += v[i] * w[j][q];
+                                finOpen += gx * Math.max(px[i], 0f) * w[j][q];
+                            }
                         }
                         double bu = (1 - c) * Kg14Params.R * Kg14Params.B * in, ff = (c + g.f()) * g.e() * g.l() * (total - inside);
                         acc.maxRate = Math.max(acc.maxRate, Math.abs(fieldRate) + Math.abs(bu - ff));
@@ -232,6 +235,7 @@ final class ResonantListSuppress {
                             driveG[a] += in * dt;
                             driveO[a] += open * dt;
                             driveF[a] += fin * dt;
+                            driveFO[a] += finOpen * dt;
                         }
                         // recovery: from P's loss through the transition on which this twin's state reaches 0, inclusive
                         boolean crosses = c < 0 && cs[j] >= 0;
@@ -314,17 +318,28 @@ final class ResonantListSuppress {
         // the designated twin: the L twin highest at +60 (ties to the first); its own trajectory is reported, not the envelope
         int a = 0;
         for (int b = 1; b < nt; b++) if (cLend[b] > cLend[a]) a = b;
-        var s = new StringBuilder(String.format(Locale.ROOT, "%d\t%d\tPASSED\t%s\t%c\t%d\t%.3g\t%.3g\t%.3g\t%.4g\t%d\t%d\t%d\t%.6f\t%.6f\t%.6f\t%.6f\t%.6f\t%.3f\t%s\t%s\t%s\t%b\t%s",
+        var s = new StringBuilder(String.format(Locale.ROOT, "%d\t%d\tPASSED\t%s\t%c\t%d\t%.6g\t%.6g\t%.6g\t%.6g\t%d\t%d\t%d\t%.6f\t%.6f\t%.6f\t%.6f\t%.6f\t%.3f\t%s\t%s\t%s\t%b\t%s",
                                                 seed, k, cond, acc.onsetLeader, acc.transitions, acc.fieldErr, acc.maskErr, acc.kgOwn, acc.maxRate, nt, cl[a], acc.switches,
                                                 cL0[a], cLpulMax[a], cLmin[a], cLend[a], acc.cPpeak, acc.tPpeak, units(acc.lossP, onset, spu), units(acc.lossStrict, onset, spu),
                                                 units(rise[a], onset, spu), rise[a] < 0, units(acc.takeL, onset, spu)));
         boolean recNA = acc.lossP < 0 || recUndef[a];
-        s.append(String.format(Locale.ROOT, "\t%.6g\t%.6g\t%.6g", driveG[a], driveO[a], driveF[a]));
+        s.append(String.format(Locale.ROOT, "\t%.6g\t%.6g\t%.6g\t%.6g", driveG[a], driveO[a], driveF[a], driveFO[a]));
         s.append(recNA ? "\tNA\tNA\tNA" : String.format(Locale.ROOT, "\t%.6g\t%.6g\t%.3f", driveGR[a], driveOR[a], (double) recSteps[a] / spu));
         for (int wi = 0; wi < WINDOWS.length; wi++) {
             for (int ti = 0; ti < TERMS.length; ti++) s.append(wi == 2 && recNA ? "\tNA" : String.format(Locale.ROOT, "\t%.6g", integ[a][wi][ti]));
         }
-        s.append(String.format(Locale.ROOT, "\t%.6g", resid[a]));
+        s.append(rise[a] < 0 ? "\tNA" : String.format(Locale.ROOT, "\t%.6g", resid[a]));
+        // every L twin's id and pulse drives, so G and NORB can be compared on the same twin
+        var ids = new StringBuilder();
+        var dg = new StringBuilder();
+        var dop = new StringBuilder();
+        for (int b = 0; b < nt; b++) {
+            String sep = b == 0 ? "" : ",";
+            ids.append(sep).append(cl[b]);
+            dg.append(sep).append(String.format(Locale.ROOT, "%.6g", driveG[b]));
+            dop.append(sep).append(String.format(Locale.ROOT, "%.6g", driveO[b]));
+        }
+        s.append('\t').append(ids).append('\t').append(dg).append('\t').append(dop);
         rows.add(new String[] {"S", s.toString()});
         return rows;
     }
