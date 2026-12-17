@@ -26,8 +26,9 @@ Expectations, declared before this data, each tallied over the probes named and 
   E3  under G, on the onset-P probes, P's masking is the largest inhibition on L over the prefix and burial together: |mP| exceeds each of |ff|,
       |mJ| and |mO| summed over pre and bur.
   E4  read-back does not starve L on the prefix: under G, on the onset-P probes, L's gated drive over prefix and burial (driveGatedPre) is within a
-      factor 2 of NORB's on the same pair and twin; not evaluable when NORB designates another twin or a drive is zero. A failure supports the
-      reading that G's gates cut L's prime (GM00's priming route).
+      factor 2 of NORB's on the same pair and twin; not evaluable when NORB designates another twin or a drive is zero. Only a failure with G
+      lower supports reduced drive; the gated ratio cannot say whether the gates Z^X or layer 4 X made the difference, so the same-twin open-drive
+      ratio (X) and the ratio of gated/open fractions (Z^X) are reported beside it as a descriptive decomposition.
 Reported, not expected: whether L is subliminal at the final item's onset (0 < cL0 <= .2), per arm, beside E1's prefix-wide test; every prefix column for both arms side by side, the leader at +10, the first lead, the sustained lead, the share of the time
 after the first lead in which L leads, and over rec the share of L's positive change carried by its self term.
 """
@@ -149,6 +150,7 @@ def main(argv):
     onset_p = sorted(k for k, r in probes.items() if k[2] == "G" and r["onsetLeader"] == "P")
     norb = sorted(k for k in probes if k[2] == "NORB")
     e = {"E1": [], "E2": [], "E3": [], "E4": []}
+    decomp = []
     for k in norb:
         r = probes[k]
         e["E1"].append(num(r["cLpreMax"]) > 0 and r["tLneg"] == "NA")
@@ -163,6 +165,13 @@ def main(argv):
         gg = num(r["driveGatedPre"])
         ng = num(n["driveGatedPre"]) if n is not None and n["jL"] == r["jL"] else None
         e["E4"].append(None if not gg or not ng else .5 <= gg / ng <= 2)
+        go = num(r["driveOpenPre"])
+        no = num(n["driveOpenPre"]) if n is not None and n["jL"] == r["jL"] else None
+        if gg and ng and go and no:
+            decomp.append(f"  {k[0]} pair {k[1]} twin {r['jL']}: gated G/NORB {gg / ng:.4g} ({'G lower' if gg < ng else 'G higher'}),"
+                          f" open G/NORB {go / no:.4g} (X), gated/open G over NORB {(gg / go) / (ng / no):.4g} (Z^X)")
+        else:
+            decomp.append(f"  {k[0]} pair {k[1]}: not decomposable (twin differs or a drive is zero)")
 
     cols = ["onsetLeader", "prefixUnits", "cLpreMax", "tLpreMax", "tLneg", "cPpreMax", "tPignite", "tPlead", "cL0", "leaderAt10", "takeL", "takeLsust",
             "takeLsust50Step", "leadFracAfterTake", "driveGatedPre", "driveOpenPre"]
@@ -185,6 +194,9 @@ def main(argv):
         ks = [k for k in probes if k[2] == cond]
         sub = sum(0 < num(probes[k]["cL0"]) <= .2 for k in ks)
         print(f"  {cond}: {sub} of {len(ks)}" + (f"; onset-P probes {sum(0 < num(probes[k]['cL0']) <= .2 for k in onset_p)} of {len(onset_p)}" if cond == "G" else ""))
+    print("\nprefix-and-burial drive on L under G against NORB, same twin (E4's decomposition, descriptive):")
+    for line in decomp:
+        print(line)
     print("\nexpectations (true / false / not evaluable):")
     for name, v in e.items():
         if not v:
