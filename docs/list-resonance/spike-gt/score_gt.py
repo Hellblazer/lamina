@@ -7,7 +7,8 @@ h, rows = load(sys.argv[1]); h1, ref = load(sys.argv[2])
 assert h == h1, "header differs"
 keys = [(r['seed'], r['pair'], r['cond']) for r in rows]
 print("rows", len(rows), "unique", len(set(keys)))
-assert len(rows) == 15 and len(set(keys)) == 15
+expected = {(s, p, c) for s, p in (('15', '0'), ('15', '3'), ('15', '4'), ('12', '2'), ('12', '3')) for c in ('G', 'NORB', 'GT')}
+assert len(rows) == 15 and set(keys) == expected, sorted(set(keys) ^ expected)
 refm = {(r['seed'], r['pair'], r['cond']): r for r in ref}
 for r in rows:
     k = (r['seed'], r['pair'], r['cond'])
@@ -17,7 +18,8 @@ for r in rows:
     assert float(r['kgOwnSum']) == 0.0, k
     if r['cond'] in ('G', 'NORB'):
         diff = [c for c in h if r[c] != refm[k][c]]
-        print("reproduces prefix1" if not diff else f"DIFFERS {diff}", k)
+        assert not diff, f"{k} differs from prefix1 on {diff}"
+        print("reproduces prefix1", k)
 def num(x):
     return None if x in ('NA', '-', '') else float(x)
 by = {(r['seed'], r['pair'], r['cond']): r for r in rows}
