@@ -37,7 +37,7 @@ case "$MODE" in
   bar-a1) $RUN bar a1 "$OUT" "$THREADS" 10 10 100 | tee "$OUT/bar.out" ;;
   bar-a2) $RUN bar a2 "$OUT" "$THREADS" 10 10 100 | tee "$OUT/bar.out" ;;
   probe-grid) $RUN probe-grid "$OUT" "$THREADS" | tee "$OUT/probe-grid.out" ;;
-  suppress) java -Xmx${HEAP:-8g} -XX:+UseParallelGC -cp $CP com.hellblazer.lamina.cortical.kg14.ResonantListSuppress "$OUT" "$THREADS" | tee "$OUT/suppress.out" ;;
+  suppress) java -Xmx${HEAP:-8g} -XX:+UseParallelGC -cp $CP com.hellblazer.lamina.cortical.kg14.ResonantListSuppress "$OUT" "$THREADS" ${SEEDS:+"$SEEDS"} ${SEEDS:+${PAIRS:+"$PAIRS"}} | tee "$OUT/suppress.out" ;;
   latency) java -Xmx${HEAP:-8g} -XX:+UseParallelGC -cp $CP com.hellblazer.lamina.cortical.kg14.ResonantListLatency "$OUT" "$THREADS" | tee "$OUT/latency.out" ;;
   probe) $RUN probe "$OUT" "$THREADS" 10 10 200 | tee "$OUT/probe.out" ;;
   *) echo "unknown mode $MODE"; exit 2 ;;

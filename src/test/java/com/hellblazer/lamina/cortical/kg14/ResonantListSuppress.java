@@ -145,7 +145,8 @@ final class ResonantListSuppress {
         double[][][] integ = new double[nt][WINDOWS.length][TERMS.length];
         double[] driveG = new double[nt], driveO = new double[nt], driveF = new double[nt], driveGR = new double[nt], driveOR = new double[nt];
         double[] cL0 = new double[nt], cLmin = new double[nt], cLend = new double[nt], resid = new double[nt], cLpulMax = new double[nt];
-        long[] rise = new long[nt];
+        long[] rise = new long[nt], recSteps = new long[nt];
+        boolean[] recUndef = new boolean[nt];
         Arrays.fill(cLmin, Double.POSITIVE_INFINITY);
         Arrays.fill(rise, -1);
         Arrays.fill(resid, Double.NaN);
@@ -153,7 +154,7 @@ final class ResonantListSuppress {
         Arrays.fill(cLpulMax, Double.NEGATIVE_INFINITY);
         var acc = new Object() {
             boolean have;
-            long transitions, recSteps, lossP = -1, lossStrict = -1, takeL = -1;
+            long transitions, lossP = -1, lossStrict = -1, takeL = -1;
             double fieldErr, maskErr, kgOwn, maxRate, cPpeak = Double.NEGATIVE_INFINITY, tPpeak = Double.NaN;
             char onsetLeader = '?';
             int bestPrev = -1, switches;
@@ -190,7 +191,12 @@ final class ResonantListSuppress {
                     }
                     for (int j = 0; j < nc; j++) acc.kgOwn = Math.max(acc.kgOwn, Math.abs(kg.bottomUp(j, 0)) + Math.abs(kg.feedforward(j, 0)));
                     double tu = (double) (read - onset) / spu;
-                    int win = read < onset ? 0 : read <= pulseEnd ? 1 : acc.lossP >= 0 ? 2 : -1;
+                    // P's threshold loss, from the state this transition reads, before the twins use it
+                    if (acc.lossP < 0 && read > onset && pc[best(pc, cp)] < Kg14Params.THRESHOLD) {
+                        acc.lossP = read;
+                        for (int a = 0; a < nt; a++) recUndef[a] = pc[cl[a]] >= 0; // already nonnegative at P's loss: no recovery window
+                    }
+                    int win = read < onset ? 0 : read < pulseEnd ? 1 : -1; // burial [onset-5, onset), pulse [onset, onset+1)
                     int bestNow = 0;
                     for (int a = 0; a < nt; a++) {
                         int j = cl[a];
@@ -227,18 +233,29 @@ final class ResonantListSuppress {
                             driveO[a] += open * dt;
                             driveF[a] += fin * dt;
                         }
-                        if (win == 2 && rise[a] < 0) {
+                        // recovery: from P's loss through the transition on which this twin's state reaches 0, inclusive
+                        boolean crosses = c < 0 && cs[j] >= 0;
+                        if (acc.lossP >= 0 && !recUndef[a] && rise[a] < 0) {
+                            double[] tw = integ[a][2];
+                            tw[0] += q4 * bu;
+                            tw[1] -= q4 * ff;
+                            tw[2] += q4 * self;
+                            tw[3] += q4 * pass;
+                            tw[4] -= q4 * h * m3[0];
+                            tw[5] -= q4 * h * m3[1];
+                            tw[6] -= q4 * h * m3[2];
                             driveGR[a] += in * dt;
                             driveOR[a] += open * dt;
+                            recSteps[a]++;
+                            if (crosses) {
+                                rise[a] = step; // the state reaching 0
+                                resid[a] = bu - ff + self - h * m; // the drive beyond passive on the crossing transition, rate units
+                            }
                         }
                         if (read >= onset) {
                             if (read == onset) cL0[a] = c;
                             cLmin[a] = Math.min(cLmin[a], c);
-                            if (read <= pulseEnd) cLpulMax[a] = Math.max(cLpulMax[a], c);
-                            if (acc.lossP >= 0 && rise[a] < 0 && read >= acc.lossP && c < 0 && cs[j] >= 0) {
-                                rise[a] = read; // an actual crossing of 0 from below at this step
-                                resid[a] = bu - ff + self - h * m; // the drive beyond passive at the crossing, in rate units
-                            }
+                            if (read <= pulseEnd) cLpulMax[a] = Math.max(cLpulMax[a], c); // states at [0, 1], inclusive
                         }
                         if (c > pc[cl[bestNow]]) bestNow = a;
                     }
@@ -250,10 +267,8 @@ final class ResonantListSuppress {
                             acc.cPpeak = pc[bp];
                             acc.tPpeak = tu;
                         }
-                        if (acc.lossP < 0 && read > onset && pc[bp] < Kg14Params.THRESHOLD) acc.lossP = read;
                         if (acc.lossStrict < 0 && read > onset && !leads(pc, bp, inP, nc)) acc.lossStrict = read;
                         if (acc.takeL < 0 && leads(pc, best(pc, cl), inL, nc)) acc.takeL = read;
-                        if (win == 2) acc.recSteps++;
                     }
                     if ((read - start) % every == 0) {
                         int j = cl[bestNow], bo = -1;
@@ -284,6 +299,7 @@ final class ResonantListSuppress {
                 }
                 if (step >= horizon) {
                     for (int a = 0; a < nt; a++) cLend[a] = pc[cl[a]]; // the terminal state at +60
+                    if (acc.takeL < 0 && leads(pc, best(pc, cl), inL, nc)) acc.takeL = step; // a lead first reached in the terminal state
                     throw new Horizon();
                 }
             }
@@ -302,8 +318,12 @@ final class ResonantListSuppress {
                                                 seed, k, cond, acc.onsetLeader, acc.transitions, acc.fieldErr, acc.maskErr, acc.kgOwn, acc.maxRate, nt, cl[a], acc.switches,
                                                 cL0[a], cLpulMax[a], cLmin[a], cLend[a], acc.cPpeak, acc.tPpeak, units(acc.lossP, onset, spu), units(acc.lossStrict, onset, spu),
                                                 units(rise[a], onset, spu), rise[a] < 0, units(acc.takeL, onset, spu)));
-        s.append(String.format(Locale.ROOT, "\t%.6g\t%.6g\t%.6g\t%.6g\t%.6g\t%.3f", driveG[a], driveO[a], driveF[a], driveGR[a], driveOR[a], (double) acc.recSteps / spu));
-        for (int wi = 0; wi < WINDOWS.length; wi++) for (int ti = 0; ti < TERMS.length; ti++) s.append(String.format(Locale.ROOT, "\t%.6g", integ[a][wi][ti]));
+        boolean recNA = acc.lossP < 0 || recUndef[a];
+        s.append(String.format(Locale.ROOT, "\t%.6g\t%.6g\t%.6g", driveG[a], driveO[a], driveF[a]));
+        s.append(recNA ? "\tNA\tNA\tNA" : String.format(Locale.ROOT, "\t%.6g\t%.6g\t%.3f", driveGR[a], driveOR[a], (double) recSteps[a] / spu));
+        for (int wi = 0; wi < WINDOWS.length; wi++) {
+            for (int ti = 0; ti < TERMS.length; ti++) s.append(wi == 2 && recNA ? "\tNA" : String.format(Locale.ROOT, "\t%.6g", integ[a][wi][ti]));
+        }
         s.append(String.format(Locale.ROOT, "\t%.6g", resid[a]));
         rows.add(new String[] {"S", s.toString()});
         return rows;
