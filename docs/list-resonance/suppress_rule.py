@@ -40,6 +40,8 @@ import math
 import sys
 
 EXACT = 1e-6
+REF_KEYS, REF_PASSED, REF_ONSET_P = 40, 17, 8  # latency2: 40 pairs, 17 passed, 8 with P leading at onset under G at delay 0
+TICK = 2e-3  # the printed times are rounded to a thousandth of a unit
 F = 10.0  # Kg14Params.CHOSEN, eq 6's inhibitory floor
 TERMS = ["bu", "ff", "self", "pass", "mP", "mJ", "mO"]
 ALWAYS = (["transitions", "fieldError", "maskError", "kgOwnSum", "maxRate", "nTwinsL", "jL", "switches", "cL0", "cLpulMax", "cLmin", "cLend",
@@ -71,6 +73,10 @@ def reference(path):
 
 def main(d, ref, spu):
     ref_fates, ref_onset_p = reference(ref)
+    if (len(ref_fates), sum(f == "PASSED" for f in ref_fates.values()), len(ref_onset_p)) != (REF_KEYS, REF_PASSED, REF_ONSET_P):
+        print(f"STOP:\n  reference covers {len(ref_fates)} keys, {sum(f == 'PASSED' for f in ref_fates.values())} passed, {len(ref_onset_p)} onset-P;"
+              f" expected {REF_KEYS}, {REF_PASSED}, {REF_ONSET_P}")
+        return 2
     rows = list(csv.DictReader(open(f"{d}/probes.tsv"), delimiter="\t"))
     header = list(rows[0].keys()) if rows else []
     stop = []
@@ -101,7 +107,7 @@ def main(d, ref, spu):
             continue
         if r["transitions"] != str(65 * spu):
             stop.append(f"{k}: transitions {r['transitions']!r}, expected exactly {65 * spu}")
-        if not (float(r["fieldError"]) < EXACT and float(r["maskError"]) < EXACT):
+        if not (0 <= float(r["fieldError"]) < EXACT and 0 <= float(r["maskError"]) < EXACT):
             stop.append(f"{k}: step not reproduced (field {r['fieldError']}, mask {r['maskError']})")
         if float(r["kgOwnSum"]) != 0:
             stop.append(f"{k}: KG14's own item sums are {r['kgOwnSum']}, not zero")
@@ -114,9 +120,20 @@ def main(d, ref, spu):
         recs = [r[c] == "NA" for c in ["driveGatedRec", "driveOpenRec", "recUnits"] + [f"{t}_rec" for t in TERMS]]
         if any(recs) and not all(recs):
             stop.append(f"{k}: the rec window is partly NA")
+        if r["recUnits"] != "NA":
+            if r["lossP"] == "NA":
+                stop.append(f"{k}: a recovery window with no loss of P")
+            elif abs(float(r["recUnits"]) - ((float(r["riseL"]) if r["riseL"] != "NA" else 60.0) - float(r["lossP"]))) > TICK:
+                stop.append(f"{k}: recUnits {r['recUnits']} is not (riseL or 60) - lossP")
         ids = r["twinIds"].split(",")
-        if not (len(ids) == int(float(r["nTwinsL"])) == len(r["driveGatedPulseByTwin"].split(",")) == len(r["driveOpenPulseByTwin"].split(",")) and r["jL"] in ids):
-            stop.append(f"{k}: per-twin columns disagree with nTwinsL or jL")
+        drives = [num(x) for x in r["driveGatedPulseByTwin"].split(",") + r["driveOpenPulseByTwin"].split(",")]
+        if not (r["nTwinsL"].isdigit() and all(x.isdigit() for x in ids) and len(set(ids)) == len(ids) == int(r["nTwinsL"])
+                and len(drives) == 2 * len(ids) and all(x is not None and x >= 0 for x in drives) and r["jL"] in ids):
+            stop.append(f"{k}: per-twin columns invalid (integer unique ids, nTwinsL equal to their count, finite nonnegative drives, jL among them)")
+    for (s, pr) in {(k[0], k[1]) for k in probes}:
+        a, b = probes.get((s, pr, "G")), probes.get((s, pr, "NORB"))
+        if a and b and sorted(a["twinIds"].split(",")) != sorted(b["twinIds"].split(",")):
+            stop.append(f"({s}, {pr}): the arms list different L twins")
     eligible = {(s, p, "G") for (s, p) in ref_onset_p}
     got = {k for k, r in probes.items() if k[2] == "G" and r["onsetLeader"] == "P"}
     if got != eligible:
