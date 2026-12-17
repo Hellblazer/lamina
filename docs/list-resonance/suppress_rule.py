@@ -126,9 +126,10 @@ def main(d, ref, spu):
             elif abs(float(r["recUnits"]) - ((float(r["riseL"]) if r["riseL"] != "NA" else 60.0) - float(r["lossP"]))) > TICK:
                 stop.append(f"{k}: recUnits {r['recUnits']} is not (riseL or 60) - lossP")
         ids = r["twinIds"].split(",")
-        drives = [num(x) for x in r["driveGatedPulseByTwin"].split(",") + r["driveOpenPulseByTwin"].split(",")]
+        gated, opened = r["driveGatedPulseByTwin"].split(","), r["driveOpenPulseByTwin"].split(",")
+        drives = [num(x) for x in gated + opened]
         if not (r["nTwinsL"].isdigit() and all(x.isdigit() for x in ids) and len(set(ids)) == len(ids) == int(r["nTwinsL"])
-                and len(drives) == 2 * len(ids) and all(x is not None and x >= 0 for x in drives) and r["jL"] in ids):
+                and len(gated) == len(ids) and len(opened) == len(ids) and all(x is not None and x >= 0 for x in drives) and r["jL"] in ids):
             stop.append(f"{k}: per-twin columns invalid (integer unique ids, nTwinsL equal to their count, finite nonnegative drives, jL among them)")
     for (s, pr) in {(k[0], k[1]) for k in probes}:
         a, b = probes.get((s, pr, "G")), probes.get((s, pr, "NORB"))

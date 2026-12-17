@@ -72,6 +72,7 @@ MUTATIONS = {
     "fractional nTwinsL": lambda rs: first_g(rs).update(nTwinsL="1.9"),
     "negative fieldError": lambda rs: first_g(rs).update(fieldError="-1"),
     "duplicate twin ids": lambda rs: first_g(rs).update(twinIds="5,5"),
+    "per-twin vectors of unequal lengths": lambda rs: first_g(rs).update(driveGatedPulseByTwin="0.003", driveOpenPulseByTwin="0.003,0.001,0.002"),
     "negative per-twin drive": lambda rs: first_g(rs).update(driveOpenPulseByTwin="-0.003,0.001"),
     "arms list different twins": lambda rs: first_g(rs).update(twinIds="5,8"),
     "recovery window with no loss of P": lambda rs: first_g(rs).update(lossP="NA"),
