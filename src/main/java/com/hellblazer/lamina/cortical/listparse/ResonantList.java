@@ -680,6 +680,14 @@ public final class ResonantList {
      * (c) reads P alone, at {@code delay} 0, at the second.
      */
     public Probed probe(Kg14Description field, float[] m, int[] prefix, int finalItem, double delay, int stepsPerUnit) {
+        return probe(field, m, prefix, finalItem, delay, stepsPerUnit, SETTLE_UNITS);
+    }
+
+    /** {@link #probe} with the second reading {@code settleUnits} time units after the onset in place of {@link #SETTLE_UNITS}. */
+    public Probed probe(Kg14Description field, float[] m, int[] prefix, int finalItem, double delay, int stepsPerUnit, int settleUnits) {
+        if (settleUnits < 1) {
+            throw new IllegalArgumentException("settle units " + settleUnits);
+        }
         int n = field.items(), nc = field.chunkCount();
         if (m.length != nc * n) {
             throw new IllegalArgumentException(m.length + " weights, not " + nc * n);
@@ -688,7 +696,7 @@ public final class ResonantList {
         lp.reset();
         var e = new Engine(field, 1);
         var protocol = new ListParseProtocol(prefix, ListParseProtocol.AMPLITUDE, ListParseProtocol.DURATION, ListParseProtocol.IOI, stepsPerUnit);
-        long onset = protocol.steps() + Math.round(delay * stepsPerUnit), readout = onset + (long) SETTLE_UNITS * stepsPerUnit;
+        long onset = protocol.steps() + Math.round(delay * stepsPerUnit), readout = onset + (long) settleUnits * stepsPerUnit;
         long pulse = (long) ListParseProtocol.DURATION * stepsPerUnit;
         float dt = protocol.dt();
         boolean useGate = e.readBackGated(), useH = options.hForm();

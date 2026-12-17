@@ -667,6 +667,27 @@ class ResonantListTest {
         }
     }
 
+    /**
+     * lamina-uii.1.5.7 gain test: the probe with its second reading at {@code SETTLE_UNITS} is the probe; with no final item the onset only names an instant, so a
+     * probe at delay 10 reads at its onset what the probe at delay 0 reads 10 units after, and its later reading continues the same run.
+     */
+    @Test
+    void theProbesSecondReadingTimeIsAParameterAndANoFinalOnsetIsOnlyAnInstant() {
+        var field = field();
+        int nc = field.chunkCount(), spu = 250;
+        float[] rows = learned(field, LISTS.length).rows(nc, false);
+        var g = new ResonantList(recall(spu), G_X, FULL);
+        int[] list = LISTS[2];
+        var plain = g.probe(field, rows, list, -1, 0, spu);
+        var same = g.probe(field, rows, list, -1, 0, spu, ResonantList.SETTLE_UNITS);
+        assertArrayEquals(plain.atOnset().c(), same.atOnset().c(), 0f);
+        assertArrayEquals(plain.atReadout().c(), same.atReadout().c(), 0f);
+        var late = g.probe(field, rows, list, -1, ResonantList.SETTLE_UNITS, spu, 30);
+        assertArrayEquals(plain.atReadout().c(), late.atOnset().c(), 0f, "the reading at +10");
+        assertEquals(plain.atReadout().step() + 30L * spu, late.atReadout().step());
+        assertThrows(IllegalArgumentException.class, () -> g.probe(field, rows, list, -1, 0, spu, 0));
+    }
+
     // ------------------------------------------------------------------ lamina-c5b fix round: the split's values, recomputed independently
 
     /** The three ways the read-back is taken: G's (gates on, H form), a forced z of .5 beside H, and neither gate nor H. */
