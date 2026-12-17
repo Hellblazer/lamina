@@ -54,11 +54,16 @@ A round that cannot run is recorded with no run-record line and the outcome `voi
 A run record, docs/ledger/confirmations/<id>/round-<k>.md, is written by the audit role and holds:
 round: <k>
 session: <the audit role's session name, never the producer's>
+identity: <the audit role's nexus identity, i and digits (nx identity show)>
+model: <the model family the audit role runs on, e.g. codex or claude>
 code-commit: <as section 1>
+run-head: <the HEAD the run used, as the log prints it; equal to code-commit, with a clean tree>
+host: <the lab host, its architecture (uname -m) and the Java version (java -version), as the log prints them>
 scorer-commit: <as section 3>
 seed: <this round's selection seed, lowercase hex, at least 32 digits; no other round's seed>
 draws: <the positions taken from the reserved range, comma-separated, in the order the selection took them; draws-per-round of them>
 item-sets: <list studies: the item sets of the lists run>
 outcome: <pass or fail per candidate, with the test statistic and p-value>
+(identity, model, run-head and host are absent from records written before 2026-12-17)
 log: docs/ledger/confirmations/<id>/round-<k>-lab-remote.log (a file under this directory may show round k's seed only if its name begins round-<k>-)
 -->

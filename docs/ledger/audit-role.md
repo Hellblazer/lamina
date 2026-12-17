@@ -5,6 +5,11 @@ fresh start in this repository, and give it this file as its first message. Neve
 produced a result, and never dispatch it as an agent: a confirmation counts only when the role is a session the user
 started, and the run record names that session.
 
+Prefer a Codex instance for the role, one that has produced no lamina result. A model family other than the
+producer's can catch flaws the producer's model shares, above all when it approves a test (step 1). A separate Claude
+session is acceptable. A Codex thread acts only when it is prompted, so the user wakes it for each step it owns.
+Every run record names the model in its `model:` field.
+
 The audit role is separate from the result-auditor agent. The result-auditor grades evidence and makes no edits,
 builds or runs. The audit role writes, builds and runs, but only the steps below.
 
@@ -42,11 +47,14 @@ data before your round has run.
    at B.
 
 5. Run. Run the registered scorer at the registered code commit on the selected draws through `lab-remote`, with the
-   output redirected to a file. Copy the lab-remote log to `docs/ledger/confirmations/<registration id>/round-<k>-lab-remote.log`. A file in that
+   output redirected to a file. Start the remote command with `git rev-parse HEAD; git status --porcelain; uname -m;
+   java -version;` so the log shows the tree, the architecture and the JVM the run used: a result that rests on exact
+   float arithmetic can change with either. Copy the lab-remote log to `docs/ledger/confirmations/<registration id>/round-<k>-lab-remote.log`. A file in that
    directory may show round k's seed only if its name begins `round-<k>-`.
 
 6. Record. Commit `docs/ledger/confirmations/<registration id>/round-<k>.md` with the fields the template lists:
-   round, your session, code commit, scorer commit, round k's seed (and no other round's), the draws, the item
+   round, your session name (as `ListAgents` prints it, not a description), your identity, your model family, code
+   commit, the HEAD and host the log shows, scorer commit, round k's seed (and no other round's), the draws, the item
    sets in a list study, the outcome with the test statistic and p-value at alpha/K, and the log path. Append one
    vault row per draw (`use` confirmation, the registration id, your session, and in a list study the draw's item
    sets, each set's items in ascending order joined by `.`, the sets joined by `;`). Append the round section to the
@@ -62,10 +70,11 @@ data before your round has run.
    it is graded, `LedgerTest` fails the default build. The grade is applied by a session other than yours. That
    session dispatches the result-auditor, then commits its verdict as
    `docs/ledger/confirmations/<registration id>/round-<k>-grade.md` with the fields `round`, `grader: result-auditor`,
-   `grading-record` (the auditor's T2 record) and `grade`. It also sets the ledger row's grade, registration and run record to match.
+   `grading-record` (the auditor's T2 record), `grade`, and `model` (the grader's model family). It also sets the ledger row's grade, registration and run record to match.
 
 ## Producers' exploration
 
 A producer appends an exploration row to `docs/ledger/vault.tsv` for every draw it runs in a registered study, with
-its session name. A draw run without a row is a defect the vault cannot see (RDR-106, Risks); if you find one, say
+its session name, never `unknown`: the vault's check that the audit role is not the producer cannot fail on rows that
+name no session. A draw run without a row is a defect the vault cannot see (RDR-106, Risks); if you find one, say
 so in your report.

@@ -2,6 +2,7 @@ round: 1
 grader: result-auditor
 grading-record: T2 lamina/ledger-grade-r093-05-2026-12-17
 grade: A
+model: claude
 date: 2026-12-17
 
 The three conditions of RDR-106 item 8 pass on the committed records: the registration passes what RegistrationTest checks
