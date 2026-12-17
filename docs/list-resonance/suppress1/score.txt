@@ -1,0 +1,75 @@
+coverage: 34 probes, fates as the reference, 8 eligible; every step reproduced
+
+11 pair 3: G twin 314 of 302,308,313,314 (NORB designates 314); cL0 -1.086056 pulse max -1.086056 min -1.377327 end -0.387673; P peak 0.513363 at 0.000, loss 1.578 (strict 1.578); crosses 0 at 38.490 (residual 0.00677907), takes over at 48.137; switches 1
+  G bur: bu 0.0119947 ff -6.38559e-10 self 0.00634534 pass 0.0818249 mP -1.18660 mJ -0.000152815 mO -0.00358291
+  G pul: bu 0.00504841 ff -1.65928e-10 self 0.00000 pass 0.158542 mP -0.445773 mJ 0.00000 mO 0.00000
+  G rec: bu 0.0927778 ff -3.79480e-09 self 6.68424e-16 pass 1.37185 mP -0.0953264 mJ -1.60066e-17 mO -5.92108e-17 over 36.912 units
+  pulse drive on twin 314, G vs NORB: gated 0.00296694 / 0.00165184, open 0.00297854 / 0.0016551; final item (designated twins) gated 0.000188634 / 0.000195469, open 0.000188642 / 0.000195478
+  NORB: cL0 0.004047 pulse max 0.005082 end 0.243002 takes over at 5.862; P peak 0.007843
+
+12 pair 4: G twin 352 of 352,359,361 (NORB designates 352); cL0 -1.075431 pulse max -1.075431 min -1.375961 end -0.377195; P peak 0.518175 at 0.000, loss 1.591 (strict 1.591); crosses 0 at 38.500 (residual 0.00677933), takes over at 48.057; switches 4
+  G bur: bu 0.0119497 ff 1.32131e-09 self 0.00744922 pass 0.0791248 mP -1.17427 mJ -0.000179526 mO -0.00379027
+  G pul: bu 0.00503649 ff -1.91490e-10 self 0.00000 pass 0.157812 mP -0.453182 mJ 0.00000 mO 0.00000
+  G rec: bu 0.0927859 ff -1.14286e-09 self 1.53753e-15 pass 1.37142 mP -0.0960817 mJ -3.68280e-17 mO -7.69916e-17 over 36.909 units
+  pulse drive on twin 352, G vs NORB: gated 0.00296755 / 0.00165184, open 0.00297916 / 0.0016551; final item (designated twins) gated 0.000188626 / 0.000195469, open 0.000188634 / 0.000195478
+  NORB: cL0 0.004018 pulse max 0.005084 end 0.243240 takes over at 5.711; P peak 0.007575
+
+13 pair 0: G twin 173 of 173,175 (NORB designates 173); cL0 -1.013439 pulse max -1.013439 min -1.230718 end 0.143933; P peak 0.512290 at 0.000, loss 1.623 (strict 1.623); crosses 0 at 37.561 (residual 0.00677982), takes over at 46.766; switches 1
+  G bur: bu 0.0119909 ff 1.74155e-10 self 0.00801258 pass 0.0870868 mP -0.840255 mJ -0.000193199 mO -0.284371
+  G pul: bu 0.00474800 ff -7.55330e-10 self 0.00000 pass 0.144031 mP -0.273977 mJ 0.00000 mO -0.0877082
+  G rec: bu 0.0872368 ff 2.05508e-09 self 1.78783e-14 pass 1.20445 mP -0.0613923 mJ -4.28264e-16 mO -0.0127720 over 35.938 units
+  pulse drive on twin 173, G vs NORB: gated 0.002941 / 0.00165184, open 0.00295249 / 0.0016551; final item (designated twins) gated 0.000189058 / 0.000195469, open 0.000189066 / 0.000195478
+  NORB: cL0 0.004264 pulse max 0.005456 end 0.243748 takes over at 5.227; P peak 0.008051
+
+14 pair 0: G twin 237 of 232,237,238 (NORB designates 237); cL0 -0.906327 pulse max -0.906327 min -1.052986 end 0.127035; P peak 0.503861 at 0.000, loss 1.613 (strict 1.613); crosses 0 at 36.256 (residual 0.00678817), takes over at 45.699; switches 1
+  G bur: bu 0.0121396 ff -1.09963e-09 self 0.00932683 pass 0.0919017 mP -1.02010 mJ -0.000225106 mO -0.00403950
+  G pul: bu 0.00442628 ff 4.43682e-10 self 0.00000 pass 0.125293 mP -0.275018 mJ 0.00000 mO 0.00000
+  G rec: bu 0.0815652 ff 5.67480e-10 self 1.60641e-15 pass 1.01535 mP -0.0587585 mJ -3.84914e-17 mO -7.75575e-17 over 34.644 units
+  pulse drive on twin 237, G vs NORB: gated 0.00294713 / 0.00165184, open 0.00295862 / 0.0016551; final item (designated twins) gated 0.000189184 / 0.000195469, open 0.000189193 / 0.000195478
+  NORB: cL0 0.004249 pulse max 0.005399 end 0.242997 takes over at 5.414; P peak 0.008086
+
+15 pair 0: G twin 205 of 205,218 (NORB designates 205); cL0 -1.079472 pulse max -1.079472 min -1.237148 end -0.367618; P peak 0.467552 at 0.000, loss 1.463 (strict 1.463); crosses 0 at 37.436 (residual 0.00677851), takes over at 46.638; switches 2
+  G bur: bu 0.0123229 ff 2.99139e-10 self 0.00964157 pass 0.109162 mP -0.908670 mJ -0.000232757 mO -0.306428
+  G pul: bu 0.00480743 ff -4.88886e-11 self 0.00000 pass 0.148198 mP -0.234582 mJ 0.00000 mO -0.0756565
+  G rec: bu 0.0872919 ff 3.22109e-10 self 1.03998e-14 pass 1.20991 mP -0.0582020 mJ -2.49211e-16 mO -0.0142894 over 35.973 units
+  pulse drive on twin 205, G vs NORB: gated 0.00293251 / 0.00165184, open 0.00294385 / 0.0016551; final item (designated twins) gated 0.000189147 / 0.000195469, open 0.000189156 / 0.000195478
+  NORB: cL0 0.004521 pulse max 0.005836 end -0.518456 takes over at 4.956; P peak 0.008415
+
+15 pair 3: G twin 184 of 184 (NORB designates 184); cL0 -0.697580 pulse max -0.697580 min -0.824357 end 0.266349; P peak 0.550893 at 0.000, loss 1.880 (strict 1.880); crosses 0 at 34.505 (residual 0.00679945), takes over at 43.651; switches 0
+  G bur: bu 0.0116921 ff 9.54836e-10 self 0.0108117 pass 0.0724235 mP -0.792869 mJ -0.000261225 mO -0.00398525
+  G pul: bu 0.00389241 ff 7.64064e-11 self 0.00000 pass 0.0971172 mP -0.224669 mJ 0.00000 mO 0.00000
+  G rec: bu 0.0733432 ff 2.06116e-09 self 7.20306e-15 pass 0.774428 mP -0.0421986 mJ -1.72633e-16 mO 0.00000 over 32.625 units
+  pulse drive on twin 184, G vs NORB: gated 0.00292043 / 0.00165184, open 0.0029318 / 0.0016551; final item (designated twins) gated 0.000189486 / 0.000195469, open 0.000189495 / 0.000195478
+  NORB: cL0 0.004534 pulse max 0.005856 end 0.243298 takes over at 4.846; P peak 0.008547
+
+15 pair 4: G twin 324 of 324 (NORB designates 324); cL0 -0.659056 pulse max -0.659056 min -0.819608 end 0.092285; P peak 0.589459 at 0.000, loss 2.011 (strict 2.011); crosses 0 at 34.601 (residual 0.00679977), takes over at 43.758; switches 0
+  G bur: bu 0.0114512 ff 2.40057e-10 self 0.0112308 pass 0.0597481 mP -0.741383 mJ -0.000271360 mO -0.00442570
+  G pul: bu 0.00384835 ff -2.27130e-10 self 0.00000 pass 0.0943837 mP -0.251158 mJ 0.00000 mO 0.00000
+  G rec: bu 0.0732404 ff 4.66112e-09 self 1.81201e-14 pass 0.770745 mP -0.0431216 mJ -4.34323e-16 mO -3.96477e-16 over 32.590 units
+  pulse drive on twin 324, G vs NORB: gated 0.00292327 / 0.00165184, open 0.0029345 / 0.0016551; final item (designated twins) gated 0.000189392 / 0.000195469, open 0.000189401 / 0.000195478
+  NORB: cL0 0.004473 pulse max 0.005757 end -0.517206 takes over at 4.987; P peak 0.008365
+
+16 pair 4: G twin 238 of 238 (NORB designates 238); cL0 -0.671913 pulse max -0.671913 min -0.820467 end 0.266352; P peak 0.575964 at 0.000, loss 1.964 (strict 1.964); crosses 0 at 34.562 (residual 0.00679946), takes over at 43.650; switches 0
+  G bur: bu 0.0114158 ff 1.08816e-10 self 0.0121046 pass 0.0636499 mP -0.759720 mJ -0.000292670 mO -0.00362227
+  G pul: bu 0.00383931 ff -1.86266e-10 self 0.00000 pass 0.0952623 mP -0.241771 mJ 0.00000 mO 0.00000
+  G rec: bu 0.0731465 ff 2.96780e-10 self 7.94827e-16 pass 0.771400 mP -0.0427207 mJ -1.90537e-17 mO 0.00000 over 32.598 units
+  pulse drive on twin 238, G vs NORB: gated 0.00290476 / 0.00165184, open 0.00291594 / 0.0016551; final item (designated twins) gated 0.000189503 / 0.000195469, open 0.000189512 / 0.000195478
+  NORB: cL0 0.004584 pulse max 0.005949 end 0.243296 takes over at 4.766; P peak 0.008531
+
+verdicts (true / false / not evaluable):
+  P1: 8 / 0 / 0 -> HOLDS
+  P2: 8 / 0 / 0 -> HOLDS
+  P3: 8 / 0 / 0 -> HOLDS
+  P4: 8 / 0 / 0 -> HOLDS
+  P5: 8 / 0 / 0 -> HOLDS
+
+G probes without P at onset (descriptive):
+  12 pair 2 onset N: cL0 0.008285 min 0.008285 end 0.235342 P peak 0.017761 takes over 3.485
+  12 pair 3 onset N: cL0 0.008094 min 0.008094 end 0.234856 P peak 0.017398 takes over 3.524
+  13 pair 4 onset N: cL0 0.008177 min -1.316213 end -0.507826 P peak 0.017810 takes over NA
+  14 pair 2 onset N: cL0 0.008405 min 0.008405 end 0.231153 P peak 0.017980 takes over 3.456
+  16 pair 2 onset N: cL0 0.008352 min -0.796969 end -0.507209 P peak 0.017784 takes over NA
+  16 pair 3 onset N: cL0 0.008433 min 0.008433 end 0.234642 P peak 0.017705 takes over 3.350
+  17 pair 1 onset N: cL0 0.008394 min 0.008394 end 0.234414 P peak 0.017874 takes over 3.385
+  18 pair 2 onset N: cL0 0.007985 min -0.817257 end -0.507363 P peak 0.017520 takes over NA
+  18 pair 3 onset N: cL0 0.007976 min 0.007976 end 0.183912 P peak 0.017395 takes over 3.712
