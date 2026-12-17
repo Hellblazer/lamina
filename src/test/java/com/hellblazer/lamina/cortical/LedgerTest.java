@@ -121,7 +121,9 @@ class LedgerTest {
     /**
      * The grading of passed rounds (RDR-106 item 8, amended): every round of a registration that passed has its result-auditor grade committed as
      * {@code docs/ledger/confirmations/<id>/round-<k>-grade.md}, with {@code grader: result-auditor}, the {@code grading-record} the auditor wrote and a
-     * {@code grade}; a ledger row names the registration and carries that grade. A passed round nobody graded fails the build.
+     * {@code grade}, and a {@code transcript} line for the result-auditor's transcript as {@code scripts/audit-archive} prints it (SHA-256 and the
+     * commit of the private audits database; the build cannot reach that database, so {@code scripts/audit-archive verify} checks the hash); a ledger
+     * row names the registration and carries that grade. A passed round nobody graded fails the build.
      */
     static List<String> ungraded(Path root, Map<String, Row> rows) throws IOException {
         var out = new ArrayList<String>();
@@ -157,6 +159,13 @@ class LedgerTest {
                     out.add(root.relativize(g) + " needs grader: result-auditor, a grading-record and a grade A to E");
                     continue;
                 }
+                var transcripts = Files.readAllLines(g).stream().filter(l -> l.startsWith("transcript:")).toList();
+                if (transcripts.stream().noneMatch(l -> l.matches("transcript: [0-9a-f]{64} dolt:[0-9a-v]{32} result-auditor \\S+"))
+                    || !transcripts.stream().allMatch(l -> l.matches("transcript: [0-9a-f]{64} dolt:[0-9a-v]{32} \\S+ \\S+"))) {
+                    out.add(root.relativize(g) + " needs a line transcript: <sha256> dolt:<commit> result-auditor <model> from scripts/audit-archive, and every"
+                        + " transcript line in that form");
+                    continue;
+                }
                 var named = rows.values().stream().filter(r -> r.registration().equals(id)).toList();
                 if (named.isEmpty()) {
                     out.add("no ledger row names registration " + id + ", graded " + grade + " in " + root.relativize(g));
@@ -186,6 +195,10 @@ class LedgerTest {
         Files.writeString(g, "round: 1\ngrader: someone\ngrading-record: t2 title\ngrade: A\n");
         assertTrue(ungraded(root, Map.of("x-1", b)).get(0).contains("needs grader: result-auditor"));
         Files.writeString(g, "round: 1\ngrader: result-auditor\ngrading-record: t2 title\ngrade: A\n");
+        assertTrue(ungraded(root, Map.of("x-1", b)).get(0).contains("needs a line transcript"));
+        Files.writeString(g, "round: 1\ngrader: result-auditor\ngrading-record: t2 title\ngrade: A\ntranscript: abc dolt:x result-auditor claude\n");
+        assertTrue(ungraded(root, Map.of("x-1", b)).get(0).contains("needs a line transcript"));
+        Files.writeString(g, "round: 1\ngrader: result-auditor\ngrading-record: t2 title\ngrade: A\ntranscript: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa dolt:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb result-auditor claude\n");
         assertTrue(ungraded(root, Map.of("x-1", b)).get(0).contains("is graded B"));
         assertTrue(ungraded(root, Map.of()).get(0).contains("no ledger row names registration r1"));
         Row a = new Row("x-1", "A", "claim", "", "", "count", "r1", "docs/ledger/confirmations/r1/round-1.md", "", "");

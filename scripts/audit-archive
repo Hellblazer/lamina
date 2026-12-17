@@ -1,0 +1,118 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: AGPL-3.0-or-later
+"""Archive and check grading transcripts in the private lamina-audits Dolt database (RDR-106, docs/ledger/audit-role.md step 8).
+
+  scripts/audit-archive archive --registration <id> --round <k> --grader <name> --model <family> <transcript file>
+  scripts/audit-archive verify <sha256>
+  scripts/audit-archive list [<registration>]
+
+archive stores the file byte for byte, commits, pushes to every remote of the database, and prints
+"transcript: <sha256> dolt:<commit> <grader> <model>", the line a grade file carries. verify recomputes the stored
+transcript's SHA-256 and exits non-zero unless it matches. The database is $LAMINA_AUDITS_DB, by default
+~/.local/share/lamina-audits/db. It is private: never the beads database, whose data syncs to lamina's public remote.
+"""
+import argparse
+import hashlib
+import os
+import re
+import subprocess
+import sys
+import tempfile
+from datetime import datetime, timezone
+from pathlib import Path
+
+DB = Path(os.environ.get("LAMINA_AUDITS_DB", Path.home() / ".local/share/lamina-audits/db"))
+NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,127}")
+
+
+def dolt(*args, stdin=None):
+    done = subprocess.run(["dolt", *args], cwd=DB, input=stdin, capture_output=True, text=True)
+    if done.returncode != 0:
+        sys.exit(f"audit-archive: dolt {' '.join(args)} failed: {done.stderr.strip() or done.stdout.strip()}")
+    return done.stdout
+
+
+def query(sql):
+    return dolt("sql", "-r", "csv", "-q", sql).splitlines()[1:]
+
+
+def stored_sha(sha):
+    """The SHA-256 of the stored transcript under key sha, hashed here: Dolt 2.1.1's sha2() fails on a large blob."""
+    rows = query(f"select hex(transcript) from transcripts where sha256 = '{sha}'")
+    return hashlib.sha256(bytes.fromhex(rows[0])).hexdigest() if rows else None
+
+
+def archive(a):
+    data = Path(a.file).read_bytes()
+    if not data:
+        sys.exit("audit-archive: empty transcript")
+    for v in (a.registration, a.grader, a.model):
+        if not NAME.fullmatch(v):
+            sys.exit(f"audit-archive: bad name {v!r}")
+    sha = hashlib.sha256(data).hexdigest()
+    if query(f"select sha256 from transcripts where sha256 = '{sha}'"):
+        sys.exit(f"audit-archive: {sha} is already archived")
+    now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
+    source = Path(a.file).name.replace("'", "")
+    with tempfile.NamedTemporaryFile("w", suffix=".sql", delete=False) as f:
+        f.write(f"insert into transcripts values ('{sha}', '{a.registration}', {int(a.round)}, '{a.grader}', '{a.model}', "
+                f"'{source}', {len(data)}, '{now}', X'{data.hex()}');\n")
+        sql = f.name
+    try:
+        with open(sql) as f:
+            dolt("sql", stdin=f.read())
+    finally:
+        os.unlink(sql)
+    if stored_sha(sha) != sha:
+        dolt("checkout", "transcripts")
+        sys.exit("audit-archive: stored transcript does not hash to its key; nothing committed")
+    dolt("add", "transcripts")
+    dolt("commit", "-m", f"{a.registration} round {a.round}: {a.grader} ({a.model}) transcript {sha[:12]}")
+    commit = dolt("log", "-n", "1", "--oneline").split()[0]
+    commit = re.sub(r"\x1b\[[0-9;]*m", "", commit)
+    for remote in [line.split()[0] for line in dolt("remote", "-v").splitlines() if line.strip()]:
+        dolt("push", remote, "main")
+    print(f"transcript: {sha} dolt:{commit} {a.grader} {a.model}")
+
+
+def verify(a):
+    if not re.fullmatch(r"[0-9a-f]{64}", a.sha256):
+        sys.exit("audit-archive: not a SHA-256")
+    got = stored_sha(a.sha256)
+    if got != a.sha256:
+        sys.exit(f"audit-archive: {a.sha256} {'is not archived' if got is None else 'does not match its stored transcript'}")
+    print(f"ok {a.sha256}")
+
+
+def listing(a):
+    where = f"where registration = '{a.registration}'" if a.registration else ""
+    if a.registration and not NAME.fullmatch(a.registration):
+        sys.exit("audit-archive: bad registration")
+    for line in query(f"select registration, round_no, grader, model, bytes, archived_at, sha256 from transcripts {where} order by archived_at"):
+        print(line.replace(",", "\t"))
+
+
+def main():
+    if not (DB / ".dolt").is_dir():
+        sys.exit(f"audit-archive: no Dolt database at {DB} (set LAMINA_AUDITS_DB)")
+    p = argparse.ArgumentParser(prog="audit-archive")
+    sub = p.add_subparsers(dest="cmd", required=True)
+    s = sub.add_parser("archive")
+    s.add_argument("--registration", required=True)
+    s.add_argument("--round", required=True, type=int)
+    s.add_argument("--grader", required=True)
+    s.add_argument("--model", required=True)
+    s.add_argument("file")
+    s.set_defaults(fn=archive)
+    s = sub.add_parser("verify")
+    s.add_argument("sha256")
+    s.set_defaults(fn=verify)
+    s = sub.add_parser("list")
+    s.add_argument("registration", nargs="?")
+    s.set_defaults(fn=listing)
+    a = p.parse_args()
+    a.fn(a)
+
+
+if __name__ == "__main__":
+    main()

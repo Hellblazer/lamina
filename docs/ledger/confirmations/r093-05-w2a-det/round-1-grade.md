@@ -8,6 +8,8 @@ grader-2: codex
 grade-2: B
 grading-record-2: docs/ledger/confirmations/r093-05-w2a-det/round-1-grade-codex.md
 grade-held: A
+transcript: dccc3e96eb76917781ef2ab642f8232f1626f5fea9676aeaaf11cc34113c6556 dolt:vvlnj4vv5mnibtrlu23mub49g92vgem2 result-auditor claude
+transcript: 77469a3e1d8f9e3c84b44e0e8bfe2676391f3a28c7c67a11adc3759323f2ec91 dolt:pqmbc2ehvnmt2uv2t19qaf51vqk8pf10 codex-call codex
 
 The three conditions of RDR-106 item 8 pass on the committed records: the registration passes what RegistrationTest checks
 (seed hash, selection order over 1000000-1000999, commit order, range size), section 2 approved w2a-det at 134e4f6 before any

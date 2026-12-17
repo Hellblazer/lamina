@@ -68,9 +68,11 @@ data before your round has run.
    `bd create --title "Grade round <k> of <registration id> with the result-auditor" --type task --priority 2`, with the
    run record's path in the description, and name the bead in your report. From the commit of a passed round until
    it is graded, `LedgerTest` fails the default build. The grade is applied by a session other than yours. That
-   session dispatches the result-auditor, then commits its verdict as
+   session runs the `ledger-grade` skill: the result-auditor and a Codex call grade the round blind from one brief,
+   both transcripts go to the private audits database through `scripts/audit-archive`, and the verdict is committed as
    `docs/ledger/confirmations/<registration id>/round-<k>-grade.md` with the fields `round`, `grader: result-auditor`,
-   `grading-record` (the auditor's T2 record), `grade`, and `model` (the grader's model family). It also sets the ledger row's grade, registration and run record to match.
+   `grading-record` (the auditor's T2 record), `grade`, `model` (the grader's model family), the second grader's
+   fields, and one `transcript:` line per transcript. It also sets the ledger row's grade, registration and run record to match.
 
 ## Producers' exploration
 
