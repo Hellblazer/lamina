@@ -27,19 +27,26 @@ import java.util.concurrent.Future;
  * with m_J the printed masking, split into P's twins, J itself and the rest. X and Z^X are LIST PARSE's layer 4 and the loop's gates as the step read
  * them (the previous step's state). Checks every step: the masking recomputed from c' of every chunk matches the circuit's (which also checks the split
  * on every chunk, since the circuit's masking is computed from c'), c'' matches the circuit's c for every L twin, and KG14's own item sums are zero.
+ * Prefix priming (Sam's choice after suppress1): the same terms are also integrated over the prefix, from the first transition the hook can read
+ * (step 1) to the burial window, and the prefix record says when P ignites and leads and how high each L twin gets before the final item. Descriptive
+ * readout columns: the leader at +10 (the registered readout's state), L's first lead held for DWELL units, and the share of the time after L's first
+ * lead in which L leads.
  * Arguments: output directory, threads, optionally seeds (comma separated; default the calibration seeds) and pairs (comma separated) for a smoke run.
  */
 final class ResonantListSuppress {
 
     static final int HORIZON = 60;             // engineering: units of silence after the final item's onset
     static final int BEFORE = 5;               // engineering: units recorded before the onset
+    static final int DWELL = 5;                // engineering: a sustained lead's persistence, ResonantListLatency.SUSTAIN's one item duration
+    static final int AT = 10;                  // engineering: the registered readout time of RDR-103, reproduced as a descriptive column
     static final double SAMPLE = .25;          // engineering: sampling of the written time course (display only)
     static final String[] CONDS = {"G", "NORB"};
     // the integrated terms, each its change in c: excitation by the loop's bottom-up drive, feedforward inhibition, self-excitation, passive,
     // masking by P's twins, by J itself, by the rest
     static final String[] TERMS = {"bu", "ff", "self", "pass", "mP", "mJ", "mO"};
-    // the windows: burial (5 units before onset), the final item's pulse, and recovery (P's threshold loss to the twin's crossing of 0, or +60)
-    static final String[] WINDOWS = {"bur", "pul", "rec"};
+    // the windows: burial (5 units before onset), the final item's pulse, recovery (P's threshold loss to the twin's crossing of 0, or +60), and
+    // prefix (step 1 to the burial window; prefix plus burial is the whole list before the final item)
+    static final String[] WINDOWS = {"bur", "pul", "rec", "pre"};
 
     private ResonantListSuppress() {}
 
@@ -81,6 +88,7 @@ final class ResonantListSuppress {
                                   + "\tdriveFinalOpenPulse\tdriveGatedRec\tdriveOpenRec\trecUnits");
         for (String w : WINDOWS) for (String t : TERMS) h.append('\t').append(t).append('_').append(w);
         h.append("\tresidualAtRise\ttwinIds\tdriveGatedPulseByTwin\tdriveOpenPulseByTwin");
+        h.append("\tprefixUnits\tpreTransitions\tcLpreMax\ttLpreMax\ttLneg\tcPpreMax\ttPignite\ttPlead\tleaderAt10\ttakeLsust\tleadFracAfterTake");
         return h.toString();
     }
 
@@ -137,7 +145,7 @@ final class ResonantListSuppress {
         }
         long onset = new ListParseProtocol(p.draw().prefixes()[k], ListParseProtocol.AMPLITUDE, ListParseProtocol.DURATION, ListParseProtocol.IOI, spu).steps();
         long start = onset - (long) BEFORE * spu, horizon = onset + (long) HORIZON * spu, every = Math.round(SAMPLE * spu);
-        long pulseEnd = onset + (long) ListParseProtocol.DURATION * spu;
+        long pulseEnd = onset + (long) ListParseProtocol.DURATION * spu, at = onset + (long) AT * spu, dwell = (long) DWELL * spu;
         float dt = 1f / spu;
         double q4 = dt / Kg14Params.TIME_SCALE;
         // the state the step read (the previous hook's): c and z of every chunk, layer 4 X and the loop's gates Z^X; buffers reused
@@ -152,9 +160,16 @@ final class ResonantListSuppress {
         Arrays.fill(resid, Double.NaN);
         Arrays.fill(cL0, Double.NaN);
         Arrays.fill(cLpulMax, Double.NEGATIVE_INFINITY);
+        double[] cLpreMax = new double[nt];
+        long[] tLpreMax = new long[nt], tLneg = new long[nt];
+        Arrays.fill(cLpreMax, Double.NEGATIVE_INFINITY);
+        Arrays.fill(tLpreMax, -1);
+        Arrays.fill(tLneg, -1);
         var acc = new Object() {
             boolean have;
-            long transitions, lossP = -1, lossStrict = -1, takeL = -1;
+            long transitions, preTransitions, lossP = -1, lossStrict = -1, takeL = -1, tPignite = -1, tPlead = -1, run = -1, takeSust = -1, postAll, postLead;
+            char leaderAt = '?';
+            double cPpreMax = Double.NEGATIVE_INFINITY;
             double fieldErr, maskErr, kgOwn, maxRate, cPpeak = Double.NEGATIVE_INFINITY, tPpeak = Double.NaN;
             char onsetLeader = '?';
             int bestPrev = -1, switches;
@@ -171,8 +186,9 @@ final class ResonantListSuppress {
             public void at(long step, Kg14Circuit kg, float[] zx, float[] lower) {
                 long read = step - 1;
                 for (int j = 0; j < nc; j++) cs[j] = kg.c(j, 0);
-                if (acc.have && read >= start) {
-                    acc.transitions++;
+                if (acc.have) {
+                    if (read >= start) acc.transitions++;
+                    else acc.preTransitions++;
                     // phase 1, the loop's split, in float as ResonantList.Loop.apply computes it
                     float total = 0f;
                     for (int i = 0; i < n; i++) {
@@ -196,7 +212,7 @@ final class ResonantListSuppress {
                         acc.lossP = read;
                         for (int a = 0; a < nt; a++) recUndef[a] = pc[cl[a]] >= 0; // already nonnegative at P's loss: no recovery window
                     }
-                    int win = read < onset ? 0 : read < pulseEnd ? 1 : -1; // burial [onset-5, onset), pulse [onset, onset+1)
+                    int win = read < start ? 3 : read < onset ? 0 : read < pulseEnd ? 1 : -1; // prefix [1, onset-5), burial [onset-5, onset), pulse [onset, onset+1)
                     int bestNow = 0;
                     for (int a = 0; a < nt; a++) {
                         int j = cl[a];
@@ -256,6 +272,13 @@ final class ResonantListSuppress {
                                 resid[a] = bu - ff + self - h * m; // the drive beyond passive on the crossing transition, rate units
                             }
                         }
+                        if (read < onset) {
+                            if (c > cLpreMax[a]) {
+                                cLpreMax[a] = c;
+                                tLpreMax[a] = read;
+                            }
+                            if (tLneg[a] < 0 && c < 0) tLneg[a] = read;
+                        }
                         if (read >= onset) {
                             if (read == onset) cL0[a] = c;
                             cLmin[a] = Math.min(cLmin[a], c);
@@ -273,6 +296,21 @@ final class ResonantListSuppress {
                         }
                         if (acc.lossStrict < 0 && read > onset && !leads(pc, bp, inP, nc)) acc.lossStrict = read;
                         if (acc.takeL < 0 && leads(pc, best(pc, cl), inL, nc)) acc.takeL = read;
+                        boolean lLeads = leads(pc, best(pc, cl), inL, nc);
+                        if (read == at) acc.leaderAt = leader(pc, bp, best(pc, cl), inP, inL, nc, lLeads);
+                        if (lLeads) {
+                            if (acc.run < 0) acc.run = read;
+                            if (acc.takeSust < 0 && read - acc.run >= dwell) acc.takeSust = acc.run;
+                        } else acc.run = -1;
+                        if (acc.takeL >= 0) {
+                            acc.postAll++;
+                            if (lLeads) acc.postLead++;
+                        }
+                    } else {
+                        int bp = best(pc, cp);
+                        acc.cPpreMax = Math.max(acc.cPpreMax, pc[bp]);
+                        if (acc.tPignite < 0 && pc[bp] > Kg14Params.THRESHOLD) acc.tPignite = read;
+                        if (acc.tPlead < 0 && leads(pc, bp, inP, nc)) acc.tPlead = read;
                     }
                     if ((read - start) % every == 0) {
                         int j = cl[bestNow], bo = -1;
@@ -304,6 +342,11 @@ final class ResonantListSuppress {
                 if (step >= horizon) {
                     for (int a = 0; a < nt; a++) cLend[a] = pc[cl[a]]; // the terminal state at +60
                     if (acc.takeL < 0 && leads(pc, best(pc, cl), inL, nc)) acc.takeL = step; // a lead first reached in the terminal state
+                    // the sustained lead on the terminal state too, as ResonantListLatency counts it (its last state is the horizon's)
+                    if (leads(pc, best(pc, cl), inL, nc)) {
+                        if (acc.run < 0) acc.run = step;
+                        if (acc.takeSust < 0 && step - acc.run >= dwell) acc.takeSust = acc.run;
+                    }
                     throw new Horizon();
                 }
             }
@@ -340,6 +383,10 @@ final class ResonantListSuppress {
             dop.append(sep).append(String.format(Locale.ROOT, "%.6g", driveO[b]));
         }
         s.append('\t').append(ids).append('\t').append(dg).append('\t').append(dop);
+        s.append(String.format(Locale.ROOT, "\t%.3f\t%d\t%.6f\t%s\t%s\t%.6f\t%s\t%s\t%c\t%s\t%s", (double) onset / spu, acc.preTransitions, cLpreMax[a],
+                               units(tLpreMax[a], onset, spu), units(tLneg[a], onset, spu), acc.cPpreMax, units(acc.tPignite, onset, spu),
+                               units(acc.tPlead, onset, spu), acc.leaderAt, units(acc.takeSust, onset, spu),
+                               acc.postAll == 0 ? "NA" : String.format(Locale.ROOT, "%.6f", (double) acc.postLead / acc.postAll)));
         rows.add(new String[] {"S", s.toString()});
         return rows;
     }
@@ -364,6 +411,17 @@ final class ResonantListSuppress {
         if (!(c[b] > Kg14Params.THRESHOLD)) return false;
         for (int j = 0; j < nc; j++) if (!in[j] && !((double) c[b] - c[j] > ResonantListLatency.MARGIN)) return false;
         return true;
+    }
+
+    /** The leader class as ResonantListLatency classifies it: P, L, another chunk leading alone (O), or none (N). */
+    private static char leader(float[] c, int bp, int bl, boolean[] inP, boolean[] inL, int nc, boolean lLeads) {
+        if (leads(c, bp, inP, nc)) return 'P';
+        if (lLeads) return 'L';
+        int bo = -1;
+        for (int j = 0; j < nc; j++) if (!inP[j] && !inL[j] && (bo < 0 || c[j] > c[bo])) bo = j;
+        if (bo < 0 || !(c[bo] > Kg14Params.THRESHOLD)) return 'N';
+        for (int j = 0; j < nc; j++) if (j != bo && !((double) c[bo] - c[j] > ResonantListLatency.MARGIN)) return 'N';
+        return 'O';
     }
 
     private static int best(float[] c, int[] chunks) {
