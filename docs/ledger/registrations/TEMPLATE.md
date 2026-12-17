@@ -1,0 +1,64 @@
+# Registration template
+
+A registration is one file per registered decision, `docs/ledger/registrations/<id>.md`, where `<id>` is the
+registration id (RDR-106, Technical Design item 1). This file is the template and is not checked. Copy it, delete
+this preamble and the comments, and fill in the sections in order. The file is append-only: each commit of it
+begins with the whole previous version. `RegistrationTest` checks every file here in the default build.
+
+Sections 1 to 3 must each be committed in a commit that strictly precedes the first commit that adds a file under
+the results paths: an ancestor of it, and not the same commit. Commit section 1 before any run the decision will
+rest on, section 2 before the scorer exists, and section 3 before any result file.
+
+Every field is one `key: value` line with a non-blank value, and a key is given once per section; only `claim` and
+`approval` repeat, one line per candidate. The three list-study keys are given together or not at all.
+
+## Section 1: producer
+study: <study name, the same as in docs/ledger/vault.tsv>
+session: <the producer's session name>
+code-commit: <commit of the code the runs use>
+results-paths: <comma-separated directories where the decision's data and run records will be committed>
+claim: <candidate id> | <count, figure-match, negative-seeded or mechanism> | <the claim in one sentence> | null <the effect the claim states, e.g. p <= 0.5>
+configurations: <every configuration to be tried: readouts, delays, arms, parameter points>
+alpha: <decision-level alpha, e.g. 0.05>
+q: <BY level when the decision reports a subset of its candidates, or ->
+k: <maximum number of confirmation rounds, K>
+draws-per-round: <draws taken from the reserved range per round>
+power: <power of each round's test at alpha/K for the stated effect, and how it was computed>
+reserved-range: generator=<generator> derivation=<derivation> positions=<from>-<to>
+n: <list studies only: the number of items>
+lists-per-round: <list studies only: lists per round>
+explored-item-sets: <list studies only: how many item sets of n items the study's exploration has used>
+
+The reserved range must hold at least 4 x K x draws-per-round positions. In a list study the item sets of n items
+(lists of 2 to 5 items, so C(n,2) + ... + C(n,5): 56 at n = 6, 112 at n = 7, 210 at n = 8, 372 at n = 9), less the
+explored ones, must number at least 4 x K x lists-per-round.
+
+## Section 2: audit role
+session: <the audit role's session name>
+approval: <candidate id> approved | <candidate id> rejected: <why>   (one line per claim of section 1; a rejected claim stops every round)
+round-1-hash: <SHA-256, as 64 lowercase hex digits, of round 1's selection seed written as lowercase hex text>
+round-2-hash: <one line per round, up to K, each of an independent random seed of at least 128 bits>
+
+## Section 3: scorer
+scorer-commit: <commit of the scorer, a descendant of the commit that added section 2>
+
+## Round 1
+run-record: docs/ledger/confirmations/<id>/round-1.md
+outcome: <pass or fail, per candidate>
+earlier-rounds: <none, or each earlier round and its outcome>
+
+A round that cannot run is recorded with no run-record line and the outcome `void: seed lost` or
+`void: range exhausted`; it counts toward K.
+
+<!--
+A run record, docs/ledger/confirmations/<id>/round-<k>.md, is written by the audit role and holds:
+round: <k>
+session: <the audit role's session name, never the producer's>
+code-commit: <as section 1>
+scorer-commit: <as section 3>
+seed: <this round's selection seed, lowercase hex, at least 32 digits; no other round's seed>
+draws: <the positions taken from the reserved range, comma-separated, in the order the selection took them; draws-per-round of them>
+item-sets: <list studies: the item sets of the lists run>
+outcome: <pass or fail per candidate, with the test statistic and p-value>
+log: docs/ledger/confirmations/<id>/round-<k>-lab-remote.log (a file under this directory may show round k's seed only if its name begins round-<k>-)
+-->

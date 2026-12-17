@@ -1,0 +1,447 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+package com.hellblazer.lamina.cortical;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+/**
+ * RDR-106 Phase 1 Step 1 (lamina-4z4.1): every registration under {@code docs/ledger/registrations/} keeps the rules of
+ * {@link Registrations}, and each rule is shown to fail on a registration that breaks it, in a scratch git repository built by the test.
+ */
+class RegistrationTest {
+
+    static final Path DIR = Path.of("docs/ledger/registrations");
+    static final String SEED1 = "00112233445566778899aabbccddeeff", SEED2 = "ffeeddccbbaa99887766554433221100";
+
+    static List<Path> files() throws IOException {
+        try (Stream<Path> s = Files.list(DIR)) {
+            return s.filter(p -> p.toString().endsWith(".md") && !p.getFileName().toString().equals("TEMPLATE.md")).sorted().toList();
+        }
+    }
+
+    @Test
+    void everyRegistrationKeepsTheRules() throws IOException {
+        var problems = new ArrayList<String>();
+        Path root = Path.of("").toAbsolutePath();
+        var git = new Registrations.Git(root);
+        for (Path f : files()) {
+            problems.addAll(Registrations.check(root, f.toAbsolutePath(), git));
+        }
+        assertTrue(problems.isEmpty(), String.join("\n", problems));
+    }
+
+    @Test
+    void theItemSetUniverseIsTheSumOfC2To5() {
+        assertEquals(56, Registrations.itemSetUniverse(6));
+        assertEquals(112, Registrations.itemSetUniverse(7));
+        assertEquals(210, Registrations.itemSetUniverse(8));
+        assertEquals(372, Registrations.itemSetUniverse(9));
+    }
+
+    @Test
+    void theSelectionOrderIsAPermutationFixedByTheSeed() {
+        var a = Registrations.selectionOrder(SEED1, 1000, 1015);
+        assertEquals(a, Registrations.selectionOrder(SEED1, 1000, 1015));
+        assertEquals(16, a.stream().distinct().count());
+        assertTrue(a.stream().allMatch(x -> x >= 1000 && x <= 1015));
+        assertTrue(!a.equals(Registrations.selectionOrder(SEED2, 1000, 1015)), "seeds beginning with f parse as unsigned and give another order");
+    }
+
+    // ------------------------------------------------------------------ a scratch repository
+
+    static String s1(String code, int k, String positions, String listStudy) {
+        return "# Registration r1\n\n" + Registrations.S1 + "\nstudy: demo\nsession: producer\ncode-commit: " + code + "\nresults-paths: results\n"
+                + "claim: c1 | count | recognizes more than half | null p <= 0.5\nconfigurations: one\nalpha: 0.05\nq: -\nk: " + k
+                + "\ndraws-per-round: 2\npower: 0.8 at p = 0.75, exact binomial\nreserved-range: generator=G derivation=D positions=" + positions + "\n" + listStudy + "\n";
+    }
+
+    static String s2(String approval, String... hashes) {
+        var b = new StringBuilder(Registrations.S2 + "\nsession: auditor\napproval: " + approval + "\n");
+        for (int i = 0; i < hashes.length; i++) {
+            b.append("round-").append(i + 1).append("-hash: ").append(hashes[i]).append('\n');
+        }
+        return b.append('\n').toString();
+    }
+
+    static String s3(String scorer) {
+        return Registrations.S3 + "\nscorer-commit: " + scorer + "\n\n";
+    }
+
+    static String round(int i) {
+        return "## Round " + i + "\nrun-record: docs/ledger/confirmations/r1/round-" + i + ".md\noutcome: c1 pass\nearlier-rounds: none\n\n";
+    }
+
+    static String firstDraws(String seed, int n) {
+        return Registrations.selectionOrder(seed, 1000, 1015).stream().limit(n).map(String::valueOf).collect(Collectors.joining(", "));
+    }
+
+    static String record(int i, String seed, String session, String code, String scorer, String draws) {
+        return "round: " + i + "\nsession: " + session + "\ncode-commit: " + code + "\nscorer-commit: " + scorer + "\nseed: " + seed + "\ndraws: " + draws
+                + "\nitem-sets: -\noutcome: c1 pass, 16 of 20, p = 0.006\nlog: docs/ledger/confirmations/r1/round-" + i + "-lab-remote.log\n";
+    }
+
+    record Repo(Path root, Registrations.Git git) {
+        static Repo init(Path dir) throws IOException {
+            Files.createDirectories(dir);
+            var r = new Repo(dir, new Registrations.Git(dir));
+            r.git.run("init", "-q", "-b", "main");
+            r.git.run("config", "user.email", "t@example.com");
+            r.git.run("config", "user.name", "t");
+            Files.createDirectories(dir.resolve(DIR));
+            return r;
+        }
+
+        Repo write(String path, String text) throws IOException {
+            Files.createDirectories(root.resolve(path).getParent());
+            Files.writeString(root.resolve(path), text);
+            return this;
+        }
+
+        String commit() throws IOException {
+            git.run("add", "-A");
+            git.run("-c", "commit.gpgsign=false", "-c", "core.hooksPath=/dev/null", "commit", "-q", "-m", "step");
+            return git.run("rev-parse", "HEAD").strip();
+        }
+
+        String body() throws IOException {
+            return Files.readString(root.resolve(REG));
+        }
+
+        List<String> check() throws IOException {
+            return Registrations.check(root, root.resolve(REG), git);
+        }
+
+        boolean says(String fragment) throws IOException {
+            return check().stream().anyMatch(p -> p.contains(fragment));
+        }
+
+        /** The rules without the git history ones, for a file that is not committed. */
+        List<String> text() throws IOException {
+            return Registrations.check(root, root.resolve(REG), null);
+        }
+    }
+
+    static final String REG = "docs/ledger/registrations/r1.md";
+
+    /** The code, section 1, section 2, the scorer, section 3, a result, then round 1 with its run record and log: each its own commit. */
+    record Good(Repo repo, String code, String scorer) {}
+
+    static Good good(Path dir, int k, String... hashes) throws IOException {
+        var r = Repo.init(dir);
+        String code = r.write("src/code.txt", "code\n").commit();
+        String t = s1(code, k, "1000-1015", "");
+        r.write(REG, t).commit();
+        t += s2("c1 approved", hashes);
+        r.write(REG, t).commit();
+        String scorer = r.write("src/scorer.txt", "scorer\n").commit();
+        t += s3(scorer);
+        r.write(REG, t).commit();
+        r.write("results/data.tsv", "x\n").commit();
+        t += round(1);
+        r.write(REG, t).write("docs/ledger/confirmations/r1/round-1.md", record(1, SEED1, "auditor", code, scorer, firstDraws(SEED1, 2)))
+                .write("docs/ledger/confirmations/r1/round-1-lab-remote.log", "ok\n").commit();
+        return new Good(r, code, scorer);
+    }
+
+    static Good good(Path dir) throws IOException {
+        return good(dir, 2, Registrations.sha256(SEED1), Registrations.sha256(SEED2));
+    }
+
+    @Test
+    void aRegistrationThatKeepsEveryRulePasses(@TempDir Path dir) throws IOException {
+        assertEquals(List.of(), good(dir).repo().check());
+    }
+
+    @Test
+    void aGitErrorFailsLoudlyInsteadOfSkippingTheBeforeCheck(@TempDir Path dir) throws IOException {
+        Files.createDirectories(dir.resolve(DIR));
+        Files.writeString(dir.resolve(REG), s1("abc1234", 1, "1000-1007", ""));
+        assertThrows(IOException.class, () -> Registrations.check(dir, dir.resolve(REG), new Registrations.Git(dir)));
+    }
+
+    @Test
+    void aSectionAddedInTheSameCommitAsTheFirstResultIsNotBefore(@TempDir Path dir) throws IOException {
+        var r = Repo.init(dir);
+        String code = r.write("src/code.txt", "code\n").commit();
+        String t = s1(code, 1, "1000-1007", "") + s2("c1 approved", Registrations.sha256(SEED1));
+        r.write(REG, t).commit();
+        String scorer = r.write("src/scorer.txt", "s\n").commit();
+        r.write(REG, t + s3(scorer)).write("results/data.tsv", "x\n").commit();
+        assertTrue(r.says("does not strictly precede"), r.check().toString());
+    }
+
+    @Test
+    void aResultBeforeSectionThreeIsCommittedFails(@TempDir Path dir) throws IOException {
+        var r = Repo.init(dir);
+        String code = r.write("src/code.txt", "code\n").commit();
+        r.write(REG, s1(code, 1, "1000-1007", "")).commit();
+        r.write("results/data.tsv", "x\n").commit();
+        assertTrue(r.says("is missing, but files under the results paths are committed"), r.check().toString());
+    }
+
+    @Test
+    void aScorerLineAppendedAfterTheResultsDatesSectionThreeAfterThem(@TempDir Path dir) throws IOException {
+        var r = Repo.init(dir);
+        String code = r.write("src/code.txt", "code\n").commit();
+        String t = s1(code, 1, "1000-1007", "") + s2("c1 approved", Registrations.sha256(SEED1)) + Registrations.S3 + "\n";
+        r.write(REG, t).commit();
+        r.write("results/data.tsv", "x\n").commit();
+        String scorer = r.write("src/scorer.txt", "s\n").commit();
+        r.write(REG, t + "scorer-commit: " + scorer + "\n").commit();
+        assertTrue(r.says("\"## Section 3: scorer\" in its final text was committed in"), r.check().toString());
+    }
+
+    @Test
+    void aResultAddedOnASideBranchCutBeforeTheRegistrationFails(@TempDir Path dir) throws IOException {
+        var g = good(dir);
+        var r = g.repo();
+        String base = g.code();
+        r.git().run("checkout", "-q", "-b", "side", base);
+        r.write("results/early.tsv", "early\n").commit();
+        r.git().run("checkout", "-q", "main");
+        r.git().run("-c", "commit.gpgsign=false", "-c", "core.hooksPath=/dev/null", "merge", "-q", "--no-edit", "side");
+        assertTrue(r.says("does not strictly precede"), r.check().toString());
+    }
+
+    @Test
+    void aScorerCommitMadeBeforeTheApprovalFails(@TempDir Path dir) throws IOException {
+        var r = Repo.init(dir);
+        String code = r.write("src/code.txt", "code\n").commit();
+        String scorer = r.write("src/scorer.txt", "s\n").commit();
+        String t = s1(code, 1, "1000-1007", "");
+        r.write(REG, t).commit();
+        t += s2("c1 approved", Registrations.sha256(SEED1));
+        r.write(REG, t).commit();
+        r.write(REG, t + s3(scorer)).commit();
+        assertTrue(r.says("was not written after the approval"), r.check().toString());
+    }
+
+    @Test
+    void anUnknownCommitPinFails(@TempDir Path dir) throws IOException {
+        var r = Repo.init(dir);
+        r.write("src/code.txt", "code\n").commit();
+        r.write(REG, s1("deadbeef", 1, "1000-1007", "")).commit();
+        assertTrue(r.says("code-commit deadbeef is not a commit"), r.check().toString());
+    }
+
+    @Test
+    void anEditedEarlierSectionBreaksAppendOnly(@TempDir Path dir) throws IOException {
+        var r = Repo.init(dir);
+        String code = r.write("src/code.txt", "code\n").commit();
+        String t = s1(code, 1, "1000-1007", "");
+        r.write(REG, t).commit();
+        r.write(REG, t.replace("alpha: 0.05", "alpha: 0.10") + s2("c1 approved", Registrations.sha256(SEED1))).commit();
+        assertTrue(r.says("append-only"), r.check().toString());
+        r.write(REG, t.replace("alpha: 0.05", "alpha: 0.20"));
+        assertTrue(r.says("the working tree does not begin with the committed version"), r.check().toString());
+    }
+
+    @Test
+    void aRoundWithNoResultFileFails(@TempDir Path dir) throws IOException {
+        var r = Repo.init(dir);
+        String code = r.write("src/code.txt", "code\n").commit();
+        String t = s1(code, 2, "1000-1015", "") + s2("c1 approved", Registrations.sha256(SEED1), Registrations.sha256(SEED2));
+        r.write(REG, t).commit();
+        String scorer = r.write("src/scorer.txt", "s\n").commit();
+        t += s3(scorer) + round(1);
+        r.write(REG, t).write("docs/ledger/confirmations/r1/round-1.md", record(1, SEED1, "auditor", code, scorer, firstDraws(SEED1, 2)))
+                .write("docs/ledger/confirmations/r1/round-1-lab-remote.log", "ok\n").commit();
+        assertTrue(r.says("no file is committed under the results paths"), r.check().toString());
+    }
+
+    @Test
+    void aBlankOrMalformedFieldIsReported(@TempDir Path dir) throws IOException {
+        var r = Repo.init(dir);
+        r.write(REG, s1("abc1234", 1, "1000-1007", "").replace("results-paths: results", "results-paths: ").replace("k: 1", "K: 1"));
+        var p = r.text();
+        assertTrue(p.stream().anyMatch(s -> s.contains("malformed field")), p.toString());
+        assertTrue(p.stream().anyMatch(s -> s.contains("section 1 has no results-paths")), p.toString());
+        assertTrue(p.stream().anyMatch(s -> s.contains("section 1 has no k")), p.toString());
+    }
+
+    @Test
+    void aMisnamedSectionAndARepeatedKeyAreReported(@TempDir Path dir) throws IOException {
+        var r = Repo.init(dir);
+        r.write(REG, s1("abc1234", 1, "1000-1007", "alpha: 0.5") + "##Round 4\n");
+        var p = r.text();
+        assertTrue(p.stream().anyMatch(s -> s.contains("given twice")), p.toString());
+        assertTrue(p.stream().anyMatch(s -> s.contains("expected \"## Section 2: audit role\"")), p.toString());
+    }
+
+    @Test
+    void windowsLineEndingsParseLikeUnixOnes() {
+        var r = Registrations.parse("x", s1("abc1234", 1, "1000-1007", "").replace("\n", "\r\n"));
+        assertEquals("0.05", r.one(Registrations.S1, "alpha"));
+        assertEquals(List.of(), r.malformed());
+    }
+
+    @Test
+    void aRejectedOrUndecidedClaimCannotRunARound(@TempDir Path dir) throws IOException {
+        var g = good(dir);
+        var r = g.repo();
+        r.write(REG, r.body().replace("approval: c1 approved", "approval: c1 rejected: not independent"));
+        assertTrue(r.says("claim c1 was rejected"), r.check().toString());
+        r.write(REG, r.body().replace("approval: c1 rejected: not independent", "approval: c9 approved"));
+        assertTrue(r.says("section 2 does not decide claim c1"), r.check().toString());
+    }
+
+    @Test
+    void aSeedThatDoesNotMatchItsRoundsHashFails(@TempDir Path dir) throws IOException {
+        var r = good(dir, 1, Registrations.sha256(SEED2)).repo();
+        assertTrue(r.says("does not hash to round-1-hash"), r.check().toString());
+    }
+
+    @Test
+    void anyFileThatRevealsAnotherRoundsSeedFailsHoweverItIsSpelled(@TempDir Path dir) throws IOException {
+        var r = good(dir).repo();
+        r.write("docs/ledger/confirmations/r1/round-1-lab-remote.log", "next seed 0x" + SEED2.toUpperCase() + "_end\n");
+        assertTrue(r.says("round-1-lab-remote.log reveals round 2's seed"), r.check().toString());
+        r.write("docs/ledger/confirmations/r1/round-1-lab-remote.log", "ok\n");
+        r.write(REG, r.body() + "note: seed_" + SEED2 + "\n");
+        assertTrue(r.says("the registration reveals round 2's seed"), r.check().toString());
+    }
+
+    @Test
+    void aShortSeedARepeatedHashAndTheProducersSessionFail(@TempDir Path dir) throws IOException {
+        String shortSeed = "0011223344556677";
+        var g = good(dir, 2, Registrations.sha256(shortSeed), Registrations.sha256(shortSeed));
+        g.repo().write("docs/ledger/confirmations/r1/round-1.md", record(1, shortSeed, "producer", g.code(), g.scorer(), firstDraws(SEED1, 2)));
+        var p = g.repo().check();
+        assertTrue(p.stream().anyMatch(s -> s.contains("at least 128 bits")), p.toString());
+        assertTrue(p.stream().anyMatch(s -> s.contains("repeats an earlier round's hash")), p.toString());
+        assertTrue(p.stream().anyMatch(s -> s.contains("not run by the audit role's session")), p.toString());
+    }
+
+    @Test
+    void drawsOutOfTheirSeedsOrderOrOtherPinsFail(@TempDir Path dir) throws IOException {
+        var g = good(dir);
+        var order = Registrations.selectionOrder(SEED1, 1000, 1015);
+        g.repo().write("docs/ledger/confirmations/r1/round-1.md", record(1, SEED1, "auditor", g.scorer(), g.scorer(), order.get(1) + ", " + order.get(0)));
+        var p = g.repo().check();
+        assertTrue(p.stream().anyMatch(s -> s.contains("out of the selection order")), p.toString());
+        assertTrue(p.stream().anyMatch(s -> s.contains("ran code commit")), p.toString());
+    }
+
+    @Test
+    void moreRoundsThanKFail(@TempDir Path dir) throws IOException {
+        var g = good(dir, 1, Registrations.sha256(SEED1));
+        var r = g.repo();
+        r.write(REG, r.body() + round(2)).write("docs/ledger/confirmations/r1/round-2.md", record(2, SEED2, "auditor", g.code(), g.scorer(), firstDraws(SEED2, 2)));
+        assertTrue(r.says("more than K = 1"), r.check().toString());
+    }
+
+    @Test
+    void aVoidRoundNeedsNoRunRecordAndCountsTowardK(@TempDir Path dir) throws IOException {
+        var g = good(dir, 1, Registrations.sha256(SEED1));
+        var r = g.repo();
+        String t = r.body().replace("outcome: c1 pass\n", "outcome: void: range exhausted\n")
+                .replace("run-record: docs/ledger/confirmations/r1/round-1.md\n", "");
+        r.write(REG, t);
+        Files.delete(dir.resolve("docs/ledger/confirmations/r1/round-1.md"));
+        var p = r.check().stream().filter(s -> !s.contains("append-only")).toList();
+        assertEquals(List.of(), p);
+        r.write(REG, t + round(2));
+        assertTrue(r.says("more than K = 1"), r.check().toString());
+    }
+
+    @Test
+    void aReservedRangeSmallerThanFourKDrawsFails(@TempDir Path dir) throws IOException {
+        Repo.init(dir).write(REG, s1("abc1234", 2, "1000-1014", ""));
+        assertTrue(Registrations.check(dir, dir.resolve(REG), null).stream().anyMatch(p -> p.contains("fewer than 4 x K x draws per round = 16")));
+    }
+
+    @Test
+    void aListStudyAtSixItemsCannotHoldARoundAndAtEightItemsCan(@TempDir Path dir) throws IOException {
+        Repo.init(dir).write(REG, s1("abc1234", 1, "1000-1007", "n: 6\nlists-per-round: 10\nexplored-item-sets: 45"));
+        var p = Registrations.check(dir, dir.resolve(REG), null);
+        assertTrue(p.stream().anyMatch(s -> s.contains("leaves 11 unexplored item sets, fewer than 4 x K x lists per round = 40")), p.toString());
+        Files.writeString(dir.resolve(REG), s1("abc1234", 1, "1000-1007", "n: 8\nlists-per-round: 50\nexplored-item-sets: 0"));
+        assertEquals(List.of(), Registrations.check(dir, dir.resolve(REG), null));
+        Files.writeString(dir.resolve(REG), s1("abc1234", 1, "1000-1007", "n: 8\nlists-per-round: 50"));
+        assertTrue(Registrations.check(dir, dir.resolve(REG), null).stream().anyMatch(s -> s.contains("gives all of n, lists-per-round and explored-item-sets")));
+    }
+
+    @Test
+    void anUnknownClaimKindAndAnAlphaOutsideZeroToOneFail(@TempDir Path dir) throws IOException {
+        Repo.init(dir).write(REG, s1("abc1234", 1, "1000-1007", "").replace("| count |", "| vibe |").replace("alpha: 0.05", "alpha: 1.5"));
+        var p = Registrations.check(dir, dir.resolve(REG), null);
+        assertTrue(p.stream().anyMatch(s -> s.contains("is not \"<id> | <kind>")), p.toString());
+        assertTrue(p.stream().anyMatch(s -> s.contains("is not in (0, 1)")), p.toString());
+    }
+
+    @Test
+    void aGitCallAfterTheShallowCheckThatFailsThrows(@TempDir Path dir) throws IOException {
+        var r = good(dir).repo();
+        r.write(REG, r.body().replace("results-paths: results", "results-paths: results, ,other"));
+        assertThrows(IOException.class, r::check);
+    }
+
+    @Test
+    void sectionThreeWithoutAScorerCommitFailsAndSoDoesARoundBeforeIt(@TempDir Path dir) throws IOException {
+        var r = good(dir).repo();
+        r.write(REG, r.body().replaceFirst("scorer-commit: [0-9a-f]+\n", ""));
+        var p = r.text();
+        assertTrue(p.stream().anyMatch(s -> s.contains("section 3 has no scorer-commit")), p.toString());
+        assertTrue(p.stream().anyMatch(s -> s.contains("a round section before section 3 names the scorer")), p.toString());
+    }
+
+    @Test
+    void anUnresolvedScorerPinFails(@TempDir Path dir) throws IOException {
+        var g = good(dir);
+        g.repo().write(REG, g.repo().body().replace("scorer-commit: " + g.scorer(), "scorer-commit: deadbeef"));
+        assertTrue(g.repo().says("scorer-commit deadbeef is not a commit"), g.repo().check().toString());
+    }
+
+    @Test
+    void resultsPathsOutsideTheRepositoryOrInsideTheLedgerFail(@TempDir Path dir) throws IOException {
+        for (String bad : List.of("/abs", "../up", "docs/ledger/x")) {
+            Repo.init(dir.resolve(String.valueOf(bad.hashCode()))).write(REG, s1("abc1234", 1, "1000-1007", "").replace("results-paths: results", "results-paths: " + bad));
+            Path d = dir.resolve(String.valueOf(bad.hashCode()));
+            assertTrue(Registrations.check(d, d.resolve(REG), null).stream().anyMatch(s -> s.contains("results path \"" + bad + "\"")), bad);
+        }
+    }
+
+    @Test
+    void aClaimDecidedTwiceOrAnApprovalOfAnUnknownClaimFails(@TempDir Path dir) throws IOException {
+        Repo.init(dir).write(REG, s1("abc1234", 1, "1000-1007", "") + s2("c1 approved", Registrations.sha256(SEED1)) + "approval: c1 approved\napproval: c9 approved\n");
+        var p = Registrations.check(dir, dir.resolve(REG), null);
+        assertTrue(p.stream().anyMatch(s -> s.contains("claim c1 is decided twice")), p.toString());
+        assertTrue(p.stream().anyMatch(s -> s.contains("approval names claim c9, which section 1 does not")), p.toString());
+    }
+
+    @Test
+    void aStudyWithoutItemSetsTakesTheFirstPositionsOfTheOrder(@TempDir Path dir) throws IOException {
+        var g = good(dir);
+        var order = Registrations.selectionOrder(SEED1, 1000, 1015);
+        g.repo().write("docs/ledger/confirmations/r1/round-1.md", record(1, SEED1, "auditor", g.code(), g.scorer(), order.get(0) + ", " + order.get(2)));
+        assertTrue(g.repo().says("are not the first 2 positions of the selection order"), g.repo().check().toString());
+    }
+
+    @Test
+    void aShallowCloneIsReported(@TempDir Path dir) throws IOException {
+        var g = good(dir.resolve("src"));
+        var clone = dir.resolve("clone");
+        g.repo().git().run("clone", "-q", "--depth", "1", "file://" + g.repo().root(), clone.toString());
+        assertTrue(Registrations.check(clone, clone.resolve(REG), new Registrations.Git(clone)).stream().anyMatch(s -> s.contains("the clone is shallow")));
+    }
+
+    @Test
+    void missingOrSurplusRoundHashesFail(@TempDir Path dir) throws IOException {
+        Repo.init(dir).write(REG, s1("abc1234", 1, "1000-1007", "") + s2("c1 approved", "abc", Registrations.sha256(SEED2)));
+        var p = Registrations.check(dir, dir.resolve(REG), null);
+        assertTrue(p.stream().anyMatch(s -> s.contains("round-1-hash is missing or not 64")), p.toString());
+        assertTrue(p.stream().anyMatch(s -> s.contains("a hash for round 2, beyond K = 1")), p.toString());
+    }
+}

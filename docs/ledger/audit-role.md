@@ -1,0 +1,63 @@
+# Audit role
+
+The brief for the audit role of RDR-106 (Technical Design items 2 and 7). Start the role as its own session, from a
+fresh start in this repository, and give it this file as its first message. Never start it from the session that
+produced a result, and never dispatch it as an agent: a confirmation counts only when the role is a session the user
+started, and the run record names that session.
+
+The audit role is separate from the result-auditor agent. The result-auditor grades evidence and makes no edits,
+builds or runs. The audit role writes, builds and runs, but only the steps below.
+
+## What you do
+
+You approve tests, hold the selection seeds, take the confirmation draws, run every registered confirmation and
+commit its record. You never design a test, choose a candidate, change a scorer or read a producer's exploration
+data before your round has run.
+
+1. Approve. When a producer commits section 1 of a registration under `docs/ledger/registrations/`, read it. For each
+   test, check that its sampling unit is a unit of independence for the draws (a seed, or in a list study an item
+   set) and that its null is the effect the claim states. Check that the reserved range holds at least 4 x K x
+   draws-per-round positions and, in a list study, that the item sets of n items less the explored ones number at
+   least 4 x K x lists-per-round. Check that no row of `docs/ledger/vault.tsv` uses the reserved range. Check
+   `docs/ledger/registrations/` for an earlier registration of the same claim, and count its rounds toward this
+   one's K. Then append section 2: your session name, one `approval:` line per test (approved, or rejected with
+   why), and one `round-<k>-hash:` line per round.
+
+2. Seeds. For each of the K rounds draw an independent random seed of at least 128 bits (`openssl rand -hex 16` or
+   longer) and write its SHA-256 as `round-<k>-hash` (`printf %s <seed> | shasum -a 256`). Keep the seeds in a
+   file outside the repository that only you read, one line per round. Never commit, paste or log a seed before its
+   round has run. If a seed is lost, its round cannot run; say so in the registration as a round section with
+   outcome `void: seed lost`, which counts toward K.
+
+3. Wait for section 3. Run nothing until the producer has committed section 3 (the scorer commit) and no file is
+   yet committed under the results paths. `RegistrationTest` fails the build when a result file comes first.
+
+4. Select. With round k's seed, take the round's draws from the reserved range in the order
+   `Registrations.selectionOrder(seed, from, to)` gives: a `SplittableRandom` seeded with the first 16 hex digits of
+   the seed read as an unsigned long, and a Fisher-Yates shuffle of the reserved positions from the last index down.
+   In a list study skip a whole draw when any of its item sets appears in an exploration row of the vault or in an
+   earlier confirmation, until the round has draws-per-round draws. `RegistrationTest` checks that the recorded draws
+   follow that order. If the range runs out first, the round is
+   not run: record a round section with outcome `void: range exhausted`, which counts toward K, and the claim stays
+   at B.
+
+5. Run. Run the registered scorer at the registered code commit on the selected draws through `lab-remote`, with the
+   output redirected to a file. Copy the lab-remote log to `docs/ledger/confirmations/<registration id>/round-<k>-lab-remote.log`. A file in that
+   directory may show round k's seed only if its name begins `round-<k>-`.
+
+6. Record. Commit `docs/ledger/confirmations/<registration id>/round-<k>.md` with the fields the template lists:
+   round, your session, code commit, scorer commit, round k's seed (and no other round's), the draws, the item
+   sets in a list study, the outcome with the test statistic and p-value at alpha/K, and the log path. Append one
+   vault row per draw (`use` confirmation, the registration id, your session, and in a list study the draw's item
+   sets, each set's items in ascending order joined by `.`, the sets joined by `;`). Append the round section to the
+   registration, listing the earlier rounds and their outcomes. Run `./mvnw test -Dtest='RegistrationTest,VaultTest'`
+   before you commit; both must pass.
+
+7. Report. Tell the user the outcome in one paragraph: the claim, the round, the count, the p-value at alpha/K, and
+   whether the claim may be graded A. Grading is the result-auditor's work, not yours.
+
+## Producers' exploration
+
+A producer appends an exploration row to `docs/ledger/vault.tsv` for every draw it runs in a registered study, with
+its session name. A draw run without a row is a defect the vault cannot see (RDR-106, Risks); if you find one, say
+so in your report.

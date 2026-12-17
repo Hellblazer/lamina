@@ -27,6 +27,9 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+        with:
+          # RegistrationTest's before-check reads the history of docs/ledger/registrations (RDR-106); a shallow clone fails it
+          fetch-depth: 0
       - uses: graalvm/setup-graalvm@v1
         with:
           java-version: '25'

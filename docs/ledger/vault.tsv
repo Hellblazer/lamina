@@ -1,0 +1,12 @@
+study	n	generator	derivation	position	item_sets	session	use	registration
+resonant-list-gx	6	SplittableRandom	listsOfRun3(n,10,seed)	11	0.2.3.4.5;0.2.5;2.5;2.4;2.4.5;0.1.3;3.4.5;1.3.4;1.4.5;0.1.2.3.4	unknown	exploration	
+resonant-list-gx	6	SplittableRandom	listsOfRun3(n,10,seed)	12	0.1.2.4.5;0.3;2.3.5;0.2.3.4;1.2.3.5;1.2.4;0.2.3;0.1.3.4.5;1.3.4.5;0.1.3.5	unknown	exploration	
+resonant-list-gx	6	SplittableRandom	listsOfRun3(n,10,seed)	13	0.2.3.5;1.4.5;4.5;0.1.2.3;1.5;0.1.2.3.4;0.2.4.5;0.1.3.4.5;3.4;0.1.3.4	unknown	exploration	
+resonant-list-gx	6	SplittableRandom	listsOfRun3(n,10,seed)	14	0.2.5;0.1.2.4.5;1.2.3.4.5;2.5;0.1.2.3;0.2.3.5;0.2.3;3.5;0.1.3.4.5;0.2.3.4.5	unknown	exploration	
+resonant-list-gx	6	SplittableRandom	listsOfRun3(n,10,seed)	15	0.1.2.4;0.3.4.5;0.1.5;3.5;0.3;0.1.2.3.4;1.2.3.4.5;0.2.5;1.4;0.1.4	unknown	exploration	
+resonant-list-gx	6	SplittableRandom	listsOfRun3(n,10,seed)	16	0.1.2.3.5;1.2.3.4;1.3.4.5;1.2.3;4.5;1.4;1.3.5;1.2.3.5;0.1.2.3.4;2.5	unknown	exploration	
+resonant-list-gx	6	SplittableRandom	listsOfRun3(n,10,seed)	17	0.2.5;2.5;2.4;2.4.5;0.1.3;3.4.5;1.3.4;1.4.5;0.1.2.3.4;0.2.3.4.5	unknown	exploration	
+resonant-list-gx	6	SplittableRandom	listsOfRun3(n,10,seed)	18	0.3;2.3.5;0.2.3.4;1.2.3.5;1.2.4;0.2.3;0.1.3.4.5;1.3.4.5;0.1.3.5;1.4	unknown	exploration	
+resonant-list-gx	6	SplittableRandom	listsOfRun3(n,10,seed)	100	0.2.3.4.5;2.4;2.3.4.5;0.1.2.4.5;1.2.3.4.5;0.3.4;1.2.4;2.3.4;4.5;0.1.5	unknown	exploration	
+resonant-list-gx	6	SplittableRandom	listsOfRun3(n,10,seed)	101	0.1.2.4.5;0.3.4.5;0.2.3;0.1.3.4.5;0.3.5;0.1.2.4;0.1.4.5;0.2.4.5;0.1.3.5;1.2.3.5	unknown	exploration	
+resonant-list-gx	6	SplittableRandom	listsOfRun3(n,10,seed)	102	1.2.3.4.5;0.2.3.5;0.5;2.5;0.2.3.4.5;0.1.2.3.4;0.1.3.5;2.4;1.3.4;0.2.4	unknown	exploration	

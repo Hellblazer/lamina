@@ -52,6 +52,17 @@ Rules:
 - A capability bar that the untrained or ablated circuit also meets does not show the capability.
 - A difference the size of float rounding that decides a bar line is not a finding.
 - A count of instances that share draws is the count of distinct draws.
+- RDR-106 item 8. A claim of a registered kind (ledger kind count, figure-match, negative-seeded or mechanism) is A
+  only with a registration under docs/ledger/registrations/ that RegistrationTest passes, a test approved in its
+  section 2, and a passed confirmation with the audit role's run record under docs/ledger/confirmations/. Without all
+  three it is B at most. A deterministic bar, a calibrated point value or a negative over a grid (kind deterministic
+  or negative-grid) keeps the A rule above. The rule is not retroactive: a row graded before RDR-106 keeps its grade
+  until its claim, grade or evidence changes, and is then graded under this rule and given a kind.
+- A confirmation the producer's session ran, or one on draws that exploration used, is exploration, not a
+  confirmation.
+- Every D or C row states, in the ledger's detectable column, the smallest effect its grid or seeds could detect
+  (for seeds, at alpha with power 0.8), or a figure match's margin and what it covers, or "not detected" or "not
+  compared". Give the line with the grade.
 
 Finish with the five results in your scope you trust least and why, then what you did not reach. No preamble, no
 summary of your method.

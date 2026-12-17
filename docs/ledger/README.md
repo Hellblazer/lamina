@@ -8,13 +8,24 @@ was made for this page; counts were recomputed from committed record files where
 
 | grade | meaning |
 | --- | --- |
-| A | Seen working: a committed record and an assertion that could fail. |
+| A | Seen working: a committed record and an assertion that could fail. A claim of a registered kind (a count, figure match, seeded negative or mechanism over seeded draws) also needs a registration, an approved test and a passed confirmation run by the audit role (RDR-106 item 8). |
 | B | Passes its own tests or has numbers on record, and nothing more: fitted in sample, one seed, no assertion, or a test that checks the code against itself. |
 | C | Negative, and the cause was found by a control or a trace. |
 | D | Negative or explanatory, and the cause was not found. The result is "not yet understood". |
 | E | Claim without evidence: no committed record, withdrawn, reversed, or contradicted by the project's own data. |
 
 A grade is about evidence. A grade of B does not say the result is wrong.
+
+## Registered results
+
+Since RDR-106, a seeded result that may be graded A is a registered decision. Its registration is a file under
+`registrations/` (format in `registrations/TEMPLATE.md`), committed before the runs it rests on and checked by
+`RegistrationTest`. Its confirmation is run by the audit role (`audit-role.md`), a session the user starts, on draws
+reserved for it and recorded in `vault.tsv`, which `VaultTest` checks; the run records are under `confirmations/`.
+`ledger.tsv` carries six columns for this: `kind` (count, figure-match, negative-seeded, mechanism, negative-grid or
+deterministic; blank for rows graded before RDR-106), `registration`, `run_record`, `configs_tried`,
+`configs_written` and `detectable` (the smallest detectable effect, a figure match's margin, or "not detected" or
+"not compared"). `LedgerTest` fails on an A row of a registered kind without its registration and run record.
 
 ## What the grades show
 
