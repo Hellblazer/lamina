@@ -8,8 +8,8 @@ numbers further.
 ## Question
 
 After a chunk is selected, its read-back is a small term against eq 6's self-excitation at the calibrated loop gain g_X = .021. The Phase 3
-sweep found recognition falling above that gain (56 of 80 lists at .021, 23 at .042, 4 at .0845). That sweep ran with the loop open and no
-read-back. This test asks whether, with the read-back on, any gain gives recognition and a winner that the read-back holds.
+sweep found recognition falling above that gain (56 of 80 lists at .021, 23 at .042, 4 at .0845). That sweep ran with the loop closed, the gates
+and H off, and no read-back. This test asks whether, with the read-back on, any gain gives recognition and a winner that the read-back holds.
 
 ## Design
 
@@ -45,6 +45,9 @@ list-gain cells. If it does not, the harness is wrong and nothing else is read.
 The reader reports which clause limits H2. If no gain has G's recBy at 40 or more, the limit is recognition: the gated circuit does not
 recognize half the lists at any gain, whatever the read-back does. If some gains do but none has the hold advantage, the limit is the hold.
 If a gain has both, H2 fails, and the limit found at the calibrated gain is a choice of calibration rather than a property of the circuit.
+
+The hold advantage is a count over all 80 lists, and held is a subset of recBy, so a read-back that raises recognition alone also raises
+it. The reader therefore also prints the advantage on the lists both G and NORB recognize by +40; H2 is scored on the count as declared.
 
 The thresholds 40 (half the lists), 8 and 4 (a tenth and a twentieth) are set by convention, not from a noise estimate. The reader also
 prints recBy and held for every arm at every gain, and held as a share of recBy, so the result can be read without them.

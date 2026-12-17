@@ -84,6 +84,7 @@ public final class ResonantListGain {
                 f.get();
             }
         } catch (ExecutionException e) {
+            pool.shutdownNow(); // engineering: a failed task ends the run; the reader refuses a partial file
             throw new IOException(e.getCause());
         } finally {
             pool.shutdown();

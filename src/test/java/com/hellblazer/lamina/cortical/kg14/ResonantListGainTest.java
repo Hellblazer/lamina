@@ -54,6 +54,11 @@ class ResonantListGainTest {
     }
 
     @Test
+    void aRecognitionAtTheEndOfThePresentationHasTimeZero() {
+        assertEquals(new ResonantListGain.Judged(1, 0, 1, 1, 0), judge(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0));
+    }
+
+    @Test
     void anotherListsChunkIsNoRecognition() {
         assertEquals(new ResonantListGain.Judged(0, -1, 0, 0, -1), judge(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1));
     }

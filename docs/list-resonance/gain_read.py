@@ -88,6 +88,18 @@ def main(argv):
 
     adv = {m: c(m, 'G', 2) - c(m, 'NORB', 2) for m in MULTIPLES}
     print('\nread-back hold advantage (G held - NORB held): ' + ', '.join(f'{m} {adv[m]:+d}' for m in MULTIPLES))
+    both_rec = defaultdict(lambda: [0, 0, 0])
+    for s in SEEDS:
+        for i in range(10):
+            for m in MULTIPLES:
+                g, nb = by[(s, str(i), mult_key(m), 'G')], by[(s, str(i), mult_key(m), 'NORB')]
+                if g['recBy'] == '1' and nb['recBy'] == '1':
+                    cell = both_rec[mult_key(m)]
+                    cell[0] += 1
+                    cell[1] += int(g['held'])
+                    cell[2] += int(nb['held'])
+    print('on lists both G and NORB recognize by +40 (n: G held, NORB held): '
+          + ', '.join(f'{m} {both_rec[mult_key(m)][0]}: {both_rec[mult_key(m)][1]}, {both_rec[mult_key(m)][2]}' for m in MULTIPLES))
     h1 = abs(c('0.25', 'G', 1) - c('0.25', 'NORB', 1)) <= 8 and adv['0.25'] <= 4
     print(f'\nH1 (at 1/4, |recBy G - NORB| <= 8 and hold advantage <= 4): {"HOLDS" if h1 else "FAILS"}')
     recognizing = [m for m in MULTIPLES if c(m, 'G', 1) >= 40]
