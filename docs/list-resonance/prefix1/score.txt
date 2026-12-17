@@ -1,0 +1,166 @@
+coverage: 34 probes, fates as the reference, 8 eligible; every step reproduced
+prefix columns: 34 probes checked; leaderAt10 and the sustained lead agree with latency2 on every one
+
+11 pair 3:
+  G    onsetLeader P prefixUnits 15.000 cLpreMax 0.007100 tLpreMax -2.302 tLneg -1.410 cPpreMax 0.731171 tPignite -1.229 tPlead -1.229 cL0 -1.086056 leaderAt10 N takeL 48.137 takeLsust NA takeLsust50Step NA leadFracAfterTake 0.044677 driveGatedPre 0.0300078 driveOpenPre 0.0300826
+       pre: bu 0.0119236 ff 2.69506e-11 self 0.00276687 pass -0.00241369 mP -0.000533185 mJ -6.62780e-05 mO -0.00756361
+       bur: bu 0.0119947 ff -6.38559e-10 self 0.00634534 pass 0.0818249 mP -1.18660 mJ -0.000152815 mO -0.00358291
+       rec: self share of positive change 4.56e-16 over 36.912 units
+  NORB onsetLeader N prefixUnits 15.000 cLpreMax 0.004046 tLpreMax -0.001 tLneg NA cPpreMax 0.007827 tPignite NA tPlead NA cL0 0.004047 leaderAt10 N takeL 5.862 takeLsust 16.382 takeLsust50Step 32764 leadFracAfterTake 0.869566 driveGatedPre 0.0150488 driveOpenPre 0.0150682
+       pre: bu 0.00585857 ff 4.14246e-10 self 0.000787836 pass -0.00132961 mP -0.000120779 mJ -1.88302e-05 mO -0.00313582
+       bur: bu 0.00540393 ff 1.88114e-10 self 0.00256814 pass -0.00191245 mP -0.000540216 mJ -6.15789e-05 mO -0.00345250
+
+12 pair 2:
+  G    onsetLeader N prefixUnits 10.000 cLpreMax 0.008284 tLpreMax -0.001 tLneg NA cPpreMax 0.017507 tPignite NA tPlead NA cL0 0.008285 leaderAt10 N takeL 3.485 takeLsust 19.888 takeLsust50Step 39775 leadFracAfterTake 0.714368 driveGatedPre 0.0197435 driveOpenPre 0.0197789
+       pre: bu 0.00476304 ff 0.00000 self 0.000408649 pass -0.000758857 mP -2.39405e-05 mJ -9.62553e-06 mO -0.00191744
+       bur: bu 0.00998627 ff 4.88758e-10 self 0.00536396 pass -0.00308820 mP -0.000445443 mJ -0.000127155 mO -0.00586671
+  NORB onsetLeader N prefixUnits 10.000 cLpreMax 0.003245 tLpreMax -0.001 tLneg NA cPpreMax 0.005685 tPignite NA tPlead NA cL0 0.003245 leaderAt10 L takeL 8.849 takeLsust 25.371 takeLsust50Step 50741 leadFracAfterTake 0.671632 driveGatedPre 0.00972347 driveOpenPre 0.00973227
+       pre: bu 0.00249539 ff 0.00000 self 0.000145538 pass -0.000465468 mP -7.97122e-06 mJ -3.42455e-06 mO -0.000840834
+       bur: bu 0.00478385 ff 4.14278e-10 self 0.00113049 pass -0.00144748 mP -7.42668e-05 mJ -2.66668e-05 mO -0.00244379
+
+12 pair 3:
+  G    onsetLeader N prefixUnits 10.000 cLpreMax 0.008093 tLpreMax -0.001 tLneg NA cPpreMax 0.017166 tPignite NA tPlead NA cL0 0.008094 leaderAt10 N takeL 3.524 takeLsust 22.101 takeLsust50Step 44201 leadFracAfterTake 0.663232 driveGatedPre 0.0198170 driveOpenPre 0.0198525
+       pre: bu 0.00476306 ff 0.00000 self 0.000408539 pass -0.000758757 mP -2.38262e-05 mJ -9.62293e-06 mO -0.00191751
+       bur: bu 0.0100418 ff 8.10827e-10 self 0.00521946 pass -0.00305187 mP -0.000434732 mJ -0.000123711 mO -0.00601834
+  NORB onsetLeader N prefixUnits 10.000 cLpreMax 0.003192 tLpreMax -0.001 tLneg NA cPpreMax 0.005606 tPignite NA tPlead NA cL0 0.003192 leaderAt10 L takeL 8.895 takeLsust 26.799 takeLsust50Step 53598 leadFracAfterTake 0.635662 driveGatedPre 0.00972348 driveOpenPre 0.00973228
+       pre: bu 0.00249540 ff 0.00000 self 0.000145490 pass -0.000465398 mP -7.94672e-06 mJ -3.42340e-06 mO -0.000841140
+       bur: bu 0.00478397 ff 4.14277e-10 self 0.00110629 pass -0.00143324 mP -7.28616e-05 mJ -2.60948e-05 mO -0.00248931
+
+12 pair 4:
+  G    onsetLeader P prefixUnits 15.000 cLpreMax 0.007754 tLpreMax -2.198 tLneg -1.371 cPpreMax 0.731154 tPignite -1.212 tPlead -1.212 cL0 -1.075431 leaderAt10 N takeL 48.057 takeLsust NA takeLsust50Step NA leadFracAfterTake 0.039186 driveGatedPre 0.0300357 driveOpenPre 0.0301107
+       pre: bu 0.0119423 ff 4.67941e-10 self 0.00283016 pass -0.00243247 mP -0.000522818 mJ -6.77998e-05 mO -0.00746622
+       bur: bu 0.0119497 ff 1.32131e-09 self 0.00744922 pass 0.0791248 mP -1.17427 mJ -0.000179526 mO -0.00379027
+       rec: self share of positive change 1.05e-15 over 36.909 units
+  NORB onsetLeader N prefixUnits 15.000 cLpreMax 0.004018 tLpreMax -0.001 tLneg NA cPpreMax 0.007561 tPignite NA tPlead NA cL0 0.004018 leaderAt10 N takeL 5.711 takeLsust 20.524 takeLsust50Step 41047 leadFracAfterTake 0.796784 driveGatedPre 0.0150488 driveOpenPre 0.0150682
+       pre: bu 0.00585862 ff 4.14245e-10 self 0.000779120 pass -0.00132215 mP -0.000117868 mJ -1.86216e-05 mO -0.00314893
+       bur: bu 0.00540407 ff 1.88114e-10 self 0.00252552 pass -0.00189663 mP -0.000513351 mJ -6.05540e-05 mO -0.00347122
+
+13 pair 0:
+  G    onsetLeader P prefixUnits 15.000 cLpreMax 0.008362 tLpreMax -2.147 tLneg -1.455 cPpreMax 0.767250 tPignite -1.374 tPlead -0.866 cL0 -1.013439 leaderAt10 N takeL 46.766 takeLsust NA takeLsust50Step NA leadFracAfterTake 0.332137 driveGatedPre 0.0298187 driveOpenPre 0.0298933
+       pre: bu 0.0118648 ff -3.59403e-10 self 0.00285424 pass -0.00243981 mP -0.000319705 mJ -6.83783e-05 mO -0.00759923
+       bur: bu 0.0119909 ff 1.74155e-10 self 0.00801258 pass 0.0870868 mP -0.840255 mJ -0.000193199 mO -0.284371
+       rec: self share of positive change 1.38e-14 over 35.938 units
+  NORB onsetLeader N prefixUnits 15.000 cLpreMax 0.004264 tLpreMax -0.001 tLneg NA cPpreMax 0.008032 tPignite NA tPlead NA cL0 0.004264 leaderAt10 N takeL 5.227 takeLsust 21.207 takeLsust50Step 42414 leadFracAfterTake 0.788244 driveGatedPre 0.0150488 driveOpenPre 0.0150682
+       pre: bu 0.00585853 ff 4.14246e-10 self 0.000798016 pass -0.00133688 mP -7.25787e-05 mJ -1.90739e-05 mO -0.00316136
+       bur: bu 0.00540343 ff 1.88113e-10 self 0.00273278 pass -0.00196913 mP -0.000333963 mJ -6.55380e-05 mO -0.00357003
+
+13 pair 4:
+  G    onsetLeader N prefixUnits 10.000 cLpreMax 0.008176 tLpreMax -0.001 tLneg NA cPpreMax 0.017550 tPignite NA tPlead NA cL0 0.008177 leaderAt10 O takeL NA takeLsust NA takeLsust50Step NA leadFracAfterTake NA driveGatedPre 0.0196564 driveOpenPre 0.0196913
+       pre: bu 0.00468816 ff 0.00000 self 0.000403026 pass -0.000751707 mP -1.17384e-05 mJ -9.49298e-06 mO -0.00186349
+       bur: bu 0.00999624 ff 3.44384e-10 self 0.00528731 pass -0.00306877 mP -0.000222941 mJ -0.000125327 mO -0.00614430
+  NORB onsetLeader N prefixUnits 10.000 cLpreMax 0.003234 tLpreMax -0.001 tLneg NA cPpreMax 0.005697 tPignite NA tPlead NA cL0 0.003234 leaderAt10 O takeL NA takeLsust NA takeLsust50Step NA leadFracAfterTake NA driveGatedPre 0.00972349 driveOpenPre 0.00973229
+       pre: bu 0.00249539 ff 0.00000 self 0.000147543 pass -0.000468336 mP -4.02882e-06 mJ -3.47177e-06 mO -0.000831822
+       bur: bu 0.00478384 ff 4.14278e-10 self 0.00113237 pass -0.00144975 mP -3.74078e-05 mJ -2.67111e-05 mO -0.00250363
+
+14 pair 0:
+  G    onsetLeader P prefixUnits 15.000 cLpreMax 0.009313 tLpreMax -2.171 tLneg -1.590 cPpreMax 0.807401 tPignite -1.582 tPlead -1.582 cL0 -0.906327 leaderAt10 N takeL 45.699 takeLsust NA takeLsust50Step NA leadFracAfterTake 0.264912 driveGatedPre 0.0298545 driveOpenPre 0.0299285
+       pre: bu 0.0118321 ff 6.09700e-11 self 0.00305923 pass -0.00250309 mP -0.000336849 mJ -7.33068e-05 mO -0.00730813
+       bur: bu 0.0121396 ff -1.09963e-09 self 0.00932683 pass 0.0919017 mP -1.02010 mJ -0.000225106 mO -0.00403950
+       rec: self share of positive change 1.46e-15 over 34.644 units
+  NORB onsetLeader N prefixUnits 15.000 cLpreMax 0.004248 tLpreMax -0.001 tLneg NA cPpreMax 0.008067 tPignite NA tPlead NA cL0 0.004249 leaderAt10 N takeL 5.414 takeLsust 18.782 takeLsust50Step 37564 leadFracAfterTake 0.824389 driveGatedPre 0.0150488 driveOpenPre 0.0150682
+       pre: bu 0.00585846 ff 4.14247e-10 self 0.000812786 pass -0.00134718 mP -7.36250e-05 mJ -1.94275e-05 mO -0.00313450
+       bur: bu 0.00540342 ff 1.88114e-10 self 0.00273223 pass -0.00197054 mP -0.000336241 mJ -6.55250e-05 mO -0.00361111
+
+14 pair 2:
+  G    onsetLeader N prefixUnits 10.000 cLpreMax 0.008404 tLpreMax -0.001 tLneg NA cPpreMax 0.017719 tPignite NA tPlead NA cL0 0.008405 leaderAt10 N takeL 3.456 takeLsust 25.493 takeLsust50Step 50985 leadFracAfterTake 0.625675 driveGatedPre 0.0196438 driveOpenPre 0.0196786
+       pre: bu 0.00468415 ff 0.00000 self 0.000411547 pass -0.000758516 mP -2.37432e-05 mJ -9.69399e-06 mO -0.00181109
+       bur: bu 0.00998978 ff 7.93080e-11 self 0.00550906 pass -0.00312925 mP -0.000453028 mJ -0.000130610 mO -0.00587380
+  NORB onsetLeader N prefixUnits 10.000 cLpreMax 0.003278 tLpreMax -0.001 tLneg NA cPpreMax 0.005731 tPignite NA tPlead NA cL0 0.003278 leaderAt10 L takeL 8.819 takeLsust 26.639 takeLsust50Step 53278 leadFracAfterTake 0.638245 driveGatedPre 0.00972348 driveOpenPre 0.00973228
+       pre: bu 0.00249537 ff 0.00000 self 0.000150030 pass -0.000471817 mP -8.14013e-06 mJ -3.53032e-06 mO -0.000810250
+       bur: bu 0.00478370 ff 4.14279e-10 self 0.00115980 pass -0.00146705 mP -7.56701e-05 mJ -2.73594e-05 mO -0.00244687
+
+15 pair 0:
+  G    onsetLeader P prefixUnits 15.000 cLpreMax 0.009482 tLpreMax -2.237 tLneg -1.603 cPpreMax 0.767428 tPignite -1.546 tPlead -1.037 cL0 -1.079472 leaderAt10 N takeL 46.638 takeLsust NA takeLsust50Step NA leadFracAfterTake 0.029524 driveGatedPre 0.0295983 driveOpenPre 0.0296717
+       pre: bu 0.0117450 ff 4.18318e-10 self 0.00314475 pass -0.00253554 mP -0.000339515 mJ -7.53618e-05 mO -0.00720976
+       bur: bu 0.0123229 ff 2.99139e-10 self 0.00964157 pass 0.109162 mP -0.908670 mJ -0.000232757 mO -0.306428
+       rec: self share of positive change 8.02e-15 over 35.973 units
+  NORB onsetLeader N prefixUnits 15.000 cLpreMax 0.004520 tLpreMax -0.001 tLneg NA cPpreMax 0.008392 tPignite NA tPlead NA cL0 0.004521 leaderAt10 N takeL 4.956 takeLsust NA takeLsust50Step NA leadFracAfterTake 0.007231 driveGatedPre 0.0150488 driveOpenPre 0.0150682
+       pre: bu 0.00585835 ff 4.14248e-10 self 0.000840585 pass -0.00136748 mP -7.53151e-05 mJ -2.00930e-05 mO -0.00309092
+       bur: bu 0.00540262 ff 1.88113e-10 self 0.00299848 pass -0.00206053 mP -0.000356967 mJ -7.19299e-05 mO -0.00353609
+
+15 pair 3:
+  G    onsetLeader P prefixUnits 15.000 cLpreMax 0.010667 tLpreMax -2.044 tLneg -1.601 cPpreMax 0.851018 tPignite -1.666 tPlead -1.666 cL0 -0.697580 leaderAt10 N takeL 43.651 takeLsust 43.651 takeLsust50Step 87301 leadFracAfterTake 0.702590 driveGatedPre 0.0297200 driveOpenPre 0.0297941
+       pre: bu 0.0118259 ff 5.60793e-11 self 0.00305393 pass -0.00250373 mP -0.000225874 mJ -7.31787e-05 mO -0.00746904
+       bur: bu 0.0116921 ff 9.54836e-10 self 0.0108117 pass 0.0724235 mP -0.792869 mJ -0.000261225 mO -0.00398525
+       rec: self share of positive change 8.5e-15 over 32.625 units
+  NORB onsetLeader N prefixUnits 15.000 cLpreMax 0.004533 tLpreMax -0.001 tLneg NA cPpreMax 0.008522 tPignite NA tPlead NA cL0 0.004534 leaderAt10 L takeL 4.846 takeLsust 4.846 takeLsust50Step 9691 leadFracAfterTake 0.908502 driveGatedPre 0.0150488 driveOpenPre 0.0150682
+       pre: bu 0.00585843 ff 4.14247e-10 self 0.000821703 pass -0.00135289 mP -4.96959e-05 mJ -1.96410e-05 mO -0.00313916
+       bur: bu 0.00540272 ff 6.48892e-10 self 0.00296937 pass -0.00204896 mP -0.000240781 mJ -7.12293e-05 mO -0.00359619
+
+15 pair 4:
+  G    onsetLeader P prefixUnits 15.000 cLpreMax 0.010694 tLpreMax -1.895 tLneg -1.452 cPpreMax 0.851005 tPignite -1.518 tPlead -1.518 cL0 -0.659056 leaderAt10 N takeL 43.758 takeLsust NA takeLsust50Step NA leadFracAfterTake 0.023457 driveGatedPre 0.0293381 driveOpenPre 0.0294098
+       pre: bu 0.0115624 ff -1.36265e-10 self 0.00300027 pass -0.00247622 mP -0.000213379 mJ -7.18903e-05 mO -0.00720733
+       bur: bu 0.0114512 ff 2.40057e-10 self 0.0112308 pass 0.0597481 mP -0.741383 mJ -0.000271360 mO -0.00442570
+       rec: self share of positive change 2.15e-14 over 32.590 units
+  NORB onsetLeader N prefixUnits 15.000 cLpreMax 0.004472 tLpreMax -0.001 tLneg NA cPpreMax 0.008342 tPignite NA tPlead NA cL0 0.004473 leaderAt10 N takeL 4.987 takeLsust NA takeLsust50Step NA leadFracAfterTake 0.006771 driveGatedPre 0.0150489 driveOpenPre 0.0150682
+       pre: bu 0.00585836 ff 4.14248e-10 self 0.000838011 pass -0.00136686 mP -4.99751e-05 mJ -2.00312e-05 mO -0.00312780
+       bur: bu 0.00540286 ff 6.48892e-10 self 0.00291966 pass -0.00203348 mP -0.000233890 mJ -7.00341e-05 mO -0.00364400
+
+16 pair 2:
+  G    onsetLeader N prefixUnits 10.000 cLpreMax 0.008351 tLpreMax -0.001 tLneg NA cPpreMax 0.017525 tPignite NA tPlead NA cL0 0.008352 leaderAt10 N takeL NA takeLsust NA takeLsust50Step NA leadFracAfterTake NA driveGatedPre 0.0194956 driveOpenPre 0.0195303
+       pre: bu 0.00469802 ff 0.00000 self 0.000410226 pass -0.000757861 mP -2.37137e-05 mJ -9.66282e-06 mO -0.00183205
+       bur: bu 0.00986576 ff -2.40107e-10 self 0.00541930 pass -0.00310390 mP -0.000444703 mJ -0.000128473 mO -0.00574047
+  NORB onsetLeader N prefixUnits 10.000 cLpreMax 0.003269 tLpreMax -0.001 tLneg NA cPpreMax 0.005727 tPignite NA tPlead NA cL0 0.003269 leaderAt10 L takeL 8.660 takeLsust 28.432 takeLsust50Step 56864 leadFracAfterTake 0.706080 driveGatedPre 0.00972348 driveOpenPre 0.00973228
+       pre: bu 0.00249538 ff 0.00000 self 0.000148946 pass -0.000470289 mP -8.09393e-06 mJ -3.50480e-06 mO -0.000817354
+       bur: bu 0.00478374 ff 4.14279e-10 self 0.00115148 pass -0.00146162 mP -7.53911e-05 mJ -2.71628e-05 mO -0.00244713
+
+16 pair 3:
+  G    onsetLeader N prefixUnits 10.000 cLpreMax 0.008432 tLpreMax -0.001 tLneg NA cPpreMax 0.017457 tPignite NA tPlead NA cL0 0.008433 leaderAt10 N takeL 3.350 takeLsust 21.883 takeLsust50Step 43766 leadFracAfterTake 0.708396 driveGatedPre 0.0195104 driveOpenPre 0.0195446
+       pre: bu 0.00461524 ff 0.00000 self 0.000397823 pass -0.000745104 mP -2.29006e-05 mJ -9.37034e-06 mO -0.00178283
+       bur: bu 0.00995920 ff -3.93863e-10 self 0.00546150 pass -0.00311108 mP -0.000440829 mJ -0.000129479 mO -0.00575954
+  NORB onsetLeader N prefixUnits 10.000 cLpreMax 0.003288 tLpreMax -0.001 tLneg NA cPpreMax 0.005737 tPignite NA tPlead NA cL0 0.003288 leaderAt10 L takeL 8.627 takeLsust 28.044 takeLsust50Step 56087 leadFracAfterTake 0.638111 driveGatedPre 0.00972347 driveOpenPre 0.00973227
+       pre: bu 0.00249537 ff 0.00000 self 0.000149361 pass -0.000470877 mP -8.10683e-06 mJ -3.51458e-06 mO -0.000814673
+       bur: bu 0.00478370 ff 4.14280e-10 self 0.00116095 pass -0.00146727 mP -7.56044e-05 mJ -2.73866e-05 mO -0.00243365
+
+16 pair 4:
+  G    onsetLeader P prefixUnits 15.000 cLpreMax 0.011574 tLpreMax -1.891 tLneg -1.492 cPpreMax 0.851025 tPignite -1.569 tPlead -1.569 cL0 -0.671913 leaderAt10 N takeL 43.650 takeLsust 43.650 takeLsust50Step 87299 leadFracAfterTake 0.702547 driveGatedPre 0.0292593 driveOpenPre 0.0293318
+       pre: bu 0.0115979 ff -2.64466e-10 self 0.00298016 pass -0.00247398 mP -0.000214297 mJ -7.14063e-05 mO -0.00726581
+       bur: bu 0.0114158 ff 1.08816e-10 self 0.0121046 pass 0.0636499 mP -0.759720 mJ -0.000292670 mO -0.00362227
+       rec: self share of positive change 9.41e-16 over 32.598 units
+  NORB onsetLeader N prefixUnits 15.000 cLpreMax 0.004584 tLpreMax -0.001 tLneg NA cPpreMax 0.008506 tPignite NA tPlead NA cL0 0.004584 leaderAt10 L takeL 4.766 takeLsust 4.766 takeLsust50Step 9531 leadFracAfterTake 0.908617 driveGatedPre 0.0150488 driveOpenPre 0.0150682
+       pre: bu 0.00585840 ff 4.14248e-10 self 0.000827115 pass -0.00135804 mP -4.96086e-05 mJ -1.97705e-05 mO -0.00313809
+       bur: bu 0.00540263 ff 6.48893e-10 self 0.00300318 pass -0.00205948 mP -0.000239516 mJ -7.20432e-05 mO -0.00357070
+
+17 pair 1:
+  G    onsetLeader N prefixUnits 10.000 cLpreMax 0.008393 tLpreMax -0.001 tLneg NA cPpreMax 0.017616 tPignite NA tPlead NA cL0 0.008394 leaderAt10 N takeL 3.385 takeLsust 22.246 takeLsust50Step 44492 leadFracAfterTake 0.699700 driveGatedPre 0.0196752 driveOpenPre 0.0197102
+       pre: bu 0.00470908 ff 0.00000 self 0.000411608 pass -0.000759453 mP -2.38021e-05 mJ -9.69538e-06 mO -0.00184217
+       bur: bu 0.00998840 ff 9.11176e-10 self 0.00549637 pass -0.00312545 mP -0.000450344 mJ -0.000130308 mO -0.00587031
+  NORB onsetLeader N prefixUnits 10.000 cLpreMax 0.003274 tLpreMax -0.001 tLneg NA cPpreMax 0.005719 tPignite NA tPlead NA cL0 0.003274 leaderAt10 L takeL 8.680 takeLsust 27.722 takeLsust50Step 55444 leadFracAfterTake 0.646964 driveGatedPre 0.00972347 driveOpenPre 0.00973227
+       pre: bu 0.00249537 ff 0.00000 self 0.000148910 pass -0.000470252 mP -8.08984e-06 mJ -3.50395e-06 mO -0.000818113
+       bur: bu 0.00478373 ff 4.14279e-10 self 0.00115466 pass -0.00146348 mP -7.53184e-05 mJ -2.72380e-05 mO -0.00244230
+
+18 pair 2:
+  G    onsetLeader N prefixUnits 10.000 cLpreMax 0.007984 tLpreMax -0.001 tLneg NA cPpreMax 0.017296 tPignite NA tPlead NA cL0 0.007985 leaderAt10 N takeL NA takeLsust NA takeLsust50Step NA leadFracAfterTake NA driveGatedPre 0.0196582 driveOpenPre 0.0196931
+       pre: bu 0.00469188 ff 0.00000 self 0.000400013 pass -0.000749339 mP -2.33571e-05 mJ -9.42191e-06 mO -0.00186800
+       bur: bu 0.00999473 ff -3.56499e-10 self 0.00511474 pass -0.00302222 mP -0.000436862 mJ -0.000121217 mO -0.00598595
+  NORB onsetLeader N prefixUnits 10.000 cLpreMax 0.003196 tLpreMax -0.001 tLneg NA cPpreMax 0.005671 tPignite NA tPlead NA cL0 0.003197 leaderAt10 N takeL 9.266 takeLsust NA takeLsust50Step NA leadFracAfterTake 0.010368 driveGatedPre 0.00972349 driveOpenPre 0.00973229
+       pre: bu 0.00249539 ff 0.00000 self 0.000146510 pass -0.000466875 mP -8.01677e-06 mJ -3.44743e-06 mO -0.000834905
+       bur: bu 0.00478395 ff 4.14277e-10 self 0.00111113 pass -0.00143661 mP -7.41156e-05 mJ -2.62090e-05 mO -0.00249025
+
+18 pair 3:
+  G    onsetLeader N prefixUnits 10.000 cLpreMax 0.007975 tLpreMax -0.001 tLneg NA cPpreMax 0.017158 tPignite NA tPlead NA cL0 0.007976 leaderAt10 N takeL 3.712 takeLsust 16.972 takeLsust50Step 33943 leadFracAfterTake 0.216476 driveGatedPre 0.0198632 driveOpenPre 0.0198988
+       pre: bu 0.00476233 ff 0.00000 self 0.000402519 pass -0.000753650 mP -2.35987e-05 mJ -9.48093e-06 mO -0.00193755
+       bur: bu 0.0100778 ff 3.40460e-10 self 0.00506891 pass -0.00300807 mP -0.000430909 mJ -0.000120127 mO -0.00605197
+  NORB onsetLeader N prefixUnits 10.000 cLpreMax 0.003155 tLpreMax -0.001 tLneg NA cPpreMax 0.005578 tPignite NA tPlead NA cL0 0.003155 leaderAt10 L takeL 9.224 takeLsust 21.600 takeLsust50Step 43199 leadFracAfterTake 0.241135 driveGatedPre 0.00972348 driveOpenPre 0.00973228
+       pre: bu 0.00249541 ff 0.00000 self 0.000143716 pass -0.000462837 mP -7.88013e-06 mJ -3.38165e-06 mO -0.000852546
+       bur: bu 0.00478410 ff 4.14276e-10 self 0.00108023 pass -0.00141640 mP -7.18990e-05 mJ -2.54790e-05 mO -0.00250823
+
+L subliminal at the final item's onset, 0 < cL0 <= .2 (reported):
+  G: 9 of 17; onset-P probes 0 of 8
+  NORB: 17 of 17
+
+prefix-and-burial drive on L under G against NORB, same twin (E4's decomposition, descriptive):
+  11 pair 3 twin 314: gated G/NORB 1.994 (G higher), open G/NORB 1.996 (X), gated/open G over NORB 0.9988 (Z^X)
+  12 pair 4 twin 352: gated G/NORB 1.996 (G higher), open G/NORB 1.998 (X), gated/open G over NORB 0.9988 (Z^X)
+  13 pair 0 twin 173: gated G/NORB 1.981 (G higher), open G/NORB 1.984 (X), gated/open G over NORB 0.9988 (Z^X)
+  14 pair 0 twin 237: gated G/NORB 1.984 (G higher), open G/NORB 1.986 (X), gated/open G over NORB 0.9988 (Z^X)
+  15 pair 0 twin 205: gated G/NORB 1.967 (G higher), open G/NORB 1.969 (X), gated/open G over NORB 0.9988 (Z^X)
+  15 pair 3 twin 184: gated G/NORB 1.975 (G higher), open G/NORB 1.977 (X), gated/open G over NORB 0.9988 (Z^X)
+  15 pair 4 twin 324: gated G/NORB 1.95 (G higher), open G/NORB 1.952 (X), gated/open G over NORB 0.9988 (Z^X)
+  16 pair 4 twin 238: gated G/NORB 1.944 (G higher), open G/NORB 1.947 (X), gated/open G over NORB 0.9988 (Z^X)
+
+expectations (true / false / not evaluable):
+  E1: 17 / 0 / 0 -> HOLDS
+  E2: 3 / 5 / 0 -> FAILS
+  E3: 8 / 0 / 0 -> HOLDS
+  E4: 8 / 0 / 0 -> HOLDS
