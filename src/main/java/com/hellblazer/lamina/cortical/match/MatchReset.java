@@ -20,31 +20,30 @@ import java.util.Objects;
  * at a step's start.
  *
  * <ol>
- *   <li>{@code xh_i = x_i / sum_k x_k}. Engineered: the L1 norm, where ART 2 eq 20 normalizes {@code u} by its L2 norm and ART 1 has
+ *   <li>{@code xh_i = x_i / sum_k x_k}. Engineered: the L1 norm, where ART 2 eq 6 (p. 7) uses an L2 norm for {@code u} and ART 1 has
  *       binary patterns. The weights of eq 12 sum to 1 at equilibrium (eq 13: {@code W_i = x_i / sum x}), so the two patterns are on
  *       one scale.</li>
  *   <li>{@code J* = argmax_J c_J}, {@code H = h(c_J*)}, {@code h(c) = c^2 / (c^2 + theta^2)}, {@code theta = .1}. Printed: F2 makes a
- *       choice (ART 2, "we will henceforth consider an ART 2 system in which F2 makes a choice"). Engineered: the Hill signal and its half-maximum,
+ *       choice (ART 2 eqs 12 and 13). Engineered: the Hill signal and its half-maximum,
  *       {@code theta}, a fraction of the selection level of KG14 eq 11 so that the gain is nearly full where a chunk is selected. {@code H} is the top-down gain of the winner.</li>
  *   <li>{@code X_i = min(xh_i, H V_i + (1 - H))}, {@code V_i = W_iJ* / sum_k W_kJ*}, {@code m = sum_i X_i}. Printed: ART 1's matched pattern {@code X = I ^ V} when
- *       F2 is active and {@code X = I} when it is not (the 2/3 Rule, eqs 4 to 6: "while F2 is inactive, |X| = |I|"), and {@code m = |X| / |I|}
+ *       F2 is active and {@code X = I} when it is inactive (the 2/3 rule, ART 1 eq 47, section 7), and {@code m = |X| / |I|}
  *       (eq 4), with the fuzzy AND of Fuzzy ART (Carpenter, Grossberg and Rosen 1991) for analog patterns. Engineered: the gain-control
  *       signal {@code 1 - H} makes the transition from {@code X = I} to {@code X = I ^ V} continuous in {@code H}, and the template is
- *       normalized to total 1 as the item pattern is (ART 2 eq 20 normalizes both by their norms): the fuzzy AND of a template that sums
+ *       normalized to total 1 as the item pattern is: the fuzzy AND of a template that sums
  *       to more than 1 would pass any pattern it dominates, and the random start has such templates. {@code |I| = 1} here. The top-down
  *       path is {@code M = W^T} of cARTWORD's {@code ChunkCode}, read as {@code H V_i}; it does not re-enter {@code x}.</li>
  *   <li>{@code tau_a da/dt = -a + psi s [rho - m]^+}, {@code s = sum x / (sum x + u0)}. Printed: the drive {@code psi max(0, rho - m)} is
- *       the arousal of Boardman, Grossberg, Myers and Cohen 1997 eq 13 and the rule {@code rho |I| > |X|} of ART 1 eq 2, with
- *       {@code rho = P / Q} (eq 3). Engineered: the orienting node's own time constant (print gives the drive as an algebraic
- *       function of m), and {@code s}, which keeps the node off until an item is on (ART 1 eq 6, "activation of A is always forbidden"
- *       while F2 is inactive and the input is not present).</li>
- *   <li>{@code dR_J/dt = kappa a h(c_J) (1 - R_J) - lambda R_J}. Engineered. The print gives the reset as an event (ART 1: "STM reset
- *       is initiated when rho > |X| / |I|", persisting by F2's habituating gates; Grossberg and Myers 2000, "a nonspecific arousal burst ...
- *       quickly drives chunk activity in the masking field to zero"). The arousal is nonspecific, as printed, so the gate of every chunk that
- *       is active while the node fires charges in proportion to its own signal {@code h(c_J)}, not only the chunk that read out the template;
- *       a gate saturates at 1 and lasts the trial ({@code lambda = 0}); trial start releases it, as Z returns to 1 (OR-1).
+ *       the arousal of ARTPHONE (Grossberg, Boardman and Cohen 1997, eq 13, p. 497) and the rule {@code rho > |X| / |I|}
+ *       of ART 1 eq 4 (p. 69), with {@code rho = P / Q} (eq 3). Engineered: the orienting node's own time constant (print gives the drive as an algebraic
+ *       function of m), and {@code s}, which keeps the node off until an item is on (ART 1, pp. 69–70, discussion before eq 6).
+ *       ARTPHONE uses a Euclidean match ratio (eq 12). This implementation uses the match in term 3.</li>
+ *   <li>{@code dR_J/dt = kappa a h(c_J) (1 - R_J) - lambda R_J}. Engineered. The print gives the reset as an event (ART 1, eq 4; Grossberg and
+ *       Myers 2000, pp. 13–14, describes a nonspecific arousal burst that resets the masking field). Here the burst charges the gates
+ *       of all active chunks in proportion to their signals {@code h(c_J)}.
+ *       A gate saturates at 1 and lasts the trial ({@code lambda = 0}); trial start releases it, as Z returns to 1 (OR-1).
  *       (The identity match charges each gate from its own mismatch instead, below.)</li>
- *   <li>{@code dc_J/dt = (eq 6) - iota R_J c_J}. Printed in form: Boardman et al. 1997 eq 14 subtracts the arousal from the node's
+ *   <li>{@code dc_J/dt = (eq 6) - iota R_J c_J}. Printed in form: ARTPHONE eq 14 (p. 497) subtracts the arousal from the node's
  *       activity as an added decay, {@code u (delta + a)}. Engineered: the decay is {@code iota R_J}, the chunk's own gate, so a chunk is
  *       shut by its own gate. Applied after each Euler step of eq 6 (Lie splitting; both are explicit Euler).</li>
  * </ol>

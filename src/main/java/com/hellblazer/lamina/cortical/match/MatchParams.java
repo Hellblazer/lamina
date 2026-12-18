@@ -2,12 +2,13 @@
 package com.hellblazer.lamina.cortical.match;
 
 /**
- * The constants of {@link MatchReset}. Only the vigilance has a printed role ({@code rho}, Carpenter and Grossberg 1987 ART 1
- * eq 3: {@code rho = P / Q}; Boardman et al. 1997 eq 13); every other constant is engineered (RDR-100), a time constant or a
- * gain of the continuous version of a printed rule, and is recorded as such in {@link MatchReset}.
+ * The constants of {@link MatchReset}. Only the vigilance has a printed role ({@code rho = P / Q} in ART 1 eq 3 and {@code rho}
+ * in ARTPHONE, Grossberg, Boardman and Cohen 1997, eq 13, p. 497). The other
+ * default values are engineered for the continuous rule (RDR-100). ARTPHONE uses {@code psi = 20} in Fig. 18
+ * (p. 498), and {@link #kg14(float)} uses {@code psi = 1}.
  *
  * @param vigilance  rho in [0, 1]: a match below it excites the orienting node
- * @param psi        gain of the orienting drive (Boardman et al. 1997 eq 13's psi)
+ * @param psi        gain of the orienting drive (ARTPHONE eq 13's psi)
  * @param tauA       time constant of the orienting node, time units
  * @param kappa      charging rate of a chunk's reset gate per unit of orienting activity and chunk signal
  * @param lambda     passive release of a reset gate per time unit; zero holds a reset for the rest of the trial
