@@ -3,6 +3,7 @@ package com.hellblazer.lamina.cortical.listparse;
 
 import com.hellblazer.lamina.cortical.kernel.Kernels;
 import com.hellblazer.lamina.cortical.layer.Layer;
+import com.hellblazer.lamina.cortical.layer.RateCheck;
 import com.hellblazer.lamina.cortical.pathway.Habituated;
 import com.hellblazer.lamina.cortical.pathway.Source;
 
@@ -95,7 +96,12 @@ public final class RankMap implements Layer {
                 float p = cur[offset + base];
                 float excite = onCenter * sigmoid[base];
                 float inhibit = offSurround * sigmoid[base + batch];
-                next[offset + base] = p + dt * Kernels.shuntRate(p, decay, 1f, floor, 1f, excite, inhibit);
+                float rate = Kernels.shuntRate(p, decay, 1f, floor, 1f, excite, inhibit);
+                if (RateCheck.ON) {
+                    // The count supplies both drives independently of the rank activity p.
+                    RateCheck.checkShunting(rate, decay + excite + inhibit, dt, 1f + floor, offset, r, b);
+                }
+                next[offset + base] = p + dt * rate;
             }
         }
     }

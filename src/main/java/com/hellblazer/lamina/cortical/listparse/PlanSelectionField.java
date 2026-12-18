@@ -3,6 +3,7 @@ package com.hellblazer.lamina.cortical.listparse;
 
 import com.hellblazer.lamina.cortical.kernel.Kernels;
 import com.hellblazer.lamina.cortical.layer.Layer;
+import com.hellblazer.lamina.cortical.layer.RateCheck;
 import com.hellblazer.lamina.cortical.pathway.Habituated;
 import com.hellblazer.lamina.cortical.pathway.Source;
 
@@ -72,7 +73,14 @@ public final class PlanSelectionField implements Layer {
                 float p = Kernels.rectified(other[rAt + b], 0f, 0f) * cur[fAt + base] + supra;
                 float q = MotorParams.S_INHIBITION
                           * (sumSupra[b] - Kernels.rectified(x, competitionFloor, 0f));
-                next[offset + base] = x + dt * Kernels.shuntRate(x, MotorParams.S_DECAY, 1f, 0f, 1f, p, q);
+                float rate = Kernels.shuntRate(x, MotorParams.S_DECAY, 1f, 0f, 1f, p, q);
+                if (RateCheck.ON) {
+                    // The inhibitory sum excludes this cell. At the excitation kink, use the larger left-hand decay.
+                    float selfExciteSlope = x > MotorParams.S_THRESHOLD ? 1f - x : 0f;
+                    float lambda = MotorParams.S_DECAY + p + q - selfExciteSlope;
+                    RateCheck.check(rate, lambda, dt, 1f, offset, i, b);
+                }
+                next[offset + base] = x + dt * rate;
             }
         }
     }

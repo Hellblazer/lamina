@@ -3,6 +3,7 @@ package com.hellblazer.lamina.cortical.listparse;
 
 import com.hellblazer.lamina.cortical.kernel.Kernels;
 import com.hellblazer.lamina.cortical.layer.Layer;
+import com.hellblazer.lamina.cortical.layer.RateCheck;
 import com.hellblazer.lamina.cortical.pathway.Habituated;
 import com.hellblazer.lamina.cortical.pathway.Source;
 
@@ -48,7 +49,16 @@ public final class PresentPosition implements Layer {
         for (int i = 0; i < cells; i++) {
             for (int b = 0; b < batch; b++) {
                 int base = i * batch + b;
-                next[offset + base] = cur[offset + base] + dt * (Kernels.rectified(cur[dAt + base], 0f, 0f) * cur[gAt + b]);
+                float rate = Kernels.rectified(cur[dAt + base], 0f, 0f) * cur[gAt + b];
+                float position = cur[offset + base] + dt * rate;
+                if (RateCheck.ON) {
+                    RateCheck.check(rate, 0f, dt, 0f, offset, i, b);
+                    if (!Float.isFinite(position)) {
+                        throw new IllegalStateException("Euler step: nonfinite position " + position + " at offset "
+                                                        + offset + " cell " + i + " member " + b);
+                    }
+                }
+                next[offset + base] = position;
             }
         }
     }

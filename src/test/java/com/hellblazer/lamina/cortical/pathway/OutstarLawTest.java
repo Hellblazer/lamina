@@ -5,6 +5,7 @@ import com.hellblazer.lamina.cortical.kernel.Signal;
 import org.junit.jupiter.api.Test;
 
 import static com.hellblazer.lamina.cortical.pathway.InstarLawTest.F2_G08;
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -244,5 +245,61 @@ class OutstarLawTest {
         var law = new OutstarLaw(1f, Signal.thresholdLinear(.25f), 0, 0, 1, 1, m, new float[1], Precision.COMPENSATED);
         law.update(new float[] {1f}, new float[] {1.75f}, .25f);
         assertEquals(Float.floatToRawIntBits(.375f), Float.floatToRawIntBits(m[0]), "M " + m[0]);
+    }
+
+    @Test
+    void rateCheckRejectsBoundaryAtLaterRowWithoutChangingWeights() {
+        float[] m = {.25f, .75f};
+        float[] lo = {Math.ulp(.25f) / 4, Math.ulp(.75f) / 4};
+        float[] originalLo = lo.clone();
+        var law = new OutstarLaw(1f, Signal.thresholdLinear(0f), 0, 0, 2, 1, m, lo, Precision.COMPENSATED);
+
+        var error = assertThrows(IllegalStateException.class,
+                                 () -> law.update(new float[] {2f}, new float[] {.5f, 2f}, 1f));
+        assertTrue(error.getMessage().contains("decay rate 2.0"));
+        assertTrue(error.getMessage().contains("cell 1"));
+        assertArrayEquals(new float[] {.25f, .75f}, m);
+        assertArrayEquals(originalLo, lo);
+    }
+
+    @Test
+    void rateCheckRejectsNonfiniteRateOnlyWithAnOpenGate() {
+        float[] m = {.25f};
+        var law = new OutstarLaw(1f, Signal.thresholdLinear(0f), 0, 0, 1, 1, m, new float[1], Precision.PLAIN_FP32);
+        float[] y = {Float.POSITIVE_INFINITY};
+
+        law.update(y, new float[] {0f}, 1f);
+        assertEquals(.25f, m[0]);
+
+        var error = assertThrows(IllegalStateException.class, () -> law.update(y, new float[] {1f}, 1f));
+        assertTrue(error.getMessage().contains("rate Infinity"));
+        assertEquals(.25f, m[0]);
+    }
+
+    @Test
+    void rateCheckRejectsIncrementOverflowFromActualScale() {
+        float[] m = {0f};
+        float[] lo = {0f};
+        var law = new OutstarLaw(0x1.0p127f, Signal.IDENTITY, 0, 0, 1, 1, m, lo, Precision.COMPENSATED);
+
+        // a2*g=.5 and dt*lambda=1, but dt*a2 overflows before multiplication by g.
+        var error = assertThrows(IllegalStateException.class,
+                                 () -> law.update(new float[] {1f}, new float[] {0x1.0p-128f}, 2f));
+        assertTrue(error.getMessage().contains("increment Infinity"));
+        assertEquals(0f, m[0]);
+        assertEquals(0f, lo[0]);
+    }
+
+    @Test
+    void rateCheckRejectsWeightOverflowFromFiniteIncrement() {
+        float[] m = {Float.MAX_VALUE};
+        float[] lo = {0f};
+        var law = new OutstarLaw(1f, Signal.IDENTITY, 0, 0, 1, 1, m, lo, Precision.COMPENSATED);
+
+        var error = assertThrows(IllegalStateException.class,
+                                 () -> law.update(new float[] {0f}, new float[] {-1f}, 1f));
+        assertTrue(error.getMessage().contains("hi Infinity"));
+        assertEquals(Float.MAX_VALUE, m[0]);
+        assertEquals(0f, lo[0]);
     }
 }

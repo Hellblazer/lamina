@@ -3,6 +3,7 @@ package com.hellblazer.lamina.cortical.pathway;
 
 import com.hellblazer.lamina.cortical.kernel.Kernels;
 import com.hellblazer.lamina.cortical.kernel.Signal;
+import com.hellblazer.lamina.cortical.layer.RateCheck;
 
 import java.util.Objects;
 
@@ -26,12 +27,12 @@ import java.util.Objects;
  * inferred; RDR-104 Gap 1); Grossberg 1976 Part I eq 6 and
  * DIRECT eqs 14 and 21, once the circuit carries their computed target as a slab; and pARTSCAN eq 22, which also waits
  * on kit gap G12. At n = 0 {@link Kernels#hill} is never called and {@code h2} is ignored by the update: {@code Signal} admits n = 0
- * with h2 above 0, and the gate is u either way. Two hazards of the linear gate are the circuit's to keep, since
- * nothing here checks them. An unrectified gate ({@code rectify} false) is negative below threshold, and M then moves
+ * with h2 above 0, and the gate is u either way. An unrectified gate ({@code rectify} false) is negative below threshold, and M then moves
  * away from Y, as the printed law does. A linear gate does not saturate: one step multiplies {@code M - Y} by
  * {@code 1 - dt a2 g}; the approach is monotone while that factor is in [0, 1) and diverges when it is below -1, that
  * is when {@code dt a2 g} is above 2. A circuit that uses the linear gate states its largest gate and this bound in its
- * own RDR.
+ * own RDR. The optional {@link RateCheck} checks the one-sided Euler bound and requires finite rates, increments
+ * and resulting weights for each active entry.
  */
 public final class OutstarLaw implements LearningLaw {
 
@@ -108,9 +109,11 @@ public final class OutstarLaw implements LearningLaw {
 
     @Override
     public void update(float[] lowerCur, float[] upperCur, float dt) {
+        if (RateCheck.ON) {
+            checkRates(lowerCur, upperCur, dt);
+        }
         for (int j = 0; j < rows; j++) {
-            float u = Kernels.rectified(upperCur[gateAt + j], gamma, lowerBound);
-            float g = linearGate ? u : Kernels.hill(u, n, h2);
+            float g = gate(upperCur[gateAt + j]);
             if (g == 0f) {
                 continue; // a shut gate adds exactly 0: leave hi and lo as they are
             }
@@ -126,6 +129,42 @@ public final class OutstarLaw implements LearningLaw {
                     hi[p] = t;
                 } else {
                     hi[p] += inc;
+                }
+            }
+        }
+    }
+
+    private float gate(float activity) {
+        float u = Kernels.rectified(activity, gamma, lowerBound);
+        return linearGate ? u : Kernels.hill(u, n, h2);
+    }
+
+    // Preflight the whole slab so a rejected entry leaves both weights and compensation intact.
+    private void checkRates(float[] lowerCur, float[] upperCur, float dt) {
+        for (int j = 0; j < rows; j++) {
+            float g = gate(upperCur[gateAt + j]);
+            if (g == 0f) {
+                continue;
+            }
+            float lambda = a2 * g;
+            // The float increment evaluates dt * a2 first, which can overflow even when lambda and dt * lambda are finite.
+            float scale = dt * a2 * g;
+            int row = j * rowStride;
+            for (int i = 0; i < cols; i++) {
+                int p = row + i * colStride;
+                float wp = hi[p];
+                float rhs = lowerCur[yAt + i] - wp;
+                float rate = lambda * rhs;
+                RateCheck.check(rate, lambda, dt, 0f, gateAt, j, i);
+
+                float inc = scale * rhs;
+                float y = compensated ? inc - lo[p] : inc;
+                float nextHi = wp + y;
+                float nextLo = compensated ? (nextHi - wp) - y : 0f;
+                if (!Float.isFinite(inc) || !Float.isFinite(nextHi) || !Float.isFinite(nextLo)) {
+                    throw new IllegalStateException("Outstar Euler step: nonfinite increment " + inc + ", hi " + nextHi
+                                                    + ", lo " + nextLo + " at gate offset " + gateAt
+                                                    + " row " + j + " column " + i);
                 }
             }
         }

@@ -3,6 +3,7 @@ package com.hellblazer.lamina.cortical.pathway;
 
 import com.hellblazer.lamina.cortical.kernel.Kernels;
 import com.hellblazer.lamina.cortical.kernel.Signal;
+import com.hellblazer.lamina.cortical.layer.RateCheck;
 
 import java.util.Objects;
 
@@ -35,13 +36,13 @@ import java.util.Objects;
  * {@code g = u} when the exponent n is 0 and {@code g = hill(u, n, h2)} when n is 1 or more. The printed instar laws
  * gated by a threshold-linear signal that this law then hosts are the navigation laws' eqs 8 (one law per scale) and 13
  * (RDR-104 Gap 1). At n = 0 {@link Kernels#hill} is never called and {@code h2} is ignored by the update: {@code Signal} admits n =
- * 0 with h2 above 0, and the gate is u either way. Two hazards of the linear gate are the circuit's to keep, since
- * nothing here checks them. An unrectified gate ({@code rectify} false) is negative below threshold, and the weight
+ * 0 with h2 above 0, and the gate is u either way. An unrectified gate ({@code rectify} false) is negative below threshold, and the weight
  * then moves away from its equilibrium, as the printed law does. A linear gate does not saturate: one step multiplies
  * the distance of tap i from its equilibrium {@code d x_i / (d x_i + h (T - x_i))} by
  * {@code 1 - dt a g (d x_i + h (T - x_i))}, with T the sum of every item; the approach is monotone while that factor is
  * in [0, 1) and diverges when it is below -1. A circuit that uses the linear gate states its largest gate and this
- * bound in its own RDR.
+ * bound in its own RDR. The optional {@link RateCheck} checks the one-sided Euler bound and requires finite rates,
+ * increments and resulting weights for each active tap.
  *
  * <p>The compensated add is correct only if the compiler keeps {@code (t - hi) - y}: Java evaluates float
  * arithmetic strictly and does not reassociate. A back end that does (fast-math) must compile this add without
@@ -127,9 +128,11 @@ public final class InstarLaw implements LearningLaw {
         for (int i = 0; i < items; i++) {
             total += lowerCur[itemAt + i];
         }
+        if (RateCheck.ON) {
+            checkRates(lowerCur, upperCur, dt, total);
+        }
         for (int j = 0; j < w.rows(); j++) {
-            float u = Kernels.rectified(upperCur[gateAt + j], gamma, lowerBound);
-            float g = linearGate ? u : Kernels.hill(u, n, h2);
+            float g = gate(upperCur[gateAt + j]);
             if (g == 0f) {
                 continue; // a shut gate adds exactly 0: leave hi and lo as they are
             }
@@ -146,6 +149,43 @@ public final class InstarLaw implements LearningLaw {
                     hi[p] = t;
                 } else {
                     hi[p] = wp + inc;
+                }
+            }
+        }
+    }
+
+    private float gate(float activity) {
+        float u = Kernels.rectified(activity, gamma, lowerBound);
+        return linearGate ? u : Kernels.hill(u, n, h2);
+    }
+
+    // Preflight the whole slab so a rejected tap leaves both weights and compensation intact.
+    private void checkRates(float[] lowerCur, float[] upperCur, float dt, float total) {
+        for (int j = 0; j < w.rows(); j++) {
+            float g = gate(upperCur[gateAt + j]);
+            if (g == 0f) {
+                continue;
+            }
+            float gain = a * g;
+            // The float increment evaluates dt * a first, which can overflow even when gain and dt * lambda are finite.
+            float scale = dt * a * g;
+            for (int p = start[j]; p < start[j + 1]; p++) {
+                float x = lowerCur[itemAt + column[p]];
+                float wp = hi[p];
+                float others = total - x;
+                float rhs = d * x * (1f - wp) - h * wp * others;
+                float rate = gain * rhs;
+                float lambda = gain * (d * x + h * others);
+                RateCheck.check(rate, lambda, dt, 0f, gateAt, j, p);
+
+                float inc = scale * rhs;
+                float y = compensated ? inc - lo[p] : inc;
+                float nextHi = wp + y;
+                float nextLo = compensated ? (nextHi - wp) - y : 0f;
+                if (!Float.isFinite(inc) || !Float.isFinite(nextHi) || !Float.isFinite(nextLo)) {
+                    throw new IllegalStateException("Instar Euler step: nonfinite increment " + inc + ", hi " + nextHi
+                                                    + ", lo " + nextLo + " at gate offset " + gateAt
+                                                    + " row " + j + " tap " + p);
                 }
             }
         }

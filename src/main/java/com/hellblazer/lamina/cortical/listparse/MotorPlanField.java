@@ -3,6 +3,7 @@ package com.hellblazer.lamina.cortical.listparse;
 
 import com.hellblazer.lamina.cortical.kernel.Kernels;
 import com.hellblazer.lamina.cortical.layer.Layer;
+import com.hellblazer.lamina.cortical.layer.RateCheck;
 import com.hellblazer.lamina.cortical.pathway.Habituated;
 import com.hellblazer.lamina.cortical.pathway.Source;
 
@@ -83,6 +84,17 @@ public final class MotorPlanField implements Layer {
         return zp / (F3_H + zp);
     }
 
+    /** Derivative of the rectified Hill signal, including the zero slope at the origin. */
+    private static double f3Slope(float x) {
+        if (x <= 0f) {
+            return 0d;
+        }
+        double n = MotorParams.F3_EXPONENT;
+        double xp = Math.pow(x, n);
+        double denominator = F3_H + xp;
+        return n * F3_H * (xp / x) / (denominator * denominator);
+    }
+
     /** {@code .8^1.2}, from the printed half point and exponent. */
     private static final float F3_H = (float) Math.pow(MotorParams.F3_HALF, MotorParams.F3_EXPONENT);
 
@@ -124,7 +136,15 @@ public final class MotorPlanField implements Layer {
                 float q = ior * Kernels.rectified(cur[sAt + base], MotorParams.S_THRESHOLD, 0f)
                           + trace * Kernels.rectified(cur[tAt + base], 0f, 0f)
                           + onePlusG * (sumF3q[b] - f3q[base]) + gate * (sumF5y[b] - f5y[base]);
-                next[offset + base] = x + dt * (Kernels.shuntRate(x, decay, 1f, 0f, 1f, p, q) / scale);
+                float rate = Kernels.shuntRate(x, decay, 1f, 0f, 1f, p, q) / scale;
+                if (RateCheck.ON) {
+                    // The off-surround uses Q and Y. Only this cell's own f3(F) changes with x.
+                    double headroom = 1d - x;
+                    double selfExciteSlope = headroom * onePlusG * f3Slope(x);
+                    float lambda = (float) ((decay + (double) p + q - selfExciteSlope) / scale);
+                    RateCheck.check(rate, lambda, dt, 1f, offset, i, b);
+                }
+                next[offset + base] = x + dt * rate;
             }
         }
     }

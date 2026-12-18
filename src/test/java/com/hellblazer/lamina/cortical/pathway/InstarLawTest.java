@@ -4,6 +4,7 @@ package com.hellblazer.lamina.cortical.pathway;
 import com.hellblazer.lamina.cortical.kernel.Signal;
 import org.junit.jupiter.api.Test;
 
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -443,5 +444,55 @@ class InstarLawTest {
         var law = law(1f, 1f, 1f, Signal.thresholdLinear(.25f), w, new float[1], Precision.COMPENSATED);
         law.update(new float[] {1f}, new float[] {1.75f}, .25f);
         assertEquals(Float.floatToRawIntBits(.6875f), Float.floatToRawIntBits(w.value()[0]), "W " + w.value()[0]);
+    }
+
+    @Test
+    void rateCheckRejectsBoundaryAtLaterTapWithoutChangingWeights() {
+        var w = rows(3, new int[][] {{0, 1}}, new float[][] {{.5f, .25f}});
+        float[] lo = {Math.ulp(.5f) / 4, Math.ulp(.25f) / 4};
+        float[] originalLo = lo.clone();
+        var law = law(1f, 1f, 2f, Signal.thresholdLinear(0f), w, lo, Precision.COMPENSATED);
+
+        // The untapped item contributes -.5. At dt=.5 the two taps have dt*lambda 1.5 and 2.
+        var error = assertThrows(IllegalStateException.class,
+                                 () -> law.update(new float[] {2f, 1f, -.5f}, new float[] {1f}, .5f));
+        assertTrue(error.getMessage().contains("decay rate 4.0"));
+        assertTrue(error.getMessage().contains("member 1"));
+        assertArrayEquals(new float[] {.5f, .25f}, w.value());
+        assertArrayEquals(originalLo, lo);
+    }
+
+    @Test
+    void rateCheckAllowsSignedInputsAndNegativeGate() {
+        var w = rows(2, new int[][] {{0}}, new float[][] {{.5f}});
+        var law = law(1f, 1f, 2f, Signal.IDENTITY, w, new float[1], Precision.COMPENSATED);
+
+        law.update(new float[] {-4f, 4f}, new float[] {-1f}, 1f);
+        assertEquals(6.5f, law.exact(0));
+    }
+
+    @Test
+    void rateCheckRejectsIncrementOverflowFromActualScale() {
+        var w = rows(1, new int[][] {{0}}, new float[][] {{.25f}});
+        float[] lo = {Math.ulp(.25f) / 4};
+        var law = law(0x1.0p127f, 1f, 1f, Signal.IDENTITY, w, lo, Precision.COMPENSATED);
+
+        // a*g=.5 and dt*lambda=1, but dt*a overflows before multiplication by g.
+        var error = assertThrows(IllegalStateException.class,
+                                 () -> law.update(new float[] {1f}, new float[] {0x1.0p-128f}, 2f));
+        assertTrue(error.getMessage().contains("increment Infinity"));
+        assertEquals(.25f, w.value()[0]);
+        assertEquals(Math.ulp(.25f) / 4, lo[0]);
+    }
+
+    @Test
+    void rateCheckRejectsWeightOverflowFromFiniteIncrement() {
+        var w = rows(1, new int[][] {{0}}, new float[][] {{Float.MAX_VALUE}});
+        var law = law(1f, 1f, 1f, Signal.IDENTITY, w, new float[1], Precision.PLAIN_FP32);
+
+        var error = assertThrows(IllegalStateException.class,
+                                 () -> law.update(new float[] {-1f}, new float[] {1f}, 1f));
+        assertTrue(error.getMessage().contains("hi Infinity"));
+        assertEquals(Float.MAX_VALUE, w.value()[0]);
     }
 }
