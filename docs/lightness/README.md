@@ -5,8 +5,8 @@ representation of natural images", Neural Networks 17 (2004) 787-808, built from
 (bead lamina-8cv, RDR-100). Package `com.hellblazer.lamina.cortical.lightness`. The chromatic stages (A32-A47) are
 not built; they have no dynamics and are outside the lightness capability.
 
-Equation numbers are the paper's (A1 to A47). The T3 copy of the paper has no page markers, so the page in each
-`eq N p. PPP` tag in the code is inferred from the appendix span (pp. 804-805); the numbers are exact. The main text
+Equation numbers are the paper's (A1 to A47). The page in each `eq N p. PPP` tag in the code is the journal page
+of the paper extract (catalog 1.12.306): A1 to A5 on p. 801, A6 and A7 on p. 802, A8 to A22 on p. 803, A23 onward on p. 804. The main text
 has no numbered equations, so "eq N" in the code means appendix equation AN. Table 1 is garbled in T3; the reading
 of its rows is in the table below and in `LightnessParams`.
 

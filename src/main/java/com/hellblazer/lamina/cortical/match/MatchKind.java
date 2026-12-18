@@ -8,7 +8,7 @@ public enum MatchKind {
 
     /**
      * The fuzzy AND of the normalized item pattern with the normalized template, {@code m = sum_i min(xh_i, H V_i + 1 - H)}
-     * (ART 1 eq 47 with the fuzzy AND of Fuzzy ART). It does not separate two orders of the same items, because
+     * (ART 1 eq 47 with the fuzzy AND of Fuzzy ART). The match of commit 3841212 (lamina-63u). It does not separate two orders of the same items, because
      * the item working memory is nearly flat.
      */
     OVERLAP,

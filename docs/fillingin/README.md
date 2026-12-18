@@ -41,7 +41,7 @@ Hong (2006), "A neural model of surface perception: lightness, anchoring, and fi
 use made of the stage here: M, the multiple-scale output of the lightness front end, is the filling-in input, and the filled-in
 activity is anchored. The conductance formula of that paper is an image in T3 and was not read. Hong and Grossberg 2004
 reports a retinal diffusion (their eq C2) only as a test of the horizontal-cell network. The lab code `FillingIns.cpp` was
-not opened. The T3 text has no page markers, so the page in each `eq N p. PP` tag is inferred.
+not opened. The page in each `eq N p. PP` tag is a page of the preprint, read from the paper extract (catalog 1.12.437).
 
 ## Equations
 
@@ -199,7 +199,7 @@ D7 (displays, E). The F3 displays are the geometry of `LightnessStimuli`, copied
 package private to the lightness tests; they are this harness's reading of the paper's displays (D5 of the lightness README).
 The F1 and F2 squares, the 3-pixel gap and the bars are this build's.
 
-D8 (pages, E). The pages in the `eq N p. PP` tags are inferred; the equation numbers are Fang and Grossberg's.
+D8 (pages, E). The pages in the `eq N p. PP` tags are preprint pages, not journal pages; the equation numbers are Fang and Grossberg's.
 
 ## Tests
 

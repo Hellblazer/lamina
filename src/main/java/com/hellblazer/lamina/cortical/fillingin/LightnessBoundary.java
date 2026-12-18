@@ -48,7 +48,7 @@ public final class LightnessBoundary {
      * reach one, {@code ((1 - A7) - (1 - A7(0))) / (1 - (1 - A7(0)))}.
      */
     public float strength(float delta) {
-        float edge = (float) (1.0 / (1.0 + Math.exp(-(delta - beta) / lambda))); // A7 (eq 7 p. 804), complemented
+        float edge = (float) (1.0 / (1.0 + Math.exp(-(delta - beta) / lambda))); // A7 (eq 7 p. 802), complemented
         return Math.max(0f, (edge - baseline) / (1f - baseline));
     }
 
