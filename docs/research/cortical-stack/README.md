@@ -478,9 +478,11 @@ Its own matrix-free conjugate gradient runs on a gated Laplacian. The backward E
 
 [BoundaryGate.java:34-59](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/fillingin/BoundaryGate.java#L34-L59) is fed by LaminartBoundary and LightnessBoundary.
 
-List store and recall ([ListStore.java](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/listparse/ListStore.java), [ListRecall.java](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/listparse/ListRecall.java); [RDR-102](../../rdr/RDR-102-list-store-and-recall.md) draft): no kit change is claimed. It composes KG14's field, extended to lists of 5. It also uses the read-back and motor side of LIST PARSE.
+List store and recall ([ListStore.java](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/listparse/ListStore.java), [ListRecall.java](https://github.com/Hellblazer/lamina/blob/2f7457b293c113109bf180e8cd4b8221011f3da7/src/main/java/com/hellblazer/lamina/cortical/listparse/ListRecall.java); [RDR-102](../../rdr/RDR-102-list-store-and-recall.md)): no kit change is claimed. It composes KG14's field, extended to lists of 5. It also uses the read-back and motor side of LIST PARSE.
 
-Evidence: 300 of 300 on one draw ([`docs/list-store-recall/run1`](../../list-store-recall/run1), measured). Frozen-field recognition is 269 of 300 (measured). The draft is not accepted. The hand loops are FP32 since [823144f](https://github.com/Hellblazer/lamina/commit/823144fba75fa09c40b3c8c3d43a8d8e6b5fac17) (section 2.4).
+Given the correct chunk cue, run 3 replayed 300 of 300 lists exactly across 30 draws of 10 lists. The frozen-field recognition check on those draws recognized 269 of 300 lists. [Run 3 draw records](../../list-store-recall/run3/draws.tsv).
+
+The hand loops are FP32 since [823144f](https://github.com/Hellblazer/lamina/commit/823144fba75fa09c40b3c8c3d43a8d8e6b5fac17) (section 2.4).
 
 Unbuilt non-laminar circuits, with the parts they need. A row that names a held extract rests on it; the rest come from the beyond reader's T3 snippets.
 

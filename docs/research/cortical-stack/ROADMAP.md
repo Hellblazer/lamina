@@ -46,11 +46,11 @@ Status: open, not started.
 
 List store and recall at FP32, batch 1, on the current kit. The FP32 change landed in [823144f](https://github.com/Hellblazer/lamina/commit/823144fba75fa09c40b3c8c3d43a8d8e6b5fac17). It is recorded in [RDR-102](../../rdr/RDR-102-list-store-and-recall.md) with no K-record ([2f7457b](https://github.com/Hellblazer/lamina/commit/2f7457b293c113109bf180e8cd4b8221011f3da7)).
 
-Capability: the first end-to-end assembled circuit on the kit with no batch change. It tests the stack on a working task.
+Capability: the kit's first end-to-end chunk-cued replay assembly at batch 1. Given the committed KG14 chunk identity, it reads the stored row into LIST PARSE working memory and performs the list through the motor circuit. In run 3, cued replay was exact for 300 of 300 lists across 30 draws. Frozen-field recognition was measured separately and recognized 269 of 300 lists. [Run 3 draw records](../../list-store-recall/run3/draws.tsv).
 
 Dependencies: none open. Specification sec 7 step 5 lists G1, the linear outstar gate, for the LIST PARSE outstar. G1 is not built, and this item was done without it.
 
-Falsifier: the replay falls below 300 of 300 ([`docs/list-store-recall/run1`](../../list-store-recall/run1)). A drop of the 269 of 300 frozen-field recognition under FP32, beyond the measured envelope, is also a falsifier.
+Falsifier: cued replay falls below 300 of 300. A drop below the separate 269-of-300 frozen-field recognition result under FP32, beyond the measured envelope, also falsifies the item.
 
 Bead: lamina-qio (P1, closed).
 
