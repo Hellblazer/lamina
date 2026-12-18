@@ -86,3 +86,14 @@ A producer appends an exploration row to `docs/ledger/vault.tsv` for every draw 
 its session name, never `unknown`: the vault's check that the audit role is not the producer cannot fail on rows that
 name no session. A draw run without a row is a defect the vault cannot see (RDR-106, Risks); if you find one, say
 so in your report.
+
+
+### Session identifiers
+
+Record the actual platform session UUID as `session-id` in new registration sections
+and run records. Use the Claude transcript's `sessionId` or the Codex `thread_id`.
+The run's UUID must match section 2 and differ from the producer's. Keep the
+Nexus identity on the run record. In the dual grade record, use `grading-session`
+and `grading-session-2` for the two platform UUIDs and `identity` and `identity-2`
+for their Nexus addresses. The archive check compares those UUIDs with the
+transcripts. Do not backfill an unknown legacy identifier by inference.

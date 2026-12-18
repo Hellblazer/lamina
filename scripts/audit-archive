@@ -35,6 +35,8 @@ import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
+from audit_sessions import check_session
+
 DB = Path(os.environ.get("LAMINA_AUDITS_DB", Path.home() / ".local/share/lamina-audits/db"))
 NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,127}")
 
@@ -295,6 +297,19 @@ def check(a):
                 hi = int(m.group(3)) if m.group(3) else lo
                 if not 1 <= lo <= hi <= counts[sha]:
                     bad.append(f"{where}: {m.group(0)}: lines outside 1-{counts[sha]}")
+    for f in sorted((root / "docs/ledger/confirmations").glob("*/*.md")):
+        for n, line in enumerate(f.read_text().splitlines(), 1):
+            m = LINE.match(line)
+            if not m or m.group(1) not in stored:
+                continue
+            sha, role = m.group(1), m.group(3)
+            if not any(line.startswith(key + ":") for key in ("session-id", "grading-session", "grading-session-2")
+                       for line in f.read_text().split("\n\n", 1)[0].splitlines()):
+                break  # Legacy record. The public check prevents adding new records without IDs.
+            data = bytes.fromhex(query(f"select hex(transcript) from transcripts where sha256 = '{sha}'")[0])
+            error = check_session(f, role, data)
+            if error:
+                bad.append(f"{f.relative_to(root)}:{n}: {error}")
     for b in bad:
         print(b)
     print(f"{seen} transcript lines and {uris} audit: URIs, {len(bad)} problems")

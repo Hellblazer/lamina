@@ -15,6 +15,8 @@ Every field is one `key: value` line with a non-blank value, and a key is given 
 ## Section 1: producer
 study: <study name, the same as in docs/ledger/vault.tsv>
 session: <the producer's session name>
+session-id: <producer's actual Claude sessionId or Codex thread_id UUID>
+identity: <producer's Nexus identity, i and digits>
 code-commit: <commit of the code the runs use>
 results-paths: <comma-separated directories where the decision's data and run records will be committed>
 claim: <candidate id> | <count, figure-match, negative-seeded or mechanism> | <the claim in one sentence> | null <the effect the claim states, e.g. p <= 0.5>
@@ -35,6 +37,8 @@ explored ones, must number at least 4 x K x lists-per-round.
 
 ## Section 2: audit role
 session: <the audit role's session name>
+session-id: <audit role's actual session UUID>
+identity: <audit role's Nexus identity, i and digits>
 approval: <candidate id> approved | <candidate id> rejected: <why>   (one line per claim of section 1; a rejected claim stops every round)
 round-1-hash: <SHA-256, as 64 lowercase hex digits, of round 1's selection seed written as lowercase hex text>
 round-2-hash: <one line per round, up to K, each of an independent random seed of at least 128 bits>
@@ -54,6 +58,7 @@ A round that cannot run is recorded with no run-record line and the outcome `voi
 A run record, docs/ledger/confirmations/<id>/round-<k>.md, is written by the audit role and holds:
 round: <k>
 session: <the audit role's session name, never the producer's>
+session-id: <the same platform session UUID as section 2>
 identity: <the audit role's nexus identity, i and digits (nx identity show)>
 model: <the model family the audit role runs on, e.g. codex or claude>
 code-commit: <as section 1>
