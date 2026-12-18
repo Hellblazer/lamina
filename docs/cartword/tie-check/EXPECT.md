@@ -18,7 +18,10 @@ values of eps, a relative excess of the deterministic noise input to one middle 
 -1e-7, meaning 1e-7 on the word's own middle item; and +1e-6 on the rival's. 1e-7 is about the FP32 rounding of a single value (unit
 roundoff 6e-8).
 
-For each trial: a tie trial is one whose winning chunk at the readout differs between +1e-7 and -1e-7.
+For each trial the winner is read at a fixed point: the first whole-ms sample at which the presented final item is above the percept
+threshold and the largest chunk is above gamma_L. The harness records that chunk (the argmax) and the word's chunk minus the rival's
+there, or -1 and NA when no such sample exists; nothing is substituted from the end of the run. The registered W2a pass is scored
+unchanged beside it. A tie trial is one whose winner, so defined, differs between +1e-7 and -1e-7, or whose pass differs between them.
 
 ## Control
 
@@ -44,3 +47,9 @@ with README:320 and this result in both briefs, not by the session that ran the 
 
 One step size (the production dt). The bias is applied to the deterministic noise only, on one item. The thresholds 5 and 135 are
 conventions; 135 is the registration's own 90 percent.
+
+## Amendment, 2026-12-17, before any data
+
+The first version defined a tie trial by "the winning chunk at the readout". The readout is an existence test (at some whole ms the
+word's chunk leads with the final item perceived), so it has no single winner. i571 proposed the first-qualifying-sample rule above
+while building the harness; it is adopted before any trial has run, and a differing pass is added to the tie rule.
