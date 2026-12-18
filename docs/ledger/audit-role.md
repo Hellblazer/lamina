@@ -123,7 +123,7 @@ What the identifiers show, and what they do not. The audit role's and the
 graders' UUIDs are compared with archived transcripts, so they rest on a record;
 the comparison runs only where the private database is present (`audit-archive
 check`, and the pre-push hook on that host), never in CI. The producer's
-`session-id` is compared with nothing: it is the producer's statement. A Claude
+`session-id` is compared with no transcript: it is the producer's statement, checked only for being distinct from the others. A Claude
 result-auditor dispatched as a subagent writes its coordinator's `sessionId` in
 its transcript, so `grading-session` then names the coordinating session; it
 shows that the grading was not dispatched by the producer or the audit role, and
