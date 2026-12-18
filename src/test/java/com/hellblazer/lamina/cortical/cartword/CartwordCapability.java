@@ -132,6 +132,7 @@ public final class CartwordCapability {
         final List<CartwordProtocol.Segment> segments = new ArrayList<>();
         Noise noise = Noise.NONE;
         float gain = 1f;
+        float eps; // lamina-htl: signed relative excess on one middle item of deterministic noise
         long noiseSeed;
         SplittableRandom rng;
         float finalOnset = Float.NaN, noiseFrom = Float.NaN, noiseTo = Float.NaN;
@@ -153,7 +154,11 @@ public final class CartwordCapability {
                 if (s.fromMs() <= tMs && tMs < s.toMs()) {
                     if (s.item() == CartwordProtocol.NOISE) {
                         if (noise == Noise.DET) {
-                            for (int i = 0; i < N; i++) in[i * batch + b] += gain * amplitude / N;
+                            float uniform = gain * amplitude / N;
+                            int biasedItem = eps == 0f ? -1 : WORDS[eps > 0f ? 1 - word : word][1];
+                            for (int i = 0; i < N; i++) {
+                                in[i * batch + b] += i == biasedItem ? uniform * (1f + Math.abs(eps)) : uniform;
+                            }
                         } else if (noise == Noise.RANDOM) {
                             long slot = (long) Math.floor(tMs / HOLD_MS + SLOT_GUARD);
                             if (slot != slotOf[k]) { // a new hold interval: draw once, keep it until the next
@@ -183,6 +188,9 @@ public final class CartwordCapability {
         boolean nonFinite;
         /** The lead reading: at some whole ms the word's chunk was the largest C^L and above gamma_L while C^I of the final item was above the percept threshold. */
         boolean wordLeadsWithFinal;
+        // First suprathreshold leader while the presented final item is perceived.
+        int firstLeaderWithFinal = -1;
+        float firstLeadMargin = Float.NaN; // target minus rival at that same sample
         Obs() {
             java.util.Arrays.fill(firstCross, -1f);
         }
@@ -303,13 +311,20 @@ public final class CartwordCapability {
                         o.clMax[j] = Math.max(o.clMax[j], c.upperAt(CartwordCircuit.CL + j, b));
                     }
                     Trial tr = trials[b];
-                    if (!o.wordLeadsWithFinal && !Float.isNaN(tr.finalOnset)
+                    if ((!o.wordLeadsWithFinal || o.firstLeaderWithFinal < 0) && !Float.isNaN(tr.finalOnset)
                             && c.lowerAt(CartwordCircuit.CI + WORDS[tr.word][2], b) > PERCEPT) {
                         int word = chunkOf(tr.word), arg = 0;
                         for (int j = 1; j < C; j++) {
                             if (c.upperAt(CartwordCircuit.CL + j, b) > c.upperAt(CartwordCircuit.CL + arg, b)) arg = j;
                         }
-                        o.wordLeadsWithFinal = arg == word && c.upperAt(CartwordCircuit.CL + word, b) > s.gammaL();
+                        if (c.upperAt(CartwordCircuit.CL + arg, b) > s.gammaL()) {
+                            if (o.firstLeaderWithFinal < 0) {
+                                o.firstLeaderWithFinal = arg;
+                                o.firstLeadMargin = c.upperAt(CartwordCircuit.CL + word, b)
+                                                   - c.upperAt(CartwordCircuit.CL + chunkOf(1 - tr.word), b);
+                            }
+                            if (arg == word) o.wordLeadsWithFinal = true;
+                        }
                     }
                 }
             }
