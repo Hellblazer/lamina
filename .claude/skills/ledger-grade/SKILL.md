@@ -40,8 +40,8 @@ Save it as `$S/brief.txt`. The same text goes to both graders.
 - Give the Claude result-auditor a fresh context with the packet and brief. Verify the dispatch supplies neither
   the coordinator's conversation nor an earlier verdict. If a Claude subagent inherits that history, use a fresh
   Claude session for the result-auditor half.
-- Run a fresh Codex call from an evidence-only Git repository containing the shared packet and a copy of
-  `scripts/codex-call`. Use `scripts/codex-call --blind -o $S/codex.md - < $S/brief.txt`. Keep output files outside
+- Run a fresh Codex call from an evidence-only Git repository containing the shared packet and copies of
+  `scripts/codex-call` and `scripts/codex-call-rollout` (blind mode refuses to run without the second). Use `scripts/codex-call --blind -o $S/codex.md - < $S/brief.txt`. Keep output files outside
   the evidence repository. Blind mode disables user configuration, rules, plugins, hooks, and model delegation for
   that invocation. It requires a packet without project configuration; the read-only sandbox does not fence reads
   to that packet.
@@ -66,8 +66,15 @@ transcripts may be extracted for comparison only after both independent verdicts
 ```bash
 cp <result-auditor transcript> $S/claude.jsonl
 scripts/audit-archive archive --registration <reg> --round <k> --grader result-auditor --model claude $S/claude.jsonl
-scripts/audit-archive archive --registration <reg> --round <k> --grader codex-call --model codex $S/codex.md.jsonl
+cp "$(cat $S/codex.md.rollout)" $S/codex-rollout.jsonl
+scripts/audit-archive archive --registration <reg> --round <k> --grader codex-call --model codex $S/codex-rollout.jsonl
 ```
+
+The result-auditor's transcript is the agent's own file,
+`~/.claude/projects/<project dir>/<coordinator session id>/subagents/agent-<id>.jsonl`, never the coordinator's
+session file; when the grader ran as a fresh Claude session, it is that session's JSONL. The Codex record is the
+rollout, which holds the brief and the tool inputs. When `$S/codex.md.rollout` was not written, archive
+`$S/codex.md.jsonl` and say in the grade file that the brief and tool inputs are not in the archived record.
 
 Each prints a `transcript:` line for the grade file. The database is private (`~/.local/share/lamina-audits/db`, with
 its remotes); never commit a transcript to lamina, which is public, and never use the beads database.
@@ -79,13 +86,17 @@ its remotes); never commit a transcript to lamina, which is public, and never us
 ```
 round: <k>
 grader: result-auditor
-grading-record: <the auditor's T2 record, or this file's section>
+grading-record: <this file's section>
 grade: <A-E>
 model: claude
 date: <YYYY-MM-DD>
+grading-session: <platform session UUID in the result-auditor's transcript>
+identity: <Nexus identity of that session>
 grader-2: codex
 grade-2: <A-E>
 grading-record-2: docs/ledger/confirmations/<reg>/round-<k>-grade-codex.md
+grading-session-2: <Codex thread id, from $S/codex.md.session>
+identity-2: <Nexus identity of the session that ran codex-call>
 grade-held: <the grade the row carries>
 transcript: <line from audit-archive, result-auditor>
 transcript: <line from audit-archive, codex>
@@ -97,7 +108,12 @@ disagreement to the user. `round-<k>-grade-codex.md` holds Codex's verdict with 
 paths cut to repository paths. When the graders disagree, stop and put both verdicts to the user: the grade held is
 the user's call, and the grade file records the reason in a section of its own.
 
-Set the ledger row's grade, registration and run record to match. Run `./mvnw test -Dtest='LedgerTest'`.
+`LedgerSessionTest` requires the four session fields on every grade file written or changed after bae5b3b, and
+`audit-archive check` compares the two UUIDs with the archived transcripts (docs/ledger/audit-role.md, "Session
+identifiers", says what they do and do not show).
+
+Set the ledger row's grade, registration and run record to match. Run
+`./mvnw test -Dtest='LedgerTest,LedgerSessionTest'`.
 
 ## Citing a point in a transcript
 

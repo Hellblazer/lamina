@@ -84,7 +84,10 @@ def archive_locked(a):
         sys.exit("audit-archive: round must be positive")
     sha = hashlib.sha256(data).hexdigest()
     if query("select count(*) from dolt_status") != ["0"]:
-        sys.exit("audit-archive: archive working set is dirty")
+        sys.exit(f"audit-archive: archive working set is dirty (an earlier archive stopped before its commit). In {DB}: "
+                 "run `dolt status`; to keep the staged transcript, `dolt add transcripts transcript_lines` and "
+                 "`dolt commit -m <message>`, then re-run this command; to discard it, "
+                 "`dolt checkout transcripts transcript_lines`")
     existing = query(f"select registration, round_no, grader, model from transcripts where sha256 = '{sha}'")
     if existing:
         if existing != [f"{a.registration},{a.round},{a.grader},{a.model}"] or stored_sha(sha) != sha:

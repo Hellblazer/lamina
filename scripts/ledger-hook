@@ -11,16 +11,17 @@ import sys
 RULES = """## Lamina results ledger tools and rules
 
 - Claims, registrations and grades live in docs/ledger (ledger.tsv, registrations/, confirmations/, vault.tsv). RDR-106 and docs/ledger/audit-role.md are the rules. The session that produced a result never grades it, and never runs its confirmation round.
-- A passed confirmation round is graded with the `ledger-grade` skill: two blind graders (result-auditor agent, and Codex through scripts/codex-call), both transcripts archived, grade file and ledger row committed, T3 digest in collection lamina-audit-transcripts. A commit subject never states a grade.
+- A passed confirmation round is graded with the `ledger-grade` skill: two blind graders (result-auditor agent, and Codex through scripts/codex-call), both transcripts archived, grade file and ledger row committed. A commit subject never states a grade, and a verdict digest never goes into T2 or T3, where a later grader could read it.
 - scripts/codex-call -o <out.md> [-r <session>] "<prompt>" runs one read-only Codex turn in this repo (second opinions, second gradings). It is never the audit role.
 - Grading and audit-role transcripts go to the private Dolt database through scripts/audit-archive (archive, verify, check, show, list, ref, find, reindex). Never commit a transcript to this repo: it is public. Grade files and run records carry the `transcript:` line archive prints; LedgerTest requires it.
 - Cite a point in an archived transcript as audit:<sha12>#L<a> or audit:<sha12>#L<a>-<b> (JSONL line numbers). `scripts/audit-archive find "<text>"` prints URIs to cite; `ref <uri>` shows one. Back statements about what a grader or the audit role did with these URIs.
-- After any change under docs/ledger, run `scripts/audit-archive check` (CI cannot reach the database) and `./mvnw test -Dtest='LedgerTest,RegistrationTest,VaultTest'`.
+- After any change under docs/ledger, run `scripts/audit-archive check` (CI cannot reach the database) and `./mvnw test -Dtest='LedgerTest,LedgerSessionTest,RegistrationTest,VaultTest'`.
 """
 
 
 SUBAGENT_RULES = """## Lamina ledger independence
 
+This applies only to a subagent dispatched to grade a ledger claim; any other subagent ignores it.
 Follow the evidence list in the grading brief. Read only its named records until you have written a verdict.
 Keep previous grade records, decision digests, and the other grader's work out of context.
 Report any exposure before issuing a verdict. The coordinator handles provenance and private evidence storage.

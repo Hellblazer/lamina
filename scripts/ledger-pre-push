@@ -1,19 +1,27 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Check private archive references only for pushes carrying ledger record changes.
+# A host without the private archive cannot run the check: it warns and lets the push through.
 set -euo pipefail
 
 root=$(git rev-parse --show-toplevel)
+db=${LAMINA_AUDITS_DB:-$HOME/.local/share/lamina-audits/db}
+empty_tree=$(git hash-object -t tree /dev/null)
 while read -r _local_ref local_rev _remote_ref remote_rev; do
     [[ $local_rev =~ ^0+$ ]] && continue
-    if [[ $remote_rev =~ ^0+$ ]]; then
-        remote_rev=$(git merge-base "$local_rev" refs/remotes/origin/develop)
+    # A new branch, or a remote tip this clone has not fetched: compare against develop, else against nothing.
+    if [[ $remote_rev =~ ^0+$ ]] || ! git cat-file -e "$remote_rev^{commit}" 2>/dev/null; then
+        remote_rev=$(git merge-base "$local_rev" refs/remotes/origin/develop 2>/dev/null) || remote_rev=$empty_tree
     fi
     if git diff --quiet "$remote_rev" "$local_rev" -- docs/ledger; then
         continue
     else
         status=$?
         [[ $status == 1 ]] || exit "$status"
+    fi
+    if [[ ! -d $db/.dolt ]]; then
+        echo >&2 "ledger-pre-push: no private archive at $db; archive references in this push are NOT checked"
+        continue
     fi
     # The checker reads the checkout, so it must be reading the pushed records.
     if ! git diff --quiet "$local_rev" -- docs/ledger; then

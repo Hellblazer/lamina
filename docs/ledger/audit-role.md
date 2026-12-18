@@ -77,7 +77,7 @@ data before your round has run.
    session runs the `ledger-grade` skill: the result-auditor and a Codex call grade the round blind from one brief,
    both transcripts go to the private audits database through `scripts/audit-archive`, and the verdict is committed as
    `docs/ledger/confirmations/<registration id>/round-<k>-grade.md` with the fields `round`, `grader: result-auditor`,
-   `grading-record` (the auditor's T2 record), `grade`, `model` (the grader's model family), the second grader's
+   `grading-record` (the section of that file), `grade`, `model` (the grader's model family), the second grader's
    fields, and one `transcript:` line per transcript. It also sets the ledger row's grade, registration and run record to match.
 
 ### Full grading transcripts
@@ -96,7 +96,10 @@ says when each grader received the brief and completed the blind verdict.
 
 Local archive commits survive remote push failures. Re-run the same archive
 command to recover its transcript reference and retry the private remote.
-Use `--local-only` when preparing a local record without remote sync.
+Use `--local-only` when preparing a local record without remote sync. An
+archive that stopped after its rows were written and before its commit leaves
+the working set dirty; the next run refuses and prints the commands that
+finish or discard it.
 
 ## Producers' exploration
 
@@ -115,3 +118,14 @@ Nexus identity on the run record. In the dual grade record, use `grading-session
 and `grading-session-2` for the two platform UUIDs and `identity` and `identity-2`
 for their Nexus addresses. The archive check compares those UUIDs with the
 transcripts. Do not backfill an unknown legacy identifier by inference.
+
+What the identifiers show, and what they do not. The audit role's and the
+graders' UUIDs are compared with archived transcripts, so they rest on a record;
+the comparison runs only where the private database is present (`audit-archive
+check`, and the pre-push hook on that host), never in CI. The producer's
+`session-id` is compared with nothing: it is the producer's statement. A Claude
+result-auditor dispatched as a subagent writes its coordinator's `sessionId` in
+its transcript, so `grading-session` then names the coordinating session; it
+shows that the grading was not dispatched by the producer or the audit role, and
+does not show that the grader's context was free of its coordinator's. That is
+checked by reading the transcript (ledger-grade skill, step 3).
