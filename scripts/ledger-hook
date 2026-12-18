@@ -8,7 +8,7 @@ exits 0 on any error, so a broken hook never blocks a session.
 import json
 import sys
 
-RULES = """## lamina results ledger: tools and rules (from .claude/settings.json)
+RULES = """## Lamina results ledger tools and rules
 
 - Claims, registrations and grades live in docs/ledger (ledger.tsv, registrations/, confirmations/, vault.tsv). RDR-106 and docs/ledger/audit-role.md are the rules. The session that produced a result never grades it, and never runs its confirmation round.
 - A passed confirmation round is graded with the `ledger-grade` skill: two blind graders (result-auditor agent, and Codex through scripts/codex-call), both transcripts archived, grade file and ledger row committed, T3 digest in collection lamina-audit-transcripts. A commit subject never states a grade.
