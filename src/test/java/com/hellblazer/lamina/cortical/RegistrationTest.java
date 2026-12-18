@@ -7,10 +7,10 @@ import org.junit.jupiter.api.io.TempDir;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.stream.Collectors;
-import java.util.stream.Stream;
+import java.util.stream.IntStream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -25,21 +25,116 @@ class RegistrationTest {
     static final Path DIR = Path.of("docs/ledger/registrations");
     static final String SEED1 = "00112233445566778899aabbccddeeff", SEED2 = "ffeeddccbbaa99887766554433221100";
 
-    static List<Path> files() throws IOException {
-        try (Stream<Path> s = Files.list(DIR)) {
-            return s.filter(p -> p.toString().endsWith(".md") && !p.getFileName().toString().equals("TEMPLATE.md")).sorted().toList();
-        }
+    @Test
+    void everyRegistrationKeepsTheRules() throws IOException {
+        Path root = Path.of("").toAbsolutePath();
+        var problems = Registrations.checkDirectory(root, DIR);
+        assertTrue(problems.isEmpty(), String.join("\n", problems));
     }
 
     @Test
-    void everyRegistrationKeepsTheRules() throws IOException {
-        var problems = new ArrayList<String>();
-        Path root = Path.of("").toAbsolutePath();
-        var git = new Registrations.Git(root);
-        for (Path f : files()) {
-            problems.addAll(Registrations.check(root, f.toAbsolutePath(), git));
+    void crossFileCapCountsVoidRoundsAcrossCandidateAliases(@TempDir Path dir) throws IOException {
+        var r = Repo.init(dir);
+        String code = r.write("src/code.txt", "code\n").commit();
+        String first = s1(code, 2, "1000-1015", "");
+        String retry = first.replace("claim: c1", "claim: renamed").replace("recognizes more than half", "recognition exceeds 50%");
+        String other = first.replace("result-1", "result-2").replace("more than half", "more than three quarters")
+                            .replace("p <= 0.5", "p <= 0.75");
+        String hashes1 = Registrations.sha256(SEED1), hashes2 = Registrations.sha256(SEED2);
+        var drafts = new LinkedHashMap<String, String>();
+        drafts.put(REG, first + s2("c1 approved", hashes1, hashes2));
+        drafts.put(DIR.resolve("retry.md").toString(), retry + s2("renamed approved", hashes1, hashes2));
+        drafts.put(DIR.resolve("other.md").toString(), other + s2("c1 approved", hashes1, hashes2));
+        String third = DIR.resolve("third.md").toString();
+        drafts.put(third, retry + s2("renamed approved", hashes1, hashes2));
+        for (var draft : drafts.entrySet()) {
+            r.write(draft.getKey(), draft.getValue());
         }
-        assertTrue(problems.isEmpty(), String.join("\n", problems));
+        r.commit();
+        String scorer = r.write("src/scorer.txt", "scorer\n").commit();
+        String voidRound = "## Round 1\noutcome: void: seed lost\nearlier-rounds: none\n";
+        for (var draft : drafts.entrySet()) {
+            String rounds = draft.getKey().equals(third) ? "" : voidRound;
+            r.write(draft.getKey(), draft.getValue() + s3(scorer) + rounds);
+        }
+        r.write(DIR.resolve("TEMPLATE.md").toString(), first + voidRound);
+        assertEquals(List.of(), Registrations.checkDirectory(dir, DIR));
+
+        r.write(third, drafts.get(third) + s3(scorer) + voidRound);
+        var problems = Registrations.checkDirectory(dir, DIR);
+        assertEquals(List.of("claim result-1: 3 round sections across registrations, more than K = 2 ([r1, retry, third])"),
+                     problems);
+    }
+
+    @Test
+    void expandingKInARetryDoesNotStartANewBudget(@TempDir Path dir) throws IOException {
+        var r = Repo.init(dir);
+        String draft = s1("abc1234", 1, "1000-1015", "");
+        String voidRound = "## Round 1\noutcome: void: range exhausted\nearlier-rounds: none\n";
+        r.write(REG, draft).write("docs/ledger/registrations/retry.md", draft.replace("k: 1", "k: 2") + voidRound);
+        assertEquals(List.of(), Registrations.checkClaimRegistrations(dir.resolve(DIR)), "an unused registration spent no rounds");
+
+        r.write(REG, draft + voidRound);
+        var problems = Registrations.checkClaimRegistrations(dir.resolve(DIR));
+        assertTrue(problems.stream().anyMatch(p -> p.contains("claim result-1: different K values")), problems.toString());
+        assertTrue(problems.stream().anyMatch(p -> p.contains("more than K = 1")), problems.toString());
+    }
+
+    @Test
+    void newClaimLinesRequireUniqueValidLedgerIds(@TempDir Path dir) throws IOException {
+        var r = Repo.init(dir);
+        String draft = s1("abc1234", 2, "1000-1015", "");
+        r.write(REG, draft.replace(" | result-1", ""));
+        assertTrue(r.text().stream().anyMatch(p -> p.contains("<ledger row id>")));
+        r.write(REG, draft.replace("result-1", "Result 1"));
+        assertTrue(r.text().stream().anyMatch(p -> p.contains("<ledger row id>")));
+        r.write(REG, draft.replace("configurations:", "claim: c2 | count | a second candidate | null p <= 0.5 | result-1\nconfigurations:"));
+        assertTrue(r.text().stream().anyMatch(p -> p.contains("ledger row id result-1 is used twice")));
+    }
+
+    @Test
+    void theLegacyCandidateSharesItsLedgerIdWithARetry(@TempDir Path dir) throws IOException {
+        var r = Repo.init(dir);
+        String legacyId = "r093-05-w2a-det";
+        String legacy = Files.readString(DIR.resolve(legacyId + ".md"));
+        var source = Registrations.parse(legacyId, legacy);
+        r.write(DIR.resolve(legacyId + ".md").toString(), legacy);
+        int retryRounds = source.k() - source.rounds() + 1;
+        String retry = s1("abc1234", source.k(), "1000-1015", "").replace("result-1", "r093-05");
+        r.write(REG, retry + IntStream.rangeClosed(1, retryRounds).mapToObj(RegistrationTest::round).collect(Collectors.joining()));
+        var problems = Registrations.checkClaimRegistrations(dir.resolve(DIR));
+        assertTrue(problems.stream().anyMatch(p -> p.contains("claim r093-05: " + (source.k() + 1)
+                  + " round sections across registrations, more than K = " + source.k())), problems.toString());
+    }
+
+    @Test
+    void identicalClaimsCannotChangeRegistrationKeys(@TempDir Path dir) throws IOException {
+        var r = Repo.init(dir);
+        String code = r.write("src/code.txt", "code\n").commit();
+        String original = s1(code, 1, "1000-1015", "");
+        r.write(REG, original).write(DIR.resolve("retry.md").toString(),
+                                    original.replace("claim: c1", "claim: renamed").replace("result-1", "result-2")).commit();
+        var problems = Registrations.checkDirectory(dir, DIR);
+        assertEquals(1, problems.size(), problems.toString());
+        assertTrue(problems.getFirst().contains("same claim in r1 and retry uses different ledger row ids: result-1 and result-2"));
+    }
+
+    @Test
+    void historicalRegistrationsSurviveMissingStagedAndCommittedDeletions(@TempDir Path dir) throws IOException {
+        var r = Repo.init(dir);
+        String code = r.write("src/code.txt", "code\n").commit();
+        String draft = s1(code, 1, "1000-1015", "");
+        r.write(REG, draft).commit();
+        assertEquals(List.of(), Registrations.checkDirectory(dir, DIR));
+
+        Files.delete(dir.resolve(REG));
+        assertTrue(Registrations.checkDirectory(dir, DIR).stream().anyMatch(p -> p.contains("historical registration is missing")));
+        r.git().run("rm", "--cached", "--", REG);
+        r.write(REG, draft);
+        assertTrue(Registrations.checkDirectory(dir, DIR).stream().anyMatch(p -> p.contains("registration deletion is staged")));
+        Files.delete(dir.resolve(REG));
+        r.commit();
+        assertTrue(Registrations.checkDirectory(dir, DIR).stream().anyMatch(p -> p.contains("historical registration is missing")));
     }
 
     @Test
@@ -63,7 +158,7 @@ class RegistrationTest {
 
     static String s1(String code, int k, String positions, String listStudy) {
         return "# Registration r1\n\n" + Registrations.S1 + "\nstudy: demo\nsession: producer\ncode-commit: " + code + "\nresults-paths: results\n"
-                + "claim: c1 | count | recognizes more than half | null p <= 0.5\nconfigurations: one\nalpha: 0.05\nq: -\nk: " + k
+                + "claim: c1 | count | recognizes more than half | null p <= 0.5 | result-1\nconfigurations: one\nalpha: 0.05\nq: -\nk: " + k
                 + "\ndraws-per-round: 2\npower: 0.8 at p = 0.75, exact binomial\nreserved-range: generator=G derivation=D positions=" + positions + "\n" + listStudy + "\n";
     }
 

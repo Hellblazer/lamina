@@ -15,6 +15,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.SplittableRandom;
+import java.util.TreeMap;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
@@ -100,7 +101,19 @@ final class Registrations {
 
         /** The ids of the claims of section 1, the first field of each {@code claim} line. */
         List<String> claimIds() {
-            return all(S1, "claim").stream().map(c -> c.split("\\s*\\|\\s*")[0]).toList();
+            return all(S1, "claim").stream().map(c -> c.split("\\s*\\|\\s*", 2)[0]).toList();
+        }
+
+        /** The durable ledger row id, independent of the candidate alias used in this file. */
+        String claimKey(String[] fields) {
+            if (fields.length == 5 && fields[4].matches(ID)) {
+                return fields[4];
+            }
+            // RDR-106's MVV registers this row explicitly in its preamble. Its section 1 is append-only.
+            if (fields.length == 4 && id.equals("r093-05-w2a-det") && fields[0].equals("w2a-det")) {
+                return "r093-05";
+            }
+            return null;
         }
 
         /** Whether round {@code i}'s section says the round passed: an outcome that names a pass and no failure, and is not void. */
@@ -248,6 +261,87 @@ final class Registrations {
         return out.stream().map(p -> id + ": " + p).toList();
     }
 
+    static List<String> checkDirectory(Path root, Path dir) throws IOException {
+        var git = new Git(root);
+        var problems = new ArrayList<String>();
+        if (git.shallow()) {
+            return List.of("the clone is shallow, so registration history cannot be checked; fetch the full history");
+        }
+        for (String path : git.registrationAdditions(dir)) {
+            if (!Files.isRegularFile(root.resolve(path))) {
+                problems.add(path + ": historical registration is missing");
+            }
+        }
+        for (String path : git.stagedRegistrationDeletions(dir)) {
+            problems.add(path + ": registration deletion is staged");
+        }
+        Path registrations = root.resolve(dir);
+        for (Path file : registrationFiles(registrations)) {
+            problems.addAll(check(root, file, git));
+        }
+        problems.addAll(checkClaimRegistrations(registrations));
+        return problems;
+    }
+
+    private static boolean isRegistrationFile(Path path) {
+        String name = path.getFileName().toString();
+        return name.endsWith(".md") && !name.equals("TEMPLATE.md");
+    }
+
+    static List<Path> registrationFiles(Path dir) throws IOException {
+        if (Files.notExists(dir)) {
+            return List.of();
+        }
+        try (var paths = Files.list(dir)) {
+            return paths.filter(Registrations::isRegistrationFile).sorted().toList();
+        }
+    }
+
+    private record ClaimText(String study, String kind, String statement, String nullEffect) {}
+    private record ClaimLocation(String registration, String key) {}
+
+    /** Each attempted round, including a void, spends one slot for every claim in its registration. */
+    static List<String> checkClaimRegistrations(Path dir) throws IOException {
+        var problems = new ArrayList<String>();
+        var byText = new LinkedHashMap<ClaimText, ClaimLocation>();
+        var byClaim = new TreeMap<String, List<Registration>>();
+        for (Path file : registrationFiles(dir)) {
+            String name = file.getFileName().toString();
+            var r = parse(name.substring(0, name.length() - 3), Files.readString(file));
+            var counted = new HashSet<String>();
+            for (String claim : r.all(S1, "claim")) {
+                String[] fields = claim.split("\\s*\\|\\s*", -1);
+                String key = r.claimKey(fields);
+                if (key == null) {
+                    continue;
+                }
+                var text = new ClaimText(r.study(), fields[1], fields[2], fields[3]);
+                var earlier = byText.putIfAbsent(text, new ClaimLocation(r.id(), key));
+                if (earlier != null && !key.equals(earlier.key())) {
+                    problems.add("same claim in " + earlier.registration() + " and " + r.id()
+                                 + " uses different ledger row ids: " + earlier.key() + " and " + key);
+                }
+                if (r.rounds() > 0 && r.k() != null && counted.add(key)) {
+                    byClaim.computeIfAbsent(key, ignored -> new ArrayList<>()).add(r);
+                }
+            }
+        }
+        for (var claim : byClaim.entrySet()) {
+            var attempted = claim.getValue();
+            var caps = attempted.stream().map(Registration::k).distinct().sorted().toList();
+            if (caps.size() > 1) {
+                problems.add("claim " + claim.getKey() + ": different K values across registrations with rounds: " + caps);
+            }
+            long rounds = attempted.stream().mapToLong(Registration::rounds).sum();
+            int cap = caps.getFirst();
+            if (attempted.size() > 1 && rounds > cap) {
+                problems.add("claim " + claim.getKey() + ": " + rounds + " round sections across registrations, more than K = " + cap
+                             + " (" + attempted.stream().map(Registration::id).toList() + ")");
+            }
+        }
+        return problems;
+    }
+
     static void structure(Registration r, List<String> out) {
         var h = r.headings();
         String[] fixed = {S1, S2, S3};
@@ -285,12 +379,19 @@ final class Registrations {
             out.add("section 1 has no claim");
         }
         var ids = new HashSet<String>();
+        var keys = new HashSet<String>();
         for (String c : claims) {
-            String[] f = c.split("\\s*\\|\\s*");
-            if (f.length != 4 || !f[0].matches(ID) || !KINDS.contains(f[1]) || f[2].isBlank() || !f[3].startsWith("null ")) {
-                out.add("claim \"" + c + "\" is not \"<id> | <kind> | <claim> | null <effect>\" with a kind in " + KINDS);
-            } else if (!ids.add(f[0])) {
+            String[] f = c.split("\\s*\\|\\s*", -1);
+            String key = r.claimKey(f);
+            if (key == null || !f[0].matches(ID) || !KINDS.contains(f[1]) || f[2].isBlank() || !f[3].startsWith("null ")) {
+                out.add("claim \"" + c + "\" is not \"<id> | <kind> | <claim> | null <effect> | <ledger row id>\" with a kind in " + KINDS);
+                continue;
+            }
+            if (!ids.add(f[0])) {
                 out.add("claim id " + f[0] + " is used twice");
+            }
+            if (!keys.add(key)) {
+                out.add("ledger row id " + key + " is used twice");
             }
         }
         String alphaText = r.one(S1, "alpha");
@@ -660,6 +761,23 @@ final class Registrations {
                 throw new IOException("git rev-parse --is-shallow-repository answered " + s);
             }
             return s.equals("true");
+        }
+
+        /** Registration paths introduced anywhere in HEAD's ancestry, including files later deleted. */
+        List<String> registrationAdditions(Path dir) throws IOException {
+            return registrationPaths(dir, run("log", "--full-history", "--no-renames", "--diff-filter=A",
+                                              "--format=", "--name-only", "-z", "HEAD", "--", dir.toString()));
+        }
+
+        List<String> stagedRegistrationDeletions(Path dir) throws IOException {
+            return registrationPaths(dir, run("diff", "--cached", "--no-renames", "--diff-filter=D",
+                                              "--name-only", "-z", "HEAD", "--", dir.toString()));
+        }
+
+        private List<String> registrationPaths(Path dir, String output) {
+            return Stream.of(output.split("\0")).filter(path -> !path.isEmpty()).map(Path::of)
+                         .filter(path -> dir.equals(path.getParent()) && isRegistrationFile(path))
+                         .map(Path::toString).distinct().sorted().toList();
         }
 
         /** The commits that changed {@code path}, oldest first, parents before children. */

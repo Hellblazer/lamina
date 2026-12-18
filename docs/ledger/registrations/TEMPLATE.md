@@ -19,7 +19,7 @@ session-id: <producer's actual Claude sessionId or Codex thread_id UUID>
 identity: <producer's Nexus identity, i and digits>
 code-commit: <commit of the code the runs use>
 results-paths: <comma-separated directories where the decision's data and run records will be committed>
-claim: <candidate id> | <count, figure-match, negative-seeded or mechanism> | <the claim in one sentence> | null <the effect the claim states, e.g. p <= 0.5>
+claim: <candidate id> | <count, figure-match, negative-seeded or mechanism> | <the claim in one sentence> | null <the effect the claim states, e.g. p <= 0.5> | <ledger row id>
 configurations: <every configuration to be tried: readouts, delays, arms, parameter points>
 alpha: <decision-level alpha, e.g. 0.05>
 q: <BY level when the decision reports a subset of its candidates, or ->
@@ -30,6 +30,16 @@ reserved-range: generator=<generator> derivation=<derivation> positions=<from>-<
 n: <list studies only: the number of items>
 lists-per-round: <list studies only: lists per round>
 explored-item-sets: <list studies only: how many item sets of n items the study's exploration has used>
+
+Use the ledger row id as the claim's durable key, reserving the id here if the ledger row has yet to be added.
+Keep it in every registration of the same claim, even if the candidate id, wording or test changes. Give each
+candidate its own ledger row id and state the conditions that distinguish it in the claim sentence. When the
+result is written to the ledger, use the registered row id. The existing registration `r093-05-w2a-det` associates `w2a-det` with
+`r093-05` through its preamble.
+
+K is the total number of rounds allowed for a claim across its registrations. Once a round spends a slot, every
+retry keeps the original K, alpha, q and BY candidate family. Keep all committed registrations in this directory.
+A registration superseded before any round uses none of the budget.
 
 The reserved range must hold at least 4 x K x draws-per-round positions. In a list study the item sets of n items
 (lists of 2 to 5 items, so C(n,2) + ... + C(n,5): 56 at n = 6, 112 at n = 7, 210 at n = 8, 372 at n = 9), less the
@@ -49,7 +59,7 @@ scorer-commit: <commit of the scorer, a descendant of the commit that added sect
 ## Round 1
 run-record: docs/ledger/confirmations/<id>/round-1.md
 outcome: <pass or fail, per candidate>
-earlier-rounds: <none, or each earlier round and its outcome>
+earlier-rounds: <none, or each earlier round of the same claims as registration-id/round-k with its outcome>
 
 A round that cannot run is recorded with no run-record line and the outcome `void: seed lost` or
 `void: range exhausted`; it counts toward K.

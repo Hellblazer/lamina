@@ -24,20 +24,29 @@ data before your round has run.
    set) and that its null is the effect the claim states. Check that the reserved range holds at least 4 x K x
    draws-per-round positions and, in a list study, that the item sets of n items less the explored ones number at
    least 4 x K x lists-per-round. Check that no row of `docs/ledger/vault.tsv` uses the reserved range. Check
-   `docs/ledger/registrations/` for an earlier registration of the same claim, and count its rounds toward this
-   one's K. Then append section 2: your session name, one `approval:` line per test (approved, or rejected with
-   why), and one `round-<k>-hash:` line per round.
+   `docs/ledger/registrations/` for earlier registrations of each claim. Compare the science across ledger row ids
+   as well as under the proposed id: a change to the alias, wording or test does not create a new claim.
+   Require the same id for the same claim. An id reserved for a prospective claim may precede the ledger row.
+   Once any registration has spent a round on the claim, require the original K, alpha, q and BY candidate
+   family in a retry. Count all prior round sections, including void rounds, toward K. Then append section 2
+   with your session name, one `approval:` line per test (approved, or rejected with why), and one
+   `round-<k>-hash:` line per round.
 
 2. Seeds. For each of the K rounds draw an independent random seed of at least 128 bits (`openssl rand -hex 16` or
    longer) and write its SHA-256 as `round-<k>-hash` (`printf %s <seed> | shasum -a 256`). Keep the seeds in a
    file outside the repository that only you read, one line per round. Never commit, paste or log a seed before its
-   round has run. If a seed is lost, its round cannot run; say so in the registration as a round section with
-   outcome `void: seed lost`, which counts toward K.
+   round has run. If a seed is lost, record `void: seed lost` after the budget recheck in step 4. It counts toward K.
 
 3. Wait for section 3. Run nothing until the producer has committed section 3 (the scorer commit) and no file is
    yet committed under the results paths. `RegistrationTest` fails the build when a result file comes first.
 
-4. Select. With round k's seed, take the round's draws from the reserved range in the order
+4. Select. Serialize rounds sharing a claim id across registrations and sessions, from the budget recheck
+   through committing the round record. At the start of that interval, check the latest registrations and count
+   each claim's rounds across files. Compare the current registration's K, alpha, q and BY candidate family
+   with the decision that first spent a round, even if the current registration was approved before that round.
+   Select draws or record a void only when those parameters match and every claim has a slot left. When no
+   rounds have been spent, this registration sets the decision parameters. With round k's seed, take the
+   round's draws from the reserved range in the order
    `Registrations.selectionOrder(seed, from, to)` gives: a `SplittableRandom` seeded with the first 16 hex digits of
    the seed read as an unsigned long, and a Fisher-Yates shuffle of the reserved positions from the last index down.
    In a list study skip a whole draw when any of its item sets appears in an exploration row of the vault or in an
@@ -64,7 +73,8 @@ data before your round has run.
    transcript itself: lamina is public. Append one
    vault row per draw (`use` confirmation, the registration id, your session, and in a list study the draw's item
    sets, each set's items in ascending order joined by `.`, the sets joined by `;`). Append the round section to the
-   registration, listing the earlier rounds and their outcomes. Run `./mvnw test -Dtest='RegistrationTest,VaultTest'`
+   registration. List earlier rounds for the same claims, including those in other registrations, as
+   `<registration id>/round-<k>` with their outcomes. Run `./mvnw test -Dtest='RegistrationTest,VaultTest'`
    before you commit; both must pass.
 
 7. Report. Tell the user the outcome in one paragraph: the claim, the round, the count, the p-value at alpha/K, and
@@ -78,7 +88,8 @@ data before your round has run.
    both transcripts go to the private audits database through `scripts/audit-archive`, and the verdict is committed as
    `docs/ledger/confirmations/<registration id>/round-<k>-grade.md` with the fields `round`, `grader: result-auditor`,
    `grading-record` (the section of that file), `grade`, `model` (the grader's model family), the second grader's
-   fields, and one `transcript:` line per transcript. It also sets the ledger row's grade, registration and run record to match.
+   fields, and one `transcript:` line per transcript. The grading session uses each claim's registered ledger row id
+   when creating or updating that ledger row, and sets the grade, registration and run record to match.
 
 ### Full grading transcripts
 
