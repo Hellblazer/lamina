@@ -19,11 +19,11 @@ public record FillingInParams(float phiZ, float mu, float nu) {
         }
     }
 
-    /** mu and nu as printed (Fang and Grossberg 2009, eq 6); phi_z engineered. */
+    /** mu and nu as printed (Fang and Grossberg 2009, eq 6, p. 23). The rate phi_z is engineered. */
     public static FillingInParams printed() {
         return new FillingInParams(0.001f, // engineering: phi_z is printed only as "much smaller than one"
-                                   1000f, // eq 6 p. 56
-                                   10000f); // eq 6 p. 56
+                                   1000f, // eq 6 p. 23
+                                   10000f); // eq 6 p. 23
     }
 
     /** The same stage with the gate removed (nu = 0): the ablation of the filling-in capability tests. */

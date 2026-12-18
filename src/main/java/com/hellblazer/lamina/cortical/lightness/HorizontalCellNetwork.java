@@ -82,7 +82,7 @@ public final class HorizontalCellNetwork {
         int k = 0;
         for (int a = -radius; a <= radius; a++) {
             for (int b = -radius; b <= radius; b++) {
-                if ((a != 0 || b != 0) && a * a + b * b <= radius * radius) { // eq 8 p. 804
+                if ((a != 0 || b != 0) && a * a + b * b <= radius * radius) { // eq 8 p. 803 (A8)
                     dr[k] = a;
                     dc[k] = b;
                     off[k] = a * pcols + b;
@@ -148,11 +148,11 @@ public final class HorizontalCellNetwork {
     // ---- A4, A5, A7 ----
 
     /** A5: {@code H = aH h^2 / (bH^2 + h^2)}, the Hill form with exponent 2 of {@link Kernels#hill}. */
-    float sigmoid(float h) { return p.aH() * Kernels.hill(h, 2, p.bH() * p.bH()); } // eq 5 p. 804
+    float sigmoid(float h) { return p.aH() * Kernels.hill(h, 2, p.bH() * p.bH()); } // eq 5 p. 801 (A5)
 
     /** A4: {@code S = s / (Bh exp(H) (Bs - s) + 1)}. */
     float modulate(float sIn, float h) {
-        float f = p.bh() * (float) Math.exp(sigmoid(h)); // eq 4 p. 804
+        float f = p.bh() * (float) Math.exp(sigmoid(h)); // eq 4 p. 801 (A4)
         return sIn / (f * (p.bs() - sIn) + 1f);
     }
 

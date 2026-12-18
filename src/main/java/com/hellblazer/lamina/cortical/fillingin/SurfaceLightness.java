@@ -6,10 +6,10 @@ import com.hellblazer.lamina.cortical.lightness.LightnessFrontEnd;
 import com.hellblazer.lamina.cortical.lightness.LightnessParams;
 
 /**
- * Surface filling-in on the lightness front end, after the anchored filling-in lightness model (Grossberg and Hong
- * 2006): the multiple-scale output M of the front end (A18) is the surface-feature input of the filling-in cells
- * (eq 4), gated by a boundary signal (eqs 6, 7), and the filled-in activity is anchored to white by the BHLAW
- * shortcut (A27-A31) to give the surface lightness.
+ * Surface filling-in driven by the multiple-scale output M of Hong and Grossberg (2004, A18, p. 803).
+ * Lamina uses M as the surface-feature input X of Fang and Grossberg's filling-in cells (2009, eq 4, p. 22 of the
+ * preprint), gated by their boundary signal (eqs 6 and 7, p. 23). Lamina then applies the BHLAW shortcut to the
+ * filled-in activity, an engineering departure from the shortcut's published input M (2004, A27-A31, p. 804).
  *
  * <p>The boundary is LAMINART's by default: V2 layer 2/3 of the {@code core5-cg4} circuit, driven by S times
  * {@link LaminartBoundary#INPUT_GAIN}, read at {@link LaminartBoundary#OUTPUT_GAIN} and settled to the cap
@@ -24,7 +24,7 @@ import com.hellblazer.lamina.cortical.lightness.LightnessParams;
  *   Y       the boundary: LAMINART V2 from S x gain (the default), {@link LightnessBoundary} from S (the option), or supplied by the caller
  *   r       {@link BoundaryGate}(Y)                      (eqs 6, 7)
  *   F       equilibrium of eq 4 with X = M                {@link SurfaceFillIn}
- *   lightness = anchor(F)                                 (A27-A31 on F in place of M)
+ *   lightness = anchor(F)                                 (engineering: A27-A31 applied to F)
  * </pre>
  *
  * <p>The anchoring is the front end's own class on the filled-in activity, so the lightness of this stage and the
@@ -97,7 +97,11 @@ public final class SurfaceLightness {
      */
     public void computeBoundary(LaminartBoundary source, float[] image) { source.compute(image, boundary); }
 
-    /** Fill in {@code pooled} (M) under the current boundary and anchor the result. Returns the solver iterations. */
+    /**
+     * Fill in {@code pooled} (M) under the current boundary, then use the filled-in activity as the input to
+     * the BHLAW shortcut. The published shortcut uses M directly (Hong and Grossberg 2004, A27-A31, p. 804).
+     * Returns the solver iterations.
+     */
     public int fill(float[] pooled) {
         gate.gate(boundary);
         fill.load(pooled);

@@ -7,7 +7,7 @@ import com.hellblazer.lamina.cortical.kernel.Signal;
 import java.util.Objects;
 
 /**
- * The instar law (kit record K60): KG14 eq 12 (Kazerounian &amp; Grossberg 2014, p. 11) and G08 eq 6 (Grossberg &amp;
+ * The instar law (kit record K60): KG14 eq 12 (Kazerounian &amp; Grossberg 2014, p. 12) and G08 eq 6 (Grossberg &amp;
  * Pearson 2008, p. 98) have one form,
  *
  * <pre>
@@ -18,8 +18,9 @@ import java.util.Objects;
  * {@code x} the item activities of the lower slab, and the sum over every item {@code k != i} of the slab, as printed
  * (KG14 eq 12, whose equilibrium eq 13 is {@code x_i / sum_k x_k}; G08 eq 6). It is not restricted to the chunk's own
  * taps: an active item outside the chunk still lowers W_ij (owner decision 2026-12-09, replacing RDR-099 OR-3's
- * own-items sum). Eq 12 is {@code a = .001, d = h = 1}; eq 6 is {@code a = d = 1, h = 2}. The constants are description
- * data: nothing here names a circuit. The items are the first {@code w.cols()} cells at {@code itemAt} of the lower
+ * own-items sum). KG14 uses {@code a = 0.001} (section 7.2, p. 15) with implicit {@code d = h = 1} in eq 12.
+ * G08 eq 6 uses {@code a = d = 1, h = 2}. The constants are description data. The items are the first
+ * {@code w.cols()} cells at {@code itemAt} of the lower
  * slab.
  *
  * <p>The weights are the {@link SparseRows} the circuit's weighted sum reads. {@code SparseRows.value} is hi, the float
@@ -71,7 +72,7 @@ public final class InstarLaw implements LearningLaw {
     private final boolean compensated;
 
     /**
-     * @param a      rate (eq 12: .001; eq 6: 1)
+     * @param a      rate (KG14 section 7.2, p. 15: 0.001; G08 eq 6: 1)
      * @param d      item gain (1; 1)
      * @param h      competition gain (1; 2)
      * @param gate   the gate signal of the chunk activity: threshold-linear, identity (n = 0) or Hill (n 1 or more)

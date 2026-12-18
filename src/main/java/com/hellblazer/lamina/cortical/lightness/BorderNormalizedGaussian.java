@@ -40,7 +40,7 @@ final class BorderNormalizedGaussian {
         for (int dr = -radius; dr <= radius; dr++) {
             for (int dc = -radius; dc <= radius; dc++) {
                 if (dr * dr + dc * dc <= radius * radius) {
-                    tap[width * (dr + radius) + dc + radius] = (float) Math.exp(-(dr * dr + dc * dc) / (double) (alpha * alpha)); // eq 12 p. 805
+                    tap[width * (dr + radius) + dc + radius] = (float) Math.exp(-(dr * dr + dc * dc) / (double) (alpha * alpha)); // A12, p. 803
                     span[dr + radius] = Math.max(span[dr + radius], Math.abs(dc));
                 }
             }

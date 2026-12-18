@@ -39,11 +39,11 @@ public final class LaminartFrontEnd {
     static final int G_RADIUS = 4; // engineering: Gaussian cut at 4 sigma1, the FP64 copy's cut
     // eqs 4-7, p. 21
     static final double DELTA_V = 1.25; // eq 4 p. 21
-    static final double C1 = 1.5; // eq 6 p. 21 (page inferred: eq 4's page; not read on the image)
-    static final double C2 = .075; // eq 7 p. 21 (page inferred: eq 4's page; not read on the image)
+    static final double C1 = 1.5; // eq 6 p. 21 (value printed after eq 7)
+    static final double C2 = .075; // eq 7 p. 21 (value printed after eq 7)
     // eqs 8-12, p. 22
     static final double SIGMA2 = .5; // eq 10 p. 22
-    static final double GAMMA = 10; // eq 11 p. 22 (page inferred: eq 10's page; not read on the image)
+    static final double GAMMA = 10; // eq 11 p. 22 (value printed after eq 11)
     static final int D_RADIUS = 3; // engineering: the FP64 copy's cut (LaminartEquations.doog)
     // RDR-101 Step 2, K = 12 only
     static final double ALONG_RATIO = 3; // engineering: borrowed from ARTSCENE eq 7 (Grossberg & Huang 2009), long-to-short axis ratio 3; R&G's text calls the subfield elongated

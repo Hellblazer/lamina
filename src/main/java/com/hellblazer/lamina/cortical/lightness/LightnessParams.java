@@ -3,11 +3,7 @@ package com.hellblazer.lamina.cortical.lightness;
 
 /**
  * The constants of the Hong and Grossberg (2004) retina-to-lightness model (Neural Networks 17, 787-808), Table 1
- * as printed, read against the equations that use each (the T3 text of Table 1 is misaligned; the row order and
- * the equation order give the pairing, and docs/lightness/README.md lists the reading of each row).
- *
- * <p>Equation numbers are exact (Appendix A). The T3 text carries no page markers, so every page number in this
- * package is inferred from the article's 787-808 span.
+ * (p. 800), with Appendix A equation references for the model terms.
  *
  * @param bz       upper bound of the photoreceptor gain z (A2)
  * @param ci       small-time-scale input rate for gain control, C_I (A2)
@@ -49,34 +45,34 @@ public record LightnessParams(float bz, float ci, float ciBar, float bh, float b
                               float bA, float cA, float tauPsi, float bPsi, float phi, float tPsi, float white,
                               float zetaA, int epsA, float wA) {
 
-    /** Table 1 as printed, with the blur of the "others" row (zeta_A = eps_A = 4). */
+    /** Table 1 (p. 800), with the blur of the "others" row (zeta_A = eps_A = 4). */
     public static LightnessParams paper() {
-        float bz = 500f; // eq 2 p. 804 (Table 1)
-        float ci = 200f; // eq 2 p. 804 (Table 1)
-        return new LightnessParams(bz, ci, 600f, // eq 2 p. 804 (Table 1: C_Ibar)
-                                   0.05f, // eq 4 p. 804 (Table 1: B_h)
-                                   bz / ci, // eq 4 p. 804 (Table 1: B_s = B_z / C_I)
-                                   6f, 0.1f, // eq 5 p. 804 (Table 1: a_H, b_H)
-                                   0.08f, 0.01f, // eq 7 p. 804 (Table 1: beta_p, lambda_p)
-                                   13, // eq 8 p. 804 (Table 1: eps_H)
-                                   3f, 14f, // eq 12 p. 805 (Table 1: alpha small, medium)
-                                   6, 28, // eq 14 p. 805 (Table 1: eps_E small, medium)
-                                   0.5f, 1f, 1f, // eq 9 p. 805 (Table 1: A, B, D)
-                                   0.6f, // eq 10 p. 805 (Table 1: W_E)
-                                   0.2f, 0.2f, 0.6f, // eq 18 p. 805 (Table 1: w_s, w_m, w_l)
-                                   0.001f, 0.001f, // eq 18 p. 805 (Table 1: b_S, b_M)
-                                   1f, 10f, // eq 19 p. 805 (Table 1: B_A, C_A)
-                                   0.01f, 1.3f, 8f, 1f, // eq 20 p. 805 (Table 1: tau_psi, B_psi, phi, T_psi)
-                                   0.5f, // eq 21 p. 805 (Table 1: varpi)
-                                   4f, 4, // eq 23 p. 805 (Table 1: zeta_A, eps_A, the "others" row)
-                                   1f);
+        float bz = 500f; // eq 2 p. 801 (A2, Table 1, p. 800)
+        float ci = 200f; // eq 2 p. 801 (A2, Table 1, p. 800)
+        return new LightnessParams(bz, ci, 600f, // eq 2 p. 801 (A2, Table 1, p. 800: C_Ibar)
+                                   0.05f, // eq 4 p. 801 (A4, Table 1, p. 800: B_h)
+                                   bz / ci, // eq 4 p. 801 (A4, Table 1, p. 800: B_s = B_z / C_I)
+                                   6f, 0.1f, // eq 5 p. 801 (A5, Table 1, p. 800: a_H, b_H)
+                                   0.08f, 0.01f, // eq 7 p. 802 (A7, Table 1, p. 800: beta_p, lambda_p)
+                                   13, // eq 8 p. 803 (A8, Table 1, p. 800: eps_H)
+                                   3f, 14f, // eq 12 p. 803 (A12, Table 1, p. 800: alpha small, medium)
+                                   6, 28, // eq 14 p. 803 (A14, Table 1, p. 800: eps_E small, medium)
+                                   0.5f, 1f, 1f, // eq 9 p. 803 (A9, Table 1, p. 800: A, B, D)
+                                   0.6f, // eq 10 p. 803 (A10, Table 1, p. 800: W_E)
+                                   0.2f, 0.2f, 0.6f, // eq 18 p. 803 (A18, Table 1, p. 800: w_s, w_m, w_l)
+                                   0.001f, 0.001f, // eq 18 p. 803 (A18, Table 1, p. 800: b_S, b_M)
+                                   1f, 10f, // eq 19 p. 803 (A19, Table 1, p. 800: B_A, C_A)
+                                   0.01f, 1.3f, 8f, 1f, // eq 20 p. 803 (A20-A21, Table 1, p. 800: tau_psi, B_psi, phi, T_psi)
+                                   0.5f, // eq 21 p. 803 (A21, Table 1, p. 800: varpi)
+                                   4f, 4, // eq 23 p. 804 (A23-A26, Table 1, p. 800: zeta_A, eps_A, the "others" row)
+                                   1f); // eq 23 p. 804 (A23-A24, Table 1, p. 800: W_A)
     }
 
-    /** The anchoring blur of the area rule: zeta_A = eps_A = 100 (Table 1; section 4.3 p. 800). */
+    /** The wider BHLAW anchoring blur for the two-region Ganzfeld, with zeta_A = eps_A = 100 (Table 1 and section 4.3, p. 800). */
     public LightnessParams areaRule() {
         return new LightnessParams(bz, ci, ciBar, bh, bs, aH, bH, betaP, lambdaP, epsH, alphaS, alphaM, epsES, epsEM, a,
                                    b, d, wE, wS, wM, wL, biasS, biasM, bA, cA, tauPsi, bPsi, phi, tPsi, white,
-                                   100f, 100, wA); // eq 23 p. 805 (Table 1: zeta_A, eps_A, the area-rule row)
+                                   100f, 100, wA); // eq 23 p. 804 (A23-A26, Table 1, p. 800: zeta_A, eps_A, the two-region Ganzfeld setting)
     }
 
     /** A copy with the pool weights replaced (used by the ablations of the capability harness). */

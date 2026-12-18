@@ -2,8 +2,9 @@
 package com.hellblazer.lamina.cortical.fillingin;
 
 /**
- * The boundary-gated diffusion coefficients of the filling-in stage (Fang and Grossberg 2009, eqs 6 and 7; the
- * stage of Grossberg and Todorovic 1988).
+ * The boundary-gated diffusion coefficients of Fang and Grossberg (2009, eqs 6 and 7, p. 23 of the preprint).
+ * The earlier Grossberg and Todorovic (1988) gate uses boundary activity at the two surface-cell locations
+ * (A23, p. 277). Fang and Grossberg sum activity at the two points on the half-offset boundary lattice.
  *
  * <pre>
  *   r_pqij = mu / (1 + nu sum_{(l,m) in omega(p,q,i,j)} sum_k Y_lmk)                     (eq 6)

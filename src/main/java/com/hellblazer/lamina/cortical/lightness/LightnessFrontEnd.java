@@ -90,7 +90,7 @@ public final class LightnessFrontEnd {
         medium.load(outer);
         medium.equilibrium(xMedium);
         for (int i = 0; i < cells; i++) {
-            float v = p.wS() * (xSmall[i] + p.biasS()) + p.wM() * (xMedium[i] + p.biasM()) + p.wL() * outer[i]; // eq 18 p. 805
+            float v = p.wS() * (xSmall[i] + p.biasS()) + p.wM() * (xMedium[i] + p.biasM()) + p.wL() * outer[i]; // A18, p. 803
             pooled[i] = Math.max(v, 0f);
         }
         anchoring.shortcut(pooled, anchored);
@@ -119,7 +119,7 @@ public final class LightnessFrontEnd {
     private void pool() {
         float[] s = horizontal.modulated();
         for (int i = 0; i < cells; i++) {
-            float v = p.wS() * (xSmall[i] + p.biasS()) + p.wM() * (xMedium[i] + p.biasM()) + p.wL() * s[i]; // eq 18 p. 805
+            float v = p.wS() * (xSmall[i] + p.biasS()) + p.wM() * (xMedium[i] + p.biasM()) + p.wL() * s[i]; // A18, p. 803
             pooled[i] = Math.max(v, 0f);
         }
     }

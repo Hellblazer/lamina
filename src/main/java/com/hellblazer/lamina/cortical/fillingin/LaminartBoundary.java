@@ -13,7 +13,7 @@ import java.util.Arrays;
  * layer 2/3 output of V2 summed over orientation, {@code Y_ab = gain * mean over the 2 x 2 cells around the corner of
  * sum_k [z_V2,k - Gamma]+}.
  *
- * <p>Fang and Grossberg (2009), eq 6 p. 56 and the text before eq 4: the gating coefficients are set "by the boundary
+ * <p>Fang and Grossberg (2009), eq 6 (p. 23 of the preprint) and the text before eq 4: the gating coefficients are set "by the boundary
  * signals Y_ijkd" of V2 layer 2/3 bipole cells, summed over orientation k, with the boundary lattice offset by (0.5, 0.5)
  * from the surface lattice (eq 7). The output rectification [z - Gamma]+ is the circuit's own F of R&G eq 13 with the
  * circuit's Gamma ({@code Options.gamma}, passed in). The kit lattice and the surface lattice are the same grid, so the

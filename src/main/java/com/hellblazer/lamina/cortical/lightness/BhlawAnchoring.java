@@ -69,7 +69,7 @@ public final class BhlawAnchoring {
         for (int i = 0; i < cells; i++) {
             top = Math.max(top, blurred[i]);
         }
-        inhibition = top >= p.white() ? p.phi() : 0f; // eq 21 p. 805
+        inhibition = top >= p.white() ? p.phi() : 0f; // A21, p. 803
         for (int i = 0; i < cells; i++) {
             a[i] += dt * Kernels.shuntRate(a[i], p.bA(), p.cA(), 0f, 1f, psi * m[i], 0f);
         }
@@ -89,11 +89,11 @@ public final class BhlawAnchoring {
     /** A27-A31: {@code a} from the pooled signal {@code m} in one pass; returns psi' (A29). */
     public float shortcut(float[] m, float[] a) {
         float top = blurredMax(m);
-        psiPrime = p.bA() * p.white() / (top * (p.cA() - p.white())); // eq 29 p. 805
+        psiPrime = p.bA() * p.white() / (top * (p.cA() - p.white())); // A29, p. 804
         for (int i = 0; i < cells; i++) {
-            a[i] = p.cA() * psiPrime * m[i] / (p.bA() + psiPrime * m[i]); // eq 30 p. 805
+            a[i] = p.cA() * psiPrime * m[i] / (p.bA() + psiPrime * m[i]); // A30, p. 804
         }
-        float scale = p.white() / blurredMax(a); // eq 31 p. 805
+        float scale = p.white() / blurredMax(a); // A31, p. 804
         for (int i = 0; i < cells; i++) {
             a[i] *= scale;
         }

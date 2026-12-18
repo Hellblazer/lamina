@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 /**
  * The retina-to-lightness front end of Hong and Grossberg (2004), "A neuromorphic model for achromatic and chromatic
- * surface representation of natural images", Neural Networks 17, 787-808 (T3 catalog 1.12.462), built from the
+ * surface representation of natural images", Neural Networks 17, 787-808 (T3 catalog 1.12.306), built from the
  * printed Appendix A equations.
  *
  * <p>Equation map (A-numbers are the paper's Appendix A; "engineered" marks where the class departs from print and
@@ -18,9 +18,6 @@
  * {@link com.hellblazer.lamina.cortical.lightness.BhlawAnchoring}.</li>
  * <li>A32-A47 grey-to-colour mapping: not implemented (no dynamics; outside the lightness capability).</li>
  * </ul>
- *
- * <p>Citation convention: the T3 text has no page markers, so the page in each {@code eq N p. PPP} tag is inferred
- * from the article's span; the equation number is exact, and {@code eq N} here is the paper's {@code AN}.
  *
  * <p>Why these are not {@code CorticalModule} layers: the kit's terms read a flat state slab through sparse weight
  * rows, and the medium-scale surround (radius 28) and the horizontal-cell network (radius 13, permeability a function
