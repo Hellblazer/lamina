@@ -1,4 +1,12 @@
 #!/usr/bin/env sh
+# Replay Git's ref-update input for the ledger check and the managed Beads hook.
+if test -x scripts/ledger-pre-push; then
+  ledger_updates=$(mktemp) || exit 1
+  trap 'rm -f "$ledger_updates"' EXIT
+  cat > "$ledger_updates" || exit 1
+  scripts/ledger-pre-push < "$ledger_updates" || exit $?
+  exec < "$ledger_updates"
+fi
 # --- BEGIN BEADS INTEGRATION v1.0.5 ---
 # This section is managed by beads. Do not remove these markers.
 if command -v bd >/dev/null 2>&1; then

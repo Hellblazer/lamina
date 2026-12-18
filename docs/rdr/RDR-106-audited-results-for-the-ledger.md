@@ -297,6 +297,13 @@ Extend the result-auditor's rules with item 8 and the detectable-effect line for
 
 Run after Phase 2. Take the first decision of a registered kind whose section 1 is committed after Phase 2 Step 1, so the audit role exists to approve it. If none is registered by the end of Phase 2, register the claim of ledger row r093-05, cARTWORD's W2a restoration under deterministic noise at the default reading, on trial positions no run has used. The worked example of item 4 at n = 8 was the first choice; it cannot reach useful power and its field does not train in hours (Key Discovery 8). Carry it through registration, approval, scorer pin, reserved draws and an audit-role confirmation, and check it against criterion (a). It tests the registration test, the vault test, role separation, and the test of item 4. The RDR-103 latency decision cannot serve: latency2 ran on 2026-12-16, before any registration under this RDR existed, and found no qualifying interval, so no latency confirmation will run (106-research-12).
 
+### Paired grading amendment
+
+Require an independent Codex grade alongside the result-auditor's grade. The
+  coordinator records both verdicts and their private Dolt transcript references. When verdicts differ,
+  the user chooses the held grade after reviewing both, and the grade file records the reason. LedgerTest
+  compares the ledger row with the grade held and checks the grade record's round and both transcript lines.
+
 ## References
 
 - Liu, Ye, Sui, Yoon, Otopalik, Yue, Branson, Sun. "Controlling False Discoveries via Auditing Scientific Agents". arXiv 2612.23740, 2026. T3: knowledge__research-methods.

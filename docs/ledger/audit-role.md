@@ -80,6 +80,24 @@ data before your round has run.
    `grading-record` (the auditor's T2 record), `grade`, `model` (the grader's model family), the second grader's
    fields, and one `transcript:` line per transcript. It also sets the ledger row's grade, registration and run record to match.
 
+### Full grading transcripts
+
+For Codex grades, `scripts/codex-call` records the path of the full rollout in
+`<out.md>.rollout` when the local rollout is available. Archive that rollout
+instead of the streamed event summary. It includes the grader's brief and tool
+inputs. Check first that it belongs to the isolated grading session and has no
+unrelated chat. If the rollout is absent, record the provenance gap.
+
+For the Claude result-auditor, retain the agent transcript and any associated
+`meta.json` privately. If recording the metadata in the audit database, archive
+it separately as `result-auditor-meta` so the transcript's line numbers stay
+stable. The grade record cites the evidence for each provenance statement and
+says when each grader received the brief and completed the blind verdict.
+
+Local archive commits survive remote push failures. Re-run the same archive
+command to recover its transcript reference and retry the private remote.
+Use `--local-only` when preparing a local record without remote sync.
+
 ## Producers' exploration
 
 A producer appends an exploration row to `docs/ledger/vault.tsv` for every draw it runs in a registered study, with

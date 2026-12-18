@@ -6,9 +6,10 @@
 #   scripts/codex-call -o <out.md> [-m model] [-s schema.json] [-r session-id] [--blind] [--] [prompt]
 #
 # The prompt is the argument, or stdin when it is absent or "-". The final message goes to <out.md>; the event stream to
-# <out.md>.jsonl; the session id to <out.md>.session, so a follow-up can run with -r "$(cat <out.md>.session)". A new
+# <out.md>.jsonl; the full rollout path to <out.md>.rollout when available; the session id to <out.md>.session, so a follow-up can run with -r "$(cat <out.md>.session)". A new
 # session runs in the read-only sandbox with the repository root as its working root; a resumed one keeps the sandbox and
 # root it started with. Exits non-zero when the CLI is missing, the turn fails, or no final message was written.
+# Resume requires a local rollout proving read-only turns in this same checkout.
 # Not for the RDR-106 audit role: a session dispatched by the producer cannot be the audit role (docs/ledger/audit-role.md).
 set -euo pipefail
 
@@ -53,13 +54,14 @@ if [[ $blind == 1 ]]; then
     isolation=(--ignore-user-config --ignore-rules)
 fi
 mkdir -p "$(dirname "$out")"
-rm -f "$out"
+rm -f "$out" "$out.rollout" "$out.session"
 opts=(--json -o "$out")
 [[ -n $model ]] && opts+=(-m "$model")
 [[ -n $schema ]] && opts+=(--output-schema "$schema")
 
 set +e
 if [[ -n $resume ]]; then
+    "$root/scripts/codex-call-rollout" "$resume" "$root" > /dev/null
     (cd "$root" && "$CODEX" exec resume "${opts[@]}" "$resume" "$prompt" < /dev/null > "$out.jsonl" 2> "$out.err")
 else
     "$CODEX" "${global[@]}" exec "${isolation[@]}" -C "$root" -s read-only "${opts[@]}" "$prompt" < /dev/null > "$out.jsonl" 2> "$out.err"
@@ -69,6 +71,11 @@ set -e
 
 session=$(sed -n 's/.*"type":"thread.started","thread_id":"\([^"]*\)".*/\1/p' "$out.jsonl" | head -1)
 [[ -z $session ]] && session=$resume
+if [[ -n $session ]]; then
+    if rollout=$("$root/scripts/codex-call-rollout" "$session" 2>/dev/null); then
+        printf '%s\n' "$rollout" > "$out.rollout"
+    fi
+fi
 [[ -n $session ]] && printf '%s\n' "$session" > "$out.session"
 if [[ $rc -ne 0 || ! -s $out ]]; then
     echo "codex-call: turn failed (exit $rc); see $out.err and $out.jsonl" >&2

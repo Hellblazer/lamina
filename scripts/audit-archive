@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """Archive and check grading transcripts in the private lamina-audits Dolt database (RDR-106, docs/ledger/audit-role.md step 8).
 
-  scripts/audit-archive archive --registration <id> --round <k> --grader <name> --model <family> <transcript file>
+  scripts/audit-archive archive --registration <id> --round <k> --grader <name> --model <family> [--local-only] <transcript file>
   scripts/audit-archive verify <sha256>
   scripts/audit-archive check
   scripts/audit-archive show <sha256> [-o <file>]
@@ -26,12 +26,12 @@ earlier verdict or run was reached. The database is $LAMINA_AUDITS_DB, by defaul
 """
 import argparse
 import hashlib
+import fcntl
 import json
 import os
 import re
 import subprocess
 import sys
-import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -58,37 +58,59 @@ def stored_sha(sha):
     return hashlib.sha256(bytes.fromhex(rows[0])).hexdigest() if rows else None
 
 
+def push_archive():
+    for remote in [line.split()[0] for line in dolt("remote", "-v").splitlines() if line.strip()]:
+        try:
+            dolt("push", remote, "main")
+        except SystemExit as exc:
+            print(f"audit-archive: local commit retained; retry remote {remote}: {exc}", file=sys.stderr)
+
+
 def archive(a):
+    # Serialize cooperating archive writers before checking the Dolt working set.
+    with (DB / ".dolt" / "lamina-audit-archive.lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        archive_locked(a)
+
+
+def archive_locked(a):
     data = Path(a.file).read_bytes()
     if not data:
         sys.exit("audit-archive: empty transcript")
     for v in (a.registration, a.grader, a.model):
         if not NAME.fullmatch(v):
             sys.exit(f"audit-archive: bad name {v!r}")
+    if a.round < 1:
+        sys.exit("audit-archive: round must be positive")
     sha = hashlib.sha256(data).hexdigest()
-    if query(f"select sha256 from transcripts where sha256 = '{sha}'"):
-        sys.exit(f"audit-archive: {sha} is already archived")
-    now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
-    source = Path(a.file).name.replace("'", "")
-    with tempfile.NamedTemporaryFile("w", suffix=".sql", delete=False) as f:
-        f.write(f"insert into transcripts values ('{sha}', '{a.registration}', {int(a.round)}, '{a.grader}', '{a.model}', "
-                f"'{source}', {len(data)}, '{now}', X'{data.hex()}');\n")
-        sql = f.name
-    try:
-        with open(sql) as f:
-            dolt("sql", stdin=f.read())
-    finally:
-        os.unlink(sql)
-    if stored_sha(sha) != sha:
-        dolt("checkout", "transcripts")
-        sys.exit("audit-archive: stored transcript does not hash to its key; nothing committed")
-    index_lines(sha, data)
-    dolt("add", "transcripts", "transcript_lines")
-    dolt("commit", "-m", f"{a.registration} round {a.round}: {a.grader} ({a.model}) transcript {sha[:12]}")
-    commit = dolt("log", "-n", "1", "--oneline").split()[0]
-    commit = re.sub(r"\x1b\[[0-9;]*m", "", commit)
-    for remote in [line.split()[0] for line in dolt("remote", "-v").splitlines() if line.strip()]:
-        dolt("push", remote, "main")
+    if query("select count(*) from dolt_status") != ["0"]:
+        sys.exit("audit-archive: archive working set is dirty")
+    existing = query(f"select registration, round_no, grader, model from transcripts where sha256 = '{sha}'")
+    if existing:
+        if existing != [f"{a.registration},{a.round},{a.grader},{a.model}"] or stored_sha(sha) != sha:
+            sys.exit(f"audit-archive: {sha} already exists with different bytes or metadata")
+        if query(f"select count(*) from transcript_lines where sha256 = '{sha}'") != [str(len(records(data)))]:
+            sys.exit(f"audit-archive: index for {sha} is incomplete; run audit-archive reindex before retry")
+        blame = query(f"select `commit` from dolt_blame_transcripts where sha256 = '{sha}'")
+        if len(blame) != 1 or not COMMIT.fullmatch(blame[0]):
+            sys.exit(f"audit-archive: cannot find the original commit for {sha}")
+        commit = blame[0]
+    else:
+        now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
+        source = Path(a.file).name
+        ensure_index()
+        insert = (f"insert into transcripts values ('{sha}', '{a.registration}', {a.round}, '{a.grader}', '{a.model}', "
+                  f"{esc(source)}, {len(data)}, '{now}', X'{data.hex()}');")
+        dolt("sql", stdin="START TRANSACTION;\n" + insert + "\n" + index_sql(sha, data) + "\nCOMMIT;\n")
+        if stored_sha(sha) != sha:
+            sys.exit("audit-archive: stored transcript does not hash to its key; inspect the local working set")
+        dolt("add", "transcripts", "transcript_lines")
+        dolt("commit", "-m", f"{a.registration} round {a.round}: {a.grader} ({a.model}) transcript {sha[:12]}")
+        commit = re.sub(r"\x1b\[[0-9;]*m", "", dolt("log", "-n", "1", "--oneline")).split()[0]
+        if not COMMIT.fullmatch(commit):
+            sys.exit("audit-archive: could not read the new archive commit")
+    if not a.local_only:
+        push_archive()
     print(f"transcript: {sha} dolt:{commit} {a.grader} {a.model}")
 
 
@@ -101,7 +123,8 @@ def verify(a):
     print(f"ok {a.sha256}")
 
 
-URI = re.compile(r"audit:([0-9a-f]{8,64})(?:#L(\d+)(?:-L?(\d+))?)?")
+URI = re.compile(r"audit:([0-9a-fA-F]{8,64})(?:#L(\d+)(?:-L?(\d+))?)?")
+COMMIT = re.compile(r"[0-9a-v]{32}")
 TEXT_CAP = 8000
 
 
@@ -162,16 +185,24 @@ def ensure_index():
                       "kind varchar(64) not null, tool varchar(128) not null, text longtext not null, primary key (sha256, line_no))")
 
 
-def index_lines(sha, data):
-    ensure_index()
+def records(data):
+    # JSONL uses LF; Unicode line separators inside a JSON string are data.
+    return data.decode("utf-8", "replace").removesuffix("\n").split("\n")
+
+
+def index_sql(sha, data):
     rows = []
-    for n, record in enumerate(data.decode("utf-8", "replace").splitlines(), 1):
+    for n, record in enumerate(records(data), 1):
         kind, tool, text = render(record)
         rows.append(f"('{sha}', {n}, {esc(kind[:64])}, {esc(tool[:128])}, {esc(text)})")
     sql = [f"delete from transcript_lines where sha256 = '{sha}';"]
     for i in range(0, len(rows), 50):
         sql.append("insert into transcript_lines values " + ", ".join(rows[i:i + 50]) + ";")
-    dolt("sql", stdin="\n".join(sql) + "\n")
+    return "\n".join(sql)
+
+
+def index_lines(sha, data):
+    dolt("sql", stdin=index_sql(sha, data) + "\n")
 
 
 def resolve(prefix):
@@ -187,7 +218,7 @@ def parse_uri(uri):
         return None
     a = int(m.group(2)) if m.group(2) else None
     b = int(m.group(3)) if m.group(3) else a
-    return m.group(1), a, b
+    return m.group(1).lower(), a, b
 
 
 def ref(a):
@@ -199,7 +230,7 @@ def ref(a):
     if err:
         sys.exit(f"audit-archive: {err}")
     if a.raw:
-        data = bytes.fromhex(query(f"select hex(transcript) from transcripts where sha256 = '{sha}'")[0]).decode("utf-8", "replace").splitlines()
+        data = records(bytes.fromhex(query(f"select hex(transcript) from transcripts where sha256 = '{sha}'")[0]))
         lo, hi = lo or 1, hi or len(data)
         if not 1 <= lo <= hi <= len(data):
             sys.exit(f"audit-archive: lines {lo}-{hi} outside 1-{len(data)}")
@@ -216,8 +247,8 @@ def ref(a):
 
 
 def find(a):
-    like = a.text.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_").replace("'", "''")
-    where = [f"l.text like '%{like}%'"]
+    needle = a.text.encode("utf-8").hex()
+    where = [f"LOCATE(LOWER(CONVERT(X'{needle}' USING utf8mb4)), LOWER(l.text)) > 0"]
     if a.within:
         if not re.fullmatch(r"[0-9a-f]{4,64}", a.within):
             sys.exit("audit-archive: --in takes a hex prefix")
@@ -257,9 +288,9 @@ def check(a):
     root = Path(subprocess.run(["git", "-C", str(Path(__file__).parent), "rev-parse", "--show-toplevel"],
                                capture_output=True, text=True, check=True).stdout.strip())
     stored = {}
-    for line in query("select sha256, registration, round_no, grader from transcripts"):
-        sha, reg, rnd, grader = line.split(",")
-        stored[sha] = (reg, rnd, grader)
+    for line in query("select sha256, registration, round_no, grader, model from transcripts"):
+        sha, reg, rnd, grader, model = line.split(",")
+        stored[sha] = (reg, rnd, grader, model)
     bad, seen = [], 0
     for f in sorted((root / "docs/ledger").rglob("*.md")):
         if f.name == "TEMPLATE.md":
@@ -276,8 +307,20 @@ def check(a):
                 bad.append(f"{where}: {m.group(1)} is not archived")
             elif stored_sha(m.group(1)) != m.group(1):
                 bad.append(f"{where}: {m.group(1)} does not match its stored transcript")
-            elif stored[m.group(1)][2] != m.group(3):
-                bad.append(f"{where}: archived for grader {stored[m.group(1)][2]}, the line says {m.group(3)}")
+            else:
+                sha, commit, role, model = m.groups()
+                reg, rnd, stored_role, stored_model = stored[sha]
+                expected = re.fullmatch(r"round-([1-9][0-9]*)(?:-grade(?:-codex)?)?\.md", f.name)
+                if not expected or (reg, rnd) != (f.parent.name, expected.group(1)):
+                    bad.append(f"{where}: archived for {reg} round {rnd}, not this registration and round")
+                if (stored_role, stored_model) != (role, model):
+                    bad.append(f"{where}: archive grader or model differs from the transcript line")
+                try:
+                    at_commit = query(f"select registration, round_no, grader, model from transcripts AS OF '{commit}' where sha256 = '{sha}'")
+                except SystemExit:
+                    at_commit = []
+                if at_commit != [f"{reg},{rnd},{role},{model}"]:
+                    bad.append(f"{where}: transcript and metadata absent at archive commit {commit}")
     uris = 0
     counts = {}
     for f in sorted((root / "docs/ledger").rglob("*.md")):
@@ -287,7 +330,7 @@ def check(a):
             for m in URI.finditer(text):
                 uris += 1
                 where = f"{f.relative_to(root)}:{n}"
-                sha, err = resolve(m.group(1))
+                sha, err = resolve(m.group(1).lower())
                 if err:
                     bad.append(f"{where}: {m.group(0)}: {err}")
                     continue
@@ -350,6 +393,7 @@ def main():
     s.add_argument("--round", required=True, type=int)
     s.add_argument("--grader", required=True)
     s.add_argument("--model", required=True)
+    s.add_argument("--local-only", action="store_true", help="Commit to the private local archive without pushing its remotes")
     s.add_argument("file")
     s.set_defaults(fn=archive)
     s = sub.add_parser("verify")

@@ -118,6 +118,18 @@ class LedgerTest {
         return out;
     }
 
+    private static boolean hasHeldReason(List<String> lines) {
+        boolean inReason = false;
+        for (String line : lines) {
+            if (line.startsWith("#")) {
+                inReason = line.matches("^#{2,6} (Grade held|Second grading and the grade held).*");
+            } else if (inReason && !line.isBlank() && !line.startsWith("<!--")) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     /**
      * The grading of passed rounds (RDR-106 item 8, amended): every round of a registration that passed has its result-auditor grade committed as
      * {@code docs/ledger/confirmations/<id>/round-<k>-grade.md}, with {@code grader: result-auditor}, the {@code grading-record} the auditor wrote and a
@@ -148,7 +160,8 @@ class LedgerTest {
                     continue;
                 }
                 var fields = new HashMap<String, String>();
-                for (String line : Files.readAllLines(g)) {
+                var gradeLines = Files.readAllLines(g);
+                for (String line : gradeLines) {
                     var m = Registrations.FIELD.matcher(line);
                     if (m.matches()) {
                         fields.putIfAbsent(m.group(1), m.group(2).trim());
@@ -159,20 +172,37 @@ class LedgerTest {
                     out.add(root.relativize(g) + " needs grader: result-auditor, a grading-record and a grade A to E");
                     continue;
                 }
-                var transcripts = Files.readAllLines(g).stream().filter(l -> l.startsWith("transcript:")).toList();
+                var transcripts = gradeLines.stream().filter(l -> l.startsWith("transcript:")).toList();
                 if (transcripts.stream().noneMatch(l -> l.matches("transcript: [0-9a-f]{64} dolt:[0-9a-v]{32} result-auditor \\S+"))
                     || !transcripts.stream().allMatch(l -> l.matches("transcript: [0-9a-f]{64} dolt:[0-9a-v]{32} \\S+ \\S+"))) {
                     out.add(root.relativize(g) + " needs a line transcript: <sha256> dolt:<commit> result-auditor <model> from scripts/audit-archive, and every"
                         + " transcript line in that form");
                     continue;
                 }
+                if (!Integer.toString(i).equals(fields.get("round"))) {
+                    out.add(root.relativize(g) + " must declare round: " + i);
+                }
+                String second = fields.get("grade-2");
+                if (!"codex".equals(fields.get("grader-2")) || second == null || !second.matches("[A-E]")
+                        || fields.get("grading-record-2") == null
+                        || transcripts.stream().noneMatch(l -> l.matches("transcript: [0-9a-f]{64} dolt:[0-9a-v]{32} codex-call \\S+"))) {
+                    out.add(root.relativize(g) + " needs the independent Codex grade, record and transcript");
+                }
+                String held = fields.getOrDefault("grade-held", grade);
+                if (!held.matches("[A-E]")) {
+                    out.add(root.relativize(g) + " needs grade-held A to E");
+                    continue;
+                }
+                if ((!held.equals(grade) || (second != null && !grade.equals(second))) && !hasHeldReason(gradeLines)) {
+                    out.add(root.relativize(g) + " needs a nonempty section explaining the grade held");
+                }
                 var named = rows.values().stream().filter(r -> r.registration().equals(id)).toList();
                 if (named.isEmpty()) {
                     out.add("no ledger row names registration " + id + ", graded " + grade + " in " + root.relativize(g));
                 }
                 for (Row r : named) {
-                    if (!r.grade().equals(grade)) {
-                        out.add("ledger row " + r.id() + " is graded " + r.grade() + "; the result-auditor graded round " + i + " of " + id + " " + grade);
+                    if (!r.grade().equals(held)) {
+                        out.add("ledger row " + r.id() + " is graded " + r.grade() + "; the grade held for round " + i + " of " + id + " is " + held);
                     }
                 }
             }
@@ -198,8 +228,19 @@ class LedgerTest {
         assertTrue(ungraded(root, Map.of("x-1", b)).get(0).contains("needs a line transcript"));
         Files.writeString(g, "round: 1\ngrader: result-auditor\ngrading-record: t2 title\ngrade: A\ntranscript: abc dolt:x result-auditor claude\n");
         assertTrue(ungraded(root, Map.of("x-1", b)).get(0).contains("needs a line transcript"));
-        Files.writeString(g, "round: 1\ngrader: result-auditor\ngrading-record: t2 title\ngrade: A\ntranscript: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa dolt:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb result-auditor claude\n");
+        String graded = "round: 1\ngrader: result-auditor\ngrading-record: your record\ngrade: A\n"
+                + "transcript: " + "a".repeat(64) + " dolt:" + "b".repeat(32) + " result-auditor claude\n";
+        Files.writeString(g, graded);
+        assertTrue(ungraded(root, Map.of("x-1", b)).stream().anyMatch(x -> x.contains("independent Codex grade")));
+        graded += "grader-2: codex\ngrade-2: A\ngrading-record-2: codex.md\ntranscript: " + "c".repeat(64)
+                  + " dolt:" + "d".repeat(32) + " codex-call codex\n";
+        Files.writeString(g, graded);
         assertTrue(ungraded(root, Map.of("x-1", b)).get(0).contains("is graded B"));
+        Files.writeString(g, graded + "grade-held: B\n");
+        assertTrue(ungraded(root, Map.of("x-1", b)).stream().anyMatch(x -> x.contains("explaining the grade held")));
+        Files.writeString(g, graded + "grade-held: B\n\n## Grade held\nThe user selected B after reviewing both grades.\n");
+        assertEquals(List.of(), ungraded(root, Map.of("x-1", b)));
+        Files.writeString(g, graded);
         assertTrue(ungraded(root, Map.of()).get(0).contains("no ledger row names registration r1"));
         Row a = new Row("x-1", "A", "claim", "", "", "count", "r1", "docs/ledger/confirmations/r1/round-1.md", "", "");
         assertEquals(List.of(), ungraded(root, Map.of("x-1", a)));
