@@ -1,0 +1,8 @@
+passes: {'+0': 150, '+1e-07': 149, '-1e-07': 150, '+1e-06': 147}
+control (150 of 150 at eps 0): holds
+tie trials (winner or pass differs between +1e-7 and -1e-7): 1
+  position 45 word 1 | +1e-7 pass false winner -1 margin NA | -1e-7 pass true winner 6 margin 0.7640598
+E1 (at most 5 tie trials): holds
+E2 (more than 135 pass at +1e-7): holds (149)
+E3 (fewer than 150 pass at +1e-6): holds (147)
+|margin| at eps 0 over 150 trials: min 0.733, 5th 0.736, median 0.758
