@@ -11,6 +11,7 @@ import com.hellblazer.lamina.cortical.pathway.InstarLaw;
 import com.hellblazer.lamina.cortical.pathway.LearningLaw;
 import com.hellblazer.lamina.cortical.pathway.Linear;
 import com.hellblazer.lamina.cortical.pathway.Masking;
+import com.hellblazer.lamina.cortical.pathway.OutstarLaw;
 import com.hellblazer.lamina.cortical.pathway.Precision;
 import com.hellblazer.lamina.cortical.pathway.RateGate;
 import com.hellblazer.lamina.cortical.pathway.SparseRows;
@@ -190,6 +191,25 @@ class AreaPairLawStageTest {
         assertArrayEquals(a.lower().state(), b.lower().state());
         assertArrayEquals(a.upper().state(), b.upper().state());
         assertArrayEquals(a.w().value(), b.w().value());
+    }
+
+    @Test
+    void laterLawChecksTheAlreadyUpdatedWeightAndRollbackRestoresSharedArrays() {
+        var f = fixture(1, false);
+        f.lower().state()[0] = Float.MAX_VALUE / 2f;
+        f.lower().state()[1] = -Float.MAX_VALUE;
+        f.upper().state()[0] = 1f;
+        float[] hi = {0f};
+        float[] lo = {-0f};
+        var first = new OutstarLaw(1f, Signal.IDENTITY, 0, 0, 1, 1, hi, lo, Precision.COMPENSATED);
+        var second = new OutstarLaw(1f, Signal.IDENTITY, 0, 1, 1, 1, hi, lo, Precision.COMPENSATED);
+        var pair = new AreaPair(f.lower(), f.upper(), projection(), null, new LearningLaw[] {first, second});
+
+        // The first law writes MAX/2. The second law sees -MAX - MAX/2, which overflows.
+        var failure = assertThrows(IllegalStateException.class, () -> pair.step(drive(), 1f));
+        assertTrue(failure.getMessage().contains("rate -Infinity"), failure::toString);
+        assertEquals(Float.floatToRawIntBits(0f), Float.floatToRawIntBits(hi[0]));
+        assertEquals(Float.floatToRawIntBits(-0f), Float.floatToRawIntBits(lo[0]));
     }
 
     // ---------------------------------------------------------------- refusals

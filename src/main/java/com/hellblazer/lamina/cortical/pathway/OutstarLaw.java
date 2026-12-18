@@ -108,6 +108,11 @@ public final class OutstarLaw implements LearningLaw {
     public Precision mode() { return mode; }
 
     @Override
+    public Checkpoint newCheckpoint() {
+        return Checkpoint.forWeights(hi, lo);
+    }
+
+    @Override
     public void update(float[] lowerCur, float[] upperCur, float dt) {
         if (RateCheck.ON) {
             checkRates(lowerCur, upperCur, dt);

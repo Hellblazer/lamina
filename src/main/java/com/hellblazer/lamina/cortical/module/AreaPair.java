@@ -2,6 +2,7 @@
 package com.hellblazer.lamina.cortical.module;
 
 import com.hellblazer.lamina.cortical.layer.Layer;
+import com.hellblazer.lamina.cortical.layer.RateCheck;
 import com.hellblazer.lamina.cortical.pathway.LearningLaw;
 
 import java.util.ArrayList;
@@ -44,6 +45,7 @@ public final class AreaPair {
     private final CorticalModule[] stepArea;
     private final int[] stepIndex;
     private final LearningLaw[] laws;
+    private final List<LearningLaw.Checkpoint> checkpoints;
     private boolean solved;
 
     public AreaPair(CorticalModule lower, CorticalModule upper, Projection projection) {
@@ -78,6 +80,17 @@ public final class AreaPair {
                                                + ": members cannot share weights that change (K4 is not built)");
         }
         this.laws = laws.clone();
+        if (RateCheck.ON && laws.length > 0) {
+            checkpoints = new ArrayList<>();
+            for (LearningLaw law : this.laws) {
+                LearningLaw.Checkpoint checkpoint = law.newCheckpoint();
+                if (checkpoint != null) {
+                    checkpoints.add(checkpoint);
+                }
+            }
+        } else {
+            checkpoints = null;
+        }
         this.plan = staged ? StagePlan.of(lower, upper) : null;
         int n = staged ? plan.order.size() : 0;
         this.stepArea = new CorticalModule[n];
@@ -109,18 +122,27 @@ public final class AreaPair {
         return out;
     }
 
-    /** One step; {@code input} is the lower area's external input [cell][batch]. */
+    /**
+     * One step. {@code input} is the lower area's external input [cell][batch].
+     *
+     * <p>On a rate-checked learned step, a runtime exception in a law or phase B restores checkpointed law
+     * state (both weight arrays for each built-in law) before rethrowing. The current activity slabs are
+     * published only after both phases B succeed. Public scratch retains the latest phase-A reductions
+     * and the unpublished destination slabs may contain partial phase-B output. The next attempt recomputes
+     * phase A and writes the destination slabs again. Custom laws without checkpoints and other custom
+     * side effects, including writes to current activities, are outside this rollback.
+     */
     public void step(float[] input, float dt) {
         if (plan == null) {
             lower.bind(upper, input);
             upper.bind(lower, input);
             lower.phaseA();
             upper.phaseA();
-            for (int k = 0; k < laws.length; k++) {
-                laws[k].update(lower.state(), upper.state(), dt);
+            if (checkpoints == null) {
+                updateAndIntegrate(dt);
+            } else {
+                updateAndIntegrateChecked(dt);
             }
-            lower.phaseB(dt);
-            upper.phaseB(dt);
             lower.swap();
             upper.swap();
             return;
@@ -146,6 +168,34 @@ public final class AreaPair {
         }
         lower.swap();
         upper.swap();
+    }
+
+    private void updateAndIntegrate(float dt) {
+        for (int k = 0; k < laws.length; k++) {
+            laws[k].update(lower.state(), upper.state(), dt);
+        }
+        lower.phaseB(dt);
+        upper.phaseB(dt);
+    }
+
+    private void updateAndIntegrateChecked(float dt) {
+        for (int k = 0; k < checkpoints.size(); k++) {
+            checkpoints.get(k).save();
+        }
+        try {
+            updateAndIntegrate(dt);
+        } catch (RuntimeException failure) {
+            for (int k = checkpoints.size() - 1; k >= 0; k--) {
+                try {
+                    checkpoints.get(k).restore();
+                } catch (RuntimeException restoreFailure) {
+                    if (restoreFailure != failure) {
+                        failure.addSuppressed(restoreFailure);
+                    }
+                }
+            }
+            throw failure;
+        }
     }
 
     /**

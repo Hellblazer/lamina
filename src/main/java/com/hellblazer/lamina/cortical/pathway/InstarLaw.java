@@ -123,6 +123,11 @@ public final class InstarLaw implements LearningLaw {
     public Precision mode() { return mode; }
 
     @Override
+    public Checkpoint newCheckpoint() {
+        return Checkpoint.forWeights(hi, lo);
+    }
+
+    @Override
     public void update(float[] lowerCur, float[] upperCur, float dt) {
         float total = 0f; // sum over every item of the slab, once per step; sum_{k != i} x_k is total - x_i
         for (int i = 0; i < items; i++) {
