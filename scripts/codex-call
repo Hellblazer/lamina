@@ -3,7 +3,7 @@
 #
 # codex-call: one read-only Codex turn in this repository, as a call-out (reviews, second gradings).
 #
-#   scripts/codex-call -o <out.md> [-m model] [-s schema.json] [-r session-id] [--] [prompt]
+#   scripts/codex-call -o <out.md> [-m model] [-s schema.json] [-r session-id] [--blind] [--] [prompt]
 #
 # The prompt is the argument, or stdin when it is absent or "-". The final message goes to <out.md>; the event stream to
 # <out.md>.jsonl; the session id to <out.md>.session, so a follow-up can run with -r "$(cat <out.md>.session)". A new
@@ -13,13 +13,14 @@
 set -euo pipefail
 
 CODEX=${CODEX_BIN:-/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex}
-out="" model="" schema="" resume=""
+out="" model="" schema="" resume="" blind=0
 while [[ $# -gt 0 ]]; do
     case $1 in
         -o) out=$2; shift 2 ;;
         -m) model=$2; shift 2 ;;
         -s) schema=$2; shift 2 ;;
         -r) resume=$2; shift 2 ;;
+        --blind) blind=1; shift ;;
         --) shift; break ;;
         -h|--help) sed -n 4,12p "$0"; exit 0 ;;
         -) break ;;
@@ -40,6 +41,17 @@ prompt="You run non-interactively: approval requests are refused, and the sandbo
 $prompt"
 
 root=$(git -C "$(dirname "$0")" rev-parse --show-toplevel)
+global=()
+isolation=()
+if [[ $blind == 1 ]]; then
+    [[ -z $resume ]] || { echo "codex-call: --blind requires a fresh session" >&2; exit 2; }
+    if [[ -e $root/.codex || -e $root/.agents || -e $root/.mcp.json || -e $root/AGENTS.md ]]; then
+        echo "codex-call: --blind needs an evidence-only packet without project instructions or configuration" >&2
+        exit 2
+    fi
+    global=(--disable hooks --disable plugins --disable multi_agent --disable multi_agent_v2 -a never)
+    isolation=(--ignore-user-config --ignore-rules)
+fi
 mkdir -p "$(dirname "$out")"
 rm -f "$out"
 opts=(--json -o "$out")
@@ -50,7 +62,7 @@ set +e
 if [[ -n $resume ]]; then
     (cd "$root" && "$CODEX" exec resume "${opts[@]}" "$resume" "$prompt" < /dev/null > "$out.jsonl" 2> "$out.err")
 else
-    "$CODEX" exec -C "$root" -s read-only "${opts[@]}" "$prompt" < /dev/null > "$out.jsonl" 2> "$out.err"
+    "$CODEX" "${global[@]}" exec "${isolation[@]}" -C "$root" -s read-only "${opts[@]}" "$prompt" < /dev/null > "$out.jsonl" 2> "$out.err"
 fi
 rc=$?
 set -e

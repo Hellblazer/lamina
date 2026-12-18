@@ -19,12 +19,20 @@ RULES = """## Lamina results ledger tools and rules
 """
 
 
+SUBAGENT_RULES = """## Lamina ledger independence
+
+Follow the evidence list in the grading brief. Read only its named records until you have written a verdict.
+Keep previous grade records, decision digests, and the other grader's work out of context.
+Report any exposure before issuing a verdict. The coordinator handles provenance and private evidence storage.
+"""
+
+
 def main():
     try:
         event = json.load(sys.stdin).get("hook_event_name", "SessionStart")
     except (ValueError, OSError):
         event = "SessionStart"
-    print(json.dumps({"hookSpecificOutput": {"hookEventName": event, "additionalContext": RULES}}))
+    print(json.dumps({"hookSpecificOutput": {"hookEventName": event, "additionalContext": SUBAGENT_RULES if event == "SubagentStart" else RULES}}))
 
 
 if __name__ == "__main__":
