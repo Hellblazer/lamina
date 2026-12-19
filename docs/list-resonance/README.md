@@ -363,19 +363,39 @@ which is a transfer. The last column counts the pairs with no chunk above .2 at 
 
 No pair transfers under any condition at any delay. The declared tie-counting reading also gives 0 of 17 for G, C1 and C0 at every delay.
 
-d_in: none, under both readings (95% of 17 needs 17). d_late: none, because it is defined only above a d_in.
+d_in: none, under both readings (95% of 17 needs 17). d_late: none, under both readings, because it is defined only above a d_in.
 
-The takeover window was re-measured on this clock: C1 and C0 ran over the same delays and pairs, reported only. Neither shows a takeover at any
-delay, so spike C's window does not carry over to this clock.
+Under G the missing transfer is not the prefix chunk holding on. At delays 0 to 2, P strictly leads at onset in 8 pairs, and in all 8 no chunk is
+above .2 at readout. L never strictly leads at readout under G, while C1 has L leading in 6 pairs at delays 0 to 1. P's lead at onset falls to 0 of 17 at
+delay 8 and returns to 17 of 17 at delay 32; the grid does not explain the return.
 
-The readout stays at 10 units after the final item's onset: the registered later-readout rule found no qualifying interval
-([`latency2/score.txt`](latency2/score.txt)).
+Beside spike C, on the same 17 pairs (`spikes/c-takeover-no-gates/transfer.tsv`). Spike C has no pair at any delay in which P leads at onset and L
+leads 10 units later, so it shows no transfer in this sense either. What it shows is a window in which L wins because P has not yet ignited: L leads at
+readout in 16 of 17 pairs at delays 0 to 2, 8 at delay 4 and 0 from delay 8. C1 has the same shape, weaker and shorter: 6 of 17 at delays 0 to 1 and 0
+from delay 2. The C0 column carries no information. C0 is the loop open at gain 0, nothing drives KG14, and every chunk value in its 136 rows is 0.
+
+Runs made on the calibration seeds after the grid. They are diagnostics outside the verdict, and none changed g_X, the delays, the readout or a
+criterion.
+
+| Run | Date | What it found |
+| --- | --- | --- |
+| [`latency2/`](latency2/score.txt) | 2026-12-16 | Readouts to +50 at delays 0, 2 and 8: at most 2 of 17 pairs pass at any time |
+| [`suppress1/`](suppress1/score.txt) | 2026-12-16 | At delay 0, in the 8 pairs where P leads at onset under G, P's masking buries L, which takes over 43.7 to 48.1 units after onset |
+| [`prefix1/`](prefix1/score.txt) | 2026-12-17 | Those 8 pairs are the ones with a 15-unit prefix; prefix length is confounded with the items |
+| [`spike-gt/`](spike-gt/score.txt) | 2026-12-17 | A .2 threshold on the read-back removes that burial, and also G's earlier L lead on the 10-unit prefixes |
+| [`gain1/`](gain1/WITHDRAWN.md) | 2026-12-17 | Withdrawn unscored |
+| [`gain2/`](gain2/RESULT.md) | 2026-12-17 | Both expectations fail; at twice the calibrated gain G holds 18 of 80 lists against 6 without read-back |
+
+The readout stays at 10 units after the final item's onset because that is the declared time. `latency2` is weak support for it. Its rule was fixed
+before its own data but after the grid, and it needed P leading at onset in all 17 pairs, which the grid had already shown in only 8 at the two
+delays it could select (0 and 2). Delay 32, where P does lead in all 17, was not read later than +10.
 
 ### Criterion (c): outcome T4, not found (recorded 2026-12-19)
 
 No grid delay gives a transfer in at least 95% of the scored calibration pairs under G, so there is no d_in under either reading and the outcome
-is T4 by the declared list. The control the outcome needs holds: C1 equals the same run with the gate option off
-([`probe-grid2/controls.txt`](probe-grid2/controls.txt)). The scored run of criterion (c) is not made, and Phase 4 runs criterion (a) only.
+is T4 by the declared list. The control the outcome needs holds on the one pair it checks (seed 15, pair 0): C1
+equals the same run with the gate option off ([`probe-grid2/controls.txt`](probe-grid2/controls.txt)). The scored run of criterion (c) is not made, and Phase 4 runs criterion (a) only.
 
 T4 is a result about this circuit at its calibrated gains (g_X = .021125), on 17 calibration pairs at n = 6, read 10 units after the final item's
-onset. The cause of the missing takeover is not established. The outcome closes the transfer question for RDR-103; a further lever is a new RDR.
+onset. The diagnostics above describe how L is suppressed at delay 0, but no intervention has established the cause of the missing takeover, and `gain2`
+leaves open how much of it comes from the calibrated gain. The outcome closes the transfer question for RDR-103; a further lever is a new RDR.
