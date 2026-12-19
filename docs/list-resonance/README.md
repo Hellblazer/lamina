@@ -328,3 +328,46 @@ g_X = 0.021125 (.0845 x 1/4), the gain chosen by the sweep above and passed by t
 Rule: g = .0845 x {1/64 ... 8}, the loop feed with the bottom-up sum and the feedforward off-surround, the largest chunk above .2 at 10 time units after the presentation ends, ties to the smaller gain. Recognition through X at g_X: 56 of 80 settled on seeds 11 to 18 (56 distinct ordered lists, 38 distinct item sets), beside STORE 2's x at 61; 19 of 30 on the held-out seeds 100 to 102, beside x at 22. Records: `docs/list-resonance/calibrate/`.
 Harness runs of the bar and the probe take it as `GX=0.021125` (`-Dresonance.gx`); the harness still refuses to run without it.
 
+### The screen and the delay grid (lamina-uii.1.5.6 and .1.5.7)
+
+Mode `probe-grid` at g_X = .021125, rev a44e5f5, chas, 2026-12-13, scoring tag lamina-tud-2. Records: [`probe-grid2/`](probe-grid2/README.md).
+
+The screen. 17 of 40 drawn pairs pass, 23 are screened out and none is a miss, so 17 pairs are scored. Spike C's open-loop screen
+passed 29 of 40. By prefix length, with spike C's counts in brackets: |P| = 2 passes 9 of 16 (12), |P| = 3 passes 8 of 13 (8), and |P| = 4
+passes 0 of 11 (9).
+
+| Seed | Drawn | Misses | Screened out | Passed | Scored |
+| --- | --- | --- | --- | --- | --- |
+| 11 | 5 | 0 | 4 | 1 | 1 |
+| 12 | 5 | 0 | 2 | 3 | 3 |
+| 13 | 5 | 0 | 3 | 2 | 2 |
+| 14 | 5 | 0 | 3 | 2 | 2 |
+| 15 | 5 | 0 | 2 | 3 | 3 |
+| 16 | 5 | 0 | 2 | 3 | 3 |
+| 17 | 5 | 0 | 4 | 1 | 1 |
+| 18 | 5 | 0 | 3 | 2 | 2 |
+
+The grid, strict reading, over the 17 scored pairs. Each cell is: P strictly leads at the final item's onset / L strictly leads at readout / both,
+which is a transfer. The last column counts the pairs with no chunk above .2 at readout under G.
+
+| Delay | G | C1 | C0 | Self-only | Read-back removed | G, no winner |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0 | 8 / 0 / 0 | 6 / 6 / 0 | 0 / 0 / 0 | 8 / 0 / 0 | 0 / 9 / 0 | 16 |
+| 0.5 | 8 / 0 / 0 | 6 / 6 / 0 | 0 / 0 / 0 | 8 / 0 / 0 | 0 / 9 / 0 | 16 |
+| 1 | 8 / 0 / 0 | 6 / 6 / 0 | 0 / 0 / 0 | 8 / 0 / 0 | 0 / 9 / 0 | 16 |
+| 2 | 8 / 0 / 0 | 6 / 0 / 0 | 0 / 0 / 0 | 8 / 0 / 0 | 0 / 7 / 0 | 17 |
+| 4 | 9 / 0 / 0 | 14 / 0 / 0 | 0 / 0 / 0 | 9 / 0 / 0 | 4 / 1 / 0 | 17 |
+| 8 | 0 / 0 / 0 | 14 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 | 5 / 0 / 0 | 17 |
+| 16 | 4 / 0 / 0 | 14 / 0 / 0 | 0 / 0 / 0 | 4 / 0 / 0 | 0 / 0 / 0 | 17 |
+| 32 | 17 / 0 / 0 | 14 / 0 / 0 | 0 / 0 / 0 | 16 / 0 / 0 | 7 / 0 / 0 | 17 |
+
+No pair transfers under any condition at any delay. The declared tie-counting reading also gives 0 of 17 for G, C1 and C0 at every delay.
+
+d_in: none, under both readings (95% of 17 needs 17). d_late: none, because it is defined only above a d_in.
+
+The takeover window was re-measured on this clock: C1 and C0 ran over the same delays and pairs, reported only. Neither shows a takeover at any
+delay, so spike C's window does not carry over to this clock.
+
+The readout stays at 10 units after the final item's onset: the registered later-readout rule found no qualifying interval
+([`latency2/score.txt`](latency2/score.txt)). By RDR-103's outcome list, no d_in means T4 and no scored run of criterion (c). That outcome is
+not recorded here; `grid.txt` decides nothing by itself.

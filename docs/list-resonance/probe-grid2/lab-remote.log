@@ -1,0 +1,97 @@
+lab-remote: auto: chas (chas 60/60 threads 115G free warm; hellmini 12/12 threads 14G free warm; qwent 20/20 threads 33G free warm)
+lab-remote: 3098 files, 0 of them untracked
+lab-remote: chas lab-m in lab-remote/dyad-7dc0d3b4: env GX=0.021125 bash docs/list-resonance/run.sh probe-grid2 8 probe-grid
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/home/nxtest/.m2/wrapper/dists/apache-maven-3.9.10/e5402a93/lib/guice-5.1.0-classes.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner
+WARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release
+drawn pairs 40, misses 0, screened out 23, passed the screen 17 (pass rate 0.425 of drawn), scored 17
+|P| = 2: 9 of 16 drawn passed the screen
+|P| = 3: 8 of 13 drawn passed the screen
+|P| = 4: 0 of 11 drawn passed the screen
+delay 0.0: transfer G 0, C1 0, C0 0 of 17 scored
+delay 0.5: transfer G 0, C1 0, C0 0 of 17 scored
+delay 1.0: transfer G 0, C1 0, C0 0 of 17 scored
+delay 2.0: transfer G 0, C1 0, C0 0 of 17 scored
+delay 4.0: transfer G 0, C1 0, C0 0 of 17 scored
+delay 8.0: transfer G 0, C1 0, C0 0 of 17 scored
+delay 16.0: transfer G 0, C1 0, C0 0 of 17 scored
+delay 32.0: transfer G 0, C1 0, C0 0 of 17 scored
+no d_in under the declared reading: a scored run would report T4 for this reading; this report decides nothing
+strict reading (decides d_in, d_late and criterion (c); the legacy tie-counting reading above is beside it)
+delay 0.0: strict transfer G 0, C1 0, C0 0, self-only 0, read-back removed 0 of 17 scored; L strictly leads at readout under G in 0 of 17 scored
+delay 0.5: strict transfer G 0, C1 0, C0 0, self-only 0, read-back removed 0 of 17 scored; L strictly leads at readout under G in 0 of 17 scored
+delay 1.0: strict transfer G 0, C1 0, C0 0, self-only 0, read-back removed 0 of 17 scored; L strictly leads at readout under G in 0 of 17 scored
+delay 2.0: strict transfer G 0, C1 0, C0 0, self-only 0, read-back removed 0 of 17 scored; L strictly leads at readout under G in 0 of 17 scored
+delay 4.0: strict transfer G 0, C1 0, C0 0, self-only 0, read-back removed 0 of 17 scored; L strictly leads at readout under G in 0 of 17 scored
+delay 8.0: strict transfer G 0, C1 0, C0 0, self-only 0, read-back removed 0 of 17 scored; L strictly leads at readout under G in 0 of 17 scored
+delay 16.0: strict transfer G 0, C1 0, C0 0, self-only 0, read-back removed 0 of 17 scored; L strictly leads at readout under G in 0 of 17 scored
+delay 32.0: strict transfer G 0, C1 0, C0 0, self-only 0, read-back removed 0 of 17 scored; L strictly leads at readout under G in 0 of 17 scored
+no d_in (strict): a scored run would report T4 for this reading; this report decides nothing
+legacy: no d_in; the strict and legacy delays agree
+delay 0.0: pairs switching from G (gained, lost); C1 +0 -0; C0 +0 -0; SELF +0 -0; NORB +0 -0; C1 early-P by final-L: both 0, P only 6, L only 6, neither 5 (G: 0, 8, 0, 9)
+delay 0.5: pairs switching from G (gained, lost); C1 +0 -0; C0 +0 -0; SELF +0 -0; NORB +0 -0; C1 early-P by final-L: both 0, P only 6, L only 6, neither 5 (G: 0, 8, 0, 9)
+delay 1.0: pairs switching from G (gained, lost); C1 +0 -0; C0 +0 -0; SELF +0 -0; NORB +0 -0; C1 early-P by final-L: both 0, P only 6, L only 6, neither 5 (G: 0, 8, 0, 9)
+delay 2.0: pairs switching from G (gained, lost); C1 +0 -0; C0 +0 -0; SELF +0 -0; NORB +0 -0; C1 early-P by final-L: both 0, P only 6, L only 0, neither 11 (G: 0, 8, 0, 9)
+delay 4.0: pairs switching from G (gained, lost); C1 +0 -0; C0 +0 -0; SELF +0 -0; NORB +0 -0; C1 early-P by final-L: both 0, P only 14, L only 0, neither 3 (G: 0, 9, 0, 8)
+delay 8.0: pairs switching from G (gained, lost); C1 +0 -0; C0 +0 -0; SELF +0 -0; NORB +0 -0; C1 early-P by final-L: both 0, P only 14, L only 0, neither 3 (G: 0, 0, 0, 17)
+delay 16.0: pairs switching from G (gained, lost); C1 +0 -0; C0 +0 -0; SELF +0 -0; NORB +0 -0; C1 early-P by final-L: both 0, P only 14, L only 0, neither 3 (G: 0, 4, 0, 13)
+delay 32.0: pairs switching from G (gained, lost); C1 +0 -0; C0 +0 -0; SELF +0 -0; NORB +0 -0; C1 early-P by final-L: both 0, P only 14, L only 0, neither 3 (G: 0, 17, 0, 0)
+G only, at delay 0.0, onset class by readout class (17 pairs run):
+onset class \ readout class	final P	L	OTHER	TIE	NONE
+P strictly leads	0	0	0	0	8
+P above .2, not leading (contested)	0	0	0	0	0
+P at or below .2	0	0	1	0	8
+P leads at both snapshots: 0; P gained the lead between snapshots: 0 (two snapshots do not show a trajectory)
+L tied at the top (not leading strictly): 0; L above the floor and not leading: 0
+G only, at delay 0.5, onset class by readout class (17 pairs run):
+onset class \ readout class	final P	L	OTHER	TIE	NONE
+P strictly leads	0	0	0	0	8
+P above .2, not leading (contested)	0	0	0	0	0
+P at or below .2	0	0	1	0	8
+P leads at both snapshots: 0; P gained the lead between snapshots: 0 (two snapshots do not show a trajectory)
+L tied at the top (not leading strictly): 0; L above the floor and not leading: 0
+G only, at delay 1.0, onset class by readout class (17 pairs run):
+onset class \ readout class	final P	L	OTHER	TIE	NONE
+P strictly leads	0	0	0	0	8
+P above .2, not leading (contested)	0	0	0	0	0
+P at or below .2	0	0	1	0	8
+P leads at both snapshots: 0; P gained the lead between snapshots: 0 (two snapshots do not show a trajectory)
+L tied at the top (not leading strictly): 0; L above the floor and not leading: 0
+G only, at delay 2.0, onset class by readout class (17 pairs run):
+onset class \ readout class	final P	L	OTHER	TIE	NONE
+P strictly leads	0	0	0	0	8
+P above .2, not leading (contested)	0	0	0	0	0
+P at or below .2	0	0	0	0	9
+P leads at both snapshots: 0; P gained the lead between snapshots: 0 (two snapshots do not show a trajectory)
+L tied at the top (not leading strictly): 0; L above the floor and not leading: 0
+G only, at delay 4.0, onset class by readout class (17 pairs run):
+onset class \ readout class	final P	L	OTHER	TIE	NONE
+P strictly leads	0	0	0	0	9
+P above .2, not leading (contested)	0	0	0	0	0
+P at or below .2	0	0	0	0	8
+P leads at both snapshots: 0; P gained the lead between snapshots: 0 (two snapshots do not show a trajectory)
+L tied at the top (not leading strictly): 0; L above the floor and not leading: 0
+G only, at delay 8.0, onset class by readout class (17 pairs run):
+onset class \ readout class	final P	L	OTHER	TIE	NONE
+P strictly leads	0	0	0	0	0
+P above .2, not leading (contested)	0	0	0	0	0
+P at or below .2	0	0	0	0	17
+P leads at both snapshots: 0; P gained the lead between snapshots: 0 (two snapshots do not show a trajectory)
+L tied at the top (not leading strictly): 0; L above the floor and not leading: 0
+G only, at delay 16.0, onset class by readout class (17 pairs run):
+onset class \ readout class	final P	L	OTHER	TIE	NONE
+P strictly leads	0	0	0	0	4
+P above .2, not leading (contested)	0	0	0	0	0
+P at or below .2	0	0	0	0	13
+P leads at both snapshots: 0; P gained the lead between snapshots: 0 (two snapshots do not show a trajectory)
+L tied at the top (not leading strictly): 0; L above the floor and not leading: 0
+G only, at delay 32.0, onset class by readout class (17 pairs run):
+onset class \ readout class	final P	L	OTHER	TIE	NONE
+P strictly leads	0	0	0	0	17
+P above .2, not leading (contested)	0	0	0	0	0
+P at or below .2	0	0	0	0	0
+P leads at both snapshots: 0; P gained the lead between snapshots: 0 (two snapshots do not show a trajectory)
+L tied at the top (not leading strictly): 0; L above the floor and not leading: 0
+
+done
