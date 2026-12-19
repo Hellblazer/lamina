@@ -304,3 +304,4 @@ their ratio in K61. Write the T2 kit record.
   update `OutstarLaw` carries, the cost and digest descriptions corrected, the saturation tests added, and the
   clean-build count recorded. The n-epsilon tolerance, looser than the accepted "compensated pair's error", was
   accepted as the K61 test criterion at close.
+- 2026-12-18: Correction note (lamina-dm9): Technical Design and Risks say nothing in the law checks the linear gate's per-step Euler factor. Since kit record K63 (RDR-099), with `-Dlamina.cortical.rateCheck=true` each law checks dt times its decay rate against 2 for every active tap; between 1 and 2 a step still passes and overshoots. No original text changed.

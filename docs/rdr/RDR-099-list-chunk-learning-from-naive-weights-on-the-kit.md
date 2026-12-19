@@ -583,6 +583,62 @@ the integration scheme, so the step is no longer one simultaneous Euler step of 
 - T2 record `dyad_rdr/kit-K60-learning-law-stage` is written at Phase 1 Step 2, as RDR-094 and RDR-095 wrote
   theirs.
 
+#### Kit record K63: the Euler rate check on the LIST PARSE layers, the gates and the learning laws
+
+Added 2026-12-18, after this RDR closed (lamina-dm9, lamina-zdj). It is recorded here because it changes K60's
+stage. `RateCheck` is the kit's optional Euler guard: with `-Dlamina.cortical.rateCheck=true` a step throws
+`IllegalStateException` when its rate is not finite or when dt times the decay rate of the state it steps from
+reaches 2. The pom sets the flag for every surefire run; production leaves it off. Until this record only
+`Layer6`, `Layer4` and `Layer23` called it.
+
+- What: `RateCheck` is public, and these now call it, each inside `if (RateCheck.ON)`: the four LIST PARSE
+  populations (`PresentPosition`, `RankMap`, `PlanSelectionField`, `MotorPlanField`), `GateSet.update` (every
+  habituative gate of cARTWORD, LIST PARSE and KG14), and `InstarLaw` and `OutstarLaw`. Each passes the decay
+  rate of its own equation at the current state. `RankMap` widens the increment cap to its range, 1 plus its
+  floor. A law checks every active tap before it writes any weight, and also requires a finite increment and
+  finite resulting weight pair.
+- What, K60's stage: `LearningLaw` gains `newCheckpoint()`, which returns null by default. `InstarLaw` and
+  `OutstarLaw` return a checkpoint of both weight arrays. With the flag on, `AreaPair.step` saves every
+  checkpoint before the law stage and restores them if a law or phase B throws, then rethrows. A rejected step
+  therefore leaves the weights and both current slabs as they were. With the flag off no checkpoint is made.
+- Bit-identity: `RateCheck.ON` is a `static final` read once, so with the flag off the added blocks are dead
+  code. The remaining edits name the rate in a local before the Euler add and move the law stage and phase B
+  into one private method; the arithmetic and its order are unchanged. The cARTWORD, LIST PARSE, LIST PARSE
+  learning and KG14 digest tests pass with the flag off and with it on.
+- Tests: `ListParsePopulationRateCheckTest` (7), `GateSetRateCheckTest` (7), `ListParseLearningRollbackTest`
+  (2), and nine added cases in `InstarLawTest`, `OutstarLawTest` and `AreaPairLawStageTest`. They cover each
+  population's decay rate, a rejection at the bound that leaves weights and gates unwritten, overflow of an
+  increment or a result from finite inputs, and a rejected step followed by a retry at a smaller dt.
+- Cost: JMH on the commit before the change (89061a7) and after it, on one host, alternating before and after
+  twice, two forks each (hellmini, Apple M5 Pro, `lab-mac-m`; script `docs/laminart/bench/run-k63-cost.sh`,
+  results `docs/laminart/bench/kit-costs/k63-*.json`). With the flag off, after over before: `Kg14StepBenchmark`
+  at 205 chunks, batch 1, no law 4,738 over 4,728 ns and 4,698 over 4,731 ns (1.002, .993), eq 12 attached
+  4,906 over 4,891 and 4,877 over 4,884 (1.003, .999); `CartwordStepBenchmark` kit arm, printed reading, batch 1,
+  780 over 781 and 777 over 775 (.998, 1.003). `GateSetBenchmark` at 516 gates gave 2,172 and 2,286 after
+  against 2,309 and 2,122 before; its two runs of the same tree differ by more than the trees do. With the flag
+  on, the eq 12 step is 5,571 ns after and 4,931 before, +639 ns, ratio 1.130: the tap checks and the copy of
+  705 weights and their compensation. No benchmark steps the LIST PARSE layers. No bar is set; the numbers are
+  recorded as measured.
+- Runs: the default build with the change, on chas under `lab-l`, ran 2,461 tests with 0 failures and 10 skipped.
+  The slow gates are outside that build. The 13 slow-tagged classes that step the guarded code ran with the flag
+  on and `-Dsurefire.excludedGroups=none`: 141 tests, 0 failures, 6 skipped. They are `ListParseClosedLoopTest`,
+  `ListParseSelectivityTest`, `ListParseNormalizationProbeTest` and `Kg14SelectivityTest` (20 tests, on the
+  branch at aacd2b6, whose main sources differ from develop's in comments only), and `RecallSpikeTest`, `ListRecallStudyTest`,
+  `ResonantListModesTest`, `Kg14AtScaleTest`, `Kg14ScaleStudyTest`, `Kg14GainRefitTest`, `Kg14OutOfSampleTest`,
+  `Kg14OracleTest` and `StoreSensitivityTest` (121 tests). No guard threw at a production dt.
+- Limits, all with the flag on (lamina-yd4). The bound is the contraction limit of explicit Euler on
+  `x' = -lambda x`. Between 1 and 2 a step passes the check and overshoots its equilibrium, so a weight or a
+  gate can leave [0, 1] on a checked step: a weight at 1 with equilibrium 0 goes to -0.9 at dt times lambda of
+  1.9. The check reads each state's own decay rate and no cross term, so a passing step is not shown stable as
+  a system; the dt-halving tests remain the test of that. `GateSet`'s term for a gate driven by its own signal
+  is exact only when the signal's lower bound is 0. The rollback copies every law's two weight arrays on each
+  checked step. A law whose `newCheckpoint()` returns null is left out of the rollback. `cortical.pathway` now
+  imports `cortical.layer.RateCheck` while `cortical.layer` imports `cortical.pathway`.
+- Earlier statements this replaces: RDR-093 ("Two guards") and RDR-094 describe `RateCheck` as an increment
+  bound called from the three role kernels; RDR-101's 2026-12-12 revision says the LIST PARSE layers do not call
+  it; RDR-104 says nothing checks the linear gate's Euler factor. Each was true when written.
+- T2 record `dyad_rdr/kit-K63-rate-check-on-listparse-gates-laws`.
+
 ### Existing Infrastructure Audit
 
 | Proposed Component | Existing Module | Decision |
@@ -1122,3 +1178,4 @@ No entry is scored by the scorer: Phases 2 and 3 are deferred, and no scorer was
 - 2026-12-12: three defects of the search and the learner corrected (lamina-nao, lamina-ym2, lamina-j3c). The tag completes the commitment and a chunk without a tag holds none; each identity reset gate is charged by its own chunk's mismatch and the identity match has no orienting node; the alpha 1.0 finding of the ablation was a confound, since alpha A fell with alpha, and the printed alpha meets the bar. The departures list (alpha, fast commit, signal exponent, commitment constants), the ledger row for the ablation and the Untested list amended; the constants of the exponent and of gamma are unchanged.
 - 2026-12-12: revision (lamina-nao, lamina-v2l). With the three corrections above, the learned arm trained at the field size reads exact at 516 and 1,099 chunks: n = 6 2,580 of 2,580 scored lists (2,491 before) and n = 7 3,795 of 3,795 (2,913 at 6 passes and 2,902 at pass 18 before), every list of the field exact on all five draws, settled in 4 passes, at the printed alpha with alpha A held at 1000 (d990be9, `docs/masking-field/kg14-scale-learned/README.md`). Scope above stays as written: it states the 205-chunk capability test on seeds 5 to 7; the larger sizes are a later study, and n = 8 and 9 have not been run on the fixed learner. The order confusion that study found before the fix came from the commitment (gamma 1 left k about .92 at tag time), not from a missing positional code in the chunk. The Phase 4 notes that say the project CLAUDE.md's `dynamics` row is edited after deletion are done: the last three `dynamics` classes were deleted (ee6193f) and the row is removed. Earlier text is not rewritten.
 - 2026-12-12: correction notes on the alpha claims (the 2026-12-10 ablation entry, the departure line for alpha, and the post-mortem), lamina-nao; no original text changed.
+- 2026-12-18: kit record K63 added after close (lamina-dm9, lamina-zdj): the Euler rate check on the LIST PARSE layers, the gates and the learning laws, and the rollback of a rejected checked step in the K60 stage. No criterion or outcome of this RDR changed.
