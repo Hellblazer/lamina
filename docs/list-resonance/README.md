@@ -369,5 +369,13 @@ The takeover window was re-measured on this clock: C1 and C0 ran over the same d
 delay, so spike C's window does not carry over to this clock.
 
 The readout stays at 10 units after the final item's onset: the registered later-readout rule found no qualifying interval
-([`latency2/score.txt`](latency2/score.txt)). By RDR-103's outcome list, no d_in means T4 and no scored run of criterion (c). That outcome is
-not recorded here; `grid.txt` decides nothing by itself.
+([`latency2/score.txt`](latency2/score.txt)).
+
+### Criterion (c): outcome T4, not found (recorded 2026-12-19)
+
+No grid delay gives a transfer in at least 95% of the scored calibration pairs under G, so there is no d_in under either reading and the outcome
+is T4 by the declared list. The control the outcome needs holds: C1 equals the same run with the gate option off
+([`probe-grid2/controls.txt`](probe-grid2/controls.txt)). The scored run of criterion (c) is not made, and Phase 4 runs criterion (a) only.
+
+T4 is a result about this circuit at its calibrated gains (g_X = .021125), on 17 calibration pairs at n = 6, read 10 units after the final item's
+onset. The cause of the missing takeover is not established. The outcome closes the transfer question for RDR-103; a further lever is a new RDR.
