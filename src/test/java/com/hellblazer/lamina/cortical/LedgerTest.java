@@ -21,13 +21,14 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /**
  * The results ledger as a build rule (lamina-4bx). {@code docs/ledger/ledger.tsv} grades every claimed result A to E; this test checks that the table is well
  * formed, that a row graded A names a committed record and a test that exists, and that every row of the two scoreboards that says "Met" is bound in
- * {@code docs/ledger/claims.tsv} to ledger rows that are all graded A. The gaps that exist today are listed in {@code docs/ledger/known-gaps.tsv}; the test fails
- * on a gap that is not listed and on a listed gap that no longer exists, so the list can only shrink. A row's kind is blank (graded before RDR-106) or a
+ * {@code docs/ledger/claims.tsv} to ledger rows that are all graded A. A gap is a "Met" bound to a row that is not graded A, or an A row without its
+ * record or its test. The gaps found when the ledger was built (2026-12-13) were listed in a file the test exempted; the last of them was closed on
+ * 2026-12-19 and the file is gone, so the test fails on any gap. A row's kind is blank (graded before RDR-106) or a
  * claim kind of RDR-106 item 4; an A row of a registered kind names its registration and the audit role's run record (item 8, lamina-4z4.3).
  */
 class LedgerTest {
 
-    static final Path LEDGER = Path.of("docs/ledger/ledger.tsv"), CLAIMS = Path.of("docs/ledger/claims.tsv"), KNOWN = Path.of("docs/ledger/known-gaps.tsv");
+    static final Path LEDGER = Path.of("docs/ledger/ledger.tsv"), CLAIMS = Path.of("docs/ledger/claims.tsv");
     static final List<Path> SCOREBOARDS = List.of(Path.of("README.md"), Path.of("docs/README.md"));
     static final Path TESTS = Path.of("src/test/java");
 
@@ -347,18 +348,10 @@ class LedgerTest {
     }
 
     @Test
-    void theLedgerIsWellFormedAndEveryGapIsAKnownOne() throws IOException {
-        var known = new TreeSet<String>();
-        for (String[] c : table(KNOWN, 2)) {
-            known.add(c[0]);
-        }
+    void theLedgerIsWellFormedAndHasNoGap() throws IOException {
         var gaps = gaps();
-        var fresh = new TreeSet<>(gaps);
-        fresh.removeAll(known);
-        var closed = new TreeSet<>(known);
-        closed.removeAll(gaps);
-        assertTrue(fresh.isEmpty(), "new ledger gaps (a Met without an A row, or an A row without its record or test): " + fresh);
-        assertTrue(closed.isEmpty(), "gaps listed in docs/ledger/known-gaps.tsv that no longer exist; remove them: " + closed);
+        assertTrue(gaps.isEmpty(), "ledger gaps. A scoreboard says Met only for rows graded A: have the result-auditor grade the row, or change the verdict word. "
+                                   + "An A row names a committed record in its evidence cell and a test that exists in its test cell: " + gaps);
     }
 
     static Row row(String id, String kind, String registration, String runRecord, String tried, String written) {
@@ -401,7 +394,7 @@ class LedgerTest {
         assertTrue(gradeA(root, row("new-01", "negative-grid", "", "", "2", "5")).get(0).contains("writes up 5 configurations of 2 tried"));
     }
 
-    /** Prints the gaps of the working tree, one per line, for writing known-gaps.tsv. */
+    /** Prints the gaps of the working tree, one per line, to see what the test would fail on. */
     public static void main(String[] a) throws IOException {
         gaps().forEach(System.out::println);
     }

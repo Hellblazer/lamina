@@ -1,0 +1,9 @@
+ElementFootprintTest at 251c88b, 2026-12-19, ./mvnw test -Dtest=ElementFootprintTest (default build, exit 0). The lines the test prints.
+The first line is theAlignedPlanesResponseToABarLiesOnTheFlankingRowsAsTheContinuumPutsIt: the share of an isolated bar's
+aligned-plane response that lies in its footprint, the mean over the footprint, the mean over the bar's own pixels, the
+flanking row and the bar's own row, for the continuum evaluation and then for the production lattice.
+The other two are the footprint-sharing counts on the original and the doubled grid.
+
+continuum: footprint fraction 0.934 mean 0.0675 pixel mean 0.0326 flank row 0.1447 inside row 0.0282; lattice: 0.911 0.0598 0.0098 0.1549 0.0023
+original 20x48: 1200 pictures (200 seeds x 3 angles x 2 arms), 1200 with a shared footprint cell, 98095 shared cells in all; element pairs sharing: path-path 0, distractor-distractor 12372, path-distractor 9003; mean share of an element's footprint assigned to neither: path 0.176, distractor 0.233
+doubled 40x96: 1200 pictures (200 seeds x 3 angles x 2 arms), 1177 with a shared footprint cell, 18900 shared cells in all; element pairs sharing: path-path 0, distractor-distractor 3630, path-distractor 1914; mean share of an element's footprint assigned to neither: path 0.012, distractor 0.021

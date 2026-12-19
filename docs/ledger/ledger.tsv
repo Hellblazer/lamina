@@ -68,7 +68,7 @@ lam-14	D	Attention gives no net enhancement	Test class has no test methods; no b
 lam-15	D	RDR-097 outcome: not found	See the list above	Stability check								
 lam-16	E	W kernels cause the row asymmetry	Retracted	none								
 lam-17	E	W- x0.2 closes the spread	Bar changed after data	Line-presence measure								
-lam-18	A	W- x0.2 breaks flanker facilitation (-.032 against +.076)	none	none		Rdr098OutcomeTest#g1IsRecomputedFromTheSavedFig1bReadoutsNotFromTheScorer						
+lam-18	A	From rest, W- x0.2 breaks flanker facilitation (G1 -.032 against the printed model's +.076); from probe start 1 it does not (+.158)	none	none	docs/laminart/rdr-098/phase2/runs/p1-wminus-0.2/FIG1_LOW_FLANKERS.p0.0.rest.fp64-run.txt,docs/laminart/rdr-098/phase2/runs/p1-wminus-0.2/FIG1_LOW_ALONE.p0.0.rest.fp64-run.txt,docs/laminart/rdr-096/step0/printed/CENTRE/FIG1_LOW_FLANKERS.rest.fp64-run.txt,docs/laminart/rdr-096/step0/printed/CENTRE/FIG1_LOW_ALONE.rest.fp64-run.txt	Rdr098OutcomeTest#g1IsRecomputedFromTheSavedFig1bReadoutsNotFromTheScorer	deterministic					
 lam-19	D	No setting meets the attention criteria	Attention never isolated at the printed peak	As above								
 lam-20	B	Every setting holds a stable spread state from probe starts	Three starts per stimulus	More starts								
 lam-21	B	C1 stable rest and C2a completion at core5-cg4, 12 of 12	The search that chose the setting scored these	Fresh seeds, new start family								
@@ -78,7 +78,7 @@ lam-24	D	C2b on c2b3: 60 gains more than 30	Stimulus confound and the readout de
 lam-25	B	C2b on c2b4: met	See the list above	Seeds 2002 to 2005								
 lam-26	E	Six orientation planes lose everything	Withdrawn for three code defects; rerun queued; RDR-101 still cites it	Rerun on the fixed build								
 lam-27	D	C2b reversal explained by lattice and footprint	Argument from pixel counts on the defective readout	Rerun on the fixed readout								
-lam-28	A	Older sequential rules over-spent alpha; 15 passes become undecided	none	Collect samples	docs/laminart/capability/out/rescored-older-rules.tsv							
+lam-28	A	Under alpha spending, 15 recorded MET blocks rescore as UNDECIDED and 4 stay MET (14 distinct runs: g11n125's C2a is recorded twice)	The older rules' over-spent rates (.036 and .042 against .025) are asserted by LaminartSequentialRulesTest and are not on record	Collect samples	docs/laminart/capability/out/rescored-older-rules.tsv	LaminartSequentialRulesTest#theRecordedVerdictsRescoreFromTheirSamples	deterministic					
 lam-29	E	K=2 stability eigenvalue "decided"	Reversed: read below FP32 resolution	none								
 lam-30	B	Prime alone stays below threshold	No assertion; at the latched gain	Gains 2 and 8								
 lam-31	B	Unmatched bar's layer 4 falls 2.1%	No assertion; at the latched gain	As above, asserted								
@@ -92,7 +92,7 @@ lam-38	D	No readout brings the deviation down by .05	Rests on two digitised poin
 lam-39	D	Eqs 20, 21 cannot cancel one-sided horizontal input	Arithmetic, not run	Run it								
 lam-40	D	Fig 1c suppression ten times the paper's	Paper value is a digitisation	Re-digitise								
 lam-41	B	Step cost .86 ms and 2.68 ms	One host	Repeat								
-lam-42	A	Contour readouts read only an element's own pixels (defect)	none	none		ElementFootprintTest						
+lam-42	A	Before b613446 the contour readouts took a luminance-weighted mean over an element's own pixels; a 4 x 2 bar's aligned-plane boundary response lies on the rows beside it (production lattice: 91% in the footprint, 5% on the pixels), so the own-pixel mean reads 0.0098 against the footprint's 0.0598 (continuum 0.0326 against 0.0675)	The old readout is removed code and no test runs it; the record's pixel mean equals it only for a uniform aligned bar	none	docs/laminart/capability/out/element-footprint.txt	ElementFootprintTest	deterministic					
 r099-01	B	Instar law implements KG14 eq 12 and G08 eq 6	Tests check the code against its own formula	none								
 r099-02	A	Plain FP32 moves no tap at the printed rate and step	Says nothing about the papers' own scale	none	docs/masking-field/rdr-099/precision.out	InstarLawTest#plainFp32DropsEverySubHalfUlpIncrementAndCompensatedDoesNot						
 r099-03	A	Compensated pair holds the increments	Depends on no reassociation	none	docs/masking-field/rdr-099/precision.out	InstarLawTest#aSubHalfUlpIncrementAccumulatesInTheExactValueOfTheCompensatedPair						
@@ -125,7 +125,7 @@ r102-01	B	300 of 300 lists replay exactly, four runs	Rows are the time mean, not
 r102-02	B	FP32 run equals the earlier run in every cell	Checks the float move only	none								
 r102-03	B	Runs 1 to 3 hold 76 distinct lists; run 4 holds 221	Counting	none								
 r102-04	B	Zero cue and unlearned chunk perform nothing	Cannot fail at this row size	Unlearned row at mean size								
-r102-05	A	Stored row is the time mean, not eq 8's endpoint	The printed a2 = 1 was not re-verified by the reader	Read appendix A.5		ListStoreTest#theRowIsTheTimeMeanAndNotTheEndpointAtTheA2ThatEq8Prints						
+r102-05	A	The stored row is the time mean of Y, not eq 8's periodic endpoint at the printed a2 = 1: for lists of 2 to 5 items it equals the mean within 1e-6 and lies 0.08 to 0.17 below the endpoint; first-to-last ratio 10.2 against 2.0 at five items	The printed a2 = 1 was not re-verified by the reader	Read appendix A.5	docs/list-store-recall/mean-and-endpoint.tsv	ListStoreTest#theMeanAndTheEndpointOfListsOfTwoToFiveItems	deterministic					
 r102-06	E	Row does not depend on a2	Withdrawn by the erratum	none								
 r102-07	C	Read-back at full strength during store destroys replay (0 of 80)	Print gate strength not run	Store at f1 near 1e-3								
 r102-08	B	Cue input form does not change replay	Spike script	none								
@@ -168,7 +168,7 @@ vis-15	B	Gap of three links leaks	Bar is a 10% loss	none
 vis-16	B	127 of 138 within .10 (interim), 121 of 138 (default, cap 10,000)	See the list above	Both caps								
 vis-17	C	105 of 138 at the declared cap	Wall open at t = 2,500 on one display	none								
 vis-18	B	Order kept 17 of 17	Pairs over .05 apart only	none								
-vis-19	A	Removing the gate drops 24 of 24 to 0 of 24	none	none	docs/fillingin/capability-run.txt	FillingInCapabilityTest#declaredCapabilitiesAreScoredAndTheUngatedStageFailsF1						
+vis-19	A	With the lightness-contrast boundary, removing the gate (nu = 0) drops F1 from 21 of 24 to 0 of 24 (contrast kept at g = 0 from 0.981 to 0.104)	The test asserts only that the ungated count is below the gated one; the LAMINART boundary's 24 of 24 predates the solver corrections of 162c254 and has no assertion	none	docs/fillingin/capability-run.txt	FillingInCapabilityTest#declaredCapabilitiesAreScoredAndTheUngatedStageFailsF1	deterministic					
 readme-01	B	Role-kernel step 4.0x and 3.8x the fused step	One host; no assertion									
 readme-02	E	About 20 ms for a 600 ms simulation	Logs imply 41 ms or 10 ms									
 readme-03	B	About 240x to 290x faster than the dense sum (268x for the Hill term; 14x to 16x at 205 chunks); about 38,000 operations per step at 3,609 chunks	One fork, one shared host, no speed assertion. The 38,000 is an operation count (2 x 13,761 memberships + 3 x 3,609 chunks = 38,349, FactoredMaskPass.run), not a timing. Regraded 2026-12-16 by result-auditor (was E: the committed log came with the sentence in 2bfc8e1); README reworded from 'about 290x' (the best of four configurations) the same day.		docs/cartword/bench/p1-factored-masking.txt							

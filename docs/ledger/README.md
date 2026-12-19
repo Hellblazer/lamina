@@ -16,6 +16,18 @@ was made for this page; counts were recomputed from committed record files where
 
 A grade is about evidence. A grade of B does not say the result is wrong.
 
+## Gaps the build refuses
+
+`LedgerTest` fails the default build on two kinds of gap, with no exemptions. A scoreboard line in the top-level
+README or in `docs/README.md` may say "Met" only if `claims.tsv` binds it to ledger rows that are all graded A;
+a result that passes only on the data it was tuned on is written "In sample". A row graded A names a committed
+record in its `evidence` cell and a test that exists in its `test` cell. The gaps found when the ledger was built
+were held in an exemption file until 2026-12-19, when the last was closed and the file removed.
+
+To close a gap, either earn the grade or change the word. Earning it means committing the record or the test and
+having the result-auditor grade the row; the session that produced the result does not grade it. A grade is never
+raised to make a scoreboard line pass.
+
 ## Registered results
 
 Since RDR-106, a seeded result that may be graded A is a registered decision. Its registration is a file under
@@ -160,7 +172,7 @@ README wording: "picks the chunk for a list among thousands" is wider than the 1
 | RDR-097 outcome: not found | D | See the list above | Stability check |
 | W kernels cause the row asymmetry | E | Retracted | none |
 | W- x0.2 closes the spread | E | Bar changed after data | Line-presence measure |
-| W- x0.2 breaks flanker facilitation (-.032 against +.076) | A | none | none |
+| From rest, W- x0.2 breaks flanker facilitation (G1 -.032 against the printed model's +.076); from probe start 1 it does not (+.158) | A | none | none |
 | No setting meets the attention criteria | D | Attention never isolated at the printed peak | As above |
 | Every setting holds a stable spread state from probe starts | B | Three starts per stimulus | More starts |
 | C1 stable rest and C2a completion at core5-cg4, 12 of 12 | B | The search that chose the setting scored these | Fresh seeds, new start family |
@@ -170,7 +182,7 @@ README wording: "picks the chunk for a list among thousands" is wider than the 1
 | C2b on c2b4: met | B | See the list above | Seeds 2002 to 2005 |
 | Six orientation planes lose everything | E | Withdrawn for three code defects; rerun queued; RDR-101 still cites it | Rerun on the fixed build |
 | C2b reversal explained by lattice and footprint | D | Argument from pixel counts on the defective readout | Rerun on the fixed readout |
-| Older sequential rules over-spent alpha; 15 passes become undecided | A | none | Collect samples |
+| Under alpha spending, 15 recorded MET blocks rescore as UNDECIDED and 4 stay MET (14 distinct runs: g11n125's C2a is recorded twice) | A | The older rules' over-spent rates (.036 and .042 against .025) are asserted by LaminartSequentialRulesTest and are not on record | Collect samples |
 | K=2 stability eigenvalue "decided" | E | Reversed: read below FP32 resolution | none |
 | Prime alone stays below threshold | B | No assertion; at the latched gain | Gains 2 and 8 |
 | Unmatched bar's layer 4 falls 2.1% | B | No assertion; at the latched gain | As above, asserted |
@@ -184,7 +196,7 @@ README wording: "picks the chunk for a list among thousands" is wider than the 1
 | Eqs 20, 21 cannot cancel one-sided horizontal input | D | Arithmetic, not run | Run it |
 | Fig 1c suppression ten times the paper's | D | Paper value is a digitisation | Re-digitise |
 | Step cost .86 ms and 2.68 ms | B | One host | Repeat |
-| Contour readouts read only an element's own pixels (defect) | A | none | none |
+| Before b613446 the contour readouts took a luminance-weighted mean over an element's own pixels; a 4 x 2 bar's aligned-plane boundary response lies on the rows beside it (production lattice: 91% in the footprint, 5% on the pixels), so the own-pixel mean reads 0.0098 against the footprint's 0.0598 (continuum 0.0326 against 0.0675) | A | The old readout is removed code and no test runs it; the record's pixel mean equals it only for a uniform aligned bar | none |
 
 The readout defect undermines every C2b number taken before commit b613446, and nothing checks whether the matching
 probes are affected. README wording: "Met" sits beside two unreproduced figures and a stimulus redesigned after a
@@ -234,7 +246,7 @@ means nothing after learning.
 | FP32 run equals the earlier run in every cell | B | Checks the float move only | none |
 | Runs 1 to 3 hold 76 distinct lists; run 4 holds 221 | B | Counting | none |
 | Zero cue and unlearned chunk perform nothing | B | Cannot fail at this row size | Unlearned row at mean size |
-| Stored row is the time mean, not eq 8's endpoint | A | The printed a2 = 1 was not re-verified by the reader | Read appendix A.5 |
+| The stored row is the time mean of Y, not eq 8's periodic endpoint at the printed a2 = 1: for lists of 2 to 5 items it equals the mean within 1e-6 and lies 0.08 to 0.17 below the endpoint; first-to-last ratio 10.2 against 2.0 at five items | A | The printed a2 = 1 was not re-verified by the reader | Read appendix A.5 |
 | Row does not depend on a2 | E | Withdrawn by the erratum | none |
 | Read-back at full strength during store destroys replay (0 of 80) | C | Print gate strength not run | Store at f1 near 1e-3 |
 | Cue input form does not change replay | B | Spike script | none |
@@ -290,7 +302,7 @@ record exists.
 | 127 of 138 within .10 (interim), 121 of 138 (default, cap 10,000) | B | See the list above | Both caps |
 | 105 of 138 at the declared cap | C | Wall open at t = 2,500 on one display | none |
 | Order kept 17 of 17 | B | Pairs over .05 apart only | none |
-| Removing the gate drops 24 of 24 to 0 of 24 | A | none | none |
+| With the lightness-contrast boundary, removing the gate (nu = 0) drops F1 from 21 of 24 to 0 of 24 (contrast kept at g = 0 from 0.981 to 0.104) | A | The test asserts only that the ungated count is below the gated one; the LAMINART boundary's 24 of 24 predates the solver corrections of 162c254 and has no assertion | none |
 
 ## README and scoreboard claims
 

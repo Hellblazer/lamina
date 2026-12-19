@@ -183,6 +183,7 @@ class ListStoreTest {
                            {.316563, .222916, .145408, .082114, .030986}};
         double[][] end = {{.311897, .216013}, {.361713, .296465, .211120}, {.389208, .334925, .280406, .206262},
                           {.399619, .353686, .308894, .265474, .201807}};
+        var report = new java.util.ArrayList<String>(java.util.List.of("length\titem\tstored\tmean_of_Y\tendpoint_at_a2_1"));
         for (int k = 0; k < LISTS.length; k++) {
             int[] list = LISTS[k];
             var w = new ListStore.Window(0, 5.0 * list.length);
@@ -190,6 +191,7 @@ class ListStoreTest {
             double[] m = meanOf(y), e = endpointOf(y, ListParseParams.OUTSTAR_RATE, SPU);
             float[] stored = new ListStore(ITEMS).fixedPoint(list, w, SPU); // what the store writes, for every length
             for (int n = 0; n < list.length; n++) {
+                report.add(String.format(java.util.Locale.ROOT, "%d\t%d\t%.6f\t%.6f\t%.6f", list.length, n + 1, stored[list[n]], m[list[n]], e[list[n]]));
                 assertEquals(mean[k][n], stored[list[n]], 5e-4, "the stored row is the mean, length " + list.length + " item " + n);
                 assertEquals(m[list[n]], stored[list[n]], 2e-4, "the stored row is the mean of the production Y, length " + list.length + " item " + n);
                 assertEquals(mean[k][n], m[list[n]], 5e-4, "mean, length " + list.length + " item " + n);
@@ -203,6 +205,15 @@ class ListStoreTest {
             if (list.length == 5) {
                 assertEquals(10.2, rm, .1);
                 assertEquals(2.0, re, .05);
+            }
+        }
+        // the record of ledger row r102-05: rewrite it with -Dliststore.out=docs/list-store-recall/mean-and-endpoint.tsv
+        String out = System.getProperty("liststore.out");
+        if (out != null) {
+            try {
+                java.nio.file.Files.write(java.nio.file.Path.of(out), report);
+            } catch (java.io.IOException x) {
+                throw new java.io.UncheckedIOException(x);
             }
         }
     }

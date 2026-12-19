@@ -15,17 +15,19 @@ The API is not yet stable.
 
 | Capability | Circuit | Verdict | Record |
 | --- | --- | --- | --- |
-| Groups dots into contours, completes a line across a gap, lets attention enhance a target | LAMINART (Raizada and Grossberg 2001) | Met (two orientations, five settings changed from the paper) | [`docs/laminart`](docs/laminart) |
-| Fills brightness in up to a boundary and stops at it | Surface filling-in (Fang and Grossberg 2009) on LAMINART's boundary | Met | [`docs/fillingin`](docs/fillingin) |
+| Groups dots into contours, completes a line across a gap, lets attention enhance a target | LAMINART (Raizada and Grossberg 2001) | Partly met (two orientations, five settings changed from the paper; in sample; the ledger grades the attention result E) | [`docs/laminart`](docs/laminart) |
+| Fills brightness in up to a boundary and stops at it | Surface filling-in (Fang and Grossberg 2009) on LAMINART's boundary | In sample | [`docs/fillingin`](docs/fillingin) |
 | Discounts the illuminant, anchors white, shows simultaneous contrast | Lightness front end (Hong and Grossberg 2004) | Partly met | [`docs/lightness`](docs/lightness) |
 | Holds a list in working memory and recalls it in order | LIST PARSE (Grossberg and Pearson 2008) | Partly met | [`docs/list-parse`](docs/list-parse) |
 | Picks the chunk for a list among thousands | KG14 masking field (Kazerounian and Grossberg 2014) | Partly met | [`docs/masking-field`](docs/masking-field) |
-| Learns a chunk for each list from untrained weights | KG14 with ART search | Met (205 lists) | [`docs/masking-field`](docs/masking-field) |
-| Stores a list under its chunk and replays it from the chunk alone | KG14 into LIST PARSE layer 6, motor replay | Met (300 of 300 lists) | [`docs/list-store-recall`](docs/list-store-recall) |
+| Learns a chunk for each list from untrained weights | KG14 with ART search | In sample (205 lists) | [`docs/masking-field`](docs/masking-field) |
+| Stores a list under its chunk and replays it from the chunk alone | KG14 into LIST PARSE layer 6, motor replay | In sample (300 of 300 lists) | [`docs/list-store-recall`](docs/list-store-recall) |
 | Recognizes words and restores a phoneme masked by noise | cARTWORD (Grossberg and Kazerounian 2011) | Partly met | [`docs/cartword`](docs/cartword) |
 
 "Partly met" means some of the circuit's tests pass and some do not; the [scoreboard](docs/README.md) says
-which. Current work: resonance between the list chunks and working memory
+which. "In sample" means the result passes on the data it was tuned or chosen on and has not been confirmed
+on data held back from that work. "Met" is used only where the [results ledger](docs/ledger/README.md) grades
+the claim A, and the build fails otherwise. Current work: resonance between the list chunks and working memory
 ([RDR-103](docs/rdr/RDR-103-laminar-resonance-between-list-chunks-and-working-memory.md)).
 
 ## The circuit
