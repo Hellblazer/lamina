@@ -888,7 +888,7 @@ and `ListRecall` are not changed, so `theFieldDoesNotDependOnLayer6` keeps guard
 `ResonantListStudy` (test package, modes `b2`, `calibrate`, `bar` with an arm, and `probe`), and the prefix-pair draw. The reduced versions of (a) and
 (c) go into the default suite.
 
-### Phase 3: comparison and calibration (seeds 11 to 18)
+### Phase 3 (CLOSED, 2026-12-19): comparison and calibration (seeds 11 to 18)
 
 #### Step 1: criterion (b), reading b2
 
