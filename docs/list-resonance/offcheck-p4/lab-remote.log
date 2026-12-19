@@ -1,0 +1,9 @@
+lab-remote: auto: hellmini (chas 4/60 threads 10G free warm; hellmini 12/12 threads 14G free warm; lab-m runs as lab-mac-m there)
+lab-remote: 3386 files, 0 of them untracked
+lab-remote: hellmini lab-mac-m in lab-remote/dyad-7dc0d3b4: bash docs/list-resonance/run.sh offcheck-p4 8 offcheck
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/Volumes/Bulk/caches/hhildebrand/mvnhome/wrapper/dists/apache-maven-3.9.10/e5402a93/lib/guice-5.1.0-classes.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner
+WARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release
+offcheck: the first three draws equal run 3's
+done

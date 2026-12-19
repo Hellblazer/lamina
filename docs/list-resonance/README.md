@@ -399,3 +399,17 @@ equals the same run with the gate option off ([`probe-grid2/controls.txt`](probe
 T4 is a result about this circuit at its calibrated gains (g_X = .021125), on 17 calibration pairs at n = 6, read 10 units after the final item's
 onset. The diagnostics above describe how L is suppressed at delay 0, but no intervention has established the cause of the missing takeover, and `gain2`
 leaves open how much of it comes from the calibrated gain. The outcome closes the transfer question for RDR-103; a further lever is a new RDR.
+
+### Phase 4 controls at the scored revision (lamina-uii.1.6.1)
+
+The scored revision is fca7791. Every Phase 4 run is launched from a checkout at that commit, and its `host.txt` must name it.
+
+| Control | Result at fca7791 | Record |
+| --- | --- | --- |
+| Every option off, the first 3 bar draws against RDR-102's run 3 | Equal at seeds 100, 101 and 102 | [`offcheck-p4/`](offcheck-p4/offcheck.txt), hellmini, 2026-12-19 |
+| C1 bit-identical to the gate option off, and the circuit with every option off equal to RDR-102's recall (`ResonantListTest`) | 26 tests pass, none skipped | Default suite |
+| KG14 bit identity and the list store (`Kg14BitIdentityTest`, `ListStoreTest`) | 1 and 20 tests pass, none skipped | Default suite |
+
+The off check compares each seed's whole row of `draws.tsv` as text with run 3's and writes only the verdict, so there is no separate `draws.tsv`: the
+rows are the first three of `docs/list-store-recall/run3/draws.tsv`. Run 3 was made on chas (x86_64) and this check on an arm64 Mac with another JVM, and
+the rows are still equal. `Kg14Params.LIST_CAP` is 5 at fca7791 and at run 3's revision 639fe00.
