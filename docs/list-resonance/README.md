@@ -380,9 +380,9 @@ criterion.
 | Run | Date | What it found |
 | --- | --- | --- |
 | [`latency2/`](latency2/score.txt) | 2026-12-16 | Readouts to +50 at delays 0, 2 and 8: at most 2 of 17 pairs pass at any time |
-| [`suppress1/`](suppress1/score.txt) | 2026-12-16 | At delay 0, in the 8 pairs where P leads at onset under G, P's masking buries L, which takes over 43.7 to 48.1 units after onset |
+| [`suppress1/`](suppress1/score.txt) | 2026-12-16 | At delay 0, in the 8 pairs where P leads at onset under G, P's masking buries L. L first leads 43.7 to 48.1 units after onset, and by +60 it has held a lead for 5 units in 2 of the 8 (`takeL` and `takeLsust`, [`prefix1/`](prefix1/score.txt)) |
 | [`prefix1/`](prefix1/score.txt) | 2026-12-17 | Those 8 pairs are the ones with a 15-unit prefix; prefix length is confounded with the items |
-| [`spike-gt/`](spike-gt/score.txt) | 2026-12-17 | A .2 threshold on the read-back removes that burial, and also G's earlier L lead on the 10-unit prefixes |
+| [`spike-gt/`](spike-gt/score.txt) | 2026-12-17 | On 5 of the pairs, a .2 threshold on the read-back removes that burial, and also G's earlier L lead on the 10-unit prefixes |
 | [`gain1/`](gain1/WITHDRAWN.md) | 2026-12-17 | Withdrawn unscored |
 | [`gain2/`](gain2/RESULT.md) | 2026-12-17 | Both expectations fail; at twice the calibrated gain G holds 18 of 80 lists against 6 without read-back |
 
