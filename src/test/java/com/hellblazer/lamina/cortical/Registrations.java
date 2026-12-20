@@ -16,6 +16,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.SplittableRandom;
 import java.util.TreeMap;
+import java.util.TreeSet;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
@@ -94,7 +95,7 @@ final class Registrations {
             int n = 0;
             for (int i = 1; i <= rounds(); i++) {
                 String o = one("## Round " + i, "outcome");
-                n += o != null && o.startsWith("void") ? 0 : 1;
+                n += o != null && VOID.contains(o) ? 0 : 1;
             }
             return n;
         }
@@ -116,10 +117,48 @@ final class Registrations {
             return null;
         }
 
-        /** Whether round {@code i}'s section says the round passed: an outcome that names a pass and no failure, and is not void. */
-        boolean passed(int i) {
-            String o = one("## Round " + i, "outcome");
-            return o != null && !o.startsWith("void") && !o.contains("fail") && o.contains("pass");
+        /** The registered decision's family, independent of candidate aliases and their ordering. */
+        Set<String> claimKeys() {
+            var keys = new TreeSet<String>();
+            for (String claim : all(S1, "claim")) {
+                String key = claimKey(claim.split("\\s*\\|\\s*", -1));
+                if (key != null) {
+                    keys.add(key);
+                }
+            }
+            return keys;
+        }
+
+        /** Complete non-void summary keyed by candidate alias. An empty map is never a valid decision. */
+        Map<String, Boolean> outcomes(int round) {
+            String outcome = one("## Round " + round, "outcome");
+            if (outcome == null || VOID.contains(outcome)) return Map.of();
+            var results = new TreeMap<String, Boolean>();
+            for (String entry : outcome.split(",", -1)) {
+                String[] fields = entry.strip().split("\\s+");
+                if (fields.length != 2 || !(fields[1].equals("pass") || fields[1].equals("fail"))
+                        || results.putIfAbsent(fields[0], fields[1].equals("pass")) != null) {
+                    return Map.of();
+                }
+            }
+            return results.keySet().equals(new HashSet<>(claimIds())) ? results : Map.of();
+        }
+
+        boolean reportsSubset() {
+            return decisionLevel(one(S1, "q")) != null;
+        }
+
+        /** BY decisions report a subset. Without BY every bar must hold. Return durable keys, never aliases. */
+        Set<String> passedKeys(int round) {
+            var results = outcomes(round);
+            if (results.isEmpty() || (!reportsSubset() && results.containsValue(false))) return Set.of();
+            var keys = new TreeSet<String>();
+            for (String claim : all(S1, "claim")) {
+                String[] fields = claim.split("\\s*\\|\\s*", -1);
+                String key = claimKey(fields);
+                if (key != null && Boolean.TRUE.equals(results.get(fields[0]))) keys.add(key);
+            }
+            return keys;
         }
     }
 
@@ -300,7 +339,7 @@ final class Registrations {
     private record ClaimText(String study, String kind, String statement, String nullEffect) {}
     private record ClaimLocation(String registration, String key) {}
 
-    /** Each attempted round, including a void, spends one slot for every claim in its registration. */
+    /** Each round, including a void, spends one slot at the original error levels and with the original BY family. */
     static List<String> checkClaimRegistrations(Path dir) throws IOException {
         var problems = new ArrayList<String>();
         var byText = new LinkedHashMap<ClaimText, ClaimLocation>();
@@ -308,7 +347,6 @@ final class Registrations {
         for (Path file : registrationFiles(dir)) {
             String name = file.getFileName().toString();
             var r = parse(name.substring(0, name.length() - 3), Files.readString(file));
-            var counted = new HashSet<String>();
             for (String claim : r.all(S1, "claim")) {
                 String[] fields = claim.split("\\s*\\|\\s*", -1);
                 String key = r.claimKey(fields);
@@ -321,25 +359,60 @@ final class Registrations {
                     problems.add("same claim in " + earlier.registration() + " and " + r.id()
                                  + " uses different ledger row ids: " + earlier.key() + " and " + key);
                 }
-                if (r.rounds() > 0 && r.k() != null && counted.add(key)) {
+            }
+            if (r.rounds() > 0 && r.k() != null) {
+                for (String key : r.claimKeys()) {
                     byClaim.computeIfAbsent(key, ignored -> new ArrayList<>()).add(r);
                 }
             }
         }
         for (var claim : byClaim.entrySet()) {
             var attempted = claim.getValue();
+            if (attempted.size() == 1) {
+                continue;
+            }
+            String label = "claim " + claim.getKey() + ": ";
             var caps = attempted.stream().map(Registration::k).distinct().sorted().toList();
             if (caps.size() > 1) {
-                problems.add("claim " + claim.getKey() + ": different K values across registrations with rounds: " + caps);
+                problems.add(label + "different K values across registrations with rounds: " + caps);
             }
             long rounds = attempted.stream().mapToLong(Registration::rounds).sum();
             int cap = caps.getFirst();
-            if (attempted.size() > 1 && rounds > cap) {
-                problems.add("claim " + claim.getKey() + ": " + rounds + " round sections across registrations, more than K = " + cap
+            if (rounds > cap) {
+                problems.add(label + rounds + " round sections across registrations, more than K = " + cap
                              + " (" + attempted.stream().map(Registration::id).toList() + ")");
+            }
+            for (String parameter : List.of("alpha", "q")) {
+                var levels = attempted.stream().map(r -> r.one(S1, parameter)).map(Registrations::canonicalLevel).distinct().toList();
+                if (levels.size() > 1) {
+                    problems.add(label + "different " + parameter + " values across registrations with rounds: " + levels);
+                }
+            }
+            var families = attempted.stream().filter(r -> decisionLevel(r.one(S1, "q")) != null)
+                                    .map(Registration::claimKeys).distinct().toList();
+            if (families.size() > 1) {
+                problems.add(label + "different BY families across registrations with rounds: " + families);
             }
         }
         return problems;
+    }
+
+    private static java.math.BigDecimal decisionLevel(String text) {
+        if (text == null) {
+            return null;
+        }
+        try {
+            var level = new java.math.BigDecimal(text);
+            double executable = level.doubleValue();
+            return executable > 0 && executable < 1 ? level : null;
+        } catch (NumberFormatException e) {
+            return null;
+        }
+    }
+
+    private static String canonicalLevel(String text) {
+        var level = decisionLevel(text);
+        return level == null ? text : level.stripTrailingZeros().toString();
     }
 
     static void structure(Registration r, List<String> out) {
@@ -394,15 +467,11 @@ final class Registrations {
                 out.add("ledger row id " + key + " is used twice");
             }
         }
-        String alphaText = r.one(S1, "alpha");
-        if (alphaText != null) {
-            try {
-                double alpha = Double.parseDouble(alphaText);
-                if (!(alpha > 0 && alpha < 1)) {
-                    out.add("alpha " + alpha + " is not in (0, 1)");
-                }
-            } catch (NumberFormatException e) {
-                out.add("alpha does not parse: " + alphaText);
+        for (String parameter : List.of("alpha", "q")) {
+            String value = r.one(S1, parameter);
+            boolean noBy = parameter.equals("q") && "-".equals(value);
+            if (value != null && !noBy && decisionLevel(value) == null) {
+                out.add(parameter + " " + value + " is not in (0, 1)");
             }
         }
         Integer k = r.k();
@@ -519,7 +588,7 @@ final class Registrations {
             if (outcome == null || r.one(round, "earlier-rounds") == null) {
                 out.add("round " + i + " has no outcome or no earlier-rounds line");
             }
-            if (outcome != null && outcome.startsWith("void")) {
+            if (outcome != null && outcome.startsWith("void:")) {
                 if (!VOID.contains(outcome)) {
                     out.add("round " + i + " outcome \"" + outcome + "\" is not one of " + VOID);
                 }
@@ -527,6 +596,9 @@ final class Registrations {
                     out.add("round " + i + " is void but names a run record");
                 }
                 continue;
+            }
+            if (r.outcomes(i).isEmpty()) {
+                out.add("round " + i + " needs one outcome per candidate, each <id> pass or <id> fail, separated by commas");
             }
             String expected = "docs/ledger/confirmations/" + r.id() + "/round-" + i + ".md";
             if (!expected.equals(rec) || !Files.exists(root.resolve(expected))) {

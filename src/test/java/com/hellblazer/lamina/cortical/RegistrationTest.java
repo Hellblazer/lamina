@@ -81,6 +81,65 @@ class RegistrationTest {
     }
 
     @Test
+    void aSpentRoundFixesAlphaAndQEvenWithTheSameK(@TempDir Path dir) throws IOException {
+        var repo = Repo.init(dir);
+        String original = s1("abc1234", 2, "1000-1015", "").replace("q: -", "q: 0.1");
+        String retry = DIR.resolve("retry.md").toString();
+        String spent = "## Round 1\noutcome: void: seed lost\nearlier-rounds: none\n";
+        repo.write(REG, original + spent);
+
+        repo.write(retry, original.replace("alpha: 0.05", "alpha: 0.10").replace("q: 0.1", "q: 0.2"));
+        assertEquals(List.of(), Registrations.checkClaimRegistrations(dir.resolve(DIR)), "an unused draft spends no budget");
+        repo.write(retry, Files.readString(dir.resolve(retry)) + spent);
+        var problems = Registrations.checkClaimRegistrations(dir.resolve(DIR));
+        assertTrue(problems.stream().anyMatch(p -> p.contains("claim result-1: different alpha values")), problems.toString());
+        assertTrue(problems.stream().anyMatch(p -> p.contains("claim result-1: different q values")), problems.toString());
+
+        repo.write(retry, original.replace("q: 0.1", "q: -") + spent);
+        problems = Registrations.checkClaimRegistrations(dir.resolve(DIR));
+        assertTrue(problems.stream().anyMatch(p -> p.contains("claim result-1: different q values")), problems.toString());
+
+        repo.write(retry, original.replace("alpha: 0.05", "alpha: .050").replace("q: 0.1", "q: 1e-1") + spent);
+        assertEquals(List.of(), Registrations.checkClaimRegistrations(dir.resolve(DIR)));
+    }
+
+    @Test
+    void retriesCannotSplitOrReplaceMembersOfASpentByFamily(@TempDir Path dir) throws IOException {
+        var repo = Repo.init(dir);
+        String first = s1("abc1234", 2, "1000-1015", "").replace("q: -", "q: 0.1");
+        String c1 = "claim: c1 | count | recognizes more than half | null p <= 0.5 | result-1\n";
+        String c2 = "claim: c2 | count | a second candidate | null p <= 0.5 | result-2\n";
+        String joint = first.replace(c1, c1 + c2);
+        String spent = "## Round 1\noutcome: void: range exhausted\nearlier-rounds: none\n";
+        String retry = DIR.resolve("retry.md").toString(), otherRetry = DIR.resolve("retry-other.md").toString();
+        repo.write(REG, joint + spent).write(retry, first + spent).write(otherRetry, first.replace(c1, c2) + spent);
+        var problems = Registrations.checkClaimRegistrations(dir.resolve(DIR));
+        assertTrue(problems.stream().anyMatch(p -> p.contains("claim result-1: different BY families")), problems.toString());
+        assertTrue(problems.stream().anyMatch(p -> p.contains("claim result-2: different BY families")), problems.toString());
+
+        repo.write(otherRetry, joint);
+        repo.write(retry, joint.replace("result-2", "result-3").replace("a second candidate", "a third candidate") + spent);
+        problems = Registrations.checkClaimRegistrations(dir.resolve(DIR));
+        assertTrue(problems.stream().anyMatch(p -> p.contains("claim result-1: different BY families")), problems.toString());
+
+        repo.write(retry, joint.replace(c1 + c2, c2.replace("c2 |", "new2 |") + c1.replace("c1 |", "new1 |")) + spent);
+        assertEquals(List.of(), Registrations.checkClaimRegistrations(dir.resolve(DIR)));
+    }
+
+    @Test
+    void qIsADecisionLevelOrTheNoByMarker(@TempDir Path dir) throws IOException {
+        var repo = Repo.init(dir);
+        String draft = s1("abc1234", 2, "1000-1015", "");
+        repo.write(REG, draft.replace("q: -", "q: 0.1"));
+        assertEquals(List.of(), repo.text());
+        for (String q : List.of("0", "1", "NaN", "disabled", "1e-400", "0.99999999999999999999")) {
+            repo.write(REG, draft.replace("q: -", "q: " + q));
+            var problems = repo.text();
+            assertTrue(problems.stream().anyMatch(p -> p.contains(": q ")), problems.toString());
+        }
+    }
+
+    @Test
     void newClaimLinesRequireUniqueValidLedgerIds(@TempDir Path dir) throws IOException {
         var r = Repo.init(dir);
         String draft = s1("abc1234", 2, "1000-1015", "");
@@ -435,6 +494,16 @@ class RegistrationTest {
         var r = g.repo();
         r.write(REG, r.body() + round(2)).write("docs/ledger/confirmations/r1/round-2.md", record(2, SEED2, "auditor", g.code(), g.scorer(), firstDraws(SEED2, 2)));
         assertTrue(r.says("more than K = 1"), r.check().toString());
+    }
+
+    @Test
+    void outcomesMustNameEachCandidateExactlyOnce(@TempDir Path dir) throws IOException {
+        var repo = good(dir).repo();
+        String original = repo.body();
+        for (String outcome : List.of("c1 pass, c1 fail", "c10 pass", "c1 pass, c2 fail", "c1 passed", "c1 pass,")) {
+            repo.write(REG, original.replace("outcome: c1 pass", "outcome: " + outcome));
+            assertTrue(Registrations.check(dir, dir.resolve(REG), null).stream().anyMatch(s -> s.contains("one outcome per candidate")), outcome);
+        }
     }
 
     @Test
