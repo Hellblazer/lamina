@@ -28,5 +28,6 @@ while read -r _local_ref local_rev _remote_ref remote_rev; do
         echo >&2 "ledger-pre-push: check out the ledger records being pushed before verifying archive references"
         exit 1
     fi
-    "$root/scripts/audit-archive" check
+    # A linked checkout can supply GIT_DIR alone. Preserve its root across the checker's git -C scripts.
+    GIT_WORK_TREE="$root" "$root/scripts/audit-archive" check
 done
