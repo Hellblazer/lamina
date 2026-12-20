@@ -66,9 +66,10 @@ run-record: docs/ledger/confirmations/<id>/round-1.md
 outcome: <candidate id> pass or <candidate id> fail, one entry per candidate separated by commas
 earlier-rounds: <none, or each earlier round of the same claims as registration-id/round-k with its outcome>
 
-List every candidate exactly once. With a numeric q, each passing candidate can be reported. With q set to
+List every candidate exactly once. With a numeric q, record each passing candidate. With q set to
 `-`, all candidates must pass together. A row for a passed decision cites its own round's run record and uses a passing
-candidate's reserved ledger id, including when the grade held is below A.
+candidate's reserved ledger id, including when the grade held is below A. A repeated BY passer cites a round
+holding the weakest grade for that key in its family. Keep the grade records of all passing rounds.
 
 A round that cannot run is recorded with no run-record line and the outcome `void: seed lost` or
 `void: range exhausted`; it counts toward K.

@@ -97,8 +97,9 @@ data before your round has run.
    when creating or updating that ledger row, and sets the grade, registration and run record to match.
    `LedgerTest` checks that the row cites the correct round, uses a passing candidate's reserved id and carries the grade held.
    A BY retry for a failed sibling can repeat a pass. Keep a grade file for each passing round. A repeated
-   passer has one ledger row across the same family, even across registrations. Compare its grade with the
-   grade held for the round it cites. The other round keeps its own grade file and run record.
+   passer has one ledger row across the same family, even across registrations. Cite a round holding the
+   weakest grade for that key and carry that grade. A stronger result for the same key in another round
+   cannot replace it. Check every passing key separately, including when several pass in the same round.
 
 ### Full grading transcripts
 
