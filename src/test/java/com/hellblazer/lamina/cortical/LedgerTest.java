@@ -510,10 +510,14 @@ class LedgerTest {
         String base = "docs/ledger/confirmations/r1/round-1";
         Files.writeString(root.resolve(base + "-grade.md"), pairedGradeB());
         Row first = new Row("x-1", "B", "claim", "", "", "count", "r1", base + ".md", "", "");
+        var missing = ungraded(root, Map.of("x-1", first));
+        assertTrue(missing.stream().anyMatch(s -> s.contains("no ledger row names registration r1") && s.endsWith("for x-2")), missing.toString());
+        Row second = new Row("x-2", "B", "claim", "", "", "count", "r1", base + ".md", "", "");
+        assertEquals(List.of(), ungraded(root, Map.of("x-1", first, "x-2", second)));
         for (String grade : List.of("A", "B", "C", "D", "E")) {
             for (String path : List.of("", "docs/ledger/confirmations/r2/round-1.md")) {
                 Row extra = new Row("x-2", grade, "claim", "", "", grade.equals("A") ? "deterministic" : "count", "r1", path, "", "");
-                assertTrue(ungraded(root, Map.of("x-1", first, "x-2", extra)).stream().anyMatch(s -> s.contains("x-2") && s.contains("run record")));
+                assertTrue(ungraded(root, Map.of("x-1", first, "x-2", extra)).stream().anyMatch(s -> s.contains("ledger row x-2 names no passing run record")));
                 assertTrue(gradeA(root, extra).stream().anyMatch(s -> s.contains("names no run record")));
             }
         }
@@ -605,6 +609,7 @@ class LedgerTest {
         for (String name : List.of("failed-control", "void-control")) {
             registered(root, name + " pass");
             Files.writeString(file, Files.readString(file).replace("claim: c1", "claim: " + name));
+            assertEquals(1, Registrations.parse("r1", Files.readString(file)).ran());
             assertEquals(List.of(), gradeA(root, row("x-1", "count", "r1", "docs/ledger/confirmations/r1/round-1.md", "", "")));
         }
     }
