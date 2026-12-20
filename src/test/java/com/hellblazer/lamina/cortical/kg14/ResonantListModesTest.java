@@ -1479,12 +1479,15 @@ class ResonantListModesTest {
     @Test
     void aFailedHeldOutCheckStopsPhase3AndNoStaleGainIsLeftBehind(@TempDir Path out) throws Exception {
         Files.writeString(out.resolve("gx.txt"), "0.5\n");
+        // This fixture reaches half of x on the sweep (1 of 2) and falls below half on the held-out draw (0 of 2).
         var e = assertThrows(ResonantListModes.HeldOutFailed.class,
-                             () -> ResonantListModes.calibrate(out, 6, 3, new int[] {1}, new int[] {13}, new double[] {1e-9}, 1, recall()));
+                             () -> ResonantListModes.calibrate(out, 5, 2, new int[] {1}, new int[] {3}, new double[] {.5}, 1, recall()));
         assertTrue(e.getMessage().contains("Phase 3 stops"), e.getMessage());
         assertTrue(!Files.exists(out.resolve("gx.txt")), "the stale gx.txt is gone");
         assertTrue(Files.exists(out.resolve("calibrate.txt")) && Files.exists(out.resolve("heldout-lists.tsv")), "the record is written before the stop");
-        assertTrue(Files.readString(out.resolve("calibrate.txt")).contains("NO, Phase 3 stops"));
+        String text = Files.readString(out.resolve("calibrate.txt"));
+        assertTrue(text.contains("with 1 recognized settled") && text.contains("0 of 2 lists recognized through X settled"), text);
+        assertTrue(text.contains("NO, Phase 3 stops"));
     }
 
     // ------------------------------------------------------------------ lamina-c5b: three reported-only controls
