@@ -1,0 +1,12 @@
+lab-remote: identity work register constantine:96436:1797737344 failed: nx did nothing (ppid 96434): no identity is bound to this process: nothing registered
+lab-remote: 3386 files, 0 of them untracked
+lab-remote: chas lab-m in lab-remote/lamina-a2-beb6d3c0: env GX=0.021125 bash docs/list-resonance/run.sh a2 8 bar-a2
+lab-run: waiting for a lab-m grant on chas (5s); the host is full: needs 16G/8c, free 3/115G 0/60c; held by hand lab-m 16G/8c, CI nexus-lab-6c18g 14G/6c, hand lab-m--pytest-targeted 12G/8c, CI conexus-lab-4c8g 5G/4c, CI nexus-lab-6c18g 14G/6c, CI nexus-lab-6c18g 14G/6c, CI nexus-lab-6c18g 14G/6c, CI nexus-lab-16c16g 22G/16c; 0 hand request(s) ahead; smaller requests that arrive later and fit take free room before this one, and there is no bound on how many; asking for a smaller class would go sooner
+lab-run: waiting is expected; do not cancel (a request that is asked again goes to the back). CI goes first: hand runs queue behind it, and CI runners are dispatched ahead of every hand request. labd holds CI for this request once it has waited 10 minutes (hand_hold_after_s), until it is placed
+lab-run: granted after 49s
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/home/nxtest/.m2/wrapper/dists/apache-maven-3.9.10/e5402a93/lib/guice-5.1.0-classes.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner
+WARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release
+lab-remote: interrupted (exit 130)
+lab-remote: identity work done constantine:96436:1797737344 failed (try 1 of 2): nx did nothing (ppid 96434): no identity is bound to this process: nothing registered; register had failed too, so there may be no row

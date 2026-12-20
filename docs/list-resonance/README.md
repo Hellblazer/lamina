@@ -417,7 +417,7 @@ the rows are still equal. `Kg14Params.LIST_CAP` is 5 at fca7791 and at run 3's r
 ### Criterion (a), arm a1 (lamina-uii.1.6.2)
 
 Arm a1 holds. The rule stops MET at block 3 with 300 of 300 lists exact, and nothing performs in either absent check. Gates on, loop closed, rows from
-RDR-102's default store, g_X = .021125, seeds 100 to 129, rev fca7791, chas, 2026-12-19. Arm a2 is still running and has no result here.
+RDR-102's default store, g_X = .021125, seeds 100 to 129, rev fca7791, chas, 2026-12-19. Arm a2 is the next section.
 
 | Reading | Result |
 | --- | --- |
@@ -445,3 +445,51 @@ the verdict ([`a1/loop-effect/`](a1/loop-effect/seed11-time.txt)). Against the o
 .80, and layer 6 by at most .34, and all 35 perform the same items. In the two cues of seed 11 followed over time, the cued chunk settles near .25 where the open
 loop holds it at .96, and the largest item level in layer 6 ends at .46 against .80, with the item order kept. The loop closed without gates
 changes the cued chunk by at most 1.3e-5 and leaves layer 6 unchanged, so nearly all of the effect needs the gates.
+
+### Criterion (a), arm a2, and criterion (b)'s b1 bar (lamina-uii.1.6.3)
+
+Arm a2 holds, and so does criterion (b) on b1. The rule stops MET at block 3 with 300 of 300 lists exact, nothing performs in either absent check, and
+all 650 stored rows pass the off-list bound and the gradient check. Gates on, loop closed, rows from the b1 store, g_X = .021125, seeds 100 to 129, rev
+fca7791, 2026-12-19 and 2026-12-20.
+
+| Reading | Result |
+| --- | --- |
+| Stopping look | Block 3 of at most 10, MET |
+| Lists exact | 300 of 300, Wilson [.959, 1.000] at z 3.582 |
+| M = 0 cues that perform | 0, over the 650 committed chunks cued |
+| Unlearned chunks that perform | 0 of 30 draws |
+| b1 rows with an off-list tap above 1e-2 of the row's largest | 0 of 650 |
+| Lists whose on-list gradient differs from the default row's | 0 of 300 |
+| Held-noise replay, reported only | 269 of 300 (arm a1: 300 of 300) |
+| Frozen-field recognition, reported only | 269 of 300, equal to arm a1's draw by draw |
+| Largest b1 tap against the default row's, per list, reported only | 2.44 to 4.27 times, median 3.09 |
+| Largest tap difference as a fraction of the default row's largest tap, per list, reported only | 1.44 to 3.27, median 2.09 |
+| Passes to settle, reported only | At most 9; no row unsettled at the cap of 60 |
+| b1 control: rows that change when the read-back is forced to zero during learning | 650 of 650, largest tap difference .742 |
+| Off check, seeds 100 to 102 | Equal to run 3 in every part, on all three machines |
+
+Replay of all 300 lists stays exact with rows learned in the closed loop, whose taps are 2.4 to 4.3 times the default's. The bar was already full in RDR-102 and in
+arm a1, so the arm shows no gain in exact replay. Under held noise the b1 rows do worse than the default rows: 31 of 300 lists are no longer exact, against none in arm
+a1. Spike B's b2 rows lost 4 of 80. The criterion reports this and does not score it. The cause was not examined.
+
+The b1 control shows that the read-back reaches every stored row. The off-list bound holds by construction for any form of H (Key Discovery 22), so
+replay and the gradient carry criterion (b). The 300 lists are 76 distinct ordered lists (Key Discovery 16), and the Wilson interval counts repeats as independent.
+
+The record is [`a2/`](a2/verdict.txt). The draws were computed in parts, on three machines:
+
+| Seeds in `draws.tsv` | Machine | Parts |
+| --- | --- | --- |
+| 100 to 109 | chas (x86_64 Linux) | `parts/chas-2` (100 to 102), `parts/chas-3` |
+| 110 to 121 | hellmini (arm64 macOS) | `parts/hellmini-s<seed>`, one process per draw |
+| 122 to 129 | qwent (x86_64 Linux) | `parts/qwent-s122` |
+
+The run on chas was interrupted twice by restarts of the launching application, at 12:07 with no draw finished and at 19:19 with 3, and resumed through the harness's draw
+log. At 03:02 on 2026-12-20, with block 1 judged CONTINUE at 100 of 100, it was stopped and the other draws moved to hellmini and qwent, same revision and settings.
+The draws of block 2 then in progress on chas were dropped unread. Before any row of the two machines was used, seed 104 was repeated on qwent and seed 109 on
+hellmini, and both equal their chas rows in every column, as text. The hellmini part was stopped twice more, at 03:31 for another job and at 06:08 by the
+host's 2-hour limit, and only its unfinished draws were started again. Splitting the draws means block 3 was computed before block 2 was judged. The seeds, the
+looks and the rule are as declared.
+
+[`a2/merge.py`](a2/merge.py) merges the parts in seed order, fails if a repeated seed differs, and recounts the table apart from the harness. The verdict is the
+harness's own at fca7791, on the merged file with no draw left to compute (`judge.log`, `bar.out`). The verdict lines of the single parts are not kept: a part has too few
+draws to reach MET. `scripts/` holds the two scripts that split the draws.

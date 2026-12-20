@@ -1,0 +1,14 @@
+lab-remote: identity work register constantine:17550:1797775752 failed: nx did nothing (ppid 17540): no identity is bound to this process: nothing registered
+lab-remote: 3388 files, 2 of them untracked
+lab-remote: hellmini lab-mac-m in lab-remote/host-hellmini-bd119528: bash split-a2-each.sh 6 115 117 119 120 121
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/Volumes/Bulk/caches/hhildebrand/mvnhome/wrapper/dists/apache-maven-3.9.10/e5402a93/lib/guice-5.1.0-classes.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner
+WARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release
+seed 117 rc 0
+seed 119 rc 0
+seed 120 rc 0
+seed 115 rc 0
+seed 121 rc 0
+done
+lab-remote: identity work done constantine:17550:1797775752 failed (try 1 of 2): nx did nothing (ppid 17540): no identity is bound to this process: nothing registered; register had failed too, so there may be no row

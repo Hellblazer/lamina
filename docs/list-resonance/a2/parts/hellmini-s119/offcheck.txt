@@ -1,0 +1,3 @@
+seed 100: equal
+seed 101: equal
+seed 102: equal

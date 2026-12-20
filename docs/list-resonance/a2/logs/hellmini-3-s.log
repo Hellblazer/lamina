@@ -1,0 +1,16 @@
+lab-remote: identity work register constantine:17542:1797775752 failed: nx did nothing (ppid 17533): no identity is bound to this process: nothing registered
+lab-remote: 3387 files, 1 of them untracked
+lab-remote: hellmini lab-mac-s in lab-remote/host-hellmini-s-7dce9573: bash split-a2-each.sh 2 111 116 118
+lab-run: waiting for a lab-mac-s grant on hellmini (5s); the host is full: needs 4G/2c, free 10/14G 10/12c; held by CI nexus-lab-mac-s 4G/2c; 0 hand request(s) ahead
+lab-run: waiting is expected; do not cancel (a request that is asked again goes to the back). CI goes first: hand runs queue behind it, and CI runners are dispatched ahead of every hand request. labd holds CI for this request once it has waited 10 minutes (hand_hold_after_s), until it is placed
+lab-run: waiting for a lab-mac-s grant on hellmini (65s); the host is full: needs 4G/2c, free 0/14G 4/12c; held by CI nexus-lab-mac-s 4G/2c, hand lab-mac-m 10G/6c; 0 hand request(s) ahead; smaller requests that arrive later and fit take free room before this one, and there is no bound on how many
+lab-run: granted after 126s
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/Volumes/Bulk/caches/hhildebrand/mvnhome/wrapper/dists/apache-maven-3.9.10/e5402a93/lib/guice-5.1.0-classes.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner
+WARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release
+seed 116 rc 0
+seed 111 rc 0
+seed 118 rc 0
+done
+lab-remote: identity work done constantine:17542:1797775752 failed (try 1 of 2): nx did nothing (ppid 17533): no identity is bound to this process: nothing registered; register had failed too, so there may be no row

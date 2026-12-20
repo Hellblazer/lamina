@@ -1,0 +1,8 @@
+lab-remote: auto: chas (chas 8/60 threads 0G free (ledger: 1 counted, 0 in status); hellmini 6/12 threads 4G free (fits nowhere now: queued))
+lab-remote: 3386 files, 0 of them untracked
+lab-remote: chas lab-m in lab-remote/lamina-a2-beb6d3c0: env GX=0.021125 bash docs/list-resonance/run.sh a2 8 bar-a2
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/home/nxtest/.m2/wrapper/dists/apache-maven-3.9.10/e5402a93/lib/guice-5.1.0-classes.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner
+WARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release
+lab-remote: interrupted (exit 130)

@@ -1,0 +1,1 @@
+bar a2 n 6 k 10 draws 8 blocks 1 seed0 122 gx 0.021125 spu 2000 b1spu 20000
