@@ -19,8 +19,12 @@ You approve tests, hold the selection seeds, take the confirmation draws, run ev
 commit its record. You never design a test, choose a candidate, change a scorer or read a producer's exploration
 data before your round has run.
 
-1. Approve. When a producer commits section 1 of a registration under `docs/ledger/registrations/`, read it. For each
-   test, check that its sampling unit is a unit of independence for the draws (a seed, or in a list study an item
+1. Approve. When a producer commits section 1 of a registration under `docs/ledger/registrations/`, read it.
+   Before approving, confirm that `results-paths` covers every directory
+   where the study will commit this decision's data and run records outside `docs/ledger/`. Use fresh,
+   decision-specific directories under any shared parent. Check that no earlier commit in the registration's
+   ancestry has added files under the declared directories.
+   For each test, check that its sampling unit is a unit of independence for the draws (a seed, or in a list study an item
    set) and that its null is the effect the claim states. Check that the reserved range holds at least 4 x K x
    draws-per-round positions and, in a list study, that the item sets of n items less the explored ones number at
    least 4 x K x lists-per-round. Check that no row of `docs/ledger/vault.tsv` uses the reserved range. Check
@@ -37,8 +41,9 @@ data before your round has run.
    file outside the repository that only you read, one line per round. Never commit, paste or log a seed before its
    round has run. If a seed is lost, record `void: seed lost` after the budget recheck in step 4. It counts toward K.
 
-3. Wait for section 3. Run nothing until the producer has committed section 3 (the scorer commit) and no file is
-   yet committed under the results paths. `RegistrationTest` fails the build when a result file comes first.
+3. Wait for section 3. Run nothing until the producer has committed section 3 (the scorer commit) and the results
+   directories are still unused in the Git history. Keep the commits that finalize sections 1 to 3 in the ancestry
+   of every result commit. A squash is valid only if the resulting history still proves that precedence.
 
 4. Select. Serialize rounds sharing a claim id across registrations and sessions, from the budget recheck
    through committing the round record. At the start of that interval, check the latest registrations and count
@@ -72,8 +77,9 @@ data before your round has run.
    round and what it ran, so separation from the producer rests on the record, not on a statement. Never commit the
    transcript itself: lamina is public. Append one
    vault row per draw (`use` confirmation, the registration id, your session, and in a list study the draw's item
-   sets, each set's items in ascending order joined by `.`, the sets joined by `;`). Append the round section to the
-   registration. List earlier rounds for the same claims, including those in other registrations, as
+   sets, each set's items in ascending order joined by `.`, the sets joined by `;`). Use the same values in the
+   run record's `item-sets` field, with one comma-separated group per draw in draws order. Append the round section to
+   the registration. List earlier rounds for the same claims, including those in other registrations, as
    `<registration id>/round-<k>` with their outcomes. Run `./mvnw test -Dtest='RegistrationTest,VaultTest'`
    before you commit; both must pass.
 

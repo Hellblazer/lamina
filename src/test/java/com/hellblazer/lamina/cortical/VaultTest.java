@@ -100,12 +100,14 @@ class VaultTest {
         return out;
     }
 
+    private record RecordedDraw(String session, String itemSets) {}
+
     /**
      * Every rule the vault breaks, given the registrations by id and the repository root their run records are under: the cell rules; a draw listed
      * twice; an exploration row inside a registration's reserved range; and for a confirmation row: an existing registration, its reserved range, item
      * sets in a list study, no item set used by an exploration row above it or by an earlier confirmation row of the same study and n, a session that is
-     * neither unknown nor one that explored the study, and a round's run record that lists the draw with the same session. Every draw of every run record
-     * has exactly one confirmation row.
+     * neither unknown nor one that explored the study, and a round's run record that lists the draw with the same session and item sets. Every draw of
+     * every run record has exactly one confirmation row.
      */
     static List<String> check(List<Draw> vault, Map<String, Registrations.Registration> regs, Path root) throws IOException {
         var out = new ArrayList<String>();
@@ -123,7 +125,7 @@ class VaultTest {
                 producers.computeIfAbsent(d.study(), k -> new HashSet<>()).add(d.session());
             }
         }
-        var recorded = new HashMap<String, String>();
+        var recorded = new HashMap<String, RecordedDraw>();
         for (var r : regs.values()) {
             for (int i = 1; i <= r.rounds(); i++) {
                 var rec = Registrations.record(root, r, i);
@@ -131,8 +133,20 @@ class VaultTest {
                 if (draws == null) {
                     continue;
                 }
-                for (long p : draws) {
-                    recorded.put(r.id() + "|" + p, rec.one(Registrations.RECORD, "session"));
+                String itemSets = rec.one(Registrations.RECORD, "item-sets");
+                String[] groups = null;
+                if (r.n() != null) {
+                    groups = itemSets == null ? new String[0] : itemSets.split("\\s*,\\s*", -1);
+                    if (groups.length != draws.size()) {
+                        out.add("run record " + r.id() + "/round-" + i + " must give one item-sets group per draw");
+                        groups = null;
+                    }
+                } else if (itemSets != null && !itemSets.equals("-")) {
+                    out.add("run record " + r.id() + "/round-" + i + " gives item sets outside a list study");
+                }
+                String session = rec.one(Registrations.RECORD, "session");
+                for (int j = 0; j < draws.size(); j++) {
+                    recorded.put(r.id() + "|" + draws.get(j), new RecordedDraw(session, groups == null ? null : groups[j]));
                 }
             }
         }
@@ -178,11 +192,16 @@ class VaultTest {
                 out.add(d.where() + ": confirmation run by session " + d.session() + ", unknown or one that explored the study");
             }
             String key = r.id() + "|" + d.pos();
-            String recSession = recorded.get(key);
-            if (recSession == null) {
+            RecordedDraw rec = recorded.get(key);
+            if (rec == null) {
                 out.add(d.where() + ": no run record of " + r.id() + " lists this draw");
-            } else if (!recSession.equals(d.session())) {
-                out.add(d.where() + ": its run record names session " + recSession + ", the vault " + d.session());
+            } else {
+                if (!d.session().equals(rec.session())) {
+                    out.add(d.where() + ": its run record names session " + rec.session() + ", the vault " + d.session());
+                }
+                if (rec.itemSets() != null && !rec.itemSets().equals(d.itemSets())) {
+                    out.add(d.where() + ": its run record lists item sets " + rec.itemSets() + ", the vault " + d.itemSets());
+                }
             }
             matched.add(key);
         }
@@ -255,8 +274,12 @@ class VaultTest {
     }
 
     static List<String> run(Path root, Draw... draws) throws IOException {
+        return runWithItemSets(root, "item-sets: 4.5;0.7, 3.6\n", draws);
+    }
+
+    static List<String> runWithItemSets(Path root, String itemSetsLine, Draw... draws) throws IOException {
         Files.createDirectories(root.resolve("docs/ledger/confirmations/r1"));
-        Files.writeString(root.resolve("docs/ledger/confirmations/r1/round-1.md"), "round: 1\nsession: auditor\ndraws: 1000, 1001\n");
+        Files.writeString(root.resolve("docs/ledger/confirmations/r1/round-1.md"), "round: 1\nsession: auditor\ndraws: 1000, 1001\n" + itemSetsLine);
         return check(List.of(draws), Map.of("r1", Registrations.parse("r1", REG)), root);
     }
 
@@ -264,6 +287,21 @@ class VaultTest {
     void aCleanVaultPasses(@TempDir Path root) throws IOException {
         assertEquals(List.of(), run(root, draw("1", "0.1;2.3;0.1", "producer", "exploration", ""), draw("1000", "4.5;0.7", "auditor", "confirmation", "r1"),
                 draw("1001", "3.6", "auditor", "confirmation", "r1")));
+    }
+
+    @Test
+    void eachConfirmationDrawMustHaveItsRecordedItemSets(@TempDir Path root) throws IOException {
+        var problems = run(root, draw("1000", "4.5", "auditor", "confirmation", "r1"), draw("1001", "3.6;0.7", "auditor", "confirmation", "r1"));
+        assertEquals(2, problems.stream().filter(p -> p.contains("its run record lists item sets")).count(), problems.toString());
+    }
+
+    @Test
+    void aListRunRecordMustHaveOneItemSetGroupPerDraw(@TempDir Path root) throws IOException {
+        for (String itemSetsLine : List.of("", "item-sets: 4.5;0.7\n", "item-sets: 4.5;0.7, 3.6, 1.2\n")) {
+            var problems = runWithItemSets(root, itemSetsLine, draw("1000", "4.5;0.7", "auditor", "confirmation", "r1"),
+                                           draw("1001", "3.6", "auditor", "confirmation", "r1"));
+            assertTrue(problems.stream().anyMatch(p -> p.contains("one item-sets group per draw")), problems.toString());
+        }
     }
 
     @Test
@@ -277,7 +315,7 @@ class VaultTest {
                 draw("1001", "0.1", "auditor", "confirmation", "r1"));
         assertTrue(p.stream().anyMatch(s -> s.contains("which exploration above it used")), p.toString());
         assertTrue(p.stream().anyMatch(s -> s.contains("which an earlier confirmation ran")), p.toString());
-        var later = run(root, draw("1000", "4.5", "auditor", "confirmation", "r1"), draw("1001", "3.6", "auditor", "confirmation", "r1"),
+        var later = run(root, draw("1000", "4.5;0.7", "auditor", "confirmation", "r1"), draw("1001", "3.6", "auditor", "confirmation", "r1"),
                 draw("2", "4.5", "producer", "exploration", ""));
         assertEquals(List.of(), later);
     }
