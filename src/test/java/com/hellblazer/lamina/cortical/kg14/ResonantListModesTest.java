@@ -37,6 +37,51 @@ class ResonantListModesTest {
         return ListRecall.standard(MotorParams.working()).withSteps(SPU);
     }
 
+    // ------------------------------------------------------------------ the tiny runs several tests read, each made once
+
+    /** The directory of the shared tiny runs. No test writes to it: a test that writes, deletes or reruns makes its own run in its own directory. */
+    @TempDir
+    static Path shared;
+
+    private static String gridText;
+    private static Exception gridFailure;
+    private static boolean probeRan;
+    private static Exception probeFailure;
+
+    /** The probe-grid run on one calibration draw (5 items, seed 1, 2 pairs), made once: its directory. */
+    private static Path tinyGrid() throws Exception {
+        if (gridText == null && gridFailure == null) {
+            try {
+                gridText = ResonantListModes.probeGrid(shared.resolve("grid"), 5, new int[] {1}, 2, 1, recall(), GX, SPU);
+            } catch (Exception e) {
+                gridFailure = e;
+            }
+        }
+        if (gridFailure != null) {
+            throw gridFailure;
+        }
+        return shared.resolve("grid");
+    }
+
+    /** What that probe-grid run returned. */
+    private static String tinyGridText() throws Exception {
+        tinyGrid();
+        return gridText;
+    }
+
+    /** The scored probe on one draw of 2 pairs (d_in 1, d_late 2), made once: its directory, and what stopped the run or null. */
+    private static Path tinyProbe() {
+        if (!probeRan) {
+            probeRan = true;
+            try {
+                ResonantListModes.probe(shared.resolve("probe"), 5, 2, 1, 1, 200, 1, recall(), GX, SPU, 1, 2);
+            } catch (Exception e) {
+                probeFailure = e;
+            }
+        }
+        return shared.resolve("probe");
+    }
+
     // ------------------------------------------------------------------ the refusals
 
     @Test
@@ -177,9 +222,11 @@ class ResonantListModesTest {
 
     /** The scored probe on one draw of 2 pairs: the record has the counts and the motor order, the C1 control is written first and holds. */
     @Test
-    void aTinyProbeWritesItsRecordAndItsControl(@TempDir Path out) throws Exception {
-        var r = recall();
-        ResonantListModes.probe(out, 5, 2, 1, 1, 200, 1, r, GX, SPU, 1, 2);
+    void aTinyProbeWritesItsRecordAndItsControl() throws Exception {
+        Path out = tinyProbe();
+        if (probeFailure != null) {
+            throw probeFailure;
+        }
         List<String> rows = Files.readAllLines(out.resolve("draws.tsv"));
         assertEquals(2, rows.size());
         assertEquals(ResonantListModes.probeHeaderFull().split("\t").length, rows.get(1).split("\t", -1).length);
@@ -194,8 +241,9 @@ class ResonantListModesTest {
 
     /** probe-grid on one calibration draw: the grid's record and the d_in rule's report, with the screen's pass count. */
     @Test
-    void aTinyProbeGridWritesTheScreenCountAndTheGrid(@TempDir Path out) throws Exception {
-        var text = ResonantListModes.probeGrid(out, 5, new int[] {1}, 2, 1, recall(), GX, SPU);
+    void aTinyProbeGridWritesTheScreenCountAndTheGrid() throws Exception {
+        Path out = tinyGrid();
+        var text = tinyGridText();
         assertTrue(text.contains("passed the screen"), text);
         assertEquals(2, Files.readAllLines(out.resolve("draws.tsv")).size());
         assertEquals(ResonantListModes.gridHeaderFull().split("\t").length, Files.readAllLines(out.resolve("draws.tsv")).get(1).split("\t", -1).length);
@@ -244,11 +292,11 @@ class ResonantListModesTest {
 
     /** The b1 store settles rows at RDR-102's step, and the step is in the record of every run that makes rows. */
     @Test
-    void theB1StoreStepIsTheStoreStepAndIsInTheRecord(@TempDir Path out) throws Exception {
+    void theB1StoreStepIsTheStoreStepAndIsInTheRecord() throws Exception {
         assertEquals(20_000, ResonantListModes.B1_STEPS);
         assertEquals(ListRecallStudy.STORE_STEPS, ResonantListModes.B1_STEPS);
         assertEquals("b1spu 20000", ResonantListModes.b1Config(ResonantListModes.B1_STEPS));
-        ResonantListModes.probeGrid(out, 5, new int[] {1}, 2, 1, recall(), GX, SPU);
+        Path out = tinyGrid();
         assertTrue(Files.readString(out.resolve("config.txt")).contains("b1spu " + SPU), Files.readString(out.resolve("config.txt")));
     }
 
@@ -330,12 +378,12 @@ class ResonantListModesTest {
 
     /** The probe record carries C0 (loop open, gates off), reported only, and the count of pairs on which G differs from C1. */
     @Test
-    void theProbeRecordCarriesConditionC0AndTheGDiffersFromC1Count(@TempDir Path out) throws Exception {
-        var r = recall();
-        try {
-            ResonantListModes.probe(out, 5, 2, 1, 1, 200, 1, r, GX, SPU, 1, 2);
-        } catch (ControlFailure cf) {
+    void theProbeRecordCarriesConditionC0AndTheGDiffersFromC1Count() throws Exception {
+        Path out = tinyProbe();
+        if (probeFailure instanceof ControlFailure cf) {
             assertTrue(cf.getMessage().contains("never differs"), "only the C1 non-vacuity control may stop a tiny run: " + cf.getMessage());
+        } else if (probeFailure != null) {
+            throw probeFailure;
         }
         String header = Files.readAllLines(out.resolve("draws.tsv")).get(0);
         assertTrue(header.startsWith(ResonantListModes.PROBE_HEADER) && header.contains("transfer_c0\tg_differs_c1\t"), header);
@@ -517,8 +565,8 @@ class ResonantListModesTest {
 
     /** probe-grid's record names its pair stream, so a record made on the hashed pairs is not resumed. */
     @Test
-    void theProbeGridConfigNamesTheSpikeCPairStream(@TempDir Path out) throws Exception {
-        ResonantListModes.probeGrid(out, 5, new int[] {1}, 2, 1, recall(), GX, SPU);
+    void theProbeGridConfigNamesTheSpikeCPairStream() throws Exception {
+        Path out = tinyGrid();
         assertTrue(Files.readString(out.resolve("config.txt")).contains("pairs-stream spikeC"), Files.readString(out.resolve("config.txt")));
         String[] row = Files.readAllLines(out.resolve("draws.tsv")).get(1).split("\t", -1);
         assertEquals(java.util.Arrays.deepToString(ResonantListStudy.spikeCPairs(5, 2, 1).lists()), row[java.util.Arrays.asList(Files.readAllLines(out.resolve("draws.tsv")).get(0).split("\t")).indexOf("lists")], "probe-grid draws spike C's pairs on a calibration seed");
@@ -612,8 +660,9 @@ class ResonantListModesTest {
 
     /** probe-grid on one tiny draw runs G, C1 and C0 over the grid and says so. */
     @Test
-    void aTinyProbeGridReportsC1AndC0BesideG(@TempDir Path out) throws Exception {
-        var text = ResonantListModes.probeGrid(out, 5, new int[] {1}, 2, 1, recall(), GX, SPU);
+    void aTinyProbeGridReportsC1AndC0BesideG() throws Exception {
+        Path out = tinyGrid();
+        var text = tinyGridText();
         assertTrue(text.contains("transfer G ") && text.contains(", C1 ") && text.contains(", C0 "), text);
         assertEquals(ResonantListModes.gridHeaderFull().split("\t").length, Files.readAllLines(out.resolve("draws.tsv")).get(1).split("\t", -1).length);
     }
@@ -805,8 +854,9 @@ class ResonantListModesTest {
 
     /** probe-grid on one tiny draw writes pairs.tsv, one line per pair, condition and delay, and the strict reading beside the legacy one. */
     @Test
-    void aTinyProbeGridWritesThePerPairRecordAndTheStrictReading(@TempDir Path out) throws Exception {
-        var text = ResonantListModes.probeGrid(out, 5, new int[] {1}, 2, 1, recall(), GX, SPU);
+    void aTinyProbeGridWritesThePerPairRecordAndTheStrictReading() throws Exception {
+        Path out = tinyGrid();
+        var text = tinyGridText();
         assertTrue(text.contains("strict reading (decides d_in, d_late and criterion (c)"), text);
         var lines = Files.readAllLines(out.resolve("pairs.tsv"));
         assertEquals(ResonantListStrict.PairRun.TSV_HEADER, lines.get(0));
