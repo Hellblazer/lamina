@@ -495,7 +495,8 @@ The record is [`a2/`](a2/verdict.txt). The draws were computed in parts, on thre
 
 The run on chas was interrupted twice by restarts of the launching application, at 12:07 with no draw finished and at 19:19 with 3, and resumed through the harness's draw
 log. At 03:02 on 2026-12-20, with block 1 judged CONTINUE at 100 of 100, it was stopped and the other draws moved to hellmini and qwent, same revision and settings.
-The draws of block 2 then in progress on chas were dropped unread. Before the move it was declared that seed 104 would be repeated on qwent and seed 109 on
+The draws of block 2 started on chas were dropped unread: the harness submits a block's 10 draws to a pool of 8 threads, so seeds 110
+to 117 were computing and 118 and 119 were waiting, and none had been written. Before the move it was declared that seed 104 would be repeated on qwent and seed 109 on
 hellmini, that each should equal its chas row in every column, and that any difference would be traced before a row of that machine was used (bead lamina-uii.1.6.3,
 2026-12-20 02:55). Both are equal, as text. The columns read before recall (passes, committed chunks, recognition) also equal arm a1's, computed on chas, in all 20
 draws made on the other machines. chas and qwent ran OpenJDK 25.0.5.1 on x86_64, and hellmini GraalVM 25.0.3 on arm64. The hellmini part was stopped twice more, at 03:31 for another job and at 06:08 by the
