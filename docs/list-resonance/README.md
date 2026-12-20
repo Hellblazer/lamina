@@ -460,7 +460,7 @@ fca7791, 2026-12-19 and 2026-12-20.
 | Unlearned chunks that perform | 0 of 30 draws |
 | b1 rows with an off-list tap above 1e-2 of the row's largest | 0 of 650 |
 | Lists whose on-list gradient differs from the default row's | 0 of 300 |
-| Held-noise replay, reported only | 269 of 300 (arm a1: 300 of 300) |
+| Held-noise replay, reported only | 269 of 300 (arm a1: 300 of 300); by draw it differs from the recognition count below in 20 of 30 |
 | Frozen-field recognition, reported only | 269 of 300, equal to arm a1's draw by draw |
 | Largest b1 tap against the default row's, per list, reported only | 2.44 to 4.27 times, median 3.09 |
 | Largest tap difference as a fraction of the default row's largest tap, per list, reported only | 1.44 to 3.27, median 2.09 |
@@ -472,7 +472,9 @@ Replay of all 300 lists stays exact with rows learned in the closed loop, whose 
 arm a1, so the arm shows no gain in exact replay. Under held noise the b1 rows do worse than the default rows: 31 of 300 lists are no longer exact, against none in arm
 a1. Spike B's b2 rows lost 4 of 80. The criterion reports this and does not score it. The cause was not examined.
 
-The b1 control shows that the read-back reaches every stored row. The off-list bound holds by construction for any form of H (Key Discovery 22), so
+The b1 control shows that every stored row differs from the row learned with the read-back forced to zero. The comparison is bit for bit, so it does not say
+how large each difference is: the largest is .742, and the smallest was not recorded. The largest tap difference from the default row, 1.44 to 3.27 of the
+default's largest tap, is set beside Key Discovery 13's 2.73 to 3.50 and spike B's 1.77 to 2.60 in reading b2, as the criterion asks. The off-list bound holds by construction for any form of H (Key Discovery 22), so
 replay and the gradient carry criterion (b). The 300 lists are 76 distinct ordered lists (Key Discovery 16), and the Wilson interval counts repeats as independent.
 
 The record is [`a2/`](a2/verdict.txt). The draws were computed in parts, on three machines:
@@ -485,11 +487,14 @@ The record is [`a2/`](a2/verdict.txt). The draws were computed in parts, on thre
 
 The run on chas was interrupted twice by restarts of the launching application, at 12:07 with no draw finished and at 19:19 with 3, and resumed through the harness's draw
 log. At 03:02 on 2026-12-20, with block 1 judged CONTINUE at 100 of 100, it was stopped and the other draws moved to hellmini and qwent, same revision and settings.
-The draws of block 2 then in progress on chas were dropped unread. Before any row of the two machines was used, seed 104 was repeated on qwent and seed 109 on
-hellmini, and both equal their chas rows in every column, as text. The hellmini part was stopped twice more, at 03:31 for another job and at 06:08 by the
-host's 2-hour limit, and only its unfinished draws were started again. Splitting the draws means block 3 was computed before block 2 was judged. The seeds, the
-looks and the rule are as declared.
+The draws of block 2 then in progress on chas were dropped unread. Before the move it was declared that seed 104 would be repeated on qwent and seed 109 on
+hellmini, that each should equal its chas row in every column, and that any difference would be traced before a row of that machine was used (bead lamina-uii.1.6.3,
+2026-12-20 02:55). Both are equal, as text. The columns read before recall (passes, committed chunks, recognition) also equal arm a1's, computed on chas, in all 20
+draws made on the other machines. chas and qwent ran OpenJDK 25.0.5.1 on x86_64, and hellmini GraalVM 25.0.3 on arm64. The hellmini part was stopped twice more, at 03:31 for another job and at 06:08 by the
+host's 2-hour limit, and only its unfinished draws were started again. Splitting the draws means block 3 was computed before block 2 was judged. That order cannot change the verdict: with
+no miss the Wilson lower bound is .722 at look 1 and .912 at look 2, so the rule cannot stop MET before block 3, and one miss among the 300 fails the arm
+whenever it is computed. The seeds, the looks and the rule are as declared.
 
 [`a2/merge.py`](a2/merge.py) merges the parts in seed order, fails if a repeated seed differs, and recounts the table apart from the harness. The verdict is the
-harness's own at fca7791, on the merged file with no draw left to compute (`judge.log`, `bar.out`). The verdict lines of the single parts are not kept: a part has too few
-draws to reach MET. `scripts/` holds the two scripts that split the draws.
+harness's own at fca7791, on the merged file with no draw left to compute (`judge.log`, `bar.out`). Its `study.log` holds the block lines of that later judging;
+block 1's line as chas judged it is in `parts/chas-3/study.log`. The verdict lines of the other parts are not kept: they have fewer draws than a block. `scripts/` holds the two scripts that split the draws.
