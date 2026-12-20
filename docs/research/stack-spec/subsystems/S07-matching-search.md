@@ -283,7 +283,7 @@ Not built, by grep [grep]. Match tracking; the map field and inter-ART reset; th
 4. MatchReset.java:39. "ART 1 eq 6, 'activation of A is always forbidden'" is printed on pp.69 to 70, before eq (6), not at eq (6) (1.89.21 §3 row (6)).
 5. MatchReset.java:42. The quotation from Grossberg and Myers 2000, "a nonspecific arousal burst ... quickly drives chunk activity in the masking field to zero", is not in the 1.12.389 extract, which records the arousal burst on pp.13 to 14 and says the simulations use only habituative collapse. Check the wording against the print, or remove the quotation marks.
 6. MatchReset.java:27. The quotation "we will henceforth consider an ART 2 system in which F2 makes a choice" is not in the 1.89.25 extract, which reads the choice rule from eqs 12 and 13. Check the print before the quotation stays.
-7. MatchKind.java:11. "The 3841212 match" has no referent. Remove the token.
+7. MatchKind.java:11. `3841212` is the commit that introduced the overlap match (lamina-63u). The Javadoc identifies it as a commit since `1912241`.
 8. Commitment.java:20. The locator "eq 9 p. 011" is not in the page form the README requires. KG14 eq 9 is printed on p.11 (1.12.330 §3 row 9).
 9. Round 1 report, part 3, P4 (1.12.315). The question asks for the ARTMAP match-tracking equation "with the epsilon". ARTMAP eq 40 (p.584) has gamma >> 1 and no epsilon. Fuzzy ARTMAP (1.89.35 p.704) prints no epsilon either. The question's premise is wrong.
 10. Round 1 report, part 3, P2 and the Fuzzy ARTMAP extract. The report says eq 36 of Fuzzy ARTMAP is "[excerpt]". The extract prints it on p.704 with "slightly larger" and no increment.

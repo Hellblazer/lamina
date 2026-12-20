@@ -39,7 +39,7 @@ import java.util.Objects;
  *       function of m), and {@code s}, which keeps the node off until an item is on (ART 1, pp. 69–70, discussion before eq 6).
  *       ARTPHONE uses a Euclidean match ratio (eq 12). This implementation uses the match in term 3.</li>
  *   <li>{@code dR_J/dt = kappa a h(c_J) (1 - R_J) - lambda R_J}. Engineered. The print gives the reset as an event (ART 1, eq 4; Grossberg and
- *       Myers 2000, pp. 13–14, describes a nonspecific arousal burst that resets the masking field). Here the burst charges the gates
+ *       Myers 2000, 1999 preprint pp. 13–14, describes a nonspecific arousal burst that resets the masking field). Here the burst charges the gates
  *       of all active chunks in proportion to their signals {@code h(c_J)}.
  *       A gate saturates at 1 and lasts the trial ({@code lambda = 0}); trial start releases it, as Z returns to 1 (OR-1).
  *       (The identity match charges each gate from its own mismatch instead, below.)</li>

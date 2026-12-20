@@ -17,7 +17,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * <pre>
  *   eq 12  dW_ij/dt = alpha f(c_j) [(1 - W_ij) x_i - W_ij sum_{k != i} x_k],  alpha = .001,
  *          f(c) = c^2 / (c^2 + .75^2)  (eq 9; rectified); the sum is over every active item k != i (eq 13: W_ij ->
- *          x_i / sum_k x_k), not only the chunk's own items (owner decision 2026-12-09, replacing OR-3)
+ *          x_i / sum_k x_k), not only the chunk's own items (RDR-099 OR-3, revised 2026-12-09)
  *   eq 6   dW_ij/dt = a1 f2(C_j) [(1 - W_ij) d1 X_i - h1 W_ij sum_{k != i} X_k],  a1 = d1 = 1, h1 = 2,
  *          f2(C) = C^3 / (1e-5^3 + C^3)  (eq 7; rectified); the sum is over every item k != i, as printed
  * </pre>
@@ -31,7 +31,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  */
 class InstarLawTest {
 
-    /** KG14 eq 9, p. 011: f(c) = c^2 / (c^2 + .75^2), rectified. */
+    /** KG14 eq 9, p. 11: f(c) = c^2 / (c^2 + .75^2), rectified. */
     static final Signal F_KG14 = Signal.hill(0f, 2, .75f * .75f, true);
     /** G08 eq 7, p. 098: f2(C) = C^3 / (1e-5^3 + C^3), rectified. */
     static final Signal F2_G08 = Signal.hill(0f, 3, 1e-15f, true);
@@ -63,7 +63,7 @@ class InstarLawTest {
     // ---------------------------------------------------------------- convergence, gate and items pinned
 
     /**
-     * KG14 eq 12, p. 011, f and x pinned: W converges to x_i / sum_k x_k, the sum over all items, at the exponential
+     * KG14 eq 12, p. 12, f and x pinned: W converges to x_i / sum_k x_k, the sum over all items, at the exponential
      * rate alpha f sum x (eq 13). One chunk over items 0 to 2, and an active item 3 outside it: x = (.1, .15, .25,
      * .5), sum 1, c at the half-maximum so f = .5; alpha = .001, dt = 4, so one step multiplies the distance by
      * 1 - 4 * .001 * .5 * 1 = .998. The remaining distance of every tap is asserted at three n against
@@ -127,9 +127,9 @@ class InstarLawTest {
     // ---------------------------------------------------------------- one step from a known state, every term
 
     /**
-     * KG14 eq 12, p. 011, one step, three chunks over four items, x = (.2, .1, .3, .4), alpha = .5 and dt = .1 (so
+     * KG14 eq 12, p. 12, one step, three chunks over four items, x = (.2, .1, .3, .4), alpha = .5 and dt = .1 (so
      * every increment is visible), c = (.75, .3, 0) giving f = (.5, .1379310, 0). The sum runs over every active item
-     * k != i, the chunk's own items and the others (owner decision 2026-12-09, eq 13: x_i / sum x), sum x = 1.0; a
+     * k != i, the chunk's own items and the others (RDR-099 OR-3, eq 13: x_i / sum x), sum x = 1.0; a
      * chunk with the gate shut does not move.
      *
      * <pre>
@@ -238,7 +238,7 @@ class InstarLawTest {
     // ---------------------------------------------------------------- precision (carry items 1 and 3)
 
     static final float DT = 1f / 256; // KG14's step, 2^-8
-    static final float ALPHA = .001f; // eq 12 p. 011
+    static final float ALPHA = .001f; // eq 12 p. 12 (alpha in section 7.2, p. 15)
     static final float X_ITEM = 7e-4f; // pinned item activity: puts the increment near 1e-9, the spike's 7e-10 to 1.5e-9
     static final float W_START = .3f;
     static final int STEPS = 10_000;

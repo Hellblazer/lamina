@@ -32,7 +32,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /**
  * K60 (RDR-099 Phase 1 Step 1): the law stage of {@link AreaPair}'s unstaged step. Four items x in the lower area
  * (decay 1, input drive), three chunks c in the upper area, each reading its phase-A sum {@code sum_i x_i W_ij}
- * (a {@link WeightedSum} over the law's own {@link SparseRows}), and KG14 eq 12 (p. 011) attached.
+ * (a {@link WeightedSum} over the law's own {@link SparseRows}), and KG14 eq 12 (p. 12) attached.
  *
  * <p>The stage sits between phase A and phase B, so (1) the law reads the slabs at t, not t + dt: a law placed after the
  * swap would read the next step's activities, and (2) phase A's sums were taken with the weights before the step.
@@ -42,7 +42,7 @@ class AreaPairLawStageTest {
 
     static final int ITEMS = 4, CHUNKS = 3;
     static final float DT = .1f, ALPHA = .5f; // alpha is raised from .001 so one step moves the weights visibly
-    static final Signal F = Signal.hill(0f, 2, .75f * .75f, true); // eq 9 p. 011
+    static final Signal F = Signal.hill(0f, 2, .75f * .75f, true); // eq 9 p. 11
     static final Shunt PLAIN = new Shunt(1f, 1f, 0f, 1f);
     static final int[][] ITEM_OF = {{0, 1, 2}, {1, 3}, {0, 3}};
     static final float[][] W0 = {{.5f, .4f, .25f}, {.6f, .3f}, {.7f, .2f}};

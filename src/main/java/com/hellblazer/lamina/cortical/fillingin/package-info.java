@@ -4,6 +4,8 @@
  * docs/research/art-vision-audit.md). The diffusion and gate come from Fang and Grossberg (2009),
  * "From stereogram to surface: how the brain sees the world in depth" (catalog 1.12.437, eqs 4-7, pp. 22-23 of the
  * preprint). Lamina feeds the multiple-scale output of Hong and Grossberg (2004, A18) into that stage.
+ * This choice of surface input follows Grossberg and Hong (2006) in concept. The implementation uses
+ * Fang and Grossberg's diffusion equations and an engineered anchoring step (docs/fillingin/README.md, D6).
  * <ul>
  * <li>eqs 4, 5 the filling-in cells: {@link com.hellblazer.lamina.cortical.fillingin.SurfaceFillIn} (the integrators are engineered);</li>
  * <li>eqs 6, 7 the boundary-gated coefficients: {@link com.hellblazer.lamina.cortical.fillingin.BoundaryGate};</li>

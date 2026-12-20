@@ -92,7 +92,7 @@ public final class GateRecallSpike {
         Arrays.fill(z, 1f);
         float[] selfCoef = new float[nc];
         for (int j = 0; j < nc; j++) {
-            selfCoef[j] = Kg14Params.R * Kg14Params.D * field.chunkSize(j); // eq 6 p. 011: R D |J|, as Kg14Circuit builds it
+            selfCoef[j] = Kg14Params.R * Kg14Params.D * field.chunkSize(j); // eq 6 p. 10, self-excitation on p. 11: R D |J|, as Kg14Circuit builds it
         }
         float h2 = Kg14Params.F0 * Kg14Params.F0;
         int[][] act = new int[batch][nc];
