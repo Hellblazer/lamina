@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package com.hellblazer.lamina.cortical.kg14;
 
+import com.hellblazer.lamina.stats.SeedStreams;
+
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -32,9 +34,8 @@ import java.util.concurrent.locks.ReentrantLock;
  * the fraction of (list, other order of its items) pairs where the own-order chunk's c exceeds the permuted-order chunk's
  * at the readout; noise is the fraction of presentations won by the list's own chunk when every pulse's amplitude is
  * multiplied by {@code 1 + .2 u}, u uniform on [-1, 1], 20 draws a list, the draw stream that of
- * {@code Kg14Capability.amplitudes} at level index 1 and {@code noiseSeed(seed)}. They are re-implemented here, not
- * called, so that this harness does not depend on a file under another agent's edit; {@code Kg14AtScaleTest} pins
- * CHOSEN's seed 5 against the numbers that harness recorded.
+ * {@code Kg14Capability.amplitudes} at level index 1, seeded from the same {@link SeedStreams} helpers.
+ * {@code Kg14AtScaleTest} pins CHOSEN's seed 5 against the numbers the capability harness recorded.
  *
  * <p>A candidate is {@code name[:key=value,...]}: {@code chosen} (the printed pool), {@code A} (size-normalized, key
  * {@code ref} = n0, default 5), {@code B} (softmax pool, key {@code kappa}, default {@link Kg14Selection#KAPPA}); any of
@@ -317,11 +318,9 @@ public final class Kg14AtScale {
         double noise() { return (double) noiseCorrect / noisePresentations; }
     }
 
-    static long noiseSeed(int seed) { return 0x6b6731340000L + seed; }
-
     /** Pulse amplitudes of one draw: {@code 1 + level u} per pulse of every list, the stream of {@code Kg14Capability}. */
     static float[][] amplitudes(int[][] lists, double level, long noiseSeed, int levelIndex, int draw) {
-        SplittableRandom rng = new SplittableRandom(noiseSeed * 1_000_003L + levelIndex * 10_007L + draw);
+        SplittableRandom rng = SeedStreams.kg14NoiseRng(noiseSeed, levelIndex, draw);
         float[][] amp = new float[lists.length][];
         for (int b = 0; b < lists.length; b++) {
             amp[b] = new float[lists[b].length];
@@ -406,7 +405,7 @@ public final class Kg14AtScale {
         }
         int correct = 0;
         for (int d = 0; d < DRAWS; d++) {
-            Readout r = read(circuit, lists, dt, amplitudes(lists, NOISE_LEVEL, noiseSeed(seed), NOISE_LEVEL_INDEX, d));
+            Readout r = read(circuit, lists, dt, amplitudes(lists, NOISE_LEVEL, SeedStreams.kg14NoiseSeed(seed), NOISE_LEVEL_INDEX, d));
             for (int j = 0; j < nc; j++) {
                 if (r.picks()[j].winner() == j) {
                     correct++;

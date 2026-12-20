@@ -54,6 +54,20 @@ class CapabilityRunTest {
     }
 
     @Test
+    void lowerBoundMatchesLegacyBits() {
+        double z = 1.959964, z2 = z * z;
+        for (int n : new int[] {1, 7, 24, 40, 100, 480, 600, 2_016}) {
+            for (int k = 0; k <= n; k++) {
+                double p = (double) k / n;
+                double expected = (p + z2 / (2 * n) - z * Math.sqrt(p * (1 - p) / n + z2 / (4.0 * n * n))) / (1 + z2 / n);
+                assertEquals(Double.doubleToRawLongBits(expected), Double.doubleToRawLongBits(CapabilityRun.wilsonLower(k, n)),
+                             k + " of " + n);
+            }
+        }
+        assertTrue(Double.isNaN(CapabilityRun.wilsonLower(0, 0)));
+    }
+
+    @Test
     void theLowerBoundIsWilsons() {
         assertEquals(.9124, CapabilityRun.wilsonLower(40, 40), 1e-4);
         assertEquals(.7695, CapabilityRun.wilsonLower(36, 40), 1e-4);

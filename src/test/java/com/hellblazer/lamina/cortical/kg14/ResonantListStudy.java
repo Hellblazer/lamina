@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package com.hellblazer.lamina.cortical.kg14;
 
+import com.hellblazer.lamina.stats.SeedStreams;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -78,7 +80,7 @@ public final class ResonantListStudy {
      * stream, last (lamina-uii.1.4.6): a foil shifts no pair and no training list.
      */
     public static PrefixDraw prefixPairs(int n, int pairs, long seed) {
-        var rng = new SplittableRandom(new SplittableRandom(seed).nextLong()); // the stream of ListRecallStudy.lists
+        var rng = SeedStreams.rngFromFirstDraw(seed); // the stream of ListRecallStudy.lists
         int[][] lists = drawPairs(n, pairs, rng);
         int[][] prefixes = new int[pairs][];
         int[] foils = new int[pairs];

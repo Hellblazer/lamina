@@ -14,6 +14,7 @@ import com.hellblazer.lamina.cortical.match.WmEligibility;
 import com.hellblazer.lamina.cortical.pathway.Precision;
 
 import com.hellblazer.lamina.cortical.laminart.KitSequential;
+import com.hellblazer.lamina.stats.SeedStreams;
 import com.hellblazer.lamina.stats.TestStats;
 
 import java.io.IOException;
@@ -56,7 +57,7 @@ public final class ListRecallStudy {
      * an earlier record needs the revision it was run at.
      */
     public static int[][] lists(int n, int k, long seed) {
-        return lists(n, k, new SplittableRandom(new SplittableRandom(seed).nextLong()));
+        return lists(n, k, SeedStreams.rngFromFirstDraw(seed));
     }
 
     /** The draw of {@link #lists(int, int, long)} from a stream the caller seeds: criterion (a) of RDR-103 seeds it as runs 1 to 3 did. */

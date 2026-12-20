@@ -3,6 +3,7 @@ package com.hellblazer.lamina.cortical.kg14;
 
 import com.hellblazer.lamina.cortical.kg14.Kg14CapabilityStates.Interval;
 import com.hellblazer.lamina.cortical.pathway.Precision;
+import com.hellblazer.lamina.stats.SeedStreams;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -252,7 +253,7 @@ public final class Kg14CapabilityLearned {
         for (int l = 0; l < noise.length; l++) {
             int correct = 0;
             for (int bt = 0; bt < Kg14CapabilityStates.NOISE_BATCHES; bt++) {
-                SplittableRandom rng = new SplittableRandom(noiseSeed * 1_000_003L + l * 10_007L + bt);
+                SplittableRandom rng = SeedStreams.kg14NoiseRng(noiseSeed, l, bt);
                 int[] pick = new int[batch];
                 int[][] subset = new int[batch][];
                 float[][] amp = new float[batch][];

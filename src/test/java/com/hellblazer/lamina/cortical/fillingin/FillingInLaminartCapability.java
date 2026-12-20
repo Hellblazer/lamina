@@ -6,6 +6,7 @@ import com.hellblazer.lamina.cortical.fillingin.FillingInStimuli.Rect;
 import com.hellblazer.lamina.cortical.laminart.LaminartKitSetting;
 import com.hellblazer.lamina.cortical.laminart.LaminartLattice;
 import com.hellblazer.lamina.cortical.lightness.LightnessFrontEnd;
+import com.hellblazer.lamina.stats.SeedStreams;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -416,8 +417,7 @@ final class FillingInLaminartCapability {
         if (mode.equals("diag")) {
             a = h.f1f2(F1_MISSES, false);
         } else {
-            long[] seeds = new long[squares];
-            for (int k = 0; k < squares; k++) seeds[k] = 5000L + k;
+            long[] seeds = SeedStreams.consecutive(FIRST_SQUARE_SEED, squares);
             if (!mode.equals("score3") && !mode.equals("score3long")) a = h.f1f2(seeds, true);
             if (mode.equals("score3long")) h.f3Long(articulationSeeds, Float.parseFloat(System.getProperty("fillingin.checkpoint", String.valueOf(LONG_CHECKPOINT))));
             else if (!mode.equals("score12")) b = h.f3(articulationSeeds);

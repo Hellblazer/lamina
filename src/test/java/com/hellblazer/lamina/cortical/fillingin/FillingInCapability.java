@@ -5,6 +5,8 @@ import com.hellblazer.lamina.cortical.fillingin.FillingInStimuli.Display;
 import com.hellblazer.lamina.cortical.fillingin.FillingInStimuli.Rect;
 import com.hellblazer.lamina.cortical.lightness.LightnessFrontEnd;
 import com.hellblazer.lamina.cortical.lightness.LightnessParams;
+import com.hellblazer.lamina.stats.SeedStreams;
+import com.hellblazer.lamina.stats.TestStats;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -61,6 +63,7 @@ final class FillingInCapability {
     static final LightnessParams LP = LightnessParams.paper();
     static final FillingInParams PRINTED = FillingInParams.printed();
     static final float F1_BAR = 0.95f, F2_BAR = 0.90f, F3A_BAR = 0.10f, F3B_SEPARATION = 0.05f, WILSON_BAR = 0.70f;
+    static final long FIRST_SQUARE_SEED = 5000L;
     static final int GAP = 3;
     static final int[] GAPS = {0, 1, 3, 6};
 
@@ -102,10 +105,8 @@ final class FillingInCapability {
 
     /** The 95% Wilson interval of k successes in n: {lower, upper}. */
     static double[] wilson(int k, int n) {
-        double z = 1.96, p = (double) k / n, z2 = z * z / n;
-        double centre = (p + z2 / 2) / (1 + z2);
-        double half = z * Math.sqrt(p * (1 - p) / n + z2 / (4.0 * n)) / (1 + z2);
-        return new double[] {Math.max(0, centre - half), Math.min(1, centre + half)};
+        var interval = TestStats.wilsonWithScaledZSquared(k, n, 1.96);
+        return new double[] {interval.lo(), interval.hi()};
     }
 
     private static final double[] T95 = {0, 12.706, 4.303, 3.182, 2.776, 2.571, 2.447, 2.365, 2.306, 2.262, 2.228, 2.201,
@@ -206,7 +207,7 @@ final class FillingInCapability {
     record F12(boolean f1, boolean f2, int f1Pass, int f2Pass, int n, int ablationPass, int monotone) {}
 
     F12 f1f2(int samples, long seed0) {
-        List<SquareResult> rs = parallel(samples, k -> square(seed0 + k));
+        List<SquareResult> rs = parallel(samples, k -> square(SeedStreams.consecutiveSeed(seed0, k)));
         int f1 = 0, f2 = 0, ab = 0, mono = 0, shut = 0;
         double[][] byGap = new double[GAPS.length][rs.size()];
         for (int k = 0; k < rs.size(); k++) {
@@ -338,7 +339,7 @@ final class FillingInCapability {
         h.line("filling-in capability, lamina-y7q: " + squares + " square displays, " + articulationSeeds + " articulation seeds, mu "
                + PRINTED.mu() + " nu " + PRINTED.nu());
         h.line("Wilson intervals treat patches and displays of one kind as independent; they are narrower than the sampling warrants.");
-        F12 a = h.f1f2(squares, 5000L);
+        F12 a = h.f1f2(squares, FIRST_SQUARE_SEED);
         F3Verdict b = h.f3(articulationSeeds);
         h.pool.shutdown();
         h.line("");

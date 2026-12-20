@@ -5,6 +5,7 @@ import com.hellblazer.lamina.cortical.laminart.LaminartData.Bin;
 import com.hellblazer.lamina.cortical.laminart.LaminartEquations.Extras;
 import com.hellblazer.lamina.cortical.laminart.LaminartEquations.Options;
 import com.hellblazer.lamina.cortical.laminart.LaminartEquations.Params;
+import com.hellblazer.lamina.stats.SeedStreams;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -550,7 +551,7 @@ final class LaminartCapability {
         }
     }
 
-    static Random rng(long seed, int idx) { return new Random(seed * 1_000_003L + idx * 7919L + 17); }
+    static Random rng(long seed, int idx) { return SeedStreams.laminartSceneRng(seed, idx); }
 
     // ------------------------------------------------------------------ C1
 
@@ -956,7 +957,7 @@ final class LaminartCapability {
         for (int i = first; i < first + n; i++) idxs.add(i);
         var cfg = new Cfg(300, 1e-4);
         var lines = pmap(idxs, i -> {
-            var rd = new Random((seed * 7919 + i) * 0x9E3779B97F4A7C15L);
+            var rd = SeedStreams.laminartSettingRng(seed, i);
             for (int b = 0; b < 8; b++) rd.nextDouble();
             var st = drawSetting(rd, i);
             return st.name() + "\t" + screenEval(st, seed, cfg) + "\t" + specOf(st);
