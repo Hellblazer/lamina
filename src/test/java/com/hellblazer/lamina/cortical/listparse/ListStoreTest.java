@@ -445,7 +445,7 @@ class ListStoreTest {
     private static final java.util.function.IntFunction<ListStore.Window> B1_WINDOW = len -> new ListStore.Window(0, 5.0 * len);
 
     private static ResonantList b1Loop() {
-        return new ResonantList(ResonantListTest.recall(B1_SPU), ResonantListTest.G_X, ResonantListTest.FULL);
+        return new ResonantList(ResonantListTest.recall(B1_SPU), ResonantListTest.FIXTURE_GAIN, ResonantListTest.FULL);
     }
 
     private static boolean onList(int[] list, int item) {
@@ -483,7 +483,7 @@ class ListStoreTest {
             }
         }
         var plain = new ListStore(ITEMS);
-        var noH = new ResonantList(ResonantListTest.recall(B1_SPU), ResonantListTest.G_X, new ResonantList.Options(true, Kg14Gates.ON, false));
+        var noH = new ResonantList(ResonantListTest.recall(B1_SPU), ResonantListTest.FIXTURE_GAIN, new ResonantList.Options(true, Kg14Gates.ON, false));
         plain.learnResonantDraw(noH, field, lists, committed, B1_WINDOW, B1_SPU, B1_PASSES, B1_TOLERANCE);
         float off = 0f;
         for (int i = 0; i < lists.length; i++) {

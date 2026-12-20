@@ -157,9 +157,11 @@ public final class ResonantList {
 
     /**
      * g_X, the gain that maps LIST PARSE's layer 4 onto KG14's range (Critical Assumption 9), a calibrated constant: the gain with the most lists recognized on
-     * seeds 11 to 18 over g = .0845 x {1/64 ... 8} (the loop feed with the bottom-up sum and the feedforward off-surround), recognition at the settled chunk (the largest
-     * chunk above .2, 10 time units after the presentation ends), ties to the smaller gain, chosen at .0845 x 1/4 with 56 of 80 lists; it recognized 19 of 30 lists on the held-out
-     * seeds 100 to 102 against STORE 2's x at 22. The records are in docs/list-resonance/calibrate/. The first-crossing reading of RDR-102 is reported beside it, not the rule.
+     * seeds 11 to 18 over g = .0845 x {1/64 ... 8}. The loop feed included the bottom-up sum and feedforward off-surround with the per-item gate Z^X on g_X [X_i]+.
+     * The per-chunk gates z_J and the H form were off. Recognition was read at the settled chunk (the largest chunk above .2, 10 time units after the presentation ends), with ties going to the smaller gain.
+     * The chosen gain, .0845 x 1/4, recognized 56 of 80 lists. The 80 lists comprise 56 distinct ordered lists and 38 distinct item sets.
+     * The gain recognized 19 of 30 lists on held-out seeds 100 to 102 against STORE 2's x at 22. The records in docs/list-resonance/calibrate/ also report
+     * RDR-102's first-crossing reading.
      */
     public static final float G_X = 0.021125f; // engineering: calibrated, RDR-103 Phase 3 recognition sweep at the settled chunk, seeds 11 to 18, held-out check seeds 100 to 102
 

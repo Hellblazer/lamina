@@ -18,8 +18,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * RDR-103 Phase 2 Step 1 (lamina-uii.1.4.1): the closed loop between KG14's chunk field and LIST PARSE ({@link ResonantList}), written before the
- * class. Every test uses {@link #G_X}, a gain chosen here for the test alone; the calibrated g_X does not exist before Phase 3.
+ * RDR-103 checks for the closed loop between KG14's chunk field and LIST PARSE ({@link ResonantList}).
+ * The Phase 2 fixtures use {@link #FIXTURE_GAIN} and the Phase 3 calibration check reads {@link ResonantList#G_X}.
  *
  * <p>Tests 1 to 7 are RDR lines 801 to 807 and the Test Plan; 8 to 10 are the pins that resolve lamina-2gc (RDR lines 370 to 383 and 755).
  */
@@ -29,8 +29,8 @@ class ResonantListTest {
     static final int[][] LISTS = ListStoreTest.LISTS;
     static final int SPU = ListStoreTest.SPU;
 
-    /** Test-local gain, inside the band spike D found usable (.0845 times 1/8 to 1/4, Key Discovery 23); not the calibrated g_X. */
-    static final float G_X = 0.02f;
+    /** Fixture gain within the band spike D found usable (.0845 times 1/8 to 1/4, Key Discovery 23). */
+    static final float FIXTURE_GAIN = 0.02f;
 
     static final ResonantList.Options CLOSED_ONLY = new ResonantList.Options(true, Kg14Gates.OFF, false);
     static final ResonantList.Options FULL = new ResonantList.Options(true, Kg14Gates.ON, true);
@@ -70,7 +70,7 @@ class ResonantListTest {
         var expectedTrace = new ListRecall.FieldTrace();
         int[][][] expected = base.run(field, cells, readouts, 7, expectedTrace);
         var trace = new ResonantList.Trace(false);
-        int[][][] got = new ResonantList(base, G_X, ResonantList.Options.OPEN).recall(field, cells, readouts, 7, trace);
+        int[][][] got = new ResonantList(base, FIXTURE_GAIN, ResonantList.Options.OPEN).recall(field, cells, readouts, 7, trace);
         assertTrue(expected[0][0].length > 0, "the reference run replays a list, so the comparison is not between two silences");
         assertTrue(Arrays.deepEquals(expected, got), "performed items, every readout and member");
         for (int b = 0; b <= k; b++) {
@@ -92,7 +92,7 @@ class ResonantListTest {
         float[] ones = new float[nc * ITEMS];
         Arrays.fill(ones, 1f);
         for (var options : new ResonantList.Options[] {CLOSED_ONLY, FULL}) {
-            var rl = new ResonantList(recall(1000), G_X, options);
+            var rl = new ResonantList(recall(1000), FIXTURE_GAIN, options);
             var learnedTrace = new ResonantList.Trace(false);
             var onesTrace = new ResonantList.Trace(false);
             int[] withRows = rl.recall(field, new int[] {cell}, new ListRecall.Readout[] {new ListRecall.Readout(s.rows(nc, false), false)}, 7, learnedTrace)[0][0];
@@ -116,7 +116,7 @@ class ResonantListTest {
         Arrays.fill(ones, 1f);
         var window = new ListStore.Window(0, 5.0 * list.length);
         var h = new ResonantList.Trace(true);
-        new ResonantList(recall(1000), G_X, FULL).store(field, cell, list, ones, window, SPU, h);
+        new ResonantList(recall(1000), FIXTURE_GAIN, FULL).store(field, cell, list, ones, window, SPU, h);
         float presented = 0f;
         for (int s = 0; s < h.y[0].length; s++) {
             for (int i = 0; i < ITEMS; i++) {
@@ -129,7 +129,7 @@ class ResonantListTest {
         }
         assertTrue(presented > 0f, "a presented item's Y rises: " + presented);
         var plain = new ResonantList.Trace(true);
-        new ResonantList(recall(1000), G_X, new ResonantList.Options(true, Kg14Gates.ON, false)).store(field, cell, list, ones, window, SPU, plain);
+        new ResonantList(recall(1000), FIXTURE_GAIN, new ResonantList.Options(true, Kg14Gates.ON, false)).store(field, cell, list, ones, window, SPU, plain);
         float unpresented = 0f;
         for (float[] y : plain.y[0]) {
             for (int i = list.length; i < ITEMS; i++) {
@@ -155,7 +155,7 @@ class ResonantListTest {
         var s = learned(field, LISTS.length);
         float[] rows = s.rows(nc, false);
         var window = new ListStore.Window(0, 5.0 * LISTS[1].length);
-        var rl = new ResonantList(recall(500), G_X, FULL);
+        var rl = new ResonantList(recall(500), FIXTURE_GAIN, FULL);
         rl.store(field, cell, LISTS[1], rows, window, 500, null); // warm the classes and the JIT before measuring
         long a0 = allocated();
         rl.store(field, cell, LISTS[1], rows, window, 500, null);
@@ -168,7 +168,7 @@ class ResonantListTest {
         long b0 = allocated();
         rl.recall(field, new int[] {cell}, rd, 1, null);
         long b1 = allocated();
-        new ResonantList(recall(1000), G_X, FULL).recall(field, new int[] {cell}, rd, 1, null);
+        new ResonantList(recall(1000), FIXTURE_GAIN, FULL).recall(field, new int[] {cell}, rd, 1, null);
         long b2 = allocated();
         assertEquals(b1 - b0, b2 - b1, 65536, "ResonantList.recall: bytes at 500 steps per unit " + (b1 - b0) + ", at 1000 " + (b2 - b1));
         // settle, probe and probePerformed (the scorers of the g_X sweep and of criterion (c)): doubling the steps per unit doubles the steps and adds no bytes per step
@@ -221,7 +221,7 @@ class ResonantListTest {
         var base = recall(500);
         var open = new ResonantList.Trace(true);
         var shut = new ResonantList.Trace(true);
-        var rl = new ResonantList(base, G_X, FULL);
+        var rl = new ResonantList(base, FIXTURE_GAIN, FULL);
         rl.withReadBackGate(1f).recall(field, new int[] {cell}, rd, 7, open);
         rl.withReadBackGate(0f).recall(field, new int[] {cell}, rd, 7, shut);
         int cueSteps = Math.round(base.cueUnits() * base.stepsPerUnit());
@@ -275,7 +275,7 @@ class ResonantListTest {
         var explicit = new ResonantList(recall(500), ResonantList.G_X, FULL).recall(field, new int[] {cell}, rows, 3, null);
         var byDefault = new ResonantList(recall(500), FULL).recall(field, new int[] {cell}, rows, 3, null);
         assertTrue(Arrays.deepEquals(explicit, byDefault), "the default constructor is the frozen gain");
-        // the gain acts on the settle and probe paths (X into the chunk cells); the readings of the default constructor are those of G_X, bit for bit
+        // the gain acts on the settle and probe paths (X into the chunk cells); the readings of the default constructor are those of ResonantList.G_X, bit for bit
         var viaDefault = new ResonantList(recall(500), CLOSED_ONLY).settleBoth(field, LISTS, 500);
         var viaGain = new ResonantList(recall(500), ResonantList.G_X, CLOSED_ONLY).settleBoth(field, LISTS, 500);
         for (int b = 0; b < LISTS.length; b++) {
@@ -339,8 +339,8 @@ class ResonantListTest {
         var window = new ListStore.Window(0, 5.0 * LISTS[0].length);
         var off = new ResonantList.Trace(true);
         var c1 = new ResonantList.Trace(true);
-        float[] rowOff = new ResonantList(recall(1000), G_X, new ResonantList.Options(true, Kg14Gates.OFF, true)).store(field, cell, LISTS[0], rows, window, SPU, off);
-        float[] rowC1 = new ResonantList(recall(1000), G_X, new ResonantList.Options(true, Kg14Gates.of(Kg14Params.EPS, 0f, 0f), true)).store(field, cell, LISTS[0], rows, window, SPU, c1);
+        float[] rowOff = new ResonantList(recall(1000), FIXTURE_GAIN, new ResonantList.Options(true, Kg14Gates.OFF, true)).store(field, cell, LISTS[0], rows, window, SPU, off);
+        float[] rowC1 = new ResonantList(recall(1000), FIXTURE_GAIN, new ResonantList.Options(true, Kg14Gates.of(Kg14Params.EPS, 0f, 0f), true)).store(field, cell, LISTS[0], rows, window, SPU, c1);
         float peak = 0f;
         for (float v : off.sum[0]) {
             peak = Math.max(peak, Math.abs(v)); // the sum of c over every chunk: most chunks are inhibited below 0
@@ -397,7 +397,7 @@ class ResonantListTest {
         float[] a = new float[own.memberState()], b = new float[split.memberState()];
         int zAt = 2 * n, cAt = 3 * n; // [x][y][Z] then [c]
         for (int i = 0; i < n; i++) {
-            a[i] = G_X * Math.max(x[i], 0f);
+            a[i] = FIXTURE_GAIN * Math.max(x[i], 0f);
             a[zAt + i] = zx[i];
             b[zAt + i] = 1f; // Z at rest, x at rest: KG14's own sums are zero
         }
@@ -407,7 +407,7 @@ class ResonantListTest {
         own.load(0, a);
         split.load(0, b);
         own.step(dt);
-        ResonantList.splitLoop(field, G_X, x, zx, split.upper().state(), 1, dt);
+        ResonantList.splitLoop(field, FIXTURE_GAIN, x, zx, split.upper().state(), 1, dt);
         split.step(dt);
         double most = 0.0;
         for (int j = 0; j < nc; j++) {
@@ -430,10 +430,10 @@ class ResonantListTest {
         float dt = (float) Math.scalb(1.0, -6);
         int steps = (int) Math.round(120 / dt); // 120 time units, eighteen time constants of the slowest item here (X = 10, rate .15)
         for (int s = 0; s < steps; s++) {
-            ResonantList.splitGate(G_X, x, zx, 1, dt);
+            ResonantList.splitGate(FIXTURE_GAIN, x, zx, 1, dt);
         }
         for (int i = 0; i < x.length; i++) {
-            double sig = G_X * Math.max(x[i], 0f);
+            double sig = FIXTURE_GAIN * Math.max(x[i], 0f);
             double eq = Kg14Params.EPS / (Kg14Params.EPS + Kg14Params.LAMBDA * sig + Kg14Params.MU * sig * sig);
             assertEquals(eq, zx[i], 1e-4, "Z^X at X = " + x[i]);
         }
@@ -460,7 +460,7 @@ class ResonantListTest {
         float[] x = new float[field.items()], zx = new float[field.items()], c = new float[field.chunkCount()];
         x[item] = 0.1f;
         Arrays.fill(zx, 1f);
-        ResonantList.splitLoop(field, G_X, x, zx, c, 1, dt);
+        ResonantList.splitLoop(field, FIXTURE_GAIN, x, zx, c, 1, dt);
         return c[j];
     }
 
@@ -476,7 +476,7 @@ class ResonantListTest {
         var plain = new ListStore(ITEMS);
         plain.learn(cell, LISTS[1], window, SPU);
         float[] rows = learned(field, LISTS.length).rows(nc, false);
-        float[] row = new ResonantList(recall(500), G_X, ResonantList.Options.OPEN).store(field, cell, LISTS[1], rows, window, SPU, null);
+        float[] row = new ResonantList(recall(500), FIXTURE_GAIN, ResonantList.Options.OPEN).store(field, cell, LISTS[1], rows, window, SPU, null);
         assertArrayEquals(plain.row(cell), row, 0f);
     }
 
@@ -512,7 +512,7 @@ class ResonantListTest {
         var field = field();
         int nc = field.chunkCount(), spu = 500;
         float[] rows = learned(field, LISTS.length).rows(nc, false);
-        var rl = new ResonantList(recall(spu), G_X, FULL);
+        var rl = new ResonantList(recall(spu), FIXTURE_GAIN, FULL);
         int[] prefix = {0, 1};
         var plain = rl.probe(field, rows, prefix, 3, 1, spu);
         var motor = rl.probePerformed(field, rows, prefix, 3, 1, spu);
@@ -538,7 +538,7 @@ class ResonantListTest {
         var field = field();
         int nc = field.chunkCount(), spu = 500;
         float[] rows = learned(field, LISTS.length).rows(nc, false);
-        var rl = new ResonantList(recall(spu), G_X, FULL);
+        var rl = new ResonantList(recall(spu), FIXTURE_GAIN, FULL);
         int[] prefix = {0, 1};
         var plain = rl.probePerformed(field, rows, prefix, 3, 1, spu);
         var split = new ResonantList.ReadBackSplit(learnedMask(field, LISTS.length));
@@ -562,7 +562,7 @@ class ResonantListTest {
         float[] rows = learned(field, k).rows(nc, false);
         boolean[] mask = learnedMask(field, k), all = new boolean[nc], none = new boolean[nc];
         Arrays.fill(all, true);
-        var rl = new ResonantList(recall(spu), G_X, FULL);
+        var rl = new ResonantList(recall(spu), FIXTURE_GAIN, FULL);
         int[] prefix = {0, 1};
         var split = new ResonantList.ReadBackSplit(mask);
         var every = new ResonantList.ReadBackSplit(all);
@@ -603,8 +603,8 @@ class ResonantListTest {
         boolean[] mask = learnedMask(field, LISTS.length);
         var coarse = new ResonantList.ReadBackSplit(mask);
         var fine = new ResonantList.ReadBackSplit(mask);
-        new ResonantList(recall(250), G_X, FULL).probePerformed(field, rows, new int[] {0, 1}, 3, 1, 250, coarse);
-        new ResonantList(recall(500), G_X, FULL).probePerformed(field, rows, new int[] {0, 1}, 3, 1, 500, fine);
+        new ResonantList(recall(250), FIXTURE_GAIN, FULL).probePerformed(field, rows, new int[] {0, 1}, 3, 1, 250, coarse);
+        new ResonantList(recall(500), FIXTURE_GAIN, FULL).probePerformed(field, rows, new int[] {0, 1}, 3, 1, 500, fine);
         assertEquals(1.0, coarse.committedBefore() / fine.committedBefore(), .1);
         assertEquals(1.0, coarse.restBefore() / fine.restBefore(), .1);
         assertEquals(1.0, coarse.committedAfter() / fine.committedAfter(), .1);
@@ -617,7 +617,7 @@ class ResonantListTest {
         int nc = field.chunkCount(), spu = 500;
         float[] rows = learned(field, LISTS.length).rows(nc, false);
         boolean[] mask = learnedMask(field, LISTS.length);
-        var rl = new ResonantList(recall(spu), G_X, FULL);
+        var rl = new ResonantList(recall(spu), FIXTURE_GAIN, FULL);
         int[] prefix = {0, 1};
         var with = new ResonantList.ReadBackSplit(mask);
         var without = new ResonantList.ReadBackSplit(mask);
@@ -642,7 +642,7 @@ class ResonantListTest {
         var field = field();
         int nc = field.chunkCount(), spu = 250;
         float[] rows = learned(field, LISTS.length).rows(nc, false);
-        var g = new ResonantList(recall(spu), G_X, FULL);
+        var g = new ResonantList(recall(spu), FIXTURE_GAIN, FULL);
         int[] prefix = {0, 1};
         var plain = g.probePerformed(field, rows, prefix, 3, 1, spu);
         assertSameProbe(plain, g.withReadBackThreshold(0f).probePerformed(field, rows, prefix, 3, 1, spu), "threshold 0");
@@ -657,7 +657,7 @@ class ResonantListTest {
         var field = field();
         int nc = field.chunkCount(), cell = ListStoreTest.chunkOf(field, LISTS[2]);
         var rd = new ListRecall.Readout[] {new ListRecall.Readout(learned(field, LISTS.length).rows(nc, false), false)};
-        var rl = new ResonantList(recall(500), G_X, FULL);
+        var rl = new ResonantList(recall(500), FIXTURE_GAIN, FULL);
         var plain = new ResonantList.Trace(true);
         var thresholded = new ResonantList.Trace(true);
         rl.recall(field, new int[] {cell}, rd, 7, plain);
@@ -676,7 +676,7 @@ class ResonantListTest {
         var field = field();
         int nc = field.chunkCount(), spu = 250;
         float[] rows = learned(field, LISTS.length).rows(nc, false);
-        var g = new ResonantList(recall(spu), G_X, FULL);
+        var g = new ResonantList(recall(spu), FIXTURE_GAIN, FULL);
         int[] list = LISTS[2];
         var plain = g.probe(field, rows, list, -1, 0, spu);
         var same = g.probe(field, rows, list, -1, 0, spu, ResonantList.SETTLE_UNITS);
@@ -699,8 +699,8 @@ class ResonantListTest {
 
     /** The three ways the read-back is taken: G's (gates on, H form), a forced z of .5 beside H, and neither gate nor H. */
     private static ResonantList[] splitVariants(int spu) {
-        var g = new ResonantList(recall(spu), G_X, FULL);
-        return new ResonantList[] {g, g.withReadBackGate(.5f), new ResonantList(recall(spu), G_X, CLOSED_ONLY)};
+        var g = new ResonantList(recall(spu), FIXTURE_GAIN, FULL);
+        return new ResonantList[] {g, g.withReadBackGate(.5f), new ResonantList(recall(spu), FIXTURE_GAIN, CLOSED_ONLY)};
     }
 
     private static final String[] VARIANT_NAMES = {"G (gates on, H)", "forced z .5 with H", "no gate, no H"};
@@ -866,7 +866,7 @@ class ResonantListTest {
         int nc = field.chunkCount(), spu = 100;
         float[] rows = learned(field, LISTS.length).rows(nc, false);
         boolean[] mask = learnedMask(field, LISTS.length);
-        var rl = new ResonantList(recall(spu), G_X, FULL);
+        var rl = new ResonantList(recall(spu), FIXTURE_GAIN, FULL);
         int[] prefix = {0, 1, 2};
         for (double delay : new double[] {0, 1, 2.5}) {
             for (int finalItem : new int[] {3, -1}) {

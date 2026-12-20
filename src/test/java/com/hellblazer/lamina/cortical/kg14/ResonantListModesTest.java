@@ -29,7 +29,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  */
 class ResonantListModesTest {
 
-    /** Test-local gain, as ResonantListTest.G_X: not the calibrated g_X, which does not exist before Phase 3. */
+    /** Test-local gain shared by value with ResonantListTest. Phase 3 froze the study gain separately. */
     static final float GX = 0.02f;
     static final int SPU = 500;
 
