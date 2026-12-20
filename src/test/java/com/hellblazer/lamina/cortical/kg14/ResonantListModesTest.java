@@ -782,8 +782,8 @@ class ResonantListModesTest {
     @Test
     void aGridRowsLegacyColumnsAreTheTieCountingProbesAndItsStrictColumnsCountItsRecords() {
         var r = recall();
-        var p = ResonantListModes.prepare(13, 5, 2, r, GX, SPU, true);
-        String[] row = ResonantListModes.gridRow(p, r, GX).split("\t", -1);
+        var p = tinyPairs();
+        String[] row = tinyGridRow().split("\t", -1);
         int n = ResonantListModes.GRID.length, legacy = ResonantListModes.gridHeader().split("\t").length;
         assertEquals(ResonantListModes.gridHeaderFull().split("\t").length, row.length);
         var arms = new ResonantList[] {new ResonantList(r, GX, ResonantListModes.G), new ResonantList(r, GX, ResonantListModes.C1), new ResonantList(r, 0f, ResonantList.Options.OPEN)};
@@ -836,7 +836,7 @@ class ResonantListModesTest {
         assertEquals("G", ResonantListStrict.CONDS[0]);
         assertEquals("SELF", ResonantListStrict.CONDS[3]);
         assertEquals("NORB", ResonantListStrict.CONDS[4]);
-        var p = ResonantListModes.prepare(13, 5, 2, r, GX, SPU, true);
+        var p = tinyPairs();
         int k = java.util.stream.IntStream.range(0, p.fates().length).filter(i -> p.fates()[i] == ResonantListStudy.Fate.PASSED).findFirst().orElse(-1);
         assertTrue(k >= 0, "the tiny draw (seed 13, 5 lists, 2 pairs) has a pair that passed the screen; with none this test would check nothing");
         float[][] read = new float[5][];
@@ -1489,8 +1489,23 @@ class ResonantListModesTest {
 
     // ------------------------------------------------------------------ lamina-c5b: three reported-only controls
 
+    private static ResonantListModes.Pairs tinyPairsOnce;
+    private static String tinyGridRowOnce;
+
+    /** The tiny calibration draw (seed 13, 5 lists, 2 pairs), prepared once: no test writes into it, and every array a test changes is a copy. */
     private static ResonantListModes.Pairs tinyPairs() {
-        return ResonantListModes.prepare(13, 5, 2, recall(), GX, SPU, true);
+        if (tinyPairsOnce == null) {
+            tinyPairsOnce = ResonantListModes.prepare(13, 5, 2, recall(), GX, SPU, true);
+        }
+        return tinyPairsOnce;
+    }
+
+    /** The grid's row on the tiny draw, computed once; each test that reads it compares it with probes it runs itself. */
+    private static String tinyGridRow() {
+        if (tinyGridRowOnce == null) {
+            tinyGridRowOnce = ResonantListModes.gridRow(tinyPairs(), recall(), GX);
+        }
+        return tinyGridRowOnce;
     }
 
     private static int firstPassed(ResonantListModes.Pairs p) {
@@ -1633,7 +1648,7 @@ class ResonantListModesTest {
         int k = firstPassed(p);
         assertTrue(k >= 0, "the tiny draw (seed 13, 5 lists, 2 pairs) has a pair that passed the screen; with none this test would check nothing");
         var arms = ResonantListModes.conditions(r, GX);
-        var grid = ResonantListStrict.decodeAll(ResonantListModes.gridRow(p, r, GX).split("\t", -1)[ResonantListModes.gridHeaderFull().split("\t").length - 1]);
+        var grid = ResonantListStrict.decodeAll(tinyGridRow().split("\t", -1)[ResonantListModes.gridHeaderFull().split("\t").length - 1]);
         for (String c : ResonantListStrict.CONTROLS) {
             for (double d : ResonantListModes.GRID) {
                 assertEquals(ResonantListStrict.at(grid, "G", d).size(), ResonantListStrict.at(grid, c, d).size(), c + " is run on every pair G is run on, at delay " + d);
