@@ -284,6 +284,23 @@ class VaultTest {
     }
 
     @Test
+    void studiesWithoutListsOmitItemSetsOrUseADash(@TempDir Path root) throws IOException {
+        var reg = Registrations.parse("r1", REG.replace("n: 8\nlists-per-round: 2\nexplored-item-sets: 0\n", ""));
+        Path record = Files.createDirectories(root.resolve("docs/ledger/confirmations/r1")).resolve("round-1.md");
+        var draws = List.of(new Draw(2, "demo", "-", "G", "D", "1000", "-", "auditor", "confirmation", "r1"),
+                            new Draw(3, "demo", "-", "G", "D", "1001", "-", "auditor", "confirmation", "r1"));
+        for (String line : List.of("", "item-sets: -\n", "item-sets: 0.2, 3.4\n")) {
+            Files.writeString(record, "round: 1\nsession: auditor\ndraws: 1000, 1001\n" + line);
+            var problems = check(draws, Map.of("r1", reg), root);
+            if (line.contains("0.2")) {
+                assertTrue(problems.stream().anyMatch(p -> p.contains("item sets outside a list study")), problems.toString());
+            } else {
+                assertEquals(List.of(), problems);
+            }
+        }
+    }
+
+    @Test
     void aCleanVaultPasses(@TempDir Path root) throws IOException {
         assertEquals(List.of(), run(root, draw("1", "0.1;2.3;0.1", "producer", "exploration", ""), draw("1000", "4.5;0.7", "auditor", "confirmation", "r1"),
                 draw("1001", "3.6", "auditor", "confirmation", "r1")));

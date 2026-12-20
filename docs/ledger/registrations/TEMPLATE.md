@@ -19,7 +19,7 @@ session: <the producer's session name>
 session-id: <producer's actual Claude sessionId or Codex thread_id UUID>
 identity: <producer's Nexus identity, i and digits>
 code-commit: <commit of the code the runs use>
-results-paths: <comma-separated repository-relative directories for this decision's data and run records outside docs/ledger/>
+results-paths: <comma-separated repository-relative directories without . or .. components for this decision's data and run records outside docs/ledger/>
 claim: <candidate id> | <count, figure-match, negative-seeded or mechanism> | <the claim in one sentence> | null <the effect the claim states, e.g. p <= 0.5> | <ledger row id>
 configurations: <every configuration to be tried: readouts, delays, arms, parameter points>
 alpha: <decision-level alpha, e.g. 0.05>
@@ -79,7 +79,7 @@ host: <the lab host, its architecture (uname -m) and the Java version (java -ver
 scorer-commit: <as section 3>
 seed: <this round's selection seed, lowercase hex, at least 32 digits; no other round's seed>
 draws: <the positions taken from the reserved range, comma-separated, in the order the selection took them; draws-per-round of them>
-item-sets: <list studies: one vault item_sets value per draw, in draws order, separated by commas, e.g. 0.2;3.4, 1.5>
+item-sets: <list studies: one vault item_sets value per draw, in draws order, separated by commas, e.g. 0.2;3.4, 1.5. Other studies omit the field or write a single dash (-)>
 outcome: <pass or fail per candidate, with the test statistic and p-value>
 (identity, model, run-head and host are absent from records written before 2026-12-17)
 log: docs/ledger/confirmations/<id>/round-<k>-lab-remote.log (a file under this directory may show round k's seed only if its name begins round-<k>-)

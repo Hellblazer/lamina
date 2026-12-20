@@ -78,7 +78,8 @@ data before your round has run.
    transcript itself: lamina is public. Append one
    vault row per draw (`use` confirmation, the registration id, your session, and in a list study the draw's item
    sets, each set's items in ascending order joined by `.`, the sets joined by `;`). Use the same values in the
-   run record's `item-sets` field, with one comma-separated group per draw in draws order. Append the round section to
+   run record's `item-sets` field, with one comma-separated group per draw in draws order. For other studies, omit
+   this field or write `item-sets: -`. Append the round section to
    the registration. List earlier rounds for the same claims, including those in other registrations, as
    `<registration id>/round-<k>` with their outcomes. Run `./mvnw test -Dtest='RegistrationTest,VaultTest'`
    before you commit; both must pass.

@@ -191,14 +191,11 @@ final class Registrations {
     }
 
     /** The number of item sets of a list study over {@code n} items: lists of 2 to 5 items (ListRecallStudy line 69), so the sum of C(n, 2..5). */
-    static long itemSetUniverse(int n) {
-        long sum = 0;
-        for (int k = 2; k <= 5; k++) {
-            long c = 1;
-            for (int i = 0; i < k; i++) {
-                c = c * (n - i) / (i + 1);
-            }
-            sum += n >= k ? c : 0;
+    static BigInteger itemSetUniverse(int n) {
+        BigInteger sum = BigInteger.ZERO, combinations = BigInteger.ONE;
+        for (int k = 1; k <= Math.min(n, 5); k++) {
+            combinations = combinations.multiply(BigInteger.valueOf(n - k + 1L)).divide(BigInteger.valueOf(k));
+            if (k >= 2) sum = sum.add(combinations);
         }
         return sum;
     }
@@ -471,7 +468,7 @@ final class Registrations {
             if (r.n() == null || !lists.matches("[1-9]\\d*") || !explored.matches("\\d+")) {
                 out.add("n, lists-per-round and explored-item-sets must be integers");
             } else if (k != null) {
-                BigInteger left = BigInteger.valueOf(itemSetUniverse(r.n())).subtract(new BigInteger(explored));
+                BigInteger left = itemSetUniverse(r.n()).subtract(new BigInteger(explored));
                 BigInteger required = new BigInteger(lists).multiply(BigInteger.valueOf(4L * k));
                 if (left.compareTo(required) < 0) {
                     out.add("n = " + r.n() + " leaves " + left + " unexplored item sets, fewer than 4 x K x lists per round = " + required);
@@ -657,9 +654,12 @@ final class Registrations {
             if (r.n() == null && !draws.equals(order.subList(0, Math.min(draws.size(), order.size())))) {
                 out.add("round " + i + " draws are not the first " + draws.size() + " positions of the selection order: a study without item sets skips nothing");
             }
+            // The shuffle is a dense permutation of a bounded range. Invert it once for all draws.
+            int[] rank = new int[order.size()];
+            for (int j = 0; j < order.size(); j++) rank[(int) (order.get(j) - range.from())] = j;
             int at = -1;
             for (long d : draws) {
-                int idx = order.indexOf(d);
+                int idx = d < range.from() || d > range.to() ? -1 : rank[(int) (d - range.from())];
                 if (idx < 0) {
                     out.add("round " + i + " draw " + d + " is outside the reserved range");
                 } else if (idx <= at) {
@@ -734,9 +734,9 @@ final class Registrations {
 
     private static boolean validResultsPath(String directory) {
         try {
-            Path path = Path.of(directory).normalize();
+            Path path = Path.of(directory);
             Path ledger = Path.of("docs", "ledger");
-            return !directory.isBlank() && !path.toString().isEmpty() && !path.isAbsolute() && !path.startsWith("..")
+            return path.equals(path.normalize()) && !directory.isBlank() && !path.toString().isEmpty() && !path.isAbsolute() && !path.startsWith("..")
                     && !path.startsWith(".git") && !path.startsWith(ledger) && !ledger.startsWith(path);
         } catch (InvalidPathException e) {
             return false;
@@ -791,7 +791,7 @@ final class Registrations {
                 continue;
             }
             var containing = sections.entrySet().stream()
-                    .filter(v -> v.getValue().containsKey(s) && v.getValue().get(s).stripTrailing().equals(block.stripTrailing()))
+                    .filter(v -> sameSection(v.getValue().get(s), block, s.equals(S3) && r.rounds() > 0))
                     .map(Map.Entry::getKey).toList();
             if (containing.isEmpty()) {
                 if (!results.isEmpty()) {
@@ -809,6 +809,27 @@ final class Registrations {
                 out.add("the scorer commit " + scorer + " does not descend from section 2's commit " + containing.get(0) + ": it was not written after the approval");
             }
         }
+    }
+
+    /** After results, a round can open with comment lines. Keep the committed scorer text intact. */
+    private static boolean sameSection(String committed, String current, boolean beforeRound) {
+        if (committed == null) return false;
+        if (current.stripTrailing().equals(committed.stripTrailing())) return true;
+        if (!beforeRound) return false;
+        // Discard trailing empty lines, preserving horizontal space on the last scorer line.
+        // As in parse(), only LF separates lines after CRLF normalization.
+        String prefix = String.join("\n", committed.split("\n")) + "\n";
+        if (!current.startsWith(prefix)) return false;
+        boolean inComment = false;
+        for (String line : current.substring(prefix.length()).split("\n")) {
+            String trimmed = line.strip();
+            if (trimmed.isEmpty()) continue;
+            if (!inComment && !trimmed.startsWith("<!--")) return false;
+            int end = trimmed.indexOf("-->");
+            if (end >= 0 && end + 3 != trimmed.length()) return false;
+            inComment = end < 0;
+        }
+        return !inComment;
     }
 
     private static boolean strictlyPrecededBy(Git git, String commit, List<String> candidates) throws IOException {
