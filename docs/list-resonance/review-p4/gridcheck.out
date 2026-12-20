@@ -1,0 +1,48 @@
+seed 13 pair 0 PASSED
+seed 13 pair 1 SCREENED_OUT
+seed 13 pair 2 SCREENED_OUT
+seed 13 pair 3 SCREENED_OUT
+seed 13 pair 4 PASSED
+seed 13 done
+seed 12 pair 0 SCREENED_OUT
+seed 12 pair 1 SCREENED_OUT
+seed 12 pair 2 PASSED
+seed 12 pair 3 PASSED
+seed 14 pair 0 PASSED
+seed 12 pair 4 PASSED
+seed 14 pair 1 SCREENED_OUT
+seed 14 pair 2 PASSED
+seed 12 done
+seed 14 pair 3 SCREENED_OUT
+seed 14 pair 4 SCREENED_OUT
+seed 14 done
+seed 11 pair 0 SCREENED_OUT
+seed 11 pair 1 SCREENED_OUT
+seed 11 pair 2 SCREENED_OUT
+seed 11 pair 3 PASSED
+seed 11 pair 4 SCREENED_OUT
+seed 11 done
+seed 15 pair 0 PASSED
+seed 15 pair 1 SCREENED_OUT
+seed 15 pair 2 SCREENED_OUT
+seed 15 pair 3 PASSED
+seed 15 pair 4 PASSED
+seed 15 done
+seed 17 pair 0 SCREENED_OUT
+seed 17 pair 1 PASSED
+seed 16 pair 0 SCREENED_OUT
+seed 16 pair 1 SCREENED_OUT
+seed 16 pair 2 PASSED
+seed 17 pair 2 SCREENED_OUT
+seed 17 pair 3 SCREENED_OUT
+seed 17 pair 4 SCREENED_OUT
+seed 17 done
+seed 16 pair 3 PASSED
+seed 16 pair 4 PASSED
+seed 16 done
+seed 18 pair 0 SCREENED_OUT
+seed 18 pair 1 SCREENED_OUT
+seed 18 pair 2 PASSED
+seed 18 pair 3 PASSED
+seed 18 pair 4 SCREENED_OUT
+seed 18 done

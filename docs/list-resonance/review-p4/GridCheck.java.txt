@@ -1,0 +1,55 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+package com.hellblazer.lamina.cortical.kg14;
+
+import com.hellblazer.lamina.cortical.listparse.ListRecall;
+import com.hellblazer.lamina.cortical.listparse.ResonantList;
+import com.hellblazer.lamina.cortical.listparse.MotorParams;
+
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+
+/**
+ * Phase 4 review check (lamina-uii.1.6.5): the probe grid's G rows recomputed at the checked-out revision, with the calls of ResonantListModes.gridRow.
+ * Not a scored run and not a calibration: it reads no outcome. Arguments: output file, threads.
+ */
+final class GridCheck {
+    public static void main(String[] a) throws Exception {
+        float gx = Float.parseFloat(System.getProperty("resonance.gx"));
+        int[] seeds = ResonantListModes.CALIBRATION_SEEDS;
+        var r = ListRecall.standard(MotorParams.working());
+        var pool = Executors.newFixedThreadPool(Integer.parseInt(a[1]));
+        try {
+            List<Future<String>> fs = new ArrayList<>();
+            for (int seed : seeds) {
+                fs.add(pool.submit(() -> {
+                    var p = ResonantListModes.prepare(seed, 6, ResonantListModes.PAIRS, r, gx, ResonantListModes.B1_STEPS, true);
+                    var arms = ResonantListModes.conditions(r, gx);
+                    var b = new StringBuilder();
+                    for (int k = 0; k < p.fates().length; k++) {
+                        System.out.println("seed " + seed + " pair " + k + " " + p.fates()[k]);
+                        if (p.fates()[k] != ResonantListStudy.Fate.PASSED) {
+                            continue;
+                        }
+                        for (double d : ResonantListModes.GRID) {
+                            var split = new ResonantList.ReadBackSplit(p.learned());
+                            b.append(ResonantListModes.pairRun(p, k, "G", d, ResonantListModes.probeCond(arms, p, k, "G", d, split), split).tsv()).append('\n');
+                        }
+                    }
+                    System.out.println("seed " + seed + " done");
+                    return b.toString();
+                }));
+            }
+            var out = new StringBuilder(ResonantListStrict.PairRun.TSV_HEADER).append('\n');
+            for (var f : fs) {
+                out.append(f.get());
+                Files.writeString(Path.of(a[0]), out.toString());
+            }
+        } finally {
+            pool.shutdownNow();
+        }
+    }
+}
