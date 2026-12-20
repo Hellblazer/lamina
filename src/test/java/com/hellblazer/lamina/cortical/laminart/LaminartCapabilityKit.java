@@ -7,6 +7,7 @@ import com.hellblazer.lamina.cortical.laminart.LaminartCapability.Scene;
 import com.hellblazer.lamina.cortical.laminart.LaminartCapability.Setting;
 import com.hellblazer.lamina.cortical.laminart.LaminartCapability.Snap;
 import com.hellblazer.lamina.cortical.laminart.LaminartData.Bin;
+import com.hellblazer.lamina.stats.SeedStreams;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -179,7 +180,7 @@ final class LaminartCapabilityKit {
      */
     static Kit startKit(Setting st, Scene.Raster scene, int type, long seed, int idx) {
         if (type == 1 && (scene.rows() != C1_ROWS || scene.cols() != C1_COLS)) throw new IllegalArgumentException("the strips are placed on the C1 lattice");
-        var rng = rng(seed, 100 * type + idx);
+        var rng = SeedStreams.laminartC1StartRng(seed, type, idx);
         var kit = new Kit(st, scene, 0, 0, 0);
         if (st.orientations() == K) {
             var donor = st.build(scene, 0, 0, 0); // the copy only draws the start state; the kit runs it
@@ -196,7 +197,7 @@ final class LaminartCapabilityKit {
     }
 
     static C1Sample c1Offset(Setting st, long seed, int idx) {
-        var sc = lineScene(rng(seed, 500 + idx), true);
+        var sc = lineScene(SeedStreams.laminartC1OffsetRng(seed, idx), true);
         var on = settle(st, sc.raster(), 0, 0, 0);
         on.kit().load(Scene.Raster.blank(LINE_ROWS, LINE_COLS), 0, 0, 0);
         var off = drive(on.kit(), 1500, 1e-6, (k, rate) -> k.snap().max() <= THRESH && rate <= 1e-4);
@@ -205,10 +206,10 @@ final class LaminartCapabilityKit {
     }
 
     static C1Sample c1Decay(Setting st, long seed, int idx) {
-        var sc = lineScene(rng(seed, 900 + idx), false);
+        var sc = lineScene(SeedStreams.laminartC1DecaySceneRng(seed, idx), false);
         var base = settle(st, sc.raster(), 0, 0, 0);
         if (!base.converged()) return new C1Sample("decay", idx, false, Double.NaN, base.t(), false);
-        var rng = rng(seed, 950 + idx);
+        var rng = SeedStreams.laminartC1DecayPerturbationRng(seed, idx);
         var pert = new Kit(st, sc.raster(), 0, 0, 0);
         pert.copyState(base.kit());
         for (int area = 0; area < 2; area++) {
@@ -446,7 +447,7 @@ final class LaminartCapabilityKit {
         var pos = new ArrayList<Integer>();
         for (int i = 0; i < 8; i++) pos.add(i);
         var alone = pmap(pos, i -> {
-            var rg = rng(seed, 700 + i);
+            var rg = SeedStreams.laminartAttentionAloneRng(seed, i);
             var blank = Scene.Raster.blank(ATT_ROWS, ATT_COLS);
             double row = rg.nextDouble() * (ATT_ROWS - 1), col = rg.nextDouble() * (ATT_COLS - 1);
             var run = drive(new Kit(st, blank, ATT_PEAK, row, col), 2000, RATE_TOL, null);

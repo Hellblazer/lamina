@@ -10,6 +10,7 @@ import com.hellblazer.lamina.cortical.listparse.ListParseProtocol;
 import com.hellblazer.lamina.cortical.listparse.ListRecall;
 import com.hellblazer.lamina.cortical.listparse.ListStore;
 import com.hellblazer.lamina.cortical.listparse.MotorParams;
+import com.hellblazer.lamina.stats.SeedStreams;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -140,7 +141,7 @@ public final class ModulatoryStoreSpike {
             }
         }
         members[total] = control;
-        var out = r.run(t.frozen(), members, new ListRecall.Readout[] {new ListRecall.Readout(mLearned, false), new ListRecall.Readout(mZero, false), new ListRecall.Readout(mLearned, true)}, 1000L * t.seed());
+        var out = r.run(t.frozen(), members, new ListRecall.Readout[] {new ListRecall.Readout(mLearned, false), new ListRecall.Readout(mZero, false), new ListRecall.Readout(mLearned, true)}, SeedStreams.listRecallTrialSeed(t.seed()));
         int[][][] performed = new int[k][][], zeroM = new int[k][][], held = new int[k][][];
         boolean[] exact = new boolean[k], exactHeld = new boolean[k];
         for (int i = 0, q = 0; i < k; i++) {

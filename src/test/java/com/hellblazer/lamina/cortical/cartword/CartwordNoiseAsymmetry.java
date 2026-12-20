@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package com.hellblazer.lamina.cortical.cartword;
 
+import com.hellblazer.lamina.stats.SeedStreams;
+
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -117,7 +119,7 @@ public final class CartwordNoiseAsymmetry {
         SplittableRandom[] rng = new SplittableRandom[n];
         int[] feat = new int[n];
         double[][] integ = new double[n][N];
-        for (int b = 0; b < n; b++) rng[b] = new SplittableRandom(20261212L + b);
+        for (int b = 0; b < n; b++) rng[b] = SeedStreams.cartwordHoldNoiseRng(b);
         float[] d120 = new float[n];
         boolean[] mid = new boolean[n], rivalMid = new boolean[n];
         for (long step = 0; step < 600L * spm; step++) {

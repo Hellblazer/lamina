@@ -71,7 +71,7 @@ public final class Kg14CapabilityLearned {
                 sum += w0[i * chunks + j];
             }
             double mean = sum / set.length;
-            SplittableRandom rng = new SplittableRandom(seed * 7_919L + j);
+            SplittableRandom rng = SeedStreams.kg14NaiveChunkRng(seed, j);
             for (int i : set) {
                 w[i * chunks + j] = (float) (2 * mean * rng.nextDouble());
             }
@@ -101,7 +101,7 @@ public final class Kg14CapabilityLearned {
                 w[set[0] * chunks + j] = 1f;
                 continue;
             }
-            SplittableRandom rng = new SplittableRandom(seed * 104_729L + j + CALIBRATED_STREAM);
+            SplittableRandom rng = SeedStreams.kg14CalibratedChunkRng(seed, j);
             double[] r = new double[s];
             double sum = 0;
             for (int q = 0; q < s; q++) {
@@ -115,8 +115,6 @@ public final class Kg14CapabilityLearned {
         }
         return new Kg14Description(items, structured.sets(), structured.orders(), w, structured.params());
     }
-
-    static final long CALIBRATED_STREAM = 1L << 40;
 
     // ------------------------------------------------------------------------------------------ assignment arithmetic
 

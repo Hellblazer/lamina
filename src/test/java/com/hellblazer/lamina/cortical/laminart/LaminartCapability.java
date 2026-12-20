@@ -596,7 +596,7 @@ final class LaminartCapability {
     record C1Sample(String family, int idx, boolean pass, double endMax, double t, boolean converged) {}
 
     static C1Sample c1Start(Setting st, int type, long seed, int idx, Cfg cfg) {
-        var rng = rng(seed, 100 * type + idx);
+        var rng = SeedStreams.laminartC1StartRng(seed, type, idx);
         var blank = Scene.Raster.blank(C1_ROWS, C1_COLS);
         var donor = st.build(blank, 0, 0, 0);
         perturbStart(donor, type, rng);
@@ -614,7 +614,7 @@ final class LaminartCapability {
 
     /** C1(c): the end state of a line-with-gap run, input removed. */
     static C1Sample c1Offset(Setting st, long seed, int idx, Cfg cfg) {
-        var sc = lineScene(rng(seed, 500 + idx), true);
+        var sc = lineScene(SeedStreams.laminartC1OffsetRng(seed, idx), true);
         var on = run(() -> st.build(sc.raster(), 0, 0, 0), cfg);
         var blank = Scene.Raster.blank(LINE_ROWS, LINE_COLS);
         var off = run(() -> {
@@ -628,10 +628,10 @@ final class LaminartCapability {
 
     /** C1(d): a single-line end state, perturbed by up to 1e-3; passes when the difference to the unperturbed continuation shrinks to 0.2 of its start in 1000 units. */
     static C1Sample c1Decay(Setting st, long seed, int idx, Cfg cfg) {
-        var sc = lineScene(rng(seed, 900 + idx), false);
+        var sc = lineScene(SeedStreams.laminartC1DecaySceneRng(seed, idx), false);
         var on = run(() -> st.build(sc.raster(), 0, 0, 0), cfg);
         if (!on.converged()) return new C1Sample("decay", idx, false, Double.NaN, on.t(), false);
-        var rng = rng(seed, 950 + idx);
+        var rng = SeedStreams.laminartC1DecayPerturbationRng(seed, idx);
         var donor = st.build(sc.raster(), 0, 0, 0);
         donor.loadState(on.eq());
         for (var a : new LaminartEquations.Area[] {donor.v1, donor.v2}) {
@@ -857,7 +857,7 @@ final class LaminartCapability {
         var pos = new ArrayList<Integer>();
         for (int i = 0; i < 8; i++) pos.add(i);
         var alone = pmap(pos, i -> {
-            var rng = rng(seed, 700 + i);
+            var rng = SeedStreams.laminartAttentionAloneRng(seed, i);
             var blank = Scene.Raster.blank(ATT_ROWS, ATT_COLS);
             double r = rng.nextDouble() * (ATT_ROWS - 1), c0 = rng.nextDouble() * (ATT_COLS - 1);
             var run = run(() -> st.build(blank, ATT_PEAK, r, c0), new Cfg(Math.min(cfg.capT(), 2000), cfg.tol()));

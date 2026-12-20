@@ -182,7 +182,7 @@ public final class ListRecallStudy {
     /** An untagged chunk whose item set is none of the lists' sets, for the unlearned-chunk control; the first one in index order after a seeded start. */
     public static int controlChunk(Trained t) {
         int nc = t.chunks();
-        SplittableRandom rng = new SplittableRandom(t.seed() * 31L + 5);
+        SplittableRandom rng = SeedStreams.recallControlChunkRng(t.seed());
         int start = rng.nextInt(nc);
         for (int q = 0; q < nc; q++) {
             int j = (start + q) % nc;
@@ -269,7 +269,7 @@ public final class ListRecallStudy {
         }
         members[total] = control;
         var out = runner.run(t.frozen(), members, new ListRecall.Readout[] {new ListRecall.Readout(s.rows(t.chunks(), false), false), new ListRecall.Readout(s.rows(t.chunks(), true), false),
-                                                                      new ListRecall.Readout(s.rows(t.chunks(), false), true)}, 1000L * t.seed());
+                                                                      new ListRecall.Readout(s.rows(t.chunks(), false), true)}, SeedStreams.listRecallTrialSeed(t.seed()));
         int[][][] performed = new int[k][][], zeroM = new int[k][][], held = new int[k][][];
         boolean[] exact = new boolean[k], exactHeld = new boolean[k];
         for (int i = 0, q = 0; i < k; i++) {
@@ -396,7 +396,7 @@ public final class ListRecallStudy {
         for (int block = 1; block <= blocks && verdict == Decision.CONTINUE; block++) {
             int[] seeds = new int[draws];
             for (int q = 0; q < draws; q++) {
-                seeds[q] = seed0 + (block - 1) * draws + q;
+                seeds[q] = SeedStreams.studyBlockSeed(seed0, block - 1, draws, q);
             }
             var pool = java.util.concurrent.Executors.newFixedThreadPool(threads);
             List<java.util.concurrent.Future<String[]>> fs = new ArrayList<>();

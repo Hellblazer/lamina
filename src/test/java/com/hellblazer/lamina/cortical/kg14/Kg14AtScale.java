@@ -173,7 +173,7 @@ public final class Kg14AtScale {
         if (count > chunks) {
             throw new IllegalArgumentException(count + " lists of " + chunks);
         }
-        SplittableRandom rng = new SplittableRandom(0x5a17L * 1_000_003L + seed * 101L + items);
+        SplittableRandom rng = SeedStreams.kg14AtScaleSampleRng(seed, items);
         int[] all = new int[chunks];
         for (int j = 0; j < chunks; j++) {
             all[j] = j;
