@@ -413,3 +413,35 @@ The scored revision is fca7791. Every Phase 4 run is launched from a checkout at
 The off check compares each seed's whole row of `draws.tsv` as text with run 3's and writes only the verdict, so there is no separate `draws.tsv`: the
 rows are the first three of `docs/list-store-recall/run3/draws.tsv`. Run 3 was made on chas (x86_64) and this check on an arm64 Mac with another JVM, and
 the rows are still equal. `Kg14Params.LIST_CAP` is 5 at fca7791 and at run 3's revision 639fe00.
+
+### Criterion (a), arm a1 (lamina-uii.1.6.2)
+
+Arm a1 holds. The rule stops MET at block 3 with 300 of 300 lists exact, and nothing performs in either absent check. Gates on, loop closed, rows from
+RDR-102's default store, g_X = .021125, seeds 100 to 129, rev fca7791, chas, 2026-12-19. Arm a2 is still running and has no result here.
+
+| Reading | Result |
+| --- | --- |
+| Stopping look | Block 3 of at most 10, MET |
+| Lists exact | 300 of 300, Wilson [.959, 1.000] at z 3.582 |
+| M = 0 cues that perform | 0, over the 650 committed chunks cued |
+| Unlearned chunks that perform | 0 of 30 draws |
+| Held-noise replay, reported only | 300 of 300 |
+| Frozen-field recognition, reported only | 269 of 300 |
+| Off check, seeds 100 to 102 | Equal to run 3 |
+
+The record is [`a1/`](a1/verdict.txt) (`draws.tsv`, `study.log`, `host.txt`), recounted from `draws.tsv` apart from the harness. The run was interrupted
+once, when the launching session restarted, with the draws of seeds 100 to 108 written. It was resumed at the same revision and settings through the
+harness's draw log, which computes only missing draws. The first part's 9 rows are unchanged in the final file, and its host and log are
+`host-part1.txt` and `lab-remote-part1.log`.
+
+The 300 lists are 76 distinct ordered lists (Key Discovery 16), and the Wilson interval counts repeats as independent.
+
+Every column equals RDR-102's run 3, where the loop is open. The columns before replay (passes, committed chunks, recognition) are read before any
+recall, so the arm cannot change them, and exact replay was already 300 of 300. The arm therefore shows that replay survives the closed loop and the gates. It
+shows no gain from them, and the bar has no room to show one.
+
+Because the rows cannot show that the loop acted, it was checked after the run on calibration seeds 11 and 12, 35 cued chunks, as a diagnostic outside
+the verdict ([`a1/loop-effect/`](a1/loop-effect/seed11-time.txt)). Against the open loop, arm a1's options change the cued chunk's c in all 35 cues, by at most
+.80, and layer 6 by at most .34, and all 35 perform the same items. In the two cues of seed 11 followed over time, the cued chunk settles near .25 where the open
+loop holds it at .96, and the largest item level in layer 6 ends at .46 against .80, with the item order kept. The loop closed without gates
+changes the cued chunk by at most 1.3e-5 and leaves layer 6 unchanged, so nearly all of the effect needs the gates.

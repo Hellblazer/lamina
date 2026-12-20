@@ -1,0 +1,10 @@
+lab-remote: identity work register constantine:6126:1797715345 failed: nx did nothing (ppid 6122): no identity is bound to this process: nothing registered
+lab-remote: 3386 files, 0 of them untracked
+lab-remote: chas lab-m in lab-remote/lamina-a1-a5445e6c: env GX=0.021125 bash docs/list-resonance/run.sh a1 8 bar-a1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/home/nxtest/.m2/wrapper/dists/apache-maven-3.9.10/e5402a93/lib/guice-5.1.0-classes.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner
+WARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release
+verdict block 3: 300 of 300 lists exact, interval 300/300 [0.959, 1.000] at z 3.582 -> MET; M = 0 cues that performed 0; unlearned-chunk cues that performed 0; unsettled draws 0; arm a1 HOLDS
+done
+lab-remote: identity work done constantine:6126:1797715345 failed (try 1 of 2): nx did nothing (ppid 6122): no identity is bound to this process: nothing registered; register had failed too, so there may be no row

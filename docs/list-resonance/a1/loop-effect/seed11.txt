@@ -1,0 +1,4 @@
+seed 11 open        cues 17, cued-chunk trace changed 0, same performance 17; max|dc| 0.000 (max c 0.9591), max|dsum c| 0.000, max|dY| 0.000 (max Y 0.8059)
+seed 11 open again  cues 17, cued-chunk trace changed 0, same performance 17; max|dc| 0.000 (max c 0.9591), max|dsum c| 0.000, max|dY| 0.000 (max Y 0.8059)
+seed 11 loop only   cues 17, cued-chunk trace changed 17, same performance 17; max|dc| 1.264e-05 (max c 0.9591), max|dsum c| 679.3, max|dY| 0.000 (max Y 0.8059)
+seed 11 G (arm a1)  cues 17, cued-chunk trace changed 17, same performance 17; max|dc| 0.8014 (max c 0.9297), max|dsum c| 2645, max|dY| 0.3397 (max Y 0.8044)

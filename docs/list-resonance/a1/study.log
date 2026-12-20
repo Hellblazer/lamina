@@ -1,0 +1,5 @@
+bar a1 n 6 k 10 draws 10 blocks 10 seed0 100 gx 0.021125 spu 2000 b1spu 20000
+bar a1 n 6 k 10 draws 10 blocks 10 seed0 100 gx 0.021125 spu 2000 b1spu 20000
+block 1: 100 of 100 lists exact, interval 100/100 [0.722, 1.000] at z 6.198 -> CONTINUE; M = 0 cues that performed 0; unlearned-chunk cues that performed 0; unsettled draws 0; arm a1 DOES NOT HOLD: the rule stops CONTINUE;
+block 2: 200 of 200 lists exact, interval 200/200 [0.912, 1.000] at z 4.383 -> CONTINUE; M = 0 cues that performed 0; unlearned-chunk cues that performed 0; unsettled draws 0; arm a1 DOES NOT HOLD: the rule stops CONTINUE;
+block 3: 300 of 300 lists exact, interval 300/300 [0.959, 1.000] at z 3.582 -> MET; M = 0 cues that performed 0; unlearned-chunk cues that performed 0; unsettled draws 0; arm a1 HOLDS

@@ -1,0 +1,1 @@
+bar a1 n 6 k 10 draws 10 blocks 10 seed0 100 gx 0.021125 spu 2000 b1spu 20000

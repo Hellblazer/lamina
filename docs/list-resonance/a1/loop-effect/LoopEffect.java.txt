@@ -1,0 +1,44 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+package com.hellblazer.lamina.cortical.kg14;
+import com.hellblazer.lamina.cortical.listparse.*;
+import java.util.*;
+class LoopEffect {
+    public static void main(String[] a) {
+        int seed = Integer.parseInt(a[0]);
+        var r = ListRecall.standard(MotorParams.working());
+        var ls = ResonantListStudy.listsOfRun3(6, 10, seed);
+        var t = ListRecallStudy.train(6, seed, ls);
+        var s = ListRecallStudy.learnStore(t, ListRecallStudy::window, ListParseParams.published(), null, null);
+        int[] cells = Arrays.stream(t.committed()).flatMapToInt(Arrays::stream).toArray();
+        var ro = new ListRecall.Readout[] {new ListRecall.Readout(s.rows(t.chunks(), false), false)};
+        var names = new String[] {"open", "open again", "loop only", "G (arm a1)"};
+        var opts = new ResonantList.Options[] {ResonantList.Options.OPEN, ResonantList.Options.OPEN, new ResonantList.Options(true, Kg14Gates.OFF, false), ResonantListModes.G};
+        ResonantList.Trace base = null; int[][] perf = null;
+        System.out.printf("chunks %d, cue units %s, volition on %s, spu %d%n", t.chunks(), r.cueUnits(), r.volitionOn(), r.stepsPerUnit());
+        for (int o = 1; o < opts.length; o++) {
+            var tr = new ResonantList.Trace(true);
+            int[][] p = new ResonantList(r, o < 2 ? 0f : 0.021125f, opts[o]).recall(t.frozen(), cells, ro, 1000L * seed, tr)[0];
+            if (base == null) { base = tr; perf = p; }
+            double dc = 0, ds = 0, dy = 0, mc = 0, my = 0; int changed = 0, same = 0;
+            for (int b = 0; b < cells.length; b++) {
+                boolean ch = false;
+                for (int q = 0; q < tr.cued[b].length; q++) {
+                    double d = Math.abs(tr.cued[b][q] - base.cued[b][q]);
+                    ch |= d > 0; dc = Math.max(dc, d); mc = Math.max(mc, tr.cued[b][q]);
+                    ds = Math.max(ds, Math.abs(tr.sum[b][q] - base.sum[b][q]));
+                    for (int i = 0; i < 6; i++) { dy = Math.max(dy, Math.abs(tr.y[b][q][i] - base.y[b][q][i])); my = Math.max(my, tr.y[b][q][i]); }
+                }
+                changed += ch ? 1 : 0; same += Arrays.equals(p[b], perf[b]) ? 1 : 0;
+            }
+            for (int b : new int[] {0, cells.length - 1}) {
+                System.out.printf("  %s cue %d performs %s%n", names[o], cells[b], Arrays.toString(p[b]));
+                for (double u : new double[] {0.5, 1, 2, 3, 5, 7, 10, 15, 20, 25, 30, 40, 50, 60, 80, 100, 1e9}) {
+                    int q = (int) Math.min(tr.cued[b].length - 1, u * r.stepsPerUnit());
+                    System.out.printf(Locale.ROOT, "    t %6.2f cued %.4f sum %.2f Y %s%n", q / (double) r.stepsPerUnit(), tr.cued[b][q], tr.sum[b][q], Arrays.toString(tr.y[b][q]));
+                    if (q == tr.cued[b].length - 1) break;
+                }
+            }
+            System.out.printf(Locale.ROOT, "seed %d %-11s cues %d, cued-chunk trace changed %d, same performance %d; max|dc| %.4g (max c %.4g), max|dsum c| %.4g, max|dY| %.4g (max Y %.4g)%n", seed, names[o], cells.length, changed, same, dc, mc, ds, dy, my);
+        }
+    }
+}
