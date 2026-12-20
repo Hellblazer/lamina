@@ -120,7 +120,7 @@ F3 compares against port 1, not against the paper's data.
 Three changes since the first scored run, each made because an audit found a defect: the boundary strength subtracts E(0) and not a floor of 0.05 (D1,
 "Two things changed"), the conjugate gradient stops at a tolerance the float solver can meet (D2), and a gating point off the canvas takes the value of the other
 point of its link (D4). The horizontal-cell solver of the lightness stage was also corrected (`docs/lightness/README.md`, D2), which changes S and so every boundary and every
-port 1 value here. One run of `FillingInCapabilityTest` with all of them (`capability-run.txt`, about 100 s on 8 cores; runs made before the gate change and before the cap below printed the same figures in every digit shown). The report now ends with a census of the horizontal-cell solves of the run: 41 solves, none short of the tolerance 1e-4 (the front end's step cap was 400 until 2026-12-12 and one lightness display needed 407, so a harness that does not count could have scored an unsettled display; it is now 2000, `docs/lightness/README.md`, D2, and `FillingInCapabilityTest` asserts the count is zero). The LAMINART runs below were not rerun: they used the cap of 400 and no census. A control run with the floor of 0.05 and the corrected solvers reproduced the recorded F1 20 of 24, F2 24 of 24, F3a 122 of 138 and F3b 16 of 17, so the solver
+port 1 value here. One run of `FillingInCapabilityTest` with all of them (`capability-run.txt`, about 100 s on 8 cores; runs made before the gate change and before the cap below printed the same figures in every digit shown). The report now ends with a census of the horizontal-cell solves of the run: 41 solves, none short of the tolerance 1e-4 (the front end's step cap was 400 until 2026-12-12 and one lightness display needed 407, so a harness that does not count could have scored an unsettled display; it is now 2000, `docs/lightness/README.md`, D2, and `FillingInCapabilityTest` asserts the count is zero). Of the LAMINART runs below, the F1 and F2 run was rerun on 2026-12-19 at 41f6dac with the cap of 2000 and printed the same LAMINART figures ("Results, one scored run"); its report has no census. The F3 runs were not rerun: they used the cap of 400 and no census. A control run with the floor of 0.05 and the corrected solvers reproduced the recorded F1 20 of 24, F2 24 of 24, F3a 122 of 138 and F3b 16 of 17, so the solver
 changes moved nothing and the differences below are the baseline's.
 
 | Test | Floor 0.05 (first run) | Baseline subtraction (rerun) | Verdict |
@@ -166,7 +166,7 @@ solver reaches in 692 to 916 iterations on squares 5000, 5006 and 5016, Fig 7 an
 `SurfaceFillInTest.theSolveStopsBeforeTheCapAndMatchesADoublePrecisionSolve` (a synthetic gated square), `theSolveOnCapabilitySquaresStopsBeforeTheCapAndMatchesADoublePrecisionSolve` (squares 5000, 5006 and 5016 with the lightness-contrast boundary: fails at half the cap or at an error of 4e-6),
 and `halvingTheSpacingCutsTheErrorAgainstTheContinuumStepByFour` (a step on a two-row strip against 1 - 0.5 exp(-x / lambda), lambda^2 = mu: the error falls by 3.65 and then 3.84 as the spacing halves twice, toward the stencil's four,
 at errors 3.3e-3, 9.0e-4 and 2.3e-4, so the discretization, not the solver, is what the number measures). The scored LAMINART runs below used the old stop: their solves ran to the cap, and the answer differs from the new one
-by under 4e-6 of the largest activity, far under any bar of F1 to F3 (C at 0.95, patches at 0.10 of white); they were not rerun, because one F3 display takes up to 2.2 hours.
+by under 4e-6 of the largest activity, far under any bar of F1 to F3 (C at 0.95, patches at 0.10 of white). The F3 runs were not rerun, because one F3 display takes up to 2.2 hours; the F1 and F2 run was rerun on 2026-12-19 with the new stop.
 
 D3 (channels, E). One non-negative channel. The ON and OFF cells of the cited model with their opponent interaction, the left
 and right eyes and the depth planes are not built; M is non-negative by A18.
@@ -175,7 +175,7 @@ D4 (boundary sum, E). Eq 6 sums Y over the orientations k. The class takes the b
 point outside the image takes the value of the other gating point of its link (corrected 2026-12-12: it was taken as zero, which gave the end
 links of a wall that reaches the canvas edge a conductance of 0.1 against 0.05 inside it at Y = 1; `BoundaryGateTest` checks the end links now).
 The lightness-contrast run, the solver probe and the anchoring probe were rerun with the corrected gate and printed the same figures; the LAMINART runs of the sections below
-were made with the zero and were not rerun (the kernel audit puts the difference at about 1% of the conductance on the simultaneous display).
+were made with the zero (the kernel audit puts the difference at about 1% of the conductance on the simultaneous display). The F3 runs were not rerun; the F1 and F2 run was rerun on 2026-12-19 with the corrected gate.
 
 D5 (scale of Y, E). The values mu = 1000 and nu = 10000 are printed for a boundary signal whose scale this build does not
 know. Y here is in [0, 1]; at Y = 1 on both ends of a link, r = 1000 / 20001 = 0.05, against 1000 with no boundary. The F1
@@ -292,6 +292,12 @@ by t = 2500 is scored on the state it reached and listed. Reproduce with `lab-re
 one run of each, on chas (`lab-l`). The D1 arm of the same run reproduces the first run line for line (C 0.972, 0.782, 0.708, 0.652; F1
 20 of 24; F3a 122 of 138; F3b 16 of 17), so the paired comparison is on identical stimuli and the new gap operator changes nothing for D1.
 The diagnosis before the run is `laminart-diagnosis.txt`.
+
+`laminart-run-score12.txt` is now the report of a rerun of 2026-12-19 at 41f6dac, with the solver and gate corrections made since (one run, hellmini, `lab-mac-m`, 8 threads);
+the report of 2026-12-10 is the file at 254d774. In the rerun every LAMINART figure of the F1 and F2 rows below is unchanged in the digits the report prints: F1 24 of 24, C at g = 0 mean 0.9910 and least 0.9883,
+F2 24 of 24, largest C at g = 3 0.847. The D1 arm of the rerun differs from the table's D1 column, which is the run of 2026-12-10: F1 21 of 24, Wilson [0.690, 0.957], and C at g = 0, 1, 3, 6 of 0.981, 0.791, 0.718, 0.662.
+At g = 0 that matches `capability-run.txt`; at g = 1, 3 and 6 it is below `capability-run.txt` in the third decimal (0.791 against 0.794 at g = 1), and the cause was not looked for.
+The harness makes no assertion and has no arm with the gate removed. `laminart-run-score3.txt` (F3) was not rerun.
 
 | Test | D1 | LAMINART core5-cg4 | Verdict with LAMINART |
 |---|---|---|---|
