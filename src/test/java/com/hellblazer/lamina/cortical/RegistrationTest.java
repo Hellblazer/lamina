@@ -394,6 +394,30 @@ class RegistrationTest {
     }
 
     @Test
+    void identicalResultsOnBothBranchesStillExposeThePreScorerAddition(@TempDir Path dir) throws IOException {
+        var r = Repo.init(dir);
+        String code = r.write("src/code.txt", "code\n").commit();
+        String approved = s1(code, 1, "1000-1015", "") + s2("c1 approved", Registrations.sha256(SEED1));
+        String approval = r.write(REG, approved).commit();
+        String scorer = r.write("src/scorer.txt", "scorer\n").commit();
+        String finalText = approved + s3(scorer);
+        r.write(REG, finalText).commit();
+        r.write("results/data.tsv", "identical\n").commit();
+
+        r.git().run("checkout", "-q", "-b", "early", approval);
+        String early = r.write("results/data.tsv", "identical\n").commit();
+        r.git().run("checkout", "-q", "main");
+        r.git().run("-c", "commit.gpgsign=false", "-c", "core.hooksPath=/dev/null", "merge", "-q", "--no-edit", "early");
+        r.write(REG, finalText + round(1)).write("docs/ledger/confirmations/r1/round-1.md",
+                record(1, SEED1, "auditor", code, scorer, firstDraws(SEED1, 2)))
+                .write("docs/ledger/confirmations/r1/round-1-lab-remote.log", "ok\n").commit();
+
+        var problems = r.check();
+        assertTrue(problems.stream().anyMatch(s -> s.contains(Registrations.S3) && s.contains("does not strictly precede " + early)),
+                   problems.toString());
+    }
+
+    @Test
     void aSquashThatCombinesSectionThreeAndTheResultFails(@TempDir Path dir) throws IOException {
         var r = Repo.init(dir);
         String code = r.write("src/code.txt", "code\n").commit();
@@ -428,9 +452,18 @@ class RegistrationTest {
 
     @Test
     void aWildcardInAResultDirectoryDoesNotMatchOtherDirectories(@TempDir Path dir) throws IOException {
+        assertMissingLiteralDirectory(dir, "res*");
+    }
+
+    @Test
+    void pathspecMagicIsPartOfTheLiteralDirectoryName(@TempDir Path dir) throws IOException {
+        assertMissingLiteralDirectory(dir, ":(icase)RESULTS");
+    }
+
+    private static void assertMissingLiteralDirectory(Path dir, String directory) throws IOException {
         var r = Repo.init(dir);
         String code = r.write("src/code.txt", "code\n").commit();
-        String t = s1(code, 1, "1000-1015", "").replace("results-paths: results", "results-paths: res*")
+        String t = s1(code, 1, "1000-1015", "").replace("results-paths: results", "results-paths: " + directory)
                 + s2("c1 approved", Registrations.sha256(SEED1));
         r.write(REG, t).commit();
         String scorer = r.write("src/scorer.txt", "scorer\n").commit();
@@ -438,7 +471,7 @@ class RegistrationTest {
         r.write("results/data.tsv", "x\n").commit();
         r.write(REG, r.body() + round(1)).write("docs/ledger/confirmations/r1/round-1.md", record(1, SEED1, "auditor", code, scorer, firstDraws(SEED1, 2)))
                 .write("docs/ledger/confirmations/r1/round-1-lab-remote.log", "ok\n").commit();
-        assertEquals(List.of("r1: a round has run but no file is committed under the results paths res*"), r.check());
+        assertEquals(List.of("r1: a round has run but no file is committed under the results paths " + directory), r.check());
     }
 
     @Test
@@ -650,6 +683,16 @@ class RegistrationTest {
         var p = g.repo().check();
         assertTrue(p.stream().anyMatch(s -> s.contains("out of the selection order")), p.toString());
         assertTrue(p.stream().anyMatch(s -> s.contains("ran code commit")), p.toString());
+    }
+
+    @Test
+    void drawsOnEitherSideOfTheReservedRangeFail(@TempDir Path dir) throws IOException {
+        var g = good(dir);
+        g.repo().write("docs/ledger/confirmations/r1/round-1.md", record(1, SEED1, "auditor", g.code(), g.scorer(), "999, 1016"));
+        var problems = g.repo().check();
+        for (long position : List.of(999L, 1016L)) {
+            assertTrue(problems.stream().anyMatch(s -> s.contains("draw " + position + " is outside the reserved range")), problems.toString());
+        }
     }
 
     @Test
