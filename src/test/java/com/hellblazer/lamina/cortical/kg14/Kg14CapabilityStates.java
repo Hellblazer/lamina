@@ -3,6 +3,7 @@ package com.hellblazer.lamina.cortical.kg14;
 
 import com.hellblazer.lamina.cortical.pathway.Precision;
 import com.hellblazer.lamina.cortical.pathway.SparseRows;
+import com.hellblazer.lamina.stats.TestStats;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -58,10 +59,9 @@ public final class Kg14CapabilityStates {
     }
 
     static Interval wilson(int k, int n) {
-        double p = (double) k / n, z2 = Z * Z;
-        double centre = (p + z2 / (2 * n)) / (1 + z2 / n);
-        double half = Z * Math.sqrt(p * (1 - p) / n + z2 / (4.0 * n * n)) / (1 + z2 / n);
-        return new Interval(k, n, Math.max(0, centre - half), Math.min(1, centre + half));
+        if (n == 0) return new Interval(k, n, Double.NaN, Double.NaN);
+        var interval = TestStats.wilson(k, n, Z);
+        return new Interval(k, n, interval.lo(), interval.hi());
     }
 
     /** A median with its bootstrap interval. */

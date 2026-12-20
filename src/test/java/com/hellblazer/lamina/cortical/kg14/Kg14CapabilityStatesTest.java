@@ -49,6 +49,29 @@ class Kg14CapabilityStatesTest {
     }
 
     @Test
+    void wilsonMatchesLegacyBits() {
+        double z = 1.96, z2 = z * z;
+        for (int n : new int[] {1, 5, 73, 205, 600, 10_000}) {
+            for (int k : new int[] {0, n / 2, n - 1, n}) {
+                double p = (double) k / n;
+                double centre = (p + z2 / (2 * n)) / (1 + z2 / n);
+                double half = z * Math.sqrt(p * (1 - p) / n + z2 / (4.0 * n * n)) / (1 + z2 / n);
+                var actual = Kg14CapabilityStates.wilson(k, n);
+                assertEquals(k, actual.k());
+                assertEquals(n, actual.n());
+                assertEquals(Double.doubleToRawLongBits(Math.max(0, centre - half)), Double.doubleToRawLongBits(actual.lo()),
+                             "lower bound for " + k + "/" + n);
+                assertEquals(Double.doubleToRawLongBits(Math.min(1, centre + half)), Double.doubleToRawLongBits(actual.hi()),
+                             "upper bound for " + k + "/" + n);
+            }
+        }
+        var empty = Kg14CapabilityStates.wilson(0, 0);
+        assertTrue(Double.isNaN(empty.p()));
+        assertTrue(Double.isNaN(empty.lo()));
+        assertTrue(Double.isNaN(empty.hi()));
+    }
+
+    @Test
     void samplingIsSeededWithoutReplacement() {
         int[] a = Kg14CapabilityStates.sampleIndices(3080, 500, 7), b = Kg14CapabilityStates.sampleIndices(3080, 500, 7);
         assertArrayEquals(a, b);
