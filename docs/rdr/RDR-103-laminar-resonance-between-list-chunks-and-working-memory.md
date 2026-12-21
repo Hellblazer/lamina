@@ -908,7 +908,7 @@ re-measured, not carried over from spike C); d_in and d_late by their rule, writ
 is T4 and Phase 4 runs criterion (a) only. (Declared form; the strict form decides: the five conditions G, C1, C0, self-only and read-back removed run over the
 grid, d_in and d_late are G's strict ones, and the delays of both readings are written into the README, see the revision of criterion (c).)
 
-### Phase 4: the scored runs
+### Phase 4 (CLOSED, 2026-12-20): the scored runs
 
 Criterion (a), arms a1 and a2, on seeds 100 and on, under `lab-remote` on `lab-m`. Criterion (c) on seeds 200 and on, conditions G and C1, the foil runs (under G at d_in)
 and the d_late runs. Each run directory records the rev, the host and the per-draw table. (Declared form; the strict form decides: all five conditions run at d_in

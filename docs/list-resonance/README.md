@@ -266,7 +266,25 @@ Open: none.
 
 ## Results
 
-Phase 3. Every run directory cited here is committed beside it.
+Every run directory cited here is committed beside it. The outcomes, with the section that gives each in full:
+
+| Criterion | Outcome | Counts | Record |
+| --- | --- | --- | --- |
+| (a), arm a1: replay with the loop closed and the gates on, RDR-102's default rows | Holds | MET at block 3; 300 of 300 lists exact, Wilson [.959, 1.000] at z 3.582; no M = 0 cue and no unlearned chunk performs | [`a1/`](a1/verdict.txt), fca7791 |
+| (a), arm a2: the same with the rows of b1 | Holds | MET at block 3; 300 of 300 lists exact, Wilson [.959, 1.000] at z 3.582; no M = 0 cue and no unlearned chunk performs | [`a2/`](a2/verdict.txt), fca7791 |
+| (b), b2 on seeds 11 to 18 | Met | 80 of 80 lists exact (Key Discovery 13: 0 of 80); no off-list tap over the bound; the default order in 80 of 80 | [`b2/`](b2/b2.txt), f7696c7 |
+| (b), b1 on the bar | Holds | No off-list tap over the bound in 650 of 650 rows; the default order in 300 of 300 lists | [`a2/`](a2/verdict.txt), fca7791 |
+| (c): transfer from a prefix's chunk to its extension's | T4, not found | No grid delay transfers in at least 95% of the 17 scored calibration pairs under G, so there is no d_in, and the scored run on seeds 200 and on was not made | [`probe-grid2/`](probe-grid2/pairs.tsv), a44e5f5; rows recomputed at fca7791 in [`review-p4/`](review-p4/compare.txt) |
+
+The gain g_X = .021125 was frozen by its sweep and held-out check before any scored run. The Phase 4 controls passed at the scored revision fca7791, and
+the step cost of the gates (12% to 17% of a KG14 step) is under "Step cost" above. Readings fixed after the RDR was accepted are listed under "Readings
+fixed after acceptance".
+
+In short, replay survives the closed loop and the per-chunk gates, with the default rows and with rows learned in the loop, but the bar was already full in
+RDR-102, so neither arm shows a gain. Top-down that acts during learning in the modulatory form keeps exact replay on seeds 11 to 18 (b2, 80 of 80), where Key Discovery 13's additive
+form lost every list. Rows learned with the loop closed (b1) replay the bar exactly, but under held noise they lose 31 lists where the default rows lose
+none (269 against 300 of 300, reported only). The circuit does not hand a prefix's
+chunk over to its extension's at any delay tried, so the transfer the RDR set out to test was not found.
 
 ### Criterion (b), b2 against Key Discovery 13 (lamina-uii.1.5.1)
 
