@@ -32,7 +32,7 @@ def check_session(file, role, data):
     if not field:
         return None
     declared = []
-    # Match LedgerSessionTest.readFields. A whitespace-only line ends the header.
+    # Match LedgerHeader.read. A whitespace-only line ends the header.
     for line in file.read_text(encoding="utf-8").split("\n"):
         if not line.strip():
             break
