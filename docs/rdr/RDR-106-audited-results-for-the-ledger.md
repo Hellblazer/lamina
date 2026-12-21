@@ -304,6 +304,69 @@ Require an independent Codex grade alongside the result-auditor's grade. The
   the user chooses the held grade after reviewing both, and the grade file records the reason. LedgerTest
   compares the ledger row with the grade held and checks the grade record's round and both transcript lines.
 
+### Closing claims amendment
+
+Added 2026-12-21, after acceptance. Item 8 requires a registration only for a seeded claim that is to be graded A, so a negative could close an RDR at grade B or C with nothing recorded before its run. The repository postmortem (`docs/postmortem/2026-12-21-repo-postmortem.md`) found 9 of 18 negative results in the RDRs unsupported, 6 of them for want of a positive control, and RDR-103's scorer read before the event could occur.
+
+#### 1. When a registration is required
+
+This adds to item 8. An RDR closes on a negative or not-met outcome only if the ledger row it cites has a registration
+whose section 1 was committed before the run, or the outcome is recorded as "not yet understood" with an open bead.
+The grade does not change this. A registered negative graded C still closes the question; an unregistered one does
+not, whatever its grade.
+
+This covers three ledger kinds: `negative-seeded`, `negative-grid` and a `deterministic` row whose claim is that
+something does not happen. Only `negative-seeded` has draws, so only it has confirmation rounds. The other two
+register sections 1, 2 and 3 and are run once, by the audit role, which approves the test and selects no draws.
+
+This changes the Registered column of item 4's table: a negative over a grid and a deterministic negative register in order to close an RDR, not in order to be graded A. Item 8's rule for A is unchanged, and an unregistered negative is still graded under the ledger's existing rule.
+
+A claim without draws has no withheld data. Its registration fixes the readout, the control, the threshold and the calibration before the run; it does not stop a producer from having run the same grid earlier outside the declared results paths.
+
+#### 2. Fields added to section 1 for these claims
+
+Each is one `key: value` line, required when a claim line's kind is negative or the claim is marked as closing an
+RDR.
+
+| key | content |
+| --- | --- |
+| `closes` | the RDR and the criterion or gap the claim decides |
+| `readout` | the time or window at which the scorer reads, in model units |
+| `onset-trace` | path of a committed trace of a case in which the event does occur, and the time it first appears there |
+| `positive-control` | an arm in which the event is expected, run through the same scorer in the same window, ending `expected=<count> of <n>` |
+| `threshold` | the scorer's threshold, and the scored variable's resting level measured under this run's conditions, with the path of that measurement |
+| `calibration` | each calibrated constant the run uses, the conditions it was calibrated under, and whether this run is inside them |
+| `expected` | the outcome expected before the run, and the result that would show the claim wrong |
+| `tuning-seeds` | the seeds used to explore or tune; none of them is among the run's draws |
+
+`readout` must fall after the onset time given in `onset-trace`. `RegistrationTest` checks that the trace path is
+tracked and committed before the results paths, by the ancestry rule it already applies to sections 1 to 3.
+
+#### 3. The positive control decides whether the negative counts
+
+The run record gains two lines, `positive-control-result` with the count reached and the count expected, and `positive-control: passed` or `positive-control: failed`. If the control does not reach its expected count, the scorer has not
+been shown able to see the event, and the result is recorded as "scorer not validated": no better than D, and it
+does not close the RDR.
+
+Where no arm can be built in which the event occurs, the claim cannot be registered as a negative. It is recorded
+as "not yet understood". This is the RDR-103 case: no circuit in the repo produced a hand-over, so the scorer had
+never been seen to fire.
+
+#### 4. What the tests enforce
+
+`RegistrationTest` fails on a registration that has a `closes` line, or a claim of kind `negative-seeded` or `negative-grid`, without the fields of part 2, on a `readout` at or
+before the onset, and on a tuning seed inside the reserved range.
+
+`RdrCloseTest` rule 3 changes from "cites a ledger row graded A to C" to "cites a ledger row with a closing registration and
+that registration's tracked run record, whose positive control passed with the count registered". It also takes in rows labelled partly met that cite a row graded D or
+E, which escape it today.
+
+`LedgerTest` fails on a row of kind `negative-seeded` or `negative-grid` with an empty `detectable` cell.
+
+What these checks do not catch. Closing is declared by the author: a deterministic negative without a `closes` line, or a negative filed as a count, gets none of the fields at registration, and is caught only at close, by rule 3, when its outcome is labelled negative or not met. A criterion of the form "must not emerge" that held is labelled met and is not examined. A ledger row whose kind is left blank escapes the detectable rule. `LedgerTest` fails on a row graded A, B or C whose run record says the control failed. Nothing checks that the onset trace and the positive control come from the claim's own circuit and protocol; the audit role checks that at approval. A registration without draws is outside the round budget K. On 2026-12-21 no closed RDR's post-mortem has an outcome table and no ledger row has a negative kind, so rule 3 and the detectable rule examine nothing yet.
+
+A negative over a grid and a deterministic negative register under this amendment, without confirmation rounds. A failed positive control caps the grade at D. This amendment relabels no existing negative. The closed RDRs have no outcome tables, which `docs/rdr/close/known-violations.tsv` records, so their negatives are not yet examined. When an RDR's table is written (lamina-tj7.2), each of its negatives is either rechecked under this amendment (lamina-tj7.13) or entered as "not yet understood" with its bead; the test's ceiling is not raised for them.
+
 ## References
 
 - Liu, Ye, Sui, Yoon, Otopalik, Yue, Branson, Sun. "Controlling False Discoveries via Auditing Scientific Agents". arXiv 2612.23740, 2026. T3: knowledge__research-methods.
@@ -324,3 +387,4 @@ Require an independent Codex grade alongside the result-auditor's grade. The
 - 2026-12-16: Amended after acceptance: the Minimum Viable Validation registers ledger row r093-05 (cARTWORD W2a, deterministic noise) instead of r103-07 at n = 8, which cannot reach useful power (Key Discovery 8, 106-research-19).
 - 2026-12-17: Amended after acceptance: a passed round is graded by the result-auditor before the ledger row changes. The grade is committed as docs/ledger/confirmations/<id>/round-<k>-grade.md, LedgerTest fails while a passed round has none or its row carries another grade, and the audit role opens the grading bead (docs/ledger/audit-role.md step 8). The MVV row r093-05 is graded A on round 1.
 - 2026-12-18: Amended after acceptance (Paired grading amendment, under Minimum Viable Validation): a second, independent Codex grade is required beside the result-auditor's, and LedgerTest fails without it. The ledger row is compared with the grade held, which replaces the 2026-12-17 rule that the row carries the result-auditor's grade; when the two grades differ the user chooses, and the grade file records the reason. Session UUIDs are recorded: LedgerSessionTest requires them to be well formed and distinct between the producer, the audit role and the graders, and `scripts/audit-archive check` compares the audit role's and the graders' with the archived transcripts; the producer's is checked for distinctness only (docs/ledger/audit-role.md, Session identifiers).
+- 2026-12-21: Amended after acceptance (Closing claims amendment, under Minimum Viable Validation): a claim that closes or negates an RDR is registered before its run with its readout time, an onset trace, a positive control through the same scorer, the threshold and resting level, the calibration conditions, the expected outcome and the tuning seeds; a failed control caps the grade at D and does not close the RDR (lamina-tj7.1).

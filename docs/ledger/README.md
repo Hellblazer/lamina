@@ -14,6 +14,8 @@ was made for this page; counts were recomputed from committed record files where
 | D | Negative or explanatory, and the cause was not found. The result is "not yet understood". |
 | E | Claim without evidence: no committed record, withdrawn, reversed, or contradicted by the project's own data. |
 
+From 2026-12-21 a negative closes an RDR only when its row has a registration made before the run and a run record whose positive control passed, or when it is recorded as "not yet understood" with a bead (RDR-106, Closing claims amendment). Earlier closes are in the close test's baseline, `docs/rdr/close/known-violations.tsv`. A negative whose control failed is "scorer not validated" and is graded D at most. Negatives over a grid and deterministic negatives register too, without confirmation rounds; they register to close an RDR, not to be graded A. `LedgerTest` fails on a row of kind negative-seeded or negative-grid with an empty `detectable` cell, except rows listed in `detectable-known.tsv`; no row has either kind yet, and the file is empty.
+
 A grade is about evidence. A grade of B does not say the result is wrong.
 
 ## Gaps the build refuses
@@ -23,6 +25,8 @@ README or in `docs/README.md` may say "Met" only if `claims.tsv` binds it to led
 a result that passes only on the data it was tuned on is written "In sample". A row graded A names a committed
 record in its `evidence` cell and a test that exists in its `test` cell. The gaps found when the ledger was built
 were held in an exemption file until 2026-12-19, when the last was closed and the file removed.
+
+`LedgerTest` also fails on a row graded A, B or C whose tracked run record under `confirmations/` says `positive-control: failed`, and on a row of kind negative-seeded or negative-grid with an empty `detectable` cell unless `detectable-known.tsv` records it (that file holds no row today and its ceiling is 0).
 
 To close a gap, either earn the grade or change the word. Earning it means committing the record or the test and
 having the result-auditor grade the row; the session that produced the result does not grade it. A grade is never

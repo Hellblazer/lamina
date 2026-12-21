@@ -15,6 +15,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
 import java.util.TreeSet;
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
 
@@ -25,8 +26,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /**
  * The close of an RDR as a build rule (lamina-tj7.2). The rules are written out in {@code docs/rdr/close/README.md}. For every RDR whose frontmatter
  * status is closed the test reads the RDR, its post-mortem and the ledger and checks: (1) a post-mortem exists; (2) it holds a Markdown table under a
- * heading "Outcomes" with the columns claim, outcome, ledger row id and bead; (3) a negative or not-met row cites ledger rows that exist, one of them
- * graded A, B or C, or says "not yet understood" and names a bead id; (5) every harness class or src/test path the RDR or post-mortem names is a tracked
+ * heading "Outcomes" with the columns claim, outcome, ledger row id and bead; (3) a negative or not-met row, and a partly-met row that cites a ledger row
+ * graded D or E, either says "not yet understood" and names a bead id, or cites ledger rows that all exist, at least one with a closing registration
+ * and a tracked run record of it whose positive control passed (lamina-tj7.1); (5) every harness class or src/test path the RDR or post-mortem names is a tracked
  * file; (7) the post-mortem has a section "Criteria changed after acceptance" that is a table or the sentence "None.". Rule (6), a gate record or a
  * named waiver, covers every accepted or closed RDR. Rule (4) covers every ledger row graded C, D or E, whatever RDR its id belongs to: a non-empty
  * {@code detectable} cell, and a bead id in the {@code check} cell, the only column that can carry the bead of the cheapest check.
@@ -50,10 +52,16 @@ class RdrCloseTest {
     static final Pattern HEADING = Pattern.compile("^(#{1,6})\\s+(.*?)\\s*#*\\s*$");
     static final Pattern HARNESS = Pattern.compile("\\b[A-Z][A-Za-z0-9]*(?:Harness|Study|Probe)\\b|src/test/[A-Za-z0-9_./-]+");
     static final Pattern GATE = Pattern.compile("(?i)gate round [0-9]+ *[—-] *passed|without a formal gate");
+    static final Path REGISTRATIONS = Path.of("docs/ledger/registrations");
     static final Pattern LEDGER_ID = Pattern.compile("r[0-9]{3}-[0-9]+|lam-[0-9]+|vis-[0-9]+|readme-[0-9]+");
 
-    /** What the rules read: RDR texts and post-mortem texts by RDR id, the ledger rows (13 fields), and the tracked paths of the repository. */
-    record Corpus(Map<String, String> rdrs, Map<String, String> postMortems, List<String[]> ledger, List<String> tracked) {}
+    /**
+     * What the rules read: RDR texts and post-mortem texts by RDR id, the ledger rows (13 fields), the tracked paths of the repository, the text of each
+     * run record a ledger row names by the path in its {@code run_record} cell, and the text of each registration by its id. Only tracked files are read
+     * into the last two: an untracked, absolute or {@code ..} path is absent.
+     */
+    record Corpus(Map<String, String> rdrs, Map<String, String> postMortems, List<String[]> ledger, List<String> tracked, Map<String, String> runRecords,
+                  Map<String, String> registrations) {}
 
     // ---- reading the repository
 
@@ -72,14 +80,28 @@ class RdrCloseTest {
         }
         var lines = Files.readAllLines(root.resolve(LEDGER));
         assertEquals("id\tgrade\tclaim\tweakest\tcheck\tevidence\ttest\tkind\tregistration\trun_record\tconfigs_tried\tconfigs_written\tdetectable", lines.get(0), "ledger header");
+        var tracked = new Registrations.Git(root).run("ls-files").lines().toList();
+        var trackedSet = new java.util.HashSet<>(tracked);
         var ledger = new ArrayList<String[]>();
+        var runRecords = new TreeMap<String, String>();
         for (String line : lines.subList(1, lines.size())) {
             String[] c = line.split("\t", -1);
             assertEquals(13, c.length, "fields in ledger row " + line);
             ledger.add(c);
+            String record = c[9].strip();
+            if (trackedSet.contains(record) && Files.isRegularFile(root.resolve(record))) {
+                runRecords.put(record, Files.readString(root.resolve(record)));
+            }
         }
-        var tracked = new Registrations.Git(root).run("ls-files").lines().toList();
-        return new Corpus(rdrs, postMortems, ledger, tracked);
+        var registrations = new TreeMap<String, String>();
+        for (String path : tracked) {
+            Path file = Path.of(path);
+            String name = file.getFileName().toString();
+            if (REGISTRATIONS.equals(file.getParent()) && name.endsWith(".md") && !name.equals("TEMPLATE.md")) {
+                registrations.put(name.substring(0, name.length() - 3), Files.readString(root.resolve(path)));
+            }
+        }
+        return new Corpus(rdrs, postMortems, ledger, tracked, runRecords, registrations);
     }
 
     // ---- Markdown helpers
@@ -196,39 +218,81 @@ class RdrCloseTest {
     }
 
     /**
-     * Rule 3: a row whose outcome is negative or not met cites ledger rows that all exist, one of them graded A, B or C, or says "not yet understood" in
-     * the ledger column and names a bead id (its form only: the bead's state is not in the build).
+     * Whether the row's evidence shows its positive control passed. The row cites a registration and a run record at
+     * {@code docs/ledger/confirmations/<registration>/round-<n>.md}, a tracked file. The registration is tracked, is a closing registration and reserves
+     * the row's id. The record, parsed as a run record, has exactly one {@code positive-control} value, {@code passed}, no malformed entry, and a result
+     * line that is well formed, reaches its expected count and equals the section 1 line's {@code expected=<count> of <n>}. A line in an HTML comment
+     * is not a field, and a {@code failed} line beside a {@code passed} one is a second value.
      */
-    static List<String> negatives(String postMortem, Map<String, String> grades) {
+    static boolean controlPassed(String[] row, Corpus c) {
+        String registration = row[8].strip(), record = row[9].strip();
+        Matcher m = Pattern.compile("docs/ledger/confirmations/" + Pattern.quote(registration) + "/round-([1-9][0-9]*)\\.md").matcher(record);
+        if (!registration.matches(Registrations.ID) || registration.equals("TEMPLATE") || !m.matches() || !c.tracked().contains(record)) {
+            return false;
+        }
+        String registrationText = c.registrations().get(registration), recordText = c.runRecords().get(record);
+        if (registrationText == null || recordText == null) {
+            return false;
+        }
+        var parsed = Registrations.parse(registration, registrationText);
+        if (!parsed.closing() || !parsed.claimKeys().contains(row[0])) {
+            return false;
+        }
+        // The record must be the one the registration's own round section names, so RegistrationTest's checks of that
+        // round (session, commits, log) apply to it; a file dropped under confirmations/ beside no round does not count.
+        String round = "## Round " + m.group(1), outcome = parsed.one(round, "outcome");
+        if (!record.equals(parsed.one(round, "run-record")) || outcome == null || outcome.startsWith("void:")) {
+            return false;
+        }
+        var run = Registrations.parse("record", Registrations.RECORD + "\n" + recordText);
+        var problems = new ArrayList<String>();
+        Registrations.positiveControl(parsed, run, Integer.parseInt(m.group(1)), problems);
+        return run.malformed().isEmpty() && run.all(Registrations.RECORD, "positive-control").equals(List.of("passed")) && problems.isEmpty();
+    }
+
+    /**
+     * Rule 3: a row whose outcome is negative or not met, or partly met when a ledger row it cites is graded D or E, says "not yet understood" in the
+     * ledger column and names a bead id (its form only: the bead's state is not in the build), or cites ledger rows that all exist, at least one of
+     * them with evidence that {@link #controlPassed} accepts: a closing registration that reserves the row's id and a tracked run record of it whose
+     * positive control passed (lamina-tj7.1). The grade does not count: a row
+     * without such a record has not shown that its scorer can see the event it reports absent. A partly-met row that says "not yet understood" cites no row.
+     */
+    static List<String> negatives(String postMortem, Map<String, String[]> rows, Corpus evidence) {
         var out = new ArrayList<String>();
-        var rows = outcomeRows(postMortem, new ArrayList<>());
-        for (int i = 0; i < rows.size(); i++) {
-            var row = rows.get(i);
+        var table = outcomeRows(postMortem, new ArrayList<>());
+        for (int i = 0; i < table.size(); i++) {
+            var row = table.get(i);
             String outcome = row.get(1).toLowerCase(), ledger = row.get(2), bead = row.get(3);
-            if (!outcome.equals("negative") && !outcome.equals("not met")) {
+            boolean partly = outcome.equals("partly met");
+            if (!outcome.equals("negative") && !outcome.equals("not met") && !partly) {
                 continue;
             }
             String where = "outcome row " + (i + 1) + " (" + outcome + ")";
             if (ledger.equalsIgnoreCase(NOT_YET)) {
-                if (!BEAD.matcher(bead).matches()) {
+                if (!partly && !BEAD.matcher(bead).matches()) {
                     out.add(where + " says '" + NOT_YET + "' and names no open bead id: '" + bead + "'");
                 }
                 continue;
             }
             var ids = ledger.isBlank() ? new String[0] : ledger.split("[,;\\s]+");
-            boolean strong = false;
+            if (partly && Stream.of(ids).noneMatch(id -> rows.containsKey(id) && rows.get(id)[1].matches("[DE]"))) {
+                continue;
+            }
+            boolean shown = false, graded = false;
             for (String id : ids) {
-                String grade = grades.get(id);
-                if (grade == null) {
+                String[] cited = rows.get(id);
+                if (cited == null) {
                     out.add(where + " cites ledger row '" + id + "', which does not exist");
-                } else if (grade.matches("[ABC]")) {
-                    strong = true;
+                } else {
+                    shown |= controlPassed(cited, evidence);
+                    graded |= cited[1].matches("[ABC]");
                 }
             }
             if (ids.length == 0) {
                 out.add(where + " cites no ledger row and does not say '" + NOT_YET + "'");
-            } else if (!strong && Stream.of(ids).allMatch(grades::containsKey)) {
-                out.add(where + " cites only rows graded D or E: " + ledger);
+            } else if (!shown && Stream.of(ids).allMatch(rows::containsKey)) {
+                out.add(where + (graded ? " cites no ledger row with a registration and a run record whose positive control passed: "
+                                        : " cites only rows graded D or E: ") + ledger);
             }
         }
         return out;
@@ -323,8 +387,8 @@ class RdrCloseTest {
 
     static TreeSet<String> violations(Corpus c) {
         var out = new TreeSet<String>();
-        var grades = new HashMap<String, String>();
-        c.ledger().forEach(r -> grades.put(r[0], r[1]));
+        var rows = new HashMap<String, String[]>();
+        c.ledger().forEach(r -> rows.put(r[0], r));
         for (var e : c.rdrs().entrySet()) {
             String id = e.getKey(), status = frontmatter(e.getValue(), "status"), pm = c.postMortems().get(id);
             boolean closed = status.equals("closed");
@@ -340,7 +404,7 @@ class RdrCloseTest {
                 continue;
             }
             outcomeTable(pm).forEach(d -> out.add(id + "\t2-outcome-table\t" + d));
-            negatives(pm, grades).forEach(d -> out.add(id + "\t3-negative\t" + d));
+            negatives(pm, rows, c).forEach(d -> out.add(id + "\t3-negative\t" + d));
             criteriaChanged(pm).forEach(d -> out.add(id + "\t7-criteria-changed\t" + d));
             var named = new TreeSet<String>();
             untrackedHarnesses(e.getValue(), c.tracked()).forEach(named::add);
@@ -441,15 +505,63 @@ class RdrCloseTest {
         return String.join("\t", id, grade, "claim", "weakest", check, "", "", "", "", "", "", "", detectable);
     }
 
+    /** The same with a registration and the run record it names, in a 13-field row. */
+    static String row(String id, String grade, String check, String detectable, String registration, String runRecord) {
+        return String.join("\t", id, grade, "claim", "weakest", check, "", "", "", registration, runRecord, "", "", detectable);
+    }
+
+    static final String RECORD_900 = "docs/ledger/confirmations/r900/round-1.md";
+    static final String PASSED = "round: 1\npositive-control-result: 20 of 20, expected 20\npositive-control: passed\n";
+    static final String FAILED = "round: 1\npositive-control-result: 3 of 20, expected 20\npositive-control: failed\n";
+
+    /** Section 1 of a closing registration that reserves these ledger row ids, each a negative; its control expects 20 of 20 (or what {@code bound} says). */
+    static String registration(String bound, String kind, String... ids) {
+        var b = new StringBuilder(Registrations.S1 + "\nstudy: demo\n");
+        for (int i = 0; i < ids.length; i++) {
+            b.append("claim: c").append(i + 1).append(" | ").append(kind).append(" | the effect is absent | null the effect is present | ").append(ids[i]).append('\n');
+        }
+        b.append("closes: RDR-900 gap 1\npositive-control: arm B in the same window, ").append(bound).append('\n');
+        String id = ids[0].substring(0, ids[0].indexOf('-'));
+        for (int n = 1; n <= 9; n++) { // a round section for every record path the tests cite
+            b.append("\n## Round ").append(n).append("\nrun-record: docs/ledger/confirmations/").append(id).append("/round-").append(n).append(".md\noutcome: c1 pass\n");
+        }
+        return b.toString();
+    }
+
+    @Test
+    void ruleThreeNeedsTheRegistrationsOwnRoundToNameTheRecord() {
+        var rows = byId(row("r900-01", "C", "", "", "r900", RECORD_900));
+        String negative = "## Outcomes\n| claim | outcome | ledger row id | bead |\n|---|---|---|---|\n| x | negative | r900-01 | - |\n";
+        var good = evidence(Map.of(RECORD_900, PASSED), Map.of("r900", REG_900));
+        assertEquals(List.of(), negatives(negative, rows, good), "the control: a record its registration's round names");
+        String noRound = REG_900.substring(0, REG_900.indexOf("\n## Round 1"));
+        assertEquals(1, negatives(negative, rows, evidence(Map.of(RECORD_900, PASSED), Map.of("r900", noRound))).size(), "no round section");
+        String elsewhere = REG_900.replace("run-record: " + RECORD_900, "run-record: docs/ledger/confirmations/r900/round-7.md");
+        assertEquals(1, negatives(negative, rows, evidence(Map.of(RECORD_900, PASSED), Map.of("r900", elsewhere))).size(), "the round names another file");
+        String voided = REG_900.replaceFirst("outcome: c1 pass", "outcome: void: the run was interrupted");
+        assertEquals(1, negatives(negative, rows, evidence(Map.of(RECORD_900, PASSED), Map.of("r900", voided))).size(), "a void round");
+    }
+
+    static final String REG_900 = registration("expected=20 of 20", "negative-seeded", "r900-01", "r900-02", "r900-03", "r900-04", "r900-05", "r900-06", "r900-07",
+                                               "r900-08", "r900-09", "r900-10", "r900-11", "r900-12", "r900-13", "r900-14", "r900-15", "r900-16", "r900-17", "r900-18");
+
+    /** Evidence for rule 3: the records and registrations by key; every record path is tracked except those named in {@code untracked}. */
+    static Corpus evidence(Map<String, String> records, Map<String, String> registrations, String... untracked) {
+        var tracked = new ArrayList<>(records.keySet());
+        tracked.removeAll(List.of(untracked));
+        return new Corpus(Map.of(), Map.of(), List.of(), tracked, records, registrations);
+    }
+
     static Corpus corpus(String rdr, String pm, String... rows) {
         var postMortems = new TreeMap<String, String>();
         if (pm != null) {
             postMortems.put("RDR-900", pm);
         }
-        return new Corpus(Map.of("RDR-900", rdr), postMortems, ledger(rows), List.of("src/test/java/a/b/RealHarness.java", "src/test/java/a/b/Other.java"));
+        return new Corpus(Map.of("RDR-900", rdr), postMortems, ledger(rows),
+                          List.of("src/test/java/a/b/RealHarness.java", "src/test/java/a/b/Other.java", RECORD_900), Map.of(RECORD_900, PASSED), Map.of("r900", REG_900));
     }
 
-    static final String LEDGER_C = row("r900-01", "C", "lamina-xyz", "0.05");
+    static final String LEDGER_C = row("r900-01", "C", "lamina-xyz", "0.05", "r900", RECORD_900);
 
     @Test
     void aCleanCloseHasNoViolation() {
@@ -476,18 +588,119 @@ class RdrCloseTest {
         assertTrue(violations(corpus(GOOD_RDR, "# pm\n\n## Criteria changed after acceptance\n\nNone.\n", LEDGER_C)).stream().anyMatch(v -> v.contains("\t2-outcome-table\t")));
     }
 
+    private static Map<String, String[]> byId(String... rows) {
+        var out = new HashMap<String, String[]>();
+        for (String[] r : ledger(rows)) {
+            out.put(r[0], r);
+        }
+        return out;
+    }
+
+    private static final String HEAD = "## Outcomes\n\n| claim | outcome | ledger row id | bead |\n| --- | --- | --- | --- |\n";
+    private static final String SHOWN = " cites no ledger row with a registration and a run record whose positive control passed: ";
+    private static final String REGD = "docs/ledger/confirmations/r900/round-";
+
     @Test
-    void ruleThreeFailsOnANegativeWithoutAGradedRowOrAnOpenBead() {
-        var grades = Map.of("r900-01", "C", "r900-02", "D", "r900-03", "A");
-        String head = "## Outcomes\n\n| claim | outcome | ledger row id | bead |\n| --- | --- | --- | --- |\n";
-        assertEquals(List.of(), negatives(head + "| x | negative | r900-01 | |\n| y | not met | r900-02, r900-03 | |\n", grades));
-        assertEquals(1, negatives(head + "| x | negative | r900-09 | |\n", grades).size(), "a row that does not exist");
-        assertEquals(1, negatives(head + "| x | negative | r900-02 | |\n", grades).size(), "a row graded D");
-        assertEquals(1, negatives(head + "| x | not met | | |\n", grades).size(), "no row cited");
-        assertEquals(1, negatives(head + "| x | negative | not yet understood | |\n", grades).size(), "not yet understood without a bead");
-        assertEquals(1, negatives(head + "| x | negative | not yet understood | tomorrow |\n", grades).size(), "a bead that is not an id");
-        assertEquals(List.of(), negatives(head + "| x | negative | not yet understood | lamina-q1z |\n", grades));
-        assertEquals(List.of(), negatives(head + "| x | met | r900-02 | |\n", grades), "only negatives and not-met rows are held to the rule");
+    void ruleThreeFailsOnANegativeWithoutARegisteredRunWhoseControlPassed() {
+        var rows = byId(row("r900-01", "C", "", "", "r900", REGD + "1.md"),      // registered, control passed
+                        row("r900-02", "D", "", "", "r900", REGD + "2.md"),      // registered, control failed
+                        row("r900-03", "A", "", "", "", ""),                      // graded A, no registration
+                        row("r900-04", "C", "", "", "r900", ""),                  // registration, no run record cell
+                        row("r900-05", "B", "", "", "r900", REGD + "9.md"),      // run record cell names a file that is not there
+                        row("r900-06", "D", "", "", "r900", REGD + "3.md"),      // the line sits in prose, not on a line of its own
+                        row("r900-07", "E", "", "", "", ""),
+                        row("r900-08", "D", "", "", "r900", REGD + "4.md"));     // a result line without the verdict line
+        var records = Map.of(REGD + "1.md", PASSED, REGD + "2.md", FAILED, REGD + "3.md", "see positive-control: passed in the notes\n",
+                             REGD + "4.md", "positive-control-result: 20 of 20, expected 20\n");
+        var evidence = evidence(records, Map.of("r900", REG_900));
+        assertEquals(List.of(), negatives(HEAD + "| x | negative | r900-01 | |\n| y | not met | r900-03, r900-01 | |\n", rows, evidence));
+        assertEquals(List.of(), negatives(HEAD + "| x | negative | r900-02, r900-01 | |\n", rows, evidence), "one passed control among the cited rows is enough");
+        assertEquals(1, negatives(HEAD + "| x | negative | r900-09 | |\n", rows, evidence).size(), "a row that does not exist");
+        assertEquals(List.of("outcome row 1 (negative) cites ledger row 'r900-09', which does not exist"),
+                     negatives(HEAD + "| x | negative | r900-01, r900-09 | |\n", rows, evidence), "every cited row must exist, whatever the others show");
+        assertEquals(List.of("outcome row 1 (negative)" + SHOWN + "r900-03"), negatives(HEAD + "| x | negative | r900-03 | |\n", rows, evidence), "graded A, no registration");
+        assertEquals(List.of("outcome row 1 (negative) cites only rows graded D or E: r900-02"), negatives(HEAD + "| x | negative | r900-02 | |\n", rows, evidence),
+                     "registered, but the control failed, and graded D");
+        assertEquals(List.of("outcome row 1 (negative)" + SHOWN + "r900-01"),
+                     negatives(HEAD + "| x | negative | r900-01 | |\n", rows, evidence(Map.of(REGD + "1.md", FAILED), Map.of("r900", REG_900))), "graded C, but the control failed");
+        assertEquals(List.of("outcome row 1 (negative) cites only rows graded D or E: r900-07"), negatives(HEAD + "| x | negative | r900-07 | |\n", rows, evidence));
+        for (String id : List.of("r900-04", "r900-05", "r900-06", "r900-08")) {
+            assertEquals(1, negatives(HEAD + "| x | not met | " + id + " | |\n", rows, evidence).size(), id);
+        }
+        assertEquals(1, negatives(HEAD + "| x | negative | r900-01 | |\n", rows, evidence(Map.of(), Map.of("r900", REG_900))).size(), "a run record that is not on disk shows nothing");
+        assertEquals(1, negatives(HEAD + "| x | not met | | |\n", rows, evidence).size(), "no row cited");
+        assertEquals(1, negatives(HEAD + "| x | negative | not yet understood | |\n", rows, evidence).size(), "not yet understood without a bead");
+        assertEquals(1, negatives(HEAD + "| x | negative | not yet understood | tomorrow |\n", rows, evidence).size(), "a bead that is not an id");
+        assertEquals(List.of(), negatives(HEAD + "| x | negative | not yet understood | lamina-q1z |\n", rows, evidence));
+        assertEquals(List.of(), negatives(HEAD + "| x | met | r900-07 | |\n", rows, evidence), "met and withdrawn rows are not held to the rule");
+        assertEquals(List.of(), negatives(HEAD + "| x | withdrawn | r900-07 | |\n", rows, evidence));
+    }
+
+    /** A bare line is not evidence: each of these rows cites something that looks like a passed control and is refused. */
+    @Test
+    void ruleThreeRefusesEvidenceThatOnlyLooksLikeAPassedControl() {
+        var rows = byId(row("r900-01", "C", "", "", "r900", REGD + "1.md"),
+                        row("r900-09", "C", "", "", "r900", "notes/round-1.md"),                          // a bare line in another file
+                        row("r900-10", "C", "", "", "r900", REGD + "5.md"),                               // a record that is not tracked
+                        row("r901-01", "C", "", "", "r901", "docs/ledger/confirmations/r901/round-1.md"), // a registration that is not closing
+                        row("r900-11", "C", "", "", "r900", REGD + "1.md"),                               // a registration that does not reserve the id (below)
+                        row("r900-12", "C", "", "", "r900", REGD + "6.md"),                               // 0 of 20 marked passed
+                        row("r900-13", "C", "", "", "r900", REGD + "7.md"),                               // passed inside an HTML comment
+                        row("r900-14", "C", "", "", "r900", REGD + "8.md"),                               // passed beside a later failed
+                        row("r900-18", "C", "", "", "r900", REGD + "9.md"),                               // a well-formed control and a stray malformed line
+                        row("r902-01", "C", "", "", "r902", "docs/ledger/confirmations/r902/round-1.md"), // the record's count differs from the registered bound
+                        row("r900-15", "C", "", "", "r900", "docs/ledger/confirmations/r900/../r900/round-1.md"),
+                        row("r900-16", "C", "", "", "r900", "/abs/docs/ledger/confirmations/r900/round-1.md"),
+                        row("r900-17", "C", "", "", "../r900", "docs/ledger/confirmations/../r900/round-1.md"));
+        String bare = "positive-control: passed\n";
+        var records = new java.util.HashMap<String, String>();
+        records.put(REGD + "1.md", PASSED);
+        records.put("notes/round-1.md", PASSED);
+        records.put(REGD + "5.md", PASSED);
+        records.put("docs/ledger/confirmations/r901/round-1.md", PASSED);
+        records.put(REGD + "6.md", "positive-control-result: 0 of 20, expected 20\npositive-control: passed\n");
+        records.put(REGD + "7.md", "positive-control-result: 20 of 20, expected 20\n<!--\npositive-control: passed\n-->\n");
+        records.put(REGD + "8.md", PASSED + "positive-control: failed\n");
+        records.put(REGD + "9.md", PASSED + "Note: a stray line\n");
+        records.put("docs/ledger/confirmations/r902/round-1.md", PASSED);
+        records.put("docs/ledger/confirmations/r900/../r900/round-1.md", PASSED);
+        records.put("/abs/docs/ledger/confirmations/r900/round-1.md", PASSED);
+        records.put("docs/ledger/confirmations/../r900/round-1.md", PASSED);
+        var registrations = Map.of("r900", REG_900.replace("claim: c11 | negative-seeded | the effect is absent | null the effect is present | r900-11\n", ""),
+                                   "r901", registration("expected=20 of 20", "count", "r901-01").replace("closes: RDR-900 gap 1\n", ""),
+                                   "r902", registration("expected=30 of 30", "negative-seeded", "r902-01"));
+        var evidence = evidence(records, registrations, REGD + "5.md");
+        assertEquals(List.of(), negatives(HEAD + "| x | negative | r900-01 | |\n", rows, evidence), "the control: the same evidence, unharmed, passes");
+        for (String id : List.of("r900-09", "r900-10", "r901-01", "r900-11", "r900-12", "r900-13", "r900-14", "r900-18", "r902-01", "r900-15", "r900-16", "r900-17")) {
+            assertEquals(List.of("outcome row 1 (negative)" + SHOWN + id), negatives(HEAD + "| x | negative | " + id + " | |\n", rows, evidence), id);
+        }
+        assertEquals(1, negatives(HEAD + "| x | negative | r900-01 | |\n", rows,
+                                  evidence(Map.of(REGD + "1.md", bare), registrations)).size(), "a bare line has no result line");
+    }
+
+    @Test
+    void ruleThreeHoldsAPartlyMetRowThatCitesAWeakRowToTheSameRule() {
+        var rows = byId(row("r900-01", "C", "", "", "r900", REGD + "1.md"), row("r900-02", "D", "", "", "", ""), row("r900-03", "E", "", "", "r900", REGD + "1.md"),
+                        row("r900-04", "A", "", "", "", ""));
+        var evidence = evidence(Map.of(REGD + "1.md", PASSED), Map.of("r900", REG_900));
+        assertEquals(List.of("outcome row 1 (partly met) cites only rows graded D or E: r900-02"), negatives(HEAD + "| x | partly met | r900-02 | |\n", rows, evidence));
+        assertEquals(List.of("outcome row 1 (partly met)" + SHOWN + "r900-02, r900-04"), negatives(HEAD + "| x | partly met | r900-02, r900-04 | |\n", rows, evidence));
+        assertEquals(List.of(), negatives(HEAD + "| x | partly met | r900-03 | |\n", rows, evidence), "a weak row with a passed control is shown");
+        assertEquals(List.of(), negatives(HEAD + "| x | partly met | r900-02, r900-01 | |\n", rows, evidence));
+        assertEquals(List.of(), negatives(HEAD + "| x | partly met | r900-04 | |\n", rows, evidence), "a partly met row that cites no D or E row is not held to the rule");
+        assertEquals(List.of(), negatives(HEAD + "| x | partly met | r900-09 | |\n", rows, evidence), "a row that does not exist is no D or E row");
+        assertEquals(List.of(), negatives(HEAD + "| x | partly met | not yet understood | |\n", rows, evidence));
+        assertEquals(List.of(), negatives(HEAD + "| x | partly met | | |\n", rows, evidence));
+    }
+
+    @Test
+    void aNegativeWithoutAPassedControlFailsTheCloseWhateverItsGrade() {
+        String noRecord = row("r900-01", "A", "lamina-xyz", "0.05");
+        var violations = violations(corpus(GOOD_RDR, GOOD_PM, noRecord));
+        assertEquals(Set.of("RDR-900\t3-negative\toutcome row 2 (negative) cites no ledger row with a registration and a run record whose positive control passed: r900-01"),
+                     violations);
+        var failed = new Corpus(Map.of("RDR-900", GOOD_RDR), Map.of("RDR-900", GOOD_PM), ledger(LEDGER_C), List.of(RECORD_900), Map.of(RECORD_900, FAILED), Map.of("r900", REG_900));
+        assertTrue(violations(failed).stream().anyMatch(v -> v.contains("\t3-negative\t")), "a failed control closes nothing");
     }
 
     @Test

@@ -8,6 +8,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
@@ -15,9 +16,11 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeSet;
+import java.util.regex.Pattern;
 import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
@@ -33,6 +36,11 @@ class LedgerTest {
     static final Path LEDGER = Path.of("docs/ledger/ledger.tsv"), CLAIMS = Path.of("docs/ledger/claims.tsv");
     static final List<Path> SCOREBOARDS = List.of(Path.of("README.md"), Path.of("docs/README.md"));
     static final Path TESTS = Path.of("src/test/java");
+    /** Rows of a negative kind with an empty {@code detectable} cell when the rule began (lamina-tj7.1), each with the bead that fills the cell. */
+    static final Path DETECTABLE_KNOWN = Path.of("docs/ledger/detectable-known.tsv");
+    /** The count of recorded rows today, lowered as the cells are filled and never raised: a new negative row states its detectable effect. */
+    static final int DETECTABLE_CEILING = 0;
+    static final Set<String> NEGATIVE_KINDS = Set.of("negative-seeded", "negative-grid");
 
     /** The claim kinds of RDR-106 item 4. Registered kinds need a registration and a run record before a row of theirs is graded A (item 8). */
     static final Set<String> REGISTERED = Set.of("count", "figure-match", "negative-seeded", "mechanism"), UNREGISTERED = Set.of("negative-grid", "deterministic");
@@ -120,12 +128,21 @@ class LedgerTest {
         if (needsPass && !found) {
             out.add("ledger row " + r.id() + " of kind " + r.kind() + " names no run record of a passed round of " + r.registration() + ": " + r.runRecord());
         }
+        checkKind(r, parsed, out);
         return out;
     }
 
     private static void checkClaimBinding(Row row, Registrations.Registration registration, List<String> out) {
         if (!registration.claimKeys().contains(row.id())) {
             out.add("ledger row " + row.id() + " cites registration " + registration.id() + ", which has no claim reserved for that row id");
+        }
+    }
+
+    /** A kind the registration gives its claim decides which of its rules apply; a row cannot name another kind and borrow the lighter ones. */
+    private static void checkKind(Row row, Registrations.Registration registration, List<String> out) {
+        String kind = registration.kindOf(row.id());
+        if (kind != null && !row.kind().equals(kind)) {
+            out.add("ledger row " + row.id() + " has kind '" + row.kind() + "', but registration " + registration.id() + " registers its claim as '" + kind + "'");
         }
     }
 
@@ -232,6 +249,7 @@ class LedgerTest {
                 }
                 for (Row r : named) {
                     checkClaimBinding(r, parsed, out);
+                    checkKind(r, parsed, out);
                     if (!passed.contains(r.id())) {
                         out.add("ledger row " + r.id() + " has no candidate pass in round " + i + " of " + id);
                     }
@@ -438,6 +456,17 @@ class LedgerTest {
     }
 
     @Test
+    void aRowCannotNameAnotherKindThanItsRegistrationGivesItsClaim(@TempDir Path root) throws IOException {
+        registered(root, "c1 pass");
+        String record = "docs/ledger/confirmations/r1/round-1.md";
+        assertEquals(List.of(), gradeA(root, row("x-1", "count", "r1", record, "", "")));
+        for (String kind : List.of("deterministic", "negative-grid", "mechanism", "")) {
+            var problems = gradeA(root, new Row("x-1", "B", "claim", "", "", kind, "r1", record, "", ""));
+            assertTrue(problems.stream().anyMatch(p -> p.contains("has kind '" + kind + "', but registration r1 registers its claim as 'count'")), kind + ": " + problems);
+        }
+    }
+
+    @Test
     void aRegisteredARowUsesTheReservedKeyInsteadOfTheCandidateAlias(@TempDir Path root) throws IOException {
         registered(root, "c1 pass");
         String record = "docs/ledger/confirmations/r1/round-1.md";
@@ -624,6 +653,171 @@ class LedgerTest {
         assertEquals(List.of(), gradeA(root, row("lam-10", "", "", "", "", "")));
         assertEquals(List.of(), gradeA(root, row("new-01", "deterministic", "", "", "", "")));
         assertTrue(gradeA(root, row("new-01", "negative-grid", "", "", "2", "5")).get(0).contains("writes up 5 configurations of 2 tried"));
+    }
+
+    /** The ids of the rows of a negative kind whose {@code detectable} cell is empty, from the 13-field ledger rows. */
+    static Set<String> withoutDetectable(List<String[]> rows) {
+        var out = new TreeSet<String>();
+        for (String[] c : rows) {
+            if (NEGATIVE_KINDS.contains(c[7]) && c[12].isBlank()) {
+                out.add(c[0]);
+            }
+        }
+        return out;
+    }
+
+    /** The ids in a recorded-rows file, {@code id TAB bead}, each with a bead id in its form; a header, no blank id, no id twice. */
+    static Set<String> recordedWithoutDetectable(Path file) throws IOException {
+        var lines = Files.readAllLines(file);
+        assertEquals("id\tbead", lines.get(0), "detectable-known header");
+        var out = new TreeSet<String>();
+        for (String line : lines.subList(1, lines.size())) {
+            if (line.isBlank()) {
+                continue;
+            }
+            String[] c = line.split("\t", -1);
+            assertEquals(2, c.length, "fields in detectable-known row " + line);
+            assertTrue(!c[0].isBlank() && c[1].matches("lamina-[0-9a-z]+(?:\\.[0-9a-z]+)*"), "id and bead of a recorded row: " + line);
+            assertTrue(out.add(c[0]), "row recorded twice: " + line);
+        }
+        return out;
+    }
+
+    /**
+     * The rule of lamina-tj7.1: a row of kind negative-seeded or negative-grid states what its test could detect. Fails on a row with an empty cell that
+     * the recorded file does not hold, on a recorded row that no longer has an empty cell (or no longer exists), and on more recorded rows than the ceiling.
+     */
+    static List<String> detectableProblems(List<String[]> rows, Set<String> recorded, int ceiling) {
+        var out = new ArrayList<String>();
+        var empty = withoutDetectable(rows);
+        for (String id : empty) {
+            if (!recorded.contains(id)) {
+                out.add("row " + id + " is of a negative kind and has an empty detectable cell: state the smallest effect it could detect, or \"not detected\" or \"not compared\"");
+            }
+        }
+        for (String id : recorded) {
+            if (!empty.contains(id)) {
+                out.add("docs/ledger/detectable-known.tsv records row " + id + ", which no longer has an empty detectable cell on a negative kind: delete its line");
+            }
+        }
+        if (recorded.size() > ceiling) {
+            out.add("docs/ledger/detectable-known.tsv holds " + recorded.size() + " rows; the most allowed is " + ceiling);
+        }
+        return out;
+    }
+
+    static List<String[]> ledgerRows() throws IOException {
+        return table(LEDGER, 13);
+    }
+
+    @Test
+    void everyNegativeRowStatesItsDetectableEffectExceptRecordedOnes() throws IOException {
+        var rows = ledgerRows();
+        assertTrue(rows.size() >= 100, "ledger rows examined: " + rows.size());
+        var problems = detectableProblems(rows, recordedWithoutDetectable(DETECTABLE_KNOWN), DETECTABLE_CEILING);
+        assertTrue(problems.isEmpty(), String.join("\n", problems));
+    }
+
+    private static String[] negativeRow(String id, String kind, String detectable) {
+        var c = new String[13];
+        java.util.Arrays.fill(c, "");
+        c[0] = id;
+        c[1] = "D";
+        c[7] = kind;
+        c[12] = detectable;
+        return c;
+    }
+
+    @Test
+    void aNegativeRowWithoutADetectableEffectFailsUnlessRecorded() {
+        var rows = List.of(negativeRow("x-1", "negative-seeded", ""), negativeRow("x-2", "negative-grid", "  "), negativeRow("x-3", "negative-grid", "0.1 of the gain range"),
+                           negativeRow("x-4", "count", ""), negativeRow("x-5", "", ""), negativeRow("x-6", "deterministic", ""));
+        assertEquals(Set.of("x-1", "x-2"), withoutDetectable(rows), "only the two negative kinds with an empty cell");
+        var problems = detectableProblems(rows, Set.of(), 5);
+        assertEquals(2, problems.size(), problems.toString());
+        assertTrue(problems.get(0).contains("row x-1 is of a negative kind") && problems.get(1).contains("row x-2 is of a negative kind"), problems.toString());
+        assertEquals(List.of(), detectableProblems(rows, Set.of("x-1", "x-2"), 2), "recorded rows are admitted");
+        assertEquals(1, detectableProblems(rows, Set.of("x-1"), 5).size(), "a row the file does not record");
+    }
+
+    @Test
+    void aRecordedRowThatNoLongerViolatesOrExceedsTheCeilingFails() {
+        var filled = List.of(negativeRow("x-1", "negative-seeded", "0.2"), negativeRow("x-2", "negative-grid", ""));
+        var problems = detectableProblems(filled, Set.of("x-1", "x-2"), 5);
+        assertEquals(1, problems.size(), problems.toString());
+        assertTrue(problems.get(0).contains("records row x-1, which no longer has an empty detectable cell"), problems.toString());
+        assertTrue(detectableProblems(filled, Set.of("x-2", "x-9"), 5).stream().anyMatch(p -> p.contains("records row x-9")), "a recorded row that is gone");
+        var over = detectableProblems(filled, Set.of("x-2"), 0);
+        assertEquals(List.of("docs/ledger/detectable-known.tsv holds 1 rows; the most allowed is 0"), over);
+    }
+
+    @Test
+    void theDetectableKnownFileIsParsedStrictly(@TempDir Path root) throws IOException {
+        Path file = root.resolve("known.tsv");
+        Files.writeString(file, "id\tbead\nx-1\tlamina-tj7.8\n\n");
+        assertEquals(Set.of("x-1"), recordedWithoutDetectable(file));
+        Files.writeString(file, "id\tbead\n");
+        assertEquals(Set.of(), recordedWithoutDetectable(file));
+        for (String bad : List.of("id\tbead\nx-1\ttomorrow\n", "id\tbead\nx-1\n", "id\tbead\nx-1\tlamina-a\nx-1\tlamina-b\n", "row\tbead\n", "id\tbead\n\tlamina-a\n")) {
+            Files.writeString(file, bad);
+            assertThrows(AssertionError.class, () -> recordedWithoutDetectable(file), bad);
+        }
+    }
+
+    static final Pattern RUN_RECORD_PATH = Pattern.compile("docs/ledger/confirmations/[a-z0-9][a-z0-9-]*/round-[1-9][0-9]*\\.md");
+
+    /**
+     * The cap of lamina-tj7.1: a row graded A, B or C may not cite a run record, a tracked file under {@code docs/ledger/confirmations/}, whose positive
+     * control failed. The scorer was then not validated, and the result is D at most.
+     */
+    static List<String> failedControls(Path root, Collection<Row> rows, Set<String> tracked) throws IOException {
+        var out = new ArrayList<String>();
+        for (Row r : rows) {
+            String path = r.runRecord();
+            if (!r.grade().matches("[ABC]") || !RUN_RECORD_PATH.matcher(path).matches() || !tracked.contains(path) || !Files.isRegularFile(root.resolve(path))) {
+                continue;
+            }
+            var record = Registrations.parse("record", Registrations.RECORD + "\n" + Files.readString(root.resolve(path)));
+            if (record.all(Registrations.RECORD, "positive-control").contains("failed")) {
+                out.add("ledger row " + r.id() + " is graded " + r.grade() + ", but its run record " + path
+                        + " says positive-control: failed; the scorer is not validated and the row is graded D at most");
+            }
+        }
+        return out;
+    }
+
+    @Test
+    void noRowGradedAToCCitesARunRecordWhoseControlFailed() throws IOException {
+        Path root = Path.of("").toAbsolutePath();
+        var tracked = new HashSet<>(new Registrations.Git(root).run("ls-files").lines().toList());
+        assertTrue(tracked.contains(LEDGER.toString()), "tracked paths read");
+        var problems = failedControls(root, ledger().values(), tracked);
+        assertTrue(problems.isEmpty(), String.join("\n", problems));
+    }
+
+    @Test
+    void aGradedRowCitingAFailedControlFailsTheBuild(@TempDir Path root) throws IOException {
+        String path = "docs/ledger/confirmations/r1/round-1.md";
+        Files.createDirectories(root.resolve(path).getParent());
+        Files.writeString(root.resolve(path), "round: 1\npositive-control-result: 3 of 20, expected 20\npositive-control: failed\n");
+        Set<String> tracked = Set.of(path);
+        for (String grade : List.of("A", "B", "C")) {
+            var problems = failedControls(root, List.of(new Row("x-1", grade, "claim", "", "", "negative-grid", "r1", path, "", "")), tracked);
+            assertEquals(1, problems.size(), problems.toString());
+            assertTrue(problems.get(0).contains("positive-control: failed"), problems.toString());
+        }
+        for (String grade : List.of("D", "E")) {
+            assertEquals(List.of(), failedControls(root, List.of(new Row("x-1", grade, "claim", "", "", "negative-grid", "r1", path, "", "")), tracked), grade);
+        }
+        var row = new Row("x-1", "B", "claim", "", "", "negative-grid", "r1", path, "", "");
+        assertEquals(List.of(), failedControls(root, List.of(row), Set.of()), "an untracked record is not read");
+        Files.writeString(root.resolve(path), "round: 1\n<!--\npositive-control: failed\n-->\npositive-control: passed\n");
+        assertEquals(List.of(), failedControls(root, List.of(row), tracked), "a line inside a comment does not count");
+        Files.writeString(root.resolve(path), "round: 1\npositive-control: passed\npositive-control: failed\n");
+        assertEquals(1, failedControls(root, List.of(row), tracked).size(), "a failed line beside a passed one still counts");
+        for (String bad : List.of("../r1/round-1.md", "/abs/round-1.md", "docs/ledger/confirmations/r1/notes.md")) {
+            assertEquals(List.of(), failedControls(root, List.of(new Row("x-1", "B", "claim", "", "", "negative-grid", "r1", bad, "", "")), Set.of(bad)), bad);
+        }
     }
 
     /** Prints the gaps of the working tree, one per line, to see what the test would fail on. */

@@ -2,6 +2,7 @@
 package com.hellblazer.lamina.cortical;
 
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -29,11 +30,23 @@ import java.util.stream.Stream;
  * {@code Section 1: producer}, {@code Section 2: audit role}, {@code Section 3: scorer}, then {@code Round 1} to {@code Round m}. {@link #check}
  * returns every rule a file breaks, the git-history rules included when a repository is given; the format is in
  * {@code docs/ledger/registrations/TEMPLATE.md}, and the run records it points to are under {@code docs/ledger/confirmations/<id>/}.
+ *
+ * <p>A closing registration (a {@code closes} line, or a claim of kind negative-seeded or negative-grid) also gives the eight lines of
+ * {@link #CLOSING_KEYS} and its run records carry the positive control (lamina-tj7.1). One whose claims are all of the kinds in {@link #NO_DRAWS} has no
+ * draws: its section 1 may write {@code -} for the keys of {@link #DRAW_KEYS}, its section 2 has no round hashes, and it runs once.
  */
 final class Registrations {
 
     static final String S1 = "## Section 1: producer", S2 = "## Section 2: audit role", S3 = "## Section 3: scorer", RECORD = "## record";
-    static final Set<String> KINDS = Set.of("count", "figure-match", "negative-seeded", "mechanism");
+    static final Set<String> KINDS = Set.of("count", "figure-match", "negative-seeded", "mechanism", "negative-grid", "deterministic");
+    /** Kinds whose claims have no draws: a registration made of them only has no seeds, no selection and no confirmation rounds. */
+    static final Set<String> NO_DRAWS = Set.of("negative-grid", "deterministic");
+    /** Kinds that make a registration a closing registration, besides a {@code closes} line (lamina-tj7.1). */
+    static final Set<String> CLOSING_KINDS = Set.of("negative-seeded", "negative-grid");
+    /** The lines section 1 of a closing registration gives, each once and non-blank. */
+    static final List<String> CLOSING_KEYS = List.of("closes", "readout", "onset-trace", "positive-control", "threshold", "calibration", "expected", "tuning-seeds");
+    /** The keys a registration without draws may give as {@code -}. */
+    static final List<String> DRAW_KEYS = List.of("alpha", "q", "k", "draws-per-round", "power", "reserved-range");
     /** Keys that may repeat; every other key is given once. */
     static final Set<String> REPEATABLE = Set.of("claim", "approval");
     static final Set<String> VOID = Set.of("void: seed lost", "void: range exhausted");
@@ -41,6 +54,12 @@ final class Registrations {
             RANGE = Pattern.compile("generator=(\\S+) derivation=(\\S+) positions=(\\d+)-(\\d+)"), HEX = Pattern.compile("[0-9a-fA-F]{32,}");
     static final String ID = "[a-z0-9][a-z0-9-]*";
     private static final Pattern ROUND_HASH = Pattern.compile("round-(\\d+)-hash");
+    private static final String NUMBER = "\\d+(?:\\.\\d+)?";
+    private static final Pattern ONSET_TRACE = Pattern.compile("(\\S+) onset=(" + NUMBER + ")"),
+            READOUT = Pattern.compile("(" + NUMBER + ")(?:-(" + NUMBER + "))?(?:\\s.*)?"),
+            TUNING_SEEDS = Pattern.compile("\\d+(?:-\\d+)?(?:\\s*,\\s*\\d+(?:-\\d+)?)*"),
+            CONTROL_RESULT = Pattern.compile("(\\d+) of (\\d+), expected (\\d+)"),
+            CONTROL_BOUND = Pattern.compile(".*\\bexpected=(\\d+) of (\\d+)");
 
     // Fisher-Yates materializes the whole permutation, regardless of the number of draws.
     private static final int MAX_SELECTION_POSITIONS = 1_000_000;
@@ -111,6 +130,41 @@ final class Registrations {
                 n += o != null && VOID.contains(o) ? 0 : 1;
             }
             return n;
+        }
+
+        /** The kind of each claim line of section 1, the second field; blank when a line has none. */
+        List<String> claimKinds() {
+            return all(S1, "claim").stream().map(c -> {
+                String[] f = c.split("\\s*\\|\\s*", -1);
+                return f.length > 1 ? f[1] : "";
+            }).toList();
+        }
+
+        /** The kind of the claim reserved for this ledger row id, or null when the registration has none. */
+        String kindOf(String ledgerRowId) {
+            for (String claim : all(S1, "claim")) {
+                String[] f = claim.split("\\s*\\|\\s*", -1);
+                if (ledgerRowId.equals(claimKey(f)) && f.length > 1) {
+                    return f[1];
+                }
+            }
+            return null;
+        }
+
+        /** A closing registration decides whether an RDR closes on a negative: it has a {@code closes} line or a claim of a negative-seeded or negative-grid kind. */
+        boolean closing() {
+            return one(S1, "closes") != null || claimKinds().stream().anyMatch(CLOSING_KINDS::contains);
+        }
+
+        /** True when every claim is of a kind that has no draws: no seeds, no selection, at most one run. */
+        boolean noDraws() {
+            var kinds = claimKinds();
+            return !kinds.isEmpty() && kinds.stream().allMatch(NO_DRAWS::contains);
+        }
+
+        /** True for a registration without draws whose section 1 gives this key as {@code -}. */
+        boolean skipped(String key) {
+            return DRAW_KEYS.contains(key) && noDraws() && "-".equals(one(S1, key));
         }
 
         /** The ids of the claims of section 1, the first field of each {@code claim} line. */
@@ -499,21 +553,21 @@ final class Registrations {
         for (String parameter : List.of("alpha", "q")) {
             String value = r.one(S1, parameter);
             boolean noBy = parameter.equals("q") && "-".equals(value);
-            if (value != null && !noBy && decisionLevel(value) == null) {
+            if (value != null && !noBy && !r.skipped(parameter) && decisionLevel(value) == null) {
                 out.add(parameter + " " + value + " is not in (0, 1)");
             }
         }
         Integer k = r.k();
         String drawsText = r.one(S1, "draws-per-round");
         boolean validDraws = drawsText != null && drawsText.matches("[1-9]\\d*");
-        if (r.one(S1, "k") != null && k == null) {
+        if (r.one(S1, "k") != null && k == null && !r.skipped("k")) {
             out.add("k is not a positive integer: " + r.one(S1, "k"));
         }
-        if (drawsText != null && !validDraws) {
+        if (drawsText != null && !validDraws && !r.skipped("draws-per-round")) {
             out.add("draws-per-round is not a positive integer: " + drawsText);
         }
         Range range = r.range();
-        if (r.one(S1, "reserved-range") != null && range == null) {
+        if (r.one(S1, "reserved-range") != null && range == null && !r.skipped("reserved-range")) {
             out.add("reserved-range is not \"generator=<g> derivation=<d> positions=<from>-<to>\"");
         }
         if (range != null) {
@@ -543,6 +597,86 @@ final class Registrations {
                     out.add("n = " + r.n() + " leaves " + left + " unexplored item sets, fewer than 4 x K x lists per round = " + required);
                 }
             }
+        }
+        if (r.noDraws()) {
+            for (String key : DRAW_KEYS) {
+                String value = r.one(S1, key);
+                if (value != null && !value.equals("-")) {
+                    out.add("a registration without draws gives " + key + " as -, not \"" + value + "\"");
+                }
+            }
+        }
+        closing(r, range, out);
+    }
+
+    /**
+     * The lines of a closing registration (lamina-tj7.1): each of {@link #CLOSING_KEYS} once; the onset-trace as {@code <repository path> onset=<number>};
+     * a readout that begins with a number or {@code <number>-<number>}, in model units, and starts after the onset; and tuning seeds that are
+     * {@code none} or integers and ranges, none inside the reserved range. The git rules for the trace path are in {@link #history}.
+     */
+    static void closing(Registration r, Range range, List<String> out) {
+        if (!r.closing()) {
+            return;
+        }
+        for (String key : CLOSING_KEYS) {
+            if (r.one(S1, key) == null) {
+                out.add("section 1 has no " + key + ", which a closing registration gives");
+            }
+        }
+        String control = r.one(S1, "positive-control");
+        if (control != null) {
+            Matcher m = CONTROL_BOUND.matcher(control);
+            if (!m.matches()) {
+                out.add("positive-control \"" + control + "\" does not end with expected=<count> of <n>");
+            } else if (new BigInteger(m.group(1)).signum() == 0 || new BigInteger(m.group(1)).compareTo(new BigInteger(m.group(2))) > 0) {
+                out.add("positive-control expects " + m.group(1) + " of " + m.group(2) + ": the count must be at least 1 and at most n");
+            }
+        }
+        BigDecimal onset = null;
+        String trace = r.one(S1, "onset-trace");
+        if (trace != null) {
+            Matcher m = ONSET_TRACE.matcher(trace);
+            if (!m.matches() || !repositoryPath(m.group(1))) {
+                out.add("onset-trace \"" + trace + "\" is not \"<repository path> onset=<number>\"");
+            } else {
+                onset = new BigDecimal(m.group(2));
+            }
+        }
+        String readout = r.one(S1, "readout");
+        if (readout != null) {
+            Matcher m = READOUT.matcher(readout);
+            if (!m.matches() || m.group(2) != null && new BigDecimal(m.group(2)).compareTo(new BigDecimal(m.group(1))) < 0) {
+                out.add("readout \"" + readout + "\" does not begin with a number or <number>-<number> in model units, the second not below the first");
+            } else if (onset != null && new BigDecimal(m.group(1)).compareTo(onset) <= 0) {
+                out.add("readout starts at " + m.group(1) + ", not after the onset " + onset.toPlainString() + " of the onset-trace");
+            }
+        }
+        String seeds = r.one(S1, "tuning-seeds");
+        if (seeds != null && !seeds.equals("none")) {
+            if (!TUNING_SEEDS.matcher(seeds).matches()) {
+                out.add("tuning-seeds \"" + seeds + "\" is not none or a comma list of integers and ranges");
+            } else if (range != null) {
+                for (String item : seeds.split("\\s*,\\s*")) {
+                    String[] ends = item.split("-");
+                    var from = new BigInteger(ends[0]);
+                    var to = new BigInteger(ends[ends.length - 1]);
+                    if (to.compareTo(from) < 0) {
+                        out.add("tuning seed range " + item + " ends before it starts");
+                    } else if (from.compareTo(BigInteger.valueOf(range.to())) <= 0 && to.compareTo(BigInteger.valueOf(range.from())) >= 0) {
+                        out.add("tuning seed " + item + " lies inside the reserved range " + range.from() + "-" + range.to());
+                    }
+                }
+            }
+        }
+    }
+
+    /** A repository-relative file path in canonical form: not absolute, no {@code .} or {@code ..} component, not inside {@code .git}. */
+    private static boolean repositoryPath(String directory) {
+        try {
+            Path path = Path.of(directory);
+            return path.equals(path.normalize()) && !directory.isBlank() && !path.isAbsolute() && !path.startsWith("..") && !path.startsWith(".git");
+        } catch (InvalidPathException e) {
+            return false;
         }
     }
 
@@ -580,9 +714,16 @@ final class Registrations {
                 out.add("claim " + c + " was rejected, so no round may run under this registration");
             }
         }
+        if (r.noDraws()) {
+            for (String key : r.sections().get(S2).keySet()) {
+                if (ROUND_HASH.matcher(key).matches()) {
+                    out.add("section 2 has " + key + ", but a registration without draws has no selection seeds");
+                }
+            }
+        }
         Integer k = r.k();
-        if (k == null) {
-            return;
+        if (k == null || r.noDraws()) {
+            return; // Without draws there is nothing to hash; a numeric k there is reported by section 1.
         }
         var hashes = roundHashes(r, k, out);
         var seen = new HashSet<String>();
@@ -640,6 +781,10 @@ final class Registrations {
     }
 
     static void rounds(Path root, Registration r, List<String> out) throws IOException {
+        if (r.noDraws()) {
+            noDrawsRound(root, r, out);
+            return;
+        }
         Integer k = r.k();
         if (k == null) {
             return;
@@ -669,36 +814,9 @@ final class Registrations {
             if (r.outcomes(i).isEmpty()) {
                 out.add("round " + i + " needs one outcome per candidate, each <id> pass or <id> fail, separated by commas");
             }
-            String expected = "docs/ledger/confirmations/" + r.id() + "/round-" + i + ".md";
-            if (!expected.equals(rec) || !Files.exists(root.resolve(expected))) {
-                out.add("round " + i + " has no run record at " + expected + ": " + rec);
+            var record = runRecord(root, r, i, List.of("round", "session", "code-commit", "scorer-commit", "seed", "draws", "outcome", "log"), out);
+            if (record == null) {
                 continue;
-            }
-            var record = record(root, r, i);
-            for (String m : record.malformed()) {
-                out.add("round " + i + " run record has a malformed field: " + m);
-            }
-            for (String key : List.of("round", "session", "code-commit", "scorer-commit", "seed", "draws", "outcome", "log")) {
-                if (record.one(RECORD, key) == null) {
-                    out.add("round " + i + " run record has no " + key);
-                }
-            }
-            if (!String.valueOf(i).equals(record.one(RECORD, "round"))) {
-                out.add("round " + i + " run record says round " + record.one(RECORD, "round"));
-            }
-            String session = record.one(RECORD, "session");
-            if (session != null && (session.equals(r.one(S1, "session")) || !session.equals(r.one(S2, "session")))) {
-                out.add("round " + i + " was not run by the audit role's session of section 2");
-            }
-            if (record.one(RECORD, "code-commit") != null && !record.one(RECORD, "code-commit").equals(r.one(S1, "code-commit"))) {
-                out.add("round " + i + " ran code commit " + record.one(RECORD, "code-commit") + ", not section 1's");
-            }
-            if (record.one(RECORD, "scorer-commit") != null && !record.one(RECORD, "scorer-commit").equals(r.one(S3, "scorer-commit"))) {
-                out.add("round " + i + " ran scorer commit " + record.one(RECORD, "scorer-commit") + ", not section 3's");
-            }
-            String log = record.one(RECORD, "log");
-            if (log != null && (!log.startsWith("docs/ledger/confirmations/" + r.id() + "/") || !Files.exists(root.resolve(log)))) {
-                out.add("round " + i + " log is not a committed file under docs/ledger/confirmations/" + r.id() + "/: " + log);
             }
             String seed = record.one(RECORD, "seed");
             String hash = r.one(S2, "round-" + i + "-hash");
@@ -742,6 +860,132 @@ final class Registrations {
                 if (!used.add(d)) {
                     out.add("round " + i + " draw " + d + " was used by an earlier round");
                 }
+            }
+        }
+    }
+
+    /**
+     * A registration without draws runs once: no round section, or one, whose outcome names each candidate and whose run record has no seed and no draws.
+     * It may not carry a second round section.
+     */
+    static void noDrawsRound(Path root, Registration r, List<String> out) throws IOException {
+        if (r.rounds() > 1) {
+            out.add(r.rounds() + " round sections, but a registration without draws runs once");
+        }
+        if (r.rounds() == 0) {
+            return;
+        }
+        if (r.one("## Round 1", "outcome") == null || r.one("## Round 1", "earlier-rounds") == null) {
+            out.add("round 1 has no outcome or no earlier-rounds line");
+        }
+        if (r.outcomes(1).isEmpty()) {
+            out.add("round 1 needs one outcome per candidate, each <id> pass or <id> fail, separated by commas");
+        }
+        if (!r.sections().containsKey(S3) || r.one(S3, "scorer-commit") == null) {
+            out.add("a round section before section 3 names the scorer");
+        }
+        var record = runRecord(root, r, 1, List.of("round", "session", "code-commit", "scorer-commit", "outcome", "log"), out);
+        if (record != null) {
+            for (String key : List.of("seed", "draws")) {
+                if (record.one(RECORD, key) != null) {
+                    out.add("round 1 run record has a " + key + " line, but a registration without draws takes no draws");
+                }
+            }
+        }
+    }
+
+    /**
+     * The checks of the run record of round {@code i} that hold whether or not the round has draws: its path and file, the {@code keys}, the round number,
+     * the audit role's session, the commits, the log, and for a closing registration the positive control. Returns the record, or null when there is no file.
+     */
+    private static Registration runRecord(Path root, Registration r, int i, List<String> keys, List<String> out) throws IOException {
+        String rec = r.one("## Round " + i, "run-record");
+        String expected = "docs/ledger/confirmations/" + r.id() + "/round-" + i + ".md";
+        if (!expected.equals(rec) || !Files.exists(root.resolve(expected))) {
+            out.add("round " + i + " has no run record at " + expected + ": " + rec);
+            return null;
+        }
+        var record = record(root, r, i);
+        for (String m : record.malformed()) {
+            out.add("round " + i + " run record has a malformed field: " + m);
+        }
+        for (String key : keys) {
+            if (record.one(RECORD, key) == null) {
+                out.add("round " + i + " run record has no " + key);
+            }
+        }
+        if (!String.valueOf(i).equals(record.one(RECORD, "round"))) {
+            out.add("round " + i + " run record says round " + record.one(RECORD, "round"));
+        }
+        String session = record.one(RECORD, "session");
+        if (session != null && (session.equals(r.one(S1, "session")) || !session.equals(r.one(S2, "session")))) {
+            out.add("round " + i + " was not run by the audit role's session of section 2");
+        }
+        if (record.one(RECORD, "code-commit") != null && !record.one(RECORD, "code-commit").equals(r.one(S1, "code-commit"))) {
+            out.add("round " + i + " ran code commit " + record.one(RECORD, "code-commit") + ", not section 1's");
+        }
+        if (record.one(RECORD, "scorer-commit") != null && !record.one(RECORD, "scorer-commit").equals(r.one(S3, "scorer-commit"))) {
+            out.add("round " + i + " ran scorer commit " + record.one(RECORD, "scorer-commit") + ", not section 3's");
+        }
+        String log = record.one(RECORD, "log");
+        if (log != null && (!log.startsWith("docs/ledger/confirmations/" + r.id() + "/") || !Files.exists(root.resolve(log)))) {
+            out.add("round " + i + " log is not a committed file under docs/ledger/confirmations/" + r.id() + "/: " + log);
+        }
+        if (r.closing()) {
+            positiveControl(r, record, i, out);
+        }
+        return record;
+    }
+
+    /**
+     * The positive control of a closing registration's run record, bound to its registration: the expected count and n of the record equal the
+     * {@code expected=<count> of <n>} that section 1's {@code positive-control} line ends with.
+     */
+    static void positiveControl(Registration registration, Registration record, int round, List<String> out) {
+        positiveControl(record, round, out);
+        String bound = registration.one(S1, "positive-control"), result = record.one(RECORD, "positive-control-result");
+        Matcher b = bound == null ? null : CONTROL_BOUND.matcher(bound), m = result == null ? null : CONTROL_RESULT.matcher(result);
+        if (b == null || !b.matches()) {
+            out.add("round " + round + " has no registered bound: section 1's positive-control does not end with expected=<count> of <n>");
+        } else if (m != null && m.matches()
+                && (!new BigInteger(b.group(1)).equals(new BigInteger(m.group(3))) || !new BigInteger(b.group(2)).equals(new BigInteger(m.group(2))))) {
+            out.add("round " + round + " positive-control-result \"" + result + "\" differs from the expected=" + b.group(1) + " of " + b.group(2)
+                    + " that section 1 registered");
+        }
+    }
+
+    /**
+     * The positive control of a closing registration's run record: {@code positive-control-result: <count> of <n>, expected <count>} and
+     * {@code positive-control: passed} or {@code failed}. The control passed when it reached the expected count, and the expected count is at least 1.
+     */
+    static void positiveControl(Registration record, int round, List<String> out) {
+        String result = record.one(RECORD, "positive-control-result"), verdict = record.one(RECORD, "positive-control");
+        Matcher m = result == null ? null : CONTROL_RESULT.matcher(result);
+        boolean formed = m != null && m.matches();
+        if (result == null) {
+            out.add("round " + round + " run record has no positive-control-result");
+        } else if (!formed) {
+            out.add("round " + round + " positive-control-result \"" + result + "\" is not \"<count> of <n>, expected <count>\"");
+        }
+        boolean decided = "passed".equals(verdict) || "failed".equals(verdict);
+        if (verdict == null) {
+            out.add("round " + round + " run record has no positive-control line");
+        } else if (!decided) {
+            out.add("round " + round + " positive-control is \"" + verdict + "\", not passed or failed");
+        }
+        if (formed && decided) {
+            var count = new BigInteger(m.group(1));
+            var n = new BigInteger(m.group(2));
+            var expected = new BigInteger(m.group(3));
+            if (count.compareTo(n) > 0) {
+                out.add("round " + round + " positive-control-result counts " + count + " of only " + n);
+            }
+            if (expected.signum() == 0) {
+                out.add("round " + round + " positive control expects no event, so it cannot show the scorer sees one");
+            }
+            boolean reached = count.compareTo(expected) >= 0 && expected.signum() > 0;
+            if (verdict.equals("passed") != reached) {
+                out.add("round " + round + " positive-control says " + verdict + ", but the result is " + count + " of " + n + ", expected " + expected);
             }
         }
     }
@@ -881,6 +1125,39 @@ final class Registrations {
                 out.add("the scorer commit " + scorer + " does not descend from section 2's commit " + containing.get(0) + ": it was not written after the approval");
             }
         }
+        onsetTrace(git, r, results, out);
+    }
+
+    /**
+     * The onset trace of a closing registration is a tracked file whose working-tree copy equals HEAD, and every commit that touched it strictly
+     * precedes every commit adding a file under the results paths, by the rule the sections follow. The onset time the registration states is not
+     * compared with the trace's content: the audit role reads the trace for it (audit-role.md, step 1).
+     */
+    private static void onsetTrace(Git git, Registration r, List<String> results, List<String> out) throws IOException {
+        String value = r.closing() ? r.one(S1, "onset-trace") : null;
+        Matcher m = value == null ? null : ONSET_TRACE.matcher(value);
+        if (m == null || !m.matches() || !repositoryPath(m.group(1))) {
+            return; // The format rule reports it.
+        }
+        String trace = m.group(1);
+        if (!git.tracked(trace)) {
+            out.add("onset-trace " + trace + " is not a tracked file");
+            return;
+        }
+        if (!git.sameAsHead(trace)) {
+            out.add("onset-trace " + trace + " differs from HEAD: commit it before the run");
+        }
+        var touched = git.versions(trace);
+        for (String res : results) {
+            if (touched.isEmpty()) {
+                out.add("onset-trace " + trace + " is not committed, so it does not precede " + res + ", a commit adding a result file");
+            }
+            for (String c : touched) {
+                if (c.equals(res) || !git.isAncestor(c, res)) {
+                    out.add("onset-trace " + trace + " was changed in " + c + ", which does not strictly precede " + res + ", a commit adding a result file");
+                }
+            }
+        }
     }
 
     /** After results, a round can open with comment lines. Keep the committed scorer text intact. */
@@ -990,6 +1267,20 @@ final class Registrations {
             args.addAll(paths);
             String s = run(args.toArray(String[]::new)).strip();
             return s.isEmpty() ? List.of() : Stream.of(s.split("\n")).distinct().toList();
+        }
+
+        /** Whether the working-tree copy of {@code path} equals its committed one, the index included. */
+        boolean sameAsHead(String path) throws IOException {
+            var r = exec("--literal-pathspecs", "diff", "--quiet", "HEAD", "--", path);
+            if (r.code() > 1) {
+                throw new IOException("git diff --quiet HEAD -- " + path + " failed (" + r.code() + "): " + r.err());
+            }
+            return r.code() == 0;
+        }
+
+        /** Whether {@code path} is a file in the index, matched literally. */
+        boolean tracked(String path) throws IOException {
+            return run("--literal-pathspecs", "ls-files", "--", path).lines().anyMatch(path::equals);
         }
 
         boolean isCommit(String c) throws IOException {

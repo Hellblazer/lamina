@@ -904,4 +904,271 @@ class RegistrationTest {
         assertTrue(p.stream().anyMatch(s -> s.contains("round-1-hash is missing or not 64")), p.toString());
         assertTrue(p.stream().anyMatch(s -> s.contains("a hash for round 2, beyond K = 1")), p.toString());
     }
+
+    // ------------------------------------------------------------------ closing registrations (lamina-tj7.1)
+
+    static final String CLOSING = "closes: RDR-103 Gap 1, no hand-over from the prefix chunk to the list chunk\n"
+            + "readout: 40-50\n"
+            + "onset-trace: traces/onset.tsv onset=30\n"
+            + "positive-control: arm B, loop closed, same scorer and window, expected=38 of 40\n"
+            + "threshold: 0.2, resting level 0.04 measured at traces/rest.tsv under this run's conditions\n"
+            + "calibration: floor 0.2, calibrated with gates on, this run inside those conditions\n"
+            + "expected: no hand-over; a hand-over in any pair shows the claim wrong\n"
+            + "tuning-seeds: 1-4, 9";
+    static final String CONTROL = "positive-control-result: 38 of 40, expected 38\npositive-control: passed\n";
+
+    /** Section 1 of a seeded negative that closes an RDR. */
+    static String closing(String code, int k) {
+        return s1(code, k, "1000-1015", CLOSING).replace("| count |", "| negative-seeded |");
+    }
+
+    /** Section 1 of a negative over a grid: no draws, so the keys of the draws are a dash. */
+    static String noDraws(String code, String extras) {
+        return "# Registration r1\n\n" + Registrations.S1 + "\nstudy: demo\nsession: producer\ncode-commit: " + code + "\nresults-paths: results\n"
+                + "claim: c1 | negative-grid | no setting in the grid meets the figure | null at least one setting meets the figure | result-1\n"
+                + "configurations: the grid of 12 gain pairs\nalpha: -\nq: -\nk: -\ndraws-per-round: -\npower: -\nreserved-range: -\n" + extras + "\n";
+    }
+
+    static final String GRID_CLOSING = CLOSING.replace("tuning-seeds: 1-4, 9", "tuning-seeds: none");
+
+    /** Where the onset trace is committed: with the code, with the first result, after the round, never, or with the code and changed after the round. */
+    enum TraceAt { WITH_CODE, WITH_RESULT, AFTER, NEVER, MODIFIED }
+
+    static Good goodClosing(Path dir, String control, TraceAt at) throws IOException {
+        var r = Repo.init(dir);
+        r.write("src/code.txt", "code\n");
+        if (at == TraceAt.WITH_CODE || at == TraceAt.MODIFIED) {
+            r.write("traces/onset.tsv", "0\n");
+        }
+        String code = r.commit();
+        String t = closing(code, 2);
+        r.write(REG, t).commit();
+        t += s2("c1 approved", Registrations.sha256(SEED1), Registrations.sha256(SEED2));
+        r.write(REG, t).commit();
+        String scorer = r.write("src/scorer.txt", "scorer\n").commit();
+        t += s3(scorer);
+        r.write(REG, t).commit();
+        r.write("results/data.tsv", "x\n");
+        if (at == TraceAt.WITH_RESULT) {
+            r.write("traces/onset.tsv", "0\n");
+        }
+        r.commit();
+        t += round(1);
+        r.write(REG, t).write("docs/ledger/confirmations/r1/round-1.md", record(1, SEED1, "auditor", code, scorer, firstDraws(SEED1, 2)) + control)
+                .write("docs/ledger/confirmations/r1/round-1-lab-remote.log", "ok\n").commit();
+        if (at == TraceAt.AFTER) {
+            r.write("traces/onset.tsv", "0\n").commit();
+        }
+        if (at == TraceAt.MODIFIED) {
+            r.write("traces/onset.tsv", "0\n1\n").commit();
+        }
+        return new Good(r, code, scorer);
+    }
+
+    static Good goodNoDraws(Path dir, String control) throws IOException {
+        var r = Repo.init(dir);
+        String code = r.write("src/code.txt", "code\n").write("traces/onset.tsv", "0\n").commit();
+        String t = noDraws(code, GRID_CLOSING);
+        r.write(REG, t).commit();
+        t += s2("c1 approved");
+        r.write(REG, t).commit();
+        String scorer = r.write("src/scorer.txt", "scorer\n").commit();
+        t += s3(scorer);
+        r.write(REG, t).commit();
+        r.write("results/data.tsv", "x\n").commit();
+        t += round(1);
+        r.write(REG, t).write("docs/ledger/confirmations/r1/round-1.md", "round: 1\nsession: auditor\ncode-commit: " + code + "\nscorer-commit: " + scorer
+                        + "\noutcome: c1 pass, 0 of 12 settings meet the figure\nlog: docs/ledger/confirmations/r1/round-1-lab-remote.log\n" + control)
+                .write("docs/ledger/confirmations/r1/round-1-lab-remote.log", "ok\n").commit();
+        return new Good(r, code, scorer);
+    }
+
+    private static List<String> textProblems(Path dir, String registration) throws IOException {
+        return Repo.init(dir).write(REG, registration).text();
+    }
+
+    @Test
+    void aClosingRegistrationOfEachShapePasses(@TempDir Path dir) throws IOException {
+        var seeded = goodClosing(dir.resolve("seeded"), CONTROL, TraceAt.WITH_CODE).repo();
+        assertEquals(List.of(), seeded.check());
+        assertEquals(List.of(), seeded.text());
+        var grid = goodNoDraws(dir.resolve("grid"), CONTROL).repo();
+        assertEquals(List.of(), grid.check());
+        assertEquals(List.of(), grid.text());
+        // A control that failed is recorded, not refused: the result is then "scorer not validated".
+        assertEquals(List.of(), goodClosing(dir.resolve("failed"), "positive-control-result: 30 of 40, expected 38\npositive-control: failed\n",
+                                            TraceAt.WITH_CODE).repo().check());
+    }
+
+    @Test
+    void aClosingRegistrationNeedsEachOfItsEightLines(@TempDir Path dir) throws IOException {
+        String full = closing("abc1234", 1);
+        assertEquals(List.of(), textProblems(dir.resolve("full"), full));
+        var eight = List.of("closes", "readout", "onset-trace", "positive-control", "threshold", "calibration", "expected", "tuning-seeds");
+        assertEquals(eight, Registrations.CLOSING_KEYS, "the registered list is the eight of the amendment");
+        for (String key : eight) {
+            var problems = textProblems(dir.resolve(key), full.replaceAll("(?m)^" + key + ": .*\n", ""));
+            assertEquals(1, problems.size(), problems.toString());
+            assertTrue(problems.get(0).contains("section 1 has no " + key), problems.toString());
+        }
+        var blank = textProblems(dir.resolve("blank"), full.replace("readout: 40-50", "readout: "));
+        assertTrue(blank.stream().anyMatch(p -> p.contains("malformed field")) && blank.stream().anyMatch(p -> p.contains("section 1 has no readout")), blank.toString());
+    }
+
+    @Test
+    void aClosesLineOrANegativeKindMakesARegistrationClosing(@TempDir Path dir) throws IOException {
+        String plain = s1("abc1234", 1, "1000-1007", "");
+        assertEquals(List.of(), textProblems(dir.resolve("plain"), plain));
+        assertEquals(List.of(), textProblems(dir.resolve("deterministic"), noDraws("abc1234", "").replace("negative-grid", "deterministic")), "a claim of kind deterministic alone is not closing");
+        assertEquals(7, textProblems(dir.resolve("closes"), s1("abc1234", 1, "1000-1007", "closes: RDR-1 gap 2")).size());
+        for (String kind : List.of("negative-seeded", "negative-grid")) {
+            var problems = textProblems(dir.resolve(kind), plain.replace("| count |", "| " + kind + " |"));
+            assertEquals(8, problems.stream().filter(p -> p.contains("section 1 has no")).count(), problems.toString());
+        }
+    }
+
+    @Test
+    void theOnsetTraceIsARepositoryPathAndAnOnsetTime(@TempDir Path dir) throws IOException {
+        String full = closing("abc1234", 1);
+        assertEquals(List.of(), textProblems(dir.resolve("fraction"), full.replace("onset=30", "onset=30.5")));
+        int n = 0;
+        for (String bad : List.of("traces/onset.tsv", "traces/onset.tsv onset=abc", "/abs/x onset=3", "../x onset=3", "./x onset=3", "onset=3", "a b onset=3",
+                                  "traces/onset.tsv onset=3 later", ".git/config onset=3")) {
+            var problems = textProblems(dir.resolve("bad" + n++), full.replace("traces/onset.tsv onset=30", bad));
+            assertTrue(problems.stream().anyMatch(p -> p.contains("onset-trace \"" + bad + "\" is not")), bad + ": " + problems);
+        }
+    }
+
+    @Test
+    void theReadoutIsANumberOrARangeThatStartsAfterTheOnset(@TempDir Path dir) throws IOException {
+        String full = closing("abc1234", 1);
+        int n = 0;
+        for (String good : List.of("40", "40-50 model units", "30.5 model units", "31-31")) {
+            assertEquals(List.of(), textProblems(dir.resolve("good" + n++), full.replace("readout: 40-50", "readout: " + good)), good);
+        }
+        for (String bad : List.of("soon", "-5", "40-", "50-40", "40,50", "after 40")) {
+            var problems = textProblems(dir.resolve("bad" + n++), full.replace("readout: 40-50", "readout: " + bad));
+            assertTrue(problems.stream().anyMatch(p -> p.contains("readout \"" + bad + "\" does not begin with a number")), bad + ": " + problems);
+        }
+        for (String early : List.of("30", "29.9", "5-100", "0")) {
+            var problems = textProblems(dir.resolve("early" + n++), full.replace("readout: 40-50", "readout: " + early));
+            assertTrue(problems.stream().anyMatch(p -> p.contains("not after the onset 30 of the onset-trace")), early + ": " + problems);
+        }
+    }
+
+    @Test
+    void tuningSeedsAreNoneOrIntegersOutsideTheReservedRange(@TempDir Path dir) throws IOException {
+        String full = closing("abc1234", 1);
+        int n = 0;
+        for (String good : List.of("none", "1-4, 9", "999", "1016-1020", "1,2,3")) {
+            assertEquals(List.of(), textProblems(dir.resolve("good" + n++), full.replace("tuning-seeds: 1-4, 9", "tuning-seeds: " + good)), good);
+        }
+        for (String bad : List.of("one", "1, ", "4-", "1;2", "none, 3", "-4")) {
+            var problems = textProblems(dir.resolve("bad" + n++), full.replace("tuning-seeds: 1-4, 9", "tuning-seeds: " + bad));
+            assertTrue(problems.stream().anyMatch(p -> p.contains("tuning-seeds \"" + bad.strip() + "\" is not none or a comma list")), bad + ": " + problems);
+        }
+        for (String inside : List.of("1000", "990-1000", "1015-1020", "5, 1010", "900-1100", "1015")) {
+            var problems = textProblems(dir.resolve("in" + n++), full.replace("tuning-seeds: 1-4, 9", "tuning-seeds: " + inside));
+            assertTrue(problems.stream().anyMatch(p -> p.contains("lies inside the reserved range 1000-1015")), inside + ": " + problems);
+        }
+        var reversed = textProblems(dir.resolve("reversed"), full.replace("tuning-seeds: 1-4, 9", "tuning-seeds: 5-3"));
+        assertTrue(reversed.stream().anyMatch(p -> p.contains("ends before it starts")), reversed.toString());
+    }
+
+    @Test
+    void theOnsetTraceMustBeTrackedAndCommittedBeforeTheResults(@TempDir Path dir) throws IOException {
+        assertEquals(List.of(), goodClosing(dir.resolve("early"), CONTROL, TraceAt.WITH_CODE).repo().check());
+        var same = goodClosing(dir.resolve("same"), CONTROL, TraceAt.WITH_RESULT).repo().check();
+        assertTrue(same.stream().anyMatch(p -> p.contains("onset-trace traces/onset.tsv was changed in") && p.contains("does not strictly precede")), same.toString());
+        var after = goodClosing(dir.resolve("after"), CONTROL, TraceAt.AFTER).repo().check();
+        assertTrue(after.stream().anyMatch(p -> p.contains("onset-trace traces/onset.tsv was changed in") && p.contains("does not strictly precede")), after.toString());
+        var never = goodClosing(dir.resolve("never"), CONTROL, TraceAt.NEVER).repo().check();
+        assertTrue(never.stream().anyMatch(p -> p.contains("onset-trace traces/onset.tsv is not a tracked file")), never.toString());
+        // Every commit that touched the trace must precede the results, not only the one that added it.
+        var changed = goodClosing(dir.resolve("changed"), CONTROL, TraceAt.MODIFIED).repo().check();
+        assertTrue(changed.stream().anyMatch(p -> p.contains("onset-trace traces/onset.tsv was changed in") && p.contains("does not strictly precede")), changed.toString());
+        // The working-tree copy must be the committed one.
+        var dirty = goodClosing(dir.resolve("dirty"), CONTROL, TraceAt.WITH_CODE).repo();
+        dirty.write("traces/onset.tsv", "0\nedited\n");
+        assertTrue(dirty.says("onset-trace traces/onset.tsv differs from HEAD"), dirty.check().toString());
+    }
+
+    @Test
+    void theRunRecordOfAClosingRegistrationCarriesThePositiveControl(@TempDir Path dir) throws IOException {
+        record Case(String control, String fragment) {}
+        int n = 0;
+        for (var c : List.of(
+                new Case("", "run record has no positive-control-result"),
+                new Case("positive-control-result: 38 of 40, expected 38\n", "run record has no positive-control line"),
+                new Case("positive-control-result: 38 of 40\npositive-control: passed\n", "positive-control-result \"38 of 40\" is not \"<count> of <n>, expected <count>\""),
+                new Case("positive-control-result: 38 of 40, expected 38\npositive-control: ok\n", "positive-control is \"ok\", not passed or failed"),
+                new Case("positive-control-result: 30 of 40, expected 38\npositive-control: passed\n", "positive-control says passed, but the result is 30 of 40, expected 38"),
+                new Case("positive-control-result: 38 of 40, expected 38\npositive-control: failed\n", "positive-control says failed, but the result is 38 of 40, expected 38"),
+                new Case("positive-control-result: 41 of 40, expected 38\npositive-control: passed\n", "counts 41 of only 40"),
+                new Case("positive-control-result: 0 of 40, expected 0\npositive-control: passed\n", "expects no event"),
+                new Case("positive-control-result: 38 of 50, expected 38\npositive-control: passed\n", "differs from the expected=38 of 40 that section 1 registered"),
+                new Case("positive-control-result: 37 of 40, expected 37\npositive-control: passed\n", "differs from the expected=38 of 40 that section 1 registered"))) {
+            var problems = goodClosing(dir.resolve("c" + n++), c.control(), TraceAt.WITH_CODE).repo().check();
+            assertTrue(problems.stream().anyMatch(p -> p.contains(c.fragment())), c.fragment() + ": " + problems);
+        }
+        var grid = goodNoDraws(dir.resolve("grid"), "").repo().check();
+        assertTrue(grid.stream().anyMatch(p -> p.contains("run record has no positive-control-result")), grid.toString());
+    }
+
+    @Test
+    void theControlIsBoundInSectionOneToACountOutOfN(@TempDir Path dir) throws IOException {
+        String full = closing("abc1234", 1);
+        int n = 0;
+        for (String bad : List.of("arm B, 38 of 40", "arm B, expected=38", "expected=38 of 40 and more", "expected 38 of 40")) {
+            var problems = textProblems(dir.resolve("bad" + n++), full.replace("expected=38 of 40", bad));
+            assertTrue(problems.stream().anyMatch(p -> p.contains("does not end with expected=<count> of <n>")), bad + ": " + problems);
+        }
+        for (String bad : List.of("expected=0 of 40", "expected=41 of 40")) {
+            var problems = textProblems(dir.resolve("range" + n++), full.replace("expected=38 of 40", bad));
+            assertTrue(problems.stream().anyMatch(p -> p.contains("the count must be at least 1 and at most n")), bad + ": " + problems);
+        }
+    }
+
+    @Test
+    void aRegistrationCannotEscapeTheSeedProtocolByCallingItsClaimsDeterministic(@TempDir Path dir) throws IOException {
+        // The seeded registration of the amendment's review: k, hashes and a range present, kind deterministic, a run record whose seed does not hash,
+        // and round 2's seed written into the registration.
+        var r = Repo.init(dir.resolve("escape"));
+        String body = closing("abc1234", 2).replace("| negative-seeded |", "| deterministic |") + "note: seed_" + SEED2 + "\n"
+                + s2("c1 approved", Registrations.sha256(SEED1), Registrations.sha256(SEED2)) + s3("def5678") + round(1);
+        r.write(REG, body).write("docs/ledger/confirmations/r1/round-1.md",
+                record(1, "00".repeat(16), "auditor", "abc1234", "def5678", "1000, 1001") + CONTROL)
+                .write("docs/ledger/confirmations/r1/round-1-lab-remote.log", "ok\n");
+        var problems = r.text();
+        for (String fragment : List.of("gives alpha as -", "gives k as -", "gives draws-per-round as -", "gives power as -", "gives reserved-range as -",
+                                       "section 2 has round-1-hash, but a registration without draws", "section 2 has round-2-hash, but a registration without draws",
+                                       "run record has a seed line", "run record has a draws line", "the registration reveals round 2's seed")) {
+            assertTrue(problems.stream().anyMatch(p -> p.contains(fragment)), fragment + ": " + problems);
+        }
+        // A numeric k with no hashes: the missing hashes are not asked for, since a registration without draws has none; k itself is the fault.
+        var bare = textProblems(dir.resolve("bare"), closing("abc1234", 2).replace("| negative-seeded |", "| deterministic |") + s2("c1 approved"));
+        assertTrue(bare.stream().anyMatch(p -> p.contains("gives k as -")), bare.toString());
+        assertTrue(bare.stream().noneMatch(p -> p.contains("-hash") && p.contains("missing")), bare.toString());
+    }
+
+    @Test
+    void aRegistrationOfNegativeGridOrDeterministicClaimsHasNoDraws(@TempDir Path dir) throws IOException {
+        String grid = noDraws("abc1234", GRID_CLOSING);
+        assertEquals(List.of(), textProblems(dir.resolve("grid"), grid));
+        assertEquals(List.of(), textProblems(dir.resolve("deterministic"), grid.replace("negative-grid", "deterministic")));
+        assertEquals(List.of(), textProblems(dir.resolve("approved"), grid + s2("c1 approved")), "section 2 needs approvals and no round hashes");
+        // The dashes are accepted only when every claim is of a kind without draws.
+        var seeded = textProblems(dir.resolve("seeded"), grid.replace("negative-grid", "negative-seeded"));
+        for (String fragment : List.of("alpha - is not in (0, 1)", "k is not a positive integer: -", "draws-per-round is not a positive integer: -", "reserved-range is not")) {
+            assertTrue(seeded.stream().anyMatch(p -> p.contains(fragment)), fragment + ": " + seeded);
+        }
+        var mixed = textProblems(dir.resolve("mixed"), grid.replace("configurations:", "claim: c2 | count | a second claim | null p <= 0.5 | result-2\nconfigurations:"));
+        assertTrue(mixed.stream().anyMatch(p -> p.contains("k is not a positive integer: -")), mixed.toString());
+        // A key it leaves out is still missing.
+        var absent = textProblems(dir.resolve("absent"), grid.replace("power: -\n", ""));
+        assertTrue(absent.stream().anyMatch(p -> p.contains("section 1 has no power")), absent.toString());
+        // It runs once: a second round section is refused.
+        var twice = textProblems(dir.resolve("twice"), grid + s2("c1 approved") + s3("abc1234") + round(1) + round(2));
+        assertTrue(twice.stream().anyMatch(p -> p.contains("2 round sections, but a registration without draws runs once")), twice.toString());
+    }
 }

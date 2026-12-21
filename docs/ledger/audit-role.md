@@ -39,7 +39,14 @@ data before your round has run.
    Then append section 2 with your session name, one `approval:` line per test (approved, or rejected with why),
    and one `round-<k>-hash:` line per round.
 
-2. Seeds. For each of the K rounds draw an independent random seed of at least 128 bits (`openssl rand -hex 16` or
+   A registration is a closing registration when section 1 has a `closes` line or a claim of kind negative-seeded
+   or negative-grid. For one, check also that the positive control is run through the same scorer, in the same
+   window as the claim, and that the readout follows the onset: the `readout` starts after the `onset` that
+   `onset-trace` gives, and the committed trace shows the event at that time. A control run through another scorer,
+   or in another window, shows nothing about the claim's scorer. A registration whose claims are all negative-grid
+   or deterministic has no draws: write the approval lines and no hashes.
+
+2. Seeds. A registration without draws skips this step and step 4. For each of the K rounds draw an independent random seed of at least 128 bits (`openssl rand -hex 16` or
    longer) and write its SHA-256 as `round-<k>-hash` (`printf %s <seed> | shasum -a 256`). Keep the seeds in a
    file outside the repository that only you read, one line per round. Never commit, paste or log a seed before its
    round has run. If a seed is lost, record `void: seed lost` after the budget recheck in step 4. It counts toward K.
@@ -48,7 +55,7 @@ data before your round has run.
    directories are still unused in the Git history. Keep the commits that finalize sections 1 to 3 in the ancestry
    of every result commit. A squash is valid only if the resulting history still proves that precedence.
 
-4. Select. Serialize rounds sharing a ledger row id across registrations and sessions, from the budget recheck
+4. Select. A registration without draws skips this step. Serialize rounds sharing a ledger row id across registrations and sessions, from the budget recheck
    through committing the round record. At the start of that interval, check the latest registrations and count
    each claim's rounds across files. Compare the current registration's K, alpha, q and BY family with the
    decision that first spent a round, even if the current registration was approved before that round. This
@@ -66,7 +73,8 @@ data before your round has run.
    at B.
 
 5. Run. Run the registered scorer at the registered code commit on the selected draws through `lab-remote`, with the
-   output redirected to a file. Start the remote command with `git rev-parse HEAD; git status --porcelain; uname -m;
+   output redirected to a file. For a closing registration, run the positive control in the same run, through the same
+   scorer and in the same window, and keep its count. A registration without draws runs once. Start the remote command with `git rev-parse HEAD; git status --porcelain; uname -m;
    java -version;` so the log shows the tree, the architecture and the JVM the run used: a result that rests on exact
    float arithmetic can change with either. Copy the lab-remote log to `docs/ledger/confirmations/<registration id>/round-<k>-lab-remote.log`. A file in that
    directory may show round k's seed only if its name begins `round-<k>-`.
@@ -75,7 +83,11 @@ data before your round has run.
    round, your session name (as `ListAgents` prints it, not a description), your identity, your model family, code
    commit, the HEAD and host the log shows, scorer commit, round k's seed (and no other round's), the draws, the item
    sets in a list study, the outcome with the test statistic and p-value at alpha/K, the log path, and the `transcript:`
-   line of your own session. Archive the transcript of this session as it stands after the run, before you commit:
+   line of your own session. For a closing registration add the two control lines,
+   `positive-control-result: <count> of <n>, expected <count>` and `positive-control: passed` or `positive-control: failed`,
+   which `RegistrationTest` checks. The count and n equal the `expected=<count> of <n>` that ends section 1's
+   `positive-control` line. The control passed when its count reaches the expected count. A registration
+   without draws has no seed and no draws to record, and at most one round section, `## Round 1`, for its single run. Archive the transcript of this session as it stands after the run, before you commit:
    `scripts/audit-archive archive --registration <registration id> --round <k> --grader audit-role --model <family>
    <file>`, where the file is the session's JSONL (Claude Code: `~/.claude/projects/<project dir>/<session id>.jsonl`;
    Codex: the `rollout-*.jsonl` under `~/.codex/sessions/` for this session). The transcript shows which session ran the
@@ -90,7 +102,9 @@ data before your round has run.
    before you commit; both must pass.
 
 7. Report. Tell the user the outcome in one paragraph: the claim, the round, the count, the p-value at alpha/K, and
-   whether the claim may be graded A. Grading is the result-auditor's work, not yours.
+   whether the claim may be graded A. Grading is the result-auditor's work, not yours. For a closing registration also
+   say whether the positive control passed. When it failed, the scorer is not validated, the result is graded D at
+   most, and it does not close the RDR.
 
 8. Hand off the grade. When the round passed, open a bead for it before you stop:
    `bd create --title "Grade round <k> of <registration id> with the result-auditor" --type task --priority 2`, with the

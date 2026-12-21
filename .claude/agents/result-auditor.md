@@ -55,6 +55,8 @@ Rules:
   reading. Grade the result under the first bar and say so.
 - A control that cannot produce the event (an arm with no input, a bound that cannot be exceeded) is not evidence.
 - A capability bar that the untrained or ablated circuit also meets does not show the capability.
+- A negative whose run record says `positive-control: failed` has a scorer that was not shown able to see the event:
+  grade it D at most, as "scorer not validated" (RDR-106, Closing claims amendment).
 - A difference the size of float rounding that decides a bar line is not a finding.
 - A count of instances that share draws is the count of distinct draws.
 - RDR-106 item 8. A claim of a registered kind (ledger kind count, figure-match, negative-seeded or mechanism) is A

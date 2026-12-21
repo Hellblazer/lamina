@@ -20,7 +20,7 @@ session-id: <producer's actual Claude sessionId or Codex thread_id UUID>
 identity: <producer's Nexus identity, i and digits>
 code-commit: <commit of the code the runs use>
 results-paths: <comma-separated repository-relative directories without . or .. components for this decision's data and run records outside docs/ledger/>
-claim: <candidate id> | <count, figure-match, negative-seeded or mechanism> | <the claim in one sentence> | null <the effect the claim states, e.g. p <= 0.5> | <ledger row id>
+claim: <candidate id> | <count, figure-match, negative-seeded, mechanism, negative-grid or deterministic> | <the claim in one sentence> | null <the effect the claim states, e.g. p <= 0.5> | <ledger row id>
 configurations: <every configuration to be tried: readouts, delays, arms, parameter points>
 alpha: <decision-level alpha, e.g. 0.05>
 q: <BY level when the decision reports a subset of its candidates, or ->
@@ -32,6 +32,14 @@ reserved-range: generator=<generator> derivation=<derivation> positions=<from>-<
 n: <list studies only: the number of items>
 lists-per-round: <list studies only: lists per round>
 explored-item-sets: <list studies only: how many item sets of n items the study's exploration has used>
+closes: <closing registrations only: the RDR and the criterion or gap the claim decides>
+readout: <closing registrations only: the time or window at which the scorer reads, in model units, as <number> or <number>-<number>, then any note>
+onset-trace: <closing registrations only: the repository path of a committed trace of a case in which the event occurs> onset=<the time the event first appears in it>
+positive-control: <closing registrations only: an arm in which the event is expected, run through the same scorer in the same window; the value ends with expected=<count> of <n>, the count the arm must reach out of n runs>
+threshold: <closing registrations only: the scorer's threshold, the scored variable's resting level measured under this run's conditions, and the path of that measurement>
+calibration: <closing registrations only: each calibrated constant the run uses, the conditions it was calibrated under, and whether this run is inside them>
+expected: <closing registrations only: the outcome expected before the run, and the result that would show the claim wrong>
+tuning-seeds: <closing registrations only: none, or the seeds used to explore or tune, as integers and ranges, e.g. 1-4, 9>
 
 The candidate id labels approvals and outcomes within this registration. The ledger row id is the durable key
 across registrations. Reserve it here if the ledger row has yet to be added, give each candidate its own row
@@ -47,6 +55,21 @@ and, for BY, q/K. The build checks these parameters across registrations that sh
 sections. A registration superseded before any round spends no budget. This procedure permits retries within
 the remaining slots at the original levels and with the original BY family. Keep all committed registrations
 in this directory.
+
+A registration is a closing registration when section 1 has a `closes` line or any claim has kind negative-seeded or
+negative-grid. It gives each of the eight lines from `closes` to `tuning-seeds` above, none blank. `RegistrationTest`
+checks that `onset-trace` is a repository path and a number; that the path is a tracked file committed before any
+file under the results paths, by the rule that applies to sections 1 to 3, and equals its committed copy (every
+commit that touched it must precede every result; the onset number is not compared with the trace's content);
+that `readout` begins with a number or a
+range of two numbers and starts after the onset; and that no tuning seed lies inside the reserved range. A claim of
+a negative kind closes an RDR only through such a registration (RDR-106, closing claims amendment).
+
+A registration whose claims are all negative-grid or deterministic has no draws. It writes exactly `-` for `alpha`,
+`q`, `k`, `draws-per-round`, `power` and `reserved-range`, none of which may be left out or given a value. Its section 2
+holds the approval lines and no `round-<k>-hash` lines, and it has no round section or one, for its single run, whose
+run record has no `seed` or `draws` line. A ledger row that cites a registration has the kind the registration gives
+its claim.
 
 The reserved range must hold at least 4 x K x draws-per-round positions. In a list study the item sets of n items
 (lists of 2 to 5 items, so C(n,2) + ... + C(n,5): 56 at n = 6, 112 at n = 7, 210 at n = 8, 372 at n = 9), less the
@@ -87,10 +110,12 @@ code-commit: <as section 1>
 run-head: <the HEAD the run used, as the log prints it; equal to code-commit, with a clean tree>
 host: <the lab host, its architecture (uname -m) and the Java version (java -version), as the log prints them>
 scorer-commit: <as section 3>
-seed: <this round's selection seed, lowercase hex, at least 32 digits; no other round's seed>
-draws: <the positions taken from the reserved range, comma-separated, in the order the selection took them; draws-per-round of them>
+seed: <this round's selection seed, lowercase hex, at least 32 digits; no other round's seed; a registration without draws omits it>
+draws: <the positions taken from the reserved range, comma-separated, in the order the selection took them; draws-per-round of them; a registration without draws omits it>
 item-sets: <list studies: one vault item_sets value per draw, in draws order, separated by commas, e.g. 0.2;3.4, 1.5. Other studies omit the field or write a single dash (-)>
 outcome: <pass or fail per candidate, with the test statistic and p-value>
+positive-control-result: <closing registrations only: <count> of <n>, expected <count>, from the positive control run through the same scorer in the same window; n and the expected count equal section 1's expected=<count> of <n>, and the expected count is at least 1>
+positive-control: <closing registrations only: passed when the count reaches the expected count, otherwise failed; a failed control makes the result "scorer not validated">
 (identity, model, run-head and host are absent from records written before 2026-12-17)
 log: docs/ledger/confirmations/<id>/round-<k>-lab-remote.log (a file under this directory may show round k's seed only if its name begins round-<k>-)
 transcript: <the audit role's session transcript as scripts/audit-archive prints it, grader audit-role; required when identity is present>
