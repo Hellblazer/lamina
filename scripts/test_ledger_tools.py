@@ -128,7 +128,7 @@ if case == "hook":
 if case != "no-init":
     print(json.dumps(dict(type="system", subtype="init", session_id=session,
         tools=["Read"] if case == "tools" else [], mcp_servers=["one"] if case == "server" else [],
-        plugins=["plugin"] if case == "plugin" else [])))
+        plugins=["plugin"] if case == "plugin" else [], skills=["skill"] if case == "skills" else [])))
 if case == "duplicate":
     print('{"type":"system","type":"rate_limit_event","session_id":"' + session + '"}')
 if case == "tool":
@@ -164,10 +164,35 @@ if case == "failed":
         for name in ["escape", "../brief", "ledger.tsv", str(brief)]:
             self.call(*cmd, name, ok=False)
 
-        for case in ("no-init", "duplicate", "hook", "tools", "server", "plugin", "tool", "other", "malformed", "missing", "error", "failed"):
+        for case in ("no-init", "duplicate", "hook", "tools", "server", "plugin", "skills", "tool", "other", "malformed", "missing", "error", "failed"):
             with self.subTest(case=case):
                 self.env["FAKE_CASE"] = case
                 self.assertEqual("", self.call(*cmd, "facts.txt", ok=False).stdout)
+
+    def test_prior_verdicts_are_refused_before_claude_starts(self):
+        fake = self.tmp / "fake-claude"
+        self.env["CLAUDE_BIN"] = str(fake)
+        self.fake(fake, "from pathlib import Path\n(Path.home() / 'launched').touch()\n")
+        brief = self.tmp / "brief"
+        brief.write_text("independent review")
+        (self.root / "first.txt").write_text("unrelated evidence")
+        cmd = (self.isolated_cli(), "--verified-isolation", brief, self.root, "first.txt")
+        files = {name: "withheld" for name in (
+            "ledger.tsv", "current-grades.tsv", "grades.tsv", "review.grade", "round-1-grade.md", "round-1-regrade.md",
+            "confirmations/x/round-1-first-grading.md", "Grading/archive/report.txt", "proof/old-GRADES/a.tsv")}
+        files.update({"renamed.md": "header\n  grade: B\n", "renamed2.md": "facts\n\tgrade-2: C\n",
+                      "decision.txt": "\ufeffgrade-held: C", "notes.txt": "facts\nTranscript: private",
+                      "other.tsv": "id\tgrade\twhy\n", "summary.txt": "id\tgrade\tclaim\tweakest\n"})
+        for name, body in files.items():
+            with self.subTest(name=name):
+                path = self.root / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(body, encoding="utf-8")
+                (self.tmp / "launched").unlink(missing_ok=True)
+                result = self.call(*cmd, name, ok=False)
+                self.assertFalse((self.tmp / "launched").exists(), name)
+                self.assertIn("withhold", result.stderr)
+                self.assertEqual("", result.stdout)
 
     def test_role_specific_hook_context(self):
         for event in ("SessionStart", "SubagentStart"):

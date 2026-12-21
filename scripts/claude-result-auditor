@@ -5,11 +5,30 @@ import argparse
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
 import tempfile
 import uuid
+
+
+# A renamed verdict or ledger export is still prior evidence. Coordinators must also review free prose.
+VERDICT_FIELD = re.compile(r"^\s*(?:grade(?:-2|-held)?|transcript)\s*:", re.IGNORECASE)
+GRADE_COLUMN = re.compile(r"(?:^|\t)\s*grade\s*(?:\t|$)", re.IGNORECASE)
+
+
+def read_evidence(packet, name, parser):
+    path = packet / name
+    if name.is_absolute() or ".." in name.parts or path.resolve() != path or not path.is_file():
+        parser.error(f"expected a regular evidence file inside the packet: {name}")
+    if name.name.casefold() == "ledger.tsv" or any("grad" in part.casefold() for part in name.parts):
+        parser.error(f"withhold potential grading material: {name}")
+    text = path.read_text(encoding="utf-8")
+    for line in text.lstrip("\ufeff").splitlines():
+        if VERDICT_FIELD.match(line) or ("\t" in line and GRADE_COLUMN.search(line)):
+            parser.error(f"withhold grading or transcript fields in evidence: {name}")
+    return text
 
 
 def unique_fields(pairs):
@@ -86,13 +105,7 @@ def main(policy_dirs):
     brief = args.brief.read_text(encoding="utf-8")
     if not brief.strip():
         parser.error("empty brief")
-    evidence = {}
-    for name in args.files:
-        path = packet / name
-        if (name.is_absolute() or ".." in name.parts or path.resolve() != path or not path.is_file()
-                or name.name in {"ledger.tsv", "current-grades.tsv"} or "-grade" in name.stem or "-regrade" in name.stem):
-            parser.error(f"expected a regular evidence file inside the packet: {name}")
-        evidence[str(name)] = path.read_text(encoding="utf-8")
+    evidence = {str(name): read_evidence(packet, name, parser) for name in args.files}
     role = Path(__file__).resolve().parents[1] / ".claude/agents/result-auditor.md"
     _, boundary, instructions = role.read_text(encoding="utf-8").partition("\n---\n")
     if not boundary or not instructions.strip():

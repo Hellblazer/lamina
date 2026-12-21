@@ -2,6 +2,7 @@
 """Offline archive and archive-check regressions using synthetic records only."""
 
 import hashlib
+import io
 import os
 import runpy
 import shutil
@@ -18,6 +19,21 @@ archive = runpy.run_path(str(Path(__file__).with_name("audit-archive")))
 
 
 class ArchiveTest(unittest.TestCase):
+    def test_guarded_sql_failure_reports_its_status_without_leaking_output(self):
+        payload = "synthetic transcript contents"
+        sql = f"INSERT INTO transcripts VALUES ('{payload}');"
+        for detail, expected in (
+            ("unknown SQL error", "could not write Dolt SQL exited with status 17."),
+            ("subquery returned more than one row",
+             "could not write Dolt SQL exited with status 17. An archive safety check failed."),
+        ):
+            with self.subTest(detail=detail):
+                failure = subprocess.CompletedProcess(
+                    ["dolt"], 17, stdout=payload, stderr=f"Error while executing {sql}: {detail}")
+                with patch("subprocess.run", return_value=failure), self.assertRaises(SystemExit) as error:
+                    archive["dolt"]("sql", "-r", "csv", stdin=sql, failure="could not write")
+                self.assertEqual(expected, str(error.exception))
+
     def test_unusual_json_keeps_line_numbers_and_encodes_as_utf8(self):
         records = ['null', '["text"]', '42', '"a"', '{"type":"user","message":{"content":"\\ud800"}}',
                    '{"type":"assistant","message":{"content":[null]}}', 'invalid']
@@ -177,10 +193,56 @@ class ArchiveRetryTest(unittest.TestCase):
         self.assertEqual(first.stdout, retry.stdout)
         self.assertEqual(before, self.snapshot())
 
+    def archive_args(self, *, local_only=True):
+        return Namespace(registration="fixture-id", round=2, grader="audit-role", model="fixture-model",
+                         local_only=local_only, file=str(self.source))
+
+    def assert_checks_stored_bytes_after_commit(self):
+        before = self.snapshot()
+
+        def wrong_stored_sha(sha):
+            self.assertEqual(self.sha, sha)
+            self.assertNotEqual(before[0], self.snapshot()[0])
+            return self.other_sha
+
+        def unexpected_push():
+            self.fail("archive attempted to push after a read-back mismatch")
+
+        archive_impl = archive["archive_locked"].__globals__
+        overrides = {"DB": self.db, "stored_sha": wrong_stored_sha, "push_archive": unexpected_push}
+        with patch.dict(os.environ, self.env, clear=True), patch.dict(archive_impl, overrides):
+            with patch("sys.stdout", new_callable=io.StringIO) as stdout:
+                with self.assertRaisesRegex(SystemExit, "stored transcript does not hash to its key"):
+                    archive["archive"](self.archive_args(local_only=False))
+                self.assertEqual("", stdout.getvalue())
+
+    def test_clean_commit_checks_stored_bytes_before_push_or_reference(self):
+        self.assert_checks_stored_bytes_after_commit()
+
+    def test_recovery_commit_checks_stored_bytes_before_push_or_reference(self):
+        self.pending_archive()
+        self.assert_checks_stored_bytes_after_commit()
+
+    def test_refuses_to_commit_when_staging_omits_the_line_index(self):
+        before = self.snapshot()
+        archive_impl = archive["archive_locked"].__globals__
+        actual_dolt = archive_impl["dolt"]
+
+        def stage_only_transcript(*args, stdin=None, **kwargs):
+            if stdin is not None:
+                original = "CALL DOLT_ADD('transcripts', 'transcript_lines');"
+                self.assertIn(original, stdin)
+                stdin = stdin.replace(original, "CALL DOLT_ADD('transcripts');")
+            return actual_dolt(*args, stdin=stdin, **kwargs)
+
+        with patch.dict(os.environ, self.env, clear=True), patch.dict(
+                archive_impl, {"DB": self.db, "dolt": stage_only_transcript}):
+            with self.assertRaisesRegex(SystemExit, "could not write"):
+                archive["archive"](self.archive_args())
+        self.assertEqual(before, self.snapshot())
+
     def assert_refuses_race(self, staged):
         self.sql("DROP TABLE transcript_lines; CALL DOLT_COMMIT('-am', 'legacy fixture schema');")
-        args = Namespace(registration="fixture-id", round=2, grader="audit-role", model="fixture-model",
-                         local_only=True, file=str(self.source))
         archive_impl = archive["archive_locked"].__globals__
         actual_query = archive_impl["query"]
         raced = None
@@ -198,7 +260,7 @@ class ArchiveRetryTest(unittest.TestCase):
         with patch.dict(os.environ, self.env, clear=True), patch.dict(
                 archive_impl, {"DB": self.db, "query": race_after_preflight}):
             with self.assertRaisesRegex(SystemExit, "could not write"):
-                archive["archive"](args)
+                archive["archive"](self.archive_args())
         self.assertIsNotNone(raced)
         self.assertEqual(raced, self.snapshot())
 

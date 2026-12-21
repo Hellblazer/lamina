@@ -10,8 +10,8 @@ the audit role that ran the round. Two graders on different models grade the rou
 verdict or any earlier grade; the result-auditor's grade is the one the ledger carries, unless the user holds another
 after reading both.
 
-Inputs: the registration id `<reg>`, the round `<k>`, the grading bead. `S` below is a fresh directory in this
-session's scratchpad.
+Use the registration id `<reg>`, the round `<k>` and the grading bead. Set `S` to a fresh private directory
+outside the repository, its worktrees and the evidence packet. Keep the brief, logs and transcripts there.
 
 ## 1. Write one brief for both graders
 
@@ -22,6 +22,12 @@ For disputed claims, include the substantive objection and new measurements in b
 previous verdicts. When available, include only audit-role transcript evidence needed for condition 3 and check
 it for unrelated chat or earlier grades. Keep archived grades, archive references, and the coordinator's notes
 outside the packet. A Git worktree alone still exposes repository history and earlier grades.
+
+Check the brief and every evidence file before either dispatch. The Claude wrapper rejects names containing
+`grad` in an evidence file name or a parent directory within the packet. It also screens for ledger filenames,
+a tab-separated grade column and lines beginning with `grade:`, `grade-2:`, `grade-held:` or `transcript:`.
+Use a redacted evidence copy for both graders when the source carries such fields. Check prose and embedded
+records yourself, since a pattern check cannot establish blindness.
 
 The brief asks the graders to:
 
@@ -77,16 +83,21 @@ transcripts may be extracted for comparison only after both independent verdicts
 
 ## 4. Archive both transcripts privately
 
+Set `CLAUDE_TRANSCRIPT` to the verified native transcript path described below.
+
 ```bash
-cp <result-auditor transcript> $S/claude.jsonl
-scripts/audit-archive archive --registration <reg> --round <k> --grader result-auditor --model claude $S/claude.jsonl
-cp "$(cat $S/codex.md.rollout)" $S/codex-rollout.jsonl
-scripts/audit-archive archive --registration <reg> --round <k> --grader codex-call --model codex $S/codex-rollout.jsonl
+cp -f "$CLAUDE_TRANSCRIPT" "$S/claude.jsonl"
+scripts/audit-archive archive --registration <reg> --round <k> --grader result-auditor --model claude "$S/claude.jsonl"
+cp -f "$(cat "$S/codex.md.rollout")" "$S/codex-rollout.jsonl"
+scripts/audit-archive archive --registration <reg> --round <k> --grader codex-call --model codex "$S/codex-rollout.jsonl"
 ```
 
-The result-auditor's transcript is the agent's own file,
-`~/.claude/projects/<project dir>/<coordinator session id>/subagents/agent-<id>.jsonl`, never the coordinator's
-session file; when the grader ran as a fresh Claude session, it is that session's JSONL. The Codex record is the
+For the fresh Claude command, locate the native transcript under
+`~/.claude/projects/<project dir>/<printed session UUID>.jsonl`. The project directory corresponds to the wrapper's
+temporary working directory. Verify the session UUID in the file before archiving. Keep `$S/claude-events.jsonl`
+as a private event log only. Never substitute that stream for a missing native transcript. For an older subagent
+session, use the agent's own file under
+`~/.claude/projects/<project dir>/<coordinator session id>/subagents/agent-<id>.jsonl`. The Codex record is the
 rollout, which holds the brief and the tool inputs. When `$S/codex.md.rollout` was not written, archive
 `$S/codex.md.jsonl` and say in the grade file that the brief and tool inputs are not in the archived record.
 
@@ -107,14 +118,14 @@ grading-finished: <ISO timestamp with offset>
 model: claude
 date: <YYYY-MM-DD>
 grading-session: <platform session UUID in the result-auditor's transcript>
-identity: <Nexus identity of the session running the result-auditor>
+identity: <Nexus identity of the coordinator who launched the result-auditor>
 grader-2: codex
 grade-2: <A-E>
 brief-received-2: <ISO timestamp with offset>
 grading-finished-2: <ISO timestamp with offset>
 grading-record-2: docs/ledger/confirmations/<reg>/round-<k>-grade-codex.md
 grading-session-2: <Codex thread id, from $S/codex.md.session>
-identity-2: <Nexus identity of the session that ran codex-call>
+identity-2: <Nexus identity of the coordinator who launched codex-call>
 grade-held: <the grade the row carries>
 transcript: <line from audit-archive, result-auditor>
 transcript: <line from audit-archive, codex>

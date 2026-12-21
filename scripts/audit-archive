@@ -46,18 +46,24 @@ def dolt(*args, stdin=None, failure=None):
     done = subprocess.run(["dolt", *args], cwd=DB, input=stdin, capture_output=True, text=True)
     if done.returncode != 0:
         if failure:
-            sys.exit(failure)
+            # Dolt can echo the transcript and its SQL in either output stream.
+            detail = f"Dolt SQL exited with status {done.returncode}."
+            if re.search(r"\bsubquery (?:returns|returned) more than (?:1|one) rows?\s*$",
+                         done.stderr, re.IGNORECASE):
+                detail += " An archive safety check failed."
+            sys.exit(f"{failure} {detail}")
         sys.exit(f"audit-archive: dolt {' '.join(args)} failed: {done.stderr.strip() or done.stdout.strip()}")
     return done.stdout
 
 
-def query(sql):
-    return dolt("sql", "-r", "csv", "-q", sql).splitlines()[1:]
+def query(sql, *, failure=None):
+    return dolt("sql", "-r", "csv", "-q", sql, failure=failure).splitlines()[1:]
 
 
 def stored_sha(sha):
     """The SHA-256 of the stored transcript under key sha, hashed here: Dolt 2.1.1's sha2() fails on a large blob."""
-    rows = query(f"select hex(transcript) from transcripts where sha256 = '{sha}'")
+    rows = query(f"select hex(transcript) from transcripts where sha256 = '{sha}'",
+                 failure="audit-archive: could not read the stored transcript for hash verification.")
     return hashlib.sha256(bytes.fromhex(rows[0])).hexdigest() if rows else None
 
 
@@ -144,6 +150,8 @@ def commit_archive(a, sha, sql, failure):
     result = dolt("sql", "-r", "csv", stdin=script + "\n", failure=failure).split()
     if len(result) < 2 or result[-2] != "hash" or not COMMIT.fullmatch(result[-1]):
         sys.exit("audit-archive: could not read the archive commit; inspect the archive before retry")
+    if stored_sha(sha) != sha:
+        sys.exit("audit-archive: stored transcript does not hash to its key; inspect the local archive before retry")
     return result[-1]
 
 
