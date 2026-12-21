@@ -3,6 +3,7 @@ package com.hellblazer.lamina.cortical.kg14;
 
 import com.hellblazer.lamina.cortical.pathway.Precision;
 import com.hellblazer.lamina.cortical.pathway.SparseRows;
+import com.hellblazer.lamina.stats.SeedStreams;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -407,7 +408,7 @@ public final class Kg14Capability {
      * stream depends on the noise seed, the level's index and the draw, and walks the lists and pulses in order.
      */
     static float[][] amplitudes(int[][] lists, double level, long noiseSeed, int levelIndex, int draw) {
-        SplittableRandom rng = new SplittableRandom(noiseSeed * 1_000_003L + levelIndex * 10_007L + draw);
+        SplittableRandom rng = SeedStreams.kg14NoiseRng(noiseSeed, levelIndex, draw);
         float[][] amp = new float[lists.length][];
         for (int b = 0; b < lists.length; b++) {
             amp[b] = new float[lists[b].length];
@@ -550,7 +551,7 @@ public final class Kg14Capability {
 
     // ------------------------------------------------------------------------------------------ the runs
 
-    static long noiseSeed(int seed) { return 0x6b6731340000L + seed; }
+    static long noiseSeed(int seed) { return SeedStreams.kg14NoiseSeed(seed); }
 
     /** Measure W(0) of each seed's field and write {@code before-seedN.txt} and {@code lists-before-seedN.tsv} into out. */
     static void before(Path out, int[] seeds) throws IOException {

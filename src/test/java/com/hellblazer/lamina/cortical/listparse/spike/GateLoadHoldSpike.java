@@ -12,6 +12,7 @@ import com.hellblazer.lamina.cortical.listparse.ListParseParams;
 import com.hellblazer.lamina.cortical.listparse.ListParsePerformanceCircuit;
 import com.hellblazer.lamina.cortical.listparse.ListRecall;
 import com.hellblazer.lamina.cortical.listparse.MotorParams;
+import com.hellblazer.lamina.stats.SeedStreams;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -72,7 +73,7 @@ public final class GateLoadHoldSpike {
         float noiseSd = r.noiseSd();
         float[][] noise = new float[batch][n];
         for (int b = 0; b < batch; b++) {
-            var rng = new SplittableRandom(seed + b);
+            var rng = new SplittableRandom(SeedStreams.consecutiveSeed(seed, b));
             for (int i = 0; i < n; i++) {
                 noise[b][i] = noiseSd * (float) gaussian(rng);
             }
@@ -238,7 +239,7 @@ public final class GateLoadHoldSpike {
             }
         }
         float[] m = store.rows(t.chunks(), false);
-        long seed = 1000L * t.seed();
+        long seed = SeedStreams.listRecallTrialSeed(t.seed());
         var spike = new GateLoadHoldSpike(rec);
         Arm[] arms = Arm.values();
         Out[] outs = new Out[arms.length];

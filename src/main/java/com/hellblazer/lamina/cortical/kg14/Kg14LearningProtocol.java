@@ -28,7 +28,7 @@ import java.util.Map;
  *   <li>OR-2: a trial's crossing is the first step end at which some {@code c > .2} (eq 11), the winner is the argmax
  *       of c there (the lowest index on a tie), and the trial then runs {@link #POST_CROSSING} more time units whatever
  *       the time; with no crossing by {@link Kg14Params#T_END} it ends there with no winner.</li>
- *   <li>Trial k presents the list of chunk {@code (k - 1) mod chunks} (eq 12's p. 011 cyclic order, 205 chunks on the
+ *   <li>Trial k presents the list of chunk {@code (k - 1) mod chunks} (section 7.2, p. 15, cyclic order, 205 chunks on the
  *       5-item field): the chunk's own list, {@link Kg14Description#order}.</li>
  *   <li>OR-4: the input is the circuit's eq 2 term, {@code .01 I}; a list item writes amplitude 1 and the gain
  *       {@code X_INPUT} makes it .01. It is not scaled again here.</li>
@@ -236,7 +236,7 @@ public final class Kg14LearningProtocol {
                 sum += x[i];
             }
             double k = (double) alpha * sum * dt;
-            double half = (double) Kg14Params.F0 * Kg14Params.F0; // eq 9 p. 011: f(c) = c^2 / (c^2 + .75^2)
+            double half = (double) Kg14Params.F0 * Kg14Params.F0; // eq 9 p. 11: f(c) = c^2 / (c^2 + .75^2)
             for (int j = 0; j < chunks; j++) {
                 double cj = c[j];
                 if (cj > 0) {

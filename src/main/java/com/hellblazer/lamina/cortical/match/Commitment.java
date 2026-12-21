@@ -17,7 +17,7 @@ import java.util.Objects;
  *
  * <ol>
  *   <li>{@code dk_J/dt = gamma f(c_J) (1 - k_J)}, {@code k_J(0) = 0}. Commitment charges while the chunk is active and learning, gated by
- *       the same signal {@code f} (eq 9 p. 011, {@link Kg14Params#F0}, exponent 2) that gates the weights' learning in eq 12; it never
+ *       the same signal {@code f} (eq 9 p. 11, {@link Kg14Params#F0}, exponent 2) that gates the weights' learning in eq 12; it never
  *       decays (a committed ART node stays committed). No if-statement: a chunk that is passed over has {@code c} near 0 and learns
  *       nothing. {@code c} is read after the reset's inhibition, so a chunk shut at once commits by almost nothing.</li>
  *   <li>{@code m_eff = (1 - k_J) + k_J m}. The match that excites the orienting node is blended with the match of an uncommitted node, which is

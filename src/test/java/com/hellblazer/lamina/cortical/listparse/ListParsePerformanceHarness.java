@@ -2,6 +2,8 @@
 package com.hellblazer.lamina.cortical.listparse;
 
 import com.hellblazer.lamina.cortical.laminart.KitSequential;
+import com.hellblazer.lamina.stats.SeedStreams;
+import com.hellblazer.lamina.stats.TestStats;
 
 import java.io.IOException;
 import java.io.PrintWriter;
@@ -150,7 +152,7 @@ final class ListParsePerformanceHarness {
     /** {@link #runBatch(Condition, int, long)} under the named noise reading ({@code aftercue}, {@code held}, {@code continuous}, {@code continuous-state}). */
     static Trial[] runBatch(Condition c, int count, long seed, String reading) {
         SplittableRandom rng = new SplittableRandom(seed);
-        SplittableRandom noiseRng = new SplittableRandom(seed ^ NOISE_STREAM); // lists and noise draw from separate streams
+        SplittableRandom noiseRng = SeedStreams.listParseNoiseRng(seed); // lists and noise draw from separate streams
         int[][] lists = new int[count][];
         float[][] itemNoise = new float[count][c.pool()]; // the {@code held} and {@code aftercue} draws, one per item per list
         for (int b = 0; b < count; b++) {
@@ -233,8 +235,6 @@ final class ListParsePerformanceHarness {
         return out;
     }
 
-    private static final long NOISE_STREAM = 0x5DEECE66DL;
-
     private static double gaussian(SplittableRandom rng) {
         double u1 = 1.0 - rng.nextDouble(), u2 = rng.nextDouble();
         return Math.sqrt(-2.0 * Math.log(u1)) * Math.cos(2.0 * Math.PI * u2);
@@ -258,7 +258,7 @@ final class ListParsePerformanceHarness {
             for (int k = first; k < first + count; k++) {
                 int n = Math.min(batch, total - k * batch);
                 if (n <= 0) break;
-                long seed = mix(cellSeed(baseSeed, c), k, 0L);
+                long seed = batchSeed(cellSeed(baseSeed, c), k);
                 fs.add(ex.submit(() -> runBatch(c, n, seed)));
             }
             List<Trial> all = new ArrayList<>();
@@ -276,14 +276,11 @@ final class ListParsePerformanceHarness {
      * the learned circuit (80) see different noise from the same seed. No paired comparison across those arms relies on shared noise.
      */
     static long cellSeed(long baseSeed, Condition c) {
-        return mix(baseSeed, c.length() * 1_000_003L + Float.floatToIntBits(c.noiseSd()), c.repeats() + 1L);
+        return SeedStreams.listParseCellSeed(baseSeed, c.length(), c.noiseSd(), c.repeats());
     }
 
-    static long mix(long a, long b, long c) {
-        long z = a * 0x9E3779B97F4A7C15L + b * 0xBF58476D1CE4E5B9L + c * 0x94D049BB133111EBL;
-        z = (z ^ (z >>> 30)) * 0xBF58476D1CE4E5B9L;
-        z = (z ^ (z >>> 27)) * 0x94D049BB133111EBL;
-        return z ^ (z >>> 31);
+    static long batchSeed(long cellSeed, int batch) {
+        return SeedStreams.listParseBatchSeed(cellSeed, batch);
     }
 
     // ------------------------------------------------------------------------------------------ scoring (pure)
@@ -299,10 +296,8 @@ final class ListParsePerformanceHarness {
     /** Wilson interval at critical value {@code z}. */
     static Ci wilson(long k, long n, double z) {
         if (n == 0) return new Ci(Double.NaN, Double.NaN, Double.NaN);
-        double p = (double) k / n, z2 = z * z;
-        double centre = (p + z2 / (2 * n)) / (1 + z2 / n);
-        double half = z * Math.sqrt(p * (1 - p) / n + z2 / (4.0 * n * n)) / (1 + z2 / n);
-        return new Ci(p, Math.max(0, centre - half), Math.min(1, centre + half));
+        var interval = TestStats.wilson(k, n, z);
+        return new Ci(interval.p(), interval.lo(), interval.hi());
     }
 
     static boolean exact(Trial t) { return Arrays.equals(t.list(), t.performed()); }

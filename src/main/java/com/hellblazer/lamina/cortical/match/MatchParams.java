@@ -2,10 +2,10 @@
 package com.hellblazer.lamina.cortical.match;
 
 /**
- * The constants of {@link MatchReset}. Only the vigilance has a printed role ({@code rho = P / Q} in ART 1 eq 3 and {@code rho}
- * in ARTPHONE, Grossberg, Boardman and Cohen 1997, eq 13, p. 497). The other
- * default values are engineered for the continuous rule (RDR-100). ARTPHONE uses {@code psi = 20} in Fig. 18
- * (p. 498), and {@link #kg14(float)} uses {@code psi = 1}.
+ * The constants of {@link MatchReset}. ART 1 defines vigilance as {@code rho = P / Q} in eq 3.
+ * ARTPHONE uses both vigilance {@code rho} and orienting gain {@code psi} (Grossberg, Boardman and Cohen 1997,
+ * eq 13, p. 497). Its Fig. 18 uses {@code psi = 20} (p. 498). The continuous rule in RDR-100 uses engineered
+ * defaults, including {@code psi = 1} in {@link #kg14(float)}.
  *
  * @param vigilance  rho in [0, 1]: a match below it excites the orienting node
  * @param psi        gain of the orienting drive (ARTPHONE eq 13's psi)

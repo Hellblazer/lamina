@@ -28,6 +28,47 @@ class ListParsePerformanceHarnessTest {
     }
 
     @Test
+    void cellAndBatchSeedsMatchTheLegacyStream() {
+        var quiet = new Condition("quiet", MotorParams.working(), 4, 0f, 2_016).withRepeats(1);
+        var noisy = new Condition("noisy", MotorParams.working(), 5, .015f, 2_016).withRepeats(1);
+        long quietSeed = ListParsePerformanceHarness.cellSeed(20261212L, quiet);
+        long noisySeed = ListParsePerformanceHarness.cellSeed(20261212L, noisy);
+        assertEquals(-1_179_709_663_656_001_968L, quietSeed);
+        assertEquals(-8_697_477_461_130_176_059L, noisySeed);
+        assertEquals(-8_126_638_225_385_670_056L, ListParsePerformanceHarness.batchSeed(quietSeed, 0));
+        assertEquals(8_101_698_714_334_706_598L, ListParsePerformanceHarness.batchSeed(quietSeed, 1));
+        assertEquals(-3_922_433_563_969_295_936L, ListParsePerformanceHarness.batchSeed(noisySeed, 0));
+        assertEquals(28_741_467_860_518_323L, ListParsePerformanceHarness.batchSeed(noisySeed, 15));
+    }
+
+    @Test
+    void wilsonMatchesLegacyBitsAtFixedAndSequentialLooks() {
+        for (long n : new long[] {1, 96, 480, 2_016, 3_000_000_000L}) {
+            for (long k : new long[] {0, n / 2, n - 1, n}) {
+                assertWilsonBits(k, n, 1.959964, ListParsePerformanceHarness.wilson(k, n));
+                for (double z : ListParsePerformanceHarness.lookZ(2_016)) {
+                    assertWilsonBits(k, n, z, ListParsePerformanceHarness.wilson(k, n, z));
+                }
+            }
+        }
+        Ci empty = ListParsePerformanceHarness.wilson(0, 0);
+        assertTrue(Double.isNaN(empty.estimate()));
+        assertTrue(Double.isNaN(empty.lo()));
+        assertTrue(Double.isNaN(empty.hi()));
+    }
+
+    private static void assertWilsonBits(long k, long n, double z, Ci actual) {
+        double p = (double) k / n, z2 = z * z;
+        double centre = (p + z2 / (2 * n)) / (1 + z2 / n);
+        double half = z * Math.sqrt(p * (1 - p) / n + z2 / (4.0 * n * n)) / (1 + z2 / n);
+        assertArrayEquals(new long[] {Double.doubleToRawLongBits(p), Double.doubleToRawLongBits(Math.max(0, centre - half)),
+                                      Double.doubleToRawLongBits(Math.min(1, centre + half))},
+                          new long[] {Double.doubleToRawLongBits(actual.estimate()), Double.doubleToRawLongBits(actual.lo()),
+                                      Double.doubleToRawLongBits(actual.hi())},
+                          "Wilson interval for " + k + "/" + n + ", z=" + z);
+    }
+
+    @Test
     void p1ExactOrderScorerFailsOnAnyDeviation() {
         int[] list = {3, 1, 4, 5};
         assertTrue(ListParsePerformanceHarness.exact(trial(list, new int[] {3, 1, 4, 5})));

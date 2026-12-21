@@ -21,7 +21,8 @@ archive stores the file byte for byte, commits, pushes to every remote of the da
 "transcript: <sha256> dolt:<commit> <grader> <model>", the line a grade file carries. verify recomputes the stored
 transcript's SHA-256 and exits non-zero unless it matches. check verifies every transcript line under docs/ledger and
 names each one that is missing or does not match. show writes a stored transcript out, for a grader reading how an
-earlier verdict or run was reached. The database is $LAMINA_AUDITS_DB, by default
+earlier verdict or run was reached. An archive retry can commit an exact pending transcript and its line
+index in a local Dolt working set with unchanged schema. The database is $LAMINA_AUDITS_DB, by default
 ~/.local/share/lamina-audits/db. It is private: never the beads database, whose data syncs to lamina's public remote.
 """
 import argparse
@@ -41,20 +42,28 @@ DB = Path(os.environ.get("LAMINA_AUDITS_DB", Path.home() / ".local/share/lamina-
 NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,127}")
 
 
-def dolt(*args, stdin=None):
+def dolt(*args, stdin=None, failure=None):
     done = subprocess.run(["dolt", *args], cwd=DB, input=stdin, capture_output=True, text=True)
     if done.returncode != 0:
+        if failure:
+            # Dolt can echo the transcript and its SQL in either output stream.
+            detail = f"Dolt SQL exited with status {done.returncode}."
+            if re.search(r"\bsubquery (?:returns|returned) more than (?:1|one) rows?\s*$",
+                         done.stderr, re.IGNORECASE):
+                detail += " An archive safety check failed."
+            sys.exit(f"{failure} {detail}")
         sys.exit(f"audit-archive: dolt {' '.join(args)} failed: {done.stderr.strip() or done.stdout.strip()}")
     return done.stdout
 
 
-def query(sql):
-    return dolt("sql", "-r", "csv", "-q", sql).splitlines()[1:]
+def query(sql, *, failure=None):
+    return dolt("sql", "-r", "csv", "-q", sql, failure=failure).splitlines()[1:]
 
 
 def stored_sha(sha):
     """The SHA-256 of the stored transcript under key sha, hashed here: Dolt 2.1.1's sha2() fails on a large blob."""
-    rows = query(f"select hex(transcript) from transcripts where sha256 = '{sha}'")
+    rows = query(f"select hex(transcript) from transcripts where sha256 = '{sha}'",
+                 failure="audit-archive: could not read the stored transcript for hash verification.")
     return hashlib.sha256(bytes.fromhex(rows[0])).hexdigest() if rows else None
 
 
@@ -73,6 +82,111 @@ def archive(a):
         archive_locked(a)
 
 
+def transcript_values(a, sha, size, archived_at, payload):
+    source_hex = Path(a.file).name.encode("utf-8").hex()
+    return {
+        "key_sha": esc(sha),
+        "registration_id": esc(a.registration),
+        "round_number": str(a.round),
+        "grader_name": esc(a.grader),
+        "model_name": esc(a.model),
+        "source_name": f"CONVERT(X'{source_hex}' USING utf8mb4)",
+        "byte_count": str(size),
+        "archive_time": archived_at,
+        "payload": payload,
+    }
+
+
+def transcript_insert(values):
+    return f"INSERT INTO transcripts VALUES ({', '.join(values.values())});"
+
+
+def check_insert(sha, values):
+    # The archive schema has always been positional. Name the projected
+    # columns so the read-back does not depend on the database's source column
+    # name. Compare the blob directly against the bytes Python hashed.
+    columns = ", ".join(values)
+    match = " AND ".join(f"BINARY {column} = BINARY {value}" for column, value in values.items())
+    return (f"SET @archive_insert_matches = (WITH archived ({columns}) AS "
+            f"(SELECT * FROM transcripts WHERE sha256 = '{sha}') "
+            f"SELECT COUNT(*) = 1 FROM archived WHERE {match});")
+
+
+def sql_assert(condition):
+    # A scalar subquery returning two rows is an error. The SQL CLI stops at
+    # the first error, rolling back the open transaction when it disconnects.
+    return f"SET @archive_guard = IF({condition}, 1, (SELECT 1 UNION ALL SELECT 2));"
+
+
+def archive_transaction(head, branch):
+    # Embedded Dolt holds its repository lock for this invocation. A SQL
+    # server connection appears in PROCESSLIST and can merge concurrent writes,
+    # so refuse it before touching any data.
+    return [
+        "START TRANSACTION;",
+        sql_assert(
+            "NOT EXISTS (SELECT 1 FROM information_schema.processlist) "
+            "AND NOT EXISTS (SELECT 1 FROM dolt_merge_status WHERE is_merging) "
+            "AND LEFT(ACTIVE_BRANCH(), 12) <> 'dolt_rebase_' "
+            f"AND DOLT_HASHOF('HEAD') = '{head}' AND HEX(ACTIVE_BRANCH()) = '{branch}' "
+            "AND NOT EXISTS (SELECT 1 FROM information_schema.triggers "
+            "WHERE trigger_schema = DATABASE() "
+            "AND event_object_table IN ('transcripts', 'transcript_lines'))"
+        ),
+        "SET @head_root = DOLT_HASHOF_DB('HEAD');",
+        "SET @staged_root = DOLT_HASHOF_DB('STAGED');",
+        "SET @working_root = DOLT_HASHOF_DB('WORKING');",
+    ]
+
+
+def commit_archive(a, sha, sql, failure):
+    message = f"{a.registration} round {a.round}: {a.grader} ({a.model}) transcript {sha[:12]}"
+    script = "\n".join([
+        *sql,
+        "CALL DOLT_ADD('transcripts', 'transcript_lines');",
+        sql_assert("DOLT_HASHOF_DB('STAGED') = DOLT_HASHOF_DB('WORKING')"),
+        f"CALL DOLT_COMMIT('-m', {esc(message)});",
+    ])
+    result = dolt("sql", "-r", "csv", stdin=script + "\n", failure=failure).split()
+    if len(result) < 2 or result[-2] != "hash" or not COMMIT.fullmatch(result[-1]):
+        sys.exit("audit-archive: could not read the archive commit; inspect the archive before retry")
+    if stored_sha(sha) != sha:
+        sys.exit("audit-archive: stored transcript does not hash to its key; inspect the local archive before retry")
+    return result[-1]
+
+
+def recover_archive(a, sha, data, head, branch):
+    failure = (f"audit-archive: archive working set is dirty and could not be verified as this pending transcript. "
+               f"Inspect with 'dolt status' in {DB}.")
+    # The two interruption points leave either the original index or the
+    # complete candidate staged. A partial or unrelated stage is ambiguous.
+    staged_matches = "(@staged_root = @head_root OR @staged_root = @working_root)"
+    # Keep the timestamp from the first attempt. Every reproducible value,
+    # including the original filename, must match the retry.
+    timestamp_valid = ("@archived_at REGEXP "
+                       "'^[1-9][0-9]{3}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2}$'")
+    values = transcript_values(a, sha, len(data), "@archived_at", f"X'{data.hex()}'")
+    sql = [
+        *archive_transaction(head, branch),
+        sql_assert(f"@head_root <> @working_root AND {staged_matches}"),
+        f"SET @archived_at = (SELECT CAST(archived_at AS CHAR) FROM transcripts WHERE sha256 = '{sha}');",
+        sql_assert(timestamp_valid),
+        "SAVEPOINT pending_archive;",
+        f"DELETE FROM transcript_lines WHERE sha256 = '{sha}';",
+        f"DELETE FROM transcripts WHERE sha256 = '{sha}';",
+        # Root comparisons also cover unrelated rows, hidden/ignored tables,
+        # schema, indexes, and Dolt metadata. The probe never commits changes.
+        sql_assert("DOLT_HASHOF_DB('WORKING') = @head_root"),
+        transcript_insert(values),
+        check_insert(sha, values),
+        sql_assert("@archive_insert_matches"),
+        index_sql(sha, data),
+        sql_assert("DOLT_HASHOF_DB('WORKING') = @working_root"),
+        "ROLLBACK TO SAVEPOINT pending_archive;",
+    ]
+    return commit_archive(a, sha, sql, failure)
+
+
 def archive_locked(a):
     data = Path(a.file).read_bytes()
     if not data:
@@ -83,11 +197,25 @@ def archive_locked(a):
     if a.round < 1:
         sys.exit("audit-archive: round must be positive")
     sha = hashlib.sha256(data).hexdigest()
-    if query("select count(*) from dolt_status") != ["0"]:
-        sys.exit(f"audit-archive: archive working set is dirty (an earlier archive stopped before its commit). In {DB}: "
-                 "run `dolt status`; to keep the staged transcript, `dolt add transcripts transcript_lines` and "
-                 "`dolt commit -m <message>`, then re-run this command; to discard it, "
-                 "`dolt checkout transcripts transcript_lines`")
+    snapshot = query("select DOLT_HASHOF('HEAD'), HEX(ACTIVE_BRANCH()), "
+                     "DOLT_HASHOF_DB('HEAD') = DOLT_HASHOF_DB('STAGED') "
+                     "and DOLT_HASHOF_DB('HEAD') = DOLT_HASHOF_DB('WORKING')")
+    fields = snapshot[0].split(",") if len(snapshot) == 1 else []
+    if len(fields) != 3:
+        sys.exit("audit-archive: could not read the archive working set")
+    head, branch, clean = fields
+    if not COMMIT.fullmatch(head) or not re.fullmatch(r"[0-9A-F]+", branch) or clean not in ("0", "1"):
+        sys.exit("audit-archive: could not read the archive working set")
+    if clean == "1":
+        commit = archive_clean(a, sha, data, head, branch)
+    else:
+        commit = recover_archive(a, sha, data, head, branch)
+    if not a.local_only:
+        push_archive()
+    print(f"transcript: {sha} dolt:{commit} {a.grader} {a.model}")
+
+
+def archive_clean(a, sha, data, head, branch):
     existing = query(f"select registration, round_no, grader, model from transcripts where sha256 = '{sha}'")
     if existing:
         if existing != [f"{a.registration},{a.round},{a.grader},{a.model}"] or stored_sha(sha) != sha:
@@ -97,24 +225,29 @@ def archive_locked(a):
         blame = query(f"select `commit` from dolt_blame_transcripts where sha256 = '{sha}'")
         if len(blame) != 1 or not COMMIT.fullmatch(blame[0]):
             sys.exit(f"audit-archive: cannot find the original commit for {sha}")
-        commit = blame[0]
-    else:
-        now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
-        source = Path(a.file).name
-        ensure_index()
-        insert = (f"insert into transcripts values ('{sha}', '{a.registration}', {a.round}, '{a.grader}', '{a.model}', "
-                  f"{esc(source)}, {len(data)}, '{now}', X'{data.hex()}');")
-        dolt("sql", stdin="START TRANSACTION;\n" + insert + "\n" + index_sql(sha, data) + "\nCOMMIT;\n")
-        if stored_sha(sha) != sha:
-            sys.exit("audit-archive: stored transcript does not hash to its key; inspect the local working set")
-        dolt("add", "transcripts", "transcript_lines")
-        dolt("commit", "-m", f"{a.registration} round {a.round}: {a.grader} ({a.model}) transcript {sha[:12]}")
-        commit = re.sub(r"\x1b\[[0-9;]*m", "", dolt("log", "-n", "1", "--oneline")).split()[0]
-        if not COMMIT.fullmatch(commit):
-            sys.exit("audit-archive: could not read the new archive commit")
-    if not a.local_only:
-        push_archive()
-    print(f"transcript: {sha} dolt:{commit} {a.grader} {a.model}")
+        return blame[0]
+
+    now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
+    values = transcript_values(a, sha, len(data), esc(now), "@archive_payload")
+    failure = (f"audit-archive: could not write the transcript to the local archive. "
+               f"Inspect with 'dolt status' in {DB}.")
+    # Dolt DDL can end the transaction. Establish a clean, exclusive
+    # baseline before the optional schema bootstrap, then start the data
+    # transaction in the same embedded process while it still holds the lock.
+    sql = [
+        *archive_transaction(head, branch),
+        sql_assert("@head_root = @staged_root AND @head_root = @working_root"),
+        INDEX_SCHEMA + ";",
+        "START TRANSACTION;",
+        sql_assert(f"NOT EXISTS (SELECT 1 FROM transcript_lines WHERE sha256 = '{sha}')"),
+        f"SET @archive_payload = X'{data.hex()}';",
+        transcript_insert(values),
+        check_insert(sha, values),
+        sql_assert("@archive_insert_matches"),
+        index_sql(sha, data),
+        sql_assert(f"(SELECT COUNT(*) FROM transcript_lines WHERE sha256 = '{sha}') = {len(records(data))}"),
+    ]
+    return commit_archive(a, sha, sql, failure)
 
 
 def verify(a):
@@ -196,9 +329,14 @@ def render_event(d):
     return t or "record", "", clip(json.dumps(d, ensure_ascii=False))
 
 
+INDEX_SCHEMA = (
+    "CREATE TABLE IF NOT EXISTS transcript_lines (sha256 CHAR(64) NOT NULL, line_no INT NOT NULL, "
+    "kind VARCHAR(64) NOT NULL, tool VARCHAR(128) NOT NULL, text LONGTEXT NOT NULL, PRIMARY KEY (sha256, line_no))"
+)
+
+
 def ensure_index():
-    dolt("sql", "-q", "create table if not exists transcript_lines (sha256 char(64) not null, line_no int not null, "
-                      "kind varchar(64) not null, tool varchar(128) not null, text longtext not null, primary key (sha256, line_no))")
+    dolt("sql", "-q", INDEX_SCHEMA)
 
 
 def records(data):

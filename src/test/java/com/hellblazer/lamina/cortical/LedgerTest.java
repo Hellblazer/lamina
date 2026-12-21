@@ -180,14 +180,8 @@ class LedgerTest {
                     out.add("round " + i + " of " + id + " passed and has no result-auditor grade: " + root.relativize(g));
                     continue;
                 }
-                var fields = new HashMap<String, String>();
                 var gradeLines = Files.readAllLines(g);
-                for (String line : gradeLines) {
-                    var m = Registrations.FIELD.matcher(line);
-                    if (m.matches()) {
-                        fields.putIfAbsent(m.group(1), m.group(2).trim());
-                    }
-                }
+                var fields = LedgerHeader.read(gradeLines, g, out);
                 String grade = fields.get("grade");
                 if (!"result-auditor".equals(fields.get("grader")) || fields.get("grading-record") == null || grade == null || !grade.matches("[A-E]")) {
                     out.add(root.relativize(g) + " needs grader: result-auditor, a grading-record and a grade A to E");
@@ -288,6 +282,8 @@ class LedgerTest {
                   + " dolt:" + "d".repeat(32) + " codex-call codex\n";
         Files.writeString(g, graded);
         assertTrue(ungraded(root, Map.of("x-1", b)).get(0).contains("is graded B"));
+        Files.writeString(g, graded + "\ngrade-held: B\n\n## Grade held\nSome other prose.\n");
+        assertTrue(ungraded(root, Map.of("x-1", b)).stream().anyMatch(x -> x.contains("grade-held outside header")));
         Files.writeString(g, graded + "grade-held: B\n");
         assertTrue(ungraded(root, Map.of("x-1", b)).stream().anyMatch(x -> x.contains("explaining the grade held")));
         Files.writeString(g, graded + "grade-held: B\n\n## Grade held\nThe user selected B after reviewing both grades.\n");

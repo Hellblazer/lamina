@@ -5,6 +5,7 @@ import com.hellblazer.lamina.stats.SeedStreams.Stream;
 import org.junit.jupiter.api.Test;
 
 import java.util.HashSet;
+import java.util.Random;
 import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -56,6 +57,14 @@ class TestStatsTest {
     }
 
     @Test
+    void multiplicityReportsUseOriginalOrderAndIncludeTies() {
+        double[] p = {0.034, 0.01, 0.50, 0.01};
+        assertArrayEquals(new boolean[] {false, true, false, true}, TestStats.holm(p, 0.05));
+        assertArrayEquals(new boolean[] {true, true, false, true}, TestStats.benjaminiHochberg(p, 0.05));
+        assertArrayEquals(new double[] {0.034, 0.01, 0.50, 0.01}, p);
+    }
+
+    @Test
     void pairedBootstrapAndEquivalence() {
         int n = 30;
         double[] base = new double[n], shifted = new double[n], same = new double[n];
@@ -79,6 +88,35 @@ class TestStatsTest {
         assertEquals(5363967216913659816L, SeedStreams.seed("W1", 0));
         assertEquals(4268818606817460783L, SeedStreams.seed("W2a", 7));
         assertEquals(3153754960804424453L, SeedStreams.seed("W1cal", 3), "the calibration salt appended to the name");
+    }
+
+    @Test
+    void consecutiveSeedsPreserveOrderAndWraparound() {
+        assertArrayEquals(new long[] {5000L, 5001L, 5002L}, SeedStreams.consecutive(5000L, 3));
+        assertArrayEquals(new long[] {Long.MAX_VALUE, Long.MIN_VALUE}, SeedStreams.consecutive(Long.MAX_VALUE, 2));
+        assertArrayEquals(new long[0], SeedStreams.consecutive(5000L, 0));
+    }
+
+    @Test
+    void laminartSeedsMatchTheLegacySceneAndSettingStreams() {
+        for (long seed : new long[] {0, 20261212L, Long.MAX_VALUE}) {
+            for (int i : new int[] {0, 700, 950}) {
+                var expectedScene = new Random(seed * 1_000_003L + i * 7919L + 17);
+                var expectedSetting = new Random((seed * 7919 + i) * 0x9E3779B97F4A7C15L);
+                var scene = SeedStreams.laminartSceneRng(seed, i);
+                var setting = SeedStreams.laminartSettingRng(seed, i);
+                for (int draw = 0; draw < 10; draw++) {
+                    assertEquals(expectedScene.nextLong(), scene.nextLong());
+                    assertEquals(expectedSetting.nextLong(), setting.nextLong());
+                }
+            }
+        }
+    }
+
+    @Test
+    void kg14FieldSeedsKeepTheirPulseNoiseOffset() {
+        assertEquals(0x6b6731340005L, SeedStreams.kg14NoiseSeed(5));
+        assertEquals(0x6b673133ffffL, SeedStreams.kg14NoiseSeed(-1));
     }
 
     @Test

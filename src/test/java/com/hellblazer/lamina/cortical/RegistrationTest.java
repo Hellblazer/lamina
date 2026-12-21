@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 import java.io.IOException;
+import java.math.BigInteger;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.LinkedHashMap;
@@ -13,6 +14,7 @@ import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -198,10 +200,60 @@ class RegistrationTest {
 
     @Test
     void theItemSetUniverseIsTheSumOfC2To5() {
-        assertEquals(56, Registrations.itemSetUniverse(6));
-        assertEquals(112, Registrations.itemSetUniverse(7));
-        assertEquals(210, Registrations.itemSetUniverse(8));
-        assertEquals(372, Registrations.itemSetUniverse(9));
+        assertEquals(BigInteger.valueOf(56), Registrations.itemSetUniverse(6));
+        assertEquals(BigInteger.valueOf(112), Registrations.itemSetUniverse(7));
+        assertEquals(BigInteger.valueOf(210), Registrations.itemSetUniverse(8));
+        assertEquals(BigInteger.valueOf(372), Registrations.itemSetUniverse(9));
+    }
+
+    @Test
+    void aBareCarriageReturnCannotHideALateScorer(@TempDir Path dir) throws IOException {
+        var r = Repo.init(dir);
+        String code = r.write("src/code.txt", "code\n").commit();
+        String t = s1(code, 1, "1000-1015", "") + s2("c1 approved", Registrations.sha256(SEED1));
+        r.write(REG, t).commit();
+        String scorer = r.write("src/scorer.txt", "scorer\n").commit();
+        t += Registrations.S3 + "\n";
+        r.write(REG, t).commit();
+        r.write("results/data.tsv", "x\n").commit();
+        t += "<!-- closed -->\r<!--\nscorer-commit: " + scorer + "\n<!-- closed -->\n" + round(1);
+        r.write(REG, t).commit();
+        assertEquals(scorer, Registrations.parse("r1", t).one(Registrations.S3, "scorer-commit"));
+        assertTrue(r.check().stream().anyMatch(p -> p.contains(Registrations.S3) && p.contains("does not strictly precede")));
+    }
+
+    @Test
+    void aCommentIntroducingTheRoundDoesNotRewriteTheScorer(@TempDir Path dir) throws IOException {
+        var r = Repo.init(dir);
+        String code = r.write("src/code.txt", "code\n").commit();
+        String t = s1(code, 1, "1000-1015", "") + s2("c1 approved", Registrations.sha256(SEED1));
+        r.write(REG, t).commit();
+        String scorer = r.write("src/scorer.txt", "scorer\n").commit();
+        t += s3(scorer).replace(scorer, scorer + "  ");
+        r.write(REG, t).commit();
+        r.write("results/data.tsv", "x\n").commit();
+        String suffix = "<!-- note about\n## Round 1\n-->\n" + round(1);
+        r.write(REG, t + suffix).write("docs/ledger/confirmations/r1/round-1.md",
+                  record(1, SEED1, "auditor", code, scorer, firstDraws(SEED1, 2)))
+                .write("docs/ledger/confirmations/r1/round-1-lab-remote.log", "ok\n").commit();
+        assertEquals(List.of(), r.check());
+        r.write(REG, t + "A new scoring condition.\n" + suffix);
+        assertTrue(r.says("in its final text is not committed"));
+    }
+
+    @Test
+    void resultDirectoriesUseCanonicalComponents(@TempDir Path dir) throws IOException {
+        var repo = Repo.init(dir);
+        String t = s1("a".repeat(40), 1, "1000-1015", "");
+        for (String path : List.of("x/../results", "./results", "results/./other", "docs/ledgerx")) {
+            var errors = repo.write(REG, t.replace("results-paths: results", "results-paths: " + path)).text();
+            assertEquals(!path.equals("docs/ledgerx"), errors.stream().anyMatch(p -> p.contains("results path \"")), path);
+        }
+    }
+
+    @Test
+    void theUniverseCanExceedLongBeforeSubtractingExploredSets() {
+        assertEquals(new BigInteger("83329166875000416645000"), Registrations.itemSetUniverse(100_000));
     }
 
     @Test
@@ -211,6 +263,19 @@ class RegistrationTest {
         assertEquals(16, a.stream().distinct().count());
         assertTrue(a.stream().allMatch(x -> x >= 1000 && x <= 1015));
         assertTrue(!a.equals(Registrations.selectionOrder(SEED2, 1000, 1015)), "seeds beginning with f parse as unsigned and give another order");
+    }
+
+    @Test
+    void anOversizedOrInvertedRangeIsRejectedWithoutBuildingItsOrder(@TempDir Path dir) throws IOException {
+        for (String positions : List.of("0-9223372036854775807", "0-2147483648", "0-1000000", "1015-1000", "0-9223372036854775808")) {
+            var r = good(dir.resolve(positions)).repo();
+            r.write(REG, r.body().replace("positions=1000-1015", "positions=" + positions));
+            var problems = r.text();
+            assertTrue(problems.stream().anyMatch(p -> p.contains("reserved range") || p.contains("reserved-range")), problems.toString());
+        }
+        assertThrows(IllegalArgumentException.class, () -> Registrations.selectionOrder(SEED1, 0, Long.MAX_VALUE));
+        assertThrows(IllegalArgumentException.class, () -> Registrations.selectionOrder(SEED1, 1015, 1000));
+        assertEquals(List.of(Long.MAX_VALUE), Registrations.selectionOrder(SEED1, Long.MAX_VALUE, Long.MAX_VALUE));
     }
 
     // ------------------------------------------------------------------ a scratch repository
@@ -319,10 +384,181 @@ class RegistrationTest {
     }
 
     @Test
+    void committedCommentsArePartOfTheSectionsButDoNotDefineFieldsOrHeadings(@TempDir Path dir) throws IOException {
+        var r = Repo.init(dir);
+        String code = r.write("src/code.txt", "code\n").commit();
+        String comment = "<!-- notes\nsession: ignored\n## ignored heading\n-->\n";
+        String t = s1(code, 1, "1000-1007", "").replace("study: demo\n", "study: demo\n" + comment);
+        r.write(REG, t).commit();
+        t += s2("c1 approved", Registrations.sha256(SEED1)).replace("session: auditor\n", "session: auditor\n" + comment);
+        r.write(REG, t).commit();
+        String scorer = r.write("src/scorer.txt", "scorer\n").commit();
+        r.write(REG, t + s3(scorer).replace(Registrations.S3 + "\n", Registrations.S3 + "\n" + comment)).commit();
+        r.write("results/data.tsv", "x\n").commit();
+        var parsed = Registrations.parse("r1", r.body());
+        for (String section : List.of(Registrations.S1, Registrations.S2, Registrations.S3)) {
+            assertTrue(parsed.texts().get(section).contains(comment), section);
+        }
+        assertEquals(List.of(), r.check());
+    }
+
+    @Test
+    void sectionTextInsideACommentCannotProveItPredatesResults(@TempDir Path dir) throws IOException {
+        var r = Repo.init(dir);
+        String code = r.write("src/code.txt", "code\n").commit();
+        String t = s1(code, 1, "1000-1007", "") + s2("c1 approved", Registrations.sha256(SEED1));
+        r.write(REG, t).commit();
+        String scorer = r.write("src/scorer.txt", "scorer\n").commit();
+        t += "<!--\n" + s3(scorer) + "-->\n";
+        r.write(REG, t).commit();
+        r.write("results/data.tsv", "x\n").commit();
+        r.write(REG, t + s3(scorer)).commit();
+        assertTrue(r.says("\"## Section 3: scorer\" in its final text was committed in"), r.check().toString());
+    }
+
+    @Test
+    void aSquashedResultWithTheSectionsInItsAncestryPasses(@TempDir Path dir) throws IOException {
+        var r = Repo.init(dir);
+        String code = r.write("src/code.txt", "code\n").commit();
+        String t = s1(code, 1, "1000-1007", "") + s2("c1 approved", Registrations.sha256(SEED1));
+        r.write(REG, t).commit();
+        String scorer = r.write("src/scorer.txt", "scorer\n").commit();
+        r.write(REG, t + s3(scorer)).commit();
+        r.git().run("checkout", "-q", "-b", "study-results");
+        r.write("results/data.tsv", "x\n").commit();
+        r.write("results/data.tsv", "x\ny\n").commit();
+        r.git().run("checkout", "-q", "main");
+        r.git().run("merge", "-q", "--squash", "study-results");
+        r.commit();
+        assertEquals(List.of(), r.check());
+    }
+
+    @Test
+    void theResultCanFollowEitherCopyOfSectionThree(@TempDir Path dir) throws IOException {
+        var r = Repo.init(dir);
+        String code = r.write("src/code.txt", "code\n").commit();
+        String approved = s1(code, 1, "1000-1007", "") + s2("c1 approved", Registrations.sha256(SEED1));
+        r.write(REG, approved).commit();
+        String scorer = r.write("src/scorer.txt", "scorer\n").commit();
+        String registered = approved + s3(scorer);
+        r.write(REG, registered).write("main-note.txt", "main\n").commit();
+        r.write("results/main.tsv", "main\n").commit();
+
+        r.git().run("checkout", "-q", "-b", "side", scorer);
+        r.write(REG, registered).commit();
+        r.write("results/data.tsv", "x\n").commit();
+        r.git().run("checkout", "-q", "main");
+        r.git().run("-c", "commit.gpgsign=false", "-c", "core.hooksPath=/dev/null", "merge", "-q", "--no-edit", "side");
+        assertEquals(List.of(), r.check());
+    }
+
+    @Test
+    void identicalResultsOnBothBranchesStillExposeThePreScorerAddition(@TempDir Path dir) throws IOException {
+        var r = Repo.init(dir);
+        String code = r.write("src/code.txt", "code\n").commit();
+        String approved = s1(code, 1, "1000-1015", "") + s2("c1 approved", Registrations.sha256(SEED1));
+        String approval = r.write(REG, approved).commit();
+        String scorer = r.write("src/scorer.txt", "scorer\n").commit();
+        String finalText = approved + s3(scorer);
+        r.write(REG, finalText).commit();
+        r.write("results/data.tsv", "identical\n").commit();
+
+        r.git().run("checkout", "-q", "-b", "early", approval);
+        String early = r.write("results/data.tsv", "identical\n").commit();
+        r.git().run("checkout", "-q", "main");
+        r.git().run("-c", "commit.gpgsign=false", "-c", "core.hooksPath=/dev/null", "merge", "-q", "--no-edit", "early");
+        r.write(REG, finalText + round(1)).write("docs/ledger/confirmations/r1/round-1.md",
+                record(1, SEED1, "auditor", code, scorer, firstDraws(SEED1, 2)))
+                .write("docs/ledger/confirmations/r1/round-1-lab-remote.log", "ok\n").commit();
+
+        var problems = r.check();
+        assertTrue(problems.stream().anyMatch(s -> s.contains(Registrations.S3) && s.contains("does not strictly precede " + early)),
+                   problems.toString());
+    }
+
+    @Test
+    void aSquashThatCombinesSectionThreeAndTheResultFails(@TempDir Path dir) throws IOException {
+        var r = Repo.init(dir);
+        String code = r.write("src/code.txt", "code\n").commit();
+        String t = s1(code, 1, "1000-1007", "") + s2("c1 approved", Registrations.sha256(SEED1));
+        r.write(REG, t).commit();
+        String scorer = r.write("src/scorer.txt", "scorer\n").commit();
+        r.git().run("checkout", "-q", "-b", "study-results");
+        r.write(REG, t + s3(scorer)).commit();
+        r.write("results/data.tsv", "x\n").commit();
+        r.git().run("checkout", "-q", "main");
+        r.git().run("merge", "-q", "--squash", "study-results");
+        r.commit();
+        assertTrue(r.says("does not strictly precede"), r.check().toString());
+    }
+
+    @Test
+    void aResultDirectoryIsMatchedLiterally(@TempDir Path dir) throws IOException {
+        var r = Repo.init(dir);
+        String code = r.write("src/code.txt", "code\n").write("reports-a/older.tsv", "old\n")
+                .write("reports-[a]", "an older file, outside the result directory\n").commit();
+        Files.delete(dir.resolve("reports-[a]"));
+        String t = s1(code, 1, "1000-1015", "").replace("results-paths: results", "results-paths: reports-[a]")
+                + s2("c1 approved", Registrations.sha256(SEED1));
+        r.write(REG, t).commit();
+        String scorer = r.write("src/scorer.txt", "scorer\n").commit();
+        r.write(REG, t + s3(scorer)).commit();
+        r.write("reports-[a]/data.tsv", "x\n").commit();
+        r.write(REG, r.body() + round(1)).write("docs/ledger/confirmations/r1/round-1.md", record(1, SEED1, "auditor", code, scorer, firstDraws(SEED1, 2)))
+                .write("docs/ledger/confirmations/r1/round-1-lab-remote.log", "ok\n").commit();
+        assertEquals(List.of(), r.check());
+    }
+
+    @Test
+    void aWildcardInAResultDirectoryDoesNotMatchOtherDirectories(@TempDir Path dir) throws IOException {
+        assertMissingLiteralDirectory(dir, "res*");
+    }
+
+    @Test
+    void pathspecMagicIsPartOfTheLiteralDirectoryName(@TempDir Path dir) throws IOException {
+        assertMissingLiteralDirectory(dir, ":(icase)RESULTS");
+    }
+
+    private static void assertMissingLiteralDirectory(Path dir, String directory) throws IOException {
+        var r = Repo.init(dir);
+        String code = r.write("src/code.txt", "code\n").commit();
+        String t = s1(code, 1, "1000-1015", "").replace("results-paths: results", "results-paths: " + directory)
+                + s2("c1 approved", Registrations.sha256(SEED1));
+        r.write(REG, t).commit();
+        String scorer = r.write("src/scorer.txt", "scorer\n").commit();
+        r.write(REG, t + s3(scorer)).commit();
+        r.write("results/data.tsv", "x\n").commit();
+        r.write(REG, r.body() + round(1)).write("docs/ledger/confirmations/r1/round-1.md", record(1, SEED1, "auditor", code, scorer, firstDraws(SEED1, 2)))
+                .write("docs/ledger/confirmations/r1/round-1-lab-remote.log", "ok\n").commit();
+        assertEquals(List.of("r1: a round has run but no file is committed under the results paths " + directory), r.check());
+    }
+
+    @Test
+    void aResultsDirectoryThatAlreadyContainedFilesFailsClosed(@TempDir Path dir) throws IOException {
+        var r = Repo.init(dir);
+        String code = r.write("src/code.txt", "code\n").write("results/older.tsv", "old\n").commit();
+        String t = s1(code, 1, "1000-1007", "") + s2("c1 approved", Registrations.sha256(SEED1));
+        r.write(REG, t).commit();
+        String scorer = r.write("src/scorer.txt", "scorer\n").commit();
+        r.write(REG, t + s3(scorer)).commit();
+        assertTrue(r.says("does not strictly precede"), r.check().toString());
+    }
+
+    @Test
     void aGitErrorFailsLoudlyInsteadOfSkippingTheBeforeCheck(@TempDir Path dir) throws IOException {
         Files.createDirectories(dir.resolve(DIR));
         Files.writeString(dir.resolve(REG), s1("abc1234", 1, "1000-1007", ""));
         assertThrows(IOException.class, () -> Registrations.check(dir, dir.resolve(REG), new Registrations.Git(dir)));
+    }
+
+    @Test
+    void aGitLogFailureAfterTheShallowCheckPropagates(@TempDir Path dir) throws IOException {
+        var r = Repo.init(dir);
+        r.write(REG, s1("abc1234", 1, "1000-1007", ""));
+        assertEquals(List.of(), r.text());
+        assertFalse(r.git().shallow());
+        var failure = assertThrows(IOException.class, r::check);
+        assertTrue(failure.getMessage().contains(" log ") && failure.getMessage().contains(" failed ("), failure::getMessage);
     }
 
     @Test
@@ -383,6 +619,20 @@ class RegistrationTest {
     }
 
     @Test
+    void anAbbreviatedScorerCommitCannotBeTheApprovalCommit(@TempDir Path dir) throws IOException {
+        var r = Repo.init(dir);
+        String code = r.write("src/code.txt", "code\n").commit();
+        String t = s1(code, 1, "1000-1007", "");
+        r.write(REG, t).commit();
+        t += s2("c1 approved", Registrations.sha256(SEED1));
+        String approval = r.write(REG, t).commit();
+        String abbreviated = approval.substring(0, 7);
+        r.write(REG, t + s3(abbreviated)).commit();
+        assertEquals(List.of("r1: the scorer commit " + abbreviated + " does not descend from section 2's commit "
+                + approval + ": it was not written after the approval"), r.check());
+    }
+
+    @Test
     void anUnknownCommitPinFails(@TempDir Path dir) throws IOException {
         var r = Repo.init(dir);
         r.write("src/code.txt", "code\n").commit();
@@ -394,11 +644,17 @@ class RegistrationTest {
     void anEditedEarlierSectionBreaksAppendOnly(@TempDir Path dir) throws IOException {
         var r = Repo.init(dir);
         String code = r.write("src/code.txt", "code\n").commit();
-        String t = s1(code, 1, "1000-1007", "");
-        r.write(REG, t).commit();
-        r.write(REG, t.replace("alpha: 0.05", "alpha: 0.10") + s2("c1 approved", Registrations.sha256(SEED1))).commit();
-        assertTrue(r.says("append-only"), r.check().toString());
-        r.write(REG, t.replace("alpha: 0.05", "alpha: 0.20"));
+        String approved = s1(code, 1, "1000-1007", "") + s2("c1 approved", Registrations.sha256(SEED1));
+        r.write(REG, approved).commit();
+        String scorer = r.write("src/scorer.txt", "scorer\n").commit();
+        String registered = approved + s3(scorer);
+        String complete = r.write(REG, registered).commit();
+        String truncated = r.write(REG, approved).commit();
+        r.write(REG, registered).commit();
+        r.write("results/data.tsv", "x\n").commit();
+        assertEquals(List.of("r1: commit " + truncated + " does not begin with the previous version at " + complete
+                + ": the file is append-only"), r.check());
+        r.write(REG, registered.replace("alpha: 0.05", "alpha: 0.20"));
         assertTrue(r.says("the working tree does not begin with the committed version"), r.check().toString());
     }
 
@@ -489,6 +745,16 @@ class RegistrationTest {
     }
 
     @Test
+    void drawsOnEitherSideOfTheReservedRangeFail(@TempDir Path dir) throws IOException {
+        var g = good(dir);
+        g.repo().write("docs/ledger/confirmations/r1/round-1.md", record(1, SEED1, "auditor", g.code(), g.scorer(), "999, 1016"));
+        var problems = g.repo().check();
+        for (long position : List.of(999L, 1016L)) {
+            assertTrue(problems.stream().anyMatch(s -> s.contains("draw " + position + " is outside the reserved range")), problems.toString());
+        }
+    }
+
+    @Test
     void moreRoundsThanKFail(@TempDir Path dir) throws IOException {
         var g = good(dir, 1, Registrations.sha256(SEED1));
         var r = g.repo();
@@ -527,6 +793,36 @@ class RegistrationTest {
     }
 
     @Test
+    void oversizedRoundCountsAndDrawsReportProblems(@TempDir Path dir) throws IOException {
+        var r = Repo.init(dir);
+        String draft = s1("abc1234", Integer.MAX_VALUE, "1000-1015", "")
+                + s2("c1 approved", Registrations.sha256(SEED1), Registrations.sha256(SEED2))
+                        .replace("round-2-hash:", "round-2147483648-hash:");
+        r.write(REG, draft);
+        var problems = r.text();
+        assertTrue(problems.stream().anyMatch(p -> p.contains("fewer than 4 x K x draws per round = 17179869176")), problems.toString());
+        assertTrue(problems.stream().anyMatch(p -> p.contains("round-2-hash through round-2147483647-hash are missing")), problems.toString());
+        assertTrue(problems.stream().anyMatch(p -> p.contains("a hash for round 2147483648, beyond K = 2147483647")), problems.toString());
+
+        r.write(REG, draft.replace("k: 2147483647", "k: 2147483648"));
+        problems = r.text();
+        assertTrue(problems.stream().anyMatch(p -> p.contains("k is not a positive integer: 2147483648")), problems.toString());
+
+        r.write(REG, s1("abc1234", 1, "1000-1015", "").replace("draws-per-round: 2", "draws-per-round: 9223372036854775808"));
+        problems = r.text();
+        assertTrue(problems.stream().anyMatch(p -> p.contains("fewer than 4 x K x draws per round = 36893488147419103232")), problems.toString());
+    }
+
+    @Test
+    void aRunRecordWithAnOversizedDrawReportsTheInvalidList(@TempDir Path dir) throws IOException {
+        var g = good(dir);
+        g.repo().write("docs/ledger/confirmations/r1/round-1.md",
+                       record(1, SEED1, "auditor", g.code(), g.scorer(), "1000, 9223372036854775808"));
+        var problems = g.repo().text();
+        assertTrue(problems.stream().anyMatch(p -> p.contains("round 1 draws are not a comma-separated list of positions")), problems.toString());
+    }
+
+    @Test
     void aListStudyAtSixItemsCannotHoldARoundAndAtEightItemsCan(@TempDir Path dir) throws IOException {
         Repo.init(dir).write(REG, s1("abc1234", 1, "1000-1007", "n: 6\nlists-per-round: 10\nexplored-item-sets: 45"));
         var p = Registrations.check(dir, dir.resolve(REG), null);
@@ -546,10 +842,10 @@ class RegistrationTest {
     }
 
     @Test
-    void aGitCallAfterTheShallowCheckThatFailsThrows(@TempDir Path dir) throws IOException {
+    void anEmptyResultsDirectoryEntryFailsValidation(@TempDir Path dir) throws IOException {
         var r = good(dir).repo();
-        r.write(REG, r.body().replace("results-paths: results", "results-paths: results, ,other"));
-        assertThrows(IOException.class, r::check);
+        r.write(REG, r.body().replace("results-paths: results", "results-paths: results,"));
+        assertTrue(r.says("results path \"\" is not a directory"), r.check().toString());
     }
 
     @Test
@@ -570,7 +866,7 @@ class RegistrationTest {
 
     @Test
     void resultsPathsOutsideTheRepositoryOrInsideTheLedgerFail(@TempDir Path dir) throws IOException {
-        for (String bad : List.of("/abs", "../up", "docs/ledger/x")) {
+        for (String bad : List.of("/abs", "../up", "docs/ledger/x", "docs/./ledger/x", "docs", ".git/refs")) {
             Repo.init(dir.resolve(String.valueOf(bad.hashCode()))).write(REG, s1("abc1234", 1, "1000-1007", "").replace("results-paths: results", "results-paths: " + bad));
             Path d = dir.resolve(String.valueOf(bad.hashCode()));
             assertTrue(Registrations.check(d, d.resolve(REG), null).stream().anyMatch(s -> s.contains("results path \"" + bad + "\"")), bad);

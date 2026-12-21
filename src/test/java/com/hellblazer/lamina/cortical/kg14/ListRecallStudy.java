@@ -14,6 +14,7 @@ import com.hellblazer.lamina.cortical.match.WmEligibility;
 import com.hellblazer.lamina.cortical.pathway.Precision;
 
 import com.hellblazer.lamina.cortical.laminart.KitSequential;
+import com.hellblazer.lamina.stats.SeedStreams;
 import com.hellblazer.lamina.stats.TestStats;
 
 import java.io.IOException;
@@ -56,7 +57,7 @@ public final class ListRecallStudy {
      * an earlier record needs the revision it was run at.
      */
     public static int[][] lists(int n, int k, long seed) {
-        return lists(n, k, new SplittableRandom(new SplittableRandom(seed).nextLong()));
+        return lists(n, k, SeedStreams.rngFromFirstDraw(seed));
     }
 
     /** The draw of {@link #lists(int, int, long)} from a stream the caller seeds: criterion (a) of RDR-103 seeds it as runs 1 to 3 did. */
@@ -181,7 +182,7 @@ public final class ListRecallStudy {
     /** An untagged chunk whose item set is none of the lists' sets, for the unlearned-chunk control; the first one in index order after a seeded start. */
     public static int controlChunk(Trained t) {
         int nc = t.chunks();
-        SplittableRandom rng = new SplittableRandom(t.seed() * 31L + 5);
+        SplittableRandom rng = SeedStreams.recallControlChunkRng(t.seed());
         int start = rng.nextInt(nc);
         for (int q = 0; q < nc; q++) {
             int j = (start + q) % nc;
@@ -268,7 +269,7 @@ public final class ListRecallStudy {
         }
         members[total] = control;
         var out = runner.run(t.frozen(), members, new ListRecall.Readout[] {new ListRecall.Readout(s.rows(t.chunks(), false), false), new ListRecall.Readout(s.rows(t.chunks(), true), false),
-                                                                      new ListRecall.Readout(s.rows(t.chunks(), false), true)}, 1000L * t.seed());
+                                                                      new ListRecall.Readout(s.rows(t.chunks(), false), true)}, SeedStreams.listRecallTrialSeed(t.seed()));
         int[][][] performed = new int[k][][], zeroM = new int[k][][], held = new int[k][][];
         boolean[] exact = new boolean[k], exactHeld = new boolean[k];
         for (int i = 0, q = 0; i < k; i++) {
@@ -395,7 +396,7 @@ public final class ListRecallStudy {
         for (int block = 1; block <= blocks && verdict == Decision.CONTINUE; block++) {
             int[] seeds = new int[draws];
             for (int q = 0; q < draws; q++) {
-                seeds[q] = seed0 + (block - 1) * draws + q;
+                seeds[q] = SeedStreams.studyBlockSeed(seed0, block - 1, draws, q);
             }
             var pool = java.util.concurrent.Executors.newFixedThreadPool(threads);
             List<java.util.concurrent.Future<String[]>> fs = new ArrayList<>();

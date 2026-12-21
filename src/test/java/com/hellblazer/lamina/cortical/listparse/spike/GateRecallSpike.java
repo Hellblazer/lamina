@@ -13,6 +13,7 @@ import com.hellblazer.lamina.cortical.listparse.ListParsePerformanceCircuit;
 import com.hellblazer.lamina.cortical.listparse.ListRecall;
 import com.hellblazer.lamina.cortical.listparse.ListStore;
 import com.hellblazer.lamina.cortical.listparse.MotorParams;
+import com.hellblazer.lamina.stats.SeedStreams;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -81,7 +82,7 @@ public final class GateRecallSpike {
         float[][] noise = new float[batch][n];
         if (noiseSd > 0f) {
             for (int b = 0; b < batch; b++) {
-                var rng = new SplittableRandom(seed + b);
+                var rng = new SplittableRandom(SeedStreams.consecutiveSeed(seed, b));
                 for (int i = 0; i < n; i++) {
                     noise[b][i] = noiseSd * (float) gaussian(rng);
                 }
@@ -92,7 +93,7 @@ public final class GateRecallSpike {
         Arrays.fill(z, 1f);
         float[] selfCoef = new float[nc];
         for (int j = 0; j < nc; j++) {
-            selfCoef[j] = Kg14Params.R * Kg14Params.D * field.chunkSize(j); // eq 6 p. 011: R D |J|, as Kg14Circuit builds it
+            selfCoef[j] = Kg14Params.R * Kg14Params.D * field.chunkSize(j); // eq 6 p. 10, self-excitation on p. 11: R D |J|, as Kg14Circuit builds it
         }
         float h2 = Kg14Params.F0 * Kg14Params.F0;
         int[][] act = new int[batch][nc];
@@ -271,7 +272,7 @@ public final class GateRecallSpike {
         members[total] = control;
         var readouts = new ListRecall.Readout[] {new ListRecall.Readout(store.rows(t.chunks(), false), false), new ListRecall.Readout(store.rows(t.chunks(), true), false),
                                                  new ListRecall.Readout(store.rows(t.chunks(), false), true)};
-        long seed = 1000L * t.seed();
+        long seed = SeedStreams.listRecallTrialSeed(t.seed());
         // the unchanged recall, for the control check
         int[][][] reference = rec.run(t.frozen(), members, readouts, seed);
         var spike = new GateRecallSpike(rec);

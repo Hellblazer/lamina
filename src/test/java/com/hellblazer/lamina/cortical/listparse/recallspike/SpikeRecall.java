@@ -9,6 +9,7 @@ import com.hellblazer.lamina.cortical.kg14.Kg14Selection;
 import com.hellblazer.lamina.cortical.listparse.ListParseDescription;
 import com.hellblazer.lamina.cortical.listparse.ListParsePerformanceCircuit;
 import com.hellblazer.lamina.cortical.listparse.ListRecall;
+import com.hellblazer.lamina.stats.SeedStreams;
 
 import java.util.Arrays;
 import java.util.SplittableRandom;
@@ -66,7 +67,7 @@ final class SpikeRecall {
         float[][] noise = new float[batch][n];
         if (r.noiseSd() > 0f) {
             for (int b = 0; b < batch; b++) {
-                var rng = new SplittableRandom(seed + b);
+                var rng = new SplittableRandom(SeedStreams.consecutiveSeed(seed, b));
                 for (int i = 0; i < n; i++) {
                     noise[b][i] = r.noiseSd() * (float) gaussian(rng);
                 }

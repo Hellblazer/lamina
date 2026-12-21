@@ -5,6 +5,7 @@ import com.hellblazer.lamina.cortical.kg14.Kg14Circuit;
 import com.hellblazer.lamina.cortical.kg14.Kg14Params;
 import com.hellblazer.lamina.cortical.kg14.Kg14Selection;
 import com.hellblazer.lamina.cortical.kg14.ListRecallStudy;
+import com.hellblazer.lamina.stats.SeedStreams;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -39,7 +40,7 @@ public final class TransferSpike {
 
     /** Ten lists, P1 L1 P2 L2 ...: all item sets distinct, so that no two lists share a chunk identity. */
     public static int[][] pairs(int n, int seed) {
-        return pairs(n, PAIRS, new SplittableRandom(seed * 1_000_003L + 12_345L)); // engineering: a hashed stream, adjacent seeds do not shift each other (lamina-lja)
+        return pairs(n, PAIRS, SeedStreams.transferSpikePairRng(seed));
     }
 
     /** {@link #pairs(int, int)} from the given stream, which the caller can go on drawing from (RDR-103's calibration draws the foils from it). */

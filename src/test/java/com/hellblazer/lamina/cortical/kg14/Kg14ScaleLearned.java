@@ -10,6 +10,7 @@ import com.hellblazer.lamina.cortical.match.SearchLearner;
 import com.hellblazer.lamina.cortical.match.WmEligibility;
 import com.hellblazer.lamina.cortical.pathway.InstarLaw;
 import com.hellblazer.lamina.cortical.pathway.Precision;
+import com.hellblazer.lamina.stats.SeedStreams;
 
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
@@ -60,7 +61,7 @@ public final class Kg14ScaleLearned {
     static final int[] CONTINUITY_SEEDS = {0, 1, 2, 3, 4};
     static final int SAMPLE4 = 500;
     static final int BATCH = 512; // engineering: members per batched readout, bounds memory at 3,609 chunks
-    static final float ALPHA = Kg14Params.LEARNING_RATE; // eq 12 p. 011, the printed rate (lamina-j3c; RDR-099 had held 1.0 on a confounded ablation)
+    static final float ALPHA = Kg14Params.LEARNING_RATE; // eq 12 p. 12 (alpha in section 7.2, p. 15), the printed rate (lamina-j3c; RDR-099 had held 1.0 on a confounded ablation)
     static final float FAST = Kg14CapabilityCalibrated.fastGain(ALPHA); // engineering: fast-commit rate alpha A = 1000 (Kg14CapabilityCalibrated.FAST_RATE), so A = 1e6 at the printed alpha
     static final double HORIZON = 300; // engineering: RDR-099 trial horizon
     static final int QUIET = 3, MAX_PASSES = 100; // RDR-099 plateau rule
@@ -94,7 +95,7 @@ public final class Kg14ScaleLearned {
 
     /** The sample's stream: depends on the field size and the draw only, so every arm meets the same lists. */
     static long sampleSeed(int n, int seed) {
-        return 800_000L + 1_000_003L * n + seed; // engineering: any fixed stream; lamina-8t0
+        return SeedStreams.kg14ScaleSampleSeed(n, seed);
     }
 
     /**

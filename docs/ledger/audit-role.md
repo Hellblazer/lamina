@@ -19,8 +19,12 @@ You approve tests, hold the selection seeds, take the confirmation draws, run ev
 commit its record. You never design a test, choose a candidate, change a scorer or read a producer's exploration
 data before your round has run.
 
-1. Approve. When a producer commits section 1 of a registration under `docs/ledger/registrations/`, read it. For each
-   test, check that its sampling unit is a unit of independence for the draws (a seed, or in a list study an item
+1. Approve. When a producer commits section 1 of a registration under `docs/ledger/registrations/`, read it.
+   Before approving, confirm that `results-paths` covers every directory
+   where the study will commit this decision's data and run records outside `docs/ledger/`. Use fresh,
+   decision-specific directories under any shared parent. Check that no earlier commit in the registration's
+   ancestry has added files under the declared directories.
+   For each test, check that its sampling unit is a unit of independence for the draws (a seed, or in a list study an item
    set) and that its null is the effect the claim states. Check that the reserved range holds at least 4 x K x
    draws-per-round positions and, in a list study, that the item sets of n items less the explored ones number at
    least 4 x K x lists-per-round. Check that no row of `docs/ledger/vault.tsv` uses the reserved range. Check
@@ -40,8 +44,9 @@ data before your round has run.
    file outside the repository that only you read, one line per round. Never commit, paste or log a seed before its
    round has run. If a seed is lost, record `void: seed lost` after the budget recheck in step 4. It counts toward K.
 
-3. Wait for section 3. Run nothing until the producer has committed section 3 (the scorer commit) and no file is
-   yet committed under the results paths. `RegistrationTest` fails the build when a result file comes first.
+3. Wait for section 3. Run nothing until the producer has committed section 3 (the scorer commit) and the results
+   directories are still unused in the Git history. Keep the commits that finalize sections 1 to 3 in the ancestry
+   of every result commit. A squash is valid only if the resulting history still proves that precedence.
 
 4. Select. Serialize rounds sharing a ledger row id across registrations and sessions, from the budget recheck
    through committing the round record. At the start of that interval, check the latest registrations and count
@@ -77,8 +82,10 @@ data before your round has run.
    round and what it ran, so separation from the producer rests on the record, not on a statement. Never commit the
    transcript itself: lamina is public. Append one
    vault row per draw (`use` confirmation, the registration id, your session, and in a list study the draw's item
-   sets, each set's items in ascending order joined by `.`, the sets joined by `;`). Append the round section to the
-   registration. List earlier rounds for the same claims, including those in other registrations, as
+   sets, each set's items in ascending order joined by `.`, the sets joined by `;`). Use the same values in the
+   run record's `item-sets` field, with one comma-separated group per draw in draws order. For other studies, omit
+   this field or write `item-sets: -`. Append the round section to
+   the registration. List earlier rounds for the same claims, including those in other registrations, as
    `<registration id>/round-<k>` with their outcomes. Run `./mvnw test -Dtest='RegistrationTest,VaultTest'`
    before you commit; both must pass.
 
@@ -117,10 +124,8 @@ says when each grader received the brief and completed the blind verdict.
 
 Local archive commits survive remote push failures. Re-run the same archive
 command to recover its transcript reference and retry the private remote.
-Use `--local-only` when preparing a local record without remote sync. An
-archive that stopped after its rows were written and before its commit leaves
-the working set dirty; the next run refuses and prints the commands that
-finish or discard it.
+Use `--local-only` when preparing a local record without remote sync. For a
+local interruption before commit, follow [Retrying an interrupted archive](#retrying-an-interrupted-archive).
 
 ## Producers' exploration
 
@@ -137,16 +142,43 @@ and run records. Use the Claude transcript's `sessionId` or the Codex `thread_id
 The run's UUID must match section 2 and differ from the producer's. Keep the
 Nexus identity on the run record. In the dual grade record, use `grading-session`
 and `grading-session-2` for the two platform UUIDs and `identity` and `identity-2`
-for their Nexus addresses. The archive check compares those UUIDs with the
+for the Nexus addresses of the coordinators who launched them. The archive check compares those UUIDs with the
 transcripts. Do not backfill an unknown legacy identifier by inference.
 
 What the identifiers show, and what they do not. The audit role's and the
 graders' UUIDs are compared with archived transcripts, so they rest on a record;
 the comparison runs only where the private database is present (`audit-archive
 check`, and the pre-push hook on that host), never in CI. The producer's
-`session-id` is compared with no transcript: it is the producer's statement, checked only for being distinct from the others. A Claude
-result-auditor dispatched as a subagent writes its coordinator's `sessionId` in
-its transcript, so `grading-session` then names the coordinating session; it
-shows that the grading was not dispatched by the producer or the audit role, and
-does not show that the grader's context was free of its coordinator's. That is
-checked by reading the transcript (ledger-grade skill, step 3).
+`session-id` is compared with no transcript: it is the producer's statement, checked only for being distinct from the others. In older Claude subagent transcripts, `sessionId` can name the coordinator.
+The fresh Claude command gives the grader its own UUID. A fresh UUID identifies the process.
+Before dispatch, check that each coordinator is independent of the producer and audit role.
+One eligible coordinator can launch both graders. For new or changed grades the build rejects
+coordinator identities matching either registered identity where known. Inspect each private
+transcript to check what the grader actually saw (ledger-grade skill, step 3).
+
+### Grading chronology and evidence
+
+Put `grade`, `grade-2` and any `grade-held` in the header before the first blank line.
+For new grades and edits to grades since `5997dfe`, record `brief-received` and `grading-finished` for the
+result-auditor and the corresponding `-2` fields for Codex. Use ISO timestamps with UTC offsets. Each finish
+must be at or after that grader's receipt of the brief. The graders may run sequentially. When grades differ
+or the user chooses another grade, put a `Reason:` line in the grade held section. The coordinator checks
+the timestamps and explanation against the original evidence and the user's decision.
+
+`LedgerSessionTest` checks that `grading-record-2` points to this round's nonempty Codex record in the same
+directory. The chronology exception covers only unchanged grades in the snapshot. The separate session ID
+check still uses `bae5b3b`. An edit to an older record requires real identifiers. Do not invent missing times
+or identifiers. Record a gap and obtain evidence before revising the record.
+
+### Retrying an interrupted archive
+
+Repeat the same archive command with the original filename, bytes and metadata. In an embedded private
+database the retry can finish a pending commit when the transcript and its complete line index account for
+the entire working change. The staging area must match either HEAD or the working data. Recovery checks
+both database states in one transaction before committing. A partial index, a first-time schema change,
+a merge, a connected SQL server or any unrelated work requires inspection. If the check refuses to proceed,
+inspect the private database with `dolt status` and keep the existing changes intact.
+
+Run `python3 -B -m unittest discover -s scripts -p 'test_*.py'` to exercise the scripts offline. The tests use
+temporary repositories, synthetic evidence and stand-in model commands. Install Dolt and Beads to include
+their integration checks.

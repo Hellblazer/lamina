@@ -14,6 +14,8 @@ import java.util.concurrent.Future;
 import java.util.function.IntFunction;
 
 import com.hellblazer.lamina.cortical.laminart.KitSequential;
+import com.hellblazer.lamina.stats.SeedStreams;
+import com.hellblazer.lamina.stats.TestStats;
 
 /**
  * cARTWORD capability harness (lamina-1eg). The declarations are in docs/cartword/capability/README.md and were
@@ -207,10 +209,7 @@ public final class CartwordCapability {
     static final String ONLY = System.getProperty("cw.only", "");
 
     static long seedFor(String test, int i) {
-        long h = 0xcbf29ce484222325L;
-        for (char ch : (test + SALT).toCharArray()) h = (h ^ ch) * 0x100000001b3L;
-        h = (h ^ i) * 0x100000001b3L;
-        return new SplittableRandom(h).nextLong();
+        return SeedStreams.seed(test + SALT, i);
     }
 
     static int ms(SplittableRandom r, int lo, int hi) {
@@ -375,10 +374,9 @@ public final class CartwordCapability {
     static double[] wilson(int k, int n) { return wilson(k, n, Z); }
 
     static double[] wilson(int k, int n, double z) {
-        double p = (double) k / n, z2 = z * z;
-        double d = 1 + z2 / n, c = (p + z2 / (2 * n)) / d;
-        double h = z * Math.sqrt(p * (1 - p) / n + z2 / (4.0 * n * n)) / d;
-        return new double[] {Math.max(0, c - h), Math.min(1, c + h)};
+        if (n == 0) return new double[] {Double.NaN, Double.NaN};
+        var interval = TestStats.wilson(k, n, z);
+        return new double[] {interval.lo(), interval.hi()};
     }
 
     /** A scored claim: a trial generator and a per-trial pass rule over rounds of members. */

@@ -34,6 +34,46 @@ class CartwordCapabilityTest {
     }
 
     @Test
+    void wilsonMatchesLegacyBitsAtFixedAndSequentialLooks() {
+        for (int n : new int[] {1, 25, 50, 100, 400}) {
+            for (int k : new int[] {0, n / 2, n - 1, n}) {
+                assertWilsonBits(legacyWilson(k, n, 1.96), CartwordCapability.wilson(k, n), k, n, 1.96);
+                for (double z : CartwordCapability.looks(25)) {
+                    assertWilsonBits(legacyWilson(k, n, z), CartwordCapability.wilson(k, n, z), k, n, z);
+                }
+            }
+        }
+        for (double bound : CartwordCapability.wilson(0, 0)) assertTrue(Double.isNaN(bound));
+    }
+
+    private static double[] legacyWilson(int k, int n, double z) {
+        double p = (double) k / n, z2 = z * z;
+        double d = 1 + z2 / n, c = (p + z2 / (2 * n)) / d;
+        double h = z * Math.sqrt(p * (1 - p) / n + z2 / (4.0 * n * n)) / d;
+        return new double[] {Math.max(0, c - h), Math.min(1, c + h)};
+    }
+
+    private static void assertWilsonBits(double[] expected, double[] actual, int k, int n, double z) {
+        assertArrayEquals(new long[] {Double.doubleToRawLongBits(expected[0]), Double.doubleToRawLongBits(expected[1])},
+                          new long[] {Double.doubleToRawLongBits(actual[0]), Double.doubleToRawLongBits(actual[1])},
+                          "Wilson bounds for " + k + "/" + n + ", z=" + z);
+    }
+
+    @Test
+    void trialSeedsMatchLegacyNameAndSaltMixing() {
+        String salt = System.getProperty("cw.salt", "");
+        for (String test : List.of("", "W1", "W2RANDOM", "W3DET", "répétition")) {
+            for (int index : new int[] {Integer.MIN_VALUE, -1, 0, 7, 399, Integer.MAX_VALUE}) {
+                long h = 0xcbf29ce484222325L;
+                for (char ch : (test + salt).toCharArray()) h = (h ^ ch) * 0x100000001b3L;
+                h = (h ^ index) * 0x100000001b3L;
+                long expected = new java.util.SplittableRandom(h).nextLong();
+                assertEquals(expected, CartwordCapability.seedFor(test, index), test + " at " + index);
+            }
+        }
+    }
+
+    @Test
     void trialsAreDrawnByIndexSoALongerRunContainsAShorterOne() {
         CartwordCapability.Trial[] a = CartwordCapability.draw("W2RANDOM", 0, 8, (r, i) -> CartwordCapability.word(r, i % 2, CartwordCapability.Noise.RANDOM, false, 0));
         CartwordCapability.Trial[] b = CartwordCapability.draw("W2RANDOM", 4, 8, (r, i) -> CartwordCapability.word(r, i % 2, CartwordCapability.Noise.RANDOM, false, 0));

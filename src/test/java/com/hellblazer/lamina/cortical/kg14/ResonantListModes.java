@@ -6,6 +6,7 @@ import com.hellblazer.lamina.cortical.listparse.ListRecall;
 import com.hellblazer.lamina.cortical.listparse.ListStore;
 import com.hellblazer.lamina.cortical.listparse.ResonantList;
 import com.hellblazer.lamina.cortical.listparse.spike.ModulatoryStoreSpike;
+import com.hellblazer.lamina.stats.SeedStreams;
 import com.hellblazer.lamina.stats.TestStats;
 
 import java.io.ByteArrayOutputStream;
@@ -190,7 +191,7 @@ final class ResonantListModes {
                 List<Future<String>> fs = new ArrayList<>();
                 int[] seeds = new int[draws];
                 for (int q = 0; q < draws; q++) {
-                    seeds[q] = seed0 + (block - 1) * draws + q;
+                    seeds[q] = SeedStreams.studyBlockSeed(seed0, block - 1, draws, q);
                     int seed = seeds[q];
                     fs.add(log.has(seed) ? null : pool.submit(() -> draw.apply(seed)));
                 }
@@ -210,7 +211,7 @@ final class ResonantListModes {
             if (block == 1) {
                 firstBlock(out, (System.nanoTime() - t0) / 1e9);
             }
-            Look look = judge.judge(log.table(seed0 + block * draws), block);
+            Look look = judge.judge(log.table(SeedStreams.studyBlockSeed(seed0, block, draws, 0)), block);
             verdict = look.decision();
             note(out, look.text());
         }
@@ -619,7 +620,7 @@ final class ResonantListModes {
     // ------------------------------------------------------------------ calibrate
 
     /**
-     * Lists recognized through the loop feed, read two ways on one run: {@code [0]} the settled chunk, the largest chunk above .2 ten time units after the presentation
+     * Lists recognized for the calibration through the loop feed, read two ways on one run: {@code [0]} the settled chunk, the largest chunk above .2 ten time units after the presentation
      * ends and carrying the list's identity (this RDR's measure, README "g_X sweep"); {@code [1]} the first crossing, the largest chunk at the first step above .2
      * (RDR-102's measure, 71 of 80 for STORE 2's x; lamina-gxc).
      */
@@ -634,7 +635,7 @@ final class ResonantListModes {
 
     /** {@link #recognized} per list: {@code [list][{settled, first crossing}]}, each 0 or 1. */
     static int[][] recognizedLists(ListRecallStudy.Trained t, ResonantList rl, int spu) {
-        var both = rl.settleBoth(t.frozen(), t.lists(), spu);
+        var both = rl.settleBothForCalibration(t.frozen(), t.lists(), spu);
         int[][] out = new int[t.lists().length][2];
         for (int i = 0; i < t.lists().length; i++) {
             var rd = both.settled()[i];
@@ -693,16 +694,26 @@ final class ResonantListModes {
      * recognizes none the check is vacuous and is T0, not a pass.
      */
     static boolean heldOutPasses(int throughGain, int throughX) {
+        return recognizesAtLeastHalf(throughGain, throughX);
+    }
+
+    private static void requireComparator(int throughX, String draws) {
         if (throughX <= 0) {
-            throw new ControlFailure("calibrate control: STORE 2's x recognizes no list of the held-out draws, so \"at least half of them\" is vacuous; no outcome is read");
+            throw new ControlFailure("calibrate control: STORE 2's x recognizes no list of the " + draws
+                                     + " draws, so \"at least half of them\" is vacuous; no outcome is read");
         }
-        return 2 * throughGain >= throughX;
+    }
+
+    static boolean recognizesAtLeastHalf(int throughGain, int throughX) {
+        requireComparator(throughX, "comparison");
+        return 2L * throughGain >= throughX;
     }
 
     /**
      * The g_X sweep and its held-out check (README rows "g_X sweep" and "g_X held-out check"): seeds 11 to 18 (lists from run 3's unhashed stream, the stream of the records the RDR
      * cites; lamina-usq), g = .0845 x {1/64 ... 8} with the loop feed (bottom-up sum and feedforward off-surround, gates off), the g with
-     * the most lists recognized (ties to the smaller); then {@code held} draws recognition only against STORE 2's x on the same draws. Control, before the sweep: at
+     * the most lists recognized (ties to the smaller). A sweep below half of STORE 2's settled recognition stops Phase 3; otherwise {@code held}
+     * draws check the chosen gain against STORE 2's x on the same draws. Control, before the sweep: at
      * g = 0 no list is recognized (the reading is not vacuous). Writes {@code sweep.tsv} and {@code calibrate.txt}; the chosen gain is in {@code gx.txt} only when the
      * check passes, and the run is then the Phase 3 calibration, not this bead's.
      */
@@ -717,8 +728,16 @@ final class ResonantListModes {
     /** The calibration record and whether the held-out check passed. */
     record Calibration(String text, boolean passed) {}
 
-    /** The held-out check failed: Phase 3 stops. The process exits nonzero, as for a control, and the record is written first. */
-    static final class HeldOutFailed extends ControlFailure {
+    /** A valid negative result stops Phase 3 for RDR revision. Both checks write the record first. */
+    abstract static class CalibrationStop extends ControlFailure {
+        CalibrationStop(String m) { super(m); }
+    }
+
+    static final class SweepFailed extends CalibrationStop {
+        SweepFailed(String m) { super(m); }
+    }
+
+    static final class HeldOutFailed extends CalibrationStop {
         HeldOutFailed(String m) { super(m); }
     }
 
@@ -783,9 +802,9 @@ final class ResonantListModes {
                 xrows.append(String.format(Locale.ROOT, "held-out\t%d\t%d\t%d\t%d%n", t.seed(), t.lists().length, x[0], x[1]));
             }
             Files.writeString(out.resolve("x.tsv"), xrows.toString());
-            if (xHeld[0] == 0) {
-                heldOutPasses(0, 0); // T0 before the sweep is read
-            }
+            // Both comparisons need a nonempty reference before any outcome is read.
+            requireComparator(xSweep[0], "sweep");
+            requireComparator(xHeld[0], "held-out");
             List<int[][]> drawnLists = new ArrayList<>();
             for (var t : draws) {
                 drawnLists.add(t.lists());
@@ -833,6 +852,16 @@ final class ResonantListModes {
             int best = Arrays.stream(totals).max().orElse(-1);
             Files.writeString(out.resolve("sweep.tsv"), tsv.toString());
             Files.writeString(out.resolve("sweep-lists.tsv"), listRows.toString());
+            int bestFirst = firsts[java.util.stream.IntStream.range(0, gains.length).filter(q -> gains[q] == bestG).findFirst().getAsInt()];
+            String sweepText = String.format(Locale.ROOT, "swept %s (%s); STORE 2's x on the sweep draws recognizes %d of %d settled, %d first crossing; chosen g_X %.6g with %d recognized settled (%d first crossing)",
+                                             Arrays.toString(seeds), distinctLists, xSweep[0], sweepLists, xSweep[1], bestG, best, bestFirst);
+            if (!recognizesAtLeastHalf(best, xSweep[0])) {
+                String stop = sweepText + "; sweep below half of x settled: Phase 3 stops and the RDR is revised";
+                Files.deleteIfExists(out.resolve("heldout.tsv"));
+                Files.deleteIfExists(out.resolve("heldout-lists.tsv"));
+                Files.writeString(out.resolve("calibrate.txt"), stop + "\n");
+                throw new SweepFailed(stop);
+            }
             int[] heldX = new int[2];
             StringBuilder hrows = new StringBuilder("seed\tlists\tX_settled\tX_first_crossing\tx_settled\tx_first_crossing\tdistinct_lists\n");
             StringBuilder hlists = new StringBuilder(LIST_ROWS_HEADER).append('\n');
@@ -853,10 +882,8 @@ final class ResonantListModes {
             Files.writeString(out.resolve("heldout.tsv"), hrows.toString());
             Files.writeString(out.resolve("heldout-lists.tsv"), hlists.toString());
             boolean pass = heldPass(heldX, xHeld); // "at least half of the lists that STORE 2's x recognizes", read the same way: the settled chunk
-            String text = String.format(Locale.ROOT, "swept %s (%s); STORE 2's x on the sweep draws recognizes %d of %d settled, %d first crossing; chosen g_X %.6g with %d recognized settled (%d first crossing); "
-                                                     + "held-out seeds %s: %d of %d lists recognized through X settled (%d first crossing), %d through x settled (%d first crossing); at least half of x settled: %s",
-                                        Arrays.toString(seeds), distinctLists, xSweep[0], sweepLists, xSweep[1], bestG, best, firsts[java.util.stream.IntStream.range(0, gains.length).filter(q -> gains[q] == bestG).findFirst().getAsInt()],
-                                        Arrays.toString(held), heldX[0], heldLists, heldX[1], xHeld[0], xHeld[1], pass ? "yes" : "NO, Phase 3 stops and the RDR is revised");
+            String text = sweepText + String.format(Locale.ROOT, "; held-out seeds %s: %d of %d lists recognized through X settled (%d first crossing), %d through x settled (%d first crossing); at least half of x settled: %s",
+                                                   Arrays.toString(held), heldX[0], heldLists, heldX[1], xHeld[0], xHeld[1], pass ? "yes" : "NO, Phase 3 stops and the RDR is revised");
             Files.writeString(out.resolve("calibrate.txt"), text + "\n");
             if (pass) {
                 Files.writeString(out.resolve("gx.txt"), String.format(Locale.ROOT, "%.6g%n", bestG));

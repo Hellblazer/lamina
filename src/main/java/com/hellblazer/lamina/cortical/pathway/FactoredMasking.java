@@ -3,7 +3,7 @@ package com.hellblazer.lamina.cortical.pathway;
 
 /**
  * Masking-field inhibition computed from chunk membership instead of an explicit kernel. The normalized sum appears in
- * cARTWORD eq 17 (p. 455) and KG14 eq 6.
+ * cARTWORD eq 17 (pp. 454–455) and KG14 eq 6.
  * With g_K the term at chunk K, the dense sum Σ_K g_K |K| (1 + |K∩J|) equals T + Σ_{i∈J} u_i, where
  * T = Σ_K g_K |K| and u_i = Σ_{K∋i} g_K |K|. When the sum excludes K = J (OR-7) the term g_J |J| (1 + |J|)
  * is subtracted. The normalizer D_J is the same sum with every g = 1, an exact integer. The cost is

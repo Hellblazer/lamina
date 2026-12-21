@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package com.hellblazer.lamina.cortical.kg14;
 
+import com.hellblazer.lamina.stats.SeedStreams;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -36,13 +38,17 @@ public final class ResonantListStudy {
         void run() throws Exception;
     }
 
-    /** 0, or 1 after a control failure (T0) or a failed held-out check (STOP), with the reason on stderr: {@code main} exits with it. */
+    /** 0, or 1 after a control failure (T0) or a sweep or held-out miss (STOP), with the reason on stderr: {@code main} exits with it. */
     static int exitCode(Body body) throws Exception {
+        return exitCode(body, System.err);
+    }
+
+    static int exitCode(Body body, java.io.PrintStream err) throws Exception {
         try {
             body.run();
             return 0;
         } catch (ResonantListModes.ControlFailure e) {
-            System.err.println((e instanceof ResonantListModes.HeldOutFailed ? "STOP: " : "T0: ") + e.getMessage());
+            err.println((e instanceof ResonantListModes.CalibrationStop ? "STOP: " : "T0: ") + e.getMessage());
             return 1;
         }
     }
@@ -59,7 +65,7 @@ public final class ResonantListStudy {
      * run 3. {@code docs/list-store-recall/run3/draws.tsv} records seeds 100 to 102 of it.
      */
     public static int[][] listsOfRun3(int n, int k, long seed) {
-        return ListRecallStudy.lists(n, k, new SplittableRandom(seed * 0x9E3779B97F4A7C15L + 17)); // the generator's own gamma, as the record was made
+        return ListRecallStudy.lists(n, k, SeedStreams.recallRun3ListRng(seed));
     }
 
     // ------------------------------------------------------------------ the prefix-pair draw
@@ -78,7 +84,7 @@ public final class ResonantListStudy {
      * stream, last (lamina-uii.1.4.6): a foil shifts no pair and no training list.
      */
     public static PrefixDraw prefixPairs(int n, int pairs, long seed) {
-        var rng = new SplittableRandom(new SplittableRandom(seed).nextLong()); // the stream of ListRecallStudy.lists
+        var rng = SeedStreams.rngFromFirstDraw(seed); // the stream of ListRecallStudy.lists
         int[][] lists = drawPairs(n, pairs, rng);
         int[][] prefixes = new int[pairs][];
         int[] foils = new int[pairs];
@@ -97,7 +103,7 @@ public final class ResonantListStudy {
      * stream, last, one draw per pair, as {@link #prefixPairs}.
      */
     public static PrefixDraw spikeCPairs(int n, int pairs, int seed) {
-        var rng = new SplittableRandom(seed * 1_000_003L + 12_345L); // the stream of TransferSpike.pairs
+        var rng = SeedStreams.transferSpikePairRng(seed);
         int[][] lists = com.hellblazer.lamina.cortical.kg14.spike.TransferSpike.pairs(n, pairs, rng);
         int[][] prefixes = new int[pairs][];
         int[] foils = new int[pairs];

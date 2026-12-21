@@ -5,9 +5,10 @@ registration id (RDR-106, Technical Design item 1). This file is the template an
 this preamble and the comments, and fill in the sections in order. The file is append-only: each commit of it
 begins with the whole previous version. `RegistrationTest` checks every file here in the default build.
 
-Sections 1 to 3 must each be committed in a commit that strictly precedes the first commit that adds a file under
-the results paths: an ancestor of it, and not the same commit. Commit section 1 before any run the decision will
-rest on, section 2 before the scorer exists, and section 3 before any result file.
+The commits that finalize sections 1 to 3 must be strict Git ancestors of every commit adding a file under the
+results paths. Commit section 1 before any run the decision will rest on, section 2 before the scorer exists,
+and section 3 before any result file. Use fresh, decision-specific results directories that cover the outputs the
+study will commit. A squash must preserve enough ancestry to prove that the sections were committed first.
 
 Every field is one `key: value` line with a non-blank value, and a key is given once per section; only `claim` and
 `approval` repeat, one line per candidate. The three list-study keys are given together or not at all.
@@ -18,7 +19,7 @@ session: <the producer's session name>
 session-id: <producer's actual Claude sessionId or Codex thread_id UUID>
 identity: <producer's Nexus identity, i and digits>
 code-commit: <commit of the code the runs use>
-results-paths: <comma-separated directories where the decision's data and run records will be committed>
+results-paths: <comma-separated repository-relative directories without . or .. components for this decision's data and run records outside docs/ledger/>
 claim: <candidate id> | <count, figure-match, negative-seeded or mechanism> | <the claim in one sentence> | null <the effect the claim states, e.g. p <= 0.5> | <ledger row id>
 configurations: <every configuration to be tried: readouts, delays, arms, parameter points>
 alpha: <decision-level alpha, e.g. 0.05>
@@ -27,6 +28,7 @@ k: <maximum number of confirmation rounds, K>
 draws-per-round: <draws taken from the reserved range per round>
 power: <power of each round's test at alpha/K for the stated effect, and how it was computed>
 reserved-range: generator=<generator> derivation=<derivation> positions=<from>-<to>
+<!-- The inclusive range can hold up to 1,000,000 positions. -->
 n: <list studies only: the number of items>
 lists-per-round: <list studies only: lists per round>
 explored-item-sets: <list studies only: how many item sets of n items the study's exploration has used>
@@ -87,7 +89,7 @@ host: <the lab host, its architecture (uname -m) and the Java version (java -ver
 scorer-commit: <as section 3>
 seed: <this round's selection seed, lowercase hex, at least 32 digits; no other round's seed>
 draws: <the positions taken from the reserved range, comma-separated, in the order the selection took them; draws-per-round of them>
-item-sets: <list studies: the item sets of the lists run>
+item-sets: <list studies: one vault item_sets value per draw, in draws order, separated by commas, e.g. 0.2;3.4, 1.5. Other studies omit the field or write a single dash (-)>
 outcome: <pass or fail per candidate, with the test statistic and p-value>
 (identity, model, run-head and host are absent from records written before 2026-12-17)
 log: docs/ledger/confirmations/<id>/round-<k>-lab-remote.log (a file under this directory may show round k's seed only if its name begins round-<k>-)
