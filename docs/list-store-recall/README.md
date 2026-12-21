@@ -3,6 +3,18 @@
 Declared 2026-12-12, before any scored run of the bar. Bead `lamina-qio`. Design of record: T2 `lamina/design-list-store-recall` (draft 3).
 The RDR is `docs/rdr/RDR-102-list-store-and-recall.md`. Equation numbers of G08 are those of its TR-08-002 manuscript, as in the code (`ListParseParams.java` line 51) and RDR-099: eq 3 the layer 6 equation with the read-back term, eq 4 f1, eq 6 the instar, eq 7 f2, eq 8 the outstar.
 
+## Reproducing the mean and endpoint comparison
+
+[The 14 rows for lists of length 2 to 5](mean-and-endpoint.tsv) were committed in `598b185` for ledger row
+`r102-05`. The test samples the production layer 6 activity at 2,000 steps per time unit and compares the stored
+weights with the time mean and the periodic endpoint at a2 = 1. To reproduce the table from the repository root,
+run the following commands.
+
+```sh
+./mvnw test -Dtest=ListStoreTest#theMeanAndTheEndpointOfListsOfTwoToFiveItems -Dliststore.out=target/mean-and-endpoint.tsv
+cmp target/mean-and-endpoint.tsv docs/list-store-recall/mean-and-endpoint.tsv
+```
+
 ## Question
 
 The circuit sees a set of lists. Later, with working memory empty and only a list's chunk cued, does it perform that list, in order, through

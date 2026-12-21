@@ -143,15 +143,28 @@ def render(record):
     """One JSONL record as (kind, tool, text): Claude Code session and agent records, Codex exec events, else raw."""
     try:
         d = json.loads(record)
-    except ValueError:
-        return "raw", "", clip(record)
+        if isinstance(d, dict):
+            fields = render_event(d)
+            # An escaped lone surrogate decodes but cannot be sent to the UTF-8 index.
+            for field in fields:
+                field.encode("utf-8")
+            return fields
+    except (ValueError, TypeError, AttributeError, RecursionError):
+        # Unrecognized event shapes still get an addressable row with their original text.
+        pass
+    return "raw", "", clip(record)
+
+
+def render_event(d):
     t = d.get("type", "")
     if t in ("user", "assistant") and isinstance(d.get("message"), dict):
         content = d["message"].get("content")
         if isinstance(content, str):
             return t + "-text", "", clip(content)
         kinds, tools, parts = [], [], []
-        for c in content or []:
+        if not isinstance(content, list):
+            raise ValueError("unsupported message content")
+        for c in content:
             ct = c.get("type", "")
             kinds.append(ct)
             if ct == "text":
@@ -287,6 +300,22 @@ def reindex(a):
 LINE = re.compile(r"^transcript: ([0-9a-f]{64}) dolt:([0-9a-v]{32}) (\S+) (\S+)\s*$")
 
 
+def legacy_record(root, file):
+    """Match LedgerSessionTest: only unchanged records from this fixed tree predate session IDs."""
+    path = file.relative_to(root).as_posix()
+    git = ["git", "-C", str(root)]
+    snapshot = "bae5b3b"
+    paths = subprocess.check_output([*git, "ls-tree", "-r", "--name-only", snapshot, "--", path], text=True)
+    if path not in paths.splitlines():
+        return False
+    original = subprocess.check_output([*git, "show", f"{snapshot}:{path}"], text=True)
+    # Both reads normalize CRLF/CR to LF. Java String.lines ignores one final
+    # terminator but preserves U+2028 and other Unicode separators as data.
+    def lines(text):
+        return text.removesuffix("\n").split("\n") if text else []
+    return lines(original) == lines(file.read_text(encoding="utf-8"))
+
+
 def check(a):
     root = Path(subprocess.run(["git", "-C", str(Path(__file__).parent), "rev-parse", "--show-toplevel"],
                                capture_output=True, text=True, check=True).stdout.strip())
@@ -349,9 +378,8 @@ def check(a):
             if not m or m.group(1) not in stored:
                 continue
             sha, role = m.group(1), m.group(3)
-            if not any(line.startswith(key + ":") for key in ("session-id", "grading-session", "grading-session-2")
-                       for line in f.read_text().split("\n\n", 1)[0].splitlines()):
-                break  # Legacy record. The public check prevents adding new records without IDs.
+            if legacy_record(root, f):
+                break
             data = bytes.fromhex(query(f"select hex(transcript) from transcripts where sha256 = '{sha}'")[0])
             error = check_session(f, role, data)
             if error:

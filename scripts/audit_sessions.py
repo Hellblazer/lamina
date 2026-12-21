@@ -13,7 +13,7 @@ def session_ids(data):
     for line in data.split(b"\n"):
         try:
             row = json.loads(line)
-        except (ValueError, UnicodeError):
+        except (ValueError, RecursionError):
             continue
         if not isinstance(row, dict):
             continue
@@ -31,10 +31,13 @@ def check_session(file, role, data):
              "codex-call": "grading-session-2"}.get(role)
     if not field:
         return None
-    header = file.read_text(encoding="utf-8").split("\n\n", 1)[0]
-    declared = re.findall(rf"^{field}: (\S+)\s*$", header, re.MULTILINE)
-    if not declared:
-        return None  # LedgerSessionTest enforces the fixed boundary for legacy records.
+    declared = []
+    # Match LedgerSessionTest.readFields. A whitespace-only line ends the header.
+    for line in file.read_text(encoding="utf-8").split("\n"):
+        if not line.strip():
+            break
+        if line.startswith(field + ": "):
+            declared.append(line[len(field) + 2:].strip())
     if len(declared) != 1 or not SESSION.fullmatch(declared[0]):
         return f"{field} must name exactly one platform session UUID"
     ids = session_ids(data)

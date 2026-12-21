@@ -41,7 +41,7 @@ deterministic; blank for rows graded before RDR-106), `registration`, `run_recor
 
 ## What the grades show
 
-The area tables below hold 176 rows: 11 A, 79 B, 29 C, 39 D and 18 E.
+The 176 rows in [the ledger](ledger.tsv) comprise 11 A, 80 B, 29 C, 39 D and 17 E.
 
 Six faults recur across the areas.
 
