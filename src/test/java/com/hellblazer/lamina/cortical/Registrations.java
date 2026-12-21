@@ -2,8 +2,10 @@
 package com.hellblazer.lamina.cortical;
 
 import java.io.IOException;
+import java.math.BigInteger;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.nio.file.InvalidPathException;
 import java.nio.file.Path;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
@@ -38,6 +40,10 @@ final class Registrations {
     static final Pattern ROUND = Pattern.compile("## Round (\\d+)"), FIELD = Pattern.compile("([a-z0-9-]+): (.*\\S.*)"),
             RANGE = Pattern.compile("generator=(\\S+) derivation=(\\S+) positions=(\\d+)-(\\d+)"), HEX = Pattern.compile("[0-9a-fA-F]{32,}");
     static final String ID = "[a-z0-9][a-z0-9-]*";
+    private static final Pattern ROUND_HASH = Pattern.compile("round-(\\d+)-hash");
+
+    // Fisher-Yates materializes the whole permutation, regardless of the number of draws.
+    private static final int MAX_SELECTION_POSITIONS = 1_000_000;
 
     private Registrations() {}
 
@@ -69,12 +75,12 @@ final class Registrations {
 
         Integer n() {
             String v = one(S1, "n");
-            return v == null || !v.matches("[1-9]\\d*") ? null : Integer.valueOf(v);
+            return v == null || !v.matches("[1-9]\\d*") ? null : intOrNull(v);
         }
 
         Integer k() {
             String v = one(S1, "k");
-            return v == null || !v.matches("[1-9]\\d*") ? null : Integer.valueOf(v);
+            return v == null || !v.matches("[1-9]\\d*") ? null : intOrNull(v);
         }
 
         Range range() {
@@ -83,7 +89,14 @@ final class Registrations {
                 return null;
             }
             Matcher m = RANGE.matcher(v);
-            return m.matches() ? new Range(m.group(1), m.group(2), Long.parseLong(m.group(3)), Long.parseLong(m.group(4))) : null;
+            if (!m.matches()) {
+                return null;
+            }
+            try {
+                return new Range(m.group(1), m.group(2), Long.parseLong(m.group(3)), Long.parseLong(m.group(4)));
+            } catch (NumberFormatException e) {
+                return null;
+            }
         }
 
         int rounds() {
@@ -175,6 +188,9 @@ final class Registrations {
         for (String line : text.split("\n", -1)) {
             if (comment || line.strip().startsWith("<!--")) {
                 comment = !line.contains("-->");
+                if (body != null) {
+                    body.append(line).append('\n');
+                }
                 continue;
             }
             if (line.startsWith("##")) {
@@ -214,14 +230,11 @@ final class Registrations {
     }
 
     /** The number of item sets of a list study over {@code n} items: lists of 2 to 5 items (ListRecallStudy line 69), so the sum of C(n, 2..5). */
-    static long itemSetUniverse(int n) {
-        long sum = 0;
-        for (int k = 2; k <= 5; k++) {
-            long c = 1;
-            for (int i = 0; i < k; i++) {
-                c = c * (n - i) / (i + 1);
-            }
-            sum += n >= k ? c : 0;
+    static BigInteger itemSetUniverse(int n) {
+        BigInteger sum = BigInteger.ZERO, combinations = BigInteger.ONE;
+        for (int k = 1; k <= Math.min(n, 5); k++) {
+            combinations = combinations.multiply(BigInteger.valueOf(n - k + 1L)).divide(BigInteger.valueOf(k));
+            if (k >= 2) sum = sum.add(combinations);
         }
         return sum;
     }
@@ -240,6 +253,9 @@ final class Registrations {
      * unsigned long. The audit role takes positions in this order, skipping those its rules skip, so a round's draws are a subsequence of it.
      */
     static List<Long> selectionOrder(String seed, long from, long to) {
+        if (!selectionRangeSupported(from, to)) {
+            throw new IllegalArgumentException("selection requires 1 to " + MAX_SELECTION_POSITIONS + " non-negative positions");
+        }
         var rng = new SplittableRandom(Long.parseUnsignedLong(seed.substring(0, 16), 16));
         long[] p = new long[(int) (to - from + 1)];
         for (int i = 0; i < p.length; i++) {
@@ -251,11 +267,23 @@ final class Registrations {
             p[i] = p[j];
             p[j] = t;
         }
-        var out = new ArrayList<Long>();
+        var out = new ArrayList<Long>(p.length);
         for (long x : p) {
             out.add(x);
         }
         return out;
+    }
+
+    private static boolean selectionRangeSupported(long from, long to) {
+        return from >= 0 && to >= from && to - from < MAX_SELECTION_POSITIONS;
+    }
+
+    private static Integer intOrNull(String digits) {
+        try {
+            return Integer.valueOf(digits);
+        } catch (NumberFormatException e) {
+            return null;
+        }
     }
 
     /** The positions of a run record's {@code draws} line, in order, or null when the line does not parse. */
@@ -263,7 +291,11 @@ final class Registrations {
         if (line == null || !line.matches("\\d+(\\s*,\\s*\\d+)*")) {
             return null;
         }
-        return Stream.of(line.split("\\s*,\\s*")).map(Long::valueOf).toList();
+        try {
+            return Stream.of(line.split("\\s*,\\s*")).map(Long::valueOf).toList();
+        } catch (NumberFormatException e) {
+            return null;
+        }
     }
 
     /** The parsed run record of round {@code i}, or null when the round is void or its record is missing. */
@@ -439,12 +471,9 @@ final class Registrations {
                 out.add("section 1 has no " + key);
             }
         }
-        String paths = r.one(S1, "results-paths");
-        if (paths != null) {
-            for (String p : paths.split("\\s*,\\s*")) {
-                if (p.isBlank() || p.startsWith("/") || p.contains("..") || p.startsWith("docs/ledger")) {
-                    out.add("results path \"" + p + "\" is not a directory inside the repository outside docs/ledger");
-                }
+        for (String dir : resultsPaths(r)) {
+            if (!validResultsPath(dir)) {
+                out.add("results path \"" + dir + "\" is not a directory inside the repository outside docs/ledger");
             }
         }
         var claims = r.all(S1, "claim");
@@ -476,21 +505,28 @@ final class Registrations {
         }
         Integer k = r.k();
         String drawsText = r.one(S1, "draws-per-round");
+        boolean validDraws = drawsText != null && drawsText.matches("[1-9]\\d*");
         if (r.one(S1, "k") != null && k == null) {
             out.add("k is not a positive integer: " + r.one(S1, "k"));
         }
-        if (drawsText != null && !drawsText.matches("[1-9]\\d*")) {
+        if (drawsText != null && !validDraws) {
             out.add("draws-per-round is not a positive integer: " + drawsText);
         }
         Range range = r.range();
         if (r.one(S1, "reserved-range") != null && range == null) {
             out.add("reserved-range is not \"generator=<g> derivation=<d> positions=<from>-<to>\"");
         }
-        if (range != null && range.to() < range.from()) {
-            out.add("reserved range ends before it starts");
-        }
-        if (k != null && range != null && drawsText != null && drawsText.matches("[1-9]\\d*") && range.size() < 4L * k * Long.parseLong(drawsText)) {
-            out.add("reserved range holds " + range.size() + " draws, fewer than 4 x K x draws per round = " + 4L * k * Long.parseLong(drawsText));
+        if (range != null) {
+            if (range.to() < range.from()) {
+                out.add("reserved range ends before it starts");
+            } else if (!selectionRangeSupported(range.from(), range.to())) {
+                out.add("reserved range exceeds the selection limit of " + MAX_SELECTION_POSITIONS + " positions");
+            } else if (k != null && validDraws) {
+                BigInteger required = new BigInteger(drawsText).multiply(BigInteger.valueOf(4L * k));
+                if (required.compareTo(BigInteger.valueOf(range.size())) > 0) {
+                    out.add("reserved range holds " + range.size() + " draws, fewer than 4 x K x draws per round = " + required);
+                }
+            }
         }
         var listKeys = List.of("n", "lists-per-round", "explored-item-sets");
         long given = listKeys.stream().filter(key -> r.one(S1, key) != null).count();
@@ -501,9 +537,10 @@ final class Registrations {
             if (r.n() == null || !lists.matches("[1-9]\\d*") || !explored.matches("\\d+")) {
                 out.add("n, lists-per-round and explored-item-sets must be integers");
             } else if (k != null) {
-                long left = itemSetUniverse(r.n()) - Long.parseLong(explored);
-                if (left < 4L * k * Long.parseLong(lists)) {
-                    out.add("n = " + r.n() + " leaves " + left + " unexplored item sets, fewer than 4 x K x lists per round = " + 4L * k * Long.parseLong(lists));
+                BigInteger left = itemSetUniverse(r.n()).subtract(new BigInteger(explored));
+                BigInteger required = new BigInteger(lists).multiply(BigInteger.valueOf(4L * k));
+                if (left.compareTo(required) < 0) {
+                    out.add("n = " + r.n() + " leaves " + left + " unexplored item sets, fewer than 4 x K x lists per round = " + required);
                 }
             }
         }
@@ -547,21 +584,53 @@ final class Registrations {
         if (k == null) {
             return;
         }
+        var hashes = roundHashes(r, k, out);
         var seen = new HashSet<String>();
-        for (int i = 1; i <= k; i++) {
-            String h = r.one(S2, "round-" + i + "-hash");
-            if (h == null || !h.matches("[0-9a-f]{64}")) {
-                out.add("section 2 round-" + i + "-hash is missing or not 64 lowercase hex digits");
-            } else if (!seen.add(h)) {
-                out.add("section 2 round-" + i + "-hash repeats an earlier round's hash");
+        long next = 1;
+        for (var entry : hashes.entrySet()) {
+            int round = entry.getKey();
+            if (next < round) {
+                missingRoundHashes(next, round - 1, out);
             }
+            String hash = entry.getValue();
+            if (!hash.matches("[0-9a-f]{64}")) {
+                out.add("section 2 round-" + round + "-hash is missing or not 64 lowercase hex digits");
+            } else if (!seen.add(hash)) {
+                out.add("section 2 round-" + round + "-hash repeats an earlier round's hash");
+            }
+            next = (long) round + 1;
         }
+        if (next <= k) {
+            missingRoundHashes(next, k, out);
+        }
+    }
+
+    private static void missingRoundHashes(long from, int to, List<String> out) {
+        if (from == to) {
+            out.add("section 2 round-" + from + "-hash is missing or not 64 lowercase hex digits");
+        } else {
+            out.add("section 2 round-" + from + "-hash through round-" + to + "-hash are missing");
+        }
+    }
+
+    private static Map<Integer, String> roundHashes(Registration r, int k, List<String> out) {
+        var hashes = new TreeMap<Integer, String>();
         for (String key : r.sections().get(S2).keySet()) {
-            Matcher m = Pattern.compile("round-(\\d+)-hash").matcher(key);
-            if (m.matches() && Integer.parseInt(m.group(1)) > k) {
-                out.add("section 2 has a hash for round " + m.group(1) + ", beyond K = " + k);
+            Matcher m = ROUND_HASH.matcher(key);
+            if (!m.matches()) {
+                continue;
+            }
+            String digits = m.group(1);
+            Integer round = intOrNull(digits);
+            if (round == null || round > k) {
+                if (out != null) {
+                    out.add("section 2 has a hash for round " + digits + ", beyond K = " + k);
+                }
+            } else if (round > 0 && digits.equals(round.toString())) {
+                hashes.put(round, r.one(S2, key));
             }
         }
+        return hashes;
     }
 
     static void section3(Registration r, List<String> out) {
@@ -642,9 +711,12 @@ final class Registrations {
             }
             var draws = draws(record.one(RECORD, "draws"));
             Range range = r.range();
-            if (draws == null || range == null) {
+            if (draws == null) {
                 out.add("round " + i + " draws are not a comma-separated list of positions");
                 continue;
+            }
+            if (range == null || !selectionRangeSupported(range.from(), range.to())) {
+                continue; // Section 1 reports this range.
             }
             String per = r.one(S1, "draws-per-round");
             if (per != null && !String.valueOf(draws.size()).equals(per)) {
@@ -654,9 +726,12 @@ final class Registrations {
             if (r.n() == null && !draws.equals(order.subList(0, Math.min(draws.size(), order.size())))) {
                 out.add("round " + i + " draws are not the first " + draws.size() + " positions of the selection order: a study without item sets skips nothing");
             }
+            // The shuffle is a dense permutation of a bounded range. Invert it once for all draws.
+            int[] rank = new int[order.size()];
+            for (int j = 0; j < order.size(); j++) rank[(int) (order.get(j) - range.from())] = j;
             int at = -1;
             for (long d : draws) {
-                int idx = order.indexOf(d);
+                int idx = d < range.from() || d > range.to() ? -1 : rank[(int) (d - range.from())];
                 if (idx < 0) {
                     out.add("round " + i + " draw " + d + " is outside the reserved range");
                 } else if (idx <= at) {
@@ -700,12 +775,7 @@ final class Registrations {
             return;
         }
         var hashes = new LinkedHashMap<String, Integer>();
-        for (int i = 1; i <= k; i++) {
-            String h = r.one(S2, "round-" + i + "-hash");
-            if (h != null) {
-                hashes.put(h, i);
-            }
-        }
+        roundHashes(r, k, null).forEach((round, hash) -> hashes.put(hash, round));
         for (String c : hexCandidates(text)) {
             Integer j = hashes.get(sha256(c));
             if (j != null) {
@@ -729,21 +799,40 @@ final class Registrations {
         }
     }
 
+    private static List<String> resultsPaths(Registration r) {
+        String paths = r.one(S1, "results-paths");
+        return paths == null ? List.of() : List.of(paths.split("\\s*,\\s*", -1));
+    }
+
+    private static boolean validResultsPath(String directory) {
+        try {
+            Path path = Path.of(directory);
+            Path ledger = Path.of("docs", "ledger");
+            return path.equals(path.normalize()) && !directory.isBlank() && !path.toString().isEmpty() && !path.isAbsolute() && !path.startsWith("..")
+                    && !path.startsWith(".git") && !path.startsWith(ledger) && !ledger.startsWith(path);
+        } catch (InvalidPathException e) {
+            return false;
+        }
+    }
+
     static void history(Git git, String path, Registration r, String text, List<String> out) throws IOException {
         if (git.shallow()) {
             out.add("the clone is shallow, so the before-check cannot run; fetch the full history (actions/checkout fetch-depth: 0)");
             return;
         }
-        var versions = git.versions(path);
-        String prev = "";
-        for (String c : versions) {
-            String v = git.show(c, path).replace("\r\n", "\n");
-            if (!v.startsWith(prev)) {
-                out.add("commit " + c + " does not begin with the previous version: the file is append-only");
+        var versions = new LinkedHashMap<String, String>();
+        var sections = new LinkedHashMap<String, Map<String, String>>();
+        for (String c : git.versions(path)) {
+            String version = git.show(c, path).replace("\r\n", "\n");
+            for (var previous : versions.entrySet()) {
+                if (!version.startsWith(previous.getValue()) && git.isAncestor(previous.getKey(), c)) {
+                    out.add("commit " + c + " does not begin with the previous version at " + previous.getKey() + ": the file is append-only");
+                }
             }
-            prev = v;
+            versions.put(c, version);
+            sections.put(c, parse(r.id(), version).texts());
         }
-        if (!text.startsWith(prev)) {
+        if (versions.values().stream().anyMatch(v -> !text.startsWith(v))) {
             out.add("the working tree does not begin with the committed version: the file is append-only");
         }
         String code = r.one(S1, "code-commit");
@@ -751,13 +840,19 @@ final class Registrations {
             out.add("section 1 code-commit " + code + " is not a commit of this repository");
         }
         String scorer = r.one(S3, "scorer-commit");
-        if (scorer != null && !git.isCommit(scorer)) {
-            out.add("section 3 scorer-commit " + scorer + " is not a commit of this repository");
+        String scorerCommit = null;
+        if (scorer != null) {
+            if (!git.isCommit(scorer)) {
+                out.add("section 3 scorer-commit " + scorer + " is not a commit of this repository");
+            } else {
+                scorerCommit = git.run("rev-parse", "--verify", scorer + "^{commit}").strip();
+            }
         }
-        String paths = r.one(S1, "results-paths");
-        var results = paths == null ? List.<String>of() : git.adds(List.of(paths.split("\\s*,\\s*")));
-        if (results.isEmpty() && r.ran() > 0) {
-            out.add("a round has run but no file is committed under the results paths " + paths);
+        var paths = resultsPaths(r);
+        boolean checkable = !paths.isEmpty() && paths.stream().allMatch(Registrations::validResultsPath);
+        var results = checkable ? git.adds(paths.stream().map(p -> Path.of(p).normalize() + "/").toList()) : List.<String>of();
+        if (checkable && results.isEmpty() && r.ran() > 0) {
+            out.add("a round has run but no file is committed under the results paths " + String.join(", ", paths));
         }
         for (String s : List.of(S1, S2, S3)) {
             String block = r.texts().get(s);
@@ -767,29 +862,55 @@ final class Registrations {
                 }
                 continue;
             }
-            String added = null, b = "\n" + block.stripTrailing();
-            for (String c : versions) {
-                String v = "\n" + git.show(c, path).replace("\r\n", "\n").stripTrailing();
-                if (v.contains(b + "\n") || v.endsWith(b)) {
-                    added = c;
-                    break;
-                }
-            }
-            if (added == null) {
+            var containing = sections.entrySet().stream()
+                    .filter(v -> sameSection(v.getValue().get(s), block, s.equals(S3) && r.rounds() > 0))
+                    .map(Map.Entry::getKey).toList();
+            if (containing.isEmpty()) {
                 if (!results.isEmpty()) {
                     out.add("\"" + s + "\" in its final text is not committed, but files under the results paths are (first " + results.get(0) + ")");
                 }
                 continue;
             }
             for (String res : results) {
-                if (added.equals(res) || !git.isAncestor(added, res)) {
-                    out.add("\"" + s + "\" in its final text was committed in " + added + ", which does not strictly precede " + res + ", a commit adding a result file");
+                if (!strictlyPrecededBy(git, res, containing)) {
+                    out.add("\"" + s + "\" in its final text was committed in " + containing.get(0)
+                            + ", which does not strictly precede " + res + ", a commit adding a result file");
                 }
             }
-            if (s.equals(S2) && scorer != null && git.isCommit(scorer) && (scorer.equals(added) || !git.isAncestor(added, scorer))) {
-                out.add("the scorer commit " + scorer + " does not descend from section 2's commit " + added + ": it was not written after the approval");
+            if (s.equals(S2) && scorerCommit != null && !strictlyPrecededBy(git, scorerCommit, containing)) {
+                out.add("the scorer commit " + scorer + " does not descend from section 2's commit " + containing.get(0) + ": it was not written after the approval");
             }
         }
+    }
+
+    /** After results, a round can open with comment lines. Keep the committed scorer text intact. */
+    private static boolean sameSection(String committed, String current, boolean beforeRound) {
+        if (committed == null) return false;
+        if (current.stripTrailing().equals(committed.stripTrailing())) return true;
+        if (!beforeRound) return false;
+        // Discard trailing empty lines, preserving horizontal space on the last scorer line.
+        // As in parse(), only LF separates lines after CRLF normalization.
+        String prefix = String.join("\n", committed.split("\n")) + "\n";
+        if (!current.startsWith(prefix)) return false;
+        boolean inComment = false;
+        for (String line : current.substring(prefix.length()).split("\n")) {
+            String trimmed = line.strip();
+            if (trimmed.isEmpty()) continue;
+            if (!inComment && !trimmed.startsWith("<!--")) return false;
+            int end = trimmed.indexOf("-->");
+            if (end >= 0 && end + 3 != trimmed.length()) return false;
+            inComment = end < 0;
+        }
+        return !inComment;
+    }
+
+    private static boolean strictlyPrecededBy(Git git, String commit, List<String> candidates) throws IOException {
+        for (String earlier : candidates) {
+            if (!earlier.equals(commit) && git.isAncestor(earlier, commit)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /** The git operations the history rules need, run in one repository; a git error fails loudly. */
@@ -854,7 +975,7 @@ final class Registrations {
 
         /** The commits that changed {@code path}, oldest first, parents before children. */
         List<String> versions(String path) throws IOException {
-            String s = run("log", "--topo-order", "--reverse", "--format=%H", "--", path).strip();
+            String s = run("--literal-pathspecs", "log", "--full-history", "--topo-order", "--reverse", "--format=%H", "HEAD", "--", path).strip();
             return s.isEmpty() ? List.of() : List.of(s.split("\n"));
         }
 
@@ -864,7 +985,8 @@ final class Registrations {
 
         /** Every commit, merges included, that added a file under any of {@code paths}, oldest first. */
         List<String> adds(List<String> paths) throws IOException {
-            var args = new ArrayList<String>(List.of("log", "--topo-order", "--reverse", "--full-history", "-m", "--diff-filter=A", "--format=%H", "--"));
+            var args = new ArrayList<String>(List.of("--literal-pathspecs", "log", "--topo-order", "--reverse", "--full-history",
+                                                    "-m", "--no-renames", "--diff-filter=A", "--format=%H", "HEAD", "--"));
             args.addAll(paths);
             String s = run(args.toArray(String[]::new)).strip();
             return s.isEmpty() ? List.of() : Stream.of(s.split("\n")).distinct().toList();
