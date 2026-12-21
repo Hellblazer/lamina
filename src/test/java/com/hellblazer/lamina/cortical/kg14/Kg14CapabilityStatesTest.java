@@ -49,6 +49,52 @@ class Kg14CapabilityStatesTest {
     }
 
     @Test
+    void wilsonMatchesLegacyBits() {
+        double z = 1.96, z2 = z * z;
+        for (int n : new int[] {1, 5, 73, 205, 600, 10_000}) {
+            for (int k : new int[] {0, n / 2, n - 1, n}) {
+                double p = (double) k / n;
+                double centre = (p + z2 / (2 * n)) / (1 + z2 / n);
+                double half = z * Math.sqrt(p * (1 - p) / n + z2 / (4.0 * n * n)) / (1 + z2 / n);
+                var actual = Kg14CapabilityStates.wilson(k, n);
+                assertEquals(k, actual.k());
+                assertEquals(n, actual.n());
+                assertEquals(Double.doubleToRawLongBits(Math.max(0, centre - half)), Double.doubleToRawLongBits(actual.lo()),
+                             "lower bound for " + k + "/" + n);
+                assertEquals(Double.doubleToRawLongBits(Math.min(1, centre + half)), Double.doubleToRawLongBits(actual.hi()),
+                             "upper bound for " + k + "/" + n);
+            }
+        }
+        var empty = Kg14CapabilityStates.wilson(0, 0);
+        assertTrue(Double.isNaN(empty.p()));
+        assertTrue(Double.isNaN(empty.lo()));
+        assertTrue(Double.isNaN(empty.hi()));
+    }
+
+    @Test
+    void noiseAmplitudesMatchTheLegacyStream() {
+        int[][] lists = {{1, 2, 3}, {}, {3, 2}};
+        for (long seed : new long[] {0, 11, Long.MAX_VALUE}) {
+            for (int levelIndex : new int[] {0, 2}) {
+                for (int draw : new int[] {0, 7}) {
+                    double level = 0.2;
+                    var rng = new java.util.SplittableRandom(seed * 1_000_003L + levelIndex * 10_007L + draw);
+                    var small = Kg14Capability.amplitudes(lists, level, seed, levelIndex, draw);
+                    var large = Kg14AtScale.amplitudes(lists, level, seed, levelIndex, draw);
+                    for (int b = 0; b < lists.length; b++) {
+                        var expected = new float[lists[b].length];
+                        for (int p = 0; p < expected.length; p++) {
+                            expected[p] = (float) (1 + level * (2 * rng.nextDouble() - 1));
+                        }
+                        assertArrayEquals(expected, small[b]);
+                        assertArrayEquals(expected, large[b]);
+                    }
+                }
+            }
+        }
+    }
+
+    @Test
     void samplingIsSeededWithoutReplacement() {
         int[] a = Kg14CapabilityStates.sampleIndices(3080, 500, 7), b = Kg14CapabilityStates.sampleIndices(3080, 500, 7);
         assertArrayEquals(a, b);

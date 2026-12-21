@@ -50,6 +50,15 @@ class EventTimesTest {
     }
 
     @Test
+    void crossingAtTheThresholdIsReportedAtTheBracketEndpoint() {
+        double[] trace = {0.0, 0.5, 0.5, 1.0, 0.5, 0.0};
+        assertEquals(2.5, EventTimes.firstAbove(i -> trace[i], 0, trace.length, 2.0, 0.25, 0.5));
+        assertEquals(2.5, EventTimes.rise(i -> trace[i], 3, trace.length, 2.0, 0.25, 0.5));
+        assertEquals(3.0, EventTimes.firstAtOrBelow(i -> trace[i], 3, trace.length, 2.0, 0.25, 0.5));
+        assertEquals(3.0, EventTimes.fall(i -> trace[i], 4, trace.length, 2.0, 0.25, 0.5));
+    }
+
+    @Test
     @DisplayName("On sin t crossing 1/2 (t = pi/6) the interpolated error falls as h^2 and the first-sample error as h")
     void observedOrder() {
         double exact = Math.PI / 6;

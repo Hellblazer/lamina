@@ -6,6 +6,7 @@ import com.hellblazer.lamina.cortical.listparse.ListRecall;
 import com.hellblazer.lamina.cortical.listparse.ListStore;
 import com.hellblazer.lamina.cortical.listparse.ResonantList;
 import com.hellblazer.lamina.cortical.listparse.spike.ModulatoryStoreSpike;
+import com.hellblazer.lamina.stats.SeedStreams;
 import com.hellblazer.lamina.stats.TestStats;
 
 import java.io.ByteArrayOutputStream;
@@ -190,7 +191,7 @@ final class ResonantListModes {
                 List<Future<String>> fs = new ArrayList<>();
                 int[] seeds = new int[draws];
                 for (int q = 0; q < draws; q++) {
-                    seeds[q] = seed0 + (block - 1) * draws + q;
+                    seeds[q] = SeedStreams.studyBlockSeed(seed0, block - 1, draws, q);
                     int seed = seeds[q];
                     fs.add(log.has(seed) ? null : pool.submit(() -> draw.apply(seed)));
                 }
@@ -210,7 +211,7 @@ final class ResonantListModes {
             if (block == 1) {
                 firstBlock(out, (System.nanoTime() - t0) / 1e9);
             }
-            Look look = judge.judge(log.table(seed0 + block * draws), block);
+            Look look = judge.judge(log.table(SeedStreams.studyBlockSeed(seed0, block, draws, 0)), block);
             verdict = look.decision();
             note(out, look.text());
         }

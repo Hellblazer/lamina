@@ -6,8 +6,8 @@ import java.util.SplittableRandom;
 
 /**
  * The statistics the experiment harnesses share: pass-rate intervals, the power of a count gate and the run count it
- * needs, paired bootstrap intervals over seeds, equivalence, and multiple-comparison control. One implementation, so
- * every harness computes the same interval from the same counts.
+ * needs, paired bootstrap intervals over seeds, equivalence, and multiple-comparison control. Named Wilson variants
+ * preserve the rounding and clamping of existing capability records.
  *
  * <p>Conventions: {@code z} values are two-sided unless a method says one-sided; binomial tails are exact, summed in
  * log space; bootstrap resamples the unit of replication (a seed), never trials within it.
@@ -35,7 +35,31 @@ public final class TestStats {
         double p = (double) k / n, z2 = z * z;
         double d = 1 + z2 / n;
         double centre = (p + z2 / (2.0 * n)) / d;
-        double half = z * Math.sqrt(p * (1 - p) / n + z2 / (4.0 * n * n)) / d;
+        double half = wilsonHalfNumerator(p, n, z, z2 / (4.0 * n * n)) / d;
+        return wilsonBounds(k, n, centre, half);
+    }
+
+    /** Wilson interval as recorded by filling-in, which divides z squared by n before computing the bounds. */
+    public static Interval wilsonWithScaledZSquared(int k, int n, double z) {
+        double p = (double) k / n, scaledZ2 = z * z / n;
+        double d = 1 + scaledZ2;
+        double centre = (p + scaledZ2 / 2) / d;
+        double half = wilsonHalfNumerator(p, n, z, scaledZ2 / (4.0 * n)) / d;
+        return wilsonBounds(k, n, centre, half);
+    }
+
+    /** Wilson lower bound as recorded by CapabilityRun, subtracting before division and leaving the bound unclamped. */
+    public static double wilsonLowerUnclamped(int k, int n, double z) {
+        double p = (double) k / n, z2 = z * z;
+        double half = wilsonHalfNumerator(p, n, z, z2 / (4.0 * n * n));
+        return (p + z2 / (2 * n) - half) / (1 + z2 / n);
+    }
+
+    private static double wilsonHalfNumerator(double p, long n, double z, double correction) {
+        return z * Math.sqrt(p * (1 - p) / n + correction);
+    }
+
+    private static Interval wilsonBounds(long k, long n, double centre, double half) {
         return new Interval(k, n, Math.max(0, centre - half), Math.min(1, centre + half));
     }
 

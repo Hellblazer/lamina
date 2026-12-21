@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package com.hellblazer.lamina.cortical;
 
+import com.hellblazer.lamina.stats.TestStats;
+
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -93,8 +95,7 @@ public final class CapabilityRun {
     }
 
     static double wilsonLower(int k, int n) {
-        double p = (double) k / n, z2 = Z * Z;
-        return (p + z2 / (2 * n) - Z * Math.sqrt(p * (1 - p) / n + z2 / (4.0 * n * n))) / (1 + z2 / n);
+        return TestStats.wilsonLowerUnclamped(k, n, Z);
     }
 
     static String sha256(Path file) throws IOException {

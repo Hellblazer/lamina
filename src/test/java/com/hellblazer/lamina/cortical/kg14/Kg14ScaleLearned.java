@@ -10,6 +10,7 @@ import com.hellblazer.lamina.cortical.match.SearchLearner;
 import com.hellblazer.lamina.cortical.match.WmEligibility;
 import com.hellblazer.lamina.cortical.pathway.InstarLaw;
 import com.hellblazer.lamina.cortical.pathway.Precision;
+import com.hellblazer.lamina.stats.SeedStreams;
 
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
@@ -94,7 +95,7 @@ public final class Kg14ScaleLearned {
 
     /** The sample's stream: depends on the field size and the draw only, so every arm meets the same lists. */
     static long sampleSeed(int n, int seed) {
-        return 800_000L + 1_000_003L * n + seed; // engineering: any fixed stream; lamina-8t0
+        return SeedStreams.kg14ScaleSampleSeed(n, seed);
     }
 
     /**

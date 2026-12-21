@@ -4,6 +4,7 @@ package com.hellblazer.lamina.cortical.lightness;
 import com.hellblazer.lamina.cortical.kernel.Kernels;
 import com.hellblazer.lamina.cortical.lightness.LightnessStimuli.Display;
 import com.hellblazer.lamina.cortical.lightness.LightnessStimuli.Rect;
+import com.hellblazer.lamina.stats.SeedStreams;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -206,7 +207,7 @@ final class LightnessCapability {
 
     L1 l1(Pool model, int patterns, long seed0) {
         List<double[]> rows = parallel(patterns, p -> {
-            float[] rho = LightnessStimuli.mondrianReflectance(seed0 + p);
+            float[] rho = LightnessStimuli.mondrianReflectance(SeedStreams.consecutiveSeed(seed0, p));
             Out[] outs = new Out[SCALES.length];
             for (int k = 0; k < SCALES.length; k++) outs[k] = model.run(LightnessStimuli.scaled(rho, SCALES[k]));
             Out ref = outs[3];
@@ -252,7 +253,7 @@ final class LightnessCapability {
 
     L2 l2(Pool model, int samples, long seed0) {
         List<double[]> rows = parallel(samples, s -> {
-            Random rnd = new Random(seed0 + s);
+            Random rnd = new Random(SeedStreams.consecutiveSeed(seed0, s));
             float rho = LightnessStimuli.logUniform(rnd, 0.1f, 0.8f);
             float g = 0.8f + 1.2f * rnd.nextFloat();
             Out gr = model.run(LightnessStimuli.gradient(rho, g));
@@ -306,7 +307,7 @@ final class LightnessCapability {
         LightnessParams p = PAPER;
         // articulation, configuration, insulation, BHLAW: per sample
         List<double[]> rows = parallel(samples, s -> {
-            long seed = seed0 + s;
+            long seed = SeedStreams.consecutiveSeed(seed0, s);
             double[] r = new double[12];
             Out[] art = new Out[3];
             int[] counts = {2, 5, 10};
@@ -421,7 +422,7 @@ final class LightnessCapability {
 
     L4 l4(Pool model, int samples, long seed0) {
         List<double[]> rows = parallel(samples, s -> {
-            Random rnd = new Random(seed0 + s);
+            Random rnd = new Random(SeedStreams.consecutiveSeed(seed0, s));
             float patch = 0.15f + 0.3f * rnd.nextFloat(), dark = 0.03f + 0.07f * rnd.nextFloat(), light = 0.6f + 0.4f * rnd.nextFloat();
             int size = 30 + 2 * rnd.nextInt(11);
             Display d = LightnessStimuli.simultaneous(patch, dark, light, size);

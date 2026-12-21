@@ -21,6 +21,22 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class FillingInCapabilityTest {
 
     @Test
+    void wilsonBoundsMatchLegacyBits() {
+        double z = 1.96;
+        for (int n : new int[] {1, 7, 17, 24, 138, 480}) {
+            for (int k = 0; k <= n; k++) {
+                double p = (double) k / n, z2 = z * z / n;
+                double centre = (p + z2 / 2) / (1 + z2);
+                double half = z * Math.sqrt(p * (1 - p) / n + z2 / (4.0 * n)) / (1 + z2);
+                var actual = FillingInCapability.wilson(k, n);
+                assertEquals(Double.doubleToRawLongBits(Math.max(0, centre - half)), Double.doubleToRawLongBits(actual[0]), k + " of " + n);
+                assertEquals(Double.doubleToRawLongBits(Math.min(1, centre + half)), Double.doubleToRawLongBits(actual[1]), k + " of " + n);
+            }
+        }
+        for (double bound : FillingInCapability.wilson(0, 0)) assertTrue(Double.isNaN(bound));
+    }
+
+    @Test
     @Tag("slow")
     void declaredCapabilitiesAreScoredAndTheUngatedStageFailsF1() throws Exception {
         int squares = Integer.getInteger("fillingin.squares", 24);

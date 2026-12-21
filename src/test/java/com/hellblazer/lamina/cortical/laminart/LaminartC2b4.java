@@ -6,6 +6,7 @@ import com.hellblazer.lamina.cortical.laminart.LaminartC2bRedraw.Geo;
 import com.hellblazer.lamina.cortical.laminart.LaminartC2bRedraw.Patch;
 import com.hellblazer.lamina.cortical.laminart.LaminartC2bRedraw.Recipe;
 import com.hellblazer.lamina.cortical.laminart.LaminartC2bRedraw.Stim;
+import com.hellblazer.lamina.stats.SeedStreams;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -217,7 +218,7 @@ final class LaminartC2b4 {
         f.accept("One element, strength 0.2, at U[0, 1) phases (seed %d, 24 phases per angle): sum |u| against strength x unit = %.6f; luminance sum and peak range", new Object[] {seed, .2 * unit});
         double worstIso = 0;
         for (double deg : LaminartC2bRedraw.ISO_ANGLES) {
-            var r = new Random(seed * 31 + (long) deg);
+            var r = SeedStreams.laminartC2b4PhaseRng(seed, deg);
             double lo = Double.POSITIVE_INFINITY, hi = 0, pLo = Double.POSITIVE_INFINITY, pHi = 0;
             for (int p = 0; p < 24; p++) {
                 var pt = patch(g, new El(g.rows() / 2 + r.nextDouble(), g.cols() / 2 + r.nextDouble(), deg), .2);
