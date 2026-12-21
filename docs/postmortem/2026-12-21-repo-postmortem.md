@@ -184,9 +184,19 @@ A close test over RDRs requires a structured outcome table in each post-mortem. 
 
 A research record cannot be classified verified for a claim about a figure, a table, a typeset equation or an absence unless it has a page-view field naming the page image looked at. The gate's assumption audit treats such a claim without the field as high risk. A lint flags any record that cites a figure whose index entry says it is an image not indexed as text. The agent definitions and the two memory rules are reworded to match; that part is advice and ships with the check.
 
+### What the first remediation commit built
+
+Commit c845e52 built part of the three checks above, and less than this section describes. The limits are stated in `docs/rdr/close/README.md` and `docs/junctions/README.md`.
+
+The close test (`RdrCloseTest`) checks the seven rules on every closed RDR. It records the 192 violations that existed when it was written, and RDR-103's 22 lines are among them, so it does not refuse the RDR-103 close; it would refuse a new close with the same gaps. It applies the negative rule only to rows the author labels negative or not met, so a negative written up as partly met passes, and RDR-103 closed as partly implemented. It accepts a waiver phrase written by the author as a gate record, so RDR-100's acceptance passes.
+
+The junction test (`JunctionStructureTest`) requires a declared row for each of the 10 classes that join two circuits and lists writes into another circuit's state. It does not measure an operating range, compare a graded band with one, or require a time-base mapping. A new junction passes once its author writes a row with any status, so the RDR-102 read-back would have passed it with a row. No row is marked matched; 13 are marked mismatched.
+
+The page-view test (`ResearchFindingTest`) reads the RDR files only. The three text-only readings this report names are in project memory and in the donor note, which it does not read. Registration of closing claims is not built.
+
 ### Next
 
-A junction test finds any class that imports two circuit packages and requires a junction declaration for it. The operating range of each upstream state is measured in a short run, and the test fails when a signal function's graded band does not overlap it, unless the junction is declared a switch with a cited reason. Each protocol declares its time base and a join without a mapping fails. Calibrated constants carry their conditions as data, and construction outside them needs a named waiver. The structure test's two rules are extended to writes made outside a layer. This test would have failed on the read-back at its first commit in RDR-102.
+A junction test finds any class that imports two circuit packages and requires a junction declaration for it. The operating range of each upstream state is measured in a short run, and the test fails when a signal function's graded band does not overlap it, unless the junction is declared a switch with a cited reason. Each protocol declares its time base and a join without a mapping fails. Calibrated constants carry their conditions as data, and construction outside them needs a named waiver. The structure test's two rules are extended to writes made outside a layer. Had the range measurement existed, this test would have failed on the read-back at its first commit in RDR-102; the part built so far would not have (see "What the first remediation commit built").
 
 A figure registry lists each paper figure a port claims or disclaims. Any "does not reproduce" statement anywhere under `docs/` must cite a row, and a not-reproduced row needs a written derivation of the paper's time unit and input amplitude, runs at each candidate unit and at half the step, and a second implementation. RDR-100's rule against further searches and re-scoring applies only once a row meets this.
 
