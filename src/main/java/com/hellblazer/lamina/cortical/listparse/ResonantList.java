@@ -630,9 +630,21 @@ public final class ResonantList {
 
     /**
      * The readings of {@link #settle} and, from the same run, the first crossing of each list (RDR-102's recognition measure, lamina-gxc): the largest chunk at the
-     * first step at which any chunk of the list's member is above {@link Kg14Params#THRESHOLD}, scanned over the whole run, or -1 when none crosses.
+     * first step at which any chunk of the list's member is above {@link Kg14Params#THRESHOLD}, through that member's settled reading, or -1 when none crosses.
      */
     public Settled settleBoth(Kg14Description field, int[][] lists, int stepsPerUnit) {
+        return settleBoth(field, lists, stepsPerUnit, false);
+    }
+
+    /**
+     * The Phase 3 calibration reading. Its archived first-crossing counts scan through the longest member's settled reading.
+     * This horizon preserves the calibration diagnostic; the gain is chosen on the per-member settled readings.
+     */
+    public Settled settleBothForCalibration(Kg14Description field, int[][] lists, int stepsPerUnit) {
+        return settleBoth(field, lists, stepsPerUnit, true);
+    }
+
+    private Settled settleBoth(Kg14Description field, int[][] lists, int stepsPerUnit, boolean batchCrossingHorizon) {
         int k = lists.length, n = field.items();
         var lp = new ListParseKitCircuit(ListParseDescription.of(n, new int[][] {allItems(n)}, recall.params().withTopDown(false)), k);
         lp.reset();
@@ -659,7 +671,7 @@ public final class ResonantList {
             lp.step(dt);
             cc = e.kg.upper().state();
             for (int b = 0; b < k; b++) {
-                if (first[b] < 0) {
+                if (first[b] < 0 && (batchCrossingHorizon || s < at[b])) {
                     int arg = 0;
                     for (int j = 1; j < e.nc; j++) {
                         arg = cc[j * e.batch + b] > cc[arg * e.batch + b] ? j : arg;

@@ -36,13 +36,17 @@ public final class ResonantListStudy {
         void run() throws Exception;
     }
 
-    /** 0, or 1 after a control failure (T0) or a failed held-out check (STOP), with the reason on stderr: {@code main} exits with it. */
+    /** 0, or 1 after a control failure (T0) or a sweep or held-out miss (STOP), with the reason on stderr: {@code main} exits with it. */
     static int exitCode(Body body) throws Exception {
+        return exitCode(body, System.err);
+    }
+
+    static int exitCode(Body body, java.io.PrintStream err) throws Exception {
         try {
             body.run();
             return 0;
         } catch (ResonantListModes.ControlFailure e) {
-            System.err.println((e instanceof ResonantListModes.HeldOutFailed ? "STOP: " : "T0: ") + e.getMessage());
+            err.println((e instanceof ResonantListModes.CalibrationStop ? "STOP: " : "T0: ") + e.getMessage());
             return 1;
         }
     }
