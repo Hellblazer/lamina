@@ -1,0 +1,126 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: AGPL-3.0-or-later
+"""codex-status: where each codex-call turn stands, read from its event stream.
+
+    scripts/codex-status [-w SECONDS] <dir or out.md> ...
+
+For each <out.md> written by scripts/codex-call (or every one in a directory) it prints one block: state, time since
+the turn started, time since the last event, commands run, the last note the model wrote and the command it is on.
+A turn is "done" when its final message is written, "failed" when the stream holds an error or no Codex process is
+left to finish it, and "quiet" when it is still running and has written no event for five minutes. -w repeats the
+report every SECONDS until every turn is done or failed. Reads only; never touches a running turn.
+"""
+import json
+import os
+import subprocess
+import sys
+import time
+
+QUIET = 300  # engineering: seconds without an event before a running turn is flagged
+
+
+def span(seconds):
+    seconds = int(seconds)
+    return f"{seconds // 3600}h{seconds % 3600 // 60:02d}m" if seconds >= 3600 else f"{seconds // 60}m{seconds % 60:02d}s"
+
+
+def codex_running():
+    out = subprocess.run(["pgrep", "-f", "codex.* exec "], capture_output=True, text=True).stdout
+    return bool(out.strip())
+
+
+def report(md, alive):
+    stream = md + ".jsonl"
+    name = os.path.basename(md)[:-3]
+    if not os.path.exists(stream):
+        return name, "no stream", []
+    commands = notes = 0
+    last_note = last_cmd = error = ""
+    open_cmd = None
+    usage = None
+    with open(stream, errors="replace") as lines:
+        for line in lines:
+            try:
+                event = json.loads(line)
+            except ValueError:
+                continue
+            kind = event.get("type", "")
+            item = event.get("item") or {}
+            if kind in ("error", "turn.failed"):
+                error = json.dumps(event)[:200]
+            elif kind == "turn.completed":
+                usage = event.get("usage")
+            elif item.get("type") == "command_execution":
+                if kind == "item.started":
+                    commands += 1
+                    open_cmd = item.get("command", "")
+                else:
+                    last_cmd, open_cmd = item.get("command", ""), None
+            elif item.get("type") == "agent_message" and kind == "item.completed":
+                notes += 1
+                last_note = item.get("text", "")
+    now = time.time()
+    stat = os.stat(stream)
+    started = getattr(stat, "st_birthtime", stat.st_ctime)
+    idle = now - stat.st_mtime
+    done = os.path.exists(md) and os.path.getsize(md) > 0
+    if done:
+        state = "done"
+    elif error or not alive:
+        state = "failed"
+    elif idle > QUIET:
+        state = "quiet"
+    else:
+        state = "running"
+    elapsed = (stat.st_mtime if state in ("done", "failed") else now) - started
+    head = f"{name:<14} {state:<8} {span(elapsed):>7}  last event {span(idle)} ago  {commands} commands, {notes} notes"
+    detail = []
+    if done:
+        detail.append(f"answer: {os.path.getsize(md):,} bytes in {md}")
+    if usage:
+        detail.append("tokens: " + ", ".join(f"{k} {v:,}" for k, v in usage.items() if isinstance(v, int)))
+    if error:
+        detail.append("error: " + error)
+    if last_note and not done:
+        detail.append("note: " + " ".join(last_note.split())[:300])
+    current = open_cmd or last_cmd
+    if current and not done:
+        detail.append(("on: " if open_cmd else "last: ") + " ".join(current.split())[:200])
+    return head, state, detail
+
+
+def targets(args):
+    found = []
+    for arg in args:
+        if os.path.isdir(arg):
+            found += sorted(os.path.join(arg, f)[:-6] for f in os.listdir(arg) if f.endswith(".md.jsonl"))
+        else:
+            found.append(arg)
+    return found
+
+
+def main(argv):
+    watch = 0
+    if argv[:1] == ["-w"]:
+        watch, argv = int(argv[1]), argv[2:]
+    files = targets(argv)
+    if not files:
+        sys.exit(__doc__)
+    while True:
+        alive = codex_running()
+        states = []
+        print(time.strftime("%H:%M:%S"))
+        for md in files:
+            head, state, detail = report(md, alive)
+            states.append(state)
+            print(head)
+            for line in detail:
+                print("    " + line)
+        if not watch or all(s in ("done", "failed", "no stream") for s in states):
+            return 0 if all(s == "done" for s in states) else 1
+        time.sleep(watch)
+        print()
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
