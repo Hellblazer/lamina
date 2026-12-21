@@ -31,15 +31,20 @@ n: <list studies only: the number of items>
 lists-per-round: <list studies only: lists per round>
 explored-item-sets: <list studies only: how many item sets of n items the study's exploration has used>
 
-Use the ledger row id as the claim's durable key, reserving the id here if the ledger row has yet to be added.
-Keep it in every registration of the same claim, even if the candidate id, wording or test changes. Give each
-candidate its own ledger row id and state the conditions that distinguish it in the claim sentence. When the
-result is written to the ledger, use the registered row id. The existing registration `r093-05-w2a-det` associates `w2a-det` with
-`r093-05` through its preamble.
+The candidate id labels approvals and outcomes within this registration. The ledger row id is the durable key
+across registrations. Reserve it here if the ledger row has yet to be added, give each candidate its own row
+id, and use that id when the result is graded. Keep it for the same claim through changes to the candidate id,
+wording or test. State the conditions that distinguish each claim in its claim sentence. The build checks for
+different row ids on claims with the same study, kind, statement and null text. The audit role checks whether
+claims are equivalent after changes to those fields. The validator hard-codes the mapping from candidate
+`w2a-det` to row `r093-05` for the legacy registration `r093-05-w2a-det`, whose preamble records that assignment.
 
-K is the total number of rounds allowed for a claim across its registrations. Once a round spends a slot, every
-retry keeps the original K, alpha, q and BY candidate family. Keep all committed registrations in this directory.
-A registration superseded before any round uses none of the budget.
+K caps the total round sections for a claim across its registrations, including void rounds. The first spent
+round fixes K, alpha, q, and, when q is set, the BY family as a set of ledger row ids. Each round uses alpha/K
+and, for BY, q/K. The build checks these parameters across registrations that share a row id and contain round
+sections. A registration superseded before any round spends no budget. This procedure permits retries within
+the remaining slots at the original levels and with the original BY family. Keep all committed registrations
+in this directory.
 
 The reserved range must hold at least 4 x K x draws-per-round positions. In a list study the item sets of n items
 (lists of 2 to 5 items, so C(n,2) + ... + C(n,5): 56 at n = 6, 112 at n = 7, 210 at n = 8, 372 at n = 9), less the
@@ -58,8 +63,13 @@ scorer-commit: <commit of the scorer, a descendant of the commit that added sect
 
 ## Round 1
 run-record: docs/ledger/confirmations/<id>/round-1.md
-outcome: <pass or fail, per candidate>
+outcome: <candidate id> pass or <candidate id> fail, one entry per candidate separated by commas
 earlier-rounds: <none, or each earlier round of the same claims as registration-id/round-k with its outcome>
+
+List every candidate exactly once. With a numeric q, record each passing candidate. With q set to
+`-`, all candidates must pass together. A row for a passed decision cites its own round's run record and uses a passing
+candidate's reserved ledger id, including when the grade held is below A. A repeated BY passer cites a round
+holding the weakest grade for that key in its family. Keep the grade records of all passing rounds.
 
 A round that cannot run is recorded with no run-record line and the outcome `void: seed lost` or
 `void: range exhausted`; it counts toward K.

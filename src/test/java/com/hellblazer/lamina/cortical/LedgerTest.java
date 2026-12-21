@@ -9,6 +9,8 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -83,40 +85,48 @@ class LedgerTest {
 
     /**
      * The rules of RDR-106 item 8 on a row graded A, with paths relative to {@code root}: a row graded after RDR-106 names its kind; a row of a registered
-     * kind names a registration file under docs/ledger/registrations (not the template) and, as its run record, the record of a round of that registration
-     * that passed. On every row, configurations written up are at most those tried.
+     * kind uses an id reserved by its registration and cites the run record of a round of that registration that passed. On every row,
+     * configurations written up are at most those tried.
      */
     static List<String> gradeA(Path root, Row r) throws IOException {
         var out = new ArrayList<String>();
         if (!r.tried().isEmpty() && !r.written().isEmpty() && Long.parseLong(r.written()) > Long.parseLong(r.tried())) {
             out.add(r.id() + " writes up " + r.written() + " configurations of " + r.tried() + " tried");
         }
-        if (!r.grade().equals("A")) {
-            return out;
-        }
-        if (r.kind().isEmpty() && !BEFORE_RDR_106.contains(r.id())) {
+        boolean needsPass = r.grade().equals("A") && REGISTERED.contains(r.kind());
+        if (r.grade().equals("A") && r.kind().isEmpty() && !BEFORE_RDR_106.contains(r.id())) {
             out.add("A row " + r.id() + " was graded after RDR-106 and names no kind");
         }
-        if (!REGISTERED.contains(r.kind())) {
+        if (!needsPass && r.registration().isEmpty()) {
             return out;
         }
         Path reg = root.resolve("docs/ledger/registrations").resolve(r.registration() + ".md");
         if (!r.registration().matches(Registrations.ID) || r.registration().equals("TEMPLATE") || !Files.isRegularFile(reg)) {
-            out.add("A row " + r.id() + " of registered kind " + r.kind() + " names no registration file: " + r.registration());
+            out.add("ledger row " + r.id() + " names no registration file: " + r.registration());
             return out;
         }
         var parsed = Registrations.parse(r.registration(), Files.readString(reg));
+        checkClaimBinding(r, parsed, out);
         boolean found = false;
         for (int i = 1; i <= parsed.rounds(); i++) {
             String rec = "docs/ledger/confirmations/" + r.registration() + "/round-" + i + ".md";
-            if (rec.equals(r.runRecord()) && rec.equals(parsed.one("## Round " + i, "run-record")) && parsed.passed(i) && Files.isRegularFile(root.resolve(rec))) {
+            var passed = parsed.passedKeys(i);
+            if (!passed.isEmpty()) needsPass = true;
+            if (rec.equals(r.runRecord()) && rec.equals(parsed.one("## Round " + i, "run-record"))
+                    && passed.contains(r.id()) && Files.isRegularFile(root.resolve(rec))) {
                 found = true;
             }
         }
-        if (!found) {
-            out.add("A row " + r.id() + " of registered kind " + r.kind() + " names no run record of a passed round of " + r.registration() + ": " + r.runRecord());
+        if (needsPass && !found) {
+            out.add("ledger row " + r.id() + " of kind " + r.kind() + " names no run record of a passed round of " + r.registration() + ": " + r.runRecord());
         }
         return out;
+    }
+
+    private static void checkClaimBinding(Row row, Registrations.Registration registration, List<String> out) {
+        if (!registration.claimKeys().contains(row.id())) {
+            out.add("ledger row " + row.id() + " cites registration " + registration.id() + ", which has no claim reserved for that row id");
+        }
     }
 
     private static boolean hasHeldReason(List<String> lines) {
@@ -136,7 +146,8 @@ class LedgerTest {
      * {@code docs/ledger/confirmations/<id>/round-<k>-grade.md}, with {@code grader: result-auditor}, the {@code grading-record} the auditor wrote and a
      * {@code grade}, and a {@code transcript} line for the result-auditor's transcript as {@code scripts/audit-archive} prints it (SHA-256 and the
      * commit of the private audits database; the build cannot reach that database, so {@code scripts/audit-archive verify} checks the hash); a ledger
-     * row names the registration and carries that grade. A passed round nobody graded fails the build.
+     * row cites that registration and run record, uses a passing candidate's reserved id and carries the grade held. A repeated BY passer has one current
+     * row within its family. It cites a round holding the weakest grade for that key. Every passing round still requires its own grade and run record.
      */
     static List<String> ungraded(Path root, Map<String, Row> rows) throws IOException {
         var out = new ArrayList<String>();
@@ -148,11 +159,20 @@ class LedgerTest {
         try (Stream<Path> list = Files.list(dir)) {
             regs = list.filter(q -> q.getFileName().toString().endsWith(".md") && !q.getFileName().toString().equals("TEMPLATE.md")).sorted().toList();
         }
+        // A BY family can repeat a passer while retrying a failed sibling. Check all grade files,
+        // then resolve the single current row without relying on registration or round ordering.
+        record ByPass(Set<String> family, String key) {}
+        var represented = new HashSet<ByPass>();
+        var required = new LinkedHashMap<ByPass, String>();
         for (Path reg : regs) {
             String id = reg.getFileName().toString().replaceFirst("\\.md$", "");
             var parsed = Registrations.parse(id, Files.readString(reg));
+            var family = parsed.claimKeys();
+            var citations = rows.values().stream().filter(r -> r.registration().equals(id)).toList();
+            var passingRecords = new HashSet<String>();
             for (int i = 1; i <= parsed.rounds(); i++) {
-                if (!parsed.passed(i)) {
+                var passed = parsed.passedKeys(i);
+                if (passed.isEmpty()) {
                     continue;
                 }
                 Path g = root.resolve("docs/ledger/confirmations/" + id + "/round-" + i + "-grade.md");
@@ -197,17 +217,48 @@ class LedgerTest {
                 if ((!held.equals(grade) || (second != null && !grade.equals(second))) && !hasHeldReason(gradeLines)) {
                     out.add(root.relativize(g) + " needs a nonempty section explaining the grade held");
                 }
-                var named = rows.values().stream().filter(r -> r.registration().equals(id)).toList();
-                if (named.isEmpty()) {
-                    out.add("no ledger row names registration " + id + ", graded " + grade + " in " + root.relativize(g));
+                String record = "docs/ledger/confirmations/" + id + "/round-" + i + ".md";
+                if (!record.equals(parsed.one("## Round " + i, "run-record")) || !Files.isRegularFile(root.resolve(record))) {
+                    out.add("passed round " + i + " of " + id + " needs its run record " + record);
+                }
+                passingRecords.add(record);
+                var named = citations.stream().filter(r -> r.runRecord().equals(record)).toList();
+                for (String key : passed) {
+                    String missing = "no ledger row names registration " + id + " and run record " + record + " for " + key;
+                    if (parsed.reportsSubset()) {
+                        required.putIfAbsent(new ByPass(family, key), missing);
+                        // Ledger grades are ordered A (strongest) through E (weakest).
+                        Row current = rows.get(key);
+                        if (current != null && current.grade().compareTo(held) < 0) {
+                            out.add("ledger row " + key + " is graded " + current.grade() + " but " + record + " held " + held);
+                        }
+                    } else if (named.stream().noneMatch(r -> r.id().equals(key))) {
+                        out.add(missing);
+                    }
                 }
                 for (Row r : named) {
+                    checkClaimBinding(r, parsed, out);
+                    if (!passed.contains(r.id())) {
+                        out.add("ledger row " + r.id() + " has no candidate pass in round " + i + " of " + id);
+                    }
                     if (!r.grade().equals(held)) {
                         out.add("ledger row " + r.id() + " is graded " + r.grade() + "; the grade held for round " + i + " of " + id + " is " + held);
+                    } else if (parsed.reportsSubset() && passed.contains(r.id())) {
+                        represented.add(new ByPass(family, r.id()));
+                    }
+                }
+            }
+            if (!passingRecords.isEmpty()) {
+                for (Row row : citations) {
+                    if (!passingRecords.contains(row.runRecord())) {
+                        out.add("ledger row " + row.id() + " names no passing run record of " + id + ": " + row.runRecord());
                     }
                 }
             }
         }
+        required.forEach((pass, missing) -> {
+            if (!represented.contains(pass)) out.add(missing);
+        });
         return out;
     }
 
@@ -241,6 +292,16 @@ class LedgerTest {
         assertTrue(ungraded(root, Map.of("x-1", b)).stream().anyMatch(x -> x.contains("explaining the grade held")));
         Files.writeString(g, graded + "grade-held: B\n\n## Grade held\nThe user selected B after reviewing both grades.\n");
         assertEquals(List.of(), ungraded(root, Map.of("x-1", b)));
+        for (String record : List.of("", "docs/ledger/confirmations/r1/round-2.md")) {
+            Row wrong = new Row("x-1", "B", "claim", "", "", "count", "r1", record, "", "");
+            assertTrue(ungraded(root, Map.of("x-1", wrong)).stream().anyMatch(s -> s.contains("round-1.md")));
+        }
+        Row unrelated = new Row("x-2", "B", "claim", "", "", "count", "r1", b.runRecord(), "", "");
+        for (Map<String, Row> rows : List.of(Map.of("x-2", unrelated), Map.of("x-1", b, "x-2", unrelated))) {
+            var problems = ungraded(root, rows);
+            assertTrue(problems.stream().anyMatch(p -> p.contains("ledger row x-2") && p.contains("no claim reserved")),
+                       problems.toString());
+        }
         Files.writeString(g, graded);
         assertTrue(ungraded(root, Map.of()).get(0).contains("no ledger row names registration r1"));
         Row a = new Row("x-1", "A", "claim", "", "", "count", "r1", "docs/ledger/confirmations/r1/round-1.md", "", "");
@@ -361,7 +422,9 @@ class LedgerTest {
     static Path registered(Path root, String outcome) throws IOException {
         Files.createDirectories(root.resolve("docs/ledger/confirmations/r1"));
         Files.createDirectories(root.resolve("docs/ledger/registrations"));
-        Files.writeString(root.resolve("docs/ledger/registrations/r1.md"), Registrations.S1 + "\nstudy: demo\n\n" + Registrations.S2 + "\nsession: auditor\n\n"
+        Files.writeString(root.resolve("docs/ledger/registrations/r1.md"), Registrations.S1
+                + "\nstudy: demo\nclaim: c1 | count | recognizes more than half | null p <= 0.5 | x-1\n\n"
+                + Registrations.S2 + "\nsession: auditor\n\n"
                 + Registrations.S3 + "\nscorer-commit: abc1234\n\n## Round 1\nrun-record: docs/ledger/confirmations/r1/round-1.md\noutcome: " + outcome + "\nearlier-rounds: none\n");
         Files.writeString(root.resolve("docs/ledger/registrations/TEMPLATE.md"), "template\n");
         Files.writeString(root.resolve("docs/ledger/confirmations/r1/round-1.md"), "round: 1\n");
@@ -376,6 +439,179 @@ class LedgerTest {
         assertTrue(gradeA(root, row("x-1", "count", "../registrations/r1", "docs/ledger/confirmations/r1/round-1.md", "", "")).get(0).contains("names no registration file"));
         assertTrue(gradeA(root, row("x-1", "count", "r1", "docs/ledger/registrations/r1.md", "", "")).get(0).contains("names no run record"));
         assertTrue(gradeA(root, row("x-1", "mechanism", "r1", "docs/ledger/confirmations/r1/round-2.md", "", "")).get(0).contains("names no run record"));
+    }
+
+    @Test
+    void aRegisteredARowUsesTheReservedKeyInsteadOfTheCandidateAlias(@TempDir Path root) throws IOException {
+        registered(root, "c1 pass");
+        String record = "docs/ledger/confirmations/r1/round-1.md";
+        assertEquals(List.of(), gradeA(root, row("x-1", "count", "r1", record, "", "")));
+        for (String unrelated : List.of("c1", "x-2")) {
+            var problems = gradeA(root, row(unrelated, "count", "r1", record, "", ""));
+            assertTrue(problems.stream().anyMatch(p -> p.contains("ledger row " + unrelated) && p.contains("no claim reserved")),
+                       problems.toString());
+        }
+    }
+
+    @Test
+    void everyCitedRegistrationMustReserveTheLedgerIdEvenWhenTheRoundFailed(@TempDir Path root) throws IOException {
+        registered(root, "c1 fail");
+        for (String grade : List.of("B", "C", "D", "E")) {
+            Row unrelated = new Row("x-2", grade, "claim", "", "", "count", "r1", "", "", "");
+            assertTrue(gradeA(root, unrelated).stream().anyMatch(p -> p.contains("no claim reserved")));
+            Row related = new Row("x-1", grade, "claim", "", "", "count", "r1", "", "", "");
+            assertEquals(List.of(), gradeA(root, related));
+        }
+    }
+
+    @Test
+    void aPassForOneCandidateCannotBeBorrowedByAnother(@TempDir Path root) throws IOException {
+        Path f = root.resolve("docs/ledger/registrations/r1.md");
+        var second = row("x-2", "count", "r1", "docs/ledger/confirmations/r1/round-1.md", "", "");
+        for (String outcome : List.of("c1 pass", "c1 pass, c20 pass", "c1 pass, c2 pass")) {
+            registered(root, outcome);
+            Files.writeString(f, Files.readString(f).replace(" | x-1", " | x-1\nclaim: c2 | count | second claim | null p <= 0.6 | x-2"));
+            assertEquals(outcome.endsWith(", c2 pass"), gradeA(root, second).isEmpty(), outcome);
+        }
+    }
+
+    @Test
+    void aSubsetDecisionGradesOnlyItsPassersAndAnAllBarsDecisionNeedsEveryPass(@TempDir Path root) throws IOException {
+        Path file = root.resolve("docs/ledger/registrations/r1.md");
+        String record = "docs/ledger/confirmations/r1/round-1.md";
+        var first = row("x-1", "count", "r1", record, "", "");
+        var second = row("x-2", "count", "r1", record, "", "");
+        registered(root, "c1 pass, c2 fail");
+        String family = Files.readString(file).replace(" | x-1", " | x-1\nclaim: c2 | count | second | null p <= 0.6 | x-2\nq: -");
+        Files.writeString(file, family);
+        assertTrue(!gradeA(root, first).isEmpty());
+        assertEquals(List.of(), ungraded(root, Map.of()));
+        Files.writeString(file, family.replace(", c2 fail", ""));
+        assertTrue(!gradeA(root, first).isEmpty());
+        Files.writeString(file, family.replace("q: -", "q: .05"));
+        assertEquals(List.of(), gradeA(root, first));
+        assertTrue(!gradeA(root, second).isEmpty());
+        assertTrue(ungraded(root, Map.of()).stream().anyMatch(s -> s.contains("has no result-auditor grade")));
+    }
+
+    private static String pairedGradeB() {
+        return "round: 1\ngrader: result-auditor\ngrading-record: first\ngrade: B\n"
+                + "transcript: " + "a".repeat(64) + " dolt:" + "b".repeat(32) + " result-auditor claude\n"
+                + "grader-2: codex\ngrade-2: B\ngrading-record-2: second\ntranscript: " + "c".repeat(64)
+                + " dolt:" + "d".repeat(32) + " codex-call codex\n";
+    }
+
+    @Test
+    void everyRowNamingAPassingRegistrationMustBindToItsOwnRun(@TempDir Path root) throws IOException {
+        registered(root, "c1 pass, c2 pass");
+        Path file = root.resolve("docs/ledger/registrations/r1.md");
+        String family = Files.readString(file).replace(" | x-1", " | x-1\nclaim: c2 | count | second | null p <= 0.6 | x-2\nq: -");
+        Files.writeString(file, family);
+        String base = "docs/ledger/confirmations/r1/round-1";
+        Files.writeString(root.resolve(base + "-grade.md"), pairedGradeB());
+        Row first = new Row("x-1", "B", "claim", "", "", "count", "r1", base + ".md", "", "");
+        var missing = ungraded(root, Map.of("x-1", first));
+        assertTrue(missing.stream().anyMatch(s -> s.contains("no ledger row names registration r1") && s.endsWith("for x-2")), missing.toString());
+        Row second = new Row("x-2", "B", "claim", "", "", "count", "r1", base + ".md", "", "");
+        assertEquals(List.of(), ungraded(root, Map.of("x-1", first, "x-2", second)));
+        for (String grade : List.of("A", "B", "C", "D", "E")) {
+            for (String path : List.of("", "docs/ledger/confirmations/r2/round-1.md")) {
+                Row extra = new Row("x-2", grade, "claim", "", "", grade.equals("A") ? "deterministic" : "count", "r1", path, "", "");
+                assertTrue(ungraded(root, Map.of("x-1", first, "x-2", extra)).stream().anyMatch(s -> s.contains("ledger row x-2 names no passing run record")));
+                assertTrue(gradeA(root, extra).stream().anyMatch(s -> s.contains("names no run record")));
+            }
+        }
+        Files.writeString(file, family.replace("q: -", "q: .05").replace("c2 pass", "c2 fail"));
+        Row failed = new Row("x-2", "B", "claim", "", "", "count", "r1", base + ".md", "", "");
+        assertTrue(ungraded(root, Map.of("x-1", first, "x-2", failed)).stream().anyMatch(s -> s.contains("x-2 has no candidate pass in round")));
+        assertTrue(!gradeA(root, row("x-2", "count", "r1", base + ".md", "", "")).isEmpty());
+    }
+
+    @Test
+    void eachPassingKeyNeedsItsOwnRowAndCannotSelectABetterRetryGrade(@TempDir Path root) throws IOException {
+        registered(root, "c1 pass, c2 fail");
+        Path file = root.resolve("docs/ledger/registrations/r1.md");
+        String base = "docs/ledger/confirmations/r1/round-";
+        String family = Files.readString(file).replace(" | x-1", " | x-1\nclaim: c2 | count | second | null p <= 0.6 | x-2\nq: .05");
+        Files.writeString(file, family + "\n## Round 2\nrun-record: " + base + "2.md\noutcome: c1 pass, c2 pass\nearlier-rounds: r1/round-1\n");
+        Files.writeString(root.resolve(base + "2.md"), "round: 2\n");
+        Files.writeString(root.resolve(base + "1-grade.md"), pairedGradeB().replace(": B", ": D"));
+        Files.writeString(root.resolve(base + "2-grade.md"), pairedGradeB().replace("round: 1", "round: 2").replace(": B", ": A"));
+        Row first = new Row("x-1", "D", "claim", "", "", "count", "r1", base + "1.md", "", "");
+        Row better = row("x-1", "count", "r1", base + "2.md", "", "");
+        Row second = row("x-2", "count", "r1", base + "2.md", "", "");
+        assertEquals(List.of(), ungraded(root, Map.of("x-1", first, "x-2", second)));
+        assertTrue(ungraded(root, Map.of("x-1", better, "x-2", second)).stream().anyMatch(s -> s.contains("x-1") && s.contains("held D")));
+        assertTrue(ungraded(root, Map.of("x-1", better)).stream().anyMatch(s -> s.contains("x-2")));
+    }
+
+    @Test
+    void aGradeIsBoundToTheSpecificRoundCitedByTheRow(@TempDir Path root) throws IOException {
+        registered(root, "c1 pass, c2 fail");
+        Path file = root.resolve("docs/ledger/registrations/r1.md");
+        String base = "docs/ledger/confirmations/r1/round-";
+        String family = Files.readString(file).replace(" | x-1", " | x-1\nclaim: c2 | count | second | null p <= 0.6 | x-2\nq: .05");
+        Files.writeString(file, family + "\n## Round 2\nrun-record: " + base + "2.md\noutcome: c1 fail, c2 pass\nearlier-rounds: r1/round-1\n");
+        Files.writeString(root.resolve(base + "2.md"), "round: 2\n");
+        String grade = pairedGradeB();
+        Files.writeString(root.resolve(base + "1-grade.md"), grade);
+        Files.writeString(root.resolve(base + "2-grade.md"), grade.replace("round: 1", "round: 2"));
+        Row first = new Row("x-1", "B", "claim", "", "", "count", "r1", base + "1.md", "", "");
+        assertTrue(ungraded(root, Map.of("x-1", first)).stream().anyMatch(s -> s.contains("round-2.md")));
+        Files.writeString(root.resolve(base + "2-grade.md"), grade.replace("round: 1", "round: 2").replace(": B", ": C"));
+        Row second = new Row("x-2", "C", "claim", "", "", "count", "r1", base + "2.md", "", "");
+        assertEquals(List.of(), ungraded(root, Map.of("x-1", first, "x-2", second)));
+    }
+
+    @Test
+    void aRepeatedByPassKeepsBothGradesAndOneCurrentRow(@TempDir Path root) throws IOException {
+        registered(root, "c1 pass, c2 fail");
+        Path dir = root.resolve("docs/ledger/registrations");
+        String family = Files.readString(dir.resolve("r1.md")).replace(" | x-1", " | x-1\nclaim: c2 | count | second | null p <= 0.6 | x-2\nq: .05");
+        String base = "docs/ledger/confirmations/r1/round-";
+        String grade = pairedGradeB();
+        Files.writeString(root.resolve(base + "1-grade.md"), grade);
+        for (String id : List.of("r1", "r2")) {
+            boolean same = id.equals("r1");
+            String next = same ? base + "2" : "docs/ledger/confirmations/r2/round-1";
+            Files.writeString(dir.resolve("r1.md"), same ? family + "\n## Round 2\nrun-record: " + next
+                    + ".md\noutcome: c1 pass, c2 fail\nearlier-rounds: r1/round-1\n" : family);
+            if (!same) Files.writeString(dir.resolve("r2.md"), family.replace("/r1/", "/r2/").replace("c1 ", "renamed "));
+            Files.createDirectories(root.resolve(next).getParent());
+            Files.writeString(root.resolve(next + ".md"), "round: " + (same ? 2 : 1) + "\n");
+            Path g = root.resolve(next + "-grade.md");
+            Files.writeString(g, grade.replace("round: 1", "round: " + (same ? 2 : 1)).replace(": B", ": C"));
+            Row row = new Row("x-1", "C", "claim", "", "", "count", id, next + ".md", "", "");
+            assertEquals(List.of(), ungraded(root, Map.of("x-1", row)), id);
+            Row earlier = new Row("x-1", "B", "claim", "", "", "count", "r1", base + "1.md", "", "");
+            assertTrue(ungraded(root, Map.of("x-1", earlier)).stream().anyMatch(s -> s.contains("held C")));
+            Path originalGrade = root.resolve(base + "1-grade.md");
+            Files.delete(originalGrade);
+            assertTrue(ungraded(root, Map.of("x-1", row)).stream().anyMatch(s -> s.contains("has no result-auditor grade")));
+            Files.writeString(originalGrade, grade);
+            if (!same) {
+                Path retry = dir.resolve("r2.md");
+                String retained = Files.readString(retry);
+                Files.writeString(retry, retained.replace("x-2", "x-3"));
+                assertTrue(ungraded(root, Map.of("x-1", row)).stream().anyMatch(s -> s.contains("no ledger row names registration r1")));
+                Files.writeString(retry, retained);
+            }
+            Row wrong = new Row("x-1", "B", "claim", "", "", "count", id, next + ".md", "", "");
+            assertTrue(ungraded(root, Map.of("x-1", wrong)).stream().anyMatch(s -> s.contains("is graded B")));
+            Files.delete(g);
+            assertTrue(ungraded(root, Map.of("x-1", row)).stream().anyMatch(s -> s.contains("has no result-auditor grade")));
+        }
+    }
+
+    @Test
+    void candidateNamesAreNeverParsedAsVerdicts(@TempDir Path root) throws IOException {
+        Path file = root.resolve("docs/ledger/registrations/r1.md");
+        for (String name : List.of("failed-control", "void-control")) {
+            registered(root, name + " pass");
+            Files.writeString(file, Files.readString(file).replace("claim: c1", "claim: " + name));
+            assertEquals(1, Registrations.parse("r1", Files.readString(file)).ran());
+            assertEquals(List.of(), gradeA(root, row("x-1", "count", "r1", "docs/ledger/confirmations/r1/round-1.md", "", "")));
+        }
     }
 
     @Test
