@@ -66,8 +66,8 @@ public final class LaminartCircuit {
     static final int POOL_RADIUS = 2; // engineering: RDR-101, Li 1998 A.6's "within distance 2"
     /** The grid points within POOL_RADIUS of a cell on an unbounded lattice: the divisor of Li 1998 A.6's mean. */
     static final int POOL_CELLS = poolCells();
-    static final float ATT_SD = 1.5f; // Fig 4 p. 26: sd 1.5 for every attentional simulation (Figs 4, 5)
-    static final float ATT_TWO_VAR = 2f * ATT_SD * ATT_SD; // Fig 4 p. 26: the Gaussian exp(-d^2 / (2 sd^2))
+    static final float ATT_SD = 1.5f; // Fig 4 p. 26: sd 1.5 is text on p. 26, not Fig 4 (Fig 4 is not on p. 26); the tag form has no text; every attentional simulation (Figs 4, 5)
+    static final float ATT_TWO_VAR = 2f * ATT_SD * ATT_SD; // Fig 4 p. 26: the Gaussian exp(-d^2 / (2 sd^2)); sd is text on p. 26, not Fig 4
     // T[r][k], r the source orientation, k the target
     static final float[][] T_PLUS = {{.9032f, .1282f}, // eq 20 p. 26
                                      {.1384f, .8443f}}; // eq 20 p. 26

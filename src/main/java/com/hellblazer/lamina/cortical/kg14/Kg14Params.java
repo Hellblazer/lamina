@@ -24,7 +24,7 @@ public record Kg14Params(float e, float f, float l, float h) {
     public static final float B = 3f; // eq 6 p. 010: bottom-up gain
     public static final float TIME_SCALE = 4f; // eq 6 p. 010: 4 dc/dt
     public static final float D = 30f; // eq 6 p. 011: self-excitation per item
-    public static final float R = 1f; // eq 6 p. 011: R_j = 1 without learning
+    public static final float R = 1f; // eq 6 p. 010: R_j = 1 without learning (section 6.2.1)
     public static final float EPS = 0.01f; // eq 7 p. 010
     public static final float LAMBDA = 0.1f; // eq 7 p. 010
     public static final float MU = 3f; // eq 7 p. 010

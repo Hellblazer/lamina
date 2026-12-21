@@ -21,6 +21,24 @@ pending."]
 
 ---
 
+## Outcomes
+
+One row per success criterion, gap and headline claim. The outcome is one of: met, partly met, not met, negative, withdrawn. A negative or
+not-met row cites a ledger row graded A, B or C, or says "not yet understood" and names an open bead. `RdrCloseTest` reads this table;
+`docs/rdr/close/README.md` states the rules.
+
+| claim | outcome | ledger row id | bead |
+| --- | --- | --- | --- |
+| [claim] | [outcome] | [row id] | [bead or -] |
+
+## Criteria changed after acceptance
+
+Write "None." or one row per criterion whose wording or scoring changed after the RDR was accepted.
+
+| old wording | new wording | data seen before the change | outcome under old | outcome under new |
+| --- | --- | --- | --- | --- |
+| [old] | [new] | [data] | [outcome] | [outcome] |
+
 ## Implementation vs. Plan
 
 ### What Was Implemented as Planned

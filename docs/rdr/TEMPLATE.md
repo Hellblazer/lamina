@@ -91,6 +91,9 @@ standards. Cite specific locations.]
 - **Documented** — from official docs or source reading
 - **Assumed** — needs validation before implementation]
 
+A finding marked Verified that is about a figure, a table, a numbered equation or an absence in a source records the page image looked at, as
+`page_view: <source> p. N`. `ResearchFindingTest` fails the build without it.
+
 ### Critical Assumptions
 
 [Load-bearing assumptions — if wrong, the approach fails.

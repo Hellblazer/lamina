@@ -4,7 +4,7 @@ package com.hellblazer.lamina.cortical.kg14;
 /**
  * The per-chunk habituative gate of KG14's field (RDR-103 Phase 1), on or off. Off is the printed field. On, each
  * chunk J carries a gate {@code z_J} that its own activity depletes, {@code dz_J/dt = eps (1 - z_J) - z_J (lambda [c_J]+
- * + mu [c_J]+^2)} (Gorchetchnikov and Grossberg 2000, eq A5, with the signal {@code [c]+} of departure 2), and the
+ * + mu [c_J]+^2)} (Grossberg and Myers 2000, ARTWORD, eq A5, with the signal {@code [c]+} of departure 2), and the
  * self-excitation {@code R D |J| f(c_J)} of eq 6 is multiplied by {@code z_J} (departure 1: the print has the self term
  * ungated; GM00 eq A2 and Grossberg and Kazerounian 2011 eq 17 gate it).
  *

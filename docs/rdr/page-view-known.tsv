@@ -1,0 +1,40 @@
+rdr	finding	bead
+RDR-093	- [x] With OR-1, OR-6 and OR-7, the printed equations reach Fig 3's structural targets (at	lamina-tj7.3
+RDR-093	- [x] The probe's transcription of constants and equations matches the page images. — **St	lamina-tj7.3
+RDR-094	8. CG87's printed sigmoid constants are misprints (Verified, research 3d and measure 2). C	lamina-tj7.3
+RDR-094	9. Order selectivity for 3-item lists depends on the random draw (Verified, measure 2). Wi	lamina-tj7.3
+RDR-094	11. Eq A25 maps onto the kit's existing term kinds (Verified, source search). The shunting	lamina-tj7.3
+RDR-094	12. KG14's printed equations do not reproduce its own Fig 6A (Verified, measure 4). At t =	lamina-tj7.3
+RDR-094	15. The role-kernel step of the selective field costs about three times a hand-fused scala	lamina-tj7.3
+RDR-094	17. LIST PARSE's printed eq 5 reproduces the order and transfer times of LP08's Fig 13 win	lamina-tj7.3
+RDR-094	- [x] The CG87 field runs on the kit's Layer23 kernel with K1 (or one Layer23 per chunk si	lamina-tj7.3
+RDR-094	- [x] The ∩ reading of eq A25's numerator is what CG87 simulated — **Status**: Verified — 	lamina-tj7.3
+RDR-095	- Verified (source): the shunt already multiplies the inhibition sum by (x + floor), so th	lamina-tj7.3
+RDR-095	- Verified (source): Projection and AreaPair already carry inter-area terms on another mod	lamina-tj7.3
+RDR-095	- Verified (page image): layer 6 (eq 14 to 15, p. 23), the layer 4 pyramids (eq 17 to 18, 	lamina-tj7.3
+RDR-095	- Verified (page image): the LGN is in the circuit loop. Eqs 6-7 build A and B from layer 	lamina-tj7.3
+RDR-095	- **Status**: Verified: `RowsFromDescriptionTest` (literal description and lattice kernel 	lamina-tj7.3
+RDR-099	3. On the kit's KG14-shaped field the gate is open, and the rate is the limit (Verified, s	lamina-tj7.3
+RDR-099	6. KG14's other printed input amplitude cannot be used without refitting (Verified, spike 	lamina-tj7.3
+RDR-099	- [x] At G08's figure amplitudes the eq 6 gate is closed — **Status**: Verified (discovery	lamina-tj7.3
+RDR-099	- [x] Plain FP32 cannot integrate eq 12 at KG14's printed scale, and a compensated FP32 pa	lamina-tj7.3
+RDR-102	1. Verified (spike, `docs/list-store-recall/run1/`, rev f459fc2). In the first design, the	lamina-tj7.3
+RDR-102	5. Verified (spike, `sweep3/sweep.out`). b, the coupling that holds the read-back in the X	lamina-tj7.3
+RDR-102	6. Verified (spike, `ListStoreTest.theRowIsTheFixedPointOfEq9`). Eq 8 integrated explicitl	lamina-tj7.3
+RDR-102	13. Verified (spike, `docs/list-store-recall/topdown/`, rev 5fa195e plus the study lever o	lamina-tj7.3
+RDR-102	14. Verified (spike, `docs/list-store-recall/spikes/a7-cue-form/`, commit 9765792, seeds 1	lamina-tj7.3
+RDR-102	15. Verified (spike, `docs/list-store-recall/spikes/a8-splitting/`, commit 7bb6360, seeds 	lamina-tj7.3
+RDR-102	16. Verified (spike, `docs/list-store-recall/spikes/a10-carry-over/`, commit 4fed004, seed	lamina-tj7.3
+RDR-102	- [x] 1. The row is the fixed point of eq 8 under the gate, with eq 3's term off so that Y	lamina-tj7.3
+RDR-102	- [x] 6. b = .7 is the coupling that holds the read-back. **Status**: Verified (Key Discov	lamina-tj7.3
+RDR-102	- [x] 7. The cue enters KG14's eq 6 as an external input, `4 dc/dt += (1 - c) I`, added by	lamina-tj7.3
+RDR-102	- [x] 8. Eq 3's read-back term enters layer 6's shunting drive as `Y_i += dt (1 - Y_i) Σ_j	lamina-tj7.3
+RDR-103	1. Verified (source search, 103-research-6). ARTWORD gates every specific signal by its ow	lamina-tj7.3
+RDR-103	2. Verified (source search, 103-research-5 and 103-research-9). GK11 gates the working-mem	lamina-tj7.3
+RDR-103	4. Verified (source search, 103-research-1). G08's eq 3 adds `Σ_j f1(C_j) M_ji` to layer 6	lamina-tj7.3
+RDR-103	6. Verified (source search, 103-research-7). ARTWORD's resonance ends by habituative colla	lamina-tj7.3
+RDR-103	- [x] 5. With the modulatory form, the row tap of an item not on the list stays at the flo	lamina-tj7.3
+RDR-103	- [refuted at delays 0 to 1: on the calibration grid under C1, L's chunk leads the readout	lamina-tj7.3
+RDR-105	- ✅ Verified (source search). KG14 eq 6's E is built by folding it into the term coefficie	lamina-tj7.3
+RDR-105	- ✅ Verified (source search). 1.12.527 eq 33 prints its inhibition inside the `(1 - B)( ..	lamina-tj7.3
+RDR-105	- ✅ Verified (source search) for the code; the identity is algebra (research 5). An inhibi	lamina-tj7.3

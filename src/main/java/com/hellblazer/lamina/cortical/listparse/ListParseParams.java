@@ -40,7 +40,7 @@ public record ListParseParams(float itemDecay, float e, float surround, float b,
     public static final float E = 0.05f; // eq 2 p. 096: human data
     public static final float F = 1.25f; // eq 2 p. 096: human data
     public static final float B = 0.7f; // eq 3 p. 096: A.3 prose, human data (Table 3 prints .2)
-    public static final float TABLE3_B = 0.2f; // eq 3 p. 056: Table 3, serial recall
+    public static final float TABLE3_B = 0.2f; // eq 3 p. 056: Table 3 on p. 56, not eq 3 (eq 3 is on p. 96); the tag form has no table
     public static final float CHUNK_DECAY = 0.1f; // eq 5 p. 097
     public static final float EXCITATION_GAIN = 20f; // eq 5 p. 097
     public static final float NORMALIZER = 10f; // eq 5 p. 097
@@ -48,11 +48,11 @@ public record ListParseParams(float itemDecay, float e, float surround, float b,
     public static final float INHIBITION_GAIN = 2f; // eq 5 p. 097
     public static final float F1_HALF = 1e-6f; // eq 4 p. 096
     public static final float INITIAL_WEIGHT = 0.001f; // eq 6 p. 098: W(0) = .001; M(0) = .001 under eq 8, same page
-    public static final float F2_HALF = 1e-5f; // eq 7 p. 098: half-activation point of f2
+    public static final float F2_HALF = 1e-5f; // eq 7 p. 097: half-activation point of f2
     public static final float INSTAR_RATE = 1f; // eq 6 p. 098: a1 = 1
     public static final float INSTAR_GAIN = 1f; // eq 6 p. 098: d1 = 1
     public static final float INSTAR_COMPETITION = 2f; // eq 6 p. 098: h1 = 2
-    public static final float OUTSTAR_RATE = 1f; // OR-5: a2 = 1 (eq 8 p. 098)
+    public static final float OUTSTAR_RATE = 1f; // eq 8 p. 098: a2 = 1, printed (RDR-102 erratum; RDR-099 recorded it as the open reading OR-5)
 
     /** The printed constants, b = .7, f1 on {@code [C]+}, self-inclusive masking, chunks read X, no top-down. */
     public static ListParseParams published() {

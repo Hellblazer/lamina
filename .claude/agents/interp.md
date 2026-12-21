@@ -42,8 +42,7 @@ T3 first: `knowledge__dt-papers` (Zoology, Reservoir Transformers),
 may use `WebSearch` and `WebFetch` for primary mechanism papers (Olsson et
 al. 2022 induction heads; Xie et al. 2021; Elhage et al. 2021 mathematical
 framework; Vaswani et al. 2017). Every web citation is marked WEB with its
-URL; every T3 citation is marked T3 with the document title. Never read
-PDFs from disk.
+URL; every T3 citation is marked T3 with the document title. Search T3 first, and use what it returns. The indexed text is not enough for four kinds of claim: about a figure, about a table, about a typeset equation or its constants, and that a source does not contain something. Figures are images the index does not hold, and equation text is often damaged in extraction. For those, look at the page image (`mcp__DEVONthink__extract_record_visuals` on the paper's record, read-only; never touch files inside a database package) and write `page_view: <record or title> p. N` with the finding. If you cannot view the page, mark the claim `text-only` and do not call it verified. If T3 lacks a source, say so.
 
 ## Citation rule
 

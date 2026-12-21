@@ -1,0 +1,193 @@
+rdr	rule	detail	bead
+RDR-092	4-bead	r092-01	lamina-tj7.8
+RDR-092	4-bead	r092-02	lamina-tj7.8
+RDR-092	4-bead	r092-03	lamina-tj7.8
+RDR-092	4-bead	r092-05	lamina-tj7.8
+RDR-092	4-bead	r092-06	lamina-tj7.8
+RDR-092	4-bead	r092-10	lamina-tj7.8
+RDR-092	4-bead	r092-11	lamina-tj7.8
+RDR-092	4-bead	r092-13	lamina-tj7.8
+RDR-092	4-bead	r092-15	lamina-tj7.8
+RDR-092	4-bead	r092-16	lamina-tj7.8
+RDR-092	4-detectable	r092-01	lamina-tj7.8
+RDR-092	4-detectable	r092-02	lamina-tj7.8
+RDR-092	4-detectable	r092-03	lamina-tj7.8
+RDR-092	4-detectable	r092-05	lamina-tj7.8
+RDR-092	4-detectable	r092-06	lamina-tj7.8
+RDR-092	4-detectable	r092-10	lamina-tj7.8
+RDR-092	4-detectable	r092-11	lamina-tj7.8
+RDR-092	4-detectable	r092-13	lamina-tj7.8
+RDR-092	4-detectable	r092-15	lamina-tj7.8
+RDR-092	4-detectable	r092-16	lamina-tj7.8
+RDR-093	2-outcome-table	no section headed Outcomes	lamina-tj7.2
+RDR-093	4-bead	r093-01	lamina-tj7.8
+RDR-093	4-bead	r093-04	lamina-tj7.8
+RDR-093	4-bead	r093-10	lamina-tj7.8
+RDR-093	4-bead	r093-13	lamina-tj7.8
+RDR-093	4-bead	r093-16	lamina-tj7.8
+RDR-093	4-detectable	r093-01	lamina-tj7.8
+RDR-093	4-detectable	r093-04	lamina-tj7.8
+RDR-093	4-detectable	r093-10	lamina-tj7.8
+RDR-093	4-detectable	r093-13	lamina-tj7.8
+RDR-093	4-detectable	r093-16	lamina-tj7.8
+RDR-093	7-criteria-changed	no section headed Criteria changed after acceptance	lamina-tj7.2
+RDR-094	2-outcome-table	no section headed Outcomes	lamina-tj7.2
+RDR-094	4-bead	r094-02	lamina-tj7.8
+RDR-094	4-bead	r094-03	lamina-tj7.8
+RDR-094	4-bead	r094-05	lamina-tj7.8
+RDR-094	4-bead	r094-06	lamina-tj7.8
+RDR-094	4-bead	r094-12	lamina-tj7.8
+RDR-094	4-bead	r094-14	lamina-tj7.8
+RDR-094	4-bead	r094-15	lamina-tj7.8
+RDR-094	4-bead	r094-16	lamina-tj7.8
+RDR-094	4-bead	r094-17	lamina-tj7.8
+RDR-094	4-detectable	r094-02	lamina-tj7.8
+RDR-094	4-detectable	r094-03	lamina-tj7.8
+RDR-094	4-detectable	r094-05	lamina-tj7.8
+RDR-094	4-detectable	r094-06	lamina-tj7.8
+RDR-094	4-detectable	r094-12	lamina-tj7.8
+RDR-094	4-detectable	r094-14	lamina-tj7.8
+RDR-094	4-detectable	r094-15	lamina-tj7.8
+RDR-094	4-detectable	r094-16	lamina-tj7.8
+RDR-094	4-detectable	r094-17	lamina-tj7.8
+RDR-094	7-criteria-changed	no section headed Criteria changed after acceptance	lamina-tj7.2
+RDR-095	2-outcome-table	no section headed Outcomes	lamina-tj7.2
+RDR-095	7-criteria-changed	no section headed Criteria changed after acceptance	lamina-tj7.2
+RDR-096	2-outcome-table	no section headed Outcomes	lamina-tj7.2
+RDR-096	7-criteria-changed	no section headed Criteria changed after acceptance	lamina-tj7.2
+RDR-097	2-outcome-table	no section headed Outcomes	lamina-tj7.2
+RDR-097	7-criteria-changed	no section headed Criteria changed after acceptance	lamina-tj7.2
+RDR-098	2-outcome-table	no section headed Outcomes	lamina-tj7.2
+RDR-098	7-criteria-changed	no section headed Criteria changed after acceptance	lamina-tj7.2
+RDR-099	2-outcome-table	no section headed Outcomes	lamina-tj7.2
+RDR-099	4-bead	r099-05	lamina-tj7.8
+RDR-099	4-bead	r099-06	lamina-tj7.8
+RDR-099	4-bead	r099-07	lamina-tj7.8
+RDR-099	4-bead	r099-08	lamina-tj7.8
+RDR-099	4-bead	r099-09	lamina-tj7.8
+RDR-099	4-bead	r099-12	lamina-tj7.8
+RDR-099	4-bead	r099-13	lamina-tj7.8
+RDR-099	4-bead	r099-14	lamina-tj7.8
+RDR-099	4-bead	r099-15	lamina-tj7.8
+RDR-099	4-bead	r099-16	lamina-tj7.8
+RDR-099	4-bead	r099-18	lamina-tj7.8
+RDR-099	4-bead	r099-20	lamina-tj7.8
+RDR-099	4-bead	r099-23	lamina-tj7.8
+RDR-099	4-bead	r099-27	lamina-tj7.8
+RDR-099	4-bead	r099-28	lamina-tj7.8
+RDR-099	4-detectable	r099-05	lamina-tj7.8
+RDR-099	4-detectable	r099-06	lamina-tj7.8
+RDR-099	4-detectable	r099-07	lamina-tj7.8
+RDR-099	4-detectable	r099-08	lamina-tj7.8
+RDR-099	4-detectable	r099-09	lamina-tj7.8
+RDR-099	4-detectable	r099-12	lamina-tj7.8
+RDR-099	4-detectable	r099-13	lamina-tj7.8
+RDR-099	4-detectable	r099-14	lamina-tj7.8
+RDR-099	4-detectable	r099-15	lamina-tj7.8
+RDR-099	4-detectable	r099-16	lamina-tj7.8
+RDR-099	4-detectable	r099-18	lamina-tj7.8
+RDR-099	4-detectable	r099-20	lamina-tj7.8
+RDR-099	4-detectable	r099-23	lamina-tj7.8
+RDR-099	4-detectable	r099-27	lamina-tj7.8
+RDR-099	4-detectable	r099-28	lamina-tj7.8
+RDR-099	7-criteria-changed	no section headed Criteria changed after acceptance	lamina-tj7.2
+RDR-102	2-outcome-table	no section headed Outcomes	lamina-tj7.2
+RDR-102	4-bead	r102-06	lamina-tj7.8
+RDR-102	4-bead	r102-07	lamina-tj7.8
+RDR-102	4-bead	r102-10	lamina-tj7.8
+RDR-102	4-detectable	r102-06	lamina-tj7.8
+RDR-102	4-detectable	r102-07	lamina-tj7.8
+RDR-102	4-detectable	r102-10	lamina-tj7.8
+RDR-102	7-criteria-changed	no section headed Criteria changed after acceptance	lamina-tj7.2
+RDR-103	2-outcome-table	no section headed Outcomes	lamina-tj7.2
+RDR-103	4-bead	r103-01	lamina-tj7.8
+RDR-103	4-bead	r103-02	lamina-tj7.8
+RDR-103	4-bead	r103-03	lamina-tj7.8
+RDR-103	4-bead	r103-06	lamina-tj7.8
+RDR-103	4-bead	r103-08	lamina-tj7.8
+RDR-103	4-bead	r103-10	lamina-tj7.8
+RDR-103	4-bead	r103-11	lamina-tj7.8
+RDR-103	4-bead	r103-12	lamina-tj7.8
+RDR-103	4-bead	r103-13	lamina-tj7.8
+RDR-103	4-bead	r103-14	lamina-tj7.8
+RDR-103	4-detectable	r103-01	lamina-tj7.8
+RDR-103	4-detectable	r103-02	lamina-tj7.8
+RDR-103	4-detectable	r103-03	lamina-tj7.8
+RDR-103	4-detectable	r103-06	lamina-tj7.8
+RDR-103	4-detectable	r103-08	lamina-tj7.8
+RDR-103	4-detectable	r103-10	lamina-tj7.8
+RDR-103	4-detectable	r103-11	lamina-tj7.8
+RDR-103	4-detectable	r103-12	lamina-tj7.8
+RDR-103	4-detectable	r103-13	lamina-tj7.8
+RDR-103	4-detectable	r103-14	lamina-tj7.8
+RDR-103	7-criteria-changed	no section headed Criteria changed after acceptance	lamina-tj7.2
+RDR-104	2-outcome-table	no section headed Outcomes	lamina-tj7.2
+RDR-104	7-criteria-changed	no section headed Criteria changed after acceptance	lamina-tj7.2
+RDR-105	2-outcome-table	no section headed Outcomes	lamina-tj7.2
+RDR-105	7-criteria-changed	no section headed Criteria changed after acceptance	lamina-tj7.2
+unattributed	4-bead	lam-03	lamina-tj7.8
+unattributed	4-bead	lam-05	lamina-tj7.8
+unattributed	4-bead	lam-08	lamina-tj7.8
+unattributed	4-bead	lam-09	lamina-tj7.8
+unattributed	4-bead	lam-11	lamina-tj7.8
+unattributed	4-bead	lam-12	lamina-tj7.8
+unattributed	4-bead	lam-13	lamina-tj7.8
+unattributed	4-bead	lam-14	lamina-tj7.8
+unattributed	4-bead	lam-15	lamina-tj7.8
+unattributed	4-bead	lam-16	lamina-tj7.8
+unattributed	4-bead	lam-17	lamina-tj7.8
+unattributed	4-bead	lam-19	lamina-tj7.8
+unattributed	4-bead	lam-22	lamina-tj7.8
+unattributed	4-bead	lam-24	lamina-tj7.8
+unattributed	4-bead	lam-26	lamina-tj7.8
+unattributed	4-bead	lam-27	lamina-tj7.8
+unattributed	4-bead	lam-29	lamina-tj7.8
+unattributed	4-bead	lam-32	lamina-tj7.8
+unattributed	4-bead	lam-33	lamina-tj7.8
+unattributed	4-bead	lam-34	lamina-tj7.8
+unattributed	4-bead	lam-35	lamina-tj7.8
+unattributed	4-bead	lam-37	lamina-tj7.8
+unattributed	4-bead	lam-38	lamina-tj7.8
+unattributed	4-bead	lam-39	lamina-tj7.8
+unattributed	4-bead	lam-40	lamina-tj7.8
+unattributed	4-bead	readme-02	lamina-tj7.8
+unattributed	4-bead	readme-04	lamina-tj7.8
+unattributed	4-bead	vis-06	lamina-tj7.8
+unattributed	4-bead	vis-08	lamina-tj7.8
+unattributed	4-bead	vis-09	lamina-tj7.8
+unattributed	4-bead	vis-11	lamina-tj7.8
+unattributed	4-bead	vis-14	lamina-tj7.8
+unattributed	4-bead	vis-17	lamina-tj7.8
+unattributed	4-detectable	lam-03	lamina-tj7.8
+unattributed	4-detectable	lam-05	lamina-tj7.8
+unattributed	4-detectable	lam-08	lamina-tj7.8
+unattributed	4-detectable	lam-09	lamina-tj7.8
+unattributed	4-detectable	lam-11	lamina-tj7.8
+unattributed	4-detectable	lam-12	lamina-tj7.8
+unattributed	4-detectable	lam-13	lamina-tj7.8
+unattributed	4-detectable	lam-14	lamina-tj7.8
+unattributed	4-detectable	lam-15	lamina-tj7.8
+unattributed	4-detectable	lam-16	lamina-tj7.8
+unattributed	4-detectable	lam-17	lamina-tj7.8
+unattributed	4-detectable	lam-19	lamina-tj7.8
+unattributed	4-detectable	lam-22	lamina-tj7.8
+unattributed	4-detectable	lam-24	lamina-tj7.8
+unattributed	4-detectable	lam-26	lamina-tj7.8
+unattributed	4-detectable	lam-27	lamina-tj7.8
+unattributed	4-detectable	lam-29	lamina-tj7.8
+unattributed	4-detectable	lam-32	lamina-tj7.8
+unattributed	4-detectable	lam-33	lamina-tj7.8
+unattributed	4-detectable	lam-34	lamina-tj7.8
+unattributed	4-detectable	lam-35	lamina-tj7.8
+unattributed	4-detectable	lam-37	lamina-tj7.8
+unattributed	4-detectable	lam-38	lamina-tj7.8
+unattributed	4-detectable	lam-39	lamina-tj7.8
+unattributed	4-detectable	lam-40	lamina-tj7.8
+unattributed	4-detectable	readme-02	lamina-tj7.8
+unattributed	4-detectable	readme-04	lamina-tj7.8
+unattributed	4-detectable	vis-06	lamina-tj7.8
+unattributed	4-detectable	vis-08	lamina-tj7.8
+unattributed	4-detectable	vis-09	lamina-tj7.8
+unattributed	4-detectable	vis-11	lamina-tj7.8
+unattributed	4-detectable	vis-14	lamina-tj7.8
+unattributed	4-detectable	vis-17	lamina-tj7.8

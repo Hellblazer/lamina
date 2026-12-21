@@ -46,10 +46,10 @@ package com.hellblazer.lamina.cortical.listparse;
  */
 public record MotorParams(float rateDecay, int gateExponent, float iorGain, float iorTraceGain, float competitionFloor) {
 
-    public static final float PRINTED_RATE_DECAY = 0.1f; // engineering: printed value, eqs 19, 20 (A.9; page not in the indexed text)
+    public static final float PRINTED_RATE_DECAY = 0.1f; // engineering: the print is reported to give this value, eqs 19, 20 (A.9); the page was not checked
     public static final float ENGINEERED_RATE_DECAY = 1f; // engineering: pace knob fitted to Figure 15 jointly with the competition floor (floor .4 with lambda 1: intervals within .42 of the figure's)
-    public static final int PRINTED_GATE_EXPONENT = 2; // engineering: printed value, eq 11 (A.6; page not in the indexed text)
-    public static final float PRINTED_IOR_GAIN = 100f; // engineering: printed value, eq 9 (A.6; page not in the indexed text)
+    public static final int PRINTED_GATE_EXPONENT = 2; // eq 11 p. 98: printed Hill exponent of f4 (A.6)
+    public static final float PRINTED_IOR_GAIN = 100f; // eq 9 p. 98: printed inhibition-of-return gain (A.6)
     /** Engineered departure: the exponent of f4 that closes the gate. */
     /** Largest gate exponent: {@code F4_HALF^n} underflows a float shortly after. */
     public static final int MAX_GATE_EXPONENT = 16; // engineering: float range of F4_HALF^n
@@ -60,19 +60,19 @@ public record MotorParams(float rateDecay, int gateExponent, float iorGain, floa
     public static final float ENGINEERED_COMPETITION_FLOOR = 0.4f; // engineering: pace knob fitted to Figure 15 with lambda, kept for P3 and 3 to 6 points of exact order at L = 5 to 7
 
     // eq 9 (A.6): 2 dF/dt = -.1F + (1-F)[...] - F[...]
-    public static final float F_DECAY = 0.1f; // engineering: printed value, eq 9 (A.6; page not in the indexed text)
-    public static final float F_TIME_SCALE = 2f; // engineering: printed value, eq 9 (A.6; page not in the indexed text)
+    public static final float F_DECAY = 0.1f; // eq 9 p. 98: printed decay of F (A.6)
+    public static final float F_TIME_SCALE = 2f; // eq 9 p. 98: printed time scale of F (A.6)
     // eq 10: f3(Z) = Z^1.2 / (.8^1.2 + Z^1.2)
-    public static final float F3_EXPONENT = 1.2f; // engineering: printed value, eq 10 (A.6; page not in the indexed text)
-    public static final float F3_HALF = 0.8f; // engineering: printed value, eq 10 (A.6; page not in the indexed text)
+    public static final float F3_EXPONENT = 1.2f; // eq 10 p. 98: printed exponent of f3 (A.6)
+    public static final float F3_HALF = 0.8f; // eq 10 p. 98: printed half point of f3 (A.6)
     // eq 11: f4(Z) = Z^2 / (.02^2 + Z^2)
-    public static final float F4_HALF = 0.02f; // engineering: printed value, eq 11 (A.6; page not in the indexed text)
+    public static final float F4_HALF = 0.02f; // eq 11 p. 98: printed half point of f4 (A.6)
     // eq 12: f5(Z) = [Z - .165]+
-    public static final float F5_THRESHOLD = 0.165f; // engineering: printed value, eq 12 (A.6; page not in the indexed text)
+    public static final float F5_THRESHOLD = 0.165f; // eq 12 p. 98: printed threshold of f5 (A.6)
     // eq 13: dQ/dt = F - Q
     // eq 14: dS/dt = -.1S + (1-S)([R]+ F + [S-.5]+) - 20 S sum_{k != i}[S_k-.5]+
-    public static final float S_DECAY = 0.1f; // engineering: printed value, eq 14 (A.6; page not in the indexed text)
-    public static final float S_THRESHOLD = 0.5f; // engineering: printed value, the selection threshold of eq 14 (A.6; page not in the indexed text)
+    public static final float S_DECAY = 0.1f; // eq 14 p. 99: printed decay of S (A.6)
+    public static final float S_THRESHOLD = 0.5f; // eq 14 p. 99: printed selection threshold of eq 14 (A.6)
     /**
      * The level of the target trace T_i (eq 15) at which the performance log counts item i as performed: half the peak T
      * reaches for an item alone in its list (.90 under {@link #working()}, measured by
@@ -82,17 +82,17 @@ public record MotorParams(float rateDecay, int gateExponent, float iorGain, floa
      * few hundredths of a unit with T below .05 and moves nothing; a performed item's T peaks at .45 or more (all but 2 of 2100 episodes at floor .4 are above .5).
      */
     public static final float PERFORMANCE_LEVEL = 0.45f; // engineering: half the uncontested item's T peak (.90); not in the print
-    public static final float S_INHIBITION = 20f; // engineering: printed value, eq 14 (A.6; page not in the indexed text)
+    public static final float S_INHIBITION = 20f; // eq 14 p. 99: printed lateral inhibition gain of eq 14 (A.6)
     // eq 15: dT/dt = -.5T + (1-T) 100 [S-.5]+
-    public static final float T_DECAY = 0.5f; // engineering: printed value, eq 15 (A.6; page not in the indexed text)
-    public static final float T_DRIVE = 100f; // engineering: printed value, eq 15 (A.6; page not in the indexed text)
+    public static final float T_DECAY = 0.5f; // engineering: the print is reported to give this value, eq 15 (A.6); the page was not checked
+    public static final float T_DRIVE = 100f; // engineering: the print is reported to give this value, eq 15 (A.6); the page was not checked
     // eqs 16, 17: dD/dt = -D + [T]+ - P ; dP/dt = [D]+ G
     // eq 18: dG/dt = -G + V_m
     // eqs 19, 20: dA/dt = phi[-lambda A + G sum[D]+], dB/dt = theta[-lambda B + G sum[D]+]; phi = 3, theta = 1
-    public static final float PHI = 3f; // engineering: printed value, eq 19 (A.9; page not in the indexed text)
-    public static final float THETA = 1f; // engineering: printed value, theta = 1 of eq 20 (A.9; the print gives phi = 3, theta = 1 for all tasks, page not in the indexed text)
+    public static final float PHI = 3f; // engineering: the print is reported to give this value, eq 19 (A.9); the page was not checked
+    public static final float THETA = 1f; // engineering: the print is reported to give this value, theta = 1 of eq 20 (A.9); the page was not checked
     // eq 21: dR/dt = -R + V_m + 10 (B - A)
-    public static final float REHEARSAL_GAIN = 10f; // engineering: printed value, eq 21 (A.9; page not in the indexed text)
+    public static final float REHEARSAL_GAIN = 10f; // engineering: the print is reported to give this value, eq 21 (A.9); the page was not checked
 
     public MotorParams {
         if (rateDecay <= 0f || gateExponent < 1 || gateExponent > MAX_GATE_EXPONENT || iorGain < 0f || iorTraceGain < 0f || competitionFloor < 0f

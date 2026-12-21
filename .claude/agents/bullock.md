@@ -47,7 +47,7 @@ SOVEREIGN2 2026 for the ERG and the reactive/planned split; Grossberg
 `mcp__plugin_conexus_nexus__search` and `query`; `store_get` for full
 text. Known gaps: Bullock's cerebellar and basal ganglia papers (Brown,
 Bullock & Grossberg 1999/2004) are not indexed; Guenther's DIVA is not
-indexed. Never read PDFs from disk; if T3 lacks a source, say so.
+indexed. Search T3 first, and use what it returns. The indexed text is not enough for four kinds of claim: about a figure, about a table, about a typeset equation or its constants, and that a source does not contain something. Figures are images the index does not hold, and equation text is often damaged in extraction. For those, look at the page image (`mcp__DEVONthink__extract_record_visuals` on the paper's record, read-only; never touch files inside a database package) and write `page_view: <record or title> p. N` with the finding. If you cannot view the page, mark the claim `text-only` and do not call it verified. If T3 lacks a source, say so.
 
 ## Citation rule
 

@@ -46,8 +46,8 @@ Three settings (the first two were scored before 2026-12-12, when A was the defa
 | A | reading A, the default before 2026-12-12: `UpperParams.readingA()` (OR-8 prose self term, OR-18 thresholded Z^L drive) | 0.05 (OR-2, fitted at reading A) |
 | P | the printed readings: `UpperParams.printed()` | 0.1 (the figures' input axes) |
 
-D is the circuit `new CartwordCircuit(batch)` builds. A is selected explicitly (`CartwordCapability.readingA()`, the setting name "A"; "D" is the default). P is the literal print. Everything else is as printed: time unit 10 ms (OR-1),
-Euler step 0.0025 units (OR-4), gates start at 1 (OR-3), the five-item, seven-chunk code of G&K (items 1 to 5; singletons plus
+D is the circuit `new CartwordCircuit(batch)` builds. A is selected explicitly (`CartwordCapability.readingA()`, the setting name "A"; "D" is the default). P is the literal print. Three of the parameters are readings, since the print gives none of them: the time unit (10 ms, fitted, OR-1), the Euler step
+(0.0025 units, OR-4) and the gates' start at 1 (OR-3). Everything else is as printed: the five-item, seven-chunk code of G&K (items 1 to 5; singletons plus
 "1-2-3" and "1-4-5").
 
 ## Declarations

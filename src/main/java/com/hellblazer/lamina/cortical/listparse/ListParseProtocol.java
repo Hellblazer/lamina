@@ -14,9 +14,9 @@ package com.hellblazer.lamina.cortical.listparse;
  */
 public record ListParseProtocol(int[] list, float amplitude, int duration, int ioi, int stepsPerUnit) {
 
-    public static final float AMPLITUDE = 0.1f; // eq 2 p. 095: A.2, pulse magnitude
-    public static final int DURATION = 1; // eq 2 p. 095: A.2, one simulation time unit
-    public static final int IOI = 5; // eq 2 p. 095: A.2, items every five time units (500 ms)
+    public static final float AMPLITUDE = 0.1f; // eq 2 p. 095: A.2 prose on p. 95, not eq 2 (eq 2 is on p. 96); the tag form has no prose; pulse magnitude
+    public static final int DURATION = 1; // eq 2 p. 095: A.2 prose on p. 95, not eq 2 (eq 2 is on p. 96); the tag form has no prose; one simulation time unit
+    public static final int IOI = 5; // eq 2 p. 095: A.2 prose on p. 95, not eq 2 (eq 2 is on p. 96); the tag form has no prose; items every five time units (500 ms)
     public static final int STEPS_PER_UNIT = 20_000; // engineering: dt 5e-5 (RDR-094 Step 2), Euler stable at rate*dt < 2
 
     public ListParseProtocol {

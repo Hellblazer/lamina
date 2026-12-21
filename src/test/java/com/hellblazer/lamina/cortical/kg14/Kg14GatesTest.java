@@ -17,8 +17,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * seed 0, five items, lists 0 1 2 3, 4 3 2 and 1 0, to t = 30 at the RDR-094 step). With the gates on the upper slab
  * is {@code [c][z]}, so the digest folds only the first {@code chunks * batch} values of it.
  *
- * <p>Fidelity: a chunk held at c &gt; 0 drives its gate to the equilibrium of GM00 eq A5 (Gorchetchnikov and
- * Grossberg 2000), {@code dz/dt = eps (1 - z) - z (lambda [c]+ + mu [c]+^2) = 0}, that is
+ * <p>Fidelity: a chunk held at c &gt; 0 drives its gate to the equilibrium of GM00 eq A5 (Grossberg and Myers
+ * 2000, ARTWORD, with the signal {@code [c]+} of departure 2), {@code dz/dt = eps (1 - z) - z (lambda [c]+ + mu [c]+^2) = 0}, that is
  * {@code z = eps / (eps + lambda c + mu c^2)}; a chunk at c &lt;= 0 has no depletion and keeps z = 1.
  */
 class Kg14GatesTest {

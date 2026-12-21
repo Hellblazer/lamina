@@ -168,7 +168,7 @@ public final class ListParseKitCircuit {
             this.areas = new AreaPair(lower, upper, projection);
         } else {
             // f2 acts on [C]+ as the legacy field does: eq 7 as printed is singular below 0
-            Signal f2 = Signal.hill(0f, 3, ListParseParams.f2Cube(), true); // eq 7 p. 098: C^3 / (1e-5^3 + C^3)
+            Signal f2 = Signal.hill(0f, 3, ListParseParams.f2Cube(), true); // eq 7 p. 097: C^3 / (1e-5^3 + C^3)
             this.instar = new InstarLaw(ListParseParams.INSTAR_RATE, ListParseParams.INSTAR_GAIN,
                                         ListParseParams.INSTAR_COMPETITION, f2, cAt, xAt, weights,
                                         new float[weights.value().length], learning);

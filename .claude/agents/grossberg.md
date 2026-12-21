@@ -50,8 +50,7 @@ VITE; Bullock, Grossberg & Guenther 1992 DIRECT). Use
 `mcp__plugin_conexus_nexus__query` with `author` or document titles; use
 `store_get` for the full text of a matched document. Known gaps: the 1978
 Grossberg working-memory paper, Grossberg 1988 "17 problems", and
-Carpenter's primaries are not indexed. Never read PDFs from disk; if T3
-lacks a source, say so.
+Carpenter's primaries are not indexed. Search T3 first, and use what it returns. The indexed text is not enough for four kinds of claim: about a figure, about a table, about a typeset equation or its constants, and that a source does not contain something. Figures are images the index does not hold, and equation text is often damaged in extraction. For those, look at the page image (`mcp__DEVONthink__extract_record_visuals` on the paper's record, read-only; never touch files inside a database package) and write `page_view: <record or title> p. N` with the finding. If you cannot view the page, mark the claim `text-only` and do not call it verified. If T3 lacks a source, say so.
 
 ## Citation rule
 
