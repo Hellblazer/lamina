@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 
 import com.hellblazer.lamina.cortical.listparse.ListRecall;
 import com.hellblazer.lamina.cortical.listparse.MotorParams;
+import com.hellblazer.lamina.cortical.listparse.ResonantList;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -25,9 +26,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * RDR-103 Phase 2 Step 3a (lamina-uii.1.4.7): the draws and readouts of criterion (c) and the list stream of criterion (a), on chunk vectors and
- * on {@code Trained}'s data. None of these tests runs the field. The readings are those of {@code docs/list-resonance/README.md} ("Readings
- * fixed after acceptance": lamina-uii.1.4.5, lamina-uii.1.4.6).
+ * RDR-103 checks for the draws and readouts of criterion (c) and the list stream of criterion (a), following the readings in
+ * {@code docs/list-resonance/README.md}. The reduced Phase 3 runs exercise the field at the frozen gain.
  */
 class ResonantListStudyTest {
 
@@ -374,7 +374,7 @@ class ResonantListStudyTest {
     void reducedABarArmA2OnTheFrozenGain() {
         int lists = 0, exact = 0, zeroPerforming = 0, unlearnedPerforming = 0;
         for (int seed = 100; seed <= 102; seed++) {
-            String[] c = ResonantListModes.barRow(seed, "a2", 5, 6, RECALL, com.hellblazer.lamina.cortical.listparse.ResonantList.G_X, REDUCED_B1, false).split("\t", -1);
+            String[] c = ResonantListModes.barRow(seed, "a2", 5, 6, RECALL, ResonantList.G_X, REDUCED_B1, false).split("\t", -1);
             assertEquals("true", c[3], "seed " + seed + ": the draw's training settled");
             lists += 6;
             exact += Integer.parseInt(c[6]);
@@ -396,19 +396,21 @@ class ResonantListStudyTest {
 
     @Test
     void reducedCOnePairUnderGAndC1AtAFixedDelay() {
-        float gx = com.hellblazer.lamina.cortical.listparse.ResonantList.G_X;
+        float gx = ResonantList.G_X;
+        double delay = 1.0;
         var p = ResonantListModes.prepare(REDUCED_C_SEED, 5, 1, RECALL, gx, REDUCED_B1, true);
-        String[] c = ResonantListModes.probeRow(p, RECALL, gx, 1.0, -1).split("\t", -1);
-        assertEquals(ResonantListModes.PROBE_HEADER.split("\t").length, c.length, "every column of the scored run is recorded");
+        String[] c = ResonantListModes.probeRow(p, RECALL, gx, delay, -1).split("\t", -1);
+        var columns = Arrays.asList(ResonantListModes.PROBE_HEADER.split("\t"));
+        assertEquals(columns.size(), c.length, "every column of the scored run is recorded");
         assertEquals(1, Integer.parseInt(c[1]), "one pair drawn");
         assertEquals(ResonantListStudy.Fate.PASSED, p.fates()[0], "the pair of this draw passes the screen: the run below has a pair to read");
         assertEquals(1, Integer.parseInt(c[4]), "passed");
         assertEquals(0, Integer.parseInt(c[2]) + Integer.parseInt(c[3]), "no miss, none screened out");
-        // the readouts of G and of C1 at the fixed delay are read, whole and finite: no outcome is asserted, the reduced step is not the calibrated one
-        var g = new com.hellblazer.lamina.cortical.listparse.ResonantList(RECALL, gx, ResonantListModes.G);
-        var c1 = new com.hellblazer.lamina.cortical.listparse.ResonantList(RECALL, gx, ResonantListModes.C1);
-        for (var l : new com.hellblazer.lamina.cortical.listparse.ResonantList[] {g, c1}) {
-            var read = l.probe(p.t().frozen(), p.rows(), p.draw().prefixes()[0], p.finalItem(0), 1.0, p.spu());
+        var g = new ResonantList(RECALL, gx, ResonantListModes.G)
+            .probe(p.t().frozen(), p.rows(), p.draw().prefixes()[0], p.finalItem(0), delay, p.spu());
+        var c1 = new ResonantList(RECALL, gx, ResonantListModes.C1)
+            .probe(p.t().frozen(), p.rows(), p.draw().prefixes()[0], p.finalItem(0), delay, p.spu());
+        for (var read : List.of(g, c1)) {
             assertEquals(p.t().chunks(), read.atReadout().c().length, "every chunk is read");
             ResonantListStudy.Snap.of(read.atOnset().c(), p.chunksOfP(0), p.chunksOfL(0));
             var at = ResonantListStudy.Snap.of(read.atReadout().c(), p.chunksOfP(0), p.chunksOfL(0));
@@ -424,6 +426,15 @@ class ResonantListStudyTest {
             assertEquals(wantL, at.mL(), 0.0, "m_L is the largest value over L's committed chunks");
             assertTrue(Double.isFinite(at.mP()) && Double.isFinite(at.mL()), "both are read");
         }
+
+        boolean c1Transfer = ResonantListStudy.leads(c1.atOnset().c(), p.chunksOfP(0))
+                             && ResonantListStudy.leads(c1.atReadout().c(), p.chunksOfL(0));
+        assertEquals(c1Transfer ? 1 : 0, Integer.parseInt(c[columns.indexOf("transfer_c1")]),
+                     "the C1 transfer count uses the C1 probe at the fixed delay");
+        assertTrue(!Arrays.equals(g.atOnset().c(), c1.atOnset().c()) || !Arrays.equals(g.atReadout().c(), c1.atReadout().c()),
+                   "the fixture gives different chunk readings under G and C1");
+        assertEquals(1, Integer.parseInt(c[columns.indexOf("g_differs_c1")]),
+                     "the row records the pair whose G and C1 readings differ");
     }
 
     /**
@@ -436,9 +447,9 @@ class ResonantListStudyTest {
 
     @Test
     void theScreenOnAFixedDrawExcludesAPairLedByAnotherChunkAndScoresTheRest() {
-        float gx = com.hellblazer.lamina.cortical.listparse.ResonantList.G_X;
+        float gx = ResonantList.G_X;
         var p = ResonantListModes.prepare(SCREEN_SEED, 5, 5, RECALL, gx, REDUCED_SPU, true);
-        var c1 = new com.hellblazer.lamina.cortical.listparse.ResonantList(RECALL, gx, ResonantListModes.C1);
+        var c1 = new ResonantList(RECALL, gx, ResonantListModes.C1);
         var tally = new ResonantListStudy.Tally();
         for (int k = 0; k < 5; k++) {
             tally.pair(p.fates()[k]);
