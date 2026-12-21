@@ -7,6 +7,7 @@ import com.hellblazer.lamina.cortical.lightness.LightnessParams;
 
 /**
  * Surface filling-in driven by the multiple-scale output M of Hong and Grossberg (2004, A18, p. 803).
+ * The use of a pooled input follows Grossberg and Hong (2006) in concept (docs/fillingin/README.md).
  * Lamina uses M as the surface-feature input X of Fang and Grossberg's filling-in cells (2009, eq 4, p. 22 of the
  * preprint), gated by their boundary signal (eqs 6 and 7, p. 23). Lamina then applies the BHLAW shortcut to the
  * filled-in activity, an engineering departure from the shortcut's published input M (2004, A27-A31, p. 804).

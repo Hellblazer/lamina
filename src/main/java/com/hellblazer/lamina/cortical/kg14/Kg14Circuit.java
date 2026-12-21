@@ -226,7 +226,7 @@ public final class Kg14Circuit {
                                                   new Masking[] {selection.masking(new Hill(1f, cur(cAt * B), g), d,
                                                                                    S_M * B)},
                                                   new Layer[] {cLayer});
-        // eq 12, p. 011: dW_ij/dt = alpha f(c_j) [(1 - W_ij) x_i - W_ij sum_{k != i} x_k], the sum over every item (eq 13: x_i / sum x), f of eq 9 (the c signal)
+        // eq 12, p. 12: dW_ij/dt = alpha f(c_j) [(1 - W_ij) x_i - W_ij sum_{k != i} x_k], the sum over every item (eq 13: x_i / sum x), f of eq 9 (the c signal)
         this.law = learning == null ? null
                                     : new InstarLaw(alpha, 1f, 1f, f, cAt, xAt, weights,
                                                     new float[weights.value().length], learning);

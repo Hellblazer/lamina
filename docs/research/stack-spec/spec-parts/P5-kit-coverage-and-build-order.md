@@ -80,8 +80,8 @@ Beads lamina-oso (P3 scope: match, masking and the KG14 citations) and lamina-ec
 | `match/MatchReset.java:23`, `:33` | Cites ART 2 eq 20 for the L2 norm; the print is ART 2 eq 6 (1.89.25 sec 11; S15 sec 9 item 13) | lamina-oso | None |
 | `match/MatchReset.java` (2/3 rule) | Cites ART 1 eq 6 for the 2/3 rule; the print is ART 1 eq 47 p. 82, and eq 6 is the no-search condition (S15 sec 9 item 12) | Not stated by either bead | Yes, not covered |
 | `match/MatchReset.java:27`, `:42` | Two quotations not found in the extracts (S07; P3) | lamina-oso | None |
-| `match/MatchKind.java:11` | Stray token "3841212" in the OVERLAP javadoc | lamina-oso | None |
-| `match/Commitment.java:20` | "eq 9 p. 011", a bad page form | None | Yes |
+| `match/MatchKind.java:11` | The OVERLAP Javadoc now identifies `3841212` as the introducing commit (clarified in `1912241`) | lamina-oso | None |
+| `match/Commitment.java:20` | Equation 9 appears on p. 11. The locator now uses the printed page number. | lamina-a8k | None |
 | `kg14/Kg14Params.java:31` | LEARNING_RATE cites "eq 12 p. 011"; eq 12 is on p. 12 (papers/1.12.330.md item 7); the alpha = 0.001 value is at sec 7.2, p. 15 (S15 sec 9 item 11) | lamina-eca, in part (its LEARNING_RATE bullet) | Partly: the page. The name shared with ALPHA at `:18` is not a defect |
 | `kg14/Kg14Params.java:18` | ALPHA = 0.75 marked "pulse duration" (eq 1, p. 9). Not a defect: 1.12.330 uses one symbol for two quantities, the pulse duration (eq 1) and the instar rate (eq 12), and the code keeps them apart at :18 and :31 (papers/1.12.330.md item 7) | None | None |
 | `kg14/Kg14Gates.java:7` | Cites Gorchetchnikov and Grossberg 2000 eq A5; the 2000 paper is not held and the 2007 paper (1.12.310) is the one read (S12 sec 9 item 21; S15 sec 4) | None | Yes |

@@ -13,7 +13,8 @@ import com.hellblazer.lamina.cortical.pathway.Term;
 import com.hellblazer.lamina.cortical.pathway.WeightedSum;
 
 /**
- * The LAMINART front end in the circuit loop (kit record K56; Raizada & Grossberg 2001 eqs 1-12, pp. 20-22).
+ * The LAMINART front end in the circuit loop (kit record K56; Raizada &amp; Grossberg 2001,
+ * eqs 1-12 on pp. 20-22 of CAS/CNS TR-2000-008).
  *
  * <p>Retina (eqs 1-3): u+ = I - G*I and u- = G*I - I, at equilibrium, from the image only, so computed once per
  * stimulus outside the loop; stored rectified, [u]+, because eq 4 reads only [u]+. G is eq 3's Gaussian, sigma1 = 1,
@@ -34,6 +35,7 @@ import com.hellblazer.lamina.cortical.pathway.WeightedSum;
  */
 public final class LaminartFrontEnd {
 
+    // Page references below follow the technical report CAS/CNS TR-2000-008.
     // eqs 1-3, p. 20
     static final double SIGMA1 = 1;
     static final int G_RADIUS = 4; // engineering: Gaussian cut at 4 sigma1, the FP64 copy's cut

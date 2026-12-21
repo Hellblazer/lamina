@@ -18,8 +18,7 @@ import java.util.Objects;
  * with {@code g} the gate signal of the chunk's activity (KG14's f, eq 9, and G08's f2, eq 7, are Hill signals),
  * {@code x} the item activities of the lower slab, and the sum over every item {@code k != i} of the slab, as printed
  * (KG14 eq 12, whose equilibrium eq 13 is {@code x_i / sum_k x_k}; G08 eq 6). It is not restricted to the chunk's own
- * taps: an active item outside the chunk still lowers W_ij (owner decision 2026-12-09, replacing RDR-099 OR-3's
- * own-items sum). KG14 uses {@code a = 0.001} (section 7.2, p. 15) with implicit {@code d = h = 1} in eq 12.
+ * taps: an active item outside the chunk still lowers W_ij (RDR-099 OR-3, revised 2026-12-09). KG14 uses {@code a = 0.001} (section 7.2, p. 15) with implicit {@code d = h = 1} in eq 12.
  * G08 eq 6 uses {@code a = d = 1, h = 2}. The constants are description data. The items are the first
  * {@code w.cols()} cells at {@code itemAt} of the lower
  * slab.

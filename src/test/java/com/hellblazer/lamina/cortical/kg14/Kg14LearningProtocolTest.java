@@ -31,7 +31,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  *
  * <p>The trial rules under test are RDR-099's OR-1 (rest at every trial start, x = y = c = 0 and every Z = 1; the weights
  * carry over), OR-2 (the crossing is the first step end with some c > .2; the trial runs 5 more time units after it,
- * whatever the time; with no crossing by T_END it ends there with no winner) and the cyclic order of KG14 p. 011 (trial
+ * whatever the time; with no crossing by T_END it ends there with no winner) and the cyclic order of KG14 section 7.2, p. 15 (trial
  * k presents list ((k - 1) mod chunks) + 1). A checkpoint presents every chunk's own list from rest to a frozen copy of
  * the weights with a batch of every chunk and no law.
  */
