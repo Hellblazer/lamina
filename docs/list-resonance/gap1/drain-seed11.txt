@@ -1,0 +1,8 @@
+seed 11, cued chunks 17 (cue ends at 15.0 units), g_X 0.021125; c of the cued chunk, mean over cues [min, max]
+G (all gates, loop)                      end of cue own 0.422 [0.378, 0.459] foreign 0.226 [-0.187, 0.420] | end own 0.232 [0.215, 0.249] foreign -0.987 [-1.647, 0.249] | own above foreign at end 17 of 17
+G, item gates Z^X held at 1              end of cue own 0.422 [0.378, 0.459] foreign 0.225 [-0.188, 0.420] | end own 0.232 [0.216, 0.249] foreign -0.998 [-1.666, 0.249] | own above foreign at end 17 of 17
+G, read-back gate held at 1              end of cue own 0.422 [0.378, 0.459] foreign 0.226 [-0.187, 0.420] | end own 0.233 [0.216, 0.250] foreign -0.986 [-1.647, 0.249] | own above foreign at end 17 of 17
+C1: z_J held at 1 (self and read-back)   end of cue own 0.957 [0.954, 0.959] foreign 0.945 [0.928, 0.959] | end own 0.956 [0.953, 0.959] foreign 0.942 [0.922, 0.959] | own above foreign at end 14 of 17
+gates on, loop open                      end of cue own 0.421 [0.377, 0.457] foreign 0.421 [0.377, 0.457] | end own 0.229 [0.210, 0.248] foreign 0.229 [0.210, 0.248] | own above foreign at end 0 of 17
+loop, no gates (H form)                  end of cue own 0.957 [0.954, 0.959] foreign 0.945 [0.928, 0.959] | end own 0.956 [0.953, 0.959] foreign 0.942 [0.922, 0.959] | own above foreign at end 14 of 17
+loop open, no gates                      end of cue own 0.957 [0.954, 0.959] foreign 0.957 [0.954, 0.959] | end own 0.956 [0.953, 0.959] foreign 0.956 [0.953, 0.959] | own above foreign at end 0 of 17

@@ -1,0 +1,10 @@
+2 KG14 gated [0.005, 0.3432] KG14 ungated [0.0047, 0.987] cARTWORD gated [] cARTWORD ungated [0.0529, 0.8994]
+3 KG14 gated [0.0032, 0.4242] KG14 ungated [0.0032, 0.9913] cARTWORD gated [] cARTWORD ungated [0.0346, 0.9332]
+4 KG14 gated [0.0024, 0.4817] KG14 ungated [0.0024, 0.9936] cARTWORD gated [] cARTWORD ungated [0.0257, 0.9499]
+5 KG14 gated [0.0019, 0.5258] KG14 ungated [0.0019, 0.9948] cARTWORD gated [0.0372, 0.0759] cARTWORD ungated [0.0204, 0.96]
+6 KG14 gated [0.0016, 0.5611] KG14 ungated [0.0016, 0.9957] cARTWORD gated [0.0243, 0.1124] cARTWORD ungated [0.017, 0.9667]
+k fitted 0.69
+3 KG14 gated with inhibition [0.0034, 0.1837]
+4 KG14 gated with inhibition [0.0025, 0.2155]
+5 KG14 gated with inhibition [0.002, 0.2418]
+6 KG14 gated with inhibition [0.0016, 0.2644]

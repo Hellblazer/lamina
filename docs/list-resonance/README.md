@@ -272,9 +272,12 @@ Every run directory cited here is committed beside it. The outcomes, with the se
 | --- | --- | --- | --- |
 | (a), arm a1: replay with the loop closed and the gates on, RDR-102's default rows | Holds | MET at block 3; 300 of 300 lists exact, Wilson [.959, 1.000] at z 3.582; no M = 0 cue and no unlearned chunk performs | [`a1/`](a1/verdict.txt), fca7791 |
 | (a), arm a2: the same with the rows of b1 | Holds | MET at block 3; 300 of 300 lists exact, Wilson [.959, 1.000] at z 3.582; no M = 0 cue and no unlearned chunk performs | [`a2/`](a2/verdict.txt), fca7791 |
-| (b), b2 on seeds 11 to 18 | Met | 80 of 80 lists exact (Key Discovery 13: 0 of 80); no off-list tap over the bound; the default order in 80 of 80 | [`b2/`](b2/b2.txt), f7696c7 |
+| (b), b2 on seeds 11 to 18 | Holds | 80 of 80 lists exact (Key Discovery 13: 0 of 80); no off-list tap over the bound; the default order in 80 of 80 | [`b2/`](b2/b2.txt), f7696c7 |
 | (b), b1 on the bar | Holds | No off-list tap over the bound in 650 of 650 rows; the default order in 300 of 300 lists | [`a2/`](a2/verdict.txt), fca7791 |
 | (c): transfer from a prefix's chunk to its extension's | T4, not found | No grid delay transfers in at least 95% of the 17 scored calibration pairs under G, so there is no d_in, and the scored run on seeds 200 and on was not made | [`probe-grid2/`](probe-grid2/pairs.tsv), a44e5f5; rows recomputed at fca7791 in [`review-p4/`](review-p4/compare.txt) |
+
+The outcomes are the study's own verdicts under its declared rules, not grades of the results ledger (docs/ledger). The ledger grades the Phase 3
+results as rows r103-01 to r103-16; arms a1 and a2 of criterion (a) and criterion (b) on b1 have no ledger row or registration and are ungraded.
 
 The gain g_X = .021125 was frozen by its sweep and held-out check before any scored run. The Phase 4 controls passed at the scored revision fca7791, and
 the step cost of the gates (12% to 17% of a KG14 step) is under "Step cost" above. Readings fixed after the RDR was accepted are listed under "Readings
@@ -285,7 +288,9 @@ RDR-102, so neither arm shows a gain. Top-down that acts during learning in the 
 form lost every list. Rows learned with the loop closed (b1) replay the bar exactly, but under held noise they lose 31 lists where the default rows lose
 none (269 against 300 of 300, reported only). The circuit does not hand a prefix's
 chunk over to its extension's at any delay tried, at its calibrated gains, so the transfer the RDR set out to test was not found; how much of that
-comes from the gain is open (see the T4 section).
+comes from the gain is open (see the T4 section). Checked at close, the closed loop makes the cued chunk depend on the row read into layer 6
+(Gap 1), slightly through the loop alone and strongly with the gates, but gives its own row no lift; under the gates the cued chunk holds its own list near
+.23, the equilibrium of the gate on its self-excitation, where the open loop holds .96 (see the Gap 1 section).
 
 ### Criterion (b), b2 against Key Discovery 13 (lamina-uii.1.5.1)
 
@@ -472,6 +477,38 @@ the verdict ([`a1/loop-effect/`](a1/loop-effect/seed11-time.txt)). Against the o
 .80, and layer 6 by at most .34, and all 35 perform the same items. In the two cues of seed 11 followed over time, the cued chunk settles near .25 where the open
 loop holds it at .96, and the largest item level in layer 6 ends at .46 against .80, with the item order kept. The loop closed without gates
 changes the cued chunk by at most 1.3e-5 and leaves layer 6 unchanged, so nearly all of the effect needs the gates.
+
+### Gap 1: does the cued chunk depend on working memory? (diagnostic at close, 2026-12-21)
+
+RDR-103's Gap 1 says that in RDR-102's recall a chunk cued with working memory full of another list reads back exactly as it would with its own
+list. No criterion tested that, so it was checked at close, outside any verdict, on calibration seeds 11 and 12 ([`gap1/`](gap1/seed11.txt)). Each of
+the 35 cued chunks was cued twice: once with its own row read into layer 6, and once with the row of another cued chunk whose list differs. This swaps the read-back row; it does not load working memory by presenting another
+list. Before the run
+the expectation was that the loop alone would move the cued chunk by about 1e-5, the size `a1/loop-effect` gave; that expectation was wrong, because
+`a1/loop-effect` compared the closed loop with the open loop on the same row, not two rows.
+
+| Arm | Cued chunk changed | Largest change | Own row ends higher | End level, own row | End level, another list's row |
+| --- | --- | --- | --- | --- | --- |
+| Loop open, no gates (RDR-102) | 0 of 35 | 0 | 0 of 35 | .956, .957 | .956, .957 |
+| Loop closed, no gates | 35 of 35 | .035 | 32 of 35 | .956, .957 | .942, .942 |
+| Loop closed, gates on (G) | 35 of 35 | 2.40 | 35 of 35 | .232, .238 | -.987, -1.189 |
+
+End levels are the means over each seed's cues, seed 11 then seed 12. With the loop closed the cued chunk depends on which row is read into layer 6, so
+the dependence Gap 1 names is closed; `ResonantListTest.theFieldDependsOnLayer6WhenTheLoopIsClosed` has guarded it bitwise at a fixture gain since Phase 2,
+and this check gives its size at g_X. The dependence is small through the loop alone and large with the gates. The loop gives the chunk's own row no
+lift (.956 with the loop open and closed without gates; .229 and .232 with them), so a reinforcing match is not shown. Under another list's row the cued chunk ends at the
+level of KG14's ordinary losing chunks (about -1.35 in recall, RDR-103 departure 2): the foreign list's own chunk wins.
+
+The gates also hold the cued chunk near .23 on its own list, where the open loop holds .96. A run that removed each gate in turn, on seed 11
+([`gap1/drain-seed11.txt`](gap1/drain-seed11.txt)), finds that the gate on the chunk's self-excitation does all of it: with the item gates Z^X held at 1 the
+end level is .232, with the read-back gate held at 1 it is .233, with the loop open and the gates on it is .229, and with z_J held at 1 (C1) it is .956.
+The level is the design's equilibrium ([`gap1/fixed-point.txt`](gap1/fixed-point.txt)). With z_J at its own equilibrium, eq 6's gated self term alone holds a
+chunk of 3 to 6 items at .42 to .56; adding eq 6's inhibitory term, with one constant fitted to the ungated level .956 (an inference, not read from the
+code's terms), gives .18 to .26, against .215 to .249 simulated. cARTWORD uses the same gate constants (.01, .1, 3) on its chunk's self-excitation, and
+there the gated chunk has no held state at all for 2 to 4 items and holds .08 and .11 at 5 and 6 (by the same calculation; CartwordCircuit was not run).
+Draining a self-held chunk is what the gate does in its source model; KG14's stronger self-excitation, about six times cARTWORD's relative to its decay,
+holds higher than the source would. The held level under the gates is therefore the gate's equilibrium, not a resonance in which the match reinforces
+the chunk.
 
 ### Criterion (a), arm a2, and criterion (b)'s b1 bar (lamina-uii.1.6.3)
 

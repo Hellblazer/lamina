@@ -2,7 +2,8 @@
 title: "Laminar resonance between list chunks and working memory"
 id: RDR-103
 type: Architecture
-status: accepted
+status: closed
+closed_date: 2026-12-21
 priority: high
 author: lamina
 reviewed-by: self
@@ -44,6 +45,8 @@ and the test `ListStoreTest.theFieldDoesNotDependOnLayer6`
 fails if layer 6 reaches the field by the routes it traces. So the chunk's activity cannot depend on whether working memory holds its list. A chunk
 cued with working memory full of another list reads back exactly as it would with its own list there. The loop that resonance needs, chunk to layer 6
 to layer 4 to chunk, is open.
+
+Close note, 2026-12-21: checked at close outside any verdict, by swapping the cued chunk's read-back row for another chunk's on seeds 11 and 12, the closed loop makes the cued chunk depend on the row: with the loop open 0 of 35 cues change, with it closed 35 of 35 change, by at most .035 without the gates and 2.40 with them. The loop gives the chunk's own row no lift (.956 open and closed without gates; .229 and .232 with them), so the dependence is closed and a reinforcing match is not shown (docs/list-resonance/README.md, Gap 1 section).
 
 #### Gap 2: no top-down at learning time obeys the matching rule
 
@@ -260,6 +263,7 @@ directory under `docs/list-resonance/spikes/`. The scored criteria have not been
     From delay 6 on the prefix's chunk holds in all 40 pairs; L's chunk sits at c = -2.05 (median) at the onset and -3.23 ten units later, the masking
     hysteresis of the cARTWORD probe. The early winner is capped: with P alone, P's committed chunk leads in 29 of 40 pairs (72.5%) and a superset chunk that
     no list was committed to leads in the other 11. Control C1 of criterion (c) would therefore show no transfer without gates at any delay on the grid.
+    Close note, 2026-12-21: corrected in the post-mortem (docs/rdr/post-mortem/103-laminar-resonance-between-list-chunks-and-working-memory.md, correction 1): the delay-6 holds and the C1 prediction are restated there; C1 was measured only on the closed-loop grid.
 25. Verified (spike A2, `docs/list-resonance/spikes/a2-gate-load-hold`, commit 66f1b53; seeds 11 to 18, 80 lists). The gated read-back fails because the
     gradient is under-loaded when the gate closes, not because working memory fails to hold it. With the read-back cut to zero (no gate) at the time z
     crosses .01, replay is 18 of 80 (all lists of 2 items); cut at 5 units, 44 of 80 (lists of 2 and 3); cut at 10 units, 80 of 80. The order of Y and X is
@@ -275,13 +279,14 @@ names the check. Numbered 1 to 12; the rest of the RDR cites them by number.
 
 - [x] 1. The kit's existing records express the per-chunk gate, the gated self term and the gated read-back. **Status**: Verified (Key Discovery 13; 103-research-14).
   **Method**: Source Search.
-- [ ] 2. With the gate option off, KG14's field and RDR-102's store and recall are bit-identical to the code before the change. With the gates
-  present and λ = μ = 0 (each gate held at exactly 1), the trajectory is also bit-identical, because a product with 1f is exact. **Status**: Assumed.
+- [x] 2. With the gate option off, KG14's field and RDR-102's store and recall are bit-identical to the code before the change. With the gates
+  present and λ = μ = 0 (each gate held at exactly 1), the trajectory is also bit-identical, because a product with 1f is exact. **Status**: Assumed at acceptance.
   **Method**: Spike (`Kg14BitIdentityTest`, the RDR-102 off-check of 3 draws against `run3/draws.tsv`, Phase 1).
+  **Closed 2026-12-20**: verified; `Kg14BitIdentityTest` passed in Phase 1 (lamina-uii.1.3.6) and at fca7791, and the off check equals run 3 at seeds 100 to 102 (docs/list-resonance/offcheck-p4/).
 - [x] 3. The printed per-chunk gate sits on the chunk's top-down output and its self-excitation, and the bottom-up path is gated per item. **Status**:
   Verified (Key Discoveries 1 and 2). **Method**: Source Search.
-- [ ] 4. KG14's printed gate constants (ε .01, λ .1, μ 3, the values KG14 sets for every habituative gate, which GM00 also uses) give a transfer window
-  on this circuit's time scale. **Status**: Assumed. The constants are documented; the window is not. **Method**: Spike (Phase 3 delay grid).
+- [refuted: the Phase 3 delay grid ran this check and no delay gave a transfer under G at the printed constants (outcome T4, docs/list-resonance/README.md#results)] 4. KG14's printed gate constants (ε .01, λ .1, μ 3, the values KG14 sets for every habituative gate, which GM00 also uses) give a transfer window
+  on this circuit's time scale. **Status**: Assumed at acceptance. The constants are documented; the window is not. **Method**: Spike (Phase 3 delay grid).
 - [x] 5. With the modulatory form, the row tap of an item not on the list stays at the floor, because Y_i of an unpresented item stays exactly 0 (eqs 2
   and 3 give it no drive, and H(0) = 0). **Status**: Verified in reading b2 by spike B (Key Discovery 22): every off-list tap is the floor in 80 of 80
   lists. It holds by construction, so the check could not have failed. **Method**: Spike (criterion (b); also 103-research-25).
@@ -289,21 +294,24 @@ names the check. Numbered 1 to 12; the rest of the RDR cites them by number.
   items back on themselves, so it can flatten the primacy gradient (the earlier item stored higher) that encodes order. **Status**: Verified in reading
   b2 by spike B (Key Discovery 22): replay is 80 of 80 and the gradient is kept in every list, with taps 2 to 3 times the default row's. Reading b1 (loop
   closed) is not tested and stays criterion (b)'s second half. **Method**: Spike (criterion (b)).
-- [ ] 7. In recall, with the cue-phase read-back ungated and the gate on the chunk's self-excitation, the read-back loads layer 6 and the X-Y loop holds the
+- [x] 7. In recall, with the cue-phase read-back ungated and the gate on the chunk's self-excitation, the read-back loads layer 6 and the X-Y loop holds the
   list through performance. **Status**: The assumption as first written (the gated read-back loads layer 6 before the gate depletes) is false: spike A gives 0
   of 80 and spike A2 shows the gradient is under-loaded when the gate closes at 2.2 to 2.5 units, not that working memory fails to hold it (Key
   Discoveries 21 and 25). The restated form holds on the calibration seeds (spike A, self-term arm: 80 of 80); criterion (a) tests it on the bar seeds.
   **Method**: Spike (criterion (a)).
-- [ ] 8. Closing the loop does not make the controls perform: the M = 0 cue and the unlearned chunk (its row at .001) stay silent. With the loop closed,
-  a small read-back raises layer 4, which reaches every learned chunk that shares those items. **Status**: Assumed. **Method**: Spike (criterion (a)).
-- [ ] 9. LIST PARSE's layer 4, scaled by one gain g_X, is in the input range in which KG14's calibrated gains select: the frozen field reading X picks
-  committed chunks about as often as it does reading its own STORE 2 x (269 of 300 in RDR-102). **Status**: Assumed, and false for the amplitude-matching
+  **Closed 2026-12-20**: verified on the bar seeds; criterion (a) arms a1 and a2 replay 300 of 300 lists exactly (docs/list-resonance/a1/, a2/).
+- [x] 8. Closing the loop does not make the controls perform: the M = 0 cue and the unlearned chunk (its row at .001) stay silent. With the loop closed,
+  a small read-back raises layer 4, which reaches every learned chunk that shares those items. **Status**: Assumed at acceptance. **Method**: Spike (criterion (a)).
+  **Closed 2026-12-20**: verified; no M = 0 cue and no unlearned chunk performs in either arm of criterion (a).
+- [x] 9. LIST PARSE's layer 4, scaled by one gain g_X, is in the input range in which KG14's calibrated gains select: the frozen field reading X picks
+  committed chunks about as often as it does reading its own STORE 2 x (269 of 300 in RDR-102). **Status**: At acceptance, assumed, and false for the amplitude-matching
   rule that the first draft gave: at g_X = .0845 the field recognizes 5 of 80 lists (replace feed) and 0 of 80 (loop feed) against 71 of 80 for x (Key
   Discovery 23). A window exists below it (1/8 to 1/4 of the rule's gain) for the replace feed, and a narrower and lower one for the loop feed without the
   off-surround. The assumption now is that a g_X chosen by the recognition sweep of Phase 3 Step 2, on the loop feed with the off-surround (untested), reaches
   half of x's settled recognition on held-out seeds.
   **Method**: Spike (Phase 3).
-- [ ] 10. With the loop closed and z_J held at 1 (condition C1; Z^X and eq 7's Z stay on), the shorter list's chunk holds against the longer one at the
+  **Closed 2026-12-20**: verified; g_X = .021125 recognizes 56 of 80 settled on seeds 11 to 18 and 19 of 30 on the held-out seeds against x's 22 (docs/list-resonance/calibrate/).
+- [refuted at delays 0 to 1: on the calibration grid under C1, L's chunk leads the readout in 6 of 17 pairs at delays 0, .5 and 1, so the shorter chunk does not hold there; from delay 2 it holds; no d_in was chosen, so the control at a chosen delay was not run (docs/list-resonance/probe-grid2/)] 10. With the loop closed and z_J held at 1 (condition C1; Z^X and eq 7's Z stay on), the shorter list's chunk holds against the longer one at the
   probe's chosen delay, so that a takeover under G can be credited to z_J. **Status**: Verified in the open-loop form by spike C (Key Discovery 24): no captured prefix
   chunk is displaced at any of 14 delays, and the longer chunk wins only while nothing has crossed .2 at the final onset (delays up to about 4 on KG14's
   own clock). The assumption holds for the complete-before-capture case only, and the loop-closed form is control C1 of criterion (c).
@@ -311,7 +319,7 @@ names the check. Numbered 1 to 12; the rest of the RDR cites them by number.
 - [x] 11. In recall, the read-back may drive layer 6 rather than modulate it: the matching rule allows driving read-out under volitional control.
   **Status**: Verified as a statement of the sources (Key Discovery 5). Its mapping onto the cue phase is this design's reading (departure 3).
   **Method**: Source Search.
-- [ ] 12. Reading the chunk's bottom-up input from LIST PARSE's layer 4 X, as G08's eq 5 reads it, rather than from layer 6 Y, is the right side of
+- [waived: not tested; the reading from X was used throughout and the Y alternative stays recorded] 12. Reading the chunk's bottom-up input from LIST PARSE's layer 4 X, as G08's eq 5 reads it, rather than from layer 6 Y, is the right side of
   the loop. G08 prints X and offers Y as an option (`ListParseKitCircuit`, `inputFromLayer6`). **Status**: Assumed. **Method**: Docs Only; the
   alternative is recorded.
 
@@ -331,6 +339,7 @@ Three changes to the RDR-102 circuit, each off by default.
 3. The closed loop. KG14's chunk cells read LIST PARSE's layer 4 through their learned bottom-up weights and through the feedforward off-surround that
    STORE 2's x gives them in KG14's eq 6, so the chunk that reads its row into layer 6 is excited by the items that row restores and inhibited by the
    items it does not contain. Chunk, layer 6, layer 4 and chunk form one positive loop, which is the resonance. The gates end it.
+   Close note, 2026-12-21: in recall the gate on the chunk's self-excitation lowers the cued chunk from .96 to a stationary .23, still above the selection threshold .2; in the probe under G no chunk is above .2 at readout in 16 or 17 of 17 pairs and no handover follows: criterion (c) ended as T4 (README, Results).
 
 The roadmap's wording, gates "on its own bottom-up and top-down pathways", is not followed for the bottom-up side, because no printed model gates the
 bottom-up path per chunk (Key Discovery 2; Contradiction Check; open question 1).
@@ -628,6 +637,8 @@ already loaded. The gate that can end P's resonance by itself is then the one on
 transfer (Key Discovery 7). Which of the two gate uses does the work is not known and criterion (c) does not separate them (Conditions); T4 is a plausible
 outcome.
 
+Close note, 2026-12-21: no grid delay gave a transfer under G (T4); at delays 0 to 2 the 8 pairs where P leads at onset have no chunk above .2 at readout. In recall, removing one gate at a time puts the whole lowering of the cued chunk on the self-excitation gate (README, Gap 1 section).
+
 The modulatory form is the matching rule's own form, and both models with a printed top-down on a list-chunk working memory, GK11 and GM00, use it
 (Key Discoveries 1 and 3). It removes the route by which KD 13's off-list taps rose, since an unpresented item's Y stays at zero. It keeps the route by which
 presented items amplify themselves, which is why criterion (b) scores replay as well as the off-list taps.
@@ -790,10 +801,12 @@ list from a short burst is not tested and is not part of this design.
 ### Consequences
 
 - The circuit gets a resonant loop that ends by itself, and a declared test of the transfer the theory claims.
+  Close note, 2026-12-21: the loop and the gate were built and the test was declared and run; in the probe the gate leaves no chunk above .2 at readout instead of handing over, and in recall it lowers the cued chunk to .23 without ending it. The transfer was not found (T4), so Gap 3 is not closed.
 - The store learns with a top-down in the matching rule's form, or the RDR records that it cannot.
 - Recall with the loop closed costs about three field runs per cue instead of one, because readouts no longer share a field run.
 - The cued chunk no longer holds indefinitely after the cue: its self-excitation is gated. Recall then rests on the X-Y loop holding the list
   (Critical Assumption 7; spike A: 80 of 80 with the self-term gate alone, and spike A2 shows layer 6 holds a loaded list).
+  Close note, 2026-12-21: in recall under G it settles near .23, the equilibrium of the gated self term with eq 6's inhibition (README, Gap 1 section).
 - Criteria (a) and (c) use different read-back forms: ungated during the recall cue (an engineered bypass), gated and modulatory in the probe.
 - All three changes are options. The default path stays RDR-102's, and its bar stays valid for it.
 
@@ -836,13 +849,15 @@ list from a short burst is not tested and is not part of this design.
 ### Prerequisites
 
 - [x] Critical Assumptions 1, 3 and 11 verified by source search.
-- [ ] Critical Assumption 2 (bit identity) verified in Phase 1 before any study run.
-- [ ] The remaining assumed Critical Assumptions are the questions the criteria answer; none is a precondition of building the code.
-- [ ] The open questions below decided, or this RDR's recommendations accepted, before Phase 0 writes the study record. Questions 1 to 6 are decided.
+- [x] Critical Assumption 2 (bit identity) verified in Phase 1 before any study run.
+- [x] The remaining assumed Critical Assumptions are the questions the criteria answer; none is a precondition of building the code.
+- [x] The open questions below decided, or this RDR's recommendations accepted, before Phase 0 writes the study record. Questions 1 to 6 are decided.
 
 ### Minimum Viable Validation
 
 Criterion (c) on the scored seeds, with criterion (a) arm a2 on RDR-102's bar seeds. Both are in scope and run in Phase 4.
+
+Close note, 2026-12-21: criterion (c) ended at calibration as T4, so its scored run was not made and Phase 4 ran criterion (a) only, as Phase 3 Step 3 provides.
 
 ### Phase 0: records before code
 
@@ -915,6 +930,8 @@ and the d_late runs. Each run directory records the rev, the host and the per-dr
 and G at d_late for every pair that passes the screen, the two readings each run to their own stop, and the delays of each, `LEGACY_DIN` and `LEGACY_DLATE`
 beside `DIN` and `DLATE`, are given explicitly.)
 
+Close note, 2026-12-21: with T4 at calibration only criterion (a), arms a1 and a2, and criterion (b)'s b1 bar were run in Phase 4; the criterion (c) runs, the foil runs and the d_late runs listed here were not made.
+
 ### Phase 5: records
 
 The study README's results, the RDR's outcomes and post-mortem, roadmap item 3's status line, and the T2 records of the outcome.
@@ -972,7 +989,7 @@ several times run 3. The gate's own cost is Phase 1 Step 3's measurement; 103-re
 
 Roadmap item 3 asks for gates on each chunk's "own bottom-up and top-down pathways". The sources put the per-chunk gate on top-down output and
 self-excitation and gate the bottom-up path per item (Key Discoveries 1 and 2). This RDR follows the sources and records the roadmap's form as
-Alternative 1. The roadmap's wording should be amended to match, or the design changed; open question 1 decides the first (A), and the amendment is still to be made.
+Alternative 1. The roadmap's wording should be amended to match, or the design changed; open question 1 decides the first (A). The amendment was made in ROADMAP item 3 (dc7b9f9).
 
 The roadmap names a K-record as a dependency. Source search finds none owed (Key Discovery 13). The JMH measurement is kept anyway.
 
@@ -1007,6 +1024,8 @@ presented as known.
 ### Scope Verification
 
 The Minimum Viable Validation, criterion (c) with criterion (a) arm a2, is in scope and runs in Phase 4.
+
+Close note, 2026-12-21: criterion (c) was not run on the scored seeds (T4 at calibration); arm a2 was run and held.
 
 Out of scope, each with its reason. Inter-area reset and laminar vigilance: the printed transfer needs neither (Key Discoveries 6 and 12), and no
 source places a reset between laminar areas. The equal-length rivals of cARTWORD and a port of the per-chunk top-down gate into cARTWORD: no source
@@ -1092,3 +1111,4 @@ Each is a choice that the sources do not settle. The recommendation is the desig
 - 2026-12-13: three reported-only controls added beside G (lamina-c5b): final item omitted, read-back in reverse item order, rows with no committed row silenced with the read-back current split by source; declared after the strict grid was launched and before its output was read; the grid under tag lamina-tud-2 does not contain them. No criterion, outcome or count reads them.
 - 2026-12-14: controls text revised after review (lamina-c5b): the read-back split is recorded in two forms, the current before the shunt and the H factor and the drive applied to Y; the controls' declaration is placed after the grid under tag lamina-tud-2 and named beside the stopped run as an exception to "declared before any run"; the nonfinite readout, the floor of NOUNL, REV on a chunk with two lists and the z of the split are stated. No criterion, outcome or count reads the controls.
 - 2026-12-19: criterion (c) recorded as T4, not found: 0 of 17 scored calibration pairs transfer under G at every grid delay, so no d_in exists under either reading (`docs/list-resonance/probe-grid2`, rev a44e5f5). The +10 readout stays because it is the declared time; a later readout was tried only at delays 0, 2 and 8 (`docs/list-resonance/latency2`). The scored run of (c) is not made and Phase 4 runs criterion (a) only. No criterion changed. Status unchanged.
+- 2026-12-21: closed, partly implemented. A Gap 1 check at close (docs/list-resonance/gap1/) shows the closed loop makes the cued chunk depend on the row read into layer 6 but gives its own row no lift; the gated hold near .23 is the self-excitation gate's equilibrium. Gap 2 closed in reading b2; Gap 3 not closed (T4). Close notes added at the sites the outcome changed; post-mortem in docs/rdr/post-mortem/.
