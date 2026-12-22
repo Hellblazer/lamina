@@ -175,3 +175,13 @@ and where it is committed.
 
 Routine work commits directly to `develop`. Stage files by path, never `git add -A`; `lab-out/` holds
 `lab-remote` output and is not committed. No AI attribution in commit messages; reference the bead.
+
+This repository is not on the Beads block's conservative profile: routine work commits directly to `develop` without a
+separate request, and pushes follow the standing grants in the user's global instructions.
+
+Small parallel subagent edits share the checkout; a separate session or Codex task may use its own worktree and branch.
+
+### Where notes go
+
+Durable project knowledge goes to T2 with `memory_put`, or to the session memory directory for working rules. Do not use
+`bd remember`; the Beads block above predates this.
