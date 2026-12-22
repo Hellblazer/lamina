@@ -50,7 +50,7 @@ Justified interpretations
 
 ## Colour-bar check
 
-Done from the page images (the PDFs copied read-only out of DEVONthink, rendered with the PDF tool). R&G 2001 Fig 7 (page 27 of the preprint): both W+ panels carry a colour bar labelled 0 to 0.6 in steps of 0.1, and both W- panels a bar labelled 0 to 4 in steps of 1. G&R 2000 Fig 10 (Vision Research 40, p. 1428) prints the same bars: W+ 0 to 0.6, W- 0 to 4. The copy's cmax values (W+ 0.6, W- 4.0) are the printed ones, so the copy reads the figures correctly.
+Done from the page images (the PDFs copied read-only out of DEVONthink, rendered with the PDF tool). R&G 2001 Fig 7 (page 27 of the preprint): both W+ panels carry a colour bar labelled 0 to 0.6 in steps of 0.1, and both W- panels a bar labelled 0 to 4 in steps of 1. G&R 2000 Fig 10 (Vision Research 40, p. 1428) prints the same bars: W+ 0 to 0.6, W- 0 to 4. The copy's cmax values (W+ 0.6, W- 4.0) are the printed ones, so the copy reads the figures correctly. The H kernels were not checked this way: the copy's H_V1 and H_V2 cmax values (0.9005, 0.6503) are fitted from tick positions, not printed, and the T2 note on the 2000 figures gives bars of 0 to 0.8 and 0 to 0.6 (Fig 8 and Fig 11 unchecked).
 
 The contradiction is in the papers: both texts say the W- kernels "have a very similar spatial structure to the W+ kernels, but are a little stronger", while the printed bars make W- up to 6.7 times W+. Under the printed bars eq 19's f(Σ W- m) saturates at μ on every active cell. The W- × 0.2 runs above show what a W- consistent with the text would do. Which of the two the authors simulated is not recoverable from the papers; it is a paper-internal inconsistency, not a defect of the copy.
 
