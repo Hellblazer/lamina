@@ -24,7 +24,8 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    # the default build took 51 to 54 min until 2026-12-17 and about 1.7 to 2 times that on the runner image since (lamina-ofk)
+    # the default build took 51 to 54 min until 2026-12-17; the eight runs of 2026-12-20 and 21 took 55 to 118 min,
+    # varying run to run on the same tree size (lamina-ofk)
     timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
