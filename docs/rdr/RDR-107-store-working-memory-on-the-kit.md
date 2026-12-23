@@ -2,12 +2,12 @@
 title: "STORE working memory on the kit"
 id: RDR-107
 type: Feature
-status: draft
+status: accepted
 priority: high
 author: Constantine
-reviewed-by:
+reviewed-by: self
 created: 2026-12-23
-accepted_date:
+accepted_date: 2026-12-23
 related_issues: []
 ---
 
