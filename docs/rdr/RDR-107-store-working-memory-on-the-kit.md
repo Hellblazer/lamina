@@ -83,7 +83,7 @@ Verified against source (not against the paper): every kit claim in Key Discover
 
 Paper equations: eqs (1) to (4), (6), (7), (9), (11), (16) and (23) were viewed on the page (record below). Anything from pages 475 to 480 is from the page-checked note.
 
-Page views. Journal pages 472 to 474 (PDF pages 4 to 6) were viewed on 2026-12-23, after the first draft, by reading the file in place (DEVONthink record 1F05B518-6F8C-4020-B511-40EE0FF79EDD). They confirm, as printed: eq (1) with the lower bound `alpha_i - t_i`; eqs (2), (3) and (4); the initial state `x_i(0) = y_i(0) = 0`; eq (6); eq (7); eqs (9), (11), (16) and (23); and the sentence that a typical STORE 1 simulation drew input durations between 10 and 40 with inter-input intervals of 50. Fig. 3a labels the STORE 0 bow "position 4" at A = 0.3 with alpha = beta = 0.75. Fig. 4 marks a bow position under each panel with an arrow and a digit (Key Discovery 9). Pages 475 to 480 were not viewed; anything cited from them rests on the note.
+Page views. Journal pages 472 to 474 (PDF pages 4 to 6) were viewed on 2026-12-23, after the first draft, by reading the file in place (DEVONthink record 1F05B518-6F8C-4020-B511-40EE0FF79EDD). They confirm, as printed: eq (1) with the lower bound `alpha_i - t_i`; eqs (2), (3) and (4); the initial state `x_i(0) = y_i(0) = 0`; eq (6); eq (7); eqs (9), (11), (16) and (23); and the sentence that a typical STORE 1 simulation drew input durations between 10 and 40 with the times between input ends, t_i - t_(i-1), set to 50. Fig. 3a labels the STORE 0 bow "position 4" at A = 0.3 with alpha = beta = 0.75. Fig. 4 marks a bow position under each panel with an arrow, and with a digit on the A = 0.3 and A = 0.09 rows (Key Discovery 9). Pages 475 to 480 were not viewed; anything cited from them rests on the note.
 
 #### Dependency Source Verification
 
@@ -117,7 +117,7 @@ Each finding carries its evidence basis: Verified (source read in this draft, or
 
 9. Verified (page view, p. 474). The bow is at the first position j with `S_j >= 1 - B`, for 0 <= B < 1; with B >= 1 the pattern is recency (eq 23). Fig. 4 prints the bow position of each panel: the A = 1.1 row is labelled recency; A = 0.3 reads 3, 2, 2 at B = 0, 0.35, 0.7; A = 0.09 reads 5, 5, 3; the A = 0.01 row is labelled primacy. The eq (16) recursion, computed in this draft, gives J = 1 at A = 1.1; 3, 2, 1 at A = 0.3; 5, 5, 3 at A = 0.09; and no bow within 7 items at A = 0.01. The two agree on eleven panels. At A = 0.3, B = 0.7 the recursion gives S_1 = 0.3, exactly 1 - B, so eq (23) read with its printed `>=` gives 1 where the figure prints 2. That panel is a tie: with S_1 = 1 - B, eqs (9) and (11) give x_1(t_2) = x_2(t_2), and neither position is a stable prediction (Step 6). Under the A = 1.1 panels the arrow sits at position 1 and under the A = 0.01 panels at position 7, both without a digit. The digits were read from the page image; the bar heights are not printed.
 
-10. Verified (page view, p. 473, Fig. 3a). STORE 0 with alpha = beta = 0.75 and A = 0.3 shows a bow at position 4. This is the only printed bow position for STORE 0 with a stated timing.
+10. Verified (page view, p. 473, Fig. 3a). STORE 0 with alpha = beta = 0.75 and A = 0.3 shows a bow at position 4. Fig. 3b on the same page prints two more at A = 0.3: position 7 at alpha = 0.3, beta = 1.2, and position 2 at alpha = 1.2, beta = 0.3. They are not targets here.
 
 11. Verified (page view, p. 472). The eq (1) lower bound is printed as `alpha_i - t_i`; the prose on the same page gives the presentation interval as `(t_i - alpha_i, t_i)`. The printed bound is a typo (OR-1).
 
@@ -125,7 +125,7 @@ Each finding carries its evidence basis: Verified (source read in this draft, or
 
 ### Critical Assumptions
 
-- [x] The paper's STORE 1 and STORE 2 equations (2, 3, 7) are as printed on pages 472 and 473, with the eq (1) bound resolved as in OR-1; **Status**: Verified (page view 2026-12-23); **Method**: Source Search
+- [x] The paper's STORE 1 and STORE 2 equations (2, 3, 7) are as printed on pages 472 and 473, with the eq (1) bound resolved as in OR-1; **Status**: Verified (page view 2026-12-23); **Method**: page view
 - [ ] `Kernels.shuntRate` with e = 0 and an empty-list `OffSurround` gives `P - x_i * (full total)` in the reals and in float32; **Status**: Verified; **Method**: Source Search (read `Kernels.java`, `Surround.java`); the float check is Step 2 of the plan
 - [ ] `RateGate` on `Layer4` and `Layer6` gates the whole rate, so `I` and `1 - I` give the paper's input gates; **Status**: Verified; **Method**: Source Search (`RateGate.java`, `Layer4.java`, `Layer6.java`; KG14 call site)
 - [ ] A fidelity test can assert the eq 6, eq 11 and eq 23 targets with the tolerances stated in Validation within a run of practical length; **Status**: Unverified; **Method**: Spike (Steps 4 to 6 run it)
@@ -171,7 +171,7 @@ Equations (8) to (23): analytic consequences of (2), (3) and (7). They are the o
 
 Initial conditions `x_i(0) = y_i(0) = 0`: the slab starts at zero.
 
-The assembly has one class per circuit (`StoreCircuit`, a constructor from a `StoreParams` record), following the shape of `Kg14Circuit`. It is stepped as `Kg14Circuit` is, through `AreaPair.step(input, dt)`: F1 and F2 are the layers of the lower module, and the upper module carries no STORE population. Whether an upper module with no layers constructs was not read from source; Step 1 finds out. If it does not, this RDR is revised before any kit method is changed. It must not branch on the circuit inside a role kernel. Its parameters are a record `StoreParams` with the fields A, B, alpha, beta, the item count, dt and the run length, and a provenance comment on each constant under the source rules below.
+The assembly has one class per circuit (`StoreCircuit`, a constructor from a `StoreParams` record), following the shape of `Kg14Circuit`. It is stepped as `Kg14Circuit` is, through `AreaPair.step(input, dt)`: F1 and F2 are the layers of the lower module, and the upper module carries no STORE population. A module with no layers already exists in the tree (`laminart/LaminartCircuit.java` line 254, paired in an `AreaPair`), and `AreaPair` takes a `Projection`, which `Kg14Circuit` passes empty. No kit method is changed. It must not branch on the circuit inside a role kernel. Its parameters are a record `StoreParams` with the fields A, B, alpha, beta, the item count, dt and the run length, and a provenance comment on each constant under the source rules below.
 
 #### Open readings
 
@@ -179,9 +179,9 @@ An open reading (OR-n) is a choice the paper's page does not settle. Each is fix
 
 - OR-1, the eq (1) bound. The page prints `alpha_i - t_i < t < t_i`; the prose on the same page gives the interval `(t_i - alpha_i, t_i)`. The input i is on for `t_i - alpha_i < t < t_i`.
 - OR-2, the integration. The paper prints no method or step. The run is the kit's explicit Euler step at dt = 0.01, with a halving check to 0.005 (Step 3).
-- OR-3, the input timing. Fig. 4 prints no durations. The rule is the paper's own condition (p. 472): F1 relaxes within each input and F2 within each interval. alpha = beta = 50 is chosen because the slowest grid point, A = 0.01 with B = 0, is 1.3 percent short of its steady state at 25 and about 1e-4 short at 50 (research record 3, an integration outside the kit). 50 is also the inter-input interval of the one STORE 1 simulation the paper describes (p. 472). Step 3 tests the condition at every grid point.
+- OR-3, the input timing. Fig. 4 prints no durations. The rule is the paper's own condition (p. 472): F1 relaxes within each input and F2 within each interval. alpha = beta = 50 is chosen because the slowest grid point, A = 0.01 with B = 0, is 1.3 percent short of its steady state at 25 and about 1e-4 short at 50 (research record 3, an integration outside the kit). Step 3 tests the condition at every grid point.
 - OR-4, the run lengths. 7 items for the Fig. 4 grid, as the figure shows; 30 items for the eq (6) asymptote, read over items 20 to 30.
-- OR-5, the simulated bow position. J is the first j in 1 to 6 with x_j < x_(j+1), both read at the end of input j + 1, or none. Away from a tie this is the position of the smallest stored activity, which is what the paper calls the bow.
+- OR-5, the simulated bow position. J is the first j in 1 to 6 with x_j < x_(j+1), both read at the end of input j + 1, or none. Away from a tie, when J is not none, this is the position of the smallest stored activity, which is what the paper calls the bow. J of none is the primacy pattern, where the figure's arrow sits at position 7.
 
 **Code guidance**:
 
@@ -270,16 +270,16 @@ This is the approach in Proposed Solution. It was listed in the brief for this d
 
 - The kit does not change. No source under `src/main` changes except the new package `cortical.store`, so the existing circuits stay bit-identical and the cARTWORD bit-identity tests remain the check. No K record is expected. If implementation finds a kit change is needed, this RDR is revised first.
 - The paper's two populations are a reading of KG14's lower area. A reader of `cortical.store` sees the paper's equations, and a reader of `cortical.kg14` sees KG14's. The two names collide: KG14 calls its item working memory "STORE 2" (RDR-099, RDR-103), and this RDR's STORE 2 is the paper's STORE 2, which is the decay form of the paper's STORE 1. The code comments and this RDR state which is meant.
-- The bow targets are the positions Fig. 4 prints under its panels. The bar heights are not printed and are not a target.
+- The bow targets are the positions Fig. 4 marks under eleven of its panels; the twelfth is tested as a tie (Step 6). The bar heights are not printed and are not a target.
 - STORE 3 is out of scope. The paper's STORE 3 needs a WTA threshold T and random strengths r_j that are not printed (the note records T has no value on any page), a reset rule for the PGS integrator that is not printed, and an equation (26) whose sign of I^c is unresolved (the page prints -I, the other F2 equations use 1 - I). Its `f(w) = F w^2` is a signal kind the kit does not have. None of these is needed by STORE 1 or 2.
 - ARTSTORE (the paper's link to ARTMAP) is out of scope. The paper gives no equations for it and reports no experiment.
 - No link to KG14 or LIST PARSE in this RDR. The item store is the same construction as KG14's, but the cortical.store assembly does not read or change KG14's parameters, and the KG14 and LIST PARSE tests are not touched.
 
 ### Risks and Mitigations
 
-- **Risk**: The Fig. 4 timing (alpha and beta, OR-3) is a calibration against a plot, not a printed value. **Mitigation**: alpha and beta are chosen by the paper's relaxation condition (OR-3), which Step 3 tests at every grid point; the bow targets are ordinal positions the figure prints, and the one tie panel is tested as a tie (Step 6).
+- **Risk**: The Fig. 4 timing (alpha and beta, OR-3) is not printed. **Mitigation**: alpha and beta are chosen by the paper's relaxation condition (OR-3), which Step 3 tests at every grid point; the bow targets are ordinal positions the figure prints, and the one tie panel is tested as a tie (Step 6).
 - **Risk**: e = 1 chosen for F1 by mistake, since the kit default is shunting. **Mitigation**: target 1 fails at e = 1, because eq 6 does not hold for it.
-- **Risk**: Eq 16 and the bow rule are approximate, so the simulated bow can sit one position from the prediction near a threshold. **Mitigation**: the scored target is the position Fig. 4 prints for each panel; the eq (16) prediction is reported beside it.
+- **Risk**: Eq 16 and the bow rule are approximate, so the simulated bow can sit one position from the prediction near a threshold. **Mitigation**: the scored target is the position Fig. 4 marks on eleven panels, and the tie panel is tested as a tie; the eq (16) prediction is reported beside each.
 - **Risk**: Kit name collision with KG14's "STORE 2". **Mitigation**: stated in Consequences and in the package's class comments.
 - **Risk**: The `Layer4` javadoc calls the role "on-centre drives and an off-surround", and a reader may take the assembly for a laminar model. **Mitigation**: the assembly's class comment names the paper and the kit role it reuses, as KG14 does.
 
@@ -287,7 +287,7 @@ This is the approach in Proposed Solution. It was listed in the brief for this d
 
 - Silent: a run that stops before F1 and F2 relax gives a pattern the paper's analysis does not describe, and the bow rule can still pass by chance. The relaxation check of Step 3 runs at every grid point and fails the run first.
 - Silent: e = 1 gives a plausible-looking pattern with the wrong total. Target 1 catches it.
-- Visible: the `RateCheck` guard throws on a non-finite rate. The Step 3 dt halving check catches a dt that is too large.
+- Visible: the `RateCheck` guard throws on a non-finite rate, and when dt times a population's decay rate reaches 2. The Step 3 dt halving check catches a dt that is too large.
 - Diagnosis: a failing target prints the cell (A, B), the item index, the simulated value and the predicted value. A mismatch is reproduced by rerunning that cell alone.
 
 ## Implementation Plan
@@ -300,7 +300,7 @@ This is the approach in Proposed Solution. It was listed in the brief for this d
 
 ### Minimum Viable Validation
 
-Target 1 (eq 6) and target 2 (eq 11) run on 30 items with A = 1.1 and B = 0, through the production `AreaPair` stepping. If both pass, the assembly is the paper's STORE 1 on the kit. This proof is in Phase 2 and is not deferred.
+Target 1 (eq 6) and target 2 (eq 11) run on 30 items with A = 1.1 and B = 0, through the production `AreaPair` stepping, with every target 2 ratio finite, together with one bow panel of Step 6: A = 0.3, B = 0, J = 3. Eq (6) and the invariance also hold for a circuit whose F2 does nothing (p. 473 prints eq 6 for STORE 0 too); the bow panel does not. If both pass, the assembly is the paper's STORE 1 on the kit. This proof is in Phase 2 and is not deferred.
 
 ### Phase 1: Code Implementation
 
@@ -308,11 +308,11 @@ Gate: the package compiles, the source rule test passes, and no file outside `co
 
 #### Step 1: Role wiring and parameters
 
-Add `cortical.store` with a `StoreParams` record (A, B, alpha, beta, item count, dt, run length) and a `StoreCircuit` class that builds the F1 `Layer4` and F2 `Layer6` of Technical Design, with the `Total` reductions and the `RateGate` objects. Each literal carries its provenance tag. Test: `StoreCircuitBuildTest`, which constructs the circuit at B = 0 and B = 0.35 and steps it once through `AreaPair`; the `CorticalStructureTest` source rules pass on the new package. The roles expose no `Shunt` or `RateGate` to read back, so the check that e is 0 and the gates are right is target 1 and Step 3, not a field read.
+Add `cortical.store` with a `StoreParams` record (A, B, alpha, beta, item count, dt, run length) and a `StoreCircuit` class that builds the F1 `Layer4` and F2 `Layer6` of Technical Design, with the `Total` reductions and the `RateGate` objects. Each literal carries its provenance tag. Test: `StoreCircuitBuildTest`, which constructs the circuit at B = 0 and B = 0.35 and steps it once through `AreaPair`; the `CorticalStructureTest` source rules pass on the new package. The roles expose no `Shunt` or `RateGate` to read back, so the check that e is 0 and the gates are right is the targets, not a field read: target 1 fails at e = 1, and target 3 fails on a wrong F2 gate.
 
 #### Step 2: Float check of the folded form
 
-In a scratch class under the test tree, step one F1 cell with fixed input and compare `shuntRate` with e = 0 and the empty-list surround against the printed `A I + y - x * total` at float32 precision, for 1000 random states. Test: `StoreFormTest`, tolerance 1e-6 relative. Falsifier: a difference above that tolerance, which would mean the folded form is not the printed one in float.
+In a scratch class under the test tree, step one F1 cell with fixed input and compare `shuntRate` with e = 0 and the empty-list surround against the printed `A I + y - x * total` at float32 precision, for 1000 random states. Test: `StoreFormTest`, tolerance 1e-6 of |P| + |x * total|, both sides in float32. Falsifier: a difference above that tolerance, which would mean the folded form is not the printed one in float.
 
 ### Phase 2: Fidelity tests
 
@@ -320,7 +320,7 @@ Gate: Phase 1 green. Test class: `StoreFidelityTest`, which drives the productio
 
 #### Step 3: Relaxation and step-size checks
 
-With alpha = beta = 50 (OR-3), run 7 items at each of the twelve (A, B) grid points of Step 6. Check that the largest rate magnitude at the end of each input and each interval, divided by the largest activity in the population at that time, is below 1e-3, and that the normalized profile is unchanged (to 1e-3) when dt halves from 0.01 to 0.005 (OR-2). Test: `StoreFidelityTest.relaxation`. Falsifier: the relative rate check fails at any grid point, or the profile moves more than 1e-3 under halving.
+With alpha = beta = 50 (OR-3), run 7 items at each of the twelve (A, B) grid points of Step 6. Check that the largest rate magnitude at the end of each input and each interval, divided by the largest activity over F1 and F2 together at that time, is below 1e-3, and that the normalized profile is unchanged (to 1e-3) when dt halves from 0.01 to 0.005 (OR-2). Test: `StoreFidelityTest.relaxation`. Falsifier: the relative rate check fails at any grid point, or the profile moves more than 1e-3 under halving.
 
 #### Step 4: Target 1, eq (6) asymptote
 
@@ -328,7 +328,7 @@ Run 30 items (OR-4) at each A in {1.1, 0.3, 0.09, 0.01}, B = 0, with alpha = bet
 
 #### Step 5: Target 2, eq (11) invariance
 
-From the Step 4 runs at A = 1.1, record x_k/x_(k+1) at the end of input i, for k < i - 1, and at the end of input i + 1. Target: the ratio changes by less than 1 percent relative between the two reads for every k. Falsifier: any ratio changing by 1 percent or more.
+From the Step 4 runs at A = 1.1, record x_k/x_(k+1) at the end of input i, for k < i - 1, and at the end of input i + 1, for i from 3 to 29. Target: the ratio changes by less than 1 percent relative between the two reads for every k. Falsifier: any ratio changing by 1 percent or more.
 
 #### Step 6: Target 3, eq (23) bow rule on the Fig. 4 grid
 
@@ -336,7 +336,7 @@ Run 7 items at each (A, B) with A in {1.1, 0.3, 0.09, 0.01} and B in {0, 0.35, 0
 
 #### Step 7: Check 4, STORE 0 bow at position 4 (optional, one configuration)
 
-Build the `Layer4` of equation (4) alone with A = 0.3 and alpha = beta = 0.75 (Fig. 3a, page 5). Target: the simulated J (OR-5 definition) is 4. Falsifier: any other J. This is an ordinal check on a figure label, so its status is Documented. It is run after Step 6 whatever Step 6 gives, and its result is reported either way.
+Build the `Layer4` of equation (4) alone with A = 0.3 and alpha = beta = 0.75 (Fig. 3a, p. 473). The test builds this one-layer module itself; `StoreCircuit` has no STORE 0 form. Target: the simulated J (OR-5 definition) is 4. Falsifier: any other J. This is an ordinal check on a figure label. It is run after Step 6 whatever Step 6 gives, and its result is reported either way.
 
 ### Phase 3: Documentation
 
@@ -361,7 +361,7 @@ None.
 ## Test Plan
 
 - **Scenario**: STORE 1 F1 folded form against the printed equation, in float32; **Verify**: relative error below 1e-6 over 1000 random states (`StoreFormTest`)
-- **Scenario**: Gates are `I` on F1 and `1 - I` on F2, and e = 0 on both populations; **Verify**: the circuit constructs and steps (`StoreCircuitBuildTest`); target 1 and the relaxation check fail on a wrong e or gate
+- **Scenario**: Gates are `I` on F1 and `1 - I` on F2, and e = 0 on both populations; **Verify**: the circuit constructs and steps (`StoreCircuitBuildTest`); target 1 fails on a wrong e and target 3 on a wrong F2 gate
 - **Scenario**: Relaxation of F1 and F2 within each input and interval, and dt-halving stability; **Verify**: at all twelve grid points, max rate over max activity below 1e-3 at each boundary; profile moves below 1e-3 on halving (`StoreFidelityTest.relaxation`)
 - **Scenario**: Asymptote of the total activity at B = 0; **Verify**: S_i for i in 20 to 30 within 2 percent of eq 6 at each A (`StoreFidelityTest`, target 1)
 - **Scenario**: Invariance of earlier ratios; **Verify**: ratio change below 1 percent between two reads (target 2)
@@ -394,7 +394,7 @@ Goal for done: items 1 to 3, 4, 5 and 6 pass, or a miss is recorded with its val
 
 ### Performance Expectations
 
-Not a performance target. A run of 7 items at alpha = beta = 50 and dt = 0.01 is about 70,000 steps on 14 state values per batch member, a small test. No timing is claimed here; Step 3 records the measured run time.
+Not a performance target. A run of 7 items at alpha = beta = 50 and dt = 0.01 is about 70,000 steps on 14 state values per batch member, a small test. No timing is claimed here.
 
 ## Finalization Gate
 
@@ -455,3 +455,4 @@ The RDR covers one assembly, three fidelity targets and one optional check. Two 
 - 2026-12-23: Gate round 1 — BLOCKED (1 Critical, 5 Significant, 1 ship-blocker(s)); blob `b73e273bff0f`; critique `dyad_rdr/107-gate-critique-2026-12-23-r1`.
 - 2026-12-23: Round 1 findings fixed: the A = 0.3, B = 0.7 panel is tested as a tie; alpha = beta = 50 with the relaxation check at every grid point; open readings listed; stepping through `AreaPair` named; page-view statements brought up to date.
 - 2026-12-23: Gate round 2 — PASSED (0 Critical, 0 Significant, 0 ship-blocker(s)); blob `b61e5c1d7d3a`; critique `dyad_rdr/107-gate-critique-2026-12-23-r2`.
+- 2026-12-23: Accuracy corrections after the gate: Fig. 3b positions, the paper's 50 as t_i - t_(i-1), the tie panel in the risk lines, the bow panel added to the minimum validation, smaller wording.
