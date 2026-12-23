@@ -43,7 +43,7 @@
     {"finding": "Random relative phase has no significant effect under these conditions", "source_cited": "this paper's Expt V (Fig. 15)"}
   ],
   "port": {
-    "verdict": "not-a-model",
+    "verdict": "no",
     "blockers": [
       "no field equation, shape or link-strength function for the association field; the field is a diagram (Fig. 16) and prose only",
       "orientation tuning at each position is described qualitatively, not in printed form",
@@ -59,9 +59,9 @@
   "builds_on": [
     {"work": "Beck, Rosenfeld and Ivry (1989)", "relation": "compares"},
     {"work": "Uttal (1975)", "relation": "uses"},
-    {"work": "Smits, Vos and van Oeffelen (1985)", "relation": "uses"},
+    {"work": "Smits, Vos and van Oeffelen (1985)", "relation": "compares"},
     {"work": "Nothdurft (1991)", "relation": "uses"},
-    {"work": "Glass (1969)", "relation": "uses"},
+    {"work": "Glass (1969)", "relation": "compares"},
     {"work": "Gigus and Malik (1991)", "relation": "compares"},
     {"work": "Parent and Zucker (1989)", "relation": "compares"},
     {"work": "Sha'ashua and Ullman (1988)", "relation": "compares"},
@@ -99,7 +99,7 @@
     {"area": "layer", "how": "The authors say the stage is not determined and may be early or late, so the paper does not place the field in layers 6, 4 or 2/3."},
     {"area": "kernel", "how": "No sign or kernel is given for the association field. The only printed kernel is the Gabor stimulus element (Eq. 1), which describes a stimulus rather than a model term."}
   ],
-  "verdict_note": "The association field is stated only in words and in a diagram (Fig. 16, PDF p. 18), and the paper's one numbered equation (1, PDF p. 4) defines the stimulus Gabor, not a model term, so no model equations are printed to build from.",
+  "verdict_note": "The paper is about the association field, a qualitative model it proposes (Fig. 16, PDF p. 18; the note's second Codex pass corrects the earlier 'not a model' reading), and no equations for that model are printed. The one numbered equation (1, PDF p. 4) defines the stimulus Gabor, not a model term. The field is stated only in words and a diagram, so the verdict is no, not not-a-model.",
   "note_quality": {
     "verification_verdict": null,
     "sections_flagged_uncertain": ["Uncertain", "Parameters"]

@@ -34,7 +34,8 @@
   },
   "integration": {"method": null, "step": null, "stated_on_page": null},
   "simulations": [
-    {"name": "Four-fold cross-validation", "figure": "Table 2 (p. 8)", "shows": "User's accuracy 89.9, 85.4, 84.3 and 79.1 by partition, mean 84.6; producer's accuracy 88.5, 86.9, 90.2 and 80.1, mean 86.4.", "inputs_printed": false},
+    {"name": "Model selection on the training set", "figure": "text (p. 4)", "shows": "BGW performed best of the three spectral transformations; adding geographic zone and pixel location improved performance; instance counting consistently impaired performance; baseline vigilance of 0 minimized cross-validated error; the choice parameter, voter count and training duration differed by partition. The rejected feature sets are not quantified.", "inputs_printed": true},
+    {"name": "Four-fold cross-validation","figure": "Table 2 (p. 8)", "shows": "User's accuracy 89.9, 85.4, 84.3 and 79.1 by partition, mean 84.6; producer's accuracy 88.5, 86.9, 90.2 and 80.1, mean 86.4.", "inputs_printed": false},
     {"name": "Composite user's accuracy", "figure": "Table 3 (p. 9)", "shows": "Per-class classified, field-assessed and correct site counts and user's accuracy over 358 sites; overall 84.6%.", "inputs_printed": false},
     {"name": "Producer's accuracy, partition 1", "figure": "Table 4 (p. 10)", "shows": "Per-class producer's accuracy, site counts, and map and true class proportions; overall 88.45%.", "inputs_printed": false}
   ],

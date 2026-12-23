@@ -131,6 +131,11 @@
       "name": "VAM mismatch learning",
       "what_it_does": "Calibrates the T-to-D pathways by mismatch learning with D as the teaching signal, using an endogenous random generator and a Now Print gate.",
       "page": 9
+    },
+    {
+      "name": "ART Matching Rule with top-down on-centers",
+      "what_it_does": "Top-down expectations with modulatory on-centers complete occluded sounds and restore phonemes backward in time; the chapter says it does not create sound from silence.",
+      "page": 48
     }
   ],
   "equations": {
@@ -148,7 +153,7 @@
     "has_appendix_of_equations": null
   },
   "parameters": {
-    "printed_count": 0,
+    "printed_count": 2,
     "not_printed": [
       "w (shunt factor; only 0 < w <= 1 and the bow threshold w > 1/2 are printed)",
       "u_1 and u_i (attention to item i)",
@@ -158,6 +163,7 @@
       "theta_k (shunt term; boundary conditions only)",
       "w_r and w_j (STM inhibition due to an item)",
       "z_ij (learned LTM weights)",
+      "Delta (the shift in the Figure 12.21 series; only its multiplier l = 1/2, 3/2, 5/2 is printed)",
       "rehearsal wave and self-inhibition constants",
       "LIST PARSE, Masking Field, IOR, PHONET, ARTPHONE, ARTWORD, cARTWORD and lisTELOS constants",
       "fast (A) and slow (B) integration rates of LIST PARSE deceleration cells"
@@ -277,6 +283,42 @@
       "figure": "Figure 12.69",
       "shows": "Prose argument only; the list-item error trade-off is said to explain the error and reaction time data. No simulated curve is printed.",
       "inputs_printed": true
+    },
+    {
+      "name": "DIRECT reaches with clamped elbow, tool and blindfolding",
+      "figure": "Figures 12.13, 12.14",
+      "shows": "Accurate reaches with clamped joints and blindfolded reaches, and a first-try reach with a tool under visual guidance (Figure 12.13 caption). No numbers printed.",
+      "inputs_printed": true
+    },
+    {
+      "name": "Algebraic working memory (LTM Invariance and Normalization)",
+      "figure": "Figures 12.39, 12.40",
+      "shows": "Closed-form stored activities for the shunt-and-normalize sequence, with a bow for w > 1/2 and primacy, recency or unimodal bow for monotone attention. Prose and algebra; no simulation curve.",
+      "inputs_printed": false
+    },
+    {
+      "name": "Masking Field chunking of variable-length lists",
+      "figure": "Figure 12.47",
+      "shows": "Schematic of recurrent inhibition and top-down priming with self-similar growth, given as the account of the Magical Number Seven and the word-length effect. No numeric output; real-time learning (Kazerounian and Grossberg 2014) is cited without a curve.",
+      "inputs_printed": false
+    },
+    {
+      "name": "FLETE and combined arm model",
+      "figure": "Figures 12.10, 12.12",
+      "shows": "Cortical VITE trajectories joined to spinal FLETE and cerebellar learning, for variable speed and force and a multi-joint arm with antagonistic muscles. Text and captions only; no numbers printed.",
+      "inputs_printed": false
+    },
+    {
+      "name": "TELOS learning of five eye-movement tasks",
+      "figure": "none printed",
+      "shows": "Fixation, single saccade, overlap, gap and delayed saccade tasks; the cell dynamics are said to simulate 17 identified neuron types. No fit figure printed.",
+      "inputs_printed": null
+    },
+    {
+      "name": "Word frequency recognition errors (Underwood and Freund 1970)",
+      "figure": "Figure 12.71",
+      "shows": "Prose argument from Grossberg and Stone 1986 that the list-item trade-off explains the error pattern across H-H, L-L, L-H and H-L primes. No simulated curve.",
+      "inputs_printed": false
     }
   ],
   "data_explained": [
@@ -427,7 +469,9 @@
     "Figure 12.51 tick labels are unreadable at the rendered resolution; Figure 12.31 vertical axis is unlabelled.",
     "The Figure 12.6 delay values differ between text (300, 100 and 30 ms) and caption (50 or 100 ms).",
     "The lexical decision and word frequency explanations are prose only; no simulated curve is printed.",
-    "The edition is not stated; the publisher appears only in the PDF text layer."
+    "The edition is not stated; the publisher appears only in the PDF text layer.",
+    "The Figure 12.5 and Figure 12.8 statements in the text layer are fragments, so their content is not stated.",
+    "The Figure 12.26 panel b label is unsettled: the segment note reads 'coincidence-detection shift' and its figure list reads 'shifted map' (p. 27); the panel was not re-read."
   ],
   "lamina": [
     {

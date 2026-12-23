@@ -15,6 +15,7 @@
     {"name": "channel modules", "what_it_does": "One fuzzy ART module per sensor channel compresses that channel's input into a category code. The codes feed one global fuzzy ARTMAP module that makes the prediction.", "page": "4"},
     {"name": "parallel match tracking", "what_it_does": "On a predictive error one nonspecific feedback signal goes to all channel modules and raises their vigilances together. Only the module with the poorest bottom-up/top-down match searches and resets; the other channels keep their active categories. The displayed ratio |x^an|/|I^an| is in Figure 4.", "page": "4; 7"},
     {"name": "selective reset as credit assignment", "what_it_does": "The authors read the choice of which module resets as credit assignment, which builds a parsimoniously connected learned network. This is a claim about the design, not a tested result.", "page": "2"},
+    {"name": "internal controller", "what_it_does": "Designed to create the minimal number of ART_a categories needed to meet the accuracy criterion. The text does not show that it reaches that minimum.", "page": "3"},
     {"name": "global ART module (symmetric variant)", "what_it_does": "Replaces the inter-ART map field. It takes the outputs of all sensor and teacher classifiers and self-organizes them. Its learning rule is not stated to be the Section II rule.", "page": "5-6"},
     {"name": "parametric bias and gain control", "what_it_does": "Each channel is set as input or teacher by a parametric bias, so the number of teacher channels is not fixed. Gain control is claimed to keep the system working when a channel's input is missing. No rule is given.", "page": "3; 5"}
   ],
@@ -42,7 +43,7 @@
     "verdict": "not-a-model",
     "blockers": [
       "The paper prints no equations; the choice function, learning law and learning rate are described in words or absent.",
-      "rho_a is named but no value, increment or update rule is printed.",
+      "rho_a is named but has no value and no numerical increment; the rise is stated only qualitatively, to just above the match value (PDF p. 4).",
       "The minimax learning rule is named and not specified.",
       "No weight initialization, global-module learning rule, gain-control rule or bias rule is given.",
       "The paper is a classifier, not a laminar circuit."
@@ -90,5 +91,5 @@
     "verification_verdict": null,
     "sections_flagged_uncertain": ["Uncertain", "Index quality", "Equations (figure labels read from page, not extraction)"]
   },
-  "verdict_note": "The paper prints no model equations on any of its seven pages (PDF pp. 3-7): the four unnumbered expressions are complement coding and match ratios from figures and captions, and the mechanisms are described in words."
+  "verdict_note": "The paper prints no model equations on any of its seven pages (PDF pp. 1-7, all viewed): the four unnumbered expressions are complement coding and match ratios from figures and captions, and the mechanisms are described in words."
 }

@@ -28,13 +28,13 @@
   "parallel-structure",
   "binding-criterion"
  ],
- "summary": "Geisler, Perry, Super and Gallogly ask whether the rule that binds local edge elements into contours matches the statistics of edge co-occurrence in natural images. They measure an absolute co-occurrence density over 20 images and a Bayesian likelihood ratio from two observers who traced contours. Both show good-continuation structure, with the absolute statistics also showing parallel structure. Thresholding either statistic into a local binding rule, adding transitivity and choosing the interval with the longest group predicts observed accuracy in a two-interval detection task with 216 classes of naturalistic random contour (r = 0.87 with two free parameters for the absolute statistics; r = 0.89 with one for the Bayesian statistics).",
+ "summary": "Geisler, Perry, Super and Gallogly ask whether the rule that binds local edge elements into contours matches the statistics of edge co-occurrence in natural images. They measure an absolute co-occurrence density over 20 images and a Bayesian likelihood ratio from two observers who traced contours. The absolute statistics show good-continuation and parallel structure; the Bayesian ratio has a structure similar to good continuation. Thresholding either statistic into a local binding rule, adding transitivity and choosing the interval with the longest group predicts observed accuracy in a two-interval detection task with 216 classes of naturalistic random contour (r = 0.87 with two free parameters for the absolute statistics; r = 0.89 with one for the Bayesian statistics).",
  "named_models": [],
  "mechanisms": [
   {
-   "name": "Oriented log-Gabor zero-crossing filter pair",
-   "what_it_does": "Extracts zero-crossing edge elements in cosine and sine phase, with orientation fitted from the response distribution.",
-   "page": 12
+   "name": "Non-oriented log-Gabor zero-crossing stage with oriented contrast-energy filters",
+   "what_it_does": "A non-oriented log-Gabor filter finds zero-crossing pixels; oriented log-Gabor filters in cosine and sine phase then measure contrast energy at each orientation, and the element orientation is the best-fitting line to the response distribution (page 2 calls it the centroid of the energy distribution).",
+   "page": 2
   },
   {
    "name": "Normalized contrast energy across orientation",
@@ -90,6 +90,7 @@
    "display radius R (not printed; 200 px follows from the 400 px diameter)",
    "tolerance function behind sigma (described in words only)",
    "number of contour sample points K (computed per contour)",
+   "contour endpoints a and b, which bound the sampling loop (no values given)",
    "single numeric value of the prior ratio beta (depends on analysis area)",
    "element density"
   ],
@@ -117,6 +118,12 @@
    "name": "Worked example",
    "figure": "Fig. 7",
    "shows": "A single stimulus and the groups the model forms; the longest group matches the target contour.",
+   "inputs_printed": null
+  },
+  {
+   "name": "Alternative local grouping functions",
+   "figure": "none (text, PDF p. 9)",
+   "shows": "Other forms of the local grouping function were tried; none gave significantly higher accuracy than the image-statistics forms. The best-fit parameter values also maximize the model's overall detection accuracy.",
    "inputs_printed": null
   }
  ],
@@ -215,7 +222,8 @@
   "The prior ratio has no single value in the text",
   "The harmonics of 0.5 cycles per display diameter (page 6) and the i/(2R) form in Eq. A9 are not reconciled by the paper",
   "The sign of alpha in Eq. A1 is open as printed (taken literally, the Gaussian would grow)",
-  "E50 and the exclusion radius r have no printed numbers"
+  "E50 and the exclusion radius r have no printed numbers",
+  "The RMS amplitude's first level is 6.5 in the text (PDF p. 7) but 6.25 in Figs. 5B and 6; both are recorded and the paper does not reconcile them"
  ],
  "lamina": [
   "kernel: normalized contrast energy R = E / (E50 + sum E) (Eq. A4) has a divisive form; the paper does not call it shunting",

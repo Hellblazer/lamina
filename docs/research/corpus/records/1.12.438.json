@@ -45,7 +45,7 @@
     "stated_on_page": "15, 34"
   },
   "simulations": [
-    {"name": "da Vinci stereopsis, thick bar in both eyes, thin bar in right eye", "figure": "5", "shows": "Thick bar in near column, thin bar in far column (V4 row shows gray surfaces; percept read from text)", "inputs_printed": true},
+    {"name": "da Vinci stereopsis, thick bar in both eyes, thin bar in right eye", "figure": "5", "shows": "Thick bar in near column, thin bar in far column (V4 row shows gray surfaces; percept read from the text on p. 18)", "inputs_printed": true},
     {"name": "da Vinci variant, right thin bar moved closer", "figure": "6", "shows": "Thin bar in fixation column; surface-to-boundary feedback frees left edge at fixation", "inputs_printed": true},
     {"name": "Spike trains of two V2 layer 2/3 cells for Figure 6 left edge", "figure": "7", "shows": "Far cell spikes near iterations 50 and 240 then silent; fixation cell silent to about 365, then sparse spikes from about 495", "inputs_printed": true},
     {"name": "Basic dichoptic masking", "figure": "8", "shows": "Single bar in near plane", "inputs_printed": true},
@@ -82,7 +82,7 @@
   "port": {
     "verdict": "partly",
     "blockers": ["Reversal potentials and membrane capacitance in eq 1 have no values in the text", "Integration scheme is not named; only a 0.001 step", "eps in the filling-in equations is given only as << 1", "Normalising constants N are stated as conditions with no values", "Index inconsistency between eq 39 (f_ijk) and eq 40 (f_ijkd) cannot be settled from the page", "Layer 3B and bipole thresholds are not overridden, so the default 0.2 is assumed"],
-    "what_a_port_needs_from_elsewhere": ["A choice of integration scheme", "Ratios of reversal potentials for the normalised form in eq 3, or the additive form in eq 4 with g_leak and threshold", "The binocular simple cell circuit analysis of Cao and Grossberg 2011 (cited as submitted)"]
+    "what_a_port_needs_from_elsewhere": ["A choice of integration scheme", "The three reversal potentials, tau and g_leak, or for a normalised form of eq 3 the ratios C/B and x_fire/B (dividing by B); the additive form in eq 4 also needs tau, both input conductances and the threshold", "The binocular simple cell circuit analysis of Cao and Grossberg 2011 (cited as submitted)"]
   },
   "builds_on": [
     {"work": "Cao and Grossberg 2005", "relation": "extends"},
@@ -122,7 +122,7 @@
     "The index inconsistency between eqs 39 and 40 cannot be settled from the page.",
     "The integration scheme is not named.",
     "Whether the same parameters were used for each simulation is implied but not stated for each.",
-    "Onset times in Figures 10 and 17 (about 310 to 320) were read from the figures and are not exact.",
+    "Onset times in Figures 10 and 17 were read from the figures at about 310 to 320 and are not exact; a page check of the Figure 10 and 17 spikes places onset near iterations 312 to 313, inside that reading, but no exact value is printed.",
     "Eq 45 is printed as an integral, while the prose calls it a time-average.",
     "The cross-reference to equations (27) and (38) on p. 40 is a printed inconsistency."
   ],

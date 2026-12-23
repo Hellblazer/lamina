@@ -67,7 +67,7 @@
   ],
   "data_explained": [
     {"finding": "Syllable production activation (measured speech minus baseline fMRI contrast)", "source_cited": null},
-    {"finding": "Left posterior planum temporale activation for an auditory F1 perturbation, with compensation about 100 to 130 ms into the vowel in the subjects' body-text figure", "source_cited": "Tourville et al. (2005)"},
+    {"finding": "Left posterior planum temporale activation for an auditory F1 perturbation, with subjects compensating about 100 to 130 ms into the vowel in the body text (75 to 150 ms in the Figure 5 caption)", "source_cited": "Tourville et al. (2005)"},
     {"finding": "Bilateral supramarginal gyrus and left frontal operculum activation under a jaw block", "source_cited": "Tourville et al. (2005)"},
     {"finding": "F1 after-effect after removal of a sustained 30 percent perturbation", "source_cited": "Villacorta, Perkell, & Guenther (2004); Villacorta (2005)"},
     {"finding": "Ataxic dysarthria after damage to the superior paravermal cerebellum, taken as support for a cerebellar role in feedforward timing", "source_cited": "Ackermann et al. (1992)"}
@@ -76,7 +76,7 @@
     "verdict": "not-a-model",
     "blockers": [
       "no equations printed; the mathematics are referred to a companion paper",
-      "no numerical constants printed, including gains, weights, time constants and target widths",
+      "no adjustable numerical constants printed, including gains, weights, time constants and target widths",
       "no numerical method or step size printed",
       "cell dynamics and connection kernels not given beyond qualitative roles",
       "connection signs stated only for the auditory target projection (inhibitory) and auditory input (excitatory)",
@@ -92,7 +92,7 @@
   },
   "verdict_note": "No model equations are printed on any of the 12 PDF pages (note, Equations section and Audit A); the paper sends the mathematics to Guenther, Ghosh, & Tourville (2005), so it is theory without equations and the port verdict is not-a-model.",
   "builds_on": [
-    {"work": "Guenther (1995)", "relation": "cites-for-equations"},
+    {"work": "Guenther (1995)", "relation": "uses"},
     {"work": "Guenther, Ghosh, & Tourville (2005)", "relation": "cites-for-equations"},
     {"work": "Guenther, Hampson, & Johnson (1998)", "relation": "compares"},
     {"work": "Guenther et al. (1999)", "relation": "compares"},

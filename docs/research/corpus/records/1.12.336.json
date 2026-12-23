@@ -17,7 +17,8 @@
     {"name": "Winner-take-all search with vigilance and deactivation", "what_it_does": "The winner over the active set is tested against vigilance rho. A pass updates the winner; a failure deactivates it and the search continues. If none passes, a new prototype is created as a structural clone of the input tree with terminal leaves removed (Algorithm 1).", "page": 9},
     {"name": "Dual-vigilance cascade (DV-START)", "what_it_does": "A match above the upper bound updates the winner. A match between the bounds opens a new category in the same cluster. A match below the lower bound deactivates the category. With no candidate left, a new cluster opens (Algorithm 2, cascade in text).", "page": 10},
     {"name": "Distributed dual-vigilance global module (DDV-START)", "what_it_does": "A global F2 layer whose nodes are START modules. Global match and activation are formed from local node values by one of five hierarchical agglomerative clustering linkages (single, complete, median, average, weighted average with p_j = n_j^i / n_i^g).", "page": 12},
-    {"name": "Supervised label map", "what_it_does": "Follows Simplified FuzzyARTMAP. An unseen label starts a new category. Otherwise the winner is updated only if it predicts the label, and a mismatch starts a new category (Algorithm 3).", "page": 13}
+    {"name": "Prototype path growth", "what_it_does": "When the winning prototype lacks a non-terminal path that the sample needs, the path is added to the winner.", "page": 10},
+    {"name": "Supervised label map", "what_it_does": "Follows Simplified FuzzyARTMAP. An unseen label starts a new category. Otherwise the winner J is updated when V_J holds and the label is in the label map (line 11 of Algorithm 3). The printed test does not compare the winner's label with the input label, although the line's comment says the winner must predict it. A new category starts when V_J fails or the label is new.", "page": 13}
   ],
   "equations": {"numbered_count": 4, "state_variables": ["x", "w_j", "T_j", "M_j", "N", "delta_Tx"], "has_appendix_of_equations": false},
   "parameters": {
@@ -86,7 +87,7 @@
     "none": "kernel, pathway, layer, cartword, listparse, kg14, laminart, lightness and fillingin: the paper has no shunting, habituative gate, masking field, filling-in, bipole or cell layers"
   },
   "note_quality": {
-    "verification_verdict": "partial: the note records a Codex reconciliation as partial; pages 8 to 13, 18 and 20 were checked on the page image, pages 5 to 7, 14 to 17, 19, 24 and 27 were not, and steps 3 to 5 are not complete. Audits A and B and the equation reconciliation are recorded as done",
+    "verification_verdict": "partial: the Codex reconciliation is recorded as partial. The first pass checked pages 8 to 13, 18 and 20 on the page image; the second pass also checked Listing 1 on page 7 and the Figure 3 axis on page 18. Pages 5, 6, 14 to 17, 19, 24 and 27 are not recorded as checked. Six cannot-tell rows remain (P8, A1, A2, A3, A6, A11). Audits A and B and the equation reconciliation are recorded as done",
     "sections_flagged_uncertain": ["Uncertain", "Codex reconciliation (partial)", "Index quality", "Parameters (values not printed on any page viewed)"]
   },
   "verdict_note": "The paper prints its own START equations (1) to (4) and Algorithms 1 to 3 (pp. 8 to 13), but the bodies of f_T, f_M, f_N, f_L and f_V are not written (p. 9), and rho_lb, rho_ub and the per-variant hyperparameters of Supplementary Table S1 are not printed (p. 5, p. 27), so a port needs values from outside the paper."

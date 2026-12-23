@@ -36,15 +36,15 @@
     "stated_on_page": false
   },
   "simulations": [
-    {"name": "Two-point S system phase portraits", "figure": "Figure 1 (p. 4)", "shows": "Trajectories and fixed points for inputs (1,1) and (1,0); a stable symmetric region and an unstable region with two asymmetric fixed points.", "inputs_printed": false},
-    {"name": "Two-point EI system time courses", "figure": "Figure 2 (p. 5)", "shows": "Symmetric input: the x1 = x2 mode dominates and the difference is suppressed. Asymmetric input: x1 dominates over the oscillation, with the ratio R^EI = 97 against the S comparison value 2.", "inputs_printed": true},
+    {"name": "Two-point S system phase portraits", "figure": "Figure 1 (p. 4)", "shows": "Trajectories and fixed points for inputs (1,1) and (1,0); a stable symmetric region and an unstable region with two asymmetric fixed points.", "inputs_printed": true},
+    {"name": "Two-point EI system time courses", "figure": "Figure 2 (p. 5)", "shows": "Symmetric input: the x1 = x2 mode dominates and the difference is suppressed. Asymmetric input: x1 dominates over the oscillation, with the ratio R^EI = 97 against the S comparison value 2. Under the asymmetric input g(x2) is not driven to 0 but peaks at 15, and the symmetry of the symmetric input is kept by suppression of the difference mode in the subthreshold region.", "inputs_printed": true},
     {"name": "Orientation network responses", "figure": "Figure 3 (p. 6)", "shows": "Mean response of the theta = 0 unit to untuned and tuned input (log scale); activity of the theta = 0 and 30 degree units; activity of all units at three phases. The S network breaks symmetry at b = 0, the scaled S network has ratio 4.2, and the EI network magnification is stated as greater than 1000.", "inputs_printed": false}
   ],
   "data_explained": [],
   "port": {
     "verdict": "partly",
     "blockers": ["threshold T, inhibitory offset T_y and two-point input amplitude I are not printed", "noise amplitude is not printed", "tau_y for the Figure 2 and Figure 3 simulations is not printed", "number of orientation units N is not printed", "input values a and b for Figure 3 are not printed", "constants kappa_i in equation (3) are not given", "S-system weights for Figure 1 are not printed", "integration method and step size are not printed"],
-    "what_a_port_needs_from_elsewhere": ["a choice of integrator and step size", "a value for the threshold T", "a value for N to build the orientation network", "a reproduction of Figure 2 before the orientation result is trusted, since the result depends on the oscillatory regime"]
+    "what_a_port_needs_from_elsewhere": ["a choice of integrator and step size", "a value for the threshold T", "a value for N to build the orientation network", "values for the two-point input amplitude I and the inhibitory offset T_y", "values for the input a and b of Figure 3 panels B and C, beyond the functional form and the untuned case b = 0", "a value for the constants kappa_i in equation (3), or the choice that they equal T_y", "the dynamics and run settings of the orientation network, which the Figure 3 weights do not fully specify", "a reproduction of Figure 2 before the orientation result is trusted, since the result depends on the oscillatory regime"]
   },
   "builds_on": [
     {"work": "Li, Z (1997)", "relation": "uses"},
@@ -53,6 +53,7 @@
     {"work": "Hopfield, JJ (1982)", "relation": "compares"},
     {"work": "Hopfield, JJ (1984)", "relation": "compares"},
     {"work": "Grossberg, S (1988)", "relation": "compares"},
+    {"work": "Cohen, MA & Grossberg, S (1983)", "relation": "compares"},
     {"work": "Braun, J et al (1994)", "relation": "compares"}
   ],
   "predecessor_needed_for_equations": [],
@@ -67,7 +68,8 @@
     "The EI system's amplification comes at the cost of oscillations (p. 5).",
     "The model simplifies cortical inhibition: cortical inhibitory cells have faster but finite time constants and are less subject to spike-rate adaptation (p. 7).",
     "The amplification ratio differs quantitatively between the two-point system and the full orientation system (p. 6).",
-    "The authors expect the detailed pairing of cells and the threshold non-linearity are not crucial, but the paper gives no test of this (p. 7)."
+    "The authors expect the detailed pairing of cells and the threshold non-linearity are not crucial, but the paper gives no test of this (p. 7).",
+    "The EI growth-rate formula is derived for tau_y = 1 and commuting J D_g and W D_g (p. 3)."
   ],
   "open_points": [
     "Threshold T, inhibitory offset T_y and input amplitude I have no printed value.",
@@ -76,7 +78,9 @@
     "Whether any figure uses the rectified inhibitory activation is not stated.",
     "The sign of J and W and of the orientation weights is not stated in words.",
     "The constants kappa_i in equation (3) are given as constants only; under the linear h they equal T_y if the offset is common, which the paper does not print.",
-    "The companion result (factor 3.0) is not reproduced in this paper."
+    "The companion result (factor 3.0) is not reproduced in this paper.",
+    "The year 1998 comes from the catalog only, and no page states the year or the venue.",
+    "The Figure 3B inset time axis (about 50) is read from the figure and is approximate."
   ],
   "lamina": [
     {"bucket": "kernel", "how": "The threshold-linear signal g(x) = [x - T]+ and the linear inhibitory activation h(y) = y - T_y are the paper's signal functions, so the kernel bears on the paper directly."},

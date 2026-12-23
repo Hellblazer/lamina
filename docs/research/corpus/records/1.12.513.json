@@ -17,12 +17,14 @@
     {"name": "Theta as a carrier of feedforward interactions", "what_it_does": "Theta is cited as the carrier of feedforward interactions; theta effects were found in V4 and FEF.", "page": 15},
     {"name": "Stimulus-specific adaptation", "what_it_does": "Cited as a possible partial explanation of the spiking effect; the authors say it does not explain its laminar specificity.", "page": 15},
     {"name": "Layer assignment by depth", "what_it_does": "Superficial is the top 1.2 mm of cortex and deep is 1.2 to 2.4 mm, by depth from the pial surface rather than current source density.", "page": 19},
+    {"name": "Predictive coding with prediction and prediction-error units", "what_it_does": "The comparison architectures of Models A to C, each with a specialized circuit for error processing, which Predictive Routing does not posit.", "page": 13},
+    {"name": "Coherence", "what_it_does": "Inter-areal coherence over 1 to 100 Hz, computed in the sample and pre-sample windows and compared between predictable and unpredictable blocks.", "page": 8},
     {"name": "Bipolar derivation", "what_it_does": "Contacts 400 um apart, giving next-nearest neighbours for 200 um probes and next-next-nearest for 100 um probes.", "page": 20},
     {"name": "Granger causality (spectral, non-parametric)", "what_it_does": "Feedforward and feedback directed influence between areas, computed over 1 to 100 Hz from the spectral identity H(omega) Sigma H(omega)* = S(omega).", "page": 20}
   ],
   "equations": {"numbered_count": 0, "state_variables": [], "has_appendix_of_equations": false},
   "parameters": {
-    "printed_count": 0,
+    "printed_count": 35,
     "not_printed": ["every model rate, gain, connection weight and time constant (the paper contains no model)", "coupling coefficient and temporal kernel for the alpha/beta to gamma inhibition", "numerical integration method and step size"],
     "table_page": null
   },
@@ -45,7 +47,10 @@
     {"work": "Bastos et al. 2018", "relation": "extends"},
     {"work": "Spratling et al. 2008", "relation": "compares"},
     {"work": "Rao and Ballard 1999", "relation": "compares"},
-    {"work": "Friston et al. 2010", "relation": "compares"}
+    {"work": "Friston et al. 2010", "relation": "compares"},
+    {"work": "Miller et al. 1991", "relation": "compares"},
+    {"work": "Sherfey et al. 2018", "relation": "compares"},
+    {"work": "Gelastopoulos et al. 2019", "relation": "compares"}
   ],
   "predecessor_needed_for_equations": [],
   "key_claims": [
@@ -66,7 +71,7 @@
     "Session count: the Figure 1B caption says 65 sessions; the Results, the Figure 1D label and page 19 say 71; the Methods (page 18) call 65 the three-object subset. The paper does not say the Figure 1B sessions are that subset.",
     "Task name: called a delayed match to sample task in the Results (page 3) and a visual search task with a search array in the Methods (page 17); the paper uses both names for one design.",
     "High-beta range differs: 20 to 27 Hz (page 5), 22 to 28 Hz (page 7) and 22 to 28 Hz in the abstract (page 1).",
-    "Gamma is given as 40 to 100 Hz in the Introduction and 40 to 90 Hz in the Results. The Results say gamma was higher to unpredictable samples in all areas (page 5), but the Discussion says area 7A was an exception (page 15).",
+    "Gamma is given as 40 to 100 Hz in the Introduction and 40 to 90 Hz in the Results. The Results say gamma was higher to unpredictable samples in all areas (page 5), but the Discussion says area 7A was an exception (page 15) without saying which band or both.",
     "Coherence network size: the Results (page 8) give 15 possible connections; the Figure 5 caption gives N = 25 area pairs including within-area connections.",
     "Layer mapping: the Results (page 4) call the groups layers 2/3 and 5/6; the Methods (page 19) give a 1.2 mm cut that maps roughly onto layers 1 to 4 and 5 to 6. The paper does not resolve this.",
     "MUA resampling is printed as \"1,000 kHz\" (page 19); read as 1 kHz, which is an inference.",

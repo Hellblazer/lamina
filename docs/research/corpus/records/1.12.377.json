@@ -47,7 +47,7 @@
     "The school classification rests on the list's content, not on a statement in the text",
     "Model names in entry titles (ART 2, STORE, ARTSCENE, ARTSTREAM, VIEWNET, SOVEREIGN2 and others) are title references only; the text gives no circuit for any of them",
     "Printed years and spellings that look damaged are printed so in the source: Tsuchiya et al. \"(201)\" on p. 43, van der Waals and Roelofs \"(193)\" on p. 44, \"Sensors and Acuators\" on p. 47, and Schultz et al. (1993) \"Scmati\" on p. 38 kept as printed",
-    "Repeated lines were compared with the page for one entry only (van der Werf, 2002)",
+    "About 224 of the 2,204 nonblank extracted lines repeat an earlier line; three entries (Aggleton 1993, Ames and Grossberg 2008, Albright 1984) carry a prepended fragment of a neighbouring entry in the extraction, though page 1 prints them whole; the repeats were compared with the page for one entry only (van der Werf, 2002), so the rest are not settled as extraction",
     "Page-view status is not settled: the segment checks disagree on pp. 16-32, and the verify2 report rendered page 1 only"
   ],
   "lamina": [

@@ -8,7 +8,7 @@
   "verdict_note": "The reply prints no equations or constants for any model (pages 1 to 22 page-viewed, none numbered or displayed), so the port verdict stays not-a-model, while its new TRACE runs (Figs. 11 and 12, pp. 19 and 20) apply an existing model without changing its equations.",
   "family": ["list-chunking-masking-field", "sequence-working-memory", "speech-and-language"],
   "tags": ["phonemic-restoration", "trace", "cartword", "item-order-rank", "repeated-items", "masking-field", "art-matching-rule", "silence-vs-noise", "top-down-feedback", "word-length-effect", "magical-number", "reduplicated-units"],
-  "summary": "A reply to Magnuson (2015). It restates the ART account of working memory for sequences (Item-and-Order and Item-Order-Rank memories, list chunks, Masking Fields, the ART Matching Rule) and argues that it covers repeated items, serial-position and word-length data, and the time course of speech percepts. It recreates two of Magnuson's TRACE figures and adds two TRACE runs, one with extended silence and one with a two-phoneme input. The runs show TRACE activating phonemes that received no input, and silence-replaced phonemes becoming more active than noise-replaced ones. The authors conclude that TRACE cannot simulate phonemic restoration. No new circuit or equations are printed.",
+  "summary": "A reply to Magnuson (2015). It restates the ART account of working memory for sequences (Item-and-Order and Item-Order-Rank memories, list chunks, Masking Fields, the ART Matching Rule) and argues that it covers repeated items, serial-position and word-length data, and the time course of speech percepts. It recreates two of Magnuson's TRACE figures and adds two TRACE runs, one with extended silence and one with a two-phoneme input. The runs show TRACE activating phonemes that received no input, and silence-replaced phonemes can become more active than noise-replaced ones. The authors conclude that TRACE cannot simulate phonemic restoration. The reply adds no new circuit beyond the three-level hierarchy of Fig. 8 and prints no equations.",
   "named_models": ["cARTWORD", "ARTWORD", "TRACE", "LIST PARSE", "lisTELOS", "TELOS", "SpaN", "ART Matching Rule", "Item-and-Order working memory", "Item-Order-Rank (IOR) working memory", "Masking Field"],
   "mechanisms": [
     {"name": "Item-and-Order working memory", "what_it_does": "Stores a sequence of items as recurrent shunting on-center off-surround activities (Y_i, X_i), read out in order of relative activity.", "page": 2},
@@ -23,7 +23,7 @@
   ],
   "equations": {"numbered_count": 0, "state_variables": ["F_i", "E_i", "C_i^(I)", "Y_i", "X_i", "C_J^(L)"], "has_appendix_of_equations": null},
   "parameters": {
-    "printed_count": 0,
+    "printed_count": 4,
     "not_printed": ["cARTWORD rate and weight constants", "LIST PARSE constants", "lisTELOS constants", "TRACE standard parameters", "Masking Field growth-triggering threshold value", "Rehearsal wave dynamics and gate time constants"],
     "table_page": null
   },
@@ -83,7 +83,9 @@
     {"work": "McClelland and Elman 1986; McClelland et al. 2014", "relation": "compares"},
     {"work": "Norris, McQueen and Cutler 2000", "relation": "compares"},
     {"work": "Dahan, Magnuson and Tanenhaus 2001", "relation": "compares"},
-    {"work": "Bowers, Kazanina and Andermane 2015; Toscano, Anderson and McMurray 2013", "relation": "compares"}
+    {"work": "Bowers, Kazanina and Andermane 2015; Toscano, Anderson and McMurray 2013", "relation": "compares"},
+    {"work": "Farrell and Lewandowsky 2004", "relation": "compares"},
+    {"work": "Atkinson and Shiffrin 1971", "relation": "compares"}
   ],
   "predecessor_needed_for_equations": [],
   "key_claims": [
@@ -108,13 +110,14 @@
     "Whether the TRACE recreations match Magnuson's own runs is not determined, since his figures are not indexed as text and plotted values were read from the page images.",
     "The cycle windows (25 and about 30), the 0.1 cap and the step size are not confirmed beyond the text.",
     "The 2/3 rule is quoted from Magnuson et al. (2012), not stated by the authors.",
+    "The 4 plus or minus 1 and 7 plus or minus 2 signs on p. 5 were left unchecked against the page image in the second Codex pass, although the page views list p. 5.",
     "The claim that TRACE reduplication is directly disconfirmed by neurophysiology rests on Figs. 4 and 7, which reproduce other papers' data.",
     "Whether IOR working memory with the three-level hierarchy of Fig. 8 gives the claimed repeated-word behaviour is not tested.",
     "The reference list has extraction damage (duplicated and spliced entries, a '76-003' page range, 'Neider' for Nieder); pages 23 and 24 were not page-viewed."
   ],
   "lamina": [
     {"kernel": "Recurrent shunting on-center off-surround dynamics are restated for the working memory and Masking Field (Sec. III, Fig. 3). Equations not printed."},
-    {"pathway": "LTM Invariance Principle and Normalization Rule are stated in words (Sec. III H, I, K) with no equations printed; the instar-type growth of Masking Field connections is stated in words only."},
+    {"pathway": "LTM Invariance Principle and Normalization Rule are stated in words (Sec. III H, I, K) with no equations printed; the growth of Masking Field connections is stated in words only."},
     {"layer": "Fig. 1b assigns cells to layers 5/6, 4 and 2/3 at two cortical levels; layer assignments are given in the figure, not as equations."},
     {"cartword": "Restates the cARTWORD macrocircuit (Fig. 1b, from Grossberg and Kazerounian 2011) and recreates TRACE runs against its restoration criteria."},
     {"listparse": "LIST PARSE is named as an earlier laminar model built on the same design; its copying and recall simulations are cited, not re-run."},

@@ -119,6 +119,7 @@
    "A, lambda, g, sigma in Eq. 7",
    "alpha, beta, gamma, delta in Eq. 8",
    "sigma and theta for the 2002 FD task (restated only as values inferred from the shared equation)",
+   "starting gain of the chosen direction for the 2002 FD task (2 is inferred from the shared RT parameters)",
    "distribution of the forced-choice time between 1000 and 1100 ms (uniform is an inference)"
   ],
   "table_page": "24-27"
@@ -133,55 +134,55 @@
    "name": "RT task, correct trials",
    "figure": "Fig. 5a and 5b; Fig. 6a to d; Fig. 10; Fig. 14a",
    "shows": "LIP firing against time for T_in and T_out, psychometric and chronometric functions, LIP buildup against RT",
-   "inputs_printed": true
+   "inputs_printed": false
   },
   {
    "name": "Fixed-duration task 2002",
    "figure": "Fig. 5c and 5d; Fig. 14c and 14d",
    "shows": "LIP response with 1 s viewing and a delay, no initial pause",
-   "inputs_printed": true
+   "inputs_printed": false
   },
   {
    "name": "Fixed-duration task 2001",
    "figure": "Fig. 5e and 5f; Fig. 9; Fig. 14e and 14f",
    "shows": "LIP response over viewing and delay, error-trial LIP responses at four coherences",
-   "inputs_printed": true
+   "inputs_printed": false
   },
   {
    "name": "Viewing-duration effect",
    "figure": "Fig. 7b and 7d",
    "shows": "Accuracy against viewing time at several coherences, compared with Gold and Shadlen (2003)",
-   "inputs_printed": true
+   "inputs_printed": false
   },
   {
    "name": "RT error trials",
    "figure": "Fig. 8",
    "shows": "LIP responses on error trials at 3.2% and 6.4% coherence",
-   "inputs_printed": true
+   "inputs_printed": false
   },
   {
    "name": "MT and MST responses",
    "figure": "Fig. 11",
    "shows": "MT and MST responses against correlation for preferred and anti-preferred directions, with linear and quadratic fits",
-   "inputs_printed": true
+   "inputs_printed": false
   },
   {
    "name": "RT histograms with and without forced choice",
    "figure": "Fig. 12 and Fig. 13",
    "shows": "Correct and error RT distributions; some correct RTs above 1500 ms without forced choice",
-   "inputs_printed": true
+   "inputs_printed": false
   },
   {
    "name": "MT and MST noise",
    "figure": "Fig. 15",
    "shows": "Results at two sigma_0 levels stay qualitatively the same; threshold ratio 0.893",
-   "inputs_printed": true
+   "inputs_printed": false
   },
   {
    "name": "Earlier 3D FORMOTION percepts",
    "figure": "Fig. 16",
    "shows": "Earlier motion-stage simulations, context only, not this paper's LIP model",
-   "inputs_printed": true
+   "inputs_printed": null
   }
  ],
  "data_explained": [
@@ -333,7 +334,7 @@
   "The locus of the decision-maker in abstract tasks is open (Section 4.5)",
   "How the monkey learns the task strategy, and how human task switching by instruction works, are left open (Section 4.5)",
   "Forced-choice time distribution is inferred to be uniform, not stated",
-  "Sigma and theta for the 2002 FD task are inferred from the shared equation",
+  "Sigma and theta for the 2002 FD task are not restated; a sigma value there would be an inference from the shared equation",
   "Equation 8 constants, and Eq. 6 and Eq. 7 constants, are not printed on any page",
   "Noise scaling for MT and MST: the printed expression does not evaluate to the stated 0.0938 (p. 25); the value 0.1 is used"
  ],
@@ -345,7 +346,7 @@
   "match: the MST-to-MT top-down matching signal (Eqs. 23, 25, 26) is a feedback match that suppresses non-winning directions, which is related to but not an ART search or reset"
  ],
  "note_quality": {
-  "verification_verdict": "The note records no single verdict. Audit A rechecked all 35 equation rows and 84 values with no changes; Audit B corrected 14 sentences; the equation reconciliation found 0 differences; the second Codex pass corrected 2 rows, both note errors, and left 0 unresolved.",
+  "verification_verdict": "The note records no single verdict. Audit A rechecked all 35 equation rows and 84 values with no changes; Audit B corrected 14 sentences; the equation reconciliation found 0 differences; the three Codex passes corrected 10, 4 and 3 items against the page, all note errors or wording, and the third pass settled its cannot-tell rows on the page.",
   "sections_flagged_uncertain": [
    "Uncertain: forced-choice time between 1000 and 1100 ms is a uniform draw inferred, not stated",
    "Uncertain: sigma and theta for the 2002 FD task are not restated",

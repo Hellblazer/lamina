@@ -46,21 +46,23 @@
       "V2 bipole kernel length (stated only as longer than V1)",
       "numeric values of W+, W- and H kernels (shown only as colour-scale figures)",
       "layer 4 delta_C (eq. 17 uses delta_C, whose only printed value is the layer 6 value 0.25)",
-      "attention Gaussian spatial form beyond its standard deviation of 1.5"
+      "attention Gaussian spatial form beyond its standard deviation of 1.5",
+      "scaling coefficients applied to the self-organized kernels (stated only as linearly scaled)",
+      "stimulus geometry (positions and sizes of the stimuli) for each of the five simulations"
     ],
     "table_page": "24 to 29"
   },
   "integration": {
-    "method": "Layers 6 and 4 are solved at equilibrium (eqs. 15 and 18); the other dynamic layers are written as differential equations with no integration method named.",
+    "method": "Layer 6 (eq. 15) and layer 4 spiny stellates (eq. 18) are solved at equilibrium, and the retina cells (eqs. 1 and 2) are equilibrium values for constant inputs. The layer 4 interneurons (eq. 19), layers 2/3, LGN and V2 are written as differential equations with no integration method named.",
     "step": null,
-    "stated_on_page": "23 and 27 (equilibrium forms); integration method not stated"
+    "stated_on_page": "23 and 27 (equilibrium forms); eq. 19 on 27 is differential; integration method not stated"
   },
   "simulations": [
     {"name": "Contrast-dependent collinear flanker effect (Kapadia et al. 1998)", "figure": "Figure 1", "shows": "Net facilitation of a low-contrast target and net suppression of a high-contrast target by collinear flankers, measured as V1 layer 2/3 cross-sections.", "inputs_printed": true},
     {"name": "Attention and low-contrast targets (De Weerd et al. 1999)", "figure": "Figure 2", "shows": "Attention lowers the threshold more for low-contrast than high-contrast gratings; the lesion data and model are compared across contrasts 2.5 to 87 percent.", "inputs_printed": true},
     {"name": "Orientation contrast (Knierim and Van Essen 1992)", "figure": "Figure 3", "shows": "V1 response to an isolated bar with iso- and cross-orientation surrounds; both suppress relative to the bar alone, the cross-orientation surround less so.", "inputs_printed": true},
-    {"name": "Attention along a real line (Roelfsema et al. 1998, spatial spread)", "figure": "Figure 4", "shows": "Attention enhances the directed end and the enhancement spreads along the line beyond the attentional Gaussian, decaying with distance.", "inputs_printed": true},
-    {"name": "Attention along a dotted illusory line", "figure": "Figure 5", "shows": "Attention spreads across the physical gap of a dotted line, giving enhancement in the gap.", "inputs_printed": true}
+    {"name": "Attention along a real line (Roelfsema et al. 1998, spatial spread)", "figure": "Figure 4", "shows": "Attention enhances the directed end and the enhancement spreads along the line beyond the attentional Gaussian, decaying with distance, with a slight dip beside the maximally boosted region that the caption attributes to the layer 6-to-4 off-surround inhibition which attention also induces.", "inputs_printed": true},
+    {"name": "Attention along a dotted illusory line", "figure": "Figure 5", "shows": "Attention spreads across the physical gap of a dotted line, giving enhancement in the gap. A dotted line stands in for the Moore et al. (1998) pacmen stimulus, which is not simulated. Section 3.3 refers to groupings already preattentively active but reports no simulation of a blocked grouping, so the preattentive-only control is not a simulated comparison.", "inputs_printed": true}
   ],
   "data_explained": [
     {"finding": "Contrast-dependent collinear facilitation and crossover in V1", "source_cited": "Polat et al. 1998; Kapadia et al. 1998"},
@@ -75,11 +77,14 @@
       "W+, W- and H kernel values appear only as colour-scale figures (Figures 7 and 8)",
       "V2 bipole kernel length is not printed",
       "layer 4 delta_C is not printed separately",
-      "integration method and step size for the dynamic layers are not stated"
+      "integration method and step size for the dynamic layers are not stated",
+      "attention Gaussian spatial form beyond its standard deviation is not stated",
+      "stimulus geometry for the five simulations is not given; only the input strengths are printed"
     ],
     "what_a_port_needs_from_elsewhere": [
       "the self-organized kernels of Grossberg and Williamson (2000), to fix the W+, W- and H amplitudes and spread",
-      "an integration method and time step, which the paper does not give"
+      "an integration method and time step, which the paper does not give",
+      "stimulus geometry for each simulation, to set the input layout the printed strengths act on"
     ]
   },
   "builds_on": [
@@ -107,8 +112,10 @@
     "W+, W- and H kernel values are not in the text; Figures 7 and 8 give colour-scale ranges only.",
     "The V2 bipole kernel length is not printed.",
     "The layer 4 time constant is not printed separately from delta_C.",
-    "The integration method and step size are not stated.",
+    "The integration method and step size are not stated; neither are the initial states or the run length.",
+    "The paper does not say which constants are fitted, chosen or taken from data.",
     "Eq. (3) second term prints (q - i)^2; the index is probably j. The note flags this and does not repair it.",
+    "Eq. (7) prints x_ijk with no p or q index, so its sum over p and q acts on the Gaussian alone; the text cites eq. (4) for G where eq. (3) is meant.",
     "Eq. (21) last term has no sum over r, while eq. (20) prints one on its inhibition term.",
     "Figure 5 gap troughs read about 0.1 to 0.2, against the caption's above-threshold wording at 0.2; read from the figure, approximate.",
     "Figure values are read from the plots and are approximate; whether the Figure 4 and 5 numbers match the printed parameters cannot be checked from the printed parameters alone.",
@@ -126,5 +133,5 @@
     "verification_verdict": "minor-fixes (Audit B verdict; the note's integrable line reads partly)",
     "sections_flagged_uncertain": ["Index quality", "Uncertain", "Port assessment"]
   },
-  "verdict_note": "The equations for every stage are printed (23 numbered equations, pp. 23 to 29), but the W+, W- and H kernel values appear only as colour-scale figures (pp. 30 to 31) and no integration method or step is stated (pp. 23, 27), so every simulation needs choices from outside the paper: partly."
+  "verdict_note": "The equations for every stage are printed (23 numbered equations, pp. 23 to 29), but the W+, W- and H kernel values appear only as colour-scale figures (pp. 30 to 31) and no integration method or step is stated (pp. 23, 27), so every simulation needs choices from outside the paper (kernel values, stimulus geometry, integration step): partly."
 }

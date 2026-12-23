@@ -30,7 +30,7 @@
   ],
   "equations": {
     "numbered_count": 1,
-    "state_variables": ["x", "y", "theta", "u", "v", "phi", "p(x,y,theta;t)", "q(x,y,theta;0)"],
+    "state_variables": ["x", "y", "theta", "u", "v", "phi", "p(u,v,phi;t)", "q(x,y,theta;0)", "p'(u,v,phi)", "q'(u,v,phi)"],
     "has_appendix_of_equations": true
   },
   "parameters": {
@@ -51,13 +51,13 @@
   },
   "integration": {
     "method": "Direct Monte Carlo simulation of the random walk to estimate G'; the kernel estimate is the fraction of simulated trajectories that intersect a target region. Followed by discrete subsampling of the continuous field.",
-    "step": null,
+    "step": "Monte Carlo time step and segment length not stated; the appendix's discrete approximation uses unit-length segments (page 20)",
     "stated_on_page": 13
   },
   "simulations": [
     {"name": "Two source-sink pairs", "figure": "Figure 7", "shows": "Completion field for two source-sink pairs, summed over 36 orientations, with sigma squared = 0.005 and tau = 20; the text and caption disagree on the second pair's sink orientation", "inputs_printed": true},
     {"name": "Source fields for four parameter pairs", "figure": "Figure 4", "shows": "Source fields for sigma squared = 0.05 and 0.01, each with tau = 100 and 20", "inputs_printed": true},
-    {"name": "Ehrenstein figure", "figure": "Figure 8", "shows": "Completion field as a narrow band around an approximately circular ridge, from four oriented impulses on a circle", "inputs_printed": false},
+    {"name": "Ehrenstein figure", "figure": "Figure 8", "shows": "Completion field, brightness summed over orientations, as a narrow band around an approximately circular ridge, from four oriented impulses on a circle", "inputs_printed": false},
     {"name": "Pacman corner and Kanizsa triangle", "figure": "Figure 9", "shows": "Pacman sources and sinks from a steerable one-sided filter; Kanizsa triangle key points at positive curvature maxima; triangle and three discs both completed", "inputs_printed": false},
     {"name": "Kanizsa paisleys", "figure": "Figure 10", "shows": "Key points at negative curvature minima; shorter, modally perceived completions have greater average likelihood than longer, amodal ones", "inputs_printed": false},
     {"name": "Complex Kanizsa figure", "figure": "Figure 11", "shows": "Salient completions of the four rectangles, and weaker completions of discs and squares in the log image; some unperceived completions also appear", "inputs_printed": false}
@@ -89,7 +89,18 @@
     {"work": "Horn 1981", "relation": "compares"},
     {"work": "Thornber and Williams 1996", "relation": "cites-for-equations"},
     {"work": "Grossberg and Mingolla 1985", "relation": "compares"},
-    {"work": "Simoncelli and Farid 1996", "relation": "compares"}
+    {"work": "Simoncelli and Farid 1996", "relation": "compares"},
+    {"work": "von der Heydt, Peterhans and Baumgartner 1984", "relation": "uses"},
+    {"work": "Peterhans, von der Heydt and Baumgartner 1986", "relation": "compares"},
+    {"work": "Williams and Hanson 1996", "relation": "compares"},
+    {"work": "Cox, Rehg and Hingorani 1993", "relation": "compares"},
+    {"work": "Ullman 1976", "relation": "compares"},
+    {"work": "Parent and Zucker 1989", "relation": "compares"},
+    {"work": "David and Zucker 1990", "relation": "compares"},
+    {"work": "Heitger and von der Heydt 1993", "relation": "compares"},
+    {"work": "Guy and Medioni 1993", "relation": "compares"},
+    {"work": "Shashua and Ullman 1988", "relation": "compares"},
+    {"work": "Alter and Basri 1996", "relation": "compares"}
   ],
   "predecessor_needed_for_equations": ["Thornber and Williams 1996"],
   "key_claims": [

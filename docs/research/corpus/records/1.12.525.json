@@ -111,6 +111,7 @@
       "loss function",
       "input resolution of the networks",
       "number of training images per cABC difficulty as printed",
+      "proportionality constant of the cABC warp displacement (p. 15)",
       "initial recurrent state H[0] and initial normalization bias nu",
       "Adam beta and epsilon",
       "Chronos initialization bias values",
@@ -133,7 +134,7 @@
     {
       "name": "strategy visualization",
       "figure": "Fig. 4b; Figs. S10, S11",
-      "shows": "Per-timestep L2 difference between hidden states of the fGRU responsible for the prediction on single-marker images, for H-CNN (Pathfinder) and TD-CNN (cABC); S10 and S11 show t = 1 to 7.",
+      "shows": "Per-timestep L2 difference between hidden states of the fGRU responsible for the prediction on single-marker images, for H-CNN (Pathfinder) and TD-CNN (cABC), per the Fig. 4b caption (p. 7); Appendix B (p. 20) describes the same panel as a difference between successive timesteps of per-pixel feature-vector norms in H(1). The paper does not reconcile the two. S10 and S11 show the activity of the trained H-CNN and TD-CNN at t = 1 to 7, not t = 8.",
       "inputs_printed": true
     },
     {
@@ -292,7 +293,8 @@
     "The paper writes H+TD-CNN in places and TD+H-CNN elsewhere for the same model.",
     "The number of training images per cABC difficulty level as printed, the absolute parameter counts, and the learned values are not in the text. The human study used 200 images per difficulty, and the text does not establish whether these are disjoint from the network training sets.",
     "The venue comes from the running header 'Published as a conference paper at ICLR 2020' on the page images; the extracted text does not print it. The catalog author field was empty.",
-    "The school field is set to machine-learning as a classification judgement; the paper cites visual neuroscience and has no Grossberg entry in its references."
+    "The school field is set to machine-learning as a classification judgement; the paper cites visual neuroscience and has no Grossberg entry in its references.",
+    "The strategy visualization (Fig. 4b) is described two ways: the caption gives an L2 difference between hidden states of the fGRU responsible for the prediction (p. 7), and Appendix B gives successive-timestep differences of per-pixel norms in H(1) (p. 20). The paper does not reconcile them."
   ],
   "lamina": [
     {
@@ -341,7 +343,7 @@
     }
   ],
   "note_quality": {
-    "verification_verdict": "The note records no single verdict. Its last cross-check (Codex reconciliation, second pass) found 2 disagreements, both resolved as note-wrong and corrected, and 3 statements recorded as cannot-tell.",
+    "verification_verdict": "The note records no single verdict. Its last cross-check (Codex reconciliation, third pass) found 1 disagreement, resolved as note-wrong and corrected; its cannot-tell items were settled on the page views.",
     "sections_flagged_uncertain": [
       "Uncertain",
       "Index quality"

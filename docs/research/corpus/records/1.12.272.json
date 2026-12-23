@@ -19,7 +19,7 @@
     "interneuron-feedback",
     "sard-theorem"
   ],
-  "summary": "Cohen and Grossberg prove a global limit theorem for n-dimensional competitive systems dx_i/dt = a_i(x_i)[b_i(x_i) - sum_k c_ik d_k(x_k)] with a symmetric coupling matrix. They build an integral-form Liapunov function V and use the LaSalle principle to show that trajectories approach the largest invariant set. With signal thresholds, Sard's theorem and finiteness results give convergence of every admissible trajectory to an equilibrium under extra conditions. The class covers shunting networks, their interneuron and transmitter-gated forms, and polynomial and sigmoid signals. For sigmoid signals the results are sufficient conditions only, not absolute stability. The paper has no simulations or data and gives no numerical values for its constants.",
+  "summary": "Cohen and Grossberg prove a global limit theorem for n-dimensional competitive systems dx_i/dt = a_i(x_i)[b_i(x_i) - sum_k c_ik d_k(x_k)] with a symmetric coupling matrix. They build an integral-form Liapunov function V and use the LaSalle principle to show that trajectories approach the largest invariant set. With signal thresholds, Sard's theorem and finiteness results give convergence of every admissible trajectory to an equilibrium under extra conditions. The class covers shunting networks, their interneuron and transmitter-gated forms, and polynomial and sigmoid signals. For sigmoid signals the results are sufficient conditions only, not absolute stability. The paper has no simulations or data and gives no numerical values for its free constants.",
   "named_models": [
     "competitive system (1)",
     "shunting neural network (3)",
@@ -40,15 +40,14 @@
     {"name": "finiteness in several complex variables", "what_it_does": "Removes the almost-all qualifier for polynomial and sigmoid signals (Theorems 5 to 8)", "page": 9}
   ],
   "equations": {
-    "numbered_count": 81,
+    "numbered_count": 78,
     "state_variables": ["x_i", "y_i", "w_i", "z_ik"],
     "has_appendix_of_equations": null
   },
   "parameters": {
-    "printed_count": 0,
+    "printed_count": 9,
     "not_printed": [
-      "A_i", "B_i", "C_i", "D_i", "E_i", "F_ik", "I_i", "J_i", "c_ik",
-      "p_i", "q_i", "r_i", "N_i", "M_i", "Gamma_i^-", "delta", "epsilon", "lambda_i"
+      "D_i", "c_ik", "p_i", "q_i", "r_i", "N_i", "M_i", "Gamma_i^-", "delta", "epsilon", "lambda_i"
     ],
     "table_page": null
   },
@@ -99,7 +98,7 @@
   "key_claims": [
     {"claim": "Every symmetric competitive system (1) under the stated hypotheses has a global Liapunov function (21), and its trajectories approach the largest invariant set in E (Theorem 1)", "page": 4},
     {"claim": "Under the conditions of Theorem 3, with no level set of b_i containing an open interval and countably many suprathreshold equilibria, every admissible trajectory converges to an equilibrium point", "page": 8},
-    {"claim": "For almost all coupling matrices C, global pattern formation holds, by Sard's theorem (Corollary 3)", "page": 7},
+    {"claim": "For almost all coupling matrices C, global pattern formation holds, by Sard's theorem (Corollary 3)", "page": 8},
     {"claim": "Polynomial and sigmoid signal functions give global pattern formation under the stated constraints (Theorems 6 to 8, Corollaries 4 and 5); the sigmoid results are not absolute stability results", "page": 10},
     {"claim": "Symmetry of C is important: systems with C arbitrarily close to a symmetric matrix can have almost all trajectories persistently oscillate, as in the voting paradox", "page": null}
   ],
@@ -124,7 +123,7 @@
     "none for layer, cartword, listparse, kg14, laminart, lightness, fillingin, match and learning: the body text does not mention layers 6, 4 or 2/3, ART search or reset, instar or outstar learning, or filling-in"
   ],
   "note_quality": {
-    "verification_verdict": "No verdict line in the note. Audit A, Audit B, the equation reconciliation and the Codex reconciliation are recorded; the Codex reconciliation made 6 material corrections.",
+    "verification_verdict": "No verdict line in the note. Audit A, Audit B, the equation reconciliation and the Codex reconciliation are recorded; the first Codex reconciliation made 6 material corrections and the second made 5.",
     "sections_flagged_uncertain": [
       "Uncertain",
       "Index quality",

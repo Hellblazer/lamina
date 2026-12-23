@@ -77,7 +77,7 @@
     },
     {
       "name": "habituative transmitter gate",
-      "what_it_does": "S = After / (alpha + Before) - Gamma multiplies binocular outputs before later stages. It is used only for the Cogan (1982) flash simulation, with alpha = 0.001 and Gamma = 0.5.",
+      "what_it_does": "S = After / (alpha + Before) - Gamma multiplies binocular outputs before later stages. It is applied only in the Cogan (1982) flash simulation, with alpha = 0.001 and Gamma = 0.5; other uses are not ruled out.",
       "page": 15
     }
   ],
@@ -90,12 +90,13 @@
     "has_appendix_of_equations": null
   },
   "parameters": {
-    "printed_count": 6,
+    "printed_count": 7,
     "not_printed": [
       "alpha1 (decay rate, eq 1)",
       "alpha2 (eqs 5 to 7)",
       "Gamma in eqs 5 and 6",
-      "kernel C and E widths, amplitudes and spacing"
+      "kernel C and E widths, amplitudes and spacing",
+      "Lehky m, k and I_T (comparison model, eqs 25 to 27; only m > 0 is stated)"
     ],
     "table_page": 13
   },
@@ -288,7 +289,7 @@
     "learning: none"
   ],
   "note_quality": {
-    "verification_verdict": "The note has no single verdict line. It records Audit A, Audit B, two Codex reconciliation passes, merge repairs and a merge repair check (63 of 64 statements correct, one page citation corrected).",
+    "verification_verdict": "The note has no single verdict line. It records Audit A, Audit B, three Codex reconciliation passes, three merge repair passes and a merge repair check (63 of 64 statements correct, one page citation corrected).",
     "sections_flagged_uncertain": [
       "Uncertain",
       "Equation or value doubt (eq 7 sign against eq 4)",

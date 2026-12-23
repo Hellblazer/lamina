@@ -44,7 +44,7 @@
   },
   {
    "name": "Boundary detection by orientation-tuned inhibition",
-   "what_it_does": "Inhibitory connections between neurons tuned to the same orientation with adjacent receptive fields are strong in homogeneous regions and weak at figure-background boundaries. Boundaries are detected in the superficial layers.",
+   "what_it_does": "The paper says a network can detect boundaries if inhibitory connections link neurons tuned to the same orientation with adjacent receptive fields. Inhibition is strong in homogeneous regions and weak at figure-background boundaries. Boundary detection takes place in the superficial layers.",
    "page": "133"
   },
   {
@@ -85,7 +85,11 @@
  },
  "parameters": {
   "printed_count": 8,
-  "not_printed": [],
+  "not_printed": [
+   "Kernel shape and weights of the same-orientation inhibition",
+   "Weights and time constants of the Wimmer et al. 2015 network (Figure 4c)",
+   "Rates or weights behind the Lorteije et al. 2015 time course"
+  ],
   "table_page": null
  },
  "integration": {
@@ -116,7 +120,7 @@
    "source_cited": "van Kerkoerle et al. 2014; Albright 2012; Schlack & Albright 2007; Rainer et al. 1999"
   },
   {
-   "finding": "Choice probabilities in V2 for binocular disparity; predictive cues and tone cues altering early visual choice-related signals",
+   "finding": "Choice probabilities in V2 for binocular disparity; predictive cues altering early visual choice-related signals; tone cues biasing motion-direction decisions and early visual activity patterns",
    "source_cited": "Nienborg & Cumming 2009; Kok et al. 2012, 2013, 2014"
   },
   {
@@ -128,7 +132,7 @@
    "source_cited": "Khayat et al. 2004"
   },
   {
-   "finding": "V1 and V4 activity scaled by reward",
+   "finding": "V1 activity scaled by reward (Stanisor et al. 2013); value of visual stimuli (Baruni et al. 2015)",
    "source_cited": "Stanisor et al. 2013; Baruni et al. 2015"
   },
   {
@@ -171,10 +175,6 @@
    "relation": "extends"
   },
   {
-   "work": "Zylberberg et al. 2011",
-   "relation": "extends"
-  },
-  {
    "work": "Wimmer et al. 2015",
    "relation": "uses"
   },
@@ -208,7 +208,7 @@
    "page": "145"
   },
   {
-   "claim": "During mental rotation the V1 to V4 BOLD pattern moves from the presented grating to the rotated one, read as a common internal representation for perception and imagery.",
+   "claim": "During mental rotation the early visual cortex BOLD pattern moves from the presented grating to the rotated one, read as a common internal representation for perception and imagery.",
    "page": "139"
   }
  ],
@@ -227,7 +227,7 @@
   "The paper presents the Turing-machine read-write analogy as its own earlier proposal (Zylberberg et al. 2011), not a built-on framework.",
   "The Figure 1 caption is absent from the text layer and was read from the page image (PDF p. 6); the content of panels a to c rests on that caption and the body text.",
   "Latencies and rates were not checked against the original studies.",
-  "Two reference entries (pp. 19 to 22) are unreadable in the index."
+  "Two reference entries are damaged in the text layer: the Lamme VAF fragment, whose full entry was not checked on the page, and the Roelfsema et al. 1998 entry spliced into another reference. Lamme 1995 and Roelfsema et al. 1998 (Object-based attention) survive complete (pp. 149 and 150)."
  ],
  "lamina": [
   {

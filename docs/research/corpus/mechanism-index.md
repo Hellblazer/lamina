@@ -19,11 +19,11 @@ Order is by the number of papers that name the mechanism.
 | Layer 6-to-4 modulatory on-center off-surround | 29 | Grossberg 1996, 1.12.588 |
 | Gated dipole | 29 | Grossberg 1976, 1.12.286 |
 | Instar and outstar learning | 28 | Grossberg 1980, 1.12.380 |
-| Folded feedback through layer 6 | 27 | Grossberg 1998, 1.12.439 |
+| Folded feedback through layer 6 | 28 | Grossberg 1998, 1.12.439 |
 | Opponent processing | 13 | Grossberg 1987, 1.12.369 |
 | Rank-order primacy gradient working memory | 13 | Silver 2011, 1.12.404 |
 | Double-opponent cells | 10 | Grossberg 1985, 1.12.360 |
-| Disynaptic inhibition in layer 2/3 | 8 | Grossberg, Mingolla and Ross 1997, 1.12.447 |
+| Disynaptic inhibition in layer 2/3 | 8 | Grossberg 1996, 1.12.588 |
 | Spectral timing | 7 | Grossberg and Merrill 1992, 1.12.349 |
 
 ## Shunting on-center off-surround competition
@@ -43,8 +43,8 @@ Equation citations:
 - Grossberg 1999, 1.12.577, p. 12
 - Grossberg 2000, 1.12.382, pp. 11 to 14 and equations pp. 45 to 46
 - Grossberg 2001, 1.12.502, p. 18
-- Grossberg 2002, 1.12.436, p. 37
-- Grossberg 2003, 1.12.441, p. 43
+- Grossberg 2002, 1.12.436, PDF p. 37
+- Grossberg 2003, 1.12.441, PDF p. 43
 - Hong 2004, 1.12.306, p. 17
 - Dranias 2007, 1.12.395, p. 52
 - Palma 2012, 1.12.530, p. 6
@@ -60,7 +60,7 @@ The 1976 entry (1.12.278, p. 2) is named "Shunting V1 normalization". That name 
 
 A layer 2/3 horizontal cell that fires only when collinear input arrives from both sides of its receptive field. Disynaptic inhibition through shared interneurons normalizes the two sides, so a single-sided input stays below threshold and a chain of collinear inputs groups.
 
-Earliest naming: Grossberg 1987, 1.12.337, p. 12. The paper calls each cooperative (bipole) cell a statistical "and" gate in the cooperative-competitive loop.
+Earliest naming: Grossberg 1987, 1.12.337 (entry named "CC loop"; the record gives no page for it). The paper calls each cooperative (bipole) cell a statistical "and" gate in the cooperative-competitive loop.
 
 Equation citations:
 - Gove 1995, 1.12.472, pp. 24 to 25
@@ -77,11 +77,10 @@ Earliest naming: Grossberg 1987, 1.89.18, p. 9. The entry describes a top-down t
 Equation citations:
 - Carpenter 1991, 1.12.275, p. 6
 - Caudell 2000, 1.12.317, p. 6
-- Vigdor 2007, 1.89.12, p. 4
+- Vigdor 2007, 1.89.12, p. 3 (eqs. 8 and 9, the hypervolume vigilance test)
 - Tan 2007, 1.89.29, p. 4
 - Yap 2008, 1.89.13, p. 2
 - Tscherepanow 2010, 1.12.269, pp. 4 and 6
-- Cao 2011, 1.12.501, p. 9
 - Tscherepanow 2011, 1.89.15, p. 6
 - Mokhtar 2013, 1.12.291, p. 4
 - Masuyama 2022, 1.12.279, pp. 4 and 5
@@ -103,7 +102,6 @@ Equation citations:
 - Berzhanskaya 2007, 1.12.384, p. 38
 - Dranias 2007, 1.12.395, p. 52
 - Grossberg 2008, 1.12.348, pp. 17 and 29
-- Silver 2011, 1.12.404, pp. 41 to 42
 - Grossberg 2013, 1.12.373, p. 3
 - Franklin 2017, 1.12.381, PDF pp. 42 to 44
 - Grossberg 2021, 1.12.351, p. 5
@@ -116,6 +114,7 @@ When a mismatch resets a category, the vigilance parameter is raised by a term d
 Earliest naming: Carpenter 1991, 1.12.315, p. 20. The entry gives the vigilance raise as a rate equation with a large gain and a search after the raise.
 
 Equation citations:
+- Carpenter 1991, 1.12.315, pp. 19 to 20 (eqs 37 to 41)
 - Vigdor 2007, 1.89.12, p. 4
 - Tan 2007, 1.89.26, p. 2 (eq. 3, the vigilance test; the match-tracking entry is on p. 3)
 - Sasu 2013, 1.89.14, p. 5
@@ -130,6 +129,7 @@ Earliest naming: Carpenter 1991, 1.12.275, p. 6. The entry gives the append step
 
 Equation citations:
 - Carpenter 1991, 1.12.275, p. 6 (the earliest naming; the append step is equations 11 and 12)
+- Carpenter 1991, 1.12.315, p. 18 (eqs 26 and 27)
 - Wang 1997, 1.12.258, pp. 3 to 5
 - Tscherepanow 2010, 1.12.269, p. 3
 - Tscherepanow 2011, 1.89.15, p. 4
@@ -169,6 +169,7 @@ Outstar: a source node learns a pattern across its target field through relative
 Earliest naming: Grossberg 1980, 1.12.380, pp. 44 to 45. That entry is an outstar rule. The records name instar learning in later papers, for example Grossberg 1998 (1.12.459, PDF p. 36) and Grossberg 2001 (1.12.502, p. 21). The Grossberg 1987 record 1.12.399 (pp. 19 to 21) also carries an entry in this family; its outstar equation, eq. 14, is on p. 20.
 
 Equation citations:
+- Carpenter 1991, 1.12.315, p. 19 (eq. 35, the outstar Map Field law)
 - Cao 2011, 1.12.501, p. 9
 - Grossberg 2013, 1.12.373, p. 3
 - Franklin 2017, 1.12.381, PDF p. 43
@@ -221,14 +222,14 @@ Long-range horizontal excitation in layer 2/3 is balanced by inhibition through 
 
 The exact phrase "balanced excitation and inhibition" appears in four records, and all four also mention layer 2/3. None of the records contains the three-part wording "balanced excitation and inhibition in layer 2/3". This entry is assembled from the papers listed below, whose mechanism entries name disynaptic inhibition, two-against-one interneurons, or mutual inhibition between paired interneurons. Other records carry the same names and are not listed here: 1.12.287, 1.12.359, 1.12.361, 1.12.458, 1.12.576 and 1.12.588. Craft 2007 (1.12.571) is listed below as related. Its name is mutual inhibition between opposed B cells, not between paired interneurons.
 
-Earliest dated naming: Grossberg 1996, 1.12.588, p. 7, which names disynaptic inhibition through smooth stellate cells onto nearby pyramidal cells. Among the papers listed here, the earliest is Grossberg, Mingolla and Ross 1997, 1.12.447, p. 3, which names bipole cooperation with disynaptic inhibition. The 1998 entry in 1.12.459 (PDF p. 33, printed p. 28) gives layer 2/3 cells with horizontal excitation and disynaptic inhibition through interneurons.
+Earliest dated naming: Grossberg 1996, 1.12.588, p. 7, which names disynaptic inhibition through smooth stellate cells onto nearby pyramidal cells. Grossberg, Mingolla and Ross 1997, 1.12.447, p. 3, names bipole cooperation with disynaptic inhibition. Its entry cites no equation, so the paper is not listed below. The 1998 entry in 1.12.459 (PDF p. 33, printed p. 28) gives layer 2/3 cells with horizontal excitation and disynaptic inhibition through interneurons.
 
 Equation citations:
 - Grossberg and Williamson 1998, 1.12.459, PDF p. 33 (equation 26)
 - Ross 2000, 1.12.440, p. 10 (equation 24, printed without a number and cited in the text as Eq. (24))
 - Léveillé 2010, 1.12.476, p. 31 (equation 17)
 
-The other members are Li 1998 (1.12.470, p. 11), Grossberg 2001 (1.12.304, p. 4 and 1.12.502, p. 20), Zhaoping 2005 (1.12.572, p. 10) and Cao 2010 (1.12.438, p. 40, equations 27 and 28). Mundhenk 2005 (1.12.488, a basket-type interneuron that suppresses a block) and Craft 2007 (1.12.571, p. 8, mutual inhibition between opposed B cells) describe related inhibition and are not counted. They may be related to this entry and to bipole grouping, which the records place this inhibition inside.
+The other members are Li 1998 (1.12.470, p. 11), Grossberg 2001 (1.12.304, p. 4 and 1.12.502, p. 20), Zhaoping 2005 (1.12.572, p. 10) and Cao 2012 (1.12.438, pp. 39 to 40; equations 27 and 28 print the disynaptic interneurons on p. 40). Mundhenk 2005 (1.12.488, a basket-type interneuron that suppresses a block) and Craft 2007 (1.12.571, p. 8, mutual inhibition between opposed B cells) describe related inhibition and are not counted. They may be related to this entry and to bipole grouping, which the records place this inhibition inside.
 
 ## Spectral timing
 

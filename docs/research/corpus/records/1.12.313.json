@@ -52,7 +52,7 @@
  "mechanisms": [
   {
    "name": "Shunting on-center off-surround network",
-   "what_it_does": "Recurrent shunting competition that the paper says solves the noise-saturation dilemma; used in Item-and-Order working memory and the motion front end.",
+   "what_it_does": "Recurrent shunting competition that the paper says solves the noise-saturation dilemma; used in Item-and-Order working memory.",
    "page": 15
   },
   {
@@ -236,7 +236,7 @@
   "what_a_port_needs_from_elsewhere": [
    "Equations and parameters from MODE (Grossberg and Pilly 2008), ARTSCAN Search (Chang, Grossberg and Cao 2014), Item-and-Order working memory (Grossberg and Pearson 2008; Silver et al. 2011) and Fuzzy ARTMAP (Carpenter et al. 1992).",
    "Grossberg (2021) for the components it cites to that book.",
-   "The unit-level wiring of Figure 11, which the page image shows and the text does not."
+   "Unit counts and unit-level connectivity for the regions of Figure 11, which the figure does not give (it gives region-level connections only)."
   ]
  },
  "builds_on": [
@@ -317,6 +317,10 @@
    "relation": "uses"
   },
   {
+   "work": "Grossberg (2018)",
+   "relation": "uses"
+  },
+  {
    "work": "Chang et al. (2009); Fyshe et al. (2016, 2019)",
    "relation": "compares"
   },
@@ -381,7 +385,7 @@
   "The citation Grossberg et al. (2011b) for the Johansson display (line 365): the reference list gives 2011b as Grossberg, Markowitz and Cao, and 2011a (Grossberg, Leveille and Versace) fits the topic better. The note records the citation as printed."
  ],
  "lamina": [
-  "kernel: Figure 4 prints the long-range Gaussian interaction R_i = sum_j r_j G_ji and the sharp-motion rule; the shunting on-center off-surround network is named for Item-and-Order and the motion front end, with its equation given only in cited sources.",
+  "kernel: Figure 4 prints the long-range Gaussian interaction R_i = sum_j r_j G_ji and the sharp-motion rule; the shunting on-center off-surround network is named for Item-and-Order, with its equation given only in cited sources; the MODE motion front end is given no shunting form on page 9.",
   "pathway: gated dipole ON and OFF channels with rebound (Figure 8); Item-and-Order rehearsal wave with self-inhibition (Figure 12).",
   "match: category reset of the ITp view (Figure 2) and ART matching against a learned expectation that protects learned weights (Section 21).",
   "learning: adaptive ITp-ITa links, Map Field associations and the LTM Invariance Principle are named; no learning law or rate is printed.",
@@ -394,8 +398,7 @@
   "verification_verdict": null,
   "sections_flagged_uncertain": [
    "Uncertain",
-   "Equations (shunting citation at line 321 cites two of the four works named in the text)",
-   "Parameters (last sentence contradicts itself on pages 21 to 24)"
+   "Equations (shunting citation at line 321 cites two of the four works named in the text)"
   ]
  }
 }

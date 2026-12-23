@@ -114,7 +114,9 @@
       "attention shroud values",
       "receptive-field size",
       "BHLAW blurring kernel width",
-      "step size"
+      "step size",
+      "shunting constants and rates",
+      "weights of the three SAR scale surfaces"
     ],
     "table_page": null
   },
@@ -133,13 +135,13 @@
     {
       "name": "bipole network steady state",
       "figure": "Slide 90 (PDF page 21)",
-      "shows": "Steady-state responses to four inputs, giving vertical, horizontal and emergent diagonal boundaries. Described in the text only.",
+      "shows": "Steady-state responses to four inputs: columns only gives vertical boundaries; columns and rows give vertical and horizontal boundaries; rows only gives horizontal boundaries; rows closer together give horizontal and diagonal boundaries, although the inputs contain no diagonal orientation. The chapter attributes the diagonals to the closer rows bringing inducers within the span of the diagonal bipole receptive fields. Described in the text only.",
       "inputs_printed": false
     },
     {
       "name": "synthetic aperture radar processing",
       "figure": "Slides 57 to 59 (PDF pages 15 and 16)",
-      "shows": "Input, discounted feature image, boundary image and filled-in surface; the surface comes from three boundary scales combined as a weighted sum. Described in the text only; no source paper is cited.",
+      "shows": "Input, discounted feature image, boundary image and filled-in surface; the surface comes from three boundary scales (small picks out individual posts, large picks out the collinear road structure), and the final image is a weighted sum of the three surface images with no weights given. Described in the text only; no source paper is cited.",
       "inputs_printed": false
     },
     {
@@ -163,13 +165,19 @@
     {
       "name": "boundary grouping and completion (earlier, cited)",
       "figure": null,
-      "shows": "Grossberg and Mingolla (1985) used the oriented bipole receptive field to simulate boundary grouping and completion, with the most collinear inputs weighted most. Not shown in this chapter.",
+      "shows": "Grossberg and Mingolla (1985) used the oriented bipole receptive field to simulate boundary grouping and completion. Inputs come from collinear and nearly collinear positions and orientations, with the most collinear receiving the largest inputs. Not shown in this chapter.",
       "inputs_printed": null
     },
     {
       "name": "Craik-O'Brien-Cornsweet percept (earlier, cited)",
       "figure": null,
-      "shows": "Grossberg and Todorovic (1988) simulated the percept, with a matching-gray surround giving a different percept. Not shown in this chapter.",
+      "shows": "Grossberg and Todorovic (1988) simulated the percept. The stimulus is an equal background luminance with a less luminous cusp abutting a more luminous one, inside a black rectangular frame; the percept is two uniform grays, the left darker. A matching-gray surround gives a substantially different percept. Not shown in this chapter.",
+      "inputs_printed": null
+    },
+    {
+      "name": "3D vision and figure-ground data (earlier, cited)",
+      "figure": null,
+      "shows": "Grossberg (1987, 1994) and later FACADE and 3D LAMINART work simulated 3D vision and figure-ground data; individual inputs and outputs are not specified. Not shown in this chapter.",
       "inputs_printed": null
     }
   ],
@@ -210,12 +218,12 @@
   "port": {
     "verdict": "not-a-model",
     "blockers": [
-      "The chapter is a commentary and prints no equations for simple, complex or hypercomplex cells, the bipole kernel, the normalising interneuron pool, boundary-gated filling-in, the scale-to-depth mapping, the attention shroud or ART resonance.",
+      "The chapter is a commentary and prints no equations for simple, complex or hypercomplex cells, the bipole kernel, the normalising interneuron pool, boundary-gated filling-in, the mapping from receptive-field scale to depth, the attention shroud or ART resonance.",
       "No parameter values are printed, and no integration method or step size is named.",
       "The text gives no equation source for the model; it cites Grossberg (1987, 1994) for the FACADE and 3D LAMINART extension."
     ],
     "what_a_port_needs_from_elsewhere": [
-      "Equations for simple, complex and hypercomplex cells and the bipole kernel (Grossberg 1987, 1994)",
+      "Equations for simple, complex and hypercomplex cells and the bipole kernel (the text gives no equation source)",
       "Normalising interneuron pool equations",
       "Boundary-gated filling-in equations",
       "Mapping from receptive-field scale to depth",
@@ -309,10 +317,7 @@
       "relation": "compares"
     }
   ],
-  "predecessor_needed_for_equations": [
-    "Grossberg 1987",
-    "Grossberg 1994"
-  ],
+  "predecessor_needed_for_equations": [],
   "key_claims": [
     {
       "claim": "All boundaries are invisible in the interblob (boundary) stream, because complex cells pool both contrast polarities.",
@@ -353,7 +358,10 @@
     "The contents of the aFILM and BHLAW simulations are not printed.",
     "Field, Hayes and Hess (1993) is cited in the text but missing from the printed reference list.",
     "Citation mismatches: Grossberg and Kishan (2018) against 'Kishnan' in the list; Kapadia et al. (1995) with four names in the text and three in the list; Grossberg (1987) is part II in the list but unspecified in the text.",
-    "Whether the Grossberg and Zajac (2017) analysis of paintings uses the same equations is not stated."
+    "Whether the Grossberg and Zajac (2017) analysis of paintings uses the same equations is not stated.",
+    "Lecture identification is unresolved: the last reconciliation says page 2 was not viewed.",
+    "The Open Window page is 14 or 15; page 15 was not viewed.",
+    "Citation mismatch: Grossberg and Zajak (2017) in the list against Grossberg and Zajac in the text; Grossberg and Mingolla 1985 is listed twice without a or b suffixes while the text cites 1985a and 1985b."
   ],
   "lamina": [
     "kernel: the shunting competition is named (Grossberg 1973, review 1980) but no shunting equation is printed.",

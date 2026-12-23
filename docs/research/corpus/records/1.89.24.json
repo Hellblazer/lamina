@@ -4,7 +4,7 @@
   "authors": ["Gail A. Carpenter"],
   "year": 2003,
   "venue": "IJCNN'03, Portland; CAS/CNS Technical Report TR-2003-008",
-  "verdict_note": "The paper states default ARTMAP in full (steps B.1 to C.7 on pp. 4 and 5, parameters in Table II on p. 3), so it is a model; the verdict stays partly because the paper reports no simulation, and the B.8 tie order (p. 5) and the A.11.c thresholds (p. 4) are not printed.",
+  "verdict_note": "The paper states default ARTMAP in full (steps B.1 to C.7 on pp. 4 and 5, parameters in Table II on p. 3), so it is a model; the verdict stays partly because the paper reports no simulation, and the B.8 tie order (p. 5), the output when both the eligible set and the exact-match set are empty (C.5 and C.6.b, p. 5), and the A.11.c thresholds (p. 4) are not printed.",
   "kind": "model",
   "family": ["artmap-supervised"],
   "tags": [
@@ -99,10 +99,12 @@
     "verdict": "partly",
     "blockers": [
       "Step B.8 sorts nodes by T_j with no secondary rule for equal T_j, so the order of tied nodes is open.",
+      "Steps C.5 and C.6.b define no output when the eligible set and the exact-match set are both empty.",
       "The A.11.c steepest-descent weighting is given in words only, with no values beyond the 10 percent false alarm bound; this blocks only the classification-methodology variants."
     ],
     "what_a_port_needs_from_elsewhere": [
       "A tie-break rule for equal T_j, supplied by the port or from another source.",
+      "A rule for the output when the eligible set and the exact-match set are both empty (C.5, C.6.b), supplied by the port or from another source.",
       "Threshold values for A.11.c if the classification-methodology variants are ported."
     ]
   },
@@ -150,6 +152,7 @@
     "The upper bound of the alpha range is an unrendered glyph on PDF p. 3; the infinity reading is not confirmed.",
     "The upper bound of the p range is an unrendered glyph on PDF p. 3; the limit that the CAM rule converges to WTA is cut off in the text layer.",
     "The tie order for equal T_j at B.8 is not specified.",
+    "C.5 and C.6.b give no output when the eligible set and the exact-match set are both empty.",
     "The A.11.c weighting is in words only, with no threshold values beyond the 10 percent bound.",
     "Several Greek symbols print as empty boxes; their readings rest on the step labels and Table II.",
     "The venue and year come from the PDF page header, not the text body.",

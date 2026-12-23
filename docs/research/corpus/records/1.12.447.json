@@ -198,18 +198,6 @@
       "relation": "uses"
     },
     {
-      "work": "Grossberg and Todorovic 1988",
-      "relation": "uses"
-    },
-    {
-      "work": "Grossberg and Rudd 1992",
-      "relation": "uses"
-    },
-    {
-      "work": "Grossberg and Mingolla 1993",
-      "relation": "uses"
-    },
-    {
       "work": "Francis, Grossberg and Mingolla 1994",
       "relation": "uses"
     },
@@ -263,10 +251,14 @@
     {
       "claim": "Feedback models give appropriate boundary groupings for synthetic aperture, laser and infrared radar imagery (refs 71, 72). The text also says the refined mechanisms beat earlier versions on radar images; that comparison has no citation.",
       "page": null
+    },
+    {
+      "claim": "Feedforward bipole models, which place the bipole property in a purely feedforward circuit, have a more limited range of options than feedback models.",
+      "page": 5
     }
   ],
   "limits_stated": [
-    "The text states no limits of the model.",
+    "The Figure 3 caption (p. 3) states the limits of the model: one voltage compartment per neuron, no transient afterhyperpolarization terms, and steady-state groupings.",
     "Its only scope statement is that cat and monkey data are discussed where they are consistent."
   ],
   "open_points": [
@@ -274,7 +266,9 @@
     "The Figure 4 and Figure 6 traces have no numeric axes, so the match to the published figures cannot be checked from the page; the figure images are not indexed.",
     "The radar comparison (refined mechanisms against earlier versions) has no citation.",
     "The 1.12.442 copy of the membrane equation was not checked against its page.",
-    "The file also holds the concluding portion of a Wilson and Tonegawa piece on CA1 NMDA receptor knockouts; its title and byline are not in the extracted text, and this record does not cover it."
+    "The file also holds the concluding portion of a Wilson and Tonegawa piece on CA1 NMDA receptor knockouts; its title and byline are not in the extracted text, and this record does not cover it.",
+    "Grossberg and Todorovic 1988, Grossberg and Rudd 1992 and Grossberg and Mingolla 1993 (refs 60 to 62) are in the reference list only; the body does not cite them, so they are not listed as works the paper uses.",
+    "The page 1 text layer mixes the two items; whether the first Grossberg paragraph is cleanly on page 1 is not settled from the extracted text."
   ],
   "lamina": [
     {

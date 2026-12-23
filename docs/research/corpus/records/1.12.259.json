@@ -103,7 +103,7 @@
   {
    "name": "ARTMAP on the NEMC cardiac database compared with logistic regression and decision trees",
    "figure": null,
-   "shows": "Generalization 'compares favorably' with the two comparison methods; no accuracy, calibration or error values printed.",
+   "shows": "Generalization capabilities 'were seen to compare favorably' with logistic regression and decision trees; no accuracy, calibration or error values printed. The paper calls logistic regression a simple model with reasonable discrimination and calibration, while noting that some of its derived inputs were laboriously handcrafted (p. 6). Exploratory NEMC studies of ARTMAP-IC found it not well suited, because the 15.7 percent positive rate made instance counting counterproductive (p. 6).",
    "inputs_printed": false
   },
   {

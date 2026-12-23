@@ -2,7 +2,7 @@
   "tumbler": "1.12.245",
   "title": "Self-Organizing Hierarchical Knowledge Discovery by an ARTMAP Information Fusion System",
   "authors": ["G.A. Carpenter", "S. Martens"],
-  "verdict_note": "The paper's reported simulation runs default ARTMAP, whose choice and learning laws are printed on no page (only the Fig. 2 match condition, p. 3), and the paper sends the reader to Carpenter (2003) and the ART/ARTMAP papers for them, so the equations needed to build the network are not in this paper.",
+  "verdict_note": "The rule procedure (Steps 1 to 5 and the level assignment, pp. 4 to 5) and the match criterion of default ARTMAP (code reset |A and w_J| < rho M, Fig. 2, p. 3) are printed. The ARTMAP choice and learning laws are printed on no page, the net signal sigma_k has no closed form, and the validation procedure for e and c is not given, so the headline simulation is only partly specified on the page.",
   "year": 2005,
   "venue": "Proceedings of the International Joint Conference on Neural Networks, Montreal, July 31 - August 4, 2005, pp. 452-456",
   "kind": "method-or-algorithm",
@@ -39,7 +39,7 @@
   },
   "parameters": {
     "printed_count": 5,
-    "not_printed": ["Gamma (global threshold of the earlier method, not used here)", "ARTMAP choice parameters", "ARTMAP learning parameters beyond fast learning", "training epochs", "number of category nodes", "output of the validation strip", "N (the per-pixel filter has no fixed N)"],
+    "not_printed": ["Gamma (global threshold of the earlier method, not used here)", "ARTMAP choice parameters", "ARTMAP learning parameters beyond fast learning", "training epochs", "number of category nodes", "output of the validation strip"],
     "table_page": null
   },
   "integration": {"method": null, "step": null, "stated_on_page": null},
@@ -53,7 +53,7 @@
   ],
   "data_explained": [],
   "port": {
-    "verdict": "no",
+    "verdict": "partly",
     "blockers": [
       "The ARTMAP choice and learning laws are not printed on any page, so the network can be rebuilt only in part.",
       "The net signal sigma_k is named but has no closed form.",
@@ -72,7 +72,10 @@
     {"work": "Carpenter and Grossberg (1987)", "relation": "cites-for-equations"},
     {"work": "Carpenter, Grossberg and Reynolds (1991)", "relation": "cites-for-equations"},
     {"work": "Parsons and Carpenter (2003)", "relation": "extends"},
-    {"work": "Carpenter, Martens and Ogas (2005)", "relation": "uses"}
+    {"work": "Carpenter, Martens and Ogas (2004)", "relation": "extends"},
+    {"work": "Carpenter, Martens and Ogas (2005)", "relation": "uses"},
+    {"work": "Agrawal, Imielinski and Swami (1993)", "relation": "compares"},
+    {"work": "Agrawal and Srikant (1994)", "relation": "compares"}
   ],
   "predecessor_needed_for_equations": [
     "Carpenter and Grossberg (1987)",
@@ -95,7 +98,6 @@
     "The closed form of sigma_k is not printed.",
     "Whether the Fig. 3 hierarchy reproduces a known structure or is hypothetical is not stated; the text gives no ground-truth table for it.",
     "The assignment of the 15 arrow values to individual arrows is approximate.",
-    "The Step 3 comparator is >= on page 4, and the prose conflicts with Step 3 on which pair to drop.",
     "The pilot-study data are not given."
   ],
   "lamina": [

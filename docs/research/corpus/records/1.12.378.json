@@ -76,7 +76,7 @@
   {
    "name": "CogEM",
    "what_it_does": "Sensory cortex, amygdala and prefrontal cortex; drive inputs such as hunger and satiety modulate the amygdala.",
-   "page": "14 to 15, 24 to 25"
+   "page": "14 to 15, 24 to 26"
   },
   {
    "name": "Sensory-drive heterarchy",
@@ -99,8 +99,13 @@
    "page": "36 to 37"
   },
   {
+   "name": "Item and list chunks",
+   "what_it_does": "Items x and y activate list chunk xy strongly while only weakly priming xyz; once z is stored, xyz fires and sends top-down expectations back to the items, and resonance is the mutual excitation that follows.",
+   "page": "36"
+  },
+  {
    "name": "ART matching rule",
-   "what_it_does": "A top-down modulatory on-center off-surround network reads out learned expectations and matches them to bottom-up input; a cell fires with both inputs (two-against-one) and is inhibited with one (one-against-one).",
+   "what_it_does": "A top-down modulatory on-center off-surround network reads out learned expectations and matches them to bottom-up input. Cells that receive both inputs fire (two-against-one) and other cells are inhibited (one-against-one); a top-down expectation alone cannot fully activate its targets, while a bottom-up pattern can if nothing else is happening.",
    "page": "38"
   },
   {
@@ -124,7 +129,9 @@
   "state_variables": [
    "x1 to x6, y1, J, I (gated dipole labels, Figure 1.14)",
    "x1 to x8, y1, y2, zk7, zk8, Sk (READ circuit labels, Figure 1.15)",
-   "x_i and X_i (normalised pattern, Figure 1.7 column headers)"
+   "x_i and X_i (normalised pattern, Figure 1.7 column headers)",
+   "x (total activity after normalisation, Figure 1.7 column header)",
+   "x_i(0) (initial pattern, Figure 1.9 label)"
   ],
   "has_appendix_of_equations": null
  },
@@ -133,9 +140,10 @@
   "not_printed": [
    "Figure 1.5 maximum, equilibrium and minimum activity levels",
    "Figure 1.9 quenching threshold",
-   "Gated dipole inputs J and I, and transmitter y1",
+   "Gated dipole inputs J and I, and transmitters y1 and y2",
    "READ traces zk7 and zk8, and cue input Sk",
    "ABC terms A, B and C",
+   "Sigmoid signal-function constants (the chapter gives shape only)",
    "Transmitter, gating, learning-rate and vigilance values"
   ],
   "table_page": null
@@ -149,7 +157,7 @@
   {
    "name": "Line neutralisation and tilt aftereffect (Grossberg and Levine 1976)",
    "figure": null,
-   "shows": "Sustained viewing of near-vertical or near-horizontal lines shifts perceived orientation toward that norm; described as explained and simulated in the cited paper, with no protocol in this chapter.",
+   "shows": "Sustained viewing of near-vertical or near-horizontal lines shifts perceived orientation toward that norm; a prior tilted exposure makes an objectively vertical or horizontal line look tilted the other way. Described as explained and simulated in the cited paper; this chapter gives no figure, stimulus values or protocol (p. 12).",
    "inputs_printed": false
   },
   {
@@ -161,7 +169,7 @@
   {
    "name": "Later ART, LAMINART, cARTWORD, LIST PARSE, READ and Masking Field simulations",
    "figure": null,
-   "shows": "Named in Chapters 5, 6, 10, 11, 12 and 14; not described in this chapter.",
+   "shows": "Named in Chapters 5, 6, 10, 11, 12 and 14; not described in this chapter. The text says ART models explain, simulate and predict data (p. 46).",
    "inputs_printed": false
   }
  ],
@@ -300,7 +308,8 @@
   "Labels in Figures 1.12, 1.13, 1.16, 1.17, 1.18 and 1.21 were not checked against the image in the segment 2 pass, except Figure 1.12",
   "Dates and author-year citations in the Relations section were not checked against the reference list",
   "Figure 0.1, cited on pp. 32 and 33, has no caption on any page",
-  "Edelman and Tononi are cited as 2008 and 2000 in one sentence on p. 48, as printed"
+  "Edelman and Tononi are cited as 2008 and 2000 in one sentence on p. 48, as printed",
+  "Figure 1.21 (p. 32) was viewed as a page image but not verified against the image in the segment 2 pass"
  ],
  "lamina": {
   "kernel": "Shunting on-center off-surround network with sigmoid signal function and total-activity normalization (pp. 7 to 9, 12 to 13); Figure 1.7 gives the normalised-pattern formulas, the only printed formulas.",
@@ -309,13 +318,13 @@
   "cartword": "Named as the Chapter 12 speech model, in one sentence (p. 31); phonemic restoration (Figure 1.22, p. 35) is the only recorded-speech data.",
   "listparse": "Item-Order-Rank working memory with list chunks and Masking Fields, pp. 36 to 37, Figures 1.23 and 1.24 (schematics).",
   "laminart": "Named as the laminar model for 3D vision and figure-ground separation (Chapter 11) and for learning without attention (Chapter 10, pp. 45 to 46).",
-  "match": "ART matching rule as a top-down on-center off-surround match with two-against-one and one-against-one firing (p. 38, Figure 1.25); mismatch triggers non-specific arousal and memory search (pp. 16 to 17).",
+  "match": "ART matching rule as a top-down on-center off-surround match: cells with both inputs fire and other cells are inhibited; a top-down expectation alone cannot fully activate its targets (p. 38, Figure 1.25); mismatch triggers non-specific arousal and memory search (pp. 16 to 17).",
   "learning": "What and Where match and mismatch learning rules (Table 1.2, p. 30), stated in words only; no learning-law equations are printed.",
   "lightness": "Cross-reference only: total-activity normalization is said to give brightness constancy and contrast in Chapter 4 (p. 19).",
   "fillingin": "Cross-reference only: Chapter 4 is said to address neon colour spreading and filling-in (p. 48); no equations here."
  },
  "note_quality": {
-  "verification_verdict": "pass (gate run after the segment 3 edits, 0 failures; merge repair check corrected 2 page citations)",
+  "verification_verdict": "pass (gate run after the segment 3 edits, 0 failures); later merge repair and Codex passes corrected page citations (partial reward p. 21, CogEM prefrontal brakes p. 26) and the matching-rule and list-chunk wording",
   "sections_flagged_uncertain": [
    "Uncertain: signal-function forms in Figures 1.7 to 1.9",
    "Uncertain: breadth of ART prediction support",

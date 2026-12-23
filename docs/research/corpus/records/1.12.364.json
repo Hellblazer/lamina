@@ -43,7 +43,7 @@
     },
     {
       "name": "OC filter and first competitive stage",
-      "what_it_does": "Shunting on-center off-surround across positions within orientations; fused inputs fall on the on-center and disparate rivalrous inputs on the off-surround. Its outputs are binocular complex cells.",
+      "what_it_does": "On-center off-surround across positions within orientations (the paper does not call this stage shunting); fused inputs fall on the on-center and disparate rivalrous inputs on the off-surround. Its outputs are binocular complex cells.",
       "page": null
     },
     {
@@ -68,7 +68,7 @@
     },
     {
       "name": "double-opponent network",
-      "what_it_does": "Red-green, blue-yellow and white-black ON/OFF channels, each a gated dipole field with subtractive ON-OFF opponency; for contrastive colored images a FIG must interpolate ON and OFF inputs for an output to appear.",
+      "what_it_does": "Red-green, blue-yellow and white-black ON/OFF channels, each a gated dipole field with subtractive ON-OFF opponency; for contrastive colored images a FIG must interpolate ON and OFF inputs for an output to appear. A homogeneous colored field probably gives a weaker output, by the paper's account, because a FIG's own inhibition can create a spatial discontinuity.",
       "page": 37
     },
     {
@@ -78,7 +78,7 @@
     },
     {
       "name": "habituative transmitter gate",
-      "what_it_does": "Habituates cumulatively, faster for larger signals; its switching is discrete because of the CC loop's hysteresis.",
+      "what_it_does": "Habituates continuously and cumulatively, faster for larger signals; the CC loop's hysteresis imposes discrete switching on that habituation.",
       "page": 30
     },
     {
@@ -161,6 +161,10 @@
       "source_cited": "Metelli 1974 and later work (transparency); Section 21 (neon color spreading) without a named source"
     },
     {
+      "finding": "Corridor illusion (spatial gradients and apparent size), with scale equivalence",
+      "source_cited": null
+    },
+    {
       "finding": "Emmert's law and Fechner's paradox",
       "source_cited": null
     },
@@ -237,7 +241,7 @@
       "page": null
     },
     {
-      "claim": "The two-dimensional, 2.5-D sketch does not exist, and double-opponent networks of unoriented color cells compute oriented form-sensitive properties when they interact with BC signals.",
+      "claim": "The 2.5-D sketch does not exist, and double-opponent networks of unoriented color cells compute oriented form-sensitive properties when they interact with BC signals.",
       "page": null
     }
   ],
@@ -253,10 +257,10 @@
     "The intended dimensionality of the binocular syncytium and the number of spatial scales, left as \"several\" and \"multiple\".",
     "The Figure 14 caption cites Grossberg and Mingolla (1987) at p. 133, within the reference range 116 to 165; the note records both as the same citation and leaves the page as printed.",
     "Grossberg and Marshall (1987) is a manuscript in preparation and cannot be checked from this paper.",
-    "Figure 12 caption titles the STM activations as F3; the body and the Codex reconciliation read F2."
+    "Claims about earlier reviewers' views and catalog metadata cannot be settled from the page image."
   ],
   "lamina": {
-    "kernel": "Shunting on-center off-surround competition (OC filter, second competitive stage, monocular syncytium read-out) and the gated dipole field are named, but no kernel equation or constant is printed.",
+    "kernel": "On-center off-surround competition (OC filter, second competitive stage) and the shunting on-center off-surround read-out in the monocular syncytium are named; the gated dipole field is named too. No kernel equation or constant is printed.",
     "pathway": "The habituative transmitter gate and the non-Hebbian LTM trace in FC pathways are described qualitatively (pp. 30 and 34); no laws are printed.",
     "laminart": "The BC System's competitive and cooperative stages (CC loop, second competitive stage) are described in prose and schematics only; the paper gives topology, not a circuit to port.",
     "fillingin": "FIG and FIB generation, monocular and binocular syncytia and double-opponent filling-in are the paper's central mechanisms; no diffusion rate or FIG function is printed.",
@@ -267,8 +271,8 @@
     "sections_flagged_uncertain": [
       "Uncertain",
       "Audit A (Figure 14 page citation; Grossberg and Mingolla 1987 status; text-layer defects)",
-      "Audit B (Figure 12 caption F3 observation not rechecked)",
-      "Codex reconciliation (assertion 6, page-image coverage, left as stated)"
+      "Codex reconciliation (assertion 6, page-image coverage, left as stated)",
+      "Codex reconciliation, second pass (claims about earlier reviewers' views and catalog metadata, cannot-tell)"
     ]
   }
 }

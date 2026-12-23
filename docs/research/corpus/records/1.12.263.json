@@ -47,22 +47,22 @@
     "table_page": null
   },
   "integration": {
-    "method": null,
+    "method": "Batch least squares via the Matlab pinv function for the output-weight refit (Moore 1920; Penrose 1955); no differential equation is integrated",
     "step": null,
-    "stated_on_page": null
+    "stated_on_page": 5
   },
   "simulations": [
     {
       "name": "Monterey class-rule graph (four-strip cross-validation, 12 combinations, cap 250)",
       "figure": "Fig. 3, p. 7",
       "shows": "All correct rules, each at confidence of at least 67%; the next lower rule (grass implies tree) at 42%; natural equivalent to vegetation for e between 83 and 95%; marginal rules and equivalences in the caption",
-      "inputs_printed": true
+      "inputs_printed": false
     },
     {
       "name": "Boston class-rule graph (same protocol, 41-dimensional inputs)",
       "figure": "Fig. 4, p. 8",
       "shows": "All correct rules and levels; no equivalence at e = 90%; three marginal equivalences (park/open space 86% and 85%, residential/built-up 82% and 78%, water/natural 99% and natural/water 68%); eight marginal rules",
-      "inputs_printed": true
+      "inputs_printed": false
     }
   ],
   "data_explained": [],
@@ -73,6 +73,7 @@
       "ARTMAP choice and learning equations are not printed",
       "The fast-learning rate is not printed",
       "The per-pixel cut gives no rule for ties at the largest signal drop (p. 5)",
+      "The equivalence boundary is stated as \"greater than e\" on p. 5 and as \"at least e%\" in Step 3 on p. 6",
       "The 20-dimensional and 41-dimensional input preprocessors are defined outside the text"
     ],
     "what_a_port_needs_from_elsewhere": [
@@ -108,7 +109,7 @@
   ],
   "limits_stated": [
     "Global N or G selection succeeds when most items share a common number of correct output classes; the per-pixel cut does not assume this",
-    "Boston urban ground truth labels are necessarily coarser, since its TM bands are 30 m (60 m thermal, 15 m panchromatic) against the 0.5 m Monterey image",
+    "Boston urban ground truth labels are necessarily coarser, since its TM bands are printed as 30 m² (60 m² thermal, 15 m² panchromatic), while Fig. 1 gives the image as 15 m, against the 0.5 m Monterey image",
     "The rule algorithm has no free parameter needing validation in these runs",
     "The no-extinction clause can keep low-confidence rules that may be spurious; the user is expected to read the confidence values",
     "The protocol uses one voter",

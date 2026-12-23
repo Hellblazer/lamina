@@ -20,7 +20,7 @@
     "length-tuning",
     "gain-control"
   ],
-  "summary": "A review of neocortical layer 6 in primary sensory areas. It describes three pyramidal classes (corticothalamic, corticocortical and claustrum-projecting) by morphology, firing pattern, paired-recording synaptic outputs, inputs and thalamic targets. It argues that corticothalamic and corticocortical outputs differ in target choice and in short-term dynamics: corticothalamic outputs facilitate and mostly reach interneurons, while corticocortical outputs depress and reach pyramidal cells far more often. It reports the visual-thalamus functional roles proposed for layer 6 and marks which of them are disputed. The paper builds no model and runs no simulation.",
+  "summary": "A review of neocortical layer 6 in primary sensory areas. It describes three pyramidal classes (corticothalamic, corticocortical and claustrum-projecting) by morphology, firing pattern, paired-recording synaptic outputs, inputs and thalamic targets. It argues that corticothalamic and corticocortical outputs differ in target choice and in short-term dynamics: corticothalamic outputs facilitate and frequently reach interneurons while rarely reaching other pyramidal cells, while corticocortical outputs depress and contact pyramidal cells far more often. It reports the visual-thalamus functional roles proposed for layer 6 and marks which of them are disputed. The paper builds no model and runs no simulation.",
   "named_models": ["binomial release model (Bremaud et al. 2007, cited)"],
   "mechanisms": [
     {"name": "facilitating corticothalamic local outputs", "what_it_does": "Layer 6 corticothalamic local synapses facilitate on repeated activation and frequently contact interneurons, rarely other pyramidal cells.", "page": 7},
@@ -56,7 +56,7 @@
     {"finding": "Local layer 5 inactivation removes the matching component of layer 6 receptive fields, with the effect held over displacements up to 3 mm", "source_cited": ["Bolz and Gilbert 1989"]},
     {"finding": "About 17% of layer 6 cells in V1 have receptive fields greater than 8 degrees", "source_cited": ["Grieve and Sillito 1991a"]},
     {"finding": "Layer 6 sublayers project to the LGN parvocellular and magnocellular layers and to layer 4 subdivisions in macaque V1", "source_cited": ["Yoshioka et al. 1994"]},
-    {"finding": "Proportion of GABA-positive targets of layer 6 cells is 14% in rat in layers 4 and 5 and was described differently in a cat study", "source_cited": ["Staiger et al. 1996a", "McGuire et al. 1984"]}
+    {"finding": "Staiger et al. (1996a) found 14% of rat layer 6 targets in layers 4 and 5 to be GABA-immunopositive; McGuire et al. (1984) in cat described mostly smooth dendritic shaft targets and did not report GABA", "source_cited": ["Staiger et al. 1996a", "McGuire et al. 1984"]}
   ],
   "port": {
     "verdict": "not-a-model",
@@ -95,7 +95,7 @@
   ],
   "key_claims": [
     {"claim": "Corticothalamic and corticocortical layer 6 pyramids differ in morphology, firing pattern and synaptic dynamics, and in their target choices", "page": 5},
-    {"claim": "Corticothalamic local outputs are facilitating and mostly reach interneurons, so they may prolong interneuron responses rather than activate them rapidly", "page": 7},
+    {"claim": "Corticothalamic local outputs are facilitating and frequently reach interneurons while rarely reaching other pyramidal cells, so they are unlikely to activate interneurons rapidly at the start of a response; they might prolong those interneuron responses only if the interneurons are also directly thalamo-recipient and receive depressing input from the same axons", "page": 7},
     {"claim": "Corticocortical and claustrum-projecting local outputs are depressing and contact pyramidal cells far more often than corticothalamic cells do", "page": 5},
     {"claim": "Corticothalamic cells may integrate layer 5 and corticocortical information with direct thalamic input; the author presents this as an inference from anatomy, not a tested result", "page": 6},
     {"claim": "Layer 6 may modulate later components of layer 4 responses to novel stimuli", "page": 7},
@@ -111,9 +111,10 @@
   "open_points": [
     "whether the layer 6 targets of laterally displaced layer 5 cells are corticocortical or corticothalamic cells, and whether either class has long receptive fields",
     "the two Mercer et al. (2005) connections are described on page 6 (layer 5 to layer 6) and on page 7 (layer 6 corticocortical to layer 5) with cell-size labels that disagree; the text does not resolve this",
-    "the quantal amplitude for corticocortical outputs is printed as 0.37 mV with a spread of 11 mV (page 5); the spread is implausible for a quantal amplitude and is probably a printing or reading error, unchecked against the source",
+    "the quantal amplitude for corticocortical outputs is printed as 0.37 mV with a spread of 11 mV (page 5); the spread is implausible for a quantal amplitude and may be a printing or reading error; the page 5 image reads it clean, and the check against the source is open",
     "the site-count value for corticocortical outputs (9.9 with spread 12.6) carries a mV unit that the text does not explain",
-    "the difference in GABA-positive target proportions between the cat and rat studies is not explained by the text",
+    "the reason for the difference in GABA-positive target proportions between the cat (McGuire et al. 1984) and rat (Staiger et al. 1996a) studies is not determined by the text",
+    "the more-than-four-times figure for corticocortical contacts with pyramidal cells (page 5) is a summary with no table in the extraction, so its base count is not checked",
     "the reference list was read from extracted text; bibliography pages 12 to 14 were not viewed"
   ],
   "lamina": [

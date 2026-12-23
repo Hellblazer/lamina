@@ -98,7 +98,7 @@
   },
   {
    "name": "Top-down Readout Mismatch",
-   "what_it_does": "Can elicit a control signal that selects a different top-down signal when the discrepancy is large; strong motion interrupting a planned response is the chapter's example.",
+   "what_it_does": "Can elicit a control signal when the discrepancy is large; strong motion interrupting a planned response is the chapter's example.",
    "page": "17"
   }
  ],
@@ -111,6 +111,7 @@
   "printed_count": 0,
   "not_printed": [
    "learning-rate values (described only as slow)",
+   "visual sampling duration (sampling at regular intervals, none printed)",
    "thresholds",
    "time step",
    "numerical integration method",
@@ -128,13 +129,13 @@
   {
    "name": "Reactive exploration trial",
    "figure": "Figures 3a-3d (p. 12) and Figure 4 (p. 13)",
-   "shows": "Approach and head-orienting alternation in a novel maze; a leftward motion signal interrupts an approach to the triangle; the Triangle-Square list chunk is associated with the hunger drive; the animat reaches the rewarded goal at the end of the West arm. Figure 4 labels (F1,L) and (F1,S) give forward-left and forward-straight movements.",
+   "shows": "Approach and head-orienting alternation in a novel maze; a leftward motion signal interrupts an approach to the triangle; the Triangle-Square list chunk is associated with the hunger drive; the animat reaches the rewarded goal at the end of the West arm. Figure 4 labels (F1,L) and (F1,S) give forward-left and forward-straight movements. After the square is categorized, the NET body displacement resets for the next movement (p. 11).",
    "inputs_printed": null
   },
   {
    "name": "Motivated Choice Experiment",
    "figure": "Figures 7a-7c (p. 19) and Figures 8a-8b (p. 20); Section 3.1 (pp. 17-18)",
-   "shows": "Five hungry trials with food at the end of Forward-Left-Forward, five thirsty trials with water on Forward-Right-Forward, then an eleventh hungry retest. Hungry chunks read out Forward-Left then Forward-Straight; thirsty chunks read out Forward-Right then Forward-Straight; reactivating the rewarded plan raises approach speed and Parvo gain. Results are trajectories and chunk snapshots shown only in the figures.",
+   "shows": "Five hungry trials with food at the end of Forward-Left-Forward, five thirsty trials with water on Forward-Right-Forward, then an eleventh hungry retest. Hungry chunks read out Forward-Left then Forward-Straight; thirsty chunks read out Forward-Right then Forward-Straight; the Triangle chunk moves to the exploratory drive after the head turn, through an exploratory learning signal with no explicit reward (p. 18). The hungry test starts centered and the planned left command overrides reactive control; the thirsty test also starts centered (p. 18). Reactivating the rewarded plan raises approach speed and Parvo gain in both tests (p. 18). Results are trajectories and chunk snapshots shown in Figures 7 and 8, described in prose in Section 3.1.",
    "inputs_printed": null
   }
  ],
@@ -317,7 +318,7 @@
   "learning: a slow learning rate and top-down adaptive weights are named qualitatively; no law is printed."
  ],
  "note_quality": {
-  "verification_verdict": "Note records Audit A and Audit B, an equation reconciliation (0 rows, 0 values, nothing corrected) and a Codex reconciliation (9 disagreements, 3 material corrections applied). No single verdict word is recorded.",
+  "verification_verdict": "Note records Audit A and Audit B, an equation reconciliation (0 rows, 0 values, nothing corrected), a Codex reconciliation (9 disagreements, 3 material corrections applied) and a second Codex pass (1 disagreement, 0 material corrections). No single verdict word is recorded.",
   "sections_flagged_uncertain": [
    "Uncertain"
   ]

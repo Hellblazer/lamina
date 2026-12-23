@@ -1,6 +1,6 @@
 {
   "tumbler": "1.12.436",
-  "verdict_note": "The equations are printed (A1 to A23, B1 to B63, pages 37 to 48), but initial conditions, the A15 Euler step size and the A18 stopping rule are printed on no page (pages 37 and 41), so every simulation, Figure 19 included (page 39), needs values chosen from outside, and the V4 gating uses the undefined Y^H and Y^V (pages 41 to 42).",
+  "verdict_note": "The equations are printed (A1 to A23, B1 to B63, pages 37 to 48), but initial conditions, the A15 Euler step size and the A18 stopping rule are printed on no page (pages 37 and 41), so the simulations cannot be reproduced exactly, and the V4 gating uses the undefined Y^H and Y^V (pages 41 to 42). The stimuli of Figures 11 and 19 are printed; the other simulations need stimulus placement chosen from outside.",
   "title": "A laminar cortical model of stereopsis and three-dimensional surface perception",
   "authors": ["Stephen Grossberg", "Piers D. L. Howe"],
   "year": 2002,
@@ -55,14 +55,14 @@
     {"name": "Release with a low-contrast added bar (new prediction)", "figure": "6b", "shows": "Low-contrast bar added to the left input fuses and releases masking as in 6a.", "inputs_printed": false},
     {"name": "Return to masking", "figure": "7a", "shows": "Low-contrast added right bar does not fuse with the high-contrast left bar; both bars seen in the fixation plane.", "inputs_printed": false},
     {"name": "Panum's limiting case masking", "figure": "7b", "shows": "One left bar and two right bars; fusion with both right bars at near and far planes; V2 keeps both matches.", "inputs_printed": false},
-    {"name": "Control experiment for the correspondence problem", "figure": "8a", "shows": "Two identical high-contrast bars per eye; the V1 false near match is removed by V2 line-of-sight inhibition.", "inputs_printed": false},
+    {"name": "Control experiment for the correspondence problem", "figure": "8a", "shows": "Two identical high-contrast bars per eye, left input displaced leftwards; subjects saw two bars in the far plane. The vertical edges fuse in the far plane in V1, and the V1 false near match is removed by V2 line-of-sight inhibition.", "inputs_printed": false},
     {"name": "Three bars per eye", "figure": "8b", "shows": "Correct matches outnumber false ones; false matches suppressed; V4 surfaces at three far positions.", "inputs_printed": false},
     {"name": "Contrast variant, low-contrast left bar", "figure": "9a", "shows": "Model gives three surfaces at zero, near and far disparity planes.", "inputs_printed": false},
-    {"name": "Contrast variant, high-contrast left bar", "figure": "9b", "shows": "No fusion for the high-contrast bar; same two percepts as 9a.", "inputs_printed": false},
+    {"name": "Contrast variant, high-contrast left bar", "figure": "9b", "shows": "The high-contrast odd bar cannot fuse with either right-eye bar; the model gives the same three-surface arrangement as 9a, the odd bar at zero disparity and the other two near and far.", "inputs_printed": false},
     {"name": "Ratio constraint on fusion", "figure": "10", "shows": "Log-log plot of the higher bar's contrast against the minimum fusible contrast of the lower bar; slope 1 line of best fit; model-plotted data points.", "inputs_printed": false},
     {"name": "Venetian blind stereogram", "figure": "11", "shows": "Four left and six right bars on a low- and high-frequency grating; bar 1 at zero plane, bar 2 near, bar 3 far, then repeats.", "inputs_printed": true},
     {"name": "Venetian blind components", "figure": "12a, 12b", "shows": "12a gives the zero-disparity percept; 12b is the Panum's limiting case component; the percept is the sum of the top rows.", "inputs_printed": false},
-    {"name": "Polarity-reversed stereogram, one vergence", "figure": "13a", "shows": "Black left bar and white right bar; one same-polarity pair fuses and the surface lies in a far plane.", "inputs_printed": false},
+    {"name": "Polarity-reversed stereogram, one vergence", "figure": "13a", "shows": "Black left-eye bar and white right-eye bar; the left edge of the white bar fuses with the right edge of the black bar, and the surface lies in a far plane.", "inputs_printed": false},
     {"name": "Polarity-reversed stereogram, changed vergence", "figure": "13b", "shows": "Two equal binocular boundaries do not suppress each other; no enclosed region; no stable depth predicted.", "inputs_printed": false},
     {"name": "Da Vinci stereopsis (Nakayama and Shimojo)", "figure": "14a, 14b", "shows": "Thin monocular bar appears behind thick binocular bar; 14b is the polarity-reversed version with the same percept.", "inputs_printed": false},
     {"name": "Da Vinci stereopsis from monocular gaps (Gillam et al.)", "figure": "15a, 15b", "shows": "Thin near bar and thin far bar, as subjects report; 15b variant predicts three surfaces at three depths.", "inputs_printed": false},
@@ -89,7 +89,8 @@
       "The Euler step size for A15 is not printed",
       "The A18 iteration stopping rule is not printed",
       "The symbol beta denotes 4 in A8 and A9 and 0.21 in A13",
-      "A1 sums g_pqij I_pq and A3 sums g_pqij I_ij, so a port must choose one LGN form"
+      "A1 sums g_pqij I_pq and A3 sums g_pqij I_ij, so a port must choose one LGN form",
+      "The Appendix B case analysis conflicts with A6 and with itself (B32 and B34 on page 46; the step on page 44), and the binocular equilibrium A10 is solved with that result"
     ],
     "what_a_port_needs_from_elsewhere": [
       "Definitions of Y^H and Y^V for the V4 gating",
@@ -115,7 +116,7 @@
   "key_claims": [
     {"claim": "The disparity filter's line-of-sight and depth inhibition together solve the correspondence problem and remove monocular edges at the wrong depths.", "page": 8},
     {"claim": "The model explains a wider data set than the FACADE stereo model, and its single-bar exception to the ratio constraint is the addition over that earlier model.", "page": 32},
-    {"claim": "The ratio constraint on fusion holds for V1 binocular cells, with the single-bar case exempt.", "page": 20},
+    {"claim": "The V1 binocular cells should obey the ratio constraint on fusion, with the single-bar case exempt.", "page": 20},
     {"claim": "The model explains the Venetian blind effect, the four da Vinci examples, opposite-contrast stereopsis and the Craik-O'Brien-Cornsweet lightness effect.", "page": 21},
     {"claim": "The depth of polarity-reversed stereograms is set by the disparity of the fused edges alone.", "page": 23},
     {"claim": "Each of the four networks is needed: V1 binocular, V1 monocular, V2 filter and V4 surfaces.", "page": 33}
@@ -125,6 +126,7 @@
     "It does not complete boundaries across missing pixels, the blind spot or occlusion.",
     "It does not model learning or top-down attention.",
     "It does not model V3, V3A or MT.",
+    "The disparity filter encourages unique matching but does not enforce it (Section 4.2).",
     "Binocular rivalry is not simulated.",
     "Only achromatic lightness is filled in.",
     "Simulation grids are small and the diffusion shows pixel-scale artefacts.",
@@ -134,7 +136,8 @@
   "open_points": [
     "Y^H and Y^V in A20 to A23 are defined nowhere in the paper, so the V4 gating cannot be built as printed.",
     "The Euler step size for A15 and the A18 stopping rule are not printed on any page, so the simulations cannot be reproduced exactly.",
-    "Figure 10 symbols: the caption and the text assign crosses and circles in opposite ways for the Figure 9a case.",
+    "Figure 10 example figures: the caption gives Figure 9a as the example for crosses, but Figure 9a shows the lower odd bar; the text gives Figure 9a for circles, which fits. The caption and text agree on what the symbols mean.",
+    "Appendix B claim: the page claims convergence to unique equilibria, but the case analysis does not support it as written. Page 44 says at most two opposite-polarity inputs can be positive, B32 requires all four positive and B34 requires all four negative, and A6 rules out opposite polarities both positive or both negative.",
     "Figure 10 quantity: the text gives the maximum contrast difference that still fuses; the caption gives the minimum contrast of the lower bar.",
     "The catalog gives 2003; the text gives submitted March 2002 and revised August 2002. The year here is 2002. A later published version is not ruled out.",
     "Section 4.3 cites Smallman and McKee (1994); the reference list has only the 1995 paper.",
@@ -156,7 +159,7 @@
     "cartword, listparse, kg14, match: none. The paper does not bear on these."
   ],
   "note_quality": {
-    "verification_verdict": "No single verdict recorded. The second Codex reconciliation pass records 3 disagreeing rows: 2 note-wrong and corrected, 1 codex-wrong, 0 cannot-tell.",
+    "verification_verdict": "No single verdict recorded. Codex reconciliation pass 1 had 7 disagreeing rows (6 note-wrong and corrected, 1 already fixed); pass 2 had 3 (2 note-wrong, 1 codex-wrong); pass 3 had 2 (both note-wrong), and its part 3(b) had 4 (3 note-wrong, 1 codex-wrong). No cannot-tell rows in any pass.",
     "sections_flagged_uncertain": [
       "Uncertain: catalog year 2003 against the text's 2002",
       "Uncertain: Figure 10 symbol assignment",

@@ -71,7 +71,8 @@
    "functional form of modulatory feedback (multiplicative or additive)",
    "form of the blob gradient beyond the Figure 3 schematic",
    "number of cells per class",
-   "stimulus input model"
+   "stimulus input model",
+   "response properties each cell class would be given"
   ],
   "table_page": null
  },
@@ -104,14 +105,16 @@
    "form of the blob gradient is a schematic (Figure 3) without axes or values",
    "the text does not establish which input sources synapse onto each neuron type (p. 6)",
    "cell types projecting to V3 and MST are not clearly identified (p. 13)",
-   "inhibitory populations are not part of the printed circuit"
+   "inhibitory populations are not part of the printed circuit",
+   "the local axonal projections of the Golgi-only layer 5 type are unknown (p. 19)"
   ],
   "what_a_port_needs_from_elsewhere": [
    "unit or population equations and parameter values for each cell class, from a predecessor or a new model",
    "functional form of the modulatory feedback",
    "the cat circuit's equations and parameters (Gilbert 1983), which the two-level model is modeled after",
    "the blob gradient in quantitative form (Edwards et al 1995)",
-   "stimulus input model and cell counts per class"
+   "stimulus input model and cell counts per class",
+   "response properties for each cell class"
   ]
  },
  "builds_on": [
@@ -150,6 +153,30 @@
   {
    "work": "Malach et al 1993",
    "relation": "compares"
+  },
+  {
+   "work": "Lachica et al 1992",
+   "relation": "uses"
+  },
+  {
+   "work": "Sawatari and Callaway 1996",
+   "relation": "uses"
+  },
+  {
+   "work": "Wiser and Callaway 1997",
+   "relation": "uses"
+  },
+  {
+   "work": "Hendry and Yoshioka 1994",
+   "relation": "uses"
+  },
+  {
+   "work": "Gur and Snodderly 1995",
+   "relation": "compares"
+  },
+  {
+   "work": "Snodderly and Gur 1995",
+   "relation": "compares"
   }
  ],
  "predecessor_needed_for_equations": [],
@@ -181,7 +208,7 @@
   "The blob bias of layer 4C-alpha input rests on retrograde labeling, and the Lachica et al (1992) and Yoshioka et al (1994) results conflict.",
   "Intracellular samples of 4C-alpha spiny stellates are too small for quantitative analysis.",
   "Bouton distributions from layer 4B are not known to fall off gradually or abruptly.",
-  "The one-output-layer simplification is described as a good first approximation, not an exact description.",
+  "The one-output-layer simplification is described as yielding a good first approximation.",
   "The framework treats only excitatory connections; inhibitory synapses are not part of the printed circuit."
  ],
  "open_points": [
@@ -191,7 +218,9 @@
   "The density shapes of Figure 3 are a hypothesis; the text reports no computation behind them.",
   "Unpublished bouton distributions of Yabuta and Callaway are cited but their data are not printed.",
   "Whether layer 4C-alpha to blob input is biased as the blob gradient model requires, given the conflicting Lachica and Yoshioka results.",
-  "Figures 1 to 4 were viewed as page images; the text carries only their captions."
+  "Figures 1 to 4 were viewed as page images; the text carries only their captions.",
+  "The local axonal projections of the Golgi-only layer 5 type are unknown (p. 19).",
+  "Page numbers at heading or citation boundaries may be off by one, and the page column of the connections table was not rechecked row by row."
  ],
  "lamina": [
   {
@@ -240,7 +269,7 @@
   }
  ],
  "note_quality": {
-  "verification_verdict": "The note records no single verdict word. It records Audit A (pages and absence checks, PDF 1 to 28), Audit B (153 sentences checked, 23 corrected, 3 cut, 8 added), an equation reconciliation (0 rows), and a Codex cross-check (22 rows, 4 disagreements resolved as note-wrong, 10 material corrections).",
+  "verification_verdict": "The note records no single verdict word. It records Audit A (pages and absence checks, PDF 1 to 28), Audit B (153 sentences checked, 23 corrected, 3 cut, 8 added), an equation reconciliation (0 rows), and two Codex cross-check passes (22 rows with 4 disagreements resolved as note-wrong and 10 material corrections; then 23 rows with 1 disagreement resolved as note-wrong and 1 material correction).",
   "sections_flagged_uncertain": [
    "Uncertain"
   ]

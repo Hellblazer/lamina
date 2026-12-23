@@ -128,7 +128,7 @@
   "has_appendix_of_equations": false
  },
  "parameters": {
-  "printed_count": 35,
+  "printed_count": 43,
   "not_printed": [
    "sigma (external stimulus intensity; the paper uses I_1 and I_0 directly)",
    "C, V+, V-, Vp, g+, g-, gp in the generic shunting equation (Eq. 1)"
@@ -144,7 +144,7 @@
   {
    "name": "Smith (1968) trace conditioning",
    "figure": "Fig. 8",
-   "shows": "Model R peaks move later with ISI (125, 250, 500, 1,000 ms) at US levels 1, 2, 4, compared qualitatively with Smith data; BDNF removal (panel c) and pontine output P (panel d).",
+   "shows": "Model R peaks move later with ISI (125, 250, 500, 1,000 ms) at US levels 1, 2, 4, compared qualitatively with Smith data; panel c (US level 1) removes hippocampal BDNF, and then hippocampal and cortical BDNF; panel d is pontine output P.",
    "inputs_printed": false
   },
   {
@@ -156,7 +156,7 @@
   {
    "name": "amygdala lesions in delay and trace conditioning",
    "figure": "Fig. 10",
-   "shows": "Partial amygdala lesions reduce R, O and P amplitude with timing kept (delay); trace lesions reduce R and P; complete ablation after training leaves a learned response on retention.",
+   "shows": "Partial amygdala lesions reduce R, O and P amplitude with timing kept (delay); partial trace lesions impair the amplitude and timing of R and P; complete ablation after training leaves a learned response on retention; complete ablation before training (text only, not plotted) gives similar cortical and pontine peaks and no learned CR.",
    "inputs_printed": true
   },
   {
@@ -174,7 +174,7 @@
   {
    "name": "early versus late hippocampal ablation",
    "figure": "Fig. 13",
-   "shows": "Early ablation impairs orbitofrontal amplitude and cortico-cortical weight growth after five acquisition trials; curves coincide after 20 trials; with hippocampal and cortical BDNF removed, deficits at both times.",
+   "shows": "Early ablation impairs orbitofrontal amplitude and cortico-cortical weight growth after five acquisition trials; curves coincide after 20 trials; removing hippocampal BDNF after acquisition leaves results largely unchanged (13b); removing hippocampal and cortical BDNF gives deficits at both ablation times.",
    "inputs_printed": false
   },
   {
@@ -240,6 +240,7 @@
   "what_a_port_needs_from_elsewhere": [
    "A choice of cortical BDNF dynamics (B_Oi or a text-derived form)",
    "The RK4 step size used in the original simulations",
+    "The US onset and duration for the Fig. 8 Smith simulations",
    "The no-stimulus interval durations in ms for Fig. 13",
    "The US timing for the Fig. 11, 14 and 15 simulations"
   ]
@@ -280,7 +281,8 @@
  ],
  "predecessor_needed_for_equations": [
   "Hodgkin (1964) and Grossberg (1968b), cited for the generic shunting membrane form (Eq. 1)",
-  "Abbott et al. (1997) and Grossberg (1968b, 1972b, 1980), cited for the habituative transmitter gate form (Eq. 6)"
+  "Abbott et al. (1997) and Grossberg (1968b, 1972b, 1980), cited for the habituative transmitter gate form (Eq. 6)",
+  "Grossberg (1980), cited for the outstar learning form (Eqs. 8 to 11, 15, 24)"
  ],
  "key_claims": [
   {
@@ -336,7 +338,7 @@
   "match: ART match and reset and vigilance are named as the orienting system and not simulated; the paper uses a simplified attentive matching for cognitive-emotional resonance"
  ],
  "note_quality": {
-  "verification_verdict": "The note records no single verdict. Its merge repair check sampled 44 statements: 40 correct, 4 wrong, 0 unsupported, 0 material. The equation reconciliation found 28 of 28 numbered rows matched on the page images.",
+  "verification_verdict": "The note records no single verdict. Its merge repair check sampled 44 statements: 40 correct, 4 wrong, 0 unsupported, 0 material. The equation reconciliation found 28 of 28 numbered rows matched on the page images. Three later Codex reconciliation passes corrected further rows; the third pass made material corrections to the orbitofrontal equation description, the Fig. 8 and Fig. 10 descriptions, and the simulation-input gaps in the port assessment.",
   "sections_flagged_uncertain": [
    "Uncertain (cortical BDNF, spectral gate form, factor 8, integration step, Fig. 13 durations, beta_O, lesion percentages)",
    "Phenomena and data and Architecture: not re-read line by line in Audit B",

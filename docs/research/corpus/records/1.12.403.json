@@ -210,6 +210,30 @@
    "figure": null,
    "shows": "Described in the text only. Accuracy is said to be similar to human listeners on the Peterson and Barney (1952) vowel database. No accuracy figure is given. Figure 11 is a schematic.",
    "inputs_printed": null
+  },
+  {
+   "name": "SpaN place-value number learning",
+   "figure": "8C",
+   "shows": "Figure 8C is a strip-map schematic of learned weights, not simulation output. The text says Grossberg and Repin (2003) also explained and simulated the learning of place-value numbers (PDF page 17).",
+   "inputs_printed": null
+  },
+  {
+   "name": "SPINET fits to human pitch psychophysics",
+   "figure": null,
+   "shows": "Described in the text only (Section 1.3). No figure prints the fit.",
+   "inputs_printed": null
+  },
+  {
+   "name": "LIST PARSE serial and free recall",
+   "figure": null,
+   "shows": "Described in the text only (Sections 3.5, 3.11). No figure prints the recall results.",
+   "inputs_printed": null
+  },
+  {
+   "name": "lisTELOS saccade sequence learning",
+   "figure": null,
+   "shows": "Described in the text only (Section 3.11). No figure prints the results.",
+   "inputs_printed": null
   }
  ],
  "data_explained": [
@@ -231,6 +255,10 @@
   },
   {
    "finding": "Numerosity and Weber law in parietal number maps",
+   "source_cited": null
+  },
+  {
+   "finding": "Place-value number learning (Figure 8C)",
    "source_cited": null
   },
   {
@@ -439,7 +467,7 @@
   "none: kg14, laminart, lightness and fillingin are not addressed."
  ],
  "note_quality": {
-  "verification_verdict": "verify2 reported one unsupported claim (page coverage) and one wrong claim (E5), both corrected before Audit B. Audit A viewed pages 1 to 26 as images. Audit B corrected 12 sentences, and the Codex reconciliation corrected 4 rows. Every page view is recorded.",
+  "verification_verdict": "verify2 reported one unsupported claim (page coverage) and one wrong claim (E5), both corrected before Audit B. Audit A viewed pages 1 to 26 as images. Audit B corrected 12 sentences, and the Codex reconciliation corrected 4 rows. A second Codex pass judged 1 disagreeing row note-wrong (the SpaN sentence in Parameters) and added 4 simulation details on PDF pages 11, 16, 17 and 22. Every page view is recorded.",
   "sections_flagged_uncertain": [
    "Uncertain",
    "Index quality (extraction duplication and spliced references)",

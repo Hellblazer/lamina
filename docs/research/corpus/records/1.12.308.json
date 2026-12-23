@@ -21,7 +21,7 @@
     "arrow-of-time",
     "emergent-dimension"
   ],
-  "summary": "Final chapter of Grossberg's 2021 book Conscious MIND Resonant BRAIN. It argues that the short-term, medium-term and long-term memory laws of shunting networks also govern non-neural developmental pattern formation. Table 17.1 compares term by term Gierer and Meinhardt's reaction-diffusion model of Hydra head regeneration with recurrent shunting on-center off-surround networks. The chapter gives a formal LTM account of sea urchin gastrulation and verbal accounts of Rhodnius cuticle folds and slime mold aggregation. It presents no new simulation and no parameter values. Its quantitative content is six displayed equations, and the functions f, g and I have no printed form.",
+  "summary": "Final chapter of Grossberg's 2021 book Conscious MIND Resonant BRAIN. It argues that the short-term, medium-term and long-term memory laws of shunting networks also govern non-neural developmental pattern formation. Table 17.1 compares term by term Gierer and Meinhardt's reaction-diffusion model of Hydra head regeneration with recurrent shunting on-center off-surround networks. The chapter gives a formal LTM account of sea urchin gastrulation and verbal accounts of Rhodnius cuticle folds and slime mold aggregation. It presents no new simulation and no parameter values beyond a proportionality constant set to one. Its quantitative content is six displayed equations, and the functions f, g and I have no printed form.",
   "named_models": [
     "recurrent shunting on-center off-surround network",
     "Gierer-Meinhardt reaction-diffusion model",
@@ -42,12 +42,12 @@
   ],
   "equations": {
     "numbered_count": 0,
-    "state_variables": ["x", "y", "w_ij", "p_1i", "p_2j"],
+    "state_variables": ["x", "y", "w_ij", "S_ij", "p_1i", "p_2j"],
     "has_appendix_of_equations": null
   },
   "parameters": {
     "printed_count": 1,
-    "not_printed": ["A_x", "A_y", "B_x(w)", "B_y(w)", "D_x", "D_y", "b_ij", "c_ij", "f(x)", "g(x)", "I(w)", "Gaussian threshold mean and variance (Figure 17.6)"],
+    "not_printed": ["A_x", "A_y", "B_x(w)", "B_y(w)", "D_x", "D_y", "b_ij", "c_ij", "f(x)", "g(x)", "I(w)", "Gaussian threshold mean and variance (Figure 17.6)", "observation interval delta t (p. 15, duration unspecified)", "slime mold quenching threshold (p. 18, no value)", "cell counts n and m of the two populations (p. 15)"],
     "table_page": null
   },
   "integration": {
@@ -113,7 +113,7 @@
   "open_points": [
     "The inhibitor equation on p. 12 prints the decay term as -A_y x, not -A_y y; the note records this as possibly a printing error in the book, checked and not settled",
     "f(x) and g(x) have no printed form; the text calls f a faster-than-linear feedback signal that is a suitable sigmoid for approximate normalization",
-    "The Gaussian threshold population in Figure 17.6 is given only as an image, with unlabelled axes and no mean or variance",
+    "The prose on p. 17 says production thresholds are Gaussian around some mean; Figure 17.6 is a schematic with unlabelled axes, and neither gives a mean or variance",
     "Parameters n and m are named as cell counts of the two populations on p. 15 and are not listed as constants (note's outside observation)",
     "Whether the sea urchin LTM law is portable in isolation is not settled by the page"
   ],

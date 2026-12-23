@@ -17,18 +17,17 @@
     "luc",
     "coactivation-test",
     "radar-emitter",
-    "limited-training",
-    "match-tracking"
+    "limited-training"
   ],
   "summary": "The paper applies fuzzy ARTMAP, in its MT- variant, to classifying 52,192 radar pulses from 34 emitter modes of 15 radar types. It tests four kinds of incomplete data: few training cases, missing input components, missing training labels, and classes absent from training. With 0.5% of the training data, accuracy is 91.4% against 99.6% with all of it. Among three missing-component strategies, the indicator vector loses least accuracy. Unlabeled training data, handled with vigilance and coactivation tests, reduces degradation but never does significantly better than discarding it. ARTMAP-FD and a second-chance learning step for unfamiliar classes give hit rates near 99.7% to 99.8%. The paper contains no neural circuit.",
-  "named_models": ["Fuzzy ARTMAP", "Fuzzy ART", "MT- (match-tracking variant)", "ARTMAP-FD", "LUC (learning of unfamiliar classes)", "kNN (k = 1, comparison only)"],
+  "named_models": ["Fuzzy ARTMAP", "Fuzzy ART", "MT- variant", "ARTMAP-FD", "LUC (learning of unfamiliar classes)", "kNN (k = 1, comparison only)"],
   "mechanisms": [
     {"name": "MT- variant", "what_it_does": "After an incorrect prediction, raises vigilance just enough to search for another category, then lowers it by a small epsilon greater than zero. The step is given in words only.", "page": 2},
     {"name": "Complement-coded input and choice/vigilance (fuzzy ART)", "what_it_does": "Category choice T_j and vigilance test |w_j AND A| / |A| >= rho, with the replacement and indicator-vector variants of the input in Table 1.", "page": 4},
     {"name": "Indicator vector for missing components", "what_it_does": "Defines delta_i = 1 for present components and 0 for missing, restricts the choice, vigilance and learning rules to present components.", "page": 3},
     {"name": "Coactivation test for unlabeled patterns", "what_it_does": "Discards an unlabeled pattern unless the winning choice exceeds the next node by more than epsilon_co = 0.05.", "page": 4},
     {"name": "ARTMAP-FD familiarity discrimination", "what_it_does": "Declares patterns familiar or unfamiliar and sets an operating threshold during learning by an online method cited to Carpenter et al. 1997.", "page": 5},
-    {"name": "LUC second-chance step", "what_it_does": "A pattern declared unfamiliar is tested at nodes created during testing with vigilance 0.8, then by a coactivation test with the tentative node; it joins the nearest new node or creates one.", "page": 5}
+    {"name": "LUC second-chance step", "what_it_does": "A pattern declared unfamiliar is first tested against the nodes created during testing with vigilance 0.8, and joins the new node with the largest |A AND w_j| among those that pass. If none passes, a coactivation test with the tentative node joins it to the new node with the smallest difference when that difference is below epsilon_co = 0.05. A new node is created only when neither test succeeds.", "page": 5}
   ],
   "equations": {
     "numbered_count": 0,
@@ -63,9 +62,9 @@
       "The ARTMAP-FD online threshold method is cited, not given"
     ],
     "what_a_port_needs_from_elsewhere": [
-      "Values of alpha, M and MT- epsilon from Carpenter and Markuzon 1998",
+      "Values of alpha, M and MT- epsilon, which the paper does not print (the note names no source for them)",
       "ARTMAP-FD threshold method from Carpenter, Rubin and Streilein 1997",
-      "Rescaling method from the radar data source (Granger et al. 1999)"
+      "Rescaling method for the raw components, which no page states"
     ]
   },
   "builds_on": [
@@ -76,18 +75,18 @@
     {"work": "Aguilar and Ross 1994", "relation": "uses"},
     {"work": "Little and Rubin 1987", "relation": "uses"},
     {"work": "Granger et al. 1999b", "relation": "uses"},
-    {"work": "Granger et al. 1999a", "relation": "compares"}
+    {"work": "Granger et al. 1999a", "relation": "cited-in-support"}
   ],
   "predecessor_needed_for_equations": [
-    "Carpenter and Markuzon 1998 (MT- epsilon and the match-tracking step)",
-    "Carpenter, Rubin and Streilein 1997 (ARTMAP-FD online operating threshold)"
+    "Carpenter, Rubin and Streilein 1997 (ARTMAP-FD online operating threshold, cited and not given)",
+    "Carpenter and Markuzon 1998 (cited for the MT- variant, whose step the paper gives in words only)"
   ],
   "key_claims": [
     {"claim": "Fuzzy ARTMAP gives high accuracy and compression with limited training data: 91.4% accuracy with 0.5% of the training data.", "page": 2},
     {"claim": "The indicator vector is the best of the three methods for missing input components.", "page": 4},
     {"claim": "The vigilance and coactivation tests can prevent degradation from unlabeled training data, though they gave no improvement over discarding it on this data set.", "page": 5},
-    {"claim": "ARTMAP-FD identifies patterns of unfamiliar classes with a 99.7% hit rate and 3.2% false alarm rate without learning at test.", "page": 5},
-    {"claim": "LUC allows unfamiliar classes to be learned during testing, with a 99.8% hit rate and 3.3% false alarm rate; the authors expect it to matter for this application.", "page": 6}
+    {"claim": "ARTMAP-FD can identify unfamiliar-class patterns: with no learning at test, the hit rate on familiar-class patterns is 99.7% and the false alarm rate is 3.2%.", "page": 5},
+    {"claim": "LUC lets unfamiliar classes be learned during testing, with a 99.8% hit rate and 3.3% false alarm rate; the authors anticipate it will matter greatly for this application.", "page": 6}
   ],
   "limits_stated": [
     "Improvement from unlabeled data was not seen on this data set.",
@@ -102,7 +101,7 @@
     "The value of M is not printed as a number.",
     "Axis readings of Figs. 1 to 3 are approximate.",
     "alpha, M and the MT- epsilon are not printed on any page.",
-    "The note's port status is partial, while its integrability line says not-a-model; this record uses not-a-model for the port verdict because the paper has no circuit to port."
+    "The note's integrability line reads not-a-model, but the rubric gives partly: the equations are printed (Table 1, p. 4) and alpha, M and MT- epsilon are not. The port verdict is partly."
   ],
   "lamina": [
     {"area": "match", "how": "Fuzzy ART choice, vigilance test and MT- search-and-reset are the paper's core ART search and reset mechanism."},

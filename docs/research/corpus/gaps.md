@@ -16,12 +16,12 @@ Citations name a work by author and year, not by title. A work counts as in the 
 | Grossberg 1980 | 35 (9) | 1.12.380 | Only Grossberg 1980 in the list. |
 | Carpenter, Grossberg and Rosen 1991 (fuzzy ART) | 31 (11) | 1.12.275 | |
 | Carpenter, Grossberg and Reynolds 1991 (ARTMAP) | 25 (8) | 1.12.315 | |
-| Grossberg 1984 | 14 (2) | 1.12.297 | Only Grossberg 1984 in the list. |
+| Grossberg 1984 | 14 (2) | 1.12.297 | Only Grossberg 1984 in the list. The catalog dates 1.12.297 as 1991; the printed year is 1984. |
 | Grossberg and Todorovic 1988 | 24 (6) | 1.12.469 | |
 | Grossberg and Williamson 2001 | 21 (6) | 1.12.304; 1.12.502; 1.12.458; 1.12.459 | One article in four records (Part 2). |
 | Cohen and Grossberg 1986 | 20 (11) | 1.12.303 | Only 1986 Cohen and Grossberg paper in the list. |
 | Gove, Grossberg and Mingolla 1995 | 22 (8) | 1.12.472 | |
-| Grossberg, Mingolla and Ross 1997 | 19 (1) | 1.12.447 | Technical report forms 1.12.442 and 1.12.588 (1996) are the same work (Part 2). |
+| Grossberg, Mingolla and Ross 1997 | 19 (1) | 1.12.447 | The 1996 forms 1.12.442 (technical report) and 1.12.588 (Trends in Neurosciences, in press) are the same work (Part 2). |
 | Rao and Ballard 1999 | 21 (0) | 1.12.574 | Cited only through builds_on. |
 | Bullock and Grossberg 1988 | 16 (7) | 1.12.363; 1.89.1 | Duplicate copies (Part 2). |
 | Grossberg and Pearson 2008 | 12 (8) | 1.12.454 | The 2006 forms 1.12.398 and 1.12.455 have the same title and authors; whether 1.12.455 is a separate version is not settled (Part 2). |
@@ -46,7 +46,7 @@ Citations name a work by author and year, not by title. A work counts as in the 
 | Grossberg and Repin 2003 | 7 (2) | 1.12.346 | |
 | Grossberg and Hong 2004 | 7 (1) | 1.12.306 | |
 | Grossberg and Schmajuk 1987 | 6 (2) | 1.12.369; 1.12.370 | Duplicate copies (Part 2). |
-| Grossberg and Pilly 2012 | 6 (1) | 1.12.357 | |
+| Pilly and Grossberg 2012 | 6 (1) | 1.12.357 | |
 | Grossberg and Kelly 1999 | 6 (1) | 1.12.577 | |
 | Grossberg and Mingolla 1987 | 6 (1) | 1.12.483 | |
 | Boardman et al. 1999 | 6 (3) | 1.12.585 | |
@@ -76,10 +76,9 @@ Citations name a work by author and year, not by title. A work counts as in the 
 | Guenther et al. 2006 | 3 (0) | none | 1.89.32 is by Guenther alone (catalog year 2006); the et al. citation does not match its author set. |
 | Tan, Carpenter and Grossberg 2007 | 3 (2) | 1.89.29 | |
 | Averbeck et al. 2002 | 3 (0) | 1.89.4 | |
-| Polat and Sagi 1993 | 3 (0) | 1.12.496 | |
+| Polat and Sagi 1993 | 4 (0) | 1.12.496 | |
 | Knierim and Van Essen 1992 | 3 (0) | 1.12.445 | |
 | Grossberg and Zajac 2017 | 3 (1) | 1.12.408 | |
-| Carpenter, Martens and Ogas 2004 | 3 (0) | 1.12.253 | The item has five authors (adds Mingolla and Sai); the match rests on the hand merge of the co-author list. |
 
 ### Held as a report or preprint under an earlier year
 
@@ -168,11 +167,12 @@ No entry in the title list has these authors and year, or the only entry with th
 | Brown, Bullock and Grossberg 2004 | 5 (1) | 1.12.388 (submitted to Neural Networks, final revision August 2003; catalog 2003) | Only candidate with these authors. The records cite the 2004 journal year. |
 | Bullock 1993 | 6 (2) | 1.89.2 (1992) | Nearest candidate is one year off. |
 | Fang and Grossberg 2009 | 8 (4) | 1.12.437 (catalog 2009; printed 2007) | Only candidate with these authors. Spatial Vision, to appear, with no year printed; the records cite 2009. |
+| Carpenter, Martens and Ogas 2004 | 3 (0) | 1.12.263 (2005, one year off) | 1.12.253 (AIPR 2004, five authors) cites this three-author paper as the earlier version of its fusion method, so the hand merge that matched it to 1.12.253 is withdrawn. |
 | Grossberg 1997 | 11 (2) | Several, including 1.12.491 (FACADE, 1997) | Too many Grossberg-alone 1997 candidates to match from the citation alone. |
 | Grossberg 2000 | 10 (0) | About ten candidates | As above. |
 | Grossberg 2003 | 6 (1) | About seven candidates | As above. |
 | Grossberg 2007 | 6 (1) | About nine candidates | As above. |
-| Grossberg 2018 | 3 (1) | 1.12.379; 1.12.406 | Two single-author 2018 candidates. |
+| Grossberg 2018 | 3 (1) | 1.12.379; 1.12.406 | Two single-author 2018 candidates. The 2018 for 1.12.406 is its submission date (November 8, 2018); the chapter's printed year is not in its text. |
 
 ## Part 2: The same work held twice
 
@@ -184,21 +184,21 @@ Each row lists one work and the tumblers that hold it. "Duplicate" means the sam
 | Raizada and Grossberg, laminar architecture of cerebral cortex | 1.12.461; 1.12.500; 1.12.528 (all 2001, submitted to Cerebral Cortex) | Duplicate files | Identical length (723 lines). The 1.12.500 header names technical report CAS/CNS-01-12, and the 1.12.461 record gives the same number. |
 | Raizada and Grossberg, context-sensitive binding | 1.12.456 (technical report CAS/CNS TR-2000-008); 1.12.354 (Visual Cognition, year from catalog) | Report and journal forms | Same title and authors. |
 | Grossberg and Pearson, laminar working memory | 1.12.398 (2006, report TR-08-002); 1.12.455 (2006, report 2006-002); 1.12.454 (2008, report TR-08-002) | 1.12.398 and 1.12.454 cite the same report number; 1.12.455 does not | Same title and authors. Whether 1.12.455 is a separate version is not settled. |
-| Grossberg, Mingolla and Ross, visual brain and visual perception | 1.12.442 (1996 technical report); 1.12.588 (Trends in Neurosciences, in press); 1.12.447 (Trends in Neurosciences 20, 1997) | Report and journal forms | The Trends article is the published form. 1.12.447 also carries 66 lines from an earlier article. |
+| Grossberg, Mingolla and Ross, visual brain and visual perception | 1.12.442 (1996 technical report); 1.12.588 (Trends in Neurosciences, in press); 1.12.447 (Trends in Neurosciences 20, 1997) | Report and journal forms | 1.12.447 is the Trends article that the 1996 report lists as in press (same title and authors). Neither note compares the two texts, so whether they differ is not checked. 1.12.447 also carries 66 lines from an earlier article. |
 | Grossberg and Raizada, contrast-sensitive grouping | 1.12.457 (1999 report TR-99-008); 1.12.422 (Vision Research, 2000) | Report and journal forms | Same title and authors. |
 | Grossberg and Myers, resonant dynamics of speech perception | 1.12.460 (1999 report CAS/CNS-TR-99-001); 1.12.389 (Psychological Review, in press; catalog 2000) | Report and journal forms | Same title and authors. |
 | Bullock and Grossberg 1988, planned arm movements | 1.12.363; 1.89.1 (both Psychological Review 95, 49-90) | Duplicate files | Same journal entry for both. |
 | Grossberg and Schmajuk 1987, attentionally modulated Pavlovian conditioning | 1.12.369; 1.12.370 (both Psychobiology 15(3), 195-240) | Duplicate files | Same journal entry for both. |
 | Grossberg 2020, a path toward explainable AI | 1.12.325; 1.12.327 (both Frontiers in Neurorobotics 14:36) | Duplicate files | Same journal entry for both. |
-| Carpenter and Grossberg 2009, Adaptive Resonance Theory | 1.12.309; 1.12.312 (both technical report 2009-008) | Duplicate files | Same entry for both. 1.12.290 (2014) says it updates the authors' 2011 entry in the same encyclopedia; the records do not tie it to the 2009 entries. |
-| Grossberg, towards a unified theory of neocortex | 1.12.414 (2006 invited article, report 2006-008); 1.12.344 (2007 chapter, report TR-2006-008) | Preprint and published chapter | Same title, same report number. |
-| Carpenter et al., fuzzy ARTMAP (1992) | 1.12.254 (conference paper, July 1992; the DOI prefix is IJCNN.1992, but no page names the conference); 1.89.35 (IEEE Transactions on Neural Networks, 1992) | Conference and journal forms | Same authors, year and near-identical title. The conference text is not compared with the journal text in the records. |
+| Carpenter and Grossberg 2009, Adaptive Resonance Theory | 1.12.309; 1.12.312 (both technical report 2009-008) | Same title, authors and report number; duplicate status not settled | Whether the two files carry the same text is not determined; neither copy prints the encyclopedia's publisher or year. 1.12.290 (2014) says it updates the authors' 2011 entry in the same encyclopedia; the records do not tie it to the 2009 entries. |
+| Grossberg, towards a unified theory of neocortex | 1.12.414 (2006 invited article, report 2006-008); 1.12.344 (invited chapter, report TR-2006-008; the text prints no year, and the catalog gives 2007) | Preprint and published chapter | Same title, same report number. |
+| Carpenter et al., fuzzy ARTMAP (1992) | 1.12.254 (conference paper, July 1992; the DOI prefix is IJCNN.1992, but no page names the conference); 1.89.35 (IEEE Transactions on Neural Networks, 1992) | Conference and journal forms | Same authors and year; the titles share "Fuzzy ARTMAP" and the analog-maps phrase but differ in the rest. The conference text is not compared with the journal text in the records. |
 | Gnadt and Grossberg, SOVEREIGN | 1.12.400 (2007 report TR-07-015); 1.12.328 (2008 chapter) | Not settled | Same system and authors. The titles differ in their second half, and the chapter is much shorter (438 lines against 1957). |
 | Carpenter and Govindarajan, speaker normalization | 1.12.243 (1993); 1.12.248 (no year) | Not settled | Overlapping titles and authors; 1.12.248 gives no year and no venue. |
 | Grossberg and Mingolla 1985 | 1.12.339; 1.12.360 | Different works | Perception and Psychophysics and Psychological Review. Not duplicates. |
 | Grossberg 1976 | 1.12.278; 1.12.286 | Different works | Parts I and II of one analysis. |
 | Carpenter and Grossberg 1987 | 1.89.21; 1.89.25 | Different works | ART 1 and ART 2. |
-| Bradski et al. working memory | 1.12.256 (1992 report); 1.12.271 (1994 Biological Cybernetics) | Different works | 1.12.256 extends the Neural Computation model of Bradski, Carpenter and Grossberg (in press), and 1.12.271 is the 1994 STORE paper, which names its own model STORE 1 and cites Bradski et al. 1992 for ARTSTORE. |
+| Bradski et al. working memory | 1.12.256 (1992 report); 1.12.271 (1994 Biological Cybernetics) | Different works | 1.12.256 extends the Neural Computation model of Bradski, Carpenter and Grossberg (in press), and 1.12.271 is the 1994 STORE paper, which uses STORE 1 as defined in Bradski et al. 1992, extends it with STORE 2 and STORE 3, and cites Bradski et al. 1992 for ARTSTORE. |
 
 ## Part 3: Thin coverage
 
@@ -221,20 +221,20 @@ Some open points in the records mention damage, illegibility or a text-layer pro
 | 1.12.242 | Carpenter 1999 | Threshold and vigilance symbols print as empty boxes; identity rests on the text layer. | Text layer only. |
 | 1.12.249 | Carpenter (ARTMAP-DS) | Clear-winner test reads y_j > 0 in the text layer and theta in print. | Printed reading used. |
 | 1.12.255 | Mahyabadi 2006 | Summand of Eq. 4 and superscripts of Eq. 7 garbled in the text layer. | Page prints clean. Other text-layer errors not checked. |
-| 1.12.262 | Gorchetchnikov 2005 | Fig. 7 panel D y-range illegible at render size. | Not settled. |
+| 1.12.262 | Gorchetchnikov 2005 | Fig. 7 panel D y-range illegible at render size. | Read at 300 dpi on PDF p. 8: the top label is 0.25, matching the range in the note. |
 | 1.12.284 | Grossberg 2000 | Figs 1 to 4 are empty placeholder boxes; only captions present. | Not in the PDF copy; captions only. |
 | 1.12.293 | Kim 2021 | Case condition of Eq. 7 is not in the text layer of the extraction. | Checked on the page image, p. 5: the printed case is |C| > 1, as the Eq. 7 row has it. |
-| 1.12.305 | Grossberg 2021 | Page 8 symbol forms (W_iS with or without a prime; striosome indices) not settled by the text layer. | Page-image reading kept. |
+| 1.12.305 | Grossberg 2021 | The text layer gives W_iS with a prime and the striosome indices as i'; not settled by the text layer. | Page 8 image: W_iS unprimed and striosome indices ij. |
 | 1.12.322 | Cohen and Grossberg 1987 | Per-bar simulation values in Figs 3 to 13 illegible at page resolution. | Not settled. |
-| 1.12.336 | Petrenko 2024 | Table 7 text layer labels cluster 5 as L0; the printed page lists 4 members. | Printed count kept. |
+| 1.12.336 | Petrenko 2024 | Table 7 text layer has about forty empty rows and labels cluster 5 as L0; the printed page 20 table has nine complete rows, with cluster 5 at 4 members. | Printed count kept; the nine printed cluster sizes sum to 81. |
 | 1.12.348 | Grossberg 2008 | Supplementary Table 4 outside the extraction and the pages viewed. | Not in the record. |
-| 1.12.352 | Grossberg 2021 | Figure 3.1 inset illegible at print resolution; its wiring cannot be read. | Not settled. |
-| 1.12.355 | Grossberg 2021 | Equations of Figs 13.29, 13.30, 13.33 and 13.34: extracted text damaged there. | Read from page images. |
+| 1.12.352 | Grossberg 2021 | Figure 3.1 right-edge inset illegible at print resolution; the text does not discuss it, so its wiring cannot be determined from this paper. | Not settled. |
+| 1.12.355 | Grossberg 2021 | Equations of Figs 13.29, 13.30, 13.33 and 13.34: the extraction omits the displayed equations of 13.29 and 13.34 and damages 13.30 and 13.33. | Read from page images. The printed OFF line of Fig. 13.33 (p. 26) does not follow from its own setup; left as printed, an open item. |
 | 1.12.359 | Bhatt 2007 | Minus signs dropped in the text layer at Δθ = 45 degrees. | Signs read from page image. |
 | 1.12.368 | Grossberg 2021 | Box beside Fig. 16.7 reads III on the page and II in the extraction. | Page image. |
 | 1.12.380 | Grossberg 1980 | Bracket denominator of the Appendix C display continued on p. 48 hard to read at 300 dpi; three readings: Gamma in the extraction, C over a grey box in the page image, and C/(B + C) by inference from A15. Contents of Figs 1 to 16 and Table 1 beyond seven rows not in the text layer. | Not settled. |
 | 1.12.388 | Brown 2003 | Fig. 8 panel C title illegible. | Not settled. |
-| 1.12.391 | Brito da Silva 2019 | Equations on several pages transcribed from the text layer, not checked on the page image. | The 234 labels agree on a second transcription. |
+| 1.12.391 | Brito da Silva 2019 | Equations on pages 18 to 23, 26 to 29, 31 to 33, 35 to 37, 39, 40, 42 and 46 to 48 were first transcribed from the text layer, not checked on the page image by the segment readers. | A second transcription read from the page images (pp. 5 to 52) matches all 234 rows by label and page. Its one divergent row (eq. 200) was a draft error; the page prints the note's form. |
 | 1.12.394 | Grossberg 2021 | Fig. 12.51 tick labels unreadable, so axis scales are not stated. | Not settled. |
 | 1.12.396 | Grossberg (no year) | A28 label damaged in the extraction. | Row taken from printed p. 59. |
 | 1.12.400 | Gnadt and Grossberg 2007 | Equations (1) and (2) garbled in the text. | Read from the page image, p. 73. |
@@ -242,7 +242,7 @@ Some open points in the records mention damage, illegibility or a text-layer pro
 | 1.12.437 | Fang and Grossberg (no year) | Table 2 diagonal entries are dashes that the extraction garbled. | Dashes read on the page image; no values. |
 | 1.12.440 | Ross 2000 | Eqs 4, 5, 10, 24 and 26 damaged in the extraction; Figs 6 to 11 not legible in it. | Eqs read from page images. Fig. 6 axis unlabelled in print. |
 | 1.12.442 | Grossberg 1996 | Extraction damage in the endstopping paragraph and the membrane equation. | Page images read clean. |
-| 1.12.444 | Roelfsema 1998 | Indexed text splices three Nature letters; Fig. 4 traces absent; author list absent. | Authors from the catalog. |
+| 1.12.444 | Roelfsema 1998 | Indexed text splices three Nature letters; Fig. 4 traces absent; the author list of the letter that opens the text is absent. | Authors from the catalog. |
 | 1.12.445 | Knierim 1992 | Damage in the ASI, DF and Fig. 8 formulas. | Cleared against page images; extraction still damaged. |
 | 1.12.459 | Grossberg and Williamson 1998 | Fig. 6 spacing is 450 micrometres in caption and image and 150 in the text layer. | Caption and image agree on 450; the text layer's 150 is the outlier. |
 | 1.12.460 | Grossberg and Myers 1999 | Fig. 17 is not on PDF pages 48 or 49, and its caption is absent. | Not located on any of the 67 PDF pages. PDF 48 refers to Figures 17A to D; PDF 49 carries Figure 16 only. |
@@ -253,20 +253,20 @@ Some open points in the records mention damage, illegibility or a text-layer pro
 | 1.12.487 | Grossberg 1994 | Symbols damaged in Fig. 1, 27 and 28 captions; page-image coverage of PDF 39 to 57 not established. | The other 14 pages of PDF 39 to 57 have no named image view. |
 | 1.12.494 | Grossberg 1996 | Formula for Δt not printed; described in words. Which peak is used when two are near is unclear. | Not settled. |
 | 1.12.497 | Hartley 1996 | Connection strengths in Fig. 11 are box sizes with no printed values. | No values available. |
-| 1.12.503 | Douglas and Martin 2004 | Absence of equations on some pages rests on the text layer. | Rendered pages 13, 14 and 19 checked. |
+| 1.12.503 | Douglas and Martin 2004 | The absence of equations was first read from the text layer. | Every content page, 1 to 24, viewed as a page image; page 25 viewed in the second Codex pass. |
 | 1.12.504 | Bastos et al. 2012 | Equations (1) and (2) damaged in the text extraction. | Transcribed from the page image. |
-| 1.12.507 | Doerig 2019 | Normalization of the threshold integral not stated; the phrase "absolute difference" not confirmed. | Not settled. |
-| 1.12.508 | Bornet 2021 | Appendices S2 and S5 not in the text, so the Laminart and Popcode values could not be checked. | Not settled. |
+| 1.12.507 | Doerig 2019 | Normalization of the threshold integral not stated; the phrase "absolute difference" not confirmed. | The integral is printed and read on the page image (p. 7). Its normalization and the phrase remain not settled. |
+| 1.12.508 | Bornet 2021 | Appendices S2 (Popcode), S5 (Laminart) and S7 (Popart) not in the text, so those constants could not be checked. | Not settled. |
 | 1.12.512 | Lee 2003 | Normalizer in the second pairwise potential prints as Z(v_v1, x_v4); the extraction cannot settle the subscript. Values from Figs 4, 7 and 8 approximate. | Not settled. |
 | 1.12.527 | Grossberg 2015 | Object order in Fig. 9 not checked; attended shapes not matched to names. | Not settled. |
-| 1.12.534 | van Bergen 2020 | Pages 14 to 18 not viewed; reference list damaged. | Not settled for those pages. |
+| 1.12.534 | van Bergen 2020 | Pages 14 and 15 not viewed; reference list damaged in the text layer. | Not settled for pages 14 and 15; pages 16 and 17 print the references once each. |
 | 1.12.537 | Kogo 2010 | Qualitative lightness outputs are images with no text layer. | Not checked against the text. |
 | 1.12.557 | Letters, Nature 1998 | Letter 3 truncated mid-Results; methods, discussion and references absent. | Absent from the copy used. |
-| 1.12.560 | Chen 2014 | Fig. 7D change of about 2.5 to 3 × 10^-3 read from the figure only. | Not confirmed by the text. |
-| 1.12.577 | Grossberg 1999 | Fig. 6 panels (a) and (b) use different units (subject sensitivity and model S), so agreement cannot be read directly; a to e are flash conditions on the axis. | Not settled. |
+| 1.12.560 | Chen 2014 | Fig. 7D change of about 2.5 to 3 × 10^-3 read from the figure only. | Read from the PDF p. 9 image; approximate. |
+| 1.12.577 | Grossberg 1999 | Fig. 6 panels (a) and (b) use different scales (subject sensitivity and model S; the paper names no units), so agreement cannot be read directly; a to e are flash conditions on the axis. | Not settled; readings from the PDF p. 37 image are approximate. |
 | 1.12.468 | Page 1994 | Equations and tables read from page images; text duplicated. | Page images. |
 | 1.12.446 | Kapadia et al. 1995 | 230 percent median not found by search in the text layer. | Printed on PDF p. 3 (page image). |
 | 1.89.18 | Grossberg 1987 | Summation index A7 not legible at 300 dpi. | Taken as the sum over m of I_m. |
-| 1.89.24 | Carpenter 2003 | Upper bound of the p range is an unrendered glyph on PDF p. 3; the text layer cuts off the CAM limit. | Not settled. |
+| 1.89.24 | Carpenter 2003 | Upper bounds of the alpha and p ranges are unrendered glyphs on PDF p. 3; the text layer cuts off the CAM limit, which reads WTA on the page. | Bounds not settled; CAM limit read from the page image. |
 
 One further figure-level point is left out of the table: Mundhenk 2005 (1.12.488) has kernel slice shapes in Fig. 5 that cannot be read from the text.

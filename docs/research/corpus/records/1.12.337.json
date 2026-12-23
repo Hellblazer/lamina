@@ -21,7 +21,7 @@
     "hyperacuity",
     "double-opponent"
   ],
-  "summary": "A monocular theory of how form, color and brightness percepts are built, the first half of a two-part pair whose second part is binocular. It proposes a Boundary Contour System of invisible, oriented, cooperative-competitive boundaries, built from oriented masks, an OC filter, two competitive stages and a bipole cooperative loop. It also proposes a Feature Contour System that discounts the illuminant and fills in color and brightness within compartments the boundaries define. The paper applies this architecture to many phenomena, including illusory contours, neon spreading, tissue contrast, hyperacuity, metacontrast and motion segmentation, and argues that boundaries become visible by separating filling-in domains. It has no numbered equations and no printed fitted parameters. Four figures show model outputs on schematic inputs, and the rest is interpretation of earlier data.",
+  "summary": "A monocular theory of how form, color and brightness percepts are built, the first half of a two-part pair whose second part is binocular. It proposes a Boundary Contour System of invisible, oriented, cooperative-competitive boundaries, built from oriented masks, an OC filter, two competitive stages and a bipole cooperative loop. It also proposes a Feature Contour System that discounts the illuminant and fills in color and brightness within compartments the boundaries define. The paper applies this architecture to many phenomena, including illusory contours, neon spreading, tissue contrast, hyperacuity, metacontrast and motion segmentation, and argues that boundaries become visible by separating filling-in domains. It has no numbered equations, and its few printed numbers are figure geometry. Four figures show model outputs on schematic inputs, and the rest is interpretation of earlier data.",
   "named_models": [
     "Boundary Contour System (BCS)",
     "Feature Contour System (FCS)",
@@ -56,6 +56,8 @@
       "threshold values",
       "mask size of the first competitive stage and of the CC loop bipoles",
       "Gaussian widths, amplitudes and normalization of the difference-of-Gaussian input masks",
+      "contrast that activates the Figure 7 receptive fields (said to be chosen low enough, no value)",
+      "whether each printed value is fitted or chosen",
       "filling-in attenuation rate",
       "integration step size"
     ],
@@ -70,25 +72,25 @@
     {
       "name": "Figure 7 oriented-mask field response to a line end",
       "figure": "Figure 7 (p. 9)",
-      "shows": "Response of an oriented-mask field to a black vertical line end on white; strong vertical responses along the line sides and very small responses near the end. Reprinted from Grossberg and Mingolla (1985b).",
+      "shows": "Response of an oriented-mask field to a black vertical line end on white, at a contrast chosen low enough to activate the fields (no value printed); strong vertical responses along the line sides and very small responses near the end. Reprinted from Grossberg and Mingolla (1985b).",
       "inputs_printed": true
     },
     {
       "name": "Figure 8 second-stage end cuts",
       "figure": "Figure 8 (p. 9)",
-      "shows": "Output of the second competitive stage on the Figure 7 input, with horizontal end-cut activations at line ends. Reprinted from the same 1985 publication.",
+      "shows": "Output of the second competitive stage on the Figure 7 input, with horizontal end-cut activations at line ends, read as hyperacuity in Section 30 (p. 23). Reprinted from the same 1985 publication.",
       "inputs_printed": true
     },
     {
       "name": "Figure 13 CC loop time course",
       "figure": "Figure 13 (p. 13)",
-      "shows": "Second-stage y field at six successive times on two noisy vertical inducers and an intervening horizontal element: transient horizontal end cuts, then a sharp vertical boundary formed by bisection until connected.",
+      "shows": "Second-stage y field at six successive times on two noisy vertical inducers and an intervening horizontal element: transient almost horizontal end cuts, then attenuation of all nonvertical elements as a sharp vertical boundary completes by spatially discontinuous bisection until connected. A model time course, not a data fit.",
       "inputs_printed": true
     },
     {
       "name": "Figure 14 textural grouping",
       "figure": "Figure 14 (p. 14)",
-      "shows": "Second-stage equilibrium activities for nine vertical line clusters in eight arrangements (panels a to h), covering colinearity, aligned line ends, broken symmetry, and diagonal bands emerging without diagonal inputs. Reprinted from Grossberg and Mingolla (1986 proceedings); the caption calls it a computer simulation, with no method or step size given.",
+      "shows": "Nine vertical line clusters in eight arrangements (panels a to h), covering colinearity, aligned line ends, broken symmetry, and diagonal bands emerging without diagonal inputs. Panels b, d, f and h show second-stage equilibrium activities; panels a, c, e and g show the activations that feed the CC loop. The gated dipole circuit of Figure 15 generated the output (p. 15). Reprinted from Grossberg and Mingolla (1986 proceedings); the caption calls it a computer simulation, with no method or step size given.",
       "inputs_printed": true
     }
   ],
@@ -172,7 +174,9 @@
     "The exact role of FIG and FIB signals in the monocular syncytia versus the binocular syncytium is described but not quantified.",
     "No simulation of the psychophysical stimuli is reported; the cited simulations are not run here.",
     "The Tansley et al. (1983) edge magnitude is given in words only, as log10 of the difference, with no formula (p. 25).",
-    "Figure 14: the prose cites Grossberg and Mingolla (1985b) while the caption cites the 1986 proceedings."
+    "Figure 14: the prose cites Grossberg and Mingolla (1985b) while the caption cites the 1986 proceedings.",
+    "Whether the cited Grossberg and Mingolla (1985a, 1985b) and Cohen and Grossberg (1984a) works supply the missing dynamics and parameters is not stated (Sections 6, 24, 30).",
+    "The syncytial coupling may be axo-axonal rather than soma-soma; the paper first speculated on dendrodendritic coupling and says the formal model would not change either way (p. 21)."
   ],
   "lamina": [
     {"area": "kernel", "how": "The first competitive stage is a shunting on-center off-surround (p. 25), and the paper gives a difference-of-Gaussian computation for the elongated input masks (Section 30, p. 23), but no kernel equation is printed."},

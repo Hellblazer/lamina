@@ -41,7 +41,7 @@
     },
     {
       "name": "winner-take-all coding",
-      "what_it_does": "Codes the output as a single winning class during training and testing; the paper says WTA variants show consistent deficits in labeling accuracy and post-processing adjustment.",
+      "what_it_does": "Codes the output as a single winning class during training and testing; the paper states that ARTMAP variants with WTA coding and discrete target class predictions have shown consistent deficits in labeling accuracy and post-processing adjustment.",
       "page": 2
     },
     {
@@ -90,7 +90,7 @@
   ],
   "data_explained": [
     {
-      "finding": "WTA ARTMAP variants show consistent deficits in labeling accuracy and post-processing adjustment",
+      "finding": "ARTMAP variants with WTA coding and discrete target class predictions show consistent deficits in labeling accuracy and post-processing adjustment (stated, no data given)",
       "source_cited": null
     },
     {

@@ -50,14 +50,16 @@
     {"name": "Attention spreading along a traced curve", "figure": "Figure 7", "shows": "Enhancement starts about 200 ms after the initial burst and later for distal segments. Panel c is a model simulation reproduced from Grossberg and Raizada [48]. Reproduced after Roelfsema et al. 1998.", "inputs_printed": true},
     {"name": "Orientation contrast and texture surround suppression", "figure": "Figure 8", "shows": "Both texture surrounds suppress the response relative to an isolated-bar control; the orthogonal surround suppresses less. Panel e is reproduced from Raizada and Grossberg [79]. Reproduced after Knierim and Van Essen 1992.", "inputs_printed": false},
     {"name": "Layer 6 to 4 developmental simulation (Grossberg and Williamson [51])", "figure": null, "shows": "An approximate excitation-inhibition balance is needed for stable development of interlaminar layer 6-to-4 connections. Cited only; no figure in this text.", "inputs_printed": null},
-    {"name": "Section 9 developmental and perceptual simulations (ref [44] and earlier model)", "figure": null, "shows": "Ref [44]: certain input patterns make illusory contours in V1 and V2; more widely separated inducers make them in V2 but not V1. Earlier model also simulated cat and ferret development, tree shrew projection and macaque point-spread, and illusory-contour strength and density. Cited only; no figures.", "inputs_printed": null}
+    {"name": "Section 9 developmental and perceptual simulations (ref [44] and earlier model)", "figure": null, "shows": "Ref [44]: certain input patterns make illusory contours in V1 and V2; more widely separated inducers make them in V2 but not V1. Earlier model also simulated cat and ferret development, tree shrew projection and macaque point-spread, and illusory-contour strength and density. Cited only; no figures.", "inputs_printed": null},
+    {"name": "Low-contrast attentional enhancement (De Weerd et al. [18] data)", "figure": null, "shows": "Attentional enhancement is stronger for low-contrast stimuli. Raizada and Grossberg [79] simulated these data (Section 10, p. 11). No figure in this text.", "inputs_printed": null}
   ],
   "data_explained": [
     {"finding": "Attention protects a target from distractor competition", "source_cited": "Reynolds, Chelazzi and Desimone 1999"},
     {"finding": "Flankers facilitate weak targets and suppress strong ones (collinear facilitation and suppression)", "source_cited": "Polat et al. 1998"},
     {"finding": "Attention spreads along a traced curve in V1, starting about 200 ms after the initial burst", "source_cited": "Roelfsema et al. 1998"},
     {"finding": "Orientation contrast and texture surround suppression", "source_cited": "Knierim and Van Essen 1992"},
-    {"finding": "Cat striate projection range and ferret orientation bias as functions of age; illusory-contour strength vs support ratio and density", "source_cited": "refs [28], [85], [87], [61] as cited in Section 9"}
+    {"finding": "Cat striate projection range and ferret orientation bias as functions of age; illusory-contour strength vs support ratio and density", "source_cited": "refs [28], [85], [87], [61] as cited in Section 9"},
+    {"finding": "Attentional enhancement is stronger for low-contrast stimuli", "source_cited": "De Weerd et al. [18], simulated by Raizada and Grossberg [79]"}
   ],
   "port": {
     "verdict": "not-a-model",
@@ -76,6 +78,7 @@
     {"work": "Grossberg 1999", "relation": "uses"},
     {"work": "Grossberg and Raizada 2000", "relation": "uses"},
     {"work": "Grossberg and Williamson 2001", "relation": "uses"},
+    {"work": "Raizada and Grossberg 2001", "relation": "uses"},
     {"work": "Carpenter and Grossberg 1991", "relation": "uses"},
     {"work": "Neumann and Sepp 1999", "relation": "compares"},
     {"work": "Finkel and Edelman 1989", "relation": "compares"},
@@ -101,7 +104,7 @@
   "limits_stated": [
     "Only the interblob boundary stream is discussed; surface brightness and color (blob stream) are not treated.",
     "Boundary groupings within the interblob stream are predicted, without surface featural information, to be invisible or amodal.",
-    "Figure-ground relations between multiple objects and depth are not yet modeled (Section 9).",
+    "The model has not yet been developed to explain how laminar circuits organize perception of objects in depth or figure-ground relations between multiple objects (Section 9, p. 9).",
     "Transient and moving stimuli that attract attention (the dorsal where stream) are not modeled.",
     "Context-dependent persistence can interfere with synchrony.",
     "Synchronous activation of an object by attention is not necessary in all cases (Fig. 7)."

@@ -7,7 +7,7 @@
  "year": 2013,
  "venue": "Behavioral and Brain Sciences, 36(3)",
  "kind": "theory-no-equations",
- "verdict_note": "Clark proposes mechanisms (explaining away, duplex architecture, precision weighting) and prints no model equations on any page (note, Equations section, p. 1 to 64 with the page log as corrected in Adjudicated fixes 1), so kind is theory-no-equations and the port verdict stays not-a-model.",
+ "verdict_note": "Clark proposes mechanisms (explaining away, duplex architecture, precision weighting) and prints no model equations on any of the 73 pages (note, Equations section: none printed, and no equation tag in the indexed text), so kind is theory-no-equations and the port verdict stays not-a-model.",
  "family": [
   "attention-and-search",
   "laminar-vision",
@@ -114,7 +114,7 @@
   "has_appendix_of_equations": false
  },
  "parameters": {
-  "printed_count": 0,
+  "printed_count": 5,
   "not_printed": [
    "integration step size",
    "gain on error units",
@@ -170,6 +170,84 @@
    "figure": "Figure 1, p. 36",
    "shows": "Average lifetime fitness against switch point rule at fixed inputs: rises, peaks at about 64 near rule 57, falls to about 61 at rule 100 (read from the figure, approximate). Analytic solution, no sweep.",
    "inputs_printed": true
+  },
+  {
+   "name": "C1, Olshausen and Field (1996) sparse generative filters, reported by Trappenberg and Hollensen (p. 52)",
+   "figure": null,
+   "shows": "Sparse generative reconstruction gives filters that resemble receptive fields; principal-component filters on natural photographs do not.",
+   "inputs_printed": false
+  },
+  {
+   "name": "C2, Lee et al. (2008) sparse hierarchical RBM, reported by Trappenberg and Hollensen (p. 53)",
+   "figure": null,
+   "shows": "V1- and V2-like features from a sparse hierarchical Restricted Boltzmann Machine.",
+   "inputs_printed": false
+  },
+  {
+   "name": "C3, Hollensen and Trappenberg (2011) lateral inhibition, reported by Trappenberg and Hollensen (p. 53)",
+   "figure": null,
+   "shows": "Lateral inhibition implements sparseness, with topographic representations.",
+   "inputs_printed": false
+  },
+  {
+   "name": "C4, Feldman (2010) spatial-attention simulation (cited p. 27)",
+   "figure": null,
+   "shows": "Precision-weighted prediction error gives large bottom-up responses to expected, attended stimuli.",
+   "inputs_printed": false
+  },
+  {
+   "name": "C5, Feldman and Friston (2010) Posner spatial-cueing model (cited p. 58)",
+   "figure": null,
+   "shows": "Precision-modulated prediction error is reported to reproduce ERP and psychophysical responses in the Posner paradigm.",
+   "inputs_printed": false
+  },
+  {
+   "name": "C6, Jiang et al. (2012) ventral-stream model (cited p. 31)",
+   "figure": null,
+   "shows": "Ventral-stream population responses reproduced as summed prediction and prediction-error activity.",
+   "inputs_printed": false
+  },
+  {
+   "name": "C7, Wacongne et al. (2012) auditory model (cited p. 31)",
+   "figure": null,
+   "shows": "A range of auditory EEG responses, with coexisting prediction and prediction-error neurons.",
+   "inputs_printed": false
+  },
+  {
+   "name": "C8, Friston and Kiebel (2009) birdsong model (cited p. 59)",
+   "figure": null,
+   "shows": "Learning of a generative model across time scales, cited as an example; no inputs or results given.",
+   "inputs_printed": false
+  },
+  {
+   "name": "C9, Friston et al. (2012) mutual-information example (cited p. 62)",
+   "figure": null,
+   "shows": "Worked example that the free-energy principle subsumes the mutual-information approach; no inputs or results given.",
+   "inputs_printed": false
+  },
+  {
+   "name": "C10, Reichert et al. (2010) Deep Boltzmann Machine (cited p. 57)",
+   "figure": null,
+   "shows": "Hallucinations emerge from a hierarchical generative model with homeostatic regulation; Clark reports this qualitatively, with no quantitative results.",
+   "inputs_printed": false
+  },
+  {
+   "name": "C11, Ay et al. (2008) action controllers (cited p. 40)",
+   "figure": null,
+   "shows": "Controllers adjusted to maximise mutual information between states, from which complex behaviours emerge.",
+   "inputs_printed": false
+  },
+  {
+   "name": "C12, Saxe et al. (2011) sparse generative models (cited p. 53)",
+   "figure": null,
+   "shows": "Generative models with a sparseness constraint reproduce receptive fields resembling simple cells.",
+   "inputs_printed": false
+  },
+  {
+   "name": "C13, Hinton and Nair (2006) acquired generative model (cited p. 56)",
+   "figure": null,
+   "shows": "A complex acquired generative model that performs handwritten-digit recognition.",
+   "inputs_printed": false
   }
  ],
  "data_explained": [
@@ -228,6 +306,7 @@
    "No equation is printed on any content page, so neither the coupling of representation and error units nor the learning rule can be written down from the paper",
    "No layer sizes, gains, weights or time constants are printed",
    "No integrator, time step, solver or convergence criterion is stated",
+   "The Switch Point Theorem expression is not printed; only the Figure 1 inputs are, so the analytic curve cannot be checked against a formula",
    "No numerical mapping from precision to gain; precision is named as inverse variance only",
    "The hyperprior is named as unimodal but has no parameterisation",
    "Learning is described in words only (reduction of prediction error across the cascade; anti-Hebbian retinal learning)"
@@ -356,7 +435,7 @@
  ],
  "lamina": {
   "kernel": "none; the shunting rate and signal functions are not written in the paper",
-  "pathway": "partly: precision as a multiplicative gain on error units (p. 27, Bowman et al.) and the habituative-style anti-Hebbian retinal suppression (p. 4) are named, with no term or constant given",
+  "pathway": "partly: precision as a multiplicative gain on error units (p. 27, Bowman et al.) and anti-Hebbian feedforward suppression in the retina (p. 4) are named, with no term or constant given",
   "layer": "partly: superficial pyramidal cells as error units and deep pyramidal cells as representation units (p. 8, after Friston 2005), and Keller et al. (2012) putative error neurons in layers 2/3 (pp. 30 to 31, 55); the paper names layers but gives no layer model",
   "cartword": "none",
   "listparse": "none",
@@ -368,7 +447,7 @@
   "learning": "partly: learning is named in words only, as reducing prediction error across the cascade (p. 4) and as empirical Bayes (p. 16); no learning law is written"
  },
  "note_quality": {
-  "verification_verdict": "metadata-wrong, text good (the note's Index quality section); audits A and B, the merge check and the Codex reconciliation were applied, and adjudicated fix 1 corrected an unsupported image-view claim",
+  "verification_verdict": "metadata-wrong, text good (the note's Index quality section); audits A and B, the merge check and both Codex reconciliation passes were applied; adjudicated fix 1 corrected an unsupported image-view claim",
   "sections_flagged_uncertain": [
    "Uncertain",
    "Index quality (journal page range and bibliographic metadata)",

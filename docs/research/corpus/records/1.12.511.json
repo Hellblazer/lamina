@@ -138,6 +138,14 @@
    "relation": "uses"
   },
   {
+   "work": "Kato et al. 1978",
+   "relation": "uses"
+  },
+  {
+   "work": "Roelfsema et al. 1998",
+   "relation": "uses"
+  },
+  {
    "work": "Chen et al. 2014",
    "relation": "compares"
   },
@@ -181,7 +189,7 @@
    "page": null
   },
   {
-   "claim": "Boundary detection, region filling and ground suppression depend on SOM and VIP interneuron circuits at successive times; this is speculation.",
+   "claim": "Speculatively, boundary detection depends on SOM interneurons, region filling on a later top-down input to VIP neurons, and ground suppression on an even later top-down input to SOM cells; this is labelled speculation.",
    "page": "PDF p. 12"
   }
  ],
@@ -191,7 +199,8 @@
   "The CSD laminar profiles are differences between conditions, so the opposite reading (background sources in layers 1, 2 and 5 with a sink in layer 6) is not excluded.",
   "The distribution of attention was not explicitly tested; suppression may reflect attention shifting away from the ground, though it is present in the first epoch.",
   "The recorded signal is MUA, which pools the spikes of several single units within about 150 micrometres of the electrode tip.",
-  "Covert eye-movement planning in the first epoch cannot be entirely ruled out."
+  "Covert eye-movement planning in the first epoch cannot be entirely ruled out.",
+  "The RF transitions differ between the two epochs (gray screen to texture, then texture to texture), which the authors caution about when comparing epochs."
  ],
  "open_points": [
   "The meanings of c and d in f(t) are given only as the non-dissipating and dissipating component; the pairing is inferred from word order.",

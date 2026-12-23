@@ -32,7 +32,7 @@
   "sacccart",
   "conscious-resonance"
  ],
- "summary": "A review by Grossberg of the Adaptive Resonance Theory program and its laminar extensions. It argues that attention is an emergent property of interacting networks, that prototype, boundary, surface, spatial and motor attention are mechanistically distinct, and that conscious states are attentive resonant states. It presents three equations (short-term shunting, medium-term habituative transmitter, gated long-term memory) as building blocks and reviews the ART Matching Rule, hypothesis testing, vigilance, match tracking, ARTMAP, and the LAMINART, SMART, SACCART, ARTSCAN, 3D FORMOTION, ViSTARS, TELOS and GridPlaceMap models. It reports no new simulations or numerical results; its figures summarize cited work.",
+ "summary": "A review by Grossberg of the Adaptive Resonance Theory program and its laminar extensions. It argues that attention is an emergent property of interacting networks, that prototype, boundary and surface attention replace the classical object and spatial concepts, and that conscious states are attentive resonant states. It presents three equations (short-term shunting, medium-term habituative transmitter, gated long-term memory) as building blocks and reviews the ART Matching Rule, hypothesis testing, vigilance, match tracking, ARTMAP, and the LAMINART, SMART, SACCART, ARTSCAN, 3D FORMOTION, ViSTARS, TELOS and GridPlaceMap models. It reports no new simulations or numerical results; its figures summarize cited work.",
  "named_models": [
   "Adaptive Resonance Theory (ART)",
   "ART Matching Rule",
@@ -118,7 +118,7 @@
   },
   {
    "name": "Gamma and beta oscillations (SMART)",
-   "what_it_does": "A good attentive match gives fast gamma oscillations supporting prototype attention and STDP; a large mismatch gives slower beta oscillations.",
+   "what_it_does": "A good enough attentive match may lead to fast gamma oscillations supporting prototype attention and STDP; a big enough mismatch may generate slower beta oscillations.",
    "page": 26
   },
   {
@@ -128,7 +128,7 @@
   },
   {
    "name": "SC burst and buildup cells (SACCART)",
-   "what_it_does": "Visual, auditory and planned targets are combined in a retinotopic motor error map; agreeing targets resonate and drive map learning.",
+   "what_it_does": "Visual, auditory and planned targets are combined in a retinotopic motor error map; agreeing targets resonate and drive map learning, while disagreeing targets suppress inappropriate learning.",
    "page": 28
   }
  ],
@@ -189,6 +189,12 @@
    "inputs_printed": false
   },
   {
+   "name": "Spread of surface and boundary attention from a cue at one end of an object (Grossberg and Raizada [179])",
+   "figure": null,
+   "shows": "Reported by the review as simulating spread of surface and boundary attention from a cue at one end of an object to the other end. The reaction-time consequence for a target at the far end is the review's own argument, not stated as simulated by [179].",
+   "inputs_printed": false
+  },
+  {
    "name": "Normalization model of attention and dARTEX texture segmentation",
    "figure": null,
    "shows": "The normalization model simulates several attention experiments with one equation; dARTEX uses the same equation to simulate orientation-based texture segmentation data of Ben-Shahar and Zucker. Individual experiments are not named.",
@@ -203,13 +209,13 @@
   {
    "name": "SMART gamma and beta oscillation dynamics",
    "figure": "Fig. 36",
-   "shows": "Gamma for good attentive match, beta for large mismatch, with STDP (cited simulation; prose only).",
+   "shows": "Gamma may follow a good enough attentive match and beta a big enough mismatch, with STDP (cited simulation; prose only).",
    "inputs_printed": false
   },
   {
    "name": "SACCART burst and buildup cell dynamics",
    "figure": "Figs. 38-40",
-   "shows": "Burst cells respond when planned and reactive cues differ; buildup cells start at the chosen position and spread toward the fovea. Compared with SC burst and buildup data.",
+   "shows": "Burst cells give bursts that decay as the next saccade is chosen; buildup cells start at the chosen position and spread toward the fovea. Differing planned and reactive cues reset burst cells, and agreeing cues resonate with buildup cells. Compared with SC burst and buildup data.",
    "inputs_printed": false
   },
   {
@@ -221,13 +227,13 @@
   {
    "name": "TELOS macrocircuit",
    "figure": "Fig. 41",
-   "shows": "Basal ganglia and saccade selection; learns IF-THEN rules in five simulated primate tasks. Qualitative results only.",
+   "shows": "Basal ganglia and saccade selection; the basal ganglia decide which plan to execute and send a disinhibitory gating signal that lets thalamic activation excite FEF layer Vb output cells. Learns IF-THEN rules in five simulated primate tasks. Qualitative results only.",
    "inputs_printed": false
   },
   {
    "name": "GridPlaceMap macrocircuit",
    "figure": "Fig. 42",
-   "shows": "Hippocampal place-field stability with spatial context; driven by head-velocity and linear-velocity path integration; qualitative results only.",
+   "shows": "Hippocampal place-field stability with spatial context; driven by angular head velocity and linear-velocity path integration; stripe, grid and place layers learn through self-organizing maps. Qualitative results only.",
    "inputs_printed": false
   }
  ],

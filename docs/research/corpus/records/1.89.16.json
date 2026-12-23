@@ -106,9 +106,8 @@
   "has_appendix_of_equations": null
  },
  "parameters": {
-  "printed_count": 21,
+  "printed_count": 22,
   "not_printed": [
-   "alpha for FasArt (not used in FasArt)",
    "rho_ab for FasArt",
    "beta^c for the experiments",
    "initial values of w_ji, w^c_ji and c_ji for a newly committed unit",
@@ -140,7 +139,7 @@
   {
    "name": "benchmark with noise",
    "figure": "Figs. 8 and 9; Table 4 (p. 15)",
-   "shows": "Errors on the learning set, on noise-free targets at the learning inputs, and on the test set. Fuzzy ARTMAP test RMS rises to 0.0302 from 0.0074 without noise; FasBack 284 categories and test RMS 0.0078.",
+   "shows": "Errors on the learning set, on noise-free targets at the learning inputs, and on the test set. Fuzzy ARTMAP test RMS rises to 0.0302 from 0.0074 without noise; FasBack 284 categories and test RMS 0.0078. The test set is 1000 non-noisy patterns (p. 13).",
    "inputs_printed": true
   },
   {
@@ -152,7 +151,7 @@
   {
    "name": "FasBack at lower vigilance",
    "figure": "Table 6 (p. 16)",
-   "shows": "FasBack on 1000 noisy patterns with 88 F2a and 15 F2b units and test RMS 0.0098; the paper gives no explanation for the lower counts.",
+   "shows": "FasBack on 1000 noisy patterns with 88 F2a and 15 F2b units and test RMS 0.0098; the settings are the standard FasBack settings (p. 12), and the paper gives no other explanation for the lower counts.",
    "inputs_printed": true
   },
   {
@@ -179,11 +178,14 @@
    "beta^c for the experiments is not printed.",
    "Stopping rule, number of passes, presentation order and tie-breaking are not printed.",
    "Eq. (10) prints e_ji in its first branch (p. 6) and Table 7 prints c_ji (p. 17); the paper does not say which is meant.",
+   "Eq. (12) defines c_km only as \"the point where eta^b_R1 is maximum in dimension m\" (p. 6), which the paper does not elaborate.",
+   "Eq. (19) prints no lower limit on the l sum (p. 8).",
    "The text (p. 6) says a larger gamma widens the support, but eq. (10) as printed narrows it.",
    "Eq. (22) second-branch baseline 2 is read as a square by analogy; the paper does not print it as an exponent."
   ],
   "what_a_port_needs_from_elsewhere": [
-   "The initial values of a new unit, the beta^c value and the stopping rule, which the note says are on no page; the note names no source that supplies them."
+   "The initial values of a new unit, the beta^c value and the stopping rule, which the note says are on no page; the note names no source that supplies them.",
+   "The Fuzzy ARTMAP and PROBART rows of Tables 3 to 5, which the paper takes from Marriott and Harrison (1995) and does not rerun (pp. 12 to 16)."
   ]
  },
  "builds_on": [
@@ -262,7 +264,8 @@
  ],
  "predecessor_needed_for_equations": [
   "Carpenter et al. (1991, Fuzzy ART; 1992, Fuzzy ARTMAP): the paper keeps the ART choice, reset and match rules and inter-ART reset from these (eqs. 2 to 8, pp. 4 to 5).",
-  "Marriott and Harrison (1995): source of the Fuzzy ARTMAP and PROBART parameters and results (p. 12; Tables 3 to 5)."
+  "Marriott and Harrison (1995): source of the Fuzzy ARTMAP and PROBART parameters and results (p. 12; Tables 3 to 5).",
+  "Wang (1994): cited for the centre-average defuzzification (eq. 12, p. 6) and the gradient method (eq. 15, p. 8)."
  ],
  "key_claims": [
   {
@@ -311,7 +314,7 @@
   },
   {
    "area": "learning",
-   "how": "The fast-learning rule for new units (beta = 1, p. 7) and the inter-ART map set by W^ab = X^ab (p. 5) are ART-style instar-type learning laws; the paper names no outstar."
+   "how": "The fast-learning rule for new units (beta = 1, p. 7) and the inter-ART map set by W^ab = X^ab (p. 5) are the Fuzzy ARTMAP learning rules, kept here. The paper does not name instar or outstar learning; calling the map an outstar-like association is the note's analogy."
   },
   {
    "area": "pathway",
@@ -327,7 +330,7 @@
   }
  ],
  "note_quality": {
-  "verification_verdict": "The note records no single overall verdict. It records Audit A (text layer plus all 19 page images, with change counts), Audit B (prose pass over 135 sentences, 21 corrected) and two Codex reconciliation passes. The second pass corrected an eq. (10) reading that the first pass had marked as matching.",
+  "verification_verdict": "The note records no single overall verdict. It records Audit A (text layer plus all 19 page images, with change counts), Audit B (prose pass over 135 sentences, 21 corrected) and three Codex reconciliation passes. The second pass corrected an eq. (10) reading that the first pass had marked as matching; the third pass corrected the apex reading and the Tables 3 to 5 sentence.",
   "sections_flagged_uncertain": [
    "Equations: eq. (10) e_ji vs c_ji, eq. (12) c_km definition, eq. (19) sum limit, eq. (22) baseline 2",
    "Architecture: gamma direction (p. 6 text vs eq. 10) and the Fig. 3 label",

@@ -18,7 +18,7 @@
     {"name": "Bipole boundary grouping", "what_it_does": "Horizontal grouping in layers 2/3 of V1 and V2, using 2-against-1 excitation and recurrent inhibition.", "page": "Sec. 2.2, 5.4"},
     {"name": "Binocular fusion in layer 3B", "what_it_does": "Fuses binocular inputs between layers 4 and 2/3 through a balance of excitation and recurrent inhibition, 2 against 1.", "page": "Sec. 5.2, Fig. 12"},
     {"name": "Layer 5-to-6 horizontal closure", "what_it_does": "Feeds layer 2/3A feedback to layer 6 monocular sources.", "page": "Sec. 5.3, Fig. 12"},
-    {"name": "Volitional gating by the basal ganglia", "what_it_does": "A proposed volitional signal weakens the off-surround so that the modulatory on-center becomes driving.", "page": "Sec. 3.7"},
+    {"name": "Volitional gating by the basal ganglia", "what_it_does": "A proposed volitional signal weakens the off-surround so that the modulatory on-center becomes driving.", "page": "Sec. 3.7, Fig. 7"},
     {"name": "Fast feedforward and slow self-normalizing feedback", "what_it_does": "Feedforward processing handles unambiguous input; slower feedback chooses among ambiguous alternatives.", "page": "Sec. 4.7"},
     {"name": "LIST PARSE Item-Order-Rank working memory", "what_it_does": "A nonspecific rehearsal wave makes the most active self-inhibiting chunk fire first, and the next most active chunk follows.", "page": "Sec. 6.1"},
     {"name": "LTM Invariance Principle", "what_it_does": "Storing a new item preserves the ratios of earlier stored activities, so learning a new item does not force forgetting of its substrings.", "page": "Sec. 6.2"},
@@ -30,11 +30,11 @@
   "parameters": {"printed_count": 0, "not_printed": ["kernel weights", "time constants", "rate constants", "step size", "growth-rule constants", "layer 5-to-6 selectivity rule"], "table_page": null},
   "integration": {"method": null, "step": null, "stated_on_page": null},
   "simulations": [
-    {"name": "cARTWORD phonemic restoration", "figure": "Fig. 13", "shows": "Phonemic restoration in conscious speech perception; a schematic of the circuit, not a data plot.", "inputs_printed": null},
+    {"name": "cARTWORD phonemic restoration", "figure": "Fig. 13", "shows": "Phonemic restoration in conscious speech perception: noisy earlier speech sounds are disambiguated by later context and heard in forward temporal order (p. 15); a schematic of the circuit, not a data plot.", "inputs_printed": null},
     {"name": "Masking Field list chunk learning", "figure": "Fig. 14", "shows": "Learning of list chunks in a Masking Field; a schematic, not a data plot.", "inputs_printed": null},
     {"name": "LIST PARSE serial recall and speech perception", "figure": null, "shows": "Cited as simulating psychophysical speech perception, immediate and delayed serial recall, and motor and saccade sequences; not shown here.", "inputs_printed": null},
-    {"name": "3D FORMOTION", "figure": null, "shows": "Fusion of form and motion in MT for tracking; cited to earlier articles, not shown here.", "inputs_printed": null},
-    {"name": "3D ARTSCAN Search eye-movement remapping", "figure": null, "shows": "Eye-movement remapping in scanning; cited to McLoughlin and Grossberg (1998) through Grossberg et al. (2015), not shown here.", "inputs_printed": null},
+    {"name": "3D FORMOTION", "figure": null, "shows": "Fusion of form and motion in MT for tracking; the paper's example is an animal moving at variable speeds whose trajectory is intermittently occluded (Sec. 3.4, p. 7); cited to earlier articles, not shown here.", "inputs_printed": null},
+    {"name": "3D ARTSCAN Search eye-movement remapping", "figure": null, "shows": "Eye-movement remapping in scanning, whose attentional shroud in parietal cortex is kept stable by predictive eye-movement signals (Sec. 7, p. 17); cited to McLoughlin and Grossberg (1998) through Grossberg et al. (2015), not shown here.", "inputs_printed": null},
     {"name": "Developmental simulation of layer 2/3 and layer 6-to-4 connections", "figure": null, "shows": "Positionally aligned connections; cited to Grossberg and Williamson (2001) and Grossberg (2003), p. 14.", "inputs_printed": null},
     {"name": "ART simulation of facilitatory on-center effects", "figure": null, "shows": "Facilitatory on-center experiments; the paper says ART explains and simulates them, p. 8.", "inputs_printed": null}
   ],
@@ -99,7 +99,7 @@
     "none": null
   },
   "note_quality": {
-    "verification_verdict": "The note has no single verdict line. Audit A checked 14 absence claims and overturned none. Audit B corrected 6 sentences, cut 1 and added 9. The equation reconciliation found no rows. The Codex reconciliation found 1 disagreement, with the note wrong on it, and 4 corrections to note items, 2 of them material to the Port assessment and Simulations sections.",
+    "verification_verdict": "The note has no single verdict line. Audit A checked 14 absence claims and overturned none. Audit B corrected 6 sentences, cut 1 and added 9. The equation reconciliation found no rows. The first Codex reconciliation found 1 disagreement, with the note wrong on it, and 4 corrections to note items, 2 of them material to the Port assessment and Simulations sections. The second Codex pass found no disagreeing rows, corrected 1 note item (the Fig. 8 reference) and added 3 simulation inputs and mechanisms.",
     "sections_flagged_uncertain": ["Uncertain", "Index quality", "Port assessment (growth-rule constants)"]
   }
 }

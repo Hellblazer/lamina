@@ -2,11 +2,17 @@
   "verdict_note": "Figures 8 and 10 (pp. 9, 11) are the only simulations, and their random input sequences have no printed seed or sample size, while alpha is printed only as approximately 0, so each simulation's inputs and alpha value must be chosen from outside the paper.",
   "tumbler": "1.12.275",
   "title": "Fuzzy ART: Fast stable learning and categorization of analog patterns by an adaptive resonance system",
-  "authors": ["Carpenter, G. A.", "Grossberg, S.", "Rosen, D. B."],
+  "authors": [
+    "Carpenter, G. A.",
+    "Grossberg, S.",
+    "Rosen, D. B."
+  ],
   "year": 1991,
   "venue": "Neural Networks, Vol. 4, pp. 759-771",
   "kind": "model",
-  "family": ["art-unsupervised"],
+  "family": [
+    "art-unsupervised"
+  ],
   "tags": [
     "fuzzy-art",
     "complement-coding",
@@ -22,28 +28,92 @@
     "cluster-unidirectional"
   ],
   "summary": "Fuzzy ART extends ART 1 from binary to analog inputs by replacing the set intersection with the fuzzy AND (componentwise minimum). It adds complement coding, which gives every input the same norm, and fast learning. The paper proves that with complement coding and fast learning each category is a hyperrectangle that grows to at most M(1 - rho), and its weight norm decreases monotonically. In the conservative limit one pass over the inputs gives stable categories. Two simulations on random two-dimensional inputs show eight stable rectangles with complement coding and category proliferation without it. The paper gives no data and runs no simulation of the Moore algorithms.",
-  "named_models": ["Fuzzy ART", "ART 1", "ART 2", "ART 3", "Fuzzy ARTMAP", "ARTMAP", "Cluster Euclidean (Moore 1989)", "Cluster Unidirectional (Moore 1989)"],
+  "named_models": [
+    "Fuzzy ART",
+    "ART 1",
+    "ART 2",
+    "ART 3",
+    "Fuzzy ARTMAP",
+    "ARTMAP",
+    "Cluster Euclidean (Moore 1989)",
+    "Cluster Unidirectional (Moore 1989)"
+  ],
   "mechanisms": [
-    {"name": "complement coding", "what_it_does": "Appends the off-response 1 - a to the input, so every complement-coded input has norm M.", "page": 6},
-    {"name": "fuzzy AND and OR", "what_it_does": "Componentwise minimum (fuzzy AND) and maximum (fuzzy OR) replace set intersection and union.", "page": 6},
-    {"name": "category choice function", "what_it_does": "T_j(I) = |I and w_j| / (alpha + |w_j|); the chosen category is the maximum, with the smallest index on ties.", "page": 6},
-    {"name": "vigilance match and mismatch reset", "what_it_does": "Resonance if |I and w_J| / |I| >= rho; otherwise reset and try the next category.", "page": 6},
-    {"name": "reset of the choice value", "what_it_does": "A reset category's choice value is set to -1 for the rest of the input presentation.", "page": 6},
-    {"name": "learning law", "what_it_does": "w_j(new) = beta (I and w_j(old)) + (1 - beta) w_j(old); fast learning sets beta = 1.", "page": 6},
-    {"name": "fast-commit slow-recode", "what_it_does": "beta = 1 on first commitment of an uncommitted node, beta < 1 afterwards.", "page": 6},
-    {"name": "hyperrectangle category growth", "what_it_does": "With fast learning each category rectangle expands to the smallest rectangle containing the new input, bounded by size M(1 - rho).", "page": 8},
-    {"name": "conservative limit", "what_it_does": "With alpha near 0 and fast learning, one presentation of each input suffices; no weight change or search occurs after it.", "page": 9},
-    {"name": "smallest-rectangle rule", "what_it_does": "When an input lies in several existing rectangles, the smallest is chosen, with no reset and no weight change.", "page": 9},
-    {"name": "choice polygon search", "what_it_does": "Choice polygons P_T(a) define the search; T is decreased until the chosen weight lies on the polygon boundary.", "page": 10}
+    {
+      "name": "complement coding",
+      "what_it_does": "Appends the off-response 1 - a to the input, so every complement-coded input has norm M.",
+      "page": 6
+    },
+    {
+      "name": "fuzzy AND and OR",
+      "what_it_does": "Componentwise minimum (fuzzy AND) and maximum (fuzzy OR) replace set intersection and union.",
+      "page": 6
+    },
+    {
+      "name": "category choice function",
+      "what_it_does": "T_j(I) = |I and w_j| / (alpha + |w_j|); the chosen category is the maximum, with the smallest index on ties.",
+      "page": 6
+    },
+    {
+      "name": "vigilance match and mismatch reset",
+      "what_it_does": "Resonance if |I and w_J| / |I| >= rho; otherwise reset and try the next category.",
+      "page": 6
+    },
+    {
+      "name": "reset of the choice value",
+      "what_it_does": "A reset category's choice value is set to -1 for the rest of the input presentation.",
+      "page": 6
+    },
+    {
+      "name": "learning law",
+      "what_it_does": "w_j(new) = beta (I and w_j(old)) + (1 - beta) w_j(old); fast learning sets beta = 1.",
+      "page": 6
+    },
+    {
+      "name": "fast-commit slow-recode",
+      "what_it_does": "beta = 1 on first commitment of an uncommitted node, beta < 1 afterwards.",
+      "page": 6
+    },
+    {
+      "name": "hyperrectangle category growth",
+      "what_it_does": "With fast learning each category rectangle expands to the smallest rectangle containing the new input, bounded by size M(1 - rho).",
+      "page": 8
+    },
+    {
+      "name": "conservative limit",
+      "what_it_does": "With alpha near 0 and fast learning, one presentation of each input suffices; no weight change or search occurs after it.",
+      "page": 9
+    },
+    {
+      "name": "smallest-rectangle rule",
+      "what_it_does": "When an input lies in several existing rectangles, the smallest is chosen, with no reset and no weight change.",
+      "page": 9
+    },
+    {
+      "name": "choice polygon search",
+      "what_it_does": "Choice polygons P_T(a) define the search; T is decreased until the chosen weight lies on the polygon boundary.",
+      "page": 10
+    }
   ],
   "equations": {
     "numbered_count": 52,
-    "state_variables": ["w_j (LTM weight vector)", "I (complement-coded input)", "T_j (choice value)", "R_j (category rectangle)"],
+    "state_variables": [
+      "w_j (LTM weight vector)",
+      "I (complement-coded input)",
+      "T_j (choice value)",
+      "R_j (category rectangle)"
+    ],
     "has_appendix_of_equations": null
   },
   "parameters": {
-    "printed_count": 6,
-    "not_printed": ["gamma (input norm constant, eq 9)", "theta (Cluster Euclidean threshold, eq 51)", "random seed in Figures 8 and 10", "number of inputs per simulation"],
+    "printed_count": 7,
+    "not_printed": [
+      "gamma (input norm constant, eq 9)",
+      "theta (Cluster Euclidean threshold, eq 51)",
+      "ART 1 positive threshold on top-down LTM traces (Figure 3 caption, p. 4)",
+      "random seed in Figures 8 and 10",
+      "number of inputs per simulation"
+    ],
     "table_page": null
   },
   "integration": {
@@ -55,14 +125,14 @@
     {
       "name": "complement-coded category formation",
       "figure": "Figure 8 (PDF p. 9)",
-      "shows": "Rectangles R_j after each presentation with alpha near 0, beta = 1, rho = .4, M = 2; the square is covered by eight rectangles and categories do not proliferate. A new point rectangle R_2 is established at t = 4.",
-      "inputs_printed": true
+      "shows": "Rectangles R_j after each presentation with alpha near 0, beta = 1, rho = .4, M = 2; the square is covered by eight rectangles and categories do not proliferate. A new point rectangle R_2 is established at t = 4. When an input lies in several rectangles, the smallest is chosen, with no reset or weight change.",
+      "inputs_printed": false
     },
     {
       "name": "same sequence without complement coding",
       "figure": "Figure 10 (PDF p. 11)",
       "shows": "Resonance triangles of each category with the same input sequence; categories proliferate near the origin as the weight norm goes to 0.",
-      "inputs_printed": true
+      "inputs_printed": false
     }
   ],
   "data_explained": [],
@@ -70,27 +140,63 @@
     "verdict": "partly",
     "blockers": [
       "No rule for exhaustion: the paper gives no rule for when every committed category resets and no uncommitted node is left.",
-      "The normalization constant gamma in eq (9) has no printed value (the page gives only gamma > 0)."
+      "The normalization constant gamma in eq (9) has no printed value (the page gives only gamma > 0).",
+      "Zero-norm inputs: normalization (10) cannot be applied to them, and the paper gives no rule for them."
     ],
     "what_a_port_needs_from_elsewhere": [
       "The neural network realization, given in Carpenter, Grossberg & Rosen 1991c and not in this paper."
     ]
   },
   "builds_on": [
-    {"work": "Carpenter & Grossberg 1987a", "relation": "extends"},
-    {"work": "Zadeh 1965", "relation": "uses"},
-    {"work": "Kosko 1986", "relation": "uses"},
-    {"work": "Moore 1989", "relation": "compares"},
-    {"work": "Salzberg 1990", "relation": "compares"},
-    {"work": "Carpenter & Grossberg 1987b", "relation": "compares"}
+    {
+      "work": "Carpenter & Grossberg 1987a",
+      "relation": "extends"
+    },
+    {
+      "work": "Zadeh 1965",
+      "relation": "uses"
+    },
+    {
+      "work": "Kosko 1986",
+      "relation": "uses"
+    },
+    {
+      "work": "Moore 1989",
+      "relation": "compares"
+    },
+    {
+      "work": "Salzberg 1990",
+      "relation": "compares"
+    },
+    {
+      "work": "Carpenter & Grossberg 1987b",
+      "relation": "compares"
+    }
   ],
-  "predecessor_needed_for_equations": ["Carpenter, Grossberg & Rosen 1991c (neural network realization; not in this paper)"],
+  "predecessor_needed_for_equations": [
+    "Carpenter, Grossberg & Rosen 1991c (neural network realization; not in this paper)"
+  ],
   "key_claims": [
-    {"claim": "With complement coding and fast learning, Fuzzy ART forms stable hyperrectangular categories; each grows to at most M(1 - rho) and its weight norm decreases monotonically.", "page": 9},
-    {"claim": "In the conservative limit one pass through the input set suffices, with no reset or further learning on later presentations.", "page": 9},
-    {"claim": "Complement coding prevents the category proliferation that the same learning law causes without it.", "page": 11},
-    {"claim": "Fuzzy ART overcomes the limitations of the Moore clustering algorithms.", "page": 11},
-    {"claim": "The choice, search and learning computations share I and w_j, so Fuzzy ART can be embedded in multilevel Fuzzy ARTMAP systems.", "page": null}
+    {
+      "claim": "With complement coding and fast learning, Fuzzy ART forms stable hyperrectangular categories; each grows to at most M(1 - rho) and its weight norm decreases monotonically.",
+      "page": 9
+    },
+    {
+      "claim": "In the conservative limit one pass through the input set suffices, with no reset or further learning on later presentations.",
+      "page": 9
+    },
+    {
+      "claim": "Complement coding prevents the category proliferation that the same learning law causes without it.",
+      "page": 11
+    },
+    {
+      "claim": "Fuzzy ART overcomes the limitations of the Moore clustering algorithms.",
+      "page": 11
+    },
+    {
+      "claim": "The choice, search and learning computations share I and w_j, so Fuzzy ART can be embedded in multilevel Fuzzy ARTMAP systems.",
+      "page": null
+    }
   ],
   "limits_stated": [
     "The stability result is stated for fast learning with complement coding; the slow-recode case is claimed only by similarity.",
@@ -102,8 +208,7 @@
     "The value of theta (eq 51) is not printed; the paper does not use it in Fuzzy ART.",
     "The rule for exhaustion of uncommitted nodes is not printed for the Fuzzy ART algorithm; the introduction states one for ART generally (page 3).",
     "The random seed and the number of inputs in Figures 8 and 10 are not printed.",
-    "The subscripts of eqs (48) and (49) were hard to tell apart at 200 dpi; both were read as w_j and not checked at 300 dpi.",
-    "The frame numeral 5000 in Figure 10 was not viewed on page 11 in the reconciliation pass."
+    "The subscripts of eqs (48) and (49) were hard to tell apart at 200 dpi; both were read as w_j and not checked at 300 dpi."
   ],
   "lamina": [
     "match: vigilance match (eqs 6, 47) and mismatch reset (eqs 7, 50, reset value -1) are the ART search and reset.",
@@ -112,7 +217,10 @@
     "kernel: none; the paper gives no shunting rate or signal function."
   ],
   "note_quality": {
-    "verification_verdict": "No single verdict recorded; the note records Audit A, Audit B and the Codex reconciliation, with the equation rows and values corrected in each.",
-    "sections_flagged_uncertain": ["Uncertain", "Index quality"]
+    "verification_verdict": "No single verdict recorded; the note records Audit A, Audit B, and the Codex reconciliation in two passes, with the equation rows and values corrected in each.",
+    "sections_flagged_uncertain": [
+      "Uncertain",
+      "Index quality"
+    ]
   }
 }

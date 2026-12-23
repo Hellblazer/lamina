@@ -8,17 +8,17 @@
   "verdict_note": "Table 1 (PDF p. 7) leaves p_i, Sigma_data and mu_data undefined and the iNI variant, reported in every synthetic and real-set comparison, needs them, while Algorithm 1 line 8 (p. 12) conflicts with the batch initialization of Section 4.5 (p. 11), so no reported simulation is fully printed.",
   "family": ["art-unsupervised"],
   "tags": ["icvi", "fuzzy-artmap", "fuzzy-art", "map-field", "cluster-validity-index", "merge-split", "incremental-update", "ini", "dual-vigilance", "fast-commit", "shrinkage", "offline-clustering"],
-  "summary": "iCVI-ARTMAP is an offline incremental clustering model built on fuzzy ARTMAP. It replaces the ARTb module with an incremental cluster validity index (iCVI) that chooses each sample's cluster label, and it caches cluster frequencies, means, compactness and covariances, updated recursively for add, remove, merge, split and no-operation steps. A merge and split heuristic runs once per epoch. Six iCVIs are tested (iNI, iCH, iWB, iXB, iDB, iPBM). On 16 synthetic sets the iNI variant has the lowest average ARI rank (1.78). On four real image sets it is competitive after DynAE or PCA projection. The authors report recursive updates up to two orders of magnitude faster than batch CVI computation. Performance depends on the chosen iCVI.",
+  "summary": "iCVI-ARTMAP is an offline incremental clustering model built on fuzzy ARTMAP. Its ARTb module is replaced by an incremental cluster validity index (iCVI) that chooses each sample's cluster label. Cluster frequencies, means, compactness and covariances are cached and updated recursively for add, remove, merge, split and no-operation steps; a newly split cluster is computed in batch. A merge and split heuristic runs once per epoch. On 16 synthetic sets the iNI variant has the lowest average ARI rank (1.78). On four real image sets it is competitive after DynAE or PCA projection. The authors report recursive updates up to two orders of magnitude faster than batch CVI computation. Performance depends on the chosen iCVI.",
   "named_models": ["iCVI-ARTMAP", "iNI-ARTMAP", "bCVI-ARTMAP", "Fuzzy ART", "Fuzzy ARTMAP", "Dual vigilance fuzzy ART (DVFA)", "DynAE", "k-means", "GMM", "Spectral clustering", "VAT+FA", "VAT+DVFA"],
   "mechanisms": [
     {"name": "Fuzzy ART choice, match and resonance tests", "what_it_does": "Chooses the ARTa winner by choice activation T_j, checks the match M_J against vigilance rho_a, and learns the winner weight with rate beta_a (Eqs 1 to 4).", "page": 5},
     {"name": "ARTMAP map field", "what_it_does": "Many-to-one matrix W^ab from ARTa categories to cluster labels, with its own match test (vigilance rho_ab) and learning rule (Eqs 5 to 7); label is the arg-max of the resonant row (Eq 29).", "page": 5},
     {"name": "Fast commit", "what_it_does": "A new ARTa category takes the input as its weight and a row of ones in the map field; the design has no uncommitted node.", "page": 8},
     {"name": "Incremental cluster validity index assignment", "what_it_does": "Assigns the sample to the cluster whose iCVI value is best when the sample is placed there (one-hot y, Eq 18).", "page": 8},
-    {"name": "Merge and split heuristic", "what_it_does": "Runs once per epoch: merges pairs while the iCVI improves and at least three clusters exist, and splits while fewer than k clusters exist and a split is possible; map field columns are updated by Eqs 19 to 24.", "page": 8},
+    {"name": "Merge and split heuristic", "what_it_does": "Runs once per epoch: merges pairs while at least three clusters exist, stopping when the iCVI for merging any two clusters is worse than before the merge or two clusters remain; splits while fewer than k clusters exist and a split is possible, so reaching k is not guaranteed. Map field columns are updated by Eqs 19 to 24.", "page": 8},
     {"name": "Compactness and mean recursions", "what_it_does": "Crisp compactness and mean updates on adding a sample (Eqs 9 to 15), taken from Moshtaghi et al. (2019) and Brito da Silva et al. (2020).", "page": 6},
-    {"name": "Recursive covariance update", "what_it_does": "Updates the cluster covariance on adding a sample (Eq 16); the first coefficient is printed as (n(t+1) - 2)/(n_i(t+1) - 1), with n not defined in the text.", "page": 6},
-    {"name": "Five-case cached statistic updates", "what_it_does": "Updates frequency, mean, compactness and covariance for add, remove, merge, split and no-operation (Eqs 25 to 28), so the iCVIs are not recomputed from scratch.", "page": 10},
+    {"name": "Recursive covariance update", "what_it_does": "Updates the cluster covariance on adding a sample (Eq 16); the first coefficient is printed as (n(t+1) - 2)/(n_i(t+1) - 1). Page 9 names n a cluster frequency, but the unsubscripted n(t+1) is not identified; the recursion is attributed to [62].", "page": 6},
+    {"name": "Five-case cached statistic updates", "what_it_does": "Updates frequency, mean, compactness and covariance for add, remove, merge, split and no-operation (Eqs 25 to 28), so the iCVIs are not recomputed from scratch; a newly split cluster is the exception and is computed in batch (p. 9).", "page": 10},
     {"name": "Pruning and shrinkage", "what_it_does": "When a sample leaves a category, its weight shrinks to the meet of the samples that remain; empty categories are pruned (Eq 30).", "page": 11}
   ],
   "equations": {
@@ -60,7 +60,7 @@
   "builds_on": [
     {"work": "Carpenter et al. (1991)", "relation": "uses"},
     {"work": "Carpenter et al. (1992)", "relation": "uses"},
-    {"work": "Carpenter and Grossberg (1987)", "relation": "cites-for-equations"},
+    {"work": "Carpenter and Grossberg (1987)", "relation": "uses"},
     {"work": "Moshtaghi et al. (2019)", "relation": "cites-for-equations"},
     {"work": "Brito da Silva et al. (2020)", "relation": "extends"},
     {"work": "Brito da Silva and Wunsch (2017)", "relation": "uses"},
@@ -71,7 +71,11 @@
     {"work": "Lughofer (2008)", "relation": "compares"},
     {"work": "Chenaghlou (2019)", "relation": "compares"},
     {"work": "Xu et al. (2012)", "relation": "compares"},
-    {"work": "Smith et al. (2015)", "relation": "compares"}
+    {"work": "Smith et al. (2015)", "relation": "compares"},
+    {"work": "Xu and Wunsch (2011)", "relation": "compares"},
+    {"work": "Yelugam et al. (2020)", "relation": "compares"},
+    {"work": "Kim (2016)", "relation": "compares"},
+    {"work": "Seiffertt and Wunsch (2010)", "relation": "compares"}
   ],
   "predecessor_needed_for_equations": [
     "Carpenter et al. (1991) for fuzzy ART, Eqs 1 to 4",
@@ -119,7 +123,7 @@
     {"area": "fillingin", "how": "None."}
   ],
   "note_quality": {
-    "verification_verdict": "No single verdict recorded. The note records Audit A (all content pages 1 to 20 checked as images), Audit B (text audit, 12 corrections), and two Codex reconciliation passes; the second pass records 0 material corrections.",
+    "verification_verdict": "No single verdict recorded. The note records Audit A (all content pages 1 to 20 checked as images), Audit B (text audit, 12 corrections), and three Codex reconciliation passes; the second pass records 0 material corrections and the third records 3.",
     "sections_flagged_uncertain": ["Uncertain: Table 2 row count", "Uncertain: meaning of n in Eq 16", "Uncertain: speed figures from one data set; hardware not printed"]
   }
 }

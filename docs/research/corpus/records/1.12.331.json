@@ -35,7 +35,8 @@
     {"name": "Gaussian response envelope and bin-sum trajectory response", "what_it_does": "Trajectory response is a duration-weighted sum over bins of the cosine model weighted by a Gaussian envelope (eq 5).", "page": 9},
     {"name": "trajectory selectivity classification", "what_it_does": "Modulation index (eq 6) and separation index (eq 7) with strict and relaxed rules classify cells as clockwise, straight or counter-clockwise selective.", "page": 10},
     {"name": "speed-scaled cosine model", "what_it_does": "Firing rate scaled by instantaneous hand speed |v| (A7).", "page": 25},
-    {"name": "positional composite model", "what_it_does": "Adds a baseline, a direction term and a positional term alpha x + beta y (A8), after Georgopoulos et al. (1984).", "page": 26}
+    {"name": "positional composite model", "what_it_does": "Adds a baseline, a direction term and a positional term alpha x + beta y (A8), after Georgopoulos et al. (1984).", "page": 26},
+    {"name": "movement-direction rotation overtakes spatial pd", "what_it_does": "Under joint-angle coordinates the spatial pd starts out of line with a clockwise path and aligns over it, because the movement direction rotates more sharply than the pd. The paper gives this as the reason curved selectivity arises.", "page": 12}
   ],
   "equations": {
     "numbered_count": 27,
@@ -59,7 +60,8 @@
       "random seed values for positional pds",
       "allowable joint-angle ranges",
       "robustness perturbation ranges",
-      "positional randomization distribution"
+      "positional randomization distribution",
+      "mapping of the speed profile onto locations along the template path"
     ],
     "table_page": null
   },
@@ -69,16 +71,17 @@
     "stated_on_page": 24
   },
   "simulations": [
-    {"name": "Hocherman and Wise (1991) curved-movement simulation", "figure": "Figure 3 (p. 11)", "shows": "Task-related counts (181, 156, 135 of 360) and cw/str/xcw trajectory-selectivity percentages under each hypothesis, strict and relaxed", "inputs_printed": true},
-    {"name": "Sample-cell temporal response profiles", "figure": "Figure 5 (p. 13)", "shows": "Clockwise peaks later than counter-clockwise for a 36 degree cell under joint-angle coordinates; predicted lag, not a data result", "inputs_printed": true},
-    {"name": "Separation index for curvature", "figure": "Figure 6 (p. 15)", "shows": "Model mean 0.35 against data mean 0.48; most indices between 0.3 and 0.5", "inputs_printed": true},
-    {"name": "Target selectivity", "figure": "Text p. 17", "shows": "Model rows 33/31/36, 38/16/46, 46/16/38 against data 42/29/29; does not distinguish hypotheses", "inputs_printed": true},
-    {"name": "Population vector check", "figure": "Text p. 18", "shows": "Mean rotation under 10 degrees and mean absolute error under 5 degrees under joint-angle coordinates; insensitive to coordinate choice", "inputs_printed": true},
+    {"name": "Hocherman and Wise (1991) curved-movement simulation", "figure": "Figure 3 (p. 11)", "shows": "Task-related counts (181, 156, 135 of 360) and cw/str/xcw trajectory-selectivity percentages under each hypothesis, strict and relaxed", "inputs_printed": false},
+    {"name": "Sample-cell temporal response profiles", "figure": "Figure 5 (p. 13)", "shows": "Clockwise peaks later than counter-clockwise for a 36 degree cell under joint-angle coordinates; predicted lag, not a data result", "inputs_printed": false},
+    {"name": "Separation index for curvature", "figure": "Figure 6 (p. 15)", "shows": "Model mean 0.35 against data mean 0.48; most indices between 0.3 and 0.5", "inputs_printed": false},
+    {"name": "Target selectivity", "figure": "Text p. 17", "shows": "Model rows 33/31/36, 38/16/46, 46/16/38 against data 42/29/29, strict criterion; does not distinguish hypotheses", "inputs_printed": false},
+    {"name": "Figure 4 sample-cell spatial pd along paths", "figure": "Figure 4 (p. 12)", "shows": "Spatial pd of an 86 degree cell against a clockwise and a straight path under each hypothesis; under joint-angle coordinates the pd starts out of line with the clockwise path and aligns over it", "inputs_printed": null},
+    {"name": "Population vector check", "figure": "Text p. 18","shows": "Mean rotation under 10 degrees and mean absolute error under 5 degrees under joint-angle coordinates; insensitive to coordinate choice", "inputs_printed": true},
     {"name": "Speed-scaled selectivity", "figure": "Text p. 25", "shows": "Trajectory-selectivity percentages after dividing path length by mean movement time; joint-angle result survives", "inputs_printed": false},
     {"name": "Positional composite model", "figure": "Text p. 26", "shows": "Trajectory-selectivity percentages with a positional term; joint-angle strict 53.7/14.8/31.5", "inputs_printed": false}
   ],
   "data_explained": [
-    {"finding": "Most MI cells with trajectory selectivity prefer curved over straight movements (cw about 67 percent strict, data panel of Figure 3)", "source_cited": "Hocherman and Wise (1991)"},
+    {"finding": "Most MI cells with trajectory selectivity prefer curved over straight movements (cw about 67 percent strict, read from the data panel of Figure 3 and approximate)", "source_cited": "Hocherman and Wise (1991)"},
     {"finding": "Graded response to curvature, separation index distribution of 19 curved-selective data cells", "source_cited": null},
     {"finding": "Mean activity ordered clockwise above straight above counter-clockwise for 17 of 19 data cells", "source_cited": null},
     {"finding": "Target selectivity of 42/29/29 percent", "source_cited": "Hocherman and Wise (1991), Table 3 and Figure 12b"},
@@ -151,13 +154,15 @@
     "Magnitudes of positional coefficients alpha and beta are not printed",
     "Link lengths 13.5 and 16.2 cm (p. 24) versus 15 and 17 cm (p. 5) are not reconciled",
     "The joint-angle speed-scaling pair is not labelled in the text; the first triple is read as strict",
-    "The Scott and Kalaska fit is the paper's claim only, since that paper is not in the source"
+    "The Scott and Kalaska fit is the paper's claim only, since that paper is not in the source",
+    "The target-selectivity data row 42/29/29 comes from Hocherman and Wise Table 3 and Figure 12b, which are not in the text",
+    "Percentages read from the bars of Figure 3 are approximate; the page gives no values"
   ],
   "lamina": [
     "pathway: the bin-weighted sum of a cosine term with a Gaussian envelope (eq 5) is a weighted-sum term; the paper prints no habituative gate, rate gate or learning law",
     "none: kernel (no shunting rate or signal function is used; the tuning is the linear cosine of eq 1), layer, cartword, listparse, kg14, laminart, lightness, fillingin, match, learning"
   ],
-  "verdict_note": "The equations are printed (eqs 1 to 7, A1 to A8), but the inverse shoulder angle (A3) gives no real value whenever k2 is nonzero (p. 21), and the Gaussian envelope's sampling within bins and the mapping of the speed profile onto the path are not stated (pp. 24-25), so every reported simulation needs inputs chosen from outside the paper; no simulation has all inputs printed, so the verdict stays partly.",
+  "verdict_note": "The equations are printed (eqs 1 to 7, A1 to A8) and most constants are stated, but the inverse shoulder angle (A3) gives no real value whenever k2 is nonzero (p. 21), the Gaussian envelope is not given as an equation and its sampling within bins is not stated, and the mapping of the speed profile onto the path is not stated (pp. 24-25). The Hocherman comparison and the figures derived from it (Figures 3, 5 and 6, and the target-selectivity rows) therefore cannot be rebuilt from the text alone, and the speed-scaling and positional results need unprinted values. The verdict stays partly.",
   "note_quality": {
     "verification_verdict": null,
     "sections_flagged_uncertain": ["Uncertain", "Parameters", "Port assessment", "Index quality"]

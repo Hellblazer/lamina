@@ -30,7 +30,7 @@
     },
     {
       "name": "Countercurrent feedback from V4 to V1",
-      "what_it_does": "Verbal proposal, not measured: feedback enhances V1 contour responses and suppresses background after about 40 ms.",
+      "what_it_does": "Verbal proposal, not measured: feedback enhances V1 contour responses (facilitation at 95 ms) and suppresses background (at 112 ms).",
       "page": "PDF p. 9 to 10"
     },
     {
@@ -117,6 +117,7 @@
     {"work": "Smith and Kohn 2008", "relation": "uses"},
     {"work": "Gilbert and Li 2013", "relation": "compares"},
     {"work": "Gilbert and Sigman 2007", "relation": "compares"},
+    {"work": "McManus et al. 2011", "relation": "compares"},
     {"work": "Piech et al. 2013", "relation": "compares"},
     {"work": "Li 1998", "relation": "compares"},
     {"work": "Hubel and Wiesel 1959", "relation": "compares"},
@@ -125,7 +126,7 @@
   "predecessor_needed_for_equations": [],
   "key_claims": [
     {
-      "claim": "Contour integration is incremental: V4 contour responses start at response onset and precede V1 contour facilitation and background suppression by about 40 ms",
+      "claim": "Contour integration is incremental: V4 contour responses start at response onset and precede V1 contour facilitation (95 ms) and background suppression (112 ms) by 36 ms and 53 ms",
       "page": "PDF p. 3 to 4"
     },
     {

@@ -36,6 +36,7 @@
   "LIST PARSE",
   "Laminar Computing models",
   "Complementary Computing",
+  "autonomous intelligent controller for a mobile agent (named in Chapter 16; not specified)",
   "Deep Learning networks (discussed, not defined by the paper)",
   "back propagation (discussed)"
  ],
@@ -88,7 +89,9 @@
  },
  "parameters": {
   "printed_count": 0,
-  "not_printed": [],
+  "not_printed": [
+   "every model constant (none is named or given a numeric value on any page)"
+  ],
   "table_page": null
  },
  "integration": {
@@ -200,7 +203,7 @@
  ],
  "verdict_note": "The preface prints no model equation on any of its 15 pages (PDF pp. 1-15, all viewed), so the port verdict stays not-a-model; the kind changes to theory-no-equations because it proposes mechanisms (resonance, memory laws, laminar design, complementary streams) without equations.",
  "note_quality": {
-  "verification_verdict": "No single verdict word is recorded. Audit A viewed all 15 pages and made wording corrections; Audit B checked 79 sentences (14 corrected, 1 cut, 5 added); the equation reconciliation found no rows; the Codex reconciliation corrected 5 of 6 unsupported items and left 1 (catalog provenance, not a paper claim).",
+  "verification_verdict": "No single verdict word is recorded. Audit A viewed all 15 pages and made wording corrections; Audit B checked 79 sentences (14 corrected, 1 cut, 5 added); the equation reconciliation found no rows; the first Codex reconciliation corrected 5 of 6 unsupported items and left 1 (catalog provenance, not a paper claim); the second pass checked 7 unsupported items, corrected 2, supported 3 and left 2 (catalog metadata and image-review history, neither a paper claim).",
   "sections_flagged_uncertain": [
    "Uncertain",
    "Index quality"

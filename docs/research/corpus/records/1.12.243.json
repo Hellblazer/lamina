@@ -1,6 +1,6 @@
 {
   "tumbler": "1.12.243",
-  "verdict_note": "The reported fuzzy ARTMAP runs (Table 1, p. 3) need the choice, match, learning and map-field rules, which the paper does not print (it cites Carpenter et al. 1992, p. 2), so no simulation is fully buildable from this paper; the K-NN rows also leave the training-speaker split unspecified.",
+  "verdict_note": "The reported fuzzy ARTMAP runs (Table 1, p. 3) need the choice, match, learning and map-field rules, which the paper does not print (it cites Carpenter et al. 1992, p. 2), so no simulation is fully buildable from this paper; the K-NN rows also name no training speakers, giving only the speaker counts (10 male, 9 female, 5 child).",
   "title": "Neural network and nearest neighbor comparison of speaker normalization methods for vowel recognition",
   "authors": ["Carpenter, G. A.", "Govindarajan, K. K."],
   "year": 1993,
@@ -18,7 +18,7 @@
     "vowel-recognition",
     "peterson-barney-data"
   ],
-  "summary": "The paper compares speaker normalization schemes for vowel recognition on the Peterson and Barney F0 to F3 data. Fuzzy ARTMAP and K-nearest neighbor (L1 and L2) classify the normalized vectors, trained on 480 vectors from speakers disjoint from the test set. It defines 32 intrinsic methods and 128 extrinsic schemes and scores each by test accuracy. Bark-scale difference features (Diff All) give the best intrinsic result for fuzzy ARTMAP, 83.1 percent. K-NN tends to be a few percent higher but stores all training vectors, while fuzzy ARTMAP codes 22 to 135 F2 nodes. Among extrinsic methods the order is LT, CSi, LS, CS. The authors suggest CSi as a candidate for prototype perception systems because it needs no labelled vowels.",
+  "summary": "The paper compares speaker normalization schemes for vowel recognition on the Peterson and Barney F0 to F3 data. Fuzzy ARTMAP and K-nearest neighbor (L1 and L2) are trained on 480 vectors from speakers disjoint from the test set. It scores 32 intrinsic methods and 128 extrinsic schemes by test accuracy. Bark difference features (Diff All) give fuzzy ARTMAP its best intrinsic result, 83.1 percent. K-NN tends to be a few percent higher but stores all training vectors, while fuzzy ARTMAP codes 22 to 135 F2 nodes. Among extrinsic methods the order is LT, CSi, LS, CS. The authors call CSi possibly the best candidate for prototype perception systems, needing less a priori knowledge than LT and less computation.",
   "named_models": ["Fuzzy ARTMAP", "K-nearest neighbor (K-NN)", "LT (linear transformation)", "CS (centroid subtraction)", "CSi (per-frequency centroid subtraction)", "LS (linear scale)"],
   "mechanisms": [
     {"name": "Intrinsic speaker normalization", "what_it_does": "Transforms each vowel token using only its own frequencies: 8 scales crossed with 4 frequency combinations, giving 32 methods.", "page": 1},
@@ -77,6 +77,7 @@
     {"work": "Widrow and Stearns (1985)", "relation": "uses"},
     {"work": "Nearey (1989) and Miller (1989)", "relation": "uses"},
     {"work": "Assmann, Nearey and Hogan (1982)", "relation": "uses"},
+    {"work": "Assmann, Nearey and Hogan (1982)", "relation": "uses"},
     {"work": "Zwicker and Terhardt (1980)", "relation": "cites-for-equations"},
     {"work": "Traunmüller (1981)", "relation": "cites-for-equations"},
     {"work": "Fant (1973)", "relation": "cites-for-equations"},
@@ -105,8 +106,7 @@
     "The publication year 1993 comes from the catalog and is not printed on the paper's pages.",
     "The LT coefficient values, LMS learning rate, iteration count, stopping rule and step size are not given.",
     "The paper does not define the symbol F^a_2 in the Table 1 headers; the note reads it as the F2 field of ART_a.",
-    "The text says bark Diff All for the best intrinsic and LS cases, while Table 1 gives Be for the best K-NN L2 result; the paper does not settle the terminology.",
-    "The bark row's arctan argument is printed as (F_i/7500)2 in the extraction; the note reads the square inside the arctan, the standard form, and left the row unchanged."
+    "The text says bark Diff All for the best intrinsic and LS cases, while Table 1 gives Be for the best K-NN L2 result; the paper does not settle the terminology."
   ],
   "lamina": [
     {"area": "match", "how": "Fuzzy ARTMAP's ART_a and ART_b modules and the printed vigilance rho_a-bar 0.0 and choice and learning parameters alpha 0.1 and beta 1.0; the match and choice functions themselves are not printed."},
@@ -122,7 +122,7 @@
     {"area": "fillingin", "how": "none"}
   ],
   "note_quality": {
-    "verification_verdict": "No single verdict is recorded. Audit A checked 43 values and corrected one; Audit B corrected 21 sentences; the Codex reconciliation found one disagreement, note-wrong and corrected. All four pages were viewed.",
-    "sections_flagged_uncertain": ["Uncertain", "Parameters", "Equation or value doubts (bark row)"]
+    "verification_verdict": "No single verdict is recorded. Audit A checked 43 values and corrected one; Audit B corrected 21 sentences; the Codex reconciliation found one disagreement, note-wrong and corrected; the Codex second pass found 60 rows agreeing with no disagreements and two note wording errors, corrected. The bark-row square was settled on the page image as squaring the arctan value. All four pages were viewed.",
+    "sections_flagged_uncertain": ["Uncertain", "Parameters"]
   }
 }

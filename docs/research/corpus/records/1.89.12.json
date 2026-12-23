@@ -26,14 +26,14 @@
     "has_appendix_of_equations": null
   },
   "parameters": {
-    "printed_count": 9,
-    "not_printed": ["delta (eq. 13)", "real-world sigma_init", "real-world S_MAX search range", "S_MAX search grid spacing", "Experiment 3 variance schedule", "Experiment 5 density numbers", "number of patterns per real database", "prior of a newly created category", "tie-breaking rule between categories", "category growth units (Tables II to IV)"],
+    "printed_count": 11,
+    "not_printed": ["delta (eq. 13)", "real-world sigma_init", "real-world S_MAX search range", "S_MAX search grid spacing", "Experiment 3 variance schedule", "Experiment 3 validation set", "Experiment 5 density numbers", "Experiment 5 sample-size schedule", "number of patterns per real database", "prior of a newly created category", "tie-breaking rule between categories", "category growth units (Tables II to IV)"],
     "table_page": "8-9 (Experiment 1 values and FA grid search); 15-16 (Tables V to VII)"
   },
   "integration": {
     "method": "none; closed-form sequential maximum-likelihood and count updates",
     "step": null,
-    "stated_on_page": "The note records that the paper has no integration and no time step."
+    "stated_on_page": "Numerical method and step size are not printed on any page (all 17 pages viewed); the updates are closed-form."
   },
   "simulations": [
     {"name": "Experiment 1", "figure": "Figs. 2 to 6", "shows": "Sensitivity to maximal hypervolume S_MAX over three regions; chosen value 1; posterior estimate against truth (Fig. 6)", "inputs_printed": true},
@@ -61,8 +61,8 @@
       "The prior of a newly created category and the tie-breaking rule are not stated."
     ],
     "what_a_port_needs_from_elsewhere": [
-      "The fuzzy ART and fuzzy ARTMAP equations, which the paper's Section II summarizes and which Carpenter et al. 1992 defines.",
       "The Gaussian ARTMAP formulas of Williamson (1996) for the GA comparison, as given in Table I.",
+      "The Experiment 3 variance schedule and the Experiment 5 densities, which the paper does not print; these must come from the authors or be reconstructed.",
       "A value of delta and the missing real-world parameters, settled by the authors or by a rerun."
     ]
   },
@@ -73,6 +73,8 @@
     {"work": "Carpenter and Markuzon (1998)", "relation": "compares"},
     {"work": "Carpenter and Ross (1995)", "relation": "compares"},
     {"work": "Marriott and Harrison (1995)", "relation": "compares"},
+    {"work": "Koufakou et al. (2001)", "relation": "compares"},
+    {"work": "Dagher et al. (1999)", "relation": "compares"},
     {"work": "Lerner et al. (2001)", "relation": "uses"}
   ],
   "predecessor_needed_for_equations": ["Williamson (1996), for the Gaussian ARTMAP formulas in Table I"],
@@ -93,11 +95,12 @@
     "The discussion's point about different priors between training and test sets is not tested by the experiments (p. 16)."
   ],
   "open_points": [
-    "Whether sigma in the synthetic densities is a standard deviation or a variance: the printed Experiment 1 density uses sigma_ij squared in the normalising term and sigma_ij in the exponent (p. 8); the page image confirms the printed form, and the pages do not settle the intended meaning. The GA gamma is called a standard deviation on p. 8 and a variance on p. 9.",
+    "Whether sigma in the Experiment 1 density is a standard deviation or a variance: the printed density uses sigma_ij squared in the normalising term and sigma_ij in the exponent (p. 8); the page image confirms the printed form, and the pages do not settle the intended meaning. The Experiment 4 display squares its sigma throughout, so the question does not arise there (p. 11). The GA gamma is called a standard deviation on p. 8 and a variance on p. 9.",
     "Whether the real-world runs used a single S_MAX search or the Experiment 1 procedure; p. 14 says similar, but no range is printed.",
     "The unit of category growth in Tables II to IV.",
     "Whether 'Pen' in Tables V and VI is the UCI pen digits set; the paper does not name it.",
-    "The note records that delta, P_min grid spacing and the pattern counts per database are not printed on any page."
+    "The S_MAX search grid spacing, delta and the pattern counts per database are not printed on any page.",
+    "Table II gives GA category growth 0.05 and BA 0.007, and Table IV gives FA one-epoch growth 0.03 and BA 0.004; the ratios are about 7 and 7.5, while the text says one to two orders of magnitude (p. 10) and at least one order (p. 14). The note records this as a doubt and leaves the printed values unchanged."
   ],
   "lamina": [
     {"item": "kernel", "bearing": "none; the paper gives no shunting rate or signal function, and its updates are closed-form Gaussian and count estimates"},
@@ -113,7 +116,7 @@
     {"item": "fillingin", "bearing": "none"}
   ],
   "note_quality": {
-    "verification_verdict": "The note has no single verdict line. Audit A changed 14 rows and values; Audit B corrected 13 sentences, cut 3 and added 9; the equation reconciliation found 0 differences across 28 rows and 27 parameters; the Codex reconciliation made 8 material corrections, all recorded in the note.",
-    "sections_flagged_uncertain": ["Uncertain", "Parameters", "Equations (Experiment 1 density row, p. 8; Experiment 4 densities, p. 11)", "Port assessment", "Index quality"]
+    "verification_verdict": "The note has no single verdict line. Audit A changed 14 rows and values; Audit B corrected 13 sentences, cut 3 and added 9; the equation reconciliation found 0 differences across 28 rows and 27 parameters; the first Codex pass made 8 material corrections and the second pass 2, all recorded in the note.",
+    "sections_flagged_uncertain": ["Uncertain", "Parameters", "Equations (Experiment 1 density row, p. 8)", "Port assessment", "Index quality"]
   }
 }

@@ -7,7 +7,7 @@
   "kind": "review",
   "family": ["art-unsupervised", "artmap-supervised", "laminar-vision", "spiking-and-oscillation"],
   "tags": ["art", "resonance", "reset", "vigilance", "match-tracking", "complement-coding", "artmap", "fuzzy-art", "laminart", "smart", "biased-art", "information-fusion"],
-  "summary": "An invited encyclopedia entry that summarizes Adaptive Resonance Theory for a machine-learning readership. It introduces no new model and prints no simulations or data fits. It sets out the stability-plasticity solution: top-down expectation is matched against input, a good enough match drives resonant learning, and a mismatch resets the category and starts a search. It then covers vigilance, match tracking, complement coding, fuzzy ART category-box geometry, the LAMINART and SMART circuit embodiments, and the ARTMAP variants, ending with an information fusion system for rule discovery. The main results are qualitative and mathematical. The match, reset and vigilance relations are printed; the choice formula, the slow-update learning law and the circuit strengths are not.",
+  "summary": "An invited encyclopedia entry that summarizes Adaptive Resonance Theory for a machine-learning readership. It introduces no new model and prints no simulations or data fits. It sets out the stability-plasticity solution: top-down expectation is matched against input, a good enough match drives resonant learning, and a mismatch resets the category and starts a search. It then covers vigilance, match tracking, complement coding, fuzzy ART category-box geometry, the LAMINART and SMART circuit embodiments, and the ARTMAP variants, ending with an information fusion system for rule discovery. The main results are qualitative and mathematical. The match, reset and vigilance relations are printed; the choice formula, the learning law for learning that is not fast, and the circuit strengths are not.",
   "named_models": ["ART 1", "ART 3", "fuzzy ART", "ARTMAP", "fuzzy ARTMAP", "ART-EMAP", "ARTMAP-IC", "Gaussian ARTMAP", "distributed ARTMAP", "default ARTMAP", "biased ART", "LAMINART", "SMART", "information fusion system"],
   "mechanisms": [
     {"name": "resonance", "what_it_does": "A top-down expectation matched against bottom-up input drives fast learning and binds attended features to their category.", "page": 5},
@@ -71,18 +71,25 @@
     {"work": "Carpenter and Gaddam 2009", "relation": "extends"},
     {"work": "Carpenter, Martens and Ogas 2005", "relation": "extends"},
     {"work": "Carpenter and Ravindran 2008", "relation": "extends"},
+    {"work": "Grossberg 1976", "relation": "uses"},
+    {"work": "Grossberg 1980", "relation": "uses"},
+    {"work": "Carpenter and Gjaja 1994", "relation": "cites-for-equations"},
     {"work": "Bayesian probabilistic models (unnamed, p. 4)", "relation": "compares"},
-    {"work": "feedforward clustering algorithms with catastrophic forgetting (unnamed, p. 4)", "relation": "compares"}
+    {"work": "feedforward clustering algorithms with catastrophic forgetting (unnamed, p. 4)", "relation": "compares"},
+    {"work": "batch learning algorithms (unnamed, p. 3)", "relation": "compares"},
+    {"work": "algorithms defined only for unsupervised learning (unnamed, p. 4)", "relation": "compares"}
   ],
   "predecessor_needed_for_equations": [
     "Carpenter and Grossberg 1991 (ref. [4]), for the proof that stable memories arise under match learning",
+    "Carpenter and Gjaja 1994, for the choice-by-difference choice function",
     "Carpenter, Grossberg and Rosen 1991 (ref. [35]), for the choice function and the fuzzy ART learning law",
     "Raizada and Grossberg 2003 (ref. [7]), for LAMINART connection strengths",
     "Grossberg and Versace 2008 (ref. [8]), for SMART connection strengths"
   ],
   "key_claims": [
     {"claim": "ART is both a theory of how the brain learns to categorize and predict and a family of algorithms used in engineering.", "page": 3},
-    {"claim": "All conscious states are resonant states, and a resonant state binds attended distributed features to their category or symbol.", "page": 8},
+    {"claim": "All conscious states are resonant states.", "page": 3},
+    {"claim": "A resonant state binds attended distributed features to their category or symbol, and this bound state can enter consciousness.", "page": 8},
     {"claim": "Complementary resonance and reset processes solve the weakness of match learning, which cannot learn what it does not already know.", "page": 7},
     {"claim": "Prototypes are the actively selected critical feature patterns, not averages of exemplars; at high vigilance a prototype may encode a single exemplar.", "page": 10},
     {"claim": "With match tracking and fast learning, each ARTMAP network passes the Next Input Test: a re-presented training input directly activates the correct output class.", "page": 18}
@@ -96,6 +103,7 @@
     "The value of the choice parameter, the partial-update learning rate and Gamma are not printed.",
     "M = 2 in the Figure 7 caption is a worked dimension, not a model constant; the printed_count of 3 includes it.",
     "The encyclopedia's own publisher and year are not on the pages. The year 2009 is the submission and cover-sheet date.",
+    "Whether the encyclopedia entry and the technical report are identical is not determined from the text.",
     "The catalog gives the year as 2005 and the author as Stephen Grossberg alone; the text gives Carpenter and Grossberg, 2009.",
     "References [23] (1997) and [30] (1998) carry the same title; the note's 1997 relation does not mention the second entry.",
     "Figures 6 and 8 are images with no text layer; their interiors were checked on the page images."
@@ -106,7 +114,7 @@
     {"area": "layer", "bearing": "LAMINART layer 6 to 4 folded feedback (pp. 12 to 13) is described in words; no connection strengths are given."},
     {"area": "laminart", "bearing": "The LAMINART layer 6, 4 and 2/3 arrangement for V1 and V2 is described (pp. 12 to 13) without strengths."},
     {"area": "match", "bearing": "The match field x = A AND w_J (p. 17), the orienting reset rho|A| - |x| > 0 (p. 18), match tracking (p. 19) and the category-box reset (p. 20) bear directly on ART search and reset."},
-    {"area": "learning", "bearing": "Fast learning R_J new = R_J old (+) a and the uncommitted node with w = 1 (pp. 18 and 20). No slow-update law is printed."}
+    {"area": "learning", "bearing": "Fast learning R_J new = R_J old (+) a and the uncommitted node with w = 1 (pp. 18 and 20). No learning law for learning that is not fast is printed."}
   ],
   "note_quality": {
     "verification_verdict": null,

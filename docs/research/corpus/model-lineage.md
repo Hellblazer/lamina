@@ -10,7 +10,7 @@ The lineages are arranged by line of work. Indented items descend from the item 
 
 ### Unsupervised ART
 
-- Carpenter and Grossberg 1987 (1.89.21) defines ART 1. The record says the paper uses the dimensionless short-term and long-term memory equations of Lin and Segal 1974, which are cited, not in the collection.
+- Carpenter and Grossberg 1987 (1.89.21) defines ART 1. The record says the paper gives its dimensionless short-term and long-term memory equations and cites Lin and Segal 1974 for them; Lin and Segal is not in the collection.
   - Carpenter and Grossberg 1987 (1.89.25) defines ART 2 for analog as well as binary input. The record says it uses ART 1 and the Hodgkin and Huxley 1952 membrane form, which is cited, not in the collection.
     - Carpenter and Grossberg 1990 (1.89.22) defines ART 3, which moves the search after a mismatch into the synapse. Its record names ART 1 and ART 2 and cites Carpenter and Grossberg 1987 as used.
   - Carpenter, Grossberg and Rosen 1991 (1.12.275) defines Fuzzy ART. The record says it extends the ART 1 computation from binary to analog inputs by replacing set intersection with the componentwise minimum, and that the binary fast-learning computations are identical to ART 1 in Carpenter and Grossberg 1987 (1.89.21).
@@ -34,15 +34,15 @@ The lineages are arranged by line of work. Indented items descend from the item 
   - Carpenter and Ross 1993 (1.12.362) defines ART-EMAP, which adds four stages to fuzzy ARTMAP so that several views or noisy samples of one object can be classified. It extends the 1992 fuzzy ARTMAP paper.
   - Fuzzy ARTMAP. Carpenter et al. 1992 defines fuzzy ARTMAP in two records (1.89.35 and 1.12.254; see the discrepancy list). Its record builds on Fuzzy ART and ARTMAP.
     - Carpenter and Wilson (1.12.249) defines ARTMAP-DS, which discounts similarities so that inputs sharing most features can be separated at a lower vigilance. The record gives no year.
-    - Asfour, Carpenter, Grossberg and Lesher 1993 (1.89.28) defines Fusion ARTMAP, which gives each sensor channel its own fuzzy ART module and feeds the channel codes to one global fuzzy ARTMAP. A second Asfour 1993 record (1.89.27) carries the same name with a different title.
+    - Asfour, Carpenter, Grossberg and Lesher 1993 (1.89.28) defines Fusion ARTMAP, which gives each sensor channel its own fuzzy ART module and feeds the channel codes to one global ART module (ART_ab). A second Asfour 1993 record (1.89.27) carries the same name with a different title.
     - Williamson 1995 (1.89.11) defines Gaussian ARTMAP, which replaces fuzzy ARTMAP's hyperrectangular categories with Gaussians. Gaussian ART is named in three records, and two of them attribute it to Williamson 1996. That paper is held as 1.89.11, which prints 1995.
       - Yap, Lim and Abidin 2008 (1.89.13) presents GART, an online learner that adapts the Gaussian ART matching and learning rules of Williamson 1996.
     - Vigdor and Lerner (1.89.12) defines Bayesian ARTMAP, which replaces fuzzy ARTMAP's hyperrectangles with Gaussian categories. Sasu and Andonie 2013 (1.89.14) extends it to regression as BAR.
-    - Andonie and Sasu 2006 (1.89.7) defines FAMR, which adds an input-relevance factor to the map-field probability estimates of fuzzy ARTMAP.
+    - Andonie and Sasu 2006 (1.89.7) defines FAMR, a variant of fuzzy ARTMAP in which each training pair carries a relevance factor. The relevance scales that pair's update of the map-field probability estimates, a relevance-weighted running average that replaces fuzzy ARTMAP's Mapfield update.
     - Butz and Ray (1.12.251) proposes Bidirectional ARTMAP, two fuzzy ART modules joined by a second map field, and the record names it BiARTMAP.
     - Brito da Silva et al. 2020 (1.12.318) defines iCVI-ARTMAP, which replaces the ARTb module of fuzzy ARTMAP with an incremental cluster validity index.
     - Melton et al. 2025 (1.12.246) defines Deep ARTMAP, a stack of ART modules joined by inter-ART map fields. It extends ARTMAP and uses fuzzy ART. Its record also names Simplified ARTMAP, which cites Kasuba 1993 and Gotarredona, Barranco and Andreou 1998, neither in the collection.
-  - Carpenter 2003 (1.89.24) gives a default setting for ARTMAP-family supervised learning, named Default ARTMAP. Its record cites Carpenter, Milenova and Noeske 1998 as the paper it extends, which is not in the collection. Default ARTMAP is used by CONFIGR (Carpenter et al. 2007, 1.12.314), by dARTEX (1.12.359), and by ARTSCENE (Grossberg and Huang 2008, 1.12.329, which names it as Default ARTMAP 2).
+  - Carpenter 2003 (1.89.24) gives a default setting for ARTMAP-family supervised learning, named Default ARTMAP. Its record lists Carpenter, Milenova and Noeske 1998 as a paper it uses, for the increased-gradient CAM rule; that paper is not in the collection. Default ARTMAP is used by CONFIGR (Carpenter et al. 2007, 1.12.314), by dARTEX (1.12.359), and by ARTSCENE (Grossberg and Huang 2008, 1.12.329, which names it as Default ARTMAP 2).
   - Tan 1995 (1.12.268) introduces ARAM, a supervised heteroassociative memory built from two ART modules sharing one category field. Tan, Carpenter and Grossberg 2007 (1.89.29) names ARAM and cites Tan 1995 as used.
 
 ### Reinforcement and TD-FALCON
@@ -78,13 +78,13 @@ The lineages are arranged by line of work. Indented items descend from the item 
 - Grossberg and Schmajuk 1987 (1.12.369 and 1.12.370) present the READ circuit, a recurrent associative gated dipole with habituating transmitters. The records carry the same title and year and differ only in how the author names are written. The gated dipole itself, from Grossberg 1972, is cited and not in the collection.
   - Grossberg 2021 (1.12.355) derives CogEM, the cognitive-emotional-motor circuit, from two learning hypotheses. The record cites Grossberg's CogEM papers from 1971 to 1984, which are not in the collection.
     - Dranias, Grossberg and Bullock 2007 (1.12.395) presents MOTIVATOR, a model of cognitive-emotional interaction that uses CogEM and TELOS.
-    - Grossberg 2018 (1.12.379) assembles predictive ART (pART) for prefrontal cortex. Its record names CogEM, nSTART, MOTIVATOR and LIST PARSE among the models it uses. Grossberg 2021 (1.12.305) extends that architecture. Its summary also says it proposes pART. See the discrepancy list.
+    - Grossberg 2018 (1.12.379) assembles predictive ART (pART) for prefrontal cortex. Its record names CogEM, nSTART, MOTIVATOR and LIST PARSE among the models it uses. Grossberg 2021 (1.12.305) reassembles the same models into one pART macrocircuit for prefrontal cortex, and its record lists Grossberg 2018 under the builds-on field as a paper it uses. See the discrepancy list.
 - Brown, Bullock and Grossberg 1999 (1.12.412) models dopamine responses in the substantia nigra, including the reward expectation filter. Brown, Bullock and Grossberg 2003 (1.12.388) presents TELOS, a laminar model of frontal eye field, basal ganglia and superior colliculus. The record says it extends Grossberg, Roberts, Aguilar and Bullock 1997, which is not in the collection.
   - TELOS is used by MOTIVATOR (1.12.395) and by lisTELOS (1.12.404).
 
 ### Motor control
 
-- Bullock and Grossberg 1988 defines VITE, a circuit that turns a target position command and a GO command into an arm trajectory. The paper appears twice in the collection with the same title and year (1.89.1 and 1.12.363). Its record for 1.89.1 describes VITE and its variants VITE+ and PUP; the record for 1.12.363 describes the VITE circuit.
+- Bullock and Grossberg 1988 defines VITE, a circuit that turns a target position command and a GO command into an arm trajectory. The paper appears twice in the collection with the same title and year (1.89.1 and 1.12.363). Its record for 1.89.1 describes VITE and its variants VITE+ and PUP; the record for 1.12.363 describes the VITE circuit and its companion PUP circuit.
   - Bullock, Grossberg and Guenther 1992 (1.89.2) presents DIRECT, a self-organizing map from spatial direction to joint rotation learned by motor babbling. The record says it uses VITE, outstar learning and the AVITE and VAM forms of Gaudiano and Grossberg 1991, which are not in the collection.
     - Paine, Grossberg and Van Gemmert 2004 (1.12.319) tests the AVITEWRITE model of Grossberg and Paine 2000, which is cited and not in the collection. The paper is rated partly.
 - Guenther (1.89.32; the text prints no year, and the catalog gives 2006) describes DIVA, a cortical model of speech production. The record rates the port as not-a-model. Bohland et al. 2010 (1.89.3) names GODIVA, Gradient Order DIVA, as a variant.
@@ -92,7 +92,7 @@ The lineages are arranged by line of work. Indented items descend from the item 
 ### Vision: boundaries, surfaces and laminar circuits
 
 - Grossberg and Mingolla 1985 (1.12.339) defines the Boundary Contour (BC) system. The same record names the Feature Contour (FC) system. Two collection records dated 1985 name it (this one and 1.12.360); 1.12.334 and 1.12.383 also name it and carry no year. The records do not settle which paper introduces FCS.
-  - Grossberg 1987 (1.12.337, monocular, and 1.12.364, binocular) extends the BC and FC systems to three-dimensional form, colour and brightness. The binocular record is rated not-a-model.
+  - Grossberg 1987 (1.12.337, monocular, and 1.12.364, binocular) sets out the BC and FC systems for three-dimensional form, colour and brightness. The binocular record is rated not-a-model.
     - Grossberg and Todorovic 1988 (1.12.469) applies the BC and FC systems to one- and two-dimensional brightness.
     - Gove, Mingolla and Grossberg 1995 (1.12.472) adds a corticogeniculate feedback loop to the BCS/FCS model.
   - Grossberg 1994 (1.12.487) defines FACADE theory, a qualitative account of three-dimensional vision and figure-ground separation that uses BCS, FCS, FIDO and ORS.
@@ -101,7 +101,7 @@ The lineages are arranged by line of work. Indented items descend from the item 
       - Grossberg, Kuhlmann and Mingolla 2007 (1.12.361) presents LIGHTSHAFT, which uses FACADE and 3D LAMINART for shape-from-texture.
       - Berzhanskaya, Grossberg and Mingolla 2007 (1.12.384) presents 3D FORMOTION, which extends the Formotion boundary model of Grossberg, Mingolla and Viswanathan (1.12.382) and FACADE.
     - Grossberg and Hong (1.12.383, no year) presents aFILM, an achromatic lightness model that adds anchoring to relative-contrast models, using BCS, FCS and FACADE.
-  - LAMINART has no single defining record in the collection. Raizada and Grossberg 2000 (1.12.456) gives a laminar model of V1 and V2 with one set of circuits for layers 6, 4 and 2/3. Raizada and Grossberg 2001 (1.12.354) carries the same title with the year 2001. Grossberg and Raizada 1999 (1.12.457) and 2000 (1.12.422) carry a second title that the records describe as a model of contrast-sensitive grouping. Three further records (1.12.461, 1.12.500 and 1.12.528) carry the review title of 2001. That title is the Cerebral Cortex paper of Raizada and Grossberg 2003, held in those records as the 2001 technical report. Grossberg and Williamson, dated 2001 in 1.12.304, is the paper that the LAMINART records cite for the self-organized kernels. Those records date it 2000 or 2001.
+  - LAMINART has no single defining record in the collection. Raizada and Grossberg 2000 (1.12.456) gives a laminar model of V1 and V2 with one set of circuits for layers 6, 4 and 2/3. Raizada and Grossberg 2001 (1.12.354) carries the same title with the year 2001. Grossberg and Raizada 1999 (1.12.457) and 2000 (1.12.422) carry a second title that the records describe as a model of contrast-sensitive grouping. Three further records (1.12.461, 1.12.500 and 1.12.528) carry the review title of 2001. The 1.12.461 text is a technical report dated 3 December 2001 that says only "Submitted to Cerebral Cortex"; it does not say whether the paper was published, so the text does not link it to Raizada and Grossberg 2003. Grossberg and Williamson, dated 2001 in 1.12.304, is the paper that the LAMINART records cite for the self-organized kernels. Those records date it 2000 or 2001.
     - Grossberg and Versace 2008 (1.12.348) defines SMART, a spiking, multi-compartment model of two linked thalamocortical loops. The record says it extends LAMINART and uses ART. Léveillé, Versace and Grossberg 2010 (1.12.476) presents sLAMINART, a spiking version of LAMINART.
     - Gnadt and Grossberg 2007 (1.12.400) and 2008 (1.12.328) present SOVEREIGN, an animat controller whose architecture uses LAMINART, FORMOTION, fuzzy ART, STORE working memory, the masking field and CogEM. Grossberg 2019 (1.12.341) adds published models to it as SOVEREIGN2.
     - Francis 2017 (1.12.576) models visual crowding as grouping on the LAMINART circuit. Yazdanbakhsh and Grossberg 2004 (1.12.298) tests whether the same circuit resynchronizes cells desynchronized before grouping.
@@ -112,7 +112,7 @@ The lineages are arranged by line of work. Indented items descend from the item 
   - Foley, Grossberg and Mingolla 2012 (1.12.499) presents dARTSCAN for multifocal spatial attention. It extends ARTSCAN and uses FACADE.
   - Cao, Grossberg and Markowitz 2011 (1.12.501) presents pARTSCAN, which extends ARTSCAN from view-invariant to position-invariant learning.
   - ARTSCAN Search, and its 3D variant, are named in seven and six records. The paper that introduces ARTSCAN Search is cited as Chang, Grossberg and Cao 2014. No record in the collection by those authors and year is in the title list, so the defining paper is not in the collection.
-- Grossberg and Huang 2008 (1.12.329) presents ARTSCENE, which classifies natural scenes and uses dARTEX, ARTSCAN, FACADE and Default ARTMAP 2. ARTSCENE Search is named in seven records. The records do not say which paper introduces it, and the paper is not in the collection.
+- Grossberg and Huang 2008 (1.12.329) presents ARTSCENE, which classifies natural scenes with two Default ARTMAP 2 classifiers. The paper says ARTSCENE generalizes ARTEX and dARTEX, adapts ARTSCAN heuristics and draws on FACADE. ARTSCENE Search is named in seven records. The records do not say which paper introduces it, and the paper is not in the collection.
 - Grossberg 2023 (1.12.313) names ChatSOME, a conceptual architecture for children's language learning. Grossberg 2025 (1.12.321) synthesizes ChatSOME from published models. Both are rated no.
 
 ### Audition, pitch and sound
@@ -238,10 +238,10 @@ The table gives the paper that the records assign to each core model. Where no r
 - Fusion ARTMAP. Asfour 1993 appears as 1.89.27 ("An Adaptive Fuzzy Network for Multi-channel Classification", rated not-a-model) and as 1.89.28 ("A Neural Network Architecture for Multi-Channel Data Fusion and Classification", rated no).
 - Masking field. Cohen 1986 (1.12.303) says it proposes a shunting masking field. Cohen and Grossberg 1987 (1.12.322), with the title "Masking fields", says it presents the masking field. The 1986 record has a speech-and-language title. The 1987 record carries the name in its title. Kazerounian and Grossberg 2014 (1.12.330) cites both years.
 - LIST PARSE. Grossberg and Pearson 2006 (1.12.398 and 1.12.455) and Grossberg and Pearson 2008 (1.12.454) carry the same title and authors. The records give different years, and all three are rated partly.
-- pART. Grossberg 2018 (1.12.379) says the paper assembles pART. Grossberg 2021 (1.12.305) says it reassembles earlier models into pART and lists Grossberg 2018 under the builds-on field as the paper it extends. The 2018 record is taken as the definition here, because the 2021 record names it as its predecessor.
-- LAMINART. Three records (1.12.461, 1.12.500 and 1.12.528) carry the 2001 review title "Towards a theory of the laminar architecture of cerebral cortex". That title is the Cerebral Cortex paper of Raizada and Grossberg 2003, which these records hold as the 2001 technical report. Two records carry the title "Context-Sensitive Binding by the Laminar Circuits of V1 and V2", dated 2000 (1.12.456) and 2001 (1.12.354). Two Grossberg and Raizada records carry the title "Contrast-sensitive perceptual grouping", dated 1999 (1.12.457) and 2000 (1.12.422). The records name different papers as the source of the model, and the entry above lists them. The records do not settle which one defines LAMINART.
+- pART. Grossberg 2018 (1.12.379) says the paper assembles pART. Grossberg 2021 (1.12.305) says it reassembles earlier models into pART and lists Grossberg 2018 under the builds-on field as a paper it uses, and among the predecessors its equations need. The 2018 record is taken as the definition here, because the 2021 record names it as a predecessor.
+- LAMINART. Three records (1.12.461, 1.12.500 and 1.12.528) carry the 2001 review title "Towards a theory of the laminar architecture of cerebral cortex". The 1.12.461 text is a technical report dated 3 December 2001 that says only "Submitted to Cerebral Cortex"; the text does not link it to Raizada and Grossberg 2003. Two records carry the title "Context-Sensitive Binding by the Laminar Circuits of V1 and V2", dated 2000 (1.12.456) and 2001 (1.12.354). Two Grossberg and Raizada records carry the title "Contrast-sensitive perceptual grouping", dated 1999 (1.12.457) and 2000 (1.12.422). The records name different papers as the source of the model, and the entry above lists them. The records do not settle which one defines LAMINART.
 - Dates of the same work. The record for Fazl, Grossberg and Mingolla is dated 2008 (1.12.392), and at least nine records cite it as 2009. Grossberg and Myers is dated 1999 in 1.12.460, and at least eight records cite it as 2000, among them 1.12.302 and 1.12.330. Grossberg, Mingolla and Viswanathan is dated 2000 in 1.12.382, and 1.12.384 cites it as 2001. Grossberg and Howe is dated 2002 in 1.12.436, and 1.12.387 cites it as 2003. Cao and Grossberg is dated 2004 in 1.12.387, and 1.12.438 cites a 2005 rate model. SOVEREIGN is dated 2007 in 1.12.400 and 2008 in 1.12.328, with the same authors. LIST PARSE is listed above.
-- Duplicate records. VITE (1.89.1 and 1.12.363) and READ (1.12.369 and 1.12.370) each appear twice with the same title and year. Three LAMINART review records (1.12.461, 1.12.500 and 1.12.528) carry the same title and year. Two Grossberg and Raizada records (1.12.422 and 1.12.457) carry the same title with the years 2000 and 1999.
+- Duplicate records. VITE (1.89.1 and 1.12.363) and READ (1.12.369 and 1.12.370) each appear twice with the same title and year. Three LAMINART review records (1.12.461, 1.12.500 and 1.12.528) carry the same title. The 1.12.461 catalog entry has a file name as its title and no year; its title and its 2001 date come from the printed text. Two Grossberg and Raizada records (1.12.422 and 1.12.457) carry the same title with the years 2000 and 1999.
 - Cao and Grossberg 1.12.387 gives 3D LAMINART as an enhanced model. 1.12.438 names "3D LAMINART (rate, Cao and Grossberg 2005)". That rate model is Cao and Grossberg 2005, held as 1.12.387, the technical report that prints 2004, so the 2004 and 2005 entries are one model.
 
 ## Collisions and reuse of one name
@@ -273,20 +273,20 @@ The appendix lists every canonical name in the records, generated from the `name
 
 | Name | Records | Years | Tumblers |
 | --- | --- | --- | --- |
-| ART | 49 | 1986-2025 | 1.12.242, 1.12.245, 1.12.247, 1.12.251, 1.12.253, 1.12.266, 1.12.279, 1.12.282, 1.12.284, 1.12.287, 1.12.289, 1.12.290, 1.12.301, 1.12.309, 1.12.320, 1.12.321, 1.12.323, 1.12.324, 1.12.325, 1.12.327, 1.12.330, 1.12.333, 1.12.335, 1.12.343, 1.12.344, 1.12.348, 1.12.349, 1.12.350, 1.12.351, 1.12.358, 1.12.365, 1.12.369, 1.12.373, 1.12.378, 1.12.381, 1.12.390, 1.12.396, 1.12.399, 1.12.407, 1.12.408, 1.12.439, 1.12.460, 1.12.461, 1.12.477, 1.12.528, 1.12.585, 1.89.6, 1.89.18, 1.89.20 |
+| ART | 50 | 1986-2025 | 1.12.242, 1.12.245, 1.12.247, 1.12.251, 1.12.253, 1.12.266, 1.12.279, 1.12.282, 1.12.283, 1.12.284, 1.12.287, 1.12.289, 1.12.290, 1.12.301, 1.12.309, 1.12.313, 1.12.320, 1.12.321, 1.12.323, 1.12.324, 1.12.325, 1.12.327, 1.12.330, 1.12.333, 1.12.335, 1.12.343, 1.12.344, 1.12.348, 1.12.349, 1.12.350, 1.12.351, 1.12.358, 1.12.365, 1.12.369, 1.12.373, 1.12.378, 1.12.381, 1.12.390, 1.12.396, 1.12.399, 1.12.407, 1.12.408, 1.12.439, 1.12.460, 1.12.477, 1.12.528, 1.12.585, 1.89.6, 1.89.18, 1.89.20 |
 | Fuzzy ARTMAP | 47 | 1991-2025 | 1.12.243, 1.12.244, 1.12.248, 1.12.249, 1.12.250, 1.12.251, 1.12.254, 1.12.259, 1.12.260, 1.12.261, 1.12.265, 1.12.270, 1.12.275, 1.12.290, 1.12.291, 1.12.292, 1.12.309, 1.12.312, 1.12.313, 1.12.314, 1.12.318, 1.12.321, 1.12.325, 1.12.327, 1.12.341, 1.12.347, 1.12.351, 1.12.362, 1.12.372, 1.12.373, 1.12.374, 1.12.375, 1.12.390, 1.12.391, 1.12.392, 1.12.402, 1.89.7, 1.89.11, 1.89.12, 1.89.14, 1.89.15, 1.89.16, 1.89.23, 1.89.24, 1.89.27, 1.89.28, 1.89.35 |
 | FACADE | 46 | 1994-2025 | 1.12.281, 1.12.284, 1.12.287, 1.12.290, 1.12.301, 1.12.305, 1.12.307, 1.12.323, 1.12.325, 1.12.327, 1.12.329, 1.12.333, 1.12.334, 1.12.344, 1.12.345, 1.12.353, 1.12.359, 1.12.361, 1.12.365, 1.12.371, 1.12.373, 1.12.379, 1.12.382, 1.12.383, 1.12.384, 1.12.385, 1.12.392, 1.12.397, 1.12.401, 1.12.405, 1.12.406, 1.12.407, 1.12.408, 1.12.414, 1.12.436, 1.12.438, 1.12.448, 1.12.477, 1.12.486, 1.12.487, 1.12.493, 1.12.499, 1.12.524, 1.12.527, 1.12.577, 1.12.588 |
 | Fuzzy ART | 45 | 1991-2025 | 1.12.246, 1.12.249, 1.12.250, 1.12.251, 1.12.254, 1.12.258, 1.12.259, 1.12.261, 1.12.268, 1.12.269, 1.12.275, 1.12.283, 1.12.284, 1.12.290, 1.12.291, 1.12.292, 1.12.293, 1.12.295, 1.12.309, 1.12.312, 1.12.318, 1.12.328, 1.12.336, 1.12.341, 1.12.362, 1.12.374, 1.12.375, 1.12.391, 1.12.392, 1.12.400, 1.12.402, 1.12.501, 1.89.6, 1.89.11, 1.89.12, 1.89.13, 1.89.15, 1.89.16, 1.89.23, 1.89.26, 1.89.27, 1.89.28, 1.89.29, 1.89.30, 1.89.35 |
 | LAMINART | 39 | 2000-2025 | 1.12.264, 1.12.266, 1.12.281, 1.12.284, 1.12.287, 1.12.298, 1.12.309, 1.12.312, 1.12.320, 1.12.323, 1.12.328, 1.12.333, 1.12.344, 1.12.348, 1.12.351, 1.12.353, 1.12.373, 1.12.378, 1.12.379, 1.12.385, 1.12.387, 1.12.390, 1.12.396, 1.12.398, 1.12.400, 1.12.401, 1.12.405, 1.12.414, 1.12.436, 1.12.437, 1.12.454, 1.12.461, 1.12.476, 1.12.477, 1.12.481, 1.12.500, 1.12.524, 1.12.528, 1.12.576 |
-| ARTMAP | 32 | 1991-2025 | 1.12.244, 1.12.245, 1.12.246, 1.12.251, 1.12.253, 1.12.254, 1.12.259, 1.12.260, 1.12.268, 1.12.270, 1.12.271, 1.12.274, 1.12.275, 1.12.277, 1.12.290, 1.12.309, 1.12.312, 1.12.314, 1.12.315, 1.12.321, 1.12.325, 1.12.327, 1.12.351, 1.12.362, 1.12.390, 1.12.391, 1.89.11, 1.89.23, 1.89.24, 1.89.27, 1.89.28, 1.89.35 |
+| ARTMAP | 33 | 1991-2025 | 1.12.244, 1.12.245, 1.12.246, 1.12.251, 1.12.253, 1.12.254, 1.12.259, 1.12.260, 1.12.268, 1.12.270, 1.12.271, 1.12.274, 1.12.275, 1.12.277, 1.12.290, 1.12.309, 1.12.312, 1.12.313, 1.12.314, 1.12.315, 1.12.321, 1.12.325, 1.12.327, 1.12.351, 1.12.362, 1.12.390, 1.12.391, 1.89.11, 1.89.23, 1.89.24, 1.89.27, 1.89.28, 1.89.35 |
 | ART 1 | 27 | 1987-2025 | 1.12.254, 1.12.258, 1.12.259, 1.12.260, 1.12.268, 1.12.274, 1.12.275, 1.12.277, 1.12.283, 1.12.296, 1.12.312, 1.12.315, 1.12.317, 1.12.325, 1.12.327, 1.12.336, 1.12.358, 1.12.362, 1.12.367, 1.12.390, 1.12.391, 1.89.21, 1.89.22, 1.89.23, 1.89.25, 1.89.28, 1.89.35 |
-| BCS | 26 | 1985-2021 | 1.12.253, 1.12.264, 1.12.281, 1.12.287, 1.12.334, 1.12.337, 1.12.359, 1.12.360, 1.12.383, 1.12.384, 1.12.385, 1.12.392, 1.12.401, 1.12.439, 1.12.442, 1.12.447, 1.12.471, 1.12.472, 1.12.474, 1.12.482, 1.12.484, 1.12.486, 1.12.487, 1.12.491, 1.12.493, 1.12.588 |
-| 3D LAMINART | 25 | 2002-2021 | 1.12.282, 1.12.287, 1.12.301, 1.12.305, 1.12.333, 1.12.344, 1.12.345, 1.12.353, 1.12.359, 1.12.361, 1.12.385, 1.12.387, 1.12.397, 1.12.401, 1.12.406, 1.12.407, 1.12.408, 1.12.414, 1.12.436, 1.12.437, 1.12.438, 1.12.477, 1.12.486, 1.12.524, 1.12.527 |
+| BCS | 27 | 1985-2021 | 1.12.253, 1.12.264, 1.12.281, 1.12.287, 1.12.334, 1.12.337, 1.12.345, 1.12.359, 1.12.360, 1.12.383, 1.12.384, 1.12.385, 1.12.392, 1.12.401, 1.12.439, 1.12.442, 1.12.447, 1.12.471, 1.12.472, 1.12.474, 1.12.482, 1.12.484, 1.12.486, 1.12.487, 1.12.491, 1.12.493, 1.12.588 |
+| 3D LAMINART | 26 | 2002-2021 | 1.12.282, 1.12.287, 1.12.301, 1.12.305, 1.12.333, 1.12.344, 1.12.345, 1.12.353, 1.12.378, 1.12.359, 1.12.361, 1.12.385, 1.12.387, 1.12.397, 1.12.401, 1.12.406, 1.12.407, 1.12.408, 1.12.414, 1.12.436, 1.12.437, 1.12.438, 1.12.477, 1.12.486, 1.12.524, 1.12.527 |
 | masking field | 21 | 1986-2022 | 1.12.301, 1.12.303, 1.12.305, 1.12.316, 1.12.322, 1.12.330, 1.12.335, 1.12.341, 1.12.364, 1.12.367, 1.12.378, 1.12.379, 1.12.394, 1.12.398, 1.12.399, 1.12.400, 1.12.403, 1.12.455, 1.12.460, 1.12.468, 1.89.18 |
 | LIST PARSE | 18 | 2006-2022 | 1.12.282, 1.12.287, 1.12.301, 1.12.305, 1.12.316, 1.12.330, 1.12.344, 1.12.373, 1.12.378, 1.12.379, 1.12.390, 1.12.394, 1.12.398, 1.12.403, 1.12.404, 1.12.414, 1.12.454, 1.12.455 |
-| FCS | 17 | 1985-2021 | 1.12.253, 1.12.281, 1.12.334, 1.12.337, 1.12.360, 1.12.383, 1.12.385, 1.12.392, 1.12.401, 1.12.472, 1.12.474, 1.12.482, 1.12.484, 1.12.486, 1.12.487, 1.12.491, 1.12.493 |
+| FCS | 18 | 1985-2021 | 1.12.253, 1.12.281, 1.12.334, 1.12.337, 1.12.345, 1.12.360, 1.12.383, 1.12.385, 1.12.392, 1.12.401, 1.12.472, 1.12.474, 1.12.482, 1.12.484, 1.12.486, 1.12.487, 1.12.491, 1.12.493 |
 | SMART | 17 | 2006-2025 | 1.12.246, 1.12.264, 1.12.294, 1.12.309, 1.12.312, 1.12.320, 1.12.343, 1.12.344, 1.12.348, 1.12.351, 1.12.368, 1.12.373, 1.12.390, 1.12.391, 1.12.405, 1.12.414, 1.12.476 |
-| CogEM | 15 | 2006-2025 | 1.12.305, 1.12.313, 1.12.321, 1.12.328, 1.12.341, 1.12.343, 1.12.355, 1.12.373, 1.12.378, 1.12.379, 1.12.381, 1.12.395, 1.12.396, 1.12.398, 1.12.400 |
+| CogEM | 16 | 2006-2025 | 1.12.305, 1.12.308, 1.12.313, 1.12.321, 1.12.328, 1.12.341, 1.12.343, 1.12.355, 1.12.373, 1.12.378, 1.12.379, 1.12.381, 1.12.395, 1.12.396, 1.12.398, 1.12.400 |
 | Default ARTMAP | 15 | 2003-2019 | 1.12.244, 1.12.245, 1.12.253, 1.12.257, 1.12.263, 1.12.309, 1.12.312, 1.12.314, 1.12.359, 1.12.375, 1.12.390, 1.12.391, 1.89.15, 1.89.19, 1.89.24 |
 | VITE | 15 | 1988-2022 | 1.12.323, 1.12.325, 1.12.327, 1.12.328, 1.12.341, 1.12.363, 1.12.367, 1.12.394, 1.12.398, 1.12.403, 1.12.454, 1.12.455, 1.89.1, 1.89.2, 1.89.34 |
 | ART 2 | 13 | 1987-2025 | 1.12.252, 1.12.259, 1.12.260, 1.12.268, 1.12.275, 1.12.276, 1.12.277, 1.12.283, 1.12.296, 1.12.391, 1.89.6, 1.89.22, 1.89.25 |
@@ -298,11 +298,11 @@ The appendix lists every canonical name in the records, generated from the `name
 | ARTSTREAM | 10 | 1997-2022 | 1.12.311, 1.12.324, 1.12.325, 1.12.327, 1.12.356, 1.12.365, 1.12.372, 1.12.373, 1.12.394, 1.12.403 |
 | GridPlaceMap | 10 | 2012-2025 | 1.12.290, 1.12.321, 1.12.325, 1.12.327, 1.12.341, 1.12.351, 1.12.357, 1.12.368, 1.12.373, 1.12.405 |
 | START | 10 | 1992-2024 | 1.12.305, 1.12.336, 1.12.341, 1.12.343, 1.12.349, 1.12.373, 1.12.381, 1.12.396, 1.12.398, 1.12.402 |
-| ART-EMAP | 9 | 1993-2019 | 1.12.244, 1.12.259, 1.12.309, 1.12.312, 1.12.347, 1.12.362, 1.12.391, 1.89.23, 1.89.24 |
+| ART-EMAP | 10 | 1993-2019 | 1.12.244, 1.12.259, 1.12.309, 1.12.312, 1.12.347, 1.12.362, 1.12.391, 1.89.12, 1.89.23, 1.89.24 |
 | ARTWORD | 9 | 1999-2021 | 1.12.302, 1.12.316, 1.12.330, 1.12.356, 1.12.372, 1.12.373, 1.12.389, 1.12.394, 1.12.460 |
 | Gaussian ARTMAP | 9 | 1995-2019 | 1.12.244, 1.12.291, 1.12.309, 1.12.312, 1.12.347, 1.12.391, 1.89.11, 1.89.12, 1.89.24 |
 | MOTIVATOR | 9 | 2007-2025 | 1.12.305, 1.12.321, 1.12.325, 1.12.327, 1.12.343, 1.12.355, 1.12.373, 1.12.379, 1.12.395 |
-| ARTMAP-IC | 8 | 1997-2019 | 1.12.244, 1.12.259, 1.12.309, 1.12.312, 1.12.347, 1.12.391, 1.89.23, 1.89.24 |
+| ARTMAP-IC | 9 | 1997-2019 | 1.12.244, 1.12.259, 1.12.309, 1.12.312, 1.12.347, 1.12.391, 1.89.12, 1.89.23, 1.89.24 |
 | ARTSCENE | 8 | 2008-2025 | 1.12.290, 1.12.305, 1.12.321, 1.12.329, 1.12.351, 1.12.379, 1.12.408, 1.12.527 |
 | lisTELOS | 8 | 2011-2022 | 1.12.305, 1.12.316, 1.12.373, 1.12.379, 1.12.394, 1.12.403, 1.12.404, 1.12.406 |
 | ARTSCAN Search | 7 | 2014-2023 | 1.12.290, 1.12.305, 1.12.313, 1.12.333, 1.12.351, 1.12.379, 1.12.527 |
@@ -311,22 +311,22 @@ The appendix lists every canonical name in the records, generated from the `name
 | pART | 7 | 2018-2025 | 1.12.301, 1.12.305, 1.12.313, 1.12.321, 1.12.341, 1.12.351, 1.12.379 |
 | SpaN | 7 | 2006-2022 | 1.12.316, 1.12.373, 1.12.379, 1.12.394, 1.12.398, 1.12.403, 1.12.454 |
 | VAM | 7 | 1992-2021 | 1.12.325, 1.12.327, 1.12.341, 1.12.373, 1.12.394, 1.12.400, 1.89.2 |
-| 3D ARTSCAN Search | 6 | 2017-2021 | 1.12.301, 1.12.325, 1.12.327, 1.12.333, 1.12.341, 1.12.408 |
+| 3D ARTSCAN Search | 5 | 2017-2021 | 1.12.301, 1.12.327, 1.12.333, 1.12.341, 1.12.408 |
 | ART 3 | 6 | 1990-2019 | 1.12.275, 1.12.290, 1.12.309, 1.12.312, 1.12.391, 1.89.22 |
 | ARTPHONE | 6 | 1997-2021 | 1.12.311, 1.12.356, 1.12.365, 1.12.389, 1.12.394, 1.12.460 |
 | dART | 6 | 1997-2019 | 1.12.242, 1.12.259, 1.12.290, 1.12.359, 1.12.391, 1.89.23 |
 | DIRECT | 6 | 1992-2023 | 1.12.313, 1.12.325, 1.12.327, 1.12.341, 1.12.394, 1.89.2 |
 | FIDO | 6 | 1994-2021 | 1.12.308, 1.12.334, 1.12.353, 1.12.361, 1.12.408, 1.12.487 |
 | fusion ART | 6 | 2007-2025 | 1.12.283, 1.12.294, 1.12.391, 1.89.5, 1.89.6, 1.89.29 |
-| gated dipole | 6 | 1982-2021 | 1.12.308, 1.12.355, 1.12.366, 1.12.369, 1.12.378, 1.12.396 |
-| Item-and-Order working memory | 6 | 2011-2023 | 1.12.313, 1.12.316, 1.12.330, 1.12.379, 1.12.394, 1.12.404 |
+| gated dipole | 7 | 1982-2021 | 1.12.308, 1.12.355, 1.12.366, 1.12.369, 1.12.378, 1.12.396, 1.12.399 |
+| Item-and-Order working memory | 7 | 2011-2023 | 1.12.313, 1.12.316, 1.12.330, 1.12.379, 1.12.394, 1.12.403, 1.12.404 |
 | nSTART | 6 | 2017-2021 | 1.12.305, 1.12.341, 1.12.343, 1.12.379, 1.12.381, 1.12.390 |
 | SOVEREIGN | 6 | 2007-2021 | 1.12.325, 1.12.327, 1.12.328, 1.12.341, 1.12.368, 1.12.400 |
 | SPINET | 6 | 1995-2022 | 1.12.324, 1.12.356, 1.12.372, 1.12.394, 1.12.403, 1.12.413 |
 | aFILM | 5 | 2015-2021 | 1.12.352, 1.12.383, 1.12.406, 1.12.408, 1.12.527 |
 | CRIB | 5 | 2014-2021 | 1.12.290, 1.12.325, 1.12.327, 1.12.341, 1.12.343 |
 | dARTEX | 5 | 2007-2021 | 1.12.329, 1.12.351, 1.12.359, 1.12.373, 1.12.390 |
-| Item-Order-Rank working memory | 5 | 2011-2023 | 1.12.313, 1.12.341, 1.12.379, 1.12.394, 1.12.404 |
+| Item-Order-Rank working memory | 6 | 2011-2023 | 1.12.313, 1.12.341, 1.12.379, 1.12.394, 1.12.403, 1.12.404 |
 | pARTSCAN | 5 | 2011-2021 | 1.12.333, 1.12.351, 1.12.373, 1.12.501, 1.12.527 |
 | PHONET | 5 | 1999-2021 | 1.12.356, 1.12.389, 1.12.394, 1.12.460, 1.12.585 |
 | READ circuit | 5 | 1987-2021 | 1.12.355, 1.12.370, 1.12.378, 1.12.379, 1.12.396 |
@@ -346,7 +346,7 @@ The appendix lists every canonical name in the records, generated from the `name
 | TD-FALCON | 4 | 2007-2019 | 1.12.391, 1.89.26, 1.89.29, 1.89.30 |
 | ViSTARS | 4 | 2014-2021 | 1.12.285, 1.12.290, 1.12.351, 1.12.376 |
 | ART 2-A | 3 | 1995-2019 | 1.12.255, 1.12.268, 1.12.391 |
-| ART matching rule | 3 | 2001-2021 | 1.12.285, 1.12.316, 1.12.481 |
+| ART matching rule | 6 | 2001-2021 | 1.12.285, 1.12.301, 1.12.316, 1.12.351, 1.12.355, 1.12.481 |
 | ARTSPEECH | 3 | 2008-2022 | 1.12.372, 1.12.394, 1.12.403 |
 | Bayesian ARTMAP | 3 | 2007-2019 | 1.12.391, 1.89.12, 1.89.14 |
 | FACADE theory | 3 | 1996-1997 | 1.12.442, 1.12.482, 1.12.491 |
@@ -354,13 +354,13 @@ The appendix lists every canonical name in the records, generated from the `name
 | FasArt | 3 | 2001-2019 | 1.12.261, 1.12.391, 1.89.16 |
 | FasBack | 3 | 2001-2019 | 1.12.261, 1.12.391, 1.89.16 |
 | Fusion ARTMAP | 3 | 1993-2019 | 1.12.391, 1.89.27, 1.89.28 |
-| gated dipole field | 3 | 1985-2021 | 1.12.308, 1.12.337, 1.12.360 |
+| gated dipole field | 4 | 1985-2021 | 1.12.308, 1.12.337, 1.12.360, 1.12.364 |
 | Gaussian ART | 3 | 1995-2019 | 1.12.391, 1.89.11, 1.89.13 |
 | hGRU | 3 | 2018-2020 | 1.12.522, 1.12.532, 1.12.534 |
 | LIGHTSHAFT | 3 | 2007-2021 | 1.12.345, 1.12.361, 1.12.408 |
 | MODE | 3 | 2021-2025 | 1.12.313, 1.12.321, 1.12.376 |
 | OC filter | 3 | 1985-1987 | 1.12.337, 1.12.339, 1.12.483 |
-| PROBART | 3 | 2001-2019 | 1.12.391, 1.89.7, 1.89.16 |
+| PROBART | 4 | 2001-2019 | 1.12.391, 1.89.7, 1.89.12, 1.89.16 |
 | ResNet-50 | 3 | 2018-2020 | 1.12.523, 1.12.525, 1.12.532 |
 | SACCART | 3 | 2013-2021 | 1.12.351, 1.12.373, 1.12.406 |
 | STORE 2 | 3 | 1994-2014 | 1.12.271, 1.12.330, 1.12.400 |
@@ -368,7 +368,7 @@ The appendix lists every canonical name in the records, generated from the `name
 | TopoART | 3 | 2010-2019 | 1.12.269, 1.12.391, 1.89.15 |
 | U-Net | 3 | 2018-2020 | 1.12.522, 1.12.525, 1.12.532 |
 | VGG16 | 3 | 2019-2020 | 1.12.517, 1.12.522, 1.12.536 |
-| 3D ARTSCAN | 2 | 2015-2021 | 1.12.333, 1.12.527 |
+| 3D ARTSCAN | 3 | 2015-2021 | 1.12.333, 1.12.351, 1.12.527 |
 | Additive Model | 2 | 2021-2025 | 1.12.350, 1.12.405 |
 | ARAM | 2 | 2007-2019 | 1.12.391, 1.89.29 |
 | ARTEX | 2 | 2007-2008 | 1.12.329, 1.12.359 |
@@ -410,7 +410,7 @@ The appendix lists every canonical name in the records, generated from the `name
 | MERGE | 2 | 2011-2014 | 1.12.302, 1.12.330 |
 | Motion BCS | 2 | 2000-2021 | 1.12.376, 1.12.382 |
 | one-class SVM | 2 | 2023-2025 | 1.12.277, 1.12.300 |
-| ORS | 2 | 1994-1997 | 1.12.487, 1.12.491 |
+| ORS | 3 | 1987-1997 | 1.12.337, 1.12.487, 1.12.491 |
 | outstar | 2 | 1980-1987 | 1.12.380, 1.12.399 |
 | PFAM | 2 | 2006-2019 | 1.12.391, 1.89.7 |
 | Primacy Model | 2 | 1998-2018 | 1.12.379, 1.12.498 |
@@ -436,7 +436,6 @@ The appendix lists every canonical name in the records, generated from the `name
 
 Each line gives the name and the one tumbler that names it. The name is the canonical form after the alias map; the raw spelling is in the record.
 
-- 2D BCS/FCS (1.12.345)
 - 2D LAMINART (1.12.397)
 - 3D LAMINART of Grossberg and Howe (1.12.387)
 - 3D LAMNART (1.12.501)
@@ -458,21 +457,18 @@ Each line gives the name and the one tumbler that names it. The name is the cano
 - Affective Balance Theory (1.12.321)
 - amorphous circuit (1.12.562)
 - anchoring model (1.12.567)
-- Anderson and Movshon model (1.12.577)
+- Anderson and Movshon channel model (1.12.577)
 - anisotropic diffusion (1.12.563)
 - AppART (1.89.14)
-- Apriori (1.12.245)
 - Apriori-style association rules (1.12.263)
 - ArboART (1.12.391)
 - arousal system (1.89.17)
 - ART 3 medium-term memory (1.12.374)
 - ART expectancy match and reset (1.12.370)
 - ART model of hippocampal amnesia (1.12.365)
-- ART pattern recognition model (1.12.365)
 - ART top-down expectation (1.12.398)
 - ART top-down matching (1.12.382)
-- ART-based intrusion detection network (1.12.283)
-- ART-based module (1.12.288)
+- ART module (1.12.288)
 - ART2/EKF (1.12.276)
 - ART_ab (1.89.28)
 - Articulatory Loop Model (1.12.498)
@@ -494,7 +490,6 @@ Each line gives the name and the one tumbler that names it. The name is the cano
 - B (1.12.519)
 - B-F (1.12.519)
 - B-K (1.12.519)
-- backpropagation-pretrained ART (1.12.283)
 - BAM hybrid network (1.89.20)
 - BAR (1.12.391)
 - BaseNets (1.12.521)
@@ -519,7 +514,6 @@ Each line gives the name and the one tumbler that names it. The name is the cano
 - bipole cell network (1.12.494)
 - bipole filter of Grossberg and Mingolla (1.12.490)
 - bipole grouping model (1.12.298)
-- bipole model (1.12.477)
 - BL (1.12.519)
 - blob gradient model of Edwards et al (1995), as adapted in Figure 3 (1.12.558)
 - BLT (1.12.519)
@@ -550,10 +544,8 @@ Each line gives the name and the one tumbler that names it. The name is the cano
 - Capsule Nets with recurrent routing (1.12.534)
 - Capsule network (1.12.508)
 - Carpenter generalized Hodgkin-Huxley model (1.12.405)
-- Cartesian spatial coordinate model (1.12.331)
-- Cartesian spatial coordinates (1.12.273)
+- Cartesian spatial coordinate hypothesis (1.12.331)
 - CasCor (1.89.15)
-- cerebellar mGluR timing model (1.12.343)
 - CIM (1.12.279)
 - CINNIC (1.12.488)
 - CLASSER (1.12.253)
@@ -566,15 +558,14 @@ Each line gives the name and the one tumbler that names it. The name is the cano
 - CNN classifier (1.12.508)
 - CNN-LSTM encoder-decoder (1.12.533)
 - co-circularity (osculating circle) curve model (1.12.475)
-- Cogan two-channel model (1.12.577)
+- Cogan (1987) two-channel model (1.12.577)
 - cognitive gradient climbing (CGC) model (1.12.267)
 - Coherent Infomax (1.12.393)
 - colinear model (1.12.475)
 - competitive group system (1.12.326)
-- Competitive Queuing (1.12.379)
 - competitive system (1.12.272)
-- Complementary Computing (1.12.290)
-- composite model (1.12.331)
+- Complementary Computing (1.12.282)
+- composite model (Appendix C) (1.12.331)
 - Computational map (1.12.268)
 - Concept Hierarchy Memory Model (1.12.268)
 - conductance-based node model with subtractive inhibition (1.12.489)
@@ -591,9 +582,8 @@ Each line gives the name and the one tumbler that names it. The name is the cano
 - Cortical BCS model (1.12.440)
 - cortically-based salient contour network (1.12.480)
 - corticogeniculate brightness model (1.12.365)
-- cosine tuning curve (1.12.273)
+- cosine tuning model (1.12.273)
 - Counterpropagation network (1.12.268)
-- CPG gait model (1.12.343)
 - current-based node model with divisive inhibition (1.12.489)
 - current-based node model with subtractive inhibition (1.12.489)
 - Curtis and Rule vector sum (1.12.577)
@@ -635,6 +625,7 @@ Each line gives the name and the one tumbler that names it. The name is the cano
 - Ellias-Grossberg fast-slow oscillator (1.12.494)
 - Ellipsoid ART (1.12.391)
 - Ellipsoid ARTMAP (1.12.391)
+- EGART (1.12.391)
 - EMAP (1.12.362)
 - embedding field (1.12.399)
 - Embedding Fields (1.89.17)
@@ -647,6 +638,7 @@ Each line gives the name and the one tumbler that names it. The name is the cano
 - ESOINN (1.12.269)
 - EWKM (1.12.295)
 - exemplar model (1.12.247)
+- Exact ART (1.12.391)
 - Extended SpaN (1.12.346)
 - Extended unified ART (1.12.391)
 - FALCON-AE (1.89.26)
@@ -672,20 +664,20 @@ Each line gives the name and the one tumbler that names it. The name is the cano
 - Formotion BCS (1.12.382)
 - Formotion model of Grossberg, Mingolla and Viswanathan (1.12.384)
 - four-channel quadruped gait oscillator (1.12.410)
-- Fourier bandpass model (1.12.507)
+- Fourier model (1.12.507)
 - FOVEATE (1.12.343)
 - Free-energy principle (1.12.393)
 - Frey and Sears (1978) cusp model (1.12.366)
 - dARTEX (1.12.359)
+- Default ARTMAP 2 (1.12.329)
 - fuzzy accurate-updating symmetric ART (1.12.283)
 - Fuzzy ARAM (1.12.268)
 - Fuzzy ART-GL (1.12.391)
 - Fuzzy Min-Max (1.12.391)
-- Fuzzy Min-Max classifier (1.12.391)
 - G-wave (1.12.321)
 - G3 (1.12.410)
 - Gab+ARTMAP (1.12.260)
-- Gabor filter bank (1.89.20)
+- Gabor filter bank (1.12.260)
 - Gabor wavelet extractor (1.12.258)
 - gamma-Net (1.12.522)
 - gammatone filter bank (1.12.413)
@@ -708,12 +700,11 @@ Each line gives the name and the one tumbler that names it. The name is the cano
 - Gilpin-Ayala model (1.12.272)
 - global spiking circuit (1.12.530)
 - GNG (1.12.279)
-- GO and ERG gates (1.12.328)
 - GO gait generator (1.12.411)
 - GO gating (1.12.400)
 - GODIVA (1.89.3)
 - Gorchetchnikov and Grossberg 2007 one-dimensional grid-to-place SOM (1.12.368)
-- Gorchetchnikov and Hasselmo (2005) granule and interneuron cell model (1.12.310)
+- Gorchetchnikov and Hasselmo (2005) granule and interneuron cell model (1.12.310 uses it; the paper is not in the collection)
 - Gorchetchnikov-Hasselmo local STDP rule (1.12.262)
 - Gove, Grossberg and Mingolla 1995 Kanizsa simulations (1.12.352)
 - Gove, Grossberg and Mingolla (1995) model, used (1.12.458)
@@ -775,6 +766,7 @@ Each line gives the name and the one tumbler that names it. The name is the cano
 - IAM (1.12.311)
 - IamNN (1.12.521)
 - ideal observer (1.12.478)
+- IGART (1.12.391)
 - Inception-v3 (1.12.523)
 - Inception-v4 (1.12.523)
 - information fusion system (1.12.312)
@@ -786,11 +778,10 @@ Each line gives the name and the one tumbler that names it. The name is the cano
 - intrinsic image models (1.12.567)
 - Irtel weighted-eye model (1.12.577)
 - item and list model (1.89.18)
-- item-and-order working memory (1.12.321)
+- item-order-rank working memory (1.12.321)
 - Item-and-Order-Rank working memory (1.12.403)
 - Item-Order-Rank (IOR) working memory (1.12.316)
-- joint angle coordinate model (1.12.331)
-- joint angle coordinates (1.12.273)
+- joint-angle coordinate hypothesis (1.12.331)
 - K-nearest neighbor (K-NN) with L1 and L2 metrics (1.12.248)
 - K-NN (1.12.243)
 - ARAM (Adaptive Resonance Associative Map) (1.12.268)
@@ -800,7 +791,7 @@ Each line gives the name and the one tumbler that names it. The name is the cano
 - Kohonen self-organizing map (1.12.350)
 - Krotov and Hopfield (2016; 2018), compared (1.89.9)
 - Ladder Network (1.12.533)
-- Laminar Computing (1.12.290)
+- Laminar Computing models (1.12.282)
 - Laminart (1.12.536)
 - Laminart model (1.12.508)
 - LAMINART variant (1.12.507)
@@ -812,13 +803,14 @@ Each line gives the name and the one tumbler that names it. The name is the cano
 - LBG (1.12.269)
 - Legge quadratic summation (1.12.577)
 - Lehky neural network (1.12.577)
+- Levelt weighted sum (1.12.577)
 - Levenshtein distance (1.89.5)
 - Lexical decision explanation (Grossberg and Stone 1986) (1.12.394)
-- unitization process (1.12.297)
 - linear/energy model with divisive normalization (1.12.556)
 - LPART (1.12.293)
 - LSTM (1.12.525)
 - LTM (1.89.5)
+- LTM invariance principle (1.12.399)
 - LUC (1.12.250)
 - Mackintosh (1975) model (1.12.366)
 - MacLeod preprocessing (1.12.577)
@@ -826,7 +818,7 @@ Each line gives the name and the one tumbler that names it. The name is the cano
 - Mandler (1980) familiarity model (1.12.335)
 - Markov-chain factorization of areas (1.12.512)
 - Markram short-term synapse model (1.12.562)
-- masking field architecture (1.12.297)
+- masking field module (1.12.297)
 - SONNET 1 combined with the masking field (1.12.468)
 - match tracking (1.12.290)
 - MAVIN (1.12.355)
@@ -851,6 +843,7 @@ Each line gives the name and the one tumbler that names it. The name is the cano
 - Modern continuous Hopfield network (1.89.8)
 - Modern Hopfield network (1.89.9)
 - Modified Gaussian ART (1.89.13)
+- Modified PROBART (1.12.391)
 - modified neupy ART1 implementation (1.12.358)
 - monocular and binocular filling-in domains (1.12.493)
 - monocular brightness and color (1.12.360)
@@ -860,14 +853,12 @@ Each line gives the name and the one tumbler that names it. The name is the cano
 - Motor Plant (1.12.400)
 - MPART (1.12.293)
 - MRAN (1.89.13)
-- MST navigation and smooth-pursuit models (1.12.323)
+- MST navigation and tracking models (1.12.323)
 - MT- (1.12.250)
 - muARTMAP (1.12.391)
-- multiscale cognitive blackboard (1.12.570)
 - nearest neighbour (1.89.11)
 - Neural Fusion (1.89.19)
 - neural STM and LTM model (1.12.326)
-- NGE (1.12.275)
 - normalized half-squared model (1.12.556)
 - NRP combined system (1.12.536)
 - nu-SVR (1.89.15)
@@ -910,6 +901,7 @@ Each line gives the name and the one tumbler that names it. The name is the cano
 - push-pull opponent learning (1.12.367)
 - Q-FALCON (1.89.30)
 - Quadratic neuron ART (1.12.391)
+- quenching threshold competition (1.12.399)
 - ramping feedforward B models (1.12.517)
 - RAN (1.89.13)
 - RANEKF (1.89.13)
@@ -934,6 +926,7 @@ Each line gives the name and the one tumbler that names it. The name is the cano
 - Riesenhuber and Poggio hierarchical model (1.12.575)
 - right helicoid texture model (1.12.475)
 - rule-plus-exceptions model (1.12.247)
+- Roitman and Shadlen (2002) RT model (1.12.332)
 - Rumelhart and Zipser competitive learning rule (1.89.18)
 - S system (1.12.473)
 - S-FALCON (1.89.30)
@@ -941,10 +934,10 @@ Each line gives the name and the one tumbler that names it. The name is the cano
 - S-TREE1 (1.12.299)
 - S-TREE2 (1.12.299)
 - SA-ART (1.12.295)
-- saccade-pursuit macrocircuit (1.12.285)
+- saccade-pursuit model (1.12.285)
 - saliency model (1.12.536)
 - Savoy model (1.12.371)
-- Schrodinger form (1.12.577)
+- Schroedinger form (1.12.577)
 - sea urchin pseudopod-adhesion model (1.12.326)
 - segmentation model (1.12.536)
 - SegNet (1.12.532)
@@ -955,8 +948,7 @@ Each line gives the name and the one tumbler that names it. The name is the cano
 - sequential product model (1.12.566)
 - Shipp et al. template (1.12.509)
 - SHORTLIST (1.12.302)
-- shoulder-centred coordinate model (1.12.331)
-- shoulder-centred coordinates (1.12.273)
+- shoulder-centred coordinate hypothesis (1.12.331)
 - shunting cooperative-competitive network (1.12.367)
 - shunting neural network (1.12.272)
 - Shunting on-center off-surround network (1.12.350), also named in 1.12.278, 1.12.303, 1.12.308 and 1.12.380
@@ -972,7 +964,6 @@ Each line gives the name and the one tumbler that names it. The name is the cano
 - slime mold cell-motion model (1.12.326)
 - SM-ART (1.12.294)
 - small-world control circuit (1.12.562)
-- SNc reward expectation filter (1.12.343)
 - SOFM (1.12.269)
 - SOINN (1.12.269)
 - Solomon and Corbit opponent-process model (1.12.369)
@@ -1002,7 +993,6 @@ Each line gives the name and the one tumbler that names it. The name is the cano
 - STORE 2C (1.12.271)
 - STORE 3 (1.12.271)
 - Sugie neural network (1.12.577)
-- supervised ART learning (1.12.320)
 - sustained-transient auditory filter (1.89.31)
 - Sutton and Barto model (1.12.366)
 - SVR (1.89.13)
@@ -1027,11 +1017,11 @@ Each line gives the name and the one tumbler that names it. The name is the cano
 - two-level model of V1 local circuitry (1.12.558)
 - two-point system (1.12.473)
 - Two-sweep scheme (1.12.534)
-- UFasArt (1.12.261)
 - Underwood and Freund model (1.12.335)
 - Unified ART (1.12.391)
 - Universal Hopfield Network (1.89.8)
 - V1/V2 laminar model (1.12.354)
+- Usher and McClelland (2001) leaky competing accumulator (comparator) (1.12.332)
 - Validity index-based vigilance fuzzy ART (1.12.391)
 - variable-rate speech categorization model (1.12.323)
 - Vector Associate Map (1.12.290)
@@ -1046,10 +1036,9 @@ Each line gives the name and the one tumbler that names it. The name is the cano
 - Wagner model (1.12.366)
 - What-and-Where system (1.12.347)
 - Wilson and Cowan network with end-stopped fields (1.12.507)
-- Wimmer et al. 2015 recurrent sensory-decision network (1.12.570)
+- Wimmer et al. 2015 recurrent network (E1, E2, D1, D2) (1.12.570)
 - wrapped-Gaussian connection noise model (1.12.475)
 - YOLOv10 (1.12.402)
 - Yost and Hill lateral-inhibition pitch model (1.12.413)
 - Zeiler and Fergus network (1.12.523)
-- zero-crossing edge-element model with local grouping function and transitivity rule (1.12.569)
 - Zhaoping V1 recurrent model (1.12.507)

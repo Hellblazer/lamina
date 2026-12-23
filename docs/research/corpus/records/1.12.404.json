@@ -32,7 +32,7 @@
   "gap-effect",
   "craniotopic-wm"
  ],
- "summary": "The paper presents lisTELOS, a model of how spatial working memory stores a sequence of cued positions, including positions repeated at different ranks, and how the supplementary eye field selects the next saccade from that store. Position-rank conjunctions held in a prefrontal primacy gradient feed a winner-take-all competition in SEF. The winner is deleted from working memory and passed through FEF plan and output layers to the superior colliculus, with three basal ganglia loops gating the flow. Simulations cover four oculomotor benchmark tasks (latencies 137, 64, 137 and 256 ms), immediate serial recall with a repeated position, and the order, convergence and latency effects of SEF microstimulation in Histed and Miller (2006) and Yang et al. (2008). The authors say the model reconciles the two microstimulation latency findings. Rank-cell data are cited but not simulated directly.",
+ "summary": "lisTELOS models how spatial working memory stores a sequence of cued positions, including positions repeated at different ranks, and how the supplementary eye field selects the next saccade from that store. Position-rank conjunctions in a prefrontal primacy gradient feed a winner-take-all competition in SEF. The winner is deleted from working memory and passed through FEF to the superior colliculus, with three basal ganglia loops gating the flow. Simulations cover four oculomotor benchmark tasks (latencies 137, 64, 137 and 256 ms), immediate serial recall with a repeated position, and the SEF microstimulation effects of Histed and Miller (2006) and Yang et al. (2008), which the authors say the model reconciles. Rank-cell data are cited but not simulated.",
  "named_models": [
   "lisTELOS",
   "Item-and-Order working memory",
@@ -142,7 +142,8 @@
    "integration step size",
    "initial state of the free populations",
    "noise seed and sampling method",
-   "number of trials or simulation runs per condition"
+   "number of trials or simulation runs per condition",
+   "stimulation site i0 of Equation 26 (p. 45)"
   ],
   "table_page": null
  },
@@ -227,7 +228,7 @@
    "Integration step size is not stated.",
    "Initial state of the free populations is not stated.",
    "Stimulation-site values i0 for Equation 26 are not assigned.",
-   "Index conflicts in Equations 5, 24, 27 and 39 (sums print i or lack j or k).",
+   "Index conflicts in Equations 5, 12, 24, 27 and 39 (sums print i or lack j or k; Equation 12 prints f5(P^Y_i) with no j).",
    "Equation 8 passive term is printed +0.2 P^Y, while the text calls it decay; its inhibitory term is printed with (P^I)^2, where the text says (P^X)^2.",
    "Equation 43 is printed active below 0.3, while the prose on p. 51 says the gate opens above it.",
    "Equation 44 prints f10(F^O_i) locally, while the prose sums over all FEF output cells.",
@@ -346,7 +347,10 @@
   "Whether the Figure 17 model traces used the stated circuit or a separate protocol is not stated.",
   "Constants A and B of Equation 1 are not given and are not used in any model equation.",
   "The printed count of constants was not made from the note; the parameter table is in the note, not in a count field.",
-  "Reference-list and cross-reference errors in the paper, for example the Equation 18 and 22 gate citation and the Equation 31 gate citation."
+  "Reference-list and cross-reference errors in the paper, for example the Equation 18 and 22 gate citation and the Equation 31 gate citation.",
+  "The stimulation-site value i0 of Equation 26 is not assigned (p. 45).",
+  "The counting-cell reset rule is open (p. 53); the advance rule is stated (p. 7).",
+  "Equation 8 passive term (+0.2 P^Y printed, decay in the text, p. 37) and the Equation 43 and 44 prose conflicts (pp. 50 to 51) are not settled by the page."
  ],
  "lamina": [
   {

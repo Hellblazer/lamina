@@ -20,7 +20,7 @@
     "shunting-competition",
     "competition-cooperation-loop"
   ],
-  "summary": "Grossberg and Mingolla propose a real-time theory of form and brightness in which two parallel systems work together. The boundary contour system completes contours by competition and cooperation among oriented masks, and the feature contour system fills in brightness and colour, confined to regions bounded by completed boundaries. The paper uses illusory figures and neon colour spreading as probes and qualitatively explains Kanizsa and radial-line illusory contours, neon spreading, end-cutting and the perpendicular versus parallel induction of contours. The appendix prints the boundary equations, but no constant has a value, no integrator is named, and the two simulations are described without a quantitative fit to data.",
+  "summary": "Grossberg and Mingolla propose a real-time theory of form and brightness in which two parallel systems work together. The boundary contour system completes contours by competition and cooperation among oriented masks, and the feature contour system fills in brightness and colour, confined to regions bounded by completed boundaries. The paper uses illusory figures and neon colour spreading as probes and qualitatively explains Kanizsa and radial-line illusory contours, neon spreading, end-cutting and the perpendicular versus parallel induction of contours. The appendix prints the boundary equations, but no constant has a value, no integrator is named, and the four simulations are described without a quantitative fit to data.",
   "named_models": [
     "boundary contour system (BCS)",
     "feature contour system (FCS)",
@@ -49,8 +49,8 @@
     "has_appendix_of_equations": true
   },
   "parameters": {
-    "printed_count": 0,
-    "not_printed": ["alpha", "beta", "A", "B", "C", "gamma", "I", "D", "E", "F", "g", "h constants A, B and n", "number of orientations n", "Figure 11 thickness calibration factors"],
+    "printed_count": 1,
+    "not_printed": ["alpha", "beta", "A", "B", "C", "gamma", "I", "D", "E", "F", "g", "h constants A, B and n", "number of orientations n", "Section 11 thickness calibration factors other than the mask extent"],
     "table_page": null
   },
   "integration": {
@@ -73,7 +73,10 @@
     {"finding": "Kanizsa illusory square, including the variant across opposite contrast, and complementary colour induction on a blue/black grid", "source_cited": null},
     {"finding": "Stabilized images and filling-in of colour", "source_cited": "Yarbus (1967)"},
     {"finding": "Area 17 and Area 18 cell responses to illusory contour stimuli, supporting two of the paper's predictions", "source_cited": "von der Heydt, Peterhans and Baumgartner (1984)"},
-    {"finding": "Apparent brightness depends more on the number of inducing elements, and apparent sharpness more on element width", "source_cited": "Petry et al. (1983)"}
+    {"finding": "Apparent brightness depends more on the number of inducing elements, and apparent sharpness more on element width", "source_cited": "Petry et al. (1983)"},
+    {"finding": "Perpendicular induction of illusory contours at line ends (Figure 10)", "source_cited": null},
+    {"finding": "Thin-line end cut and corner effects (Figure 17)", "source_cited": null},
+    {"finding": "Perpendicular versus parallel induction of contours for open and closed line ends (Figure 13)", "source_cited": null}
   ],
   "port": {
     "verdict": "partly",
@@ -84,7 +87,7 @@
       "A9 is not printed, and the second line under A8 is unlabeled.",
       "The integrator, time step, cell count and lattice size are not stated.",
       "The feature-system diffusion equations are not in this paper.",
-      "Figure 20 is a time course, and the differential equations it needs are not given."
+      "Figure 20 is a time course; the paper prints differential equations A5, A12 and A17 but gives no integrator, step or constant values."
     ],
     "what_a_port_needs_from_elsewhere": [
       "Feature diffusion equations from Cohen and Grossberg (in press).",
@@ -98,6 +101,9 @@
     {"work": "Grossberg (1980, 1982)", "relation": "uses"},
     {"work": "Grossberg (1983a)", "relation": "uses"},
     {"work": "Grossberg (1984a)", "relation": "uses"},
+    {"work": "Grossberg (1976)", "relation": "uses"},
+    {"work": "Grossberg (1983b)", "relation": "uses"},
+    {"work": "Carpenter and Grossberg (1981)", "relation": "uses"},
     {"work": "Hubel and Wiesel (1977)", "relation": "uses"},
     {"work": "Cohen and Grossberg (in press)", "relation": "cites-for-equations"},
     {"work": "Kennedy (1979)", "relation": "compares"},
@@ -126,7 +132,7 @@
     "The shape of the strip kernels E and F and of the inhibitory interaction D.",
     "Whether tonic input I belongs in A5: the text says w is excited by I, and A5 as printed has no I term.",
     "The missing label A9 and the unlabeled second line under A8.",
-    "The panel values of Figures 20 to 23 at 110 dpi: Figure 20 panel (a) and the Figure 21 to 23 traces are not legible, so Simulations 2 to 4 rest on the text.",
+    "The panel values of Figures 21 to 23 at 110 dpi: the traces are not legible, so Simulations 2 to 4 rest on the text.",
     "Whether the reference Grossberg and Mingolla (1984) and the in-text citation (1985) are the same article.",
     "The alpha values behind Figures 22a and 22b."
   ],
@@ -139,7 +145,7 @@
     "none: cartword, listparse, kg14, laminart, match and learning are not addressed."
   ],
   "note_quality": {
-    "verification_verdict": "The note records no single verdict word. Its own record: 10 of 21 equation rows corrected on the page view; Audit A made no changes; Audit B corrected 6 sentences; the equation reconciliation found 0 rows different; the Codex reconciliation found 4 disagree rows, all where the note stands.",
+    "verification_verdict": "The note records no single verdict word. Its own record: 10 of 21 equation rows corrected on the page view; Audit A made no changes; Audit B corrected 6 sentences; the equation reconciliation found 0 rows different; the first Codex reconciliation found 4 disagree rows and the note was corrected on all 4; the second Codex pass found 2 more (thickness calibration, Figure 20 port sentence), both corrected.",
     "sections_flagged_uncertain": [
       "Uncertain",
       "Index quality",
@@ -147,5 +153,5 @@
       "Parameters (no constant values printed)"
     ]
   },
-  "verdict_note": "The boundary-contour equations A1 to A19 are printed (PDF pages 38 and 39, pp. 210 to 211), but no constant alpha, beta, A, B, C, gamma, I, D, E, F, g or h-constant has a value and no integrator or step is stated, so every reported simulation (Figs 20 to 23, pp. 197 to 199) needs choices from outside the paper."
+  "verdict_note": "The boundary-contour equations A1 to A8 and A10 to A19 are printed (PDF pages 38 and 39, pp. 210 to 211; A9 is not printed), but no constant alpha, beta, A, B, C, gamma, I, D, E, F, g or h-constant has a value and no integrator or step is stated, so every reported simulation (Figs 20 to 23, pp. 197 to 199) needs choices from outside the paper. The only printed parameter value is the 16 by 8 unit mask extent in the Figure 22 caption (PDF 26)."
 }

@@ -93,6 +93,16 @@
       "name": "Instar and outstar learning in the counterpropagation comparison",
       "what_it_does": "The comparison model's layers 1 to 3 learn by instar and outstar rules; the outstar update is named but not written out.",
       "page": 6
+    },
+    {
+      "name": "Code stabilization",
+      "what_it_does": "Resonance is reached in both ART modules before learning, so learning is fast and stable with no separate training phase.",
+      "page": null
+    },
+    {
+      "name": "Monotone weight decrease in fuzzy ARAM",
+      "what_it_does": "In fuzzy ARAM the weights can decrease but cannot increase (property C).",
+      "page": 4
     }
   ],
   "equations": {
@@ -119,7 +129,8 @@
     "not_printed": [
       "increment by which rho_a is raised after a reset (match tracking is verbal)",
       "beta_a for committed nodes in the iris runs (Table 1 prints 0.9 without saying which nodes it applies to)",
-      "alpha_a value implied by the first entry 12 in the Table 3 fuzzy ARAM tuples"
+      "alpha_a value implied by the first entry 12 in the Table 3 fuzzy ARAM tuples",
+      "encoding beta, gamma and vigilance for the ten-pattern set (p. 10 gives only alpha_a = 25 and alpha_b = 15)"
     ],
     "table_page": 6
   },
@@ -206,7 +217,7 @@
       "relation": "uses"
     },
     {
-      "work": "Fisher 1936; Gorman and Sejnowski 1988",
+      "work": "Fisher 1936; Murphy and Aha 1992 (UCI); Gorman and Sejnowski 1988",
       "relation": "uses"
     },
     {
@@ -273,7 +284,8 @@
     "Curve readings from Figures 9, 10, 13 and 14 are approximate.",
     "Table 3 gives the first entry of both fuzzy ARAM tuples as 12, which the header labels alpha_a; the text gives no such value and the audit could not settle it from the page image.",
     "The sonar voting averaging rule across classes is not stated; the training schedule for multiple orderings is only the averaging sentence.",
-    "The Kohonen winner-selection rule is not printed on any page."
+    "The Kohonen winner-selection rule is not printed on any page.",
+    "The exact recall readout order beyond the x^a and x^b rules (pp. 5, 8)."
   ],
   "lamina": [
     "kernel: no shunting rate in this paper; eqs 4 and 5 give the fuzzy AND (min) and the component-sum norm used by the choice and match tests",
@@ -283,7 +295,7 @@
     "layer: none; F1a, F1b and F2 are ART fields, and the counterpropagation layers 1 to 5 use the paper's own numbering, not laminar layers 6, 4 or 2/3"
   ],
   "note_quality": {
-    "verification_verdict": "The note records Audit A (every equation checked against its printed page, all 11 pages viewed), Audit B (102 sentences checked, 14 corrected, 1 cut, 3 added), and two Codex reconciliation passes with page views; it records no single verdict word.",
+    "verification_verdict": "The note records Audit A (every equation checked against its printed page, all 11 pages viewed), Audit B (102 sentences checked, 14 corrected, 1 cut, 3 added), and three Codex reconciliation passes with page views; it records no single verdict word.",
     "sections_flagged_uncertain": [
       "Uncertain",
       "Port assessment",
@@ -292,5 +304,5 @@
       "Parameters (iris beta_a applicability)"
     ]
   },
-  "verdict_note": "No reported simulation has every constant and procedure printed: the three-pattern recall needs a readout rule beyond eqs (7) and (8) that the paper does not state (p. 8), the sonar runs use alpha_a = 12 that the text never gives (p. 7), and the ten-pattern recall gives no encoding beta, gamma or vigilance (p. 10)."
+  "verdict_note": "No reported simulation has every constant and procedure printed: the three-pattern recall needs a readout rule beyond eqs (7) and (8) that the paper does not state (p. 8), the sonar tuples print 12 in the alpha_a position, a value the text never gives or explains (p. 7), and the ten-pattern recall gives no encoding beta, gamma or vigilance (p. 10)."
 }

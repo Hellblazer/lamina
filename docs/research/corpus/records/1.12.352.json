@@ -143,7 +143,7 @@
     {
       "name": "reverse-contrast Kanizsa square percept",
       "figure": "3.9 (PDF p. 9)",
-      "shows": "Dark and bright feature contours roughly balance, so the square boundary is present but the surface is not brighter than the background. Source: Gove, Grossberg and Mingolla 1995.",
+      "shows": "Dark and bright feature contours roughly balance, so the filled-in surface colour inside the square is indistinguishable from the colour outside it, and the square boundary is recognised but not seen. Source: Gove, Grossberg and Mingolla 1995.",
       "inputs_printed": null
     },
     {
@@ -288,7 +288,7 @@
     },
     {
       "claim": "All conscious visual qualia are surface percepts; the author predicted this in 1984.",
-      "page": null
+      "page": 6
     },
     {
       "claim": "The boundary and surface streams are computationally complementary, and their interaction gives complementary consistency.",

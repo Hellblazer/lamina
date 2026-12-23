@@ -39,7 +39,7 @@
     "has_appendix_of_equations": false
   },
   "parameters": {
-    "printed_count": 0,
+    "printed_count": 16,
     "not_printed": [
       "surround spatial kernel",
       "surround weighting",
@@ -86,6 +86,9 @@
     {"work": "Seal et al. (1983)", "relation": "uses"},
     {"work": "Julesz et al. (1976)", "relation": "uses"},
     {"work": "Sagi and Julesz (1985)", "relation": "uses"},
+    {"work": "Koch and Ullman (1985)", "relation": "uses"},
+    {"work": "Ts'O and Gilbert (1988)", "relation": "compares"},
+    {"work": "McGuire et al. (1991)", "relation": "compares"},
     {"work": "Bolz and Gilbert (1986)", "relation": "compares"},
     {"work": "Bishop et al. (1973)", "relation": "compares"},
     {"work": "DeYoe et al. (1986)", "relation": "compares"},
@@ -111,7 +114,7 @@
     "The anatomical origin of the surround effect is not settled; the results do not distinguish among the candidate routes",
     "The mean luminance of the surround could explain part of the general suppression",
     "The end-stopping correlation covers only 10 cells",
-    "The density result shows no orientation-dependent suppression at any spacing",
+    "The density result shows no orientation-dependent suppression at any spacing on average, though individual cells varied (one cell showed a significant orientation-contrast effect at all densities)",
     "Information one cell carries about orientation contrast in a single trial is probably small, so reliable decisions may need a population",
     "Open questions listed by the authors: spatial extent of surround effects, orientation tuning of the surround, other stimulus modalities, effect of texture density on the orientation contrast effect, and attentional effects on surround suppression"
   ],
@@ -119,7 +122,7 @@
     "Count of suppressed cells: the Summary says almost 80% of 122, while the category counts on p. 6 and p. 7 give 93 cells (76%) outside the no-effect class. That class includes orientation-contrast cells without suppression, and the page does not reconcile the two figures.",
     "Size of the orientation-contrast population effect: about 10% of the centre-alone response (p. 9) against 15% larger than the uniform-texture response (p. 16). The two statements use different baselines, both printed.",
     "Density test cell count: 23 cells in the text (p. 12) against n = 29 on the Fig. 14 graph (p. 13). The caption gives no count.",
-    "Random-orientation comparison: the difference between random and contrast textures is t = 2.00 (P < 0.10, p. 9); the paper gives no sign or direction for it.",
+    "Random-orientation comparison: the difference between random and contrast textures is t = 2.00 (P < 0.10, p. 9, barely missing significance); no sign is stated for it, though the paper says V1 as a whole responded more strongly to the orientation contrast pattern than to either noncontrast pattern (p. 10).",
     "Sidedness of the sign tests is not stated (p. 3).",
     "Whether the random-orientation texture used a uniform orientation distribution is not stated beyond one of six orientations at random (p. 7)."
   ],

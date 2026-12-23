@@ -20,7 +20,7 @@
     "attention-shroud",
     "monocular-boundaries"
   ],
-  "summary": "Grossberg (2016) combines the FACADE model and its laminar extension, 3D LAMINART, to explain how V2 border-ownership cells combine contrast preference, binocular stereo, side-of-figure, grouping, attention and timing. Boundary completion and surface filling-in run as complementary streams, and surface contour feedback strengthens consistent boundaries and prunes inconsistent ones through near-to-far inhibition. A V1-to-V2 shunting circuit turns absolute into relative disparity; the paper's only model output is tuning curves and shift statistics credited to Grossberg et al. (2011) and compared with Thomas et al. (2002). The paper claims the circuits explain the von der Heydt series of V2 data and makes attention and persistence predictions it calls untested. Its circuit equations are not printed; the rest is verbal explanation of earlier simulations.",
+  "summary": "Grossberg (2016) combines the FACADE model and its laminar extension, 3D LAMINART, to explain how V2 border-ownership cells combine contrast preference, binocular stereo, side-of-figure, grouping, attention and timing. Boundary completion and surface filling-in run as complementary streams, linked by surface-to-boundary feedback that strengthens consistent boundaries and prunes others through near-to-far inhibition. A V1-to-V2 shunting circuit turns absolute into relative disparity; the quantitative model output is disparity tuning curves and shift statistics credited to Grossberg et al. (2011). The paper claims these circuits explain the von der Heydt series of V2 data. Its circuit equations are not printed; the rest is verbal explanation of earlier simulations.",
   "named_models": [
     "FACADE",
     "3D LAMINART",
@@ -100,7 +100,7 @@
     "has_appendix_of_equations": null
   },
   "parameters": {
-    "printed_count": 2,
+    "printed_count": 3,
     "not_printed": [
       "surface contour network values",
       "bipole network values",
@@ -109,7 +109,8 @@
       "depth-decay of inhibition",
       "criterion for choosing the Figure 12D and Figure 13 values",
       "kernel shape and units of sigma_inh",
-      "whether D- is a relative or absolute amplitude"
+      "whether D- is a relative or absolute amplitude",
+      "what D- and sigma_inh multiply (no equation printed)"
     ],
     "table_page": null
   },
@@ -164,11 +165,11 @@
   ],
   "port": {
     "verdict": "not-a-model",
-    "verdict_note": "The note records no numbered equations and no displayed math on PDF pages 1 to 15 (Equations section), so the paper prints no model equations to build; the disparity circuit is described only in words (page 8).",
+    "verdict_note": "The note records no numbered equations and no displayed math on PDF pages 1 to 15, all viewed as page images (Equations section), so the paper prints no model equations to build; the disparity circuit is described only in words (page 8).",
     "blockers": [
       "No equation for the shunting activity, kernels, gains or input mapping of the absolute-to-relative disparity circuit is printed.",
       "No equations are printed for the surface contour network, surface-to-boundary feedback, bipole grouping, FIDO filling-in or the layer 6-to-4 attention network.",
-      "Only two parameters (D- and sigma_inh) are printed, and only in figure captions.",
+      "Only two circuit parameters (D- and sigma_inh) are printed, and only in figure captions; a fixation-plane disparity of 0 degrees is the third printed constant (page 8).",
       "The numerical method and step size are not printed on any page.",
       "Sections 1 and 4 are verbal synthesis, not a model."
     ],
@@ -226,7 +227,7 @@
     "The surround effects of Zhang and von der Heydt (2010) are consistent with the broad off-surround but are not simulated (Section 4).",
     "The paper says the model is simple.",
     "The paper calls its Necker cube attention prediction untested (Section 4).",
-    "It criticizes Craft et al. (2007): its top-down signals do not say which positions to target, a problem it says becomes unmanageable in scenes with many objects (Section 5)."
+    "It criticizes Craft et al. (2007): it is unclear how its top-down signals know which positions to target, a problem it says becomes unmanageable in scenes with many objects (Section 5)."
   ],
   "open_points": [
     "The criterion for the Figure 12D and Figure 13 values is not printed; the caption says only 'best results'.",
@@ -235,12 +236,11 @@
     "The inhibitory kernel shape and the units of sigma_inh are not printed.",
     "The numerical method and step size for the Grossberg et al. (2011) simulation are not printed.",
     "Whether Figure 9 is a computed output or a schematic is not stated; it is read as a schematic.",
-    "The Figure 14 caption names V2 layer 6 as the source of top-down attention, while the text and the drawn projection place the entry in layer 1; the note reads the two as consistent.",
-    "Page 12 (Figure 15) was read by the first verifier only; the second verifier did not confirm it."
+    "The Figure 14 caption names V2 layer 6 as the source of top-down attention, while the figure draws the projection landing in V1 layer 1 and the text says layer 1; the note reads the caption and text as differing only in which layer is named."
   ],
   "lamina": [
     {"area": "kernel", "how": "The absolute-to-relative disparity circuit is a shunting on-center off-surround network with lateral inhibition (Section 2), and the surface contour network is an on-center off-surround network; no kernel equation or shape is printed."},
-    {"area": "pathway", "how": "Modulatory, multiplicative surface-to-boundary feedback and layer 6-to-4 attentional gating; learned surface contour and angle-cell associations, positionally specific."},
+    {"area": "pathway", "how": "Modulatory, multiplicative surface-to-boundary feedback and layer 6-to-4 attentional gating; learned surface contour associations, positionally specific; angle-cell to bipole associations, learned during development (as cited)."},
     {"area": "layer", "how": "Absolute-to-relative disparity maps V1 layer 2/3 to V2 layers 6 and 4; attention enters layer 1 and primes layer 4 through layer 6; the layer 2/3 bipole loop runs 2/3-6-4-2/3."},
     {"area": "cartword", "how": "none"},
     {"area": "listparse", "how": "none"},
@@ -257,8 +257,7 @@
       "Uncertain",
       "Parameters (criterion for Figure 12D and 13 values)",
       "Simulations (Figure 9 computed or schematic)",
-      "Architecture (layer of top-down attention source)",
-      "Page views (page 12 not confirmed by second verifier)"
+      "Architecture (layer of top-down attention source)"
     ]
   }
 }

@@ -26,7 +26,7 @@
   ],
   "equations": {
     "numbered_count": 0,
-    "state_variables": ["I (input)", "X* (matched F1 activity)", "Y (F2 winning category)", "rho (vigilance)", "D (difference vector)", "[D]+", "P (present position)", "T (target position)", "G (GO signal)", "a, a^c, b, b^c (complement-coded inputs)", "delta_k, delta_j (back propagation errors, Figure 1)"],
+    "state_variables": ["I (input)", "X* (matched F1 activity)", "Y (F2 winning category)", "rho (vigilance)", "D (difference vector)", "[D]+", "P (present position)", "T (target position)", "G (GO signal)", "a, a^c, b, b^c (complement-coded inputs)", "delta_k, delta_j (back propagation errors, Figure 1)", "x_j, x_k (net inputs, Figure 1)", "S_i, S_j, S_k (sigmoid outputs, Figure 1)", "A, B (normalized complement-coded inputs)", "input sets A, B, C, D, E (Figure 5 constraints)"],
     "has_appendix_of_equations": null
   },
   "parameters": {
@@ -54,14 +54,18 @@
     {"finding": "Speech acquisition and coarticulation", "source_cited": "Guenther 1995"},
     {"finding": "Visual neglect, agnosia and sustained attention deficits after parietal lesion", "source_cited": "clinical citations (not named in the note)"},
     {"finding": "Social place cells in the bat hippocampus", "source_cited": "Omer et al. 2018"},
-    {"finding": "Gait transitions in bipeds and quadrupeds", "source_cited": "Pribe et al. 1997"}
+    {"finding": "Gait transitions in bipeds and quadrupeds", "source_cited": "Pribe et al. 1997"},
+    {"finding": "Infant circular reactions", "source_cited": "Piaget (Figure 12B, VAM)"},
+    {"finding": "Classical conditioning, conditioned reinforcement and incentive motivation", "source_cited": "not named in the note (Figure 11, MOTIVATOR; Section 4)"},
+    {"finding": "Boundary completion and depth-selective filling-in", "source_cited": "Grossberg and Zajac 2017 (Figure 10, FACADE)"},
+    {"finding": "Auditory scene analysis and the cocktail party problem", "source_cited": "Grossberg et al. 2004 (ARTSTREAM; Section 3.3)"}
   ],
   "port": {
     "verdict": "no",
     "blockers": [
       "Review article: it summarizes other models and prints no full circuit with all equations.",
       "Shunting equations, adaptive-weight laws, VITE rate constants, learning rate and choice-rule constants are not printed.",
-      "Only a few inline relations are printed: the vigilance inequality, complement coding, [D]+ = max(D, 0), the outflow product, the Figure 1 back propagation terms, and the Figure 5 input constraints.",
+      "Only a few inline relations are printed: the vigilance inequality, complement coding, [D]+ = max(D, 0), the outflow product, the Figure 1 back propagation terms, net inputs and sigmoid outputs, and the Figure 5 input constraints.",
       "VAM, DIRECT, DIVA, FACADE, MOTIVATOR, ARTSTREAM and SOVEREIGN are described in words only."
     ],
     "what_a_port_needs_from_elsewhere": [

@@ -33,11 +33,14 @@
     {"name": "Proportion measure", "figure": "Figure 3, column 2 (page 7)", "shows": "Accuracy in random dense displays as the proportion of vertical flankers varies from 0.0 to 1.0.", "inputs_printed": true},
     {"name": "Performance measure", "figure": "Figure 3, column 3 (page 7)", "shows": "Whether model accuracy rose by at least 10 points over six GA generations (green frame).", "inputs_printed": true},
     {"name": "Selection measure", "figure": "Figure 3, column 4 (page 7); human map in Figure 2C (page 4)", "shows": "Map of vertical versus horizontal flanker proportions selected in generation 6 against random selection, two-tailed t-tests uncorrected.", "inputs_printed": true},
+    {"name": "Neutral GA", "figure": "none (page 5)", "shows": "The same GA parameters with displays selected at random between generations; its final-generation proportions are the reference for the selection measure.", "inputs_printed": true},
     {"name": "Control simulations", "figure": "S9 (text on page 9)", "shows": "Pooling models tuned on the selection measure, run on sparse displays; the text says Bouma's law is lost.", "inputs_printed": false}
   ],
   "data_explained": [
     {"finding": "Human GA performance over generations and the human selection map in dense displays", "source_cited": "Van der Burg, Olivers and Cass (2017), Figure 2B and 2C"},
+    {"finding": "Bouma's window appears to shrink in dense displays: mostly the target's nearest neighbours affect performance, with a smaller effect from other flankers within 1 degree", "source_cited": "Van der Burg, Olivers and Cass (2017), as reported on page 4"},
     {"finding": "Bouma's law in sparse displays: crowding by the four nearest flankers", "source_cited": "Van der Burg et al. (2017), Figure 2A"},
+    {"finding": "Uncrowding: distant flankers beyond Bouma's window that improve or relieve crowding (the paper uses this to argue grouping is needed; it does not model the data directly)", "source_cited": "Manassi et al. (2016) and related work, Figure 1B (page 3)"},
     {"finding": "Human accuracy as a function of the proportion of vertical flankers in random dense displays", "source_cited": "The authors' own human experiment, reported in S8 (not in the text)"}
   ],
   "port": {
@@ -77,7 +80,7 @@
   ],
   "open_points": [
     "Sign, kernel and connection structure of each model, and the values of their constants; these are in appendices not in the extracted text.",
-    "Whether and to what values the Laminart interference parameters were fitted, and what tuned means for each pooling model.",
+    "The fitted values of the Laminart interference parameters (the text says they were fitted to human sparse data, page 9), and what tuned means for each pooling model.",
     "Numerical method and time step for the Laminart and Popart models; the simulation is a discrete-generation GA.",
     "Which capped models had their target orientation amplitudes adjusted, and by how much (page 6).",
     "No numeric threshold is given for Bouma-like performance in the sparse measure; the text points to S10.",
@@ -97,7 +100,7 @@
     {"area": "kg14", "how": "None stated."}
   ],
   "note_quality": {
-    "verification_verdict": "No single verdict recorded. Audit A and Audit B corrections were applied; the Codex reconciliation checked 23 rows (19 agree, 3 disagree and corrected, 1 cannot tell); pages 7 to 11 were not reopened in the Codex pass.",
+    "verification_verdict": "No single verdict recorded. Audit A and Audit B corrections were applied. The first Codex reconciliation checked 23 rows (19 agree, 3 disagree and corrected, 1 cannot tell). The second pass checked 25 rows (21 agree, 2 disagree and corrected, 2 cannot tell) and 12 note claims against the paper (5 corrected, 4 cannot tell, 3 supported or editorial). Pages 7 to 11 were not reopened in the first Codex pass; the second pass did not reopen the capsule control architecture on page 10.",
     "sections_flagged_uncertain": ["Uncertain", "Index quality (bibliography pages 12 to 14 rely on the text layer only)", "Port assessment (appendix contents unverified)"]
   }
 }

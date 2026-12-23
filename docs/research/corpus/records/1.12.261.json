@@ -103,7 +103,8 @@
    "B_V for Section 4",
    "identity of the constant A in Section 4",
    "initial T_j",
-   "initial R_J"
+   "initial R_J",
+   "field-winding voltage magnitude (Section 4; not a parameter of eq. 14)"
   ],
   "table_page": null
  },
@@ -188,6 +189,8 @@
    "sigma* for Section 4 is not printed, and sigma = 5e-4 cannot be traced to eq. 9",
    "Integration method and step size are not printed",
    "Initial T_j and R_J are not printed",
+   "The paper does not say what happens when every unit is reset",
+   "How the ten spectral energies are scaled before input is not written out",
    "A_R = 0.99 is attached to eq. 11, which carries A_T"
   ],
   "what_a_port_needs_from_elsewhere": [
@@ -261,6 +264,7 @@
  ],
  "open_points": [
   "The formula of eta_ji is not printed; Fig. 1 gives only its shape.",
+  "p. 3 says eq. 12 can be taken as algebraic when RESET integrates much faster than activation; no ratio is given.",
   "The constant A_R = 0.99 in Section 3.1 is attached to eq. 11, which carries A_T.",
   "A_R is 0.05 in the text and 0.065 in the captions of Figs. 20 and 21 (p. 8).",
   "The constant A in Section 4 is not identified.",
@@ -270,6 +274,7 @@
   "The integration method is not printed.",
   "Whether the pyramidal and dendritic correspondence is more than an informal analogy is not settled.",
   "Journal name, volume and page range are not in the extracted text; the venue is null.",
+  "The running head on rendered pp. 2 to 8 prints Neural Networks 22 (2009) 479-487, against the 2008 copyright and acceptance year; the record keeps 2008.",
   "No limitations section, no quantitative error measure, no repeated runs or seed variance, one motor model and one noise level, and no rule for choosing vigilance and decay values."
  ],
  "lamina": [

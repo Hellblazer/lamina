@@ -114,7 +114,8 @@
    "number of time steps for the models discussed (only the illustrative value 3 in Fig. 1c)",
    "layer sizes of the models discussed",
    "recurrent weight values beyond the zero-weight construction in Fig. 2a",
-   "integration step size"
+   "integration step size",
+   "number of BPTT steps N (unspecified in the text)"
   ],
   "table_page": null
  },
@@ -127,7 +128,7 @@
   {
    "name": "Speed-accuracy comparison adapted from Spoerer et al. (2020)",
    "figure": "Fig. 3, p. 5",
-   "shows": "Classification accuracy (top-1) against floating-point operations for a recurrent network run to several confidence thresholds and for three feedforward networks; axes 0.64 to 0.70 accuracy and 0 to 1.5 x 10^11 FLOPs; entropy colour bar 0 to 4 nats.",
+   "shows": "Classification accuracy (top-1) against floating-point operations for a recurrent network run to several confidence thresholds and for three feedforward networks; axes 0.64 to 0.70 accuracy and 0 to 1.5 x 10^11 FLOPs; entropy colour bar 0 to 4 nats. The review reports that the recurrent curve passes almost exactly through the three feedforward operating points, and that difficult images receive more computation.",
    "inputs_printed": false
   }
  ],
@@ -169,7 +170,7 @@
    "source_cited": "Kietzmann et al., p. 11 to 12"
   },
   {
-   "finding": "Robustness to adversarial perturbation and to controversial stimuli; texture against shape bias",
+   "finding": "Robustness to adversarial perturbation; alignment with human judgments on controversial stimuli; texture against shape bias",
    "source_cited": "refs 96 to 98, p. 9 to 10"
   }
  ],
@@ -177,7 +178,7 @@
   "verdict": "not-a-model",
   "blockers": [
    "A review with no model equations for any recurrent model beyond the inline factorization on p. 10",
-   "No parameter values, layer sizes or numerical kernel coefficients",
+   "No fitted parameter values, layer sizes or numerical kernel coefficients",
    "No complete signed connectivity matrix",
    "The confidence-threshold RNN is described only through Spoerer et al. (2020)"
   ],
@@ -245,8 +246,8 @@
   "No journal venue, volume or page range is printed; the paper is an arXiv preprint.",
   "The dataset, network sizes and threshold values of the Spoerer et al. (2020) model are not named in this paper.",
   "The paper states that a recurrent architecture can always be unrolled; the role of Liao and Poggio's equivalence in that claim is not formalized.",
-  "The reference list (pp. 14 to 18) is damaged in the extraction; several entries are duplicated or spliced, and the bibliography pages were not viewed.",
-  "Ref 70 prints Journal of Clinical Microbiology; the cited work is Cho et al. (2014), a conference paper, so the printed journal is wrong.",
+  "The reference list (pp. 14 to 18) is damaged in the extraction, with several entries duplicated or spliced. Pages 16 and 17 print refs 70 to 119 cleanly; pages 14 and 15 were not viewed.",
+  "Ref 70 prints Journal of Clinical Microbiology (p. 16). Its authors and title match Cho et al. (2014), but the review does not establish a venue, so the printed journal is recorded as printed.",
   "The abstract's list of five benefits is spliced in the extraction; the p. 1 page prints the abstract clean."
  ],
  "lamina": [

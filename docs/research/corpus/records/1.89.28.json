@@ -28,7 +28,7 @@
     "quadruped-mammal",
     "circle-in-square"
   ],
-  "summary": "The paper introduces Fusion ARTMAP, an ART architecture for combining inputs from several sensor channels. Each channel has its own Fuzzy ART module, and a global ART module organizes the joined channel codes. Gain control assigns each channel a data or teaching role. On a predictive error, parallel match tracking raises vigilance in several channel modules at once, so only the poorest-matching channel resets; the authors call this credit assignment. The paper states that single-channel Fusion ARTMAP is equivalent to Fuzzy ART and Fuzzy ARTMAP. In Circle-in-the-Square it matches Fuzzy ARTMAP with more category nodes and no statistic given for fan-in and fan-out. On the Quadruped Mammal database, an eight-channel supervised run reaches 100% on training and test sets after one presentation of 1000 exemplars, while the merged-vector network needs about 1.5 times as many paths and weights.",
+  "summary": "The paper introduces Fusion ARTMAP, an ART architecture for several sensor channels, with a Fuzzy ART module per channel and a global ART module that organizes the codes. On a predictive error, parallel match tracking raises vigilance in several channel modules at once, so only the poorest-matching channel resets; the authors call this credit assignment. The paper states that single-channel Fusion ARTMAP is equivalent to Fuzzy ART and Fuzzy ARTMAP. In Circle-in-the-Square it matches Fuzzy ARTMAP with more category nodes and no statistic for fan-in and fan-out. On the Quadruped Mammal database, an eight-channel supervised run reaches 100% on training and test sets after 1000 exemplars; the merged-vector network needs about 1.5 times as many paths and weights.",
   "named_models": [
     "Fusion ARTMAP",
     "Fuzzy ART",
@@ -78,7 +78,7 @@
     "has_appendix_of_equations": null
   },
   "parameters": {
-    "printed_count": 0,
+    "printed_count": 5,
     "not_printed": [
       "baseline vigilance value",
       "vigilance increment in match tracking",
@@ -86,7 +86,8 @@
       "learning rate and choice parameter",
       "Gaussian mean and variance values for Quadruped attributes",
       "training and test split",
-      "fan-in and fan-out values and counting convention"
+      "fan-in and fan-out values and counting convention",
+      "whether all Quadruped modules share one vigilance setting"
     ],
     "table_page": null
   },
@@ -183,10 +184,9 @@
   ],
   "limits_stated": [],
   "open_points": [
-    "The venue volume is printed as II on the title page; the extracted text reads 11.",
     "The Circle-in-the-Square node-count figure was not found; the cited Figure 1 is the architecture schematic.",
     "The vigilance increment in match tracking and the tie rule between modules are not stated.",
-    "It is not stated whether the Quadruped runs use one channel or the same vigilance for every module.",
+    "It is not stated whether all modules share one vigilance setting in the Quadruped runs; the channel configuration of each run is stated on PDF p. 5.",
     "The fan-in and fan-out measure is named but has no values or counting convention.",
     "The dimension claim has no measurement behind it in the text.",
     "Figures 1 and 2 are schematics; their content beyond the captions is not indexed."
@@ -194,7 +194,7 @@
   "lamina": [
     {
       "area": "match",
-      "how": "Equation (1) is the ART search trigger (ratio of F1 activity to bottom-up input against vigilance), and parallel match tracking and selective reset are ART search and reset applied across channel modules."
+      "how": "Equation (1) is the ART search trigger (ratio of norms |x^a|/|A| against vigilance rho_a), and parallel match tracking and selective reset are ART search and reset applied across channel modules."
     },
     {
       "area": "learning",
@@ -238,7 +238,7 @@
     }
   ],
   "note_quality": {
-    "verification_verdict": "The note records no single verdict. It records Audit A, Audit B, and two Codex reconciliation passes; the equation row and values were confirmed on the page, and no equation or value was changed in the last pass.",
+    "verification_verdict": "The note records no single verdict. It records Audit A, Audit B, and three Codex reconciliation passes; the equation row and values were confirmed on the page, and no equation or value was changed in the last pass.",
     "sections_flagged_uncertain": [
       "Uncertain",
       "Index quality"

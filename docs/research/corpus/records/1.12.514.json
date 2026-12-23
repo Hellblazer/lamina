@@ -48,9 +48,9 @@
     "table_page": null
   },
   "integration": {
-    "method": null,
-    "step": null,
-    "stated_on_page": null
+    "method": "No time integration printed. The only numerical scheme is the three-point second difference of the CSD computation.",
+    "step": "Spatial step h = 200 micrometres (electrode spacing in the CSD); no time step printed.",
+    "stated_on_page": 10
   },
   "simulations": [],
   "data_explained": [
@@ -78,7 +78,12 @@
     {"work": "van Kerkoerle et al. (2014)", "relation": "uses"},
     {"work": "Self et al. (2013)", "relation": "uses"},
     {"work": "Pedregosa et al. (2011)", "relation": "uses"},
+    {"work": "Houtkamp, Spekreijse and Roelfsema (2003)", "relation": "uses"},
+    {"work": "Pooresmaeili and Roelfsema (2014)", "relation": "uses"},
+    {"work": "Jolicoeur, Ullman and MacKay (1991)", "relation": "uses"},
+    {"work": "Roelfsema (2006)", "relation": "uses"},
     {"work": "Self et al. (2016)", "relation": "compares"},
+    {"work": "Moro et al. (2010)", "relation": "compares"},
     {"work": "Mendoza-Halliday, Torres and Martinez-Trujillo (2014)", "relation": "compares"},
     {"work": "Super, Spekreijse and Lamme (2001)", "relation": "compares"},
     {"work": "Luck et al. (1997)", "relation": "compares"}
@@ -89,7 +94,7 @@
     {"claim": "The memory enhancement is abolished by a mask over the receptive field and returns about 200 ms after mask offset, matching the unmasked size at 650 to 750 ms", "page": 6},
     {"claim": "Superficial and layer 5 CSD sinks in the attention task, and layers 1 to 3 and 5 in the memory task, form a feedback signature", "page": 6},
     {"claim": "The memory enhancement is not explained by eye-movement preparation", "page": 7},
-    {"claim": "The V1 trace is more likely stored in higher areas and fed back to V1 than an iconic memory trace", "page": 6}
+    {"claim": "The target curve seems more likely to be stored in higher areas that feed the pattern back to V1; a link between the early visually driven response and iconic memory is a conjecture for future work", "page": 6}
   ],
   "limits_stated": [
     "The experiments are correlational; causal experiments would be needed for the feedback claim.",

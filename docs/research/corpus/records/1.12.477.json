@@ -51,7 +51,9 @@
       "filling-in rates",
       "disparity and binocular shift parameters",
       "layer 3B interneuron weights",
-      "width and gain of the Gaussian attentional input"
+      "width and gain of the Gaussian attentional input",
+      "inward and outward horizontal connection weights",
+      "layer 2/3 bipole balance and layer 3B obligate balance values"
     ],
     "table_page": null
   },
@@ -61,18 +63,18 @@
     "stated_on_page": null
   },
   "simulations": [
-    {"name": "Attention on V2 target and distractor (Simulation 1)", "figure": "Figure 3e (PDF 13)", "shows": "Layer 2/3 output over 0 to 350 ms for target alone, distractor plus target, and distractor plus attended target; the last is suppressed by the distractor and restored by spatial attention, as in Reynolds et al. (1999). Values read from plot axes.", "inputs_printed": true},
+    {"name": "Attention on V2 target and distractor (Simulation 1)", "figure": "Figure 3e (PDF 13)", "shows": "Layer 2/3 output over 0 to 350 ms for target alone, distractor plus target, and distractor plus attended target; the last is suppressed by the distractor and restored by spatial attention, as in Reynolds et al. (1999). Values read from plot axes. The spatial attention input is a Gaussian with no printed width or gain.", "inputs_printed": false},
     {"name": "Curve tracing along a boundary (Simulation 2)", "figure": "Figure 4c (PDF 17)", "shows": "Target and distractor curve output over 0 to 700 ms: both peak near 0.19 then fall, and the target curve rises to a plateau near 0.072 while the distractor falls to about 0.045.", "inputs_printed": null},
     {"name": "Colinear flank facilitation and suppression (Simulation 3)", "figure": "Figure 5c (PDF 24)", "shows": "Layer 4 activity at the target position against target contrast from 7 to about 23 percent, with and without colinear flanks; flanks raise the response at low contrast and lower it at high contrast, as in Polat et al. (1998).", "inputs_printed": true},
     {"name": "Smallman and McKee control correspondence case (Simulation 4)", "figure": "Figure 12a (PDF 39)", "shows": "V1 binocular boundaries, V2 initial and final boundaries, and V4 surfaces per depth plane for two bars per eye; matches the perception of two identical far bars.", "inputs_printed": true},
     {"name": "Complex correspondence case (Simulation 5)", "figure": "Figure 12b (PDF 39)", "shows": "False matches in the second V2 plot are suppressed by correct matches through line-of-sight inhibition in the disparity filter. Stimulus counts not given.", "inputs_printed": null},
-    {"name": "Venetian blind illusion", "figure": null, "shows": "Short sloping ramps of the percept from two gratings of different frequency in the two eyes, stated in text only; no figure.", "inputs_printed": false},
+    {"name": "Venetian blind illusion", "figure": null, "shows": "Short sloping ramps of the percept from two gratings of different frequency in the two eyes, stated in text only; no figure. The inputs are given in the text: low frequency to the left eye, high to the right, with every second left bar matched to every third right bar.", "inputs_printed": true},
     {"name": "da Vinci stereopsis display (Simulation 7)", "figure": "Figure 13a (PDF 41)", "shows": "Thin bar seen behind the thick bar at the depth where the right edges fuse; the thin bar's left edge is added to all V2 disparity planes and V4 fills in enclosed regions.", "inputs_printed": true},
     {"name": "Gillam, Blackburn and Nakayama display (Simulation 8)", "figure": "Figure 13b (PDF 41)", "shows": "Two thin bars, one near and one far, from monocular gaps inducing stereopsis.", "inputs_printed": true},
     {"name": "Attention along an illusory contour", "figure": null, "shows": "Flow of attention along an illusory contour, as cited to Raizada and Grossberg (2001); prose only.", "inputs_printed": false},
     {"name": "Layer 2/3 and layer 6-to-4 connections forming in development", "figure": null, "shows": "Connections forming in development, as cited to Grossberg and Williamson (2001) and Grossberg and Seitz (2003); prose only.", "inputs_printed": false},
-    {"name": "Bistable oscillation between two 3D Necker-cube representations", "figure": null, "shows": "Oscillation between two 3D representations of a Necker cube, as cited to Grossberg and Swaminathan (2003); prose only, no protocol or result.", "inputs_printed": false},
-    {"name": "Slanted surface from differential filling-in across depths", "figure": "Figure 17 is a schematic only", "shows": "Slanted surface produced by filling-in across depths, cited to Grossberg and Swaminathan (2003); prose only, no protocol or result.", "inputs_printed": false}
+    {"name": "Bistable oscillation between two 3D Necker-cube representations", "figure": null, "shows": "Qualitative input and result: a 2D Necker cube image whose two 3D representations oscillate bistably, as cited to Grossberg and Swaminathan (2003); no protocol or parameters. The text says it uses the same habituative and competitive mechanisms as the disparity-gradient development.", "inputs_printed": false},
+    {"name": "Slanted surface from differential filling-in across depths", "figure": "Figure 17 is a schematic only", "shows": "Qualitative input and result: a slanted surface produced by filling-in across depths, cited to Grossberg and Swaminathan (2003); no protocol or parameters.", "inputs_printed": false}
   ],
   "data_explained": [
     {"finding": "Target suppressed near a distractor in V2, with spatial attention restoring the response", "source_cited": "Reynolds, Chelazzi and Desimone (1999)"},
@@ -91,7 +93,7 @@
   "port": {
     "verdict": "not-a-model",
     "blockers": [
-      "No equations are printed in the text or on the 31 pages viewed as images.",
+      "No equations are printed in the text or on the 37 pages viewed as images.",
       "No model constant has a printed value; the parameter table has no model rows.",
       "No numerical method, step size or solver is named.",
       "Sign and kernel of the connections are given in words, except excitatory and inhibitory marks in Figures 2, 6, 15 and 16.",
@@ -120,7 +122,13 @@
     {"work": "Grossberg and Williamson (2001)", "relation": "uses"},
     {"work": "Ohzawa, DeAngelis and Freeman (1990)", "relation": "compares"}
   ],
-  "predecessor_needed_for_equations": [],
+  "predecessor_needed_for_equations": [
+    "Raizada and Grossberg (2001)",
+    "Grossberg and Howe (2003)",
+    "Grossberg and Swaminathan (2003)",
+    "Grossberg and Williamson (2001)",
+    "Grossberg and Seitz (2003)"
+  ],
   "key_claims": [
     {"claim": "Layered circuits of visual cortex realize development, learning, perceptual grouping, attention and 3D vision through bottom-up, horizontal and top-down interactions.", "page": 2},
     {"claim": "The layer 6-to-4 on-center off-surround realizes top-down attentional priming and ART-style matching, and top-down attention acts as a modulatory on-center off-surround.", "page": "12, 14"},
@@ -137,17 +145,18 @@
     "The biased-competition concept lacks a precise anatomical realization.",
     "Developmental and associative claims for layer 5-to-6 and top-down wiring are proposals, not simulated results.",
     "FACADE constraints not yet modelled in a laminar context remain to be fitted to 3D LAMINART circuitry.",
-    "Whether ART-like mechanisms specialize within other cortical areas remains to be seen."
+    "Whether ART-like mechanisms specialize within other cortical areas remains to be seen.",
+    "Figure 16's laminar detail is drawn, not simulated."
   ],
   "open_points": [
     "Volume and page numbers of the venue are not stated in the extracted text.",
-    "The layer of the V2 disparity filter is given as possibly layer 4 (PDF 35) and possibly layer 3B (PDF 34).",
+    "The V2 disparity filter is placed possibly in layer 3B (PDF 34); the layer 4 placement on PDF 35 concerns adding monocular boundary outputs, not the filter. The filter's layer is not stated on PDF 36 to 44.",
     "The line that the five principles on PDF 44 refer to the five constraints on PDF 31 to 34 is an inference and was left unverified against the page.",
-    "The Figure 3 caption's conditional phrase about a hypothetical attended distractor conflicts in wording with the legend; the note reads the caption as describing a hypothetical case.",
+    "The Figure 3 caption's phrase 'with the horizontal distractor attended' is a conditional about a hypothetical case (PDF 13); the legend's attended-target curve does not contradict it.",
     "Figure 3e, Figure 4 and the Figure 5 contrast range were read from plots and are approximate.",
     "Figure 15 caption says the cells are black, but the image shows open white circles.",
     "Simulation 5 gives no stimulus counts; the Venetian blind simulation has no figure.",
-    "The Grossberg and Swaminathan bistability and slanted filling-in simulations are described in prose only, with no protocol or result.",
+    "The Grossberg and Swaminathan bistability and slanted filling-in simulations give a qualitative input and result each, with no protocol or parameters.",
     "The count of pages viewed as images differs between the segment page logs and the master; the master count of 37 of 82 is used here.",
     "The extracted text has duplicated passages and damaged reference fragments; the note does not settle which copy is the printed one in every case."
   ],

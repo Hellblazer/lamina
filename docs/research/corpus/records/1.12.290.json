@@ -138,7 +138,7 @@
   "has_appendix_of_equations": false
  },
  "parameters": {
-  "printed_count": 2,
+  "printed_count": 1,
   "not_printed": [
    "adaptive thresholds tau_ij and tau_ji (no values)",
    "Boston Testbed vigilance value",

@@ -55,9 +55,9 @@
     "stated_on_page": null
   },
   "simulations": [
-    {"name": "Training time, CPU vs GPU", "figure": "Figure 4", "shows": "Training time for 16, 64 and 167 textures, 30 patterns per texture; Fuzzy ARTMAP GPU about 2 times slower at 16 and about 2 times faster at 167", "inputs_printed": true},
-    {"name": "Testing time, CPU vs GPU", "figure": "Figure 5", "shows": "Testing time for the same set-ups; speed-ups up to about 70 times for SOON and about 100 times for Fuzzy ARTMAP", "inputs_printed": true},
-    {"name": "Classification error", "figure": "Figure 6", "shows": "Percent error for 16, 64 and 167 textures; Fuzzy ARTMAP about 4, 21 and 53, SOON about 1, 7 and 18.5 (read from the figure)", "inputs_printed": true},
+    {"name": "Training time, CPU vs GPU", "figure": "Figure 4", "shows": "Training time for 16, 64 and 167 textures, 30 patterns per texture, title RHO = 0.95, 128x128 px; Fuzzy ARTMAP GPU about 2 times slower at 16 and about 2 times faster at 167", "inputs_printed": true},
+    {"name": "Testing time, CPU vs GPU", "figure": "Figure 5", "shows": "Testing time for the same set-ups, title RHO = 0, 128x128 px; speed-ups up to about 70 times for SOON and about 100 times for Fuzzy ARTMAP", "inputs_printed": true},
+    {"name": "Classification error", "figure": "Figure 6", "shows": "Percent error for 16, 64 and 167 textures, title RHO = 0; Fuzzy ARTMAP about 4, 21 and 53, SOON about 1, 7 and 18.5 (read from the figure)", "inputs_printed": true},
     {"name": "Texture recognition success", "figure": null, "shows": "Success rates on the texture set: 48% Fuzzy ARTMAP and 82% SOON, from the abstract", "inputs_printed": null}
   ],
   "data_explained": [],
@@ -71,7 +71,7 @@
       "Figures 1 and 2, which show the kernel steps, are images and not in the extracted text"
     ],
     "what_a_port_needs_from_elsewhere": [
-      "Values of α, β, ε and O, which would have to be guessed from this paper"
+      "Values of α, β, ε and O, which this paper does not give; they would come from the earlier work it cites or be guessed"
     ]
   },
   "builds_on": [
@@ -81,7 +81,8 @@
     {"work": "Martínez-Zarzuela et al. 2007", "relation": "extends"},
     {"work": "Martínez-Zarzuela et al. 2009", "relation": "extends"},
     {"work": "Greenspan 1996", "relation": "compares"},
-    {"work": "Grossberg and Williamson 1999", "relation": "compares"}
+    {"work": "Grossberg and Williamson 1999", "relation": "compares"},
+    {"work": "Harris 2007", "relation": "uses"}
   ],
   "predecessor_needed_for_equations": ["Antón-Rodríguez et al. 2009"],
   "key_claims": [
@@ -102,16 +103,17 @@
     "α, β and ε are not printed on any page, and O is not given",
     "Figures 1 and 2 are images and their kernel steps are not in the extracted text",
     "Figure 4 to 6 values are approximate readings from bars; only the stated ratios and success rates are exact",
-    "The rotation used in the SOON learning update follows one sentence on page 4 only"
+    "The rotation used in the SOON learning update follows one sentence on page 4 only",
+    "The Algorithm 3 line T_J = max(T_j) (page 6) is read from the page image; the text does not state this form"
   ],
   "verdict_note": "The equations are printed on page 4 (choice function, vigilance, rho raise, SOON LTM update), but alpha, beta, epsilon and the rotation count O appear on no page, and every reported simulation (Figures 4 to 6) needs alpha for the Fuzzy ARTMAP choice function, so a rebuild must choose them from outside the paper.",
   "lamina": [
     {"area": "match", "how": "The Fuzzy ART choice function, the vigilance test and the match-reset with raised vigilance are ART search and reset rules, in discrete form."},
-    {"area": "learning", "how": "The SOON LTM update w_J new = β (I ∧ w_J old) + (1 − β) w_J old is a discrete fast-learning rule with a rotation chosen by the activity."},
+    {"area": "learning", "how": "The SOON LTM update w_J new = β (I ∧ w_J old) + (1 − β) w_J old is a discrete learning rule with the rotation chosen by the activity; the paper does not call it fast learning."},
     {"area": "kernel", "how": "none: the choice function is not the shunting rate or a signal function."}
   ],
   "note_quality": {
     "verification_verdict": null,
-    "sections_flagged_uncertain": ["Uncertain"]
+    "sections_flagged_uncertain": ["Uncertain", "Audit B"]
   }
 }

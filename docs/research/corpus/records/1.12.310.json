@@ -44,7 +44,7 @@
   ],
   "equations": {
     "numbered_count": 10,
-    "state_variables": ["V^S (soma potential)", "V^D (dendrite potential)", "V_q (interneuron potential)", "w_ji (projection weight)", "g^E_ji (AMPA conductance from EC cell j)"],
+    "state_variables": ["V^S (soma potential)", "V^D (dendrite potential)", "V_q (interneuron potential)", "w_ji (projection weight)", "g^E_ji (AMPA conductance from EC cell j)", "g^I_qi (GABA-A conductance from interneuron q)", "g_A (AHP conductance)", "t_z (time since the presynaptic spike at terminal z)"],
     "has_appendix_of_equations": true
   },
   "parameters": {
@@ -68,7 +68,8 @@
   "simulations": [
     {"name": "Simulation 1, prewired, scales 40 and 50 cm", "figure": "Figure 3a and 3b", "shows": "10 of 25 granule cells develop place fields; fields cover about half the 6 m track; mean rate 0.43 Hz for cells with fields and 0.2 Hz for others.", "inputs_printed": false},
     {"name": "Simulation 2, prewired, scales 44 and 52 cm", "figure": "Figure 3c and 3d", "shows": "All 25 cells develop place fields over about half the space; mean rate 0.335 Hz; five fields have two peaks.", "inputs_printed": false},
-    {"name": "Simulation 3, learned, two 125-cell DG slices", "figure": "Figure 3e and 3f", "shows": "21 of 25 prewired fields reappear; seven fields gain second peaks; spatial information 4.04 bits per spike; second slice shifted 30 cm covers much of the uncovered space.", "inputs_printed": false}
+    {"name": "Simulation 3, learned, two 125-cell DG slices", "figure": "Figure 3e and 3f", "shows": "21 of 25 prewired fields reappear; seven fields gain second peaks; spatial information 4.04 bits per spike; second slice shifted 30 cm covers much of the uncovered space.", "inputs_printed": false},
+    {"name": "Supporting simulations with Gaussian scale-influence profiles normalized to the total input", "figure": null, "shows": "Mentioned on p. 7 as supporting the model; the paper does not show their results.", "inputs_printed": null}
   ],
   "data_explained": [
     {"finding": "Grid-cell spatial scale increases from 40 cm dorsal to 70 cm ventral along the entorhinal axis", "source_cited": "Hafting et al. (2005)"},
@@ -85,7 +86,7 @@
     "verdict": "partly",
     "blockers": [
       "Axonal delays in the time reset of equation (4) have no values (p. 16).",
-      "Spike reset and initial conditions are not given (pp. 16-18).",
+      "Spike reset and initial membrane potentials are not given (pp. 16-18).",
       "Equation (8) time bounds are unsettled: both printed intervals are empty read literally, and the intended ordering is not settled (p. 18).",
       "The EC grid input is not modeled as equations; firing profile, phase and theta-bound timing are not given.",
       "The CA3 stage and the Now Print signal have no equations.",
@@ -95,6 +96,7 @@
     ],
     "what_a_port_needs_from_elsewhere": [
       "Cell model of Gorchetchnikov and Hasselmo (2005), cited as the source of the cell model and implemented in KInNeSS",
+      "The KInNeSS package the paper names for its simulations, which the paper does not describe (no integrator or step)",
       "Quadratic integrate-and-fire reduction of Hodgkin and Huxley, derived in Ermentrout and Kopell (1986)",
       "Values or form of the axonal delays and the grid-burst input generator, which the paper does not supply"
     ]
@@ -143,8 +145,7 @@
     "Time ordering of the spike-timing function (8): the printed intervals are empty read literally.",
     "Quantitative form of the Now Print signal (not given).",
     "Whether the prewired weights for the other 24 cells follow the one shown in Table 1a.",
-    "Date: text says November 7, 2006; catalog year is 2007.",
-    "Figure 3 panel detail beyond the rasters read from the page."
+    "Date: text says November 7, 2006; catalog year is 2007."
   ],
   "lamina": {
     "pathway": "Conductance-shaped synapses (equations 4 and 5), the AMPA and GABA-A terms in the compartment and interneuron potentials, and the spike-timing term f_N (equation 8) fall under pathway terms and gates.",

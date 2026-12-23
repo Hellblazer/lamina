@@ -1,6 +1,6 @@
 {
  "tumbler": "1.12.536",
- "verdict_note": "The segmentation model's equations are not printed: the paper refers the reader to Francis et al. (2017) for them (pages 4 and 13), and its only printed equations, (1) and (2) on pages 8 and 9, are the measurement equations, so the verdict is no.",
+ "verdict_note": "The segmentation model's equations are not printed: the paper points to Francis et al. (2017) for more details (pages 4 and 13) and does not say that work gives them. Its only printed equations, (1) and (2) on pages 8 and 9, are the measurement equations, so the verdict is no.",
  "title": "Running Large-Scale Simulations on the Neurorobotics Platform to Understand Vision – The Case of Visual Crowding",
  "authors": [
   "Bornet, A.",
@@ -124,9 +124,21 @@
  },
  "simulations": [
   {
+   "name": "Uncrowding with the earlier segmentation model",
+   "figure": "Figure 4B (page 4)",
+   "shows": "Threshold measure for the conditions of Figure 2B, 20 segmentation trials per condition, with the mean template match on a reversed axis; reproduces uncrowding.",
+   "inputs_printed": null
+  },
+  {
+   "name": "Example trial of the combined system",
+   "figure": "Figure 7B (page 6)",
+   "shows": "One segmentation trial for an inward-outward condition of experiment 1b; the selection signal overlaps target and flanker, so segmentation fails.",
+   "inputs_printed": null
+  },
+  {
    "name": "Simulation 1: Vernier discrimination, experiment 1b of Manassi et al. (2012)",
    "figure": "Figures 9, 10 and 11 (pages 7 and 8)",
-   "shows": "Threshold elevation for inner and outer flankers at 3.89 degrees; full system versus ablations of retina and saliency modules. Outer flanker exceeds inner by about 0.4 with both modules on, per the Figure 10C reading.",
+   "shows": "Threshold elevation for inner and outer flankers at 3.89 degrees; full system versus ablations of retina and saliency modules. Outer flanker exceeds inner by about 0.4 with both modules on (approximate, read from the Figure 10C bars).",
    "inputs_printed": true
   },
   {
@@ -138,7 +150,7 @@
   {
    "name": "Simulation 3: five-square-flanker display",
    "figure": "Figure 15 (page 12)",
-   "shows": "Illusory contours between squares, generated to a lesser extent after retinal distortion. No measurement is reported.",
+   "shows": "Illusory contours form between almost all squares; the text says the model still generates them, to a lesser extent. No measurement is reported and no comparison without the retina model is given.",
    "inputs_printed": null
   }
  ],
@@ -159,7 +171,7 @@
  "port": {
   "verdict": "no",
   "blockers": [
-   "The segmentation model's equations and parameters are not printed; the paper refers to Francis et al. (2017) for them.",
+   "The segmentation model's equations and parameters are not printed; the paper points to Francis et al. (2017) for more details (page 4) and for the exact spatial-alignment mechanism (page 13), and does not say that work gives them.",
    "The selection-signal radius has no numerical value on any page.",
    "The slope and intercept of the threshold-to-match mapping are not stated.",
    "The spread of the saliency-off Gaussian is not stated.",
@@ -310,7 +322,7 @@
   }
  ],
  "note_quality": {
-  "verification_verdict": "No explicit verdict word in the note. The note records an audit (A, B), an equation reconciliation (2 rows matched), and a Codex cross-check (31 rows: 27 agree, 1 disagree and corrected, 3 cannot tell).",
+  "verification_verdict": "No explicit verdict word in the note. The note records an audit (A, B), an equation reconciliation (2 rows matched), and two Codex cross-checks: the first of 31 rows (27 agree, 1 disagree and corrected, 3 cannot tell) and the second of 36 rows (34 agree, 0 disagree, 2 cannot tell).",
   "sections_flagged_uncertain": [
    "Uncertain",
    "Index quality"

@@ -28,7 +28,7 @@
   "illusory-contours",
   "laminar-projections"
  ],
- "summary": "A review and theory paper on the LAMINART model of V1 and V2. The authors argue that top-down attention, folded back from layer 6 into layer 4 through a modulatory on-center off-surround, can enhance and select active cells without creating suprathreshold activity by itself, and that layer 2/3 collinear grouping feeds back through the same path. Two simulations reproduce Roelfsema et al. (1998) attentional spread along a traced curve, with onset near 200 ms, and Polat et al. (1998) collinear-flanker contrast cross-over. The paper treats the folded path as an implementation of ART matching and offers a hypothesis that sensory cortices of all modalities share it. The model is stated in words only; no equations, parameters or integration method are printed.",
+ "summary": "A review and theory paper on the LAMINART model of V1 and V2. Top-down attention, folded back from layer 6 into layer 4 through a modulatory on-center off-surround, can enhance and select active cells without creating suprathreshold activity alone, and layer 2/3 collinear grouping feeds back through the same path. Two simulations reproduce Roelfsema et al. (1998) attentional spread along a traced curve, with onset near 200 ms, and Polat et al. (1998) collinear-flanker contrast cross-over. The paper treats the folded path as an implementation of ART matching and hypothesises that sensory cortices of all modalities may share it. The model is stated in words only; no equations, parameters or integration method are printed.",
  "named_models": [
   "LAMINART",
   "ART (matching rule)"
@@ -61,13 +61,23 @@
   },
   {
    "name": "layer 1 to layer 2/3 attentional input",
-   "what_it_does": "Layer 1 dendrites of layer 2/3 cells may carry an attentional modulatory input; the paper says this pathway is explored in Raizada and Grossberg (2001).",
+   "what_it_does": "Layer 1 dendrites of layer 2/3 cells may carry an attentional modulatory input. The authors say this pathway is implemented and explored in Raizada and Grossberg (2001).",
    "page": 9
   },
   {
    "name": "Gaussian attentional feedback into V1 layer 6",
    "what_it_does": "In the Roelfsema simulation, a two-dimensional Gaussian feeds V1 layer 6 at the curve end nearest fixation from stimulus onset.",
    "page": 12
+  },
+  {
+   "name": "shunting on-center off-surround",
+   "what_it_does": "The shunting on-center off-surround is the basic circuit form; the Polat section describes the layer 6 to 4 off-surround as divisive and shunting.",
+   "page": null
+  },
+  {
+   "name": "reverberatory working-memory loops",
+   "what_it_does": "Section 5.1 names these as a possible role of long-range prefrontal horizontal connections, alongside grouping. The model does not implement them.",
+   "page": null
   }
  ],
  "equations": {
@@ -84,7 +94,10 @@
    "attention Gaussian width",
    "attention Gaussian amplitude",
    "flanker spacing and size",
-   "simulation time step"
+   "simulation time step",
+   "connection weights",
+   "cell thresholds",
+   "time constants"
   ],
   "table_page": null
  },
@@ -127,7 +140,7 @@
  ],
  "port": {
   "verdict": "not-a-model",
-  "verdict_note": "The note finds no numbered or displayed model equations anywhere in the text, and every page from PDF 1 to 25 was viewed as an image with none on it (Equations section, PDF pp. 1 to 25), so the paper prints no equations to build from.",
+  "verdict_note": "The note finds no numbered or displayed model equations in the extracted text. Its first-pass page views of PDF 1 to 25 found none on the page images, but its second pass re-read the text layer and viewed only PDF p. 8, so that page-view claim is not confirmed by it. The paper prints no equations to build from.",
   "blockers": [
    "no cell equations",
    "no weights, kernel widths or ranges",
@@ -284,7 +297,7 @@
    "page": 20
   },
   {
-   "claim": "The same layer 6 to 4 selection circuit lets the developing brain keep the matching rule at every position along a grouping, so pre-attentive grouping is its own attentional prime.",
+   "claim": "The paper summarises the property as pre-attentive grouping being its own attentional prime (Grossberg 1999a), and says the layer 6 to 4 selection circuit lets the developing brain keep the matching rule at every position along a grouping.",
    "page": 20
   },
   {
@@ -311,8 +324,9 @@
   "Relative strength of the three routes into V1 layer 6 is not stated; the paper presents one pathway (V2 layer 6 to V1 layer 1, then layer 5 apical dendrites, then layer 6).",
   "Parameters section cites an Appendix (in the Figure 1 caption, PDF p. 8) that is not printed in the PDF; the note's Audit B could not resolve it.",
   "The paper says top-down feedback controls plasticity and cites other work for it; no learning law is given here.",
-  "Bibliography (PDF pp. 26-35) was not viewed; the reference list shows extraction damage in the text layer.",
-  "The same extracted text is held under tumbler 1.12.461 under a file-name title; the catalog entry for 1.12.528 has no author or year."
+  "Bibliography (PDF pp. 26-35): only PDF p. 30 was viewed, and it shows one alphabetical run with no repeated entries. The text-layer claim that the reference list repeats in full is unsettled. The text layer shows extraction damage.",
+  "The same extracted text is held under tumbler 1.12.461 under a file-name title; the catalog entry for 1.12.528 has no author or year.",
+  "Figure 2 caption and text differ on the reference point for the 200 ms onset: the caption places it about 200 ms after the initial activity burst, the text about 200 ms after stimulus onset (PDF pages 11 and 12)."
  ],
  "lamina": [
   "kernel: the paper states the shunting on-center off-surround and divisive, shunting off-surround effect on the contrast-response slope; it gives no kernel width or sign per connection.",

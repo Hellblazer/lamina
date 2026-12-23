@@ -126,8 +126,10 @@
   "numbered_count": 0,
   "state_variables": [
    "x_i (STM activity)",
-   "y_ki (transmitter gate)",
-   "z_ki (LTM trace)",
+   "y_ji, Y_ji (transmitter gates, Figure 7)",
+   "y_ki (transmitter gate, Figure 8)",
+   "z_ji, Z_ji (LTM traces, Figure 7)",
+   "z_ki (LTM trace, Figure 8)",
    "V (membrane voltage)",
    "m, h, n (ionic processes, labelled in the figure only)"
   ],
@@ -234,7 +236,7 @@
   },
   {
    "work": "Grossberg (1980)",
-   "relation": "cites-for-equations"
+   "relation": "uses"
   },
   {
    "work": "Grossberg and Versace (2008)",

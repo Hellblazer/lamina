@@ -27,7 +27,7 @@
   "tsvq",
   "generalized-lloyd"
  ],
- "summary": "Campos and Carpenter present S-TREE, an online algorithm that builds a binary tree of weight vectors for clustering and tree-structured vector quantization. S-TREE1 routes each input from the root along the nearer child, splits the winning leaf when its relative cost passes a threshold, and prunes a cheap leaf when the node limit is reached. S-TREE2 follows the two nearest candidates at each level to reduce the bias of the tree constraint. On the printed examples, S-TREE2 matches or beats k-means on two Gaussian mixtures, and on a Gauss-Markov source and 4 x 4 block compression of Lena it reaches close to generalized Lloyd PSNR at a small fraction of its training time. The paper reports no perceptual or behavioural data.",
+ "summary": "Campos and Carpenter present S-TREE, an online algorithm that builds a binary tree of weight vectors for clustering and tree-structured vector quantization. S-TREE1 routes each input from the root along the nearer child, splits the winning leaf when its relative cost passes a threshold, and prunes a cheap leaf when the node limit is reached. S-TREE2 follows the two nearest candidates at each level to reduce the bias of the tree constraint. S-TREE2 matches or beats k-means on two Gaussian mixtures, and on a Gauss-Markov source and 4 x 4 block compression of Lena it reaches close to generalized Lloyd PSNR at a fraction of its training time. The paper reports no perceptual or behavioural data.",
  "named_models": [
   "S-TREE1",
   "S-TREE2",
@@ -100,7 +100,9 @@
    "alpha (global rate of the general competitive update; no numeric value, decreases over time)",
    "p (percent significance level of Eq. 7; no value selected)",
    "soft-competition node-rate schedule (h_j)",
-   "per-codebook node limit U for the vector quantization runs"
+   "per-codebook node limit U for the vector quantization runs",
+   "Gaussian mixture component parameters, sample counts (Fig. 10) and random seeds (pp. 6-13)",
+   "Gauss-Markov starting state (p. 13)"
   ],
   "table_page": "7 (Table 1), 13 (Table 2), 19 (Table 7)"
  },
@@ -114,37 +116,37 @@
    "name": "S-TREE1 and S-TREE2 on a four-component Gaussian mixture and a non-Gaussian distribution",
    "figure": "Figs. 7 and 9 (pp. 6-7)",
    "shows": "S-TREE1 leaves miss the true centres and the outer leaves cost more in the non-Gaussian case; S-TREE2 gives better centres and boundaries.",
-   "inputs_printed": null
+   "inputs_printed": false
   },
   {
    "name": "S-TREE2 growth on eight 2-D Gaussian components",
    "figure": "Fig. 10 (pp. 8-9)",
    "shows": "Step-by-step growth and pruning from the tree before each split or prune to the final tree, including a Type III prune.",
-   "inputs_printed": true
+   "inputs_printed": false
   },
   {
    "name": "TSVQ versus S-TREE2 on eight 2-D and eight 3-D components",
    "figure": "Figs. 11 and 12 (p. 10)",
    "shows": "SSE 8.6 (TSVQ) against 6.5 (S-TREE2) in 2-D, and 12.3 against 11.8 in 3-D.",
-   "inputs_printed": true
+   "inputs_printed": false
   },
   {
    "name": "K-means versus S-TREE2 on sixteen 2-D and sixteen anisotropic components",
    "figure": "Figs. 13 and 14 (p. 11)",
    "shows": "SSE 5.0 (K-means) against 4.7 (S-TREE2) in 2-D, and 35.8 against 34.7 for anisotropic components.",
-   "inputs_printed": true
+   "inputs_printed": false
   },
   {
    "name": "equal-probability versus equal-distortion codebooks",
    "figure": "Fig. 17 (p. 12)",
    "shows": "SSE 8.4 with equal probability and 6.7 with equal distortion, on two clouds of 1000 points and 16 codewords.",
-   "inputs_printed": true
+   "inputs_printed": false
   },
   {
    "name": "Gauss-Markov source, input dimensions 1 to 7",
    "figure": "Tables 3 and 4 (pp. 14-15); Figs. 18 and 19 (pp. 13-15)",
    "shows": "PSNR and training time for TSVQ, GLA, S-TREE1 and S-TREE2; at dimension 7 and 128 codewords, 10.7, 11.2, 10.8 and 11.1 dB, with S-TREE2 recovering 83 percent of the GLA gain. PSNR measured on the training set.",
-   "inputs_printed": true
+   "inputs_printed": false
   },
   {
    "name": "4 x 4 block image compression, Lena test image",
@@ -165,7 +167,8 @@
   "what_a_port_needs_from_elsewhere": [
    "A convention for the Type I grandparent child-link update, since a literal port cannot set it from the page.",
    "A numeric value or schedule for alpha, if the general competitive form is to be used rather than the 1/N_j rate.",
-   "A value for the significance level p, if the Eq. 7 split test is to be used; the paper does not use it in its simulations."
+   "A value for the significance level p, if the Eq. 7 split test is to be used; the paper does not use it in its simulations.",
+   "Gaussian mixture component parameters, sample counts and seeds, and the Gauss-Markov starting state, to rerun the clustering and Gauss-Markov simulations."
   ]
  },
  "builds_on": [

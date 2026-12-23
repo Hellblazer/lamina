@@ -147,13 +147,13 @@
    "name": "STORE 3 WTA preprocessor",
    "figure": "Fig. 7",
    "shows": "One item fans out to seven WTA nodes with random strengths; node J = 5 wins and is the only node above threshold T; seven repeats activate seven different nodes.",
-   "inputs_printed": null
+   "inputs_printed": true
   },
   {
    "name": "STORE 3 WTA working memory",
    "figure": "Fig. 8",
    "shows": "Response to the sequence BABBCA step by step, and to other sequences with repeats; the equilibrated bars encode the correct input order; small A gives primacy.",
-   "inputs_printed": null
+   "inputs_printed": true
   },
   {
    "name": "STORE 3 PGS",
@@ -265,10 +265,6 @@
    "relation": "uses"
   },
   {
-   "work": "Carpenter and Grossberg 1991, 1992; Carpenter et al. 1991, 1992",
-   "relation": "uses"
-  },
-  {
    "work": "Boardman et al. 1993",
    "relation": "compares"
   }
@@ -320,7 +316,7 @@
   "pathway: input gate I and complementary gate I^c (eqs 2, 3, 14) and the decay term -B x_i (eq 7) are pathway terms of the same form",
   "learning: F1 to F2 storage tracks F1 while inputs are off (eq 3), described by the paper as adaptive filter and competitive learning",
   "match: the paper links STORE output to an ARTMAP categorizer (ARTSTORE, Section 9) but gives no ART search or reset equation",
-  "kg14: the paper builds a chunk hierarchy by stacking STORE layers W1 to Wn (Section 4) without an equation for the stacking"
+  "kg14: Section 4 (p. 3) says hierarchies of working memories W1 to Wn are needed so that each node codes a chunk of the level below; the paper builds no such hierarchy and gives no stacking equation"
  ],
  "note_quality": {
   "verification_verdict": "No single verdict word in the note. It records a basis of indexed text read in full plus page views of all twelve pages, audit A and audit B corrections, an equation reconciliation against a second transcription, and two Codex reconciliation passes. Port status recorded as partly integrable.",

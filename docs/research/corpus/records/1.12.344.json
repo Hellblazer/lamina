@@ -110,7 +110,7 @@
   "not_printed": [
    "balance of excitation and inhibition in layer 2/3 and in the 6-to-4 on-center",
    "ART vigilance",
-   "strength of shunting inhibition",
+   "shunting type of inhibition",
    "attentional Gaussian fed into layer 6 (Figure 3)"
   ],
   "table_page": null
@@ -124,25 +124,25 @@
   {
    "name": "Reynolds et al. 1999 attention and competition (Figure 3e)",
    "figure": "Figure 3",
-   "shows": "Model activity of a vertical cell stimulated by a target bar, with and without a distractor and with a spatial attention Gaussian fed into layer 6. The model reproduces the Reynolds et al. pattern, in which attention restores suppressed activity. The simulation is from Grossberg and Raizada (2000) and is described only in the caption.",
+   "shows": "Model activity of a vertical cell stimulated by a target bar, with and without a distractor and with a spatial attention Gaussian fed into layer 6. The model reproduces the Reynolds et al. pattern, in which attention restores suppressed activity. The simulation is from Grossberg and Raizada (2000) and is described only in the caption. The caption adds two hypothetical conditions: the distractor alone would give a very weak response, and with both bars present and the distractor attended the cell would respond, but more weakly than with neither attended.",
    "inputs_printed": true
   },
   {
    "name": "Roelfsema et al. 1998 curve tracing (Figure 4c)",
    "figure": "Figure 4",
-   "shows": "Timing and location of enhanced firing along a target curve after Roelfsema et al. The text does not say the model reproduces the later onset for distal segments.",
+   "shows": "Timing and location of enhanced firing along a target curve after Roelfsema et al. Fixation for 300 ms, then a target curve and a distractor curve presented together, the target joined to the fixation point, and a saccade after 600 ms. The text reports later enhancement for distal segments (personal communication). The text does not say the model reproduces the distal delay.",
    "inputs_printed": true
   },
   {
    "name": "Polat et al. 1998 collinear contrast effects (Figure 5c)",
    "figure": "Figure 5",
-   "shows": "Response across target contrasts for a variable-contrast Gabor with fixed co-linear flankers. Excitation at low contrast is attributed to layer 2/3, and inhibition at high contrast to the layer 6-to-4 off-surround.",
+   "shows": "Response across target contrasts for a variable-contrast Gabor with fixed co-linear flankers outside the classical receptive field. Flankers alone leave the response at baseline. Excitation at low contrast is attributed to layer 2/3, and inhibition at high contrast to the layer 6-to-4 off-surround.",
    "inputs_printed": true
   },
   {
    "name": "ARTSCAN letter learning and object-based reaction times",
    "figure": null,
-   "shows": "Letter learning across size, position and orientation at 98.1% accuracy with a compression factor of 430. The text says the model simulates faster reaction times at the non-cued end of an attended object. No figure.",
+   "shows": "Letter learning across size, position and orientation at 98.1% accuracy, with a compression factor of 430 in the number of category representations, compared with learning the database without view-invariant categories. The text says the model simulates faster reaction times at the non-cued end of an attended object. No figure.",
    "inputs_printed": null
   },
   {
@@ -156,6 +156,36 @@
    "figure": null,
    "shows": "Formation of layer 2/3 and layer 6-to-4 connections from statistically regular stimuli, cited to Grossberg and Williamson (2001) and Grossberg and Seitz (2003). No training inputs are given.",
    "inputs_printed": false
+  },
+  {
+   "name": "Spatial Object Search quantitative fit",
+   "figure": null,
+   "shows": "Quantitative fit to a large human visual-search database (Grossberg, Mingolla and Ross 1994), cited on p. 15. The text cites Reynolds and Desimone (2003) on filling-in of attentional spotlights. Not shown here.",
+   "inputs_printed": null
+  },
+  {
+   "name": "LAMINART attention along an illusory contour",
+   "figure": null,
+   "shows": "Flow of attention along an illusory contour, consistent with data of Moore et al. (1998), cited to Raizada and Grossberg (2001) (p. 12).",
+   "inputs_printed": null
+  },
+  {
+   "name": "SMART spike, LFP, current-source density and cognitive-level data",
+   "figure": null,
+   "shows": "Quantitative simulation of data at the spike, local field potential, current-source density and cognitive levels (p. 23). No figure.",
+   "inputs_printed": null
+  },
+  {
+   "name": "3D FORMOTION motion dynamics",
+   "figure": null,
+   "shows": "Quantitative simulation and prediction of the temporal dynamics of motion responses, including probabilistically defined coherence (p. 8). No figure.",
+   "inputs_printed": null
+  },
+  {
+   "name": "Disparity-gradient development and Necker cube bistability",
+   "figure": null,
+   "shows": "Development of disparity-gradient receptive fields through habituation and competition, and bistable 3D boundary and surface percepts of a Necker cube (Grossberg and Swaminathan 2004; p. 24). No figure.",
+   "inputs_printed": null
   }
  ],
  "data_explained": [
@@ -202,6 +232,18 @@
   {
    "finding": "Probabilistic decision data in area LIP",
    "source_cited": "Shadlen and Newsome 2001; Roitman and Shadlen 2002; explained by Grossberg and Pilly 2007 per the text"
+  },
+  {
+   "finding": "Variable number and timing of cortical spikes, which balanced excitation and inhibition are cited as explaining",
+   "source_cited": "Shadlen and Newsome 1998; van Vreeswijk and Sompolinsky 1998"
+  },
+  {
+   "finding": "Top-down feedback controls adult perceptual learning and thalamic plasticity",
+   "source_cited": "Ahissar and Hochstein 1993; Gao and Suga 1998; Krupa et al. 1999; Parker and Dostrovsky 1999"
+  },
+  {
+   "finding": "Intracortical grouping feedback and intercortical attentional feedback each rapidly synchronize firing across higher and lower areas (p. 14)",
+   "source_cited": "Grossberg and Somers 1991; Grossberg and Grunewald 1997; Yazdanbakhsh and Grossberg 2004; Grossberg and Versace 2007"
   }
  ],
  "port": {
@@ -269,6 +311,22 @@
   {
    "work": "Grossberg and Raizada 2000 (Figure 3 to 5 simulations)",
    "relation": "cites-for-parameters"
+  },
+  {
+   "work": "Chey et al. 1997",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg et al. 2001",
+   "relation": "uses"
+  },
+  {
+   "work": "Berzhanskaya et al. 2007",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg and Pilly 2007 (3D FORMOTION)",
+   "relation": "uses"
   }
  ],
  "predecessor_needed_for_equations": [
@@ -317,7 +375,10 @@
   "The values behind the Figure 3 to 5 simulations are in Grossberg and Raizada (2000), not in this paper.",
   "The text cites Fazl et al. for the ARTSCAN numbers (98.1%, compression factor 430) but does not say which Fazl et al. article they come from.",
   "The printed reference list has a defect: the Seitz and Watanabe (2003) entry reads Nature, 422, 6927 with no page range. The printed list has no Engel 1984 entry.",
-  "The text file's catalog title suffix is the report number, and the PDF file name is that of Raizada and Grossberg (2003)."
+  "The text file's catalog title suffix is the report number, and the PDF file name is that of Raizada and Grossberg (2003).",
+  "Figure 2 leaves some feedback paths out, so the connection set of the V1 and V2 circuit is not complete on the page (p. 8).",
+  "The layer 5-to-6 horizontal contacts of 3D LAMINART are assumed to form selectively during development, by analogy with other simulated connections (p. 21).",
+  "The text does not say whether the model reproduces the later onset for distal segments in Figure 4 (p. 13)."
  ],
  "lamina": [
   {

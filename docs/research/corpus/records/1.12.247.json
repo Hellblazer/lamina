@@ -32,7 +32,8 @@
     {"name": "rule-plus-exceptions representation", "what_it_does": "Bimodal box size distribution (mean 2.2 and 2.1 boxes per class), read by the authors as a few large boxes plus exceptions near the boundary", "page": 3},
     {"name": "predictive-power index", "what_it_does": "Per-dimension proportion of correctly valued training items; compared with the normalized plane parameters of the learned weights", "page": 4},
     {"name": "orienting system (hippocampal)", "what_it_does": "A lesion removes vigilance control, so the model behaves as if vigilance were very low", "page": 4},
-    {"name": "critical feature pattern", "what_it_does": "ART learning, as the paper states it, creates new categories autonomously and refines learned critical feature patterns", "page": 4}
+    {"name": "critical feature pattern", "what_it_does": "ART learning, as the paper states it, creates new categories autonomously and refines learned critical feature patterns", "page": 4},
+    {"name": "linear separability of learned weights", "what_it_does": "The 5-4 stimuli are taken to be linearly separable, so the learned boxes should not overlap substantially", "page": 4}
   ],
   "equations": {
     "numbered_count": 1,
@@ -60,7 +61,7 @@
     {
       "name": "distributed ARTMAP with self-supervision on the 5-4 structure, fit to mean human data",
       "figure": "Figure 1 (p. 3)",
-      "shows": "Mean score per item (items 1 to 16) for the model against the average of 30 human data sets; the fit to one set of data is plotted, with the best fit to the mean and the average of the individual best fits",
+      "shows": "Mean score per item (items 1 to 16) for the model against the average of 30 human data sets; best fits to the mean of the 30 responses, shown for one set of data, with the average of the individual best fits",
       "inputs_printed": true
     },
     {
@@ -88,7 +89,8 @@
       "Baseline vigilance, choice parameter and signal function are not printed",
       "Grid spacing and fit criterion for the tuned parameters are not printed",
       "The procedure that finds the optimal separating plane is not given",
-      "The amnesic protocol is not shown"
+      "The amnesic protocol is not shown",
+      "The basis for scoring the unlabelled Transfer items is not defined"
     ],
     "what_a_port_needs_from_elsewhere": [
       "Carpenter, Milenova and Noeske 1998: distributed ARTMAP equations and constants",
@@ -119,7 +121,9 @@
     "The fit quality in Figure 1 is read by eye from the page image; the y axis is unlabelled",
     "The volume of the proceedings is not printed",
     "Whether the cited amnesic simulations used the same parameters is not determined",
-    "The paper names no limitation of the network itself"
+    "The paper names no limitation of the network itself",
+    "The page prints 200 runs in Equation (1) and 100 runs for the simulations; the difference is not resolved",
+    "The basis for scoring the unlabelled Transfer items is not stated"
   ],
   "lamina": [
     "match: the vigilance control and hyper-box match and reset of distributed ARTMAP bear on the ART search; the choice and reset rules are not printed here",
@@ -136,6 +140,6 @@
   ],
   "note_quality": {
     "verification_verdict": null,
-    "sections_flagged_uncertain": ["Uncertain", "Simulations (Figure 1 gap values; item 16 omitted from the gap list, Audit B)", "Codex reconciliation (grid spacing and fit criterion left as cannot-tell; 100 versus 200 runs)"]
+    "sections_flagged_uncertain": ["Uncertain", "Simulations (Figure 1 gap values; item 16 omitted from the gap list, Audit B)", "Codex reconciliation (grid spacing and fit criterion left as cannot-tell; 100 versus 200 runs)", "Codex reconciliation, second pass (Transfer scoring basis; Figure 1 values at items 13 and 16)"]
   }
 }

@@ -63,7 +63,8 @@
       "numerical integration method",
       "integration step size",
       "value of the adjustment step in Experiment 3 (printed only as small increments)",
-      "definition of the contrast measure behind the about 31% value"
+      "definition of the contrast measure behind the about 31% value",
+      "refresh rate of the TAXAN screen used for observer CT (none printed)"
     ],
     "table_page": null
   },
@@ -92,7 +93,7 @@
     },
     {
       "finding": "X-junction figures need more contrast than T-junction figures to look nearer, and the longer exposure needed for X-junctions is consistent with FACADE",
-      "source_cited": "this paper, Experiment 3 introduction (p. 15); no numbers given in the results"
+      "source_cited": "this paper, Experiment 3 introduction (p. 15) and Discussion (p. 19); no numbers given in the results"
     }
   ],
   "port": {
@@ -131,7 +132,7 @@
       "page": "8-10"
     },
     {
-      "claim": "Interposition and partial occlusion contribute to perceived depth only together with a cooperative contrast cue; on their own they are not strong enough to beat a strong conflicting contrast cue.",
+      "claim": "Interposition and partial occlusion contribute to perceived depth when combined with a cooperative contrast cue; on their own they are not strong enough to beat a strong conflicting contrast cue.",
       "page": "19-20"
     },
     {

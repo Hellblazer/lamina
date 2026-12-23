@@ -33,7 +33,7 @@
  "mechanisms": [
   {
    "name": "speech sound map",
-   "what_it_does": "Acquires discrete sound units from the auditory state map; its feedback projections define the expected sensory feedback for each target sound; its feedforward projections elicit motor programs. Its neurons are mirror-like.",
+   "what_it_does": "Acquires discrete sound units from the auditory state map; its neurons learn the expected formant trajectories (or ratios) of a target sound (Section 4); its feedback projections define the expected sensory feedback for each target sound; its feedforward projections elicit motor programs. Its neurons are mirror-like.",
    "page": 4
   },
   {
@@ -58,8 +58,8 @@
   },
   {
    "name": "GO signal",
-   "what_it_does": "Computed by the supplementary motor area and basal ganglia; gates speech sound map output to motor cortex from zero to one and sets speaking rate in proportion to its magnitude. At zero, output is gated off.",
-   "page": null
+   "what_it_does": "Computed by the supplementary motor area and basal ganglia; gates speech sound map output to motor cortex from zero to one and sets speaking rate in proportion to its magnitude. At zero, output is gated off (Section 7).",
+   "page": 14
   },
   {
    "name": "pseudoinverse Jacobian sensory-to-motor mapping",
@@ -115,6 +115,12 @@
    "figure": "Fig. 7",
    "shows": "Adaptation curve over 65 epochs (15 baseline, 16-20 ramp, 21-45 training, 46-65 post-test) that matches the data except at one ramp-phase epoch and reproduces the after-effect.",
    "inputs_printed": true
+  },
+  {
+   "name": "babbling-based auditory-to-motor mapping simulation (earlier, cited)",
+   "figure": null,
+   "shows": "Biologically plausible network that learns the auditory-to-motor mapping during babbling; cited from Guenther et al. (1998) and not reproduced in this paper (p. 5).",
+   "inputs_printed": false
   }
  ],
  "data_explained": [
@@ -292,7 +298,7 @@
   "The year of record: 2012 from the running head, while the indexed text shows 2008 and 2009 dates",
   "The numerical method, step size and parameters are not printed; no page says whether Figs. 2, 5 and 7 simulations were run for this paper",
   "The pilot articulometry study (Section 5.2, p. 10) is described in one sentence with no figure or data",
-  "The 95% interval agreement is the authors' own; no test statistic is given",
+  "The 95% interval comparisons are figure-specific: the Fig. 5 model lines fall within the human 95% intervals (pp. 9-10); the Fig. 7 model band is the model's own 95% interval, set against human means with standard error bars, with one significant ramp-phase discrepancy (p. 12); the paper gives no common interval claim and no test statistic",
   "The status of the untested fMRI prediction is the authors' claim and was not checked against later data"
  ],
  "lamina": [

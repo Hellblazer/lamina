@@ -89,7 +89,7 @@
   {
    "name": "Vector associative map",
    "what_it_does": "Implements the inhibitory matching of the Where/How stream for spatial and motor learning.",
-   "page": "26-27"
+   "page": "35-36"
   },
   {
    "name": "Double-opponent networks (FACADE)",
@@ -128,25 +128,25 @@
   {
    "name": "ARTPHONE on variable-rate speech",
    "figure": "Fig. 4 (data), Figs. 5 and 6 (schematics), pp. 14-15",
-   "shows": "Fused [iga] or [iba] and whether the second stop is heard as distinct, by silence interval; the paper says the model simulates Repp (1980) quantitatively, and no model output is drawn",
+   "shows": "Fused [iga] or [iba] and whether the second stop is heard as distinct, by silence interval. With [ib]-[ga] and a short silence the phonological mismatch resets working memory, giving [iga]; with [ib]-[ba] and a short silence the second [b] maintains the resonance, giving [iba]; with [ib]-[ba] and a long silence the resonance habituates and two stops are heard (pp. 14-16). The paper says the model simulates Repp (1980) quantitatively, and no model output is drawn",
    "inputs_printed": true
   },
   {
    "name": "ARTSTREAM on auditory continuity",
    "figure": "Fig. 2 p. 9; model Figs. 7 and 8, pp. 17-18",
-   "shows": "Tone perceived as continuing through noise when the tone resumes and not otherwise; no quantitative output in the text",
+   "shows": "Under appropriate temporal and amplitude conditions, the tone is perceived as continuing through the noise when it resumes, and not otherwise (Fig. 2, p. 9). The spectral stream resonance takes time to develop, so the tone resonance is heard only near the second tone's onset (p. 18); no quantitative output in the text",
    "inputs_printed": true
   },
   {
    "name": "Corticogeniculate brightness model (Gove, Grossberg and Mingolla 1995)",
    "figure": "Fig. 11, p. 23 (input Fig. 11A)",
-   "shows": "LGN ON and OFF responses, boundary equilibrium, and filled-in brightness, with the disk lighter than the surround",
+   "shows": "LGN ON and OFF responses, boundary equilibrium, and filled-in brightness; the Ehrenstein disk shows uniformly enhanced brightness relative to its surround (text p. 22; Fig. 11D)",
    "inputs_printed": true
   },
   {
    "name": "ART search and amnesia model (earlier model)",
    "figure": "Figs. 12 and 13, pp. 25 and 28",
-   "shows": "No simulation output or protocol printed; lesion results of the earlier model are reviewed in words (p. 32)",
+   "shows": "No simulation output or protocol printed. The text reviews the earlier model's orienting-subsystem lesion in words (p. 32): unlimited anterograde amnesia, limited retrograde amnesia, failed consolidation, learning of the first event in a series, abnormal novelty reactions, normal priming, and normal processing of familiar events",
    "inputs_printed": false
   }
  ],
@@ -218,6 +218,10 @@
   {
    "finding": "Superior colliculus learning of saccade control",
    "source_cited": "Grossberg, Roberts, Aguilar and Bullock (1997)"
+  },
+  {
+   "finding": "Binocular rivalry and modal versus amodal surface percepts",
+   "source_cited": "Logothetis et al. (1996); Schiller (1994)"
   }
  ],
  "port": {
@@ -300,7 +304,7 @@
   },
   {
    "claim": "The matching rule assures stable learning, and familiar inputs directly access the category with the globally best match",
-   "page": "10, 32"
+   "page": "10, 31-32"
   },
   {
    "claim": "The layer 6 to layer 4 on-center off-surround circuit in V1 and V2 realizes the ART matching circuit, and this circuit is predicted throughout sensory and cognitive neocortex",
@@ -325,7 +329,7 @@
   "The numerical value of vigilance is not printed anywhere in the paper",
   "ARTPHONE and ARTSTREAM parameters, the numerical method and any step size are not printed",
   "The model's own Repp (1980) shift is not reported; the 100 to 150 ms shift is Repp's measured difference",
-  "Table 1 (p. 29): the extracted text shows three case columns and the page view shows four; the fourth case (S_i and x_j both inactive, no change) rests on the page view, and the note leaves a page-image check open",
+  "Table 1 (p. 29): the extracted text shows three case columns; the Audit A page view and a second render show four. The fourth case (S_i and x_j both inactive, no change) rests on those page views, and the first verifier did not accept it",
   "Whether the Sillito et al. (1994) quotation is exact is unclear from the text",
   "The ART amnesia model gives no protocol or measurements in this text"
  ],
@@ -340,7 +344,7 @@
   "lightness: corticogeniculate ON and OFF LGN responses and their weaker combined contribution at line ends, with the brightness button (pp. 20-23)",
   "fillingin: the brightness button feeds a boundary-gated filling-in domain; Fig. 11D shows the filled-in disk (p. 23)",
   "match: ART matching rule, the resonance inequality and reset condition (p. 30), vigilance and orienting subsystem (pp. 25, 31), and ART search (p. 28)",
-  "learning: instar law (pp. 26, 29) and vector associative map for the Where stream (pp. 26-27)"
+  "learning: instar law (pp. 26, 29) and vector associative map for the Where stream (pp. 35-36)"
  ],
  "note_quality": {
   "verification_verdict": null,

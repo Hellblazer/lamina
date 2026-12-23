@@ -24,7 +24,7 @@
   },
   "parameters": {
     "printed_count": 35,
-    "not_printed": ["amplitude A of Eq. 3", "A0 (polar radius offset of Eq. 2)", "W+ and W- (ODD normalizations)", "lambda_H values for K = 4 and 6", "gap-interval symbol G in the amoeba generator", "pixel-to-degree scale in the Methods"],
+    "not_printed": ["amplitude A of Eq. 3", "A0 (polar radius offset of Eq. 2)", "W+ and W- (ODD normalizations)", "lambda_H values for K = 4 and 6", "fitting algorithm and error weighting for lambda in Eq. 1", "Gaussian widths of the Bowtie kernel (p. 10)", "gap-interval symbol G in the amoeba generator", "pixel-to-degree scale in the Methods"],
     "table_page": null
   },
   "integration": {

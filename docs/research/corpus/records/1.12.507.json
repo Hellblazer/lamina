@@ -32,7 +32,7 @@
   "alexnet",
   "fourier-model"
  ],
- "summary": "The paper runs nine models on a database of 40 vernier stimuli in 11 categories and restates a tenth, the Fourier model. The question is whether each model reproduces crowding (flankers make the vernier harder) and uncrowding (more flankers, in some arrangements, make it easier again). The texture-statistics models, Deep Textures, Zhaoping's V1 model, the Wilson and Cowan network, AlexNet and Hierarchical Sparse Selection all produce crowding without consistent uncrowding. Only a LAMINART variant with illusory-contour grouping produces uncrowding across categories. The authors conclude that crowding models need a mid-level grouping stage, and that feedback from grouping to the target may be needed.",
+ "summary": "The paper runs nine models on a database of 40 vernier stimuli in 11 categories and restates a tenth, the Fourier model. The question is whether each model reproduces crowding (flankers make the vernier harder) and uncrowding (more flankers, in some arrangements, make it easier again). Every model except Deep Textures produces crowding. The texture-statistics models, Zhaoping's V1 model, the Wilson and Cowan network, AlexNet and Hierarchical Sparse Selection produce crowding without consistent uncrowding. Only a LAMINART variant with illusory-contour grouping produces uncrowding across categories. The authors conclude that crowding models need a mid-level grouping stage, and that feedback from grouping to the target may be needed.",
  "named_models": [
   "LAMINART variant (Cao & Grossberg 2005; Francis, Manassi & Herzog 2017)",
   "Wilson and Cowan network",
@@ -117,7 +117,9 @@
    "Epitome parameter values (original code parameters, not listed)",
    "Texture Tiling Model and Portilla and Simoncelli parameter settings",
    "Fourier pass-band values (fitted, not listed)",
-   "AlexNet layer parameters (referred to the original architecture)"
+   "AlexNet layer parameters (referred to the original architecture)",
+   "Wilson and Cowan filter and other parameters apart from the end-stopped fields (referred to Hermens et al. 2008)",
+   "Stimulus sizes and spacings for each category (not in the extracted text)"
   ],
   "table_page": null
  },
@@ -130,13 +132,13 @@
   {
    "name": "Epitome model",
    "figure": "Fig 5, p. 8",
-   "shows": "Vernier alone, one square and seven squares. Crowding, no uncrowding, also with a low-pass noisy seed.",
+   "shows": "Vernier alone, one square and seven squares. Crowding, no uncrowding.",
    "inputs_printed": false
   },
   {
    "name": "Portilla and Simoncelli single-region texture model",
    "figure": "Fig 6c, p. 9",
-   "shows": "Synthesized textures for vernier, one square and seven squares. Crowding, no uncrowding.",
+   "shows": "Synthesized textures for vernier, one square and seven squares. Crowding, no uncrowding. A run with a low-pass noisy seed gave less distorted output with the same conclusion (results repository, p. 8).",
    "inputs_printed": false
   },
   {
@@ -148,13 +150,13 @@
   {
    "name": "Deep Textures, with a human observer test",
    "figure": "Fig 7, p. 11",
-   "shows": "Five naive observers judged 100 textures (Gestalts, squares, circles) for vernier offset direction, at chance for all categories. The model comparison does not count Deep Textures as producing crowding (p. 23), though Fig 15 lists it as Yes.",
+   "shows": "Five naive observers judged 100 textures (Gestalts, squares, circles) for vernier offset direction, at chance for all categories. The vernier offset is poorly visible in the textures, and different stimulus sizes did not improve results (pp. 10-11). The model comparison does not count Deep Textures as producing crowding (p. 23), though Fig 15 lists it as Yes.",
    "inputs_printed": false
   },
   {
    "name": "Wilson and Cowan network with end-stopped fields",
    "figure": "Fig 8b to 8e, p. 13",
-   "shows": "Psychometric fit on squares, then tested on other categories. Uncrowding for squares and marginally for irregular1, none for stars. Fitted quantities, so the result is partly fitted.",
+   "shows": "Psychometric fit on squares, then tested on other categories. Uncrowding for squares and marginally for irregular1, none for stars. Fitted quantities, so the result is partly fitted. In the short and medium populations the vernier is better represented for seven squares than for one (Fig 8e). Fig 14 notes that other parameter sets explain lines but fail on squares and irregular1.",
    "inputs_printed": false
   },
   {
@@ -172,13 +174,13 @@
   {
    "name": "AlexNet linear probe",
    "figure": "Fig 11b, p. 17",
-   "shows": "On squares, seven-square accuracy is at or below one-square accuracy in every layer. Crowding, no uncrowding. Percent-correct only, no output image.",
+   "shows": "On squares, seven-square accuracy is at or below one-square accuracy in every layer. Crowding, no uncrowding. Isolated verniers decode at 100% in convolutional layers 2 to 5. Percent-correct only, no output image.",
    "inputs_printed": true
   },
   {
    "name": "Hierarchical Sparse Selection",
    "figure": "Fig 12b, p. 18",
-   "shows": "Crowding with sparse readout, no uncrowding. Sparse readout lowers accuracy for every category, and more flankers lower it too.",
+   "shows": "Crowding with sparse readout, no uncrowding. Sparse readout lowers accuracy for every category, and more flankers lower it too. The paper notes that uncrowding would need features in separate maps, which is not implemented.",
    "inputs_printed": true
   },
   {
@@ -211,7 +213,7 @@
   "blockers": [
    "The paper gives no layer equations, weights or kernel shapes for the LAMINART variant; its stages are stated in words only",
    "Selection-signal standard deviation is given as constant, with no numeric value",
-   "Orientation count is eight in the simulation, but the irregular and star categories contain bars at more orientations",
+   "The orientation-channel implementation is not given: the simulation uses eight orientations, and the irregular and star categories contain bars at more orientations",
    "The template-matching readout and its monotone transform are not given as equations",
    "The selection-signal centre is tuned per condition, so a port would need an optimization rather than a fixed rule",
    "Wilson and Cowan end-stopped field sizes and psychometric fit are not numeric",
@@ -220,7 +222,7 @@
   "what_a_port_needs_from_elsewhere": [
    "Layer and gating equations of the LAMINART variant from Cao & Grossberg (2005) and Francis, Manassi & Herzog (2017)",
    "Wilson and Cowan filter and parameters from Hermens et al. (2008) and Panis & Hermens (2014)",
-   "The authors' public code (github.com/adriendoerig/beyond-boumas-window-code, cited on p. 5), to read the implementation directly"
+   "The authors' public code (github.com/adriendoerig/beyond-boumas-window-code, cited on p. 5), which may supply some of the missing items; the paper does not say it supplies all of them"
   ]
  },
  "builds_on": [
@@ -286,7 +288,8 @@
   "Manassi et al. (2016)",
   "Jojic et al. (2003)",
   "Portilla & Simoncelli (2000)",
-  "Gatys et al. (2015)"
+  "Gatys et al. (2015)",
+  "Krizhevsky et al. (2012)"
  ],
  "key_claims": [
   {
@@ -343,8 +346,7 @@
   "verification_verdict": null,
   "sections_flagged_uncertain": [
    "Uncertain",
-   "Audit B: Epitome 'absolute difference' phrase not confirmed in the text layer",
-   "Codex reconciliation: equation E1 (p. 7) not resolved at 170 dpi"
+   "Audit B: Epitome 'absolute difference' phrase not confirmed in the text layer"
   ]
  },
  "verdict_note": "The verdict stays partly because the Fourier schematic (p. 19) and the Epitome threshold integral (p. 7) are printed, but every simulation needs a constant or input that is not printed, such as the Epitome parameters taken from the authors' code (p. 7) and the Fourier pass-band, fitted and not listed (p. 22)."

@@ -89,6 +89,7 @@
    "bipole spatial ranges",
    "layer-to-layer gains",
    "stellate-cell pool size",
+   "connection counts",
    "signal function gains and thresholds",
    "top-down and bottom-up gain balance"
   ],
@@ -151,8 +152,7 @@
   "what_a_port_needs_from_elsewhere": [
    "Membrane equations for on-center off-surround normalisation (Grossberg 1973, 1980; Douglas et al. 1995)",
    "Numerical content of the grouping simulation (Grossberg, Mingolla and Ross 1997)",
-   "Numerical content of the developmental simulation (Grossberg and Williamson 1997)",
-   "ART circuit equations (Carpenter and Grossberg 1987, 1991)"
+   "Numerical content of the developmental simulation (Grossberg and Williamson 1997)"
   ]
  },
  "builds_on": [
@@ -206,7 +206,7 @@
    "page": 8
   },
   {
-   "claim": "Stable development in the Grossberg and Williamson model requires the layer 6-to-4 circuits to activate layer 4 subliminally.",
+   "claim": "In the Grossberg and Williamson development model, stable development is achieved when the layer 6-to-4 circuits subliminally activate layer 4 cells; without this constraint development is much harder to stabilise.",
    "page": 19
   },
   {

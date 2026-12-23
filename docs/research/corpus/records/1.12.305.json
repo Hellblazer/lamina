@@ -7,7 +7,7 @@
   "kind": "theory-no-equations",
   "family": ["reinforcement-cogem", "sequence-working-memory", "list-chunking-masking-field", "attention-and-search"],
   "tags": ["part", "cogem", "motivator", "list-chunks", "masking-field", "now-print", "feature-based-attention", "vpa", "vps", "artscene-search", "desirability", "credit-assignment"],
-  "summary": "The chapter reassembles earlier models into one macrocircuit for prefrontal cortex, the predictive ART (pART) architecture. It argues that OFC computes outcome desirability through amygdala value categories, that VLPFC holds availability as reinforcement-amplified list chunks, that DLPFC performs credit assignment by selective sustained storage, and that VPS and VPA carry feature-based top-down attention embodying the ART matching rule. The chapter reports no new numerical results. Its simulations are quoted or described rather than shown, and the text prints no equations and no model parameter values. It is a qualitative guide to the modules, not a model that can be rebuilt from its text.",
+  "summary": "The chapter reassembles earlier models into one macrocircuit for prefrontal cortex, the predictive ART (pART) architecture. It argues that OFC computes outcome desirability through amygdala value categories, that VLPFC holds availability as reinforcement-amplified list chunks, that DLPFC performs credit assignment by selective sustained storage, and that VPS and VPA carry feature-based top-down attention embodying the ART matching rule. The chapter reports no new numerical results. Apart from the Figure 14.9 panels, which plot simulated fixation counts beside subject RT data, its simulations are quoted or described rather than shown. The text prints no equations and no model parameter values. It is a qualitative guide to the modules, not a model that can be rebuilt from its text.",
   "named_models": ["pART", "CogEM", "MOTIVATOR", "nSTART", "START", "LIST PARSE", "Masking Field", "TELOS", "lisTELOS", "ARTSCAN Search", "ARTSCENE", "ARTSCENE Search", "3D LAMINART", "FACADE"],
   "mechanisms": [
     {"name": "cognitive-emotional resonance", "what_it_does": "Object and value categories resonate across ITa, orbitofrontal and amygdala regions; the text links this resonance to conscious feeling, with the hippocampus required.", "page": "5"},
@@ -23,7 +23,10 @@
     {"name": "selective storage in PFC", "what_it_does": "PFC stores selectively and sustains storage, blacklisting distractors before storage; this is the chapter's account of DLPFC credit assignment.", "page": "13"},
     {"name": "feature-based attention (VPS and VPA)", "what_it_does": "ITp projects to VPA, which is sensitive to extrafoveal positions; VLPFC sends top-down primes to VPS and VPA; a VPA match drives a positional output to FEF and a VPS match stores the object in VLPFC.", "page": "19-20"},
     {"name": "ARTSCENE Search anatomy", "what_it_does": "Winning VLPFC activity primes ITa through an open SNr gate, and the primed ITa cells prime the ITp positional categories they were learned with, which drive LIP and FEF. The text says this anatomy does not solve selective filtering of targets from distractors.", "page": null},
-    {"name": "folded feedback and gamma synchrony", "what_it_does": "A top-down task prime from PFC passes through layer 6 of lower areas and primes their hierarchy, so a matched bottom-up target can bring several stages into gamma synchrony.", "page": "21"}
+    {"name": "folded feedback and gamma synchrony", "what_it_does": "A top-down task prime from PFC passes through layer 6 of lower areas and primes their hierarchy, so a matched bottom-up target can bring several stages into gamma synchrony.", "page": "21"},
+    {"name": "contextual cueing by pairwise learning and self-association", "what_it_does": "The continued decrease of search RT for the New distractor configuration is attributed to self-association of the target position; the extra Old-configuration facilitation is attributed to pairwise learning, in which each stored context position votes for its correlated target positions.", "page": "18"},
+    {"name": "conditioned reinforcer by US-value learning", "what_it_does": "A conditioned stimulus becomes a conditioned reinforcer by learning to activate a US-value category; competitive learning of US-value categories is listed among the shared mechanisms.", "page": "7"},
+    {"name": "learned boundary-surface position maps", "what_it_does": "Boundary and surface stages of 3D LAMINART are joined by learned position-specific maps, trained by objects that activate the blob and interblob streams in parallel; the learning law is referred to Grossberg, Hwang and Mingolla (2002).", "page": "20"}
   ],
   "equations": {
     "numbered_count": 0,
@@ -45,7 +48,8 @@
     {"name": "Basal ganglia Now Print signals", "figure": "Figure 14.4b and 14.4c, p. 8", "shows": "Dopamine bursts for unexpected rewards and dips for unexpected omissions; the figure sets spike rasters beside model membrane-potential traces. The text gives no account of the model traces and defers it to Chapter 15.", "inputs_printed": false},
     {"name": "nSTART memory consolidation", "figure": null, "shows": "Pattern of consolidation disruption after early versus late lesions of thalamus, amygdala, hippocampus and orbitofrontal cortex (text, p. 5). Not shown in this chapter; deferred to Chapter 15.", "inputs_printed": false},
     {"name": "MOTIVATOR hypothalamic opposite cells", "figure": null, "shows": "Opponent and rebound properties of hypothalamic opposite cells, simulated with MOTIVATOR gated dipoles (p. 11).", "inputs_printed": false},
-    {"name": "ARTSCENE scene classification", "figure": "Figures 14.6 and 14.7 (architecture schematics with no numbers, p. 15)", "shows": "Text claims ARTSCENE reduced the error rate of popular scene classification models by 16.15%. No comparison set, error values or simulation output are shown.", "inputs_printed": null},
+    {"name": "Earlier simulations cited, not shown", "figure": null, "shows": "ART simulation of ITa selectivity and position-tolerance tradeoff (reviewed around Figure 6.21); CogEM, START and nSTART simulations of ITa-AMYG-OFC resonance; ARTSCAN Search and ARTSCENE Search simulations of challenging search RT data (Figure 14.9). Cited on p. 19 and not shown in this chapter.", "inputs_printed": false},
+    {"name": "ARTSCENE scene classification", "figure": "Figures 14.6 and 14.7 (architecture schematics with no numbers, p. 15)", "shows": "Gist categories are learned by supervised ARTMAP-style learning (p. 14). Text claims ARTSCENE reduced the error rate of popular scene classification models by 16.15%. No comparison set, error values or simulation output are shown.", "inputs_printed": null},
     {"name": "ARTSCENE Search contextual cueing", "figure": "Figure 14.9 panels a to f, pp. 17-18", "shows": "Subject search RT per epoch beside simulated fixation counts (simulation axis: locations checked) for positive and negative, spatial and object, local and distant cueing. Figure 14.9a: fixed target, Old versus New distractor configurations. No RT is simulated; the RT-per-fixation fit is stated as remaining to be done.", "inputs_printed": true},
     {"name": "3D LAMINART McCollough effect", "figure": "Illustrative induction, p. 20; fit to thirteen experiments, p. 21", "shows": "Alternating red horizontal and green vertical gratings followed by achromatic gratings produce the orientation-dependent chromatic aftereffect. The fit to thirteen experiments is attributed to Grossberg, Hwang and Mingolla (2002) and is not shown here.", "inputs_printed": true}
   ],
@@ -54,7 +58,9 @@
     {"finding": "Probabilistic three-choice learning; VLPFC lesions impair it except when one option is very likely rewarded; OFC-lesioned monkeys learn as controls; VLPFC-lesioned monkeys switch more after a rewarded choice", "source_cited": "Rudebeck et al. 2017, experiment 1"},
     {"finding": "Feature-based attention in monkeys and humans; VPA activates about 20 ms before FEF", "source_cited": "Bichot et al. 2015; Baldauf and Desimone 2014"},
     {"finding": "Positive and negative, spatial and object contextual cueing", "source_cited": "Chun and Jiang 1998 and others"},
-    {"finding": "McCollough effect, fitted across thirteen experiments", "source_cited": "Grossberg, Hwang and Mingolla 2002"}
+    {"finding": "McCollough effect, fitted across thirteen experiments", "source_cited": "Grossberg, Hwang and Mingolla 2002"},
+    {"finding": "Selective PFC storage, with distractors blacklisted before storage (the chapter's account of DLPFC credit assignment)", "source_cited": "Fuster 1973; Kojima and Goldman-Rakic 1984; Warden and Miller 2010; Suzuki and Gottlieb 2013; Tsushima, Seitz and Watanabe 2008; Assad et al. 2017"},
+    {"finding": "Pop-out versus conjunction search, with LIP, FEF and DLPFC activation in reversed order (qualitative account, not a simulation)", "source_cited": "Buschman and Miller 2007"}
   ],
   "port": {
     "verdict": "not-a-model",
@@ -70,7 +76,8 @@
     {"work": "Grossberg and Pearson 2008", "relation": "uses"},
     {"work": "Grossberg and Huang 2009", "relation": "uses"},
     {"work": "Huang and Grossberg 2010", "relation": "uses"},
-    {"work": "Grossberg, Hwang and Mingolla 2002", "relation": "cites-for-equations"}
+    {"work": "Grossberg, Hwang and Mingolla 2002", "relation": "cites-for-equations"},
+    {"work": "Itti and Koch 2000", "relation": "compares"}
   ],
   "predecessor_needed_for_equations": ["Grossberg 2018 (pART)", "Franklin and Grossberg 2017 (nSTART)", "Dranias, Grossberg and Bullock 2008 and Grossberg, Bullock and Dranias 2008 (MOTIVATOR)", "Brown, Bullock and Grossberg 1999 (basal ganglia)", "Grossberg and Pearson 2008 (LIST PARSE)", "Grossberg and Huang 2009 (ARTSCENE)", "Huang and Grossberg 2010 (ARTSCENE Search)", "Grossberg, Hwang and Mingolla 2002 (boundary-surface learning law and parameters)"],
   "key_claims": [
@@ -115,7 +122,7 @@
   },
   "note_quality": {
     "verification_verdict": null,
-    "sections_flagged_uncertain": ["Uncertain", "Pages to view", "Audit B (equation or value doubts)"]
+    "sections_flagged_uncertain": ["Uncertain", "Pages to view"]
   },
   "verdict_note": "The chapter prints no numbered or displayed equation on any of its 22 pages (Equations section, Audit A page views), so it prints no model equations to build and the port verdict is not-a-model."
 }

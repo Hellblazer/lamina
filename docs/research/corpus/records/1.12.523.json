@@ -26,13 +26,13 @@
   },
   "parameters": {
     "printed_count": 27,
-    "not_printed": ["lambda (SVM regularisation strength)", "PLS offset and PLS weights", "CORnet synaptic signs, kernel sizes, layer sizes and recurrence weights", "Levenberg-Marquardt settings for the OST crossing", "OST margin width", "layer names used for the deeper networks", "integration step size (no ODE model)"],
+    "not_printed": ["lambda (SVM regularisation strength)", "PLS offset and PLS weights", "CORnet synaptic signs, kernel sizes, layer sizes and recurrence weights", "Levenberg-Marquardt settings for the OST crossing", "OST margin width", "layer names used for the deeper networks", "boxplot whisker multiplier W (Figure 4 legend)", "integration step size (no ODE model)"],
     "table_page": null
   },
   "integration": {
-    "method": null,
-    "step": null,
-    "stated_on_page": null
+    "method": "No ODE model. The decoding analysis linearly interpolates decoder accuracy over 0 to 250 ms and finds the OST crossing with the Levenberg-Marquardt algorithm; the SVM is solved by stochastic gradient descent",
+    "step": "Not printed on any page; the 10 ms bins are the analysis bins, not an integration step",
+    "stated_on_page": 30
   },
   "simulations": [
     {"name": "behavioural screening of 1320 images", "figure": "Figure 1D and 1E", "shows": "Image-by-image agreement of monkeys, humans and AlexNet fc7; selection of 266 challenge and 149 control images", "inputs_printed": true},
@@ -42,9 +42,9 @@
     {"name": "passive viewing", "figure": "Figure S9A and S9B", "shows": "Challenge images evoke 13.2 percent higher rate at 150 ms and an OST lag of about 28 ms", "inputs_printed": true},
     {"name": "untrained monkeys", "figure": "Figure S10", "shows": "Lag of about 34 ms at decoding threshold 1.8 with 640 common images and 168 sites", "inputs_printed": true},
     {"name": "AlexNet predictivity across time", "figure": "Figure 4A", "shows": "Predictivity of AlexNet fc7 is 44.3 percent in the 90 to 110 ms window and falls below 20 percent in the late window", "inputs_printed": true},
-    {"name": "deeper feedforward networks and CORnet", "figure": "Figure 4B and 4C", "shows": "Deeper networks predict late IT 5.8 percent better than AlexNet; CORnet pass comparison; OST of challenge images left unsolved by each network", "inputs_printed": false},
+    {"name": "deeper feedforward networks and CORnet", "figure": "Figure 4B and 4C", "shows": "Deeper networks predict late IT 5.8 percent better than the regular-deep models, with AlexNet as the example; CORnet pass comparison; OST of challenge images left unsolved by each network", "inputs_printed": false},
     {"name": "backward masking", "figure": "Figure 5A and 5B", "shows": "Median delta d' of 0.5, 0.81, 0.33, 0.40 and -0.02 at the five durations; effect vanishes near 267 ms", "inputs_printed": true},
-    {"name": "image-property predictors of OST", "figure": "Figure 6", "shows": "Object size, eccentricity, occlusion, all factors and delta d' as predictors of OST; delta d' strongest (Spearman 0.44 with OST)", "inputs_printed": true}
+    {"name": "image-property predictors of OST", "figure": "Figure 6", "shows": "Object size, eccentricity, occlusion, all factors and delta d' as predictors of OST; delta d' strongest (Spearman 0.44 with OST). The figure also plots rotation, contrast, blur and clutter; the text gives no F values for them", "inputs_printed": true}
   ],
   "data_explained": [
     {"finding": "Challenge images take about 30 ms longer to reach monkey-level decoding in IT (median OST 145 vs 115 ms), with reaction times of 11.9 ms (monkeys) and 25 ms (humans) longer for challenge images", "source_cited": null},
@@ -82,7 +82,7 @@
   "key_claims": [
     {"claim": "Challenge images are solved in the IT population about 30 ms later than control images, and the lag holds across the controls the authors ran", "page": 6},
     {"claim": "Feedforward DCNN features explain about 44 percent of explainable IT variance early and under 20 percent late, when challenge-image solutions emerge", "page": 11},
-    {"claim": "Deeper feedforward networks and the shallow recurrent CORnet both predict the late IT phase better than AlexNet, which the authors read as depth and recurrence standing in for each other", "page": 11},
+    {"claim": "Deeper feedforward networks and the shallow recurrent CORnet both predict the late IT phase better than the regular-deep models, with AlexNet as the example, which the authors read as depth and recurrence standing in for each other", "page": 11},
     {"claim": "Delta d' predicts each image's OST better than object size, eccentricity or occlusion", "page": 13},
     {"claim": "Backward masking impairs challenge images more than control images at short durations, with the difference vanishing near 267 ms", "page": 12},
     {"claim": "Automatically evoked recurrent computation is critical for these fast object identifications", "page": 17}
@@ -106,7 +106,8 @@
     "Supplementary figures S1 to S15 are not in the extracted text",
     "No publication year or venue in the extracted text; the catalog year is 2019",
     "Untrained-monkey sample is a subset (640 images, 168 sites); the full data are not described",
-    "Passive-viewing sequence length is 5 in Results and 5 to 10 in Methods"
+    "Passive-viewing sequence length is 5 in Results and 5 to 10 in Methods",
+    "Whether the late-phase IT lag survives a direct perturbation of recurrence is not tested; the masking experiment is the closest test, and the paper asks for perturbation studies (p. 15)"
   ],
   "lamina": [
     "kernel: none; the paper has no ODE model and names no shunting rate or signal function",

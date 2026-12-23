@@ -96,7 +96,7 @@
   {
    "name": "Polat et al. (1998) contrast-dependent collinear grouping",
    "figure": "Figures 3 and 4 (PDF pp. 12 to 14)",
-   "shows": "Collinear flankers raise responses to low-contrast targets and reduce them at high contrast, giving a cross-over in V1 layers 4 and 2/3. Flankers alone create a suprathreshold grouping in V2 layer 2/3 that primes the target through the modulatory 6 to 4 path.",
+   "shows": "Collinear flankers raise responses to low-contrast targets and reduce them at high contrast, giving a cross-over in V1 layers 4 and 2/3. Flankers alone create a suprathreshold grouping in V2 layer 2/3 that primes the target through the modulatory 6 to 4 path. With no flankers, a low-contrast target gives some V1 layer 4 activity, layer 2/3 stays at zero, and no target activity reaches V2. With no target, V1 layer 4 activity between the flankers is almost zero, and a strong layer 2/3 region forms between them with only weak subthreshold fringes at the sides.",
    "inputs_printed": false
   }
  ],
@@ -207,6 +207,26 @@
   {
    "work": "Rao and Ballard (1999)",
    "relation": "compares"
+  },
+  {
+   "work": "Harth, Unnikrishnan and Pandya (1987)",
+   "relation": "compares"
+  },
+  {
+   "work": "Olshausen, Anderson and Van Essen (1993)",
+   "relation": "compares"
+  },
+  {
+   "work": "Ullman (1995)",
+   "relation": "compares"
+  },
+  {
+   "work": "Tsotsos et al. (1995)",
+   "relation": "compares"
+  },
+  {
+   "work": "Usher and Niebur (1996)",
+   "relation": "compares"
   }
  ],
  "predecessor_needed_for_equations": [
@@ -245,7 +265,8 @@
   "The magnocellular and parvocellular subdivisions, spatial frequency analysis and the role of layer 5 are not included",
   "The model covers V1 and V2 only; whether it implements the reverberatory prefrontal working-memory loops of Section 5.1 is not stated",
   "Stereopsis, 3-D surfaces, lightness illusions and motion capture are cited to abstracts or other papers without laminar interpretation",
-  "CSD and ERP recordings by the Schroeder group did not penetrate below layer 5, so they cannot test the layer 6 role",
+  "CSD and ERP recordings by the Schroeder group did not penetrate below layer 5, so they cannot test the layer 6 role; the paper also notes CSD is harder to relate to a circuit model than single-unit recordings",
+  "Fluorescent electrode tracks need the animal to be killed before detailed laminar data can be made available",
   "Layer 6 to 4 predictions are untested; the V1 prediction may appear only in very demanding fine-resolution tasks",
   "Non-visual laminar parallels (auditory, barrel, motor, prefrontal) are hypotheses; the mapping of laminar function in those areas is left to work out"
  ],
@@ -257,7 +278,8 @@
   "The statement that the same control held for all other simulations cannot be checked, since those simulations are not shown",
   "Cited evidence such as Briggs and Callaway (2001) layer 2/3 to layer 6 drive is not simulated",
   "Catalog metadata for this tumbler is a file name with no author or year; authors and year here come from the text",
-  "Reference list is spliced and partly damaged; cited works were not checked against it"
+  "Reference list is spliced and partly damaged; cited works were not checked against it",
+  "The note's framing that attention alone cannot create above-threshold activity sits against the Section 8.2 prediction that attention to empty space raises layer 6 above threshold (PDF p. 24); the second Codex pass left this unsettled"
  ],
  "lamina": [
   {

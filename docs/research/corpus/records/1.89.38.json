@@ -35,6 +35,11 @@
       "page": 2
     },
     {
+      "name": "revised phoneme definitions",
+      "what_it_does": "Each phoneme has exactly seven features on, with values 0 or 1, replacing the original 7 to 12 features with gradient values 0.2, 0.3 and 0.5 (original range 0.0 to 1.0 in the Fig. 6 caption). Given as a heatmap, not as numbers.",
+      "page": 8
+    },
+    {
       "name": "lexical top-down feedback",
       "what_it_does": "Feedback runs from words to phonemes and is not gated by bottom-up support.",
       "page": null
@@ -98,7 +103,7 @@
     {
       "name": "luxury with /l/, /S/ or /i/ replaced by silence phoneme, true silence, or noise",
       "figure": "Figure 3",
-      "shows": "Activation of /l/ at onset and of the replaced phoneme at medial and final position by cycle. Any non-zero noise gives more early activation than true silence (before cycle 25); noise of 0.6 or greater gives more late activation too.",
+      "shows": "Activation of /l/ at onset and of the replaced phoneme at medial and final position by cycle. Any non-zero noise gives more early activation than true silence (before cycle 25); noise of 0.6 or greater gives more late activation too. The zero-noise case catches up approximately 30 cycles after replacement onset (p. 5).",
       "inputs_printed": true
     },
     {
@@ -110,7 +115,7 @@
     {
       "name": "all three-, five- and seven-phoneme words, original definitions",
       "figure": "Figure 5",
-      "shows": "Mean critical phoneme activation. In about 75 percent of 1.0-noise simulations the replaced phoneme was not the most active early, mostly for initial and medial cases.",
+      "shows": "Mean critical phoneme activation. In about 75 percent of 1.0-noise simulations the replaced phoneme was not the most active early, for nearly all initial and medial cases; in most of those /k/ or /g/ was most active.",
       "inputs_printed": true
     },
     {
@@ -146,7 +151,7 @@
     {
       "name": "noise values not shown in Figure 3, and four-word lexicons with lateral inhibition 0.3",
       "figure": "Footnotes 4 and 5 (p. 11)",
-      "shows": "Early trends hold for noise values 0.1, 0.3, 0.4, 0.5, 0.7, 0.8, 0.9, 1.1 and 1.2. Four-word lexicons show clear selective early activation under noise; lateral inhibition 0.3 leaves early results nearly identical.",
+      "shows": "Early trends hold for noise values 0.1, 0.3, 0.4, 0.5, 0.7, 0.8, 0.9, 1.1 and 1.2, weakly for 0.1. Four-word lexicons show clear selective early activation under noise; lateral inhibition 0.3 leaves early results nearly identical.",
       "inputs_printed": true
     },
     {
@@ -217,7 +222,7 @@
     "The TRACE restoration effect is not pure in a 200-word lexicon, because the replaced phoneme is often not the most probable one.",
     "The single-word lexicon is the paper's own pure test (pp. 7 to 8); the four-word lexicons of footnote 5 (p. 11) are a further check.",
     "The TRACE phoneme definitions are revised; the 12 core simulations show negligible quantitative differences.",
-    "cARTWORD cannot represent repeated elements (ABA versus AB), and it has only five abstract inputs and two words.",
+    "cARTWORD cannot represent repeated elements (ABA versus AB), and it has only five abstract inputs and two words, and it could not tell /tu/ (too) from /tut/ (toot).",
     "cARTWORD has been applied to one phenomenon, and the author does not test it himself; a scaled-up cARTWORD should be simulated before the models are compared.",
     "The human literature on replacement position is mixed.",
     "Unbiased predictions may need a decision process, since listeners may adopt an intact response bias (Samuel 1981b, 1996)."
@@ -228,7 +233,8 @@
     "Whether the early-window lexical feedback check (Figures 4 and 8) holds for every word is not determined; only one example word and length-set averages are shown.",
     "The about-75-percent claim for Figure 5 is printed only in the text (p. 6); Figure 5 shows means and error bars, not per-simulation counts.",
     "The 12 core simulations have no figure.",
-    "Plotted values were not read off the figures; the figure images are not indexed as text."
+    "Plotted values were not read off the figures; the figure images are not indexed as text.",
+    "Whether a reproduction needs the jTRACE source or the original TRACE paper is an inference that the page does not settle."
   ],
   "lamina": [
     "kernel: none; the paper does not discuss the shunting rate or the signal functions.",

@@ -36,7 +36,7 @@
   "equations": {
     "numbered_count": 0,
     "state_variables": [],
-    "has_appendix_of_equations": null
+    "has_appendix_of_equations": false
   },
   "parameters": {
     "printed_count": 5,
@@ -64,7 +64,8 @@
     {"name": "Layer 2/3 clustered horizontal connections", "figure": "Figure 8A", "shows": "Horizontal clusters learned from subplate correlations, more refined than in vivo.", "inputs_printed": null},
     {"name": "Layer 4 to 2/3 vertical connections", "figure": "Figure 8B", "shows": "Vertical connections from layer 4 to overlying layer 2/3 cells.", "inputs_printed": null},
     {"name": "Layer 6 with subplate present", "figure": "Figure 9A", "shows": "Layer 6 reaches 93% receptive field correlation with layer 4, and its connections to layer 4 are vertical. The circuit stays stable after the subplate is removed.", "inputs_printed": null},
-    {"name": "Subplate ablated before interlaminar development", "figure": "Figure 9B", "shows": "Layer 6-to-4 connections are not vertical, and layers 4 and 6 develop uncoordinated maps from random LGN weights.", "inputs_printed": null}
+    {"name": "Subplate ablated before interlaminar development", "figure": "Figure 9B", "shows": "Layer 6-to-4 connections are not vertical, and layers 4 and 6 develop uncoordinated maps from random LGN weights.", "inputs_printed": null},
+    {"name": "Excitation and inhibition changes (no figure)", "figure": null, "shows": "An equal change to excitation and inhibition affects map development. A large net increase of excitation enlarges receptive fields and reduces selectivity. A large net increase of inhibition removes cell response beyond a point and leaves more random receptive fields.", "inputs_printed": null}
   ],
   "data_explained": [
     {"finding": "Map loss and reduced coordination after subplate ablation (the paper says the model suggests map loss may come from increased BDNF in the cortical plate)", "source_cited": "Ghosh and Shatz 1992, 1994; Kanold et al. 2001"},
@@ -78,7 +79,8 @@
     "verdict": "not-a-model",
     "blockers": [
       "The text prints no governing equations; the equations are cited to an appendix not in the extracted text or the PDF",
-      "No equation constants are printed: rates, time constants, weight bounds, learning rates, filter sizes",
+      "Only the BDNF multiplier J (1 at baseline, tested at 0.1, 0.5 and 1.5) and the initial subplate-to-LGN weight of 1 are printed; rates, time constants, weight bounds, learning rates and filter sizes are not",
+      "The stage outline is not a strict schedule: the early cortical-layer simulations are separate, and layer 6 is said to develop like layer 4",
       "No numerical step size or error tolerances",
       "The ON/OFF protocol refers to a Retina section that is not in the text",
       "No learning rule is given for the learned feedback from the subplate to the LGN"
@@ -126,7 +128,7 @@
     "No numerical step size is given",
     "The provenance of the dynamical coefficients (rates, weights, filters) is not stated",
     "The reported failing BDNF extremes are two (J = 0.1 and J = 1.5), not a contradiction; the note records no label exchange",
-    "Figure 1B and the inspection-history claims were not re-checked on the page in Audit B"
+    "The inspection-history claims are not settled by the page (second Codex pass: cannot tell)"
   ],
   "lamina": {
     "kernel": "Shunting on-center off-surround networks and band-pass filtering with normalization are named, but no kernel equation is printed.",
@@ -136,12 +138,10 @@
     "learning": "Names associative learning laws for feedforward, horizontal and feedback weights; no law is printed."
   },
   "note_quality": {
-    "verification_verdict": "No verdict word recorded. Audit A, Audit B, the equation reconciliation (0 rows) and the Codex cross-check (20 agree, 5 disagree, 1 cannot tell) are recorded; the 5 disagreements were all note-wrong and corrected.",
+    "verification_verdict": "No verdict word recorded. Audit A, Audit B, the equation reconciliation (0 rows) and two Codex cross-checks are recorded: the first (20 agree, 5 disagree, 1 cannot tell) and the second (27 agree, 3 disagree, 1 cannot tell), all disagreements note-wrong and corrected.",
     "sections_flagged_uncertain": [
       "Uncertain",
-      "Parameters (not re-checked in Audit B)",
-      "Equations (not re-checked in Audit B)",
-      "Figure 1B and inspection-history claims (not re-checked)"
+      "Inspection-history claims (Codex second pass: cannot tell)"
     ]
   }
 }

@@ -4,7 +4,7 @@
   "authors": ["Stephen Grossberg"],
   "year": null,
   "venue": null,
-  "verdict_note": "This is an overview that prints no simulation and no circuit equations that can be built: its only numbered equations (eq. 3, p. 8) give a competitive class with a_i, b_i and c left as functions under weak conditions, and FACADE and LAMINART are described in words only (pp. 7, 15), so it is a review and not a model.",
+  "verdict_note": "This is an overview that prints no simulation and no circuit equations that can be built: its three numbered equations (eqs. 1 to 3, pp. 7 and 8) give a general first-order system, a competitive sign condition and the competitive class dx_i/dt = a_i(x_i)[b_i(x_i) - c(x)], with a_i, b_i and c specified only as satisfying weak conditions; FACADE and LAMINART are described in words only (pp. 7, 15). The note says this is not a model paper, so it is a review and not a model.",
   "kind": "review",
   "family": ["art-unsupervised", "laminar-vision", "boundary-surface-vision", "shunting-network-theory"],
   "tags": [
@@ -35,12 +35,12 @@
   ],
   "equations": {
     "numbered_count": 3,
-    "state_variables": ["x_i", "x = (x1, ..., xn)"],
+    "state_variables": ["x_i", "x = (x1, ..., xn)", "w_j (Fuzzy ART adaptive weights, inline bound on p. 14)"],
     "has_appendix_of_equations": null
   },
   "parameters": {
     "printed_count": 0,
-    "not_printed": ["r (vigilance)", "M (Fuzzy ART size multiplier)", "a_i", "b_i", "c(x)"],
+    "not_printed": ["r (vigilance)", "M (multiplier in the Fuzzy ART bound M(1 - r); not defined on the page)", "a_i", "b_i", "c(x)"],
     "table_page": null
   },
   "integration": {
@@ -75,10 +75,10 @@
     ]
   },
   "builds_on": [
-    {"work": "Grossberg 1994", "relation": "uses"},
+    {"work": "Grossberg 1994", "relation": "cites-for-equations"},
     {"work": "Carpenter and Grossberg 1991", "relation": "cites-for-equations"},
-    {"work": "Grossberg 1999a", "relation": "uses"},
-    {"work": "Grossberg and Raizada 2000", "relation": "uses"},
+    {"work": "Grossberg 1999a", "relation": "cites-for-equations"},
+    {"work": "Grossberg and Raizada 2000", "relation": "cites-for-equations"},
     {"work": "Grossberg 1999b", "relation": "uses"},
     {"work": "Grossberg 1982", "relation": "cites-for-equations"},
     {"work": "Smale 1976", "relation": "cites-for-equations"},
@@ -97,7 +97,7 @@
     {"claim": "Boundaries are invisible and surfaces visible; boundaries form in the interblob-interstripe stream and surfaces in the blob-thin stripe stream.", "page": "5"},
     {"claim": "The ART matching rule may be realized in laminar cortical circuits, with the matching circuit in V1 and V2 layers 6 and 4.", "page": "15"},
     {"claim": "Fuzzy ART categories are hyperrectangles whose size is bounded by M(1 - r) and whose weights decrease monotonically, giving one-pass learning in the conservative limit.", "page": "14"},
-    {"claim": "All conscious states are resonant states.", "page": null}
+    {"claim": "All conscious states are resonant states.", "page": "11"}
   ],
   "limits_stated": [
     "No global theorems exist for mixed cooperative-competitive systems.",

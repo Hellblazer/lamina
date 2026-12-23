@@ -34,11 +34,12 @@
     "has_appendix_of_equations": null
   },
   "parameters": {
-    "printed_count": 12,
+    "printed_count": 14,
     "not_printed": [
       "normalisation constants (the paper says values go to [0,1] but gives no formula)",
       "tie rule for equal distances",
       "Gauss-Newton tolerance and iteration limit",
+      "integration step size",
       "sample used for the trend fit (744 or 544 observations)",
       "selection rule for R",
       "generating process, noise level and settings of the artificial periodic series",
@@ -111,7 +112,7 @@
     "whether the algorithm is an ART-2 in any sense beyond its name and the ideas it cites; the text does not settle it",
     "the exact form of the predicted-value update, printed only in pseudo-code",
     "the pseudo-code loop placement and the NC increment in the create branch",
-    "normalisation method, and whether Table 1 errors are in price or normalised units (no unit named)",
+    "normalisation method, and whether Table 1 errors are in rubles or normalised units (the Figure 1 and 2 axes name rubles; the text does not give Table 1's unit)",
     "whether test-part predictions use updated clusters",
     "what x means in the Figure 1 polynomial (the text says only time, 0 to 700, for 744 points)",
     "whether the trend was fitted on 744 or 544 observations",
@@ -128,7 +129,7 @@
     "cartword, listparse, kg14, laminart, lightness, fillingin: none"
   ],
   "note_quality": {
-    "verification_verdict": "No single verdict line. The note records Audit A (page-view corrections), Audit B (66 sentences checked, 11 corrected), a Codex reconciliation (1 disagree, 6 cannot tell, 10 unsupported statements) and a second Codex pass, which confirmed one note error, corrected in Port assessment (a) to the first window taking the NC = 0 branch with Jmin unassigned.",
+    "verification_verdict": "No single verdict line. The note records Audit A (page-view corrections), Audit B (66 sentences checked, 11 corrected), a Codex reconciliation (1 disagree, 6 cannot tell, 10 unsupported statements), a second Codex pass (1 note error, corrected in Port assessment (a) to the first window taking the NC = 0 branch with Jmin unassigned) and a third Codex pass (0 disagree, 7 cannot tell; 2 note errors confirmed: the printed NRC(NC) := 1 first-cluster count added to Parameters, and the Table 1 unit wording).",
     "sections_flagged_uncertain": [
       "Port assessment (a): pseudo-code control flow",
       "Port assessment (b) and Equations: predicted-value update",

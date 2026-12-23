@@ -58,7 +58,7 @@
     "has_appendix_of_equations": null
   },
   "parameters": {
-    "printed_count": 3,
+    "printed_count": 6,
     "not_printed": [
       "sigma headline value for the reported AUCs",
       "AE shallow and deep layer sizes",
@@ -179,7 +179,9 @@
     "How the per-sigma normalisers combine in the average feature-wise deviation of Section 4.2.",
     "AE baseline shallow and deep architectures, dropout rate and training schedule.",
     "The sign convention and bias placement of the OSVM objective as printed, and whether it matches Schölkopf et al. (2001).",
-    "The page 15 comparison sentence compares OART Σ values with the OART AE rows; it stays inconsistent as printed."
+    "The page 15 comparison sentence compares OART Σ values with the OART AE rows; it stays inconsistent as printed.",
+    "Whether libsvm solves the objective as printed, with the bias inside the slack sum; not settled by the page.",
+    "The ROC legend AUC values in Figs 7 and 8 (page 15) were read from the page but not settled against the text."
   ],
   "lamina": [
     "kernel: none; the paper has no shunting rate or signal function.",

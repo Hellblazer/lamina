@@ -24,7 +24,7 @@
   "posterior-probability",
   "noisy-data"
  ],
- "summary": "Andonie and Sasu extend Fuzzy ARTMAP (FAM) with a relevance factor q_t for each training pair. The Mapfield weights that estimate conditional probabilities are updated as relevance-weighted running averages (eq 37) in place of FAM's one-hot update. The paper proves that, without match tracking, these weights converge to P(k|j) in mean square under relevances bounded below and almost surely under relevances in a bounded interval, and it gives a law-of-the-iterated-logarithm rate bound (eq 26). On a two-Gaussian task and a circle-in-the-square benchmark, FAMR gives slightly better Brier scores and recognition rates than FAM. On noisy function mapping, its RMSE is lower than PROBART's when the training sources carry different relevances.",
+ "summary": "Andonie and Sasu extend Fuzzy ARTMAP (FAM) with a relevance factor q_t for each training pair. The Mapfield weights that estimate conditional probabilities are updated as relevance-weighted running averages (eq 37) in place of FAM's one-hot update. The paper proves that, without match tracking, these weights converge to P(k|j) in mean square under relevances bounded below and almost surely under relevances in a bounded interval, and it gives a law-of-the-iterated-logarithm rate bound (eq 26). On a two-Gaussian task FAMR gives slightly better Brier scores than FAM; on the circle-in-the-square benchmark it gives slightly higher recognition rates. On noisy function mapping, its RMSE is lower than PROBART's when the training sources carry different relevances.",
  "named_models": [
   "Fuzzy ARTMAP (FAM)",
   "FAMR",
@@ -94,7 +94,8 @@
    "random seeds and winner tie-breaking rule",
    "rho_bar_a (baseline vigilance)",
    "training vigilance and learning rate for the circle runs",
-   "size of the independent test set TE in the function tests"
+   "size of the independent test set TE in the function tests",
+   "relevance vector for the 1000-pattern mixture of the noise-free and noisy sources (page 9)"
   ],
   "table_page": 8
  },

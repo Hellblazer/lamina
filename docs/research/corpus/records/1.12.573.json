@@ -104,8 +104,12 @@
    "source_cited": "Sagi and Julesz 1985; Vecera and Farah 1994"
   },
   {
-   "finding": "Divided-attention interference abolished when the two items are shown sequentially",
+   "finding": "Divided-attention interference abolished when the two items are shown one after the other with perhaps a second between them",
    "source_cited": "Duncan 1980"
+  },
+  {
+   "finding": "Interference from sequentially presented targets with brief intervals lasting several hundred milliseconds, read as support for parallel models",
+   "source_cited": "Duncan et al 1994"
   },
   {
    "finding": "Visual search: pop-out for a unique target, and about 50 ms per nontarget when the target is hard to discriminate",

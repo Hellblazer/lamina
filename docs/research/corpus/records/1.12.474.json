@@ -46,7 +46,7 @@
       "endstopping strength",
       "orientational and spatial competition strength",
       "bipole threshold",
-      "connection magnitudes (Figure 8 gives signs only)"
+      "connection magnitudes (Figure 8 marks signs on some connections only)"
     ],
     "table_page": null
   },
@@ -77,6 +77,8 @@
     {"work": "Grossberg and Mingolla (1985a,b)", "relation": "uses"},
     {"work": "Cohen and Grossberg (1984)", "relation": "cites-for-parameters"},
     {"work": "Grossberg (1984)", "relation": "uses"},
+    {"work": "Grossberg and Todorovic (1988)", "relation": "uses"},
+    {"work": "Grossberg (1994)", "relation": "uses"},
     {"work": "Morgan and Dresp (1995)", "relation": "uses"},
     {"work": "Dresp and Bonnet (1995)", "relation": "extends"},
     {"work": "Dresp and Grossberg (1995)", "relation": "extends"},
@@ -110,7 +112,7 @@
     "The statistical design behind F(1,3) = 21.5 and F(3,9) = 10.3 is not stated",
     "Trials per data point: the Figure 2 caption says 100, the text says 100 or 120 per session; the note treats these as possibly the same",
     "The observer for Figures 7a and 7b is not established, since the caption names both observers without mapping them to panels",
-    "Condition assignment of the fit lines in Figures 4b, 6b, 7a and 7b comes from legends in the note's reading; the Figure 4b and 6b panels were matched on value only",
+    "Condition assignment of the fit lines in Figures 4b, 6b, 7a and 7b follows the printed legends; the note checked their values on the page, but the observer for each Figure 7 panel is not established",
     "Whether the inhibition seen in some Experiment 2 sessions is real cannot be judged, since the excluded sessions are not reported"
   ],
   "lamina": [

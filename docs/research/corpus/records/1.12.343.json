@@ -123,6 +123,11 @@
       "E",
       "r_i",
       "r_j",
+      "W_RP",
+      "W_PD",
+      "W_RS",
+      "W_iS",
+      "Z_ij",
       "number of spectral cells in a general spectrum",
       "initial values",
       "numerical method and step size"
@@ -156,7 +161,7 @@
     {
       "name": "six-cell spectrum with summed output",
       "figure": "Figures 15.7 to 15.13 (pp. 6-8), six cells from Grossberg and Schmajuk 1989",
-      "shows": "Step CS input, transmitter dynamics, learning across six cells, and the summed output R.",
+      "shows": "Step CS input, transmitter dynamics, learning across six cells over four learning trials and one test trial at a constant ISI, and the summed output R, which the figure labels as good collective timing with a random spectrum of rates.",
       "inputs_printed": null
     },
     {
@@ -248,7 +253,7 @@
       "Learning equations for SNc pathway weights W_iS and Z_ij are not printed"
     ],
     "what_a_port_needs_from_elsewhere": [
-      "Constants and simulation settings from Grossberg and Schmajuk 1989 (six-cell simulation of Figure 15.12)",
+      "Constants and simulation settings for the six-cell simulation of Figure 15.12, which the chapter attributes to Grossberg and Schmajuk 1989 without giving its settings separately",
       "Circuit equations and parameters for the cerebellar mGluR model from Fiala, Grossberg and Bullock 1996",
       "Basal ganglia SNc and striosome equations from Brown, Bullock and Grossberg 1999",
       "FOVEATE equations from Gancarz and Grossberg 1998 and Gated Pacemaker equations from Carpenter and Grossberg 1983",
@@ -352,7 +357,7 @@
   "limits_stated": [
     "The episodic-memory question is left open; a full analysis will require additional research",
     "The autism account is marked as a proposal, and its outstanding questions are listed as open",
-    "The nucleus accumbens route is given as a working hypothesis (more NAc inhibition of GPi could be one cause of perseverative behaviour)",
+    "The nucleus accumbens route is given as a working hypothesis (more NAc inhibition of GPi could be one of the causes of perseverative behaviour)",
     "How to break the autism vicious circle is listed as an open question"
   ],
   "open_points": [

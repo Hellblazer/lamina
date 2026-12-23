@@ -111,7 +111,7 @@
   {
    "name": "intrinsic evaluation of 32 methods",
    "figure": "Table 1 (page 4); Figure 1 (page 5)",
-   "shows": "Test-set percent correct. Fuzzy ARTMAP is best at 83.1 (Diff All, bark, ids 26 and 27). K-NN L1 is best at 85.5 and K-NN L2 at 85.8 (id 27).",
+   "shows": "Test-set percent correct. Fuzzy ARTMAP is best at 83.1 (Diff All, bark, ids 26 and 27). K-NN L1 is best at 85.5 (id 26) and K-NN L2 at 85.8 (id 27).",
    "inputs_printed": true
   },
   {

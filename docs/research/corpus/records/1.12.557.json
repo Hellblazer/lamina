@@ -7,7 +7,7 @@
   "Letter 3: Meng, Manning, Martin, Fields"
  ],
  "year": 1998,
- "venue": "Nature 395, pp. 376-381 (page footers read 24 September 1998; journal name not in the indexed text)",
+ "venue": "Nature 395, pp. 376-381 (page footers read 24 September 1998; the indexed text names Nature only in reference entries)",
  "kind": "experimental-data",
  "family": [
   "attention-and-search",
@@ -77,7 +77,7 @@
    "source_cited": "Own recordings (Letter 2, Fig. 2)"
   },
   {
-   "finding": "Muscimol in the RVM abolishes the WIN55,212-2 tail-flick effect at 0.125 and 0.25 mg/kg while leaving the rotarod effect unchanged.",
+   "finding": "Muscimol-injected rats show no difference in tail-flick latency at any WIN55,212-2 dose (P > 0.05), while RVM injection leaves the rotarod effect of 0.25 mg/kg WIN55,212-2 unchanged.",
    "source_cited": "Own experiment in rats (Letter 3, Figs 1 and 2)"
   }
  ],
@@ -115,11 +115,11 @@
   },
   {
    "work": "Lamme 1995; Zipser et al. 1996; Knierim and Van Essen 1992",
-   "relation": "cites-for-equations"
+   "relation": "uses"
   },
   {
    "work": "Gauthier 1986; Sereno 1991; Juul 1994",
-   "relation": "cites-for-equations"
+   "relation": "uses"
   },
   {
    "work": "Ruben et al. 1997",

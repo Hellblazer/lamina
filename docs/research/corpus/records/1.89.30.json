@@ -7,14 +7,14 @@
   "kind": "model",
   "family": ["reinforcement-cogem", "art-unsupervised"],
   "tags": ["td-falcon", "falcon", "fuzzy-art", "q-learning", "sarsa", "minefield", "delayed-reward", "bounded-q-learning", "epsilon-greedy", "softmax", "bp-q", "direct-ndp"],
-  "summary": "TD-FALCON extends the FALCON fuzzy ART network so that Q-values sit in its reward field, letting one network learn state-action values and select actions without a separate Q-table. The authors give bounded Q-learning and SARSA rules that keep Q in [0,1] and test them on a 16 by 16 minefield with ten mines. TD-FALCON reaches 90 percent success in about 1000 trials under immediate and delayed reward, against about 40 000 trials for a backpropagation Q-learner. The reactive R-FALCON stays near zero under delayed reward. Most of the method is printed as equations and Table II values; the softmax temperature and several policy and encoding details are not given.",
+  "summary": "TD-FALCON extends the FALCON fuzzy ART network so that Q-values sit in its reward field, letting one network learn state-action values and select actions without a separate Q-table. The authors give bounded Q-learning and SARSA rules that keep Q in [0,1] and test them on a 16 by 16 minefield with ten mines. TD-FALCON reaches 90 percent success in about 1000 trials under immediate and delayed reward, against about 40 000 trials for a backpropagation Q-learner. R-FALCON stays low under delayed reward, 6.5 to 9.5 percent in Fig. 5. Most of the method is printed as equations and Table II values; the softmax temperature and several policy and encoding details are not given.",
   "named_models": ["TD-FALCON", "FALCON", "R-FALCON", "Q-FALCON", "BQ-FALCON", "S-FALCON", "BS-FALCON", "BP-Q", "direct NDP", "fuzzy ART"],
   "mechanisms": [
     {"name": "FALCON category choice", "what_it_does": "Winner-take-all choice over F2 nodes by a sum over three channels of fuzzy AND activity divided by choice parameter plus weight norm (Eq. 1).", "page": 4},
     {"name": "Activity readout and match test", "what_it_does": "Readout x^ck AND w_J^ck (Eq. 2) and per-channel match against vigilance rho^ck (Eq. 3); mismatch resets the choice for the current input.", "page": 5},
     {"name": "Match tracking", "what_it_does": "A motor or reward mismatch raises sensory vigilance until a node resonates or the uncommitted node is taken; no numerical increment is given.", "page": 5},
     {"name": "Template learning", "what_it_does": "Weights move toward the fuzzy AND of input and old weight at rate beta^ck (Eq. 4).", "page": 5},
-    {"name": "Complement coding", "what_it_does": "Reward is coded (r, 1-r) and action nodes as (a_i, 1-a_i).", "page": 4},
+    {"name": "Complement coding", "what_it_does": "Reward is coded (r, 1-r) and action nodes as (a_i, 1-a_i); the minefield sonar inputs are also complement coded (Section VI.B).", "page": 4},
     {"name": "Reward-field Q readout", "what_it_does": "Q(s,a) is read as x_1 over the sum of x_1 and x_2 in the reward field (Eqs. 6, 7).", "page": 6},
     {"name": "Epsilon-greedy and softmax action selection", "what_it_does": "Epsilon-greedy with decaying epsilon (probabilities given in a display) and softmax over Q with temperature tau (Eq. 8).", "page": 6},
     {"name": "Q-learning TD error", "what_it_does": "TD error r + gamma max Q(s',a') - Q(s,a) (Eq. 10), applied as an additive update (Eq. 9).", "page": 7},
@@ -29,7 +29,7 @@
   },
   "parameters": {
     "printed_count": 17,
-    "not_printed": ["softmax temperature tau", "epsilon floor 0.005 (text only, not in Table II)", "hybrid policy rule and parameter", "direct NDP learning rates, decay schedules and network sizes", "BP-Q settings beyond the best-performing values in the text"],
+    "not_printed": ["softmax temperature tau", "hybrid policy rule and parameter", "direct NDP learning rates and decay schedules, and network sizes beyond the five action nodes", "BP-Q settings for the Fig. 8 runs beyond the values in the text"],
     "table_page": 8
   },
   "integration": {
@@ -40,12 +40,12 @@
   "simulations": [
     {"name": "Immediate-reward minefield", "figure": "Figs. 2 to 4", "shows": "Success rate, normalized steps and category node count for R-FALCON, Q-, BQ-, S- and BS-FALCON over 3000 trials in ten experiments", "inputs_printed": true},
     {"name": "Delayed-reward minefield", "figure": "Figs. 5 to 7", "shows": "Success rate, normalized steps and node count; reward only at target or mine; R-FALCON near zero success", "inputs_printed": true},
-    {"name": "BP-Q comparison", "figure": "Fig. 8", "shows": "Success rate over 100 000 trials across ten experiments, immediate and delayed reward; BP-Q crosses 90 percent near 40 000 trials (immediate) and about 32 000 (delayed), read from figure", "inputs_printed": true},
+    {"name": "BP-Q comparison", "figure": "Fig. 8", "shows": "Success rate over 100 000 trials across ten experiments, immediate and delayed reward; the text puts the 90 percent crossing at about 40 000 trials, and the figure reading is near 32 000 (delayed) and 40 000 to 45 000 (immediate)", "inputs_printed": false},
     {"name": "Direct NDP comparison", "figure": null, "shows": "Success levels in text: about 90 percent after 30 000 trials and about 95 percent after 50 000 in successful runs; some runs do not converge", "inputs_printed": false},
     {"name": "Computing time and complexity", "figure": "Tables III to VI", "shows": "Per-cycle time orders, per-step and total run times on a 1.6 GHz notebook with 512 MB", "inputs_printed": true}
   ],
   "data_explained": [
-    {"finding": "R-FALCON success stays near zero under delayed reward", "source_cited": "the paper's own simulation (Section VI.C, p. 10); the paper explains it by R-FALCON learning only when it reaches the target or a mine"}
+    {"finding": "R-FALCON success stays low under delayed reward (the text says near zero; Fig. 5 reads about 6.5 to 9.5 percent)", "source_cited": "the paper's own simulation (Section VI.C, p. 10); the paper explains it by R-FALCON learning only when it reaches the target or a mine"}
   ],
   "port": {
     "verdict": "partly",

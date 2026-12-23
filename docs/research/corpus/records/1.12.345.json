@@ -51,7 +51,9 @@
       "layer sizes",
       "depth-plane spacing",
       "time constants",
-      "weights and gain or threshold values"
+      "weights and gain or threshold values",
+      "kernel widths",
+      "learning-rule equations"
     ],
     "table_page": null
   },
@@ -60,26 +62,27 @@
     {"name": "DaVinci stereopsis, Nakayama and Shimojo (1990) variant", "figure": "11.13", "shows": "Five depth planes; two closed boundaries survive, a thick Near rectangle and a thin Far rectangle, in the V4 surface.", "inputs_printed": true},
     {"name": "Polarity-reversed DaVinci stereopsis", "figure": "11.14", "shows": "Thick Near and thin Far surfaces emerge with opposite contrast polarities and corresponding brightnesses.", "inputs_printed": true},
     {"name": "DaVinci stereopsis of Gillam, Blackburn and Nakayama (1999)", "figure": "11.15, 11.16", "shows": "One thin Near bar and one thin Far bar; a three-bar version gives one thin bar each at Near, Fixation Plane and Far. Explained by surface-to-boundary feedback and fixation-plane bias.", "inputs_printed": true},
-    {"name": "Venetian blind", "figure": "11.17, 11.18", "shows": "Percept is a repeating three-bar ramp from Fixation through Near to Far, with step returns; Very Near and Very Far vertical boundaries are eliminated.", "inputs_printed": true},
+    {"name": "Venetian blind", "figure": "11.17, 11.18", "shows": "Percept is a repeating three-bar ramp from Fixation through Near to Far, with step returns; Very Near and Very Far vertical boundaries are eliminated. The disparity filter inhibits only vertical boundaries, so horizontal ones survive (page 15).", "inputs_printed": true},
     {"name": "Dichoptic masking", "figure": "11.19", "shows": "No V1 binocular boundary forms; a single Near V4 bar fills with the higher contrast.", "inputs_printed": true},
     {"name": "Panum's limiting case", "figure": "11.20", "shows": "Equally strong Near and Far matches survive; the left bar matches and masks both right bars equally.", "inputs_printed": true},
     {"name": "Craik-O'Brien-Cornsweet effect in 3D", "figure": "11.21", "shows": "V4 surface has the proper relative brightnesses at Very Near depth.", "inputs_printed": true},
-    {"name": "Julesz random-dot stereograms, dense", "figure": "11.22", "shows": "Near plane holds the inverted L and the Far plane the remaining dots; only Near, Fixation and Far planes are simulated.", "inputs_printed": true},
+    {"name": "Julesz random-dot stereograms, dense", "figure": "11.22", "shows": "Near plane holds the inverted L and the Far plane the remaining dots; only Near, Fixation and Far planes are simulated. Boundaries are shown without and with surface-contour feedback, which strengthens the closed boundaries at the correct depths (page 18).", "inputs_printed": true},
     {"name": "Julesz random-dot stereograms, sparse", "figure": "11.23, 11.24", "shows": "Dotted square at fixation on a dotted far background; the Near region has zero neural activity and the fixation square looks opaque.", "inputs_printed": true},
     {"name": "Dense stereogram with partly occluded bar", "figure": null, "shows": "Small and large bipole scales together complete the occluded bar. Text only; the cited Figure 1.3 is not printed in this chapter.", "inputs_printed": null},
     {"name": "Shaded ellipse and textured disk (scale voting)", "figure": "11.25, 11.29, 11.30", "shows": "Schematic illustration, not a quantitative simulation: smaller scales vote for farther depths and larger scales for nearer ones.", "inputs_printed": true},
-    {"name": "Depth from texture (LIGHTSHAFT)", "figure": "11.31", "shows": "Depth percept as a function of element width and alignment; the text says the curves were closely fit by the model.", "inputs_printed": null},
+    {"name": "Depth from texture (LIGHTSHAFT)", "figure": "11.31", "shows": "Depth percept as a function of element width and alignment. Perceived depth varies with width only when elements are elongated and sufficiently aligned to form long-range groupings. The text says the curves were closely fit by the model.", "inputs_printed": true},
     {"name": "Brown and Weisstein (1988) bistable scale-depth picture", "figure": "11.26", "shows": "Used to argue that grouping, not scale alone, sets depth. Described, not a simulation result.", "inputs_printed": true},
     {"name": "Kulikowski and Kaufman stereograms", "figure": "11.32, 11.33", "shows": "Simultaneous fusion and rivalry, explained in words.", "inputs_printed": true},
-    {"name": "Contrast constraint on binocular fusion", "figure": "11.5, 11.6", "shows": "Straight line in log coordinates fits the Smallman and McKee relation; a 3D LAMINART simulation fits the psychophysical data quantitatively.", "inputs_printed": null},
-    {"name": "Stimulus rivalry (Logothetis, Leopold and Sheinberg 1996)", "figure": "11.37, 11.38", "shows": "Binocular cell oscillation with dominance of about 2.3 s without swap; about seven swaps per dominance phase with swap.", "inputs_printed": true},
+    {"name": "Contrast constraint on binocular fusion", "figure": "11.5, 11.6", "shows": "Straight line in log coordinates fits the Smallman and McKee relation, stated in the text on pages 5 and 6; Figure 11.5 shows the McKee et al. (1994) bar pairs, not the fit. A 3D LAMINART simulation fits the psychophysical data quantitatively.", "inputs_printed": null},
+    {"name": "Stimulus rivalry (Logothetis, Leopold and Sheinberg 1996)", "figure": "11.37, 11.38", "shows": "Binocular cell oscillation with dominance of about 2.3 s without swap; about seven swaps per dominance phase with swap. The simulated grating contrast is not stated.", "inputs_printed": null},
     {"name": "Eye rivalry (Lee and Blake 1999)", "figure": "11.39", "shows": "Fast binocular alternation with contrast doubled and slower swap rate.", "inputs_printed": false},
-    {"name": "Coherent boundary rivalry switching", "figure": "11.36", "shows": "Vertical dominance propagates across the image, then horizontal dominance once habituation weakens the winner.", "inputs_printed": true},
+    {"name": "Coherent boundary rivalry switching", "figure": "11.36", "shows": "Vertical dominance spreads from t1 to t2; habituation drives the handoff between t2 and t3; horizontal dominance spreads from t3 to t4 (page 27).", "inputs_printed": true},
+    {"name": "Rivalry simulations credited to Grossberg, Yazdanbakhsh, Cao and Swaminathan (2008)", "figure": null, "shows": "Listed without numerical results: contrast changes synchronized to dominance switches, gamma-distributed dominance durations, piecemeal percepts, eye and stimulus rivalry, attentional switching between transparent surfaces, monocular rivalry, Marroquin patterns, suppression spread, binocular summation, dichoptic grating fusion, general suppression, and pattern rivalry (page 27).", "inputs_printed": null},
     {"name": "Rivalry model comparison with Levelt (1967) and Muller and Blake (1989)", "figure": "11.34", "shows": "Comparison table of rivalry models with the data.", "inputs_printed": null},
     {"name": "Visual persistence (earlier models)", "figure": null, "shows": "Persistence and its contrast dependence, reproduced by earlier papers (Francis and Grossberg 1996; Francis, Grossberg and Mingolla 1994). The chapter reports no new numbers.", "inputs_printed": null},
     {"name": "Necker cube bistability", "figure": null, "shows": "Text says the simulated boundary and surface representations alternate bistably and that attention can force a switch. No simulation figure appears in this chapter.", "inputs_printed": null},
     {"name": "Natural stereo scene (Tsukuba pair)", "figure": "11.43, 11.44", "shows": "3D surface reconstruction and disparity map with 96.2% accuracy against the ground truth.", "inputs_printed": true},
-    {"name": "SAR image of a bridge", "figure": "11.45", "shows": "Reconstruction is a weighted average of small, medium and large scale surface representations.", "inputs_printed": true}
+    {"name": "SAR image of a bridge", "figure": "11.45", "shows": "Boundary representations before and after bipole completion, and the filled-in surfaces that follow them, at small, medium and large scales. The reconstruction is the weighted average of all three scales of boundary and surface representation (page 34).", "inputs_printed": true}
   ],
   "data_explained": [
     {"finding": "DaVinci stereopsis, including the polarity-reversed variant", "source_cited": "Nakayama and Shimojo (1990); Gillam, Blackburn and Nakayama (1999)"},
@@ -177,7 +180,7 @@
     {"item": "laminart", "how": "3D LAMINART is a laminar extension of the LAMINART family, given as stages and cell types, not as a circuit specification."},
     {"item": "lightness", "how": "lightness, color and depth are treated as properties of one filled-in surface; the Craik-O'Brien-Cornsweet 3D simulation gives relative lightness at Very Near depth."},
     {"item": "fillingin", "how": "depth-selective boundary-gated filling-in defines the surfaces seen; surface-to-boundary feedback strengthens the closed boundaries that gate filling-in."},
-    {"item": "match", "how": "the ART Matching Rule governs the top-down and bottom-up resonance of surface-shroud resonance, and the chapter's rivalry and binocular-match accounts use a match or reset-like handoff driven by habituation."},
+    {"item": "match", "how": "the ART Matching Rule governs the top-down and bottom-up resonance of surface-shroud resonance; the rivalry account hands dominance off through habituation (page 27), with no ART search or reset described for it."},
     {"item": "learning", "how": "instar and outstar learning in a competitive network sets angle-cell and disparity-gradient tuning; map formation (Grossberg and Williamson 2001) is cited."}
   ],
   "note_quality": {

@@ -17,14 +17,17 @@
     {"name": "Attention via layer 1 dendrites", "what_it_does": "Predicted modulatory effect on layer 2/3 from the balance of excitation and inhibition; implementation said to be in Raizada and Grossberg (2001).", "page": null},
     {"name": "Preattentive-attentive interface", "what_it_does": "Lateral contextual processing creates above-threshold activity without bottom-up input (illusory contours), while top-down attention does not.", "page": null},
     {"name": "ART matching rule", "what_it_does": "Matched inputs with top-down excitation are enhanced, unmatched inputs are suppressed, and top-down feedback alone is only modulatory.", "page": null},
-    {"name": "Shunting divisive off-surround", "what_it_does": "Cited as the off-surround mechanism (Grossberg 1973, 1980; Heeger 1992); no form or kernel given in the text.", "page": null}
+    {"name": "Shunting divisive off-surround", "what_it_does": "Cited as the off-surround mechanism (Grossberg 1973, 1980; Heeger 1992); no form or kernel given in the text.", "page": null},
+    {"name": "Intercortical attention", "what_it_does": "Attention runs from layer 6 of a higher area to layers 6, 4 and 2/3 of a lower area.", "page": null},
+    {"name": "V2 to V1 feedback", "what_it_does": "Has an on-center off-surround form (Bullier et al. 1996); layer 6 is the V1 layer most reduced when V2 feedback is cut (Sandell and Schiller 1982).", "page": null},
+    {"name": "Early grouping output", "what_it_does": "Initial layer 2/3 groupings can output to higher areas before selection, for fast recognition (Thorpe, Fize and Marlot 1996).", "page": null}
   ],
   "equations": {"numbered_count": 0, "state_variables": [], "has_appendix_of_equations": null},
-  "parameters": {"printed_count": 0, "not_printed": ["on-center and off-surround gains", "time constants", "attentional Gaussian width", "attentional feedback strength in the curve simulation", "grouping thresholds", "step size"], "table_page": null},
+  "parameters": {"printed_count": 0, "not_printed": ["on-center and off-surround gains", "time constants", "attentional Gaussian width", "attentional input amplitude", "attentional feedback strength in the curve simulation", "grouping thresholds", "step size"], "table_page": null},
   "integration": {"method": null, "step": null, "stated_on_page": null},
   "simulations": [
-    {"name": "Roelfsema curve tracing", "figure": "Figure 2 (PDF pages 11 and 12)", "shows": "Time course of activity at a distal point on the traced curve; attentional enhancement appears after about 200 ms. A control with attention and no stimulus gives only subthreshold layer 2/3 excitation.", "inputs_printed": false},
-    {"name": "Polat et al. contrast-dependent grouping", "figure": "Figures 3 and 4 (PDF pages 12 to 14)", "shows": "Response versus target contrast curves that cross over: flankers facilitate low-contrast targets and suppress high-contrast ones. V2 grouping feeds back to prime V1 layer 4 between the flankers.", "inputs_printed": true}
+    {"name": "Roelfsema curve tracing", "figure": "Figure 2 (PDF pages 11 and 12)", "shows": "Time course of activity at a distal point on the traced curve; attentional enhancement appears only after about 200 ms (the text measures from stimulus onset, the Figure 2 caption from the initial burst of activity). A control with attention and no stimulus gives only subthreshold layer 2/3 excitation.", "inputs_printed": false},
+    {"name": "Polat et al. contrast-dependent grouping", "figure": "Figures 3 and 4 (PDF pages 12 to 14)", "shows": "Response versus target contrast curves that cross over: flankers facilitate low-contrast targets (lower target-contrast threshold) and suppress high-contrast ones (shallower slope from divisive off-surround inhibition). Figure 3c plots layer 4 activity only; the layer 2/3 crossover is stated in the text. V2 grouping feeds back to prime V1 layer 4 between the flankers.", "inputs_printed": true}
   ],
   "data_explained": [
     {"finding": "Attentional enhancement propagates along a traced curve, appearing only after about 200 ms (curve tracing in macaque V1)", "source_cited": "Roelfsema, Lamme and Spekreijse (1998)"},
@@ -47,7 +50,7 @@
   },
   "verdict_note": "The note finds no numbered or displayed equation on PDF pages 1 to 25 (Equations section), and Table 1 is a connection list, so the paper prints no model equations to build and the verdict is not-a-model.",
   "builds_on": [
-    {"work": "Grossberg (1999a)", "relation": "cites-for-equations"},
+    {"work": "Grossberg (1999a)", "relation": "uses"},
     {"work": "Grossberg and Raizada (2000)", "relation": "cites-for-equations"},
     {"work": "Grossberg and Williamson (2001)", "relation": "cites-for-equations"},
     {"work": "Raizada and Grossberg (2001)", "relation": "cites-for-equations"},
@@ -68,11 +71,12 @@
     {"claim": "Attentional feedback from V1 layer 6 propagates along a traced curve with delay, explaining Roelfsema et al. (1998)", "page": 11},
     {"claim": "Contrast-dependent collinear facilitation and suppression follow from V2 grouping feeding back to V1 layer 4", "page": 14},
     {"claim": "The folded feedback path can be thought of as an implementation of ART matching in laminar circuitry", "page": null},
-    {"claim": "The 2/3 to 6 to 4 to 2/3 selection loop helps assure stable cortical development", "page": null}
+    {"claim": "The 2/3 to 6 to 4 to 2/3 selection loop helps assure stable cortical development", "page": null},
+    {"claim": "Attentional elevation of baseline firing with no stimulus should drive V1 layer 6 suprathreshold while layer 4 spiny stellates stay subthreshold; the authors predict this in V1 as well as V2, though Luck et al. (1997) found baseline elevation only in V2", "page": 24}
   ],
   "limits_stated": [
     "Surface and colour filling-in are not in the model; only boundary aspects are modelled",
-    "Magnocellular and surface-processing streams, spatial frequency analysis and layer 5 are not modelled",
+    "Magnocellular and surface-processing streams, spatial frequency analysis and layer 5 are not modelled; the model covers the boundary-processing stream of parvocellular cortex",
     "The spatial on-center off-surround structure of the 6 to 4 path is untested",
     "Layer 6 was not reached by the CSD and ERP recordings of Mehta et al. (2000)",
     "Electrode-localisation technique of Fung et al. (1998) may not resolve layers reliably",

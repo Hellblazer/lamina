@@ -109,6 +109,16 @@
    "name": "Cells that fire together wire together",
    "what_it_does": "The 2/3-6-4-2/3 loop selects cells that fire together to wire together during development.",
    "page": null
+  },
+  {
+   "name": "Complementary computing and hierarchical resolution of uncertainty",
+   "what_it_does": "Parallel processing streams compute complementary properties, and stages within a stream resolve uncertainty hierarchically.",
+   "page": null
+  },
+  {
+   "name": "Synchronous processing and order-preserving limit cycles",
+   "what_it_does": "The ART prediction of resonant states (Grossberg 1976), with later synchrony data cited (Eckhorn et al. 1988; Gray and Singer 1989).",
+   "page": null
   }
  ],
  "equations": {
@@ -143,13 +153,13 @@
   {
    "name": "Curve tracing with attention (Roelfsema et al. 1998 comparison)",
    "figure": "Figure 4",
-   "shows": "Layer 2/3 output for target and distractor over time; attention propagates along the curve, with later enhancement for distal segments.",
+   "shows": "Trial procedure: 300 ms fixation, then target and distractor curves appear together, the target joined to the fixation point; the monkey traces it for 600 ms before a saccade. Model: layer 2/3 output for target and distractor over time; attention propagates along the curve, with later enhancement for distal segments.",
    "inputs_printed": false
   },
   {
    "name": "Collinear facilitation and suppression (Polat et al. 1998 comparison)",
    "figure": "Figure 5",
-   "shows": "Layer 4 activity at the target position against target contrast, for target alone, target with flankers, and flankers alone.",
+   "shows": "Layer 4 activity at the target position against target contrast (7 to 30 per cent), for target alone, target with flankers, and flankers alone. Target sits in the classical receptive field, fixed high-contrast flankers outside it; the text assigns flanker facilitation of weak targets to layer 2/3 and suppression of strong targets to the layer 6-to-4 off-surround (p. 14).",
    "inputs_printed": true
   },
   {
@@ -191,7 +201,25 @@
   {
    "name": "Spatial Object Search fit (Grossberg, Mingolla and Ross 1994)",
    "figure": null,
-   "shows": "Said to fit quantitatively a large human psychophysical visual search database.",
+   "shows": "Said to fit quantitatively a large human psychophysical visual search database. The analysis also covers search restricted to all occurrences of a colour on a prescribed depth plane (p. 12).",
+   "inputs_printed": null
+  },
+  {
+   "name": "Synchronization across higher and lower areas (Grossberg and Grunewald 1997; Grossberg and Somers 1991; Yazdanbakhsh and Grossberg 2004)",
+   "figure": null,
+   "shows": "Models of intracortical grouping feedback and intercortical attentional feedback are reported to synchronize firing across areas (p. 11). No figure or numbers.",
+   "inputs_printed": null
+  },
+  {
+   "name": "Connection formation during development (Grossberg and Williamson 2001; Grossberg and Seitz 2003)",
+   "figure": null,
+   "shows": "Layer 2/3 connections and layer 6-to-4 connections form during development (p. 16). The selective layer 5-to-6 contacts are a proposal formed by similar laws, not a reported simulation.",
+   "inputs_printed": null
+  },
+  {
+   "name": "SMART quantitative simulation (Grossberg and Versace 2005, 2006)",
+   "figure": null,
+   "shows": "A quantitative simulation is claimed (pp. 16 to 17), with no figure and no numbers in this paper.",
    "inputs_printed": null
   }
  ],
@@ -305,6 +333,10 @@
   },
   {
    "work": "Grossberg and Raizada 2000; Grossberg and Williamson 2001",
+   "relation": "uses"
+  },
+  {
+   "work": "Raizada and Grossberg 2001 (review, cited for the feedback routes)",
    "relation": "uses"
   },
   {

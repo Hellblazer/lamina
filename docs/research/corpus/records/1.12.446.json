@@ -178,7 +178,7 @@
   "A binocular foveal experiment on one observer is reported as data not shown",
   "The angular population figure is printed as 56 percent (19 of 35), which is 54 percent on the arithmetic",
   "The text does not say whether the 60 complex-background cells are among the 291",
-  "Laminar position of recorded cells rests on the 500 micrometre restriction alone",
+  "Laminar position of recorded cells rests on the 500 micrometre restriction and the first-spike electrode placement, with no histology",
   "Whether the contextual effects contribute to filling-in of illusory contours (Kanizsa, 1979) is offered and not tested"
  ],
  "lamina": [
@@ -206,7 +206,7 @@
    "binocular foveal data not shown",
    "Figure 10 angular count 56 vs 54 percent",
    "membership of the 60 complex-background cells in the 291",
-   "laminar position rests on the 500 micrometre limit"
+   "laminar position rests on the 500 micrometre limit and first-spike electrode placement, with no histology"
   ]
  }
 }

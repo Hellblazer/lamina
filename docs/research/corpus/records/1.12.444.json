@@ -73,12 +73,19 @@
     {"work": "Polat, Mizobe, Pettet, Kasamatsu and Norcia 1998", "relation": "compares"},
     {"work": "Motter 1993", "relation": "compares"},
     {"work": "Posner, Snyder and Davidson 1980", "relation": "compares"},
-    {"work": "Eriksen and St James 1986", "relation": "compares"}
+    {"work": "Eriksen and St James 1986", "relation": "compares"},
+    {"work": "Press and van Essen 1997", "relation": "compares"},
+    {"work": "Luck, Chelazzi, Hillyard and Desimone 1997", "relation": "compares"},
+    {"work": "Wurtz and Mohler 1976", "relation": "compares"},
+    {"work": "Haenny and Schiller 1988", "relation": "compares"},
+    {"work": "Jolicoeur, Ullman and MacKay 1986", "relation": "uses"},
+    {"work": "Pringle and Egeth 1988", "relation": "uses"},
+    {"work": "Bour, Van Gisbergen, Bruijns and Ottes 1984", "relation": "uses"}
   ],
   "predecessor_needed_for_equations": [],
   "key_claims": [
     {"claim": "V1 firing is higher when the receptive field lies on the target curve than on the distractor curve (median MI 0.27 over 45 sites, a 31% enhancement, sign test P < 0.0005)", "page": 2},
-    {"claim": "The enhancement is a correlate of object-based attention at the earliest level of the visual cortical hierarchy; the results strongly suggest this", "page": null},
+    {"claim": "The results strongly suggest that the V1 rate modulation is a correlate of object-based attention, an effect at the earliest level of the visual cortical hierarchy; the attentive-selection account is a conjecture", "page": null},
     {"claim": "The effect follows the position of the whole target curve, not only the fixation point or the planned saccade, and holds across a curve intersection", "page": 4},
     {"claim": "The modulation is not purely sensory: it is stronger for receptive fields on the distal segment (MI 0.49 without intersection, 0.30 with) than on the proximal segment (MI 0.35 and 0.18)", "page": 4},
     {"claim": "The enhancement appears about 235 ms after stimulus onset, when stimulus transients have vanished from V1", "page": 2}

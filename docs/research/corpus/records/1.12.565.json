@@ -45,12 +45,12 @@
   ],
   "equations": {
     "numbered_count": 14,
-    "state_variables": ["f", "Gamma"],
+    "state_variables": ["f", "Gamma", "x", "y", "theta (Section 7 edge ODE, PDF 66 to 67)"],
     "has_appendix_of_equations": null
   },
   "parameters": {
-    "printed_count": 2,
-    "not_printed": ["C_Gamma", "C1", "C2", "C3", "C", "C_D", "beta", "r0", "lambda2", "lambda_Gamma", "mu0", "c1", "c2", "c3", "alpha (general, with no value in Section 6)"],
+    "printed_count": 54,
+    "not_printed": ["C_Gamma", "C1", "C2", "C3", "C", "C_D", "beta", "r0", "lambda2", "lambda_Gamma", "mu0", "c1", "c2", "c3", "alpha (general, with no value in Section 6)", "c (smoothing scale, PDF 65)", "theta_0 (Kondratiev expansion, PDF 19)"],
     "table_page": 27
   },
   "integration": {
@@ -116,7 +116,7 @@
     "The authors had to exclude cusps on Gamma and say the asymptotic analysis near singularities seems harder (p. 54).",
     "The Neumann solution's cusp regularity at the inner corner is not proved (Appendix 1 J, p. 77).",
     "Appendix 3 proves Part B only; Part A is asserted to follow from the same argument (p. 88).",
-    "Existence for the Section 7 ODE is postponed to a later paper (p. 67)."
+    "For the Section 7 ODE the authors pose the existence question for closed everywhere-space-like solutions, call the everywhere-space-like requirement unstable, and give no answer (p. 67)."
   ],
   "open_points": [
     "The edge balance is printed twice and not reconciled: (*) on p. 24 puts mu^2 on the f- term only with right side nu curv, while (***) on p. 17 puts mu^2 on both terms with right side 0 and +nu curv.",
@@ -127,14 +127,18 @@
     "The Myers upper limit Re[(1+i) sqrt(mu z)] on p. 55 uses z, which is not defined on that page or the next.",
     "The solver for Figure 24 is not named, so it is not known whether the figure was computed from the ODE as printed; the tick marks are read approximately.",
     "Whether Theorem 3.1 holds beyond its stated hypotheses is not settled.",
-    "The higher coefficients of the cusp construction are not written out, and the inner-corner boundary condition is open."
+    "The higher coefficients of the cusp construction are not written out, and the inner-corner boundary condition is open.",
+    "C1, C2 and C3 denote different constants on p. 37 and p. 59.",
+    "E-infinity is written with ds on p. 5 and with dx on p. 64; read as ds, the arc-length element, in both places.",
+    "Theorem 6.1 assumes g in C^{1,1} and Gamma a finite union of C^{1,1} arcs, while the Myers-type expansion of h_Gamma is stated for Gamma of class C^{3,1} (p. 55).",
+    "The 3/4 factor in the final bracket of the Delta E_n estimate (p. 52) follows from a size hypothesis on |gamma| that the page does not print at that point."
   ],
   "lamina": [
     "fillingin: the Neumann condition (zero normal derivative on edges) with Delta f = mu^2 (f - g) inside regions gates smoothing across boundaries, the same idea as boundary-gated filling-in; the paper gives no filling-in dynamics or time evolution (PDF 7, 14).",
     "none: no shunting rate, signal function, layer, cartword, listparse, kg14, laminart, lightness, match or learning content. The K0 kernel is the Green's function of mu^2 minus the Laplacian, not the shunting kernel (PDF 14, 56)."
   ],
   "note_quality": {
-    "verification_verdict": "The note gives no single verdict. Its Row check verification reports 60 of 60 sampled ledger verdicts right and one page-image correction (PDF 104). The Merge record says the merge gate still fails on whole-document counts.",
-    "sections_flagged_uncertain": ["Uncertain", "Simulations", "Pages to view", "Merge record"]
+    "verification_verdict": "No pass verdict is recorded. The row check verification reports 60 of 60 sampled ledger verdicts right, with one page-image correction (PDF 104). The Merge record says the merge gate still fails on whole-document counts after the segments 5 and 6 merge. The Merge repair check found 4 wrong items and 1 unsupported row, and made 5 corrections (1 material).",
+    "sections_flagged_uncertain": ["Uncertain", "Simulations", "Pages to view", "Merge record", "Codex reconciliation, second pass"]
   }
 }

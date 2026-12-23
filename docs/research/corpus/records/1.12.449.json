@@ -29,7 +29,7 @@
   "primate-v1",
   "cat-v1"
  ],
- "summary": "Sillito et al. record single-cell and cross-correlogram data from cat and macaque V1, using a central grating patch and a surrounding annulus. Iso-orientation surround suppression is present at all orientations. At an orientation discontinuity the suppression is lost and responses rise, and some cells respond only to a cross-oriented centre and surround together. Pairs of cells with cross-oriented fields show synchronised firing under the bipartite stimulus, and the peaks are lost when the relative orientation shifts. The authors suggest a network of cross-oriented cells that signals focal orientation discontinuities. They say the inhibitory and excitatory mechanisms overlap, which makes the interpretation complex. No model is built and no equations are printed.",
+ "summary": "Sillito et al. record single-cell and cross-correlogram data from cat and macaque V1 with a central grating patch set against a surrounding annulus. Iso-orientation surround suppression holds at all orientations. At an orientation discontinuity the suppression is lost, and some cells respond only to a cross-oriented centre and surround together. Cross-oriented cell pairs show synchronised firing under the bipartite stimulus, lost when the relative orientation shifts. The authors suggest a network of cross-oriented cells that marks focal orientation discontinuities, and say the inhibitory and excitatory mechanisms overlap. The paper builds no model and prints no equations.",
  "named_models": [],
  "mechanisms": [
   {
@@ -71,7 +71,7 @@
  "parameters": {
   "printed_count": 0,
   "not_printed": [
-   "connection strengths and signs between cross-oriented cells",
+   "connection strengths and wiring between cross-oriented cells (signs given only in words)",
    "kernels of the surround and facilitatory routes",
    "response magnitudes in tabulated form (figure rectangles only)"
   ],
@@ -97,8 +97,14 @@
   },
   {
    "name": "inner by outer orientation map",
-   "figure": "Fig. 1c, d",
+   "figure": "Fig. 1c",
    "shows": "Response depends on relative orientation of centre and surround; the same-orientation diagonal is silent.",
+   "inputs_printed": true
+  },
+  {
+   "name": "0.75 degree window, S-cell",
+   "figure": "Fig. 1d",
+   "shows": "Responses at all orientations except where both components share an orientation.",
    "inputs_printed": true
   },
   {
@@ -162,6 +168,42 @@
   },
   {
    "work": "Born and Tootell (1991)",
+   "relation": "compares"
+  },
+  {
+   "work": "Maffei and Fiorentini (1976)",
+   "relation": "extends"
+  },
+  {
+   "work": "Fries, Albus and Creutzfeldt (1977)",
+   "relation": "extends"
+  },
+  {
+   "work": "Nelson and Frost (1978)",
+   "relation": "extends"
+  },
+  {
+   "work": "Gilbert and Wiesel (1990)",
+   "relation": "extends"
+  },
+  {
+   "work": "DeAngelis, Robson, Ohzawa and Freeman (1992)",
+   "relation": "extends"
+  },
+  {
+   "work": "Grinvald, Lieke, Frostig and Hildesheim (1994)",
+   "relation": "extends"
+  },
+  {
+   "work": "Sillito (1977)",
+   "relation": "extends"
+  },
+  {
+   "work": "Orban, Kato and Bishop (1979)",
+   "relation": "extends"
+  },
+  {
+   "work": "DeAngelis, Freeman and Ohzawa (1994)",
    "relation": "compares"
   }
  ],

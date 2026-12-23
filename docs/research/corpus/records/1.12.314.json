@@ -15,11 +15,12 @@
     {"name": "complex cells", "what_it_does": "Horizontal complex cells are active where a north or south simple cell is active; vertical complex cells where an east or west simple cell is active.", "page": "5"},
     {"name": "lobes", "what_it_does": "Strips three subpixels long that respond at the base when at least two of their three receptive field subpixels are active; later lobes take input from active lobes of the same orientation.", "page": "5"},
     {"name": "lobe corners", "what_it_does": "Grid subpixels where two perpendicular lobes are active; empty corners are classed as ground corners, wall corners or figure corners.", "page": "6"},
-    {"name": "empty rectangles", "what_it_does": "Spanned by a diagonal pair of empty lobe corners, neither a wall corner, with every interior pixel image-ground; filled as ground or as figure, smallest first.", "page": "6"},
+    {"name": "empty rectangles", "what_it_does": "Spanned by a diagonal pair of empty lobe corners, neither a wall corner, with every interior pixel image-ground and at least one active lobe at each subpixel on the edges; filled as ground or as figure, smallest first.", "page": "6"},
+    {"name": "bipole cells with 90-degree lobes", "what_it_does": "The two lobes of a bipole cell lie at 90 degrees to each other, not 180; perpendicular lobes meet at the lobe corner.", "page": "6"},
     {"name": "lobe stopping rule", "what_it_does": "Governs when lobe propagation stops across the lobe iterations.", "page": "9"},
     {"name": "ground filling by adjacency", "what_it_does": "Fills empty rectangles as ground by the stated ground filling rule, before figure filling in each size pass.", "page": "9"},
     {"name": "corner-update loops", "what_it_does": "Per-size update of wall corners and rectangles after the rectangles of a loop size are filled, repeated until nothing changes.", "page": "9"},
-    {"name": "coarse-scale labeling rule", "what_it_does": "A coarser pixel is image-figure if its 2 by 2 finer pixels plus half the image-figure count among the surrounding 12 total at least 3.", "page": "4"},
+    {"name": "coarse-scale labeling rule", "what_it_does": "A coarser pixel is image-figure if the number of finer-scale image-figure pixels in its 2 by 2 square, plus half the number of image-figure pixels among the surrounding 12, is at least 3.", "page": "4"},
     {"name": "summed multi-scale figure", "what_it_does": "Sums figure pixels across scales to combine fine and coarse completions, as in the Monterey road example.", "page": "3"},
     {"name": "complementary filling-in of figure and ground", "what_it_does": "Filling as figure and as ground together is said to block spurious completions.", "page": null},
     {"name": "BCS/FCS filling-in", "what_it_does": "The filling-in family from which the paper says its goal derives; named as a mechanism of the design lineage.", "page": "4"}
@@ -42,13 +43,14 @@
   "simulations": [
     {"name": "Monterey road image", "figure": "Figs 1, 24", "shows": "Road contours completed at the fine scale and other figures filled at the coarse scale; concavities in one component inhibit completion until the next coarser scale.", "inputs_printed": null},
     {"name": "road detail", "figure": "Fig 2a, b", "shows": "Road contours completed with no spurious completions in nearby paved areas.", "inputs_printed": null},
-    {"name": "random dot connection, 40 dots", "figure": "Fig 2c, d; Fig 25", "shows": "41 figure connections with iteration numbers from 3 to 38. The printed degree counts (6, 27, 7 dots) sum to 81, which does not reconcile with 41 edges; the text does not say why.", "inputs_printed": true},
-    {"name": "random dot connection, 360 dots", "figure": "Fig 26", "shows": "466 figure connections on iterations 1 to 23 and 30 rectangles filled as ground on iterations 1 to 14; figure connections peak at 60 on iteration 5.", "inputs_printed": true},
-    {"name": "random dot connection, 3240 dots", "figure": "Fig 27", "shows": "2336 figure connections and 1482 ground connections, with per-iteration breakdowns.", "inputs_printed": true},
-    {"name": "constellations of dots", "figure": "Figs 28, 29", "shows": "In a 60 by 120 crop of the 3240-dot image, about 583 stars are grouped into small, medium and large constellations; several cross the crop border.", "inputs_printed": true},
+    {"name": "random dot connection, 40 dots", "figure": "Fig 2c, d; Fig 25", "shows": "Density 0.1 percent on a 200 by 200 square. 41 figure connections with iteration numbers from 3 to 38, forming one component with one double vertical connection, no initial concavities and no filling-in as ground. The printed degree counts (6, 27, 7 dots) sum to 81, which does not reconcile with 41 edges; the text does not say why.", "inputs_printed": true},
+    {"name": "random dot connection, 360 dots", "figure": "Fig 26", "shows": "Density 0.9 percent; the 40 dots are a subset. 466 figure connections on iterations 1 to 23 and 30 rectangles filled as ground on iterations 1 to 14 (13 on iteration 1, 17 on iterations 2 to 14); figure connections peak at 60 on iteration 5; four small self-contained components and one isolated dot remain.", "inputs_printed": true},
+    {"name": "random dot connection, 3240 dots", "figure": "Fig 27", "shows": "Density 8.1 percent. 2336 figure connections (1185 on iteration 1, 682 on 2, 301 on 3, 163 on 4 to 6, 5 on 7 to 11) and 1482 ground connections (650 rectangles on iteration 1, 511 on 2, 321 on 3 to 7).", "inputs_printed": true},
+    {"name": "constellations of dots", "figure": "Figs 28, 29", "shows": "In a 60 by 120 crop of the 3240-dot image, about 583 stars: 61 form 23 small constellations (2 to 5 stars), 62 form eight medium ones (7 to 17 stars), 14 stay solo, and about 446 form nine large constellations. Two small, three medium and all nine large constellations extend past the crop border.", "inputs_printed": true},
+    {"name": "predefined star sets (Big Dipper, Cassiopeia, Sagittarius, Pegasus, Orion)", "figure": "Fig 28, p. 18", "shows": "Five predefined isolated star sets that CONFIGR connects into contours; a demonstration, distinct from the self-organized clusters of Fig 29.", "inputs_printed": true},
     {"name": "Magritte horse (Blank Check)", "figure": "Fig 30", "shows": "The horse is unified when pieces are close and not when far apart; the rider's space stays open; central and leg rectangles fill on iterations 7 and 8.", "inputs_printed": null},
     {"name": "bars aligned with lobe directions", "figure": "Figs 31 to 35", "shows": "Tilted parallel bars are typically filled appropriately; exactly horizontal or vertical long bars fill in between each other (Fig 32b); slightly tilted bars show cross-talk (Fig 35a).", "inputs_printed": null},
-    {"name": "occluded squares", "figure": "Figs 21, 36, 37", "shows": "A square aligned with the lobe axes fills its centre as ground first; tilted squares at 0, 30, 45 and 60 degrees have their edges completed except where sides align with lobe directions.", "inputs_printed": null}
+    {"name": "occluded squares", "figure": "Figs 21, 36, 37", "shows": "Fig 21(a): a severed square aligned with the lobe axes fills its centre as ground first, so its edges do not complete as figure. Fig 36: at 45 degrees the centre does not fill and the edges complete. Fig 37: digitized squares at 0, 30, 45 and 60 degrees have their edges completed, except where sides align exactly with the lobe directions.", "inputs_printed": null}
   ],
   "data_explained": [
     {"finding": "Filling-in of occluded contours and surfaces resembles amodal rather than modal completion", "source_cited": "Pessoa and De Weerd 2003"},
@@ -97,6 +99,7 @@
     "The 40-dot degree counts (81 summed degrees) do not reconcile with 41 connections, and the text gives no reason.",
     "Figure images (Figs 4 to 37) are not in the extracted text; figure content is taken from captions and body text.",
     "The horse image size is not stated.",
+    "The Fig 2e, f caption says the image is inspired by the Magritte painting; Fig 30 says its image-figure pixels approximate the Blank Check horse, so the modelled input is an approximation of the painting's horse.",
     "The paper's school is uncertain: the first author is from the ART line, but the paper says its initial goal was to build upon BCS/FCS. The note records carpenter-art and says the choice should be checked against the catalog.",
     "Code availability is stated but the code was not checked."
   ],

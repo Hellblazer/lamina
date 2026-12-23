@@ -74,7 +74,7 @@
     },
     {
       "name": "Rule production for a class hierarchy",
-      "what_it_does": "Each test pixel gives a set of predicted classes; rules x implies y carry confidence values that place classes on hierarchy levels, antecedents lower and consequents higher. Described, not measured.",
+      "what_it_does": "Each test pixel gives a set of predicted classes. The resulting rules x implies y, each with a confidence value, assign classes to hierarchy levels, antecedents lower and consequents higher. Described, not measured.",
       "page": 6
     }
   ],
@@ -104,13 +104,13 @@
     {
       "name": "Road completion",
       "figure": "Figures 1 and 2",
-      "shows": "Visual result only: ARTMAP labelled map of an aerial image (eight classes) with road gaps from overhanging trees, BCS road boundary completion, and FCS filling-in shown as an arrow back to the map. Figure 2 shows bipole completion for a diagonal orientation over iterations, with the first-iteration panel and a converged panel; the caption says the process converges quickly. No accuracy reported.",
+      "shows": "Visual result only: ARTMAP labelled map of an aerial image (eight classes) with road gaps from overhanging trees, BCS road boundary completion, and FCS filling-in shown as an arrow back to the map (no separate FCS panel). Figure 2 shows one bipole completion for a diagonal orientation: a single bipole output panel, then the first-iteration panel and the fourth-iteration panel (lower right); the caption says the process converges quickly. No accuracy reported.",
       "inputs_printed": false
     },
     {
       "name": "Information fusion on Boston testbed",
       "figure": "Figures 3 and 4",
-      "shows": "Described, not measured: ARTMAP training on Boston pixel features with 13 class labels yields a rule list with confidence values and a class hierarchy; Figure 4 is a schematic of the hierarchy. No rule list, confidence values, rule count or accuracy is printed. Figure 3 is a conceptual illustration, not data.",
+      "shows": "Described, not measured: ARTMAP training on Boston pixel features with 13 class labels yields a rule list with confidence values and a class hierarchy; each test pixel predicts the N classes with the largest net outputs, with N set per pixel from its output profile. Figure 4 is a schematic of the hierarchy. No rule list, confidence values, rule count or accuracy is printed. Figure 3 is a conceptual illustration, not data.",
       "inputs_printed": true
     }
   ],
@@ -124,7 +124,8 @@
     ],
     "what_a_port_needs_from_elsewhere": [
       "Grossberg and Mingolla 1985 for the BCS/FCS equations",
-      "Carpenter, Grossberg and Reynolds 1991 for the ARTMAP equations",
+      "Carpenter and Grossberg 1987 for the ART matching rule",
+      "Carpenter 2003 for the default ARTMAP equations, match and learning rules",
       "Parsons and Carpenter 2003 for map-production procedures",
       "Simulation parameters and results from a source other than this paper"
     ]
@@ -165,7 +166,8 @@
   ],
   "predecessor_needed_for_equations": [
     "Grossberg and Mingolla 1985",
-    "Carpenter, Grossberg and Reynolds 1991"
+    "Carpenter and Grossberg 1987",
+    "Carpenter 2003"
   ],
   "key_claims": [
     {
@@ -202,16 +204,17 @@
     "CLASSER status beyond the beta statement is not stated."
   ],
   "lamina": [
+    "kernel: the BCS bipole kernel is shown only as a weight picture in Figure 2 (p. 4); no kernel equation or constants are printed.",
     "fillingin: FCS diffuses through areas not blocked by BCS boundaries (p. 3); no FCS equation is printed.",
     "match: the ART matching rule is named as top-down expectation interacting with bottom-up input (Section 2 opening, p. 2); no equation is printed.",
     "learning: winner-take-all training, distributed testing and one-to-many ARTMAP learning are described in prose (pp. 3, 5); no learning law is printed."
   ],
   "note_quality": {
-    "verification_verdict": "Note records Audit A (corrections, no equation rows), Audit B (14 corrections, 7 additions, 2 doubts with no change) and a Codex reconciliation (1 disagree row, codex-wrong; 7 corrections, 2 material). No single verdict label is recorded.",
+    "verification_verdict": "Note records Audit A (corrections, no equation rows), Audit B (14 corrections, 7 additions, 2 doubts with no change), a Codex reconciliation (1 disagree row, codex-wrong; 7 corrections, 2 material) and a second Codex pass (2 disagree rows, note-wrong; 3 corrections, all material). No single verdict label is recorded.",
     "sections_flagged_uncertain": [
       "Uncertain",
       "Index quality (catalog metadata wrong; duplicated and spliced text)"
     ]
   },
-  "verdict_note": "The paper prints no numbered or displayed model equations (Equations section; the only mathematics is the inline rule x ⇒ y on PDF p. 6), so not-a-model holds although BCS/FCS and ARTMAP are its subject and the note's cited sources hold their equations."
+  "verdict_note": "The paper prints no numbered or displayed model equations (Equations section; the only mathematics is the inline rule x ⇒ y on PDF p. 6), so not-a-model holds. BCS/FCS and ARTMAP are its subject, and the sources it cites for them (Grossberg and Mingolla 1985; Carpenter and Grossberg 1987; Carpenter 2003) were not read for the note."
 }

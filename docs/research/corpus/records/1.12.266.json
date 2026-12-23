@@ -17,6 +17,8 @@
     {"name": "Folded feedback and 6 to 4 on-center off-surround", "what_it_does": "Feedback from higher cortex reaches layer 6 and is folded back into layer 4.", "page": "p. 4"},
     {"name": "Layer 2/3 to 6 to 4 to 2/3 grouping loop", "what_it_does": "Enhances stronger groupings and inhibits weaker ones in ambiguous and complex scenes; competition in layers 4 and 2/3 attenuates layer 2/3 amplitude and rate.", "page": "p. 6"},
     {"name": "Divisive contrast normalization in layer 4", "what_it_does": "On-center off-surround in layer 4 that normalizes contrast; cited to Grossberg 1980 and Heeger 1992.", "page": "p. 4"},
+    {"name": "Corticogeniculate on-center off-surround", "what_it_does": "Corticogeniculate feedback from V1 layer 6 to LGN has an on-center off-surround form.", "page": "p. 4"},
+    {"name": "Direct attentional modulation of layer 2/3", "what_it_does": "Attention modulates layer 2/3 directly by activating, through their dendrites in layer 1, both excitatory and inhibitory cells in that layer.", "page": "p. 4"},
     {"name": "Resonance and synchronization", "what_it_does": "Resonance may lead to synchronization, which may facilitate learning.", "page": "p. 8"},
     {"name": "Vigilance control of prototype generality", "what_it_does": "Named as a link of attention to learning; no mechanism detail given.", "page": null},
     {"name": "Biased competition", "what_it_does": "Attention works through competitive mechanisms; the paper says Desimone 1998 restates the ART prediction.", "page": null},
@@ -26,8 +28,8 @@
   "parameters": {"printed_count": 0, "not_printed": ["constants", "rates", "weights", "time constants", "kernel widths", "number of cells", "step size", "initial conditions", "width and amplitude of the Gaussian attention input"], "table_page": null},
   "integration": {"method": null, "step": null, "stated_on_page": null},
   "simulations": [
-    {"name": "Attention and competition model (after Grossberg and Raizada 2000)", "figure": "Figure 107.3 (D data, E simulation)", "shows": "Response of a vertically oriented model cell under target alone, target with distractor, and target with distractor and attention on the target; compared with Reynolds et al. (1999) data. Attention is a Gaussian of activity fed back into layer 6.", "inputs_printed": false},
-    {"name": "LAMINART simulation of curve tracing", "figure": "Figure 107.4 (A to C)", "shows": "Enhancement of activity along the attended curve, compared with Roelfsema et al. (1998) data; panel C reprinted from Grossberg and Raizada (2000).", "inputs_printed": false},
+    {"name": "Attention and competition model (after Grossberg and Raizada 2000)", "figure": "Figure 107.3 (D data, E simulation)", "shows": "Response of a vertically oriented model cell under target alone, target with distractor, and target with distractor and attention on the target; compared with Reynolds et al. (1999) data. Attention is a Gaussian of activity fed back into layer 6, with no width or amplitude given. With both bars present and the horizontal distractor attended, the cell responds, more weakly than with neither attended; the distractor alone gives a very weak response (caption). No numerical parameters are printed. Read from the figure, approximate: Fig. 107.3D, the target-alone trace peaks near 200 spikes per second at about 60 ms and sits near 145 for the attended target and near 110 for distractor plus target at about 250 ms; Fig. 107.3E, the target-alone layer 2/3 output peaks near 0.21 at about 25 ms and plateaus near 0.12, against near 0.065 for distractor plus target.", "inputs_printed": true},
+    {"name": "LAMINART simulation of curve tracing", "figure": "Figure 107.4 (A to C)", "shows": "Enhancement of activity along the attended curve, compared with Roelfsema et al. (1998) data. Paradigm: a target curve and a distractor curve on screen together, the target connected at one end to the fixation point; the monkeys fixate for 300 ms, then trace the curve and make a saccade after 600 ms (Fig. 107.4A). Read from the figure, approximate: Fig. 107.4B, normalized response peaks near 0.9 at about 40 ms, with P < 0.05 from about 200 to 600 ms; Fig. 107.4C, target-curve trace peaks near 0.19 at about 40 ms. Panel C reprinted from Grossberg and Raizada (2000).", "inputs_printed": true},
     {"name": "SOS visual-search fit (Grossberg, Mingolla and Ross 1994)", "figure": null, "shows": "Fit to a large human visual-search psychophysical database; no fit statistics or individual runs are supplied.", "inputs_printed": false}
   ],
   "data_explained": [
@@ -57,12 +59,12 @@
     {"work": "Rao and Ballard 1999", "relation": "compares"},
     {"work": "Desimone 1998", "relation": "compares"}
   ],
-  "predecessor_needed_for_equations": ["Grossberg 1980", "Grossberg 1999a", "Grossberg 1999b", "Raizada and Grossberg 2001", "Grossberg and Raizada 2000"],
+  "predecessor_needed_for_equations": ["Carpenter and Grossberg 1991 (simplest circuit realizing the matching rule, Figure 107.1C)", "Grossberg 1980","Grossberg 1999a", "Grossberg 1999b", "Raizada and Grossberg 2001", "Grossberg and Raizada 2000"],
   "key_claims": [
     {"claim": "The ART Matching Rule, realized by a top-down modulatory on-center off-surround network, lets top-down expectations stabilize learning.", "page": "pp. 2-3"},
     {"claim": "Attention is modulatory rather than driving; top-down signals alone cannot fully activate LGN cells.", "page": "p. 3"},
-    {"claim": "The layer 6 to layer 4 path is a preattentive-attentive interface.", "page": "p. 5"},
-    {"claim": "Top-down on-center off-surround attentional feedback exists in every sensory and cognitive system capable of stable online learning.", "page": "p. 5"},
+    {"claim": "The paper predicts that the layer 6 to layer 4 path is a preattentive-attentive interface.", "page": "p. 5"},
+    {"claim": "The paper predicts that top-down on-center off-surround attentional feedback exists in every sensory and cognitive system capable of stable online learning.", "page": "p. 5"},
     {"claim": "Attention can leap between brain regions through layer 6 and modulate cells without firing them.", "page": "p. 9"}
   ],
   "limits_stated": ["The paper says its own focus is the microarchitecture of attention, and cites earlier models for visual search (p. 9) and visual motion (p. 5)."],

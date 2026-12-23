@@ -80,6 +80,7 @@
     "Whether the ART module is a specific published variant is not stated.",
     "Whether the CNN baseline is a specific model, and how its numbers were produced, is not stated.",
     "Section 2.6.1 says accuracy is above 95 percent on all datasets; Table 1 gives Yale 94.8.",
+    "The abstract says accuracy stays above 94 percent under occlusion and low light, with no occlusion share given; Section 3.5 ties the figure to 30 percent occlusion, and neither condition appears in the tables.",
     "The occlusion and low-light test protocol (images, count, how occlusion was applied) is not described.",
     "The paired t-test statistic and sample are absent.",
     "The F1 equation (4) prints Precision x Recall as both numerator and denominator; as printed it would equal 2 for any inputs, and the table values fit 2PR/(P+R). The note treats this as an error in the paper.",
@@ -90,7 +91,7 @@
     {"area": "learning", "how": "The paper says the ART module adjusts its weights by similarity, but no weight update is written down."}
   ],
   "note_quality": {
-    "verification_verdict": "Not stated in the note. Codex reconciliation recorded 4 material corrections, and Audits A and B recorded corrections to equations, parameters and sentences.",
+    "verification_verdict": "Not stated in the note. Codex reconciliation recorded 4 material corrections and a second pass 1 more; Audits A and B recorded corrections to equations, parameters and sentences.",
     "sections_flagged_uncertain": ["Uncertain", "Equations (F1 denominator, equation 4)", "Simulations (Figure 4 values read approximately)"]
   }
 }

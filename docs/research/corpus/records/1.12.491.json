@@ -25,13 +25,16 @@
     {"name": "spatial attention interpolation", "what_it_does": "Attention runs through a multiplexed spatial map tied to parietal cortex.", "page": 38}
   ],
   "equations": {"numbered_count": 0, "state_variables": [], "has_appendix_of_equations": false},
-  "parameters": {"printed_count": 0, "not_printed": ["receptive field sizes", "number of orientations, scales and depth copies", "spatial and orientational competition widths", "feedback gains from bipole to hypercomplex cells", "size-disparity mapping", "habituative transmitter dynamics", "numerical integration method and step size"], "table_page": null},
+  "parameters": {"printed_count": 4, "not_printed": ["receptive field sizes", "number of orientations, scales and depth copies", "spatial and orientational competition widths", "feedback gains from bipole to hypercomplex cells", "size-disparity mapping", "habituative transmitter dynamics", "numerical integration method and step size"], "table_page": null},
   "integration": {"method": null, "step": null, "stated_on_page": null},
   "simulations": [
-    {"name": "Ehrenstein disk brightness", "figure": "Figure 16 (p. 18)", "shows": "LGN response, equilibrium BCS boundaries forming a circle at the disk, and filled-in disk surface. Reprinted from Gove, Grossberg and Mingolla (1995); not run in this paper.", "inputs_printed": false},
+    {"name": "Ehrenstein disk brightness", "figure": "Figure 16 (p. 18)", "shows": "LGN stage response (ON and OFF activities coded as rectified deflections from neutral gray, with brightness buttons at the line ends), equilibrium BCS boundaries shown in panel C, and the filled-in disk surface with stronger FCS signals than the background. Panels reprinted from Gove, Grossberg and Mingolla (1995); not run in this paper.", "inputs_printed": false},
     {"name": "Bregman-Kanizsa figure and line-drawing pop-out walkthroughs", "figure": "Figures 26, 27, 30, 31, 32 (pp. 25 to 37)", "shows": "Schematic processing-stage walkthroughs; the brightness-effect simulation is cited to Gove et al. (1995).", "inputs_printed": false},
     {"name": "SOCC exchange, end-cut creation, neon spreading, T-junction end-gap formation", "figure": "Figures 17, 22, 23, 24, 25 (pp. 19 to 24)", "shows": "Schematic walkthroughs of the SOC and SOCC stages.", "inputs_printed": false},
-    {"name": "SOS attentive search", "figure": "Figure 33 (p. 38)", "shows": "A schematic block diagram, not a simulation output; the SOS model is cited to Grossberg, Mingolla and Ross (1994).", "inputs_printed": false}
+    {"name": "SOS attentive search", "figure": "Figure 33 (p. 38)", "shows": "A schematic block diagram, not a simulation output; the SOS model is cited to Grossberg, Mingolla and Ross (1994).", "inputs_printed": false},
+    {"name": "Illusory contour of a Kanizsa figure (cited)", "figure": null, "shows": "Cited to Grossberg and Mingolla (1985a) (p. 12): the largest horizontal bipole spans a pair of horizontal Pac-man edges and activates hypercomplex cells near the figure's middle; many bipoles then receive two of their three active inputs, and the rest of the contour forms in parallel.", "inputs_printed": false},
+    {"name": "Multiscale disparity competition (cited)", "figure": null, "shows": "Cited to Grossberg and Marshall (1989) (Section 17) for multiscale disparity competition; no run is reported here.", "inputs_printed": false},
+    {"name": "Brightness-contrast simulations (cited)", "figure": null, "shows": "Cited to Grossberg and Todorovic (1988) and Pessoa, Mingolla and Neumann (1995) (Section 19) for brightness-contrast simulations; no run is reported here.", "inputs_printed": false}
   ],
   "data_explained": [
     {"finding": "Thin structure usually perceived behind thick structure in stratification", "source_cited": "Petter 1956"},
@@ -69,7 +72,11 @@
     {"work": "Wilson, Blake and Halpern (1991)", "relation": "compares"},
     {"work": "Moulden and Kingdom (1989)", "relation": "compares"},
     {"work": "White (1981)", "relation": "compares"},
-    {"work": "Zaidi (1990)", "relation": "compares"}
+    {"work": "Zaidi (1990)", "relation": "compares"},
+    {"work": "Grossberg and Marshall (1989)", "relation": "uses"},
+    {"work": "Pessoa, Mingolla and Neumann (1995)", "relation": "uses"},
+    {"work": "Grossberg and Wyse (1991)", "relation": "uses"},
+    {"work": "Douglas, Koch, Mahowald, Martin and Suarez (1995)", "relation": "cites-for-parameters"}
   ],
   "predecessor_needed_for_equations": ["Grossberg and McLoughlin (in press)", "Francis and Grossberg (1996a, 1996b)", "Francis, Grossberg and Mingolla (1994)", "Gove, Grossberg and Mingolla (1995)", "Grossberg, Mingolla and Williamson (1995)"],
   "key_claims": [
@@ -96,7 +103,7 @@
   ],
   "note_quality": {
     "verification_verdict": null,
-    "sections_flagged_uncertain": ["Uncertain", "Index quality", "Audit A (Section 9 heading unverified)", "Audit B (points not checked in that pass)", "Codex reconciliation (not checked in this pass: batch membership, Figure 26 arrow typography, SOS outcomes, page-1 and page-43 metadata)"]
+    "sections_flagged_uncertain": ["Uncertain", "Index quality", "Audit A (Section 9 heading unverified)", "Audit B (points not checked in that pass)", "Codex reconciliation, second pass (not checked: batch membership, rendered-page claims, FIDO typography, metadata claims)"]
   },
   "verdict_note": "The paper states no numbered or displayed equations (Equations section; every page pdf 1 to 43 viewed in Audit A, no equation printed), so under the rubric it is a theory paper without model equations and the verdict is not-a-model; kind stays theory-no-equations."
 }

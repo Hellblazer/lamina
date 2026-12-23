@@ -38,7 +38,8 @@
     {"name": "Surface capture", "what_it_does": "Boundaries capture surfaces in the monocular FIDO (pathway 6).", "page": "PDF p. 15"},
     {"name": "Boundary pruning", "what_it_does": "FCS-to-BCS feedback from filled-in contours inhibits boundaries from near to far (pathway 7).", "page": "PDF p. 16"},
     {"name": "Binocular FIDO", "what_it_does": "Combines monocular FCS with surface pruning from monocular FIDOs and depth-selective capture; predicted to lie in V4.", "page": "PDF p. 17"},
-    {"name": "Surface pruning and boundary enrichment", "what_it_does": "Surface pruning from monocular FIDOs (pathway 9) and enrichment that adds nearer boundaries to farther depths at binocular FIDOs.", "page": "PDF p. 17"}
+    {"name": "Surface pruning and boundary enrichment", "what_it_does": "Surface pruning from monocular FIDOs (pathway 9) and enrichment that adds nearer boundaries to farther depths at binocular FIDOs.", "page": "PDF p. 17"},
+    {"name": "Size-disparity fragments and disparity competition", "what_it_does": "The size-disparity correlation forms too many boundary and surface fragments in 3-D images; competition across disparity sharpens complex-cell disparity tuning (Fahle and Westheimer 1995).", "page": "PDF p. 15"}
   ],
   "equations": {
     "numbered_count": 0,
@@ -68,7 +69,11 @@
     {"name": "Brightness contrast with gradual background", "figure": "Figure 3c (PDF p. 11)", "shows": "Two equal steps on a gradually varying background with no boundary between them; the right step is more active in OUTPUT, and the background becomes uniform because no boundary restricts filling-in.", "inputs_printed": false},
     {"name": "Brightness assimilation (Shapley and Reid 1986 stimulus)", "figure": "Figure 3d (PDF p. 11)", "shows": "The left test step is brighter than the right, as in human reports; discounting gives cusps and dips broader than the boundaries, and filling-in within narrower boundaries yields assimilation.", "inputs_printed": false},
     {"name": "Filling-in temporal dynamics (Arrington 1994)", "figure": null, "shows": "Quantitative simulation of filling-in dynamics with the Grossberg and Todorovic (1988) model, reported in text only.", "inputs_printed": null},
-    {"name": "McCollough effect simulation (Grossberg, Hwang and Mingolla 2000)", "figure": null, "shows": "Described as in preparation at the time of writing, possibly simulating thirteen McCollough effect experiments; text only.", "inputs_printed": null}
+    {"name": "McCollough effect simulation (Grossberg, Hwang and Mingolla 2000)", "figure": null, "shows": "Described as in preparation at the time of writing, possibly simulating thirteen McCollough effect experiments; text only.", "inputs_printed": null},
+    {"name": "Texture perception (Grossberg and Pessoa 1998)", "figure": null, "shows": "Credited in the text (PDF p. 10) as a FACADE simulation; no inputs or results given.", "inputs_printed": false},
+    {"name": "Brightness perception (Gove, Grossberg and Mingolla 1995; Grossberg and Kelly 1999)", "figure": null, "shows": "Credited in the text (PDF p. 10) as FACADE simulations; no inputs or results given.", "inputs_printed": false},
+    {"name": "Aftereffects (Francis and Grossberg 1996)", "figure": null, "shows": "Credited in the text (PDF p. 10) as a FACADE simulation; no inputs or results given.", "inputs_printed": false},
+    {"name": "3-D figure-ground data (Grossberg 1994, 1997; Grossberg and McLoughlin 1997; Kelly and Grossberg 2000)", "figure": null, "shows": "Credited in the text (PDF p. 10) as FACADE simulations; no inputs or results given.", "inputs_printed": false}
   ],
   "data_explained": [
     {"finding": "Kanizsa square and its reverse-contrast variant; boundary recognised but not seen", "source_cited": null},
@@ -124,7 +129,8 @@
     "The mathematics of anisotropic diffusion has hardly begun.",
     "The origin of boundary-surface complementarity is open.",
     "Filling-in cannot be understood outside a full vision model.",
-    "The three-mechanism brightness model suffices for quite a few brightness data but not all of them."
+    "The three-mechanism brightness model suffices for quite a few brightness data but not all of them.",
+    "Modal surfaces form at the binocular FIDOs and represent only the visible parts of occluded objects, except where configural scenic properties selectively generate transparent percepts (PDF p. 17)."
   ],
   "open_points": [
     "The catalog year 2003 is not supported by the text; the title page gives September 2000 and the copyright page October 2000.",
@@ -132,7 +138,6 @@
     "Parameter values behind Figure 3 are not given; the text says only that a fixed set was used.",
     "Whether Grossberg, Hwang and Mingolla (2000), cited as in preparation, was later published is not stated.",
     "The Section 31 pointer to Grossberg (1987a) for the blue-colour argument does not name which of the two 1987 papers it means.",
-    "The transparency exception in the claims (PDF p. 15) was not checked in the Codex pass.",
     "Port sufficiency judgment for the depth stages is left as cannot-tell in the note."
   ],
   "lamina": [
@@ -155,7 +160,6 @@
       "Uncertain: Figure 3 parameter values",
       "Uncertain: publication status of Grossberg, Hwang and Mingolla (2000)",
       "Uncertain: Section 31 target in Grossberg (1987a)",
-      "Left as cannot-tell: transparency exception (PDF p. 15)",
       "Left as cannot-tell: Port assessment sufficiency judgment"
     ]
   }

@@ -18,7 +18,7 @@
     "recurrent-routing",
     "reconstruction-decoder"
   ],
-  "summary": "Doerig and colleagues train capsule networks (CapsNets) with routing by agreement on verniers and on groups of one, three or five identical shapes, never on verniers presented with shapes, then test them on crowding stimuli. The CapsNets reproduce crowding, uncrowding and the failure of uncrowding with alternating flankers, with a few exceptions. Feedforward CNNs and CNNs with lateral or top-down recurrence, trained the same way, do not. Experiment 2 adds human psychophysics: vernier discrimination with cuboid flankers improves with stimulus duration from 20 to 640 ms, and with line flankers it does not. CapsNets trained with 8 routing iterations reproduce this when tested with 1 to 8 iterations. The authors read recurrent routing as grouping and segmentation.",
+  "summary": "Doerig and colleagues train capsule networks (CapsNets) with routing by agreement on verniers and on groups of one, three or five identical shapes, never on verniers presented with shapes, then test them on crowding stimuli. The CapsNets reproduce crowding, uncrowding and the failure of uncrowding with alternating flankers, with a few exceptions. Feedforward CNNs and CNNs with lateral or top-down recurrence, trained the same way, do not. Experiment 2 adds human psychophysics: vernier discrimination with cuboid flankers improves with stimulus duration from 20 to 640 ms, and with line flankers it improves much less. CapsNets trained with 8 routing iterations reproduce this when tested with 1 to 8 iterations. The authors read recurrent routing as grouping and segmentation.",
   "named_models": ["CapsNet", "ffCNN", "recurrent CNN"],
   "mechanisms": [
     {
@@ -77,6 +77,7 @@
       "vernier decoder hidden width",
       "repetition decoder hidden width",
       "location decoder layer width",
+      "output sizes of the location and reconstruction decoders (Fig 6b gives width, height and a flat image, no number)",
       "input noise standard deviation range",
       "contrast multiplier range",
       "Experiment 2 alpha values in Eq (7)",
@@ -127,7 +128,7 @@
       "source_cited": "Manassi et al. 2016 (ref 28), Fig 1B, p. 3 and p. 11"
     },
     {
-      "finding": "Vernier discrimination with cuboid flankers improves with stimulus duration from 20 to 640 ms; with line flankers it does not",
+      "finding": "Vernier discrimination with cuboid flankers improves with stimulus duration from 20 to 640 ms; with line flankers it improves much less, the authors reporting no uncrowding for them",
       "source_cited": "The authors' own Experiment 2 observers (Fig 5 left, p. 8); earlier results suggesting crowding varies little with duration cited as ref 41, with refs 42 and 43 (p. 7)"
     }
   ],
@@ -139,6 +140,7 @@
       "Margin constants m+, m- and lambda are not printed on any page",
       "Table A of network parameters is in S1 Appendix, which is not in the PDF",
       "Vernier and repetition decoder hidden widths and the location decoder width are not printed",
+      "Output sizes of the location and reconstruction decoders are not printed (Fig 6b)",
       "Noise standard-deviation range and contrast multiplier range are not printed",
       "Experiment 2 alpha values in Eq (7) are not printed"
     ],

@@ -15,8 +15,8 @@
     {"name": "Working memory buffer with gated readout", "what_it_does": "Stores the sampled output R(t_i) and reads it out while DV_gate is at or below zero; the initial value WM(0) = R(0).", "page": "PDF pp. 20 to 21"},
     {"name": "Memory-modulated target", "what_it_does": "The target TPVm advances by the size-scaled velocity command DVs on each step, and the gating difference DV_gate = TPVm minus PPV controls the WM readout.", "page": "PDF pp. 20 to 21"},
     {"name": "GO signal", "what_it_does": "A volitional first-order signal G relaxes toward J with rate gamma1; its value GO scales present-position velocity and sets overall speed. Attributed to basal ganglia control in the text.", "page": "PDF pp. 4, 20"},
-    {"name": "Size-controlling signal", "what_it_does": "A signal S = 0.3, printed as GRO on the page, scales the difference vector to set letter size. It is separate from GO.", "page": "PDF p. 20"},
-    {"name": "Attention-based target selection", "what_it_does": "Target position TPV is chosen on the template curve within the attention radius; at the start of learning it is chosen in a predefined forward direction. The full algorithm is deferred to Grossberg and Paine (2000).", "page": "PDF pp. 3, 17 to 18"},
+    {"name": "Size-controlling signal", "what_it_does": "A signal S = 0.3, printed as GRO on the page, scales the difference vector to set letter size. It is separate from GO. Size and speed control are attributed to basal ganglia (Fig. 1, stage 9).", "page": "PDF p. 20"},
+    {"name": "Attention-based target selection", "what_it_does": "Target position TPV is chosen on the template curve; at the start of learning it is chosen in a predefined forward direction, such that the line from PPV to TPV never exceeds the attention radius from the template curve. The full algorithm is deferred to Grossberg and Paine (2000).", "page": "PDF pp. 3, 17 to 18"},
     {"name": "Muscle low-pass filtering", "what_it_does": "The acceleration profile is passed through a first-order filter to represent muscle filtering; the model output is treated as outflow commands rather than actual arm movement.", "page": "PDF p. 21"}
   ],
   "equations": {
@@ -26,13 +26,13 @@
   },
   "parameters": {
     "printed_count": 13,
-    "not_printed": ["k (proportionality constant in eqs 16 and 17)", "initial value of DV_vis", "integration method", "integration time step", "attention radius used for each subject's letter (Table 4 gives per-letter means only)", "origin of the constants held fixed across humans and letters"],
+    "not_printed": ["k (proportionality constant in eqs 16 and 17)", "initial value of DV_vis", "integration method", "integration time step", "attention radius used for each subject's letter (Table 4 gives per-letter means only; worked radii are given for O/3, T/3 and I/1 only)", "origin of the constants held fixed across humans and letters"],
     "table_page": "PDF p. 21 (Table 4, attention radius and trials to learn); equation constants PDF pp. 19 to 22"
   },
   "integration": {"method": null, "step": null, "stated_on_page": false},
   "simulations": [
     {"name": "Simulation 1: tracing of 35 subject-letter prototypes", "figure": "Tables 1 and 2 (PDF p. 9); Figs. 3 to 6 (PDF pp. 8, 10, 11, 12)", "shows": "Average total correlation 0.89 +/- 0.10 with variable shift and 0.80 +/- 0.12 with zero shift; 2/3 law correlations 0.83 and 0.86 with variable shift; poor cases attributed to stretching or compression of velocity and acceleration profiles.", "inputs_printed": false},
-    {"name": "Simulation 2: averaged versus unaveraged trials for subject 1", "figure": "Fig. 8 (PDF p. 13)", "shows": "Averaged and fifth-trial human data correlate 0.96 +/- 0.03; model correlation 0.94 +/- 0.09 with the averaged template and 0.87 +/- 0.12 with the unaveraged trial.", "inputs_printed": false},
+    {"name": "Simulation 2: averaged versus unaveraged trials for subject 1", "figure": "Fig. 8 (PDF p. 13)", "shows": "For subject 1, the fifth trial of each of five letters correlates 0.96 +/- 0.03 with that subject's averaged letter; model correlation is 0.94 +/- 0.09 with the averaged template and 0.87 +/- 0.12 with the unaveraged trial. The averaged and unaveraged data differ mainly in slant, size and phase.", "inputs_printed": false},
     {"name": "Simulation 3: spectral density and attention radius for letter O, subject 3", "figure": "Table 3 (PDF p. 17); Fig. 9 (PDF p. 14)", "shows": "Average correlation rises from 0.63 to 0.76 when Delta t goes from 0.06 to 0.055 and r_a from 0.07 to 0.075.", "inputs_printed": null},
     {"name": "Simulation 4: coarticulation in connected letters", "figure": "Fig. 7 (PDF p. 12)", "shows": "The second e in eele has the smallest overlap, as in human data from Thomassen and Schomaker (1986); no numbers given.", "inputs_printed": null},
     {"name": "Simulation 5: novel curve learned by adults and by the model", "figure": "Fig. 10 (PDF p. 15)", "shows": "Adults copy smoothly on trial 1; the model starts naive and produces segmented profiles. Described as a preliminary attempt with no numbers.", "inputs_printed": null}
@@ -55,6 +55,7 @@
     {"work": "Edelman and Flash (1987)", "relation": "cites-for-equations"},
     {"work": "Fiala, Grossberg and Bullock (1996); Grossberg and Merrill (1992, 1996)", "relation": "uses"},
     {"work": "Contreras-Vidal, Grossberg and Bullock (1997)", "relation": "uses"},
+    {"work": "Bullock and Grossberg (1988); Bullock, Cisek and Grossberg (1998)", "relation": "uses"},
     {"work": "Barto et al. (1999)", "relation": "cites-for-parameters"}
   ],
   "predecessor_needed_for_equations": ["Grossberg and Paine (2000), for the full implementation, target selection and integration (PDF pp. 17, 18)"],
@@ -71,6 +72,7 @@
     "Lack of teaching-signal normalization, traced to the letter i, where distant targets on the shallow upstroke give large difference vectors",
     "The model does not normalize writing size as humans do; too small or too large an input slows convergence or degrades profiles",
     "Human prototypes are the first letter of each connected string, which the text names as a limit",
+    "Human traces generally start with nonzero velocity because subjects were not told to rest the pen, while the model starts at rest",
     "Learning of novel shapes is preliminary and tested only in adults",
     "Accurate learning at several sizes is said to need interaction with basal ganglia, which the simulations do not model beyond the GO and size signals",
     "The model does not explicitly describe motor primitives, and its start-up segmentation differs from adults",

@@ -42,7 +42,7 @@
   },
   "parameters": {
     "printed_count": 35,
-    "not_printed": ["U_1", "L_1", "eta^- (eq 12)", "alpha_bf (eq 40)", "attention kernel width sigma (eq 7)", "neighbourhood radius N_ij (eqs 9, 36, 38)", "difference-of-shifted-Gaussians kernel D (A1)", "membrane coefficient C (eq 1)", "leak conductance gamma_Leak and E_Leak (eq 1)", "widths and gains of the retinal kernels C and S (A1)", "grid size and stimulus scale", "convergence criterion for the iterated filling-in (eq 31)"],
+    "not_printed": ["U_1", "L_1", "eta^- (eq 12)", "alpha_bf (eq 40)", "attention kernel width sigma (eq 7)", "neighbourhood radius N_ij (eqs 9, 11, 12, 36, 38)", "difference-of-shifted-Gaussians kernel D (A1)", "membrane coefficient C (eq 1)", "leak conductance gamma_Leak and E_Leak (eq 1)", "widths and gains of the retinal kernels C and S (A1)", "grid size and stimulus scale", "convergence criterion for the iterated filling-in (eq 31)"],
     "table_page": "25-33"
   },
   "integration": {
@@ -73,7 +73,7 @@
       "U_1 and L_1 (eqs 3, 4) have no printed value",
       "eta^- (eq 12) and alpha_bf (eq 40) have no printed value",
       "The width of the attention kernel sigma (eq 7) has no printed value",
-      "The neighbourhood radius N_ij (eqs 9, 36, 38) is not printed",
+      "The neighbourhood radius N_ij (eqs 9, 11, 12, 36, 38) is not printed",
       "The difference-of-shifted-Gaussians kernel D of A1 is named in prose only and not defined",
       "The F( ) term in eq (19) is printed with no definition, and eq (20) does not carry it",
       "The membrane coefficient C, leak conductance and E_Leak (eq 1) are not given values",
@@ -100,12 +100,13 @@
     {"work": "Grossberg and Kelly 1999", "relation": "uses"},
     {"work": "Kelly and Grossberg 2000", "relation": "uses"},
     {"work": "Grossberg, Hwang and Mingolla 2002", "relation": "uses"},
-    {"work": "Raizada and Grossberg 2003", "relation": "uses"}
+    {"work": "Raizada and Grossberg 2003", "relation": "uses"},
+    {"work": "Grossberg and Swaminathan 2004", "relation": "extends"}
   ],
   "predecessor_needed_for_equations": [],
   "key_claims": [
     {"claim": "Like-polarity competition in V1 layer 4, with the layer 6 to 4 balance, explains the transparency and neon data, including bistable transparency under attention and the monocular and dichoptic contrast cases.", "page": null},
-    {"claim": "Like-polarity competition supplemented by orientational competition explains the Metelli rules for transparency.", "page": null},
+    {"claim": "Like-polarity competition supplemented by orientational competition explains the Metelli rules for transparency.", "page": 24},
     {"claim": "In the non-transparent case, surface-to-boundary feedback prunes all far boundary copies, so all surfaces fill in at one depth.", "page": 18},
     {"claim": "Monocular polarity-specific competition among layer 4 simple cells before layer 3B is a prediction, though the paper says the test is still open.", "page": null}
   ],
@@ -123,6 +124,8 @@
     "Whether delta = 10 in eq (30) is the same parameter as delta = 10 in eqs (19) and (20)",
     "Whether eq (27) omega_2 multiplies the whole sum; the page does not settle it",
     "Whether all simulations use one parameter set; the text does not state it",
+    "The iterated filling-in equation is printed as (34) (p. 32), with 'until the recursion equilibrates'; (31) is the likely iterated equation by its form, an inference the paper does not state, and no tolerance or iteration count is printed",
+    "Eq (23): the prose gives q < j for both vertical half-Gaussian lobes, so the rule for the second lobe is unresolved against the printed kernel",
     "The stimulus geometry, sizes, grid resolution and convergence criterion are not stated",
     "The sign-convention and depth-ordering reading of e <= d in eq (43) follows the text's note that larger depth index means farther depth",
     "Volume and page numbers are not in the extracted text"

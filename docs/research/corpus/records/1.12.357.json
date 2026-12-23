@@ -8,7 +8,7 @@
  "year": 2012,
  "venue": "Journal of Cognitive Neuroscience",
  "kind": "model",
- "verdict_note": "The paper prints its own model's equations (Eqs. 1 to 13, PDF pp. 9 to 12) and every named constant (PDF p. 12), but the random-rotation range applied to each trial's trajectory is not printed on any page (PDF p. 14), and every reported simulation depends on those rotations, so a port must choose it.",
+ "verdict_note": "The paper prints its own model's equations (Eqs. 1 to 13, PDF pp. 9 to 12) and every named constant (PDF pp. 12 and 13), but the random-rotation range applied to each trial's trajectory is not printed on any page (PDF p. 14), and every reported simulation depends on those rotations, so a port must choose it.",
  "family": [
   "learning-laws",
   "shunting-network-theory",
@@ -54,7 +54,7 @@
   },
   {
    "name": "Competitive instar learning, stripe to grid",
-   "what_it_does": "Weights from stripe cells to grid cells learn with a normalizing competition (Eqs. 8 to 10); each weight is capped at 1.",
+   "what_it_does": "Weights from stripe cells to grid cells learn with a normalizing competition (Eqs. 8 to 10); each weight is capped at 1 and the sum of weights is capped at 1.",
    "page": "PDF p. 11"
   },
   {
@@ -152,7 +152,7 @@
   "verdict": "partly",
   "blockers": [
    "Random-rotation range per trial is not printed",
-   "Absolute angular offset of the 18 stripe directions is not printed",
+   "Absolute angular offset of the 18 stripe directions is not printed (Figure 10a peaks put them on multiples of 10 degrees, PDF p. 19)",
    "Trajectory position samples come from Sargolini et al. (2006) and are not printed",
    "Top-down match is described but not specified in equations and is not simulated"
   ],
@@ -167,6 +167,10 @@
   },
   {
    "work": "Gorchetchnikov and Grossberg (2007)",
+   "relation": "extends"
+  },
+  {
+   "work": "Pilly and Grossberg (2010, 2011)",
    "relation": "extends"
   },
   {
@@ -237,13 +241,14 @@
   "The habituative gate may be too slow or too fast for real speed profiles (PDF p. 31).",
   "A top-down ART matching loop is needed to stabilize memories in dense environments, and Figure 15 shows drift with novel trajectories, but it is not simulated.",
   "The grid orientation distribution is not tight; reconciling it with the data is future work (PDF p. 18, 31).",
-  "The environment must be large enough to support at least one triangular firing pattern for a grid cell to be learned (Figure 8 text).",
+  "Their simulations suggest that the environment should be big enough to support at least one triangular spatial firing pattern with an arbitrary spacing for a grid cell to be learned (Figure 8 text).",
   "Juvenile experience in piecewise-linear tunnels rather than open fields is suggested as future work (Results)."
  ],
  "open_points": [
   "Random-rotation range per trial is not stated on the pages.",
   "Absolute angular offset of the 18 stripe directions is not printed.",
   "Boundary-excursion rule is stated only as bounded by the environment limits.",
+  "Realizations of the initial weights (uniform 0 to 0.1) are not specified.",
   "Group counts are printed two ways: 96, 104, 85 in the text (PDF p. 18) and 97, 106, 85 in the Figure 7 panels and Table 1. The paper does not reconcile them.",
   "Whether the Discussion's speed-dependent habituation, multiplicative self-excitation and recurrent excitation were ever simulated; the text presents them as possible future extensions.",
   "Top-down match is not specified in equations.",
@@ -263,12 +268,11 @@
   "learning: competitive instar law with lambda_w = 0.01; the same law at both stages."
  ],
  "note_quality": {
-  "verification_verdict": "Not stated as one verdict in the note. The second equation transcription matched 13 of 13 rows; the second Codex reconciliation found 77 of 80 rows agreeing, with the remaining disagreements corrected or resolved by page view.",
+  "verification_verdict": "Not stated as one verdict in the note. The equation reconciliation matched 13 of 13 rows; the Codex cross-checks agreed on 77 of 80 rows (second pass) and 77 of 81 (third pass), with the disagreements corrected or resolved by page view.",
   "sections_flagged_uncertain": [
    "Uncertain: random-rotation distribution",
    "Uncertain: group counts 96/104/85 against 97/106/85, not reconciled",
-   "Uncertain: whether the Discussion extensions were simulated",
-   "Eq. 4 squared min term: read from the page image at PDF p. 10 and resolved"
+   "Uncertain: whether the Discussion extensions were simulated"
   ]
  }
 }

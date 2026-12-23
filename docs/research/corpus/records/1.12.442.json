@@ -40,7 +40,7 @@
   },
   "parameters": {
     "printed_count": 0,
-    "not_printed": ["C_m", "E_EXCIT", "E_INHIB", "E_LEAK", "g_LEAK", "synaptic weights", "kernel widths", "signal function formula", "integration step"],
+    "not_printed": ["C_m", "E_EXCIT", "E_INHIB", "E_LEAK", "g_LEAK", "synaptic weights", "kernel widths", "signal function formula", "integration step", "simulation duration"],
     "table_page": null
   },
   "integration": {
@@ -108,12 +108,13 @@
     "Whether the model uses any numerical constants at all: none are printed in the cortical model.",
     "The learning role of corticogeniculate feedback (section 'A Role for Feedback in Learning?') is stated as a suggestion; no learning simulation is in the extracted text.",
     "Figure 2A and 2B plots have unlabeled axes with no units, and no quantitative comparison with the data is given.",
+    "Figure 3 panel labels: the text cites Figure 3B for the layer 4 to 6 feedforward network and 3A for the layer 3 bipole, while the Figure 3 caption places them under A and B respectively.",
     "The catalog year 1997 is not supported by the text, which is dated November 7, 1996 and marks the Trends article as in press; the record uses 1996."
   ],
   "lamina": [
     {"area": "kernel", "how": "The text describes kernel shapes in words only (narrow on-center, broader off-surround for layer 6 to layer 4 and for LGN); the 2.8 degree field is a measurement, not a printed kernel width."},
-    {"area": "pathway", "how": "Sign pattern of the connections: monosynaptic excitation and disynaptic inhibition in layer 3 bipole cells, and a narrow excitatory with broader inhibitory layer 6 to 4 projection; the membrane equation is a conductance form with reversal potentials, not the shunting form."},
-    {"area": "layer", "how": "Layer 3 (roughly 2/3), layer 4, layer 5 and layer 6 connectivity: layer 3 to layer 6 feedback through layer 5, layer 6 to layer 4 inhibition, and layer 6 to LGN feedback, all given in words."},
+    {"area": "pathway", "how": "Sign pattern of the connections: monosynaptic excitation and disynaptic inhibition in layer 3 bipole cells, and a narrow excitatory with broader inhibitory layer 6 to 4 projection; the membrane equation is a conductance form with reversal potentials and total conductance inputs."},
+    {"area": "layer", "how": "Layer 3, layer 4, layer 5 and layer 6 connectivity: layer 3 to layer 6 feedback through layer 5, layer 6 to layer 4 inhibition, and layer 6 to LGN feedback, all given in words."},
     {"area": "learning", "how": "The paper suggests corticogeniculate feedback may stabilize V1 perceptual learning; this is a suggestion only, with no learning simulation or learning law printed."}
   ],
   "note_quality": {

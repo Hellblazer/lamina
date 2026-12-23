@@ -34,6 +34,7 @@
     "stated_on_page": null
   },
   "simulations": [
+    {"name": "Illustrative sequence", "figure": "Figure 2, p. 7", "shows": "Fuzzy ART with beta = 1 and rho = 0.8 on three complement-coded inputs; I1 = [0.5, 0.6, 0.5, 0.4] creates w1 = I1; I2 gives w2 = [0.5, 0.5, 0.4, 0.4]; I3 gives w3 = [0.45, 0.45, 0.4, 0.4].", "inputs_printed": true},
     {"name": "Parameter sensitivity", "figure": "Figure 4, p. 13", "shows": "Weighted precision rises with rho up to 0.99; F1 peaks at an elbow and falls sharply after; curves are flat across lambda in [0.6, 0.9].", "inputs_printed": true},
     {"name": "Ablation", "figure": "Table 1, p. 14", "shows": "Weighted precision, cluster count and intra-cluster distance on ImageNet for Fuzzy ART (0.291), each SA-ART component, and full SA-ART (0.418).", "inputs_printed": true},
     {"name": "Clustering comparison", "figure": "Table 2, p. 16", "shows": "Weighted precision, recall and F1 on ImageNet and BlogCatalog for SA-ART against seven algorithms, ten runs each; SA-ART F1 0.252 and 0.337 against Fuzzy ART 0.166 and 0.285.", "inputs_printed": true},
@@ -47,6 +48,7 @@
       "rho_0 is not printed and the paper tunes rho per data set",
       "epsilon and t_max are not printed",
       "the zero-variance branch of Eq. 5 is 0/0 at mu = 1 and x = 1, with no guard printed",
+      "Eq. 8 has no guard for a zero weighted input magnitude |I_n ∘ s|; the paper excludes only empty p (p. 10)",
       "Algorithm 1 line 10 is a bare Return with no destination",
       "no continuous-time form, so the lamina ODE and shunting kit does not apply"
     ],
@@ -86,12 +88,10 @@
     "rho_0, epsilon and t_max are not printed numerically on any page.",
     "The zero-variance branch of Eq. 5 has no guard at mu = 1.",
     "Algorithm 1 line 10 is a bare Return with no destination.",
-    "Section 6.5.2 gives 20 epochs for EWKM and FGKM; Section 6.5.3 gives 100 epochs for the other baselines; the paper conflicts with itself on those two.",
     "Section 6.2 says five runs and Section 6.5.3 says ten runs; the Table 2 statement is taken as the comparison's setting.",
     "Table 2 caption gives the DSC-Nets architecture as 4096-4096-512; Section 6.5.1 gives 4096-4096-2048 with a 512-unit layer.",
     "The significance test is not named.",
-    "The Table 1 intra-cluster distance is the hyper-rectangle distance of Figure 2, not Eq. 15.",
-    "Bold marks in Table 2 were not checked against the page image."
+    "The Table 1 intra-cluster distance is the hyper-rectangle distance of Figure 2, not Eq. 15."
   ],
   "lamina": [
     {"area": "match", "how": "Salience-weighted choice (Eq. 6) and template match against vigilance rho (Eq. 8), with AMR raising or lowering rho on resonance or reset (Eq. 10): an ART search and reset cycle."},

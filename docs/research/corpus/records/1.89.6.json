@@ -68,8 +68,8 @@
     },
     {
       "name": "Node duplication for repeated events",
-      "what_it_does": "Allocates a new node for a repeated event rather than overwriting the existing one.",
-      "page": null
+      "what_it_does": "Allocates a new node for a repeated event rather than overwriting the existing one, when the matching existing node has activation greater than 0.",
+      "page": 7
     },
     {
       "name": "Decay ordering lemma",
@@ -129,13 +129,13 @@
       "name": "Transitive inference, unaware condition",
       "figure": "Fig. 10(i), p. 12",
       "shows": "Model percent correct on test pairs BD, CE, BE and AF, averaged over 57 runs, beside 57 human subjects from Frank et al. (2005); values read from figure, approximate.",
-      "inputs_printed": true
+      "inputs_printed": false
     },
     {
       "name": "Transitive inference, aware condition",
       "figure": "Fig. 10(ii), p. 12",
       "shows": "Retrieval with continuous decaying search against the aware human data.",
-      "inputs_printed": true
+      "inputs_printed": false
     },
     {
       "name": "Procedural-memory lesion",
@@ -170,7 +170,8 @@
       "Value of the maximum activation level I in Eq 7 is not printed on any page",
       "Number of decaying-search iterations is not printed",
       "Procedural reinforcement rule is given in prose only (p. 10) and has no equation",
-      "Contextualization by merging (Section 3.6, Fig. 7) has no equation"
+      "Contextualization by merging (Section 3.6, Fig. 7) has no equation",
+      "Number of premise pairs in the Frank et al. (2005) design is not settled: the text says five-problem and lists four pairs (p. 11)"
     ],
     "what_a_port_needs_from_elsewhere": [
       "A value for I, which the paper does not supply",

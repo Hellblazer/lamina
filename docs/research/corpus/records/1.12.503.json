@@ -25,7 +25,7 @@
   "gabaergic-morphology",
   "interareal-hierarchy"
  ],
- "summary": "Douglas and Martin review the laminar and tangential circuitry of neocortex across cat, tree shrew, macaque and rodent data. They argue that the excitatory organization is canonical across areas and species, and that inhibitory cell morphology and connection patterns are conserved. They end with a verbal, unnamed model: superficial pyramids in patches explore interpretations of their inputs, a soft winner-take-all selection through horizontal smooth cells settles on one, vertical double bouquet cells adjust dendritic transfer, and layer 5 decides the output. The paper prints no equations and reports no simulation of its model. It gives anatomical and physiological values and the constraints a model would need, not a specified circuit.",
+ "summary": "Douglas and Martin review the laminar and tangential circuitry of neocortex across cat, tree shrew, macaque and rodent data. They argue that the excitatory organization is canonical across areas and species, and that inhibitory cell morphology and connection patterns are conserved. They end with a verbal, unnamed model: superficial pyramids in patches explore interpretations of their inputs, a soft winner-take-all selection through horizontal smooth cells settles on one, vertical double bouquet cells adjust dendritic transfer, and layer 5 decides the output. The paper prints no equations and reports no simulation of its model. It gives anatomical and physiological values and a qualitative circuit with no equations and no numerical values.",
  "named_models": [],
  "mechanisms": [
   {
@@ -119,7 +119,7 @@
   },
   {
    "work": "Hubel and Wiesel (1962)",
-   "relation": "compares"
+   "relation": "uses"
   },
   {
    "work": "Malach (1992)",
@@ -186,7 +186,11 @@
    "relation": "uses"
   }
  ],
- "predecessor_needed_for_equations": [],
+ "predecessor_needed_for_equations": [
+  "Maass (2000)",
+  "Riesenhuber and Poggio (1999)",
+  "Yuille and Geiger (2003)"
+ ],
  "key_claims": [
   {
    "claim": "The same basic laminar and tangential organization of excitatory neurons appears wherever it has been sought, so the circuit is canonical across neocortex.",
@@ -217,7 +221,8 @@
   "The functional significance of the revisions of the cortical hierarchy has yet to be explored.",
   "The functional roles of the two morphological types of direct inter-areal projections in primate visual cortex remain unexplored.",
   "Calbindin-based cell counts are indirect, and molecular markers do not yet give a one-to-one correspondence between morphology and immunochemistry.",
-  "The paper derives no testable predictions from its model; whether photostimulation strengths quantitatively reflect anatomy is an open question."
+  "The paper derives no testable predictions from its model; whether photostimulation strengths quantitatively reflect anatomy is an open question.",
+  "Photostimulation can activate the recorded neuron directly, an artifact the paper discusses (page 9)."
  ],
  "open_points": [
   "The Callaway (2002) uncaging figure is not printed on any page of this paper, and the text reports the result without quantities.",
@@ -225,7 +230,8 @@
   "The synaptic weights and the model's dynamics are not printed on any content page.",
   "Bibliography pages 25 to 35 were not viewed, and the 'Witteridge' spelling in the reference list is unchecked.",
   "The venue page range is 419-451 from the extracted text; the running header reads 27:419-51.",
-  "The Figure 6 block diagram and the Figure 1, 2 and 5 descriptions were not re-read from images in audit B."
+  "The Figure 6 block diagram and the Figure 1, 2 and 5 descriptions were not re-read from images in audit B.",
+  "Whether every quantity needed to integrate such a circuit would have to be guessed is not settled by the page (Codex reconciliation, cannot tell)."
  ],
  "lamina": [
   {
@@ -244,8 +250,9 @@
    "Equations",
    "Index quality",
    "Pages to view",
-   "Audit B (Figure 6 and Figures 1, 2, 5 not re-read)"
+   "Audit B (Figure 6 and Figures 1, 2, 5 not re-read)",
+   "Codex reconciliation, second pass"
   ]
  },
- "verdict_note": "The paper prints no model equations on pp. 1 to 24 (no equation tags, no display math, and the equation table has no rows), so there is nothing to build; its closing model on page 24 (Figure 6) is verbal, and the paper is a review of anatomy and physiology."
+ "verdict_note": "The paper prints no model equations on pp. 1 to 25 of body text (no equation tags, no display math, and the equation table has no rows), so there is nothing to build; its closing model on page 24 (Figure 6) is verbal, and the paper is a review of anatomy and physiology."
 }

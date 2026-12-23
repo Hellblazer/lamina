@@ -102,7 +102,7 @@
     }
   ],
   "port": {
-    "verdict": "no",
+    "verdict": "partly",
     "blockers": [
       "a_i, b_i, d_j and c_ij have no functional forms or values, so eq. (1) cannot run as a specific model",
       "the ART matching rules are described in words and not printed as equations",
@@ -201,5 +201,5 @@
       "Uncertain"
     ]
   },
-  "verdict_note": "The paper is a concept paper on ART that prints one general Cohen-Grossberg system (eq. 1, p. 9) whose coefficients a_i, b_i, d_j and c_ij are never given, with no simulations, and it sends the reader to Cohen and Grossberg 1983 and Cohen 1988 for the equations needed to build the model."
+  "verdict_note": "The paper is a concept paper on ART. Its one model equation, the Cohen-Grossberg system (eq. 1, p. 9), is printed, but its functions a_i, b_i, d_j and the coefficients c_ij are never given, and the numerical procedure is not stated; the paper has no simulations. Partly is the rubric verdict because the equation is on the page and at least one constant and kernel is not. The paper sends the reader to Cohen and Grossberg 1983 and Cohen 1988 for the equations needed to build the model."
 }

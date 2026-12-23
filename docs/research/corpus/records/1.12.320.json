@@ -119,7 +119,11 @@
   "printed_count": 0,
   "not_printed": [
    "vigilance rho",
-   "gain of the orienting system"
+   "gain of the orienting system",
+   "network sizes",
+   "synaptic kernels",
+   "simulation protocols",
+   "every numeric constant other than the gamma and beta bands and the 10 to 20 ms STDP window"
   ],
   "table_page": null
  },
@@ -132,7 +136,13 @@
   {
    "name": "SMART quantitative simulations",
    "figure": null,
-   "shows": "Referred to on p. 19 as support for the SMART model, with no output shown and no source cited at that sentence. The text also says model simulations show that mismatches lead to slower beta oscillations, again without a source.",
+   "shows": "Referred to on p. 19 as support for the SMART model. The simulated observables are single-cell, laminar and aggregate data: current-source densities, local field potentials, and large-scale beta and gamma oscillations. No output is shown, and no source is cited at that sentence. The text also says model simulations show that mismatches lead to slower beta oscillations, again without a source.",
+   "inputs_printed": null
+  },
+  {
+   "name": "Earlier resonant-state modeling studies of behavioral and brain data (unnamed)",
+   "figure": null,
+   "shows": "Cited as earlier modeling whose simulations map resonant states onto properties of conscious experience (p. 10). No study is named and no output is shown.",
    "inputs_printed": null
   },
   {
@@ -156,8 +166,8 @@
   {
    "name": "Balanced connections growing in development (Grossberg and Williamson 2001)",
    "figure": null,
-   "shows": "Cited simulation of balanced excitation and inhibition in development; not reproduced in this paper.",
-   "inputs_printed": null
+   "shows": "Cited simulation (p. 8) of balanced excitatory and inhibitory connections growing in development: too weak inhibition lets excitation propagate uncontrollably, and too strong inhibition stops cells from being sufficiently activated. Not reproduced in this paper; no numerical inputs are supplied.",
+   "inputs_printed": false
   }
  ],
  "data_explained": [
@@ -192,6 +202,14 @@
   {
    "finding": "Beta oscillations more frequent in deep than in superficial layers",
    "source_cited": "Buffalo, Fries and Desimone 2004 (Society for Neuroscience abstract)"
+  },
+  {
+   "finding": "STDP window of 10 to 20 ms (the gamma and beta bands are stated in the same section without citation)",
+   "source_cited": "Traub et al. 1998; Wespatat et al. 2004 (p. 18)"
+  },
+  {
+   "finding": "Perceptual grouping and illusory contours, with pre-attentive grouping as its own attentional prime",
+   "source_cited": "none given in the note (section 'All Conscious States are Resonant States')"
   }
  ],
  "port": {
@@ -200,7 +218,8 @@
    "The paper gives no equations of its own; circuits are described in prose and schematic figures.",
    "Apart from the gamma and beta bands and the 10 to 20 ms STDP window, no numeric constant is printed, and vigilance rho has no value.",
    "No network sizes, synaptic kernels, numerical method, step size or simulation protocol are printed.",
-   "The paper shows no simulation output of its own."
+   "The paper shows no simulation output of its own.",
+   "Figure 1 leaves out feedback from higher areas into V1 (p. 6), and the layer-by-layer assignments of Figures 1 and 3 are schematic"
   ],
   "what_a_port_needs_from_elsewhere": [
    "The LAMINART equations (Raizada and Grossberg 2001 and related work)",

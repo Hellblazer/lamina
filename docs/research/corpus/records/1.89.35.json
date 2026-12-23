@@ -5,7 +5,7 @@
   "year": 1992,
   "venue": "IEEE Transactions on Neural Networks, vol. 3, no. 5, September 1992, pp. 698-713",
   "kind": "model",
-  "verdict_note": "Partly: the circle-in-the-square run (PDF p. 8) prints beta = 1, baseline vigilance 0, the complement-coded input A and the label rule, but the choice parameter is only \"alpha ≅ 0\" in the conservative limit (alpha >= 0.001 on p. 3), and the circle's radius and centre are not printed on p. 8.",
+  "verdict_note": "Partly: the circle-in-the-square run (PDF p. 8, one epoch on 100,000 random points) prints beta = 1, baseline vigilance 0, the complement-coded input A and the label rule, but the choice parameter is only \"alpha ≅ 0\" in the conservative limit (alpha >= 0.001 on p. 4), and the circle's radius and centre and the sampling distribution of the points are not printed.",
   "family": ["artmap-supervised", "art-unsupervised"],
   "tags": [
     "fuzzy-art",
@@ -32,7 +32,7 @@
     {"name": "Map field", "what_it_does": "Joins the F2 layers of ART_a and ART_b through weights w^ab; its output x^ab takes one of four cases (Eq. 34) and mismatch is tested by Eq. 35.", "page": 7},
     {"name": "Match tracking", "what_it_does": "On a map-field mismatch, raises the ART_a vigilance to just above the match ratio |x^a|/|A| (Eqs. 35 to 37), which triggers a search for another ART_a node.", "page": 7},
     {"name": "Search cycle shutdown", "what_it_does": "Shuts F2^a down when no node qualifies after a map-field mismatch (described in prose).", "page": null},
-    {"name": "Voting", "what_it_does": "Combines outputs of several runs trained with different input orders; ties are broken at random and the vote count is the confidence measure.", "page": null}
+    {"name": "Voting", "what_it_does": "Combines outputs of several runs trained with different input orders; ties are broken at random and the vote count is the confidence measure.", "page": 9}
   ],
   "equations": {
     "numbered_count": 49,
@@ -41,7 +41,7 @@
   },
   "parameters": {
     "printed_count": 7,
-    "not_printed": ["gamma (norm of normalized inputs, Eq. 12; no value on any page)", "rho_ab (no fixed value for the function task; any value in [0,1] for the circle and letter tasks)"],
+    "not_printed": ["gamma (norm of normalized inputs, Eq. 12; no value on any page)", "rho_ab (no fixed value for the function task; any value in [0,1] for the circle and letter tasks)", "alpha for the circle task (only \"alpha ≅ 0\" on p. 8; alpha >= 0.001 on p. 4)", "circle radius and centre (target geometry, p. 8)", "sampling distribution of the circle-task training and test points (p. 8)"],
     "table_page": 13
   },
   "integration": {
@@ -61,11 +61,13 @@
     "blockers": [
       "The two-spiral encoding (Eqs. 43-44) prints a_1^(2n-1) in both places, so the odd-indexed point has no printed second coordinate (page 9).",
       "The function task has no printed complement-coded input form; only f(a) (Eq. 49) and M_a = M_b = 1 are given (page 11).",
-      "gamma, the norm of normalized inputs, has no value on any page (Eq. 12)."
+      "gamma, the norm of normalized inputs, has no value on any page (Eq. 12); the circle run does not need it, since Eq. 16 gives |I| = M.",
+      "The circle-task run has no printed alpha value (only alpha ≅ 0 on p. 8) and no printed circle radius or centre (p. 8)."
     ],
     "what_a_port_needs_from_elsewhere": [
       "The Frey and Slate letter data set from the UCI repository, which the paper cites but does not contain.",
-      "A value for gamma and a complement-coded form for the function task, both chosen outside the paper."
+      "A value for gamma and a complement-coded form for the function task, both chosen outside the paper.",
+      "A choice parameter alpha and the circle's radius and centre for the circle run, both chosen outside the paper."
     ]
   },
   "builds_on": [
@@ -84,8 +86,8 @@
   ],
   "predecessor_needed_for_equations": [],
   "key_claims": [
-    {"claim": "Match tracking raises the ART_a vigilance by the minimum amount needed to correct a predictive error, which tightens the categories and gives up generalization.", "page": 7},
-    {"claim": "For fuzzy ART with complement coding, fast learning and constant vigilance, the number of categories stays bounded when the vigilance is below 1.", "page": null},
+    {"claim": "Match tracking raises the ART_a vigilance by the minimum amount needed to correct a predictive error.", "page": 7},
+    {"claim": "For fuzzy ART with complement coding, fast learning and constant vigilance, the number of categories stays bounded when the vigilance is below 1.", "page": 6},
     {"claim": "Fuzzy ARTMAP needs far fewer training epochs than the back-propagation systems it cites.", "page": null},
     {"claim": "On the letter task its error is less than a third of the best genetic classifier of Frey and Slate.", "page": null},
     {"claim": "The map can be made arbitrarily accurate as the number of ART_a nodes grows, and the function approximation reaches any accuracy as rho_b approaches 1.", "page": null}
@@ -101,7 +103,7 @@
     "The numerical method and step size are not printed; learning is discrete presentation with no integration step.",
     "The two-spiral task is credited to Wieland in the text but cited as [16], which the printed list gives as Lang and Witbrock; the citation is not resolved.",
     "Fig. 11(a) is cited in the text for rho_b = 0.6, but the page prints rho_b = 0.6 on Fig. 12; the note follows the caption and page.",
-    "Not checked in the note's second pass: the Table II footnote inequality, the M_b = 1 statement for the letter task, the 19,000/1,000 letter split, and the function-task conservative limit.",
+    "Not checked against the page in the note's latest pass: the Table II footnote inequality, the statement that all classification tasks have M_b = 1, the 19,000/1,000 letter split, the function-task conservative limit, the sentence on Fig. 11(a), and the \"80.8 percent best\" wording.",
     "The Frey and Slate data and the published back-propagation and genetic-algorithm numbers are not in the paper."
   ],
   "lamina": [

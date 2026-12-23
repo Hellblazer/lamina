@@ -3,7 +3,7 @@
   "title": "Collinear stimuli regulate visual responses depending on cell's contrast threshold",
   "authors": ["Uri Polat", "Keiko Mizobe", "Mark W. Pettet", "Takuji Kasamatsu", "Anthony M. Norcia"],
   "year": 1998,
-  "venue": "Nature 391, 580-583",
+  "venue": "Nature 391, 580-584",
   "kind": "experimental-data",
   "family": ["neuroscience-data"],
   "tags": ["collinear-facilitation", "surround-suppression", "contrast-threshold", "orthogonal-flanks", "lateral-masking", "v1-single-unit", "additivity-test", "contrast-response-function", "cat-striate-cortex"],
@@ -22,7 +22,7 @@
     "has_appendix_of_equations": false
   },
   "parameters": {
-    "printed_count": 14,
+    "printed_count": 16,
     "not_printed": ["integration step size", "peristimulus histogram bin width", "significance level of the additivity test"],
     "table_page": "4 (Methods; stimulus and analysis values also on pages 2 and 4)"
   },
@@ -70,8 +70,7 @@
     "Cell count: the Results give 83 cells with three or more contrasts; the Fig. 3 caption gives 128 of 304 threshold cases. The text does not define a case.",
     "Fig. 3a bar heights at four or eight percent are about 23 and 46 by reading the figure, one below the printed n of 24 and 47.",
     "Simple and complex similarity is asserted with the data not shown.",
-    "The Sengpiel et al. (1997) note added in proof gives one clause and no more detail.",
-    "The bibliographic end page 580-583 is not established by the supplied pages (page 584 carries references 11 to 30 and acknowledgements)."
+    "The Sengpiel et al. (1997) note added in proof gives one clause and no more detail."
   ],
   "lamina": {
     "kernel": "The proposed accelerating nonlinearity for subthreshold summation is named in words only; no signal function or value is given.",

@@ -93,7 +93,8 @@
       "tau",
       "bin count and duration of the elliptical traversal",
       "numerical method and step size",
-      "the two-thirds speed constant as a number (given only as the 87 cm in 1 s normalisation)"
+      "the two-thirds speed constant as a number (given only as the 87 cm in 1 s normalisation)",
+      "joint-synergy components (theta*, phi*) of the Table 1 cells"
     ],
     "table_page": 4
   },
@@ -124,7 +125,7 @@
     {
       "name": "elliptical traversal protocol",
       "figure": "Figure 5",
-      "shows": "The ellipse, its curvature, and the tangential velocity profile over one traversal at an average of 87 cm/s.",
+      "shows": "The ellipse, its curvature, and the tangential velocity profile over one traversal at an average of 87 cm/s. The illustrated traversal starts at the right vertex; the simulated cells have spatial pds over the full angular range and a broad range of gains (page 7).",
       "inputs_printed": null
     },
     {
@@ -142,7 +143,7 @@
     {
       "name": "population preferred-direction distributions",
       "figure": "Figures 8 and 9",
-      "shows": "Figure 8: uniform spatial distribution with the implied internal distribution, most prevalent synergies being equal shoulder extension with elbow flexion or the reverse. Figure 9: uniform internal distribution with the spatial distributions it implies, all more skewed than Figure 8 except near the shoulder.",
+      "shows": "Figure 8: uniform spatial distribution with the implied internal distribution, most prevalent synergies being equal shoulder extension with elbow flexion or the reverse. Under Cartesian and shoulder-centred coordinates the distribution does not change across the workspace; under joint angle coordinates it is altered (page 8). Figure 9: uniform internal distribution with the spatial distributions it implies, all more skewed than Figure 8 except near the shoulder.",
       "inputs_printed": true
     }
   ],
@@ -176,15 +177,17 @@
       "bin count and duration of the elliptical traversal are not printed",
       "the two-thirds speed constant is given only as a normalisation",
       "the simulation appendix the text cites ends in a web pointer with no simulation details",
-      "the population vector analysis is cited to the appendix but not printed"
+      "the population vector analysis is cited to the appendix but not printed",
+      "the joint-synergy values of the Table 1 cells are not printed as numbers (page 4)",
+      "the inverse kinematic relation for phi used in A9 is neither printed nor labelled (page 12)"
     ],
     "what_a_port_needs_from_elsewhere": [
       "values of xi and b0 for the elliptical protocol beyond the sample cells",
       "tau",
       "the simulation details from the appendix web pointer (cns.bu.edu/pub/ajemian) or an independent source",
-      "the inverse kinematic relation (A2) the text cites for A8 and A9 but does not print"
+      "the inverse kinematic relation for phi used to eliminate phi in A9, which the paper neither prints nor labels (the (A2) the text cites sits beside the forward relations A1 in the A8 step)"
     ],
-    "verdict_note": "Partly: the Table 1 gain multiples are the closest to a full simulation, but the cell synergy columns of Table 1 are blank on page 4, so the cell inputs are given only in words, and xi and tau have no printed value (page 4 eq. 2, page 6 eqs. 4 and 5)."
+    "verdict_note": "Partly: Table 1 rows 1 and 2 (spatial pd 180 and 60 degrees, page 4) are checkable from the printed magnitude law A8 with k1 = k2 = 15 cm and xi cancelling in the ratio, but the Table 1 theta and phi columns are blank on page 4, so the cell synergies are given only in words, rows 3 and 4 need unprinted synergies, and xi and tau have no printed value (page 4 eq. 2, page 6 eqs. 4 and 5)."
   },
   "builds_on": [
     {
@@ -264,7 +267,8 @@
     "tau has no printed value (page 6)",
     "The bin count and duration of the elliptical traversal are not printed; the simulation method and step size are not printed on any page (pages 7 and 8)",
     "The population vector analysis is cited to the appendix but not printed (pages 10 and 12)",
-    "(A2) is cited on page 12 as the source of the inverse kinematic relation used for A8 and A9, but no (A2) is printed",
+    "The (A2) that page 12 cites beside the forward relations A1 for A8 is not printed; the inverse relation for phi used in A9 is printed nowhere and not labelled",
+    "The sign of the elbow synergy is not stated: A5 at the reference posture gives 60 degrees for phi* = -1, but the paper does not say which sign is extension",
     "Figure 2 percent gain changes are drawn, not tabulated",
     "Table 1 reference pd, theta and phi columns are blank on the page; the 180 and 60 degree cells are named only in the paragraph beneath the table (page 4)",
     "The text prints h0 for b0 in equation 2; the page shows b0, so h0 is an extraction error and not a paper point"
@@ -316,13 +320,13 @@
     }
   ],
   "note_quality": {
-    "verification_verdict": "No single verdict line in the note. Audit A checked all 15 equation rows against the page images with 0 rows corrected; Audit B made 22 corrections with 0 equation or value doubts; the Codex reconciliation found 4 material corrections, all to the note and already applied.",
+    "verification_verdict": "No single verdict line in the note. Audit A checked all 15 equation rows against the page images with 0 rows corrected; Audit B made 22 corrections with 0 equation or value doubts; the first Codex reconciliation found 4 material corrections and the second found 2 more (the A2 citation for the A9 inverse relation, and the A8 citation), all applied to the note.",
     "sections_flagged_uncertain": [
       "Uncertain: value of xi and the ellipse bin count (not printed)",
       "Uncertain: Figure 2 percentages (drawn, not tabulated)",
       "Uncertain: population vector result (cited, not printed)",
-      "Port assessment: A8 and A9 checkability relies on the unprinted (A2)"
+      "Port assessment: A9 checkability relies on an inverse kinematic relation for phi that the paper neither prints nor labels; A8 is checkable from the printed forward relations"
     ]
   },
-  "verdict_note": "Figure 3 (p. 5) gain-ratio distributions are fully printed: the kinematics and magnitude expressions (A1, A6, A7; A8 from A1 per the Audit corrections, p. 12), k1 = k2 = 15 cm, radii 10 to 25 cm and 360 uniform joint-synergy cells are given, and xi cancels in the gain ratio, so the blockers listed apply only to the elliptical simulations."
+  "verdict_note": "Stays partly. The magnitude law (A8, page 12) and the forward kinematics (A1) are printed; xi cancels in the gain ratio, so Table 1 rows 1 and 2 (pure single-joint synergies, page 4) can be checked in closed form with k1 = k2 = 15 cm and r = 10, 15 and 25 cm. Their synergy values exist only in words, rows 3 and 4 need unprinted synergies, and the sample-cell simulations of Figures 6 and 7 need xi and tau, which have no printed value (page 4 eq. 2, page 6 eqs. 4 and 5)."
 }

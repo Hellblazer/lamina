@@ -169,6 +169,18 @@
    "figure": "Figure 14 (PDF p. 27); Section 5.2 (PDF p. 15)",
    "shows": "Learns grid and place cells from realistic rat navigational trajectories; reported explanations include juvenile-rat development, beta-power changes in first maze navigation, and effects of hippocampal, septal and acetylcholine inactivation. Summarized from earlier work, not re-run.",
    "inputs_printed": null
+  },
+  {
+   "name": "Cortical reaching simulations (Bullock et al. 1998; Cisek et al. 1998)",
+   "figure": null,
+   "shows": "Reaching simulations that compensate for variable loads and obstacles and simulate the temporal dynamics of identified motor and parietal cells; cited from earlier work, not re-run (Section 5.3, PDF p. 15).",
+   "inputs_printed": null
+  },
+  {
+   "name": "START and nSTART timing simulations with lesions (Figures 11B, 11C; Section 6.7)",
+   "figure": "Figure 11B, 11C (PDF pp. 20 to 22)",
+   "shows": "Lesions of thalamus, amygdala, hippocampus and orbitofrontal cortex in nSTART have different effects on consolidation, depending on the phase of learning when they occur; ablating the hippocampus shortly after learning can cause medial temporal amnesia (PDF p. 21). Summarized from earlier work, not re-run.",
+   "inputs_printed": null
   }
  ],
  "data_explained": [
@@ -225,7 +237,7 @@
    "source_cited": "Hafting et al. (2005); Langston et al. (2010); Wills et al. (2010)"
   },
   {
-   "finding": "Joint attention, imitation, and autism and Fragile X timing deficits",
+   "finding": "Joint attention, imitation, and autism and Fragile X timing deficits (autism breakdowns modeled by iSTART)",
    "source_cited": "Grossberg and Seidman (2006); Grossberg and Kishnan (2018)"
   },
   {

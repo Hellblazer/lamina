@@ -151,20 +151,20 @@
  "simulations": [
   {
    "name": "ARTSCENE scene classification",
-   "figure": null,
-   "shows": "Reports a 16.15 percent reduction in classification error relative to alternative scene models; result from earlier work, not run here.",
+   "figure": "Figures 4 and 5, p. 8 (flow diagrams reprinted from Grossberg 2021b)",
+   "shows": "Procedure on pp. 7-8: the eyes scan at random and land on the largest textured region; an attentional spotlight triggers surface-shroud resonance that learns the region's texture category; the learned categories vote for the scene label. Reports a 16.15 percent reduction in classification error relative to alternative scene models; result from earlier work, not run here.",
    "inputs_printed": false
   },
   {
    "name": "ARTSCENE Search contextual cueing",
-   "figure": null,
+   "figure": "Figure 6, p. 9 (ARTSCENE Search macrocircuit, no results)",
    "shows": "Quantitatively simulates contextual-cueing psychophysics, per earlier work; described in text.",
    "inputs_printed": false
   },
   {
    "name": "MOTIVATOR conditioning",
    "figure": null,
-   "shows": "Simulates conditioning and learned performance and detects reward omission or delivery, per earlier work.",
+   "shows": "Simulates conditioning and learned performance and detects reward omission or delivery, per earlier work. Simulation inputs, per the Figure 9 caption (p. 12): visual and gustatory stimuli, hunger and satiety, and conditioned and unconditioned stimulus pathways; no values printed.",
    "inputs_printed": false
   },
   {
@@ -338,6 +338,7 @@
   "Connection signs and kernels for the ChatSOME stages are not stated.",
   "The 17 computational problems of back propagation are attributed to Grossberg (1988) but not listed in the text.",
   "Priority claims about Hopfield (1984), Barto and Sutton, and Hinton are not checked in the note.",
+  "Whether every process has an equation-bearing earlier article: page 2 promises citations for technical details without naming which article holds which process; the second Codex pass left this as cannot tell.",
   "The article-learning account and the noun-verb stream account have no equations or parameters.",
   "The figure images are placeholders; the Figure 13 caption is absent from the indexed Markdown and survives only in the page-text file.",
   "The indexed text is heavily duplicated; the paper's page range is not given in the note."
@@ -350,7 +351,7 @@
   "listparse": "Item-order-rank working memory with list chunks and repeated items (Figures 2 and 13) bears on list parsing; the design is verbal."
  },
  "note_quality": {
-  "verification_verdict": "The note has no single verdict line. Audit B, the equation reconciliation and the Codex reconciliation record corrections; the Codex corrections to the port assessment and the uncertain section were material.",
+  "verification_verdict": "The note has no single verdict line. Audit B, the equation reconciliation and the Codex reconciliation record corrections; the Codex corrections to the port assessment and the uncertain section were material. The second Codex pass corrected nothing; it added two simulation procedures (ARTSCENE, MOTIVATOR inputs).",
   "sections_flagged_uncertain": [
    "Uncertain",
    "Index quality"

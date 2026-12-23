@@ -67,7 +67,8 @@
     {"name": "offset gratings display (Grosof et al. 1993)", "figure": "Figure 4a", "shows": "Illusory contours in both V1 and V2.", "inputs_printed": true},
     {"name": "von der Heydt et al. (1984) display", "figure": "Figure 4b", "shows": "Contours group line ends in V2 but not in V1.", "inputs_printed": true},
     {"name": "Kapadia et al. (1995) display", "figure": "Figure 4c", "shows": "Horizontal orientations compete with vertical grouping.", "inputs_printed": true},
-    {"name": "ambiguous vertical and horizontal grouping", "figure": "Figure 6a and 6b", "shows": "Adding horizontal lines makes the grouping horizontal, in perception and in the model.", "inputs_printed": true}
+    {"name": "ambiguous vertical and horizontal grouping", "figure": "Figure 6a and 6b", "shows": "Adding horizontal lines makes the grouping horizontal, in perception and in the model.", "inputs_printed": true},
+    {"name": "layer 6 inactivation", "figure": null, "shows": "Little impact on orientational selectivity, in vivo and in the model. Stated in the text with no displayed simulation.", "inputs_printed": null}
   ],
   "data_explained": [
     {"finding": "Kanizsa-square illusory contours induced by edge inducers and by line-end inducers", "source_cited": null},
@@ -110,6 +111,10 @@
     {"work": "Kisvarday et al. 1995", "relation": "uses"},
     {"work": "Grossberg 1980", "relation": "uses"},
     {"work": "Grossberg 1995", "relation": "uses"},
+    {"work": "von der Heydt et al. 1984", "relation": "uses"},
+    {"work": "von der Heydt and Peterhans 1989", "relation": "uses"},
+    {"work": "Ferster 1988", "relation": "uses"},
+    {"work": "Liu et al. 1992", "relation": "uses"},
     {"work": "Heitger et al. 1992", "relation": "compares"},
     {"work": "Heitger and von der Heydt 1993", "relation": "compares"}
   ],

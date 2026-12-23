@@ -55,7 +55,7 @@
     },
     {
       "name": "instar learning of LGN-to-subplate and LGN-to-layer 4 weights with conservation",
-      "what_it_does": "Feedforward weights follow an instar law gated by the postsynaptic signal, with a term intended to conserve total weight per cell.",
+      "what_it_does": "Feedforward weights follow an instar law gated by the postsynaptic signal. The paper says these laws conserve total weight per cell; the printed rules do not give that invariant.",
       "page": "PDF 46 (eq 11); PDF 47 (eq 15); PDF 49 (eq 23)"
     },
     {
@@ -72,6 +72,21 @@
       "name": "horizontal instar learning in layer 2/3",
       "what_it_does": "Layer 2/3 horizontal weights learn by an instar law from subplate-driven activity, producing clustered connections.",
       "page": "PDF 48 (eq 16 to 19)"
+    },
+    {
+      "name": "band-pass filtering and normalization in subplate dynamics",
+      "what_it_does": "The subplate is described as a band-pass filter with normalization, built from shunting networks and habituative transmitters.",
+      "page": "PDF 10"
+    },
+    {
+      "name": "ocular dominance by competition for conserved weight",
+      "what_it_does": "Competition under conserved total connection strength makes cells monocular, following Miller et al. (1989).",
+      "page": "PDF 18"
+    },
+    {
+      "name": "ON and OFF correlational segregation",
+      "what_it_does": "Under patterned vision the ON and OFF mean rates become anticorrelated, and ON and OFF subfields segregate in layer 4.",
+      "page": "PDF 23"
     }
   ],
   "equations": {
@@ -101,7 +116,7 @@
   "parameters": {
     "printed_count": 67,
     "not_printed": [
-      "fixed integration time step",
+      "Euler step size for weight learning (activity equations are solved by adaptive Runge-Kutta 4,5, so no fixed activity step is stated)",
       "mean and standard deviation of the normal distribution generating retinal input",
       "form of the luminance distribution for patterned-vision inputs",
       "spatial limit of the layer 2/3 habituative transmitter",
@@ -162,6 +177,36 @@
       "figure": "Figure 9 (PDF 27)",
       "shows": "Intact layer 6-to-4 connections with one central spot per block; after subplate ablation, scattered off-centre spots.",
       "inputs_printed": false
+    },
+    {
+      "name": "excitation and inhibition changes (text only)",
+      "figure": null,
+      "shows": "A sufficiently large rise in excitation enlarges receptive fields, and a large rise in inhibition removes cell response beyond a point. The text gives no figure or numbers.",
+      "inputs_printed": null
+    },
+    {
+      "name": "removal of weight conservation (text only)",
+      "figure": null,
+      "shows": "Without conservation the ipsilateral eye fails to take over subplate territory, because the contralateral weights are already large.",
+      "inputs_printed": null
+    },
+    {
+      "name": "extended LGN spatial limit (text only)",
+      "figure": null,
+      "shows": "Extending the LGN-to-subplate spatial limit gives no qualitatively different result, according to the text.",
+      "inputs_printed": null
+    },
+    {
+      "name": "random initial layer 4 weights (text only)",
+      "figure": null,
+      "shows": "Random initial LGN-to-layer 4 weights also learn the subplate maps.",
+      "inputs_printed": null
+    },
+    {
+      "name": "circuit stability after subplate removal (text only)",
+      "figure": null,
+      "shows": "The circuit stays stable after the subplate is removed; no figure is cited for this.",
+      "inputs_printed": null
     }
   ],
   "data_explained": [
@@ -197,7 +242,7 @@
   "port": {
     "verdict": "partly",
     "blockers": [
-      "fixed integration time step is not printed anywhere in the paper",
+      "the Euler step size for weight learning is not printed anywhere in the paper",
       "mean and standard deviation of the retinal normal distribution are not printed",
       "convergence test for 'until the weights converge' is not stated",
       "eq 26 presynaptic term F(x^(4)) conflicts with the PDF 50 substitution, which sums F(x^(3)) w^(43)",
@@ -206,7 +251,7 @@
       "Figure 10 is cited on PDF 24 but does not exist in the paper"
     ],
     "what_a_port_needs_from_elsewhere": [
-      "a fixed time step (not in the paper)",
+      "an Euler step size for weight learning (not in the paper)",
       "the retinal input distribution parameters (not in the paper)",
       "a convergence criterion for weight learning (not in the paper)",
       "a decision on how to resolve the equation conflicts listed under blockers"
@@ -280,7 +325,7 @@
     "patterned-input stimuli model visual objects at small spatial scales (PDF 43)"
   ],
   "open_points": [
-    "fixed time step and retinal input distribution (mean and standard deviation) are not printed",
+    "the Euler step for weight learning and the retinal input distribution (mean and standard deviation) are not printed",
     "the iteration at which the 80%, 96% and 93% results were measured is not stated",
     "Gamma(4) is printed as 0.001 on the subplate list; its use in F(x^(4)) rests on the PDF 44 convention, and the layer 4 list does not repeat it",
     "BDNF values disagree: the text calls J = 0.5 a 50% reduction, while the Figure 5 caption and panels use J = 0.1, which Figure 6 calls a 90% reduction; PDF 20 cites Figure 5 for J = 1.5, which Figure 5 does not show",
@@ -303,7 +348,7 @@
     "learning": "instar and outstar laws with weight conservation and interlaminar teaching (eqs 7, 11, 15, 23 to 26; PDF 46 to 50)"
   },
   "note_quality": {
-    "verification_verdict": "The note records no single overall verdict. Audit A confirmed all 27 equation rows and the parameter values with no change; Audit B corrected 23 sentences; the equation reconciliation against a second transcription found 0 differing rows and 0 differing constants; the Codex second pass found 0 disagreeing table rows and made 13 corrections to the note.",
+    "verification_verdict": "The note records no single overall verdict. Audit A confirmed all 27 equation rows and the parameter values with no change; Audit B corrected 23 sentences; the equation reconciliation against a second transcription found 0 differing rows and 0 differing constants; the Codex second pass found 0 disagreeing table rows and made 13 corrections to the note; the Codex third pass found 1 disagreeing row (the Port assessment sentence on what a port would have to guess), corrected to the Euler step for weight learning, and left the other checked statements as written.",
     "sections_flagged_uncertain": [
       "Uncertain",
       "Port assessment",
@@ -311,5 +356,5 @@
       "Index quality"
     ]
   },
-  "verdict_note": "The equations and all 67 named constants are printed (PDF 43 to 50), but the fixed integration step (PDF 15, 42) and the mean and standard deviation of the retinal input distribution (PDF 42), which drive every reported simulation, are not printed anywhere in the paper."
+  "verdict_note": "The equations and all 67 named constants are printed (PDF 43 to 50), but the Euler step for weight learning (PDF 15, 42) and the mean and standard deviation of the retinal input distribution (PDF 42), which drive every reported simulation, are not printed anywhere in the paper."
 }

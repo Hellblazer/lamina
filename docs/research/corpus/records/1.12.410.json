@@ -66,7 +66,7 @@
   },
   {
    "name": "Arousal-dependent modulation of inhibitory couplings",
-   "what_it_does": "Eq. (5) multiplies each D_ij by h_ij(I), given only as a piecewise schedule over four arousal bands (Table 1); presynaptic, postsynaptic and command-cell forms are named, with values given for the command-cell form. Stated as state-dependent functional connectivity.",
+   "what_it_does": "Eq. (5) multiplies each D_ij by h_ij(I). Table 1 gives the product D_ij h_ij(I) by four arousal bands, not h_ij alone, and no continuous form is printed; presynaptic, postsynaptic and command-cell forms are named, with values given for the command-cell form. Stated as state-dependent functional connectivity.",
    "page": 7
   },
   {
@@ -99,7 +99,10 @@
    "h_ij(I) functional form between the Table 1 bands",
    "full four-channel D_ij matrix as a matrix",
    "numerical integration method",
-   "meaning of Delta t (step or sampling interval)"
+   "meaning of Delta t (step or sampling interval)",
+   "initial conditions for Figs. 4 and 10 (no reset rule in the captions)",
+   "display threshold for Fig. 5 (none stated)",
+   "duty-cycle threshold for Fig. 11B (none stated in the caption)"
   ],
   "table_page": 7
  },
@@ -118,7 +121,7 @@
   {
    "name": "Arousal sequence",
    "figure": "Fig. 5",
-   "shows": "Trot, pace and gallop appear in that order as arousal rises with fixed coefficients; Fig. 5B with B = 1.05 loses the pace. Duty cycles do not match Fig. 1.",
+   "shows": "Trot, pace and gallop appear in that order as arousal rises with fixed coefficients; Fig. 5B with B = 1.05 loses the pace. Phase relations match Fig. 1, but duty cycles do not (p. 6).",
    "inputs_printed": true
   },
   {
@@ -150,6 +153,12 @@
    "figure": "Fig. 11",
    "shows": "Walk and run frequencies overlap over arousal; duty cycle separates walk (below 0.23 in text) from run (above 0.31 in text). Values read from the figure are approximate.",
    "inputs_printed": true
+  },
+  {
+   "name": "Amble to walk switch by arousal alone",
+   "figure": null,
+   "shows": "Described in text only (Sect. 6, p. 9): an amble-to-walk switch by arousal increase with no figure.",
+   "inputs_printed": null
   }
  ],
  "data_explained": [
@@ -204,7 +213,7 @@
   },
   {
    "work": "Hodgkin and Huxley (1952)",
-   "relation": "uses"
+   "relation": "cites-for-equations"
   },
   {
    "work": "Golowasch and Marder (1992)",
@@ -233,7 +242,9 @@
  ],
  "predecessor_needed_for_equations": [
   "Grossberg, Pribe and Cohen (1997)",
-  "Ellias and Grossberg (1975)"
+  "Ellias and Grossberg (1975)",
+  "Hodgkin (1964)",
+  "Hodgkin and Huxley (1952)"
  ],
  "key_claims": [
   {

@@ -231,7 +231,7 @@
   },
   {
    "name": "Reinforcement action selection",
-   "what_it_does": "R-FALCON argmax over motor activity (Eq. 220); TD-FALCON Q-values read from the reward channel with Q-learning or SARSA targets (Eqs. 221 to 227); unified and extended unified ART use controller and actor matrices (Eqs. 228 to 233).",
+   "what_it_does": "R-FALCON argmax over motor activity (Eq. 220); TD-FALCON Q-values read from the reward channel with Q-learning or SARSA targets (Eqs. 221 to 227) and chosen by an epsilon-greedy or softmax policy (p. 50); unified and extended unified ART use controller and actor matrices (Eqs. 228 to 233).",
    "page": 48
   },
   {
@@ -266,7 +266,7 @@
   "has_appendix_of_equations": null
  },
  "parameters": {
-  "printed_count": 1,
+  "printed_count": 2,
   "not_printed": [
    "rho (vigilance, all models)",
    "alpha (choice)",
@@ -286,7 +286,14 @@
    "alpha (TD-FALCON and unified ART)",
    "v_max and u_max",
    "rho_RL",
-   "rho_ab (BAM; rho_ab = 1 is the printed special case)"
+   "rho_ab (BAM; rho_ab = 1 is the printed special case)",
+   "Q (ARTMAP-IC user integer)",
+   "r and k (PFAM kernel width)",
+   "q (q > 1)",
+   "T and DC (ART-EMAP)",
+   "lambda (biased ARTMAP bias strength)",
+   "mu (ellipsoid axis ratio)",
+   "R-bar (ellipsoid radial extent)"
   ],
   "table_page": null
  },
@@ -303,14 +310,13 @@
    "A survey with no experiment, simulation or benchmark of its own",
    "No numerical method or step size is stated anywhere in the paper",
    "Most constants are ranges or user choices, with no printed value (rho, alpha, beta, p, and others)",
-   "Prose-only models with no equations: Fuzzy Min-Max, ArboART, SMART (architecture only), LAPART, Hypersphere and Ellipsoid ARTMAP, Gaussian ARTMAP, the Fuzzy ART-GL variants, TopoART-R",
-   "Indices I, J, i and u_max in Eq. 234 are not defined on pp. 52 to 66",
-   "Eq. 197 prints ART_a terms under an ART_b label; Eq. 180 cites Eq. 59 without explanation"
+   "Prose-only models with no equations: Fuzzy Min-Max, ArboART, SMART (architecture only), H-BARTMAP, LAPART, Hypersphere and Ellipsoid ARTMAP, Gaussian ARTMAP, the Fuzzy ART-GL variants, TopoART-R",
+   "Eq. 197 prints ART_a terms under an ART_b label",
+   "Eq. 180 (BAM, p. 41) cites Eq. 59 as M_J^a, and p. 41 does not say the two are the same quantity"
   ],
   "what_a_port_needs_from_elsewhere": [
    "Parameter values and the numerical method from the original papers of each model",
    "The original papers for the prose-only models (Simpson 1992, 1993; Healy et al. 1993; Bartfai 1994; Isawa et al. 2007 and later; Anagnostopoulos and Georgiopoulos 2001a,b)",
-   "The definitions of I, J, i and u_max for the actor update (Eq. 234), from the text before p. 52 or from Seiffertt and Wunsch II 2010",
    "The link from Eq. 180 (BAM) to Eq. 59 (Bayesian ART match), from Vigdor and Lerner 2007",
    "The tie-breaking rule and the initial weights of uncommitted nodes, which the text gives only in words for several models"
   ]
@@ -464,10 +470,10 @@
   "Eq. 65 (p. 15): N is not defined on the page; the count reading is inferred.",
   "Eq. 170 (p. 40): ceiling function printed as ceil(0 + epsilon); read from the image.",
   "Eq. 207 (p. 45): the text layer is garbled; the page image prints the three-case form clean.",
-  "The symbols I, J, i and u_max in Eq. 234 (p. 52) are not defined on pp. 52 to 66; the definition is probably on p. 51.",
+  "The indices in Eq. 234 (p. 52): the later reconciliation places the definitions of I and J on p. 50 and of u_max and v_max on p. 51. The note records no definition of i.",
   "HART-J layer bound Eq. 73 (p. 19): the closing delimiter is not legible at image resolution.",
   "Table 2 centroid row (p. 21) has repeated and fragmented symbols in the text layer; the note reads the cell from the image.",
-  "Equations on pp. 18 to 23, 26 to 29, 31 to 33, 35 to 37, 39, 40, 42 and 46 to 48 were transcribed from the text layer and not checked on the image in the segment checks.",
+  "Audit A image-checked equation rows 1 to 92 (pp. 5 to 23 and 45); rows 93 to 234 were not image-checked in Audit A. The blind second transcription, read from the page images for pp. 5 to 52, matched all 234 rows except eq. 200, where the note was already right.",
   "The reference list was not checked entry by entry; some entries are spliced, and the Brito da Silva, Elnabarawy and Wunsch II (2019) entry appears twice.",
   "The Port assessment's model counts and the Index quality statements were not covered by the second audit pass."
  ],
@@ -498,17 +504,16 @@
   }
  ],
  "note_quality": {
-  "verification_verdict": "The note records no single verdict. It records an Equation reconciliation (234 rows matched by label and page, 1 row differing, eq. 200, which the note already had right), Audit A (rows 71 to 92 and Eq. 207 checked on the image; rows 93 to 234 not), Audit B (45 sentences checked by search, 6 corrected, pass not completed), a Merge check (280 page citations, 110 statements, 4 corrections) and a Codex reconciliation (4 disagreements, 3 note-wrong, 1 codex-wrong, 1 cannot-tell).",
+  "verification_verdict": "The note records no single verdict. It records an Equation reconciliation (234 rows matched by label and page, 1 row differing, eq. 200, which the note already had right), Audit A (rows 71 to 92 and Eq. 207 checked on the image; rows 93 to 234 not), Audit B (45 sentences checked by search, 6 corrected, pass not completed), a Merge check (280 page citations, 110 statements, 4 corrections) and a Codex reconciliation (4 disagreements, 3 note-wrong, 1 codex-wrong, 1 cannot-tell), then a Codex second pass (18 disagreements: 17 note-wrong, 1 cannot-tell).",
   "sections_flagged_uncertain": [
    "Uncertain",
    "Pages to view",
    "Index quality (damaged-equations)",
    "Audit A (equation rows 93 to 234 not image-checked)",
    "Audit B (sections 2.2 to 2.4, 3.1.4 to 3.1.22, 3.2, 4, 5 and 6 not searched)",
-   "Equations on text-layer-only pages (18 to 23, 26 to 29, 31 to 33, 35 to 37, 39, 40, 42, 46 to 48)",
    "Parameters (constants with no printed value)",
    "Port assessment (counts of equations per model)"
   ]
  },
- "verdict_note": "The paper prints numbered rules for about two dozen models (ART 1 at Eqs. 4 to 11, pp. 6 to 7; fuzzy ART at Eqs. 15 to 22, pp. 8 to 9), but it reports no simulation and gives no numerical method or step size, and its constants (rho, alpha, beta and others) are ranges or user choices with no printed value, so a port must choose them from outside (Parameters and Port assessment sections)."
+ "verdict_note": "The paper prints numbered rules for about two dozen models (ART 1 at Eqs. 4 to 11, pp. 6 to 7; fuzzy ART at Eqs. 15 to 22, pp. 8 to 9), but it reports no simulation and gives no numerical method or step size, and most of its constants (rho, alpha, beta and others) are ranges or user choices with no printed value (beta_J1 = 1 and Q = 1 are the printed exceptions), so a port must choose them from outside (Parameters and Port assessment sections)."
 }

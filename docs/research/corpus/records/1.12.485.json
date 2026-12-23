@@ -18,10 +18,10 @@
     "m-p-pathways",
     "psychophysics"
   ],
-  "summary": "Three two-alternative detection experiments test whether a briefly flashed line in the gap between two collinear inducers is facilitated the same way when the contrast is colour-defined as when it is luminance-defined. Achromatic inducers facilitate achromatic targets and tend to suppress red ones; red or green inducers facilitate chromatic targets and tend to suppress gray ones. Chromatic facilitation is strongest for isoluminant inducers and needs about 60 ms of inducer exposure, while achromatic facilitation is present at 30 ms. The authors read this as two grouping mechanisms and explain it qualitatively with boundary and surface processes, attention and M and P pathways. No model is simulated and no equations are printed.",
+  "summary": "Three two-alternative detection experiments test whether a briefly flashed line in the gap between two collinear inducers is facilitated the same way when the contrast is colour-defined as when it is luminance-defined. Achromatic inducers facilitate achromatic targets and tend to suppress red ones; red or green inducers facilitate chromatic targets and tend to suppress gray ones. Chromatic facilitation appears to be strongest for isoluminant inducers and needs about 60 ms of inducer exposure, while achromatic facilitation is present at 30 ms. The authors read this as two grouping mechanisms and explain it qualitatively with boundary and surface processes, attention and M and P pathways. No model is simulated and no equations are printed.",
   "named_models": [],
   "mechanisms": [
-    {"name": "Sign-invariant boundary system pooling achromatic and chromatic signals", "what_it_does": "Pools both colour and luminance signals and both contrast polarities before boundary completion, so boundary cells carry no visible brightness or colour; the pooling is no later than V1 complex cells.", "page": null},
+    {"name": "Sign-invariant boundary system pooling achromatic and chromatic signals", "what_it_does": "Pools both colour and luminance signals and both contrast polarities before boundary completion, so boundary cells carry no visible brightness or colour; the pooling is no later than V1 complex cells.", "page": 10},
     {"name": "Short-range polarity-specific simple cells feeding long-range complex cells", "what_it_does": "Oriented short-range simple cells filter inputs before long-range complex cells group signals. The authors judge polarity-specific simple cells alone insufficient for the results.", "page": null},
     {"name": "Boundary completion", "what_it_does": "Completes boundaries after achromatic and chromatic pooling; boundaries act as barriers to surface diffusion.", "page": 10},
     {"name": "Sign-variant opponent surface system", "what_it_does": "Carries red-green and blue-yellow opponent components as well as white-black, in separate achromatic and chromatic surface representations, with several depth-selective copies of each.", "page": null},
@@ -58,9 +58,9 @@
   "data_explained": [
     {"finding": "Achromatic inducers facilitate achromatic targets on gray and red backgrounds and tend to suppress red targets", "source_cited": "own experiments, Experiment 1 (Figs. 2 to 5)"},
     {"finding": "Red or green inducers facilitate chromatic targets and tend to suppress gray targets", "source_cited": "own experiments, Experiment 1 (Figs. 4 and 5)"},
-    {"finding": "Chromatic facilitation is strongest when inducers are isoluminant with the background", "source_cited": "own experiments, Experiment 1"},
+    {"finding": "Chromatic facilitation appears to be strongest when inducers are isoluminant with the background", "source_cited": "own experiments, Experiment 1"},
     {"finding": "Achromatic facilitation is present at an inducer exposure of about 30 ms; chromatic facilitation needs about 60 ms", "source_cited": "own experiments, Experiment 3 (Figs. 8 and 9); prediction rests on Leonards and Singer (1998)"},
-    {"finding": "Facilitation holds for gaps of 0 to 30 arcmin, is reduced at 1 degree (especially for chromatic targets), and is no longer different from control at 2 degrees", "source_cited": "own experiments, Experiment 2 (Figs. 6 and 7)"}
+    {"finding": "Facilitation holds for gaps of 0 to 30 arcmin (0 and 20 arcmin for BD only), is reduced at 1 degree (especially for chromatic targets), and is no longer different from control at 2 degrees", "source_cited": "own experiments, Experiment 2 (Figs. 6 and 7)"}
   ],
   "port": {
     "verdict": "not-a-model",
@@ -81,10 +81,10 @@
     {"work": "Leonards and Singer (1998)", "relation": "compares"},
     {"work": "Yu and Levi (1997a)", "relation": "compares"}
   ],
-  "predecessor_needed_for_equations": [],
+  "predecessor_needed_for_equations": ["Grossberg (1994)"],
   "key_claims": [
     {"claim": "Achromatic inducers facilitate achromatic targets, and chromatic inducers facilitate chromatic targets; each kind tends to suppress detection of the other.", "page": 4},
-    {"claim": "Chromatic facilitation is strongest for isoluminant inducers.", "page": 5},
+    {"claim": "Chromatic facilitation appears to be strongest for isoluminant inducers.", "page": 5},
     {"claim": "Achromatic facilitation appears at 30 ms of inducer exposure, and chromatic facilitation needs longer, consistent with the Leonards and Singer (1998) figure-ground data.", "page": 8},
     {"claim": "Results point to two separate grouping mechanisms, one for luminance-defined and one for colour-defined form grouping.", "page": 10}
   ],

@@ -19,7 +19,7 @@
     "feature-weighting",
     "category-specific-deficit"
   ],
-  "summary": "The paper defines 65 experiential attributes, grouped in sensory, motor, spatial, temporal, causal, social, cognitive, emotional, drive and attention domains, and collects 0 to 6 salience ratings for 535 English words from Amazon Mechanical Turk, keeping 15,268 rating vectors. Mean attribute vectors separate a priori categories. Cosine similarity on these vectors separates within-category from between-category pairs more strongly than LSA vectors (Cohen's d 2.64 against 1.09). Factor analysis gives 16 factors explaining 81% of variance, and k-means at k = 28 gives clusters that mostly match the a priori categories. The theory section proposes that the representation bears on feature selection, feature weighting, abstract words, context and conceptual combination, but states these mechanisms in words only. It is a normative rating study with no dynamical model.",
+  "summary": "The paper defines 65 experiential attributes in named domains and collects 0 to 6 salience ratings for 535 English words from Amazon Mechanical Turk, keeping 15,268 rating vectors. Mean attribute vectors separate a priori categories. Cosine similarity on these vectors separates within- from between-category pairs more strongly than LSA vectors (Cohen's d 2.64 against 1.09). Factor analysis gives 16 factors explaining 81% of variance, and k-means at k = 28 gives clusters that mostly match the a priori categories. The theory section proposes potential solutions for feature selection, feature weighting and abstract words, and general mechanisms for context and combination, stated in words only. It is a rating study with no dynamical model.",
   "named_models": [
     "brain-based componential semantic representation (65 experiential attributes)",
     "LSA (comparison vectors)"
@@ -49,6 +49,11 @@
       "name": "attribute overlap in conceptual combination",
       "what_it_does": "Modifier and noun interact where their attribute representations overlap. A multiplicative product of mean attribute vectors is given as an illustration; the paper does not say whether it is the mechanism.",
       "page": 36
+    },
+    {
+      "name": "animacy as a graded attribute pattern",
+      "what_it_does": "Animacy is graded rather than binary, and the attribute pattern of a concept decides which modifiers combine with it (angry with boy, not with chair). Stated as a suggestion; no rule is given.",
+      "page": 35
     }
   ],
   "equations": {
@@ -67,7 +72,8 @@
       "context activation rule",
       "combination rule beyond the multiplicative illustration",
       "rating-to-node activation map",
-      "word-level rating means (in downloadable files, not in the extracted text)"
+      "word-level rating means (in downloadable files, not in the extracted text)",
+      "k-means and hierarchical clustering settings beyond k"
     ],
     "table_page": "Table 3 (p. 14), Table 4 (p. 15), Table 6 (p. 18), Table 8 (p. 24)"
   },
@@ -170,7 +176,23 @@
     {"work": "McRae et al. (2005)", "relation": "compares"},
     {"work": "Barsalou (1982, 1983, 1991)", "relation": "compares"},
     {"work": "Murphy and Medin (1985)", "relation": "compares"},
-    {"work": "Capitani et al. (2003)", "relation": "compares"}
+    {"work": "Capitani et al. (2003)", "relation": "compares"},
+    {"work": "Warrington and McCarthy (1987)", "relation": "extends"},
+    {"work": "Allport (1985)", "relation": "extends"},
+    {"work": "Hoffman and Lambon Ralph (2013)", "relation": "extends"},
+    {"work": "Crutch et al. (2012, 2013)", "relation": "extends"},
+    {"work": "Troche et al. (2014)", "relation": "extends"},
+    {"work": "Borghi et al. (2011)", "relation": "extends"},
+    {"work": "Kousta et al. (2011)", "relation": "extends"},
+    {"work": "Vigliocco et al. (2009)", "relation": "extends"},
+    {"work": "Zdrazilova and Pexman (2013)", "relation": "extends"},
+    {"work": "Keil (1991)", "relation": "compares"},
+    {"work": "Rosch et al. (1976)", "relation": "compares"},
+    {"work": "Harnad (1990)", "relation": "compares"},
+    {"work": "Garrard et al. (2001)", "relation": "compares"},
+    {"work": "Vinson et al. (2003)", "relation": "compares"},
+    {"work": "McRae et al. (1997)", "relation": "compares"},
+    {"work": "Aristotle", "relation": "compares"}
   ],
   "predecessor_needed_for_equations": [],
   "key_claims": [
@@ -202,7 +224,8 @@
     "The account explains lake house but not house lake; a syntactic head-modifier constraint may do so",
     "For male and female, the account appears to fail when applied to animals, plants or electronic connectors, where experiential overlap is small",
     "The appeal to experience-based attributes is a preliminary exploration",
-    "The 16 factors leave about 20% of variance unexplained"
+    "The 16 factors leave about 20% of variance unexplained",
+    "The paper does not require or propose that its macroscopic neural systems are self-contained modules (p. 5)"
   ],
   "open_points": [
     "Whether the per-attribute interaction values in Figure 14 average to the stated 3.26 for angry*boy; the figure prints no numbers",

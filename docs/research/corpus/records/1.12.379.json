@@ -230,6 +230,78 @@
    "figure": "Figure 16, p. 39",
    "shows": "Six contextual cueing conditions, fixation counts (not RTs) against data panels; caption groups (a) to (c) as spatial and (d) to (f) as object cueing",
    "inputs_printed": true
+  },
+  {
+   "name": "Suri and Schultz temporal-difference model with a shorter interval",
+   "figure": null,
+   "shows": "Learns only one fixed interstimulus interval; with a shorter one it predicts lasting depression of dopamine firing after primary reward, which the paper says the data do not show (text only, no run protocol)",
+   "inputs_printed": false
+  },
+  {
+   "name": "MOTIVATOR hypothalamic opposite cells",
+   "figure": null,
+   "shows": "Opponent and rebound properties of hypothalamic opposite cells, simulated by MOTIVATOR (Dranias et al., 2008; Grossberg et al., 2008); no run protocol",
+   "inputs_printed": false
+  },
+  {
+   "name": "CogEM risky choice",
+   "figure": null,
+   "shows": "Prospect Theory properties and preference reversals, by citation only (Grossberg and Gutowski, p. 11)",
+   "inputs_printed": false
+  },
+  {
+   "name": "Primacy Model",
+   "figure": null,
+   "shows": "Word and list length, phonological similarity and forward versus backward recall effects (Page and Norris, 1998), by citation; p. 22",
+   "inputs_printed": false
+  },
+  {
+   "name": "LIST PARSE free recall",
+   "figure": null,
+   "shows": "Immediate serial recall and immediate, delayed and continuous-distractor free recall, cited to earlier work (pp. 22 to 23, 28)",
+   "inputs_printed": false
+  },
+  {
+   "name": "SpaN numerical quantities",
+   "figure": null,
+   "shows": "Estimation and comparison of small numerical quantities through an ordered analogue number map (Grossberg and Repin, 2003), p. 29",
+   "inputs_printed": false
+  },
+  {
+   "name": "Real-time Masking Field chunk learning",
+   "figure": null,
+   "shows": "Variable-length list chunks of a Masking Field learned from item chunks held in working memory in real time (Kazerounian and Grossberg, 2014), p. 33",
+   "inputs_printed": false
+  },
+  {
+   "name": "Linguistic context effects",
+   "figure": null,
+   "shows": "Later linguistic context affecting the conscious perception of earlier items (Grossberg et al., 1997; Grossberg and Kazerounian, 2016), p. 34",
+   "inputs_printed": false
+  },
+  {
+   "name": "ART object and position trade-off in ITa",
+   "figure": null,
+   "shows": "Trade-off between object selectivity and positional tolerance in ITa (Grossberg et al., 2011), p. 38",
+   "inputs_printed": false
+  },
+  {
+   "name": "ARTSCAN Search Where-to-What learning",
+   "figure": null,
+   "shows": "Invariant object categories learned as the eyes freely scan a scene (Cao et al., 2011; Chang et al., 2014; Fazl et al., 2009; Foley et al., 2012), p. 38",
+   "inputs_printed": false
+  },
+  {
+   "name": "Gamma synchronisation across cortical stages",
+   "figure": null,
+   "shows": "Synchrony when a bottom-up target matches top-down priming (Grossberg and Versace, 2008), p. 41",
+   "inputs_printed": false
+  },
+  {
+   "name": "Motion models cited collectively",
+   "figure": null,
+   "shows": "3D FORMOTION, MODE, ViSTARS and SAC-SPEM for motion processing, motion decisions, navigation and target tracking, cited with no run protocol, p. 41",
+   "inputs_printed": false
   }
  ],
  "data_explained": [
@@ -304,6 +376,14 @@
   {
    "finding": "Underarousal in autism and ADHD and overarousal in schizophrenia, attributed to the gated dipole inverted-U",
    "source_cited": "none cited in the note's entry for Section 2.16; Baker et al. (2017) cited for underarousal"
+  },
+  {
+   "finding": "Pupil dilation with stored items and the P300 oddball response to rare targets",
+   "source_cited": "Kahneman and Beatty (1966); Unsworth and Robison (2015); Banquet and Grossberg (1987); Squires et al. (1975, 1976); Picton (1992)"
+  },
+  {
+   "finding": "A GABA antagonist applied to DLPFC raises overall cell activity; excess GABA-mediated inhibition after cortical impact injury in rats",
+   "source_cited": "Rao et al. (2000); Hoskison et al. (2009)"
   }
  ],
  "port": {
@@ -443,7 +523,7 @@
   },
   {
    "work": "Houghton (1990); Page and Norris (1998)",
-   "relation": "compares"
+   "relation": "uses"
   }
  ],
  "predecessor_needed_for_equations": [
@@ -514,13 +594,16 @@
   "learning: LTM Invariance Principle and Normalisation Rule are cited as proved in Grossberg (1973) (p. 28); the hemidisc learning laws are not printed"
  ],
  "note_quality": {
-  "verification_verdict": "No material error (Merge repair check: 42 of 43 statements correct, 0 wrong, 0 unsupported, 1 not located on the pages viewed; corrections none)",
+  "verification_verdict": "Codex reconciliation, second pass: 3 disagree rows, 2 note errors corrected (the Section 3.31 projection list and the ITa/ITp/V4 sentence) and W_iS corrected to an adaptive weight; no equation or value changed. Earlier merge repair check: 42 of 43 statements correct, 0 wrong, 1 not located on the pages viewed.",
   "sections_flagged_uncertain": [
    "Uncertain",
    "Phenomena and data: Asaad and Assad spelling",
    "Simulations: Figure 16 panel grouping",
    "Relations: Grossberg (1976a, 1976b, 1980) for ART not located on the pages viewed",
-   "Architecture: Section 6 citation on p. 16 unresolved"
+   "Architecture: Section 6 citation on p. 16 unresolved",
+   "Page views: pp. 11, 12, 18, 22, 28, 29 and 34 rest on the Codex record; the segment logs show text layer only",
+   "Simulations: Figure 16 panel outcomes taken from segment 3 as written",
+   "Uncertain: Figure 14 latencies read from the page image; the reference list prints Assad WF for the 2017 paper (p. 43)"
   ]
  }
 }

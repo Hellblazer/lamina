@@ -89,7 +89,7 @@
   "has_appendix_of_equations": true
  },
  "parameters": {
-  "printed_count": 4,
+  "printed_count": 5,
   "not_printed": [
    "K (LTM rate; order O(1) only)",
    "L (learning constant; L > 1 only)",
@@ -100,6 +100,7 @@
    "C_1",
    "epsilon (0 < epsilon << 1 only)",
    "M (F1 size) for Figs. 12 and 13",
+   "A_2, B_2, C_2 (layer-two membrane coefficients; constraint only)",
    "P",
    "Q"
   ],
@@ -168,7 +169,8 @@
    "Constants K, L, D_1, D_2, A_1, B_1, C_1 and epsilon have no printed value, only order or inequality constraints",
    "No numerical integration scheme, step size or solver is stated",
    "M and N for the Figs. 12 and 13 simulations are not stated",
-   "Input bit patterns of Figs. 6 to 9, 12 and 13 are shown as figures or described by overlaps only"
+   "Input bit patterns of Figs. 6 to 9, 12 and 13 are shown as figures or described by overlaps only",
+   "P and Q (vigilance numerator and denominator) have no printed sizes or values; eq. (23) uses only their ratio"
   ],
   "what_a_port_needs_from_elsewhere": [
    "Values for K, L, D_1, D_2, A_1, B_1, C_1 chosen inside the printed constraints (Table 1, PDF 36)",
@@ -255,11 +257,11 @@
  ],
  "open_points": [
   "The conjecture that each member of a cyclic list of n patterns gets direct access after at most n presentations is unproved in the pages read (PDF 47)",
-  "Labels not settled by the page: (39) on PDF 27, (81) on PDF 38, (112) on PDF 46, (122) on PDF 48; eq. (16) is cited but not displayed; (139) and (A15) are cited without display",
+  "Labels not settled by the page: (112) on PDF 46 and (122) on PDF 48; the R_j display on PDF 46 is cited as both (109) and (112); eq. (16) is cited but not displayed; (139) and (A15) are cited without display",
+  "Eq. (115) on PDF 46 and the converse comparison on PDF 50 (row 208) could not be read at the resolution used; both rows are left as the note has them",
   "Fig. 14d equilibrium (cited (A18)) is not transcribed",
   "Section 11 gives 15 categories in three presentations at rho 0.8 and two presentations at higher rho; both are kept",
-  "Fig. 6b and Fig. 9 node numbers and letter templates are read from figures at low resolution",
-  "Table 1 on PDF 36 was read from the page image; the text layer garbles it"
+  "Fig. 6b and Fig. 9 node numbers and letter templates are read from figures at low resolution"
  ],
  "lamina": [
   {
@@ -286,10 +288,10 @@
  "note_quality": {
   "verification_verdict": null,
   "sections_flagged_uncertain": [
-   "Verification: the note records no single verdict. Audits A and B, the merge check and two Codex reconciliation passes are logged; the second pass is partial and lists rows 185, 186, 195, 201, 209, 211, 213, 216, 217, 238, 239, the Parameters rows 262, 266, 268 to 270, the Port assessment rows, and 10 cannot-tell rows as not yet checked",
-   "Equations: labels (39), (81), (112), (122) and (A18) are open; the rows on pages not viewed rest on the text layer",
+   "Verification: the note records no single verdict. Audits A and B, the merge check and three Codex reconciliation passes are logged. The third pass covered its listed pages; rows 185 and 208 are cannot-tell, and the function g and the PDF 25 and 26 trace-strength displays were not added because those pages were not viewed",
+   "Equations: labels (112) and (122) are open, and (A18) is not transcribed; the rows on pages without an image view rest on the text layer",
    "Uncertain: labels cited in text but not displayed; Section 11 presentation count; Fig. 14d equilibrium",
-   "Port assessment: constants and method are stated as gaps, not verified against a page"
+   "Port assessment: constants and method are stated as gaps, not verified against a page; P and Q values are not printed"
   ]
  }
 }

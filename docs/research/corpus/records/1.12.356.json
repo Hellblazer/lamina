@@ -98,8 +98,8 @@
     },
     {
       "name": "multiple-scale self-similar chunks",
-      "what_it_does": "Named in the note's mechanism list; no further description on the pages the note records.",
-      "page": null
+      "what_it_does": "Chunk sizes share one parameter set up to scale: the parameters of one cell size are approximate multiples of those of the other sizes.",
+      "page": 18
     },
     {
       "name": "spectral-pitch resonance",
@@ -136,7 +136,9 @@
   "parameters": {
     "printed_count": 0,
     "not_printed": [
-      "all model parameters of ARTPHONE, ARTWORD, PHONET, SPINET and ARTSTREAM (no table and no values printed)"
+      "all model parameters of ARTPHONE, ARTWORD, PHONET, SPINET and ARTSTREAM (no table and no values printed)",
+      "resonance activation threshold (horizontal line in Figure 4, page 11), named without a value",
+      "masking-field cell-size parameters, given only as approximate multiples of one another (page 18)"
     ],
     "table_page": null
   },
@@ -149,8 +151,8 @@
     {
       "name": "ARTPHONE on Repp 1980 silent-interval data",
       "figure": "5 (model structure)",
-      "shows": "Category boundary shift with variable rate. The text says ARTPHONE simulated the Repp 1980 data; the figure is a structure diagram, not output.",
-      "inputs_printed": true
+      "shows": "Category boundary shift with variable rate. The text says ARTPHONE simulated the Repp 1980 data; the figure is a structure diagram, not output. The form of the model input is not stated (page 12).",
+      "inputs_printed": false
     },
     {
       "name": "ARTWORD on Repp et al. 1978 context effects",
@@ -325,6 +327,10 @@
     {
       "claim": "Auditory streaming and phonetic processing are distinct but use the same resonant dynamics (Section 11).",
       "page": null
+    },
+    {
+      "claim": "A future event can influence a past one if it occurs after the past event is registered and before it resonates and becomes conscious.",
+      "page": null
     }
   ],
   "limits_stated": [
@@ -335,12 +341,10 @@
   ],
   "open_points": [
     "Figure 6 prints one diagram without (a) or (b) labels, though the caption names two panels (page 19).",
-    "Figure 7 prints only panel (a); the caption refers to panel (a) only (page 21).",
     "The simulation outputs behind the claim that ARTWORD quantitatively simulates the Repp et al. (1978) data are not printed on any page.",
-    "The 'Top-Down' label on page 4 was not viewed; the note leaves its wording as written.",
-    "The catalog year is 2003; the text gives a September 2002 report date with revisions to June 2003.",
     "Page-view record conflict: the note's 28 page_view lines conflict with verify2's record of 2 pages viewed and 8 listed. Unresolved.",
-    "The Parameters paragraph says the only numbers are data values; the note records that 'only' is a scope word the paper does not use, and left it unchanged."
+    "The Parameters paragraph says the only numbers are data values; the note records that 'only' is a scope word the paper does not use, and left it unchanged.",
+    "The form of ARTPHONE's model input is not stated; the stimuli are described in words only (pages 9 and 12)."
   ],
   "lamina": [
     {

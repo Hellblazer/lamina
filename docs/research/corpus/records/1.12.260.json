@@ -28,7 +28,7 @@
   },
   "parameters": {
     "printed_count": 3,
-    "not_printed": ["n (input dimension)", "L (number of classes)", "alpha_a (choice)", "beta_a (learning rate)", "rho_a (ARTa vigilance)", "rho_ab (map-field vigilance, interval [0,1] only)", "sigma (envelope width, relation sigma ~ pi/omega only)", "match-tracking increase", "training and test image counts", "feature-vector dimension"],
+    "not_printed": ["n (input dimension)", "L (number of classes)", "alpha_a (choice)", "beta_a (learning rate)", "rho_a (ARTa vigilance)", "rho_ab (map-field vigilance, interval [0,1] only)", "sigma (envelope width, relation sigma ~ pi/omega only)", "match-tracking increase", "training and test image counts", "split procedure", "feature-vector dimension", "averaging over runs", "baseline ARTMAP input"],
     "table_page": null
   },
   "integration": {
@@ -83,7 +83,10 @@
     "Accuracy values are bar heights read from the figures and are approximate.",
     "The evolutionary-method comparison in the abstract has no counterpart in the body or on any page.",
     "Eq. 2.1 prints a stray prime after the squared term, and Eq. 4.5 prints beta_a twice in its second term; both are recorded as printed.",
-    "Figure 1 is cited for the orienting subsystem but does not appear in the paper."
+    "Figure 1 is cited for the orienting subsystem but does not appear in the paper.",
+    "N_a is assigned to F2b and used for F2a on p. 5, and the map-field size is given as equal to F2b.",
+    "Initial weight values and the ARTb and map-field learning equations are not printed.",
+    "Gain1 and Gain2 are named on p. 3 with no values, and the F2 inactive and inhibited states on p. 3 are not given a value or equation."
   ],
   "lamina": [
     "match: the choice function, vigilance test, search and inhibition, map-field test and match tracking are the ART search and reset the paper describes (p. 5).",

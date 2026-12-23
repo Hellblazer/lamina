@@ -132,7 +132,7 @@
   "has_appendix_of_equations": true
  },
  "parameters": {
-  "printed_count": 5,
+  "printed_count": 6,
   "not_printed": [
    "A",
    "A_i",
@@ -154,11 +154,13 @@
    "V",
    "a",
    "b",
+   "w_j",
+   "W",
+   "g (increment of Equation 3)",
    "n",
    "F",
    "G",
    "H",
-   "J",
    "K",
    "L",
    "M (only the inequality M >= mu_1 is printed)",
@@ -166,7 +168,6 @@
    "P (appendix)",
    "Q",
    "R",
-   "h",
    "F_i",
    "x^(1)",
    "mu_i",
@@ -234,7 +235,7 @@
  "port": {
   "verdict": "partly",
   "blockers": [
-   "No general numeric value is printed for any named constant; only P_ij = 1, phi_0 = 1, M >= mu_1, and TMS about 4 and IMS about 7 as a typical choice are given.",
+   "No general numeric value is printed for any named constant; only P_ij = 1, phi_0 = 1, M >= mu_1, the normalization of v_0's total activity to 1 (p. 51), and TMS about 4 and IMS about 7 as a typical choice are given.",
    "No numerical method, integrator or step size is printed on any page.",
    "No closed form for h (Equations 8 and 41).",
    "No match test, reset signal or orienting-subsystem gain equation; matching and reset are described in words only.",
@@ -376,7 +377,7 @@
   "learning": "Outstar factorization, instar chunking, LTM invariance (Equations 46, 47) and the gated LTM laws (Equations 37, 40)."
  },
  "note_quality": {
-  "verification_verdict": "The note has no single verdict line. It records Audit A (36 pages re-viewed, 10 changes), Audit B (3 corrections, 0 equation doubts), an equation reconciliation (1 row changed), a Codex reconciliation (11 rows corrected) and a merge repair check (0 material errors).",
+  "verification_verdict": "The note has no single verdict line. It records Audit A (36 pages re-viewed, 10 changes), Audit B (3 corrections, 0 equation doubts), an equation reconciliation (1 row changed), a Codex reconciliation (11 rows corrected), a merge repair check (0 material errors) and a second Codex reconciliation (4 rows corrected, all material to Parameters and Port).",
   "sections_flagged_uncertain": [
    "Uncertain: Equation 18 and 20 exponent",
    "Uncertain: Equations 15, 16, 35, 43 absent",
@@ -387,7 +388,8 @@
    "Uncertain: appendix A6 superscripts",
    "Uncertain: book year and publisher",
    "Uncertain: Section XLV symbols from Equations 54 and 56",
-   "Absence claims rest on pages 1 to 99; audit A re-viewed 36 of them"
+   "Absence claims rest on pages 1 to 99; audit A re-viewed 36 of them",
+   "Not confirmed on the page in the second Codex pass: Equation 18 (p. 21), the Figure 6.13 display count, the year on p. 1, the absence of labels 15, 16, 35 and 43, and the A1 to A4 displays (p. 97)"
   ]
  },
  "verdict_note": "The chapter prints its own embedding-field equations (6, 7, 9, 10, 22 to 23, 29 to 33, 47 to 56, A1 to A12), so kind stays model; but it reports no simulations of its own, and no general constant value or numerical method is printed on any page (Parameters section; p. 45 leaves a, b, n unvalued, p. 88 leaves the masking coefficients unprinted), so verdict stays partly."
