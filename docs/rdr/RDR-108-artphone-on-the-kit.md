@@ -99,8 +99,8 @@ Runge-Kutta step of 0.01 time units; the scripts are session scratch and the num
    such time, else 0 (eq 10). page_view: Grossberg, Boardman and Cohen 1997 p. 490 and p. 491
 2. Verified (page view). The parameters of Fig. 10 are alpha 0.5, beta 1, gamma 0.1, delta 0.28, zeta 0.1,
    lambda 0.1, mu 2, with the gain fixed at 1.1. Those of Fig. 7 are alpha 0.5, beta 1, gamma 0.097, delta 0.28,
-   kappa 100, chi 1, phi 5e-4, eta 6, tau 350, nu 0.005, zeta 0.11, lambda 0.1, mu 2.2, sigma 0.06, theta 0.22. The
-   captions of Figs. 12 and 13 print only theta = 0.2. No page prints the input amplitude or epsilon; the pulse drawn
+   kappa 100, chi 1, phi 5e-4, eta 6, tau 350, nu 0.005, zeta 0.11, lambda 0.1, mu 2.2, sigma 0.06, theta 0.22. Fig. 12's
+   caption prints only theta = 0.2 and Fig. 13's prints no constant. No page prints the input amplitude or epsilon; the pulse drawn
    in Figs. 10, 12 and 13 reaches 0.1 on the activation axis. Every input lasts 30 ms.
    page_view: Grossberg, Boardman and Cohen 1997 p. 488, p. 492, p. 493, p. 494 and p. 495
 3. Verified (source). Every term of finding 1 is an existing kit part, so the build needs no kit change. The item
@@ -112,20 +112,35 @@ Runge-Kutta step of 0.01 time units; the scripts are session scratch and the num
    gain term and a gated rate estimator) are these compositions. page_view: Grossberg, Boardman and Cohen 1997 p. 490
 4. Verified (spike). One model time unit is 10 ms. The paper says only that the Runge-Kutta step was 0.1, with no
    unit, while its figures and tau are in milliseconds. With the Fig. 10 parameters, a 30 ms pulse of 0.1 and one unit
-   taken as 10 ms, the integration gives the figure: w is 0.163 when the input ends, dips to 0.138 at 45 ms, and peaks
-   at 0.243 at 133 ms; u peaks at 0.277 at 148 ms and is above 0.2 from 104 to 209 ms; z_jw falls to 0.767 at 176 ms
-   and z_ju to 0.432 at 189 ms. Read off the figure, the same landmarks are about 0.155; a boost the text puts at
-   about 40 ms; 0.255 near 145 ms; 0.27 near 150 ms; 95 to 200 ms; 0.785 near 170 ms; 0.455 near 185 ms. With one unit
-   taken as 1 ms nothing matches: w reaches 0.286, u peaks at 0.367 after 9 ms and there is no dip. The step of 0.1 is
-   then 1 ms, and nu = 0.005 is a time constant of 2 s, which agrees with the estimate's rise over the first seconds
-   of Fig. 16A. page_view: Grossberg, Boardman and Cohen 1997 p. 492 and p. 497
-5. Verified (spike). At the same unit and the Fig. 10 parameters with kappa 100, the two-input figures come out. Two
-   pulses to one item, the second from 225 ms (onset read off Fig. 12, uncertain by about 25 ms), give u peaks of
-   0.277 at 148 ms and 0.263 at 265 ms with a trough of 0.171 between them: two responses above theta = 0.2 separated
-   by one below it. A pulse to item 1 and then to item 2 from 85 ms (Fig. 13) gives a first chunk that peaks at 0.148,
-   below theta, and a second that peaks at 0.276 at 235 ms; the figure shows about 0.155 and about 0.285 near 235 ms.
-   The single response's times above theta move with the gain: 104 to 209 ms at g 1.1, 71 to 171 ms at g 1.2, and
-   never above theta at g 1.0. page_view: Grossberg, Boardman and Cohen 1997 p. 494 and p. 495
+   taken as 10 ms, the integration gives the figure. The table has the integration beside the figure as measured from
+   a 220 dpi render of the page. With one unit taken as 1 ms nothing matches: w reaches 0.286, u peaks at 0.367 after
+   9 ms and there is no dip. The step of 0.1 is then 1 ms, and nu = 0.005 is a time constant of 2 s, which agrees
+   with the estimate's rise over the first seconds of Fig. 16A. The response is sensitive to the pulse's length (one
+   extra step of 0.1 ms moves the times by about 2 ms), so pulse edges are whole step counts. An earlier
+   reproduction (T2 `dyad/resonance-inv2-artphone-repro-1`, 2026-12-21) also found no match at the millisecond
+   reading and had 10 ms with amplitude 0.1 among its reproducing readings.
+   page_view: Grossberg, Boardman and Cohen 1997 p. 492 and p. 497
+
+   | Fig. 10 landmark | Integration | Figure |
+   | --- | --- | --- |
+   | w when the input ends | 0.162 | 0.162 |
+   | w dip | 0.138 at 45 ms | 0.137 at 44 ms |
+   | w peak | 0.242 at 134 ms | 0.242 at 133 ms |
+   | u peak | 0.276 at 150 ms | 0.276 at 147 ms |
+   | u rises through 0.2 | 106 ms | 104 ms |
+   | u falls through 0.2 | 211 ms | 208 ms |
+   | z_jw minimum | 0.767 at 178 ms | 0.766 at 177 ms |
+   | z_ju minimum | 0.433 at 191 ms | 0.434 at 189 ms |
+
+5. Verified (spike). At the same unit and the Fig. 10 parameters with kappa 100, the two-input figures come out. In
+   Fig. 12 the second pulse to the same item runs from 230 to 260 ms; the integration gives u peaks of 0.276 at
+   150 ms and 0.262 at 270 ms with a trough of 0.166 at 233 ms: two responses above theta = 0.2 separated by one below
+   it. In Fig. 13 the pulse to item 2 runs from 90 to 120 ms; the first chunk peaks at 0.156 at 90 ms, below 0.2, and
+   the second at 0.276 at 240 ms; the figure shows about 0.157 at 90 ms and about 0.277 at 240 ms. With the Fig. 10
+   set the response exists only above a gain between 1.055 and 1.06: u peaks at 0.070 at g 1.05 and at 0.255 at g
+   1.06. With the set of Fig. 15 (gamma 0.097, theta 0.22, the rest as Fig. 10) u crosses 0.22 at 142 and 232 ms at
+   g 1.02, 113 and 203 ms at 1.05, 90 and 180 ms at 1.1, 77 and 166 ms at 1.15, 68 and 155 ms at 1.2, and peaks at
+   0.071 at g 1.0. page_view: Grossberg, Boardman and Cohen 1997 p. 494, p. 495 and p. 496
 6. Verified (page view). The Repp simulations run eight series of 100 trials for each of six distributions, after 10
    warm-up trials that alternate the shortest and longest silence. A cluster is a pulse to item 1 and then to item 2;
    a geminate is two pulses to item 1. Cluster silences are 15 to 115 ms in steps of 10 and geminate silences 115 to
@@ -138,7 +153,16 @@ Runge-Kutta step of 0.01 time units; the scripts are session scratch and the num
 7. Documented (arithmetic, not a run). The amplitude 0.1 agrees with the paper's own fit of the rate estimate,
    `r(s) = 1.9 exp(-s / 256) + 1.25` (eq 11, p. 491). The mean input over an open window divided by nu is
    0.1 x 60 / (60 + s + 350) / 0.005, which is 2.53 at s = 65 ms and 1.92 at s = 215 ms; the fit gives 2.72 and 2.07.
-   Through eq 2 those are gains of about 1.20 and 1.04.
+   Through eq 2 the mean-input values are gains of about 1.13 and 1.03, and the fit's values about 1.20 and 1.04. The
+   geminate series therefore run close to the gain below which there is no response, so the amplitude of OR-3 can
+   change their results.
+8. Verified (spike). The detection rule as read in OR-8 cannot reach the levels of the paper's simulated curves. With
+   the Fig. 7 parameters and no noise, a geminate at the longest silence (315 ms) has peaks of 0.266 and 0.264 and a
+   trough of 0.081 at g 1.03; the product of the three normal probabilities at sigma 0.06 and theta 0.22 is 0.59, and
+   0.62 at g 1.1. A cluster at its longest silence (115 ms) has two peaks of 0.281 at g 1.1 and 0.296 at g 1.2, which
+   give 0.72 and 0.81. Those products are upper bounds on the two-stop proportion under OR-8. The gate critique reads
+   the simulated curves of Fig. 8 as ending near 73 to 78 percent for geminates and 88 to 95 percent for clusters.
+   page_view: Grossberg, Boardman and Cohen 1997 p. 488 and p. 489
 
 ### Critical Assumptions
 
@@ -146,8 +170,9 @@ Runge-Kutta step of 0.01 time units; the scripts are session scratch and the num
   supports it; it stays an open reading (OR-4).
 - [ ] The explicit Euler step at dt = 0.005 units reproduces the Runge-Kutta reference. Checked in Phase 2 by a
   reference integrator in the test and by halving the step.
-- [ ] The detection rule as read in finding 6 is what produced Fig. 7. The paper gives it in prose only. Phase 3 is
-  the check, and a miss there is reported, not tuned away.
+- [ ] The detection rule as read in OR-8 is one the paper's prose allows. Finding 8 shows it cannot reach the levels
+  of Fig. 7, so the paper's noise entered differently in some way its prose does not give. Phase 3 scores order and
+  position and reports levels; a miss there is reported, not tuned away.
 
 ## Proposed Solution
 
@@ -175,7 +200,9 @@ inputs and one window channel that carries w(t) of eq 10.
 | fixed gain (Figs. 10 to 13) | the same `RateGate` with bias g and slope 0 |
 
 `ArtphoneParams` is a record of the printed constants with factories for the Fig. 10 and Fig. 7 sets. `ArtphoneCircuit`
-builds the module and exposes the state. `ArtphoneProtocol` holds what is not an equation of the network: the pulse
+builds the module and exposes the state. The item layer lists the z_jw gate and the chunk layer the z_ju gate. The
+three totals for r^2, r^4 and r^6 are declared in that order, after the input total. A trial reset sets w and u to 0
+and both gates to 1 and leaves r as it is; a series reset also sets r to 0. `ArtphoneProtocol` holds what is not an equation of the network: the pulse
 schedule, the window of eq 10, the trial series of Fig. 3, and the detection rule. The exponent eta is built for the
 printed value 6 only; another value is refused.
 
@@ -187,13 +214,15 @@ printed value 6 only; another value is refused.
   Euler step at dt = 0.005 units, checked against a Runge-Kutta reference and by halving.
 - OR-3. Input amplitude 0.1, read off the pulse drawn in Figs. 10, 12 and 13 and consistent with eq 11 (finding 7).
   Epsilon is any value above 0 and at most the amplitude; with rectangular pulses only the comparison matters.
+  Pulse edges and silences are whole numbers of steps.
 - OR-4. Figs. 12 and 13 use the Fig. 10 parameters with kappa = 100 and gain 1.1. Pulse onsets are read off the
-  figures: 225 ms in Fig. 12 and 85 ms in Fig. 13.
+  figures: 230 ms in Fig. 12 and 90 ms in Fig. 13.
 - OR-5. Names. The prose of p. 491 calls z_ju the bottom-up transmitter once; eqs 3 to 5 make z_jw the gate on the
   item's signal and z_ju the gate on the chunk's. The equations are followed. The prose of p. 490 says an item
   excites its chunk above "threshold alpha"; the formula has gamma, and gamma is used.
 - OR-6. Trial series. Fig. 3 draws about 9 presentations of each of 11 silences for no anchor, and 30 of the anchor
-  value with 10 of each of the other seven for the anchored series. Trials are drawn at random with those weights.
+  value with 10 of each of the other seven for the anchored series, which use the 8 shortest (low anchor) or the 8
+  longest (high anchor) silences. Trials are drawn at random with those weights.
   Warm-up trials alternate the shortest and longest silence of the series being run.
 - OR-7. Trial length. The paper stops a trial when the response has fallen below threshold and sets r to the value it
   would have at the window's close. The build runs each trial to the window's close, which the paper states is the
@@ -202,14 +231,18 @@ printed value 6 only; another value is refused.
   standard deviation sigma is compared with theta. After a detected maximum of a chunk, its next local minimum is a
   decision too, and a later maximum of that chunk can be detected only if the minimum plus its draw was below theta.
   A trial is a two-stop trial when two responses are detected. Noise comes from `java.util.Random` with fixed seeds.
+  Under this reading the two-stop proportion is bounded as finding 8 gives (about 0.6 for a geminate and 0.7 to 0.8
+  for a cluster at the longest silences), below the paper's curves. How the paper's noise entered is not on the page,
+  and no other reading is tried here.
 - OR-9. Boundary. The boundary of a curve is the silence at which the two-stop proportion, linearly interpolated
-  between tested silences, first reaches 50 percent.
+  between tested silences, first reaches 50 percent. A curve that never reaches 50 percent has no boundary.
 
 ### Existing Infrastructure Audit
 
 `cortical.store.StoreCircuit` is the model for the assembly and its stepping. `cortical.kg14` shows habituative gates
 and gated terms in use. `CorticalStructureTest` will scan the new package. `JunctionStructureTest.CIRCUITS` lists
-neither `store` nor `artphone`; this RDR leaves that list as it is.
+neither `store` nor `artphone`; this RDR leaves that list as it is, since extending it is a change to a shared test
+that no step here needs.
 
 ### Decision Rationale
 
@@ -255,7 +288,8 @@ depends on its input history. The time unit becomes a recorded reading that the 
 
 The psychometric functions depend on a detection rule the paper gives in prose. A miss in Phase 3 is possible and
 would be reported with the measured curves; Phases 1 and 2 stand without it. The largest rate is about
-g (alpha + kappa x 0.1), near 16 per unit, so dt = 0.005 keeps rate times dt under 0.1; `RateCheck` guards the step.
+g (alpha + kappa x 0.1), near 16 per unit, so dt = 0.005 keeps rate times dt under 0.1. `RateCheck` is off unless
+`-Dlamina.cortical.rateCheck=true`; the Step 3 run is made once with it on and the result recorded on the bead.
 
 ### Failure Modes
 
@@ -284,10 +318,18 @@ equation, figure or open reading.
 
 `ArtphoneCircuitBuildTest`: one Euler step of the production circuit equals the printed right-hand sides of eqs 1, 3,
 4, 5 and 9, computed in the test in float, from 200 random states with two items, at the Fig. 7 parameters, with
-inputs on, off and mixed and the window open and closed. Tolerance 1e-6 of the sum of the absolute terms of each
-right-hand side. Batch members with different inputs equal single runs exactly. The test must fail when the two gates
-are swapped, when the surround includes the cell's own input, and when the gain is left out of either layer; each is
-checked once by hand and recorded on the bead.
+inputs on, off and mixed and the window open and closed. Activities and gates are drawn in [0, 1] and r in
+[1.5, 3.5], so the gain runs from about 1.01 to 1.9. The step is dt = 0.05, and the new state x' is compared with
+x + dt f: the difference is at most 1e-6 of |x| + dt times the sum of the absolute terms of f. Batch members with
+different inputs equal single runs exactly. The test must fail when the two gates are swapped, when the surround
+includes the cell's own input, when the gain is left out of either layer, and when r^4 or r^2 stands in for r^6;
+each is checked once by hand and recorded on the bead.
+
+#### Step 2b: Protocol window test
+
+`ArtphoneProtocolTest`: for a schedule of two pulses 500 ms apart with tau = 350 ms, the window channel is 1 while a
+pulse is on and for 350 ms after it ends, 0 from then until the next pulse starts, and 1 again from there. No Repp
+trial closes the window (the longest silence is 315 ms), so this is the only test of eq 10 in the protocol.
 
 ### Phase 2: Deterministic figures at fixed gain
 
@@ -302,18 +344,20 @@ bounds of the production run at dt = 0.0025.
 
 #### Step 4: Fig. 10
 
-The seven landmarks of finding 4 are within 0.03 in value and 15 ms in time of the values read off the figure.
+Each row of the table in finding 4 from the production circuit is within 0.008 in value and 5 ms in time of the
+figure column. The value when the input ends is scored at 30 ms and has no time of its own.
 
 #### Step 5: Fig. 12 and Fig. 13
 
-Fig. 12 (OR-4): the chunk has exactly two local maxima above 0.2 and the minimum between them is below 0.2. Fig. 13:
-the first chunk's maximum is below 0.2 and the second chunk's is above it, and within 0.03 of 0.285 and 15 ms of
-235 ms.
+Fig. 12, second pulse from 230 to 260 ms (OR-4): the chunk has exactly two local maxima above 0.2 and the minimum
+between them is below 0.2. Fig. 13, pulse to item 2 from 90 to 120 ms: the first chunk's maximum is below 0.2 and
+within 0.008 of 0.157; the second chunk's is within 0.008 of 0.277 and 5 ms of 240 ms.
 
 #### Step 6: Gain
 
-For the single phone at g = 1.05, 1.1, 1.15 and 1.2, the time u first exceeds 0.2 and the time it falls back both
-decrease as g rises. At g = 1.0 u stays below 0.2.
+With the set of Fig. 15 (gamma 0.097, theta 0.22, the rest as Fig. 10) and the single phone at g = 1.05, 1.1, 1.15
+and 1.2, the time u first exceeds 0.22 and the time it falls back both decrease as g rises. At g = 1.0 u stays below
+0.22. The curves of Fig. 15 themselves are not a target.
 
 ### Phase 3: Rate estimator and psychometric functions
 
@@ -330,9 +374,10 @@ percent of `1.9 exp(-s / 256) + 1.25`, with s the mean silence of the trials run
 With the boundary of OR-9 on the proportions pooled over the eight series: within the cluster curves and within the
 geminate curves the boundaries are ordered low anchor, no anchor, high anchor; the no-anchor geminate boundary minus
 the no-anchor cluster boundary is between 120 and 180 ms; the no-anchor cluster boundary is between 30 and 80 ms and
-the no-anchor geminate boundary between 190 and 240 ms, the ranges the simulated curves of Fig. 7 cross 50 percent
-in. Every curve rises from below 25 percent at its shortest silence to above 75 percent at its longest. The error
-against Repp's data is not scored.
+the no-anchor geminate boundary between 190 and 240 ms. Every curve's proportion at its longest silence is above its
+proportion at its shortest. The levels of the curves are reported and not scored: finding 8 bounds them below the
+paper's. A curve with no boundary (OR-9) makes each target that needs its boundary a recorded miss. The error against
+Repp's data is not scored.
 
 A miss in Step 7 or 8 is recorded on the docs page with the measured values. No constant is changed to remove it.
 
@@ -345,8 +390,9 @@ the README package table; an entry in `docs/README.md`; a line in the site nav.
 
 ### Day 2 Operations
 
-None. The tests run in the default build; if Phase 3 takes more than a few seconds it is tagged slow and the docs page
-names the run that protects it.
+None. The tests run in the default build. If Phase 3 takes more than a few seconds it is tagged slow, and the run
+that protects it is `./mvnw test -Dtest=ArtphoneReppTest -Dsurefire.excludedGroups=none` through `lab-remote`, made
+before the docs page is written and at any later change to `cortical.artphone`.
 
 ### New Dependencies
 
@@ -358,8 +404,9 @@ None.
 - Scenario: single phone at gain 1.1. Verify: Fig. 10 landmarks, reference agreement, step halving (Steps 3, 4).
 - Scenario: two pulses to one item. Verify: two responses above threshold with a gap below it (Step 5).
 - Scenario: pulses to two items. Verify: first chunk never reaches threshold, second does (Step 5).
-- Scenario: gain sweep. Verify: onset and offset fall as gain rises; no response at gain 1 (Step 6).
-- Scenario: six Repp series. Verify: rate estimate against eq 11; boundary order, gap and levels (Steps 7, 8).
+- Scenario: gain sweep at the Fig. 15 set. Verify: onset and offset fall as gain rises; no response at gain 1 (Step 6).
+- Scenario: two pulses 500 ms apart. Verify: the window closes 350 ms after the first and reopens (Step 2b).
+- Scenario: six Repp series. Verify: rate estimate against eq 11; boundary order, gap and position (Steps 7, 8).
 
 ## Validation
 
@@ -383,7 +430,7 @@ every place it appears.
 
 ### Assumption Verification
 
-The three critical assumptions are each tied to a step that tests them (Steps 3, 5 and 8).
+The first two critical assumptions are each tied to a step that tests them (Steps 5 and 3). The third is answered by finding 8: the levels are not a target.
 
 #### API Verification
 
@@ -397,8 +444,8 @@ The three critical assumptions are each tied to a step that tests them (Steps 3,
 
 ### Scope Verification
 
-In scope: eqs 1 to 6, 9 and 10, Figs. 10, 12, 13 and 7. Out of scope: the orienting subsystem, Figs. 11, 14, 15 and
-18 as targets, the error against Repp's data, list chunks longer than one item.
+In scope: eqs 1 to 6, 9 and 10, Figs. 10, 12, 13 and 7, and the parameter set of Fig. 15. Out of scope: the orienting
+subsystem, Figs. 11, 14 and 18 and the curves of Fig. 15 as targets, the levels of the Fig. 7 curves, the error against Repp's data, list chunks longer than one item.
 
 ### Cross-Cutting Concerns
 
