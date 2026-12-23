@@ -114,7 +114,7 @@ Slides carry no equation numbers, so the label is the slide number and the displ
 | s44-a | Shunting ON-centre off-surround with hyperpolarization constant | dx_i/dt = -A x_i + (B - x_i) I_i - (x_i + C) sum_{k != i} I_k | C hyperpolarization constant | 22 |
 | s44-b | Membrane equation | C dV/dt = (V+ - V) g+ + (V- - V) g- + (V^P - V) g^P | V membrane potential; g+, g-, g^P conductances | 22 |
 | s44-c | Mapping of membrane terms to shunting terms | V+ -> B; C -> 1; V- -> C; V^P -> 0; g^P -> A; g+ -> I_i; g- -> sum_{k != i} I_k | Symbol C used both as capacitance and as hyperpolarization constant | 22 |
-| s45-a | Weber-Fechner form | x = I/(A + J), with I the centre and J the background | I centre input; J background | 23 |
+| s45-a | Weber-Fechner form | I/(A + J), with no left-hand side printed; I the centre and J the background | I centre input; J background | 23 |
 | s46-a | Log-coordinate definitions | K = ln(I_i); I_i = e^K; J = sum_{k != i} I_k | K log intensity | 23 |
 | s46-b | Log-coordinate equilibrium | x_i(K, J) = B e^K / (A + e^K + J) | | 23 |
 | s46-c | Shift property | x(K + S, J1) = x(K, J2); S = ln((A + J1)/(A + J2)) | S size of shift | 23 |

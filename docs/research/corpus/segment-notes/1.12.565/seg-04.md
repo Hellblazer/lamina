@@ -113,7 +113,7 @@ Columns: label as printed | what it defines | equation transcribed from the imag
 | 67 | unl., p. 643 | reparametrised system (new time) | x' = tau(theta) cos theta; y' = tau(theta) sin theta; theta' = (Delta g) d*(theta) + ( (g_yy - g_xx) (1/2) sin 2 theta + g_xy cos 2 theta ) d_g(theta) | | 67 |
 | 68 | unl., p. 643 | the two zones | space-like: tau(theta) < 0; time-like: tau(theta) > 0 (the text layer shows a garbled sign; the image is read here) | | 67 |
 | 69 | unl., p. 643 | E_infinity when nu_infinity = 0 | E_infinity = - int (dg/dn)^2 ds | | 67 |
-| 70 | unl., p. 645 | Neumann problem (*) | Delta f = mu^2 (f - g) in Omega; (df/dn) = 0 on dOmega | mu, g | 69 |
+| 70 | unl., p. 644 | Neumann problem (*) | Delta f = mu^2 (f - g) in Omega; (df/dn) = 0 on dOmega | mu, g | 68 |
 | 72 | (**) App. 1 B | weak form | int int_Omega (grad phi . grad f) dx dy + mu^2 int int phi f dx dy = mu^2 int int phi g dx dy for all phi in W^1_2(Omega) | phi | 69 |
 | 73 | unl., App. 1 B | energy | E(f) = int int \|grad f\|^2 dx dy + mu^2 int int (f - g)^2 dx dy | | 69 |
 | 74 | unl., App. 1 D | truncations | f_1 = max(f, min_Omega g); f_2 = min(f_1, max_Omega g) | | 69 |
