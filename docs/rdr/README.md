@@ -23,3 +23,4 @@ Status and close date are the frontmatter's. For a closed RDR the outcome is the
 | [RDR-104](RDR-104-linear-learning-gate-for-the-instar-and-outstar-laws.md) | Linear learning gate for the instar and outstar laws | Closed | | Draft; no decision yet. | none yet |
 | [RDR-105](RDR-105-additive-inhibition-on-a-shunted-cell.md) | Additive inhibition on a shunted cell | Closed | | Draft; no decision yet. | none yet |
 | [RDR-106](RDR-106-audited-results-for-the-ledger.md) | Audited results for the ledger | Accepted | | Draft; no decision yet. | none yet |
+| [RDR-107](RDR-107-store-working-memory-on-the-kit.md) | STORE working memory on the kit | Draft | | Draft; no decision yet. | none yet |
