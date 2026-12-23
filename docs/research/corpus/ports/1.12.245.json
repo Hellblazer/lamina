@@ -1,0 +1,177 @@
+{
+  "tumbler": "1.12.245",
+  "headline": "Boston image run of the ARTMAP rule procedure: the rule graph of Fig. 3, built from the test-strip predictions of the default ARTMAP network, with all correct rules and three levels. The figure prints 15 arrow confidences.",
+  "headline_page": "PDF p. 4 (Fig. 3 and Section III.B text on the same page); abstract on PDF p. 1 names the image example as the illustration",
+  "headline_changed": true,
+  "headline_note": "ports/1.12.245.json did not exist when this check ran, so there was no prior headline to compare. The headline is the Fig. 3 rule graph, which the abstract (p. 1) and the Fig. 3 caption (p. 4) both present as the result.",
+  "has_simulation": true,
+  "page_checked": true,
+  "equations_complete": false,
+  "state_variables": 3,
+  "quantitative_target": true,
+  "missing_total": 19,
+  "missing_constants": 6,
+  "missing_functions_or_kernels": 7,
+  "missing_inputs": 3,
+  "missing_initial_conditions": 1,
+  "missing_numerical_procedure": 2,
+  "resolved_by_held": 12,
+  "named_source_not_held": 0,
+  "no_source": 7,
+  "printed_items": 16,
+  "one_line": "Boston image protocol: default ARTMAP trained on two strips, rule procedure on the test strip, giving the Fig. 3 graph with 15 printed arrow confidences (p. 4). The network's equations and parameters come from held 1.89.24 (default ARTMAP) and the training cap from held 1.12.263; 7 items have no source, among them the feature vector, the pixel label map, the strip bounds, the equivalence-removal orientation (the paper's Step 2 and Step 3 disagree) and the tie rules.",
+  "items": [
+    {
+      "item": "Choice parameter alpha (default 0.01; limit 0+) in T_j and the search threshold alpha M",
+      "class": "constant",
+      "page": 3,
+      "status": "resolved_by_held",
+      "source": "1.89.24 (Carpenter 2003, Default ARTMAP; the IJCNN paper cites it as [4] for the network)",
+      "where": "1.89.24 Table II, PDF p. 3: alpha = 0.01"
+    },
+    {
+      "item": "Learning fraction beta (fast learning, beta = 1.0)",
+      "class": "constant",
+      "page": 3,
+      "status": "resolved_by_held",
+      "source": "1.89.24 (default ARTMAP)",
+      "where": "1.89.24 Table II, PDF p. 3: beta = 1.0; step B.11, PDF p. 5"
+    },
+    {
+      "item": "Match-tracking parameter epsilon (default -0.001)",
+      "class": "constant",
+      "page": 3,
+      "status": "resolved_by_held",
+      "source": "1.89.24 (default ARTMAP)",
+      "where": "1.89.24 Table II, PDF p. 3: epsilon = -0.001; step B.9.d, PDF p. 5"
+    },
+    {
+      "item": "Training epochs E (one pass)",
+      "class": "constant",
+      "page": 3,
+      "status": "resolved_by_held",
+      "source": "1.89.24 (default ARTMAP)",
+      "where": "1.89.24 Table II, PDF p. 3: E = 1; prose says single-epoch training"
+    },
+    {
+      "item": "Increased-gradient CAM power p (default 1.0) in the distributed test code",
+      "class": "constant",
+      "page": 3,
+      "status": "resolved_by_held",
+      "source": "1.89.24 (default ARTMAP)",
+      "where": "1.89.24 Table II, PDF p. 3: p = 1.0; step C.6.b, PDF p. 5"
+    },
+    {
+      "item": "Output-label cap of 250 pixels per class in training, with each pixel associated with each of its labels in random order",
+      "class": "constant",
+      "page": 3,
+      "status": "resolved_by_held",
+      "source": "1.12.263 (Carpenter, Martens and Ogas 2005; the IJCNN paper cites it as [7] for the prescribed training protocols, PDF p. 3)",
+      "where": "1.12.263 Sec. 4.1, PDF p. 4: cap set to 250 per class; early in training each pixel is associated with each output label in random order"
+    },
+    {
+      "item": "Choice signal T_j = |A and w_j| + (1 - alpha)(M - |w_j|); IJCNN Fig. 2 prints only the symbol T_j",
+      "class": "function-or-kernel",
+      "page": 3,
+      "status": "resolved_by_held",
+      "source": "1.89.24 (default ARTMAP)",
+      "where": "1.89.24 step B.7 (and C.4), PDF p. 5"
+    },
+    {
+      "item": "Match tracking after a wrong prediction: rho set to |A and w_J| / M + epsilon, which lets the code reset in the IJCNN criterion |A and w_J| < rho M",
+      "class": "function-or-kernel",
+      "page": 3,
+      "status": "resolved_by_held",
+      "source": "1.89.24 (default ARTMAP)",
+      "where": "1.89.24 step B.9.d, PDF p. 5; the reset inequality itself is printed in IJCNN Fig. 2 (p. 3)"
+    },
+    {
+      "item": "Fast-learning weight law w_J new = beta (A and w_J old) + (1 - beta) w_J old",
+      "class": "function-or-kernel",
+      "page": 3,
+      "status": "resolved_by_held",
+      "source": "1.89.24 (default ARTMAP)",
+      "where": "1.89.24 step B.11, PDF p. 5; IJCNN p. 3 prints only the fast-learning condition w_ij = w_ji"
+    },
+    {
+      "item": "Distributed test code y_j = [1/(M - T_j)]^p / sum over lambda in Lambda of [1/(M - T_lambda)]^p, with Lambda = {l: T_l > alpha M} and the exact-match branch when Lambda' is non-empty",
+      "class": "function-or-kernel",
+      "page": 3,
+      "status": "resolved_by_held",
+      "source": "1.89.24 (default ARTMAP)",
+      "where": "1.89.24 steps C.5 and C.6.b, PDF p. 5"
+    },
+    {
+      "item": "Net signal sigma_k = sum over j of W_jk y_j (closed form; IJCNN prints the symbol sigma_k on p. 3 only)",
+      "class": "function-or-kernel",
+      "page": 3,
+      "status": "resolved_by_held",
+      "source": "1.89.24 (default ARTMAP)",
+      "where": "1.89.24 steps B.9.b and C.7, PDF p. 5"
+    },
+    {
+      "item": "Which class is dropped when two classes are equivalent: the IJCNN prose says the class predicted by fewer pixels is ignored, but Step 2 orders #(x) >= #(y) and Step 3 removes every pair that includes x",
+      "class": "function-or-kernel",
+      "page": 4,
+      "status": "no_source",
+      "source": "none named by the IJCNN paper for Steps 2 and 3; 1.12.263 Step 3 (PDF p. 6) gives the opposite orientation, removing pairs that include x where #(x) <= #(y)",
+      "where": "IJCNN p. 4 (Step 2, Step 3 and the 'class predicted by fewer pixels is ignored' sentence); 1.12.263 p. 6 Step 3"
+    },
+    {
+      "item": "Tie rule for the per-pixel filter: the cut at the largest drop in the sorted net signals when two drops are equal (or when signals are tied at zero)",
+      "class": "function-or-kernel",
+      "page": 3,
+      "status": "no_source",
+      "source": "none; the IJCNN paper gives the filter in words only, and 1.12.263 p. 5 also states that no tie rule is given",
+      "where": "IJCNN p. 3 ('predicts all the classes up to the point of maximum decrease'); 1.12.263 p. 5"
+    },
+    {
+      "item": "Feature vector a: its dimension M and its values, i.e. which preprocessed Boston inputs are used and how they are scaled to 0 <= a_i <= 1",
+      "class": "input",
+      "page": 2,
+      "status": "no_source",
+      "source": "none named by the IJCNN paper (Fig. 1 caption says only 'preprocessed inputs'); 1.12.263 Sec. 3 prints 41-dimensional Neural Fusion Module inputs for the same scene, but the IJCNN paper does not cite that work",
+      "where": "IJCNN p. 2 (Fig. 1 caption); no M value is printed anywhere in the IJCNN paper"
+    },
+    {
+      "item": "Ground-truth labels for each pixel of the 360 by 600 image across the 13 labels, including the one-to-many label sets used in training and testing",
+      "class": "input",
+      "page": 2,
+      "status": "no_source",
+      "source": "none named; the IJCNN paper lists the 13 label names on p. 2 but gives no label map, counts or labelling source",
+      "where": "IJCNN p. 2 (label names in the Section II text)"
+    },
+    {
+      "item": "Strip boundaries and the assignment of strips to training, validation and test (which two strips train and which strip is the fourth)",
+      "class": "input",
+      "page": 2,
+      "status": "no_source",
+      "source": "none; the IJCNN paper gives four vertical strips and their roles in general terms only",
+      "where": "IJCNN p. 2 (Section II and Fig. 1 caption: 'two for training, one for validation (if needed), and one for testing')"
+    },
+    {
+      "item": "Initial network state: no committed coding nodes (C = 1 in the step list), initial weights w_ij = 1 and W_jk = 0, with W_jk set to 1 on commitment",
+      "class": "initial-condition",
+      "page": 3,
+      "status": "resolved_by_held",
+      "source": "1.89.24 (default ARTMAP); the IJCNN Fig. 2 caption prints the commitment value W_jk = 1 only",
+      "where": "1.89.24 step B.2, PDF p. 4"
+    },
+    {
+      "item": "Random seed for the training order and selection, and the number of trials: the procedure is random and the paper reports one run",
+      "class": "numerical-procedure",
+      "page": 4,
+      "status": "no_source",
+      "source": "none; 1.12.263 p. 4 gives the random order but no seed; 1.89.24 names the random operations (A.5, A.11) without a seed",
+      "where": "IJCNN p. 4 (Section III.B has no seed); 1.12.263 Sec. 4.1, PDF p. 4; 1.89.24 steps A.5 and A.11"
+    },
+    {
+      "item": "Order of search among nodes with equal T_j (step B.8 has no secondary rule for equal T_j)",
+      "class": "numerical-procedure",
+      "page": 3,
+      "status": "no_source",
+      "source": "none; 1.89.24 names no rule for equal T_j (its B.8 is 'no rule for equal T_j', PDF p. 5), and the IJCNN paper names [4] only for the network",
+      "where": "1.89.24 step B.8, PDF p. 5"
+    }
+  ]
+}

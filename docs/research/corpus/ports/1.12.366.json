@@ -1,0 +1,80 @@
+{
+  "tumbler": "1.12.366",
+  "headline": "Antagonistic rebound at a sudden arousal increment in a gated dipole: the off-minus-on difference is ABJ(dI - A)/((A + I + J)(A + I)) (Eq 9, PDF p. 11), positive only when dI > A. The paper reports no simulation; this closed form is the derived result the claim rests on.",
+  "headline_page": "11",
+  "headline_changed": true,
+  "has_simulation": false,
+  "page_checked": true,
+  "equations_complete": false,
+  "state_variables": 4,
+  "missing_total": 7,
+  "missing_constants": 1,
+  "missing_functions_or_kernels": 3,
+  "missing_inputs": 1,
+  "missing_initial_conditions": 1,
+  "missing_numerical_procedure": 1,
+  "resolved_by_held": 3,
+  "named_source_not_held": 0,
+  "no_source": 4,
+  "printed_items": 3,
+  "quantitative_target": false,
+  "one_line": "The paper has no simulation. The build is the two-channel gated dipole of Figure 1 (p. 10) with its transmitter laws run on the Figure 2 input; the paper prints the gating law and Eq 9 but not the transmitter or STM equations, the constant values, the inputs, or a numerical method.",
+  "items": [
+    {
+      "item": "On-channel transmitter law dz1/dt = A(B - z1) - S1 z1 with S1 = I + J; the text gives it in words only (release at a rate proportional to T1 = S1 Z1; constant production reduced by feedback inhibition)",
+      "class": "equation",
+      "page": "9, 10, 35",
+      "status": "resolved_by_held",
+      "source": "1.12.380 (Grossberg 1980, cited in this paper for the gated dipole derivation, Appendix E)",
+      "where": "Held note rows A24 to A26 (PDF p. 50): dz/dt = A(B - z) - I z; dz1/dt = A(B - z1) - S1 z1, S1 = I + J"
+    },
+    {
+      "item": "Off-channel transmitter law dz2/dt = A(B - z2) - S2 z2 with S2 = I",
+      "class": "equation",
+      "page": "9, 10, 35",
+      "status": "resolved_by_held",
+      "source": "1.12.380 (Grossberg 1980, Appendix E)",
+      "where": "Held note row A27 (PDF p. 50)"
+    },
+    {
+      "item": "STM channel equations for X1 and X2 whose signals f(X_i) feed the gates (Figure 1a, p. 10); no STM equation for the dipole is printed",
+      "class": "equation",
+      "page": "10",
+      "status": "no_source",
+      "source": "",
+      "where": "Held 1980 note prints the general shunting forms (A10, PDF p. 46; A12, p. 46) but not the two-channel dipole combination with signals f(X_i); not resolved"
+    },
+    {
+      "item": "Values of the positive constants A and B (decay and transmitter maximum); none printed in this paper or in the held 1980 source",
+      "class": "constant",
+      "page": "11, 35",
+      "status": "no_source",
+      "source": "",
+      "where": "Held 1980 note: no numeric value for any named constant printed on any page"
+    },
+    {
+      "item": "Input values and timing: arousal increment dI and the magnitudes and durations of the phasic input J in Figure 2 (schematic step plots, no axis values)",
+      "class": "input",
+      "page": "11",
+      "status": "no_source",
+      "source": "",
+      "where": "Figure 2 (p. 11) has no axis numbers; no value found in the held source"
+    },
+    {
+      "item": "Initial state: transmitters equilibrated before the step (z1 and z2 at the equilibria AB/(A + S_i))",
+      "class": "initial-condition",
+      "page": "11, 35",
+      "status": "resolved_by_held",
+      "source": "1.12.380 (Grossberg 1980, Appendix E)",
+      "where": "Held note rows A28 and A29 (PDF p. 50): z1 = AB/(A + S1), z2 = AB/(A + S2); this paper's Figure 2 caption says the transmitters equilibrate before the shift"
+    },
+    {
+      "item": "Numerical procedure: integration method, time step, run length, and stopping rule",
+      "class": "numerical-procedure",
+      "page": "1-40",
+      "status": "no_source",
+      "source": "",
+      "where": "No integrator, step or stopping rule printed in this paper; the held 1980 note states none either"
+    }
+  ]
+}

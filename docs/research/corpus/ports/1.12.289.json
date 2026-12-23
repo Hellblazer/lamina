@@ -1,0 +1,88 @@
+{
+ "tumbler": "1.12.289",
+ "headline": "The Cohen-Grossberg competitive system, eq (1): dx_i/dt = a_i(x_i)[b_i(x_i) - sum_j c_ij d_j(x_j)] with symmetric c_ij, which the paper says can be implemented as the ART-inspired event-coding network of Figure 3. No simulation is reported; the build is eq (1) run on any input.",
+ "headline_page": "PDF p. 9, eq (1); the abstract on p. 1 states the claim, Figure 3 on p. 10 is the schematic",
+ "headline_changed": false,
+ "has_simulation": false,
+ "page_checked": true,
+ "equations_complete": false,
+ "state_variables": 1,
+ "missing_total": 8,
+ "missing_constants": 2,
+ "missing_functions_or_kernels": 3,
+ "missing_inputs": 1,
+ "missing_initial_conditions": 1,
+ "missing_numerical_procedure": 1,
+ "resolved_by_held": 3,
+ "named_source_not_held": 0,
+ "no_source": 5,
+ "quantitative_target": false,
+ "printed_items": 3,
+ "one_line": "Concept paper with no simulation: eq (1) is printed on p. 9 with its functions, coefficients and inputs left general; the amplification, self-signal and competition functions are resolved by Cohen and Grossberg 1983 (held as 1.12.272), while coefficient values, Figure 3 weights, inputs, initial conditions and the integration procedure are not printed.",
+ "items": [
+  {
+   "item": "Amplification function a_i(x_i), non-negative, state dependent",
+   "class": "function-or-kernel",
+   "page": 9,
+   "status": "resolved_by_held",
+   "source": "1.12.272 (Cohen and Grossberg 1983, ref 67)",
+   "where": "1.12.272 eq (1) with a_i(x_i) and eq (29), a_i(x_i)=x_i in the shunting reduction"
+  },
+  {
+   "item": "Self-signaling function b_i(x_i)",
+   "class": "function-or-kernel",
+   "page": 9,
+   "status": "resolved_by_held",
+   "source": "1.12.272 (Cohen and Grossberg 1983, ref 67)",
+   "where": "1.12.272 eq (1); eq (30) gives b_i in the shunting case"
+  },
+  {
+   "item": "Competitive interaction function d_j(x_j)",
+   "class": "function-or-kernel",
+   "page": 9,
+   "status": "resolved_by_held",
+   "source": "1.12.272 (Cohen and Grossberg 1983, ref 67)",
+   "where": "1.12.272 eq (1); eq (32) d_k(x_k)=g_k(x_k - C_k), sigmoid settings eqs (66)-(67)"
+  },
+  {
+   "item": "Symmetric interaction coefficients c_ij (values or formula; paper gives only symmetry and a Euclidean-distance remark)",
+   "class": "constant",
+   "page": 9,
+   "status": "no_source",
+   "source": "",
+   "where": "Paper states c_ij = c_ji and a possible Euclidean interpretation; no values or formula printed. 1.12.272 eq (31) gives c_ik = F_ik for the shunting case only"
+  },
+  {
+   "item": "Figure 3 architecture: weights, signs and gains of the event-coding network",
+   "class": "constant",
+   "page": 10,
+   "status": "no_source",
+   "source": "",
+   "where": "Figure 3 is a labelled schematic with no weights or signs (note verified on p. 10)"
+  },
+  {
+   "item": "Inputs or stimuli to the network (values, timing)",
+   "class": "input",
+   "page": 9,
+   "status": "no_source",
+   "source": "",
+   "where": "No input or stimulus is printed; text speaks only of any admissible input"
+  },
+  {
+   "item": "Initial conditions x_i(0)",
+   "class": "initial-condition",
+   "page": 9,
+   "status": "no_source",
+   "source": "",
+   "where": "None printed; the claim is stated for every initial pattern"
+  },
+  {
+   "item": "Numerical procedure: integration method, step, run length, stopping rule",
+   "class": "numerical-procedure",
+   "page": 9,
+   "status": "no_source",
+   "source": "",
+   "where": "None printed; paper reports no integration or simulation"
+  }
+ ]
+}

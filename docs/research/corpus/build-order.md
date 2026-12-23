@@ -1,0 +1,151 @@
+# Build order for published ports
+
+This page orders the published-model ports assessed as candidates for lamina, and the rechecks of the seven circuits lamina already ports. It rests on `port-ranking.md`, on one assessment per candidate written from page-checked notes and the kit source, and on a survey of the existing circuits. No code was run, the PDFs were not reopened, and the costs are estimates from single-agent assessments that have not been reviewed.
+
+## How the order was chosen
+
+The project direction is published circuits first, toward one kit that sees (contour grouping, filling-in) and stores and recalls sequences, with resonance between list chunks and working memory. The criteria below were applied in this order.
+
+A candidate needs a printed quantitative target that a fidelity test can assert. A qualitative target, or a number that is only a printed formula, moves it to the next section.
+
+Its headline must have no blocking or expensive gap. Moderate gaps that are calibrations are marked as such.
+
+The kit change must be small: none, or one new term or role kernel.
+
+It should check or unlock something lamina already has, or supply a storage or resonance mechanism the direction needs.
+
+Dependencies are followed as the assessments state them. Effort breaks ties.
+
+A recheck of an existing port ranks beside the new builds, because an unrecorded choice in a shipped circuit is a known unknown.
+
+## Recommended order
+
+| Order | Work | Effort | Gaps by cost | Kit change | Fidelity target | Why here |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | KG14 recheck and fidelity test, Kazerounian and Grossberg 2014 (1.12.330) | medium | 4 moderate, 7 cheap, none blocking | none for printed equations; new test class | counts 64 to 3609 (p. 8); winners (pp. 13 to 15) | Exact printed counts on the list-chunk direction, in a port already shipped |
+| 2 | LIST PARSE recheck, Grossberg and Pearson 2006 (1.12.455), a second record of 1.12.454 | small | 2 moderate, 4 cheap for Figure 6 | none on this path | read-offs 92, 85, 85, 78, 72, 79 (p. 22, fitted); unfitted Figs 8a and 8c | Small, no kit change; settles unrecorded read-out and start-state choices |
+| 3 | Lightness recheck, Hong and Grossberg 2004 (1.12.306) | small | 2 moderate, 6 cheap | none | anchored ratio 0.94 against 0.67 (p. 7); Fig A1A (p. 16) | Small and quantitative, in the absolute-lightness layer that filling-in needs |
+| 4 | STORE, Bradski, Carpenter and Grossberg 1994 (1.12.271), new build | medium | 1 moderate, 1 cheap | one role kernel on existing Shunt (e = 0), Total and RateGate | S = 1.662 and 1.242 at B = 0 (p. 5); invariance (eq 11); bow rule (eq 23) | Sequence storage with analytic targets |
+| 5 | Filling-in recheck, Fang and Grossberg 2009 (1.12.437) | not assessed | 12 missing items, no costs | not assessed | not assessed | The seeing step of the direction; survey rates the recheck high impact; first step is a page check of eq 8 |
+| 6 | ARTPHONE, Grossberg, Boardman and Cohen 1997 (1.12.311), new build | medium | 1 moderate, 6 cheap | two kit changes (gain term, gated rate estimator), each with a K record | 150 ms geminate-cluster gap (p. 15); boundaries near 70 and 200 ms (p. 5) | Resonance at list-chunk level; two kit changes put it after STORE |
+| 7 | VITE recheck, Bullock and Grossberg 1988 (1.12.363), trajectory area of ListParseMotorCircuit | small | 1 moderate, 2 cheap in the headline | none for the core; GO onset needs a test write or a small GO layer | closed forms A15, A17, A18 (pp. 39 to 40); overshoot errors (p. 33) | Small and closed-form, but it is the execution end of the list path, not its storage core |
+| 8 | LAMINART recheck, Raizada and Grossberg 2001 (1.12.354) | not assessed | 10 missing items | not assessed | attention result of the Fig 5 run | High impact on attention; two unprinted choices decide it |
+| 9 | cARTWORD recheck, Grossberg and Kazerounian 2011 (1.12.302) | not assessed | 10 missing items | not assessed | restoration under random noise (open miss) | Confirms a known miss; high on the headline, low on constants |
+| 10 | ART 1 match recheck, Carpenter 1987 (1.89.21) | not assessed | 14 missing items | not assessed | none assessed | Low on the KG14 path; its Fig 6 constants are unprinted |
+
+Items 1 to 3 need no kit change, and each checks a circuit lamina already ships. Item 4 is the first new build, and it needs one role kernel and no new term.
+
+## Not recommended now
+
+| Work | Deciding reason |
+| --- | --- |
+| Grossberg and Grunewald 1996 (1.12.494) | Its only printed number is the eq (1) to (2) map. The Figure 11 test is qualitative, and the Figure 4 comparison needs Hirsch and Sherrick 1961, which is not held. |
+| Chelian and Carpenter 2005 (DISCOV, 1.89.19) | No quantitative target; the assertable result is a three-level bin pattern. K is free in (1, 27.85), so a pass would be a fit. |
+| Carpenter et al. 1992 (Fuzzy ARTMAP, 1.89.35) | The circle run is algebraic, which conflicts with the ODE fidelity rule, and the crosswalk excludes classifiers. A project decision comes first. |
+| Ajemian et al. 2001 (1.12.273) | Off the direction (motor coordinates). Needs a non-shunting readout and a two-thirds speed law whose source is not held. |
+| Bullock and Grossberg 1991 (FLETE, 1.89.34) | Off the direction (spinal motor output). The headline depends on calibrated S, rho and delta. |
+| Pack, Grossberg and Mingolla 2000 (MST, 1.12.340) | Off the direction (motion). Its curves are calibrated fits, and it needs a new speed-tuning term. |
+| Grossberg, Pribe and Cohen 1997 (CPG I, 1.12.411) | Off the direction (rhythm generator). The record says oscillation needs a small E, yet every printed run uses E = 1.0. |
+| Pribe, Grossberg and Cohen 1997 (CPG II, 1.12.410) | Off the direction. Integration and Delta t are unprinted for the headline, and the limb model for a quantitative fit is expensive. |
+| Tan 1995 (ARAM, 1.12.268) | Two blocking gaps: the iris data is not held, and the recall readout is not printed. It is also a classifier. |
+| Carpenter and Grossberg 1990 (ART 3, 1.89.22) | Large effort, and the assessment says to build it after ART 2 (1.89.25), which was not assessed here. A, B and eps are unprinted. |
+
+## What each existing port's recheck would look at
+
+| Circuit (tumbler) | Unrecorded choices | Known misses | Recheck value |
+| --- | --- | --- | --- |
+| cARTWORD (1.12.302) | Run length and stopping rule for Fig 6 | Restoration under random per-step noise; the port uses deterministic noise (OR-5) | Confirms the open miss. High on the headline, low on constants |
+| LIST PARSE (1.12.454) | Start state of layers 4 and 6; volition reset F; echoic read-out of Fig 6a; Layer 6 gain b (0.2 or 0.7, both kept); noise variance or SD | Serial-recall error pattern of the Figure 15 study (RDR-094) | Settles the b and noise conflicts. Medium |
+| KG14 (1.12.330) | p_|J| at J = 1; noise draws behind the learning results | Fig 6A miss at t = 1.49: size ratios and spread differ from the figure (RDR-094) | Gains are unprinted, so a recheck would not close the miss. Medium |
+| LAMINART (1.12.354) | Attention Gaussian grid spacing; Fig 5 start state, geometry and run length; V2 scope (V1 only, or a V21 term in eq 14) | RDR-095: G4 and G5 miss at all 93 samples. RDR-097: V2 runaway, weak attention, broken symmetry | High on the attention figure. RDR-096 may settle V2 scope; it was not read in full |
+| Lightness (1.12.306) | Mondrian layout and reflectances for Fig 9B; which anchoring form gives Fig 9; dynamic start state | The port's own display checks: L3 top patch at 0.781 against a band from 0.8 | Medium to high on Fig 9B. Layout and anchoring form decide the steepness |
+| Filling-in (1.12.437) | mu and nu assignment; grid size and stimulus geometry; target cell in eq 8 and eqs 35 and 36 | The port's own F3 boundary scores (105 of 138 at cap 2500), not a figure | High on the filling-in output. Check eq 8 first, since it could change the equilibrium |
+| ART 1 match (1.89.21) | Lin and Segal constants (absent, unused); gain and vigilance for Fig 6; Fuzzy ART gamma and theta | None against a figure in the RDRs read | Low on the KG14 path. The choices are design readings, not figure fits |
+
+The VITE trajectory area is not in the existing survey. Its recheck is item 7.
+
+## Per-candidate detail
+
+### 1. KG14 (1.12.330)
+
+Targets: counts 64, 205, 516, 1099, 2080 and 3609 (p. 8); redundant counts 128, 192, 410 and 615 (pp. 13 and 14); winners for inputs 1 to 1-2-3-4 (pp. 13 to 15); 205 sequences to unique chunks, and 59 to 66 percent in the weaker condition (p. 16); supervised resets 7, 3, 1, 1, 1 (p. 17).
+
+Gaps: E, F, L and H in eq 6 are moderate. They are already calibrated in `Kg14Params.CHOSEN`, so sweep each against the winners and the 59 to 66 percent fraction. Cheap: the singleton weight in eq 8, the feedforward sum over k not equal to i (run the all-cells reading too), the integrator (test RK2), dt (sweep 1/4 to 1/16), noise draws (seeded sweep), and start values of c and Z.
+
+Kit: none for the printed equations. The test is a new class in the kg14 tree. The all-cells reading needs a kit-level change.
+
+Dependency: the RDR-094 calibration record, and 1.12.322, which is not held.
+
+Risk: the learning results test the calibrated set, not the paper. Do not assert the Figure 11 trial counts (77, 144, 221, 298, 442), which do not fit a 205-sequence cycle.
+
+### 2. LIST PARSE (1.12.455, closed into 1.12.454)
+
+Targets: Figure 6 read-offs (PDF p. 22), fitted, so a pass shows consistency. Unfitted: Figure 8a (list length) and Figure 8c (delayed recall). For 8c the text gives a plateau near 20 percent after about 9 s, and the figure reads 17 to 18 percent after about 8 s.
+
+Gaps: the read-out rule is moderate; use the printed threshold 0.165 (eq 13). Noise variance against SD 0.015 is moderate; refit on the printed grid of 0.01 to 0.025 and record the choice. Cheap: start of X and Y (check over 0 to 0.05), the RK4 step, C_m and gamma_leak (not needed unless eq 1 is rederived), and cue timing. The IFR rehearsal is expensive and outside the headline.
+
+Kit: none on this path. Dependency: the existing ListParse classes; the JSON counts must be corrected first, since they disagree with the note.
+
+Risk: the headline is a fit. Fix the tolerance before the run.
+
+### 3. Lightness (1.12.306)
+
+Targets: Fig 7 ratio of 0.94 against 0.67 (p. 7, stimulus on p. 20); Fig A1A shift curves from A3 to A5 with the Table 1 constants (p. 16), which are algebraic; Fig 9B steepening from 2 to 5 to 10 patches, as a monotone check only.
+
+Gaps: patch reflectances are moderate; read the Gilchrist 1999 points from 1.12.567 first. The anchoring form is moderate: run both the dynamic A19 and the shortcut A27 to A31 on the 10-patch display. Cheap: layout (closed by `LightnessStimuli.articulation`), start values, integration method, time step (forward Euler on A2 needs dt near 1e-3, so use `advance()`), and stopping rules.
+
+Kit: none. Risk: the articulation match is qualitative, and the layouts are harness choices. Fig A1A does not exercise dynamic anchoring.
+
+### 4. STORE (1.12.271)
+
+Targets: eq (6) at B = 0 gives S = 1.662 for A = 1.1 and 1.242 for A = 0.3 (p. 5). The eq (11) invariance holds across later inputs (p. 6). The eq (23) bow rule is checked against each Fig 4 cell by ordinal agreement with eq (16). Fig 3 bows at 4, and at 7 and 2, are ordinal checks on STORE 0 (p. 5).
+
+Gaps: integrator, dt and run length are cheap; use `CorticalModule`'s Euler, halve dt and double the run. The input durations alpha_i and beta_i are moderate; choose durations that let F1 and F2 relax, with 0.75 and 25 printed elsewhere as candidates.
+
+Kit: one new role kernel for F1 (e = 0, eq 2 or 7) and F2 (eq 3), on Shunt, Total and RateGate. Layer4, Layer6 and Layer23 are not reused, and e = 1 gives a different model.
+
+Dependency: the kit stepper. The link to 1.12.330 eqs 2 and 3 was read from a citation and not checked on that page. Risk: Fig 4 is an image with no numbers, so the match is visual unless the durations are fixed.
+
+### 5. Filling-in (1.12.437)
+
+No candidate assessment. Check eq 8 first for whether its numerator includes the target cell, then eqs 35 and 36, since the same question applies. Then check the mu and nu assignment (eqs 6, 28, 47, 53) and grid size, which set the diffusion scale. Effort and target were not assessed.
+
+### 6. ARTPHONE (1.12.311)
+
+Targets: a 150 ms gap between geminate and cluster curves (p. 15); mean RMS error of 14 percent (p. 15); boundaries near 70 and 200 ms (p. 5); Fig 8 within 1 SD (p. 9). No tolerance is printed, so declare one before the run.
+
+Gaps: the pulse amplitude is moderate, about 0.1 a.u. from the plots; calibrate it to the printed boundaries and record it as calibrated. Cheap: epsilon (confirm across a decade), the RNG seed (average several), the time unit (ms), and the parameter sets (Fig 7 set, with Fig 10 as a check). The orienting subsystem (eqs 12 to 14) is left out.
+
+Kit: the gain term g = chi + phi r^eta (eq 2) and a gated rate estimator (eqs 9 and 10), each a kit change with a K record and bit-identity check; plus an event-scheduler protocol and an RK4 path or a documented Euler substitution.
+
+Dependency: correct the port JSON, which omits epsilon, the step unit and the parameter-set conflict. Risk: the paper says it fits no free parameters but also that the curves are "fit to the data", so the port must state what it chose.
+
+### 7. VITE (1.12.363)
+
+Targets: the 20 and 60 unit profiles superimpose after rescaling (Fig 19, p. 25), which is a homogeneity result; the A15 closed form and A17 and A18 (pp. 39 to 40); overshoot errors .084, .170, .349 and .700 (p. 33). The dP/dt peaks of about 69 and 208 need G0.
+
+Gaps: G0 is moderate; calibrate it to the Fig 19A peak and share it with Figs 20 to 22. Integration and run length are cheap: explicit Euler, with dt chosen by convergence to A15, and the p. 25 time unit confirmed. The Fitts and PUP constants are blocking, and the Table 3 latency is expensive; both are outside the headline.
+
+Kit: none for the core or the Eq 7 to 9 cascade. The GO onset for gamma = 0 needs a test-only write or a small GO layer. Do not reuse the gLayer lag in `ListParseMotorCircuit`.
+
+Risk: the superposition holds for any alpha, G0 and integrator, so Fig 19 alone would pass a wrong model. The time unit is the main unknown.
+
+### 8. LAMINART (1.12.354)
+
+No candidate assessment. Check the attention Gaussian grid spacing and the V2 scope of Fig 5 first. Both are unprinted and both bear on the attention result. The known misses are circuit findings, and constants will not close them.
+
+### 9. cARTWORD (1.12.302)
+
+No candidate assessment. The Fig 6 run uses deterministic noise, so the paper's random-noise restoration is untested. A recheck would confirm that open miss and record the run length and stopping rule, which are unrecorded.
+
+### 10. ART 1 match (1.89.21)
+
+No candidate assessment. The Fig 6 constants (rho, M, N and gain) are unprinted, and the port's choices are design readings, so a recheck is unlikely to find a fit.
+
+## Limits
+
+No code was run and no test was written. The effort words and costs are the assessments' estimates. The assessments were written by single agents from page-checked notes and the kit source, are unreviewed, and the PDFs were not reopened. Some name kit bodies they did not read, including `pathway/TermSet`, `Modulatory` and `ModulatorySet`.
+
+Filling-in, LAMINART, cARTWORD and the ART 1 match have no effort or target assessment, so their places rest on direction and recheck value alone. The duplicate status of 1.12.455 is taken from the crosswalk as the assessment quotes it; the crosswalk was not reopened.
+
+Hirsch and Sherrick (1961), the Iris data, Lacquaniti et al. (1983) and the masking source 1.12.322 are not held. ART 2 (1.89.25) was not assessed. Two project decisions stand outside the order: whether classifiers belong in lamina, and how the ODE fidelity rule applies to algebraic models.

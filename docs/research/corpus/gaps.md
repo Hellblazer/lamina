@@ -204,7 +204,7 @@ Each row lists one work and the tumblers that hold it. "Duplicate" means the sam
 
 The counts come from the family field of the records (the JSON files in records/), which lists each record under each family it belongs to, so the totals below overlap. No family is reviews-only: every family holds model papers. The two smallest families are timing and spatial-navigation, with 15 records each; other is next at 19. other is a catch-all rather than a topic, so it is noted for completeness.
 
-neuroscience-data holds 36 records: 9 model, 13 experimental-data, 5 review and 9 theory without equations. Ten of its records carry numbered equations: six model papers (1.12.475, 1.12.478, 1.12.510, 1.12.529, 1.12.531 and 1.89.1), two experimental-data papers (1.12.496 and 1.12.569), the theory paper 1.12.492 (one numbered equation) and the review 1.12.504 (two). Three model papers (1.12.512, 1.12.517 and 1.12.521) carry none.
+neuroscience-data holds 36 records: 9 model, 14 experimental-data, 5 review and 8 theory without equations. Ten of its records carry numbered equations: six model papers (1.12.475, 1.12.478, 1.12.510, 1.12.529, 1.12.531 and 1.89.1), three experimental-data papers (1.12.492 with one numbered equation, 1.12.496 and 1.12.569), and the review 1.12.504 (two). Three model papers (1.12.512, 1.12.517 and 1.12.521) carry none.
 
 spatial-navigation holds 15 records: 5 model, 1 model application, 5 review and 4 theory without equations. Its model coverage (6 counting the application) is one more than its review coverage (5).
 

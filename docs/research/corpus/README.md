@@ -11,6 +11,7 @@ Grossberg 2001 (1.12.354).
 | --- | --- |
 | What is in the collection? | `papers.md`: every paper by year, with kind, families and port verdict |
 | What does a family of models contain and how did it develop? | `guides/`: one guide for each of 19 families |
+| What should be built or rechecked next, and why? | `build-order.md`: an ordered list with gap costs, kit fit and fidelity targets |
 | Which published model is closest to buildable from the page? | `port-ranking.md`: each paper's headline simulation and what it still needs |
 | Which published model could be ported, and what does the port need? | `port-state.md`, then the family guide |
 | Which paper and page defines a mechanism? | `mechanism-papers.md` |

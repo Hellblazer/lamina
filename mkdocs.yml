@@ -135,6 +135,7 @@ nav:
   - Paper catalog:
       - Overview: research/corpus/README.md
       - Port ranking: research/corpus/port-ranking.md
+      - Build order: research/corpus/build-order.md
       - Port state: research/corpus/port-state.md
       - All papers: research/corpus/papers.md
       - Gaps: research/corpus/gaps.md
