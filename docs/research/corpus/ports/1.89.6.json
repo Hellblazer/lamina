@@ -2,22 +2,25 @@
   "tumbler": "1.89.6",
   "headline": "Transitive inference over the Frank et al. (2005) five-problem design: percent correct on the test pairs BD, CE, BE and AF, averaged over 57 runs of the episodic model, against the unaware human data (Fig. 10(i)).",
   "headline_page": "12",
-  "one_line": "Two-layer fusion ART episodic memory with a decaying activation profile; its transitive inference simulation over 57 runs matches the unaware human pattern.",
+  "page_checked": true,
+  "has_simulation": true,
+  "one_line": "Two-layer fusion ART episodic memory with a decaying activation profile; the paper reports that its unaware transitive inference over 57 runs is consistent with the human pattern (Fig. 10(i)). Building it needs the value of the maximum activation level I, the episodic encoding of stimuli A to F, the number of test trials per pair, and the reward write rule of the procedural network.",
   "equations_complete": false,
   "state_variables": 4,
-  "missing_constants": 2,
+  "printed_items": 32,
+  "missing_constants": 1,
   "missing_functions_or_kernels": 2,
-  "missing_initial_conditions": 1,
-  "missing_inputs": 1,
-  "missing_numerical_procedure": 2,
-  "missing_total": 8,
+  "missing_initial_conditions": 0,
+  "missing_inputs": 2,
+  "missing_numerical_procedure": 0,
+  "missing_total": 5,
   "resolved_by_held": 1,
-  "named_source_not_held": 1,
-  "no_source": 6,
+  "named_source_not_held": 0,
+  "no_source": 4,
   "quantitative_target": true,
   "items": [
     {
-      "item": "Maximum activation level I in equation (7); the defining sentence is on p. 11 but no value is printed on any page",
+      "item": "Maximum activation level I in equation (7); the defining sentence is on p. 11 but no value is printed on any of the 14 pages",
       "class": "constant",
       "page": "11",
       "status": "no_source",
@@ -25,52 +28,28 @@
       "where": null
     },
     {
-      "item": "Which test-stage Gaussian standard deviation (0.1, 0.2 or 0.35, mean 0.65) drives the Fig. 10(i) unaware run",
-      "class": "constant",
-      "page": "11",
-      "status": "no_source",
-      "source": null,
-      "where": null
-    },
-    {
-      "item": "Encoding of the six stimuli A to F as episodic input attribute vectors",
+      "item": "Encoding of the six stimuli A to F as episodic input attribute vectors (Definition 1 gives the form, p. 4; no values for A to F; Fig. 9(i) shows six procedural state nodes labelled A to F, not episodic values)",
       "class": "input",
-      "page": "11",
+      "page": "4, 11",
       "status": "no_source",
       "source": null,
       "where": null
     },
     {
-      "item": "Initial activation profile of F2 nodes before the first event of a run (no initial value printed; eq. 7 gives 0 only if it is assumed)",
-      "class": "initial-condition",
-      "page": "7, 11",
+      "item": "Number of test trials per pair per run (the test stage presents BD, CE, BE and AF in random order; no count is printed, and the percent-correct values depend on it)",
+      "class": "input",
+      "page": "11, 12",
       "status": "no_source",
       "source": null,
       "where": null
     },
     {
-      "item": "Number of decaying-search iterations and the stopping rule for the continuous search (aware condition)",
-      "class": "numerical-procedure",
-      "page": "7, 12",
-      "status": "no_source",
-      "source": null,
-      "where": null
-    },
-    {
-      "item": "Integration method and time step (updates are discrete, one per event; no step or method is printed)",
-      "class": "numerical-procedure",
-      "page": "7, 11",
-      "status": "no_source",
-      "source": null,
-      "where": null
-    },
-    {
-      "item": "Procedural reinforcement update: how the immediate reward is written into the procedural fusion ART network (prose only, no equation)",
+      "item": "Procedural reinforcement write: how the immediate reward, with the previous state and selection, is learnt into the procedural fusion ART network (p. 10 step 4 gives it in words only; the nearest printed form is template learning eq. (5) with beta = 1)",
       "class": "function-or-kernel",
       "page": "10",
-      "status": "named_source_not_held",
-      "source": "1.89.26 (Tan 2007)",
-      "where": "Tan 2007 note shows the direct-access vectors and eqs 1, 2, 7, 8 and a bounded Q-learning rule (p. 4); it does not show an immediate-reward write rule"
+      "status": "no_source",
+      "source": "1.89.26 (Tan 2007) is held but does not print an immediate-reward write rule: its reward channel is written by bounded Q-learning (eq. 10, p. 4)",
+      "where": "notes/1.89.26.md, Equations table and Claims"
     },
     {
       "item": "Direct-access action readout used by the procedural memory (choice, winner, readout of the action field)",
@@ -78,7 +57,16 @@
       "page": "10",
       "status": "resolved_by_held",
       "source": "1.89.26 (Tan 2007)",
-      "where": "Tan 2007 note: initial vectors x^c2 = (1,...,1), x^c3 = (1,0) (p. 3); eqs 1, 2 (p. 2); eqs 7, 8 (p. 4); Table 1 step 3 (p. 4)"
+      "where": "Tan 2007 note: initial vectors x^c2 = (1,...,1), x^c3 = (1,0) (p. 3); action vector and reward vector in Table 1 step 3 (p. 4); eqs 1, 2 (p. 2); eq 7 readout to the action field and eq 8 winner (p. 4)"
     }
-  ]
+  ],
+  "excluded_with_reason": [
+    "Integration method and time step: the episodic updates are discrete, one per event, and eq. (7) and eq. (8) contain no step size; nothing is integrated, so this does not affect the result.",
+    "Initial activation of F2 nodes: eq. (7) sets an unselected node with y <= 0 to 0 and a selected one to I, so every initial value at or below 0 gives the same dynamics; the paper's first branch of eq. (7) treats an uncommitted node as one with y <= 0.",
+    "Decaying-search iteration count and stopping rule: used only in the aware condition (Fig. 10(ii), p. 12), not in the unaware headline."
+  ],
+  "beta_2_status": "printed by chain: p. 7 names beta_2 as the learning rate of field F2 (the single input field of the upper network); p. 11 gives beta = 1 for all fields of episodic memory",
+  "sigma_status": "printed: 0.1, 0.2 and 0.35 with mean 0.65 (p. 11); Fig. 10(i) (p. 12) shows all three EM series, so no single sigma has to be guessed",
+  "quantitative_target": true,
+  "headline_differs_from_current": false
 }

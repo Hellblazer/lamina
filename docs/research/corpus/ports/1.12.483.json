@@ -1,50 +1,263 @@
 {
-  "tumbler": "1.12.483",
-  "headline": "Boundary web on a shaded ellipsoid under oblique point-source light: Figs. 13 to 18, PDF pp. 21 to 23.",
-  "headline_page": "PDF pp. 21 to 23",
-  "equations_complete": true,
-  "missing_total": 30,
-  "resolved_by_held": 1,
-  "named_source_not_held": 19,
-  "no_source": 10,
-  "one_line": "Single-scale boundary-contour network: oriented masks, competition, bipole cooperation, feedback. Headline simulation: a boundary web along a shaded ellipsoid's outline, shown as qualitative equilibrium pictures.",
-  "quantitative_target": false,
-  "state_variables": 4,
-  "missing_constants": 19,
-  "missing_functions_or_kernels": 2,
-  "missing_initial_conditions": 1,
-  "missing_inputs": 5,
-  "missing_numerical_procedure": 3,
-  "items": [
-    {"item": "alpha, contrast-ratio parameter of the oriented mask (A1)", "class": "constant", "page": "43", "status": "named_source_not_held", "source": "ref 37, Grossberg and Mingolla 1985, 1.12.339", "where": "1.12.339 Parameters: not printed on any page"},
-    {"item": "I, tonic input to the first competition (A4)", "class": "constant", "page": "43", "status": "named_source_not_held", "source": "ref 37, Grossberg and Mingolla 1985, 1.12.339", "where": "1.12.339 Parameters: not printed on any page"},
-    {"item": "B, signal gain in f(J) = BJ (A5, A21, A24)", "class": "constant", "page": "43", "status": "named_source_not_held", "source": "ref 37, Grossberg and Mingolla 1985, 1.12.339", "where": "1.12.339 Parameters: not printed on any page; the held note gives the form f(J) = BJ only"},
-    {"item": "C, gain of the rectified excitatory orientation kernel (A6, A8)", "class": "constant", "page": "44", "status": "named_source_not_held", "source": "ref 37, Grossberg and Mingolla 1985, 1.12.339", "where": "1.12.339 Parameters: not printed on any page"},
-    {"item": "mu, width of the excitatory orientation kernel (A6)", "class": "constant", "page": "44", "status": "named_source_not_held", "source": "ref 37, Grossberg and Mingolla 1985, 1.12.339", "where": "1.12.339 Parameters does not list mu; no value shown"},
-    {"item": "D, inhibitory constant of the second competition (A5, A8)", "class": "constant", "page": "43", "status": "named_source_not_held", "source": "ref 37, Grossberg and Mingolla 1985, 1.12.339", "where": "1.12.339 Parameters: not printed on any page"},
-    {"item": "E, inhibitory gain of the second competition (A7, A8)", "class": "constant", "page": "44", "status": "named_source_not_held", "source": "ref 37, Grossberg and Mingolla 1985, 1.12.339", "where": "1.12.339 Parameters: not printed on any page"},
-    {"item": "nu, width of the inhibitory orientation kernel (A7), with mu < nu", "class": "constant", "page": "44", "status": "named_source_not_held", "source": "ref 37, Grossberg and Mingolla 1985, 1.12.339", "where": "1.12.339 Parameters does not list nu; no value shown"},
-    {"item": "A, strength of the inhibitory circular kernel (A24)", "class": "constant", "page": "47", "status": "named_source_not_held", "source": "ref 37, Grossberg and Mingolla 1985, 1.12.339", "where": "1.12.339 Parameters: not printed on any page"},
-    {"item": "A0, squared-distance cutoff of the inhibitory kernel (A24)", "class": "constant", "page": "47", "status": "named_source_not_held", "source": "ref 37, Grossberg and Mingolla 1985, 1.12.339", "where": "1.12.339 Parameters: not printed on any page"},
-    {"item": "W, strength of the feedback sharpening kernel (A25)", "class": "constant", "page": "47", "status": "named_source_not_held", "source": "ref 37, Grossberg and Mingolla 1985, 1.12.339", "where": "1.12.339 Parameters: not printed on any page"},
-    {"item": "W0, squared-distance cutoff of the feedback kernel (A25)", "class": "constant", "page": "47", "status": "named_source_not_held", "source": "ref 37, Grossberg and Mingolla 1985, 1.12.339", "where": "1.12.339 Parameters: not printed on any page"},
-    {"item": "H, gain of the bipole gate g (A11)", "class": "constant", "page": "45", "status": "named_source_not_held", "source": "ref 37, Grossberg and Mingolla 1985, 1.12.339; ref 36, 1.12.360 (Section 9 cites both for the CC loop)", "where": "1.12.339 Parameters and 1.12.360 Parameters: not printed on any page"},
-    {"item": "K, half-saturation constant of the bipole gate g (A11)", "class": "constant", "page": "45", "status": "named_source_not_held", "source": "ref 37, Grossberg and Mingolla 1985, 1.12.339; ref 36, 1.12.360", "where": "1.12.339 Parameters and 1.12.360 Parameters: not printed on any page"},
-    {"item": "L, output gain of the threshold-linear output h (A12)", "class": "constant", "page": "45", "status": "named_source_not_held", "source": "ref 37, Grossberg and Mingolla 1985, 1.12.339; ref 36, 1.12.360", "where": "1.12.339 Parameters and 1.12.360 Parameters: not printed on any page"},
-    {"item": "M, firing threshold of the output h (A12)", "class": "constant", "page": "45", "status": "named_source_not_held", "source": "ref 37, Grossberg and Mingolla 1985, 1.12.339; ref 36, 1.12.360", "where": "1.12.339 Parameters and 1.12.360 Parameters: not printed on any page"},
-    {"item": "P, positive scale of the cooperative distance weighting (A15, A16)", "class": "constant", "page": "45", "status": "named_source_not_held", "source": "ref 37, Grossberg and Mingolla 1985, 1.12.339; ref 36, 1.12.360", "where": "1.12.339 Parameters and 1.12.360 Parameters: not printed on any page; both give P as positive with no value"},
-    {"item": "R, power of the orientation-difference weighting in the bipole kernels (A15, A16); odd integer", "class": "constant", "page": "45", "status": "named_source_not_held", "source": "ref 37, Grossberg and Mingolla 1985, 1.12.339; ref 36, 1.12.360", "where": "1.12.339 Parameters and 1.12.360 Parameters: not printed on any page; the odd-integer condition only"},
-    {"item": "T, power of the orientation weighting in the bipole kernels (A15, A16); odd integer", "class": "constant", "page": "45", "status": "named_source_not_held", "source": "ref 37, Grossberg and Mingolla 1985, 1.12.339; ref 36, 1.12.360", "where": "1.12.339 Parameters and 1.12.360 Parameters: not printed on any page; the odd-integer condition only"},
-    {"item": "Signal function f, nonlinearity (A4, A5, A21): the paper gives f(J) = BJ in the runs, and the general form is not given", "class": "function-or-kernel", "page": "43", "status": "resolved_by_held", "source": "Grossberg and Mingolla 1985 (ref 37), 1.12.339, PDF p. 29: linear f(J) = BJ chosen for the runs", "where": "1.12.339 PDF p. 29, Parameters section"},
-    {"item": "Quadrant convention for the direction Q = arctan((q-j)/(p-i)) in the bipole kernels (A18, A19)", "class": "function-or-kernel", "page": "45", "status": "no_source", "source": null, "where": null},
-    {"item": "Stimulus: luminance function of the computer-generated shaded ellipsoid (Fig. 13), including size, intensity range and highlight position", "class": "input", "page": "21", "status": "no_source", "source": null, "where": null},
-    {"item": "Gaussian blur width applied to Fig. 13 to form the mask input (Fig. 14)", "class": "input", "page": "21", "status": "no_source", "source": null, "where": null},
-    {"item": "Lattice size and number of positions for the Figs. 13 to 18 run", "class": "input", "page": "21", "status": "no_source", "source": null, "where": null},
-    {"item": "Number of orientations for the Figs. 13 to 18 run, and the mapping of orientation labels k, r, m to angles (twelve is printed only for Fig. 12)", "class": "input", "page": "21", "status": "no_source", "source": null, "where": null},
-    {"item": "Mask scale (mask size) for the Figs. 13 to 18 run (shown in the figures with no numbers)", "class": "input", "page": "21", "status": "no_source", "source": null, "where": null},
-    {"item": "Initial state of the potentials w, y, z and v at the start of each run", "class": "initial-condition", "page": "43 to 47", "status": "no_source", "source": null, "where": null},
-    {"item": "Integration method and time step (the equations are written as continuous dynamics)", "class": "numerical-procedure", "page": "43 to 47", "status": "no_source", "source": null, "where": null},
-    {"item": "Equilibrium rule: run length and stopping rule for reaching the equilibria shown in Figs. 13 to 18", "class": "numerical-procedure", "page": "20 to 23", "status": "no_source", "source": null, "where": null},
-    {"item": "Spatial boundary handling at the edges of the lattice (not stated)", "class": "numerical-procedure", "page": "43 to 47", "status": "no_source", "source": null, "where": null}
-  ]
+ "tumbler": "1.12.483",
+ "headline": "Boundary web on a shaded ellipsoid under oblique point-source light: Figs. 13 to 18, PDF pp. 21 to 23.",
+ "headline_page": "PDF pp. 21 to 23",
+ "has_simulation": true,
+ "page_checked": true,
+ "equations_complete": true,
+ "state_variables": 4,
+ "missing_total": 30,
+ "printed_items": 20,
+ "resolved_by_held": 0,
+ "named_source_not_held": 0,
+ "no_source": 30,
+ "missing_constants": 19,
+ "missing_functions_or_kernels": 2,
+ "missing_inputs": 5,
+ "missing_initial_conditions": 1,
+ "missing_numerical_procedure": 3,
+ "quantitative_target": false,
+ "one_line": "Single-scale boundary-contour network: oriented masks, competition, bipole cooperation, feedback (A1 to A25). Headline simulation: boundary web on a shaded ellipsoid outline (Figs 13 to 18), qualitative equilibrium pictures. Nineteen constants, the run inputs and the numerical procedure are not printed; the two held 1985 sources (1.12.339, 1.12.360) print none of the constants.",
+ "items": [
+  {
+   "item": "alpha, contrast-ratio parameter of the oriented mask (A1)",
+   "class": "constant",
+   "page": "43",
+   "status": "no_source",
+   "source": null,
+   "where": "PDF 43 (p. 158) prints A1 with alpha and no value; held source notes say not printed on any page (1.12.339, 1.12.360)"
+  },
+  {
+   "item": "I, tonic input to the first competition (A4, A5, A20, A21)",
+   "class": "constant",
+   "page": "43",
+   "status": "no_source",
+   "source": null,
+   "where": "PDF 43 (p. 158) names I as tonic input with no value; held source notes say not printed on any page"
+  },
+  {
+   "item": "B, gain in f(J) = BJ (A5, A21)",
+   "class": "constant",
+   "page": "43 to 47",
+   "status": "no_source",
+   "source": null,
+   "where": "Form f(J) = BJ is printed via A21 (PDF 47); the value of B is not printed; held source notes say not printed on any page"
+  },
+  {
+   "item": "C, gain of the rectified excitatory orientation kernel (A5, A6)",
+   "class": "constant",
+   "page": "43 to 44",
+   "status": "no_source",
+   "source": null,
+   "where": "PDF 43 to 44; no value; held source notes say not printed on any page"
+  },
+  {
+   "item": "mu, width of the excitatory orientation kernel (A6)",
+   "class": "constant",
+   "page": "44",
+   "status": "no_source",
+   "source": null,
+   "where": "PDF 44; only the constraint mu < nu is printed (p. 159); no value; held source notes say not printed on any page"
+  },
+  {
+   "item": "D, inhibitory constant of the second competition (A5, A8)",
+   "class": "constant",
+   "page": "43",
+   "status": "no_source",
+   "source": null,
+   "where": "PDF 43; no value; held source notes say not printed on any page"
+  },
+  {
+   "item": "E, inhibitory gain of the second competition (A5, A7)",
+   "class": "constant",
+   "page": "43 to 44",
+   "status": "no_source",
+   "source": null,
+   "where": "PDF 43 to 44; no value; held source notes say not printed on any page"
+  },
+  {
+   "item": "nu, width of the inhibitory orientation kernel (A7)",
+   "class": "constant",
+   "page": "44",
+   "status": "no_source",
+   "source": null,
+   "where": "PDF 44; constraint mu < nu only; no value; held source notes say not printed on any page"
+  },
+  {
+   "item": "A, strength of the inhibitory circular kernel (A24)",
+   "class": "constant",
+   "page": "47",
+   "status": "no_source",
+   "source": null,
+   "where": "PDF 47 (p. 162); no value; held source notes say not printed on any page"
+  },
+  {
+   "item": "A0, squared-distance cutoff of the inhibitory kernel (A24)",
+   "class": "constant",
+   "page": "47",
+   "status": "no_source",
+   "source": null,
+   "where": "PDF 47; no value; held source notes say not printed on any page"
+  },
+  {
+   "item": "W, strength of the feedback kernel (A19, A25)",
+   "class": "constant",
+   "page": "46 to 47",
+   "status": "no_source",
+   "source": null,
+   "where": "PDF 46 to 47; no value; held source notes say not printed on any page"
+  },
+  {
+   "item": "W0, squared-distance cutoff of the feedback kernel (A25)",
+   "class": "constant",
+   "page": "47",
+   "status": "no_source",
+   "source": null,
+   "where": "PDF 47; no value; held source notes say not printed on any page"
+  },
+  {
+   "item": "H, gain of the bipole gate g (A11)",
+   "class": "constant",
+   "page": "45",
+   "status": "no_source",
+   "source": null,
+   "where": "PDF 45 (p. 160); no value; held source notes say not printed on any page"
+  },
+  {
+   "item": "K, half-saturation constant of the bipole gate g (A11)",
+   "class": "constant",
+   "page": "45",
+   "status": "no_source",
+   "source": null,
+   "where": "PDF 45; no value; held source notes say not printed on any page"
+  },
+  {
+   "item": "L, output gain of the threshold-linear output h (A12)",
+   "class": "constant",
+   "page": "45",
+   "status": "no_source",
+   "source": null,
+   "where": "PDF 45; no value; held source notes say not printed on any page"
+  },
+  {
+   "item": "M, firing threshold of the output h (A12)",
+   "class": "constant",
+   "page": "45",
+   "status": "no_source",
+   "source": null,
+   "where": "PDF 45; no value; held source notes say not printed on any page"
+  },
+  {
+   "item": "P, positive scale of the cooperative distance weighting (A15, A16)",
+   "class": "constant",
+   "page": "45",
+   "status": "no_source",
+   "source": null,
+   "where": "PDF 45; stated positive, no value; held source notes say not printed on any page"
+  },
+  {
+   "item": "R, power of the orientation-difference weighting (A15, A16); odd integer",
+   "class": "constant",
+   "page": "45",
+   "status": "no_source",
+   "source": null,
+   "where": "PDF 45; odd-integer condition printed, no value; held source notes say not printed on any page"
+  },
+  {
+   "item": "T, power of the orientation weighting (A15, A16); odd integer",
+   "class": "constant",
+   "page": "45",
+   "status": "no_source",
+   "source": null,
+   "where": "PDF 45; odd-integer condition printed, no value; held source notes say not printed on any page"
+  },
+  {
+   "item": "Quadrant convention for the direction Q = arctan((q-j)/(p-i)) in the bipole kernels (A15 to A18)",
+   "class": "function-or-kernel",
+   "page": "45",
+   "status": "no_source",
+   "source": null,
+   "where": "A18 is printed as a bare arctan; the branch (arctan versus atan2) flips the sign of cos(Q-k) and so swaps the F and G polarity; not printed; no held source names it"
+  },
+  {
+   "item": "Geometry of the oriented receptive fields L and R (A2, A3): length and half-width",
+   "class": "function-or-kernel",
+   "page": "47",
+   "status": "no_source",
+   "source": null,
+   "where": "PDF 47 (p. 162) says only parallel linear sides with hemicircular ends; no dimensions; not given in the Figs 14 to 18 caption, which shows the size as an unlabeled ellipse"
+  },
+  {
+   "item": "Stimulus: luminance function of the computer-generated shaded ellipsoid (Fig. 13), including size, intensity range and highlight position",
+   "class": "input",
+   "page": "21",
+   "status": "no_source",
+   "source": null,
+   "where": "PDF 21 (p. 136) caption: shiny ellipsoid under oblique point-source illumination against a gray background; no numbers"
+  },
+  {
+   "item": "Gaussian blur width applied to Fig. 13 to form the mask input (Fig. 14)",
+   "class": "input",
+   "page": "21",
+   "status": "no_source",
+   "source": null,
+   "where": "PDF 21 (p. 136) caption says only 'a Gaussian blurred version of Fig. 13'"
+  },
+  {
+   "item": "Lattice size and number of positions for the Figs 13 to 18 run",
+   "class": "input",
+   "page": "21",
+   "status": "no_source",
+   "source": null,
+   "where": "PDF 21 Fig. 14 shows a lattice with no numbers"
+  },
+  {
+   "item": "Number of orientations for the Figs 13 to 18 run, and the mapping of orientation labels to angles",
+   "class": "input",
+   "page": "21",
+   "status": "no_source",
+   "source": null,
+   "where": "not stated for Section 13; the 12-orientation statement in the held work 1.12.339 applies to that paper's Figs 18 to 25, not this run"
+  },
+  {
+   "item": "Mask scale (mask size) for the Figs 13 to 18 run",
+   "class": "input",
+   "page": "21",
+   "status": "no_source",
+   "source": null,
+   "where": "PDF 21 Fig. 14: 'of the size indicated in the lower right corner', shown as an ellipse with no numbers"
+  },
+  {
+   "item": "Initial state of the potentials w, y, z and v at the start of each run",
+   "class": "initial-condition",
+   "page": "43 to 47",
+   "status": "no_source",
+   "source": null,
+   "where": "no initial values stated in the appendix or Section 13"
+  },
+  {
+   "item": "Integration method and time step (the equations are written as continuous dynamics)",
+   "class": "numerical-procedure",
+   "page": "43 to 47",
+   "status": "no_source",
+   "source": null,
+   "where": "no integrator or step stated; A21 to A23 are equilibrium forms only"
+  },
+  {
+   "item": "Equilibrium rule: run length and stopping rule for reaching the equilibria shown in Figs 15 to 18",
+   "class": "numerical-procedure",
+   "page": "22 to 23",
+   "status": "no_source",
+   "source": null,
+   "where": "captions say 'equilibrium activities' only"
+  },
+  {
+   "item": "Spatial boundary handling at the edges of the lattice",
+   "class": "numerical-procedure",
+   "page": "43 to 47",
+   "status": "no_source",
+   "source": null,
+   "where": "not stated"
+  }
+ ]
 }

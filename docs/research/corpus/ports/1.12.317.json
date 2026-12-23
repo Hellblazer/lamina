@@ -2,22 +2,26 @@
   "tumbler": "1.12.317",
   "headline": "Experiment 1 trains LAPART-2 on three overlapping two-class problems and reports test accuracy and template count against the A vigilance rho, with Table 1 giving the rho = 0.1 results.",
   "headline_page": "Figures 2 to 4 at PDF pages 19 to 21; Table 1 at PDF page 22",
-  "one_line": "LAPART-2, a two-network ART-1 model that learns class-to-class inference, reaches 65-81% test accuracy on three overlapping two-class problems, against Bayesian 73-84%.",
+  "headline_changed": false,
+  "has_simulation": true,
+  "page_checked": true,
+  "printed_items": 18,
+  "one_line": "LAPART-2, a two-network ART-1 model that learns class-to-class inference, reaches 65-81% test accuracy on three overlapping two-class problems, against Bayesian 73-84%. The paper's main claim is the two-pass convergence theorem (no simulation); the only computed result is Experiment 1, which needs four constants and one procedure the paper does not print.",
   "equations_complete": false,
   "state_variables": 4,
-  "missing_total": 7,
+  "missing_total": 8,
   "missing_constants": 4,
   "missing_functions_or_kernels": 1,
   "missing_initial_conditions": 1,
-  "missing_inputs": 0,
+  "missing_inputs": 1,
   "missing_numerical_procedure": 1,
   "resolved_by_held": 0,
   "named_source_not_held": 4,
-  "no_source": 3,
+  "no_source": 4,
   "quantitative_target": true,
   "items": [
     {
-      "item": "beta, the choice parameter in the ART-1 choice rule (eq 3); the text never defines it and no value is printed",
+      "item": "beta, the choice parameter in the ART-1 choice rule (eq 3); printed in the display on PDF page 7 but no value is printed anywhere",
       "class": "constant",
       "page": "7",
       "status": "no_source",
@@ -25,23 +29,23 @@
       "where": ""
     },
     {
-      "item": "Stacknet threshold delta used in the simulations (only symbolic in the text, with delta = 1 in one example)",
+      "item": "Stacknet threshold delta used in the simulations (symbolic in the text; the only numeric use is delta = 1 in a 128-node example on PDF page 9)",
       "class": "constant",
       "page": "8 to 9",
       "status": "named_source_not_held",
-      "source": "Healy and Caudell 1993 (Stacknet, cited in text; not in collection)",
+      "source": "Healy and Caudell 1993 (Stacknet, cited in text; not in collection per titles.tsv)",
       "where": ""
     },
     {
-      "item": "Stacknet minimum and maximum input values used in the simulations (only the stack lengths 1024 and 2 are printed)",
+      "item": "Stacknet minimum and maximum input values used in the simulations (only the stack lengths 1024 and 2 are printed, PDF page 18)",
       "class": "constant",
       "page": "18",
       "status": "named_source_not_held",
-      "source": "Healy and Caudell 1993 (Stacknet, cited in text; not in collection)",
+      "source": "Healy and Caudell 1993 (Stacknet, cited in text; not in collection per titles.tsv)",
       "where": ""
     },
     {
-      "item": "Maximum strength of the learned F2A-to-F2B connection (the text says it rises to its maximum; no value is given)",
+      "item": "Maximum strength of the learned F2A-to-F2B connection (PDF page 12 says it rises to its maximum; no value is printed)",
       "class": "constant",
       "page": "12",
       "status": "no_source",
@@ -49,7 +53,7 @@
       "where": ""
     },
     {
-      "item": "Initial numerical strength of the F2A-to-F2B connections (described only as too weak to carry a signal)",
+      "item": "Initial numerical strength of the F2A-to-F2B connections (PDF page 11 says only that they are too weak to carry a signal)",
       "class": "initial-condition",
       "page": "11",
       "status": "no_source",
@@ -57,19 +61,27 @@
       "where": ""
     },
     {
-      "item": "LAPART-2 step sequence after a lateral reset (described in prose only, not as a procedure or equations)",
-      "class": "numerical-procedure",
-      "page": "13 to 14",
-      "status": "named_source_not_held",
-      "source": "Healy and Caudell 1998 (LAPART-2 algorithm, cited in text; not in collection)",
+      "item": "Geometry of the problem 1 rectangular classes (PDF page 18 gives only 'two equal sized rectangular uniformly distributed classes with 50% overlap in the x0 dimension'; no bounds, and nothing for x1)",
+      "class": "input",
+      "page": "18",
+      "status": "no_source",
+      "source": "",
       "where": ""
     },
     {
-      "item": "Tie-break rule for choosing among several uncommitted F2A nodes (none given)",
+      "item": "LAPART-2 step sequence after a lateral reset (prose only on PDF pages 13 to 14; no procedure or equations)",
+      "class": "numerical-procedure",
+      "page": "13 to 14",
+      "status": "named_source_not_held",
+      "source": "Healy and Caudell 1998 (LAPART-2 algorithm, cited in text; not in collection per titles.tsv)",
+      "where": ""
+    },
+    {
+      "item": "Tie-break rule for choosing among several uncommitted F2A nodes (none printed, PDF page 14)",
       "class": "function-or-kernel",
       "page": "14",
       "status": "named_source_not_held",
-      "source": "Healy and Caudell 1998 (LAPART-2 algorithm, cited in text; not in collection)",
+      "source": "Healy and Caudell 1998 (LAPART-2 algorithm, cited in text; not in collection per titles.tsv)",
       "where": ""
     }
   ]

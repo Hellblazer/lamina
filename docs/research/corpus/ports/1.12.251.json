@@ -2,22 +2,25 @@
  "tumbler": "1.12.251",
  "headline": "Ten-stack, ten-block blocks-world run of the bidirectional fuzzy ARTMAP, averaged over 100 experiments: category prediction in both directions, Figure 4.",
  "headline_page": "p. 5",
+ "page_checked": true,
+ "has_simulation": true,
  "equations_complete": true,
  "state_variables": 10,
- "missing_constants": 9,
- "missing_functions_or_kernels": 0,
+ "missing_constants": 8,
+ "missing_functions_or_kernels": 1,
  "missing_initial_conditions": 1,
  "missing_inputs": 1,
  "missing_numerical_procedure": 2,
  "missing_total": 13,
+ "printed_items": 11,
  "resolved_by_held": 0,
  "named_source_not_held": 1,
  "no_source": 12,
  "quantitative_target": true,
- "one_line": "A bidirectional fuzzy ARTMAP that links blocks-world actions to their sensory effects; the ten-stack run reaches about 0.9 category prediction by about 200 steps.",
+ "one_line": "A bidirectional fuzzy ARTMAP that links blocks-world actions to their sensory effects; the ten-stack run in Figure 4 reaches about 0.9 category prediction by about 200 steps, but its alpha, beta, vigilances and seed are not printed.",
  "items": [
   {
-   "item": "Choice parameter alpha for the ten-stack run (the two-stack value 0.001 is printed and does not carry over)",
+   "item": "Choice parameter alpha for the ten-stack run (p. 4 prints alpha = 0.001 for the two-stack run only)",
    "class": "constant",
    "page": "p. 4-5",
    "status": "no_source",
@@ -25,15 +28,15 @@
    "where": null
   },
   {
-   "item": "Learning rate beta for the ten-stack run (the two-stack value 1 is printed; the authors call it harsh and point to Venturini's moyenne adaptive modifiee technique as applicable for a later choice)",
+   "item": "Learning rate beta for the ten-stack run (p. 4 prints beta = 1 for the two-stack run and calls it harsh; the moyenne adaptive modifiee technique (Venturini 1994) is named for a later choice)",
    "class": "constant",
    "page": "p. 4-5",
    "status": "named_source_not_held",
-   "source": "Venturini (1994), moyenne adaptive modifiee; not in the collection",
+   "source": "Venturini (1994), moyenne adaptive modifiee; not in the collection (titles.tsv has no Venturini entry)",
    "where": null
   },
   {
-   "item": "Baseline vigilance rho-bar^a of ART^a for the ten-stack run (two-stack value 0 is printed)",
+   "item": "Baseline vigilance rho-bar^a of ART^a for the ten-stack run (p. 4 prints 0 for the two-stack run only)",
    "class": "constant",
    "page": "p. 4-5",
    "status": "no_source",
@@ -41,7 +44,7 @@
    "where": null
   },
   {
-   "item": "Baseline vigilance rho-bar^b of ART^b for the ten-stack run (two-stack value 1.0 is printed)",
+   "item": "Baseline vigilance rho-bar^b of ART^b for the ten-stack run (p. 4 prints 1.0 for the two-stack run only)",
    "class": "constant",
    "page": "p. 4-5",
    "status": "no_source",
@@ -51,7 +54,7 @@
   {
    "item": "Mapfield vigilance rho^ab (eq. 5 resonance test); no value printed on any page",
    "class": "constant",
-   "page": "pp. 2-4",
+   "page": "pp. 2-5",
    "status": "no_source",
    "source": null,
    "where": null
@@ -59,62 +62,62 @@
   {
    "item": "Mapfield vigilance rho^ba; no value printed on any page",
    "class": "constant",
+   "page": "pp. 3-5",
+   "status": "no_source",
+   "source": null,
+   "where": null
+  },
+  {
+   "item": "Separate mapfield learning rates beta^ab and beta^ba (eqs 6, 9); no values printed",
+   "class": "constant",
+   "page": "pp. 2-5",
+   "status": "no_source",
+   "source": null,
+   "where": null
+  },
+  {
+   "item": "Size of the temporary vigilance increase in ART^a after a mapfield mismatch; p. 2 gives only the inequality |x^a|/|I^a| bound",
+   "class": "constant",
    "page": "pp. 2-4",
    "status": "no_source",
    "source": null,
    "where": null
   },
   {
-   "item": "Size of the temporary vigilance increase in ART^a after a mapfield mismatch; the page gives only the inequality that the increased value must exceed |x^a|/|I^a|",
-   "class": "constant",
-   "page": "p. 2",
+   "item": "Normalization of the ART^b action input: Figure 2 caption requires complement coding or constant norm, and p. 4 applies complement coding to the ART^a input only",
+   "class": "function",
+   "page": "pp. 3-4",
    "status": "no_source",
    "source": null,
    "where": null
   },
   {
-   "item": "Mapfield learning rate beta^ab (eqs. 6 and 9); no separate value printed",
-   "class": "constant",
+   "item": "Initial weights of the reverse mapfield w^ba (p. 2 gives 1 for forward mapfield weights only; p. 3 states no initialization)",
+   "class": "initial_condition",
    "page": "pp. 2-3",
    "status": "no_source",
    "source": null,
    "where": null
   },
   {
-   "item": "Mapfield learning rate beta^ba (eqs. 7 and 8); no separate value printed",
-   "class": "constant",
-   "page": "p. 3",
-   "status": "no_source",
-   "source": null,
-   "where": null
-  },
-  {
-   "item": "Initial values of the reverse mapfield weights w^ba; the paper states no initialization for them (forward mapfield and uncommitted categories start at 1)",
-   "class": "initial-condition",
-   "page": "pp. 2-3",
-   "status": "no_source",
-   "source": null,
-   "where": null
-  },
-  {
-   "item": "Action code encoding for ART^b: whether it is complement-coded, and its bit layout (the printed grip code 000111 has six bits against the stated length of 1 + ceil(log2 s))",
+   "item": "Initial environment state and block placement for the ten-stack run (p. 4 describes only the two-stack three-block state example and Figure 3)",
    "class": "input",
-   "page": "p. 4",
+   "page": "pp. 4-5",
    "status": "no_source",
    "source": null,
    "where": null
   },
   {
-   "item": "Random-number seed and generator for the random action sequence",
-   "class": "numerical-procedure",
-   "page": "p. 4-5",
+   "item": "Random seed or random-number generator for the 100 experiments (no seed named on any page)",
+   "class": "numerical_procedure",
+   "page": "pp. 4-5",
    "status": "no_source",
    "source": null,
    "where": null
   },
   {
-   "item": "Run length and stopping rule for the ten-stack run (plot spans about 0 to 1500 explore steps; no stopping rule printed)",
-   "class": "numerical-procedure",
+   "item": "Stopping rule and run length for each experiment (Figure 4 axis runs to about 1500 explore steps; no stopping rule printed)",
+   "class": "numerical_procedure",
    "page": "p. 5",
    "status": "no_source",
    "source": null,

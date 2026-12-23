@@ -1,29 +1,87 @@
 {
-  "tumbler": "1.12.369",
-  "headline": "Figure 13 (PDF 18): READ I gated dipoles under primary excitatory conditioning and extinction, where CS1-ON grows to 35.8476 and stays near that value during extinction.",
-  "headline_page": "18",
-  "one_line": "Grossberg-Schmajuk READ circuit: a gated dipole with habituating transmitters, simulated in primary conditioning and extinction. Figure 13's CS1-ON trace reaches 35.85 and persists.",
-  "equations_complete": false,
-  "missing_total": 9,
-  "missing_constants": 2,
-  "missing_functions_or_kernels": 1,
-  "missing_inputs": 3,
-  "missing_initial_conditions": 1,
-  "missing_numerical_procedure": 2,
-  "state_variables": 12,
-  "resolved_by_held": 0,
-  "named_source_not_held": 1,
-  "no_source": 8,
-  "quantitative_target": true,
-  "items": [
-    {"item": "g, the transfer function of equations 6 to 9 (gate output signal from x1 and x2); no formula on any page", "class": "function-or-kernel", "page": "9", "status": "named_source_not_held", "source": "Grossberg 1972b (named for the gated dipole; not in collection)", "where": ""},
-    {"item": "I, tonic arousal in equations 4 and 5; no printed value (value 10 is inferred from the figure minima)", "class": "constant", "page": "8", "status": "no_source", "source": "", "where": ""},
-    {"item": "S, the constant total of sensory activation in equation 35; no value", "class": "constant", "page": "11", "status": "no_source", "source": "", "where": ""},
-    {"item": "J, the US input to the on-channel; qualitative only, no magnitude", "class": "input", "page": "9", "status": "no_source", "source": "", "where": ""},
-    {"item": "S_k, the magnitudes of the CS1 and CS2 sensory inputs; no values", "class": "input", "page": "16", "status": "no_source", "source": "", "where": ""},
-    {"item": "CS-US interval and trial timing of the Figure 12a protocol; onsets drawn without labelled intervals", "class": "input", "page": "16", "status": "no_source", "source": "", "where": ""},
-    {"item": "Initial state of the trial beyond the no-input equilibrium", "class": "initial-condition", "page": "10", "status": "no_source", "source": "", "where": ""},
-    {"item": "Integration method (integrator not named)", "class": "numerical-procedure", "page": "17", "status": "no_source", "source": "", "where": ""},
-    {"item": "Integration step size and time unit (Figure 12 and 13 time axes have no unit)", "class": "numerical-procedure", "page": "16", "status": "no_source", "source": "", "where": ""}
-  ]
+ "tumbler": "1.12.369",
+ "headline": "Figure 13 (PDF 18): READ I gated dipole under primary excitatory conditioning (10 trials) and extinction (10 trials), where CS1-ON rises to about 35.8 and stays near that value.",
+ "headline_page": "18",
+ "page_checked": true,
+ "has_simulation": true,
+ "one_line": "Grossberg-Schmajuk READ I gated dipole, primary conditioning and extinction (Figure 13, PDF 18). Eqs 4 to 17 and the caption constants are printed; the transfer function g, the tonic arousal I, the input magnitudes and timing, the integrator and the step are not.",
+ "equations_complete": false,
+ "printed_items": 13,
+ "missing_total": 8,
+ "missing_constants": 1,
+ "missing_functions_or_kernels": 1,
+ "missing_inputs": 3,
+ "missing_initial_conditions": 1,
+ "missing_numerical_procedure": 2,
+ "state_variables": 12,
+ "resolved_by_held": 0,
+ "named_source_not_held": 1,
+ "no_source": 7,
+ "quantitative_target": true,
+ "items": [
+  {
+   "item": "g, the transfer function in eqs 6 to 9 and 12 to 13 (S = g(x1), S = g(x2), Dg(x), Cg(x)); the page gives only 'the form of a double switch' (PDF 6) and no formula",
+   "class": "function-or-kernel",
+   "page": "6, 9",
+   "status": "named_source_not_held",
+   "source": "Grossberg 1972b (named as the source of the gate; not held per titles.tsv or aliases.tsv)",
+   "where": ""
+  },
+  {
+   "item": "I, tonic arousal in eqs 4 and 5; no printed value (10 is inferred from the x1 and x2 minima in Figure 13, not stated)",
+   "class": "constant",
+   "page": "8",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "J, the US input magnitude in eq 4 (Figure 12a shows an on/off pulse with no level)",
+   "class": "input",
+   "page": "9, 16",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "S1, the magnitude of the CS1 sensory input (eqs 12, 14); no value",
+   "class": "input",
+   "page": "16",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "Trial timing of the Figure 12a protocol: pulse durations, CS-US interval and inter-trial interval; the figure has an unlabelled time axis with ticks 1 to 20 and no unit",
+   "class": "input",
+   "page": "16",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "Initial state at the start of the run; PDF 11 gives only the no-input equilibrium relations (x1 = x2, y1 = y2, x3 = x4, x5 = x6, x7 = x8)",
+   "class": "initial-condition",
+   "page": "11",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "Integration method (no integrator named)",
+   "class": "numerical-procedure",
+   "page": "16-18",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "Integration step size (no step stated; Figure 13 time axis has no unit)",
+   "class": "numerical-procedure",
+   "page": "16-18",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  }
+ ]
 }

@@ -2,35 +2,39 @@
   "tumbler": "1.12.384",
   "headline": "Figure 10 (PDF 19): MT direction output for a diamond rotating behind visible occluders, four frames, consistent with one circular rotation.",
   "headline_page": "19",
-  "one_line": "Laminar form-and-motion model (3D FORMOTION); its headline simulation has diamond MT output consistent with one circular rotation behind visible occluders.",
-  "equations_complete": true,
+  "headline_changed": false,
+  "has_simulation": true,
+  "page_checked": true,
+  "one_line": "3D FORMOTION (Berzhanskaya, Grossberg and Mingolla 2007). The headline is Figure 10, a motion-stream simulation of the diamond display; 12 items are not printed or are conflicting, 2 are resolved by the held 1.12.382 and 10 are not resolved.",
+  "equations_complete": false,
   "state_variables": 14,
   "quantitative_target": true,
+  "printed_items": 64,
+  "missing_total": 12,
   "missing_constants": 5,
   "missing_functions_or_kernels": 0,
-  "missing_initial_conditions": 0,
-  "missing_inputs": 1,
-  "missing_numerical_procedure": 2,
-  "missing_total": 9,
+  "missing_inputs": 2,
+  "missing_initial_conditions": 1,
+  "missing_numerical_procedure": 3,
   "resolved_by_held": 2,
-  "named_source_not_held": 1,
-  "no_source": 6,
+  "named_source_not_held": 0,
+  "no_source": 10,
   "items": [
     {
-      "item": "Boundary threshold T in the orientation-dominance criterion A43 (sets when a V2 boundary is fixed at a depth)",
+      "item": "Boundary threshold T in the orientation-dominance criterion A43 (gates when a V2 boundary is fixed at a depth; the text says boundaries are separated once the dynamics detect T-junctions, PDF 10 and 41)",
       "class": "constant",
       "page": "47",
       "status": "no_source",
       "source": "",
-      "where": ""
+      "where": "Threshold not printed on any page; PDF 47 gives the criterion and radius 5 only"
     },
     {
-      "item": "Complex-cell gain k_v2 for the V2 boundary term in A28 (form stream, runs if the form system is simulated)",
+      "item": "Complex-cell gain k_v2 for the V2 boundary term in A28 (form stream, runs for the T-junction gate)",
       "class": "constant",
       "page": "44",
       "status": "no_source",
       "source": "",
-      "where": ""
+      "where": "Printed in A28 as a symbol with no value on any page"
     },
     {
       "item": "Short-range filter kernel widths sigma_x and sigma_y at scales 1 and 2 (A9/A10 Gaussian G); text (PDF 40) and Table A1 (PDF 49) give reversed values",
@@ -52,9 +56,9 @@
       "item": "Long-range MT kernel L widths sigma_x and sigma_y in A18; text (PDF 42) and Table A1 (PDF 50) give reversed values",
       "class": "constant",
       "page": "42, 50",
-      "status": "named_source_not_held",
-      "source": "1.12.382 Grossberg, Mingolla and Viswanathan (2001), held; its A14 gives an isotropic L with sigma 20, not the anisotropic pair",
-      "where": "A14, p. 46: sigma_LX = sigma_LY = 20"
+      "status": "no_source",
+      "source": "",
+      "where": "The held 1.12.382 gives an isotropic L with sigma 20 (its A14, p. 46), not the anisotropic pair; the 1.12.384 pair (10 by 4 in text, 4 by 10 in table) is not resolved by it"
     },
     {
       "item": "Summation range for the MST activity term in A21 (the index s < S is not defined in the text)",
@@ -62,15 +66,31 @@
       "page": "43",
       "status": "no_source",
       "source": "",
-      "where": ""
+      "where": "A21 printed on PDF 43 with the sum over s<S; S is not defined on any page"
     },
     {
-      "item": "Stimulus geometry for Figures 10 to 19: rotation radius, speed and frame interval of the diamond display",
+      "item": "Stimulus geometry for Figures 10 to 19: rotation radius, speed, frame interval, and shape and aperture sizes in cells",
       "class": "input",
       "page": "19",
       "status": "no_source",
       "source": "",
-      "where": ""
+      "where": "Figure 10 axes are in cell units (15 to 45) but no radius, speed or frame interval is printed; PDF 40 says only that the radius is limited by the input geometry"
+    },
+    {
+      "item": "Amplitude of the ON and OFF input boundary cells (value on the 2-cell boundary and elsewhere) in Level 1",
+      "class": "input",
+      "page": "38",
+      "status": "no_source",
+      "source": "",
+      "where": "PDF 38 says the input is 2-cell wide boundaries in ON and OFF channels with no amplitude given"
+    },
+    {
+      "item": "Initial state of all layers and input cells before the first frame",
+      "class": "initial-condition",
+      "page": "37",
+      "status": "no_source",
+      "source": "",
+      "where": "No initial activities or starting rule are stated for the integrated stages (PDF 37 to 40); only the phrase initial presentation period on PDF 40"
     },
     {
       "item": "Integration step size for the fourth-order Runge-Kutta integration (fixed step, not printed on any page)",
@@ -78,7 +98,15 @@
       "page": "37",
       "status": "no_source",
       "source": "",
-      "where": ""
+      "where": "PDF 37 says fixed step; no value on any page"
+    },
+    {
+      "item": "Time per frame: number of integration steps per input frame and the time at which the output is read",
+      "class": "numerical-procedure",
+      "page": "37, 40",
+      "status": "no_source",
+      "source": "",
+      "where": "PDF 37 says motion sequences are series of static frames at consecutive moments; no steps or time per frame printed"
     },
     {
       "item": "Position of the four 60 by 60 pieces within the supersampled field for the Lorenceau-Alais displays (supersampling by 3, then subsampling by 3)",
@@ -86,7 +114,7 @@
       "page": "40, 41",
       "status": "no_source",
       "source": "",
-      "where": ""
+      "where": "PDF 40 says four segments each processed by a 60 by 60 network; no placement of the pieces is given"
     }
   ]
 }

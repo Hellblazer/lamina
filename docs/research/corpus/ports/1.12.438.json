@@ -2,91 +2,62 @@
   "tumbler": "1.12.438",
   "headline": "The da Vinci stereopsis display of Figure 5 (PDF p. 16): thick bar near, thin bar far in the V4 surface row.",
   "headline_page": "16",
-  "one_line": "Spiking 3D LAMINART model of stereopsis and surface perception; its headline da Vinci simulation shows a thick bar near and a thin bar far.",
+  "one_line": "Spiking 3D LAMINART model of stereopsis and surface perception; its headline da Vinci simulation (Figure 5, p. 16) shows a thick bar near and a thin bar far. Needed items: 57 printed, 5 not printed (eps, stimulus geometry, initial state, integration scheme, grid-edge handling).",
   "equations_complete": true,
   "state_variables": 14,
-  "missing_constants": 5,
-  "missing_functions_or_kernels": 1,
+  "missing_constants": 1,
+  "missing_functions_or_kernels": 0,
   "missing_inputs": 1,
   "missing_initial_conditions": 1,
-  "missing_numerical_procedure": 1,
-  "missing_total": 9,
+  "missing_numerical_procedure": 2,
+  "missing_total": 5,
   "resolved_by_held": 0,
-  "named_source_not_held": 3,
-  "no_source": 6,
+  "named_source_not_held": 1,
+  "no_source": 4,
   "quantitative_target": false,
+  "page_checked": true,
+  "has_simulation": true,
+  "printed_items": 57,
   "items": [
     {
-      "item": "Reversal potentials E_leak, E_excit, E_inhib of the integrate-and-fire membrane",
-      "class": "constant",
-      "page": "34",
-      "status": "named_source_not_held",
-      "source": "Hodgkin 1964, named for the shunting membrane equations; not in the collection",
-      "where": ""
-    },
-    {
-      "item": "Membrane capacitance constant tau of eq. (1)",
-      "class": "constant",
-      "page": "34",
-      "status": "named_source_not_held",
-      "source": "Hodgkin 1964, named for the shunting membrane equations; not in the collection",
-      "where": ""
-    },
-    {
-      "item": "Leak conductance g_leak (A in eqs. 3 and 4)",
-      "class": "constant",
-      "page": "34",
-      "status": "named_source_not_held",
-      "source": "Hodgkin 1964, named for the shunting membrane equations; not in the collection",
-      "where": ""
-    },
-    {
-      "item": "Which membrane form (scaled eq. 3 or additive eq. 4) each cell type uses; the paper says 'in some cases' and names none",
-      "class": "equation",
-      "page": "34",
-      "status": "no_source",
-      "source": "",
-      "where": ""
-    },
-    {
-      "item": "Filling-in and V4 diffusion constant epsilon (given only as << 1) in eqs. 31, 32, 44",
+      "item": "Filling-in and V4 diffusion constant epsilon in eqs. 31, 32 and 44 (given only as << 1)",
       "class": "constant",
       "page": "41, 43",
       "status": "no_source",
       "source": "",
-      "where": ""
+      "where": "p. 41 reads 'rate parameter epsilon << 1' with no number. The one held rate-model source the paper cites for filling-in, Cao and Grossberg 2005 (pipeline 1.12.387, its A36), also gives epsilon only as 'much less than 1'. The paper names no source for the value."
     },
     {
-      "item": "Normalising constants N+ and N- of the oriented kernels in eqs. 12 and 13",
-      "class": "constant",
-      "page": "36",
-      "status": "no_source",
-      "source": "",
-      "where": ""
-    },
-    {
-      "item": "Figure 5 stimulus: bar positions, widths and luminance levels of the da Vinci display (shown only as an image)",
+      "item": "Figure 5 stimulus geometry: bar positions, lengths, widths and grid placement of the thick and thin bars in each eye (luminances are printed: background 2, dark bars 0.1, p. 15)",
       "class": "input",
       "page": "16",
-      "status": "no_source",
-      "source": "",
-      "where": ""
+      "status": "named_source_not_held",
+      "source": "Nakayama and Shimojo (1990), named in the Figure 5 caption as the experimental display; not in pipeline/titles.tsv or pipeline/aliases.tsv",
+      "where": "Figure 5 gives the inputs as an image only (PDF p. 16); no bar coordinates appear in the text."
     },
     {
-      "item": "Initial state of all state variables, including the habituating gate Psi of eq. 36",
+      "item": "Initial state of all state variables (LGN, V1, V2, V4 cells, the habituating gate Psi of eq. 36, and the interneurons Q and R)",
       "class": "initial-condition",
       "page": "not stated (pp. 15 to 43)",
       "status": "no_source",
       "source": "",
-      "where": ""
+      "where": "No page gives starting values for any state variable. The paper names no source for them."
     },
     {
-      "item": "Numerical integration scheme beyond a discrete step of 0.001 in Matlab",
+      "item": "Numerical integration scheme that turns the printed differential equations into the discrete update (beyond the time step 0.001 and 2000 iterations)",
       "class": "numerical-procedure",
       "page": "15",
       "status": "no_source",
       "source": "",
-      "where": ""
+      "where": "p. 15 gives Matlab, step 0.001 and 2000 iterations; the update rule is not named. The rate-model source 1.12.387 also names no integrator."
+    },
+    {
+      "item": "Boundary treatment of the spatial kernels and shifted indices (eqs. 7 to 9, 12 to 13, 17, 22, 25 to 26, 31, 33, 44) at the edges of the 30 by 60 grid",
+      "class": "numerical-procedure",
+      "page": "15, 36 to 41",
+      "status": "no_source",
+      "source": "",
+      "where": "Not stated on any page. Edge cells of the LGN off-surround and the shifted inputs of eqs. 17 and 22 depend on it, so it is not counted as unneeded."
     }
   ]
 }

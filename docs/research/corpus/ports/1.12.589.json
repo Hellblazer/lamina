@@ -1,10 +1,13 @@
 {
   "tumbler": "1.12.589",
-  "headline": "Figure 4a (PDF p. 26): one left-eye bar and two right-eye bars at Michelson contrast 0.43 are matched binocularly at near and far depths (Panum's limiting case), with no monocular activity.",
-  "headline_page": "PDF p. 26 (Figure 4a); Results text on PDF p. 10",
-  "one_line": "Binocular stereo model: matched simple cells and competing complex cells at seven disparity pools; its headline simulation qualitatively reproduces Panum's limiting case.",
+  "page_checked": true,
+  "has_simulation": true,
+  "headline": "Figure 4a (PDF p. 26): one left-eye bar and two right-eye bars at Michelson contrast 0.43 are matched binocularly at near and far depths (Panum's limiting case), with no monocular activity. The paper's main claim spans Figures 4a to 6c; Figure 4a is the first and is taken as the headline.",
+  "headline_page": "PDF p. 26 (Figure 4a); Results text on PDF p. 10; caption PDF p. 20",
+  "one_line": "Binocular stereo model with seven disparity pools plus monocular pools; the Figure 4a simulation is a qualitative match to Panum's limiting case. Equations 1 to 7 and most constants are printed; W_d, W_0, K_de, the input and luminance scales, the stimulus geometry, the integration step, the stopping rule and the initial state are not.",
   "equations_complete": false,
   "state_variables": 4,
+  "printed_items": 31,
   "quantitative_target": false,
   "missing_constants": 2,
   "missing_functions_or_kernels": 1,
@@ -13,24 +16,24 @@
   "missing_numerical_procedure": 3,
   "missing_total": 12,
   "resolved_by_held": 0,
-  "named_source_not_held": 0,
-  "no_source": 12,
+  "named_source_not_held": 5,
+  "no_source": 7,
   "items": [
     {
       "item": "W_d: binocular matching weights of the left and right simple cells at disparity d, and their scale (Equation 3)",
       "class": "constant",
-      "page": 14,
-      "status": "no_source",
-      "source": null,
-      "where": "Not printed on pp. 14-16; the text gives only the ratio approximately 2 W_0 for monocular kernels (p. 15). Note Parameters and Port assessment."
+      "page": 15,
+      "status": "named_source_not_held",
+      "source": "Grossberg and McLoughlin (1995); McLoughlin and Grossberg (1994), named for the even and odd pooling in the matching stage (PDF p. 8, p. 2 Introduction). Neither is in titles.tsv.",
+      "where": "Eq. 3 (PDF p. 14) uses W_dl and W_dr with no values; PDF p. 15 says only that W_d weighs each eye. No value printed."
     },
     {
       "item": "W_0: scale of the monocular zero-disparity kernels, given only as approximately 2 W_0",
       "class": "constant",
       "page": 15,
-      "status": "no_source",
-      "source": null,
-      "where": "p. 15 gives the ratio only; no value. Note Architecture and Parameters."
+      "status": "named_source_not_held",
+      "source": "Same two works as W_d (the monocular kernels are described as derived from the zero-disparity binocular kernel).",
+      "where": "PDF p. 15 gives the ratio 'approximately 2W_0' only; no value of W_0 is printed."
     },
     {
       "item": "K_de: shift of the cross-disparity inhibition kernel as a function of d minus e (Equation 7)",
@@ -38,31 +41,31 @@
       "page": 16,
       "status": "no_source",
       "source": null,
-      "where": "p. 16 names K_de in Equation 7 with no function of d minus e. Note Parameters and Port assessment."
+      "where": "PDF p. 16 says the shift K_de varies with d minus e, with no function. Julesz (1971) and Marr and Poggio (1976) are cited for line-of-sight competition in general, not for this kernel; neither is held."
     },
     {
-      "item": "I: luminance scale of the input image",
+      "item": "I: luminance scale of the input image in Equations 1 and 2",
       "class": "input",
       "page": 14,
       "status": "no_source",
       "source": null,
-      "where": "Named in the note's list of absent constants; no value or scale on pp. 14-16 or 20-21. Note Parameters."
+      "where": "PDF p. 14 defines I_pq as the input at (p,q) with no scale. Gove, Grossberg and Mingolla (1995) is cited only for LGN cell types; the input values in its note (0.1 and 1.0) belong to its own Figure 16, not to this paper."
     },
     {
       "item": "L_BACK: background luminance of the stimuli",
       "class": "input",
       "page": 20,
-      "status": "no_source",
-      "source": null,
-      "where": "p. 20 gives the Michelson formula C_M = (L_MAX - L_BACK)/(L_MAX + L_BACK) only; no value. Note Parameters."
+      "status": "named_source_not_held",
+      "source": "McKee et al. (1995), named as the source of the Figure 4 stimuli (PDF p. 20). Not in titles.tsv.",
+      "where": "PDF p. 20 gives C_M = (L_MAX - L_BACK)/(L_MAX + L_BACK) with no luminance value."
     },
     {
       "item": "L_MAX: bar luminance of the stimuli (Figure 4a bars at contrast 0.43)",
       "class": "input",
       "page": 20,
-      "status": "no_source",
-      "source": null,
-      "where": "pp. 20-21 give the contrast 0.43 and the formula, not a luminance. Note Parameters and Added items."
+      "status": "named_source_not_held",
+      "source": "McKee et al. (1995), named as the source of the Figure 4 stimuli (PDF p. 20). Not in titles.tsv.",
+      "where": "PDF pp. 20 to 21 give the contrast 0.43 and the formula, not a luminance."
     },
     {
       "item": "Spatial extent of the input image and the number of pixels",
@@ -70,15 +73,15 @@
       "page": 10,
       "status": "no_source",
       "source": null,
-      "where": "p. 10 says each pool tiled the input images; no image size or pixel count is printed. Note Parameters."
+      "where": "PDF p. 10 says each pool tiled the input images; no image size or pixel count is printed anywhere in the text or captions."
     },
     {
       "item": "Stimulus geometry for Figure 4a: bar positions, widths and separations in pixels, beyond the bar count and contrast given in the caption",
       "class": "input",
       "page": 26,
-      "status": "no_source",
-      "source": null,
-      "where": "Figure 4 caption (p. 20) gives one left-eye and two right-eye bars at 0.43; no pixel layout printed. The note's Port assessment says the captions give bar layout, and its later Codex reconciliation says stimulus geometry is not printed; the later section is followed here."
+      "status": "named_source_not_held",
+      "source": "McKee et al. (1995), named as the source of the Figure 4 stimuli (PDF p. 20). Not in titles.tsv.",
+      "where": "PDF p. 20 gives one left-eye and two right-eye bars at 0.43; PDF p. 26 shows the bars schematically with no pixel layout."
     },
     {
       "item": "Summation index ranges p, q, l, r and e in Equations 3 and 6",
@@ -86,7 +89,7 @@
       "page": 15,
       "status": "no_source",
       "source": null,
-      "where": "Not stated on pp. 14-16. Note Parameters."
+      "where": "Not stated on PDF pp. 14 to 16."
     },
     {
       "item": "Initial complex-cell potential C at t = 0",
@@ -94,7 +97,7 @@
       "page": 16,
       "status": "no_source",
       "source": null,
-      "where": "No initial potential stated on p. 16 (Runge-Kutta sentence). Note Integration and Codex reconciliation."
+      "where": "PDF p. 16 gives the Runge-Kutta sentence with no initial potential. The dynamics are not shown to be independent of it."
     },
     {
       "item": "Runge-Kutta integration step size",
@@ -102,7 +105,7 @@
       "page": 16,
       "status": "no_source",
       "source": null,
-      "where": "p. 16 names fourth-order Runge-Kutta, integrated until a steady state was reached; no step size. Note Integration."
+      "where": "PDF p. 16 names fourth-order Runge-Kutta with no step size. The step affects the trajectory, so it is counted as missing."
     },
     {
       "item": "Steady-state stopping criterion and run length for the Runge-Kutta integration",
@@ -110,7 +113,7 @@
       "page": 16,
       "status": "no_source",
       "source": null,
-      "where": "p. 16 gives 'until a steady state was reached' with no tolerance, test or run length. Note Integration."
+      "where": "PDF p. 16 says 'until a steady state was reached' with no tolerance, test or run length."
     }
   ]
 }

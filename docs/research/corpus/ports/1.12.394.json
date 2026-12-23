@@ -2,91 +2,111 @@
   "tumbler": "1.12.394",
   "headline": "Figure 12.37 (PDF p. 37): an Item-and-Order working memory stores a 6-item and a 20-item list under steady attention, giving a primacy gradient for six items and a bowed gradient for twenty.",
   "headline_page": "37",
-  "one_line": "Item-and-Order working memory storing 6- and 20-item lists under steady attention: primacy for six items, a bow for twenty.",
+  "headline_changed": false,
+  "one_line": "Item-and-Order working memory storing 6- and 20-item lists under steady attention: primacy for six items, a bow for twenty. Built as the network with rehearsal and self-inhibition; the figure's own run values are not printed.",
   "equations_complete": false,
+  "has_simulation": true,
+  "page_checked": true,
+  "printed_items": 1,
   "state_variables": 3,
   "missing_constants": 3,
-  "missing_functions_or_kernels": 0,
+  "missing_functions_or_kernels": 3,
   "missing_inputs": 2,
   "missing_initial_conditions": 1,
   "missing_numerical_procedure": 2,
-  "missing_total": 9,
-  "resolved_by_held": 0,
-  "named_source_not_held": 4,
-  "no_source": 5,
+  "missing_total": 11,
+  "resolved_by_held": 1,
+  "named_source_not_held": 0,
+  "no_source": 10,
   "quantitative_target": true,
   "items": [
     {
-      "item": "w, the shunt factor applied to stored activities when each new item arrives (0 < w <= 1)",
+      "item": "F1 shunting on-center off-surround dynamics of the item cells (membrane equation of each item activity)",
+      "class": "equation",
+      "page": "36-37",
+      "status": "resolved_by_held",
+      "source": "Bradski, Carpenter and Grossberg 1994 (1.12.271), which the chapter names for the dynamics of recurrent shunting networks with rehearsal waves and self-inhibition (PDF p. 38)",
+      "where": "1.12.271 note: STORE 0, the one-layer F1 reduction, eqs 1 and 4 (PDF p. 4). The chapter itself prints no equation for this figure; its network is one layer, so STORE 0 is the matching form."
+    },
+    {
+      "item": "Rehearsal-wave readout gate (nonspecific gate that lets the most active item cell be read out)",
+      "class": "equation",
+      "page": "36-37",
+      "status": "no_source",
+      "source": "Named in the chapter as a Bradski et al. 1994 mechanism",
+      "where": "Chapter gives prose only (PDF p. 37). The 1.12.271 note describes the readout gate in prose; its input gates I and I^c gate storage, not readout, and no readout equation is noted."
+    },
+    {
+      "item": "Self-inhibition after each read-out (inhibition of return) and its feedback term",
+      "class": "equation",
+      "page": "36-37",
+      "status": "no_source",
+      "source": "Named in the chapter as a Bradski et al. 1994 mechanism",
+      "where": "Prose only (PDF p. 37, and Figure 12.36 (5), a schematic). The 1.12.271 note says the most active node self-inhibits after read-out, with no equation or value."
+    },
+    {
+      "item": "Input strength A and decay B of the item cells (STORE-type constants for the network)",
       "class": "constant",
-      "page": "37-39",
-      "status": "named_source_not_held",
-      "source": "Grossberg 1978a, 1978b (1978a not in the collection; 1.12.326 is 1978b and its note covers developmental networks, with no w value)",
-      "where": "Note Parameters: no value of w printed on any page; only the bow threshold w > 1/2 (PDF p. 39)"
+      "page": "37",
+      "status": "no_source",
+      "source": "1.12.271 prints A and B only for its own Fig. 3 STORE 0 runs and Table 2 for STORE 3",
+      "where": "No value for Figure 12.37 on any chapter page. The held values belong to other runs, so they do not settle this figure's values."
     },
     {
       "item": "Rehearsal-wave strength and timing",
       "class": "constant",
       "page": "36-37",
-      "status": "named_source_not_held",
-      "source": "Bradski, Carpenter and Grossberg 1994 (1.12.271), which the chapter cites for how parameters set the span",
-      "where": "1.12.271 note: rehearsal wave opens the readout gate; no rehearsal constant among its Table 1 or Table 2 values"
+      "status": "no_source",
+      "source": "Bradski, Carpenter and Grossberg 1994 (1.12.271), held, cited by the chapter for how parameters set the span",
+      "where": "1.12.271 note: no rehearsal constant among its printed values, and no value for this figure's run."
     },
     {
       "item": "Self-inhibition strength (inhibition of return after each read-out item)",
       "class": "constant",
       "page": "36-37",
-      "status": "named_source_not_held",
-      "source": "Bradski, Carpenter and Grossberg 1994 (1.12.271)",
-      "where": "1.12.271 note: the most active node self-inhibits after read-out; no value printed"
+      "status": "no_source",
+      "source": "Bradski, Carpenter and Grossberg 1994 (1.12.271), held",
+      "where": "1.12.271 note: no value printed for the self-inhibition strength."
     },
     {
-      "item": "Differential equations of the rehearsal-wave and self-inhibition terms in the Item-and-Order network",
-      "class": "equation",
-      "page": "36",
-      "status": "named_source_not_held",
-      "source": "Grossberg 1978a, 1978b (1978a not held); Bradski, Carpenter and Grossberg 1994 (1.12.271)",
-      "where": "Note Equations: the chapter prints no equation for these terms; 1.12.271 note prints STORE eqs 1 to 3 with gates, not this term"
-    },
-    {
-      "item": "Steady attention u_i paid to each item when presented, for the 6-item and 20-item lists",
+      "item": "Steady attention u_i and input strength for the 6-item and 20-item lists",
       "class": "input",
       "page": "37",
       "status": "no_source",
-      "source": "none named",
-      "where": "Note Parameters: 'same steady attention' with no values on p. 37; u_i has no value on p. 39"
+      "source": "None named for this figure",
+      "where": "Chapter says only steady attention (PDF p. 37). Figure 12.40 prints the form u_i = u_1 phi^(i-1) + u_inf(1 - phi^(i-1)) with 0 <= phi <= 1, which belongs to the algebraic model and gives no values for this run."
     },
     {
       "item": "Item presentation schedule (duration of each item and gap between items)",
       "class": "input",
       "page": "37",
       "status": "no_source",
-      "source": "none named",
-      "where": "Note Simulations: Figure 12.37 entry gives list lengths 6 and 20 only; no timing printed"
+      "source": "None named for this figure",
+      "where": "Not printed for Figure 12.37. The 1.12.271 durations (10 to 40) and interval (50) belong to its own Section 4 runs."
     },
     {
-      "item": "Initial activity of item cells before the first item is stored",
+      "item": "Initial activity of the item cells before the first item is stored",
       "class": "initial-condition",
       "page": "37",
       "status": "no_source",
-      "source": "none named",
-      "where": "Note Parameters: initial activity 1 is printed only for the algebraic example (p. 39), not for the Figure 12.37 network"
+      "source": "None named",
+      "where": "Not printed on any page."
     },
     {
       "item": "Numerical integration method and step size",
       "class": "numerical-procedure",
       "page": "all",
       "status": "no_source",
-      "source": "none named",
-      "where": "Note Parameters: no numerical method or step size stated for any simulation on any page (text-layer search)"
+      "source": "None named",
+      "where": "Not printed. Needed because the rehearsal and self-inhibition network is a differential-equation run."
     },
     {
       "item": "Run length and stopping rule for each stored list",
       "class": "numerical-procedure",
       "page": "37",
       "status": "no_source",
-      "source": "none named",
-      "where": "Note Simulations and Parameters: not stated for Figure 12.37"
+      "source": "None named",
+      "where": "Not printed. Figure 12.37 shows only the final activities (Final Ys) and gives no time."
     }
   ]
 }

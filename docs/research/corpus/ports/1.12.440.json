@@ -1,31 +1,119 @@
 {
-  "tumbler": "1.12.440",
-  "headline": "Fig. 6A, B: illusory-contour strength (layer 2/3 activity along the illusory portion) against support ratio and line-end inducer density, pages 13 and 14.",
-  "headline_page": "13",
-  "one_line": "Laminar V1 and V2 grouping model with folded feedback; Fig. 6 shows illusory-contour strength rising with support ratio and peaking at mid line-end density.",
-  "state_variables": 7,
-  "equations_complete": false,
-  "missing_constants": 4,
-  "missing_functions_or_kernels": 4,
-  "missing_inputs": 1,
-  "missing_initial_conditions": 1,
-  "missing_numerical_procedure": 1,
-  "missing_total": 11,
-  "resolved_by_held": 0,
-  "named_source_not_held": 2,
-  "no_source": 9,
-  "quantitative_target": true,
-  "items": [
-    {"item": "Layer 6 shunt constants A, B, C and any layer 6 threshold or gain (Eq. 27 is not a shunting equation)", "class": "constant", "page": "13", "status": "no_source", "source": null, "where": "Paper prints none; Grossberg (1980) is cited for shunting in general, not for these values"},
-    {"item": "Amplitude of the layer 6 to 4 on-center off-surround kernel G^L (Eq. 18); widths are printed in Table 3, shape in Fig. 4C", "class": "constant", "page": "10", "status": "no_source", "source": null, "where": "Paper gives shape in Fig. 4C without a source and prints no amplitude"},
-    {"item": "Scale of the layer 2/3 inhibition kernel G^3s (Eq. 23)", "class": "constant", "page": "10", "status": "no_source", "source": null, "where": "No figure or page shows G^3s or gives its scale"},
-    {"item": "Constant K scaling the orientation term in the bipole kernel Z (Eq. 26)", "class": "constant", "page": "10", "status": "named_source_not_held", "source": "1.12.339 (Grossberg and Mingolla 1985, Perception and Psychophysics 38(2)); Ross calls Eq. 26 a variant of kernels from that paper", "where": "The 1.12.339 note lists cooperative kernels F and G (A18, A19, p. 30) with exponents R and T and no K; its bipole kernel is not Ross Eq. 26"},
-    {"item": "Normalisation of the bipole kernel Z and its value at m = 0 (Eq. 26 divides by m and m^2)", "class": "function-or-kernel", "page": "10", "status": "named_source_not_held", "source": "1.12.339 (Grossberg and Mingolla 1985)", "where": "The 1.12.339 note gives no normalisation of a bipole kernel of Ross's form; Ross calls Z normalised (p. 12) without stating how"},
-    {"item": "Normalising constant of the oriented Gaussian kernel (Eq. 5), which the text calls normalised but which is printed without a constant", "class": "function-or-kernel", "page": "8", "status": "no_source", "source": null, "where": "Paper names no source for the normalisation of Eq. 5"},
-    {"item": "Layer 6 inhibitory input and shunt form: Eq. 27 gives layer 6 excitation E^6 = 0.5 E^C + V^3 only", "class": "function-or-kernel", "page": "13", "status": "no_source", "source": null, "where": "Paper prints no layer 6 inhibition and names no source for it"},
-    {"item": "Leading term of LGN ON-cell excitation (Eq. 10), printed blank where Eq. 12 has 1", "class": "function-or-kernel", "page": "9", "status": "no_source", "source": null, "where": "Printed as V^R+ ( + sum V^6 G^Lc); the leading term is not printed and no source is named"},
-    {"item": "Input amplitudes of the Kanizsa-square edge inducers and line-end inducers in Fig. 6 (only the 0 to 255 intensity range of Section 3.1 is printed)", "class": "input", "page": "13", "status": "no_source", "source": null, "where": "No per-display input values are printed for Figs. 6 to 11"},
-    {"item": "Initialisation of the equilibrium iteration over the LGN, 6, 4, 2/3, 6 cycle", "class": "initial-condition", "page": "13", "status": "no_source", "source": null, "where": "Stop rule and iteration count are printed; initial state is not"},
-    {"item": "Relative-change measure near zero for the 10 percent stopping rule of the equilibrium iteration", "class": "numerical-procedure", "page": "13", "status": "no_source", "source": null, "where": "The 10 percent criterion is printed; how it is applied to activities near zero is not"}
-  ]
+ "tumbler": "1.12.440",
+ "headline": "Fig. 6A, B: illusory-contour strength (layer 2/3 activity along the illusory portion) against support ratio and line-end inducer density, page 13.",
+ "headline_page": "13",
+ "one_line": "Laminar V1 and V2 grouping model with folded feedback; Fig. 6 shows illusory-contour strength rising with support ratio and an inverted U in line-end density. The axes carry no values, so the target is qualitative.",
+ "state_variables": 7,
+ "equations_complete": false,
+ "missing_constants": 4,
+ "missing_functions_or_kernels": 4,
+ "missing_inputs": 2,
+ "missing_initial_conditions": 1,
+ "missing_numerical_procedure": 1,
+ "missing_total": 12,
+ "resolved_by_held": 0,
+ "named_source_not_held": 0,
+ "no_source": 12,
+ "quantitative_target": false,
+ "items": [
+  {
+   "item": "Layer 6 shunt constants A, B, C and any layer 6 threshold or gain (Eq. 27 is not a shunting equation)",
+   "class": "constant",
+   "page": "13",
+   "status": "no_source",
+   "source": null,
+   "where": "Paper prints none; Grossberg (1980) is cited for shunting in general, not for these values"
+  },
+  {
+   "item": "Amplitude of the layer 6 to 4 on-center off-surround kernel G^L (Eq. 18); widths are printed in Table 3, shape in Fig. 4C",
+   "class": "constant",
+   "page": "10",
+   "status": "no_source",
+   "source": null,
+   "where": "Paper gives shape in Fig. 4C without a source and prints no amplitude"
+  },
+  {
+   "item": "Scale of the layer 2/3 inhibition kernel G^3s (Eq. 23)",
+   "class": "constant",
+   "page": "10",
+   "status": "no_source",
+   "source": null,
+   "where": "No figure or page shows G^3s or gives its scale"
+  },
+  {
+   "item": "Constant K scaling the orientation term in the bipole kernel Z (Eq. 26)",
+   "class": "constant",
+   "page": "10",
+   "status": "no_source",
+   "source": null,
+   "where": "Paper names Grossberg and Mingolla (1985) as the origin of the kernel family, and that work is held (1.12.339), but its note shows no K: its F and G kernels (A18, A19) have different form and no K. Not printed in any held source"
+  },
+  {
+   "item": "Normalisation of the bipole kernel Z and its value at m = 0 (Eq. 26 divides by m and m^2)",
+   "class": "function-or-kernel",
+   "page": "10",
+   "status": "no_source",
+   "source": null,
+   "where": "Held 1.12.339 gives no normalisation of a bipole kernel of Ross's form; Ross calls Z normalised (p. 12) without stating how"
+  },
+  {
+   "item": "Normalising constant of the oriented Gaussian kernel (Eq. 5), which the text calls normalised but which is printed without a constant",
+   "class": "function-or-kernel",
+   "page": "8",
+   "status": "no_source",
+   "source": null,
+   "where": "Paper names no source for the normalisation of Eq. 5"
+  },
+  {
+   "item": "Layer 6 inhibitory input and shunt form: Eq. 27 gives layer 6 excitation E^6 = 0.5 E^C + V^3 only",
+   "class": "function-or-kernel",
+   "page": "13",
+   "status": "no_source",
+   "source": null,
+   "where": "Paper prints no layer 6 inhibition and names no source for it"
+  },
+  {
+   "item": "Leading term of LGN ON-cell excitation (Eq. 10), printed blank where Eq. 12 has 1",
+   "class": "function-or-kernel",
+   "page": "9",
+   "status": "no_source",
+   "source": null,
+   "where": "Printed as V^R+ ( + sum V^6 G^Lc); the leading term is not printed and no source is named"
+  },
+  {
+   "item": "Input amplitudes of the Kanizsa-square edge inducers and line-end inducers in Fig. 6 (only the 0 to 255 intensity range of Section 3.1 is printed)",
+   "class": "input",
+   "page": "13",
+   "status": "no_source",
+   "source": null,
+   "where": "No per-display input values are printed for Figs. 6 to 11"
+  },
+  {
+   "item": "Pixel size, spacing and length of the Kanizsa-square and line-end inducers in Fig. 6 (drawn in the figure without a scale)",
+   "class": "input",
+   "page": "13",
+   "status": "no_source",
+   "source": null,
+   "where": "Only the 256 by 256 image size is printed; the inducer geometry appears only as small drawn panels with no dimensions"
+  },
+  {
+   "item": "Initialisation of the equilibrium iteration over the LGN, 6, 4, 2/3, 6 cycle",
+   "class": "initial-condition",
+   "page": "13",
+   "status": "no_source",
+   "source": null,
+   "where": "Stop rule and iteration count are printed; initial state is not"
+  },
+  {
+   "item": "Relative-change measure near zero for the 10 percent stopping rule of the equilibrium iteration",
+   "class": "numerical-procedure",
+   "page": "13",
+   "status": "no_source",
+   "source": null,
+   "where": "The 10 percent criterion is printed; how it is applied to activities near zero is not"
+  }
+ ],
+ "page_checked": true,
+ "has_simulation": true,
+ "printed_items": 44
 }

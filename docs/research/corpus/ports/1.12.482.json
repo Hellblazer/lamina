@@ -2,19 +2,22 @@
   "tumbler": "1.12.482",
   "headline": "Table 1 segregation scores M for seven red-blue square displays, computed from the printed Eqs. 1 to 32 on a simplified FACADE subset: ON-cells, two-pass cooperative-competitive bipole loop, complex cells, and the top-minus-bottom segregation score.",
   "headline_page": "PDF 34 (Table 1); activity maps Figures 16 to 18 on PDF 33 to 35",
-  "one_line": "Simplified FACADE model of red-blue square segregation; its Table 1 scores rank black above white backgrounds and vertical above horizontal interspaces, with no quantitative fit.",
+  "one_line": "Simplified FACADE model of red-blue square segregation; its Table 1 scores rank black above white backgrounds and vertical above horizontal interspaces, with no quantitative fit. Eight items are not printed; the held sources supply none of them.",
   "equations_complete": true,
   "state_variables": 3,
   "quantitative_target": true,
-  "missing_constants": 3,
-  "missing_functions_or_kernels": 0,
+  "missing_constants": 2,
+  "missing_functions_or_kernels": 1,
   "missing_initial_conditions": 0,
-  "missing_inputs": 3,
-  "missing_numerical_procedure": 2,
+  "missing_inputs": 4,
+  "missing_numerical_procedure": 1,
   "missing_total": 8,
   "resolved_by_held": 0,
-  "named_source_not_held": 2,
-  "no_source": 6,
+  "named_source_not_held": 1,
+  "no_source": 7,
+  "page_checked": true,
+  "has_simulation": true,
+  "printed_items": 21,
   "items": [
     {
       "item": "Output threshold T of the simple-cell signal function (Eq. 9)",
@@ -22,7 +25,7 @@
       "page": "PDF 39",
       "status": "no_source",
       "source": "",
-      "where": "Eq. 9 names T with no value on PDF 39, and no printed page gives one. The paper names no source and does not call any value fitted. The held note 1.12.589 has a feedback threshold T = 0.025, but in a different stereo-disparity model, so it does not supply this item."
+      "where": "Eq. 9 names T, and PDF 39 gives no value and no source. The held note 1.12.589 has a feedback threshold T = 0.025, in a different stereo-disparity model (McLoughlin and Grossberg 1996), so it does not supply this item."
     },
     {
       "item": "Bipole spatial offset d of the left and right lobe kernels (Eqs. 22, 23)",
@@ -30,15 +33,23 @@
       "page": "PDF 41",
       "status": "named_source_not_held",
       "source": "Grossberg, Mingolla and Williamson (1995), not in collection",
-      "where": "d is a spatial offset with no printed value (PDF 41). The Relations section cites Grossberg, Mingolla and Williamson (1995) for the recurrent bipole implementation that the two-pass loop simplifies; that work is not held and no held note is checked for d."
+      "where": "d has no printed value (PDF 41). The paper cites Grossberg, Mingolla and Williamson (1995) for the recurrent implementation the two-pass loop simplifies. Neither titles.tsv nor aliases.tsv holds that work."
     },
     {
-      "item": "Kernel support (truncation) and units of sigma for the Gaussian and DOOG kernels (Eqs. 2 to 8, 22, 23)",
-      "class": "constant",
+      "item": "Kernel support (summation range) of the convolutions in Eqs. 2, 10, 20 to 28, and of the Gaussians in Eqs. 3, 4, 6",
+      "class": "numerical-procedure",
       "page": "PDF 38 to 41",
-      "status": "named_source_not_held",
-      "source": "Grossberg and Todorovic (1988), held as 1.12.469; its note does not show the item",
-      "where": "The paper cites Grossberg and Todorovic (1988) for the DOOG simple-cell kernels (Relations section). The held note gives isotropic and shifted kernels (A4, A5, A13 to A15, PDF 34 to 35 of that work) and no kernel support, and no oriented DOOG kernel. Kernel support is not printed in this paper; sigma units are stated as not given (PDF 38)."
+      "status": "no_source",
+      "source": "Grossberg and Todorovic (1988), held as 1.12.469",
+      "where": "The sums run over all (p, q) with no truncation printed. The paper names Grossberg and Todorovic (1988) for the DOOG filters. The held note 1.12.469 records the truncation of its own convolution sums as open, so the held source does not print it either. Sigma units are grid units by the equations' own indexing and need no separate item."
+    },
+    {
+      "item": "Excitatory surface signal F at disparity D2 (Eq. 17)",
+      "class": "function-or-kernel",
+      "page": "PDF 40",
+      "status": "no_source",
+      "source": "",
+      "where": "Eqs. 15 and 16 define F only for the larger disparity D1 (the paper says F for D1 is 'given as indicated in Figures 13 and 14'). Eq. 17 uses F at D2 and no equation or text defines it."
     },
     {
       "item": "Stimulus geometry in pixels for the Table 1 displays (square size, interspace width, grid extent)",
@@ -46,7 +57,7 @@
       "page": "PDF 34",
       "status": "no_source",
       "source": "",
-      "where": "Not printed for any display used in Table 1. The only pixel value is the 22-pixel centre spacing in the Figure 19 caption (PDF 36), which belongs to the Beck luminance series, not the Table 1 displays. The paper names no source for the Table 1 stimuli."
+      "where": "Table 1 and Figures 16 to 18 give no sizes. The only pixel geometry in the paper is the 22-pixel spacing of Figure 19, for the Beck (1994) experiment. Beck (1994) and Pessoa, Beck and Mingolla (1996) are named as data sources and neither is held (no matching entries in titles.tsv or aliases.tsv)."
     },
     {
       "item": "Input encoding of the three opponent input fields I^R, I^B and I^A from the luminance distribution",
@@ -54,31 +65,23 @@
       "page": "PDF 37",
       "status": "no_source",
       "source": "",
-      "where": "PDF 37 says only that three grids of units sample the luminance distribution. No numeric encoding is printed, and no source is named for it."
-    },
-    {
-      "item": "Excitatory surface input F at disparity D2 (Eq. 17)",
-      "class": "input",
-      "page": "PDF 40",
-      "status": "no_source",
-      "source": "",
-      "where": "Eq. 17 uses F, but PDF 40 assigns F only for the D1 cases (Eqs. 15, 16). The text says surface feedback is proportional to simple-cell contrast, scaled by kappa = 5.0 (PDF 40), which does not give a D2 value. No source is named."
+      "where": "PDF 37 says the three fields 'sample the luminance distribution' and correspond to R-G, B-Y and B-W inputs. It gives no mapping from square and background luminance to I^R, I^B or I^A."
     },
     {
       "item": "Image grid size (units per field) for the simulations",
-      "class": "numerical-procedure",
-      "page": "PDF 30 to 31",
+      "class": "input",
+      "page": "PDF 30 to 31, PDF 37",
       "status": "no_source",
       "source": "",
-      "where": "Not stated on any page viewed. The paper calls its subset a simplification of Grossberg and McLoughlin (1997), which is not held, but names no source for the grid."
+      "where": "Each field is said to be 'a two-dimensional grid' (PDF 30, PDF 37). No grid size is printed."
     },
     {
-      "item": "Integration step, integrator and steady-state stopping rule for the equilibrium solves of Eqs. 1, 5, 12, 17 and 25",
-      "class": "numerical-procedure",
-      "page": "PDF 38 to 42",
+      "item": "Partition of the display into top and bottom regions used in Eqs. 30 and 31",
+      "class": "input",
+      "page": "PDF 42",
       "status": "no_source",
       "source": "",
-      "where": "The equations are taken at equilibrium (PDF 38 to 41), and the CC loop is run twice (PDF 42). No integrator, step, tolerance or convergence criterion is printed or cited."
+      "where": "Eqs. 30 and 31 sum over the top region t and the bottom region b. The paper does not say which grid positions make up each region, and the scores depend on it."
     }
   ]
 }

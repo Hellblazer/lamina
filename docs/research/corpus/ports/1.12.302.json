@@ -96,5 +96,8 @@
       "source": "",
       "where": ""
     }
-  ]
+  ],
+  "page_checked": true,
+  "has_simulation": true,
+  "printed_items": 20
 }

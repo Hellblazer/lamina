@@ -1,55 +1,82 @@
 {
   "tumbler": "1.12.402",
   "headline": "Paper I's START, run once on 81 CMT variants at vigilance 0.6, gives nine clusters, with cluster 4 the largest at 53 members (Figure 4, PDF 53).",
-  "headline_page": "PDF 53 (Figure 4); Table 7 on PDF 54",
+  "headline_page": "PDF 53 (Figure 4); the rho = 0.6 choice rests on the Figure 3 sweep on PDF 52; Table 7 on PDF 54",
   "equations_complete": false,
   "state_variables": 3,
   "missing_constants": 0,
-  "missing_functions_or_kernels": 2,
+  "missing_functions_or_kernels": 5,
   "missing_initial_conditions": 0,
-  "missing_inputs": 3,
+  "missing_inputs": 4,
   "missing_numerical_procedure": 1,
-  "missing_total": 6,
+  "missing_total": 10,
   "resolved_by_held": 1,
-  "named_source_not_held": 2,
-  "no_source": 3,
+  "named_source_not_held": 3,
+  "no_source": 6,
   "quantitative_target": true,
-  "one_line": "START, a tree-structured ART for grammar-parsed symbolic data; one run on 81 CMT variants at vigilance 0.6 yields nine clusters.",
+  "one_line": "START, a tree-structured ART for grammar-parsed symbolic data; one run on 81 CMT variants at vigilance 0.6 yields nine clusters. Building it needs the CMT row values, the parser, and the tree-level activation and match aggregation, none of which is printed.",
+  "page_checked": true,
+  "has_simulation": true,
+  "printed_items": 10,
   "items": [
     {
-      "item": "CMT flat file rows: 81 variants by 17 columns (rows not printed; built from OMIM, HPO, UniProtKB and HPRD)",
+      "item": "CMT flat file values: 81 variant rows by 17 columns (Table 6 gives feature names and types only; no row values printed)",
       "class": "input",
-      "page": "PDF 47, PDF 70",
+      "page": "PDF 47, PDF 48",
       "status": "named_source_not_held",
-      "source": null,
+      "source": "OMIM, HPO, UniProtKB and HPRD (named on PDF 47; not in the collection)",
       "where": null
     },
     {
-      "item": "Presentation order of the 81 statements in the single pass (only the Figure 3 sweep names shuffled orders)",
+      "item": "Binning of numeric protein length and weight into the length tag and weight tag (Listing 1.1 has the non-terminals, no bin edges)",
       "class": "input",
-      "page": "PDF 52 to 53",
+      "page": "PDF 33, PDF 47",
+      "status": "named_source_not_held",
+      "source": "Paper I's MDPI supplementary Listing S1 (symbolic binning for benchmark data; not held)",
+      "where": null
+    },
+    {
+      "item": "Splitting of piped multi-valued entries and the rest of the column-to-attribute mapping for the 13 attributes not listed in Listing 1.1",
+      "class": "input",
+      "page": "PDF 33, PDF 70",
       "status": "no_source",
       "source": null,
       "where": null
     },
     {
-      "item": "Handling of multi-category fields (piped multi-valued entries) as regular-expression lists before parsing",
+      "item": "Presentation order of the 81 statements in the single run behind Figure 4 (only the Figure 3 Monte Carlo names shuffled orders; no seed or order given)",
       "class": "input",
-      "page": "PDF 70",
+      "page": "PDF 49, PDF 52, PDF 53",
       "status": "no_source",
       "source": null,
       "where": null
     },
     {
-      "item": "Syntactic parser X <- Parser(S, G) that turns each statement into a syntax tree (Earley named as the paper's example; not specified as a procedure)",
+      "item": "Grammar production rules for the attributes not listed in Listing 1.1, and the rule that infers the grammar from the data (Listing 1.1 is printed for the listed attributes only)",
+      "class": "function-or-kernel",
+      "page": "PDF 33, PDF 70",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Syntactic parser X <- Parser(S, G): named as an Earley parser (Hester and Shinan 2021 for the EBNF tooling), with ambiguity resolution unstated",
       "class": "function-or-kernel",
       "page": "PDF 31, PDF 37",
       "status": "named_source_not_held",
+      "source": "Hester and Shinan (2021), the Lerche/Lark tooling; not in the collection",
+      "where": null
+    },
+    {
+      "item": "Aggregation of the per-ProtoNode fuzzy intersections into the tree activation T_j and tree match M_j (Eqs. 1 and 2 are printed for one node; how node terms combine over the tree is not)",
+      "class": "function-or-kernel",
+      "page": "PDF 34, PDF 35",
+      "status": "no_source",
       "source": null,
       "where": null
     },
     {
-      "item": "Fuzzy intersection (fuzzy AND) used in the activation and match I (1) and I (2) in place of the printed binary intersection",
+      "item": "Fuzzy intersection (fuzzy AND) in the activation and match, in place of the binary intersection in Eqs. 1 and 2",
       "class": "function-or-kernel",
       "page": "PDF 34",
       "status": "resolved_by_held",
@@ -57,9 +84,17 @@
       "where": "Fuzzy ART note, eq (3), p. 6: fuzzy AND as componentwise minimum"
     },
     {
-      "item": "Grammar inference rule that produces the CMT grammar from the data (Listing 1.1 is printed; the rule is not)",
+      "item": "Which ProtoNodes receive the Eq. 3-4 weight update on a learning step (the paper says the update runs at each non-terminal position up the prototype tree, in words only)",
+      "class": "function-or-kernel",
+      "page": "PDF 35, PDF 36",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Tie-breaking in the winner selection J = arg max T_j over the active set (no rule printed for equal activations)",
       "class": "numerical-procedure",
-      "page": "PDF 33",
+      "page": "PDF 37",
       "status": "no_source",
       "source": null,
       "where": null

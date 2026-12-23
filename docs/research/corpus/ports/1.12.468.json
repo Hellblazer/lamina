@@ -1,38 +1,176 @@
 {
-  "tumbler": "1.12.468",
-  "headline": "Incremental learning of 29 phrases from twelve nursery-rhyme melodies by an unsupervised two-field masking-field network, with one-, two- and three-note expectation probes that match the phrase set.",
-  "headline_page": "PDF p. 15 (learning result, in prose); expectations in Tables III to V on pp. 18 to 19. The paper has no simulation figure with axes.",
-  "one_line": "Unsupervised two-field masking-field network for melody phrases; it learns 29 phrases in typically fewer than five presentations each, with matching expectations.",
-  "equations_complete": false,
-  "state_variables": 7,
-  "quantitative_target": true,
-  "missing_constants": 9,
-  "missing_functions_or_kernels": 4,
-  "missing_initial_conditions": 2,
-  "missing_inputs": 2,
-  "missing_numerical_procedure": 1,
-  "missing_total": 18,
-  "resolved_by_held": 4,
-  "named_source_not_held": 5,
-  "no_source": 9,
-  "items": [
-    {"item": "B, the excitatory saturation constant of masking-field eq (1)", "class": "constant", "page": 7, "status": "resolved_by_held", "source": "1.12.322 (Cohen and Grossberg 1987, masking fields)", "where": "p. 24: B = 1. The Page note names Cohen and Grossberg 1987 as the masking field it builds on, but does not say which of their values Page uses."},
-    {"item": "C, the inhibitory saturation constant of masking-field eq (1)", "class": "constant", "page": 7, "status": "resolved_by_held", "source": "1.12.322 (Cohen and Grossberg 1987, masking fields)", "where": "p. 24: C = 1 with F = 1088 (Figs 3, 4) and C = 0.125 with F = 8704 (Figs 6, 7, 9 to 11, 13). The two values are per figure set, and the Page note does not say which one Page uses."},
-    {"item": "f, the signal function of masking-field eq (1)", "class": "function-or-kernel", "page": 7, "status": "resolved_by_held", "source": "1.12.322 (Cohen and Grossberg 1987, masking fields)", "where": "p. 24, eq (A22): f(w) = [w]+^2 / (f0 + [w]+^2), with f0 = 1. The Page note does not say this is the f it uses."},
-    {"item": "g, the signal function of masking-field eq (1)", "class": "function-or-kernel", "page": 7, "status": "resolved_by_held", "source": "1.12.322 (Cohen and Grossberg 1987, masking fields)", "where": "p. 24, eq (A23): g(w) = [w]+^2 / (g0 + [w]+^2), with g0 = 16. The Page note does not say this is the g it uses."},
-    {"item": "rho, the vigilance parameter in eqs (17) and (18)", "class": "constant", "page": 12, "status": "named_source_not_held", "source": "Nigrin 1990 and Nigrin 1992 (SONNET 1, the network this paper modifies); not in the collection", "where": "No title match for Nigrin in titles.tsv or aliases.tsv."},
-    {"item": "r_ji, the learning modulator in eqs (9) and (11), which the paper does not define", "class": "function-or-kernel", "page": 10, "status": "named_source_not_held", "source": "Page 1993 (author's earlier work); not in the collection", "where": "The paper says Page 1993 suggests omitting r_ji (sentence after eq 11, p. 11). No Page 1993 entry in titles.tsv or aliases.tsv."},
-    {"item": "Feedback stability constraints on the top-down weights (eq 19 and the S_j normalization)", "class": "function-or-kernel", "page": 12, "status": "named_source_not_held", "source": "Nigrin 1990 and Nigrin 1992; not in the collection", "where": "The paper says further constraints in Nigrin 1990, 1992 ensure feedback stability and does not give them (p. 12)."},
-    {"item": "Cutoff below which the L_i term is 0 in eqs (9) and (11)", "class": "constant", "page": 11, "status": "no_source", "source": "none", "where": "The paper gives L_i = 0 for small bottom-up weight vectors and L otherwise, and gives no cutoff for small."},
-    {"item": "K16, the threshold on W+ for membership of the expectation set P (eq 26)", "class": "constant", "page": 18, "status": "no_source", "source": "none", "where": "K16 is printed in eq (26) with no value and no source."},
-    {"item": "Tolerance within which I^x counts as not significantly below W^x (the on-target test, eqs 22 to 25)", "class": "constant", "page": 18, "status": "no_source", "source": "none", "where": "Not valued on pp. 17 to 18."},
-    {"item": "F1 overload threshold that resets the item field (exact value)", "class": "constant", "page": 9, "status": "no_source", "source": "none", "where": "Text gives overload after about 7 beats (p. 15) and no threshold value (pp. 9, 16)."},
-    {"item": "Individual F1 reset threshold that zeroes cells above it", "class": "constant", "page": 9, "status": "no_source", "source": "none", "where": "Not valued on pp. 9 and 16."},
-    {"item": "M, the number of F1 cells per item in the repeated-item scheme", "class": "constant", "page": 13, "status": "named_source_not_held", "source": "Nigrin 1990; not in the collection", "where": "The paper adopts Nigrin's scheme (p. 13) and gives no value for M. No Nigrin entry in titles.tsv or aliases.tsv."},
-    {"item": "Attentional beat-tracker signal that gates changes in F1", "class": "input", "page": 8, "status": "named_source_not_held", "source": "Page 1993 (author's earlier work); not in the collection", "where": "The paper says Page 1993 describes the beat-tracker and this paper only assumes it (p. 8)."},
-    {"item": "Input duration for each note (the time each item's F1 input is switched on)", "class": "input", "page": 15, "status": "no_source", "source": "none", "where": "Each item is on for a set time (p. 15), and the value is not printed (gate duration, pp. 8 and 14)."},
-    {"item": "Initial value of the dilution parameter D_i", "class": "initial-condition", "page": 12, "status": "no_source", "source": "none", "where": "Not stated on any page (p. 12 gives eq 14 and no initial value)."},
-    {"item": "Distribution of the random initial network weights", "class": "initial-condition", "page": 15, "status": "no_source", "source": "none", "where": "Weights are randomly initialized before each ordering (p. 15) with no distribution or range given."},
-    {"item": "Integration method and step size for the simulated ODEs", "class": "numerical-procedure", "page": 15, "status": "no_source", "source": "none", "where": "Not printed on any page. The presentation procedure (p. 15) gives the run structure but no integrator."}
-  ]
+ "tumbler": "1.12.468",
+ "headline": "Incremental learning of 29 short phrases from twelve nursery-rhyme melodies by an extended, unsupervised SONNET 1 network: ideal learning (no spurious commitment) in typically fewer than five presentations per phrase over five random orderings, with one-, two- and three-note expectation probes that match the phrase set.",
+ "headline_page": "PDF p. 1 (abstract: phrase learning tested before melody learning); learning result PDF p. 15 (printed p. 236); expectation tables III to V on PDF pp. 18 to 19 (printed pp. 239 to 241).",
+ "headline_changed": false,
+ "page_checked": true,
+ "has_simulation": true,
+ "one_line": "The headline is the phrase-learning simulation: 29 phrases learned to an ideal-learning criterion. Most constants and the sizes, stimuli and run structure are printed (29 items); the integrator, the vigilance value, the repeat-cell count M, several thresholds and the initial values of some weights are not.",
+ "equations_complete": false,
+ "state_variables": 7,
+ "quantitative_target": false,
+ "printed_items": 29,
+ "missing_total": 19,
+ "missing_constants": 9,
+ "missing_functions_or_kernels": 4,
+ "missing_initial_conditions": 3,
+ "missing_inputs": 2,
+ "missing_numerical_procedure": 1,
+ "resolved_by_held": 4,
+ "named_source_not_held": 5,
+ "no_source": 10,
+ "items": [
+  {
+   "item": "B, the excitatory saturation constant of masking-field eq (1)",
+   "class": "constant",
+   "page": 7,
+   "status": "resolved_by_held",
+   "source": "1.12.322 (Cohen and Grossberg 1987): B = 1 in every figure set",
+   "where": "Eq (1) on PDF p. 7 uses B with no value. Page names the Cohen-Grossberg masking field as the one described (PDF p. 7). The held note gives B = 1."
+  },
+  {
+   "item": "C, the inhibitory saturation constant of masking-field eq (1)",
+   "class": "constant",
+   "page": 7,
+   "status": "resolved_by_held",
+   "source": "1.12.322 (Cohen and Grossberg 1987): C = 1 with F = 1088, or C = 0.125 with F = 8704, per figure set",
+   "where": "Page prints no value for C. The held source gives two pairs, and Page does not say which pair his network uses, so the value is a choice rather than a single resolved number."
+  },
+  {
+   "item": "f, the self-excitation signal function of masking-field eq (1)",
+   "class": "function-or-kernel",
+   "page": 7,
+   "status": "resolved_by_held",
+   "source": "1.12.322 (Cohen and Grossberg 1987), eq A22: f(w) = [w]+^2 / (f0 + [w]+^2), f0 = 1",
+   "where": "Page calls f a self-excitation term (PDF p. 7) and gives no form. The form is not printed in this paper."
+  },
+  {
+   "item": "g, the inhibitory signal function of masking-field eq (1)",
+   "class": "function-or-kernel",
+   "page": 7,
+   "status": "resolved_by_held",
+   "source": "1.12.322 (Cohen and Grossberg 1987), eq A23: g(w) = [w]+^2 / (g0 + [w]+^2), g0 = 16",
+   "where": "Page writes g(x_m) in eq (1) (PDF p. 7) and gives no form."
+  },
+  {
+   "item": "rho, the vigilance parameter in eqs (17) and (18)",
+   "class": "constant",
+   "page": 12,
+   "status": "named_source_not_held",
+   "source": "Nigrin 1990 and Nigrin 1992 (SONNET 1); not in titles.tsv or aliases.tsv",
+   "where": "Page defines rho as the vigilance parameter (PDF p. 12) and gives no value."
+  },
+  {
+   "item": "r_ji, the learning modulator in eqs (9) and (11)",
+   "class": "function-or-kernel",
+   "page": 11,
+   "status": "named_source_not_held",
+   "source": "Page 1993 (unpublished thesis); not in the collection",
+   "where": "Page says Page 1993 suggests r_ji should best be omitted (PDF p. 11). The paper does not define it and does not say whether the reported runs omit it."
+  },
+  {
+   "item": "Feedback stability constraints on the top-down weights (eq 19 and the S_j normalization)",
+   "class": "function-or-kernel",
+   "page": 12,
+   "status": "named_source_not_held",
+   "source": "Nigrin 1990 and Nigrin 1992; not in the collection",
+   "where": "Page says further constraints in Nigrin 1990, 1992 ensure feedback stability and does not give them (PDF p. 12)."
+  },
+  {
+   "item": "M, the number of F1 cells per item in the repeated-item scheme",
+   "class": "constant",
+   "page": 13,
+   "status": "named_source_not_held",
+   "source": "Nigrin 1990; not in the collection",
+   "where": "Needed: the simulations were extended to repeated items (PDF pp. 13 to 14), and Table I contains repeated items (melodies 5, 8 and 12). Page gives no value for M."
+  },
+  {
+   "item": "Attentional beat-tracker signal that gates changes in F1",
+   "class": "input",
+   "page": 8,
+   "status": "named_source_not_held",
+   "source": "Page 1993 (unpublished thesis); not in the collection",
+   "where": "Page says the beat-tracker is described in Page 1993 and only assumed here (PDF p. 8). The gate of eq (2) depends on it."
+  },
+  {
+   "item": "F1 gate time t_c and beat period in simulated time",
+   "class": "input",
+   "page": 8,
+   "status": "no_source",
+   "source": "none",
+   "where": "The gate time t_c is not valued (PDF pp. 8 and 14). K12 is about 2 t_c (PDF p. 12) and K12 = 0.3 is printed, which gives t_c only approximately. No beat period in simulated time is printed, so the input timing of each note is not fixed."
+  },
+  {
+   "item": "Cutoff below which the L_i term is 0 in eqs (9) and (11)",
+   "class": "constant",
+   "page": 11,
+   "status": "no_source",
+   "source": "none",
+   "where": "Page sets L_i = 0 for small bottom-up weight vectors and L otherwise (PDF p. 11) and gives no cutoff for small."
+  },
+  {
+   "item": "K16, the threshold on W+ for membership of the expectation set P (eq 26)",
+   "class": "constant",
+   "page": 18,
+   "status": "no_source",
+   "source": "none",
+   "where": "Eq (26) prints K16 with no value (PDF p. 18), and the text says latitude in its setting is allowed. The printed footnote parameter list has no K16."
+  },
+  {
+   "item": "Tolerance within which I^x counts as not significantly below W^x (the on-target test, eqs 22 to 25)",
+   "class": "constant",
+   "page": 18,
+   "status": "no_source",
+   "source": "none",
+   "where": "The text says a cell is on target when I^x is not significantly lower than W^x (PDF pp. 17 to 18). No tolerance is valued."
+  },
+  {
+   "item": "F1 overload threshold that resets the item field",
+   "class": "constant",
+   "page": 9,
+   "status": "no_source",
+   "source": "none",
+   "where": "The text gives overload after about 7 beats (PDF p. 15) and no threshold on the F1 total activation (PDF p. 9)."
+  },
+  {
+   "item": "Individual F1 reset threshold that zeroes cells above it",
+   "class": "constant",
+   "page": 9,
+   "status": "no_source",
+   "source": "none",
+   "where": "The text says the threshold was set for the phrase set (PDF p. 16) and gives no value (PDF p. 9)."
+  },
+  {
+   "item": "Initial value of the dilution parameter D_i",
+   "class": "initial-condition",
+   "page": 12,
+   "status": "no_source",
+   "source": "none",
+   "where": "Eq (14) gives the dynamics (PDF p. 12). No initial value is stated on any page."
+  },
+  {
+   "item": "Initial values of the secondary weights w and the lateral weights z-",
+   "class": "initial-condition",
+   "page": 11,
+   "status": "no_source",
+   "source": "none",
+   "where": "Printed: activations start at zero (PDF p. 15) and the feedback weights z^f start at zero (PDF p. 12). Eq (11) for w and eq (17) for z- need starting values, and none is given."
+  },
+  {
+   "item": "Distribution of the random initial network weights",
+   "class": "initial-condition",
+   "page": 15,
+   "status": "no_source",
+   "source": "none",
+   "where": "Weights are randomly initialized before each of the five orderings (PDF p. 15) with no distribution or range."
+  },
+  {
+   "item": "Integration method and step size for the simulated ODEs",
+   "class": "numerical-procedure",
+   "page": 15,
+   "status": "no_source",
+   "source": "none",
+   "where": "Not printed on any page. The presentation procedure (PDF p. 15) gives the run structure but no integrator or step."
+  }
+ ]
 }

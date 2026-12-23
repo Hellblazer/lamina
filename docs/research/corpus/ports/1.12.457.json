@@ -1,34 +1,152 @@
 {
   "tumbler": "1.12.457",
-  "headline": "Reynolds et al. (1999) attention and competition: layer 2/3 response to a target alone, a target with a distractor, and the distractor with attention on the target (Figure 2e)",
-  "headline_page": "PDF p. 6",
+  "headline": "Grossberg and Raizada (1999) contrast-dependent grouping: layer 4 activity at the target position against target contrast, with collinear flankers (Figure 1c, the Polat et al. simulation)",
+  "headline_page": "PDF p. 5",
+  "headline_changed": true,
+  "page_checked": true,
+  "has_simulation": true,
   "equations_complete": false,
   "state_variables": 5,
   "quantitative_target": true,
-  "one_line": "Laminar V1 and V2 model sharing layer 6 to 4 feedback between attention and grouping; its simulation shows attention protecting a target from a distractor.",
-  "missing_total": 14,
-  "resolved_by_held": 0,
-  "named_source_not_held": 5,
-  "no_source": 9,
-  "missing_constants": 6,
-  "missing_functions_or_kernels": 4,
-  "missing_inputs": 2,
-  "missing_initial_conditions": 0,
+  "one_line": "V1 and V2 laminar model; the Figure 1c simulation needs the kernel shapes, Table 1 weights, reversal and leak constants, and step/tolerance settings, none printed.",
+  "printed_items": 11,
+  "missing_total": 16,
+  "missing_constants": 4,
+  "missing_functions_or_kernels": 5,
+  "missing_inputs": 4,
+  "missing_initial_conditions": 1,
   "missing_numerical_procedure": 2,
+  "resolved_by_held": 1,
+  "named_source_not_held": 3,
+  "no_source": 12,
   "items": [
-    {"item": "membrane capacitance C_m", "class": "constant", "page": "PDF p. 16 (printed p. 13)", "status": "no_source", "source": "", "where": ""},
-    {"item": "reversal potentials E_excit, E_inhib, E_leak", "class": "constant", "page": "PDF p. 16 (printed p. 13)", "status": "no_source", "source": "", "where": ""},
-    {"item": "leak conductance gamma_leak", "class": "constant", "page": "PDF p. 16 (printed p. 13)", "status": "no_source", "source": "", "where": ""},
-    {"item": "conductance inputs gamma_excit(t) and gamma_inhib(t) (defined only as total inputs)", "class": "function-or-kernel", "page": "PDF p. 16 (printed p. 13)", "status": "no_source", "source": "", "where": ""},
-    {"item": "strength of the layer 6 to layer 4 on-center and off-surround", "class": "constant", "page": "PDF p. 17 (printed p. 14), Table 1", "status": "named_source_not_held", "source": "Table 1 cited experiments (numbered refs; not matched to held works in the note)", "where": ""},
-    {"item": "connection weights of the other Table 1 connections (layer 2/3 horizontal, interneuron, LGN, layer routing)", "class": "constant", "page": "PDF p. 17 (printed p. 14), Table 1", "status": "named_source_not_held", "source": "Table 1 cited experiments (numbered refs; not matched to held works in the note)", "where": ""},
-    {"item": "kernel shapes of the layer 6 to 4 and layer 2/3 horizontal connections (beyond the difference-of-Gaussian and offset filters)", "class": "function-or-kernel", "page": "PDF p. 17 (printed p. 14), Table 1", "status": "named_source_not_held", "source": "Table 1 cited experiments (numbered refs; not matched to held works in the note)", "where": ""},
-    {"item": "form of the attention off-surround, whose strength declines with distance from the attended location", "class": "function-or-kernel", "page": "PDF p. 8", "status": "named_source_not_held", "source": "ref 13, cited for this sentence; the note gives its author as Caputo and Guerra 1998 only through the Figure 2 caption. Not in the collection.", "where": ""},
-    {"item": "equation for the attention field, i.e. how the 2-D Gaussian enters layer 6", "class": "function-or-kernel", "page": "PDF p. 6 and p. 14", "status": "no_source", "source": "", "where": ""},
-    {"item": "attention Gaussian strength (peak)", "class": "input", "page": "PDF p. 14 (control text only; not printed for the Reynolds simulation on any page)", "status": "no_source", "source": "", "where": ""},
-    {"item": "Reynolds stimulus settings (target and distractor geometry, contrast, spacing)", "class": "input", "page": "PDF p. 6 (Figure 2 caption)", "status": "named_source_not_held", "source": "Reynolds et al. 1999, ref 14. Not in the collection: no first-author Reynolds 1999 entry in titles.tsv or aliases.tsv.", "where": ""},
-    {"item": "layer 6 and layer 4 cell counts and grid spacing", "class": "constant", "page": "PDF pp. 1-17 (not printed)", "status": "no_source", "source": "", "where": ""},
-    {"item": "integration step size", "class": "numerical-procedure", "page": "PDF p. 16 (printed p. 13)", "status": "no_source", "source": "", "where": ""},
-    {"item": "convergence tolerance for the stopping rule (run until equilibrium; tolerance not printed)", "class": "numerical-procedure", "page": "PDF p. 16 (printed p. 13)", "status": "no_source", "source": "", "where": ""}
+    {
+      "item": "reversal potentials E_excit, E_inhib, E_leak",
+      "class": "constant",
+      "page": "PDF p. 16 (printed p. 13)",
+      "status": "no_source",
+      "source": "",
+      "where": "Methods: named as parameters, no values"
+    },
+    {
+      "item": "leak conductance gamma_leak",
+      "class": "constant",
+      "page": "PDF p. 16 (printed p. 13)",
+      "status": "no_source",
+      "source": "",
+      "where": "Methods: named as constant, no value"
+    },
+    {
+      "item": "input conductance sums gamma_excit(t), gamma_inhib(t) per layer (which weighted signals enter each)",
+      "class": "function-or-kernel",
+      "page": "PDF p. 16 (printed p. 13)",
+      "status": "no_source",
+      "source": "",
+      "where": "Methods: defined only as total inputs"
+    },
+    {
+      "item": "center/surround balance of the retina and LGN difference-of-Gaussian fields (sd 0.3 and 1.0 printed)",
+      "class": "function-or-kernel",
+      "page": "PDF p. 17 (printed p. 14)",
+      "status": "no_source",
+      "source": "",
+      "where": "Methods: DoG given in words with sds only"
+    },
+    {
+      "item": "oriented difference-of-offset-Gaussian filter set: orientations, extent and amplitudes (sd 0.5 and offset 0.25 printed)",
+      "class": "function-or-kernel",
+      "page": "PDF p. 17 (printed p. 14)",
+      "status": "no_source",
+      "source": "",
+      "where": "Methods: filter given in words with sds and offset only"
+    },
+    {
+      "item": "layer 2/3 bipole kernel shape and weights (length 15 and 20 px printed)",
+      "class": "function-or-kernel",
+      "page": "PDF p. 17 (printed p. 14)",
+      "status": "named_source_not_held",
+      "source": "Table 1 refs 47 (Bosking et al.), 48 (Schmidt et al.), 55 (Amir et al.): none in titles.tsv or aliases.tsv",
+      "where": ""
+    },
+    {
+      "item": "layer 6 to layer 4 on-center and off-surround kernel shape, extent and strength",
+      "class": "function-or-kernel",
+      "page": "PDF p. 13-14 (printed pp. 10, 13-14), Table 1",
+      "status": "named_source_not_held",
+      "source": "Table 1 refs 22 (Stratford et al.), 58 (McGuire et al.), 59 (Ahmed et al.): not held; held ref 10 (Callaway 1998, 1.12.558) gives qualitative strengths only",
+      "where": ""
+    },
+    {
+      "item": "numerical connection weights of the Table 1 connections (LGN to 4 and 6, 2/3 recurrent, interneuron, feedback into layer 6, V1 to V2)",
+      "class": "constant",
+      "page": "PDF p. 14 (printed p. 14), Table 1",
+      "status": "named_source_not_held",
+      "source": "Table 1 refs 56, 57, 60, 62, 63, 65, 67 to 71: not held; the held Callaway 1998 review gives only qualitative relative strengths",
+      "where": ""
+    },
+    {
+      "item": "Gabor size, spatial frequency and flank separation in model pixels",
+      "class": "input",
+      "page": "PDF p. 5 (Figure 1a caption, no values)",
+      "status": "no_source",
+      "source": "",
+      "where": "Polat 1998 gives degrees and 3 to 4 wavelengths, not model pixels"
+    },
+    {
+      "item": "flank contrast (fixed high contrast in the Figure 1 caption)",
+      "class": "input",
+      "page": "PDF p. 5 (Figure 1a caption)",
+      "status": "resolved_by_held",
+      "source": "Polat et al. 1998, 1.12.443: Results 'two 80% flanks' (PDF p. 2 text), Methods 50% or 80% per cell (PDF p. 4). Caveat: the paper names Polat only as the stimulus's basis.",
+      "where": "1.12.443 note, lines 37 and 95"
+    },
+    {
+      "item": "target contrast sweep points (axis 7 to 23 percent; plotted points unlabelled)",
+      "class": "input",
+      "page": "PDF p. 5 (Figure 1c)",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "mapping from Gabor contrast to input amplitude (units, gain, luminance)",
+      "class": "input",
+      "page": "PDF p. 13 (printed p. 10 and p. 13)",
+      "status": "no_source",
+      "source": "",
+      "where": "Retina and LGN stages in words only"
+    },
+    {
+      "item": "network size: positions, orientations, grid spacing and cell counts per layer",
+      "class": "constant",
+      "page": "PDF pp. 1-17 (not printed)",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "integration step size",
+      "class": "numerical-procedure",
+      "page": "PDF p. 16 (printed p. 13)",
+      "status": "no_source",
+      "source": "",
+      "where": "RK4 printed; step not printed"
+    },
+    {
+      "item": "equilibrium convergence tolerance (run until equilibrium; tolerance not printed)",
+      "class": "numerical-procedure",
+      "page": "PDF p. 16 (printed p. 13)",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "initial conditions (starting V and conductances)",
+      "class": "initial-condition",
+      "page": "PDF p. 16 (printed p. 13)",
+      "status": "no_source",
+      "source": "",
+      "where": "Not printed; not shown to be irrelevant, so counted"
+    }
   ]
 }

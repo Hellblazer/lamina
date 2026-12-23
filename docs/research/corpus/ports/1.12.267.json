@@ -1,32 +1,104 @@
 {
-  "tumbler": "1.12.267",
-  "headline": "Task 1a, canonical concave obstacle: the centroid trajectory (Fig. 4, with Map 1-3 snapshots in Figs. 6-8) is complete from start to goal by t = 200 ms (p. 6).",
-  "headline_page": "6",
-  "one_line": "Three-map shunting model of spatial lookahead planning; its headline run builds a full start-to-goal route around a concave obstacle within 200 ms.",
-  "equations_complete": true,
-  "state_variables": 3,
-  "quantitative_target": true,
-  "missing_total": 12,
-  "missing_constants": 2,
-  "missing_functions_or_kernels": 2,
-  "missing_initial_conditions": 3,
-  "missing_inputs": 4,
-  "missing_numerical_procedure": 1,
-  "resolved_by_held": 0,
-  "named_source_not_held": 0,
-  "no_source": 12,
-  "items": [
-    {"item": "Neighbourhood size of N_ij (four or eight neighbours)", "class": "constant", "page": "5", "status": "no_source", "source": null, "where": "not stated in the text or figures"},
-    {"item": "Value and role of the constant 20 in Eq. 12 (value printed in the equation, not in Table 1; choice not explained)", "class": "constant", "page": "6", "status": "no_source", "source": null, "where": "p. 6 calls it a contrast-scaling parameter; no reason given"},
-    {"item": "How the obstacle-boundary indicator B is computed from an occupancy map", "class": "function-or-kernel", "page": "5", "status": "no_source", "source": null, "where": "Eq. 5 defines B only as 1 across an obstacle boundary"},
-    {"item": "Summand of the lateral inhibition in Eq. 10 (printed as g(C_ij) inside the sum over kl not equal to ij; index problem open)", "class": "function-or-kernel", "page": "6", "status": "no_source", "source": null, "where": "the paper gives no corrected form"},
-    {"item": "Grid size and cell scale for Tasks 1a to 1e (only the Fig. 11 grid is stated)", "class": "input", "page": "5", "status": "no_source", "source": null, "where": "Parameters section, p. 5-6"},
-    {"item": "Obstacle, start and goal layout for Task 1a (given only as a picture, no coordinates)", "class": "input", "page": "3", "status": "no_source", "source": null, "where": "Fig. 1a; page view p. 3 shows no coordinates"},
-    {"item": "Release rule for the start-cell drive I_start in Eq. 7", "class": "input", "page": "5", "status": "no_source", "source": null, "where": "no release rule stated"},
-    {"item": "Placement of the J input: start cell (Eq. 7) versus goal position (text under Eq. 6)", "class": "input", "page": "5", "status": "no_source", "source": null, "where": "paper is inconsistent; note follows Eq. 7, paper does not resolve it"},
-    {"item": "Initial state S of Map 1", "class": "initial-condition", "page": "5-6", "status": "no_source", "source": null, "where": "not stated in the extracted text or on pages 5 to 6"},
-    {"item": "Initial state L of Map 2", "class": "initial-condition", "page": "5-6", "status": "no_source", "source": null, "where": "not stated in the extracted text or on pages 5 to 6"},
-    {"item": "Initial state C of Map 3", "class": "initial-condition", "page": "5-6", "status": "no_source", "source": null, "where": "not stated in the extracted text or on pages 5 to 6"},
-    {"item": "Run length and stopping rule for the Task 1a simulation (Euler step 0.005 ms is printed; the end of the run is not)", "class": "numerical-procedure", "page": "6", "status": "no_source", "source": null, "where": "trajectory shown to 200 ms; no stopping rule stated"}
-  ]
+ "tumbler": "1.12.267",
+ "headline": "Task 1a, canonical concave obstacle: the centroid trajectory (Fig. 4, with Map 1-3 snapshots in Figs. 6-8) is complete from start to goal by t = 200 ms (p. 6).",
+ "headline_page": "6",
+ "headline_changed": false,
+ "has_simulation": true,
+ "page_checked": true,
+ "printed_items": 20,
+ "one_line": "Three-map shunting model of spatial lookahead planning; its headline run builds a full start-to-goal route around a concave obstacle within 200 ms, with no quantitative target in the paper.",
+ "equations_complete": false,
+ "state_variables": 3,
+ "quantitative_target": false,
+ "missing_total": 10,
+ "missing_constants": 0,
+ "missing_functions_or_kernels": 4,
+ "missing_inputs": 2,
+ "missing_initial_conditions": 3,
+ "missing_numerical_procedure": 1,
+ "resolved_by_held": 1,
+ "named_source_not_held": 0,
+ "no_source": 9,
+ "items": [
+  {
+   "item": "Neighbourhood N_ij for the diffusion sum in Eqs. 1 and 4 (four or eight neighbours)",
+   "class": "function-or-kernel",
+   "page": "5",
+   "status": "resolved_by_held",
+   "source": "1.12.469 (Grossberg & Todorovic 1988), A24, p. 35: four lattice nearest neighbours, reduced at lattice edges; the paper names that source for its boundary-gated diffusion",
+   "where": "Ivey et al. state only 'immediate neighbors' (p. 5); the four-neighbour set is inferred from the named source, not printed here"
+  },
+  {
+   "item": "Edge handling for the 5 by 5 convolution G*Psi in Eq. 6 and for the Map 3 sum in Eq. 10 at grid borders",
+   "class": "function-or-kernel",
+   "page": "5-6",
+   "status": "no_source",
+   "source": null,
+   "where": "not stated in the text or on pages 5 to 6; the held source's edge rule for its 2-D convolution is itself open (1.12.469, p. 34)"
+  },
+  {
+   "item": "How the obstacle-boundary indicator B of Eq. 5 is computed from an occupancy map",
+   "class": "function-or-kernel",
+   "page": "5",
+   "status": "no_source",
+   "source": null,
+   "where": "Eq. 5 defines B only as 1 across an obstacle boundary between two cells"
+  },
+  {
+   "item": "Summand of the lateral inhibition in Eq. 10 (printed as g(C_ij) inside the sum over kl not equal to ij)",
+   "class": "function-or-kernel",
+   "page": "6",
+   "status": "no_source",
+   "source": null,
+   "where": "literal reading gives (count - 1) times g(C_ij); the intended summand is almost certainly g(C_kl), which the paper does not confirm"
+  },
+  {
+   "item": "Grid size and cell scale for Tasks 1a to 1e (only the Fig. 11 grid of 100 by 100 is stated)",
+   "class": "input",
+   "page": "5-6",
+   "status": "no_source",
+   "source": null,
+   "where": "Parameters section, pp. 5-6; Fig. 11 grid is for the separate gradient comparison"
+  },
+  {
+   "item": "Obstacle, start and goal layout for Task 1a (picture only, no coordinates)",
+   "class": "input",
+   "page": "3",
+   "status": "no_source",
+   "source": null,
+   "where": "Fig. 1a on PDF p. 3 shows S, G and the concave obstacle without coordinates or cell counts"
+  },
+  {
+   "item": "Initial state S of Map 1",
+   "class": "initial-condition",
+   "page": "5-6",
+   "status": "no_source",
+   "source": null,
+   "where": "not stated in the text or on PDF pages 5 to 6"
+  },
+  {
+   "item": "Initial state L of Map 2",
+   "class": "initial-condition",
+   "page": "5-6",
+   "status": "no_source",
+   "source": null,
+   "where": "not stated in the text or on PDF pages 5 to 6"
+  },
+  {
+   "item": "Initial state C of Map 3",
+   "class": "initial-condition",
+   "page": "5-6",
+   "status": "no_source",
+   "source": null,
+   "where": "not stated in the text or on PDF pages 5 to 6"
+  },
+  {
+   "item": "Run length and stopping rule for the simulations (Euler step 0.005 ms is printed; the end of a run is not)",
+   "class": "numerical-procedure",
+   "page": "6",
+   "status": "no_source",
+   "source": null,
+   "where": "Fig. 4 shows the trace to 200 ms and the text says 'by t = 200 ms'; no rule for when a run ends, and Tasks 1b to 1e stop at 'goal acquisition' without a criterion"
+  }
+ ]
 }

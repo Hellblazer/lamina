@@ -2,7 +2,10 @@
   "tumbler": "1.12.370",
   "headline": "Figure 13 (primary excitatory conditioning and extinction, READ I circuit), CS1-ON peak 35.8476, CS1-OFF near zero.",
   "headline_page": "PDF p. 18",
-  "one_line": "Recurrent gated-dipole circuit (READ I) with habituating transmitters and CS-gated memory; its Figure 13 simulation shows primary excitatory conditioning and extinction, peaking near 35.8.",
+  "page_checked": true,
+  "has_simulation": true,
+  "printed_items": 27,
+  "one_line": "Recurrent gated-dipole circuit (READ I) with habituating transmitters and CS-gated memory. Its Figure 13 simulation (primary excitatory conditioning and extinction) peaks at CS1-ON 35.8476 and is printed with its full parameter set; the signal function g, tonic arousal I, the sensory input magnitudes and timing, initial conditions and the integrator are not printed, so it is not buildable as printed.",
   "equations_complete": false,
   "state_variables": 12,
   "missing_constants": 1,
@@ -19,18 +22,18 @@
     {
       "item": "Signal function g in Equations 6 to 8 (transmitter and activation inputs)",
       "class": "function-or-kernel",
-      "page": "PDF p. 8; used in Eq 6-8 at PDF p. 9",
+      "page": "PDF p. 9 (Eqs 6-8); PDF p. 8 (text on rectified outputs)",
       "status": "no_source",
       "source": "",
-      "where": "p. 8 says only that outputs are rectified and nonnegative. The note names no source for g. Grossberg 1982a (1.12.366) prints a sigmoid, but the 1987 note does not tie it to this paper's g, so it is not counted."
+      "where": "Checked on PDF p. 9: g(x1) and g(x2) appear in Eqs 6-8 and in the text as S = g(x1), with no definition. PDF p. 8 says only that output signals are rectified above a nonnegative threshold. The paper names no source for g."
     },
     {
-      "item": "Tonic arousal I (Eq 4 and 5)",
+      "item": "Tonic arousal I (Eqs 4 and 5)",
       "class": "constant",
-      "page": "PDF p. 9",
+      "page": "PDF p. 8 (Eq 4); PDF p. 9 (Eq 5)",
       "status": "no_source",
       "source": "",
-      "where": "No value on any page viewed. The paper names no source for I. The held Grossberg 1982a note (1.12.366) also prints no value for arousal I."
+      "where": "Checked on PDF pp. 8 and 9: I appears in Eqs 4 and 5 and is described as tonic arousal, with no value. The Figure 13 caption (PDF p. 18) lists A to M and omits I. No source named."
     },
     {
       "item": "US input J magnitude (on-channel input, Eq 4)",
@@ -38,7 +41,7 @@
       "page": "PDF p. 8 (Eq 4); PDF p. 43",
       "status": "named_source_not_held",
       "source": "",
-      "where": "p. 43 gives only the qualitative hypothesis that J is large for large shock and small for small shock, attributed to Cotton, Goodall and Mackintosh (1982). That work has no entry in titles.tsv or aliases.tsv."
+      "where": "PDF p. 43 gives only the qualitative hypothesis that J scales with shock size, attributed to Cotton, Goodall and Mackintosh (1982). That work is not in titles.tsv or aliases.tsv (checked by grep)."
     },
     {
       "item": "Sensory signal magnitudes S_k for the CS inputs",
@@ -46,7 +49,7 @@
       "page": "PDF p. 16 (Figure 12)",
       "status": "no_source",
       "source": "",
-      "where": "Figure 12 shows CS and US pulse trains with no magnitudes. No source named."
+      "where": "Figure 12 shows CS and US pulse trains with no magnitudes. S_k enters Eqs 12 to 15 and drives the Figure 13 result, so it is needed. No source named."
     },
     {
       "item": "CS and US trial timing (durations and intervals within each trial)",
@@ -54,7 +57,7 @@
       "page": "PDF pp. 15-16 (text); PDF p. 16 (Figure 12)",
       "status": "no_source",
       "source": "",
-      "where": "Text gives the trial order and counts only (10 acquisition and 10 extinction trials, CS1 before US). No CS or US durations or inter-trial intervals are printed."
+      "where": "The text gives trial order and counts only (10 acquisition and 10 extinction trials, CS1 before US). No CS or US durations or inter-trial intervals are printed."
     },
     {
       "item": "Initial conditions of the state variables",
@@ -62,7 +65,7 @@
       "page": "PDF p. 10",
       "status": "no_source",
       "source": "",
-      "where": "p. 10 gives the no-input equilibrium only (x1 = x2, y1 = y2, x3 = x4, x5 = x6 = x7 = x8 = 0 at E = F), not starting values."
+      "where": "PDF p. 10 gives the no-input equilibrium only (x1 = x2, y1 = y2, x3 = x4, x5 = x6 = x7 = x8 = 0 at E = F), not starting values."
     },
     {
       "item": "Numerical integrator, step size and the run-length stopping rule in time",
@@ -70,7 +73,7 @@
       "page": "PDF p. 7",
       "status": "no_source",
       "source": "",
-      "where": "No page names an integration method or step size. Trial counts are printed (PDF pp. 15-18), but not the time each trial lasts."
+      "where": "PDF p. 7 and the rest of the paper name no integration method or step size. Trial counts are printed (PDF pp. 15-18), but not the time each trial lasts."
     }
   ]
 }

@@ -2,6 +2,9 @@
   "tumbler": "1.12.488",
   "headline": "The flanker enhancement simulation, a central Gabor with two collinear flankers at 0 to 12 lambda, fits observer AM's threshold curve within two standard errors (Fig. 10).",
   "headline_page": "PDF p. 13 (Fig. 10); Figs. 9 to 11 on pp. 12 to 14",
+  "page_checked": true,
+  "has_simulation": true,
+  "printed_items": 16,
   "one_line": "CINNIC, a 12-orientation hyper-kernel model of collinear contour integration; its flanker simulation reproduces one observer's enhancement curve within two standard errors.",
   "equations_complete": false,
   "state_variables": 7,
@@ -13,8 +16,8 @@
   "missing_numerical_procedure": 6,
   "missing_total": 15,
   "resolved_by_held": 0,
-  "named_source_not_held": 1,
-  "no_source": 14,
+  "named_source_not_held": 0,
+  "no_source": 15,
   "items": [
     {
       "item": "Normaliser l_fe in Eqs. 2 and 3 (scales A and B into 0 to 1): no formula and no value",
@@ -76,9 +79,9 @@
       "item": "Human thresholds for observer AM at 0, 1, 2, 3, 4 and 12 lambda (fit target): given only as plotted data in Fig. 10",
       "class": "input",
       "page": 13,
-      "status": "named_source_not_held",
-      "source": "1.12.496 (Polat and Sagi 1993, Lateral Interactions Between Spatial Channels); the paper names Polat and Sagi (1993a,b) as the source of these thresholds",
-      "where": "The held note gives other observers' thresholds and the figures only (pp. 3 to 5) and has no flanker values for AM"
+      "status": "no_source",
+      "source": "1.12.496 (Polat and Sagi 1993) is held, so this is not a named_source_not_held case. Its note gives other observers' thresholds and no flanker values for AM, so the item is not printed in the held source either.",
+      "where": "notes/1.12.496.md (pp. 3 to 5 figures and data); the paper names Polat and Sagi (1993a,b) as the source of these thresholds"
     },
     {
       "item": "Initial recurrent state: starting values of v, V, f and g (g at t-1 in Eq. 11) are not stated",

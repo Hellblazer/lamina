@@ -1,35 +1,43 @@
 {
   "tumbler": "1.12.248",
-  "headline": "Intrinsic evaluation: 32 frequency-normalization methods, each scored by fuzzy ARTMAP and by K-NN on the 1040 test tokens (Table 1, Figure 1).",
-  "headline_page": "PDF pp. 4-5 (Table 1 on p. 4, Figure 1 on p. 5)",
-  "one_line": "Vowel classifiers (fuzzy ARTMAP, K-NN) on normalized Peterson-Barney tokens; the bark scale on all pairwise differences gives fuzzy ARTMAP's best score, 83.1 percent.",
+  "headline": "Intrinsic evaluation: 32 frequency-normalization methods, each scored by fuzzy ARTMAP and by K-NN on the 1040 test tokens (Table 1, Figure 1). Bark scale on all pairwise differences (Diff All) gives fuzzy ARTMAP 83.1 percent.",
+  "headline_page": "PDF pp. 4-5 (Table 1 on p. 4, Figure 1 on p. 5); abstract on p. 1 states the same claim",
+  "headline_changed": false,
+  "has_simulation": true,
+  "page_checked": true,
+  "one_line": "Vowel classifiers (fuzzy ARTMAP, K-NN) on normalized Peterson-Barney tokens; the bark scale on all pairwise differences gives fuzzy ARTMAP's best score, 83.1 percent (Table 1 ids 26 and 27, checked on the page image).",
   "equations_complete": false,
   "state_variables": 3,
   "quantitative_target": true,
-  "missing_constants": 1,
+  "missing_constants": 0,
   "missing_functions_or_kernels": 6,
-  "missing_initial_conditions": 0,
+  "missing_initial_conditions": 1,
   "missing_inputs": 2,
-  "missing_numerical_procedure": 2,
-  "missing_total": 11,
-  "resolved_by_held": 4,
-  "named_source_not_held": 5,
-  "no_source": 2,
+  "missing_numerical_procedure": 1,
+  "missing_total": 10,
+  "printed_items": 14,
+  "resolved_by_held": 3,
+  "named_source_not_held": 2,
+  "no_source": 5,
+  "printed_item_list": [
+    "Bark eq (1), p. 2",
+    "Bark end-correction rules, p. 2",
+    "Mel eq (2), p. 3",
+    "ERB eq (3), p. 3",
+    "Log scales eqs (4) to (6), p. 3",
+    "Frequency sets and Diff All/Diff Subset definitions, p. 3",
+    "ART_a rho-bar = 0.0, alpha = 0.1, beta = 1.0, p. 2",
+    "K = 10 and L1/L2 metrics, p. 2",
+    "Database split 480 / 1040 counts, p. 2",
+    "Percent-correct measure and Table 1 values, p. 4"
+  ],
   "items": [
-    {
-      "item": "Vigilance rho-bar_a: value 0.0 is printed on p. 2, but no page of this paper defines it or gives its range",
-      "class": "constant",
-      "page": 2,
-      "status": "resolved_by_held",
-      "source": "1.12.275 (Fuzzy ART, Carpenter, Grossberg and Rosen 1991)",
-      "where": "p. 6: rho is the vigilance parameter in [0, 1]; the 1.12.254 note (p. 3) gives the vigilance role"
-    },
     {
       "item": "ART_a and ART_b category choice function T_j (fuzzy AND over the weight norm, alpha in the denominator)",
       "class": "function-or-kernel",
       "page": 2,
       "status": "resolved_by_held",
-      "source": "1.12.275, reached through the 1.12.254 note, which names Fuzzy ART as the source of these equations",
+      "source": "1.12.275 (Fuzzy ART, Carpenter, Grossberg and Rosen 1991)",
       "where": "1.12.275 p. 6, eq (2): T_j = |I and w_j| / (alpha + |w_j|)"
     },
     {
@@ -37,56 +45,48 @@
       "class": "function-or-kernel",
       "page": 2,
       "status": "resolved_by_held",
-      "source": "1.12.275, reached through the 1.12.254 note",
+      "source": "1.12.275 (Fuzzy ART)",
       "where": "1.12.275 p. 6, eqs (6) and (7)"
     },
     {
-      "item": "Fuzzy ART weight learning law for ART_a and ART_b (beta form; beta = 1 is fast learning)",
-      "class": "equation",
+      "item": "Fuzzy ART weight learning law for ART_a and ART_b (beta form)",
+      "class": "function-or-kernel",
       "page": 2,
       "status": "resolved_by_held",
-      "source": "1.12.275, reached through the 1.12.254 note",
-      "where": "1.12.275 p. 6, eq (8); beta in [0, 1] on p. 6"
+      "source": "1.12.275 (Fuzzy ART)",
+      "where": "1.12.275 p. 6, eq (8); beta in [0, 1]"
     },
     {
       "item": "Map field F^ab associative learning law linking the ART_a and ART_b categories",
       "class": "function-or-kernel",
       "page": 2,
-      "status": "named_source_not_held",
-      "source": "Carpenter et al. 1992 [4] = 1.12.254; its note says the map field learning law is not printed on any page",
-      "where": "1.12.254 note, Equations and Uncertain sections"
+      "status": "no_source",
+      "source": "Carpenter et al. 1992 [4] = 1.12.254 is held, but its note records that the map field learning law is not printed on any page",
+      "where": "not printed in 1.12.248 or 1.12.254"
     },
     {
-      "item": "Match tracking: the update of rho_a after a disconfirmed prediction (part of the fuzzy ARTMAP algorithm the paper cites)",
+      "item": "Match tracking: update of rho_a after a disconfirmed prediction",
       "class": "function-or-kernel",
       "page": 2,
-      "status": "named_source_not_held",
-      "source": "Carpenter et al. 1992 [4] = 1.12.254; its note says the exact update rule is not printed on any page",
-      "where": "1.12.254 note, Equations section (match tracking row), pp. 3-4"
+      "status": "no_source",
+      "source": "Carpenter et al. 1992 [4] = 1.12.254 is held, but its note records that the exact update rule is not printed on any page",
+      "where": "not printed in 1.12.248 or 1.12.254"
     },
     {
-      "item": "K-NN decision rule: the vowel category chosen from the K = 10 nearest training points (the vote rule is not stated)",
+      "item": "K-NN decision rule: vowel category from the K = 10 nearest training points (vote rule not stated)",
       "class": "function-or-kernel",
       "page": 2,
       "status": "named_source_not_held",
       "source": "Dasarathy 1991 [5], not in the collection",
-      "where": "not applicable; the paper gives one sentence on p. 2"
+      "where": "p. 2 gives one sentence only"
     },
     {
       "item": "Fuzzy ARTMAP training run on the 480 training tokens: presentation order, number of epochs and stopping rule",
       "class": "numerical-procedure",
       "page": 2,
-      "status": "named_source_not_held",
-      "source": "Carpenter et al. 1992 [4] = 1.12.254; its note gives epoch and order protocols only for its own letter and circle tasks",
-      "where": "1.12.254 note, Simulations and Parameters sections"
-    },
-    {
-      "item": "Choice of rho-bar_a, alpha and beta by preliminary simulations, and whether the test set was excluded from them",
-      "class": "numerical-procedure",
-      "page": 2,
       "status": "no_source",
-      "source": "none; the paper refers only to its own preliminary simulations, which it does not report",
-      "where": "not applicable"
+      "source": "1.12.254 is held, but its note gives epoch and order protocols only for its own letter and circle tasks",
+      "where": "not printed for this run in 1.12.248 or 1.12.254"
     },
     {
       "item": "Peterson-Barney token values: F0 to F3 for the 1520 tokens (10 vowels, 76 speakers)",
@@ -101,8 +101,17 @@
       "class": "input",
       "page": 2,
       "status": "no_source",
-      "source": "none; the paper gives the counts (10 men, 9 women, 5 children for training) and no selection rule",
+      "source": "none; the paper gives counts (10 men, 9 women, 5 children for training) and no selection rule",
+      "where": "not applicable"
+    },
+    {
+      "item": "Initial state of uncommitted ART_a and ART_b nodes (weights before first commitment)",
+      "class": "initial-condition",
+      "page": 2,
+      "status": "no_source",
+      "source": "none named on any page of 1.12.248; 1.12.275 was not checked for this item",
       "where": "not applicable"
     }
-  ]
+  ],
+  "reclassified_vs_prior": "Vigilance rho-bar value removed from missing (printed p. 2). Parameter-selection item removed (run uses printed values). Initial-node-state item added. Map field, match tracking and training protocol changed from named_source_not_held to no_source: the held source 1.12.254 is in the collection but does not print them."
 }

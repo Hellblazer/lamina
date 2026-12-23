@@ -1,100 +1,135 @@
 {
-  "tumbler": "1.12.362",
-  "headline": "ART-EMAP with multiple views at decision criterion DC = 2.0 on the circle-in-the-square benchmark, 100% noise-free accuracy against 93.1% for fuzzy ARTMAP (Fig. 6c, Stage 2)",
-  "headline_page": "20",
-  "one_line": "ART-EMAP is fuzzy ARTMAP with a decision criterion that asks for more views; with multiple views the circle benchmark reaches 100% noise-free, against 93.1%.",
-  "equations_complete": false,
-  "state_variables": 7,
-  "quantitative_target": true,
-  "missing_constants": 6,
-  "missing_functions_or_kernels": 1,
-  "missing_inputs": 2,
-  "missing_initial_conditions": 0,
-  "missing_numerical_procedure": 1,
-  "missing_total": 10,
-  "resolved_by_held": 0,
-  "named_source_not_held": 3,
-  "no_source": 7,
-  "items": [
-    {
-      "item": "choice parameter alpha (eqs 2 and 18); the page prints only alpha > 0",
-      "class": "constant",
-      "page": "10",
-      "status": "no_source",
-      "source": "",
-      "where": "Not printed on any page; the paper names no source for its value."
-    },
-    {
-      "item": "ART_a baseline vigilance rho_a for the circle simulations (eqs 14 and 15)",
-      "class": "constant",
-      "page": "13",
-      "status": "no_source",
-      "source": "",
-      "where": "0.9 is printed for the 3-D runs only (p. 34); no circle value on any page."
-    },
-    {
-      "item": "ART_b vigilance rho_b (vigilance in eqs 7 to 10)",
-      "class": "constant",
-      "page": "11",
-      "status": "no_source",
-      "source": "",
-      "where": "Page 10 gives only rho in [0, 1]; no value on any page."
-    },
-    {
-      "item": "map field vigilance rho_ab (eqs 13 and 16)",
-      "class": "constant",
-      "page": "13",
-      "status": "no_source",
-      "source": "",
-      "where": "Range 0 <= rho_ab <= 1 (p. 13); no value on any page."
-    },
-    {
-      "item": "match-tracking increment above the current match (ART_a vigilance raised past the match ratio)",
-      "class": "constant",
-      "page": "12",
-      "status": "named_source_not_held",
-      "source": "Carpenter, Grossberg and Reynolds (1991), ARTMAP; held as 1.12.315",
-      "where": "Note 1.12.315 says the increment is not given numerically (pp. 13, 18, 23); the paper says only 'slightly larger than' the current match."
-    },
-    {
-      "item": "class-side field sizes M_b and N_b (category capacity on ART_b)",
-      "class": "constant",
-      "page": "13",
-      "status": "no_source",
-      "source": "",
-      "where": "Field sizes are not printed in the note's record of the paper; no source named."
-    },
-    {
-      "item": "supervised learning law for the map field and EMAP weights w_jk^ab (only the initial value 1 is printed, eq 17)",
-      "class": "function-or-kernel",
-      "page": "13",
-      "status": "named_source_not_held",
-      "source": "Carpenter, Grossberg, Markuzon, Reynolds and Rosen (1992), fuzzy ARTMAP, base system; held as 1.12.254",
-      "where": "Note 1.12.254 says the map field learning law is not printed on any page (all seven pages viewed)."
-    },
-    {
-      "item": "sampling distribution of the circle-in-the-square points (100 training, 11,000 test)",
-      "class": "input",
-      "page": "5",
-      "status": "named_source_not_held",
-      "source": "Wilensky (1990), benchmark ref. 4; not in the collection (no entry in titles.tsv or aliases.tsv)",
-      "where": "Paper cites the benchmark to Wilensky (ref. 4) and prints no sampling rule; the note records none."
-    },
-    {
-      "item": "rule that turns one circle point into several views or samples for Stage 2 (multiple views)",
-      "class": "input",
-      "page": "23",
-      "status": "no_source",
-      "source": "",
-      "where": "Fig. 9 is a schematic of multiple views and samples (p. 23); the note records no generation rule for the circle."
-    },
-    {
-      "item": "maximum number of views per decision if the DC is never met (stopping rule of the view loop)",
-      "class": "numerical-procedure",
-      "page": "19",
-      "status": "no_source",
-      "source": "",
-      "where": "Eq. 24 (p. 19) gives the DC test only; the note records that no numerical procedure is printed on any page (all 40 viewed)."
-    }
-  ]
+ "tumbler": "1.12.362",
+ "headline": "ART-EMAP Stage 3 (multiple views with decreasing DC, eq 28) on the three-object 3-D view database, noise-free test set: 98.0% at an average of 9.2 views (Fig. 16c; fuzzy ARTMAP 64.7%)",
+ "headline_page": "35",
+ "one_line": "The 3-D run rebuilds from printed equations 1 to 28 and the 3-D parameters, but the preprocessing (Gabor, coarse coding), the view sequences, the stopping rule and five constants (alpha, rho_b, rho_ab, match-tracking increment, M_b) and the map-field learning law are not printed.",
+ "equations_complete": false,
+ "state_variables": 7,
+ "quantitative_target": true,
+ "has_simulation": true,
+ "page_checked": true,
+ "missing_constants": 5,
+ "missing_functions_or_kernels": 4,
+ "missing_inputs": 3,
+ "missing_initial_conditions": 0,
+ "missing_numerical_procedure": 2,
+ "missing_total": 14,
+ "printed_items": 14,
+ "resolved_by_held": 0,
+ "named_source_not_held": 1,
+ "no_source": 13,
+ "items": [
+  {
+   "item": "choice parameter alpha (ART_a and ART_b choice, eqs 2 and 18); the page prints only alpha > 0",
+   "class": "constant",
+   "page": "10",
+   "status": "no_source",
+   "source": "",
+   "where": "No value on any page; the paper names no source for it."
+  },
+  {
+   "item": "ART_b vigilance rho_b (eqs 7 to 10)",
+   "class": "constant",
+   "page": "11",
+   "status": "no_source",
+   "source": "",
+   "where": "Page 10 gives only rho in [0, 1]; the 3-D text (p. 34) prints rho_a = 0.9 only."
+  },
+  {
+   "item": "map field vigilance rho_ab (eqs 13 and 16)",
+   "class": "constant",
+   "page": "13",
+   "status": "no_source",
+   "source": "",
+   "where": "Range 0 <= rho_ab <= 1 on p. 13; no value on any page."
+  },
+  {
+   "item": "match-tracking increment above the current match (eq 14 setting)",
+   "class": "constant",
+   "page": "12",
+   "status": "no_source",
+   "source": "Carpenter, Grossberg and Reynolds (1991), ARTMAP; held as 1.12.315",
+   "where": "Held note 1.12.315 says the increment is not given numerically; the paper says only 'slightly larger than' the match."
+  },
+  {
+   "item": "class-side field size M_b (ART_b input dimension for the three-object labels)",
+   "class": "constant",
+   "page": "13",
+   "status": "no_source",
+   "source": "",
+   "where": "Not printed; the 3-D text prints M_a = 100 only."
+  },
+  {
+   "item": "supervised learning law for the map field and EMAP weights w_jk^ab (only the initial value 1 is printed, eq 17)",
+   "class": "function-or-kernel",
+   "page": "13",
+   "status": "no_source",
+   "source": "Carpenter, Grossberg, Markuzon, Reynolds and Rosen (1992), fuzzy ARTMAP; held as 1.12.254",
+   "where": "Held note 1.12.254 says the map field learning law is not printed on any of its pages, so the held source does not resolve it."
+  },
+  {
+   "item": "Gabor filter bank that recovers boundaries from each 2-D view (preprocessing, refs 15 and 16)",
+   "class": "function-or-kernel",
+   "page": "31",
+   "status": "named_source_not_held",
+   "source": "Gabor (1916), ref. 15; Daugman (1988), ref. 16; neither is in titles.tsv or aliases.tsv",
+   "where": "Paper names the filters and prints no filter size, orientation set, scale or kernel form."
+  },
+  {
+   "item": "competitive interaction that sharpens boundary locations and orientations (ref. 17)",
+   "class": "function-or-kernel",
+   "page": "31",
+   "status": "no_source",
+   "source": "Grossberg and Mingolla (1985), ref. 17; held as 1.12.360",
+   "where": "Held note 1.12.360 records that the interaction kernel and its constants are not given in the text; the 3-D paper prints none."
+  },
+  {
+   "item": "coarse-coding rule that turns the preprocessed view into the 100-component input vector a",
+   "class": "function-or-kernel",
+   "page": "31",
+   "status": "no_source",
+   "source": "",
+   "where": "Named only in words; no coding rule, cell layout or constants printed."
+  },
+  {
+   "item": "3-D database rendering: object geometry (pyramid, prism, house), point light position, camera and image size",
+   "class": "input",
+   "page": "31",
+   "status": "no_source",
+   "source": "",
+   "where": "Mathematica is named as the generator; no dimensions, light, camera or image parameters printed."
+  },
+  {
+   "item": "exact viewing angles of the 24 training and 17 test views per object",
+   "class": "input",
+   "page": "31",
+   "status": "no_source",
+   "source": "",
+   "where": "Spacing ranges are printed (30 to 60 degrees; 45 degrees); the angle values are not, and Fig. 15 shows views without numbers."
+  },
+  {
+   "item": "rule that groups test views into same-class sequences and orders them for the Stage 3 run",
+   "class": "input",
+   "page": "36",
+   "status": "no_source",
+   "source": "",
+   "where": "Eq. 26 defines a(l) as the l-th input in a same-class sequence (p. 26); the paper does not say which views form a sequence or in what order."
+  },
+  {
+   "item": "training presentation order for the 72 training pairs",
+   "class": "numerical-procedure",
+   "page": "34",
+   "status": "no_source",
+   "source": "",
+   "where": "Text says 'presented once'; no order printed, and fuzzy ARTMAP is order-dependent."
+  },
+  {
+   "item": "maximum number of views if the DC is never met (stopping rule of the view loop)",
+   "class": "numerical-procedure",
+   "page": "26",
+   "status": "no_source",
+   "source": "",
+   "where": "Eq. 27 gives the DC test only; no cap on views is printed."
+  }
+ ]
 }

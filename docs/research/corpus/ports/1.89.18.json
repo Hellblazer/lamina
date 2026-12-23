@@ -1,100 +1,207 @@
 {
-  "tumbler": "1.89.18",
-  "headline": "Figure 6 alphabet run (first 20 letters, A to T, at vigilance .5 and .8), the paper's only simulation; the main Wheeler-data claim has none.",
-  "headline_page": "PDF p. 13",
-  "equations_complete": false,
-  "state_variables": 3,
-  "missing_total": 10,
-  "resolved_by_held": 0,
-  "named_source_not_held": 7,
-  "no_source": 3,
-  "missing_constants": 2,
-  "missing_functions_or_kernels": 4,
-  "missing_inputs": 1,
-  "missing_initial_conditions": 1,
-  "missing_numerical_procedure": 2,
-  "quantitative_target": true,
-  "one_line": "Item-and-list competitive learning with ART vigilance; its only simulation, Figure 6, shows letter codes stabilising at vigilance 0.5 and 0.8.",
-  "items": [
-    {
-      "item": "Learning proportion g in the weight update (A1); no value printed",
-      "class": "constant",
-      "page": "17",
-      "status": "named_source_not_held",
-      "source": "Carpenter and Grossberg (1987b), the source the paper names for the Figure 6 run; not identified in any held note",
-      "where": ""
-    },
-    {
-      "item": "Gate function g(.) in G_j (A10); increasing with g(0)=0 and g(1)=1, form not printed",
-      "class": "function-or-kernel",
-      "page": "18",
-      "status": "no_source",
-      "source": "",
-      "where": ""
-    },
-    {
-      "item": "Kernel K in the gate integral (A10); decreasing with K(0)=1 and K(inf)=0; only K(w)=e^-w is given, as an example",
-      "class": "function-or-kernel",
-      "page": "18",
-      "status": "no_source",
-      "source": "",
-      "where": ""
-    },
-    {
-      "item": "F1 and F2 circuit equations giving the STM activity of each layer and the F2 input S_j from input and traces; only equation (1), an activation sequence, is printed",
-      "class": "function-or-kernel",
-      "page": "11 (eq. 1 only); circuit wiring in Figs. 1 and 3, PDF pp. 7 and 10",
-      "status": "named_source_not_held",
-      "source": "Carpenter and Grossberg (1987b); not identified in any held note",
-      "where": ""
-    },
-    {
-      "item": "Vigilance match and reset equation (the test of the F1 match against rho); the paper gives the 2/3 rule in prose only",
-      "class": "function-or-kernel",
-      "page": "11-12",
-      "status": "named_source_not_held",
-      "source": "Carpenter and Grossberg (1987b), which the paper credits with the 2/3 rule proof (PDF p. 12); not identified in any held note",
-      "where": ""
-    },
-    {
-      "item": "Letter input vectors for A to T at F1; drawn in Figure 6, not printed as numbers",
-      "class": "input",
-      "page": "13",
-      "status": "named_source_not_held",
-      "source": "Carpenter and Grossberg (1987b), the source of the Figure 6 reprint; not identified in any held note",
-      "where": ""
-    },
-    {
-      "item": "F2 node count for the run: five template columns at rho .5 and ten at rho .8, as drawn; no number printed",
-      "class": "constant",
-      "page": "13",
-      "status": "named_source_not_held",
-      "source": "Carpenter and Grossberg (1987b), the source of the Figure 6 reprint; not identified in any held note",
-      "where": ""
-    },
-    {
-      "item": "Initial LTM trace values z_ij(0) and the starting state of uncommitted F2 nodes; the note records no printed value",
-      "class": "initial-condition",
-      "page": "13 (run start); traces defined PDF p. 17",
-      "status": "named_source_not_held",
-      "source": "Carpenter and Grossberg (1987b), the source of the Figure 6 reprint; not identified in any held note",
-      "where": ""
-    },
-    {
-      "item": "Integration method, step size and learning rates for the trace equations (A3, A1); none printed",
-      "class": "numerical-procedure",
-      "page": "17-18",
-      "status": "no_source",
-      "source": "",
-      "where": ""
-    },
-    {
-      "item": "Run length and stopping rule for the alphabet run; the text gives code learning complete after 3 trials (PDF p. 12) but no stopping criterion, and the figure shows one presentation per letter",
-      "class": "numerical-procedure",
-      "page": "12-13",
-      "status": "named_source_not_held",
-      "source": "Carpenter and Grossberg (1987b), the source of the Figure 6 reprint; not identified in any held note",
-      "where": ""
-    }
-  ]
+ "tumbler": "1.89.18",
+ "headline": "Figure 6 alphabet run (first 20 letters, A to T, at vigilance .5 and .8), the paper's only simulation; the main Wheeler-data claim has none.",
+ "headline_page": "PDF p. 13",
+ "page_checked": true,
+ "has_simulation": true,
+ "printed_items": 4,
+ "equations_complete": false,
+ "state_variables": 3,
+ "missing_total": 23,
+ "resolved_by_held": 9,
+ "named_source_not_held": 0,
+ "no_source": 14,
+ "missing_constants": 9,
+ "missing_functions_or_kernels": 8,
+ "missing_inputs": 1,
+ "missing_initial_conditions": 2,
+ "missing_numerical_procedure": 3,
+ "quantitative_target": true,
+ "one_line": "Figure 6 is an ART circuit run, and the held ART 1 paper prints its STM, LTM, choice, reset and 2/3 equations; the run's constants, letter bitmaps, F2 size, noise and integration method are not printed in any held source.",
+ "items": [
+  {
+   "item": "F1 and F2 short-term memory equations (STM activity with excitatory and inhibitory inputs); 1.89.18 prints only the activation sequence, eq. (1)",
+   "class": "function-or-kernel",
+   "page": "11 (eq. 1 only); form not printed",
+   "status": "resolved_by_held",
+   "source": "Carpenter and Grossberg (1987b); held as 1.89.21 (ART 1, CVGIP 1987). The suffix b is not printed in either held copy; mapping to 1.89.21 is inferred from content (2/3 rule, ART circuit, alphabet run)",
+   "where": "1.89.21 eqs (7) to (9), PDF 19-20; (14)/unnumbered T_j and (15), PDF 20-21"
+  },
+  {
+   "item": "Vigilance match and reset test (rho = P/Q; reset when |I intersect V| < rho |I|); 1.89.18 gives the 2/3 rule and vigilance in prose only",
+   "class": "function-or-kernel",
+   "page": "11-12",
+   "status": "resolved_by_held",
+   "source": "Carpenter and Grossberg (1987b); held as 1.89.21 (ART 1, CVGIP 1987). The suffix b is not printed in either held copy; mapping to 1.89.21 is inferred from content (2/3 rule, ART circuit, alphabet run)",
+   "where": "1.89.21 eqs (2), (3), PDF 16; (23), PDF 23; (116), PDF 47"
+  },
+  {
+   "item": "F2 choice rule: f(x_j) = 1 for the node with the largest input among unreset nodes, else 0",
+   "class": "function-or-kernel",
+   "page": "11-12 (prose only)",
+   "status": "resolved_by_held",
+   "source": "Carpenter and Grossberg (1987b); held as 1.89.21 (ART 1, CVGIP 1987). The suffix b is not printed in either held copy; mapping to 1.89.21 is inferred from content (2/3 rule, ART circuit, alphabet run)",
+   "where": "1.89.21 eq. (24), PDF 23"
+  },
+  {
+   "item": "F1 signal h(x_i) = 1 when x_i > 0",
+   "class": "function-or-kernel",
+   "page": "11-12 (not printed)",
+   "status": "resolved_by_held",
+   "source": "Carpenter and Grossberg (1987b); held as 1.89.21 (ART 1, CVGIP 1987). The suffix b is not printed in either held copy; mapping to 1.89.21 is inferred from content (2/3 rule, ART circuit, alphabet run)",
+   "where": "1.89.21 PDF 26 (text); Table 1 bound 0 <= h <= 1, PDF 36"
+  },
+  {
+   "item": "Bottom-up LTM learning law, dz_ij/dt = K f(x_j)[-E_ij z_ij + h(x_i)]",
+   "class": "function-or-kernel",
+   "page": "13 (run described, law not printed)",
+   "status": "resolved_by_held",
+   "source": "Carpenter and Grossberg (1987b); held as 1.89.21 (ART 1, CVGIP 1987). The suffix b is not printed in either held copy; mapping to 1.89.21 is inferred from content (2/3 rule, ART circuit, alphabet run)",
+   "where": "1.89.21 unnumbered display PDF 21; eq. (41) combined form PDF 27"
+  },
+  {
+   "item": "Top-down LTM learning law, dz_ji/dt = K2 f(x_j)[-E_ji z_ji + h(x_i)], with K2 = E_ji = 1",
+   "class": "function-or-kernel",
+   "page": "13 (not printed)",
+   "status": "resolved_by_held",
+   "source": "Carpenter and Grossberg (1987b); held as 1.89.21 (ART 1, CVGIP 1987). The suffix b is not printed in either held copy; mapping to 1.89.21 is inferred from content (2/3 rule, ART circuit, alphabet run)",
+   "where": "1.89.21 unnumbered display PDF 21; eq. (42) PDF 28; K2 = E_ji = 1 PDF 22"
+  },
+  {
+   "item": "2/3 rule: active F1 set X = I intersect V(J) when an F2 node is active",
+   "class": "function-or-kernel",
+   "page": "11-12, 13 (prose only)",
+   "status": "resolved_by_held",
+   "source": "Carpenter and Grossberg (1987b); held as 1.89.21 (ART 1, CVGIP 1987). The suffix b is not printed in either held copy; mapping to 1.89.21 is inferred from content (2/3 rule, ART circuit, alphabet run)",
+   "where": "1.89.21 (47) display PDF 29 (cited as (47))"
+  },
+  {
+   "item": "STM reset: x_i and x_j set to zero after each learning trial",
+   "class": "numerical-procedure",
+   "page": "13 (not printed)",
+   "status": "resolved_by_held",
+   "source": "Carpenter and Grossberg (1987b); held as 1.89.21 (ART 1, CVGIP 1987). The suffix b is not printed in either held copy; mapping to 1.89.21 is inferred from content (2/3 rule, ART circuit, alphabet run)",
+   "where": "1.89.21 Table 1 procedure, PDF 36"
+  },
+  {
+   "item": "Initial bottom-up trace z_ij(0) approx L/(L-1+M) and top-down z_ji(0) approx 1; the held copy prints these as approximations, and the random spread is not given (see separate item)",
+   "class": "initial-condition",
+   "page": "13 (run start, not printed); traces PDF 17 defined",
+   "status": "resolved_by_held",
+   "source": "Carpenter and Grossberg (1987b); held as 1.89.21 (ART 1, CVGIP 1987). The suffix b is not printed in either held copy; mapping to 1.89.21 is inferred from content (2/3 rule, ART circuit, alphabet run)",
+   "where": "1.89.21 eq. (71), PDF 34 (approximately-equal sign); developmental value 1 for z_ji(0), PDF 34/36"
+  },
+  {
+   "item": "Positive-feedback function g(x_j) in the F2 STM input J_j^+ = g(x_j) + T_j; only its role is given in the held copy, not its form",
+   "class": "function-or-kernel",
+   "page": "11-12 (not printed)",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "F1 STM constants A_1, B_1, C_1; the held copy gives inequality constraints only (A_1, C_1 >= 0; max{1, D_1} < B_1 < 1 + D_1)",
+   "class": "constant",
+   "page": "not printed",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "F2 STM constants A_2, B_2, C_2 (layer-two membrane coefficients); the held copy gives only a nonnegativity statement",
+   "class": "constant",
+   "page": "not printed",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "Signal scales D_1 and D_2 (bottom-up filter gain D_2 in T_j; D_1 in the top-down critical strength); no values in either copy",
+   "class": "constant",
+   "page": "not printed",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "Time-scale epsilon of the STM equations; held copy gives only 0 < epsilon << 1",
+   "class": "constant",
+   "page": "not printed",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "LTM rate K (order O(1) only in the held copy)",
+   "class": "constant",
+   "page": "not printed",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "Learning constant L (held copy gives L > 1 and Weber constants alpha = L, beta = L - 1 at equilibrium, no value)",
+   "class": "constant",
+   "page": "not printed",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "Competition term E_ij for bottom-up traces: eq. (21) form or E_ij = 1; the held copy uses eq. (21) and defers E_ij = 1, but the Figure 6 run's choice is not stated",
+   "class": "constant",
+   "page": "not printed",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "F1 size M (number of input lines) for the letter input; no value in the held copy's simulations",
+   "class": "constant",
+   "page": "not printed",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "F2 node count N - M for the Figure 6 run; the figure shows 5 template columns at rho .5 and 10 at rho .8, but no node count is printed (the held copy's 15-node F2 belongs to its own Figure 9 run)",
+   "class": "constant",
+   "page": "13 (figure only)",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "Input bit patterns for letters A to T; drawn in Figure 6 as glyphs, not printed as values, and held Figure 9 letters are not transcribed",
+   "class": "input",
+   "page": "13 (figure only)",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "Distribution and scale of the random initial traces (developmental noise); held copy says 'random, unspecified'",
+   "class": "initial-condition",
+   "page": "13 (run start)",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "Integration method and step size for the trace and STM equations; none stated in either copy",
+   "class": "numerical-procedure",
+   "page": "17-18 (not stated)",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "Stopping rule for the run: no equilibrium or convergence criterion printed. Run length is printed but conflicts: text says 26 letters after 3 trials (PDF 12), caption shows the first presentation of the first 20 letters (PDF 13)",
+   "class": "numerical-procedure",
+   "page": "12-13",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  }
+ ]
 }

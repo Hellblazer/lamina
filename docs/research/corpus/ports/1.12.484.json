@@ -1,31 +1,111 @@
 {
-  "tumbler": "1.12.484",
-  "headline": "The six-stage boundary-and-surface pipeline's enhancement of the 35-GHz bridge SAR image, shown as the final result in Fig. 1(d).",
-  "headline_page": "2",
-  "one_line": "A six-stage Boundary and Feature Contour System network that enhances a synthetic aperture radar bridge image; the headline result is visual, with no metric.",
-  "equations_complete": false,
-  "missing_total": 11,
-  "missing_constants": 4,
-  "missing_functions_or_kernels": 4,
-  "missing_inputs": 1,
-  "missing_initial_conditions": 1,
-  "missing_numerical_procedure": 1,
-  "resolved_by_held": 0,
-  "named_source_not_held": 1,
-  "no_source": 10,
-  "quantitative_target": false,
-  "state_variables": 6,
-  "items": [
-    {"item": "sigma_E, width of the on-centre Gaussian in Eq. 3 (also enters Eqs. 2 and 5)", "class": "constant", "page": "9", "status": "no_source", "source": "", "where": ""},
-    {"item": "sigma_I, width of the off-surround Gaussian in Eq. 4 (also enters Eqs. 2 and 5)", "class": "constant", "page": "9", "status": "no_source", "source": "", "where": ""},
-    {"item": "K, number of bipole orientations in the Eq. 24 kernel (inferred as 12, not stated)", "class": "constant", "page": "11", "status": "no_source", "source": "", "where": ""},
-    {"item": "Image array size and model grid spacing", "class": "constant", "page": "all", "status": "no_source", "source": "", "where": ""},
-    {"item": "S^s and S^cg, the undefined terms in the OFF channel Eq. 7 (Eq. 8 defines only S^c and S^sg)", "class": "function-or-kernel", "page": "10", "status": "no_source", "source": "", "where": ""},
-    {"item": "Neighbourhood N_ij over which the filling-in sums run in Eqs. 25 and 26", "class": "function-or-kernel", "page": "11", "status": "no_source", "source": "", "where": ""},
-    {"item": "Convention for the Eq. 24 bipole kernel at m = 0, where the division by m is undefined", "class": "function-or-kernel", "page": "11", "status": "no_source", "source": "", "where": ""},
-    {"item": "Form of the oriented simple-cell kernel Eq. 14 at k = 0, where the printed exponent has no q dependence", "class": "function-or-kernel", "page": "10", "status": "no_source", "source": "", "where": ""},
-    {"item": "Bridge SAR image pixel data (the input stimulus, shown in Fig. 1(a)); the paper names Novak et al. (1990) as the radar source and Dr. Allen Waxman as the provider", "class": "input", "page": "2", "status": "named_source_not_held", "source": "", "where": ""},
-    {"item": "Initial values of all state variables (Stage 1 activations, the Stage 3-4 loop state, the filling-in surfaces)", "class": "initial-condition", "page": "all", "status": "no_source", "source": "", "where": ""},
-    {"item": "Integration method and step size for the Stage 1 and Stage 3 steady-state equations and for Eqs. 25 and 26", "class": "numerical-procedure", "page": "10-11", "status": "no_source", "source": "", "where": ""}
-  ]
+ "tumbler": "1.12.484",
+ "headline": "The six-stage boundary-and-surface pipeline's enhancement of the 35-GHz bridge SAR image, shown as the final result in Fig. 1(d).",
+ "headline_page": "2",
+ "page_checked": true,
+ "has_simulation": true,
+ "printed_items": 66,
+ "one_line": "A six-stage BCS/FCS network enhances a 35-GHz SAR bridge image (Fig. 1d, PDF p. 2); the headline is visual with no metric. Eleven needed items are not printed. sigma_E and sigma_I (Eqs. 3, 4) are excluded because the pipeline (Eqs. 6 to 31) never uses E_ij or I_ij, and the Eq. 14 kernel at k = 0 is fully defined, so neither is counted.",
+ "equations_complete": false,
+ "missing_total": 11,
+ "missing_constants": 1,
+ "missing_functions_or_kernels": 4,
+ "missing_inputs": 2,
+ "missing_initial_conditions": 2,
+ "missing_numerical_procedure": 2,
+ "resolved_by_held": 0,
+ "named_source_not_held": 1,
+ "no_source": 10,
+ "quantitative_target": false,
+ "state_variables": 6,
+ "items": [
+  {
+   "item": "K, the number of orientations in the Eq. 24 bipole kernel (cos^lambda(pi(k-o)/K)); k runs 0 to 11 and Eq. 14 uses pi k/12, but K is never set",
+   "class": "constant",
+   "page": "11",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "S^s and S^cg, the terms in the OFF-channel Eq. 7 (Eq. 8 defines only S^c and S^sg)",
+   "class": "function-or-kernel",
+   "page": "10",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "Neighbourhood N_ij over which the filling-in sums run (Eqs. 25 to 28)",
+   "class": "function-or-kernel",
+   "page": "11-12",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "Value of sgn(m) and of arctan(2n/m) at m = 0 in the Eq. 24 bipole kernel",
+   "class": "function-or-kernel",
+   "page": "11",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "Parameter mapping for G^yg_mno in Eq. 18: the text says it obeys Eq. 14, but Eq. 14 has widths sigma_hg and sigma_vg and arguments p, q, k, while Eq. 18 has m, n, o and widths sigma_yg and sigma_k",
+   "class": "function-or-kernel",
+   "page": "11",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "SAR bridge image pixel data (the input stimulus, Fig. 1a); the radar is Novak et al. (1990), data provided by Dr. Allen Waxman",
+   "class": "input",
+   "page": "2, 5",
+   "status": "named_source_not_held",
+   "source": "Novak et al. 1990 (radar); Waxman (data provider); neither is in the held collection",
+   "where": ""
+  },
+  {
+   "item": "Whether the BCS/FCS input S is the raw SAR intensity or the log-compressed image (Figs. 1b and 9a are log-compressed for viewing; the text never says which one enters Stage 1)",
+   "class": "input",
+   "page": "5, 10",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "Initial feedback Z of the Stage 3 to 4 loop before its first pass",
+   "class": "initial-condition",
+   "page": "11",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "Initial filling-in surfaces F before the first iteration of Eqs. 27 and 28",
+   "class": "initial-condition",
+   "page": "12",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "Update schedule within the two-pass Stage 3 to 4 loop (whether each pass reads the previous pass's Y and Z or the values just computed)",
+   "class": "numerical-procedure",
+   "page": "11",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "Truncation window or support for the unbounded sums over p, q (Eqs. 8, 9, 12, 13, 18, 22, 23, 27, 28, 30) and over m, n, o (Eqs. 18, 22, 23)",
+   "class": "numerical-procedure",
+   "page": "10-12",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  }
+ ]
 }

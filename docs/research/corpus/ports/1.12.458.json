@@ -2,7 +2,11 @@
   "tumbler": "1.12.458",
   "headline": "Developmental simulation of the projection range of horizontal connections: about 2 hypercolumns before eye opening, about 4 shortly after it, reproducing the doubling of cat projection range (Galuske and Singer 1996).",
   "headline_page": "PDF 19",
+  "page_checked": true,
+  "has_simulation": true,
+  "printed_items": 20,
   "equations_complete": true,
+  "state_variables": 13,
   "missing_total": 8,
   "resolved_by_held": 0,
   "named_source_not_held": 0,
@@ -12,12 +16,11 @@
   "missing_initial_conditions": 1,
   "missing_inputs": 2,
   "missing_numerical_procedure": 4,
-  "state_variables": 13,
   "quantitative_target": true,
   "one_line": "Self-organizing laminar V1 network whose horizontal connections develop from noise then rectangle input; the simulated projection range doubles after eye opening.",
   "items": [
     {
-      "item": "Integration step size for the cell activation and developmental equations",
+      "item": "Integration step size for the 4th-order Runge-Kutta cell activation integration (eqs 3 to 28)",
       "class": "numerical-procedure",
       "page": "PDF 52",
       "status": "no_source",
@@ -25,7 +28,7 @@
       "where": null
     },
     {
-      "item": "Developmental time step per image (the one Runge-Kutta step taken per training image)",
+      "item": "Developmental time step: the single Runge-Kutta step of eqs 33 to 40 taken per image",
       "class": "numerical-procedure",
       "page": "PDF 52",
       "status": "no_source",
@@ -33,7 +36,7 @@
       "where": null
     },
     {
-      "item": "Amplitude range of the uniform noise underlying the unstructured Gaussian-filtered input (sigma 0.5, 20,000 images)",
+      "item": "Amplitude range of the uniform random noise in the unstructured phase (Gaussian filtered, sigma 0.5)",
       "class": "input",
       "page": "PDF 52",
       "status": "no_source",
@@ -41,23 +44,23 @@
       "where": null
     },
     {
-      "item": "Distribution of rectangle positions in the structured input (7 rectangles per image, described as randomly placed)",
+      "item": "Position distribution of the 7 rectangles per structured image (described as randomly placed; no distribution given)",
       "class": "input",
-      "page": "PDF 18, PDF 52",
+      "page": "PDF 52",
       "status": "no_source",
       "source": null,
       "where": null
     },
     {
-      "item": "Grid size and cell density of each layer (number of positions and orientations simulated; the note says the sparse cell density limits the simulation but gives no value)",
+      "item": "Image size in pixels and mapping of the 30 by 30 cell lattice to input pixels (N = 30 is printed on PDF 51; cell spacing and image size are not)",
       "class": "constant",
-      "page": "none stated",
+      "page": "PDF 51",
       "status": "no_source",
       "source": null,
       "where": null
     },
     {
-      "item": "Starting activity of the cells (layers 6, 4, 2/3 and their interneurons and LGN) before the first image; the note records no starting value",
+      "item": "Starting activity of the cells before the first image (the ODE integration starting point; equilibrium forms are used only for eqs 21, 24)",
       "class": "initial-condition",
       "page": "none stated",
       "status": "no_source",
@@ -65,7 +68,7 @@
       "where": null
     },
     {
-      "item": "Procedure that reads projection range in hypercolumns from the learned horizontal kernels; the note says range is measured but gives no definition",
+      "item": "Definition of projection range in hypercolumns, computed from the learned horizontal kernels",
       "class": "numerical-procedure",
       "page": "PDF 19",
       "status": "no_source",
@@ -73,7 +76,7 @@
       "where": null
     },
     {
-      "item": "Mapping from model training progress (images or iterations) to postnatal day on the Figure 3 bottom time axis",
+      "item": "Mapping from training images to postnatal day on the Figure 3 bottom time axis (the axis is unlabeled; eye opening falls at the switch to structured images)",
       "class": "numerical-procedure",
       "page": "PDF 19",
       "status": "no_source",

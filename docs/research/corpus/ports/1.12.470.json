@@ -2,12 +2,16 @@
   "tumbler": "1.12.470",
   "headline": "Figure 5A synthetic-image simulation: line and circle segments come out roughly 2.5 times as salient as noise segments (PDF p. 14).",
   "headline_page": "14",
+  "headline_changed": false,
+  "has_simulation": true,
+  "page_checked": true,
+  "printed_items": 17,
   "equations_complete": false,
   "state_variables": 2,
   "missing_constants": 0,
-  "missing_functions_or_kernels": 4,
+  "missing_functions_or_kernels": 2,
   "missing_initial_conditions": 1,
-  "missing_inputs": 1,
+  "missing_inputs": 3,
   "missing_numerical_procedure": 4,
   "missing_total": 10,
   "resolved_by_held": 0,
@@ -19,7 +23,7 @@
     {
       "item": "Integration method for the simulation",
       "class": "numerical-procedure",
-      "page": "31-33",
+      "page": "14, 31-33",
       "status": "no_source",
       "source": null,
       "where": null
@@ -27,15 +31,15 @@
     {
       "item": "Time step of the integration (alpha = 1 fixes only the time unit)",
       "class": "numerical-procedure",
-      "page": "7, 31-33",
+      "page": "7, 14, 31-33",
       "status": "no_source",
       "source": null,
       "where": null
     },
     {
-      "item": "Grid geometry and size for the Figure 5A run (hexagonal or Manhattan not fixed for this run; number of grid points not stated)",
+      "item": "Grid size and extent for the Figure 5A run (hexagonal grid in Figs 1, 4, 7; grid type and number of points not stated for 5A)",
       "class": "numerical-procedure",
-      "page": "6, 14",
+      "page": "6, 13, 14",
       "status": "no_source",
       "source": null,
       "where": null
@@ -57,9 +61,25 @@
       "where": null
     },
     {
-      "item": "Background noise distribution (average temporal width and height 0.1 are printed; no distribution is given)",
+      "item": "Noise distribution (average temporal width and height 0.1 are printed; no distribution is given)",
       "class": "input",
       "page": "32",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Stimulus layout of the Figure 5A image (positions and orientations of the line, circle and noise segments)",
+      "class": "input",
+      "page": "14",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Number of noise realizations or trials behind the 2.5 ratio (the text says only 'on average')",
+      "class": "input",
+      "page": "14",
       "status": "no_source",
       "source": null,
       "where": null
@@ -73,28 +93,21 @@
       "where": "p. 3-4, eqs (4) and (5): divisive pool over all mechanisms, described in words as orientations and nearby spatial frequencies; no grid set S is given"
     },
     {
-      "item": "Third case of the inhibitory gain A.2 printed as 0 < L_y <= y, where L_y <= y is probably meant",
-      "class": "function-or-kernel",
-      "page": "31",
-      "status": "no_source",
-      "source": null,
-      "where": null
-    },
-    {
-      "item": "Sign rule for the angles theta1 and theta2 in the J and W kernels (given in words only)",
-      "class": "function-or-kernel",
-      "page": "33",
-      "status": "no_source",
-      "source": null,
-      "where": null
-    },
-    {
-      "item": "Signed fractional power in W, (beta/d)^1.5 and (Delta theta/(pi/4))^1.5, printed without absolute-value signs",
+      "item": "Signed fractional power in W, (Delta theta/(pi/4))^1.5, printed without an absolute-value sign, so the power of a negative Delta theta is undefined on the reals",
       "class": "function-or-kernel",
       "page": "33",
       "status": "no_source",
       "source": null,
       "where": null
     }
-  ]
+  ],
+  "notes": {
+    "not_counted": [
+      "A.2 third case printed as 0 < L_y <= y: with L_y = 1.2 the condition reads y >= 1.2, so the branch is fixed by the printed constant and counted as printed.",
+      "Sign rule for theta1 and theta2 (given in words, p. 33): J and W use only |theta1| and |theta2|, so the sign does not change either kernel and is not counted.",
+      "Grid spacing in physical units: d is in grid steps, so it does not change the result and is not counted.",
+      "Figure 5B input strengths: not part of the 5A headline and not counted."
+    ],
+    "printed_items_counted": "3.1, 3.2 dynamics; A.1 and A.2 gains with T_x, L_y, g1, g2; A.3 psi; I_e,background 0.85; I_c,background 1.0; A.6 normalization form and coefficient -2.0; J_o 0.8; J and W kernels; K = 12; I-hat = 1.02; phi tuning and the input rule; alpha = 1; noise width and height 0.1; the 24-time-constant averaging window and the g_x output."
+  }
 }

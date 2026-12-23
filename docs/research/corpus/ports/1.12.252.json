@@ -1,30 +1,87 @@
 {
-  "tumbler": "1.12.252",
-  "headline": "Simulation 1 runs the clustering forecaster on the January 2017 hourly day-ahead price series with the polynomial trend removed, and reports test-part R^2 of 0.66 (R = 0.5) and 0.68 (R = 0.4) in Table 1 and Figure 2.",
-  "headline_page": "6",
-  "equations_complete": false,
-  "missing_constants": 0,
-  "missing_functions_or_kernels": 1,
-  "missing_initial_conditions": 0,
-  "missing_inputs": 3,
-  "missing_numerical_procedure": 6,
-  "missing_total": 10,
-  "resolved_by_held": 0,
-  "named_source_not_held": 1,
-  "no_source": 9,
-  "quantitative_target": true,
-  "state_variables": 4,
-  "one_line": "A threshold clustering forecaster for hourly electricity prices, applied to residuals after a polynomial trend; test R^2 reaches 0.66 to 0.68 on one month.",
-  "items": [
-    {"item": "Normalisation of the series to the range 0 to 1: no formula or scale constants printed", "class": "function-or-kernel", "page": "3", "status": "no_source", "source": "", "where": ""},
-    {"item": "Units of the Table 1 error statistics (price units or normalised units)", "class": "numerical-procedure", "page": "6", "status": "no_source", "source": "", "where": ""},
-    {"item": "Tie rule for equal distances in the minimum of Eq. (3)", "class": "numerical-procedure", "page": "3", "status": "no_source", "source": "", "where": ""},
-    {"item": "Sample used for the Gauss-Newton trend fit: 744 observations or the 544 training ones", "class": "input", "page": "5", "status": "no_source", "source": "", "where": ""},
-    {"item": "Definition of x in the Figure 1 trend polynomial (origin and scale of time)", "class": "input", "page": "5", "status": "no_source", "source": "", "where": ""},
-    {"item": "Gauss-Newton stopping tolerance and iteration limit", "class": "numerical-procedure", "page": "5", "status": "no_source", "source": "", "where": ""},
-    {"item": "Gauss-Newton starting estimates for the trend coefficients", "class": "numerical-procedure", "page": "5", "status": "no_source", "source": "", "where": ""},
-    {"item": "Test-part protocol: whether clusters and predicted values keep adapting on the 200 test observations", "class": "numerical-procedure", "page": "6", "status": "no_source", "source": "", "where": ""},
-    {"item": "Pseudo-code loop placement and NC increment as printed (For i loop runs NC times per window; first window has Jmin unassigned); the intended reading is not settled", "class": "numerical-procedure", "page": "4", "status": "no_source", "source": "", "where": ""},
-    {"item": "Hourly day-ahead price values for January 2017 (744 observations), supplied by the Siberian Branch of PJSC RusHydro and not held in the collection", "class": "input", "page": "3", "status": "named_source_not_held", "source": "", "where": ""}
-  ]
+ "tumbler": "1.12.252",
+ "headline": "Simulation 1 runs the clustering forecaster on the January 2017 hourly day-ahead price series with the polynomial trend removed, and reports test-part R^2 of 0.66 (R = 0.5) and 0.68 (R = 0.4) in Table 1 and Figure 2.",
+ "headline_page": "6",
+ "page_checked": true,
+ "has_simulation": true,
+ "printed_items": 12,
+ "equations_complete": false,
+ "missing_constants": 0,
+ "missing_functions_or_kernels": 1,
+ "missing_initial_conditions": 0,
+ "missing_inputs": 2,
+ "missing_numerical_procedure": 5,
+ "missing_total": 8,
+ "resolved_by_held": 0,
+ "named_source_not_held": 1,
+ "no_source": 7,
+ "quantitative_target": true,
+ "state_variables": 4,
+ "one_line": "A threshold clustering forecaster for hourly electricity prices, applied to residuals after a fifth-degree trend whose coefficients are printed in Figure 1; the test R^2 of 0.66 to 0.68 cannot be rebuilt from the page alone because normalisation, the time origin, the test-part protocol and the data are missing.",
+ "items": [
+  {
+   "item": "Normalisation of Y to the range 0 to 1: no formula, no min/max source, and no statement of whether it is applied to Y or to E(t) (R = 0.5 and 0.4 depend on it)",
+   "class": "function-or-kernel",
+   "page": "3",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "Time origin and scale of x in the Figure 1 trend polynomial and of t in Eq. (7) (x = 0 or 1 at the first hour); Figure 1 axis starts at 0, Figure 2 at 1",
+   "class": "input",
+   "page": "5",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "Tie rule for equal distances in the minimum of Eq. (3)",
+   "class": "numerical-procedure",
+   "page": "3",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "Pseudo-code loop placement: the For i loop and the NRC and VC updates sit inside the For k loop with NRC incremented inside the i loop, so the update of C and VC is not settled against Eqs. (4) and (5)",
+   "class": "numerical-procedure",
+   "page": "4",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "Test-part protocol: whether clusters and cluster values keep adapting on the 200 test observations, or are frozen after training",
+   "class": "numerical-procedure",
+   "page": "5",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "Alignment of predictions to observations: the one-step window uses actual past values, the first L = 24 points have no prediction, and it is not stated how they enter R^2",
+   "class": "numerical-procedure",
+   "page": "4",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "Reference mean for the test-part coefficient of determination (test-part mean or training mean) and the quantity it is computed on",
+   "class": "numerical-procedure",
+   "page": "6",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "Hourly day-ahead price values for January 2017 (744 observations), supplied by the Siberian Branch of PJSC RusHydro and not held in the collection",
+   "class": "input",
+   "page": "3",
+   "status": "named_source_not_held",
+   "source": "",
+   "where": ""
+  }
+ ]
 }

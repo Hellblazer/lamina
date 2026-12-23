@@ -2,35 +2,142 @@
   "tumbler": "1.12.518",
   "headline": "Figure 3 (PDF p. 7): a one-column network learns the first object of the library and recognizes it after 11 sensations, and a three-column network after 4.",
   "headline_page": "7",
-  "one_line": "A two-layer sensorimotor column model in which one column learns 3-D objects from touch sensations; its headline simulation shows recognition converging after 11 sensations.",
-  "equations_complete": false,
+  "one_line": "A two-layer sensorimotor column model in which one column learns 3-D objects from touch sensations. Its first results figure (Figure 3) shows recognition converging after 11 sensations in one column and 4 in three; the abstract's capacity claim (hundreds of objects, Figure 5A) rests on a separate simulation.",
+  "page_checked": true,
+  "has_simulation": true,
+  "printed_items": 13,
+  "equations_complete": true,
   "state_variables": 6,
-  "missing_total": 16,
-  "missing_constants": 9,
-  "missing_functions_or_kernels": 1,
+  "missing_total": 15,
+  "missing_constants": 8,
+  "missing_functions_or_kernels": 0,
   "missing_inputs": 3,
   "missing_initial_conditions": 1,
-  "missing_numerical_procedure": 2,
-  "resolved_by_held": 0,
-  "named_source_not_held": 9,
+  "missing_numerical_procedure": 3,
+  "resolved_by_held": 1,
+  "named_source_not_held": 7,
   "no_source": 7,
   "quantitative_target": true,
   "items": [
-    {"item": "Input-layer permanence increment p+_in (eq. 6)", "class": "constant", "page": "15", "status": "named_source_not_held", "source": "Numenta source code release (GPL v3), named on p. 18; not held", "where": "Printed only as 'a small value'; no number on any page"},
-    {"item": "Input-layer permanence decrement p-_in (eq. 6)", "class": "constant", "page": "15", "status": "named_source_not_held", "source": "Numenta source code release (GPL v3), named on p. 18; not held", "where": "Printed only as 'a small value'; no number on any page"},
-    {"item": "Output feedforward permanence increment p+_ff (eq. 7)", "class": "constant", "page": "15", "status": "named_source_not_held", "source": "Numenta source code release (GPL v3), named on p. 18; not held", "where": "No value printed on any page"},
-    {"item": "Output feedforward permanence decrement p-_ff (eq. 7)", "class": "constant", "page": "15", "status": "named_source_not_held", "source": "Numenta source code release (GPL v3), named on p. 18; not held", "where": "No value printed on any page"},
-    {"item": "Output basal permanence increment p+_out (eq. 8)", "class": "constant", "page": "15", "status": "named_source_not_held", "source": "Numenta source code release (GPL v3), named on p. 18; not held", "where": "No value printed on any page"},
-    {"item": "Output basal permanence decrement p-_out (eq. 8)", "class": "constant", "page": "15", "status": "named_source_not_held", "source": "Numenta source code release (GPL v3), named on p. 18; not held", "where": "No value printed on any page"},
-    {"item": "Connection threshold (potential to connected synapse)", "class": "constant", "page": "14", "status": "named_source_not_held", "source": "Chklovskii et al. (2004) named for the concept, and the code release on p. 18; neither held", "where": "Not printed on any page (all pages viewed)"},
-    {"item": "Feedforward threshold theta_c^out (eq. 3)", "class": "constant", "page": "15", "status": "named_source_not_held", "source": "Numenta source code release (GPL v3), named on p. 18; not held", "where": "Not printed on any page (all pages viewed)"},
-    {"item": "Apical threshold reduction (lower theta_b^in for cells with apical support); needed only if feedback is on in the Figure 3 run, which the note does not say", "class": "constant", "page": "15", "status": "no_source", "source": "none named", "where": "Printed as 'a slightly lower value'; no number"},
-    {"item": "Inhibitory process selecting the s best-matching mini-columns per step", "class": "function-or-kernel", "page": "14", "status": "named_source_not_held", "source": "1.12.516 (Hawkins and Ahmad 2016), pp. 11 to 12, which the paper names for this selection", "where": "1.12.516 gives it in prose only ('an inhibitory process selects k = 40 winning columns'); no form or parameter"},
-    {"item": "Contents of the first object of the library: which features occur at which object locations", "class": "input", "page": "6", "status": "no_source", "source": "none named", "where": "Library of up to 500 objects of 10 features is stated; the first object's composition is not"},
-    {"item": "Sensation sequence for the Figure 3 run (which feature and location code arrive at each step)", "class": "input", "page": "16", "status": "no_source", "source": "none named", "where": "Touch protocol described in general terms only"},
-    {"item": "Mapping from each sensory feature to its 10 active input bits (150-bit vector)", "class": "input", "page": "15", "status": "no_source", "source": "none named", "where": "Vector length and active count printed; the feature-to-bit assignment is not"},
-    {"item": "Initial conditions: 'random initial conditions' for the tie-break, and the initial permanence distribution", "class": "initial-condition", "page": "15", "status": "no_source", "source": "none named", "where": "'Random' printed (pp. 5, 14, 15); no distribution or range"},
-    {"item": "Numerical procedure: update order within a discrete time step and the step definition", "class": "numerical-procedure", "page": "14", "status": "no_source", "source": "none named", "where": "Model is discrete in t; no integration step or update order printed on any page"},
-    {"item": "Segment-creation shortcut: sample size and matching criterion when no existing segment matches", "class": "numerical-procedure", "page": "16", "status": "no_source", "source": "none named", "where": "Random cell and sampling from active cells printed; no sample size or criterion"}
+    {
+      "item": "Input-layer permanence increment p+_in (eq. 6)",
+      "class": "constant",
+      "page": "15",
+      "status": "named_source_not_held",
+      "source": "Numenta source code release (GPL v3), named on p. 18; not held",
+      "where": "Printed only as 'a larger value'; no number on any page"
+    },
+    {
+      "item": "Input-layer permanence decrement p-_in (eq. 6)",
+      "class": "constant",
+      "page": "15",
+      "status": "named_source_not_held",
+      "source": "Numenta source code release (GPL v3), named on p. 18; not held",
+      "where": "Printed only as 'a small value'; no number on any page"
+    },
+    {
+      "item": "Output feedforward permanence increment p+_ff (eq. 7)",
+      "class": "constant",
+      "page": "15",
+      "status": "named_source_not_held",
+      "source": "Numenta source code release (GPL v3), named on p. 18; not held",
+      "where": "No value printed on any page"
+    },
+    {
+      "item": "Output feedforward permanence decrement p-_ff (eq. 7)",
+      "class": "constant",
+      "page": "15",
+      "status": "named_source_not_held",
+      "source": "Numenta source code release (GPL v3), named on p. 18; not held",
+      "where": "No value printed on any page"
+    },
+    {
+      "item": "Output basal permanence increment p+_out (eq. 8)",
+      "class": "constant",
+      "page": "15",
+      "status": "named_source_not_held",
+      "source": "Numenta source code release (GPL v3), named on p. 18; not held",
+      "where": "No value printed on any page"
+    },
+    {
+      "item": "Output basal permanence decrement p-_out (eq. 8)",
+      "class": "constant",
+      "page": "15",
+      "status": "named_source_not_held",
+      "source": "Numenta source code release (GPL v3), named on p. 18; not held",
+      "where": "No value printed on any page"
+    },
+    {
+      "item": "Connection threshold theta_c (eq. 3 for output feedforward; the connected-synapse test for input and output permanences, p. 14)",
+      "class": "constant",
+      "page": "14",
+      "status": "resolved_by_held",
+      "source": "1.12.516 (Hawkins and Ahmad 2016), PDF p. 12, which this paper names for the potential-synapse rule (p. 14); held in titles.tsv",
+      "where": "1.12.516 prints 'connection threshold 0.5' on p. 12. That is the value of the model this paper modifies; this paper does not restate it, so the port should adopt it as a stated assumption"
+    },
+    {
+      "item": "Apical threshold reduction (lower theta_b^in for cells with apical support, p. 15); needed only if feedback is on in the Figure 3 run, which the paper does not say",
+      "class": "constant",
+      "page": "15",
+      "status": "named_source_not_held",
+      "source": "Numenta source code release (GPL v3), named on p. 18; not held",
+      "where": "Printed as 'a slightly lower value'; no number on any page"
+    },
+    {
+      "item": "Contents of the first object of the library: which features occur at which object locations",
+      "class": "input",
+      "page": "6",
+      "status": "no_source",
+      "source": "none named",
+      "where": "Library of up to 500 objects of 10 features from a pool of 5 to 30 is stated (p. 6); the first object's composition is not"
+    },
+    {
+      "item": "Library size and feature pool used for the Figure 3 run",
+      "class": "input",
+      "page": "6",
+      "status": "no_source",
+      "source": "none named",
+      "where": "'Up to 500 objects' and 'a library of 5 to 30 possible features' are stated for the simulation sets generally (p. 6); the values used for Figure 3 are not"
+    },
+    {
+      "item": "Sensation sequence for the Figure 3 run (which feature and location code arrive at each step, including the movement path)",
+      "class": "input",
+      "page": "16",
+      "status": "no_source",
+      "source": "none named",
+      "where": "Touch protocol described in general terms only; 'random' sampling of sensations is stated (p. 15) without a path"
+    },
+    {
+      "item": "Initial conditions: initial permanence distribution and number of potential synapses per segment; random tie-break initial conditions",
+      "class": "initial-condition",
+      "page": "15",
+      "status": "no_source",
+      "source": "none named",
+      "where": "'Random' is printed (pp. 14, 15); 'some are connected and some unconnected' is printed with no distribution or range"
+    },
+    {
+      "item": "Numerical procedure: update order within a discrete time step and the step definition",
+      "class": "numerical-procedure",
+      "page": "14",
+      "status": "no_source",
+      "source": "none named",
+      "where": "Model is discrete in t; no update order printed on any page"
+    },
+    {
+      "item": "Segment-creation shortcut: sample size and matching criterion when no existing segment matches",
+      "class": "numerical-procedure",
+      "page": "16",
+      "status": "no_source",
+      "source": "none named",
+      "where": "Random cell and sampling from active cells printed (p. 16); no sample size or criterion"
+    },
+    {
+      "item": "Convergence criterion behind the red rectangles in Figure 3 (which step counts as converged), and the number of random trials or seeds behind the figure",
+      "class": "numerical-procedure",
+      "page": "7",
+      "status": "no_source",
+      "source": "none named",
+      "where": "Caption says 'converges after 11 sensations'; no criterion or trial count is printed"
+    }
   ]
 }

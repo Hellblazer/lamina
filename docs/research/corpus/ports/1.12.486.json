@@ -6,15 +6,18 @@
   "equations_complete": true,
   "state_variables": 5,
   "quantitative_target": true,
+  "page_checked": true,
+  "has_simulation": true,
+  "printed_items": 22,
   "missing_constants": 1,
-  "missing_functions_or_kernels": 0,
+  "missing_functions_or_kernels": 1,
   "missing_initial_conditions": 1,
   "missing_inputs": 0,
   "missing_numerical_procedure": 3,
-  "missing_total": 5,
+  "missing_total": 6,
   "resolved_by_held": 0,
   "named_source_not_held": 0,
-  "no_source": 5,
+  "no_source": 6,
   "items": [
     {
       "item": "Contrast-to-input map f(x) = 2.67x + 15/37 for x from 0.05 to 0.80: the page prints a slash, so the constant is either 15.37 or 15 divided by 37",
@@ -22,7 +25,7 @@
       "page": 16,
       "status": "no_source",
       "source": "none; the paper does not say which reading is meant",
-      "where": "p. 16 prints the map. Read as 15.37 it gives 15.50 to 17.51, matching the stated 15.5 to 17.5 range. Read as 15/37 it gives 0.54 to 2.54. The note records this as an inference, not a statement in the paper"
+      "where": "p. 16 prints the map (checked on the page image). Read as 15.37 it gives 15.50 to 17.51, matching the stated 15.5 to 17.5 range. Read as 15/37 it gives 0.54 to 2.54. The reading is an inference, not a statement in the paper"
     },
     {
       "item": "Initial conditions of the state variables x, s1, s2, h+ and h- for each cell of the 15 by 15 grid",
@@ -30,7 +33,7 @@
       "page": 31,
       "status": "no_source",
       "source": "none; the paper points nowhere",
-      "where": "the note records no initial value for any state variable on pp. 31 to 33 or elsewhere"
+      "where": "no initial value for any state variable on pp. 31 to 33 or elsewhere in the text layer"
     },
     {
       "item": "Integration step size for the forward Euler method used in the Appendix A simulations",
@@ -38,7 +41,7 @@
       "page": 31,
       "status": "no_source",
       "source": "none; the method is named but no step is given",
-      "where": "p. 31 states forward Euler. The note finds no step size on any page and no solver or step in the text layer"
+      "where": "p. 31 states 'The forward Euler method was used in the simulations' (checked on the page image). No step size on any page"
     },
     {
       "item": "Run length, number of trials per contrast, and the sampling of durations behind the Figure 4 error bars",
@@ -46,7 +49,7 @@
       "page": 16,
       "status": "no_source",
       "source": "none",
-      "where": "p. 16 says the error bars are standard deviations of durations at each contrast. The note records no trial count or run length"
+      "where": "p. 16 says the error bars are standard deviations of durations at each contrast. No trial count or run length is printed"
     },
     {
       "item": "Rule that ends a dominance or suppression phase in the simulated activity (threshold or comparison), which the CC, SS and SD contrast schedules depend on",
@@ -54,7 +57,15 @@
       "page": 15,
       "status": "no_source",
       "source": "none",
-      "where": "pp. 15 to 16 change the test contrast with the dominance or suppression phase. The note records no switching threshold or rule for deciding when a phase ends"
+      "where": "pp. 15 to 16 change the test contrast with the dominance or suppression phase (checked on the page image). No switching threshold or rule for deciding when a phase ends is printed"
+    },
+    {
+      "item": "Summand of the long-range excitatory input in eq. (2): printed as x_ijk, while the text says the weights come from cells at position (p,q) and orientation k; the intended source-cell summand is not printed",
+      "class": "equation",
+      "page": 31,
+      "status": "no_source",
+      "source": "none; the text's wording on the same page describes the intent but is not a source",
+      "where": "p. 31 prints W_pqijku [x_ijk]+ summed over p,q (checked on the page image). Read literally, the sum does not depend on the source cell's activity; the source-cell form x_pqk is the reading the text describes"
     }
   ]
 }

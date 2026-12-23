@@ -1,36 +1,151 @@
 {
-  "tumbler": "1.12.353",
-  "headline": "Unique transparency simulation (Figure 12, PDF p. 17): a far square closed by collinear grouping and filled in behind a near square in a two-depth-plane 3D LAMINART model.",
-  "headline_page": "17",
-  "equations_complete": false,
-  "missing_total": 16,
-  "resolved_by_held": 1,
-  "named_source_not_held": 6,
-  "no_source": 9,
-  "quantitative_target": false,
-  "state_variables": 15,
-  "missing_constants": 9,
-  "missing_functions_or_kernels": 2,
-  "missing_inputs": 2,
-  "missing_initial_conditions": 1,
-  "missing_numerical_procedure": 2,
-  "one_line": "A laminar V1-V2 model with like-polarity competition and two-depth filling-in; its headline run puts a far surface behind the near one, qualitatively.",
-  "items": [
-    {"item": "U_1, upper bound in the ON-cell shunting equation (eq 3)", "class": "constant", "page": "25", "status": "named_source_not_held", "source": "Grossberg and Kelly 1999 (1.12.577), the work the paper cites for the ON and OFF kernels; held, but its note prints no U or L value", "where": null},
-    {"item": "L_1, lower bound in the OFF-cell shunting equation (eq 4)", "class": "constant", "page": "25", "status": "named_source_not_held", "source": "Grossberg and Kelly 1999 (1.12.577); held, but its note prints no U or L value", "where": null},
-    {"item": "Widths and gains of the retinal on-center and off-surround Gaussian kernels C and S (A1)", "class": "constant", "page": "25", "status": "named_source_not_held", "source": "Grossberg and Kelly 1999 (1.12.577); held, but its note states that its kernels have no width, amplitude or spacing printed", "where": null},
-    {"item": "Difference-of-shifted-Gaussians kernel D of the LGN-to-V1 oriented input (A1), named in prose only", "class": "function-or-kernel", "page": "26", "status": "named_source_not_held", "source": "Grossberg and Kelly 1999 (1.12.577); held, but its note shows no D kernel", "where": "1.12.422 (Grossberg and Raizada 2000) prints an oriented difference-of-offset-Gaussians filter in its eq 11, p. 15, with delta = sigma2/2; the target does not cite that work for D, so it is not counted as resolved"},
-    {"item": "Membrane coefficient C of the membrane equation (eq 1)", "class": "constant", "page": "25", "status": "no_source", "source": null, "where": null},
-    {"item": "Leak conductance gamma_Leak and leak reversal E_Leak (eq 1); the paper prints E_Inh = 0 where E_Leak = 0 is presumably meant, and no value is printed", "class": "constant", "page": "25", "status": "no_source", "source": null, "where": null},
-    {"item": "eta^-, layer 6 drive to the inhibitory interneurons m in eq 12", "class": "constant", "page": "28", "status": "resolved_by_held", "source": "Grossberg and Raizada 2000 (1.12.422), named in the target for layer 6 to 4 inhibition", "where": "p. 17 prints eta- = 1.5 for the layer 4 interneuron equation (eq 19, p. 16), the same on-center term from layer 6 with the same W- normalisation"},
-    {"item": "alpha_bf, binocular FIDO constant in eq 40", "class": "constant", "page": "33", "status": "named_source_not_held", "source": "FACADE theory, Grossberg 1994 and 1997 (1.12.487, 1.12.491); held, neither note shows alpha; the nearest held constant is alpha_f = 0.1 for the monocular FIDO in Grossberg and Swaminathan 2003 (1.12.397, p. 82), a different constant", "where": null},
-    {"item": "Neighbourhood radius N_ij in the sums of eqs 9, 36 and 38", "class": "constant", "page": "26, 32", "status": "named_source_not_held", "source": "Grossberg and Raizada 2000 (1.12.422) for layer 6 to 4 inhibition and FACADE (1.12.487, 1.12.491) for the pruning sums; held, none of the three notes prints a radius", "where": null},
-    {"item": "F( ) term in the V2 layer 4 horizontal cell equation (eq 19); printed without definition and absent from eq 20", "class": "function-or-kernel", "page": "30", "status": "no_source", "source": null, "where": null},
-    {"item": "delta of the binocular permeability in eq 42; no value printed on p. 33", "class": "constant", "page": "33", "status": "no_source", "source": null, "where": null},
-    {"item": "Stimulus for the Figure 12 run (Figure 10 input): contrast values and square geometry; the figure is an image and the values are not printed", "class": "input", "page": "14, 17", "status": "no_source", "source": null, "where": null},
-    {"item": "Grid size, spatial extent and stimulus scale of the simulation", "class": "input", "page": "25", "status": "no_source", "source": null, "where": null},
-    {"item": "Initial values of the membrane, layer, interneuron, pruning and binocular states other than F (the paper states zero initial values for F only)", "class": "initial-condition", "page": "25-33", "status": "no_source", "source": null, "where": null},
-    {"item": "Run length and stopping rule of the forward-Euler integration (time step 0.05 ms is printed)", "class": "numerical-procedure", "page": "25", "status": "no_source", "source": null, "where": null},
-    {"item": "Convergence criterion for the iterated filling-in equilibrium (eq 31, or eq 34 as the text names it)", "class": "numerical-procedure", "page": "32", "status": "no_source", "source": null, "where": null}
-  ]
+ "tumbler": "1.12.353",
+ "headline": "Unique transparency simulation (Figure 12, PDF p. 17): a far square closed by collinear grouping and filled in behind a near square in a two-depth-plane 3D LAMINART model.",
+ "headline_page": "17",
+ "equations_complete": false,
+ "missing_total": 16,
+ "resolved_by_held": 1,
+ "named_source_not_held": 6,
+ "no_source": 9,
+ "quantitative_target": false,
+ "state_variables": 15,
+ "missing_constants": 9,
+ "missing_functions_or_kernels": 2,
+ "missing_inputs": 2,
+ "missing_initial_conditions": 1,
+ "missing_numerical_procedure": 2,
+ "one_line": "A laminar V1-V2 model with like-polarity competition and two-depth filling-in; its headline run puts a far surface behind the near one, qualitatively.",
+ "items": [
+  {
+   "item": "U_1, upper bound in the ON-cell shunting equation (eq 3)",
+   "class": "constant",
+   "page": "25",
+   "status": "named_source_not_held",
+   "source": "Grossberg and Kelly 1999 (1.12.577), the work the paper cites for the ON and OFF kernels; held, but its note prints no U or L value",
+   "where": null
+  },
+  {
+   "item": "L_1, lower bound in the OFF-cell shunting equation (eq 4)",
+   "class": "constant",
+   "page": "25",
+   "status": "named_source_not_held",
+   "source": "Grossberg and Kelly 1999 (1.12.577); held, but its note prints no U or L value",
+   "where": null
+  },
+  {
+   "item": "Widths and gains of the retinal on-center and off-surround Gaussian kernels C and S (A1)",
+   "class": "constant",
+   "page": "25",
+   "status": "named_source_not_held",
+   "source": "Grossberg and Kelly 1999 (1.12.577); held, but its note states that its kernels have no width, amplitude or spacing printed",
+   "where": null
+  },
+  {
+   "item": "Difference-of-shifted-Gaussians kernel D of the LGN-to-V1 oriented input (A1), named in prose only",
+   "class": "function-or-kernel",
+   "page": "26",
+   "status": "named_source_not_held",
+   "source": "Grossberg and Kelly 1999 (1.12.577); held, but its note shows no D kernel",
+   "where": "1.12.422 (Grossberg and Raizada 2000) prints an oriented difference-of-offset-Gaussians filter in its eq 11, p. 15, with delta = sigma2/2; the target does not cite that work for D, so it is not counted as resolved"
+  },
+  {
+   "item": "Membrane coefficient C of the membrane equation (eq 1)",
+   "class": "constant",
+   "page": "25",
+   "status": "no_source",
+   "source": null,
+   "where": null
+  },
+  {
+   "item": "Leak conductance gamma_Leak and leak reversal E_Leak (eq 1); the paper prints E_Inh = 0 where E_Leak = 0 is presumably meant, and no value is printed",
+   "class": "constant",
+   "page": "25",
+   "status": "no_source",
+   "source": null,
+   "where": null
+  },
+  {
+   "item": "eta^-, layer 6 drive to the inhibitory interneurons m in eq 12",
+   "class": "constant",
+   "page": "28",
+   "status": "resolved_by_held",
+   "source": "Grossberg and Raizada 2000 (1.12.422), named in the target for layer 6 to 4 inhibition",
+   "where": "p. 17 prints eta- = 1.5 for the layer 4 interneuron equation (eq 19, p. 16), the same on-center term from layer 6 with the same W- normalisation"
+  },
+  {
+   "item": "alpha_bf, binocular FIDO constant in eq 40",
+   "class": "constant",
+   "page": "33",
+   "status": "named_source_not_held",
+   "source": "FACADE theory, Grossberg 1994 and 1997 (1.12.487, 1.12.491); held, neither note shows alpha; the nearest held constant is alpha_f = 0.1 for the monocular FIDO in Grossberg and Swaminathan 2003 (1.12.397, p. 82), a different constant",
+   "where": null
+  },
+  {
+   "item": "Neighbourhood radius N_ij in the sums of eqs 9, 36 and 38",
+   "class": "constant",
+   "page": "26, 32",
+   "status": "named_source_not_held",
+   "source": "Grossberg and Raizada 2000 (1.12.422) for layer 6 to 4 inhibition and FACADE (1.12.487, 1.12.491) for the pruning sums; held, none of the three notes prints a radius",
+   "where": null
+  },
+  {
+   "item": "F( ) term in the V2 layer 4 horizontal cell equation (eq 19); printed without definition and absent from eq 20",
+   "class": "function-or-kernel",
+   "page": "30",
+   "status": "no_source",
+   "source": null,
+   "where": null
+  },
+  {
+   "item": "delta of the binocular permeability in eq 42; no value printed on p. 33",
+   "class": "constant",
+   "page": "33",
+   "status": "no_source",
+   "source": null,
+   "where": null
+  },
+  {
+   "item": "Stimulus for the Figure 12 run (Figure 10 input): contrast values and square geometry; the figure is an image and the values are not printed",
+   "class": "input",
+   "page": "14, 17",
+   "status": "no_source",
+   "source": null,
+   "where": null
+  },
+  {
+   "item": "Grid size, spatial extent and stimulus scale of the simulation",
+   "class": "input",
+   "page": "25",
+   "status": "no_source",
+   "source": null,
+   "where": null
+  },
+  {
+   "item": "Initial values of the membrane, layer, interneuron, pruning and binocular states other than F (the paper states zero initial values for F only)",
+   "class": "initial-condition",
+   "page": "25-33",
+   "status": "no_source",
+   "source": null,
+   "where": null
+  },
+  {
+   "item": "Run length and stopping rule of the forward-Euler integration (time step 0.05 ms is printed)",
+   "class": "numerical-procedure",
+   "page": "25",
+   "status": "no_source",
+   "source": null,
+   "where": null
+  },
+  {
+   "item": "Convergence criterion for the iterated filling-in equilibrium (eq 31, or eq 34 as the text names it)",
+   "class": "numerical-procedure",
+   "page": "32",
+   "status": "no_source",
+   "source": null,
+   "where": null
+  }
+ ],
+ "page_checked": true,
+ "has_simulation": true,
+ "printed_items": 14
 }

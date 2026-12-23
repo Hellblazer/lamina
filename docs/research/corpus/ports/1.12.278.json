@@ -1,108 +1,22 @@
 {
   "tumbler": "1.12.278",
-  "headline": "Theorem 1 (eqs 15 to 17, p. 9): one repeatedly practiced pattern turns its classifying vector toward that pattern and sets its length to the pattern's length; the only illustration is the planar schematic Figure 7 (p. 10), and no numerical simulation is printed.",
-  "headline_page": "p. 9 (Theorem 1); Figure 7, p. 10",
+  "headline": "Theorem 1 (eqs 15 to 17, p. 9): one repeatedly practiced pattern turns its classifying vector toward that pattern and sets its length to the pattern's length. The paper prints no numerical simulation; its only illustration is the planar schematic Figure 7 (p. 10). The abstract's convex-set claim rests on Theorem 2 (eqs 19 to 22, p. 11), which iterates Theorem 1.",
+  "headline_page": "p. 9 (Theorem 1); Figure 7, p. 10; Theorem 2 p. 11",
+  "page_checked": true,
+  "has_simulation": false,
   "equations_complete": true,
-  "missing_total": 11,
-  "resolved_by_held": 0,
-  "named_source_not_held": 4,
-  "no_source": 7,
-  "missing_constants": 4,
-  "missing_functions_or_kernels": 1,
-  "missing_initial_conditions": 2,
-  "missing_inputs": 2,
-  "missing_numerical_procedure": 2,
+  "printed_items": 11,
   "state_variables": 3,
+  "missing_total": 0,
+  "missing_constants": 0,
+  "missing_functions_or_kernels": 0,
+  "missing_inputs": 0,
+  "missing_initial_conditions": 0,
+  "missing_numerical_procedure": 0,
+  "resolved_by_held": 0,
+  "named_source_not_held": 0,
+  "no_source": 0,
   "quantitative_target": false,
-  "one_line": "Shunting V1-V2 network whose long-term weights learn classifying vectors; its headline Theorem 1 proves one practiced pattern pulls its classifying vector toward it.",
-  "items": [
-    {
-      "item": "A, decay in eqs 1 to 3 (symbol only, no value on any page)",
-      "class": "constant",
-      "page": 2,
-      "status": "named_source_not_held",
-      "source": "Grossberg 1976, Biol. Cybernetics 21, 145-159 (paper says the model is introduced there; not held)",
-      "where": null
-    },
-    {
-      "item": "B, bound on activity in eqs 1 to 3 (symbol only, no value on any page)",
-      "class": "constant",
-      "page": 2,
-      "status": "named_source_not_held",
-      "source": "Grossberg 1976, Biol. Cybernetics 21, 145-159 (paper says the model is introduced there; not held)",
-      "where": null
-    },
-    {
-      "item": "eps, quenching threshold in eqs 7 and 8 (symbol only, no value on any page)",
-      "class": "constant",
-      "page": 5,
-      "status": "named_source_not_held",
-      "source": "Grossberg 1976, Biol. Cybernetics 21, 145-159 (paper says the model is introduced there; not held)",
-      "where": null
-    },
-    {
-      "item": "Population counts n, N and M (definitional; no numerical values)",
-      "class": "constant",
-      "page": 2,
-      "status": "no_source",
-      "source": null,
-      "where": null
-    },
-    {
-      "item": "f, feedback signal in eqs 3 and 8 (only an increasing nonnegative condition; example f(w) = w^2 on p. 5; general form not chosen)",
-      "class": "function-or-kernel",
-      "page": 3,
-      "status": "named_source_not_held",
-      "source": "Grossberg 1973 (paper cites it for the sigmoid choice of f; not held)",
-      "where": null
-    },
-    {
-      "item": "Input pattern values, the normalized pattern Theta from I_i (no coordinates or input values printed; Figure 7 shows two 2-D patterns schematically)",
-      "class": "input",
-      "page": 10,
-      "status": "no_source",
-      "source": null,
-      "where": null
-    },
-    {
-      "item": "Practice schedule: intervals [U_k, V_k] and the order in which patterns are practiced",
-      "class": "input",
-      "page": 9,
-      "status": "no_source",
-      "source": null,
-      "where": null
-    },
-    {
-      "item": "Initial classifying vectors z_ij(0) (only the Theorem 1 hypothesis S_j(0) > max{eps, S_k(0)} is printed)",
-      "class": "initial-condition",
-      "page": 9,
-      "status": "no_source",
-      "source": null,
-      "where": null
-    },
-    {
-      "item": "Initial V1 and V2 activities x_1i(0) and x_2j(0) (only the constraint 0 <= x_1i(0) <= B is printed)",
-      "class": "initial-condition",
-      "page": 2,
-      "status": "no_source",
-      "source": null,
-      "where": null
-    },
-    {
-      "item": "Integration scheme and step size (none printed on any page; the analysis is analytic)",
-      "class": "numerical-procedure",
-      "page": 1,
-      "status": "no_source",
-      "source": null,
-      "where": null
-    },
-    {
-      "item": "Run length and stopping rule for the practice sequence",
-      "class": "numerical-procedure",
-      "page": 9,
-      "status": "no_source",
-      "source": null,
-      "where": null
-    }
-  ]
+  "one_line": "Analytic model (eqs 1, 2, 5, 6, 7) with no printed simulation. The build is the model run on any pattern and any initial z satisfying eq 15 under any schedule satisfying eq 17; A, B, eps, f, population counts, inputs and the integration method do not enter the Theorem 1 claim, since V1 is instantly normalized to Theta (p. 4) and the closed-form solution (A9, p. 13) removes any step size.",
+  "items": []
 }

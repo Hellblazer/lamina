@@ -1,33 +1,104 @@
 {
   "tumbler": "1.89.5",
-  "headline": "EM-ART's word-recognition benchmark on a scrambled-letter passage (Fig. 6, PDF p. 8) recovers all 73 words, matching LTM and beating HMM and Levenshtein distance.",
-  "headline_page": "PDF p. 8, Fig. 6",
+  "headline": "In the Unreal Tournament game case study (100 battles, 7,735 events), EM-ART retrieves full-length episodes at 97% from cues with 10% event-level noise and at 75% or more with 30% event-level noise (Tables III-V, Fig. 7 text).",
+  "headline_page": "PDF pp. 8-9, Tables III-V and Fig. 7 (Section VIII-B, C)",
+  "headline_changed": true,
+  "has_simulation": true,
+  "page_checked": true,
   "equations_complete": false,
-  "missing_total": 13,
-  "resolved_by_held": 1,
-  "named_source_not_held": 5,
-  "no_source": 7,
-  "missing_constants": 5,
-  "missing_functions_or_kernels": 1,
-  "missing_initial_conditions": 1,
-  "missing_inputs": 1,
-  "missing_numerical_procedure": 3,
   "state_variables": 4,
+  "missing_total": 10,
+  "missing_constants": 7,
+  "missing_functions_or_kernels": 0,
+  "missing_inputs": 1,
+  "missing_initial_conditions": 1,
+  "missing_numerical_procedure": 1,
+  "resolved_by_held": 0,
+  "named_source_not_held": 4,
+  "no_source": 6,
+  "printed_items": 14,
   "quantitative_target": true,
-  "one_line": "EM-ART is a two-layer fusion-ART episodic memory model; its headline word-benchmark run recovers all 73 scrambled words, matching LTM and beating HMM and Levenshtein.",
+  "one_line": "EM-ART's headline is the game-agent retrieval test, not the word benchmark. Its equations for choice, match, learning, decay and strength are printed, but the choice, learning and F3 constants and the strength/decay constants are not, and the UT input normalisation and per-event update order are not printed.",
   "items": [
-    {"item": "alpha^k, choice parameter of the choice function (eq 1); the paper prints only alpha >= 0", "class": "constant", "page": 4, "status": "named_source_not_held", "source": "Tan, Carpenter and Grossberg 2007 (1.89.29)", "where": "1.89.29 note, p. 3: range alpha > 0 only; no value on any page"},
-    {"item": "beta^k, template learning rate (eq 4); the paper prints only the range [0, 1]", "class": "constant", "page": 4, "status": "named_source_not_held", "source": "Tan, Carpenter and Grossberg 2007 (1.89.29)", "where": "1.89.29 note, p. 3: range only; no value on any page"},
-    {"item": "gamma^k, contribution parameter (eq 1); the paper prints only the range [0, 1]", "class": "constant", "page": 4, "status": "named_source_not_held", "source": "Tan, Carpenter and Grossberg 2007 (1.89.29)", "where": "1.89.29 note, p. 3: range only; no value on any page"},
-    {"item": "tau, F2 decay factor in (0, 1) applied to earlier activations", "class": "constant", "page": 6, "status": "no_source", "source": "", "where": ""},
-    {"item": "F2-to-F3 choice and learning parameters (the paper says this is another fusion ART network and prints no values)", "class": "constant", "page": 4, "status": "named_source_not_held", "source": "Tan, Carpenter and Grossberg 2007 (1.89.29)", "where": "1.89.29 note, pp. 3 and 5: ranges only, no value for alpha, beta, gamma or rho"},
-    {"item": "template learning rule for an existing F3 episode node when the episode is not novel (Algorithm 2 step 8 prints only the novel case)", "class": "equation", "page": 6, "status": "resolved_by_held", "source": "Tan, Carpenter and Grossberg 2007 (1.89.29)", "where": "1.89.29 eq (5), p. 5: w(new) = (1 - beta) w(old) + beta (I AND w(old)); same form as this paper's eq (4)"},
-    {"item": "Algorithm 3 step 6 (absent from the printed box: steps 5 then 7)", "class": "equation", "page": 6, "status": "no_source", "source": "", "where": ""},
-    {"item": "meaning of 'or maximum' in the activation step of Algorithms 2 and 3", "class": "function-or-kernel", "page": 6, "status": "no_source", "source": "", "where": ""},
-    {"item": "which F2 nodes decay each step: every other node (text, p. 6) or only previously selected nodes (Algorithm 2 step 5)", "class": "numerical-procedure", "page": 6, "status": "no_source", "source": "", "where": ""},
-    {"item": "integration scheme and time step for the per-event decay ('each time step'); the model is a discrete per-event algorithm", "class": "numerical-procedure", "page": 6, "status": "no_source", "source": "", "where": ""},
-    {"item": "scoring rule for word-recognition accuracy (percent of the 73 words recovered); the retrieval-accuracy definition is printed only for the game tables (p. 9)", "class": "numerical-procedure", "page": 8, "status": "no_source", "source": "", "where": ""},
-    {"item": "the scrambled-letter passage text used as input (letter stream, one letter per step)", "class": "input", "page": 8, "status": "named_source_not_held", "source": "Rawlinson (1976); not in the collection (no titles.tsv or aliases.tsv entry)", "where": ""},
-    {"item": "initial state before the first event: F2 activations and the F3 episode node set", "class": "initial-condition", "page": 5, "status": "no_source", "source": "", "where": ""}
+    {
+      "item": "alpha^k, choice parameter (eq 1); only alpha >= 0 printed",
+      "class": "constant",
+      "page": 4,
+      "status": "named_source_not_held",
+      "source": "Tan, Carpenter and Grossberg 2007 (1.89.29)",
+      "where": "1.89.29 note p. 3: range only"
+    },
+    {
+      "item": "beta^k, template learning rate (eq 4); only range [0,1] printed",
+      "class": "constant",
+      "page": 5,
+      "status": "named_source_not_held",
+      "source": "Tan, Carpenter and Grossberg 2007 (1.89.29)",
+      "where": "1.89.29 note p. 3: range only"
+    },
+    {
+      "item": "gamma^k, contribution parameter (eq 1); only range [0,1] printed",
+      "class": "constant",
+      "page": 4,
+      "status": "named_source_not_held",
+      "source": "Tan, Carpenter and Grossberg 2007 (1.89.29)",
+      "where": "1.89.29 note p. 3: range only"
+    },
+    {
+      "item": "F2-to-F3 choice, learning and vigilance parameters for episode nodes (paper says another fusion ART; no values printed)",
+      "class": "constant",
+      "page": 4,
+      "status": "named_source_not_held",
+      "source": "Tan, Carpenter and Grossberg 2007 (1.89.29)",
+      "where": "1.89.29 notes pp. 3 and 5: ranges only"
+    },
+    {
+      "item": "tau, F2 decay factor in (0,1); no value printed",
+      "class": "constant",
+      "page": 6,
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "s_init, r_s, delta_s: memory-strength creation, reinforcement and decay constants (Section VI display); no values printed",
+      "class": "constant",
+      "page": 7,
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "threshold below which event nodes and their connections are deleted; value not printed",
+      "class": "constant",
+      "page": 7,
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "mapping of raw UT state (3-D location, enemy distance, item availability, health, ammunition, action, reward) into the [0,1] event vector with complement coding; normalisation not printed",
+      "class": "input",
+      "page": 4,
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "initial state before the first event: F2 activations and empty F3 episode set",
+      "class": "initial-condition",
+      "page": 5,
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "per-event update order: which F2 nodes decay each step and the order of decay, selection and learning within one event",
+      "class": "numerical-procedure",
+      "page": 6,
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    }
   ]
 }

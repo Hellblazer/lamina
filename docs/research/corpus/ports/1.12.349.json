@@ -2,91 +2,78 @@
   "tumbler": "1.12.349",
   "headline": "Fig. 17: START output R(t) for ISIs 0.125 to 1.0 peaks near each ISI, with peak time and breadth following the Weber law and peak amplitude an inverted U against ISI, under the Fig. 16 STM settings.",
   "headline_page": "16",
-  "equations_complete": false,
-  "missing_total": 9,
-  "missing_constants": 4,
-  "missing_functions_or_kernels": 1,
+  "equations_complete": true,
+  "missing_total": 7,
+  "missing_constants": 3,
+  "missing_functions_or_kernels": 0,
   "missing_initial_conditions": 1,
   "missing_inputs": 1,
   "missing_numerical_procedure": 2,
   "state_variables": 9,
   "resolved_by_held": 0,
-  "named_source_not_held": 5,
+  "named_source_not_held": 3,
   "no_source": 4,
-  "quantitative_target": true,
-  "one_line": "A spectral timing circuit (START) with a drive and a Now Print gate; its simulated output peaks near the ISI, following the Weber law.",
+  "quantitative_target": false,
+  "one_line": "START spectral timing circuit; its Fig. 17 output peaks near each ISI under the Fig. 16 STM settings. Eqs. 1 to 11 and the Fig. 9 constants are printed; mu, delta_ij, C_0, initial conditions, solver tolerance and the Fig. 17 protocol are not. The rate formula is printed, but its stated lower bound (0.0025) does not match it.",
   "items": [
     {
-      "item": "mu, the threshold in the rectified signal function f(w) = [w - mu]^+ of eq. (2), used for the sensory and spectral signals",
+      "item": "mu, the threshold of the rectified signal function f(w) = [w - mu]^+ of eq. (2). The same f is the sensory signal f_s in eq. (1) and the spectral signal f_x in eq. (5), so one constant covers all three.",
       "class": "constant",
       "page": "8",
       "status": "named_source_not_held",
-      "source": "Grossberg and Schmajuk 1989 (ref. 94), not in the collection",
-      "where": "Not printed anywhere in the paper. The Appendix (p. 36) keeps that model's parameters, which is the only pointer. The held Grossberg and Schmajuk 1987 paper (1.12.369) is a different work and its note gives no value."
+      "source": "Grossberg and Schmajuk 1989 (ref. 94), not in the collection (titles.tsv has no entry)",
+      "where": "Not printed anywhere in the paper. The Appendix (PDF p. 36) says the parameters of ref. 94 were kept, each multiplied by 1,000, which names the source but gives no value. The held Grossberg and Schmajuk 1987 paper (1.12.369) is a different work."
     },
     {
       "item": "delta_ij, the constant in the sigmoid signal of eq. (6)",
       "class": "constant",
       "page": "9",
       "status": "named_source_not_held",
-      "source": "Grossberg and Schmajuk 1989 (ref. 94), not in the collection",
-      "where": "Fig. 9 caption (p. 10) gives an unindexed delta = 0. The paper does not say delta_ij is the same symbol. At delta = 0 eq. (6) is 1 for every x > 0 and undefined at x = 0, as printed."
+      "source": "Grossberg and Schmajuk 1989 (ref. 94) via the Appendix, not in the collection",
+      "where": "The Fig. 9 caption (PDF p. 10) prints 'delta = 0.0' with no index, and the paper does not say it is delta_ij. If it is, eq. (6) is 1 for every x > 0 and undefined at x = 0, as printed."
     },
     {
-      "item": "Threshold of the sensory signal function f_s in eq. (1)",
+      "item": "C_0, the constant input to the drive representation D in eq. (3)",
       "class": "constant",
       "page": "8",
-      "status": "named_source_not_held",
-      "source": "Grossberg and Schmajuk 1989 (ref. 94), not in the collection",
-      "where": "No threshold for f_s is printed in the paper."
-    },
-    {
-      "item": "C_0, the input to the drive representation D in eq. (3)",
-      "class": "constant",
-      "page": "8",
-      "status": "named_source_not_held",
-      "source": "Grossberg and Schmajuk 1989 (ref. 94), not in the collection",
-      "where": "Section 4.2 says C_0 is set equal to a large value from the start. No number is given."
-    },
-    {
-      "item": "Activity of the orienting subsystem A, which the Fig. 9 caption feeds through f_A(A) and which eq. (1)'s alpha_A, beta_A and gamma_A terms belong to",
-      "class": "function-or-kernel",
-      "page": "8 and 10",
       "status": "no_source",
-      "source": "",
-      "where": "The Fig. 9 caption gives f_A(A) = [A - 0.1]^+, and the text (Section 27, pp. 27 to 28) describes A in prose only. No equation gives A's dynamics, and the paper names no source for it."
+      "source": "none named",
+      "where": "Section 4.2 (PDF p. 8) says C_0 is 'set equal to a large value from the start'. No number is printed, and no source is named for it."
     },
     {
-      "item": "Initial conditions of the sensory activities S_i and S_0, the conditioned-reinforcer weights C_i, D, x_ij, y_ij, z_ij, E and N",
+      "item": "Initial conditions of S_i, S_0, C_i, D, x_ij, y_ij, z_ij and E",
       "class": "initial-condition",
       "page": "8 to 11",
       "status": "no_source",
-      "source": "",
-      "where": "Not printed on any page. The two-input drive sequence in Fig. 10 is a stimulus, not an initial state."
+      "source": "none named",
+      "where": "No initial value is printed for any state variable. The traces in Figs. 6, 8 and 16 start near zero, which is a picture, not a printed value."
     },
     {
       "item": "Integration step size and tolerance for the LSODA solver",
       "class": "numerical-procedure",
       "page": "36",
       "status": "named_source_not_held",
-      "source": "Hindmarsh, ODEPACK (ref. 99) and automatic method selection (ref. 139), not in the collection",
-      "where": "The Appendix names LSODA in double precision, with a trial of 2 units, and gives no step size or tolerance."
+      "source": "LSODA, Hindmarsh (ODEPACK, ref. 99), not in the collection (titles.tsv has no entry)",
+      "where": "The Appendix (PDF p. 36) names LSODA, double precision and the Iris-4D/240 workstation. It prints no step size, no tolerance and no method-switching settings."
     },
     {
-      "item": "Run length and stopping rule for each Fig. 17 run, including the number of trials",
+      "item": "Run length, number of trials and stopping rule for the Fig. 17 runs",
       "class": "numerical-procedure",
       "page": "16",
       "status": "no_source",
-      "source": "",
-      "where": "The trial length of 2 units is printed (Appendix, p. 36). The number of trials per Fig. 17 run and the stopping rule are not in the caption or the text."
+      "source": "none named",
+      "where": "The Fig. 16 caption gives the output on CS-alone trial 25 for that run. The Fig. 17 caption gives no trial count, no run length and no stopping rule. The Appendix gives only the trial length (2 units)."
     },
     {
-      "item": "Stimulus protocol for Fig. 17: which trial's R(t) is plotted and the CS and US timing for each ISI",
+      "item": "Stimulus protocol for Fig. 17: which trial's R(t) is plotted, and how many trials precede it",
       "class": "input",
       "page": "16",
       "status": "no_source",
-      "source": "",
-      "where": "CS and US last 0.05 units (Fig. 9 caption, p. 10), and the ISIs 0.125, 0.25, 0.5 and 1.0 are printed (p. 16). The trial plotted for each ISI is not stated."
+      "source": "none named",
+      "where": "Printed: ISIs (Fig. 17 caption, 0.125 to 1.0 units), CS and US inputs of intensity 10 (Fig. 16 caption), and CS and US duration 0.05 units (Fig. 9 caption, PDF p. 10, which the Fig. 16 settings change only in the STM parameters). Not printed: the trial index plotted in Fig. 17."
     }
-  ]
+  ],
+  "page_checked": true,
+  "has_simulation": true,
+  "printed_items": 27
 }

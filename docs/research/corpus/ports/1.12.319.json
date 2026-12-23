@@ -1,37 +1,151 @@
 {
-  "tumbler": "1.12.319",
-  "headline": "Simulation 1 traces each of 35 subject-letter prototypes until its read-out is error-free and reports an average total correlation of 0.89 (variable shift) with human kinematics; 0.80 with zero shift.",
-  "headline_page": "Table 1, PDF p. 9; abstract PDF p. 2; Figs. 3 to 6, PDF pp. 8, 10, 11, 12",
-  "one_line": "AVITEWRITE is a cortico-cerebellar model of handwriting learning; tracing 35 letter prototypes, it reaches 0.89 average correlation with human kinematics.",
-  "equations_complete": true,
-  "state_variables": 7,
-  "missing_total": 17,
-  "missing_constants": 3,
-  "missing_functions_or_kernels": 1,
-  "missing_inputs": 2,
-  "missing_initial_conditions": 6,
-  "missing_numerical_procedure": 5,
-  "resolved_by_held": 0,
-  "named_source_not_held": 7,
-  "no_source": 10,
-  "quantitative_target": true,
-  "items": [
-    {"item": "Integration method for the simulation", "class": "numerical-procedure", "page": "not printed on PDF pp. 1 to 22; pointer PDF p. 18", "status": "named_source_not_held", "source": null, "where": "Appendix defers the full implementation to Grossberg and Paine (2000); that work is not in the collection."},
-    {"item": "Integration time step", "class": "numerical-procedure", "page": "not printed on PDF pp. 1 to 22; pointer PDF p. 18", "status": "named_source_not_held", "source": null, "where": "Same deferral to Grossberg and Paine (2000), PDF p. 18; not in the collection."},
-    {"item": "Simulation time base (time unit per step)", "class": "numerical-procedure", "page": "not printed; pointer PDF p. 18", "status": "named_source_not_held", "source": null, "where": "Same deferral to Grossberg and Paine (2000); not in the collection."},
-    {"item": "Stopping rule: definition of error-free read-out used to end learning", "class": "numerical-procedure", "page": "PDF pp. 7 to 12 (Simulation 1); trials per letter in Table 4, PDF p. 21", "status": "no_source", "source": null, "where": "Trials run until read-out is error-free; no error criterion is stated and no source is named."},
-    {"item": "Trial endpoint proximity threshold", "class": "numerical-procedure", "page": "not printed", "status": "no_source", "source": null, "where": "Listed as not printed in the note's omissions; no source named. The letter-end velocity threshold 0.006 (PDF p. 7) is printed and is a different test."},
-    {"item": "Number of Purkinje spectral cells (range of index i)", "class": "constant", "page": "PDF pp. 3 to 5 (architecture), p. 19 (eq. 2)", "status": "named_source_not_held", "source": null, "where": "Architecture cites Fiala, Grossberg and Bullock (1996) and Grossberg and Merrill (1992, 1996). Held Fiala note (1.12.409) gives a 10 to 60 site population for a different mGluR circuit. Held Grossberg and Merrill (1992) note (1.12.349) gives 80 populations for START, a different circuit. Grossberg and Merrill (1996) is not held."},
-    {"item": "Attention radius for each subject-letter (Table 4 gives per-letter means only)", "class": "constant", "page": "PDF p. 13 (tuned by hand); Table 4, PDF p. 21", "status": "no_source", "source": null, "where": "Radii were tuned by hand; per-subject values are not printed and no source is named."},
-    {"item": "Power-law proportionality constant k (eqs. 16 and 17)", "class": "constant", "page": "PDF p. 22", "status": "no_source", "source": null, "where": "Printed only as a proportionality constant, with no value. Used in the comparison measure, not the model dynamics."},
-    {"item": "Initial value of DV_vis", "class": "initial-condition", "page": "PDF p. 19 (eq. 1); not printed", "status": "named_source_not_held", "source": null, "where": "Step that sets the initial value is not stated; Appendix defers the full implementation to Grossberg and Paine (2000), PDF p. 18."},
-    {"item": "Initial target position TPV beyond the predefined forward direction", "class": "initial-condition", "page": "PDF p. 18", "status": "named_source_not_held", "source": null, "where": "Only a forward direction on the curve is given. The full selection is deferred to Grossberg and Paine (2000), PDF p. 17."},
-    {"item": "Initial present position vector PPV (start value)", "class": "initial-condition", "page": "PDF p. 20 (eq. 7)", "status": "no_source", "source": null, "where": "The note gives no start value or rule and names no source. Flagged on reading eq. 7; not in the note's own list of initial states."},
-    {"item": "Initial memory-modulated target TPVm", "class": "initial-condition", "page": "PDF p. 20 (eq. 10)", "status": "no_source", "source": null, "where": "The note gives no initial value and names no source. Flagged on reading eq. 10; not in the note's own list."},
-    {"item": "Initial GO state G(0)", "class": "initial-condition", "page": "PDF p. 20 (eq. 8)", "status": "no_source", "source": null, "where": "The note gives no initial value and names no source. Flagged on reading eq. 8; not in the note's own list."},
-    {"item": "Initial cerebellar weights z_i(0)", "class": "initial-condition", "page": "PDF p. 19 (eq. 3)", "status": "no_source", "source": null, "where": "The note gives no initial value and names no source. Flagged on reading eq. 3; not in the note's own list."},
-    {"item": "Attention-based target selection on the template curve (full algorithm)", "class": "function-or-kernel", "page": "PDF pp. 17 to 18", "status": "named_source_not_held", "source": null, "where": "Deferred to Grossberg and Paine (2000), PDF p. 17. That work is not in the collection; the note's sentence citing it in another note does not give the algorithm."},
-    {"item": "Scale of the template input in model units (no size normalization or scaling rule)", "class": "input", "page": "PDF p. 7 (Methods); PDF p. 6 (data processing)", "status": "no_source", "source": null, "where": "Model starts at the size of its input and does not normalize size; too small or too large input slows convergence. No scaling rule from tablet to model units is stated."},
-    {"item": "Length of the handwriting strings the prototypes were taken from", "class": "input", "page": "PDF p. 6", "status": "no_source", "source": null, "where": "String length is not stated; the first letter of each string is taken as the prototype."}
-  ]
+ "tumbler": "1.12.319",
+ "headline": "Simulation 1 traces each of 35 subject-letter prototypes until its read-out is error-free and reports an average total correlation of 0.89 (variable shift) with human kinematics; 0.80 with zero shift.",
+ "headline_page": "Table 1, PDF p. 9; abstract PDF p. 2; Fig. 3, PDF p. 8",
+ "one_line": "AVITEWRITE is a cortico-cerebellar model of handwriting learning; tracing 35 letter prototypes, it reaches 0.89 average correlation with human kinematics.",
+ "equations_complete": true,
+ "state_variables": 7,
+ "missing_total": 16,
+ "missing_constants": 2,
+ "missing_functions_or_kernels": 1,
+ "missing_inputs": 2,
+ "missing_initial_conditions": 6,
+ "missing_numerical_procedure": 5,
+ "resolved_by_held": 0,
+ "named_source_not_held": 12,
+ "no_source": 4,
+ "quantitative_target": true,
+ "has_simulation": true,
+ "page_checked": true,
+ "printed_items": 17,
+ "items": [
+  {
+   "item": "Integration method for the simulation",
+   "class": "numerical-procedure",
+   "page": "not printed on PDF pp. 1 to 22; pointer PDF p. 18",
+   "status": "named_source_not_held",
+   "source": null,
+   "where": "Appendix (PDF p. 18) says 'for a complete description of the model implementation, please see Grossberg and Paine (2000)'. Not held: no title in titles.tsv or aliases.tsv matches."
+  },
+  {
+   "item": "Integration time step",
+   "class": "numerical-procedure",
+   "page": "not printed; pointer PDF p. 18",
+   "status": "named_source_not_held",
+   "source": null,
+   "where": "Same deferral to Grossberg and Paine (2000), not held. Dt = 0.06 (eq. 2) and D = 0.05 (eq. 12) are printed but are not the simulation step."
+  },
+  {
+   "item": "Simulation time base (time unit per step)",
+   "class": "numerical-procedure",
+   "page": "not printed; pointer PDF p. 18",
+   "status": "named_source_not_held",
+   "source": null,
+   "where": "Same deferral to Grossberg and Paine (2000), not held."
+  },
+  {
+   "item": "Stopping rule: definition of error-free read-out used to end learning",
+   "class": "numerical-procedure",
+   "page": "PDF pp. 7 and 13 (Simulation 1; Discussion says 'convergence to error-free performance'); trials per letter in Table 4, PDF p. 21",
+   "status": "no_source",
+   "source": null,
+   "where": "Learning runs for 'multiple learning trials'; no error criterion is printed and no source is named. Table 4 gives trial counts as outputs, not a rule."
+  },
+  {
+   "item": "Trial endpoint proximity threshold (threshold distance from end of letter)",
+   "class": "numerical-procedure",
+   "page": "not printed; PDF p. 7 prints only the velocity threshold 0.006",
+   "status": "no_source",
+   "source": null,
+   "where": "PDF p. 7 says the letter end is where both velocities fall below 0.006 'when within a threshold distance of the end of the letter'. The distance is not printed and no source is named."
+  },
+  {
+   "item": "Number of Purkinje spectral cells (range of index i in eqs. 2 and 4)",
+   "class": "constant",
+   "page": "PDF pp. 3 to 5 (architecture), p. 19 (eq. 2), p. 20 (eq. 4)",
+   "status": "named_source_not_held",
+   "source": null,
+   "where": "Architecture cites Fiala, Grossberg and Bullock (1996) and Grossberg and Merrill (1992, 1996). Held Fiala note (1.12.409) gives 10 to 60 sites for its own mGluR model, not this model's count. Held Grossberg and Merrill (1992) note (1.12.349) gives 80 populations for a different circuit. Grossberg and Merrill (1996) is not held."
+  },
+  {
+   "item": "Attention radius for each subject-letter (Table 4 gives letter means only)",
+   "class": "constant",
+   "page": "PDF p. 13 (tuned by hand); Table 4, PDF p. 21",
+   "status": "no_source",
+   "source": null,
+   "where": "PDF p. 13 says the value 'was manually tuned'. Per-subject values are not printed and no source is named. Only letter means +/- SD are given."
+  },
+  {
+   "item": "Initial value of DV_vis",
+   "class": "initial-condition",
+   "page": "PDF p. 19 (eq. 1); not printed",
+   "status": "named_source_not_held",
+   "source": null,
+   "where": "Eq. 1 integrates DV_vis toward TPV - PPV; the start value is not stated. The Appendix pointer (PDF p. 18) defers the implementation to Grossberg and Paine (2000)."
+  },
+  {
+   "item": "Initial target position TPV beyond the predefined forward direction",
+   "class": "initial-condition",
+   "page": "PDF p. 18",
+   "status": "named_source_not_held",
+   "source": null,
+   "where": "PDF p. 18 gives only 'a predefined forward direction' with the constraint that PPV-to-TPV stays within the attention radius. The selection is deferred to Grossberg and Paine (2000), not held."
+  },
+  {
+   "item": "Initial present position vector PPV (start value)",
+   "class": "initial-condition",
+   "page": "PDF p. 20 (eq. 7); PDF p. 18 (hand 'initially focused around the current hand position on a template curve', PDF p. 13)",
+   "status": "named_source_not_held",
+   "source": null,
+   "where": "No start position is printed. PDF p. 9 says the model starts at zero velocity and acceleration, which fixes velocity only. The implementation pointer (PDF p. 18) covers it, and Grossberg and Paine (2000) is not held."
+  },
+  {
+   "item": "Initial memory-modulated target TPVm(0)",
+   "class": "initial-condition",
+   "page": "PDF p. 19 (eq. 10)",
+   "status": "named_source_not_held",
+   "source": null,
+   "where": "Eq. 10 is a cumulative update TPVm(i+1) = TPVm(i) + DVs with no start value printed. Deferred to Grossberg and Paine (2000) by the PDF p. 18 pointer."
+  },
+  {
+   "item": "Initial GO state G(0)",
+   "class": "initial-condition",
+   "page": "PDF p. 19 (eq. 8)",
+   "status": "named_source_not_held",
+   "source": null,
+   "where": "Eq. 8 is a first-order ODE with no G(0) printed. Deferred to Grossberg and Paine (2000) by the PDF p. 18 pointer."
+  },
+  {
+   "item": "Initial cerebellar weights z_i(0)",
+   "class": "initial-condition",
+   "page": "PDF p. 18 (eq. 3)",
+   "status": "named_source_not_held",
+   "source": null,
+   "where": "Eq. 3 has no z_i(0) printed. Deferred to Grossberg and Paine (2000) by the PDF p. 18 pointer."
+  },
+  {
+   "item": "Attention-based target selection on the template curve (full algorithm)",
+   "class": "function-or-kernel",
+   "page": "PDF pp. 12, 17 to 18",
+   "status": "named_source_not_held",
+   "source": null,
+   "where": "PDF p. 17 says '(See Grossberg & Paine, 2000 for details of the target selection algorithm.)'. Not held."
+  },
+  {
+   "item": "Size of the template input in model units",
+   "class": "input",
+   "page": "PDF p. 7 (Methods)",
+   "status": "named_source_not_held",
+   "source": null,
+   "where": "PDF p. 7 says each letter 'was matched in size to the corresponding letter learned in Grossberg and Paine (2000)'. The size values are not printed there and that source is not held."
+  },
+  {
+   "item": "Human handwriting prototype trajectories (35 averaged letters, the template and comparison target)",
+   "class": "input",
+   "page": "PDF p. 6 (Methods: data collection and averaging); figures only, PDF pp. 8, 10 to 13",
+   "status": "no_source",
+   "source": null,
+   "where": "Processing is printed (206 Hz, 7 Hz filter, 10 trials averaged). The sampled trajectories are not printed as numbers, appear only in figures, and are not deposited or attributed to a held source."
+  }
+ ]
 }

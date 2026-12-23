@@ -1,11 +1,15 @@
 {
   "tumbler": "1.12.318",
-  "headline": "Synthetic benchmark (Table 4): iNI-ARTMAP has the lowest average ARI rank (1.78) over 16 synthetic Gaussian-like sets, against 15 other methods, with partitions and iCVI curves in Figures 4 and 5.",
+  "headline": "Synthetic benchmark (Table 4, PDF p. 16): iNI-ARTMAP has the lowest average ARI rank (1.78) over 16 synthetic Gaussian-like sets, against 15 other methods; the speed claim (Figure 6, PDF p. 19) is a second result, not the headline.",
   "headline_page": "PDF p. 16 (Table 4); PDF p. 17 (Figures 4 and 5)",
-  "one_line": "iCVI-ARTMAP is an offline clustering variant of fuzzy ARTMAP. Its headline synthetic benchmark ranks iNI-ARTMAP first, average rank 1.78.",
+  "headline_changed": false,
+  "has_simulation": true,
+  "page_checked": true,
+  "one_line": "iCVI-ARTMAP is an offline clustering variant of fuzzy ARTMAP. Its headline result is the synthetic ARI benchmark in Table 4, where iNI-ARTMAP ranks first (average rank 1.78). The model's clustering rules are printed as equations, but the iNI formula has undefined symbols, so the build is not complete as printed.",
   "equations_complete": false,
   "state_variables": 8,
   "quantitative_target": true,
+  "printed_items": 15,
   "missing_constants": 0,
   "missing_functions_or_kernels": 4,
   "missing_initial_conditions": 0,
@@ -17,23 +21,15 @@
   "no_source": 1,
   "items": [
     {
-      "item": "Table 1 iNI row: symbol p_i, used in the iNI formula (1/2) ln|Sigma_i| terms; not defined on any content page",
+      "item": "Table 1 iNI row: symbol p_i (cluster proportion) in the iNI formula; not defined on any content page",
       "class": "function-or-kernel",
       "page": 7,
       "status": "named_source_not_held",
-      "source": "Brito da Silva et al. (2020), cited for Table 1 as the work it is adapted from; not in the collection",
+      "source": "Brito da Silva et al. (2020), cited for Table 1; not in the collection (titles.tsv has no match)",
       "where": ""
     },
     {
-      "item": "Table 1 iNI row: symbol Sigma_data (data covariance), used in the iNI formula; not defined on any content page",
-      "class": "function-or-kernel",
-      "page": 7,
-      "status": "named_source_not_held",
-      "source": "Brito da Silva et al. (2020), cited for Table 1; not in the collection",
-      "where": ""
-    },
-    {
-      "item": "Table 1 iCH, iWB and iPBM rows: symbol mu_data (data mean), used but not defined on any content page; these rows are the comparators in the Table 4 rank",
+      "item": "Table 1 iNI row: symbol Sigma_data (data covariance); not defined on any content page",
       "class": "function-or-kernel",
       "page": 7,
       "status": "named_source_not_held",
@@ -41,35 +37,43 @@
       "where": ""
     },
     {
-      "item": "Meaning of n in the first coefficient (n(t+1) - 2)/(n_i(t+1) - 1) of the recursive covariance update, Eq (16), used by the iNI covariance; not defined in the text",
+      "item": "Table 1 iCH, iWB, iPBM rows: symbol mu_data (data mean); not defined on any content page; these rows are comparators in the Table 4 rank",
+      "class": "function-or-kernel",
+      "page": 7,
+      "status": "named_source_not_held",
+      "source": "Brito da Silva et al. (2020), cited for Table 1; not in the collection",
+      "where": ""
+    },
+    {
+      "item": "Meaning of n in the first coefficient (n(t+1)-2)/(n_i(t+1)-1) of the recursive covariance update, Eq (16), used by iNI; n is not defined (Eq 12 defines n_i only)",
       "class": "equation",
       "page": 6,
       "status": "named_source_not_held",
-      "source": "Reference [62], which the paper gives as the source of the recursion; not identified in the note and not held",
+      "source": "Reference [62] (classic recursive covariance computation), not identified in the note and not held",
       "where": ""
     },
     {
-      "item": "Match-tracking update rule for epsilon (Algorithm 1 input, Table 3 value 0.01): no update rule is printed for how epsilon acts on a reset",
+      "item": "Match-tracking update rule for epsilon on a reset (Algorithm 1 input; Table 3 fixes epsilon = 0.01); no rule printed",
       "class": "function-or-kernel",
       "page": 12,
       "status": "named_source_not_held",
-      "source": "1.12.254 (Fuzzy ARTMAP, Carpenter et al. 1992); its note records that the match-tracking update rule is not printed on any page",
-      "where": "1.12.254 note, match tracking entry (all seven pages viewed)"
-    },
-    {
-      "item": "Generator settings of the 16 synthetic data sets (2d and 10d, 4 to 40 clusters; ellipsoid.50d and ellipsoid.100d): the sets are named and sized, but the generator is cited only",
-      "class": "input",
-      "page": 13,
-      "status": "named_source_not_held",
-      "source": "Handl and Knowles (2005), the cited generator; not in the collection",
+      "source": "1.12.254 (Fuzzy ARTMAP, Carpenter et al. 1992); its note records the rule is not printed there either",
       "where": ""
     },
     {
-      "item": "Number of shuffles of each synthetic set, with the same order fed to every algorithm",
+      "item": "Generator settings of the 16 synthetic sets (sizes and dimensions printed in Table 2; generator parameters such as cluster spread and overlap not printed)",
+      "class": "input",
+      "page": 13,
+      "status": "named_source_not_held",
+      "source": "Handl and Knowles (2005), the cited generator (Table 2 footnote a); not in the collection",
+      "where": ""
+    },
+    {
+      "item": "Number of shuffles of each synthetic set (Section 5.5: each set shuffled once, same order to every algorithm; count not stated)",
       "class": "input",
       "page": 15,
       "status": "no_source",
-      "source": "none; the paper states that the number of shuffles is not stated",
+      "source": "none; the paper does not state a shuffle count",
       "where": ""
     }
   ]

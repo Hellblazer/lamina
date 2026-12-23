@@ -2,18 +2,21 @@
  "tumbler": "1.12.314",
  "headline": "CONFIGR completes road contours in the Monterey image at fine and coarse scales, with a multi-scale sum of figure pixels (Fig 1).",
  "headline_page": "3",
+ "page_checked": true,
+ "has_simulation": true,
+ "printed_items": 6,
  "equations_complete": false,
- "missing_total": 7,
+ "missing_total": 6,
  "resolved_by_held": 0,
  "named_source_not_held": 2,
- "no_source": 5,
- "one_line": "CONFIGR is a rule-based pixel-grid model for figure completion. Its headline run completes road contours in the Monterey image at fine and coarse scales.",
+ "no_source": 4,
+ "one_line": "CONFIGR is a rule-based pixel-grid model for figure completion. Its headline run completes road contours in the Monterey image at fine and coarse scales; the coarse scale (2 by 2 fine blocks) and the multi-scale sum are printed on page 3, but the Monterey input and the filling order are not.",
  "quantitative_target": false,
  "state_variables": 6,
- "missing_constants": 1,
+ "missing_constants": 0,
  "missing_functions_or_kernels": 1,
- "missing_initial_conditions": 0,
  "missing_inputs": 2,
+ "missing_initial_conditions": 0,
  "missing_numerical_procedure": 3,
  "items": [
   {
@@ -22,7 +25,7 @@
    "page": "3",
    "status": "named_source_not_held",
    "source": "Parsons and Carpenter 2003 (not in titles.tsv or aliases.tsv)",
-   "where": "Relations: road pixel labeling in Fig 1 cites Parsons and Carpenter 2003 (Section 1, page 3)"
+   "where": "Fig 1 caption and text (page 3) cite Parsons and Carpenter 2003 for the road pixel labeling"
   },
   {
    "item": "Monterey road image as numeric pixel data; the paper shows it only as Fig 1",
@@ -30,15 +33,7 @@
    "page": "3",
    "status": "no_source",
    "source": "none",
-   "where": "Phenomena and data: figure images are not in the extracted text"
-  },
-  {
-   "item": "Number and pixel sizes of the scales summed in the Monterey multi-scale figure",
-   "class": "constant",
-   "page": "3; 12",
-   "status": "no_source",
-   "source": "none",
-   "where": "Simulations: fine and coarse scales named, values not given"
+   "where": "Fig 1 is an image; no pixel array or dimensions printed"
   },
   {
    "item": "Test that an empty lobe corner is image-ground, from the pixel within its defining perpendicular lobes",
@@ -46,7 +41,7 @@
    "page": "6",
    "status": "no_source",
    "source": "none",
-   "where": "Architecture and Port assessment: exact definition not printed"
+   "where": "Architecture and Port assessment: the definition of the defining lobes is not printed beyond the phrase"
   },
   {
    "item": "Order in which equal-size empty rectangles fill, and the tie-breaker for overlapping ones",
@@ -62,7 +57,7 @@
    "page": "9",
    "status": "no_source",
    "source": "none",
-   "where": "Port assessment: loops on page 9 give per-pass repetition only; outer termination left unresolved in Codex reconciliation, second pass"
+   "where": "Port assessment: page 9 gives per-size passes that repeat until nothing changes; the stop across sizes is not stated"
   },
   {
    "item": "Matlab and C++ reference code, which the paper says is available at a URL",

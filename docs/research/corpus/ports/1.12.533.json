@@ -88,5 +88,8 @@
       "source": "",
       "where": "Step 16 is MaxPool(Conv(E)) with no ReLU; eq. (1) includes the ReLU. The paper does not say which governs (note, Uncertain section)."
     }
-  ]
+  ],
+  "page_checked": true,
+  "has_simulation": true,
+  "printed_items": 18
 }

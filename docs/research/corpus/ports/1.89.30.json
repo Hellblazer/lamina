@@ -2,7 +2,8 @@
   "tumbler": "1.89.30",
   "headline": "TD-FALCON learns the 16 by 16 minefield task with immediate reward, with success above 90 percent after about 1000 trials (Fig. 2, PDF p. 9).",
   "headline_page": "9",
-  "equations_complete": false,
+  "equations_complete": true,
+  "state_variables": 8,
   "missing_total": 7,
   "missing_constants": 1,
   "missing_functions_or_kernels": 1,
@@ -10,9 +11,8 @@
   "missing_inputs": 3,
   "missing_numerical_procedure": 2,
   "resolved_by_held": 1,
-  "named_source_not_held": 2,
-  "no_source": 4,
-  "state_variables": 8,
+  "named_source_not_held": 1,
+  "no_source": 5,
   "quantitative_target": true,
   "one_line": "TD-FALCON, a fuzzy ART network storing Q-values in its reward field, reaches 90 percent success in 1000 trials on a 16 by 16 minefield.",
   "items": [
@@ -20,9 +20,9 @@
       "item": "Match-tracking vigilance increment: the amount the sensory vigilance is raised above the current match (only 'slightly larger than' is given)",
       "class": "numerical-procedure",
       "page": "5",
-      "status": "named_source_not_held",
-      "source": "1.12.315 (Carpenter, Grossberg & Reynolds 1991, ARTMAP), named for match tracking",
-      "where": "Held note gives no numeric increment (ARTMAP PDF pp. 13, 18, 23)"
+      "status": "no_source",
+      "source": "",
+      "where": "Named ARTMAP note 1.12.315 is held but prints no numeric increment (pp. 13, 18, 23); paper gives only 'slightly larger than'"
     },
     {
       "item": "Fuzzy AND operator used in the choice, match and learning equations",
@@ -54,7 +54,7 @@
       "page": "8",
       "status": "named_source_not_held",
       "source": "Gordan & Subramanian 1997 (named as the similar underwater minefield domain; not in collection)",
-      "where": "Paper gives no placement rule and does not attribute one to Gordan & Subramanian"
+      "where": "Paper gives no placement rule and does not attribute one to Gordan & Subramanian; that title is not in titles.tsv or aliases.tsv"
     },
     {
       "item": "Tie-breaking rule when two F2 choice values are equal",
@@ -72,5 +72,8 @@
       "source": "",
       "where": "Paper defines rd only as the remaining distance; no units or scale"
     }
-  ]
+  ],
+  "page_checked": true,
+  "has_simulation": true,
+  "printed_items": 32
 }

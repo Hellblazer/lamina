@@ -4,36 +4,23 @@
   "headline_page": "p. 9",
   "equations_complete": true,
   "state_variables": 3,
-  "missing_constants": 2,
+  "missing_constants": 0,
   "missing_functions_or_kernels": 0,
   "missing_initial_conditions": 0,
   "missing_inputs": 2,
-  "missing_numerical_procedure": 3,
-  "missing_total": 7,
+  "missing_numerical_procedure": 2,
+  "missing_total": 4,
   "resolved_by_held": 0,
   "named_source_not_held": 0,
-  "no_source": 7,
+  "no_source": 4,
   "quantitative_target": true,
-  "one_line": "Fuzzy ART categorizes analog inputs; its headline run on random 2-D inputs with complement coding settles into eight stable rectangles.",
+  "one_line": "Fuzzy ART categorizes analog inputs; its Figure 8 run on random 2-D inputs with complement coding (alpha about 0, beta 1, rho 0.4) settles into eight stable rectangles. The sampling law, seed, run length and stopping rule are not printed.",
+  "page_checked": true,
+  "has_simulation": true,
+  "printed_items": 16,
   "items": [
     {
-      "item": "Choice parameter alpha for the Figure 8 run (printed only as approximately 0 in the caption; the value used is not printed)",
-      "class": "constant",
-      "page": "p. 9",
-      "status": "no_source",
-      "source": null,
-      "where": null
-    },
-    {
-      "item": "Number of category nodes N (the paper says N is arbitrary and prints no value)",
-      "class": "constant",
-      "page": "p. 5",
-      "status": "no_source",
-      "source": null,
-      "where": null
-    },
-    {
-      "item": "Random seed for the input sequence a(t) of Figure 8",
+      "item": "Sampling law of the random inputs a(t): the caption and text say only 'selected at random from the unit square'; the distribution (uniform or other) is not stated",
       "class": "input",
       "page": "p. 9",
       "status": "no_source",
@@ -41,7 +28,7 @@
       "where": null
     },
     {
-      "item": "Sampling law of the random inputs (the text says only drawn at random from the unit square)",
+      "item": "Random seed or generator for the input sequence a(1), a(2), ... of Figure 8; the specific sequence cannot be reproduced without it",
       "class": "input",
       "page": "p. 9",
       "status": "no_source",
@@ -49,7 +36,7 @@
       "where": null
     },
     {
-      "item": "Number of presentations (run length) of the Figure 8 run; no total is printed",
+      "item": "Number of presentations (run length) of the Figure 8 run; frames show indices into the sequence but no total is printed",
       "class": "numerical-procedure",
       "page": "p. 9",
       "status": "no_source",
@@ -57,17 +44,9 @@
       "where": null
     },
     {
-      "item": "Stopping rule for the Figure 8 run",
+      "item": "Stopping rule for the Figure 8 run: the caption says 'until the entire square is covered by 8 rectangles', an outcome with no operational test (coverage is not checked on a grid or by any stated criterion)",
       "class": "numerical-procedure",
       "page": "p. 9",
-      "status": "no_source",
-      "source": null,
-      "where": null
-    },
-    {
-      "item": "Rule for when every committed category resets and no uncommitted node is left (the introduction states a rule for ART generally; the Fuzzy ART algorithm gives none)",
-      "class": "numerical-procedure",
-      "page": "p. 3",
       "status": "no_source",
       "source": null,
       "where": null

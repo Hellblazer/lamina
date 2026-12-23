@@ -1,156 +1,152 @@
 {
   "tumbler": "1.12.471",
-  "headline": "Figure 3A to D (PDF pp. 9 to 10): a central target at input 3.5 is suppressed most by iso-oriented surround bars, less by random surrounds and least by orthogonal ones, compared with Knierim and van Essen (1992).",
-  "headline_page": "PDF pp. 9 to 10",
-  "one_line": "Two-equation V1 model of pyramidal and interneuron cells with bow-tie horizontal links; its headline simulation shows iso-oriented surround suppression strongest, random weaker, orthogonal weakest.",
+  "headline": "Figure 5 (PDF p. 13): a two-region texture with equal bar input gives its highest saliency in the column at the region border, with (r, z) = (3.7, 4.0); the border is the paper's main claim.",
+  "headline_page": "PDF p. 13",
+  "headline_changed": true,
+  "has_simulation": true,
+  "page_checked": true,
+  "one_line": "Two-equation V1 model (pyramidal and interneuron, bow-tie horizontal links); its headline simulation is the two-region texture border saliency of Figure 5, which is qualitative and gives (r, z) = (3.7, 4.0). Eqs. (1) and (2) are printed on PDF p. 7; the functions, kernels and constants are held in 1.12.470 except alpha_x and alpha_y, which that note does not print.",
   "equations_complete": false,
   "state_variables": 2,
   "missing_constants": 5,
   "missing_functions_or_kernels": 6,
-  "missing_inputs": 3,
+  "missing_inputs": 2,
   "missing_initial_conditions": 1,
   "missing_numerical_procedure": 2,
-  "missing_total": 17,
-  "resolved_by_held": 10,
-  "named_source_not_held": 5,
-  "no_source": 2,
+  "missing_total": 16,
+  "resolved_by_held": 8,
+  "named_source_not_held": 0,
+  "no_source": 8,
+  "printed_items": 2,
   "quantitative_target": true,
   "items": [
     {
       "item": "alpha_x, excitatory decay rate in equation (1)",
-      "class": "constant",
       "page": "7",
-      "status": "resolved_by_held",
-      "source": "1.12.470 (Li 1998, A Neural Model of Contour Integration in the Primary Visual Cortex; the paper names Li (1998a) for its complete parameter set)",
-      "where": "Parameters: alpha_x = alpha_y = 1 (section 3.1, p. 7)"
+      "status": "no_source",
+      "source": "Named source 1.12.470 is held, but its note records no value for alpha_x or alpha_y",
+      "where": "Not printed in 1.12.471; the value 1 cited in the earlier result is not on PDF p. 7 or p. 8",
+      "class": "constant"
     },
     {
       "item": "alpha_y, interneuron decay rate in equation (2)",
       "class": "constant",
       "page": "7",
-      "status": "resolved_by_held",
-      "source": "1.12.470",
-      "where": "Parameters: alpha_x = alpha_y = 1 (section 3.1, p. 7)"
+      "status": "no_source",
+      "source": "Same as alpha_x: 1.12.470 note records no value",
+      "where": "Not printed in 1.12.471"
     },
     {
       "item": "J_o, self-excitation of the pyramidal cell",
       "class": "constant",
       "page": "7",
       "status": "resolved_by_held",
-      "source": "1.12.470",
-      "where": "Parameters: J_o = 0.8 (p. 32)"
+      "source": "1.12.470 (Li 1998a, in the collection)",
+      "where": "1.12.470 note: J_o = 0.8 (A.1, p. 32); not printed in 1.12.471"
     },
     {
       "item": "I_c, background input to the interneurons",
       "class": "constant",
       "page": "7",
       "status": "resolved_by_held",
-      "source": "1.12.470",
-      "where": "Parameters: I_c,background = 1.0 (p. 32)"
+      "source": "1.12.470 (Li 1998a, in the collection)",
+      "where": "1.12.470 note: I_c,background = 1.0 (p. 32)"
     },
     {
-      "item": "I_o, background input to the pyramidal cells, constant part (I_e,background)",
+      "item": "I_o constant part (I_e,background)",
       "class": "constant",
       "page": "7",
       "status": "resolved_by_held",
-      "source": "1.12.470",
-      "where": "Parameters: I_e,background = 0.85 (p. 32)"
+      "source": "1.12.470 (Li 1998a, in the collection)",
+      "where": "1.12.470 note: I_e,background = 0.85 (A.5, p. 32)"
     },
     {
-      "item": "Normalization term in I_o: coefficient -2.0 on the squared local mean of g_x, with the numerator summed over a set S that is not defined",
+      "item": "Normalization term in I_o: coefficient -2.0 on squared local mean of g_x over a set S",
       "class": "function-or-kernel",
       "page": "7",
-      "status": "named_source_not_held",
-      "source": "1.12.470 gives the coefficient and the count set S_i (A.6, p. 32) but leaves S undefined; Heeger (1992), 1.12.556, gives a divisive pool over orientations and spatial frequencies, not a grid neighbourhood",
-      "where": "1.12.470 Parameters and Equations A.6 (p. 32); 1.12.556 Equations (4) and (5)"
+      "status": "no_source",
+      "source": "1.12.470 gives the coefficient and neighbourhood S_i but leaves set S undefined; Heeger (1992), 1.12.556, is a divisive pool over orientation and frequency, not this grid sum",
+      "where": "Not printed in 1.12.471"
+    },
+    {
+      "item": "g_x, excitatory output gain",
+      "class": "function-or-kernel",
+      "page": "7",
+      "status": "resolved_by_held",
+      "source": "1.12.470 (Li 1998a, in the collection)",
+      "where": "1.12.470 note A.1 (p. 31): T_x = 1, linear to 1 at T_x + 1, then saturating"
+    },
+    {
+      "item": "g_y, inhibitory output gain",
+      "class": "function-or-kernel",
+      "page": "7",
+      "status": "resolved_by_held",
+      "source": "1.12.470 (Li 1998a, in the collection)",
+      "where": "1.12.470 note A.2 (pp. 31 to 32): L_y = 1.2, g1 = 0.21, g2 = 2.5"
     },
     {
       "item": "psi(delta theta), spread of inhibition within a hypercolumn",
       "class": "function-or-kernel",
       "page": "7",
       "status": "resolved_by_held",
-      "source": "1.12.470",
-      "where": "A.3 (p. 32): psi(0) = 1, psi(15 deg) = 0.8, psi(30 deg) = 0.7, 0 otherwise"
+      "source": "1.12.470 (Li 1998a, in the collection)",
+      "where": "1.12.470 note A.3 (p. 32): psi(0)=1, psi(15 deg)=0.8, psi(30 deg)=0.7"
     },
     {
-      "item": "g_x, excitatory output gain (described as sigmoid-like in this paper, no form printed)",
-      "class": "function-or-kernel",
-      "page": "7",
-      "status": "resolved_by_held",
-      "source": "1.12.470, piecewise linear with threshold and saturation",
-      "where": "A.1 (p. 31): T_x = 1, saturating at T_x + 1 (value on p. 32)"
-    },
-    {
-      "item": "g_y, inhibitory output gain (no form printed)",
-      "class": "function-or-kernel",
-      "page": "7",
-      "status": "resolved_by_held",
-      "source": "1.12.470",
-      "where": "A.2 (pp. 31 to 32): L_y = 1.2, g1 = 0.21, g2 = 2.5"
-    },
-    {
-      "item": "J, monosynaptic horizontal excitation kernel (spatial and orientation form and weights)",
+      "item": "J, monosynaptic horizontal excitation kernel",
       "class": "function-or-kernel",
       "page": "4 to 6",
       "status": "resolved_by_held",
-      "source": "1.12.470",
-      "where": "Unnumbered kernel display after A.1 (p. 33): J = 0.126 exp(-(beta/d)^2 - 2(beta/d)^7 - d^2/90) for 0 < d <= 10 with angle cut-offs"
+      "source": "1.12.470 (Li 1998a, in the collection)",
+      "where": "1.12.470 note: J = 0.126 exp(...) with cut-offs (p. 33)"
     },
     {
-      "item": "W, disynaptic horizontal inhibition kernel (spatial and orientation form and weights)",
+      "item": "W, disynaptic horizontal inhibition kernel",
       "class": "function-or-kernel",
       "page": "4 to 6",
       "status": "resolved_by_held",
-      "source": "1.12.470",
-      "where": "Unnumbered kernel display after A.1 (p. 33): W = 0.14 (1 - exp(-0.4 (beta/d)^1.5)) exp(-(delta theta/(pi/4))^1.5) with cut-offs"
+      "source": "1.12.470 (Li 1998a, in the collection)",
+      "where": "1.12.470 note: W = 0.14(1 - exp(-0.4(beta/d)^1.5)) exp(-(delta theta/(pi/4))^1.5) with cut-offs (p. 33)"
     },
     {
-      "item": "Background noise input: distribution (the averaged width and height 0.1 are printed in 1.12.470 only)",
+      "item": "Figure 5 stimulus geometry: grid size, region sizes, bar spacing, bar placement",
       "class": "input",
-      "page": "7",
-      "status": "named_source_not_held",
-      "source": "1.12.470 gives mean temporal width and height 0.1 and independence across neurons (p. 32) but no distribution",
-      "where": "1.12.470 Parameters, noise (p. 32)"
-    },
-    {
-      "item": "Stimulus geometry for Figure 3A to D: grid extent, bar positions and spacing, number of surround bars",
-      "class": "input",
-      "page": "9",
+      "page": "12 (PDF 13)",
       "status": "no_source",
-      "source": "none; the paper gives no geometry in numbers",
-      "where": "not held"
+      "source": "None; Figure 5A is drawn without a numeric grid size or spacing",
+      "where": "Not printed as numbers in 1.12.471"
     },
     {
-      "item": "Random surround realizations for Figure 3B and 3C: number of draws and generator",
+      "item": "Noise distribution of the background input",
       "class": "input",
-      "page": "10",
+      "page": "7 to 8",
       "status": "no_source",
-      "source": "none; the caption says responses are averaged over different random surrounds without a count",
-      "where": "not held"
+      "source": "1.12.470 gives mean width and height 0.1 and independence (p. 32) but no distribution",
+      "where": "Not printed in 1.12.471"
     },
     {
       "item": "Initial state of the pyramidal and interneuron potentials",
       "class": "initial-condition",
       "page": "7 to 8",
-      "status": "named_source_not_held",
-      "source": "1.12.470 is the named source of the complete parameter set, but its note shows no initial values",
-      "where": "1.12.470 note lists initial conditions as omitted (p. 19); no value"
+      "status": "no_source",
+      "source": "1.12.470 note lists initial conditions as omitted (p. 19)",
+      "where": "Not printed in 1.12.471"
     },
     {
       "item": "Integration method and time step for equations (1) and (2)",
       "class": "numerical-procedure",
       "page": "7 to 8",
-      "status": "named_source_not_held",
-      "source": "1.12.470 is the named source of the complete parameter set; its note states the numerical method is not stated",
-      "where": "1.12.470 Parameters, numerical method (p. 32 onward, not printed)"
+      "status": "no_source",
+      "source": "1.12.470 note: numerical method not stated",
+      "where": "Not printed in 1.12.471; the paper says only the 10 ms membrane constant (p. 8)"
     },
     {
-      "item": "Run length, transient discarded, and averaging window over oscillation cycles for the saliency time average",
+      "item": "Run length, transient discarded, and averaging window for the Figure 5 temporal average",
       "class": "numerical-procedure",
-      "page": "6",
-      "status": "named_source_not_held",
-      "source": "1.12.470 gives a 24 membrane time constant window only for its own Figure 5 (p. 14), not for this paper's Figure 3",
-      "where": "1.12.470 Parameters, averaging window in Figure 5 (p. 14)"
+      "page": "12 (PDF 13)",
+      "status": "no_source",
+      "source": "1.12.470 gives a 24 membrane time constant window only for its own Figure 5 (p. 14), not for this paper",
+      "where": "Not printed in 1.12.471"
     }
   ]
 }

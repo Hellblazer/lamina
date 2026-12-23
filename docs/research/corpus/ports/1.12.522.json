@@ -104,5 +104,8 @@
       "source": null,
       "where": null
     }
-  ]
+  ],
+  "page_checked": true,
+  "has_simulation": true,
+  "printed_items": null
 }

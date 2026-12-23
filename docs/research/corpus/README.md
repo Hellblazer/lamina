@@ -45,7 +45,7 @@ every note with the paper's text, and each disagreement was settled on the page 
 methods were added. Verifiers of the same model family as the writers, sampling, had missed about five errors and
 seven omissions per paper. The notes were corrected. A second Codex pass on the 203 model-paper notes still disputed 2.3% of rows, and settling those on the page found the note wrong about three times in four, with two fifths of the errors in text the first correction had written; the notes were corrected again. A third pass on a random 40 of them disputed 1.5% of rows, and those have not been settled. Codex was wrong in about a quarter of earlier disputes, so the live error rate in model-paper notes is probably near 1% of rows; that is an estimate, and the 115 other notes have had one round only. `pipeline/PLAN.md` has every figure.
 
-Kind and port verdict in the records follow a written rubric (in `pipeline/PLAN.md`). Before the rubric, two reductions of the same unchanged note disagreed on the verdict for one paper in seven. No paper's headline simulation is fully specified by its own pages under the records' rule; `port-ranking.md` lists what each lacks, and only its first table is checked against the page.
+Kind and port verdict in the records follow a written rubric (in `pipeline/PLAN.md`). Before the rubric, two reductions of the same unchanged note disagreed on the verdict for one paper in seven. No paper's headline simulation is fully specified by its own pages under the records' rule; `port-ranking.md` lists what each lacks, checked against the page for 208 of the 209 papers.
 
 The records were reduced from the corrected notes by one reader each and were not separately verified.
 

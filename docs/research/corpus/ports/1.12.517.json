@@ -1,36 +1,87 @@
 {
   "tumbler": "1.12.517",
-  "headline": "Dynamic representational distance learning trains six-layer convolutional networks to match MEG representational-distance trajectories of V1-3, V4t/LO and IT/PHC; recurrent BLT networks fit better than ramping feedforward ones (Simulation 3, Figure 3B-C, PDF p. 11; numbers on PDF p. 10).",
-  "headline_page": "PDF p. 11 (Figure 3B-C); numbers PDF p. 10",
+  "headline": "Dynamic representational distance learning trains six-layer convolutional networks to match MEG average-distance trajectories of V1-3, V4t/LO and IT/PHC; recurrent BLT networks fit better than ramping feedforward ones (Simulation 3, Figure 3B, PDF p. 11; correlations on PDF p. 10).",
+  "headline_page": "PDF p. 11 (Figure 3B); correlations PDF p. 10",
+  "has_simulation": true,
+  "page_checked": true,
   "equations_complete": true,
   "state_variables": 2,
   "missing_total": 12,
   "missing_constants": 4,
   "missing_functions_or_kernels": 0,
   "missing_initial_conditions": 3,
-  "missing_inputs": 2,
-  "missing_numerical_procedure": 3,
+  "missing_inputs": 3,
+  "missing_numerical_procedure": 2,
+  "printed_items": 36,
   "resolved_by_held": 0,
   "named_source_not_held": 2,
   "no_source": 10,
   "quantitative_target": true,
-  "one_line": "Six-layer convolutional networks trained to match MEG representational-distance movies; recurrent BLT versions track the ventral-stream dynamics better than ramping feedforward ones.",
+  "one_line": "Six-layer convolutional networks trained on RDL61 images to match MEG average-distance movies; recurrent BLT versions track the ventral-stream dynamics better than ramping feedforward ones. The batch size, the time-step count T, the weight initialisations and the trajectory metric are not printed.",
   "items": [
     {
       "item": "Mini-batch size M",
       "class": "constant",
-      "page": "22",
+      "page": "not printed",
       "status": "no_source",
       "source": "",
-      "where": ""
+      "where": "PDF p. 22: M is a symbol only (M/2 pairs per mini-batch); no value on any page"
     },
     {
-      "item": "Weight initialisation of all network weights",
+      "item": "Number of time steps T in the loss sums and averages",
+      "class": "constant",
+      "page": "not printed",
+      "status": "no_source",
+      "source": "",
+      "where": "PDF p. 23: T defined as the total number of time steps; no value on any page"
+    },
+    {
+      "item": "Weight-normalisation reparameterisation and whether a fixed scale is applied",
+      "class": "constant",
+      "page": "20 (method named); scale not printed",
+      "status": "named_source_not_held",
+      "source": "Salimans and Kingma 2016, ref 57 (not in collection; not in titles.tsv or aliases.tsv)",
+      "where": "PDF p. 20 names weight normalisation; no scale or learned-gain rule printed"
+    },
+    {
+      "item": "Size of the fully connected top-down readout into the final BLT layer",
+      "class": "constant",
+      "page": "21 (fully connected stated); matrix size not printed",
+      "status": "no_source",
+      "source": "",
+      "where": "PDF p. 21 says fully connected; input is the 61-unit readout, output must match the layer-6 bottom-up input (3 by 3 by 128, PDF p. 35), so the size follows from printed values but is not printed"
+    },
+    {
+      "item": "Brightness, saturation and contrast jitter magnitudes for training images",
+      "class": "input",
+      "page": "19 (\"small random distortions\"); magnitudes not printed",
+      "status": "no_source",
+      "source": "",
+      "where": "PDF p. 19"
+    },
+    {
+      "item": "RDL61 natural image source (141,000 images in 61 categories)",
+      "class": "input",
+      "page": "19 (count and categories printed); source not printed",
+      "status": "no_source",
+      "source": "",
+      "where": "PDF p. 19: \"a set of natural images were obtained\"; no dataset or URL named"
+    },
+    {
+      "item": "MEG category RDM movies used as dRDL training targets (61 by 61 per time point)",
+      "class": "input",
+      "page": "22",
+      "status": "named_source_not_held",
+      "source": "Cichy et al. 2014 (MEG data set; not in collection; not in titles.tsv or aliases.tsv)",
+      "where": "PDF p. 22 (targets); p. 15 (source reconstruction)"
+    },
+    {
+      "item": "Initial values of all network weights",
       "class": "initial-condition",
       "page": "not printed",
       "status": "no_source",
       "source": "",
-      "where": ""
+      "where": "PDF pp. 19 to 24 read; no initialisation scheme named"
     },
     {
       "item": "Initial value of the ramping self-connection omega_n per layer",
@@ -38,7 +89,7 @@
       "page": "not printed",
       "status": "no_source",
       "source": "",
-      "where": ""
+      "where": "PDF p. 21: omega_n nonnegative and optimised; no starting value"
     },
     {
       "item": "Initial values of the readout self-connection and lateral readout weights",
@@ -46,71 +97,23 @@
       "page": "not printed",
       "status": "no_source",
       "source": "",
-      "where": ""
+      "where": "PDF pp. 21 to 22: omega_cat and W^l_cat are fitted; no starting value"
     },
     {
-      "item": "Weight-normalisation reparameterisation and whether a fixed scale is applied",
-      "class": "constant",
+      "item": "Metric definition for the headline average-distance trajectory correlation (time points and averaging over pairs)",
+      "class": "numerical-procedure",
+      "page": "10 and 11 (correlation reported; definition in words only)",
+      "status": "no_source",
+      "source": "",
+      "where": "PDF p. 10 and Figure 3B caption (PDF p. 12): \"average pattern distance across time\"; which time points and which pairs enter the correlation are not stated"
+    },
+    {
+      "item": "Number of training runs or random seeds behind the reported correlations",
+      "class": "numerical-procedure",
       "page": "not printed",
-      "status": "named_source_not_held",
-      "source": "Salimans and Kingma 2016 (not in collection)",
-      "where": ""
-    },
-    {
-      "item": "Brightness, saturation and contrast jitter magnitudes for training images",
-      "class": "input",
-      "page": "19",
       "status": "no_source",
       "source": "",
-      "where": ""
-    },
-    {
-      "item": "Size of the fully connected top-down readout into the final BLT layer",
-      "class": "constant",
-      "page": "20 to 21",
-      "status": "no_source",
-      "source": "",
-      "where": ""
-    },
-    {
-      "item": "Number of time steps T used in the loss sums",
-      "class": "constant",
-      "page": "23",
-      "status": "no_source",
-      "source": "",
-      "where": ""
-    },
-    {
-      "item": "Exact time points used in the RDL error sums (window sampling)",
-      "class": "numerical-procedure",
-      "page": "22",
-      "status": "no_source",
-      "source": "",
-      "where": ""
-    },
-    {
-      "item": "RDM downsampling and averaging detail beyond the window description",
-      "class": "numerical-procedure",
-      "page": "15 to 17",
-      "status": "no_source",
-      "source": "",
-      "where": ""
-    },
-    {
-      "item": "MEG category RDM movies used as dRDL training targets (61 by 61 per time point)",
-      "class": "input",
-      "page": "22",
-      "status": "named_source_not_held",
-      "source": "Cichy et al. 2014 (MEG data set; not in collection)",
-      "where": ""
-    },
-    {
-      "item": "Training stopping rule beyond the fixed run length of 4 million mini-batches",
-      "class": "numerical-procedure",
-      "page": "23",
-      "status": "no_source",
-      "source": "",
-      "where": ""
+      "where": "PDF pp. 10, 19, 23: two cross-validation splits reported; training seeds and repetition count not printed"
     }
   ]
 }

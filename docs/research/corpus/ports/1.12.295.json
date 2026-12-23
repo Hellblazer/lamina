@@ -1,23 +1,26 @@
 {
   "tumbler": "1.12.295",
-  "headline": "The headline simulation is the Table 2 clustering comparison on the ImageNet subset and BlogCatalog data, where SA-ART's F1 (0.252 and 0.337) exceeds Fuzzy ART's (0.166 and 0.285).",
-  "headline_page": "PDF p. 16",
-  "one_line": "SA-ART is a discrete clustering model. Its headline run, Table 2 on ImageNet and BlogCatalog, shows higher F1 than Fuzzy ART and six baselines.",
+  "headline": "The headline simulation is the Table 2 clustering comparison on the ImageNet subset (74,506 images, 1,000-D) and BlogCatalog (66,418 users, 17,824-D), where SA-ART's F1 (0.252 and 0.337) exceeds Fuzzy ART's (0.166 and 0.285) and six other algorithms' F1 on the same data.",
+  "headline_page": "PDF p. 16 (Table 2; printed p. 14)",
+  "page_checked": true,
+  "has_simulation": true,
+  "one_line": "SA-ART is a discrete clustering model with no dynamical equations. Its headline run is Table 2 on ImageNet and BlogCatalog. Equations (4) to (14) and the algorithm are printed. Three gaps remain (epsilon, the Equation 5 zero-variance case, the Algorithm 1 line 10 Return), plus the input shuffle seed and the BlogCatalog cleaning step, which cites a work not held.",
   "equations_complete": true,
   "state_variables": 7,
   "quantitative_target": true,
-  "missing_constants": 2,
+  "printed_items": 20,
+  "missing_constants": 1,
   "missing_functions_or_kernels": 1,
-  "missing_initial_conditions": 1,
+  "missing_initial_conditions": 0,
   "missing_inputs": 2,
   "missing_numerical_procedure": 1,
-  "missing_total": 7,
+  "missing_total": 5,
   "resolved_by_held": 0,
   "named_source_not_held": 1,
-  "no_source": 6,
+  "no_source": 4,
   "items": [
     {
-      "item": "epsilon: termination threshold in the stopping rule |D(w^) - D(w)|_1 < epsilon (no value printed on any page)",
+      "item": "epsilon: termination threshold in the stopping rule |D(w_hat)-D(w)|_1 < epsilon (Algorithm 1 line 33). No value printed on any page. The headline runs stop at 20 epochs, but a threshold stop before that is possible, so the value matters.",
       "class": "constant",
       "page": "PDF p. 11",
       "status": "no_source",
@@ -25,23 +28,7 @@
       "where": ""
     },
     {
-      "item": "t_max: maximum iteration count in the stopping rule (no value printed; the experiments run 20 iterations on pp. 13, 15 and 16, but t_max is not stated)",
-      "class": "constant",
-      "page": "PDF p. 11",
-      "status": "no_source",
-      "source": "",
-      "where": ""
-    },
-    {
-      "item": "rho_0: starting vigilance for a new cluster, given per data set in the paper but not as a number",
-      "class": "initial-condition",
-      "page": "PDF pp. 7 to 17",
-      "status": "no_source",
-      "source": "",
-      "where": ""
-    },
-    {
-      "item": "Algorithm 1 line 10: bare Return after the first cluster is created, with no destination, so the control flow after that step is open",
+      "item": "Algorithm 1 line 10: bare Return after the first cluster is created, with no target. Control flow after that step is open.",
       "class": "numerical-procedure",
       "page": "PDF p. 11",
       "status": "no_source",
@@ -49,7 +36,7 @@
       "where": ""
     },
     {
-      "item": "Equation (5) zero-variance branch at mu = 1: the denominator min(mu + 0.01, 1 - mu)^2 is 0 and x = 1 gives 0/0; the paper gives no limit or guard (form is printed, edge case is not)",
+      "item": "Equation (5) zero-variance branch: at mu = 1 the denominator min(mu+0.01, 1-mu)^2 is zero and the printed expression is 0/0. No limit or guard is given.",
       "class": "function-or-kernel",
       "page": "PDF p. 9",
       "status": "no_source",
@@ -57,7 +44,7 @@
       "where": ""
     },
     {
-      "item": "Presentation order of the inputs: the runs use random shuffling or random seeds, and no seed or shuffle procedure is given",
+      "item": "Presentation order of the inputs: the runs use randomly shuffled data and random cluster seeds for k-means, and no seed or shuffle procedure is given.",
       "class": "input",
       "page": "PDF p. 15",
       "status": "no_source",
@@ -65,7 +52,7 @@
       "where": ""
     },
     {
-      "item": "BlogCatalog cleaning procedure, stated as done as in Meng and Tan (2014); that work is not in the collection (no matching entry in titles.tsv or aliases.tsv)",
+      "item": "BlogCatalog cleaning procedure, stated as done as in Meng and Tan (2014). That work is not in the held collection (no entry in titles.tsv or aliases.tsv).",
       "class": "input",
       "page": "PDF p. 12",
       "status": "named_source_not_held",

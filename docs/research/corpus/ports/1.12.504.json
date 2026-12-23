@@ -1,8 +1,11 @@
 {
   "tumbler": "1.12.504",
-  "headline": "No simulation is reported; the main claim, that the canonical microcircuit corresponds to generalised predictive coding, rests on the Figure 5 laminar mapping onto the Haeusler and Maass (2007) circuit.",
-  "headline_page": "Figure 5, PDF pp. 27-28",
-  "one_line": "A review mapping generalised predictive coding onto the canonical cortical microcircuit; it reports no simulation, only a derived laminar correspondence and a gamma-beta prediction.",
+  "headline": "No simulation or computed result is reported. The build is the model the paper defines: generalised predictive coding, Equation 1 (four coupled lines), run on any input. The claim it rests on is the Figure 5 laminar mapping onto the Haeusler and Maass (2007) circuit, which is a derived correspondence, not a computed result.",
+  "headline_page": "Equation 1, PDF p. 23; Figure 5, PDF pp. 27-28",
+  "page_checked": true,
+  "has_simulation": false,
+  "printed_items": 2,
+  "one_line": "A review mapping generalised predictive coding onto the canonical cortical microcircuit; it reports no simulation. The model it defines (Equation 1) is printed, but the nonlinear functions g and f, the precision and the integration scheme are not, so the model cannot be built from the paper alone.",
   "equations_complete": false,
   "state_variables": 2,
   "quantitative_target": false,
@@ -22,15 +25,15 @@
       "page": "23-24",
       "status": "named_source_not_held",
       "source": "Friston (2008, 2010)",
-      "where": "Not in the collection (no match in titles.tsv or aliases.tsv); the paper names g only as a nonlinear prediction function, form not printed."
+      "where": "Not in the collection (no Friston entry in titles.tsv or aliases.tsv). Page 23 and page 24 name g as a nonlinear prediction function; its form is not printed."
     },
     {
       "item": "Form of the nonlinear prediction function f (Equation 1, line 4)",
       "class": "function-or-kernel",
-      "page": "23",
+      "page": "23-24",
       "status": "named_source_not_held",
       "source": "Friston (2008, 2010)",
-      "where": "Not in the collection; form not printed on any page."
+      "where": "Not in the collection. Checked on page 23 (Equation 1) and page 24: f is named as nonlinear, form not printed."
     },
     {
       "item": "Construction of the derivative operator D and the number of generalised-coordinate orders",
@@ -38,7 +41,7 @@
       "page": "21, 23-24",
       "status": "named_source_not_held",
       "source": "Friston (2008, 2010)",
-      "where": "Not in the collection; D appears only symbolically in Equations 1 and 2."
+      "where": "Not in the collection. D appears symbolically in Equation 1 (page 23); its construction and order count are not printed."
     },
     {
       "item": "Precision Pi: value, form, and whether learned or fixed",
@@ -46,7 +49,7 @@
       "page": "23, 28",
       "status": "named_source_not_held",
       "source": "Friston (2008, 2010)",
-      "where": "Not in the collection; no value or form printed on any page."
+      "where": "Not in the collection. Pi appears in Equation 1 and on page 28 as a gain control; no value or form is printed."
     },
     {
       "item": "Weights of the two connections onto granular inhibitory cells that the scheme requires and Haeusler and Maass (2007) lacks",
@@ -54,7 +57,7 @@
       "page": "28",
       "status": "no_source",
       "source": null,
-      "where": "Drawn dotted in Figure 5 with no value; the paper names no source for a weight."
+      "where": "Drawn as dotted lines in Figure 5 (page 27-28) with no value; the paper names no source for a weight."
     },
     {
       "item": "Time constants of the populations",
@@ -78,7 +81,7 @@
       "page": "23",
       "status": "no_source",
       "source": null,
-      "where": "Not stated in the note; no simulation is reported, so none is printed; no source named."
+      "where": "Not stated on page 23 or elsewhere; no simulation is reported, and no source is named."
     },
     {
       "item": "Numerical procedure: integration method, time step, run length and stopping rule",
@@ -86,7 +89,7 @@
       "page": "23-31",
       "status": "no_source",
       "source": null,
-      "where": "Integration method and time step not found in the extracted text; no run length or stopping rule printed; no source named."
+      "where": "Not printed on any page; the text layer has no integration method, step, run length or stopping rule. No source named."
     }
   ]
 }

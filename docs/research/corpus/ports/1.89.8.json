@@ -1,31 +1,26 @@
 {
   "tumbler": "1.89.8",
-  "headline": "Figure 2 plots retrieval capacity against the number of stored images for MNIST, CIFAR10 and Tiny ImageNet, comparing similarity functions on half-masked queries with softmax separation (beta 100).",
+  "headline": "Figure 2 plots retrieval capacity against the number of stored images for MNIST, CIFAR10 and Tiny ImageNet, comparing similarity functions on half-masked queries with softmax separation (beta 100). The third panel is titled ImageNet on the page.",
   "headline_page": "PDF p. 7",
-  "one_line": "Universal Hopfield network, a similarity-separation-projection memory model; Figure 2 shows Manhattan similarity beats dot product on CIFAR10 and Tiny ImageNet.",
-  "equations_complete": false,
+  "page_checked": true,
+  "has_simulation": true,
+  "one_line": "Universal Hopfield network, a similarity-separation-projection memory model; Figure 2 shows Manhattan similarity beats dot product on CIFAR10 and Tiny ImageNet, and the figure's procedure is printed except for stored-image selection, dataset source, mask-noise order and the reciprocal score map.",
+  "equations_complete": true,
   "state_variables": 0,
   "quantitative_target": true,
-  "missing_total": 6,
+  "printed_items": 8,
+  "missing_total": 4,
   "missing_constants": 0,
-  "missing_functions_or_kernels": 2,
+  "missing_functions_or_kernels": 1,
   "missing_inputs": 3,
   "missing_initial_conditions": 0,
-  "missing_numerical_procedure": 1,
+  "missing_numerical_procedure": 0,
   "resolved_by_held": 0,
   "named_source_not_held": 0,
-  "no_source": 6,
+  "no_source": 4,
   "items": [
     {
-      "item": "Softmax sign convention: Table 3 prints exp(-beta x) normalised over the sum; Section 4 prints exp(x) normalised over the sum. The text does not settle which is used.",
-      "class": "function-or-kernel",
-      "page": "18; 6",
-      "status": "no_source",
-      "source": "",
-      "where": ""
-    },
-    {
-      "item": "Distance-to-score map: distances are replaced by normalised reciprocals (Appendix E), with no formula given and no rule for zero distance.",
+      "item": "Distance-to-score map: distances are replaced by normalised reciprocals (Appendix E, p. 19), with no formula for the reciprocal normalisation and no rule for zero distance.",
       "class": "function-or-kernel",
       "page": "19",
       "status": "no_source",
@@ -33,7 +28,7 @@
       "where": ""
     },
     {
-      "item": "Order of query corruption: the caption gives a top-half mask and Gaussian noise of variance 0.5 but not whether the mask or the noise is applied first.",
+      "item": "Order of query corruption: the caption (p. 7) gives a top-half mask and Gaussian noise of variance 0.5 but not whether the mask or the noise is applied first. Section 5.1 clips after noise only.",
       "class": "input",
       "page": "7",
       "status": "no_source",
@@ -41,7 +36,7 @@
       "where": ""
     },
     {
-      "item": "Stored-image selection: which images form each memory set, the random draw or seed, and the grid of memory sizes up to 1000 images.",
+      "item": "Stored-image selection: which images form each memory set, the random draw or seed, and the grid of memory sizes up to 1000 images (p. 7).",
       "class": "input",
       "page": "7",
       "status": "no_source",
@@ -49,17 +44,9 @@
       "where": ""
     },
     {
-      "item": "Dataset source and preprocessing for MNIST, CIFAR10 and Tiny ImageNet: the paper names the datasets but gives no citation or download source.",
+      "item": "Dataset source and preprocessing for MNIST, CIFAR10 and Tiny ImageNet: the paper names the datasets but gives no citation or download source (p. 7).",
       "class": "input",
       "page": "7",
-      "status": "no_source",
-      "source": "",
-      "where": ""
-    },
-    {
-      "item": "Retrieval procedure: number of passes per query and stopping rule. Appendix E prints the one-step main equation z = M^T sep(sim(M,q)); the note does not say Figure 2 uses only that pass.",
-      "class": "numerical-procedure",
-      "page": "19; 7",
       "status": "no_source",
       "source": "",
       "where": ""

@@ -1,60 +1,72 @@
 {
   "tumbler": "1.12.398",
-  "headline": "Fig. 7: LIST PARSE serial recall of six visual letters at a 500 ms interval, with serial position and error-type curves simulated against Henson, Norris, Page and Baddeley (1996) Experiment 1, using the fitted parameters.",
-  "headline_page": "PDF p. 24 (Fig. 7; Sections 5.1 and 5.4)",
-  "one_line": "LIST PARSE is a laminar working-memory model of serial order; its headline simulation reproduces bowed serial position and error curves for six-letter immediate serial recall.",
+  "headline": "Fig. 6a: LIST PARSE simulated serial position curves (proportion correct vs serial position) for auditory immediate serial recall of 3 to 8 item lists at 500 ms IOI, set against Cowan et al. (1999) attended-speech data in Fig. 6b, using the Table 3 serial recall parameters.",
+  "headline_page": "PDF p. 23 (Fig. 6a; Section 5.3 text on PDF 53)",
+  "one_line": "LIST PARSE is a laminar working-memory model of serial order. Its first results figure simulates auditory ISR serial position curves for 3 to 8 item lists against Cowan et al. (1999), with the 100,000-trial noise procedure.",
   "equations_complete": true,
   "state_variables": 2,
   "quantitative_target": true,
   "missing_constants": 2,
-  "missing_functions_or_kernels": 1,
+  "missing_functions_or_kernels": 0,
   "missing_initial_conditions": 1,
   "missing_inputs": 0,
-  "missing_numerical_procedure": 1,
-  "missing_total": 5,
+  "missing_numerical_procedure": 3,
+  "missing_total": 6,
   "resolved_by_held": 0,
-  "named_source_not_held": 1,
-  "no_source": 4,
+  "named_source_not_held": 0,
+  "no_source": 6,
   "items": [
     {
-      "item": "Layer 6 weight b for human serial recall: eq. (3) gives 0.7 and Table 3 gives 0.2 for both its serial and free columns; no printed rule chooses between them",
+      "item": "b, the layer 6 weight, for human cognitive data: eq. (3) prints 0.7 and Table 3 prints 0.2 for the serial recall column; no printed rule chooses between them",
       "class": "constant",
       "page": 97,
       "status": "no_source",
       "source": "",
-      "where": "PDF 97 eq. (3) (0.7); PDF 57 Table 3 (0.2); the note records the conflict and no held work is named for it"
+      "where": "PDF 97 eq. (3) and A.3 (b = .7); PDF 57 Table 3 (b = .2); the conflict is printed on both pages"
     },
     {
-      "item": "Variance of the Gaussian noise added once to Y_i at 5 units after the recall cue: printed as standard deviation 0.015, variance 0.015, and variance 0.23 in three places",
+      "item": "Noise on Y_i at 5 units after the recall cue: printed as SD .015 (A.2, PDF 96), variance .015 (5.1, PDF 52 to 53) and variance .23 (Table 3, PDF 57)",
       "class": "constant",
       "page": 52,
       "status": "no_source",
       "source": "",
-      "where": "PDF 96 (SD 0.015, A.2); PDF 52 to 53 (variance 0.015, Section 5.1); PDF 57 (variance 0.23, Table 3)"
+      "where": "PDF 52 to 53 Section 5.1; PDF 96 A.2; PDF 57 Table 3; no held work is named for the choice"
     },
     {
-      "item": "Integration time step (the method is named, the step is not)",
+      "item": "Activities X_i and Y_i before the first item input; only the initial weights W_ij and M_ji (.001) are printed",
+      "class": "initial-condition",
+      "page": 98,
+      "status": "no_source",
+      "source": "",
+      "where": "PDF 97 eqs. (2) and (3) give the state equations; PDF 98 to 99 (A.5) give initial weights only; no initial activity is stated anywhere in the text layer"
+    },
+    {
+      "item": "Integration step size (the method, fourth-order Runge-Kutta in C++, is printed)",
       "class": "numerical-procedure",
       "page": 96,
       "status": "no_source",
       "source": "",
-      "where": "PDF 96 (A.1): fourth-order Runge-Kutta in C++; no step size in the text layer or in the image-checked Appendix, PDF 96 to 102"
+      "where": "PDF 96 A.1 names the method and no step; PDF 95 to 96 A.2 gives the time unit (100 ms) but no integration step"
     },
     {
-      "item": "Initial activity of the layer 4 cells X_i and layer 6 cells Y_i before the first item input; only the initial weights W_ij and M_ji (0.001) are printed",
-      "class": "initial-condition",
-      "page": 97,
+      "item": "Treatment of the last list item: assumed recalled nearly perfectly and kept separate from the competitive interactions and the noise, with no number or rule for how it enters the output",
+      "class": "numerical-procedure",
+      "page": 53,
       "status": "no_source",
       "source": "",
-      "where": "PDF 97 eqs. (2) and (3) give the state equations; PDF 98 to 99 (A.5) give initial weights only"
+      "where": "PDF 53 Section 5.3 (the sentence is printed; the mechanism is not, and it sets the final point of every Fig. 6a curve)"
     },
     {
-      "item": "Scoring rule that maps the simulated output order to error types (omission, order error, transposition, neighbour transposition) for the error-type panel of Fig. 7",
-      "class": "function-or-kernel",
-      "page": 24,
-      "status": "named_source_not_held",
+      "item": "Whether Table 3's 'reset by reducing Vc (increasing F) after items are loaded into motor WM' applies to the Fig. 6a serial recall run, and at what time relative to the noise step",
+      "class": "numerical-procedure",
+      "page": 57,
+      "status": "no_source",
       "source": "",
-      "where": "PDF 24 to 25 cite Henson, Norris, Page and Baddeley (1996) for the error types; that work is not in the collection (titles.tsv holds only Henson 1998, the Start-End model, 1.12.498)"
+      "where": "PDF 57 Table 3, serial recall column, 'optimal strategy' row; no timing is given, and the Fig. 6a text does not mention it"
     }
-  ]
+  ],
+  "headline_changed": true,
+  "has_simulation": true,
+  "page_checked": true,
+  "printed_items": 13
 }

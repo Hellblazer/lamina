@@ -1,84 +1,87 @@
 {
   "tumbler": "1.89.7",
-  "headline": "Posterior estimation for two overlapping 2-D Gaussians: FAM vs FAMR Brier scores and category counts from parameter scans (Table I, Fig. 2).",
-  "headline_page": "PDF p. 8 (Fig. 2 and Table I)",
-  "one_line": "Fuzzy ARTMAP with relevance factors learns posterior probabilities incrementally; on two overlapping Gaussians its Brier score slightly beats Fuzzy ARTMAP.",
+  "headline": "Noisy function mapping: FAMR vs PROBART RMSE on f(x) of eq (43), trained on two noisy sources S1 (sigma 0.02) and S2 (sigma 0.1), averaged over ten sets (Tables V and VI).",
+  "headline_page": "PDF p. 10 (Tables V and VI); the setup is on p. 10 and eq (43) and eq (45) are on pp. 9 and 10",
+  "one_line": "The headline is the noisy-function run, not the two-Gaussian Brier comparison: abstract names it, and Table VI's FAMR RMSE (0.0113 on TE(NF) for Mix, against 0.0168 for PROBART) is the paper's main empirical claim. The run still needs alpha_a, alpha_b, the input distribution, the mix rule, the test size, the noisy-output range and seeds. The paper also contradicts itself on relevances: p10 text gives S1 q=10, S2 q=1; the Table VI caption gives S1 q=1, S2 q=10.",
   "equations_complete": true,
-  "state_variables": 5,
+  "state_variables": 6,
   "quantitative_target": true,
-  "missing_constants": 3,
+  "missing_constants": 2,
   "missing_functions_or_kernels": 0,
-  "missing_initial_conditions": 0,
-  "missing_inputs": 2,
-  "missing_numerical_procedure": 3,
+  "missing_initial_conditions": 1,
+  "missing_inputs": 3,
+  "missing_numerical_procedure": 2,
   "missing_total": 8,
-  "resolved_by_held": 0,
-  "named_source_not_held": 2,
-  "no_source": 6,
+  "resolved_by_held": 1,
+  "named_source_not_held": 0,
+  "no_source": 7,
+  "page_checked": true,
+  "has_simulation": true,
+  "printed_items": 33,
   "items": [
     {
-      "item": "alpha_a, the ART_a choice parameter in eq (1); the text gives only alpha_a > 0 and 0 < alpha_a << 1, with no value for the Gaussian runs",
+      "item": "alpha_a, the ART_a choice parameter in eq (1). The paper gives only alpha_a > 0 and 0 < alpha_a << 1 (p3), no value.",
       "class": "constant",
       "page": 3,
       "status": "no_source",
       "source": "",
-      "where": "The paper points to no source for a value. Held Fuzzy ART (1.12.275) and Fuzzy ARTMAP (1.89.35) notes give only bounds or approx 0 in captions, no value"
+      "where": "Held Fuzzy ART (1.12.275) prints alpha only as approximately 0 in simulation captions (its pp. 9, 11), not as a value for this setting; the paper names no source for alpha_a."
     },
     {
-      "item": "delta, the match-tracking increment in eq (9); only 0 < delta < 1 is printed",
+      "item": "alpha_b, the ART_b choice parameter. The paper says ART_b is analogous to ART_a (step 7, p3) and never gives its choice function or value.",
       "class": "constant",
       "page": 3,
       "status": "no_source",
       "source": "",
-      "where": "Needed only when match tracking is on; the paper gives no value or source for it"
+      "where": "Same held Fuzzy ART note as alpha_a; no ART_b value is printed anywhere in the paper."
     },
     {
-      "item": "q_0, the initial relevance and initial totals Q_j for the two-Gaussian runs; the paper sets q_0 = 0 only in the PROBART case and in the function tests",
-      "class": "constant",
-      "page": 6,
-      "status": "no_source",
-      "source": "",
-      "where": "Page 6 says Q_j starts at q_0 with no value; page 7 gives q_0 = 0 for PROBART, which is not this run"
+      "item": "Initial weights of the uncommitted ART_a and ART_b nodes (complement-coded, all 1).",
+      "class": "initial-condition",
+      "page": 2,
+      "status": "resolved_by_held",
+      "source": "Carpenter, Grossberg and Rosen 1991, Fuzzy ART [32], collection 1.12.275 (titles.tsv)",
+      "where": "The paper cites [32] for complement coding (p2) and does not restate the initial weights. Held note 1.12.275 prints w_j = 1 at its eq (1) (p5) and eq (14) (p6), uncommitted nodes."
     },
     {
-      "item": "Gaussian training sample size per run and class proportions of the two overlapping classes",
+      "item": "Distribution of the training inputs x_p. The paper says they are i.i.d. in the domain of f, with no distribution stated (p10).",
       "class": "input",
-      "page": 8,
-      "status": "named_source_not_held",
-      "source": "Carpenter, Grossberg and Reynolds 1995 [20], the benchmark source named on page 8; not held (no match in titles.tsv or aliases.tsv)",
-      "where": "Page 8 cites [20] for the two-Gaussian task and says [20] did not give rho_a and beta_a; the 1995 note is not in the collection"
+      "page": 10,
+      "status": "no_source",
+      "source": "",
+      "where": "No source named for the distribution. The earlier FAMR function test [45] (Andonie, Sasu, Beiu 2003) is named for the test but is not in the collection, and the paper does not say it fixes the distribution."
     },
     {
-      "item": "Rule for Gaussian draws that fall outside the unit square",
+      "item": "Rule for Mix(S1,S2): 'randomly mixed' (p10). The per-pattern source probability and the mixing order are not printed.",
       "class": "input",
-      "page": 8,
-      "status": "named_source_not_held",
-      "source": "Carpenter, Grossberg and Reynolds 1995 [20], the benchmark source named on page 8; not held",
-      "where": "Page 8 says the points are inside the unit square and does not state the handling of draws outside it"
-    },
-    {
-      "item": "Random seeds for the six training sets and the 10 000-point test set",
-      "class": "numerical-procedure",
-      "page": 8,
+      "page": 10,
       "status": "no_source",
       "source": "",
-      "where": "Not printed on any page"
+      "where": "The text gives only 2000 patterns in total for the mixed case."
     },
     {
-      "item": "Winner tie-breaking rule for the argmax in eq (2)",
-      "class": "numerical-procedure",
-      "page": 3,
+      "item": "Size N of the test sets TE(NF) and TE in eq (44) (p10). TE(NF) reuses the training inputs without noise; the size of the independent noise-free TE set is not printed.",
+      "class": "input",
+      "page": 10,
       "status": "no_source",
       "source": "",
-      "where": "Eq (2) gives J = argmax T_j with no tie rule; the paper points to no source for one"
+      "where": "No test size is given in the text, the tables or the captions."
     },
     {
-      "item": "Numerical procedure: integration method and step (none; the learner is discrete, one pattern at a time), stopping rule and run length per training set",
+      "item": "Random seeds for the ten training/testing sets (p10).",
       "class": "numerical-procedure",
-      "page": 8,
+      "page": 10,
       "status": "no_source",
       "source": "",
-      "where": "Online learning on six training sets is stated on page 8; no integration scheme, stopping rule or run length is printed"
+      "where": "The paper says only that results are averaged over ten data sets generated with various random seeds."
+    },
+    {
+      "item": "Treatment of noisy outputs outside [0,1] before the complement coding of ART_b. Eq (45) with sigma 0.1 on S2 can push outputs near the extremes of f (0.230 to 0.771, p9) below 0 or above 1, but the paper prints no clipping, rescaling or range rule (p2, p10).",
+      "class": "numerical-procedure",
+      "page": 10,
+      "status": "no_source",
+      "source": "",
+      "where": "The complement-coded ART_b input in [0,1]^m (p2) is the only range statement in the paper."
     }
   ]
 }

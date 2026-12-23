@@ -1,11 +1,11 @@
 {
   "tumbler": "1.12.382",
-  "headline": "Classic barber pole: rightward motion wins the MT-MST competition over the aperture-ambiguous grating at frame 15, shown as an arrow map (Figures 10A-B input, 11A output).",
-  "headline_page": "PDF p. 17 to 18 (Section 3.1; Figures 10A, 10B, 11A)",
+  "headline": "Classic barber pole: rightward motion wins the MT-MST competition over the aperture-ambiguous grating at frame 15, shown as an arrow map (Figure 10A-B input, Figure 11A output).",
+  "headline_page": "PDF p. 17 to 18 (Section 3.1; Figures 10A, 10B, 11A). Abstract (PDF p. 2) lists the barber pole first among the simulations.",
   "equations_complete": false,
   "state_variables": 8,
   "quantitative_target": false,
-  "one_line": "A six-level shunting model of directional motion cells and MT-MST competition; its barber-pole run shows the rightward motion winning over the aperture-ambiguous grating.",
+  "one_line": "A six-level shunting model of directional motion cells and MT-MST competition. Its barber-pole run (Figure 11A, frame 15) shows rightward motion winning over the aperture-ambiguous grating, but the boundary input, stimulus speed and geometry, integration step, initial state and kernel forms for six of eight directions are not printed.",
   "missing_total": 9,
   "missing_constants": 1,
   "missing_functions_or_kernels": 2,
@@ -13,56 +13,56 @@
   "missing_initial_conditions": 1,
   "missing_numerical_procedure": 3,
   "resolved_by_held": 0,
-  "named_source_not_held": 2,
-  "no_source": 7,
+  "named_source_not_held": 1,
+  "no_source": 8,
   "items": [
     {
       "item": "FACADE figure-ground boundary input I_ij, one boundary map per frame at the far depth: its value range, encoding and how T-junction end-gaps and boundary ownership enter it",
       "class": "input",
       "page": "PDF p. 7 to 10 (Section 2.1); p. 43 (Section 5.1)",
-      "status": "named_source_not_held",
-      "source": "1.12.487 (Grossberg 1994); also 1.12.482 (Grossberg and Pessoa), 1.12.491 (Grossberg 1997), 1.12.334 (Kelly and Grossberg)",
-      "where": "Held notes print no equation or input encoding for the boundary input: 1.12.487 prints no governing equations for its stages; 1.12.482 says the input encoding of its opponent inputs is not printed on any page; 1.12.491 prints no equations; 1.12.334 points to an external appendix that is not held."
+      "status": "no_source",
+      "source": "",
+      "where": "Held sources 1.12.487 (Grossberg 1994), 1.12.491 (Grossberg 1997), 1.12.482 (Grossberg and Pessoa 1996) and 1.12.334 (Kelly and Grossberg) are in the collection, but their notes say they print no governing equations and no input encoding. 1.12.334 points to an external appendix that is not held. The previous named_source_not_held status was wrong for 1.12.487 and 1.12.491, which are held."
     },
     {
-      "item": "Barber-pole stimulus geometry and speed: aperture size and position, bar and terminator coordinates, and grating speed in pixels per frame (the 60 by 30 grid and 15 frames are printed)",
+      "item": "Barber-pole stimulus geometry and speed: aperture size and position, bar and terminator coordinates, and grating speed in pixels per frame (the 60 by 30 grid, 15 frames and terminator counts are printed)",
       "class": "input",
-      "page": "PDF p. 17 (Figures 10A, 10B); p. 43 (Table 2)",
+      "page": "PDF p. 17 (Figure 10A, 10B, schematic); p. 43 (Table 2)",
       "status": "no_source",
       "source": "",
-      "where": ""
+      "where": "Figure 10 is a schematic with no coordinates or speed. Table 2 gives only the grid size, frame count and terminator counts."
     },
     {
-      "item": "Scale index s for the one-scale run (sets sigma_Y = s + 0.5 in A8 and the threshold s/4 in A9); the paper says one scale is used in most simulations but gives no value for this one",
+      "item": "Scale index s for the one-scale run (sets sigma_GY = s + 0.5 in A8 and the threshold s/4 in A9); the paper states the single-scale runs share parameters but gives no value",
       "class": "constant",
-      "page": "PDF p. 42 (Section 5)",
-      "status": "no_source",
-      "source": "",
-      "where": ""
-    },
-    {
-      "item": "Discrete form of the kernel-alignment rule for directions d = 3 to 8 (the d = 1 kernels A11 and A12 are printed, and d = 2 is given in words as a 45-degree rotation)",
-      "class": "function-or-kernel",
-      "page": "PDF p. 46",
-      "status": "no_source",
-      "source": "",
-      "where": ""
-    },
-    {
-      "item": "Same-direction top-down MST-to-MT excitation term (the winning MST direction excites MT cells tuned to it), with its weights and their learning rule; absent from A15 and A16",
-      "class": "function-or-kernel",
-      "page": "PDF p. 16 (Section 2.5); p. 47 (Section 5.5.1 prose); p. 46 (A15)",
+      "page": "PDF p. 42 (Section 5); PDF p. 13 (Section 2.3)",
       "status": "named_source_not_held",
-      "source": "1.89.21 (Carpenter and Grossberg 1987)",
-      "where": "The held note prints the ART top-down template V_i = D_1 sum_j f(x_j) z_ji (PDF p. 20) and its top-down learning law (PDF p. 21). It does not show this model's same-direction term or its MST-MT weights, and the motion paper prints no learning equation for those weights."
+      "source": "Chey, Grossberg and Mingolla (1998), Vision Research 38 (cited at Section 2.3 for the multi-scale self-similar threshold); not in the collection",
+      "where": "Chey 1998 is not in titles.tsv or aliases.tsv (no chey match). The cited work covers the scale and speed mechanism, not a value for this run."
+    },
+    {
+      "item": "Discrete form of the kernel-alignment rule for the excitatory and inhibitory spatial kernels J and K for directions d = 2 to 8 (d = 1 kernels A11 and A12 are printed; d = 2 is given in words as a 45-degree clockwise rotation)",
+      "class": "function-or-kernel",
+      "page": "PDF p. 46 (A11, A12 and the rotation sentence)",
+      "status": "no_source",
+      "source": "",
+      "where": "Rotation and alignment are stated in words only, so the kernels for d = 2 to 8 are not printed."
+    },
+    {
+      "item": "Discrete form of the short-range Gaussian kernel G for directions other than upward and downward (A8 is printed for D = 1 or 5 only; the others are 'obtained by rotating kernel (A8)')",
+      "class": "function-or-kernel",
+      "page": "PDF p. 45 (A8 and the rotation sentence)",
+      "status": "no_source",
+      "source": "",
+      "where": "Stated in words only. Needed for directions 2, 3, 4, 6, 7 and 8 in the 8-direction barber-pole run."
     },
     {
       "item": "Integration method and time step for the continuous-time equations A2 to A16",
       "class": "numerical-procedure",
-      "page": "PDF p. 43 to 48 (Section 5); not printed on any page",
+      "page": "PDF p. 41 to 46 (Section 5); not printed on any page",
       "status": "no_source",
       "source": "",
-      "where": ""
+      "where": "Text layer and page images checked: no solver, step size or substep is named. The paper cites Chey 1997 and 1998 for the Motion BCS, which are not held."
     },
     {
       "item": "Frame-time mapping: how the 15 input frames map onto integration time (time per frame and any substeps per frame)",
@@ -70,23 +70,26 @@
       "page": "PDF p. 43 (Table 2 gives the frame count only)",
       "status": "no_source",
       "source": "",
-      "where": ""
+      "where": "Table 2 gives a frame count. Nothing gives time per frame."
     },
     {
       "item": "Grid boundary condition at the edges of the 60 by 30 position grid for the spatial kernels J, K, L and G",
       "class": "numerical-procedure",
-      "page": "PDF p. 43 to 48; not printed",
+      "page": "PDF p. 43 to 46; not printed",
       "status": "no_source",
       "source": "",
-      "where": ""
+      "where": "No edge handling (zero padding, clamping, wrap) is stated for any kernel."
     },
     {
       "item": "Initial conditions for the state variables x, z, c, e, f, h, m and n (including the initial habituative transmitter z)",
       "class": "initial-condition",
-      "page": "PDF p. 43 to 48; not printed",
+      "page": "PDF p. 41 to 46; not printed",
       "status": "no_source",
       "source": "",
-      "where": ""
+      "where": "Only the equations are printed. No starting values are given."
     }
-  ]
+  ],
+  "page_checked": true,
+  "has_simulation": true,
+  "printed_items": 21
 }

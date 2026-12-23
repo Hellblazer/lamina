@@ -1,116 +1,80 @@
 {
   "tumbler": "1.12.261",
-  "headline": "Section 4 DC motor load-inertia detection: dFasArt separates the two operating states from ten power-spectrum energies of the closed-loop error, clean and with N(0, 0.1) noise (Figs. 9 to 15)",
-  "headline_page": "6 to 7",
-  "equations_complete": false,
-  "state_variables": 7,
-  "missing_constants": 5,
-  "missing_functions_or_kernels": 2,
-  "missing_inputs": 2,
-  "missing_initial_conditions": 1,
+  "headline": "Sinusoidal input to one dFasArt unit, clean (Fig. 3) and with additive Gaussian noise under dynamic activation and RESET (Figs. 4 to 5): the second-peak memory effect and noise attenuation, shown as plots only",
+  "headline_page": "3 to 5",
+  "headline_changed": true,
+  "page_checked": true,
+  "has_simulation": true,
+  "equations_complete": true,
+  "state_variables": 2,
+  "printed_items": 13,
+  "missing_constants": 2,
+  "missing_functions_or_kernels": 0,
+  "missing_inputs": 1,
+  "missing_initial_conditions": 2,
   "missing_numerical_procedure": 2,
-  "missing_total": 12,
+  "missing_total": 7,
   "resolved_by_held": 0,
-  "named_source_not_held": 2,
-  "no_source": 10,
-  "quantitative_target": true,
-  "one_line": "dFasArt, a dynamic fuzzy ART variant, separates two operating states of a simulated DC motor from spectral energies across a load-inertia step.",
+  "named_source_not_held": 0,
+  "no_source": 7,
+  "quantitative_target": false,
+  "one_line": "A dynamic FasArt unit driven by sin(0.5 pi t), clean and with noise, shows a larger second peak and attenuated noise (Figs. 3 to 5). The claims are qualitative; no error measure is reported.",
   "items": [
     {
-      "item": "epsilon, the small constant in the sigma and RESET normalisations (Eqs. 9 and 10)",
+      "item": "epsilon, the small positive constant in sigma = sigma* |2c| + epsilon (Eq. 9) and in the RESET denominator |2c| + epsilon (Eqs. 10 and 12)",
       "class": "constant",
       "page": "2 to 3",
       "status": "no_source",
       "source": "",
-      "where": "p. 3 gives only epsilon > 0; no value printed on any page"
+      "where": "p. 3 gives only epsilon > 0. With sigma* = 0 for Fig. 3, sigma equals epsilon and sets the support edges of the membership triangle, so the value is not provably irrelevant."
     },
     {
-      "item": "sigma*, the scale in sigma = sigma* |2c_j| + epsilon (Eq. 9)",
+      "item": "Unit weights w, c, v and sigma* for the noisy runs of Figs. 4 and 5",
       "class": "constant",
-      "page": "7",
+      "page": "4 to 5",
       "status": "no_source",
       "source": "",
-      "where": "Section 4 gives sigma = 5e-4 directly; no sigma* value and no statement of how sigma relates to Eq. 9"
+      "where": "p. 3 gives w = 0.5, c = 0.6, v = 0.7, sigma* = 0 for Fig. 3 only. Figs. 4 and 5 name no unit parameters; the RESET minimum near 0.17 in Fig. 4c suggests the same unit, but the text does not say so."
     },
     {
-      "item": "B_W, the gain on the weight W in the dynamic weight law (Eq. 13)",
-      "class": "constant",
-      "page": "7",
-      "status": "no_source",
-      "source": "",
-      "where": "not printed for Section 4 on any page; Section 3.3 gives A_W = B_W = A_V = B_V = 0.9 for a different experiment (p. 4), and the paper names no source for Section 4"
-    },
-    {
-      "item": "B_V, the gain on the weight V in the dynamic weight law (Eq. 13)",
-      "class": "constant",
-      "page": "7",
-      "status": "no_source",
-      "source": "",
-      "where": "not printed for Section 4 on any page; Section 3.3 value 0.9 (p. 4) is for a different experiment"
-    },
-    {
-      "item": "Which decay constant the symbol A (value 0.01 for the weight learning in Section 4) denotes, A_W or A_V",
-      "class": "constant",
-      "page": "7",
-      "status": "no_source",
-      "source": "",
-      "where": "p. 7 gives 'A = 0.01 and beta = 0.01' with the symbol unsubscripted; the paper does not say which of A_W and A_V it is"
-    },
-    {
-      "item": "Membership function eta_ji of the input (Eqs. 1 and 11)",
-      "class": "function-or-kernel",
-      "page": "2",
-      "status": "named_source_not_held",
-      "source": "named, not held: Cano, Dimitriadis, Araujo and Coronado (1996), FasArt; the paper says its activity equation derives from FasArt's (Section 3)",
-      "where": "Fig. 1 (p. 2) gives a unit-height triangle peaked at c_ji and zero at w_ji - sigma and v_ji + sigma; no closed formula is printed"
-    },
-    {
-      "item": "Network rule when every unit is reset by the vigilance test (no unit passes Eq. 4)",
-      "class": "function-or-kernel",
-      "page": "2",
-      "status": "no_source",
-      "source": "",
-      "where": "p. 2 says a reset unit is inhibited and a new winner elected; the paper does not say what happens when all units are reset"
-    },
-    {
-      "item": "Scaling of the ten spectral energies before they enter dFasArt as the input vector",
+      "item": "Random seed and number of trials for the Gaussian noise N(0, 0.05) in Figs. 4 and 5",
       "class": "input",
-      "page": "6 to 7",
-      "status": "named_source_not_held",
-      "source": "named, not held: Bendat and Piersol (2000), cited for the power spectrum method; the note does not attribute the scaling to it",
-      "where": "p. 7 gives the 1 s window, 1000 Hz sampling, ten frequencies in [0, f_c]; the scaling is not written out"
-    },
-    {
-      "item": "Whether the Gaussian noise N(0, 0.1) on the error has variance 0.1 or standard deviation 0.1",
-      "class": "input",
-      "page": "7",
+      "page": "4 to 5",
       "status": "no_source",
       "source": "",
-      "where": "Section 4 states N(0, 0.1) without saying which parameter 0.1 is"
+      "where": "p. 4 gives zero mean and variance 0.05. One noise realization is plotted; no seed and no trial count is stated, and no statistic over trials is reported."
     },
     {
-      "item": "Initial values of the unit activity T_j and the RESET level R_J",
+      "item": "Initial activation T_j(0)",
       "class": "initial-condition",
       "page": "3",
       "status": "no_source",
       "source": "",
-      "where": "no initial value of T_j or R_J is printed on any page; Fig. 3(c) and Fig. 5(c) starting values are read from the figures only"
+      "where": "No initial value is printed. Fig. 3b starts at zero, which is consistent with T(0) = 0 but is only a figure reading."
     },
     {
-      "item": "Integration method and step size for the differential equations (Eqs. 11 to 13)",
-      "class": "numerical-procedure",
-      "page": "3",
+      "item": "Initial RESET level R_J(0) for the dynamic RESET equation (Eq. 12) used in Fig. 5",
+      "class": "initial-condition",
+      "page": "4 to 5",
       "status": "no_source",
       "source": "",
-      "where": "not printed on any page; p. 3 says Eq. 12 may be taken as algebraic when RESET is much faster, with no ratio given"
+      "where": "No initial value printed for Eq. 12. Fig. 5c starts near 0.05 but the text gives no value."
     },
     {
-      "item": "Run length and stopping rule of the motor simulation",
+      "item": "Integration method and time step for the differential equations (Eqs. 11 and 12)",
       "class": "numerical-procedure",
-      "page": "6 to 7",
+      "page": "3 to 5",
       "status": "no_source",
       "source": "",
-      "where": "the inertia step is at t = 100 (p. 6) and Fig. 11 follows the energies over time, but the note records no total run length or stopping rule"
+      "where": "No method (Euler, Runge-Kutta or other) and no step size are printed anywhere in the paper."
+    },
+    {
+      "item": "Sampling interval of the additive noise in the input I(t) for Figs. 4 and 5",
+      "class": "numerical-procedure",
+      "page": "4 to 5",
+      "status": "no_source",
+      "source": "",
+      "where": "The traces show fine-scale noise, but the sample interval or hold rule is not printed. It changes the noisy traces, so it is not provably irrelevant."
     }
   ]
 }

@@ -1,92 +1,63 @@
 {
   "tumbler": "1.12.460",
   "headline": "Section 7 fit: model single-word probabilities P(GRAY) and P(CHIP) over 44 silence-noise stimuli, against the Repp et al. (1978) data (Fig. 15, with the Fig. 16 boundaries).",
-  "headline_page": "PDF 47 (Fig. 15); Section 7 text PDF 45 to 48",
+  "headline_page": "PDF 47 (Fig. 15); Section 7 text PDF 44 to 48",
   "one_line": "ARTWORD is a resonant speech-perception network; eight fitted parameters give 91 percent variance in Repp et al. (1978) single-word probabilities.",
   "equations_complete": true,
   "state_variables": 4,
   "quantitative_target": true,
-  "missing_constants": 5,
+  "missing_constants": 1,
   "missing_functions_or_kernels": 0,
   "missing_initial_conditions": 1,
   "missing_inputs": 2,
   "missing_numerical_procedure": 2,
-  "missing_total": 10,
-  "resolved_by_held": 0,
-  "named_source_not_held": 3,
-  "no_source": 7,
+  "missing_total": 6,
+  "resolved_by_held": 1,
+  "named_source_not_held": 2,
+  "no_source": 3,
+  "page_checked": true,
+  "has_simulation": true,
+  "printed_items": 47,
   "items": [
     {
       "item": "theta_1 to theta_8 of Eqs. (7) and (8): fitted by maximum likelihood to 88 response probabilities; no values printed",
       "class": "constant",
       "page": 45,
       "status": "named_source_not_held",
-      "source": "Repp, Liberman, Eccardt and Pesetsky (1978) data are the fitting target; not in the collection (no Repp 1978 entry in titles.tsv)",
-      "where": "PDF 45 gives the fit method and the 88 points; the note records the values as not printed on any page"
+      "source": "Repp, Liberman, Eccardt and Pesetsky (1978) data are the fitting target; no Repp 1978 entry in pipeline/titles.tsv",
+      "where": "PDF 45 (image checked) gives the ML fit, Nelder-Mead and 88 points; no theta value is printed on any PDF page"
     },
     {
-      "item": "eta (feedback gain in Eq. A1) for the Section 7 simulations",
-      "class": "constant",
-      "page": 58,
-      "status": "no_source",
-      "source": "",
-      "where": "note gives eta = 0 for 6.1 and 3 for 6.2 (PDF 57); the Section 6.4 and Section 7 sets (PDF 58) state no eta"
+      "item": "Nelder-Mead initial simplex and convergence test (only the 500-iteration stop is printed)",
+      "class": "numerical-procedure",
+      "page": 45,
+      "status": "named_source_not_held",
+      "source": "Press, Flannery, Teukolsky and Vetterling (1988), Numerical Recipes; no Press entry in pipeline/titles.tsv or aliases.tsv",
+      "where": "PDF 45 (image checked): Nelder-Mead simplex, 500 iterations, log likelihood; no initial simplex or tolerance"
     },
     {
-      "item": "Section 7 item-to-chunk weights tau_11, tau_21, tau_31, tau_12, tau_22, tau_32, tau_42 (GRAY and GREAT inputs from items 1 to 4)",
-      "class": "constant",
-      "page": 58,
-      "status": "no_source",
-      "source": "",
-      "where": "Section 7 set (PDF 58) lists tau_43 and tau_63 and the SHIP weights only; the Section 6 values on PDF 57 are for other simulations"
-    },
-    {
-      "item": "Section 7 item-to-chunk weights tau_53, tau_73, tau_83 (CHIP inputs from items 5, 7, 8)",
-      "class": "constant",
-      "page": 58,
-      "status": "no_source",
-      "source": "",
-      "where": "Section 7 set (PDF 58) gives no value; the Section 6.4 values (tau_53 = 0.35, tau_73 = 0.20, tau_83 = 0.25, PDF 58) are for Fig. 14"
-    },
-    {
-      "item": "Section 7 chunk inhibition coefficients psi_12 and psi_21",
-      "class": "constant",
-      "page": 58,
-      "status": "no_source",
-      "source": "",
-      "where": "Section 7 psi list (PDF 58) gives psi_32, psi_23, psi_34 and psi_43 only; psi_12 = psi_21 = 12 is the Section 6.1 value (PDF 57)"
-    },
-    {
-      "item": "Integration step size and tolerance of the second-order Runge-Kutta solver (adaptive step)",
+      "item": "Integration step size and error tolerance of the second-order Runge-Kutta solver with adaptive step size",
       "class": "numerical-procedure",
       "page": 33,
       "status": "no_source",
       "source": "",
-      "where": "PDF 33 (printed 29) names second-order Runge-Kutta, adaptive step, MATLAB 5.2; no step, tolerance or initial step is printed on any viewed page"
+      "where": "PDF 33 (image checked, printed 29) names second-order Runge-Kutta, adaptive step size, MATLAB 5.2; no step, tolerance or initial step is printed"
     },
     {
-      "item": "Fit procedure beyond the stated method: initial simplex and convergence test for Nelder-Mead (500 iterations is the only stop rule given)",
-      "class": "numerical-procedure",
-      "page": 45,
-      "status": "named_source_not_held",
-      "source": "Press et al. (1988), Numerical Recipes, for Nelder-Mead; not in the collection (no Press entry in titles.tsv)",
-      "where": "PDF 45 gives Nelder-Mead simplex, 500 iterations, log likelihood; no initial simplex or tolerance"
-    },
-    {
-      "item": "Initial state of w_i, u_j, the item transmitters z_wi and the chunk transmitters z_uj at t = 0 for the Section 7 runs",
+      "item": "Initial state at t = 0 of w_i, u_j, z_iw and z_ju for the Section 7 runs",
       "class": "initial-condition",
       "page": 53,
-      "status": "named_source_not_held",
-      "source": "Grossberg, Boardman and Cohen (1997), ARTPHONE, 1.12.311: the paper names it as the source of Appendix A; the held note gives w and u at 0 and both transmitters at 1 for its own trials (PDF 14)",
-      "where": "the ARTWORD note records no initial-state statement for Appendix A or Section 7 (PDF 53 to 56); the ARTPHONE start state is not stated to apply here"
+      "status": "resolved_by_held",
+      "source": "Grossberg, Boardman and Cohen (1997), 1.12.311 (held): Appendix A (PDF 53) says its equations extend that work; the held note records w and u at 0 and both transmitters at 1 at the start of each trial (its PDF 14)",
+      "where": "Judgment call: the ARTWORD paper does not state a start state on PDF 53 to 57; the held state is for ARTPHONE's own trials, so a port adopts it as an assumption"
     },
     {
-      "item": "Item index and duration rule conflict: which phoneme items 5 to 7 are, and which of them take the A6 to A8 durations",
+      "item": "Item index conflict: which phoneme items 5 to 7 are, and which of them take the A6 to A8 durations",
       "class": "input",
-      "page": 57,
+      "page": 58,
       "status": "no_source",
       "source": "",
-      "where": "Appendix B (PDF 57) names item 4 as /t/ and items 5 to 8 as /tCH/, /SH/, /I/ and /p/; Eqs. A6 to A8 (PDF 56) give durations for /t/, /tCH/ and /SH/; Section 7 (PDF 44, 58) says items 5 to 7 take the variable durations"
+      "where": "Appendix B (PDF 57) names item 4 as /t/ and items 5 to 8 as /tCH/, /SH/, /I/, /p/; Eqs. A6 to A8 (PDF 56) are for /t/, /tCH/, /SH/; Section 7 set (PDF 58) says items 5, 6, 7 take the A6 to A8 durations and gives item 4 amplitude 0.36"
     },
     {
       "item": "Onset time of each item in the Section 7 sequence for each silence-noise stimulus",
@@ -94,7 +65,7 @@
       "page": 44,
       "status": "no_source",
       "source": "",
-      "where": "PDF 44 gives the fixed 62 msec durations, the A6 to A8 duration rules and the integration limits; no onset schedule for Section 7 (Section 6.3, PDF 40, gives one for Fig. 12 only)"
+      "where": "PDF 44 (image checked, printed 40) gives the 62 msec durations, the A6 to A8 duration rules and the integration limits; it says 'the corresponding input schedule was determined' without printing it; the Section 6.3 schedule (PDF 57) covers Fig. 12 only"
     }
   ]
 }

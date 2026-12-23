@@ -1,60 +1,71 @@
 {
   "tumbler": "1.12.372",
   "headline": "NormNet maps vowel spectra to a speaker-independent form on strip maps and classifies them with fuzzy ARTMAP, reaching 79.96 percent against 72.7 for listeners.",
-  "headline_page": "PDF p. 22 (Table III, mean 79.96 with no F0); Table IV on PDF p. 23; Figure 11 on PDF p. 26",
+  "headline_page": "PDF p. 22 (Table III, mean 79.96 with no F0; checked on the page image); the abstract (PDF p. 2) states only accuracy similar to human listeners, with no number",
   "one_line": "NormNet maps vowel spectra to a speaker-independent form on strip maps and classifies them with fuzzy ARTMAP, reaching 79.96 percent against 72.7 for listeners.",
   "equations_complete": true,
   "state_variables": 2,
   "quantitative_target": true,
-  "missing_total": 16,
-  "missing_constants": 8,
-  "missing_functions_or_kernels": 1,
+  "missing_total": 19,
+  "missing_constants": 9,
+  "missing_functions_or_kernels": 3,
   "missing_inputs": 2,
   "missing_initial_conditions": 1,
   "missing_numerical_procedure": 4,
   "resolved_by_held": 0,
-  "named_source_not_held": 7,
-  "no_source": 9,
+  "named_source_not_held": 2,
+  "no_source": 17,
+  "printed_items": 31,
+  "page_checked": true,
+  "has_simulation": true,
   "items": [
     {
-      "item": "ART_a baseline vigilance rho_a (value; restored to baseline at each input presentation)",
+      "item": "ART_a baseline vigilance rho_a (value)",
       "class": "constant",
       "page": "15, 35",
-      "status": "named_source_not_held",
-      "source": "Carpenter et al. 1992, Fuzzy ARTMAP (1.12.254); the paper names it as the source of the ART defaults (p. 13)",
-      "where": "1.12.254 note: vigilance value not printed on any page viewed"
+      "status": "no_source",
+      "source": "Carpenter et al. 1992, Fuzzy ARTMAP (1.12.254), named as the source of the ART defaults (PDF p. 13)",
+      "where": "the source is held, but its note (1.12.254) shows no vigilance value on any page viewed; the paper gives none. p. 35 (PDF) prints only that rho_a equals the baseline at each presentation"
     },
     {
       "item": "Map-field vigilance rho_ab",
       "class": "constant",
       "page": "35",
-      "status": "named_source_not_held",
-      "source": "Carpenter et al. 1992 (1.12.254), named as source of ART defaults; ARTMAP 1991 (1.12.315) also checked",
-      "where": "1.12.254 note: vigilance not printed; 1.12.315 note: map-field vigilance rho not found in extracted text"
+      "status": "no_source",
+      "source": "Carpenter et al. 1992 (1.12.254) and ARTMAP 1991 (1.12.315)",
+      "where": "both notes show no value; the paper gives none (Figure 6 draws rho_ab, no number)"
     },
     {
       "item": "ART choice parameter alpha",
       "class": "constant",
       "page": "13, 33",
-      "status": "named_source_not_held",
-      "source": "Carpenter et al. 1992 (1.12.254), named as source of ART defaults",
-      "where": "1.12.254 note: choice equations and parameter values not printed on any page viewed"
+      "status": "no_source",
+      "source": "Carpenter et al. 1992 (1.12.254)",
+      "where": "the paper gives only the constraint alpha > 0 (PDF p. 33); the held note shows no value"
     },
     {
-      "item": "F0 injection amount into the Anchor Map (F0 energy at the F0 filter)",
+      "item": "Match-tracking increment: rho_a is raised until it is slightly larger than the match value",
+      "class": "constant",
+      "page": "35",
+      "status": "no_source",
+      "source": "Carpenter et al. 1992 (1.12.254) and ARTMAP 1991 (1.12.315)",
+      "where": "the paper says 'slightly larger' with no increment; the held notes give the continuous form only"
+    },
+    {
+      "item": "F0 injection amount into the Anchor Map",
       "class": "constant",
       "page": "6, 21",
       "status": "no_source",
       "source": "none",
-      "where": "not stated in the paper; text says only that F0 energy is increased"
+      "where": "not stated; the text says only that F0 energy is increased at the F0 filter"
     },
     {
-      "item": "Headline filterbank size and low-frequency endpoint (printed only as 240 to 260 filters, and as 10 Hz or 20 Hz low endpoint, with the paper naming neither as the run)",
+      "item": "Headline run's filterbank size (240 to 260 filters, drawn per run) and low-frequency endpoint (10 to 100 Hz in the Table III caption, 20 to 100 Hz in the p. 21 body text)",
       "class": "constant",
       "page": "21 to 22",
       "status": "no_source",
       "source": "none",
-      "where": "Table II and III captions and p. 21 body text; no selection rule given"
+      "where": "Table III caption (PDF p. 22, checked on the image) gives ranges; Table V caption says the filterbank was chosen at random in each run; no distribution and no choice of endpoint is given"
     },
     {
       "item": "Population sizes of the fuzzy ARTMAP F2 fields (N, Na, Nb)",
@@ -62,47 +73,63 @@
       "page": "33",
       "status": "no_source",
       "source": "none",
-      "where": "paper calls the field population sizes arbitrary and gives no values"
+      "where": "the paper calls the field population sizes arbitrary and gives no values"
     },
     {
       "item": "Cells per strip and grid resolution of the Anchor and Stream maps",
       "class": "constant",
-      "page": "10 to 16",
+      "page": "10 to 13",
       "status": "no_source",
       "source": "none",
-      "where": "not printed on pp. 10 to 16; Eq. 8 gives only the diagonal index"
+      "where": "not printed on PDF pp. 10 to 13 (checked on the images); Eq. 8 gives the diagonal index only"
     },
     {
-      "item": "Match-tracking increment for rho_a after a reset",
+      "item": "Index order of the frequency cells in Eq. 4 (which end is i = 1)",
       "class": "constant",
-      "page": "35",
-      "status": "named_source_not_held",
-      "source": "Carpenter et al. 1992 (1.12.254) and ARTMAP 1991 (1.12.315), named as source of ART defaults",
-      "where": "1.12.254 note: exact match-tracking update not printed; 1.12.315 note: continuous form only, gain given as gamma much greater than 1, no value"
+      "page": "11",
+      "status": "no_source",
+      "source": "none",
+      "where": "the printed sum suppresses cell i by cells with k > i, so the text's claim that the lowest frequency wins requires larger index to mean lower frequency; the paper states the claim but not the index order"
     },
     {
       "item": "Periphery low-pass filter cutoff and exact log-frequency mapping, added to the SPINET front end",
       "class": "function-or-kernel",
       "page": "10",
-      "status": "named_source_not_held",
-      "source": "Cohen, Grossberg and Wyse 1995, SPINET (1.12.413), named as the front end being modified",
-      "where": "1.12.413 note shows the gammatone bank, ERB spacing, rectifier and winner-take-all; no low-pass cutoff or log mapping"
+      "status": "no_source",
+      "source": "Cohen, Grossberg and Wyse 1995 (1.12.413), the front end being modified",
+      "where": "the source is held, but its note (1.12.413) shows the gammatone bank, ERB spacing, rectifier and winner-take-all, with no low-pass cutoff or log mapping; PDF p. 10 says only 'logarithmic scale ... low-pass filtered'"
     },
     {
-      "item": "The 1,520 steady-state vowel token values (F0, F1, F2, F3) from the 76 speakers",
+      "item": "Mapping from the filterbank output to the Anchor input I_i0 and the Stream input I_j, including any scaling",
+      "class": "function-or-kernel",
+      "page": "10 to 11",
+      "status": "no_source",
+      "source": "none",
+      "where": "PDF p. 10 says both maps 'receive spectral information from the speech sound' and that SPINET output is the input pattern; no mapping or scaling is printed"
+    },
+    {
+      "item": "Scaling that maps the S-field activities into [0, 1] before complement coding",
+      "class": "function-or-kernel",
+      "page": "15",
+      "status": "no_source",
+      "source": "none",
+      "where": "PDF p. 15 says the input components 'lie between 0 and 1' and gives complement coding; no rule maps the S-field values into that range"
+    },
+    {
+      "item": "The 1,520 steady-state vowel token values (F0, F1, F2, F3) from 76 speakers",
       "class": "input",
       "page": "15 to 16",
       "status": "named_source_not_held",
-      "source": "Peterson and Barney 1952 database (not in the collection; no title match in titles.tsv or aliases.tsv)",
+      "source": "Peterson and Barney 1952 database (also Watrous 1991); not in the collection (no match in titles.tsv or aliases.tsv)",
       "where": "not held"
     },
     {
-      "item": "Flat-F0 synthesis method for the stimuli, and the Slaney (1998) auditory toolbox used as synthesizer",
+      "item": "Synthesizer settings for the stimuli beyond the printed ones (16 kHz sampling, 50 Hz formant bandwidth, F0 and formants held constant): the Slaney (1998) auditory toolbox and the Hillenbrand and Gayvert (1993) stimulus method",
       "class": "input",
       "page": "16",
       "status": "named_source_not_held",
-      "source": "Hillenbrand and Gayvert 1993 (not in the collection); Slaney 1998 (not in the collection)",
-      "where": "not held"
+      "source": "Slaney 1998 and Hillenbrand and Gayvert 1993; neither is in the collection",
+      "where": "not held; the paper prints the sampling rate, bandwidth and the held-constant F0 (PDF p. 16)"
     },
     {
       "item": "Initial conditions for the Anchor Map activities x_i0 and coincidence activities x_ij",
@@ -110,7 +137,7 @@
       "page": "11 to 12",
       "status": "no_source",
       "source": "none",
-      "where": "not stated in the paper"
+      "where": "not stated on PDF pp. 10 to 13 (checked on the images)"
     },
     {
       "item": "Integration method and time step for the ODEs of Eqs. 4 and 5",
@@ -118,7 +145,7 @@
       "page": "11 to 12",
       "status": "no_source",
       "source": "none",
-      "where": "not stated on pp. 10 to 16"
+      "where": "not stated on PDF pp. 10 to 16"
     },
     {
       "item": "Settling or stopping rule and time units for the Anchor Map and coincidence ODEs",
@@ -134,7 +161,7 @@
       "page": "13",
       "status": "no_source",
       "source": "none",
-      "where": "paper does not say"
+      "where": "PDF p. 13 prints Eq. 8 with the sum over j = 1 to n of x_(j-m, j) and no edge rule"
     },
     {
       "item": "Random seeds for filterbank choice, token draws and presentation order",
@@ -142,7 +169,7 @@
       "page": "16, 20",
       "status": "no_source",
       "source": "none",
-      "where": "not printed; the paper says only that the order is random"
+      "where": "not printed; the paper says only that the order is random (PDF p. 16) and that training tokens are drawn at random (PDF p. 20)"
     }
   ]
 }

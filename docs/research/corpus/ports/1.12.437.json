@@ -1,124 +1,121 @@
 {
-  "tumbler": "1.12.437",
-  "headline": "Dense random-dot stereogram of two fused textured L-shaped bars (Figure 1, PDF p. 4): the V2 disparity filter and V1 blob-to-interblob feedback remove false matches and spurious horizontal boundaries, and the upright L is seen farther than the reversed L.",
-  "headline_page": "PDF p. 4 (Figure 1); Results p. 18",
-  "one_line": "Laminar model of stereogram depth percepts (3D LAMINART extension); the headline dense-stereogram simulation gives qualitative L-shaped surfaces at different depths, with no numbers.",
-  "equations_complete": true,
-  "state_variables": 10,
-  "quantitative_target": false,
-  "missing_constants": 3,
-  "missing_functions_or_kernels": 3,
-  "missing_initial_conditions": 0,
-  "missing_inputs": 2,
-  "missing_numerical_procedure": 5,
-  "missing_total": 13,
-  "resolved_by_held": 0,
-  "named_source_not_held": 2,
-  "no_source": 11,
-  "items": [
-    {
-      "item": "phi_z, the filling-in diffusion rate in Equation 4: printed only as 'phi_z << 1' with no value",
-      "class": "constant",
-      "page": "22-23",
-      "status": "named_source_not_held",
-      "source": "1.12.469 (Grossberg and Todorovic 1988) and 1.12.383 (Grossberg and Hong 2006), both named by the paper for boundary-gated filling-in and lightness filling-in",
-      "where": "1.12.469 gives a closed-form equilibrium model with no diffusion rate or time step; 1.12.383 prints tau_H as a symbol only (p. 42) and no value for a diffusion rate"
-    },
-    {
-      "item": "mu and nu in Equations 6, 28 and 53: printed only as the pair (1000, 10000), with the text order given but no assignment of each constant by name",
-      "class": "constant",
-      "page": "23",
-      "status": "no_source",
-      "source": "",
-      "where": ""
-    },
-    {
-      "item": "Table 2 same-depth (diagonal) line-of-sight coefficients M_dd' for near-near, fixation-fixation and far-far: printed as dashes, no values",
-      "class": "constant",
-      "page": "31",
-      "status": "named_source_not_held",
-      "source": "1.12.387 (Cao and Grossberg 2004/2005), which the paper cites for the disparity filter (pp. 14, 21)",
-      "where": "1.12.387 Table 2 (PDF 55) also prints a dash on the diagonal; its Equation A35 sums over d' != d (PDF 54), which would leave the diagonal unused if Equation 43 uses the same sum range, but the Fang note does not record that range"
-    },
-    {
-      "item": "Equation 8 numerator and its steady-state form: read literally at equilibrium the sum includes the target cell and reduces to z = X, so the intended form is not on the page",
-      "class": "function-or-kernel",
-      "page": "23",
-      "status": "no_source",
-      "source": "",
-      "where": ""
-    },
-    {
-      "item": "Equations 35 and 36: the printed sums over the source range include the target cell, while the prose describes source cells only",
-      "class": "function-or-kernel",
-      "page": "29",
-      "status": "no_source",
-      "source": "",
-      "where": ""
-    },
-    {
-      "item": "Equation 51 neighbour term: printed with superscript R where the cell is binocular B; the intended symbol is not confirmed",
-      "class": "function-or-kernel",
-      "page": "32",
-      "status": "no_source",
-      "source": "",
-      "where": ""
-    },
-    {
-      "item": "Euler step size for the V2 layer 2/3 bipole cells and the V1 blob, V2 thin-stripe and V4 filling-in stages: the paper says several step sizes were checked, none given",
-      "class": "numerical-procedure",
-      "page": "21",
-      "status": "no_source",
-      "source": "",
-      "where": ""
-    },
-    {
-      "item": "Grid dimensions for the simulated lattice: only a maximum of 35,328,000 cells is printed",
-      "class": "numerical-procedure",
-      "page": "21",
-      "status": "no_source",
-      "source": "",
-      "where": ""
-    },
-    {
-      "item": "Relation between the Euler integration (p. 21) and the steady-state iteration of Equation 8 for filling-in (p. 23): the paper does not reconcile them",
-      "class": "numerical-procedure",
-      "page": "21, 23",
-      "status": "no_source",
-      "source": "",
-      "where": ""
-    },
-    {
-      "item": "Stopping rule and tolerance for iterating the filling-in to equilibrium (Equation 8): stated as 'until equilibrium' with no criterion",
-      "class": "numerical-procedure",
-      "page": "23",
-      "status": "no_source",
-      "source": "",
-      "where": ""
-    },
-    {
-      "item": "Number of boundary and surface loops before consistency: the paper says about three loops, with no stopping criterion",
-      "class": "numerical-procedure",
-      "page": "21",
-      "status": "no_source",
-      "source": "",
-      "where": ""
-    },
-    {
-      "item": "Dense stimulus: lattice, bar size and position, dot density and texture of the two L-shaped bars are not given; the Figure 1 caption describes a white square dotted with black, which conflicts with the L-shaped bars in the Results",
-      "class": "input",
-      "page": "4, 5, 18",
-      "status": "no_source",
-      "source": "",
-      "where": ""
-    },
-    {
-      "item": "Units of the allelotropic shifts e = -16, 0, +16 for near, fixation and far depths: printed without units",
-      "class": "input",
-      "page": "22",
-      "status": "no_source",
-      "source": "",
-      "where": ""
-    }
-  ]
+ "tumbler": "1.12.437",
+ "headline": "Dense random-dot stereogram of two fused textured L-shaped bars (Figure 1, PDF p. 4): the V2 disparity filter and V1 blob-to-interblob feedback remove false matches and spurious horizontal boundaries, and the upright L is seen farther than the reversed L.",
+ "headline_page": "PDF p. 4 (Figure 1); Results p. 18",
+ "one_line": "Laminar model of stereogram depth percepts (3D LAMINART extension). The headline dense-stereogram simulation (Figure 1) is qualitative, with no numbers; 12 build inputs are not printed, and no held source supplies them.",
+ "equations_complete": true,
+ "state_variables": 10,
+ "quantitative_target": false,
+ "missing_constants": 2,
+ "missing_functions_or_kernels": 3,
+ "missing_initial_conditions": 1,
+ "missing_inputs": 1,
+ "missing_numerical_procedure": 5,
+ "missing_total": 12,
+ "resolved_by_held": 0,
+ "named_source_not_held": 0,
+ "no_source": 12,
+ "items": [
+  {
+   "item": "phi_z, the filling-in diffusion rate in Equation 4: printed only as 'phi_z << 1' (p. 23) with no value. Needed because the V1 blob, V2 thin-stripe and V4 filling-in stages are Euler-integrated (p. 21).",
+   "class": "constant",
+   "page": "22-23",
+   "status": "no_source",
+   "source": "",
+   "where": "Held sources named for filling-in, 1.12.469 (Grossberg and Todorovic 1988) and 1.12.383 (Grossberg and Hong 2006), are in the collection; neither prints a diffusion rate or time step."
+  },
+  {
+   "item": "mu and nu in Equations 6, 28, 47 and 53: printed only as the pair (1000, 10000), with the text order given but no assignment of each constant by name",
+   "class": "constant",
+   "page": "23",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "Equation 8 numerator and its steady-state form: read literally at equilibrium the sum includes the target cell and reduces to z = X, so the intended form is not on the page",
+   "class": "function-or-kernel",
+   "page": "23",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "Equations 35 and 36: the printed sums over the source range include the target cell, while the prose describes source cells only",
+   "class": "function-or-kernel",
+   "page": "29",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "Equation 51 neighbour term: printed with superscript R where the cell is binocular B; the intended symbol is not confirmed",
+   "class": "function-or-kernel",
+   "page": "32",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "Initial conditions for the Euler-integrated states (V2 layer 2/3 bipole T, P and H, and the V1 blob, V2 thin-stripe and V4 filling-in z): no starting values are printed, and the text search for initial, start or zero state finds none (p. 21 gives only the Euler statement)",
+   "class": "initial-condition",
+   "page": "21",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "Euler step size for the V2 layer 2/3 bipole cells and the V1 blob, V2 thin-stripe and V4 filling-in stages: the paper says several step sizes were checked, none given",
+   "class": "numerical-procedure",
+   "page": "21",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "Grid dimensions for the simulated lattice: only a maximum of 35,328,000 cells is printed",
+   "class": "numerical-procedure",
+   "page": "21",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "Relation between the Euler integration (p. 21) and the steady-state iteration of Equation 8 for filling-in (p. 23): the paper does not reconcile them",
+   "class": "numerical-procedure",
+   "page": "21, 23",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "Stopping rule and tolerance for iterating the filling-in to equilibrium (Equation 8): stated as 'until equilibrium' with no criterion",
+   "class": "numerical-procedure",
+   "page": "23",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "Number of boundary and surface loops before consistency: the paper says about three loops, with no stopping criterion",
+   "class": "numerical-procedure",
+   "page": "21",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "Dense stimulus: lattice, bar size and position, dot density and texture of the two L-shaped bars are not given; the Figure 1 caption describes a white square dotted with black, which conflicts with the L-shaped bars in the Results",
+   "class": "input",
+   "page": "4, 5, 18",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  }
+ ],
+ "page_checked": true,
+ "has_simulation": true,
+ "printed_items": 56,
+ "headline_differs": false,
+ "notes": "Corrections from the page check: Table 2 diagonal removed (Equation 43 sums d' != d, so the diagonal is never used); phi_p removed (p. 30: the steady-state values of Equations 41 and 42 are used in the simulations); allelotropic shift units removed (values printed in lattice cells); initial conditions added (none printed for the Euler stages); phi_z reclassified from named_source_not_held to no_source (its held sources print no rate). printed_items counts the 56 numbered equations, confirmed on the page images."
 }

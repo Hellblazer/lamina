@@ -2,11 +2,14 @@
   "tumbler": "1.12.296",
   "headline": "The headline simulation is the ART2 versus ART1 prefetch hit-rate comparison across training/test splits on a 50-client, 100-URL web server log, at rho = 0.9 (Table 2).",
   "headline_page": "13",
-  "one_line": "ART2 clustering of a web server's client access logs picks URLs to prefetch; its hit-rate tables show ART2 beating ART1 by 1.2 to 5.4 points.",
+  "page_checked": true,
+  "has_simulation": true,
+  "printed_items": 29,
+  "one_line": "ART2 clustering of a web server's client access logs picks URLs to prefetch; the hit-rate tables show ART2 ahead of ART1 by 1.2 to 5.4 points, but the ART1 model, the log and the cache rule are not printed.",
   "equations_complete": false,
   "state_variables": 10,
-  "missing_constants": 1,
-  "missing_functions_or_kernels": 3,
+  "missing_constants": 0,
+  "missing_functions_or_kernels": 4,
   "missing_initial_conditions": 1,
   "missing_inputs": 1,
   "missing_numerical_procedure": 4,
@@ -17,7 +20,7 @@
   "quantitative_target": true,
   "items": [
     {
-      "item": "Server access-log data: feature vectors of 50 clients over 100 URLs (the 102 MB, about 10,000-request log behind the hit-rate tables)",
+      "item": "Server access-log data: feature vectors of 50 clients over 100 URLs (the 102 MB, about 10,000-request log behind the hit-rate tables); the log is not printed or published",
       "class": "input",
       "page": 9,
       "status": "no_source",
@@ -25,7 +28,7 @@
       "where": null
     },
     {
-      "item": "Cache model: replacement and occupancy rule that decides which objects are in the 512 MB cache and so the hit count",
+      "item": "Cache model: the replacement and occupancy rule that decides which objects are in the 512 MB cache and so the hit count (the text says the replacement strategy is not studied)",
       "class": "function-or-kernel",
       "page": 15,
       "status": "no_source",
@@ -33,15 +36,15 @@
       "where": null
     },
     {
-      "item": "k in k-fold validation",
-      "class": "constant",
-      "page": 12,
+      "item": "ART1 model used for the comparison column of Tables 2 to 4 and Figures 4, 6, 8 to 10: no ART1 equations, learning rule, choice or other parameters are printed (Appendix B is ART2 only)",
+      "class": "function-or-kernel",
+      "page": 9,
       "status": "no_source",
       "source": null,
       "where": null
     },
     {
-      "item": "Number of F2 nodes created and their initial weights (described in words only)",
+      "item": "Number of F2 nodes created and their initial weights (p. 5 says the weights are generated; no values, distribution or seed)",
       "class": "initial-condition",
       "page": 5,
       "status": "named_source_not_held",
@@ -57,7 +60,7 @@
       "where": "not held"
     },
     {
-      "item": "Undefined symbol t in the bottom-up B:8 factor, {1 + alpha d (td - 1)}",
+      "item": "Undefined symbol t in the bottom-up B:8 factor, {1 + alpha d (td - 1)}; the top-down row has d - 1 in that place",
       "class": "equation",
       "page": 19,
       "status": "no_source",
@@ -73,7 +76,7 @@
       "where": null
     },
     {
-      "item": "Step 10 weight-update stopping condition (printed as a label with no condition)",
+      "item": "Step 10 weight-update stopping condition (printed as a label with no condition; only the epoch count in Step 11 is a stop rule)",
       "class": "numerical-procedure",
       "page": 19,
       "status": "no_source",
@@ -81,7 +84,7 @@
       "where": null
     },
     {
-      "item": "Training order and epochs-per-split procedure for the 10/90 to 90/10 runs",
+      "item": "Training order within each 10/90 to 90/10 split (epochs = 100 is printed; the order in which client vectors are presented is not)",
       "class": "numerical-procedure",
       "page": 13,
       "status": "no_source",
@@ -89,9 +92,9 @@
       "where": null
     },
     {
-      "item": "Integration method and step: a discrete iterative update run for a fixed number of epochs; no method named and no step size beyond alpha = 0.1 at initialization",
+      "item": "Update schedule: discrete iterative updates for a fixed number of epochs; alpha = 0.1 is printed only at initialization, and whether it changes across epochs is not stated",
       "class": "numerical-procedure",
-      "page": 19,
+      "page": 18,
       "status": "no_source",
       "source": null,
       "where": null

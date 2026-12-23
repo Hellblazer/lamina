@@ -1,60 +1,48 @@
 {
-  "tumbler": "1.12.268",
-  "headline": "Three-pattern picture recall under 0 to 50 percent bit noise, ARAM against three BAM learning rules (Figure 9, PDF p. 8).",
-  "headline_page": "8",
-  "equations_complete": false,
-  "missing_total": 5,
-  "resolved_by_held": 0,
-  "named_source_not_held": 4,
-  "no_source": 1,
-  "missing_constants": 1,
-  "missing_functions_or_kernels": 3,
-  "missing_initial_conditions": 0,
-  "missing_inputs": 0,
-  "missing_numerical_procedure": 1,
-  "state_variables": 5,
-  "quantitative_target": true,
-  "one_line": "ARAM is an ART-based associative memory; its headline recall run shows picture recall surviving more noise than three BAM rules.",
-  "items": [
-    {
-      "item": "Learning settings of the BPSL and BPHSL comparison rules (rates, epochs) used for the Figure 9 curves",
-      "class": "constant",
-      "page": "8",
-      "status": "named_source_not_held",
-      "source": "Zhuang, Huang and Chen 1993 (not in collection)",
-      "where": ""
-    },
-    {
-      "item": "Kosko's BAM rule (weight form) and the bidirectional recall dynamics used for the BAM comparison curves",
-      "class": "function-or-kernel",
-      "page": "8",
-      "status": "named_source_not_held",
-      "source": "Kosko 1987, 1988, 1992 (not in collection)",
-      "where": ""
-    },
-    {
-      "item": "BPSL rule form (weight update)",
-      "class": "function-or-kernel",
-      "page": "8",
-      "status": "named_source_not_held",
-      "source": "Zhuang, Huang and Chen 1993 (not in collection)",
-      "where": ""
-    },
-    {
-      "item": "BPHSL rule form (weight update)",
-      "class": "function-or-kernel",
-      "page": "8",
-      "status": "named_source_not_held",
-      "source": "Zhuang, Huang and Chen 1993 (not in collection)",
-      "where": ""
-    },
-    {
-      "item": "ARAM recall readout order for the complete pair and the recall stopping rule",
-      "class": "numerical-procedure",
-      "page": "4, 5",
-      "status": "no_source",
-      "source": "",
-      "where": "Figure 4 is the only printed readout; no equation gives the order beyond the x^a and x^b rules (note, Port assessment)"
-    }
-  ]
+ "tumbler": "1.12.268",
+ "headline": "Fuzzy ARAM classification of the iris plant data, 100 random 75/75 splits, predictive accuracy by vigilance and match tracking (Table 1, PDF p. 6).",
+ "headline_page": "6",
+ "headline_changed": true,
+ "page_checked": true,
+ "has_simulation": true,
+ "printed_items": 23,
+ "equations_complete": true,
+ "state_variables": 5,
+ "missing_total": 3,
+ "resolved_by_held": 0,
+ "named_source_not_held": 1,
+ "no_source": 2,
+ "missing_constants": 0,
+ "missing_functions_or_kernels": 1,
+ "missing_inputs": 2,
+ "missing_initial_conditions": 0,
+ "missing_numerical_procedure": 0,
+ "quantitative_target": true,
+ "one_line": "Fuzzy ARAM classifies iris at 93.5 to 94.9 percent (Table 1, 100 runs); the build needs the iris data (not held) and two unstated details, the feature scaling and the match-tracking vigilance step.",
+ "items": [
+  {
+   "item": "Iris plant data set (Fisher 1936; UCI, Murphy and Aha 1992): the 150 cases and four features",
+   "class": "input",
+   "page": "6",
+   "status": "named_source_not_held",
+   "source": "Fisher 1936; Murphy and Aha 1992 (UCI repository) (not in collection)",
+   "where": ""
+  },
+  {
+   "item": "Mapping of the four raw iris features into [0,1] before complement coding (only 'normalized by complement coding' is printed)",
+   "class": "input",
+   "page": "5",
+   "status": "no_source",
+   "source": "",
+   "where": "p. 5 'Input vectors' names complement coding as the normalization; no scaling range is given"
+  },
+  {
+   "item": "Match-tracking step: the amount by which rho_a is raised above the match value after a reset ('slightly larger than')",
+   "class": "function-or-kernel",
+   "page": "5, 6",
+   "status": "no_source",
+   "source": "",
+   "where": "p. 6 states the rule in words only; needed for the Table 1 rows with MT = Yes"
+  }
+ ]
 }

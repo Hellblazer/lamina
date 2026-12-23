@@ -136,5 +136,10 @@
       "source": null,
       "where": null
     }
-  ]
+  ],
+  "page_checked": true,
+  "has_simulation": true,
+  "printed_items": 12,
+  "headline_changed": false,
+  "headline_note": "Unchanged. The abstract's claim is that fusing two domains yields cross-domain rules and equivalences; Figure 7 (PDF p. 6) is the run that shows it. Figure 3 (p. 5) is the first result, but it is one domain alone."
 }

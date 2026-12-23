@@ -1,28 +1,31 @@
 {
   "tumbler": "1.12.309",
-  "headline": "No simulation is reported; the nearest computed result is the fuzzy ART and ARTMAP search and match-tracking cycle of Figures 5 and 6, printed as algorithm steps.",
-  "headline_page": "16-18",
-  "one_line": "Encyclopedia review of Adaptive Resonance Theory: its fuzzy ART search cycle is printed as algorithm steps, but no simulation or result is reported.",
+  "headline": "No simulation is reported. The build is the fuzzy ART / ARTMAP search and match-tracking cycle (pp. 16-19), run on any input; the paper defines it, and its printed steps are the nearest computed result.",
+  "headline_page": "16-19",
+  "page_checked": true,
+  "has_simulation": false,
+  "one_line": "Encyclopedia review of Adaptive Resonance Theory. It prints the fuzzy ART / ARTMAP match, reset, box and match-tracking steps as algorithm steps and no simulation. Five needed items are not printed; the choice function and its parameter are in a source not held, the match-tracking gain has no value in any held source, and the ODE integration method is not printed anywhere.",
   "equations_complete": false,
   "state_variables": 4,
-  "missing_total": 7,
+  "missing_total": 5,
   "missing_constants": 2,
-  "missing_functions_or_kernels": 1,
+  "missing_functions_or_kernels": 2,
+  "missing_inputs": 0,
   "missing_initial_conditions": 0,
-  "missing_inputs": 2,
-  "missing_numerical_procedure": 2,
-  "resolved_by_held": 0,
-  "named_source_not_held": 3,
-  "no_source": 4,
+  "missing_numerical_procedure": 1,
+  "printed_items": 11,
+  "resolved_by_held": 1,
+  "named_source_not_held": 2,
+  "no_source": 2,
   "quantitative_target": false,
   "items": [
     {
-      "item": "Category choice function T_J (the closest box under the L1 metric, as the paper describes it in words)",
+      "item": "Category choice function T_J (closest box under the L1 metric, as the paper describes it in words)",
       "class": "function-or-kernel",
       "page": 19,
       "status": "named_source_not_held",
-      "source": "Carpenter and Gjaja (1994), ref 38; not in the collection",
-      "where": "Prose only on p. 19; no formula is printed in this paper"
+      "source": "Carpenter and Gjaja (1994), ref 38; not in the collection (titles.tsv and aliases.tsv have no entry)",
+      "where": "Prose only on p. 19; no formula is printed in this paper. Held ref 35 (1.12.275, Fuzzy ART) prints the same form T_j = |I and w_j| / (alpha + |w_j|) on its p. 6, but 1.12.309 names ref 38, not ref 35, for this function."
     },
     {
       "item": "Choice parameter alpha in the fuzzy ART choice function",
@@ -30,31 +33,23 @@
       "page": 19,
       "status": "named_source_not_held",
       "source": "Carpenter and Gjaja (1994), ref 38; not in the collection",
-      "where": "Choice-function parameters are not printed on any of pp. 1-23"
+      "where": "No choice-function parameter is printed on pp. 1-23. Held 1.12.275 (ref 35) gives alpha > 0 on its p. 6 and alpha approximately 0 in the captions of its Figures 8 (p. 9) and 10 (p. 11); a build that took alpha from ref 35 would have that value."
     },
     {
       "item": "Match-tracking gain Gamma in d rho/dt = -(rho - rhobar) + Gamma R r^c",
       "class": "constant",
       "page": 18,
-      "status": "named_source_not_held",
-      "source": "1.12.315, Carpenter, Grossberg and Reynolds (1991), ref 37; held, but its note shows only gamma >> 1 (eq 40, p. 20) with no value on any page",
-      "where": "1.12.309 p. 18 prints the symbol with no value"
-    },
-    {
-      "item": "Input patterns A and the order in which they are presented",
-      "class": "input",
-      "page": 16,
       "status": "no_source",
       "source": null,
-      "where": "No data set, input sequence or simulation is given; the paper points to no source"
+      "where": "The symbol is printed on p. 18 with no value. The named source, ref 37 (1.12.315, held), prints the rate law only as gamma >> 1 (its eq 40, p. 20) with no value on any page, so the held source does not resolve it."
     },
     {
-      "item": "Predictive-error signal R: the events that set R = 1 during learning",
-      "class": "input",
+      "item": "Predictive-error signal R and the Map Field that produces the class prediction it tests",
+      "class": "function-or-kernel",
       "page": 18,
-      "status": "no_source",
-      "source": null,
-      "where": "R is a symbol in the Figure 6 box with no schedule or value"
+      "status": "resolved_by_held",
+      "source": "1.12.315, Carpenter, Grossberg and Reynolds (1991), ref 37; held",
+      "where": "P. 18 prints the rule (R = 1 when the predicted output is incorrect), but the prediction mechanism is not in this paper. 1.12.315 prints the Map Field (eqs 28, 29, 35) and R = 1 during inter-ART reset (PDF p. 20)."
     },
     {
       "item": "Integration method and step size for the match-tracking ODE",
@@ -62,15 +57,7 @@
       "page": 18,
       "status": "no_source",
       "source": null,
-      "where": "Not printed on pp. 1-23; no source named"
-    },
-    {
-      "item": "Training run length (number of presentations or epochs) and the stopping rule for a simulation run",
-      "class": "numerical-procedure",
-      "page": null,
-      "status": "no_source",
-      "source": null,
-      "where": "Not printed; the search stopping rule itself is printed (p. 17), but no run length is given"
+      "where": "Not printed on pp. 1-23; no source named. The held ref 37 (1.12.315) also prints no integration method or step size on any page."
     }
   ]
 }

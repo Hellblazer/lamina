@@ -1,108 +1,89 @@
 {
   "tumbler": "1.12.359",
-  "headline": "The OBTS simulation fits the orientation-based texture segmentation data of Ben-Shahar and Zucker (2004), with correlations 0.95 at 5 degrees and 0.91 at 10 degrees (Fig. 3, p. 5; Fig. 8, p. 20).",
-  "headline_page": "5",
-  "one_line": "dARTEX, a laminar V1-V2-LGN-V4 model with distributed ART texture classification; its orientation-segmentation simulation tracks human data (r = 0.95 and 0.91).",
-  "equations_complete": true,
+  "headline": "The OBTS simulation fits the orientation-based texture segmentation data of Ben-Shahar and Zucker (2004), with correlations 0.95 at 5 degrees and 0.91 at 10 degrees (Fig. 3, p. 5; correlation values and Fig. 8 text, p. 18).",
+  "headline_page": "5, 18",
+  "one_line": "dARTEX, a laminar V1-V2-LGN-V4 model with distributed ART texture classification; its OBTS simulation (Fig. 3, p. 5) fits the Ben-Shahar and Zucker data with r = 0.95 and 0.91 (text p. 18). Eight needed items are not printed.",
+  "equations_complete": false,
   "state_variables": 13,
-  "missing_constants": 4,
+  "missing_constants": 3,
   "missing_functions_or_kernels": 1,
   "missing_inputs": 2,
   "missing_initial_conditions": 1,
-  "missing_numerical_procedure": 3,
-  "missing_total": 11,
+  "missing_numerical_procedure": 1,
+  "missing_total": 8,
   "resolved_by_held": 0,
-  "named_source_not_held": 3,
+  "named_source_not_held": 0,
   "no_source": 8,
   "quantitative_target": true,
   "items": [
     {
-      "item": "Category pool size N in the dART expectation sum over categories (A.35); the paper gives only the initial committed count C = 1 and recruitment (B.1)",
+      "item": "Category pool size N in the dART expectation sum over categories (A.35); the paper gives only the initial committed count C = 1 (B.1 step 2) and says the network was kept untrained (p. 16). Whether uncommitted nodes add zero to A.35 is not stated.",
       "class": "constant",
       "page": "33",
       "status": "no_source",
       "source": "",
-      "where": ""
+      "where": "Untrained-network statement on p. 16 (text lines near 'kept untrained'). N itself is not printed."
     },
     {
-      "item": "Constant 98 in the normalisation of the vertical pooling kernel D_j (A.38); the paper does not say what it is",
-      "class": "constant",
-      "page": "33",
-      "status": "no_source",
-      "source": "",
-      "where": ""
-    },
-    {
-      "item": "Orientation index R, the horizontal orientation in the pooling kernel (A.39); no number is given, and the note records no pooling choice for Fig. 3",
+      "item": "Orientation index R of the horizontal orientation in the pooling kernel O_kR (A.39); the paper says R is 'the horizontal orientation' in words only, with no index convention.",
       "class": "constant",
       "page": "34",
       "status": "no_source",
       "source": "",
-      "where": ""
+      "where": "A.39 and the sentence after it. The orientation index convention is not defined in the paper."
     },
     {
-      "item": "Amplitude I_pq of the volitional spotlight at the image centre (A.33); the 3 by 3 support and gain beta_r = 2 are given, not the magnitude",
+      "item": "Amplitude I_pq of the volitional spotlight (A.33); the 3 by 3 pixel support and gain beta_r = 2 are printed, the magnitude of the spot is not.",
       "class": "constant",
       "page": "32",
       "status": "no_source",
       "source": "",
-      "where": ""
+      "where": "A.33 text on p. 32. Whether the OBTS runs use a volitional spot at all is not stated, so this may not affect the OBTS result."
     },
     {
-      "item": "Right bipole half-kernel of A.23 (only the left half is printed, for i < 0); its mirror form is inferred",
+      "item": "Right bipole half-kernel H^R (A.23 gives only the left half, for i < 0, and its mirror form is not printed).",
       "class": "function-or-kernel",
       "page": "31",
-      "status": "named_source_not_held",
-      "source": "Ross, Grossberg and Mingolla (2000), 1.12.440; Grossberg and Swaminathan (2004), 1.12.397",
-      "where": "Neither note shows this form. 1.12.440 Eq. (26) is a cos-power arctan kernel. 1.12.397 Eqs (18)-(19) use sigma_p and sigma_q with a sign(x) mirror, not the sigma_z, omega_z, psi_z of A.23."
+      "status": "no_source",
+      "source": "",
+      "where": "Named sources Ross, Grossberg and Mingolla (2000), 1.12.440, and Grossberg and Swaminathan (2004), 1.12.397, are both held. Their notes show different kernel forms (1.12.440 Eq. 26 is a cos-power arctan kernel; 1.12.397 uses sigma_p with a sign mirror), so neither prints this one. The held sources do not resolve it."
     },
     {
-      "item": "OBTS stimulus layout: how the 21 by 21 bar grid at 10 degrees of visual angle maps onto the 256 by 256 pixel input, bar and background values, and the orientation field for each curvature-discontinuity condition",
+      "item": "Bar geometry on the OBTS stimulus grid in pixels: bar length, width, spacing and placement within the 256 by 256 image. The 21 by 21 bar count (p. 14) and the 10 degree span (p. 14) are printed, and the 256 px size is printed on p. 27.",
       "class": "input",
       "page": "14",
-      "status": "named_source_not_held",
-      "source": "Ben-Shahar and Zucker (2004), 1.12.475",
-      "where": "The held note gives the right-helicoid orientation field (Eq. 6, p. 11) and states that the pixel scale is not printed (Port assessment). It has no bar grid."
+      "status": "no_source",
+      "source": "",
+      "where": "Ben-Shahar and Zucker (2004), 1.12.475, is held; its note gives the orientation field and says the pixel scale is not printed. It has no bar grid. Not resolved by held sources."
     },
     {
-      "item": "Simulated boundary location in pixels: pooling centres q_Lower and q_Upper (A.38); the experiment put the boundary 2.5 degrees above or below fixation, and the simulation used the lower one",
+      "item": "Simulated boundary location in pixels: pooling centres q_Lower and q_Upper (A.38), and the fixation offset of the boundary; the paper gives only 'above' and 'below' fixation.",
       "class": "input",
       "page": "33",
-      "status": "named_source_not_held",
-      "source": "Ben-Shahar and Zucker (2004), 1.12.475",
-      "where": "The held note gives no pixel position for the boundary or for fixation offset in pixels."
+      "status": "no_source",
+      "source": "",
+      "where": "Ben-Shahar and Zucker (2004), 1.12.475, is held and gives no pixel position for the boundary or the fixation offset. Not resolved by held sources."
     },
     {
-      "item": "Initial state of the integrated stages A.21 (bipole), A.31 (filling-in) and A.33 (surface attention)",
+      "item": "Initial state of the integrated stages A.21 (bipole), A.31 (filling-in) and A.33 (surface attention) before the equilibrium solve.",
       "class": "initial-condition",
       "page": "27",
       "status": "no_source",
       "source": "",
-      "where": ""
+      "where": "p. 27 says these three stages were integrated to equilibrium with ode23. It does not give their starting values."
     },
     {
-      "item": "Fixed step size and solver tolerance for the adaptive ode23 integrator; the paper gives only the 0.25 percent equilibrium test",
+      "item": "Solver tolerance for the adaptive ode23 integrator (relative and absolute tolerances, and the initial step). The paper gives the adaptive method and the 0.25 percent equilibrium rule over three steps, but not the tolerances.",
       "class": "numerical-procedure",
       "page": "27",
       "status": "no_source",
       "source": "",
-      "where": ""
-    },
-    {
-      "item": "Solution method for the interneuron stage A.29, which the paper does not name among the integrated stages",
-      "class": "numerical-procedure",
-      "page": "27",
-      "status": "no_source",
-      "source": "",
-      "where": ""
-    },
-    {
-      "item": "Readout that turns the two salience values of A.36 into a predicted percent correct; the paper gives a left or right wedge response but no decision rule or mapping",
-      "class": "numerical-procedure",
-      "page": "14",
-      "status": "no_source",
-      "source": "",
-      "where": ""
+      "where": "p. 27 (Appendix A, opening paragraphs)."
     }
-  ]
+  ],
+  "headline_changed": false,
+  "page_checked": true,
+  "has_simulation": true,
+  "printed_items": 95,
+  "notes": "Rechecked against page images 1, 5, 18, 27 to 34 and the text layer. Changes from the prior result: the 98 in A.38 is printed in the equation (p. 33), so it is not missing. The A.29 interneuron solve is stated as explicit equilibrium (p. 27), so it is not missing. The readout to percent correct is not needed: the reported r is computed on the Eq. (2) salience (p. 18), and a Pearson correlation is invariant to affine readouts. The right bipole kernel is an equation not printed, so equations_complete is false. The prior named_source_not_held labels were wrong: 1.12.440, 1.12.397 and 1.12.475 are all held, but their notes do not print the items, so the status is no_source. The headline is unchanged; the correlation text is on p. 18, not p. 20. printed_items is a group count (about 57 constants, about 30 equations and kernels, the stated inputs and procedures), not a line-by-line audit. The 'untrained dART' setting (p. 16) is printed. The number of uncommitted dART nodes is not printed (see item 1)."
 }

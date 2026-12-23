@@ -1,6 +1,6 @@
 # What the checks measured
 
-Each check below was run on the whole catalog or on a sample, and each one found something the check before it had
+Each check below was run on the whole catalog or on a sample, and several found errors that the check before had
 missed. The figures are from the [plan](../pipeline/PLAN.md), which records every stage and its numbers, and from the
 [port ranking](../port-ranking.md) where stated. Where the plan has several figures for one measurement, the later
 section is used.
@@ -14,7 +14,7 @@ share of sampled claims the reader marked wrong or unsupported.
 | Group | Sampled claims wrong or unsupported |
 | --- | --- |
 | 131 wave-1 short papers | 4.9% (153 of 3,096) |
-| 126 wave-2 short papers | about 7.1% (203 of 2,851, counted over all 137 wave-2 notes) |
+| 137 wave-2 notes (126 short papers, 11 long documents) | about 7.1% (203 of 2,851) |
 | 61 long-document master notes | 9.1% (185 of 2,033) |
 | 237 segment notes, before the verifiers' corrections | 13.9% (1,074 of 7,726) |
 
@@ -35,7 +35,7 @@ on the page image. The figures below cover the 203 model papers and the 115 othe
 | 203 model papers | 1,077 | 175 | 71 | 6 | 1,382 of 2,703 |
 | 115 other papers | 429 | 81 | not reported | not reported | 469 of 1,076 |
 
-Where the page showed one side wrong, it was the note in 1,506 of 1,762 cases, about 85 percent. The sampled
+Where the page showed one side wrong, it was the note in about 1,500 of the roughly 1,750 disagreements settled. The sampled
 verification had put material errors near 2 percent. The cross-check found about three times that. Across both groups
 about 1,850 omitted items were added to the notes.
 
@@ -56,8 +56,17 @@ the errors confirmed in the second round. The corrections had introduced errors 
 ## Three passes on a random sample
 
 A third Codex pass ran on 40 model papers drawn at random. Disagreements per paper were 5.7, 3.1 and 1.5 over the three
-passes, which are 6.2, 3.2 and 1.5 percent of rows. 21 of the 40 notes had no disagreement on the third pass. The 59
-third-pass disagreements have not been settled against the page.
+passes, which are 6.2, 3.2 and 1.5 percent of rows. 21 of the 40 notes had no disagreement on the third pass.
+
+## Settling the third pass
+
+The third pass on the 40 sampled papers was then settled on the page. The agents' counts include rows Codex could not
+decide and omissions, as well as the 59 tallied disagreements. The note was wrong in 101 cases and Codex in 36, and one
+item was already fixed. Of 484 listed omissions, 91 were added to the notes. 5 unfound items were removed, and the
+agents called 67 corrections material.
+
+Of the 101 note errors, 41 were in text that an earlier reconciliation had written. The share of errors in corrected
+text has not fallen: it was 42 percent on the second pass and 41 percent here.
 
 ## Row check of the long-document masters
 
@@ -102,9 +111,12 @@ target.
 
 The headline choice for 15 papers came from an earlier example, so the top-ranked papers and some others were redone
 against the page images, with the headline chosen from the abstract and first results figure. The page check moved
-several papers by three or more items. Fiala and colleagues (1996) went from 1 missing item to 23. The ranking file
-checks only its first 30 rows against the page. The other 179 rows were decided from the notes, and their order is
-approximate. The [ranking file](../port-ranking.md) gives both tables.
+several papers by three or more items. Fiala and colleagues (1996) went from 1 missing item to 23.
+
+The other 179 rows were then redone against the page images with the same brief, and the check changed the headline
+for 53 of those 179 papers. 208 of the 209 rows are now page-checked; 1.12.532 is not. Across all 209 papers, 2,071
+items are missing and 136 of them are supplied by a held paper. The [ranking file](../port-ranking.md) gives the
+page-checked table and the one row decided from the note.
 
 ## Found along the way
 
@@ -118,10 +130,8 @@ equations, and whether it differs from 1.12.454 is open. 1.89.1 and 1.12.363 are
 These are the parts of the process that the plan records as unverified, incomplete or open. Each is stated as the plan
 or the corpus README states it.
 
-- The 59 third-pass disagreements have not been settled against the page.
 - The corrections from the second-pass settlement have not been cross-checked.
-- The 179 rows of the port ranking below its first 30 have not been checked against the page, and their order is
-  approximate.
+- The port ranking's row for 1.12.532 is decided from the note and has not been checked against the page.
 - Eight long-document masters still fail the merge gate. The plan attributes this to the gate's row and word counts,
   which do not model combined rows. The row check above covered 1.12.565, where it found and corrected the missing rows,
   and 1.12.401, where nothing was missing.

@@ -1,39 +1,59 @@
 {
   "tumbler": "1.12.371",
-  "headline": "Standard Binocular simulation (Figure 4, PDF p. 15): after alternating magenta and green adaptation, the binocular test gives an aftereffect of about 100 against about 78 to 80 in each monocular test, plotted with the R.S. and M.B. data and the McLoughlin model.",
-  "headline_page": "15",
-  "equations_complete": true,
-  "missing_constants": 1,
-  "missing_functions_or_kernels": 0,
-  "missing_inputs": 1,
+  "headline": "One parameter set (Appendix parameter block, PDF p. 41) run on the thirteen McLoughlin (1995) McCollough-effect cases, Figures 4 to 18 (PDF pp. 15 to 30). The abstract (p. 2) rests the claim on this quantitative fit. The Standard Binocular case (Figure 4, p. 15; about 100 binocular against 78 to 80 monocular) is the normalising case and the first of the thirteen.",
+  "headline_page": "2, 13 to 14, 15 to 30",
+  "headline_differs": true,
+  "page_checked": true,
+  "has_simulation": true,
+  "equations_complete": false,
+  "state_variables": 8,
+  "missing_total": 10,
+  "printed_items": 103,
+  "missing_constants": 0,
+  "missing_functions_or_kernels": 1,
+  "missing_inputs": 3,
   "missing_initial_conditions": 2,
-  "missing_numerical_procedure": 5,
-  "missing_total": 9,
+  "missing_numerical_procedure": 4,
   "resolved_by_held": 0,
   "named_source_not_held": 0,
-  "no_source": 9,
-  "state_variables": 8,
+  "no_source": 10,
   "quantitative_target": true,
-  "one_line": "FACADE-based model of the McCollough effect as adaptive boundary-surface alignment; its Standard Binocular run gives about 100 binocular against 78 to 80 monocular.",
+  "one_line": "Thirteen-case FACADE simulation of the McCollough effect with one parameter set; the Standard Binocular run gives about 100 binocular against 78 to 80 monocular (Figure 4, p. 15). The equations (pp. 35 to 40) and the parameter block (p. 41) are printed, but the monocular BCS rule, the green and achromatic gratings, the isoluminant values, the initial FIDO state and the integration run rules are not.",
   "items": [
     {
-      "item": "Binocular transmitter constant: printed as L_2 in Eq 24, while the parameter block gives L_1 = 1.0 for this constant; the text does not say which symbol is meant",
-      "class": "constant",
-      "page": "39, 41",
-      "status": "no_source",
-      "source": null,
-      "where": null
-    },
-    {
-      "item": "Achromatic test grating: amplitude and positions are not given (the readout at the middle of the white stripes is given, p. 12)",
+      "item": "Achromatic grating amplitude and positions for the test gratings (p. 12 gives 8 degrees at 2 cpd, one black and two colored stripes, and the readout at the middle of the white stripes) and for the achromatic adapting grating of the anomalous case (Figure 12, p. 22); the amplitude a_i in Eq 1 is not given",
       "class": "input",
-      "page": "12",
+      "page": "12, 22, 35",
       "status": "no_source",
       "source": null,
       "where": null
     },
     {
-      "item": "Rest values of the monocular transmitter t_i and the binocular transmitter t^b_i, which the test phase returns to rest; no numerical value is given",
+      "item": "Green homogeneous field of the anomalous case (C2 of Figure 12, p. 22); Eq 6 defines only the magenta field (10.0 for 75 <= i < 225)",
+      "class": "input",
+      "page": "22, 35",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Luminance or amplitude values of the colored and gray stripes of the isoluminant case (Figure 17, p. 28)",
+      "class": "input",
+      "page": "28",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "BCS rule for monocular and mixed stimulation: Eq 15 is written for binocular gratings only, and the text says the other cases are similarly derived (pp. 8, 37); the assignment of B_M, M_M and M_B, and of the edge positions, under monocular stimulation is not printed",
+      "class": "kernel-or-function",
+      "page": "8, 37",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Initial resting level of the monocular transmitter t_i and the binocular transmitter t^b_i that the test phase returns to; no value is stated (Eq 13 and Eq 24 would relax to L, but the text does not say so)",
       "class": "initial-condition",
       "page": "13, 36, 39",
       "status": "no_source",
@@ -41,7 +61,7 @@
       "where": null
     },
     {
-      "item": "Initial binocular FIDO activity x_i",
+      "item": "Initial binocular FIDO activity x_i for the Eq 31 integration",
       "class": "initial-condition",
       "page": "40",
       "status": "no_source",
@@ -49,7 +69,7 @@
       "where": null
     },
     {
-      "item": "Convergence rule for the filling-in iteration of Eq 31",
+      "item": "Endpoint rule for the Eq 32 neighbourhood N_i = {i-1, i+1} at the two ends of the 300-unit array",
       "class": "numerical-procedure",
       "page": "40",
       "status": "no_source",
@@ -57,25 +77,17 @@
       "where": null
     },
     {
-      "item": "Endpoint rule for the Eq 32 neighbourhood N_i = {i-1, i+1} at the ends of the 300-unit array",
+      "item": "Run length and convergence rule for the Eq 31 filling-in integration (the Euler step of 0.2 is printed, p. 35)",
       "class": "numerical-procedure",
-      "page": "40",
+      "page": "35, 40",
       "status": "no_source",
       "source": null,
       "where": null
     },
     {
-      "item": "Stopping rule for bottom-up FCS learning (Pathway 5, Eq 27)",
+      "item": "Stopping rule for weight initialization of the bottom-up FCS pathway (Eq 27); p. 13 says training runs until a proper topographic mapping is established, which is not an operational rule",
       "class": "numerical-procedure",
-      "page": "24, 39",
-      "status": "no_source",
-      "source": null,
-      "where": null
-    },
-    {
-      "item": "Split of the 40 adaptation iterations between the magenta and green presentations, since the paper uses continuous presentation in place of five-second alternation",
-      "class": "numerical-procedure",
-      "page": "13, 14",
+      "page": "13, 24, 39",
       "status": "no_source",
       "source": null,
       "where": null

@@ -1,44 +1,39 @@
 {
   "tumbler": "1.12.502",
-  "headline": "Development of the horizontal projection range over 20,000 unstructured and then 30,000 structured training images, rising from about 0 to 4 hypercolumns (Figure 3).",
-  "headline_page": "Figure 3, PDF p. 6",
+  "headline": "Bipole grouping in the developed adult network: layer 2/3 suprathreshold activity for a 5 x 5 pixel square and a 5 x 3 pixel rectangle separated by a 5-pixel gap, with colinear tops grouped and non-colinear lower edges not grouped (illusory contour, Figure 7 cases 1 to 3).",
+  "headline_page": "Figure 7, PDF p. 8",
+  "page_checked": true,
+  "has_simulation": true,
   "equations_complete": true,
-  "missing_total": 6,
+  "state_variables": 15,
+  "missing_total": 8,
+  "printed_items": 63,
   "resolved_by_held": 0,
   "named_source_not_held": 0,
-  "no_source": 6,
+  "no_source": 8,
   "missing_constants": 0,
-  "missing_functions_or_kernels": 1,
-  "missing_initial_conditions": 1,
-  "missing_inputs": 1,
+  "missing_functions_or_kernels": 0,
+  "missing_inputs": 3,
+  "missing_initial_conditions": 2,
   "missing_numerical_procedure": 3,
-  "state_variables": 13,
-  "quantitative_target": true,
-  "one_line": "Laminar V1 model whose horizontal and inhibitory connections grow by activity-dependent learning; headline simulation shows projection range rising from about 0 to 4 hypercolumns.",
+  "quantitative_target": false,
+  "one_line": "Laminar V1 model whose horizontal and inhibitory connections are learned in a 20,000 plus 30,000 image development run; the headline is the qualitative bipole illusory-contour map of Figure 7 on the developed network. Eight items are not printed: RK4 time step, activation start state, reset between images, Figure 7 input level, adult lattice size, training noise range, seed and image order, and the update schedule of the developmental laws.",
   "items": [
     {
-      "item": "Integration time step for the fourth-order Runge-Kutta integration of the activation and developmental equations",
+      "item": "Time step of the fourth-order Runge-Kutta integration of the activation equations (3 to 28) and of the developmental step",
       "class": "numerical-procedure",
       "page": "22",
       "status": "no_source",
       "source": "",
-      "where": "p. 22; note Parameters/Numerical method: no step size on any content page; paper gives RK4 and the 0.002 equilibrium rule only"
+      "where": "p. 22 names fourth-order Runge-Kutta and the equilibrium rule (mean absolute layer 2/3 change below 0.002, about 20 iterations); no step size is printed on any content page. The 0.002 rule depends on the step, so the settled value is not fixed by the printed text."
     },
     {
-      "item": "Range of the uniform training noise (unstructured stage input)",
-      "class": "input",
-      "page": "22",
+      "item": "Initial activation state (z, s, y, x, m, u and v) at the start of each settling run for the adult Figure 7 input",
+      "class": "initial-condition",
+      "page": "20",
       "status": "no_source",
       "source": "",
-      "where": "p. 22; note Port assessment lists the range as an open choice"
-    },
-    {
-      "item": "Random seed and image order for the 20,000 unstructured and 30,000 structured training images",
-      "class": "numerical-procedure",
-      "page": "22",
-      "status": "no_source",
-      "source": "",
-      "where": "p. 22; note Port assessment lists seed and order as open choices"
+      "where": "p. 20 gives zero initial values for the learned kernels H, U, T+ and T- only. No start value for the activations is printed; the zero start visible in Figure 12 (p. 12) at time 0 is not stated in the text."
     },
     {
       "item": "Reset of activations between training images",
@@ -46,23 +41,47 @@
       "page": "22",
       "status": "no_source",
       "source": "",
-      "where": "p. 22; note Port assessment lists the reset as an open choice"
+      "where": "p. 22 says each image is integrated until equilibrium with weights fixed; it does not say whether activations are reset before the next image."
     },
     {
-      "item": "Update schedule across the six developmental learning laws",
+      "item": "Input intensity of the Figure 7 stimulus (square and rectangle, background value)",
+      "class": "input",
+      "page": "8",
+      "status": "no_source",
+      "source": "",
+      "where": "p. 8 Figure 7 caption and text give the geometry only. p. 11 and p. 12 give input levels 0.75, 1.5 and 10.0 for case 1 (Figure 11) and cases 2 and 3 (Figure 12), not for Figure 7, and the text says the contrast sets rise time and final level, so the choice matters."
+    },
+    {
+      "item": "Lattice size and boundary treatment for the adult run (Figure 7)",
+      "class": "input",
+      "page": "22",
+      "status": "no_source",
+      "source": "",
+      "where": "p. 22 gives N = 30 and wrap-around for training images only. The grid of the adult network in Figure 7 is not printed, and the sums over p, q, r depend on it."
+    },
+    {
+      "item": "Range of the uniform training noise (unstructured stage input)",
+      "class": "input",
+      "page": "22",
+      "status": "no_source",
+      "source": "",
+      "where": "p. 22 says uniformly distributed random noise filtered with sigma = 0.5; the range is not printed."
+    },
+    {
+      "item": "Random seed and image order for the 20,000 unstructured and 30,000 structured training images",
       "class": "numerical-procedure",
       "page": "22",
       "status": "no_source",
       "source": "",
-      "where": "p. 22; note Port assessment lists the schedule as an open choice"
+      "where": "p. 22 gives the image counts and the order of the two stages; no seed or ordering rule is printed. Development is stochastic in its inputs, so the adult weights depend on them."
     },
     {
-      "item": "Width of the prespecified Gaussian off-surround kernel (Figure 14a)",
-      "class": "function-or-kernel",
-      "page": "19",
+      "item": "Update schedule across the developmental laws within each development step",
+      "class": "numerical-procedure",
+      "page": "22",
       "status": "no_source",
       "source": "",
-      "where": "p. 19 (Fig. 14a), p. 20 (Gaussian off-surround of layer 4 interneurons, eqs 20-21); note gives no width"
+      "where": "p. 22 says one integration step of eqs (36) and (37) is run per image; it does not say how the other developmental laws (29 to 35, 38 to 40) are scheduled relative to it."
     }
   ]
 }

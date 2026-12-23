@@ -2,51 +2,62 @@
  "tumbler": "1.12.381",
  "headline": "Fig. 8 (PDF 20): a trace-conditioning run at ISIs 125, 250, 500 and 1,000 ms and US levels 1, 2 and 4, set against Smith (1968) data, with model R peaks moving later as the ISI grows.",
  "headline_page": "PDF 20 (Fig. 8; text PDF 23-24)",
- "one_line": "nSTART joins ART, CogEM and START into a timed eyeblink conditioning model; its headline run moves hippocampal peaks later with interval, qualitatively matching Smith.",
+ "one_line": "nSTART joins ART, CogEM and START into a timed eyeblink conditioning model; the Fig. 8 trace run is compared only qualitatively with Smith (1968), and cortical BDNF, CS/US timing, trial spacing and the integration step are not printed.",
  "equations_complete": false,
  "state_variables": 16,
- "quantitative_target": true,
+ "quantitative_target": false,
  "missing_constants": 0,
  "missing_functions_or_kernels": 1,
  "missing_initial_conditions": 0,
- "missing_inputs": 2,
+ "missing_inputs": 3,
  "missing_numerical_procedure": 1,
- "missing_total": 4,
+ "missing_total": 5,
  "resolved_by_held": 0,
- "named_source_not_held": 2,
+ "named_source_not_held": 3,
  "no_source": 2,
  "items": [
   {
-   "item": "Cortical BDNF B_Ci: no defining equation and no initial value; it enters Eqs. 7 and 13 as a term, while Eq. 12 defines only B_Oi",
+   "item": "Cortical BDNF B_Ci: no defining equation and no initial value; it enters Eqs. 7 and 13 as the term 800 B_Ci, while Eq. 12 defines only B_Oi, and Table 2 has no B_Ci row",
    "class": "function-or-kernel",
-   "page": "PDF 42-43 (Eqs. 7, 13); PDF 7 (text)",
+   "page": "PDF 19 (Fig. 7f caption, text), PDF 42 (Eq. 7), PDF 43 (Eq. 13)",
    "status": "named_source_not_held",
-   "source": "Destexhe, Contreras and Steriade (1998), named on PDF 7 for thalamocortical activity maintained by cortical BDNF; not in the collection (no title or alias match)",
-   "where": "PDF 7: cortical BDNF is kept at its maintained activity level after trials end, with no equation. Table 2 gives no B_Ci row."
+   "source": "Destexhe, Contreras and Steriade (1998), named on PDF 7 for thalamocortical activity maintained by neurotrophins; not in the collection (no title or alias match)",
+   "where": "PDF 19 gives B_Ci only in words: hippocampal BDNF promotes its production through H. No equation or value is printed."
   },
   {
-   "item": "US onset and duration for the Fig. 8 trials (CS-US interval set by the ISIs, but the US timing is not printed)",
+   "item": "CS duration (offset time) for the Fig. 8 trials; ISI is defined as CS offset to US onset, so the absolute offset is needed",
+   "class": "input",
+   "page": "PDF 20 (Fig. 8 caption: CS onset at 1 ms only); PDF 24 (text)",
+   "status": "named_source_not_held",
+   "source": "Smith (1968), named as the source of the Fig. 8 protocol and data (PDF 24); not in the collection (no title or alias match)",
+   "where": "Only the CS onset (1 ms) and the ISIs (125, 250, 500, 1,000 ms) are printed for Fig. 8."
+  },
+  {
+   "item": "US onset and US duration for the Fig. 8 trials (the absolute US timing is not printed)",
    "class": "input",
    "page": "PDF 20 (Fig. 8 caption); PDF 24 (text)",
    "status": "named_source_not_held",
    "source": "Smith (1968), which the paper names as the source of the Fig. 8 protocol (110 trials per day for 10 days, PDF 24); not in the collection (no title or alias match)",
-   "where": "PDF 20 gives the ISIs, US levels 1, 2 and 4, 20 acquisition trials and the 1 to 2,000 ms window, with CS onset at 1 ms (Fig. 8d caption). No US onset or duration appears on PDF 20 or 24."
+   "where": "PDF 24: the 110-trial protocol belongs to the Smith experiments. The model run uses 20 acquisition trials per ISI, with US levels 1, 2 and 4 (Table 2, PDF 36)."
   },
   {
-   "item": "Inter-trial spacing and retention-test timing for the Fig. 8 runs",
+   "item": "Inter-trial spacing (number and length of no-stimulus trials) and retention-test timing for the Fig. 8 runs",
    "class": "input",
-   "page": "PDF 18; PDF 20",
+   "page": "PDF 18 (no-stimulus trials described, no counts or lengths); PDF 20 (Fig. 8 caption)",
    "status": "no_source",
-   "source": null,
-   "where": "PDF 18 describes only no-stimulus trials between training and test, with no interval in ms. PDF 20 and 24 give no spacing, and the paper names no source for it."
+   "source": "none named for the Fig. 8 runs",
+   "where": "Table 2 (PDF 36-37) marks B_Oi and B_H as 'No inter-trial reset', so the gap changes the result. The gap is not printed."
   },
   {
-   "item": "RK4 integration step size for the simulations",
+   "item": "Runge-Kutta 4 integration step size",
    "class": "numerical-procedure",
-   "page": "PDF 40",
+   "page": "PDF 40 (method and MATLAB 12.1 named; no step size)",
    "status": "no_source",
-   "source": null,
-   "where": "PDF 40 states Runge-Kutta 4 in MatLab 12.1 on Windows 8. No step is printed on any viewed page; a text search finds no integration step, and the paper names no source for one."
+   "source": "none named",
+   "where": "The method is printed (RK4, MATLAB 12.1). The step size is not, and the rate terms reach 25 (Eq. 2, beta_S; Table 2), so the step can change the output."
   }
- ]
+ ],
+ "page_checked": true,
+ "has_simulation": true,
+ "printed_items": 35
 }

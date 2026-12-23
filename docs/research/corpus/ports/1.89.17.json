@@ -1,20 +1,23 @@
 {
   "tumbler": "1.89.17",
-  "headline": "Fig. 5: sigmoidal response of the cell network to phasic input J at three arousal levels I_1, I_2 and I_3, with the response larger at higher arousal and smaller when overaroused (Fig. 5c).",
-  "headline_page": "PDF p. 12 (Fig. 5, three panels a to c; text on PDF p. 11 for the arousal comparison)",
-  "one_line": "Grossberg's attention-and-arousal cell network, Chapter 6 of a book; its sigmoid response to phasic input rises with arousal level and falls when overaroused.",
+  "headline": "Fig. 5: schematic of the response to phasic input J at three arousal levels I_1, I_2 and I_3, rising sigmoidally and compressing when overaroused. No axis values are printed, so the figure is a qualitative picture of the model defined by eq. (1).",
+  "headline_page": "PDF p. 12 (Fig. 5, panels a to c; caption and the text that reads it are on PDF p. 12, book p. 250 to 251)",
+  "has_simulation": false,
+  "page_checked": true,
   "equations_complete": false,
   "state_variables": 1,
-  "quantitative_target": true,
+  "quantitative_target": false,
   "missing_constants": 4,
   "missing_functions_or_kernels": 1,
   "missing_inputs": 2,
   "missing_initial_conditions": 1,
   "missing_numerical_procedure": 1,
   "missing_total": 10,
+  "printed_items": 1,
   "resolved_by_held": 0,
   "named_source_not_held": 3,
   "no_source": 7,
+  "one_line": "Grossberg's attention-and-arousal network, Chapter 6 of the book Attention, Reinforcement and Discrimination Learning. The headline figure (Fig. 5) is a schematic with no printed values and no stated computation, so there is no simulation to build. The build is the network of eq. (1) run on any input; eq. (1) is printed, but its signal function f, the constants A, B and n, and the numerical method are not. Fig. 5 is an illustration of the equilibrium, not a computed result.",
   "items": [
     {
       "item": "A: decay rate of each cell x_i in eq. (1); no value printed",
@@ -22,7 +25,7 @@
       "page": 12,
       "status": "no_source",
       "source": "",
-      "where": "No page names a source for A; no numerical value appears on any of the 34 pages"
+      "where": "A appears in eq. (1) on PDF p. 12 as a symbol only; no page gives a value"
     },
     {
       "item": "B: upper bound on each cell x_i in eq. (1); no value printed",
@@ -30,7 +33,7 @@
       "page": 12,
       "status": "no_source",
       "source": "",
-      "where": "No page names a source for B; no numerical value appears on any of the 34 pages"
+      "where": "B appears in eq. (1) on PDF p. 12 as a symbol only; no page gives a value"
     },
     {
       "item": "n: number of cells in the network; given only as the index range i = 1 to n",
@@ -38,30 +41,30 @@
       "page": 12,
       "status": "no_source",
       "source": "",
-      "where": "No page gives n or the population size used for Fig. 5"
+      "where": "PDF p. 12 defines i = 1, 2, ..., n; no page gives n or the population size used for Fig. 5"
     },
     {
       "item": "Signal function f in eq. (1): no single form fixed; the page-13 examples w(1 + w)^(-1) and w^2 are offered under the growth condition only",
       "class": "function-or-kernel",
       "page": 13,
       "status": "named_source_not_held",
-      "source": "Kernell 1965a,b and Rall 1955 (cited on PDF pp. 11 and 13 for sigmoid signal functions in vivo); not in the collection",
-      "where": "Cited works are absent from titles.tsv and aliases.tsv; no held note shows the form"
+      "source": "Kernell 1965a,b and Rall 1955 (cited on PDF pp. 11 and 13 for sigmoid signal functions in vivo); not held per titles.tsv and aliases.tsv",
+      "where": "PDF p. 12 prints f inside eq. (1) with no form; p. 13 gives only the examples"
     },
     {
       "item": "Gamma: signal threshold in f, form f(w) = max(0, w - Gamma) printed on p. 33, value not printed",
       "class": "constant",
       "page": 11,
       "status": "named_source_not_held",
-      "source": "Grossberg 1972c (cited on PDF p. 11 for the threshold); Grossberg 1974 (cited on PDF p. 33 for the form); neither is in the collection",
-      "where": "p. 11 gives the threshold behaviour in e_1i; p. 33 gives the form; no page gives a value"
+      "source": "Grossberg 1972c (cited on PDF p. 11 for the threshold); Grossberg 1974 (cited on PDF p. 33 for the form); neither held (titles.tsv has no Grossberg work from 1972 to 1974)",
+      "where": "p. 11 gives the threshold behaviour; p. 33 gives the form; no page gives a value"
     },
     {
       "item": "Wiring of the phasic input J and arousal input I into the cell v_1 (I and J add at v_1), which sets the argument of eq. (1) for Fig. 5",
       "class": "equation",
       "page": 11,
       "status": "named_source_not_held",
-      "source": "Grossberg 1972c (cited on PDF p. 11 for inputs I and J adding at v_1); not in the collection",
+      "source": "Grossberg 1972c (cited on PDF p. 11 for inputs I and J adding at v_1); not held",
       "where": "p. 11 text; Fig. 3 (p. 10) labels the inputs cs and J and the cells v_1 to v_6"
     },
     {
@@ -70,7 +73,7 @@
       "page": 12,
       "status": "no_source",
       "source": "",
-      "where": "No page gives the values or the range of the arousal levels"
+      "where": "PDF p. 12 marks I_1, I_2 and I_3 on the axes of panels a to c with no values or range"
     },
     {
       "item": "J: phasic input swept along the Fig. 5 horizontal axis; only J > 0 is stated (PDF p. 9); range and sampling not printed",
@@ -78,7 +81,7 @@
       "page": 12,
       "status": "no_source",
       "source": "",
-      "where": "p. 9 gives J > 0; no page gives the range or sampling of J"
+      "where": "p. 9 gives J > 0; PDF p. 12 shows J on the axis with no range or sampling"
     },
     {
       "item": "Initial condition x_i(0) for the Fig. 5 response; only x(0) for the Fig. 6a total-activity case is stated",

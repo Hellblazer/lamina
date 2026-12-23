@@ -2,19 +2,22 @@
   "tumbler": "1.12.567",
   "headline": "Staircase Gelb: local-global anchored prediction (Eq. 3) against obtained lightness (Fig. 6)",
   "headline_page": "Figure 6, PDF p. 12; Equation 3, PDF p. 11",
-  "one_line": "Anchoring model: targets are anchored in local and global frameworks and weighted; the staircase Gelb data, lying between the two predictions, test the weights.",
-  "equations_complete": false,
+  "page_checked": true,
+  "has_simulation": false,
+  "one_line": "No simulation of its own: the build is Eq. 3 (with Eq. 1 for the local line) on the five-square staircase. Six needed items are printed. The weights W_l and W-1, the strength rule, the five square luminances and areas, and the obtained values are not, and the paper's global line in Fig. 7 is drawn by assumption (fn. 9), not from Eq. 3.",
+  "equations_complete": true,
   "state_variables": 4,
   "quantitative_target": true,
   "missing_constants": 2,
-  "missing_functions_or_kernels": 2,
-  "missing_inputs": 1,
+  "missing_functions_or_kernels": 1,
+  "missing_inputs": 3,
   "missing_initial_conditions": 0,
-  "missing_numerical_procedure": 1,
+  "missing_numerical_procedure": 0,
   "missing_total": 6,
+  "printed_items": 6,
   "resolved_by_held": 0,
-  "named_source_not_held": 1,
-  "no_source": 5,
+  "named_source_not_held": 2,
+  "no_source": 4,
   "items": [
     {
       "item": "Local framework weight W_l (numeric value)",
@@ -22,15 +25,15 @@
       "page": "11",
       "status": "no_source",
       "source": "",
-      "where": "Equation 3 prints W_l as a symbol only. Page 12 gives an observed compromise of roughly 30% local and 70% global for one staircase condition; the paper calls this an observed estimate, not a model parameter."
+      "where": "Equation 3 prints W_l as a symbol only. Page 12 gives 'roughly 30% local and 70% global' for the staircase, an observed compromise for that condition, which the paper does not present as a model parameter."
     },
     {
-      "item": "Total weight W and global weight W minus 1 (numeric value)",
+      "item": "Global weight W minus 1 (numeric value) and the constraint on the two weights",
       "class": "constant",
       "page": "11",
       "status": "no_source",
       "source": "",
-      "where": "Equation 3 prints W and W minus 1 as symbols only. W_l + (W - 1) equals W only if W_l = 1, which the paper does not resolve."
+      "where": "Equation 3 prints W and W minus 1 as symbols only; no value of W is given. The text calls Equation 3 a weighted average, which needs W_l + (W - 1) = 1. The paper neither prints W nor states that constraint."
     },
     {
       "item": "Framework-strength measure that sets the weights (size, number of surfaces, grouping strength)",
@@ -38,15 +41,7 @@
       "page": "11",
       "status": "no_source",
       "source": "",
-      "where": "The text says weights are in proportion to framework strength and lists the factors qualitatively. No formula for strength or for the proportionality is printed."
-    },
-    {
-      "item": "Belongingness rule that assigns each square to the local and global frameworks",
-      "class": "function-or-kernel",
-      "page": "11",
-      "status": "no_source",
-      "source": "",
-      "where": "Grouping factors (coplanarity, proximity, good continuation, common fate, similarity, edge sharpness, T- and X-junctions) are named in words only, with no numeric or functional form. The note records no membership rule for the staircase squares."
+      "where": "The text says weights are in proportion to framework strength and lists the factors in words. No formula for strength or for the proportionality is printed."
     },
     {
       "item": "Luminances of the four intermediate staircase squares",
@@ -54,15 +49,23 @@
       "page": "12",
       "status": "named_source_not_held",
       "source": "Cataliotti and Gilchrist 1995; Gilchrist and Cataliotti 1994 (neither in the collection: no entry in titles.tsv or aliases.tsv)",
-      "where": "Page 12 prints only the black square's 4.14 cd/m2, the 2.8 m spotlight distance, the 4 m viewing distance and the 30 times illumination. The other squares appear only as points on the Figure 6 axes, read by eye."
+      "where": "Page 12 prints the black square's 4.14 cd/m2, the 2.8 m spotlight distance, the 4 m viewing distance and the 30 times illumination. The other squares appear only as points on the Figure 6 axis, read by eye."
     },
     {
-      "item": "Numerical procedure for combining framework values (evaluation order, rounding, any iteration)",
-      "class": "numerical-procedure",
-      "page": "11",
+      "item": "Area of each square relative to the local and global frameworks (decides Eq. 1 or Eq. 2)",
+      "class": "input",
+      "page": "12",
       "status": "no_source",
       "source": "",
-      "where": "The paper states no numerical method, step, stopping rule or run length. The model has no integration or time course, and Equations 1 to 3 are closed form, so the prediction needs only the stated weighted sum once the weights are supplied."
+      "where": "Page 12 says the five squares take up only a small part of the global area, which is qualitative. No local-group area is printed, so it is not stated whether the area rule (Eq. 2, engaged when the darker region has at least 50% of the framework area, page 10) applies to the local framework used for the L line."
+    },
+    {
+      "item": "Obtained lightness of the five squares (comparison data)",
+      "class": "input",
+      "page": "12",
+      "status": "named_source_not_held",
+      "source": "Cataliotti and Gilchrist 1995; Gilchrist and Cataliotti 1994 (not in the collection)",
+      "where": "Figure 6 plots the obtained points at about 1.42, 1.62, 1.75 and 1.82, with the white at 2.0 on the log perceived reflectance axis, with error bars. These values are read by eye. No values are printed in the text."
     }
   ]
 }

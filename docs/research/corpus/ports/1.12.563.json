@@ -3,8 +3,11 @@
   "title": "Scale-space and edge detection using anisotropic diffusion",
   "headline": "Anisotropic diffusion of the Canaletto 'View in Venice' image with the Gaussian-like conduction function (Fig. 9, PDF p. 6) keeps edges sharp across scale and is judged by eye against the original.",
   "headline_page": "6",
+  "page_checked": true,
+  "has_simulation": true,
   "equations_complete": true,
   "missing_total": 5,
+  "printed_items": 6,
   "resolved_by_held": 0,
   "named_source_not_held": 2,
   "no_source": 3,
@@ -38,7 +41,7 @@
       "class": "input",
       "page": "6",
       "status": "named_source_not_held",
-      "source": "ref. [3], named in the Fig. 9 and Fig. 11 captions; not identified in the note and not in the collection",
+      "source": "ref. [3], Canaletto, 'View in Venice', National Gallery of Art, circa 1740, named in the Fig. 9 caption; no Canaletto or Canny entry in pipeline/titles.tsv",
       "where": null
     },
     {

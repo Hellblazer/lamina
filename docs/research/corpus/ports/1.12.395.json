@@ -1,27 +1,27 @@
 {
   "tumbler": "1.12.395",
-  "headline": "Outcome-specific devaluation of the Pavlovian CS (Fig. 11 right, PDF 23): CS1 paired with sated US1 against CS2 paired with unsated US2, with ORB and AMYG traces lower for the devalued CS.",
-  "headline_page": "23",
-  "one_line": "MOTIVATOR models cortical, limbic and basal ganglia value. Its outcome-specific devaluation run shows a sated outcome lowering CS responses in ORB and AMYG.",
+  "headline": "Simulated systolic blood pressure during the CS task (Fig. 3a) and simulated saccade-signal traces for large, small and no reward (Fig. 3b). This is the first results figure with simulated output, and these are the signals the abstract names as reproduced. It replaces the Fig. 11 devaluation run.",
+  "headline_page": "9",
+  "one_line": "MOTIVATOR's headline run reproduces CS-related systolic blood pressure and saccade latencies (Fig. 3, PDF 9). Rebuilding it needs a drive level and a trial count the paper does not print, and four constants are missing, one of them the learned RHIN weights.",
   "equations_complete": false,
-  "missing_total": 6,
+  "missing_total": 10,
   "resolved_by_held": 0,
   "named_source_not_held": 1,
-  "no_source": 5,
+  "no_source": 9,
   "state_variables": 21,
-  "missing_constants": 3,
+  "missing_constants": 4,
   "missing_functions_or_kernels": 0,
-  "missing_inputs": 1,
+  "missing_inputs": 3,
   "missing_initial_conditions": 1,
-  "missing_numerical_procedure": 1,
+  "missing_numerical_procedure": 2,
   "quantitative_target": true,
   "items": [
     {
-      "item": "Learned RHIN weights W^IR and W^GR in Eq. 18: values and learning rule (paper says learning of these weights is not treated)",
+      "item": "Learned RHIN weights W^IR and W^GR (Eq. 18): values. The paper says their learning is not treated; it names Carpenter and Grossberg (1991) as a mechanism that could be used. RHIN receives ITA input through them in the CS run (Fig. 14k).",
       "class": "constant",
       "page": "57 to 58",
       "status": "named_source_not_held",
-      "source": "Carpenter and Grossberg (1991), named as the mechanism that could be used; no matching work in titles.tsv or aliases.tsv",
+      "source": "Carpenter and Grossberg (1991); no matching work in titles.tsv or aliases.tsv",
       "where": ""
     },
     {
@@ -33,7 +33,7 @@
       "where": ""
     },
     {
-      "item": "Rate constant of Eq. 22 (PPTN after-hyperpolarization P2)",
+      "item": "Rate constant of Eq. 22 (PPTN after-hyperpolarization P2); the printed form has no coefficient on dP2/dt",
       "class": "constant",
       "page": "59",
       "status": "no_source",
@@ -41,28 +41,63 @@
       "where": ""
     },
     {
-      "item": "Input level of the unsated US2 (drive and satiety) in the outcome-specific run; the Fig. 11 key gives values for US1 only",
+      "item": "Rate of Eq. 44 (blood pressure component B): the printed form dB/dt = -B + ... has no coefficient on dB/dt, so rate 1 is implied and not printed",
+      "class": "constant",
+      "page": "65",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Drive (glucose hunger) level of the normal CS run behind Fig. 3a. Fig. 14c plots the hunger input with no numeric level stated; Sec. 2.5.1 gives none. The hunger values 4 to 2 on PDF 22 belong to the satiety run.",
       "class": "input",
-      "page": "24, 35 to 36",
+      "page": "9, 30, 31",
       "status": "no_source",
       "source": "",
       "where": ""
     },
     {
-      "item": "Number of conditioning trials before the devaluation step, and the weight state it leaves (paper gives only that CS learning is fully trained after about 40 trials)",
+      "item": "Drive levels for the large, small and no-reward runs of Fig. 3b. The caption says large rewards correspond to high hunger drive and small to low, with no values.",
+      "class": "input",
+      "page": "9",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Arousal alpha3 for the Fig. 3b run. Eq. 46 text gives 6.5 for the SVD task and 0 for the Pavlovian CS task (PDF 66); Fig. 3b does not say which task it is. Its 300 to 450 ms axis matches the SVD window, but the caption ties it to incentive value signals.",
+      "class": "input",
+      "page": "9, 66",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Number of training trials before the Fig. 3a blood-pressure trace. The text gives about 40 trials to full training (PDF 31) and Fig. 14 is after ten trials; no count is given for Fig. 3a.",
       "class": "initial-condition",
-      "page": "31, 35",
+      "page": "9, 31",
       "status": "no_source",
       "source": "",
       "where": ""
     },
     {
-      "item": "Trial duration and number of trials for the Fig. 11 right runs (run length and stopping rule not stated)",
+      "item": "Run length and stopping rule of the Fig. 3a trial. The paper gives the timed input windows (CS 1 to 3 s, US 3 to 5 s, PDF 31) and the Fig. 10b axis runs to 7 s, but no trial length or end rule.",
       "class": "numerical-procedure",
-      "page": "23, 35 to 36",
+      "page": "9, 21, 31",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Noise draws behind the Fig. 3b traces: number of trials and whether the plotted traces are single draws or averages. Eq. 46 draws epsilon uniformly on [0, 1] each trial (PDF 66), but the count and averaging are not stated.",
+      "class": "numerical-procedure",
+      "page": "9, 66",
       "status": "no_source",
       "source": "",
       "where": ""
     }
-  ]
+  ],
+  "page_checked": true,
+  "has_simulation": true,
+  "printed_items": 37
 }

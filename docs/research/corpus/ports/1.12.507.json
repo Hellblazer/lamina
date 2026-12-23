@@ -1,36 +1,74 @@
 {
   "tumbler": "1.12.507",
   "headline": "The LAMINART variant with illusory-contour grouping and selection-signal segmentation matches the human vernier results in six of eleven categories (circles, Gestalts, lines, octagons, squares, hexagons), the paper's main support for grouping-based uncrowding.",
-  "headline_page": "15-16 (Fig 10 panels c and d, caption p. 16)",
+  "headline_page": "15-16 (Fig 10 on p. 15 with caption and text on p. 16; model comparison Fig 15 on p. 21)",
   "equations_complete": false,
   "state_variables": 4,
-  "missing_constants": 2,
-  "missing_functions_or_kernels": 5,
-  "missing_initial_conditions": 0,
-  "missing_inputs": 1,
-  "missing_numerical_procedure": 2,
-  "missing_total": 10,
-  "resolved_by_held": 1,
-  "named_source_not_held": 6,
-  "no_source": 3,
+  "missing_constants": 4,
+  "missing_functions_or_kernels": 6,
+  "missing_initial_conditions": 1,
+  "missing_inputs": 2,
+  "missing_numerical_procedure": 3,
+  "missing_total": 16,
+  "resolved_by_held": 2,
+  "named_source_not_held": 9,
+  "no_source": 5,
   "quantitative_target": true,
-  "one_line": "A LAMINART variant with illusory-contour grouping and selection-signal segmentation; its template-matching output matches human vernier data for six of eleven categories.",
+  "one_line": "A LAMINART variant with illusory-contour grouping and selection-signal segmentation; its template-matching output is described as fitting six of eleven categories in text, and only the squares panel is plotted against human data.",
+  "headline_note": "Same simulation as before. The abstract's claim (grouping-like components improve performance) rests on the model comparison, where the LAMINART variant is the only model that gives uncrowding consistently (pp. 21-23). Its category fit is stated in text; the one quantitative panel (Fig 10b) covers squares only, in arbitrary units.",
+  "headline_changed": false,
+  "has_simulation": true,
+  "page_checked": true,
+  "printed_items": 5,
+  "printed_items_note": "needed items printed in the paper: 20 trials per stimulus (p. 16); Gaussian form of the selection-signal placement (p. 13); eight orientations (p. 16); two selection locations per stimulus (Fig 10a, p. 15); 40 stimuli in 11 categories (p. 4)",
   "items": [
     {
-      "item": "Standard deviation of the selection-signal placement (the paper says only 'a constant standard deviation')",
-      "class": "constant",
-      "page": "13",
+      "item": "Layer dynamics: shunting or other rate equations for V2 layers 6, 4 and 2/3 and the three segmentation layers, plus the bipole and interneuron dynamics",
+      "class": "equation",
+      "page": "12-16",
       "status": "named_source_not_held",
-      "source": "Cao & Grossberg (2005), not in collection (no 2005 illusory-contour entry in titles.tsv; 1.12.387 is a 2004/2005 stereopsis report); Francis, Manassi & Herzog (2017), 1.12.576",
-      "where": "1.12.576 gives a placement SD of 10 (its p. 9) for its own simulations, with units not stated; that is a different simulation's constant, so the note does not show the value for this variant"
+      "source": "Cao & Grossberg (2005), not held (no 2005 entry in titles.tsv; 1.12.387 is a 2004 stereopsis report); 1.12.576 (Francis, Manassi & Herzog 2017) prints no dynamic equations (only its Eq 1)",
+      "where": "p. 12 names Cao & Grossberg as the circuit origin; the text describes dynamics in words only; Fig 10 shows activity snapshots, not equations"
     },
     {
-      "item": "Rule for the selection-signal centre: tuned per condition to give the least crowding, with no stated procedure",
+      "item": "Signal function(s) and the shunting form that convert activity into output",
+      "class": "function-or-kernel",
+      "page": "12",
+      "status": "named_source_not_held",
+      "source": "Cao & Grossberg (2005), not held (no 2005 entry in titles.tsv; 1.12.387 is a 2004 stereopsis report)",
+      "where": "no signal function is printed in Doerig; the held Francis note says the paper does not name shunting"
+    },
+    {
+      "item": "Bipole pooling kernel: spatial extent and orientation tuning along the preferred orientation",
+      "class": "function-or-kernel",
+      "page": "12",
+      "status": "named_source_not_held",
+      "source": "Cao & Grossberg (2005), not held (no 2005 entry in titles.tsv; 1.12.387 is a 2004 stereopsis report); 1.12.576 (Francis, Manassi & Herzog 2017) (its note lists the kernel width and orientation tuning as not printed)",
+      "where": "Doerig p. 12 describes bipole grouping in words only"
+    },
+    {
+      "item": "Selection-signal spread rule along connected contours, including the spread extent between neighbours",
+      "class": "function-or-kernel",
+      "page": "13",
+      "status": "named_source_not_held",
+      "source": "Cao & Grossberg (2005), not held (no 2005 entry in titles.tsv; 1.12.387 is a 2004 stereopsis report); 1.12.576 (Francis, Manassi & Herzog 2017) (spread extent between neighbours not printed)",
+      "where": "p. 13 says segmentation spreads along connected (illusory or real) contours, with no extent or rule"
+    },
+    {
+      "item": "Standard deviation of the selection-signal placement",
+      "class": "constant",
+      "page": "13",
+      "status": "resolved_by_held",
+      "source": "1.12.576 (Francis, Manassi & Herzog 2017), p. 9: placement noise with standard deviation 10, units not stated",
+      "where": "Doerig p. 13 says only 'a constant standard deviation' and names Francis et al. [45] as the model source. The value is inherited, not confirmed for this variant: Doerig changed the orientation count and the stimuli, and the units are not printed in either paper"
+    },
+    {
+      "item": "Rule for the selection-signal centre (tuned per condition to give the least crowding)",
       "class": "numerical-procedure",
       "page": "16",
       "status": "no_source",
       "source": "none",
-      "where": "the paper names no source for the tuning; 1.12.576 uses a pilot-run centre plus noise, a different rule, so it is not a source for this one"
+      "where": "p. 16 gives the goal (least crowding per condition) but no procedure and no source. Francis p. 9 uses pilot-run best pixel coordinates plus noise, which may be the same rule, but Doerig does not cite it for this step"
     },
     {
       "item": "Monotone transform from template-match output to the threshold-like measure",
@@ -38,63 +76,79 @@
       "page": "16",
       "status": "no_source",
       "source": "none",
-      "where": "the paper gives only 'a monotone transform to a threshold-like measure' and names no source for it; 1.12.576 gives no transform"
+      "where": "p. 16 names Francis et al. [45] for the linking hypothesis, but the held Francis note prints no transform; Fig 10b shows model values in arbitrary units only"
     },
     {
-      "item": "Template-matching readout (sum of two templates, E_right form)",
+      "item": "Template-matching readout: E_right = (V_right - V_left)/(100 + V_right + V_left)",
       "class": "function-or-kernel",
       "page": "16",
       "status": "resolved_by_held",
-      "source": "Francis, Manassi & Herzog (2017), 1.12.576",
-      "where": "1.12.576 Equation 1, p. 5: E_right = (V_right - V_left)/(100 + V_right + V_left), with the two-template sums. The Doerig note ties the readout to template matching but does not name Francis for it, so this match rests on the shared template family; the monotone transform is a separate item"
+      "source": "1.12.576 (Francis, Manassi & Herzog 2017), Eq 1, p. 5",
+      "where": "Doerig p. 16 names Francis et al. [45] as the original description of the linking hypothesis. The Doerig note ties the readout to template matching but does not print the form itself"
     },
     {
-      "item": "Bipole pooling kernel: spatial extent and orientation tuning of the pooling along the preferred orientation",
-      "class": "function-or-kernel",
+      "item": "Vernier template dimensions and contents for the two templates",
+      "class": "constant",
       "page": "16",
-      "status": "named_source_not_held",
-      "source": "Cao & Grossberg (2005), not held; Francis et al. (2017), 1.12.576",
-      "where": "1.12.576 p. 4 describes bipole pooling and Fig 2 signs, but its note lists the spatial kernel of the grouping circuit as not printed on any page"
+      "status": "no_source",
+      "source": "none",
+      "where": "Francis p. 5 gives only 'fairly large' and the held note says the dimensions are not printed; Doerig prints nothing"
     },
     {
-      "item": "Illusory-contour linking and selection-signal spread along connected contours (form of the linking and spread rule, including spread extent between neighbours)",
-      "class": "function-or-kernel",
-      "page": "16",
-      "status": "named_source_not_held",
-      "source": "Cao & Grossberg (2005), not held; Francis et al. (2017), 1.12.576",
-      "where": "1.12.576 names the boundary-gated selection spread, but its note lists the spatial extent of selection spread between neighbours as missing"
-    },
-    {
-      "item": "Layer dynamics for the LAMINART circuit (layers 6, 4 and 2/3 of V2, and the three segmentation layers), as equations",
-      "class": "equation",
-      "page": "16",
-      "status": "named_source_not_held",
-      "source": "Cao & Grossberg (2005), not held; Francis et al. (2017), 1.12.576",
-      "where": "1.12.576 prints no dynamic equations (its only displayed equation is the template Equation 1); its note says neuron, synapse and pooling dynamics are in words and figures only"
-    },
-    {
-      "item": "Connection weights and kernel shapes for the LAMINART circuit",
+      "item": "Connection weights of the LAMINART synapse types and kernel shape constants",
       "class": "constant",
       "page": "16",
       "status": "named_source_not_held",
-      "source": "Cao & Grossberg (2005), not held; Francis et al. (2017), 1.12.576",
-      "where": "1.12.576 gives its 38 synapse types without numerical weights and says none were fitted; its note lists the weights as not recoverable from the text"
+      "source": "Cao & Grossberg (2005), not held (no 2005 entry in titles.tsv; 1.12.387 is a 2004 stereopsis report); 1.12.576 (Francis, Manassi & Herzog 2017) prints 38 synapse types with no numerical weights",
+      "where": "Doerig p. 16 gives no weights; the held source says the weights were chosen to give functional behaviour and are not recoverable from the text"
     },
     {
-      "item": "Numerical procedure: integration scheme, time step, trial duration and stopping rule for the LAMINART simulations (the paper gives 20 trials per stimulus, each with a new selection-signal location, and no step or duration)",
-      "class": "numerical-procedure",
+      "item": "Input encoding: how stimulus pixels map to V1 simple-cell orientation inputs (filter parameters, contrast scaling, orientation count for the new run)",
+      "class": "input",
+      "page": "12, 16",
+      "status": "named_source_not_held",
+      "source": "Cao & Grossberg (2005), not held (no 2005 entry in titles.tsv; 1.12.387 is a 2004 stereopsis report); 1.12.576 (Francis, Manassi & Herzog 2017) (Gabor filter parameters not printed)",
+      "where": "p. 16 says 'eight orientations' and also 'more orientations' than Francis et al.; the count used for the reported run is printed as eight, but the input mapping is not"
+    },
+    {
+      "item": "Stimulus geometry for the 40 stimuli: element sizes, spacings and array extent for each category",
+      "class": "input",
+      "page": "4, 6",
+      "status": "named_source_not_held",
+      "source": "Malania et al. (2007), Manassi et al. (2012), Manassi, Sayim & Herzog (2013), Manassi et al. (2016), Sayim et al. (2010) and Herzog & Manassi (2015), none in the collection (titles.tsv has no entry for these)",
+      "where": "Fig 4 (p. 6) is an image with no numbers; Fig 14 (p. 20) gives superscript sources per row"
+    },
+    {
+      "item": "Initial conditions of all layers and segmentation states at stimulus onset",
+      "class": "initial-condition",
       "page": "16",
       "status": "named_source_not_held",
-      "source": "Cao & Grossberg (2005), not held; Francis et al. (2017), 1.12.576",
-      "where": "1.12.576 uses NEST integrate-and-fire neurons, and its note says the NEST time step and neuron parameters are not printed on any page"
+      "source": "Cao & Grossberg (2005), not held (no 2005 entry in titles.tsv; 1.12.387 is a 2004 stereopsis report); 1.12.576 (Francis, Manassi & Herzog 2017) prints no initial state",
+      "where": "Doerig does not state the starting activity; the choice matters for the 150 ms snapshots in Fig 10a and must be counted"
     },
     {
-      "item": "Stimulus geometry for the 40 stimuli: sizes, spacings and the square array extent for each category",
-      "class": "input",
-      "page": "6",
+      "item": "Integration scheme and time step of the LAMINART simulation",
+      "class": "numerical-procedure",
+      "page": "15-16",
+      "status": "named_source_not_held",
+      "source": "Cao & Grossberg (2005), not held (no 2005 entry in titles.tsv; 1.12.387 is a 2004 stereopsis report); 1.12.576 (Francis, Manassi & Herzog 2017) (NEST, time step not printed on any page)",
+      "where": "Doerig names no simulator or step; Fig 10a labels snapshots at 150, 300, 450 and 600 ms"
+    },
+    {
+      "item": "Trial duration and stopping rule for each trial",
+      "class": "numerical-procedure",
+      "page": "15-16",
       "status": "no_source",
       "source": "none",
-      "where": "Fig 4 (p. 6) is an image of the 11 categories; the note records no numerical sizes or spacings in the text or page views, and the paper points to no source for them"
+      "where": "Fig 10a shows snapshots to 600 ms and the text gives 20 trials, but no duration or stopping rule. Francis p. 9 prints a 2 s duration for its own runs, which Doerig does not cite for this step"
+    },
+    {
+      "item": "Network size: grid of positions and extent of the image planes for the 40 stimuli",
+      "class": "constant",
+      "page": "15-16",
+      "status": "no_source",
+      "source": "none",
+      "where": "Doerig prints no grid size. Francis p. 10 prints 40 x 60 and 280 x 50 pixel planes for its own stimuli, not these"
     }
   ]
 }

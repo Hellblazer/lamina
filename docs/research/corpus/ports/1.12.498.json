@@ -1,7 +1,7 @@
 {
   "tumbler": "1.12.498",
   "headline": "Demonstration 1: six-item serial recall simulation with start and end position markers, reproducing the serial position curve and transposition gradients (Figs 4 and 5), RMSE 4.02% over 36 points.",
-  "headline_page": "PDF pp. 15-17 (Demonstration 1 text on PDF 15 to 19; Fig 4 on PDF 16, Fig 5 on PDF 17)",
+  "headline_page": "PDF 15 (parameters and 57% result, image checked), PDF 16 (Fig 4 serial position curve, image checked), PDF 17 (Fig 5 transposition gradients, RMSE 4.02% over 36 points)",
   "one_line": "Start-End Model of serial recall: position markers tag episodic tokens, and competition with suppression and noise gives six-item serial position curves and transposition gradients.",
   "equations_complete": false,
   "state_variables": 3,
@@ -38,7 +38,7 @@
       "page": 14,
       "status": "no_source",
       "source": "",
-      "where": "PDF 14 states the simulation method and the 100,000 trials. No seed or generator is printed on any page read; PDF 55 says noise is drawn per item. The paper points to no source."
+      "where": "PDF 14 (page image checked): 100,000 trials and the variability statement, but no seed or generator on any page read; PDF 55 says noise is drawn per item. The paper points to no source."
     },
     {
       "item": "Recall stage count: Appendix B says 'Stages 1 to 5 are then repeated' but describes only four stages, so whether a fifth stage runs in Demonstration 1 is not settled",
@@ -46,7 +46,10 @@
       "page": 55,
       "status": "no_source",
       "source": "",
-      "where": "PDF 54 to 55 describe Stages 1 to 4 (B4 to B6 and the threshold rule). The paper points to no source for a fifth stage."
+      "where": "PDF 55 (page image checked): 'Stages 1 to 5 are then repeated for response j + 1', but Stage 4 is the last stage described and no Stage 5 is given. The paper points to no source for a fifth stage."
     }
-  ]
+  ],
+  "page_checked": true,
+  "has_simulation": true,
+  "printed_items": 12
 }

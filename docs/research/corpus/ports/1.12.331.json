@@ -2,67 +2,87 @@
   "tumbler": "1.12.331",
   "headline": "Joint-angle coordinates make most simulated cells curved-trajectory selective on the Hocherman and Wise (1991) protocol, while Cartesian and shoulder-centred coordinates give mostly straight-selective cells (Figure 3, PDF p. 11).",
   "headline_page": "11",
-  "one_line": "Ajemian, Bullock and Grossberg's kinematic model of single motor-cortex cells under three coordinate hypotheses; its headline simulation shows joint-angle coordinates reproduce curved-trajectory selectivity.",
+  "headline_changed": false,
+  "one_line": "Ajemian, Bullock and Grossberg's kinematic model of single motor-cortex cells under three coordinate hypotheses. The headline simulation (Figure 3, PDF 11) is not buildable from the page as printed: the printed A3 is wrong and the simulation's reference posture, straight-path bearings, mirror axis and bin-to-path mapping are not given, though the rest of the simulation is printed.",
+  "has_simulation": true,
+  "page_checked": true,
   "equations_complete": false,
-  "missing_total": 6,
-  "missing_constants": 0,
+  "state_variables": 0,
+  "missing_total": 8,
+  "missing_constants": 1,
   "missing_functions_or_kernels": 1,
-  "missing_inputs": 1,
+  "missing_inputs": 3,
   "missing_initial_conditions": 1,
   "missing_numerical_procedure": 2,
-  "quantitative_target": true,
-  "state_variables": 0,
+  "printed_items": 26,
   "resolved_by_held": 0,
-  "named_source_not_held": 0,
-  "no_source": 6,
+  "named_source_not_held": 1,
+  "no_source": 7,
+  "quantitative_target": true,
   "items": [
     {
-      "item": "Response envelope G(i) as an equation: the Gaussian form, its standard deviation 1/sqrt(20) s and centre 250 ms are given in words, but no equation for G(i) is printed",
+      "item": "Corrected inverse shoulder angle theta: printed A3 has the wrong sign on k2^2 (argument 2.12 at the origin, above 1 for any k2 != 0). The corrected form theta = atan(y/x) - acos((r^2+k1^2-k2^2)/(2 k1 r)) is not printed. It reproduces Figure 1 (theta 24 deg, phi 120 deg at hand (0,16)) when checked, but the page does not state it.",
       "class": "function-or-kernel",
-      "page": "9",
-      "status": "no_source",
-      "source": null,
-      "where": null
-    },
-    {
-      "item": "Sampling of the response envelope G(i) within each 25 ms bin",
-      "class": "numerical-procedure",
-      "page": "9",
-      "status": "no_source",
-      "source": null,
-      "where": null
-    },
-    {
-      "item": "Mapping of the speed profile and time bins onto positions along the template path (how each bin's hand direction is obtained)",
-      "class": "numerical-procedure",
-      "page": "24",
-      "status": "no_source",
-      "source": null,
-      "where": null
-    },
-    {
-      "item": "Corrected inverse shoulder angle theta (A3): as printed, the inverse cosine argument exceeds 1 whenever k2 is nonzero, so no real shoulder angle results",
-      "class": "equation",
       "page": "21",
       "status": "no_source",
       "source": null,
-      "where": null
+      "where": "Appendix A3 (PDF 21); Figure 1 (PDF 5)"
     },
     {
-      "item": "Allowable joint-angle ranges for the shoulder and elbow",
-      "class": "input",
-      "page": "22",
+      "item": "Peak amplitude of the response envelope G: the Gaussian's form, sd 1/sqrt(20) s and centre 250 ms are printed (PDF 25), but no peak value is. A_max = 27 is derived from b0 + b1 with the cosine set to one, which implies a unit peak, but the page does not say G peaks at 1. The R = 15 offset in M_j makes the scale matter.",
+      "class": "constant",
+      "page": "25",
       "status": "no_source",
       "source": null,
-      "where": null
+      "where": "Appendix C (PDF 24-25)"
     },
     {
-      "item": "Joint angles (shoulder and elbow) at the movement origin (1.2, 9.2) cm; the origin is printed in Cartesian form only and the angles would follow from (A3) and (A4)",
+      "item": "Target bearings for the straight paths 2, 5, 8: the 20 cm length is printed, but the direction of each straight path from the origin is not. Figure 2 (PDF 9) shows targets A, B, C with no coordinates, and the text gives only 30 degree spacing in a 60 degree wedge.",
+      "class": "input",
+      "page": "9",
+      "status": "named_source_not_held",
+      "source": "Hocherman and Wise (1991), the protocol source named for Figure 2; not in the collection (titles.tsv has no entry)",
+      "where": "Figure 2 caption (PDF 9); PDF 10 text"
+    },
+    {
+      "item": "Mirror axis for the counter-clockwise paths 3, 6, 9: the text says they are mirror images of the clockwise paths but does not name the axis or the reflection.",
+      "class": "input",
+      "page": "25",
+      "status": "no_source",
+      "source": null,
+      "where": "Appendix C (PDF 24)"
+    },
+    {
+      "item": "Reference posture (theta_R, phi_R) and reference hand position (x_R, y_R) for the simulation: Figure 1 (PDF 5) gives theta 24, phi 120, hand (0,16) for the illustrative sample cell with k1 = 15, k2 = 17, not the simulation lengths 13.5 and 16.2. The simulation text says cells are identified by spatial pd at the reference posture but never gives it. The joint-angle internal pd J^-1(theta_R, phi_R) depends on it.",
+      "class": "input",
+      "page": "5",
+      "status": "no_source",
+      "source": null,
+      "where": "Figure 1 caption (PDF 5); Appendix C (PDF 24)"
+    },
+    {
+      "item": "Joint angles (shoulder and elbow) at the movement origin (1.2, 9.2) cm: the origin is printed in Cartesian form only. The elbow follows from printed A4 (about 145 deg). The shoulder needs the corrected A3 (about -6.1 deg with the simulation lengths), which is not printed.",
       "class": "initial-condition",
+      "page": "25",
+      "status": "no_source",
+      "source": null,
+      "where": "Appendix C (PDF 24)"
+    },
+    {
+      "item": "Sampling of the response envelope G within each 25 ms bin (bin centre, bin mean, or the value at bin edges): not stated, and it changes A_j.",
+      "class": "numerical-procedure",
+      "page": "25",
+      "status": "no_source",
+      "source": null,
+      "where": "Appendix C (PDF 24-25); Eq 5 (PDF 9)"
+    },
+    {
+      "item": "Mapping of the speed profile and 25 ms bins onto positions along the template (arc length as a function of time, and which hand direction omega(i) each bin takes): the speed Gaussian is printed, but the step that turns it into positions on the path is not.",
+      "class": "numerical-procedure",
       "page": "24",
       "status": "no_source",
       "source": null,
-      "where": null
+      "where": "Appendix C (PDF 24); Eq 5 (PDF 9)"
     }
   ]
 }

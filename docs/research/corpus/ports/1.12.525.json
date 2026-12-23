@@ -14,7 +14,7 @@
   "named_source_not_held": 3,
   "no_source": 12,
   "quantitative_target": true,
-  "one_line": "Recurrent CNN with fGRU units, lesioned into horizontal-only and top-down-only variants, trained on two synthetic grouping tasks; only the full model solves both.",
+  "one_line": "Recurrent CNN with fGRU units, lesioned into horizontal-only and top-down-only variants, trained on two synthetic grouping tasks; only the full model solves both. Headline Fig. 4a (p. 7) confirmed on the page image; 15 needed items are unprinted, 3 of them with a named source not held.",
   "items": [
     {
       "item": "eta, the batch-norm constant in BN(r; delta, nu)",
@@ -136,5 +136,8 @@
       "source": "",
       "where": "Step is given (8 timesteps for the TD+H-CNN, pp. 21-22); the method is not stated."
     }
-  ]
+  ],
+  "page_checked": true,
+  "has_simulation": true,
+  "printed_items": 12
 }

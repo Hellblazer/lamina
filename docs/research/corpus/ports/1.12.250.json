@@ -5,15 +5,15 @@
   "one_line": "Fuzzy ARTMAP classifier of radar emitter pulses; trained on 0.5 percent of pulses, it reaches 91.4 percent accuracy versus 99.6 with full training.",
   "equations_complete": false,
   "state_variables": 3,
-  "missing_total": 6,
-  "missing_constants": 2,
-  "missing_functions_or_kernels": 2,
-  "missing_initial_conditions": 0,
+  "missing_total": 9,
+  "missing_constants": 3,
+  "missing_functions_or_kernels": 3,
+  "missing_initial_conditions": 1,
   "missing_inputs": 2,
   "missing_numerical_procedure": 0,
-  "resolved_by_held": 0,
+  "resolved_by_held": 1,
   "named_source_not_held": 3,
-  "no_source": 3,
+  "no_source": 5,
   "quantitative_target": true,
   "items": [
     {
@@ -63,6 +63,33 @@
       "status": "no_source",
       "source": "none",
       "where": ""
+    },
+    {
+      "item": "Vigilance rho for the Section 3 run (value; only the Section 5 phases give rho values)",
+      "class": "constant",
+      "page": "3",
+      "status": "no_source",
+      "source": "none",
+      "where": "no value on any page for the Section 3 training run; Fig. 3 gives rho = 0.5, 0.7, 0.9 and 0.7 for the unsupervised phase only"
+    },
+    {
+      "item": "ARTMAP map field: label-to-category association and its learning law (prediction of class label from the category)",
+      "class": "function-or-kernel",
+      "page": "2",
+      "status": "no_source",
+      "source": "none",
+      "where": "1.12.254 note: map field learning law not printed on any page; paper text names no map field equation"
+    },
+    {
+      "item": "Initial uncommitted category weights, w = 1 (complement-coded, |w| = 2M)",
+      "class": "initial-condition",
+      "page": "3",
+      "status": "resolved_by_held",
+      "source": "1.12.254 (held) prints initial weights w_ji = 1, uncommitted, as its eqs (1) and (14)",
+      "where": "1.12.254 pp. 5-6"
     }
-  ]
+  ],
+  "page_checked": true,
+  "has_simulation": true,
+  "printed_items": 7
 }

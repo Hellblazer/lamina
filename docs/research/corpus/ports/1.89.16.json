@@ -2,22 +2,25 @@
   "tumbler": "1.89.16",
   "headline": "Table 4 (p. 15) and Fig. 9 (p. 16): FasArt and FasBack fit 1000 noisy samples of the Marriott and Harrison benchmark, with lower test error than PROBART and Fuzzy ARTMAP.",
   "headline_page": "15-16",
+  "page_checked": true,
+  "has_simulation": true,
+  "printed_items": 11,
   "equations_complete": false,
+  "state_variables": 7,
+  "missing_total": 14,
   "missing_constants": 3,
   "missing_functions_or_kernels": 1,
-  "missing_initial_conditions": 1,
-  "missing_inputs": 0,
+  "missing_inputs": 2,
+  "missing_initial_conditions": 2,
   "missing_numerical_procedure": 4,
-  "missing_total": 11,
-  "resolved_by_held": 0,
-  "named_source_not_held": 1,
-  "no_source": 10,
-  "one_line": "FasArt and FasBack are fuzzy-ART neuro-fuzzy identifiers; on a noisy benchmark their test error is lower than PROBART's and Fuzzy ARTMAP's.",
+  "resolved_by_held": 1,
+  "named_source_not_held": 2,
+  "no_source": 11,
   "quantitative_target": true,
-  "state_variables": 7,
+  "one_line": "FasArt and FasBack are fuzzy-ART neuro-fuzzy identifiers; on a noisy benchmark their test error is lower than PROBART's and Fuzzy ARTMAP's.",
   "items": [
     {
-      "item": "Centre learning rate beta^c for the experiments (beta_a = beta_b = 1 is printed, but the note reads it as the Fuzzy ART rate)",
+      "item": "Centre learning rate beta^c for the experiments (beta_a = beta_b = 1 is printed on p. 12; the centre rates are not)",
       "class": "constant",
       "page": 12,
       "status": "no_source",
@@ -25,7 +28,7 @@
       "where": ""
     },
     {
-      "item": "Inter-ART vigilance rho_ab for FasArt and FasBack (used in eq. 7)",
+      "item": "Inter-ART vigilance rho_ab for FasArt and FasBack (used in eq. 7; the value is not printed for these runs)",
       "class": "constant",
       "page": 4,
       "status": "no_source",
@@ -41,15 +44,23 @@
       "where": ""
     },
     {
-      "item": "Defuzzification centre c_km, given only as the point where the F2b rule-1 activation is maximal in dimension m",
+      "item": "Defuzzification centre c_km, given only as the point where the F2b rule-1 activation is maximal in dimension m; the paper cites Wang (1994) for centre-average defuzzification",
       "class": "function-or-kernel",
       "page": 6,
-      "status": "no_source",
-      "source": "",
+      "status": "named_source_not_held",
+      "source": "Wang (1994), centre-average defuzzification; not in the collection",
       "where": ""
     },
     {
-      "item": "Initial values of w_ji, w^c_ji and c_ji for a newly committed unit",
+      "item": "Initial value of w_ji for a newly committed unit (Fuzzy ART convention, w = 1, fast learning with beta = 1)",
+      "class": "initial-condition",
+      "page": 7,
+      "status": "resolved_by_held",
+      "source": "Carpenter, Grossberg and Rosen (1991), Fuzzy ART, 1.12.275",
+      "where": "1.12.275 p. 5 eq. (1); p. 6 eq. (14)"
+    },
+    {
+      "item": "Initial values of w^c_ji and c_ji for a newly committed unit (not stated; the Fuzzy ART value does not cover the shape parameters)",
       "class": "initial-condition",
       "page": 7,
       "status": "no_source",
@@ -100,6 +111,22 @@
       "item": "Tie-breaking rule when two units have equal activation in the winner choice (step 3a)",
       "class": "numerical-procedure",
       "page": 7,
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Sampling distribution of the input points x (p. 12 says 'randomly selected' on [0,1]; the distribution is not printed)",
+      "class": "input",
+      "page": 12,
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Normalisation map that takes inputs and outputs to [0,1] (p. 12 prints the target range, not the map)",
+      "class": "input",
+      "page": 12,
       "status": "no_source",
       "source": "",
       "where": ""

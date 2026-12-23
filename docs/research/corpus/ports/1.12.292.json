@@ -1,60 +1,39 @@
 {
   "tumbler": "1.12.292",
-  "headline": "Table 1 clustering comparison: Fuzzy ART with very large alpha and M_u^a against the original setting (M_u^a = 2M_a) on five UCI data sets, average percent correct and F2 node counts over ten presentation orders.",
-  "headline_page": "Table 1, PDF p. 18",
-  "one_line": "Fuzzy ART choice-order analysis, with one clustering comparison: a very-large-alpha variant against the original on five UCI sets, which the authors say compares favorably.",
-  "equations_complete": false,
+  "headline": "Fuzzy ART choice-order model, eqs (1) to (7): complement-coded input, choice function T_j, vigilance reset, search over nodes, fast learning. Run on any input in [0,1]^M_a against any template set; the claim is the order in which nodes are chosen (Results A to C, rules ABC1 to ABC3a).",
+  "headline_page": "Abstract PDF p. 1; eqs (4) PDF p. 3, (5) to (7) PDF p. 4",
+  "one_line": "The headline is changed from the Table 1 clustering comparison, a secondary computed result, to the choice-order model, which the paper proves rather than simulates. Every needed equation and value is printed on PDF pp. 2 to 4 and 17 to 18; the two unstated steps (choice after a reset, ties) are supplied by the held 1991 Fuzzy ART paper, p. 6.",
+  "equations_complete": true,
   "state_variables": 2,
-  "quantitative_target": true,
-  "missing_total": 5,
-  "missing_constants": 2,
-  "missing_functions_or_kernels": 1,
+  "quantitative_target": false,
+  "missing_total": 2,
+  "missing_constants": 0,
+  "missing_functions_or_kernels": 0,
   "missing_initial_conditions": 0,
-  "missing_inputs": 2,
-  "missing_numerical_procedure": 0,
-  "resolved_by_held": 0,
-  "named_source_not_held": 2,
-  "no_source": 3,
+  "missing_inputs": 0,
+  "missing_numerical_procedure": 2,
+  "resolved_by_held": 2,
+  "named_source_not_held": 0,
+  "no_source": 0,
   "items": [
     {
-      "item": "M_u^a value for the variant (only 'very large' is printed; the paper refers to Carpenter and Gjaja 1994 for the variant)",
-      "class": "constant",
-      "page": "17",
-      "status": "named_source_not_held",
-      "source": "Carpenter and Gjaja 1994 (not in collection)",
-      "where": ""
+      "item": "Choice after a reset: PDF p. 4 says only 'another node in F2 (different from node J) is chosen'; the rule that picks it is not stated",
+      "class": "numerical_procedure",
+      "page": "4",
+      "status": "resolved_by_held",
+      "source": "Carpenter, Grossberg and Rosen 1991, Fuzzy ART (1.12.275): choice is the max of T_j over nodes, the reset node's choice value is set to -1 for the rest of the presentation",
+      "where": "1.12.275 note, eq (5) and PDF p. 6"
     },
     {
-      "item": "F2 node capacity N_a (indexed j = 1 to N_a, no value given)",
-      "class": "constant",
-      "page": "2",
-      "status": "no_source",
-      "source": "none",
-      "where": ""
-    },
-    {
-      "item": "First preprocessing stage F0: transform from raw input to [0,1] (only the output range is printed)",
-      "class": "function-or-kernel",
-      "page": "2",
-      "status": "no_source",
-      "source": "none",
-      "where": ""
-    },
-    {
-      "item": "Input patterns: the training lists of the five UCI data sets (heart, diabetes, wine, ionosphere, sonar); sizes and M_a are printed, values are not",
-      "class": "input",
-      "page": "17",
-      "status": "named_source_not_held",
-      "source": "Murphy and Ada 1994, UCI repository (not in collection)",
-      "where": ""
-    },
-    {
-      "item": "Pattern presentation orders: how the ten orders are generated (seed or random procedure) is not stated",
-      "class": "input",
-      "page": "18",
-      "status": "no_source",
-      "source": "none",
-      "where": ""
+      "item": "Tie between nodes with equal T_j: not stated in 1.12.292",
+      "class": "numerical_procedure",
+      "page": "4",
+      "status": "resolved_by_held",
+      "source": "Carpenter, Grossberg and Rosen 1991, Fuzzy ART (1.12.275): smallest index chosen on ties",
+      "where": "1.12.275 note, eq (5) and PDF p. 6"
     }
-  ]
+  ],
+  "page_checked": true,
+  "has_simulation": false,
+  "printed_items": 11
 }

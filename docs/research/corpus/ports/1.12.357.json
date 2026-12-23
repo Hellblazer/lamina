@@ -1,8 +1,10 @@
 {
   "tumbler": "1.12.357",
   "headline": "Learning run of GridPlaceMap: 30 trials on a rotated copy of one rat trajectory, in which the grid map and then the place map learn hexagonal grid cells at 20, 35 and 50 cm spacing and unimodal place cells (Figure 5 for the learned cells, Figure 8 for grid evolution across trials).",
-  "headline_page": "PDF p. 15 (Figure 5) and PDF p. 21 (Figure 8); setup on PDF p. 12 and p. 14",
-  "one_line": "Two self-organizing maps, grid then place, driven by stripe cells from a virtual rat; 30 trials learn hexagonal grid cells and unimodal place cells.",
+  "headline_page": "PDF p. 15 (Figure 5, 35 cm scale only) and PDF p. 21 (Figure 8, 20 and 50 cm scales); setup on PDF p. 12 and p. 14; abstract on PDF p. 3",
+  "page_checked": true,
+  "has_simulation": true,
+  "printed_items": 35,
   "equations_complete": true,
   "state_variables": 5,
   "quantitative_target": true,
@@ -10,11 +12,12 @@
   "missing_functions_or_kernels": 0,
   "missing_initial_conditions": 1,
   "missing_inputs": 2,
-  "missing_numerical_procedure": 1,
-  "missing_total": 5,
+  "missing_numerical_procedure": 2,
+  "missing_total": 6,
   "resolved_by_held": 0,
   "named_source_not_held": 1,
-  "no_source": 4,
+  "no_source": 5,
+  "one_line": "Two self-organizing maps, grid then place, driven by stripe cells from a virtual rat; 30 trials learn hexagonal grid cells and unimodal place cells.",
   "items": [
     {
       "item": "Random-rotation range applied to each trial's trajectory: the paper says each trial rotates the trajectory by 'a random angle' and gives no range",
@@ -50,6 +53,14 @@
     },
     {
       "item": "Rule for bounding trajectory excursions beyond the environment limits: the paper says only 'bounded by the environment limits'",
+      "class": "numerical-procedure",
+      "page": 14,
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Integration method for the shunting and learning ODEs (Eqs 2, 5, 8, 11, 13): the paper gives only 'the time step of numerical integration' (2 ms) and names no scheme (Euler, Runge-Kutta or other)",
       "class": "numerical-procedure",
       "page": 14,
       "status": "no_source",

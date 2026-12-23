@@ -1,34 +1,143 @@
 {
-  "tumbler": "1.12.499",
-  "headline": "Nine-case Brown and Denney (2007) two-object and one-object cueing reaction-time simulation (Fig. 3)",
-  "headline_page": "PDF p. 9",
-  "one_line": "A dARTSCAN shroud-and-transient circuit for object-based spatial attention; the headline simulation reproduces the reaction-time ordering of nine Brown and Denney cueing cases.",
-  "equations_complete": true,
-  "state_variables": 8,
-  "missing_constants": 5,
-  "missing_functions_or_kernels": 1,
-  "missing_initial_conditions": 1,
-  "missing_inputs": 3,
-  "missing_numerical_procedure": 4,
-  "missing_total": 14,
-  "resolved_by_held": 0,
-  "named_source_not_held": 1,
-  "no_source": 13,
-  "quantitative_target": true,
-  "items": [
-    {"item": "Membrane constants C_m, gamma_leak, E_excite, E_inhib (Eqs. 1 to 3)", "class": "constant", "page": "28", "status": "no_source", "source": "", "where": "p. 28 prints these as symbols with no values"},
-    {"item": "Gaussian width sigma and hemifield and meridian constants sigma_LR, sigma_C, W_LR, W_C, V_M (Eqs. 5 to 13)", "class": "constant", "page": "29-30", "status": "no_source", "source": "", "where": "pp. 29-30 give symbols with no values of their own; each chi call prints its own values"},
-    {"item": "Radial compression coefficient alpha, step count m and matrix size k (A.1)", "class": "constant", "page": "28", "status": "no_source", "source": "", "where": "p. 28: alpha has no value; m and k are not given"},
-    {"item": "Cubic interpolation used in the A.1 resampling", "class": "numerical-procedure", "page": "28", "status": "named_source_not_held", "source": "", "where": "A.1 cites Press (1992); no Press entry in titles.tsv or aliases.tsv"},
-    {"item": "RT threshold on integrated object-shroud activity", "class": "constant", "page": "14", "status": "no_source", "source": "", "where": "Section 5.9: 'chosen for best fit in the 2Val condition'; value not stated"},
-    {"item": "Constant motor delay added to the RT", "class": "constant", "page": "14", "status": "no_source", "source": "", "where": "Section 5.9: constant delay, no value printed"},
-    {"item": "Zero-denominator rule for the contrast ratio in Eq. 31", "class": "function-or-kernel", "page": "32", "status": "no_source", "source": "", "where": "Eq. 31 divides by X+(t0); no rule for zero is stated"},
-    {"item": "Absolute size, eccentricity and array size of the two rectangles", "class": "input", "page": "15", "status": "no_source", "source": "", "where": "Section 6.1 gives equal size and equal distance from fixation only; Fig. 3 page view gives no numbers"},
-    {"item": "Durations of prime, cue, ISI and target presentation", "class": "input", "page": "9", "status": "no_source", "source": "", "where": "Fig. 3 page view shows the four columns without durations"},
-    {"item": "Stimulus luminance or contrast relative to the background", "class": "input", "page": "13", "status": "no_source", "source": "", "where": "Section 5.6: only brighter-than-background stimuli simulated; no values"},
-    {"item": "Initial activities of all layers and initial habituative gate values y^S, y^O, y^A", "class": "initial-condition", "page": "32-34", "status": "no_source", "source": "", "where": "Not stated in the note's sections on the shroud layers or the gates"},
-    {"item": "Integration method and time step for the rate equations", "class": "numerical-procedure", "page": "14, 28-34", "status": "no_source", "source": "", "where": "Not stated in the note's Parameters or Numerical method section"},
-    {"item": "Equilibrium solution method for the equations 'solved at equilibrium' (Eqs. 1, 14, 15, 26)", "class": "numerical-procedure", "page": "28, 30, 31", "status": "no_source", "source": "", "where": "Text says solved at equilibrium; the reaching method is not stated"},
-    {"item": "Simulation run length", "class": "numerical-procedure", "page": "14", "status": "no_source", "source": "", "where": "Section 5.9 reads RT at threshold crossing; no run length stated"}
-  ]
+ "tumbler": "1.12.499",
+ "headline": "Nine-case Brown and Denney (2007) two-object and one-object cueing reaction-time simulation (Fig. 3)",
+ "headline_page": "PDF p. 9",
+ "page_checked": true,
+ "has_simulation": true,
+ "one_line": "Headline is the Fig. 3 nine-case RT simulation, as in the current result. 15 needed items are not printed (12 no_source, 3 named_source_not_held, none resolved by held sources); 25 needed groups are printed. Membrane constants (Eqs. 1-3) are not counted: Eqs. 14-15 and the printed equilibria carry none. Eq. 6 sign and Eq. 8 comma are printed typos, not missing values.",
+ "equations_complete": true,
+ "state_variables": 8,
+ "printed_items": 25,
+ "missing_total": 15,
+ "missing_constants": 5,
+ "missing_functions_or_kernels": 1,
+ "missing_initial_conditions": 1,
+ "missing_inputs": 3,
+ "missing_numerical_procedure": 5,
+ "resolved_by_held": 0,
+ "named_source_not_held": 3,
+ "no_source": 12,
+ "quantitative_target": true,
+ "items": [
+  {
+   "item": "RT threshold on integrated object-shroud activity",
+   "class": "constant",
+   "page": "14",
+   "status": "no_source",
+   "source": "",
+   "where": "Sec. 5.9: 'chosen for best fit in the 2Val condition'; no value. Fazl 2009 (1.12.392) also prints no numerical RT criterion."
+  },
+  {
+   "item": "Constant motor delay added to RT",
+   "class": "constant",
+   "page": "14",
+   "status": "no_source",
+   "source": "",
+   "where": "Sec. 5.9: 'constant delay between detection and motor output'; no value."
+  },
+  {
+   "item": "Regions of interest whose object-shroud activity is integrated for RT, and the integration operator and start time",
+   "class": "numerical-procedure",
+   "page": "14",
+   "status": "no_source",
+   "source": "",
+   "where": "Sec. 5.9 says 'regions of interest important for the experimental display'; the cells are not given."
+  },
+  {
+   "item": "Meridian position V_M (Eqs. 8, 13)",
+   "class": "constant",
+   "page": "29-30",
+   "status": "no_source",
+   "source": "",
+   "where": "Symbol only. Eq. 8 splits the hemifields at 63 | 64, which bounds V_M to one column but does not fix it."
+  },
+  {
+   "item": "Radial compression coefficient alpha (A.1)",
+   "class": "constant",
+   "page": "28",
+   "status": "no_source",
+   "source": "",
+   "where": "Symbol only, no value. The Fazl 2009 log-polar constants (b = 7, a = 0.3) belong to a different map and are not taken over here."
+  },
+  {
+   "item": "Step count 2m and matrix size k in the A.1 resampling",
+   "class": "constant",
+   "page": "28",
+   "status": "no_source",
+   "source": "",
+   "where": "Not given."
+  },
+  {
+   "item": "Cubic interpolation in the A.1 resampling",
+   "class": "numerical-procedure",
+   "page": "28",
+   "status": "named_source_not_held",
+   "source": "Press (1992)",
+   "where": "Cited; no Press entry in pipeline/titles.tsv or aliases.tsv."
+  },
+  {
+   "item": "Absolute size, eccentricity and array size of the two rectangles",
+   "class": "input",
+   "page": "15",
+   "status": "named_source_not_held",
+   "source": "Brown and Denney (2007)",
+   "where": "Sec. 6.1: one version has 'the same geometry' as Brown and Denney (2007). No pixel values printed; Fig. 3 gives positions only. Brown and Denney not held."
+  },
+  {
+   "item": "Durations of prime, cue, ISI and target",
+   "class": "input",
+   "page": "9, 15",
+   "status": "named_source_not_held",
+   "source": "Brown and Denney (2007)",
+   "where": "Fig. 3 shows four columns with no durations. Sec. 6.1 names Brown and Denney (2007) for the four-state paradigm. Not held."
+  },
+  {
+   "item": "Stimulus luminance relative to background (amplitude of I_C)",
+   "class": "input",
+   "page": "13",
+   "status": "no_source",
+   "source": "",
+   "where": "Sec. 5.6: only brighter-than-background stimuli are simulated; no values."
+  },
+  {
+   "item": "Rule for X+(t0) = 0 in the contrast ratio (Eq. 31)",
+   "class": "function-or-kernel",
+   "page": "32",
+   "status": "no_source",
+   "source": "",
+   "where": "Eq. 31 divides by X+(t0), which is zero on a uniform background under Eq. 14 with equal E and D. No rule stated."
+  },
+  {
+   "item": "Initial activities of all layers and initial habituative gate values y^S, y^O, y^A",
+   "class": "initial-condition",
+   "page": "32-34",
+   "status": "no_source",
+   "source": "",
+   "where": "Not stated."
+  },
+  {
+   "item": "Integration scheme and time step for the rate equations (Eqs. 21, 29, 30, 33, 37-39)",
+   "class": "numerical-procedure",
+   "page": "14, 28-34",
+   "status": "no_source",
+   "source": "",
+   "where": "Not stated. Fazl 2009 (1.12.392) also prints no scheme or step."
+  },
+  {
+   "item": "Duration of one simulation time step in ms (converts threshold-crossing time to RT)",
+   "class": "numerical-procedure",
+   "page": "14, 32",
+   "status": "no_source",
+   "source": "",
+   "where": "Eq. 30 uses a window of n = 30 time steps and Fig. 3 reports RT in ms; no conversion is printed."
+  },
+  {
+   "item": "Solver and convergence tolerance for the equilibrium of Eq. 26",
+   "class": "numerical-procedure",
+   "page": "31",
+   "status": "no_source",
+   "source": "",
+   "where": "Text says Eq. 26 is 'solved at equilibrium'; the method and tolerance are not stated."
+  }
+ ]
 }

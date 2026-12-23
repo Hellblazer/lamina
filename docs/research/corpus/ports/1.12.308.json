@@ -1,31 +1,119 @@
 {
   "tumbler": "1.12.308",
-  "headline": "Gierer-Meinhardt Hydra head-regeneration activator-inhibitor pair (eqs on PDF p. 12), compared term by term with shunting networks in Table 17.1 (p. 10); its headline figure, Figure 17.3 (PDF p. 12), shows a contrast-enhanced morphogen gradient, and the chapter reports no simulation output.",
+  "headline": "Gierer-Meinhardt activator-inhibitor pair: the two reaction-diffusion equations on PDF p. 12, which the chapter defines and compares term by term with shunting networks (Table 17.1, p. 10). The chapter runs no simulation and analyses the pair only in prose. Figure 17.3 (p. 12) is a hand schematic of an initial and a final gradient, not simulation output.",
   "headline_page": "12",
+  "has_simulation": false,
+  "page_checked": true,
+  "printed_items": 4,
   "equations_complete": false,
-  "missing_total": 11,
+  "missing_total": 12,
   "resolved_by_held": 0,
-  "named_source_not_held": 8,
-  "no_source": 3,
+  "named_source_not_held": 7,
+  "no_source": 5,
   "missing_constants": 6,
   "missing_functions_or_kernels": 2,
   "missing_inputs": 1,
   "missing_initial_conditions": 1,
-  "missing_numerical_procedure": 1,
+  "missing_numerical_procedure": 2,
   "state_variables": 2,
   "quantitative_target": false,
-  "one_line": "Book chapter arguing shunting-network memory laws govern Hydra patterning; it prints no simulation, only a contrast-enhanced gradient figure.",
+  "one_line": "Book chapter defining a Gierer-Meinhardt activator-inhibitor pair in prose and two printed PDEs (p. 12). No simulation is reported; the constants, both signal functions, the input profile, the initial conditions and the whole numerical procedure are unprinted, so the pair is not buildable from the chapter.",
   "items": [
-    {"item": "A_x, decay rate of activator x", "class": "constant", "page": 12, "status": "named_source_not_held", "source": "Gierer and Meinhardt 1972 (not in collection); held 1.12.326 prints the same decay symbol A with no value", "where": null},
-    {"item": "A_y, decay rate of inhibitor y", "class": "constant", "page": 12, "status": "named_source_not_held", "source": "Gierer and Meinhardt 1972 (not in collection); held 1.12.326 prints A-hat with no value", "where": null},
-    {"item": "B_x(w), activator source coefficient as a function of position", "class": "constant", "page": 12, "status": "named_source_not_held", "source": "Gierer and Meinhardt 1972 (not in collection); held 1.12.326 prints B(w) with no value or form", "where": null},
-    {"item": "B_y(w), inhibitor source coefficient as a function of position", "class": "constant", "page": 12, "status": "named_source_not_held", "source": "Gierer and Meinhardt 1972 (not in collection); held 1.12.326 prints B-hat(w) with no value or form", "where": null},
-    {"item": "D_x, diffusion constant of x", "class": "constant", "page": 12, "status": "named_source_not_held", "source": "Gierer and Meinhardt 1972 (not in collection); held 1.12.326 names D_x as a diffusion coefficient with no value", "where": null},
-    {"item": "D_y, diffusion constant of y (text says D_y > D_x, no value)", "class": "constant", "page": 12, "status": "named_source_not_held", "source": "Gierer and Meinhardt 1972 (not in collection); held 1.12.326 names D_y with no value", "where": null},
-    {"item": "f(x), positive-feedback signal of the activator (text: faster than linear, sigmoid if suitable; no printed form)", "class": "function-or-kernel", "page": 12, "status": "named_source_not_held", "source": "Gierer and Meinhardt 1972 (not in collection); held 1.12.326 gives a hybrid signal shape with transition level D but not this f", "where": null},
-    {"item": "g(x), activator-driven input to the inhibitor (no printed form)", "class": "function-or-kernel", "page": 12, "status": "named_source_not_held", "source": "Gierer and Meinhardt 1972 (not in collection); no held note prints g", "where": null},
-    {"item": "I(w), morphogen input profile (text names it as the source, no profile given)", "class": "input", "page": 12, "status": "no_source", "source": null, "where": null},
-    {"item": "Initial conditions x(w,0) and y(w,0)", "class": "initial-condition", "page": null, "status": "no_source", "source": null, "where": null},
-    {"item": "Numerical procedure: integration method, step, spatial grid and discretization of the diffusion term, run length, stopping rule", "class": "numerical-procedure", "page": null, "status": "no_source", "source": null, "where": null}
+    {
+      "item": "A_x, decay rate of activator x",
+      "class": "constant",
+      "page": 12,
+      "status": "named_source_not_held",
+      "source": "Gierer and Meinhardt 1972 (named on p. 12; not in collection)",
+      "where": null
+    },
+    {
+      "item": "A_y, decay rate of inhibitor y",
+      "class": "constant",
+      "page": 12,
+      "status": "named_source_not_held",
+      "source": "Gierer and Meinhardt 1972 (named on p. 12; not in collection)",
+      "where": null
+    },
+    {
+      "item": "B_x(w), activator source coefficient as a function of position",
+      "class": "constant",
+      "page": 12,
+      "status": "named_source_not_held",
+      "source": "Gierer and Meinhardt 1972 (named on p. 12; not in collection)",
+      "where": null
+    },
+    {
+      "item": "B_y(w), inhibitor source coefficient as a function of position",
+      "class": "constant",
+      "page": 12,
+      "status": "named_source_not_held",
+      "source": "Gierer and Meinhardt 1972 (named on p. 12; not in collection)",
+      "where": null
+    },
+    {
+      "item": "D_x, diffusion constant of x",
+      "class": "constant",
+      "page": 12,
+      "status": "named_source_not_held",
+      "source": "Gierer and Meinhardt 1972 (named on p. 12; not in collection)",
+      "where": "p. 12 gives only D_x < D_y in prose"
+    },
+    {
+      "item": "D_y, diffusion constant of y",
+      "class": "constant",
+      "page": 12,
+      "status": "named_source_not_held",
+      "source": "Gierer and Meinhardt 1972 (named on p. 12; not in collection)",
+      "where": "p. 12 gives only D_y > D_x in prose"
+    },
+    {
+      "item": "f(x), faster-than-linear positive-feedback signal of the activator",
+      "class": "function-or-kernel",
+      "page": 12,
+      "status": "no_source",
+      "source": "Named as a signal 'cf. Figure 1.7'. Figure 1.7 is in the book's chapter 1 (1.12.378, held) but that note prints only two normalisation formulas and states the sigmoid signal 'in prose with no formula'. p. 13 says f would be sigmoid only if suitable; no form is printed.",
+      "where": null
+    },
+    {
+      "item": "g(x), activator-driven input to the inhibitor",
+      "class": "function-or-kernel",
+      "page": 12,
+      "status": "no_source",
+      "source": "No form printed and no source named for it.",
+      "where": null
+    },
+    {
+      "item": "I(w), morphogen input profile",
+      "class": "input",
+      "page": 12,
+      "status": "no_source",
+      "source": "Named as the morphogen source; no profile, amplitude or extent is given and no source is named for one.",
+      "where": null
+    },
+    {
+      "item": "Initial conditions x(w,0) and y(w,0)",
+      "class": "initial-condition",
+      "page": 12,
+      "status": "named_source_not_held",
+      "source": "Only qualitative: a slight activator peak near section 1 of 1234. The chapter attributes the conditions to Gierer and Meinhardt 1972 (not in collection).",
+      "where": null
+    },
+    {
+      "item": "Numerical procedure: integration method, time step, spatial grid and discretisation, run length or equilibrium rule, stopping rule",
+      "class": "numerical-procedure",
+      "page": null,
+      "status": "no_source",
+      "source": "The chapter reports no simulation and names no numerical method.",
+      "where": null
+    },
+    {
+      "item": "Spatial domain extent and boundary conditions in w",
+      "class": "numerical-procedure",
+      "page": null,
+      "status": "no_source",
+      "source": "Not stated anywhere in the chapter.",
+      "where": null
+    }
   ]
 }

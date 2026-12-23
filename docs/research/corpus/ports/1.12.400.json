@@ -1,20 +1,23 @@
 {
   "tumbler": "1.12.400",
-  "headline": "Section 3.1 motivated choice experiment: under hunger and thirst the animat learns different routes to one goal, shown in Figure 26 as conditioned reinforcement and incentive over eleven trials (thirst conditioned reinforcement zero until trial 5, about 2.8 at trial 7).",
-  "headline_page": "PDF pp. 56 to 64; Figure 26 on p. 63, caption p. 64",
-  "one_line": "Neural controller for a simulated animat in a 3D plus-maze; its motivated choice run shows hunger and thirst learning different routes to one goal.",
+  "headline": "Section 3.1 motivated choice experiment: under hunger and thirst the animat learns different routes to one goal. The first results figure is Figure 22 (trajectories and chunks for the first trial, p. 57); the quantitative curves are Figure 26 (conditioned reinforcement and incentive over eleven trials; total thirst CR is zero until trial 5 and about 2.8 at trial 7).",
+  "headline_page": "PDF pp. 56 to 64; Figure 22 on p. 57; Figure 26 on p. 63, caption p. 64",
+  "one_line": "Neural controller for a simulated animat in a 3D plus-maze; the motivated choice run (Section 3.1) shows hunger and thirst learning different routes to one goal. Two items from the earlier list are printed and removed: the LTM rate (eqs 62 and 65 give eta = 1 on p. 89, which conflicts with the word 'slow' on p. 56) and the post-drop approach speed (p. 74 gives the speed levels 210, 175, 140 and the one-level drop rule). printed_items counts only those two; the rest of the needed inventory was not re-enumerated.",
   "equations_complete": false,
   "state_variables": 7,
   "quantitative_target": true,
-  "missing_constants": 8,
+  "has_simulation": true,
+  "page_checked": true,
+  "printed_items": 2,
+  "missing_total": 17,
+  "missing_constants": 6,
   "missing_functions_or_kernels": 7,
   "missing_initial_conditions": 1,
   "missing_inputs": 2,
   "missing_numerical_procedure": 1,
-  "missing_total": 19,
   "resolved_by_held": 0,
   "named_source_not_held": 10,
-  "no_source": 9,
+  "no_source": 7,
   "items": [
     {
       "item": "Membrane constants C_m, gamma_leak, A, B and E in eqs (1) to (4)",
@@ -65,28 +68,12 @@
       "where": ""
     },
     {
-      "item": "Slow long-term memory learning rate used in the Section 3.1 trials",
-      "class": "constant",
-      "page": "56 to 62",
-      "status": "no_source",
-      "source": "",
-      "where": "Text says the rate is slow and gives no value."
-    },
-    {
       "item": "ERG noise amplitude",
       "class": "constant",
       "page": "40 to 41, 100",
       "status": "named_source_not_held",
       "source": "Gaudiano and Grossberg 1991 (not in the collection); Pribe, Grossberg and Cohen 1997 (1.12.410) and Grossberg, Pribe and Cohen 1997 (1.12.411)",
       "where": "Neither Pribe note gives an ERG noise amplitude."
-    },
-    {
-      "item": "Speed after the first DV_M drop at 750 units",
-      "class": "constant",
-      "page": "74 to 75",
-      "status": "no_source",
-      "source": "",
-      "where": "p. 74 does not say which speed the first drop gives; p. 75 gives 140 units per step as the slow speed without linking it to this drop."
     },
     {
       "item": "DODOG vector-to-map transform for the motor memory",

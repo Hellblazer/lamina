@@ -2,26 +2,29 @@
   "tumbler": "1.12.476",
   "headline": "Figure 5 (PDF p. 15): inward illusory-contour completion across a 5-position gap between two 3-position flankers in the spiking sLAMINART layer 2/3 network, with no outward spread",
   "headline_page": "15",
-  "equations_complete": false,
-  "missing_total": 11,
+  "page_checked": true,
+  "has_simulation": true,
+  "equations_complete": true,
+  "state_variables": 5,
+  "missing_total": 10,
+  "printed_items": 33,
   "resolved_by_held": 0,
-  "named_source_not_held": 5,
-  "no_source": 6,
+  "named_source_not_held": 6,
+  "no_source": 4,
   "missing_constants": 6,
-  "missing_functions_or_kernels": 1,
+  "missing_functions_or_kernels": 0,
   "missing_inputs": 1,
   "missing_initial_conditions": 1,
   "missing_numerical_procedure": 2,
-  "state_variables": 5,
   "quantitative_target": true,
-  "one_line": "Spiking sLAMINART layer 2/3 network of Hodgkin-Huxley cells; its headline simulation shows illusory contours forming inward across a gap between two flankers, not outward.",
+  "one_line": "Spiking sLAMINART layer 2/3 network of Hodgkin-Huxley cells; Figure 5 shows inward completion across a 5-position gap with no outward spread. All 17 equations are printed, but eq 13 as printed has a positive exponent (the kernel grows with distance; the Gaussian sign is the evident intent). Ten needed items are not printed: six cite sources not in the collection, four have no source.",
   "items": [
     {
-      "item": "g_K, maximal K+ conductance of the HH channel term (eq 3); not printed in Tables 3 or 4",
+      "item": "g_K, maximal K+ conductance of the HH channel term (eq 3); not printed in Tables 3 or 4 (Table 4 prints only g_leak)",
       "class": "constant",
       "page": "27",
       "status": "named_source_not_held",
-      "source": "Hodgkin and Huxley 1952 (cell dynamics, named on p. 26; not held)",
+      "source": "Hodgkin and Huxley 1952 (named p. 27; not in collection)",
       "where": ""
     },
     {
@@ -29,15 +32,15 @@
       "class": "constant",
       "page": "27",
       "status": "named_source_not_held",
-      "source": "Hodgkin and Huxley 1952 (not held)",
+      "source": "Hodgkin and Huxley 1952 (not in collection)",
       "where": ""
     },
     {
-      "item": "E_K, K+ reversal potential (eq 3); p. 27 points to Tables 3 and 4, which print neither E_K nor E_Na",
+      "item": "E_K, K+ reversal potential (eq 3); p. 27 points to Tables 3 and 4, which print E_leak only (Table 4, -60 mV), not E_K",
       "class": "constant",
       "page": "27",
       "status": "named_source_not_held",
-      "source": "Hodgkin and Huxley 1952 (not held)",
+      "source": "Hodgkin and Huxley 1952 (not in collection)",
       "where": ""
     },
     {
@@ -45,35 +48,27 @@
       "class": "constant",
       "page": "27",
       "status": "named_source_not_held",
-      "source": "Hodgkin and Huxley 1952 (not held)",
+      "source": "Hodgkin and Huxley 1952 (not in collection)",
       "where": ""
     },
     {
-      "item": "p, normalising constant of the double-exponential conductance (eq 10); set so g lies in [0, 1], value not printed",
+      "item": "p, normalising constant of the double-exponential conductance (eq 10); the text sets p so g lies in [0, 1], which fixes it from the printed form, but no value is printed",
       "class": "constant",
       "page": "29",
       "status": "named_source_not_held",
-      "source": "Köhn and Wörgötter 1998, cited for double-exponential synapses (not held)",
+      "source": "Köhn and Wörgötter 1998, cited for the double-exponential form (not in collection)",
       "where": ""
     },
     {
-      "item": "Horizontal delay between neighbouring hypercolumns: eq 14 gives 4 ms, Methods give 3 ms; the paper does not reconcile them",
+      "item": "Horizontal delay between neighbouring hypercolumns: eq 14 gives 4 ms at |i-m| = 1, the Methods (p. 33) give 3 ms; the paper does not reconcile them",
       "class": "constant",
       "page": "30",
       "status": "no_source",
       "source": "",
-      "where": ""
+      "where": "p. 33 (Methods, 1 mm hypercolumn at 0.3 m/s)"
     },
     {
-      "item": "Horizontal weight of the Left and Right interneuron dendrite input: eq 16 sums over m = i-3 to i-1 and gives no weight; 'half-Gaussian' appears only in prose",
-      "class": "function-or-kernel",
-      "page": "31",
-      "status": "no_source",
-      "source": "",
-      "where": ""
-    },
-    {
-      "item": "Amplitude of the small dendritic noise added for the outward-spread check beside Figure 5",
+      "item": "Amplitude of the small dendritic noise added in layer 2/3 for the outward-spread check beside Figure 5",
       "class": "input",
       "page": "15",
       "status": "no_source",
@@ -81,7 +76,7 @@
       "where": ""
     },
     {
-      "item": "Initial state of V, m, n, h and the synaptic conductances; the first 500 ms are discarded as a transient but no start state is printed",
+      "item": "Initial state of V, m, n, h and the synaptic conductances; the first transient is discarded but no start state is printed (p. 28 sets n + h = 0.84 for the phase-plane figure only)",
       "class": "initial-condition",
       "page": "15",
       "status": "no_source",
@@ -89,15 +84,15 @@
       "where": ""
     },
     {
-      "item": "Integration method and tolerance; the paper names KInNeSS (Versace et al. 2008) as simulator and no solver",
+      "item": "Integration method and tolerance; KInNeSS (Versace et al. 2008) is named as the simulator, and no solver is named",
       "class": "numerical-procedure",
       "page": "33",
-      "status": "no_source",
-      "source": "",
+      "status": "named_source_not_held",
+      "source": "KInNeSS, Versace et al. 2008 (named p. 33; not in collection)",
       "where": ""
     },
     {
-      "item": "Time step for Figure 5: 0.05, 0.02 or 0.01 ms is printed, but not which one Figure 5 used",
+      "item": "Time step for Figure 5: 0.05, 0.02 or 0.01 ms is printed as the set used, but not which one Figure 5 used",
       "class": "numerical-procedure",
       "page": "33",
       "status": "no_source",

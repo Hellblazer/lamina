@@ -2,27 +2,30 @@
   "tumbler": "1.12.249",
   "headline": "Table 1 part A: recognition errors out of 100 for five similar phoneme words under input noise (sigma 0.1 to 1.0), ARTMAP-DS against fuzzy ARTMAP.",
   "headline_page": "PDF p. 5",
-  "one_line": "ARTMAP-DS extends fuzzy ARTMAP by discounting shared features to tell similar noisy inputs apart; its headline simulation shows fewer recognition errors.",
+  "one_line": "ARTMAP-DS extends fuzzy ARTMAP by discounting shared features to tell similar noisy inputs apart. Its headline simulation (Table 1 part A, p. 5) has its operating constants and noise model printed, but the baseline vigilance, epsilon, M, the phoneme feature encoding and the noise seed are not, and the learning laws come from Fuzzy ART and ARTMAP.",
   "equations_complete": false,
   "state_variables": 7,
-  "missing_total": 10,
-  "resolved_by_held": 2,
+  "missing_total": 8,
+  "resolved_by_held": 3,
   "named_source_not_held": 1,
-  "no_source": 7,
-  "missing_constants": 5,
-  "missing_functions_or_kernels": 0,
-  "missing_initial_conditions": 0,
+  "no_source": 4,
+  "missing_constants": 3,
+  "missing_functions_or_kernels": 2,
+  "missing_initial_conditions": 1,
   "missing_inputs": 1,
-  "missing_numerical_procedure": 2,
+  "missing_numerical_procedure": 1,
   "quantitative_target": true,
+  "page_checked": true,
+  "has_simulation": true,
+  "printed_items": 21,
   "items": [
     {
-      "item": "baseline ART_a vigilance rho-bar",
+      "item": "baseline ART_a vigilance rho-bar (reset at the start of each input during learning)",
       "class": "constant",
       "page": "2",
       "status": "no_source",
       "source": null,
-      "where": "Symbol only on p. 2; no value on any page, and the paper names no source for it. Fuzzy ARTMAP (1.12.254) also prints no rho_a value on any page."
+      "where": "Symbol only on p. 2 (rho-bar at the start of each input presentation). No value on any of the six pages. Not named as a source. Fuzzy ARTMAP (1.12.254) prints no rho_a value either. Needed for learning, so it affects the trained templates."
     },
     {
       "item": "epsilon in the match-tracking increment",
@@ -30,71 +33,55 @@
       "page": "3",
       "status": "no_source",
       "source": null,
-      "where": "Described as vanishingly small on p. 3; no value on any page and no source named."
+      "where": "Page 3 says epsilon is vanishingly small. No value on any page; no source named. Used only in learning (match tracking), so it matters for the trained network."
     },
     {
-      "item": "M, input size (length of the input vector)",
+      "item": "M, input size (length of a, so 2M in the complement-coded input)",
       "class": "constant",
       "page": "2",
       "status": "no_source",
       "source": null,
-      "where": "Defined as a symbol on p. 2; no value printed on any page. The paper names no source."
+      "where": "Symbol only on p. 2. The number of features per input is set by the phoneme encoding (item 4), which is not printed, so M is not printed either. Used in the Table 2 renormalization to |x(init)| = M."
     },
     {
-      "item": "L, length of the class vector",
-      "class": "constant",
-      "page": "2",
-      "status": "no_source",
-      "source": null,
-      "where": "Defined as a symbol on p. 2; no value printed on any page. The paper names no source."
-    },
-    {
-      "item": "N, number of F2 category nodes",
-      "class": "constant",
-      "page": "2",
-      "status": "no_source",
-      "source": null,
-      "where": "Defined as a symbol on p. 2; no value printed on any page. The paper names no source."
-    },
-    {
-      "item": "per-phoneme feature encoding of the five words (input vector for STAR, STARK, STIR, SHARK, SHIRK)",
+      "item": "per-phoneme feature encoding (the input vector for each phoneme, and so for each word)",
       "class": "input",
-      "page": "4 to 5",
+      "page": "4 to 6",
       "status": "named_source_not_held",
-      "source": "1.12.326 Grossberg (1978), cited in the paper for primacy gradient input",
-      "where": "The paper gives phoneme strings and the primacy gradient (p. 4) and a separate F2 node per input (p. 5), but no per-phoneme encoding. The 1.12.326 note covers STM and LTM network theory and developmental examples and shows no phoneme encoding."
+      "source": "Grossberg (1978), cited on p. 4 for the primacy gradient. The held 1978 Grossberg item, 1.12.326, is a different chapter ('Communication, memory, and development'); the cited 'A theory of human memory' (Progress in Theoretical Biology 5) is not in the collection.",
+      "where": "Page 4 prints the primacy-gradient amplitude 0.5^(n-1) for the nth phoneme and page 6 prints the word transcriptions, but no vector of features per phoneme. The paper refers to F1 registering S, T, R as features, without a table of them."
     },
     {
-      "item": "ART_a template learning law (fast learning, beta = 1)",
+      "item": "ART_a template learning law (fast learning, beta = 1) and the ART_a weight update",
       "class": "equation",
-      "page": "3",
+      "page": "2 to 3",
       "status": "resolved_by_held",
-      "source": "1.12.275 Carpenter, Grossberg, Rosen (1991), Fuzzy ART; reached via 1.12.254 Fuzzy ARTMAP, which the paper names for its training",
-      "where": "1.12.275 eq (8) p. 6 (general beta law), eq (23) p. 8 and eq (37) p. 9 (w_j(new) = I and w_j(old), fast learning). The 1.12.254 note says its own learning equations are cited to Fuzzy ART and are not printed in it."
+      "source": "1.12.275 Carpenter, Grossberg, Rosen (1991), Fuzzy ART, eq (8): w_j(new) = beta (I and w_j(old)) + (1 - beta) w_j(old), with beta = 1 for fast learning. Reached through 1.12.254, which this paper follows for training.",
+      "where": "Page 2 says 'With fast learning' and page 3 says training is identical to fuzzy ARTMAP. The learning rule and beta value are not printed here."
     },
     {
-      "item": "map-field weight learning law (outstar)",
+      "item": "map-field weight learning law (outstar) for the map field F^ab",
       "class": "equation",
-      "page": "2",
+      "page": "2 to 3",
       "status": "resolved_by_held",
-      "source": "1.12.315 Carpenter, Grossberg, Reynolds (1991), ARTMAP; reached via 1.12.254 Fuzzy ARTMAP, which cites it for ARTMAP and match tracking",
-      "where": "1.12.315 eq (35) p. 19, outstar dw_jk/dt = y^a_j (x_k - w_jk), with initial weights 1 at eq (31) p. 18. The 1.12.254 note says its map-field law is not printed. The link is two hops: this paper names fuzzy ARTMAP, and fuzzy ARTMAP names ARTMAP 1991."
+      "source": "1.12.315 Carpenter, Grossberg, Reynolds (1991), ARTMAP, eq (35): dw_jk/dt = y_j (x_k - w_jk), in the fast-learning form. Cited by 1.12.254.",
+      "where": "Page 2 prints only the first activation, w^ab_J set equal to x^ab. The later update for a committed node is not printed here."
     },
     {
-      "item": "stopping rule for the clear-winner loop (run length per test input)",
+      "item": "initial F2 weights of uncommitted nodes (w_ji = 1, so |w_j| = 2M)",
+      "class": "initial_condition",
+      "page": "2 to 3",
+      "status": "resolved_by_held",
+      "source": "1.12.275 Fuzzy ART, eq (14): w_j1 = ... = w_j,2M = 1 for an uncommitted node.",
+      "where": "Not printed in this paper. Fuzzy ARTMAP training is identical per page 3, so the held Fuzzy ART value applies."
+    },
+    {
+      "item": "random seed and generator for the Gaussian input noise and the trial order",
       "class": "numerical-procedure",
-      "page": "4",
+      "page": "5 to 6",
       "status": "no_source",
       "source": null,
-      "where": "The text says the loop repeats until a clear winner emerges (p. 4). No iteration limit is printed on any page, and no source is named."
-    },
-    {
-      "item": "integration method and step (none stated; the model is iterated contrast enhancement and renormalization with no time step)",
-      "class": "numerical-procedure",
-      "page": "all pages",
-      "status": "no_source",
-      "source": null,
-      "where": "No integration method or step size is printed on any page. The paper names no source for either."
+      "where": "Page 5 prints the noise model, sigma values, and 20 or 10 trials per word. No seed, generator, or trial order is named. The seed does not change the model, but it changes the exact error counts, so it is counted."
     }
   ]
 }

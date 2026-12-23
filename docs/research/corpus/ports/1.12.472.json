@@ -2,22 +2,25 @@
   "tumbler": "1.12.472",
   "headline": "The headline simulation is the Ehrenstein disk (Fig. 9, PDF p. 8), whose filled-in central disk comes out brighter than the background.",
   "headline_page": "8",
+  "page_checked": true,
+  "has_simulation": true,
   "equations_complete": false,
   "missing_total": 9,
   "missing_constants": 1,
-  "missing_functions_or_kernels": 1,
+  "missing_functions_or_kernels": 3,
   "missing_inputs": 2,
   "missing_initial_conditions": 1,
-  "missing_numerical_procedure": 3,
+  "missing_numerical_procedure": 2,
+  "printed_items": 63,
   "resolved_by_held": 0,
   "named_source_not_held": 1,
   "no_source": 8,
-  "state_variables": 8,
+  "state_variables": 9,
   "quantitative_target": false,
   "one_line": "Gove, Grossberg and Mingolla 1995: a BCS/FCS model with corticogeniculate feedback that builds brightness buttons; its headline simulation is a brighter Ehrenstein disk.",
   "items": [
     {
-      "item": "Ehrenstein stimulus geometry: circle radius, number and length of radial line segments, grid size (Fig. 9A)",
+      "item": "Ehrenstein stimulus geometry: disk radius, number and length of the radial line segments, image grid size (Fig. 9A)",
       "class": "input",
       "page": "8",
       "status": "no_source",
@@ -25,7 +28,7 @@
       "where": null
     },
     {
-      "item": "Ehrenstein stimulus intensities for the line and background (the 0.1 and 1.0 values are printed only for the two-bar input of Fig. 16)",
+      "item": "Ehrenstein luminance values for the line and the background (0.1 and 1.0 are printed only for the two-bar input, Fig. 16)",
       "class": "input",
       "page": "8",
       "status": "no_source",
@@ -33,7 +36,7 @@
       "where": null
     },
     {
-      "item": "Initial state of the CC-loop cycles before the first Competition 1 pass",
+      "item": "Starting state of the CC-loop cycles before the first Competition 1 pass",
       "class": "initial-condition",
       "page": "26",
       "status": "no_source",
@@ -41,15 +44,31 @@
       "where": null
     },
     {
-      "item": "Eq. (24): definition of the w activity, cited as eqns. (21)-(24) but not printed",
-      "class": "equation",
+      "item": "Eq. (24), the definition of the w activity: cited as eqns. (21)-(24) on p. 23 but not printed (eq. (25) gives only the equilibrium)",
+      "class": "function-or-kernel",
       "page": "23",
       "status": "no_source",
       "source": null,
       "where": null
     },
     {
-      "item": "Eq. (53) conductance constant epsilon: no value printed (the text names gamma and gives 10000, but the equation uses epsilon)",
+      "item": "Discrete support and sampling of the odd Gabor filter for orientation k (eqs. 16-18), needed by the stated absolute-sum-1 normalization of G",
+      "class": "function-or-kernel",
+      "page": "22",
+      "status": "named_source_not_held",
+      "source": "Daugman 1980 and Marcelja 1980, cited for the Gabor filter",
+      "where": "neither is in pipeline/titles.tsv or pipeline/aliases.tsv"
+    },
+    {
+      "item": "Value of the bipole angle term F (eqs. 36-37) where eq. 37 divides by q-j (q = j) and where s = q-j (|p-i| = |q-j|); eq. 36 excludes s = q-j and no value is given there",
+      "class": "function-or-kernel",
+      "page": "24",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Eq. (53) conductance constant: the equation uses epsilon, the text names gamma = 10000; no value is printed for epsilon and the page does not say they are one constant",
       "class": "constant",
       "page": "26",
       "status": "no_source",
@@ -65,27 +84,11 @@
       "where": null
     },
     {
-      "item": "CC-loop stopping rule: tolerance and norm for 'Competition 1 changes little'",
+      "item": "CC-loop stopping rule: tolerance and norm for 'no significant change in Competition 1'",
       "class": "numerical-procedure",
       "page": "26",
       "status": "no_source",
       "source": null,
-      "where": null
-    },
-    {
-      "item": "Orientation-index wrap when the difference r - k is 6 (the text wraps only values from -5 to 5)",
-      "class": "numerical-procedure",
-      "page": "26",
-      "status": "no_source",
-      "source": null,
-      "where": null
-    },
-    {
-      "item": "Discrete support and sampling of the odd Gabor filter for non-horizontal orientations (eqs. 16-18), which the stated absolute-sum-1 normalization needs",
-      "class": "function-or-kernel",
-      "page": "23",
-      "status": "named_source_not_held",
-      "source": "Daugman 1980 and Marcelja 1980, named for the Gabor filter; neither is in titles.tsv or aliases.tsv",
       "where": null
     }
   ]

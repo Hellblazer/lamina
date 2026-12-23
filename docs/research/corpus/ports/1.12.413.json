@@ -5,28 +5,55 @@
   "one_line": "SPINET: gammatone filters, on-center off-surround interaction and a falling-weight harmonic sum. Fig. 4 shows a unique peak for a 1 kHz tone.",
   "equations_complete": false,
   "state_variables": 3,
-  "missing_total": 3,
+  "missing_total": 9,
   "resolved_by_held": 0,
-  "named_source_not_held": 1,
-  "no_source": 2,
-  "missing_constants": 1,
-  "missing_functions_or_kernels": 1,
+  "named_source_not_held": 2,
+  "no_source": 7,
+  "missing_constants": 2,
+  "missing_functions_or_kernels": 3,
   "missing_initial_conditions": 0,
-  "missing_inputs": 0,
-  "missing_numerical_procedure": 1,
+  "missing_inputs": 1,
+  "missing_numerical_procedure": 3,
   "quantitative_target": true,
+  "page_checked": true,
+  "has_simulation": true,
+  "printed_items": 25,
   "items": [
     {
-      "item": "Coefficients of the four cascaded first-order digital filters that realize the 512-channel gammatone bank at 16 kHz",
+      "item": "Coefficients of the four cascaded first-order digital filters that realize the 512-channel gammatone bank at 16 kHz (eq 1 gives only the frequency response)",
       "class": "constant",
       "page": 2,
       "status": "named_source_not_held",
-      "source": "Holdsworth et al. (1988), gammatone filter; not in the collection",
+      "source": "Holdsworth et al. (1988); no title match in pipeline/titles.tsv or aliases.tsv",
       "where": null
     },
     {
-      "item": "Inner variable f_j of the lateral sum in eq (7): used in the kernel but bound by no sum on the page; the text implies the channel frequencies",
+      "item": "Channel spacing: 512 centre frequencies 'spaced evenly in ERB units' from 50 Hz to 5 kHz; the ERB-number scale that maps this spacing to Hz is not printed",
       "class": "function-or-kernel",
+      "page": 2,
+      "status": "named_source_not_held",
+      "source": "Moore and Glasberg (1983); no title match in pipeline/titles.tsv or aliases.tsv",
+      "where": null
+    },
+    {
+      "item": "Inner variable f_j of the lateral sum in eq (7): the kernel uses f_j, but the printed sum index is i and f_j is bound by no sum on the page (the text names the filter-bank centre frequencies for the A definitions only)",
+      "class": "function-or-kernel",
+      "page": 3,
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Value of S at harmonic frequencies mp in eq (8) that fall between channel centre frequencies: S is defined only at the 512 centres, and no interpolation rule is printed",
+      "class": "function-or-kernel",
+      "page": 3,
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Value of S at mp above the 5 kHz top channel, which eq (8) reaches for m of about 6 and up at pitches near 1 kHz; no rule (zero, or other) is printed",
+      "class": "numerical-procedure",
       "page": 3,
       "status": "no_source",
       "source": null,
@@ -36,6 +63,30 @@
       "item": "Pitch-candidate grid of the 200 pitch channels: spacing and range not printed (only the count is given)",
       "class": "numerical-procedure",
       "page": 3,
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Time index n at which P(p, n) is read out for Fig. 4 (end of the 25 ms sound, or a maximum over n); not printed",
+      "class": "numerical-procedure",
+      "page": 3,
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Common value that max Y is set to by the input-level rule (page 2); it fixes the absolute pitch-strength scale of Fig. 4 (P is linear in the level) and the tone amplitude is absorbed into it; not printed",
+      "class": "constant",
+      "page": 2,
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Starting phase of the 1 kHz tone (the stimulus is a 25 ms tone with a 5 ms raised-cosine ramp); not printed, and it affects Y through the finite 5 ms averaging window",
+      "class": "input",
+      "page": 2,
       "status": "no_source",
       "source": null,
       "where": null

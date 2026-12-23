@@ -1,42 +1,232 @@
 {
  "tumbler": "1.12.348",
- "headline": "Fig. 14 (PDF p. 20): power spectra of the full first-order SMART sector driven by a horizontal bar for 1000 ms, match against mismatch, with a gamma-band peak under match and a lower-frequency peak under mismatch.",
+ "headline": "Fig. 14 (PDF p. 20): power spectra of cumulative spike histograms for 1000 ms of a horizontal bar driving five thalamic relay nuclei, match against mismatch; match peaks near 35 Hz (gamma), mismatch near 10 Hz.",
  "headline_page": "Fig. 14, PDF p. 20",
- "one_line": "SMART, a spiking thalamocortical model where gamma marks match and beta marks mismatch; Fig. 14 spectra peak near 35 Hz and 10 Hz.",
+ "headline_changed": false,
+ "has_simulation": true,
+ "page_checked": true,
+ "printed_items": 49,
  "equations_complete": false,
  "state_variables": 8,
- "missing_total": 22,
- "missing_constants": 17,
+ "missing_total": 26,
+ "missing_constants": 19,
  "missing_functions_or_kernels": 1,
- "missing_inputs": 1,
+ "missing_inputs": 2,
  "missing_initial_conditions": 1,
- "missing_numerical_procedure": 2,
- "resolved_by_held": 4,
+ "missing_numerical_procedure": 3,
+ "resolved_by_held": 0,
  "named_source_not_held": 5,
- "no_source": 13,
+ "no_source": 21,
  "quantitative_target": true,
+ "one_line": "SMART, a spiking thalamocortical model where gamma marks match and beta marks mismatch. Fig. 14 spectra peak near 35 Hz and 10 Hz; the run is not buildable from the paper alone: 26 items are missing, 5 of them in the unheld supplement or the unheld simulator.",
  "items": [
-  {"item": "Membrane capacitance C_M (symbol and unit only)", "class": "constant", "page": 26, "status": "no_source", "source": "", "where": "Unit printed after Eq. (1); no value and no source named."},
-  {"item": "Leak channel density N_leak (Eq. 20)", "class": "constant", "page": 29, "status": "no_source", "source": "", "where": "Symbol only; no value and no source named."},
-  {"item": "Synaptic channel density N_i in w_jk = N_i/(pi D L)", "class": "constant", "page": 26, "status": "no_source", "source": "", "where": "Symbol only; no value and no source named."},
-  {"item": "Maximal synaptic conductance gbar_jk (pS)", "class": "constant", "page": 26, "status": "no_source", "source": "", "where": "Unit printed, no value; no source named."},
-  {"item": "Chemical reversal potentials E_i of the synaptic channels", "class": "constant", "page": 26, "status": "no_source", "source": "", "where": "Named only as the reversal potential of the channel; no value."},
-  {"item": "Synaptic rise and fall times tau_r and tau_f", "class": "constant", "page": 27, "status": "named_source_not_held", "source": "Supplementary Table 4 online (not in collection)", "where": "p. 27: see Supplementary Table 4 online; not in the extracted text or the pages."},
-  {"item": "Axonal delays, all except the 10 ms layer 2/3 to layer 4 delay of Fig. 16", "class": "constant", "page": 30, "status": "named_source_not_held", "source": "Supplementary Table 4 online (not in collection)", "where": "p. 30 places the delay values in Supplementary Table 4."},
-  {"item": "Strength of the TRN gap-junction (electrical) synapses", "class": "constant", "page": 10, "status": "named_source_not_held", "source": "Supplementary Table 4 online (not in collection)", "where": "p. 10 and Section 4.2 place electrical synapse properties in Supplementary Table 4; no value in the text."},
-  {"item": "Gaussian connection parameters mu and sigma (Eq. 29)", "class": "constant", "page": 30, "status": "no_source", "source": "", "where": "Eq. 29 printed without values; no source named."},
-  {"item": "Connection weight magnitudes for each projection", "class": "constant", "page": 8, "status": "no_source", "source": "", "where": "Table 2 gives connection types only; no magnitudes anywhere."},
-  {"item": "Dendritic Ca conductance gbar_Ca: text gives 250 mS/cm2 for all Ca-current neurons, Table 3 gives 10 for relay, matrix and TRN dendrites", "class": "constant", "page": 27, "status": "no_source", "source": "", "where": "Both values are printed (p. 27 Table 3, p. 30 text); the paper gives no rule for choosing between them."},
-  {"item": "Conversion of axial resistance Ra to compartment coupling g_ml, and the leak conductance g_l of Eq. 32", "class": "constant", "page": 26, "status": "no_source", "source": "", "where": "p. 26 gives g_ml D_l/(4 L_l^2) with no conversion from Ra; p. 31 Eq. 32 has g_l with no value."},
-  {"item": "Learning rate lambda (Eq. 5)", "class": "constant", "page": 28, "status": "resolved_by_held", "source": "1.12.262", "where": "1.12.262 p. 6 and p. 8: lambda = 1, in its own test settings (Sections 7 and 8), not a value for this paper's run."},
-  {"item": "Weight minimum w-min (Eq. 5 and D of Eq. 6)", "class": "constant", "page": 28, "status": "resolved_by_held", "source": "1.12.262", "where": "1.12.262 p. 6 and p. 8: w-check = 0 (its symbol for the minimum), in its own test settings."},
-  {"item": "Weight maximum w-max (Eq. 5 and D of Eq. 6)", "class": "constant", "page": 28, "status": "resolved_by_held", "source": "1.12.262", "where": "1.12.262 p. 6: w-hat = 5 (Section 7); p. 8: w-hat = 2 (Section 8). Different values per section of that paper."},
-  {"item": "Baseline weight w0 (Eq. 5 and Eq. 6)", "class": "constant", "page": 28, "status": "resolved_by_held", "source": "1.12.262", "where": "1.12.262 p. 6: w0 = 0.5 (Section 7); p. 8: w0 = 1 (Section 8). Different values per section of that paper."},
-  {"item": "Postsynaptic factor f_N(V_k) in the learning law (Eq. 5)", "class": "function-or-kernel", "page": 28, "status": "no_source", "source": "", "where": "Used in Eq. 5 and not defined anywhere; Section 4.3 gives only (V_k)^2 for post-synaptic gating."},
-  {"item": "Habituative gate epsilon and recovery time tau for this run", "class": "constant", "page": 29, "status": "no_source", "source": "", "where": "Section 4.4 gives 0 < epsilon < 1 and tau 0.1 to 500 ms; the Fig. 11 values belong to that figure only."},
-  {"item": "Initial gate states, transmitter levels and plastic weights", "class": "initial-condition", "page": 30, "status": "no_source", "source": "", "where": "p. 30 sets only the compartment resting potentials; no other initial values."},
-  {"item": "Identity and number of the five relay neurons driven by the clamp", "class": "input", "page": 31, "status": "no_source", "source": "", "where": "Section 4.9 gives the clamp at -12 mV from rest at -60 mV, applied to five relay neurons; which five is not stated."},
-  {"item": "Integration method", "class": "numerical-procedure", "page": 31, "status": "named_source_not_held", "source": "KInNeSS, Versace et al. 2007 (simulator, not in collection)", "where": "p. 31 names KInNeSS as the simulator and no integrator."},
-  {"item": "Time step Delta t (Eq. 8 and the run)", "class": "numerical-procedure", "page": 29, "status": "named_source_not_held", "source": "KInNeSS, Versace et al. 2007 (simulator, not in collection)", "where": "Delta t has no value on p. 29; p. 31 names only KInNeSS."}
+  {
+   "item": "Membrane capacitance C_M (symbol and unit only)",
+   "class": "constant",
+   "page": 26,
+   "status": "no_source",
+   "source": "",
+   "where": "Eq. 1 prints the unit (uF/cm2) and no value; Table 3 does not list it."
+  },
+  {
+   "item": "Leak channel density N_leak (Eq. 20)",
+   "class": "constant",
+   "page": 29,
+   "status": "no_source",
+   "source": "",
+   "where": "Symbol only; no value and no source named."
+  },
+  {
+   "item": "Synaptic channel density N_i in w_jk = N_i/(pi D L)",
+   "class": "constant",
+   "page": 26,
+   "status": "no_source",
+   "source": "",
+   "where": "Symbol only; no value and no source named."
+  },
+  {
+   "item": "Maximal synaptic conductance gbar_jk (pS)",
+   "class": "constant",
+   "page": 26,
+   "status": "no_source",
+   "source": "",
+   "where": "Unit printed, no value; no source named."
+  },
+  {
+   "item": "Chemical reversal potentials E_i of the synaptic channels",
+   "class": "constant",
+   "page": 26,
+   "status": "no_source",
+   "source": "",
+   "where": "Named only as the reversal potential of the channel; no value."
+  },
+  {
+   "item": "Synaptic rise and fall times tau_r and tau_f",
+   "class": "constant",
+   "page": 28,
+   "status": "named_source_not_held",
+   "source": "Supplementary Table 4 online (not in collection)",
+   "where": "p. 27 and p. 28 send chemical-channel parameters to Supplementary Table 4 online; not on the pages."
+  },
+  {
+   "item": "Axonal delays, all except the 10 ms layer 2/3 to layer 4 delay of Fig. 16",
+   "class": "constant",
+   "page": 30,
+   "status": "named_source_not_held",
+   "source": "Supplementary Table 4 online (not in collection)",
+   "where": "p. 30 places the delay values in Supplementary Table 4."
+  },
+  {
+   "item": "Strength of the TRN gap-junction (electrical) synapses",
+   "class": "constant",
+   "page": 28,
+   "status": "named_source_not_held",
+   "source": "Supplementary Table 4 online (not in collection)",
+   "where": "p. 28 sends electrical synapse properties to Supplementary Table 4; no value on the pages."
+  },
+  {
+   "item": "Gaussian connection parameters mu and sigma (Eq. 29)",
+   "class": "constant",
+   "page": 30,
+   "status": "no_source",
+   "source": "",
+   "where": "Eq. 29 printed without values; no source named."
+  },
+  {
+   "item": "Connection weight magnitudes for each projection",
+   "class": "constant",
+   "page": 8,
+   "status": "no_source",
+   "source": "",
+   "where": "Table 2 gives connection types only; no magnitudes on p. 8 or p. 30."
+  },
+  {
+   "item": "Dendritic Ca conductance gbar_Ca: 250 mS/cm2 in text, 10 in Table 3 for relay, matrix and TRN dendrites",
+   "class": "constant",
+   "page": 27,
+   "status": "no_source",
+   "source": "",
+   "where": "Both values printed (p. 27 Table 3; p. 30 text). The paper gives no rule for choosing between them."
+  },
+  {
+   "item": "Axial resistance to compartment coupling g_ml, and leak conductance g_l of Eq. 32",
+   "class": "constant",
+   "page": 26,
+   "status": "no_source",
+   "source": "",
+   "where": "p. 26 gives g_ml D_l/(4 L_l^2) with no conversion from Table 3 Ra; p. 31 Eq. 32 has g_l with no value."
+  },
+  {
+   "item": "Learning rate lambda (Eq. 5)",
+   "class": "constant",
+   "page": 28,
+   "status": "no_source",
+   "source": "",
+   "where": "Eq. 5 is the gated law of Gorchetnikov et al. 2005a (p. 28-29), held as 1.12.262. Its lambda = 1 is set in that paper's Section 7; this paper prints no value. Not resolved: the held rule (its Eq. 21 form) lacks the f_N and g_jk factors of this paper's Eq. 5."
+  },
+  {
+   "item": "Weight minimum w-min (Eq. 5 and D of Eq. 6)",
+   "class": "constant",
+   "page": 28,
+   "status": "no_source",
+   "source": "",
+   "where": "Same source as lambda. 1.12.262 sets w-check = 0 in both its sections; this paper prints no value for its own run."
+  },
+  {
+   "item": "Weight maximum w-max (Eq. 5 and D of Eq. 6)",
+   "class": "constant",
+   "page": 28,
+   "status": "no_source",
+   "source": "",
+   "where": "Same source as lambda. 1.12.262 gives w-hat = 5 in Section 7 and 2 in Section 8; the two conflict and this paper prints no value."
+  },
+  {
+   "item": "Baseline weight w0 (Eq. 5 and Eq. 6)",
+   "class": "constant",
+   "page": 28,
+   "status": "no_source",
+   "source": "",
+   "where": "Same source as lambda. 1.12.262 gives w0 = 0.5 in Section 7 and 1 in Section 8; the two conflict and this paper prints no value."
+  },
+  {
+   "item": "Postsynaptic factor f_N(V_k) in the learning law (Eq. 5)",
+   "class": "function-or-kernel",
+   "page": 28,
+   "status": "no_source",
+   "source": "",
+   "where": "Used in Eq. 5 (p. 28) and not defined on pp. 28-29; Section 4.3 gives only (V_k)^2 for post-synaptic gating."
+  },
+  {
+   "item": "Habituative gate epsilon and recovery time tau for this run",
+   "class": "constant",
+   "page": 29,
+   "status": "no_source",
+   "source": "",
+   "where": "Section 4.4 gives 0 < epsilon < 1 and 0.1 < tau < 500 ms; the Fig. 11 values belong to that figure only."
+  },
+  {
+   "item": "Initial gate states, transmitter levels and plastic weights",
+   "class": "initial-condition",
+   "page": 30,
+   "status": "no_source",
+   "source": "",
+   "where": "p. 30 sets only the compartment resting potentials; no other initial values."
+  },
+  {
+   "item": "Identity of the five relay neurons driven by the clamp",
+   "class": "input",
+   "page": 30,
+   "status": "no_source",
+   "source": "",
+   "where": "p. 30-31 (Section 4.9): clamp on 5 vertically or horizontally aligned relay neurons; which five is not stated."
+  },
+  {
+   "item": "Integration method",
+   "class": "numerical-procedure",
+   "page": 31,
+   "status": "named_source_not_held",
+   "source": "KInNeSS, Versace et al. 2007 (simulator, not in collection)",
+   "where": "p. 31 (Section 4.12) names KInNeSS as the simulator and no integrator."
+  },
+  {
+   "item": "Time step Delta t (Eq. 8 and the run)",
+   "class": "numerical-procedure",
+   "page": 29,
+   "status": "named_source_not_held",
+   "source": "KInNeSS, Versace et al. 2007 (simulator, not in collection)",
+   "where": "Delta t has no value on p. 29; p. 31 names only KInNeSS."
+  },
+  {
+   "item": "Maximal AHP conductance gbar_AHP (nS)",
+   "class": "constant",
+   "page": 30,
+   "status": "no_source",
+   "source": "",
+   "where": "p. 30 gives the unit [nS] and the symbol; no value. Needed only if the AHP is on in the Fig. 14 network, which the pages do not say."
+  },
+  {
+   "item": "Bin width of the cumulative spike histograms that feed the spectra (Fig. 14)",
+   "class": "numerical-procedure",
+   "page": 20,
+   "status": "no_source",
+   "source": "",
+   "where": "Caption p. 20 and Section 4.10 p. 31 give the Hamming window (200 ms) and the 1000 ms epoch but not the histogram bin width, which sets the sampling of the spike train."
+  },
+  {
+   "item": "Top-down input for the match and mismatch conditions of Fig. 14",
+   "class": "input",
+   "page": 31,
+   "status": "no_source",
+   "source": "",
+   "where": "p. 31: top-down feedback is a current injected into a layer 6II soma. Its amplitude, timing and the learned expectation (weights) that the mismatch condition uses are not printed; Fig. 14 caption gives only the bottom-up bar."
+  },
+  {
+   "item": "Cell count per population in the Fig. 14 sector",
+   "class": "constant",
+   "page": 25,
+   "status": "no_source",
+   "source": "",
+   "where": "Section 4.2 (p. 25) prints 732 neurons per loop; the split across the populations is not printed."
+  }
  ]
 }

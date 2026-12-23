@@ -1,11 +1,14 @@
 {
   "tumbler": "1.12.350",
-  "headline": "Figure 2.21 (PDF p. 24): equilibrium x_i = B I_i/(A + I_i) of a shunting on-center off-surround cell; the cell-index profile stays graded as total input grows and saturates near B at large input.",
-  "headline_page": "PDF p. 24",
-  "one_line": "Shunting on-center off-surround network whose equilibrium profile (Fig 2.21, p. 24) stays graded as total input grows, solving the noise-saturation dilemma.",
+  "headline": "Figure 2.23 top (PDF p. 25): mass-action shunting on-center off-surround network dx_i/dt = -A x_i + (B - x_i) I_i - x_i sum_{k!=i} I_k; its equilibrium x_i = B I_i/(A + I) stays proportional to the ratio theta_i = I_i/I as total input I grows.",
+  "headline_page": "PDF p. 25",
+  "page_checked": true,
+  "has_simulation": false,
+  "printed_items": 4,
+  "one_line": "Shunting on-center off-surround network (Fig 2.23, PDF p. 25): the mass-action equation and its equilibrium are printed; decay A and saturation B have no values, and input, initial state, network size and run procedure are not printed. The paper reports no simulation, so the build is the defined model run on any input.",
   "equations_complete": true,
-  "quantitative_target": true,
-  "state_variables": 1,
+  "quantitative_target": false,
+  "state_variables": "n",
   "missing_total": 6,
   "resolved_by_held": 0,
   "named_source_not_held": 2,
@@ -16,11 +19,11 @@
   "missing_inputs": 1,
   "missing_numerical_procedure": 1,
   "items": [
-    {"item": "Decay rate A in dx_i/dt = -A x_i + (B - x_i) I_i - x_i sum_{k!=i} I_k (no value printed)", "class": "constant", "page": "24-25", "status": "named_source_not_held", "source": "Grossberg 1967, PNAS, named at line 444 for the Shunting model; not in the collection (no 1967 entry in titles.tsv or aliases.tsv)", "where": null},
-    {"item": "Excitatory saturation B (no value printed; design constraint B much larger than C applies only to the adaptation-level figures)", "class": "constant", "page": "24-25", "status": "named_source_not_held", "source": "Grossberg 1967, PNAS, named at line 444; not in the collection", "where": null},
-    {"item": "Number of cells n in the cell-index profile of Fig 2.21 (symbolic only)", "class": "constant", "page": "24", "status": "no_source", "source": null, "where": null},
-    {"item": "Input pattern: theta_i = I_i / I across cells and the sweep of total input I (values not specified; the text gives only the identity theta_i = I_i/sum_k I_k and I tending to infinity)", "class": "input", "page": "22, 24", "status": "no_source", "source": null, "where": null},
-    {"item": "Initial condition of x_i for any dynamic run to equilibrium (not stated)", "class": "initial-condition", "page": "25", "status": "no_source", "source": null, "where": null},
-    {"item": "Numerical procedure: integration method, step size (the text says the internal rate must be finer than the input rate, with no value), run length and stopping rule (not stated on any of the 36 pages)", "class": "numerical-procedure", "page": "23, 25", "status": "no_source", "source": null, "where": null}
+    {"item": "Decay rate A in dx_i/dt = -A x_i + (B - x_i) I_i - x_i sum_{k!=i} I_k (symbol printed on p. 25, no value)", "class": "constant", "page": "24-25", "status": "named_source_not_held", "source": "Grossberg 1967, PNAS: the text names it as the source of the Shunting model (text line 444, Figure 2.10). No 1967 entry in pipeline/titles.tsv or pipeline/aliases.tsv.", "where": null},
+    {"item": "Excitatory saturation B (symbol printed on p. 25, no value)", "class": "constant", "page": "24-25", "status": "named_source_not_held", "source": "Grossberg 1967, PNAS: the text names it as the source of the Shunting model (text line 444, Figure 2.10). Not held.", "where": null},
+    {"item": "Number of cells n (symbolic only; the text says only that there are finitely many cells, p. 22)", "class": "constant", "page": "22, 24", "status": "no_source", "source": null, "where": null},
+    {"item": "Input values and timing: I_i (or theta_i and total I) for any run; the figures show qualitative shapes only, and the text says inputs stay constant long enough to converge (p. 24)", "class": "input", "page": "22, 24", "status": "no_source", "source": null, "where": null},
+    {"item": "Initial condition of x_i for a dynamic run to equilibrium (not stated)", "class": "initial-condition", "page": "24-25", "status": "no_source", "source": null, "where": null},
+    {"item": "Numerical procedure: integration method, step size, run length and stopping rule for the dynamic run (not stated; the closed-form equilibrium on p. 25 needs none, but the build is the dynamics)", "class": "numerical-procedure", "page": "24-25", "status": "no_source", "source": null, "where": null}
   ]
 }

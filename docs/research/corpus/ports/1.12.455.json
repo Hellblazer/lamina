@@ -1,31 +1,27 @@
 {
   "tumbler": "1.12.455",
-  "headline": "Figure 6 (PDF 22) shows the six-item visual serial recall curves and error-type distribution of Henson et al. (1996), reproduced by the cognitive working memory circuit at the human parameter set.",
+  "headline": "Figure 6 (PDF 22): percentage of recalls at each recall serial position against presentation serial position for six visual letters (Henson et al. 1996, Experiment 1). The solid curves are the cognitive-layer simulation with Gaussian noise averaged over 100,000 draws.",
   "headline_page": "PDF 22",
-  "one_line": "LIST PARSE is a laminar circuit that stores ordered lists as activity gradients; its headline simulation reproduces six-item serial recall curves and error types.",
+  "headline_changed": false,
+  "one_line": "LIST PARSE stores ordered lists as activity gradients. Its Figure 6 six-item serial recall run uses only the cognitive layer 4 and 6 equations with Gaussian noise on Y_i, and b, e, F and the noise variance were fitted to this same figure, so it is a fit rather than a prediction.",
   "equations_complete": true,
   "state_variables": 2,
   "quantitative_target": true,
-  "missing_total": 6,
-  "resolved_by_held": 0,
-  "named_source_not_held": 2,
-  "no_source": 4,
-  "missing_constants": 1,
+  "has_simulation": true,
+  "page_checked": true,
+  "printed_items": 23,
+  "missing_total": 3,
+  "missing_constants": 0,
   "missing_functions_or_kernels": 0,
-  "missing_initial_conditions": 1,
   "missing_inputs": 0,
-  "missing_numerical_procedure": 4,
+  "missing_initial_conditions": 1,
+  "missing_numerical_procedure": 2,
+  "resolved_by_held": 0,
+  "named_source_not_held": 0,
+  "no_source": 3,
   "items": [
     {
-      "item": "Noise on Y_i: size given as standard deviation 0.015 in A.2 and as variance 0.015 in the Section 5 text; the paper says it was fitted to Henson et al. (1996)",
-      "class": "constant",
-      "page": "PDF 49, 53, 80",
-      "status": "named_source_not_held",
-      "source": "Henson, Norris, Page and Baddeley (1996); not in the collection",
-      "where": null
-    },
-    {
-      "item": "Initial values of the layer 4 and layer 6 states X_i and Y_i; the paper prints initial values only for W_ij and M_ji (0.001), which this simulation does not use",
+      "item": "Initial values of the layer 4 and layer 6 states X_i and Y_i used by the Figure 6 run; only W_ij and M_ji (0.001) are printed, and those do not enter this run",
       "class": "initial-condition",
       "page": "PDF 80 to 83",
       "status": "no_source",
@@ -33,7 +29,7 @@
       "where": null
     },
     {
-      "item": "Integration step size for the fourth-order Runge-Kutta method (the method is printed, the step is not)",
+      "item": "Integration step size for the fourth-order Runge-Kutta method (the method is printed on PDF 80, the step is not)",
       "class": "numerical-procedure",
       "page": "PDF 80",
       "status": "no_source",
@@ -41,27 +37,11 @@
       "where": null
     },
     {
-      "item": "Run length and stopping rule for the simulation; the paper gives the noise time (five units after the recall cue) but no end time",
+      "item": "Read-out rule that turns the noise-distorted Y_i gradient into an ordered recall sequence after the first selection; the paper gives the threshold (.165) and says only that the serial position is 'as indicated by' the distorted gradient",
       "class": "numerical-procedure",
-      "page": "PDF 49, 80",
+      "page": "PDF 53",
       "status": "no_source",
       "source": null,
-      "where": null
-    },
-    {
-      "item": "Rule that turns the noisy layer 6 activities Y_i into a recalled serial order; the paper gives only the omission threshold 0.165",
-      "class": "numerical-procedure",
-      "page": "PDF 49, 53",
-      "status": "no_source",
-      "source": null,
-      "where": null
-    },
-    {
-      "item": "Scoring rule that assigns recalls to the omission, neighbour transposition and filling-in categories for the error-type distribution; the paper defers the definitions to Henson et al. (1996)",
-      "class": "numerical-procedure",
-      "page": "PDF 22, 24, 53",
-      "status": "named_source_not_held",
-      "source": "Henson, Norris, Page and Baddeley (1996); not in the collection",
       "where": null
     }
   ]

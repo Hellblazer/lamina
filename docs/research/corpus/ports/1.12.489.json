@@ -1,39 +1,35 @@
 {
   "tumbler": "1.12.489",
-  "headline": "Lena natural-image run of Fig. 3D (current-based network, set point matched to the input), which shows weak contours amplified and sharpened while the full input range is kept.",
-  "headline_page": "p. 6 (Fig. 3D; text pp. 6-7)",
+  "headline": "Pop-out of a nine-bar collinear contour in a random background: the excitatory and inhibitory node time courses of the current-based divisive network, compared with monkey recordings (Fig. 4B and C).",
+  "headline_page": "p. 8 (Fig. 4B and C; text pp. 7-8)",
+  "headline_changed": true,
+  "has_simulation": true,
+  "page_checked": true,
   "equations_complete": false,
-  "missing_total": 8,
+  "missing_total": 10,
   "resolved_by_held": 0,
-  "named_source_not_held": 1,
+  "named_source_not_held": 3,
   "no_source": 7,
-  "quantitative_target": false,
+  "printed_items": 24,
+  "quantitative_target": true,
   "missing_constants": 2,
   "missing_functions_or_kernels": 2,
-  "missing_initial_conditions": 0,
-  "missing_inputs": 1,
+  "missing_initial_conditions": 1,
+  "missing_inputs": 2,
   "missing_numerical_procedure": 2,
   "state_variables": 2,
-  "one_line": "Grid of excitatory-inhibitory V1 circuits whose top-down feedback gain gates long-range contour interactions; the Lena run (Fig. 3D) amplifies and sharpens weak contours.",
+  "one_line": "Grid of 220 by 220 by 24 excitatory-inhibitory nodes in which top-down feedback gain gates long-range contour interactions; the nine-bar pop-out time course (Fig. 4B) is set against monkey recordings (Fig. 4C), with no error metric given.",
   "items": [
     {
-      "item": "Absolute value of the I-E strength J_xy (and g_xy); the paper sets it only through FB_set point and FB_gain",
+      "item": "FB_set point value for the Fig. 4 network (p. 7 gives 2 for Fig. 3C only); J_xy follows from it through Eq. 16 with gamma = 1",
       "class": "constant",
-      "page": "p. 4",
+      "page": "pp. 4, 7-8",
       "status": "no_source",
       "source": null,
       "where": null
     },
     {
-      "item": "Proportionality constant of the set-point rule (FB_set point made linear in the input i_e)",
-      "class": "constant",
-      "page": "p. 7",
-      "status": "no_source",
-      "source": null,
-      "where": null
-    },
-    {
-      "item": "Matching mechanism that adjusts J_xy inversely to the input i_e (stated as an unspecified mechanism; grey connections of Fig. 1B)",
+      "item": "Set-point matching rule: proportionality constant and the unspecified mechanism that adjusts J_xy inversely to i_e (stated for Fig. 3D only; the paper does not say whether Fig. 4 uses it)",
       "class": "function-or-kernel",
       "page": "p. 7",
       "status": "no_source",
@@ -41,41 +37,65 @@
       "where": null
     },
     {
-      "item": "Form of inhibition (subtractive or divisive) for the current-based network of Fig. 3 B to D; the text names divisive only for Fig. 4",
-      "class": "function-or-kernel",
-      "page": "pp. 6-7",
-      "status": "named_source_not_held",
-      "source": "SI Text of Piëch et al. 2013 (cited for the current-based stability analysis; not in the collection)",
-      "where": "SI Text cited on p. 1 (introductory text) and p. 7; not in the extraction"
-    },
-    {
-      "item": "Mapping of the Lena stimulus to the excitatory input i_e for Fig. 3; the input scale 0 to 2 is printed for simulations but not tied to the Lena run",
-      "class": "input",
-      "page": "pp. 4, 6",
-      "status": "no_source",
-      "source": null,
-      "where": null
-    },
-    {
-      "item": "Numerical integrator and step size for the full-network simulation (the phase-plane step is 'small time steps', not given)",
-      "class": "numerical-procedure",
-      "page": "p. 4",
-      "status": "no_source",
-      "source": null,
-      "where": null
-    },
-    {
-      "item": "Run length and read-out time for the Fig. 3 output (the only printed run length is a 20 cell time constant timing benchmark)",
-      "class": "numerical-procedure",
-      "page": "pp. 4, 6",
-      "status": "no_source",
-      "source": null,
-      "where": null
-    },
-    {
-      "item": "Summation of the long-range kernels L_xx and L_yx (Eqs. 10-11) into the node inputs of Eqs. 5-6; the lateral-input summation equation is not printed",
+      "item": "Summation of the long-range kernels L_xx and L_yx into the node inputs Delta i_e and Delta i_i (Eqs. 12-13); no lateral-input equation is printed",
       "class": "equation",
       "page": "pp. 3-4",
+      "status": "named_source_not_held",
+      "source": "SI Text of Piëch et al. 2013, cited for the extension to networks with horizontal connections (not in the collection)",
+      "where": null
+    },
+    {
+      "item": "Nine-bar collinear stimulus: element length, spacing, placement on the grid, and how the bars map onto the 12 orientation nodes (the Lena rule on p. 6 is stated for Lena only)",
+      "class": "input",
+      "page": "p. 7",
+      "status": "named_source_not_held",
+      "source": "Refs. 2 and 3, the monkey contour task (Li, Piëch and Gilbert 2006 and the perceptual-learning work); not in the collection",
+      "where": null
+    },
+    {
+      "item": "Random background: element density, orientation distribution and length (the text says only randomly oriented bars)",
+      "class": "input",
+      "page": "pp. 7-8",
+      "status": "named_source_not_held",
+      "source": "Refs. 2 and 3, the monkey contour task; not in the collection",
+      "where": null
+    },
+    {
+      "item": "Attentional FB_gain envelope: normalization of the Gaussian convolved with the nine-bar line, so that the peak reads about 3 and the background 1",
+      "class": "function-or-kernel",
+      "page": "p. 7; Fig. 4A1 caption",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Lattice step between grid nodes in hypercolumn units (d_sigma = 3/sqrt(2) is given in hypercolumn distances, the step is not)",
+      "class": "constant",
+      "page": "pp. 3-4",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Boundary handling at the grid edge; the full network is convolved by 3D Fourier transforms, which implies wrap-around, but no boundary condition is stated",
+      "class": "numerical-procedure",
+      "page": "p. 4",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Initial conditions of x and y at t = 0 for the Fig. 4B and C runs",
+      "class": "initial-conditions",
+      "page": "p. 8",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Numerical integrator and step size for the full-network run (small time steps is named only for the phase-plane figure; MATLAB is named with no method)",
+      "class": "numerical-procedure",
+      "page": "p. 4",
       "status": "no_source",
       "source": null,
       "where": null

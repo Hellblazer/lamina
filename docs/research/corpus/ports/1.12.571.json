@@ -1,30 +1,72 @@
 {
-  "tumbler": "1.12.571",
-  "headline": "Zhou-stimulus comparison (Fig. 6A to D): the model assigns the correct side of border ownership for a single square, a C-shape and overlapping squares, matching V2 border-ownership data.",
-  "headline_page": "8 (figure); 9 (text)",
-  "one_line": "Recurrent V2 border-ownership model with annular grouping-cell feedback; its Fig. 6 simulation assigns the correct figure side to squares, a C-shape and overlapping squares.",
-  "equations_complete": false,
-  "state_variables": 3,
-  "missing_total": 10,
-  "resolved_by_held": 0,
-  "named_source_not_held": 0,
-  "no_source": 10,
-  "missing_constants": 1,
-  "missing_functions_or_kernels": 3,
-  "missing_initial_conditions": 1,
-  "missing_inputs": 2,
-  "missing_numerical_procedure": 2,
-  "quantitative_target": true,
-  "items": [
-    {"item": "Absolute number of G cells at each annulus scale (only the 1/r^2 scaling is given)", "class": "constant", "page": 8, "status": "no_source", "source": null, "where": null},
-    {"item": "Stimulus geometry for the Fig. 6 edge maps (square size, C-shape and overlap dimensions in pixels, positions)", "class": "input", "page": 8, "status": "no_source", "source": null, "where": null},
-    {"item": "Edge-detector (C_theta) and end-stopped (E_theta) input maps, which the paper takes as given rather than computing from the retina", "class": "input", "page": 14, "status": "no_source", "source": null, "where": null},
-    {"item": "Centre convention for the annular kernel (A7 divides by the distance, which is zero at the centre of the annulus)", "class": "function-or-kernel", "page": 15, "status": "no_source", "source": null, "where": null},
-    {"item": "Discrete rounding rule for the pixelated circle of radius r in (A1)", "class": "function-or-kernel", "page": 15, "status": "no_source", "source": null, "where": null},
-    {"item": "Value of the modulation index (Eq. 7) when its denominator is zero", "class": "function-or-kernel", "page": 9, "status": "no_source", "source": null, "where": null},
-    {"item": "Term by which the 6 ms B-to-G conduction delay enters the dynamics (the delay appears in the text only, not in Eqs. 3 to 5)", "class": "equation", "page": 9, "status": "no_source", "source": null, "where": null},
-    {"item": "Initial conditions for B_theta+, B_theta- and G^(r)", "class": "initial-condition", "page": 9, "status": "no_source", "source": null, "where": null},
-    {"item": "Integration method, time step and tolerance (the page says only that the system was integrated numerically)", "class": "numerical-procedure", "page": 9, "status": "no_source", "source": null, "where": null},
-    {"item": "Solver and stopping rule for reaching the steady state (dB/dt = 0 and dG/dt = 0 are stated; the run length and convergence test are not)", "class": "numerical-procedure", "page": 9, "status": "no_source", "source": null, "where": null}
-  ]
+ "tumbler": "1.12.571",
+ "headline": "Zhou-stimulus comparison (Fig. 6A to D): the model assigns the correct side of border ownership for a single square, a C-shape and overlapping squares, matching V2 border-ownership data.",
+ "headline_page": "8 (figure); 9 (text)",
+ "headline_changed": false,
+ "page_checked": true,
+ "has_simulation": true,
+ "one_line": "Recurrent V2 border-ownership model with annular grouping-cell feedback; its Fig. 6 steady-state simulation assigns the correct figure side to a square, a C-shape and overlapping squares. Four of the ten items from the earlier check are withdrawn: the page prints the radii, sigmas and rounding rule, and the G-cell count and delay do not enter the steady state the figure reports.",
+ "equations_complete": true,
+ "state_variables": 3,
+ "printed_items": 26,
+ "missing_total": 6,
+ "resolved_by_held": 0,
+ "named_source_not_held": 1,
+ "no_source": 5,
+ "missing_constants": 0,
+ "missing_functions_or_kernels": 1,
+ "missing_inputs": 2,
+ "missing_initial_conditions": 1,
+ "missing_numerical_procedure": 2,
+ "quantitative_target": false,
+ "items": [
+  {
+   "item": "Stimulus geometry for the Fig. 6A to C edge maps (square side, C-shape and overlap dimensions, positions, in pixels). The text says the stimuli are similar to those of Zhou et al. (2000); no dimensions are printed.",
+   "class": "input",
+   "page": 8,
+   "status": "named_source_not_held",
+   "source": "Zhou et al. 2000 (cited on p. 8 as the origin of the stimuli)",
+   "where": "not in corpus (titles.tsv has no Zhou 2000 entry)"
+  },
+  {
+   "item": "Values of the edge-contrast input C(x,y) and of the end-stopped inputs E for the stimuli (the text takes the complex and end-stopped firing rates as given; Eq. A12 gives only the factors 2, 1, 0 times C)",
+   "class": "input",
+   "page": 9,
+   "status": "no_source",
+   "source": null,
+   "where": null
+  },
+  {
+   "item": "Value of the modulation index m (Eq. 7) when its denominator is zero",
+   "class": "function-or-kernel",
+   "page": 9,
+   "status": "no_source",
+   "source": null,
+   "where": null
+  },
+  {
+   "item": "Initial conditions for B_theta+, B_theta- and G(r)",
+   "class": "initial-condition",
+   "page": 9,
+   "status": "no_source",
+   "source": null,
+   "where": null
+  },
+  {
+   "item": "Integration method, time step and tolerance (the page says only that the system was integrated numerically)",
+   "class": "numerical-procedure",
+   "page": 9,
+   "status": "no_source",
+   "source": null,
+   "where": null
+  },
+  {
+   "item": "Run length and convergence test for the steady state (dB/dt = 0 and dG/dt = 0 are stated; the stopping criterion is not)",
+   "class": "numerical-procedure",
+   "page": 9,
+   "status": "no_source",
+   "source": null,
+   "where": null
+  }
+ ]
 }

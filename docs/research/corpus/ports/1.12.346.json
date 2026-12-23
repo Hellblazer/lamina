@@ -1,60 +1,55 @@
 {
  "tumbler": "1.12.346",
- "headline": "Spatial number network (SpaN) error rates against numerical distance: model error = 1/G^max for first input 6 and second inputs 2 to 10, compared with chimpanzee and human error data (Fig. 9A, 9B).",
- "headline_page": "p. 11 (Fig. 9A and 9B; equations A1 to A12 on pp. 27 to 29, B13 on p. 32)",
- "one_line": "Spatial number map with a comparison wave judging which of two numbers is larger; headline simulation reproduces error rates falling with numerical distance.",
+ "headline": "Model error rate 1/G^max against numerical distance for first input 6 and second inputs 2 to 10 (Fig. 9B), the SpaN comparison-wave simulation; the paper states that this curve falls with distance and that it fits chimpanzee and human error data (Fig. 9A).",
+ "headline_page": "p. 11 (Fig. 9B); method text p. 12; equations A1 to A12 on pp. 27 to 29; constants p. 29",
+ "one_line": "Spatial number map with a comparison wave; the Fig. 9B error curve runs from printed equations and constants, except the integration scheme, second-input duration, q initial values and map edge rule.",
  "equations_complete": true,
  "state_variables": 7,
  "quantitative_target": true,
- "missing_constants": 1,
+ "missing_constants": 0,
  "missing_functions_or_kernels": 1,
  "missing_initial_conditions": 1,
  "missing_inputs": 1,
  "missing_numerical_procedure": 1,
- "missing_total": 5,
+ "missing_total": 4,
  "resolved_by_held": 0,
  "named_source_not_held": 0,
- "no_source": 5,
+ "no_source": 4,
  "items": [
   {
-   "item": "Integration scheme and step size for the ODEs A1, A2, A6, A8 and A9 (only a discrete-time form of A3 is mentioned, with no scheme or step printed)",
+   "item": "Integration scheme and time step for the ODEs A1, A2, A6, A8 and A9. Only the discrete sum in A3 has a printed form; one integration step is the time unit, with no step size or scheme stated.",
    "class": "numerical-procedure",
    "page": 28,
    "status": "no_source",
    "source": null,
-   "where": "Time and method, p. 10 and p. 28: integration step is the unit of time; the scheme and step size are printed on no page"
+   "where": "Eqs A1, A2, A6, A8, A9 on p. 28 and 29; the text on p. 12 converts steps to ms only by a factor of 1/2 and gives no dt"
   },
   {
-   "item": "Amplitude of the rectangular input I to the preprocessor (A1) for each numerosity, including the first input 6 and the second inputs 2 to 10 of Fig. 9",
+   "item": "Duration of the second input (the target) and whether the first input is switched off at 450 steps; the text gives the first input's 450 steps and the 100-step delay but not the second input's length.",
    "class": "input",
-   "page": 27,
+   "page": 12,
    "status": "no_source",
    "source": null,
-   "where": "A1 gives I as rectangular with no value; Fig. 9 text on p. 11 gives presentation durations (450 steps, 100-step delay) but no amplitude"
+   "where": "p. 12: 'the second input was presented' with no duration; the accumulation window is Tr = 200 steps per input (p. 12, A12 on p. 29)"
   },
   {
-   "item": "Initial activities of the direction-sensitive cells q_right and q_left (A8, A9)",
+   "item": "Initial activities of the direction-sensitive cells q_right and q_left (A8, A9).",
    "class": "initial-condition",
    "page": 28,
    "status": "no_source",
    "source": null,
-   "where": "p. 28 gives initial conditions for x, z, y and p_i only; no initial value for q is printed"
+   "where": "p. 28 gives initial conditions for x, z, y and p_i = 0 only; no value for q is printed"
   },
   {
-   "item": "Treatment of kernel and comparison-wave terms at positions outside the 120-cell map (edge rule for F_ik, G_ik and the shifted samples at l - m and l + m)",
+   "item": "Boundary rule for the shifted samples p_{l-m} and p_{l+m} in A8 and A9 when l - m < 1 or l + m > M = 120 (edge cells of the map).",
    "class": "function-or-kernel",
    "page": 29,
    "status": "no_source",
    "source": null,
-   "where": "A6 to A9 index the map over 1 to M = 120 with no boundary rule printed"
-  },
-  {
-   "item": "Scale that converts the model's 1/G^max to the percent error plotted for model humans in Fig. 9A",
-   "class": "constant",
-   "page": 11,
-   "status": "no_source",
-   "source": null,
-   "where": "B13 and the Fig. 9B text give error = 1/G^max (values near 0.07 to 0.19); no conversion to percent is stated for the Fig. 9A curve"
+   "where": "A8 and A9 on pp. 28 and 29 index the map over 1 to M = 120 with no edge rule; A6 gives 'summation over k spans all nodes' only for the kernels"
   }
- ]
+ ],
+ "page_checked": true,
+ "has_simulation": true,
+ "printed_items": 8
 }

@@ -1,31 +1,111 @@
 {
-  "tumbler": "1.12.473",
-  "headline": "The two-point excitatory-inhibitory system's time courses (Figure 2) give a selective amplification ratio R^EI = 97 against the symmetric-system comparison value 2.",
-  "headline_page": "5",
-  "one_line": "A two-point excitatory-inhibitory recurrent network, contrasted with symmetric networks; its simulation gives a selective amplification ratio of 97 against the symmetric bound of 2.",
-  "equations_complete": true,
-  "state_variables": 2,
-  "missing_total": 11,
-  "resolved_by_held": 0,
-  "named_source_not_held": 0,
-  "no_source": 11,
-  "missing_constants": 5,
-  "missing_functions_or_kernels": 1,
-  "missing_initial_conditions": 1,
-  "missing_inputs": 1,
-  "missing_numerical_procedure": 3,
-  "quantitative_target": true,
-  "items": [
-    {"item": "Threshold T of the excitatory signal g(x) = [x - T]+", "class": "constant", "page": 2, "status": "no_source", "source": null, "where": "No numerical value on any page; the Figure 1 dotted threshold lines (p. 4) carry no value."},
-    {"item": "Inhibitory activation offset T_y in h(y) = y - T_y", "class": "constant", "page": 2, "status": "no_source", "source": null, "where": "Symbol only; no value on any page."},
-    {"item": "Inhibitory time constant tau_y used in the Figure 2 simulation", "class": "constant", "page": 3, "status": "no_source", "source": null, "where": "tau_y = 1 is stated for the stability analysis (p. 3) and 0 for the Section 2 limit (p. 2); no simulation value is printed."},
-    {"item": "Noise amplitude (Gaussian noise may be added to either population, if the simulation uses it)", "class": "constant", "page": 2, "status": "no_source", "source": null, "where": "No amplitude is printed on any page."},
-    {"item": "Constants kappa_i in the reduced excitatory equation (3)", "class": "constant", "page": 2, "status": "no_source", "source": null, "where": "Called constants only; no value. Equals T_y under the linear h if the offset is common, which the paper does not print."},
-    {"item": "Two-point input amplitude I (inputs (1,1) and (1,0) are printed, their scale is not)", "class": "input", "page": 3, "status": "no_source", "source": null, "where": "Figure 2 caption (p. 5) gives the input pattern only; the text says the relations hold across a wide range of levels I."},
-    {"item": "Choice of linear or rectified inhibitory activation for the Figure 2 run", "class": "function-or-kernel", "page": 2, "status": "no_source", "source": null, "where": "Both h(y) = y - T_y and [y - T_y]+ are printed; the paper says the linear form is used in the analysis and does not say which form the figures use."},
-    {"item": "Initial conditions of x_i and y_i for the Figure 2 time courses", "class": "initial-condition", "page": 5, "status": "no_source", "source": null, "where": "None printed on any of the seven pages."},
-    {"item": "Integration method for the time courses", "class": "numerical-procedure", "page": 5, "status": "no_source", "source": null, "where": "Not printed on any of the seven pages."},
-    {"item": "Integration step size", "class": "numerical-procedure", "page": 5, "status": "no_source", "source": null, "where": "Not printed on any of the seven pages."},
-    {"item": "Stopping rule for the Figure 2 runs (run length is only implied by the time axes, 0 to 50 in panel B and 0 to 300 in panel D)", "class": "numerical-procedure", "page": 5, "status": "no_source", "source": null, "where": "Panel axes print 0 to 50 and 0 to 300; no stopping rule is stated."}
-  ]
+ "tumbler": "1.12.473",
+ "headline": "The two-point excitatory-inhibitory system's time courses (Figure 2) give a selective amplification ratio R^EI = 97 against the symmetric-system comparison value 2.",
+ "headline_page": "5",
+ "one_line": "A two-point excitatory-inhibitory recurrent network, contrasted with symmetric networks; its simulation gives a selective amplification ratio of 97 against the symmetric bound of 2.",
+ "equations_complete": true,
+ "state_variables": 2,
+ "missing_total": 11,
+ "resolved_by_held": 0,
+ "named_source_not_held": 0,
+ "no_source": 11,
+ "missing_constants": 5,
+ "missing_functions_or_kernels": 1,
+ "missing_initial_conditions": 1,
+ "missing_inputs": 1,
+ "missing_numerical_procedure": 3,
+ "quantitative_target": true,
+ "items": [
+  {
+   "item": "Threshold T of the excitatory signal g(x) = [x - T]+",
+   "class": "constant",
+   "page": 2,
+   "status": "no_source",
+   "source": null,
+   "where": "No numerical value on any page; the Figure 1 dotted threshold lines (p. 4) carry no value."
+  },
+  {
+   "item": "Inhibitory activation offset T_y in h(y) = y - T_y",
+   "class": "constant",
+   "page": 2,
+   "status": "no_source",
+   "source": null,
+   "where": "Symbol only; no value on any page."
+  },
+  {
+   "item": "Inhibitory time constant tau_y used in the Figure 2 simulation",
+   "class": "constant",
+   "page": 3,
+   "status": "no_source",
+   "source": null,
+   "where": "tau_y = 1 is stated for the stability analysis (p. 3) and 0 for the Section 2 limit (p. 2); no simulation value is printed."
+  },
+  {
+   "item": "Noise amplitude (Gaussian noise may be added to either population, if the simulation uses it)",
+   "class": "constant",
+   "page": 2,
+   "status": "no_source",
+   "source": null,
+   "where": "No amplitude is printed on any page."
+  },
+  {
+   "item": "Constants kappa_i in the reduced excitatory equation (3)",
+   "class": "constant",
+   "page": 2,
+   "status": "no_source",
+   "source": null,
+   "where": "Called constants only; no value. Equals T_y under the linear h if the offset is common, which the paper does not print."
+  },
+  {
+   "item": "Two-point input amplitude I (inputs (1,1) and (1,0) are printed, their scale is not)",
+   "class": "input",
+   "page": 3,
+   "status": "no_source",
+   "source": null,
+   "where": "Figure 2 caption (p. 5) gives the input pattern only; the text says the relations hold across a wide range of levels I."
+  },
+  {
+   "item": "Choice of linear or rectified inhibitory activation for the Figure 2 run",
+   "class": "function-or-kernel",
+   "page": 2,
+   "status": "no_source",
+   "source": null,
+   "where": "Both h(y) = y - T_y and [y - T_y]+ are printed; the paper says the linear form is used in the analysis and does not say which form the figures use."
+  },
+  {
+   "item": "Initial conditions of x_i and y_i for the Figure 2 time courses",
+   "class": "initial-condition",
+   "page": 5,
+   "status": "no_source",
+   "source": null,
+   "where": "None printed on any of the seven pages."
+  },
+  {
+   "item": "Integration method for the time courses",
+   "class": "numerical-procedure",
+   "page": 5,
+   "status": "no_source",
+   "source": null,
+   "where": "Not printed on any of the seven pages."
+  },
+  {
+   "item": "Integration step size",
+   "class": "numerical-procedure",
+   "page": 5,
+   "status": "no_source",
+   "source": null,
+   "where": "Not printed on any of the seven pages."
+  },
+  {
+   "item": "Stopping rule for the Figure 2 runs (run length is only implied by the time axes, 0 to 50 in panel B and 0 to 300 in panel D)",
+   "class": "numerical-procedure",
+   "page": 5,
+   "status": "no_source",
+   "source": null,
+   "where": "Panel axes print 0 to 50 and 0 to 300; no stopping rule is stated."
+  }
+ ],
+ "page_checked": true,
+ "has_simulation": true,
+ "printed_items": 6
 }

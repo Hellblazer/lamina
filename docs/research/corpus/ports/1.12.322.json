@@ -1,31 +1,34 @@
 {
   "tumbler": "1.12.322",
   "headline": "The list-coding simulations of Figs 3 to 5 show that one masking field with fixed parameters and no learning picks one focal F2 node per list pattern, with the node fed by the most F1 items masking nodes with smaller input sets.",
-  "headline_page": "PDF pp. 5 to 7 (Figs 3 to 5)",
-  "one_line": "Masking field of shunting F2 nodes behind an adaptive F1 filter; the no-learning list-coding run picks one focal node per list pattern.",
+  "headline_page": "PDF pp. 5 to 7 (Figs 3 to 5; Fig 3 p. 5, Fig 4 p. 6, Fig 5 p. 7, all viewed)",
+  "page_checked": true,
+  "has_simulation": true,
+  "one_line": "Masking field of shunting F2 nodes behind an adaptive F1 filter; the no-learning list-coding run picks one focal node per list pattern. The build is printed for the equations, constants and Fig 3 to 5 inputs; the run's integration and stopping rule, initial STM and LTM states, the random draws and the populations per item set are not. A25 prints the overlap as a union while A8, A20 and A21 print intersection; the build takes intersection.",
   "equations_complete": true,
   "state_variables": 2,
-  "missing_total": 8,
+  "missing_total": 6,
   "resolved_by_held": 0,
-  "named_source_not_held": 1,
-  "no_source": 7,
+  "named_source_not_held": 0,
+  "no_source": 6,
   "missing_constants": 1,
-  "missing_functions_or_kernels": 1,
-  "missing_initial_conditions": 4,
+  "missing_functions_or_kernels": 0,
+  "missing_initial_conditions": 3,
   "missing_inputs": 0,
   "missing_numerical_procedure": 2,
+  "printed_items": 31,
   "quantitative_target": true,
   "items": [
     {
-      "item": "Integration scheme and step size; the singular approximation the paper uses is attributed to Fenichel (1979) and Carpenter (refs 44, 50, 51), neither held",
+      "item": "Integration scheme and step size for the STM and LTM equations. Fenichel (ref 52) and Carpenter (refs 44, 50, 51) are cited for singular-approximation theorems on p. 13, not for an integrator, and the singular approximation is used only in Figs 9 and 10 (epsilon = 0 in Figs 3 to 5)",
       "class": "numerical-procedure",
-      "page": "13, 25",
-      "status": "named_source_not_held",
+      "page": "13, 24",
+      "status": "no_source",
       "source": null,
       "where": null
     },
     {
-      "item": "Stopping rule for 'near equilibrium' in Figs 3 to 5: threshold and run length (the 1.0e-4 derivative threshold is printed only for Figs 9 and 10)",
+      "item": "Stopping rule for 'run to near equilibrium value' (p. 24): threshold and run length. The 1.0e-4 derivative threshold is printed on p. 25 for Figs 9 and 10 only",
       "class": "numerical-procedure",
       "page": "24",
       "status": "no_source",
@@ -33,15 +36,7 @@
       "where": null
     },
     {
-      "item": "Initial STM state vector",
-      "class": "initial-condition",
-      "page": "13, 25",
-      "status": "no_source",
-      "source": null,
-      "where": null
-    },
-    {
-      "item": "Initial LTM trace values z_ji",
+      "item": "Initial STM state vector x_i^(J)(0)",
       "class": "initial-condition",
       "page": "24",
       "status": "no_source",
@@ -49,7 +44,15 @@
       "where": null
     },
     {
-      "item": "Random seed for the p_ji and r_ji draws",
+      "item": "Initial LTM trace values z_ji. With epsilon = 0 in Figs 3 to 5 these stay fixed, so their value sets the excitatory input I_j p z_ji",
+      "class": "initial-condition",
+      "page": "24",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Random seed and number of draws for the r_ji. The sampling rule (uniform vector sorted and mapped onto the simplex) is printed on p. 23; the seed and the count of draws are not",
       "class": "initial-condition",
       "page": "23",
       "status": "no_source",
@@ -57,25 +60,9 @@
       "where": null
     },
     {
-      "item": "Sample values of p_ji and r_ji, given only by their generating rule",
-      "class": "initial-condition",
-      "page": "23",
-      "status": "no_source",
-      "source": null,
-      "where": null
-    },
-    {
-      "item": "Number of populations per item set J (the paper allows any number)",
+      "item": "Number of populations v_i^(J) per fixed item set J. The paper says 'any number' (p. 22) and does not choose one",
       "class": "constant",
       "page": "22",
-      "status": "no_source",
-      "source": null,
-      "where": null
-    },
-    {
-      "item": "Rule for singleton sets |J| = 1, where the fluctuation coefficient in A18 is undefined",
-      "class": "function-or-kernel",
-      "page": "23",
       "status": "no_source",
       "source": null,
       "where": null

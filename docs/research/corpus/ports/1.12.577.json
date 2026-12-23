@@ -1,38 +1,175 @@
 {
-  "tumbler": "1.12.577",
-  "headline": "Figure 1c: FACADE binocular isobrightness curves, claimed to change shape across luminance with no parameter change (Figure 1 on PDF 32)",
-  "headline_page": "32",
-  "equations_complete": false,
-  "state_variables": 5,
-  "missing_constants": 6,
-  "missing_functions_or_kernels": 7,
-  "missing_inputs": 2,
-  "missing_initial_conditions": 1,
-  "missing_numerical_procedure": 2,
-  "missing_total": 18,
-  "resolved_by_held": 3,
-  "named_source_not_held": 10,
-  "no_source": 5,
-  "quantitative_target": true,
-  "one_line": "A binocular shunting network with filling-in; its Figure 1c isobrightness curves are claimed to change shape across luminance, as the data do.",
-  "items": [
-    {"item": "alpha1, decay rate in eq (1)", "class": "constant", "page": "12", "status": "named_source_not_held", "source": "Appendix of this paper (FACADE equations and parameters; absent from copy)", "where": "not printed on any page"},
-    {"item": "alpha2, constant in eqs (5), (6) and (7)", "class": "constant", "page": "12-13", "status": "named_source_not_held", "source": "Appendix of this paper (absent from copy)", "where": "not printed on any page"},
-    {"item": "Gamma, threshold in signal functions eqs (5) and (6)", "class": "constant", "page": "12", "status": "named_source_not_held", "source": "Appendix of this paper (absent from copy)", "where": "not printed on any page; the Gamma = 0.5 of eq (9) is the Cogan threshold, not this one"},
-    {"item": "Widths, amplitudes and spacing of on-center kernel C and off-surround kernel E", "class": "constant", "page": "12, 14", "status": "named_source_not_held", "source": "Appendix of this paper (absent from copy)", "where": "Gaussian form printed (p. 12); asymmetric Gaussian described (p. 14); no numbers on any page"},
-    {"item": "Scale constants of the monocular discounting stage (kernel and gain values)", "class": "constant", "page": "7-9", "status": "named_source_not_held", "source": "Grossberg 1973 and Grossberg 1983 (named for the shunting discounting network; not in titles.tsv)", "where": "Section 3.1 gives no values"},
-    {"item": "Diffusion rate and decay of the filling-in stage", "class": "constant", "page": "9-10", "status": "named_source_not_held", "source": "Arrington 1994 (not in titles.tsv); Grossberg and Todorovic 1988 (1.12.469) prints diffusion constants for its own simulations only", "where": "1.12.469 p. 35 gives M, delta and eps for its 1-D and 2-D runs; these are not this paper's values"},
-    {"item": "Shunting on-center off-surround form of monocular discounting of the illuminant", "class": "function-or-kernel", "page": "7-9", "status": "named_source_not_held", "source": "Grossberg 1973 and Grossberg 1983 (not in titles.tsv)", "where": "text says the equations are not printed in this paper"},
-    {"item": "Automatic gain control, Weber-law ratio normalisation in the monocular stage", "class": "function-or-kernel", "page": "7-9", "status": "resolved_by_held", "source": "1.12.469 Grossberg and Todorovic 1988, named in this note for automatic gain control", "where": "p. 34, eq A6: on-cell equilibrium, numerator (B C - D E) I over A plus sum of (C + E) I"},
-    {"item": "Binocular fusion stage of complex cells pooling opposite-polarity inputs from same-orientation simple cells", "class": "function-or-kernel", "page": "10", "status": "named_source_not_held", "source": "FACADE theory: Grossberg 1987 Part II (1.12.364) and Grossberg 1994 (1.12.487); the paper gives it in words only", "where": "1.12.364 and 1.12.487 notes print no equations or constants for it"},
-    {"item": "Left and right monocular boundary simple-cell stages", "class": "function-or-kernel", "page": "10", "status": "named_source_not_held", "source": "FACADE theory: Grossberg 1987 Part I (1.12.337), Grossberg 1987 Part II (1.12.364)", "where": "1.12.337 and 1.12.364 notes show no equations for these stages"},
-    {"item": "Boundary-gated diffusion coefficient, gate from boundary signals", "class": "function-or-kernel", "page": "9-10", "status": "resolved_by_held", "source": "1.12.469 Grossberg and Todorovic 1988, named in this note for boundary-gated filling-in", "where": "p. 35, eq A23: P = delta / (1 + eps (Z_pq + Z_ij))"},
-    {"item": "Filling-in diffusion equation driven by the binocular activity", "class": "equation", "page": "9-10", "status": "resolved_by_held", "source": "1.12.469 Grossberg and Todorovic 1988, named in this note for filling-in by diffusion", "where": "p. 35, eq A22: dS/dt = -M S + sum over neighbours of (S_pq - S_ij) P + X"},
-    {"item": "Sign reading that makes eq (4) reduce to eq (7): eq (4) gives -P +Q in the denominator, eq (7) gives +P +Q", "class": "equation", "page": "12-13", "status": "no_source", "source": "none; the paper points nowhere", "where": "the note's Port assessment: the printed (B + y_i) would need reading as (B - y_i) with alpha1 = alpha2; the paper states neither"},
-    {"item": "Stimulus for the Figure 1c runs: fixed and variable patch luminances and patch sizes", "class": "input", "page": "5, 32", "status": "named_source_not_held", "source": "Levelt 1965a and Anstis and Ho 1998 (data protocol; neither in titles.tsv)", "where": "text gives the one-eye fixed, other-eye variable protocol only"},
-    {"item": "Mapping from stimulus luminance to the input range of the discounting stage", "class": "input", "page": "7-9", "status": "no_source", "source": "none; the paper points nowhere", "where": "not stated on any page"},
-    {"item": "Initial conditions of binocular activity y and filled-in brightness", "class": "initial-condition", "page": "12-13", "status": "no_source", "source": "none; the paper points nowhere", "where": "no initial conditions stated for the FACADE simulations"},
-    {"item": "Integration method, step, run length and stopping rule for eq (1), or the equilibrium solver for eq (7)", "class": "numerical-procedure", "page": "12-13", "status": "no_source", "source": "none; the paper points nowhere", "where": "no Euler, Runge-Kutta, step or stopping wording on any page; dt occurs only in dy/dt"},
-    {"item": "Read-out rule that locates points of equal model brightness to trace each isobrightness curve", "class": "numerical-procedure", "page": "5", "status": "no_source", "source": "none; Section 2.1 gives the data protocol only", "where": "the matching procedure is described for the human data, not for the model"}
-  ]
+ "tumbler": "1.12.577",
+ "headline": "Figure 1c: FACADE binocular isobrightness curves (eqs 1 to 7 driven by the feature-contour signals), claimed to change shape across luminance with no parameter change (Figure 1 on PDF 32)",
+ "headline_page": "32",
+ "page_checked": true,
+ "has_simulation": true,
+ "equations_complete": false,
+ "state_variables": 5,
+ "printed_items": 12,
+ "missing_constants": 7,
+ "missing_functions_or_kernels": 7,
+ "missing_inputs": 2,
+ "missing_initial_conditions": 1,
+ "missing_numerical_procedure": 2,
+ "missing_total": 19,
+ "resolved_by_held": 3,
+ "named_source_not_held": 8,
+ "no_source": 8,
+ "quantitative_target": false,
+ "one_line": "A binocular shunting network with filling-in; its Figure 1c isobrightness curves are claimed to change shape across luminance, as the data do. Figure 1c overlays no data, so the target is qualitative.",
+ "items": [
+  {
+   "item": "alpha1, decay rate in eq (1)",
+   "class": "constant",
+   "page": "12",
+   "status": "named_source_not_held",
+   "source": "Appendix of this paper (absent from copy)",
+   "where": "named as the decay rate; no value on any page"
+  },
+  {
+   "item": "alpha2, constant in eqs (5), (6) and (7)",
+   "class": "constant",
+   "page": "12-13",
+   "status": "named_source_not_held",
+   "source": "Appendix of this paper (absent from copy)",
+   "where": "appears in (5), (6), (7); no value on any page"
+  },
+  {
+   "item": "Gamma, threshold in signal functions eqs (5) and (6)",
+   "class": "constant",
+   "page": "12",
+   "status": "named_source_not_held",
+   "source": "Appendix of this paper (absent from copy)",
+   "where": "not printed; the Gamma = 0.5 of eq (9) is the Cogan threshold, not this one"
+  },
+  {
+   "item": "Widths, amplitudes and spacing of on-center kernel C and off-surround kernel E",
+   "class": "constant",
+   "page": "12, 14",
+   "status": "named_source_not_held",
+   "source": "Appendix of this paper (absent from copy)",
+   "where": "Gaussian form printed (PDF 12); asymmetric Gaussian described (PDF 14); no numbers on any page"
+  },
+  {
+   "item": "Scale constants of the monocular discounting stage (kernel and gain values)",
+   "class": "constant",
+   "page": "7-9",
+   "status": "named_source_not_held",
+   "source": "Grossberg 1973 and Grossberg 1983 (not in titles.tsv or aliases.tsv)",
+   "where": "Section 3.1 gives no values"
+  },
+  {
+   "item": "Diffusion rate and decay of the filling-in stage",
+   "class": "constant",
+   "page": "9-10",
+   "status": "named_source_not_held",
+   "source": "Arrington 1994 (not in titles.tsv); 1.12.469 prints M, delta and eps for its own runs only",
+   "where": "no values for this paper; 1.12.469 p. 35 values are not this paper's"
+  },
+  {
+   "item": "Shunting on-center off-surround form of monocular discounting of the illuminant",
+   "class": "function-or-kernel",
+   "page": "7-9",
+   "status": "named_source_not_held",
+   "source": "Grossberg 1973 and Grossberg 1983 (not held)",
+   "where": "text says the equations are not printed in this paper; PDF 7 and PDF 8 page views show no equation"
+  },
+  {
+   "item": "Automatic gain control, Weber-law ratio normalisation in the monocular stage",
+   "class": "function-or-kernel",
+   "page": "7-9",
+   "status": "resolved_by_held",
+   "source": "1.12.469 Grossberg and Todorovic 1988, named in this paper for automatic gain control (PDF 7, text)",
+   "where": "1.12.469 p. 34, eq A6: equilibrium on-cell activity (B C - D E) I over A plus sum of (C + E) I; the form, not this paper's constants"
+  },
+  {
+   "item": "Binocular fusion stage of complex cells pooling opposite-polarity inputs from same-orientation simple cells",
+   "class": "function-or-kernel",
+   "page": "10",
+   "status": "no_source",
+   "source": "Named FACADE sources 1.12.364 (Grossberg 1987 II) and 1.12.487 (Grossberg 1994) are held; neither prints equations or constants for this stage",
+   "where": "the paper gives it in words only (PDF 10)"
+  },
+  {
+   "item": "Left and right monocular boundary simple-cell stages",
+   "class": "function-or-kernel",
+   "page": "10",
+   "status": "no_source",
+   "source": "Named FACADE sources 1.12.337 (Grossberg 1987 I) and 1.12.364 are held; neither prints equations for these stages",
+   "where": "not printed in this paper; affects the result only through the boundary gate of the filling-in stage"
+  },
+  {
+   "item": "Boundary-gated diffusion coefficient, gate from boundary signals",
+   "class": "function-or-kernel",
+   "page": "9-10",
+   "status": "resolved_by_held",
+   "source": "1.12.469 Grossberg and Todorovic 1988, named in this paper for boundary-gated filling-in",
+   "where": "1.12.469 p. 35, eq A23: P = delta / (1 + eps (Z_pq + Z_ij))"
+  },
+  {
+   "item": "Filling-in diffusion equation driven by the binocular activity",
+   "class": "equation",
+   "page": "9-10",
+   "status": "resolved_by_held",
+   "source": "1.12.469 Grossberg and Todorovic 1988, named in this paper for filling-in by diffusion",
+   "where": "1.12.469 p. 35, eq A22: dS/dt = -M S + sum over neighbours of (S_pq - S_ij) P + X"
+  },
+  {
+   "item": "Sign reading that makes eq (4) reduce to eq (7): eq (4) gives -P +Q in the denominator, eq (7) gives +P +Q",
+   "class": "equation",
+   "page": "12-13",
+   "status": "no_source",
+   "source": "none; the paper points nowhere",
+   "where": "as printed, (B + y_i) in (1) and (4) and (y_i + D) with a minus sign give the denominator alpha + sum E - sum C; eq (7) has alpha2 + sum C + sum E; the paper states neither the correction nor alpha1 = alpha2 (PDF 12-13 page views)"
+  },
+  {
+   "item": "Stimulus for the Figure 1c runs: fixed and variable patch luminances and patch sizes",
+   "class": "input",
+   "page": "5, 32",
+   "status": "named_source_not_held",
+   "source": "Levelt 1965a and Anstis and Ho 1998 (data protocol; neither in titles.tsv)",
+   "where": "text gives the one-eye fixed, other-eye variable protocol only (PDF 5); Figure 1c axes run 0 to 100, no stated patch size"
+  },
+  {
+   "item": "Mapping from stimulus luminance to the input range of the discounting stage",
+   "class": "input",
+   "page": "7-9",
+   "status": "no_source",
+   "source": "none; the paper points nowhere",
+   "where": "not stated on any page"
+  },
+  {
+   "item": "Initial conditions of binocular activity y and filled-in brightness",
+   "class": "initial-condition",
+   "page": "12-13",
+   "status": "no_source",
+   "source": "none; the paper points nowhere",
+   "where": "PDF 13 says the resting equilibrium potential equals zero, which is not a stated start state for the runs"
+  },
+  {
+   "item": "Integration method, step, run length and stopping rule for eq (1), or the equilibrium solver for eq (7)",
+   "class": "numerical-procedure",
+   "page": "12-13",
+   "status": "no_source",
+   "source": "none; the paper points nowhere",
+   "where": "no Euler, Runge-Kutta, step, solver or stopping wording on any page; dt occurs only in dy/dt; eq (7) is stated as the equilibrium of (4) but the run route is not given"
+  },
+  {
+   "item": "Read-out rule: which model quantity (binocular activity y_i at equilibrium, or the filled-in surface value) is plotted, and how equal-brightness points are located",
+   "class": "numerical-procedure",
+   "page": "5, 12-13",
+   "status": "no_source",
+   "source": "none; Section 2.1 gives the data protocol only",
+   "where": "the paper says filling-in produces the visible surface (PDF 13) but does not say which quantity the isobrightness curves plot"
+  },
+  {
+   "item": "Network size n, cell spacing and the patch footprint in cells",
+   "class": "constant",
+   "page": "12-13",
+   "status": "no_source",
+   "source": "none; the paper points nowhere",
+   "where": "sums run over k = 1 to n (PDF 12-13); n, the grid and the patch footprint are not printed"
+  }
+ ]
 }

@@ -2,35 +2,39 @@
   "tumbler": "1.12.262",
   "headline": "Simulation 1: the three-cell weight test of Section 7 (network of Fig. 6, learned weights in Tables 3 to 7), comparing gated learning rules on how well their learned weights separate.",
   "headline_page": "PDF pp. 6 to 8",
+  "headline_changed": false,
+  "has_simulation": true,
+  "page_checked": true,
   "equations_complete": true,
   "state_variables": 3,
   "missing_constants": 5,
-  "missing_functions_or_kernels": 0,
+  "missing_functions_or_kernels": 1,
   "missing_initial_conditions": 1,
   "missing_inputs": 0,
-  "missing_numerical_procedure": 2,
+  "missing_numerical_procedure": 1,
   "missing_total": 8,
   "resolved_by_held": 0,
   "named_source_not_held": 3,
   "no_source": 5,
+  "printed_items": 23,
   "quantitative_target": true,
-  "one_line": "Synaptic STDP rule with gated decay; in a three-cell network, gated rules separate learned weights better than the ungated rule.",
+  "one_line": "Synaptic STDP rule with gated decay; in a three-cell network, gated rules separate learned weights better than the ungated rule. Not buildable from the printed text: gbar_s, tau, V_theta and the Section 7 X_post constants A and C are missing.",
   "items": [
     {
-      "item": "gbar_s, the conductance scale of the presynaptic alpha-type signal",
+      "item": "gbar_s, the conductance scale of the presynaptic alpha-type signal (eq. 4)",
       "class": "constant",
       "page": "2",
       "status": "named_source_not_held",
       "source": null,
-      "where": "Eq. (4) prints gbar_s with no value. Relations (p. 5) names Gorchetchnikov and Hasselmo (2005) for the mechanism X_pre = g_s; that work is not in the collection."
+      "where": "Eq. (4) prints gbar_s with no value. The p. 5 text, citing Gorchetchnikov and Hasselmo (in press, the AHP-current rule), names that work for the mechanism X_pre = g_s. It is not in titles.tsv or aliases.tsv."
     },
     {
-      "item": "tau, the conductance time constant for Section 7",
+      "item": "tau, the conductance time constant of g_s in Section 7",
       "class": "constant",
       "page": "6",
       "status": "named_source_not_held",
       "source": null,
-      "where": "tau = 2 ms is printed only for Figs. 3 and 5 (pp. 3, 6). Section 7 prints no tau. Same source as gbar_s, not held."
+      "where": "tau = 2 ms is printed only for Figs. 3 and 5 (PDF pp. 3, 6). Section 7 (pp. 6 to 8) prints no tau. Same source as gbar_s, not held."
     },
     {
       "item": "V_theta, the spiking threshold in eq. (14)",
@@ -38,23 +42,31 @@
       "page": "5",
       "status": "named_source_not_held",
       "source": null,
-      "where": "Eq. (14) prints V_theta with no value; the Section 7 and 8 parameter lists give none. Same source as gbar_s, not held."
+      "where": "Eq. (14) prints V_theta with no value. Section 7 prints none (p. 6); Section 8 (p. 8) gives none. Same cited source, not held."
     },
     {
-      "item": "A, the transition slope of the revised postsynaptic signal (eq. 14)",
+      "item": "A, the transition slope of the postsynaptic signal (eq. 14), for Section 7",
       "class": "constant",
       "page": "5",
       "status": "no_source",
       "source": null,
-      "where": "Section 7 prints no A (p. 6). The paper says A and C can be computed from measured durations but gives no values (Discussion, p. 9)."
+      "where": "Section 7 (p. 6) prints no A. Section 8 (p. 8) gives A = -0.175, but for Section 8 only. The Discussion (p. 9) says A and C can be computed from measured durations and gives no values."
     },
     {
-      "item": "C, the recovery slope of the revised postsynaptic signal (eq. 14)",
+      "item": "C, the recovery slope of the postsynaptic signal (eq. 14), for Section 7",
       "class": "constant",
       "page": "5",
       "status": "no_source",
       "source": null,
-      "where": "Section 7 prints no C (p. 6). Same statement on measured durations, p. 9, with no values."
+      "where": "Section 7 prints no C (p. 6). Section 8 gives C = 0.02 for Section 8 only. Same Discussion statement, no values (p. 9)."
+    },
+    {
+      "item": "Which X_post form Section 7 uses (eq. 5 or eq. 14)",
+      "class": "function-or-kernel",
+      "page": "6",
+      "status": "no_source",
+      "source": null,
+      "where": "Section 7 names only X_pre X_post in eq. (22) and states no postsynaptic signal form or parameter set. The X_post approximation with its parameters is introduced for Section 8 (p. 8) and is not stated to carry over."
     },
     {
       "item": "Initial state of g_s and V_soma at the start of each trial",
@@ -70,15 +82,7 @@
       "page": "all nine pages",
       "status": "no_source",
       "source": null,
-      "where": "Not printed on any page (note, Parameters and Port assessment)."
-    },
-    {
-      "item": "Stopping rule for the 'asymptote' weights of Tables 3 to 7",
-      "class": "numerical-procedure",
-      "page": "7 to 8",
-      "status": "no_source",
-      "source": null,
-      "where": "Run lengths of 1 s and 5 s are printed (p. 6). The criterion for reaching the asymptote is not stated; Table 7 marks asymptote after 1 s and 5 s (p. 8)."
+      "where": "Not printed on any page. The Discussion (p. 9) mentions integration steps of a simulation, with no method or step."
     }
   ]
 }

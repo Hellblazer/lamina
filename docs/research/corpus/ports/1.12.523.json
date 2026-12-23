@@ -2,18 +2,21 @@
   "tumbler": "1.12.523",
   "headline": "Per-image object solution time from 424 recorded IT sites with linear SVM decoders shows challenge images reaching monkey-level decoding about 30 ms later than control images (median 145 vs 115 ms), Figure 2A to 2C.",
   "headline_page": "Results PDF pp. 6 to 7; Figure 2 legend PDF p. 21, image PDF p. 35",
+  "page_checked": true,
+  "has_simulation": true,
   "equations_complete": false,
   "state_variables": 0,
   "quantitative_target": true,
   "one_line": "Experimental study with linear decoders and DCNN encoding of 424 macaque IT sites; challenge images reach monkey-level decoding about 30 ms later than controls.",
-  "missing_total": 9,
+  "printed_items": 11,
+  "missing_total": 8,
   "resolved_by_held": 0,
   "named_source_not_held": 4,
-  "no_source": 5,
+  "no_source": 4,
   "missing_constants": 2,
   "missing_functions_or_kernels": 1,
   "missing_initial_conditions": 0,
-  "missing_inputs": 4,
+  "missing_inputs": 3,
   "missing_numerical_procedure": 2,
   "items": [
     {
@@ -36,14 +39,6 @@
       "item": "OST crossing definition: linear interpolation of decoder accuracy and time at which it reaches the pooled monkey level, given in words only",
       "class": "function-or-kernel",
       "page": 30,
-      "status": "no_source",
-      "source": null,
-      "where": null
-    },
-    {
-      "item": "Training image set for each decoder (100 per object): the selection rule is not stated",
-      "class": "input",
-      "page": 29,
       "status": "no_source",
       "source": null,
       "where": null
@@ -83,7 +78,7 @@
     {
       "item": "Stochastic gradient descent solver settings for the linear SVM (learning rate, epochs, stopping rule); the solver is named, its settings are not",
       "class": "numerical-procedure",
-      "page": 30,
+      "page": 29,
       "status": "no_source",
       "source": null,
       "where": null

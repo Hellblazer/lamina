@@ -3,37 +3,198 @@
   "headline": "The headline simulation is the Polat et al. (1998) contrast cross-over: the model V1 layer 4 contrast curves with and without collinear flankers (Fig. 1c), with the full V1 and V2 network run for the spatial cross-sections in Fig. 7, showing flankers raise weak-target responses and lower strong-target responses.",
   "headline_page": "2",
   "equations_complete": false,
-  "state_variables": 9,
+  "state_variables": 12,
   "missing_constants": 4,
   "missing_functions_or_kernels": 4,
+  "missing_equations": 3,
   "missing_initial_conditions": 1,
-  "missing_inputs": 2,
-  "missing_numerical_procedure": 4,
-  "missing_total": 19,
-  "resolved_by_held": 0,
-  "named_source_not_held": 5,
-  "no_source": 14,
+  "missing_inputs": 5,
+  "missing_numerical_procedure": 5,
+  "missing_total": 22,
+  "resolved_by_held": 1,
+  "named_source_not_held": 0,
+  "no_source": 21,
   "quantitative_target": true,
-  "one_line": "Laminar V1-V2 circuit with folded feedback; the headline Polat simulation shows collinear flankers raising weak-target responses and lowering strong ones, a contrast cross-over.",
+  "one_line": "Laminar V1-V2 circuit (Grossberg and Raizada 2000); the Polat collinear-flanker simulation (Fig. 1c, Fig. 7) is the headline. Equations and parameters are printed, but the four long-range kernels are maps only, three equations carry index typos, and the solver setup (step, tolerance, grid, boundary, initial state) is unprinted.",
+  "page_checked": true,
+  "has_simulation": true,
+  "printed_items": 49,
   "items": [
-    {"item": "Scale factors for the layer 4 long-range kernels W+ and W- (described as linearly scaled from Grossberg and Williamson 1998)", "class": "constant", "page": "16", "status": "named_source_not_held", "source": "Grossberg and Williamson 1998 (1.12.459; 2000 version 1.12.458)", "where": "Held note gives the developmental rules (eqs 37, 38, 40, PDF 38) and W_range = 7 (PDF 39), but no scale used for the 1.12.422 kernels; its W+ coefficients 1.0, 0.5, 0.4 (Fig. 13) are destabilisation multipliers."},
-    {"item": "Scale factor for the layer 2/3 long-range kernel H (described as linearly scaled from Grossberg and Williamson 1998)", "class": "constant", "page": "17", "status": "named_source_not_held", "source": "Grossberg and Williamson 1998 (1.12.459; 2000 version 1.12.458)", "where": "Held note gives H = U V (eq 27) with H_range = 11 (PDF 39); no scale for the 1.12.422 kernel is printed there."},
-    {"item": "Index of the second T-11 entry (value 0.0388) in the self-organised layer 2/3 inhibitory kernel set", "class": "constant", "page": "18", "status": "no_source", "source": "none", "where": "none"},
-    {"item": "Length of the V2 long-range bipole kernel H^V2 (printed only as longer range than H)", "class": "constant", "page": "17", "status": "no_source", "source": "none", "where": "none"},
-    {"item": "Input strength for the Polat et al. simulation", "class": "input", "page": "18", "status": "no_source", "source": "none", "where": "none"},
-    {"item": "Numerical values of the low and high target contrast used for the Fig. 7 rows (zero contrast is stated)", "class": "input", "page": "10", "status": "no_source", "source": "none", "where": "none"},
-    {"item": "Form of the layer 4 long-range kernel W+ (its shape is printed only as a map in Fig. 10)", "class": "function-or-kernel", "page": "16", "status": "named_source_not_held", "source": "Grossberg and Williamson 1998 (1.12.459; 2000 version 1.12.458)", "where": "Held note gives the learning law eq 38, window eq 39 and spatial averaging eq 40 (PDF 38), with the learned kernel values not printed; its developmental step size is unprinted (PDF 39)."},
-    {"item": "Form of the layer 4 long-range kernel W- (its shape is printed only as a map in Fig. 10)", "class": "function-or-kernel", "page": "16", "status": "named_source_not_held", "source": "Grossberg and Williamson 1998 (1.12.459; 2000 version 1.12.458)", "where": "Held note gives the learning law eq 37 and averaging eq 40 (PDF 38); the learned kernel values are not printed."},
-    {"item": "Form of the layer 2/3 long-range kernel H (its shape is printed only as a map in Fig. 11)", "class": "function-or-kernel", "page": "17", "status": "named_source_not_held", "source": "Grossberg and Williamson 1998 (1.12.459; 2000 version 1.12.458)", "where": "Held note gives H = U V (eq 27) with U and V learned under the developmental rules; the learned arrays are not printed."},
-    {"item": "Form of the V2 long-range bipole kernel H^V2 (its shape is printed only as a map in Fig. 11)", "class": "function-or-kernel", "page": "17", "status": "no_source", "source": "none", "where": "none"},
-    {"item": "Index of the Gaussian in Eq. (4): the second term is printed with (q-1)^2 where (q-j)^2 is expected", "class": "equation", "page": "14", "status": "no_source", "source": "none", "where": "none"},
-    {"item": "Index of the LGN OFF cell factor in Eq. (6): printed as v_il in the (1 - v) factor where v_ij is expected", "class": "equation", "page": "14", "status": "no_source", "source": "none", "where": "none"},
-    {"item": "Summation index of the layer 6 off-surround term in Eq. (8): x_ijk sits inside the sum over p, q, k, so the intended spatial index is not printed", "class": "equation", "page": "14", "status": "no_source", "source": "none", "where": "none"},
-    {"item": "Layer 2/3 pyramidal and interneuron dynamics for V2: Eqs. (22) and (23) print V2 layers 6 and 4 only", "class": "equation", "page": "18", "status": "no_source", "source": "none", "where": "none"},
-    {"item": "Spatial grid size, lattice extent and number of positions", "class": "numerical-procedure", "page": "14", "status": "no_source", "source": "none", "where": "none"},
-    {"item": "Integration time step for the fourth-order Runge-Kutta integration to equilibrium", "class": "numerical-procedure", "page": "14", "status": "no_source", "source": "none", "where": "none"},
-    {"item": "Equilibrium stopping tolerance and rule (run is integrated until equilibrium, with no tolerance stated)", "class": "numerical-procedure", "page": "14", "status": "no_source", "source": "none", "where": "none"},
-    {"item": "Initial state of the cell activities before integration", "class": "initial-condition", "page": "14", "status": "no_source", "source": "none", "where": "none"},
-    {"item": "Boundary handling at the edges of the spatial lattice", "class": "numerical-procedure", "page": "14", "status": "no_source", "source": "none", "where": "none"}
+    {
+      "item": "Scale factor for the layer 4 inhibitory-to-excitatory kernel W+ (stated only as linearly scaled from the 1998 self-organised kernel)",
+      "class": "constant",
+      "page": "16",
+      "status": "no_source",
+      "source": "none",
+      "where": "Source Grossberg and Williamson 1998 (1.12.459, held) is held and prints its own kernel rules (eqs 37, 38, 40) and W_range = 7, but no scale for this paper's kernels; its W+ coefficients 1.0, 0.5, 0.4 (Fig. 13) are destabilisation multipliers."
+    },
+    {
+      "item": "Scale factor for the layer 4 inhibitory-to-inhibitory kernel W- (stated only as a little stronger than W+)",
+      "class": "constant",
+      "page": "16",
+      "status": "no_source",
+      "source": "none",
+      "where": "No value in this paper; the held 1998 note prints no scale for these kernels."
+    },
+    {
+      "item": "Scale factor for the layer 2/3 long-range kernel H (stated only as linearly scaled from the 1998 kernel)",
+      "class": "constant",
+      "page": "17",
+      "status": "no_source",
+      "source": "none",
+      "where": "Held 1998 note gives H = U V (eq 27) with H_range = 11 (PDF 39); no scale for this paper's kernel is printed there."
+    },
+    {
+      "item": "Length of the V2 long-range bipole kernel H^V2 (printed only as longer than the V1 kernel)",
+      "class": "constant",
+      "page": "17",
+      "status": "no_source",
+      "source": "none",
+      "where": "Stated qualitatively (p. 18, Amir et al. 1993 cited for longer range); no number printed."
+    },
+    {
+      "item": "Form of the layer 4 long-range kernel W+ (shape printed only as a map, Fig. 10a)",
+      "class": "function-or-kernel",
+      "page": "16",
+      "status": "no_source",
+      "source": "none",
+      "where": "Held 1998 note prints the learning law (eq 38), window (eq 39) and averaging (eq 40) and shows learned kernels only as maps (Fig. 14); the learned values are not printed there or here."
+    },
+    {
+      "item": "Form of the layer 4 long-range kernel W- (shape printed only as a map, Fig. 10b)",
+      "class": "function-or-kernel",
+      "page": "16",
+      "status": "no_source",
+      "source": "none",
+      "where": "Held 1998 note prints learning law eq 37 and averaging eq 40; learned values not printed."
+    },
+    {
+      "item": "Form of the layer 2/3 long-range kernel H (shape printed only as a map, Fig. 11a)",
+      "class": "function-or-kernel",
+      "page": "17",
+      "status": "no_source",
+      "source": "none",
+      "where": "Held 1998 note gives H = U V (eq 27) with U and V learned; the learned arrays are not printed (maps only, Fig. 14)."
+    },
+    {
+      "item": "Form of the V2 long-range bipole kernel H^V2 (shape printed only as a map, Fig. 11b)",
+      "class": "function-or-kernel",
+      "page": "17",
+      "status": "no_source",
+      "source": "none",
+      "where": "Stated only as the V1 kernel with longer range; no kernel values or length printed."
+    },
+    {
+      "item": "Index in Eq. (4): the Gaussian is printed with (q-1)^2 where (q-j)^2 is expected",
+      "class": "equation",
+      "page": "14",
+      "status": "no_source",
+      "source": "none",
+      "where": "Printed as (p-i)^2 + (q-1)^2 in the image. The intended form is evident for a 2D Gaussian, but the paper gives no correction and names no source for this kernel."
+    },
+    {
+      "item": "Index in Eq. (6): LGN OFF factor printed as (1 - v_il) where (1 - v_ij) is expected",
+      "class": "equation",
+      "page": "14",
+      "status": "no_source",
+      "source": "none",
+      "where": "Printed index typo in the image; no correction in the paper."
+    },
+    {
+      "item": "Summation in Eq. (8): x_ijk sits inside the sum over p, q, k, so the intended presynaptic index is not printed",
+      "class": "equation",
+      "page": "14",
+      "status": "no_source",
+      "source": "none",
+      "where": "Printed as B_ij = C2 sum over pqk of G_pq(i,j,s1) x_ijk; the spatial index of x is not corrected."
+    },
+    {
+      "item": "Flanker contrast (Fig. 1a caption: fixed high-contrast)",
+      "class": "input",
+      "page": "2",
+      "status": "resolved_by_held",
+      "source": "Polat et al. 1998 (1.12.443), Results PDF p. 3: two 80% flanks; Methods give 50% or 80% per cell",
+      "where": "The held source prints the value. The model input strength that maps this contrast to I_ij is a separate missing item."
+    },
+    {
+      "item": "Raw input strength I for the Polat simulation (model value, not contrast)",
+      "class": "input",
+      "page": "18",
+      "status": "no_source",
+      "source": "none",
+      "where": "A.8 says the Polat, Roelfsema and Reynolds runs share one parameter set, and prints I = 0.31 (Roelfsema) and I = 0.36 (Reynolds) only."
+    },
+    {
+      "item": "Numerical values of the low and high target contrast used in the Fig. 7 rows (zero contrast is stated)",
+      "class": "input",
+      "page": "10",
+      "status": "no_source",
+      "source": "none",
+      "where": "Polat 1998 gives a 0.5% to 80% range and Fig. 1c plots 7% to 24%; neither fixes the model values used for Fig. 7."
+    },
+    {
+      "item": "Gabor spatial form, size and the mapping from contrast to the retinal input I_ij",
+      "class": "input",
+      "page": "2",
+      "status": "no_source",
+      "source": "none",
+      "where": "Fig. 1a is a schematic; the held Polat note gives CRF sizes for two cells only and no model mapping."
+    },
+    {
+      "item": "Lattice positions and spacing of the target and the two flankers (Fig. 7 shows them only on the axis)",
+      "class": "input",
+      "page": "10",
+      "status": "no_source",
+      "source": "none",
+      "where": "Polat 1998 gives centre-to-centre separation of 3 to 4 wavelengths, not lattice units; the grid spacing that would convert it is not printed."
+    },
+    {
+      "item": "Initial state of the cell activities before integration",
+      "class": "initial-condition",
+      "page": "14",
+      "status": "no_source",
+      "source": "none",
+      "where": "Not stated."
+    },
+    {
+      "item": "Spatial grid size, two-dimensional lattice extent and number of positions (Fig. 7 cross-section axis shows positions 1 to 40)",
+      "class": "numerical-procedure",
+      "page": "14",
+      "status": "no_source",
+      "source": "none",
+      "where": "Only the 1D cross-section axis is printed; the 2D extent is not."
+    },
+    {
+      "item": "Integration time step for the fourth-order Runge-Kutta integration",
+      "class": "numerical-procedure",
+      "page": "14",
+      "status": "no_source",
+      "source": "none",
+      "where": "Stated as RK4 'until equilibrium was reached' with no step; the held 1998 note also prints no step."
+    },
+    {
+      "item": "Equilibrium stopping tolerance and rule (run integrated until equilibrium, no tolerance stated)",
+      "class": "numerical-procedure",
+      "page": "14",
+      "status": "no_source",
+      "source": "none",
+      "where": "Held 1998 note prints a 0.002 threshold for its own runs, but this paper names no source for its stopping rule."
+    },
+    {
+      "item": "Boundary handling at the edges of the spatial lattice",
+      "class": "numerical-procedure",
+      "page": "14",
+      "status": "no_source",
+      "source": "none",
+      "where": "Not stated."
+    },
+    {
+      "item": "Which equations are integrated and which are replaced by the algebraic equilibrium forms (eqs 16 and 18 for layers 6 and 4)",
+      "class": "numerical-procedure",
+      "page": "15-16",
+      "status": "no_source",
+      "source": "none",
+      "where": "Eqs 15 and 17 are said to be 'solved at equilibrium, giving' eqs 16 and 18, while the appendix says all equations were integrated by RK4; the procedure is not stated."
+    }
   ]
 }

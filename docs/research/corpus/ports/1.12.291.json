@@ -1,148 +1,167 @@
 {
   "tumbler": "1.12.291",
-  "headline": "The online ON/OFF boiler-control run comparing Gaussian and Fuzzy ARTMAP (Figures 3 and 4, PDF pp. 9-10) is the headline simulation; the authors claim Gaussian ARTMAP gives clearer decision regions and fewer switches.",
+  "headline": "The online boiler-control run comparing Gaussian and Fuzzy ARTMAP: decision regions in Figures 3 and 4 (PDF pp. 9-10) and the switching frequency in Table 1 (PDF p. 12). The authors claim Gaussian ARTMAP gives clearer regions and fewer switches.",
   "headline_page": "9-10",
-  "one_line": "Fuzzy and Gaussian ARTMAP as online controllers for one university building's boiler; the online ON/OFF run shows Gaussian ARTMAP giving clearer regions and fewer switches.",
+  "one_line": "Fuzzy and Gaussian ARTMAP as online controllers for one university building's boiler. The run's decision regions (Figures 3-4) and switching counts (Table 1) are the headline; the building model that generates the inputs is not printed.",
   "equations_complete": false,
   "state_variables": 7,
-  "missing_total": 16,
-  "missing_constants": 4,
-  "missing_functions_or_kernels": 5,
-  "missing_initial_conditions": 0,
+  "missing_total": 18,
+  "missing_constants": 5,
+  "missing_functions_or_kernels": 6,
+  "missing_initial_conditions": 1,
   "missing_inputs": 4,
-  "missing_numerical_procedure": 3,
-  "resolved_by_held": 2,
-  "named_source_not_held": 7,
-  "no_source": 7,
+  "missing_numerical_procedure": 2,
+  "resolved_by_held": 4,
+  "named_source_not_held": 0,
+  "no_source": 14,
   "quantitative_target": true,
+  "page_checked": true,
+  "has_simulation": true,
+  "printed_items": 17,
   "items": [
     {
-      "item": "alpha, the Fuzzy ART choice parameter (value)",
+      "item": "alpha, Fuzzy ART choice parameter (value)",
       "class": "constant",
       "page": "4",
-      "status": "named_source_not_held",
-      "source": "1.89.35",
-      "where": "p. 4 prints only alpha > 0 and the limit alpha -> 0. Held note 1.89.35 gives alpha >= 0.001 in all its simulations and 0.001, 0.1, 1.0 for its letter task (pp. 3-4, 14); these are its own benchmark settings, not a boiler value."
+      "status": "no_source",
+      "source": "none",
+      "where": "p. 4 gives alpha > 0 and the limit alpha -> 0 only. Held 1.89.35 uses alpha 0.001, 0.1 and 1.0 for its own tasks, not for this boiler run, so it does not fix this run's value."
     },
     {
-      "item": "beta, the Fuzzy ART learning rate (value)",
+      "item": "beta, Fuzzy ART learning rate (value)",
       "class": "constant",
-      "page": "4",
-      "status": "named_source_not_held",
+      "page": "3-4",
+      "status": "resolved_by_held",
       "source": "1.89.35",
-      "where": "p. 4 prints only beta in [0,1]. Held note 1.89.35 prints beta = 1 (fast learning) for every simulation it reports (p. 4, eq. 11); no value is given for this boiler model."
+      "where": "p. 3 names fast learning for Fuzzy ARTMAP and p. 4 gives beta in [0,1]. Held 1.89.35 (note, eq. 11 and simulation settings) defines fast learning as beta = 1."
     },
     {
-      "item": "gamma squared, Gaussian variance initialisation (value)",
+      "item": "gamma, Gaussian variance initialisation (value)",
       "class": "constant",
       "page": "6",
-      "status": "named_source_not_held",
-      "source": "1.89.11",
-      "where": "p. 6 names gamma squared without a value. Held note 1.89.11 gives gamma 0.5, 1.0, 2.0, 4.0 and 16.0 for its own tasks, with no fitting rule and no value for the boiler."
+      "status": "no_source",
+      "source": "none",
+      "where": "p. 6 eq. 9 defines gamma but gives no value. Held 1.89.11 uses 0.5, 1.0, 2.0, 4.0 and 16.0 for its own tasks and gives no fitting rule, so it does not fix this run's value."
     },
     {
-      "item": "slopes of the linear automatic setpoint rule and the setpoint stop tolerance (values)",
+      "item": "Gaussian ARTMAP baseline vigilance (value)",
+      "class": "constant",
+      "page": "6",
+      "status": "no_source",
+      "source": "none",
+      "where": "The paper has no vigilance for Gaussian ARTMAP and no reset rule. Held 1.89.11 sets baseline vigilance to zero for its own simulations; that is not stated for this paper."
+    },
+    {
+      "item": "slopes of the linear setpoint rule and the setpoint stop tolerance (values)",
       "class": "constant",
       "page": "7",
       "status": "no_source",
       "source": "none",
-      "where": "p. 7 says the desired water temperature falls linearly when the building is too hot and rises linearly when too cold; slopes and approximation tolerance are not stated, and the paper names no source for them."
+      "where": "p. 7 says the hot water setting is linearly reduced or increased until the building temperature is approximately equal to the desired value, with no slope or tolerance printed."
     },
     {
-      "item": "input dimension M of ART a",
-      "class": "input",
+      "item": "Gaussian match-tracking and reset rule for Gaussian ARTMAP",
+      "class": "function-or-kernel",
+      "page": "6",
+      "status": "resolved_by_held",
+      "source": "1.89.11",
+      "where": "The paper has no reset or search rule for Gaussian ARTMAP. Held 1.89.11 prints match-tracking reset rho = g'_J(I) as its eq. 14 (note row, p. 14)."
+    },
+    {
+      "item": "inter-ART map field output and match tracking (Fuzzy ARTMAP)",
+      "class": "function-or-kernel",
+      "page": "5",
+      "status": "resolved_by_held",
+      "source": "1.89.35",
+      "where": "p. 5 describes the map field and match tracking in prose only. Held 1.89.35 prints the map field output (eq. 34), the map field mismatch and acceptance tests (eqs. 35, 38) and the ART_a vigilance raise (eqs. 36, 37), on p. 7 of that paper."
+    },
+    {
+      "item": "map field learning law (weights of the active ART_a node toward the map field output)",
+      "class": "function-or-kernel",
+      "page": "5",
+      "status": "no_source",
+      "source": "none",
+      "where": "The paper gives no equation for map field learning. Held 1.89.35 names map field learning in its section VI page list, but its note has no printed equation row for it, so it is not counted as resolved."
+    },
+    {
+      "item": "minimax learning rule (ART_a vigilance raise by the smallest amount that corrects a predictive error)",
+      "class": "function-or-kernel",
+      "page": "5",
+      "status": "resolved_by_held",
+      "source": "1.89.35",
+      "where": "p. 5 describes the minimax rule in prose only. Held 1.89.35 names it in its match-tracking section (note p. 7). I did not check that held page image."
+    },
+    {
+      "item": "UCLan building heat simulation model (equations and parameters)",
+      "class": "function-or-kernel",
       "page": "7",
       "status": "no_source",
       "source": "none",
-      "where": "p. 7 lists the inputs (time, and the current and four lagged values of four series). The dimension is not printed; a count of about 21 is an inference from that list."
+      "where": "No equations or parameters for the building model are printed. p. 7 says only that this paper is a similar case study to [13]. [13] (Mokhtar and Liu 2011) is not held."
     },
     {
-      "item": "physical scale and range of the temperature inputs",
-      "class": "input",
-      "page": "4",
+      "item": "ART_b encoding of the setpoint input and its output",
+      "class": "function-or-kernel",
+      "page": "7",
       "status": "no_source",
       "source": "none",
-      "where": "p. 4 says complement coding normalises the inputs but gives no range for the physical temperatures. The paper names no source for a range."
+      "where": "p. 7 says the desired configuration is presented to ART_b but gives no encoding or mapping to ART_a."
     },
     {
-      "item": "recorded outdoor temperature series, 5 March to 25 May 2012 (values)",
-      "class": "input",
+      "item": "integration method and step for the building simulation",
+      "class": "numerical-procedure",
       "page": "8",
       "status": "no_source",
       "source": "none",
-      "where": "p. 8 Figure 2 plots the recorded series, read approximately at about 2 to 24 degrees C. The series values are not printed and the paper names no data source."
+      "where": "The paper gives no solver, step or run procedure for the building simulation. The simulated temperatures are the input to the ARTMAPs."
+    },
+    {
+      "item": "learning stop tolerance (building approximately equal to desired value) and setpoint approximation tolerance",
+      "class": "numerical-procedure",
+      "page": "7",
+      "status": "no_source",
+      "source": "none",
+      "where": "p. 7 says learning stops when the building temperature is approximately equal to the desired value after six samples. No tolerance is printed."
     },
     {
       "item": "building, return-water and supply-water temperature series that drive the inputs",
       "class": "input",
       "page": "7",
-      "status": "named_source_not_held",
-      "source": "none",
-      "where": "p. 7 names these as inputs, and no measured series is plotted. Figure 7 plots a simulated building temperature. The series come from the building simulation model named on p. 18, which is not held."
-    },
-    {
-      "item": "UCLan Westlakes Samuel Lindow Building heat simulation model (equations and parameters)",
-      "class": "function-or-kernel",
-      "page": "18",
-      "status": "named_source_not_held",
-      "source": "none",
-      "where": "The Highlights on p. 18 name the model. Its equations and parameters are not printed in the paper. No held work matches it in titles.tsv."
-    },
-    {
-      "item": "integration method and step for the building simulation",
-      "class": "numerical-procedure",
-      "page": "18",
-      "status": "named_source_not_held",
-      "source": "none",
-      "where": "Not printed on any of the 18 pages. The paper names the model that would carry the method (p. 18), but the model is not held."
-    },
-    {
-      "item": "learning stop rule tolerance (building approximately equal to desired value) and setpoint approximation tolerance",
-      "class": "numerical-procedure",
-      "page": "7",
       "status": "no_source",
       "source": "none",
-      "where": "p. 7 gives two wordings of the stop rule (equal; approximately equal after six samples). The tolerance is not stated and no source is named."
+      "where": "These series are produced by the building simulation (p. 6, results). No values or source are printed."
     },
     {
-      "item": "number of samples in the run and number of learning episodes",
-      "class": "numerical-procedure",
-      "page": "7",
+      "item": "recorded outdoor temperature series, 5 March to 25 May 2012",
+      "class": "input",
+      "page": "8",
       "status": "no_source",
       "source": "none",
-      "where": "The sampling interval (15 minutes) and the date range are printed on p. 7. The sample count and learning-episode count are not stated, and no source is named."
+      "where": "p. 8 Figure 2 plots the series only. Values are not printed and the data set is not held."
     },
     {
-      "item": "inter-ART map field output x^ab and match tracking (ART a vigilance raise to just above the match ratio)",
-      "class": "function-or-kernel",
-      "page": "7",
-      "status": "resolved_by_held",
-      "source": "1.89.35",
-      "where": "Held note 1.89.35 prints the four-case map field output (eq. 34), the vigilance raise rho_a just above |x^a|/|A| (eq. 36) and the initial map field weights of 1 (eq. 39), all on p. 7. Mokhtar's builds-on statement names Carpenter et al. 1992 for the inter-ART modules."
+      "item": "physical scale and range of the temperature inputs",
+      "class": "input",
+      "page": "4-5",
+      "status": "no_source",
+      "source": "none",
+      "where": "p. 4 says complement coding normalises the inputs, but no physical range or scale mapping is printed."
     },
     {
-      "item": "minimax learning rule (ART a vigilance raise by the smallest amount that corrects a predictive error)",
-      "class": "function-or-kernel",
+      "item": "encoding of the current date and time input",
+      "class": "input",
       "page": "5",
-      "status": "resolved_by_held",
-      "source": "1.89.35",
-      "where": "Mokhtar gives the rule in prose only (Section 2.2). Held note 1.89.35 names the minimax rule and prints the minimal-raise form as eq. 36 (p. 7). The minimax name itself is in prose only in the held note."
+      "status": "no_source",
+      "source": "none",
+      "where": "p. 5 lists 'current date and time' as input 1 with no encoding, scaling or cyclic form."
     },
     {
-      "item": "map field learning law (weights of the active ART a node toward the map field output)",
-      "class": "function-or-kernel",
-      "page": "5",
-      "status": "named_source_not_held",
-      "source": "1.89.35",
-      "where": "Mokhtar gives no form (Section 3). Held note 1.89.35 states the map field learning in prose only, with no equation, on p. 7."
-    },
-    {
-      "item": "ART b encoding of the setpoint input and its output, and how it corresponds to the ART a supervisory input",
-      "class": "function-or-kernel",
+      "item": "initial state of the building temperature at the start of the run",
+      "class": "initial-condition",
       "page": "7",
       "status": "no_source",
       "source": "none",
-      "where": "p. 7 says the user presents the new desired configuration to ART b and that it corresponds to ART a's input data, without saying how. No source is named."
+      "where": "p. 7 gives the initial ARTMAP classification (ON, 80 C, Learn = 1) but no initial building or water temperature for the simulation."
     }
   ]
 }

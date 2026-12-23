@@ -2,6 +2,10 @@
   "tumbler": "1.12.501",
   "headline": "Target swap: the model's selectivity for boat P and bowl N at the swap position reverses across about 600 swaps (Figure 1B, left).",
   "headline_page": "PDF p. 3 (Figure 1B; the 600 is printed in the caption)",
+  "headline_changed": false,
+  "has_simulation": true,
+  "page_checked": true,
+  "printed_items": 45,
   "one_line": "pARTSCAN is a view- and position-invariant IT learning model; its target-swap run reverses object selectivity at the swap position near 600 swaps.",
   "equations_complete": true,
   "state_variables": 5,
@@ -17,20 +21,20 @@
   "no_source": 4,
   "items": [
     {
-      "item": "N^v, the normalizing constant of the Gaussian kernels G^v in eq 6; the stated condition N^v sum G = 1 fixes it only in terms of itself, so no value is printed",
+      "item": "N^v, the normalizing constant of the Gaussian kernels G^v in eq 6. The printed condition N^v sum G^v = 1 places N^v twice, since G^v already contains N^v. Read literally, N^v = (sum exp)^(-1/2), which depends on the grid. Read as the text's intent ('chosen so that' the kernel sums to 1), N^v = 1/(sum exp). The paper does not say which, and no value is printed",
       "class": "constant",
       "page": 8,
       "status": "no_source",
       "source": "",
-      "where": "p. 8, eq 6 and the sentence after it; no value and no pointer to another work"
+      "where": "p. 8, eq 6 and the sentence after it; the condition is printed, the value and the choice between the two readings are not"
     },
     {
-      "item": "Retinal grid size and Gaussian kernel extent over which the sums over all p, q in eqs 4 and 5 run",
+      "item": "Retinal grid size and Gaussian kernel extent over which the sums over all p, q in eqs 4 and 5 run, and the grid on which the log-polar map of eq 7 is evaluated",
       "class": "numerical-procedure",
       "page": 8,
       "status": "no_source",
       "source": "",
-      "where": "grid and kernel extent are not printed on any of the 12 pages"
+      "where": "p. 8 gives eqs 4 to 7 with sums over all p, q and sigma_c = 0.3, sigma_s = 2 in grid units; neither the grid nor the kernel extent is printed on pp. 6, 8 or 9"
     },
     {
       "item": "Pixel scale that places the swap and non-swap objects 3 degrees above and below fixation on the retinal grid",
@@ -45,7 +49,7 @@
       "class": "input",
       "page": 6,
       "status": "named_source_not_held",
-      "source": "Li and DiCarlo (2008), the target-swap experiment the paper models; not in the collection (no entry in titles.tsv or aliases.tsv)",
+      "source": "Li and DiCarlo (2008), the experiment whose stimuli the paper uses (p. 6); not in the collection (no entry in titles.tsv or aliases.tsv)",
       "where": "p. 6 names P and N as boat and bowl and shows schematic views in Figure 5; no pixel images are printed"
     },
     {
@@ -54,7 +58,7 @@
       "page": 6,
       "status": "no_source",
       "source": "",
-      "where": "p. 6 gives the total and the three positions only"
+      "where": "p. 6 gives the total and the three positions only; the swap phase split (500 P-to-N and 500 N-to-P, alternating) is printed and is not counted here"
     }
   ]
 }

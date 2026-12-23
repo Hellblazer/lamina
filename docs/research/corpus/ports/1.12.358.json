@@ -1,76 +1,71 @@
 {
-  "tumbler": "1.12.358",
-  "headline": "Latin verb clustering sweep: ART1 on trigram features reaches adjusted Rand index 0.94 at vigilance 0.06, with 7 clusters against 5 attested classes (Figure 2, PDF p. 17).",
-  "headline_page": "17",
-  "one_line": "ART1 clusters Latin verbs into inflection classes from trigram features; the vigilance sweep peaks at adjusted Rand index 0.94 at rho 0.06.",
-  "equations_complete": true,
-  "missing_constants": 0,
-  "missing_functions_or_kernels": 0,
-  "missing_inputs": 2,
-  "missing_initial_conditions": 1,
-  "missing_numerical_procedure": 4,
-  "missing_total": 7,
-  "resolved_by_held": 1,
-  "named_source_not_held": 4,
-  "no_source": 2,
-  "state_variables": 7,
-  "quantitative_target": true,
-  "items": [
-    {
-      "item": "Latin lexeme-by-cell paradigm data: 227 lexemes, 9 cells, from the Romance Verbal Inflection Dataset 2.0.4 (the cell values themselves, not only the counts in Table 2)",
-      "class": "input",
-      "page": "10",
-      "status": "named_source_not_held",
-      "source": "Beniamine, Maiden and Round (2020), Romance Verbal Inflection Dataset 2.0.4; not in the collection",
-      "where": ""
-    },
-    {
-      "item": "Latin preprocessing: lingpy ipa2tokens tokenisation and the placeholder rule for defective forms (described only in outline)",
-      "class": "input",
-      "page": "10",
-      "status": "named_source_not_held",
-      "source": "lingpy (software) and Beniamine, Maiden and Round (2020); neither is held",
-      "where": ""
-    },
-    {
-      "item": "Order of the datapoints in each of the 10 random permutations (seed or ordering)",
-      "class": "numerical-procedure",
-      "page": "15",
-      "status": "named_source_not_held",
-      "source": "Zenodo code record and GitHub repository cited in Section 6; not held",
-      "where": ""
-    },
-    {
-      "item": "Initial bottom-up and top-down weights of a newly created category (the paper gives none)",
-      "class": "initial-condition",
-      "page": "14",
-      "status": "resolved_by_held",
-      "source": "Carpenter and Grossberg (1987), 1.89.21, which the paper names as its ART1 specification",
-      "where": "PDF 34, 36 and 52: developmental initial values z_ij(0) = L/(L-1+M) and z_ji(0) = 1 (eq. 71)"
-    },
-    {
-      "item": "Tie-breaking when two category activations or two matches are equal, in training",
-      "class": "numerical-procedure",
-      "page": "8",
-      "status": "named_source_not_held",
-      "source": "Zenodo code record and GitHub repository cited in Section 6; not held",
-      "where": ""
-    },
-    {
-      "item": "Run length: number of passes over the data per permutation, and whether each permutation starts a fresh network",
-      "class": "numerical-procedure",
-      "page": "15",
-      "status": "no_source",
-      "source": "",
-      "where": ""
-    },
-    {
-      "item": "Confidence-interval method (95 percent) for the bands plotted in Figure 2",
-      "class": "numerical-procedure",
-      "page": "15",
-      "status": "no_source",
-      "source": "",
-      "where": ""
-    }
-  ]
+ "tumbler": "1.12.358",
+ "headline": "Latin verb clustering sweep: ART1 on trigram features reaches adjusted Rand index 0.94 at vigilance 0.06, with 7 clusters against 5 attested classes (Figure 2, PDF p. 17).",
+ "headline_page": "17",
+ "page_checked": true,
+ "has_simulation": true,
+ "one_line": "ART1 clusters Latin verbs into inflection classes from trigram features; the vigilance sweep peaks at adjusted Rand index 0.94 at rho 0.06.",
+ "printed_items": 12,
+ "equations_complete": true,
+ "state_variables": 7,
+ "missing_total": 6,
+ "missing_constants": 0,
+ "missing_functions_or_kernels": 0,
+ "missing_inputs": 2,
+ "missing_initial_conditions": 1,
+ "missing_numerical_procedure": 3,
+ "resolved_by_held": 1,
+ "named_source_not_held": 4,
+ "no_source": 1,
+ "quantitative_target": true,
+ "items": [
+  {
+   "item": "Latin lexeme-by-cell paradigm data: 227 lexemes, 9 cells, from the Romance Verbal Inflection Dataset 2.0.4 (the cell values themselves, not only the counts in Table 2)",
+   "class": "input",
+   "page": "10",
+   "status": "named_source_not_held",
+   "source": "Beniamine, Maiden and Round (2020), Romance Verbal Inflection Dataset 2.0.4; not in the collection",
+   "where": ""
+  },
+  {
+   "item": "Latin preprocessing: lingpy ipa2tokens tokenisation and the placeholder rule for defective forms (described only in outline)",
+   "class": "input",
+   "page": "10",
+   "status": "named_source_not_held",
+   "source": "lingpy (software) and Beniamine, Maiden and Round (2020); neither is held",
+   "where": ""
+  },
+  {
+   "item": "Order of the datapoints in each of the 10 random permutations (seed or ordering)",
+   "class": "numerical-procedure",
+   "page": "15",
+   "status": "named_source_not_held",
+   "source": "Zenodo code record and GitHub repository cited in Section 6; not held",
+   "where": ""
+  },
+  {
+   "item": "Initial bottom-up and top-down weights of a newly created category (the paper gives none)",
+   "class": "initial-condition",
+   "page": "14",
+   "status": "resolved_by_held",
+   "source": "Carpenter and Grossberg (1987), 1.89.21, which the paper names as its ART1 specification",
+   "where": "PDF 34, 36 and 52: developmental initial values z_ij(0) = L/(L-1+M) and z_ji(0) = 1 (eq. 71)"
+  },
+  {
+   "item": "Tie-breaking when two category activations or two matches are equal, in training",
+   "class": "numerical-procedure",
+   "page": "8",
+   "status": "named_source_not_held",
+   "source": "Zenodo code record and GitHub repository cited in Section 6; not held",
+   "where": ""
+  },
+  {
+   "item": "Run length: number of passes over the data per permutation (a fresh network per permutation is printed on page 15)",
+   "class": "numerical-procedure",
+   "page": "15",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  }
+ ]
 }

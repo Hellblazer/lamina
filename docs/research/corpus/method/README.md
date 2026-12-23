@@ -1,8 +1,7 @@
 # How the paper catalog was checked
 
-lamina ports published models from the Grossberg school of cortical theory into one Java kit. An earlier round of
-ports rested on papers that had been skimmed, and some claims about figures and equations had been made without the
-page being viewed. The [repository postmortem](../../../postmortem/2026-12-21-repo-postmortem.md) gives that account.
+This catalog describes what each model needs before it can be ported. For the repository's own account of the earlier
+work, see the [repository postmortem](../../../postmortem/2026-12-21-repo-postmortem.md).
 
 The catalog in this folder describes the 318 papers in the project's paper collection. It was built so that each
 statement about a paper can be checked against a page. This section describes the process. The
@@ -30,7 +29,7 @@ Each paper went through the stages in order. Every stage writes its files before
 | 1. Reading | Reads the paper and writes a note. Each page of a segment is viewed as an image. | Sections present, a minimum number of words per page, the reader's last words matched to the text |
 | 2. Merge | Joins the segment notes of a long document into one master note. | Master equation table and word count against the segment notes |
 | 3. Page audit | Checks every equation row, numeric value and absence claim against the page image. | Each page has an image and a view line; equation rows cover the equation tags in the text |
-| 3b. Second transcription | A second agent transcribes every equation and tabulated constant without seeing the note, then the two tables are reconciled on the page. | Second table present and of comparable length |
+| 3b. Second transcription | A second agent transcribes every equation and tabulated constant without seeing the note, then the two tables are reconciled on the page. | Second table present, with at least 60% as many table lines as the note has equation rows |
 | 4. Prose audit | Checks each sentence of the other sections against the full text. | Audit section and its counts present |
 | 5. Verification | An independent reader reads the paper, then checks 20 claims, five of them on page images. | Verification report and counts present |
 | 6. Cross-model check | A second model, Codex, reads each note against the extracted text of its paper. Model papers only. | A tally line is present |

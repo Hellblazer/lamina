@@ -1,47 +1,26 @@
 {
   "tumbler": "1.89.24",
-  "headline": "No simulation: the paper reports none. The nearest run is default ARTMAP training and testing (steps B.1 to C.7, pp. 4 and 5) under the Section IV.A protocol (A.1 to A.13, p. 4), and it produces no output in the paper.",
-  "headline_page": "No figure or table of results. Claim in Section I, PDF p. 1; procedure on PDF pp. 4 and 5.",
-  "one_line": "Carpenter's 2003 specification of default ARTMAP, a fast-learning ART classifier; the paper reports no simulation, so no headline result exists to compare.",
-  "equations_complete": false,
+  "headline": "No simulation: the paper reports none. The headline is the default ARTMAP model it defines (training B.1 to B.11, testing C.1 to C.9, parameters Table II), run on any input in [0,1]^M. The paper gives no output to match.",
+  "headline_page": "No results figure or table; abstract and Section I on PDF p. 1; the model on PDF pp. 4 and 5; parameters Table II on PDF p. 3.",
+  "page_checked": true,
+  "has_simulation": false,
+  "one_line": "Carpenter's 2003 specification of default ARTMAP, a fast-learning ART classifier. The paper reports no simulation; the model's equations and all its parameters are printed, and three procedural rules are missing (input order and its random source, a tie rule in the node search, and the test case with no node above the threshold).",
+  "equations_complete": true,
   "state_variables": 7,
   "quantitative_target": false,
-  "missing_constants": 1,
-  "missing_functions_or_kernels": 1,
+  "printed_items": 30,
+  "missing_constants": 0,
+  "missing_functions_or_kernels": 0,
   "missing_initial_conditions": 0,
-  "missing_inputs": 1,
-  "missing_numerical_procedure": 2,
-  "missing_total": 5,
+  "missing_inputs": 0,
+  "missing_numerical_procedure": 3,
+  "missing_total": 3,
   "resolved_by_held": 0,
-  "named_source_not_held": 1,
-  "no_source": 4,
+  "named_source_not_held": 0,
+  "no_source": 3,
   "items": [
     {
-      "item": "Per-class sample count P for the random selection in A.5 (the paper says it has no default)",
-      "class": "constant",
-      "page": 4,
-      "status": "no_source",
-      "source": "none; the paper points nowhere for P",
-      "where": "none held"
-    },
-    {
-      "item": "A.11.c steepest-descent label-adjustment weighting: its thresholds beyond the 10 percent false alarm bound (the weighting is given in words only)",
-      "class": "function-or-kernel",
-      "page": 4,
-      "status": "no_source",
-      "source": "none; the paper gives no values or source for the thresholds",
-      "where": "none held"
-    },
-    {
-      "item": "Search order for nodes with equal T_j at step B.8 (sorted max to min with no secondary rule)",
-      "class": "numerical-procedure",
-      "page": 5,
-      "status": "no_source",
-      "source": "none; the paper states no tie rule",
-      "where": "none held"
-    },
-    {
-      "item": "Random-number source and seed for the random selection of inputs (A.5), the random class choice (A.11.b) and the random tie-breaking in A.11",
+      "item": "Input presentation order for training (B.6 selects the next input without an order) and the random source for the fixed random orderings in A.5; no generator or seed is named",
       "class": "numerical-procedure",
       "page": 4,
       "status": "no_source",
@@ -49,12 +28,21 @@
       "where": "none held"
     },
     {
-      "item": "Input data set: feature vectors in [0,1]^M, class labels and the number of classes for the run; the performance claim rests on Parsons and Carpenter (2003), which is not in the collection",
-      "class": "input",
-      "page": 1,
-      "status": "named_source_not_held",
-      "source": "Parsons and Carpenter 2003; not in the collection (no entry in titles.tsv or aliases.tsv)",
-      "where": "not held; no page of the held note applies"
+      "item": "Search order for nodes with equal T_j at B.8 (sorted max to min with no secondary rule)",
+      "class": "numerical-procedure",
+      "page": 5,
+      "status": "no_source",
+      "source": "none; the paper states no tie rule",
+      "where": "none held"
+    },
+    {
+      "item": "Test-time prediction when Lambda is empty (no committed node with T_j > alpha M, C.5): C.6.a and C.6.b cover only the non-empty cases",
+      "class": "numerical-procedure",
+      "page": 5,
+      "status": "no_source",
+      "source": "none; the paper gives no output for this case",
+      "where": "none held"
     }
-  ]
+  ],
+  "scope_note": "Removed from the previous list: per-class sample count P (A.5 allows all inputs, so P does not affect the run), A.11.c thresholds and the input data set (methodology and the cited 2003 performance claim, not the model defined here). Symbols alpha, beta, epsilon, rho and p print as empty glyphs in places; their identity is fixed by the labelled steps and by Table II on PDF p. 3, which prints the defaults 0.01, 1.0, -0.001, 0.0, 1.0, E=1, F=4, V=5."
 }

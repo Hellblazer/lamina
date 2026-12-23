@@ -2,19 +2,22 @@
  "tumbler": "1.12.293",
  "headline": "Stream classification by MPART with Random, Memory and Explorer queries at 1/500 frequency: hold-out accuracy against training samples on four data sets.",
  "headline_page": "PDF p. 7 (Figure 4; setup on p. 6)",
- "one_line": "MPART is a Fuzzy ART model with graph message passing for online active semi-supervised learning; its runs show hold-out accuracy rising on four datasets.",
+ "one_line": "MPART is a Fuzzy ART model with graph message passing for online active semi-supervised learning; its runs show hold-out accuracy rising on four datasets. The Figure 4 runs are buildable from the printed equations, Table 6 constants and Section 5 setup, except the query budget split (B and W) at 1/500, the pretrained BYOL and Parametric UMAP weights, and the Random and Memory query forms.",
  "equations_complete": false,
  "state_variables": 9,
  "quantitative_target": true,
  "missing_constants": 0,
  "missing_functions_or_kernels": 5,
  "missing_initial_conditions": 0,
- "missing_inputs": 0,
+ "missing_inputs": 1,
  "missing_numerical_procedure": 3,
- "missing_total": 8,
+ "missing_total": 9,
  "resolved_by_held": 0,
  "named_source_not_held": 2,
- "no_source": 6,
+ "no_source": 7,
+ "printed_items": 30,
+ "page_checked": true,
+ "has_simulation": true,
  "items": [
   {
    "item": "Parametric UMAP encoder weights: the pretrained embedding network used for all four data sets; the paper gives the training recipe (30% of each training split, 50 epochs, Table 5) but not the trained weights",
@@ -33,7 +36,7 @@
    "where": ""
   },
   {
-   "item": "CNN architecture of the Parametric UMAP encoder for Fashion MNIST and EMNIST Letters",
+   "item": "CNN architecture of the Parametric UMAP encoder for Fashion MNIST and EMNIST Letters (both appear in Figure 4)",
    "class": "function-or-kernel",
    "page": 14,
    "status": "no_source",
@@ -49,9 +52,17 @@
    "where": ""
   },
   {
-   "item": "Memory query rule: which sample is kept in the one-sample store of each period is not stated",
+   "item": "Memory query rule: which sample is kept in the one-sample store of each period is not stated beyond 'the maximum score s_t' (p. 7); ties and the store update on a new maximum are not described",
    "class": "function-or-kernel",
    "page": 7,
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "Budget split for the 1/500 runs of Figure 4: the caption gives only the frequency B/W = 1/500 with L = 3; text gives B = 1 or 2 and W in {100, 500, 1000, 2000} (p. 6), so B = 1, W = 500 and B = 2, W = 1000 both fit and the runs use one of them",
+   "class": "input",
+   "page": 6,
    "status": "no_source",
    "source": "",
    "where": ""

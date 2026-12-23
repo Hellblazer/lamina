@@ -1,97 +1,101 @@
 {
  "tumbler": "1.12.399",
- "headline": "No simulation is reported; the nearest headline result is Figure 6.13 (PDF p. 45), four signal-function storage modes labelled amplifies or quenches noise, drawn as schematic curves without values.",
- "headline_page": "45",
- "one_line": "Theory chapter on serial order in speech and motor control with no simulation; its nearest result, Figure 6.13, compares four signal-function storage modes schematically.",
- "equations_complete": false,
+ "headline": "No simulation or computed result is reported. The headline is the competitive STM network the chapter defines in Eq 29 (PDF p. 43), dx_i/dt = -A x_i + (B - x_i)[I_i + f(x_i)] - x_i[J_i + sum_{k != i} f(x_k)], built and run on any input.",
+ "headline_page": "43",
+ "headline_changed": true,
+ "one_line": "Theory chapter with no simulation; the build is the Eq 29 competitive STM network, fully specified in equations but with no values for its five constants, inputs, initial state, network size or numerical procedure.",
+ "has_simulation": false,
+ "page_checked": true,
+ "equations_complete": true,
  "state_variables": 1,
  "quantitative_target": false,
+ "printed_items": 6,
+ "missing_total": 10,
  "missing_constants": 5,
  "missing_functions_or_kernels": 0,
  "missing_initial_conditions": 1,
- "missing_inputs": 1,
+ "missing_inputs": 2,
  "missing_numerical_procedure": 2,
- "missing_total": 10,
  "resolved_by_held": 0,
- "named_source_not_held": 2,
- "no_source": 8,
+ "named_source_not_held": 0,
+ "no_source": 10,
  "items": [
   {
-   "item": "A, the STM decay rate in the summed equation dx/dt = -A x + (B - x) F (Eq 31) and the equilibrium Eq 33",
+   "item": "A, the STM decay rate in Eq 29 (dx_i/dt = -A x_i + (B - x_i)[I_i + f(x_i)] - x_i[J_i + sum f(x_k)])",
    "class": "constant",
-   "page": 46,
-   "status": "named_source_not_held",
-   "source": "Grossberg 1973 (named for the shunting network; not in collection)",
-   "where": ""
+   "page": 43,
+   "status": "no_source",
+   "source": "none",
+   "where": "The text gives no value. The Grossberg 1973 citation (text, categorical perception claim) is not attached to A or B."
   },
   {
-   "item": "B, the excitable-site bound in Eq 31 (sets the upper limit of x)",
+   "item": "B, the number of excitable sites per node in Eq 29",
    "class": "constant",
-   "page": 46,
-   "status": "named_source_not_held",
-   "source": "Grossberg 1973 (named for the shunting network; not in collection)",
-   "where": ""
+   "page": 43,
+   "status": "no_source",
+   "source": "none",
+   "where": "No value; same 1973 citation as A, not attached to B."
   },
   {
-   "item": "a, the scale of the linear, slower-than-linear, faster-than-linear and sigmoid signal forms of Figure 6.13",
+   "item": "a, the scale of the linear, slower-than-linear, faster-than-linear and sigmoid signal forms of f",
    "class": "constant",
    "page": 45,
    "status": "no_source",
    "source": "none",
-   "where": ""
+   "where": "Forms printed with a; no value."
   },
   {
-   "item": "b, the saturation constant of the slower-than-linear and sigmoid signal forms of Figure 6.13",
+   "item": "b, the saturation constant of the slower-than-linear and sigmoid signal forms",
    "class": "constant",
    "page": 45,
    "status": "no_source",
    "source": "none",
-   "where": ""
+   "where": "Forms printed with b; no value."
   },
   {
-   "item": "n, the exponent (n > 1) of the faster-than-linear signal form of Figure 6.13",
+   "item": "n, the exponent (n > 1) of the faster-than-linear signal form",
    "class": "constant",
    "page": 45,
    "status": "no_source",
    "source": "none",
-   "where": ""
+   "where": "Form printed with n; only the constraint n > 1 is given."
   },
   {
-   "item": "Input to the STM field for the storage-mode comparison (the total F of Eq 31 and the relative pattern theta_i), with no stimulus pattern or magnitude given",
+   "item": "Input values I_i and J_i for the run (the pattern and magnitudes); the timing is printed (delivered before t = 0, switched off at t = 0)",
    "class": "input",
-   "page": 46,
-   "status": "no_source",
-   "source": "none",
-   "where": ""
-  },
-  {
-   "item": "Closed-form or computed values of the normalized stored pattern X_i(infinity) and total X(infinity) that Figure 6.13 tabulates; no formula for these columns is printed",
-   "class": "equation",
    "page": 45,
    "status": "no_source",
    "source": "none",
    "where": ""
   },
   {
-   "item": "Initial STM state for any time-course run of the storage modes; none is printed for Figure 6.13",
+   "item": "Network size n (number of nodes); the equation is written for i = 1..n with no value for n",
+   "class": "input",
+   "page": 43,
+   "status": "no_source",
+   "source": "none",
+   "where": ""
+  },
+  {
+   "item": "Initial STM state x(0); Figure 6.13 shows X_i(0) only as a sketch with no values",
    "class": "initial-condition",
-   "page": 46,
-   "status": "no_source",
-   "source": "none",
-   "where": ""
-  },
-  {
-   "item": "Solver for the equilibrium Ax/(B - x) = f(x) (Eq 33): method, tolerance and stopping rule are not printed",
-   "class": "numerical-procedure",
-   "page": 46,
-   "status": "no_source",
-   "source": "none",
-   "where": ""
-  },
-  {
-   "item": "Whether Figure 6.13 was simulated or solved analytically, and if simulated the integration method, step and run length; the text does not say",
-   "class": "numerical-procedure",
    "page": 45,
+   "status": "no_source",
+   "source": "none",
+   "where": ""
+  },
+  {
+   "item": "Integration method, time step and run length for Eq 29; the chapter gives none and says computer simulations teach little without parameter classification",
+   "class": "numerical-procedure",
+   "page": 43,
+   "status": "no_source",
+   "source": "none",
+   "where": ""
+  },
+  {
+   "item": "Stopping rule for reading the equilibrium x(infinity); Eq 33 is the closed form for the summed equation only, with no solver or tolerance",
+   "class": "numerical-procedure",
+   "page": 46,
    "status": "no_source",
    "source": "none",
    "where": ""

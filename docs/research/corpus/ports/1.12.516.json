@@ -2,18 +2,18 @@
   "tumbler": "1.12.516",
   "headline": "Figure 6A, on-line sequence learning: a 2048-column, 32-cell HTM network's prediction accuracy climbs to the 50% maximum, against about 33% for a first-order network (PDF pp. 7-8).",
   "headline_page": "7-8",
-  "one_line": "A sparse network of dendritic neurons that learns sequences online; its Figure 6A simulation reaches 50% prediction accuracy against 33% for a first-order network.",
-  "equations_complete": false,
+  "one_line": "A sparse network of dendritic neurons that learns sequences online; the Figure 6A run reaches 50% prediction accuracy against about 33% for a first-order network. The cell rules are printed in full, but the accuracy measure, the stream generator, the seeds and three permanence and decay constants are not.",
+  "equations_complete": true,
   "state_variables": 6,
   "quantitative_target": true,
-  "missing_constants": 4,
-  "missing_functions_or_kernels": 2,
-  "missing_initial_conditions": 2,
+  "missing_constants": 3,
+  "missing_functions_or_kernels": 0,
+  "missing_initial_conditions": 3,
   "missing_inputs": 2,
-  "missing_numerical_procedure": 2,
-  "missing_total": 12,
+  "missing_numerical_procedure": 3,
+  "missing_total": 11,
   "resolved_by_held": 0,
-  "named_source_not_held": 6,
+  "named_source_not_held": 5,
   "no_source": 6,
   "items": [
     {
@@ -22,7 +22,7 @@
       "page": 11,
       "status": "named_source_not_held",
       "source": "",
-      "where": "Methods p. 12 names the source code (numenta/nupic on GitHub) and S1 Text tables (p. 8); neither is held and the paper does not say they contain these values"
+      "where": "Eq. 6 on p. 11 uses p+. p. 12 gives only 'small values ... typically less than 0.1'. Methods p. 12 names the numenta/nupic source code and p. 8 names S1 Text tables; neither is held."
     },
     {
       "item": "p- (permanence decrement): printed only as typically less than 0.1 and tuned per data set; no value",
@@ -30,7 +30,7 @@
       "page": 11,
       "status": "named_source_not_held",
       "source": "",
-      "where": "As for p+: Methods p. 12 names the source code and S1 Text tables, neither held; the text requires p+ > p- (p. 11)"
+      "where": "Eq. 6 on p. 11 uses p-. Same wording and same unheld sources as p+ (p. 12)."
     },
     {
       "item": "p-- (decay on cells that did not become active): printed only as a very small decay; no value",
@@ -38,55 +38,39 @@
       "page": 11,
       "status": "named_source_not_held",
       "source": "",
-      "where": "Equation 7, p. 11; Methods p. 12 names the source code, not held; no value found in the extracted text"
+      "where": "Eq. 7 on p. 11 uses p--; the text calls it 'very small' and gives no value. Same unheld sources as p+."
     },
     {
-      "item": "theta (segment threshold) in the simulations: printed only as around 15",
-      "class": "constant",
+      "item": "Initial permanence values: printed only as chosen randomly, some connected and some not; no distribution",
+      "class": "initial-condition",
+      "page": 11,
+      "status": "named_source_not_held",
+      "source": "",
+      "where": "Methods item (1), p. 11. No distribution is printed. Named source is the unheld nupic code (p. 12)."
+    },
+    {
+      "item": "Mix of connected and unconnected initial permanences, and the choice of initial potential synapses when a segment is created",
+      "class": "initial-condition",
       "page": 12,
       "status": "named_source_not_held",
       "source": "",
-      "where": "Methods p. 12 gives around 15; the example value 10 (p. 3) and robustness minimum 12 (p. 8) are other settings; the exact simulation value is not printed"
+      "where": "The sampling from active cells and the 20 to 40 connections per segment are printed (p. 12). The connected/unconnected mix is not printed. Named source is the unheld nupic code."
     },
     {
-      "item": "Initial permanence values: printed only as chosen randomly; no distribution",
+      "item": "Initial state at t = 0 (active matrix A and predictive matrix Pi before the first element), which the t-1 terms of Eqs. 2 and 4 to 7 need",
       "class": "initial-condition",
-      "page": 11,
-      "status": "named_source_not_held",
-      "source": "",
-      "where": "p. 11 gives no distribution; Methods p. 12 names the source code, not held"
-    },
-    {
-      "item": "Random subset of cells that forms each segment's initial potential synapses, and the mix of connected and unconnected initial permanences",
-      "class": "initial-condition",
-      "page": 11,
-      "status": "named_source_not_held",
-      "source": "",
-      "where": "Left as an omission in the Codex second-pass reconciliation (pp. 11 to 12); greedy creation sampling from active cells is printed on pp. 11 to 12. Methods p. 12 names the source code, not held"
-    },
-    {
-      "item": "Inhibitory process that selects the k = 40 winning columns each step: stated only as having already selected them, with no rule or equation",
-      "class": "function-or-kernel",
       "page": 11,
       "status": "no_source",
       "source": "",
-      "where": "Methods p. 11 gives k = 40 and the process in prose only; the paper points to no source for the rule"
+      "where": "Eq. 3 defines Pi from A, but no starting value is given for either matrix anywhere in the text."
     },
     {
-      "item": "Fast inhibition that lets predicted cells win within a winning column, described as fast, probably single-spike inhibition",
-      "class": "function-or-kernel",
-      "page": 10,
-      "status": "no_source",
-      "source": "",
-      "where": "Testable prediction (5), p. 10; the competition is described in prose on pp. 2 and 5; no equation or parameter given"
-    },
-    {
-      "item": "Generator for the random elements of the Figure 6 input stream, beyond the 2% sparsity and the embedded sequences",
+      "item": "Mapping of each stream element to its 40 active columns, and the generator of the random elements",
       "class": "input",
       "page": 7,
       "status": "no_source",
       "source": "",
-      "where": "p. 7 gives 2% sparsity (40 of 2048 columns) and mixed random elements; no generator is named"
+      "where": "p. 7 gives 2% sparsity (40 of 2048 columns) and the embedded sequences, but not how an element becomes a column set or how random elements are drawn. The winner set W^t of Eq. 2 is this mapping, so the inhibitory process of p. 11 is not separately needed."
     },
     {
       "item": "Number of embedded sequences in the Figure 6 stream and how often each occurs",
@@ -94,7 +78,7 @@
       "page": 7,
       "status": "no_source",
       "source": "",
-      "where": "p. 7 gives XABCDE and YABCFG as examples and says the sequences change at element 3000; the number is not stated"
+      "where": "p. 7 gives XABCDE and YABCFG as examples ('e.g.') only."
     },
     {
       "item": "Number of trials and random seeds for the Figure 6 simulation",
@@ -102,15 +86,26 @@
       "page": 8,
       "status": "no_source",
       "source": "",
-      "where": "Neither the trial count nor a seed is printed on any content page; the paper points to no source for them"
+      "where": "Not printed anywhere in the text or captions."
     },
     {
-      "item": "Run length and stopping rule: printed are learning settling by about element 2500 and the change at element 3000; the 6A run length (about 7000 elements) is read from the figure",
+      "item": "Run length and stopping rule for Figure 6A",
       "class": "numerical-procedure",
       "page": 8,
       "status": "no_source",
       "source": "",
-      "where": "Simulation Results pp. 7 to 8 and Figure 6A on p. 8; no stopping rule printed; run length approximate from the figure"
+      "where": "The caption (p. 8) gives learning settling near element 2500 and the change at element 3000. The end of the run (about 7000 elements) is read from the axis only; no stopping rule is printed."
+    },
+    {
+      "item": "Accuracy measure: how a correct prediction is counted at each element and how the counts are averaged over time",
+      "class": "numerical-procedure",
+      "page": 7,
+      "status": "no_source",
+      "source": "",
+      "where": "p. 7 defines the 50% maximum by stream design and the 33% first-order value by its prediction, but never defines the per-element accuracy plotted in Figure 6A."
     }
-  ]
+  ],
+  "page_checked": true,
+  "has_simulation": true,
+  "printed_items": 13
 }

@@ -1,34 +1,95 @@
 {
-  "tumbler": "1.12.315",
-  "headline": "Off-line ARTMAP learning on the UCI mushroom database reaches 100% test accuracy in all runs with 4,000 training exemplars and in some runs with 1,000 or 2,000 (Figure 4 and Table 3).",
-  "headline_page": "10-11",
-  "one_line": "ARTMAP, a supervised network of two ART 1 modules, reaches 100% mushroom test accuracy in all runs at 4,000 training exemplars.",
-  "equations_complete": false,
-  "missing_total": 14,
-  "resolved_by_held": 0,
-  "named_source_not_held": 5,
-  "no_source": 9,
-  "quantitative_target": true,
-  "state_variables": 7,
-  "missing_constants": 7,
-  "missing_functions_or_kernels": 1,
-  "missing_initial_conditions": 1,
-  "missing_inputs": 2,
-  "missing_numerical_procedure": 3,
-  "items": [
-    {"item": "alpha: initial bottom-up weight Z_ij(0), stated only as small with 0 < alpha < 1/(beta + |I|)", "class": "initial-condition", "page": "15, 23", "status": "no_source", "source": "", "where": ""},
-    {"item": "beta: Weber law constant in the bottom-up learning rule, stated only as taken so small", "class": "constant", "page": "15, 23", "status": "named_source_not_held", "source": "1.89.21 (Carpenter and Grossberg 1987a, ART 1, cited for the Weber law rule)", "where": "PDF 27 gives beta = L - 1 at equilibrium; L has no value (PDF 36)"},
-    {"item": "gamma: match-tracking gain in eq (40), given only as gamma much greater than 1", "class": "constant", "page": "20", "status": "named_source_not_held", "source": "1.12.363 (Bullock and Grossberg 1988, VITE circuit, cited as the basis of the match-tracking circuit)", "where": "The gamma printed in the VITE captions (PDF 24-33) belongs to the GO onset function g(t), a different constant; no match-tracking gamma"},
-    {"item": "rho_b: ART_b vigilance, required to be positive, no value", "class": "constant", "page": "21, 22", "status": "no_source", "source": "", "where": ""},
-    {"item": "rho: Map Field vigilance, required to be positive, no value", "class": "constant", "page": "19, 23", "status": "no_source", "source": "", "where": ""},
-    {"item": "w-bar: Map Field threshold in eqs (28) and (29), bounded between 0 and 1", "class": "constant", "page": "18", "status": "no_source", "source": "", "where": ""},
-    {"item": "z-bar: F1 threshold in the 2/3 rule, eqs (1) and (2), bounded between 0 and 1", "class": "constant", "page": "14", "status": "named_source_not_held", "source": "1.89.21 (Carpenter and Grossberg 1987a, ART 1, cited for the 2/3 rule)", "where": "PDF 36 gives z-bar = (B1 - 1)/D1 as a critical strength; no numeric value found"},
-    {"item": "N_a, N_b: category capacities of the two ART modules, not given numerically", "class": "constant", "page": "13, 18, 23", "status": "no_source", "source": "", "where": ""},
-    {"item": "Eq (5), F1 activity with F2 active: right-hand condition on z_Ji is unresolved on the page image at 200 and 300 dpi", "class": "function-or-kernel", "page": "14", "status": "no_source", "source": "", "where": "Eq (14) prints the F1 activity for the F2-active case cleanly (PDF 15)"},
-    {"item": "Integration method, step size and run length for the differential forms of eqs (12), (35) and (40)", "class": "numerical-procedure", "page": "15, 19, 20", "status": "named_source_not_held", "source": "1.89.21 (Carpenter and Grossberg 1987a; the paper refers the full ART 1 differential system to it, PDF 13)", "where": "The ART 1 note finds no integration scheme, step size or solver (PDF 9, 19, 56)"},
-    {"item": "Match-tracking increment: how far above the current match the ART_a vigilance is set (slightly larger than)", "class": "numerical-procedure", "page": "23", "status": "no_source", "source": "", "where": ""},
-    {"item": "Presentation count, order and stopping rule for repeated off-line presentations of the training set (100% training accuracy is almost always reached after one or two presentations; no rule given)", "class": "numerical-procedure", "page": "8, 11", "status": "no_source", "source": "", "where": ""},
-    {"item": "Mushroom database: 8,124 exemplars with edible or poisonous labels and 22 features, as recorded in the database", "class": "input", "page": "6", "status": "named_source_not_held", "source": "none held: the paper names the Lincoff field guide and the Schlimmer database, and neither is in titles.tsv or aliases.tsv", "where": ""},
-    {"item": "Random sampling of training and test sets, its generator and seed, and the order of samples", "class": "input", "page": "7, 8", "status": "no_source", "source": "", "where": ""}
-  ]
+ "tumbler": "1.12.315",
+ "headline": "Off-line forced-choice ARTMAP trained on the UCI mushroom database reaches 100% test accuracy in all 10 runs at 4,000 training samples, and in 21 of 30 runs across the 1,000, 2,000 and 4,000 sizes (Table 3, PDF 11).",
+ "headline_page": "11 (Table 3); abstract PDF 1",
+ "one_line": "ARTMAP's off-line mushroom result (Table 3) is buildable from the printed discrete ART 1 algorithm, but the database records, choice and vigilance constants, and random-draw seed are not in the paper or the held sources.",
+ "has_simulation": true,
+ "page_checked": true,
+ "equations_complete": true,
+ "state_variables": 8,
+ "missing_total": 9,
+ "missing_constants": 5,
+ "missing_functions_or_kernels": 0,
+ "missing_initial_conditions": 0,
+ "missing_inputs": 2,
+ "missing_numerical_procedure": 2,
+ "resolved_by_held": 0,
+ "named_source_not_held": 1,
+ "no_source": 8,
+ "quantitative_target": true,
+ "printed_items": 10,
+ "items": [
+  {
+   "item": "Mushroom database records: 8,124 exemplars with edible or poisonous labels, as recorded in the database (feature values and label rule are printed in Table 1, PDF 7, and in text, PDF 6)",
+   "class": "input",
+   "page": "6-8",
+   "status": "named_source_not_held",
+   "source": "Schlimmer 1987a, Mushroom database (UCI); Lincoff 1981 field guide",
+   "where": "Neither is in titles.tsv or aliases.tsv"
+  },
+  {
+   "item": "Generator and seed for the random draws of training subsets from the 8,124 samples",
+   "class": "input",
+   "page": "8, 10, 11",
+   "status": "no_source",
+   "source": "",
+   "where": "Printed: 'randomly chosen' (PDF 10-11); generator and seed not printed"
+  },
+  {
+   "item": "alpha_j: ART_a choice parameters, printed only as ordered (A2) and bounded by 0 < alpha < 1/(beta + |I|) (A3); no numeric value",
+   "class": "constant",
+   "page": "23",
+   "status": "no_source",
+   "source": "",
+   "where": "Initial weights Z(0) = alpha (A1) depend on it"
+  },
+  {
+   "item": "beta: Weber constant, enters only the bound on alpha in A3; no value printed",
+   "class": "constant",
+   "page": "23",
+   "status": "no_source",
+   "source": "",
+   "where": "Held ART 1 paper 1.89.21 names beta = L - 1 at equilibrium (PDF 27) but prints no value for L"
+  },
+  {
+   "item": "rho_b: ART_b vigilance in A8, required positive, no value",
+   "class": "constant",
+   "page": "23",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "rho: Map Field vigilance in A16, required positive, no value",
+   "class": "constant",
+   "page": "23",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "N and N_b: F2 node counts of ART_a and the Map Field, given as symbols only; must be at least the 22 categories reported in Table 3",
+   "class": "constant",
+   "page": "23, 11",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "Match-tracking increment: p_a raised until 'slightly larger than' the match (A13), no quantity",
+   "class": "numerical-procedure",
+   "page": "23",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "Presentation order of training samples within each pass of the off-line training set",
+   "class": "numerical-procedure",
+   "page": "8",
+   "status": "no_source",
+   "source": "",
+   "where": "Stopping rule (repeat until 100% training accuracy) is printed on PDF 8"
+  }
+ ]
 }

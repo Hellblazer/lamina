@@ -6,39 +6,66 @@
   "equations_complete": false,
   "state_variables": 6,
   "quantitative_target": true,
+  "has_simulation": true,
+  "page_checked": true,
+  "printed_items": 21,
   "missing_constants": 1,
-  "missing_functions_or_kernels": 0,
+  "missing_functions_or_kernels": 1,
   "missing_initial_conditions": 0,
-  "missing_inputs": 0,
-  "missing_numerical_procedure": 2,
-  "missing_total": 3,
-  "resolved_by_held": 0,
+  "missing_inputs": 4,
+  "missing_numerical_procedure": 0,
+  "missing_total": 6,
+  "resolved_by_held": 1,
   "named_source_not_held": 1,
-  "no_source": 2,
+  "no_source": 4,
   "items": [
     {
-      "item": "Constant of proportionality in the exponential kernel exp(-(1/2) lambda(delta)) of the choice value (eq. 4 is printed as proportional to)",
+      "item": "Constant of proportionality in eq. (4), P(A_k|j) proportional to exp(-(1/2) lambda(delta)); it sets the absolute size of the match value tested against rho_a in eq. (7)",
       "class": "constant",
       "page": 2,
       "status": "named_source_not_held",
-      "source": "Xu and Zhang 2004 [19], the source the paper gives for the exponential kernel; not in the collection",
-      "where": "1.89.13 note, Equations table row (4) and Parameters (constant not printed on any page); Relations (exponential kernel follows [19])"
+      "source": "Xu and Zhang 2004 [19] (weighted Levenshtein kernels), named for the exponential form; not in the collection (no match in titles.tsv or aliases.tsv)",
+      "where": "Eq. (4) on PDF p. 2, checked on the page image; the constant is not printed on any page"
     },
     {
-      "item": "Selection rule for rho_a, gamma_a and epsilon_a: whether the test set was used in choosing them (the paper says only minimum error over several trials)",
-      "class": "numerical-procedure",
+      "item": "Spiral curve: the coordinates along which the 97 Gaussian centres per spiral lie",
+      "class": "input",
       "page": 4,
       "status": "no_source",
-      "source": "none; the paper names no validation split and no source for the rule",
-      "where": "1.89.13 note, Parameters (p. 3-4) and Uncertain (test-set use, not printed on any page)"
+      "source": "GART names [11] (Williamson 1995, held as 1.89.11) for its procedure; the 1.89.11 note gives the 97-Gaussian spirals but no curve equation. 1.89.35 (Carpenter et al. 1992, eqs 43 to 46, PDF p. 9) prints a 97-point spiral, but GART does not name it, so it is a lead only",
+      "where": "Section III-A text: 'created based on the procedure' (PDF p. 3) and 'in [11]' (PDF p. 4); no curve on any page"
     },
     {
-      "item": "Numerical method and step size: none printed; GART is a discrete one-pass update per sample, so an integrator is not needed",
-      "class": "numerical-procedure",
+      "item": "Sampling rule: each training sample drawn at random from the 194 Gaussians, which also fixes the presentation order",
+      "class": "input",
+      "page": 4,
+      "status": "resolved_by_held",
+      "source": "1.89.11 (Williamson 1995), section 6.3, PDF p. 22 per its note: training samples drawn at random from all 194 Gaussians; GART names [11] for this procedure",
+      "where": "Section III-A text, PDF p. 4; the rule itself is not printed in GART"
+    },
+    {
+      "item": "Training-sample count behind Table III and IV (the tables state no N; Fig. 2 shows 100, 1000 and 10 000)",
+      "class": "input",
+      "page": 4,
+      "status": "no_source",
+      "source": "none; GART gives no N for the table runs",
+      "where": "Tables III and IV and Fig. 2 caption, PDF p. 4"
+    },
+    {
+      "item": "Test-set size and how the test set was generated (the Table III and IV accuracies are on a test set)",
+      "class": "input",
+      "page": 4,
+      "status": "no_source",
+      "source": "none; GART names no test-set source or size. The 770-point test spirals in 1.89.35 are not named by GART",
+      "where": "Section III-A text, PDF p. 4; Tables II to IV print no test count"
+    },
+    {
+      "item": "Map from the output f(x) of eq. (10) to a class label: the coding of the kernel label B_k and the threshold or rule that turns f(x) into black or white",
+      "class": "function",
       "page": 3,
       "status": "no_source",
-      "source": "none; the paper gives no numerical method",
-      "where": "1.89.13 note, Parameters (numerical method and step size not printed on any page; model is a one-pass update with no integration)"
+      "source": "none; Fig. 1 and the text give no label coding or threshold",
+      "where": "Eq. (10) on PDF p. 3; the accuracy in Table III depends on this rule"
     }
   ]
 }

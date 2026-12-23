@@ -1,8 +1,8 @@
 {
  "tumbler": "1.12.537",
- "headline": "DISC (Kogo, Strecha, Van Gool and Wagemans 2010) on the original Kanizsa square, Figures 8 to 10: the central square owns its borderlines, has higher depth, and has a raised central lightness in the final lightness map.",
+ "headline": "DISC (Kogo, Strecha, Van Gool and Wagemans 2010) on the original Kanizsa figure, Figures 8 to 10: the central square owns its borderlines, has higher depth, and has a raised central lightness in the final lightness map.",
  "headline_page": "PDF p. 16 (Figure 10; the simulation runs over PDF pp. 14 to 16)",
- "one_line": "DISC models border ownership, depth and lightness in Kanizsa figures; its headline run on the original Kanizsa square gives a raised central lightness.",
+ "one_line": "DISC models border ownership, depth and lightness in Kanizsa figures; its headline run on the original Kanizsa figure (white and black areas at 0.925 and 0.025, 128 by 128 pixels) gives a raised central lightness in Figure 10F. Nine needed items are not printed; four cite a source not held, five name no source.",
  "equations_complete": false,
  "state_variables": 4,
  "quantitative_target": true,
@@ -13,80 +13,83 @@
  "missing_numerical_procedure": 2,
  "missing_total": 9,
  "resolved_by_held": 0,
- "named_source_not_held": 5,
- "no_source": 4,
+ "named_source_not_held": 4,
+ "no_source": 5,
+ "page_checked": true,
+ "has_simulation": true,
+ "printed_items": 42,
  "items": [
   {
-   "item": "C_D: integration offset of the depth equation; no value printed anywhere in the paper; the anchoring rule (area rule, depth segment set to zero) is given in prose and the detailed argument is deferred to Kogo, Van Gool and Wagemans (2010)",
+   "item": "C_D: integration offset of the depth equation (Eq 2, Eq 4). No value printed. The anchoring rule (largest depth area set to zero, found by slicing into 64 levels) is given in prose on p. 33 and the detailed argument is deferred to Kogo, Van Gool and Wagemans (2010).",
    "class": "constant",
    "page": 8,
    "status": "named_source_not_held",
-   "source": "Kogo, Van Gool and Wagemans (2010), named on pp. 13 and 26; not in the collection",
-   "where": "p. 13 anchoring prose; p. 26 names C_L and C_D as offsets with no value; p. 33 anchoring of D0"
+   "source": "Kogo, Van Gool and Wagemans (2010), 'Linking depth to lightness' (reference list); not in the collection",
+   "where": "p. 8 Eq 2 (C_D printed as a symbol); p. 13 anchoring prose; p. 26; p. 33 A8 gives D = overline D0 with no offset value"
   },
   {
-   "item": "C_L: integration offset of the primary lightness equation; no value printed anywhere in the paper; the highest-value anchoring rule (set to 1.0) is given in prose and the detailed argument is deferred to Kogo, Van Gool and Wagemans (2010)",
+   "item": "C_L: integration offset of the primary lightness equation (Eq 4). No value printed. The anchoring rule (highest primary lightness set to 1.0) is given in prose and A8 writes L_P = L_exp0 + 1; the detailed argument is deferred to Kogo, Van Gool and Wagemans (2010).",
    "class": "constant",
    "page": 11,
    "status": "named_source_not_held",
-   "source": "Kogo, Van Gool and Wagemans (2010), named on pp. 13 and 26; not in the collection",
-   "where": "p. 13 anchoring prose; p. 26 names C_L and C_D as offsets with no value; p. 33 anchoring of L_P"
+   "source": "Kogo, Van Gool and Wagemans (2010), 'Linking depth to lightness'; not in the collection",
+   "where": "p. 11 Eq 4; p. 13 anchoring prose; p. 26; p. 33 A8"
   },
   {
-   "item": "k(X): position-dependent normalisation of the bilateral filter (A9); given in prose only, with no formula or value",
+   "item": "k(X): position-dependent normalisation of the bilateral filter (A9). Given only as 'a normalization factor'; no formula or value printed.",
    "class": "function-or-kernel",
    "page": 33,
-   "status": "no_source",
-   "source": "none named",
-   "where": "p. 33, Equation A9 (h(X) = k^-1(X) times the double integral); the sign S of A6 is +/-1 by definition (p. 32)"
+   "status": "named_source_not_held",
+   "source": "Tomasi (1998), 'Bilateral filtering for gray and color images', named on p. 34 as the source of the iterated bilateral filter; not in the collection (titles.tsv and aliases.tsv have no entry)",
+   "where": "p. 33 Eq A9 h(X) = k^-1(X) times the double integral; p. 33 'k is a normalization factor'"
   },
   {
-   "item": "Feedback step from primary depth map to final depth map; Figure 2 says it exists and the Appendix gives no formula",
+   "item": "Feedback step from primary depth map to final depth map (Figure 2 and caption). The Appendix gives no formula. The face-vase feedback extension (Discussion) is a different mechanism, not this step.",
    "class": "function-or-kernel",
    "page": 8,
    "status": "no_source",
-   "source": "none named for this step; the face-vase feedback extension (Kogo, Galli et al. 2010, p. 27) is a different extension and is not held",
-   "where": "p. 8 Figure 2 and caption; p. 11 depth as leaky integral of BOWN with no feedback term"
+   "source": "none named for this step; Kogo, Galli, Van Gool and Wagemans (2010) is cited for the separate extension and is not in the collection",
+   "where": "p. 8 Figure 2 and caption; p. 11 depth as leaky integral of BOWN with no feedback term; p. 27 extension"
   },
   {
-   "item": "BOWN-BOWN comparison: which Figure A2C junction-pair cases count as agreement, disagreement or ignored; the Figure A2 caption (Ba, Bd, Be as agreement) and the Appendix body (Ca, Ce agree; Cb, Cc disagree; Cd, Cf ignored) disagree",
-   "class": "function-or-kernel",
-   "page": 31,
-   "status": "named_source_not_held",
-   "source": "Zhaoping (2005), the BOWN algorithm this model modifies; held as 1.12.572, but its note prints its own network kernels, not this case table",
-   "where": "p. 31 Figure A2 caption and Appendix body; pp. 30 and 32 for the modification"
-  },
-  {
-   "item": "Illusory-T trigger: an L-junction whose attached BOWN signals point in the direction shown in Figure 5C is reinterpreted as an illusory T-junction; the rule is given in words and the figure shows only the direction",
+   "item": "BOWN-BOWN comparison: which Figure A2 junction-pair cases count as agreement, disagreement or ignored. The Figure A2 caption (Ba, Bd, Be agreement; panel B) and the Appendix body (Figure A2C: Ca, Ce agreement; Cb, Cc disagreement; Cd, Cf ignored) disagree.",
    "class": "function-or-kernel",
    "page": 31,
    "status": "no_source",
-   "source": "none named; the rule is a DISC addition to Zhaoping's algorithm",
-   "where": "pp. 31 to 32 (rule in prose); p. 11 Figure 5C and caption (reason for the rule)"
+   "source": "Zhaoping (2005), 1.12.572, is named as the algorithm this one modifies (p. 30, p. 32). Its note has no BOWN-BOWN case table, so it does not resolve this item.",
+   "where": "p. 31 Figure A2 caption and body; p. 30 and p. 32 for the modification"
   },
   {
-   "item": "Normalisation of the BOWN difference in Equation A2: the normalisation bar is printed, but the denominator is not stated, so the binary output the text describes is not fixed by the formula",
+   "item": "Illusory-T trigger: an L-junction whose attached BOWN signals point in the direction shown in Figure 5C is reinterpreted as an illusory T-junction. The rule is given in words; Figure 5C shows only the direction.",
    "class": "function-or-kernel",
    "page": 31,
    "status": "no_source",
-   "source": "none named",
-   "where": "p. 31, Equation A2; text on p. 31 states the binary map"
+   "source": "none named; a DISC addition to Zhaoping's algorithm",
+   "where": "pp. 31 to 32 (rule in prose); p. 11 Figure 5C and caption"
   },
   {
-   "item": "Integration step and solver: none printed; the leaky integral is a spatial half-Gaussian convolution, and the only iteration counts printed are 20 BOWN iterations and 50 bilateral iterations",
-   "class": "numerical-procedure",
-   "page": 34,
-   "status": "named_source_not_held",
-   "source": "DISC Matlab code at www.gestaltrevision.be/sources/DISC, named on p. 30; not fetched and not in the collection",
-   "where": "pp. 32 to 34 (A4 to A7, iteration counts on p. 34)"
+   "item": "Normalisation of the BOWN difference in Equation A2: the normalisation bar is printed over b(i,theta) minus b(i,theta+180), but the denominator is not stated. The text says 'the upper line indicates the normalization of the value' and no formula follows.",
+   "class": "function-or-kernel",
+   "page": 31,
+   "status": "no_source",
+   "source": "none named for this normalisation; Zhaoping (2005) is named only as the algorithm modified and its note's fin-length fraction uses a different quantity",
+   "where": "p. 31 Equation A2 and the sentence after it; A3 thresholds the difference at Th (p. 32)"
   },
   {
-   "item": "Pathway traversal and stopping rule of the leaky integral: straight pathways from each segment's central point with a step at each BOWN crossing; no traversal increment and no stopping criterion printed",
+   "item": "Pathway traversal and stopping rule of the leaky integral: straight pathways from each segment's central point, a step at each BOWN crossing, a segment contribution taken as its central point's value (Figure A3). No traversal increment and no stopping criterion are printed.",
    "class": "numerical-procedure",
    "page": 32,
    "status": "named_source_not_held",
    "source": "DISC Matlab code at www.gestaltrevision.be/sources/DISC, named on p. 30; not fetched and not in the collection",
-   "where": "p. 32 (segment contribution approximated by its central point c, Figure A3); p. 11 (pathways start at BOWN points)"
+   "where": "p. 32 (A6 and crossing rule; Figure A3 caption); p. 11 (pathways start at BOWN points)"
+  },
+  {
+   "item": "BOWN iteration schedule: the junction-BOWN stage and the BOWN-BOWN stage are both described as iterated, with 20 iterations printed once. Not printed: whether the 20 iterations are the total for both stages or each, and whether each update is synchronous or in place.",
+   "class": "numerical-procedure",
+   "page": 34,
+   "status": "no_source",
+   "source": "none named; the Zhaoping (2005) note states no numerical method either",
+   "where": "p. 30 (junction stage first, then BOWN-BOWN); p. 31 ('compared with each other iteratively'); p. 34 (20 iterations)"
   }
  ]
 }

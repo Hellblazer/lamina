@@ -1,12 +1,16 @@
 {
   "tumbler": "1.12.258",
-  "headline": "Feature-adaptive fuzzy ART with a Gabor front end classifies 50 Brodatz textures at 0.90 to 0.93 accuracy at 50 groups (Tables 2 and 3, PDF p. 7).",
+  "headline": "Feature-adaptive fuzzy ART with a Gabor front end classifies 50 Brodatz textures at 50 groups at 0.92 (Table 2, adaptive system) and 0.93 (Table 3, neural network) (PDF p. 7).",
   "headline_page": "7",
+  "headline_changed": true,
+  "has_simulation": true,
+  "page_checked": true,
   "equations_complete": true,
   "missing_total": 10,
   "resolved_by_held": 1,
   "named_source_not_held": 2,
   "no_source": 7,
+  "printed_items": 20,
   "missing_constants": 3,
   "missing_functions_or_kernels": 0,
   "missing_initial_conditions": 1,
@@ -14,7 +18,7 @@
   "missing_numerical_procedure": 4,
   "quantitative_target": true,
   "state_variables": 8,
-  "one_line": "Feature-adaptive fuzzy ART texture classifier on a Gabor front end; its headline test classifies 50 Brodatz textures at 0.90 to 0.93 accuracy.",
+  "one_line": "Feature-adaptive fuzzy ART texture classifier on a Gabor front end; its headline test classifies 50 Brodatz textures at 0.92 (Table 2) and 0.93 (Table 3) at 50 groups.",
   "items": [
     {
       "item": "alpha, the choice parameter in Eq 3 (T_j = |I and w_j| / (alpha + |w_j|)); the text gives only alpha > 0",
@@ -37,8 +41,8 @@
       "class": "constant",
       "page": "3, 5",
       "status": "resolved_by_held",
-      "source": "1.12.275 (ref 10; fast-commit rule reused per this paper's Relations)",
-      "where": "p. 6: beta = 1 on first commitment and beta < 1 after the category is committed"
+      "source": "1.12.275 (ref 10; fast-commit slow-recode option with beta below 1 after commitment, held note p. 9)",
+      "where": "This paper p. 3: beta = 1 for an uncommitted node, beta < 1 once committed; p. 5 sets beta = 0.5 with no node scope"
     },
     {
       "item": "initial weights of the input nodes added at each self-organizing step ('increased accordingly')",

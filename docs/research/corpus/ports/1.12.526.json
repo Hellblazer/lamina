@@ -2,58 +2,37 @@
  "tumbler": "1.12.526",
  "headline": "Layer-1 interaction maps with feedback from layer 2 become more co-linear and gain end-zone activity, with the first map shown at 30 degrees (Fig 5).",
  "headline_page": "PDF p. 11 (Fig 5); quantitative curves in Figs 6, 8 and 9 at pp. 12 and 14",
+ "page_checked": true,
+ "has_simulation": true,
+ "printed_items": 48,
  "equations_complete": true,
- "missing_constants": 2,
- "missing_functions_or_kernels": 2,
- "missing_inputs": 2,
- "missing_initial_conditions": 0,
- "missing_numerical_procedure": 3,
- "missing_total": 9,
  "state_variables": 2,
+ "missing_total": 12,
+ "missing_constants": 1,
+ "missing_functions_or_kernels": 3,
+ "missing_inputs": 2,
+ "missing_initial_conditions": 1,
+ "missing_numerical_procedure": 5,
  "resolved_by_held": 0,
- "named_source_not_held": 4,
- "no_source": 5,
+ "named_source_not_held": 5,
+ "no_source": 7,
  "quantitative_target": true,
- "one_line": "Two-layer predictive-coding and sparse-coding convolutional network (SDPC); feedback from layer 2 makes layer-1 interaction maps more co-linear and raises end-zone activity.",
+ "one_line": "Two-layer SDPC (sparse coding within layers, predictive coding between them) trained on STL-10; feedback from layer 2 makes layer-1 interaction maps more co-linear and raises end-zone activity. Equations and most constants are printed; the preprocessing, orientation-fit, batch, marginal, inference-solver and region details are not.",
  "items": [
   {
-   "item": "alpha_i, the l0 bound in Eq 1; dropped for the l1 term in Eq 4 and not valued",
+   "item": "End-zone, side-zone and classical-RF extent: text defines the end-zone only as the region covering the axis of the preferred orientation, with no width or pixel/angle extent; the classical RF is not defined",
    "class": "constant",
-   "page": "4, 25",
+   "page": "11, 12",
    "status": "no_source",
    "source": "",
    "where": ""
   },
   {
-   "item": "Convolution padding (strides are printed in Table 1; padding is not)",
-   "class": "constant",
-   "page": "25",
-   "status": "no_source",
-   "source": "",
-   "where": ""
-  },
-  {
-   "item": "Inference iteration count (inference stops on the fixed-point test of Eq 17; no count printed)",
-   "class": "numerical-procedure",
-   "page": "24",
-   "status": "named_source_not_held",
-   "source": "Sulam et al. 2017 (ref 37), cited for the convergence of alternating inference and learning; not in the collection",
-   "where": ""
-  },
-  {
-   "item": "Filter selection: 13 of 64 first-layer filters removed as poorly fitted, criterion not stated; 51 orientations used in the tests",
-   "class": "input",
-   "page": "9, 12",
-   "status": "no_source",
-   "source": "",
-   "where": ""
-  },
-  {
-   "item": "Local contrast normalization: form and parameters",
+   "item": "Local contrast normalization: form and parameters. Cited as [40], but ref 40 has no entry in the reference list",
    "class": "function-or-kernel",
    "page": "25",
-   "status": "named_source_not_held",
-   "source": "Ref 40, cited in the text for local contrast normalization, is absent from the reference list",
+   "status": "no_source",
+   "source": "",
    "where": ""
   },
   {
@@ -65,11 +44,35 @@
    "where": ""
   },
   {
-   "item": "STL-10 natural image set used as training and test input (splits printed, images not in the paper)",
+   "item": "Gabor-fit orientation extraction and the discretized feature-angle set (one angle per RF from a log-Gabor fit, ref 42, Fischer et al. 2007, not in the collection)",
+   "class": "function-or-kernel",
+   "page": "9",
+   "status": "named_source_not_held",
+   "source": "Fischer et al. 2007, ref 42, Self-invertible 2D log-Gabor wavelets; not in titles.tsv or aliases.tsv",
+   "where": ""
+  },
+  {
+   "item": "STL-10 natural-image data, the training and test images (splits and 96 x 96 size are printed)",
    "class": "input",
    "page": "25",
    "status": "named_source_not_held",
-   "source": "STL-10 is not in the collection",
+   "source": "Coates et al. 2011, ref 71; STL-10 not in the collection",
+   "where": ""
+  },
+  {
+   "item": "Filter selection: 13 of 64 first-layer filters removed as poorly fitted, with no criterion stated",
+   "class": "input",
+   "page": "9",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "Random seed (dictionary is drawn from N(0,1); number of independently trained networks not stated)",
+   "class": "initial-condition",
+   "page": "24",
+   "status": "no_source",
+   "source": "",
    "where": ""
   },
   {
@@ -81,11 +84,35 @@
    "where": ""
   },
   {
-   "item": "S1 Algo pseudo-code, named on p. 24 and not printed on any page",
+   "item": "Inference solver: text says FISTA (p. 23) but Eq 5 and Eq 16 print plain ISTA; the FISTA momentum sequence is not printed",
+   "class": "numerical-procedure",
+   "page": "23",
+   "status": "named_source_not_held",
+   "source": "Beck and Teboulle 2009, ref 69; not in the collection",
+   "where": ""
+  },
+  {
+   "item": "S1 Algo inference pseudo-code, which would give the iteration cap (none printed) and the update order; supplementary, not printed on any page",
    "class": "numerical-procedure",
    "page": "24, 28",
    "status": "named_source_not_held",
-   "source": "Supporting information of this paper; the body is not printed",
+   "source": "Supporting information S1 Algo of this paper; not in the collection",
+   "where": ""
+  },
+  {
+   "item": "Momentum 0.9 (Table 1): update form not printed; Eq 6 and Algorithm 1 have no momentum term",
+   "class": "numerical-procedure",
+   "page": "25",
+   "status": "named_source_not_held",
+   "source": "PyTorch 1.0, ref 72, cited for implementation; not in the collection",
+   "where": ""
+  },
+  {
+   "item": "Marginal activity: Eq 8 defines it over positions outside the neighbourhood, but p. 10 describes it as a mean over a spatially shuffled map; the shuffle procedure and its realization count are not stated",
+   "class": "numerical-procedure",
+   "page": "10",
+   "status": "no_source",
+   "source": "",
    "where": ""
   }
  ]

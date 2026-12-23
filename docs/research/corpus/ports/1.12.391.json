@@ -1,19 +1,108 @@
 {
   "tumbler": "1.12.391",
-  "headline": "None: the survey reports no simulation, experiment or benchmark of its own; its only figures are schematics (Figure 1, p. 4; Figure 2, p. 26).",
-  "headline_page": "none",
-  "one_line": "Survey of adaptive resonance theory models for clustering, supervised ARTMAP learning and reinforcement; it reports no simulation, so no headline result is shown.",
+  "headline": "The elementary ART model defined in Section 2.1 and run as Algorithm 1 (winner-take-all over categories, vigilance test, learning or new category), applied to any input. The paper reports no simulation or computed result of its own.",
+  "headline_page": "6",
+  "headline_differs_from_prior": true,
+  "page_checked": true,
+  "has_simulation": false,
+  "one_line": "Survey of ART models; the paper defines an elementary ART algorithm with abstract functions and no values, and reports no simulation. Its headline build is that algorithm run on any input, and it is missing 12 items, none sourced.",
   "equations_complete": false,
-  "state_variables": 0,
+  "state_variables": 3,
   "quantitative_target": false,
-  "missing_constants": 0,
-  "missing_functions_or_kernels": 0,
-  "missing_initial_conditions": 0,
+  "missing_constants": 5,
+  "missing_functions_or_kernels": 5,
   "missing_inputs": 0,
-  "missing_numerical_procedure": 0,
-  "missing_total": 0,
+  "missing_initial_conditions": 1,
+  "missing_numerical_procedure": 1,
+  "missing_total": 12,
+  "printed_items": 4,
   "resolved_by_held": 0,
   "named_source_not_held": 0,
-  "no_source": 0,
-  "items": []
+  "no_source": 12,
+  "items": [
+    {
+      "name": "alpha, activation parameters",
+      "category": "constant",
+      "page": null,
+      "status": "no_source",
+      "note": "Algorithm 1 (p. 6) names alpha as activation parameters; no values printed."
+    },
+    {
+      "name": "beta, learning parameters",
+      "category": "constant",
+      "page": null,
+      "status": "no_source",
+      "note": "Algorithm 1 (p. 6) names beta; no values printed."
+    },
+    {
+      "name": "gamma, match parameters",
+      "category": "constant",
+      "page": null,
+      "status": "no_source",
+      "note": "Algorithm 1 (p. 6) names gamma; no values printed."
+    },
+    {
+      "name": "rho, vigilance parameter",
+      "category": "constant",
+      "page": null,
+      "status": "no_source",
+      "note": "Algorithm 1 (p. 6) names rho; no value printed. Section 2 (p. 5) says only that it regulates granularity."
+    },
+    {
+      "name": "lambda, initialization parameters",
+      "category": "constant",
+      "page": null,
+      "status": "no_source",
+      "note": "Algorithm 1 (p. 6) names lambda; no values printed."
+    },
+    {
+      "name": "f_T activation function",
+      "category": "function",
+      "page": null,
+      "status": "no_source",
+      "note": "Algorithm 1 step 2 (p. 6) gives T_j = f_T(x, theta_j, alpha) with no form. Eq. (4) on p. 6 is ART 1's form, not the generic one."
+    },
+    {
+      "name": "f_M match function",
+      "category": "function",
+      "page": null,
+      "status": "no_source",
+      "note": "Algorithm 1 step 4 (p. 6) gives f_M with no form."
+    },
+    {
+      "name": "f_L learning function",
+      "category": "function",
+      "page": null,
+      "status": "no_source",
+      "note": "Algorithm 1 step 7 (p. 6) gives f_L with no form."
+    },
+    {
+      "name": "f_V vigilance function and resonance constraint M_j",
+      "category": "function",
+      "page": null,
+      "status": "no_source",
+      "note": "Step 5 and Eq. (2) (pp. 5 and 6) leave the resonance constraint on M_j unspecified; f_V appears only as an example, the logical AND of indicators."
+    },
+    {
+      "name": "f_N initialization function",
+      "category": "function",
+      "page": null,
+      "status": "no_source",
+      "note": "Algorithm 1 step 15 (p. 6) gives f_N(x, lambda) with no form."
+    },
+    {
+      "name": "initial category set C and active set Lambda",
+      "category": "initial_condition",
+      "page": null,
+      "status": "no_source",
+      "note": "Step 13 (p. 6) sets J = |C| + 1 which implies C starts empty, but no initial state is stated. Lambda's starting value is not stated either."
+    },
+    {
+      "name": "presentation order and stopping rule",
+      "category": "numerical_procedure",
+      "page": null,
+      "status": "no_source",
+      "note": "Step 17 (p. 6) loops to step 1 with no stopping rule, epoch count or sample order."
+    }
+  ]
 }

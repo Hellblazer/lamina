@@ -1,35 +1,30 @@
 {
   "tumbler": "1.12.436",
-  "headline": "The headline simulation is the dichoptic masking of Figure 5 (PDF page 11): a high-contrast bar in one eye masks a low-contrast bar in the other, and a V4 surface fills in at the near plane.",
+  "headline": "The headline simulation is the dichoptic masking of Figure 5 (PDF page 11): a high-contrast bar in one eye masks a low-contrast bar in the other, and a V4 surface fills in at the near plane. The abstract names no single figure; Figure 5 is the first and basic simulation, and the page check left this choice unchanged.",
   "headline_page": "11",
+  "page_checked": true,
+  "has_simulation": true,
   "equations_complete": false,
-  "missing_total": 9,
+  "missing_total": 10,
+  "printed_items": 44,
   "resolved_by_held": 0,
-  "named_source_not_held": 2,
-  "no_source": 7,
-  "one_line": "3D LAMINART model of stereopsis and surface depth across LGN, V1, V2 and V4; the headline dichoptic-masking simulation (Figure 5) gives qualitative depth-plane outcomes.",
+  "named_source_not_held": 0,
+  "no_source": 10,
+  "one_line": "3D LAMINART model of stereopsis and surface depth across LGN, V1, V2 and V4; the headline dichoptic-masking simulation (Figure 5) gives qualitative depth-plane outcomes. The V4 gating cannot be built as printed (Y^H, Y^V undefined), and the Figure 5 stimulus, the Euler step and the iteration stopping rule are not printed.",
   "quantitative_target": false,
+  "state_variables": 11,
   "missing_constants": 1,
   "missing_functions_or_kernels": 2,
+  "missing_inputs": 3,
   "missing_initial_conditions": 1,
-  "missing_inputs": 2,
   "missing_numerical_procedure": 3,
-  "state_variables": 11,
   "items": [
     {
-      "item": "Y^H and Y^V, the terms in the V4 boundary-gating coefficient (A20 to A23)",
+      "item": "Y^H and Y^V, the terms in the V4 boundary-gating coefficient (A20 to A23); not defined anywhere in the paper. The held source 1.12.469 uses Y_ijk only as its own level-3 output, with a different meaning, so it does not supply these terms.",
       "class": "function-or-kernel",
       "page": "41-42",
-      "status": "named_source_not_held",
-      "source": "1.12.469 (Grossberg and Todorovic 1988, named for lightness and filling-in; its note shows no Y term)",
-      "where": null
-    },
-    {
-      "item": "Form of the layer 2/3A obligate-cell dynamics (A11 pools layer 3B cells with no separate obligate equation)",
-      "class": "function-or-kernel",
-      "page": "39",
-      "status": "named_source_not_held",
-      "source": "Poggio 1991 (named for obligate cells; not in the collection)",
+      "status": "no_source",
+      "source": null,
       "where": null
     },
     {
@@ -57,7 +52,7 @@
       "where": null
     },
     {
-      "item": "Initial conditions for the dynamic states",
+      "item": "Initial conditions for the dynamic states (A15 and A18 are integrated from a starting state that is not printed)",
       "class": "initial-condition",
       "page": "37, 41",
       "status": "no_source",
@@ -65,7 +60,7 @@
       "where": null
     },
     {
-      "item": "Stimulus placement and bar geometry within the 55 by 70 grid for Figure 5",
+      "item": "Stimulus placement and bar geometry within the 55 by 70 grid for Figure 5 (the figure is schematic; no coordinates or bar sizes are printed)",
       "class": "input",
       "page": "11, 36-37",
       "status": "no_source",
@@ -73,7 +68,7 @@
       "where": null
     },
     {
-      "item": "Assignment of the printed luminances (white 2, light grey 0.85, and the others) to the high-contrast and low-contrast bars of Figure 5",
+      "item": "Assignment of the printed luminances (white 2, light grey 0.85, dark grey 0.68) to the high-contrast and low-contrast bars of Figure 5; the text names the bars only as high and low contrast, and the figure's dark-grey left bar and light-grey right bar are not tied to these values in the text",
       "class": "input",
       "page": "11, 37",
       "status": "no_source",
@@ -81,9 +76,25 @@
       "where": null
     },
     {
-      "item": "Row and column convention of the Table 2 disparity inhibition matrix",
+      "item": "Background luminance of the Figure 5 input grids (every printed luminance is a bar value; no background value is stated for this figure)",
+      "class": "input",
+      "page": "11, 37",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Row and column convention of the Table 2 disparity inhibition matrix (the matrix is asymmetric, so the convention changes A15; the page prints no convention)",
       "class": "constant",
       "page": "40",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Spatial support and edge handling of the sums in A1, A3, A4 and A6 (no summation range is printed for the Gabor kernel or the LGN off-surround; the wrap-round rule on PDF 42 is stated only for the V4 lattice)",
+      "class": "function-or-kernel",
+      "page": "37-38, 42",
       "status": "no_source",
       "source": null,
       "where": null
