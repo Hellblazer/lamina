@@ -1,5 +1,13 @@
 # LIST PARSE performance: rehearsal and ordered recall (lamina-eka)
 
+Recheck against the paper's six-item serial recall figure (2026-12-23). Three facts, none of which changes the records below.
+
+The printed readings this study uses, b = 0.7 and noise SD .015, are the only printed combination that reproduces the six-item figure (Figure 6 of the 2006 report, Figure 7 of the 2008 paper) when working memory is read the way the figure's simulation reads it: Y is taken five units after the cue, the noise is added, and the items are sorted. `ListParseFigure6Test` gives 92.5, 86.1, 85.5, 79.9, 73.3 and 84.4 percent by position against about 92, 85, 85, 78, 72 and 79 read from the figure. The variance readings of the noise (SD .1225 and .48) and Table 3's b = .2 give near-chance recall. The figure's circles were not checked on the page.
+
+The harness cues five units later than the paper. Items onset at 0, 5, ..., so the paper's cue for L items is at L*5 and its noise at L*5+5; the harness cues at L*5+5 and adds the noise at L*5+10. Where this file calls the `aftercue` timing the print's, it is late by five units. Moving the cue to L*5 was tried and reverted: six-item recall stayed exact (2,000 of 2,000), three tests in `ListParsePerformanceCircuitTest` and `ListParsePerformanceInvariantTest` failed, and the Figure 15 intervals no longer fit (last interval 20.89 against 4.13), because the motor floor and lambda were fitted with the cue at 35.
+
+The exact recall under `aftercue` is structural. The gate from working memory into the plan field closes about .02 units after the cue, and the noise arrives five units after it at either timing, so it never reaches the performance path. The figure's simulation does not go through that path.
+
 Default noise reading (lamina-778, 2026-12-12). The harness's default is now the print's timing: SD .015 Gaussian noise applied once, five time units after the recall cue
 (`aftercue`). Under it the printed model recalls every list of 2 to 7 items in exact order: 2000 lists per length, noise .015, seed 20261212, exact order 1.000 [.998, 1.000]
 at every length, and no perseveration, intrusion, omission or over-length (`records/aftercue/`). It does not reproduce the serial-recall errors of the paper's Figure 15 study. The P2
