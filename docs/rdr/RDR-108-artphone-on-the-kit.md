@@ -420,3 +420,4 @@ largest part and is the paper's main result.
 ## Revision History
 
 - 2026-12-23: Draft.
+- 2026-12-23: Gate round 1 — BLOCKED (3 Critical, 2 Significant, 3 ship-blocker(s)); blob `ea8a2b8c7d65`; critique `dyad_rdr/108-gate-critique-2026-12-23-r1`.
