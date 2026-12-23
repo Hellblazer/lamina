@@ -477,3 +477,33 @@ other jobs, so the seconds are indicative.
 The LAMINART retina is clipped at the canvas edge (zero padding, not renormalised). Its mass is 1.00 in the interior, 0.70 on the border row and 0.49 at a corner, and a uniform field of 1 gives u+ 0.300 on the border row, 0.059 on row 1 and 0.005 on row 2. On the F1 squares (96 x 96, S x 10, core5-cg4) the canvas edge drives the retina 0.87 to 2.47 times as hard as the square's own wall, which looked like a defect. It is not one in effect. Eq 11's S = gamma [R + L - |R - L|]+ needs both the ON lobe and the OFF lobe, and at the canvas edge the dark side lies off the lattice, so the one-sided halo in u+ gives no complex-cell response. The boundary is 0.000 at every corner within 3 cells of the edge; the contrast and the lightness are the same with the frame zeroed (C 0.9908, in .1135, out .4926 with it zeroed; the audit's run had the cap of 2500 and settled at t 713). Edge bars (EdgeBar, 4 x 2, core5-cg4 K = 2) give bit-identical V1 and V2 z at 2 to 6 cells from the edge; only the first two rows differ. For LAMINART's stimuli, which are on black, zero padding is exact. The recorded numbers are unchanged. Probes: probe-kernels and the kernels audit's frame runs (scratch).
 
 The rate stop is sound on an ordinary square. On the F1 square of seed 5006 (side 34, rho .583, default boundary, input gain 10, output gain 5.6, no cap) the largest |dz|/dt falls to 9.8e-6 at t 987 and then decays at about .0105 per unit. Run on to t 2468, the largest |dY| after the stop is 1.43e-3 (0.14 percent of the maximum Y, 1.039), and the weakest wall link goes from 1.6093 to 1.6094. The stop distance matches rate over |lambda|. Slow displays (display 7 settling at t 8218; display 11 with rate 8.9e-4 and no decay) are a different regime, a mode with |lambda| near .002 to .003 or a cycle. They were not run to t 10000 (an estimated 60 to 100 minutes each), so the stop is not checked for them. CAP_T = 10000 was chosen by the score it gives (the cap under which F3a held, 121 of 138), so it is a fit and is reported as one.
+
+## 2026-12-23: recheck against the page (build order item 5)
+
+The catalog survey (`docs/research/corpus/build-order.md`, item 5) asked for a page check of eq 8 before anything else,
+because its printed numerator could change the equilibrium, and then for the same check of eqs 35 and 36, the assignment
+of mu and nu, and the grid size. Pages 22 and 23 of the preprint were viewed again for this.
+page_view: Fang and Grossberg 2009 preprint p. 23
+
+Eq 8. The page gives eq 8 as the steady-state form "derived from equation (4)" and prints its numerator as
+X_ij + sum over n(i,j) of z_ijd r_pqijd: the sum carries the target cell z_ijd, where eq 4 has the neighbour z_pqd.
+Setting the left side of eq 4 to zero gives z_ij = (X_ij + sum r_pqij z_pq) / (1 + sum r_pqij), with the neighbour. Read
+as printed, eq 8 reduces to z_ij = X_ij and nothing fills in, which is not what the paper's figures show, so the printed
+index is taken as a misprint. This build never used eq 8. `SurfaceFillIn.equilibrium()` solves the fixed point of eq 4,
+and `SurfaceFillInTest.theEquilibriumIsTheFixedPointOfThePrintedEquation` checks that solve against a Gauss-Seidel
+iteration of the neighbour form. No result on this page changes.
+
+Eqs 35 and 36. These are the long-range inputs of the paper's bipole cells and carry the same index question. They are
+not built here: the boundary comes from the LAMINART port, which follows Raizada and Grossberg (2001).
+
+mu and nu. The page gives the two as a pair, "(1000, 10000)", and names them in the order diffusion rate, strength of
+the gating inhibition. The build reads them in that order (mu = 1000, nu = 10000), as the equations table above says.
+The page does not pair each value with its symbol separately. By arithmetic on eq 6, at a boundary sum of 1 the link is
+0.1 with this reading and 10 with the other, against a cell decay of 1, so only this reading lets a boundary hold a
+fill. The scale of the boundary signal itself is still engineered (D5).
+
+Grid size. The paper prints no grid dimensions (corpus note 1.12.437 records the page views of pp. 21 to 33). The
+lattices used here are the ones the declarations above give.
+
+The recheck found no difference between the build and the page and ran no new scored run.
+

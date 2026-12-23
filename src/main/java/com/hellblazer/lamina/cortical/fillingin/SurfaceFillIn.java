@@ -16,6 +16,10 @@ package com.hellblazer.lamina.cortical.fillingin;
  * region of the lattice sum to the sum of their inputs (L conserves z). A closed boundary of near-zero
  * conductance therefore leaves each region at the mean of its input, and a gap lets two regions share.
  *
+ * <p>The paper's own steady-state form, eq 8 on the page after eq 4, prints the cell's own activity in the numerator
+ * sum where the fixed point of eq 4 has the neighbour's; read as printed it gives z = X and nothing fills in. It is
+ * taken as a misprint and is not used: the equilibrium solved here is eq 4 with its left side at zero.
+ *
  * <p>The stage is stiff (mu is 1000 against a decay of 1), so the production integrators are implicit:
  * {@link #equilibrium} sets phi_z z' = 0 and {@link #step} is one backward-Euler step of eq 4; each solves its
  * system by Jacobi-preconditioned conjugate gradient, matrix free. {@link #stepExplicit} is forward Euler, stable
