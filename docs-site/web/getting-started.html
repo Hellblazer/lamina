@@ -1,0 +1,74 @@
+<div class="wrap">
+<nav class="rail" aria-label="Getting started">
+  <button class="contents" aria-controls="toc" aria-expanded="false" hidden>On this page</button>
+  <ol id="toc">
+    <li><a href="#build">1. Build the circuit</a></li>
+    <li><a href="#run">2. Read the word cells</a></li>
+    <li><a href="#compare">3. Compare two readings</a></li>
+    <li><a href="#change">4. Change the last sound</a></li>
+    <li><a href="#library">Use Lamina in a project</a></li>
+  </ol>
+</nav>
+<main id="main" tabindex="-1">
+<h1>Getting started with Lamina</h1>
+<p class="lede">Run the speech model behind the <a href="../#explore">interactive plot</a>. In this example, a word begins with sound 1, continues with noise and ends with sound 3. At the end of the input, which of the two word cells is more active?</p>
+<section class="lesson" id="build">
+  <h2>1. Build the circuit</h2>
+  <p>You need Git and a JDK that targets Java 25. Use <code>java -version</code> and <code>javac -version</code> to check the installation. The repository includes a Maven wrapper. The first build downloads Maven and its dependencies.</p>
+  <div class="cmd"><pre>git clone --branch develop https://github.com/Hellblazer/lamina.git
+cd lamina
+./mvnw test -Dtest=CartwordProbeTest</pre></div>
+  <p class="note">On Windows, use <code>.\mvnw.cmd</code> in place of <code>./mvnw</code>.</p>
+  <p>Look for <code>BUILD SUCCESS</code> and a nonzero test count. This builds the classes in <code>target/classes</code> and checks the Java circuit against an independent Python calculation. The reference tables are in the repository, so you don’t need Python.</p>
+</section>
+<section class="lesson" id="run">
+  <h2>2. Read the word cells</h2>
+  <p>Save this as <code>Word.java</code> in the directory that contains <code>mvnw</code>. It runs a single network with the input from Figure 6 of Grossberg and Kazerounian (2011).</p>
+  <div class="cmd"><pre class="long">
+import com.hellblazer.lamina.cortical.cartword.*;
+
+class Word {
+    public static void main(String[] args) {
+        var model = new CartwordCircuit(1, LowerParams.published(),
+                UpperParams.printed(), GateParams.published());
+        var sounds = CartwordProtocol.fig6();
+        int ms = 150;
+        for (long step = 0; step &lt;= ms * sounds.stepsPerMs(); step++) {
+            sounds.write(sounds.ms(step), model.input(), 0, 1);
+            model.step(sounds.dt());
+        }
+        int first = CartwordCircuit.CL + 5;
+        System.out.printf(java.util.Locale.ROOT, "%d ms  123 %.6f  145 %.6f%n",
+                ms, model.upperAt(first, 0), model.upperAt(first + 1, 0));
+    }
+}
+</pre></div>
+  <p>The first five chunk cells represent individual sounds. Cells 6 and 7 represent the two words. Java counts from zero, so the first word sits five slots past <code>CL</code>.</p>
+  <div class="cmd"><pre>java -cp target/classes Word.java</pre></div>
+  <p class="see">Example output</p>
+  <pre class="out">150 ms  123 0.461906  145 0.011845</pre>
+  <p>Both cells saw the same first sound. By the end of the third sound the cell for 1–2–3 is more active. These are internal states. They don’t add up to one.</p>
+</section>
+<section class="lesson" id="compare">
+  <h2>3. Compare two readings</h2>
+  <p>In the <a href="../#explore">explorer</a>, choose <strong>1 · noise · 3</strong>, <strong>Printed</strong> and <strong>150 ms</strong>. The Python values are 0.461912 and 0.011841. The Java implementation uses single precision, and the probe uses double precision. The <a href="https://github.com/Hellblazer/lamina/blob/develop/src/test/java/com/hellblazer/lamina/cortical/CartwordProbeTest.java">probe test</a> checks the difference at every millisecond against a tolerance of 0.001.</p>
+  <p class="why">Why does the loop include the final step? The probe labels the state <em>after</em> step zero as 0 ms. At 40 steps per millisecond, its 150 ms sample follows 6,001 updates.</p>
+  <p>To reproduce the fitted reading, replace the two declarations for <code>model</code> and <code>sounds</code> together, then run the same Java command.</p>
+  <div class="cmd"><pre class="long">var model = new CartwordCircuit(1, LowerParams.published(),
+        UpperParams.readingA(), GateParams.published());
+var sounds = CartwordProtocol.fig6()
+        .withAmplitude(CartwordProtocol.READING_A_AMPLITUDE);</pre></div>
+  <p>Compare with <strong>Fitted (A)</strong>. You should see roughly 0.702 and −0.015. Calling <code>new CartwordCircuit(1)</code> selects a third combination. The <a href="../cartword/">reference notes</a> list the choices behind each reading.</p>
+</section>
+<section class="lesson" id="change">
+  <h2>4. Change the last sound</h2>
+  <p>Change <code>fig6()</code> to <code>fig7()</code> and run again. The final sound is now 5. The two word cells should trade places. For a different comparison, try <code>fig5()</code>, which leaves the middle interval silent, or <code>fig3()</code>, which plays all three sounds.</p>
+  <p>To follow the signal from the individual sounds to the word cells, open the <a href="../circuits/#speech">circuit diagram</a>. To see how the project checks a claim, <a href="../evidence/">read a result</a>.</p>
+</section>
+<section class="lesson" id="library">
+  <h2>Use Lamina in a project</h2>
+  <p>For a local snapshot, run <code>./mvnw install</code> at the repository root. This runs the default test suite, which can take over an hour. In your project use the group <code>com.hellblazer</code>, artifact <code>lamina</code> and the version from the <a href="https://github.com/Hellblazer/lamina/blob/develop/pom.xml">project POM</a>.</p>
+  <p>The <a href="../overview/#using-it">GitHub Packages instructions</a> cover releases and authentication. The API can still change. Start with the <a href="../overview/#packages">package map</a> when building your own circuit.</p>
+</section>
+</main>
+</div>

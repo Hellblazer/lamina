@@ -1,0 +1,46 @@
+<div class="wrap">
+<nav class="rail" aria-label="Circuits">
+  <button class="contents" aria-controls="toc" aria-expanded="false" hidden>On this page</button>
+  <ol id="toc">
+    <li><a href="#area">Inside one cortical area</a></li>
+    <li><a href="#speech">Speech and noise</a></li>
+    <li><a href="#vision">Boundaries and brightness</a></li>
+    <li><a href="#memory">Lists and working memory</a></li>
+    <li><a href="#joins">Joining circuits</a></li>
+  </ol>
+</nav>
+<main id="main" tabindex="-1">
+<h1>A guide to the circuits</h1>
+<p class="lede">Why can the same Java classes model the edge of a square and the order of sounds in a word? Start with the three layer roles that each circuit shares. Then look at what changes between circuits.</p>
+<section class="lesson" id="area">
+  <h2>Inside one cortical area</h2>
+  <p>Imagine a row of cells. Each receives input from other cells and loses some activity over time. Excitation raises its state toward an upper limit. Inhibition pulls it down. The closer the cell gets to a limit, the less room the corresponding input has to move it. This is the shunting equation.</p>
+  <figure><a href="../figures/laminar-column.svg"><img src="../figures/laminar-column.svg" alt="Layer 6 modulates layer 4, which sends activity to layers 2/3. Feedback returns to layer 6."></a><figcaption>One area. Open any diagram for a larger view. The numbers refer to cortical layers.</figcaption></figure>
+  <p>Lamina implements layers 6, 4 and 2/3 as three reusable roles. Each receives its own set of terms. To assemble a model, choose the terms, give them the paper’s parameters and connect areas with projections. The <a href="../overview/#the-circuit">library overview</a> maps the diagrams to the Java packages.</p>
+</section>
+<section class="lesson" id="speech">
+  <h2>Speech and noise</h2>
+  <p>In cARTWORD a lower area represents individual sounds. An upper area represents combinations of sounds, called chunks. A chunk that becomes active can send a signal back to the sound cells. This makes it possible for a later sound to change the response to an earlier one.</p>
+  <figure><a href="../figures/cartword-circuit.svg"><img loading="lazy" src="../figures/cartword-circuit.svg" alt="cARTWORD’s lower item area and upper word area, connected by bottom-up and gated feedback pathways"></a><figcaption>The <a href="../#explore">plot</a> shows two cells in the upper area’s list field. To study the missing sound itself, follow feedback back down to the lower area.</figcaption></figure>
+  <p>Try the <a href="../getting-started/">Java walkthrough</a>, inspect the <a href="../cartword/transcription/">transcribed equations</a> or read the <a href="../cartword/capability/">capability tests</a> for recognition and restoration.</p>
+</section>
+<section class="lesson" id="vision">
+  <h2>Boundaries and brightness</h2>
+  <p>A square drawn with a broken outline poses two questions. Does the visual system connect the edges across the gap? And does brightness spread through it?</p>
+  <p><a href="../laminart/">LAMINART</a> uses areas V1 and V2 to group oriented signals into contours. The <a href="../lightness/">lightness front end</a> computes local contrast and a lightness signal. The <a href="../fillingin/">filling-in circuit</a> lets that signal spread, with boundaries limiting the flow between neighbors.</p>
+  <figure><a href="../figures/laminart-circuit.svg"><img loading="lazy" src="../figures/laminart-circuit.svg" alt="Visual input passes through V1 and V2 with feedback between them"></a><figcaption>Follow the same layer roles across space and orientation in V1 and V2.</figcaption></figure>
+  <p>Start with the <a href="../laminart/capability/">contour tests</a>. The settings that complete a contour differ from the paper’s settings. The <a href="../evidence/">evidence guide</a> explains why that distinction matters.</p>
+</section>
+<section class="lesson" id="memory">
+  <h2>Lists and working memory</h2>
+  <p>Remembering a sequence and recognizing it as a unit are different tasks. <a href="../list-parse/">LIST PARSE</a> holds items in working memory and reads them out in order. A <a href="../masking-field/">KG14 masking field</a> lets competing chunks inhibit each other so that one can represent the list.</p>
+  <figure><a href="../figures/listparse-circuit.svg"><img loading="lazy" src="../figures/listparse-circuit.svg" alt="LIST PARSE working memory, masking field and motor readout"></a><figcaption>The memory and performance parts of LIST PARSE.</figcaption></figure>
+  <p>Follow the experiments in order. First <a href="../masking-field/rdr-099/capability/">learn the chunks</a> from untrained weights. Next <a href="../list-store-recall/">cue a chunk</a> when working memory is empty and check the replay. Finally <a href="../list-resonance/">close the feedback loop</a> and ask whether an extra item can shift activity from a short list to a longer one.</p>
+</section>
+<section class="lesson" id="joins">
+  <h2>Joining circuits</h2>
+  <p>A signal crossing between two papers’ models can change meaning. Check whether the receiving circuit expects a raw state, a thresholded signal or a scaled input. The <a href="../junctions/">junction inventory</a> records the joins in the code and known mismatches.</p>
+  <p>The <a href="../research/laminar/layer-roles/">layer comparison</a> covers a wider family of models. The <a href="../research/stack-spec/">stack specification</a> lays out proposed systems. For what the code can do today, start with the <a href="../scoreboard/">scoreboard</a>.</p>
+</section>
+</main>
+</div>

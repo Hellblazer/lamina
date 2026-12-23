@@ -1,0 +1,37 @@
+<div class="wrap">
+<nav class="rail" aria-label="Reading a result">
+  <button class="contents" aria-controls="toc" aria-expanded="false" hidden>On this page</button>
+  <ol id="toc">
+    <li><a href="#question">1. Find the question</a></li>
+    <li><a href="#measure">2. Read the measurement</a></li>
+    <li><a href="#limits">3. Check the limits</a></li>
+    <li><a href="#record">4. Follow the record</a></li>
+  </ol>
+</nav>
+<main id="main" tabindex="-1">
+<h1>How to read a result</h1>
+<p class="lede">A square keeps its brightness when its outline is closed. Open a gap and some of the brightness escapes. What would it take to show that a circuit gets both behaviors right?</p>
+<section class="lesson" id="question">
+  <h2>1. Find the question</h2>
+  <p>Start at <a href="../scoreboard/">Filling-in on the scoreboard</a>. Its short description combines several tests. Follow the link to the <a href="../fillingin/">experimental record</a> and find “Tests in plain words.” F1 asks whether a closed boundary holds the fill. F2 asks whether a gap lets it leak.</p>
+  <p>These tests belong together. A model that keeps everything inside every square could look good on F1 while ignoring the boundary entirely.</p>
+</section>
+<section class="lesson" id="measure">
+  <h2>2. Read the measurement</h2>
+  <p>The experiment measures the fraction of the square’s contrast that survives filling. Call this fraction <em>C</em>. A value near 1 means almost all the contrast remains.</p>
+  <p>For F1, a closed square must keep at least 0.95. For F2, the same square with three links opened must keep at most 0.90. A single square can pass or fail. The study also sets a separate requirement for the proportion passing across 24 squares.</p>
+  <p class="why">Find the LAMINART rows in the <a href="https://github.com/Hellblazer/lamina/blob/develop/docs/fillingin/laminart-run-score12.txt">run output</a>. In the 2026-12-19 rerun the lowest closed value was 0.9883. The highest value with a three-link gap was 0.847. Even the two cases closest to the cutoffs cleared them.</p>
+</section>
+<section class="lesson" id="limits">
+  <h2>3. Check the limits</h2>
+  <p>Which circuit supplied the boundary? The record compares a lightness-based boundary with one from LAMINART. Their closed-square counts differ. The LAMINART configuration also changes five settings from the paper. Keep those qualifications with the numbers.</p>
+  <p>The scoreboard calls this result <em>in sample</em>. It describes performance on data used to tune or choose the model. It leaves open how the circuit would behave on fresh data. Elsewhere <em>partly met</em> means some of the tests passed and others did not.</p>
+</section>
+<section class="lesson" id="record">
+  <h2>4. Follow the record</h2>
+  <p>The <a href="../ledger/">results ledger</a> explains the evidence grades. In the <a href="https://github.com/Hellblazer/lamina/blob/develop/docs/ledger/ledger.tsv">underlying table</a>, search for <code>fillingin</code> and inspect the evidence and test columns. A grade belongs to a specific claim. It does not transfer to every experiment in the circuit.</p>
+  <p>For another example, compare <a href="../list-store-recall/">recall from a stored chunk</a> with the <a href="../list-resonance/">feedback experiment</a>. Before comparing counts, check which pathways were active and what the scorer observed.</p>
+  <p>For the rules behind new claims, read <a href="../rdr/RDR-106-audited-results-for-the-ledger/">RDR-106</a> and the <a href="../ledger/audit-role/">audit procedure</a>. The <a href="../rdr/">design records</a> explain why each experiment was proposed.</p>
+</section>
+</main>
+</div>

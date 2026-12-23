@@ -35,7 +35,8 @@ jobs:
           NO_MKDOCS_2_WARNING: '1'
         run: |
           pip install 'mkdocs==1.6.1' 'mkdocs-material==9.8.2'
-          mkdocs build
+          mkdocs build --strict
+          python docs-site/check_site.py target/site
       - uses: actions/upload-pages-artifact@v3
         with:
           path: target/site

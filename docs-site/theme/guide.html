@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ config.site_description | e }}">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="{{ page.canonical_url }}">
+  <link rel="icon" href="{{ 'assets/layers.svg' | url }}">
+  <title>Lamina · {{ page.meta.title | e }}</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="{{ 'assets/site.css' | url }}">
+  <script defer src="{{ 'assets/site.js' | url }}"></script>
+  {% if page.is_homepage %}
+  <script defer src="{{ 'assets/trace.js' | url }}"></script>
+  {% endif %}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <a class="brand" href="{{ nav.homepage.url | url }}"><img src="{{ 'assets/layers.svg' | url }}" width="38" height="32" alt="">Lamina</a>
+  <nav aria-label="Site">
+    <a href="{{ nav.homepage.url | url }}#explore">Explore</a>
+    <a href="{{ nav.homepage.url | url }}#guides">Guides</a>
+    <a href="{{ 'overview/' | url }}">Docs</a>
+    <a class="repo" href="{{ config.repo_url }}">GitHub ↗</a>
+  </nav>
+</header>
+{{ page.content }}
+<footer class="footer">
+  <span>Lamina · <a href="{{ config.repo_url }}/blob/develop/LICENSE">AGPL-3.0-or-later</a></span>
+  <a href="{{ config.repo_url }}/tree/develop/docs-site">Site source ↗</a>
+  <a href="#main">Back to top ↑</a>
+</footer>
+{% if page.is_homepage %}
+<script id="records" type="application/json">{{ traces | tojson }}</script>
+{% endif %}
+</body>
+</html>

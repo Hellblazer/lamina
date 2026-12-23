@@ -1,0 +1,70 @@
+<main id="main" tabindex="-1">
+<section class="intro">
+  <div>
+    <h1>Cortical circuits <br>in Java</h1>
+    <p>Lamina models how the brain groups dots into contours, holds a list in memory and hears a word through noise. All three use the same building blocks from Stephen Grossberg’s theory of the laminar cortex.</p>
+    <p class="local">Inspect the model output here or run a circuit locally with Java 25.</p>
+    <div class="actions"><a class="primary" href="#explore">Explore a circuit ↓</a><a href="getting-started/">Getting started →</a></div>
+  </div>
+  <img src="assets/cortex.webp" alt="Illustration of branching neurons across layers of the cortex in gold and deep green" width="1672" height="941" fetchpriority="high">
+</section>
+<div class="manual">
+  <section id="explore">
+    <div class="heading">
+      <h2>Which word wins?</h2>
+      <nav aria-label="Speech model"><a href="circuits/#speech">How it works</a><a href="cartword/">cARTWORD records →</a></nav>
+    </div>
+    <p>The model knows two words, <strong>1–2–3</strong> and <strong>1–4–5</strong>. Each number stands for a sound. Replace the middle sound with noise, then change the last sound. Watch the two word cells trade places.</p>
+    <div id="trace" class="setup" hidden>
+      <div class="choose" role="group" aria-label="Sound sequence">
+        <span>Sound sequence</span>
+        <button data-figure="3" aria-pressed="false">1 · 2 · 3</button>
+        <button data-figure="5" aria-pressed="false">1 · gap · 3</button>
+        <button data-figure="6" aria-pressed="true">1 · noise · 3</button>
+        <button data-figure="7" aria-pressed="false">1 · noise · 5</button>
+      </div>
+      <div class="choose" role="group" aria-label="Equation reading">
+        <span>Equation reading</span>
+        <button data-folder="printed/" aria-pressed="true">Printed</button>
+        <button data-folder="" aria-pressed="false">Fitted (A)</button>
+      </div>
+      <div class="legend"><span>Word cell activity</span><b>1–2–3</b><b>1–4–5</b></div>
+      <svg id="plot" viewBox="0 0 740 236" role="img" aria-label="Word cell activity over 600 milliseconds. Use the time slider below to read the values.">
+        <g id="axes"></g>
+        <path id="first"/><path id="second"/>
+        <g id="cursor"><line y1="8" y2="205"/><circle r="5"/><circle r="5"/></g>
+      </svg>
+      <label class="time">Time (ms) <input type="range" min="0" max="600" value="150" id="time"><output for="time" id="sample"></output></label>
+      <p class="note" id="reading" aria-live="polite"></p>
+      <p class="note">Data from the <a id="record" href="cartword/">Probe data</a> · <a href="getting-started/#compare">Compare with Java</a></p>
+    </div>
+    <noscript><p><a href="https://github.com/Hellblazer/lamina/tree/develop/docs/cartword/probe/out">Read the probe tables</a> or enable JavaScript for the interactive plot.</p></noscript>
+    <details>
+      <summary>What do the lines measure?</summary>
+      <p>These are saved traces from an independent Python implementation of cARTWORD. Each point is the internal state of a word cell, sampled once a millisecond. Activity can be negative. It is neither a probability nor a measure of what a person heard.</p>
+      <p>The shaded region marks the three 50 ms input intervals. For noise the probe splits the input equally among all five sounds. A gap gives no input. After 150 ms the input stops, but the circuit keeps running. The plot shows which word is more active. To test whether a missing sound is restored, you also need the individual sound cells.</p>
+    </details>
+    <details>
+      <summary>Why are there two readings?</summary>
+      <p>The printed equations and the accompanying prose differ. The printed probe places the transmitter inside a nonlinear function. Reading A puts it outside, changes how the transmitter runs down and halves the input to fit the figures. Several choices change together, so the plot cannot isolate the effect of one.</p>
+      <p>The Java default combines the prose version of the nonlinear term with the printed input and depletion rule. The <a href="getting-started/#compare">walkthrough</a> selects the plotted readings explicitly.</p>
+    </details>
+  </section>
+  <section id="guides">
+    <h2>Guides</h2>
+    <div class="directory">
+      <div><h3><a href="getting-started/">Getting started →</a></h3><p>Build the library, run the speech circuit and check one sample against the plot.</p></div>
+      <div><h3><a href="circuits/">Tour the circuits →</a></h3><p>See how vision and working memory use the same three layer roles.</p></div>
+      <div><h3><a href="evidence/">Read a result →</a></h3><p>Trace a claim back to its test, its controls and the limits of the evidence.</p></div>
+    </div>
+  </section>
+  <section>
+    <h2>Reference library</h2>
+    <div class="directory">
+      <div><h3>Implementation</h3><a href="overview/">Library overview</a><a href="overview/#packages">Java packages</a><a href="junctions/">Circuit junctions</a></div>
+      <div><h3>Experiments</h3><a href="scoreboard/">Scoreboard</a><a href="ledger/">Results ledger</a><a href="ledger/audit-role/">Audit procedure</a></div>
+      <div><h3>Research</h3><a href="rdr/">Design records</a><a href="research/laminar/">Laminar models</a><a href="research/stack-spec/">Cortical stack</a></div>
+    </div>
+  </section>
+</div>
+</main>
