@@ -99,7 +99,7 @@ class StoreFidelityTest {
         float[] s = new float[c.memberState()], probe = new float[c.memberState()];
         float[][] xAtInput = new float[p.presented()][n];
         double worst = 0;
-        String worstAt = "";
+        String worstAt = "no boundary: every rate is below float resolution";
         for (int i = 0; i < p.presented(); i++) {
             c.present(i);
             c.read(0, s);
@@ -133,6 +133,7 @@ class StoreFidelityTest {
             rate = Math.max(rate, Math.abs((double) probe[k] - s[k]) / p.dt());
             activity = Math.max(activity, Math.abs(s[k]));
         }
+        assertTrue(activity > 0 && Double.isFinite(rate), "activity " + activity + ", rate " + rate);
         return rate / activity;
     }
 
@@ -152,10 +153,10 @@ class StoreFidelityTest {
     @MethodSource("grid")
     void relaxation(float a, float b) {
         Run r = run(StoreParams.fig4(a, b));
-        System.out.printf("StoreFidelityTest relaxation A=%s B=%s: worst rate/activity %.3g at the %s%n", a, b,
+        System.out.printf("StoreFidelityTest relaxation A=%s B=%s: worst rate/activity %.3g (%s)%n", a, b,
                           r.worstRelax(), r.worstAt());
         assertTrue(r.worstRelax() < 1e-3,
-                   "A " + a + ", B " + b + ": rate over activity " + r.worstRelax() + " at the " + r.worstAt());
+                   "A " + a + ", B " + b + ": rate over activity " + r.worstRelax() + " (" + r.worstAt() + ")");
     }
 
     /** The relaxation check is not vacuous: at half the duration the slowest grid point is caught (RDR-107 OR-3). */
@@ -164,7 +165,7 @@ class StoreFidelityTest {
         StoreParams slowest = StoreParams.fig4(0.01f, 0f);
         float half = StoreParams.RELAXED / 2;
         Run r = run(new StoreParams(slowest.a(), slowest.b(), half, half, slowest.items(), slowest.dt(), slowest.presented()));
-        System.out.printf("StoreFidelityTest relaxation at half the duration, A=0.01 B=0: worst rate/activity %.3g at the %s%n",
+        System.out.printf("StoreFidelityTest relaxation at half the duration, A=0.01 B=0: worst rate/activity %.3g (%s)%n",
                           r.worstRelax(), r.worstAt());
         assertTrue(r.worstRelax() >= 1e-3, "an input of " + half + " leaves the slowest point unrelaxed: " + r.worstRelax());
     }
@@ -245,6 +246,7 @@ class StoreFidelityTest {
     void bowIsWhereFigureFourMarksIt(float a, float b, int marked) {
         Run r = run(StoreParams.fig4(a, b));
         int j = r.bow();
+        assertTrue(r.x(StoreParams.FIG4_ITEMS, StoreParams.FIG4_ITEMS) > 0f, "the last item is stored");
         System.out.printf("StoreFidelityTest target 3 A=%s B=%s: simulated J %d, Fig. 4 %d, eq 16 %d (0 is none)%n", a, b, j,
                           marked, predictedBow(a, b, StoreParams.FIG4_ITEMS));
         assertEquals(marked, j, "A " + a + ", B " + b + ": bow position (0 is none); eq 16 predicts "
@@ -263,10 +265,9 @@ class StoreFidelityTest {
 
     // ---- Step 7: STORE 0 ----
 
-    @Test
-    void storeZeroBowsAtPositionFour() {
+    /** STORE 0 (eq 4 p. 472) on its own one-layer module: seven inputs of {@code alpha} each, x read at each input's end. */
+    private static Run storeZero(float a, float alpha, float dt) {
         int n = StoreParams.FIG4_ITEMS;
-        float a = 0.3f, dt = StoreParams.DT, alpha = 0.75f;
         Source x = Source.cur(0), inputTotal = Source.scratch(0), xTotal = Source.scratch(1);
         // eq 4 p. 472: dx_i/dt = (A I_i + x_i - x_i x) I
         Layer4 f1 = new Layer4(0, n, new Shunt(0f, 1f, 0f, 1f, 0f),
@@ -290,13 +291,29 @@ class StoreFidelityTest {
             }
             System.arraycopy(areas.lower().state(), 0, xAtInput[i], 0, n);
         }
-        Run r = new Run(xAtInput, 0, "");
+        return new Run(xAtInput, 0, "");
+    }
+
+    /**
+     * Declared target: J = 4 at dt = 0.01. The margin is thin (x_3 and x_4 differ by about one part in a thousand),
+     * so the same run at dt = 0.005 and 0.001 is printed beside it; those two are reported and not asserted.
+     */
+    @Test
+    void storeZeroBowsAtPositionFour() {
+        int n = StoreParams.FIG4_ITEMS;
+        float a = 0.3f, alpha = 0.75f;
+        Run r = storeZero(a, alpha, StoreParams.DT);
         StringBuilder profile = new StringBuilder();
         for (int k = 1; k <= n; k++) {
             profile.append(String.format(" %.4f", r.x(k, n)));
         }
         System.out.printf("StoreFidelityTest STORE 0 A=%s alpha=%s: J %d, Fig. 3a prints 4; x after the last input:%s%n", a, alpha,
                           r.bow(), profile);
+        for (float dt : new float[] {StoreParams.DT, 0.005f, 0.001f}) {
+            Run f = storeZero(a, alpha, dt);
+            System.out.printf("StoreFidelityTest STORE 0 at dt=%s: J %d, x_3/x_4 at the end of input 4 = %.6f%n", dt, f.bow(),
+                              (double) f.x(3, 4) / f.x(4, 4));
+        }
         assertEquals(4, r.bow(), "STORE 0 bow position at A 0.3, input duration 0.75");
     }
 }

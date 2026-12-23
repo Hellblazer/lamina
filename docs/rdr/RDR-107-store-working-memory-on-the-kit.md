@@ -287,7 +287,7 @@ This is the approach in Proposed Solution. It was listed in the brief for this d
 
 - Silent: a run that stops before F1 and F2 relax gives a pattern the paper's analysis does not describe, and the bow rule can still pass by chance. The relaxation check of Step 3 runs at every grid point and fails the run first.
 - Silent: e = 1 gives a plausible-looking pattern with the wrong total. Target 1 catches it.
-- Visible: the `RateCheck` guard throws on a non-finite rate, and when dt times a population's decay rate reaches 2. The Step 3 dt halving check catches a dt that is too large.
+- Visible: the `RateCheck` guard throws on a non-finite rate, and when dt times a population's decay rate reaches 2. The dt halving check of Step 3 reads the profile at rest, and the rest points of an Euler step do not depend on dt, so it shows the stored pattern does not depend on the step; it is `RateCheck`, not that check, that refuses a step too large to be stable.
 - Diagnosis: a failing target prints the cell (A, B), the item index, the simulated value and the predicted value. A mismatch is reproduced by rerunning that cell alone.
 
 ## Implementation Plan
@@ -456,3 +456,4 @@ The RDR covers one assembly, three fidelity targets and one optional check. Two 
 - 2026-12-23: Round 1 findings fixed: the A = 0.3, B = 0.7 panel is tested as a tie; alpha = beta = 50 with the relaxation check at every grid point; open readings listed; stepping through `AreaPair` named; page-view statements brought up to date.
 - 2026-12-23: Gate round 2 — PASSED (0 Critical, 0 Significant, 0 ship-blocker(s)); blob `b61e5c1d7d3a`; critique `dyad_rdr/107-gate-critique-2026-12-23-r2`.
 - 2026-12-23: Accuracy corrections after the gate: Fig. 3b positions, the paper's 50 as t_i - t_(i-1), the tie panel in the risk lines, the bow panel added to the minimum validation, smaller wording.
+- 2026-12-23: Failure Modes corrected after code review: the dt halving check does not detect a step that is too large.

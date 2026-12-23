@@ -41,6 +41,9 @@ public record StoreParams(float a, float b, float alpha, float beta, int items, 
         if (items < 1 || presented < 1 || presented > items) {
             throw new IllegalArgumentException("items " + items + ", presented " + presented);
         }
+        if (Math.round(alpha / dt) < 1 || Math.round(beta / dt) < 1) {
+            throw new IllegalArgumentException("alpha " + alpha + " or beta " + beta + " is under one step of " + dt);
+        }
     }
 
     /** One panel of the Fig. 4 grid: seven items at the readings OR-2 and OR-3. */
